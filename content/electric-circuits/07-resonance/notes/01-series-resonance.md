@@ -81,6 +81,7 @@ Notice: a bigger $L$ or a bigger $C$ gives a **lower** resonant frequency, like 
 ```example Resonant frequency of a series circuit
 :::given $\given{R = 10\ \Omega,\ L = 0.1\ \text{H},\ C = 10\ \mu\text{F}}$
 :::find $\find{\omega_0}$ and $\find{f_0}$
+:::idea A coil likes slow changes, a capacitor fast ones. At one frequency their oppositions are equal and cancel: like a swing pushed in its own rhythm.
 :::step Multiply $L$ and $C$: $0.1\times10\times10^{-6}$
 $LC = 10^{-6}\ \text{s}^2$
 :::step Square root
@@ -90,11 +91,13 @@ $\omega_0 = 1/10^{-3} = 1000$ rad/s
 :::step $f_0 = \omega_0/2\pi = 1000/6.283$
 $f_0 = 159.2$ Hz
 :::answer $\ans{\omega_0 = 1000\ \text{rad/s},\ f_0 \approx 159\ \text{Hz}}$. Sense check: at 1000 rad/s, $X_L = 1000\times0.1 = 100\ \Omega$ and $X_C = 1/(1000\times10^{-5}) = 100\ \Omega$, equal ✓. $R = 10\ \Omega$ played no part.
+:::remember **ω₀ = 1/√(LC).** R does not matter for it.
 ```
 
 ```example Choosing C for resonance at 50 Hz
 :::given $\given{L = 0.1\ \text{H}}$, supply $\given{50\ \text{Hz}}$
 :::find The capacitance $\find{C}$ that makes the circuit resonate at 50 Hz
+:::idea The rhythm is given, 50 Hz, and the coil too. So choose the capacitor whose opposition just equals that of the coil.
 :::step $\omega_0 = 2\pi\times50$
 $314.16$ rad/s
 :::step From $\omega_0^2 LC = 1$, rearrange
@@ -106,6 +109,7 @@ $9869.6$
 :::step $C = 1/9869.6$
 $1.013\times10^{-4}$ F
 :::answer $\ans{C \approx 101\ \mu\text{F}}$. Sense check: $X_L = 314.16\times0.1 = 31.4\ \Omega$ and $X_C = 1/(314.16\times101.3\times10^{-6}) = 31.4\ \Omega$ ✓.
+:::remember **C = 1/(ω²L).**
 ```
 
 ## What happens at resonance
@@ -181,6 +185,7 @@ $V_L$ and $V_C$ are each 90° out of phase with the supply (which is in phase wi
 ```example Current and element voltages at resonance
 :::given $\given{R = 10\ \Omega,\ L = 0.1\ \text{H},\ C = 10\ \mu\text{F}}$ (so $\omega_0 = 1000$ rad/s), supply $\given{V = 10\ \text{V}}$ at resonance
 :::find $\find{I_0}$, $\find{V_L}$, $\find{V_C}$ and $\find{Q}$
+:::idea At resonance only R holds the current back, so it is large. This large current makes large voltages on L and C, which hide each other.
 :::step $I_0 = V/R = 10/10$
 $1$ A
 :::step $X_L = \omega_0L = 1000\times0.1$
@@ -194,11 +199,13 @@ $10$
 :::step Check with $Q = \frac1R\sqrt{L/C}$: $L/C = 0.1/10^{-5}$
 $10^4$, $\sqrt{10^4} = 100$, $100/10 = 10$ ✓
 :::answer $\ans{I_0 = 1\ \text{A},\ V_L = V_C = 100\ \text{V},\ Q = 10}$. A 10 V supply puts 100 V across the coil and 100 V across the capacitor, ten times the supply, and still $V_R = 1\times10 = 10$ V $= V$ ✓.
+:::remember **V_L = V_C = Q·V.** Dangerous for the capacitor.
 ```
 
 ```example Away from resonance the current falls fast
 :::given Same circuit, $\given{V = 10\ \text{V}}$, but now $\given{\omega = 500\ \text{rad/s}}$ (half of $\omega_0$)
 :::find The current $\find{I}$ and the character of the circuit
+:::idea Off the rhythm the two no longer cancel, and the rest is far larger than R. Below resonance the capacitor wins.
 :::step $X_L = 500\times0.1$
 $50\ \Omega$
 :::step $X_C = 1/(500\times10^{-5}) = 1/0.005$
@@ -210,6 +217,7 @@ $22\,600$, so $|Z| = 150.3\ \Omega$
 :::step $I = V/|Z| = 10/150.3$
 $0.0665$ A
 :::answer $\ans{I \approx 0.067\ \text{A, capacitive}}$, about one fifteenth of the 1 A at resonance. Halving the frequency cut the current by a factor of 15: that is how sharply a $Q = 10$ circuit picks its own rhythm.
+:::remember **Below: capacitive. Above: inductive.**
 ```
 
 ```watchout
@@ -280,6 +288,7 @@ $$\omega_{1,2} = \mp\frac{R}{2L} + \sqrt{\left(\frac{R}{2L}\right)^2 + \omega_0^
 ```example Half-power frequencies and bandwidth
 :::given $\given{R = 10\ \Omega,\ L = 0.1\ \text{H},\ C = 10\ \mu\text{F}}$ ($\omega_0 = 1000$ rad/s, $Q = 10$)
 :::find $\find{\omega_1}$, $\find{\omega_2}$, the bandwidth in rad/s and Hz
+:::idea The band is where the power is still at least half. The sharper the peak (large Q), the narrower the band.
 :::step $R/2L = 10/0.2$
 $50$ rad/s
 :::step $(R/2L)^2 + \omega_0^2 = 2500 + 1\,000\,000$
@@ -297,16 +306,19 @@ $15.9$ Hz
 :::step Check the geometric mean: $\omega_1\omega_2 = (a - b)(a + b) = a^2 - b^2$
 $1\,002\,500 - 2500 = 1\,000\,000 = \omega_0^2$ ✓
 :::answer $\ans{\omega_1 = 951\ \text{rad/s},\ \omega_2 = 1051\ \text{rad/s},\ BW = 100\ \text{rad/s} = 15.9\ \text{Hz}}$. Also $Q = \omega_0/BW = 1000/100 = 10$, the same as $\omega_0L/R$ ✓. The arithmetic mean $(951.25 + 1051.25)/2 = 1001.25$ is within 0.13 % of $\omega_0$, because $Q$ is high.
+:::remember **BW = ω₀/Q = R/L.**
 ```
 
 ```example Voltage across L from the bandwidth (GATE 1999)
 :::given Series RLC, $\given{10\ \text{V}}$ supply of variable frequency, resonance at $\given{100\ \text{Hz}}$, 3-dB bandwidth $\given{5\ \text{Hz}}$
 :::find Voltage across $L$ at resonance, $\find{V_L}$
+:::idea A narrow band means a high Q, and Q says how many times the supply appears on the coil.
 :::step $Q = f_0/BW = 100/5$
 $20$
 :::step $V_L = QV = 20\times10$
 $200$ V
 :::answer $\ans{V_L = 200\ \text{V}}$, twenty times the supply. Sense check: a narrow 5 Hz band out of 100 Hz means a sharp, high-Q circuit, so a large magnification is expected ✓.
+:::remember **Q = f₀/BW, V_L = Q·V.**
 ```
 
 ## Selectivity: how sharply the circuit chooses
@@ -342,6 +354,7 @@ The overall $Q$ is always **smaller than the smaller** of the two (the same rule
 ```example Inductor and capacitor with finite Q (GATE 2022)
 :::given An inductor with $\given{Q_L = 60}$ in series with a capacitor with $\given{Q_C = 240}$
 :::find The overall quality factor $\find{Q}$
+:::idea Both parts have losses. Losses add, and 1/Q measures the loss.
 :::step $\dfrac1Q = \dfrac1{60} + \dfrac1{240}$; common denominator 240
 $\dfrac{4}{240} + \dfrac{1}{240}$
 :::step Add
@@ -349,6 +362,7 @@ $\dfrac{5}{240}$
 :::step Invert: $Q = 240/5$
 $48$
 :::answer $\ans{Q = 48}$. Sense check: 48 is below the smaller value 60 ✓. Adding the Q values (300) or averaging them (150) is the trap.
+:::remember **1/Q = 1/Q_L + 1/Q_C: less than the smaller.**
 ```
 
 ## Where exactly are $V_C$ and $V_L$ largest?
@@ -376,6 +390,7 @@ Also $\omega_C\,\omega_L = \omega_0^2$. For high $Q$ (say above 5), $\omega_C \a
 ```example Peak capacitor voltage in a low-Q circuit
 :::given $\given{R = 50\ \Omega,\ L = 0.1\ \text{H},\ C = 10\ \mu\text{F},\ V = 10\ \text{V}}$
 :::find The frequency of maximum $V_C$, and $\find{V_{C,\max}}$
+:::idea The capacitor's own voltage peaks a little **before** resonance, since at lower frequency its opposition is larger. With small Q one can see it.
 :::step $\omega_0 = 1/\sqrt{LC}$ (as before)
 $1000$ rad/s
 :::step $Q = \omega_0L/R = 100/50$
@@ -389,6 +404,7 @@ $0.9375$, and $\sqrt{0.9375} = 0.9682$
 :::step $V_{C,\max} = QV/0.9682 = 20/0.9682$
 $20.66$ V
 :::answer $\ans{\omega_C \approx 935\ \text{rad/s},\ V_{C,\max} \approx 20.7\ \text{V}}$, against $QV = 20$ V at $\omega_0$. Also $\omega_L = 1000/0.9354 = 1069$ rad/s. With $Q = 2$ the shift is visible; with $Q = 10$ it would be only about 0.25 %.
+:::remember **V_C peaks below ω₀, V_L above.**
 ```
 
 ## How the exam asks it

@@ -63,6 +63,7 @@ A delta has $R_a = 20$ Ω (between b and c), $R_b = 10$ Ω (between c and a) and
 $\given{R_a = 20}$, $\given{R_b = 10}$, $\given{R_c = 10}$ Ω.
 :::find
 The star arms $\find{R_1}$, $\find{R_2}$, $\find{R_3}$.
+:::idea To feel the same from outside, each star arm is made of the two delta sides that touch its corner: multiply them, divide by the sum of all three.
 :::step Sum of the sides (same bottom for all three arms): $20 + 10 + 10$
 $S = 40\ \Omega$
 :::step Arm at a: sides touching a are $R_b$ and $R_c$: $10\times10/40$
@@ -74,6 +75,7 @@ $R_3 = 200/40 = \ans{5\ \Omega}$
 :::answer
 2.5 Ω, 5 Ω, 5 Ω. Check pair a–b: star $2.5 + 5 = 7.5$; delta $10 \parallel (20 + 10) = 300/40 = 7.5$ ✓.
 Without a calculator: node a touches the two 10 Ω sides, so its arm is the smallest; b and c each touch the 20 Ω side and are equal.
+:::remember **Δ → Y: neighbours multiplied ÷ sum.**
 ```
 
 ## Star to delta, fully derived
@@ -115,6 +117,7 @@ A star has arms $R_1 = 2$ Ω (to a), $R_2 = 2$ Ω (to b) and $R_3 = 4$ Ω (to c)
 $\given{R_1 = 2}$, $\given{R_2 = 2}$, $\given{R_3 = 4}$ Ω.
 :::find
 The delta sides, especially $\find{R_{ab}}$.
+:::idea Backwards: add the three products once. Each side is that sum divided by the arm **opposite** to it.
 :::step Products two at a time: $2\times2$, $2\times4$, $4\times2$
 $4$, $8$, $8$
 :::step Add
@@ -128,6 +131,7 @@ $R_{ca} = 10\ \Omega$
 :::answer
 $R_{ab} = 5$ Ω, $R_{bc} = R_{ca} = 10$ Ω.
 Check by going back to a star: sum $5 + 10 + 10 = 25$; arm at a $= R_{ab}R_{ca}/25 = 50/25 = 2$ Ω ✓.
+:::remember **Y → Δ: sum of products ÷ opposite arm.**
 ```
 
 ## Special cases to remember
@@ -148,12 +152,14 @@ Three 9 Ω resistors in delta are converted to star. Separately, a star of three
 Delta $\given{9, 9, 9}$ Ω; star $\given{4, 4, 4}$ Ω.
 :::find
 The star arm $\find{R_Y}$ and the delta side $\find{R_\Delta}$.
+:::idea If all are equal nothing need be worked out: the star is a third of the delta.
 :::step Equal delta to star: $9/3$
 $R_Y = \ans{3\ \Omega}$
 :::step Equal star to delta: $3\times4$
 $R_\Delta = \ans{12\ \Omega}$
 :::answer
 3 Ω and 12 Ω. Check the first with the formula: $9\times9/27 = 81/27 = 3$ ✓.
+:::remember **Star small, delta large: 1 : 3.**
 ```
 
 ```example Scaling a delta (GATE 2013 type)
@@ -162,6 +168,7 @@ Every element of a delta is multiplied by $k$ ($k > 0$). By what factor do the e
 Each delta side $\to$ $\given{kR}$.
 :::find
 The factor for each star arm.
+:::idea If every ohm grows k times, every result in ohms must grow k times too. The formula just confirms it.
 :::step New top, e.g. for $R_1$: $(kR_b)(kR_c)$
 $k^2R_bR_c$
 :::step New bottom: $kR_a + kR_b + kR_c$
@@ -170,6 +177,7 @@ $k(R_a + R_b + R_c)$
 $\ans{k}$ times the old arm
 :::answer
 Every star arm is multiplied by $k$. Resistive networks scale linearly.
+:::remember **Ohm in, ohm out: scales with k.**
 ```
 
 ## Using it: an unbalanced bridge, both ways
@@ -184,6 +192,7 @@ Between A and B: 10 Ω (A–C), 20 Ω (A–D), 10 Ω (C–D), 30 Ω (C–B), 20 
 A–C $\given{10}$, A–D $\given{20}$, C–D $\given{10}$, C–B $\given{30}$, D–B $\given{20}$ (Ω).
 :::find
 $\find{R_{AB}}$.
+:::idea First test the balance. It fails, so turn one triangle of the bridge into a star; then only series and parallel are left.
 :::step Check balance: products of opposite arms, $10\times20$ and $30\times20$
 $200 \ne 600$: not balanced
 :::step Take the delta A–C–D (sides 10, 10, 20). Sum
@@ -204,6 +213,7 @@ $812.5/57.5 \approx 14.13\ \Omega$
 $R_{AB} \approx \ans{19.1\ \Omega}$
 :::answer
 $R_{AB} \approx 19.1$ Ω. Sense check: it lies between the "middle open" value $(10 + 30) \parallel (20 + 20) = 40 \parallel 40 = 20$ Ω and the "middle shorted" value $(10 \parallel 20) + (30 \parallel 20) = 6.67 + 12 = 18.67$ Ω, as a real middle resistor must ✓.
+:::remember **Bridge not balanced: one delta → star.**
 ```
 
 ![Star to delta: (a) the star at C marked; (b) replaced by a delta A–D–B, which falls into parallel pairs](fig:c2-bridge-star-delta)
@@ -214,6 +224,7 @@ Same bridge. This time convert the **star** at node C (arms C–A 10 Ω, C–D 1
 Star at C: to A $\given{10}$, to D $\given{10}$, to B $\given{30}$ (Ω).
 :::find
 $\find{R_{AB}}$ again.
+:::idea The other door to the same room: turn a star at one corner into a delta. The answer must agree, which is a good check.
 :::step Products two at a time: $10\times10$, $10\times30$, $30\times10$
 $100$, $300$, $300$
 :::step Add
@@ -234,6 +245,7 @@ $26.33\ \Omega$
 $R_{AB} \approx \ans{19.1\ \Omega}$
 :::answer
 The same 19.1 Ω, as it must be: both conversions describe the same network.
+:::remember **Take the way with the easier numbers.** Δ → Y is usually shorter.
 ```
 
 ## Without a calculator

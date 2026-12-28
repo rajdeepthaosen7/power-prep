@@ -44,6 +44,7 @@ The charging current of a capacitor is $I_C = V/X_C = V\cdot 2\pi f C$. So it gr
 Line A: 33 kV, 30 km. Line B: 400 kV, 300 km. Both about 0.01 µF/km, 50 Hz ($2\pi f \approx 314$).
 :::find
 The charging current of each line, compared with a normal load current.
+:::idea Compare the charging current with the load current. When it is tiny, forget it.
 :::step Line A total capacitance
 $0.01\times30 = 0.3\ \mu\text{F}$
 :::step Line A: $2\pi fC = 314\times0.3\times10^{-6}$
@@ -64,6 +65,7 @@ $217$ A
 Line A: about 2 A, while its load current is a few hundred amperes. Ignoring it changes nothing.
 Line B: about 220 A, the same size as a real load current. Ignoring it would be a big mistake.
 The reason: line B has 10 times the length **and** 12 times the voltage, so about 120 times the charging current.
+:::remember **Short: below 80 km, C left out.**
 ```
 
 So the rule is not about kilometres for their own sake. **Longer and higher-voltage lines have more charging current, so their capacitance matters more.** That gives three classes of line:
@@ -132,6 +134,7 @@ $$|V_S| \approx V_R + I(R\cos\phi_R - X\sin\phi_R) \qquad (\text{leading pf: } I
 Short line, per phase: $R = 3\ \Omega$, $X = 4\ \Omega$. Load: $V_R = 6000$ V (phase), $I = 100$ A at pf 0.8 lagging.
 :::find
 $V_S$ by the shortcut, and how good the shortcut is.
+:::idea Only the parts of the drops along the voltage count much; the sideways part hardly makes it longer.
 :::step $\sin\phi_R$ for pf 0.8 (the 3-4-5 triangle)
 $\sin\phi_R = 0.6$
 :::step $R\cos\phi_R$
@@ -150,6 +153,7 @@ $100\times(3.2 - 1.8) = 140$ V
 $140^2/(2\times6480) = 19600/12960 \approx 1.5$ V
 :::answer
 $V_S \approx 6480$ V. The exact answer is 6481.5 V: the sideways 140 V added only 1.5 V, just like the 5 m step in the walk.
+:::remember **V_S ≈ V_R + I(R cos φ + X sin φ).**
 ```
 
 ## Voltage regulation: how much the town's voltage moves
@@ -218,6 +222,7 @@ Calculus gives the same answer: differentiate $R\cos\phi + X\sin\phi$ and set it
 A distribution feeder has $R/X = 5$ (mostly resistance, as low-voltage cables are).
 :::find
 The load power factor that gives the **maximum** voltage drop.
+:::idea The drop is greatest when the load has the same angle as the line.
 :::step Maximum drop when $\tan\phi = X/R$
 $\tan\phi = 1/5 = 0.2$
 :::step $\cos\phi = 1/\sqrt{1 + \tan^2\phi}$
@@ -226,6 +231,7 @@ $1/\sqrt{1.04}$
 $\cos\phi \approx 1/1.02 = 0.98$
 :::answer
 pf ≈ 0.98 lagging. Sense check: a feeder that is mostly resistance has the angle of its $Z$ close to 0°, so its worst load is one close to unity pf ✓.
+:::remember **tan φ = X/R lagging.**
 ```
 
 ## Line losses and efficiency
@@ -257,6 +263,7 @@ Read this one formula slowly. Three exam facts come out of it, each with its rea
 110 kV line, load 150 MVA, line loss 15 MW.
 :::find
 Resistance per phase.
+:::idea Take the current out of the loss formula, and only power, voltage and R stay.
 :::step Rearrange $\text{Loss} = S^2R/V_L^2$
 $R = \text{Loss}\times V_L^2/S^2$
 :::step Use kV and MVA directly (kV²/MVA² × MW comes out in Ω): $(110/150)^2$
@@ -265,6 +272,7 @@ $(0.7333)^2 = 0.5378$
 $8.07\ \Omega$
 :::answer
 About 8 Ω. Sense check: $I = 150\text{ M}/(1.732\times110\text{ k}) = 787$ A, and $3\times787^2\times8.07 \approx 15$ MW ✓.
+:::remember **R = Loss·V²/S², in kV and MVA.**
 ```
 
 ```example Efficiency
@@ -272,6 +280,7 @@ About 8 Ω. Sense check: $I = 150\text{ M}/(1.732\times110\text{ k}) = 787$ A, a
 A line delivers 30 MW; current 200 A; $R = 10\ \Omega$ per phase.
 :::find
 Efficiency.
+:::idea What arrives, over what was sent.
 :::step Loss $= 3I^2R$
 $3\times200^2\times10 = 3\times40000\times10$
 :::step Multiply
@@ -282,6 +291,7 @@ $30 + 1.2 = 31.2$ MW
 $30/31.2 = 0.9615$
 :::answer
 96.2 %. Hand trick: $1.2/31.2 \approx 0.04$, so about 4 % is lost and 96 % arrives.
+:::remember **Loss = 3I²R.**
 ```
 
 ## How the exam asks it

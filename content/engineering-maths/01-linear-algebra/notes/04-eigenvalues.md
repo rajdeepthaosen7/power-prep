@@ -28,17 +28,20 @@ Why $|A - \lambda I| = 0$? From $Ax = \lambda x$ we get $(A - \lambda I)x = 0$. 
 A $2 \times 2$ matrix has trace $-2$ and determinant $-35$. Find its eigenvalues.
 :::given $\given{\text{trace} = -2}$, $\given{\text{det} = -35}$
 :::find the eigenvalues
+:::idea Two numbers whose sum and product you know.
 :::step $\fx{\lambda^2 - (\text{trace})\lambda + \text{det} = 0}$
 $\lambda^2 + 2\lambda - 35 = 0$
 :::step Factor: two numbers with product $-35$ and sum $2$.
 $(\lambda + 7)(\lambda - 5) = 0$
 :::answer $\ans{\lambda = -7 \text{ and } 5}$. Check: $-7 + 5 = -2$ and $(-7)(5) = -35$.
+:::remember **Sum = trace, product = determinant.**
 ```
 
 ```example Worked example 2: eigenvalues and eigenvectors of a 2 × 2 matrix
 Find them for $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$.
 :::given $\given{A}$
 :::find eigenvalues and eigenvectors
+:::idea An eigenvector is a direction that is only stretched, not turned.
 :::step Trace $= 7$, determinant $= 12 - 2 = 10$.
 $\lambda^2 - 7\lambda + 10 = 0$
 :::step Factor.
@@ -49,12 +52,14 @@ $x = [1, 1]^T$
 $x = [1, -2]^T$
 :::answer $\ans{\lambda = 5: [1, 1]^T}$ and $\ans{\lambda = 2: [1, -2]^T}$.
 Check: $A[1, 1]^T = [5, 5]^T = 5[1, 1]^T$.
+:::remember **|A − λI| = 0, then (A − λI)x = 0.**
 ```
 
 ```example Worked example 3: a 3 × 3 matrix
 Find the eigenvalues of $A = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & -3 & -4 \end{bmatrix}$.
 :::given $\given{A}$ (a "companion" matrix, common in state space)
 :::find the eigenvalues
+:::idea For 3 × 3 use trace, minors and determinant.
 :::step Trace.
 $0 + 0 - 4 = -4$
 :::step Sum of diagonal minors: delete row and column 1, 2, 3 in turn: $(0 \cdot (-4) - 1 \cdot (-3)) + (0 - 0) + (0 - 0)$.
@@ -66,6 +71,7 @@ $\lambda^3 + 4\lambda^2 + 3\lambda = 0$
 :::step Factor.
 $\lambda(\lambda + 1)(\lambda + 3) = 0$
 :::answer $\ans{\lambda = 0, -1, -3}$
+:::remember **λ³ − (trace)λ² + (minors)λ − |A| = 0.**
 ```
 
 ## Properties: learn this table
@@ -100,6 +106,7 @@ If $A$ has eigenvalue $\lambda$ with eigenvector $x$:
 $A$ ($2 \times 2$) has eigenvalues $1$ and $-2$ with eigenvectors $x_1$ and $x_2$. Find the eigenvalues and eigenvectors of $B = A^2 - 3A + 4I$.
 :::given $\given{\lambda = 1, -2}$
 :::find eigenvalues and eigenvectors of $\find{B}$
+:::idea On its own direction the matrix acts as a plain number, so put the number in.
 :::step $\fx{f(\lambda) = \lambda^2 - 3\lambda + 4}$ at $\lambda = 1$.
 $1 - 3 + 4 = 2$
 :::step At $\lambda = -2$.
@@ -107,23 +114,27 @@ $4 + 6 + 4 = 14$
 :::step A polynomial in $A$ keeps the eigenvectors.
 $x_1$ and $x_2$
 :::answer $\ans{2 \text{ and } 14}$, with the same eigenvectors $x_1$ and $x_2$.
+:::remember **f(A) has eigenvalues f(λ), same vectors.**
 ```
 
 ```example Worked example 5: determinant without the matrix (GATE 2018 style)
 A non-singular $2 \times 2$ matrix has $\text{tr}(A) = 4$ and $\text{tr}(A^2) = 5$. Find $|A|$.
 :::given $\given{\lambda_1 + \lambda_2 = 4}$, $\given{\lambda_1^2 + \lambda_2^2 = 5}$ (eigenvalues of $A^2$ are $\lambda^2$)
 :::find $\find{|A| = \lambda_1\lambda_2}$
+:::idea Square the sum, and the product comes out.
 :::step Square the sum: $(\lambda_1 + \lambda_2)^2 = \lambda_1^2 + \lambda_2^2 + 2\lambda_1\lambda_2$.
 $16 = 5 + 2\lambda_1\lambda_2$
 :::step Solve.
 $\lambda_1\lambda_2 = 5.5$
 :::answer $\ans{|A| = 5.5}$
+:::remember **tr(A²) = λ₁² + λ₂².**
 ```
 
 ```example Worked example 6: a matrix built from its eigenvalues (GATE 2013 style)
 A $2 \times 2$ matrix has eigenvalues $-1$ and $-2$, with eigenvectors $[1, -1]^T$ and $[1, -2]^T$. Find the matrix.
 :::given $\given{A[1, -1]^T = -1 \cdot [1, -1]^T}$ and $\given{A[1, -2]^T = -2 \cdot [1, -2]^T}$
 :::find $\find{A}$
+:::idea Build it from the directions and the stretches.
 :::step Put the eigenvectors as columns of $P$ and the eigenvalues in $D$. $\fx{A = PDP^{-1}}$
 $P = \begin{bmatrix} 1 & 1 \\ -1 & -2 \end{bmatrix}$, $D = \begin{bmatrix} -1 & 0 \\ 0 & -2 \end{bmatrix}$
 :::step $|P| = -2 + 1 = -1$, so $P^{-1} = \frac{1}{-1}\begin{bmatrix} -2 & -1 \\ 1 & 1 \end{bmatrix}$.
@@ -133,12 +144,14 @@ $\begin{bmatrix} -1 & -2 \\ 1 & 4 \end{bmatrix}$
 :::step $(PD)P^{-1}$: row 1: $[-2 + 2, \; -1 + 2]$; row 2: $[2 - 4, \; 1 - 4]$.
 $\begin{bmatrix} 0 & 1 \\ -2 & -3 \end{bmatrix}$
 :::answer $\ans{A = \begin{bmatrix} 0 & 1 \\ -2 & -3 \end{bmatrix}}$. Quick check in an exam: trace $= -3 = (-1) + (-2)$ and determinant $= 2 = (-1)(-2)$. Then test one eigenvector.
+:::remember **A = PDP⁻¹.** In the exam test the options by trace and determinant.
 ```
 
 ```example Worked example 7: ratio of eigenvalues of a 3 × 3 matrix (GATE 2014 style)
 $A = \begin{bmatrix} 0 & 1 & -1 \\ -6 & -11 & 6 \\ -6 & -11 & 5 \end{bmatrix}$. Find |largest eigenvalue ÷ smallest eigenvalue| (by size).
 :::given $\given{A}$
 :::find the ratio
+:::idea Try small whole numbers as a root, then a quadratic is left.
 :::step Trace.
 $0 - 11 + 5 = -6$
 :::step Diagonal minors: $(-11 \cdot 5 - 6 \cdot (-11)) + (0 \cdot 5 - (-1)(-6)) + (0 \cdot (-11) - 1 \cdot (-6))$.
@@ -150,6 +163,7 @@ $(\lambda + 1)(\lambda^2 + 5\lambda + 6) = 0$
 :::step Factor the quadratic.
 $\lambda = -1, -2, -3$
 :::answer Sizes 1, 2, 3, so the ratio is $\ans{3}$.
+:::remember **Try ±1, ±2, ±3 first.**
 ```
 
 ## Diagonalisation

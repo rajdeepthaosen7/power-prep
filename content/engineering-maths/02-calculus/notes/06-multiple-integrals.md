@@ -15,33 +15,39 @@ $$\int_{x=a}^{b}\int_{y = y_1(x)}^{y_2(x)} f(x, y)\,dy\,dx$$
 Find $\displaystyle\int_0^1\int_0^2 xy^2\,dy\,dx$.
 :::given a rectangle and a product $x \cdot y^2$
 :::find the value
+:::idea On a rectangle a product falls apart into two easy ones.
 :::step Split into two single integrals.
 $\left(\int_0^1 x\,dx\right)\left(\int_0^2 y^2\,dy\right)$
 :::step Each one.
 $\tfrac12 \times \tfrac83$
 :::answer $\ans{\tfrac43}$
+:::remember **∫∫f(x)g(y) = ∫f · ∫g, only on a rectangle.**
 ```
 
 ```example Worked example 2: volume over a triangle (GATE 2015 style)
 Find the volume under $z = e^{y}$ over the triangle bounded by $y = x$, $y = 0$ and $x = 1$.
 :::given the triangle: for each $x$ from 0 to 1, $y$ goes from 0 up to $x$
 :::find the volume
+:::idea Cut the triangle into thin strips and ask from where to where each strip goes.
 :::step Inner integral in $y$.
 $\int_0^x e^y\,dy = e^x - 1$
 :::step Outer integral in $x$.
 $\int_0^1 (e^x - 1)\,dx = (e - 1) - 1$
 :::answer $\ans{e - 2 \approx 0.718}$
+:::remember **Inner limits may hold x, outer ones only numbers.**
 ```
 
 ```example Worked example 3: a region between two curves
 Set up and find the area of the region where $y > x^2$ and $x > y^2$ (inside the unit square).
 :::given the curves $y = x^2$ and $x = y^2$ (that is $y = \sqrt x$) meet at $(0, 0)$ and $(1, 1)$
 :::find the area
+:::idea In each strip: from the lower curve to the upper.
 :::step For each $x$ from 0 to 1, $y$ runs from $x^2$ (lower) to $\sqrt{x}$ (upper).
 $\displaystyle\int_0^1\int_{x^2}^{\sqrt x} dy\,dx$
 :::step Inner: $\sqrt x - x^2$. Outer: $\tfrac23 - \tfrac13$.
 $\tfrac13$
 :::answer $\ans{\tfrac13}$. With $x$ inside instead: $\int_{y=0}^{1}\int_{x=y^2}^{\sqrt y} dx\,dy$, the same shape.
+:::remember **Area = ∫(√x − x²)dx = 1/3.**
 ```
 
 ## Changing the order of integration
@@ -50,9 +56,11 @@ $\tfrac13$
 Reverse the order in $\displaystyle\int_0^1\int_x^1 f(x, y)\,dy\,dx$.
 :::given for each $x$ in $[0, 1]$, $y$ runs from $x$ to 1: the triangle above the line $y = x$
 :::find the same region with $x$ inside
+:::idea The same land, now cut the other way.
 :::step The triangle has corners $(0, 0)$, $(0, 1)$ and $(1, 1)$. For each $y$ from 0 to 1, $x$ runs from 0 to $y$.
 $\displaystyle\int_0^1\int_0^y f(x, y)\,dx\,dy$
 :::answer $\ans{\int_{y=0}^{1}\int_{x=0}^{y} f\,dx\,dy}$. Always draw the region first.
+:::remember **Draw it, then read the limits again.**
 ```
 
 ## Change of variables and polar form
@@ -67,22 +75,26 @@ $\displaystyle\int_0^1\int_0^y f(x, y)\,dx\,dy$
 Rewrite $\displaystyle\int_0^4\int_{y}^{y + 2} (x - y)\,dx\,dy$ using $u = x - y$, $v = y$.
 :::given $\given{x = u + v, \; y = v}$
 :::find the new integral
+:::idea New letters make the slanting region a rectangle.
 :::step Jacobian: $x_u = 1$, $x_v = 1$, $y_u = 0$, $y_v = 1$.
 $J = 1 \cdot 1 - 1 \cdot 0 = 1$
 :::step Limits: $x = y$ gives $u = 0$; $x = y + 2$ gives $u = 2$. $y$ from 0 to 4 gives $v$ from 0 to 4.
 $u: 0 \to 2, \; v: 0 \to 4$
 :::answer $\ans{\int_0^4\int_0^2 u\,du\,dv = 8}$
+:::remember **dx dy = |J| du dv.**
 ```
 
 ```example Worked example 6: polar form
 Find $\displaystyle\iint_R (x^2 + y^2)\,dx\,dy$ over the disc $x^2 + y^2 \le 4$.
 :::given $x^2 + y^2 = r^2$, $r$ from 0 to 2, $\theta$ from 0 to $2\pi$
 :::find the value
+:::idea For a disc use rings; a ring farther out is longer, so there is the extra r.
 :::step Change to polar, remembering the extra $r$.
 $\displaystyle\int_0^{2\pi}\int_0^2 r^2 \cdot r\,dr\,d\theta$
 :::step Inner: $\left[\tfrac{r^4}{4}\right]_0^2 = 4$. Outer: $\times 2\pi$.
 $8\pi$
 :::answer $\ans{8\pi \approx 25.1}$
+:::remember **dA = r dr dθ.**
 ```
 
 ```remember

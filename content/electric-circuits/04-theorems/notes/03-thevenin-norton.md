@@ -80,6 +80,7 @@ $$V_{Th} = I_N\,Z_{Th}, \qquad Z_{Th} = \frac{V_{oc}}{I_{sc}}$$
 12 V source; 4 Ω in series; 12 Ω across terminals a–b (the picture above).
 :::find
 $V_{Th}$, $R_{Th}$, and the current in a 6 Ω load.
+:::idea Any linear box looks from outside like one battery with one resistor. The battery: the voltage with nothing connected. The resistor: what one sees with the sources switched off.
 :::step Remove the load. Open-circuit voltage (voltage divider): $12\times\dfrac{12}{4+12}$
 $12\times0.75 = 9$ V
 :::step Short the 12 V source. Looking in from a–b, 4 Ω and 12 Ω are in parallel
@@ -90,6 +91,7 @@ $9\ \Omega$
 $\dfrac{9}{9} = 1$ A
 :::answer
 $V_{Th} = 9$ V, $R_{Th} = 3\ \Omega$, $I_{load} = 1$ A. Now any other load is one line of work: a 3 Ω load takes $9/6 = 1.5$ A, a 15 Ω load takes $9/18 = 0.5$ A.
+:::remember **V_Th open, R_Th with sources off.**
 ```
 
 ![Norton step by step: short a-b, so the 12 ohm carries nothing and the short carries 12 / 4 = 3 A; the Norton form is 3 A in parallel with 3 ohm](fig:ec4-norton-steps)
@@ -99,6 +101,7 @@ $V_{Th} = 9$ V, $R_{Th} = 3\ \Omega$, $I_{load} = 1$ A. Now any other load is on
 The same circuit.
 :::find
 The Norton equivalent, and a check of $R_{Th}$.
+:::idea Norton is the same box as a current source: the current when the two terminals are joined by a wire.
 :::step Short a–b: the 12 Ω now has 0 V across it, so it carries nothing. All current goes through the short
 $I_N = 12/4 = 3$ A
 :::step $R_N = R_{Th}$
@@ -107,6 +110,7 @@ $3\ \Omega$
 $9/3 = 3\ \Omega$ ✓
 :::answer
 3 A in parallel with 3 Ω. Transform back: $3\times3 = 9$ V in series with 3 Ω ✓, the same as the Thevenin form.
+:::remember **I_N = V_Th/R_Th, the resistor is the same.**
 ```
 
 ```example Finding the equivalent by measurement
@@ -114,6 +118,7 @@ $9/3 = 3\ \Omega$ ✓
 A car battery reads 12 V with nothing connected. When it gives 10 A, its terminal voltage drops to 11.5 V.
 :::find
 Its Thevenin equivalent, and the current into a 0.55 Ω load.
+:::idea Nobody can look into a battery, but two readings are enough: one without load, one with. The drop between them happens inside.
 :::step The open-circuit reading is $V_{Th}$
 $V_{Th} = 12$ V
 :::step Voltage lost inside at 10 A
@@ -124,6 +129,7 @@ $0.5/10 = 0.05\ \Omega$
 $12/0.6 = 20$ A
 :::answer
 12 V in series with 0.05 Ω; 20 A into 0.55 Ω. Sense check: at 20 A the terminal voltage is $12 - 20\times0.05 = 11$ V, and $11/0.55 = 20$ A ✓.
+:::remember **R_Th = lost volts ÷ amperes.**
 ```
 
 ### A harder one: the unbalanced bridge
@@ -137,6 +143,7 @@ Thevenin is the neat way to find the current in the **middle** branch of a bridg
 A 10 V source between node A (+) and node B (−). Arms: A–C 4 Ω, C–B 6 Ω, A–D 6 Ω, D–B 4 Ω. A galvanometer of 5.2 Ω is connected between C and D.
 :::find
 The galvanometer current.
+:::idea A bridge out of balance has no simple series or parallel. So take the meter out, find what the box offers between C and D, and put it back.
 :::step Remove the galvanometer. Left path A–C–B is a divider: voltage of C above B
 $10\times\dfrac{6}{4+6} = 6$ V
 :::step Right path A–D–B: voltage of D above B
@@ -153,6 +160,7 @@ $R_{Th} = 2.4 + 2.4 = 4.8\ \Omega$
 $\dfrac{2}{4.8 + 5.2} = \dfrac{2}{10} = 0.2$ A
 :::answer
 0.2 A from C to D. Sense check: if the bridge were balanced ($V_C = V_D$), $V_{Th}$ would be 0 and no current would flow, as it should ✓.
+:::remember **Unbalanced bridge: Thevenin seen by the meter.**
 ```
 
 ## Thevenin with AC (impedances)
@@ -164,6 +172,7 @@ With AC sources everything is the same, but $Z_{Th}$ is a **complex** impedance 
 Source $100\angle0^\circ$ V in series with $Z_1 = 10\angle-60^\circ\ \Omega$; $Z_2 = 10\angle60^\circ\ \Omega$ across to the return line; then $Z_3 = 50\angle53.13^\circ\ \Omega$ in series to terminal a.
 :::find
 $Z_{Th}$.
+:::idea The same rules hold with phasors. Only add in x + jy form, multiply in size-and-angle form.
 :::step Short the source: $Z_1 \parallel Z_2$. Sum in rectangular form: $10\cos60^\circ = 5$ each, and $\pm j8.66$ cancel
 $Z_1 + Z_2 = 5 + 5 = 10$
 :::step Product: magnitudes multiply, angles add
@@ -176,6 +185,7 @@ $50\times0.6 + j50\times0.8 = 30 + j40$
 $10 + 30 + j40 = 40 + j40$
 :::answer
 $Z_{Th} = 40\sqrt2\angle45^\circ = 56.6\angle45^\circ\ \Omega$. Adding magnitudes ($10 + 50 = 60$) would be wrong.
+:::remember **Never add the sizes of impedances.**
 ```
 
 ### What does an impedance "look like"?
@@ -189,12 +199,14 @@ At one frequency $\omega$ (rad/s), any impedance $Z = R + jX$ can be built from:
 $Z_0 = 2.38 - j0.667\ \Omega$ at $\omega = 5$ rad/s.
 :::find
 What two elements realise it, and their values.
+:::idea A minus in the imaginary part means a capacitor. One R and one C are enough.
 :::step The imaginary part is negative
 capacitive
 :::step $C = 1/(\omega|X|)$
 $1/(5\times0.667) = 1/3.33 = 0.3$ F
 :::answer
 A 2.38 Ω resistor in series with a 0.3 F capacitor: **a resistor and a capacitor**. ("Minimal" means no extra elements.)
+:::remember **−j: C. +j: L.**
 ```
 
 ## When there is no Thevenin or Norton form
@@ -218,6 +230,7 @@ That is exactly the current a source $I\Delta R$ drives round the changed loop, 
 The divider above: $V_{Th} = 9$ V, $R_{Th} = 3\ \Omega$, load 6 Ω carrying 1 A. The load changes to 7.5 Ω.
 :::find
 The change in load current, by compensation, and a direct check.
+:::idea A change of the load acts like a small extra battery against the old current. So one can find the change alone, without solving anew.
 :::step $\Delta R$
 $7.5 - 6 = 1.5\ \Omega$
 :::step Compensation voltage $I\Delta R$
@@ -228,6 +241,7 @@ $\Delta I = -1.5/10.5 = -0.143$ A
 $9/(3 + 7.5) = 9/10.5 = 0.857$ A
 :::answer
 The current falls by 0.143 A, from 1 A to 0.857 A, by both routes ✓.
+:::remember **ΔI = −I·ΔR ÷ (new total).**
 ```
 
 ## How the exam asks it

@@ -51,11 +51,13 @@ Read the formula like a story: a heavier wire ($w$ up) sags more; a tighter wire
 A conductor weighs 0.6 kg/m. The span is 200 m and the working tension is 1500 kg. Find the sag.
 :::given $\given{w = 0.6\ \text{kg/m}},\ \given{l = 200\ \text{m}},\ \given{T = 1500\ \text{kg}}$
 :::find $S$
+:::idea A washing line: heavier or longer, it hangs lower; pulled tighter, higher.
 :::step Formula for equal supports.
 $S = \dfrac{wl^2}{8T}$
 :::step Put in the values. $l^2 = 40\,000$.
 $S = \dfrac{0.6 \times 40\,000}{8 \times 1500} = \dfrac{24\,000}{12\,000}$
 :::answer $\ans{S = 2\ \text{m}}$
+:::remember **S = wl²/8T.**
 ```
 
 ### Where the length formula comes from
@@ -75,6 +77,7 @@ This has a surprising lesson. On a 200 m span with 2 m sag, $L = 200 + 8(4)/600 
 Span 200 m. On a cold morning the sag is 2 m. By afternoon the wire has expanded so that its length is 200.090 m (ignore any change in stretch).
 :::find
 The new sag.
+:::idea The wire is almost straight, so a little extra length must go down, not along.
 :::step Extra length over the span
 $L - l = 0.090$ m
 :::step Use $L - l = 8S^2/3l$
@@ -83,6 +86,7 @@ $S^2 = \dfrac{3 \times 200 \times 0.090}{8} = 6.75$
 $S = 2.6$ m
 :::answer
 Only 3.7 cm more wire than the morning's 200.053 m, yet the sag grows from 2 m to about **2.6 m**.
+:::remember **L = l + 8S²/3l.** Small ΔL, large ΔS.
 ```
 
 ## Supports at different levels
@@ -111,6 +115,7 @@ The shift $Th/(wl)$ makes sense: a bigger height difference $h$ pushes O further
 Span 300 m, $w = 1$ kg/m, $T = 2250$ kg, one support 6 m higher than the other. Find the sag from the lower support.
 :::given $\given{l = 300\ \text{m}},\ \given{w = 1\ \text{kg/m}},\ \given{T = 2250\ \text{kg}},\ \given{h = 6\ \text{m}}$
 :::find $S_1$
+:::idea With unequal supports the lowest point moves toward the lower tower. Treat each side as half a span.
 :::step Shift of the lowest point from mid-span.
 $\dfrac{Th}{wl} = \dfrac{2250 \times 6}{1 \times 300} = 45\ \text{m}$
 :::step Distance of O from the lower support.
@@ -118,6 +123,7 @@ $x_1 = 150 - 45 = 105\ \text{m}$
 :::step Sag from the lower support.
 $S_1 = \dfrac{1 \times 105^2}{2 \times 2250} = \dfrac{11\,025}{4500} = 2.45\ \text{m}$
 :::answer $\ans{S_1 = 2.45\ \text{m}}$ (check: $x_2 = 195$ m, $S_2 = 8.45$ m, and $S_2 - S_1 = 6$ m ✓)
+:::remember **x₁ = l/2 − Th/wl, S₁ = wx₁²/2T.**
 ```
 
 ```watchout
@@ -149,6 +155,7 @@ Multiply by the density of ice to get its weight per metre.
 The line of example 1 ($w = 0.6$ kg/m, $l = 200$ m, $T = 1500$ kg) carries ice weighing 0.4 kg/m and feels a wind force of 0.75 kg/m.
 :::given $\given{w + w_i = 1.0\ \text{kg/m}},\ \given{w_w = 0.75\ \text{kg/m}}$
 :::find Slant sag and vertical sag
+:::idea Ice pulls down, wind pushes sideways. Together they pull at a slant.
 :::step Resultant weight by Pythagoras.
 $w_t = \sqrt{1.0^2 + 0.75^2} = \sqrt{1.5625} = 1.25\ \text{kg/m}$
 :::step Slant sag.
@@ -156,6 +163,7 @@ $S = \dfrac{1.25 \times 40\,000}{8 \times 1500} = 4.17\ \text{m}$
 :::step Vertical part.
 $\cos\theta = \dfrac{1.0}{1.25} = 0.8$, so $S\cos\theta = 3.33\ \text{m}$
 :::answer $\ans{S = 4.17\ \text{m}}$ along the tilt, $\ans{3.33\ \text{m}}$ vertically, against 2 m on a calm, ice-free day. This worst case is what sets the tower height.
+:::remember **w = √((w + w_i)² + w_w²). Vertical = S·cos θ.**
 ```
 
 ```watchout

@@ -67,6 +67,7 @@ Nearly every loss question is answered by two lines: $B_m$ is proportional to $V
 A choke for $\given{230\ \text{V}}$, $\given{50\ \text{Hz}}$ is wound on a core of net area $\given{25\ \text{cm}^2}$ with an air gap of $\given{0.8\ \text{mm}}$. Treat the iron as ideal and ignore resistance and fringing. The peak flux density is to be $\given{1.0\ \text{T}}$. Find the turns, the current, the inductance and the average pull across the gap.
 :::given $V = 230\ \text{V}$, $f = 50\ \text{Hz}$, $A = 25\ \text{cm}^2$, $l_g = 0.8\ \text{mm}$, $B_m = 1.0\ \text{T}$, ideal iron
 :::find $N$, rms current $I$, $L$, average pull $F$
+:::idea The whole chapter in one device: flux from B, turns from the voltage, ampere-turns from the gap, then current, L and pull.
 :::step Peak flux. $\fx{\Phi_m = B_m A}$
 $A = 25 \times 10^{-4}\ \text{m}^2$
 $\Phi_m = 1.0 \times 25 \times 10^{-4} = 2.5 \times 10^{-3}\ \text{Wb}$
@@ -88,6 +89,7 @@ $4\mu_0 = 50.27 \times 10^{-7}$
 $F = 1.0 \times 25 \times 10^{-4} \div (50.27 \times 10^{-7}) = 497\ \text{N}$
 :::answer $\ans{N \approx 414,\ I \approx 1.09\ \text{A},\ L \approx 0.67\ \text{H},\ F \approx 500\ \text{N}}$
 **Sense check:** the reactance is $2\pi \times 50 \times 0.673 \approx 211\ \Omega$, and $230 \div 211 \approx 1.09$ A, the same current found from the ampere-turns. ✓
+:::remember **Voltage fixes the flux; the gap fixes the current.**
 ```
 
 ### Traps

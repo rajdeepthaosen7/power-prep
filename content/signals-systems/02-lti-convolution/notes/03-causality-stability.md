@@ -37,6 +37,7 @@ The discrete version is the same argument with the sum $y[n] = \sum_k h[k]\,x[n 
 $a$ and $T$ are positive numbers. (a) $e^{at}u(t)$ (b) $e^{-a(t - T)}u(t)$ (c) $1 + e^{-at}u(t)$ (d) $e^{-a(t + T)}u(t)$ (e) $e^{-a(t + T)}u(t + T)$
 :::find
 Which are causal?
+:::idea It must not answer before the kick.
 :::step (a) $u(t)$ makes it zero for $t < 0$. (It grows for $t > 0$, so it is unstable, but that is a different question.)
 causal
 :::step (b) $e^{-a(t - T)} = e^{aT}e^{-at}$, a constant times $e^{-at}$; still switched on by $u(t)$
@@ -50,6 +51,7 @@ non-causal
 :::answer
 Causal: (a), (b), (d). $\ans{\text{Non-causal: (c) and (e)}}$.
 Lesson: look only at **where the switch $u(\cdot)$ turns on**; a shift inside the exponential only changes the size.
+:::remember **h(t) = 0 for t < 0. Look where u(·) switches on.**
 ```
 
 ```remember
@@ -111,6 +113,7 @@ Think of $h$ as the "echo strength" of the hall. If the echoes die out fast enou
 (a) $h(t) = e^{-2t}u(t)$; (b) $h(t) = u(t)$; (c) $h[n] = (0.5)^nu[n]$.
 :::find
 Stability of each.
+:::idea Is the area of |h| finite?
 :::step (a) $\int_0^\infty e^{-2t}\,dt = \left[\dfrac{e^{-2t}}{-2}\right]_0^\infty = 0 - \dfrac{1}{-2}$
 $= 0.5$ (finite) → stable
 :::step (b) $\int_0^\infty 1\,dt$
@@ -119,6 +122,7 @@ $= \infty$ → unstable (this is the integrator: a step input gives a ramp)
 $= 2$ (finite) → stable
 :::answer
 $\ans{\text{(a) stable, (b) unstable, (c) stable.}}$
+:::remember **∫|h| < ∞ → stable.** An integrator is not.
 ```
 
 ```example Two tempting traps
@@ -126,6 +130,7 @@ $\ans{\text{(a) stable, (b) unstable, (c) stable.}}$
 (a) $h[n] = 0.9$ for every $n \ge 0$. (b) $h[n] = \dfrac{1}{n}$ for $n \ge 1$ (zero otherwise).
 :::find
 Stable or not?
+:::idea Small values are not enough, there may be endlessly many.
 :::step (a) Every value is between 0 and 1, but there are infinitely many of them: $0.9 + 0.9 + 0.9 + \dots$
 grows without limit → unstable
 :::step (b) $\sum |h| = 1 + \dfrac12 + \dfrac13 + \dfrac14 + \dots$ Group the terms: $\dfrac13 + \dfrac14 > \dfrac12$; $\dfrac15 + \dots + \dfrac18 > \dfrac12$; and so on
@@ -134,6 +139,7 @@ an endless supply of halves → $\infty$ → unstable
 finite energy, yet unstable
 :::answer
 $\ans{\text{Both are unstable.}}$ Small values are not enough: their **sum of sizes** must be finite. And finite energy ($\sum|h|^2$) is not the test either.
+:::remember **1/n: sum grows without end.**
 ```
 
 ```remember
@@ -189,6 +195,7 @@ In discrete time a pole contributes a term $p^n$ (not $e^{pt}$), and $p^n$ dies 
 A causal LTI system: $y[n] - 2a\,y[n-1] + a^2\,y[n-2] = x[n] - a\,x[n-1]$.
 :::find
 For which $a$ is it unstable?
+:::idea Cancel first, then look at the pole.
 :::step Let $D$ stand for "delay by one sample" ($D\,y[n] = y[n-1]$, $D^2y[n] = y[n-2]$). The $y$ side is $(1 - 2aD + a^2D^2)\,y$, and the bracket factorises
 $1 - 2aD + a^2D^2 = (1 - aD)^2$
 :::step The $x$ side is
@@ -199,6 +206,7 @@ $y[n] - a\,y[n-1] = x[n]$
 $|a| < 1$
 :::answer
 Unstable for $\ans{|a| \ge 1}$. Always cancel common factors first; here the cancellation leaves a single pole at $a$.
+:::remember **aⁿu[n]: stable for |a| < 1.**
 ```
 
 ```watchout
@@ -223,6 +231,7 @@ Why $h * h_{inv} = \delta$: putting the inverse after the system must give back 
 An echo system $h[n] = \delta[n] + 0.5\,\delta[n - 1]$, that is $y[n] = x[n] + 0.5\,x[n-1]$.
 :::find
 Check that $h_{inv}[n] = (-0.5)^n u[n]$ undoes it.
+:::idea To take away an echo, subtract it, then the echo of the echo, and so on.
 :::step $h * h_{inv}$: the first part of $h$ gives $h_{inv}$ itself; the second gives $0.5\,h_{inv}[n - 1]$
 $(-0.5)^n u[n] + 0.5\,(-0.5)^{n-1}u[n-1]$
 :::step At $n = 0$ only the first term exists
@@ -233,6 +242,7 @@ $= -(-0.5)^n$
 $(-0.5)^n - (-0.5)^n = 0$
 :::answer
 $h * h_{inv} = \delta[n]$ ✓. The inverse is IIR but stable ($|-0.5| < 1$). Other inverse pairs: a delay $\delta(t - 2)$ is undone by an advance $\delta(t + 2)$ (non-causal); an integrator $u(t)$ is undone by a differentiator.
+:::remember **h * h_inv = δ.**
 ```
 
 ## How the exam asks it

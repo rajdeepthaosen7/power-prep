@@ -41,6 +41,7 @@ When we find the output by partial fractions, each pole $p$ gives one piece $\df
 Find the impulse response of $T(s) = \dfrac{6}{(s + 1)(s + 3)}$ and say whether it dies out.
 :::given $\given{T(s) = \dfrac{6}{(s + 1)(s + 3)}}$, impulse input so $R(s) = 1$
 :::find $h(t)$
+:::idea Each pole becomes one e-function.
 :::step Split into partial fractions.
 $\dfrac{6}{(s + 1)(s + 3)} = \dfrac{A}{s + 1} + \dfrac{B}{s + 3}$
 :::step Cover-up for $A$: put $s = -1$ in the rest.
@@ -50,6 +51,7 @@ $B = \dfrac{6}{-3 + 1} = \dfrac{6}{-2} = -3$
 :::step Each piece gives one exponential.
 $h(t) = 3e^{-t} - 3e^{-3t}$
 :::answer $\ans{h(t) = 3e^{-t} - 3e^{-3t}}$. Pole $-1$ gave $e^{-t}$ and pole $-3$ gave $e^{-3t}$. Both have negative exponents, so $h(t) \to 0$: stable. Sense check: $h(0) = 3 - 3 = 0$, as expected when there are two more poles than zeros.
+:::remember **Left: dies. Right: grows. Axis: stays.**
 ```
 
 Now look at one term $e^{pt}$ with $p = \sigma + j\omega$:
@@ -100,11 +102,13 @@ Because BIBO asks about **every** bounded input, and for a marginal system there
 A system is $G(s) = \dfrac{1}{s}$ (an integrator, one pole at the origin). The input is a unit step. Find the output.
 :::given $\given{G(s) = 1/s}$, $\given{R(s) = 1/s}$ (unit step, bounded with $M = 1$)
 :::find $c(t)$
+:::idea An integrator adds up. A steady input piles up without end.
 :::step Output in $s$.
 $C(s) = G(s)R(s) = \dfrac1s\cdot\dfrac1s = \dfrac{1}{s^2}$
 :::step Inverse transform.
 $c(t) = t$
 :::answer $\ans{c(t) = t}$, a ramp: unbounded. A bounded input made two poles at the origin (one from the system, one from the input), and a double axis pole grows. So the integrator is marginally stable, **not** BIBO stable.
+:::remember **Pole on the axis: not BIBO stable.**
 ```
 
 The same happens with a pair $\pm j\omega$ when the input is a sine at the **same** $\omega$. Think of pushing a child on a swing, each push in time with the swing: small pushes, but the swing goes higher and higher. This is **resonance**. For $G(s) = \dfrac{1}{s^2 + 1}$ and input $\sin t$ (transform $\dfrac{1}{s^2 + 1}$), the output is $\dfrac{1}{(s^2 + 1)^2}$, a double pair on the axis, and $c(t) = \tfrac12(\sin t - t\cos t)$, which grows like $t$ (right half of the picture).
@@ -127,6 +131,7 @@ the **characteristic equation**. These closed-loop poles, and nothing else, deci
 Unity feedback, $G(s) = \dfrac{k}{s^2 + 4s - 5}$. Find the range of $k$ for a stable closed loop.
 :::given $\given{G(s) = \dfrac{k}{s^2 + 4s - 5}}$, $\given{H(s) = 1}$
 :::find range of $k$
+:::idea The gain shifts the last term until it is plus.
 :::step Open-loop poles: factor the denominator.
 $s^2 + 4s - 5 = (s + 5)(s - 1)$: a pole at $+1$, so the plant alone is unstable
 :::step Characteristic equation $1 + G = 0$: multiply through by $s^2 + 4s - 5$.
@@ -134,6 +139,7 @@ $s^2 + 4s - 5 + k = 0$
 :::step A quadratic $s^2 + bs + c$ has both roots on the left when $b > 0$ and $c > 0$ (proved in the next section).
 $b = 4 > 0$; need $c = k - 5 > 0$
 :::answer $\ans{k > 5}$. Check with $k = 9$: $s^2 + 4s + 4 = (s + 2)^2$, both poles at $-2$ ✓. The open loop was unstable, yet enough feedback gain stabilises it.
+:::remember **Second order: all coefficients > 0.**
 ```
 
 ## A quick test from the coefficients
@@ -185,29 +191,35 @@ That is why for order 3 and above we need the Routh test (topic 2), which can se
 Is the system with characteristic equation $3s^4 + 10s^3 + 5s^2 + 2 = 0$ stable?
 :::given $\given{3s^4 + 10s^3 + 5s^2 + 0\cdot s + 2 = 0}$
 :::find stable or not
+:::idea A gap in the row is enough to say no.
 :::step Check each power from $s^4$ down to $s^0$.
 $s^4: 3,\ s^3: 10,\ s^2: 5,\ s^1:$ missing, $s^0: 2$
 :::step The $s$ term is missing, so the necessary condition fails.
 not stable
 :::answer $\ans{\text{not stable}}$. In fact it is unstable: the Routh array (topic 2) shows two sign changes, so two roots on the right ($0.17 \pm j0.47$).
+:::remember **Missing or negative term → not stable.** All there: only then Routh.
 ```
 
 ```example Second order with a gain
 Find the range of $K$ for which $s^2 + 4s + K = 0$ has both roots on the left.
 :::given $\given{s^2 + 4s + K = 0}$
 :::find range of $K$
+:::idea For second order plus signs are enough.
 :::step Order 2: all coefficients positive is enough.
 $1 > 0,\ 4 > 0$, need $K > 0$
 :::answer $\ans{K > 0}$. At $K = 0$ one root sits at the origin (marginal); for $K < 0$ one root is on the right.
+:::remember **K > 0.**
 ```
 
 ```example A negative coefficient
 $s^3 + 2s^2 - s + 5 = 0$. Stable, marginal or unstable?
 :::given $\given{s^3 + 2s^2 - s + 5 = 0}$
 :::find the verdict
+:::idea Roots on the left can only make plus signs.
 :::step Look at the signs.
 $+1,\ +2,\ -1,\ +5$: one sign is different
 :::answer $\ans{\text{unstable}}$, not merely "cannot say". Axis factors ($s$, $s^2 + \omega^2$) and left-half factors all have coefficients of zero or more, and so does any product of them. A negative coefficient is therefore only possible with at least one root on the right.
+:::remember **One minus among pluses: unstable.**
 ```
 
 ## Hidden instability: pole-zero cancellation
@@ -224,6 +236,7 @@ The overall transfer function is $\dfrac{1}{s - 1}\cdot\dfrac{s - 1}{s + 2} = \d
 For the cascade above with a unit step input $u$, find the signal $x$ between the blocks and the output $y$. If $x$ is an amplifier voltage that can swing only up to 15 V, when does it hit the limit?
 :::given $\given{X(s) = \dfrac{1}{s - 1}U(s)}$, $\given{U(s) = 1/s}$, limit $\given{15\ \text{V}}$
 :::find $x(t)$, $y(t)$, time to reach 15 V
+:::idea The zero hides the bad pole from the output, but inside it grows on.
 :::step Inside signal in $s$.
 $X(s) = \dfrac{1}{s(s - 1)}$
 :::step Partial fractions (cover-up): at $s = 0$ the rest is $\dfrac{1}{0 - 1} = -1$; at $s = 1$ the rest is $\dfrac11 = 1$.
@@ -237,6 +250,7 @@ $e^{t} - 1 = 15$, so $e^{t} = 16$
 :::step Take the natural log.
 $t = \ln 16 = 2.77\ \text{s}$
 :::answer $\ans{x = e^{t} - 1,\ y = 0.5(1 - e^{-2t}),\ \text{limit reached at } 2.77\ \text{s}}$. The output looks perfect while the inside signal races away (at $t = 10$ s it would be $e^{10} - 1 \approx 22\,000$). In real hardware the amplifier saturates, the "cancellation" breaks and the system misbehaves.
+:::remember **Never cancel a right-half pole.**
 ```
 
 Even if we could live with a large inside signal, exact cancellation is impossible in practice. Parts age, temperatures change. Suppose the zero sits at $1.01$ instead of $1$.
@@ -245,6 +259,7 @@ Even if we could live with a large inside signal, exact cancellation is impossib
 With the zero at $1.01$, the overall transfer function is $\dfrac{s - 1.01}{(s - 1)(s + 2)}$. Find the size of the $e^{t}$ term in the step response, and its value at $t = 10$ s.
 :::given $\given{Y(s) = \dfrac{s - 1.01}{s(s - 1)(s + 2)}}$
 :::find the $e^{t}$ term
+:::idea The slightest mismatch lets it out again.
 :::step Cover-up at $s = 1$: the numerator.
 $1 - 1.01 = -0.01$
 :::step Cover-up at $s = 1$: the other factors.
@@ -254,6 +269,7 @@ $-0.01/3 = -0.0033$
 :::step At $t = 10$: $e^{10} \approx 22\,026$.
 $-0.0033\times22\,026 \approx -73$
 :::answer $\ans{\text{term} = -0.0033\,e^{t},\ \approx -73\ \text{at}\ 10\ \text{s}}$. The output should have settled at 0.5; instead it has run to $-73$ and is still growing. A tiny mismatch lets the hidden pole show itself.
+:::remember **No two parts are ever exactly equal.**
 ```
 
 Now swap the order (lower half of the picture): zero first, then $\dfrac{1}{s - 1}$. For the input $u$ the overall result is again $\dfrac{1}{s + 2}$. But any small disturbance $d$ (noise, a second input) that enters **between** the blocks passes only through $\dfrac{1}{s - 1}$, and grows as $e^{t}$. This is exactly the exam question where a system is "stable for input $u_1$ but unstable for input $u_2$".
@@ -296,6 +312,7 @@ Higher order: $\dfrac{s^2 - bs + c}{s^2 + bs + c}$ (complex pole pair on the lef
 Find the steady-state output of $G(s) = \dfrac{2 - s}{2 + s}$ for the input $3\sin 2t$.
 :::given $\given{a = 2}$, input amplitude $\given{3}$, $\given{\omega = 2\ \text{rad/s}}$
 :::find the output
+:::idea An all-pass changes only the phase, not the size.
 :::step Gain of an all-pass.
 $|G(j2)| = 1$, so amplitude $= 3\times1 = 3$
 :::step Phase: $\fx{-2\tan^{-1}(\omega/a)}$
@@ -303,12 +320,14 @@ $-2\tan^{-1}(2/2) = -2\times45° = -90°$
 :::step Check directly: $G(j2) = \dfrac{2 - j2}{2 + j2} = \dfrac{1 - j}{1 + j}$; multiply top and bottom by $1 - j$.
 $\dfrac{(1 - j)^2}{(1 + j)(1 - j)} = \dfrac{1 - 2j + j^2}{1 + 1} = \dfrac{-2j}{2} = -j$
 :::answer $\ans{c(t) = 3\sin(2t - 90°) = -3\cos 2t}$. Sense check: $-j$ has size 1 and angle $-90°$, matching both steps.
+:::remember **Gain 1, phase −2 tan⁻¹(ω/a).**
 ```
 
 ```example Spot the all-pass
 Which of these are all-pass and stable? (i) $\dfrac{s - 3}{s + 3}$ (ii) $\dfrac{s + 3}{s - 3}$ (iii) $\dfrac{s - 2}{s + 3}$
 :::given three transfer functions
 :::find all-pass and stable
+:::idea Zero and pole must be mirror images, with the pole on the left.
 :::step (i): zero $+3$, pole $-3$: mirror images, pole on the left.
 all-pass, stable
 :::step (ii): zero $-3$, pole $+3$: mirror images, so gain 1, but the pole is on the right.
@@ -316,6 +335,7 @@ all-pass, **unstable**
 :::step (iii): zero $+2$, pole $-3$: not mirror images. At $\omega = 0$:
 $|G(j0)| = 2/3$, not 1: not all-pass
 :::answer $\ans{\text{only (i)}}$. A useful all-pass has its poles on the left and its zeros on the right.
+:::remember **(s − a)/(s + a).**
 ```
 
 ```remember
@@ -341,11 +361,13 @@ From chapter 2, a term $e^{-\sigma t}$ settles (within 2 %) in about $4/\sigma$ 
 System A has poles $-0.3 \pm j2$; system B has poles $-3 \pm j2$. Compare their settling times.
 :::given $\given{\sigma_A = 0.3}$, $\given{\sigma_B = 3}$
 :::find settling time of each
+:::idea Both are stable, but one takes ten times as long.
 :::step A: $\fx{t_s \approx 4/\sigma}$
 $4/0.3 = 13.3\ \text{s}$
 :::step B:
 $4/3 = 1.33\ \text{s}$
 :::answer $\ans{A: 13.3\ \text{s},\ B: 1.33\ \text{s}}$. Both are absolutely stable; B is relatively more stable. Topic 2 shows how Routh can check "all poles left of $s = -\sigma$" without finding them.
+:::remember **t_s = 4/σ.**
 ```
 
 ## How the exam asks it

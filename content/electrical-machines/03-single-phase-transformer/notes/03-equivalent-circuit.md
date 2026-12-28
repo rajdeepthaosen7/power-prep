@@ -82,6 +82,7 @@ $$V_2' = V_2\,\frac{N_1}{N_2}\qquad I_2' = I_2\,\frac{N_2}{N_1}$$
 A $\given{2000/200\ \text{V}}$ transformer has a secondary resistance $R_2 = \given{0.02\ \Omega}$. Find $R_2$ referred to the HV side.
 :::given $N_1/N_2 = 2000/200$, $R_2 = 0.02\ \Omega$
 :::find $R_2'$
+:::idea The same loss must come out on both sides. The HV side has a tenth of the current, so a hundred times the resistance.
 :::step Turns ratio.
 $2000 \div 200 = 10$
 :::step Square it.
@@ -89,6 +90,7 @@ $10^2 = 100$
 :::step Multiply. $\fx{R_2' = R_2(N_1/N_2)^2}$
 $0.02 \times 100 = 2\ \Omega$
 :::answer $\ans{R_2' = 2\ \Omega}$. Check by power: at 100 A in the 200 V winding the loss is $100^2 \times 0.02 = 200$ W; the referred current is 10 A, and $10^2 \times 2 = 200$ W ✓.
+:::remember **To the HV side × a², to the LV side ÷ a².**
 ```
 
 ## The approximate equivalent circuit
@@ -111,6 +113,7 @@ For regulation we can go one step further and **drop the shunt branch altogether
 A $\given{2000/200\ \text{V}}$ transformer has $R_1 = \given{2\ \Omega}$, $X_1 = \given{4\ \Omega}$, $R_2 = \given{0.02\ \Omega}$, $X_2 = \given{0.04\ \Omega}$. Find the equivalent resistance and reactance referred to the HV side, and then referred to the LV side.
 :::given $(N_1/N_2)^2 = 100$
 :::find $R_{01}$, $X_{01}$, $R_{02}$, $X_{02}$
+:::idea Bring all to one side and add.
 :::step Refer $R_2$.
 $0.02 \times 100 = 2\ \Omega$
 :::step Refer $X_2$.
@@ -123,12 +126,14 @@ $4 + 4 = 8\ \Omega$
 $4 \div 100 = 0.04\ \Omega$
 $8 \div 100 = 0.08\ \Omega$
 :::answer $\ans{R_{01} = 4\ \Omega,\ X_{01} = 8\ \Omega;\ R_{02} = 0.04\ \Omega,\ X_{02} = 0.08\ \Omega}$
+:::remember **R₀₁ = R₁ + a²R₂.** Same for X.
 ```
 
 ```example Worked example 3: a load seen through the equivalent circuit
 The transformer of worked example 2 has a $\given{4\ \Omega}$ resistive load on its 200 V side and $\given{2000\ \text{V}}$ on its HV side. Using the approximate circuit (shunt branch ignored), find the secondary terminal voltage.
 :::given $R_{01} = 4\ \Omega$, $X_{01} = 8\ \Omega$, $Z_L = 4\ \Omega$ on the LV side, $V_1 = 2000$ V
 :::find $V_2$
+:::idea Seen from the HV side the load is 400 Ω. Then it is one series circuit. At the end go back over the ratio.
 :::step Refer the load to the HV side. $\fx{Z_L' = Z_L \times 100}$
 $4 \times 100 = 400\ \Omega$
 :::step Total resistance in the loop.
@@ -144,6 +149,7 @@ $4.950 \times 400 = 1980$ V
 :::step Back to the LV side: divide by 10.
 $1980 \div 10 = 198$ V
 :::answer $\ans{V_2 \approx 198\ \text{V}}$ (instead of 200 V at no load). Sense check: the resistive drop is $4.95 \times 4 \approx 20$ V on the HV side, i.e. 1 %: the loss of 2 V on the LV side ✓.
+:::remember **Refer, solve, refer back.**
 ```
 
 ## Per-unit (percentage) drops
@@ -165,6 +171,7 @@ And why is it the same on both sides? $I_{FL}$ changes by the turns ratio one wa
 The transformer of worked example 2 is rated $\given{20\ \text{kVA}}$, 2000/200 V. Find $\varepsilon_r$, $\varepsilon_x$, $\varepsilon_z$ and the full-load copper loss.
 :::given $S = 20$ kVA, $V_1 = 2000$ V, $R_{01} = 4\ \Omega$, $X_{01} = 8\ \Omega$
 :::find $\varepsilon_r$, $\varepsilon_x$, $\varepsilon_z$, $P_{cu,FL}$
+:::idea Drops as a share of the rated voltage are the same on both sides. And pu resistance is also the full-load copper loss in pu.
 :::step Full-load HV current. $\fx{I_{FL} = S/V_1}$
 $20\,000 \div 2000 = 10$ A
 :::step $\fx{\varepsilon_r = I_{FL}R_{01}/V_1}$
@@ -179,6 +186,7 @@ $\sqrt{0.0020} = 0.0447$
 :::step Copper loss. $\fx{I_{FL}^2R_{01}}$
 $10^2 \times 4 = 400$ W
 :::answer $\ans{\varepsilon_r = 2\ \%,\ \varepsilon_x = 4\ \%,\ \varepsilon_z = 4.47\ \%,\ P_{cu,FL} = 400\ \text{W}}$. Check: $400/20\,000 = 2\ \%$ = $\varepsilon_r$ ✓. (We use this transformer again in lesson 5.)
+:::remember **ε_r = P_cu/S.**
 ```
 
 ```remember
@@ -233,6 +241,7 @@ This is the leakage inductance seen from the primary with the secondary shorted,
 A transformer has $L_1 = \given{500\ \text{mH}}$, $L_2 = \given{200\ \text{mH}}$ and $M = \given{240\ \text{mH}}$. Find the inductance seen by the source when the secondary is shorted (winding resistances neglected).
 :::given $L_1 = 500$ mH, $L_2 = 200$ mH, $M = 240$ mH
 :::find $L_{eff}$
+:::idea The shorted secondary works against the flux and takes most of it away. What is left is leakage.
 :::step Square $M$.
 $240^2 = 57\,600$
 :::step Divide by $L_2$. $\fx{M^2/L_2}$
@@ -240,6 +249,7 @@ $57\,600 \div 200 = 288$ mH
 :::step Subtract from $L_1$. $\fx{L_{eff} = L_1 - M^2/L_2}$
 $500 - 288 = 212$ mH
 :::answer $\ans{L_{eff} = 212\ \text{mH}}$. Check with $k$: $L_1L_2 = 100\,000$, $\sqrt{100\,000} = 316.2$, $k = 240/316.2 = 0.759$, $k^2 = 0.576$, and $500 \times (1 - 0.576) = 212$ ✓.
+:::remember **L₁ − M²/L₂ = L₁(1 − k²).**
 ```
 
 ## Why the flux falls slightly with load

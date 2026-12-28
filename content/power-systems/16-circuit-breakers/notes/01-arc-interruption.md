@@ -71,6 +71,7 @@ The average form is the peak ($2V_m$) divided by the time to reach it ($\pi\sqrt
 The inductance up to the breaker is $\given{L = 6\ \text{mH}}$ and the stray capacitance is $\given{C = 0.01\ \mu\text{F}}$. Find the natural frequency of the restriking voltage.
 :::given $L = 6$ mH, $C = 0.01\ \mu$F
 :::find $f_n$
+:::idea When the arc goes out, the energy swings between the line's L and the small C, very quickly.
 :::step Product $LC$
 $6\times10^{-3}\times0.01\times10^{-6} = 6\times10^{-11}$
 :::step $\sqrt{LC}$
@@ -78,12 +79,14 @@ $7.75\times10^{-6}$ s
 :::step $f_n = 1/(2\pi\sqrt{LC})$
 $\dfrac{1}{2\pi\times7.75\times10^{-6}} = 20.5$ kHz
 :::answer $\ans{f_n \approx 20.5\ \text{kHz}}$
+:::remember **f = 1/(2π√(LC)).**
 ```
 
 ```example Peak TRV and RRRV
 Use the same $\given{L = 6\ \text{mH}}$ and $\given{C = 0.01\ \mu\text{F}}$ on a $\given{132\ \text{kV}}$ system. Find the peak restriking voltage, the time to reach it, and the average and maximum RRRV.
 :::given $\sqrt{LC} = 7.75\ \mu$s, 132 kV line
 :::find peak TRV, time, RRRV
+:::idea The voltage swings over its goal and reaches twice the peak. How steeply it climbs decides whether the arc comes back.
 :::step Peak phase voltage $V_m = 132\times\sqrt2/\sqrt3$
 $107.8$ kV
 :::step Peak TRV $= 2V_m$
@@ -95,6 +98,7 @@ $8.87$ kV/µs
 :::step Maximum RRRV $= V_m/\sqrt{LC} = 107.8/7.75$
 $13.9$ kV/µs
 :::answer $\ans{215.6\ \text{kV in } 24.3\ \mu\text{s};\ \text{RRRV } 8.9\ \text{(average)},\ 13.9\ \text{kV}/\mu\text{s (max)}}$
+:::remember **TRV = 2V_m, after π√(LC).** Phase peak!
 ```
 
 **Resistance switching** tames the TRV: a resistor connected across the contacts damps the $LC$ ringing, so the voltage rises more slowly and overshoots less. With $R = \frac12\sqrt{L/C}$ the ringing is critically damped and the overshoot disappears. For the circuit above, $\sqrt{L/C} = \sqrt{6\times10^{-3}/10^{-8}} = 775\ \Omega$, so $R \approx 387\ \Omega$.
@@ -118,6 +122,7 @@ Because $L$ (a transformer's magnetising inductance) is large and $C$ is small, 
 A breaker chops a magnetising current of $\given{2\ \text{A}}$. The magnetising inductance is $\given{10\ \text{H}}$ and the stray capacitance $\given{0.01\ \mu\text{F}}$. Find the voltage across the contacts.
 :::given $i = 2$ A, $L = 10$ H, $C = 0.01\ \mu$F
 :::find $V$
+:::idea The current is cut off before zero. Its energy in the coil has nowhere to go but into the tiny C.
 :::step $L/C = 10/10^{-8}$
 $10^9\ \Omega^2$
 :::step $\sqrt{L/C}$
@@ -125,6 +130,7 @@ $31\,623\ \Omega$
 :::step $V = 2\times31\,623$
 $63.2$ kV
 :::answer $\ans{V \approx 63\ \text{kV}}$ from just 2 A
+:::remember **½Li² = ½CV² → V = i√(L/C).** Cure: opening resistor.
 ```
 
 ![Current chopping: the current is forced to zero early and the inductor's energy rings into C](fig:c-ps16-chop)

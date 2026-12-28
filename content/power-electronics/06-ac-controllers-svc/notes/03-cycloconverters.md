@@ -22,12 +22,14 @@ A **cycloconverter** (also called a **frequency changer**) converts ac at one fr
 Thyristor circuits that directly convert polyphase ac voltage from one frequency to another frequency.
 :::find
 Their name.
+:::idea From AC straight to AC of a lower frequency, with no DC between.
 :::step Direct means
 ac in, ac out, no dc link in between
 :::step Which converter changes the frequency in one stage?
 not an ac voltage controller (same frequency), not a rectifier or inverter (each has dc on one side)
 :::answer
 **Cycloconverters.**
+:::remember **Cycloconverter.**
 ```
 
 ## The single-phase midpoint cycloconverter
@@ -59,12 +61,14 @@ output period $= n \times$ (supply period), so $f_o = \dfrac{f_s}{n}$.
 A single-phase midpoint cycloconverter on a 50 Hz supply passes 4 positive half cycles, then 4 negative half cycles, again and again.
 :::find
 The output frequency.
+:::idea Count the supply humps in one output wave.
 :::step One output cycle
 $4 + 4 = 8$ supply half cycles $= 4$ supply cycles
 :::step Time
 $4 \times 20$ ms $= 80$ ms
 :::answer
 $f_o = 1/0.08 = $ **12.5 Hz** ($= 50/4$).
+:::remember **f_o = f/(humps per output half).**
 ```
 
 ## Making a smooth output: varying the firing angle
@@ -93,6 +97,7 @@ Two more facts follow from this picture:
 Each group of a cycloconverter gives $V_{d0} = 300$ V average at $\alpha = 0$. The wanted output has a peak of 150 V.
 :::find
 The firing angle at the output peak, and at the output's zero crossing.
+:::idea The firing angle moves so that the average follows a sine.
 :::step Ratio
 $r = 150/300 = 0.5$
 :::step At the peak
@@ -101,6 +106,7 @@ $\cos\alpha = 0.5 \times 1 = 0.5$, so $\alpha = 60°$
 $\cos\alpha = 0$, so $\alpha = 90°$
 :::answer
 **60° at the peak, 90° at the zero.** Between them $\alpha$ moves smoothly, following $\cos\alpha = 0.5\sin\omega_ot$.
+:::remember **cos α = r sin ω_ot. Zero output: 90°.**
 ```
 
 ### Three-phase cycloconverters
@@ -117,6 +123,7 @@ That large number of thyristors, plus the poor input power factor, is why cycloc
 A three-phase to three-phase cycloconverter made of six-pulse bridge groups.
 :::find
 The number of thyristors.
+:::idea Each output phase needs a plus group and a minus group.
 :::step One group
 a three-phase bridge: 6 thyristors
 :::step One output phase
@@ -125,6 +132,7 @@ P group + N group: $6 + 6 = 12$
 $3 \times 12 = 36$
 :::answer
 **36 thyristors** (18 with three-pulse groups).
+:::remember **6 × 2 × 3 = 36; three-pulse: 18.**
 ```
 
 ## Where cycloconverters are used
@@ -141,6 +149,7 @@ So cement and ball mills, rolling mills, mine winders and ship propellers (gearl
 The choices: voltage source inverter-fed ac drives, current source inverter-fed ac drives, dual converter-fed dc drives, cycloconverter-fed ac drives.
 :::find
 The most suitable for low-speed, high-power, reversible operation.
+:::idea It is good just where others are weak: slow, strong, both directions.
 :::step Low speed
 needs a low output frequency: a cycloconverter's natural range
 :::step High power
@@ -149,6 +158,7 @@ thyristors with natural commutation are the largest, cheapest switches; no dc li
 the P and N groups give both directions of current and power
 :::answer
 **Cycloconverter-fed ac drives.** (A dual converter-fed dc drive is also reversible, but a dc motor of many megawatts needs a commutator, which limits its size and speed.)
+:::remember **Mills, ship drives.**
 ```
 
 ```example Worked example 6: what a four-quadrant chopper cannot be
@@ -156,6 +166,7 @@ the P and N groups give both directions of current and power
 A four-quadrant chopper (an H-bridge of four switches fed from dc).
 :::find
 Which of these it cannot work as: a one-quadrant chopper, a cycloconverter, an inverter, a bidirectional rectifier.
+:::idea A cycloconverter needs AC at the input, but a chopper is fed with DC.
 :::step One-quadrant chopper
 use only one switch and one diode of the bridge: yes
 :::step Inverter
@@ -166,6 +177,7 @@ with an ac source on the bridge side, the same bridge passes power from ac to dc
 needs an **ac input** and gives ac at a new frequency with no dc link; a chopper works from a dc input
 :::answer
 **A cycloconverter.**
+:::remember **Look at the input first.**
 ```
 
 ## How the exam asks it

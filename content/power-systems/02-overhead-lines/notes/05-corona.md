@@ -72,33 +72,39 @@ $$\delta = \frac{b}{76}\times\frac{298}{273 + t} = \frac{3.92\,b}{273 + t}$$
 A line has a corona loss of 1 kW/km per phase at 50 Hz. Find the loss at 60 Hz, all else the same.
 :::given $\given{P_{50} = 1\ \text{kW/km/phase}}$
 :::find $P_{60}$
+:::idea Each half cycle the air glows a little. More cycles, more loss, and the 25 is from Peek's tests.
 :::step Peek: loss $\propto (f + 25)$.
 $\dfrac{P_{60}}{P_{50}} = \dfrac{60 + 25}{50 + 25} = \dfrac{85}{75}$
 :::step Multiply.
 $P_{60} = 1 \times 1.133$
 :::answer $\ans{P_{60} \approx 1.13\ \text{kW/km per phase}}$
+:::remember **P ∝ (f + 25).**
 ```
 
 ```example Worked example 2: critical disruptive voltage
 A three-phase line has conductors of radius 1 cm placed 100 cm apart (equilateral). Take $m_0 = 0.9$, $\delta = 1$ and $\ln 100 = 4.6$. Find the critical disruptive line voltage.
 :::given $\given{r = 1\ \text{cm}},\ \given{d = 100\ \text{cm}},\ \given{m_0 = 0.9},\ \given{\delta = 1}$
 :::find $V_d$ (line value)
+:::idea The field is strongest at the wire's skin. When it breaks the air there, corona starts.
 :::step Phase value.
 $V_d = 0.9 \times 21.1 \times 1 \times 1 \times \ln 100 = 18.99 \times 4.6 \approx 87.4\ \text{kV}$
 :::step Line value $= \sqrt3 \times$ phase value.
 $\sqrt3 \times 87.4 \approx 151\ \text{kV}$
 :::answer $\ans{V_{d,\text{line}} \approx 151\ \text{kV}}$
+:::remember **V_d = 21.1·m₀δ·r·ln(d/r), phase rms, r in cm.**
 ```
 
 ```example Worked example 3: the same line in the hills
 The line of example 2 is built at a hill site where the pressure is 65 cm of mercury and the temperature is 15 °C.
 :::given $\given{b = 65\ \text{cm}},\ \given{t = 15\ ^\circ\text{C}}$
 :::find $\delta$ and the new $V_d$ (line value)
+:::idea Up in the hills the air is thinner and breaks sooner.
 :::step Air density factor.
 $\delta = \dfrac{3.92 \times 65}{273 + 15} = \dfrac{254.8}{288} = 0.885$
 :::step $V_d$ is proportional to $\delta$.
 $151 \times 0.885 \approx 134\ \text{kV}$
 :::answer $\ans{\delta \approx 0.885}$, so corona now starts at about $\ans{134\ \text{kV}}$ instead of 151 kV. Thin air is why hill lines need fatter conductors.
+:::remember **δ = 3.92b/(273 + t); V_d ∝ δ.**
 ```
 
 ## How big should the conductor be?
@@ -116,6 +122,7 @@ In real lines $r$ is a centimetre or two and $d$ is several metres, so $r \ll d/
 Spacing 100 cm. Compare $r = 0.5$ cm with $r = 1$ cm ($\ln 200 = 5.30$, $\ln 100 = 4.61$).
 :::find
 How much $V_d$ rises.
+:::idea A thick wire has a gentle curve and so a weaker field at its skin.
 :::step $r \ln(d/r)$ for the thin wire
 $0.5 \times 5.30 = 2.65$
 :::step $r \ln(d/r)$ for the thick wire
@@ -124,6 +131,7 @@ $1 \times 4.61 = 4.61$
 4.61 / 2.65 = 1.74
 :::answer
 Doubling the radius raises the corona starting voltage by about **74%**. This is why EHV lines use thick ACSR, hollow conductors and bundles.
+:::remember **V_d ∝ r ln(d/r). So bundles.**
 ```
 
 ```remember

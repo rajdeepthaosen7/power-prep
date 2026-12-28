@@ -46,12 +46,14 @@ $|X|$ unchanged; the phase gets an extra $-\omega t_0$ (a straight line of slope
 $x(t) = 1$ for $0 < t < 2$, 0 otherwise.
 :::find
 $X(\omega)$ using the shift rule.
+:::idea Moving in time changes only the angles.
 :::step It is the centred pulse of width 2 (topic 1: $\dfrac{2\sin\omega}{\omega}$) moved right by
 $t_0 = 1$
 :::step Multiply by $e^{-j\omega t_0}$
 $\ans{X(\omega) = e^{-j\omega}\dfrac{2\sin\omega}{\omega}}$
 :::answer
 Same magnitude $\left|\dfrac{2\sin\omega}{\omega}\right|$ as the centred pulse, extra phase $-\omega$. Check: $X(0) = 2$ = area ✓.
+:::remember **e^(−jωt₀); the size stays.**
 ```
 
 ## 3. Time reversal and conjugation
@@ -113,12 +115,14 @@ Any real signal is an even part plus an odd part. So the even part makes the rea
 $f(t) = +\tfrac12$ for $0 < t < T/2$, $-\tfrac12$ for $-T/2 < t < 0$, 0 elsewhere.
 :::find
 The nature of $F(\omega)$, and $F(\omega)$ itself.
+:::idea Real and odd in time: only sines, so purely imaginary.
 :::step Real, and $f(-t) = -f(t)$
 real and odd, so $F$ is imaginary and odd
 :::step Check: $F = -2j\displaystyle\int_0^{T/2}\tfrac12\sin\omega t\,dt = -j\left[\dfrac{-\cos\omega t}{\omega}\right]_0^{T/2}$
 $-j\,\dfrac{1 - \cos(\omega T/2)}{\omega}$
 :::answer
 $F(\omega) = -j\,\dfrac{1 - \cos(\omega T/2)}{\omega}$: **imaginary and odd** (change $\omega$ to $-\omega$ and it changes sign) ✓.
+:::remember **Odd ↔ imaginary, odd.**
 ```
 
 ```example Mirror-image spectra (GATE 2016)
@@ -126,6 +130,7 @@ $F(\omega) = -j\,\dfrac{1 - \cos(\omega T/2)}{\omega}$: **imaginary and odd** (c
 $X_1(\omega)$ is real-valued but **not** mirror-symmetric about $\omega = 0$, and $X_2(\omega) = X_1(-\omega)$ (the mirror image of $X_1$).
 :::find
 Are $x_1$, $x_2$ real? Is $x_1(t)x_2(t)$ real?
+:::idea If the picture is not a mirror image, the signal cannot be real.
 :::step A real signal needs $X(-\omega) = X^*(\omega)$; for a real-valued plot that means a mirror-symmetric plot. $X_1$ is not
 $x_1(t)$ is **complex**; likewise $x_2(t)$
 :::step Conjugation rule: $x_1^*(t) \leftrightarrow X_1^*(-\omega)$; $X_1$ is real-valued, so this is
@@ -136,6 +141,7 @@ $x_2(t) = x_1^*(t)$
 $x_1x_2 = x_1x_1^* = |x_1(t)|^2$
 :::answer
 $x_1$ and $x_2$ are complex, but their product $|x_1|^2$ is **real** (and never negative).
+:::remember **x₂ = x₁*, and x·x* = |x|² is real.**
 ```
 
 ```example x(t) + x(−t)
@@ -143,6 +149,7 @@ $x_1$ and $x_2$ are complex, but their product $|x_1|^2$ is **real** (and never 
 $x(t) = 1$ for $0 < t < 1$, 0 otherwise.
 :::find
 The transform of $y(t) = x(t) + x(-t)$.
+:::idea Turn round in time, turn round in frequency.
 :::step $X(\omega) = \displaystyle\int_0^1e^{-j\omega t}dt$
 $\dfrac{1 - e^{-j\omega}}{j\omega}$
 :::step Reversal: $X(-\omega)$, put $-\omega$ for $\omega$
@@ -151,6 +158,7 @@ $\dfrac{1 - e^{j\omega}}{-j\omega} = \dfrac{e^{j\omega} - 1}{j\omega}$
 $\dfrac{e^{j\omega} - e^{-j\omega}}{j\omega} = \dfrac{2j\sin\omega}{j\omega}$
 :::answer
 $Y(\omega) = \dfrac{2\sin\omega}{\omega}$. Sense check: $x(t) + x(-t)$ is just the centred pulse $|t| < 1$, whose transform we found in topic 1 ✓. It is real because $y$ is even.
+:::remember **x(−t) ↔ X(−ω).**
 ```
 
 ## 5. Time scaling: squeeze in time, stretch in frequency
@@ -177,6 +185,7 @@ $|a| > 1$: the signal is squeezed, the spectrum is **stretched** (wider) and **l
 $e^{-|t|} \leftrightarrow \dfrac{2}{1 + \omega^2}$ (topic 1, $a = 1$).
 :::find
 The transform of $e^{-3|t|}$ by scaling, and check it against Pair 3.
+:::idea Faster in time, wider and lower in frequency.
 :::step $e^{-3|t|} = x(3t)$, so $a = 3$: $\dfrac13X\!\left(\dfrac{\omega}{3}\right)$
 $\dfrac13\cdot\dfrac{2}{1 + \omega^2/9}$
 :::step Multiply top and bottom by 9
@@ -185,6 +194,7 @@ $\dfrac13\cdot\dfrac{18}{9 + \omega^2}$
 $\ans{\dfrac{6}{9 + \omega^2}}$
 :::answer
 $\dfrac{6}{9 + \omega^2}$, the same as Pair 3 with $a = 3$: $\dfrac{2a}{a^2 + \omega^2}$ ✓.
+:::remember **x(at) ↔ (1/|a|)X(ω/a).**
 ```
 
 ## 6. Frequency shift
@@ -204,12 +214,14 @@ The whole spectrum slides to the right by $\omega_0$. Compare with the time shif
 $x(t) = e^{j10t}$ for $|t| < 1$, 0 otherwise.
 :::find
 $X(\omega)$.
+:::idea A tone lifts the whole spectrum up to its place.
 :::step It is $e^{j10t}$ times the pulse $|t| < 1$, whose transform is
 $\dfrac{2\sin\omega}{\omega}$
 :::step Shift right by $\omega_0 = 10$: put $\omega - 10$ for $\omega$
 $\ans{X(\omega) = \dfrac{2\sin(\omega - 10)}{\omega - 10}}$
 :::answer
 A sinc centred at $\omega = 10$ instead of 0, with peak 2 there. Sense check: the burst "contains" mostly the frequency 10 rad/s ✓.
+:::remember **e^(jω₀t)x ↔ X(ω − ω₀).**
 ```
 
 ## 7. Modulation: moving a spectrum up the band
@@ -233,12 +245,14 @@ Two copies of the spectrum, at $+\omega_0$ and $-\omega_0$, each at **half** hei
 A signal band-limited to 5 kHz is multiplied by $\cos(2000\pi t)$.
 :::find
 The maximum frequency in the product.
+:::idea The spectrum is copied to both sides of the carrier.
 :::step $\cos(2000\pi t) = \cos(2\pi\times1000\,t)$
 carrier $f_0 = 1$ kHz
 :::step The spectrum $-5$ to $+5$ kHz is copied, centred at $\pm1$ kHz; the right copy spans
 $1 - 5 = -4$ to $1 + 5 = 6$ kHz
 :::answer
 **6 kHz**. Sense check: the highest frequency after modulation is the carrier plus the highest frequency of the signal.
+:::remember **Highest = carrier + band.**
 ```
 
 ## 8. Differentiation in time
@@ -260,6 +274,7 @@ This has exactly the form of an inverse transform, with $j\omega X(\omega)$ in p
 $x(t) = 1$ for $|t| < 1$, so $X = \dfrac{2\sin\omega}{\omega}$.
 :::find
 The transform of $dx/dt$ two ways.
+:::idea Each derivative multiplies by jω. Fast things are lifted.
 :::step By the rule: $j\omega\cdot\dfrac{2\sin\omega}{\omega}$
 $2j\sin\omega$
 :::step Directly: $dx/dt$ is a jump up at $t = -1$ and down at $t = +1$
@@ -270,6 +285,7 @@ $e^{j\omega} - e^{-j\omega}$
 $2j\sin\omega$
 :::answer
 Both ways give $2j\sin\omega$ ✓. (The same check on the step: $j\omega\left[\pi\delta(\omega) + \dfrac{1}{j\omega}\right] = 0 + 1 = 1$, the transform of $\delta(t) = du/dt$ ✓, because $\omega\delta(\omega) = 0$.)
+:::remember **Jumps become impulses.**
 ```
 
 ```example Even signal and its derivative (GATE 2014)
@@ -277,12 +293,14 @@ Both ways give $2j\sin\omega$ ✓. (The same check on the step: $j\omega\left[\p
 $x(t)$ is real and even; $y(t) = dx/dt$.
 :::find
 The nature of $X(\omega)$ and $Y(\omega)$.
+:::idea j times real is imaginary.
 :::step Real and even
 $X(\omega)$ real and even
 :::step $Y = j\omega X$: $j$ × (real)
 $Y(\omega)$ imaginary
 :::answer
 $X$ is real, $Y$ is imaginary (and odd). It agrees with symmetry: the derivative of an even signal is odd.
+:::remember **Derivative turns even into odd.**
 ```
 
 ## 9. Multiplication by $t$ (differentiation in frequency)
@@ -305,6 +323,7 @@ The slope rule is the first line with $\omega = 0$ put in. For an even $x$, $t\,
 $e^{-at}u(t) \leftrightarrow \dfrac{1}{a + j\omega}$.
 :::find
 The transform of $t\,e^{-at}u(t)$.
+:::idea A factor t is a derivative in frequency.
 :::step Write $\dfrac{1}{a + j\omega} = (a + j\omega)^{-1}$; differentiate (chain rule, inner derivative $j$)
 $\dfrac{dX}{d\omega} = -j(a + j\omega)^{-2}$
 :::step Multiply by $j$
@@ -313,6 +332,7 @@ $j\cdot(-j)(a + j\omega)^{-2}$
 $\ans{\dfrac{1}{(a + j\omega)^2}}$
 :::answer
 $t\,e^{-at}u(t) \leftrightarrow \dfrac{1}{(a + j\omega)^2}$. Check: $X(0) = 1/a^2$, and the area $\int_0^\infty te^{-at}dt = 1/a^2$ ✓.
+:::remember **te^(−at)u ↔ 1/(a + jω)².**
 ```
 
 ```example Reading x(t) back (GATE 2017 type)
@@ -320,6 +340,7 @@ $t\,e^{-at}u(t) \leftrightarrow \dfrac{1}{(a + j\omega)^2}$. Check: $X(0) = 1/a^
 $X(\omega) = \dfrac{1}{(10 + j\omega)^2}$.
 :::find
 $\ln x(t)$ at $t = 1$.
+:::idea See the square and think of the t.
 :::step From the pair above with $a = 10$
 $x(t) = t\,e^{-10t}u(t)$
 :::step At $t = 1$
@@ -328,6 +349,7 @@ $x(1) = 1\times e^{-10}$
 $\ln e^{-10} = -10$
 :::answer
 $\ln x(1) = -10$.
+:::remember **ln(te^(−10t)) at 1 = −10.**
 ```
 
 ```example Slope at ω = 0 (GATE 2024)
@@ -335,12 +357,14 @@ $\ln x(1) = -10$.
 $x(t) = e^{-t^4}\cos t$ for all $t$.
 :::find
 $\dfrac{dX}{d\omega}$ at $\omega = 0$.
+:::idea An even signal has a flat top at ω = 0.
 :::step $e^{-t^4}$ is even, $\cos t$ is even; even × even
 $x(t)$ is even
 :::step Slope rule: $-j\displaystyle\int t\,x(t)\,dt$; $t\,x(t)$ is odd
 the integral is 0
 :::answer
 **0.0**. No need to find $X(\omega)$ (it has no simple form): symmetry settles it.
+:::remember **Even x → slope 0.**
 ```
 
 ```example Even signal with dF/dω = −ωF (GATE 2019)
@@ -348,6 +372,7 @@ the integral is 0
 $f(t)$ is even, $F(0) = 1$, and $\dfrac{dF}{d\omega} = -\omega F(\omega)$.
 :::find
 $f(0)$.
+:::idea The bell curve is its own transform.
 :::step Try $F = e^{-\omega^2/2}$: its derivative is $-\omega e^{-\omega^2/2}$, and $F(0) = 1$
 $F(\omega) = e^{-\omega^2/2}$ (a bell curve)
 :::step $f(0) = \dfrac{1}{2\pi}\displaystyle\int F\,d\omega$; the bell-curve area is a standard result
@@ -356,6 +381,7 @@ $\displaystyle\int_{-\infty}^{\infty}e^{-\omega^2/2}d\omega = \sqrt{2\pi} = 2.50
 $2.507/6.283 = 0.399$
 :::answer
 $f(0) = \dfrac{1}{\sqrt{2\pi}} \approx 0.4$, which is **less than 1**.
+:::remember **f(0) = area of F/2π.**
 ```
 
 ## 10. Convolution becomes multiplication
@@ -384,12 +410,14 @@ The messy flip-and-slide in time becomes a simple product in frequency. This is 
 $x(t) = 1$ for $|t| < 1$. Convolving $x$ with itself gives a triangle of height 2 at $t = 0$ falling to 0 at $t = \pm2$ (the overlap of two width-2 boxes is $2 - |t|$).
 :::find
 The transform of the triangle.
+:::idea A triangle is box times box, slid.
 :::step $X(\omega) = \dfrac{2\sin\omega}{\omega}$; convolution → product
 $X(\omega)\cdot X(\omega)$
 :::step Square
 $\ans{\dfrac{4\sin^2\omega}{\omega^2}}$
 :::answer
 Triangle ↔ $\dfrac{4\sin^2\omega}{\omega^2}$. Check: at $\omega = 0$ it is 4, and the triangle's area is $\tfrac12\times4\times2 = 4$ ✓. It is never negative: a sinc squared.
+:::remember **Convolution in time = product in frequency.**
 ```
 
 ```example Scaled pulses convolved (GATE 2014)
@@ -397,6 +425,7 @@ Triangle ↔ $\dfrac{4\sin^2\omega}{\omega^2}$. Check: at $\omega = 0$ it is 4, 
 $x(t) = 1$ for $|t| < 1$, $X(\omega) = \dfrac{2\sin\omega}{\omega}$; $y(t) = x(2t) * x(t/2)$.
 :::find
 $Y(\omega)$.
+:::idea Scale each one first, then multiply.
 :::step $x(2t)$: $a = 2$, so $\dfrac12X(\omega/2) = \dfrac12\cdot\dfrac{2\sin(\omega/2)}{\omega/2}$
 $\dfrac{2\sin(\omega/2)}{\omega}$
 :::step $x(t/2)$: $a = \tfrac12$, so $2X(2\omega) = 2\cdot\dfrac{2\sin2\omega}{2\omega}$
@@ -405,6 +434,7 @@ $\dfrac{2\sin2\omega}{\omega}$
 $\ans{\dfrac{4}{\omega^2}\sin\dfrac\omega2\sin2\omega}$
 :::answer
 $Y(\omega) = \dfrac{4}{\omega^2}\sin\left(\dfrac\omega2\right)\sin(2\omega)$. Check: $x(2t)$ has area 1 and $x(t/2)$ has area 4, so $Y(0)$ should be $1\times4 = 4$; and $\dfrac{4}{\omega^2}\cdot\dfrac{\omega}{2}\cdot2\omega = 4$ ✓.
+:::remember **Check at ω = 0: areas multiply.**
 ```
 
 **Integration, as a bonus.** The running integral $\displaystyle\int_{-\infty}^{t}x(\tau)d\tau$ is the convolution $x * u$, because $u(t - \tau)$ is 1 exactly for $\tau < t$. So its transform is $X(\omega)\left[\pi\delta(\omega) + \dfrac{1}{j\omega}\right] = \dfrac{X(\omega)}{j\omega} + \pi X(0)\delta(\omega)$ (an impulse only picks the value at $\omega = 0$). Integration is the opposite of differentiation: it divides by $j\omega$ and so **weakens** high frequencies.
@@ -438,12 +468,14 @@ We derived it in topic 1 by swapping the names $t$ and $\omega$ in the inverse f
 $e^{-|t|} \leftrightarrow \dfrac{2}{1 + \omega^2}$.
 :::find
 The transform of $\dfrac{2}{1 + t^2}$.
+:::idea Time and frequency change their roles.
 :::step Here $X(t) = \dfrac{2}{1 + t^2}$, so its transform is $2\pi x(-\omega)$ with $x(t) = e^{-|t|}$
 $2\pi e^{-|-\omega|}$
 :::step $|-\omega| = |\omega|$
 $\ans{2\pi e^{-|\omega|}}$
 :::answer
 $\dfrac{2}{1 + t^2} \leftrightarrow 2\pi e^{-|\omega|}$. Check: area under $\dfrac{2}{1 + t^2}$ is $2\pi$ (using $\int\dfrac{dt}{1 + t^2} = \pi$), and the spectrum at $\omega = 0$ is $2\pi$ ✓.
+:::remember **X(t) ↔ 2πx(−ω).**
 ```
 
 ## 13. The two area rules
@@ -462,12 +494,14 @@ These two lines answer many questions without doing any transform at all.
 $x(t) = 1$ for $-3 < t < 1$, 0 elsewhere.
 :::find
 $\displaystyle\int_{-\infty}^{\infty}X(\omega)\,d\omega$.
+:::idea The area of the spectrum is only the value at t = 0.
 :::step Area rule: $\int X\,d\omega = 2\pi x(0)$; $t = 0$ lies inside the pulse
 $x(0) = 1$
 :::step Multiply
 $2\pi\times1 = 2\pi$
 :::answer
 $2\pi \approx 6.28$. No need to find $X(\omega)$ at all.
+:::remember **∫X dω = 2πx(0).**
 ```
 
 ```example h(0) from a product of trig terms (GATE type)
@@ -475,6 +509,7 @@ $2\pi \approx 6.28$. No need to find $X(\omega)$ at all.
 $H(\omega) = \dfrac{2\cos\omega\,\sin2\omega}{\omega}$.
 :::find
 $h(0)$.
+:::idea Break up the product, and two boxes come out.
 :::step Product to sum: $2\sin A\cos B = \sin(A + B) + \sin(A - B)$, $A = 2\omega$, $B = \omega$
 $2\sin2\omega\cos\omega = \sin3\omega + \sin\omega$
 :::step So
@@ -485,6 +520,7 @@ $A = \tfrac12$, on $|t| < 3$ and on $|t| < 1$
 $h(0) = \tfrac12 + \tfrac12$
 :::answer
 $h(0) = 1$. Second way: each term has area $\pi$ (a standard integral, $\int\frac{\sin c\omega}{\omega}d\omega = \pi$), so $h(0) = \dfrac{\pi + \pi}{2\pi} = 1$ ✓.
+:::remember **At t = 0 add the heights.**
 ```
 
 **Largest value of $|X(\omega)|$.** If $x(t) \ge 0$ everywhere, then $|X(\omega)| = \left|\int x\,e^{-j\omega t}dt\right| \le \int x\,|e^{-j\omega t}|dt = \int x\,dt = X(0)$, because a sum of arrows pointing different ways is never longer than all of them laid end to end. So for a signal that is never negative, **the maximum of $|X|$ is at $\omega = 0$ and equals the area**. Example: $x(t) = 1 - t$ for $0 \le t \le 1$ (a ramp down) has area $\tfrac12$, so $|X|_{max} = 0.5$.
@@ -514,6 +550,7 @@ It is like counting the money in a bank by adding up each customer's balance, or
 $x(t) = e^{-at}u(t)$, $X = \dfrac{1}{a + j\omega}$.
 :::find
 $E$ in time and in frequency; and the share of energy below $\omega = a$.
+:::idea Energy is the same, counted in time or in frequency.
 :::step Time: $\displaystyle\int_0^\infty e^{-2at}dt$
 $\dfrac{1}{2a}$
 :::step Frequency: $|X|^2 = \dfrac{1}{a^2 + \omega^2}$ and $\displaystyle\int_{-\infty}^{\infty}\frac{d\omega}{a^2 + \omega^2} = \frac1a\left[\tan^{-1}\frac\omega a\right]_{-\infty}^{\infty}$
@@ -526,6 +563,7 @@ $\dfrac1a\cdot\dfrac{\pi}{2}$
 $\dfrac{1}{4a}$
 :::answer
 $E = \dfrac{1}{2a}$ both ways, and the band below $\omega = a$ holds $\dfrac{1}{4a}$, which is **half** the energy.
+:::remember **∫|x|²dt = (1/2π)∫|X|²dω.**
 ```
 
 ```example Energy that is easy only in frequency
@@ -533,12 +571,14 @@ $E = \dfrac{1}{2a}$ both ways, and the band below $\omega = a$ holds $\dfrac{1}{
 $x(t) = \dfrac{\sin Wt}{\pi t}$ with $W = 100\pi$ rad/s.
 :::find
 Its energy.
+:::idea Take the side where it is a box.
 :::step Spectrum: a box of height 1 for $|\omega| < W$, so $|X|^2$ is the same box; its area
 $2W = 200\pi$
 :::step Divide by $2\pi$
 $E = \dfrac{200\pi}{2\pi} = 100$
 :::answer
 $E = W/\pi = 100$. The time integral of $\dfrac{\sin^2Wt}{\pi^2t^2}$ is hard; in frequency it is one multiplication.
+:::remember **E = W/π.**
 ```
 
 ## All the properties together, for revision

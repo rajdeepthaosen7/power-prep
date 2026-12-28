@@ -40,6 +40,7 @@ $$c_n = \sqrt{a_n^2 + b_n^2}\ \ (\text{amplitude of the } n\text{th harmonic}), 
 (i) $x(t) = 3 + 4\cos100t - 2\sin100t + 5\sin300t$. (ii) $y(t) = 4\sin^2(50t)$.
 :::find
 The Fourier coefficients of each.
+:::idea It is already a sum of sines, so just read it off.
 :::step (i) HCF of 100 and 300
 $\omega_0 = 100$ rad/s
 :::step (i) Compare with the series term by term
@@ -54,6 +55,7 @@ $y = 2 - 2\cos100t$
 $a_0 = 2,\ a_1 = -2$; all others 0
 :::answer
 When a signal is already a sum of sinusoids, its Fourier series is the signal itself: just read the coefficients. In (ii) the "fundamental" is 100 rad/s, not 50: $\sin^2$ halves the period (lesson 1).
+:::remember **Compare term by term; squares first into cos 2θ.**
 ```
 
 For a square wave or a triangle wave we cannot read them off. We need a way to **pull out** one coefficient at a time. That way rests on one beautiful fact: orthogonality.
@@ -129,6 +131,7 @@ Notice $a_0$ has $\tfrac{1}{T_0}$ but $a_n$ and $b_n$ have $\tfrac{2}{T_0}$. The
 $x(t) = +A$ for $0 < t < T_0/2$ and $-A$ for $T_0/2 < t < T_0$, repeating.
 :::find
 Its Fourier series.
+:::idea Multiply with the sine you look for and average. The plus and minus halves work together.
 :::step $a_0$: area of the first half
 $A\times\dfrac{T_0}{2}$
 :::step Area of the second half
@@ -158,6 +161,7 @@ $b_n = 0$
 :::answer
 $x(t) = \dfrac{4A}{\pi}\left(\sin\omega_0t + \dfrac13\sin3\omega_0t + \dfrac15\sin5\omega_0t + \cdots\right)$.
 Only odd harmonics; harmonic $n$ is $1/n$ of the fundamental. The fundamental, $4A/\pi = 1.27A$, is **taller** than the square wave itself; the higher harmonics pull the peaks back down to $A$.
+:::remember **Square: 4A/nπ, odd n only.**
 ```
 
 ## The exponential (complex) Fourier series
@@ -206,6 +210,7 @@ The size $|C_n| = \tfrac12\sqrt{a_n^2 + b_n^2} = c_n/2$: each harmonic's amplitu
 The square wave above: $a_0 = 0$, $a_n = 0$, $b_n = \dfrac{4A}{n\pi}$ for odd $n$.
 :::find
 $C_n$, its size and its angle.
+:::idea Two turning arrows make one sine; each has half the size.
 :::step $C_n = \dfrac{a_n - jb_n}{2}$ for odd $n$
 $C_n = \dfrac{0 - j\,\dfrac{4A}{n\pi}}{2}$
 :::step Simplify
@@ -218,6 +223,7 @@ $-90^\circ$ for $n > 0$
 $+j\dfrac{2A}{n\pi}$, angle $+90^\circ$
 :::answer
 $C_n = \dfrac{2A}{jn\pi}$ for odd $n$, zero for even $n$ (including $C_0$). Sizes $0.64A, 0.21A, 0.13A, \dots$ on each side.
+:::remember **C_n = (a_n − jb_n)/2.**
 ```
 
 ### The rectangular pulse train, directly from the integral
@@ -247,6 +253,7 @@ The coefficients follow a $\sin x/x$ ("sinc") shape. $C_n = 0$ whenever $n\,d$ i
 $A = 1$ V, $d = \tau/T_0 = 1/4$.
 :::find
 $C_0$ to $C_4$.
+:::idea The shorter the pulse, the wider its spectrum.
 :::step $C_0 = A\,d$
 $C_0 = 1\times\dfrac14 = 0.25$ V
 :::step $C_n = d\cdot\dfrac{\sin(n\pi/4)}{n\pi/4}$; the $d$ and the $1/4$ cancel
@@ -261,6 +268,7 @@ $C_3 = 0.707/9.425 = 0.075$ V
 $C_4 = \ans{0}$
 :::answer
 0.25, 0.225, 0.159, 0.075, 0 V. Sense check: $C_0 = 0.25$ V is the average of a 1 V pulse that is on a quarter of the time ✓. The pulse is even, so every $C_n$ is real (no sines).
+:::remember **C_n = A sin(nπd)/(nπ); zero when nd is whole.**
 ```
 
 ## When does the series exist, and what does it converge to?
@@ -340,6 +348,7 @@ Think of a bank account split into separate pockets. The total money is the sum 
 $x(t) = 3 + 4\sin\omega_0t$.
 :::find
 The RMS value.
+:::idea Each tone heats on its own.
 :::step DC power
 $3^2 = 9$
 :::step Fundamental power, peak$^2/2$
@@ -350,6 +359,7 @@ $P = 9 + 8 = 17$
 $\ans{\sqrt{17} = 4.12}$
 :::answer
 4.12. A common mistake is $\sqrt{3^2 + 4^2} = 5$, which forgets that a sine's power is peak$^2/2$, not peak$^2$.
+:::remember **DC squared, sines half of the peak squared.**
 ```
 
 ```example How much power is in the fundamental of a square wave?
@@ -357,6 +367,7 @@ $\ans{\sqrt{17} = 4.12}$
 A $\pm A$ square wave: $c_n = \dfrac{4A}{n\pi}$ for odd $n$.
 :::find
 The share of the total power in the fundamental, and in harmonics up to the 5th.
+:::idea Most of the square wave's power is in its first sine.
 :::step Total power: $x^2 = A^2$ all the time
 $P = A^2$
 :::step Fundamental: $c_1^2/2 = \dfrac{16A^2}{\pi^2}\cdot\dfrac12$
@@ -369,6 +380,7 @@ $0.032A^2$
 $0.811 + 0.090 + 0.032 = 0.933$
 :::answer
 The fundamental alone carries **81 %** of the power; up to the 5th harmonic, 93 %. Sense check: if all odd harmonics are added, Parseval needs $\dfrac{8A^2}{\pi^2}\left(1 + \dfrac19 + \dfrac1{25} + \cdots\right) = A^2$, which holds because $1 + \tfrac19 + \tfrac1{25} + \cdots = \tfrac{\pi^2}{8}$ ✓.
+:::remember **81 %, 9 %, 3 %.**
 ```
 
 ```example Parseval in the two-sided form
@@ -376,6 +388,7 @@ The fundamental alone carries **81 %** of the power; up to the 5th harmonic, 93 
 $x(t) = 2 + 6\cos\omega_0t$.
 :::find
 $P$ both ways.
+:::idea The two-sided form has each tone twice, left and right.
 :::step Trig form: $a_0^2 + a_1^2/2$
 $4 + 36/2 = 22$
 :::step Exponential: $C_0 = 2$, and $C_{\pm1} = a_1/2$
@@ -384,6 +397,7 @@ $C_{\pm1} = 3$
 $4 + 9 + 9 = 22$
 :::answer
 $P = 22$ both ways ✓. Forgetting the line at $-1$ (giving 13) is the usual slip.
+:::remember **P = Σ|C_n|² over all n, also the negative ones.**
 ```
 
 ## Line spectra: the picture of a periodic signal

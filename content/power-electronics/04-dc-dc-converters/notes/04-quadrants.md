@@ -40,12 +40,14 @@ A switch and a diode can each carry current one way only. So the circuit decides
 Choppers of type A, C, D and E.
 :::find
 Which can work with both output voltage and current negative.
+:::idea Draw the cross of V and I and mark where each type can stand.
 :::step Negative V and negative I
 that is quadrant III
 :::step Which classes reach it
 A: I only; C: I and II; D: I and IV; E: all four
 :::answer
 **Type E.**
+:::remember **A: I. B: II. C: I, II. D: I, IV. E: all four.**
 ```
 
 ## Reading a two-switch leg
@@ -64,6 +66,7 @@ So the leg behaves exactly like a class A buck, and the gate signal of the lower
 A 20 V source feeds a leg of $S_1$ (with diode $D_1$, + rail to the middle point) and $S_2$ (with diode $D_2$, middle point to the − rail). A 5 A constant current source draws current from the middle point to the − rail. In each 10 µs period, $S_1$ is gated from 0 to 3 µs and $S_2$ from 5 to 8 µs.
 :::find
 The average voltage across the 5 A source.
+:::idea First the current's direction; it says whether transistor or diode conducts.
 :::step Which way does the current flow?
 out of the middle point, so only $S_1$ or $D_2$ can carry it
 :::step 0 to 3 µs
@@ -74,6 +77,7 @@ the current freewheels through $D_2$: 0 V ($S_2$'s gate pulse changes nothing)
 $20 \times 3/10$
 :::answer
 **6 V.**
+:::remember **The leg: top part → V, bottom part → 0.**
 ```
 
 ## How the exam asks it

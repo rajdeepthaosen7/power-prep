@@ -35,6 +35,7 @@ So you never need to "derive" Y-bus in an exam. You build it **by inspection**: 
 Lines: $\given{1\text{-}2:\ j0.1}$, $\given{1\text{-}3:\ j0.2}$, $\given{2\text{-}3:\ j0.25}$ pu. Line 1-2 has total charging admittance $\given{j0.04}$ pu. Build $Y_{bus}$.
 :::given three lines; charging only on line 1-2
 :::find all entries of $Y_{bus}$
+:::idea The diagonal: everything that is tied to the bus. Off the diagonal: what lies between two buses, with minus.
 :::step Series admittances $y = 1/(jX)$
 $y_{12} = -j10,\ y_{13} = -j5,\ y_{23} = -j4$
 :::step Half the charging at each end of line 1-2
@@ -48,6 +49,7 @@ $-j5 - j4 = -j9$
 :::step $\fx{Y_{ik} = -y_{ik}}$
 $Y_{12} = j10,\ Y_{13} = j5,\ Y_{23} = j4$
 :::answer $\ans{Y_{bus} = \begin{bmatrix}-j14.98 & j10 & j5\\ j10 & -j13.98 & j4\\ j5 & j4 & -j9\end{bmatrix}}$
+:::remember **Y_ii = Σy, Y_ik = −y_ik.**
 ```
 
 **What an entry means physically.** Put $V_1 = 1$ and short buses 2 and 3 to ground ($V_2 = V_3 = 0$). Then $\mathbf I = \mathbf Y_{bus}\mathbf V$ gives $I_1 = Y_{11}$ and $I_2 = Y_{21}$. So $Y_{11}$ is the current you must push into bus 1 to raise it by 1 V with every other bus held at zero (the admittance "looking into" bus 1). $Y_{21}$ is the current then injected at bus 2. It is **negative**, because current actually flows out of bus 2 down its short. That is the reason for the minus sign on every off-diagonal entry.
@@ -56,6 +58,7 @@ $Y_{12} = j10,\ Y_{13} = j5,\ Y_{23} = j4$
 Two identical lines join buses 1 and 2, and $\given{Y_{bus} = \begin{bmatrix}-j8 & j20\\ j20 & -j8\end{bmatrix}}$. Find the series reactance of each line.
 :::given two identical parallel lines; $Y_{12} = j20$, $Y_{11} = -j8$
 :::find $X$ of each line
+:::idea Side by side the admittances add.
 :::step Each line's $y = 1/(jX) = -j/X$; two in parallel
 $Y_{12} = -(y + y) = j2/X$
 :::step Set $j2/X = j20$
@@ -63,6 +66,7 @@ $X = 0.1$ pu
 :::step Shunt check: $Y_{11} - (\text{series part})$
 $-j8 - (-j20) = j12$ (total line charging at bus 1)
 :::answer $\ans{X = 0.1\ \text{pu per line}}$
+:::remember **Y₁₂ = −(sum of the lines between).**
 ```
 
 ## Why Y-bus is symmetric and sparse
@@ -86,11 +90,13 @@ $N$ = buses, $b$ = branches joining different pairs of buses.
 A $\given{1000\times1000}$ Y-bus has $\given{8000}$ non-zero elements. Find the number of branches.
 :::given $N = 1000$, non-zero = 8000
 :::find $b$
+:::idea Each line gives two entries, above and below the diagonal; each bus gives one.
 :::step $\fx{8000 = N + 2b}$
 $2b = 8000 - 1000 = 7000$
 :::step Divide by 2
 $b = 3500$
 :::answer $\ans{3500\ \text{branches}}$
+:::remember **non-zero = N + 2b.**
 ```
 
 **Why $Z_{bus}$ is full.** $Z_{bus} = Y_{bus}^{-1}$ answers the opposite question: inject 1 A at one bus, how much does the voltage rise **everywhere**? In a connected grid every bus feels it a little, through some chain of lines. So every entry of $Z_{bus}$ is non-zero. $Z_{bus}$ is full; it is used in fault studies, where we need the voltage at all buses for a current at one.

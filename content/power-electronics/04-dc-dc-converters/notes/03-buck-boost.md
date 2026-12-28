@@ -33,12 +33,14 @@ The **Ćuk** converter has the same ratio $D/(1 - D)$ and also reverses the outp
 A buck-boost converter must hold $|V_o| = 48$ V while its input $V_{DC}$ varies from 32 V to 72 V. Ideal parts, continuous current.
 :::find
 The range of duty ratio.
+:::idea It can go up or down, all by D. The hardest case is the lowest input.
 :::step $D = |V_o|/(V_s + |V_o|)$ at 32 V
 $48/80 = 3/5$
 :::step At 72 V
 $48/120 = 2/5$
 :::answer
 $2/5 \le D \le 3/5$. (A higher input needs a smaller $D$.)
+:::remember **D = V_o/(V_s + V_o). D = ½: equal.**
 ```
 
 ## Currents and voltage stress
@@ -65,6 +67,7 @@ $$I_L = \frac{I_o}{1 - D} = I_s + I_o \qquad I_s = DI_L \qquad V_{sw,max} = V_{D
 A buck-boost from 20 V: 1 mH, switch at 25 kHz with duty 0.75, capacitor 100 µF, load 10 Ω.
 :::find
 The average inductor current.
+:::idea The coil feeds the load only in the off time, so it must carry much more.
 :::step Output
 $|V_o| = 20 \times 0.75/0.25 = 60$ V
 :::step Load current
@@ -73,6 +76,7 @@ $60/10 = 6$ A
 $6/(1 - 0.75)$
 :::answer
 **24 A.** (Check: $I_s = 0.75 \times 24 = 18$ A, $20 \times 18 = 360$ W $= 60 \times 6$.)
+:::remember **I_L = I_o/(1 − D) = I_s + I_o.**
 ```
 
 ```example Worked example 3: peak voltage across the switch
@@ -80,6 +84,7 @@ $6/(1 - 0.75)$
 A buck-boost converts 24 V to 36 V for a 72 W load at 20 kHz with 2 mH and 1000 µF.
 :::find
 The peak voltage across the switch.
+:::idea With the switch off, one side sits at the input, the other at the negative output.
 :::step Switch off
 the switch node sits at $-36$ V, the source side at $+24$ V
 :::step Blocking voltage
@@ -88,6 +93,7 @@ $24 + 36$
 $I_o = 2$ A, $D = 36/60 = 0.6$, $\Delta V = 2 \times 0.6/(20\,000 \times 10^{-3}) = 0.06$ V: no
 :::answer
 **60 V.**
+:::remember **V_sw = V_s + |V_o|.**
 ```
 
 ```example Worked example 4: peak current from the source
@@ -95,6 +101,7 @@ $I_o = 2$ A, $D = 36/60 = 0.6$, $\Delta V = 2 \times 0.6/(20\,000 \times 10^{-3}
 A buck-boost from 50 V: $L = 0.6$ mH, switch at 10 kHz with duty 0.6, capacitor at 75 V (large), load 5 Ω.
 :::find
 The peak current drawn from the 50 V source.
+:::idea Average of the coil plus half its ripple.
 :::step Check the output
 $50 \times 0.6/0.4 = 75$ V, as shown
 :::step Average inductor current
@@ -105,6 +112,7 @@ $\Delta I = 50 \times 0.6 \times 10^{-4}/(0.6\times10^{-3}) = 5$ A
 $37.5 + 2.5$
 :::answer
 **40.0 A.**
+:::remember **ΔI = V_sDT/L.**
 ```
 
 ## Output voltage ripple
@@ -124,6 +132,7 @@ $$\Delta V_o = \frac{I_oD}{fC} = \frac{I_o\,T_{on}}{C}$$
 A buck-boost inductor current rises from 12 A to 16 A in 20 µs and falls back to 12 A in the next 30 µs, repeating. The output ripple is 1 V peak to peak.
 :::find
 The output capacitor (µF).
+:::idea While the switch is on the capacitor feeds the load alone.
 :::step Read the graph
 $T_{on} = 20$ µs, $T = 50$ µs, $D = 0.4$; average $I_L = 14$ A
 :::step Load current
@@ -132,6 +141,7 @@ $I_o = (1 - D)I_L = 0.6 \times 14 = 8.4$ A
 $C = I_oT_{on}/\Delta V_o = 8.4 \times 20\times10^{-6}/1$
 :::answer
 $C = 168$ **µF**.
+:::remember **C = I_oDT/ΔV.**
 ```
 
 ## When there is no steady state
@@ -154,6 +164,7 @@ Net change of inductor current in one cycle: $\Delta i = \dfrac{V_sDT - E(1 - D)
 A 50 V source, a 10 mH inductor and a MOSFET Q in a buck-boost cell. With Q off, the inductor current flows through diode D into a 50 V battery, so the inductor then sees −50 V. Q switches at 10 kHz, duty 0.6; the inductor starts at zero current.
 :::find
 The energy in the inductor at the end of 10 complete cycles (mJ).
+:::idea If the coil gets more than it gives, the current climbs step by step.
 :::step Period and times
 $T = 100\ \mu$s: on for 60 µs, off for 40 µs
 :::step Q on
@@ -166,6 +177,7 @@ $0.3 - 0.2 = 0.1$ A; the current never reaches zero, so after 10 cycles $i = 1$ 
 $\dfrac12 \times 10\times10^{-3} \times 1^2 = 5\times10^{-3}$ J
 :::answer
 **5.00 mJ.** (Balance would need $D = 0.5$; at $D = 0.6$ the current climbs by 0.1 A every cycle. Reading the battery the wrong way round gives $v_L = +50$ V in both states and 125 mJ.)
+:::remember **Net per cycle: (V_onT_on − V_offT_off)/L; energy ½LI².**
 ```
 
 ## How the exam asks it

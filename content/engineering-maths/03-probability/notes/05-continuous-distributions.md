@@ -13,29 +13,35 @@ For continuous random variables, GATE EE keeps coming back to three shapes: the 
 $X$ is uniform on $(-2, 6)$. Find $P(X > 1)$ and $E[X]$.
 :::given length of the interval $= 8$
 :::find $P(X > 1)$, $E[X]$
+:::idea The chance is only a length.
 :::step The piece from 1 to 6 has length 5.
 $P(X > 1) = \dfrac58$
 :::answer $\ans{P(X > 1) = 0.625, \; E[X] = \dfrac{-2 + 6}{2} = 2}$
+:::remember **Part ÷ whole.**
 ```
 
 ```example Worked example 2: the larger of two uniforms
 $X$ and $Y$ are independent and uniform on $(0, 2)$. Find $P(\max(X, Y) < 1.5)$.
 :::given $P(X < 1.5) = \dfrac{1.5}{2} = 0.75$, the same for $Y$
 :::find $P(\max < 1.5)$
+:::idea The larger is below only when both are.
 :::step The larger is below 1.5 only if both are.
 $0.75 \times 0.75$
 :::answer $\ans{P = 0.5625 = \tfrac{9}{16}}$
+:::remember **Multiply.**
 ```
 
 ```example Worked example 3: a pdf built from pieces
 $f(x) = 0.3$ for $0 < x < 2$ and $0.1$ for $2 < x < 6$ (0 elsewhere). Check it is a pdf and find $P(1 < X < 4)$.
 :::given two flat pieces
 :::find total area, then $P(1 < X < 4)$
+:::idea Areas of boxes.
 :::step Total area.
 $0.3 \times 2 + 0.1 \times 4 = 0.6 + 0.4 = 1$ (so it is a pdf)
 :::step Area from 1 to 4.
 $0.3 \times 1 + 0.1 \times 2 = 0.3 + 0.2$
 :::answer $\ans{P(1 < X < 4) = 0.5}$
+:::remember **Total must be 1.**
 ```
 
 ## Exponential distribution
@@ -53,18 +59,22 @@ $0.3 \times 1 + 0.1 \times 2 = 0.3 + 0.2$
 The life (in years) of a fan motor is exponential with mean 4 years. Find the chance that it lasts more than 2 years.
 :::given $\lambda = \dfrac14$
 :::find $P(X > 2)$
+:::idea Wear without memory.
 :::answer $\ans{P(X > 2) = e^{-2/4} = e^{-0.5} \approx 0.607}$
+:::remember **P(X > t) = e^(−t/mean).**
 ```
 
 ```example Worked example 5: a two-sided density
 $f(x) = a e^{-3|x|}$ for all $x$. Find $a$ and $P(X > 1)$.
 :::given area of each side $= \dfrac{a}{3}$
 :::find $a$, $P(X > 1)$
+:::idea Two equal halves; find the area of one.
 :::step Total area $= \dfrac{2a}{3} = 1$.
 $a = \dfrac32$
 :::step Right tail.
 $\displaystyle\int_1^\infty \tfrac32 e^{-3x}dx = \tfrac12 e^{-3}$
 :::answer $\ans{a = 1.5, \; P(X > 1) = \tfrac12 e^{-3} \approx 0.025}$
+:::remember **a = 3/2; each side has ½.**
 ```
 
 ## Normal (Gaussian) distribution
@@ -82,9 +92,11 @@ $\displaystyle\int_1^\infty \tfrac32 e^{-3x}dx = \tfrac12 e^{-3}$
 Resistor values are normal with mean 100 $\Omega$ and standard deviation 2 $\Omega$. About what fraction lies between 96 and 104 $\Omega$?
 :::given $\mu = 100$, $\sigma = 2$
 :::find $P(96 < X < 104)$
+:::idea How many standard deviations away?
 :::step 96 and 104 are $2\sigma$ below and above the mean.
 $z = \pm 2$
 :::answer $\ans{\text{about } 95\%}$
+:::remember **1σ: 68 %, 2σ: 95 %, 3σ: 99.7 %.**
 ```
 
 ```remember

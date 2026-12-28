@@ -30,10 +30,12 @@ $$\text{Safety factor} = \frac{\text{puncture strength}}{\text{flashover voltage
 A pin insulator flashes over at 80 kV. Its body punctures at 800 kV.
 :::find
 Safety factor.
+:::idea It is better if the spark goes outside over the surface than through the body. The body must hold much longer.
 :::step Puncture ÷ flashover
 800 / 80
 :::answer
 Safety factor = **10**. A surge would have to be ten times above the flashover level before it damaged the insulator itself.
+:::remember **Safety factor = puncture/flashover.**
 ```
 
 ## Why sheds, and why insulators fear moisture
@@ -94,6 +96,7 @@ The suspension string avoids all three. Every disc is the **same small standard 
 A 132 kV three-phase line; each disc is good for about 11 kV.
 :::find
 A rough number of discs per string.
+:::idea The string hangs between a phase and earth, so phase voltage. Then a few for safety.
 :::step A string sits between one phase and the earthed tower, so it sees the phase voltage
 $132 / \sqrt{3} = 76.2$ kV
 :::step Divide by the rating of one disc
@@ -102,6 +105,7 @@ $132 / \sqrt{3} = 76.2$ kV
 7 + 2 = 9
 :::answer
 About **9 discs**, which is what 132 kV strings in India commonly use. The same reasoning gives 13 to 14 discs at 220 kV and 23 to 24 at 400 kV.
+:::remember **132 kV: 76 kV/11 ≈ 7, + 2 = 9.**
 ```
 
 ```remember

@@ -176,6 +176,7 @@ Classify each, with the reason: (a) a geyser whose heater runs for a fixed 20 mi
 Four systems.
 :::find
 Open or closed loop, and why.
+:::idea Ask only this: does the result come back and change the input?
 :::step (a) Does the timer look at the water temperature?
 No. It switches off after 20 minutes whatever the temperature.
 open loop
@@ -190,6 +191,7 @@ closed loop
 :::answer
 (a) open, (b) closed, (c) open, (d) closed.
 Sense check: the float valve has no electronics, yet it is closed loop. Feedback means "the output affects the action", not "it has a computer".
+:::remember **Output is looked at → closed loop.** Electronics are not needed.
 ```
 
 ## How feedback fights a disturbance
@@ -212,6 +214,7 @@ Find $c$ in each case when a load $d = 2$ comes on.
 $c = 10u - d$; open loop $u = 1$; closed loop $u = 50(r - c)$; $d = 2$.
 :::find
 $c$ with the load, both ways.
+:::idea In open loop no one notices the load. In closed loop the error grows a little and the controller at once gives more.
 :::step Open loop, no load
 $c = 10\times1 - 0 = 10$
 :::step Open loop, load $d = 2$
@@ -233,6 +236,7 @@ $c = 5008/501 = 9.996$
 :::answer
 Open loop: 10 → 8 (20 % fall). Closed loop: 10 → 9.996 (0.04 % fall).
 Sense check: in the closed loop the disturbance was divided by 501, which is $1 + 10\times50$, "one plus the loop gain". You will meet this $1 + GH$ again and again in this chapter.
+:::remember **Disturbance ÷ (1 + GK).**
 ```
 
 The same numbers show the second big benefit: **insensitivity to changes in the plant**. Suppose the plant ages and its gain falls from 10 to 9.
@@ -243,6 +247,7 @@ Same system as Worked example 2, no load. The plant gain falls from 10 to 9 ($c 
 Plant $c = 9u$; open loop $u = 1$; closed loop $u = 50(r - c)$ with $r = 10.02$.
 :::find
 New $c$, and the per cent change.
+:::idea The same with a tired plant: the loop makes up for it.
 :::step Open loop
 $c = 9\times1 = 9$, a fall of 10 %
 :::step Closed loop: $c = 9\times50(r - c)$
@@ -254,6 +259,7 @@ $c = 4509/451 = 9.998$
 :::answer
 Open loop: 10 % change. Closed loop: 0.02 % change.
 Sense check: the closed loop cares about the plant gain only weakly, because the loop keeps correcting until the error is tiny. This is "reduced sensitivity" (topic 6 makes it exact).
+:::remember **Feedback: the plant hardly matters, H does.**
 ```
 
 ## Open loop vs closed loop: the table, with the reason for every row
@@ -685,6 +691,7 @@ A system obeys $\dfrac{dy}{dt} + 3y = 6x$, starting from rest. Write the equatio
 $y'' + 3y = 6x$, zero initial value, $x = u(t)$.
 :::find
 $Y(s)$, and the final value of $y$.
+:::idea Laplace turns "slope" into "times s". Then it is only school algebra.
 :::step Transform each term (derivative → multiply by $s$). $\fx{\mathcal{L}\{y''\} = sY}$
 $sY(s) + 3Y(s) = 6X(s)$
 :::step Take $Y$ out as a common factor.
@@ -698,6 +705,7 @@ $s \to 0$: $\dfrac{6}{3} = 2$
 :::answer
 $\ans{Y(s) = \dfrac{6}{s(s + 3)}}$, and $y$ settles at 2.
 **Sense check:** in steady state $y$ stops changing, so $y'' = 0$, and $3y = 6\times1$ gives $y = 2$ ✓.
+:::remember **d/dt → s, step → 1/s, end value → s·Y at s = 0.**
 ```
 
 ```example Worked example 2: transform of a damped signal
@@ -706,6 +714,7 @@ Find the Laplace transform of $f(t) = e^{-2t}(\sin 5t + \cos 5t)$ and its value 
 $a = 2$, $\omega = 5$.
 :::find
 $F(s)$ and $F(0)$.
+:::idea A damping e^(−at) only moves s to s + a.
 :::step Damped sine. $\fx{\frac{\omega}{(s + a)^2 + \omega^2}}$
 $\dfrac{5}{(s + 2)^2 + 25}$
 :::step Damped cosine. $\fx{\frac{s + a}{(s + a)^2 + \omega^2}}$
@@ -721,6 +730,7 @@ $F(0) = \dfrac{7}{29} \approx 0.241$
 :::answer
 $\ans{F(s) = \dfrac{s + 7}{(s + 2)^2 + 25},\ F(0) \approx 0.24}$
 $F(0) = \int_0^\infty f(t)\,dt$ (the weight is 1 when $s = 0$): the total area under $f$. If $f$ is the **impulse response** of a system, this area is its **DC gain** (topic 3).
+:::remember **sin: ω on top. cos: s + a on top.**
 ```
 
 ```example Worked example 3: a pulse built from two steps
@@ -729,6 +739,7 @@ A switch applies 1 V at $t = 0$ and removes it at $t = 2$ s. Find the transform 
 $f(t) = 1$ for $0 \le t < 2$, zero otherwise.
 :::find
 $F(s)$.
+:::idea Switch on, then switch on a minus two seconds later.
 :::step Write the pulse as a step minus a delayed step.
 $f(t) = u(t) - u(t - 2)$
 :::step Transform the step.
@@ -740,6 +751,7 @@ $F(s) = \dfrac{1 - e^{-2s}}{s}$
 :::answer
 $\ans{F(s) = \dfrac{1 - e^{-2s}}{s}}$
 Sense check: at $s \to 0$, $1 - e^{-2s} \approx 2s$, so $F \to 2$: the area of a 1 V, 2 s pulse is 2 ✓.
+:::remember **Delay T → e^(−sT).**
 ```
 
 ## Going back from $F(s)$ to $f(t)$: partial fractions
@@ -791,6 +803,7 @@ For $F(s) = \dfrac{10}{s(s + 5)}$ find $f(0^+)$ and $f(\infty)$. Then do the sam
 $F(s) = \dfrac{10}{s(s + 5)}$, $G(s) = \dfrac{4s + 1}{s^2 + 2s + 5}$.
 :::find
 Initial and final values.
+:::idea Small s tells the far end of time, large s the beginning.
 :::step $sF(s)$
 $s\times\dfrac{10}{s(s + 5)} = \dfrac{10}{s + 5}$
 :::step Final value: pole of $sF$ at $-5$ (left half), so the theorem holds. Put $s = 0$.
@@ -804,6 +817,7 @@ $\dfrac{4s^2}{s^2} = 4$
 :::answer
 $f(0^+) = 0$, $\ans{f(\infty) = 2}$; $\ans{g(0^+) = 4}$.
 Sense check: $F = \frac{10}{s(s+5)} = \frac2s - \frac{2}{s+5}$, so $f = 2 - 2e^{-5t}$: starts at 0, ends at 2 ✓.
+:::remember **Start: s → ∞. End: s → 0. Always of s·F.**
 ```
 
 ```example Worked example 5: the final value trap
@@ -812,6 +826,7 @@ Find the final value of $f(t)$ if $F(s) = \dfrac{5}{s(s - 2)}$.
 $F(s) = \dfrac{5}{s(s - 2)}$
 :::find
 $f(\infty)$, if it exists.
+:::idea The theorem gives a number even when the signal runs away. So look at the poles first.
 :::step Blind use of the theorem
 $sF = \dfrac{5}{s - 2} \to \dfrac{5}{-2} = -2.5$
 :::step Check the poles of $sF(s)$ first
@@ -822,6 +837,7 @@ $f(t) = -2.5 + 2.5e^{2t}$
 :::answer
 $f(t)$ grows without limit; there is **no** final value. The answer "−2.5" is wrong.
 Lesson: check the poles **before** using the final value theorem.
+:::remember **Only if all poles of sF lie on the left.**
 ```
 
 ## How the exam asks it
@@ -1011,6 +1027,7 @@ Find $\dfrac{Y(s)}{U(s)}$ for $\dfrac{d^2y}{dt^2} + 4\dfrac{dy}{dt} + 3y = \dfra
 The differential equation, zero initial conditions.
 :::find
 $G(s) = Y(s)/U(s)$.
+:::idea Put s for each d/dt and divide output by input.
 :::step Left side: $\fx{d/dt \to s,\ d^2/dt^2 \to s^2}$
 $s^2Y + 4sY + 3Y$
 $= (s^2 + 4s + 3)Y(s)$
@@ -1023,6 +1040,7 @@ $s^2 + 4s + 3 = (s + 1)(s + 3)$
 :::answer
 $\ans{G(s) = \dfrac{s + 5}{(s + 1)(s + 3)}}$
 Sense check: the **input** side of the equation becomes the **top**, the **output** side becomes the **bottom**.
+:::remember **Input side on top, output side below.**
 ```
 
 ## Getting $G(s)$ from a step response
@@ -1037,6 +1055,7 @@ A system at rest gives $y(t) = 1 - e^{-2t}$ for a unit step input. Find $G(s)$.
 $r(t) = u(t)$, $y(t) = 1 - e^{-2t}$.
 :::find
 $G(s) = Y(s)/R(s)$.
+:::idea The step has brought in a 1/s. Take it out again.
 :::step Transform the output term by term
 $Y(s) = \dfrac1s - \dfrac{1}{s + 2}$
 :::step Common denominator
@@ -1046,6 +1065,7 @@ $G(s) = s\times\dfrac{2}{s(s + 2)} = \dfrac{2}{s + 2}$
 :::answer
 $\ans{G(s) = \dfrac{2}{s + 2}}$
 **Trap:** the transfer function is **not** the transform of the step response; that would be $\frac{2}{s(s+2)}$. Divide by $\frac1s$ first.
+:::remember **G = s × (step response).**
 ```
 
 ```example Worked example 3: a step response that rises and falls
@@ -1054,6 +1074,7 @@ A system at rest answers a unit step with $y(t) = 2t\,e^{-2t}$. Find $G(s)$.
 $y(t) = 2t\,e^{-2t}$ for a unit step.
 :::find
 $G(s)$.
+:::idea An output that goes back to zero under a steady input has a zero at the origin.
 :::step Pair $t\,e^{-at} \to \dfrac{1}{(s + a)^2}$ with $a = 2$
 $Y(s) = \dfrac{2}{(s + 2)^2}$
 :::step Multiply by $s$
@@ -1061,6 +1082,7 @@ $G(s) = \dfrac{2s}{(s + 2)^2}$
 :::answer
 $\ans{G(s) = \dfrac{2s}{(s + 2)^2}}$
 Sense check: the output goes back to 0 although the input stays at 1. That needs DC gain $G(0) = 0$, and indeed the top has a factor $s$ ✓.
+:::remember **s on top: blocks DC.**
 ```
 
 ## Poles and zeros
@@ -1089,6 +1111,7 @@ For $G(s)H(s) = \dfrac{10(s + 2)}{s^2(s + 5)(s^2 + 2s + 2)}$ find the zeros, pol
 $G(s)H(s)$.
 :::find
 Zeros, poles, order, type.
+:::idea Top zero: zeros. Bottom zero: poles. Order counts all poles, type only those at the origin.
 :::step Zero: numerator $= 0$
 $s + 2 = 0 \Rightarrow s = -2$
 :::step Poles from $s^2$ and $(s + 5)$
@@ -1101,6 +1124,7 @@ $2 + 1 + 2 = 5$
 2
 :::answer
 $\ans{\text{zero } -2;\ \text{poles } 0, 0, -5, -1 \pm j;\ \text{order } 5;\ \text{type } 2}$
+:::remember **Type = number of 1/s.**
 ```
 
 **Order has a physical meaning:** it equals the number of independent energy stores. An RC circuit (one capacitor) is first order; an RLC circuit or a spring-mass-damper (two stores) is second order.
@@ -1135,6 +1159,7 @@ Find the poles of $\dfrac{d^2y}{dt^2} + 9y = 4r(t)$ and say what the response lo
 $y'''' + 9y = 4r$.
 :::find
 The poles and the type of response.
+:::idea No middle term means no damping: it swings for ever.
 :::step Characteristic equation (left side, $d/dt \to s$)
 $s^2 + 9 = 0$
 :::step Solve
@@ -1142,6 +1167,7 @@ $s^2 = -9$
 $s = \pm\sqrt{-9} = \pm j3$
 :::answer
 $\ans{s = \pm j3}$: on the $j\omega$ axis, so marginally stable, a steady oscillation at 3 rad/s (no damping term $\frac{dy}{dt}$, so nothing removes energy).
+:::remember **s² + ω² → ±jω.**
 ```
 
 ```example Worked example 6: closed-loop poles
@@ -1150,6 +1176,7 @@ A unity negative feedback system has open-loop $G(s) = \dfrac{8}{s(s + 6)}$. The
 $G(s) = \dfrac{8}{s(s + 6)}$, unity feedback.
 :::find
 Roots of $1 + G(s) = 0$.
+:::idea Feedback moves the poles.
 :::step Write $1 + G = 0$ over one denominator
 $\dfrac{s(s + 6) + 8}{s(s + 6)} = 0$
 :::step The top must be zero
@@ -1159,6 +1186,7 @@ $(s + 2)(s + 4) = 0$
 :::answer
 $\ans{s = -2,\ -4}$: both left half, stable.
 Notice: the open-loop poles were $0$ and $-6$. Feedback **moved** them. Closing a loop changes the poles, and that is the whole game of control design.
+:::remember **1 + G = 0: numerator + denominator = 0.**
 ```
 
 ### A quick stability test on the coefficients
@@ -1177,6 +1205,7 @@ Is $s^3 + s^2 + 2s + 8 = 0$ stable?
 All coefficients present and positive.
 :::find
 Whether it is really stable.
+:::idea For a cubic it is not enough that all signs are plus.
 :::step Try $s = -2$
 $(-8) + 4 + (-4) + 8 = 0$, so $(s + 2)$ is a factor
 :::step Divide out $(s + 2)$
@@ -1186,6 +1215,7 @@ $s = \dfrac{1 \pm \sqrt{1 - 16}}{2} = 0.5 \pm j1.94$
 :::answer
 Two poles at $+0.5 \pm j1.94$, in the right half: **unstable**, although every coefficient is positive.
 Sense check: the factor $s^2 - s + 4$ has a minus sign; it only "hid" when multiplied by $(s + 2)$.
+:::remember **s³ + as² + bs + c: also ab > c.** Here 2 < 8.
 ```
 
 ## DC gain: why it is $G(0)$
@@ -1210,6 +1240,7 @@ Find the DC gain of $G(s) = \dfrac{5(s + 2)}{s^2 + 4s + 8}$ and the settled outp
 $G(s) = \dfrac{5(s + 2)}{s^2 + 4s + 8}$, step height 3 V.
 :::find
 $G(0)$ and $c(\infty)$.
+:::idea A steady input means s = 0.
 :::step Check it settles: $s^2 + 4s + 8$ is second order with all coefficients positive
 stable
 :::step Top at $s = 0$
@@ -1222,6 +1253,7 @@ $G(0) = 10/8 = 1.25$
 $3\times1.25 = 3.75$ V
 :::answer
 $\ans{G(0) = 1.25,\ c(\infty) = 3.75\ \text{V}}$
+:::remember **DC gain = G(0); check stability first.**
 ```
 
 ## Minimum-phase and non-minimum-phase systems
@@ -1257,6 +1289,7 @@ For $G(s) = \dfrac{6(1 - s)}{(s + 2)(s + 3)}$ and a unit step input, find the st
 $Y(s) = G(s)\cdot\dfrac1s$.
 :::find
 $y(0^+)$ and $y''(0^+)$.
+:::idea A zero on the right makes the output start the wrong way, like a car that swings out before it turns.
 :::step Starting value (initial value theorem) $\fx{y(0^+) = \lim_{s\to\infty} sY}$
 $sY = G(s) = \dfrac{6(1 - s)}{(s + 2)(s + 3)} \to \dfrac{-6s}{s^2} \to 0$
 :::step The slope $y''$ has transform $sY - y(0) = sY = G(s)$. Its initial value:
@@ -1268,6 +1301,7 @@ $\dfrac{6\times1}{2\times3} = 1$
 :::answer
 Starts at 0 with slope $\ans{-6}$ (downwards), but ends at $+1$: it starts the wrong way.
 With $(1 + s)$ on top the slope would be $+6$: the right-half zero flips the start.
+:::remember **Non-minimum phase: first down, then up.**
 ```
 
 ## How the exam asks it
@@ -1523,6 +1557,7 @@ Show that a negative feedback loop gives $C/R = G/(1 + GH)$, and find the error 
 Forward block $G$, feedback block $H$, summing point $E = R - HC$.
 :::find
 $C/R$ and $E/R$.
+:::idea Go once round the loop and write what each point is. Then collect C.
 :::step Output of the forward block
 $C = G\,E$
 :::step Error from the summing point
@@ -1539,6 +1574,7 @@ $\dfrac{E}{R} = \dfrac{1}{G}\times\dfrac{G}{1 + GH} = \dfrac{1}{1 + GH}$
 :::answer
 $\ans{\dfrac{C}{R} = \dfrac{G}{1 + GH},\quad \dfrac{E}{R} = \dfrac{1}{1 + GH}}$
 **Memory aid:** "forward over one plus loop". With positive feedback the summing point adds, $E = R + HC$, and the same steps give $\frac{G}{1 - GH}$.
+:::remember **G/(1 + GH), error 1/(1 + GH).**
 ```
 
 ```formula
@@ -1559,6 +1595,7 @@ A forward path $G(s) = \dfrac{10}{s + 1}$ has negative feedback $H = 0.5$. Find 
 $G = \dfrac{10}{s + 1}$, $H = 0.5$.
 :::find
 $C/R$ and its value at $s = 0$.
+:::idea Put in, then clear the small fractions.
 :::step Loop gain
 $GH = \dfrac{10}{s + 1}\times0.5 = \dfrac{5}{s + 1}$
 :::step $1 + GH$ over one denominator
@@ -1570,6 +1607,7 @@ $\dfrac{10}{6} = 1.67$
 :::answer
 $\ans{\dfrac{C}{R} = \dfrac{10}{s + 6}}$, DC gain $\ans{1.67}$.
 Shortcut for the DC gain: $\dfrac{G(0)}{1 + G(0)H} = \dfrac{10}{1 + 5} = 1.67$ ✓. Notice the pole moved from $-1$ to $-6$: the closed loop is 6 times faster (topic 6).
+:::remember **DC short cut: G(0)/(1 + G(0)H).**
 ```
 
 ## Moving summing points and take-off points
@@ -1640,6 +1678,7 @@ In the diagram, $R$ goes through a summing point (+), block $G_1$, a second summ
 Forward $G_1G_2G_3$; loop through $H_2$: $G_2G_3H_2$; loop through $H_1$: $G_1G_2H_1$.
 :::find
 $C/R$.
+:::idea If two loops overlap, move one take-off point first.
 :::step The loops overlap ($G_2$ is in both), so move the $H_1$ take-off point from before $G_3$ to after it (Move 4: add $1/G_3$).
 feedback path 1 becomes $\dfrac{H_1}{G_3}$, taken from $C$
 :::step Close the inner loop ($G_2G_3$ with $H_2$).
@@ -1655,6 +1694,7 @@ $\dfrac{C}{R} = \dfrac{G_1G_2G_3}{1 + G_2G_3H_2 + G_1G_2H_1}$
 :::answer
 $\ans{\dfrac{C}{R} = \dfrac{G_1G_2G_3}{1 + G_1G_2H_1 + G_2G_3H_2}}$
 **Pattern to recognise:** forward product over (1 + sum of the loop gains) when every loop touches every other loop and the forward path. Mason''s formula (next topic) gives this in one line.
+:::remember **Touching loops: 1 + sum of the loop gains.**
 ```
 
 The diagram, and the same reduction drawn step by step:
@@ -1677,6 +1717,7 @@ Find $C/R$ for the diagram above.
 First summing point: $E = R - C$. Second summing point: $C = \dfrac{E}{s} + 2R$.
 :::find
 $C/R$.
+:::idea Write one equation for each summing point; that is always safe.
 :::step Put $E$ into the second equation
 $C = \dfrac{R - C}{s} + 2R$
 :::step Multiply every term by $s$
@@ -1687,6 +1728,7 @@ $C(s + 1) = R(1 + 2s)$
 :::answer
 $\ans{\dfrac{C}{R} = \dfrac{2s + 1}{s + 1}}$
 Sense checks: DC gain $= \frac11 = 1$ (the integrator inside the loop forces $C = R$ in steady state). At very high frequency $\frac{2s}{s} = 2$: only the feed-forward gain 2 gets through, since $\frac1s$ has died out ✓.
+:::remember **A direct path adds on top.**
 ```
 
 ```example Worked example 5: a loop inside a loop, with numbers
@@ -1695,6 +1737,7 @@ An inner loop has forward $\dfrac1s$ and negative feedback 3. It is in series wi
 Inner: $G = \dfrac1s$, $H = 3$. Series gain 5. Outer $H = 1$.
 :::find
 $C/R$.
+:::idea From the inside to the outside.
 :::step Inner loop
 $\dfrac{1/s}{1 + 3/s} = \dfrac{1}{s + 3}$
 :::step Series with 5
@@ -1705,6 +1748,7 @@ $\dfrac{5/(s + 3)}{1 + 5/(s + 3)}$
 $\dfrac{5}{s + 3 + 5} = \dfrac{5}{s + 8}$
 :::answer
 $\ans{\dfrac{C}{R} = \dfrac{5}{s + 8}}$. Close inner loops first; each loop just adds its loop gain into the denominator.
+:::remember **Each loop adds its gain to the bottom.**
 ```
 
 ## Several inputs: superposition
@@ -1729,6 +1773,7 @@ $G_1 = 10$ (a controller), $G_2 = \dfrac{1}{s + 1}$ (a plant). A unit step distu
 $G_1 = 10$, $G_2 = \dfrac{1}{s + 1}$, $D$ = unit step.
 :::find
 Steady-state effect of $D$ on $C$.
+:::idea Only what lies between disturbance and output stands on top.
 :::step Without feedback, $D$ passes through $G_2$ alone; its DC gain:
 $G_2(0) = 1$, so $C$ changes by 1
 :::step With feedback: DC value of $\dfrac{G_2}{1 + G_1G_2}$
@@ -1736,6 +1781,7 @@ $\dfrac{1}{1 + 10\times1} = \dfrac{1}{11} = 0.091$
 :::answer
 Without feedback the disturbance moves the output by 1; with feedback only by $\ans{0.091}$.
 A larger $G_1$ (the part **before** the disturbance) shrinks it further: this is disturbance rejection (topic 6).
+:::remember **C/D = G₂/(1 + G₁G₂).** A strong controller presses it down.
 ```
 
 ## How the exam asks it
@@ -2266,6 +2312,7 @@ Check Mason''s formula on a single negative feedback loop: $R \to$ node $E$ (gai
 One forward path, one loop.
 :::find
 $C/R$.
+:::idea Mason: all ways through over all loops.
 :::step Forward path $R \to E \to C$
 $P_1 = 1\times G = G$
 :::step Loop $E \to C \to E$
@@ -2278,6 +2325,7 @@ $\Delta_1 = 1$
 $T = \dfrac{P_1\Delta_1}{\Delta} = \dfrac{G}{1 + GH}$
 :::answer
 $\ans{T = \dfrac{G}{1 + GH}}$, the same as the block-diagram rule ✓.
+:::remember **T = ΣP_kΔ_k/Δ, Δ = 1 − loops.**
 ```
 
 ```example Worked example 2: two forward paths and four loops
@@ -2286,6 +2334,7 @@ Nodes in a row: $U \to n_1$ (gain 1), $n_1 \to n_2$ (gain $\tfrac1s$), $n_2 \to 
 Branches as listed (picture below).
 :::find
 $T = Y/U$.
+:::idea First list the ways, then the loops, then ask which loops do not touch.
 :::step Forward paths ($n_2 \to n_3$ can use either branch)
 $P_1 = 1\cdot\tfrac1s\cdot\tfrac1s\cdot1 = \tfrac{1}{s^2}$
 $P_2 = 1\cdot\tfrac1s\cdot2\cdot1 = \tfrac{2}{s}$
@@ -2308,6 +2357,7 @@ $T = \dfrac{1 + 2s}{7s^2 + 5s + 1}$
 :::answer
 $\ans{\dfrac{Y}{U} = \dfrac{2s + 1}{7s^2 + 5s + 1}}$
 **Check:** at $s \to 0$ (DC), $T \to 1$; the outer loop of gain $-1$ around the integrators forces $Y$ to follow $U$ in steady state ✓.
+:::remember **All touching: Δ = 1 − sum.**
 ```
 
 ![The signal flow graph of Worked example 2: U → n1 → n2 → n3 → Y with gains 1, 1/s, 1/s, 1; a parallel branch 2 from n2 to n3; feedback −3 from n3 to n2 and −1 from n3 to n1](fig:ct1-sfg-example)
@@ -2318,6 +2368,7 @@ An SFG has one forward path $P_1 = G_1G_2G_3G_4$ and three loops: $L_1 = -G_1H_1
 $P_1$, $L_1$, $L_2$, $L_3$; $L_1$ and $L_2$ non-touching (picture below).
 :::find
 $T$.
+:::idea Two loops that share no node also count as a product.
 :::step Sum of loop gains
 $L_1 + L_2 + L_3 = -G_1H_1 - G_3H_3 - G_2G_3H_2$
 :::step Pairs of non-touching loops: only $L_1L_2$
@@ -2330,6 +2381,7 @@ $T = \dfrac{G_1G_2G_3G_4}{\Delta}$
 :::answer
 $\ans{T = \dfrac{G_1G_2G_3G_4}{1 + G_1H_1 + G_3H_3 + G_2G_3H_2 + G_1G_3H_1H_3}}$
 Sense check: put $H_2 = 0$; the graph becomes two separate loops in series, and the answer becomes $\frac{G_1}{1 + G_1H_1}\cdot G_2\cdot\frac{G_3}{1 + G_3H_3}\cdot G_4$, which multiplies out to the same thing ✓.
+:::remember **+ product of non-touching pairs.**
 ```
 
 ![Signal flow graph with loop L1 = −G1H1 on nodes a, b, loop L2 = −G3H3 on nodes c, d, and loop L3 = −G2G3H2 on nodes b, c, d; L1 and L2 are non-touching, L3 touches both](fig:ct1-sfg-nontouching)
@@ -2340,6 +2392,7 @@ In the $\Delta_k$ picture above put $G_1 = 4$, $G_2 = \dfrac1s$, $H_1 = 2$, $G_3
 $P_1 = G_1G_2 = \dfrac4s$, $P_2 = G_3 = 1$, one loop $L_1 = -G_2H_1 = -\dfrac2s$.
 :::find
 $T$.
+:::idea The path that jumps over the loop keeps the loop in its own factor.
 :::step Determinant
 $\Delta = 1 - L_1 = 1 + \dfrac2s$
 :::step Path 1 touches the loop
@@ -2354,6 +2407,7 @@ $T = \dfrac{1 + 6/s}{1 + 2/s} = \dfrac{s + 6}{s + 2}$
 $\dfrac{4/s}{1 + 2/s} + 1 = \dfrac{4}{s + 2} + 1 = \dfrac{4 + s + 2}{s + 2} = \dfrac{s + 6}{s + 2}$ ✓
 :::answer
 $\ans{T = \dfrac{s + 6}{s + 2}}$. Forgetting $\Delta_2$ would give $\frac{s + 4}{s + 2}$, a classic wrong option.
+:::remember **Δ_k = Δ without the loops touched by path k.**
 ```
 
 ```watchout
@@ -2760,6 +2814,7 @@ An amplifier with $G = 100\,000$ has feedback $H = 0.01$ (set by two resistors).
 $G = 100\,000$, $H = 0.01$; then $G = 50\,000$.
 :::find
 $T$ in both cases.
+:::idea With much loop gain only the two resistors count.
 :::step Loop gain
 $GH = 100\,000\times0.01 = 1000$
 :::step Overall gain
@@ -2770,6 +2825,7 @@ $50\,000\times0.01 = 500$
 $T = \dfrac{50\,000}{501} = 99.80$
 :::answer
 $G$ fell by 50 %, but $T$ only moved from 99.90 to 99.80, a 0.1 % change. Both are close to $\frac1H = 100$.
+:::remember **T ≈ 1/H.**
 ```
 
 ## 2. Sensitivity: how much a part''s change shows in the output
@@ -2812,6 +2868,7 @@ An amplifier of gain $\given{200 \pm 20\%}$ is used with negative feedback of $\
 $G = 200$, change $\pm 20\%$; $H = 0.045$.
 :::find
 $T$ and its tolerance.
+:::idea The gain goes down ten times, and so does its error.
 :::step Loop gain
 $GH = 200\times0.045 = 9$
 :::step Overall gain. $\fx{T = G/(1 + GH)}$
@@ -2823,6 +2880,7 @@ $0.1\times20\% = 2\%$
 :::answer
 $\ans{T = 20 \pm 2\%}$
 **Exact check** with $G = 240$: $GH = 10.8$, $T = 240/11.8 = 20.34$, about $+1.7\%$. With $G = 160$: $GH = 7.2$, $T = 160/8.2 = 19.51$, about $-2.4\%$. The sensitivity method gives the middle of these, quickly. Gain fell 10 times, and so did the spread: that is the bargain feedback offers.
+:::remember **S = 1/(1 + GH).**
 ```
 
 ![Bars of the gain spread: open loop −20 % to +20 %; closed loop about −2.4 % to +1.7 %](fig:ct1-sens-bars)
@@ -2833,6 +2891,7 @@ A loop has $G = 50$ and $H = 0.18$. (a) Find $T$. (b) $G$ drifts down 20 %: how 
 $G = 50$, $H = 0.18$.
 :::find
 $T$, and the effect of each drift.
+:::idea The loop forgives errors in G but not in H.
 :::step Loop gain
 $GH = 50\times0.18 = 9$
 :::step (a) Overall gain
@@ -2848,6 +2907,7 @@ $-0.9\times(+1\%) = -0.9\%$
 :::answer
 (a) $\ans{T = 5}$; (b) about $-2\%$; (c) about $-0.9\%$.
 A 20 % fault in $G$ hurts less than a 1 % fault in $H$ hurts per per cent. Spend money on the **sensor**, not on the amplifier.
+:::remember **S_G = 1/(1 + GH), S_H ≈ −1.** Spend money on the sensor.
 ```
 
 ## 3. Disturbance rejection
@@ -2870,6 +2930,7 @@ A plant $G_2 = \dfrac{1}{s + 1}$ suffers a step load disturbance. We want its st
 $G_2 = \dfrac{1}{s + 1}$, $G_1 = K$, unit step $D$.
 :::find
 Least $K$ for at most 5 % of the open-loop upset.
+:::idea How many times weaker must the upset be?
 :::step Without feedback: steady effect $= G_2(0)$
 $\dfrac{1}{0 + 1} = 1$
 :::step With feedback: steady effect $= \dfrac{G_2(0)}{1 + K\,G_2(0)}$
@@ -2881,6 +2942,7 @@ $1 + K \ge 20$
 $K \ge 19$
 :::answer
 $\ans{K \ge 19}$. This is the bottom curve in the figure above.
+:::remember **1 + K ≥ 20.**
 ```
 
 ## 4. Bandwidth increases: the response gets faster
@@ -2930,6 +2992,7 @@ $G(s) = \dfrac{10}{s + 1}$ is put in a unity negative feedback loop. Compare the
 $G = \dfrac{10}{s + 1}$ ($K = 10$, $a = 1$), $H = 1$.
 :::find
 Closed-loop transfer function and its numbers.
+:::idea Feedback gives away gain and gets speed.
 :::step Loop formula
 $T = \dfrac{10/(s + 1)}{1 + 10/(s + 1)}$
 :::step Multiply top and bottom by $(s + 1)$
@@ -2943,6 +3006,7 @@ open loop $G(0) = 10$; closed loop $T(0) = \tfrac{10}{11} = 0.91$
 :::answer
 $\ans{\text{pole } -1 \to -11:\ 11 \text{ times faster; DC gain } 10 \to 0.91}$
 Check gain × bandwidth: $10\times1 = 10$ and $0.91\times11 = 10$ ✓.
+:::remember **Gain × bandwidth stays.**
 ```
 
 ## 5. Feedback changes stability, both ways
@@ -2981,6 +3045,7 @@ For $G = \dfrac{1}{s - 1}$ with a gain $K = 3$ in front and unity negative feedb
 $G = \dfrac{1}{s - 1}$, $K = 3$, $H = 1$.
 :::find
 Closed-loop pole and $c(\infty)$.
+:::idea Feedback can pull a runaway pole to the left, if the gain is large enough.
 :::step Closed loop
 $T = \dfrac{3}{s - 1 + 3} = \dfrac{3}{s + 2}$
 :::step Pole
@@ -2989,6 +3054,7 @@ $s = -2$: left half, stable
 $T(0) = \dfrac{3}{2} = 1.5$
 :::answer
 Pole at $\ans{-2}$; output settles at $\ans{1.5}$. With $K = 0.5$ the pole would be at $+0.5$: still unstable. Enough gain is needed.
+:::remember **s − 1 + K = 0: K > 1.**
 ```
 
 ## The cost side of the bargain
@@ -3189,6 +3255,7 @@ A mass $\given{M = 2}$ kg, damper $\given{B = 4}$ N·s/m and spring $\given{K = 
 $M = 2$, $B = 4$, $K = 8$; $F(s) = 16/s$.
 :::find
 $\find{x(\infty)}$ and the poles.
+:::idea At rest only the spring holds against the force.
 :::step Output transform
 $X(s) = \dfrac{16}{s(2s^2 + 4s + 8)}$
 :::step Final value theorem: multiply by $s$
@@ -3204,6 +3271,7 @@ $s = -1 \pm j\sqrt{3}$
 :::answer
 $\ans{x(\infty) = 2\ \text{m}}$; poles $\ans{-1 \pm j1.73}$ (left half-plane: it settles, with some swinging).
 **Sense check:** once the mass stops, only the spring holds back the push: $Kx = F$, so $x = 16/8 = 2$ m. The FVT was allowed because both poles are in the left half.
+:::remember **x = F/K.** M and B only shape the way.
 ```
 
 ## The rotational twin
@@ -3246,6 +3314,7 @@ A motor of inertia $\given{J_1 = 0.01}$ kg·m² drives a load of $\given{J_2 = 1
 $J_1 = 0.01$, $J_2 = 1$, $N_1 = 20$, $N_2 = 100$.
 :::find
 $\find{J_{eq}}$
+:::idea The load turns five times slower, and inertia counts with the square.
 :::step Gear ratio
 $n = 20/100 = 0.2$
 :::step Square it
@@ -3257,6 +3326,7 @@ $J_{eq} = 0.01 + 0.04 = 0.05$ kg·m²
 :::answer
 $\ans{J_{eq} = 0.05\ \text{kg·m}^2}$.
 **Sense check:** without gears the motor would feel 1.01 kg·m², about 20 times more. Gearing down makes a heavy load feel light, at the cost of turning it slowly.
+:::remember **J_eq = J₁ + (N₁/N₂)²J₂.**
 ```
 
 ## The series RLC circuit, from KVL
@@ -3314,6 +3384,7 @@ A mass $\given{M = 2}$ kg, damper $\given{B = 4}$ N·s/m and spring $\given{K = 
 $M = 2$, $B = 4$, $K = 8$
 :::find
 $\find{L,\ R,\ C}$ in each analogy.
+:::idea The same equation in other clothes.
 :::step F–V: mass → inductance, damper → resistance
 $L = 2$ H, $R = 4\ \Omega$
 :::step F–V: spring → elastance $1/C$
@@ -3331,6 +3402,7 @@ $2s^2 + 4s + 8$ ✓
 :::answer
 F–V: $\ans{L = 2\ \text{H},\ R = 4\ \Omega,\ C = 0.125\ \text{F}}$. F–I: $\ans{C = 2\ \text{F},\ R = 0.25\ \Omega,\ L = 0.125\ \text{H}}$.
 **Sense check:** the same equation means the same poles $-1 \pm j1.73$ as in Worked example 1, so both circuits swing and settle exactly like the mass.
+:::remember **F–V: M→L, B→R, K→1/C. F–I: M→C, B→1/R, K→1/L.**
 ```
 
 ## The liquid-level system: a tank with a valve
@@ -3361,6 +3433,7 @@ A tank of floor area $\given{2}$ m² drains through a valve with $\given{R = 5}$
 $C = 2$, $R = 5$, step $\Delta q_{in} = 0.1$.
 :::find
 $\find{\tau}$, $\find{h(\infty)}$, $\find{h(\tau)}$.
+:::idea A tank is a capacitor for water, the valve a resistor.
 :::step Time constant. $\fx{\tau = RC}$
 $\tau = 5\times2 = 10$ s
 :::step Final head. $\fx{h = Rq_{in}}$
@@ -3374,6 +3447,7 @@ $h = 0.316$ m
 :::answer
 $\ans{\tau = 10\ \text{s},\ h(\infty) = 0.5\ \text{m},\ h(10\ \text{s}) \approx 0.32\ \text{m}}$.
 **Sense check:** at the end the level stops changing, so outflow = inflow: $h/5 = 0.1$, $h = 0.5$ m. A wider tank would take longer but reach the same level.
+:::remember **τ = RC, h = R·q.**
 ```
 
 ## Two tanks in a row
@@ -3400,6 +3474,7 @@ Two tanks with $\given{C_1 = C_2 = 1}$ m² and $\given{R_1 = R_2 = 1}$ s/m² are
 $C_1 = C_2 = 1$, $R_1 = R_2 = 1$; $q = 0.2$ step.
 :::find
 $\find{H_2/Q}$, poles, $\find{h_2(\infty)}$.
+:::idea The second tank loads the first, as with two RC circuits.
 :::step $s^2$ term: $R_1C_1R_2C_2$
 $1\times1\times1\times1 = 1$
 :::step $s$ term: $R_1C_1 + R_2C_2 + R_2C_1$
@@ -3415,6 +3490,7 @@ $h_2(\infty) = 1\times0.2 = 0.2$ m
 :::answer
 $\ans{H_2/Q = 1/(s^2 + 3s + 1)}$; poles $\ans{-0.38,\ -2.62}$ (both real); $\ans{h_2(\infty) = 0.2\ \text{m}}$.
 **Sense check:** in steady state all inflow leaves through $R_2$, so $h_2 = R_2q = 0.2$ m. Real poles mean the level rises smoothly with no overshoot.
+:::remember **Middle term also has R₂C₁.** Never swings.
 ```
 
 That last point is general. A system made only of resistances and capacitances (tanks, pipes, ovens, walls) has **real poles** and never swings on its own. To swing, a system needs two **different kinds** of energy store that can pass energy back and forth, like mass and spring, or $L$ and $C$.
@@ -3919,6 +3995,7 @@ Two numbers describe a system at a glance. Both are counts of poles, but they co
 ```example Order and type
 :::given $\given{G(s) = \dfrac{10(s+2)}{s^2(s+5)(s+10)}}$, unity feedback ($H = 1$)
 :::find Order and type
+:::idea Order: the highest power of s below. Type: how many s stand free.
 :::step Multiply out the powers of $s$ in the denominator: $s^2\times s\times s$
 $s^4$ is the highest power, so 4 poles: $0, 0, -5, -10$
 :::step Count only the factors at the origin
@@ -3926,11 +4003,13 @@ $s^2$ → two poles at $s = 0$
 :::step The zero at $-2$ is in the numerator
 it does not count for order or type
 :::answer $\ans{\text{order } 4,\ \text{type } 2}$. Sense check: the picture above shows four crosses, two of them at the origin ✓.
+:::remember **Zeros do not count.**
 ```
 
 ```example Type is counted in the open loop
 :::given $\given{G(s) = \dfrac{4}{s(s+2)}}$, unity feedback
 :::find Type, and whether the closed loop has a pole at the origin
+:::idea In the closed loop the free s is no longer to be seen.
 :::step $G$ has one factor $s$ in the denominator
 type 1
 :::step Closed loop: $T = \dfrac{G}{1+G}$; multiply top and bottom by $s(s+2)$
@@ -3938,6 +4017,7 @@ $T(s) = \dfrac{4}{s(s+2) + 4} = \dfrac{4}{s^2 + 2s + 4}$
 :::step Put $s = 0$ in the denominator of $T$
 $0 + 0 + 4 = 4 \ne 0$, so no closed-loop pole at the origin
 :::answer $\ans{\text{type } 1}$, although $T(s)$ has no pole at $s = 0$. That is exactly why type is read from $G(s)H(s)$, never from $T(s)$.
+:::remember **Read the type from GH.**
 ```
 
 ## The final value: where the response ends up
@@ -3947,6 +4027,7 @@ $0 + 0 + 4 = 4 \ne 0$, so no closed-loop pole at the origin
 ```example Steady state of a differential equation
 :::given $\given{\ddot x + 6\dot x + 5x = 12(1 - e^{-2t})}$
 :::find $\find{x(\infty)}$
+:::idea At rest all derivatives are zero.
 :::step As $t \to \infty$, $e^{-2t} \to 0$, so the right side becomes
 $12\times(1 - 0) = 12$
 :::step In steady state $\ddot x = 0$ and $\dot x = 0$
@@ -3954,6 +4035,7 @@ $0 + 0 + 5x = 12$
 :::step Divide by 5
 $x = 12/5 = 2.4$
 :::answer $\ans{x(\infty) = 2.4}$. Check that a steady state exists: the roots of $s^2 + 6s + 5 = 0$ are $-1$ and $-5$, both in the left half, so the transient does die ✓.
+:::remember **5x = 12.** But check that it settles.
 ```
 
 **From a transfer function: the final value theorem.** Where does it come from? The Laplace transform of a derivative is
@@ -3976,6 +4058,7 @@ Here is the whole method on one system. It also shows a surprising effect: a zer
 ```example Output of a system with a zero in the right half
 :::given $\given{T(s) = \dfrac{2(s-1)}{(s+2)(s+1)}}$, unit step input
 :::find $\find{c(t)}$
+:::idea One term for each pole, each with its own e-function.
 :::step Output transform $C = T\cdot\dfrac1s$, split into one term per pole
 $C(s) = \dfrac{2(s-1)}{s(s+1)(s+2)} = \dfrac{k_1}{s} + \dfrac{k_2}{s+1} + \dfrac{k_3}{s+2}$
 :::step $k_1$: cover up $s$, put $s = 0$ in the rest
@@ -3987,6 +4070,7 @@ $\dfrac{2(-2-1)}{(-2)(-2+1)} = \dfrac{-6}{2} = -3$
 :::step Each term $\dfrac{k}{s+a}$ becomes $k\,e^{-at}$
 $c(t) = -1 + 4e^{-t} - 3e^{-2t}$
 :::answer $\ans{c(t) = -3e^{-2t} + 4e^{-t} - 1}$. Checks: $c(0) = -3 + 4 - 1 = 0$ ✓ (starts at rest); $c(\infty) = -1$ and $T(0) = \dfrac{2(-1)}{2\times1} = -1$ ✓.
+:::remember **Cover up, put in the pole. Check at t = 0 and ∞.**
 ```
 
 Now look at the curve. It ends at $-1$, but it **starts by going up**.
@@ -4366,6 +4450,7 @@ So to read $\tau$ from any first-order transfer function, find the pole and take
 ```example Derive the step response
 :::given $\given{T(s) = \dfrac{1}{\tau s + 1}}$, unit step $\given{R(s) = 1/s}$
 :::find $\find{c(t)}$
+:::idea It runs toward the goal, slower the nearer it is.
 :::step Output transform
 $C(s) = \dfrac{1}{s(\tau s + 1)}$
 :::step Write $\tau s + 1 = \tau(s + 1/\tau)$ so each factor is "$s$ + number"
@@ -4377,6 +4462,7 @@ $\dfrac{1/\tau}{-1/\tau} = -1$
 :::step So $C(s) = \dfrac1s - \dfrac{1}{s + 1/\tau}$; inverse transform term by term
 $c(t) = 1 - e^{-t/\tau}$
 :::answer $\ans{c(t) = 1 - e^{-t/\tau}}$; with gain $K$: $c(t) = K(1 - e^{-t/\tau})$. Checks: $c(0) = 1 - 1 = 0$ ✓; $c(\infty) = 1 = T(0)$ ✓.
+:::remember **1 − e^(−t/τ): 63 % after one τ.**
 ```
 
 The "1" is the steady state (from the step''s pole at 0); the $-e^{-t/\tau}$ is the transient (from the system''s pole at $-1/\tau$), exactly as in topic 1.
@@ -4442,6 +4528,7 @@ The gain $K$ changes **how high** the output goes, not **how fast**. Speed depen
 ```example 98 % time
 :::given $\given{T(s) = \dfrac{2}{s+1}}$
 :::find Approximate time to reach 98 % of the final value
+:::idea The gain only sets the height, the pole the time.
 :::step Pole at $-1$
 $\tau = 1/1 = 1$ s
 :::step 98 % means the 2 % band
@@ -4449,11 +4536,13 @@ $t = 4\tau$
 :::step Multiply
 $4\times1 = 4$ s
 :::answer $\ans{4\ \text{s}}$. The 2 in the numerator only makes the final value 2; it does not change the timing.
+:::remember **2 % band: 4τ.**
 ```
 
 ```example Rise time, settling time and time constant
 :::given The step response transform is $\given{Y(s) = \dfrac{100}{s(s+100)}}$
 :::find Rise time (10–90 %), 2 % settling time, time constant
+:::idea All times hang on τ.
 :::step Remove the step''s $1/s$: the system is $\dfrac{100}{s+100}$, pole at $-100$
 $\tau = 1/100 = 0.01$ s
 :::step Rise time $2.2\tau$
@@ -4461,6 +4550,7 @@ $2.2\times0.01 = 0.022$ s
 :::step Settling time $4\tau$
 $4\times0.01 = 0.04$ s
 :::answer $\ans{t_r = 0.022\ \text{s},\ t_s = 0.04\ \text{s},\ \tau = 0.01\ \text{s}}$. Sense check: $t_s/t_r = 4/2.2 \approx 1.8$, true for every first-order system ✓.
+:::remember **t_r = 2.2τ, t_s = 4τ.**
 ```
 
 ## Finding τ from measured data
@@ -4470,6 +4560,7 @@ In a laboratory you often have a few measured points and must find $\tau$.
 ```example Fit a time constant
 :::given Step response: $\given{0.6\ \text{s} \to 0.78}$; $\given{1.6\ \text{s} \to 1.65}$; $\given{2.6\ \text{s} \to 2.18}$; $\given{10\ \text{s} \to 2.98}$; final value $\given{3}$
 :::find $\find{\tau}$
+:::idea Look where it reaches 63 % of the end. Then check with a second point.
 :::step 63.2 % of the final value
 $0.632\times3 = 1.90$
 :::step The output passes 1.90 between 1.6 s (1.65) and 2.6 s (2.18), close to 2 s
@@ -4481,6 +4572,7 @@ $3\times0.551 = 1.65$ ✓ (measured 1.65)
 :::step Test at 0.6 s: $e^{-0.3} = 0.741$; $3\times(1 - 0.741)$
 $3\times0.259 = 0.78$ ✓ (measured 0.78)
 :::answer $\ans{\tau = 2\ \text{s}}$, so $T(s) = \dfrac{3}{2s + 1}$. Two points agree, so the fit is right.
+:::remember **τ = time to 63.2 %.**
 ```
 
 ## Feedback makes a first-order system faster
@@ -4494,6 +4586,7 @@ $$T(s) = \frac{G}{1 + G} = \frac{K/(s+a)}{1 + K/(s+a)} = \frac{K}{s + a + K}$$
 ```example Speeding up a plant with feedback
 :::given Plant $\given{G(s) = \dfrac{10}{s+1}}$, unity feedback
 :::find Time constant open loop and closed loop; final value for a unit step
+:::idea The pole moves out, so it is quicker, but does not quite reach 1.
 :::step Open loop: pole at $-1$
 $\tau = 1$ s
 :::step Closed loop: $T = \dfrac{10}{s + 1 + 10}$
@@ -4503,6 +4596,7 @@ $\tau = 1/11 = 0.091$ s
 :::step Final value $T(0)$
 $10/11 = 0.909$
 :::answer $\ans{\tau:\ 1\ \text{s} \to 0.091\ \text{s}}$, 11 times faster. The price: the output settles at 0.909, not 1, a steady-state error of 0.091 (topic 5 explains it).
+:::remember **τ ÷ (1 + K).**
 ```
 
 ## Ramp response: always τ behind
@@ -4512,6 +4606,7 @@ Now feed a unit ramp $r(t) = t$, i.e. $R(s) = 1/s^2$.
 ```example Derive the ramp response
 :::given $\given{T(s) = \dfrac{1}{\tau s + 1}}$, unit ramp $\given{R(s) = 1/s^2}$
 :::find $\find{c(t)}$ and the error $\find{e(t) = r(t) - c(t)}$
+:::idea It follows the ramp, always late by the same bit.
 :::step Output transform, in the "$s$ + number" form
 $C(s) = \dfrac{1/\tau}{s^2(s + 1/\tau)} = \dfrac{A}{s^2} + \dfrac{B}{s} + \dfrac{D}{s + 1/\tau}$
 :::step $A$: cover up $s^2$, put $s = 0$ in the rest
@@ -4525,6 +4620,7 @@ $c(t) = t - \tau + \tau e^{-t/\tau}$
 :::step Error $= t - c(t)$
 $e(t) = \tau - \tau e^{-t/\tau} = \tau(1 - e^{-t/\tau})$
 :::answer $\ans{c(t) = t - \tau + \tau e^{-t/\tau}}$; the error grows from 0 to $\ans{e_{ss} = \tau}$ and stays there.
+:::remember **e = τ.**
 ```
 
 ![Ramp response of a first-order system: after the start, the output runs parallel to the input, τ behind](fig:ct2-first-ramp)
@@ -4538,6 +4634,7 @@ The gap is $\tau$ in two senses (for a unit ramp): the output is $\tau$ **below*
 ```example Derive the impulse response
 :::given $\given{T(s) = \dfrac{1}{\tau s + 1}}$, unit impulse $\given{R(s) = 1}$
 :::find $\find{g(t)}$
+:::idea The impulse is the step''s derivative, and so is the answer.
 :::step $C(s) = T(s)\times1$, in the "$s$ + number" form
 $C(s) = \dfrac{1/\tau}{s + 1/\tau}$
 :::step Inverse transform
@@ -4545,6 +4642,7 @@ $g(t) = \dfrac1\tau e^{-t/\tau}$
 :::step Check: derivative of the step response $1 - e^{-t/\tau}$
 $\dfrac{d}{dt}(1 - e^{-t/\tau}) = \dfrac1\tau e^{-t/\tau}$ ✓
 :::answer $\ans{g(t) = \dfrac{1}{\tau}e^{-t/\tau}}$: it jumps to $1/\tau$ at once and then decays with the same time constant.
+:::remember **(1/τ)e^(−t/τ).**
 ```
 
 ![Impulse response of a first-order system: starts at 1/τ and decays; its area is 1](fig:ct2-first-impulse)
@@ -4554,6 +4652,7 @@ The kick charges the system instantly (a capacitor gets a sudden lump of charge)
 ```example From impulse response back to the system
 :::given Impulse response $\given{g(t) = 5e^{-2t}}$
 :::find $T(s)$, $K$, $\tau$, and the unit step response
+:::idea The impulse shows the bare system; just transform it.
 :::step Transform: $e^{-2t} \to \dfrac{1}{s+2}$
 $T(s) = \dfrac{5}{s+2}$
 :::step Standard form: divide top and bottom by 2
@@ -4561,6 +4660,7 @@ $T(s) = \dfrac{2.5}{0.5s + 1}$, so $K = 2.5$, $\tau = 0.5$ s
 :::step Step response $K(1 - e^{-t/\tau})$
 $c(t) = 2.5(1 - e^{-2t})$
 :::answer $\ans{K = 2.5,\ \tau = 0.5\ \text{s},\ c(t) = 2.5(1 - e^{-2t})}$. Check: the step response''s slope at 0 is $2.5\times2 = 5 = g(0)$ ✓.
+:::remember **ke^(−at) → k/(s + a); K = k/a, τ = 1/a.**
 ```
 
 ## Dominant pole: when a bigger system acts like first order
@@ -4575,6 +4675,7 @@ A system with more than one pole often behaves almost like a first-order system.
 ```example Drop the fast part
 :::given $\given{\dfrac{1}{s+1}\cdot\dfrac{s+40}{s+20}}$
 :::find A first-order, pole-only approximation with the same steady-state value
+:::idea A pole far out is over before one looks. But keep its value at s = 0.
 :::step Slow pole at $-1$; the pole $-20$ and zero $-40$ are 20 and 40 times farther out
 drop $\dfrac{s+40}{s+20}$
 :::step Its value at $s = 0$
@@ -4582,6 +4683,7 @@ $40/20 = 2$
 :::step Keep that factor as a plain number
 $\dfrac{1}{s+1}\times2$
 :::answer $\ans{\dfrac{2}{s+1}}$. Check: DC gain of the original $= 1\times\dfrac{40}{20} = 2$ ✓. Simply deleting the factor would give $\dfrac{1}{s+1}$, with half the correct final value.
+:::remember **Drop far poles (5 to 10 times), keep the DC gain.**
 ```
 
 ## How the exam asks it
@@ -4804,6 +4906,7 @@ Think of a car''s suspension: $\omega_n$ is how fast it bounces (set by the spri
 ```example RLC circuit to ωn and ζ
 :::given $\given{L = 1\ \text{H}},\ \given{C = 0.01\ \text{F}},\ \given{R = 10\ \Omega}$
 :::find $\find{\omega_n}$, $\find{\zeta}$, and the $R$ that makes $\zeta = 1$
+:::idea R brakes the swing between L and C.
 :::step $LC = 1\times0.01$
 $0.01$
 :::step $\omega_n = 1/\sqrt{0.01}$
@@ -4815,6 +4918,7 @@ $5\times0.1 = 0.5$
 :::step For $\zeta = 1$: $R = 2\sqrt{L/C} = 2\sqrt{100}$
 $2\times10 = 20\ \Omega$
 :::answer $\ans{\omega_n = 10\ \text{rad/s},\ \zeta = 0.5}$; $\ans{R = 20\ \Omega}$ for critical damping. So $\zeta$ = (actual $R$) ÷ (the $R$ needed for critical damping) $= 10/20$ ✓.
+:::remember **ω_n = 1/√(LC), ζ = (R/2)√(C/L).**
 ```
 
 That last line gives the best plain meaning of $\zeta$: **the damping you have, divided by the damping that would just stop the swinging.**
@@ -4848,6 +4952,7 @@ $$\omega_n = \sqrt{c}, \qquad 2\zeta\omega_n = b \ \Rightarrow\ \zeta = \frac{b}
 ```example Read ζ and ωn
 :::given $\given{\dfrac{121}{s^2 + 13.2s + 121}}$
 :::find $\find{\omega_n}$ and $\find{\zeta}$
+:::idea Last term first, then the middle one.
 :::step $\omega_n = \sqrt{121}$
 $11$ rad/s
 :::step $2\zeta\omega_n = 13.2$, so $\zeta\omega_n$
@@ -4855,6 +4960,7 @@ $13.2/2 = 6.6$
 :::step $\zeta = 6.6/11$
 $0.6$
 :::answer $\ans{\omega_n = 11\ \text{rad/s},\ \zeta = 0.6}$.
+:::remember **ω_n = √c, ζ = b/2ω_n.**
 ```
 
 ## Where the poles are: four kinds of second-order system
@@ -4902,6 +5008,7 @@ For a denominator $s^2 + bs + c$, the kind of roots depends on the **discriminan
 ```example Classify three systems
 :::given P: $\given{s^2 + 5s + 15}$; Q: $\given{s^2 + 10s + 25}$; R: $\given{s^2 + 18s + 35}$
 :::find Nature of each
+:::idea Compare the middle term with the edge case.
 :::step P: $b^2 = 5\times5 = 25$, $4c = 4\times15 = 60$
 $25 < 60$ → underdamped
 :::step Q: $b^2 = 10\times10 = 100$, $4c = 4\times25 = 100$
@@ -4909,16 +5016,19 @@ equal → critically damped
 :::step R: $b^2 = 18\times18 = 324$, $4c = 4\times35 = 140$
 $324 > 140$ → overdamped
 :::answer $\ans{\text{P underdamped, Q critically damped, R overdamped}}$. Check Q: $s^2 + 10s + 25 = (s + 5)^2$, a double pole ✓.
+:::remember **b² against 4c: less → swings, equal → critical, more → slow.**
 ```
 
 ```example Overshoot of an overdamped system
 :::given Characteristic equation $\given{s^2 + 16s + 49 = 0}$, step input
 :::find Nature of the response
+:::idea Before any overshoot formula look at ζ.
 :::step $\omega_n = \sqrt{49}$
 $7$ rad/s
 :::step $\zeta = \dfrac{16}{2\times7}$
 $16/14 = 1.14$
 :::answer $\ans{\zeta > 1}$: overdamped, **no overshoot**, no oscillation. Never use the overshoot formula (topic 4) before checking that $\zeta < 1$.
+:::remember **ζ ≥ 1: no overshoot.**
 ```
 
 ![The same system with four values of the damping ratio ζ, drawn on one set of axes](fig:ct2-zeta)
@@ -4970,6 +5080,7 @@ $$c(t) = 1 - \frac{e^{-\zeta\omega_n t}}{\sqrt{1-\zeta^2}}\sin(\omega_d t + \the
 ```example Underdamped response of a real system
 :::given $\given{T(s) = \dfrac{25}{s^2 + 6s + 25}}$, unit step
 :::find $\find{c(t)}$
+:::idea A dying swing around the end value.
 :::step $\omega_n = \sqrt{25}$
 $5$ rad/s
 :::step $\zeta\omega_n = 6/2$
@@ -4983,6 +5094,7 @@ $53.1^\circ = 0.927$ rad
 :::step Put into the formula; $1/0.8 = 1.25$
 $c(t) = 1 - 1.25\,e^{-3t}\sin(4t + 53.1^\circ)$
 :::answer $\ans{c(t) = 1 - 1.25e^{-3t}\sin(4t + 53.1^\circ)}$. Check at $t = 0$: $1 - 1.25\sin53.1^\circ = 1 - 1.25\times0.8 = 0$ ✓. The poles are $-3 \pm j4$: real part 3 = decay rate, imaginary part 4 = ringing frequency, just as topic 1 said.
+:::remember **σ = ζω_n in the e-function, ω_d = ω_n√(1 − ζ²) in the sine.** 3-4-5.
 ```
 
 ## Critically damped and overdamped responses, derived
@@ -5015,6 +5127,7 @@ Check at $t = 0$: $1 - \dfrac{p_2 - p_1}{p_2 - p_1} = 0$ ✓. If $p_2$ is much b
 ```example An overdamped step response
 :::given $\given{T(s) = \dfrac{2}{s^2 + 3s + 2}}$, unit step
 :::find $\find{c(t)}$ and the kind of damping
+:::idea Two e-functions, no swing.
 :::step $\omega_n = \sqrt2 = 1.414$; $\zeta = \dfrac{3}{2\times1.414}$
 $3/2.828 = 1.06$ → overdamped
 :::step Factor: $s^2 + 3s + 2 = (s + 1)(s + 2)$
@@ -5022,6 +5135,7 @@ $p_1 = 1$, $p_2 = 2$, $p_2 - p_1 = 1$
 :::step $\dfrac{p_2}{p_2 - p_1}$ and $\dfrac{p_1}{p_2 - p_1}$
 $2$ and $1$
 :::answer $\ans{c(t) = 1 - 2e^{-t} + e^{-2t}}$. Check: $c(0) = 1 - 2 + 1 = 0$ ✓; $c(\infty) = 1$ ✓.
+:::remember **Two real poles: factor and cover up.**
 ```
 
 ## The pole picture on the $s$-plane
@@ -5047,6 +5161,7 @@ So the distance from the origin is always $\omega_n$; that is why, with $\omega_
 ```example From a pole position to ζ and ωn
 :::given Closed-loop poles at $\given{-3 \pm j4}$
 :::find $\find{\omega_n}$, $\find{\zeta}$, $\find{\theta}$, and $T(s)$
+:::idea The pole''s place says all: distance is ω_n, the angle gives ζ.
 :::step $\omega_n$ = distance from origin $= \sqrt{3^2 + 4^2} = \sqrt{9 + 16}$
 $\sqrt{25} = 5$ rad/s
 :::step $\zeta = \cos\theta = \dfrac{\text{real part}}{\omega_n}$
@@ -5056,6 +5171,7 @@ $53.1^\circ$
 :::step Denominator: $s^2 + 2\zeta\omega_ns + \omega_n^2$, with $2\times0.6\times5 = 6$ and $5^2 = 25$
 $s^2 + 6s + 25$
 :::answer $\ans{\omega_n = 5\ \text{rad/s},\ \zeta = 0.6,\ \theta = 53.1^\circ}$, $T(s) = \dfrac{25}{s^2 + 6s + 25}$: the same system as the earlier example ✓.
+:::remember **ζ = cos θ = real part/distance.**
 ```
 
 ## How the exam asks it
@@ -5435,6 +5551,7 @@ How good is it? With $\omega_n = 1$: exact $t_d$ is 1.13 s at $\zeta = 0.2$ (for
 ```example All specs for one system
 :::given $\given{\dfrac{121}{s^2 + 13.2s + 121}}$: $\omega_n = 11$, $\zeta = 0.6$ (topic 3)
 :::find $\omega_d$, $t_r$, $t_p$, $M_p$, $t_s$ (2 %), $t_d$
+:::idea Find σ and ω_d, then all times come from these two.
 :::step $\sqrt{1 - 0.6^2} = \sqrt{1 - 0.36} = \sqrt{0.64}$
 $0.8$
 :::step $\omega_d = 11\times0.8$
@@ -5454,6 +5571,7 @@ $0.61$ s
 :::step $t_d \approx (1 + 0.7\times0.6)/11 = 1.42/11$
 $0.129$ s
 :::answer $\ans{\omega_d = 8.8\ \text{rad/s},\ t_r = 0.25\ \text{s},\ t_p = 0.36\ \text{s},\ M_p = 9.5\ \%,\ t_s \approx 0.6\ \text{s},\ t_d \approx 0.13\ \text{s}}$. Order check: $t_d < t_r < t_p < t_s$ ✓, as on the picture.
+:::remember **t_p = π/ω_d, t_s = 4/σ, t_r = (π − θ)/ω_d.**
 ```
 
 ## Using the pole angle
@@ -5463,6 +5581,7 @@ From topic 3: a pole at angle $\theta$ from the negative real axis has $\zeta = 
 ```example Compare settling times
 :::given System 1: $\given{\omega_n = 3\ \text{rad/s},\ \theta = 60^\circ}$. System 2: $\given{\omega_n = 1\ \text{rad/s},\ \theta = 70^\circ}$
 :::find Which settles slower?
+:::idea How soon it is calm depends only on how far left the pole stands.
 :::step Real part, system 1: $3\cos60^\circ$
 $3\times0.5 = 1.5$
 :::step Real part, system 2: $1\times\cos70^\circ$
@@ -5470,6 +5589,7 @@ $1\times0.342 = 0.34$
 :::step $t_s = 4/(\zeta\omega_n)$
 $t_{s1} = 4/1.5 = 2.7$ s; $t_{s2} = 4/0.34 = 11.7$ s
 :::answer $\ans{\text{System 2 has the longer settling time}}$: its poles are closer to the $j\omega$ axis. (System 2 also overshoots more: $70^\circ$ is a larger angle, so a smaller $\zeta = 0.34$.)
+:::remember **t_s = 4/(ω_n cos θ).**
 ```
 
 ## Designing from a specification
@@ -5477,6 +5597,7 @@ $t_{s1} = 4/1.5 = 2.7$ s; $t_{s2} = 4/0.34 = 11.7$ s
 ```example ζ and ωn from overshoot and settling time
 :::given A design needs overshoot about $\given{16\ \%}$ and 2 % settling time $\given{2\ \text{s}}$
 :::find $\find{\zeta}$ and $\find{\omega_n}$
+:::idea Overshoot gives ζ, settling time gives ζω_n.
 :::step 16.3 % is a value from the table
 $\zeta = 0.5$
 :::step $t_s = 4/(\zeta\omega_n) = 2$
@@ -5484,11 +5605,13 @@ $\zeta\omega_n = 4/2 = 2$
 :::step $\omega_n = 2/0.5$
 $4$ rad/s
 :::answer $\ans{\zeta = 0.5,\ \omega_n = 4\ \text{rad/s}}$ → $T(s) = \dfrac{16}{s^2 + 4s + 16}$ ($2\zeta\omega_n = 4$, $\omega_n^2 = 16$).
+:::remember **M_p: 0.5 → 16 %, 0.6 → 9.5 %, 0.7 → 4.6 %.**
 ```
 
 ```example From a measured response back to the system
 :::given A unit step test shows overshoot $\given{M_p = 10\ \%}$ at peak time $\given{t_p = 1\ \text{s}}$
 :::find $\find{\zeta}$, $\find{\omega_n}$
+:::idea The same backward, with a logarithm.
 :::step $\ln(1/M_p) = \ln(1/0.1) = \ln10$
 $2.303$
 :::step $\ln^2 = 2.303\times2.303$
@@ -5504,6 +5627,7 @@ $0.807$
 :::step $\omega_n = \omega_d/0.807 = 3.142/0.807$
 $3.89$ rad/s
 :::answer $\ans{\zeta \approx 0.59,\ \omega_n \approx 3.9\ \text{rad/s}}$. Sense check: 10 % sits between 9.5 % ($\zeta = 0.6$) and 16.3 % ($\zeta = 0.5$), close to 0.6 ✓.
+:::remember **ζ = L/√(π² + L²), L = ln(1/M_p). ω_n from t_p.**
 ```
 
 ## Dominant poles: when a big system acts like second order
@@ -5532,6 +5656,7 @@ Also, a far pole''s term starts small, because its partial-fraction coefficient 
 ```example When is the dominant-pole approximation fair?
 :::given $\given{T(s) = \dfrac{5p}{(s^2 + 2s + 5)(s + p)}}$, unit step, with the third pole at $p = 10$ or $p = 2$
 :::find The second-order approximation, its specs, and how good it is for each $p$
+:::idea The nearest pair leads, if the others are far enough away.
 :::step Dominant pair: $s^2 + 2s + 5$; $\omega_n = \sqrt5 = 2.236$, $\zeta\omega_n = 1$
 $\zeta = 1/2.236 = 0.447$; poles $-1 \pm j2$
 :::step Drop $(s + p)$ but keep the DC gain: its value at $s = 0$ is $p$, and $\dfrac{5p}{p} = 5$
@@ -5543,6 +5668,7 @@ $t_p = 1.57$ s; $t_s = 4$ s
 :::step Ratio of real parts: $p = 10$ gives $10/1 = 10$; $p = 2$ gives $2/1 = 2$
 first case passes the 5–10 rule; second fails
 :::answer With $p = 10$ the exact response has $M_p = 20.2\ \%$ and $t_p = 1.68$ s: very close to $\ans{20.8\ \%,\ 1.57\ \text{s}}$. With $p = 2$ the exact values are 9.3 % and 2.18 s: the approximation is badly wrong. (With $p = 5$, exact 18.4 %, 1.80 s: fair.)
+:::remember **Third pole at least 5 times farther left.** Keep the DC gain.
 ```
 
 ## Adding a zero or a pole: what changes and why
@@ -5918,16 +6044,19 @@ Read the grid row by row. A type-0 loop cannot even hold a step exactly; a type-
 ```example Type 0 system with a step
 :::given $\given{G(s) = \dfrac{1}{(s+1)(s+2)}}$, unity feedback, unit step
 :::find $\find{e_{ss}}$
+:::idea Without an integrator the loop needs an error, so that anything comes out at all.
 :::step $K_p = G(0) = \dfrac{1}{1\times2}$
 $0.5$
 :::step $e_{ss} = \dfrac{1}{1 + 0.5}$
 $\dfrac{1}{1.5} = 0.667$
 :::answer $\ans{e_{ss} = 0.67}$. Check: $T(0) = \dfrac{0.5}{1.5} = \dfrac13$, so the output settles at $1/3$ and the error is $1 - 1/3 = 2/3$ ✓.
+:::remember **Type 0, step: 1/(1 + K_p).**
 ```
 
 ```example Ramp into a type-1 system
 :::given $\given{G(s) = \dfrac{20}{s(s+4)}}$, unity feedback, unit ramp
 :::find $\find{e_{ss}}$
+:::idea With one integrator it follows a ramp, but a little behind.
 :::step Stability: closed loop $s^2 + 4s + 20 = 0$, all coefficients positive (second order)
 stable, so the theorem may be used
 :::step $sG(s) = \dfrac{20}{s+4}$; let $s \to 0$
@@ -5935,21 +6064,25 @@ $K_v = 20/4 = 5$
 :::step $e_{ss} = 1/K_v$
 $1/5 = 0.2$
 :::answer $\ans{e_{ss} = 0.2}$. A ramp of slope 3 would give $3\times0.2 = 0.6$.
+:::remember **Type 1, ramp: slope/K_v.** Check stability first.
 ```
 
 ```example Type 2 with a ramp
 :::given A stable type-2 unity feedback system, unit ramp
 :::find $\find{e_{ss}}$
+:::idea Two integrators keep up with a steady speed.
 :::step Type 2 has $K_v = \lim sG = \lim K/s$
 $K_v = \infty$
 :::step $e_{ss} = 1/K_v$
 $1/\infty = 0$
 :::answer $\ans{\text{zero}}$. Two integrators: one to hold position, one to hold speed.
+:::remember **Error zero if the type is above the input''s order.**
 ```
 
 ```example A mixed input
 :::given $\given{G(s) = \dfrac{10}{s(s+2)}}$, unity feedback, $\given{r(t) = 2 + 3t}$
 :::find $\find{e_{ss}}$
+:::idea Each part of the input has its own error; add them.
 :::step The system is linear: find the error for each part and add. Type 1, so the step part $2u(t)$ gives
 $0$
 :::step $K_v = \lim sG = 10/2$
@@ -5959,6 +6092,7 @@ $3/5 = 0.6$
 :::step Add
 $0 + 0.6 = 0.6$
 :::answer $\ans{e_{ss} = 0.6}$. If the input had a $t^2$ part too, the error would be infinite (type 1 cannot follow a parabola).
+:::remember **Step in type 1: 0. Ramp: slope/K_v.**
 ```
 
 ## When only the closed-loop transfer function is given
@@ -5973,16 +6107,19 @@ For a unit step: $e_{ss} = 1 - T(0)$.
 ```example Step error from T(s)
 :::given $\given{T(s) = \dfrac{4}{s^2 + 0.4s + 4}}$, unity feedback, unit step
 :::find $\find{e_{ss}}$
+:::idea For unity feedback the end value says it all.
 :::step DC gain $T(0) = 4/4$
 $1$
 :::step $e_{ss} = 1 - 1$
 $0$
 :::answer $\ans{\text{zero}}$. Its $G(s) = \dfrac{T}{1 - T} = \dfrac{4}{s^2 + 0.4s} = \dfrac{4}{s(s + 0.4)}$ is type 1 ✓.
+:::remember **e = 1 − T(0).**
 ```
 
 ```example Ramp error with a zero in T(s)
 :::given $\given{T(s) = \dfrac{Ks + b}{s^2 + as + b}}$ ($a, b, K > 0$), unity feedback, unit ramp
 :::find $\find{e_{ss}}$
+:::idea For a ramp look at 1 − T, divided by s, near zero.
 :::step $1 - T$: subtract the numerators over the common denominator
 $\dfrac{s^2 + as + b - Ks - b}{s^2 + as + b} = \dfrac{s(s + a - K)}{s^2 + as + b}$
 :::step Multiply by $sR(s) = s\cdot\dfrac{1}{s^2} = \dfrac1s$
@@ -5990,6 +6127,7 @@ $\dfrac{s + a - K}{s^2 + as + b}$
 :::step Let $s \to 0$
 $\dfrac{a - K}{b}$
 :::answer $\ans{e_{ss} = \dfrac{a - K}{b}}$. If $K = a$ it becomes zero: the zero in $T(s)$ makes the loop type 2.
+:::remember **e = lim (1 − T)/s.** K = a: zero.
 ```
 
 ## Non-unity feedback
@@ -6010,6 +6148,7 @@ Use the error constants of $G_{eq}$ for the true error $R - C$. Or simply use $e
 ```example Sensor with gain 0.5
 :::given $\given{G(s) = \dfrac{5}{s(s+2)}},\ \given{H = 0.5}$, unit step
 :::find The actuating error and the true error in steady state
+:::idea The sensor tells half the truth. The loop is content, but the output is wrong.
 :::step $GH = \dfrac{2.5}{s(s+2)}$, type 1, so the actuating error for a step is
 $0$
 :::step $T = \dfrac{G}{1 + GH}$; multiply top and bottom by $s(s+2)$
@@ -6021,6 +6160,7 @@ $1 - 2 = -1$
 :::step Check with $G_{eq} = \dfrac{5}{s(s+2) + 2.5 - 5} = \dfrac{5}{s^2 + 2s - 2.5}$: $K_p = G_{eq}(0)$
 $5/(-2.5) = -2$, so $e_{ss} = \dfrac{1}{1 + (-2)} = -1$ ✓
 :::answer Actuating error $\ans{0}$, true error $\ans{-1}$ (the output settles at 2, not 1). The sensor reads only half the output, so the loop happily drives "what it sees" to 1, which makes the real output 2. The lesson: the sensor''s DC gain must be 1 (or allowed for).
+:::remember **Output = 1/H.** Actuating error ≠ true error.
 ```
 
 ## Steady-state error due to a disturbance
@@ -6040,6 +6180,7 @@ For a unit step disturbance: $e_{ss,D} = -\lim_{s\to0}\dfrac{1}{\dfrac{1}{G_2} +
 ```example Where should the integrator be?
 :::given Loop A: $\given{G_1 = 10},\ \given{G_2 = \dfrac{1}{s(s+2)}}$. Loop B: $\given{G_1 = \dfrac{10}{s}},\ \given{G_2 = \dfrac{1}{s+2}}$. Unit step disturbance
 :::find $e_{ss}$ due to $D$ in each loop
+:::idea The integrator must stand **before** the place where the disturbance comes in.
 :::step Both loops have $G_1G_2 = \dfrac{10}{s(s+2)}$: same type 1, same response to $R$
 step error from $R$ is 0 in both
 :::step Loop A: $1/G_2 = s(s+2) \to 0$, $G_1 \to 10$
@@ -6047,6 +6188,7 @@ $e_{ss,D} = -\dfrac{1}{0 + 10} = -0.1$
 :::step Loop B: $1/G_2 = s + 2 \to 2$, $G_1 = 10/s \to \infty$
 $e_{ss,D} = -\dfrac{1}{2 + \infty} = 0$
 :::answer Loop A: $\ans{-0.1}$; Loop B: $\ans{0}$. Physical reason: a constant load torque must be cancelled by a constant motor torque. In A that torque comes from $10\times e$, so the error cannot be zero. In B the integrator can hold a constant output with zero input, so it supplies the torque while the error is zero. **To reject a disturbance, the integrator must be before the point where it enters.**
+:::remember **Then the disturbance is wiped out.**
 ```
 
 ## Derivative (rate) feedback: more damping, at a price
@@ -6084,6 +6226,7 @@ Rate feedback raises $\zeta$ but also raises the ramp error (it lowers $K_v$). S
 ```example Tacho feedback on a lightly damped servo
 :::given $\given{G(s) = \dfrac{16}{s(s+2)}}$, unity feedback. Wanted: $\zeta = 0.5$
 :::find Old and new $\zeta$, $M_p$, ramp error; the $K_t$ needed
+:::idea The tacho brakes in proportion to speed: calmer, but it lags more on a ramp.
 :::step Without tacho: $\omega_n^2 = 16$, $2\zeta\omega_n = 2$
 $\omega_n = 4$, $\zeta = 2/8 = 0.25$
 :::step $M_p = e^{-\pi\times0.25/\sqrt{1 - 0.0625}} = e^{-0.785/0.968}$
@@ -6097,6 +6240,7 @@ $2 + 2 = 4$, so $\zeta'' = 4/(2\times4) = 0.5$ ✓, $M_p = 16.3\ \%$
 :::step New $K_v'' = \dfrac{16}{4}$, ramp error $1/4$
 $0.25$
 :::answer Overshoot falls from $\ans{44\ \%}$ to $\ans{16.3\ \%}$ and settling time halves ($4/1 = 4$ s to $4/2 = 2$ s), but the ramp error doubles from $\ans{0.125}$ to $\ans{0.25}$.
+:::remember **ζ up, K_v down.**
 ```
 
 **Getting both: raise the gain as well.** With tacho, the damping no longer depends on the gain alone, so we can raise the amplifier gain $K$ to win back $K_v$ while $K_t$ keeps $\zeta$ in place. With gain $K$ the loop is $\dfrac{K}{s^2 + (2 + KK_t)s + K}$, so $\omega_n = \sqrt K$, $2\zeta\omega_n = 2 + KK_t$, $K_v = \dfrac{K}{2 + KK_t}$.
@@ -6104,6 +6248,7 @@ $0.25$
 ```example Meet both specifications
 :::given Same motor, gain $K$ adjustable. Wanted: $\given{\zeta = 0.5}$ and ramp error $\given{0.125}$ ($K_v = 8$)
 :::find $K$ and $K_t$
+:::idea Two wishes, two knobs.
 :::step $\zeta = 0.5$ means $2\zeta\omega_n = \omega_n = \sqrt K$, so $2 + KK_t = \sqrt K$
 $K_v = \dfrac{K}{\sqrt K} = \sqrt K$
 :::step $K_v = 8$
@@ -6111,6 +6256,7 @@ $\sqrt K = 8$, $K = 64$
 :::step $2 + 64K_t = 8$
 $64K_t = 6$, $K_t = 0.094$
 :::answer $\ans{K = 64,\ K_t = 0.094}$: $\zeta = 0.5$ (16.3 % overshoot), ramp error 0.125, and faster too ($\omega_n = 8$, $t_s = 4/4 = 1$ s). Neither the gain alone nor the tacho alone could do this.
+:::remember **K sets the ramp error, K_t the damping.**
 ```
 
 ![Left: unit step responses; right: ramp error e(t). Tacho alone cuts the overshoot but doubles the ramp error; tacho plus a higher gain gets both](fig:ct2-rate-fb-effect)
@@ -6485,6 +6631,7 @@ When we find the output by partial fractions, each pole $p$ gives one piece $\df
 Find the impulse response of $T(s) = \dfrac{6}{(s + 1)(s + 3)}$ and say whether it dies out.
 :::given $\given{T(s) = \dfrac{6}{(s + 1)(s + 3)}}$, impulse input so $R(s) = 1$
 :::find $h(t)$
+:::idea Each pole becomes one e-function.
 :::step Split into partial fractions.
 $\dfrac{6}{(s + 1)(s + 3)} = \dfrac{A}{s + 1} + \dfrac{B}{s + 3}$
 :::step Cover-up for $A$: put $s = -1$ in the rest.
@@ -6494,6 +6641,7 @@ $B = \dfrac{6}{-3 + 1} = \dfrac{6}{-2} = -3$
 :::step Each piece gives one exponential.
 $h(t) = 3e^{-t} - 3e^{-3t}$
 :::answer $\ans{h(t) = 3e^{-t} - 3e^{-3t}}$. Pole $-1$ gave $e^{-t}$ and pole $-3$ gave $e^{-3t}$. Both have negative exponents, so $h(t) \to 0$: stable. Sense check: $h(0) = 3 - 3 = 0$, as expected when there are two more poles than zeros.
+:::remember **Left: dies. Right: grows. Axis: stays.**
 ```
 
 Now look at one term $e^{pt}$ with $p = \sigma + j\omega$:
@@ -6544,11 +6692,13 @@ Because BIBO asks about **every** bounded input, and for a marginal system there
 A system is $G(s) = \dfrac{1}{s}$ (an integrator, one pole at the origin). The input is a unit step. Find the output.
 :::given $\given{G(s) = 1/s}$, $\given{R(s) = 1/s}$ (unit step, bounded with $M = 1$)
 :::find $c(t)$
+:::idea An integrator adds up. A steady input piles up without end.
 :::step Output in $s$.
 $C(s) = G(s)R(s) = \dfrac1s\cdot\dfrac1s = \dfrac{1}{s^2}$
 :::step Inverse transform.
 $c(t) = t$
 :::answer $\ans{c(t) = t}$, a ramp: unbounded. A bounded input made two poles at the origin (one from the system, one from the input), and a double axis pole grows. So the integrator is marginally stable, **not** BIBO stable.
+:::remember **Pole on the axis: not BIBO stable.**
 ```
 
 The same happens with a pair $\pm j\omega$ when the input is a sine at the **same** $\omega$. Think of pushing a child on a swing, each push in time with the swing: small pushes, but the swing goes higher and higher. This is **resonance**. For $G(s) = \dfrac{1}{s^2 + 1}$ and input $\sin t$ (transform $\dfrac{1}{s^2 + 1}$), the output is $\dfrac{1}{(s^2 + 1)^2}$, a double pair on the axis, and $c(t) = \tfrac12(\sin t - t\cos t)$, which grows like $t$ (right half of the picture).
@@ -6571,6 +6721,7 @@ the **characteristic equation**. These closed-loop poles, and nothing else, deci
 Unity feedback, $G(s) = \dfrac{k}{s^2 + 4s - 5}$. Find the range of $k$ for a stable closed loop.
 :::given $\given{G(s) = \dfrac{k}{s^2 + 4s - 5}}$, $\given{H(s) = 1}$
 :::find range of $k$
+:::idea The gain shifts the last term until it is plus.
 :::step Open-loop poles: factor the denominator.
 $s^2 + 4s - 5 = (s + 5)(s - 1)$: a pole at $+1$, so the plant alone is unstable
 :::step Characteristic equation $1 + G = 0$: multiply through by $s^2 + 4s - 5$.
@@ -6578,6 +6729,7 @@ $s^2 + 4s - 5 + k = 0$
 :::step A quadratic $s^2 + bs + c$ has both roots on the left when $b > 0$ and $c > 0$ (proved in the next section).
 $b = 4 > 0$; need $c = k - 5 > 0$
 :::answer $\ans{k > 5}$. Check with $k = 9$: $s^2 + 4s + 4 = (s + 2)^2$, both poles at $-2$ ✓. The open loop was unstable, yet enough feedback gain stabilises it.
+:::remember **Second order: all coefficients > 0.**
 ```
 
 ## A quick test from the coefficients
@@ -6629,29 +6781,35 @@ That is why for order 3 and above we need the Routh test (topic 2), which can se
 Is the system with characteristic equation $3s^4 + 10s^3 + 5s^2 + 2 = 0$ stable?
 :::given $\given{3s^4 + 10s^3 + 5s^2 + 0\cdot s + 2 = 0}$
 :::find stable or not
+:::idea A gap in the row is enough to say no.
 :::step Check each power from $s^4$ down to $s^0$.
 $s^4: 3,\ s^3: 10,\ s^2: 5,\ s^1:$ missing, $s^0: 2$
 :::step The $s$ term is missing, so the necessary condition fails.
 not stable
 :::answer $\ans{\text{not stable}}$. In fact it is unstable: the Routh array (topic 2) shows two sign changes, so two roots on the right ($0.17 \pm j0.47$).
+:::remember **Missing or negative term → not stable.** All there: only then Routh.
 ```
 
 ```example Second order with a gain
 Find the range of $K$ for which $s^2 + 4s + K = 0$ has both roots on the left.
 :::given $\given{s^2 + 4s + K = 0}$
 :::find range of $K$
+:::idea For second order plus signs are enough.
 :::step Order 2: all coefficients positive is enough.
 $1 > 0,\ 4 > 0$, need $K > 0$
 :::answer $\ans{K > 0}$. At $K = 0$ one root sits at the origin (marginal); for $K < 0$ one root is on the right.
+:::remember **K > 0.**
 ```
 
 ```example A negative coefficient
 $s^3 + 2s^2 - s + 5 = 0$. Stable, marginal or unstable?
 :::given $\given{s^3 + 2s^2 - s + 5 = 0}$
 :::find the verdict
+:::idea Roots on the left can only make plus signs.
 :::step Look at the signs.
 $+1,\ +2,\ -1,\ +5$: one sign is different
 :::answer $\ans{\text{unstable}}$, not merely "cannot say". Axis factors ($s$, $s^2 + \omega^2$) and left-half factors all have coefficients of zero or more, and so does any product of them. A negative coefficient is therefore only possible with at least one root on the right.
+:::remember **One minus among pluses: unstable.**
 ```
 
 ## Hidden instability: pole-zero cancellation
@@ -6668,6 +6826,7 @@ The overall transfer function is $\dfrac{1}{s - 1}\cdot\dfrac{s - 1}{s + 2} = \d
 For the cascade above with a unit step input $u$, find the signal $x$ between the blocks and the output $y$. If $x$ is an amplifier voltage that can swing only up to 15 V, when does it hit the limit?
 :::given $\given{X(s) = \dfrac{1}{s - 1}U(s)}$, $\given{U(s) = 1/s}$, limit $\given{15\ \text{V}}$
 :::find $x(t)$, $y(t)$, time to reach 15 V
+:::idea The zero hides the bad pole from the output, but inside it grows on.
 :::step Inside signal in $s$.
 $X(s) = \dfrac{1}{s(s - 1)}$
 :::step Partial fractions (cover-up): at $s = 0$ the rest is $\dfrac{1}{0 - 1} = -1$; at $s = 1$ the rest is $\dfrac11 = 1$.
@@ -6681,6 +6840,7 @@ $e^{t} - 1 = 15$, so $e^{t} = 16$
 :::step Take the natural log.
 $t = \ln 16 = 2.77\ \text{s}$
 :::answer $\ans{x = e^{t} - 1,\ y = 0.5(1 - e^{-2t}),\ \text{limit reached at } 2.77\ \text{s}}$. The output looks perfect while the inside signal races away (at $t = 10$ s it would be $e^{10} - 1 \approx 22\,000$). In real hardware the amplifier saturates, the "cancellation" breaks and the system misbehaves.
+:::remember **Never cancel a right-half pole.**
 ```
 
 Even if we could live with a large inside signal, exact cancellation is impossible in practice. Parts age, temperatures change. Suppose the zero sits at $1.01$ instead of $1$.
@@ -6689,6 +6849,7 @@ Even if we could live with a large inside signal, exact cancellation is impossib
 With the zero at $1.01$, the overall transfer function is $\dfrac{s - 1.01}{(s - 1)(s + 2)}$. Find the size of the $e^{t}$ term in the step response, and its value at $t = 10$ s.
 :::given $\given{Y(s) = \dfrac{s - 1.01}{s(s - 1)(s + 2)}}$
 :::find the $e^{t}$ term
+:::idea The slightest mismatch lets it out again.
 :::step Cover-up at $s = 1$: the numerator.
 $1 - 1.01 = -0.01$
 :::step Cover-up at $s = 1$: the other factors.
@@ -6698,6 +6859,7 @@ $-0.01/3 = -0.0033$
 :::step At $t = 10$: $e^{10} \approx 22\,026$.
 $-0.0033\times22\,026 \approx -73$
 :::answer $\ans{\text{term} = -0.0033\,e^{t},\ \approx -73\ \text{at}\ 10\ \text{s}}$. The output should have settled at 0.5; instead it has run to $-73$ and is still growing. A tiny mismatch lets the hidden pole show itself.
+:::remember **No two parts are ever exactly equal.**
 ```
 
 Now swap the order (lower half of the picture): zero first, then $\dfrac{1}{s - 1}$. For the input $u$ the overall result is again $\dfrac{1}{s + 2}$. But any small disturbance $d$ (noise, a second input) that enters **between** the blocks passes only through $\dfrac{1}{s - 1}$, and grows as $e^{t}$. This is exactly the exam question where a system is "stable for input $u_1$ but unstable for input $u_2$".
@@ -6740,6 +6902,7 @@ Higher order: $\dfrac{s^2 - bs + c}{s^2 + bs + c}$ (complex pole pair on the lef
 Find the steady-state output of $G(s) = \dfrac{2 - s}{2 + s}$ for the input $3\sin 2t$.
 :::given $\given{a = 2}$, input amplitude $\given{3}$, $\given{\omega = 2\ \text{rad/s}}$
 :::find the output
+:::idea An all-pass changes only the phase, not the size.
 :::step Gain of an all-pass.
 $|G(j2)| = 1$, so amplitude $= 3\times1 = 3$
 :::step Phase: $\fx{-2\tan^{-1}(\omega/a)}$
@@ -6747,12 +6910,14 @@ $-2\tan^{-1}(2/2) = -2\times45° = -90°$
 :::step Check directly: $G(j2) = \dfrac{2 - j2}{2 + j2} = \dfrac{1 - j}{1 + j}$; multiply top and bottom by $1 - j$.
 $\dfrac{(1 - j)^2}{(1 + j)(1 - j)} = \dfrac{1 - 2j + j^2}{1 + 1} = \dfrac{-2j}{2} = -j$
 :::answer $\ans{c(t) = 3\sin(2t - 90°) = -3\cos 2t}$. Sense check: $-j$ has size 1 and angle $-90°$, matching both steps.
+:::remember **Gain 1, phase −2 tan⁻¹(ω/a).**
 ```
 
 ```example Spot the all-pass
 Which of these are all-pass and stable? (i) $\dfrac{s - 3}{s + 3}$ (ii) $\dfrac{s + 3}{s - 3}$ (iii) $\dfrac{s - 2}{s + 3}$
 :::given three transfer functions
 :::find all-pass and stable
+:::idea Zero and pole must be mirror images, with the pole on the left.
 :::step (i): zero $+3$, pole $-3$: mirror images, pole on the left.
 all-pass, stable
 :::step (ii): zero $-3$, pole $+3$: mirror images, so gain 1, but the pole is on the right.
@@ -6760,6 +6925,7 @@ all-pass, **unstable**
 :::step (iii): zero $+2$, pole $-3$: not mirror images. At $\omega = 0$:
 $|G(j0)| = 2/3$, not 1: not all-pass
 :::answer $\ans{\text{only (i)}}$. A useful all-pass has its poles on the left and its zeros on the right.
+:::remember **(s − a)/(s + a).**
 ```
 
 ```remember
@@ -6785,11 +6951,13 @@ From chapter 2, a term $e^{-\sigma t}$ settles (within 2 %) in about $4/\sigma$ 
 System A has poles $-0.3 \pm j2$; system B has poles $-3 \pm j2$. Compare their settling times.
 :::given $\given{\sigma_A = 0.3}$, $\given{\sigma_B = 3}$
 :::find settling time of each
+:::idea Both are stable, but one takes ten times as long.
 :::step A: $\fx{t_s \approx 4/\sigma}$
 $4/0.3 = 13.3\ \text{s}$
 :::step B:
 $4/3 = 1.33\ \text{s}$
 :::answer $\ans{A: 13.3\ \text{s},\ B: 1.33\ \text{s}}$. Both are absolutely stable; B is relatively more stable. Topic 2 shows how Routh can check "all poles left of $s = -\sigma$" without finding them.
+:::remember **t_s = 4/σ.**
 ```
 
 ## How the exam asks it
@@ -7263,6 +7431,7 @@ Let us test the array on a polynomial whose roots we already know, so we can see
 Take $(s - 1)(s + 2)(s + 3)$: roots $+1$, $-2$, $-3$, so exactly **one** root on the right. Build the Routh array and see what its first column says.
 :::given $\given{(s - 1)(s + 2)(s + 3)}$
 :::find the array and its first column
+:::idea The array counts for you, without solving anything.
 :::step Multiply the last two factors.
 $(s + 2)(s + 3) = s^2 + 5s + 6$
 :::step Multiply by $(s - 1)$.
@@ -7278,6 +7447,7 @@ $\dfrac{-15}{2.5} = -6$
 :::step Read the first column from top to bottom.
 $1,\ 4,\ 2.5,\ -6$: signs $+,\ +,\ +,\ -$
 :::answer $\ans{\text{one sign change}}$ (from $2.5$ to $-6$), and there is exactly **one** root on the right. The array told the truth. Sense check: the last row of the array always equals the last coefficient ($-6$).
+:::remember **Sign changes in the first column = roots on the right.**
 ```
 
 Do the same with two more polynomials whose roots we know: all three cases agree.
@@ -7321,6 +7491,7 @@ Let us watch it happen.
 For $s^3 + 3s^2 + 2s + K = 0$, find the first column as a formula in $K$, and evaluate it at $K = 3$, $K = 6$ and $K = 9$.
 :::given $\given{s^3 + 3s^2 + 2s + K = 0}$
 :::find first column at three values of $K$
+:::idea While K grows, one entry shrinks, becomes zero and then minus.
 :::step Rows $s^3$ and $s^2$.
 $1,\ 2$ and $3,\ K$
 :::step Row $s^1$: $\dfrac{3\times2 - 1\times K}{3}$
@@ -7334,6 +7505,7 @@ $1,\ 3,\ 0,\ 6$: a zero, the crossing moment
 :::step $K = 9$: first column
 $1,\ 3,\ -1,\ 9$: two changes
 :::answer $\ans{(6 - K)/3 \text{ passes through zero at } K = 6}$. Below 6: no root on the right. At 6: a pair on the axis. Above 6: two roots on the right. The array and the moving roots in the picture tell the same story.
+:::remember **Zero = the limit.**
 ```
 
 ```remember
@@ -7369,17 +7541,20 @@ If the $s^3$ coefficient is not 1: for $a_0s^3 + a_1s^2 + a_2s + a_3$ the condit
 Find the range of $K$ for which all roots of $s^3 + 3s^2 + 2s + K = 0$ are in the left half.
 :::given $\given{a = 3,\ b = 2,\ c = K}$
 :::find range of $K$
+:::idea For a cubic no table is needed.
 :::step Cubic rule $\fx{ab > c}$
 $3\times2 > K$, so $K < 6$
 :::step And the last coefficient must be positive.
 $K > 0$
 :::answer $\ans{0 < K < 6}$. At $K = 6$ the roots are $\pm j\sqrt2 = \pm j1.41$ and $-3$ (as in the picture above).
+:::remember **ab > c, and all positive.**
 ```
 
 ```example From an open-loop transfer function
 The loop gain is $GH = \dfrac{K}{s(s + 2)(s + 4)}$. Find the $K$ at which the system just becomes unstable, and the frequency of oscillation there.
 :::given $\given{GH = \dfrac{K}{s(s + 2)(s + 4)}}$
 :::find $K_{\text{marginal}}$ and $\omega$
+:::idea First the characteristic equation, then ab = c.
 :::step Characteristic equation $1 + GH = 0$: multiply out the denominator.
 $s(s + 2)(s + 4) = s(s^2 + 6s + 8) = s^3 + 6s^2 + 8s$
 :::step Add $K$.
@@ -7389,12 +7564,14 @@ $6\times8 = K$, so $K = 48$
 :::step Frequency: $\fx{\omega = \sqrt b}$
 $\omega = \sqrt8 = 2.83\ \text{rad/s}$
 :::answer $\ans{K = 48,\ \omega = 2.83\ \text{rad/s}}$. Check: $(s + 6)(s^2 + 8) = s^3 + 6s^2 + 8s + 48$ ✓.
+:::remember **K = ab, ω = √b.**
 ```
 
 ```example Coefficients depending on K
 For $s^3 + Ks^2 + (K + 2)s + 3 = 0$, find the condition for stability.
 :::given $\given{a = K,\ b = K + 2,\ c = 3}$
 :::find condition on $K$
+:::idea The rule makes an inequality in K. Then remember that each coefficient must be plus.
 :::step Cubic rule $ab > c$.
 $K(K + 2) > 3$
 :::step Multiply out and bring 3 across.
@@ -7404,6 +7581,7 @@ $(K + 3)(K - 1) > 0$
 :::step This holds for $K > 1$ or $K < -3$; but $a = K$ must be positive.
 $K > 1$
 :::answer $\ans{K > 1}$. Check at $K = 2$: $s^3 + 2s^2 + 4s + 3$, and $2\times4 = 8 > 3$ ✓.
+:::remember **Keep only the positive range.**
 ```
 
 ## A fourth-order example: the full array
@@ -7414,6 +7592,7 @@ For order 4 and above there is no one-line shortcut; build the array.
 Find the range of $k$ for which $s^4 + 3s^3 + 3s^2 + s + k = 0$ is stable, and the oscillation frequency at the limit.
 :::given $\given{s^4 + 3s^3 + 3s^2 + s + k = 0}$
 :::find range of $k$, and $\omega$ at the limit
+:::idea From the fourth order on one must build the table.
 :::step Row $s^4$: first, third, fifth coefficients.
 $1,\ 3,\ k$
 :::step Row $s^3$: second and fourth.
@@ -7433,6 +7612,7 @@ $\dfrac83s^2 + \dfrac89 = 0$
 :::step Solve.
 $s^2 = -\dfrac{8}{9}\times\dfrac{3}{8} = -\dfrac13$, so $\omega = \dfrac{1}{\sqrt3} = 0.577\ \text{rad/s}$
 :::answer $\ans{0 < k < \tfrac89,\ \omega = 0.577\ \text{rad/s at the limit}}$. Check: at $s^2 = -\tfrac13$, $s^4 + 3s^2 + \tfrac89 = \tfrac19 - 1 + \tfrac89 = 0$ ✓.
+:::remember **Limit: s¹ row zero; ω from the s² row.**
 ```
 
 ## Range of K and the frequency of sustained oscillation
@@ -7451,6 +7631,7 @@ Most exam questions are of this kind: a gain $K$ sits in the characteristic equa
 Unity feedback, $G(s) = \dfrac{K}{s(s + 1)(s + 2)(s + 3)}$. Find the range of $K$ for stability and the frequency of oscillation at the limit.
 :::given $\given{G(s) = \dfrac{K}{s(s + 1)(s + 2)(s + 3)}}$
 :::find range of $K$, $\omega$
+:::idea The same way. Multiply out carefully first.
 :::step Denominator: $(s + 1)(s + 2) = s^2 + 3s + 2$; $s(s + 3) = s^2 + 3s$.
 $(s^2 + 3s)(s^2 + 3s + 2) = s^4 + 3s^3 + 2s^2 + 3s^3 + 9s^2 + 6s$
 :::step Collect, then add $K$.
@@ -7468,12 +7649,14 @@ $0 < K < 10$
 :::step At $K = 10$: auxiliary equation from row $s^2$.
 $10s^2 + 10 = 0$, so $s = \pm j1$
 :::answer $\ans{0 < K < 10,\ \omega = 1\ \text{rad/s}}$. Check: at $s = j$, $s^4 + 6s^3 + 11s^2 + 6s + 10 = 1 - 6j - 11 + 6j + 10 = 0$ ✓.
+:::remember **Auxiliary: a s² + K = 0.**
 ```
 
 ```example Oscillation frequency given, find the gain
 A unity feedback system has $G(s) = \dfrac{K(s + 1)}{s^3 + as^2 + 2s + 1}$ and oscillates at 2 rad/s. Find $K$ and $a$.
 :::given $\given{G(s) = \dfrac{K(s + 1)}{s^3 + as^2 + 2s + 1}}$, $\given{\omega = 2\ \text{rad/s}}$
 :::find $K$ and $a$
+:::idea At the limit a cubic is (s² + ω²)(s + a).
 :::step Characteristic equation: $s^3 + as^2 + 2s + 1 + K(s + 1) = 0$; collect powers.
 $s^3 + as^2 + (2 + K)s + (1 + K) = 0$
 :::step It is a cubic with $b = 2 + K$. Oscillation frequency $\fx{\omega^2 = b}$.
@@ -7483,6 +7666,7 @@ $a(2 + K) = 1 + K$, so $4a = 3$
 :::step Solve.
 $a = 0.75$
 :::answer $\ans{K = 2,\ a = 0.75}$. Check: $s^3 + 0.75s^2 + 4s + 3 = (s^2 + 4)(s + 0.75)$ ✓, roots $\pm j2$.
+:::remember **b = ω², c = ab.** Compare terms.
 ```
 
 ## Special case 1: a zero in the first column
@@ -7499,6 +7683,7 @@ Sometimes a first-column entry comes out zero while the rest of its row is not z
 How many roots of $s^4 + s^3 + 2s^2 + 2s + 3 = 0$ are in the right half?
 :::given $\given{s^4 + s^3 + 2s^2 + 2s + 3 = 0}$
 :::find number of right-half roots
+:::idea One zero in the first column: write a tiny number and go on.
 :::step Rows $s^4$ and $s^3$.
 $1,\ 2,\ 3$ and $1,\ 2$
 :::step Row $s^2$: $\dfrac{1\times2 - 1\times2}{1}$ and $\dfrac{1\times3 - 1\times0}{1}$
@@ -7514,6 +7699,7 @@ $3$
 :::step First column.
 $1,\ 1,\ \varepsilon,\ -298,\ 3$: signs $+,\ +,\ +,\ -,\ +$
 :::answer $\ans{2 \text{ sign changes: two roots on the right}}$ (they are $0.41 \pm j1.29$). With $\varepsilon = -0.01$ instead: $1, 1, -, +302, 3$, again two changes ✓.
+:::remember **ε small and plus, then count the signs.**
 ```
 
 A second way, useful as a check: multiply the polynomial by $(s + 1)$. This only adds a root at $-1$ (on the left), so the right-half count is unchanged, and usually the zero disappears. Here $(s^4 + s^3 + 2s^2 + 2s + 3)(s + 1) = s^5 + 2s^4 + 3s^3 + 4s^2 + 5s + 3$, whose first column is $1, 2, 1, -3, 4.5, 3$: two changes again.
@@ -7542,6 +7728,7 @@ Sometimes a **complete row** becomes zero. We saw why in "Piece 2": the long div
 Analyse $s^3 + 3s^2 + 4s + 12 = 0$.
 :::given $\given{s^3 + 3s^2 + 4s + 12 = 0}$
 :::find right-half roots, axis roots
+:::idea A whole row of zeros tells of mirror roots.
 :::step Rows $s^3$ and $s^2$.
 $1,\ 4$ and $3,\ 12$
 :::step Row $s^1$: $\dfrac{3\times4 - 1\times12}{3}$
@@ -7557,12 +7744,14 @@ $1,\ 3,\ 6,\ 12$: no sign change
 :::step Roots of $A(s) = 0$.
 $3s^2 = -12$, so $s^2 = -4$, $s = \pm j2$
 :::answer $\ans{\text{no root on the right; } \pm j2 \text{ on the axis; marginally stable}}$, oscillating at 2 rad/s. The third root: $(s^2 + 4)(s + 3)$ gives $-3$ ✓. Cubic check: $ab = 3\times4 = 12 = c$, marginal, $\omega = \sqrt4 = 2$ ✓.
+:::remember **Derivative of the row above; its roots lie on the axis.**
 ```
 
 ```example Zero row with a real pair ± σ
 How many roots of $s^4 + 5s^3 + 5s^2 - 5s - 6 = 0$ are on the right?
 :::given $\given{s^4 + 5s^3 + 5s^2 - 5s - 6 = 0}$
 :::find number of right-half roots
+:::idea Mirror roots can also be ±σ on the real axis. Then one is on the right.
 :::step Rows $s^4$ and $s^3$.
 $1,\ 5,\ -6$ and $5,\ -5$
 :::step Row $s^2$: $\dfrac{5\times5 - 1\times(-5)}{5}$ and $\dfrac{5\times(-6) - 1\times0}{5}$
@@ -7578,6 +7767,7 @@ $1,\ 5,\ 6,\ 12,\ -6$: one sign change
 :::step Roots of $A(s) = 0$.
 $s^2 = 1$, so $s = \pm1$
 :::answer $\ans{\text{one root on the right}}$ (it is $+1$, from the pair $\pm1$). Indeed the polynomial is $(s^2 - 1)(s + 2)(s + 3)$.
+:::remember **Zero row: solve A(s) = 0, do not guess ±jω.**
 ```
 
 ```watchout
@@ -7598,6 +7788,7 @@ In the new variable $z$, the line $s = -\sigma$ becomes $z = 0$, the new imagina
 Check whether all roots of $s^3 + 6s^2 + 11s + 6 = 0$ lie to the left of $s = -0.5$.
 :::given $\given{s^3 + 6s^2 + 11s + 6 = 0}$, $\given{\sigma = 0.5}$
 :::find yes or no
+:::idea Move the axis to the line and test again.
 :::step Put $s = z - 0.5$. First term: $(z - 0.5)^3$
 $z^3 - 1.5z^2 + 0.75z - 0.125$
 :::step $6(z - 0.5)^2 = 6(z^2 - z + 0.25)$
@@ -7613,6 +7804,7 @@ $-0.125 + 1.5 - 5.5 + 6 = 1.875$
 :::step New polynomial; use the cubic rule $\fx{ab > c}$.
 $z^3 + 4.5z^2 + 5.75z + 1.875$: $4.5\times5.75 = 25.9 > 1.875$
 :::answer $\ans{\text{yes, all roots are left of } s = -0.5}$ (all coefficients positive and $ab > c$). Check: the roots are $-1, -2, -3$, that is $z = -0.5, -1.5, -2.5$ ✓.
+:::remember **s = z − σ, then Routh in z.**
 ```
 
 ## How the exam asks it
@@ -7978,6 +8170,7 @@ So the whole knob story is in one picture. Here it is drawn as a continuous path
 $G(s)H(s) = \dfrac{K}{s(s + 2)}$, characteristic equation $s^2 + 2s + K = 0$.
 :::find
 (a) The closed-loop poles at $K = 26$. (b) The $K$ for critical damping.
+:::idea Turn up K and watch where the roots go.
 :::step Roots are $-1 \pm \sqrt{1 - K}$; put $K = 26$
 $1 - 26 = -25$
 :::step Square root of a negative number
@@ -7990,6 +8183,7 @@ $1 - K = 0$
 $\ans{K = 1}$
 :::answer
 (a) $-1 \pm j5$. (b) $K = 1$, with both poles at −1. Sense check: the pole pair stays on the line $\sigma = -1$ for every $K > 1$, as the picture shows ✓.
+:::remember **Equal roots = critical damping.**
 ```
 
 ## Why we need a smarter way
@@ -8047,6 +8241,7 @@ Flip the length formula over and you get the magnitude condition in the box: $K$
 $G_0 = \dfrac{1}{s(s + 4)}$. Test $\given{s = -2 + j2}$.
 :::find
 On the locus? $\find{K}$ there?
+:::idea A point lies on the locus if the arrows'' angles add up to 180°.
 :::step Arrow from the pole at 0 to the point: 2 left, 2 up
 it points up-left
 :::step Its angle: $180^\circ$ minus the small angle $\tan^{-1}(2/2)$
@@ -8063,6 +8258,7 @@ $2\sqrt2 = 2.83$
 $2\sqrt2\times2\sqrt2 = 8$
 :::answer
 Yes, it is on the locus; $\ans{K = 8}$ there. Check: the closed loop $s^2 + 4s + 8 = 0$ has roots $-2 \pm j2$ ✓.
+:::remember **Angle decides "on or off", distances give K.**
 ```
 
 ```example A point that is not on the locus
@@ -8070,6 +8266,7 @@ Yes, it is on the locus; $\ans{K = 8}$ there. Check: the closed loop $s^2 + 4s +
 $G_0 = \dfrac{1}{s(s + 2)}$. Test $\given{s = j1}$ and $\given{s = -1 + j2}$.
 :::find
 Which point is on the locus, and $\find{K}$ there.
+:::idea Only the angle can say no.
 :::step $s = j1$: arrow from 0 points straight up
 $90^\circ$
 :::step Arrow from −2 to $j1$: 2 right, 1 up
@@ -8088,6 +8285,7 @@ $\sqrt{1 + 4} = \sqrt5$ each
 $\ans{K = 5}$
 :::answer
 $j1$ is **not** on the locus (no $K$ makes this system oscillate at 1 rad/s). $-1 + j2$ **is**, at $K = 5$. Sense check: the table above gave $-1 \pm j2$ at $K = 5$ ✓.
+:::remember **Sum of angles ≠ 180° → no K at all.**
 ```
 
 ## Where the locus starts and where it ends
@@ -8124,6 +8322,7 @@ At $K = 100$ one root has nearly reached the zero at −4, while the other has g
 $G_0 = \dfrac{s + 4}{(s + 1)(s + 2)}$; the table says $\given{s = -2 + j1.414}$ is a closed-loop pole at $K = 1$.
 :::find
 Check it with the angle and magnitude conditions.
+:::idea Zeros add, poles take off.
 :::step Arrow from the zero −4: 2 right, 1.414 up
 $\tan^{-1}(1.414/2) = \tan^{-1}(0.707) = 35.3^\circ$
 :::step Arrow from the pole −1: 1 left, 1.414 up
@@ -8142,6 +8341,7 @@ $\sqrt6 = 2.449$
 $2.449 \div 2.449 = 1$
 :::answer
 The point is on the locus and $\ans{K = 1}$, exactly as the table said ✓. Note how the zero''s angle came in with a **plus** sign.
+:::remember **K = Π(to poles)/Π(to zeros).**
 ```
 
 ## How many branches, and why the picture is a mirror image
@@ -8170,6 +8370,7 @@ Now $+1$ is an arrow pointing to the **right**, at $0^\circ$. So the angle condi
 A locus lies entirely on the real axis. It starts at −1 and −2; the branch from −1 moves **right** towards $+\infty$ and the branch from −2 moves **left** towards $-\infty$.
 :::find
 Is the loop negative or positive feedback, and what is the closed-loop transfer function?
+:::idea If the angles add up to 0° it is positive feedback.
 :::step Test a point on this locus, say $s = 0$ (right of both poles). Arrow from −1 points right
 $0^\circ$
 :::step Arrow from −2 also points right
@@ -8180,6 +8381,7 @@ $-(0^\circ + 0^\circ) = 0^\circ$: an **even** multiple of 180°
 $(s + 1)(s + 2) - K = 0$
 :::answer
 Positive feedback: $T = \ans{\dfrac{K}{(s + 1)(s + 2) - K}}$. For normal negative feedback the part **between** −1 and −2 would be on the locus and the branches would break away there (like $K/(s(s + 2))$ above).
+:::remember **Parts of the axis are then just the other way round.**
 ```
 
 ## How the exam asks it
@@ -8446,6 +8648,7 @@ So the total angle is $180^\circ \times$ (number of real poles and zeros to the 
 Poles at 0 and −2, no zeros.
 :::find
 Which parts of the real axis are on the locus.
+:::idea Stand on the axis and count what lies to your right.
 :::step A point right of 0: nothing to its right
 count 0, even → off
 :::step A point between −2 and 0: only the pole 0 to its right
@@ -8454,6 +8657,7 @@ count 1, odd → on
 count 2, even → off
 :::answer
 Only the segment from −2 to 0, just as we found by solving the quadratic in lesson 1 ✓.
+:::remember **Odd → on the locus.**
 ```
 
 ```example Which points are on the locus?
@@ -8461,6 +8665,7 @@ Only the segment from −2 to 0, just as we found by solving the quadratic in le
 $G = \dfrac{Ks(s + 2)}{(s + 5)(s + 7)}$; test $-1, -4, -6, -10$.
 :::find
 Points on the locus.
+:::idea Count poles and zeros together.
 :::step −1: to its right, zero at 0 → 1
 odd → on
 :::step −4: zeros 0, −2 → 2
@@ -8471,6 +8676,7 @@ odd → on
 even → off
 :::answer
 −1 and −6. The real-axis parts are $(-7, -5)$ and $(-2, 0)$: two branches start at −5 and −7, break away as a complex pair, and come back to end at the zeros −2 and 0.
+:::remember **−6 has 3: on.**
 ```
 
 A **double pole** counts as two. For $K/(s(s + 6)^2)$, a point between 0 and −6 has one pole to its right (on); a point left of −6 has $1 + 2 = 3$ (on). So the locus runs straight through the double pole.
@@ -8520,6 +8726,7 @@ Think of $\sigma_A$ as the "centre of gravity" of the poles, with the zeros coun
 $G = \dfrac{K}{s(s + 3)(s + 4)}$: poles 0, −3, −4; no zeros.
 :::find
 Asymptote angles and centroid.
+:::idea Far away only the difference in number counts; the branches fly off like spokes.
 :::step $P - Z = 3 - 0$
 $3$
 :::step Angles $(2q + 1)180^\circ/3$ for $q = 0, 1, 2$
@@ -8530,6 +8737,7 @@ $0 - 3 - 4 = -7$
 $\ans{\sigma_A = -2.33}$
 :::answer
 Asymptotes at ±60° and 180° from −2.33. Sense check: the centroid lies among the poles, a little left of their middle ✓.
+:::remember **Centroid = (Σpoles − Σzeros)/(P − Z), angles 180°(2q + 1)/(P − Z).**
 ```
 
 A neat special case (GATE 2005): for $K/s^3$, all three poles sit at the origin, so the centroid is 0 and the locus **is** the three asymptotes: rays from the origin at 60°, 180° and 300°. Check: $s^3 = -K$ gives $s = K^{1/3}$ at angles 60°, 180°, 300°.
@@ -8564,6 +8772,7 @@ Two branches meet and leave at **±90°** to the real axis.
 $G = \dfrac{K}{s(s + 6)}$.
 :::find
 Breakaway point.
+:::idea Two roots run toward each other and part where K is highest between them.
 :::step $K = -s(s + 6) = -s^2 - 6s$; differentiate
 $\dfrac{dK}{ds} = -2s - 6$
 :::step Set to zero
@@ -8574,6 +8783,7 @@ $s = -3$
 $K = 9$
 :::answer
 $\ans{-3}$, midway between the two poles, at $K = 9$ (the top of the hill in the picture). For two simple real poles the breakaway is always the midpoint.
+:::remember **dK/ds = 0. Two poles: the middle.**
 ```
 
 ```example Double pole
@@ -8581,6 +8791,7 @@ $\ans{-3}$, midway between the two poles, at $K = 9$ (the top of the hill in the
 $G = \dfrac{K}{s(s + 6)^2}$.
 :::find
 Breakaway between 0 and −6.
+:::idea The double pole pushes harder, so they part nearer to the single one.
 :::step $K = -s(s + 6)^2$; product rule for the derivative of $s(s + 6)^2$
 $(s + 6)^2 + s\cdot2(s + 6)$
 :::step Take out the common factor $(s + 6)$
@@ -8591,6 +8802,7 @@ $s = -6$ or $s = -2$
 $2\times4\times4 = 32$
 :::answer
 $\ans{s = -2}$ (the −6 is the double pole itself). Sense check: it is not the midpoint −3; the double pole at −6 pushes twice as hard, so the meeting point moves towards 0.
+:::remember **Take only the solution on the locus.**
 ```
 
 ```example Break-in with a zero
@@ -8598,6 +8810,7 @@ $\ans{s = -2}$ (the −6 is the double pole itself). Sense check: it is not the 
 $s^2 + 2s + 5 + 6Ks = 0$, i.e. $G = \dfrac{6Ks}{s^2 + 2s + 5}$.
 :::find
 Where the locus enters the real axis.
+:::idea Two branches come out of the complex plane and land on the axis, pulled by the zero.
 :::step Poles from $s^2 + 2s + 5 = 0$
 $s = -1 \pm j2$; zero at $s = 0$
 :::step Real-axis part: only the zero is real, so the locus is left of 0
@@ -8614,6 +8827,7 @@ $s^2 = 5$, so $s = \pm\sqrt5 = \pm2.236$
 $s = -\sqrt5$
 :::answer
 $\ans{s = -\sqrt5}$. The complex branches move on a circle of radius $\sqrt5$ round the zero and meet the axis there. Check: the distance from the zero (0) to the pole $-1 + j2$ is $\sqrt{1 + 4} = \sqrt5$ too ✓.
+:::remember **D′N = DN′. Two poles, one zero: circle round the zero.**
 ```
 
 ```remember
@@ -8634,6 +8848,7 @@ For a cubic $s^3 + as^2 + bs + c$: marginal when $ab = c$; crossing at $\omega =
 $G = \dfrac{K}{s(s + 3)(s + 4)}$.
 :::find
 Asymptotes and $j\omega$ crossing.
+:::idea Where do they fly to, and when do they cross into the unstable side?
 :::step $P - Z = 3$; angles
 $60^\circ, 180^\circ, 300^\circ$
 :::step Centroid $(0 - 3 - 4)/3$
@@ -8650,6 +8865,7 @@ $s^2 = -12$, $s = \pm j\sqrt{12} = \pm j3.46$
 $\omega^2 = 12$, $K = 7\times12 = 84$ ✓
 :::answer
 Asymptotes at ±60° and 180° from −2.33; the locus crosses the $j\omega$ axis at $\pm j\sqrt{12}$ when $K = 84$. Stable for $0 < K < 84$.
+:::remember **Crossing: Routh, s¹ row zero. K = 84, ω = √12.**
 ```
 
 ## Rule 5: angle of departure from a complex pole
@@ -8680,6 +8896,7 @@ The arrival rule comes the same way: the unknown arrow now belongs to a zero, so
 $G = \dfrac{K}{s(s^2 + 2s + 2)}$: poles $0$ and $-1 \pm j1$.
 :::find
 Angle of departure from $-1 + j1$.
+:::idea At the start the branch leaves so that the angles still add up to 180°.
 :::step Arrow from the pole 0 to $-1 + j1$: 1 left, 1 up
 $180^\circ - 45^\circ = 135^\circ$
 :::step Arrow from the pole $-1 - j1$ to $-1 + j1$: straight up
@@ -8688,6 +8905,7 @@ $90^\circ$
 $180^\circ - 225^\circ = -45^\circ$
 :::answer
 $\ans{\theta_d = -45^\circ}$: the branch leaves heading down and to the right. By symmetry, the branch from $-1 - j1$ leaves at $+45^\circ$.
+:::remember **θ_d = 180° − (other poles) + (zeros).**
 ```
 
 ```example Departure towards a break-in
@@ -8695,6 +8913,7 @@ $\ans{\theta_d = -45^\circ}$: the branch leaves heading down and to the right. B
 $G = \dfrac{6Ks}{s^2 + 2s + 5}$: poles $-1 \pm j2$, zero at 0.
 :::find
 Angle of departure from $-1 + j2$.
+:::idea The same; the zero''s angle is added.
 :::step Arrow from the zero 0 to $-1 + j2$: 1 left, 2 up
 $180^\circ - \tan^{-1}(2) = 180^\circ - 63.4^\circ = 116.6^\circ$
 :::step Arrow from the other pole $-1 - j2$: straight up
@@ -8703,6 +8922,7 @@ $90^\circ$
 $206.6^\circ$, the same as $-153.4^\circ$
 :::answer
 $\ans{\theta_d = 206.6^\circ}$: the branch leaves to the **left and a little down**, on its way round the circle to the break-in point $-\sqrt5$. Sense check: on a circle centred at 0, the direction of travel is at right angles to the radius: $116.6^\circ + 90^\circ = 206.6^\circ$ ✓.
+:::remember **Draw the arrows from each to the pole.**
 ```
 
 ## What adding a pole or a zero does
@@ -8743,6 +8963,7 @@ Use the rules in this order every time:
 Poles 0, −1, −2; no zeros. $P = 3$, $Z = 0$, so 3 branches.
 :::find
 Every feature of the root locus, and the range of $K$ for stability.
+:::idea Always the same order: axis, asymptotes, breakaway, crossing.
 :::step Real axis: between 0 and −1 one pole to the right (odd)
 on
 :::step Between −1 and −2: two poles to the right (even)
@@ -8769,6 +8990,7 @@ $K = 6$
 $\omega = 1.414$
 :::answer
 Branches from 0 and −1 meet at $-0.42$ ($K = 0.385$), break away, bend towards the ±60° asymptotes and cross the $j\omega$ axis at $\pm j1.41$ when $K = 6$. The third branch runs from −2 to $-\infty$. **Stable for $0 < K < 6$.**
+:::remember **Stable for 0 < K < 6 (ab = c).**
 ```
 
 ![Root locus of K/(s(s+1)(s+2)) with all the rules marked](fig:ct4-third)
@@ -8780,6 +9002,7 @@ Branches from 0 and −1 meet at $-0.42$ ($K = 0.385$), break away, bend towards
 Poles 0, −1; zero −3. $P = 2$, $Z = 1$.
 :::find
 Real-axis parts, asymptote, breakaway and break-in, stability.
+:::idea The zero pulls both branches back, so it never becomes unstable.
 :::step Real axis: between 0 and −1 (count 1)
 on
 :::step Between −1 and −3 (count 2)
@@ -8806,6 +9029,7 @@ $s = -1.5 \pm j1.936$
 $\sqrt{2.25 + 3.75} = \sqrt6$ ✓ on the circle
 :::answer
 A circle of radius $\sqrt6 = 2.45$ round the zero −3, leaving the axis at $-0.55$ and coming back at $-5.45$ ($K = 9.9$); then one branch ends at −3, the other runs to $-\infty$. All coefficients of $s^2 + (1 + K)s + 3K$ stay positive, so it is **stable for every $K > 0$**.
+:::remember **A zero on the left helps.** Radius √(distances multiplied).
 ```
 
 ![Root locus of K(s+3)/(s(s+1)): a circle of radius √6 centred at the zero −3, breakaway −0.55, break-in −5.45](fig:ct4-zero-circle)
@@ -8817,6 +9041,7 @@ A circle of radius $\sqrt6 = 2.45$ round the zero −3, leaving the axis at $-0.
 Poles 0 and $-1 \pm j1$; no zeros. $P = 3$.
 :::find
 Every feature of the locus.
+:::idea No real breakaway if dK/ds = 0 has no real solution.
 :::step Real axis: complex poles do not count; left of 0 the count is 1
 $(-\infty, 0)$ on
 :::step Asymptotes, $P - Z = 3$
@@ -8835,6 +9060,7 @@ $K = 4$
 $\omega = 1.414$
 :::answer
 The real branch runs from 0 to $-\infty$. The complex branches leave $-1 \pm j1$ at $\mp45^\circ$, bend round and follow the ±60° asymptotes from −0.67, crossing the $j\omega$ axis at $\pm j1.41$ when $K = 4$. **Stable for $0 < K < 4$.**
+:::remember **Then the departure angle shows the way.**
 ```
 
 ![Root locus of K/(s(s²+2s+2)): branches leave the complex poles at ∓45°, follow the ±60° asymptotes from −0.67 and cross at ±j1.41 when K = 4](fig:ct4-complex)
@@ -8858,6 +9084,7 @@ Where it cuts the locus are the poles with that $\zeta$; the magnitude condition
 $G = \dfrac{K}{s(s + 2)}$; want $\given{\zeta = 0.5}$.
 :::find
 The closed-loop poles and $\find{K}$.
+:::idea A fixed ζ is a line from the origin. Where it cuts the locus, there is the pole.
 :::step $\zeta$ line angle $\cos^{-1}0.5$
 $60^\circ$ from the negative real axis
 :::step The complex part of the locus is the line $\sigma = -1$; on the $\zeta$ line, height = $1\times\tan60^\circ$
@@ -8872,6 +9099,7 @@ $2$
 $\ans{K = 4}$
 :::answer
 $K = 4$, poles $-1 \pm j1.73$. Check with lesson 1: $\zeta = 1/\sqrt K = 1/2$ ✓.
+:::remember **K = product of the distances.**
 ```
 
 ```example Gain for ζ = 0.5 (third order)
@@ -8879,6 +9107,7 @@ $K = 4$, poles $-1 \pm j1.73$. Check with lesson 1: $\zeta = 1/\sqrt K = 1/2$ �
 $G = \dfrac{K}{s(s + 1)(s + 2)}$; want $\given{\zeta = 0.5}$. The $\zeta$ line cuts the locus at $\given{s = -0.333 + j0.577}$ (found by trying points along the line).
 :::find
 Check this point and find $\find{K}$.
+:::idea First check the point by the angle, then measure for K.
 :::step Arrow from 0: it lies on the $\zeta$ line
 angle $120^\circ$, length $0.667$
 :::step Arrow from −1: 0.667 right, 0.577 up; angle $\tan^{-1}(0.577/0.667)$
@@ -8897,6 +9126,7 @@ $0.588\times1.764 = 1.04$
 $-3 - 2\times(-0.333) = -2.33$
 :::answer
 $\ans{K \approx 1.04}$, poles $-0.33 \pm j0.58$ and $-2.33$. The third pole is about 7 times further left, so the complex pair dominates and the response is close to a true $\zeta = 0.5$ second-order one.
+:::remember **The sum of the poles stays the same: gives the third.**
 ```
 
 ## The rules on one page
@@ -9436,6 +9666,7 @@ Only the **amplitude** and **phase** change; the frequency stays the same. The s
 $G(s) = \dfrac{1}{1 + s}$, input $r(t) = \sin t$ switched on at $t = 0$, system at rest.
 :::find
 The complete output $c(t)$, and which part is left after a few seconds.
+:::idea At first there is a dying part, then only the sine remains, smaller and later.
 :::step Transform of the input ($\omega = 1$)
 $R(s) = \dfrac{1}{s^2 + 1}$
 :::step Output
@@ -9459,6 +9690,7 @@ $0.5\times0.018 = 0.009$
 :::answer
 $c(t) = 0.5e^{-t} + 0.707\sin(t - 45^\circ)$. The first part is the transient and is under 0.01 after 4 s; the second part is the steady sine.
 Sense check: at $t = 0$, $c = 0.5 + 0.707\sin(-45^\circ) = 0.5 - 0.5 = 0$ ✓ (the system started at rest).
+:::remember **Steady state = the sine through G(jω).**
 ```
 
 ![The total output starts at zero; the transient part dies and only the steady sine is left](fig:ct5-transient-dies)
@@ -9470,6 +9702,7 @@ Now the short way, which is what exams want. We do not need the transient at all
 $\dfrac{C(s)}{R(s)} = \dfrac{1}{1 + s}$, input $r(t) = \sin t$.
 :::find
 Steady-state output.
+:::idea The short way: put jω in for s.
 :::step Put $s = j1$
 $T(j1) = \dfrac{1}{1 + j}$
 :::step Magnitude: $\dfrac{1}{\sqrt{1^2 + 1^2}}$
@@ -9478,6 +9711,7 @@ $\dfrac{1}{\sqrt2} = 0.707$
 $-45^\circ$
 :::answer
 **$c(t) = 0.707\sin(t - 45^\circ)$**, the same as the long way gave. The output is smaller and $45^\circ$ late (that is $45/360$ of a cycle, or $0.785$ s at this frequency).
+:::remember **Size × |G|, angle + ∠G.**
 ```
 
 ![The output is the same sine, made smaller and shifted later](fig:ct5-sine)
@@ -9503,12 +9737,14 @@ This picture explains two things at a glance:
 $G(s) = \dfrac{(s^2 + 9)(s + 2)}{(s + 1)(s + 3)(s + 4)}$, input $\sin\omega t$.
 :::find
 Frequency at which the steady-state output is zero.
+:::idea A zero right on the axis swallows just this frequency.
 :::step At $s = j\omega$, the factor $s^2 + 9$ becomes $(j\omega)^2 + 9$
 $9 - \omega^2$
 :::step Zero when $9 - \omega^2 = 0$
 $\omega = 3$ rad/s
 :::answer
 **3 rad/s**. The zeros of $s^2 + 9$ are $\pm j3$, right on the $j\omega$ axis, so an input of 3 rad/s is blocked completely. The poles are all in the left half-plane, so the system is stable and the answer is meaningful.
+:::remember **s² + ω₀² on top: notch at ω₀.**
 ```
 
 ## Bandwidth: how far up in frequency the system follows
@@ -9534,6 +9770,7 @@ A small time constant (fast system) gives a large bandwidth. A sluggish system w
 $T(s) = \dfrac{1}{1 + 0.1s}$.
 :::find
 Bandwidth, and the 10–90 % rise time of its step response.
+:::idea Quick in time means wide in frequency.
 :::step Time constant
 $T = 0.1$ s
 :::step $\omega_b = 1/T$
@@ -9544,6 +9781,7 @@ $2.2\times0.1 = 0.22$ s
 $\omega_b\times t_r = 10\times0.22 = 2.2$
 :::answer
 **$\omega_b = 10$ rad/s, $t_r = 0.22$ s.** The product $\omega_b t_r = 2.2$ for every first-order system, because $\omega_b = 1/T$ and $t_r = 2.2T$.
+:::remember **ω_b = 1/T, t_r = 2.2T.**
 ```
 
 ### Bandwidth and rise time go together
@@ -9631,6 +9869,7 @@ So the bandwidth always lies between about $0.64\,\omega_n$ and $1.55\,\omega_n$
 $\zeta = 0.4$, $\omega_n = 10$ rad/s.
 :::find
 $M_r$, $\omega_r$ and the bandwidth.
+:::idea With little damping it rocks up at its own frequency, like a swing.
 :::step $\zeta^2$
 $0.4\times0.4 = 0.16$
 :::step $\sqrt{1 - 0.16}$
@@ -9651,6 +9890,7 @@ $1.8893$
 $10\times1.3745 = 13.7$ rad/s
 :::answer
 **$M_r = 1.36$ (2.7 dB) at $\omega_r = 8.25$ rad/s; $\omega_b \approx 13.7$ rad/s.** Sense check: $\zeta = 0.4 < 0.707$, so a peak must exist ✓, and $\omega_r$ is below $\omega_n = 10$ ✓.
+:::remember **M_r = 1/(2ζ√(1 − ζ²)), ω_r = ω_n√(1 − 2ζ²).** Only for ζ < 0.707.
 ```
 
 ```example From the peak back to the overshoot
@@ -9658,6 +9898,7 @@ $10\times1.3745 = 13.7$ rad/s
 A unity-feedback second-order system has a resonant peak $M_r = 1.25$.
 :::find
 $\zeta$ and the step-response peak overshoot.
+:::idea A peak in frequency tells of an overshoot in time.
 :::step $2\zeta\sqrt{1 - \zeta^2} = 1/M_r$
 $1/1.25 = 0.8$
 :::step Square both sides: $4\zeta^2(1 - \zeta^2) = 0.64$. Let $y = \zeta^2$
@@ -9674,6 +9915,7 @@ $\dfrac{\pi\times0.447}{0.894} = 1.571$
 $0.208$
 :::answer
 **$\zeta \approx 0.45$, overshoot $\approx 21\%$.** A peak of 25 % in the frequency domain goes with an overshoot of about 21 % in the time domain: the two ways of looking agree.
+:::remember **M_r → ζ → M_p. Take the smaller root.**
 ```
 
 ## Minimum-phase, all-pass and time delay
@@ -9720,6 +9962,7 @@ Why does the lag grow with $\omega$? One cycle takes $2\pi/\omega$ seconds. A fi
 A delay $e^{-0.1s}$, and an all-pass $\dfrac{1 - s/10}{1 + s/10}$, both at $\omega = 10$ rad/s.
 :::find
 The magnitude and phase of each.
+:::idea Both let the size through and only turn. The delay turns on and on, the all-pass at most 180°.
 :::step Delay: $\omega T = 10\times0.1$
 $1$ rad
 :::step In degrees: $1\times57.3$
@@ -9730,6 +9973,7 @@ $1$
 $-90^\circ$, magnitude 1
 :::answer
 **Delay: 0 dB, $-57.3^\circ$. All-pass: 0 dB, $-90^\circ$.** At $\omega = 100$ the delay gives $-573^\circ$ but the all-pass only about $-169^\circ$: the delay keeps going, the all-pass stops at $-180^\circ$.
+:::remember **Delay: −ωT·57.3°.**
 ```
 
 ## How the exam asks it
@@ -10183,6 +10427,7 @@ The last two lines follow straight from the blocks: far to the right every pole 
 $G(s) = \dfrac{1}{1 + s/5}$.
 :::find
 The exact magnitude and phase at $\omega = 5$ and $\omega = 50$, and the error of the straight-line plot.
+:::idea The straight lines are only off near the corner.
 :::step At $\omega = 5$: $\omega/a = 1$, size $= 1/\sqrt{1 + 1}$
 $0.707 = -3$ dB (line says 0 dB)
 :::step Phase at $\omega = 5$
@@ -10197,6 +10442,7 @@ $-20$ dB
 $-\tan^{-1}10 = -84.3^\circ$ (line says $-90^\circ$)
 :::answer
 At the corner the straight line is 3 dB too high; one decade later it is almost exact (error 0.04 dB). The phase line is off by 5.7° at $10a$. **The straight lines are worst right at the corner.**
+:::remember **At the corner −3 dB and −45°.**
 ```
 
 ```example A lightly damped quadratic
@@ -10204,6 +10450,7 @@ At the corner the straight line is 3 dB too high; one decade later it is almost 
 $G(s) = \dfrac{100}{s^2 + 4s + 100}$.
 :::find
 $\omega_n$, $\zeta$ and the true magnitude at $\omega_n$.
+:::idea With little damping the true curve jumps up above the lines.
 :::step Compare with $\dfrac{\omega_n^2}{s^2 + 2\zeta\omega_ns + \omega_n^2}$: $\omega_n^2 = 100$
 $\omega_n = 10$ rad/s
 :::step $2\zeta\omega_n = 4$
@@ -10214,6 +10461,7 @@ $\dfrac{1}{0.4} = 2.5$
 $+8$ dB
 :::answer
 **$\omega_n = 10$ rad/s, $\zeta = 0.2$, true value $+8$ dB at 10 rad/s** while the straight lines say 0 dB. Phase there: $-90^\circ$.
+:::remember **At ω_n: 1/(2ζ).**
 ```
 
 ```example Slope of a 4th-order system
@@ -10221,10 +10469,12 @@ $+8$ dB
 A 4th-order all-pole system.
 :::find
 High-frequency slope.
+:::idea Each pole brings 20 dB per decade down and 90° back.
 :::step Each pole adds −20 dB/dec
 $4\times(-20)$
 :::answer
 **−80 dB/decade** (and, if minimum phase, a final phase of $-360^\circ$).
+:::remember **n poles: −20n, −90°n.**
 ```
 
 ## Drawing an asymptotic Bode plot, step by step
@@ -10249,6 +10499,7 @@ Draw each one, then add the dB values point by point (and the angles point by po
 $G(s) = \dfrac{10}{s(1 + s)(1 + s/10)}$.
 :::find
 The straight-line magnitude at $\omega = 0.1, 1, 10, 100$, and the phase at $\omega = 1$ and $\omega = \sqrt{10}$.
+:::idea Begin at the left with the integrator, and bend by 20 dB at each corner.
 :::step At $\omega = 0.1$: $20 + (+20) + 0 + 0$
 $40$ dB
 :::step From 0.1 to 1 only $1/s$ is falling ($-20$ per decade)
@@ -10265,6 +10516,7 @@ $72.4 + 17.6 = 90^\circ$
 $-90 - 90 = -180^\circ$
 :::answer
 **40, 20, −20, −80 dB; phase $-140.7^\circ$ at 1 rad/s and exactly $-180^\circ$ at 3.16 rad/s.** (Two angles whose tangents multiply to 1, here $3.16\times0.316 = 1$, always add to $90^\circ$.) This $-180^\circ$ point will matter in lesson 4.
+:::remember **Add phases one by one; tan⁻¹x + tan⁻¹(1/x) = 90°.**
 ```
 
 ![The final straight-line plot with the exact curve: 3 dB below at each corner](fig:ct5-bode)
@@ -10287,6 +10539,7 @@ Exams often give the straight-line plot and ask for $G(s)$. Run the drawing step
 A straight-line Bode magnitude with $32$ dB at 1 rad/s and $-8$ dB at 10 rad/s; phase always negative.
 :::find
 $G(s)$.
+:::idea The slope tells the number of integrators, the height at ω = 1 the gain.
 :::step Slope over one decade
 $-8 - 32 = -40$ dB/dec, so two poles at the origin
 :::step At $\omega = 1$ the line $K/\omega^2$ equals $K$: $20\log K = 32$
@@ -10295,6 +10548,7 @@ $\log K = 1.6$
 $39.8$
 :::answer
 **$G(s) = \dfrac{39.8}{s^2}$.** Check: it crosses 0 dB at $\sqrt{39.8} = 6.3$ rad/s, which is between 1 and 10 ✓.
+:::remember **At ω = 1: 20 log K.**
 ```
 
 ```example Reading a type-1 plot
@@ -10302,6 +10556,7 @@ $39.8$
 $G(s) = \dfrac{100}{s(1 + s/10)}$.
 :::find
 Magnitude at $\omega = 1$, slopes, gain crossover (asymptotic).
+:::idea Walk along the lines to zero dB.
 :::step At $\omega = 1$ (below the corner): $20\log100$
 $40$ dB, slope −20 dB/dec
 :::step At $\omega = 10$ (corner): fall of 20 dB per decade
@@ -10310,6 +10565,7 @@ $40 - 20 = 20$ dB, slope becomes −40 dB/dec
 $\omega_{gc} = 10\times10^{0.5} = 31.6$ rad/s
 :::answer
 **40 dB at 1 rad/s; −20 then −40 dB/dec; gain crossover ≈ 31.6 rad/s.** (The starting line alone would cross 0 dB at $\omega = K = 100$; the corner at 10 bends it down earlier.)
+:::remember **Part of a decade = dB/slope.**
 ```
 
 ```example Finding G(s) when there is a zero
@@ -10317,6 +10573,7 @@ $\omega_{gc} = 10\times10^{0.5} = 31.6$ rad/s
 A straight-line magnitude plot starts at $-20$ dB/dec, becomes flat at 2 rad/s at a level of 20 dB, and falls at $-20$ dB/dec again from 20 rad/s.
 :::find
 $G(s)$.
+:::idea Each bend is a corner: up a zero, down a pole.
 :::step Starting slope $-20$: one pole at the origin
 type 1
 :::step Slope change $+20$ at 2 rad/s
@@ -10329,6 +10586,7 @@ $20\log\dfrac{K}{2} = 20$
 $\dfrac{K}{2} = 10$, $K = 20$
 :::answer
 **$G(s) = \dfrac{20(1 + s/2)}{s(1 + s/20)}$.** Check: the starting line $20/\omega$, if extended, crosses 0 dB at $\omega = K = 20$ ✓.
+:::remember **Get K from one point before the first corner.**
 ```
 
 ## Resonance peak in an RLC circuit
@@ -10342,6 +10600,7 @@ This is the quadratic block, with $\omega_0 = 1/\sqrt{LC}$ (here $\omega_n$ is u
 $L = 1$ mH, $C = 250$ µF, peak 26 dB at 2000 rad/s.
 :::find
 $R$.
+:::idea The height of the peak is Q.
 :::step Check $\omega_0 = 1/\sqrt{LC}$: $LC = 10^{-3}\times250\times10^{-6}$
 $2.5\times10^{-7}$, root $= 5\times10^{-4}$, so $\omega_0 = 2000$ rad/s ✓
 :::step $26$ dB as a ratio
@@ -10352,6 +10611,7 @@ $R = 2000\times10^{-3}/20$
 $2/20 = 0.1\ \Omega$
 :::answer
 **R = 0.10 Ω.** Sense check: $\zeta = \dfrac{1}{2Q} = 0.025$, very light damping, so a tall sharp peak is right ✓.
+:::remember **26 dB = 20. R = ω₀L/Q.**
 ```
 
 ```watchout
@@ -11021,6 +11281,7 @@ This crossing is the most important point of the plot, because −1 lies on the 
 $G(s) = \dfrac{K}{s(s + 1)(s + 2)}$.
 :::find
 The frequency and the point where the polar plot crosses the negative real axis.
+:::idea On the real axis there is no imaginary part. That gives ω, and ω the point.
 :::step Put $s = j\omega$ in the denominator: $(j\omega + 1)(j\omega + 2)$
 $2 - \omega^2 + j3\omega$
 :::step Multiply by $j\omega$ (use $j^2 = -1$)
@@ -11033,6 +11294,7 @@ $-6$
 $G(j\sqrt2) = \dfrac{K}{-6} = -\dfrac{K}{6}$
 :::answer
 **Crosses at $-K/6$, when $\omega = \sqrt2 = 1.41$ rad/s.** For $K = 3$ that is $-0.5$; for $K = 6$ the plot passes right through −1.
+:::remember **Im = 0 → ω → value.** Same as Routh.
 ```
 
 ```example Crossing point with a time delay
@@ -11040,6 +11302,7 @@ $G(j\sqrt2) = \dfrac{K}{-6} = -\dfrac{K}{6}$
 $G(s) = \dfrac{\pi e^{-0.25s}}{s}$.
 :::find
 Where the plot crosses the negative real axis.
+:::idea The delay turns by ωT, in radians.
 :::step Phase $= -\dfrac{\pi}{2}$ (from $1/s$) $- 0.25\omega$ (from the delay); set equal to $-\pi$
 $0.25\omega = \dfrac{\pi}{2}$
 :::step Solve
@@ -11048,6 +11311,7 @@ $\omega_{pc} = 2\pi$ rad/s
 $\dfrac{\pi}{2\pi} = 0.5$
 :::answer
 **At $(-0.5, j0)$.**
+:::remember **−90° − ωT = −180°.**
 ```
 
 ![Polar plot of 3/(s(s+1)(s+2)): it crosses the real axis at −0.5, short of −1](fig:ct5-nyquist)
@@ -11123,10 +11387,12 @@ The Nyquist plot is the image of the whole contour. It has three parts.
 $G(s)H(s) = \dfrac{3s + 5}{s - 1}$.
 :::find
 Where the infinite semicircle of the Nyquist contour maps.
+:::idea For huge s only the highest powers live.
 :::step Let $s \to \infty$: only the highest powers matter
 $\dfrac{3s}{s}$
 :::answer
 **To the single point $GH = 3$.** (Numerator and denominator have the same degree, so it is a constant, not the origin.)
+:::remember **Same degree: one point.** Strictly proper: the origin.
 ```
 
 ### Poles on the $j\omega$ axis: the small detour and the big arc
@@ -11164,6 +11430,7 @@ Put the three parts together: the polar plot comes in from far below (type 1), c
 $GH = \dfrac{K}{s(s + 1)(s + 2)}$, with $K = 3$ and with $K = 12$.
 :::find
 $N$, $Z$ and stability in each case.
+:::idea Look whether the curve goes round −1.
 :::step Open-loop poles 0, −1, −2 (the one at 0 is stepped around)
 $P = 0$
 :::step $K = 3$: crossing at $-3/6$
@@ -11178,6 +11445,7 @@ $N = 2$
 $2 + 0 = 2$
 :::answer
 **$K = 3$: stable. $K = 12$: unstable, with 2 closed-loop poles in the RHP.** Check with Routh: $s^3 + 3s^2 + 2s + K$ is stable only if $3\times2 > K$, that is $K < 6$ ✓; and the crossing reaches −1 exactly at $K = 6$ ✓.
+:::remember **Z = N + P, N clockwise. Z = 0 → stable.**
 ```
 
 ### An open-loop unstable system
@@ -11198,6 +11466,7 @@ So the whole plot is a circle through $-K$ and the origin (centre $-K/2$). Follo
 $G(s) = \dfrac{K}{s - 1}$, unity feedback, $K = 2$ and $K = 0.5$.
 :::find
 Closed-loop stability from the Nyquist plot, checked directly.
+:::idea With an unstable plant the curve **must** go round −1, against the clock.
 :::step Open-loop pole at $+1$
 $P = 1$
 :::step $K = 2$: circle from −2 to 0, −1 inside, anticlockwise
@@ -11210,6 +11479,7 @@ $N = 0$, $Z = 0 + 1 = 1$, unstable
 closed-loop pole at $s = 1 - K$
 :::answer
 **$K = 2$: stable (pole at $-1$). $K = 0.5$: unstable (pole at $+0.5$).** Here feedback makes an unstable plant stable, and the anticlockwise turn is exactly what shows it.
+:::remember **P = 1 needs N = −1.**
 ```
 
 ```example Counting RHP closed-loop poles
@@ -11217,6 +11487,7 @@ closed-loop pole at $s = 1 - K$
 $G(s) = \dfrac{K}{(s + a)(s - b)(s + c)}$ (all constants positive). The plot of $1 + G$ encircles the origin once clockwise.
 :::find
 RHP poles of the closed loop.
+:::idea 1 + G around zero is the same as G around −1.
 :::step Open-loop RHP poles (from $s - b$)
 $P = 1$
 :::step Clockwise encirclements of the origin by $1 + G$ (same as of −1 by $G$)
@@ -11225,6 +11496,7 @@ $N = 1$
 $1 + 1 = 2$
 :::answer
 **2 closed-loop poles in the RHP** — unstable.
+:::remember **Just add P.**
 ```
 
 ```watchout
@@ -11619,6 +11891,7 @@ For a minimum-phase system:
 Magnitude $1.3, 1.2, 1.0, 0.8, 0.5, 0.3$ at phase $-130^\circ, -140^\circ, -150^\circ, -160^\circ, -180^\circ, -200^\circ$ respectively.
 :::find
 GM and PM.
+:::idea How far to the edge, once in size and once in angle?
 :::step At $-180^\circ$, $|G| = 0.5$: $GM = 1/0.5$
 $2$
 :::step In dB: $20\log2$
@@ -11627,6 +11900,7 @@ $6$ dB
 $30^\circ$
 :::answer
 **GM = 6 dB, PM = 30°** — stable. (The 0 dB row comes before the $-180^\circ$ row, so $\omega_{gc} < \omega_{pc}$ ✓.)
+:::remember **GM at −180°, PM at |G| = 1.**
 ```
 
 ```example Both margins of 3/(s(s + 1)(s + 2))
@@ -11634,6 +11908,7 @@ $30^\circ$
 $GH = \dfrac{3}{s(s + 1)(s + 2)}$.
 :::find
 GM and PM.
+:::idea GM comes from the crossing with the axis, PM by trial.
 :::step Phase crossover (lesson 3): $\omega_{pc} = \sqrt2$, crossing at $-K/6$
 $-3/6 = -0.5$
 :::step $GM = 1/0.5$
@@ -11648,6 +11923,7 @@ $-90 - 44.1 - 25.9 = -160^\circ$
 $20^\circ$
 :::answer
 **GM = 2 (6 dB) at 1.41 rad/s; PM ≈ 20° at 0.97 rad/s.** Stable, with $\omega_{gc} < \omega_{pc}$ ✓. A PM of 20° is low: the step response will ring (see the $\zeta$ rule below).
+:::remember **GM = 6/K here. Stable: ω_gc < ω_pc.**
 ```
 
 ```example Margins of the lesson-2 Bode plot
@@ -11655,6 +11931,7 @@ $20^\circ$
 $G(s) = \dfrac{10}{s(1 + s)(1 + s/10)}$ (built step by step in lesson 2, where the phase reached $-180^\circ$ at $\omega = \sqrt{10}$).
 :::find
 The gain margin, exactly.
+:::idea The straight lines are too rough when it is close.
 :::step $\omega_{pc} = \sqrt{10} = 3.162$; the three sizes in the denominator: $\omega$, $\sqrt{1 + \omega^2}$, $\sqrt{1 + \omega^2/100}$
 $3.162$, $\sqrt{11} = 3.317$, $\sqrt{1.1} = 1.049$
 :::step Multiply: $3.162\times3.317$
@@ -11667,6 +11944,7 @@ $0.909$
 $1.1$, that is $20\log1.1 = 0.83$ dB
 :::answer
 **GM = 1.1 (only 0.83 dB).** The straight lines of lesson 2 put the gain crossover at 3.16 rad/s, right on top of $\omega_{pc}$, as if the loop were exactly marginal. The exact curve is 0.83 dB lower there, so the loop is just barely stable. Check with Routh: put a general gain $K$ in place of the 10. The characteristic equation is $s^3 + 11s^2 + 10s + 10K = 0$, which is stable only if $11\times10 > 10K$, that is $K < 11$. So the critical gain is 11 and $GM = 11/10 = 1.1$ ✓.
+:::remember **Then compute exactly.**
 ```
 
 ## Why $K/(s(s+a))$ has infinite gain margin
@@ -11686,6 +11964,7 @@ But infinite GM does **not** mean a good loop. As $K$ rises, $\omega_{gc}$ moves
 $GH = \dfrac{8}{s(s + 2)}$.
 :::find
 GM, PM, and the closed-loop damping ratio.
+:::idea Two poles never reach −180°, so no gain can upset them.
 :::step Phase $= -90 - \tan^{-1}(\omega/2)$ never reaches $-180^\circ$
 $GM = \infty$
 :::step $|GH| = 1$: $\omega\sqrt{\omega^2 + 4} = 8$; square it
@@ -11702,6 +11981,7 @@ $38.7^\circ$
 $\zeta = 0.354$
 :::answer
 **GM = ∞, PM = 38.7°, $\zeta = 0.354$.** The rule $\zeta \approx PM/100$ gives 0.39: close, as the next section explains.
+:::remember **GM = ∞, ζ ≈ PM/100.**
 ```
 
 ## Phase margin and damping: where $\zeta \approx PM/100$ comes from
@@ -11746,6 +12026,7 @@ The loop can tolerate a delay up to the point where this reaches zero: the large
 $G(s) = \dfrac{Ke^{-s}}{s}$, unity feedback.
 :::find
 $K$ for $PM = 30^\circ$.
+:::idea The delay costs no size, only angle, and more the faster the loop.
 :::step $|G| = K/\omega = 1$ (the delay has size 1)
 $\omega_{gc} = K$
 :::step Phase at $\omega_{gc}$: $-\dfrac{\pi}{2}$ from $1/s$, $-\omega_{gc}\times1$ from the delay (radians)
@@ -11756,6 +12037,7 @@ $\pi - \dfrac{\pi}{2} - K = \dfrac{\pi}{2} - K$
 $K = \dfrac{\pi}{2} - \dfrac{\pi}{6} = \dfrac{\pi}{3}$
 :::answer
 **K = π/3 = 1.05.** Without the delay this loop would have PM = 90° at any $K$; the delay takes $1.05$ rad $= 60^\circ$ away.
+:::remember **ω_gc = K; PM = 90° − K (rad).**
 ```
 
 ```example How much delay can a loop take?
@@ -11763,6 +12045,7 @@ $K = \dfrac{\pi}{2} - \dfrac{\pi}{6} = \dfrac{\pi}{3}$
 A loop has $PM = 45^\circ$ at $\omega_{gc} = 2$ rad/s. A sensor adds a delay of 0.2 s.
 :::find
 The new PM, and the largest delay before instability.
+:::idea The delay eats up the phase margin.
 :::step Lag added at $\omega_{gc}$: $\omega_{gc}T = 2\times0.2$
 $0.4$ rad
 :::step In degrees: $0.4\times57.3$
@@ -11775,6 +12058,7 @@ $0.785$ rad
 $0.39$ s
 :::answer
 **PM falls to about 22°; the loop goes unstable for a delay above about 0.39 s.** Sense check: a 0.2 s delay used about half of the 0.39 s allowance, and PM fell to about half ✓.
+:::remember **T_max = PM(rad)/ω_gc.**
 ```
 
 ## Special cases and one trap
@@ -11792,6 +12076,7 @@ The margins assume the "usual" shape of plot. When the plot crosses the negative
 An open-loop stable system (type 1, shaped like the plots of lesson 3) whose polar plot crosses the negative real axis at −1.42.
 :::find
 Closed-loop stability.
+:::idea It crosses beyond −1: too much gain.
 :::step GM $= 1/1.42$
 $0.704$
 :::step In dB: $20\log0.704$
@@ -11802,6 +12087,7 @@ $N = 2$, $P = 0$
 $2$
 :::answer
 **Closed loop unstable** (two RHP poles). The gain would have to be cut to 0.70 of its value (by 3 dB) to reach the edge.
+:::remember **GM < 1, negative in dB → unstable.**
 ```
 
 ```watchout
@@ -12088,6 +12374,7 @@ The two wishes want two different settings of the same knob: 40 and 4.
 $G(s) = \dfrac{K}{s(s+2)}$, unity feedback. $K_v = K/2$ and $\zeta = 1/\sqrt K$.
 :::find
 $\zeta$, overshoot and ramp error for $K = 4$ and for $K = 40$.
+:::idea One knob cannot serve two wishes: exact and calm.
 :::step $K = 4$: $\zeta = 1/\sqrt4$
 $\zeta = 0.5$, overshoot about 16%
 :::step $K = 4$: $K_v = 4/2$
@@ -12098,6 +12385,7 @@ $K_v = 20$, ramp error $= 1/20 = 0.05$ (good)
 $\zeta = 0.16$, overshoot about 60% (very poor)
 :::answer
 **No single $K$ meets both wishes.** Sense check: on the root locus of this plant the branches run straight up and down the line $\sigma = -1$, so raising $K$ only makes the poles more oscillatory.
+:::remember **So a compensator is needed.**
 ```
 
 ![Left: turning K only slides the closed-loop poles up the line σ = −1. Right: K = 4 is calm but inaccurate, K = 40 is accurate but swings 60%](fig:ct6-one-knob)
@@ -12142,6 +12430,7 @@ Write $T = 1/p$ (the pole''s time constant, in seconds). For a lead, $1/z$ is bi
 $C_1 = \dfrac{10(s + 1)}{s + 10}$, $C_2 = \dfrac{s + 10}{10(s + 1)}$, $C_3 = \dfrac{1 + 0.5s}{1 + s}$.
 :::find
 The type of each.
+:::idea Which lies nearer to the origin?
 :::step $C_1$: zero at $-1$, pole at $-10$
 zero nearer the origin: **lead**
 :::step $C_2$: zero at $-10$, pole at $-1$
@@ -12152,6 +12441,7 @@ zero at $-2$, pole at $-1$
 pole nearer the origin: **lag**
 :::answer
 $\ans{C_1 \text{ lead};\ C_2 \text{ and } C_3 \text{ lag}}$. Sense check for $C_3$: in time-constant form the bigger time constant (1 s) is in the denominator, so it is a lag ✓.
+:::remember **Zero nearer: lead. Pole nearer: lag.**
 ```
 
 ```watchout
@@ -12212,6 +12502,7 @@ Gain 1 at low frequency, $1/b$ at high frequency.
 $R_1 = 100$ kΩ, $R_2 = 25$ kΩ, $C = 1$ µF.
 :::find
 Its transfer function, the maximum phase lead and where it occurs.
+:::idea The capacitor lets quick changes pass by R₁.
 :::step $aT = R_1C = 100\times10^3\times1\times10^{-6}$
 $aT = 0.1$ s
 :::step $a = (R_1 + R_2)/R_2 = 125/25$
@@ -12226,6 +12517,7 @@ $0.667$, so $\phi_m = 41.8^\circ$
 $\omega_m = 22.4$ rad/s
 :::answer
 $\ans{\tfrac15(1 + 0.1s)/(1 + 0.02s),\ 41.8^\circ \text{ at } 22.4 \text{ rad/s}}$. Sense check: 22.4 lies between the corners 10 and 50 ✓; an amplifier of gain 5 is needed to make up the $1/5$ loss.
+:::remember **a = (R₁ + R₂)/R₂, ω_m = √(corner · corner).**
 ```
 
 ### The op-amp version
@@ -12319,6 +12611,7 @@ A single lead stage is kept below about 60°: beyond that $a$ grows very fast, a
 $G_c(s) = \dfrac{1 + 0.4s}{1 + 0.1s}$.
 :::find
 Maximum phase lead and where it occurs.
+:::idea It helps most in the middle between the two corners.
 :::step Read the time constants: $aT = 0.4$, $T = 0.1$
 $a = 0.4/0.1 = 4$
 :::step $\sin\phi_m = (4 - 1)/(4 + 1)$
@@ -12331,6 +12624,7 @@ $2$
 $5$ rad/s
 :::answer
 $\ans{36.9^\circ \text{ at } 5 \text{ rad/s}}$. Sense check: the corners are 2.5 and 10 rad/s, and $\sqrt{2.5\times10} = 5$ ✓. The gain added there is $10\log4 = 6$ dB.
+:::remember **sin φ_m = (a − 1)/(a + 1).**
 ```
 
 The same reasoning for a lag $\dfrac{1 + Ts}{1 + bTs}$ gives a phase **dip** of the same shape: maximum lag $\sin^{-1}\dfrac{b - 1}{b + 1}$ at $\omega = \dfrac{1}{T\sqrt b}$. But, as we will see, a lag network is not used for its dip; the dip is kept out of the way.
@@ -12371,6 +12665,7 @@ The plan follows from what we have learnt:
 $G(s) = \dfrac{K}{s(s+2)}$. Wanted: $K_v = 20$ and $\text{PM} \ge 45^\circ$.
 :::find
 A lead compensator $\dfrac{1 + aTs}{1 + Ts}$.
+:::idea First K from the error, then see how much phase is missing, then place the lead at the new crossover.
 :::step Gain for $K_v$: $K/2 = 20$
 $K = 40$
 :::step Old crossover: $|G(j\omega)| = 1$ means $\omega\sqrt{\omega^2 + 4} = 40$; square, with $x = \omega^2$
@@ -12395,6 +12690,7 @@ $aT = 0.226$ s
 $-130.4^\circ$, so $\text{PM} \approx 49.6^\circ$
 :::answer
 $\ans{G_c(s) = \dfrac{1 + 0.226s}{1 + 0.0566s}}$ (zero at $-4.42$, pole at $-17.7$) with $K = 40$. PM rises from 18° to about 50° ✓, and the crossover rises from 6.2 to 8.8 rad/s (faster). Notice the plant itself lost 5° of margin (18° down to 12.8°) when the crossover moved: that is what the safety margin was for.
+:::remember **Take a few degrees more, as the crossover moves up.**
 ```
 
 ```watchout
@@ -12435,6 +12731,7 @@ In the story, keep $K = 4$ and add $\dfrac{s + 0.1}{s + 0.01}$. The zero and pol
 Dominant pole $s_1 = -1 + j1.73$; lag zero at $-0.1$, lag pole at $-0.01$; $K = 4$.
 :::find
 The net angle the lag adds at $s_1$, and the new $K_v$.
+:::idea Zero and pole so near together hardly turn anything, but at s = 0 their ratio counts fully.
 :::step Line from the zero: $s_1 - (-0.1) = -0.9 + j1.73$; angle $= 180^\circ - \tan^{-1}(1.73/0.9)$
 $180^\circ - 62.5^\circ = 117.5^\circ$
 :::step Line from the pole: $s_1 - (-0.01) = -0.99 + j1.73$; angle $= 180^\circ - \tan^{-1}(1.73/0.99)$
@@ -12445,6 +12742,7 @@ $117.5^\circ - 119.8^\circ = -2.3^\circ$
 $2\times10 = 20$
 :::answer
 Only $-2.3^\circ$: the poles barely move ($\zeta$ stays near 0.49), yet $\ans{K_v = 20}$ ✓. The price is a third closed-loop pole near the dipole (at about $-0.1$), which gives a small, slow creep at the end of the step response.
+:::remember **K_v × z/p, the poles stay.**
 ```
 
 ### Lag design, step by step
@@ -12459,6 +12757,7 @@ Only $-2.3^\circ$: the poles barely move ($\zeta$ stays near 0.49), yet $\ans{K_
 $G(s) = \dfrac{40}{s(s+2)}$ (already $K_v = 20$). Wanted $\text{PM} \ge 45^\circ$.
 :::find
 A lag $\dfrac{1 + Ts}{1 + bTs}$.
+:::idea The lag lowers the gain, so the crossover moves to where the phase is still good.
 :::step Wanted plant phase: $-180 + 45 + 5$
 $-130^\circ$
 :::step $-90^\circ - \tan^{-1}(\omega/2) = -130^\circ$
@@ -12475,6 +12774,7 @@ $1/T \approx 0.17$ rad/s, $T \approx 6$ s
 $54$ s (pole corner $1/54 = 0.0185$ rad/s)
 :::answer
 $\ans{G_c(s) = \dfrac{1 + 6s}{1 + 54s}}$. PM comes out about 45° ✓, $K_v$ stays 20. Compare with the lead design: the lead **raised** the crossover to 8.8 rad/s; the lag **lowered** it to 1.7 rad/s. Same specs met, but the lag system is about five times slower.
+:::remember **Calmer, but slower.** Zero a decade below.
 ```
 
 ```remember
@@ -12498,6 +12798,7 @@ Often $a = b$, so the gain is 1 at both ends and dips in the middle. A single pa
 $G_c(s) = \dfrac{(1 + 10s)(1 + 0.5s)}{(1 + 100s)(1 + 0.05s)}$.
 :::find
 Which part is lag, which is lead, and roughly where each acts.
+:::idea Put the corners in order.
 :::step Corners: $1/100$, $1/10$, $1/0.5$, $1/0.05$
 pole 0.01, zero 0.1, zero 2, pole 20
 :::step 0.01 (pole) then 0.1 (zero)
@@ -12508,6 +12809,7 @@ lead section; largest lead near $\sqrt{2\times20} = 6.3$ rad/s
 $5/5 = 1$
 :::answer
 $\ans{\text{lag between 0.01 and 0.1, lead between 2 and 20}}$. Sense check: gain 1 at both ends, as for a lag-lead with $a = b = 10$ ✓.
+:::remember **Pole first: lag part. Zero first: lead part.**
 ```
 
 ```watchout
@@ -13102,6 +13404,7 @@ Bigger $K_p$ → smaller error, but never zero, and usually more overshoot.
 Car speed model $G(s) = \dfrac{1}{s + 1}$ (so $G(0) = 1$). Target speed 1 (per unit). P controller.
 :::find
 Steady error for $K_p = 4$ and for $K_p = 9$.
+:::idea P only acts if there is an error. So some error must stay.
 :::step $K_p = 4$: $e_{ss} = 1/(1 + 4\times1)$
 $1/5 = 0.2$
 :::step Final speed
@@ -13110,6 +13413,7 @@ $1 - 0.2 = 0.8$
 $1/10 = 0.1$
 :::answer
 $\ans{0.2 \text{ and } 0.1}$. Sense check: with $K_p = 4$ the effort is $4\times0.2 = 0.8$, and the plant turns 0.8 of effort into $0.8\times G(0) = 0.8$ of speed ✓. More gain halves the error but cannot remove it.
+:::remember **1/(1 + K_pG(0)).**
 ```
 
 ## I: remember the past until the error is gone
@@ -13139,6 +13443,7 @@ $$e_{ss}(\text{step}) = 0, \qquad K_v = K_iG(0), \qquad e_{ss}(\text{ramp}) = \f
 Plant $G(s) = \dfrac{1}{(s + 1)(s + 2)}$, PI with $K_p = 10$, unity feedback.
 :::find
 The range of $K_i$ for stability.
+:::idea Memory that is too strong runs over the goal.
 :::step Characteristic equation $1 + \dfrac{10s + K_i}{s(s + 1)(s + 2)} = 0$
 $s(s^2 + 3s + 2) + 10s + K_i = 0$
 :::step Expand
@@ -13151,6 +13456,7 @@ $K_i$
 $36 - K_i > 0$ and $K_i > 0$
 :::answer
 $\ans{0 < K_i < 36}$. With $K_i = 8$ the loop is stable but overshoots 29% (P alone: 22%). Too much memory makes the loop "overdo" its corrections.
+:::remember **Routh: 3 × 12 > K_i.**
 ```
 
 ```example PI control of an unstable plant
@@ -13158,6 +13464,7 @@ $\ans{0 < K_i < 36}$. With $K_i = 8$ the loop is stable but overshoots 29% (P al
 Plant $G(s) = \dfrac{1}{s - 1}$, PI controller $3 + \dfrac1s$, unity feedback, unit step reference.
 :::find
 Final plant output and final controller output.
+:::idea At rest the error is zero, and the integrator alone holds what the plant needs.
 :::step Open loop $\dfrac{3s + 1}{s}\cdot\dfrac{1}{s - 1}$; characteristic equation $s(s - 1) + 3s + 1 = 0$
 $s^2 + 2s + 1 = 0$ → stable (double pole at $-1$)
 :::step The loop is stable and contains an integrator, so the step error is zero
@@ -13168,6 +13475,7 @@ $y = -u$
 $u(\infty) = -1$
 :::answer
 $\ans{\text{plant output } 1,\ \text{controller output } -1}$. Sense check: the error is zero, so the P part is zero; the whole $-1$ is held by the integrator''s memory, exactly as in the car picture.
+:::remember **u = y/G(0).**
 ```
 
 ```example Ramp error with PI
@@ -13175,6 +13483,7 @@ $\ans{\text{plant output } 1,\ \text{controller output } -1}$. Sense check: the 
 Plant $G(s) = \dfrac{1}{(s + 1)(s + 2)}$, PI with $K_i = 8$.
 :::find
 Steady error for a unit ramp.
+:::idea The integrator makes it type 1.
 :::step $G(0) = 1/(1\times2)$
 $0.5$
 :::step $K_v = K_iG(0) = 8\times0.5$
@@ -13183,6 +13492,7 @@ $4\ \text{s}^{-1}$
 $1/4 = 0.25$
 :::answer
 $\ans{0.25}$. Sense check: without the integrator ($K_i = 0$) the type would be 0 and the ramp error would grow without limit; PI makes it finite.
+:::remember **K_v = K_i·G(0).**
 ```
 
 ## D: look ahead and brake early
@@ -13216,6 +13526,7 @@ On the s-plane the closed-loop poles slide **along the circle of radius $\omega_
 $G(s) = \dfrac{4}{s(s + 1)}$ with unity feedback; then a PD controller $1 + 0.5s$ is added.
 :::find
 Damping ratio and settling time before and after.
+:::idea D looks at how fast it comes and brakes in time.
 :::step Before: $s^2 + s + 4 = 0$; $\omega_n = \sqrt4$
 $\omega_n = 2$
 :::step $2\zeta\omega_n = 1$, so $\zeta = 1/(2\times2)$
@@ -13230,6 +13541,7 @@ $8$ s
 $2.7$ s
 :::answer
 $\ans{\zeta: 0.25 \to 0.75}$ with $\omega_n$ unchanged; settling time falls from about 8 s to 2.7 s. Sense check with the formula: $0.25 + 0.5\times\sqrt4/2 = 0.25 + 0.5 = 0.75$ ✓. (The PD zero at $-2$ adds a little extra overshoot, 8% instead of the 3% a plain $\zeta = 0.75$ would give.)
+:::remember **D raises ζ, not ω_n.**
 ```
 
 **D does not change the steady-state error.** At $s \to 0$, $K_p + K_ds \to K_p$. The error constants, and the type, are exactly as with P alone. D only acts while things are **changing**.
@@ -13245,12 +13557,14 @@ In the maths: with $G_c = K_ds$ on a type-0 plant, $K_{pos} = \lim_{s\to0}K_ds\,
 Plant $\dfrac{1}{(s + 1)(s + 2)}$, controller $4s$ only, unity feedback, unit step.
 :::find
 Final output.
+:::idea At the end nothing changes any more, so D has nothing to say.
 :::step Closed loop $\dfrac{4s}{(s + 1)(s + 2) + 4s}$
 $\dfrac{4s}{s^2 + 7s + 2}$ (stable)
 :::step Final value $= \lim_{s\to0} s\cdot\dfrac1s\cdot\dfrac{4s}{s^2 + 7s + 2}$
 $0/2 = 0$
 :::answer
 $\ans{0}$: the output rises to about 0.5 and dies away completely. A controller that only watches the slope forgets the target itself.
+:::remember **Never D alone.**
 ```
 
 ### Two practical troubles of D: noise and derivative kick
@@ -13328,6 +13642,7 @@ The result is a steady swing between the two limits, called a **limit cycle**. I
 Room heater, set 22 °C with a band of ±1 °C (on at 21, off at 23). Heater on: the room warms 0.5 °C/min. Heater off: it cools 0.25 °C/min.
 :::find
 ON time, OFF time and cycles per hour; then the same for a band of ±0.5 °C.
+:::idea A narrow band keeps the temperature better but switches more often.
 :::step Swing each way $= 23 - 21$
 $2$ °C
 :::step ON time $= 2/0.5$
@@ -13340,6 +13655,7 @@ $12$ min, so $60/12 = 5$ cycles per hour
 $2 + 4 = 6$ min, so 10 cycles per hour
 :::answer
 $\ans{\text{4 min on, 8 min off, 5 cycles/h; halving the band doubles it to 10 cycles/h}}$. Sense check: halving the band halves both times, so the switching rate doubles ✓.
+:::remember **Time = swing/rate. Half the band, twice as often.**
 ```
 
 ```remember
@@ -13870,6 +14186,7 @@ $$u = Ri_L + L\frac{di_L}{dt} + v_C \quad\Rightarrow\quad \dot x_2 = -\frac{1}{L
 $R = 3\ \Omega$, $L = 1$ H, capacitance $0.5$ F; output = capacitor voltage.
 :::find
 $A$, $B$, $C$, $D$.
+:::idea The states are what stores energy: capacitor voltage and coil current.
 :::step $\dot x_1 = x_2/C$, with capacitance 0.5 F
 $\dot x_1 = x_2/0.5 = 2x_2$
 :::step $\dot x_2 = -x_1/L - (R/L)x_2 + u/L$, with $L = 1$ and $R = 3$
@@ -13880,6 +14197,7 @@ $A = \begin{bmatrix}0 & 2\\ -1 & -3\end{bmatrix}$, $B = \begin{bmatrix}0\\1\end{
 $C = [1\ \ 0]$, $D = 0$
 :::answer
 $\ans{\dot x = \begin{bmatrix}0 & 2\\ -1 & -3\end{bmatrix}x + \begin{bmatrix}0\\1\end{bmatrix}u,\ \ y = [1\ \ 0]\,x}$. Sense check of units: $2x_2$ is ampere ÷ farad = volt per second, the right unit for $\dot v_C$ ✓.
+:::remember **One equation for each slope.**
 ```
 
 ### Drawing the state block diagram
@@ -13905,6 +14223,7 @@ These are called **phase variables**. Then:
 $\ddot y + 3\dot y + 2y = u$.
 :::find
 A state model.
+:::idea Take y and its derivative as states.
 :::step Choose $x_1 = y$, $x_2 = \dot y$
 $\dot x_1 = x_2$
 :::step From the equation
@@ -13915,6 +14234,7 @@ $A = \begin{bmatrix}0 & 1\\ -2 & -3\end{bmatrix}$, $B = \begin{bmatrix}0\\1\end{
 $s^2 + 3s + 2 = (s + 1)(s + 2)$
 :::answer
 **Phase-variable (companion) form;** eigenvalues $\ans{-1,\ -2}$, the same as the roots of $s^2 + 3s + 2$ ✓.
+:::remember **First row 0 1, last row the coefficients with minus, turned round.**
 ```
 
 ![Phase-variable block diagram: a chain of two integrators with the coefficients fed back](fig:ct7-phase-sbd)
@@ -13934,6 +14254,7 @@ $$A = \begin{bmatrix}0 & 1 & 0 & \cdots & 0\\ 0 & 0 & 1 & \cdots & 0\\ \vdots & 
 $\dddot y + 6\ddot y + 11\dot y + 6y = 6u$.
 :::find
 $A$ in phase-variable form, and its eigenvalues.
+:::idea For a companion matrix nothing need be computed: the equation is the characteristic equation.
 :::step Superdiagonal of 1s, last row $= -a_0, -a_1, -a_2$
 $A = \begin{bmatrix}0 & 1 & 0\\ 0 & 0 & 1\\ -6 & -11 & -6\end{bmatrix}$, $B = \begin{bmatrix}0\\0\\6\end{bmatrix}$
 :::step Characteristic equation = the left side of the equation with $s$ for each derivative
@@ -13944,6 +14265,7 @@ $0$, so $(s + 1)$ is a factor
 $(s + 1)(s^2 + 5s + 6) = (s + 1)(s + 2)(s + 3)$
 :::answer
 Eigenvalues $\ans{-1,\ -2,\ -3}$. Sense check: their sum $-6$ equals the trace $0 + 0 - 6$ ✓ (the reason comes below).
+:::remember **Sum of eigenvalues = trace.**
 ```
 
 ## From the state model to the transfer function
@@ -13971,6 +14293,7 @@ $$\begin{bmatrix}p & q\\ r & t\end{bmatrix}^{-1} = \frac{1}{pt - qr}\begin{bmatr
 $A = \begin{bmatrix}0 & 2\\ -1 & -3\end{bmatrix}$, $B = \begin{bmatrix}0\\1\end{bmatrix}$, $C = [1\ \ 0]$, $D = 0$.
 :::find
 $G(s) = V_C(s)/U(s)$.
+:::idea Turn the matrix (sI − A) round, then B picks a column and C a row.
 :::step $sI - A$
 $\begin{bmatrix}s & -2\\ 1 & s + 3\end{bmatrix}$
 :::step Determinant $= s(s + 3) - (-2)(1)$
@@ -13983,6 +14306,7 @@ $(sI - A)^{-1}B = \dfrac{1}{s^2 + 3s + 2}\begin{bmatrix}2\\ s\end{bmatrix}$
 $G(s) = \dfrac{2}{s^2 + 3s + 2}$
 :::answer
 $\ans{G(s) = \dfrac{2}{(s + 1)(s + 2)}}$. Sense check with circuit theory: $\dfrac{1/LC}{s^2 + (R/L)s + 1/LC} = \dfrac{2}{s^2 + 3s + 2}$ ✓.
+:::remember **G = C(sI − A)⁻¹B + D. 2×2: swap the diagonal, turn the other signs.**
 ```
 
 ## Why the poles are the eigenvalues of A
@@ -14019,6 +14343,7 @@ $$\det(sI - PAP^{-1}) = \det\big(P(sI - A)P^{-1}\big) = \det P\cdot\det(sI - A)\
 RLC model $A = \begin{bmatrix}0 & 2\\ -1 & -3\end{bmatrix}$, $B = \begin{bmatrix}0\\1\end{bmatrix}$. New states $z_1 = v_C$, $z_2 = \dot v_C = 2i_L$, so $P = \begin{bmatrix}1 & 0\\ 0 & 2\end{bmatrix}$.
 :::find
 The new model $PAP^{-1}$, $PB$.
+:::idea Other names for the states, the same circuit.
 :::step $P^{-1}$ (invert each diagonal entry)
 $\begin{bmatrix}1 & 0\\ 0 & 0.5\end{bmatrix}$
 :::step $AP^{-1}$: second column times 0.5
@@ -14029,6 +14354,7 @@ $\begin{bmatrix}0 & 1\\ -2 & -3\end{bmatrix}$
 $\begin{bmatrix}0\\2\end{bmatrix}$
 :::answer
 $\ans{\bar A = \begin{bmatrix}0 & 1\\ -2 & -3\end{bmatrix}}$: the phase-variable form of $\ddot y + 3\dot y + 2y = 2u$. A different matrix, but the same eigenvalues −1 and −2 ✓.
+:::remember **Eigenvalues and G stay.**
 ```
 
 ## Trace and determinant: two quick checks
@@ -14053,6 +14379,7 @@ For a **triangular or diagonal** $A$, $\det(sI - A) = (s - a_{11})(s - a_{22})\c
 (a) $A = \begin{bmatrix}0 & 1\\ -6 & -5\end{bmatrix}$; (b) $A = \begin{bmatrix}-3 & 7\\ 0 & -2\end{bmatrix}$.
 :::find
 The eigenvalues.
+:::idea For 2×2 one only needs sum and product.
 :::step (a) trace
 $0 + (-5) = -5$
 :::step (a) determinant
@@ -14063,6 +14390,7 @@ $-2$ and $-3$
 $-3$ and $-2$
 :::answer
 (a) $\ans{-2,\ -3}$; (b) $\ans{-3,\ -2}$ (the 7 above the diagonal does not matter).
+:::remember **Trace = sum, determinant = product. Triangular: read the diagonal.**
 ```
 
 ## Controllability and observability
@@ -14108,12 +14436,14 @@ For one input and $n = 2$: controllable $\Leftrightarrow \det[B\ \ AB] \ne 0$.
 $A = \begin{bmatrix}-1 & 0\\ 0 & -2\end{bmatrix}$, $B = \begin{bmatrix}1\\0\end{bmatrix}$.
 :::find
 Is it controllable?
+:::idea Can the input push every state, even if by a detour?
 :::step $AB$
 $\begin{bmatrix}-1\\0\end{bmatrix}$
 :::step $Q_c = \begin{bmatrix}1 & -1\\ 0 & 0\end{bmatrix}$, determinant
 $0$ → rank 1
 :::answer
 **Not controllable**: $B$ and $AB$ both lie along $x_1$; the input never reaches $x_2$ (diagonal form, second row of $B$ is zero ✓).
+:::remember **det[B AB] ≠ 0.** A zero in B on the diagonal form: not reachable.
 ```
 
 ```example A non-diagonal check of both
@@ -14121,6 +14451,7 @@ $0$ → rank 1
 $A = \begin{bmatrix}0 & 1\\ -2 & -3\end{bmatrix}$, $B = \begin{bmatrix}0\\1\end{bmatrix}$, $C = [2\ \ 1]$.
 :::find
 Controllability and observability.
+:::idea Controllable: does the input reach it. Observable: does it show at the output.
 :::step $AB$ = second column of $A$
 $\begin{bmatrix}1\\ -3\end{bmatrix}$
 :::step $\det[B\ \ AB] = \det\begin{bmatrix}0 & 1\\ 1 & -3\end{bmatrix}$
@@ -14131,6 +14462,7 @@ $[2\times0 + 1\times(-2)\ \ \ \ 2\times1 + 1\times(-3)] = [-2\ \ -1]$
 $2\times(-1) - 1\times(-2) = 0$ → not observable
 :::answer
 $\ans{\text{controllable, but not observable}}$. The next section shows what is hiding.
+:::remember **det[C; CA] = 0: a pole is cancelled in G.**
 ```
 
 ### The link with pole–zero cancellation
@@ -14442,6 +14774,7 @@ The sign of $a$ decides everything:
 $\dot x = -2x$, $x(0) = 5$ (°C above the room).
 :::find
 $x$ at $t = 0.5$ s.
+:::idea The hotter it is, the quicker it cools: always the same share per time.
 :::step $x(t) = e^{at}x(0)$ with $a = -2$, $t = 0.5$
 $at = -2\times0.5 = -1$
 :::step $e^{-1}$
@@ -14450,6 +14783,7 @@ $0.368$
 $1.84$
 :::answer
 $\ans{x(0.5) \approx 1.84}$ °C above the room. Sense check: 0.5 s is exactly one time constant ($1/2$ s), so 37 % of 5 is left ✓.
+:::remember **x = e^(at)x(0).**
 ```
 
 ## Many states, no input: the matrix exponential
@@ -14486,6 +14820,7 @@ $$\text{Diagonal: } A = \begin{bmatrix}\lambda_1 & 0\\ 0 & \lambda_2\end{bmatrix
 $A = \begin{bmatrix}0 & 1\\ 0 & 0\end{bmatrix}$: $x_1$ = position, $x_2$ = speed, no force.
 :::find
 $\Phi(t)$ and what it means.
+:::idea The series ends when a power of A is zero.
 :::step $A^2 = \begin{bmatrix}0 & 1\\ 0 & 0\end{bmatrix}\begin{bmatrix}0 & 1\\ 0 & 0\end{bmatrix}$
 $\begin{bmatrix}0 & 0\\ 0 & 0\end{bmatrix}$, so every later term is zero too
 :::step $\Phi = I + At$
@@ -14494,6 +14829,7 @@ $\begin{bmatrix}1 & t\\ 0 & 1\end{bmatrix}$
 $x_1(t) = x_1(0) + t\,x_2(0)$, $x_2(t) = x_2(0)$
 :::answer
 $\ans{\Phi(t) = \begin{bmatrix}1 & t\\ 0 & 1\end{bmatrix}}$: "new position = old position + speed × time, speed unchanged". Physics ✓.
+:::remember **Φ = I + At + A²t²/2 + …** Φ(0) = I.
 ```
 
 ## Finding Φ(t) with the Laplace transform
@@ -14516,6 +14852,7 @@ Compare with $x(t) = \Phi(t)x(0)$. The matrix that multiplies $x(0)$ in the $s$-
 $A = \begin{bmatrix}1 & 0\\ 1 & 1\end{bmatrix}$.
 :::find
 $\Phi(t)$.
+:::idea Repeated eigenvalue: a t comes in.
 :::step $sI - A = \begin{bmatrix}s - 1 & 0\\ -1 & s - 1\end{bmatrix}$, determinant
 $(s - 1)^2$
 :::step Inverse $= \dfrac{1}{(s-1)^2}\begin{bmatrix}s - 1 & 0\\ 1 & s - 1\end{bmatrix}$
@@ -14524,6 +14861,7 @@ $\begin{bmatrix}\frac1{s-1} & 0\\ \frac1{(s-1)^2} & \frac1{s-1}\end{bmatrix}$
 $\begin{bmatrix}e^t & 0\\ te^t & e^t\end{bmatrix}$
 :::answer
 **$\Phi(t) = \begin{bmatrix}e^t & 0\\ te^t & e^t\end{bmatrix}$** (check: $\Phi(0) = I$ ✓). The repeated eigenvalue 1 brings the $te^t$ term.
+:::remember **1/(s − 1)² → te^t.**
 ```
 
 ```example A full 2×2 matrix with partial fractions
@@ -14531,6 +14869,7 @@ $\begin{bmatrix}e^t & 0\\ te^t & e^t\end{bmatrix}$
 $A = \begin{bmatrix}0 & 1\\ -2 & -3\end{bmatrix}$ (eigenvalues −1, −2).
 :::find
 $\Phi(t)$.
+:::idea Invert, split each entry, transform back.
 :::step $sI - A$ and its determinant
 $\begin{bmatrix}s & -1\\ 2 & s + 3\end{bmatrix}$, $\ s(s + 3) + 2 = (s + 1)(s + 2)$
 :::step Swap the diagonal, change the signs of the others
@@ -14545,6 +14884,7 @@ $-2e^{-t} + 2e^{-2t}$
 $-\dfrac{1}{s + 1} + \dfrac{2}{s + 2} \leftrightarrow -e^{-t} + 2e^{-2t}$
 :::answer
 $\ans{\Phi(t) = \begin{bmatrix}2e^{-t} - e^{-2t} & e^{-t} - e^{-2t}\\ -2e^{-t} + 2e^{-2t} & -e^{-t} + 2e^{-2t}\end{bmatrix}}$. Check at $t = 0$: $\begin{bmatrix}1 & 0\\ 0 & 1\end{bmatrix}$ ✓. Every entry is built from $e^{-t}$ and $e^{-2t}$: one exponential per eigenvalue.
+:::remember **Test: t = 0 must give I.**
 ```
 
 That last remark is the key fact of this topic: **every entry of Φ(t) is a mix of $e^{\lambda_it}$ terms, one for each eigenvalue** (with extra $t\,e^{\lambda t}$ terms when an eigenvalue repeats). The reason is the partial fractions: the denominator of every entry is $\det(sI - A)$, whose roots are the eigenvalues.
@@ -14574,6 +14914,7 @@ Why are the eigenvalues of $\Phi(t)$ equal to $e^{\lambda t}$? If $Av = \lambda 
 $\Phi(t) = \begin{bmatrix}2e^{-t} - e^{-2t} & e^{-t} - e^{-2t}\\ -2e^{-t} + 2e^{-2t} & -e^{-t} + 2e^{-2t}\end{bmatrix}$.
 :::find
 $A$, using $A = \dot\Phi(0)$.
+:::idea The slope of Φ at the start is A itself.
 :::step Differentiate the (1,1) entry and put $t = 0$
 $-2e^{-t} + 2e^{-2t} \to -2 + 2 = 0$
 :::step (1,2) entry
@@ -14584,6 +14925,7 @@ $2e^{-t} - 4e^{-2t} \to 2 - 4 = -2$
 $e^{-t} - 4e^{-2t} \to 1 - 4 = -3$
 :::answer
 $\ans{A = \begin{bmatrix}0 & 1\\ -2 & -3\end{bmatrix}}$, the matrix we started from ✓. Also $\det\Phi = e^{-3t}$ = $e^{(\text{trace})t}$ with trace −3 ✓.
+:::remember **A = Φ′(0).**
 ```
 
 ## Adding the input: the complete solution
@@ -14618,6 +14960,7 @@ The **zero-input** part is what the system does with its memory alone (input swi
 $\dot x = -2x + 4u$, $x(0) = 3$, $u$ = unit step.
 :::find
 $x(t)$.
+:::idea Two parts: what was there dies out, what is fed builds up.
 :::step Zero-input part $e^{at}x(0)$
 $3e^{-2t}$
 :::step Zero-state part $\int_0^t e^{-2(t - \tau)}\cdot4\,d\tau$; put $\sigma = t - \tau$
@@ -14628,6 +14971,7 @@ $2(1 - e^{-2t})$
 $3e^{-2t} + 2 - 2e^{-2t} = 2 + e^{-2t}$
 :::answer
 $\ans{x(t) = 2 + e^{-2t}}$. Sense check: at $t = 0$, $x = 3$ ✓; finally $\dot x = 0$ needs $-2x + 4 = 0$, so $x = 2$ ✓.
+:::remember **x = e^(at)x₀ + (b/−a)(1 − e^(at)).**
 ```
 
 ```example Two states with a step input
@@ -14635,6 +14979,7 @@ $\ans{x(t) = 2 + e^{-2t}}$. Sense check: at $t = 0$, $x = 3$ ✓; finally $\dot 
 $\dot x = \begin{bmatrix}0 & 1\\ 0 & -3\end{bmatrix}x + \begin{bmatrix}1\\0\end{bmatrix}u$, $x(0) = \begin{bmatrix}-1\\ 3\end{bmatrix}$, $u$ = unit step.
 :::find
 $\Phi(t)$ and $x(t)$.
+:::idea The same with matrices: Φ times start plus the input''s part.
 :::step $(sI - A)^{-1}$ (triangular, determinant $s(s + 3)$)
 $\begin{bmatrix}\frac1s & \frac{1}{s(s + 3)}\\ 0 & \frac{1}{s + 3}\end{bmatrix}$
 :::step $\dfrac{1}{s(s + 3)} = \dfrac13\left(\dfrac1s - \dfrac{1}{s + 3}\right)$
@@ -14651,6 +14996,7 @@ $\begin{bmatrix}1/s^2\\ 0\end{bmatrix} \leftrightarrow \begin{bmatrix}t\\ 0\end{
 $x_1 = t - e^{-3t}$, $x_2 = 3e^{-3t}$
 :::answer
 $\ans{x(t) = \begin{bmatrix}t - e^{-3t}\\ 3e^{-3t}\end{bmatrix}}$. Check the first row of the equation: $\dot x_1 = 1 + 3e^{-3t}$ and $x_2 + u = 3e^{-3t} + 1$ ✓.
+:::remember **Check with ẋ at the end.**
 ```
 
 ## Eigenvectors: the natural directions of motion
@@ -14673,6 +15019,7 @@ Starting on an eigenvector $v_i$: $x(t) = e^{\lambda_it}v_i$, a straight line in
 $\dot x = \begin{bmatrix}-3 & 1\\ 0 & -2\end{bmatrix}x$, $x(0) = [10\ \ -10]^T$.
 :::find
 $x(t)$ and $x(\infty)$.
+:::idea Each eigenvector goes its own way at its own speed.
 :::step Triangular: eigenvalues are the diagonal
 $\lambda_1 = -3$, $\lambda_2 = -2$
 :::step Eigenvector for −3: $(A + 3I)v = \begin{bmatrix}0 & 1\\ 0 & 1\end{bmatrix}v = 0$ needs $v_2 = 0$
@@ -14689,6 +15036,7 @@ $x(t) = 20e^{-3t}\begin{bmatrix}1\\0\end{bmatrix} - 10e^{-2t}\begin{bmatrix}1\\1
 $x(\infty) = [0\ \ 0]^T$
 :::answer
 $\ans{x_1 = 20e^{-3t} - 10e^{-2t},\ x_2 = -10e^{-2t};\ x(\infty) = [0\ \ 0]^T}$. The starting value does not matter for $x(\infty)$ in a stable free system.
+:::remember **Split the start into eigenvectors.**
 ```
 
 ![Phase plane of the example: paths come in, the fast mode dies first, and the state arrives along the slow eigenvector](fig:ct7-phase-plane)
@@ -14700,6 +15048,7 @@ The **phase plane** plots $x_2$ against $x_1$, so time is hidden and we see the 
 $\dot x = \begin{bmatrix}1 & 0\\ 0 & 2\end{bmatrix}x$, $y = x_1 + x_2$, $x(0) = [1\ \ 1]^T$.
 :::find
 $y$ at $t = \ln 2$.
+:::idea Diagonal: each state lives alone.
 :::step Diagonal: each state on its own
 $x_1 = e^{t}$, $x_2 = e^{2t}$
 :::step At $t = \ln2$: $e^{\ln2}$
@@ -14710,6 +15059,7 @@ $4$
 $6$
 :::answer
 $\ans{y = 6}$. The usual slips: $2 + 1 = 3$ (forgetting the 2 in $e^{2t}$) or $2\times2 = 4$.
+:::remember **e^(ln 2) = 2, e^(2 ln 2) = 4.**
 ```
 
 ```example State after one second, from a given Φ
@@ -14717,12 +15067,14 @@ $\ans{y = 6}$. The usual slips: $2 + 1 = 3$ (forgetting the 2 in $e^{2t}$) or $2
 $\Phi(t) = \begin{bmatrix}e^{-2t} & 0\\ 0 & e^{-t}\end{bmatrix}$, $x(0) = [2\ \ 3]^T$, no input.
 :::find
 $x(1)$.
+:::idea Put in the time, times the starting value.
 :::step $x_1(1) = 2e^{-2}$
 $2\times0.135 = 0.271$
 :::step $x_2(1) = 3e^{-1}$
 $3\times0.368 = 1.104$
 :::answer
 $\ans{x(1) = [0.271\ \ 1.10]^T}$. Trap: forgetting to multiply by the starting values gives $[0.135\ \ 0.368]$.
+:::remember **x(t) = Φ(t)x(0).**
 ```
 
 ## Stability from the eigenvalues
@@ -14746,12 +15098,14 @@ This is **internal** stability: it watches every state, hidden or not. In topic 
 $A = \begin{bmatrix}0 & 2\\ 2 & 0\end{bmatrix}$.
 :::find
 Eigenvalues and stability.
+:::idea One positive eigenvalue is enough.
 :::step $|sI - A| = \begin{vmatrix}s & -2\\ -2 & s\end{vmatrix}$
 $s^2 - 4$
 :::step Roots
 $s = +2,\ -2$
 :::answer
 $\ans{\pm2}$: one eigenvalue is positive, so the system is **unstable** (a saddle, last panel of the picture). Trap: $\pm j2$ would come from $\begin{bmatrix}0 & 2\\ -2 & 0\end{bmatrix}$, which gives $s^2 + 4$.
+:::remember **Zeros on the diagonal do not mean stable.**
 ```
 
 ## How the exam asks it
@@ -15021,6 +15375,7 @@ What if the roots are complex, $r = \rho\angle\pm\theta$ (size $\rho$, angle $\t
 $y[k + 2] - 1.1y[k + 1] + 0.3y[k] = 0$, $y[0] = 1$, $y[1] = 1$.
 :::find
 The roots, the verdict, and the first few values as a check.
+:::idea Each step multiplies by r. If |r| < 1 it shrinks.
 :::step Characteristic equation
 $r^2 - 1.1r + 0.3 = 0$
 :::step Two numbers with sum 1.1 and product 0.3
@@ -15035,6 +15390,7 @@ $0.88 - 0.3 = 0.58$
 $0.638 - 0.24 = 0.398$
 :::answer
 $\ans{\text{stable}}$: roots 0.5 and 0.6, both inside $|r| < 1$, and the values 1, 1, 0.8, 0.58, 0.398 are indeed shrinking ✓.
+:::remember **Discrete: stable inside the unit circle.**
 ```
 
 ## Just enough z-transform
@@ -15079,6 +15435,7 @@ If the equation is written with delays, like $y[k] - 0.5y[k - 1] = u[k]$, you ge
 A causal system: $y[k] - 2a\,y[k - 1] + a^2y[k - 2] = u[k] - a\,u[k - 1]$. It is known to be **unstable**.
 :::find
 What must be true of $a$?
+:::idea Cancel first, then look at what is left.
 :::step Transform (each delay gives $z^{-1}$)
 $H(z) = \dfrac{1 - az^{-1}}{1 - 2az^{-1} + a^2z^{-2}}$
 :::step Multiply top and bottom by $z^2$
@@ -15089,6 +15446,7 @@ $H(z) = \dfrac{z}{z - a}$: one pole at $z = a$
 $|a| \ge 1$
 :::answer
 $\ans{|a| \ge 1}$. Always cancel common factors first; here the double pole and the single pole give the same condition, but in general they need not.
+:::remember **Pole at a: unstable if |a| ≥ 1.**
 ```
 
 ## Why the unit circle? The map $z = e^{sT}$
@@ -15129,6 +15487,7 @@ Some landmarks worth knowing:
 $T = 0.1$ s. Continuous poles: (a) $s = -10$; (b) $s = +5$.
 :::find
 The matching $z$ poles and their verdict.
+:::idea The left half-plane is wrapped up into the circle.
 :::step (a) $sT = -10\times0.1$
 $-1$
 :::step (a) $z = e^{-1}$
@@ -15139,6 +15498,7 @@ $0.5$
 $1.65$, outside the circle
 :::answer
 (a) $\ans{z = 0.368}$, stable; (b) $\ans{z = 1.65}$, unstable. The verdicts agree with the $s$-plane, as they must.
+:::remember **z = e^(sT).**
 ```
 
 ```example Mapping a complex pair
@@ -15146,6 +15506,7 @@ $1.65$, outside the circle
 $T = 0.2$ s, $s = -3.466 \pm j7.854$.
 :::find
 $z$.
+:::idea The real part gives the size, the imaginary part the angle.
 :::step Size: $e^{\sigma T}$ with $\sigma T = -3.466\times0.2$
 $e^{-0.693} = 0.5$
 :::step Angle: $\omega T = 7.854\times0.2$
@@ -15154,6 +15515,7 @@ $1.571$ rad $= 90^\circ$
 $z = \pm j0.5$
 :::answer
 $\ans{z = \pm j0.5}$: inside the circle (stable), and the response turns by a quarter turn per sample (a decaying oscillation that repeats every 4 samples).
+:::remember **|z| = e^(σT), ∠z = ωT.**
 ```
 
 ## Pole positions and the sequences they give
@@ -15188,6 +15550,7 @@ Put the poles in the $z$-plane and read the response from them. The size $|z|$ s
 $z^3 - 0.2z^2 - 0.25z + 0.05 = 0$.
 :::find
 Is the system stable?
+:::idea Look for pairs before you use a big method.
 :::step Group the terms in pairs
 $z^2(z - 0.2) - 0.25(z - 0.2)$
 :::step Take out $(z - 0.2)$
@@ -15196,6 +15559,7 @@ $(z - 0.2)(z^2 - 0.25)$
 $z = 0.2,\ +0.5,\ -0.5$
 :::answer
 $\ans{\text{stable}}$: all three roots have size below 1.
+:::remember **All |z| < 1.**
 ```
 
 ### Test 2: the Jury conditions for a second-order equation
@@ -15226,6 +15590,7 @@ Drawn on a graph of $a_1$ across and $a_0$ up, the three conditions cut out a tr
 $x[k + 1] = Ax[k]$ with $A = \begin{bmatrix}0 & 1\\ -0.5 & 1\end{bmatrix}$.
 :::find
 Stability.
+:::idea Three quick tests for second order.
 :::step $\det(zI - A) = z(z - 1) - (1)(-0.5)$
 $z^2 - z + 0.5$, so $a_1 = -1$, $a_0 = 0.5$
 :::step $|a_0| < 1$?
@@ -15236,6 +15601,7 @@ $0.5 > 0$ ✓
 $2.5 > 0$ ✓
 :::answer
 $\ans{\text{stable}}$. Check: the roots are $0.5 \pm j0.5$, of size $\sqrt{0.25 + 0.25} = 0.707 < 1$ ✓.
+:::remember **|a₀| < 1, F(1) > 0, F(−1) > 0.**
 ```
 
 ```example Jury: an unstable one
@@ -15243,12 +15609,14 @@ $\ans{\text{stable}}$. Check: the roots are $0.5 \pm j0.5$, of size $\sqrt{0.25 
 $F(z) = z^2 - 2.5z + 1$.
 :::find
 Stability.
+:::idea One failed test is enough.
 :::step $|a_0| < 1$?
 $|1| = 1$, not less than 1 ✗
 :::step $F(1) = 1 - 2.5 + 1$
 $-0.5 < 0$ ✗
 :::answer
 $\ans{\text{unstable}}$. $F(1) < 0$ says a root has passed $+1$. Indeed $F(z) = (z - 2)(z - 0.5)$: one root at 2.
+:::remember **F(1) < 0: a root beyond +1.**
 ```
 
 ```example Range of a gain
@@ -15256,6 +15624,7 @@ $\ans{\text{unstable}}$. $F(1) < 0$ says a root has passed $+1$. Indeed $F(z) = 
 $F(z) = z^2 + Kz + 0.5$.
 :::find
 The values of $K$ for stability.
+:::idea Each test gives a border for K.
 :::step $|a_0| = 0.5 < 1$
 holds for every $K$
 :::step $F(1) = 1 + K + 0.5 > 0$
@@ -15264,6 +15633,7 @@ $K > -1.5$
 $K < 1.5$
 :::answer
 $\ans{-1.5 < K < 1.5}$. In the triangle picture: $a_0 = 0.5$ is a horizontal line, and it crosses the two sloping sides at $a_1 = \pm1.5$ ✓.
+:::remember **−(1 + a₀) < K < 1 + a₀.**
 ```
 
 ### Test 3: the bilinear transform, so that Routh can be used
@@ -15296,6 +15666,7 @@ For a second-order polynomial, Routh just asks for all coefficients to have the 
 $F(z) = z^2 - z + 0.5$.
 :::find
 The $w$-polynomial and the verdict.
+:::idea The circle is bent back into a half-plane; then Routh works again.
 :::step Put $z = \dfrac{1 + w}{1 - w}$, multiply by $(1 - w)^2$
 $(1 + w)^2 - (1 + w)(1 - w) + 0.5(1 - w)^2$
 :::step Expand each piece
@@ -15308,6 +15679,7 @@ $w$
 $0.5$
 :::answer
 $\ans{2.5w^2 + w + 0.5}$: all coefficients positive, so both roots in the left half of $w$, so both inside the unit circle: **stable**. It agrees with the Jury example ✓.
+:::remember **z = (1 + w)/(1 − w).**
 ```
 
 ## Sampling can make a stable loop unstable
@@ -15321,6 +15693,7 @@ $$z^2 + (0.368K - 1.368)z + (0.368 + 0.264K) = 0$$
 $F(z) = z^2 + (0.368K - 1.368)z + (0.368 + 0.264K)$, $K > 0$.
 :::find
 The range of $K$ for stability.
+:::idea Take all three tests and keep the tightest.
 :::step $a_0 < 1$: $0.368 + 0.264K < 1$
 $0.264K < 0.632$
 :::step Divide
@@ -15337,6 +15710,7 @@ $F(-1) = 2.736 - 0.104K > 0$, so $K < 26.3$
 $0 < K < 2.39$
 :::answer
 $\ans{0 < K < 2.39}$. At $K = 2.39$, $a_0 = 1$: a complex pair sits on the circle and the loop oscillates steadily.
+:::remember **Sampling makes even a second-order loop unstable at large K.**
 ```
 
 **Why does sampling hurt?** The computer acts on a reading up to $T$ seconds old, and holds its command for $T$ seconds. It is like steering a car while opening your eyes only once a second: with gentle corrections you are fine, but if you steer hard (large $K$) you overshoot the lane, correct too late the other way, and swing wider and wider. A smaller $T$ (faster sampling) raises the safe gain back towards the continuous answer.

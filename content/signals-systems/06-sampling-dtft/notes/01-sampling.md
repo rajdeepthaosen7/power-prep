@@ -117,6 +117,7 @@ Now see the three possible cases side by side.
 ```example Nyquist rate of a sum
 :::given $\given{x(t) = 3\cos(50\pi t) + 10\sin(300\pi t) - \cos(100\pi t)}$
 :::find $\find{\text{Nyquist rate}}$
+:::idea The fastest tone sets the camera speed: at least two pictures per turn.
 :::step Each term is $\cos(\omega t)$ or $\sin(\omega t)$ with $\omega = 2\pi f$, so $f = \omega/2\pi$. First term
 $f = 50\pi/2\pi = 25$ Hz
 :::step Second term
@@ -128,16 +129,19 @@ $f_m = 150$ Hz
 :::step Nyquist rate $= 2f_m$
 $2\times150 = 300$ Hz
 :::answer $\ans{300\ \text{Hz}}$. Sense check: 150 Hz ($f_m$ itself) is the usual trap; the rate is always twice the highest frequency. The sizes 3, 10 and 1 play no part.
+:::remember **Nyquist rate = 2 × highest frequency.** f = ω/2π.
 ```
 
 ```example Is this sampling rate valid?
 :::given A signal band-limited to $\given{f_m = 5\ \text{kHz}}$; possible rates 5, 12, 15, 20 kHz
 :::find $\find{\text{which rate is not valid}}$
+:::idea Below twice, the copies run into each other.
 :::step Minimum rate $= 2f_m$
 $2\times5 = 10$ kHz
 :::step Compare each with 10 kHz
 5 is below; 12, 15 and 20 are above
 :::answer $\ans{5\ \text{kHz is not valid}}$. Sampling at $f_m$ itself puts the copies at every 5 kHz while each copy is 10 kHz wide: they overlap heavily.
+:::remember **Rate < 2f_m → not valid.**
 ```
 
 ### A trap at exactly the Nyquist rate
@@ -195,6 +199,7 @@ Why "folding"? Draw the apparent frequency against the true frequency. From 0 up
 ```example A tone above half the sampling rate
 :::given A $\given{70\ \text{Hz}}$ tone, sampled at $\given{f_s = 100\ \text{Hz}}$, then passed through a low-pass filter at 50 Hz
 :::find $\find{\text{frequency heard}}$
+:::idea A wheel that is filmed too slowly seems to turn at another speed.
 :::step Folding frequency $f_s/2$
 $100/2 = 50$ Hz; 70 Hz is above it, so it will fold
 :::step Try $k = 1$: $|70 - 100|$
@@ -202,11 +207,13 @@ $30$ Hz
 :::step Is it between 0 and 50 Hz?
 yes
 :::answer $\ans{30\ \text{Hz}}$. Sense check on the zig-zag: 70 Hz is 20 Hz above the fold at 50, so it lands 20 Hz below it, at 30 Hz ✓.
+:::remember **Heard = |f − k·f_s|, between 0 and f_s/2.**
 ```
 
 ```example Far above the sampling rate
 :::given A $\given{1.3\ \text{kHz}}$ tone, sampled at $\given{f_s = 500\ \text{Hz}}$
 :::find $\find{\text{apparent frequency}}$
+:::idea Take the multiple of f_s that lies nearest.
 :::step Folding frequency
 $500/2 = 250$ Hz
 :::step Try $k = 2$: $1300 - 2\times500$
@@ -214,6 +221,7 @@ $1300 - 1000 = 300$ Hz, still above 250
 :::step Try $k = 3$: $|1300 - 3\times500|$
 $|1300 - 1500| = 200$ Hz
 :::answer $\ans{200\ \text{Hz}}$. The nearest multiple of 500 to 1300 is 1500, and 1300 is 200 away from it ✓.
+:::remember **1300 − 1500 = 200.**
 ```
 
 ## Getting the signal back: the ideal low-pass filter
@@ -287,6 +295,7 @@ The product holds the **difference** and the **sum** frequencies, and the sum is
 ```example Nyquist rate of a product
 :::given $\given{s(t) = \sin(500\pi t)\,\sin(700\pi t)}$
 :::find $\find{\text{Nyquist rate}}$
+:::idea Multiplying makes new tones: sum and difference.
 :::step Frequency of the first factor, $f = \omega/2\pi$
 $500\pi/2\pi = 250$ Hz
 :::step Frequency of the second factor
@@ -298,11 +307,13 @@ $350 + 250 = 600$ Hz
 :::step Highest is 600 Hz; Nyquist rate $= 2\times600$
 $1200$ Hz
 :::answer $\ans{1200\ \text{Hz}}$. Trap: taking the larger input (350 Hz, giving 700 Hz) forgets that multiplying creates the sum frequency.
+:::remember **Product → add the frequencies.**
 ```
 
 ```example Nyquist rate of a sinc and a sinc squared
 :::given $\given{x(t) = \text{sinc}(200t) = \dfrac{\sin(200\pi t)}{200\pi t}}$
 :::find $\find{\text{Nyquist rate of } x(t) \text{ and of } x^2(t)}$
+:::idea Its spectrum is a box, so it has a hard end. Squaring doubles the width.
 :::step From the reconstruction filter above: a box spectrum up to $f_c$ gives a sinc whose sine is $\sin(2\pi f_ct)$. Match $2\pi f_c = 200\pi$
 $f_c = 100$ Hz, so $x(t)$ is band-limited to $f_m = 100$ Hz
 :::step Nyquist rate of $x(t)$: $2\times100$
@@ -312,6 +323,7 @@ $2\times100 = 200$ Hz
 :::step Nyquist rate of $x^2(t)$: $2\times200$
 $400$ Hz
 :::answer $\ans{200\ \text{Hz and } 400\ \text{Hz}}$. A sinc in time is a box in frequency, so it is perfectly band-limited, a favourite exam fact.
+:::remember **sinc(200t): 100 Hz.** Square: 200 Hz.
 ```
 
 ## Band-pass signals: sampling slower than twice the top
@@ -333,6 +345,7 @@ If $f_H$ is a whole multiple of $B$, this is simply $f_{s,\min} = 2B$.
 ```example Band-pass sampling rate
 :::given Band from $\given{f_L = 18\ \text{kHz}}$ to $\given{f_H = 25\ \text{kHz}}$
 :::find $\find{f_{s,\min}}$
+:::idea The band stands high up, but it is narrow, so the copies can be put in the empty place below.
 :::step Bandwidth $B = f_H - f_L$
 $25 - 18 = 7$ kHz
 :::step $f_H/B$
@@ -342,6 +355,7 @@ $k = 3$
 :::step $f_{s,\min} = 2f_H/k$
 $2\times25/3 = 50/3 = 16.7$ kHz
 :::answer $\ans{f_{s,\min} \approx 16.7\ \text{kHz}}$, far below the 50 kHz of the low-pass rule, but above $2B = 14$ kHz because 25 is not a whole multiple of 7.
+:::remember **k = whole part of f_H/B, f_s = 2f_H/k.**
 ```
 
 ## Practical sampling

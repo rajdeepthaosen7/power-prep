@@ -53,12 +53,14 @@ $$V_{n,peak} = \frac{4V_{dc}}{n\pi}\sin nd \qquad V_{1,rms} = 0.9V_{dc}\sin d \q
 A single-phase full-bridge VSI is fed from a 300 V battery. A pulse of 120° duration is used in each half cycle.
 :::find
 The rms value of the fundamental component of the output voltage.
+:::idea A narrower pulse holds a smaller fundamental.
 :::step Half width
 $2d = 120°$, so $d = 60°$, $\sin60° = 0.866$
 :::step Fundamental rms
 $0.9 \times 300 \times 0.866 = 270 \times 0.866$
 :::answer
 **234 V.** (The full square wave would give 270 V. As a bonus, $\sin(3 \times 60°) = 0$: a 120° pulse has no 3rd harmonic.)
+:::remember **V₁ = 0.9V sin d, width 2d.** 120°: no 3rd.
 ```
 
 ```example Worked example 2: pulse width for a 75 % fundamental
@@ -66,12 +68,14 @@ $0.9 \times 300 \times 0.866 = 270 \times 0.866$
 A single-phase full-bridge VSI is controlled by unipolar PWM with one pulse per half cycle. The fundamental rms must be 75 % of the dc voltage.
 :::find
 The pulse width in degrees.
+:::idea The same formula backward.
 :::step Equation
 $0.9\sin d = 0.75$, so $\sin d = 0.833$
 :::step Angle
 $d = 56.4°$
 :::answer
 Pulse width $2d = $ **112.8°** (official range 111 to 115). Forgetting to double $d$ gives the trap 56.4°.
+:::remember **Do not forget to double d.**
 ```
 
 ```example Worked example 3: conduction angle 120° on a 1 V wave
@@ -79,12 +83,14 @@ Pulse width $2d = $ **112.8°** (official range 111 to 115). Forgetting to doubl
 An inverter's output is $+1$ V for a conduction angle $\alpha$ centred in the positive half cycle, $-1$ V for $\alpha$ centred in the negative half cycle, zero elsewhere. $\alpha = 120°$.
 :::find
 The rms fundamental of the output.
+:::idea Read: is the peak asked or the rms?
 :::step Peak
 $\dfrac{4}{\pi}\sin\dfrac{120°}{2} = 1.273 \times 0.866 = 1.10$ V
 :::step rms
 $1.10/\sqrt2$
 :::answer
 **0.78 V.** (1.10 V is the peak, a trap option.)
+:::remember **Peak (4V/π) sin(α/2), rms 0.9V sin(α/2).**
 ```
 
 ```example Worked example 4: zero gap for a modulation index of 0.8
@@ -92,12 +98,14 @@ $1.10/\sqrt2$
 A full bridge fed by 325 V dc makes a symmetric quasi-square wave: zero up to $\theta$, $+325$ V from $\theta$ to $\pi - \theta$, zero to $\pi + \theta$, $-325$ V to $2\pi - \theta$. The modulation index is defined as (peak of the fundamental of $v_{ab}$) ÷ (dc voltage).
 :::find
 $\theta$ for a modulation index of 0.8.
+:::idea Here the zero piece θ is given instead of the width.
 :::step Fundamental peak with a zero gap
 $\dfrac{4V}{\pi}\cos\theta$
 :::step Set the ratio
 $\dfrac4\pi\cos\theta = 0.8$, so $\cos\theta = 0.2\pi = 0.628$
 :::answer
 $\theta = $ **51.07°** (official range 50 to 52). The 325 V does not matter: only the ratio does.
+:::remember **cos θ, as d = 90° − θ.**
 ```
 
 ```example Worked example 5: THD of a 150° pulse
@@ -105,6 +113,7 @@ $\theta = $ **51.07°** (official range 50 to 52). The 325 V does not matter: on
 A single-phase VSI in single-pulse mode with a pulse width of 150° in each half cycle. THD $= \dfrac{\sqrt{V_{rms}^2 - V_1^2}}{V_1}$, with $V_1$ the fundamental rms.
 :::find
 The THD of the output.
+:::idea The rms of the pulse needs only its width, the fundamental the sine.
 :::step Whole rms
 $V_{rms}^2 = V^2 \times \dfrac{150}{180} = 0.833V^2$
 :::step Fundamental
@@ -113,6 +122,7 @@ $V_1 = 0.9V\sin75° = 0.9 \times 0.966 V = 0.870V$, so $V_1^2 = 0.756V^2$
 $\dfrac{\sqrt{0.833 - 0.756}}{0.870} = \dfrac{0.278}{0.870} = 0.319$
 :::answer
 About **32 %**, the option **31.83 %**. (Less than the square wave's 48 %: the gaps take out some harmonics.)
+:::remember **V_rms = V√(2d/π).**
 ```
 
 ### Removing a chosen harmonic
@@ -124,10 +134,12 @@ Since harmonic $n$ is proportional to $\sin nd$, we can **kill** any one harmoni
 The quasi-square output of Worked example 3, with conduction angle $\alpha$.
 :::find
 The $\alpha$ for which there is no 5th harmonic.
+:::idea The harmonic is gone when it fits a whole number of times into the pulse.
 :::step Condition
 $\sin\dfrac{5\alpha}{2} = 0$, so $\dfrac{5\alpha}{2} = 180°$
 :::answer
 $\alpha = $ **72°**. (Also $\dfrac{5\alpha}{2} = 360°$, $\alpha = 144°$, works; 120° removes the 3rd instead.)
+:::remember **nα/2 = 180°: α = 360°/n.**
 ```
 
 ```example Worked example 7: 3rd harmonic when the 5th is removed by 144°
@@ -135,6 +147,7 @@ $\alpha = $ **72°**. (Also $\dfrac{5\alpha}{2} = 360°$, $\alpha = 144°$, work
 A single-phase inverter in single-pulse PWM, pulse width $2d$ centred in each half cycle. The 5th harmonic is absent with a pulse width of 144°.
 :::find
 $V_{o3}/V_{o1\,max}$, where $V_{o1\,max}$ is the largest possible fundamental (full square wave).
+:::idea Watch what one compares with: the fundamental now, or the largest possible.
 :::step Check
 $d = 72°$; $\sin(5 \times 72°) = \sin360° = 0$
 :::step Third harmonic
@@ -143,6 +156,7 @@ $V_{o3} = \dfrac{4V}{3\pi}|\sin216°| = \dfrac{4V}{\pi} \times \dfrac{0.588}{3}$
 $\dfrac{V_{o3}}{4V/\pi} = \dfrac{0.588}{3} = 0.196$
 :::answer
 **19.6 %.** (Dividing by the fundamental at this width, $\sin72° = 0.951$, gives 20.6 %: read which fundamental the question means.)
+:::remember **V_n = (4V/nπ) sin nd.**
 ```
 
 ```example Worked example 8: 5th harmonic when the 3rd is removed
@@ -150,6 +164,7 @@ $\dfrac{V_{o3}}{4V/\pi} = \dfrac{0.588}{3} = 0.196$
 A single-phase inverter from 100 V dc is controlled by a quasi-square scheme: the output is zero for an angle $\sigma$ on each side of every zero crossing and $\pm100$ V in between. $\sigma$ is set to remove the 3rd harmonic entirely.
 :::find
 The 5th harmonic as a percentage of the fundamental.
+:::idea The zero piece of 60° makes the pulse 120° and kills the 3rd.
 :::step With a zero gap
 $d = 90° - \sigma$, and for odd $n$ the size of harmonic $n$ is proportional to $\dfrac{|\cos n\sigma|}{n}$
 :::step Remove the 3rd
@@ -158,6 +173,7 @@ $\cos3\sigma = 0$: $\sigma = 30°$ (a 120° pulse)
 $\dfrac{|\cos150°|/5}{\cos30°} = \dfrac{0.866/5}{0.866} = \dfrac15$
 :::answer
 **20.00 %.** (Same as a square wave's 5th: with a 120° pulse $\sin5d = \sin300°$ has the same size as $\sin d = \sin60°$.)
+:::remember **|sin 5d| = |sin d| → 1/5 stays.**
 ```
 
 ## Phase-shift control of the two legs
@@ -180,12 +196,14 @@ $$V_{AB,rms} = V_{dc}\sqrt{\frac{\varphi}{\pi}} \qquad V_{1,peak} = \frac{4V_{dc
 An inverter from a dc source $V_s$: pole voltage $v_{10}$ is $V_s$ from 0 to $\pi$ and 0 from $\pi$ to $2\pi$; $v_{20}$ is the same wave delayed by $\varphi$.
 :::find
 The rms value of $v_{12}$.
+:::idea The two legs differ only while one is ahead of the other.
 :::step The difference
 $v_{12} = +V_s$ for $\varphi$, 0 for $\pi - \varphi$, $-V_s$ for $\varphi$, 0 for $\pi - \varphi$
 :::step Mean square
 $\dfrac{V_s^2 \times 2\varphi}{2\pi} = V_s^2\dfrac{\varphi}{\pi}$
 :::answer
 $V_{12,rms} = V_s\sqrt{\dfrac{\varphi}{\pi}}$, option **(b)**.
+:::remember **Width φ: V_s√(φ/π).** Phase shift control.
 ```
 
 The same reasoning tells you the pole voltage when the switches of one leg are both off and only a diode can carry the current. A pole connects to whichever rail its conducting device (switch or diode) leads to, and **the current direction decides which diode conducts**.
@@ -195,6 +213,7 @@ The same reasoning tells you the pole voltage when the switches of one leg are b
 A single-phase VSI with a split supply (two capacitors C, midpoint O). Leg A: S1 (top) and S3 (bottom); leg B: S2 (top) and S4 (bottom); each switch has an anti-parallel diode. Gate pulses: S1 and S4 from $\theta$ to $\pi - \theta$; S2 and S3 from $\pi + \theta$ to $2\pi - \theta$. The load current $i_L$ (out of A into the load) is sinusoidal and zero at $0, \pi, 2\pi$: positive from 0 to $\pi$.
 :::find
 The waveform of $v_{AO}$.
+:::idea With no gate signal the current itself picks the diode, and this fixes the voltage.
 :::step 0 to θ (no gate signal on leg A, $i_L > 0$)
 the current leaves A, so it must come up through the diode of S3 from the − rail: $v_{AO} = -V_{DC}/2$
 :::step θ to π − θ
@@ -207,6 +226,7 @@ it goes up through the diode of S1 to the + rail: $+V_{DC}/2$
 S3 on: $-V_{DC}/2$; then the diode of S1: $+V_{DC}/2$
 :::answer
 $v_{AO}$ is never zero: $-V_{DC}/2$, then $+V_{DC}/2$ from $\theta$ to $\pi - \theta$, $-V_{DC}/2$ to $\pi$, $+V_{DC}/2$ to $\pi + \theta$, $-V_{DC}/2$ to $2\pi - \theta$, $+V_{DC}/2$ to $2\pi$: option **(D)**. (A single leg has no zero level; only a pair of legs can make a zero.)
+:::remember **Current into A → top diode (+); out of A → bottom diode (−).**
 ```
 
 ## Notches inside the half cycle
@@ -222,6 +242,7 @@ so we add up each flat piece: a level $V$ between angles $a$ and $b$ gives $\fra
 One period of an inverter output: $+100$ V from 0 to $\alpha$, $-100$ V from $\alpha$ to $180° - \alpha$, $+100$ V from $180° - \alpha$ to $180°$, and the mirror image below in the second half. $60° < \alpha < 90°$. The rms fundamental is 50 V.
 :::find
 $\alpha$.
+:::idea Add up the pieces of a quarter wave with their signs.
 :::step Quarter wave (0 to 90°)
 $+100$ V from 0 to $\alpha$, $-100$ V from $\alpha$ to 90°
 :::step Fundamental peak
@@ -230,6 +251,7 @@ $\dfrac{400}{\pi}\left[(1 - \cos\alpha) - (\cos\alpha - 0)\right] = \dfrac{400}{
 $1 - 2\cos\alpha = \dfrac{70.7\pi}{400} = 0.555$, so $\cos\alpha = 0.222$
 :::answer
 $\alpha = $ **77.2°** (official range 76.5 to 78.0).
+:::remember **(4V/π)(1 − 2cos α).**
 ```
 
 ## Multiple-pulse modulation
@@ -281,6 +303,7 @@ $$\text{Half bridge (pole to midpoint): } V_{1,peak} = m_a\frac{V_{dc}}{2} \qqua
 A half bridge with two 250 V halves ($\pm250$ V at the pole). T1 and T2 switch in a complementary way by sinusoidal PWM; modulating voltage $0.8\sin(200\pi t)$ V; triangular carrier of peak 1 V at 5 kHz. Load: $R = 12\ \Omega$ in series with an inductance of 16 Ω reactance at 100 Hz.
 :::find
 The peak of the 100 Hz component of the load current.
+:::idea PWM is an amplifier: the wanted sine, times m and half the DC.
 :::step Modulation index
 $m_a = 0.8/1 = 0.8$
 :::step Fundamental at 100 Hz
@@ -289,6 +312,7 @@ $200\pi t = 2\pi \times 100t$; peak $0.8 \times 250 = 200$ V
 $|12 + j16| = 20\ \Omega$
 :::answer
 $200/20 = $ **10 A**.
+:::remember **V_peak = m·V_dc/2.** Then AC circuit at that f.
 ```
 
 ```example Worked example 13: dc voltage of a half bridge feeding R-L
@@ -296,6 +320,7 @@ $200/20 = $ **10 A**.
 A half-bridge VSI drawn with two sources $V_{DC}$ in series (the pole swings between $+V_{DC}$ and $-V_{DC}$) supplies $R = 40\ \Omega$ in series with $L = \dfrac{0.3}{\pi}$ H at 50 Hz, by sinusoidal PWM with $M = 0.6$. The load takes 1.44 kW at 50 Hz.
 :::find
 $V_{DC}$.
+:::idea Work back from the watts: current, voltage, peak, DC.
 :::step Reactance
 $X = 2\pi \times 50 \times \dfrac{0.3}{\pi} = 30\ \Omega$; $|Z| = \sqrt{40^2 + 30^2} = 50\ \Omega$
 :::step Current from the power
@@ -306,6 +331,7 @@ $6 \times 50 = 300$ V rms, peak $300\sqrt2$ V
 $300\sqrt2 = 0.6V_{DC}$
 :::answer
 $V_{DC} = 500\sqrt2$ V, option **(C)**. (Taking the swing as $\pm V_{DC}/2$ gives $1000\sqrt2$, the trap.)
+:::remember **First ask: how far does the pole swing?**
 ```
 
 ### Where the harmonics go
@@ -336,6 +362,7 @@ In a full bridge, the two legs can be driven in two ways:
 A single-phase full-bridge VSI at 50 Hz output uses unipolar PWM with switching frequency 50 kHz and modulation index 0.7. $V_{in} = 100$ V dc. The bridge output $V_R$ feeds a series $L = 9.55$ mH, then $C = 63.66$ µF in parallel with $R = 5\ \Omega$.
 :::find
 The amplitude of the fundamental of $V_o$ (across R).
+:::idea For 50 Hz the filter is almost open, and the 50 kHz do not get through.
 :::step Bridge output
 $V_{R1,peak} = 0.7 \times 100 = 70$ V
 :::step Reactances at 50 Hz
@@ -348,6 +375,7 @@ $4.95 + j(3.0 - 0.495) = 4.95 + j2.505$, size 5.548 Ω
 $70 \times \dfrac{4.975}{5.548}$
 :::answer
 About **62.8 V** (official range 60 to 64). The 50 kHz ripple is removed by the filter; only the 50 Hz part reaches R.
+:::remember **Unipolar full bridge: m·V_dc. Then a divider.**
 ```
 
 ## How the exam asks it

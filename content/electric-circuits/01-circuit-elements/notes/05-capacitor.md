@@ -48,6 +48,7 @@ Read the rule slowly; it says a lot:
 A $\given{5\ \mu\text{F}}$ capacitor's voltage rises in a straight line from 0 to $\given{20\ \text{V}}$ in $\given{4\ \text{ms}}$, then stays at 20 V.
 :::find
 The current during and after the rise.
+:::idea A capacitor's current does not ask how high the voltage is, only how **fast** it changes: how fast the tank is being filled. Flat voltage, no current.
 :::step Slope of $v$ during the rise
 $\dfrac{dv}{dt} = \dfrac{20}{0.004} = 5000$ V/s
 :::step $i = C\,dv/dt$
@@ -58,6 +59,7 @@ $i = 0.025$ A $= 25$ mA
 $i = 0$
 :::answer
 $\ans{25\ \text{mA (constant) during the rise, 0 after}}$. Unit trick: µF × (V/ms) = mA, and $5\times(20/4) = 25$ ✓.
+:::remember **µF · V/ms = mA.**
 ```
 
 ## Voltage from current (the integral form)
@@ -76,6 +78,7 @@ Because the present voltage depends on **all** the past current, the capacitor h
 An uncharged $\given{0.02\ \text{F}}$ capacitor is charged by $\given{3\ \text{mA}}$ for $\given{20\ \text{s}}$ and then by $\given{1\ \text{mA}}$ for $\given{40\ \text{s}}$.
 :::find
 The final voltage.
+:::idea Current for some time fills charge into the tank. Add both fillings, then the level is charge ÷ size.
 :::step First area (charge)
 $3\times10^{-3}\times20 = 0.06$ C
 :::step Second area
@@ -86,6 +89,7 @@ $0.06 + 0.04 = 0.1$ C
 $v = 0.1\div0.02 = 5$ V
 :::answer
 $\ans{v = 5\ \text{V}}$.
+:::remember **v = q/C, plus what was there before.**
 ```
 
 ```example A triangular current pulse
@@ -93,6 +97,7 @@ $\ans{v = 5\ \text{V}}$.
 An uncharged $\given{2\ \text{mF}}$ capacitor carries a current that rises in a straight line from 0 to $\given{50\ \text{mA}}$ in $\given{4\ \text{ms}}$.
 :::find
 The voltage at 4 ms.
+:::idea The filling is the area under the current: a triangle. Then divide by the size of the tank.
 :::step Area of the triangle: $\tfrac12\times\text{base}\times\text{height}$
 $\tfrac12\times0.004\times0.05$
 :::step Multiply: $0.004\times0.05 = 0.0002$, half of it
@@ -101,6 +106,7 @@ $1\times10^{-4}$ C
 $v = 10^{-4}\div(2\times10^{-3}) = 0.05$ V
 :::answer
 $\ans{v = 50\ \text{mV}}$. Unit trick: mA × ms = µC, so the area is $\tfrac12\times50\times4 = 100$ µC; µC ÷ mF = mV, so $100\div2 = 50$ mV ✓.
+:::remember **mA · ms = µC.**
 ```
 
 ### Standard waveform pairs
@@ -126,6 +132,7 @@ The last line: the slope of $\sin\omega t$ is $\omega\cos\omega t$, and $\cos$ r
 A triangular voltage swings between $+5$ V and $-5$ V, taking 2 s to go from top to bottom and 2 s to come back. It starts at +5 V at $t = 0$. It is applied to a $\given{0.2\ \text{F}}$ capacitor.
 :::find
 The current.
+:::idea The slope is constant on each straight side, so the current is constant there. Up: plus. Down: minus.
 :::step Falling part (0 to 2 s): slope $= \dfrac{-5 - 5}{2}$
 $-10\div2 = -5$ V/s
 :::step $i = C\times\text{slope}$
@@ -136,6 +143,7 @@ $+5$ V/s
 $0.2\times5 = +1$ A
 :::answer
 $\ans{\text{a square wave: } -1\ \text{A for 0–2 s, } +1\ \text{A for 2–4 s, and so on}}$. Notice the **sign**: falling voltage ⇒ negative current.
+:::remember **Triangle voltage → square current.**
 ```
 
 ```example Sine voltage
@@ -143,6 +151,7 @@ $\ans{\text{a square wave: } -1\ \text{A for 0–2 s, } +1\ \text{A for 2–4 s,
 $\given{v = 10\sin100t}$ V across a $\given{20\ \mu\text{F}}$ capacitor.
 :::find
 $i(t)$.
+:::idea Where the sine is steepest (at zero) the current is largest; at its peak it stands still and the current is zero. So the current runs ahead by a quarter turn.
 :::step Slope of $v$: $\dfrac{d}{dt}(10\sin100t)$
 $10\times100\cos100t = 1000\cos100t$ V/s
 :::step Multiply by $C$
@@ -151,6 +160,7 @@ $20\times10^{-6}\times1000\cos100t$
 $i = 0.02\cos100t$ A
 :::answer
 $\ans{i = 20\cos100t\ \text{mA}}$: a cosine, so it leads the sine voltage by 90°. Its peak is $\omega CV_m = 100\times20\times10^{-6}\times10 = 0.02$ A ✓.
+:::remember **In C the current leads: ωCV_m.**
 ```
 
 ## The capacitor voltage cannot jump
@@ -199,6 +209,7 @@ $$w_C = \tfrac12 C v^2 = \frac{q^2}{2C} = \tfrac12 q v$$
 A $\given{100\ \mu\text{F}}$ capacitor at $\given{200\ \text{V}}$.
 :::find
 The stored energy.
+:::idea The first charges come in easily, the last ones against the full voltage. On average half the voltage: so ½.
 :::step $V^2$
 $200^2 = 40\,000$
 :::step $C\times V^2$
@@ -207,6 +218,7 @@ $100\times10^{-6}\times40\,000 = 4$
 $w = 2$ J
 :::answer
 $\ans{w = 2\ \text{J}}$.
+:::remember **½CV².**
 ```
 
 ### Charging a capacitor from a DC source: half the energy is always lost
@@ -227,6 +239,7 @@ Why does $R$ not matter? A small $R$ allows a big current for a short time; a bi
 A $\given{10\ \mu\text{F}}$ capacitor is charged to 100 V from a $\given{100\ \text{V}}$ battery through a resistor.
 :::find
 Energy from the battery, energy stored, energy lost.
+:::idea The battery always pushes with 100 V, but the capacitor fills from 0. The difference is lost as heat in the resistor, and it is exactly half.
 :::step Charge $Q = CV$
 $10\times10^{-6}\times100 = 10^{-3}$ C
 :::step Energy from the battery $= QV$
@@ -237,6 +250,7 @@ $0.05$ J
 $0.1 - 0.05 = 0.05$ J
 :::answer
 $\ans{0.1\ \text{J given, 0.05 J stored, 0.05 J lost as heat}}$.
+:::remember **Charging from DC: half is lost, whatever R is.**
 ```
 
 ```watchout
@@ -264,6 +278,7 @@ This is never negative, so energy is **always lost** unless the voltages were al
 A $\given{4\ \mu\text{F}}$ capacitor at $\given{50\ \text{V}}$ is connected to an uncharged $\given{1\ \mu\text{F}}$ capacitor.
 :::find
 The final voltage and the energy lost.
+:::idea Two water tanks are joined: the water spreads until both levels are equal. No water is lost, but some energy is.
 :::step Total charge before
 $4\times50 + 1\times0 = 200\ \mu\text{C}$
 :::step Total capacitance
@@ -278,6 +293,7 @@ $\tfrac12\times5\times1600 = 4000\ \mu\text{J} = 4$ mJ
 $5 - 4 = 1$ mJ
 :::answer
 $\ans{V_f = 40\ \text{V, 1 mJ lost}}$. Check with the formula: $\dfrac{4\times1}{2\times5}\times50^2 = 0.4\times2500 = 1000\ \mu\text{J} = 1$ mJ ✓.
+:::remember **Charge stays, energy falls.**
 ```
 
 ## Capacitors in parallel and in series
@@ -302,6 +318,7 @@ Why opposite? For a resistor, $R$ measures how hard it is for current to pass; f
 $\given{3\ \mu\text{F}}$ and $\given{6\ \mu\text{F}}$ in series across $\given{90\ \text{V}}$.
 :::find
 $C_{eq}$, the charge, and each voltage.
+:::idea In series the same charge sits on each. For the same charge the small tank rises higher.
 :::step Product over sum
 $C_{eq} = \dfrac{3\times6}{3+6} = \dfrac{18}{9} = 2\ \mu\text{F}$
 :::step Charge $Q = C_{eq}V$
@@ -312,6 +329,7 @@ $180\div3 = 60$ V
 $180\div6 = 30$ V
 :::answer
 $\ans{C_{eq} = 2\ \mu\text{F},\ Q = 180\ \mu\text{C},\ 60\ \text{V and } 30\ \text{V}}$. Check: $60 + 30 = 90$ V ✓; the smaller capacitor has the larger voltage ✓.
+:::remember **Small C, large voltage.**
 ```
 
 ### Maximum safe voltage of a capacitor group
@@ -323,6 +341,7 @@ Each capacitor has a voltage rating: above it the dielectric breaks down. In a *
 $\given{4\ \mu\text{F}}$ rated 20 V in series with $\given{2\ \mu\text{F}}$ rated 15 V.
 :::find
 The largest voltage the pair can take.
+:::idea Fill the string slowly: which capacitor reaches its limit first? The one that can hold less charge. It decides for all.
 :::step $Q_{max}$ of the 4 µF
 $4\times20 = 80\ \mu\text{C}$
 :::step $Q_{max}$ of the 2 µF
@@ -337,6 +356,7 @@ $30\div2 = 15$ V
 $7.5 + 15 = 22.5$ V
 :::answer
 $\ans{22.5\ \text{V}}$, not $20 + 15 = 35$ V! At 35 V the 2 µF capacitor would get $35\times\tfrac{4}{6} = 23.3$ V and break down.
+:::remember **Smallest Q = CV rules the string.**
 ```
 
 If this series string is in parallel with another capacitor, that capacitor sees the same voltage: check that it is within its own rating, and add its charge to get the total charge.
@@ -354,12 +374,14 @@ $$v(t) = v(0) + \frac{I}{C}\,t \qquad\text{(a straight-line rise)}$$
 A $\given{0.5\ \mu\text{F}}$ capacitor with initial voltage $\given{+3\ \text{V}}$ is fed by an ideal $\given{10\ \text{mA}}$ source (current entering its + terminal).
 :::find
 $v(t)$.
+:::idea A steady flow into a tank: the level climbs evenly, starting from the level it already had.
 :::step Slope $I/C$
 $\dfrac{0.01}{0.5\times10^{-6}} = 20\,000$ V/s
 :::step Add the starting voltage
 $v = 3 + 20\,000\,t$ V
 :::answer
 $\ans{v(t) = 3 + 20\,000\,t\ \text{V}}$: for example 23 V after 1 ms. It keeps rising for as long as the ideal source pushes.
+:::remember **v = v₀ + (I/C)t.**
 ```
 
 **Capacitor in parallel with a resistor, driven by a voltage $v(t)$.** Both see the same $v$. The source current is the sum of the two branch currents (KCL, lesson 10):
@@ -374,6 +396,7 @@ For a triangular $v$: the first term is a triangle (same shape as $v$), the seco
 $R = \given{2\ \Omega}$ and $C = \given{1\ \text{F}}$ in parallel. $v$ rises in a straight line from $-2$ V to $+2$ V in 2 s.
 :::find
 The source current at the start and the end of this rise.
+:::idea The source feeds both. The capacitor takes current for the slope (constant), the resistor for the level (rising). Add them.
 :::step Slope of $v$
 $\dfrac{2 - (-2)}{2} = 2$ V/s
 :::step Capacitor current (constant during the rise)
@@ -386,6 +409,7 @@ $2 + (-1) = 1$ A
 $+1$ A; total $= 2 + 1 = 3$ A
 :::answer
 $\ans{i \text{ rises in a straight line from } 1\ \text{A to } 3\ \text{A}}$ during the rise: a square-wave level (2 A) with a sloping top added by the resistor.
+:::remember **Parallel: same v, add currents.**
 ```
 
 ## Summary of this lesson

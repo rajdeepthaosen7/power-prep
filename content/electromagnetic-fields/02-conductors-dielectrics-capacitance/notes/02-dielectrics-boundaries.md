@@ -36,12 +36,14 @@ With free surface charge $\rho_s$: $D_{1n} - D_{2n} = \rho_s$.
 Boundary $y = 0$; region 1 ($y < 0$): $\varepsilon_r = 2$, $\vec E_1 = 3\hat a_x + 4\hat a_y + 2\hat a_z$; region 2 ($y > 0$): $\varepsilon_r = 5$.
 :::find
 $\vec E_2$.
+:::idea Along the border the field stays as it is. Across it D stays, and so E shrinks in the denser material.
 :::step Normal is $y$: tangential parts ($x$, $z$) unchanged
 $E_{2x} = 3$, $E_{2z} = 2$
 :::step Normal D continuous: $2\times4 = 5E_{2y}$
 $E_{2y} = 1.6$
 :::answer
 **$\vec E_2 = 3\hat a_x + 1.6\hat a_y + 2\hat a_z$.**
+:::remember **E_t same, D_n same.** First find which direction is normal.
 ```
 
 ```watchout

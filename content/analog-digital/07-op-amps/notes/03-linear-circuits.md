@@ -14,6 +14,7 @@ Input through $R_1$ to the − input; $R_f$ from output to − input; + input gr
 Inverting amplifier with $R_1$ and $R_f$.
 :::find
 $v_o/v_i$.
+:::idea The minus input sits at zero without being grounded. The current from R₁ has no way but through R_f.
 :::step + is grounded → virtual ground
 $v_- = 0$
 :::step Current in $R_1$
@@ -24,6 +25,7 @@ $i = \dfrac{0 - v_o}{R_f}$
 $\dfrac{v_i}{R_1} = -\dfrac{v_o}{R_f}$
 :::answer
 $v_o = -\dfrac{R_f}{R_1}v_i$. Input resistance $= R_1$ (the source sees $R_1$ to a virtual ground).
+:::remember **v_o = −(R_f/R₁)v_i.**
 ```
 
 ![The inverting amplifier and its virtual ground](fig:ad7-inv)
@@ -42,6 +44,7 @@ $$v_o = \left(1 + \frac{R_f}{R_1}\right)v_i \qquad R_{in} = \infty$$
 +2 V at the + input; $R$ from − to ground; $2R$ feedback; supply ±10 V.
 :::find
 $V_o$.
+:::idea The minus input follows the plus. The output must be so large that a third of it is 2 V.
 :::step Gain $1 + 2R/R$
 $3$
 :::step $3\times2$
@@ -50,6 +53,7 @@ $6$ V
 not saturated
 :::answer
 6 V.
+:::remember **1 + R_f/R₁, then check the rails.**
 ```
 
 ## Summing amplifier
@@ -93,6 +97,7 @@ Put the **load inside the feedback path** (output → load → − input) and a 
 $V$ divided by $R_1$ (top) and $R_2$ (bottom) feeds the + input; load in the feedback path; $r$ from − to ground.
 :::find
 Load current.
+:::idea The voltage on r is forced, so its current too. The load is in the same road and must take it.
 :::step + input
 $V_+ = \dfrac{R_2}{R_1 + R_2}V$
 :::step Virtual short → voltage across $r$
@@ -101,6 +106,7 @@ $V_+$
 $I = \dfrac{V_+}{r}$
 :::answer
 $I = \dfrac{R_2}{R_1 + R_2}\cdot\dfrac{V}{r}$, whatever the load: a **current source** (transconductance amplifier).
+:::remember **I = V₊/r, whatever the load.**
 ```
 
 ## Negative impedance converter
@@ -110,6 +116,7 @@ $I = \dfrac{R_2}{R_1 + R_2}\cdot\dfrac{V}{r}$, whatever the load: a **current so
 Input at +; impedance $Z$ from + to the output; $R_1$ from output to −; $R_2$ from − to ground.
 :::find
 $Z_{in} = v_{in}/i_{in}$.
+:::idea The output is higher than the input, so the current through Z flows the wrong way, back to the source.
 :::step Non-inverting action from + to output
 $v_o = v_{in}\left(1 + \dfrac{R_1}{R_2}\right)$
 :::step All input current flows through $Z$ (none into the op-amp)
@@ -118,6 +125,7 @@ $i_{in} = \dfrac{v_{in} - v_o}{Z}$
 $i_{in} = \dfrac{v_{in} - v_{in} - v_{in}R_1/R_2}{Z} = -\dfrac{R_1}{R_2}\cdot\dfrac{v_{in}}{Z}$
 :::answer
 $Z_{in} = -Z\dfrac{R_2}{R_1}$: a **negative** impedance.
+:::remember **Negative resistance.**
 ```
 
 ## Log amplifier

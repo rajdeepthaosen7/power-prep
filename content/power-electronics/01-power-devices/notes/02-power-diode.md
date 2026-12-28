@@ -78,6 +78,7 @@ Remember which current goes where: the threshold part uses the **average** curre
 The straight-line forward characteristic of a power diode starts at 1.0 V and reaches 50 A at 1.8 V. Find the loss for a steady 15 A.
 :::given $\given{V_0 = 1.0}$ V; 50 A at $\given{1.8}$ V; $\given{I = 15}$ A
 :::find power loss
+:::idea A diode is a small battery with a small resistor. Each makes its own heat.
 :::step Slope resistance.
 $r = \dfrac{1.8 - 1.0}{50} = \dfrac{0.8}{50} = 0.016\ \Omega$
 :::step Threshold part.
@@ -88,12 +89,14 @@ $I^2r = 225 \times 0.016 = 3.6$ W
 $15 + 3.6 = 18.6$ W
 :::answer $\ans{18.6\ \text{W}}$
 Check: the drop at 15 A is $1 + 15 \times 0.016 = 1.24$ V, and $1.24 \times 15 = 18.6$ W. ✓
+:::remember **P = V₀I_avg + I_rms²r.**
 ```
 
 ```example Worked example 2: a diode in a half-wave circuit
 A diode with $\given{V_0 = 0.8}$ V and $\given{r = 0.02\ \Omega}$ carries a current that is $\given{20}$ A for half of each period and zero for the other half. Find its average loss.
 :::given $V_0 = 0.8$ V, $r = 0.02\ \Omega$; 20 A for half the time
 :::find $\find{P}$
+:::idea The battery part asks for the average, the resistor for the rms.
 :::step Average current: 20 A for half the time.
 $I_{avg} = 20 \times \tfrac12 = 10$ A
 :::step Mean square current: $20^2 = 400$ for half the time.
@@ -103,6 +106,7 @@ $0.8 \times 10 = 8$ W
 :::step Resistance part.
 $200 \times 0.02 = 4$ W
 :::answer $\ans{P = 12\ \text{W}}$. (Using $I_{avg}^2 = 100$ in the second part would wrongly give 2 W.)
+:::remember **Half the time: avg I/2, rms² I²/2.**
 ```
 
 ## Reverse recovery
@@ -157,17 +161,20 @@ With the current falling at a constant rate $\dfrac{di}{dt}$ and the reverse cur
 A diode has $t_{rr} = 3\ \mu\text{s}$, and the current falls at $30\ \text{A}/\mu\text{s}$. Find $I_{RR}$ and $Q_{RR}$.
 :::given $\given{t_{rr} = 3\ \mu\text{s}}$, $\given{di/dt = 30\ \text{A}/\mu\text{s}}$
 :::find $I_{RR}$, $Q_{RR}$
+:::idea The stored charge comes out backward as a triangle.
 :::step Peak reverse current.
 $I_{RR} = 3 \times 30 = 90$ A
 :::step Charge (A × μs = μC).
 $Q_{RR} = \tfrac12 \times 90 \times 3 = 135\ \mu\text{C}$
 :::answer $\ans{I_{RR} = 90\ \text{A},\ Q_{RR} = 135\ \mu\text{C}}$
+:::remember **I_RR = t_rr·di/dt, Q = ½I_RR t_rr.**
 ```
 
 ```example Worked example 4: recovery time from the stored charge
 A diode's data sheet gives $\given{Q_{RR} = 50\ \mu\text{C}}$. The circuit makes its current fall at $\given{25\ \text{A}/\mu\text{s}}$. Find $t_{rr}$ and $I_{RR}$.
 :::given $Q_{RR} = 50\ \mu$C, $di/dt = 25$ A/μs
 :::find $\find{t_{rr}}$ and $\find{I_{RR}}$
+:::idea The same triangle, turned round.
 :::step $t_{rr}^2 = 2Q_{RR}/(di/dt)$ (μC ÷ A/μs gives μs²).
 $2 \times 50 \div 25 = 4$
 :::step Square root.
@@ -175,6 +182,7 @@ $t_{rr} = 2\ \mu\text{s}$
 :::step $I_{RR} = t_{rr}\,di/dt$.
 $2 \times 25 = 50$ A
 :::answer $\ans{t_{rr} = 2\ \mu\text{s},\ I_{RR} = 50\ \text{A}}$. Check: $\tfrac12 \times 50 \times 2 = 50\ \mu$C. ✓
+:::remember **t_rr = √(2Q/(di/dt)).**
 ```
 
 ### What reverse recovery does to the rest of the circuit
@@ -206,6 +214,7 @@ One diode may not have a high enough voltage or current rating. Then several are
 Two diodes in parallel share 100 A. Diode 1 has a drop of 1.0 V and diode 2 a drop of 1.2 V at this current. Each has a $\given{0.05\ \Omega}$ resistor in series. Find each current.
 :::given drops $\given{1.0}$ V and $\given{1.2}$ V; $\given{0.05\ \Omega}$ each; total $\given{100}$ A
 :::find $\find{I_1, I_2}$
+:::idea The better diode would grab everything. A small resistor punishes the one that takes more.
 :::step Both branches have the same voltage across them.
 $1.0 + 0.05I_1 = 1.2 + 0.05I_2$
 :::step Simplify.
@@ -213,6 +222,7 @@ $I_1 - I_2 = 0.2/0.05 = 4$ A
 :::step With $I_1 + I_2 = 100$:
 $I_1 = 52$ A, $I_2 = 48$ A
 :::answer $\ans{52\ \text{A and } 48\ \text{A}}$. Without the resistors, nearly all the current would go to diode 1.
+:::remember **V₁ + I₁R = V₂ + I₂R.**
 ```
 
 ## How the exam asks it

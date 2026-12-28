@@ -37,11 +37,13 @@ On a transmission line $X$ is several times $R$, so the $XQ$ term dominates: **c
 An $\given{11\ \text{kV}}$ feeder has $\given{R = 1\ \Omega}$ and $\given{X = 2\ \Omega}$ per phase. It supplies $\given{3\ \text{MW}}$ and $\given{2\ \text{MVAr}}$. Find the voltage drop, then find it again with a $\given{1.5\ \text{MVAr}}$ capacitor at the load.
 :::given $R = 1$ Ω, $X = 2$ Ω, $V = 11$ kV, $P = 3$ MW, $Q = 2$ MVAr
 :::find $\Delta V$ without and with the capacitor
+:::idea Reactive current on a long X makes the drop. The capacitor gives it on the spot, so it need not travel.
 :::step $\fx{\Delta V = (RP + XQ)/V}$, MW × Ω ÷ kV gives kV
 $(1 \times 3 + 2 \times 2) \div 11 = 0.636$ kV, that is 5.8 %
 :::step With the capacitor the feeder carries only $2 - 1.5 = 0.5$ MVAr
 $(3 + 2 \times 0.5) \div 11 = 0.364$ kV, that is 3.3 %
 :::answer $\ans{\text{drop falls from 5.8 \% to 3.3 \%}}$
+:::remember **ΔV ≈ (RP + XQ)/V.**
 ```
 
 ## Shunt compensation
@@ -65,22 +67,26 @@ Reactive power of fixed shunt elements:
 A $\given{50\ \text{MVAR}}$, $\given{400\ \text{kV}}$ shunt reactor is at a bus whose voltage is $\given{360\ \text{kV}}$. Find the reactive power it absorbs.
 :::given rated 50 MVAR at 400 kV; actual 360 kV
 :::find $Q$
+:::idea A reactor's VAr go with the voltage squared.
 :::step $Q \propto V^2$: $(360/400)^2$
 $0.81$
 :::step $50\times0.81$
 $40.5$ MVAR
 :::answer $\ans{40.5\ \text{MVAR}}$
+:::remember **Q = Q_r·(V/V_r)².**
 ```
 
 ```example Worked example 3: reactor at off-nominal voltage and frequency
 A $\given{100\ \text{MVAR}}$ reactor runs at $\given{98\ \%}$ voltage and $\given{96\ \%}$ frequency. Find the reactive power absorbed.
 :::given $V = 0.98$ pu, $f = 0.96$ pu
 :::find $Q$
+:::idea At lower frequency the coil resists less, so it takes more.
 :::step $Q \propto V^2/f$: $0.98^2/0.96$
 $0.9604/0.96 = 1.0004$
 :::step $100\times1.0004$
 $100.04$ MVAR
 :::answer $\ans{100.04\ \text{MVAR}}$
+:::remember **Reactor: V²/f. Capacitor: V²·f.**
 ```
 
 **The weak point of a shunt capacitor.** Its output goes as $V^2$. When the voltage sags by 10 %, it gives $0.9^2 = 0.81$, that is 19 % less reactive power, just when the system needs more. A STATCOM, which behaves like a controlled current source, loses output only in proportion to $V$, so it holds up better in a deep sag.
@@ -105,6 +111,7 @@ For the same $P$, the current goes as $1/\text{pf}$, so the line loss goes as $1
 A motor draws $\given{12\ \text{MW}}$ at $\given{0.6}$ lagging. Find the capacitor needed to improve the pf to $\given{0.8}$ lagging, and the effect on line loss.
 :::given $P = 12$ MW, $\cos\phi_1 = 0.6$, $\cos\phi_2 = 0.8$
 :::find $Q_C$ and the change in loss
+:::idea The motor still needs its 16 MVAr, but now 7 come from next door.
 :::step $\tan\phi_1 = 0.8/0.6$
 $1.333$, so $Q_1 = 16$ MVAR
 :::step $\tan\phi_2 = 0.6/0.8$
@@ -114,12 +121,14 @@ $16 - 9 = 7$ MVAR
 :::step Loss goes as $1/\text{pf}^2$: $(0.6/0.8)^2$
 $0.5625$
 :::answer $\ans{7\ \text{MVAR; the line loss falls to about 56 \% of what it was}}$
+:::remember **Q_C = P(tan φ₁ − tan φ₂). Loss ∝ 1/pf².**
 ```
 
 ```example Worked example 5: capacitor goes out of service
 A $\given{4\ \text{MW}}$ load is held at $\given{0.97}$ lagging by a $\given{2\ \text{MVAR}}$ capacitor. Find the power factor if the capacitor trips.
 :::given $P = 4$ MW, pf 0.97 with the capacitor, $Q_C = 2$ MVAR
 :::find pf without the capacitor
+:::idea The capacitor hid part of the load's Q. Without it, all of it shows.
 :::step Net Q at 0.97: $4\tan(\cos^{-1}0.97)$
 $4\times0.2506 = 1.0$ MVAR
 :::step Load's own Q $= 1.0 + 2$
@@ -127,6 +136,7 @@ $3$ MVAR
 :::step $\cos\phi = 4/\sqrt{16 + 9}$
 $0.80$
 :::answer $\ans{0.80\ \text{lagging}}$
+:::remember **Q_load = Q_net + Q_C.**
 ```
 
 ## Series compensation

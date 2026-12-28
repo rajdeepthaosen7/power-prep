@@ -33,6 +33,7 @@ Both cases are the same rule. Only the name of the range is different.
 Find the resolution of a $3\frac12$-digit voltmeter on its 1 V and 50 V ranges.
 :::given $\given{n = 3}$ full digits, ranges $\given{1}$ V and $\given{50}$ V
 :::find resolution on each
+:::idea Three full digits make a thousand steps. The range is divided by them.
 :::step Steps in the range.
 $10^3 = 1000$
 :::step 1 V range.
@@ -41,6 +42,7 @@ $1/1000 = 0.001$ V
 $50/1000 = 0.05$ V
 :::answer $\ans{0.001\ \text{V and } 0.05\ \text{V}}$
 The official key gives the same.
+:::remember **Resolution = range/10ⁿ.** The half digit does not count here.
 ```
 
 A digital meter's error is often given as "% of reading + counts". On a 4½-digit meter, 200 V range, one count is $200/20\,000 = 0.01$ V, so 10 counts are 0.1 V. (Chapter 1, errors.)
@@ -67,6 +69,7 @@ Choose $T_1$ = whole cycles of the mains (multiples of 20 ms): 50 Hz noise avera
 3-digit, 2 V full-scale dual-slope ADC; integration time 300 ms; input $(1 + \sin314t)$ V.
 :::find
 ADC output.
+:::idea The ADC adds up for 300 ms. Whole cycles of the hum give zero.
 :::step Frequency of the sine
 $314/2\pi = 50$ Hz (period 20 ms)
 :::step Cycles in 300 ms
@@ -75,12 +78,14 @@ $300/20 = 15$ whole cycles → sine averages to 0
 $1$ V
 :::answer
 **1.000.**
+:::remember **Integrate over whole 20 ms: no mains hum.**
 ```
 
 ```example Conversion time
 The first integration lasts 10 periods of 50 Hz. The reference is 2 V. How long is the whole conversion for a 1 V input?
 :::given $T_1 = \given{10}$ periods of $\given{50}$ Hz, $\given{V_{ref} = 2}$ V, $\given{V_{in} = 1}$ V
 :::find $T_1 + T_2$
+:::idea Up for a fixed time with the input, down with the reference. The way down takes as long as the input is large.
 :::step Up time.
 $10 \times 20 = 200$ ms
 :::step Down time, $T_2 = T_1V_{in}/V_{ref}$.
@@ -88,6 +93,7 @@ $200 \times 1/2 = 100$ ms
 :::step Add.
 $200 + 100 = 300$ ms
 :::answer $\ans{0.3\ \text{s}}$
+:::remember **T₂ = T₁·V_in/V_ref.**
 ```
 
 A third of a second is fine for a hand meter, but hopeless for a fast signal. So two faster kinds exist.
@@ -116,10 +122,12 @@ Take samples of a signal very fast, turn each into a number, and keep them in me
 DSO with a 10-bit, $10^7$ samples/s ADC; input 100 kHz sine.
 :::find
 Samples per cycle.
+:::idea How many shots fit into one cycle of the signal?
 :::step $10^7/10^5$
 $100$
 :::answer
 **$10^2$ samples per cycle.**
+:::remember **Sample rate/signal frequency.**
 ```
 
 The 10 bits do not enter: they give the height, not the time.

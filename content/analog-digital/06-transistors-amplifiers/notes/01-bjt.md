@@ -24,6 +24,7 @@ $$I_E = I_C + I_B, \qquad I_C = \beta I_B, \qquad \alpha = \frac{I_C}{I_E} = \fr
 $V_{CC} = 10$ V, $R_B = 100$ kΩ from 10 V, $R_C = 2$ kΩ, $\beta = 100$, $V_{BE} = 0.7$ V.
 :::find
 Region.
+:::idea The base asks for 9.3 mA, but the collector resistor can only let 4.9 mA through.
 :::step $I_B = (10 - 0.7)/100\text{ k}$
 $93$ µA
 :::step $\beta I_B$
@@ -32,6 +33,7 @@ $9.3$ mA
 $4.9$ mA < 9.3 mA
 :::answer
 **Saturated** ($I_C = 4.9$ mA, $V_{CE} = 0.2$ V).
+:::remember **βI_B > I_C,max → saturated.**
 ```
 
 ![BJT output characteristics with the dc load line and the Q point](fig:ad6-bjt)
@@ -70,12 +72,14 @@ Cascade: total dB gain = sum of stage gains.
 Voltage gain 15 dB, input 0.8 V.
 :::find
 Output.
+:::idea dB is a way to count factors; go back with ten to the power.
 :::step $10^{15/20}$
 $5.62$
 :::step $0.8\times5.62$
 $4.5$ V
 :::answer
 **4.5 V.**
+:::remember **Voltage: 10^(dB/20). 6 dB ≈ × 2.**
 ```
 
 ```example Cable loss
@@ -83,10 +87,12 @@ $4.5$ V
 Only 5 % of the input power reaches the end of a cable.
 :::find
 Loss in dB.
+:::idea A twentieth arrives. For power the logarithm is taken ten times.
 :::step $10\log(1/0.05) = 10\log20$
 $13.0$
 :::answer
 **13 dB.**
+:::remember **Power: 10 log. Half = 3 dB, a tenth = 10 dB.**
 ```
 
 ## How the exam asks it

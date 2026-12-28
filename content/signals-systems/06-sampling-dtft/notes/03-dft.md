@@ -91,6 +91,7 @@ Row $k$ is "turn $k$ quarter-turns clockwise per sample". Row 0 never turns (the
 ```example 4-point DFT of {1, 2, 3, 4}
 :::given $\given{x[n] = \{1, 2, 3, 4\}}$ for $n = 0, 1, 2, 3$
 :::find $\find{X[k]}$ for $k = 0, 1, 2, 3$
+:::idea Each row of the table is a tone; multiply and see how much of it is in the signal.
 :::step $X[0]$: row 0 is all ones
 $1 + 2 + 3 + 4 = 10$
 :::step $X[1]$: row 1 is $1, -j, -1, j$
@@ -104,11 +105,13 @@ $1\cdot1 + 2\cdot j + 3\cdot(-1) + 4\cdot(-j)$
 :::step Collect
 $(1 - 3) + j(2 - 4) = -2 - 2j$
 :::answer $\ans{X[k] = \{10,\ -2 + 2j,\ -2,\ -2 - 2j\}}$. Checks: $X[0]$ is the sum of the samples ✓; $X[2]$ is the alternating sum ✓; $X[3]$ is the conjugate of $X[1]$, as it must be for a real input (below) ✓.
+:::remember **N = 4: turn by −j each step.** X[0] = sum.
 ```
 
 ```example 4-point DFT of {1, 1, 0, 0}
 :::given $\given{x[n] = \{1, 1, 0, 0\}}$
 :::find $\find{X[k]}$
+:::idea Only two samples count, so only two terms.
 :::step Only $n = 0$ and $n = 1$ count. $X[0]$: $1 + 1$
 $2$
 :::step $X[1]$: $1\cdot1 + 1\cdot(-j)$
@@ -118,11 +121,13 @@ $0$
 :::step $X[3]$: $1\cdot1 + 1\cdot j$
 $1 + j$
 :::answer $\ans{X[k] = \{2,\ 1 - j,\ 0,\ 1 + j\}}$. Sense check: this is the two-point averager of lesson 2, $2|\cos(\omega/2)|$, sampled at $\omega = 0, \pi/2, \pi, 3\pi/2$: sizes $2,\ 1.41,\ 0,\ 1.41$, and $|1 - j| = \sqrt2 = 1.41$ ✓.
+:::remember **Real signal: X[3] = X[1]*.**
 ```
 
 ```example Back again: the inverse DFT
 :::given $\given{X[k] = \{10, -2 + 2j, -2, -2 - 2j\}}$
 :::find $\find{x[1]}$
+:::idea Turn the other way and divide by N.
 :::step Inverse: $x[1] = \frac14\sum_k X[k]W_4^{-k}$; $W_4^{-k}$ turns anticlockwise: $1, j, -1, -j$
 $\frac14[10\cdot1 + (-2 + 2j)\cdot j + (-2)\cdot(-1) + (-2 - 2j)\cdot(-j)]$
 :::step $(-2 + 2j)\cdot j = -2j + 2j^2$
@@ -134,6 +139,7 @@ $8$
 :::step Divide by 4
 $2$
 :::answer $\ans{x[1] = 2}$, the second sample of $\{1, 2, 3, 4\}$ ✓.
+:::remember **Inverse: +j, and 1/N.**
 ```
 
 ```remember
@@ -185,6 +191,7 @@ Plain words: do the usual flip-and-slide of Chapter 2, but on a circle. The flip
 ```example Circular convolution, and why it differs from linear
 :::given $\given{x_1 = \{1, 2, 3, 4\}}$, $\given{x_2 = \{1, 1, 0, 0\}}$, $N = 4$
 :::find $\find{x_1 \circledast x_2}$ (4-point circular), compared with the linear convolution
+:::idea On a round table the tail lands on the first seat.
 :::step $x_2$ has ones at $n = 0, 1$, so $y[n] = x_1[n] + x_1[(n-1) \bmod 4]$. $y[0]$: $x_1[0] + x_1[3]$ (wrap)
 $1 + 4 = 5$
 :::step $y[1]$: $x_1[1] + x_1[0]$
@@ -198,6 +205,7 @@ $\{1, 3, 5, 7, 4\}$
 :::step The 5th term (4) has no room in 4 points; it wraps onto the first: $1 + 4$
 $\{5, 3, 5, 7\}$ ✓ same as above
 :::answer $\ans{x_1 \circledast x_2 = \{5, 3, 5, 7\}}$, linear $= \{1, 3, 5, 7, 4\}$. Check through the DFT: $Y[k] = X_1[k]X_2[k] = \{10\times2,\ (-2 + 2j)(1 - j),\ (-2)\times0,\ (-2 - 2j)(1 + j)\} = \{20, 4j, 0, -4j\}$, and $y[0] = \frac14(20 + 4j + 0 - 4j) = 5$ ✓.
+:::remember **Circular = linear, with the end wrapped round.**
 ```
 
 ![Linear convolution {1, 3, 5, 7, 4} has 5 terms; in 4 points the 5th term wraps round and adds to the first, giving the circular result {5, 3, 5, 7}](fig:ss6-circ-conv)
@@ -226,6 +234,7 @@ $T_0$ = record length (s). **Frequency resolution is fixed by how long you recor
 ```example Bin spacing and which bin holds a tone
 :::given $\given{f_s = 1000\ \text{Hz}}$, $\given{N = 200}$; a $\given{50\ \text{Hz}}$ tone
 :::find $\find{\Delta f}$, record length, and the bin of the tone
+:::idea The longer you listen, the finer you can tell tones apart.
 :::step $\Delta f = f_s/N$
 $1000/200 = 5$ Hz
 :::step Record length $T_0 = N/f_s$
@@ -237,6 +246,7 @@ $50/5 = 10$
 :::step Its mirror (negative frequency) bin $N - k$
 $200 - 10 = 190$
 :::answer $\ans{\Delta f = 5\ \text{Hz},\ T_0 = 0.2\ \text{s},\ k = 10 \text{ (and } 190)}$. To see 1 Hz detail instead, we would need $T_0 = 1$ s of data, i.e. $N = 1000$ at the same $f_s$.
+:::remember **Δf = f_s/N = 1/T₀; bin = f/Δf.**
 ```
 
 **Zero padding.** Add zeros to the end of the block, say 8 samples padded to 32. The DTFT of the block does not change at all (zeros add nothing to the sum). But now we take 32 samples of that same curve instead of 8. The plot looks **smoother and more detailed**, which helps to read off a peak.
@@ -292,6 +302,7 @@ The larger $N$ is, the bigger the gain. Exactly the same answers come out; the F
 ```example Counting the work
 :::given $\given{N = 256}$
 :::find $\find{\text{complex multiplications}}$, direct and by radix-2 FFT
+:::idea The FFT halves the work again and again.
 :::step Direct: $N^2 = 256\times256$
 $65\,536$
 :::step $\log_2256$ ($2^8 = 256$)
@@ -301,6 +312,7 @@ $1024$
 :::step Ratio $65\,536/1024$
 $64$
 :::answer $\ans{65\,536 \text{ direct},\ 1024 \text{ FFT}}$, 64 times fewer. Sense check: the ratio is $N^2\big/\big(\tfrac N2\log_2N\big) = 2N/\log_2N = 512/8 = 64$ ✓.
+:::remember **N² against (N/2)log₂N.**
 ```
 
 ## How the exam asks it

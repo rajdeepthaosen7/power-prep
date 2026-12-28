@@ -16,11 +16,13 @@ Why care where the neutral sits? Because the insulation of every phase is built 
 An ungrounded $\given{11\ \text{kV}}$ system has an earth fault on one phase. Find the voltage to earth of the healthy phases.
 :::given 11 kV line voltage, neutral not grounded
 :::find voltage of healthy phases to earth
+:::idea The faulted phase pulls earth up to itself. The other two are now a full line voltage away from earth.
 :::step Normal phase-to-earth voltage $11/\sqrt3$
 $6.35$ kV
 :::step After the fault each healthy phase sits at line voltage
 $\sqrt3\times6.35 = 11$ kV
 :::answer $\ans{11\ \text{kV}}$, so the insulation of every phase must stand full line voltage, not 6.35 kV.
+:::remember **Ungrounded: × √3.**
 ```
 
 **2. Arcing ground.** With the neutral free, the only path for earth-fault current is the line's capacitance to earth. That current is small, so the arc at the fault goes out at a current zero. But the capacitances are left charged, the voltage across the gap builds up again, and the arc restrikes. Each strike-and-quench cycle can leave more charge behind, like pushing a swing in time with its motion, and transient overvoltages of 5 to 6 times normal can build up.
@@ -64,6 +66,7 @@ $C$ = capacitance of each line to earth. Equivalently, $X_L = \dfrac{1}{3\omega 
 A $\given{50\ \text{Hz}}$ line has a capacitance to earth of $\given{1\ \mu\text{F}}$ per phase. Find the inductance of the Peterson coil.
 :::given $f = 50$ Hz, $C = 1\ \mu$F per phase
 :::find $L$
+:::idea The coil draws just as much lagging current as the line's capacitors lead.
 :::step $\omega^2 = (314)^2$
 $98\,596$
 :::step $3\omega^2C = 3\times98\,596\times10^{-6}$
@@ -71,6 +74,7 @@ $0.2958$
 :::step $L = 1/0.2958$
 $3.38$ H
 :::answer $\ans{L \approx 3.4\ \text{H}}$. Then the fault current is almost zero and the arc puts itself out.
+:::remember **ωL = 1/(3ωC).**
 ```
 
 ```remember

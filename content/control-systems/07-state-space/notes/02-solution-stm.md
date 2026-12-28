@@ -24,6 +24,7 @@ The sign of $a$ decides everything:
 $\dot x = -2x$, $x(0) = 5$ (°C above the room).
 :::find
 $x$ at $t = 0.5$ s.
+:::idea The hotter it is, the quicker it cools: always the same share per time.
 :::step $x(t) = e^{at}x(0)$ with $a = -2$, $t = 0.5$
 $at = -2\times0.5 = -1$
 :::step $e^{-1}$
@@ -32,6 +33,7 @@ $0.368$
 $1.84$
 :::answer
 $\ans{x(0.5) \approx 1.84}$ °C above the room. Sense check: 0.5 s is exactly one time constant ($1/2$ s), so 37 % of 5 is left ✓.
+:::remember **x = e^(at)x(0).**
 ```
 
 ## Many states, no input: the matrix exponential
@@ -68,6 +70,7 @@ $$\text{Diagonal: } A = \begin{bmatrix}\lambda_1 & 0\\ 0 & \lambda_2\end{bmatrix
 $A = \begin{bmatrix}0 & 1\\ 0 & 0\end{bmatrix}$: $x_1$ = position, $x_2$ = speed, no force.
 :::find
 $\Phi(t)$ and what it means.
+:::idea The series ends when a power of A is zero.
 :::step $A^2 = \begin{bmatrix}0 & 1\\ 0 & 0\end{bmatrix}\begin{bmatrix}0 & 1\\ 0 & 0\end{bmatrix}$
 $\begin{bmatrix}0 & 0\\ 0 & 0\end{bmatrix}$, so every later term is zero too
 :::step $\Phi = I + At$
@@ -76,6 +79,7 @@ $\begin{bmatrix}1 & t\\ 0 & 1\end{bmatrix}$
 $x_1(t) = x_1(0) + t\,x_2(0)$, $x_2(t) = x_2(0)$
 :::answer
 $\ans{\Phi(t) = \begin{bmatrix}1 & t\\ 0 & 1\end{bmatrix}}$: "new position = old position + speed × time, speed unchanged". Physics ✓.
+:::remember **Φ = I + At + A²t²/2 + …** Φ(0) = I.
 ```
 
 ## Finding Φ(t) with the Laplace transform
@@ -98,6 +102,7 @@ Compare with $x(t) = \Phi(t)x(0)$. The matrix that multiplies $x(0)$ in the $s$-
 $A = \begin{bmatrix}1 & 0\\ 1 & 1\end{bmatrix}$.
 :::find
 $\Phi(t)$.
+:::idea Repeated eigenvalue: a t comes in.
 :::step $sI - A = \begin{bmatrix}s - 1 & 0\\ -1 & s - 1\end{bmatrix}$, determinant
 $(s - 1)^2$
 :::step Inverse $= \dfrac{1}{(s-1)^2}\begin{bmatrix}s - 1 & 0\\ 1 & s - 1\end{bmatrix}$
@@ -106,6 +111,7 @@ $\begin{bmatrix}\frac1{s-1} & 0\\ \frac1{(s-1)^2} & \frac1{s-1}\end{bmatrix}$
 $\begin{bmatrix}e^t & 0\\ te^t & e^t\end{bmatrix}$
 :::answer
 **$\Phi(t) = \begin{bmatrix}e^t & 0\\ te^t & e^t\end{bmatrix}$** (check: $\Phi(0) = I$ ✓). The repeated eigenvalue 1 brings the $te^t$ term.
+:::remember **1/(s − 1)² → te^t.**
 ```
 
 ```example A full 2×2 matrix with partial fractions
@@ -113,6 +119,7 @@ $\begin{bmatrix}e^t & 0\\ te^t & e^t\end{bmatrix}$
 $A = \begin{bmatrix}0 & 1\\ -2 & -3\end{bmatrix}$ (eigenvalues −1, −2).
 :::find
 $\Phi(t)$.
+:::idea Invert, split each entry, transform back.
 :::step $sI - A$ and its determinant
 $\begin{bmatrix}s & -1\\ 2 & s + 3\end{bmatrix}$, $\ s(s + 3) + 2 = (s + 1)(s + 2)$
 :::step Swap the diagonal, change the signs of the others
@@ -127,6 +134,7 @@ $-2e^{-t} + 2e^{-2t}$
 $-\dfrac{1}{s + 1} + \dfrac{2}{s + 2} \leftrightarrow -e^{-t} + 2e^{-2t}$
 :::answer
 $\ans{\Phi(t) = \begin{bmatrix}2e^{-t} - e^{-2t} & e^{-t} - e^{-2t}\\ -2e^{-t} + 2e^{-2t} & -e^{-t} + 2e^{-2t}\end{bmatrix}}$. Check at $t = 0$: $\begin{bmatrix}1 & 0\\ 0 & 1\end{bmatrix}$ ✓. Every entry is built from $e^{-t}$ and $e^{-2t}$: one exponential per eigenvalue.
+:::remember **Test: t = 0 must give I.**
 ```
 
 That last remark is the key fact of this topic: **every entry of Φ(t) is a mix of $e^{\lambda_it}$ terms, one for each eigenvalue** (with extra $t\,e^{\lambda t}$ terms when an eigenvalue repeats). The reason is the partial fractions: the denominator of every entry is $\det(sI - A)$, whose roots are the eigenvalues.
@@ -156,6 +164,7 @@ Why are the eigenvalues of $\Phi(t)$ equal to $e^{\lambda t}$? If $Av = \lambda 
 $\Phi(t) = \begin{bmatrix}2e^{-t} - e^{-2t} & e^{-t} - e^{-2t}\\ -2e^{-t} + 2e^{-2t} & -e^{-t} + 2e^{-2t}\end{bmatrix}$.
 :::find
 $A$, using $A = \dot\Phi(0)$.
+:::idea The slope of Φ at the start is A itself.
 :::step Differentiate the (1,1) entry and put $t = 0$
 $-2e^{-t} + 2e^{-2t} \to -2 + 2 = 0$
 :::step (1,2) entry
@@ -166,6 +175,7 @@ $2e^{-t} - 4e^{-2t} \to 2 - 4 = -2$
 $e^{-t} - 4e^{-2t} \to 1 - 4 = -3$
 :::answer
 $\ans{A = \begin{bmatrix}0 & 1\\ -2 & -3\end{bmatrix}}$, the matrix we started from ✓. Also $\det\Phi = e^{-3t}$ = $e^{(\text{trace})t}$ with trace −3 ✓.
+:::remember **A = Φ′(0).**
 ```
 
 ## Adding the input: the complete solution
@@ -200,6 +210,7 @@ The **zero-input** part is what the system does with its memory alone (input swi
 $\dot x = -2x + 4u$, $x(0) = 3$, $u$ = unit step.
 :::find
 $x(t)$.
+:::idea Two parts: what was there dies out, what is fed builds up.
 :::step Zero-input part $e^{at}x(0)$
 $3e^{-2t}$
 :::step Zero-state part $\int_0^t e^{-2(t - \tau)}\cdot4\,d\tau$; put $\sigma = t - \tau$
@@ -210,6 +221,7 @@ $2(1 - e^{-2t})$
 $3e^{-2t} + 2 - 2e^{-2t} = 2 + e^{-2t}$
 :::answer
 $\ans{x(t) = 2 + e^{-2t}}$. Sense check: at $t = 0$, $x = 3$ ✓; finally $\dot x = 0$ needs $-2x + 4 = 0$, so $x = 2$ ✓.
+:::remember **x = e^(at)x₀ + (b/−a)(1 − e^(at)).**
 ```
 
 ```example Two states with a step input
@@ -217,6 +229,7 @@ $\ans{x(t) = 2 + e^{-2t}}$. Sense check: at $t = 0$, $x = 3$ ✓; finally $\dot 
 $\dot x = \begin{bmatrix}0 & 1\\ 0 & -3\end{bmatrix}x + \begin{bmatrix}1\\0\end{bmatrix}u$, $x(0) = \begin{bmatrix}-1\\ 3\end{bmatrix}$, $u$ = unit step.
 :::find
 $\Phi(t)$ and $x(t)$.
+:::idea The same with matrices: Φ times start plus the input's part.
 :::step $(sI - A)^{-1}$ (triangular, determinant $s(s + 3)$)
 $\begin{bmatrix}\frac1s & \frac{1}{s(s + 3)}\\ 0 & \frac{1}{s + 3}\end{bmatrix}$
 :::step $\dfrac{1}{s(s + 3)} = \dfrac13\left(\dfrac1s - \dfrac{1}{s + 3}\right)$
@@ -233,6 +246,7 @@ $\begin{bmatrix}1/s^2\\ 0\end{bmatrix} \leftrightarrow \begin{bmatrix}t\\ 0\end{
 $x_1 = t - e^{-3t}$, $x_2 = 3e^{-3t}$
 :::answer
 $\ans{x(t) = \begin{bmatrix}t - e^{-3t}\\ 3e^{-3t}\end{bmatrix}}$. Check the first row of the equation: $\dot x_1 = 1 + 3e^{-3t}$ and $x_2 + u = 3e^{-3t} + 1$ ✓.
+:::remember **Check with ẋ at the end.**
 ```
 
 ## Eigenvectors: the natural directions of motion
@@ -255,6 +269,7 @@ Starting on an eigenvector $v_i$: $x(t) = e^{\lambda_it}v_i$, a straight line in
 $\dot x = \begin{bmatrix}-3 & 1\\ 0 & -2\end{bmatrix}x$, $x(0) = [10\ \ -10]^T$.
 :::find
 $x(t)$ and $x(\infty)$.
+:::idea Each eigenvector goes its own way at its own speed.
 :::step Triangular: eigenvalues are the diagonal
 $\lambda_1 = -3$, $\lambda_2 = -2$
 :::step Eigenvector for −3: $(A + 3I)v = \begin{bmatrix}0 & 1\\ 0 & 1\end{bmatrix}v = 0$ needs $v_2 = 0$
@@ -271,6 +286,7 @@ $x(t) = 20e^{-3t}\begin{bmatrix}1\\0\end{bmatrix} - 10e^{-2t}\begin{bmatrix}1\\1
 $x(\infty) = [0\ \ 0]^T$
 :::answer
 $\ans{x_1 = 20e^{-3t} - 10e^{-2t},\ x_2 = -10e^{-2t};\ x(\infty) = [0\ \ 0]^T}$. The starting value does not matter for $x(\infty)$ in a stable free system.
+:::remember **Split the start into eigenvectors.**
 ```
 
 ![Phase plane of the example: paths come in, the fast mode dies first, and the state arrives along the slow eigenvector](fig:ct7-phase-plane)
@@ -282,6 +298,7 @@ The **phase plane** plots $x_2$ against $x_1$, so time is hidden and we see the 
 $\dot x = \begin{bmatrix}1 & 0\\ 0 & 2\end{bmatrix}x$, $y = x_1 + x_2$, $x(0) = [1\ \ 1]^T$.
 :::find
 $y$ at $t = \ln 2$.
+:::idea Diagonal: each state lives alone.
 :::step Diagonal: each state on its own
 $x_1 = e^{t}$, $x_2 = e^{2t}$
 :::step At $t = \ln2$: $e^{\ln2}$
@@ -292,6 +309,7 @@ $4$
 $6$
 :::answer
 $\ans{y = 6}$. The usual slips: $2 + 1 = 3$ (forgetting the 2 in $e^{2t}$) or $2\times2 = 4$.
+:::remember **e^(ln 2) = 2, e^(2 ln 2) = 4.**
 ```
 
 ```example State after one second, from a given Φ
@@ -299,12 +317,14 @@ $\ans{y = 6}$. The usual slips: $2 + 1 = 3$ (forgetting the 2 in $e^{2t}$) or $2
 $\Phi(t) = \begin{bmatrix}e^{-2t} & 0\\ 0 & e^{-t}\end{bmatrix}$, $x(0) = [2\ \ 3]^T$, no input.
 :::find
 $x(1)$.
+:::idea Put in the time, times the starting value.
 :::step $x_1(1) = 2e^{-2}$
 $2\times0.135 = 0.271$
 :::step $x_2(1) = 3e^{-1}$
 $3\times0.368 = 1.104$
 :::answer
 $\ans{x(1) = [0.271\ \ 1.10]^T}$. Trap: forgetting to multiply by the starting values gives $[0.135\ \ 0.368]$.
+:::remember **x(t) = Φ(t)x(0).**
 ```
 
 ## Stability from the eigenvalues
@@ -328,12 +348,14 @@ This is **internal** stability: it watches every state, hidden or not. In topic 
 $A = \begin{bmatrix}0 & 2\\ 2 & 0\end{bmatrix}$.
 :::find
 Eigenvalues and stability.
+:::idea One positive eigenvalue is enough.
 :::step $|sI - A| = \begin{vmatrix}s & -2\\ -2 & s\end{vmatrix}$
 $s^2 - 4$
 :::step Roots
 $s = +2,\ -2$
 :::answer
 $\ans{\pm2}$: one eigenvalue is positive, so the system is **unstable** (a saddle, last panel of the picture). Trap: $\pm j2$ would come from $\begin{bmatrix}0 & 2\\ -2 & 0\end{bmatrix}$, which gives $s^2 + 4$.
+:::remember **Zeros on the diagonal do not mean stable.**
 ```
 
 ## How the exam asks it

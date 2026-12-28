@@ -19,6 +19,7 @@ $$\begin{vmatrix} a_1 & a_2 & a_3 \\ b_1 & b_2 & b_3 \\ c_1 & c_2 & c_3 \end{vma
 Find $\begin{vmatrix} 2 & 1 & 3 \\ 0 & 4 & 1 \\ 1 & 2 & 0 \end{vmatrix}$.
 :::given the $3 \times 3$ matrix above
 :::find its determinant
+:::idea Break the big one into small 2 × 2 ones along a row.
 :::step Expand along row 1. First term: $2 \times (4 \cdot 0 - 1 \cdot 2)$.
 $2 \times (-2) = -4$
 :::step Second term (minus sign): $-1 \times (0 \cdot 0 - 1 \cdot 1)$.
@@ -28,6 +29,7 @@ $3 \times (-4) = -12$
 :::step Add.
 $-4 + 1 - 12 = -15$
 :::answer $\ans{|A| = -15}$
+:::remember **Signs + − +.** Take the row with the most zeros.
 ```
 
 ## Properties that save time
@@ -45,20 +47,24 @@ $-4 + 1 - 12 = -15$
 Find $\begin{vmatrix} 1 & 0 & 0 & 0 \\ 100 & 1 & 0 & 0 \\ 100 & 200 & 1 & 0 \\ 100 & 200 & 300 & 1 \end{vmatrix}$.
 :::given a lower triangular $4 \times 4$ matrix
 :::find its determinant
+:::idea With zeros on one side, every other product dies.
 :::step Triangular: multiply the diagonal. $\fx{|A| = a_{11}a_{22}a_{33}a_{44}}$
 $1 \times 1 \times 1 \times 1$
 :::answer $\ans{|A| = 1}$. The big numbers below the diagonal do not matter.
+:::remember **Triangular: only multiply the diagonal.**
 ```
 
 ```example Worked example 3: finding x that makes a matrix singular
 For what $x$ is $\begin{bmatrix} 2 & x \\ 3 & 6 \end{bmatrix}$ singular?
 :::given $\given{|A| = 0}$
 :::find $\find{x}$
+:::idea Singular means: the rows say the same thing.
 :::step $ad - bc = 0$.
 $2 \times 6 - 3x = 0$
 :::step Solve.
 $12 = 3x$, $x = 4$
 :::answer $\ans{x = 4}$. Then row 1 is $\tfrac23$ of row 2.
+:::remember **|A| = 0.**
 ```
 
 ## The inverse of a matrix
@@ -80,6 +86,7 @@ $12 = 3x$, $x = 4$
 Find the inverse of $A = \begin{bmatrix} 4 & 7 \\ 2 & 6 \end{bmatrix}$.
 :::given $\given{A}$
 :::find $\find{A^{-1}}$
+:::idea Turn the matrix round and divide by its size.
 :::step Determinant.
 $4 \times 6 - 7 \times 2 = 10$
 :::step Swap the diagonal, change the signs of the others.
@@ -88,12 +95,14 @@ $\begin{bmatrix} 6 & -7 \\ -2 & 4 \end{bmatrix}$
 $\begin{bmatrix} 0.6 & -0.7 \\ -0.2 & 0.4 \end{bmatrix}$
 :::answer $\ans{A^{-1} = \begin{bmatrix} 0.6 & -0.7 \\ -0.2 & 0.4 \end{bmatrix}}$
 Check: row 1 of $A$ times column 1 of $A^{-1}$: $4(0.6) + 7(-0.2) = 2.4 - 1.4 = 1$.
+:::remember **Swap the diagonal, change the two signs, divide by |A|.**
 ```
 
 ```example Worked example 5: inverse of a 3 × 3 matrix by the adjoint
 Find the inverse of $S = \begin{bmatrix} 1 & -1 & 0 \\ 1 & 1 & 1 \\ 0 & 0 & 1 \end{bmatrix}$.
 :::given $\given{S}$
 :::find $\find{S^{-1}}$
+:::idea For 3 × 3: all cofactors, then exchange rows and columns, then divide.
 :::step Determinant along row 3 (two zeros): only $1 \times \begin{vmatrix} 1 & -1 \\ 1 & 1 \end{vmatrix}$.
 $|S| = 1 \times (1 + 1) = 2$
 :::step Cofactors of row 1: $C_{11} = +(1 \cdot 1 - 1 \cdot 0)$, $C_{12} = -(1 \cdot 1 - 1 \cdot 0)$, $C_{13} = +(1 \cdot 0 - 1 \cdot 0)$.
@@ -108,17 +117,20 @@ $\begin{bmatrix} 1 & 1 & -1 \\ -1 & 1 & -1 \\ 0 & 0 & 2 \end{bmatrix}$
 $\begin{bmatrix} 0.5 & 0.5 & -0.5 \\ -0.5 & 0.5 & -0.5 \\ 0 & 0 & 1 \end{bmatrix}$
 :::answer $\ans{S^{-1} = \tfrac12\begin{bmatrix} 1 & 1 & -1 \\ -1 & 1 & -1 \\ 0 & 0 & 2 \end{bmatrix}}$
 Check row 1 of $S$ times column 3 of $S^{-1}$: $1(-0.5) + (-1)(-0.5) + 0(1) = 0$, as it should be (off-diagonal of $I$).
+:::remember **A⁻¹ = (cofactors)ᵀ/|A|.** Don't forget the transpose.
 ```
 
 ```example Worked example 6: which matrix has an inverse? (GATE 2024 style)
 Which of these has an inverse? (A) $\begin{bmatrix} 1 & 4 & 8 \\ 0 & 4 & 2 \\ 0.5 & 2 & 4 \end{bmatrix}$ (B) $\begin{bmatrix} 1 & 4 & 8 \\ 0 & 4 & 2 \\ 1 & 2 & 4 \end{bmatrix}$
 :::given two $3 \times 3$ matrices
 :::find the non-singular one
+:::idea First look for rows that are copies of each other.
 :::step In (A), row 3 = $0.5 \times$ row 1.
 $|A| = 0$, no inverse
 :::step (B): expand along column 1: $1(4 \cdot 4 - 2 \cdot 2) + 1(4 \cdot 2 - 8 \cdot 4)$.
 $12 + (8 - 32) = -12$
 :::answer $\ans{\text{(B) has an inverse}}$ ($|B| = -12 \ne 0$). Look for a row that is a multiple of another before you expand.
+:::remember **|A| ≠ 0 ⇔ inverse exists.**
 ```
 
 ```remember

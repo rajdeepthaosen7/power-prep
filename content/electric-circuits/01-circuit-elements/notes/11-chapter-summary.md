@@ -85,6 +85,7 @@ The four ideas that most questions in this chapter test:
 A $\given{4\ \text{H}}$ inductor's current rises steadily from 0 to $\given{3\ \text{A}}$ in $\given{2\ \text{s}}$.
 :::find
 The voltage, the power at the end, and the energy stored.
+:::idea The current climbs evenly, so the voltage is steady; the power grows with the current. The stored energy depends only on the last current.
 :::step $v = L\,di/dt$
 $v = 4\times\dfrac{3}{2} = 6$ V
 :::step Power at the end, $p = vi$
@@ -93,6 +94,7 @@ $p = 6\times3 = 18$ W
 $w = \tfrac12\times4\times9 = 18$ J
 :::answer
 $\ans{6\ \text{V},\ 18\ \text{W},\ 18\ \text{J}}$. Check by area: power rises in a straight line from 0 to 18 W over 2 s, so the area is $\tfrac12\times2\times18 = 18$ J ✓.
+:::remember **v = L · slope, w = ½Li².**
 ```
 
 ```example Source with a load line
@@ -100,6 +102,7 @@ $\ans{6\ \text{V},\ 18\ \text{W},\ 18\ \text{J}}$. Check by area: power rises in
 A source has $\given{V_{oc} = 24\ \text{V}}$ and $\given{I_{sc} = 8\ \text{A}}$. It feeds $\given{R_L = 3\ \Omega}$.
 :::find
 The load current and the load power.
+:::idea Open voltage and short current give the inner resistance. Then it is one simple loop.
 :::step Internal resistance
 $r = 24/8 = 3$ Ω
 :::step Operating point
@@ -108,6 +111,7 @@ $I = 24/(3 + 3) = 4$ A
 $P = 4^2\times3 = 48$ W
 :::answer
 $\ans{4\ \text{A},\ 48\ \text{W}}$. Here $R_L = r$, so this is the maximum: $E^2/4r = 576/12 = 48$ W ✓.
+:::remember **r = V_oc/I_sc. Load equal to r: most power.**
 ```
 
 ```example A capacitor at DC
@@ -115,12 +119,14 @@ $\ans{4\ \text{A},\ 48\ \text{W}}$. Here $R_L = r$, so this is the maximum: $E^2
 A $\given{10\ \mu\text{F}}$ capacitor in parallel with $\given{2\ \text{k}\Omega}$ is fed by a $\given{5\ \text{mA}}$ current source, long after switch-on.
 :::find
 The capacitor voltage and its stored energy.
+:::idea After a long time at DC the capacitor is full and takes nothing. All current goes through the resistor.
 :::step DC steady state: the capacitor is open, all current goes through R
 $v = 5\ \text{mA}\times2\ \text{k}\Omega = 10$ V
 :::step Energy
 $w = \tfrac12\times10\times10^{-6}\times100$
 :::answer
 $\ans{10\ \text{V},\ 0.5\ \text{mJ}}$. Units trick: mA × kΩ = V.
+:::remember **mA · kΩ = V.**
 ```
 
 ## Working without a calculator
@@ -140,12 +146,14 @@ For a quadratic or a non-linear element, put each option back into the equation.
 A source $\given{V = 3 - 2I}$ feeds an element with $\given{V = I^2}$. Options for $I$: 0.5 A, 1 A, 1.5 A, 3 A.
 :::find
 The current.
+:::idea Both rules must give the same V. With options given, trying them is faster than solving.
 :::step Try $I = 1$ in the source
 $V = 3 - 2 = 1$
 :::step Same $I$ in the element
 $V = 1^2 = 1$ ✓
 :::answer
 $\ans{I = 1\ \text{A}}$, found without solving the quadratic.
+:::remember **Two curves, one common point: test the options.**
 ```
 
 ### 3. Use ratios, not full values

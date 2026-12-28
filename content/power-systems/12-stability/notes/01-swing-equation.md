@@ -55,11 +55,13 @@ Units: MJ/MVA (= kW-s/kVA = seconds). Typical: 2–9 s (steam turbo-generators h
 A $\given{20\ \text{MVA}}$ generator has $\given{H = 9\ \text{kW-s/kVA}}$. Find the energy stored in its rotor at synchronous speed.
 :::given $S = 20$ MVA, $H = 9$ s
 :::find kinetic energy
+:::idea H says for how many seconds the rotor alone could give full power.
 :::step $KE = H\times S$
 $9\times20 = 180$ MJ
 :::step Meaning: at full 20 MVA, this lasts
 $180\div20 = 9$ s
 :::answer $\ans{180\ \text{MJ}}$
+:::remember **KE = H·S in MJ.**
 ```
 
 **Changing the base.** The stored energy $H S$ is a real amount of energy, so it cannot change when we change the MVA base. Only the number we divide by changes: $H_{old}S_{machine} = H_{new}S_{base}$.
@@ -74,11 +76,13 @@ $$H_{eq} = \frac{H_1S_1 + H_2S_2}{S_{base}}$$
 Two units in one station swing together. Unit 1 is $\given{500\ \text{MVA}, H = 5}$ and unit 2 is $\given{200\ \text{MVA}, H = 5}$. Find $H_{eq}$ on a $\given{100\ \text{MVA}}$ base.
 :::given $S_1 = 500$, $S_2 = 200$ MVA, both $H = 5$
 :::find $H_{eq}$ on 100 MVA
+:::idea H cannot simply be added; the stored energies can.
 :::step Total stored energy $5\times500 + 5\times200$
 $3500$ MJ
 :::step Divide by the base
 $3500\div100 = 35$
 :::answer $\ans{H_{eq} = 35\ \text{MJ/MVA}}$ on 100 MVA
+:::remember **H_eq = ΣH·S/S_base.**
 ```
 
 ## Deriving the swing equation
@@ -120,6 +124,7 @@ For a machine on an infinite bus: $P_e = P_{max}\sin\delta$.
 A $\given{50\ \text{Hz}}$ machine has $\given{H = 5\ \text{s}}$. It runs at $P_m = P_e = 1.0$ pu. A fault suddenly cuts $P_e$ to $\given{0.4\ \text{pu}}$ while $P_m$ stays 1.0 pu. Find the rotor's starting acceleration and how far $\delta$ moves in the first 0.1 s.
 :::given $H = 5$ s, $f = 50$ Hz, $P_m = 1.0$, $P_e = 0.4$ pu
 :::find $d^2\delta/dt^2$ and the angle gained in 0.1 s
+:::idea More goes in than comes out, so the rotor speeds up.
 :::step Accelerating power $P_a = 1.0 - 0.4$
 $0.6$ pu
 :::step From $\dfrac{H}{180f}\dfrac{d^2\delta}{dt^2} = P_a$: $\dfrac{d^2\delta}{dt^2} = \dfrac{180\times50}{5}\times0.6$
@@ -127,6 +132,7 @@ $1080$ elec. deg/s²
 :::step Starting from rest (relative to the reference), angle $= \tfrac12 a t^2 = \tfrac12\times1080\times0.1^2$
 $5.4°$
 :::answer $\ans{1080\ \text{elec. deg/s}^2}$; about 5.4° gained in the first 0.1 s
+:::remember **d²δ/dt² = 180f·P_a/H in degrees.**
 ```
 
 ## Why the rotor swings back and forth: a spring
@@ -150,6 +156,7 @@ Natural frequency of the rotor swing: $$\omega_n = \sqrt{\frac{\omega_s P_s}{2H}
 A $\given{50\ \text{Hz}}$ machine with $\given{H = 5\ \text{s}}$ sends $\given{1\ \text{pu}}$ over a link with $\given{P_{max} = 2\ \text{pu}}$. Find how often the rotor swings after a small disturbance.
 :::given $H = 5$ s, $P_m = 1$, $P_{max} = 2$ pu, $f = 50$ Hz
 :::find $f_n$
+:::idea Around its angle the rotor swings like a mass on a spring. The steeper the power curve, the stiffer the spring.
 :::step Operating angle $\sin\delta_0 = 1/2$
 $\delta_0 = 30^\circ$
 :::step Spring stiffness $P_s = 2\cos30^\circ$
@@ -159,6 +166,7 @@ $7.38$ rad/s
 :::step $f_n = 7.38/2\pi$
 $1.17$ Hz (one swing about every 0.85 s)
 :::answer $\ans{f_n \approx 1.17\ \text{Hz}}$
+:::remember **ω_n = √(ω_s P_s/2H), P_s = P_max cos δ₀.** About 1 Hz.
 ```
 
 Two things follow from the spring picture:

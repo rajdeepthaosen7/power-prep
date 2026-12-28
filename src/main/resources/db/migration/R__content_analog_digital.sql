@@ -109,6 +109,7 @@ In a **positional** system each digit is multiplied by a power of the **base** (
 Convert $AB.CD_{16}$ to octal.
 :::given $\given{AB.CD_{16}}$
 :::find octal
+:::idea Hex and octal are only shorthand for bits: four in a pack or three. So go through binary.
 :::step Each hex digit to 4 bits.
 $A = 1010,\ B = 1011,\ C = 1100,\ D = 1101$
 :::step The binary number.
@@ -118,12 +119,14 @@ $010\ 101\ 011 = 2\ 5\ 3$
 :::step Fraction part, groups of 3 from the point rightwards (pad with a 0).
 $110\ 011\ 010 = 6\ 3\ 2$
 :::answer $\ans{253.632_8}$
+:::remember **Group from the point outward, pad with zeros.**
 ```
 
 ```example Worked example 2: decimal to binary
 Convert 13 to binary.
 :::given $\given{13}$
 :::find binary
+:::idea Each division by two asks: odd or even? The first remainder is the last bit.
 :::step $13 \div 2$.
 $6$ remainder $1$
 :::step $6 \div 2$.
@@ -134,6 +137,7 @@ $1$ remainder $1$
 $0$ remainder $1$
 :::answer $\ans{1101_2}$ (remainders from the last to the first)
 Check: $8 + 4 + 0 + 1 = 13$. ✓
+:::remember **Read the remainders from the bottom up.**
 ```
 
 ## Complements and signed numbers
@@ -150,6 +154,7 @@ Check: $8 + 4 + 0 + 1 = 13$. ✓
 What decimal number does the 8-bit 2''s complement number 11100101 represent?
 :::given $\given{11100101}$ (MSB 1: negative)
 :::find value
+:::idea A 1 in front means negative: this bit counts −128, all others plus.
 :::step Take the 2''s complement to get the size: invert.
 $00011010$
 :::step Add 1.
@@ -158,6 +163,7 @@ $00011011$
 $16 + 8 + 2 + 1 = 27$
 :::answer $\ans{-27}$
 Check with weights: $-128 + 64 + 32 + 4 + 1 = -27$. ✓
+:::remember **Invert + 1 gives the size.**
 ```
 
 ## Codes
@@ -227,17 +233,20 @@ With NAND gates:
 A signal X and its inverse $\bar X$ feed an XOR gate. Find the output.
 :::given inputs $\given{X}$ and $\given{\bar X}$
 :::find $Y$
+:::idea XOR says 1 when its two inputs differ, and a signal always differs from its opposite.
 :::step The two inputs always differ.
 $X \oplus \bar X$
 :::step XOR of different inputs is 1.
 $Y = 1$
 :::answer $\ans{Y = 1 \text{ always}}$
+:::remember **X ⊕ X̄ = 1, X ⊕ X = 0.**
 ```
 
 ```example Worked example 2: reading a gate circuit
 In a circuit, the first NAND gets P and $\bar Q$, the second NAND gets Q and R, and a three-input NAND gets the two outputs and Q. Find Z.
 :::given $n_1 = \overline{P\bar Q}$, $n_2 = \overline{QR}$, $Z = \overline{n_1 \cdot Q \cdot n_2}$
 :::find $Z$
+:::idea Start from the last gate and move back. A NAND after NANDs is just an OR of ANDs.
 :::step De Morgan on the last NAND.
 $Z = \bar n_1 + \bar Q + \bar n_2$
 :::step Put in $\bar n_1 = P\bar Q$ and $\bar n_2 = QR$.
@@ -247,6 +256,7 @@ $Z = \bar Q + QR$
 :::step $\bar Q + QR = \bar Q + R$.
 $Z = \bar Q + R$
 :::answer $\ans{Z = \bar Q + R}$
+:::remember **De Morgan: break the bar, change the sign.** Q̄ + QR = Q̄ + R.
 ```
 
 ## How the exam asks it
@@ -287,18 +297,21 @@ Variables take only the values 0 and 1. "+" means OR, "·" (or nothing) means AN
 Simplify $AB + A\bar C + BC$.
 :::given $AB + A\bar C + BC$
 :::find simplest form
+:::idea Two terms with C and C̄ already cover the term without C. So it is not needed.
 :::step The terms $A\bar C$ and $BC$ contain $\bar C$ and $C$; their consensus is $A \cdot B$.
 $AB$ is the consensus term
 :::step A consensus term is redundant.
 $A\bar C + BC$
 :::answer $\ans{BC + A\bar C}$
 Check $A = 1, B = 1, C = 0$: original $1 + 1 + 0 = 1$; result $0 + 1 = 1$. ✓
+:::remember **Consensus: XY + X̄Z + YZ = XY + X̄Z.**
 ```
 
 ```example Worked example 2: multiply out and cancel
 Simplify $Y = (\bar ABC + D)(\bar AD + \bar B\bar C)$.
 :::given $(\bar ABC + D)(\bar AD + \bar B\bar C)$
 :::find simplest form
+:::idea Multiply out like school algebra; then drop zeros (A·Ā) and what lies inside a larger term.
 :::step First × first.
 $\bar ABC \cdot \bar AD = \bar ABCD$
 :::step First × second.
@@ -312,6 +325,7 @@ $\bar ABCD + \bar AD + \bar B\bar CD$
 :::step $\bar ABCD$ is absorbed by $\bar AD$.
 $\bar AD + \bar B\bar CD$
 :::answer $\ans{Y = \bar AD + \bar B\bar CD}$
+:::remember **X + XY = X.**
 ```
 
 ## Canonical forms: minterms and maxterms
@@ -329,6 +343,7 @@ $\bar AD + \bar B\bar CD$
 $F = ABC + \bar A\bar BC + A\bar BC + \bar ABC + \bar A\bar B\bar C$. Write F as a product of maxterms.
 :::given five minterms of A, B, C
 :::find POS
+:::idea Where is F zero? These rows make the maxterms, with every sign turned.
 :::step Minterm numbers ($A$ MSB).
 $ABC = 7,\ \bar A\bar BC = 1,\ A\bar BC = 5,\ \bar ABC = 3,\ \bar A\bar B\bar C = 0$
 :::step Missing rows (where F = 0).
@@ -336,6 +351,7 @@ $2, 4, 6$
 :::step Maxterms: $M_2 = (A + \bar B + C)$, $M_4 = (\bar A + B + C)$, $M_6 = (\bar A + \bar B + C)$.
 $F = (A + \bar B + C)(\bar A + B + C)(\bar A + \bar B + C)$
 :::answer $\ans{F = \prod M(2, 4, 6)}$
+:::remember **SOP: ones. POS: the missing numbers.**
 ```
 
 ## How the exam asks it
@@ -376,6 +392,7 @@ Rules for the simplest answer:
 Minimise $f(X, Y, Z) = \sum m(2, 3, 4, 5)$ and list its prime implicants.
 :::given $\given{\sum m(2, 3, 4, 5)}$, $X$ the MSB
 :::find prime implicants
+:::idea Neighbours differ in one letter only, and that letter falls out.
 :::step Minterms in binary.
 $2 = 010,\ 3 = 011,\ 4 = 100,\ 5 = 101$
 :::step Pair 2 and 3: X = 0, Y = 1 stay fixed, Z changes.
@@ -385,12 +402,14 @@ $X\bar Y$
 :::step No bigger group is possible (2, 3 and 4, 5 are not neighbours of each other).
 two prime implicants
 :::answer $\ans{f = \bar XY + X\bar Y}$
+:::remember **Pair: 1 letter gone, four: 2, eight: 3.**
 ```
 
 ```example Worked example 2: with a don''t care
 $F(A, B, C) = m_0 + m_2 + m_3 + m_5 + m_7$ with a don''t care at $m_1$. Simplify.
 :::given ones at 0, 2, 3, 5, 7; X at 1
 :::find simplest SOP
+:::idea A don''t care is a joker: use it as 1 where it makes a group larger.
 :::step Rows with A = 0 are 0, 1, 2, 3: all 1 or X.
 group of 4: $\bar A$
 :::step Rows with C = 1 are 1, 3, 5, 7: all 1 or X.
@@ -399,12 +418,14 @@ group of 4: $C$
 $\bar A + C$
 :::answer $\ans{F = \bar A + C}$
 Without the don''t care, $m_1$ could not be used and the groups would be smaller.
+:::remember **Take jokers only when they help.**
 ```
 
 ```example Worked example 3: a POS from the zeros
 Find the minimal POS of $F(A, B, C, D) = \sum m(0, 1, 3, 7, 11)$.
 :::given ones at 0, 1, 3, 7, 11
 :::find minimal POS
+:::idea For POS group the zeros, and write each letter the other way round.
 :::step Zeros.
 $2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 15$
 :::step Group of zeros 4, 5, 12, 13 ($B = 1$, $C = 0$).
@@ -417,6 +438,7 @@ $(\bar A + \bar B)$
 $(\bar C + D)$
 :::answer $\ans{F = (\bar B + C)(\bar A + C)(\bar A + \bar B)(\bar C + D)}$
 Check: $m_7 = 0111$: $(\bar 1 + 1)(1 + 1)(1 + 0)(0 + 1) = 1$. ✓
+:::remember **Zero group B = 1, C = 0 → (B̄ + C).**
 ```
 
 ![A 4-variable K-map: one square group and one corner group give F = BD + B''D''](fig:ad1-kmap)
@@ -557,12 +579,14 @@ $$S = A\oplus B\oplus C_{in}, \qquad C_{out} = AB + C_{in}(A\oplus B) = AB + BC_
 $A = 1$, $B = 1$, $C_{in} = 1$.
 :::find
 S and $C_{out}$.
+:::idea Count the ones. An odd number leaves a sum bit, two or more give a carry.
 :::step Count of 1s
 3 (odd) → $S = 1$
 :::step Two or more 1s
 $C_{out} = 1$
 :::answer
 $S = 1$, $C_{out} = 1$ (1 + 1 + 1 = 11 in binary).
+:::remember **S = odd, C = at least two.**
 ```
 
 ## Subtractors
@@ -619,6 +643,7 @@ Any Boolean function of $n$ variables can be made with a $2^n$:1 MUX: put the va
 $F = A\oplus B$; $S_1 = A$ (MSB), $S_0 = B$.
 :::find
 $I_3I_2I_1I_0$.
+:::idea A MUX is a table with a pointer: put the truth table on its inputs.
 :::step $AB = 00$ → $F = 0$
 $I_0 = 0$
 :::step $AB = 01$ → 1
@@ -629,6 +654,7 @@ $I_2 = 1$
 $I_3 = 0$
 :::answer
 $I_3I_2I_1I_0 = 0110$.
+:::remember **I_n = value of F in row n.** Mind the order asked.
 ```
 
 ```example Another function
@@ -636,6 +662,7 @@ $I_3I_2I_1I_0 = 0110$.
 $F = X\bar Y + \bar X$; $S_1 = X$, $S_0 = Y$; inputs 0–3 are P, Q, R, S.
 :::find
 PQRS.
+:::idea Go through the four rows and write down F.
 :::step $XY = 00$: $F = 0 + 1$
 $P = 1$
 :::step $XY = 01$: $F = 0 + 1$
@@ -646,6 +673,7 @@ $R = 1$
 $S = 0$
 :::answer
 PQRS = 1110 (the function is NAND).
+:::remember **First input = row 00.**
 ```
 
 A function of $n + 1$ variables can also fit a $2^n$:1 MUX: use $n$ variables as selects, and feed each data input with 0, 1, the last variable, or its complement.
@@ -733,6 +761,7 @@ $$(A = B) = (A_1\odot B_1)(A_0\odot B_0)$$
 2-bit A and B (each 0–3).
 :::find
 Number of input combinations with $A > B$.
+:::idea All pairs less the equal ones, and by symmetry half of the rest.
 :::step Total combinations
 $4\times4 = 16$
 :::step Equal pairs
@@ -741,6 +770,7 @@ $4\times4 = 16$
 $(16 - 4)/2 = 6$
 :::answer
 6. (Direct count: A=1 → 1, A=2 → 2, A=3 → 3.)
+:::remember **A > B: (4ⁿ − 2ⁿ)/2.**
 ```
 
 ## Comparators in analog-to-digital conversion
@@ -832,12 +862,14 @@ With NAND gates the inputs are active-low ($\bar S$, $\bar R$): 00 is forbidden.
 A D flip-flop with $D = X\oplus Q$.
 :::find
 What it acts as.
+:::idea Feeding back Q lets the D flip-flop decide between "stay" and "turn over".
 :::step X = 0: $D = Q$
 $Q^+ = Q$ (hold)
 :::step X = 1: $D = \bar Q$
 $Q^+ = \bar Q$ (toggle)
 :::answer
 **A T flip-flop** with input X.
+:::remember **D = T ⊕ Q makes a T.**
 ```
 
 ```example Frequency divider
@@ -845,12 +877,14 @@ $Q^+ = \bar Q$ (toggle)
 Rising-edge D flip-flop with $\bar Q$ fed back to D; clock 10 kHz.
 :::find
 Frequency at Q.
+:::idea At each rising edge it turns over; for a full cycle it must turn twice.
 :::step Each rising edge: $Q^+ = \bar Q$
 toggles once per clock cycle
 :::step Two clock cycles make one Q cycle
 $10/2$
 :::answer
 **5 kHz** (divide by 2).
+:::remember **Toggle = divide by 2.**
 ```
 
 ```example Clocking a D flip-flop with feedback logic
@@ -858,6 +892,7 @@ $10/2$
 $D = X\oplus Y\oplus Q$ with $X = 1$, $Y = 0$; present $Q = 1$.
 :::find
 $D$ and $Q$ after one clock.
+:::idea First D from the old Q, then the clock, then D again from the new Q.
 :::step Before the clock: $D = 1\oplus0\oplus1$
 $0$
 :::step At the edge Q takes D
@@ -866,6 +901,7 @@ $Q = 0$
 $1$
 :::answer
 **After the clock: D (= S) = 1, Q = 0.**
+:::remember **Old value in, clock, new value out.**
 ```
 
 ## Race-around condition
@@ -911,10 +947,12 @@ A MOD-$N$ counter divides the clock frequency by $N$: $f_{out} = f_{clk}/N$.
 Three identical MOD-5 counters in cascade.
 :::find
 Overall modulus.
+:::idea The second counter moves once for each full round of the first.
 :::step Moduli multiply
 $5\times5\times5$
 :::answer
 **MOD-125.**
+:::remember **Cascade: moduli multiply.**
 ```
 
 ## Asynchronous (ripple) counter
@@ -931,12 +969,14 @@ $$f_{max} = \frac{1}{n\,t_{pd}}$$
 4-stage ripple counter; each flip-flop delay 20 ns.
 :::find
 Maximum clock frequency.
+:::idea The carry runs from stage to stage, like falling dominoes. The next clock must wait.
 :::step Total delay $= 4\times20$
 $80$ ns
 :::step $f_{max} = 1/80$ ns
 $12.5$ MHz
 :::answer
 **12.5 MHz.**
+:::remember **f_max = 1/(n·t).** Synchronous: only one delay.
 ```
 
 ![A 3-bit ripple counter counting 0 to 7](fig:ad3-ripple)
@@ -952,12 +992,14 @@ All flip-flops share the same clock, so they switch together. Faster ($f_{max}$ 
 16-bit synchronous up-counter; the two MSBs are ORed to give Y; Y is high for 24 ms in each period.
 :::find
 Clock frequency.
+:::idea The two highest bits are both 0 only in the first quarter of the count.
 :::step Y = 0 only when both MSBs are 0: first quarter of the count. Y high for
 $\tfrac34\times2^{16} = 49\,152$ clock periods
 :::step $49152\,T = 24$ ms → $f = 49152/0.024$
 $2.048\times10^6$ Hz
 :::answer
 **$f_{CLK} \approx 2.05$ MHz.**
+:::remember **Y high: ¾ of 2¹⁶ clocks.**
 ```
 
 ## Shift registers
@@ -988,12 +1030,14 @@ A sequence detector watches a serial input and outputs 1 when a given pattern ap
 Input bits 1,1,0,1,0,0,1,1,0,1,0,1,1,0; output after each group of 3 bits (12 outputs).
 :::find
 Output sequence.
+:::idea Slide a window of three bits over the stream. A 1 can end one hit and begin the next.
 :::step 3-bit windows
 110, 101, 010, 100, 001, 011, 110, 101, 010, 101, 011, 110
 :::step Output 1 for each 101
 0,1,0,0,0,0,0,1,0,1,0,0
 :::answer
 **0,1,0,0,0,0,0,1,0,1,0,0** (three detections; the last two overlap).
+:::remember **Overlap: do not start afresh after a hit.**
 ```
 
 ```remember
@@ -1068,12 +1112,14 @@ A logic family is a type of circuit technology used to build gates. They differ 
 Two open-collector NAND gates (inputs P, Q and R, S) share one pull-up resistor.
 :::find
 Output.
+:::idea One resistor pulls up, any gate can pull down. So the line is high only if all let go.
 :::step Wired-AND of the two outputs
 $Y = \overline{PQ}\cdot\overline{RS}$
 :::step De Morgan
 $Y = \overline{PQ + RS}$
 :::answer
 **$Y = \overline{PQ + RS}$** (an AND-OR-INVERT function).
+:::remember **Wired AND of the outputs.**
 ```
 
 ## CMOS
@@ -1111,12 +1157,14 @@ Percentage resolution $= \dfrac{1}{2^n - 1}\times100\%$.
 4-bit DAC, step 0.5 V; input 1011.
 :::find
 Output.
+:::idea The bits say how many steps.
 :::step Decimal value of 1011
 $11$
 :::step $V_o = 11\times0.5$
 $5.5$ V
 :::answer
 **5.5 V.**
+:::remember **V = number × step.**
 ```
 
 ## Analog-to-digital converters (ADC)
@@ -1133,6 +1181,7 @@ $5.5$ V
 8-bit SAR, $V_{ref} = 5$ V, input 3.5 V.
 :::find
 Register after 3 clock pulses.
+:::idea Like weighing with halves: put the largest weight on; too heavy, take it off; then the next half.
 :::step Clock 1: try MSB (2.5 V); 2.5 ≤ 3.5
 keep: 1
 :::step Clock 2: try 2.5 + 1.25 = 3.75 V; 3.75 > 3.5
@@ -1141,6 +1190,7 @@ clear: 0
 keep: 1
 :::answer
 **1010 0000** after the 3rd clock (5 more clocks to finish).
+:::remember **SAR: one bit per clock, MSB first.**
 ```
 
 ```example Effect of input on conversion time
@@ -1148,12 +1198,14 @@ keep: 1
 8-bit single-slope ADC takes $T_A$ and an 8-bit SAR takes $T_B$ for a 5 V input. Input reduced to 2.5 V.
 :::find
 New times.
+:::idea The slope climbs until it meets the input, so a small input is quick. The SAR asks all 8 questions always.
 :::step Single-slope: time ∝ input
 $T_A/2$
 :::step SAR: always 8 clocks
 $T_B$
 :::answer
 **$T_A/2$ and $T_B$.**
+:::remember **Slope: time ∝ input. SAR: n clocks. Flash: 1.**
 ```
 
 ```remember
@@ -1196,12 +1248,14 @@ Cut-in voltage: about **0.7 V for silicon**, 0.3 V for germanium.
 Diode: $i = (v - 0.7)/500$ for $v \ge 0.7$ V; in series with 1 kΩ across 10 V (forward).
 :::find
 Current.
+:::idea This diode is a 0.7 V battery with 500 Ω. Put that in and it is a simple circuit.
 :::step KVL: $10 = 0.7 + 500i + 1000i$
 $1500i = 9.3$
 :::step Solve
 $i = 6.2$ mA
 :::answer
 **6.2 mA.**
+:::remember **I = (V − 0.7)/(R + r).**
 ```
 
 ```remember
@@ -1223,12 +1277,14 @@ $i = 6.2$ mA
 Half-wave rectifier with capacitor-input filter, input 10 V rms.
 :::find
 Peak reverse voltage on the diode.
+:::idea The capacitor holds the top at +V_m while the input swings to −V_m.
 :::step $V_m = 10\sqrt2$
 $14.14$ V
 :::step Capacitor holds $+V_m$ while the input swings to $-V_m$
 PIV $= 2V_m = 28.3$ V
 :::answer
 **28.3 V.**
+:::remember **With capacitor: PIV = 2V_m.**
 ```
 
 ![Clipper and clamper outputs for a sine input](fig:ad5-clip)
@@ -1318,6 +1374,7 @@ Design rules:
 $V_{in}$ = 20–30 V, $I_L$ = 10–15 mA, $V_Z = 5$ V, $I_{Z,min} = 0$.
 :::find
 $R_s$.
+:::idea Worst case: lowest input and largest load. Then the current must still be enough.
 :::step Minimum input must still supply the maximum load
 $R_s = \dfrac{20 - 5}{15\text{ mA}}$
 :::step Evaluate
@@ -1326,6 +1383,7 @@ $1$ kΩ
 $I_Z = 15$ mA (Zener must handle $5\times0.015 = 75$ mW)
 :::answer
 **$R_s = 1$ kΩ.**
+:::remember **R_s = (V_min − V_Z)/I_L,max.** Then check the Zener at the other end.
 ```
 
 ```example Minimum load resistance
@@ -1333,6 +1391,7 @@ $I_Z = 15$ mA (Zener must handle $5\times0.015 = 75$ mW)
 5 V, 2.5 W Zener; $R_s = 6$ Ω; input 6–8 V.
 :::find
 Minimum $R_L$.
+:::idea At the lowest input only 167 mA come through. More the load cannot have.
 :::step Zener current limit $= 2.5/5$
 $0.5$ A
 :::step At 8 V: $I_s = 3/6 = 0.5$ A — Zener can take all of it (open load is safe)
@@ -1341,6 +1400,7 @@ OK
 $R_L \ge 5/0.167$
 :::answer
 **$R_{L,min} = 30$ Ω.**
+:::remember **R_L,min = V_Z/I_s,min.**
 ```
 
 ```formula
@@ -1411,6 +1471,7 @@ $$I_E = I_C + I_B, \qquad I_C = \beta I_B, \qquad \alpha = \frac{I_C}{I_E} = \fr
 $V_{CC} = 10$ V, $R_B = 100$ kΩ from 10 V, $R_C = 2$ kΩ, $\beta = 100$, $V_{BE} = 0.7$ V.
 :::find
 Region.
+:::idea The base asks for 9.3 mA, but the collector resistor can only let 4.9 mA through.
 :::step $I_B = (10 - 0.7)/100\text{ k}$
 $93$ µA
 :::step $\beta I_B$
@@ -1419,6 +1480,7 @@ $9.3$ mA
 $4.9$ mA < 9.3 mA
 :::answer
 **Saturated** ($I_C = 4.9$ mA, $V_{CE} = 0.2$ V).
+:::remember **βI_B > I_C,max → saturated.**
 ```
 
 ![BJT output characteristics with the dc load line and the Q point](fig:ad6-bjt)
@@ -1457,12 +1519,14 @@ Cascade: total dB gain = sum of stage gains.
 Voltage gain 15 dB, input 0.8 V.
 :::find
 Output.
+:::idea dB is a way to count factors; go back with ten to the power.
 :::step $10^{15/20}$
 $5.62$
 :::step $0.8\times5.62$
 $4.5$ V
 :::answer
 **4.5 V.**
+:::remember **Voltage: 10^(dB/20). 6 dB ≈ × 2.**
 ```
 
 ```example Cable loss
@@ -1470,10 +1534,12 @@ $4.5$ V
 Only 5 % of the input power reaches the end of a cable.
 :::find
 Loss in dB.
+:::idea A twentieth arrives. For power the logarithm is taken ten times.
 :::step $10\log(1/0.05) = 10\log20$
 $13.0$
 :::answer
 **13 dB.**
+:::remember **Power: 10 log. Half = 3 dB, a tenth = 10 dB.**
 ```
 
 ## How the exam asks it
@@ -1547,10 +1613,12 @@ Transconductance: $g_m = k(V_{GS} - V_{TH}) = \sqrt{2kI_D}$.
 $R_D = 4.7$ kΩ, $g_m = 520$ µA/V.
 :::find
 Voltage gain.
+:::idea The gate voltage makes a current, the current a voltage on R_D. More current pulls the output down.
 :::step $A_v = -g_mR_D = -520\times10^{-6}\times4700$
 $-2.44$
 :::answer
 **−2.44.**
+:::remember **A = −g_mR_D.**
 ```
 
 ## Negative feedback
@@ -1577,10 +1645,12 @@ Rule: **series** connection raises impedance; **shunt** lowers it.
 CCCS: $Z_{in} = 10$ Ω, $Z_{out} = 100$ kΩ; negative feedback with loop gain 9.
 :::find
 Closed-loop output impedance.
+:::idea Feedback that looks at the output **current** makes it stiffer: a higher output impedance.
 :::step Current sampling (series at output) multiplies $Z_{out}$ by $1 + 9$
 $100\text{ k}\times10$
 :::answer
 **1000 kΩ** (and $Z_{in}$ falls to 1 Ω).
+:::remember **Series × (1 + Aβ), shunt ÷ (1 + Aβ).**
 ```
 
 ## How the exam asks it
@@ -1637,10 +1707,12 @@ However big $A(v_+ - v_-)$ is, the output can only swing between the supply rail
 $A = 2\times10^5$, supply ±15 V ($V_{sat} \approx \pm13$ V).
 :::find
 Input difference that saturates the output.
+:::idea With so much gain a few microvolts drive the output to the end.
 :::step $v_{diff} = V_{sat}/A = 13/(2\times10^5)$
 $65\ \mu$V
 :::answer
 Only about 65 µV. So without feedback an op-amp is almost always saturated at $+V_{sat}$ or $-V_{sat}$: it acts as a **comparator** (output $+V_{sat}$ if $v_+ > v_-$, $-V_{sat}$ if $v_+ < v_-$).
+:::remember **Open loop = comparator.**
 ```
 
 ## The two golden rules (with negative feedback)
@@ -1669,12 +1741,14 @@ An **integrator** (topic 4) has only a capacitor in its feedback path. A capacit
 Inverting integrator (input resistor, feedback capacitor only), input +0.1 V DC, supplies $+V_{CC}$ and $-V_{EE}$.
 :::find
 Steady-state output.
+:::idea A steady input fills the capacitor without end, until the supply says stop.
 :::step Inverting integrator: $v_o = -\dfrac{1}{RC}\int v_i\,dt$
 $v_o = -\dfrac{0.1}{RC}\,t$ (a falling ramp)
 :::step The ramp has no end, but the output cannot pass the rail
 it stops at $-V_{EE}$
 :::answer
 It saturates at $-V_{EE}$. Practical integrators put a large resistor across the capacitor to give a finite DC gain.
+:::remember **Integrator with DC runs to the rail.** Inverting: + in, − out.
 ```
 
 ## Common-mode rejection
@@ -1727,12 +1801,14 @@ So when $A$ is huge, the gain depends **only on $\beta$**, i.e. only on the feed
 Non-inverting amplifier: output → 2 kΩ → (−) input → 1 kΩ → ground.
 :::find
 $\beta$ and the closed-loop gain.
+:::idea A third of the output is sent back and must equal the input. So the output is three times the input.
 :::step Fraction of $v_o$ at the − input (divider)
 $\beta = \dfrac{1}{1 + 2} = \dfrac13$
 :::step $A_f \approx 1/\beta$
 $3$
 :::answer
 Gain 3 $= 1 + 2/1$ ✓ (the non-inverting formula of topic 3).
+:::remember **A_f = 1/β.**
 ```
 
 ## Is it negative or positive? Trace the loop
@@ -1749,6 +1825,7 @@ Follow a small rise of the output once round the loop and see whether it comes b
 Op-amp 1 has $v_i$ on its − input. Its output goes to op-amp 2, an inverter (gain −1), whose output is $v_o$. $v_o$ comes back through a divider ($R_2$ on top, $R_1$ to ground) to the **+** input of op-amp 1.
 :::find
 Type of feedback and $v_o$.
+:::idea Go round the loop once: does the change come back against itself? The second op-amp turns the sign.
 :::step Suppose $v_o$ rises: the + input of op-amp 1 rises
 op-amp 1 output rises
 :::step Op-amp 2 inverts it
@@ -1757,6 +1834,7 @@ $v_o$ falls → opposes the original rise
 $\dfrac{R_1}{R_1 + R_2}v_o = v_i$
 :::answer
 $v_o = \left(1 + \dfrac{R_2}{R_1}\right)v_i$. Seeing "feedback to +" and answering "saturation" is the trap.
+:::remember **Count the inversions, do not look at + or −.**
 ```
 
 ```example Buffer built from two op-amps
@@ -1764,12 +1842,14 @@ $v_o = \left(1 + \dfrac{R_2}{R_1}\right)v_i$. Seeing "feedback to +" and answeri
 Op-amp 1: $V_{in}$ on +. Its output is $V_{out}$. Op-amp 2 is a voltage follower of $V_{out}$, and its output goes back to the − input of op-amp 1.
 :::find
 What the circuit is.
+:::idea The follower only passes the output on. So the first op-amp makes the output equal to the input.
 :::step The follower gives $V_{out}$ to the − input
 $v_- = V_{out}$
 :::step Negative feedback → virtual short
 $V_{out} = V_{in}$
 :::answer
 A **buffer** (unity-gain follower).
+:::remember **Full feedback = buffer.**
 ```
 
 ## The four types of negative feedback
@@ -1825,6 +1905,7 @@ Input through $R_1$ to the − input; $R_f$ from output to − input; + input gr
 Inverting amplifier with $R_1$ and $R_f$.
 :::find
 $v_o/v_i$.
+:::idea The minus input sits at zero without being grounded. The current from R₁ has no way but through R_f.
 :::step + is grounded → virtual ground
 $v_- = 0$
 :::step Current in $R_1$
@@ -1835,6 +1916,7 @@ $i = \dfrac{0 - v_o}{R_f}$
 $\dfrac{v_i}{R_1} = -\dfrac{v_o}{R_f}$
 :::answer
 $v_o = -\dfrac{R_f}{R_1}v_i$. Input resistance $= R_1$ (the source sees $R_1$ to a virtual ground).
+:::remember **v_o = −(R_f/R₁)v_i.**
 ```
 
 ![The inverting amplifier and its virtual ground](fig:ad7-inv)
@@ -1853,6 +1935,7 @@ $$v_o = \left(1 + \frac{R_f}{R_1}\right)v_i \qquad R_{in} = \infty$$
 +2 V at the + input; $R$ from − to ground; $2R$ feedback; supply ±10 V.
 :::find
 $V_o$.
+:::idea The minus input follows the plus. The output must be so large that a third of it is 2 V.
 :::step Gain $1 + 2R/R$
 $3$
 :::step $3\times2$
@@ -1861,6 +1944,7 @@ $6$ V
 not saturated
 :::answer
 6 V.
+:::remember **1 + R_f/R₁, then check the rails.**
 ```
 
 ## Summing amplifier
@@ -1904,6 +1988,7 @@ Put the **load inside the feedback path** (output → load → − input) and a 
 $V$ divided by $R_1$ (top) and $R_2$ (bottom) feeds the + input; load in the feedback path; $r$ from − to ground.
 :::find
 Load current.
+:::idea The voltage on r is forced, so its current too. The load is in the same road and must take it.
 :::step + input
 $V_+ = \dfrac{R_2}{R_1 + R_2}V$
 :::step Virtual short → voltage across $r$
@@ -1912,6 +1997,7 @@ $V_+$
 $I = \dfrac{V_+}{r}$
 :::answer
 $I = \dfrac{R_2}{R_1 + R_2}\cdot\dfrac{V}{r}$, whatever the load: a **current source** (transconductance amplifier).
+:::remember **I = V₊/r, whatever the load.**
 ```
 
 ## Negative impedance converter
@@ -1921,6 +2007,7 @@ $I = \dfrac{R_2}{R_1 + R_2}\cdot\dfrac{V}{r}$, whatever the load: a **current so
 Input at +; impedance $Z$ from + to the output; $R_1$ from output to −; $R_2$ from − to ground.
 :::find
 $Z_{in} = v_{in}/i_{in}$.
+:::idea The output is higher than the input, so the current through Z flows the wrong way, back to the source.
 :::step Non-inverting action from + to output
 $v_o = v_{in}\left(1 + \dfrac{R_1}{R_2}\right)$
 :::step All input current flows through $Z$ (none into the op-amp)
@@ -1929,6 +2016,7 @@ $i_{in} = \dfrac{v_{in} - v_o}{Z}$
 $i_{in} = \dfrac{v_{in} - v_{in} - v_{in}R_1/R_2}{Z} = -\dfrac{R_1}{R_2}\cdot\dfrac{v_{in}}{Z}$
 :::answer
 $Z_{in} = -Z\dfrac{R_2}{R_1}$: a **negative** impedance.
+:::remember **Negative resistance.**
 ```
 
 ## Log amplifier
@@ -2007,12 +2095,14 @@ Input resistor $R$, feedback capacitor $C$.
 $Z_1 = R$, $Z_f = 1/(sC)$.
 :::find
 $v_o(t)$.
+:::idea The input current fills the capacitor. Steady filling makes a steady ramp.
 :::step Transfer function $-Z_f/Z_1$
 $-\dfrac{1}{sRC}$
 :::step $1/s$ means integration in time
 $v_o = -\dfrac{1}{RC}\int v_i\,dt$
 :::answer
 The output is the (inverted) integral of the input. In plain words: the input current $v_i/R$ charges the capacitor, and the output is the capacitor voltage with a minus sign.
+:::remember **v_o = −(1/RC)∫v_i dt.**
 ```
 
 ```remember
@@ -2041,6 +2131,7 @@ $$\frac{V_o}{V_i} = -sRC \qquad v_o = -RC\frac{dv_i}{dt}, \qquad |H(j\omega)| = 
 $R = 10$ kΩ, $C = 0.1\ \mu$F; input ramps up at 2 V/ms.
 :::find
 Output.
+:::idea A steadily rising input pushes a steady current through the capacitor.
 :::step $RC = 10^4\times10^{-7}$
 $10^{-3}$ s
 :::step $dv_i/dt$
@@ -2049,6 +2140,7 @@ $2000$ V/s
 $-10^{-3}\times2000 = -2$ V
 :::answer
 A steady −2 V while the input ramps.
+:::remember **v_o = −RC·dv_i/dt. Ramp in, flat out.**
 ```
 
 ## The all-pass filter (phase shifter)
@@ -2062,6 +2154,7 @@ Circuit: $V_{in}$ goes to the − input through $R_1$ with an equal $R_1$ as fee
 The circuit above.
 :::find
 $V_o/V_{in}$ and its phase range.
+:::idea Numerator and denominator are equally long at each frequency; only their angles differ.
 :::step + input: an RC divider (C to ground)
 $V_+ = V_{in}\dfrac{1}{1 + sRC}$
 :::step Equal $R_1$''s: $V_o = 2V_- - V_{in}$, and $V_- = V_+$
@@ -2074,6 +2167,7 @@ $1$ at every frequency
 $0^\circ$ at $\omega = 0$, $-90^\circ$ at $\omega = 1/RC$, $-180^\circ$ as $\omega \to \infty$
 :::answer
 $H = \dfrac{1 - sRC}{1 + sRC}$; gain 1, phase from 0 to 180° (maximum shift 180°). Swapping $R$ and $C$ gives the phase-lead version.
+:::remember **All-pass: gain 1, phase −2 tan⁻¹ωRC.**
 ```
 
 ## How the exam asks it
@@ -2147,6 +2241,7 @@ $$H(j\omega) = -\frac{R_f/R_1}{1 + j\omega R_fC}, \qquad f_c = \frac{1}{2\pi R_f
 Input 1 kΩ; feedback 1 kΩ ∥ 0.1 µF; $v_i = 2\sin(2\pi\cdot2000t)$.
 :::find
 Output amplitude.
+:::idea At high frequency the capacitor lets the feedback through and the gain falls.
 :::step $f_c = 1/(2\pi\times1000\times0.1\times10^{-6})$
 $1/(6.283\times10^{-4}) = 1592$ Hz
 :::step $f/f_c = 2000/1592$
@@ -2157,6 +2252,7 @@ $\dfrac{1}{\sqrt{2.578}} = \dfrac{1}{1.606} = 0.623$
 $2\times0.623 = 1.25$ V
 :::answer
 About 1.25 V. Sense check: just above $f_c$ the gain must be a little below 0.707 ✓.
+:::remember **f_c = 1/2πRC, there 0.707.**
 ```
 
 ## Combining filters
@@ -2195,6 +2291,7 @@ Equal $R$ and equal $C$: $f_0 = \dfrac{1}{2\pi RC}$, $\beta = \dfrac13$, so the 
 $R = 10$ kΩ, $C = 10$ nF (both pairs equal).
 :::find
 Frequency and amplifier gain needed.
+:::idea The bridge sends back a third of the output, in step, at one frequency only. The amplifier must make this good.
 :::step $RC = 10^4\times10^{-8}$
 $10^{-4}$ s
 :::step $f_0 = 1/(2\pi\times10^{-4})$
@@ -2203,6 +2300,7 @@ $1592$ Hz
 $3$
 :::answer
 About 1.6 kHz; gain 3 ($R_3/R_4 = 2$).
+:::remember **f = 1/2πRC, gain 3.**
 ```
 
 ## Other oscillators

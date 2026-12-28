@@ -25,6 +25,7 @@ Peak values may be used instead of rms values in the ratio, as long as all of th
 $v(t) = 230\sqrt2\sin\omega t$; $i(t) = 10\sin(\omega t - \pi/3) + 4\sin(3\omega t - \pi/6) + 3\sin(5\omega t - \pi/3)$.
 :::find
 Input power factor.
+:::idea Two losses: the current is not a clean sine, and it comes late.
 :::step Distortion factor (peaks)
 $\dfrac{10}{\sqrt{10^2 + 4^2 + 3^2}} = \dfrac{10}{11.18} = 0.894$
 :::step Displacement factor
@@ -33,6 +34,7 @@ $\cos60° = 0.5$ (lagging)
 $0.894\times0.5 = 0.447$
 :::answer
 **0.45 lag.** 0.5 is only the displacement factor.
+:::remember **pf = (I₁/I)·cos φ₁.**
 ```
 
 ```example Worked example 2: a second one, with a 30° shift
@@ -40,12 +42,14 @@ $0.894\times0.5 = 0.447$
 $v(t) = 300\sin\omega t$ V; $i(t) = 10\sin(\omega t - \pi/6) + 2\sin(3\omega t + \pi/6) + \sin(5\omega t + \pi/2)$ A.
 :::find
 Input power factor.
+:::idea The same with other numbers. Peaks may be used, as all have the same √2.
 :::step Distortion factor
 $\dfrac{10}{\sqrt{100 + 4 + 1}} = 0.976$
 :::step Displacement factor
 $\cos30° = 0.866$
 :::answer
 **0.845.** The phase angles of the 3rd and 5th harmonics do not matter.
+:::remember **I = √(I₁² + I₃² + I₅²).**
 ```
 
 ```example Worked example 3: fundamental in phase, but pf below 1
@@ -53,12 +57,14 @@ $\cos30° = 0.866$
 $v_s = 325\sin(2\pi50t)$ V; $i = 12\sin(2\pi50t) + 9\sin(2\pi150t)$ A.
 :::find
 Load power factor.
+:::idea The fundamental is right in step, but the 3rd harmonic fills the wire without doing work.
 :::step Displacement factor
 the fundamental is in phase: $\cos0 = 1$
 :::step Distortion factor
 $\dfrac{12}{\sqrt{12^2 + 9^2}} = \dfrac{12}{15} = 0.80$
 :::answer
 **0.80.** "In phase" does not mean unity power factor when harmonics flow.
+:::remember **In phase is not yet pf 1.**
 ```
 
 ```example Worked example 4: power factor and active power
@@ -66,6 +72,7 @@ $\dfrac{12}{\sqrt{12^2 + 9^2}} = \dfrac{12}{15} = 0.80$
 $v_i = 100\sqrt2\sin(100\pi t)$ V; $i_i = 10\sqrt2\sin(100\pi t - \pi/3) + 5\sqrt2\sin(300\pi t + \pi/4) + 2\sqrt2\sin(500\pi t - \pi/6)$ A.
 :::find
 (i) Input power factor; (ii) active power drawn.
+:::idea A sine voltage only makes power with the current of its own frequency.
 :::step rms values
 $V = 100$ V; $I_1 = 10$ A; $I = \sqrt{100 + 25 + 4} = 11.36$ A
 :::step Power factor
@@ -74,6 +81,7 @@ $\dfrac{10}{11.36}\times\cos60° = 0.880\times0.5 = 0.44$
 $P = 100\times10\times\cos60° = 500$ W
 :::answer
 **(i) 0.44; (ii) 500 W.** The 3rd and 5th harmonic currents carry no power, because the voltage has no 3rd or 5th harmonic.
+:::remember **P = V·I₁·cos φ₁.**
 ```
 
 ## Single-phase full converter: square-wave current
@@ -96,6 +104,7 @@ THD $= \sqrt{1/0.9^2 - 1} = 48.3\,\%$.
 Single-phase fully controlled (thyristor) bridge on 230 V, 50 Hz, delivering a constant, ripple-free 10 A at a firing angle of 30°.
 :::find
 Power factor at the ac mains.
+:::idea The square current gives 0.9, the delay cos α.
 :::step Distortion factor of a square wave
 $0.9$
 :::step Displacement factor
@@ -104,6 +113,7 @@ $\cos30° = 0.866$
 $0.9\times0.866 = 0.78$
 :::answer
 **0.78.** 0.87 is only $\cos\alpha$ and 0.9 only the distortion factor; the 230 V and 10 A are not needed.
+:::remember **Full converter: 0.9 cos α.**
 ```
 
 ```example Worked example 6: power factor from the output
@@ -111,6 +121,7 @@ $0.9\times0.866 = 0.78$
 Single-phase fully controlled converter on 230 V, 50 Hz, giving 180 V average at a constant 10 A. No source impedance.
 :::find
 Power factor of the ac mains.
+:::idea All power that goes in comes out as V·I.
 :::step dc power
 $180\times10 = 1800$ W
 :::step Apparent power (supply rms current = $I_d$ = 10 A)
@@ -119,6 +130,7 @@ $230\times10 = 2300$ VA
 $1800/2300 = 0.783$
 :::answer
 **0.78.** The same as $0.9\cos\alpha$ with $\cos\alpha = 180/207 = 0.870$.
+:::remember **pf = V_dcI_dc/(V_sI_dc).**
 ```
 
 ## Single-phase semi-converter: quasi-square current
@@ -145,12 +157,14 @@ $$\text{pf} = \frac{I_1}{I}\cos\frac{\alpha}{2} = \frac{\sqrt2(1 + \cos\alpha)}{
 Supply current of a semi-converter: quasi-square, height $I_0 = 20$ A, on from $30°$ to $180°$ (and $-20$ A from $210°$ to $360°$).
 :::find
 rms value of its fundamental.
+:::idea A shorter block has a smaller fundamental.
 :::step $I_1 = 0.9003I_0\cos(\alpha/2)$
 $0.9003\times20\times\cos15°$
 :::step Numbers
 $18.006\times0.9659 = 17.39$ A
 :::answer
 **17.39 A.** Using $\cos\alpha$ instead of $\cos(\alpha/2)$ gives 15.59 A.
+:::remember **0.9I cos(α/2).**
 ```
 
 ```example Worked example 8: amplitude of the fundamental
@@ -158,10 +172,12 @@ $18.006\times0.9659 = 17.39$ A
 Single-phase semi-converter (two thyristors and two diodes), ripple-free $I_{dc} = 15$ A, delay angle $45°$.
 :::find
 Amplitude (peak) of the fundamental of the source current.
+:::idea "Amplitude" means peak, not rms.
 :::step Peak $= \dfrac{4I_d}{\pi}\cos\dfrac{\alpha}{2}$
 $\dfrac{4\times15}{\pi}\cos22.5° = 19.10\times0.9239$
 :::answer
 **17.64 A.** The rms value would be 12.48 A; read "amplitude" as peak.
+:::remember **4I/π · cos(α/2).**
 ```
 
 ```example Worked example 9: fundamental rms over total rms
@@ -169,6 +185,7 @@ $\dfrac{4\times15}{\pi}\cos22.5° = 19.10\times0.9239$
 Single-phase half-controlled bridge, ripple-free load current, $\alpha = 60°$.
 :::find
 Ratio of the rms fundamental to the total rms input current.
+:::idea The block of 120° is the same as in the three-phase bridge.
 :::step Fundamental
 $I_1 = 0.9003I_d\cos30° = 0.7797I_d$
 :::step Total rms
@@ -177,6 +194,7 @@ $I = I_d\sqrt{(180 - 60)/180} = 0.8165I_d$
 $0.7797/0.8165 = 0.955$
 :::answer
 **0.955.** (At $60°$ the block is $120°$ wide, the same shape as a 3-phase line current, which also gives $3/\pi = 0.955$.)
+:::remember **3/π = 0.955.**
 ```
 
 ## Three-phase full converter: six-step current
@@ -198,6 +216,7 @@ Each line current is $+I_d$ for $120°$, zero for $60°$, $-I_d$ for $120°$, ze
 3-phase fully controlled bridge, constant ripple-free load current 10 A, $\alpha = 30°$.
 :::find
 %THD and the rms fundamental of the input current.
+:::idea The line current keeps its shape and only slides with α.
 :::step Fundamental
 $I_1 = 0.78\times10 = 7.80$ A
 :::step Total rms
@@ -206,6 +225,7 @@ $I = 0.816\times10 = 8.16$ A
 $\dfrac{\sqrt{8.165^2 - 7.797^2}}{7.797} = \dfrac{2.42}{7.80} = 0.31$
 :::answer
 **31 % and 7.8 A.** $\alpha$ does not change either: it only shifts the current.
+:::remember **0.78I, THD 31 %.**
 ```
 
 ```example Worked example 11: lowest harmonic of a six-pulse converter
@@ -213,12 +233,14 @@ $\dfrac{\sqrt{8.165^2 - 7.797^2}}{7.797} = \dfrac{2.42}{7.80} = 0.31$
 Six-pulse thyristor bridge on a balanced 3-phase, 50 Hz source; constant dc current.
 :::find
 Lowest harmonic in the ac input current.
+:::idea Six pulses kill the 3rd and leave 5 and 7.
 :::step Orders $6k \pm 1$
 5, 7, 11, 13, ...
 :::step Lowest
 $5\times50 = 250$ Hz
 :::answer
 **250 Hz.** 300 Hz is the lowest ripple in the **output voltage**, not in the input current.
+:::remember **Current: 6k ± 1. Voltage: 6k.**
 ```
 
 ### Converter fed through a star-delta transformer
@@ -232,12 +254,14 @@ The star primary carries the winding current scaled by the turns ratio. For a ra
 3-phase full converter fed through a star-delta transformer, ratio $1:K$; $\alpha = 30°$; load current constant at 1 p.u.; ideal transformer.
 :::find
 Shape of the input phase current $I_R$.
+:::idea The delta winding splits the current into one third and two thirds.
 :::step Delta winding current
 steps of $\tfrac13$ and $\tfrac23$ p.u., six steps per cycle
 :::step Primary (ratio $1:K$)
 multiply by $K$: steps of $K/3$ and $2K/3$
 :::answer
 **A stepped wave with levels K/3 and 2K/3** (positive $K/3$, $2K/3$, $K/3$ in one half and the same negative in the other). A plain $120°$ block of $2K/3$ would be the line current with no delta winding.
+:::remember **Steps nearer to a sine: 12 pulses with a second bridge.**
 ```
 
 ```watchout

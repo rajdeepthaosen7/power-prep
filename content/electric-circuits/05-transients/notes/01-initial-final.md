@@ -124,6 +124,7 @@ The circuit in the figure: a 12 V source, a switch S, a 2 Ω resistor, then a ca
 $\given{V = 12\text{ V}}$, series $\given{2\ \Omega}$, $\given{C = 50\ \mu\text{F}}$ in parallel with $\given{6\ \Omega}$; S opens at $t = 0$.
 :::find
 $\find{v_C(0^+)}$, the capacitor current $\find{i_C(0^+)}$, and the final values.
+:::idea Draw three pictures: just before, just after, long after. The capacitor's voltage is the same in the first two, because a tank cannot empty in no time.
 :::step Picture (a), $t = 0^-$: C is open, so the source sees $2 + 6$
 $8\ \Omega$
 :::step Current $= 12/8$
@@ -143,6 +144,7 @@ $v_C(\infty) = 0$, all currents $= 0$
 :::answer
 $\ans{v_C(0^+) = 9\text{ V}}$, $\ans{i_C(0^+) = -1.5\text{ A}}$ (it jumped from 0), and everything ends at 0.
 Sense check: the capacitor **voltage** stayed at 9 V across the switching instant; its **current** jumped from 0 to −1.5 A. That is exactly the rule.
+:::remember **C: voltage carries over. Its current may jump.**
 ```
 
 ## An inductor when its supply is cut: the "kick"
@@ -157,6 +159,7 @@ A 12 V source, a switch S, a 3 Ω resistor, then an inductor $L = 2$ H in parall
 $\given{V = 12\text{ V}}$, series $\given{3\ \Omega}$, $\given{L = 2\text{ H}}$ in parallel with $\given{6\ \Omega}$; S opens at $t = 0$.
 :::find
 $\find{i_L(0^+)}$, $\find{v_L(0^+)}$ and $\find{di_L/dt}$ at $0^+$.
+:::idea The coil's current must go on in the same way, even when the switch cuts its path. It forces itself through the 6 Ω and makes whatever voltage that needs.
 :::step Picture (a), $t = 0^-$: L is a short, so it shorts the 6 Ω; the source sees only
 $3\ \Omega$
 :::step $i_L(0^-) = 12/3$
@@ -174,6 +177,7 @@ $-12$ A/s
 :::answer
 $\ans{i_L(0^+) = 4\text{ A}}$, $\ans{v_L(0^+) = -24\text{ V}}$, $\ans{di_L/dt = -12\text{ A/s}}$ (the current starts to fall).
 Look at what happened: $v_L$ jumped from 0 to −24 V, **twice the supply voltage**. The current in the 6 Ω jumped from 0 to 4 A.
+:::remember **L: current carries over. Its voltage may jump: the spark.**
 ```
 
 This is the **inductive kick**. The inductor insists on keeping its current, and it raises whatever voltage is needed to push that current through the only path left. A bigger resistor in that path means a bigger voltage. With **no** path at all (a switch simply opening an inductive circuit), the voltage rises until the air across the switch contacts breaks down: that is the spark you see when you pull the plug of a running motor. It is also why relay coils have a diode across them, and how a car's ignition coil makes a spark from a 12 V battery.
@@ -186,6 +190,7 @@ A unit step voltage (0 before $t = 0$, 1 V after) is applied to a series R–L c
 $\given{v = 1\text{ V}}$ for $t > 0$; $\given{i_L(0^-) = 0}$.
 :::find
 The voltage across R at $0^+$, and the steady state.
+:::idea At the first moment the coil lets nothing through, so the resistor has no voltage and the coil has all of it. Later it is just a wire.
 :::step Continuity of the inductor current
 $i(0^+) = i(0^-) = 0$
 :::step $v_R(0^+) = R\times i(0^+) = R\times0$
@@ -198,6 +203,7 @@ $i(\infty) = 1/R$
 $1$ V and $0$ V
 :::answer
 $\ans{v_R(0^+) = 0}$. Three more facts: the current **cannot oscillate** (oscillation needs both L and C, topic 3); it does **not** fall back to zero (it settles at $1/R$); and the inductor ends up storing $\tfrac12L(1/R)^2$, which is not zero.
+:::remember **L: first a gap, at last a wire.**
 ```
 
 ```example Final voltage of a capacitor (a divider)
@@ -206,6 +212,7 @@ A 20 V source is connected through a switch and a 10 Ω series resistor to a 10 
 $\given{V = 20\text{ V}}$, series $\given{10\ \Omega}$, parallel $\given{10\ \Omega}$ and $\given{C = 20\ \mu\text{F}}$; $v_C(0^-) = 0$.
 :::find
 The source current at $0^+$ and $\find{v_C(\infty)}$.
+:::idea At the first moment the empty capacitor is a wire and even shorts the resistor beside it. At the end it is full, a gap, and the two resistors just share the voltage.
 :::step $t = 0^+$: the uncharged C is a short; it also shorts the parallel 10 Ω, so the source sees only
 $10\ \Omega$
 :::step Source current at $0^+$ $= 20/10$
@@ -216,6 +223,7 @@ $v_C = 20\times\dfrac{10}{10 + 10}$
 $20\times0.5 = 10$ V
 :::answer
 $\ans{i(0^+) = 2\text{ A}}$, $\ans{v_C(\infty) = 10\text{ V}}$. Trap: 20 V forgets the parallel resistor; 0 V is the value at $0^+$, not at $\infty$. (Topic 2 finds how fast it gets there: the time constant is 100 µs.)
+:::remember **Empty C: first a wire, at last a gap.**
 ```
 
 ```example Both stores at once (harder)
@@ -224,6 +232,7 @@ A 12 A DC current source feeds a top node, and three branches go from that node 
 $\given{I = 12\text{ A}}$; $\given{R_1 = 3\ \Omega}$ with L; $\given{R_2 = 1\ \Omega}$ with C; K with $\given{R_3 = 6\ \Omega}$.
 :::find
 $\find{v_L(0^+)}$.
+:::idea Each store keeps one thing over the switching: the coil its current, the capacitor its voltage. Find these two before, then draw the picture just after and use KCL and KVL.
 :::step $t = 0^-$: C open (branch 2 carries nothing), L short; 12 A splits between 3 Ω and 6 Ω. $i_L = 12\times\dfrac{6}{3 + 6}$
 $12\times\dfrac{6}{9} = 8$ A
 :::step Node voltage $= 8\times3$
@@ -238,6 +247,7 @@ $28$ V
 $28 - 24 = 4$ V
 :::answer
 $\ans{v_L(0^+) = 4\text{ V}}$. Trap: "an inductor is a short in DC, so $v_L = 0$". That was true only **before** switching. At $0^+$ the inductor is a current source, and its voltage can be anything.
+:::remember **Before: i_L and v_C. After: everything else.**
 ```
 
 ## Current from voltage, voltage from current: the integral forms
@@ -257,12 +267,14 @@ A voltage $v(t) = 12t^2$ V ($t$ in seconds) is applied across a 1 H inductor tha
 $\given{v_L = 12t^2\text{ V}}$, $\given{L = 1\text{ H}}$, $\given{i(0) = 0}$.
 :::find
 $\find{i(t)}$.
+:::idea The coil's current is the area under its voltage. For t² the area is t³/3.
 :::step Integrate: $\int_0^t12t^2\,dt = 12\times\dfrac{t^3}{3}$
 $4t^3$
 :::step Divide by $L = 1$ and add $i(0) = 0$
 $4t^3$
 :::answer
 $\ans{i(t) = 4t^3\text{ A}}$. Check by differentiating back: $L\,di/dt = 1\times12t^2$ ✓.
+:::remember **i = i₀ + area/L.**
 ```
 
 ## The slopes at $t = 0^+$
@@ -283,6 +295,7 @@ A 10 V DC source is switched onto a series circuit of $R = 2\ \Omega$ and $L = 0
 $\given{V = 10\text{ V}}$, $\given{R = 2\ \Omega}$, $\given{L = 0.5\text{ H}}$, $i(0^-) = 0$.
 :::find
 $\find{di/dt}$ at $0^+$.
+:::idea At the first instant no current flows yet, so the resistor takes nothing and the coil feels the whole 10 V.
 :::step $i(0^+) = 0$, so the drop on R
 $v_R(0^+) = 2\times0 = 0$
 :::step KVL: $v_L(0^+) = 10 - 0$
@@ -291,6 +304,7 @@ $10$ V
 $20$ A/s
 :::answer
 $\ans{20\text{ A/s}}$. In symbols this is $V/L$: at the first instant R plays no part, because no current flows through it yet.
+:::remember **Starting slope: V/L.**
 ```
 
 ```example dv/dt of a capacitor at switching
@@ -299,12 +313,14 @@ An uncharged 10 µF capacitor in series with 1 kΩ is switched onto 5 V.
 $\given{V = 5\text{ V}}$, $\given{R = 1000\ \Omega}$, $\given{C = 10\ \mu\text{F}}$, $v_C(0^-) = 0$.
 :::find
 $\find{dv_C/dt}$ at $0^+$.
+:::idea The same story turned round: the empty capacitor takes no voltage, so the resistor alone fixes the current, and the current fixes the slope.
 :::step $0^+$: C is a short, so $i(0^+) = 5/1000$
 $5\times10^{-3}$ A
 :::step $\dfrac{dv_C}{dt} = \dfrac{i_C}{C} = \dfrac{5\times10^{-3}}{10\times10^{-6}}$
 $500$ V/s
 :::answer
 $\ans{500\text{ V/s}}$, which is $V/(RC)$ in symbols.
+:::remember **Starting slope: V/RC.**
 ```
 
 ### The second derivative
@@ -323,6 +339,7 @@ Same circuit as the di/dt example: $V = 10$ V, $R = 2\ \Omega$, $L = 0.5$ H.
 $\given{\dfrac{di}{dt}(0^+) = 20\text{ A/s}}$ (from before).
 :::find
 $\find{\dfrac{d^2i}{dt^2}}$ at $0^+$.
+:::idea As the current grows, the resistor takes more and the coil gets less, so the climb slows down. That slowing is the second derivative, and it is negative.
 :::step $R/L = 2/0.5$
 $4$ per second
 :::step $\dfrac{d^2i}{dt^2} = -\dfrac RL\times\dfrac{di}{dt} = -4\times20$
@@ -331,6 +348,7 @@ $-80$ A/s²
 $-20/0.25 = -80$ A/s² ✓
 :::answer
 $\ans{-80\text{ A/s}^2}$.
+:::remember **i″ = −(R/L)·i′.**
 ```
 
 ## When the continuity rules break (ideal circuits only)

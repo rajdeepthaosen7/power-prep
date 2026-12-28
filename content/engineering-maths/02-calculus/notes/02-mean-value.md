@@ -11,11 +11,13 @@ The mean value theorems say that a smooth curve must, somewhere, have a slope eq
 Verify Rolle's theorem for $f(x) = x^2 - 4x + 3$ on $[1, 3]$ and find $c$.
 :::given $\given{f(1) = 1 - 4 + 3 = 0, \; f(3) = 9 - 12 + 3 = 0}$
 :::find $\find{c}$ with $f'(c) = 0$
+:::idea If you start and end at the same height, somewhere the road is flat.
 :::step $f$ is a polynomial, so it is continuous and differentiable. The end values are equal.
 the conditions hold
 :::step $f'(x) = 2x - 4 = 0$.
 $x = 2$
 :::answer $\ans{c = 2}$, which lies inside $(1, 3)$.
+:::remember **f(a) = f(b) → f′(c) = 0.**
 ```
 
 ## Lagrange's mean value theorem (MVT)
@@ -32,33 +34,39 @@ $$f'(c) = \frac{f(b) - f(a)}{b - a}$$
 Find $c$ for $f(x) = x^3$ on $[0, 2]$.
 :::given $\given{f(0) = 0, \; f(2) = 8}$
 :::find $\find{c}$
+:::idea Your average speed was also your real speed at some moment.
 :::step Chord slope.
 $\dfrac{8 - 0}{2 - 0} = 4$
 :::step Set $f'(c) = 3c^2$ equal to it.
 $3c^2 = 4$, $c^2 = \tfrac43$
 :::answer $\ans{c = \tfrac{2}{\sqrt3} \approx 1.155}$ (the negative root is outside $(0, 2)$).
+:::remember **f′(c) = [f(b) − f(a)]/(b − a).**
 ```
 
 ```example Worked example 3: the exact slope that must occur (GATE 2013 style)
 $y = 3x^2 + 2x$ on the interval $(1, 3)$. What value must $dy/dx$ take at least once?
 :::given $\given{y(1) = 5, \; y(3) = 33}$
 :::find the guaranteed slope
+:::idea The same: the slope of the chord must appear.
 :::step Chord slope.
 $\dfrac{33 - 5}{3 - 1} = 14$
 :::step Check with the midpoint rule for a quadratic: $c = 2$, $y'(2) = 6(2) + 2$.
 $14$
 :::answer $\ans{\dfrac{dy}{dx} = 14}$ somewhere in $(1, 3)$.
+:::remember **For a quadratic c is the middle.**
 ```
 
 ```example Worked example 4: Cauchy's mean value theorem
 Find $c$ for $f(x) = x^2$ and $g(x) = x^3$ on $[1, 2]$.
 :::given $\given{f(2) - f(1) = 3, \; g(2) - g(1) = 7}$
 :::find $\find{c}$
+:::idea Two functions, and the ratio of their gains.
 :::step Ratio of derivatives.
 $\dfrac{f'(c)}{g'(c)} = \dfrac{2c}{3c^2} = \dfrac{2}{3c}$
 :::step Set it equal to $\dfrac37$.
 $\dfrac{2}{3c} = \dfrac37$, $9c = 14$
 :::answer $\ans{c = \tfrac{14}{9} \approx 1.56}$, inside $(1, 2)$.
+:::remember **f′(c)/g′(c) = Δf/Δg.**
 ```
 
 ```remember

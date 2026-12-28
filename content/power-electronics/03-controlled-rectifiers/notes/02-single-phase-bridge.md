@@ -30,12 +30,14 @@ The output rms equals the supply rms, $V_s$ (each piece is a full half sine, onl
 Single-phase fully controlled bridge supplying a motor from a low-impedance 230 V main.
 :::find
 Maximum dc voltage available.
+:::idea The most comes out when it fires at once, like a diode bridge.
 :::step The largest output is at $\alpha = 0$
 $V_{d0} = 0.9V_s$
 :::step Numbers
 $0.9\times230 = 207$ V
 :::answer
 **207 V.** 230 V is the ac rms, not the dc output.
+:::remember **0.9V_s.**
 ```
 
 ```example Worked example 2: from 0° to 60°
@@ -43,10 +45,12 @@ $0.9\times230 = 207$ V
 Single-phase fully controlled converter, continuous conduction; at $\alpha = 0°$ the dc output is 300 V.
 :::find
 Output at $\alpha = 60°$.
+:::idea In the full converter the window of half a cycle just slides; with a coil it takes some negative part in.
 :::step $V_{dc} = V_{d0}\cos\alpha$
 $300\cos60°$
 :::answer
 **150 V.** The semi-converter formula $V_{d0}(1 + \cos\alpha)/2$ would give 225 V; that is a different circuit.
+:::remember **Full: V₀cos α. Semi: V₀(1 + cos α)/2.**
 ```
 
 ### Rectifier and inverter mode
@@ -66,6 +70,7 @@ Power to the ac side $= -V_{dc}I_d$ (positive when $\alpha > 90°$). Energy chec
 Single-phase full bridge, $v_m(t) = 200\pi\sin(100\pi t)$ V, $\alpha = 120°$, $R = 20$ Ω, $E = 800$ V (minus end at the top), large L.
 :::find
 Real power fed back to the source.
+:::idea Beyond 90° the average turns negative. The battery drives the current and the bridge hands the power back.
 :::step Average output
 $V_o = \dfrac{2\times200\pi}{\pi}\cos120° = 400\times(-0.5) = -200$ V
 :::step Loop: $V_o = I_LR - E$
@@ -74,6 +79,7 @@ $-200 = 20I_L - 800$, so $I_L = 30$ A
 $|V_o|I_L = 200\times30 = 6000$ W
 :::answer
 **6 kW.** Check: the battery gives $800\times30 = 24$ kW, the resistor uses $30^2\times20 = 18$ kW, and the remaining 6 kW goes back to the ac side.
+:::remember **α > 90°: inverter. Loop equation with signs!**
 ```
 
 ### Ripple frequency
@@ -89,12 +95,14 @@ Ripple frequency $= p\times f$; single-phase bridge: $p = 2$, so $2\times50 = 10
 Phase-controlled single-phase full bridge, highly inductive load, 230 V, 50 Hz.
 :::find
 Fundamental frequency of the dc-side ripple.
+:::idea Two humps per cycle.
 :::step Pulse number
 single-phase bridge: $p = 2$
 :::step Ripple frequency
 $2\times50 = 100$ Hz
 :::answer
 **100 Hz.** (A 3-phase bridge would give 300 Hz; the 230 V is not needed.)
+:::remember **Ripple = p·f.**
 ```
 
 ### When one thyristor fails open
@@ -112,6 +120,7 @@ With both halves working (healthy bridge) the average current is **twice** this.
 Single-phase SCR bridge on 230 V, 50 Hz charging a 200 V battery through 2 Ω; gates fed with a constant dc signal; SCR2 open-circuited.
 :::find
 Average charging current.
+:::idea With one SCR dead, one half of the cycle is lost.
 :::step Peak and the start angle
 $V_m = 325.3$ V; $\theta_1 = \sin^{-1}(200/325.3) = 37.9° = 0.662$ rad
 :::step Bracket
@@ -120,6 +129,7 @@ $2\times325.3\times\cos37.9° - 200(\pi - 1.324) = 513.0 - 363.4 = 149.6$
 $I_{avg} = \dfrac{149.6}{2\pi\times2} = 11.9$ A
 :::answer
 **11.9 A.** With all four SCRs working it would be 23.8 A.
+:::remember **Steady gate signal: starts when supply > battery.** Half of the current.
 ```
 
 ## Single-phase semi-converter
@@ -149,6 +159,7 @@ From $V_{d0}$ (at $\alpha = 0$) down to 0 (at $180°$). It is never negative, so
 Half-controlled single-phase converter, constant dc current, $\alpha = 30°$.
 :::find
 Shape of the output voltage.
+:::idea As soon as the voltage would go negative, a diode takes over and holds it at zero.
 :::step From $30°$ to $180°$
 the fired SCR and a diode conduct: $v_o$ follows the sine hump
 :::step From $180°$ to $210°$
@@ -157,6 +168,7 @@ the load free-wheels inside the bridge: $v_o = 0$
 the other SCR fires at $210°$ and the hump repeats
 :::answer
 **Sine humps from α to π, then zero until π + α, never negative.** A shape that dips below zero belongs to a full converter.
+:::remember **Semi: never below zero.**
 ```
 
 ### How long the free-wheeling path conducts
@@ -173,12 +185,14 @@ With continuous current, the load free-wheels from $0$ to $\alpha$ in **every** 
 Half-controlled single-phase bridge on an R-L load, firing angle $\alpha$, continuous load current.
 :::find
 Fraction of the cycle for which the free-wheeling diode conducts.
+:::idea In each half cycle the current runs through the diodes from 0 to α.
 :::step Free-wheeling happens from $0$ to $\alpha$ in each half
 two intervals of $\alpha$ per $2\pi$
 :::step Fraction
 $\dfrac{2\alpha}{2\pi} = \dfrac{\alpha}{\pi}$
 :::answer
 **$\alpha/\pi$.** $\alpha/2\pi$ counts only one half cycle.
+:::remember **α/π.**
 ```
 
 ### Why an extra free-wheeling diode is still added
@@ -192,12 +206,14 @@ An extra diode across the load solves this. It takes the free-wheeling current a
 Single-phase half-controlled bridge, inductive load, the two SCRs on a common dc bus.
 :::find
 Why add a free-wheeling diode?
+:::idea If one pulse is missing, the other SCR would never stop conducting. The diode takes the current from it.
 :::step Without it
 free-wheeling goes through one SCR and a diode, so that SCR's current never reaches zero
 :::step If a gate pulse is missed
 that SCR stays on, keeps conducting, and carries a high load current
 :::answer
 **Otherwise, if a gate pulse to one of the SCRs is missed, a high load current flows in the other SCR.** The bridge does free-wheel by itself, so "it cannot free-wheel" is wrong.
+:::remember **FWD against half-waving.**
 ```
 
 ```example Worked example 9: firing pulses suddenly removed
@@ -205,12 +221,14 @@ that SCR stays on, keeps conducting, and carries a high load current
 Single-phase half-controlled converter, SCRs on top (common cathode), diodes below, highly inductive load, $\alpha = 60°$. The firing pulses are suddenly removed.
 :::find
 Steady-state output voltage waveform.
+:::idea Without pulses the SCR that is on stays on, as the coil keeps the current alive.
 :::step The SCR that was conducting never sees zero current
 it free-wheels with the diode below it in the negative half, then conducts with the other diode in the positive half
 :::step Output
 $v_o = v_s$ in every positive half (0 to $\pi$); $v_o = 0$ in every negative half (free-wheeling)
 :::answer
 **A half-wave output: full positive half sines from 0 to π and zero from π to 2π.** The bridge has become an uncontrolled half-wave rectifier.
+:::remember **Half-waving: full half sines, uncontrolled.**
 ```
 
 ## Bridges with thyristors and diodes mixed
@@ -229,6 +247,7 @@ GATE likes odd bridges: one thyristor and three diodes, or three thyristors and 
 Bridge with T1 (top left) and diodes D3 (top right), D4 (bottom left), D2 (bottom right); $v_s = 100\sin(100\pi t)$ V with + at the left; load R; T1 fired at $30°$.
 :::find
 Average voltage across R.
+:::idea In one half the thyristor decides, in the other only diodes work. Take each half on its own.
 :::step Positive half, $30°$ to $180°$
 T1 and D2 conduct: $v_o = v_s$; area $= V_m(1 + \cos30°) = 1.866V_m$
 :::step Positive half, $0$ to $30°$
@@ -239,6 +258,7 @@ D3 and D4 conduct by themselves: $v_o = -v_s$; area $= 2V_m$
 $\dfrac{V_m}{2\pi}(3 + \cos30°) = \dfrac{100}{2\pi}\times3.866 = 61.5$ V
 :::answer
 **About 61.5 V.** The general result for this bridge is $V_o = \dfrac{V_m}{2\pi}(3 + \cos\alpha)$.
+:::remember **(V_m/2π)[(1 + cos α) + 2].**
 ```
 
 ```example Worked example 11: R-L-E load on such a bridge
@@ -246,6 +266,7 @@ $\dfrac{V_m}{2\pi}(3 + \cos30°) = \dfrac{100}{2\pi}\times3.866 = 61.5$ V
 A single-phase rectifier with $V_o = \dfrac{V_m}{2\pi}(3 + \cos\alpha)$, $V_m = 80\pi$ V, feeding 2 Ω, 10 mH and an 80 V lossless battery. Power into the battery 1600 W.
 :::find
 Firing angle $\alpha$.
+:::idea The coil takes no average voltage. So battery plus drop on R.
 :::step Current from the battery power
 $I = 1600/80 = 20$ A
 :::step Average voltage needed (L has no average voltage)
@@ -254,6 +275,7 @@ $V_o = 80 + 20\times2 = 120$ V
 $\dfrac{80\pi}{2\pi}(3 + \cos\alpha) = 40(3 + \cos\alpha) = 120$, so $\cos\alpha = 0$
 :::answer
 **$\alpha = 90.00°$.**
+:::remember **V_o = E + IR, then solve for α.**
 ```
 
 ```example Worked example 12: three thyristors and a diode on a constant current
@@ -261,6 +283,7 @@ $\dfrac{80\pi}{2\pi}(3 + \cos\alpha) = 40(3 + \cos\alpha) = 120$, so $\cos\alpha
 Bridge: left leg T1 (top) over T2 (bottom); right leg D1 (top) over T3 (bottom); $v_{in} = 100\sin(100\pi t)$ V, + at the left; 10 A constant-current load. T1, T3 fired at $60°$; T2 fired at $240°$.
 :::find
 Average load voltage $V_O$.
+:::idea With a steady current some pair must always conduct. Write down for each stretch which, and add with the sign.
 :::step $60°$ to $180°$
 T1 and T3 conduct: $v_o = v_{in}$; area $= V_m(\cos60° - \cos180°) = 1.5V_m$
 :::step $180°$ to $240°$
@@ -273,6 +296,7 @@ nothing new is fired and there is no free-wheeling path, so T2 and D1 stay on: $
 $\dfrac{V_m}{2\pi}(1.5 + 1.5 - 0.5) = \dfrac{100\times2.5}{2\pi} = 39.79$ V
 :::answer
 **39.79 V.** Forgetting the negative piece from $0$ to $60°$ gives 47.7 V.
+:::remember **Mind the negative piece.**
 ```
 
 ## Recognising converter waveforms
@@ -295,6 +319,7 @@ Each converter leaves a fingerprint on its output. Learn the shapes:
 (a) steps $E/3$, $2E/3$, $E/3$ and the same negative; (b) $+E$ for 0 to $2\pi/3$, zero, $-E$ for $\pi$ to $5\pi/3$; (c) sine pieces with negative dips from $\alpha$ onwards; (d) six humps per cycle near $V_m$; (e) $E$ with a ramp to $2E$ before each turn-off.
 :::find
 Circuits: (P) 1-ph full converter, (Q) voltage-commutated chopper, (R) star phase voltage of a 180° inverter, (S) line voltage of a six-step inverter, (T) 3-ph diode bridge.
+:::idea Know each by its mark: thirds, gaps of 60°, dips below zero, six humps, jump to 2E.
 :::step Steps of thirds
 star phase voltage: a-R
 :::step 120° blocks with gaps
@@ -307,6 +332,7 @@ diode bridge: d-T
 chopper: e-Q
 :::answer
 **a-R, b-S, c-P, d-T, e-Q.**
+:::remember **Star phase of a 180° inverter: thirds.**
 ```
 
 ```watchout

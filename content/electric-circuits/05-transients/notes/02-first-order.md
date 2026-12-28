@@ -80,6 +80,7 @@ A 10 V source charges an uncharged 5 µF capacitor through 2 kΩ.
 $\given{V = 10\text{ V}}$, $\given{R = 2000\ \Omega}$, $\given{C = 5\ \mu\text{F}}$.
 :::find
 $\find{\tau}$, the starting current, $v_C$ at 10 ms and at 50 ms.
+:::idea The fuller the tank, the slower it fills. In one τ it does 63% of the way that is left, after five it is as good as full.
 :::step $\tau = RC = 2000\times5\times10^{-6}$
 $10\,000\times10^{-6} = 0.01$ s $= 10$ ms
 :::step Starting current $= V/R = 10/2000$
@@ -90,6 +91,7 @@ $6.32$ V
 $9.93$ V
 :::answer
 $\ans{\tau = 10\text{ ms}}$, $\ans{i(0) = 5\text{ mA}}$, $\ans{6.32\text{ V}}$ and $\ans{9.93\text{ V}}$. Sense check: after 5τ it is "practically full" ✓.
+:::remember **τ = RC. 1τ: 63%, 3τ: 95%, 5τ: 99%.**
 ```
 
 ## Discharging a capacitor
@@ -133,6 +135,7 @@ A 12 V source is switched onto $R = 4\ \Omega$ in series with $L = 2$ H.
 $\given{V = 12\text{ V}}$, $\given{R = 4\ \Omega}$, $\given{L = 2\text{ H}}$, $i(0^-) = 0$.
 :::find
 $\find{\tau}$, the final current, and $i$ and $v_L$ at $t = 1$ s.
+:::idea A heavy cart picks up speed: quickly at first, then towards its final speed. The final value is where the coil is just a wire.
 :::step $\tau = L/R = 2/4$
 $0.5$ s
 :::step Final current $= V/R = 12/4$
@@ -147,6 +150,7 @@ $2.59$ A
 $1.62$ V
 :::answer
 $\ans{\tau = 0.5\text{ s}}$, $\ans{i(1\text{ s}) = 2.59\text{ A}}$, $\ans{v_L = 1.62\text{ V}}$. KVL check: $4\times2.59 + 1.62 = 10.36 + 1.62 = 11.98 \approx 12$ V ✓.
+:::remember **τ = L/R: large R is quicker.**
 ```
 
 ## One formula for every first-order circuit
@@ -191,6 +195,7 @@ In topic 1 (the inductor kick), $L = 2$ H carried 4 A and, after the switch open
 $\given{i_L(0^+) = 4\text{ A}}$, $\given{v_L(0^+) = -24\text{ V}}$, $L = 2$ H, only the 6 Ω left in the loop.
 :::find
 $\find{i_L(t)}$ and $\find{v_L(t)}$.
+:::idea With no source left everything dies out to 0, and all things in the circuit with the same τ.
 :::step Final values: no source left
 $i_L(\infty) = 0$, $v_L(\infty) = 0$
 :::step $R_{th}$ seen by L (the switch is open, so the 3 Ω is cut off)
@@ -203,6 +208,7 @@ $4e^{-3t}$ A
 $-24e^{-3t}$ V
 :::answer
 $\ans{i_L = 4e^{-3t}\text{ A}}$, $\ans{v_L = -24e^{-3t}\text{ V}}$. Check: $L\,di_L/dt = 2\times(-12e^{-3t}) = -24e^{-3t}$ ✓. And $v_L$ started from its $0^+$ value −24 V, **not** from its $0^-$ value 0.
+:::remember **Only start, end and τ are needed.**
 ```
 
 ## Finding τ: the resistance seen by C or L
@@ -221,6 +227,7 @@ The circuit of the figure (the "final voltage of a capacitor" example of topic 1
 $\given{v_C(0^+) = 0}$ and $\given{v_C(\infty) = 10\text{ V}}$ (from topic 1); $\given{C = 20\ \mu\text{F}}$.
 :::find
 $\find{\tau}$ and $\find{v_C(t)}$.
+:::idea τ belongs to what the **capacitor** sees, not the source. With the source shorted, both resistors lie across it, side by side.
 :::step Source off (a wire): the two 10 Ω are both across C's terminals, so they are in parallel. $R_{th} = \dfrac{10\times10}{10 + 10}$
 $100/20 = 5\ \Omega$
 :::step $\tau = R_{th}C = 5\times20\times10^{-6}$
@@ -229,6 +236,7 @@ $100\times10^{-6}$ s $= 100\ \mu$s
 $10\left(1 - e^{-t/100\,\mu\text{s}}\right)$ V
 :::answer
 $\ans{\tau = 100\ \mu\text{s}}$, $\ans{v_C(t) = 10(1 - e^{-t/100\,\mu s})\text{ V}}$. Trap: taking only the series 10 Ω gives 200 µs. The parallel 10 Ω also drains the capacitor, so it counts.
+:::remember **R in τ: seen from C, sources off.**
 ```
 
 ```example Resistance seen by an inductor
@@ -237,6 +245,7 @@ A 1 H inductor; looking into the circuit from its terminals (sources switched of
 $\given{L = 1\text{ H}}$; $R_{th} = 1 + (1 \parallel 1)$.
 :::find
 $\find{\tau}$.
+:::idea Stand at the coil and look in: one resistor, then two side by side.
 :::step $1 \parallel 1 = \dfrac{1\times1}{1 + 1}$
 $0.5\ \Omega$
 :::step Add the series 1 Ω
@@ -245,6 +254,7 @@ $R_{th} = 1.5\ \Omega$
 $0.67$ s
 :::answer
 $\ans{\tau = 2/3\text{ s}}$.
+:::remember **τ = L/R_Th.**
 ```
 
 **Several inductors or several capacitors.** If after switching there are several inductors that can be combined into one (series or parallel), combine them first. Inductors combine **like resistors** (series add; parallel: product over sum). Capacitors combine the **opposite** way (parallel add; series: product over sum). Then it is still one store, and still first order.
@@ -255,6 +265,7 @@ A DC current source feeds a network of inductors and resistors. After the switch
 Resistors $\given{1\ \Omega}$ and $\given{2\ \Omega}$; inductors $\given{1\text{ H}}$, $\given{1\text{ H}}$ and $\given{2\text{ H} \parallel 2\text{ H}}$, all in one loop.
 :::find
 $\find{\tau}$.
+:::idea In one loop there is one τ. First join the coils to one L, the resistors to one R.
 :::step Two parallel 2 H: $\dfrac{2\times2}{2 + 2}$
 $1$ H
 :::step Total inductance in series $= 1 + 1 + 1$
@@ -265,6 +276,7 @@ $3\ \Omega$
 $1$ s
 :::answer
 $\ans{\tau = 1\text{ s}}$. Trap: adding the two parallel inductors as $2 + 2 = 4$ H gives 6/3 = 2 s.
+:::remember **Coils join like resistors.**
 ```
 
 ## Switching between two sources
@@ -275,6 +287,7 @@ A capacitor C, with a resistor R in series, is connected to a source $V_1$ for a
 $\given{v_C(0^-) = V_1}$ (fully charged by the first source); new circuit: $V_2$, R, R, C in one loop.
 :::find
 $\find{v_C(t)}$.
+:::idea The capacitor starts from the old voltage and goes to the new one, the gap shrinking with τ.
 :::step Before: steady state, C charged to
 $v_C(0^-) = V_1$
 :::step Continuity
@@ -289,6 +302,7 @@ $v_C = V_2 + (V_1 - V_2)e^{-t/2RC}$
 $v_C = (V_2 - V_1)\left(1 - e^{-t/2RC}\right) + V_1$
 :::answer
 $\ans{v_C(t) = (V_2 - V_1)(1 - e^{-t/2RC}) + V_1}$. Check both ends: $t = 0$ gives $V_1$ ✓, $t = \infty$ gives $V_2$ ✓. If only one R were in the path, τ would be $RC$.
+:::remember **v = end + (start − end)e^(−t/τ).**
 ```
 
 ## How long to reach a given value?
@@ -310,6 +324,7 @@ How long does the capacitor of the "charging numbers" example ($\tau = 10$ ms, $
 $\given{\tau = 10\text{ ms}}$, $\given{v_C(0^+) = 0}$, $\given{v_C(\infty) = 10\text{ V}}$.
 :::find
 $\find{t}$ when $v_C = 9$ V.
+:::idea Ask how much of the gap is still open: from 10 V down to 1 V, that is a tenth. The time for this is τ · ln 10.
 :::step Starting gap $= 0 - 10$
 $-10$ V
 :::step Gap at that moment $= 9 - 10$
@@ -320,6 +335,7 @@ $10$
 $23$ ms
 :::answer
 $\ans{t \approx 23\text{ ms}}$ (about 2.3τ). Sense check: between τ (63 %) and 3τ (95 %) ✓.
+:::remember **t = τ ln(gap at start ÷ gap now). To 90%: 2.3τ.**
 ```
 
 ## Energy: charging a capacitor always wastes half
@@ -342,6 +358,7 @@ A 10 µF capacitor is charged from a 100 V battery through a resistor.
 $\given{C = 10\ \mu\text{F}}$, $\given{V = 100\text{ V}}$.
 :::find
 Energy from the source, stored, and lost.
+:::idea The battery pays the full 100 V for each coulomb, the capacitor keeps on average half of it.
 :::step $Q = CV = 10\times10^{-6}\times100$
 $10^{-3}$ C
 :::step Source energy $= QV = 10^{-3}\times100$
@@ -352,6 +369,7 @@ $0.05$ J
 $0.05$ J
 :::answer
 $\ans{0.1\text{ J}}$ given, $\ans{0.05\text{ J}}$ stored, $\ans{0.05\text{ J}}$ lost as heat.
+:::remember **Half stored, half lost, for any R.**
 ```
 
 ## How the exam asks it

@@ -39,6 +39,7 @@ After most arithmetic and logic instructions, the 8085 sets or clears five flags
 A = 98H and B = B1H. Find A and the flags after ADD B.
 :::given $\given{A = 98H = 1001\,1000}$, $\given{B = B1H = 1011\,0001}$
 :::find A and flags
+:::idea Add digit by digit in hex, where 16 makes a carry. The flags are only remarks on the result.
 :::step Add the low hex digits: 8 + 1.
 $9$, no carry into bit 4, so AC = 0
 :::step Add the high hex digits: 9 + B (B is 11).
@@ -53,6 +54,7 @@ P = 0
 S = 0, Z = 0
 :::answer $\ans{A = 49H}$, CY = 1, Z = 0, S = 0, P = 0, AC = 0.
 Sense check in decimal: 98H = 152 and B1H = 177; 152 + 177 = 329 = 256 + 73, and 73 = 49H.
+:::remember **CY: over 8 bits. P = 1: even number of ones. AC: carry from the low digit.**
 ```
 
 ## Data transfer group (no flag changes)
@@ -98,6 +100,7 @@ How the 8085 subtracts: it adds the 2's complement of the number and then comple
 Find A after these three instructions (GATE EE 2009).
 :::given XRA A, MVI B, F0H, SUB B
 :::find $\find{A}$
+:::idea XRA A is the quick way to write zero. From zero one can only subtract by borrowing 100H.
 :::step XRA A makes A zero (any number XOR itself is 0).
 $A = 00H$
 :::step MVI B, F0H loads B.
@@ -108,6 +111,7 @@ $100H - F0H$
 $= 10H$
 :::answer $\ans{A = 10H}$, and CY = 1 because a borrow was needed.
 Sense check: $F0H + 10H = 100H$, which is 00H with a carry, so 00H − F0H = 10H.
+:::remember **0 − x = 100H − x, CY = 1.**
 ```
 
 ## Logic group
@@ -140,6 +144,7 @@ Sense check: $F0H + 10H = 100H$, which is 00H with a carry, so 00H − F0H = 10H
 A = 03H and CY = 0. Find A after RAR is done 4 times (GATE EE 2014).
 :::given $\given{A = 0000\,0011}$, $\given{CY = 0}$
 :::find $\find{A}$
+:::idea Think of a ring with nine places: eight bits and the carry. Each RAR turns it by one place.
 :::step 1st RAR: CY (0) goes into D7, D0 (1) goes into CY.
 $A = 0000\,0001$, CY = 1
 :::step 2nd RAR: CY (1) goes into D7, D0 (1) goes into CY.
@@ -150,6 +155,7 @@ $A = 1100\,0000$, CY = 0
 $A = 0110\,0000$, CY = 0
 :::answer $\ans{A = 60H}$
 Sense check: the two 1s walked right through the carry and came round to the top: 0110 0000.
+:::remember **RAR goes through CY; RRC does not.**
 ```
 
 ### Dividing a signed number by 2 with rotates
@@ -160,6 +166,7 @@ Shifting a binary number one place to the right divides it by 2. For a **signed*
 Reg holds the 2's complement number 1101 0110. What should the result of dividing by 2 be?
 :::given $\given{1101\,0110}$ (2's complement)
 :::find $\find{\text{Reg}/2}$
+:::idea A minus number must stay minus when halved. So the sign bit is copied in from the left.
 :::step The value: invert and add 1 to read the size.
 $0010\,1001 + 1 = 0010\,1010 = 42$, so the number is $-42$
 :::step Divide by 2.
@@ -170,6 +177,7 @@ $0001\,0101$
 $1110\,1010 + 1 = 1110\,1011$
 :::answer $\ans{1110\,1011}$: shift right with the sign bit 1 copied into D7.
 Sense check: arithmetic shift right of 1101 0110 is 1 + 110 1011 = 1110 1011.
+:::remember **Arithmetic shift: repeat the sign bit.**
 ```
 
 ## Branch group (no flag changes)

@@ -27,43 +27,53 @@ How good each rule is:
 Find $\displaystyle\int_0^1 x^2\,dx$ with $h = 0.5$, by the trapezoidal rule and by Simpson's rule.
 :::given $y_0 = 0$, $y_1 = 0.25$, $y_2 = 1$; exact value $\tfrac13$
 :::find both estimates
+:::idea Straight tops or curved tops on the strips.
 :::step Trapezoidal: $\dfrac{0.5}{2}\big[0 + 2(0.25) + 1\big] = 0.25 \times 1.5 = 0.375$.
 Simpson: $\dfrac{0.5}{3}\big[0 + 4(0.25) + 1\big] = \dfrac{0.5}{3} \times 2 = 0.3333$.
 :::answer $\ans{0.375 \text{ and } \tfrac13}$. Simpson is exact for $x^2$; the trapezoidal rule is too big because the curve bends upwards.
+:::remember **Trapezium: h/2(1, 2, …, 1). Simpson: h/3(1, 4, 1).**
 ```
 
 ```example Worked example 2: a table with five points
 Find $\displaystyle\int_0^1 \frac{dx}{1 + x}$ with $h = 0.25$ by both rules.
 :::given $y = 1,\ 0.8,\ 0.6667,\ 0.5714,\ 0.5$ at $x = 0, 0.25, 0.5, 0.75, 1$; exact value $\ln 2 = 0.6931$
 :::find both estimates
+:::idea The same with more strips.
 :::step Trapezoidal: $0.125\big[1 + 2(0.8 + 0.6667 + 0.5714) + 0.5\big] = 0.125 \times 5.5762 = 0.6970$.
 Simpson: $\dfrac{0.25}{3}\big[1 + 4(0.8 + 0.5714) + 2(0.6667) + 0.5\big] = 0.08333 \times 8.3190 = 0.6933$.
 :::answer $\ans{0.6970 \text{ and } 0.6933}$. Simpson is off by only $0.0002$.
+:::remember **Simpson: 1, 4, 2, 4, 1; even number of strips.**
 ```
 
 ```example Worked example 3: Simpson on a sine curve
 Find $\displaystyle\int_0^{\pi}\sin x\,dx$ with four strips by both rules.
 :::given $h = \tfrac{\pi}{4}$; $y = 0,\ 0.7071,\ 1,\ 0.7071,\ 0$; exact value 2
 :::find both estimates
+:::idea A hill lies above its chords.
 :::step Trapezoidal: $\dfrac{\pi}{8}\big[0 + 2(0.7071 + 1 + 0.7071) + 0\big] = 0.3927 \times 4.8284 = 1.8961$.
 Simpson: $\dfrac{\pi}{12}\big[0 + 4(0.7071 + 0.7071) + 2(1) + 0\big] = 0.2618 \times 7.6569 = 2.0046$.
 :::answer $\ans{1.896 \text{ and } 2.005}$. This curve bends downwards, so the trapezoidal rule is too small.
+:::remember **Bends down → trapezium too small.**
 ```
 
 ```example Worked example 4: Simpson is exact for a cubic
 Find $\displaystyle\int_0^2 x^3\,dx$ by Simpson's rule with $h = 1$.
 :::given $y_0 = 0$, $y_1 = 1$, $y_2 = 8$
 :::find the estimate
+:::idea Simpson is a little better than one would think.
 :::step $\dfrac13\big[0 + 4(1) + 8\big] = \dfrac{12}{3} = 4$.
 :::answer $\ans{4}$, which is exactly $\tfrac{2^4}{4}$.
+:::remember **Exact up to x³.**
 ```
 
 ```example Worked example 5: one trapezoidal step of a differential equation
 $\dfrac{dx}{dt} = e^{-t}$ for $t \ge 0$, with $x(0) = 0$. Find $x(0.1)$ by one trapezoidal step.
 :::given $h = 0.1$, $g(0) = 1$, $g(0.1) = e^{-0.1} = 0.904837$
 :::find $x(0.1)$
+:::idea A step in time is one strip.
 :::step $x(0.1) = 0 + \dfrac{0.1}{2}(1 + 0.904837) = 0.05 \times 1.904837$.
 :::answer $\ans{x(0.1) \approx 0.095242}$. The exact value $1 - e^{-0.1} = 0.095163$ is very close.
+:::remember **h/2(old slope + new slope).**
 ```
 
 ```remember

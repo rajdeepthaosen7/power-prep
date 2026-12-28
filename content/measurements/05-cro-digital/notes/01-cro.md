@@ -47,12 +47,14 @@ The trigger needs a moment to notice the signal and start the sweep. By then the
 Trigger (slope and level detector) delay 100 ns; sweep generator response time 50 ns.
 :::find
 Delay line needed and where.
+:::idea The sweep starts a little late. So hold back the signal as long, and its front edge is not lost.
 :::step Total time before the sweep starts
 $100 + 50 = 150$ ns
 :::step Delay the signal by the same amount
 $150$ ns in the **Y channel**
 :::answer
 **Insert a 150 ns delay line in the vertical (y) channel.**
+:::remember **Delay line in the Y channel.**
 ```
 
 ## Measuring with a CRO
@@ -69,6 +71,7 @@ Count squares and multiply by the knob setting. That is all.
 A sine wave is 14 cm high from peak to peak at 5 V/cm. Find its rms value.
 :::given $\given{14}$ cm, $\given{5}$ V/cm
 :::find rms
+:::idea What one sees from top to bottom is twice the peak.
 :::step Peak-to-peak.
 $14 \times 5 = 70$ V
 :::step Peak: half of it.
@@ -76,12 +79,14 @@ $70/2 = 35$ V
 :::step rms: divide by $\sqrt2$.
 $35 \times 0.707 \approx 24.8$ V
 :::answer $\ans{24.8\ \text{V}}$
+:::remember **pp → ÷2 → ÷√2.**
 ```
 
 ```example How many cycles on the screen
 The screen has 10 divisions at 5 ms per division. The signal is $5\sin(100\pi t + 45°)$ V. How many cycles are seen?
 :::given $\given{10}$ divisions, $\given{5}$ ms each, $\given{\omega = 100\pi}$
 :::find cycles
+:::idea How long is the screen in time, and how long is one cycle?
 :::step Time across the screen.
 $10 \times 5 = 50$ ms
 :::step Period: $f = 100\pi/2\pi = 50$ Hz.
@@ -90,6 +95,7 @@ $T = 1/50 = 20$ ms
 $50/20 = 2.5$
 :::answer $\ans{2.5\ \text{cycles}}$
 The 45° only moves the starting point.
+:::remember **Cycles = screen time/T.**
 ```
 
 A **probe** loads the circuit like any meter. A ×10 probe has ten times the input resistance and shows one-tenth of the voltage, so multiply by 10. At high frequency its capacitance matters too.
@@ -115,10 +121,12 @@ $$\sin\phi = \frac{y_0}{Y_{max}}, \qquad \frac{f_y}{f_x} = \frac{\text{touches o
 Stationary pattern with 3 horizontal and 2 vertical tangencies; horizontal input 3 kHz.
 :::find
 Vertical input frequency.
+:::idea Count how often the figure touches the top and the side.
 :::step $f_y = f_x\times\dfrac{3}{2}$
 $3\times1.5$
 :::answer
 **4.5 kHz.**
+:::remember **f_y/f_x = horizontal touches/vertical touches.**
 ```
 
 If the figure slowly turns from line to ellipse to circle and back, the phase is drifting: the two are sine waves with frequencies **very close but not equal**.

@@ -120,6 +120,7 @@ A series RLC has $v_C(0^-) = 4$ V and $i(0^-) = 0$. It is switched onto a 10 V s
 $\given{v_C(0^-) = 4\text{ V}}$, $\given{i(0^-) = 0}$, $\given{V = 10\text{ V}}$, $\given{L = 2\text{ H}}$.
 :::find
 $\find{di/dt}$ at $0^+$.
+:::idea At the start the coil stops any current and the capacitor keeps its 4 V. So the coil has to take the rest, and that fixes the slope.
 :::step Continuity: $i(0^+) = 0$, so the drop on R
 $v_R = 0$
 :::step Continuity: $v_C(0^+)$
@@ -130,6 +131,7 @@ $6$ V
 $3$ A/s
 :::answer
 $\ans{3\text{ A/s}}$. The value of R did not matter at this instant, because no current flowed through it yet.
+:::remember **First moment: L takes what is left.**
 ```
 
 ## Solving complete problems, one of each kind
@@ -140,6 +142,7 @@ A series RLC with $R = 5\ \Omega$, $L = 1$ H, $C = 0.25$ F, starting from rest (
 $\given{R = 5\ \Omega}$, $\given{L = 1\text{ H}}$, $\given{C = 0.25\text{ F}}$, $\given{V = 10\text{ V}}$, at rest.
 :::find
 $\find{v_C(t)}$.
+:::idea Coil and capacitor want to swing, the resistor brakes. Compare the brake α with the swing ω₀: here the brake wins, so two dying exponentials and no overshoot.
 :::step $\alpha = R/(2L) = 5/2$
 $2.5$ /s
 :::step $\omega_0^2 = 1/(LC) = 1/0.25$
@@ -160,6 +163,7 @@ $-3A_2 = -10$, so $A_2 = 10/3$
 $-40/3$
 :::answer
 $\ans{v_C = 10 - \tfrac{40}{3}e^{-t} + \tfrac{10}{3}e^{-4t}\text{ V}}$. Checks: at $t = 0$, $10 - 13.33 + 3.33 = 0$ ✓; at $t = \infty$, 10 V ✓. The current $i = C\,dv_C/dt = \tfrac{10}{3}(e^{-t} - e^{-4t})$ starts at 0, rises, and dies: it never reverses, so no oscillation.
+:::remember **ζ > 1: slow, no swing.**
 ```
 
 ```example Critically damped
@@ -168,6 +172,7 @@ A series RLC with $R = 2\ \Omega$, $L = 1$ H, $C = 1$ F, starting from rest, is 
 $\given{R = 2\ \Omega}$, $\given{L = 1\text{ H}}$, $\given{C = 1\text{ F}}$, $\given{V = 1\text{ V}}$.
 :::find
 The type of response and $\find{v_C(t)}$.
+:::idea Brake and swing are just equal: the quickest way to the goal without overshooting. A double root brings the factor t.
 :::step Critical resistance $2\sqrt{L/C} = 2\sqrt{1/1}$
 $2\ \Omega$, equal to R: critically damped
 :::step $\alpha = R/(2L) = 2/2$
@@ -180,6 +185,7 @@ $1 + A_1 = 0$, so $A_1 = -1$
 $A_2 - A_1 = 0$, so $A_2 = -1$
 :::answer
 $\ans{v_C = 1 - (1 + t)e^{-t}\text{ V}}$. Check: at $t = 0$, $1 - 1 = 0$ ✓; at $t = \infty$, 1 V ✓.
+:::remember **R = 2√(L/C): critical.**
 ```
 
 ### The underdamped step response, and its overshoot
@@ -214,6 +220,7 @@ A series RLC with $R = 10\ \Omega$, $L = 1$ mH, $C = 10\ \mu$F is switched onto 
 $\given{R = 10\ \Omega}$, $\given{L = 10^{-3}\text{ H}}$, $\given{C = 10^{-5}\text{ F}}$.
 :::find
 The type of response, $\find{\omega_0}$, $\find{\zeta}$, $\omega_d$ and the overshoot.
+:::idea The brake is weaker than the swing: it shoots over the goal and rocks back. Only ζ decides how far.
 :::step $LC = 10^{-3}\times10^{-5}$
 $10^{-8}$
 :::step $\omega_0 = 1/\sqrt{10^{-8}}$
@@ -232,6 +239,7 @@ $0.163$
 $0.363$ ms
 :::answer
 $\ans{\text{underdamped},\ \zeta = 0.5}$, $\ans{\omega_0 = 10^4\text{ rad/s}}$; the capacitor voltage overshoots by about $\ans{16\ \%}$, first peak at 0.36 ms, ringing at 8660 rad/s. Cross-check: $\alpha = R/(2L) = 10/0.002 = 5000$, and $\alpha/\omega_0 = 0.5$ ✓.
+:::remember **ζ = 0.5: about 16% over.**
 ```
 
 ## The undamped LC circuit: swinging up to 2V
@@ -248,6 +256,7 @@ A 100 V DC source is switched onto an uncharged 1 µF capacitor in series with a
 $\given{V = 100\text{ V}}$, $\given{L = 10^{-2}\text{ H}}$, $\given{C = 10^{-6}\text{ F}}$, $R = 0$.
 :::find
 The frequency of oscillation and the largest capacitor voltage.
+:::idea Without any resistor nothing stops the swing. The capacitor goes as far beyond 100 V as it began below: up to 200 V.
 :::step $LC = 10^{-2}\times10^{-6}$
 $10^{-8}$
 :::step $\omega_0 = 1/\sqrt{10^{-8}}$
@@ -258,6 +267,7 @@ $1592$ Hz
 $200$ V
 :::answer
 $\ans{f \approx 1.59\text{ kHz}}$, $\ans{v_{C,\max} = 200\text{ V}}$. This is why a capacitor rated just above the supply voltage can fail in a lightly damped LC circuit.
+:::remember **LC on DC: up to twice the voltage.**
 ```
 
 ## Parallel RLC
@@ -288,6 +298,7 @@ A parallel RLC has $R = 500\ \Omega$, $L = 0.2$ H, $C = 5\ \mu$F.
 $\given{R = 500\ \Omega}$, $\given{L = 0.2\text{ H}}$, $\given{C = 5\times10^{-6}\text{ F}}$.
 :::find
 $\find{\alpha}$, $\find{\omega_0}$, $\find{\zeta}$, the type of response, and the R for critical damping.
+:::idea In parallel the resistor brakes by carrying current away, so a **large** R brakes little. Just the reverse of series.
 :::step $RC = 500\times5\times10^{-6}$
 $2.5\times10^{-3}$ s
 :::step $\alpha = 1/(2RC) = 1/(5\times10^{-3})$
@@ -304,6 +315,7 @@ $\sqrt{960\,000} = 980$ rad/s
 $0.5\times200 = 100\ \Omega$
 :::answer
 $\ans{\alpha = 200\text{ /s}}$, $\ans{\omega_0 = 1000\text{ rad/s}}$, $\ans{\zeta = 0.2}$ (underdamped). Critical damping needs $\ans{R = 100\ \Omega}$: **smaller** R gives **more** damping here. Check: $\zeta = \frac{1}{2\times500}\times200 = 0.2$ ✓.
+:::remember **Series α = R/2L, parallel α = 1/2RC.**
 ```
 
 ## State equations: the same circuit as two first-order equations

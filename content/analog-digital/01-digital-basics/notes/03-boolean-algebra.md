@@ -28,18 +28,21 @@ Variables take only the values 0 and 1. "+" means OR, "·" (or nothing) means AN
 Simplify $AB + A\bar C + BC$.
 :::given $AB + A\bar C + BC$
 :::find simplest form
+:::idea Two terms with C and C̄ already cover the term without C. So it is not needed.
 :::step The terms $A\bar C$ and $BC$ contain $\bar C$ and $C$; their consensus is $A \cdot B$.
 $AB$ is the consensus term
 :::step A consensus term is redundant.
 $A\bar C + BC$
 :::answer $\ans{BC + A\bar C}$
 Check $A = 1, B = 1, C = 0$: original $1 + 1 + 0 = 1$; result $0 + 1 = 1$. ✓
+:::remember **Consensus: XY + X̄Z + YZ = XY + X̄Z.**
 ```
 
 ```example Worked example 2: multiply out and cancel
 Simplify $Y = (\bar ABC + D)(\bar AD + \bar B\bar C)$.
 :::given $(\bar ABC + D)(\bar AD + \bar B\bar C)$
 :::find simplest form
+:::idea Multiply out like school algebra; then drop zeros (A·Ā) and what lies inside a larger term.
 :::step First × first.
 $\bar ABC \cdot \bar AD = \bar ABCD$
 :::step First × second.
@@ -53,6 +56,7 @@ $\bar ABCD + \bar AD + \bar B\bar CD$
 :::step $\bar ABCD$ is absorbed by $\bar AD$.
 $\bar AD + \bar B\bar CD$
 :::answer $\ans{Y = \bar AD + \bar B\bar CD}$
+:::remember **X + XY = X.**
 ```
 
 ## Canonical forms: minterms and maxterms
@@ -70,6 +74,7 @@ $\bar AD + \bar B\bar CD$
 $F = ABC + \bar A\bar BC + A\bar BC + \bar ABC + \bar A\bar B\bar C$. Write F as a product of maxterms.
 :::given five minterms of A, B, C
 :::find POS
+:::idea Where is F zero? These rows make the maxterms, with every sign turned.
 :::step Minterm numbers ($A$ MSB).
 $ABC = 7,\ \bar A\bar BC = 1,\ A\bar BC = 5,\ \bar ABC = 3,\ \bar A\bar B\bar C = 0$
 :::step Missing rows (where F = 0).
@@ -77,6 +82,7 @@ $2, 4, 6$
 :::step Maxterms: $M_2 = (A + \bar B + C)$, $M_4 = (\bar A + B + C)$, $M_6 = (\bar A + \bar B + C)$.
 $F = (A + \bar B + C)(\bar A + B + C)(\bar A + \bar B + C)$
 :::answer $\ans{F = \prod M(2, 4, 6)}$
+:::remember **SOP: ones. POS: the missing numbers.**
 ```
 
 ## How the exam asks it

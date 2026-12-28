@@ -137,6 +137,7 @@ How good is it? With $\omega_n = 1$: exact $t_d$ is 1.13 s at $\zeta = 0.2$ (for
 ```example All specs for one system
 :::given $\given{\dfrac{121}{s^2 + 13.2s + 121}}$: $\omega_n = 11$, $\zeta = 0.6$ (topic 3)
 :::find $\omega_d$, $t_r$, $t_p$, $M_p$, $t_s$ (2 %), $t_d$
+:::idea Find σ and ω_d, then all times come from these two.
 :::step $\sqrt{1 - 0.6^2} = \sqrt{1 - 0.36} = \sqrt{0.64}$
 $0.8$
 :::step $\omega_d = 11\times0.8$
@@ -156,6 +157,7 @@ $0.61$ s
 :::step $t_d \approx (1 + 0.7\times0.6)/11 = 1.42/11$
 $0.129$ s
 :::answer $\ans{\omega_d = 8.8\ \text{rad/s},\ t_r = 0.25\ \text{s},\ t_p = 0.36\ \text{s},\ M_p = 9.5\ \%,\ t_s \approx 0.6\ \text{s},\ t_d \approx 0.13\ \text{s}}$. Order check: $t_d < t_r < t_p < t_s$ ✓, as on the picture.
+:::remember **t_p = π/ω_d, t_s = 4/σ, t_r = (π − θ)/ω_d.**
 ```
 
 ## Using the pole angle
@@ -165,6 +167,7 @@ From topic 3: a pole at angle $\theta$ from the negative real axis has $\zeta = 
 ```example Compare settling times
 :::given System 1: $\given{\omega_n = 3\ \text{rad/s},\ \theta = 60^\circ}$. System 2: $\given{\omega_n = 1\ \text{rad/s},\ \theta = 70^\circ}$
 :::find Which settles slower?
+:::idea How soon it is calm depends only on how far left the pole stands.
 :::step Real part, system 1: $3\cos60^\circ$
 $3\times0.5 = 1.5$
 :::step Real part, system 2: $1\times\cos70^\circ$
@@ -172,6 +175,7 @@ $1\times0.342 = 0.34$
 :::step $t_s = 4/(\zeta\omega_n)$
 $t_{s1} = 4/1.5 = 2.7$ s; $t_{s2} = 4/0.34 = 11.7$ s
 :::answer $\ans{\text{System 2 has the longer settling time}}$: its poles are closer to the $j\omega$ axis. (System 2 also overshoots more: $70^\circ$ is a larger angle, so a smaller $\zeta = 0.34$.)
+:::remember **t_s = 4/(ω_n cos θ).**
 ```
 
 ## Designing from a specification
@@ -179,6 +183,7 @@ $t_{s1} = 4/1.5 = 2.7$ s; $t_{s2} = 4/0.34 = 11.7$ s
 ```example ζ and ωn from overshoot and settling time
 :::given A design needs overshoot about $\given{16\ \%}$ and 2 % settling time $\given{2\ \text{s}}$
 :::find $\find{\zeta}$ and $\find{\omega_n}$
+:::idea Overshoot gives ζ, settling time gives ζω_n.
 :::step 16.3 % is a value from the table
 $\zeta = 0.5$
 :::step $t_s = 4/(\zeta\omega_n) = 2$
@@ -186,11 +191,13 @@ $\zeta\omega_n = 4/2 = 2$
 :::step $\omega_n = 2/0.5$
 $4$ rad/s
 :::answer $\ans{\zeta = 0.5,\ \omega_n = 4\ \text{rad/s}}$ → $T(s) = \dfrac{16}{s^2 + 4s + 16}$ ($2\zeta\omega_n = 4$, $\omega_n^2 = 16$).
+:::remember **M_p: 0.5 → 16 %, 0.6 → 9.5 %, 0.7 → 4.6 %.**
 ```
 
 ```example From a measured response back to the system
 :::given A unit step test shows overshoot $\given{M_p = 10\ \%}$ at peak time $\given{t_p = 1\ \text{s}}$
 :::find $\find{\zeta}$, $\find{\omega_n}$
+:::idea The same backward, with a logarithm.
 :::step $\ln(1/M_p) = \ln(1/0.1) = \ln10$
 $2.303$
 :::step $\ln^2 = 2.303\times2.303$
@@ -206,6 +213,7 @@ $0.807$
 :::step $\omega_n = \omega_d/0.807 = 3.142/0.807$
 $3.89$ rad/s
 :::answer $\ans{\zeta \approx 0.59,\ \omega_n \approx 3.9\ \text{rad/s}}$. Sense check: 10 % sits between 9.5 % ($\zeta = 0.6$) and 16.3 % ($\zeta = 0.5$), close to 0.6 ✓.
+:::remember **ζ = L/√(π² + L²), L = ln(1/M_p). ω_n from t_p.**
 ```
 
 ## Dominant poles: when a big system acts like second order
@@ -234,6 +242,7 @@ Also, a far pole's term starts small, because its partial-fraction coefficient i
 ```example When is the dominant-pole approximation fair?
 :::given $\given{T(s) = \dfrac{5p}{(s^2 + 2s + 5)(s + p)}}$, unit step, with the third pole at $p = 10$ or $p = 2$
 :::find The second-order approximation, its specs, and how good it is for each $p$
+:::idea The nearest pair leads, if the others are far enough away.
 :::step Dominant pair: $s^2 + 2s + 5$; $\omega_n = \sqrt5 = 2.236$, $\zeta\omega_n = 1$
 $\zeta = 1/2.236 = 0.447$; poles $-1 \pm j2$
 :::step Drop $(s + p)$ but keep the DC gain: its value at $s = 0$ is $p$, and $\dfrac{5p}{p} = 5$
@@ -245,6 +254,7 @@ $t_p = 1.57$ s; $t_s = 4$ s
 :::step Ratio of real parts: $p = 10$ gives $10/1 = 10$; $p = 2$ gives $2/1 = 2$
 first case passes the 5–10 rule; second fails
 :::answer With $p = 10$ the exact response has $M_p = 20.2\ \%$ and $t_p = 1.68$ s: very close to $\ans{20.8\ \%,\ 1.57\ \text{s}}$. With $p = 2$ the exact values are 9.3 % and 2.18 s: the approximation is badly wrong. (With $p = 5$, exact 18.4 %, 1.80 s: fair.)
+:::remember **Third pole at least 5 times farther left.** Keep the DC gain.
 ```
 
 ## Adding a zero or a pole: what changes and why

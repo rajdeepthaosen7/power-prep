@@ -19,6 +19,7 @@ Use the **loop** resistance (go and return wire) for a 2-wire DC distributor, be
 A DC distributor fed at end A has loads of $\given{50\ \text{A}}$ at $\given{100\ \text{m}}$ and $\given{30\ \text{A}}$ at $\given{200\ \text{m}}$. The loop resistance is $\given{0.1\ \Omega}$ per 100 m. Find the voltage drop at the far end.
 :::given loads 50 A and 30 A; 0.1 Ω per 100 m section
 :::find drop at the far end
+:::idea Each piece of wire carries all loads that lie **behind** it. Drop by drop, then add.
 :::step First section carries both loads
 $50 + 30 = 80$ A, drop $80 \times 0.1 = 8$ V
 :::step Second section carries only the far load
@@ -26,6 +27,7 @@ $30 \times 0.1 = 3$ V
 :::step $\fx{\text{drop} = \sum IR}$
 $8 + 3 = 11$ V
 :::answer $\ans{11\ \text{V}}$
+:::remember **Σ (current in the piece × its R).**
 ```
 
 Notice that the near section, with 80 A in it, causes most of the drop. That is the pattern for every distributor.
@@ -72,6 +74,7 @@ The quarter comes from two halvings working together. Each feeding point now sup
 A $\given{500\ \text{m}}$ distributor carries a uniform load of $\given{0.4\ \text{A/m}}$. Its loop resistance is $\given{0.05\ \Omega}$ per 100 m. Find the maximum drop when fed (a) at one end, (b) at both ends at equal voltage.
 :::given $i = 0.4$ A/m, $\ell = 500$ m, $r = 0.0005$ Ω/m
 :::find $V_{drop,max}$ for both cases
+:::idea With an even load the current falls to zero toward the end, so on average it is half. Fed from both ends each side has half the load and half the way.
 :::step Total load and total resistance
 $I = 0.4 \times 500 = 200$ A, $R = 0.0005 \times 500 = 0.25$ Ω
 :::step One end: $\fx{IR/2}$
@@ -79,6 +82,7 @@ $200 \times 0.25 \div 2 = 25$ V
 :::step Both ends: a quarter of that
 $25 \div 4 = 6.25$ V
 :::answer $\ans{(a)\ 25\ \text{V},\ (b)\ 6.25\ \text{V}}$
+:::remember **One end IR/2, both ends IR/8.**
 ```
 
 With one end, 25 V is more than 6 % of 230 V (13.8 V), so the far houses would get poor voltage. Fed from both ends, the same wire is well inside the limit. That is why feeding from both ends is such a cheap fix.
@@ -91,6 +95,7 @@ When the two ends are at **different** voltages, the symmetry is gone, so we can
 A $\given{300\ \text{m}}$ distributor AB is fed at A at $\given{230\ \text{V}}$ and at B at $\given{228\ \text{V}}$. It has loads of $\given{40\ \text{A}}$ at C, $\given{100\ \text{m}}$ from A, and $\given{60\ \text{A}}$ at D, $\given{200\ \text{m}}$ from A. The loop resistance is $\given{0.1\ \Omega}$ per 100 m. Find the current from each end and the lowest voltage.
 :::given three 100 m sections, each 0.1 Ω; loads 40 A at C and 60 A at D
 :::find $I_A$, $I_B$ and the point of lowest voltage
+:::idea Call the first current I_A, take off each load on the way. The drops must add up to the difference of the two ends.
 :::step Section currents in terms of $I_A$ (subtract each load as you pass it)
 AC: $I_A$, CD: $I_A - 40$, DB: $I_A - 100$
 :::step Drop from A to B equals $V_A - V_B$
@@ -106,6 +111,7 @@ $224.67 - 13.33 \times 0.1 = 223.33$ V
 :::step Check from the B side: section DB carries 46.67 A from B
 $228 - 46.67 \times 0.1 = 223.33$ V, the same
 :::answer $\ans{I_A = 53.33\ \text{A},\ I_B = 46.67\ \text{A, lowest voltage 223.33 V at D}}$
+:::remember **Lowest voltage: where the two streams meet.**
 ```
 
 ![Voltage along the distributor: it falls from both ends and is lowest at D](fig:c-ps4-two-end)
@@ -120,6 +126,7 @@ A ring main is often **run as a radial system** with one switch left open (the t
 A ring ABC is fed at A. Loads: $\given{60\ \text{A}}$ at B and $\given{40\ \text{A}}$ at C. Resistances: AB $\given{0.1\ \Omega}$, BC $\given{0.1\ \Omega}$, CA $\given{0.2\ \Omega}$. Find the currents in the closed ring, and compare the losses when each branch is opened.
 :::given loads 60 A at B, 40 A at C; AB 0.1 Ω, BC 0.1 Ω, CA 0.2 Ω
 :::find branch currents and losses
+:::idea Once round the ring the drops must cancel, as you are back where you began.
 :::step Let $x$ amperes flow from A to B, and subtract each load as you pass it
 AB: $x$, BC: $x - 60$, CA: $x - 100$
 :::step Going round the closed loop, the drops must add to zero (KVL)
@@ -135,6 +142,7 @@ $360 + 320 = 680$ W
 :::step Open AB: AC carries 100 A, CB carries 60 A
 $2000 + 360 = 2360$ W
 :::answer $\ans{\text{AB 65 A, BC 5 A, AC 35 A; opening BC (least current) costs only 10 W extra}}$
+:::remember **Open the ring where least current flows.**
 ```
 
 ![Closed ring: the least current flows in BC, so that is the branch to open](fig:c-ps4-ring)
@@ -171,6 +179,7 @@ $$\fx{Pa = \frac{Q}{a} \quad\Rightarrow\quad a = \sqrt{\frac{Q}{P}}}$$
 For a feeder, the yearly interest and depreciation that depend on size come to $\given{₹ 40}$ per mm² of cross-section, and the yearly cost of energy lost is $\given{1.6 \times 10^6 / a}$ rupees, with $a$ in mm². Find the most economical cross-section.
 :::given $P = 40$ ₹/mm² per year, $Q = 1.6 \times 10^6$ ₹·mm² per year
 :::find the economical $a$
+:::idea A thick wire costs interest, a thin one costs losses. The sum is least where both are equal.
 :::step $\fx{a = \sqrt{Q/P}}$
 $\sqrt{1.6 \times 10^6 \div 40} = \sqrt{40000}$
 :::step So
@@ -178,6 +187,7 @@ $a = 200$ mm²
 :::step Check: both costs are equal there
 $40 \times 200 = 8000$ ₹ and $1.6 \times 10^6 \div 200 = 8000$ ₹
 :::answer $\ans{a = 200\ \text{mm}^2,\ \text{each yearly cost}\ ₹\ 8000}$
+:::remember **Kelvin: a = √(Q/P).**
 ```
 
 It is the same "two terms, one rising and one falling, least where they are equal" idea as the transformer's best-efficiency load in the previous topic. Kelvin's law gives the cheapest size, but it ignores voltage drop and heating, so the size is always checked against both afterwards. For a distributor, the voltage-drop check usually wins.

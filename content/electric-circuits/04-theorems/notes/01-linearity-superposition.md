@@ -37,12 +37,14 @@ Together these two rules are called the **principle of superposition**. A circui
 In a resistive circuit with one source, a 10 V source makes 2 A flow in resistor $R$.
 :::find
 Current in $R$ if the source becomes 25 V.
+:::idea In a linear circuit everything grows together. 2.5 times the source, 2.5 times every current; no resistor needs to be known.
 :::step Scale factor of the source
 $25/10 = 2.5$
 :::step Every current scales by the same factor
 $2\times2.5 = 5$ A
 :::answer
 5 A. We did not need to know any resistor value. Sense check: 2.5 times the push, 2.5 times the flow ✓.
+:::remember **One source: just scale.**
 ```
 
 ## Why a linear circuit obeys superposition
@@ -105,6 +107,7 @@ The picture shows the circuit we solved above, split into its two "one source" c
 The circuit in the picture: 12 V source with 4 Ω in series feeding node A; a 3 A current source into A; 2 Ω from A to ground.
 :::find
 Current in the 2 Ω resistor.
+:::idea Let each source work alone and send the other home: a voltage source at home is a wire, a current source at home is a gap. Then add.
 :::step 12 V alone (3 A source opened): one loop, 4 Ω and 2 Ω in series
 $4 + 2 = 6\ \Omega$
 :::step Loop current
@@ -117,6 +120,7 @@ $3\times\dfrac{4}{6} = 2$ A downward
 $2 + 2 = 4$ A
 :::answer
 4 A downward in the 2 Ω. Check with the nodal answer above: $V_A = 8$ V, and $8/2 = 4$ A ✓. Also look at the 4 Ω: with 12 V alone it carries 2 A towards A; with 3 A alone it carries 1 A away from A. Net $2 - 1 = 1$ A towards A, and indeed $(12 - 8)/4 = 1$ A ✓.
+:::remember **V off: short. I off: open.**
 ```
 
 ```example Two voltage sources: signs matter
@@ -124,6 +128,7 @@ $2 + 2 = 4$ A
 A 10 V source with 2 Ω in series feeds node A from the left. A 4 V source with 2 Ω in series feeds node A from the right. Both sources have their + side towards A. A 4 Ω resistor goes from A down to ground.
 :::find
 Current in the 4 Ω resistor. Then the same if the 4 V source is turned round.
+:::idea Each battery alone pushes its share down. If one is turned round, its share comes from below and must be taken away.
 :::step 10 V alone (4 V shorted): resistance seen by the 10 V source $= 2 + (2\parallel4)$
 $2\parallel4 = \dfrac{2\times4}{2+4} = 1.333\ \Omega$
 :::step Total
@@ -142,6 +147,7 @@ $1 + 0.4 = 1.4$ A
 $1 - 0.4 = 0.6$ A down
 :::answer
 1.4 A down; 0.6 A down if the 4 V source is reversed. Check by nodal analysis: $\dfrac{V-10}{2} + \dfrac{V-4}{2} + \dfrac{V}{4} = 0$; multiply by 4: $2V - 20 + 2V - 8 + V = 0$, so $5V = 28$, $V = 5.6$ V, and $5.6/4 = 1.4$ A ✓.
+:::remember **Add with signs.**
 ```
 
 ### The "black box" question
@@ -153,6 +159,7 @@ Because every response is $a_1 \times$ (source 1) $+ a_2 \times$ (source 2), we 
 A linear circuit has two sources $V_1$ and $V_2$. With $V_1 = 10$ V and $V_2 = 0$, the current in a branch is 2 A. With $V_1 = 0$ and $V_2 = 10$ V, it is 1 A.
 :::find
 The current when $V_1 = 20$ V and $V_2 = -10$ V.
+:::idea The box is closed, but it is linear. Each volt of V₁ gives so many amperes, each volt of V₂ so many. Two tests tell both numbers.
 :::step The current must be $I = a_1V_1 + a_2V_2$. The first test gives $a_1$
 $a_1 = 2/10 = 0.2$ A per volt
 :::step The second test gives $a_2$
@@ -165,6 +172,7 @@ $0.1\times(-10) = -1$ A
 $4 + (-1) = 3$ A
 :::answer
 3 A. Sense check: doubling $V_1$ doubles its 2 A to 4 A; reversing $V_2$ reverses its 1 A; $4 - 1 = 3$ ✓.
+:::remember **I = a₁V₁ + a₂V₂.**
 ```
 
 ```remember
@@ -196,6 +204,7 @@ $$P_{total} = \left(\sqrt{P_1} \pm \sqrt{P_2}\right)^2$$
 Resistor $R$ takes 2 W with source $V$ alone and 8 W with source $I$ alone; both currents flow in the same direction.
 :::find
 Power with both sources.
+:::idea Currents may be added, powers not, because power goes with the square. Go back to the currents, add, and square again.
 :::step Current from $V$ alone
 $i_1 = \sqrt{2/R}$
 :::step Current from $I$ alone
@@ -208,6 +217,7 @@ $P = 9\times2 = 18$ W
 $(\sqrt2 + \sqrt8)^2 = (1.414 + 2.828)^2 = 4.243^2 = 18$ W
 :::answer
 18 W, **not** 2 + 8 = 10 W. If the currents were opposite: total $2i_1 - i_1 = i_1$, so $P = 2$ W.
+:::remember **P = (√P₁ ± √P₂)².**
 ```
 
 ### The one case where powers do add: different frequencies
@@ -221,6 +231,7 @@ $$P_{avg} = P_1 + P_2 \quad(\text{different frequencies only})$$
 A 2 Ω resistor carries a DC current of 3 A and, at the same time, a 50 Hz current of 4 A (rms).
 :::find
 The average power and the rms value of the total current.
+:::idea DC and AC have different rhythms: once they help, once they hinder, and on average it cancels. Only then the powers add.
 :::step Power of the DC part
 $3^2\times2 = 18$ W
 :::step Power of the AC part (the rms value gives the average power)
@@ -233,6 +244,7 @@ $I_{rms}^2 = 25$
 $I_{rms} = 5$ A
 :::answer
 50 W and 5 A rms. Note that $3 + 4 = 7$ A would be wrong: the two parts add like the sides of a right triangle, $\sqrt{3^2 + 4^2} = 5$ ✓.
+:::remember **Different frequencies: powers add, rms as √(a² + b²).**
 ```
 
 ```watchout
@@ -260,6 +272,7 @@ It does **not** hold if the network has dependent sources (transistor models, op
 A T-network: left arm 2 Ω, middle arm (to the bottom wire) 4 Ω, right arm 4 Ω. Case 1: 10 V at the left, an ammeter shorting the right end. Case 2: 10 V at the right, the ammeter at the left.
 :::find
 The ammeter reading in both cases.
+:::idea Swap source and ammeter: the reading stays the same, though the circuit looks quite different from the other side.
 :::step Case 1: resistance seen by the source $= 2 + (4\parallel4)$
 $2 + 2 = 4\ \Omega$
 :::step Source current
@@ -274,6 +287,7 @@ $10/5.333 = 1.875$ A
 $1.875\times\dfrac{4}{4+2} = 1.25$ A
 :::answer
 1.25 A both times, even though the source currents (2.5 A and 1.875 A) are different ✓.
+:::remember **Reciprocity: one source, only R, L, C.**
 ```
 
 ### Tellegen's theorem: power always balances

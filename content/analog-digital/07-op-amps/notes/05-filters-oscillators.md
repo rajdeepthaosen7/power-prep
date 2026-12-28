@@ -35,6 +35,7 @@ $$H(j\omega) = -\frac{R_f/R_1}{1 + j\omega R_fC}, \qquad f_c = \frac{1}{2\pi R_f
 Input 1 kΩ; feedback 1 kΩ ∥ 0.1 µF; $v_i = 2\sin(2\pi\cdot2000t)$.
 :::find
 Output amplitude.
+:::idea At high frequency the capacitor lets the feedback through and the gain falls.
 :::step $f_c = 1/(2\pi\times1000\times0.1\times10^{-6})$
 $1/(6.283\times10^{-4}) = 1592$ Hz
 :::step $f/f_c = 2000/1592$
@@ -45,6 +46,7 @@ $\dfrac{1}{\sqrt{2.578}} = \dfrac{1}{1.606} = 0.623$
 $2\times0.623 = 1.25$ V
 :::answer
 About 1.25 V. Sense check: just above $f_c$ the gain must be a little below 0.707 ✓.
+:::remember **f_c = 1/2πRC, there 0.707.**
 ```
 
 ## Combining filters
@@ -83,6 +85,7 @@ Equal $R$ and equal $C$: $f_0 = \dfrac{1}{2\pi RC}$, $\beta = \dfrac13$, so the 
 $R = 10$ kΩ, $C = 10$ nF (both pairs equal).
 :::find
 Frequency and amplifier gain needed.
+:::idea The bridge sends back a third of the output, in step, at one frequency only. The amplifier must make this good.
 :::step $RC = 10^4\times10^{-8}$
 $10^{-4}$ s
 :::step $f_0 = 1/(2\pi\times10^{-4})$
@@ -91,6 +94,7 @@ $1592$ Hz
 $3$
 :::answer
 About 1.6 kHz; gain 3 ($R_3/R_4 = 2$).
+:::remember **f = 1/2πRC, gain 3.**
 ```
 
 ## Other oscillators

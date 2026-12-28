@@ -27,6 +27,7 @@ $$\nabla\cdot\mathbf B = \frac{\partial B_x}{\partial x} + \frac{\partial B_y}{\
 $\mathbf B = 4x\,\mathbf a_x + 2ky\,\mathbf a_y + 8\,\mathbf a_z$ Wb/m².
 :::find
 $k$.
+:::idea There is no single north pole, so magnetic lines never begin or end. The divergence is zero everywhere.
 :::step $\partial(4x)/\partial x$
 $4$
 :::step $\partial(2ky)/\partial y$
@@ -37,6 +38,7 @@ $0$
 $4 + 2k = 0$
 :::answer
 $k = -2$.
+:::remember **div B = 0 gives the unknown.**
 ```
 
 ```example Which one can be a magnetic field?
@@ -44,6 +46,7 @@ $k = -2$.
 A: $10x\hat x + 20y\hat y - 30z\hat z$; B: $10y\hat x + 20x\hat y - 10z\hat z$; C: $10z\hat x + 20y\hat y - 30x\hat z$; D: $10x\hat x - 30z\hat y + 20y\hat z$.
 :::find
 The valid $\mathbf B$.
+:::idea Test each one: the three slopes must add up to zero.
 :::step A: $10 + 20 - 30$
 $0$ ✓
 :::step B: $0 + 0 - 10$
@@ -54,6 +57,7 @@ $20$
 $10$
 :::answer
 Only **A** has zero divergence.
+:::remember **Only slopes of its own letter count: ∂B_x/∂x, …**
 ```
 
 ```remember
@@ -81,6 +85,7 @@ At the surface between two magnetic materials (permeabilities $\mu_1$ and $\mu_2
 A long solid iron cylinder is placed with its axis **parallel** to a uniform field $H_0$ in air.
 :::find
 The field inside.
+:::idea The field runs along the iron's side, and along a border H stays the same.
 :::step On the side surface the field is tangential
 $H_{inside} = H_0$
 :::step $B$ inside
@@ -88,6 +93,7 @@ $\mu_0\mu_rH_0$, uniform
 :::answer
 The lines stay **straight and uniform** inside (same $H$, $B$ is $\mu_r$ times larger). Bending would happen only where lines cross a surface at an angle.
 This is for a very long cylinder. A real one has ends, and there the lines from the air bend **in towards the axis** to enter the iron. GATE 2017 (Set 1, Q4) asked for this and took "bend closer to the cylinder axis" as the answer.
+:::remember **Parallel: H same, B μᵣ times.**
 ```
 
 ```example Toroid round a wire
@@ -95,12 +101,14 @@ This is for a very long cylinder. A real one has ends, and there the lines from 
 A soft-iron toroid ($\mu_r = 100$) is concentric with a long straight wire carrying $I$.
 :::find
 Ratio of $B$ just inside and just outside the toroid surface.
+:::idea The wire's field runs along the ring's surface. So H is the same on both sides and only B jumps.
 :::step The wire's $H = I/2\pi\rho$ circles the wire, i.e. along the toroid surface (tangential)
 $H_{in} = H_{out}$
 :::step $B = \mu H$
 $\dfrac{B_{in}}{B_{out}} = \dfrac{\mu_0\mu_rH}{\mu_0H}$
 :::answer
 100.
+:::remember **H_t same → B ratio = μᵣ.**
 ```
 
 ## How the exam asks it

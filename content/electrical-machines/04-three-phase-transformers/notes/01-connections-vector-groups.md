@@ -85,6 +85,7 @@ Why choose one or the other?
 A 3-phase transformer has an $\given{11\ \text{kV}}$ star-connected HV side and a $\given{415\ \text{V}}$ delta-connected LV side. At full load the HV line current is $\given{26\ \text{A}}$ and the LV line current is $\given{690\ \text{A}}$. Find the voltage across, and the current in, one HV winding and one LV winding.
 :::given HV: star, $V_L = 11$ kV, $I_L = 26$ A. LV: delta, $V_L = 415$ V, $I_L = 690$ A
 :::find $V_{ph}$ and $I_{ph}$ on each side
+:::idea Ask what a single winding feels. In star it stands between line and neutral, in delta between two lines.
 :::step HV star: winding voltage. $\fx{V_{ph} = V_L/\sqrt3}$
 $11000 \div 1.732 = 6351$ V
 :::step HV star: winding current equals line current.
@@ -99,6 +100,7 @@ $6351 \times 26 = 165{,}100$ VA
 $415 \times 398 = 165{,}200$ VA
 :::answer HV winding: $\ans{6.35\ \text{kV},\ 26\ \text{A}}$. LV winding: $\ans{415\ \text{V},\ 398\ \text{A}}$.
 Sense check: both windings on a limb handle the same VA (about 165 kVA each, so about 495 kVA in all), as they must.
+:::remember **Star: V/√3, I full. Delta: V full, I/√3.**
 ```
 
 ## The four basic connections
@@ -128,6 +130,7 @@ Why these uses?
 Three single-phase transformers, each $\given{11\ \text{kV}/400\ \text{V}}$, are connected **Δ–Y**. The primary line voltage is $\given{11\ \text{kV}}$. Find the secondary line voltage.
 :::given each unit 11 kV / 400 V; HV in delta, LV in star; $V_{L1} = 11$ kV
 :::find $V_{L2}$
+:::idea Delta gives each winding the full line voltage. On the star side two windings stand between two lines.
 :::step HV side is delta, so each winding gets the full line voltage.
 $V_{ph1} = 11$ kV
 :::step Each unit steps 11 kV down to 400 V.
@@ -135,12 +138,14 @@ $V_{ph2} = 400$ V
 :::step LV side is star. $\fx{V_L = \sqrt3\,V_{ph}}$
 $1.732 \times 400 = 693$ V
 :::answer $\ans{V_{L2} \approx 693\ \text{V}}$ line to line (400 V line to neutral)
+:::remember **Δ–Y: line ratio × √3.**
 ```
 
 ```example Worked example 3: the turns ratio of a Y–Δ transformer
 A Y–Δ transformer steps $\given{33\ \text{kV}}$ (line) down to $\given{6.6\ \text{kV}}$ (line). Find the turns ratio of each phase.
 :::given HV star, $V_{L1} = 33$ kV; LV delta, $V_{L2} = 6.6$ kV
 :::find $a = N_1/N_2$
+:::idea Turns belong to windings, so compare **winding** voltages, not line voltages.
 :::step HV winding voltage (star). $\fx{V_{ph} = V_L/\sqrt3}$
 $33000 \div 1.732 = 19{,}053$ V
 :::step LV winding voltage (delta).
@@ -148,12 +153,14 @@ $V_{ph2} = 6600$ V
 :::step Turns ratio = ratio of **winding** voltages.
 $19053 \div 6600 = 2.887$
 :::answer $\ans{a \approx 2.89}$, not $33/6.6 = 5$. Check: line ratio $= \sqrt3\,a = 1.732 \times 2.887 = 5$ ✓.
+:::remember **Y–Δ: a = line ratio/√3.**
 ```
 
 ```example Worked example 4: ratio of winding currents in a Δ–Y transformer
 A Δ–Y transformer is rated $\given{66\ \text{kV}/11\ \text{kV}}$ (line voltages). Find the ratio of the current in a delta winding to the current in a star winding.
 :::given HV delta 66 kV; LV star 11 kV
 :::find $I_{ph,\Delta} : I_{ph,Y}$
+:::idea Again per winding: what voltage does each see? Current goes the other way.
 :::step Delta winding voltage.
 $66$ kV
 :::step Star winding voltage.
@@ -163,6 +170,7 @@ $66 \div 6.351 = 10.39$
 :::step One unit: the high-voltage winding carries the low current, in the inverse ratio.
 $I_{ph,\Delta} : I_{ph,Y} = 1 : 10.39$
 :::answer $\ans{1 : 6\sqrt3 \approx 1 : 10.4}$. (The **line** currents are in the ratio $1 : 6$; the extra $\sqrt3$ comes from the delta.)
+:::remember **66 against 11/√3.** Line currents are 1 : 6.
 ```
 
 ## Why some connections shift the phase by 30°
@@ -244,6 +252,7 @@ The LV leads the HV by 30°: this is **Dy11**. If instead winding A1A2 had been 
 The HV windings $A_1A_2$, $B_1B_2$, $C_1C_2$ are in star (ends $A_2$, $B_2$, $C_2$ joined; lines from $A_1$, $B_1$, $C_1$). The LV windings $a_1a_2$, $b_1b_2$, $c_1c_2$ sit on the same limbs as $A$, $B$, $C$ (ends numbered 1 have the same polarity). They are in delta with **$a_1$ joined to $b_2$, $b_1$ to $c_2$, $c_1$ to $a_2$**, and the LV lines leave from $a_1$, $b_1$, $c_1$. Find the vector group.
 :::given HV star; LV delta with $a_1$–$b_2$, $b_1$–$c_2$, $c_1$–$a_2$
 :::find clock number
+:::idea Windings on the same limb point the same way. Follow the wire: which winding, and which end up, lies between line a and b?
 :::step Same limb, same phase: each LV winding voltage (from end 2 to end 1) is in phase with its HV phase voltage.
 $V_{a_1a_2} \parallel V_A, \quad V_{b_1b_2} \parallel V_B, \quad V_{c_1c_2} \parallel V_C$
 :::step Line a is terminal $a_1$, which is joined to $b_2$. Line b is terminal $b_1$. So between line a and line b lies winding $b_1b_2$, read from $b_2$ to $b_1$.
@@ -258,6 +267,7 @@ $V_{AB}$ at $+30°$
 $60° - 30° = 30°$ ahead
 :::answer $\ans{\text{Yd11}}$: the LV leads the HV by 30°.
 Sense check: join the delta the other way round ($a_1$ to $c_2$, $b_1$ to $a_2$, $c_1$ to $b_2$) and $V_{ab}$ becomes $V_{a_1a_2}$, along $V_A$, which is 30° behind $V_{AB}$: Yd1.
+:::remember **30° ahead = 11 o'clock, 30° behind = 1 o'clock.**
 ```
 
 ### Negative sequence turns the other way
@@ -338,6 +348,7 @@ All three test values must first be put on the **same base** (same side, or same
 Short-circuit tests on a three-winding transformer give, all on the same base, $\given{Z_{12} = 0.08}$, $\given{Z_{13} = 0.10}$ and $\given{Z_{23} = 0.06}$ pu. Find $Z_1$, $Z_2$, $Z_3$.
 :::given $Z_{12} = 0.08$, $Z_{13} = 0.10$, $Z_{23} = 0.06$ pu
 :::find $Z_1$, $Z_2$, $Z_3$
+:::idea Each test measures two arms in series. Add the two that hold the arm, take off the one that does not, halve.
 :::step $\fx{Z_1 = \tfrac12(Z_{12} + Z_{13} - Z_{23})}$
 $0.08 + 0.10 - 0.06 = 0.12$
 $0.12 \div 2 = 0.06$ pu
@@ -348,6 +359,7 @@ $0.04 \div 2 = 0.02$ pu
 $0.10 + 0.06 - 0.08 = 0.08$
 $0.08 \div 2 = 0.04$ pu
 :::answer $\ans{Z_1 = 0.06,\ Z_2 = 0.02,\ Z_3 = 0.04\ \text{pu}}$. Check: $Z_1 + Z_2 = 0.08 = Z_{12}$ ✓. (In a real transformer one of the three can even come out slightly negative; that is normal for this model, not a mistake.)
+:::remember **Z₁ = ½(Z₁₂ + Z₁₃ − Z₂₃).**
 ```
 
 ## Open-delta (V–V) connection
@@ -379,17 +391,20 @@ At unity pf, $I_A$ is in phase with the phase voltage $V_{AN}$, while unit AB ha
 A Δ–Δ bank of three $\given{100\ \text{kVA}}$ transformers loses one unit. How much load can the remaining V–V bank supply?
 :::given three units of 100 kVA; one removed
 :::find V–V capacity
+:::idea Two units remain, but each now carries the full line current, which is √3 times what it was meant for.
 :::step Full bank capacity.
 $3 \times 100 = 300$ kVA
 :::step V–V is $1/\sqrt3$ of it. $\fx{S_{VV} = S_{\Delta\Delta}/\sqrt3}$
 $300 \div 1.732 = 173.2$ kVA
 :::answer $\ans{173.2\ \text{kVA}}$, not 200 kVA. (Equivalently $\sqrt3 \times 100 = 173.2$.)
+:::remember **57.7 % of the bank, not 66.7 %.**
 ```
 
 ```example Worked example 8: load on each unit in open delta
 Three $\given{25\ \text{kVA}}$ single-phase units in Δ–Δ supply a $\given{30\ \text{kVA}}$, unity-pf load. One unit is removed. Find the kVA carried by each remaining unit and the power factor at which each works.
 :::given unit rating 25 kVA; load 30 kVA at unity pf; V–V
 :::find kVA and pf of each unit
+:::idea Each unit has the line voltage and the line current, 30° apart.
 :::step Each unit carries the full line current at the line voltage. $\fx{S_{unit} = V_LI_L = S/\sqrt3}$
 $30 \div 1.732 = 17.32$ kVA
 :::step Is it within rating?
@@ -399,6 +414,7 @@ $\cos 30° = 0.866$
 :::step Real power of each unit.
 $17.32 \times 0.866 = 15.0$ kW
 :::answer $\ans{17.32\ \text{kVA each, at pf 0.866}}$. Check: $15 + 15 = 30$ kW = the load ✓. The tempting answer $30/2 = 15$ kVA is wrong: the units also pass reactive kVA between them.
+:::remember **Each unit S/√3, used at 86.6 %.**
 ```
 
 ```remember

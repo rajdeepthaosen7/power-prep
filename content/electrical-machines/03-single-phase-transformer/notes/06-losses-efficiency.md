@@ -24,6 +24,7 @@ At a fraction $x$ of full load: $P_{cu} = x^2 P_{cu,FL}$, while $P_i$ stays the 
 A transformer has full-load copper loss $\given{1200\ \text{W}}$ and iron loss $\given{400\ \text{W}}$. Find the copper and iron losses at $\given{75\ \%}$ load.
 :::given $P_{cu,FL} = 1200$ W, $P_i = 400$ W, $x = 0.75$
 :::find $P_{cu}$ and $P_i$ at 75 % load
+:::idea The iron does not notice the load, as the voltage stays. The copper feels the square of the current.
 :::step Square the load fraction.
 $0.75^2 = 0.5625$
 :::step Copper loss. $\fx{P_{cu} = x^2P_{cu,FL}}$
@@ -31,6 +32,7 @@ $0.5625 \times 1200 = 675$ W
 :::step Iron loss does not change with load.
 $400$ W
 :::answer $\ans{675\ \text{W and } 400\ \text{W}}$. Trap: $0.75 \times 1200 = 900$ W (forgetting the square).
+:::remember **P_cu = x² · P_FL; P_i fixed.**
 ```
 
 ## Efficiency
@@ -52,6 +54,7 @@ $S$ = kVA rating, $x$ = fraction of full load, $\cos\phi$ = load power factor.
 A $\given{50\ \text{kVA}}$ transformer has iron loss $\given{500\ \text{W}}$ and full-load copper loss $\given{800\ \text{W}}$. Find its efficiency at full load and at half load, both at $\given{0.8}$ pf.
 :::given $S = 50$ kVA, $P_i = 500$ W, $P_{cu,FL} = 800$ W, $\cos\phi = 0.8$
 :::find $\eta$ at $x = 1$ and $x = 0.5$
+:::idea At half load: half the output, a quarter of the copper loss, the full iron loss.
 :::step Full-load output.
 $50{,}000 \times 0.8 = 40{,}000$ W
 :::step Full-load losses.
@@ -70,6 +73,7 @@ $500 + 200 = 700$ W
 $20{,}000 + 700 = 20{,}700$
 $20{,}000 \div 20{,}700 = 0.9662$
 :::answer $\ans{\eta_{FL} \approx 96.9\ \%,\ \eta_{HL} \approx 96.6\ \%}$. At half load the copper loss fell to a quarter, but the iron loss stayed, so the efficiency dropped a little.
+:::remember **η = x S cos φ/(x S cos φ + P_i + x² P_cu).**
 ```
 
 ## When is efficiency the highest?
@@ -105,6 +109,7 @@ $$\eta_{max} = \frac{x\,S\cos\phi}{x\,S\cos\phi + 2P_i}$$
 A $\given{200\ \text{kVA}}$ transformer has constant (iron) loss $\given{900\ \text{W}}$ and full-load copper loss $\given{1600\ \text{W}}$. At what load is its efficiency maximum, and what is that efficiency at unity pf?
 :::given $S = 200$ kVA, $P_i = 900$ W, $P_{cu,FL} = 1600$ W, $\cos\phi = 1$
 :::find load at $\eta_{max}$, and $\eta_{max}$
+:::idea The best load is where the copper loss has just grown up to the iron loss.
 :::step Ratio of losses.
 $900 \div 1600 = 0.5625$
 :::step Square root. $\fx{x = \sqrt{P_i/P_{cu,FL}}}$
@@ -119,12 +124,14 @@ $2 \times 900 = 1800$ W
 $150{,}000 + 1800 = 151{,}800$
 $150{,}000 \div 151{,}800 = 0.9881$
 :::answer $\ans{150\ \text{kVA (three-quarter load)},\ \eta_{max} \approx 98.8\ \%}$. Check: copper loss at 0.75 load $= 0.5625 \times 1600 = 900$ W = iron loss ✓.
+:::remember **x = √(P_i/P_cu). Losses there = 2P_i.**
 ```
 
 ```example Worked example 4: from OC and SC test results (APSC-type)
 An OC test gives a no-load loss of $\given{36\ \text{W}}$. An SC test at $\given{80\ \%}$ of rated current gives $\given{64\ \text{W}}$. At what fraction of rated current is the efficiency maximum?
 :::given $P_i = 36$ W, $W_{sc} = 64$ W at $0.8$ rated current
 :::find $x$ for $\eta_{max}$
+:::idea First bring the SC loss to full load, then compare with the iron loss.
 :::step Full-load copper loss (lesson 4: scale by current squared).
 $0.8^2 = 0.64$
 $64 \div 0.64 = 100$ W
@@ -133,6 +140,7 @@ $36 \div 100 = 0.36$
 :::step Square root.
 $\sqrt{0.36} = 0.6$
 :::answer $\ans{60\ \%\ \text{of rated current}}$. Check: at 0.6 the copper loss is $0.36 \times 100 = 36$ W = iron loss ✓.
+:::remember **Copper to full load first: ÷ 0.8².**
 ```
 
 ## Power factor and the maximum efficiency
@@ -147,6 +155,7 @@ But the **height** of the peak does depend on the pf: at a lower pf the same kVA
 For the transformer of worked example 3 ($\given{200\ \text{kVA}}$, $P_i = \given{900\ \text{W}}$, $P_{cu,FL} = \given{1600\ \text{W}}$), find $\eta_{max}$ at $\given{0.8}$ pf.
 :::given $x = 0.75$ (from worked example 3; independent of pf), $\cos\phi = 0.8$
 :::find $\eta_{max}$ at 0.8 pf
+:::idea The power factor changes the output, not the losses. So the best load stays where it is.
 :::step Output. $\fx{x\,S\cos\phi}$
 $0.75 \times 200{,}000 = 150{,}000$ VA
 $150{,}000 \times 0.8 = 120{,}000$ W
@@ -156,6 +165,7 @@ $1800$ W
 $120{,}000 + 1800 = 121{,}800$
 $120{,}000 \div 121{,}800 = 0.9852$
 :::answer $\ans{\eta_{max} \approx 98.5\ \%}$ at 0.8 pf, against 98.8 % at unity pf. Same load (150 kVA), lower peak ✓.
+:::remember **pf moves the height of the peak, not its place.**
 ```
 
 ## Same efficiency at two loads
@@ -171,6 +181,7 @@ Sometimes a question says the efficiency is the **same** at two loads $x_1$ and 
 A transformer has the same efficiency at full load and at $\given{64\ \%}$ load. At what load is its efficiency maximum, and how does its full-load copper loss compare with its iron loss?
 :::given $x_1 = 1$, $x_2 = 0.64$, same efficiency
 :::find $x$ at $\eta_{max}$; $P_{cu,FL}$ against $P_i$
+:::idea The peak lies between the two equal points, at their geometric mean.
 :::step $\fx{x = \sqrt{x_1x_2}}$
 $1 \times 0.64 = 0.64$
 $\sqrt{0.64} = 0.8$
@@ -179,6 +190,7 @@ $P_i = 0.64\,P_{cu,FL}$
 :::step Turn it round.
 $P_{cu,FL} = P_i \div 0.64 = 1.5625\,P_i$
 :::answer $\ans{\eta_{max}\ \text{at } 80\ \%\ \text{load};\ P_{cu,FL} \approx 1.56\,P_i}$. Whenever the maximum lies **below** full load, the full-load copper loss is **more** than the iron loss.
+:::remember **x_max = √(x₁x₂), P_i/P_cu = x₁x₂.**
 ```
 
 ```remember
@@ -204,6 +216,7 @@ Energy lost $= 24P_i + \sum (\text{copper loss} \times \text{hours})$ at each lo
 A $\given{100\ \text{kVA}}$ distribution transformer has iron loss $\given{1\ \text{kW}}$ and full-load copper loss $\given{2\ \text{kW}}$. In a day it runs: full load for $\given{6\ \text{h}}$, half load for $\given{10\ \text{h}}$, no load for $\given{8\ \text{h}}$ (the day in the figure above), all at unity pf. Find the all-day efficiency.
 :::given $S = 100$ kVA, $P_i = 1$ kW, $P_{cu,FL} = 2$ kW, unity pf
 :::find $\eta_{\text{all-day}}$
+:::idea A distribution transformer is on all day, loaded only some hours. So count energy, and iron loss for 24 hours.
 :::step Output energy at full load.
 $100 \times 6 = 600$ kWh
 :::step Output energy at half load.
@@ -222,12 +235,14 @@ $24 + 12 + 5 = 41$ kWh
 $1100 + 41 = 1141$
 $1100 \div 1141 = 0.964$
 :::answer $\ans{\eta_{\text{all-day}} \approx 96.4\ \%}$. Its full-load (power) efficiency is $100/(100 + 1 + 2) = 97.1\ \%$, higher. Notice the iron loss (24 kWh) is the biggest loss of the day.
+:::remember **Iron × 24 h, copper × x² × its hours.**
 ```
 
 ```example Worked example 8: which design suits a distribution transformer?
 Two 100 kVA transformers serve the load cycle of worked example 7 (unity pf). Design A: $P_i = \given{1\ \text{kW}}$, $P_{cu,FL} = \given{2\ \text{kW}}$. Design B: $P_i = \given{0.5\ \text{kW}}$, $P_{cu,FL} = \given{3\ \text{kW}}$. Which wastes less energy in a day?
 :::given Output 1100 kWh per day for both; load cycle 6 h full, 10 h half, 8 h none
 :::find daily energy lost by B, compared with A (41 kWh)
+:::idea Lightly loaded for most of the day: here iron loss costs more than copper loss.
 :::step B: iron loss energy.
 $0.5 \times 24 = 12$ kWh
 :::step B: copper loss at full load.
@@ -240,6 +255,7 @@ $12 + 18 + 7.5 = 37.5$ kWh
 $1100 + 37.5 = 1137.5$
 $1100 \div 1137.5 = 0.967$
 :::answer $\ans{\text{Design B: } 37.5\ \text{kWh lost},\ 96.7\ \%}$, better than A (41 kWh, 96.4 %), even though B's full-load efficiency is **lower** ($100/103.5 = 96.6\ \%$ against 97.1 %). Cutting the all-day iron loss matters more than the few hours of copper loss.
+:::remember **Distribution: small iron loss. Power transformer: best near full load.**
 ```
 
 ```remember

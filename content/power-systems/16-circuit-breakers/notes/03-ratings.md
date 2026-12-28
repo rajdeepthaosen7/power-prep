@@ -27,9 +27,11 @@ Rough rule: asymmetrical breaking current ≈ 1.2–1.4 × symmetrical.
 At contact separation the AC component is $\given{20\ \text{kA}}$ rms and the DC component is $\given{15\ \text{kA}}$. Find the asymmetrical breaking current.
 :::given $I_{ac} = 20$ kA, $I_{dc} = 15$ kA
 :::find $I_{asym}$
+:::idea Steady and swinging parts heat independently, so add their squares.
 :::step $\sqrt{20^2 + 15^2} = \sqrt{625}$
 $25$ kA
 :::answer $\ans{I_{asym} = 25\ \text{kA}}$, which is 1.25 times the symmetrical value
+:::remember **√(I_ac² + I_dc²).**
 ```
 
 ## 2. Making capacity
@@ -63,6 +65,7 @@ The rms current the breaker can carry continuously without overheating, e.g. 120
 A 3-phase, $\given{33\ \text{kV}}$ oil circuit breaker is rated $\given{1200\ \text{A}}$, $\given{2000\ \text{MVA}}$, $\given{3\ \text{s}}$. Find the rated normal current, symmetrical breaking current, making current and short-time rating.
 :::given 33 kV, 1200 A, 2000 MVA, 3 s
 :::find the four ratings
+:::idea One MVA figure gives all: breaking current, then making current.
 :::step Rated normal current (directly from the nameplate)
 $1200$ A
 :::step Symmetrical breaking current $= \text{MVA}/(\sqrt3V)$
@@ -72,6 +75,7 @@ $2.55\times35 = 89.3$ kA (peak)
 :::step Short-time rating
 $35$ kA for $3$ s
 :::answer $\ans{\text{normal } 1200\ \text{A};\ \text{breaking } 35\ \text{kA rms};\ \text{making } 89.3\ \text{kA peak};\ 35\ \text{kA for } 3\ \text{s}}$
+:::remember **I = MVA/(√3V), making 2.55 ×.**
 ```
 
 ```watchout
@@ -92,6 +96,7 @@ The breaker at that bus must have breaking capacity **at least** this value.
 The base is $\given{100\ \text{MVA}}$, the Thevenin reactance at the bus is $\given{0.05\ \text{pu}}$ and the voltage is $\given{33\ \text{kV}}$. Find the breaking capacity and breaking current needed.
 :::given base 100 MVA, $X_{th} = 0.05$ pu, 33 kV
 :::find breaking capacity and current
+:::idea Find the fault level first; the breaker must be at least as strong.
 :::step Fault MVA $= 100/0.05$
 $2000$ MVA
 :::step Breaking current $= 2000/(\sqrt3\times33)$
@@ -99,6 +104,7 @@ $35$ kA
 :::step Making current needed $= 2.55\times35$
 $89.3$ kA peak
 :::answer $\ans{\text{at least } 2000\ \text{MVA } (35\ \text{kA})}$, which the nameplate breaker above just meets
+:::remember **MVA = S_B/X_th.**
 ```
 
 ## How the exam asks it

@@ -21,12 +21,14 @@ Cut-in voltage: about **0.7 V for silicon**, 0.3 V for germanium.
 Diode: $i = (v - 0.7)/500$ for $v \ge 0.7$ V; in series with 1 kΩ across 10 V (forward).
 :::find
 Current.
+:::idea This diode is a 0.7 V battery with 500 Ω. Put that in and it is a simple circuit.
 :::step KVL: $10 = 0.7 + 500i + 1000i$
 $1500i = 9.3$
 :::step Solve
 $i = 6.2$ mA
 :::answer
 **6.2 mA.**
+:::remember **I = (V − 0.7)/(R + r).**
 ```
 
 ```remember
@@ -48,12 +50,14 @@ $i = 6.2$ mA
 Half-wave rectifier with capacitor-input filter, input 10 V rms.
 :::find
 Peak reverse voltage on the diode.
+:::idea The capacitor holds the top at +V_m while the input swings to −V_m.
 :::step $V_m = 10\sqrt2$
 $14.14$ V
 :::step Capacitor holds $+V_m$ while the input swings to $-V_m$
 PIV $= 2V_m = 28.3$ V
 :::answer
 **28.3 V.**
+:::remember **With capacitor: PIV = 2V_m.**
 ```
 
 ![Clipper and clamper outputs for a sine input](fig:ad5-clip)

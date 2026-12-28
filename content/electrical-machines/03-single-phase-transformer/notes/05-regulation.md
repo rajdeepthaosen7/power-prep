@@ -18,11 +18,13 @@ Two things in this definition matter. The **primary voltage is held fixed**: we 
 A transformer gives $\given{230\ \text{V}}$ at its secondary terminals on no load. At full load (same primary voltage) the terminal voltage is $\given{220\ \text{V}}$. Find the regulation.
 :::given $V_{2,NL} = 230$ V, $V_{2,FL} = 220$ V
 :::find % regulation
+:::idea How much of the voltage is lost between empty and loaded, as a share of the no-load voltage?
 :::step Fall in voltage.
 $230 - 220 = 10$ V
 :::step Divide by the no-load voltage.
 $10 \div 230 = 0.0435$
 :::answer $\ans{4.35\ \%}$. (Divided by the full-load voltage it would be $10/220 = 4.55\ \%$: close, but read which one the question wants.)
+:::remember **Transformer: usually over V_NL; machines: over V_FL.** Read the question.
 ```
 
 ## Seeing the drop on a phasor diagram
@@ -81,6 +83,7 @@ Why the minus sign for a leading load? Then $I$ is **above** $V_2$, so the $IX$ 
 The $\given{20\ \text{kVA}}$, $\given{2000/200\ \text{V}}$ transformer of lesson 3 has $R_{02} = \given{0.04\ \Omega}$ and $X_{02} = \given{0.08\ \Omega}$ (LV side). Find the regulation at full load, $\given{0.8}$ pf lagging, and check how good the approximation is.
 :::given $S = 20$ kVA, $V_2 = 200$ V, $R = 0.04\ \Omega$, $X = 0.08\ \Omega$, $\cos\phi = 0.8$ lagging
 :::find % regulation
+:::idea Only the part of each drop that lies **along** the voltage counts: R with cos, X with sin.
 :::step Full-load LV current. $\fx{I = S/V_2}$
 $20\,000 \div 200 = 100$ A
 :::step $\sin\phi$ for pf 0.8 (the 3-4-5 triangle).
@@ -102,6 +105,7 @@ $100 \times (0.064 - 0.024) = 4$ V
 $4^2 = 16$
 $16 \div (2 \times 208) = 0.04$ V
 :::answer $\ans{4\ \%}$. The sideways part added only 0.04 V to an 8 V drop, so the shortcut is excellent ✓.
+:::remember **I(R cos φ + X sin φ).** Lagging plus.
 ```
 
 ## How power factor changes regulation
@@ -122,6 +126,7 @@ The curve shows everything at once. It crosses zero on the **leading** side, pas
 A transformer has $\varepsilon_r = \given{2\ \%}$ and $\varepsilon_x = \given{4\ \%}$. Find its full-load regulation at $\given{0.8}$ pf lagging, at unity pf, and at $\given{0.8}$ pf leading.
 :::given $\varepsilon_r = 2\ \%$, $\varepsilon_x = 4\ \%$; $\cos\phi = 0.8$, $\sin\phi = 0.6$
 :::find regulation at the three power factors
+:::idea The sign of the X part follows the load: lagging pulls the voltage down, leading pushes it up.
 :::step Resistance part at 0.8 pf.
 $2 \times 0.8 = 1.6$
 :::step Reactance part at 0.8 pf.
@@ -133,6 +138,7 @@ $2 \times 1 + 4 \times 0 = 2.0\ \%$
 :::step Leading: subtract.
 $1.6 - 2.4 = -0.8\ \%$
 :::answer $\ans{4.0\ \%\ \text{lagging},\ 2.0\ \%\ \text{unity},\ -0.8\ \%\ \text{leading}}$. The minus sign is real: at this leading load the terminal voltage **rises** by 0.8 % when the load comes on.
+:::remember **ε_r cos φ ± ε_x sin φ. Unity: ε_r alone.**
 ```
 
 ## Zero and maximum regulation
@@ -176,6 +182,7 @@ and its value is then $\varepsilon_z$ (the whole impedance drop lines up with $V
 A transformer has $\varepsilon_r = \given{2\ \%}$ and $\varepsilon_x = \given{4\ \%}$. Find the maximum regulation and the pf at which it occurs.
 :::given $\varepsilon_r = 2\ \%$, $\varepsilon_x = 4\ \%$
 :::find maximum regulation and its pf
+:::idea The drop is worst when the load has the same angle as the transformer itself. Then the whole impedance drop counts.
 :::step Impedance drop. $\fx{\varepsilon_z = \sqrt{\varepsilon_r^2 + \varepsilon_x^2}}$
 $2^2 + 4^2 = 4 + 16 = 20$
 $\sqrt{20} = 4.47\ \%$
@@ -184,17 +191,20 @@ $4.47\ \%$
 :::step Power factor. $\fx{\cos\phi = \varepsilon_r/\varepsilon_z}$
 $2 \div 4.47 = 0.447$ lagging
 :::answer $\ans{4.47\ \%\ \text{at } 0.447\ \text{pf lagging}}$. Check with the formula: $\sin\phi = 4/4.47 = 0.894$; $2 \times 0.447 + 4 \times 0.894 = 0.894 + 3.578 = 4.47$ ✓. It is higher than the 4.0 % at 0.8 pf, as it must be.
+:::remember **Max = ε_z, at cos φ = ε_r/ε_z lagging.**
 ```
 
 ```example Worked example 5: the pf for zero regulation
 For the same transformer ($\varepsilon_r = \given{2\ \%}$, $\varepsilon_x = \given{4\ \%}$), find the load power factor that gives zero regulation.
 :::given $\varepsilon_r = 2\ \%$, $\varepsilon_x = 4\ \%$
 :::find $\cos\phi$ for zero regulation
+:::idea The rise by the reactance just wipes out the drop by the resistance. That needs a leading load.
 :::step $\fx{\tan\phi = \varepsilon_r/\varepsilon_x}$ (leading)
 $2 \div 4 = 0.5$
 :::step $\fx{\cos\phi = \varepsilon_x/\varepsilon_z}$
 $4 \div 4.47 = 0.894$
 :::answer $\ans{0.894\ \text{pf leading}}$. Check: $\sin\phi = 2/4.47 = 0.447$; $2 \times 0.894 - 4 \times 0.447 = 1.789 - 1.789 = 0$ ✓. A little more leading than this, and the regulation turns negative (worked example 3 at 0.8 leading gave −0.8 %).
+:::remember **tan φ = ε_r/ε_x, leading.**
 ```
 
 ## Regulation at part load, and from the test results
@@ -205,6 +215,7 @@ The drops are proportional to the current, so at a fraction $x$ of full load eve
 The transformer of lesson 4, worked example 4, had $\varepsilon_r = \given{2.5\ \%}$ and $\varepsilon_z = \given{5\ \%}$ from its SC test. Find its regulation at $\given{75\ \%}$ of full load, $\given{0.8}$ pf lagging.
 :::given $\varepsilon_r = 2.5\ \%$, $\varepsilon_z = 5\ \%$, $x = 0.75$, $\cos\phi = 0.8$ lagging
 :::find % regulation
+:::idea V_sc gives ε_z, not ε_x. Find ε_x by Pythagoras first. Drops grow in step with the load.
 :::step Reactance drop. $\fx{\varepsilon_x = \sqrt{\varepsilon_z^2 - \varepsilon_r^2}}$
 $5^2 - 2.5^2 = 25 - 6.25 = 18.75$
 $\sqrt{18.75} = 4.33\ \%$
@@ -215,6 +226,7 @@ $2.0 + 2.6 = 4.6\ \%$
 :::step At 75 % load, multiply by $x$.
 $0.75 \times 4.6 = 3.45\ \%$
 :::answer $\ans{\text{about } 3.45\ \%}$. Trap: putting $\varepsilon_z = 5$ in place of $\varepsilon_x$ (that gives 5 % at full load, too high).
+:::remember **Part load: × x (not x²).**
 ```
 
 ## How the exam asks it

@@ -40,6 +40,7 @@ At $\alpha = 0$ this is $V_m/\pi$, the diode half-wave value. At $\alpha = 180°
 Single-phase half-wave SCR circuit, anode supply 230 V, 50 Hz, firing angle 60°, resistive load.
 :::find
 dc output voltage.
+:::idea Firing late cuts off the front of each hump.
 :::step Peak of the supply
 $V_m = \sqrt2\times230 = 325.3$ V
 :::step $V_m/2\pi$
@@ -48,6 +49,7 @@ $325.3/6.283 = 51.8$ V
 $51.8\times1.5 = 77.7$ V
 :::answer
 **About 78 V.** (The full-wave formula would give twice this, 155 V.)
+:::remember **(V_m/2π)(1 + cos α). Full wave: V_m/π.**
 ```
 
 ### rms output voltage
@@ -66,6 +68,7 @@ At $\alpha = 0$: $V_{rms} = V_m/2$, the diode half-wave value. The load resistan
 1-φ half-wave rectifier (SCR) feeding a load of 8 Ω from 220 V, 50 Hz, firing angle 60°.
 :::find
 Effective (rms) value of the output voltage.
+:::idea For the rms the area under the square counts.
 :::step Peak and the front factor
 $V_m = 311.1$ V; $\dfrac{V_m}{2\sqrt\pi} = \dfrac{311.1}{3.545} = 87.8$ V
 :::step Bracket, with $\alpha = 60° = 1.047$ rad
@@ -74,6 +77,7 @@ $(3.142 - 1.047) + \dfrac{\sin120°}{2} = 2.094 + 0.433 = 2.527$
 $\sqrt{2.527} = 1.590$; $87.8\times1.590 = 139.6$ V
 :::answer
 **About 140 V.** The 8 Ω is not needed for the voltage; it would give the rms current, 17.4 A.
+:::remember **V_m/2·√(1 − α/π + sin 2α/2π), α in radians.**
 ```
 
 ## Half-wave converter, R-L load
@@ -140,12 +144,14 @@ The free-wheeling diode:
 A thyristor converter with a free-wheeling diode across its load.
 :::find
 The job of the diode.
+:::idea The coil's current wants to go on when the SCRs stop. The diode gives it a short way round.
 :::step While the thyristors conduct
 the load voltage is positive and the diode is reverse biased: it carries nothing
 :::step When the thyristors are off
 the inductor keeps the load current going; the diode gives it a path
 :::answer
 **It conducts the load current during the OFF period of the thyristors.** It does not add to or oppose the thyristor current, and it does not turn the thyristors on.
+:::remember **FWD: works in the off time; no negative output.**
 ```
 
 ```example Worked example 4: firing angle for 70 V with a free-wheeling diode
@@ -153,6 +159,7 @@ the inductor keeps the load current going; the diode gives it a path
 Supply $325\sin(314t)$ V; one SCR in series; an ideal diode across the load (cathode at the + end); load 10 Ω in series with 0.05 H.
 :::find
 Firing angle for an average load voltage of 70 V.
+:::idea The diode cuts off everything negative, so only the hump from α to 180° counts.
 :::step The diode stops the output from going negative
 $V_o = \dfrac{V_m}{2\pi}(1 + \cos\alpha)$
 :::step Put in the numbers
@@ -161,6 +168,7 @@ $70 = \dfrac{325}{2\pi}(1 + \cos\alpha) = 51.73(1 + \cos\alpha)$
 $1 + \cos\alpha = 1.353$, so $\cos\alpha = 0.353$
 :::answer
 **$\alpha \approx 69.3°$.** The R and L values are not needed, because the diode fixes the output shape whatever the load.
+:::remember **V_o = (V_m/2π)(1 + cos α).** R and L do not matter.
 ```
 
 ### A diode across a purely resistive load
@@ -172,12 +180,14 @@ With **no inductance**, the load current is just $v_o/R$. When the voltage reach
 230 V, 50 Hz supply, 10:1 transformer, a bridge of two thyristors T1, T2 (top) and two diodes D1, D2 (bottom), a diode D3 across the load, and a resistive load R. T1 fired at 90°, T2 at 270°.
 :::find
 rms current of D3.
+:::idea A resistor stores nothing. When the voltage is gone, so is the current, and the diode has no work.
 :::step Load voltage and current at the end of each half cycle
 $v_o \to 0$ and $i_o = v_o/R \to 0$ together
 :::step D3 needs a current to carry
 there is none: the conducting SCR and diode of the bridge simply stop
 :::answer
 **0 A.** The transformer ratio and the firing angles are there to tempt you into a calculation.
+:::remember **FWD only matters with a coil.**
 ```
 
 ### A diode across a full converter's load
@@ -189,12 +199,14 @@ The same diode across the output of a **full** converter (four SCRs) does the sa
 A single-phase fully controlled bridge (four SCRs) with a diode connected across (anti-parallel to) the load.
 :::find
 What is true for the instantaneous load voltage $v_o$ and current $i_o$?
+:::idea The diode cuts off the negative voltage, the SCRs forbid the negative current.
 :::step The diode clamps the voltage
 $v_o$ can never go below zero: $v_o \ge 0$
 :::step The SCRs set the current direction
 current flows only from anode to cathode: $i_o \ge 0$
 :::answer
 **$v_o \ge 0$ and $i_o \ge 0$.** Without the diode, a full converter can have $v_o < 0$ while $i_o > 0$.
+:::remember **Both ≥ 0: one quadrant.**
 ```
 
 ## Battery charging with a thyristor
@@ -215,6 +227,7 @@ $$\frac{V_m}{2\pi}(1 + \cos\alpha) = E + I_{avg}R$$
 $e = \sqrt2\times200\sin314t$ V; SCR in series; free-wheeling diode across the load branch; load branch: 0.2 Ω, large L, 20 V battery. Average current 100 A.
 :::find
 In which half cycle is the SCR gated, and at what delay angle?
+:::idea First ask what voltage the battery and the resistor need, then find α for it.
 :::step Average load voltage needed
 $E + I R = 20 + 100\times0.2 = 40$ V
 :::step It must equal $\dfrac{V_m}{2\pi}(1 + \cos\alpha)$, with $V_m = 282.8$ V
@@ -223,6 +236,7 @@ $45.0(1 + \cos\alpha) = 40$, so $\cos\alpha = -0.111$
 $\alpha = 96.4°$
 :::answer
 **Positive half cycle, $\alpha \approx 96.4°$.** The SCR can conduct only when its anode is positive, that is, in the positive half of $e$.
+:::remember **V_o = E + IR.**
 ```
 
 ```watchout

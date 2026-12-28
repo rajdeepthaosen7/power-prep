@@ -20,36 +20,44 @@ A line integral adds up a vector field along a path. Think of pushing a trolley 
 Find $\int_C \mathbf F\cdot d\mathbf r$ for $\mathbf F = x\,\mathbf i + y\,\mathbf j$ along the straight line from $(0, 0)$ to $(1, 2)$.
 :::given $x = t$, $y = 2t$, $dx = dt$, $dy = 2\,dt$, $0 \le t \le 1$
 :::find $\int (x\,dx + y\,dy)$
+:::idea Add up the push along the path. Write everything with one letter t.
 :::step Put in the path.
 $t\,dt + 2t \cdot 2\,dt = 5t\,dt$
 :::answer $\ans{\displaystyle\int_0^1 5t\,dt = \tfrac52}$
+:::remember **x, y, dx, dy by t.**
 ```
 
 ```example Worked example 2: along an axis
 Find $\int_C \mathbf F\cdot d\mathbf r$ for $\mathbf F = (x^2 + y)\,\mathbf i + xz\,\mathbf j + y^2\,\mathbf k$ along the $x$-axis from $x = 0$ to $x = 3$.
 :::given on the $x$-axis $y = z = 0$, $dy = dz = 0$
 :::find $\int F_1\,dx$
+:::idea On the axis the others are zero.
 :::step Only the $\mathbf i$ part counts, with $y = 0$.
 $\displaystyle\int_0^3 x^2\,dx$
 :::answer $\ans{9}$. If $F_1$ itself had a factor $y$ or $z$, the whole integral would be 0.
+:::remember **y = z = 0, dy = dz = 0.**
 ```
 
 ```example Worked example 3: along a parabola
 Find $\int_C (y\,dx - x\,dy)$ along $y = x^2$ from $(0, 0)$ to $(1, 1)$.
 :::given $y = x^2$, $dy = 2x\,dx$
 :::find the integral in $x$
+:::idea The curve gives y and dy.
 :::step Put in the curve.
 $x^2\,dx - x(2x\,dx) = -x^2\,dx$
 :::answer $\ans{\displaystyle\int_0^1 -x^2\,dx = -\tfrac13}$
+:::remember **All in x.**
 ```
 
 ```example Worked example 4: round a circle
 Find $\oint_C (-y\,dx + x\,dy)$ counter-clockwise round the unit circle.
 :::given $x = \cos t$, $y = \sin t$, $dx = -\sin t\,dt$, $dy = \cos t\,dt$
 :::find $\int_0^{2\pi}(\dots)\,dt$
+:::idea Go round with cos and sin.
 :::step Put in.
 $-\sin t(-\sin t) + \cos t\cos t = \sin^2 t + \cos^2 t = 1$
 :::answer $\ans{\displaystyle\int_0^{2\pi} dt = 2\pi}$. This is twice the area of the circle; Lesson 5 explains why.
+:::remember **−y dx + x dy = 2 × area.**
 ```
 
 ## Conservative fields: the short cut
@@ -66,27 +74,33 @@ $-\sin t(-\sin t) + \cos t\cos t = \sin^2 t + \cos^2 t = 1$
 Evaluate $\displaystyle\int (2xy + z)\,dx + x^2\,dy + x\,dz$ from $(0, 0, 0)$ to $(1, 2, 3)$.
 :::given try $\phi = x^2y + xz$
 :::find $\phi(1, 2, 3) - \phi(0, 0, 0)$
+:::idea With a potential only the heights at start and end count.
 :::step Check the guess.
 $\phi_x = 2xy + z$, $\quad \phi_y = x^2$, $\quad \phi_z = x$. All three match.
 :::answer $\ans{\phi(1, 2, 3) = 2 + 3 = 5}$, whatever the path.
+:::remember **φ(end) − φ(start).**
 ```
 
 ```example Worked example 6: a gradient over a broken path
 $f = x^2 + yz$. Find $\int_C \nabla f\cdot d\mathbf r$ along the path $(1, 0, 0) \to (1, 1, 0) \to (2, 1, 0) \to (2, 1, 3)$.
 :::given a gradient field, so only the end points matter
 :::find $f(2, 1, 3) - f(1, 0, 0)$
+:::idea Whatever the way, only the ends.
 :::step End values.
 $f(2, 1, 3) = 4 + 3 = 7$, $\quad f(1, 0, 0) = 1$
 :::answer $\ans{6}$. The three pieces of the path never need to be done one by one.
+:::remember **∇f → f(B) − f(A).**
 ```
 
 ```example Worked example 7: a curve given in $t$
 Find $\int_C \mathbf F\cdot d\mathbf r$ for $\mathbf F = yz\,\mathbf i$ along $\mathbf r(t) = (t, t^2, t^3)$, $0 \le t \le 1$.
 :::given $x = t$, $y = t^2$, $z = t^3$, $dx = dt$
 :::find $\int yz\,dx$
+:::idea Put the curve in, and an easy integral is left.
 :::step Put in.
 $t^2 \cdot t^3\,dt = t^5\,dt$
 :::answer $\ans{\tfrac16}$
+:::remember **t²·t³ = t⁵.**
 ```
 
 ```remember

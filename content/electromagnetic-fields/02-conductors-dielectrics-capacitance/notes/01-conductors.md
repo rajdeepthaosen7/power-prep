@@ -33,6 +33,7 @@ The image is used only to find the field **above** the plane; below the plane (i
 $+1$ nC at (0, 0, 0.2) m above the grounded plane $z = 0$; $\varepsilon_0 = 8.85\times10^{-12}$ F/m.
 :::find
 $E_z$ at (0, 0, 0.1).
+:::idea A grounded plate acts like a mirror with an opposite charge behind it. Forget the plate and use the two charges.
 :::step Constant $k = 1/4\pi\varepsilon_0$
 $8.99\times10^9$
 :::step From the real charge (0.1 m above the point, pushing down): $-kQ/0.1^2$
@@ -43,6 +44,7 @@ $-99.9$ V/m
 $-999.1$ V/m
 :::answer
 **$E_z \approx -999.09$ V/m** (pointing towards the plane).
+:::remember **Image: same distance, opposite sign.** Here both push down.
 ```
 
 ```remember
@@ -66,6 +68,7 @@ Solving Laplace's equation with the boundary voltages gives $V$ everywhere; $\ve
 Plates at $x = 0$ ($V = 0$) and $x = d$ ($V = V_0$), no charge between.
 :::find
 $V(x)$ and $E$.
+:::idea No charge between the plates, so the potential runs in a straight line. Its slope is the field.
 :::step $\dfrac{d^2V}{dx^2} = 0$ → integrate twice
 $V = Ax + B$
 :::step $V(0) = 0$ → $B = 0$; $V(d) = V_0$ → $A = V_0/d$
@@ -74,6 +77,7 @@ $V = \dfrac{V_0x}{d}$
 $-\dfrac{V_0}{d}\hat a_x$
 :::answer
 **$V = V_0x/d$; uniform field $V_0/d$** pointing from the high-voltage plate to the low one.
+:::remember **V = V₀x/d, E = V₀/d.**
 ```
 
 ## How the exam asks it

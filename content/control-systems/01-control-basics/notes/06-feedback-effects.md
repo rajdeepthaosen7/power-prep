@@ -39,6 +39,7 @@ An amplifier with $G = 100\,000$ has feedback $H = 0.01$ (set by two resistors).
 $G = 100\,000$, $H = 0.01$; then $G = 50\,000$.
 :::find
 $T$ in both cases.
+:::idea With much loop gain only the two resistors count.
 :::step Loop gain
 $GH = 100\,000\times0.01 = 1000$
 :::step Overall gain
@@ -49,6 +50,7 @@ $50\,000\times0.01 = 500$
 $T = \dfrac{50\,000}{501} = 99.80$
 :::answer
 $G$ fell by 50 %, but $T$ only moved from 99.90 to 99.80, a 0.1 % change. Both are close to $\frac1H = 100$.
+:::remember **T ≈ 1/H.**
 ```
 
 ## 2. Sensitivity: how much a part's change shows in the output
@@ -91,6 +93,7 @@ An amplifier of gain $\given{200 \pm 20\%}$ is used with negative feedback of $\
 $G = 200$, change $\pm 20\%$; $H = 0.045$.
 :::find
 $T$ and its tolerance.
+:::idea The gain goes down ten times, and so does its error.
 :::step Loop gain
 $GH = 200\times0.045 = 9$
 :::step Overall gain. $\fx{T = G/(1 + GH)}$
@@ -102,6 +105,7 @@ $0.1\times20\% = 2\%$
 :::answer
 $\ans{T = 20 \pm 2\%}$
 **Exact check** with $G = 240$: $GH = 10.8$, $T = 240/11.8 = 20.34$, about $+1.7\%$. With $G = 160$: $GH = 7.2$, $T = 160/8.2 = 19.51$, about $-2.4\%$. The sensitivity method gives the middle of these, quickly. Gain fell 10 times, and so did the spread: that is the bargain feedback offers.
+:::remember **S = 1/(1 + GH).**
 ```
 
 ![Bars of the gain spread: open loop −20 % to +20 %; closed loop about −2.4 % to +1.7 %](fig:ct1-sens-bars)
@@ -112,6 +116,7 @@ A loop has $G = 50$ and $H = 0.18$. (a) Find $T$. (b) $G$ drifts down 20 %: how 
 $G = 50$, $H = 0.18$.
 :::find
 $T$, and the effect of each drift.
+:::idea The loop forgives errors in G but not in H.
 :::step Loop gain
 $GH = 50\times0.18 = 9$
 :::step (a) Overall gain
@@ -127,6 +132,7 @@ $-0.9\times(+1\%) = -0.9\%$
 :::answer
 (a) $\ans{T = 5}$; (b) about $-2\%$; (c) about $-0.9\%$.
 A 20 % fault in $G$ hurts less than a 1 % fault in $H$ hurts per per cent. Spend money on the **sensor**, not on the amplifier.
+:::remember **S_G = 1/(1 + GH), S_H ≈ −1.** Spend money on the sensor.
 ```
 
 ## 3. Disturbance rejection
@@ -149,6 +155,7 @@ A plant $G_2 = \dfrac{1}{s + 1}$ suffers a step load disturbance. We want its st
 $G_2 = \dfrac{1}{s + 1}$, $G_1 = K$, unit step $D$.
 :::find
 Least $K$ for at most 5 % of the open-loop upset.
+:::idea How many times weaker must the upset be?
 :::step Without feedback: steady effect $= G_2(0)$
 $\dfrac{1}{0 + 1} = 1$
 :::step With feedback: steady effect $= \dfrac{G_2(0)}{1 + K\,G_2(0)}$
@@ -160,6 +167,7 @@ $1 + K \ge 20$
 $K \ge 19$
 :::answer
 $\ans{K \ge 19}$. This is the bottom curve in the figure above.
+:::remember **1 + K ≥ 20.**
 ```
 
 ## 4. Bandwidth increases: the response gets faster
@@ -209,6 +217,7 @@ $G(s) = \dfrac{10}{s + 1}$ is put in a unity negative feedback loop. Compare the
 $G = \dfrac{10}{s + 1}$ ($K = 10$, $a = 1$), $H = 1$.
 :::find
 Closed-loop transfer function and its numbers.
+:::idea Feedback gives away gain and gets speed.
 :::step Loop formula
 $T = \dfrac{10/(s + 1)}{1 + 10/(s + 1)}$
 :::step Multiply top and bottom by $(s + 1)$
@@ -222,6 +231,7 @@ open loop $G(0) = 10$; closed loop $T(0) = \tfrac{10}{11} = 0.91$
 :::answer
 $\ans{\text{pole } -1 \to -11:\ 11 \text{ times faster; DC gain } 10 \to 0.91}$
 Check gain × bandwidth: $10\times1 = 10$ and $0.91\times11 = 10$ ✓.
+:::remember **Gain × bandwidth stays.**
 ```
 
 ## 5. Feedback changes stability, both ways
@@ -260,6 +270,7 @@ For $G = \dfrac{1}{s - 1}$ with a gain $K = 3$ in front and unity negative feedb
 $G = \dfrac{1}{s - 1}$, $K = 3$, $H = 1$.
 :::find
 Closed-loop pole and $c(\infty)$.
+:::idea Feedback can pull a runaway pole to the left, if the gain is large enough.
 :::step Closed loop
 $T = \dfrac{3}{s - 1 + 3} = \dfrac{3}{s + 2}$
 :::step Pole
@@ -268,6 +279,7 @@ $s = -2$: left half, stable
 $T(0) = \dfrac{3}{2} = 1.5$
 :::answer
 Pole at $\ans{-2}$; output settles at $\ans{1.5}$. With $K = 0.5$ the pole would be at $+0.5$: still unstable. Enough gain is needed.
+:::remember **s − 1 + K = 0: K > 1.**
 ```
 
 ## The cost side of the bargain

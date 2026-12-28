@@ -40,6 +40,7 @@ So real power depends almost only on the **angle**, and reactive power almost on
 Two buses are joined by $\given{X = 0.5\ \text{pu}}$. Case (a): both voltages are 1.0 pu and $V_S$ leads by $\given{10^\circ}$. Case (b): no angle, but $V_S = \given{1.05\ \text{pu}}$ and $V_R = 1.0$ pu. Find P and $Q_R$ in each case.
 :::given $X = 0.5$ pu
 :::find $P$ and $Q_R$ for both cases
+:::idea Angle moves P, a difference in size moves Q. They are two separate handles.
 :::step (a) $\fx{P = V_SV_R\sin\delta / X}$
 $1 \times 1 \times \sin10^\circ \div 0.5 = 0.347$ pu
 :::step (a) $Q_R = (V_SV_R\cos\delta - V_R^2)/X$
@@ -49,6 +50,7 @@ $P = 0$
 :::step (b) $Q_R = (1.05 - 1) \div 0.5$
 $0.10$ pu
 :::answer $\ans{(a)\ P = 0.35,\ Q\ \text{only}\ 0.03;\ (b)\ P = 0,\ Q = 0.10\ \text{pu}}$
+:::remember **P ~ δ, Q ~ ΔV.**
 ```
 
 ![A 10° angle moves a lot of real power and almost no reactive power; a 5 % voltage gap moves reactive power and no real power](fig:c-ps7-decouple)
@@ -65,11 +67,13 @@ This is why the grid controls them separately. Governors adjust the turbines' pu
 Two buses $\given{V_1 = 100\angle30^\circ\ \text{V}}$ and $\given{V_2 = 100\angle0^\circ\ \text{V}}$ are joined by $\given{j5\ \Omega}$. Find the real and reactive power supplied by bus 1.
 :::given $V_1 = V_2 = 100$ V, $\delta = 30^\circ$, $X = 5$ Ω
 :::find $P$ and $Q_1$
+:::idea P depends on sin δ, Q on what is left of V² after the cosine part.
 :::step $\fx{P = V_1V_2\sin\delta / X}$
 $2000 \times 0.5 = 1000$ W
 :::step $Q_1 = (V_1^2 - V_1V_2\cos\delta)/X$
 $(10000 - 8660) \div 5 = 268$ VAr
 :::answer $\ans{1000\ \text{W and}\ 268\ \text{VAr (sent by bus 1)}}$
+:::remember **P = V₁V₂ sin δ/X, Q₁ = (V₁² − V₁V₂ cos δ)/X.**
 ```
 
 Both voltages are equal, yet bus 1 sends 268 VAr. With equal voltages, bus 2 also sends in 268 VAr from its side; together they feed the line's own $I^2X$.
@@ -94,9 +98,11 @@ $$\fx{P_{max} = \frac{V_SV_R}{X}}\ \text{at}\ \delta = 90^\circ$$
 An 800 kV line can transfer at most $\given{P}$. It is run at $\given{400\ \text{kV}}$ with the same reactance. Find the new maximum.
 :::given voltage halved, same $X$
 :::find new $P_{max}$
+:::idea Two voltages, both halved.
 :::step $P_{max} \propto V^2$: ratio $(400/800)^2$
 $0.25$
 :::answer $\ans{0.25P}$
+:::remember **¼.**
 ```
 
 ## Ways to raise power transfer
@@ -107,6 +113,7 @@ Each of these is just a way to make $V_SV_R/X$ bigger.
 A $\given{400\ \text{kV}}$ line has $\given{X = 100\ \Omega}$ and carries $\given{800\ \text{MW}}$. Find the maximum power and the operating angle, before and after adding series capacitors that cancel $\given{40\ \%}$ of $X$.
 :::given $V_S = V_R = 400$ kV, $X = 100$ Ω, $P = 800$ MW
 :::find $P_{max}$ and $\delta$ both ways
+:::idea The series capacitor takes away part of X. So the ceiling rises and the angle shrinks.
 :::step $\fx{P_{max} = V^2/X}$ before
 $400^2 \div 100 = 1600$ MW
 :::step $\sin\delta = P / P_{max}$
@@ -116,6 +123,7 @@ $P_{max} = 400^2 \div 60 = 2667$ MW
 :::step New angle
 $\sin\delta = 800 \div 2667 = 0.3$, $\delta = 17.5^\circ$
 :::answer $\ans{P_{max}\ 1600 \to 2667\ \text{MW};\ \delta\ 30^\circ \to 17.5^\circ}$
+:::remember **P_max = V²/(X_L − X_C).**
 ```
 
 ![Series compensation lifts the whole power-angle curve: the same 800 MW needs a much smaller angle](fig:c-ps7-pmax-comp)

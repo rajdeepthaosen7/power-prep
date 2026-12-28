@@ -43,12 +43,14 @@ $P$ in watts, $T$ in N m, $\omega$ in rad/s. Power is positive when torque and s
 A motor delivers 15 kW at 1500 rpm.
 :::find
 Its torque.
+:::idea Power is torque times how fast it turns.
 :::step Speed in rad/s
 $\omega = 2\pi \times 1500 / 60 = 157.1$ rad/s
 :::step $T = P/\omega$
 $15000 / 157.1 = 95.5$ N m
 :::answer
 **About 95.5 N m.** Sense check: halve the speed at the same torque and the power halves to 7.5 kW.
+:::remember **T = P/ω, ω = 2πN/60.**
 ```
 
 ## The torque balance
@@ -77,12 +79,14 @@ Notice what this means: in steady running the motor gives exactly the torque the
 An electric motor, developing a starting torque of 15 N m, starts with a load torque of 7 N m on its shaft. The acceleration at start is 2 rad/s². Friction is neglected.
 :::find
 The moment of inertia of the system.
+:::idea The load eats part of the torque; only the rest gets the mass going.
 :::step Accelerating torque
 $T - T_L = 15 - 7 = 8$ N m
 :::step $J = (T - T_L) \div (d\omega/dt)$
 $8 \div 2 = 4$
 :::answer
 **$J = 4$ kg m².** Using 15 N m alone would give 7.5 kg m²: the load torque does not help to accelerate, it fights it.
+:::remember **J = (T − T_L)/(dω/dt).**
 ```
 
 ```example Worked example 3: inertia of a reversing drive
@@ -90,6 +94,7 @@ $8 \div 2 = 4$
 A variable speed drive rated for 1500 rpm, 40 N m is reversing under no load. A constant reversing torque of +20 N m is applied for 0.5 s, and in that time the speed changes in a straight line from −1500 rpm to +500 rpm.
 :::find
 The moment of inertia of the drive.
+:::idea From −1500 to +500 the speed changes by 2000.
 :::step No load, so the whole motor torque accelerates
 $T - 0 = J\,d\omega/dt$
 :::step Change of speed (from −1500 to +500 is a change of 2000 rpm, not 1500)
@@ -102,6 +107,7 @@ $209.4 \div 0.5 = 418.9$ rad/s²
 $0.0477$
 :::answer
 **$J \approx 0.048$ kg m².** The trap: taking only 1500 rpm as the change gives 0.064 kg m². The speed passes through zero and keeps going, and all of it counts.
+:::remember **Reversing: add both speeds.**
 ```
 
 ### Time to change speed
@@ -115,6 +121,7 @@ If the torques change with speed, add up small steps: $t = J\displaystyle\int \f
 A drive with $J = 2$ kg m² is started against a constant load torque of 40 N m. The converter holds the motor torque at 100 N m until the speed reaches 1000 rpm.
 :::find
 The starting time.
+:::idea The spare torque gives the time.
 :::step Accelerating torque
 $100 - 40 = 60$ N m
 :::step Final speed in rad/s
@@ -123,6 +130,7 @@ $1000 \times 2\pi/60 = 104.7$ rad/s
 $2 \times 104.7 \div 60 = 3.49$ s
 :::answer
 **About 3.5 s.** Sense check: with a bigger torque limit (say 160 N m) the accelerating torque doubles to 120 N m and the time halves.
+:::remember **t = JΔω/(T − T_L).**
 ```
 
 This gives the rule for the **fastest** speed change: keep the motor torque at the largest value the drive allows (its current limit) all the way, then drop it to the load torque just as the final speed is reached.
@@ -132,6 +140,7 @@ This gives the rule for the **fastest** speed change: keep the motor torque at t
 An induction motor drive can give any torque inside the rectangle O-Q-R-E (O the origin, Q the maximum torque at zero speed, R the maximum torque at the final speed, E zero torque at the final speed). The load torque line starts at F (a small torque at standstill) and rises to S, at the final speed just below R. P is a lower torque level on the torque axis. The drive must go from O (rest) to S (final speed, carrying the load).
 :::find
 Which path takes the shortest time: O-Q-R-S, O-P-S, O-E-S or O-F-S?
+:::idea At every speed one wants the widest gap between motor and load.
 :::step Acceleration at each speed
 $(T - T_L)/J$: the larger the motor torque, the larger the acceleration
 :::step O-Q-R-S
@@ -140,6 +149,7 @@ jump at once to maximum torque Q, accelerate at maximum torque along Q-R, then a
 O-P-S uses a smaller torque; O-E-S needs speed with zero torque (impossible: it cannot accelerate at all); O-F-S follows the load line, where $T = T_L$ and the acceleration is zero
 :::answer
 **O-Q-R-S.** The time is $J\int d\omega/(T - T_L)$: a large gap everywhere means a short time.
+:::remember **Largest T all the way = quickest.**
 ```
 
 ### Energy during a speed change
@@ -159,6 +169,7 @@ For a constant load torque the second part is $T_L \times$ (angle turned) $= T_L
 A 4-pole induction motor with inertia 0.1 kg m² drives a constant load torque of 2 N m. Its speed is raised in a straight line from 1000 rpm to 1500 rpm in 4 s. Losses in the motor are neglected.
 :::find
 The energy consumed by the motor during the speed change, to the nearest joule.
+:::idea Two bills: speeding up the mass, and moving the load meanwhile.
 :::step Speeds in rad/s
 $\omega_1 = 1000 \times 2\pi/60 = 104.72$; $\omega_2 = 1500 \times 2\pi/60 = 157.08$
 :::step Squares
@@ -175,6 +186,7 @@ $2 \times 523.6 = 1047.2$ J
 $685.4 + 1047.2 = 1732.6$ J
 :::answer
 **About 1733 J.** The number of poles is not needed: the speeds are given in rpm already. Forgetting the load work gives only 685 J.
+:::remember **E = ½J(ω₂² − ω₁²) + T_L·ω_avg·t.**
 ```
 
 ### Referring a load through gears
@@ -195,6 +207,7 @@ A big, heavy load behind a large gear ratio looks small to the motor.
 A motor ($J_m = 0.2$ kg m²) drives a load ($J_L = 10$ kg m², $T_L = 50$ N m) through a 10 : 1 reduction gear of efficiency 0.9 (the motor turns 10 times faster).
 :::find
 The total inertia and load torque seen by the motor.
+:::idea Behind a gear the slow load looks light to the motor.
 :::step Load inertia referred, $J_L/n^2$
 $10 \div 100 = 0.1$ kg m²
 :::step Total inertia
@@ -203,6 +216,7 @@ $0.2 + 0.1 = 0.3$ kg m²
 $50 \div (10 \times 0.9) = 5.56$ N m
 :::answer
 **$J_{eq} = 0.3$ kg m², $T_{L,eq} \approx 5.6$ N m.** Sense check: the 10 kg m² load counts only as 0.1 kg m², because inertia falls as the **square** of the ratio.
+:::remember **J/n², T/(nη).**
 ```
 
 ## What the load asks for: load torque types
@@ -227,12 +241,14 @@ Two more effects add to every load: **Coulomb friction** (a constant dry frictio
 An electric motor with constant output power.
 :::find
 The shape of its torque-speed characteristic.
+:::idea The product stays the same, so one falls as the other rises.
 :::step Constant power
 $T\omega = P$, a constant
 :::step So
 $T = P/\omega$: torque falls as speed rises, and torque × speed stays fixed
 :::answer
 **A rectangular hyperbola.** (A dc series motor, and a dc motor with field weakening, come close to it.)
+:::remember **T = P/ω: hyperbola.**
 ```
 
 ```example Worked example 9: fan power at reduced speed
@@ -240,12 +256,14 @@ $T = P/\omega$: torque falls as speed rises, and torque × speed stays fixed
 A fan takes 8 kW at its full speed.
 :::find
 Its power at half speed.
+:::idea A fan at half speed needs a quarter of the torque, and at half the speed.
 :::step Torque of a fan
 $T \propto \omega^2$, so at half speed the torque is $\tfrac14$
 :::step Power $= T\omega$
 $\tfrac14 \times \tfrac12 = \tfrac18$ of full power
 :::answer
 **1 kW.** This cube law is why slowing fans and pumps with a drive (instead of throttling them with a valve) saves so much energy.
+:::remember **P ∝ N³: ⅛.**
 ```
 
 ## The four quadrants of operation
@@ -274,12 +292,14 @@ The hoist is the classic case. Raising: the motor turns forward and pushes up (q
 (a) A crane lowers a heavy load at a steady speed. (b) An electric train coasts down a slope while its motors hold the speed down.
 :::find
 The quadrant of each, taking hoisting up and forward travel as positive speed.
+:::idea Ask two things: which way does it turn, and which way does the motor push?
 :::step (a)
 speed downward (−); motor torque upward to hold the load (+); signs opposite, so braking
 :::step (b)
 speed forward (+); motor torque backward (−); braking
 :::answer
 **(a) Quadrant IV (reverse braking); (b) quadrant II (forward braking).** In both, the energy can be sent back to the supply (regenerative braking) if the converter allows it.
+:::remember **I drives, II brakes forward, III drives back, IV brakes backward.**
 ```
 
 ## How the exam asks it

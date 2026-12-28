@@ -32,6 +32,7 @@ It is smaller (worse) for higher frequency, lower resistivity and higher permeab
 Find the skin depth in aluminium ($\given{\rho = 2.8\times10^{-8}\ \Omega\text{m}}$, non-magnetic so $\mu = \mu_0$) at $\given{50\ \text{Hz}}$.
 :::given $\rho = 2.8\times10^{-8}$ Ω m, $\mu_0 = 4\pi\times10^{-7}$ H/m, $\omega = 314.16$ rad/s
 :::find $\delta$
+:::idea AC does not like the middle of a wire; it stays in the skin.
 :::step $\omega\mu_0$
 $314.16 \times 1.2566\times10^{-6} = 3.948\times10^{-4}$
 :::step $\fx{\delta = \sqrt{2\rho / (\omega\mu)}}$
@@ -39,6 +40,7 @@ $\sqrt{5.6\times10^{-8} \div 3.948\times10^{-4}} = \sqrt{1.418\times10^{-4}}$
 :::step Work it out
 $0.0119$ m
 :::answer $\ans{\delta \approx 12\ \text{mm}}$ (copper, with its lower resistivity, gives about 9.3 mm)
+:::remember **δ = √(2ρ/ωμ): about 9 mm in copper, 12 mm in aluminium.**
 ```
 
 This number explains the practice. A conductor of radius well under 12 mm uses nearly all its area at 50 Hz, so skin effect hardly matters. A very fat conductor would waste its centre, so large conductors are **stranded** or hollow, and ACSR puts its steel (which carries little current anyway) right at the centre where the current would not go. Nearby conductors also push the current to one side (**proximity effect**), for the same reason.
@@ -112,6 +114,7 @@ $$\fx{L_{loop} = 4\times10^{-7}\ln\frac{D}{r'}}\ \text{H/m}$$
 A single-phase line is $\given{10\ \text{km}}$ long. The conductors are $\given{1\ \text{cm}}$ in diameter and $\given{1.5\ \text{m}}$ apart. Find the loop inductance.
 :::given $r = 0.5$ cm, $D = 150$ cm, length $10^4$ m
 :::find $L_{loop}$
+:::idea The field between the two wires grows with their distance. The wire counts with a slightly smaller radius, for the flux inside it.
 :::step $\fx{r' = 0.7788r}$
 $0.7788 \times 0.5 = 0.389$ cm
 :::step $\ln(D/r')$
@@ -121,6 +124,7 @@ $4\times10^{-7} \times 5.955 = 2.38\times10^{-6}$ H/m
 :::step Multiply by the length
 $2.38\times10^{-6} \times 10^4 = 0.0238$ H
 :::answer $\ans{23.8\ \text{mH}}$
+:::remember **Loop: 4·10⁻⁷ ln(D/r′), r′ = 0.7788r.**
 ```
 
 ## Three-phase line, equal spacing
@@ -163,6 +167,7 @@ $$\fx{D_{eq} = \sqrt[3]{D_{ab}D_{bc}D_{ca}}}, \qquad L = 2\times10^{-7}\ln\frac{
 A transposed 3-phase, 50 Hz line has conductors of radius $\given{1\ \text{cm}}$ with spacings $\given{2\ \text{m}}$, $\given{2.5\ \text{m}}$ and $\given{4.5\ \text{m}}$. Find the inductance and the reactance per km per phase.
 :::given $r = 1$ cm; spacings 2, 2.5, 4.5 m
 :::find $L$ and $X$ per km
+:::idea The wires change places along the way, so each sees the same average distance.
 :::step $\fx{D_{eq} = \sqrt[3]{D_{ab}D_{bc}D_{ca}}}$
 $\sqrt[3]{2 \times 2.5 \times 4.5} = \sqrt[3]{22.5} = 2.823$ m
 :::step $r' = 0.7788$ cm; ratio $D_{eq}/r'$
@@ -172,6 +177,7 @@ $2\times10^{-7} \times 5.893 \times 1000 = 1.18\times10^{-3}$ H
 :::step $X = \omega L$
 $314.16 \times 1.18\times10^{-3} = 0.37$ Ω
 :::answer $\ans{L = 1.18\ \text{mH/km},\ X = 0.37\ \Omega\text{/km per phase}}$, the typical figures for an overhead line
+:::remember **D_eq = ³√(D₁D₂D₃), L = 2·10⁻⁷ ln(D_eq/r′).**
 ```
 
 **Why L changes so slowly.** Spacing enters only through a logarithm. If the spacings in this example were all doubled, $\ln(D_{eq}/r')$ would go from 5.893 to $5.893 + \ln 2 = 6.586$: the inductance rises by only about 12 % for twice the spacing. That is why almost every overhead line, from 33 kV to 400 kV, ends up near 1 mH/km.

@@ -51,6 +51,7 @@ A transmission line of a few hundred kilometres is different. It covers a real p
 A circuit works at $\given{f = 1\ \text{MHz}}$ (a radio frequency). $c = 3\times10^8$ m/s.
 :::find
 The wavelength, and whether a 2 m long cable in this circuit can be treated as lumped.
+:::idea A signal needs time to run along a cable. If the cable is tiny against one wavelength, both ends feel the same thing at the same moment, and KCL and KVL may be used. So find the wavelength and compare.
 :::step Wavelength $\lambda = c/f$
 $\lambda = \dfrac{3\times10^8}{1\times10^6}$
 :::step Divide the powers of ten
@@ -60,6 +61,7 @@ $\dfrac{2}{300} \approx 0.007$, less than 1 % of a wavelength
 :::answer
 $\ans{\lambda = 300\ \text{m}}$, so a 2 m cable is still "small" and can be lumped.
 Sense check: at 50 Hz the wavelength is 6000 km; 1 MHz is 20 000 times higher, so the wavelength is 20 000 times shorter: $6000\ \text{km}\div20\,000 = 0.3$ km $= 300$ m ✓.
+:::remember **Under a tenth of a wavelength: treat it as "small".**
 ```
 
 ## Charge
@@ -79,6 +81,7 @@ One electron's charge is extremely small. How many electrons make one coulomb? D
 Charge of one electron $= \given{1.602\times10^{-19}\ \text{C}}$ (size only).
 :::find
 The number of electrons in $1$ C.
+:::idea How many ₹5 coins make ₹100? Total divided by one coin. Here the "coin" is the tiny charge of one electron.
 :::step Number $=$ total charge $\div$ charge of one
 $n = \dfrac{1}{1.602\times10^{-19}}$
 :::step Split it: $\dfrac{1}{1.602}\times10^{19}$
@@ -87,6 +90,7 @@ $\dfrac{1}{1.602} = 0.624$
 $n = 0.624\times10^{19} = 6.24\times10^{18}$
 :::answer
 $\ans{1\ \text{C} \approx 6.24\times10^{18}\ \text{electrons}}$: about six million million million electrons.
+:::remember **1 C = 6.24 · 10¹⁸ electrons.**
 ```
 
 The most important fact about charge is this:
@@ -137,12 +141,14 @@ This one idea solves many exam questions on capacitors, because a capacitor stor
 A current of $\given{2\ \text{mA}}$ flows for $\given{30\ \text{s}}$.
 :::find
 The charge that passes.
+:::idea Current is how much charge passes each second, like litres per second from a tap. Steady flow: just rate × time.
 :::step The graph is a rectangle: charge $=$ height $\times$ width
 $q = 2\times10^{-3}\times30$
 :::step Multiply
 $q = 60\times10^{-3} = 0.06$ C
 :::answer
 $\ans{q = 0.06\ \text{C} = 60\ \text{mC}}$. Unit trick: mA × s gives mC directly, so $2\times30 = 60$ mC ✓.
+:::remember **mA · s = mC. Area under the i graph = charge.**
 ```
 
 ```example A current that rises as a straight line
@@ -150,6 +156,7 @@ $\ans{q = 0.06\ \text{C} = 60\ \text{mC}}$. Unit trick: mA × s gives mC directl
 A current rises in a straight line from $0$ to $\given{6\ \text{mA}}$ in $\given{3\ \mu\text{s}}$.
 :::find
 The charge that passes in these 3 µs.
+:::idea The tap is opened slowly. On average it was half open, so take half of the end value times the time: the area of the triangle.
 :::step The graph is a triangle: area $= \tfrac12\times\text{base}\times\text{height}$
 $q = \tfrac12\times(3\times10^{-6})\times(6\times10^{-3})$
 :::step Multiply the numbers: $\tfrac12\times3\times6$
@@ -158,6 +165,7 @@ $9$
 $10^{-9}$
 :::answer
 $\ans{q = 9\times10^{-9}\ \text{C} = 9\ \text{nC}}$. Unit trick: µs × mA gives nC, and $\tfrac12\times3\times6 = 9$ ✓.
+:::remember **Straight rise from 0: half of base × height.**
 ```
 
 ```example A current that changes direction
@@ -165,6 +173,7 @@ $\ans{q = 9\times10^{-9}\ \text{C} = 9\ \text{nC}}$. Unit trick: µs × mA gives
 $\given{i = +4\ \text{A}}$ for $0 < t < 2$ s, then $\given{i = -2\ \text{A}}$ for $2 < t < 5$ s.
 :::find
 The net charge that has passed at $t = 5$ s.
+:::idea First water flows into the bucket, then some flows back out. What counts is what is left in it: areas below the axis are taken away.
 :::step Area of the first part (above the axis)
 $4\times2 = +8$ C
 :::step Width of the second part
@@ -175,6 +184,7 @@ $-2\times3 = -6$ C
 $8 + (-6) = 2$ C
 :::answer
 $\ans{q = +2\ \text{C}}$. 8 C went one way, then 6 C came back, so 2 C is the net transfer.
+:::remember **Below the axis: minus.**
 ```
 
 ### Direction of current
@@ -212,12 +222,14 @@ For a fixed voltage, this means: energy $w = v\times q$.
 A $\given{6\ \text{V}}$ battery pushes $\given{0.5\ \text{C}}$ of charge through a lamp.
 :::find
 The energy given to the lamp.
+:::idea A volt tells how much work each coulomb carries. So work = volts × coulombs.
 :::step Each coulomb carries 6 J (that is what 6 V means), so $w = v\times q$
 $w = 6\times0.5$
 :::step Multiply
 $w = 3$ J
 :::answer
 $\ans{w = 3\ \text{J}}$. Sense check: half a coulomb gets half of 6 J ✓.
+:::remember **1 V = 1 J for each C.**
 ```
 
 ### Voltage is always between two points
@@ -236,6 +248,7 @@ The + sign marks the point we assume to be higher. If the answer comes out negat
 $\given{v_a = 5\ \text{V}}$, $\given{v_b = 0}$, $\given{v_c = 3\ \text{V}}$ (all measured from the same reference).
 :::find
 $v_{ab}$, $v_{ac}$, $v_{cb}$ and $v_{ba}$.
+:::idea A voltage is always a **difference** between two points, like the height between two floors. $v_{ab}$ asks: how much higher is a than b?
 :::step $v_{ab} = v_a - v_b$
 $5 - 0 = 5$ V
 :::step $v_{ac} = v_a - v_c$
@@ -246,6 +259,7 @@ $3 - 0 = 3$ V
 $-5$ V
 :::answer
 $\ans{v_{ab} = 5,\ v_{ac} = 2,\ v_{cb} = 3,\ v_{ba} = -5}$ (all in volts). Check: going from $a$ to $c$ and then from $c$ to $b$ adds up: $v_{ac} + v_{cb} = 2 + 3 = 5 = v_{ab}$ ✓.
+:::remember **First letter minus second. Swap letters, swap sign.**
 ```
 
 That last check is worth noticing: the voltage from $a$ to $b$ is the same whichever way you go, because each point has only one "height". This is the seed of **Kirchhoff's Voltage Law** (lesson 10).

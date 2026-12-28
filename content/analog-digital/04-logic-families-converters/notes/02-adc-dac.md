@@ -18,12 +18,14 @@ Percentage resolution $= \dfrac{1}{2^n - 1}\times100\%$.
 4-bit DAC, step 0.5 V; input 1011.
 :::find
 Output.
+:::idea The bits say how many steps.
 :::step Decimal value of 1011
 $11$
 :::step $V_o = 11\times0.5$
 $5.5$ V
 :::answer
 **5.5 V.**
+:::remember **V = number × step.**
 ```
 
 ## Analog-to-digital converters (ADC)
@@ -40,6 +42,7 @@ $5.5$ V
 8-bit SAR, $V_{ref} = 5$ V, input 3.5 V.
 :::find
 Register after 3 clock pulses.
+:::idea Like weighing with halves: put the largest weight on; too heavy, take it off; then the next half.
 :::step Clock 1: try MSB (2.5 V); 2.5 ≤ 3.5
 keep: 1
 :::step Clock 2: try 2.5 + 1.25 = 3.75 V; 3.75 > 3.5
@@ -48,6 +51,7 @@ clear: 0
 keep: 1
 :::answer
 **1010 0000** after the 3rd clock (5 more clocks to finish).
+:::remember **SAR: one bit per clock, MSB first.**
 ```
 
 ```example Effect of input on conversion time
@@ -55,12 +59,14 @@ keep: 1
 8-bit single-slope ADC takes $T_A$ and an 8-bit SAR takes $T_B$ for a 5 V input. Input reduced to 2.5 V.
 :::find
 New times.
+:::idea The slope climbs until it meets the input, so a small input is quick. The SAR asks all 8 questions always.
 :::step Single-slope: time ∝ input
 $T_A/2$
 :::step SAR: always 8 clocks
 $T_B$
 :::answer
 **$T_A/2$ and $T_B$.**
+:::remember **Slope: time ∝ input. SAR: n clocks. Flash: 1.**
 ```
 
 ```remember

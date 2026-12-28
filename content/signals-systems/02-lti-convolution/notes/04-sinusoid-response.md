@@ -55,6 +55,7 @@ For a causal system ($h = 0$ for $\tau < 0$) the integral runs from 0: it is the
 $h(t) = e^{-2t}u(t)$ (the system $y' + 2y = x$). Input $x(t) = e^{t}$, running for all time.
 :::find
 The output.
+:::idea An exponential goes through and only changes in size.
 :::step $H(s) = \int_0^\infty e^{-2\tau}e^{-s\tau}\,d\tau$ with $s = 1$
 $H(1) = \displaystyle\int_0^\infty e^{-3\tau}\,d\tau$
 :::step Integrate
@@ -64,6 +65,7 @@ $y(t) = \dfrac13 e^{t}$
 :::answer
 $\ans{y(t) = \tfrac13 e^{t}}$: the same exponential, one third as big.
 Check in the equation: $y' + 2y = \tfrac13e^{t} + \tfrac23e^{t} = e^{t} = x$ ✓.
+:::remember **e^(st) → H(s)e^(st).**
 ```
 
 The same holds in discrete time. For $x[n] = z^n$ ($z$ a constant, possibly complex), $y[n] = \sum_k h[k]\,z^{n - k} = z^n\sum_k h[k]\,z^{-k} = H(z)\,z^n$. So **$z^n$ is an eigen-signal of every discrete LTI system.**
@@ -100,6 +102,7 @@ $$H(j\omega) = \int_{-\infty}^{\infty} h(\tau)\,e^{-j\omega\tau}\,d\tau$$
 $h(t) = e^{-at}u(t)$ with $a > 0$.
 :::find
 $H(j\omega)$, and its gain and phase at $\omega = a$.
+:::idea For a sine put s = jω.
 :::step Definition with the causal limits
 $H(j\omega) = \displaystyle\int_0^\infty e^{-a\tau}e^{-j\omega\tau}\,d\tau = \int_0^\infty e^{-(a + j\omega)\tau}\,d\tau$
 :::step Integrate (the term at $\infty$ is 0 because $a > 0$)
@@ -112,6 +115,7 @@ $\angle H = -\tan^{-1}\dfrac{\omega}{a}$
 $|H| = \dfrac{1}{\sqrt{2}\,a} = \dfrac{0.707}{a}$, $\angle H = -\tan^{-1}1 = -45^\circ$
 :::answer
 $\ans{H(j\omega) = \dfrac{1}{a + j\omega}}$. At $\omega = a$ the gain has fallen to 0.707 of its zero-frequency value $1/a$, and the output lags by $45^\circ$.
+:::remember **1/(a + jω): at ω = a 0.707 and −45°.**
 ```
 
 ![Gain (top) and phase (bottom) of H(jω) = 1/(1 + jω): slow signals pass at full size; fast ones are cut down and lag by up to 90°](fig:ss2-h-mag-phase)
@@ -150,6 +154,7 @@ Same frequency. Amplitude multiplied by $|H(j\omega_0)|$. Phase increased by $\a
 $\dfrac{dy}{dt} + y = x(t)$ (so $H(j\omega) = \dfrac{1}{1 + j\omega}$). Input $x(t) = 2\cos t$.
 :::find
 The steady-state output.
+:::idea Size times |H|, angle plus ∠H.
 :::step $\omega_0 = 1$; $H(j1) = \dfrac{1}{1 + j}$. Size of $1 + j$: $\sqrt{1^2 + 1^2}$
 $\sqrt2 = 1.414$
 :::step Gain
@@ -161,6 +166,7 @@ $1.414$
 :::answer
 $\ans{y(t) = 1.414\cos(t - 45^\circ)}$.
 Check in the equation: $1.414\cos(t - 45^\circ) = 1.414(0.707\cos t + 0.707\sin t) = \cos t + \sin t$. Then $y' = -\sin t + \cos t$, and $y' + y = 2\cos t$ ✓.
+:::remember **Same frequency always.**
 ```
 
 ### What "steady state" means here
@@ -205,6 +211,7 @@ Both are eigen-signals, with the **same** eigenvalue $H(j\omega_0)$.
 $h(t) = e^{-|t|}$ (real and even). Inputs $\cos 2t$ and $\sin 2t$.
 :::find
 Are they eigen-signals? With what eigenvalue?
+:::idea A symmetric h has a real H: it scales, but does not shift.
 :::step Right half: $\int_0^\infty e^{-\tau}e^{-j\omega\tau}\,d\tau$ (the first-order result above, with $a = 1$)
 $\dfrac{1}{1 + j\omega}$
 :::step Left half: $\int_{-\infty}^0 e^{\tau}e^{-j\omega\tau}\,d\tau$, the mirror image
@@ -215,6 +222,7 @@ $\dfrac{2}{1 + \omega^2}$, a real number
 $H(j2) = \dfrac{2}{1 + 4} = 0.4$
 :::answer
 $\cos 2t \to 0.4\cos2t$ and $\sin 2t \to 0.4\sin 2t$. $\ans{\text{Both are eigen-signals, with the same eigenvalue 0.4.}}$ (The system is non-causal, as an even $h$ must be, but it is LTI and stable, which is all the eigen-signal rule needs.)
+:::remember **h real and even → H real.** Both keep their form.
 ```
 
 If instead $h$ is real and **odd**, the cosine integral vanishes and $H(j\omega)$ is purely imaginary: a phase of $\pm90^\circ$. Then $\cos\omega_0 t$ comes out as a multiple of $\sin\omega_0 t$, so neither is an eigen-signal.
@@ -248,6 +256,7 @@ This is what a **filter** is: a system whose gain is large at the frequencies we
 $H(j\omega) = \dfrac{1}{1 + j\omega}$. Input $x(t) = 1 + \cos t + \cos 10t$.
 :::find
 The steady-state output.
+:::idea Each tone goes through on its own; the fast ones come out small.
 :::step DC term ($\omega = 0$): $H(0) = 1$
 $1\times1 = 1$
 :::step $\omega = 1$: gain $\dfrac{1}{\sqrt2} = 0.707$, phase $-\tan^{-1}1$
@@ -260,6 +269,7 @@ $-84.3^\circ$
 $y = 1 + 0.707\cos(t - 45^\circ) + 0.0995\cos(10t - 84.3^\circ)$
 :::answer
 $\ans{y(t) = 1 + 0.707\cos(t - 45^\circ) + 0.0995\cos(10t - 84.3^\circ)}$. The fast wiggle at 10 rad/s is cut to a tenth; the DC passes untouched. A low-pass system **smooths**.
+:::remember **DC: H(0). Then add.**
 ```
 
 ![Spectrum before (blue lines) and after (red lines) the low-pass gain curve: the line at ω = 10 is almost removed](fig:ss2-filter-sum)
@@ -269,6 +279,7 @@ $\ans{y(t) = 1 + 0.707\cos(t - 45^\circ) + 0.0995\cos(10t - 84.3^\circ)}$. The f
 An ideal band-pass filter passes $18$ Hz $< |f| < 22$ Hz with gain 0.5 and zero phase, and blocks every other frequency completely. Input: $x(t) = \cos(2\pi6t) + \cos(2\pi12t) + \cos(2\pi19t) + \cos(2\pi24t)$.
 :::find
 The output.
+:::idea The filter is a gate: in or out.
 :::step Frequencies present ($\omega = 2\pi f$, so read $f$ straight off)
 6, 12, 19, 24 Hz
 :::step Which lie inside 18 to 22 Hz?
@@ -277,6 +288,7 @@ only 19 Hz
 $0.5\cos(2\pi19t)$
 :::answer
 $\ans{y(t) = 0.5\cos(2\pi\,19\,t)}$. (In Chapter 4 you will see that an impulse response of the form "sinc pulse × $\cos(2\pi f_c t)$" has exactly such a rectangular band-pass $H$, centred on $f_c$. Exam questions give $h(t)$ in that form; the work is to find the band and then keep only the tones inside it.)
+:::remember **Compare each f with the pass band.**
 ```
 
 ```example A frequency that is blocked
@@ -284,6 +296,7 @@ $\ans{y(t) = 0.5\cos(2\pi\,19\,t)}$. (In Chapter 4 you will see that an impulse 
 $H(s) = \dfrac{s^2 + 4}{(s + 1)(s + 2)}$. Input $x(t) = 3\sin2t$.
 :::find
 The steady-state output.
+:::idea A zero exactly at jω blocks this tone.
 :::step Poles at $-1$ and $-2$, both in the left half: stable, so a steady state exists
 stable
 :::step Put $s = j2$ in the numerator: $(j2)^2 + 4$
@@ -292,6 +305,7 @@ $-4 + 4 = 0$
 output $= 3\times0 = 0$
 :::answer
 $\ans{y_{ss}(t) = 0}$. A zero sitting on the $j\omega$ axis at $\pm j2$ **blocks** the frequency 2 rad/s completely: this is a **notch** filter.
+:::remember **s² + 4: 2 rad/s gone.**
 ```
 
 ### The same in discrete time
@@ -303,6 +317,7 @@ For a discrete LTI system, $e^{j\Omega n}$ (with $\Omega$ in radians per sample)
 $y[n] = \tfrac12(x[n] + x[n - 1])$, that is $h[0] = h[1] = \tfrac12$.
 :::find
 The output for (a) $x[n] = 1$, (b) $x[n] = (-1)^n$, (c) $x[n] = \cos(\pi n/2)$.
+:::idea The mean of two neighbours keeps the slow and kills +1, −1, +1.
 :::step Eigenvalue: put $x[n] = e^{j\Omega n}$; then $x[n-1] = e^{-j\Omega}e^{j\Omega n}$
 $H(e^{j\Omega}) = \tfrac12 + \tfrac12e^{-j\Omega}$
 :::step (a) $x = 1$ is $\Omega = 0$: $H = \tfrac12 + \tfrac12$
@@ -316,6 +331,7 @@ $-45^\circ$
 :::answer
 (a) $\ans{1}$; (b) $\ans{0}$; (c) $\ans{0.707\cos(\pi n/2 - 45^\circ)}$.
 Check (b) directly: $\tfrac12\big((-1)^n + (-1)^{n-1}\big) = 0$, since neighbouring samples are equal and opposite ✓. Check (c) at $n = 0$: $\tfrac12(\cos0 + \cos(-\pi/2)) = \tfrac12(1 + 0) = 0.5$, and $0.707\cos(-45^\circ) = 0.5$ ✓.
+:::remember **Ω = π is the fastest discrete signal.**
 ```
 
 ```watchout

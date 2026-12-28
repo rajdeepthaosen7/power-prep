@@ -17,10 +17,12 @@ A MOD-$N$ counter divides the clock frequency by $N$: $f_{out} = f_{clk}/N$.
 Three identical MOD-5 counters in cascade.
 :::find
 Overall modulus.
+:::idea The second counter moves once for each full round of the first.
 :::step Moduli multiply
 $5\times5\times5$
 :::answer
 **MOD-125.**
+:::remember **Cascade: moduli multiply.**
 ```
 
 ## Asynchronous (ripple) counter
@@ -37,12 +39,14 @@ $$f_{max} = \frac{1}{n\,t_{pd}}$$
 4-stage ripple counter; each flip-flop delay 20 ns.
 :::find
 Maximum clock frequency.
+:::idea The carry runs from stage to stage, like falling dominoes. The next clock must wait.
 :::step Total delay $= 4\times20$
 $80$ ns
 :::step $f_{max} = 1/80$ ns
 $12.5$ MHz
 :::answer
 **12.5 MHz.**
+:::remember **f_max = 1/(n·t).** Synchronous: only one delay.
 ```
 
 ![A 3-bit ripple counter counting 0 to 7](fig:ad3-ripple)
@@ -58,12 +62,14 @@ All flip-flops share the same clock, so they switch together. Faster ($f_{max}$ 
 16-bit synchronous up-counter; the two MSBs are ORed to give Y; Y is high for 24 ms in each period.
 :::find
 Clock frequency.
+:::idea The two highest bits are both 0 only in the first quarter of the count.
 :::step Y = 0 only when both MSBs are 0: first quarter of the count. Y high for
 $\tfrac34\times2^{16} = 49\,152$ clock periods
 :::step $49152\,T = 24$ ms → $f = 49152/0.024$
 $2.048\times10^6$ Hz
 :::answer
 **$f_{CLK} \approx 2.05$ MHz.**
+:::remember **Y high: ¾ of 2¹⁶ clocks.**
 ```
 
 ## Shift registers
@@ -94,12 +100,14 @@ A sequence detector watches a serial input and outputs 1 when a given pattern ap
 Input bits 1,1,0,1,0,0,1,1,0,1,0,1,1,0; output after each group of 3 bits (12 outputs).
 :::find
 Output sequence.
+:::idea Slide a window of three bits over the stream. A 1 can end one hit and begin the next.
 :::step 3-bit windows
 110, 101, 010, 100, 001, 011, 110, 101, 010, 101, 011, 110
 :::step Output 1 for each 101
 0,1,0,0,0,0,0,1,0,1,0,0
 :::answer
 **0,1,0,0,0,0,0,1,0,1,0,0** (three detections; the last two overlap).
+:::remember **Overlap: do not start afresh after a hit.**
 ```
 
 ```remember

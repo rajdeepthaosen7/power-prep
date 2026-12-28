@@ -28,6 +28,7 @@
 Inside a dielectric with $\varepsilon_r = 2$, $\vec E = 3r\,\vec a_r + \dfrac{5}{r}\vec a_\phi$ V/m (cylindrical). Find the volume charge density.
 :::given $\given{\varepsilon_r = 2},\ \given{E_r = 3r},\ \given{E_\phi = 5/r},\ \given{E_z = 0}$
 :::find $\rho_v$
+:::idea Where field lines begin, there is charge. The divergence of D counts them.
 :::step Cylindrical divergence.
 $\nabla \cdot \vec E = \dfrac{1}{r}\dfrac{\partial}{\partial r}(r \cdot 3r) + \dfrac{1}{r}\dfrac{\partial}{\partial \phi}\left(\dfrac{5}{r}\right) + 0$
 :::step Work each term; $E_\phi$ does not depend on $\phi$.
@@ -35,6 +36,7 @@ $= \dfrac{6r}{r} + 0 = 6$
 :::step $\rho_v = \varepsilon_0\varepsilon_r\,\nabla \cdot \vec E$.
 $\rho_v = 2\varepsilon_0 \times 6$
 :::answer $\ans{\rho_v = 12\varepsilon_0\ \text{C/m}^3}$
+:::remember **ρ = div D. In a cylinder: (1/r)·d(rE_r)/dr.**
 ```
 
 ## Using Gauss's law: sphere, line and sheet
@@ -55,6 +57,7 @@ Pick a closed "Gaussian surface" on which $D$ is the same everywhere and points 
 A solid insulating sphere of radius $R$ carries total charge $Q$ spread uniformly. Find $E$ at radius $r < R$.
 :::given $\given{Q},\ \given{R},\ \given{r < R}$
 :::find $E(r)$
+:::idea Only the charge **inside** your ball counts. It grows with r³, the surface only with r².
 :::step Charge per unit volume.
 $\rho_v = \dfrac{Q}{\tfrac{4}{3}\pi R^3}$
 :::step Charge inside the Gaussian sphere of radius $r$.
@@ -62,17 +65,20 @@ $Q_{\text{enc}} = \rho_v \cdot \tfrac{4}{3}\pi r^3 = Q\dfrac{r^3}{R^3}$
 :::step Gauss: $\varepsilon_0E \cdot 4\pi r^2 = Q_{\text{enc}}$.
 $E = \dfrac{Qr^3/R^3}{4\pi\varepsilon_0 r^2}$
 :::answer $\ans{E = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Qr}{R^3}}$ (zero at the centre, largest at the surface)
+:::remember **Inside E ∝ r, outside 1/r².**
 ```
 
 ```example Worked example 3: flux through a plane
 Charges of 10 μC and 20 μC lie in the plane $z = 0$. Find the total electric flux through the plane $z = -2$.
 :::given $\given{Q_1 = 10\ \mu\text{C}},\ \given{Q_2 = 20\ \mu\text{C}}$, both in $z = 0$
 :::find flux through $z = -2$
+:::idea Each charge sends half its lines up and half down. An endless plane below catches all of the lower half.
 :::step Each charge sends its flux equally up and down; all the downward half crosses the infinite plane $z = -2$.
 $\psi = \tfrac{1}{2}(Q_1 + Q_2)$
 :::step Add.
 $\psi = \tfrac{1}{2}(30\ \mu\text{C})$
 :::answer $\ans{\psi = 15\ \mu\text{C}}$
+:::remember **Infinite plane: half the charge, wherever it lies.**
 ```
 
 ![Choosing the Gaussian surface for a point, a line and a sheet of charge](fig:em1-gauss)

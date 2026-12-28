@@ -22,23 +22,29 @@ A partial differential equation has an unknown that depends on two or more varia
 Name each: (a) $u_t = 4u_{xx}$ (b) $u_{tt} = 9u_{xx}$ (c) $u_{xx} + u_{yy} = 0$ (d) $u_{xx} + u_{yy} = xy$
 :::given look at the time derivative and the right side
 :::find the names
+:::idea Count the time derivatives.
 :::step (a) one $t$-derivative: heat. (b) two: wave. (c) no time, zero: Laplace. (d) no time, a source: Poisson.
 :::answer $\ans{\text{heat, wave, Laplace, Poisson}}$
+:::remember **One: heat. Two: wave. None: Laplace; with a source: Poisson.**
 ```
 
 ```example Worked example 2: classify by $B^2 - 4AC$
 Classify (a) $u_{xx} + 4u_{xy} + 4u_{yy} = 0$ (b) $u_{xx} - u_{yy} = 0$ (c) $u_{xx} + u_{yy} = 0$.
 :::given (a) $A = 1, B = 4, C = 4$ (b) $A = 1, B = 0, C = -1$ (c) $A = 1, B = 0, C = 1$
 :::find $B^2 - 4AC$ for each
+:::idea The same test as for conic sections.
 :::step (a) $16 - 16 = 0$ (b) $0 + 4 = 4$ (c) $0 - 4 = -4$.
 :::answer $\ans{\text{parabolic, hyperbolic, elliptic}}$
+:::remember **B² − 4AC: < 0 elliptic, = 0 parabolic, > 0 hyperbolic.**
 ```
 
 ```example Worked example 3: is it harmonic?
 Does $u = e^{x}\cos y$ satisfy Laplace's equation?
 :::given $u_{xx} = e^{x}\cos y$ and $u_{yy} = -e^{x}\cos y$
 :::find $u_{xx} + u_{yy}$
+:::idea Harmonic: the bends in x and y cancel.
 :::answer $\ans{0}$, so yes, $u$ is harmonic.
+:::remember **u_xx + u_yy = 0.**
 ```
 
 ## Separation of variables
@@ -55,16 +61,20 @@ Does $u = e^{x}\cos y$ satisfy Laplace's equation?
 Solve $u_t = u_{xx}$ for $0 < x < \pi$ with $u(0, t) = u(\pi, t) = 0$ and $u(x, 0) = 3\sin x$. Find $u(\pi/2, 1)$.
 :::given $L = \pi$, $c = 1$; the start is one sine term with $n = 1$
 :::find $u(x, t)$
+:::idea A sine keeps its form and only gets smaller.
 :::step $u = 3\sin x\,e^{-t}$.
 At $x = \pi/2$, $t = 1$: $3 \times 1 \times e^{-1}$.
 :::answer $\ans{u(\pi/2, 1) = 3/e \approx 1.10}$
+:::remember **e^(−c²(nπ/L)²t).** Short waves die first.
 ```
 
 ```example Worked example 5: a vibrating string
 Solve $u_{tt} = 4u_{xx}$ for $0 < x < \pi$ with ends fixed, $u(x, 0) = \sin x$ and $u_t(x, 0) = 0$.
 :::given $c = 2$, $L = \pi$; one term with $n = 1$; zero starting speed, so no sine-in-time part
 :::find $u(x, t)$
+:::idea A string swings in place.
 :::answer $\ans{u = \sin x\cos 2t}$
+:::remember **sin(nπx/L)·cos(cnπt/L).**
 ```
 
 ```remember

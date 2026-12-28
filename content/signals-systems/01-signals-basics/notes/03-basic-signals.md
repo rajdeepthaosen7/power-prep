@@ -115,16 +115,19 @@ With symbols (for $a > 0$): in $\int\delta(at)\,dt$ put $\tau = at$, so $dt = d\
 Find $\displaystyle\int_{-\infty}^{\infty} (t^2 + 3)\,\delta(t - 2)\,dt$.
 :::given $x(t) = t^2 + 3$, impulse at $t_0 = \given{2}$
 :::find the value of the integral
+:::idea The impulse is a pinprick: it only picks the value where it stands.
 :::step Sifting: the integral equals $x(t_0)$. $\fx{\int x(t)\delta(t - t_0)dt = x(t_0)}$
 $x(2) = 2^2 + 3$
 $= 4 + 3 = 7$
 :::answer $\ans{7}$
+:::remember **∫x(t)δ(t − t₀)dt = x(t₀).**
 ```
 
 ```example Worked example 2: impulse with a scaled time
 Find $\displaystyle\int_{-\infty}^{\infty} e^{-t}\,\delta(2t - 4)\,dt$.
 :::given $\delta(2t - 4)$, $x(t) = e^{-t}$
 :::find the value of the integral
+:::idea Squeezed time makes the impulse's area smaller.
 :::step Take the 2 out of the bracket.
 $2t - 4 = 2(t - 2)$
 so $\delta(2t - 4) = \delta(2(t - 2))$
@@ -134,6 +137,7 @@ $\delta(2(t - 2)) = \tfrac12\,\delta(t - 2)$
 integral $= \tfrac12 \times e^{-2}$
 :::answer $\ans{\dfrac{1}{2e^{2}}}$
 **Trap:** forgetting the $\tfrac12$ gives $e^{-2}$; putting the impulse at $t = 4$ instead of $t = 2$ gives $e^{-4}$.
+:::remember **δ(at) = δ(t)/|a|. First take out the factor.**
 ```
 
 ```watchout
@@ -147,6 +151,7 @@ Why is the first answer 0? The integral adds up area only between 0 and 5. The i
 Find $\displaystyle\int_{-\infty}^{\infty} (t^2 + 1)\,\delta(3t + 3)\,dt$.
 :::given $\delta(3t + 3)$, $x(t) = t^2 + 1$
 :::find the integral
+:::idea Set the bracket to zero: there it stands.
 :::step Where is the impulse? Set the bracket to zero.
 $3t + 3 = 0$
 $t = -1$
@@ -157,6 +162,7 @@ $x(-1) = (-1)^2 + 1 = 2$
 integral $= \tfrac13 \times 2$
 :::answer $\ans{2/3}$
 Sense check: without the scaling the answer would be 2; squeezing time by 3 shrinks the impulse's area to one third ✓.
+:::remember **3t + 3 = 0 → t = −1, factor ⅓.**
 ```
 
 ## Discrete impulse and step
@@ -191,6 +197,7 @@ Only $n = 0$ survives: that is $\delta[n]$. This is the discrete version of "the
 For $x[n] = a^n u[n]$, find $g[n] = x[n] - a\,x[n - 1]$.
 :::given $x[n] = a^n u[n]$
 :::find $g[n]$
+:::idea Two steps, one a sample later: only the first sample is left.
 :::step Write $a\,x[n - 1]$.
 $x[n - 1] = a^{n - 1}u[n - 1]$
 $a\,x[n - 1] = a \cdot a^{n - 1}u[n - 1] = a^{n}u[n - 1]$
@@ -202,6 +209,7 @@ $g[n] = a^n\delta[n]$
 $a^n\delta[n] = a^0\delta[n] = \delta[n]$
 :::answer $\ans{g[n] = \delta[n]}$
 **Check by numbers** ($a = 2$): $x = 1, 2, 4, 8, \dots$; $g[0] = 1 - 0 = 1$, $g[1] = 2 - 2 \times 1 = 0$, $g[2] = 4 - 2 \times 2 = 0$. ✓
+:::remember **u[n] − u[n − 1] = δ[n].**
 ```
 
 ## Exponential and sinusoidal signals
@@ -260,6 +268,7 @@ Then check the sum at one time in every piece.
 Write the trapezoid that rises from 0 at $t = 1$ to 1 at $t = 2$, stays at 1 until $t = 3$, and falls back to 0 at $t = 4$, using ramps. Check the sum at $t = 2.5$ and $t = 3.5$.
 :::given corners at $t = 1, 2, 3, 4$
 :::find the sum of ramps
+:::idea At each corner the slope changes; each change is one ramp.
 :::step Slopes in each piece.
 before 1: slope 0
 1 to 2: slope $(1 - 0)/(2 - 1) = +1$
@@ -277,6 +286,7 @@ $r(1.5) - r(0.5) - 0 + 0 = 1.5 - 0.5 = 1$ ✓
 $r(2.5) - r(1.5) - r(0.5) + 0 = 2.5 - 1.5 - 0.5 = 0.5$ ✓ (half way down)
 :::answer $\ans{x(t) = r(t - 1) - r(t - 2) - r(t - 3) + r(t - 4)}$
 This is the signal of GATE 2018 Q39 ($(t - 1)u(t - 1) - (t - 2)u(t - 2) - \dots$).
+:::remember **Coefficient = new slope − old slope.**
 ```
 
 ![A trapezoid built from four shifted ramps: +r(t−1), −r(t−2), −r(t−3), +r(t−4)](fig:sg1-trapezoid)
@@ -289,6 +299,7 @@ When a waveform has **both** jumps and slope changes, use both bricks. The wavef
 Write the waveform in the picture above using steps and ramps, and check it at $t = 1.5T$.
 :::given jump +1 at 0; jump −1 at $T$; slope 0 → $1/T$ at $T$; slope $1/T$ → 0 at $2T$
 :::find the sum
+:::idea A jump is a step, a bend is a ramp.
 :::step Jumps. $\fx{J\,u(t - a)}$
 $+u(t)$ and $-u(t - T)$
 :::step Slope of the climb: rise 1 in time $T$.
@@ -300,12 +311,14 @@ at $2T$: $-\dfrac{1}{T}(t - 2T)u(t - 2T)$
 $1 - 1 + \dfrac{0.5T}{T} - 0 = 0.5$ ✓
 :::answer $\ans{u(t) - u(t - T) + \dfrac{t - T}{T}u(t - T) - \dfrac{t - 2T}{T}u(t - 2T)}$
 **Trap:** writing $\dfrac{t - T}{T}u(t)$ would start the ramp at $t = 0$ (below zero before $T$). The step that multiplies a ramp must switch on at the **same** time as the ramp's bracket.
+:::remember **Jumps: u. Bends: r.**
 ```
 
 ```example Reading a ramp sum at one time
 Find $x(1.5)$ for $x(t) = 2r(t) - 4r(t - 1) + 2r(t - 2)$.
 :::given $x(t) = 2r(t) - 4r(t - 1) + 2r(t - 2)$
 :::find $x(1.5)$
+:::idea Only the ramps that have already begun count.
 :::step Each ramp at $t = 1.5$. $\fx{r(t - a) = t - a \text{ if } t > a, \text{ else } 0}$
 $r(1.5) = 1.5$
 $r(0.5) = 0.5$
@@ -315,6 +328,7 @@ $2 \times 1.5 - 4 \times 0.5 + 2 \times 0$
 $= 3 - 2 + 0 = 1$
 :::answer $\ans{x(1.5) = 1}$
 This is a triangle: slope +2 from 0 to 1 (up to height 2), then slope $2 - 4 = -2$ back to 0 at $t = 2$. At 1.5 it is half way down, at 1 ✓.
+:::remember **r(negative) = 0.**
 ```
 
 ## How the exam asks it

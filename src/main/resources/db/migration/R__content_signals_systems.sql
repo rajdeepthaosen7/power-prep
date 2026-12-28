@@ -150,6 +150,7 @@ Example: a meter that reads every $T_s = 1$ ms takes $f_s = 1/0.001 = 1000$ samp
 The signal $x(t) = 2t$ is sampled every $\given{T_s = 0.5\ \text{s}}$. Write $x[0]$, $x[1]$, $x[2]$ and $x[3]$.
 :::given $x(t) = 2t$, $T_s = 0.5$ s
 :::find $x[n] = x(nT_s)$ for $n = 0, 1, 2, 3$
+:::idea A camera takes a picture every half second. The n-th picture shows the moment n·T.
 :::step Time of each sample. $\fx{t = nT_s}$
 $n = 0$: $t = 0 \times 0.5 = 0$ s
 $n = 1$: $t = 1 \times 0.5 = 0.5$ s
@@ -162,6 +163,7 @@ $x[2] = 2 \times 1 = 2$
 $x[3] = 2 \times 1.5 = 3$
 :::answer $\ans{x[n] = \{0, 1, 2, 3, \dots\}}$, that is $x[n] = n$ for $n \ge 0$.
 **Check:** the samples rise by $2 \times 0.5 = 1$ each step, as a line of slope 2 sampled every 0.5 s should.
+:::remember **x[n] = x(nT_s).**
 ```
 
 Notice one small thing in the answer: the continuous signal was $2t$, but the discrete one is $n$. The "2" disappeared because each step of $n$ is 0.5 s, and $2 \times 0.5 = 1$. **A discrete signal does not remember $T_s$**; it is just a list. If someone hands you only the list $0, 1, 2, 3$, you cannot tell whether it came from $2t$ sampled every 0.5 s or from $t$ sampled every 1 s.
@@ -170,6 +172,7 @@ Notice one small thing in the answer: the continuous signal was $2t$, but the di
 The voltage $x(t) = \given{10}\sin(100\pi t)$ is sampled every $\given{2.5}$ ms, starting at $t = 0$. Find $x[0]$ and $x[1]$.
 :::given $x(t) = 10\sin(100\pi t)$, $T_s = 2.5$ ms $= 0.0025$ s
 :::find $x[0]$, $x[1]$
+:::idea First the time, then the angle, then the sine.
 :::step Sample 0 is at $t = 0$. $\fx{x[n] = x(nT_s)}$
 $x[0] = 10\sin(0) = 0$
 :::step Sample 1 is at $t = 1 \times 0.0025$ s. The angle there:
@@ -178,6 +181,7 @@ $100\pi \times 0.0025 = 0.25\pi = \pi/4$ rad (that is 45°)
 $x[1] = 10\sin(45°) = 10 \times 0.707 = 7.07$
 :::answer $\ans{x[0] = 0,\ x[1] \approx 7.07}$
 **Sense check:** one cycle of 50 Hz lasts 20 ms; 2.5 ms is one eighth of it, so the angle has moved one eighth of 360°, which is 45° ✓.
+:::remember **2.5 ms of 20 ms = 45°.**
 ```
 
 ## Analog and digital
@@ -233,6 +237,7 @@ A system is described by its **input-output relation**, such as $y(t) = x(t)\cos
 For $y[n] = x[n] - x[n - 1]$, with input $x[n] = \{\given{2, 5, 9}\}$ at $n = 0, 1, 2$ (zero elsewhere), find $y[0]$, $y[1]$, $y[2]$ and $y[3]$.
 :::given $x[0] = 2$, $x[1] = 5$, $x[2] = 9$, all other samples 0
 :::find $y[0]$ to $y[3]$
+:::idea For each n just write down what the rule asks for.
 :::step $n = 0$: needs $x[0]$ and $x[-1]$. $\fx{y[n] = x[n] - x[n - 1]}$
 $y[0] = 2 - 0 = 2$
 :::step $n = 1$.
@@ -243,17 +248,20 @@ $y[2] = x[2] - x[1] = 9 - 5 = 4$
 $y[3] = x[3] - x[2] = 0 - 9 = -9$
 :::answer $\ans{y = \{2, 3, 4, -9\}}$
 This system gives the **change** from one sample to the next (a discrete "slope"). Sense check: the input rose by 3 then by 4, and the output shows exactly 3 and 4 ✓.
+:::remember **x[n] − x[n − 1]: the change.** One output more at the end.
 ```
 
 ```example The identity system
 A system is $y(n) = x(n)$. The input is $x(n) = |n|$ for $-3 \le n \le 3$ and 0 elsewhere. Describe the output.
 :::given $y(n) = x(n)$; $x(n) = |n|$ on $-3 \dots 3$
 :::find $y(n)$
+:::idea Output at n uses the input at the same n.
 :::step Each output sample copies the input sample at the **same** $n$.
 $y(-3) = x(-3) = 3$, $y(-2) = 2$, $y(-1) = 1$, $y(0) = 0$
 $y(1) = 1$, $y(2) = 2$, $y(3) = 3$
 :::answer $\ans{y(n) = \{3, 2, 1, 0, 1, 2, 3\}}$, exactly the input: no delay, no lead.
 A delay would be $y(n) = x(n - 1)$ (output one sample late); a lead would be $y(n) = x(n + 1)$. This "do nothing" system is called the **identity** system, like a plain piece of wire.
+:::remember **Identity: no delay.**
 ```
 
 ```remember
@@ -590,6 +598,7 @@ Same for discrete signals with $n$ in place of $t$.
 Find the even and odd parts of $u(t)$, which is 1 for $t > 0$ and 0 for $t < 0$.
 :::given $x(t) = u(t)$
 :::find $x_e(t)$ and $x_o(t)$
+:::idea Lay the mirror image next to the signal. Half the sum is even, half the difference odd.
 :::step Write $x(-t)$. For $t > 0$, $-t$ is negative, so $u(-t) = 0$; for $t < 0$, $u(-t) = 1$.
 $t > 0$: $x(t) = 1$, $x(-t) = 0$
 $t < 0$: $x(t) = 0$, $x(-t) = 1$
@@ -601,6 +610,7 @@ $t > 0$: $(1 - 0)/2 = +1/2$
 $t < 0$: $(0 - 1)/2 = -1/2$
 :::answer $\ans{x_e(t) = \tfrac12}$ for all $t$, and $\ans{x_o(t) = \tfrac12\,\text{sgn}(t)}$ (+½ for $t > 0$, −½ for $t < 0$).
 **Check:** $x_e + x_o = \tfrac12 + \tfrac12 = 1$ for $t > 0$ and $\tfrac12 - \tfrac12 = 0$ for $t < 0$, which is $u(t)$ again.
+:::remember **x_e = (x(t) + x(−t))/2.**
 ```
 
 ![Splitting the unit step u(t) into its even part (a constant 1/2) and its odd part (1/2 sgn t)](fig:sg1-even-odd-step)
@@ -613,6 +623,7 @@ The same recipe works for a one-sided exponential. The picture shows how the mir
 Find the even and odd parts of $x(t) = \given{4}e^{-3t}u(t)$.
 :::given $x(t) = 4e^{-3t}$ for $t > 0$, zero for $t < 0$
 :::find $x_e(t)$, $x_o(t)$
+:::idea Half of the height goes to each side; the odd part turns the left one over.
 :::step Mirror image: replace $t$ by $-t$.
 $x(-t) = 4e^{3t}u(-t)$: equal to $4e^{3t}$ for $t < 0$, zero for $t > 0$
 :::step Even part for $t > 0$ (only $x(t)$ is there). $\fx{(x(t) + x(-t))/2}$
@@ -625,6 +636,7 @@ $x_e(t) = 2e^{-3|t|}$
 $t > 0$: $+2e^{-3t}$; $t < 0$: $-2e^{3t}$
 :::answer $\ans{x_e = 2e^{-3|t|},\ x_o = 2\,\text{sgn}(t)\,e^{-3|t|}}$
 **Check at $t = 0.1$:** $x_e + x_o = 2e^{-0.3} + 2e^{-0.3} = 4e^{-0.3} = x(0.1)$ ✓. At $t = -0.1$: $2e^{-0.3} - 2e^{-0.3} = 0 = x(-0.1)$ ✓.
+:::remember **e^(−a|t|).** Even + odd = the signal.
 ```
 
 ### Products and areas of even and odd signals
@@ -654,6 +666,7 @@ The left half of an odd signal is the right half turned upside down. So the left
 Find $\displaystyle\int_{-3}^{3} (t^5 + 2t\cos t + 6)\,dt$.
 :::given range $-3$ to $3$ (symmetric)
 :::find the integral
+:::idea An odd curve has as much area below as above.
 :::step $t^5$: odd power, so odd. Area 0.
 $0$
 :::step $2t\cos t$: $t$ is odd, $\cos t$ is even; odd × even = odd. Area 0.
@@ -662,6 +675,7 @@ $0$
 $6 \times (3 - (-3)) = 6 \times 6 = 36$
 :::answer $\ans{36}$
 No integration was needed for the first two terms. Sense check: only the flat part 6 can leave any net area ✓.
+:::remember **∫ of odd over −a to a = 0. Odd × even = odd.**
 ```
 
 ## Periodic signals
@@ -721,6 +735,7 @@ The ratio of the periods must be a ratio of two whole numbers, a **rational** nu
 Is $x(t) = \cos 2t + \cos 3t + \cos 5t$ periodic? If so, find its fundamental period.
 :::given $\omega_1 = 2$, $\omega_2 = 3$, $\omega_3 = 5$ rad/s
 :::find whether periodic, and $T_0$
+:::idea When do all three stand again at the start? At the greatest common step.
 :::step Check the ratios.
 $\omega_1/\omega_2 = 2/3$, rational
 $\omega_1/\omega_3 = 2/5$, rational
@@ -732,12 +747,14 @@ $\omega_0 = 1$ rad/s
 $T_0 = 2\pi/1 = 2\pi$ s
 :::answer $\ans{\text{periodic},\ T_0 = 2\pi\ \text{s}}$
 **Check with periods:** $T_1 = \pi$, $T_2 = 2\pi/3$, $T_3 = 2\pi/5$. In $2\pi$ seconds they complete 2, 3 and 5 whole cycles. ✓
+:::remember **ω₀ = HCF, T = 2π/ω₀.**
 ```
 
 ```example A sine plus a cosine, by the LCM of periods
 Find the fundamental period of $x(t) = \sin 6t + \cos 9t$.
 :::given $\omega_1 = 6$, $\omega_2 = 9$ rad/s
 :::find $T_0$
+:::idea By the periods it is the least common multiple.
 :::step Periods. $\fx{T = 2\pi/\omega}$
 $T_1 = 2\pi/6 = \pi/3$
 $T_2 = 2\pi/9$
@@ -749,17 +766,20 @@ $2 \times \pi/3 = 2\pi/3$ and $3 \times 2\pi/9 = 2\pi/3$, equal
 $\text{HCF}(6, 9) = 3$, so $T_0 = 2\pi/3$
 :::answer $\ans{T_0 = 2\pi/3\ \text{s}}$
 Sense check: in $2\pi/3$ s the sine turns $6 \times 2\pi/3 = 4\pi$ (2 cycles) and the cosine $9 \times 2\pi/3 = 6\pi$ (3 cycles) ✓. Note that "sin" or "cos" makes no difference to the period.
+:::remember **LCM of the periods = 2π/HCF of ω.**
 ```
 
 ```example Worked example 3: a sum that never repeats
 Is $x(t) = \cos t + \cos(\sqrt{2}\,t)$ periodic?
 :::given $\omega_1 = 1$, $\omega_2 = \sqrt{2}$
 :::find whether periodic
+:::idea If the ratio is not a fraction, they never meet again.
 :::step Ratio of the frequencies.
 $\omega_2/\omega_1 = \sqrt{2} = 1.41421...$
 $\sqrt{2}$ cannot be written as a ratio of two whole numbers (it is irrational)
 :::answer $\ans{\text{not periodic}}$
 The two cosines never come back into step at the same time.
+:::remember **Irrational ratio → not periodic.**
 ```
 
 The same trap hides in $\cos 2t + \sin \pi t$: the ratio $\pi/2$ has a $\pi$ on top and none below, so it is irrational, and the sum is **not periodic**. A $\pi$ must appear in **every** frequency or in **none** of them.
@@ -796,12 +816,14 @@ For $\cos(\pi n/6)$ in the picture: $\Omega_0/2\pi = (\pi/6)/(2\pi) = 1/12$, so 
 Find the fundamental period of $x[n] = \cos\left(\dfrac{3\pi n}{8}\right)$.
 :::given $\Omega_0 = \given{3\pi/8}$ rad per sample
 :::find $N_0$
+:::idea In discrete time the turn must fit into whole samples.
 :::step Divide by $2\pi$. $\fx{\Omega_0/2\pi}$
 $\dfrac{3\pi/8}{2\pi} = \dfrac{3}{8 \times 2} = \dfrac{3}{16}$
 :::step Lowest terms: 3 and 16 have no common factor, so $m = 3$, $N = 16$.
 $N_0 = 16$
 :::answer $\ans{N_0 = 16\ \text{samples}}$
 **Check:** after 16 samples the angle grows by $16 \times 3\pi/8 = 6\pi$, which is 3 whole turns. ✓
+:::remember **Ω/2π = m/N in lowest terms → N.**
 ```
 
 Notice that the continuous cosine $\cos(3\pi t/8)$ would have period $2\pi/(3\pi/8) = 16/3 \approx 5.33$ s. The discrete one cannot stop at 5.33 samples; it waits until 16 samples, where three continuous periods fit exactly ($3 \times 16/3 = 16$).
@@ -1298,16 +1320,19 @@ With symbols (for $a > 0$): in $\int\delta(at)\,dt$ put $\tau = at$, so $dt = d\
 Find $\displaystyle\int_{-\infty}^{\infty} (t^2 + 3)\,\delta(t - 2)\,dt$.
 :::given $x(t) = t^2 + 3$, impulse at $t_0 = \given{2}$
 :::find the value of the integral
+:::idea The impulse is a pinprick: it only picks the value where it stands.
 :::step Sifting: the integral equals $x(t_0)$. $\fx{\int x(t)\delta(t - t_0)dt = x(t_0)}$
 $x(2) = 2^2 + 3$
 $= 4 + 3 = 7$
 :::answer $\ans{7}$
+:::remember **∫x(t)δ(t − t₀)dt = x(t₀).**
 ```
 
 ```example Worked example 2: impulse with a scaled time
 Find $\displaystyle\int_{-\infty}^{\infty} e^{-t}\,\delta(2t - 4)\,dt$.
 :::given $\delta(2t - 4)$, $x(t) = e^{-t}$
 :::find the value of the integral
+:::idea Squeezed time makes the impulse''s area smaller.
 :::step Take the 2 out of the bracket.
 $2t - 4 = 2(t - 2)$
 so $\delta(2t - 4) = \delta(2(t - 2))$
@@ -1317,6 +1342,7 @@ $\delta(2(t - 2)) = \tfrac12\,\delta(t - 2)$
 integral $= \tfrac12 \times e^{-2}$
 :::answer $\ans{\dfrac{1}{2e^{2}}}$
 **Trap:** forgetting the $\tfrac12$ gives $e^{-2}$; putting the impulse at $t = 4$ instead of $t = 2$ gives $e^{-4}$.
+:::remember **δ(at) = δ(t)/|a|. First take out the factor.**
 ```
 
 ```watchout
@@ -1330,6 +1356,7 @@ Why is the first answer 0? The integral adds up area only between 0 and 5. The i
 Find $\displaystyle\int_{-\infty}^{\infty} (t^2 + 1)\,\delta(3t + 3)\,dt$.
 :::given $\delta(3t + 3)$, $x(t) = t^2 + 1$
 :::find the integral
+:::idea Set the bracket to zero: there it stands.
 :::step Where is the impulse? Set the bracket to zero.
 $3t + 3 = 0$
 $t = -1$
@@ -1340,6 +1367,7 @@ $x(-1) = (-1)^2 + 1 = 2$
 integral $= \tfrac13 \times 2$
 :::answer $\ans{2/3}$
 Sense check: without the scaling the answer would be 2; squeezing time by 3 shrinks the impulse''s area to one third ✓.
+:::remember **3t + 3 = 0 → t = −1, factor ⅓.**
 ```
 
 ## Discrete impulse and step
@@ -1374,6 +1402,7 @@ Only $n = 0$ survives: that is $\delta[n]$. This is the discrete version of "the
 For $x[n] = a^n u[n]$, find $g[n] = x[n] - a\,x[n - 1]$.
 :::given $x[n] = a^n u[n]$
 :::find $g[n]$
+:::idea Two steps, one a sample later: only the first sample is left.
 :::step Write $a\,x[n - 1]$.
 $x[n - 1] = a^{n - 1}u[n - 1]$
 $a\,x[n - 1] = a \cdot a^{n - 1}u[n - 1] = a^{n}u[n - 1]$
@@ -1385,6 +1414,7 @@ $g[n] = a^n\delta[n]$
 $a^n\delta[n] = a^0\delta[n] = \delta[n]$
 :::answer $\ans{g[n] = \delta[n]}$
 **Check by numbers** ($a = 2$): $x = 1, 2, 4, 8, \dots$; $g[0] = 1 - 0 = 1$, $g[1] = 2 - 2 \times 1 = 0$, $g[2] = 4 - 2 \times 2 = 0$. ✓
+:::remember **u[n] − u[n − 1] = δ[n].**
 ```
 
 ## Exponential and sinusoidal signals
@@ -1443,6 +1473,7 @@ Then check the sum at one time in every piece.
 Write the trapezoid that rises from 0 at $t = 1$ to 1 at $t = 2$, stays at 1 until $t = 3$, and falls back to 0 at $t = 4$, using ramps. Check the sum at $t = 2.5$ and $t = 3.5$.
 :::given corners at $t = 1, 2, 3, 4$
 :::find the sum of ramps
+:::idea At each corner the slope changes; each change is one ramp.
 :::step Slopes in each piece.
 before 1: slope 0
 1 to 2: slope $(1 - 0)/(2 - 1) = +1$
@@ -1460,6 +1491,7 @@ $r(1.5) - r(0.5) - 0 + 0 = 1.5 - 0.5 = 1$ ✓
 $r(2.5) - r(1.5) - r(0.5) + 0 = 2.5 - 1.5 - 0.5 = 0.5$ ✓ (half way down)
 :::answer $\ans{x(t) = r(t - 1) - r(t - 2) - r(t - 3) + r(t - 4)}$
 This is the signal of GATE 2018 Q39 ($(t - 1)u(t - 1) - (t - 2)u(t - 2) - \dots$).
+:::remember **Coefficient = new slope − old slope.**
 ```
 
 ![A trapezoid built from four shifted ramps: +r(t−1), −r(t−2), −r(t−3), +r(t−4)](fig:sg1-trapezoid)
@@ -1472,6 +1504,7 @@ When a waveform has **both** jumps and slope changes, use both bricks. The wavef
 Write the waveform in the picture above using steps and ramps, and check it at $t = 1.5T$.
 :::given jump +1 at 0; jump −1 at $T$; slope 0 → $1/T$ at $T$; slope $1/T$ → 0 at $2T$
 :::find the sum
+:::idea A jump is a step, a bend is a ramp.
 :::step Jumps. $\fx{J\,u(t - a)}$
 $+u(t)$ and $-u(t - T)$
 :::step Slope of the climb: rise 1 in time $T$.
@@ -1483,12 +1516,14 @@ at $2T$: $-\dfrac{1}{T}(t - 2T)u(t - 2T)$
 $1 - 1 + \dfrac{0.5T}{T} - 0 = 0.5$ ✓
 :::answer $\ans{u(t) - u(t - T) + \dfrac{t - T}{T}u(t - T) - \dfrac{t - 2T}{T}u(t - 2T)}$
 **Trap:** writing $\dfrac{t - T}{T}u(t)$ would start the ramp at $t = 0$ (below zero before $T$). The step that multiplies a ramp must switch on at the **same** time as the ramp''s bracket.
+:::remember **Jumps: u. Bends: r.**
 ```
 
 ```example Reading a ramp sum at one time
 Find $x(1.5)$ for $x(t) = 2r(t) - 4r(t - 1) + 2r(t - 2)$.
 :::given $x(t) = 2r(t) - 4r(t - 1) + 2r(t - 2)$
 :::find $x(1.5)$
+:::idea Only the ramps that have already begun count.
 :::step Each ramp at $t = 1.5$. $\fx{r(t - a) = t - a \text{ if } t > a, \text{ else } 0}$
 $r(1.5) = 1.5$
 $r(0.5) = 0.5$
@@ -1498,6 +1533,7 @@ $2 \times 1.5 - 4 \times 0.5 + 2 \times 0$
 $= 3 - 2 + 0 = 1$
 :::answer $\ans{x(1.5) = 1}$
 This is a triangle: slope +2 from 0 to 1 (up to height 2), then slope $2 - 4 = -2$ back to 0 at $t = 2$. At 1.5 it is half way down, at 1 ✓.
+:::remember **r(negative) = 0.**
 ```
 
 ## How the exam asks it
@@ -1962,12 +1998,14 @@ Notice in the picture that the **times** never move: the jump is at 0 and the en
 The pulse above has $x(0.5) = 0.75$ and $x(3) = 0$. Find $y(0.5)$ and $y(3)$ for $y(t) = 3 - 2x(t)$.
 :::given $x(0.5) = 0.75$, $x(3) = 0$
 :::find $y(0.5)$, $y(3)$
+:::idea Work outside the bracket moves values up and down, never in time.
 :::step At $t = 0.5$. $\fx{y = 3 - 2x}$
 $y(0.5) = 3 - 2 \times 0.75 = 3 - 1.5 = 1.5$
 :::step At $t = 3$.
 $y(3) = 3 - 2 \times 0 = 3$
 :::answer $\ans{y(0.5) = 1.5,\ y(3) = 3}$
 The graph of $y$ is $x$ flipped, doubled and lifted by 3; its corners are still at $t = 0$ and $t = 2$ ✓.
+:::remember **Outside: height. Inside: time.**
 ```
 
 ## Time shift
@@ -2019,6 +2057,7 @@ $y(t) = x(at)$ with $a > 0$:
 A signal $x(t)$ is non-zero only for $0 < t < 9$. Where is $x(3t)$ non-zero? And $x(t/3)$?
 :::given $x$ on $(0, 9)$
 :::find the ranges of $x(3t)$ and $x(t/3)$
+:::idea Three times inside: the film runs three times faster.
 :::step $x(3t)$: a point at $t_x$ moves to $t_x/3$. $\fx{t = t_x/a}$
 $0 \to 0/3 = 0$
 $9 \to 9/3 = 3$
@@ -2027,6 +2066,7 @@ $0 \to 0$
 $9 \to 27$
 :::answer $\ans{x(3t): 0 < t < 3;\ \ x(t/3): 0 < t < 27}$
 Sense check: "times 3 inside" plays 3 times faster, so it lasts a third as long; "divided by 3" plays 3 times slower ✓.
+:::remember **x(at): divide the times by a.**
 ```
 
 ## Shift and scale together: $x(at + b)$
@@ -2055,6 +2095,7 @@ Do this for the start, the end and every corner of $x$.
 $f(t)$ is a pulse of height 1 from $t = 0$ to $t = 1$. $g(t)$ is a pulse of height 1 from $t = 3$ to $t = 5$. Which is right: $g(t) = f(2t - 3)$ or $g(t) = f\!\left(\dfrac{t}{2} - \dfrac{3}{2}\right)$?
 :::given $f$ is 1 for $0 < t < 1$; $g$ is 1 for $3 < t < 5$
 :::find the correct formula
+:::idea Look first at the width, then at the start.
 :::step Width: $g$ is 2 s wide and $f$ is 1 s wide, so $g$ is $f$ **stretched** by 2. Stretching needs $a = 1/2$, so the bracket must start with $t/2$.
 $f(2t - 3)$ would squeeze, not stretch: reject
 :::step Try $f\!\left(\tfrac{t}{2} - \tfrac{3}{2}\right)$: find when the bracket is 0 (start of $f$). $\fx{at + b = t_x}$
@@ -2066,6 +2107,7 @@ $\tfrac{t}{2} = 2.5$
 $t = 5$ ✓ (end of $g$)
 :::answer $\ans{g(t) = f\!\left(\tfrac{t}{2} - \tfrac{3}{2}\right)}$
 **Trap:** $f\!\left(\tfrac{t}{2} - 3\right)$ is also stretched, but its bracket is 0 at $t = 6$, so it is on from 6 to 8.
+:::remember **Set the bracket to start and end.**
 ```
 
 ![f(t), a unit pulse on 0 to 1, and g(t), a unit pulse on 3 to 5](fig:q-gate2010-50)
@@ -2074,6 +2116,7 @@ $t = 5$ ✓ (end of $g$)
 $x(t)$ is non-zero only for $-2 < t < 6$. Where is $y(t) = x\!\left(\dfrac{t}{2} + 1\right)$ non-zero?
 :::given $x$ on $(-2, 6)$; $a = \tfrac12$, $b = 1$
 :::find the range of $y$
+:::idea For each end solve "bracket = old time".
 :::step Start point $t_x = -2$. $\fx{t = (t_x - b)/a}$
 $t = (-2 - 1)/\tfrac12$
 $= -3 \times 2 = -6$
@@ -2082,6 +2125,7 @@ $t = (6 - 1)/\tfrac12$
 $= 5 \times 2 = 10$
 :::answer $\ans{-6 < t < 10}$
 Sense check: $x$ lasts 8 s; stretched by 2 it should last 16 s, and $10 - (-6) = 16$ ✓.
+:::remember **t = (t_x − b)/a.** Check the length.
 ```
 
 ### Reversal with a shift: $x(b - t)$
@@ -2094,12 +2138,14 @@ A negative $a$ also reverses. In $x(3 - t)$ we have $a = -1$, $b = 3$, so a poin
 $x(t)$ is non-zero only for $-1 < t < 2$. Where is $x(3 - t)$ non-zero?
 :::given $x$ on $(-1, 2)$; $y(t) = x(3 - t)$
 :::find the range of $y$
+:::idea With a minus in front of t the start becomes the end.
 :::step Point $t_x = -1$. $\fx{t = 3 - t_x}$
 $t = 3 - (-1) = 4$
 :::step Point $t_x = 2$.
 $t = 3 - 2 = 1$
 :::answer $\ans{1 < t < 4}$
 The start of $x$ became the **end** of $y$ (4) and the end became the start (1): that is the reversal. The jump at $t_x = -1$ now sits at $t = 4$, as in the picture ✓.
+:::remember **x(3 − t): t = 3 − t_x.**
 ```
 
 ## Operations on discrete signals
@@ -2123,6 +2169,7 @@ Because decimation throws samples away, the **order** of operations matters for 
 Starting from $x[n]$, which procedure gives $y[n] = x[3 - 4n]$? (i) advance by 3, keep every 4th sample, reverse; or (ii) keep every 4th sample, reverse, delay by 3.
 :::given target $y[n] = x[3 - 4n]$
 :::find the right procedure
+:::idea In each step replace only n itself.
 :::step Procedure (i): advance by 3.
 $z_1[n] = x[n + 3]$
 :::step Keep every 4th sample (replace $n$ by $4n$).
@@ -2135,6 +2182,7 @@ $v_1[n] = x[4n]$, then $v_2[n] = v_1[-n] = x[-4n]$
 $v_2[n - 3] = x[-4(n - 3)] = x[12 - 4n]$ ✗
 :::answer $\ans{\text{(i): advance by 3, keep every 4th sample, then reverse}}$
 **Rule seen here:** each step replaces $n$ in the **current** signal; a later step acts on the whole bracket built so far.
+:::remember **Shift first by the full number, then scale, then turn.**
 ```
 
 **A quick numerical check of (i).** At $n = 0$ the target is $x[3]$; at $n = 1$ it is $x[-1]$. In procedure (i): after advancing, $z_1[0] = x[3]$ and $z_1[-4] = x[-1]$. Keeping every 4th sample keeps $z_1[0]$ at $n = 0$ and $z_1[-4]$ at $n = -1$. Reversing moves the latter to $n = +1$. So $z_3[0] = x[3]$ and $z_3[1] = x[-1]$ ✓.
@@ -2646,11 +2694,13 @@ $$\fx{P = \frac{1}{T_0}\int_{T_0} x^2(t)\,dt}$$
 Find the average power of $x(t) = \given{8}\cos(30t + 45°)$ in a 1 Ω resistor.
 :::given $A = 8$; $\omega = 30$ rad/s and $\phi = 45°$ do not matter
 :::find $P$
+:::idea Squared, a sine is on average half as high.
 :::step $\fx{P = A^2/2}$
 $P = 8^2/2$
 $= 64/2 = 32$
 :::answer $\ans{P = 32\ \text{W}}$
 Sense check: the peak power is $8^2 = 64$ W (at the crests) and the lowest is 0 (at the zero crossings); the average sits half way ✓.
+:::remember **P = A²/2.** Frequency and phase do not matter.
 ```
 
 For a DC plus a cosine, such as $3 + 4\cos 10t$, square it: $9 + 24\cos 10t + 16\cos^2 10t$. Over a period the middle term averages to zero (a whole cosine cycle), and the last averages to $16/2 = 8$. So $P = 9 + 8 = 17$ W. Topic 6 shows that this "add the powers of the parts" rule holds for any sinusoids of **different** frequencies.
@@ -2665,6 +2715,7 @@ The decaying exponential has finite energy even though it never quite reaches ze
 Find the energy of $x(t) = e^{-2t}u(t)$.
 :::given $x(t) = e^{-2t}$ for $t > 0$, zero before
 :::find $E$
+:::idea A dying signal has finite energy.
 :::step Square it. $\fx{E = \int x^2\,dt}$
 $x^2(t) = (e^{-2t})^2 = e^{-4t}$ for $t > 0$
 :::step Integrate from 0 to ∞.
@@ -2673,18 +2724,21 @@ at ∞: $e^{-\infty} = 0$; at 0: $e^{0} = 1$
 $E = 0 - \left(\dfrac{1}{-4}\right) = \dfrac14$
 :::answer $\ans{E = \tfrac14\ \text{J}}$ (an energy signal, so $P = 0$)
 **Remember the pattern:** $e^{-at}u(t)$ has $E = \dfrac{1}{2a}$ for $a > 0$. With $a = 2$: $1/4$. ✓
+:::remember **e^(−at)u(t): E = 1/2a.**
 ```
 
 ```example Worked example 2: energy of a rectangular pulse
 A pulse has height $\given{3}$ V from $t = 0$ to $t = \given{2}$ s and is zero elsewhere. Find its energy.
 :::given height 3, duration 2 s
 :::find $E$
+:::idea Height squared times length.
 :::step Square of the height.
 $x^2 = 3^2 = 9$
 :::step Times the duration (area of a rectangle).
 $E = 9 \times 2 = 18$
 :::answer $\ans{E = 18\ \text{J}}$
 **Rule:** a pulse of height $A$ and width $T$ has $E = A^2T$.
+:::remember **E = A²T.**
 ```
 
 **Energy of a ramp piece.** Take a straight piece rising from 0 to height $A$ over a time $T$: $x(t) = At/T$ for $0 < t < T$. Its square is $A^2t^2/T^2$, a curve that hugs the floor at first and rises steeply at the end.
@@ -2697,6 +2751,7 @@ That is exactly **one third** of the box $A^2 \times T$. A falling piece (from $
 Find the energy of $x(t) = r(t - 1) - r(t - 2) - r(t - 3) + r(t - 4)$ (rises from 0 to 1 between $t = 1$ and 2, stays 1 until 3, falls to 0 at 4).
 :::given ramp up 1 s, flat 1 s at height 1, ramp down 1 s
 :::find $E$
+:::idea Cut it into flat parts and ramps.
 :::step Energy of the flat part (rectangle). $\fx{A^2T}$
 $1^2 \times 1 = 1$
 :::step Energy of the rising part: on it $x = \tau$ for $\tau$ from 0 to 1.
@@ -2707,18 +2762,21 @@ $\dfrac13$
 $E = 1 + \dfrac13 + \dfrac13 = \dfrac53$
 :::answer $\ans{E = \tfrac53}$
 **Useful fact:** a ramp from 0 to height $A$ over time $T$ has energy $A^2T/3$ (one third of the rectangle).
+:::remember **Ramp: A²T/3.**
 ```
 
 ```example A triangular pulse
 A triangle rises in a straight line from 0 to $\given{4}$ V in $\given{2}$ s and falls back to 0 in the next 2 s. Find its energy.
 :::given two ramp pieces, each of height $A = 4$ and length $T = 2$ s
 :::find $E$
+:::idea Two ramps.
 :::step One ramp piece. $\fx{A^2T/3}$
 $4^2 \times 2/3 = 16 \times 2/3 = 32/3$
 :::step Two pieces (rise and fall have equal energy).
 $2 \times 32/3 = 64/3$
 :::answer $\ans{E = 64/3 \approx 21.3\ \text{J}}$
 Sense check: a full rectangle of height 4 and width 4 s would have $16 \times 4 = 64$ J; the triangle has one third of that ✓.
+:::remember **Triangle: a third of the rectangle.**
 ```
 
 ## How energy changes when the signal is shifted, scaled or reversed
@@ -2745,6 +2803,7 @@ $$\fx{E_y = \frac{A^2}{|a|}\,E_x}$$
 A signal $x(t)$ has energy $E$. Find the energy of $y(t) = 2x(2t - 1)$.
 :::given $A = 2$, $a = 2$, $b = -1$
 :::find $E_y$ in terms of $E$
+:::idea Moving costs nothing, squeezing halves the energy, twice the height makes it four times.
 :::step Shift by $b$: no change.
 energy still $E$
 :::step Compress by $a = 2$: divide by 2.
@@ -2753,18 +2812,21 @@ $E/2$
 $4 \times E/2 = 2E$
 :::answer $\ans{E_y = 2E}$, so $c = 2.0$ (GATE 2024 Q53)
 **Check with a pulse:** take $x$ = 1 on $(0, 1)$, $E = 1$. Then $2x(2t - 1)$ = 2 on $(0.5, 1)$: energy $2^2 \times 0.5 = 2$. ✓
+:::remember **A²E/|a|.**
 ```
 
 ```example Stretching a signal
 A signal $x(t)$ has energy $\given{6}$ J. Find the energy of $y(t) = 2x(t/4)$.
 :::given $E_x = 6$ J, $A = 2$, $a = 1/4$
 :::find $E_y$
+:::idea Four times as long, twice as high.
 :::step Stretch by 4: the signal lasts 4 times as long. $\fx{\div |a|}$
 $6 \div \tfrac14 = 6 \times 4 = 24$
 :::step Height doubled: $\times 2^2 = 4$.
 $24 \times 4 = 96$
 :::answer $\ans{E_y = 96\ \text{J}}$
 Sense check with a pulse of height 1, width 6 ($E = 6$): $y$ is height 2, width 24, energy $4 \times 24 = 96$ ✓.
+:::remember **A²E/|a| with a = ¼.**
 ```
 
 ## Worked examples on power
@@ -2773,12 +2835,14 @@ Sense check with a pulse of height 1, width 6 ($E = 6$): $y$ is height 2, width 
 Find the power of $u(t)$.
 :::given $x(t) = 1$ for $t > 0$, $0$ for $t < 0$
 :::find $P$
+:::idea It is on for half of all time.
 :::step Energy between $-T$ and $T$: only the part from 0 to $T$ counts.
 $\int_{-T}^{T} u^2(t)\,dt = \int_0^{T} 1\,dt = T$
 :::step Divide by the total time $2T$. $\fx{P = \lim \frac{1}{2T}\int_{-T}^{T}x^2}$
 $P = \dfrac{T}{2T} = \dfrac12$
 :::answer $\ans{P = \tfrac12\ \text{W}}$; $u(t)$ is a power signal (its energy is infinite).
 The step is "on" for half of all time, so it has half the power of the constant 1.
+:::remember **P = ½; E infinite.**
 ```
 
 ![The window from −T to T has length 2T; the step fills only the right half, so the energy inside is T and the power is T/2T = ½ for any window](fig:sg1-power-window)
@@ -2793,12 +2857,14 @@ For a discrete signal the "area" is a **sum**: square every sample and add.
 Find the energy of $x[n] = \{2, -1, 3\}$ at $n = 0, 1, 2$ (zero elsewhere).
 :::given three non-zero samples
 :::find $E$
+:::idea In discrete time energy is only: square and add.
 :::step Square each sample. $\fx{E = \sum x^2[n]}$
 $2^2 = 4$, $(-1)^2 = 1$, $3^2 = 9$
 :::step Add.
 $4 + 1 + 9 = 14$
 :::answer $\ans{E = 14}$
 The negative sample adds energy too; squaring removes its sign.
+:::remember **E = Σx²[n].**
 ```
 
 **An endless list: the geometric series.** For $x[n] = a^n u[n]$ with $|a| < 1$, the squares are $1, a^2, a^4, a^6, \dots$: each is the one before times $r = a^2$. Call the sum $S = 1 + r + r^2 + r^3 + \dots$. Multiply by $r$: $rS = r + r^2 + r^3 + \dots$, the same list without the first 1. Subtract: $S - rS = 1$, so
@@ -2811,6 +2877,7 @@ So the energy of $a^n u[n]$ is $\dfrac{1}{1 - a^2}$.
 Find the energy of $x[n] = (0.6)^n u[n]$.
 :::given $a = 0.6$
 :::find $E$
+:::idea The squares also shrink by a fixed factor.
 :::step Ratio of the squares. $\fx{r = a^2}$
 $r = 0.6^2 = 0.36$
 :::step Geometric series. $\fx{1/(1 - r)}$
@@ -2819,6 +2886,7 @@ $E = 1/(1 - 0.36) = 1/0.64$
 $1/0.64 = 1.5625$
 :::answer $\ans{E = 1.5625}$
 Sense check: the first sample alone gives 1, the next $0.36$, then $0.13$; the total is a little more than $1 + 0.36 + 0.13 = 1.49$ ✓.
+:::remember **E = 1/(1 − a²).**
 ```
 
 The two-sided $e^{-|n|}$ works the same way: $E = 1 + 2(e^{-2} + e^{-4} + \dots) = 1 + \dfrac{2e^{-2}}{1 - e^{-2}} \approx 1.31$, finite, so an energy signal.
@@ -2827,6 +2895,7 @@ The two-sided $e^{-|n|}$ works the same way: $E = 1 + 2(e^{-2} + e^{-4} + \dots)
 $x_1(t) = |t|$ and $x_2(t) = 1 - |t|$ for $-1 \le t \le 1$ (zero outside) are sampled every $T_s = 0.25$ s. Which sampled signal has more energy?
 :::given samples at $t = -1, -0.75, \dots, 0.75, 1$ (nine samples)
 :::find $E_1 = \sum x_1^2[n]$ and $E_2 = \sum x_2^2[n]$
+:::idea The samples see only points, and they catch the high ends of |t|.
 :::step Values of $x_1 = |t|$.
 $1, 0.75, 0.5, 0.25, 0, 0.25, 0.5, 0.75, 1$
 :::step Squares and sum. $\fx{E = \sum x^2[n]}$
@@ -2838,6 +2907,7 @@ $0, 0.25, 0.5, 0.75, 1, 0.75, 0.5, 0.25, 0$
 $1 + 2 \times (0.5625 + 0.25 + 0.0625) = 1 + 2 \times 0.875 = 2.75$
 :::answer $\ans{E_1 = 3.75 > E_2 = 2.75}$
 The continuous signals have equal energy ($2/3$ each), but the samples do not: $x_1$ has two samples at the full height 1, $x_2$ only one.
+:::remember **Samples need not have the energy ratio of the curves.**
 ```
 
 ![x₁ = |t| sampled every 0.25 s has two samples of height 1 (at both ends); x₂ = 1 − |t| has only one (in the middle)](fig:sg1-sampled-tri)
@@ -3205,6 +3275,7 @@ Then RMS = $\sqrt{\text{mean square}}$. The same idea gives the average: average
 In each period $T$, a current rises as a ramp from 0 to $\given{4}$ A during the first half and is $\given{-4}$ A (flat) during the second half. Find its average and RMS values.
 :::given ramp 0 → 4 A for $T/2$; flat −4 A for $T/2$
 :::find $I_{\text{avg}}$ and $I_{\text{rms}}$
+:::idea Take each piece by itself: average and mean square. Then weigh with its time.
 :::step Average of each piece. $\fx{\text{ramp: } (a + b)/2}$
 ramp: $(0 + 4)/2 = 2$ A; flat: $-4$ A
 :::step Average of the waveform (each piece lasts half the period).
@@ -3217,12 +3288,14 @@ $\tfrac12 \times \tfrac{16}{3} + \tfrac12 \times 16 = \tfrac{8}{3} + 8 = \tfrac{
 $I_{\text{rms}} = \sqrt{32/3} = 4\sqrt{2/3} \approx 4 \times 0.816 = 3.27$ A
 :::answer $\ans{I_{\text{avg}} = -1\ \text{A},\ I_{\text{rms}} = 4\sqrt{2/3} \approx 3.27\ \text{A}}$
 **Sense check:** the RMS lies between the RMS of the ramp alone ($4/\sqrt3 = 2.31$) and the flat part (4). ✓ (With height $A$ in place of 4 the RMS is $\sqrt{2/3}\,A$: GATE 1995 asked this.)
+:::remember **Ramp 0→A: average A/2, mean square A²/3.** Root at the very end.
 ```
 
 ```example A waveform of three flat levels
 In each period of 4 ms a voltage is $\given{+6}$ V for 1 ms, $\given{-2}$ V for 2 ms and 0 for 1 ms. Find its average, mean square and RMS.
 :::given levels 6, −2, 0 for fractions ¼, ½, ¼
 :::find $V_{\text{avg}}$, mean square, $V_{\text{rms}}$
+:::idea Each level counts as long as it lasts.
 :::step Average. $\fx{\sum (\text{level} \times \text{fraction})}$
 $6 \times \tfrac14 + (-2) \times \tfrac12 + 0 \times \tfrac14 = 1.5 - 1 + 0 = 0.5$ V
 :::step Mean square. $\fx{\sum (\text{level}^2 \times \text{fraction})}$
@@ -3231,12 +3304,14 @@ $36 \times \tfrac14 + 4 \times \tfrac12 + 0 = 9 + 2 = 11$
 $\sqrt{11} \approx 3.32$ V
 :::answer $\ans{V_{\text{avg}} = 0.5\ \text{V},\ \text{mean square} = 11,\ V_{\text{rms}} \approx 3.32\ \text{V}}$
 Notice the −2 V level **lowers** the average but **raises** the mean square: squaring removes the sign.
+:::remember **Mean square = Σ level² × share of time.**
 ```
 
 ```example Worked example 2: a pulse train (duty cycle)
 A voltage is $\given{10}$ V for $\given{25\%}$ of each period and 0 for the rest. Find its average and RMS values.
 :::given height 10 V, on for $D = 0.25$ of the period
 :::find $V_{\text{avg}}$, $V_{\text{rms}}$
+:::idea On for a quarter: a quarter of the heat.
 :::step Average. $\fx{A \times D}$
 $10 \times 0.25 = 2.5$ V
 :::step Mean square. $\fx{A^2 \times D}$
@@ -3245,6 +3320,7 @@ $10^2 \times 0.25 = 100 \times 0.25 = 25$
 $\sqrt{25} = 5$ V
 :::answer $\ans{V_{\text{avg}} = 2.5\ \text{V},\ V_{\text{rms}} = 5\ \text{V}}$
 **Rule:** pulse of height $A$, duty cycle $D$: average $AD$, RMS $A\sqrt{D}$. A "half-wave rectified square wave" of 2 A ($D = \tfrac12$) has RMS $2\sqrt{1/2} = \sqrt2$ A.
+:::remember **avg = AD, rms = A√D.**
 ```
 
 ![A pulse train of height A that is on for a fraction D of each period (D = ¼ here). The average is AD and the RMS is A√D, which is higher](fig:sg1-duty-pulse)
@@ -3255,6 +3331,7 @@ $\sqrt{25} = 5$ V
 A current is $\given{+6}$ A for one quarter of each period and $\given{-2}$ A for the other three quarters. Find the average and RMS.
 :::given $+6$ A for $\tfrac14$; $-2$ A for $\tfrac34$
 :::find $I_{\text{avg}}$, $I_{\text{rms}}$
+:::idea Average zero still heats.
 :::step Average.
 $6 \times \tfrac14 + (-2) \times \tfrac34 = 1.5 - 1.5 = 0$
 :::step Mean square.
@@ -3263,6 +3340,7 @@ $36 \times \tfrac14 + 4 \times \tfrac34 = 9 + 3 = 12$
 $\sqrt{12} = 2\sqrt3 \approx 3.46$ A
 :::answer $\ans{I_{\text{avg}} = 0,\ I_{\text{rms}} = 2\sqrt3 \approx 3.46\ \text{A}}$
 A zero average does not mean zero heating ✓.
+:::remember **Rms is never zero for a live signal.**
 ```
 
 ## Waveforms made from a sine
@@ -3287,6 +3365,7 @@ Over any whole half cycle (0 to $\pi$) the $\sin 2\theta$ term is zero at both e
 $v(\theta) = V_m\sin\theta$ for $0 < \theta < \pi$ and 0 for $\pi < \theta < 2\pi$. Find the RMS value.
 :::given one period $2\pi$ (in angle $\theta = \omega t$)
 :::find $V_{\text{rms}}$
+:::idea Half the time, half the heat, so the rms goes by √2.
 :::step Area under $v^2$ in the "on" half. $\fx{\sin^2\theta = (1 - \cos2\theta)/2}$
 $\int_0^{\pi} V_m^2\sin^2\theta\,d\theta = V_m^2 \int_0^{\pi} \dfrac{1 - \cos 2\theta}{2}\,d\theta$
 $= V_m^2\left[\dfrac{\theta}{2} - \dfrac{\sin 2\theta}{4}\right]_0^{\pi} = V_m^2 \times \dfrac{\pi}{2}$
@@ -3296,12 +3375,14 @@ mean square $= \dfrac{V_m^2\,\pi/2}{2\pi} = \dfrac{V_m^2}{4}$
 $V_{\text{rms}} = V_m/2$
 :::answer $\ans{V_{\text{rms}} = V_m/2}$
 **Quick way:** the full sine has mean square $V_m^2/2$; keeping only half the time halves it to $V_m^2/4$.
+:::remember **Half wave: V_m/2.**
 ```
 
 ```example A sine switched on half way through each hump
 A controlled rectifier passes $v = V_m\sin\theta$ only from $\theta = \pi/2$ to $\pi$ in each period of $2\pi$, and gives 0 at all other times. Find its RMS value.
 :::given "on" from $\pi/2$ to $\pi$; period $2\pi$
 :::find $V_{\text{rms}}$
+:::idea Half of each hump is half of its area under the square, by symmetry.
 :::step Area under $\sin^2$ from $\pi/2$ to $\pi$. $\fx{\int\sin^2 = \tfrac{\theta}{2} - \tfrac{\sin 2\theta}{4}}$
 at $\pi$: $\tfrac{\pi}{2} - \tfrac{\sin 2\pi}{4} = \tfrac{\pi}{2} - 0$
 at $\pi/2$: $\tfrac{\pi}{4} - \tfrac{\sin\pi}{4} = \tfrac{\pi}{4} - 0$
@@ -3312,6 +3393,7 @@ $V_m^2 \times \tfrac{\pi}{4} \div 2\pi = \tfrac{V_m^2}{8}$
 $V_{\text{rms}} = \tfrac{V_m}{\sqrt8} = \tfrac{V_m}{2\sqrt2} \approx 0.354V_m$
 :::answer $\ans{V_{\text{rms}} = V_m/(2\sqrt2) \approx 0.354V_m}$
 Sense check: this is exactly half of each half-wave hump, so its mean square is half of $V_m^2/4$, that is $V_m^2/8$ ✓.
+:::remember **V_m/2 ÷ √2.**
 ```
 
 ## Sawtooth and triangle waves
@@ -3326,6 +3408,7 @@ A **triangle** from $-A$ to $+A$ is made of ramp pieces each going from $-A$ to 
 (a) A sawtooth voltage rises from 0 to $\given{12}$ V in each period. (b) A triangular voltage swings between $\given{-9}$ V and $\given{+9}$ V. Find the RMS of each.
 :::given (a) ramp 0 → 12; (b) ramps between −9 and 9
 :::find $V_{\text{rms}}$ of each
+:::idea Each straight line has a third of its peak square.
 :::step (a) Mean square of a ramp from 0 to $A$. $\fx{A^2/3}$
 $12^2/3 = 144/3 = 48$
 :::step (a) Root.
@@ -3336,6 +3419,7 @@ $(81 - 81 + 81)/3 = 27$
 $\sqrt{27} = 3\sqrt3 \approx 5.20$ V
 :::answer $\ans{(a)\ 4\sqrt3 \approx 6.93\ \text{V};\ (b)\ 3\sqrt3 \approx 5.20\ \text{V}}$
 Both are "peak ÷ √3" ✓.
+:::remember **Sawtooth and triangle: peak/√3.**
 ```
 
 ## Standard results to remember
@@ -3388,6 +3472,7 @@ It is like Pythagoras: two sides at right angles add as squares, not as lengths.
 A wire carries $\given{6}$ A DC together with a sinusoidal current of peak $\given{8}$ A. Find the RMS current.
 :::given $A_0 = 6$ A, sinusoid peak $A_1 = 8$ A
 :::find $I_{\text{rms}}$
+:::idea DC and AC heat independently.
 :::step Mean square of the DC part.
 $6^2 = 36$
 :::step Mean square of the sinusoid. $\fx{A_1^2/2}$
@@ -3397,12 +3482,14 @@ $I_{\text{rms}}^2 = 36 + 32 = 68$
 $I_{\text{rms}} = \sqrt{68} \approx 8.25$ A
 :::answer $\ans{I_{\text{rms}} = \sqrt{68} \approx 8.25\ \text{A}}$
 **Trap:** $6 + 8/\sqrt2 = 11.66$ A is wrong (RMS values do not add). **Estimate without a calculator:** $\sqrt{64} = 8$ and $\sqrt{81} = 9$, so $\sqrt{68}$ is a little above 8.
+:::remember **√(A₀² + A₁²/2). Never add the rms values.**
 ```
 
 ```example DC and two harmonics
 Find the RMS value of $x(t) = 2 + 3\cos t + 4\sin 2t$.
 :::given DC 2; sinusoid of peak 3 at $\omega = 1$; sinusoid of peak 4 at $\omega = 2$ (different frequencies)
 :::find $X_{\text{rms}}$
+:::idea The same with more parts.
 :::step DC part. $\fx{A_0^2}$
 $2^2 = 4$
 :::step First sinusoid. $\fx{A^2/2}$
@@ -3414,6 +3501,7 @@ $4 + 4.5 + 8 = 16.5$
 $\sqrt{16.5} \approx 4.06$
 :::answer $\ans{X_{\text{rms}} = \sqrt{16.5} \approx 4.06}$
 The mean square 16.5 is also the **power** of this signal in 1 Ω (Topic 5).
+:::remember **DC full square, each sine half its square.** Different frequencies only.
 ```
 
 ```watchout
@@ -3440,6 +3528,7 @@ So $y_{\text{avg}} = k\,x_{\text{avg}}$ always, but $y_{\text{rms}} = k\,x_{\tex
 A periodic voltage $x(t)$ has average $\given{1.5}$ V and RMS $\given{4}$ V. Find the average and RMS of $y(t) = -3x(t + 1)$.
 :::given $X_{\text{avg}} = 1.5$ V, $X_{\text{rms}} = 4$ V; $k = -3$, shift 1
 :::find $Y_{\text{avg}}$, $Y_{\text{rms}}$
+:::idea Shifting changes nothing, a factor scales both.
 :::step Shift: no effect.
 still 1.5 V and 4 V
 :::step Average scales by $k$.
@@ -3448,6 +3537,7 @@ $-3 \times 1.5 = -4.5$ V
 $|-3| \times 4 = 3 \times 4 = 12$ V
 :::answer $\ans{Y_{\text{avg}} = -4.5\ \text{V},\ Y_{\text{rms}} = 12\ \text{V}}$
 Sense check: turning a waveform upside down flips its average but not its heating ✓.
+:::remember **Average × k, rms × |k|.**
 ```
 
 ## How the exam asks it
@@ -3779,6 +3869,7 @@ Why is a memoryless system always causal? It reads only $x(t)$, and $t$ is not l
 Test causality of $y(t) = \displaystyle\int_{-\infty}^{-2t} x(\tau)\,d\tau$.
 :::given upper limit $-2t$
 :::find causal or not
+:::idea Does it ever need to know the future? One bad moment is enough.
 :::step Try a negative time, $t = -1$.
 upper limit $= -2 \times (-1) = +2$
 $y(-1)$ needs $x$ up to time 2
@@ -3786,12 +3877,14 @@ $y(-1)$ needs $x$ up to time 2
 $2 > -1$: input from the future is needed
 :::answer $\ans{\text{non-causal}}$
 **Tip:** for integrals, check the upper limit against $t$ at a negative time and at a positive time.
+:::remember **Test t = −1: −2t is +2.**
 ```
 
 ```example Reading a discrete system
 Is $y[n] = x[n] - 2x[n - 1] + x[n + 3]$ causal? Does it have memory?
 :::given three terms with arguments $n$, $n - 1$, $n + 3$
 :::find causal? memory?
+:::idea Compare each bracket with n.
 :::step Compare each argument with $n$.
 $n \le n$: fine; $n - 1 \le n$: fine
 $n + 3 > n$ for every $n$: future
@@ -3799,6 +3892,7 @@ $n + 3 > n$ for every $n$: future
 yes, $n - 1$ and $n + 3$
 :::answer $\ans{\text{non-causal, with memory}}$
 One bad term spoils causality, however harmless the others are.
+:::remember **n + 3 → future → not causal.**
 ```
 
 ## 3. Linearity
@@ -3841,6 +3935,7 @@ Note that zero-in-zero-out is a **necessary** test, not a sufficient one: $y = x
 Is $y(t) = \max(0, x(t))$ linear? (It passes positive values and blocks negative ones, like an ideal diode.)
 :::given $y = \max(0, x)$
 :::find linear or not
+:::idea Turn the input upside down. Does the output just turn too?
 :::step Try homogeneity with $a = -1$ and $x(t) = 1$.
 $x = 1$ gives $y = \max(0, 1) = 1$
 $-x = -1$ gives $\max(0, -1) = 0$
@@ -3848,12 +3943,14 @@ $-x = -1$ gives $\max(0, -1) = 0$
 $0 \ne -1$
 :::answer $\ans{\text{non-linear}}$
 **One counter-example is enough** to prove a system non-linear.
+:::remember **One counter-example is enough.**
 ```
 
 ```example Proving linearity in full
 Show that $y(t) = t\,x(t - 1)$ is linear.
 :::given $y(t) = t\,x(t - 1)$
 :::find check $a x_1 + b x_2 \to a y_1 + b y_2$
+:::idea Mix first and then process, or process and then mix: the same?
 :::step Outputs for $x_1$ and $x_2$ alone.
 $y_1(t) = t\,x_1(t - 1)$, $y_2(t) = t\,x_2(t - 1)$
 :::step Route A: feed $x_3 = a x_1 + b x_2$.
@@ -3863,6 +3960,7 @@ $= a\,t\,x_1(t - 1) + b\,t\,x_2(t - 1)$
 $a y_1 + b y_2 = a\,t\,x_1(t - 1) + b\,t\,x_2(t - 1)$
 :::answer $\ans{y_3 = a y_1 + b y_2:\ \text{linear}}$
 The factor $t$ and the shift came along unchanged in both routes.
+:::remember **A factor t does no harm to linearity.**
 ```
 
 ## 4. Time invariance
@@ -3898,6 +3996,7 @@ Things that **do not** spoil time invariance: squaring or any other function of 
 Is $y(t) = x(2t)$ time-invariant?
 :::given $y(t) = x(2t)$
 :::find TI or not
+:::idea Delay before or after: does it come out the same?
 :::step Feed the delayed input $x_2(t) = x(t - t_0)$. The system replaces $t$ by $2t$ **inside** $x_2$.
 $y_2(t) = x_2(2t) = x(2t - t_0)$
 :::step Delay the original output by $t_0$ (replace $t$ by $t - t_0$ everywhere).
@@ -3906,6 +4005,7 @@ $y(t - t_0) = x(2(t - t_0)) = x(2t - 2t_0)$
 $x(2t - t_0) \ne x(2t - 2t_0)$
 :::answer $\ans{\text{time-varying}}$
 The system squeezes time about $t = 0$, so it cares where "zero" is.
+:::remember **x(2t): time-varying. Put t₀ only into x''s own t.**
 ```
 
 ![x(2t) with a pulse on 0 to 2. Delaying the output by 2 puts the pulse on 2 to 3 (green). Delaying the input by 2 first and then squeezing puts it on 1 to 2 (red). The two routes disagree, so the system is time-varying](fig:sg1-ti-x2t)
@@ -3914,6 +4014,7 @@ The system squeezes time about $t = 0$, so it cares where "zero" is.
 Is $y[n] = n\,x[n]$ time-invariant?
 :::given $y[n] = n\,x[n]$; delay $n_0$
 :::find TI or not
+:::idea The factor n is a clock that does not wait.
 :::step Route 1: feed the delayed input $x[n - n_0]$. The system multiplies by the current $n$.
 $y_2[n] = n\,x[n - n_0]$
 :::step Route 2: delay the original output (replace $n$ by $n - n_0$ everywhere).
@@ -3922,12 +4023,14 @@ $y[n - n_0] = (n - n_0)\,x[n - n_0]$
 route 1: $5\,x[4]$; route 2: $4\,x[4]$
 :::answer $\ans{\text{time-varying}}$
 The multiplier is a clock reading, and the clock does not get delayed with the input.
+:::remember **n or t outside of x → time-varying.**
 ```
 
 ```example Worked example 4: a running average with a weight
 Is $y(t) = e^{-t}\displaystyle\int_{-\infty}^{t} e^{\tau}x(\tau)\,d\tau$ linear, time-invariant and causal?
 :::given $y(t) = e^{-t}\int_{-\infty}^{t} e^{\tau}x(\tau)\,d\tau$
 :::find the three properties
+:::idea Take the outer factor inside and only t − τ is left.
 :::step Linear: $x$ appears to the first power inside an integral, multiplied by functions of time only.
 linear
 :::step Causal: the integral stops at $t$.
@@ -3938,12 +4041,14 @@ the weight depends only on the gap $t - \tau$ ("how long ago"), not on clock tim
 so a delayed input gives the same output delayed: time-invariant
 :::answer $\ans{\text{linear, time-invariant and causal}}$
 **Lesson:** a factor of $t$ outside an integral does not always mean time-varying; combine it with the inside first. (This is an RC low-pass filter with $RC = 1$ s.)
+:::remember **Depends on t − τ only → LTI.**
 ```
 
 ```example Differential equations
 Classify (a) $\dfrac{dy}{dt} + 3y = x(t)$, starting at rest, and (b) $\dfrac{dy}{dt} + t\,y = x(t)$, starting at rest.
 :::given two first-order equations
 :::find linear? time-invariant?
+:::idea In an equation look at the coefficients.
 :::step (a) Every term is first power in $y$ or $x$, and the system starts at rest.
 linear
 :::step (a) The coefficients 1 and 3 do not change with time.
@@ -3954,6 +4059,7 @@ linear
 time-varying
 :::answer $\ans{(a)\ \text{LTI};\ (b)\ \text{linear, time-varying}}$
 A circuit whose R, L and C values are fixed gives constant coefficients; that is why ordinary circuits are LTI.
+:::remember **Fixed: time-invariant. With t: varying. y², sin y: non-linear.**
 ```
 
 ## 5. Stability (BIBO)
@@ -3991,6 +4097,7 @@ Some more, with the reason:
 Is $y[n] = x[0] + \tfrac12 x[1] + \tfrac14 x[2] + \dots + \tfrac{1}{2^n}x[n]$ BIBO stable?
 :::given weights $1, \tfrac12, \tfrac14, \dots$
 :::find stable or not
+:::idea The weights halve each time, so the sum has an end.
 :::step Bounded input: $|x[k]| \le M$ for every $k$.
 $|y[n]| \le M\left(1 + \tfrac12 + \tfrac14 + \dots + \tfrac{1}{2^n}\right)$
 :::step The bracket is part of a geometric series that never reaches 2.
@@ -3999,12 +4106,14 @@ $1 + \tfrac12 + \tfrac14 + \dots < 2$
 $|y[n]| < 2M$
 :::answer $\ans{\text{BIBO stable}}$
 Without the halving weights ($y[n] = x[0] + \dots + x[n]$), the input $x = 1$ gives $y[n] = n + 1 \to \infty$: unstable.
+:::remember **Bounded: Σ|weights| finite.**
 ```
 
 ```example A product of samples
 Is $y[n] = x[n]\,x[n - 2]$ stable? Is it linear? Time-invariant?
 :::given $y[n] = x[n]\,x[n - 2]$
 :::find three properties
+:::idea A product of two samples: double the input, four times the output.
 :::step Stability: assume $|x| \le M$.
 $|y[n]| = |x[n]|\,|x[n - 2]| \le M \times M = M^2$
 stable
@@ -4014,6 +4123,7 @@ non-linear
 :::step Time invariance: no $n$ outside $x$, and only constant shifts inside.
 time-invariant
 :::answer $\ans{\text{stable, non-linear, time-invariant}}$
+:::remember **Stable, but not linear.**
 ```
 
 ## 6. Invertibility
@@ -4072,6 +4182,7 @@ How to read the sampler''s row: it is **linear** (sampling a sum gives the sum o
 Classify $y(t) = 4x(t - 3) + x(t)$ (initially nothing stored).
 :::given $y(t) = 4x(t - 3) + x(t)$
 :::find memory, causal, linear, TI, stable
+:::idea Go through the five questions one by one.
 :::step Memory: uses $x(t - 3)$.
 has memory
 :::step Causal: arguments $t - 3$ and $t$, both $\le t$.
@@ -4083,6 +4194,7 @@ time-invariant
 :::step Stable: $|y| \le 4M + M$.
 $|y| \le 5M$: stable
 :::answer $\ans{\text{memory, causal, linear, time-invariant, stable}}$
+:::remember **Memory, future, factor, clock, bound.**
 ```
 
 ## How the exam asks it
@@ -4679,6 +4791,7 @@ Discrete time: $h[n]$ is the output when the input is $\delta[n]$, again startin
 A discrete system gives this output when the input is $\delta[n]$: $\given{h[0] = 1,\ h[1] = 1,\ h[2] = 1}$, and $h[n] = 0$ for every other $n$.
 :::find
 In words, what does the system do to one kick?
+:::idea Give it one kick and listen. What comes out is its whole character.
 :::step One kick of size 1 arrives at $n = 0$
 output at $n = 0$: $h[0] = 1$
 :::step The system still "remembers" the kick one sample later
@@ -4689,6 +4802,7 @@ output at $n = 2$: $h[2] = 1$
 output at $n = 3, 4, \dots$: $0$
 :::answer
 The system repeats each kick for three samples and then forgets it: a short echo of length 3. We will see shortly that this means it **adds up the last three inputs**.
+:::remember **h[n] = answer to δ[n].**
 ```
 
 ## Why the impulse response is enough
@@ -4732,6 +4846,7 @@ Read it aloud: **the output now is the present input times $h[0]$, plus the inpu
 $h[0] = h[1] = h[2] = 1$, zero elsewhere.
 :::find
 $y[n]$ for any input $x[n]$.
+:::idea Each input sample is a kick of its own; the answers add up.
 :::step Write the weighted sum $y[n] = \sum_m h[m]\,x[n - m]$
 $y[n] = h[0]x[n] + h[1]x[n - 1] + h[2]x[n - 2]$
 :::step Put in the weights
@@ -4739,6 +4854,7 @@ $y[n] = 1\cdot x[n] + 1\cdot x[n - 1] + 1\cdot x[n - 2]$
 :::answer
 $\ans{y[n] = x[n] + x[n - 1] + x[n - 2]}$: a 3-point **moving sum**. (Divide by 3 and it is a 3-point moving average.)
 Sense check: put in $x[n] = \delta[n]$. Only one term is non-zero at each $n$, and we get 1, 1, 1 at $n = 0, 1, 2$ ✓.
+:::remember **y[n] = Σh[m]x[n − m].**
 ```
 
 ```example Output sample by sample
@@ -4746,6 +4862,7 @@ Sense check: put in $x[n] = \delta[n]$. Only one term is non-zero at each $n$, a
 $h[0] = 1$, $h[1] = 0.5$ (zero elsewhere). Input $x[0] = 2$, $x[1] = 4$ (zero elsewhere).
 :::find
 The output sequence $y[n]$.
+:::idea Write one row for each kick, shifted, and add by columns.
 :::step Copy started by the kick $x[0] = 2$: $2\times h[n]$
 $2\times1 = 2$ at $n = 0$; $2\times0.5 = 1$ at $n = 1$
 :::step Copy started by the kick $x[1] = 4$: $4\times h[n - 1]$
@@ -4756,6 +4873,7 @@ $y[1] = 1 + 4 = 5$
 $y[2] = 2$
 :::answer
 $\ans{y = 2,\ 5,\ 2}$ for $n = 0, 1, 2$. Sense check with the weights: $y[1] = h[0]x[1] + h[1]x[0] = 4 + 0.5\times2 = 5$ ✓.
+:::remember **Scale, shift, add.**
 ```
 
 The same argument works in continuous time. There the input is not a row of separate kicks but a smooth curve, so we chop it into very thin strips, treat each strip as a small impulse, and let the strips become infinitely thin. The sum becomes an integral. Lesson 2 does this step by step.
@@ -4827,6 +4945,7 @@ The same reasoning goes one more step: the ramp $t\,u(t)$ is the running area of
 $\given{h(t) = \delta(t - 1) + \delta(t - 3)}$.
 :::find
 The step response at $t = 2$.
+:::idea The step response collects what of h has already come.
 :::step Running area of $\delta(t - 1)$: zero before 1, then the area 1 stays
 $u(t - 1)$
 :::step Running area of $\delta(t - 3)$
@@ -4837,6 +4956,7 @@ $s(t) = u(t - 1) + u(t - 3)$
 $s(2) = 1 + 0$
 :::answer
 $\ans{s(2) = 1}$. Only the impulse at $t = 1$ has been "collected" by time 2; the one at $t = 3$ has not arrived yet.
+:::remember **s(t) = area of h up to t.**
 ```
 
 ![The two kicks of h(t) and the staircase s(t) they build: at t = 2 only the first step has been climbed](fig:ss2-two-kicks-staircase)
@@ -4846,6 +4966,7 @@ $\ans{s(2) = 1}$. Only the impulse at $t = 1$ has been "collected" by time 2; th
 Step response $\given{s(t) = (1 - e^{-2t})\,u(t)}$.
 :::find
 $h(t)$.
+:::idea And back: the slope of the step response.
 :::step For $t > 0$, $s = 1 - e^{-2t}$. Differentiate $e^{-2t}$
 $\dfrac{d}{dt}e^{-2t} = -2e^{-2t}$
 :::step So the slope of $1 - e^{-2t}$ is
@@ -4857,6 +4978,7 @@ $(1 - e^{0}) - 0 = 0$, so no jump and no impulse
 :::answer
 $\ans{h(t) = 2e^{-2t}\,u(t)}$.
 Sense check: total area of $h$ $= 2\times\dfrac12 = 1$, which is the final value of $s$ ✓.
+:::remember **h = ds/dt; a jump in s gives an impulse.**
 ```
 
 ```example An integrator
@@ -4864,12 +4986,14 @@ Sense check: total area of $h$ $= 2\times\dfrac12 = 1$, which is the final value
 A block $\dfrac{1}{s}$ (an **integrator**: its output is the running area of its input), starting at rest. Input $u(t)$.
 :::find
 The output.
+:::idea Adding up a steady 1 makes a ramp.
 :::step Impulse response of an integrator: the running area of $\delta(t)$
 $h(t) = u(t)$
 :::step Step response = running area of $h$: area of a height-1 strip from 0 to $t$
 $\displaystyle\int_0^t 1\,d\tau = t$ for $t > 0$
 :::answer
 $\ans{y(t) = t\,u(t)}$, the unit ramp. Integrate a switch-on and you get a steadily growing ramp.
+:::remember **1/s: integrate.**
 ```
 
 ```example Discrete step response
@@ -4877,6 +5001,7 @@ $\ans{y(t) = t\,u(t)}$, the unit ramp. Integrate a switch-on and you get a stead
 $h[n] = (0.5)^n\,u[n]$, that is $h = 1, 0.5, 0.25, 0.125, \dots$ for $n = 0, 1, 2, 3, \dots$
 :::find
 $s[n]$ for $n = 0, 1, 2$, and its final value.
+:::idea In discrete time: keep adding.
 :::step $s[0] = h[0]$
 $1$
 :::step $s[1] = s[0] + h[1]$
@@ -4887,6 +5012,7 @@ $1.5 + 0.25 = 1.75$
 $2$
 :::answer
 $\ans{s = 1,\ 1.5,\ 1.75,\ \dots \to 2}$. Check the way back: $h[2] = s[2] - s[1] = 1.75 - 1.5 = 0.25$ ✓.
+:::remember **s[n] = Σh, h[n] = s[n] − s[n − 1].** End: 1/(1 − a).
 ```
 
 ## Impulse response from a differential equation
@@ -4917,6 +5043,7 @@ The bell picture again: the hammer gives the bell a sudden start, and after that
 $\dfrac{dy}{dt} + y = \delta(t)$, zero initial condition.
 :::find
 $y(t)$.
+:::idea The kick makes a jump to 1, then it dies away.
 :::step Compare with $\dfrac{dy}{dt} + a\,y = x$
 $a = 1$
 :::step The kick makes $y$ jump from 0 to 1; afterwards $y'' = -y$
@@ -4925,6 +5052,7 @@ $y = e^{-t}$ for $t > 0$
 $y = 0$ for $t < 0$
 :::answer
 $\ans{y(t) = e^{-t}\,u(t)}$. The $u(t)$ is essential: $e^{-t}$ alone would be non-zero (and huge) for negative $t$, before anything happened.
+:::remember **y′ + ay = x → h = e^(−at)u(t).**
 ```
 
 ```example A gain in front
@@ -4932,6 +5060,7 @@ $\ans{y(t) = e^{-t}\,u(t)}$. The $u(t)$ is essential: $e^{-t}$ alone would be no
 $\dfrac{dy}{dt} + 3y = 2x(t)$.
 :::find
 $h(t)$ and the final value of the step response.
+:::idea The factor in front makes the jump larger.
 :::step The input enters as $2x$, so the kick has area 2 and the jump is 2
 $y(0^+) = 2$
 :::step After the kick $y'' = -3y$
@@ -4941,6 +5070,7 @@ $\dfrac23$
 :::answer
 $\ans{h(t) = 2e^{-3t}u(t)}$, and the step response settles at $\ans{2/3}$.
 Sense check from the equation: when the output has settled, $y'' = 0$, so $3y = 2\times1$ and $y = 2/3$ ✓.
+:::remember **h = be^(−at)u, end of the step b/a.**
 ```
 
 ```watchout
@@ -5284,6 +5414,7 @@ So $y(t)$ rises in a straight line from 0 at $t = 0$ to 1 at $t = 1$, and falls 
 $x(t) = e^{-t}u(t)$, $h(t) = e^{-2t}u(t)$.
 :::find
 $z = x * h$.
+:::idea Turn one round, slide it over the other, and take the area where they overlap.
 :::step Flip and slide: $x(\tau)$ lives on $\tau > 0$; $h(t - \tau)$ lives where $t - \tau > 0$, i.e. $\tau < t$
 overlap is $0 < \tau < t$ (only when $t > 0$)
 :::step Write the integral over the overlap
@@ -5298,6 +5429,7 @@ $e^{-2t}(e^{t} - 1) = e^{-t} - e^{-2t}$
 $\ans{z(t) = (e^{-t} - e^{-2t})\,u(t)}$.
 Sense check 1: $z(0) = 1 - 1 = 0$. The overlap at $t = 0$ has zero width, so the output must start at 0 ✓.
 Sense check 2: area of $z$ $= 1 - \tfrac12 = \tfrac12$, and area of $x$ × area of $h$ $= 1\times\tfrac12 = \tfrac12$ ✓ (the area rule, derived below).
+:::remember **e^(−at) * e^(−bt) = (e^(−at) − e^(−bt))/(b − a).**
 ```
 
 ![For t > 0 the flipped h (green) overlaps x (blue) only between 0 and t: those are the limits of the integral](fig:ss2-flip-exp)
@@ -5313,6 +5445,7 @@ When one signal is a plain pulse of height 1, the flip and slide becomes very si
 $x(t) = 1$ for $-0.5 < t < 0.5$ (a unit pulse of width 1 centred at 0). $y(t) = t - 2$ for $0 < t < 4$, zero elsewhere.
 :::find
 The time $t$ at which $z = x * y$ is largest, and the largest value.
+:::idea The pulse is a window. Slide it to where it catches most.
 :::step Use $z(t) = \int y(\tau)\,x(t - \tau)\,d\tau$. $x(t - \tau) = 1$ when $-0.5 < t - \tau < 0.5$
 window: $t - 0.5 < \tau < t + 0.5$
 :::step So $z(t)$ is the area of $y$ inside a window of width 1 centred at $t$
@@ -5327,6 +5460,7 @@ $\dfrac{1.9^2 - 0.9^2}{2} = \dfrac{3.61 - 0.81}{2} = 1.4$
 $\dfrac{2^2 - 1.1^2}{2} = \dfrac{4 - 1.21}{2} = 1.395$
 :::answer
 Largest at $\ans{t = 3.5}$, value $\ans{1.5}$. Moving the window left brings in smaller values; moving it right loses part of the window past the end of $y$.
+:::remember **Pulse * y = area of y in the window.**
 ```
 
 ![A window of width 1 slides along y(t) = t - 2; the output is the shaded area in the window, largest when the window sits on 3 to 4](fig:ss2-moving-window)
@@ -5346,6 +5480,7 @@ $$x[n]:\ x[0] = 1,\ x[1] = 2,\ x[2] = 3; \qquad h[n]:\ h[0] = 1,\ h[1] = 1$$
 $x = 1, 2, 3$ at $n = 0, 1, 2$; $h = 1, 1$ at $n = 0, 1$.
 :::find
 $y[n] = x[n] * h[n]$.
+:::idea Slide and add up, sample by sample.
 :::step $n = 0$: flipped $h$ covers $k = -1, 0$; only $k = 0$ meets $x$
 $y[0] = x[0]\times1 = 1$
 :::step $n = 1$: covers $k = 0, 1$
@@ -5358,6 +5493,7 @@ $y[3] = 3\times1 = 3$
 $y = 0$
 :::answer
 $\ans{y = 1, 3, 5, 3}$ at $n = 0, 1, 2, 3$. Length $= 3 + 2 - 1 = 4$ ✓. Sum of $y$ $= 12$, and (sum of $x$) × (sum of $h$) $= 6\times2 = 12$ ✓.
+:::remember **Length N + M − 1; sum of y = product of the sums.**
 ```
 
 **A shortcut: long multiplication without carries.** Write the samples as digits and multiply: $123\times11 = 1353$. The digits 1, 3, 5, 3 are exactly our $y$. This is no accident. In long multiplication each digit of one number is multiplied by the whole other number, shifted one place for each position, and the rows are added: that is precisely "each sample starts a shifted, scaled copy, and the copies are added". The only difference is that convolution never carries (if a column adds to 12, the sample is simply 12).
@@ -5367,6 +5503,7 @@ $\ans{y = 1, 3, 5, 3}$ at $n = 0, 1, 2, 3$. Length $= 3 + 2 - 1 = 4$ ✓. Sum of
 $x[-1] = 2$, $x[0] = -1$; $h[0] = 1$, $h[1] = 2$, $h[2] = 1$ (zero elsewhere).
 :::find
 $y = x * h$.
+:::idea The starts add, and then it is the same.
 :::step Start index: (start of $x$) + (start of $h$)
 $-1 + 0 = -1$
 :::step Length: $2 + 3 - 1$
@@ -5382,6 +5519,7 @@ $y[1] = 2 - 2 = 0$
 $y[2] = -1$
 :::answer
 $\ans{y = 2, 3, 0, -1}$ at $n = -1, 0, 1, 2$. Sum check: $(2 - 1)\times(1 + 2 + 1) = 4$, and $2 + 3 + 0 - 1 = 4$ ✓.
+:::remember **Start = start of x + start of h.**
 ```
 
 ## Properties of convolution, each with its reason
@@ -5420,12 +5558,14 @@ $$x(t) * h(t)\ \leftrightarrow\ X(s)\,H(s)$$
 $g(t) = 1$ for $0 < t < 1$ (zero elsewhere). Two such blocks in cascade.
 :::find
 Peak of the overall impulse response.
+:::idea Two equal boxes make a triangle.
 :::step Overall $h = g * g$: two equal unit pulses give the triangle of Example 1, from 0 to 2
 peak at $t = 1$
 :::step Peak = area of full overlap $= 1\times1$
 $1$
 :::answer
 $\ans{\text{Peak} = 1}$ (a triangle of base 2, height 1).
+:::remember **Peak = full overlap; base = 2 widths.**
 ```
 
 ### 4. The impulse does nothing; a delayed impulse only delays
@@ -5445,12 +5585,14 @@ A system whose impulse response is $\delta(t - t_0)$ is a pure delay. Two such d
 $h_1[n] = \delta[n - 1] + \delta[n + 1]$, $h_2[n] = \delta[n] + \delta[n - 1]$.
 :::find
 Overall impulse response.
+:::idea Impulses only shift, so multiply out like brackets.
 :::step Cascade: $h = h_1 * h_2$. Spread it out like a product of brackets (distributive rule)
 $\delta[n-1]*\delta[n] + \delta[n-1]*\delta[n-1] + \delta[n+1]*\delta[n] + \delta[n+1]*\delta[n-1]$
 :::step Shifts add in each term: $(1 + 0),\ (1 + 1),\ (-1 + 0),\ (-1 + 1)$
 $\delta[n - 1] + \delta[n - 2] + \delta[n + 1] + \delta[n]$
 :::answer
 $\ans{h[n] = \delta[n-2] + \delta[n-1] + \delta[n] + \delta[n+1]}$.
+:::remember **δ[n − a] * δ[n − b] = δ[n − a − b].**
 ```
 
 ```watchout
@@ -5532,12 +5674,14 @@ Because the system is linear and time-invariant, an input built from steps gives
 $h(t) = t\,u(t)$, input $u(t - 1)$.
 :::find
 Output.
+:::idea First the answer to the plain step, then shift the whole.
 :::step Step response (input $u(t)$): running area of $h$, $\int_0^t \tau\,d\tau$
 $\dfrac{t^2}{2}u(t)$
 :::step The input is delayed by 1, so delay the **whole** output (replace every $t$ by $t - 1$)
 $\dfrac{(t - 1)^2}{2}\,u(t - 1)$
 :::answer
 $\ans{y(t) = \dfrac{(t-1)^2}{2}\,u(t - 1)}$. A common wrong answer delays only the $u$ and not the $t^2$.
+:::remember **Every t becomes t − 1.**
 ```
 
 ```example A pulse into an RC-like system
@@ -5545,6 +5689,7 @@ $\ans{y(t) = \dfrac{(t-1)^2}{2}\,u(t - 1)}$. A common wrong answer delays only t
 $h(t) = e^{-t}u(t)$, input a unit pulse from 0 to 1, $x = u(t) - u(t - 1)$.
 :::find
 $y(1)$ and $y(2)$.
+:::idea A pulse is step on, step off.
 :::step Step response: running area of $e^{-t}$
 $s(t) = (1 - e^{-t})\,u(t)$
 :::step Output $= s(t) - s(t - 1)$. At $t = 1$ the second part is still zero
@@ -5555,6 +5700,7 @@ $y(2) = (1 - e^{-2}) - (1 - e^{-1})$
 $y(2) = e^{-1} - e^{-2} = 0.368 - 0.135 = 0.233$
 :::answer
 $\ans{y(1) = 0.632}$, $\ans{y(2) = 0.233}$: the output charges up while the pulse is on, then decays.
+:::remember **y = s(t) − s(t − 1).**
 ```
 
 ## How the exam asks it
@@ -6007,6 +6153,7 @@ The discrete version is the same argument with the sum $y[n] = \sum_k h[k]\,x[n 
 $a$ and $T$ are positive numbers. (a) $e^{at}u(t)$ (b) $e^{-a(t - T)}u(t)$ (c) $1 + e^{-at}u(t)$ (d) $e^{-a(t + T)}u(t)$ (e) $e^{-a(t + T)}u(t + T)$
 :::find
 Which are causal?
+:::idea It must not answer before the kick.
 :::step (a) $u(t)$ makes it zero for $t < 0$. (It grows for $t > 0$, so it is unstable, but that is a different question.)
 causal
 :::step (b) $e^{-a(t - T)} = e^{aT}e^{-at}$, a constant times $e^{-at}$; still switched on by $u(t)$
@@ -6020,6 +6167,7 @@ non-causal
 :::answer
 Causal: (a), (b), (d). $\ans{\text{Non-causal: (c) and (e)}}$.
 Lesson: look only at **where the switch $u(\cdot)$ turns on**; a shift inside the exponential only changes the size.
+:::remember **h(t) = 0 for t < 0. Look where u(·) switches on.**
 ```
 
 ```remember
@@ -6081,6 +6229,7 @@ Think of $h$ as the "echo strength" of the hall. If the echoes die out fast enou
 (a) $h(t) = e^{-2t}u(t)$; (b) $h(t) = u(t)$; (c) $h[n] = (0.5)^nu[n]$.
 :::find
 Stability of each.
+:::idea Is the area of |h| finite?
 :::step (a) $\int_0^\infty e^{-2t}\,dt = \left[\dfrac{e^{-2t}}{-2}\right]_0^\infty = 0 - \dfrac{1}{-2}$
 $= 0.5$ (finite) → stable
 :::step (b) $\int_0^\infty 1\,dt$
@@ -6089,6 +6238,7 @@ $= \infty$ → unstable (this is the integrator: a step input gives a ramp)
 $= 2$ (finite) → stable
 :::answer
 $\ans{\text{(a) stable, (b) unstable, (c) stable.}}$
+:::remember **∫|h| < ∞ → stable.** An integrator is not.
 ```
 
 ```example Two tempting traps
@@ -6096,6 +6246,7 @@ $\ans{\text{(a) stable, (b) unstable, (c) stable.}}$
 (a) $h[n] = 0.9$ for every $n \ge 0$. (b) $h[n] = \dfrac{1}{n}$ for $n \ge 1$ (zero otherwise).
 :::find
 Stable or not?
+:::idea Small values are not enough, there may be endlessly many.
 :::step (a) Every value is between 0 and 1, but there are infinitely many of them: $0.9 + 0.9 + 0.9 + \dots$
 grows without limit → unstable
 :::step (b) $\sum |h| = 1 + \dfrac12 + \dfrac13 + \dfrac14 + \dots$ Group the terms: $\dfrac13 + \dfrac14 > \dfrac12$; $\dfrac15 + \dots + \dfrac18 > \dfrac12$; and so on
@@ -6104,6 +6255,7 @@ an endless supply of halves → $\infty$ → unstable
 finite energy, yet unstable
 :::answer
 $\ans{\text{Both are unstable.}}$ Small values are not enough: their **sum of sizes** must be finite. And finite energy ($\sum|h|^2$) is not the test either.
+:::remember **1/n: sum grows without end.**
 ```
 
 ```remember
@@ -6159,6 +6311,7 @@ In discrete time a pole contributes a term $p^n$ (not $e^{pt}$), and $p^n$ dies 
 A causal LTI system: $y[n] - 2a\,y[n-1] + a^2\,y[n-2] = x[n] - a\,x[n-1]$.
 :::find
 For which $a$ is it unstable?
+:::idea Cancel first, then look at the pole.
 :::step Let $D$ stand for "delay by one sample" ($D\,y[n] = y[n-1]$, $D^2y[n] = y[n-2]$). The $y$ side is $(1 - 2aD + a^2D^2)\,y$, and the bracket factorises
 $1 - 2aD + a^2D^2 = (1 - aD)^2$
 :::step The $x$ side is
@@ -6169,6 +6322,7 @@ $y[n] - a\,y[n-1] = x[n]$
 $|a| < 1$
 :::answer
 Unstable for $\ans{|a| \ge 1}$. Always cancel common factors first; here the cancellation leaves a single pole at $a$.
+:::remember **aⁿu[n]: stable for |a| < 1.**
 ```
 
 ```watchout
@@ -6193,6 +6347,7 @@ Why $h * h_{inv} = \delta$: putting the inverse after the system must give back 
 An echo system $h[n] = \delta[n] + 0.5\,\delta[n - 1]$, that is $y[n] = x[n] + 0.5\,x[n-1]$.
 :::find
 Check that $h_{inv}[n] = (-0.5)^n u[n]$ undoes it.
+:::idea To take away an echo, subtract it, then the echo of the echo, and so on.
 :::step $h * h_{inv}$: the first part of $h$ gives $h_{inv}$ itself; the second gives $0.5\,h_{inv}[n - 1]$
 $(-0.5)^n u[n] + 0.5\,(-0.5)^{n-1}u[n-1]$
 :::step At $n = 0$ only the first term exists
@@ -6203,6 +6358,7 @@ $= -(-0.5)^n$
 $(-0.5)^n - (-0.5)^n = 0$
 :::answer
 $h * h_{inv} = \delta[n]$ ✓. The inverse is IIR but stable ($|-0.5| < 1$). Other inverse pairs: a delay $\delta(t - 2)$ is undone by an advance $\delta(t + 2)$ (non-causal); an integrator $u(t)$ is undone by a differentiator.
+:::remember **h * h_inv = δ.**
 ```
 
 ## How the exam asks it
@@ -6482,6 +6638,7 @@ For a causal system ($h = 0$ for $\tau < 0$) the integral runs from 0: it is the
 $h(t) = e^{-2t}u(t)$ (the system $y'' + 2y = x$). Input $x(t) = e^{t}$, running for all time.
 :::find
 The output.
+:::idea An exponential goes through and only changes in size.
 :::step $H(s) = \int_0^\infty e^{-2\tau}e^{-s\tau}\,d\tau$ with $s = 1$
 $H(1) = \displaystyle\int_0^\infty e^{-3\tau}\,d\tau$
 :::step Integrate
@@ -6491,6 +6648,7 @@ $y(t) = \dfrac13 e^{t}$
 :::answer
 $\ans{y(t) = \tfrac13 e^{t}}$: the same exponential, one third as big.
 Check in the equation: $y'' + 2y = \tfrac13e^{t} + \tfrac23e^{t} = e^{t} = x$ ✓.
+:::remember **e^(st) → H(s)e^(st).**
 ```
 
 The same holds in discrete time. For $x[n] = z^n$ ($z$ a constant, possibly complex), $y[n] = \sum_k h[k]\,z^{n - k} = z^n\sum_k h[k]\,z^{-k} = H(z)\,z^n$. So **$z^n$ is an eigen-signal of every discrete LTI system.**
@@ -6527,6 +6685,7 @@ $$H(j\omega) = \int_{-\infty}^{\infty} h(\tau)\,e^{-j\omega\tau}\,d\tau$$
 $h(t) = e^{-at}u(t)$ with $a > 0$.
 :::find
 $H(j\omega)$, and its gain and phase at $\omega = a$.
+:::idea For a sine put s = jω.
 :::step Definition with the causal limits
 $H(j\omega) = \displaystyle\int_0^\infty e^{-a\tau}e^{-j\omega\tau}\,d\tau = \int_0^\infty e^{-(a + j\omega)\tau}\,d\tau$
 :::step Integrate (the term at $\infty$ is 0 because $a > 0$)
@@ -6539,6 +6698,7 @@ $\angle H = -\tan^{-1}\dfrac{\omega}{a}$
 $|H| = \dfrac{1}{\sqrt{2}\,a} = \dfrac{0.707}{a}$, $\angle H = -\tan^{-1}1 = -45^\circ$
 :::answer
 $\ans{H(j\omega) = \dfrac{1}{a + j\omega}}$. At $\omega = a$ the gain has fallen to 0.707 of its zero-frequency value $1/a$, and the output lags by $45^\circ$.
+:::remember **1/(a + jω): at ω = a 0.707 and −45°.**
 ```
 
 ![Gain (top) and phase (bottom) of H(jω) = 1/(1 + jω): slow signals pass at full size; fast ones are cut down and lag by up to 90°](fig:ss2-h-mag-phase)
@@ -6577,6 +6737,7 @@ Same frequency. Amplitude multiplied by $|H(j\omega_0)|$. Phase increased by $\a
 $\dfrac{dy}{dt} + y = x(t)$ (so $H(j\omega) = \dfrac{1}{1 + j\omega}$). Input $x(t) = 2\cos t$.
 :::find
 The steady-state output.
+:::idea Size times |H|, angle plus ∠H.
 :::step $\omega_0 = 1$; $H(j1) = \dfrac{1}{1 + j}$. Size of $1 + j$: $\sqrt{1^2 + 1^2}$
 $\sqrt2 = 1.414$
 :::step Gain
@@ -6588,6 +6749,7 @@ $1.414$
 :::answer
 $\ans{y(t) = 1.414\cos(t - 45^\circ)}$.
 Check in the equation: $1.414\cos(t - 45^\circ) = 1.414(0.707\cos t + 0.707\sin t) = \cos t + \sin t$. Then $y'' = -\sin t + \cos t$, and $y'' + y = 2\cos t$ ✓.
+:::remember **Same frequency always.**
 ```
 
 ### What "steady state" means here
@@ -6632,6 +6794,7 @@ Both are eigen-signals, with the **same** eigenvalue $H(j\omega_0)$.
 $h(t) = e^{-|t|}$ (real and even). Inputs $\cos 2t$ and $\sin 2t$.
 :::find
 Are they eigen-signals? With what eigenvalue?
+:::idea A symmetric h has a real H: it scales, but does not shift.
 :::step Right half: $\int_0^\infty e^{-\tau}e^{-j\omega\tau}\,d\tau$ (the first-order result above, with $a = 1$)
 $\dfrac{1}{1 + j\omega}$
 :::step Left half: $\int_{-\infty}^0 e^{\tau}e^{-j\omega\tau}\,d\tau$, the mirror image
@@ -6642,6 +6805,7 @@ $\dfrac{2}{1 + \omega^2}$, a real number
 $H(j2) = \dfrac{2}{1 + 4} = 0.4$
 :::answer
 $\cos 2t \to 0.4\cos2t$ and $\sin 2t \to 0.4\sin 2t$. $\ans{\text{Both are eigen-signals, with the same eigenvalue 0.4.}}$ (The system is non-causal, as an even $h$ must be, but it is LTI and stable, which is all the eigen-signal rule needs.)
+:::remember **h real and even → H real.** Both keep their form.
 ```
 
 If instead $h$ is real and **odd**, the cosine integral vanishes and $H(j\omega)$ is purely imaginary: a phase of $\pm90^\circ$. Then $\cos\omega_0 t$ comes out as a multiple of $\sin\omega_0 t$, so neither is an eigen-signal.
@@ -6675,6 +6839,7 @@ This is what a **filter** is: a system whose gain is large at the frequencies we
 $H(j\omega) = \dfrac{1}{1 + j\omega}$. Input $x(t) = 1 + \cos t + \cos 10t$.
 :::find
 The steady-state output.
+:::idea Each tone goes through on its own; the fast ones come out small.
 :::step DC term ($\omega = 0$): $H(0) = 1$
 $1\times1 = 1$
 :::step $\omega = 1$: gain $\dfrac{1}{\sqrt2} = 0.707$, phase $-\tan^{-1}1$
@@ -6687,6 +6852,7 @@ $-84.3^\circ$
 $y = 1 + 0.707\cos(t - 45^\circ) + 0.0995\cos(10t - 84.3^\circ)$
 :::answer
 $\ans{y(t) = 1 + 0.707\cos(t - 45^\circ) + 0.0995\cos(10t - 84.3^\circ)}$. The fast wiggle at 10 rad/s is cut to a tenth; the DC passes untouched. A low-pass system **smooths**.
+:::remember **DC: H(0). Then add.**
 ```
 
 ![Spectrum before (blue lines) and after (red lines) the low-pass gain curve: the line at ω = 10 is almost removed](fig:ss2-filter-sum)
@@ -6696,6 +6862,7 @@ $\ans{y(t) = 1 + 0.707\cos(t - 45^\circ) + 0.0995\cos(10t - 84.3^\circ)}$. The f
 An ideal band-pass filter passes $18$ Hz $< |f| < 22$ Hz with gain 0.5 and zero phase, and blocks every other frequency completely. Input: $x(t) = \cos(2\pi6t) + \cos(2\pi12t) + \cos(2\pi19t) + \cos(2\pi24t)$.
 :::find
 The output.
+:::idea The filter is a gate: in or out.
 :::step Frequencies present ($\omega = 2\pi f$, so read $f$ straight off)
 6, 12, 19, 24 Hz
 :::step Which lie inside 18 to 22 Hz?
@@ -6704,6 +6871,7 @@ only 19 Hz
 $0.5\cos(2\pi19t)$
 :::answer
 $\ans{y(t) = 0.5\cos(2\pi\,19\,t)}$. (In Chapter 4 you will see that an impulse response of the form "sinc pulse × $\cos(2\pi f_c t)$" has exactly such a rectangular band-pass $H$, centred on $f_c$. Exam questions give $h(t)$ in that form; the work is to find the band and then keep only the tones inside it.)
+:::remember **Compare each f with the pass band.**
 ```
 
 ```example A frequency that is blocked
@@ -6711,6 +6879,7 @@ $\ans{y(t) = 0.5\cos(2\pi\,19\,t)}$. (In Chapter 4 you will see that an impulse 
 $H(s) = \dfrac{s^2 + 4}{(s + 1)(s + 2)}$. Input $x(t) = 3\sin2t$.
 :::find
 The steady-state output.
+:::idea A zero exactly at jω blocks this tone.
 :::step Poles at $-1$ and $-2$, both in the left half: stable, so a steady state exists
 stable
 :::step Put $s = j2$ in the numerator: $(j2)^2 + 4$
@@ -6719,6 +6888,7 @@ $-4 + 4 = 0$
 output $= 3\times0 = 0$
 :::answer
 $\ans{y_{ss}(t) = 0}$. A zero sitting on the $j\omega$ axis at $\pm j2$ **blocks** the frequency 2 rad/s completely: this is a **notch** filter.
+:::remember **s² + 4: 2 rad/s gone.**
 ```
 
 ### The same in discrete time
@@ -6730,6 +6900,7 @@ For a discrete LTI system, $e^{j\Omega n}$ (with $\Omega$ in radians per sample)
 $y[n] = \tfrac12(x[n] + x[n - 1])$, that is $h[0] = h[1] = \tfrac12$.
 :::find
 The output for (a) $x[n] = 1$, (b) $x[n] = (-1)^n$, (c) $x[n] = \cos(\pi n/2)$.
+:::idea The mean of two neighbours keeps the slow and kills +1, −1, +1.
 :::step Eigenvalue: put $x[n] = e^{j\Omega n}$; then $x[n-1] = e^{-j\Omega}e^{j\Omega n}$
 $H(e^{j\Omega}) = \tfrac12 + \tfrac12e^{-j\Omega}$
 :::step (a) $x = 1$ is $\Omega = 0$: $H = \tfrac12 + \tfrac12$
@@ -6743,6 +6914,7 @@ $-45^\circ$
 :::answer
 (a) $\ans{1}$; (b) $\ans{0}$; (c) $\ans{0.707\cos(\pi n/2 - 45^\circ)}$.
 Check (b) directly: $\tfrac12\big((-1)^n + (-1)^{n-1}\big) = 0$, since neighbouring samples are equal and opposite ✓. Check (c) at $n = 0$: $\tfrac12(\cos0 + \cos(-\pi/2)) = \tfrac12(1 + 0) = 0.5$, and $0.707\cos(-45^\circ) = 0.5$ ✓.
+:::remember **Ω = π is the fastest discrete signal.**
 ```
 
 ```watchout
@@ -6967,6 +7139,7 @@ The amplitude $A$ and the phase $\theta$ do not change the period.
 $x(t) = 8\sin\left(0.8\pi t + \dfrac\pi4\right)$.
 :::find
 The fundamental period.
+:::idea How long until ωt has gone once round?
 :::step Read the angular frequency
 $\omega = \given{0.8\pi}$ rad/s
 :::step $T = 2\pi/\omega$
@@ -6977,6 +7150,7 @@ $T = \dfrac{2}{0.8}$
 $\ans{T = 2.5\ \text{s}}$
 :::answer
 2.5 s. Sense check: $0.8\pi \times 2.5 = 2\pi$, one full turn ✓. The 8 and the $\pi/4$ play no part. A common wrong answer is 1.25 s, which comes from using $\pi/\omega$.
+:::remember **T = 2π/ω.** Size and phase do not matter.
 ```
 
 ### A trap: squares and absolute values
@@ -6990,6 +7164,7 @@ You can see it in algebra too. From the double-angle identity, $\cos^2\theta = \
 $x(t) = \cos^2(3t)$.
 :::find
 The fundamental period.
+:::idea A square has no minus, so it repeats twice as often.
 :::step Use $\cos^2\theta = \dfrac{1 + \cos 2\theta}{2}$ with $\theta = 3t$
 $x(t) = \dfrac12 + \dfrac12\cos 6t$
 :::step The only changing part has $\omega = 6$ rad/s
@@ -6998,6 +7173,7 @@ $T = \dfrac{2\pi}{6}$
 $\ans{T = \dfrac{\pi}{3} \approx 1.05\ \text{s}}$
 :::answer
 $\pi/3$ s, not $2\pi/3$ s. Sense check: $\cos 3t$ itself has period $2\pi/3$; squaring halves it ✓. The constant $\tfrac12$ does not affect the period.
+:::remember **cos² θ = (1 + cos 2θ)/2.**
 ```
 
 ## Adding two periodic signals: the runners on a track
@@ -7056,6 +7232,7 @@ Two shortcuts for awkward numbers:
 $v(t) = 30\sin100t + 10\cos300t + 6\sin(500t + \pi/4)$.
 :::find
 The fundamental frequency, and which harmonic each term is.
+:::idea The greatest common step of all frequencies.
 :::step List the frequencies (rad/s)
 $100,\ 300,\ 500$
 :::step Ratios $300/100$ and $500/100$
@@ -7068,6 +7245,7 @@ $100/100 = 1,\quad 300/100 = 3,\quad 500/100 = 5$
 $T_0 = 2\pi/100 = 0.0628$ s
 :::answer
 $\omega_0 = 100$ rad/s. The terms are the 1st, 3rd and 5th harmonics. A common wrong answer is 1500, which is the LCM of the frequencies: the LCM belongs to the **periods**, the HCF to the **frequencies**.
+:::remember **HCF; each one ÷ HCF = its harmonic.**
 ```
 
 ```example A GATE favourite with π inside
@@ -7075,6 +7253,7 @@ $\omega_0 = 100$ rad/s. The terms are the 1st, 3rd and 5th harmonics. A common w
 $x(t) = \sin(4\pi t) + \cos(6\pi t)$.
 :::find
 The fundamental period.
+:::idea Two runners on a ring: when do both stand at the start again?
 :::step Periods $T = 2\pi/\omega$
 $T_1 = \dfrac{2\pi}{4\pi} = \dfrac12$ s, $\quad T_2 = \dfrac{2\pi}{6\pi} = \dfrac13$ s
 :::step Over a common denominator of 6
@@ -7087,6 +7266,7 @@ $\ans{T_0 = 1\ \text{s}}$
 $2\pi$ rad/s, and $2\pi/2\pi = 1$ s ✓
 :::answer
 1 s. Sense check: in 1 s the first term does 2 cycles and the second does 3, both whole numbers ✓.
+:::remember **LCM of the periods: LCM of the tops over HCF of the bottoms.**
 ```
 
 ```example The fundamental need not be present
@@ -7094,6 +7274,7 @@ $2\pi$ rad/s, and $2\pi/2\pi = 1$ s ✓
 $x(t) = \sin\left(\dfrac t3\right) + \cos\left(\dfrac t2\right)$.
 :::find
 The fundamental frequency and period.
+:::idea The common step may be a tone that is not there at all.
 :::step Frequencies
 $\omega_1 = \dfrac13,\quad \omega_2 = \dfrac12$ rad/s
 :::step Over a common denominator of 6
@@ -7106,6 +7287,7 @@ $T_0 = 2\pi\times6 = \ans{12\pi\ \text{s}}$
 $\text{LCM}(6\pi, 4\pi) = 12\pi$ ✓
 :::answer
 $\omega_0 = 1/6$ rad/s, $T_0 = 12\pi \approx 37.7$ s. The two terms are the **2nd** and **3rd** harmonics. There is no term at $\omega_0$ itself, and that is fine: the fundamental frequency is about how often the **whole** sum repeats.
+:::remember **HCF of ⅓ and ½ is 1/6. Same bottom first.**
 ```
 
 ### A product: turn it into a sum first
@@ -7117,6 +7299,7 @@ A product of two sinusoids is not in the "sum" form, so first use a product-to-s
 $x(t) = \sin 2t\cdot\cos 3t$.
 :::find
 The fundamental period.
+:::idea A product hides two other frequencies: sum and difference.
 :::step Product to sum with $A = 2t$, $B = 3t$
 $x(t) = \dfrac12\left[\sin 5t + \sin(-t)\right]$
 :::step $\sin(-t) = -\sin t$
@@ -7127,6 +7310,7 @@ $\omega_0 = 1$ rad/s
 $\ans{T_0 = 2\pi\ \text{s}}$
 :::answer
 $2\pi$ s. Sense check: the factor periods are $\pi$ and $2\pi/3$; their LCM is also $2\pi$ ✓.
+:::remember **sin A cos B = ½[sin(A + B) + sin(A − B)].**
 ```
 
 ```example Which one is not periodic?
@@ -7134,6 +7318,7 @@ $2\pi$ s. Sense check: the factor periods are $\pi$ and $2\pi/3$; their LCM is a
 (A) $\cos\pi t + \cos\pi t$ (B) $\cos\sqrt3t + \cos3\sqrt3t$ (C) $\sin t + \cos 5t$ (D) $\sin t + \cos\sqrt3 t$.
 :::find
 Which sums are periodic.
+:::idea Only the ratio matters, not the root itself.
 :::step (A) is $2\cos\pi t$, one frequency
 periodic, $T = 2\pi/\pi = 2$ s
 :::step (B) ratio $3\sqrt3/\sqrt3$
@@ -7144,6 +7329,7 @@ $5$: rational, periodic, $T = 2\pi$ s
 irrational: **not periodic**
 :::answer
 (A), (B), (C) are periodic; only (D) is not. A $\sqrt3$ in **both** terms (as in B) cancels in the ratio, so it does no harm. A $\sqrt3$ in only **one** term (as in D) spoils it. In the same way $\sin\pi t + \sin t$ has ratio $\pi$, so it is not periodic.
+:::remember **√3 in both: fine. In one only: not periodic.**
 ```
 
 ## Periodic signals are power signals
@@ -7472,6 +7658,7 @@ $$c_n = \sqrt{a_n^2 + b_n^2}\ \ (\text{amplitude of the } n\text{th harmonic}), 
 (i) $x(t) = 3 + 4\cos100t - 2\sin100t + 5\sin300t$. (ii) $y(t) = 4\sin^2(50t)$.
 :::find
 The Fourier coefficients of each.
+:::idea It is already a sum of sines, so just read it off.
 :::step (i) HCF of 100 and 300
 $\omega_0 = 100$ rad/s
 :::step (i) Compare with the series term by term
@@ -7486,6 +7673,7 @@ $y = 2 - 2\cos100t$
 $a_0 = 2,\ a_1 = -2$; all others 0
 :::answer
 When a signal is already a sum of sinusoids, its Fourier series is the signal itself: just read the coefficients. In (ii) the "fundamental" is 100 rad/s, not 50: $\sin^2$ halves the period (lesson 1).
+:::remember **Compare term by term; squares first into cos 2θ.**
 ```
 
 For a square wave or a triangle wave we cannot read them off. We need a way to **pull out** one coefficient at a time. That way rests on one beautiful fact: orthogonality.
@@ -7561,6 +7749,7 @@ Notice $a_0$ has $\tfrac{1}{T_0}$ but $a_n$ and $b_n$ have $\tfrac{2}{T_0}$. The
 $x(t) = +A$ for $0 < t < T_0/2$ and $-A$ for $T_0/2 < t < T_0$, repeating.
 :::find
 Its Fourier series.
+:::idea Multiply with the sine you look for and average. The plus and minus halves work together.
 :::step $a_0$: area of the first half
 $A\times\dfrac{T_0}{2}$
 :::step Area of the second half
@@ -7590,6 +7779,7 @@ $b_n = 0$
 :::answer
 $x(t) = \dfrac{4A}{\pi}\left(\sin\omega_0t + \dfrac13\sin3\omega_0t + \dfrac15\sin5\omega_0t + \cdots\right)$.
 Only odd harmonics; harmonic $n$ is $1/n$ of the fundamental. The fundamental, $4A/\pi = 1.27A$, is **taller** than the square wave itself; the higher harmonics pull the peaks back down to $A$.
+:::remember **Square: 4A/nπ, odd n only.**
 ```
 
 ## The exponential (complex) Fourier series
@@ -7638,6 +7828,7 @@ The size $|C_n| = \tfrac12\sqrt{a_n^2 + b_n^2} = c_n/2$: each harmonic''s amplit
 The square wave above: $a_0 = 0$, $a_n = 0$, $b_n = \dfrac{4A}{n\pi}$ for odd $n$.
 :::find
 $C_n$, its size and its angle.
+:::idea Two turning arrows make one sine; each has half the size.
 :::step $C_n = \dfrac{a_n - jb_n}{2}$ for odd $n$
 $C_n = \dfrac{0 - j\,\dfrac{4A}{n\pi}}{2}$
 :::step Simplify
@@ -7650,6 +7841,7 @@ $-90^\circ$ for $n > 0$
 $+j\dfrac{2A}{n\pi}$, angle $+90^\circ$
 :::answer
 $C_n = \dfrac{2A}{jn\pi}$ for odd $n$, zero for even $n$ (including $C_0$). Sizes $0.64A, 0.21A, 0.13A, \dots$ on each side.
+:::remember **C_n = (a_n − jb_n)/2.**
 ```
 
 ### The rectangular pulse train, directly from the integral
@@ -7679,6 +7871,7 @@ The coefficients follow a $\sin x/x$ ("sinc") shape. $C_n = 0$ whenever $n\,d$ i
 $A = 1$ V, $d = \tau/T_0 = 1/4$.
 :::find
 $C_0$ to $C_4$.
+:::idea The shorter the pulse, the wider its spectrum.
 :::step $C_0 = A\,d$
 $C_0 = 1\times\dfrac14 = 0.25$ V
 :::step $C_n = d\cdot\dfrac{\sin(n\pi/4)}{n\pi/4}$; the $d$ and the $1/4$ cancel
@@ -7693,6 +7886,7 @@ $C_3 = 0.707/9.425 = 0.075$ V
 $C_4 = \ans{0}$
 :::answer
 0.25, 0.225, 0.159, 0.075, 0 V. Sense check: $C_0 = 0.25$ V is the average of a 1 V pulse that is on a quarter of the time ✓. The pulse is even, so every $C_n$ is real (no sines).
+:::remember **C_n = A sin(nπd)/(nπ); zero when nd is whole.**
 ```
 
 ## When does the series exist, and what does it converge to?
@@ -7772,6 +7966,7 @@ Think of a bank account split into separate pockets. The total money is the sum 
 $x(t) = 3 + 4\sin\omega_0t$.
 :::find
 The RMS value.
+:::idea Each tone heats on its own.
 :::step DC power
 $3^2 = 9$
 :::step Fundamental power, peak$^2/2$
@@ -7782,6 +7977,7 @@ $P = 9 + 8 = 17$
 $\ans{\sqrt{17} = 4.12}$
 :::answer
 4.12. A common mistake is $\sqrt{3^2 + 4^2} = 5$, which forgets that a sine''s power is peak$^2/2$, not peak$^2$.
+:::remember **DC squared, sines half of the peak squared.**
 ```
 
 ```example How much power is in the fundamental of a square wave?
@@ -7789,6 +7985,7 @@ $\ans{\sqrt{17} = 4.12}$
 A $\pm A$ square wave: $c_n = \dfrac{4A}{n\pi}$ for odd $n$.
 :::find
 The share of the total power in the fundamental, and in harmonics up to the 5th.
+:::idea Most of the square wave''s power is in its first sine.
 :::step Total power: $x^2 = A^2$ all the time
 $P = A^2$
 :::step Fundamental: $c_1^2/2 = \dfrac{16A^2}{\pi^2}\cdot\dfrac12$
@@ -7801,6 +7998,7 @@ $0.032A^2$
 $0.811 + 0.090 + 0.032 = 0.933$
 :::answer
 The fundamental alone carries **81 %** of the power; up to the 5th harmonic, 93 %. Sense check: if all odd harmonics are added, Parseval needs $\dfrac{8A^2}{\pi^2}\left(1 + \dfrac19 + \dfrac1{25} + \cdots\right) = A^2$, which holds because $1 + \tfrac19 + \tfrac1{25} + \cdots = \tfrac{\pi^2}{8}$ ✓.
+:::remember **81 %, 9 %, 3 %.**
 ```
 
 ```example Parseval in the two-sided form
@@ -7808,6 +8006,7 @@ The fundamental alone carries **81 %** of the power; up to the 5th harmonic, 93 
 $x(t) = 2 + 6\cos\omega_0t$.
 :::find
 $P$ both ways.
+:::idea The two-sided form has each tone twice, left and right.
 :::step Trig form: $a_0^2 + a_1^2/2$
 $4 + 36/2 = 22$
 :::step Exponential: $C_0 = 2$, and $C_{\pm1} = a_1/2$
@@ -7816,6 +8015,7 @@ $C_{\pm1} = 3$
 $4 + 9 + 9 = 22$
 :::answer
 $P = 22$ both ways ✓. Forgetting the line at $-1$ (giving 13) is the usual slip.
+:::remember **P = Σ|C_n|² over all n, also the negative ones.**
 ```
 
 ## Line spectra: the picture of a periodic signal
@@ -8218,12 +8418,14 @@ In the exponential form, $C_n = (a_n - jb_n)/2$. For an even signal $b_n = 0$, s
 The Fourier series of a real periodic function has only P: cosine terms if it is even; Q: sine terms if it is even; R: cosine terms if it is odd; S: sine terms if it is odd.
 :::find
 The correct pair.
+:::idea Even things are made of even parts, odd of odd parts.
 :::step Even: $b_n$ integrand is even × odd = odd
 $b_n = 0$, cosines (and DC) only: P ✓, Q ✗
 :::step Odd: $a_n$ integrand is odd × even = odd
 $a_n = 0$, sines only: S ✓, R ✗
 :::answer
 **P and S.** (Strictly, "only cosine terms" for an even function allows a DC term too; DC is the zeroth cosine, $\cos 0 = 1$.)
+:::remember **Even → cosines, odd → sines.**
 ```
 
 ## Half-wave symmetry
@@ -8287,6 +8489,7 @@ A wave can have half-wave symmetry **and** be even or odd. Then both sets of rul
 A square wave that is $+1$ for $-T/4 < t < T/4$ and $-1$ for the rest of the period.
 :::find
 Which terms are present, and their values.
+:::idea First look at it: mirror? half-wave? Then only a little is left to work out.
 :::step Mirror about $t = 0$
 even → no sines
 :::step Second half = first half inverted
@@ -8303,6 +8506,7 @@ $a_n = \dfrac{8\sin(n\pi/2)}{2\pi n} = \dfrac{4}{n\pi}\sin\dfrac{n\pi}{2}$
 $a_1 = \dfrac4\pi,\ a_3 = -\dfrac{4}{3\pi},\ a_5 = \dfrac{4}{5\pi}$
 :::answer
 Only $a_n$ for odd $n$: $x = \dfrac4\pi\left(\cos\omega_0t - \dfrac13\cos3\omega_0t + \dfrac15\cos5\omega_0t - \cdots\right)$. Sense check: at $t = 0$, $\tfrac4\pi(1 - \tfrac13 + \tfrac15 - \cdots) = \tfrac4\pi\cdot\tfrac\pi4 = 1$ ✓.
+:::remember **Half-wave symmetry → odd n only.**
 ```
 
 ## Hidden symmetry
@@ -8324,6 +8528,7 @@ So the new coefficient is $C_n e^{-jn\omega_0t_0}$. The factor $e^{-jn\omega_0t_
 $x(t) = 2$ for half a period and $0$ for the other half.
 :::find
 DC and harmonics.
+:::idea Take off the average, and a well-known wave remains.
 :::step Average
 $a_0 = \dfrac{2\times T/2 + 0}{T} = 1$
 :::step Remove DC: $x - 1$
@@ -8332,6 +8537,7 @@ a $\pm1$ square wave
 odd harmonics only, amplitude $\dfrac{4}{n\pi}$
 :::answer
 $x = 1 + \dfrac4\pi(\sin\omega_0t + \tfrac13\sin3\omega_0t + \cdots)$ (time origin at a rising edge). The second harmonic is zero. The original wave has no half-wave symmetry ($0$ does not flip to $-2$), but the DC was hiding it.
+:::remember **DC first, then symmetry.**
 ```
 
 ```example Pulse train with 50 % duty (GATE 2011)
@@ -8339,6 +8545,7 @@ $x = 1 + \dfrac4\pi(\sin\omega_0t + \tfrac13\sin3\omega_0t + \cdots)$ (time orig
 Pulses of height 1 and width $T/2$, zero in between, one pulse centred at $t = 0$. Series $a_0 + \sum(a_n\cos n\omega t + b_n\sin n\omega t)$.
 :::find
 Which terms are non-zero.
+:::idea Even, with half-wave symmetry after the DC is gone.
 :::step Average
 $a_0 = 1\times\dfrac12 = 0.5 \ne 0$
 :::step Pulse centred at $t = 0$
@@ -8349,6 +8556,7 @@ a $\pm0.5$ square wave
 half-wave → odd $n$ only
 :::answer
 **$a_0$ and $a_n$ for $n = 1, 3, 5, \dots$** The pulse-train formula of lesson 2 agrees: $d = \tfrac12$ makes every even $C_n$ zero. Any other duty cycle brings the even harmonics back.
+:::remember **a₀ and odd a_n.**
 ```
 
 ```example Second harmonic of a square wave (GATE 2010)
@@ -8356,12 +8564,14 @@ half-wave → odd $n$ only
 $+1$ for $0 < t < T/2$, $-1$ for $T/2 < t < T$, repeating.
 :::find
 Amplitude of the 2nd harmonic.
+:::idea Half-wave symmetry kills the even ones, no integral needed.
 :::step Check $x(t + T/2) = -x(t)$
 yes: half-wave symmetry
 :::step So even harmonics vanish
 $\ans{0}$
 :::answer
 0. The fundamental is $4/\pi$; $2/\pi$ is not a harmonic of this wave at all.
+:::remember **2nd harmonic = 0.**
 ```
 
 ## Standard waveforms, worked out
@@ -8379,6 +8589,7 @@ The triangle goes from $+A$ at $t = 0$ straight down to $-A$ at $t = T_0/2$, and
 $x(t) = A(1 - 4t/T_0)$ on $0 < t < T_0/2$; even; half-wave symmetric.
 :::find
 $a_n$.
+:::idea A curve without jumps needs fewer high harmonics.
 :::step Half-range formula
 $a_n = \dfrac{4}{T_0}\displaystyle\int_0^{T_0/2}A\left(1 - \dfrac{4t}{T_0}\right)\cos n\omega_0t\,dt$
 :::step Part 1: $\int_0^{T_0/2}\cos n\omega_0t\,dt = \dfrac{\sin n\pi}{n\omega_0}$
@@ -8395,6 +8606,7 @@ $a_n = \dfrac{4A(1 - \cos n\pi)}{n^2\pi^2}$
 $a_n = \ans{\dfrac{8A}{n^2\pi^2}}$
 :::answer
 $x(t) = \dfrac{8A}{\pi^2}\left(\cos\omega_0t + \dfrac19\cos3\omega_0t + \dfrac1{25}\cos5\omega_0t + \cdots\right)$. Sense check at $t = 0$: $\dfrac{8A}{\pi^2}\times\dfrac{\pi^2}{8} = A$ ✓ (using $1 + \tfrac19 + \tfrac1{25} + \cdots = \tfrac{\pi^2}{8}$).
+:::remember **Triangle: 8A/n²π². Square: 1/n.**
 ```
 
 **A second way, with no integral.** The slope of the triangle is $+4A/T_0$ on one half and $-4A/T_0$ on the other: the **derivative of a triangle is a square wave**. So the triangle is the **integral** of a square wave. Integrating $\sin n\omega_0t$ gives $-\cos n\omega_0t/(n\omega_0)$: each harmonic gets **divided by $n$** once more. The square wave''s $1/n$ becomes the triangle''s $1/n^2$.
@@ -8410,6 +8622,7 @@ The sawtooth rises in a straight line from $-A$ to $+A$ over one period, then dr
 $x(t) = \dfrac{2At}{T_0}$ for $-T_0/2 < t < T_0/2$; odd.
 :::find
 $b_n$.
+:::idea It has jumps and no half-wave symmetry, so all harmonics are there.
 :::step Half-range formula
 $b_n = \dfrac{4}{T_0}\displaystyle\int_0^{T_0/2}\dfrac{2At}{T_0}\sin n\omega_0t\,dt$
 :::step Pull out the constants
@@ -8424,6 +8637,7 @@ $b_n = -\dfrac{4A\cos n\pi}{n\,\omega_0T_0}$
 $b_n = \ans{\dfrac{2A}{n\pi}(-1)^{n+1}}$
 :::answer
 $x(t) = \dfrac{2A}{\pi}\left(\sin\omega_0t - \dfrac12\sin2\omega_0t + \dfrac13\sin3\omega_0t - \cdots\right)$. All harmonics, falling as $1/n$ (it has a jump). At the jump ($t = T_0/2$) every term is $\sin n\pi = 0$: the midpoint of $+A$ and $-A$ ✓.
+:::remember **Sawtooth: 2A/nπ, signs alternate.**
 ```
 
 **The 0-to-A sawtooth: hidden symmetry.** A ramp $x(t) = At/T_0$ on $0 < t < T_0$ has an average of $A/2$. Subtract it, and what is left is odd about $t = 0$. So $a_n = 0$ and only sines remain. Directly: $b_n = \dfrac{2}{T_0}\displaystyle\int_0^{T_0}\dfrac{At}{T_0}\sin n\omega_0t\,dt = \dfrac{2A}{T_0^2}\left(-\dfrac{T_0\cos2n\pi}{n\omega_0}\right) = -\dfrac{2A}{n\,\omega_0T_0} = -\dfrac{A}{n\pi}$. So $x = \dfrac{A}{2} - \dfrac{A}{\pi}\left(\sin\omega_0t + \tfrac12\sin2\omega_0t + \tfrac13\sin3\omega_0t + \cdots\right)$.
@@ -8439,6 +8653,7 @@ A bridge rectifier turns $A\sin\omega t$ into $x(t) = A|\sin\omega t|$. Here $\o
 $x(t) = A|\sin\omega t|$, period $T_0 = \pi/\omega$, harmonics at $2k\omega$ ($k = 1, 2, 3, \dots$).
 :::find
 $a_0$ and $a_k$.
+:::idea Turning up the negative half doubles the frequency.
 :::step $a_0$: average of one hump, $\dfrac{1}{T_0}\int_0^{\pi/\omega}A\sin\omega t\,dt$
 $\dfrac{\omega}{\pi}\cdot A\cdot\dfrac{1 - \cos\pi}{\omega}$
 :::step Simplify
@@ -8456,6 +8671,7 @@ $a_k = \dfrac{4A}{\pi(1 - 4k^2)} = \ans{-\dfrac{4A}{\pi(4k^2 - 1)}}$
 :::answer
 $A|\sin\omega t| = \dfrac{2A}{\pi} - \dfrac{4A}{\pi}\left(\dfrac{\cos2\omega t}{3} + \dfrac{\cos4\omega t}{15} + \dfrac{\cos6\omega t}{35} + \cdots\right)$.
 Sense check at $t = 0$, where $|\sin 0| = 0$: the bracket is $\tfrac13 + \tfrac1{15} + \tfrac1{35} + \cdots = \tfrac12$, so $\tfrac{2A}{\pi} - \tfrac{4A}{\pi}\cdot\tfrac12 = 0$ ✓. No component at the supply frequency $\omega$; the biggest ripple is at $2\omega$.
+:::remember **DC 2A/π, only even harmonics.**
 ```
 
 ### 4. Half-wave rectified sine: a clever split
@@ -8475,6 +8691,7 @@ So we already know its series: half the sine, plus half the full-wave series.
 $x(t) = A\sin\omega t$ when positive, 0 otherwise. Period $2\pi/\omega$, so $\omega_0 = \omega$.
 :::find
 Its Fourier series.
+:::idea The half wave is half a sine plus half a full wave.
 :::step Split
 $x = \dfrac A2\sin\omega t + \dfrac A2|\sin\omega t|$
 :::step Half of the full-wave DC
@@ -8486,6 +8703,7 @@ $+\dfrac{A}{2}\sin\omega t$
 :::answer
 $x(t) = \dfrac{A}{\pi} + \dfrac{A}{2}\sin\omega t - \dfrac{2A}{\pi}\left(\dfrac{\cos2\omega t}{3} + \dfrac{\cos4\omega t}{15} + \dfrac{\cos6\omega t}{35} + \cdots\right)$.
 DC $A/\pi = 0.318A$ (half of the full-wave $0.637A$, as expected: half the humps). Then the fundamental, then **only even harmonics**. Sense check: average of $A\sin$ over a positive half is $2A/\pi$, and it is on half the time, giving $A/\pi$ ✓.
+:::remember **A/π + (A/2) sin ωt + even ones.**
 ```
 
 ### Summary of the standard series
@@ -8771,6 +8989,7 @@ Read it in plain words: **the lines of the pulse train, multiplied by $T_0$, all
 A pulse of height 1 and width $\tau = 1$ s, centred at 0. It is repeated with period $T_0 = 4$ s (train A) and with $T_0 = 8$ s (train B).
 :::find
 The line at $\omega = \pi/2$ rad/s in each train: $C_n$ and $T_0C_n$.
+:::idea The more rarely the pulse comes, the closer the lines stand and the smaller they are. Their outline stays.
 :::step $C_n = \dfrac{1}{T_0}\displaystyle\int_{-1/2}^{1/2}e^{-jn\omega_0t}dt$; the integral is $\left[\dfrac{e^{-jn\omega_0t}}{-jn\omega_0}\right]_{-1/2}^{1/2}$
 $\dfrac{e^{jn\omega_0/2} - e^{-jn\omega_0/2}}{jn\omega_0} = \dfrac{2\sin(n\omega_0/2)}{n\omega_0}$
 :::step At $n\omega_0 = \pi/2$: $\sin(\pi/4)$
@@ -8783,6 +9002,7 @@ $\given{C_1 = 0.225}$, $\;T_0C_1 = 0.900$
 $\given{C_2 = 0.1125}$, $\;T_0C_2 = 0.900$
 :::answer
 The line itself halves when the period doubles ($0.225 \to 0.1125$), because the same pulse is now shared out over a longer time. But $T_0C_n = 0.900$ in both: the same point on the same curve $X(\omega)$.
+:::remember **T₀C_n is the curve X(ω).**
 ```
 
 ## Step 2: let the period grow to infinity
@@ -8897,6 +9117,7 @@ Why zeros there? At $f = 1/\tau$ exactly one full cycle of the sine fits inside 
 $x(t) = 1$ for $|t| < 1$, 0 otherwise.
 :::find
 $X(\omega)$.
+:::idea A box in time makes a ripple in frequency.
 :::step $\int_{-1}^{1}e^{-j\omega t}dt$
 $\left[\dfrac{e^{-j\omega t}}{-j\omega}\right]_{-1}^{1}$
 :::step Put in the limits
@@ -8907,6 +9128,7 @@ $\dfrac{2j\sin\omega}{j\omega}$
 $\ans{X(\omega) = \dfrac{2\sin\omega}{\omega}}$
 :::answer
 $X(\omega) = \dfrac{2\sin\omega}{\omega}$. Check: as $\omega \to 0$, $\sin\omega \approx \omega$, so $X(0) = 2$ = area of the pulse (height 1 × width 2) ✓. First zero at $\omega = \pi$, which is $2\pi/\tau$ with $\tau = 2$ ✓.
+:::remember **Width 2: 2 sin ω/ω. X(0) = area.**
 ```
 
 ```example A 1 ms pulse in hertz
@@ -8914,12 +9136,14 @@ $X(\omega) = \dfrac{2\sin\omega}{\omega}$. Check: as $\omega \to 0$, $\sin\omega
 A 5 V pulse lasting $\tau = 1$ ms.
 :::find
 Its spectrum at $f = 0$ and its first zero.
+:::idea Short pulse, wide spectrum.
 :::step $X(0) = A\tau = 5\times0.001$
 $0.005$ V·s
 :::step First zero at $f = 1/\tau = 1/0.001$
 $1000$ Hz
 :::answer
 $X(0) = 5$ mV·s and the first zero is at 1 kHz. Most of the pulse''s content lies below about 1 kHz.
+:::remember **First zero at 1/τ in Hz.**
 ```
 
 ### Pair 2: the one-sided exponential $e^{-at}u(t)$
@@ -8947,6 +9171,7 @@ The magnitude is largest at $\omega = 0$ and falls slowly at high frequency: the
 $x(t) = e^{-2t}u(t)$, so $a = 2$.
 :::find
 $|X|$ and $\angle X$ at $\omega = 0$ and $\omega = 2$ rad/s.
+:::idea Put in ω and take size and angle.
 :::step At $\omega = 0$: $|X| = 1/\sqrt{4 + 0}$
 $1/2 = 0.5$, phase $0^\circ$
 :::step At $\omega = 2$: $a^2 + \omega^2 = 4 + 4$
@@ -8957,6 +9182,7 @@ $0.354$
 $-45^\circ$
 :::answer
 $X(0) = 0.5$ and $X(2) = 0.354\angle{-45^\circ}$. Check: the area under $e^{-2t}$ is $1/2$ ✓. At $\omega = a$ the magnitude is $1/\sqrt2$ of its peak, like the cut-off of an RC circuit (topic 3).
+:::remember **1/√(a² + ω²), −tan⁻¹(ω/a).**
 ```
 
 ### Pair 3: the two-sided exponential $e^{-a|t|}$
@@ -8980,6 +9206,7 @@ The $j$ parts cancelled and the answer is **real**. That is no accident: the sig
 $x(t) = e^{-3|t|}$.
 :::find
 $X(0)$ and $X(3)$, and check $X(0)$ against the area.
+:::idea Both halves together are symmetric, so the result is real.
 :::step $X(0) = \dfrac{2\times3}{9 + 0}$
 $\dfrac{6}{9} = 0.667$
 :::step $X(3) = \dfrac{6}{9 + 9}$
@@ -8988,6 +9215,7 @@ $\dfrac{6}{18} = 0.333$
 $2\times\dfrac13 = 0.667$
 :::answer
 $X(0) = 2/3$ = the area ✓, and at $\omega = a = 3$ the spectrum is half its peak.
+:::remember **2a/(a² + ω²).**
 ```
 
 ### Pair 4: the impulse
@@ -9051,6 +9279,7 @@ $$\cos\omega_0t \leftrightarrow \pi[\delta(\omega - \omega_0) + \delta(\omega + 
 $x(t) = 3 + 2\cos5t$.
 :::find
 $X(\omega)$.
+:::idea Steady tones are needles in the spectrum.
 :::step The 3: $3\times2\pi\delta(\omega)$
 $6\pi\delta(\omega)$
 :::step The cosine: $2\times\pi[\delta(\omega - 5) + \delta(\omega + 5)]$
@@ -9059,6 +9288,7 @@ $2\pi\delta(\omega - 5) + 2\pi\delta(\omega + 5)$
 $\ans{X(\omega) = 6\pi\delta(\omega) + 2\pi\delta(\omega - 5) + 2\pi\delta(\omega + 5)}$
 :::answer
 Three impulses. Check with the Fourier series: $C_0 = 3$ and $C_{\pm1} = 1$, and $2\pi C_n$ gives $6\pi, 2\pi, 2\pi$ ✓.
+:::remember **DC: 2πδ(ω). Cosine: π at ±ω₀.**
 ```
 
 ### Pair 7: the ideal low-pass spectrum gives $\dfrac{\sin Wt}{\pi t}$
@@ -9083,6 +9313,7 @@ The peak $W/\pi$ comes from the inverse at $t = 0$: $x(0) = \dfrac{1}{2\pi}\int 
 $X(\omega) = 1$ for $|\omega| < W_0$, 0 for $|\omega| > W_0$.
 :::find
 $x(t)$; $x(0)$; $x$ at $t = \dfrac{\pi}{2W_0}$; what happens as $W_0 \to \infty$.
+:::idea The other way round: a box in frequency is a ripple in time.
 :::step Inverse of the box (Pair 7)
 $x(t) = \dfrac{\sin W_0t}{\pi t}$
 :::step $x(0)$: area of box $\div 2\pi = 2W_0/2\pi$
@@ -9097,6 +9328,7 @@ $x = \dfrac{2W_0}{\pi^2}$ (not $\pm\dfrac1\pi$)
 the transform of $\delta(t)$
 :::answer
 $x(t) = \dfrac{\sin W_0t}{\pi t}$ tends to an **impulse** as $W_0 \to \infty$; $x(0) = W_0/\pi$ increases with $W_0$.
+:::remember **sin W₀t/(πt); value at 0: W₀/π.**
 ```
 
 ```example Transform twice (APDCL 2023, GATE 2014)
@@ -9104,12 +9336,14 @@ $x(t) = \dfrac{\sin W_0t}{\pi t}$ tends to an **impulse** as $W_0 \to \infty$; $
 $F(\omega) = \displaystyle\int f(t)e^{-j\omega t}dt$, and $g(t) = \displaystyle\int F(u)e^{-jut}du$.
 :::find
 How $g(t)$ is related to $f(t)$.
+:::idea Doing it twice brings the signal back, but turned round.
 :::step The inverse would need $e^{+jut}$; write $e^{-jut} = e^{ju(-t)}$
 $g(t) = \displaystyle\int F(u)e^{ju(-t)}du$
 :::step The inverse formula gives $\int F(u)e^{jus}du = 2\pi f(s)$; here $s = -t$
 $g(t) = 2\pi f(-t)$
 :::answer
 $g(t) = 2\pi f(-t)$. It is proportional to $f(t)$ **only if $f$ is even**. "Always proportional" is the trap.
+:::remember **2πf(−t).**
 ```
 
 ### Pair 8: the signum function, with care
@@ -9607,12 +9841,14 @@ $|X|$ unchanged; the phase gets an extra $-\omega t_0$ (a straight line of slope
 $x(t) = 1$ for $0 < t < 2$, 0 otherwise.
 :::find
 $X(\omega)$ using the shift rule.
+:::idea Moving in time changes only the angles.
 :::step It is the centred pulse of width 2 (topic 1: $\dfrac{2\sin\omega}{\omega}$) moved right by
 $t_0 = 1$
 :::step Multiply by $e^{-j\omega t_0}$
 $\ans{X(\omega) = e^{-j\omega}\dfrac{2\sin\omega}{\omega}}$
 :::answer
 Same magnitude $\left|\dfrac{2\sin\omega}{\omega}\right|$ as the centred pulse, extra phase $-\omega$. Check: $X(0) = 2$ = area ✓.
+:::remember **e^(−jωt₀); the size stays.**
 ```
 
 ## 3. Time reversal and conjugation
@@ -9674,12 +9910,14 @@ Any real signal is an even part plus an odd part. So the even part makes the rea
 $f(t) = +\tfrac12$ for $0 < t < T/2$, $-\tfrac12$ for $-T/2 < t < 0$, 0 elsewhere.
 :::find
 The nature of $F(\omega)$, and $F(\omega)$ itself.
+:::idea Real and odd in time: only sines, so purely imaginary.
 :::step Real, and $f(-t) = -f(t)$
 real and odd, so $F$ is imaginary and odd
 :::step Check: $F = -2j\displaystyle\int_0^{T/2}\tfrac12\sin\omega t\,dt = -j\left[\dfrac{-\cos\omega t}{\omega}\right]_0^{T/2}$
 $-j\,\dfrac{1 - \cos(\omega T/2)}{\omega}$
 :::answer
 $F(\omega) = -j\,\dfrac{1 - \cos(\omega T/2)}{\omega}$: **imaginary and odd** (change $\omega$ to $-\omega$ and it changes sign) ✓.
+:::remember **Odd ↔ imaginary, odd.**
 ```
 
 ```example Mirror-image spectra (GATE 2016)
@@ -9687,6 +9925,7 @@ $F(\omega) = -j\,\dfrac{1 - \cos(\omega T/2)}{\omega}$: **imaginary and odd** (c
 $X_1(\omega)$ is real-valued but **not** mirror-symmetric about $\omega = 0$, and $X_2(\omega) = X_1(-\omega)$ (the mirror image of $X_1$).
 :::find
 Are $x_1$, $x_2$ real? Is $x_1(t)x_2(t)$ real?
+:::idea If the picture is not a mirror image, the signal cannot be real.
 :::step A real signal needs $X(-\omega) = X^*(\omega)$; for a real-valued plot that means a mirror-symmetric plot. $X_1$ is not
 $x_1(t)$ is **complex**; likewise $x_2(t)$
 :::step Conjugation rule: $x_1^*(t) \leftrightarrow X_1^*(-\omega)$; $X_1$ is real-valued, so this is
@@ -9697,6 +9936,7 @@ $x_2(t) = x_1^*(t)$
 $x_1x_2 = x_1x_1^* = |x_1(t)|^2$
 :::answer
 $x_1$ and $x_2$ are complex, but their product $|x_1|^2$ is **real** (and never negative).
+:::remember **x₂ = x₁*, and x·x* = |x|² is real.**
 ```
 
 ```example x(t) + x(−t)
@@ -9704,6 +9944,7 @@ $x_1$ and $x_2$ are complex, but their product $|x_1|^2$ is **real** (and never 
 $x(t) = 1$ for $0 < t < 1$, 0 otherwise.
 :::find
 The transform of $y(t) = x(t) + x(-t)$.
+:::idea Turn round in time, turn round in frequency.
 :::step $X(\omega) = \displaystyle\int_0^1e^{-j\omega t}dt$
 $\dfrac{1 - e^{-j\omega}}{j\omega}$
 :::step Reversal: $X(-\omega)$, put $-\omega$ for $\omega$
@@ -9712,6 +9953,7 @@ $\dfrac{1 - e^{j\omega}}{-j\omega} = \dfrac{e^{j\omega} - 1}{j\omega}$
 $\dfrac{e^{j\omega} - e^{-j\omega}}{j\omega} = \dfrac{2j\sin\omega}{j\omega}$
 :::answer
 $Y(\omega) = \dfrac{2\sin\omega}{\omega}$. Sense check: $x(t) + x(-t)$ is just the centred pulse $|t| < 1$, whose transform we found in topic 1 ✓. It is real because $y$ is even.
+:::remember **x(−t) ↔ X(−ω).**
 ```
 
 ## 5. Time scaling: squeeze in time, stretch in frequency
@@ -9738,6 +9980,7 @@ $|a| > 1$: the signal is squeezed, the spectrum is **stretched** (wider) and **l
 $e^{-|t|} \leftrightarrow \dfrac{2}{1 + \omega^2}$ (topic 1, $a = 1$).
 :::find
 The transform of $e^{-3|t|}$ by scaling, and check it against Pair 3.
+:::idea Faster in time, wider and lower in frequency.
 :::step $e^{-3|t|} = x(3t)$, so $a = 3$: $\dfrac13X\!\left(\dfrac{\omega}{3}\right)$
 $\dfrac13\cdot\dfrac{2}{1 + \omega^2/9}$
 :::step Multiply top and bottom by 9
@@ -9746,6 +9989,7 @@ $\dfrac13\cdot\dfrac{18}{9 + \omega^2}$
 $\ans{\dfrac{6}{9 + \omega^2}}$
 :::answer
 $\dfrac{6}{9 + \omega^2}$, the same as Pair 3 with $a = 3$: $\dfrac{2a}{a^2 + \omega^2}$ ✓.
+:::remember **x(at) ↔ (1/|a|)X(ω/a).**
 ```
 
 ## 6. Frequency shift
@@ -9765,12 +10009,14 @@ The whole spectrum slides to the right by $\omega_0$. Compare with the time shif
 $x(t) = e^{j10t}$ for $|t| < 1$, 0 otherwise.
 :::find
 $X(\omega)$.
+:::idea A tone lifts the whole spectrum up to its place.
 :::step It is $e^{j10t}$ times the pulse $|t| < 1$, whose transform is
 $\dfrac{2\sin\omega}{\omega}$
 :::step Shift right by $\omega_0 = 10$: put $\omega - 10$ for $\omega$
 $\ans{X(\omega) = \dfrac{2\sin(\omega - 10)}{\omega - 10}}$
 :::answer
 A sinc centred at $\omega = 10$ instead of 0, with peak 2 there. Sense check: the burst "contains" mostly the frequency 10 rad/s ✓.
+:::remember **e^(jω₀t)x ↔ X(ω − ω₀).**
 ```
 
 ## 7. Modulation: moving a spectrum up the band
@@ -9794,12 +10040,14 @@ Two copies of the spectrum, at $+\omega_0$ and $-\omega_0$, each at **half** hei
 A signal band-limited to 5 kHz is multiplied by $\cos(2000\pi t)$.
 :::find
 The maximum frequency in the product.
+:::idea The spectrum is copied to both sides of the carrier.
 :::step $\cos(2000\pi t) = \cos(2\pi\times1000\,t)$
 carrier $f_0 = 1$ kHz
 :::step The spectrum $-5$ to $+5$ kHz is copied, centred at $\pm1$ kHz; the right copy spans
 $1 - 5 = -4$ to $1 + 5 = 6$ kHz
 :::answer
 **6 kHz**. Sense check: the highest frequency after modulation is the carrier plus the highest frequency of the signal.
+:::remember **Highest = carrier + band.**
 ```
 
 ## 8. Differentiation in time
@@ -9821,6 +10069,7 @@ This has exactly the form of an inverse transform, with $j\omega X(\omega)$ in p
 $x(t) = 1$ for $|t| < 1$, so $X = \dfrac{2\sin\omega}{\omega}$.
 :::find
 The transform of $dx/dt$ two ways.
+:::idea Each derivative multiplies by jω. Fast things are lifted.
 :::step By the rule: $j\omega\cdot\dfrac{2\sin\omega}{\omega}$
 $2j\sin\omega$
 :::step Directly: $dx/dt$ is a jump up at $t = -1$ and down at $t = +1$
@@ -9831,6 +10080,7 @@ $e^{j\omega} - e^{-j\omega}$
 $2j\sin\omega$
 :::answer
 Both ways give $2j\sin\omega$ ✓. (The same check on the step: $j\omega\left[\pi\delta(\omega) + \dfrac{1}{j\omega}\right] = 0 + 1 = 1$, the transform of $\delta(t) = du/dt$ ✓, because $\omega\delta(\omega) = 0$.)
+:::remember **Jumps become impulses.**
 ```
 
 ```example Even signal and its derivative (GATE 2014)
@@ -9838,12 +10088,14 @@ Both ways give $2j\sin\omega$ ✓. (The same check on the step: $j\omega\left[\p
 $x(t)$ is real and even; $y(t) = dx/dt$.
 :::find
 The nature of $X(\omega)$ and $Y(\omega)$.
+:::idea j times real is imaginary.
 :::step Real and even
 $X(\omega)$ real and even
 :::step $Y = j\omega X$: $j$ × (real)
 $Y(\omega)$ imaginary
 :::answer
 $X$ is real, $Y$ is imaginary (and odd). It agrees with symmetry: the derivative of an even signal is odd.
+:::remember **Derivative turns even into odd.**
 ```
 
 ## 9. Multiplication by $t$ (differentiation in frequency)
@@ -9866,6 +10118,7 @@ The slope rule is the first line with $\omega = 0$ put in. For an even $x$, $t\,
 $e^{-at}u(t) \leftrightarrow \dfrac{1}{a + j\omega}$.
 :::find
 The transform of $t\,e^{-at}u(t)$.
+:::idea A factor t is a derivative in frequency.
 :::step Write $\dfrac{1}{a + j\omega} = (a + j\omega)^{-1}$; differentiate (chain rule, inner derivative $j$)
 $\dfrac{dX}{d\omega} = -j(a + j\omega)^{-2}$
 :::step Multiply by $j$
@@ -9874,6 +10127,7 @@ $j\cdot(-j)(a + j\omega)^{-2}$
 $\ans{\dfrac{1}{(a + j\omega)^2}}$
 :::answer
 $t\,e^{-at}u(t) \leftrightarrow \dfrac{1}{(a + j\omega)^2}$. Check: $X(0) = 1/a^2$, and the area $\int_0^\infty te^{-at}dt = 1/a^2$ ✓.
+:::remember **te^(−at)u ↔ 1/(a + jω)².**
 ```
 
 ```example Reading x(t) back (GATE 2017 type)
@@ -9881,6 +10135,7 @@ $t\,e^{-at}u(t) \leftrightarrow \dfrac{1}{(a + j\omega)^2}$. Check: $X(0) = 1/a^
 $X(\omega) = \dfrac{1}{(10 + j\omega)^2}$.
 :::find
 $\ln x(t)$ at $t = 1$.
+:::idea See the square and think of the t.
 :::step From the pair above with $a = 10$
 $x(t) = t\,e^{-10t}u(t)$
 :::step At $t = 1$
@@ -9889,6 +10144,7 @@ $x(1) = 1\times e^{-10}$
 $\ln e^{-10} = -10$
 :::answer
 $\ln x(1) = -10$.
+:::remember **ln(te^(−10t)) at 1 = −10.**
 ```
 
 ```example Slope at ω = 0 (GATE 2024)
@@ -9896,12 +10152,14 @@ $\ln x(1) = -10$.
 $x(t) = e^{-t^4}\cos t$ for all $t$.
 :::find
 $\dfrac{dX}{d\omega}$ at $\omega = 0$.
+:::idea An even signal has a flat top at ω = 0.
 :::step $e^{-t^4}$ is even, $\cos t$ is even; even × even
 $x(t)$ is even
 :::step Slope rule: $-j\displaystyle\int t\,x(t)\,dt$; $t\,x(t)$ is odd
 the integral is 0
 :::answer
 **0.0**. No need to find $X(\omega)$ (it has no simple form): symmetry settles it.
+:::remember **Even x → slope 0.**
 ```
 
 ```example Even signal with dF/dω = −ωF (GATE 2019)
@@ -9909,6 +10167,7 @@ the integral is 0
 $f(t)$ is even, $F(0) = 1$, and $\dfrac{dF}{d\omega} = -\omega F(\omega)$.
 :::find
 $f(0)$.
+:::idea The bell curve is its own transform.
 :::step Try $F = e^{-\omega^2/2}$: its derivative is $-\omega e^{-\omega^2/2}$, and $F(0) = 1$
 $F(\omega) = e^{-\omega^2/2}$ (a bell curve)
 :::step $f(0) = \dfrac{1}{2\pi}\displaystyle\int F\,d\omega$; the bell-curve area is a standard result
@@ -9917,6 +10176,7 @@ $\displaystyle\int_{-\infty}^{\infty}e^{-\omega^2/2}d\omega = \sqrt{2\pi} = 2.50
 $2.507/6.283 = 0.399$
 :::answer
 $f(0) = \dfrac{1}{\sqrt{2\pi}} \approx 0.4$, which is **less than 1**.
+:::remember **f(0) = area of F/2π.**
 ```
 
 ## 10. Convolution becomes multiplication
@@ -9945,12 +10205,14 @@ The messy flip-and-slide in time becomes a simple product in frequency. This is 
 $x(t) = 1$ for $|t| < 1$. Convolving $x$ with itself gives a triangle of height 2 at $t = 0$ falling to 0 at $t = \pm2$ (the overlap of two width-2 boxes is $2 - |t|$).
 :::find
 The transform of the triangle.
+:::idea A triangle is box times box, slid.
 :::step $X(\omega) = \dfrac{2\sin\omega}{\omega}$; convolution → product
 $X(\omega)\cdot X(\omega)$
 :::step Square
 $\ans{\dfrac{4\sin^2\omega}{\omega^2}}$
 :::answer
 Triangle ↔ $\dfrac{4\sin^2\omega}{\omega^2}$. Check: at $\omega = 0$ it is 4, and the triangle''s area is $\tfrac12\times4\times2 = 4$ ✓. It is never negative: a sinc squared.
+:::remember **Convolution in time = product in frequency.**
 ```
 
 ```example Scaled pulses convolved (GATE 2014)
@@ -9958,6 +10220,7 @@ Triangle ↔ $\dfrac{4\sin^2\omega}{\omega^2}$. Check: at $\omega = 0$ it is 4, 
 $x(t) = 1$ for $|t| < 1$, $X(\omega) = \dfrac{2\sin\omega}{\omega}$; $y(t) = x(2t) * x(t/2)$.
 :::find
 $Y(\omega)$.
+:::idea Scale each one first, then multiply.
 :::step $x(2t)$: $a = 2$, so $\dfrac12X(\omega/2) = \dfrac12\cdot\dfrac{2\sin(\omega/2)}{\omega/2}$
 $\dfrac{2\sin(\omega/2)}{\omega}$
 :::step $x(t/2)$: $a = \tfrac12$, so $2X(2\omega) = 2\cdot\dfrac{2\sin2\omega}{2\omega}$
@@ -9966,6 +10229,7 @@ $\dfrac{2\sin2\omega}{\omega}$
 $\ans{\dfrac{4}{\omega^2}\sin\dfrac\omega2\sin2\omega}$
 :::answer
 $Y(\omega) = \dfrac{4}{\omega^2}\sin\left(\dfrac\omega2\right)\sin(2\omega)$. Check: $x(2t)$ has area 1 and $x(t/2)$ has area 4, so $Y(0)$ should be $1\times4 = 4$; and $\dfrac{4}{\omega^2}\cdot\dfrac{\omega}{2}\cdot2\omega = 4$ ✓.
+:::remember **Check at ω = 0: areas multiply.**
 ```
 
 **Integration, as a bonus.** The running integral $\displaystyle\int_{-\infty}^{t}x(\tau)d\tau$ is the convolution $x * u$, because $u(t - \tau)$ is 1 exactly for $\tau < t$. So its transform is $X(\omega)\left[\pi\delta(\omega) + \dfrac{1}{j\omega}\right] = \dfrac{X(\omega)}{j\omega} + \pi X(0)\delta(\omega)$ (an impulse only picks the value at $\omega = 0$). Integration is the opposite of differentiation: it divides by $j\omega$ and so **weakens** high frequencies.
@@ -9999,12 +10263,14 @@ We derived it in topic 1 by swapping the names $t$ and $\omega$ in the inverse f
 $e^{-|t|} \leftrightarrow \dfrac{2}{1 + \omega^2}$.
 :::find
 The transform of $\dfrac{2}{1 + t^2}$.
+:::idea Time and frequency change their roles.
 :::step Here $X(t) = \dfrac{2}{1 + t^2}$, so its transform is $2\pi x(-\omega)$ with $x(t) = e^{-|t|}$
 $2\pi e^{-|-\omega|}$
 :::step $|-\omega| = |\omega|$
 $\ans{2\pi e^{-|\omega|}}$
 :::answer
 $\dfrac{2}{1 + t^2} \leftrightarrow 2\pi e^{-|\omega|}$. Check: area under $\dfrac{2}{1 + t^2}$ is $2\pi$ (using $\int\dfrac{dt}{1 + t^2} = \pi$), and the spectrum at $\omega = 0$ is $2\pi$ ✓.
+:::remember **X(t) ↔ 2πx(−ω).**
 ```
 
 ## 13. The two area rules
@@ -10023,12 +10289,14 @@ These two lines answer many questions without doing any transform at all.
 $x(t) = 1$ for $-3 < t < 1$, 0 elsewhere.
 :::find
 $\displaystyle\int_{-\infty}^{\infty}X(\omega)\,d\omega$.
+:::idea The area of the spectrum is only the value at t = 0.
 :::step Area rule: $\int X\,d\omega = 2\pi x(0)$; $t = 0$ lies inside the pulse
 $x(0) = 1$
 :::step Multiply
 $2\pi\times1 = 2\pi$
 :::answer
 $2\pi \approx 6.28$. No need to find $X(\omega)$ at all.
+:::remember **∫X dω = 2πx(0).**
 ```
 
 ```example h(0) from a product of trig terms (GATE type)
@@ -10036,6 +10304,7 @@ $2\pi \approx 6.28$. No need to find $X(\omega)$ at all.
 $H(\omega) = \dfrac{2\cos\omega\,\sin2\omega}{\omega}$.
 :::find
 $h(0)$.
+:::idea Break up the product, and two boxes come out.
 :::step Product to sum: $2\sin A\cos B = \sin(A + B) + \sin(A - B)$, $A = 2\omega$, $B = \omega$
 $2\sin2\omega\cos\omega = \sin3\omega + \sin\omega$
 :::step So
@@ -10046,6 +10315,7 @@ $A = \tfrac12$, on $|t| < 3$ and on $|t| < 1$
 $h(0) = \tfrac12 + \tfrac12$
 :::answer
 $h(0) = 1$. Second way: each term has area $\pi$ (a standard integral, $\int\frac{\sin c\omega}{\omega}d\omega = \pi$), so $h(0) = \dfrac{\pi + \pi}{2\pi} = 1$ ✓.
+:::remember **At t = 0 add the heights.**
 ```
 
 **Largest value of $|X(\omega)|$.** If $x(t) \ge 0$ everywhere, then $|X(\omega)| = \left|\int x\,e^{-j\omega t}dt\right| \le \int x\,|e^{-j\omega t}|dt = \int x\,dt = X(0)$, because a sum of arrows pointing different ways is never longer than all of them laid end to end. So for a signal that is never negative, **the maximum of $|X|$ is at $\omega = 0$ and equals the area**. Example: $x(t) = 1 - t$ for $0 \le t \le 1$ (a ramp down) has area $\tfrac12$, so $|X|_{max} = 0.5$.
@@ -10075,6 +10345,7 @@ It is like counting the money in a bank by adding up each customer''s balance, o
 $x(t) = e^{-at}u(t)$, $X = \dfrac{1}{a + j\omega}$.
 :::find
 $E$ in time and in frequency; and the share of energy below $\omega = a$.
+:::idea Energy is the same, counted in time or in frequency.
 :::step Time: $\displaystyle\int_0^\infty e^{-2at}dt$
 $\dfrac{1}{2a}$
 :::step Frequency: $|X|^2 = \dfrac{1}{a^2 + \omega^2}$ and $\displaystyle\int_{-\infty}^{\infty}\frac{d\omega}{a^2 + \omega^2} = \frac1a\left[\tan^{-1}\frac\omega a\right]_{-\infty}^{\infty}$
@@ -10087,6 +10358,7 @@ $\dfrac1a\cdot\dfrac{\pi}{2}$
 $\dfrac{1}{4a}$
 :::answer
 $E = \dfrac{1}{2a}$ both ways, and the band below $\omega = a$ holds $\dfrac{1}{4a}$, which is **half** the energy.
+:::remember **∫|x|²dt = (1/2π)∫|X|²dω.**
 ```
 
 ```example Energy that is easy only in frequency
@@ -10094,12 +10366,14 @@ $E = \dfrac{1}{2a}$ both ways, and the band below $\omega = a$ holds $\dfrac{1}{
 $x(t) = \dfrac{\sin Wt}{\pi t}$ with $W = 100\pi$ rad/s.
 :::find
 Its energy.
+:::idea Take the side where it is a box.
 :::step Spectrum: a box of height 1 for $|\omega| < W$, so $|X|^2$ is the same box; its area
 $2W = 200\pi$
 :::step Divide by $2\pi$
 $E = \dfrac{200\pi}{2\pi} = 100$
 :::answer
 $E = W/\pi = 100$. The time integral of $\dfrac{\sin^2Wt}{\pi^2t^2}$ is hard; in frequency it is one multiplication.
+:::remember **E = W/π.**
 ```
 
 ## All the properties together, for revision
@@ -10403,6 +10677,7 @@ Reason it out at the two ends. At DC ($\omega = 0$) the capacitor is an open cir
 $R = 1$ kΩ, $C = 1$ µF; input $x(t) = 10\cos(1000t)$ V.
 :::find
 The steady-state output.
+:::idea At the corner frequency: 0.707 and 45° late.
 :::step $RC = 1000\times10^{-6}$
 $0.001$ s, so $\omega_c = 1000$ rad/s
 :::step $\omega/\omega_c = 1000/1000$
@@ -10415,6 +10690,7 @@ $-45^\circ$
 $7.07$ V
 :::answer
 $y(t) = 7.07\cos(1000t - 45^\circ)$ V. Same frequency, smaller and later, exactly as the frequency-response rule says.
+:::remember **ω_c = 1/RC.**
 ```
 
 ```example Smoothing a ripple
@@ -10422,6 +10698,7 @@ $y(t) = 7.07\cos(1000t - 45^\circ)$ V. Same frequency, smaller and later, exactl
 The same filter ($\omega_c = 1000$ rad/s); input $x(t) = 5 + 5\cos(10\,000\,t)$ V (a DC level with a ripple on it).
 :::find
 The output.
+:::idea DC goes through, the ripple hardly.
 :::step DC part: $|H(0)| = 1$, phase 0
 $5$ V passes unchanged
 :::step Ripple: $\omega/\omega_c = 10\,000/1000$
@@ -10434,6 +10711,7 @@ $0.497$ V
 $-84.3^\circ$
 :::answer
 $y(t) = 5 + 0.497\cos(10\,000t - 84.3^\circ)$ V. The DC is kept and the ripple is cut about 10 times: this is how a smoothing filter works.
+:::remember **Ten times above the corner: about a tenth.**
 ```
 
 ## Ideal filters
@@ -10457,12 +10735,14 @@ Each one can be built from the ideal low-pass. A high-pass is "everything minus 
 An ideal low-pass filter with gain 1 for $|\omega| \le 200\pi$ rad/s and 0 outside.
 :::find
 $h(0)$.
+:::idea The value at zero is the box''s area over 2π.
 :::step Box spectrum of half-width $W = 200\pi$ ↔ (topic 1)
 $h(t) = \dfrac{\sin(200\pi t)}{\pi t}$
 :::step At $t = 0$: $h(0) = W/\pi$ (area of box ÷ $2\pi$)
 $\dfrac{200\pi}{\pi}$
 :::answer
 $h(0) = 200$. Check: the box has area $2\times200\pi = 400\pi$, and $400\pi/2\pi = 200$ ✓.
+:::remember **h(0) = W/π.**
 ```
 
 ```example Which tones get through a band-pass?
@@ -10470,6 +10750,7 @@ $h(0) = 200$. Check: the box has area $2\times200\pi = 400\pi$, and $400\pi/2\pi
 A filter has $h(t) = \dfrac{2\sin(10\pi t)}{\pi t}\cos(40\pi t)$. Input: $x(t) = \sin(10\pi t) + \sin(36\pi t) + \cos(44\pi t) + \cos(70\pi t)$.
 :::find
 The output.
+:::idea The cosine moves the low-pass box up to its own frequency.
 :::step $\dfrac{\sin(10\pi t)}{\pi t}$ ↔ box of height 1 for
 $|\omega| < 10\pi$
 :::step Times $2\cos(40\pi t)$: modulation gives $2\times\tfrac12$ = height-1 boxes centred at $\pm40\pi$
@@ -10480,6 +10761,7 @@ $5,\ 18,\ 22,\ 35$ Hz
 $18$ Hz and $22$ Hz
 :::answer
 $y(t) = \sin(36\pi t) + \cos(44\pi t)$. The 5 Hz and 35 Hz tones are blocked completely; the two inside pass with gain 1 and no phase shift ($H$ is real and positive there).
+:::remember **sin Wt/πt · 2cos ω₀t: band ω₀ ± W.**
 ```
 
 ## Why ideal filters cannot be built
@@ -10545,6 +10827,7 @@ Two quick rules fall out of the test:
 $H(s) = \dfrac{a_1s^2 + b_1s + c_1}{a_2s^2 + b_2s + c_2}$ with $a_1 = b_1 = 0$, others positive.
 :::find
 Type.
+:::idea Look only at the two ends, s = 0 and s = ∞.
 :::step With $a_1 = b_1 = 0$
 $H = \dfrac{c_1}{a_2s^2 + b_2s + c_2}$
 :::step At $s = 0$
@@ -10553,6 +10836,7 @@ $c_1/c_2$ (finite)
 $\dfrac{c_1}{a_2s^2} \to 0$
 :::answer
 **Low-pass.** (Numerator $s^2$ would make it high-pass; $s$ alone band-pass.)
+:::remember **Only a number on top: low-pass.**
 ```
 
 ```example What it cannot be (GATE 2022)
@@ -10560,6 +10844,7 @@ $\dfrac{c_1}{a_2s^2} \to 0$
 $H(s) = \dfrac{As + B}{s^2 + Cs + D}$, $A, B, C, D > 0$.
 :::find
 Which role is impossible: low-pass, high-pass, band-pass or integrator?
+:::idea A high-pass needs the same power on top and below.
 :::step At $s \to \infty$: keep $As$ on top and $s^2$ below
 $\dfrac{A}{s} \to 0$: high frequencies are always blocked
 :::step A high-pass must pass high frequencies
@@ -10572,6 +10857,7 @@ band-pass possible
 acts as an integrator over that range
 :::answer
 It **cannot be a high-pass filter**. Trap: thinking "integrator" is impossible because $H$ is not exactly $1/s$; over a range of frequencies it behaves as $A/s$.
+:::remember **As/s² → 0: never a high-pass.**
 ```
 
 ```example A notch
@@ -10579,6 +10865,7 @@ It **cannot be a high-pass filter**. Trap: thinking "integrator" is impossible b
 $H(s) = \dfrac{s^2 + 4}{s^2 + 2s + 4}$.
 :::find
 Type, and the frequency it blocks.
+:::idea Gain 1 at both ends and a zero in between.
 :::step $s = 0$: $4/4$
 $1$
 :::step $s \to \infty$: $s^2/s^2$
@@ -10587,6 +10874,7 @@ $1$
 gain 0 at $\omega = 2$ rad/s
 :::answer
 A **notch** filter at 2 rad/s: gain 1 at both ends, zero at $\omega = 2$.
+:::remember **s² + ω₀² on top: notch.**
 ```
 
 ## Distortionless transmission
@@ -10629,12 +10917,14 @@ In practice the conditions need to hold only **over the band where the signal ha
 $H(j\omega) = 4e^{-j0.005\omega}$ for $|\omega| < 1000$ rad/s. The input $x(t)$ has no frequencies above 800 rad/s.
 :::find
 The output.
+:::idea All in the same size and with the same delay: nothing is bent.
 :::step Magnitude
 $K = 4$, constant over the signal''s band
 :::step Phase $= -0.005\omega$: slope
 $t_d = 0.005$ s $= 5$ ms
 :::answer
 $y(t) = 4\,x(t - 0.005)$: four times larger, 5 ms later, no distortion. (A signal with frequencies above 1000 rad/s would lose them and be distorted.)
+:::remember **Flat |H|, straight-line phase: slope = delay.**
 ```
 
 ## Phase delay and group delay
@@ -10667,6 +10957,7 @@ A group delay that changes with $\omega$ means phase distortion.
 $H = \dfrac{1}{1 + j\omega RC}$ with $RC = 1$ ms, so $\angle H = -\tan^{-1}(\omega RC)$.
 :::find
 $\tau_g$ at $\omega = 0$, 1000 and 3000 rad/s.
+:::idea How long does each group of tones need?
 :::step Derivative of $\tan^{-1}u$ is $\dfrac{1}{1 + u^2}$; with $u = \omega RC$ (chain rule, factor $RC$)
 $\tau_g = \dfrac{RC}{1 + (\omega RC)^2}$
 :::step $\omega = 0$
@@ -10677,6 +10968,7 @@ $0.5$ ms
 $0.1$ ms
 :::answer
 The delay changes with frequency (1 → 0.5 → 0.1 ms), so the RC filter causes phase distortion, as well as amplitude distortion. Well below $\omega_c$ the delay is nearly constant at $RC$: there it is almost distortionless.
+:::remember **τ_g = −dφ/dω. Not constant → distortion.**
 ```
 
 ```example An all-pass is not distortionless
@@ -10684,6 +10976,7 @@ The delay changes with frequency (1 → 0.5 → 0.1 ms), so the RC filter causes
 $H(s) = \dfrac{s - 1}{s + 1}$.
 :::find
 $|H(j\omega)|$ and the group delay at $\omega = 0$ and $\omega = 1$.
+:::idea It treats all sizes alike, but not all times.
 :::step $|j\omega - 1| = \sqrt{1 + \omega^2} = |j\omega + 1|$
 $|H| = 1$ at every frequency
 :::step Phase: top $-1 + j\omega$ has angle $180^\circ - \tan^{-1}\omega$; bottom has $\tan^{-1}\omega$
@@ -10694,6 +10987,7 @@ $\tau_g = \dfrac{2}{1 + \omega^2}$
 $2$ s; $1$ s
 :::answer
 Flat magnitude, but the group delay changes (2 s → 1 s), so an all-pass still causes **phase distortion**. A flat $|H|$ alone is not enough.
+:::remember **Flat size alone is not enough.**
 ```
 
 **Linear phase from a symmetric impulse response.** A moving-average filter averages the input over the last $T$ seconds: $h(t) = \dfrac1T$ for $0 < t < T$. This is a pulse of width $T$ centred at $T/2$. By topic 1 (pulse) and topic 2 (time shift):
@@ -11122,6 +11416,7 @@ Let us find a transform and its ROC together.
 $x_1(t) = e^{-at}u(t)$, with $a$ a real constant (for example $a = 1$).
 :::find
 $X_1(s)$ and its ROC.
+:::idea We multiply by e^(−st), a brake, and take the area. The brake must be stronger than the growth.
 :::step Write the definition (the signal is zero for $t < 0$)
 $\int_0^\infty e^{-at}e^{-st}\,dt$
 :::step Join the exponents
@@ -11137,6 +11432,7 @@ $0 - \dfrac{1}{-(s+a)} = \dfrac{1}{s+a}$
 :::answer
 $X_1(s) = \dfrac{1}{s+a}$, ROC: $\sigma > -a$. For $a = 1$: $\dfrac{1}{s+1}$ with ROC $\sigma > -1$.
 Sense check: at $s = -a$ the formula blows up (a **pole**), and the ROC stops exactly there.
+:::remember **1/(s + a), right side: σ > −a.**
 ```
 
 A **pole** is a value of $s$ that makes $X(s)$ infinite (the denominator becomes zero). Here the pole is at $s = -a$. A **zero** is a value of $s$ that makes $X(s)$ zero (the numerator becomes zero).
@@ -11150,6 +11446,7 @@ Now look at a signal that lives only **before** $t = 0$: $x_2(t) = -e^{-at}u(-t)
 $x_2(t) = -e^{-at}u(-t)$ (bilateral transform needed).
 :::find
 $X_2(s)$ and its ROC.
+:::idea The same formula, but the signal lives on the left, so the region is on the other side.
 :::step Definition: the signal is non-zero only for $t < 0$
 $\int_{-\infty}^{0} -e^{-at}e^{-st}\,dt$
 :::step Join the exponents
@@ -11164,6 +11461,7 @@ $0$
 $-\left[\dfrac{1}{-(s+a)} - 0\right] = \dfrac{1}{s+a}$
 :::answer
 $X_2(s) = \dfrac{1}{s+a}$, ROC: $\sigma < -a$. The **same formula** as before, but a different ROC.
+:::remember **Without the ROC the signal is not known.**
 ```
 
 ![A right-sided and a left-sided signal with the same formula 1/(s+1): the ROC lies to the right of the pole for the first, to the left for the second](fig:ss5-roc-same)
@@ -11187,6 +11485,7 @@ These rules follow from the two examples:
 $x(t) = e^{-t}u(t) + e^{2t}u(-t)$.
 :::find
 $X(s)$ and its ROC.
+:::idea One part asks for more than −1, the other for less than 2. Both are happy only between.
 :::step Right part $e^{-t}u(t)$: from the right-sided example with $a = 1$
 $\dfrac{1}{s+1}$, ROC $\sigma > -1$
 :::step Left part $e^{2t}u(-t)$ is minus the left-sided signal $-e^{-at}u(-t)$ with $a = -2$, so it is minus that result
@@ -11196,6 +11495,7 @@ $-1 < \sigma < 2$
 :::answer
 $X(s) = \dfrac{1}{s+1} - \dfrac{1}{s-2}$, ROC: the strip $-1 < \sigma < 2$.
 If instead the left part were $e^{-2t}u(-t)$ (ROC $\sigma < -2$), there would be no overlap with $\sigma > -1$, and the signal would have **no** Laplace transform.
+:::remember **Two-sided → a strip.**
 ```
 
 ## Working out the standard pairs
@@ -11217,6 +11517,7 @@ The integral starts at $0^-$, so the impulse at $t = 0$ is fully inside. ROC: al
 $f(t) = u(t)$ (1 for $t \ge 0$).
 :::find
 $F(s)$.
+:::idea A step is an exponential that does not decay.
 :::step Definition
 $\int_0^\infty 1\cdot e^{-st}\,dt$
 :::step Integrate
@@ -11225,6 +11526,7 @@ $\left[\dfrac{e^{-st}}{-s}\right]_0^\infty$
 $0 - \left(-\dfrac1s\right)$
 :::answer
 $\dfrac1s$, ROC: $\sigma > 0$. (The same as $e^{-at}u(t)$ with $a = 0$: a pole at the origin.)
+:::remember **1/s.**
 ```
 
 ```example Transform of a delayed step
@@ -11232,6 +11534,7 @@ $\dfrac1s$, ROC: $\sigma > 0$. (The same as $e^{-at}u(t)$ with $a = 0$: a pole a
 $f(t) = u(t - \tau)$: 0 until $t = \tau$, then 1.
 :::find
 $F(s)$.
+:::idea The same area, only starting later.
 :::step The signal is zero before $\tau$, so the integral starts at $\tau$
 $\int_\tau^\infty e^{-st}\,dt$
 :::step Integrate
@@ -11241,6 +11544,7 @@ $0 - \dfrac{e^{-s\tau}}{-s}$
 :::answer
 $\dfrac{e^{-s\tau}}{s}$. The delay shows up as a factor $e^{-s\tau}$ (lesson 2 proves this for any signal).
 Do not confuse it with $e^{-s\tau}$ alone, which is the delayed **impulse** $\delta(t - \tau)$.
+:::remember **Delay τ → factor e^(−sτ).**
 ```
 
 ### The ramp and the powers of $t$
@@ -11252,6 +11556,7 @@ For $t\,u(t)$ we need **integration by parts**: $\int u\,dv = uv - \int v\,du$, 
 $f(t) = t\,u(t)$.
 :::find
 $F(s)$.
+:::idea A ramp is the step added up once more.
 :::step Definition
 $\int_0^\infty t\,e^{-st}\,dt$
 :::step By parts: take "$u$" $= t$ and "$dv$" $= e^{-st}dt$, so $du = dt$ and $v = \dfrac{e^{-st}}{-s}$
@@ -11262,6 +11567,7 @@ $0$
 $\dfrac1s\cdot\dfrac1s$
 :::answer
 $\dfrac{1}{s^2}$, ROC: $\sigma > 0$.
+:::remember **1/s². In general n!/s^(n+1).**
 ```
 
 The same two steps work for any power $t^n$ ($n = 1, 2, 3, \dots$): the boundary part is always 0, and the integral that is left is the one for $t^{n-1}$, multiplied by $n/s$:
@@ -11291,6 +11597,7 @@ Each piece is an exponential, and we already know $e^{-at} \leftrightarrow \dfra
 $f(t) = \cos\omega t\;u(t)$.
 :::find
 $F(s)$.
+:::idea A cosine is two turning arrows.
 :::step Transform each exponential
 $\dfrac12\left[\dfrac{1}{s - j\omega} + \dfrac{1}{s + j\omega}\right]$
 :::step Common denominator: $(s - j\omega)(s + j\omega) = s^2 - j^2\omega^2$
@@ -11301,6 +11608,7 @@ $2s$
 $\dfrac12\cdot\dfrac{2s}{s^2 + \omega^2}$
 :::answer
 $\cos\omega t \leftrightarrow \dfrac{s}{s^2 + \omega^2}$, ROC $\sigma > 0$. Poles at $s = \pm j\omega$, on the $j\omega$ axis: a wave that neither grows nor dies, exactly as the s-plane picture said.
+:::remember **s/(s² + ω²).** Starts at 1.
 ```
 
 ```example Transform of the sine
@@ -11308,6 +11616,7 @@ $\cos\omega t \leftrightarrow \dfrac{s}{s^2 + \omega^2}$, ROC $\sigma > 0$. Pole
 $f(t) = \sin\omega t\;u(t)$.
 :::find
 $F(s)$.
+:::idea The same with a minus between.
 :::step Transform each exponential
 $\dfrac{1}{2j}\left[\dfrac{1}{s - j\omega} - \dfrac{1}{s + j\omega}\right]$
 :::step Numerator over the common denominator: $(s + j\omega) - (s - j\omega)$
@@ -11316,6 +11625,7 @@ $2j\omega$
 $\dfrac{1}{2j}\cdot\dfrac{2j\omega}{s^2 + \omega^2}$
 :::answer
 $\sin\omega t \leftrightarrow \dfrac{\omega}{s^2 + \omega^2}$. Memory check: the sine starts at 0 and the cosine at 1; the cosine''s transform has $s$ on top.
+:::remember **ω/(s² + ω²).** Starts at 0.
 ```
 
 ### Damped cosine and sine
@@ -11333,6 +11643,7 @@ The poles are at $s = -a \pm j\omega$: real part $-a$ (the decay), imaginary par
 $p(t) = u(t) - u(t - T)$: height 1 from $t = 0$ to $t = T$, zero elsewhere.
 :::find
 $P(s)$, and whether it has a pole.
+:::idea On, and later off.
 :::step Transform each part (the transform of a difference is the difference of the transforms)
 $\dfrac1s - \dfrac{e^{-sT}}{s}$
 :::step Combine
@@ -11341,6 +11652,7 @@ $\dfrac{1 - e^{-sT}}{s}$
 $\dfrac{sT}{s} = T$
 :::answer
 $P(s) = \dfrac{1 - e^{-sT}}{s}$, which is finite ($= T$, the area of the pulse) at $s = 0$. The $s$ underneath is cancelled by the zero of the top: **no pole**. ROC = the whole s-plane, as rule 5 said.
+:::remember **(1 − e^(−sT))/s; at s = 0 only the area, no pole.**
 ```
 
 ### The table
@@ -11382,12 +11694,14 @@ Look down the last column of the table. The **position of the pole tells you the
 $F(s) = \dfrac{1}{s - 3}$, unilateral.
 :::find
 $f(t)$, and whether it grows.
+:::idea The place of the pole tells how it grows or dies.
 :::step Match with $\dfrac{1}{s+a}$
 $a = -3$
 :::step Table: $e^{-at}$
 $e^{-(-3)t} = e^{3t}$
 :::answer
 $f(t) = e^{3t}u(t)$: the pole is at $s = +3$, in the right half, so the signal **grows** (at $t = 1$ s it is already 20). ROC $\sigma > 3$.
+:::remember **Pole at +3 → e^(3t).**
 ```
 
 ```example Which statement about the two-sided transform is true?
@@ -11395,6 +11709,7 @@ $f(t) = e^{3t}u(t)$: the pole is at $s = +3$, in the right half, so the signal *
 Four claims: (A) every signal has a two-sided Laplace transform; (B) a bounded signal that is non-zero only for a finite time has no poles; (C) the numbers of finite poles and zeros must be equal; (D) a sum of shifted one-sided exponentials has no poles.
 :::find
 The true one.
+:::idea Try each claim with one simple signal.
 :::step (A): $e^{t}$ for all $t$ needs $\sigma > 1$ for its right part and $\sigma < 1$ for its left part: no overlap
 false
 :::step (B): ROC rule 5, the whole plane, and a pole can never be inside the ROC
@@ -11405,6 +11720,7 @@ false
 false
 :::answer
 (B). This is GATE 2020 Q3 in other words.
+:::remember **Finite length and bounded → no poles, ROC everywhere.**
 ```
 
 ## How the exam asks it
@@ -11689,6 +12005,7 @@ $$\int_{0^-}^{\infty}\big[a f(t) + b g(t)\big]e^{-st}dt = a\int_{0^-}^{\infty} f
 $f(t) = 3 - 2e^{-4t} + 5\sin 2t$, for $t \ge 0$.
 :::find
 $F(s)$.
+:::idea Each brick by itself, then add.
 :::step The constant 3 is $3u(t)$
 $\dfrac3s$
 :::step $-2e^{-4t}$: table with $a = 4$
@@ -11697,6 +12014,7 @@ $-\dfrac{2}{s+4}$
 $\dfrac{10}{s^2+4}$
 :::answer
 $F(s) = \dfrac3s - \dfrac{2}{s+4} + \dfrac{10}{s^2+4}$.
+:::remember **Linearity: factors just go along.**
 ```
 
 ## 2. Time shift: a delay multiplies by $e^{-sT}$
@@ -11720,12 +12038,14 @@ The factor $e^{-sT}$ does not depend on $\tau$, so it came out of the integral. 
 $f(t) = (t - 2)\,u(t - 2)$.
 :::find
 $F(s)$.
+:::idea The whole ramp is slid, so only the tag comes on.
 :::step It is the ramp $t\,u(t)$ slid by $T = 2$. The ramp''s transform
 $\dfrac{1}{s^2}$
 :::step Attach the delay tag $e^{-2s}$
 $\dfrac{e^{-2s}}{s^2}$
 :::answer
 $\dfrac{e^{-2s}}{s^2}$.
+:::remember **f(t − T)u(t − T) → e^(−sT)F(s).**
 ```
 
 ```example The trap: chopped, not slid
@@ -11733,6 +12053,7 @@ $\dfrac{e^{-2s}}{s^2}$.
 $g(t) = t\,u(t - 2)$: zero until $t = 2$, then it equals $t$ (so it jumps straight to 2).
 :::find
 $G(s)$.
+:::idea The ramp is cut here, not slid. First write it with (t − 2).
 :::step This is **not** a slid ramp. Rewrite $t$ as $(t - 2) + 2$
 $g(t) = (t - 2)u(t - 2) + 2\,u(t - 2)$
 :::step First part: the delayed ramp
@@ -11743,6 +12064,7 @@ $\dfrac{2e^{-2s}}{s}$
 $\dfrac{e^{-2s}(1 + 2s)}{s^2}$
 :::answer
 $G(s) = \dfrac{e^{-2s}(1 + 2s)}{s^2}$. Sense check: the extra $\dfrac{2e^{-2s}}{s}$ is exactly the jump of 2 at $t = 2$ that the picture shows.
+:::remember **t = (t − 2) + 2.**
 ```
 
 ## 3. Shift in $s$: multiplying by $e^{-at}$
@@ -11762,12 +12084,14 @@ This is the property behind the damped sine and cosine pairs of lesson 1.
 $f(t) = e^{2t}\sin5t\;u(t)$.
 :::find
 $F(s)$.
+:::idea A factor e^(at) moves the poles.
 :::step Start from $\sin5t$
 $\dfrac{5}{s^2 + 25}$
 :::step Multiplying by $e^{+2t}$ means $a = -2$: write $s - 2$ in place of $s$
 $\dfrac{5}{(s-2)^2 + 25}$
 :::answer
 $\dfrac{5}{(s-2)^2 + 25}$. Poles at $2 \pm j5$, in the right half: a growing wave. (Watch the sign: $e^{+2t}$ → $s - 2$.)
+:::remember **e^(+2t): s → s − 2.**
 ```
 
 ```example A power of t, damped
@@ -11775,12 +12099,14 @@ $\dfrac{5}{(s-2)^2 + 25}$. Poles at $2 \pm j5$, in the right half: a growing wav
 $f(t) = t^2e^{-3t}$.
 :::find
 $F(s)$.
+:::idea First without damping, then shift s.
 :::step Start from $t^2$
 $\dfrac{2!}{s^3} = \dfrac{2}{s^3}$
 :::step Write $s + 3$ in place of $s$
 $\dfrac{2}{(s+3)^3}$
 :::answer
 $\dfrac{2}{(s+3)^3}$: a triple pole at $-3$.
+:::remember **tⁿ → n!/s^(n+1), then s → s + a.**
 ```
 
 ## 4. Time scaling: squeezing time
@@ -11800,12 +12126,14 @@ So squeezing time by $a$ **stretches** the s-plane by $a$: a pole at $p$ moves t
 $\mathcal L\{e^{-t}\} = \dfrac{1}{s+1}$.
 :::find
 $\mathcal L\{e^{-2t}\}$ by scaling with $a = 2$.
+:::idea Twice as fast in time, twice as wide in s.
 :::step $\dfrac1a F\!\left(\dfrac sa\right)$
 $\dfrac12\cdot\dfrac{1}{s/2 + 1}$
 :::step Multiply top and bottom of the fraction by 2
 $\dfrac12\cdot\dfrac{2}{s + 2}$
 :::answer
 $\dfrac{1}{s+2}$, which agrees with the table ✓.
+:::remember **(1/a)F(s/a).**
 ```
 
 ## 5. Differentiation: $d/dt$ becomes "multiply by $s$"
@@ -11838,6 +12166,7 @@ The rule with $0^-$ catches the impulse: $sF(s) - f(0^-) = \dfrac{s}{s+1} - 0 = 
 $\sin\omega t \leftrightarrow \dfrac{\omega}{s^2+\omega^2}$, and $\sin 0 = 0$.
 :::find
 $\mathcal L\{\cos\omega t\}$.
+:::idea A derivative is a multiplication by s.
 :::step Differentiate: $\dfrac{d}{dt}\sin\omega t$
 $\omega\cos\omega t$
 :::step Rule: $sF(s) - f(0^-)$ with $f(0^-) = 0$
@@ -11846,6 +12175,7 @@ $s\cdot\dfrac{\omega}{s^2+\omega^2} - 0$
 $\dfrac{s}{s^2+\omega^2}$
 :::answer
 $\cos\omega t \leftrightarrow \dfrac{s}{s^2+\omega^2}$, the same as lesson 1 ✓.
+:::remember **f′ → sF − f(0).**
 ```
 
 ```example Use the derivative instead of integrating
@@ -11853,6 +12183,7 @@ $\cos\omega t \leftrightarrow \dfrac{s}{s^2+\omega^2}$, the same as lesson 1 ✓
 $\mathcal L\{2\sqrt{t/\pi}\} = s^{-3/2}$.
 :::find
 $\mathcal L\{1/\sqrt{\pi t}\}$.
+:::idea See first that one function is the slope of the other.
 :::step Notice: $2\sqrt{t/\pi} = \dfrac{2}{\sqrt\pi}\,t^{1/2}$; its derivative is $\dfrac{2}{\sqrt\pi}\cdot\dfrac12 t^{-1/2}$
 $\dfrac{1}{\sqrt{\pi t}}$
 :::step So the wanted signal is $f''(t)$, and $f(0^-) = 0$
@@ -11861,6 +12192,7 @@ $sF(s) - 0$
 $s\cdot s^{-3/2}$
 :::answer
 $s^{-1/2}$. (GATE 2015.) Trap: differentiating $F$ with respect to $s$ is a different property (number 7).
+:::remember **Then only multiply by s.**
 ```
 
 ## 6. Integration: "divide by $s$"
@@ -11878,6 +12210,7 @@ $$F(s) = \mathcal L\{g''\} = sG(s) - 0 \quad\Rightarrow\quad G(s) = \frac{F(s)}{
 $f(t) = e^{-t}$.
 :::find
 The transform of its running area $g(t)$, and $g(t)$ itself.
+:::idea Adding up is division by s.
 :::step $F(s)$
 $\dfrac{1}{s+1}$
 :::step Divide by $s$
@@ -11886,6 +12219,7 @@ $G(s) = \dfrac{1}{s(s+1)}$
 $1 - e^{-t}$
 :::answer
 $\dfrac{1}{s(s+1)} \leftrightarrow 1 - e^{-t}$. The same chain explains the table: step $\dfrac1s$ → ramp $\dfrac{1}{s^2}$ → $\dfrac{t^2}{2}$ is $\dfrac{1}{s^3}$, each one the area under the one before.
+:::remember **∫f → F/s.**
 ```
 
 ## 7. Multiplying by $t$: "minus $d/ds$"
@@ -11905,6 +12239,7 @@ Check it on the table: $\mathcal L\{t e^{-at}\} = -\dfrac{d}{ds}\dfrac{1}{s+a} =
 $\mathcal L\{f\} = \dfrac{1}{s^2 + s + 1}$.
 :::find
 $\mathcal L\{t\,f(t)\}$.
+:::idea A factor t is a slope in s, with a minus.
 :::step Rule: $-\dfrac{dF}{ds}$, with $F = (s^2+s+1)^{-1}$
 $-\dfrac{d}{ds}(s^2+s+1)^{-1}$
 :::step Chain rule: bring the power down, lower it by one, times the inside''s derivative $2s + 1$
@@ -11913,6 +12248,7 @@ $-\left[-(s^2+s+1)^{-2}(2s+1)\right]$
 $\dfrac{2s+1}{(s^2+s+1)^2}$
 :::answer
 $\dfrac{2s+1}{(s^2+s+1)^2}$. (GATE 2012; forgetting the minus sign gives the wrong option with $-(2s+1)$.)
+:::remember **tf → −dF/ds.**
 ```
 
 ```example t times a sine
@@ -11920,6 +12256,7 @@ $\dfrac{2s+1}{(s^2+s+1)^2}$. (GATE 2012; forgetting the minus sign gives the wro
 $f(t) = t\sin\omega t$.
 :::find
 $F(s)$.
+:::idea The same rule with the sine.
 :::step Start from $\dfrac{\omega}{s^2+\omega^2} = \omega(s^2+\omega^2)^{-1}$
 $\dfrac{d}{ds}: \;\omega\cdot\left[-(s^2+\omega^2)^{-2}\cdot 2s\right]$
 :::step Simplify
@@ -11928,6 +12265,7 @@ $-\dfrac{2\omega s}{(s^2+\omega^2)^2}$
 $\dfrac{2\omega s}{(s^2+\omega^2)^2}$
 :::answer
 $t\sin\omega t \leftrightarrow \dfrac{2\omega s}{(s^2+\omega^2)^2}$: a **double** pair of poles on the $j\omega$ axis gives a wave whose size grows like $t$ (resonance).
+:::remember **2ωs/(s² + ω²)²: double poles, grows.**
 ```
 
 ## 8. Convolution: the key to systems
@@ -11963,6 +12301,7 @@ This one line is why the Laplace transform is the main tool of system analysis (
 $x(t) = e^{-t}u(t)$, $h(t) = e^{-2t}u(t)$.
 :::find
 $y = x * h$, first in $s$, then by the convolution integral as a check.
+:::idea The hard sliding in time is a plain product in s.
 :::step In $s$: multiply the transforms
 $Y = \dfrac{1}{s+1}\cdot\dfrac{1}{s+2}$
 :::step Split into simple fractions (lesson 3): $\dfrac{1}{s+1} - \dfrac{1}{s+2}$; back to time
@@ -11975,6 +12314,7 @@ $e^{-2t}\left(e^{t} - 1\right)$
 $e^{-t} - e^{-2t}$
 :::answer
 $y(t) = (e^{-t} - e^{-2t})u(t)$ both ways ✓. The $s$ route needed no integral at all.
+:::remember **x * h → X·H.**
 ```
 
 ## 9. Periodic signals
@@ -11998,6 +12338,7 @@ $$F(s) = \frac{F_1(s)}{1 - e^{-sT}} \qquad (F_1 = \text{transform of the first p
 $f(t)$ = 1 for $0 < t < 1$, 0 for $1 < t < 2$, repeating with period $T = 2$.
 :::find
 $F(s)$.
+:::idea Do one period, then divide for the repeats.
 :::step First period: a pulse of width 1 (lesson 1)
 $F_1 = \dfrac{1 - e^{-s}}{s}$
 :::step Divide by $1 - e^{-2s}$
@@ -12008,6 +12349,7 @@ $F = \dfrac{1 - e^{-s}}{s(1 - e^{-s})(1 + e^{-s})}$
 $\dfrac{1}{s(1 + e^{-s})}$
 :::answer
 $F(s) = \dfrac{1}{s\,(1 + e^{-s})}$.
+:::remember **F₁/(1 − e^(−sT)).**
 ```
 
 ## All the properties together
@@ -12348,6 +12690,7 @@ Almost every $F(s)$ in this chapter is a **ratio of two polynomials**, $F(s) = \
 $F(s) = \dfrac{s^2 + 4s + 5}{s^2 + 3s + 2}$.
 :::find
 $f(t)$.
+:::idea If the top is as heavy as the bottom, first take out the whole part, as with 7/3 = 2 + 1/3.
 :::step Degrees are equal (2 and 2), so divide. The top contains the bottom once
 $s^2 + 4s + 5 = 1\cdot(s^2 + 3s + 2) + (s + 3)$
 :::step So
@@ -12362,6 +12705,7 @@ $-1$
 $\delta(t) + 2e^{-t} - e^{-2t}$
 :::answer
 $f(t) = \delta(t) + (2e^{-t} - e^{-2t})u(t)$. Equal degrees always mean an impulse at $t = 0$.
+:::remember **Equal degrees → a δ(t).**
 ```
 
 ## Case 1: distinct real poles, and the cover-up method
@@ -12391,6 +12735,7 @@ In words: cover the factor $(s - p_k)$ in $F(s)$ and put $s = p_k$ in what is le
 $F(s) = \dfrac{2}{(s+1)(s+3)}$.
 :::find
 $f(t)$.
+:::idea Break it into simple pieces that are in the table. Cover one factor and put in its root.
 :::step Cover $(s+1)$, put $s = -1$
 $A = \dfrac{2}{-1+3} = 1$
 :::step Cover $(s+3)$, put $s = -3$
@@ -12401,6 +12746,7 @@ $\dfrac{1}{s+1} - \dfrac{1}{s+3}$
 $e^{-t} - e^{-3t}$
 :::answer
 $f(t) = e^{-t} - e^{-3t}$ for $t \ge 0$. Check: $f(0) = 1 - 1 = 0$ ✓ (the denominator is 2 degrees above the numerator, and lesson 4 shows such signals start at 0).
+:::remember **Cover-up: hide (s + p), put s = −p in the rest.**
 ```
 
 ```example A pole at the origin
@@ -12408,6 +12754,7 @@ $f(t) = e^{-t} - e^{-3t}$ for $t \ge 0$. Check: $f(0) = 1 - 1 = 0$ ✓ (the deno
 $F(s) = \dfrac{1}{s(s+1)}$.
 :::find
 $f(t)$.
+:::idea A pole at 0 is the steady part.
 :::step Cover $s$, put $s = 0$
 $A = \dfrac{1}{0+1} = 1$
 :::step Cover $(s+1)$, put $s = -1$
@@ -12416,6 +12763,7 @@ $B = \dfrac{1}{-1} = -1$
 $\dfrac1s - \dfrac{1}{s+1}$
 :::answer
 $f(t) = 1 - e^{-t}$: it starts at 0 and rises to 1. (The same pair we met as "the area under $e^{-t}$" in lesson 2.)
+:::remember **1/s(s + 1) → 1 − e^(−t).**
 ```
 
 ```example Three poles
@@ -12423,6 +12771,7 @@ $f(t) = 1 - e^{-t}$: it starts at 0 and rises to 1. (The same pair we met as "th
 $F(s) = \dfrac{s+5}{s(s+1)(s+2)}$.
 :::find
 $f(t)$.
+:::idea The same with three.
 :::step Cover $s$, put $s = 0$: $\dfrac{0+5}{(0+1)(0+2)}$
 $A = \dfrac52 = 2.5$
 :::step Cover $(s+1)$, put $s = -1$: $\dfrac{-1+5}{(-1)(-1+2)} = \dfrac{4}{-1}$
@@ -12433,6 +12782,7 @@ $C = 1.5$
 $2.5 - 4e^{-t} + 1.5e^{-2t}$
 :::answer
 $f(t) = 2.5 - 4e^{-t} + 1.5e^{-2t}$. Check: $f(0) = 2.5 - 4 + 1.5 = 0$ ✓; as $t \to \infty$, $f \to 2.5$, which is $A$, the term from the pole at the origin.
+:::remember **Check with f(0) and f(∞).**
 ```
 
 ## Case 2: a repeated pole
@@ -12454,6 +12804,7 @@ When there is only the repeated factor, this trick is the fastest.
 $H(s) = \dfrac{s+3}{s^2+2s+1}$.
 :::find
 $h(t)$ for $t \ge 0$.
+:::idea Write the top with the same bracket as below.
 :::step Factor the denominator: $s^2 + 2s + 1$ is a perfect square
 $(s+1)^2$
 :::step Write $s + 3$ as $(s+1) + 2$
@@ -12466,6 +12817,7 @@ $\dfrac{1}{s+1} + \dfrac{2}{(s+1)^2}$
 $e^{-t} + 2te^{-t}$
 :::answer
 $h(t) = (1 + 2t)e^{-t}$. Check: $h(0) = 1$ = ratio of the leading coefficients ✓ (lesson 4). (GATE 2019; taking the "3" straight from the numerator gives the wrong option $3te^{-t} + e^{-t}$.)
+:::remember **1/(s + a)² → te^(−at).**
 ```
 
 ### Method B: cover-up for the top power, then a derivative
@@ -12488,6 +12840,7 @@ The plain cover-up gives only $B$, the coefficient of the **highest** power.
 $F(s) = \dfrac{1}{s^2(s+1)} = \dfrac{A}{s} + \dfrac{B}{s^2} + \dfrac{C}{s+1}$.
 :::find
 $f(t)$.
+:::idea The double pole needs one derivative for the lower part.
 :::step $C$: cover $(s+1)$, put $s = -1$: $\dfrac{1}{(-1)^2}$
 $C = 1$
 :::step $B$: cover $s^2$, what is left is $\dfrac{1}{s+1}$; put $s = 0$
@@ -12500,6 +12853,7 @@ $-\dfrac1s + \dfrac{1}{s^2} + \dfrac{1}{s+1}$
 $-1 + t + e^{-t}$
 :::answer
 $f(t) = t - 1 + e^{-t}$. Check: $f(0) = 0 - 1 + 1 = 0$ ✓. For large $t$ the $e^{-t}$ dies and $f$ runs parallel to the ramp $t$, one unit below it.
+:::remember **A, B, C: cover s² for B, derivative for A.**
 ```
 
 ## Case 3: complex poles
@@ -12517,6 +12871,7 @@ Then split the numerator into a part that is a multiple of $(s + a)$ (that becom
 $F(s) = \dfrac{s + 3}{s^2 + 2s + 5}$.
 :::find
 $f(t)$.
+:::idea Complex poles: make a square, then it is a damped sine and cosine.
 :::step Half of 2 is 1, so $a = 1$; $c - a^2 = 5 - 1$
 $s^2 + 2s + 5 = (s+1)^2 + 4$, so $\omega = 2$
 :::step Numerator in terms of $(s+1)$
@@ -12529,6 +12884,7 @@ $e^{-t}\cos2t$
 $e^{-t}\sin2t$
 :::answer
 $f(t) = e^{-t}(\cos2t + \sin2t)$. Check: $f(0) = 1$ ✓ (leading coefficients 1/1).
+:::remember **(s + a)² + ω².**
 ```
 
 ![Poles at -1 ± j2: the real part -1 sets the decay, the imaginary part 2 sets the swing; the signal e^(-t)(cos 2t + sin 2t) swings inside a shrinking envelope](fig:ss5-complex)
@@ -12548,6 +12904,7 @@ $$K e^{pt} + \bar K e^{\bar p t} = 2\,\text{Re}\{K e^{pt}\} = 2|K|\,e^{-at}\cos(
 $F(s) = \dfrac{s+3}{(s + 1 - j2)(s + 1 + j2)}$, the same as above.
 :::find
 $f(t)$ in the form $2|K|e^{-t}\cos(2t + \angle K)$.
+:::idea The same result by cover-up with j.
 :::step Cover $(s + 1 - j2)$, put $s = -1 + j2$: top $-1 + j2 + 3$
 $2 + j2$
 :::step Bottom: $-1 + j2 + 1 + j2$
@@ -12564,6 +12921,7 @@ $\angle K = -45^\circ$
 $1.414 = \sqrt2$
 :::answer
 $f(t) = \sqrt2\,e^{-t}\cos(2t - 45^\circ)$. Check: $\cos(2t - 45^\circ) = 0.707\cos2t + 0.707\sin2t$, and $\sqrt2\times0.707 = 1$, so this is $e^{-t}(\cos2t + \sin2t)$ ✓. This form also shows the envelope $\pm\sqrt2e^{-t}$ in the picture.
+:::remember **2|K|e^(−at)cos(ωt + ∠K).**
 ```
 
 ### Real and complex poles together
@@ -12573,6 +12931,7 @@ $f(t) = \sqrt2\,e^{-t}\cos(2t - 45^\circ)$. Check: $\cos(2t - 45^\circ) = 0.707\
 $F(s) = \dfrac{1}{s(s^2+4)}$.
 :::find
 $f(t)$.
+:::idea Take away the easy part, and the rest is in the table.
 :::step The pole at 0: cover $s$, put $s = 0$
 $A = \dfrac{1}{4}$
 :::step Subtract that term to find the rest: $\dfrac{1}{s(s^2+4)} - \dfrac{1}{4s}$ over the common denominator $4s(s^2+4)$
@@ -12583,6 +12942,7 @@ $-\dfrac{s}{4(s^2+4)}$
 $-\dfrac14\cos2t$
 :::answer
 $f(t) = \dfrac14(1 - \cos2t)$: it swings between 0 and 0.5 for ever. (Lesson 4 uses this signal as a final-value trap.)
+:::remember **¼(1 − cos 2t).**
 ```
 
 ## Case 4: a delay factor
@@ -12596,12 +12956,14 @@ If $F(s)$ contains $e^{-sT}$, that is a delay tag (lesson 2). Put it aside, inve
 $F(s) = \dfrac{e^{-2s}}{s+1}$.
 :::find
 $f(t)$.
+:::idea First forget the e, then slide.
 :::step Without the delay
 $e^{-t}u(t)$
 :::step Slide by 2: write $t - 2$ for every $t$, including inside $u$
 $e^{-(t-2)}u(t-2)$
 :::answer
 $f(t) = e^{-(t-2)}u(t-2)$.
+:::remember **t → t − 2 everywhere, also in u.**
 ```
 
 ```example Ramp that stops rising
@@ -12609,6 +12971,7 @@ $f(t) = e^{-(t-2)}u(t-2)$.
 $F(s) = \dfrac{1 - e^{-s}}{s^2}$.
 :::find
 $f(t)$.
+:::idea A ramp, and a second ramp that stops it.
 :::step Split by linearity
 $\dfrac{1}{s^2} - \dfrac{e^{-s}}{s^2}$
 :::step First: the ramp; second: the ramp delayed by 1
@@ -12619,6 +12982,7 @@ $f = t$
 $f = 1$
 :::answer
 $f(t)$ rises as a ramp to 1 at $t = 1$ and then stays flat at 1. (It is the area under a pulse of width 1.)
+:::remember **After the second: flat.**
 ```
 
 ## Which signal? The ROC decides
@@ -12630,6 +12994,7 @@ In the unilateral transform every answer is right-sided, so we multiply each ter
 $X(s) = \dfrac{1}{(s+1)(s-2)}$ with ROC $-1 < \sigma < 2$.
 :::find
 $x(t)$.
+:::idea Look on which side of the strip each pole lies.
 :::step Cover-up at $s = -1$: $\dfrac{1}{-1-2}$
 $-\dfrac13$
 :::step Cover-up at $s = 2$: $\dfrac{1}{2+1}$
@@ -12640,6 +13005,7 @@ right part
 left part
 :::answer
 $x(t) = -\dfrac13\left[e^{-t}u(t) + e^{2t}u(-t)\right]$. With ROC $\sigma > 2$ the same formula would instead give $\left(-\dfrac13e^{-t} + \dfrac13e^{2t}\right)u(t)$.
+:::remember **Pole left → right-sided; pole right → left-sided with a minus.**
 ```
 
 ## Quick checks on any answer
@@ -12913,6 +13279,7 @@ Let the top of $F(s)$ have degree $m$ and leading coefficient $b$, and the botto
 $X(s) = \dfrac{3s + 5}{s^2 + 10s + 21}$.
 :::find
 $x(0^+)$.
+:::idea What happens at once is seen at very large s.
 :::step Multiply by $s$
 $sX(s) = \dfrac{3s^2 + 5s}{s^2 + 10s + 21}$
 :::step Divide top and bottom by $s^2$
@@ -12921,6 +13288,7 @@ $\dfrac{3 + 5/s}{1 + 10/s + 21/s^2}$
 $\dfrac{3}{1} = 3$
 :::answer
 $x(0^+) = 3$. (GATE 2014.) Trap: $5/21$ is $X(0)$, the value of the transform at $s = 0$, which is not the initial value of anything.
+:::remember **f(0⁺) = lim sF at s → ∞: only the highest powers.**
 ```
 
 ```example Degree two apart, and its final value
@@ -12928,6 +13296,7 @@ $x(0^+) = 3$. (GATE 2014.) Trap: $5/21$ is $X(0)$, the value of the transform at
 $F(s) = \dfrac{5}{s(s^2 + 3s + 2)}$.
 :::find
 $f(0^+)$ and $f(\infty)$.
+:::idea Large s for the start, small s for the end.
 :::step Numerator degree 0, denominator degree 3; $sF(s)$
 $\dfrac{5}{s^2 + 3s + 2}$
 :::step $s \to \infty$: the bottom grows, the top stays 5
@@ -12938,6 +13307,7 @@ theorem valid
 $\dfrac{5}{0 + 0 + 2} = \dfrac52$
 :::answer
 $f(0^+) = 0$ and $f(\infty) = 5/2$. (GATE 2004, asked word for word in APSC AE (PHE) 2024 Q34: the answer for the **initial** value is 0; $5/2$ is the trap, being the **final** value.)
+:::remember **End: put s = 0 in sF, but only if it settles.**
 ```
 
 ```example A system with a right-half pole
@@ -12945,10 +13315,12 @@ $f(0^+) = 0$ and $f(\infty) = 5/2$. (GATE 2004, asked word for word in APSC AE (
 $X(s) = \dfrac{s + 2}{s^2 + 2s - 2}$ (one root of the denominator is positive: $-1 + \sqrt3 \approx 0.73$).
 :::find
 $x(0^+)$.
+:::idea At the start no one knows yet that it will run away.
 :::step $sX = \dfrac{s^2 + 2s}{s^2 + 2s - 2}$: equal degrees, leading coefficients 1 and 1
 $\to 1$
 :::answer
 $x(0^+) = 1$. The unstable pole does not matter for the initial value. (The value $X(0) = -1$ is **not** an initial value.)
+:::remember **Initial value holds for unstable ones too.**
 ```
 
 ```example Equal degrees: take the impulse out first
@@ -12956,6 +13328,7 @@ $x(0^+) = 1$. The unstable pole does not matter for the initial value. (The valu
 $X(s) = \dfrac{s+2}{s+1}$.
 :::find
 $x(0^+)$.
+:::idea With an impulse in it, first take it out.
 :::step Blindly: $sX = \dfrac{s^2 + 2s}{s+1}$ grows without limit as $s \to \infty$
 not usable
 :::step Divide: $s + 2 = 1\cdot(s+1) + 1$
@@ -12964,6 +13337,7 @@ $X = 1 + \dfrac{1}{s+1}$
 $\lim_{s\to\infty}\dfrac{s}{s+1} = 1$
 :::answer
 $x(t) = \delta(t) + e^{-t}$, so $x(0^+) = 1$.
+:::remember **Divide first.**
 ```
 
 ### Bonus: the starting slope
@@ -12977,6 +13351,7 @@ $$f''(0^+) = \lim_{s\to\infty} s\big[sF(s) - f(0^+)\big]$$
 $F(s) = \dfrac{s+3}{(s+1)^2}$, so $f(0^+) = 1$ (gap 1, coefficients 1/1).
 :::find
 $f''(0^+)$.
+:::idea The slope is again a derivative, so the same rule once more.
 :::step $sF - 1 = \dfrac{s(s+3) - (s+1)^2}{(s+1)^2}$
 $\dfrac{s^2 + 3s - s^2 - 2s - 1}{(s+1)^2} = \dfrac{s - 1}{(s+1)^2}$
 :::step Multiply by $s$
@@ -12985,6 +13360,7 @@ $\dfrac{s^2 - s}{(s+1)^2}$
 $1$
 :::answer
 $f''(0^+) = 1$. Check with lesson 3''s answer $f = (1 + 2t)e^{-t}$: $f'' = 2e^{-t} - (1+2t)e^{-t} = (1 - 2t)e^{-t}$, which is 1 at $t = 0$ ✓.
+:::remember **f′(0⁺) = lim s[sF − f(0⁺)].**
 ```
 
 ## Proof of the final value theorem, and when it works
@@ -13028,12 +13404,14 @@ So **a quadratic with all three coefficients positive has both roots in the left
 $Y(s) = \dfrac{10}{s(s^2 + s + 100\sqrt2)}$.
 :::find
 $y(\infty)$.
+:::idea First ask: does it settle at all?
 :::step Poles of $sY$: roots of $s^2 + s + 100\sqrt2$; all three coefficients positive
 left half, theorem valid
 :::step $sY = \dfrac{10}{s^2 + s + 100\sqrt2}$; put $s = 0$
 $\dfrac{10}{100\sqrt2}$
 :::answer
 $y(\infty) = \dfrac{1}{10\sqrt2}$. (GATE 2019.)
+:::remember **All poles of sF on the left → put s = 0.**
 ```
 
 ```example A sine has no final value
@@ -13041,12 +13419,14 @@ $y(\infty) = \dfrac{1}{10\sqrt2}$. (GATE 2019.)
 $F(s) = \dfrac{\omega}{s^2 + \omega^2}$.
 :::find
 $f(\infty)$.
+:::idea A sine never comes to rest.
 :::step Poles at $\pm j\omega$: on the axis
 theorem not valid
 :::step What the formula would say: $s\cdot\dfrac{\omega}{s^2+\omega^2}$ at $s = 0$
 $0$ (a false answer)
 :::answer
 No final value: $f = \sin\omega t$ keeps oscillating. Answer "none of the above" (GATE 1995). Blindly using the formula gives 0, which is wrong.
+:::remember **Poles on the jω axis → no final value.**
 ```
 
 ```example An unbounded signal
@@ -13054,12 +13434,14 @@ No final value: $f = \sin\omega t$ keeps oscillating. Answer "none of the above"
 $Y(s) = \dfrac{1}{s(s - 1)}$.
 :::find
 Its final value.
+:::idea The formula gives a number even when there is no end value.
 :::step Poles of $sY = \dfrac{1}{s-1}$: at $s = +1$, the right half
 theorem not valid
 :::step The actual signal: cover-up gives $\dfrac{1}{s-1} - \dfrac1s$
 $y = e^t - 1$
 :::answer
 Unbounded. The formula would wrongly give $-1$. (AEGCL 2023; GATE EC 2007 asked the same.)
+:::remember **Pole on the right → runs away.**
 ```
 
 ```example The formula gives the average, not a final value
@@ -13067,12 +13449,14 @@ Unbounded. The formula would wrongly give $-1$. (AEGCL 2023; GATE EC 2007 asked 
 $F(s) = \dfrac{1}{s(s^2 + 4)}$, whose signal is $\dfrac14(1 - \cos2t)$ (lesson 3).
 :::find
 Is $f(\infty) = \lim sF(s)$?
+:::idea Here the formula gives only the middle of the swing.
 :::step Poles of $sF = \dfrac{1}{s^2+4}$: at $\pm j2$, on the axis
 theorem not valid
 :::step The formula: $\dfrac{1}{0 + 4}$
 $\dfrac14$
 :::answer
 No final value: $f$ swings between 0 and 0.5 for ever. The formula''s $1/4$ is only the **average** level of the swing, exactly what the weighted-average picture predicts. It is not a final value.
+:::remember **Check the poles before the formula.**
 ```
 
 ## A use you will meet again: dc gain
@@ -13088,12 +13472,14 @@ $H(0)$ is called the **dc gain**: the factor by which a steady (dc) input is fin
 $F(s) = \dfrac{10}{s(s + 5)}$.
 :::find
 $f(\infty)$.
+:::idea A pole at 0 from the step, the other dies away.
 :::step Poles of $sF = \dfrac{10}{s+5}$: at $-5$, left half
 valid
 :::step Put $s = 0$
 $\dfrac{10}{5} = 2$
 :::answer
 $f(\infty) = 2$. Sense check by inverting: $\dfrac{10}{s(s+5)} = \dfrac2s - \dfrac{2}{s+5}$, so $f = 2 - 2e^{-5t} \to 2$ ✓.
+:::remember **10/5 = 2.**
 ```
 
 ## How the exam asks it
@@ -13357,6 +13743,7 @@ Circuits and machines are described by differential equations. The differentiati
 $\dfrac{dy}{dt} + 3y = 2x$, system at rest.
 :::find
 $H(s)$ and $h(t)$.
+:::idea Write s for each derivative; then it is only algebra.
 :::step Transform each term ($dy/dt \to sY$)
 $sY + 3Y = 2X$
 :::step Take $Y$ out as a common factor
@@ -13367,6 +13754,7 @@ $\dfrac{2}{s+3}$
 $2e^{-3t}u(t)$
 :::answer
 $h(t) = 2e^{-3t}u(t)$. (GATE 2023.) The option $2e^{-3t}$ without $u(t)$ would exist before $t = 0$ too: not causal. Time constant $= 1/3$ s.
+:::remember **H = Y/X at rest.** h is its inverse, with u(t).
 ```
 
 The same steps work for any order. For
@@ -13387,6 +13775,7 @@ $$H(s) = \frac{b_ms^m + \cdots + b_1s + b_0}{a_ns^n + \cdots + a_1s + a_0}$$
 $y'''' + 3y'' + 2y = x$, at rest.
 :::find
 $h(t)$.
+:::idea Two poles, two parts that die.
 :::step Transform
 $s^2Y + 3sY + 2Y = X$
 :::step $H = \dfrac{1}{s^2 + 3s + 2}$; factor (1 and 2 multiply to 2 and add to 3)
@@ -13395,6 +13784,7 @@ $\dfrac{1}{(s+1)(s+2)}$
 $1$ and $-1$
 :::answer
 $h(t) = (e^{-t} - e^{-2t})u(t)$: two poles, two exponential terms, both dying out.
+:::remember **h = sum of one exponential per pole.**
 ```
 
 ```example Derivatives on the input side
@@ -13402,12 +13792,14 @@ $h(t) = (e^{-t} - e^{-2t})u(t)$: two poles, two exponential terms, both dying ou
 $y'' + 2y = x'' + 3x$, at rest.
 :::find
 $h(t)$.
+:::idea Derivatives of the input on the top. Equal degrees: part goes straight through.
 :::step Transform both sides
 $(s + 2)Y = (s + 3)X$
 :::step $H = \dfrac{s+3}{s+2}$: equal degrees, so divide
 $1 + \dfrac{1}{s+2}$
 :::answer
 $h(t) = \delta(t) + e^{-2t}u(t)$. Part of the input passes straight through (the impulse), because the input''s derivative appears on the right.
+:::remember **Divide → δ(t).**
 ```
 
 ## Impulse response and step response
@@ -13431,12 +13823,14 @@ For $H(s) = \dfrac{2}{s+3}$: $Y_{step} = \dfrac{2}{s(s+3)} = \dfrac{2/3}{s} - \d
 The unit step response has transform $\dfrac{1}{s^2 + 4s}$.
 :::find
 The impulse response.
+:::idea The impulse is the slope of the step.
 :::step $H = s\times Y_{step}$; factor the bottom $s^2 + 4s = s(s+4)$
 $\dfrac{s}{s(s+4)}$
 :::step Cancel $s$
 $\dfrac{1}{s+4}$
 :::answer
 $h(t) = e^{-4t}u(t)$. (APGCL 2023. The option $\tfrac14(1 - e^{-4t})u(t)$ is the step response itself. APSC''s provisional key gave $-e^{-4t}u(t)$, but $1/(s+4)$ has no minus sign: $e^{-4t}u(t)$ is right.)
+:::remember **H = s × step response.**
 ```
 
 ```example DC gain
@@ -13444,10 +13838,12 @@ $h(t) = e^{-4t}u(t)$. (APGCL 2023. The option $\tfrac14(1 - e^{-4t})u(t)$ is the
 $H(s) = \dfrac{1}{s + 2}$.
 :::find
 Its dc gain.
+:::idea A steady input is s = 0.
 :::step The pole $-2$ is in the left half, so the step response settles; dc gain $= H(0)$
 $\dfrac{1}{0 + 2}$
 :::answer
 $0.5$. A steady input of 1 V ends up as 0.5 V at the output.
+:::remember **DC gain = H(0), if stable.**
 ```
 
 ## Output for any input: forced part and natural part
@@ -13457,6 +13853,7 @@ $0.5$. A steady input of 1 V ends up as 0.5 V at the output.
 $\dfrac{dy}{dt} + \dfrac16y = 3x$, input $x = 3e^{-t/3}u(t)$, system at rest.
 :::find
 $y(t)$.
+:::idea Multiply in s, then break it up.
 :::step Transfer function: $(s + \tfrac16)Y = 3X$
 $H = \dfrac{3}{s + 1/6}$
 :::step Input transform
@@ -13469,6 +13866,7 @@ $54$
 $-54$
 :::answer
 $y(t) = 54\left(e^{-t/6} - e^{-t/3}\right)u(t)$. Check: $y(0) = 0$ ✓ (gap 2).
+:::remember **Y = H·X.** One part from the system, one from the input.
 ```
 
 Look at where each term came from. $54e^{-t/6}$ came from the pole at $-1/6$, which belongs to the **system**. $-54e^{-t/3}$ came from the pole at $-1/3$, which belongs to the **input**. This is always so, because partial fractions give one term per pole of $Y = HX$, and the poles of $Y$ are the poles of $H$ plus the poles of $X$:
@@ -13515,6 +13913,7 @@ The size is multiplied by $|H(j\omega_0)|$ and the phase is shifted by $\angle H
 $h = e^{-5t}u(t)$; output $y = (e^{-3t} - e^{-5t})u(t)$.
 :::find
 The input $x(t)$.
+:::idea Going back: divide.
 :::step $Y = \dfrac{1}{s+3} - \dfrac{1}{s+5}$; common denominator, top $(s+5) - (s+3)$
 $\dfrac{2}{(s+3)(s+5)}$
 :::step System
@@ -13523,6 +13922,7 @@ $H = \dfrac{1}{s+5}$
 $\dfrac{2}{(s+3)(s+5)}\times(s+5) = \dfrac{2}{s+3}$
 :::answer
 $x(t) = 2e^{-3t}u(t)$. (GATE 2014; missing the 2 from the subtraction picks $e^{-3t}u(t)$.)
+:::remember **X = Y/H.**
 ```
 
 ```example Feeding a system its own impulse response
@@ -13530,12 +13930,14 @@ $x(t) = 2e^{-3t}u(t)$. (GATE 2014; missing the 2 from the subtraction picks $e^{
 $h = e^{-2t}u(t)$; wanted output $te^{-2t}u(t)$.
 :::find
 The input.
+:::idea The input has the same pole as the system, so the pole is double.
 :::step Transforms
 $Y = \dfrac{1}{(s+2)^2}$, $H = \dfrac{1}{s+2}$
 :::step $X = Y/H$
 $\dfrac{1}{s+2}$
 :::answer
 $x = e^{-2t}u(t)$. (GATE 1995.) A first-order system fed its own impulse response gives $t\,h(t)$: the input sits exactly on the system''s pole, making a double pole (resonance).
+:::remember **Then a factor t comes in.**
 ```
 
 ## When the system does not start at rest
@@ -13547,6 +13949,7 @@ Then we use the full differentiation rule, with the initial values, and the answ
 $\dfrac{dy}{dt} + 2y = 4u(t)$, with $y(0^-) = 1$.
 :::find
 $y(t)$.
+:::idea The stored value goes in at the derivative.
 :::step Transform, keeping the initial value: $\mathcal L\{y''\} = sY - y(0^-)$
 $sY - 1 + 2Y = \dfrac4s$
 :::step Move the 1 across and take $Y$ out
@@ -13560,6 +13963,7 @@ $y = 2 - e^{-2t}$
 :::answer
 $y(t) = 2 - e^{-2t}$ for $t \ge 0$. Checks: $y(0) = 2 - 1 = 1$ ✓ (the stored value); $y(\infty) = 2 = 4\times H(0) = 4\times\dfrac12$ ✓.
 The two parts: from the stored value alone, $\dfrac{1}{s+2} \to e^{-2t}$ (**zero-input response**); from the input alone, $\dfrac{4}{s(s+2)} \to 2 - 2e^{-2t}$ (**zero-state response**). Their sum is the answer.
+:::remember **y′ → sY − y(0).**
 ```
 
 ## Systems joined together
@@ -13573,6 +13977,7 @@ The two parts: from the stored value alone, $\dfrac{1}{s+2} \to e^{-2t}$ (**zero
 A system G has impulse response $g(t)$ = a rectangular pulse of height 1 from $t = 0$ to $t = 1$. Two G blocks are cascaded.
 :::find
 The largest value of the overall impulse response.
+:::idea Box times box in a row makes a triangle.
 :::step $G(s)$, the pulse of width 1 (lesson 1)
 $\dfrac{1 - e^{-s}}{s}$
 :::step Cascade: $H = G^2$; expand $(1 - e^{-s})^2 = 1 - 2e^{-s} + e^{-2s}$
@@ -13585,6 +13990,7 @@ $h(1) = 1$
 triangle
 :::answer
 A triangle from 0 to 2 with peak **1** at $t = 1$. (GATE 2015.) Sense check: the peak equals the full overlap area of the two unit pulses, $1\times1 = 1$.
+:::remember **Each block multiplies in s.**
 ```
 
 ![The three delayed ramps of G squared add up to a triangle with peak 1 at t = 1](fig:ss5-cascade-tri)
@@ -13620,6 +14026,7 @@ $$H(j\omega) = \frac{e^{-j\omega T/2}\left(e^{j\omega T/2} - e^{-j\omega T/2}\ri
 Window $T$; a sine input of frequency $\dfrac{1}{2T}$ Hz.
 :::find
 The phase lag of the output, in steady state.
+:::idea An average over a window looks back by half the window.
 :::step Angular frequency $\omega = 2\pi f = 2\pi\times\dfrac{1}{2T}$
 $\dfrac{\pi}{T}$
 :::step Lag $= \omega T/2 = \dfrac{\pi}{T}\times\dfrac{T}{2}$
@@ -13628,6 +14035,7 @@ $\dfrac{\pi}{2}$ rad
 no extra 180°
 :::answer
 $90^\circ$. (GATE 2015.) The size is multiplied by $\dfrac{\sin(\pi/2)}{\pi/2} = \dfrac{2}{\pi} \approx 0.64$. Trap: the window is $T$ but the delay is only $T/2$.
+:::remember **Lag = ωT/2.**
 ```
 
 ## How the exam asks it
@@ -14021,6 +14429,7 @@ Now see the three possible cases side by side.
 ```example Nyquist rate of a sum
 :::given $\given{x(t) = 3\cos(50\pi t) + 10\sin(300\pi t) - \cos(100\pi t)}$
 :::find $\find{\text{Nyquist rate}}$
+:::idea The fastest tone sets the camera speed: at least two pictures per turn.
 :::step Each term is $\cos(\omega t)$ or $\sin(\omega t)$ with $\omega = 2\pi f$, so $f = \omega/2\pi$. First term
 $f = 50\pi/2\pi = 25$ Hz
 :::step Second term
@@ -14032,16 +14441,19 @@ $f_m = 150$ Hz
 :::step Nyquist rate $= 2f_m$
 $2\times150 = 300$ Hz
 :::answer $\ans{300\ \text{Hz}}$. Sense check: 150 Hz ($f_m$ itself) is the usual trap; the rate is always twice the highest frequency. The sizes 3, 10 and 1 play no part.
+:::remember **Nyquist rate = 2 × highest frequency.** f = ω/2π.
 ```
 
 ```example Is this sampling rate valid?
 :::given A signal band-limited to $\given{f_m = 5\ \text{kHz}}$; possible rates 5, 12, 15, 20 kHz
 :::find $\find{\text{which rate is not valid}}$
+:::idea Below twice, the copies run into each other.
 :::step Minimum rate $= 2f_m$
 $2\times5 = 10$ kHz
 :::step Compare each with 10 kHz
 5 is below; 12, 15 and 20 are above
 :::answer $\ans{5\ \text{kHz is not valid}}$. Sampling at $f_m$ itself puts the copies at every 5 kHz while each copy is 10 kHz wide: they overlap heavily.
+:::remember **Rate < 2f_m → not valid.**
 ```
 
 ### A trap at exactly the Nyquist rate
@@ -14099,6 +14511,7 @@ Why "folding"? Draw the apparent frequency against the true frequency. From 0 up
 ```example A tone above half the sampling rate
 :::given A $\given{70\ \text{Hz}}$ tone, sampled at $\given{f_s = 100\ \text{Hz}}$, then passed through a low-pass filter at 50 Hz
 :::find $\find{\text{frequency heard}}$
+:::idea A wheel that is filmed too slowly seems to turn at another speed.
 :::step Folding frequency $f_s/2$
 $100/2 = 50$ Hz; 70 Hz is above it, so it will fold
 :::step Try $k = 1$: $|70 - 100|$
@@ -14106,11 +14519,13 @@ $30$ Hz
 :::step Is it between 0 and 50 Hz?
 yes
 :::answer $\ans{30\ \text{Hz}}$. Sense check on the zig-zag: 70 Hz is 20 Hz above the fold at 50, so it lands 20 Hz below it, at 30 Hz ✓.
+:::remember **Heard = |f − k·f_s|, between 0 and f_s/2.**
 ```
 
 ```example Far above the sampling rate
 :::given A $\given{1.3\ \text{kHz}}$ tone, sampled at $\given{f_s = 500\ \text{Hz}}$
 :::find $\find{\text{apparent frequency}}$
+:::idea Take the multiple of f_s that lies nearest.
 :::step Folding frequency
 $500/2 = 250$ Hz
 :::step Try $k = 2$: $1300 - 2\times500$
@@ -14118,6 +14533,7 @@ $1300 - 1000 = 300$ Hz, still above 250
 :::step Try $k = 3$: $|1300 - 3\times500|$
 $|1300 - 1500| = 200$ Hz
 :::answer $\ans{200\ \text{Hz}}$. The nearest multiple of 500 to 1300 is 1500, and 1300 is 200 away from it ✓.
+:::remember **1300 − 1500 = 200.**
 ```
 
 ## Getting the signal back: the ideal low-pass filter
@@ -14191,6 +14607,7 @@ The product holds the **difference** and the **sum** frequencies, and the sum is
 ```example Nyquist rate of a product
 :::given $\given{s(t) = \sin(500\pi t)\,\sin(700\pi t)}$
 :::find $\find{\text{Nyquist rate}}$
+:::idea Multiplying makes new tones: sum and difference.
 :::step Frequency of the first factor, $f = \omega/2\pi$
 $500\pi/2\pi = 250$ Hz
 :::step Frequency of the second factor
@@ -14202,11 +14619,13 @@ $350 + 250 = 600$ Hz
 :::step Highest is 600 Hz; Nyquist rate $= 2\times600$
 $1200$ Hz
 :::answer $\ans{1200\ \text{Hz}}$. Trap: taking the larger input (350 Hz, giving 700 Hz) forgets that multiplying creates the sum frequency.
+:::remember **Product → add the frequencies.**
 ```
 
 ```example Nyquist rate of a sinc and a sinc squared
 :::given $\given{x(t) = \text{sinc}(200t) = \dfrac{\sin(200\pi t)}{200\pi t}}$
 :::find $\find{\text{Nyquist rate of } x(t) \text{ and of } x^2(t)}$
+:::idea Its spectrum is a box, so it has a hard end. Squaring doubles the width.
 :::step From the reconstruction filter above: a box spectrum up to $f_c$ gives a sinc whose sine is $\sin(2\pi f_ct)$. Match $2\pi f_c = 200\pi$
 $f_c = 100$ Hz, so $x(t)$ is band-limited to $f_m = 100$ Hz
 :::step Nyquist rate of $x(t)$: $2\times100$
@@ -14216,6 +14635,7 @@ $2\times100 = 200$ Hz
 :::step Nyquist rate of $x^2(t)$: $2\times200$
 $400$ Hz
 :::answer $\ans{200\ \text{Hz and } 400\ \text{Hz}}$. A sinc in time is a box in frequency, so it is perfectly band-limited, a favourite exam fact.
+:::remember **sinc(200t): 100 Hz.** Square: 200 Hz.
 ```
 
 ## Band-pass signals: sampling slower than twice the top
@@ -14237,6 +14657,7 @@ If $f_H$ is a whole multiple of $B$, this is simply $f_{s,\min} = 2B$.
 ```example Band-pass sampling rate
 :::given Band from $\given{f_L = 18\ \text{kHz}}$ to $\given{f_H = 25\ \text{kHz}}$
 :::find $\find{f_{s,\min}}$
+:::idea The band stands high up, but it is narrow, so the copies can be put in the empty place below.
 :::step Bandwidth $B = f_H - f_L$
 $25 - 18 = 7$ kHz
 :::step $f_H/B$
@@ -14246,6 +14667,7 @@ $k = 3$
 :::step $f_{s,\min} = 2f_H/k$
 $2\times25/3 = 50/3 = 16.7$ kHz
 :::answer $\ans{f_{s,\min} \approx 16.7\ \text{kHz}}$, far below the 50 kHz of the low-pass rule, but above $2B = 14$ kHz because 25 is not a whole multiple of 7.
+:::remember **k = whole part of f_H/B, f_s = 2f_H/k.**
 ```
 
 ## Practical sampling
@@ -14835,6 +15257,7 @@ So $\omega = 1.8\pi$ gives the **same samples** as $\omega = 0.2\pi$. A frequenc
 ```example Digital frequency and its alias
 :::given $\given{x(t) = \cos(2\pi\times900t)}$ sampled at $\given{f_s = 1000\ \text{Hz}}$
 :::find $\find{\omega}$, and the lowest frequency with the same samples
+:::idea Frequency is now counted per sample, and past π it folds back.
 :::step $\omega = 2\pi f/f_s$
 $2\pi\times900/1000 = 1.8\pi$ rad/sample
 :::step It is above $\pi$, so use $2\pi - \omega$
@@ -14842,6 +15265,7 @@ $2\pi - 1.8\pi = 0.2\pi$ rad/sample
 :::step Back to hertz: $f = \omega f_s/2\pi$
 $0.2\pi\times1000/2\pi = 100$ Hz
 :::answer $\ans{\omega = 1.8\pi,\ \text{same samples as } 0.2\pi \ (100\ \text{Hz})}$. Check with lesson 1''s rule: $|900 - 1000| = 100$ Hz ✓.
+:::remember **ω = 2πf/f_s; above π take 2π − ω.**
 ```
 
 ## Getting x[n] back: the inverse DTFT
@@ -14919,6 +15343,7 @@ This is the discrete cousin of "rectangle in time, sinc in frequency" from Chapt
 ```example DTFT of a short sequence
 :::given $\given{x[n] = \{1, 2, 1\}}$ at $n = -1, 0, 1$
 :::find $\find{X(e^{j\omega})}$, its value at $\omega = 0$ and $\omega = \pi$
+:::idea One term for each sample.
 :::step One term per sample, $x[n]e^{-j\omega n}$
 $1\cdot e^{j\omega} + 2\cdot e^{0} + 1\cdot e^{-j\omega}$
 :::step $e^{j\omega} + e^{-j\omega} = 2\cos\omega$
@@ -14928,6 +15353,7 @@ $2 + 2 = 4$
 :::step At $\omega = \pi$: $\cos\pi = -1$
 $2 - 2 = 0$
 :::answer $\ans{X(e^{j\omega}) = 2 + 2\cos\omega}$; $\ans{4}$ at $\omega = 0$, $\ans{0}$ at $\omega = \pi$. Checks: at $\omega = 0$ the DTFT is just the sum of samples, $1 + 2 + 1 = 4$ ✓; at $\omega = \pi$ it is the alternating sum $1 - 2 + 1 = 0$ ✓. The result is real because the sequence is symmetric about $n = 0$.
+:::remember **ω = 0: sum. ω = π: sum with changing signs.**
 ```
 
 ## Key properties, each derived
@@ -14975,11 +15401,13 @@ $$Y = \sum_k x[k]e^{-j\omega k}\sum_m h[m]e^{-j\omega m} = X(e^{j\omega})H(e^{j\
 ```example Using the shift property
 :::given $\given{x[n] = (0.5)^{n-2}u[n - 2]}$
 :::find $\find{X(e^{j\omega})}$
+:::idea A delay only turns the angle.
 :::step It is $(0.5)^nu[n]$ delayed by $k = 2$ samples. Transform of the undelayed one
 $\dfrac{1}{1 - 0.5e^{-j\omega}}$
 :::step A delay of 2 multiplies by $e^{-j\omega k}$ with $k = 2$
 $e^{-j2\omega}$
 :::answer $\ans{X(e^{j\omega}) = \dfrac{e^{-j2\omega}}{1 - 0.5e^{-j\omega}}}$. Sense check: the size is the same as for $(0.5)^nu[n]$ (a delay never changes size), $|X| = 2$ at $\omega = 0$ ✓.
+:::remember **k samples → e^(−jωk).**
 ```
 
 ## Frequency response of discrete systems
@@ -15001,6 +15429,7 @@ The size is scaled by $|H|$ and the phase shifted by $\angle H$.
 ```example Two-point averager
 :::given $\given{h[n] = \{1, 1\}}$ at $n = 0, 1$, i.e. $y[n] = x[n] + x[n-1]$
 :::find $\find{|H(e^{j\omega})|}$ and the phase
+:::idea Take out half the delay, and a cosine is left.
 :::step DTFT, one term per sample
 $H(e^{j\omega}) = 1 + e^{-j\omega}$
 :::step Take $e^{-j\omega/2}$ out of both terms
@@ -15012,6 +15441,7 @@ $2$
 :::step $|H|$ at $\omega = \pi$: $2\cos(\pi/2)$
 $0$
 :::answer $\ans{|H| = 2|\cos(\omega/2)|}$: a **cosine-shaped low-pass**, with linear phase $-\omega/2$ (a delay of half a sample, the middle of the two points). Sense check: adding two neighbours doubles a constant, and cancels $1, -1, 1, -1$ completely ✓.
+:::remember **|H| = 2|cos(ω/2)|: low-pass.**
 ```
 
 Change the plus to a minus: $h[n] = \{1, -1\}$, $y[n] = x[n] - x[n-1]$. The same steps give $1 - e^{-j\omega} = e^{-j\omega/2}(e^{j\omega/2} - e^{-j\omega/2}) = 2j\sin(\omega/2)e^{-j\omega/2}$, so $|H| = 2|\sin(\omega/2)|$: zero at $\omega = 0$ and 2 at $\omega = \pi$. A difference kills a constant and doubles a flip-flop: **high-pass**.
@@ -15021,6 +15451,7 @@ Change the plus to a minus: $h[n] = \{1, -1\}$, $y[n] = x[n] - x[n-1]$. The same
 ```example A tone through the averager
 :::given $\given{y[n] = x[n] + x[n-1]}$, input $\given{x[n] = \cos(\pi n/2)}$
 :::find $\find{y[n]}$
+:::idea The tone goes through; only size and angle change.
 :::step Here $\omega_0 = \pi/2$. Size: $2\cos(\omega_0/2) = 2\cos(\pi/4)$
 $2\times0.707 = 1.414 = \sqrt2$
 :::step Phase: $-\omega_0/2$
@@ -15028,6 +15459,7 @@ $-\pi/4$
 :::step Output = size × cosine with the phase added
 $y[n] = \sqrt2\cos(\pi n/2 - \pi/4)$
 :::answer $\ans{y[n] = \sqrt2\cos(\pi n/2 - \pi/4)}$. Check at $n = 0$ directly: $x[0] + x[-1] = \cos 0 + \cos(-\pi/2) = 1 + 0 = 1$; formula: $\sqrt2\cos(-\pi/4) = \sqrt2\times0.707 = 1$ ✓.
+:::remember **Put ω₀ into H.**
 ```
 
 ### The M-point moving average
@@ -15047,6 +15479,7 @@ It is 1 at $\omega = 0$ (a constant passes unchanged), falls with frequency (low
 ```example A three-point average removes a tone
 :::given Centred average $\given{y[n] = \tfrac13(x[n+1] + x[n] + x[n-1])}$, input $\given{x[n] = \cos(2\pi n/3)}$
 :::find $\find{H(e^{j\omega})}$ and $\find{y[n]}$
+:::idea Three samples in one turn add up to zero, so the average of three kills this tone.
 :::step DTFT of $h = \{1/3, 1/3, 1/3\}$ at $n = -1, 0, 1$
 $\tfrac13(e^{j\omega} + 1 + e^{-j\omega})$
 :::step $e^{j\omega} + e^{-j\omega} = 2\cos\omega$
@@ -15054,6 +15487,7 @@ $H = \tfrac13(1 + 2\cos\omega)$
 :::step At $\omega = 2\pi/3$: $\cos(2\pi/3) = -0.5$
 $\tfrac13(1 + 2\times(-0.5)) = \tfrac13(1 - 1) = 0$
 :::answer $\ans{H = \tfrac13(1 + 2\cos\omega),\ y[n] = 0}$. Check by hand: the input runs $1, -0.5, -0.5, 1, -0.5, -0.5, \dots$ and any three neighbours add to $1 - 0.5 - 0.5 = 0$ ✓.
+:::remember **H = ⅓(1 + 2 cos ω).**
 ```
 
 ### A first-order feedback system
@@ -15412,6 +15846,7 @@ Row $k$ is "turn $k$ quarter-turns clockwise per sample". Row 0 never turns (the
 ```example 4-point DFT of {1, 2, 3, 4}
 :::given $\given{x[n] = \{1, 2, 3, 4\}}$ for $n = 0, 1, 2, 3$
 :::find $\find{X[k]}$ for $k = 0, 1, 2, 3$
+:::idea Each row of the table is a tone; multiply and see how much of it is in the signal.
 :::step $X[0]$: row 0 is all ones
 $1 + 2 + 3 + 4 = 10$
 :::step $X[1]$: row 1 is $1, -j, -1, j$
@@ -15425,11 +15860,13 @@ $1\cdot1 + 2\cdot j + 3\cdot(-1) + 4\cdot(-j)$
 :::step Collect
 $(1 - 3) + j(2 - 4) = -2 - 2j$
 :::answer $\ans{X[k] = \{10,\ -2 + 2j,\ -2,\ -2 - 2j\}}$. Checks: $X[0]$ is the sum of the samples ✓; $X[2]$ is the alternating sum ✓; $X[3]$ is the conjugate of $X[1]$, as it must be for a real input (below) ✓.
+:::remember **N = 4: turn by −j each step.** X[0] = sum.
 ```
 
 ```example 4-point DFT of {1, 1, 0, 0}
 :::given $\given{x[n] = \{1, 1, 0, 0\}}$
 :::find $\find{X[k]}$
+:::idea Only two samples count, so only two terms.
 :::step Only $n = 0$ and $n = 1$ count. $X[0]$: $1 + 1$
 $2$
 :::step $X[1]$: $1\cdot1 + 1\cdot(-j)$
@@ -15439,11 +15876,13 @@ $0$
 :::step $X[3]$: $1\cdot1 + 1\cdot j$
 $1 + j$
 :::answer $\ans{X[k] = \{2,\ 1 - j,\ 0,\ 1 + j\}}$. Sense check: this is the two-point averager of lesson 2, $2|\cos(\omega/2)|$, sampled at $\omega = 0, \pi/2, \pi, 3\pi/2$: sizes $2,\ 1.41,\ 0,\ 1.41$, and $|1 - j| = \sqrt2 = 1.41$ ✓.
+:::remember **Real signal: X[3] = X[1]*.**
 ```
 
 ```example Back again: the inverse DFT
 :::given $\given{X[k] = \{10, -2 + 2j, -2, -2 - 2j\}}$
 :::find $\find{x[1]}$
+:::idea Turn the other way and divide by N.
 :::step Inverse: $x[1] = \frac14\sum_k X[k]W_4^{-k}$; $W_4^{-k}$ turns anticlockwise: $1, j, -1, -j$
 $\frac14[10\cdot1 + (-2 + 2j)\cdot j + (-2)\cdot(-1) + (-2 - 2j)\cdot(-j)]$
 :::step $(-2 + 2j)\cdot j = -2j + 2j^2$
@@ -15455,6 +15894,7 @@ $8$
 :::step Divide by 4
 $2$
 :::answer $\ans{x[1] = 2}$, the second sample of $\{1, 2, 3, 4\}$ ✓.
+:::remember **Inverse: +j, and 1/N.**
 ```
 
 ```remember
@@ -15506,6 +15946,7 @@ Plain words: do the usual flip-and-slide of Chapter 2, but on a circle. The flip
 ```example Circular convolution, and why it differs from linear
 :::given $\given{x_1 = \{1, 2, 3, 4\}}$, $\given{x_2 = \{1, 1, 0, 0\}}$, $N = 4$
 :::find $\find{x_1 \circledast x_2}$ (4-point circular), compared with the linear convolution
+:::idea On a round table the tail lands on the first seat.
 :::step $x_2$ has ones at $n = 0, 1$, so $y[n] = x_1[n] + x_1[(n-1) \bmod 4]$. $y[0]$: $x_1[0] + x_1[3]$ (wrap)
 $1 + 4 = 5$
 :::step $y[1]$: $x_1[1] + x_1[0]$
@@ -15519,6 +15960,7 @@ $\{1, 3, 5, 7, 4\}$
 :::step The 5th term (4) has no room in 4 points; it wraps onto the first: $1 + 4$
 $\{5, 3, 5, 7\}$ ✓ same as above
 :::answer $\ans{x_1 \circledast x_2 = \{5, 3, 5, 7\}}$, linear $= \{1, 3, 5, 7, 4\}$. Check through the DFT: $Y[k] = X_1[k]X_2[k] = \{10\times2,\ (-2 + 2j)(1 - j),\ (-2)\times0,\ (-2 - 2j)(1 + j)\} = \{20, 4j, 0, -4j\}$, and $y[0] = \frac14(20 + 4j + 0 - 4j) = 5$ ✓.
+:::remember **Circular = linear, with the end wrapped round.**
 ```
 
 ![Linear convolution {1, 3, 5, 7, 4} has 5 terms; in 4 points the 5th term wraps round and adds to the first, giving the circular result {5, 3, 5, 7}](fig:ss6-circ-conv)
@@ -15547,6 +15989,7 @@ $T_0$ = record length (s). **Frequency resolution is fixed by how long you recor
 ```example Bin spacing and which bin holds a tone
 :::given $\given{f_s = 1000\ \text{Hz}}$, $\given{N = 200}$; a $\given{50\ \text{Hz}}$ tone
 :::find $\find{\Delta f}$, record length, and the bin of the tone
+:::idea The longer you listen, the finer you can tell tones apart.
 :::step $\Delta f = f_s/N$
 $1000/200 = 5$ Hz
 :::step Record length $T_0 = N/f_s$
@@ -15558,6 +16001,7 @@ $50/5 = 10$
 :::step Its mirror (negative frequency) bin $N - k$
 $200 - 10 = 190$
 :::answer $\ans{\Delta f = 5\ \text{Hz},\ T_0 = 0.2\ \text{s},\ k = 10 \text{ (and } 190)}$. To see 1 Hz detail instead, we would need $T_0 = 1$ s of data, i.e. $N = 1000$ at the same $f_s$.
+:::remember **Δf = f_s/N = 1/T₀; bin = f/Δf.**
 ```
 
 **Zero padding.** Add zeros to the end of the block, say 8 samples padded to 32. The DTFT of the block does not change at all (zeros add nothing to the sum). But now we take 32 samples of that same curve instead of 8. The plot looks **smoother and more detailed**, which helps to read off a peak.
@@ -15613,6 +16057,7 @@ The larger $N$ is, the bigger the gain. Exactly the same answers come out; the F
 ```example Counting the work
 :::given $\given{N = 256}$
 :::find $\find{\text{complex multiplications}}$, direct and by radix-2 FFT
+:::idea The FFT halves the work again and again.
 :::step Direct: $N^2 = 256\times256$
 $65\,536$
 :::step $\log_2256$ ($2^8 = 256$)
@@ -15622,6 +16067,7 @@ $1024$
 :::step Ratio $65\,536/1024$
 $64$
 :::answer $\ans{65\,536 \text{ direct},\ 1024 \text{ FFT}}$, 64 times fewer. Sense check: the ratio is $N^2\big/\big(\tfrac N2\log_2N\big) = 2N/\log_2N = 512/8 = 64$ ✓.
+:::remember **N² against (N/2)log₂N.**
 ```
 
 ## How the exam asks it
@@ -16040,6 +16486,7 @@ So the z-transform is just the list of samples, each one tied to a **label** $z^
 ```example Reading samples off X(z)
 :::given $\given{X(z) = 3 + z^{-1} + 2z^{-2}}$
 :::find $\find{x[n]}$ and where the sum converges
+:::idea z⁻¹ is only a label: "one sample later".
 :::step The term with $z^{0}$ is sample $n = 0$
 $x[0] = 3$
 :::step The term with $z^{-1}$ is sample $n = 1$
@@ -16049,6 +16496,7 @@ $x[2] = 2$
 :::step Where can the sum fail? $z^{-1} = 1/z$ and $z^{-2} = 1/z^2$ blow up only at $z = 0$
 fails only at $z = 0$
 :::answer $\ans{x[n] = \{3, 1, 2\}}$ at $n = 0, 1, 2$; it converges for every $z$ except $z = 0$. A list with a finite number of samples is a finite sum, so it can only fail where a single term blows up.
+:::remember **The factor at z⁻ⁿ is x[n].**
 ```
 
 ## The one tool we need: the geometric series
@@ -16103,6 +16551,7 @@ $X(z)$ is infinite at $z = a$ (the bottom becomes zero). Such a point is called 
 ```example Signals that grow
 :::given $\given{x[n] = 3^n u[n]}$
 :::find $\find{X(z)}$ and its ROC
+:::idea The brake 1/z must be stronger than the growth 3ⁿ.
 :::step Match with $a^n u[n]$
 $a = 3$
 :::step Use the pair
@@ -16110,11 +16559,13 @@ $X(z) = \dfrac{z}{z - 3}$
 :::step ROC: $|z| > |a|$
 $|z| > 3$
 :::answer $\ans{X(z) = \dfrac{z}{z-3},\ |z| > 3}$. The unit circle ($|z| = 1$) is **not** in the ROC, so this signal has no DTFT; that fits, since $3^n$ grows without limit. Trap: $|z| < 3$ belongs to the left-sided signal $-3^n u[-n-1]$ (Pair 4 below).
+:::remember **aⁿu[n] → z/(z − a), |z| > |a|.**
 ```
 
 ```example A sign that flips
 :::given $\given{x[n] = (-0.5)^n u[n] = 1, -0.5, 0.25, -0.125, \dots}$
 :::find $\find{X(z)}$
+:::idea A negative a flips the sign each time.
 :::step Match with $a^n u[n]$
 $a = -0.5$
 :::step Put it in $\dfrac{z}{z-a}$
@@ -16122,6 +16573,7 @@ $\dfrac{z}{z - (-0.5)} = \dfrac{z}{z + 0.5}$
 :::step ROC: $|z| > |-0.5|$
 $|z| > 0.5$
 :::answer $\ans{\dfrac{z}{z + 0.5},\ |z| > 0.5}$. A pole on the **negative** real axis means a sign that flips every sample. Trap: $\dfrac{z}{z + 1}$ is $(-1)^n u[n]$, not the step.
+:::remember **z − (−0.5) = z + 0.5.**
 ```
 
 ### Pair 4: the left-sided exponential $-a^n u[-n-1]$: same formula, different ROC
@@ -16188,6 +16640,7 @@ Both have ROC $|z| > 1$ (both exponentials have $|a| = 1$). The poles sit **on t
 ```example Check the cosine pair with a simple case
 :::given $\given{x[n] = \cos(\pi n/2)\,u[n] = 1, 0, -1, 0, 1, \dots}$
 :::find $\find{X(z)}$, and check it against the samples
+:::idea Use the pair, then divide out to see the samples.
 :::step $\cos\omega_0 = \cos(\pi/2)$
 $0$
 :::step Top: $z(z - 0)$
@@ -16199,6 +16652,7 @@ $\dfrac{1}{1 + z^{-2}}$
 :::step Geometric series with $q = -z^{-2}$
 $1 - z^{-2} + z^{-4} - z^{-6} + \dots$
 :::answer $\ans{X(z) = \dfrac{z^2}{z^2 + 1}}$, ROC $|z| > 1$. Reading the labels: $x[0] = 1$, $x[2] = -1$, $x[4] = 1$, odd samples 0. Exactly $1, 0, -1, 0, 1$ ✓.
+:::remember **cos: z(z − cos ω₀)/(z² − 2z cos ω₀ + 1).**
 ```
 
 Every pair is now derived, so here is the table for revision:
@@ -16243,6 +16697,7 @@ The picture makes it obvious: every sample moves $k$ coaches down the train, so 
 ```example Delay through a system
 :::given $\given{X(z) = 1 + 2z^{-1} + z^{-2}}$; the system has $\given{h[n] = \delta[n - 4]}$
 :::find $\find{y[3]}$
+:::idea z⁻⁴ means: everything four places later.
 :::step Read $x$ from the powers of $z^{-1}$
 $x = \{1, 2, 1\}$ at $n = 0, 1, 2$
 :::step $H(z) = z^{-4}$, so $Y(z) = z^{-4}X(z)$
@@ -16252,11 +16707,13 @@ $y = \{1, 2, 1\}$ at $n = 4, 5, 6$
 :::step There is no $z^{-3}$ term
 $y[3] = 0$
 :::answer $\ans{y[3] = 0}$. Sense check: a system that only delays by 4 has nothing to show before $n = 4$. Trap: delaying by 3 instead of 4.
+:::remember **First output at n = 4.**
 ```
 
 ```example Does a delay change the ROC?
 :::given $\given{x[n] = (1/4)^n u[n]}$, delayed by $k > 0$
 :::find $\find{\text{ROC of } x[n - k]}$
+:::idea Sliding later does not change how fast it dies.
 :::step Transform of $x$: pole at $\tfrac14$
 $\dfrac{1}{1 - \frac14 z^{-1}},\ |z| > \tfrac14$
 :::step Delay multiplies by $z^{-k}$
@@ -16264,6 +16721,7 @@ $\dfrac{z^{-k}}{1 - \frac14 z^{-1}}$
 :::step $z^{-k}$ only adds trouble at $z = 0$, which is already outside $|z| > \tfrac14$
 ROC unchanged
 :::answer $\ans{|z| > 1/4}$. The delayed signal still runs forward in time, so its ROC is still outside the pole at $\tfrac14$. Trap: $|z| > 4$ uses $1/(1/4)$; the pole is at $\tfrac14$, not 4. (An **advance**, $k < 0$, would instead remove $z = \infty$ from the ROC, because $z^{|k|}$ blows up there.)
+:::remember **ROC stays, only z = 0 may be lost.**
 ```
 
 ### Multiply by $a^n$: the z-plane is stretched
@@ -16275,6 +16733,7 @@ Wherever $X$ had $z$, write $z/a$. A pole of $X$ at $z = p$ moves to $z = ap$, a
 ```example Get a^n u[n] from the step
 :::given $\given{u[n] \leftrightarrow \dfrac{z}{z-1}}$, $|z| > 1$
 :::find $\find{(0.5)^n u[n]}$
+:::idea A factor aⁿ stretches the z-plane.
 :::step Replace $z$ by $z/0.5 = 2z$
 $\dfrac{2z}{2z - 1}$
 :::step Divide top and bottom by 2
@@ -16282,6 +16741,7 @@ $\dfrac{z}{z - 0.5}$
 :::step ROC: $|2z| > 1$
 $|z| > 0.5$
 :::answer $\ans{\dfrac{z}{z - 0.5},\ |z| > 0.5}$: the same as Pair 3 ✓. In the same way, $r^n\cos(\omega_0 n)u[n]$ (a dying wave) has its poles pulled in from the unit circle to radius $r$.
+:::remember **aⁿx[n] → X(z/a).**
 ```
 
 ### Multiply by $n$: differentiate
@@ -16319,6 +16779,7 @@ So the long flip-and-slide of convolution becomes one multiplication. $H(z) = Y(
 ```example Convolution by multiplying polynomials
 :::given $\given{x = \{1, 1\}}$, $\given{h = \{1, 2\}}$, both starting at $n = 0$
 :::find $\find{y = x * h}$
+:::idea Convolving is multiplying two polynomials, like school.
 :::step Write the transforms
 $X = 1 + z^{-1}$, $H = 1 + 2z^{-1}$
 :::step Multiply: $1\times(1 + 2z^{-1})$
@@ -16328,6 +16789,7 @@ $z^{-1} + 2z^{-2}$
 :::step Add
 $Y = 1 + 3z^{-1} + 2z^{-2}$
 :::answer $\ans{y = \{1, 3, 2\}}$. Check by direct convolution: $y[1] = x[0]h[1] + x[1]h[0] = 2 + 1 = 3$ ✓. Convolving short sequences is just multiplying polynomials in $z^{-1}$.
+:::remember **Collect equal powers.**
 ```
 
 ### Accumulation (running sum)
@@ -16375,6 +16837,7 @@ $$x[\infty] = \lim_{z\to1}(z - 1)X(z)$$
 ```example Both theorems on one signal
 :::given $\given{X(z) = \dfrac{z}{(z-1)(z-0.5)}}$, causal
 :::find $\find{x[0]}$ and $\find{x[\infty]}$
+:::idea Large z for the start, z = 1 for the end.
 :::step Initial value: for large $z$ the top grows like $z$, the bottom like $z^2$
 $X(z) \approx \dfrac{z}{z^2} = \dfrac1z \to 0$
 :::step So
@@ -16386,6 +16849,7 @@ $\dfrac{1}{1 - 0.5} = \dfrac{1}{0.5}$
 :::step Divide
 $2$
 :::answer $\ans{x[0] = 0,\ x[\infty] = 2}$. The picture above shows this very signal: it starts at 0 and climbs to 2 ✓.
+:::remember **End: (z − 1)X at z = 1, only if the rest is inside the circle.**
 ```
 
 ```watchout
@@ -16423,6 +16887,7 @@ The **cover-up** rule finds each $A$: to get the number over $(z - a)$, cover up
 ```example Partial fractions
 :::given $\given{X(z) = \dfrac{z}{(z - 1)(z - 0.5)}}$, causal
 :::find $\find{x[n]}$
+:::idea First divide by z, so that a z is left for the table.
 :::step Divide by $z$
 $\dfrac{X(z)}{z} = \dfrac{1}{(z - 1)(z - 0.5)} = \dfrac{A}{z - 1} + \dfrac{B}{z - 0.5}$
 :::step $A$: cover up $(z - 1)$, put $z = 1$
@@ -16434,11 +16899,13 @@ $X(z) = \dfrac{2z}{z - 1} - \dfrac{2z}{z - 0.5}$
 :::step Causal, so both terms are right-sided: use Pairs 2 and 3
 $x[n] = 2u[n] - 2(0.5)^n u[n]$
 :::answer $\ans{x[n] = 2(1 - 0.5^n)u[n]}$ (rises to 2). Checks: $x[0] = 2(1 - 1) = 0$ ✓ (initial value theorem); $x[\infty] = 2$ ✓ (final value theorem).
+:::remember **X/z, cover-up, times z.**
 ```
 
 ```example Partial fractions, two decaying terms
 :::given $\given{X(z) = \dfrac{3z^2 - z}{(z - 0.5)(z - 0.25)}}$, causal
 :::find $\find{x[n]}$
+:::idea The same way with two decaying ones.
 :::step Divide by $z$
 $\dfrac{X(z)}{z} = \dfrac{3z - 1}{(z - 0.5)(z - 0.25)}$
 :::step $A$: cover up $(z - 0.5)$, put $z = 0.5$; top: $3\times0.5 - 1$
@@ -16456,16 +16923,19 @@ $B = 1$
 :::step Multiply back by $z$ and read the table
 $x[n] = 2(0.5)^n u[n] + (0.25)^n u[n]$
 :::answer $\ans{x[n] = [2(0.5)^n + (0.25)^n]u[n]}$. Check: $x[0] = 2 + 1 = 3$, and $\lim_{z\to\infty}X(z) = 3z^2/z^2 = 3$ ✓.
+:::remember **Check: x[0] = X at z → ∞.**
 ```
 
 ```example A repeated pole
 :::given $\given{X(z) = \dfrac{z}{(z - 0.5)^2}}$, causal
 :::find $\find{x[n]}$
+:::idea A double pole brings a factor n.
 :::step Pair 5 is $\dfrac{az}{(z - a)^2} \leftrightarrow n\,a^n u[n]$; here $a = 0.5$, so we need $0.5z$ on top
 $\dfrac{z}{(z-0.5)^2} = 2\times\dfrac{0.5z}{(z - 0.5)^2}$
 :::step Read Pair 5
 $x[n] = 2n(0.5)^n u[n]$
 :::answer $\ans{x[n] = 2n(0.5)^n u[n]}$: 0, 1, 1, 0.75, 0.5, … Check by the initial value theorem: $X \approx z/z^2 \to 0$, so $x[0] = 0$ ✓.
+:::remember **naⁿ ↔ az/(z − a)².**
 ```
 
 ### Way 3: long division (power series)
@@ -16477,6 +16947,7 @@ Since $X(z) = x[0] + x[1]z^{-1} + x[2]z^{-2} + \dots$, we can simply **divide** 
 ```example Long division, one step at a time
 :::given $\given{X(z) = \dfrac{z}{(z - 1)(z - 0.5)} = \dfrac{z}{z^2 - 1.5z + 0.5}}$, causal
 :::find $\find{x[0], x[1], x[2], x[3]}$
+:::idea Ordinary long division gives the samples one by one.
 :::step First term of the quotient: $z \div z^2$
 $z^{-1}$
 :::step Multiply it by the divisor
@@ -16494,6 +16965,7 @@ $1.75z^{-3}$
 :::step Quotient so far
 $X(z) = 0 + z^{-1} + 1.5z^{-2} + 1.75z^{-3} + \dots$
 :::answer $\ans{x[0] = 0,\ x[1] = 1,\ x[2] = 1.5,\ x[3] = 1.75}$. Check with the partial-fraction answer $2(1 - 0.5^n)$: $n = 3$ gives $2(1 - 0.125) = 1.75$ ✓.
+:::remember **Good when only the first few are asked.**
 ```
 
 For a **left-sided** signal (ROC inside a circle), divide the other way, so the answer comes out in **rising** powers of $z$ ($z^1, z^2, \dots$), which are the samples at $n = -1, -2, \dots$.
@@ -17010,6 +17482,7 @@ At a pole, $X(z)$ is infinite (the bottom of the fraction is zero). A sum that s
 ```example Two-sided exponential
 :::given $\given{x[n] = 0.9^{|n|}}$ (it falls away on both sides of $n = 0$)
 :::find $\find{\text{ROC}}$
+:::idea The right half needs outside, the left half inside.
 :::step Right part, $n \ge 0$: $|n| = n$
 $0.9^n u[n]$
 :::step It is $a^n u[n]$ with $a = 0.9$: ROC outside the pole
@@ -17021,11 +17494,13 @@ $|z| < 1/0.9 = 1.11$
 :::step Both parts must settle: the overlap
 $0.9 < |z| < 1.11$
 :::answer $\ans{0.9 < |z| < 1/0.9}$: a ring containing the unit circle, so the DTFT exists. Sense check: $0.9^{|n|}$ dies away on both sides, so of course its DTFT exists ✓.
+:::remember **Two-sided → ring.** Here 0.9 to 1/0.9.
 ```
 
 ```example A sum of two signals
 :::given $\given{x[n] = (0.5)^{|n|} + (0.8)^n u[n]}$
 :::find $\find{\text{ROC}}$
+:::idea Every part must be happy.
 :::step $(0.5)^{|n|}$: right part needs $|z| > 0.5$; left part $(1/0.5)^n = 2^n$ for $n \le -1$ needs
 $|z| < 2$
 :::step So the first term alone has
@@ -17035,11 +17510,13 @@ $|z| > 0.8$
 :::step Overlap of $0.5 < |z| < 2$ and $|z| > 0.8$
 $0.8 < |z| < 2$
 :::answer $\ans{0.8 < |z| < 2}$. The larger right-sided pole (0.8) sets the inner edge. Trap: forgetting the second term and answering $0.5 < |z| < 2$.
+:::remember **Overlap of all regions.**
 ```
 
 ```example A signal with no z-transform
 :::given $\given{x[n] = 1}$ for every $n$ (a constant that has always been there)
 :::find whether $X(z)$ exists
+:::idea One needs more than 1, the other less than 1: no place left.
 :::step Split: $x = u[n] + u[-n-1]$; right part $u[n]$ needs
 $|z| > 1$
 :::step Left part $u[-n-1]$ is $1^n$ for $n \le -1$, pole at 1; it needs
@@ -17047,6 +17524,7 @@ $|z| < 1$
 :::step Overlap of $|z| > 1$ and $|z| < 1$
 empty
 :::answer $\ans{\text{No z-transform}}$: no $z$ makes both halves settle. Two-sided signals need a real gap between the poles of the two sides.
+:::remember **No overlap → no transform.**
 ```
 
 ## Same $X(z)$, three ROCs, three signals
@@ -17058,6 +17536,7 @@ Now we can finish the inverse z-transform properly. Each pole of $X(z)$ gives on
 ```example One formula, three signals
 :::given $\given{X(z) = \dfrac{z}{(z-1)(z-0.5)} = \dfrac{2z}{z - 1} - \dfrac{2z}{z - 0.5}}$ (split in lesson 1)
 :::find $\find{x[n]}$ for each possible ROC
+:::idea The formula alone does not tell the signal. Draw the pole circles; each region is another one.
 :::step Pole radii 0.5 and 1 give three regions
 $|z| > 1$, $\ 0.5 < |z| < 1$, $\ |z| < 0.5$
 :::step $|z| > 1$: outside both poles, both terms right-sided
@@ -17067,6 +17546,7 @@ $x[n] = -2u[-n-1] - 2(0.5)^n u[n]$
 :::step $|z| < 0.5$: inside both poles, both terms left-sided
 $x[n] = -2u[-n-1] + 2(0.5)^n u[-n-1]$
 :::answer $\ans{\text{three different signals}}$: causal, two-sided and anti-causal. None of them has a DTFT: a pole sits **on** the unit circle (at $z = 1$), so no ROC can contain the whole circle.
+:::remember **Outside a pole → right-sided. Inside → left-sided.**
 ```
 
 ## When does the DTFT exist?
@@ -17078,6 +17558,7 @@ On the unit circle, $r = 1$, so the sum of sizes is $\sum |x[n]|\cdot 1^{-n} = \
 ```example Which ROC gives a DTFT?
 :::given $\given{X(z) = \dfrac{4z}{(z - \frac15)(z - \frac23)(z - 3)}}$
 :::find $\find{\text{the ROC for which the DTFT converges}}$
+:::idea The unit circle must lie in the region.
 :::step Pole radii
 $0.2$, $0.667$, $3$
 :::step Possible ROCs lie between neighbouring pole circles
@@ -17085,6 +17566,7 @@ $|z| < 0.2$, $\ 0.2 < |z| < 0.667$, $\ 0.667 < |z| < 3$, $\ |z| > 3$
 :::step Which one contains $|z| = 1$? Only the one whose edges are on both sides of 1
 $\tfrac23 < |z| < 3$
 :::answer $\ans{\tfrac23 < |z| < 3}$ (a two-sided signal). Trap: $|z| > 3$ (the causal choice) lies wholly outside the unit circle.
+:::remember **DTFT ⇔ |z| = 1 inside the ROC.**
 ```
 
 ## Causality and stability from the ROC
@@ -17117,6 +17599,7 @@ An **anti-causal** system works the mirror way: its ROC is inside the innermost 
 ```example Poles at 0.5 and 2: every possible system
 :::given A system function with poles at $\given{z = 0.5}$ and $\given{z = 2}$
 :::find $\find{\text{each possible ROC: causal? stable?}}$
+:::idea Two questions for each region: outermost? contains 1?
 :::step $|z| > 2$: outside the outermost pole, so causal; does it contain $|z| = 1$?
 no → causal, **unstable**
 :::step $0.5 < |z| < 2$: a ring, so two-sided (not causal); does it contain $|z| = 1$?
@@ -17124,16 +17607,19 @@ yes → non-causal, **stable**
 :::step $|z| < 0.5$: inside the innermost pole, so anti-causal; contains $|z| = 1$?
 no → anti-causal, **unstable**
 :::answer $\ans{\text{Only the ring } 0.5 < |z| < 2 \text{ is stable, and it is not causal.}}$ A causal system with these poles is unstable, because the pole at 2 lies outside the unit circle.
+:::remember **Outside all → causal. With |z| = 1 → stable.**
 ```
 
 ```example Anti-causal and stable
 :::given Choices: $\given{2 < |z| < 3}$, $\given{|z| < 3}$, $\given{|z| > 1}$, $\given{|z| < 0.5}$
 :::find $\find{\text{which can be anti-causal and stable}}$
+:::idea Anti-causal means the inside of a circle.
 :::step Anti-causal → the inside of a circle
 $|z| < 3$ or $|z| < 0.5$
 :::step Stable → must contain $|z| = 1$
 only $|z| < 3$
 :::answer $\ans{|z| < 3}$. Trap: $|z| < 0.5$ is anti-causal but misses the unit circle, so it is unstable.
+:::remember **And 1 must be in it: |z| < 3.**
 ```
 
 ## System function from a difference equation
@@ -17163,6 +17649,7 @@ A bank account is a good picture: balance today = 1.05 × yesterday''s balance +
 ```example A second-order system
 :::given $\given{y[n] - 0.75y[n-1] + 0.125y[n-2] = x[n]}$, causal
 :::find $\find{H(z)}$, stability, and $\find{h[n]}$
+:::idea Write z⁻¹ for each delay, then factor.
 :::step Transform each term ($y[n-2] \to z^{-2}Y$)
 $Y(1 - 0.75z^{-1} + 0.125z^{-2}) = X$
 :::step Divide, then multiply top and bottom by $z^2$
@@ -17178,6 +17665,7 @@ $\dfrac{0.25}{-0.25} = -1$
 :::step Multiply back by $z$ and read the table
 $h[n] = [2(0.5)^n - (0.25)^n]u[n]$
 :::answer $\ans{h[n] = [2(0.5)^n - (0.25)^n]u[n]}$, stable. Check straight from the equation with $x = \delta$: $h[0] = 1$, and $h[1] = 0.75h[0] = 0.75$. The formula gives $h[0] = 2 - 1 = 1$ ✓ and $h[1] = 1 - 0.25 = 0.75$ ✓.
+:::remember **Causal and all poles inside |z| = 1 → stable.**
 ```
 
 A system with **no feedback**, like $y[n] = x[n] + x[n-1]$, has $H(z) = 1 + z^{-1} = \dfrac{z + 1}{z}$. Its only pole is at $z = 0$, always inside the unit circle, so such a system (called FIR, finite impulse response) is **always stable**.
@@ -17199,6 +17687,7 @@ Walk round the circle from $\omega = 0$ (at $z = 1$) to $\omega = \pi$ (at $z = 
 ```example A low-pass filter by geometry
 :::given $\given{H(z) = \dfrac{z + 1}{z}}$ (zero at $-1$, pole at $0$)
 :::find $\find{|H|}$ at $\omega = 0$ and $\omega = \pi$
+:::idea Stand on the unit circle and measure to zeros and poles.
 :::step $\omega = 0$ is the point $z = 1$; distance from the zero at $-1$
 $|1 - (-1)| = 2$
 :::step Distance from the pole at 0 (always 1 on the unit circle)
@@ -17208,6 +17697,7 @@ $2 \div 1 = 2$
 :::step $\omega = \pi$ is the point $z = -1$: it sits on the zero
 distance $0$, so $|H| = 0$
 :::answer $\ans{|H(e^{j0})| = 2,\ |H(e^{j\pi})| = 0}$: **low-pass**. Chapter 6 found the same, $|H| = 2|\cos(\omega/2)|$, by algebra.
+:::remember **|H| = distance to zeros/distance to poles.** On a zero: 0.
 ```
 
 ```remember
@@ -17254,6 +17744,7 @@ $$z = e^{sT}, \qquad |z| = e^{\sigma T}, \qquad \text{angle} = \Omega T$$
 ```example Mapping two poles
 :::given $\given{T = 0.25}$ s; s-plane poles at $\given{s = -2}$ and $\given{s = -4 \pm j2\pi}$
 :::find $\find{\text{the z-plane poles}}$
+:::idea z = e^(sT): the left half becomes the inside of the circle.
 :::step First pole: $sT = -2\times0.25$
 $-0.5$
 :::step $z = e^{-0.5}$
@@ -17265,6 +17756,7 @@ $\pi/2$ (90°)
 :::step A point at radius 0.368 and angle ±90°
 $z = \pm j0.368$
 :::answer $\ans{z = 0.607 \text{ and } z = \pm j0.368}$, all inside the unit circle, as they must be for left-half-plane poles ✓.
+:::remember **Radius e^(σT), angle ΩT.**
 ```
 
 ## How the exam asks it

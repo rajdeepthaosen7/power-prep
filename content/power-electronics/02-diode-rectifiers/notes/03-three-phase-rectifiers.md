@@ -44,12 +44,14 @@ With a large inductor, the load current is a constant $I_d$. Each diode carries 
 3-phase bridge on 415 V (line), 50 Hz, resistive load.
 :::find
 Average output voltage and ripple frequency.
+:::idea Six humps close together, almost flat.
 :::step $V_{dc} = 1.35V_L$
 $1.35\times415 = 560$ V
 :::step Ripple frequency $= 6f$
 $300$ Hz
 :::answer
 **About 560 V dc, with 300 Hz ripple.**
+:::remember **V_dc = 1.35V_L, ripple 6f.**
 ```
 
 ```example Worked example 2: rms current of one diode
@@ -57,10 +59,12 @@ $300$ Hz
 3-phase diode bridge feeding a constant 100 A to a highly inductive load, from 415 V, 50 Hz.
 :::find
 rms current in each diode.
+:::idea Each diode works a third of the time.
 :::step Each diode carries 100 A for one third of the time
 $I_{rms} = \sqrt{\tfrac13\times100^2}$
 :::answer
 **57.7 A.** (The 415 V is not needed. 33.3 A is the average; 81.6 A is the line rms.)
+:::remember **avg I/3, rms I/√3, line I√(2/3).**
 ```
 
 ## Pulse number

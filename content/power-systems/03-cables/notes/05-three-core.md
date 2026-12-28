@@ -28,6 +28,7 @@ So, as far as core R's current goes, the two $C_c$'s look like one capacitor of 
 An 11 kV, 50 Hz three-core cable has $C_c = 0.25\ \mu$F between cores and $C_s = 0.5\ \mu$F from each core to the sheath. Find the charging current per phase.
 :::given $\given{V_L = 11\ \text{kV}},\ \given{C_c = 0.25\ \mu\text{F}},\ \given{C_s = 0.5\ \mu\text{F}}$
 :::find $I_c$
+:::idea The capacitors between the cores form a delta. Turned into a star each counts three times.
 :::step Capacitance to neutral.
 $C_N = 0.5 + 3 \times 0.25 = 1.25\ \mu\text{F}$
 :::step Phase voltage.
@@ -35,6 +36,7 @@ $V_{\text{ph}} = 11\,000/\sqrt3 = 6351\ \text{V}$
 :::step $I_c = \omega C_N V_{\text{ph}}$.
 $314.16 \times 1.25 \times 10^{-6} \times 6351 = 2.49\ \text{A}$
 :::answer $\ans{I_c \approx 2.5\ \text{A per phase}}$
+:::remember **C_N = C_s + 3C_c. Phase voltage.**
 ```
 
 ## Measuring Cc and Cs
@@ -58,6 +60,7 @@ From these: $C_s = \dfrac{C_1}{3}$, $C_c = \dfrac{C_2 - C_s}{2}$, and $C_N = C_s
 Test 1 (three cores bunched to sheath) gives 1.8 μF; test 2 (two cores joined to the sheath, third core to sheath) gives 1.0 μF. Find $C_s$, $C_c$ and $C_N$.
 :::given $\given{C_1 = 1.8\ \mu\text{F}},\ \given{C_2 = 1.0\ \mu\text{F}}$
 :::find $C_s$, $C_c$, $C_N$
+:::idea Bunch the cores and only the three sheath capacitors are left. The second test brings in two core capacitors.
 :::step First test.
 $C_s = 1.8/3 = 0.6\ \mu\text{F}$
 :::step Second test: $C_2 = C_s + 2C_c$.
@@ -65,6 +68,7 @@ $C_c = (1.0 - 0.6)/2 = 0.2\ \mu\text{F}$
 :::step Capacitance to neutral.
 $C_N = 0.6 + 3 \times 0.2 = 1.2\ \mu\text{F}$ (check: $1.5 \times 1.0 - 1.8/6 = 1.2$ ✓)
 :::answer $\ans{C_s = 0.6,\ C_c = 0.2,\ C_N = 1.2\ \mu\text{F}}$
+:::remember **C₁ = 3C_s, C₂ = C_s + 2C_c.**
 ```
 
 ```watchout

@@ -77,6 +77,7 @@ $E_2$, $X_2$ = standstill values. The rotor **resistance** $R_2$ does **not** ch
 A $\given{4\text{-pole}}$, $\given{50\ \text{Hz}}$ motor runs at $\given{1470\ \text{rpm}}$. Find the slip and the frequency of the rotor emf.
 :::given $P = 4$, $f = 50$ Hz, $N = 1470$ rpm
 :::find $\find{s}$ and $\find{f_r}$
+:::idea The rotor is a little slower than the field. Only this small difference cuts lines, so the rotor frequency is small.
 :::step $\fx{N_s = 120f/P}$
 $120\times50\div4 = 1500$ rpm
 :::step $\fx{s = (N_s - N)/N_s}$
@@ -84,12 +85,14 @@ $(1500 - 1470) \div 1500 = 30 \div 1500 = 0.02$
 :::step $\fx{f_r = sf}$
 $0.02 \times 50 = 1$ Hz
 :::answer $\ans{s = 0.02,\ f_r = 1\ \text{Hz}}$. Sense check: a full-load rotor frequency of 1 to 3 Hz is normal.
+:::remember **s = (N_s − N)/N_s, f_r = sf.**
 ```
 
 ```example Worked example 2: speed from stator and rotor frequencies
 A $\given{6\text{-pole}}$ motor is fed from a variable-frequency drive at $\given{30\ \text{Hz}}$. The rotor current frequency is $\given{1.2\ \text{Hz}}$. Find the speed.
 :::given $P = 6$, $f = 30$ Hz, $f_r = 1.2$ Hz
 :::find $\find{N}$
+:::idea Same story with a drive: the stator frequency sets the field, the rotor frequency the slip.
 :::step $\fx{N_s = 120f/P}$, using the drive frequency, not 50 Hz.
 $120 \times 30 = 3600$
 :::step Divide by the poles
@@ -99,6 +102,7 @@ $1.2 \div 30 = 0.04$
 :::step $\fx{N = N_s(1 - s)}$
 $600 \times 0.96 = 576$ rpm
 :::answer $\ans{576\ \text{rpm}}$. Sense check: a little below 600 rpm, as it must be.
+:::remember **s = f_r/f with the actual f.**
 ```
 
 ## Rotor current and rotor power factor
@@ -115,6 +119,7 @@ $I_2$ = rotor current per phase (A); $\phi_2$ = angle by which the rotor current
 A rotor has, per phase, standstill emf $\given{E_2 = 100\ \text{V}}$, $\given{R_2 = 0.2\ \Omega}$ and standstill reactance $\given{X_2 = 1.0\ \Omega}$. Find the rotor current and power factor (a) at standstill and (b) at slip $\given{0.04}$.
 :::given $E_2 = 100$ V, $R_2 = 0.2\ \Omega$, $X_2 = 1.0\ \Omega$
 :::find $\find{I_2}$ and $\find{\cos\phi_2}$ at $\find{s = 1}$ and at $\find{s = 0.04}$
+:::idea At start the rotor sees 50 Hz, so its reactance is large: much current, but lagging badly. Running, almost only resistance is left.
 :::step (a) $s = 1$: impedance squared $= 0.2^2 + 1.0^2$
 $0.04 + 1 = 1.04$
 :::step Impedance $= \sqrt{1.04}$
@@ -136,6 +141,7 @@ $19.6$ A
 :::step $\cos\phi_2 = 0.2 \div 0.204$
 $0.98$
 :::answer $\ans{(a)\ 98\ \text{A at pf } 0.20;\ (b)\ 19.6\ \text{A at pf } 0.98}$. At start: five times the current, almost all of it lagging. Running: a modest current, nearly in phase with its emf.
+:::remember **I₂ = sE₂/√(R₂² + (sX₂)²).**
 ```
 
 ```remember
@@ -167,6 +173,7 @@ Slip can be any number. Put different speeds into $s = (N_s - N)/N_s$ and see wh
 A $\given{4\text{-pole}}$, $\given{50\ \text{Hz}}$ motor runs at $\given{1440\ \text{rpm}}$. Two supply lines are swapped. Find the slip and the rotor frequency at that instant.
 :::given $N_s = 1500$ rpm, rotor at 1440 rpm, field now turning the other way
 :::find $\find{s}$ and $\find{f_r}$ just after plugging
+:::idea After the swap the field runs one way and the rotor still the other. The slip is nearly 2.
 :::step Measure speeds in the new field direction: the rotor speed is now negative
 $N = -1440$ rpm
 :::step $\fx{s = (N_s - N)/N_s}$
@@ -176,6 +183,7 @@ $s = 1.96$
 :::step $\fx{f_r = sf}$
 $1.96\times50 = 98$ Hz
 :::answer $\ans{s = 1.96,\ f_r = 98\ \text{Hz}}$. Between 1 and 2, so braking. The rotor currents are huge, so plugging is used only for short, sharp stops.
+:::remember **Plugging: s = 2 − s_old.**
 ```
 
 **Induction generator.** Drive the rotor faster than $N_s$ and the slip becomes negative. The rotor currents reverse, the torque opposes the drive, and power flows **back to the supply**. Small hydro and wind turbines use this, because the machine is cheap, rugged and needs no synchronising: just connect it to the grid and drive it a little above $N_s$.
@@ -184,6 +192,7 @@ $1.96\times50 = 98$ Hz
 A $\given{6\text{-pole}}$ machine works as a generator on a $\given{50\ \text{Hz}}$ grid. The rotor current frequency is $\given{2\ \text{Hz}}$. Find the rotor speed.
 :::given $P = 6$, $f = 50$ Hz, $f_r = 2$ Hz, generator
 :::find $\find{N}$
+:::idea A generator runs **faster** than the field, so the slip is negative.
 :::step $\fx{N_s = 120f/P}$
 $6000 \div 6 = 1000$ rpm
 :::step Size of the slip: $f_r/f$
@@ -193,6 +202,7 @@ $s = -0.04$
 :::step $\fx{N = N_s(1 - s)}$, and $1 - (-0.04) = 1.04$
 $1000 \times 1.04 = 1040$ rpm
 :::answer $\ans{1040\ \text{rpm}}$ (above synchronous speed, as a generator must be). The rotor frequency alone only gives the **size** of the slip; the word "generator" gives its sign.
+:::remember **N = N_s(1 + |s|).**
 ```
 
 ### The self-excited generator and its frequency
@@ -257,6 +267,7 @@ Why is high slip so wasteful? At $s = 0.5$, half of everything that crosses the 
 A $\given{4\text{-pole}}$, $\given{50\ \text{Hz}}$ motor runs at $\given{1425\ \text{rpm}}$. Stator losses, core loss and rotational losses are neglected. Find the efficiency.
 :::given $P = 4$, $f = 50$ Hz, $N = 1425$ rpm
 :::find $\find{\eta}$
+:::idea If only the rotor loses, the share lost is the slip.
 :::step $\fx{N_s = 120f/P}$
 $6000 \div 4 = 1500$ rpm
 :::step $\fx{s = (N_s - N)/N_s}$
@@ -264,12 +275,14 @@ $75 \div 1500 = 0.05$
 :::step Input = air-gap power (no stator loss); output = $P_m$ (no rotational loss). So $\fx{\eta = P_m/P_g = 1 - s}$
 $1 - 0.05 = 0.95$
 :::answer $\ans{95\ \%}$
+:::remember **η can never be above 1 − s.**
 ```
 
 ```example Worked example 7: full power flow
 A $\given{415\ \text{V}}$, $\given{50\ \text{Hz}}$, $\given{4\text{-pole}}$ motor runs at $\given{1440\ \text{rpm}}$. Input $\given{25\ \text{kW}}$, stator losses $\given{1\ \text{kW}}$, friction and windage $\given{0.5\ \text{kW}}$. Find the efficiency, and the torque developed.
 :::given $N_s = 1500$ rpm, $N = 1440$ rpm, $P_{in} = 25$ kW
 :::find $\find{\eta}$ and $\find{T}$
+:::idea Walk down the stairs: input, minus stator, gives air gap power; of that the share s heats the rotor, the rest turns.
 :::step $\fx{s = (N_s - N)/N_s}$
 $60 \div 1500 = 0.04$
 :::step $\fx{P_g = P_{in} - \text{stator losses}}$
@@ -287,12 +300,14 @@ $157.08$ rad/s
 :::step $\fx{T = P_g/\omega_s}$
 $24\,000 \div 157.08 = 152.8$ N·m
 :::answer $\ans{\eta = 90.2\ \%,\ T = 152.8\ \text{N·m}}$. Check the torque the other way: $P_m/\omega = 23\,040 \div (1440\times2\pi\div60) = 23\,040 \div 150.80 = 152.8$ N·m. The same, as it must be.
+:::remember **P_g : P_cu2 : P_m = 1 : s : 1 − s. T = P_g/ω_s.**
 ```
 
 ```example Worked example 8: shaft power from shaft torque
 A $\given{6\text{-pole}}$, $\given{50\ \text{Hz}}$ cage motor gives a shaft torque of $\given{100\ \text{N·m}}$. The rotor emf makes $\given{120}$ complete cycles per minute. Find the shaft output.
 :::given $P = 6$, $T_{shaft} = 100$ N·m, rotor emf 120 cycles/min
 :::find $\find{P_{out}}$
+:::idea Cycles per minute give the slip, the slip gives the speed. Shaft torque works at the shaft's own speed.
 :::step Rotor frequency in Hz: cycles per minute ÷ 60
 $120 \div 60 = 2$ Hz
 :::step $\fx{s = f_r/f}$
@@ -306,6 +321,7 @@ $100.53$ rad/s
 :::step $\fx{P = T\omega}$
 $100 \times 100.53 = 10\,053$ W
 :::answer $\ans{10.05\ \text{kW}}$. With **shaft** torque, use the **rotor** speed, not $N_s$. (Using $N_s$ would give $100\times104.72 = 10.47$ kW, the trap answer.)
+:::remember **P_out = T_shaft · ω, not ω_s.**
 ```
 
 ## Speed regulation
@@ -320,6 +336,7 @@ $$\text{Speed regulation} = \frac{N_{no\,load} - N_{full\,load}}{N_{full\,load}}
 A $\given{6\text{-pole}}$, $\given{50\ \text{Hz}}$ motor has no-load slip $\given{0.5\ \%}$ and full-load slip $\given{4\ \%}$. Find its speed regulation.
 :::given $N_s = 1000$ rpm, $s_{nl} = 0.005$, $s_{fl} = 0.04$
 :::find speed regulation
+:::idea How much does the motor slow down from empty to full, compared with full-load speed?
 :::step No-load speed $= 1000\times(1 - 0.005)$
 $1000\times0.995 = 995$ rpm
 :::step Full-load speed $= 1000\times(1 - 0.04)$
@@ -329,6 +346,7 @@ $995 - 960 = 35$ rpm
 :::step $\fx{(N_{nl} - N_{fl})/N_{fl} \times 100}$
 $35 \div 960 \times 100 = 3.65\ \%$
 :::answer $\ans{3.65\ \%}$. Divide by the **full-load** speed, not the no-load speed (that would give 3.52 %).
+:::remember **Below = full-load speed.**
 ```
 
 The speed hardly changes from no load to full load, so an induction motor is a **nearly constant-speed** motor, much like a DC shunt motor. The reason: the motor needs only a tiny extra slip to make a lot of extra rotor current, because the rotor impedance at small slip is just the small $R_2$.

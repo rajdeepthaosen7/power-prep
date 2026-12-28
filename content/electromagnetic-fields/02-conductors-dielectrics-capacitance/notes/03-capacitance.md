@@ -33,6 +33,7 @@ Energy density in the field: $w = \frac12\varepsilon E^2 = \frac12\vec D\cdot\ve
 Plate area 100 mm², spacing 0.1 mm, air ($\varepsilon_0 = 8.85\times10^{-12}$ F/m), 100 V.
 :::find
 Stored energy.
+:::idea Large plates and a small gap store more. Get everything into metres first.
 :::step Convert units
 $A = 10^{-4}$ m², $d = 10^{-4}$ m
 :::step $C = \varepsilon_0A/d$
@@ -41,6 +42,7 @@ $8.85\times10^{-12}$ F
 $4.425\times10^{-8}$ J
 :::answer
 **44.25 nJ.**
+:::remember **C = εA/d, W = ½CV².** 1 mm² = 10⁻⁶ m².
 ```
 
 ## Capacitors with more than one dielectric
@@ -55,6 +57,7 @@ $4.425\times10^{-8}$ J
 Gap $d$: outer layers $\varepsilon_1$ (thickness $d/4$ each), middle slab $\varepsilon_2$ (thickness $d/2$). 10 V applied; 2 V across each outer layer.
 :::find
 $\varepsilon_1 : \varepsilon_2$.
+:::idea The layers lie one behind the other, so the same D goes through all. The weaker material takes the larger field.
 :::step Voltage across the middle slab
 $10 - 2 - 2 = 6$ V
 :::step Fields: $E_1 = 2/(d/4)$, $E_2 = 6/(d/2)$
@@ -63,6 +66,7 @@ $E_1 = 8/d$, $E_2 = 12/d$
 $12/8 = 1.5$
 :::answer
 **$\varepsilon_1 : \varepsilon_2 = 3 : 2$.**
+:::remember **ε₁E₁ = ε₂E₂, E = V/thickness.**
 ```
 
 ```example Coaxial capacitor with a sector replaced
@@ -70,6 +74,7 @@ $12/8 = 1.5$
 Coaxial capacitor with $\varepsilon_{r1} = 2$; a quarter (90° sector, full length) is replaced by $\varepsilon_{r2}$; capacitance doubles.
 :::find
 $\varepsilon_{r2}$.
+:::idea A slice of cake runs from the inner to the outer wire: such slices are in parallel. So average the ε by angle.
 :::step Sectors are in parallel: $C \propto \frac34\varepsilon_{r1} + \frac14\varepsilon_{r2}$
 $1.5 + \varepsilon_{r2}/4$
 :::step Must equal twice the original ($2\times2$)
@@ -78,6 +83,7 @@ $1.5 + \varepsilon_{r2}/4 = 4$
 $\varepsilon_{r2} = 10$
 :::answer
 **$\varepsilon_{r2} = 10$.**
+:::remember **Sectors: parallel. Rings: series.**
 ```
 
 ```example Half the gap filled
@@ -85,12 +91,14 @@ $\varepsilon_{r2} = 10$
 Air capacitor $C_0$ (gap $d$); half the **gap thickness** is filled with a dielectric of relative permittivity $\varepsilon_r$.
 :::find
 New capacitance.
+:::idea Half the gap filled makes two layers in series. The empty half still limits, so it can never more than double.
 :::step Two layers in series: $C_a = \dfrac{\varepsilon_0A}{d/2} = 2C_0$, $C_b = \dfrac{\varepsilon_r\varepsilon_0A}{d/2} = 2\varepsilon_rC_0$
 series
 :::step $C = \dfrac{C_aC_b}{C_a + C_b} = \dfrac{4\varepsilon_rC_0^2}{2C_0(1 + \varepsilon_r)}$
 $\dfrac{2\varepsilon_rC_0}{1 + \varepsilon_r}$
 :::answer
 **$C = \dfrac{2\varepsilon_r}{1 + \varepsilon_r}C_0$** (between $C_0$ and $2C_0$).
+:::remember **Gap filled = series, area filled = parallel.**
 ```
 
 ## How the exam asks it

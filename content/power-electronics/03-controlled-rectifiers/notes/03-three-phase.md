@@ -45,12 +45,14 @@ Each slice runs from $60° + \alpha$ to $120° + \alpha$ of its line voltage. It
 Fully controlled 3-phase bridge, $\alpha = 30°$.
 :::find
 Peak-to-peak output ripple as a ratio of the peak output voltage.
+:::idea At α = 0 one sees only the top of each hump. Firing later takes a slice farther down the slope.
 :::step The slice runs from $90°$ to $150°$ of the line voltage
 start: $V_{ml}\sin90° = V_{ml}$ (the peak); end: $V_{ml}\sin150° = 0.5V_{ml}$
 :::step Peak-to-peak
 $V_{ml} - 0.5V_{ml} = 0.5V_{ml}$
 :::answer
 **0.5.** At $\alpha = 0$ the ratio would be $1 - \sqrt3/2 = 0.134$: the ripple grows with $\alpha$.
+:::remember **Slice of 60°, from 60° + α to 120° + α.**
 ```
 
 ### Thyristor and line currents
@@ -68,12 +70,14 @@ Take a constant load current $I_d$ (large inductor). Each SCR conducts for $120�
 3-phase full bridge working as a line-commutated inverter; 50 kW at 420 V dc into 415 V, 50 Hz mains; constant dc current.
 :::find
 rms current of each thyristor.
+:::idea Each SCR carries the full current for a third of the time.
 :::step dc link current
 $I_d = 50000/420 = 119.05$ A
 :::step SCR rms
 $I_d/\sqrt3 = 119.05/1.732 = 68.73$ A
 :::answer
 **68.73 A.** 39.68 A is the average ($I_d/3$); 97.2 A would be the line rms.
+:::remember **SCR: I/√3. Line: 0.816I.**
 ```
 
 ```example Worked example 3: what equals the dc current?
@@ -81,12 +85,14 @@ $I_d/\sqrt3 = 119.05/1.732 = 68.73$ A
 3-phase full converter, constant dc load current $I_d$.
 :::find
 Which property of the ac line current equals $I_d$?
+:::idea The line current jumps between +I, 0 and −I.
 :::step The line current is blocks of $+I_d$ and $-I_d$
 its **peak** is $I_d$
 :::step The others
 average 0; rms $0.816I_d$; fundamental rms $0.78I_d$
 :::answer
 **Its peak value.**
+:::remember **Peak = I_d, rms = 0.816I_d.**
 ```
 
 ```example Worked example 4: rms line current of a 3-phase converter
@@ -94,10 +100,12 @@ average 0; rms $0.816I_d$; fundamental rms $0.78I_d$
 Fully controlled 3-phase bridge on 415 V, 50 Hz, supplying a constant 100 A at 400 V dc. Large smoothing inductor, no overlap.
 :::find
 rms value of the ac line current.
+:::idea Two thirds of the time a line carries current, either way.
 :::step Line rms $= \sqrt{2/3}\,I_d$
 $0.8165\times100$
 :::answer
 **81.65 A.** The 415 V and 400 V only fix $\alpha$ ($\cos\alpha = 400/560.3$); they do not change the current blocks.
+:::remember **√(2/3) = 0.816. Voltage does not matter.**
 ```
 
 ### Inverter mode in a three-phase bridge
@@ -116,6 +124,7 @@ Reverse-bias (turn-off) time of each SCR in inverter mode $= 180° - \alpha$ (ig
 A 350 V solar cell (internal resistance 0.5 Ω) feeds 440 V, 50 Hz mains through a 3-phase full bridge; a large inductor holds the dc current at 20 A.
 :::find
 Period for which each thyristor is reverse biased.
+:::idea From firing to the end of the reverse time there are 180° in all.
 :::step Voltage the bridge must take
 solar cell minus its drop: $350 - 20\times0.5 = 340$ V, so $V_{dc} = -340$ V
 :::step Firing angle
@@ -124,6 +133,7 @@ $\cos\alpha = -340/(1.35\times440) = -0.572$, so $\alpha = 124.9°$
 $180° - 124.9° = 55.1°$
 :::answer
 **About 55°.** 125° is $\alpha$ itself.
+:::remember **Reverse bias = 180° − α.**
 ```
 
 ```example Worked example 6: solar battery feeding the grid
@@ -131,6 +141,7 @@ $180° - 124.9° = 55.1°$
 A 400 V battery bank feeds a 400 V/400 V transformer and the power system through a 3-phase bridge; filter choke resistance 10 Ω (large inductance).
 :::find
 (i) Maximum current through the battery; (ii) kVA rating of the transformer.
+:::idea As an inverter the bridge can at the least give zero. Then only the resistor holds the battery's current.
 :::step Bridge voltage
 $V_{dc} = 1.35\times400\cos\alpha = 540\cos\alpha$
 :::step To send energy into the power system the bridge must invert, $\alpha \ge 90°$
@@ -141,6 +152,7 @@ line rms $= 0.816\times40 = 32.66$ A
 $\sqrt3\times400\times32.66 = 22.6$ kVA
 :::answer
 **(i) 40 A; (ii) 22.6 kVA.** If you let the bridge rectify at $\alpha = 0$ you get 94 A and 53.2 kVA, but then the bridge is **taking** energy from the grid, not feeding it.
+:::remember **α ≥ 90°; kVA = √3·V·0.816I.**
 ```
 
 ### Pulse number and ripple frequency
@@ -161,12 +173,14 @@ Ripple frequency $= p\times f$. The supply voltage level does not matter.
 3-phase half-wave rectifier on a symmetrical 3-phase, 4-wire supply, line voltage 100 V, 400 Hz.
 :::find
 Ripple frequency at the output.
+:::idea Three humps per cycle of the supply.
 :::step Pulse number
 3-phase half-wave: $p = 3$
 :::step Ripple
 $3\times400 = 1200$ Hz
 :::answer
 **1200 Hz.** The 100 V is extra data. (400 Hz supplies are used in aircraft.)
+:::remember **3 × 400.**
 ```
 
 ## Converter feeding a battery or a dc motor
@@ -183,6 +197,7 @@ For a dc motor, $E$ is the back emf.
 A 3-phase source feeds a thyristor converter with $V_o = 400\left(1 + \dfrac{\cos\alpha}{3}\right)$ V; load 1 Ω, 100 mH and a 500 V battery. Power in the resistor 64 W.
 :::find
 Firing angle $\alpha$.
+:::idea The resistor's power gives the current, the loop the voltage, the voltage the angle.
 :::step Current from the resistor's power
 $I^2\times1 = 64$, so $I = 8$ A
 :::step Average output needed
@@ -191,6 +206,7 @@ $V_o = 500 + 8\times1 = 508$ V
 $1 + \dfrac{\cos\alpha}{3} = 1.27$, so $\cos\alpha = 0.81$
 :::answer
 **$\alpha \approx 35.9°$.** The 100 mH has no average voltage, so it does not enter.
+:::remember **P → I → V_o → α.**
 ```
 
 ### Discontinuous current and the back emf
@@ -202,12 +218,14 @@ With a light load (or a small inductor), the armature current of a converter-fed
 A 3-phase semi-converter feeding a separately excited dc motor; at some instants the armature current drops to zero.
 :::find
 Voltage across the armature at those instants.
+:::idea No current, no drops. What remains is what the motor itself makes.
 :::step No current
 no $IR$ drop, no $L\,di/dt$
 :::step What is left
 only the induced voltage of the rotating armature
 :::answer
 **The instantaneous value of the motor back emf.** "Zero" would be a free-wheeling interval, when current does flow through the diode.
+:::remember **i = 0: v = back emf.**
 ```
 
 ## Three-phase semi-converter
@@ -228,12 +246,14 @@ $$V_{dc} = \frac{3V_{ml}}{2\pi}(1 + \cos\alpha) = 0.675V_L(1 + \cos\alpha)$$
 A converter that can work in both 3-pulse and 6-pulse mode.
 :::find
 Which converter is it?
+:::idea Firing late, the semi-converter loses every second hump to the diode.
 :::step A full converter
 always 6 pulses (and 3-phase half-wave is always 3)
 :::step Three SCRs and three diodes
 6-pulse below $\alpha = 60°$, 3-pulse above it
 :::answer
 **3-phase semi-converter.** Its ripple frequency drops from 300 Hz to 150 Hz when $\alpha$ passes $60°$.
+:::remember **Semi: 6 pulses below 60°, 3 above.**
 ```
 
 ```watchout

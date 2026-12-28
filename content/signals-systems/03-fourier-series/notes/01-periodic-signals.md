@@ -53,6 +53,7 @@ The amplitude $A$ and the phase $\theta$ do not change the period.
 $x(t) = 8\sin\left(0.8\pi t + \dfrac\pi4\right)$.
 :::find
 The fundamental period.
+:::idea How long until ωt has gone once round?
 :::step Read the angular frequency
 $\omega = \given{0.8\pi}$ rad/s
 :::step $T = 2\pi/\omega$
@@ -63,6 +64,7 @@ $T = \dfrac{2}{0.8}$
 $\ans{T = 2.5\ \text{s}}$
 :::answer
 2.5 s. Sense check: $0.8\pi \times 2.5 = 2\pi$, one full turn ✓. The 8 and the $\pi/4$ play no part. A common wrong answer is 1.25 s, which comes from using $\pi/\omega$.
+:::remember **T = 2π/ω.** Size and phase do not matter.
 ```
 
 ### A trap: squares and absolute values
@@ -76,6 +78,7 @@ You can see it in algebra too. From the double-angle identity, $\cos^2\theta = \
 $x(t) = \cos^2(3t)$.
 :::find
 The fundamental period.
+:::idea A square has no minus, so it repeats twice as often.
 :::step Use $\cos^2\theta = \dfrac{1 + \cos 2\theta}{2}$ with $\theta = 3t$
 $x(t) = \dfrac12 + \dfrac12\cos 6t$
 :::step The only changing part has $\omega = 6$ rad/s
@@ -84,6 +87,7 @@ $T = \dfrac{2\pi}{6}$
 $\ans{T = \dfrac{\pi}{3} \approx 1.05\ \text{s}}$
 :::answer
 $\pi/3$ s, not $2\pi/3$ s. Sense check: $\cos 3t$ itself has period $2\pi/3$; squaring halves it ✓. The constant $\tfrac12$ does not affect the period.
+:::remember **cos² θ = (1 + cos 2θ)/2.**
 ```
 
 ## Adding two periodic signals: the runners on a track
@@ -142,6 +146,7 @@ Two shortcuts for awkward numbers:
 $v(t) = 30\sin100t + 10\cos300t + 6\sin(500t + \pi/4)$.
 :::find
 The fundamental frequency, and which harmonic each term is.
+:::idea The greatest common step of all frequencies.
 :::step List the frequencies (rad/s)
 $100,\ 300,\ 500$
 :::step Ratios $300/100$ and $500/100$
@@ -154,6 +159,7 @@ $100/100 = 1,\quad 300/100 = 3,\quad 500/100 = 5$
 $T_0 = 2\pi/100 = 0.0628$ s
 :::answer
 $\omega_0 = 100$ rad/s. The terms are the 1st, 3rd and 5th harmonics. A common wrong answer is 1500, which is the LCM of the frequencies: the LCM belongs to the **periods**, the HCF to the **frequencies**.
+:::remember **HCF; each one ÷ HCF = its harmonic.**
 ```
 
 ```example A GATE favourite with π inside
@@ -161,6 +167,7 @@ $\omega_0 = 100$ rad/s. The terms are the 1st, 3rd and 5th harmonics. A common w
 $x(t) = \sin(4\pi t) + \cos(6\pi t)$.
 :::find
 The fundamental period.
+:::idea Two runners on a ring: when do both stand at the start again?
 :::step Periods $T = 2\pi/\omega$
 $T_1 = \dfrac{2\pi}{4\pi} = \dfrac12$ s, $\quad T_2 = \dfrac{2\pi}{6\pi} = \dfrac13$ s
 :::step Over a common denominator of 6
@@ -173,6 +180,7 @@ $\ans{T_0 = 1\ \text{s}}$
 $2\pi$ rad/s, and $2\pi/2\pi = 1$ s ✓
 :::answer
 1 s. Sense check: in 1 s the first term does 2 cycles and the second does 3, both whole numbers ✓.
+:::remember **LCM of the periods: LCM of the tops over HCF of the bottoms.**
 ```
 
 ```example The fundamental need not be present
@@ -180,6 +188,7 @@ $2\pi$ rad/s, and $2\pi/2\pi = 1$ s ✓
 $x(t) = \sin\left(\dfrac t3\right) + \cos\left(\dfrac t2\right)$.
 :::find
 The fundamental frequency and period.
+:::idea The common step may be a tone that is not there at all.
 :::step Frequencies
 $\omega_1 = \dfrac13,\quad \omega_2 = \dfrac12$ rad/s
 :::step Over a common denominator of 6
@@ -192,6 +201,7 @@ $T_0 = 2\pi\times6 = \ans{12\pi\ \text{s}}$
 $\text{LCM}(6\pi, 4\pi) = 12\pi$ ✓
 :::answer
 $\omega_0 = 1/6$ rad/s, $T_0 = 12\pi \approx 37.7$ s. The two terms are the **2nd** and **3rd** harmonics. There is no term at $\omega_0$ itself, and that is fine: the fundamental frequency is about how often the **whole** sum repeats.
+:::remember **HCF of ⅓ and ½ is 1/6. Same bottom first.**
 ```
 
 ### A product: turn it into a sum first
@@ -203,6 +213,7 @@ A product of two sinusoids is not in the "sum" form, so first use a product-to-s
 $x(t) = \sin 2t\cdot\cos 3t$.
 :::find
 The fundamental period.
+:::idea A product hides two other frequencies: sum and difference.
 :::step Product to sum with $A = 2t$, $B = 3t$
 $x(t) = \dfrac12\left[\sin 5t + \sin(-t)\right]$
 :::step $\sin(-t) = -\sin t$
@@ -213,6 +224,7 @@ $\omega_0 = 1$ rad/s
 $\ans{T_0 = 2\pi\ \text{s}}$
 :::answer
 $2\pi$ s. Sense check: the factor periods are $\pi$ and $2\pi/3$; their LCM is also $2\pi$ ✓.
+:::remember **sin A cos B = ½[sin(A + B) + sin(A − B)].**
 ```
 
 ```example Which one is not periodic?
@@ -220,6 +232,7 @@ $2\pi$ s. Sense check: the factor periods are $\pi$ and $2\pi/3$; their LCM is a
 (A) $\cos\pi t + \cos\pi t$ (B) $\cos\sqrt3t + \cos3\sqrt3t$ (C) $\sin t + \cos 5t$ (D) $\sin t + \cos\sqrt3 t$.
 :::find
 Which sums are periodic.
+:::idea Only the ratio matters, not the root itself.
 :::step (A) is $2\cos\pi t$, one frequency
 periodic, $T = 2\pi/\pi = 2$ s
 :::step (B) ratio $3\sqrt3/\sqrt3$
@@ -230,6 +243,7 @@ $5$: rational, periodic, $T = 2\pi$ s
 irrational: **not periodic**
 :::answer
 (A), (B), (C) are periodic; only (D) is not. A $\sqrt3$ in **both** terms (as in B) cancels in the ratio, so it does no harm. A $\sqrt3$ in only **one** term (as in D) spoils it. In the same way $\sin\pi t + \sin t$ has ratio $\pi$, so it is not periodic.
+:::remember **√3 in both: fine. In one only: not periodic.**
 ```
 
 ## Periodic signals are power signals

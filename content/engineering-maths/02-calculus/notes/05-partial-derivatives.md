@@ -17,6 +17,7 @@ When a function has two or more inputs, like $f(x, y)$, we can change one input 
 $f(x, y) = x^3y^2 + 4xy$. Find $f_x$, $f_y$ and $f_{xy}$.
 :::given $\given{f = x^3y^2 + 4xy}$
 :::find the partial derivatives
+:::idea Walk in one direction only; the other letter is a plain number.
 :::step $y$ constant.
 $f_x = 3x^2y^2 + 4y$
 :::step $x$ constant.
@@ -24,28 +25,33 @@ $f_y = 2x^3y + 4x$
 :::step Differentiate $f_x$ with respect to $y$.
 $f_{xy} = 6x^2y + 4$
 :::answer $\ans{f_x = 3x^2y^2 + 4y, \; f_y = 2x^3y + 4x, \; f_{xy} = 6x^2y + 4}$ (and $f_{yx}$ from $f_y$ is the same).
+:::remember **f_xy = f_yx.**
 ```
 
 ```example Worked example 2: a partial derivative at a point (GATE 2017 style)
 $f(x, y, z) = (x^2 + 3y)(y + z^2)$. Find $\dfrac{\partial f}{\partial x}$ at $(1, 2, 1)$.
 :::given only the first bracket contains $x$
 :::find $f_x(1, 2, 1)$
+:::idea The second bracket has no x, so it is only a factor.
 :::step Treat $(y + z^2)$ as a constant.
 $f_x = 2x(y + z^2)$
 :::step Put in the point.
 $2(1)(2 + 1) = 6$
 :::answer $\ans{6}$. Expanding the product first only wastes time.
+:::remember **Don't multiply out.**
 ```
 
 ```example Worked example 3: Euler's theorem
 Verify Euler's theorem for $f = x^2 + 3xy + y^2$.
 :::given every term has degree 2, so $n = 2$
 :::find $\find{xf_x + yf_y}$
+:::idea If every term has the same degree n, scaling is easy.
 :::step $f_x = 2x + 3y$, $f_y = 3x + 2y$.
 $x(2x + 3y) + y(3x + 2y)$
 :::step Expand.
 $2x^2 + 6xy + 2y^2 = 2f$
 :::answer $\ans{xf_x + yf_y = 2f}$
+:::remember **x f_x + y f_y = n f.**
 ```
 
 ## Maxima and minima of f(x, y)
@@ -61,6 +67,7 @@ $2x^2 + 6xy + 2y^2 = 2f$
 Find the minimum of $f(x, y) = x^2 + y^2 - 4x + 6y + 15$.
 :::given $\given{f_x = 2x - 4, \; f_y = 2y + 6}$
 :::find the minimum value
+:::idea Flat in both directions, then test: valley, hill or saddle.
 :::step Stationary point.
 $x = 2, \; y = -3$
 :::step $r = 2$, $s = 0$, $t = 2$: $rt - s^2 = 4 > 0$ and $r > 0$.
@@ -68,28 +75,33 @@ minimum
 :::step Value: $4 + 9 - 8 - 18 + 15$.
 $2$
 :::answer $\ans{\text{min } 2 \text{ at } (2, -3)}$. Check by completing squares: $(x - 2)^2 + (y + 3)^2 + 2$.
+:::remember **rt − s² > 0: r > 0 minimum, r < 0 maximum.**
 ```
 
 ```example Worked example 5: a saddle point
 Classify the stationary point of $f(x, y) = xy$.
 :::given $\given{f_x = y, \; f_y = x}$
 :::find its type
+:::idea Up in one direction and down in the other, like a horse's saddle.
 :::step Stationary point.
 $(0, 0)$
 :::step $r = 0$, $s = 1$, $t = 0$: $rt - s^2 = -1 < 0$.
 saddle point
 :::answer $\ans{\text{saddle point at } (0, 0)}$: $f$ is positive in two quarters and negative in the other two.
+:::remember **rt − s² < 0 → saddle.**
 ```
 
 ```example Worked example 6: a whole line of minimizers (GATE 2025 style)
 Find all points where $f(x, y) = (x - y)^2 + (x - y - 2)^2$ is smallest.
 :::given $f$ depends only on $u = x - y$
 :::find the set of minimizers
+:::idea Only x − y matters, so make one letter of it.
 :::step Write $g(u) = u^2 + (u - 2)^2$. $g'(u) = 2u + 2(u - 2) = 0$.
 $u = 1$
 :::step Every point with $x - y = 1$ gives the same smallest value $g(1) = 2$.
 a straight line
 :::answer $\ans{\text{infinitely many minimizers: the line } x - y = 1}$. Here $rt - s^2 = 4 \cdot 4 - (-4)^2 = 0$, so the test would have failed.
+:::remember **u = x − y; a whole line of answers.**
 ```
 
 ```remember

@@ -39,6 +39,7 @@ So the total angle is $180^\circ \times$ (number of real poles and zeros to the 
 Poles at 0 and −2, no zeros.
 :::find
 Which parts of the real axis are on the locus.
+:::idea Stand on the axis and count what lies to your right.
 :::step A point right of 0: nothing to its right
 count 0, even → off
 :::step A point between −2 and 0: only the pole 0 to its right
@@ -47,6 +48,7 @@ count 1, odd → on
 count 2, even → off
 :::answer
 Only the segment from −2 to 0, just as we found by solving the quadratic in lesson 1 ✓.
+:::remember **Odd → on the locus.**
 ```
 
 ```example Which points are on the locus?
@@ -54,6 +56,7 @@ Only the segment from −2 to 0, just as we found by solving the quadratic in le
 $G = \dfrac{Ks(s + 2)}{(s + 5)(s + 7)}$; test $-1, -4, -6, -10$.
 :::find
 Points on the locus.
+:::idea Count poles and zeros together.
 :::step −1: to its right, zero at 0 → 1
 odd → on
 :::step −4: zeros 0, −2 → 2
@@ -64,6 +67,7 @@ odd → on
 even → off
 :::answer
 −1 and −6. The real-axis parts are $(-7, -5)$ and $(-2, 0)$: two branches start at −5 and −7, break away as a complex pair, and come back to end at the zeros −2 and 0.
+:::remember **−6 has 3: on.**
 ```
 
 A **double pole** counts as two. For $K/(s(s + 6)^2)$, a point between 0 and −6 has one pole to its right (on); a point left of −6 has $1 + 2 = 3$ (on). So the locus runs straight through the double pole.
@@ -113,6 +117,7 @@ Think of $\sigma_A$ as the "centre of gravity" of the poles, with the zeros coun
 $G = \dfrac{K}{s(s + 3)(s + 4)}$: poles 0, −3, −4; no zeros.
 :::find
 Asymptote angles and centroid.
+:::idea Far away only the difference in number counts; the branches fly off like spokes.
 :::step $P - Z = 3 - 0$
 $3$
 :::step Angles $(2q + 1)180^\circ/3$ for $q = 0, 1, 2$
@@ -123,6 +128,7 @@ $0 - 3 - 4 = -7$
 $\ans{\sigma_A = -2.33}$
 :::answer
 Asymptotes at ±60° and 180° from −2.33. Sense check: the centroid lies among the poles, a little left of their middle ✓.
+:::remember **Centroid = (Σpoles − Σzeros)/(P − Z), angles 180°(2q + 1)/(P − Z).**
 ```
 
 A neat special case (GATE 2005): for $K/s^3$, all three poles sit at the origin, so the centroid is 0 and the locus **is** the three asymptotes: rays from the origin at 60°, 180° and 300°. Check: $s^3 = -K$ gives $s = K^{1/3}$ at angles 60°, 180°, 300°.
@@ -157,6 +163,7 @@ Two branches meet and leave at **±90°** to the real axis.
 $G = \dfrac{K}{s(s + 6)}$.
 :::find
 Breakaway point.
+:::idea Two roots run toward each other and part where K is highest between them.
 :::step $K = -s(s + 6) = -s^2 - 6s$; differentiate
 $\dfrac{dK}{ds} = -2s - 6$
 :::step Set to zero
@@ -167,6 +174,7 @@ $s = -3$
 $K = 9$
 :::answer
 $\ans{-3}$, midway between the two poles, at $K = 9$ (the top of the hill in the picture). For two simple real poles the breakaway is always the midpoint.
+:::remember **dK/ds = 0. Two poles: the middle.**
 ```
 
 ```example Double pole
@@ -174,6 +182,7 @@ $\ans{-3}$, midway between the two poles, at $K = 9$ (the top of the hill in the
 $G = \dfrac{K}{s(s + 6)^2}$.
 :::find
 Breakaway between 0 and −6.
+:::idea The double pole pushes harder, so they part nearer to the single one.
 :::step $K = -s(s + 6)^2$; product rule for the derivative of $s(s + 6)^2$
 $(s + 6)^2 + s\cdot2(s + 6)$
 :::step Take out the common factor $(s + 6)$
@@ -184,6 +193,7 @@ $s = -6$ or $s = -2$
 $2\times4\times4 = 32$
 :::answer
 $\ans{s = -2}$ (the −6 is the double pole itself). Sense check: it is not the midpoint −3; the double pole at −6 pushes twice as hard, so the meeting point moves towards 0.
+:::remember **Take only the solution on the locus.**
 ```
 
 ```example Break-in with a zero
@@ -191,6 +201,7 @@ $\ans{s = -2}$ (the −6 is the double pole itself). Sense check: it is not the 
 $s^2 + 2s + 5 + 6Ks = 0$, i.e. $G = \dfrac{6Ks}{s^2 + 2s + 5}$.
 :::find
 Where the locus enters the real axis.
+:::idea Two branches come out of the complex plane and land on the axis, pulled by the zero.
 :::step Poles from $s^2 + 2s + 5 = 0$
 $s = -1 \pm j2$; zero at $s = 0$
 :::step Real-axis part: only the zero is real, so the locus is left of 0
@@ -207,6 +218,7 @@ $s^2 = 5$, so $s = \pm\sqrt5 = \pm2.236$
 $s = -\sqrt5$
 :::answer
 $\ans{s = -\sqrt5}$. The complex branches move on a circle of radius $\sqrt5$ round the zero and meet the axis there. Check: the distance from the zero (0) to the pole $-1 + j2$ is $\sqrt{1 + 4} = \sqrt5$ too ✓.
+:::remember **D′N = DN′. Two poles, one zero: circle round the zero.**
 ```
 
 ```remember
@@ -227,6 +239,7 @@ For a cubic $s^3 + as^2 + bs + c$: marginal when $ab = c$; crossing at $\omega =
 $G = \dfrac{K}{s(s + 3)(s + 4)}$.
 :::find
 Asymptotes and $j\omega$ crossing.
+:::idea Where do they fly to, and when do they cross into the unstable side?
 :::step $P - Z = 3$; angles
 $60^\circ, 180^\circ, 300^\circ$
 :::step Centroid $(0 - 3 - 4)/3$
@@ -243,6 +256,7 @@ $s^2 = -12$, $s = \pm j\sqrt{12} = \pm j3.46$
 $\omega^2 = 12$, $K = 7\times12 = 84$ ✓
 :::answer
 Asymptotes at ±60° and 180° from −2.33; the locus crosses the $j\omega$ axis at $\pm j\sqrt{12}$ when $K = 84$. Stable for $0 < K < 84$.
+:::remember **Crossing: Routh, s¹ row zero. K = 84, ω = √12.**
 ```
 
 ## Rule 5: angle of departure from a complex pole
@@ -273,6 +287,7 @@ The arrival rule comes the same way: the unknown arrow now belongs to a zero, so
 $G = \dfrac{K}{s(s^2 + 2s + 2)}$: poles $0$ and $-1 \pm j1$.
 :::find
 Angle of departure from $-1 + j1$.
+:::idea At the start the branch leaves so that the angles still add up to 180°.
 :::step Arrow from the pole 0 to $-1 + j1$: 1 left, 1 up
 $180^\circ - 45^\circ = 135^\circ$
 :::step Arrow from the pole $-1 - j1$ to $-1 + j1$: straight up
@@ -281,6 +296,7 @@ $90^\circ$
 $180^\circ - 225^\circ = -45^\circ$
 :::answer
 $\ans{\theta_d = -45^\circ}$: the branch leaves heading down and to the right. By symmetry, the branch from $-1 - j1$ leaves at $+45^\circ$.
+:::remember **θ_d = 180° − (other poles) + (zeros).**
 ```
 
 ```example Departure towards a break-in
@@ -288,6 +304,7 @@ $\ans{\theta_d = -45^\circ}$: the branch leaves heading down and to the right. B
 $G = \dfrac{6Ks}{s^2 + 2s + 5}$: poles $-1 \pm j2$, zero at 0.
 :::find
 Angle of departure from $-1 + j2$.
+:::idea The same; the zero's angle is added.
 :::step Arrow from the zero 0 to $-1 + j2$: 1 left, 2 up
 $180^\circ - \tan^{-1}(2) = 180^\circ - 63.4^\circ = 116.6^\circ$
 :::step Arrow from the other pole $-1 - j2$: straight up
@@ -296,6 +313,7 @@ $90^\circ$
 $206.6^\circ$, the same as $-153.4^\circ$
 :::answer
 $\ans{\theta_d = 206.6^\circ}$: the branch leaves to the **left and a little down**, on its way round the circle to the break-in point $-\sqrt5$. Sense check: on a circle centred at 0, the direction of travel is at right angles to the radius: $116.6^\circ + 90^\circ = 206.6^\circ$ ✓.
+:::remember **Draw the arrows from each to the pole.**
 ```
 
 ## What adding a pole or a zero does
@@ -336,6 +354,7 @@ Use the rules in this order every time:
 Poles 0, −1, −2; no zeros. $P = 3$, $Z = 0$, so 3 branches.
 :::find
 Every feature of the root locus, and the range of $K$ for stability.
+:::idea Always the same order: axis, asymptotes, breakaway, crossing.
 :::step Real axis: between 0 and −1 one pole to the right (odd)
 on
 :::step Between −1 and −2: two poles to the right (even)
@@ -362,6 +381,7 @@ $K = 6$
 $\omega = 1.414$
 :::answer
 Branches from 0 and −1 meet at $-0.42$ ($K = 0.385$), break away, bend towards the ±60° asymptotes and cross the $j\omega$ axis at $\pm j1.41$ when $K = 6$. The third branch runs from −2 to $-\infty$. **Stable for $0 < K < 6$.**
+:::remember **Stable for 0 < K < 6 (ab = c).**
 ```
 
 ![Root locus of K/(s(s+1)(s+2)) with all the rules marked](fig:ct4-third)
@@ -373,6 +393,7 @@ Branches from 0 and −1 meet at $-0.42$ ($K = 0.385$), break away, bend towards
 Poles 0, −1; zero −3. $P = 2$, $Z = 1$.
 :::find
 Real-axis parts, asymptote, breakaway and break-in, stability.
+:::idea The zero pulls both branches back, so it never becomes unstable.
 :::step Real axis: between 0 and −1 (count 1)
 on
 :::step Between −1 and −3 (count 2)
@@ -399,6 +420,7 @@ $s = -1.5 \pm j1.936$
 $\sqrt{2.25 + 3.75} = \sqrt6$ ✓ on the circle
 :::answer
 A circle of radius $\sqrt6 = 2.45$ round the zero −3, leaving the axis at $-0.55$ and coming back at $-5.45$ ($K = 9.9$); then one branch ends at −3, the other runs to $-\infty$. All coefficients of $s^2 + (1 + K)s + 3K$ stay positive, so it is **stable for every $K > 0$**.
+:::remember **A zero on the left helps.** Radius √(distances multiplied).
 ```
 
 ![Root locus of K(s+3)/(s(s+1)): a circle of radius √6 centred at the zero −3, breakaway −0.55, break-in −5.45](fig:ct4-zero-circle)
@@ -410,6 +432,7 @@ A circle of radius $\sqrt6 = 2.45$ round the zero −3, leaving the axis at $-0.
 Poles 0 and $-1 \pm j1$; no zeros. $P = 3$.
 :::find
 Every feature of the locus.
+:::idea No real breakaway if dK/ds = 0 has no real solution.
 :::step Real axis: complex poles do not count; left of 0 the count is 1
 $(-\infty, 0)$ on
 :::step Asymptotes, $P - Z = 3$
@@ -428,6 +451,7 @@ $K = 4$
 $\omega = 1.414$
 :::answer
 The real branch runs from 0 to $-\infty$. The complex branches leave $-1 \pm j1$ at $\mp45^\circ$, bend round and follow the ±60° asymptotes from −0.67, crossing the $j\omega$ axis at $\pm j1.41$ when $K = 4$. **Stable for $0 < K < 4$.**
+:::remember **Then the departure angle shows the way.**
 ```
 
 ![Root locus of K/(s(s²+2s+2)): branches leave the complex poles at ∓45°, follow the ±60° asymptotes from −0.67 and cross at ±j1.41 when K = 4](fig:ct4-complex)
@@ -451,6 +475,7 @@ Where it cuts the locus are the poles with that $\zeta$; the magnitude condition
 $G = \dfrac{K}{s(s + 2)}$; want $\given{\zeta = 0.5}$.
 :::find
 The closed-loop poles and $\find{K}$.
+:::idea A fixed ζ is a line from the origin. Where it cuts the locus, there is the pole.
 :::step $\zeta$ line angle $\cos^{-1}0.5$
 $60^\circ$ from the negative real axis
 :::step The complex part of the locus is the line $\sigma = -1$; on the $\zeta$ line, height = $1\times\tan60^\circ$
@@ -465,6 +490,7 @@ $2$
 $\ans{K = 4}$
 :::answer
 $K = 4$, poles $-1 \pm j1.73$. Check with lesson 1: $\zeta = 1/\sqrt K = 1/2$ ✓.
+:::remember **K = product of the distances.**
 ```
 
 ```example Gain for ζ = 0.5 (third order)
@@ -472,6 +498,7 @@ $K = 4$, poles $-1 \pm j1.73$. Check with lesson 1: $\zeta = 1/\sqrt K = 1/2$ �
 $G = \dfrac{K}{s(s + 1)(s + 2)}$; want $\given{\zeta = 0.5}$. The $\zeta$ line cuts the locus at $\given{s = -0.333 + j0.577}$ (found by trying points along the line).
 :::find
 Check this point and find $\find{K}$.
+:::idea First check the point by the angle, then measure for K.
 :::step Arrow from 0: it lies on the $\zeta$ line
 angle $120^\circ$, length $0.667$
 :::step Arrow from −1: 0.667 right, 0.577 up; angle $\tan^{-1}(0.577/0.667)$
@@ -490,6 +517,7 @@ $0.588\times1.764 = 1.04$
 $-3 - 2\times(-0.333) = -2.33$
 :::answer
 $\ans{K \approx 1.04}$, poles $-0.33 \pm j0.58$ and $-2.33$. The third pole is about 7 times further left, so the complex pair dominates and the response is close to a true $\zeta = 0.5$ second-order one.
+:::remember **The sum of the poles stays the same: gives the third.**
 ```
 
 ## The rules on one page

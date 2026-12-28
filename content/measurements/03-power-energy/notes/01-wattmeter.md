@@ -54,6 +54,7 @@ To find any reading, follow the two coils. Never guess from the picture.
 Two loads $Z_1$ and $Z_2$ are in series. The current coil carries the series current $I$. The pressure coil is connected across $Z_2$ only.
 :::find
 What does the meter read?
+:::idea A wattmeter only knows two things: the current through its thick coil and the voltage across its thin one. Follow the wires.
 :::step Current in CC
 $I$ (same through $Z_1$ and $Z_2$)
 :::step Voltage on PC
@@ -62,6 +63,7 @@ $V_2$, the voltage across $Z_2$
 $V_2I\cos(\text{angle of } Z_2)$
 :::answer
 The power consumed by $Z_2$.
+:::remember **Reading = V_pc · I_cc · cos of the angle between.**
 ```
 
 ### If the pointer goes the wrong way
@@ -81,6 +83,7 @@ $$P = \sum_n V_nI_n\cos\phi_n \quad(\text{rms, same order } n)\qquad\text{or wit
 $v = E_1\sin\omega t + E_3\sin3\omega t$; $i = I_1\sin(\omega t - \phi_1) + I_3\sin(3\omega t - \phi_3) + I_5\sin5\omega t$.
 :::find
 Average power.
+:::idea Only partners of the same frequency make average power. The 5th harmonic current has no voltage partner.
 :::step 1st harmonic pair
 $\tfrac12E_1I_1\cos\phi_1$
 :::step 3rd harmonic pair
@@ -89,6 +92,7 @@ $\tfrac12E_3I_3\cos\phi_3$
 contributes 0
 :::answer
 $P = \tfrac12\left[E_1I_1\cos\phi_1 + E_3I_3\cos\phi_3\right]$.
+:::remember **Same frequency only, ½ V_m I_m cos φ.**
 ```
 
 ## How the exam asks it

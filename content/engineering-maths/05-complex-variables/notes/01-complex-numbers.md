@@ -23,18 +23,22 @@ A complex number is a point in a plane: one step along the real axis and one ste
 Write $z = 1 + i\sqrt3$ in polar form.
 :::given $x = 1$, $y = \sqrt3$
 :::find $r$ and $\theta$
+:::idea The same point, told by distance and direction.
 :::step Modulus and angle.
 $r = \sqrt{1 + 3} = 2$, $\quad \tan\theta = \sqrt3$ with $x, y > 0$, so $\theta = \pi/3$
 :::answer $\ans{z = 2e^{i\pi/3} = 2\left(\cos\tfrac\pi3 + i\sin\tfrac\pi3\right)}$
+:::remember **r = √(x² + y²), θ = tan⁻¹(y/x) (mind the quadrant).**
 ```
 
 ```example Worked example 2: where does $1/z$ go?
 $z = 3 + 4i$. Find $1/z$ and say where it lies.
 :::given $|z| = 5$, $z$ in the first quadrant
 :::find $1/z$
+:::idea One over: the length turns over, the angle turns its sign.
 :::step Multiply top and bottom by $\bar z$.
 $\dfrac{1}{3 + 4i} = \dfrac{3 - 4i}{25} = 0.12 - 0.16i$
 :::answer $\ans{0.12 - 0.16i}$. Its modulus is $1/5$ and its angle is minus the angle of $z$, so it lies in the **fourth** quadrant, closer to the origin.
+:::remember **1/z = z̄/|z|².**
 ```
 
 ```remember
@@ -45,9 +49,11 @@ A point **inside** the unit circle ($r < 1$) goes **outside** under $1/z$ ($1/r 
 What does $f(z) = z\bar z$ do to the points of the circle $|z| = 2$?
 :::given $z\bar z = |z|^2$
 :::find $f(z)$ on the circle
+:::idea z times its mirror picture is only the length squared.
 :::step Every point has $|z| = 2$.
 $f(z) = |z|^2 = 4$
 :::answer $\ans{\text{the whole circle goes to the single point } 4 \text{ (that is, } (4, 0))}$
+:::remember **z z̄ = |z|², always real.**
 ```
 
 ## Powers and roots
@@ -64,36 +70,44 @@ $f(z) = |z|^2 = 4$
 Find both square roots of $i$.
 :::given $i = e^{i\pi/2}$, so $R = 1$, $\phi = \pi/2$
 :::find $z_0$ and $z_1$
+:::idea A root takes the root of the length and half of the angle.
 :::step Halve the angle, then add $\pi$ for the second root.
 $z_0 = e^{i\pi/4}$, $\quad z_1 = e^{i(\pi/4 + \pi)} = e^{i5\pi/4}$
 :::answer $\ans{\pm\tfrac{1}{\sqrt2}(1 + i)}$. Check: $\left(\tfrac{1 + i}{\sqrt2}\right)^2 = \tfrac{1 + 2i - 1}{2} = i$.
+:::remember **√i = ±(1 + i)/√2.**
 ```
 
 ```example Worked example 5: cube roots of $-8$
 Find the cube roots of $-8$.
 :::given $-8 = 8e^{i\pi}$
 :::find $z_k = 2e^{i(\pi + 2k\pi)/3}$, $k = 0, 1, 2$
+:::idea Three roots stand evenly on a circle, 120° apart.
 :::step The three angles.
 $\pi/3$, $\pi$, $5\pi/3$
 :::answer $\ans{1 + i\sqrt3, \;\; -2, \;\; 1 - i\sqrt3}$
+:::remember **R^(1/3), angles (φ + 2kπ)/3.**
 ```
 
 ```example Worked example 6: the value of $i^i$
 Find all values of $i^i$.
 :::given $i^i = e^{i\ln i}$ and $\ln i = i\left(\tfrac\pi2 + 2k\pi\right)$ (because $|i| = 1$, so $\ln 1 = 0$)
 :::find $e^{i\ln i}$
+:::idea Write i as an exponential, then the two i's make −1.
 :::step Multiply: $i \times i\left(\tfrac\pi2 + 2k\pi\right) = -\left(\tfrac\pi2 + 2k\pi\right)$.
 $i^i = e^{-\pi/2 - 2k\pi}$
 :::answer $\ans{\text{principal value } e^{-\pi/2} \approx 0.208}$. Every value is a **real, positive** number. In the same way $1^i = e^{i \cdot i2k\pi} = e^{-2k\pi}$: also all real and positive.
+:::remember **iⁱ = e^(−π/2), a real number.**
 ```
 
 ```example Worked example 7: a limit that looks like 0/0
 Find $\displaystyle\lim_{z \to 2i} \frac{z^2 + 4}{z^2 - 2iz}$.
 :::given at $z = 2i$: top $= -4 + 4 = 0$, bottom $= -4 + 4 = 0$
 :::find the limit
+:::idea 0/0 means: a common factor is hiding.
 :::step Factor and cancel $(z - 2i)$.
 $\dfrac{(z - 2i)(z + 2i)}{z(z - 2i)} = \dfrac{z + 2i}{z}$
 :::answer $\ans{\dfrac{4i}{2i} = 2}$
+:::remember **Factor, cancel, put in.**
 ```
 
 ```remember

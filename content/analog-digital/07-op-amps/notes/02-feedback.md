@@ -23,12 +23,14 @@ So when $A$ is huge, the gain depends **only on $\beta$**, i.e. only on the feed
 Non-inverting amplifier: output → 2 kΩ → (−) input → 1 kΩ → ground.
 :::find
 $\beta$ and the closed-loop gain.
+:::idea A third of the output is sent back and must equal the input. So the output is three times the input.
 :::step Fraction of $v_o$ at the − input (divider)
 $\beta = \dfrac{1}{1 + 2} = \dfrac13$
 :::step $A_f \approx 1/\beta$
 $3$
 :::answer
 Gain 3 $= 1 + 2/1$ ✓ (the non-inverting formula of topic 3).
+:::remember **A_f = 1/β.**
 ```
 
 ## Is it negative or positive? Trace the loop
@@ -45,6 +47,7 @@ Follow a small rise of the output once round the loop and see whether it comes b
 Op-amp 1 has $v_i$ on its − input. Its output goes to op-amp 2, an inverter (gain −1), whose output is $v_o$. $v_o$ comes back through a divider ($R_2$ on top, $R_1$ to ground) to the **+** input of op-amp 1.
 :::find
 Type of feedback and $v_o$.
+:::idea Go round the loop once: does the change come back against itself? The second op-amp turns the sign.
 :::step Suppose $v_o$ rises: the + input of op-amp 1 rises
 op-amp 1 output rises
 :::step Op-amp 2 inverts it
@@ -53,6 +56,7 @@ $v_o$ falls → opposes the original rise
 $\dfrac{R_1}{R_1 + R_2}v_o = v_i$
 :::answer
 $v_o = \left(1 + \dfrac{R_2}{R_1}\right)v_i$. Seeing "feedback to +" and answering "saturation" is the trap.
+:::remember **Count the inversions, do not look at + or −.**
 ```
 
 ```example Buffer built from two op-amps
@@ -60,12 +64,14 @@ $v_o = \left(1 + \dfrac{R_2}{R_1}\right)v_i$. Seeing "feedback to +" and answeri
 Op-amp 1: $V_{in}$ on +. Its output is $V_{out}$. Op-amp 2 is a voltage follower of $V_{out}$, and its output goes back to the − input of op-amp 1.
 :::find
 What the circuit is.
+:::idea The follower only passes the output on. So the first op-amp makes the output equal to the input.
 :::step The follower gives $V_{out}$ to the − input
 $v_- = V_{out}$
 :::step Negative feedback → virtual short
 $V_{out} = V_{in}$
 :::answer
 A **buffer** (unity-gain follower).
+:::remember **Full feedback = buffer.**
 ```
 
 ## The four types of negative feedback

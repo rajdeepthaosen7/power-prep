@@ -57,6 +57,7 @@ A surprising fact: **$M_{12} = M_{21}$ always**, even if the coils are of very d
 ```example Mutual inductance from flux
 :::given Coil 2 has $\given{N_2 = 200}$ turns. A current $\given{i_1 = 2\ \text{A}}$ in coil 1 sends $\given{\phi_{21} = 0.5\ \text{mWb}}$ through coil 2. Coil 1's total flux is $\given{\phi_1 = 0.8\ \text{mWb}}$.
 :::find $\find{M}$, and the fraction of coil 1's flux that reaches coil 2
+:::idea M tells how much flux linkage coil 2 gets for each ampere in coil 1. Count: turns × flux that really arrives ÷ current.
 :::step Flux linkage of coil 2: $\lambda_{21} = N_2\phi_{21}$
 $200 \times 0.5\times10^{-3} = 0.1$ Wb-turn
 :::step $M = \lambda_{21}/i_1$
@@ -64,6 +65,7 @@ $0.1 / 2 = 0.05$ H
 :::step Fraction reaching coil 2: $\phi_{21}/\phi_1$
 $0.5/0.8 = 0.625$
 :::answer $\ans{M = 50\ \text{mH}}$; 62.5 % of coil 1's flux reaches coil 2. Sense check: if coil 1's current changes at 10 A/s, coil 2 gets $0.05 \times 10 = 0.5$ V without any wire joining them.
+:::remember **M = N₂φ₂₁/i₁.**
 ```
 
 ## How tight is the link: the coupling coefficient k
@@ -96,6 +98,7 @@ $k$ is at most 1 because each of $k_1$, $k_2$ is a fraction of a whole. ($k = 1$
 ```example M from k (the classic one-mark question)
 :::given $\given{L_1 = 4\ \text{mH}},\ \given{L_2 = 9\ \text{mH}},\ \given{k = 0.5}$
 :::find $\find{M}$
+:::idea The most possible is the root of the product. k is the part that is really shared.
 :::step $L_1L_2$
 $4 \times 9 = 36\ \text{mH}^2$
 :::step $\sqrt{L_1L_2}$
@@ -103,11 +106,13 @@ $\sqrt{36} = 6$ mH
 :::step $M = k\sqrt{L_1L_2}$
 $0.5 \times 6 = 3$ mH
 :::answer $\ans{M = 3\ \text{mH}}$. Sense check: $M$ is less than $\sqrt{L_1L_2} = 6$ mH, as it must be.
+:::remember **M = k√(L₁L₂).**
 ```
 
 ```example k from measured values
 :::given $\given{L_1 = 0.2\ \text{H}},\ \given{L_2 = 0.8\ \text{H}},\ \given{M = 0.3\ \text{H}}$
 :::find $\find{k}$
+:::idea Turn the same formula round: M over the best possible M.
 :::step $L_1L_2$
 $0.2 \times 0.8 = 0.16$
 :::step Square root
@@ -115,6 +120,7 @@ $\sqrt{0.16} = 0.4$ H
 :::step $k = M/\sqrt{L_1L_2}$
 $0.3/0.4 = 0.75$
 :::answer $\ans{k = 0.75}$, a tightly coupled pair. If someone claimed $M = 0.5$ H for these coils, you would know at once it is impossible ($0.5 > 0.4$).
+:::remember **k > 1: impossible, check the numbers.**
 ```
 
 ## The two voltage equations
@@ -177,6 +183,7 @@ For each coil we take the voltage $v$ with **+ at the end where its current ente
 ```example Voltage on an open coil
 :::given $\given{M = 0.1\ \text{H}}$. $\given{i_1 = 2\sin 100t}$ A enters the dotted end of coil 1. Coil 2 is open.
 :::find $\find{v_2}$, taken + at the dotted end of coil 2
+:::idea Coil 2 carries no current, so it has only what comes over from coil 1: M times the change there.
 :::step Coil 2 is open, so its self term is zero
 $v_2 = M\,\dfrac{di_1}{dt}$ (+ sign: $i_1$ enters the dot, so the dotted end of coil 2 is positive)
 :::step Differentiate $i_1$
@@ -184,6 +191,7 @@ $\dfrac{di_1}{dt} = 2 \times 100\cos 100t = 200\cos 100t$ A/s
 :::step Multiply by $M$
 $v_2 = 0.1 \times 200\cos 100t = 20\cos 100t$ V
 :::answer $\ans{v_2 = 20\cos 100t\ \text{V}}$. Check with phasors: $\omega M = 100 \times 0.1 = 10\ \Omega$; $|V_2| = \omega M|I_1| = 10 \times 2 = 20$ V ✓. The voltage leads the current by 90°, as for any inductive voltage.
+:::remember **Current into the dot: plus at the other dot.**
 ```
 
 ## Coupled coils in series
@@ -217,6 +225,7 @@ Can $L_{opp}$ ever be negative? No. Using $M \le \sqrt{L_1L_2}$: $L_1 + L_2 - 2M
 ```example Measuring M (GATE 2014)
 :::given Two identical coupled coils in series measure $\given{380\ \mu\text{H}}$ one way and $\given{240\ \mu\text{H}}$ the other way.
 :::find $\find{M}$, and $k$
+:::idea One way M helps (+2M), the other way it hinders (−2M). The gap between the two readings is 4M.
 :::step The bigger value is the aiding connection; the difference is $4M$
 $380 - 240 = 140\ \mu$H
 :::step $M = 140/4$
@@ -228,11 +237,13 @@ $L = 310/2 = 155\ \mu$H
 :::step $k = M/\sqrt{L_1L_2} = M/L$ (equal coils)
 $35/155 = 0.23$
 :::answer $\ans{M = 35\ \mu\text{H}}$, $k \approx 0.23$ (loosely coupled). Trap: dividing the difference by 2 gives 70 µH, which is wrong.
+:::remember **M = difference ÷ 4.**
 ```
 
 ```example Both connections from k
 :::given $\given{L_1 = 6\ \text{mH}},\ \given{L_2 = 4\ \text{mH}},\ \given{k = 0.5}$
 :::find $\find{L_{aid}}$ and $\find{L_{opp}}$
+:::idea First M from k, then add or subtract it twice.
 :::step $\sqrt{L_1L_2}$
 $\sqrt{24} = 4.90$ mH
 :::step $M = k\sqrt{L_1L_2}$
@@ -244,6 +255,7 @@ $6 + 4 + 4.90 = 14.9$ mH
 :::step $L_{opp} = L_1 + L_2 - 2M$
 $6 + 4 - 4.90 = 5.10$ mH
 :::answer $\ans{L_{aid} = 14.9\ \text{mH},\ L_{opp} = 5.1\ \text{mH}}$. Check: $(14.9 - 5.1)/4 = 2.45$ mH $= M$ ✓.
+:::remember **Check: (aid − opp)/4 = M.**
 ```
 
 ## Coupled coils in parallel
@@ -276,6 +288,7 @@ Parallel **opposing**: $\;L = \dfrac{L_1L_2 - M^2}{L_1 + L_2 + 2M}$
 ```example Parallel coils
 :::given $\given{L_1 = 6\ \text{mH}},\ \given{L_2 = 4\ \text{mH}},\ \given{M = 2\ \text{mH}}$
 :::find $\find{L}$ for parallel aiding and parallel opposing
+:::idea Side by side each coil also feels the other's current. If they help, each opposes change more, so the total is larger.
 :::step Top: $L_1L_2 - M^2$
 $6\times4 - 2\times2 = 24 - 4 = 20\ \text{mH}^2$
 :::step Bottom, aiding: $L_1 + L_2 - 2M$
@@ -287,6 +300,7 @@ $6 + 4 + 4 = 14$ mH
 :::step $L_{opposing}$
 $20/14 = 1.43$ mH
 :::answer $\ans{3.33\ \text{mH (aiding)},\ 1.43\ \text{mH (opposing)}}$. Compare with no coupling: $24/10 = 2.4$ mH. Aiding raises it, opposing lowers it, just as in series ✓.
+:::remember **(L₁L₂ − M²)/(L₁ + L₂ ∓ 2M).**
 ```
 
 ## Energy stored in coupled coils
@@ -334,6 +348,7 @@ If $M$ were bigger than $\sqrt{L_1L_2}$, we could pick currents that make the st
 ```example Stored energy
 :::given $\given{L_1 = 0.4\ \text{H}},\ \given{L_2 = 0.9\ \text{H}},\ \given{M = 0.3\ \text{H}}$; $\given{i_1 = 5\ \text{A}}$, $\given{i_2 = 2\ \text{A}}$
 :::find $\find{W}$ when both currents enter the dots, and when one enters the undotted end
+:::idea Each coil stores its own energy, and together they store M·i₁·i₂ more or less, as their fluxes help or fight.
 :::step $\frac12L_1i_1^2$
 $0.5 \times 0.4 \times 25 = 5$ J
 :::step $\frac12L_2i_2^2$
@@ -345,6 +360,7 @@ $5 + 1.8 + 3 = 9.8$ J
 :::step Opposing: subtract the mutual part
 $5 + 1.8 - 3 = 3.8$ J
 :::answer $\ans{9.8\ \text{J aiding},\ 3.8\ \text{J opposing}}$. Check $k$: $\sqrt{0.4\times0.9} = \sqrt{0.36} = 0.6$, so $k = 0.3/0.6 = 0.5 \le 1$, and the opposing energy stays positive ✓.
+:::remember **½L₁i₁² + ½L₂i₂² ± Mi₁i₂.**
 ```
 
 ## The T-equivalent: removing the coupling
@@ -377,6 +393,7 @@ $$v_1 = L_1\frac{di_1}{dt} - \frac{M^2}{L_2}\frac{di_1}{dt} \quad\Rightarrow\qua
 ```example Shorted secondary, two ways
 :::given $\given{L_1 = 10\ \text{mH}},\ \given{L_2 = 6\ \text{mH}},\ \given{M = 4\ \text{mH}}$, dots at the same ends, coil 2 shorted.
 :::find $\find{L_{in}}$ seen at coil 1
+:::idea Replace the pair by three plain coils in a T. Then a short at the end is just a parallel pair.
 :::step T arms: $L_1 - M$, $L_2 - M$, shunt $M$
 $10 - 4 = 6$ mH, $\;6 - 4 = 2$ mH, $\;4$ mH
 :::step Shorting coil 2 puts the 2 mH arm in parallel with the 4 mH shunt
@@ -386,6 +403,7 @@ $6 + 1.333 = 7.333$ mH
 :::step Second way: $L_1 - M^2/L_2$
 $10 - 16/6 = 10 - 2.667 = 7.333$ mH
 :::answer $\ans{L_{in} = 7.33\ \text{mH}}$ both ways ✓. Third check: $k^2 = 16/60 = 0.267$, and $10\times(1 - 0.267) = 7.33$ mH ✓.
+:::remember **Shorted: L₁(1 − k²).**
 ```
 
 ## Mesh analysis with coupled coils
@@ -408,6 +426,7 @@ A safe way to get the signs right: **replace the coupling by controlled voltage 
 ```example Mesh analysis, step by step
 :::given The circuit in (a): $\given{V_s = 10\angle0^\circ\ \text{V}}$, $\given{R_1 = 2\ \Omega}$, $\given{\omega L_1 = 5\ \Omega}$, $\given{\omega L_2 = 8\ \Omega}$, $\given{\omega M = 4\ \Omega}$, $\given{R_2 = 8\ \Omega}$; both dots at the top; mesh currents $I_1$, $I_2$ clockwise.
 :::find $\find{I_1}$, $\find{I_2}$, the power in $R_2$
+:::idea Two loops, tied only by the flux. Write KVL for each, with ±jωM for the voltage from the other loop; the dots give the sign.
 :::step Directions: $I_1$ flows down through coil 1, entering its dot. $I_2$ flows up through coil 2, so it leaves its dot
 one enters, one leaves → mutual terms are $-j4$
 :::step KVL, mesh 1: source = drops in $R_1$ and coil 1
@@ -438,6 +457,7 @@ $0.49 + 0.01 = 0.5$
 $0.5 \times 8 = 4$ W
 :::answer $\ans{I_1 = 2\angle{-53.1^\circ}\ \text{A},\ I_2 = 0.707\angle{-8.1^\circ}\ \text{A},\ P_{R_2} = 4\ \text{W}}$.
 Power check: the source gives $\text{Re}(V_sI_1^*) = 10 \times 1.2 = 12$ W. $R_1$ takes $|I_1|^2R_1 = 4\times2 = 8$ W and $R_2$ takes 4 W: $8 + 4 = 12$ W ✓. The coupled coils take no real power; they only pass it across.
+:::remember **One in, one out of the dot: −jωM.**
 ```
 
 Two things to notice in this example:

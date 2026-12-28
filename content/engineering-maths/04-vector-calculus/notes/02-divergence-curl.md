@@ -19,36 +19,44 @@ The gradient turns a scalar field into a vector field. Now we go the other way a
 Find $\nabla\cdot\mathbf F$ for $\mathbf F = x^2y\,\mathbf i + yz\,\mathbf j + xz^2\,\mathbf k$ at $(1, 1, 1)$.
 :::given $F_1 = x^2y$, $F_2 = yz$, $F_3 = xz^2$
 :::find $\nabla\cdot\mathbf F$ at $(1, 1, 1)$
+:::idea Does more flow out of a small box than in?
 :::step Differentiate each component by its own variable.
 $\dfrac{\partial F_1}{\partial x} = 2xy$, $\quad \dfrac{\partial F_2}{\partial y} = z$, $\quad \dfrac{\partial F_3}{\partial z} = 2xz$
 :::answer $\ans{2 + 1 + 2 = 5}$
+:::remember **Each part by its own letter, then add.** A number.
 ```
 
 ```example Worked example 2: terms that cancel
 Find $\nabla\cdot\mathbf F$ for $\mathbf F = (x\sin y)\,\mathbf i + (\cos y)\,\mathbf j + z^3\,\mathbf k$.
 :::given $F_1 = x\sin y$, $F_2 = \cos y$, $F_3 = z^3$
 :::find $\nabla\cdot\mathbf F$
+:::idea The same; look for things that cancel.
 :::step Each part.
 $\dfrac{\partial F_1}{\partial x} = \sin y$, $\quad \dfrac{\partial F_2}{\partial y} = -\sin y$, $\quad \dfrac{\partial F_3}{\partial z} = 3z^2$
 :::answer $\ans{\nabla\cdot\mathbf F = 3z^2}$. The first two cancel; GATE likes fields built this way.
+:::remember **sin y − sin y.**
 ```
 
 ```example Worked example 3: divergence of a product
 $\mathbf A = x\mathbf i + y\mathbf j + z\mathbf k$ and $u = x^2 + y^2 + z^2$. Find $\nabla\cdot(u\mathbf A)$ at $(1, 1, 1)$.
 :::given $\nabla\cdot\mathbf A = 3$, $\nabla u = (2x, 2y, 2z)$
 :::find $\nabla\cdot(u\mathbf A) = u\,\nabla\cdot\mathbf A + \mathbf A\cdot\nabla u$
+:::idea A product rule here too.
 :::step First term.
 $u\,\nabla\cdot\mathbf A = 3 \times 3 = 9$
 :::step Second term.
 $\mathbf A\cdot\nabla u = 2x^2 + 2y^2 + 2z^2 = 6$
 :::answer $\ans{15}$. Direct check: $u\mathbf A = (xu, yu, zu)$ and $\sum \partial(xu)/\partial x = 3u + 2u = 5u = 15$.
+:::remember **u ∇·A + A·∇u.**
 ```
 
 ```example Worked example 4: making a field solenoidal
 Find $a$ so that $\mathbf F = (x + 3y)\,\mathbf i + (y - 2z)\,\mathbf j + (x + az)\,\mathbf k$ is solenoidal.
 :::given $\nabla\cdot\mathbf F = 1 + 1 + a$
 :::find $a$ with $\nabla\cdot\mathbf F = 0$
+:::idea No source and no drain.
 :::answer $\ans{a = -2}$
+:::remember **Solenoidal: ∇·F = 0.**
 ```
 
 ## Curl
@@ -70,18 +78,22 @@ Find $a$ so that $\mathbf F = (x + 3y)\,\mathbf i + (y - 2z)\,\mathbf j + (x + a
 Find $\nabla\times\mathbf F$ for $\mathbf F = yz\,\mathbf i + zx\,\mathbf j + xy\,\mathbf k$. Find a potential if one exists.
 :::given $F_1 = yz$, $F_2 = zx$, $F_3 = xy$
 :::find $\nabla\times\mathbf F$
+:::idea Put in a small wheel: does it turn?
 :::step The three components.
 $\mathbf i: x - x = 0$, $\quad \mathbf j: y - y = 0$, $\quad \mathbf k: z - z = 0$
 :::answer $\ans{\nabla\times\mathbf F = \mathbf 0}$, so $\mathbf F$ is irrotational with potential $\phi = xyz$ (check: $\nabla(xyz) = (yz, zx, xy)$).
+:::remember **Curl 0 → a potential exists.**
 ```
 
 ```example Worked example 6: a field that swirls
 Find $\nabla\times\mathbf F$ for $\mathbf F = -y\,\mathbf i + x\,\mathbf j$.
 :::given $F_1 = -y$, $F_2 = x$, $F_3 = 0$
 :::find $\nabla\times\mathbf F$
+:::idea Water that is stirred in a bucket.
 :::step Only the $\mathbf k$ part survives.
 $\dfrac{\partial F_2}{\partial x} - \dfrac{\partial F_1}{\partial y} = 1 - (-1) = 2$
 :::answer $\ans{\nabla\times\mathbf F = 2\mathbf k}$. This field turns round the $z$-axis, like water in a bucket being stirred.
+:::remember **−y i + x j: curl 2k.**
 ```
 
 ```remember

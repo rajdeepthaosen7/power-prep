@@ -30,17 +30,20 @@ A random variable turns each outcome into a number: the number of heads, the lif
 $X$ is the score on one fair die. Find $E[X]$ and $\operatorname{Var}(X)$.
 :::given $p_i = \tfrac16$ for $x = 1, \dots, 6$
 :::find $E[X]$, $\operatorname{Var}(X)$
+:::idea The mean is the balance point; the variance tells how wide it is spread.
 :::step Mean.
 $E[X] = \dfrac{1 + 2 + \dots + 6}{6} = \dfrac{21}{6} = 3.5$
 :::step Mean square.
 $E[X^2] = \dfrac{1 + 4 + 9 + 16 + 25 + 36}{6} = \dfrac{91}{6}$
 :::answer $\ans{\operatorname{Var}(X) = \dfrac{91}{6} - 3.5^2 = \dfrac{35}{12} \approx 2.92}$
+:::remember **Var = E[X²] − (E[X])².**
 ```
 
 ```example Worked example 2: a constant in a pdf
 $f(x) = kx$ for $0 < x < 2$, and 0 otherwise. Find $k$, $E[X]$ and $P(X < 1)$.
 :::given total area must be 1
 :::find $k$, $E[X]$, $P(X < 1)$
+:::idea The whole area is 1, and this gives k.
 :::step Area.
 $\displaystyle\int_0^2 kx\,dx = 2k = 1 \Rightarrow k = \tfrac12$
 :::step Mean.
@@ -48,24 +51,29 @@ $E[X] = \displaystyle\int_0^2 x\cdot\tfrac{x}{2}\,dx = \dfrac{8}{6} = \dfrac43$
 :::step Probability.
 $P(X < 1) = \displaystyle\int_0^1 \tfrac{x}{2}\,dx = \tfrac14$
 :::answer $\ans{k = \tfrac12, \; E[X] = \tfrac43, \; P(X < 1) = \tfrac14}$
+:::remember **∫f = 1 first.**
 ```
 
 ```example Worked example 3: rms of a random signal
 A noise voltage is uniform between $-2$ V and $+2$ V. Find its rms value.
 :::given $f(v) = \tfrac14$ on $(-2, 2)$, mean 0
 :::find $\sqrt{E[V^2]}$
+:::idea With mean 0 the rms is the standard deviation.
 :::step Mean square.
 $E[V^2] = \displaystyle\int_{-2}^{2} v^2 \cdot \tfrac14\,dv = \tfrac14 \cdot \dfrac{16}{3} = \dfrac43$
 :::answer $\ans{\text{rms} = \sqrt{4/3} = \dfrac{2}{\sqrt3} \approx 1.155 \text{ V}}$. In general, uniform on $(-a, a)$ has rms $\dfrac{a}{\sqrt3}$.
+:::remember **Uniform ±a: a/√3.**
 ```
 
 ```example Worked example 4: a mean that comes in pieces
 A bus comes every 10 minutes. You arrive at a random time. Find your expected wait.
 :::given arrival uniform over the 10 minutes, wait $= 10 - t$
 :::find $E[\text{wait}]$
+:::idea Sometimes just missed, sometimes just right: the middle.
 :::step The wait is uniform between 0 and 10.
 $E = \dfrac{0 + 10}{2}$
 :::answer $\ans{5 \text{ minutes}}$. If part of a cycle gives no wait at all, split the cycle: $E = \sum P(\text{part}) \times (\text{average wait in that part})$.
+:::remember **Half the interval.**
 ```
 
 ## A function of a random variable
@@ -80,11 +88,13 @@ $E = \dfrac{0 + 10}{2}$
 $X$ is uniform on $(0, 1)$ and $Y = \sqrt{X}$. Find the pdf of $Y$.
 :::given $F_X(x) = x$ on $(0, 1)$
 :::find $f_Y(y)$
+:::idea Go through the CDF: when is √X below y?
 :::step CDF of $Y$ for $0 < y < 1$.
 $F_Y(y) = P(\sqrt X \le y) = P(X \le y^2) = y^2$
 :::step Differentiate.
 $f_Y(y) = 2y$
 :::answer $\ans{f_Y(y) = 2y, \; 0 < y < 1}$. Check: $\int_0^1 2y\,dy = 1$.
+:::remember **CDF first, then differentiate.**
 ```
 
 ## Two random variables together
@@ -101,20 +111,24 @@ $f_Y(y) = 2y$
 $P(X = 0, Y = 0) = 0.1$, $P(X = 0, Y = 1) = 0.3$, $P(X = 1, Y = 0) = 0.2$, $P(X = 1, Y = 1) = 0.4$. Find $E[Y \mid X = 1]$.
 :::given the row $X = 1$: $0.2$ and $0.4$
 :::find $E[Y \mid X = 1]$
+:::idea Take only the row X = 1 and make it 1 in total.
 :::step Marginal.
 $P(X = 1) = 0.2 + 0.4 = 0.6$
 :::step Conditional chance of $Y = 1$.
 $P(Y = 1 \mid X = 1) = \dfrac{0.4}{0.6} = \dfrac23$
 :::answer $\ans{E[Y \mid X = 1] = 0 \cdot \tfrac13 + 1 \cdot \tfrac23 = \tfrac23}$
+:::remember **Divide by the row's sum.**
 ```
 
 ```example Worked example 7: minimising a mean square
 $E[X^2] = 5$, $E[Y^2] = 4$, $E[XY] = 2$. Find $\alpha$ that makes $E[(X - \alpha Y)^2]$ smallest.
 :::given $E[(X - \alpha Y)^2] = E[X^2] - 2\alpha E[XY] + \alpha^2 E[Y^2] = 5 - 4\alpha + 4\alpha^2$
 :::find the minimising $\alpha$
+:::idea A parabola in α; look for its lowest point.
 :::step Set the derivative with respect to $\alpha$ to 0.
 $-4 + 8\alpha = 0$
 :::answer $\ans{\alpha = \tfrac12}$, which is $\dfrac{E[XY]}{E[Y^2]} = \dfrac24$.
+:::remember **α = E[XY]/E[Y²].**
 ```
 
 ```remember

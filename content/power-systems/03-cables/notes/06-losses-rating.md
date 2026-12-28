@@ -32,6 +32,7 @@ For three single-core cables in a three-phase system, each has $V_\text{ph}$ acr
 A 66 kV three-phase system uses single-core cables with $C = 0.2\ \mu$F/km and $\tan\delta = 0.003$. Find the dielectric loss per km in one cable. Take $66/\sqrt3 = 38.1$.
 :::given $\given{V_{\text{ph}} = 38.1\ \text{kV}},\ \given{C = 0.2\ \mu\text{F/km}},\ \given{\tan\delta = 0.003},\ \given{f = 50\ \text{Hz}}$
 :::find $P$ per km
+:::idea The insulation gets a little warm even with no load, as it is never a perfect capacitor.
 :::step $\omega C = 314.16 \times 0.2 \times 10^{-6}$.
 $= 6.28 \times 10^{-5}$
 :::step $V^2 = (38\,100)^2$.
@@ -39,6 +40,7 @@ $= 1.452 \times 10^{9}$
 :::step Multiply with $\tan\delta$.
 $6.28 \times 10^{-5} \times 1.452 \times 10^{9} \times 0.003 = 274\ \text{W}$
 :::answer $\ans{P \approx 274\ \text{W/km per cable}}$
+:::remember **P = V²ωC tan δ per phase.**
 ```
 
 ## Sheath losses and cross-bonding
@@ -75,6 +77,7 @@ Everything in the rating rules falls out of this: hotter soil (bigger $\theta_a$
 A cable has conductor resistance $6 \times 10^{-5}$ Ω/m and a total thermal resistance (insulation + serving + soil) of 1.2 °C·m/W. XLPE limit 90 °C, soil at 30 °C. Ignore dielectric loss.
 :::find
 The current rating, and the rating when grouping with other cables raises the thermal resistance to 1.8 °C·m/W.
+:::idea A cable carries what it can lose as heat. Bedded among others it loses heat badly.
 :::step Temperature room
 $90 - 30 = 60$ °C
 :::step Rating alone
@@ -83,6 +86,7 @@ $I = \sqrt{\dfrac{60}{6 \times 10^{-5} \times 1.2}} = \sqrt{833\,000} = 913$ A
 $I = \sqrt{\dfrac{60}{6 \times 10^{-5} \times 1.8}} = \sqrt{556\,000} = 745$ A
 :::answer
 About **913 A** alone and **745 A** when grouped: the same cable loses nearly a fifth of its rating just from sitting next to its neighbours.
+:::remember **I = √(Δθ/(R·S)).** Wire Ω law: heat instead of current.
 ```
 
 ```remember
@@ -95,11 +99,13 @@ About **913 A** alone and **745 A** when grouped: the same cable loses nearly a 
 A wiring cable gives a 1 V drop every 12 m when carrying 20 A. Find the drop in a 100 m run carrying 10 A.
 :::given $\given{1\ \text{V per } 12\ \text{m at } 20\ \text{A}}$
 :::find drop for 100 m at 10 A
+:::idea Twice the length, twice the drop; half the current, half the drop.
 :::step Drop is proportional to length.
 $100/12 = 8.33\ \text{V at } 20\ \text{A}$
 :::step Drop is proportional to current.
 $8.33 \times 10/20$
 :::answer $\ans{\approx 4.2\ \text{V}}$
+:::remember **mV per ampere and metre: just scale.**
 ```
 
 ```watchout

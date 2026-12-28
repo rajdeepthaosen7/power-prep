@@ -79,6 +79,7 @@ Transformation is useful because it lets us use the easy rules: voltage sources 
 Two branches in parallel across terminals a–b: 10 V with 2 Ω in series, and 6 V with 3 Ω in series (both + towards a).
 :::find
 One equivalent source.
+:::idea Two batteries side by side cannot be added directly. As current sources they can; then go back.
 :::step First branch → current source
 $10/2 = 5$ A in parallel with 2 Ω
 :::step Second branch → current source
@@ -91,6 +92,7 @@ $\dfrac{2\times3}{2+3} = \dfrac{6}{5} = 1.2\ \Omega$
 $7\times1.2 = 8.4$ V in series with 1.2 Ω
 :::answer
 8.4 V in series with 1.2 Ω. Sense check: the answer lies between 6 V and 10 V, closer to 10 V because the 10 V branch has the smaller resistance ✓.
+:::remember **Parallel: as I sources. Series: as V sources.**
 ```
 
 ```example A load current by repeated transformation
@@ -98,6 +100,7 @@ $7\times1.2 = 8.4$ V in series with 1.2 Ω
 An 18 V source with 3 Ω in series feeds node A. A 6 Ω resistor goes from A to ground. A 2 A current source pushes current into A from ground. From A, a 2 Ω resistor leads to node B, and a 4 Ω load goes from B to ground.
 :::find
 The load current.
+:::idea Roll the circuit up towards the load: current form when things lie side by side, voltage form when they lie in a row.
 :::step 18 V with 3 Ω → current source
 $18/3 = 6$ A in parallel with 3 Ω
 :::step Now at node A: 6 A and 2 A in parallel, both into A
@@ -112,6 +115,7 @@ $8\ \Omega$
 $16/8 = 2$ A
 :::answer
 2 A. Check by nodal analysis at A, with the load path $2 + 4 = 6\ \Omega$: $\dfrac{V_A - 18}{3} + \dfrac{V_A}{6} + \dfrac{V_A}{6} = 2$; multiply by 6: $2V_A - 36 + V_A + V_A = 12$, so $V_A = 12$ V and the load current $= 12/6 = 2$ A ✓.
+:::remember **Change the form at each step towards the load.**
 ```
 
 ### Millman's theorem: many sources in parallel
@@ -155,6 +159,7 @@ Two rules save a lot of work. Both come straight from the promise of the ideal s
 A 10 Ω resistor is in parallel with an ideal 20 V source, and the pair feeds a 5 Ω load.
 :::find
 The load current with and without the 10 Ω, and the source current in both cases.
+:::idea A resistor straight across an ideal voltage source changes nothing for the others. Cross it out.
 :::step The load has the source's 20 V across it in both cases
 $20/5 = 4$ A
 :::step With the 10 Ω: its own current
@@ -165,6 +170,7 @@ $4 + 2 = 6$ A
 $4$ A
 :::answer
 Load current 4 A in both cases: the 10 Ω makes no difference outside. Only the source works harder (6 A instead of 4 A) and gives 40 W more.
+:::remember **Beside a V source or in series with an I source: redundant.**
 ```
 
 ```example Thevenin voltage with a redundant resistor
@@ -172,6 +178,7 @@ Load current 4 A in both cases: the 10 Ω makes no difference outside. Only the 
 A 4 V source has a 3 Ω resistor across it. From its + terminal a 2 Ω resistor goes to node N. A 5 A current source pushes current up into N, returning to the source's − terminal (the bottom wire). A 3 Ω resistor goes from N to output terminal a; the output is open. Find $V_{TH}$, the voltage of a above the bottom wire. (This is the circuit of GATE 2020.)
 :::find
 $V_{TH}$.
+:::idea First cross out what does not matter: the resistor across the source, and the one that carries no current. What is left is one drop.
 :::step Output open → no current in the output 3 Ω, so no drop across it
 $V_a = V_N$
 :::step The 3 Ω across the 4 V source is redundant (rule 1)
@@ -182,6 +189,7 @@ $5\times2 = 10$ V
 $V_N = 4 + 10 = 14$ V
 :::answer
 $V_{TH} = 14$ V. Sense check: the current source pushes current "uphill" into N, so N must sit above the 4 V terminal ✓.
+:::remember **Open output: no current, no drop.**
 ```
 
 ## Voltage sources fix node voltages directly
@@ -193,6 +201,7 @@ If ideal voltage sources connect node to node, their values give the node voltag
 With node W as reference: a 100 V source from W to X (X higher); a 20 V source from X to Y (Y higher); a 20 V source from W to Z (Z higher); some resistors across these sources. (GATE 2026.)
 :::find
 Thevenin voltage and resistance between Y and Z.
+:::idea Only sources lie between the points, so just climb from height to height. With the sources shorted all points are one.
 :::step Walk W → X
 $V_X = 100$ V
 :::step Walk X → Y
@@ -205,6 +214,7 @@ $120 - 20 = 100$ V
 Y and Z are shorted together → $R_{TH} = 0$
 :::answer
 $V_{TH} = 100$ V, $R_{TH} = 0$. The resistors all sit across ideal sources, so they play no part (rule 1).
+:::remember **Only ideal V sources between: R_Th = 0.**
 ```
 
 ```remember

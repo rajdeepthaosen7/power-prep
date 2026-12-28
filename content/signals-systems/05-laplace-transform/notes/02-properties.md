@@ -17,6 +17,7 @@ $$\int_{0^-}^{\infty}\big[a f(t) + b g(t)\big]e^{-st}dt = a\int_{0^-}^{\infty} f
 $f(t) = 3 - 2e^{-4t} + 5\sin 2t$, for $t \ge 0$.
 :::find
 $F(s)$.
+:::idea Each brick by itself, then add.
 :::step The constant 3 is $3u(t)$
 $\dfrac3s$
 :::step $-2e^{-4t}$: table with $a = 4$
@@ -25,6 +26,7 @@ $-\dfrac{2}{s+4}$
 $\dfrac{10}{s^2+4}$
 :::answer
 $F(s) = \dfrac3s - \dfrac{2}{s+4} + \dfrac{10}{s^2+4}$.
+:::remember **Linearity: factors just go along.**
 ```
 
 ## 2. Time shift: a delay multiplies by $e^{-sT}$
@@ -48,12 +50,14 @@ The factor $e^{-sT}$ does not depend on $\tau$, so it came out of the integral. 
 $f(t) = (t - 2)\,u(t - 2)$.
 :::find
 $F(s)$.
+:::idea The whole ramp is slid, so only the tag comes on.
 :::step It is the ramp $t\,u(t)$ slid by $T = 2$. The ramp's transform
 $\dfrac{1}{s^2}$
 :::step Attach the delay tag $e^{-2s}$
 $\dfrac{e^{-2s}}{s^2}$
 :::answer
 $\dfrac{e^{-2s}}{s^2}$.
+:::remember **f(t − T)u(t − T) → e^(−sT)F(s).**
 ```
 
 ```example The trap: chopped, not slid
@@ -61,6 +65,7 @@ $\dfrac{e^{-2s}}{s^2}$.
 $g(t) = t\,u(t - 2)$: zero until $t = 2$, then it equals $t$ (so it jumps straight to 2).
 :::find
 $G(s)$.
+:::idea The ramp is cut here, not slid. First write it with (t − 2).
 :::step This is **not** a slid ramp. Rewrite $t$ as $(t - 2) + 2$
 $g(t) = (t - 2)u(t - 2) + 2\,u(t - 2)$
 :::step First part: the delayed ramp
@@ -71,6 +76,7 @@ $\dfrac{2e^{-2s}}{s}$
 $\dfrac{e^{-2s}(1 + 2s)}{s^2}$
 :::answer
 $G(s) = \dfrac{e^{-2s}(1 + 2s)}{s^2}$. Sense check: the extra $\dfrac{2e^{-2s}}{s}$ is exactly the jump of 2 at $t = 2$ that the picture shows.
+:::remember **t = (t − 2) + 2.**
 ```
 
 ## 3. Shift in $s$: multiplying by $e^{-at}$
@@ -90,12 +96,14 @@ This is the property behind the damped sine and cosine pairs of lesson 1.
 $f(t) = e^{2t}\sin5t\;u(t)$.
 :::find
 $F(s)$.
+:::idea A factor e^(at) moves the poles.
 :::step Start from $\sin5t$
 $\dfrac{5}{s^2 + 25}$
 :::step Multiplying by $e^{+2t}$ means $a = -2$: write $s - 2$ in place of $s$
 $\dfrac{5}{(s-2)^2 + 25}$
 :::answer
 $\dfrac{5}{(s-2)^2 + 25}$. Poles at $2 \pm j5$, in the right half: a growing wave. (Watch the sign: $e^{+2t}$ → $s - 2$.)
+:::remember **e^(+2t): s → s − 2.**
 ```
 
 ```example A power of t, damped
@@ -103,12 +111,14 @@ $\dfrac{5}{(s-2)^2 + 25}$. Poles at $2 \pm j5$, in the right half: a growing wav
 $f(t) = t^2e^{-3t}$.
 :::find
 $F(s)$.
+:::idea First without damping, then shift s.
 :::step Start from $t^2$
 $\dfrac{2!}{s^3} = \dfrac{2}{s^3}$
 :::step Write $s + 3$ in place of $s$
 $\dfrac{2}{(s+3)^3}$
 :::answer
 $\dfrac{2}{(s+3)^3}$: a triple pole at $-3$.
+:::remember **tⁿ → n!/s^(n+1), then s → s + a.**
 ```
 
 ## 4. Time scaling: squeezing time
@@ -128,12 +138,14 @@ So squeezing time by $a$ **stretches** the s-plane by $a$: a pole at $p$ moves t
 $\mathcal L\{e^{-t}\} = \dfrac{1}{s+1}$.
 :::find
 $\mathcal L\{e^{-2t}\}$ by scaling with $a = 2$.
+:::idea Twice as fast in time, twice as wide in s.
 :::step $\dfrac1a F\!\left(\dfrac sa\right)$
 $\dfrac12\cdot\dfrac{1}{s/2 + 1}$
 :::step Multiply top and bottom of the fraction by 2
 $\dfrac12\cdot\dfrac{2}{s + 2}$
 :::answer
 $\dfrac{1}{s+2}$, which agrees with the table ✓.
+:::remember **(1/a)F(s/a).**
 ```
 
 ## 5. Differentiation: $d/dt$ becomes "multiply by $s$"
@@ -166,6 +178,7 @@ The rule with $0^-$ catches the impulse: $sF(s) - f(0^-) = \dfrac{s}{s+1} - 0 = 
 $\sin\omega t \leftrightarrow \dfrac{\omega}{s^2+\omega^2}$, and $\sin 0 = 0$.
 :::find
 $\mathcal L\{\cos\omega t\}$.
+:::idea A derivative is a multiplication by s.
 :::step Differentiate: $\dfrac{d}{dt}\sin\omega t$
 $\omega\cos\omega t$
 :::step Rule: $sF(s) - f(0^-)$ with $f(0^-) = 0$
@@ -174,6 +187,7 @@ $s\cdot\dfrac{\omega}{s^2+\omega^2} - 0$
 $\dfrac{s}{s^2+\omega^2}$
 :::answer
 $\cos\omega t \leftrightarrow \dfrac{s}{s^2+\omega^2}$, the same as lesson 1 ✓.
+:::remember **f′ → sF − f(0).**
 ```
 
 ```example Use the derivative instead of integrating
@@ -181,6 +195,7 @@ $\cos\omega t \leftrightarrow \dfrac{s}{s^2+\omega^2}$, the same as lesson 1 ✓
 $\mathcal L\{2\sqrt{t/\pi}\} = s^{-3/2}$.
 :::find
 $\mathcal L\{1/\sqrt{\pi t}\}$.
+:::idea See first that one function is the slope of the other.
 :::step Notice: $2\sqrt{t/\pi} = \dfrac{2}{\sqrt\pi}\,t^{1/2}$; its derivative is $\dfrac{2}{\sqrt\pi}\cdot\dfrac12 t^{-1/2}$
 $\dfrac{1}{\sqrt{\pi t}}$
 :::step So the wanted signal is $f'(t)$, and $f(0^-) = 0$
@@ -189,6 +204,7 @@ $sF(s) - 0$
 $s\cdot s^{-3/2}$
 :::answer
 $s^{-1/2}$. (GATE 2015.) Trap: differentiating $F$ with respect to $s$ is a different property (number 7).
+:::remember **Then only multiply by s.**
 ```
 
 ## 6. Integration: "divide by $s$"
@@ -206,6 +222,7 @@ $$F(s) = \mathcal L\{g'\} = sG(s) - 0 \quad\Rightarrow\quad G(s) = \frac{F(s)}{s
 $f(t) = e^{-t}$.
 :::find
 The transform of its running area $g(t)$, and $g(t)$ itself.
+:::idea Adding up is division by s.
 :::step $F(s)$
 $\dfrac{1}{s+1}$
 :::step Divide by $s$
@@ -214,6 +231,7 @@ $G(s) = \dfrac{1}{s(s+1)}$
 $1 - e^{-t}$
 :::answer
 $\dfrac{1}{s(s+1)} \leftrightarrow 1 - e^{-t}$. The same chain explains the table: step $\dfrac1s$ → ramp $\dfrac{1}{s^2}$ → $\dfrac{t^2}{2}$ is $\dfrac{1}{s^3}$, each one the area under the one before.
+:::remember **∫f → F/s.**
 ```
 
 ## 7. Multiplying by $t$: "minus $d/ds$"
@@ -233,6 +251,7 @@ Check it on the table: $\mathcal L\{t e^{-at}\} = -\dfrac{d}{ds}\dfrac{1}{s+a} =
 $\mathcal L\{f\} = \dfrac{1}{s^2 + s + 1}$.
 :::find
 $\mathcal L\{t\,f(t)\}$.
+:::idea A factor t is a slope in s, with a minus.
 :::step Rule: $-\dfrac{dF}{ds}$, with $F = (s^2+s+1)^{-1}$
 $-\dfrac{d}{ds}(s^2+s+1)^{-1}$
 :::step Chain rule: bring the power down, lower it by one, times the inside's derivative $2s + 1$
@@ -241,6 +260,7 @@ $-\left[-(s^2+s+1)^{-2}(2s+1)\right]$
 $\dfrac{2s+1}{(s^2+s+1)^2}$
 :::answer
 $\dfrac{2s+1}{(s^2+s+1)^2}$. (GATE 2012; forgetting the minus sign gives the wrong option with $-(2s+1)$.)
+:::remember **tf → −dF/ds.**
 ```
 
 ```example t times a sine
@@ -248,6 +268,7 @@ $\dfrac{2s+1}{(s^2+s+1)^2}$. (GATE 2012; forgetting the minus sign gives the wro
 $f(t) = t\sin\omega t$.
 :::find
 $F(s)$.
+:::idea The same rule with the sine.
 :::step Start from $\dfrac{\omega}{s^2+\omega^2} = \omega(s^2+\omega^2)^{-1}$
 $\dfrac{d}{ds}: \;\omega\cdot\left[-(s^2+\omega^2)^{-2}\cdot 2s\right]$
 :::step Simplify
@@ -256,6 +277,7 @@ $-\dfrac{2\omega s}{(s^2+\omega^2)^2}$
 $\dfrac{2\omega s}{(s^2+\omega^2)^2}$
 :::answer
 $t\sin\omega t \leftrightarrow \dfrac{2\omega s}{(s^2+\omega^2)^2}$: a **double** pair of poles on the $j\omega$ axis gives a wave whose size grows like $t$ (resonance).
+:::remember **2ωs/(s² + ω²)²: double poles, grows.**
 ```
 
 ## 8. Convolution: the key to systems
@@ -291,6 +313,7 @@ This one line is why the Laplace transform is the main tool of system analysis (
 $x(t) = e^{-t}u(t)$, $h(t) = e^{-2t}u(t)$.
 :::find
 $y = x * h$, first in $s$, then by the convolution integral as a check.
+:::idea The hard sliding in time is a plain product in s.
 :::step In $s$: multiply the transforms
 $Y = \dfrac{1}{s+1}\cdot\dfrac{1}{s+2}$
 :::step Split into simple fractions (lesson 3): $\dfrac{1}{s+1} - \dfrac{1}{s+2}$; back to time
@@ -303,6 +326,7 @@ $e^{-2t}\left(e^{t} - 1\right)$
 $e^{-t} - e^{-2t}$
 :::answer
 $y(t) = (e^{-t} - e^{-2t})u(t)$ both ways ✓. The $s$ route needed no integral at all.
+:::remember **x * h → X·H.**
 ```
 
 ## 9. Periodic signals
@@ -326,6 +350,7 @@ $$F(s) = \frac{F_1(s)}{1 - e^{-sT}} \qquad (F_1 = \text{transform of the first p
 $f(t)$ = 1 for $0 < t < 1$, 0 for $1 < t < 2$, repeating with period $T = 2$.
 :::find
 $F(s)$.
+:::idea Do one period, then divide for the repeats.
 :::step First period: a pulse of width 1 (lesson 1)
 $F_1 = \dfrac{1 - e^{-s}}{s}$
 :::step Divide by $1 - e^{-2s}$
@@ -336,6 +361,7 @@ $F = \dfrac{1 - e^{-s}}{s(1 - e^{-s})(1 + e^{-s})}$
 $\dfrac{1}{s(1 + e^{-s})}$
 :::answer
 $F(s) = \dfrac{1}{s\,(1 + e^{-s})}$.
+:::remember **F₁/(1 − e^(−sT)).**
 ```
 
 ## All the properties together

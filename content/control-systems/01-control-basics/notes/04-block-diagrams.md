@@ -52,6 +52,7 @@ Show that a negative feedback loop gives $C/R = G/(1 + GH)$, and find the error 
 Forward block $G$, feedback block $H$, summing point $E = R - HC$.
 :::find
 $C/R$ and $E/R$.
+:::idea Go once round the loop and write what each point is. Then collect C.
 :::step Output of the forward block
 $C = G\,E$
 :::step Error from the summing point
@@ -68,6 +69,7 @@ $\dfrac{E}{R} = \dfrac{1}{G}\times\dfrac{G}{1 + GH} = \dfrac{1}{1 + GH}$
 :::answer
 $\ans{\dfrac{C}{R} = \dfrac{G}{1 + GH},\quad \dfrac{E}{R} = \dfrac{1}{1 + GH}}$
 **Memory aid:** "forward over one plus loop". With positive feedback the summing point adds, $E = R + HC$, and the same steps give $\frac{G}{1 - GH}$.
+:::remember **G/(1 + GH), error 1/(1 + GH).**
 ```
 
 ```formula
@@ -88,6 +90,7 @@ A forward path $G(s) = \dfrac{10}{s + 1}$ has negative feedback $H = 0.5$. Find 
 $G = \dfrac{10}{s + 1}$, $H = 0.5$.
 :::find
 $C/R$ and its value at $s = 0$.
+:::idea Put in, then clear the small fractions.
 :::step Loop gain
 $GH = \dfrac{10}{s + 1}\times0.5 = \dfrac{5}{s + 1}$
 :::step $1 + GH$ over one denominator
@@ -99,6 +102,7 @@ $\dfrac{10}{6} = 1.67$
 :::answer
 $\ans{\dfrac{C}{R} = \dfrac{10}{s + 6}}$, DC gain $\ans{1.67}$.
 Shortcut for the DC gain: $\dfrac{G(0)}{1 + G(0)H} = \dfrac{10}{1 + 5} = 1.67$ ✓. Notice the pole moved from $-1$ to $-6$: the closed loop is 6 times faster (topic 6).
+:::remember **DC short cut: G(0)/(1 + G(0)H).**
 ```
 
 ## Moving summing points and take-off points
@@ -169,6 +173,7 @@ In the diagram, $R$ goes through a summing point (+), block $G_1$, a second summ
 Forward $G_1G_2G_3$; loop through $H_2$: $G_2G_3H_2$; loop through $H_1$: $G_1G_2H_1$.
 :::find
 $C/R$.
+:::idea If two loops overlap, move one take-off point first.
 :::step The loops overlap ($G_2$ is in both), so move the $H_1$ take-off point from before $G_3$ to after it (Move 4: add $1/G_3$).
 feedback path 1 becomes $\dfrac{H_1}{G_3}$, taken from $C$
 :::step Close the inner loop ($G_2G_3$ with $H_2$).
@@ -184,6 +189,7 @@ $\dfrac{C}{R} = \dfrac{G_1G_2G_3}{1 + G_2G_3H_2 + G_1G_2H_1}$
 :::answer
 $\ans{\dfrac{C}{R} = \dfrac{G_1G_2G_3}{1 + G_1G_2H_1 + G_2G_3H_2}}$
 **Pattern to recognise:** forward product over (1 + sum of the loop gains) when every loop touches every other loop and the forward path. Mason's formula (next topic) gives this in one line.
+:::remember **Touching loops: 1 + sum of the loop gains.**
 ```
 
 The diagram, and the same reduction drawn step by step:
@@ -206,6 +212,7 @@ Find $C/R$ for the diagram above.
 First summing point: $E = R - C$. Second summing point: $C = \dfrac{E}{s} + 2R$.
 :::find
 $C/R$.
+:::idea Write one equation for each summing point; that is always safe.
 :::step Put $E$ into the second equation
 $C = \dfrac{R - C}{s} + 2R$
 :::step Multiply every term by $s$
@@ -216,6 +223,7 @@ $C(s + 1) = R(1 + 2s)$
 :::answer
 $\ans{\dfrac{C}{R} = \dfrac{2s + 1}{s + 1}}$
 Sense checks: DC gain $= \frac11 = 1$ (the integrator inside the loop forces $C = R$ in steady state). At very high frequency $\frac{2s}{s} = 2$: only the feed-forward gain 2 gets through, since $\frac1s$ has died out ✓.
+:::remember **A direct path adds on top.**
 ```
 
 ```example Worked example 5: a loop inside a loop, with numbers
@@ -224,6 +232,7 @@ An inner loop has forward $\dfrac1s$ and negative feedback 3. It is in series wi
 Inner: $G = \dfrac1s$, $H = 3$. Series gain 5. Outer $H = 1$.
 :::find
 $C/R$.
+:::idea From the inside to the outside.
 :::step Inner loop
 $\dfrac{1/s}{1 + 3/s} = \dfrac{1}{s + 3}$
 :::step Series with 5
@@ -234,6 +243,7 @@ $\dfrac{5/(s + 3)}{1 + 5/(s + 3)}$
 $\dfrac{5}{s + 3 + 5} = \dfrac{5}{s + 8}$
 :::answer
 $\ans{\dfrac{C}{R} = \dfrac{5}{s + 8}}$. Close inner loops first; each loop just adds its loop gain into the denominator.
+:::remember **Each loop adds its gain to the bottom.**
 ```
 
 ## Several inputs: superposition
@@ -258,6 +268,7 @@ $G_1 = 10$ (a controller), $G_2 = \dfrac{1}{s + 1}$ (a plant). A unit step distu
 $G_1 = 10$, $G_2 = \dfrac{1}{s + 1}$, $D$ = unit step.
 :::find
 Steady-state effect of $D$ on $C$.
+:::idea Only what lies between disturbance and output stands on top.
 :::step Without feedback, $D$ passes through $G_2$ alone; its DC gain:
 $G_2(0) = 1$, so $C$ changes by 1
 :::step With feedback: DC value of $\dfrac{G_2}{1 + G_1G_2}$
@@ -265,6 +276,7 @@ $\dfrac{1}{1 + 10\times1} = \dfrac{1}{11} = 0.091$
 :::answer
 Without feedback the disturbance moves the output by 1; with feedback only by $\ans{0.091}$.
 A larger $G_1$ (the part **before** the disturbance) shrinks it further: this is disturbance rejection (topic 6).
+:::remember **C/D = G₂/(1 + G₁G₂).** A strong controller presses it down.
 ```
 
 ## How the exam asks it

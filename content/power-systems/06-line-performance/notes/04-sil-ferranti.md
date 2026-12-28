@@ -59,12 +59,14 @@ At SIL:
 400 kV line, $Z_c = 400\ \Omega$.
 :::find
 SIL.
+:::idea At this load the line makes as much reactive power as it uses, and the voltage stays flat.
 :::step $V_L^2$ in kV²
 $400\times400 = 160000$
 :::step Divide by $Z_c$
 $160000/400 = 400$
 :::answer
 SIL = 400 MW.
+:::remember **SIL = V²/Z_c.**
 ```
 
 ```formula
@@ -131,12 +133,14 @@ So the load-carrying capability of a long AC line is set mainly by **stability**
 A line has maximum power transfer $P$ at 800 kV. It is run at 400 kV with $X$ unchanged.
 :::find
 New maximum power.
+:::idea Both end voltages are halved, and they multiply.
 :::step $P_{max} = V_SV_R/X$, and both voltages are halved
 $P_{max} \propto V^2$
 :::step Ratio $= (400/800)^2$
 $(1/2)^2 = 1/4$
 :::answer
 $P/4$.
+:::remember **P_max ∝ V².**
 ```
 
 ### Ways to raise the power limit
@@ -153,6 +157,7 @@ Every method attacks the formula $P_{max} = V_SV_R/X$:
 A 500 MW power station, 300 km from the load centre.
 :::find
 Which line suits best?
+:::idea Compare the power with what one circuit can do, then ask what happens if it fails.
 :::step SIL of one 400 kV circuit
 $400$ MW (from the table)
 :::step At 300 km a line can carry roughly 1.3 to 1.4 SIL (loadability curve)
@@ -163,6 +168,7 @@ not reliable enough
 each carries 250 MW normally; if one trips, the other can carry the full 500 MW
 :::answer
 A **400 kV double-circuit** line. A 220 kV line (SIL about 121 MW) would need many circuits; 765 kV (SIL about 1460 MW) would be far bigger than needed for 500 MW.
+:::remember **A big station needs two circuits.**
 ```
 
 ## The Ferranti effect
@@ -208,6 +214,7 @@ The rise grows with the **square of the length** and with **frequency squared**.
 Overhead line at 50 Hz, wavelength 6000 km, length 300 km.
 :::find
 Approximate Ferranti rise.
+:::idea The angle of the line in radians, squared and halved.
 :::step $\beta$ in degrees per km ($360^\circ$ per $6000$ km)
 $0.06^\circ$/km
 :::step $\beta\ell = 0.06\times300$
@@ -218,6 +225,7 @@ $0.314$ rad
 $0.314^2/2 = 0.0987/2 = 0.049$
 :::answer
 About 5 % rise (it agrees with 400 → 420.6 kV in topic 3). At 600 km it would be about four times larger (about 20 %).
+:::remember **Rise ≈ (βl)²/2: 5 % at 300 km, 20 % at 600 km.**
 ```
 
 ### The cure: shunt reactors

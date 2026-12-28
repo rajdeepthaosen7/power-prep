@@ -51,22 +51,26 @@ A generator uses Idea 1. A motor uses Idea 2. And as we will see at the end of t
 A conductor of active length $\given{0.25\ \text{m}}$ moves at $\given{20\ \text{m/s}}$ across a field of $\given{0.8\ \text{T}}$. Find the emf induced in it.
 :::given $B = 0.8$ T, $l = 0.25$ m, $v = 20$ m/s
 :::find the emf $\find{e}$
+:::idea Each conductor sweeps across the field and gets a small voltage. A machine puts hundreds of them in a row.
 :::step Multiply $B$ by $l$. $\fx{e = Blv}$
 $0.8 \times 0.25 = 0.2$
 :::step Multiply by $v$.
 $0.2 \times 20 = 4$ V
 :::answer $\ans{e = 4\ \text{V}}$ in one conductor. Sense check: flux cut per second $= 0.8\ \text{T} \times (0.25 \times 20)\ \text{m}^2 = 4$ Wb/s, and 1 Wb/s is 1 V ✓. A real armature joins hundreds of such conductors in series to get hundreds of volts.
+:::remember **e = Blv.**
 ```
 
 ```example Worked example 2: force on a conductor
 The conductor of Worked example 1 ($\given{B = 0.8\ \text{T}}$, $\given{l = 0.25\ \text{m}}$) now carries $\given{50\ \text{A}}$. Find the force on it.
 :::given $B = 0.8$ T, $l = 0.25$ m, $I = 50$ A
 :::find the force $\find{F}$
+:::idea The same conductor with a current is pushed. So the same machine is generator and motor.
 :::step Multiply $B$ by $I$. $\fx{F = BIl}$
 $0.8 \times 50 = 40$
 :::step Multiply by $l$.
 $40 \times 0.25 = 10$ N
 :::answer $\ans{F = 10\ \text{N}}$ on each conductor (about the weight of 1 kg). Hundreds of conductors, each pushed at some radius from the shaft, add up to the motor's torque.
+:::remember **F = BIl.**
 ```
 
 ## From one wire to a coil: the emf is AC
@@ -95,6 +99,7 @@ So the emf **inside every armature coil is alternating (AC)**: it goes $0 \to + 
 A single-turn coil has sides of active length $\given{0.2\ \text{m}}$, each moving at $\given{15\ \text{m/s}}$ in a uniform field of $\given{0.5\ \text{T}}$. Find the coil emf at $\given{\theta = 30°}$ and at $\given{\theta = 90°}$.
 :::given $B = 0.5$ T, $l = 0.2$ m, $v = 15$ m/s
 :::find $\find{e}$ at 30° and at 90°
+:::idea The coil has two sides, and their voltages add. Only the part of the speed across the lines counts, so it goes up and down like a sine.
 :::step One side at full speed across the field. $\fx{Blv}$
 $0.5 \times 0.2 = 0.1$
 $0.1 \times 15 = 1.5$ V
@@ -105,6 +110,7 @@ $3 \times 0.5 = 1.5$ V
 :::step At 90°, $\sin 90° = 1$.
 $3 \times 1 = 3$ V
 :::answer $\ans{1.5\ \text{V at } 30°;\ 3\ \text{V at } 90°}$. At 0° and 180° it is 0 V, and at 270° it is −3 V. That is AC.
+:::remember **Inside every DC machine there is AC.**
 ```
 
 How then does a DC machine give DC at its terminals? With one clever part: the **commutator**.
@@ -150,6 +156,7 @@ $P$ = number of poles, $N$ = speed in rpm. This is the frequency of the AC insid
 A $\given{6}$-pole DC generator runs at $\given{1000\ \text{rpm}}$. How many times a second does the emf in one armature conductor complete a cycle?
 :::given $P = 6$, $N = 1000$ rpm
 :::find $\find{f}$
+:::idea Passing one pair of poles is one full cycle. Three pairs, three cycles in each turn.
 :::step Pairs of poles.
 $6 \div 2 = 3$ cycles per revolution
 :::step Revolutions per second.
@@ -157,6 +164,7 @@ $1000 \div 60 = 16.67$
 :::step Multiply. $\fx{f = PN/120}$
 $3 \times 16.67 = 50$ Hz
 :::answer $\ans{f = 50\ \text{Hz}}$, the same as the mains. Check: $6 \times 1000 / 120 = 50$ ✓. The armature core iron is magnetised back and forth at this frequency too, which is why it must be laminated (below).
+:::remember **f = PN/120.**
 ```
 
 ```remember

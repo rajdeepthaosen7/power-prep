@@ -35,6 +35,7 @@ Iron and mechanical losses together are called **stray losses** or **rotational 
 At $\given{1000\ \text{rpm}}$, a DC machine's hysteresis loss is $\given{300\ \text{W}}$ and its eddy-current loss is $\given{200\ \text{W}}$. Find the iron loss at $\given{1500\ \text{rpm}}$ with the same flux.
 :::given $N_1 = 1000$ rpm, $P_{h1} = 300$ W, $P_{e1} = 200$ W, $N_2 = 1500$ rpm
 :::find total iron loss at 1500 rpm
+:::idea The armature iron sees more reversals per second at higher speed.
 :::step Speed ratio (frequency goes with speed).
 $1500 \div 1000 = 1.5$
 :::step Hysteresis goes with $f$.
@@ -45,6 +46,7 @@ $200 \times 2.25 = 450$ W
 :::step Add.
 $450 + 450 = 900$ W
 :::answer $\ans{900\ \text{W}}$, up from 500 W. A 50 % rise in speed almost doubles the iron loss, because the eddy part grows with the square.
+:::remember **Hysteresis ∝ N, eddy ∝ N².**
 ```
 
 ## Power flow: generator and motor
@@ -72,6 +74,7 @@ Use the second form for a generator (you know the output) and the third for a mo
 A $\given{220\ \text{V}}$ shunt generator supplies $\given{100\ \text{A}}$. $R_a = \given{0.05\ \Omega}$, $R_{sh} = \given{110\ \Omega}$. Iron and mechanical losses are $\given{800\ \text{W}}$. Find the efficiency.
 :::given $V = 220$ V, $I_L = 100$ A, $R_a = 0.05\ \Omega$, $R_{sh} = 110\ \Omega$, stray loss $= 800$ W
 :::find $\find{\eta}$
+:::idea List the losses one by one: armature, field, the rest. Then output over output plus losses.
 :::step Output.
 $220 \times 100 = 22{,}000$ W
 :::step Field current.
@@ -89,6 +92,7 @@ $520.2 + 440 + 800 = 1760.2$ W
 $22{,}000 + 1760.2 = 23{,}760.2$
 $22{,}000 \div 23{,}760.2 = 0.926$
 :::answer $\ans{\eta \approx 92.6\ \%}$
+:::remember **η = out/(out + losses).** The armature carries I_L + I_sh.
 ```
 
 ## When is efficiency the highest?
@@ -130,6 +134,7 @@ This same rule appears for transformers (copper loss = iron loss). Learn it once
 A $\given{220\ \text{V}}$ DC generator has $R_a = \given{0.1\ \Omega}$ and constant losses of $\given{640\ \text{W}}$. At what armature current is its efficiency the highest, and what is that efficiency? (Take $I_L \approx I_a$.)
 :::given $V = 220$ V, $R_a = 0.1\ \Omega$, $W_c = 640$ W
 :::find $\find{I_a}$ for maximum efficiency, and $\find{\eta_{max}}$
+:::idea Losses that stay and losses that grow with I². The best point is where both are equal.
 :::step Set copper loss equal to constant loss. $\fx{I_a^2R_a = W_c}$
 $I_a^2 \times 0.1 = 640$
 :::step Divide.
@@ -144,6 +149,7 @@ $2 \times 640 = 1280$ W
 $17{,}600 + 1280 = 18{,}880$
 $17{,}600 \div 18{,}880 = 0.932$
 :::answer $\ans{I_a = 80\ \text{A},\ \eta_{max} \approx 93.2\ \%}$
+:::remember **I_a²R_a = constant losses.**
 ```
 
 ## Testing: how efficiency is found without loading the machine
@@ -179,6 +185,7 @@ Generator: $I_a = I + I_{sh}$, $\;\eta = \dfrac{VI}{VI + W_c + I_a^2R_a}$
 A $\given{250\ \text{V}}$ shunt machine takes $\given{4\ \text{A}}$ on no load at rated speed. $R_{sh} = \given{250\ \Omega}$, $R_a = \given{0.5\ \Omega}$. Find its efficiency when the line current is $\given{40\ \text{A}}$, (a) as a motor, (b) as a generator.
 :::given $V = 250$ V, $I_0 = 4$ A, $R_{sh} = 250\ \Omega$, $R_a = 0.5\ \Omega$, $I = 40$ A
 :::find $\find{\eta}$ as motor and as generator
+:::idea Run it empty and what goes in is the constant loss (after a small copper part). Then calculate any load.
 :::step Field current.
 $250 \div 250 = 1$ A
 :::step No-load armature current.
@@ -203,6 +210,7 @@ $41^2 = 1681$; $1681 \times 0.5 = 840.5$ W
 $995.5 + 840.5 = 1836$ W
 $10{,}000 \div (10{,}000 + 1836) = 10{,}000 \div 11{,}836 = 0.845$
 :::answer Motor $\ans{\eta \approx 82.4\ \%}$; generator $\ans{\eta \approx 84.5\ \%}$. The same machine at the same line current is a little more efficient as a generator here, because its losses are counted against a fixed output instead of a fixed input.
+:::remember **Swinburne: no loading needed.** Motor I − I_sh, generator I + I_sh.
 ```
 
 ```remember
@@ -235,6 +243,7 @@ $I_1$ = current from the supply (losses only), $I_2$ = generator output current.
 In a Hopkinson's test on two identical shunt machines at $\given{230\ \text{V}}$, the generator delivers $\given{60\ \text{A}}$ and the supply gives $\given{12\ \text{A}}$. Neglecting field currents, find the efficiency of each machine.
 :::given $V = 230$ V, $I_2 = 60$ A, $I_1 = 12$ A
 :::find $\find{\eta}$
+:::idea The generator feeds the motor, and the motor turns the generator. The supply only covers the losses.
 :::step Motor input current.
 $60 + 12 = 72$ A
 :::step Ratio. $\fx{I_2/(I_1 + I_2)}$
@@ -242,6 +251,7 @@ $60 \div 72 = 0.8333$
 :::step Square root.
 $\sqrt{0.8333} = 0.9129$
 :::answer $\ans{\eta \approx 91.3\ \%}$ each. The supply gave only $230 \times 12 = 2.76$ kW, while the machines were running at about $230 \times 72 = 16.6$ kW: a full-load test for the cost of the losses.
+:::remember **η = √(I₂/(I₁ + I₂)).**
 ```
 
 ```remember

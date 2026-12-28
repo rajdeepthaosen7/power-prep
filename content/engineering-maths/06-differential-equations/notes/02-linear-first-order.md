@@ -18,34 +18,42 @@ A first-order linear equation can always be solved by one trick: multiply by the
 Solve $\dfrac{dy}{dx} + y = 1$ with $y(0) = 0$.
 :::given $P = 1$, $Q = 1$, IF $= e^x$
 :::find $y(x)$
+:::idea Multiply by a factor that makes the left side one single derivative.
 :::step $ye^x = \int e^x\,dx + C = e^x + C$, so $y = 1 + Ce^{-x}$.
 $y(0) = 1 + C = 0$, so $C = -1$.
 :::answer $\ans{y = 1 - e^{-x}}$
+:::remember **Factor e^(∫P dx).** This is the RC charging curve.
 ```
 
 ```example Worked example 2: the product shortcut
 Solve $x\dfrac{dy}{dx} + y = x^2$ with $y(1) = 1$, for $x > 0$.
 :::given the left side is $\dfrac{d}{dx}(xy)$
 :::find $y(x)$
+:::idea Sometimes it already is a product.
 :::step $xy = \dfrac{x^3}{3} + C$. At $x = 1$: $1 = \tfrac13 + C$, so $C = \tfrac23$.
 :::answer $\ans{y = \dfrac{x^2}{3} + \dfrac{2}{3x}}$
+:::remember **xy′ + y = (xy)′.**
 ```
 
 ```example Worked example 3: a ramp input
 Solve $\dfrac{dy}{dx} + 2y = 4x$ with $y(0) = 0$.
 :::given IF $= e^{2x}$
 :::find $y(x)$
+:::idea After a ramp the output follows as a ramp, a little behind.
 :::step $ye^{2x} = \int 4x\,e^{2x}\,dx = (2x - 1)e^{2x} + C$ (by parts).
 $y = 2x - 1 + Ce^{-2x}$; $y(0) = -1 + C = 0$, so $C = 1$.
 :::answer $\ans{y = 2x - 1 + e^{-2x}}$. Check: $y' + 2y = 2 - 2e^{-2x} + 4x - 2 + 2e^{-2x} = 4x$.
+:::remember **y = 2x − 1 + e^(−2x).**
 ```
 
 ```example Worked example 4: decay, forwards and backwards
 A voltage obeys $\dfrac{dv}{dt} + 0.5v = 0$ with $v(0) = 10$. Find $v(2)$ and $v(-2)$.
 :::given $v(t) = 10e^{-0.5t}$
 :::find both values
+:::idea Forward it dies, backward it was larger.
 :::step $v(2) = 10e^{-1} = 3.68$. $v(-2) = 10e^{1} = 27.18$.
 :::answer $\ans{3.68 \text{ and } 27.18}$. Going back in time, a decaying quantity was **larger**.
+:::remember **e^(−0.5t): t = −2 → e⁺¹.**
 ```
 
 ## Where a unique solution exists
@@ -61,8 +69,10 @@ A voltage obeys $\dfrac{dv}{dt} + 0.5v = 0$ with $v(0) = 10$. Find $v(2)$ and $v
 On which interval is $(x^2 - 4)\dfrac{dy}{dx} + xy = 1$, $y(1) = 0$, sure to have a unique solution?
 :::given divide by $x^2 - 4$: $P = \dfrac{x}{x^2 - 4}$, $Q = \dfrac{1}{x^2 - 4}$
 :::find the break points and the piece holding $x_0 = 1$
+:::idea Bring it to the plain form, and look where it breaks.
 :::step $P$ and $Q$ break at $x = \pm 2$. The start point $1$ lies between them.
 :::answer $\ans{-2 < x < 2}$, or any open interval inside it that contains 1.
+:::remember **The piece between the breaks that holds the start.**
 ```
 
 ```remember

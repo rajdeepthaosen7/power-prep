@@ -88,6 +88,7 @@ $v(t) = V_m\sin(\omega t + \theta)$, $\omega = 2\pi f$, $T = 1/f$.
 230 V, 50 Hz mains.
 :::given $\given{V = 230\ \text{V (rms)}},\ \given{f = 50\ \text{Hz}}$
 :::find $\find{V_m}$, $\find{V_{avg}}$, $\find{\omega}$
+:::idea 230 V is the heating value. The wire really goes up to 325 V, 50 times a second.
 :::step Peak $= \sqrt2\times$ rms
 $V_m = 1.414\times230 = 325\ \text{V}$
 :::step Half-cycle average $= 0.637\times$ peak
@@ -95,6 +96,7 @@ $V_{avg} = 0.637\times325 = 207\ \text{V}$
 :::step Angular frequency
 $\omega = 2\times3.1416\times50 = 314\ \text{rad/s}$
 :::answer $\ans{V_m = 325\ \text{V},\ V_{avg} = 207\ \text{V},\ \omega = 314\ \text{rad/s}}$. Sense check: $207/230 = 0.9$, the average-to-rms ratio ✓.
+:::remember **Peak = 1.414 · rms, mean = 0.9 · rms.**
 ```
 
 ## The rotating arrow: where phasors come from
@@ -148,6 +150,7 @@ Multiply: lengths multiply, angles add. Divide: lengths divide, angles subtract.
 ```example Writing a current phasor (GATE 2011)
 :::given $\given{v = 100\sqrt2\cos(100\pi t)}$ V (reference), $\given{i = 10\sqrt2\sin(100\pi t + 45^\circ)}$ A
 :::find The current phasor $\find{\mathbf I}$
+:::idea Angles can only be compared if both are cosines (or both sines). A sine is a cosine that comes 90° later.
 :::step Voltage is a cosine, so turn the current into a cosine: $\sin x = \cos(x - 90^\circ)$
 $\sin(100\pi t + 45^\circ) = \cos(100\pi t + 45^\circ - 90^\circ)$
 :::step Simplify the angle
@@ -155,12 +158,14 @@ $\cos(100\pi t - 45^\circ)$
 :::step RMS magnitude $=$ peak $\div\sqrt2$
 $10\sqrt2/\sqrt2 = 10\ \text{A}$
 :::answer $\ans{\mathbf I = 10\angle-45^\circ\ \text{A}}$. The current lags the voltage by 45°, so the load is R–L. Trap: forgetting the −90° gives $+45^\circ$; forgetting rms gives $10\sqrt2$.
+:::remember **sin x = cos(x − 90°). Phasor length = rms.**
 ```
 
 ```example Adding two voltages with arrows
 Two voltages in series: $v_1 = 100\sqrt2\cos\omega t$ and $v_2 = 100\sqrt2\cos(\omega t - 90^\circ)$.
 :::given $\given{\mathbf V_1 = 100\angle0^\circ}$, $\given{\mathbf V_2 = 100\angle-90^\circ}$ (rms)
 :::find The total $\find{v = v_1 + v_2}$
+:::idea Two swings that are not in step do not add like numbers, but like two walks: 100 m east, then 100 m south.
 :::step Rectangular form of each
 $\mathbf V_1 = 100 + j0, \quad \mathbf V_2 = 0 - j100$
 :::step Add across parts and up parts
@@ -172,6 +177,7 @@ $\tan^{-1}(-100/100) = -45^\circ$
 :::step Back to time: peak $= 141.4\times\sqrt2$
 $v = 200\cos(\omega t - 45^\circ)\ \text{V}$
 :::answer $\ans{\mathbf V = 141.4\angle-45^\circ\ \text{V}}$. A meter on the pair reads 141.4 V, **not** 100 + 100 = 200 V: the two are 90° apart.
+:::remember **Add as arrows, not as numbers.**
 ```
 
 ## Why $d/dt$ becomes $j\omega$
@@ -236,11 +242,13 @@ Series: $Z = Z_1 + Z_2 + \ldots$; parallel: $\dfrac1Z = \dfrac1{Z_1} + \dfrac1{Z
 A capacitor offers 5 Ω at 50 Hz. The frequency is lowered to 25 Hz.
 :::given $\given{X_{C1} = 5\ \Omega}$ at $\given{f_1 = 50\ \text{Hz}}$; $\given{f_2 = 25\ \text{Hz}}$
 :::find $\find{X_{C2}}$
+:::idea A capacitor opposes less the faster things change. Half the frequency: twice the opposition.
 :::step $X_C = 1/(2\pi fC)$, so $X_C\times f$ stays the same
 $X_{C2} = X_{C1}\times\dfrac{f_1}{f_2}$
 :::step Put in numbers
 $X_{C2} = 5\times\dfrac{50}{25} = 5\times2$
 :::answer $\ans{X_{C2} = 10\ \Omega}$. Lower frequency, slower change, less current, more opposition ✓. Trap: an inductor would go the other way (2.5 Ω).
+:::remember **X_C ∝ 1/f, X_L ∝ f.**
 ```
 
 ## Series and parallel impedances; admittance
@@ -273,6 +281,7 @@ $G = 1/R$ only when $X = 0$.
 A coil has $\mathbf Z = 3 + j4\ \Omega$.
 :::given $\given{R = 3\ \Omega},\ \given{X = 4\ \Omega}$
 :::find $\find{\mathbf Y = G + jB}$
+:::idea Admittance is "how easily". Turn the complex number over: top and bottom times the conjugate; the sign of j changes.
 :::step $R^2 + X^2$
 $9 + 16 = 25$
 :::step $G = R/25$
@@ -280,12 +289,14 @@ $3/25 = 0.12\ \text{S}$
 :::step $B = -X/25$
 $-4/25 = -0.16\ \text{S}$
 :::answer $\ans{\mathbf Y = 0.12 - j0.16\ \text{S}}$. Check: $|\mathbf Y| = \sqrt{0.0144 + 0.0256} = 0.2 = 1/|\mathbf Z| = 1/5$ ✓. Note $G = 0.12 \ne 1/3$.
+:::remember **Y = (R − jX)/|Z|².** So G is not simply 1/R.
 ```
 
 ```example Total impedance from branch currents (APDCL 2023)
 A voltage $(3 + j4)$ V is applied across two parallel impedances. The branch currents are $(1 + j1)$ A and $(0.2 - j0.6)$ A.
 :::given $\given{\mathbf V = 3 + j4\ \text{V}}$, $\given{\mathbf I_1 = 1 + j1}$, $\given{\mathbf I_2 = 0.2 - j0.6}$ A
 :::find Total impedance $\find{\mathbf Z}$
+:::idea Side by side the branch currents add. Then Z is just total voltage over total current, as with DC, only with arrows.
 :::step KCL: add the branch currents (across parts, then up parts)
 $\mathbf I = (1 + 0.2) + j(1 - 0.6) = 1.2 + j0.4\ \text{A}$
 :::step $\mathbf Z = \mathbf V/\mathbf I$: multiply top and bottom by the conjugate $1.2 - j0.4$
@@ -299,6 +310,7 @@ $5.2 + j3.6$
 :::step Divide by 1.6
 $3.25 + j2.25\ \Omega$
 :::answer $\ans{\mathbf Z = 3.25 + j2.25\ \Omega}$. Sense check: $|\mathbf V| = 5$ V, $|\mathbf I| = 1.265$ A, $5/1.265 = 3.95$, and $\sqrt{3.25^2 + 2.25^2} = 3.95$ ✓. Trap: adding the impedances of the branches instead of their currents.
+:::remember **Divide: multiply by the conjugate below.**
 ```
 
 ## Phasor diagrams of RL, RC and RLC circuits
@@ -331,6 +343,7 @@ Voltages across R and C (or L) do **not** add arithmetically: they are 90° apar
 A series circuit has $R = 30\ \Omega$, $X_L = 80\ \Omega$, $X_C = 40\ \Omega$ across a 100 V (rms) supply.
 :::given $\given{R = 30},\ \given{X_L = 80},\ \given{X_C = 40}\ \Omega$; $\given{V = 100\ \text{V}}$
 :::find $\find{I}$, the angle $\find{\phi}$, and the voltage across each part
+:::idea Coil and capacitor pull in opposite directions, so only their difference remains. With R it forms a right triangle.
 :::step Net reactance $X = X_L - X_C$
 $80 - 40 = 40\ \Omega$ (inductive)
 :::step $|\mathbf Z| = \sqrt{R^2 + X^2}$
@@ -346,12 +359,14 @@ $2\times80 = 160\ \text{V}$
 :::step $V_C = IX_C$
 $2\times40 = 80\ \text{V}$
 :::answer $\ans{I = 2\ \text{A lagging by } 53.13^\circ;\ V_R = 60,\ V_L = 160,\ V_C = 80\ \text{V}}$. Check with arrows: $\sqrt{60^2 + (160 - 80)^2} = \sqrt{3600 + 6400} = 100$ V ✓. The inductor has 160 V across it on a 100 V supply; adding the readings ($60 + 160 + 80 = 300$ V) is wrong.
+:::remember **Part voltages may exceed the supply: arrows.**
 ```
 
 ```example Capacitor loading a signal generator (GATE 2021)
 A generator with 50 Ω internal resistance gives 10 V peak-to-peak at 1 kHz on open circuit. A capacitor connected across its terminals brings this down to 8 V peak-to-peak. Find $C$.
 :::given $\given{R = 50\ \Omega}$, $\given{f = 1\ \text{kHz}}$, open-circuit $\given{10\ \text{V}}$, loaded $\given{8\ \text{V}}$ (both p-p)
 :::find $\find{C}$
+:::idea R and C stand at right angles, so the share is taken with Pythagoras, not with plain addition.
 :::step Picture: the 50 Ω and the capacitor form a divider; the capacitor voltage is the output. Ratio of sizes:
 $\dfrac{X_C}{|R - jX_C|} = \dfrac{8}{10} = 0.8$
 :::step $|R - jX_C| = \sqrt{50^2 + X_C^2}$ (arrows at right angles), so
@@ -365,6 +380,7 @@ $X_C^2 = 4444.4,\quad X_C = 66.67\ \Omega$
 :::step $C = \dfrac{1}{2\pi fX_C} = \dfrac{1}{2\times3.1416\times1000\times66.67}$
 $\dfrac{1}{418\,900} = 2.39\times10^{-6}\ \text{F}$
 :::answer $\ans{C = 2.39\ \mu\text{F}}$. Trap: an ordinary divider $X_C/(50 + X_C) = 0.8$ gives $X_C = 200\ \Omega$, which is wrong because R and C are 90° apart. Peak-to-peak or rms does not matter here: only the ratio is used.
+:::remember **|V_C|/V = X_C/√(R² + X_C²).**
 ```
 
 ## KCL, KVL, node, mesh and Thevenin with phasors
@@ -388,6 +404,7 @@ We now solve **one circuit with two methods**, so you can see they agree. A 10 V
 ```example Node voltage method
 :::given $\given{\mathbf V_s = 10\angle0^\circ\ \text{V}}$; $\given{2\ \Omega}$ series; $\given{-j4\ \Omega}$ and $\given{4\ \Omega}$ from node $a$ to the reference
 :::find The node voltage $\find{\mathbf V_a}$
+:::idea The same KCL as in DC, only the resistances are complex numbers. Clear the fractions, collect, divide.
 :::step KCL at node $a$: currents leaving through the three branches add to zero
 $\dfrac{\mathbf V_a - 10}{2} + \dfrac{\mathbf V_a}{-j4} + \dfrac{\mathbf V_a}{4} = 0$
 :::step Use $\dfrac{1}{-j} = j$, so $\dfrac{\mathbf V_a}{-j4} = \dfrac{j\mathbf V_a}{4}$; multiply every term by 4
@@ -401,6 +418,7 @@ $\mathbf V_a = 6 - j2\ \text{V}$
 :::step Polar form: $\sqrt{36 + 4}$, $\tan^{-1}(-2/6)$
 $6.32\angle-18.4^\circ\ \text{V}$
 :::answer $\ans{\mathbf V_a = 6 - j2 = 6.32\angle-18.4^\circ\ \text{V}}$. Sense check: smaller than 10 V and lagging a little, as a divider with a capacitor should be ✓.
+:::remember **1/(−j) = +j.**
 ```
 
 Suppose we want to study the **load** (the 4 Ω) for many values. Thevenin's theorem replaces everything else by one source $\mathbf V_{th}$ in series with one impedance $\mathbf Z_{th}$, exactly as in Chapter 4.
@@ -410,6 +428,7 @@ Suppose we want to study the **load** (the 4 Ω) for many values. Thevenin's the
 ```example Thevenin equivalent
 :::given The node-method circuit; the 4 Ω is the load
 :::find $\find{\mathbf V_{th}}$, $\find{\mathbf Z_{th}}$, then $\mathbf V_a$ again
+:::idea Cut out the load, find the open voltage and the impedance looking in, then put it back.
 :::step Remove the load. Open-circuit voltage = divider of 2 Ω and $-j4$
 $\mathbf V_{th} = 10\times\dfrac{-j4}{2 - j4}$
 :::step Multiply top and bottom by $2 + j4$; denominator $4 + 16 = 20$
@@ -427,6 +446,7 @@ $\text{top} = 179.2 + j25.6 - j89.6 + 12.8 = 192 - j64$
 :::step Divide by 32
 $\mathbf V_a = 6 - j2\ \text{V}$
 :::answer $\ans{\mathbf V_{th} = 8 - j4\ \text{V},\ \ \mathbf Z_{th} = 1.6 - j0.8\ \Omega}$, and $\mathbf V_a = 6 - j2$ V, the same as the node method ✓. Lesson 2 uses this Thevenin circuit for maximum power transfer.
+:::remember **AC Thevenin = DC Thevenin with Z.**
 ```
 
 Now a two-loop circuit for the mesh method. A 10 V source drives mesh 1 through 2 Ω; an inductor of $j2\ \Omega$ is shared by the two meshes; mesh 2 also has a capacitor of $-j2\ \Omega$ and a 2 Ω load.
@@ -436,6 +456,7 @@ Now a two-loop circuit for the mesh method. A 10 V source drives mesh 1 through 
 ```example Mesh current method
 :::given $\given{\mathbf V_s = 10\angle0^\circ}$ V; mesh 1: $\given{2\ \Omega}$ and shared $\given{j2\ \Omega}$; mesh 2: shared $\given{j2}$, $\given{-j2\ \Omega}$, $\given{2\ \Omega}$
 :::find Mesh currents $\find{\mathbf I_1}$, $\find{\mathbf I_2}$ (both clockwise)
+:::idea Two windows, two currents. The coil in the middle is shared, so its impedance goes with the difference.
 :::step KVL mesh 1: own impedances × $\mathbf I_1$, minus shared × $\mathbf I_2$
 $(2 + j2)\mathbf I_1 - j2\,\mathbf I_2 = 10$
 :::step KVL mesh 2 (no source): own impedances $j2 - j2 + 2 = 2$
@@ -449,6 +470,7 @@ $\mathbf I_1 = \dfrac{10(4 - j2)}{20} = 2 - j1\ \text{A}$
 :::step $\mathbf I_2 = j(2 - j1)$
 $\mathbf I_2 = j2 + 1 = 1 + j2\ \text{A}$
 :::answer $\ans{\mathbf I_1 = 2 - j1 = 2.24\angle-26.6^\circ\ \text{A},\ \ \mathbf I_2 = 1 + j2 = 2.24\angle63.4^\circ\ \text{A}}$. Check: the shared inductor carries $\mathbf I_1 - \mathbf I_2 = 1 - j3$, so its voltage is $j2(1 - j3) = 6 + j2$ V. The same voltage must push $\mathbf I_2$ through $2 - j2$: $(2 - j2)(1 + j2) = 2 + j4 - j2 + 4 = 6 + j2$ ✓.
+:::remember **Own Z plus, shared Z minus.**
 ```
 
 ```watchout

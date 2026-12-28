@@ -30,6 +30,7 @@ A source and three resistors are all connected between one long top wire and one
 One top wire, one bottom wire, four elements (V, R1, R2, R3) each joining the two wires.
 :::find
 The number of nodes, branches and meshes.
+:::idea A wire is one point, however long and bent. Colour each wire: the number of colours is the number of nodes.
 :::step Points joined by plain wire are one node: the whole top wire
 node 1
 :::step The whole bottom wire
@@ -41,6 +42,7 @@ $3$ meshes
 :::answer
 **2 nodes**, 4 branches, 3 meshes. The eight corners do not matter: a corner is not a node.
 Sense check: all four elements have the same two ends, so they are all in parallel. That is only possible if there are just two nodes ✓.
+:::remember **Corners are not nodes.**
 ```
 
 ## Kirchhoff's Current Law (KCL) in full
@@ -79,6 +81,7 @@ At a node: $i_1 = 2$ A (arrow in), $i_2 = 3$ A (arrow out), $i_3 = -4$ A (arrow 
 $\given{i_1 = 2}$ A in, $\given{i_2 = 3}$ A out, $\given{i_3 = -4}$ A in.
 :::find
 $\find{i_4}$ (arrow out), and the real direction of branch 4.
+:::idea Keep the arrows as drawn and put the numbers in with their signs. A minus in the answer only says: really the other way.
 :::step Sum of arrows in
 $2 + (-4) = -2$
 :::step Sum of arrows out
@@ -90,6 +93,7 @@ $i_4 = -2 - 3 = \ans{-5\text{ A}}$
 :::answer
 $i_4 = -5$ A. The real current in branch 4 is **5 A into** the node.
 Sense check with real directions: really in: 2 A (branch 1) + 5 A (branch 4) = 7 A. Really out: 3 A (branch 2) + 4 A (branch 3) = 7 A ✓.
+:::remember **Arrows stay, numbers carry the sign.**
 ```
 
 ### KCL for a closed surface (cut set)
@@ -111,6 +115,7 @@ Two networks are joined by only three wires. From network 1 to network 2, wire 1
 $\given{3}$ A and $\given{-1}$ A from left to right in two of the wires.
 :::find
 $\find{i_3}$, the current from left to right in the third wire.
+:::idea Put a bag round one network. Three wires cross it, and their sum must be zero.
 :::step Draw a boundary round network 1. Sum leaving = 0
 $3 + (-1) + i_3 = 0$
 :::step Add the known values
@@ -120,6 +125,7 @@ $i_3 = \ans{-2\text{ A}}$
 :::answer
 $i_3 = -2$ A from left to right, that is, **2 A from right to left**.
 Sense check: whatever goes into network 2 must come back out of it, so the three wires must add to zero ✓.
+:::remember **What goes in must come out.**
 ```
 
 The next example is a classic GATE idea. Look for it whenever two parts of a circuit are joined by only two or three paths.
@@ -130,6 +136,7 @@ Two networks are joined by only two paths. The top path is a 2 Ω resistor from 
 $\given{V_A - V_B = 6}$ V across the top $\given{2\ \Omega}$; bottom: $\given{1\ \Omega}$ in parallel with $\given{2}$ A (C to D).
 :::find
 $\find{V_C - V_D}$.
+:::idea Do not try to look inside the networks. Only two paths join them, so the current that goes over at the top must come back at the bottom.
 :::step Current in the top 2 Ω, from A to B (left to right)
 $6 / 2 = 3$ A
 :::step Boundary round the whole left network: 3 A leaves at the top, so 3 A must come back through the bottom pair, right to left
@@ -143,6 +150,7 @@ $V_C - V_D = \ans{-5\text{ V}}$
 :::answer
 $V_C - V_D = -5$ V. Nothing else inside either network (its sources and resistors) mattered.
 Sense check: net current across the cut: 3 A out at the top; at the bottom 5 A in through the 1 Ω and 2 A out through the source, net 3 A in ✓.
+:::remember **Cut the picture between the halves and use KCL.**
 ```
 
 ## Kirchhoff's Voltage Law (KVL) in full
@@ -186,6 +194,7 @@ One loop has a 24 V source and three resistors in series. The loop current is 2 
 Source $\given{24}$ V, drops $\given{10}$ V and $\given{6}$ V, current $\given{2}$ A.
 :::find
 The third drop $\find{V_3}$, and a check that power supplied = power used.
+:::idea The source lifts 24 V, the three resistors take it down again. Two drops are known; the rest is the third.
 :::step KVL: rises = drops
 $24 = 10 + 6 + V_3$
 :::step Add the known drops
@@ -201,6 +210,7 @@ $48$ W
 :::answer
 The third drop is **8 V**. Power check: 48 W supplied = 48 W used ✓.
 The power check is the energy form of KVL: multiply "24 = 10 + 6 + 8" by the common current 2 A and you get "48 = 20 + 12 + 16".
+:::remember **KVL times the current = power balance.**
 ```
 
 ### KVL along an open path (finding the voltage between two points)
@@ -215,12 +225,14 @@ Measured from ground, node a is at 12 V and node c is at −3 V.
 $\given{V_a = 12}$ V, $\given{V_c = -3}$ V (both from ground).
 :::find
 $\find{V_{ac}}$.
+:::idea Both heights are measured from the same ground. Subtract them, as with a hill and a cellar.
 :::step $V_{ac}$ means $V_a - V_c$
 $12 - (-3)$
 :::step Subtracting a negative adds
 $12 + 3 = \ans{15\text{ V}}$
 :::answer
 $V_{ac} = 15$ V: a is 15 V higher than c. Like heights: 12 m above sea level is 15 m above a point 3 m below sea level ✓.
+:::remember **V_ac = V_a − V_c.**
 ```
 
 ```example Walking from B to A
@@ -229,6 +241,7 @@ From B to A the path has: a 5 V source, crossed from its − to its + terminal; 
 Source $\given{5}$ V (− to +), resistor $\given{2\ \Omega}$ carrying $\given{1}$ A from A to B.
 :::find
 $\find{V_A - V_B}$.
+:::idea Walk from B to A and note each climb. Through the source from − to +: up. Against the current in a resistor: up too, since current runs downhill.
 :::step The source, − to +: a rise
 $+5$ V
 :::step In the resistor, current flows from A to B, so A is its + end. Walking from B to A goes from − to +: a rise of $IR$
@@ -237,6 +250,7 @@ $+1\times2 = +2$ V
 $5 + 2 = \ans{7\text{ V}}$
 :::answer
 $V_A - V_B = 7$ V. Sense check: current flows from A to B through the resistor, so A must be the higher point ✓.
+:::remember **Against the current: +IR. With it: −IR.**
 ```
 
 ## How many independent equations?
@@ -266,6 +280,7 @@ A connected circuit has 6 branches and 4 nodes.
 $\given{b = 6}$, $\given{n = 4}$.
 :::find
 The number of independent KCL and KVL equations.
+:::idea A tree that joins all nodes uses n − 1 branches: so many node rules. Each further branch closes one new loop: so many loop rules.
 :::step KCL: $n - 1$
 $4 - 1 = \ans{3}$
 :::step KVL: $b - n + 1$
@@ -274,6 +289,7 @@ $6 - 4 + 1 = \ans{3}$
 $12 = 2\times6$ ✓
 :::answer
 3 KCL and 3 KVL equations. The total, 12, matches the 12 unknowns (6 currents and 6 voltages).
+:::remember **KCL n − 1, KVL b − n + 1.**
 ```
 
 ## Ideal sources and the two laws
@@ -291,6 +307,7 @@ One loop carries a clockwise current $i$. Walking clockwise you meet: a 12 V sou
 $\given{12}$ V rise, $\given{4\ \Omega}$, dependent rise $\given{2V_o}$, $\given{4}$ V drop, $\given{6\ \Omega}$ with $V_o$.
 :::find
 $\find{i}$ and $\find{V_o}$.
+:::idea First write the controller with the loop current ($V_o = 6i$). Then the loop has only one unknown.
 :::step Express $V_o$ through $i$: current enters the + end of the 6 Ω, so
 $V_o = 6i$
 :::step KVL clockwise (rises +, drops −)
@@ -310,6 +327,7 @@ $V_o = 6\times(-4) = \ans{-24\text{ V}}$
 :::answer
 $i = -4$ A: the current is really **4 A anticlockwise**. A negative answer is not an error; it just means the current flows against the chosen arrow.
 Check with KVL as rises = drops: rises $12 + 2V_o = 12 - 48 = -36$; drops $4i + 4 + 6i = -16 + 4 - 24 = -36$ ✓.
+:::remember **Dependent source: replace the controller first.** A minus: it runs the other way.
 ```
 
 ## Power balance as a check

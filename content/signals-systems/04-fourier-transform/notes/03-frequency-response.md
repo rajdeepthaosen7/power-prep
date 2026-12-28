@@ -85,6 +85,7 @@ Reason it out at the two ends. At DC ($\omega = 0$) the capacitor is an open cir
 $R = 1$ kΩ, $C = 1$ µF; input $x(t) = 10\cos(1000t)$ V.
 :::find
 The steady-state output.
+:::idea At the corner frequency: 0.707 and 45° late.
 :::step $RC = 1000\times10^{-6}$
 $0.001$ s, so $\omega_c = 1000$ rad/s
 :::step $\omega/\omega_c = 1000/1000$
@@ -97,6 +98,7 @@ $-45^\circ$
 $7.07$ V
 :::answer
 $y(t) = 7.07\cos(1000t - 45^\circ)$ V. Same frequency, smaller and later, exactly as the frequency-response rule says.
+:::remember **ω_c = 1/RC.**
 ```
 
 ```example Smoothing a ripple
@@ -104,6 +106,7 @@ $y(t) = 7.07\cos(1000t - 45^\circ)$ V. Same frequency, smaller and later, exactl
 The same filter ($\omega_c = 1000$ rad/s); input $x(t) = 5 + 5\cos(10\,000\,t)$ V (a DC level with a ripple on it).
 :::find
 The output.
+:::idea DC goes through, the ripple hardly.
 :::step DC part: $|H(0)| = 1$, phase 0
 $5$ V passes unchanged
 :::step Ripple: $\omega/\omega_c = 10\,000/1000$
@@ -116,6 +119,7 @@ $0.497$ V
 $-84.3^\circ$
 :::answer
 $y(t) = 5 + 0.497\cos(10\,000t - 84.3^\circ)$ V. The DC is kept and the ripple is cut about 10 times: this is how a smoothing filter works.
+:::remember **Ten times above the corner: about a tenth.**
 ```
 
 ## Ideal filters
@@ -139,12 +143,14 @@ Each one can be built from the ideal low-pass. A high-pass is "everything minus 
 An ideal low-pass filter with gain 1 for $|\omega| \le 200\pi$ rad/s and 0 outside.
 :::find
 $h(0)$.
+:::idea The value at zero is the box's area over 2π.
 :::step Box spectrum of half-width $W = 200\pi$ ↔ (topic 1)
 $h(t) = \dfrac{\sin(200\pi t)}{\pi t}$
 :::step At $t = 0$: $h(0) = W/\pi$ (area of box ÷ $2\pi$)
 $\dfrac{200\pi}{\pi}$
 :::answer
 $h(0) = 200$. Check: the box has area $2\times200\pi = 400\pi$, and $400\pi/2\pi = 200$ ✓.
+:::remember **h(0) = W/π.**
 ```
 
 ```example Which tones get through a band-pass?
@@ -152,6 +158,7 @@ $h(0) = 200$. Check: the box has area $2\times200\pi = 400\pi$, and $400\pi/2\pi
 A filter has $h(t) = \dfrac{2\sin(10\pi t)}{\pi t}\cos(40\pi t)$. Input: $x(t) = \sin(10\pi t) + \sin(36\pi t) + \cos(44\pi t) + \cos(70\pi t)$.
 :::find
 The output.
+:::idea The cosine moves the low-pass box up to its own frequency.
 :::step $\dfrac{\sin(10\pi t)}{\pi t}$ ↔ box of height 1 for
 $|\omega| < 10\pi$
 :::step Times $2\cos(40\pi t)$: modulation gives $2\times\tfrac12$ = height-1 boxes centred at $\pm40\pi$
@@ -162,6 +169,7 @@ $5,\ 18,\ 22,\ 35$ Hz
 $18$ Hz and $22$ Hz
 :::answer
 $y(t) = \sin(36\pi t) + \cos(44\pi t)$. The 5 Hz and 35 Hz tones are blocked completely; the two inside pass with gain 1 and no phase shift ($H$ is real and positive there).
+:::remember **sin Wt/πt · 2cos ω₀t: band ω₀ ± W.**
 ```
 
 ## Why ideal filters cannot be built
@@ -227,6 +235,7 @@ Two quick rules fall out of the test:
 $H(s) = \dfrac{a_1s^2 + b_1s + c_1}{a_2s^2 + b_2s + c_2}$ with $a_1 = b_1 = 0$, others positive.
 :::find
 Type.
+:::idea Look only at the two ends, s = 0 and s = ∞.
 :::step With $a_1 = b_1 = 0$
 $H = \dfrac{c_1}{a_2s^2 + b_2s + c_2}$
 :::step At $s = 0$
@@ -235,6 +244,7 @@ $c_1/c_2$ (finite)
 $\dfrac{c_1}{a_2s^2} \to 0$
 :::answer
 **Low-pass.** (Numerator $s^2$ would make it high-pass; $s$ alone band-pass.)
+:::remember **Only a number on top: low-pass.**
 ```
 
 ```example What it cannot be (GATE 2022)
@@ -242,6 +252,7 @@ $\dfrac{c_1}{a_2s^2} \to 0$
 $H(s) = \dfrac{As + B}{s^2 + Cs + D}$, $A, B, C, D > 0$.
 :::find
 Which role is impossible: low-pass, high-pass, band-pass or integrator?
+:::idea A high-pass needs the same power on top and below.
 :::step At $s \to \infty$: keep $As$ on top and $s^2$ below
 $\dfrac{A}{s} \to 0$: high frequencies are always blocked
 :::step A high-pass must pass high frequencies
@@ -254,6 +265,7 @@ band-pass possible
 acts as an integrator over that range
 :::answer
 It **cannot be a high-pass filter**. Trap: thinking "integrator" is impossible because $H$ is not exactly $1/s$; over a range of frequencies it behaves as $A/s$.
+:::remember **As/s² → 0: never a high-pass.**
 ```
 
 ```example A notch
@@ -261,6 +273,7 @@ It **cannot be a high-pass filter**. Trap: thinking "integrator" is impossible b
 $H(s) = \dfrac{s^2 + 4}{s^2 + 2s + 4}$.
 :::find
 Type, and the frequency it blocks.
+:::idea Gain 1 at both ends and a zero in between.
 :::step $s = 0$: $4/4$
 $1$
 :::step $s \to \infty$: $s^2/s^2$
@@ -269,6 +282,7 @@ $1$
 gain 0 at $\omega = 2$ rad/s
 :::answer
 A **notch** filter at 2 rad/s: gain 1 at both ends, zero at $\omega = 2$.
+:::remember **s² + ω₀² on top: notch.**
 ```
 
 ## Distortionless transmission
@@ -311,12 +325,14 @@ In practice the conditions need to hold only **over the band where the signal ha
 $H(j\omega) = 4e^{-j0.005\omega}$ for $|\omega| < 1000$ rad/s. The input $x(t)$ has no frequencies above 800 rad/s.
 :::find
 The output.
+:::idea All in the same size and with the same delay: nothing is bent.
 :::step Magnitude
 $K = 4$, constant over the signal's band
 :::step Phase $= -0.005\omega$: slope
 $t_d = 0.005$ s $= 5$ ms
 :::answer
 $y(t) = 4\,x(t - 0.005)$: four times larger, 5 ms later, no distortion. (A signal with frequencies above 1000 rad/s would lose them and be distorted.)
+:::remember **Flat |H|, straight-line phase: slope = delay.**
 ```
 
 ## Phase delay and group delay
@@ -349,6 +365,7 @@ A group delay that changes with $\omega$ means phase distortion.
 $H = \dfrac{1}{1 + j\omega RC}$ with $RC = 1$ ms, so $\angle H = -\tan^{-1}(\omega RC)$.
 :::find
 $\tau_g$ at $\omega = 0$, 1000 and 3000 rad/s.
+:::idea How long does each group of tones need?
 :::step Derivative of $\tan^{-1}u$ is $\dfrac{1}{1 + u^2}$; with $u = \omega RC$ (chain rule, factor $RC$)
 $\tau_g = \dfrac{RC}{1 + (\omega RC)^2}$
 :::step $\omega = 0$
@@ -359,6 +376,7 @@ $0.5$ ms
 $0.1$ ms
 :::answer
 The delay changes with frequency (1 → 0.5 → 0.1 ms), so the RC filter causes phase distortion, as well as amplitude distortion. Well below $\omega_c$ the delay is nearly constant at $RC$: there it is almost distortionless.
+:::remember **τ_g = −dφ/dω. Not constant → distortion.**
 ```
 
 ```example An all-pass is not distortionless
@@ -366,6 +384,7 @@ The delay changes with frequency (1 → 0.5 → 0.1 ms), so the RC filter causes
 $H(s) = \dfrac{s - 1}{s + 1}$.
 :::find
 $|H(j\omega)|$ and the group delay at $\omega = 0$ and $\omega = 1$.
+:::idea It treats all sizes alike, but not all times.
 :::step $|j\omega - 1| = \sqrt{1 + \omega^2} = |j\omega + 1|$
 $|H| = 1$ at every frequency
 :::step Phase: top $-1 + j\omega$ has angle $180^\circ - \tan^{-1}\omega$; bottom has $\tan^{-1}\omega$
@@ -376,6 +395,7 @@ $\tau_g = \dfrac{2}{1 + \omega^2}$
 $2$ s; $1$ s
 :::answer
 Flat magnitude, but the group delay changes (2 s → 1 s), so an all-pass still causes **phase distortion**. A flat $|H|$ alone is not enough.
+:::remember **Flat size alone is not enough.**
 ```
 
 **Linear phase from a symmetric impulse response.** A moving-average filter averages the input over the last $T$ seconds: $h(t) = \dfrac1T$ for $0 < t < T$. This is a pulse of width $T$ centred at $T/2$. By topic 1 (pulse) and topic 2 (time shift):

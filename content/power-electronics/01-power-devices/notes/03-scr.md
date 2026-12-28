@@ -70,11 +70,13 @@ Why is $I_L$ larger? Just after the gate pulse, conduction has spread over only 
 An SCR has $I_L = 50$ mA and $I_H = 20$ mA. A gate pulse is applied while a resistive load circuit allows an anode current of 35 mA. Does the SCR stay on after the pulse ends? If it were already conducting 35 mA, would it stay on?
 :::given $\given{I_L = 50}$ mA, $\given{I_H = 20}$ mA, $\given{I_A = 35}$ mA
 :::find state after the pulse; state if already on
+:::idea To catch fire it needs more current than to keep burning.
 :::step At turn-on, compare with the latching current.
 $35 < 50$: it does **not** latch, and turns off when the gate pulse ends.
 :::step If it were already fully on, compare with the holding current.
 $35 > 20$: it **stays** on.
 :::answer $\ans{\text{Turns off after the pulse; but an SCR already on at 35 mA stays on}}$
+:::remember **Latching > holding. First compare I_L, later I_H.**
 ```
 
 ## Ways of turning an SCR on
@@ -129,11 +131,13 @@ Once $\alpha_1 + \alpha_2$ has reached 1, the loop holds itself. Taking away $I_
 A thyristor turns on falsely when $dv/dt$ reaches 200 V/μs. The charging current that turns it on is 5 mA. Find the capacitance of junction $J_2$.
 :::given $\given{dv/dt = 200 \times 10^6\ \text{V/s}}$, $\given{i = 5 \times 10^{-3}}$ A
 :::find $C_j$
+:::idea A quickly rising voltage pushes a current through the junction as through a capacitor, and that acts like a gate pulse.
 :::step From $i = C_j\,dv/dt$.
 $C_j = \dfrac{5 \times 10^{-3}}{200 \times 10^6}$
 :::step Divide.
 $C_j = 0.025 \times 10^{-9} = 25 \times 10^{-12}$ F
 :::answer $\ans{C_j = 25\ \text{pF}}$
+:::remember **i = C·dv/dt. Cure: snubber.**
 ```
 
 ## Latching current and the width of the gate pulse
@@ -158,6 +162,7 @@ The current is a straight ramp. It reaches $I_L$ when $\dfrac{V}{L}t = I_L$:
 A 100 V dc supply feeds a 10 H inductance through a thyristor whose latching current is 80 mA. Find the minimum gate pulse width.
 :::given $\given{V = 100}$ V, $\given{L = 10}$ H, $\given{I_L = 0.08}$ A
 :::find $t$
+:::idea The coil lets the current grow only slowly. The gate must hold on until it has latched.
 :::step Formula. $\fx{t = LI_L/V}$
 $\dfrac{10 \times 0.08}{100}$
 :::step Top.
@@ -166,6 +171,7 @@ $0.8$
 $0.008$ s $= 8$ ms
 :::answer $\ans{\text{more than } 8\ \text{ms}}$
 A pulse shorter than 8 ms ends before the current reaches 80 mA, and the SCR falls off.
+:::remember **t = LI_L/V.**
 ```
 
 ### A resistor in parallel helps
@@ -177,6 +183,7 @@ If a pulse is fixed and the inductive branch is too slow, put a resistor in para
 An SCR feeds two branches in parallel from 100 V dc: 500 Ω in series with 200 mH, and a resistor R. Its latching current is 40 mA and the gate pulse lasts 50 μs. Find the largest R that ensures firing.
 :::given $\given{V = 100}$ V; branch 1: $\given{500\ \Omega}$ + $\given{0.2}$ H; $\given{I_L = 40}$ mA; $\given{t = 50\ \mu\text{s}}$
 :::find maximum $R$
+:::idea A resistor next to the coil gives current at once and helps over the line.
 :::step Time constant of branch 1.
 $L/R = 0.2/500 = 0.4$ ms $= 400\ \mu\text{s}$
 :::step $t/\tau$.
@@ -191,6 +198,7 @@ $0.040 - 0.0235 = 0.0165$ A
 $100/0.0165 \approx 6060\ \Omega$
 :::answer $\ans{R_{max} \approx 6.06\ \text{k}\Omega}$
 A larger R gives less than 16.5 mA, the total stays below 40 mA when the pulse ends, and the SCR does not latch.
+:::remember **i_L + V/R ≥ I_L at the end of the pulse.**
 ```
 
 ## Gate circuit
@@ -220,6 +228,7 @@ The gate is driven from a source $E_s$ through a resistor $R_s$, so the operatin
 The gate characteristic of an SCR is $V_g = 1 + 10 I_g$. The gate is fired by pulses; the average gate power must not exceed 0.5 W and the pulse duty ratio is 0.2. Find the peak gate voltage and current if the gate is driven at the peak power limit, given $V_g \approx 10 I_g$ near the operating point.
 :::given average power $\given{0.5}$ W, $\given{\delta = 0.2}$, $V_g \approx \given{10I_g}$
 :::find $V_g$, $I_g$
+:::idea Short pulses may be stronger, as long as the average stays right.
 :::step Peak power allowed.
 $P_{peak} = 0.5/0.2 = 2.5$ W
 :::step $P = V_gI_g = 10I_g^2$.
@@ -229,6 +238,7 @@ $I_g = 0.5$ A
 :::step Gate voltage.
 $V_g \approx 10 \times 0.5 = 5$ V (with the 1 V offset, $V_g = 1 + 5 = 6$ V)
 :::answer $\ans{I_g \approx 0.5\ \text{A},\ V_g \approx 5\ \text{to}\ 6\ \text{V}}$
+:::remember **P_peak = P_avg/duty.**
 ```
 
 ## Turn-on time and protection
@@ -265,11 +275,13 @@ A capacitor $C_s$ across the SCR cannot change its voltage instantly, so the ano
 An SCR on a 400 V dc supply has a di/dt rating of 50 A/μs. Find the smallest series inductance.
 :::given $\given{V = 400}$ V, $\given{(di/dt)_{max} = 50 \times 10^6}$ A/s
 :::find $L_s$
+:::idea At first only a small spot conducts; too quick a rise burns it.
 :::step $L_s = V/(di/dt)$.
 $\dfrac{400}{50 \times 10^6}$
 :::step Divide.
 $8 \times 10^{-6}$ H
 :::answer $\ans{L_s \ge 8\ \mu\text{H}}$
+:::remember **L ≥ V/(di/dt).**
 ```
 
 ## SCRs in series and parallel
@@ -291,12 +303,14 @@ Devices of the same type are never exactly alike. In series, the one with the sm
 A 3 kV, 750 A circuit uses thyristors rated 800 V, 175 A, with a derating of 25 %. How many are needed in series?
 :::given $\given{3000}$ V, $\given{800}$ V each, DRF $\given{0.25}$
 :::find $n_s$
+:::idea Voltage too high: in series. Current too high: in parallel. Take each device a little below its rating.
 :::step Usable voltage per device.
 $800 \times (1 - 0.25) = 800 \times 0.75 = 600$ V
 :::step Number.
 $3000/600 = 5$
 :::answer $\ans{5\ \text{in series}}$
 In parallel: $750 / (175 \times 0.75) = 750/131.25 = 5.7$, so 6 in parallel.
+:::remember **n = V/(V_D(1 − DRF)), round up.**
 ```
 
 ### Equal sharing in a series string
@@ -322,6 +336,7 @@ $$I_x R_x = I_y R_y$$
 Two thyristors x and y share a load. x has 0.06 Ω in series, y has 0.05 Ω in series, and y carries 120 A. Take the thyristor drops as equal. Find the current in x.
 :::given $\given{R_x = 0.06\ \Omega}$, $\given{R_y = 0.05\ \Omega}$, $\given{I_y = 120}$ A
 :::find $I_x$
+:::idea Both branches have the same voltage.
 :::step Equal branch voltages. $\fx{I_xR_x = I_yR_y}$
 $I_x \times 0.06 = 120 \times 0.05$
 :::step Right side.
@@ -330,6 +345,7 @@ $120 \times 0.05 = 6$ V
 $I_x = 6/0.06 = 100$ A
 :::answer $\ans{I_x = 100\ \text{A}}$
 The larger resistor carries the smaller current.
+:::remember **I_xR_x = I_yR_y.**
 ```
 
 ## How the exam asks it

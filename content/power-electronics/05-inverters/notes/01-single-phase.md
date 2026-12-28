@@ -86,6 +86,7 @@ A bonus: when S1 is given its gate signal, its own diode D1 is still conducting,
 A full-bridge VSI (Q1, Q4 on the left leg, Q3, Q2 on the right leg, each with its diode D1 to D4) gives a 50 Hz square wave to an R-L load. The current $i_o$ is taken positive from the left pole through the load.
 :::find
 The devices that carry the current while $v_o < 0$ and $i_o > 0$.
+:::idea The current cannot turn at once after the voltage has turned. Till then the diodes carry it back.
 :::step The voltage is negative
 Q3 and Q4 have been turned on (Q1 and Q2 are off)
 :::step The current is still positive
@@ -94,6 +95,7 @@ it flows the old way, from the left pole through L and R to the right pole: the 
 in the right leg it must go up into the + rail (through D3), in the left leg it comes up from the − rail (through D4)
 :::answer
 **D3 and D4**. (The voltage and current have opposite signs, so the diodes conduct and energy flows back to the source.)
+:::remember **v and i of unlike sign → diodes.**
 ```
 
 ```example Worked example 2: how the IGBTs switch
@@ -101,12 +103,14 @@ in the right leg it must go up into the + rail (through D3), in the left leg it 
 The same square-wave VSI with a lagging R-L load.
 :::find
 Whether the IGBTs turn on or off at zero voltage (ZVS) or zero current (ZCS).
+:::idea With a lagging load its diode conducts first, so the transistor turns on with no voltage across it.
 :::step Turn-on
 each IGBT gets its gate signal while its own anti-parallel diode is conducting, so the voltage across it is about zero; it takes the current when the current reverses
 :::step Turn-off
 the IGBT is switched off at the end of its half cycle while carrying the full load current; the current is not zero then
 :::answer
 **ZVS during turn-on.** (Not ZCS at turn-off: the current at that instant is near its peak.)
+:::remember **Lagging: ZVS at turn-on. Leading: ZCS at turn-off.**
 ```
 
 ## The square wave and its harmonics
@@ -154,12 +158,14 @@ $$\text{THD} = \frac{\sqrt{V_{rms}^2 - V_1^2}}{V_1}$$
 A single-phase full-bridge inverter has a dc input of 230 V (square-wave output).
 :::find
 The rms value of the fundamental component of the output voltage.
+:::idea A square wave holds a sine that is even a little higher than the square itself.
 :::step Fundamental peak
 $\dfrac{4 \times 230}{\pi}$
 :::step rms
 $0.9 \times 230 = 207$ V
 :::answer
 **207 V.** (A half bridge would give $0.45 \times 230 = 103.5$ V. The 230 V itself is the rms of the whole square wave, not of its fundamental.)
+:::remember **Rms of the fundamental 0.9V, half bridge 0.45V.**
 ```
 
 ```example Worked example 4: a 400 Hz square wave from 220 V
@@ -167,12 +173,14 @@ $0.9 \times 230 = 207$ V
 A full bridge fed from 220 V dc gives a 400 Hz square wave across the load.
 :::find
 The rms value of the fundamental of the load voltage.
+:::idea The frequency only says how fast, not how high.
 :::step The frequency
 does not change the size: only the levels $\pm 220$ V matter
 :::step rms of the fundamental
 $0.9 \times 220 = 198$ V
 :::answer
 **198 V** (the official range is 196 to 200).
+:::remember **0.9V_dc.**
 ```
 
 ```example Worked example 5: size of the 5th harmonic
@@ -180,10 +188,12 @@ $0.9 \times 220 = 198$ V
 A single-phase inverter with a square-wave output.
 :::find
 The 5th harmonic as a percentage of the fundamental.
+:::idea The higher the order, the smaller, in just that ratio.
 :::step From the series
 $b_5/b_1 = \dfrac{4V/5\pi}{4V/\pi} = \dfrac15$
 :::answer
 **20 %.** (3rd: 33.3 %, 7th: 14.3 %.)
+:::remember **V_n = V₁/n, n odd.**
 ```
 
 ```example Worked example 6: THD of a square wave
@@ -191,6 +201,7 @@ $b_5/b_1 = \dfrac{4V/5\pi}{4V/\pi} = \dfrac15$
 A full-bridge square wave of height $V$.
 :::find
 Its total harmonic distortion.
+:::idea The whole less the fundamental is the dirt.
 :::step Squares
 $V_{rms}^2 = V^2$; $V_1^2 = (0.9V)^2 = 0.81V^2$
 :::step Harmonics
@@ -199,6 +210,7 @@ $\sqrt{V^2 - 0.81V^2} = \sqrt{0.19}\,V = 0.436V$
 $0.436V/0.9V = 0.484$
 :::answer
 About **48 %.** (A sine has 0 %. This large distortion is why the next note shapes the wave.)
+:::remember **THD = √(V² − V₁²)/V₁ = 48 %.**
 ```
 
 ## A square wave across a pure inductor
@@ -223,6 +235,7 @@ $$2I_p = \frac{V_{dc}}{L}\cdot\frac{T}{2} \qquad\Rightarrow\qquad I_p = \frac{V_
 A single-phase VSI from 200 V dc feeds a pure inductance of 0.1 H in 180° square-wave mode at 50 Hz. The load current has no dc component.
 :::find
 The peak inductor current $i_o$.
+:::idea Steady voltage on a coil: a straight ramp. From −I_p to +I_p in half a period.
 :::step Half period
 $T/2 = 10$ ms
 :::step Rise in a half period
@@ -231,6 +244,7 @@ $\Delta i = \dfrac{200 \times 0.01}{0.1} = 20$ A (from $-I_p$ to $+I_p$)
 $I_p = 20/2$
 :::answer
 **10 A.**
+:::remember **I_p = V(T/2)/(2L).**
 ```
 
 ```example Worked example 8: peak-to-peak current of a 20 mH load
@@ -238,10 +252,12 @@ $I_p = 20/2$
 A single-phase full-bridge VSI, 100 V dc, square wave in 180° mode at 50 Hz, purely inductive load of 20 mH.
 :::find
 The peak-to-peak load current.
+:::idea The whole climb in a half period is the peak-to-peak value.
 :::step Rise in one half period
 $\dfrac{V_{dc}}{L}\cdot\dfrac{T}{2} = \dfrac{100}{0.02} \times 0.01$
 :::answer
 **50 A** peak to peak ($\pm 25$ A).
+:::remember **ΔI = V(T/2)/L.**
 ```
 
 ```example Worked example 9: how long each feedback diode conducts
@@ -249,12 +265,14 @@ $\dfrac{V_{dc}}{L}\cdot\dfrac{T}{2} = \dfrac{100}{0.02} \times 0.01$
 A full-bridge VSI with transistors T1 to T4 and feedback diodes D1 to D4 feeds a purely inductive load in square-wave mode at 50 Hz. The average load current is zero.
 :::find
 The time each feedback diode conducts in one cycle.
+:::idea With a pure coil the current is still backward for a quarter of a period.
 :::step Where the current is zero
 in the middle of each half cycle, a quarter period after the switching
 :::step Diode interval
 from the switching to that zero: $T/4 = 20/4 = 5$ ms; each diode pair does this once per cycle
 :::answer
 **5 ms** (and each transistor pair also 5 ms).
+:::remember **Diode T/4, transistor T/4.**
 ```
 
 ```example Worked example 10: rms current of one switch
@@ -262,6 +280,7 @@ from the switching to that zero: $T/4 = 20/4 = 5$ ms; each diode pair does this 
 A full-bridge VSI made of ideal MOSFETs feeds an inductor. S1 and S2 are on for the first 10 µs, S3 and S4 for the next 10 µs. The inductor current is a triangle between −5 A and +5 A, rising while S1 and S2 are on.
 :::find
 The rms current of S1.
+:::idea A ramp through zero has rms peak over √3; then only half of the time.
 :::step What S1 carries
 while it is on (0 to 10 µs) it carries the inductor current, which ramps from −5 A to +5 A (an ideal MOSFET channel conducts both ways, so we count all of it); for the other 10 µs, nothing
 :::step Mean square of a ramp from −5 to +5
@@ -270,6 +289,7 @@ $\dfrac{5^2}{3} = \dfrac{25}{3}$ A², over its 10 µs
 $\dfrac{25}{3} \times \dfrac{10}{20} = \dfrac{25}{6}$
 :::answer
 $\sqrt{25/6} = $ **2.04 A**.
+:::remember **I_p/√6.**
 ```
 
 ## A square wave across an R-L load
@@ -290,6 +310,7 @@ $$I_{max} = \frac{V_{dc}}{R} - \left(\frac{V_{dc}}{R} + I_{max}\right)x \;\Right
 A full-bridge square-wave VSI from 100 V dc at 50 Hz feeds $R = 3\ \Omega$ in series with $L = 9.55$ mH.
 :::find
 The rms value of the fundamental load current.
+:::idea Take only the fundamental and solve like a normal AC circuit.
 :::step Reactance at 50 Hz
 $X = 2\pi \times 50 \times 9.55\times10^{-3} = 3.0\ \Omega$
 :::step Impedance
@@ -298,6 +319,7 @@ $|Z_1| = \sqrt{3^2 + 3^2} = 4.24\ \Omega$, lagging by 45°
 $V_1 = 0.9 \times 100 = 90$ V
 :::answer
 $I_1 = 90/4.24 = $ **21.2 A**, lagging the fundamental voltage by 45°. (The 3rd harmonic current is only $30/|3 + j9| = 30/9.49 = 3.2$ A.)
+:::remember **I₁ = 0.9V/√(R² + X²).** Harmonics meet n·X.
 ```
 
 ## Power delivered by an inverter
@@ -311,6 +333,7 @@ where $\phi_1$ is the angle between the fundamental voltage and the current.
 An ideal full-bridge inverter on a 1000 V dc bus makes a square wave ($+1000$ V for the first half period, $-1000$ V for the second) by switching diagonal pairs with 50 % duty. The load current is $i(t) = 10\sin(\omega t - \pi/3)$ A.
 :::find
 The active power delivered to the load.
+:::idea The current is a clean sine, so only the fundamental of the voltage works with it.
 :::step Fundamental of the voltage
 peak $\dfrac{4 \times 1000}{\pi} = 1273.2$ V, in phase with $\sin\omega t$
 :::step Only the fundamental counts
@@ -319,6 +342,7 @@ the current is a pure sine, so the harmonics give no average power
 $P = \dfrac12 \times 1273.2 \times 10 \times \cos60^\circ = \dfrac12 \times 1273.2 \times 10 \times 0.5$
 :::answer
 **3183 W.** (Quick check: $\dfrac{4000}{\pi} \times 2.5 = \dfrac{10000}{\pi}$.)
+:::remember **P = V₁I₁cos φ, both rms.**
 ```
 
 ## How the exam asks it

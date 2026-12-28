@@ -58,6 +58,7 @@ Example: a meter that reads every $T_s = 1$ ms takes $f_s = 1/0.001 = 1000$ samp
 The signal $x(t) = 2t$ is sampled every $\given{T_s = 0.5\ \text{s}}$. Write $x[0]$, $x[1]$, $x[2]$ and $x[3]$.
 :::given $x(t) = 2t$, $T_s = 0.5$ s
 :::find $x[n] = x(nT_s)$ for $n = 0, 1, 2, 3$
+:::idea A camera takes a picture every half second. The n-th picture shows the moment n·T.
 :::step Time of each sample. $\fx{t = nT_s}$
 $n = 0$: $t = 0 \times 0.5 = 0$ s
 $n = 1$: $t = 1 \times 0.5 = 0.5$ s
@@ -70,6 +71,7 @@ $x[2] = 2 \times 1 = 2$
 $x[3] = 2 \times 1.5 = 3$
 :::answer $\ans{x[n] = \{0, 1, 2, 3, \dots\}}$, that is $x[n] = n$ for $n \ge 0$.
 **Check:** the samples rise by $2 \times 0.5 = 1$ each step, as a line of slope 2 sampled every 0.5 s should.
+:::remember **x[n] = x(nT_s).**
 ```
 
 Notice one small thing in the answer: the continuous signal was $2t$, but the discrete one is $n$. The "2" disappeared because each step of $n$ is 0.5 s, and $2 \times 0.5 = 1$. **A discrete signal does not remember $T_s$**; it is just a list. If someone hands you only the list $0, 1, 2, 3$, you cannot tell whether it came from $2t$ sampled every 0.5 s or from $t$ sampled every 1 s.
@@ -78,6 +80,7 @@ Notice one small thing in the answer: the continuous signal was $2t$, but the di
 The voltage $x(t) = \given{10}\sin(100\pi t)$ is sampled every $\given{2.5}$ ms, starting at $t = 0$. Find $x[0]$ and $x[1]$.
 :::given $x(t) = 10\sin(100\pi t)$, $T_s = 2.5$ ms $= 0.0025$ s
 :::find $x[0]$, $x[1]$
+:::idea First the time, then the angle, then the sine.
 :::step Sample 0 is at $t = 0$. $\fx{x[n] = x(nT_s)}$
 $x[0] = 10\sin(0) = 0$
 :::step Sample 1 is at $t = 1 \times 0.0025$ s. The angle there:
@@ -86,6 +89,7 @@ $100\pi \times 0.0025 = 0.25\pi = \pi/4$ rad (that is 45°)
 $x[1] = 10\sin(45°) = 10 \times 0.707 = 7.07$
 :::answer $\ans{x[0] = 0,\ x[1] \approx 7.07}$
 **Sense check:** one cycle of 50 Hz lasts 20 ms; 2.5 ms is one eighth of it, so the angle has moved one eighth of 360°, which is 45° ✓.
+:::remember **2.5 ms of 20 ms = 45°.**
 ```
 
 ## Analog and digital
@@ -141,6 +145,7 @@ A system is described by its **input-output relation**, such as $y(t) = x(t)\cos
 For $y[n] = x[n] - x[n - 1]$, with input $x[n] = \{\given{2, 5, 9}\}$ at $n = 0, 1, 2$ (zero elsewhere), find $y[0]$, $y[1]$, $y[2]$ and $y[3]$.
 :::given $x[0] = 2$, $x[1] = 5$, $x[2] = 9$, all other samples 0
 :::find $y[0]$ to $y[3]$
+:::idea For each n just write down what the rule asks for.
 :::step $n = 0$: needs $x[0]$ and $x[-1]$. $\fx{y[n] = x[n] - x[n - 1]}$
 $y[0] = 2 - 0 = 2$
 :::step $n = 1$.
@@ -151,17 +156,20 @@ $y[2] = x[2] - x[1] = 9 - 5 = 4$
 $y[3] = x[3] - x[2] = 0 - 9 = -9$
 :::answer $\ans{y = \{2, 3, 4, -9\}}$
 This system gives the **change** from one sample to the next (a discrete "slope"). Sense check: the input rose by 3 then by 4, and the output shows exactly 3 and 4 ✓.
+:::remember **x[n] − x[n − 1]: the change.** One output more at the end.
 ```
 
 ```example The identity system
 A system is $y(n) = x(n)$. The input is $x(n) = |n|$ for $-3 \le n \le 3$ and 0 elsewhere. Describe the output.
 :::given $y(n) = x(n)$; $x(n) = |n|$ on $-3 \dots 3$
 :::find $y(n)$
+:::idea Output at n uses the input at the same n.
 :::step Each output sample copies the input sample at the **same** $n$.
 $y(-3) = x(-3) = 3$, $y(-2) = 2$, $y(-1) = 1$, $y(0) = 0$
 $y(1) = 1$, $y(2) = 2$, $y(3) = 3$
 :::answer $\ans{y(n) = \{3, 2, 1, 0, 1, 2, 3\}}$, exactly the input: no delay, no lead.
 A delay would be $y(n) = x(n - 1)$ (output one sample late); a lead would be $y(n) = x(n + 1)$. This "do nothing" system is called the **identity** system, like a plain piece of wire.
+:::remember **Identity: no delay.**
 ```
 
 ```remember

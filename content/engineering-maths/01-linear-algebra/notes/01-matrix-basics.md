@@ -13,11 +13,13 @@ A **matrix** is a set of numbers arranged in rows and columns inside brackets. I
 Write the $2 \times 2$ matrix with $a_{ij} = i + 2j$.
 :::given $\given{a_{ij} = i + 2j}$, $i = 1, 2$ and $j = 1, 2$
 :::find the matrix
+:::idea i is the row, j is the seat in the row. Put both numbers into the rule.
 :::step Row 1: $i = 1$.
 $a_{11} = 1 + 2 = 3$, $a_{12} = 1 + 4 = 5$
 :::step Row 2: $i = 2$.
 $a_{21} = 2 + 2 = 4$, $a_{22} = 2 + 4 = 6$
 :::answer $\ans{A = \begin{bmatrix} 3 & 5 \\ 4 & 6 \end{bmatrix}}$
+:::remember **First row, then column.**
 ```
 
 ## Types of matrices
@@ -52,6 +54,7 @@ $AB$ is defined only when the **number of columns of $A$ = number of rows of $B$
 Find $AB$ for $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ and $B = \begin{bmatrix} 2 & 0 \\ 1 & 5 \end{bmatrix}$.
 :::given $\given{A}$ and $\given{B}$, both $2 \times 2$
 :::find $\find{AB}$
+:::idea Each box of the answer is one row meeting one column: multiply in pairs and add.
 :::step Row 1 of A with column 1 of B.
 $1 \times 2 + 2 \times 1 = 4$
 :::step Row 1 of A with column 2 of B.
@@ -62,18 +65,21 @@ $3 \times 2 + 4 \times 1 = 10$
 $3 \times 0 + 4 \times 5 = 20$
 :::answer $\ans{AB = \begin{bmatrix} 4 & 10 \\ 10 & 20 \end{bmatrix}}$
 Check $BA$ yourself: it is $\begin{bmatrix} 2 & 4 \\ 16 & 22 \end{bmatrix}$, which is different. Order matters.
+:::remember **Row × column. AB ≠ BA.**
 ```
 
 ```example Worked example 3: a column times a row
 $x = \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}$. Find $x^T x$ and $x x^T$.
 :::given $\given{x}$ is $3 \times 1$, so $x^T = [1 \;\; 2 \;\; 3]$ is $1 \times 3$
 :::find $\find{x^Tx}$ and $\find{xx^T}$
+:::idea The inner sizes must be the same and vanish; the outer ones remain.
 :::step $x^Tx$ is $(1 \times 3)(3 \times 1) = 1 \times 1$: a single number.
 $1 + 4 + 9 = 14$
 :::step $xx^T$ is $(3 \times 1)(1 \times 3) = 3 \times 3$. Row $i$ = $x_i$ times the row $[1 \;\; 2 \;\; 3]$.
 row 1: $[1 \;\; 2 \;\; 3]$, row 2: $[2 \;\; 4 \;\; 6]$, row 3: $[3 \;\; 6 \;\; 9]$
 :::answer $\ans{x^Tx = 14}$ (the square of the length of $x$); $\ans{xx^T}$ is a $3 \times 3$ matrix whose rows are all multiples of one row.
 This kind of matrix ($xx^T$) has **rank 1**: you will meet it again in the rank topic.
+:::remember **(m×n)(n×p) = m×p. xᵀx is a number, xxᵀ a matrix of rank 1.**
 ```
 
 ## Transpose and trace
@@ -107,11 +113,13 @@ Why is $x^TAx = 0$ for a skew-symmetric $A$? The number $x^TAx$ is $1 \times 1$,
 $A$ is $3 \times 3$ with $a_{ij} = (i - j)^3$. What type is it?
 :::given $\given{a_{ij} = (i - j)^3}$
 :::find the type of $A$
+:::idea Exchange i and j, and see what changes.
 :::step Diagonal: $i = j$.
 $a_{ii} = 0^3 = 0$
 :::step Swap $i$ and $j$.
 $a_{ji} = (j - i)^3 = -(i - j)^3 = -a_{ij}$
 :::answer $\ans{A^T = -A}$: $A$ is **skew-symmetric**. The matrix is $\begin{bmatrix} 0 & -1 & -8 \\ 1 & 0 & -1 \\ 8 & 1 & 0 \end{bmatrix}$.
+:::remember **a_ji = −a_ij and zeros on the diagonal → skew-symmetric.**
 ```
 
 ## Matrices with complex numbers

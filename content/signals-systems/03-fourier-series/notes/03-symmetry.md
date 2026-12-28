@@ -77,12 +77,14 @@ In the exponential form, $C_n = (a_n - jb_n)/2$. For an even signal $b_n = 0$, s
 The Fourier series of a real periodic function has only P: cosine terms if it is even; Q: sine terms if it is even; R: cosine terms if it is odd; S: sine terms if it is odd.
 :::find
 The correct pair.
+:::idea Even things are made of even parts, odd of odd parts.
 :::step Even: $b_n$ integrand is even × odd = odd
 $b_n = 0$, cosines (and DC) only: P ✓, Q ✗
 :::step Odd: $a_n$ integrand is odd × even = odd
 $a_n = 0$, sines only: S ✓, R ✗
 :::answer
 **P and S.** (Strictly, "only cosine terms" for an even function allows a DC term too; DC is the zeroth cosine, $\cos 0 = 1$.)
+:::remember **Even → cosines, odd → sines.**
 ```
 
 ## Half-wave symmetry
@@ -146,6 +148,7 @@ A wave can have half-wave symmetry **and** be even or odd. Then both sets of rul
 A square wave that is $+1$ for $-T/4 < t < T/4$ and $-1$ for the rest of the period.
 :::find
 Which terms are present, and their values.
+:::idea First look at it: mirror? half-wave? Then only a little is left to work out.
 :::step Mirror about $t = 0$
 even → no sines
 :::step Second half = first half inverted
@@ -162,6 +165,7 @@ $a_n = \dfrac{8\sin(n\pi/2)}{2\pi n} = \dfrac{4}{n\pi}\sin\dfrac{n\pi}{2}$
 $a_1 = \dfrac4\pi,\ a_3 = -\dfrac{4}{3\pi},\ a_5 = \dfrac{4}{5\pi}$
 :::answer
 Only $a_n$ for odd $n$: $x = \dfrac4\pi\left(\cos\omega_0t - \dfrac13\cos3\omega_0t + \dfrac15\cos5\omega_0t - \cdots\right)$. Sense check: at $t = 0$, $\tfrac4\pi(1 - \tfrac13 + \tfrac15 - \cdots) = \tfrac4\pi\cdot\tfrac\pi4 = 1$ ✓.
+:::remember **Half-wave symmetry → odd n only.**
 ```
 
 ## Hidden symmetry
@@ -183,6 +187,7 @@ So the new coefficient is $C_n e^{-jn\omega_0t_0}$. The factor $e^{-jn\omega_0t_
 $x(t) = 2$ for half a period and $0$ for the other half.
 :::find
 DC and harmonics.
+:::idea Take off the average, and a well-known wave remains.
 :::step Average
 $a_0 = \dfrac{2\times T/2 + 0}{T} = 1$
 :::step Remove DC: $x - 1$
@@ -191,6 +196,7 @@ a $\pm1$ square wave
 odd harmonics only, amplitude $\dfrac{4}{n\pi}$
 :::answer
 $x = 1 + \dfrac4\pi(\sin\omega_0t + \tfrac13\sin3\omega_0t + \cdots)$ (time origin at a rising edge). The second harmonic is zero. The original wave has no half-wave symmetry ($0$ does not flip to $-2$), but the DC was hiding it.
+:::remember **DC first, then symmetry.**
 ```
 
 ```example Pulse train with 50 % duty (GATE 2011)
@@ -198,6 +204,7 @@ $x = 1 + \dfrac4\pi(\sin\omega_0t + \tfrac13\sin3\omega_0t + \cdots)$ (time orig
 Pulses of height 1 and width $T/2$, zero in between, one pulse centred at $t = 0$. Series $a_0 + \sum(a_n\cos n\omega t + b_n\sin n\omega t)$.
 :::find
 Which terms are non-zero.
+:::idea Even, with half-wave symmetry after the DC is gone.
 :::step Average
 $a_0 = 1\times\dfrac12 = 0.5 \ne 0$
 :::step Pulse centred at $t = 0$
@@ -208,6 +215,7 @@ a $\pm0.5$ square wave
 half-wave → odd $n$ only
 :::answer
 **$a_0$ and $a_n$ for $n = 1, 3, 5, \dots$** The pulse-train formula of lesson 2 agrees: $d = \tfrac12$ makes every even $C_n$ zero. Any other duty cycle brings the even harmonics back.
+:::remember **a₀ and odd a_n.**
 ```
 
 ```example Second harmonic of a square wave (GATE 2010)
@@ -215,12 +223,14 @@ half-wave → odd $n$ only
 $+1$ for $0 < t < T/2$, $-1$ for $T/2 < t < T$, repeating.
 :::find
 Amplitude of the 2nd harmonic.
+:::idea Half-wave symmetry kills the even ones, no integral needed.
 :::step Check $x(t + T/2) = -x(t)$
 yes: half-wave symmetry
 :::step So even harmonics vanish
 $\ans{0}$
 :::answer
 0. The fundamental is $4/\pi$; $2/\pi$ is not a harmonic of this wave at all.
+:::remember **2nd harmonic = 0.**
 ```
 
 ## Standard waveforms, worked out
@@ -238,6 +248,7 @@ The triangle goes from $+A$ at $t = 0$ straight down to $-A$ at $t = T_0/2$, and
 $x(t) = A(1 - 4t/T_0)$ on $0 < t < T_0/2$; even; half-wave symmetric.
 :::find
 $a_n$.
+:::idea A curve without jumps needs fewer high harmonics.
 :::step Half-range formula
 $a_n = \dfrac{4}{T_0}\displaystyle\int_0^{T_0/2}A\left(1 - \dfrac{4t}{T_0}\right)\cos n\omega_0t\,dt$
 :::step Part 1: $\int_0^{T_0/2}\cos n\omega_0t\,dt = \dfrac{\sin n\pi}{n\omega_0}$
@@ -254,6 +265,7 @@ $a_n = \dfrac{4A(1 - \cos n\pi)}{n^2\pi^2}$
 $a_n = \ans{\dfrac{8A}{n^2\pi^2}}$
 :::answer
 $x(t) = \dfrac{8A}{\pi^2}\left(\cos\omega_0t + \dfrac19\cos3\omega_0t + \dfrac1{25}\cos5\omega_0t + \cdots\right)$. Sense check at $t = 0$: $\dfrac{8A}{\pi^2}\times\dfrac{\pi^2}{8} = A$ ✓ (using $1 + \tfrac19 + \tfrac1{25} + \cdots = \tfrac{\pi^2}{8}$).
+:::remember **Triangle: 8A/n²π². Square: 1/n.**
 ```
 
 **A second way, with no integral.** The slope of the triangle is $+4A/T_0$ on one half and $-4A/T_0$ on the other: the **derivative of a triangle is a square wave**. So the triangle is the **integral** of a square wave. Integrating $\sin n\omega_0t$ gives $-\cos n\omega_0t/(n\omega_0)$: each harmonic gets **divided by $n$** once more. The square wave's $1/n$ becomes the triangle's $1/n^2$.
@@ -269,6 +281,7 @@ The sawtooth rises in a straight line from $-A$ to $+A$ over one period, then dr
 $x(t) = \dfrac{2At}{T_0}$ for $-T_0/2 < t < T_0/2$; odd.
 :::find
 $b_n$.
+:::idea It has jumps and no half-wave symmetry, so all harmonics are there.
 :::step Half-range formula
 $b_n = \dfrac{4}{T_0}\displaystyle\int_0^{T_0/2}\dfrac{2At}{T_0}\sin n\omega_0t\,dt$
 :::step Pull out the constants
@@ -283,6 +296,7 @@ $b_n = -\dfrac{4A\cos n\pi}{n\,\omega_0T_0}$
 $b_n = \ans{\dfrac{2A}{n\pi}(-1)^{n+1}}$
 :::answer
 $x(t) = \dfrac{2A}{\pi}\left(\sin\omega_0t - \dfrac12\sin2\omega_0t + \dfrac13\sin3\omega_0t - \cdots\right)$. All harmonics, falling as $1/n$ (it has a jump). At the jump ($t = T_0/2$) every term is $\sin n\pi = 0$: the midpoint of $+A$ and $-A$ ✓.
+:::remember **Sawtooth: 2A/nπ, signs alternate.**
 ```
 
 **The 0-to-A sawtooth: hidden symmetry.** A ramp $x(t) = At/T_0$ on $0 < t < T_0$ has an average of $A/2$. Subtract it, and what is left is odd about $t = 0$. So $a_n = 0$ and only sines remain. Directly: $b_n = \dfrac{2}{T_0}\displaystyle\int_0^{T_0}\dfrac{At}{T_0}\sin n\omega_0t\,dt = \dfrac{2A}{T_0^2}\left(-\dfrac{T_0\cos2n\pi}{n\omega_0}\right) = -\dfrac{2A}{n\,\omega_0T_0} = -\dfrac{A}{n\pi}$. So $x = \dfrac{A}{2} - \dfrac{A}{\pi}\left(\sin\omega_0t + \tfrac12\sin2\omega_0t + \tfrac13\sin3\omega_0t + \cdots\right)$.
@@ -298,6 +312,7 @@ A bridge rectifier turns $A\sin\omega t$ into $x(t) = A|\sin\omega t|$. Here $\o
 $x(t) = A|\sin\omega t|$, period $T_0 = \pi/\omega$, harmonics at $2k\omega$ ($k = 1, 2, 3, \dots$).
 :::find
 $a_0$ and $a_k$.
+:::idea Turning up the negative half doubles the frequency.
 :::step $a_0$: average of one hump, $\dfrac{1}{T_0}\int_0^{\pi/\omega}A\sin\omega t\,dt$
 $\dfrac{\omega}{\pi}\cdot A\cdot\dfrac{1 - \cos\pi}{\omega}$
 :::step Simplify
@@ -315,6 +330,7 @@ $a_k = \dfrac{4A}{\pi(1 - 4k^2)} = \ans{-\dfrac{4A}{\pi(4k^2 - 1)}}$
 :::answer
 $A|\sin\omega t| = \dfrac{2A}{\pi} - \dfrac{4A}{\pi}\left(\dfrac{\cos2\omega t}{3} + \dfrac{\cos4\omega t}{15} + \dfrac{\cos6\omega t}{35} + \cdots\right)$.
 Sense check at $t = 0$, where $|\sin 0| = 0$: the bracket is $\tfrac13 + \tfrac1{15} + \tfrac1{35} + \cdots = \tfrac12$, so $\tfrac{2A}{\pi} - \tfrac{4A}{\pi}\cdot\tfrac12 = 0$ ✓. No component at the supply frequency $\omega$; the biggest ripple is at $2\omega$.
+:::remember **DC 2A/π, only even harmonics.**
 ```
 
 ### 4. Half-wave rectified sine: a clever split
@@ -334,6 +350,7 @@ So we already know its series: half the sine, plus half the full-wave series.
 $x(t) = A\sin\omega t$ when positive, 0 otherwise. Period $2\pi/\omega$, so $\omega_0 = \omega$.
 :::find
 Its Fourier series.
+:::idea The half wave is half a sine plus half a full wave.
 :::step Split
 $x = \dfrac A2\sin\omega t + \dfrac A2|\sin\omega t|$
 :::step Half of the full-wave DC
@@ -345,6 +362,7 @@ $+\dfrac{A}{2}\sin\omega t$
 :::answer
 $x(t) = \dfrac{A}{\pi} + \dfrac{A}{2}\sin\omega t - \dfrac{2A}{\pi}\left(\dfrac{\cos2\omega t}{3} + \dfrac{\cos4\omega t}{15} + \dfrac{\cos6\omega t}{35} + \cdots\right)$.
 DC $A/\pi = 0.318A$ (half of the full-wave $0.637A$, as expected: half the humps). Then the fundamental, then **only even harmonics**. Sense check: average of $A\sin$ over a positive half is $2A/\pi$, and it is on half the time, giving $A/\pi$ ✓.
+:::remember **A/π + (A/2) sin ωt + even ones.**
 ```
 
 ### Summary of the standard series

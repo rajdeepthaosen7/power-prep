@@ -38,6 +38,7 @@ The same 1.5 V is a small part of a big reading but a big part of a small readin
 A 0–150 V voltmeter has a guaranteed accuracy of 1 % of full-scale reading. It reads 75 V. Find the limiting error in percent.
 :::given range $\given{150}$ V, accuracy $\given{1\%}$ of full scale, reading $\given{75}$ V
 :::find percentage limiting error at 75 V
+:::idea The error in volts is fixed by the full scale. On a small reading it weighs more.
 :::step Error in volts. $\fx{\delta A = 1\% \times 150}$
 $0.01 \times 150 = 1.5$ V
 :::step As a part of the reading.
@@ -46,12 +47,14 @@ $1.5/75 = 0.02$
 $0.02 \times 100 = 2\%$
 :::answer $\ans{\pm 2\%}$
 Half scale gives double the percentage error. At 83 V it would be $1.5/83 \approx 1.8\%$.
+:::remember **% error = accuracy × full scale/reading.** Read in the upper part.
 ```
 
 ```example Worked example 2: range of the reading
 A 0–300 V voltmeter has an error of ±2 % of full scale. The true voltage is 30 V. Between what values can the reading lie?
 :::given range $\given{300}$ V, $\given{\pm 2\%}$ of full scale, true $\given{30}$ V
 :::find range of the reading
+:::idea 6 V either way, whatever the needle shows. On 30 V that is much.
 :::step Error in volts.
 $0.02 \times 300 = 6$ V
 :::step Lowest reading.
@@ -60,6 +63,7 @@ $30 - 6 = 24$ V
 $30 + 6 = 36$ V
 :::answer $\ans{24\ \text{V to}\ 36\ \text{V}}$
 That is ±20 % of the 30 V reading: a big range on a small reading, as the watch-out said.
+:::remember **± % of full scale, in volts, on both sides.**
 ```
 
 ## How errors combine (limiting errors)
@@ -83,12 +87,14 @@ For a sum it is the **units** that add: a 100 ± 2 Ω resistor in series with a 
 $V = 220\ \text{V} \pm 1\%$, $I = 5.0\ \text{A} \pm 1\%$, and wattmeter reading $W = 555\ \text{W} \pm 2\%$. Power factor is worked out as $\cos\phi = W/(VI)$. Find the worst-case error in the power factor.
 :::given $V$: $\given{1\%}$, $I$: $\given{1\%}$, $W$: $\given{2\%}$
 :::find worst error of $W/(VI)$
+:::idea In a product or a quotient the percentages add in the worst case.
 :::step It is a product and quotient, so add the percentages.
 $2\% + 1\% + 1\%$
 :::step Total.
 $4\%$
 :::answer $\ans{\pm 4.0\%}$
 Dividing by $V$ and $I$ does not cancel their errors; in the worst case they add.
+:::remember **× and ÷: add % errors.** Sums: add the absolute errors.
 ```
 
 ### Resistors in parallel: a special case
@@ -106,6 +112,7 @@ For $R = \dfrac{R_1R_2}{R_1 + R_2}$, $R_1$ appears on top and bottom, so adding 
 ```example Worked example 4: 100 Ω and 900 Ω in parallel, each ±5 %
 :::given $\given{R_1 = 100\ \Omega}$, $\given{R_2 = 900\ \Omega}$, each $\given{\pm 5\%}$
 :::find maximum % error of the parallel value
+:::idea If both resistors are 5 % too large, their parallel value is too.
 :::step Nominal value.
 $\dfrac{100 \times 900}{100 + 900} = \dfrac{90\,000}{1000} = 90\ \Omega$
 :::step Largest values.
@@ -118,6 +125,7 @@ $94.5 - 90 = 4.5\ \Omega$
 $4.5/90 \times 100 = 5\%$
 :::answer $\ans{5\%}$
 Both are 5 %, so the result is 5 %: the rule in the box.
+:::remember **Same % in all parts → same % in the result.**
 ```
 
 ### Which meter gives the smaller error?
@@ -144,6 +152,7 @@ Two steps need a reason. We **square** the deviations because the plain ones add
 Three parallel branches carry $50 \pm 2$ A, $100 \pm 3$ A and $200 \pm 5$ A, the errors being standard deviations. Find the total current.
 :::given $\sigma$: $\given{2}$, $\given{3}$, $\given{5}$ A
 :::find total and its standard deviation
+:::idea Chance errors rarely all go the same way. So their squares add, not they themselves.
 :::step Total current.
 $50 + 100 + 200 = 350$ A
 :::step Squares of the deviations.
@@ -152,6 +161,7 @@ $2^2 + 3^2 + 5^2 = 4 + 9 + 25 = 38$
 $\sqrt{38} \approx 6.16$
 :::answer $\ans{350 \pm 6.16\ \text{A}}$
 Worst-case (limiting) addition would have given $\pm 10$ A; standard deviations add as squares, so the result is smaller.
+:::remember **σ = √(σ₁² + σ₂² + …).** Limits: plain sum.
 ```
 
 ## How the exam asks it

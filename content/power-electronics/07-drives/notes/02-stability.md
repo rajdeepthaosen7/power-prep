@@ -44,6 +44,7 @@ In words: if the speed rises a little, the **load** torque must become larger th
 A motor gives $T = 100 - 0.5\omega$ N m. Its load needs $T_L = 0.01\omega^2$ N m ($\omega$ in rad/s).
 :::find
 The operating speed and whether it is stable.
+:::idea Give the speed a small push up. If the load then grows more than the motor, it falls back.
 :::step Equilibrium: $100 - 0.5\omega = 0.01\omega^2$
 $0.01\omega^2 + 0.5\omega - 100 = 0$, i.e. $\omega^2 + 50\omega - 10000 = 0$
 :::step Positive root, $\omega = \dfrac{-50 + \sqrt{2500 + 40000}}{2}$
@@ -56,6 +57,7 @@ $dT_L/d\omega = 0.02 \times 78.1 = 1.56$
 $1.56 > -0.5$
 :::answer
 **78.1 rad/s, stable.** A falling motor curve with a rising load curve is always stable.
+:::remember **Stable: dT_L/dω > dT/dω.**
 ```
 
 ## Reading the four classic pictures
@@ -65,6 +67,7 @@ $1.56 > -0.5$
 The electromagnetic torque $T_e$ of a drive and its load torque $T_L$ cross at points A, B, C and D (torque up, speed to the right). A: $T_e$ falls with speed, $T_L$ rises. B: both rise, and at B the $T_e$ curve is steeper. C: both rise, and at C the $T_L$ line is steeper than the $T_e$ curve (which is bending over). D: both fall, and at D the $T_e$ curve falls more steeply than the $T_L$ line.
 :::find
 The stable points.
+:::idea Look only at what happens a little to the right of each crossing.
 :::step A
 $dT_L/d\omega$ positive, $dT_e/d\omega$ negative: load slope larger, stable
 :::step B
@@ -75,6 +78,7 @@ $T_L$ rises faster: stable
 $T_e$ falls faster, so its slope is more negative; $T_L$'s slope is less negative, hence larger: stable
 :::answer
 **A, C and D are stable; B is not.**
+:::remember **Load above motor there: stable.**
 ```
 
 ![The four cases A, B, C, D: motor torque Te and load torque TL near each crossing, with arrows showing which way the speed moves after a small push](fig:pe7-four-cases)
@@ -97,6 +101,7 @@ But the rule depends on the load. A load whose torque rises steeply with speed c
 A 3-phase squirrel cage induction motor supplied from a balanced 3-phase source drives a load. The motor curve (solid) rises from standstill to its peak and falls to zero at synchronous speed. The load curve (dotted) crosses the motor curve at A, on the rising part, going up more steeply than the motor curve; it then peaks above the motor curve and comes down steeply to cross the motor curve again at B, on the falling part, reaching zero before synchronous speed.
 :::find
 The stability of A and B.
+:::idea Do not trust the rule "left of the peak is stable". The load's slope counts too.
 :::step Just below A
 load below motor: the motor wins, the speed rises towards A
 :::step Just above A
@@ -107,6 +112,7 @@ load above motor: the drive slows down, away from B
 load below motor: the drive speeds up, away from B, so B is unstable
 :::answer
 **A is stable, B is unstable**, the opposite of the usual rule, because at A the load rises faster than the motor torque, and at B the load falls faster than the motor torque.
+:::remember **Always compare both slopes.**
 ```
 
 ```example Worked example 4: axes turned round
@@ -114,6 +120,7 @@ load below motor: the drive speeds up, away from B, so B is unstable
 Two cases, with **speed on the vertical axis** and torque on the horizontal. (a) $T_L$ is constant (a vertical line); $T_M$ is an induction-motor curve, zero torque at the top (synchronous speed), rising to a peak as the speed falls, then falling. P is the crossing on the upper part (near synchronous speed), Q on the lower part. (b) $T_M$ is a straight line through the origin; $T_L$ is a curve crossing it at R (lower speed) and S (higher speed); between R and S the $T_L$ curve is at smaller torque than the $T_M$ line, and outside R and S at larger torque.
 :::find
 The stable points.
+:::idea With speed upward, look a little **above** the crossing.
 :::step P
 a little faster (higher on the graph) is towards synchronous speed, where $T_M$ falls below the constant $T_L$: the drive slows back; stable
 :::step Q
@@ -124,6 +131,7 @@ just above R, $T_M > T_L$ (between R and S the load is smaller): it speeds away;
 just above S, $T_L > T_M$: it slows back; just below S, $T_M > T_L$: it speeds back up; stable
 :::answer
 **P and S.** With the axes turned, compare the torques left-right at a slightly higher speed.
+:::remember **Load to the right of the motor: stable.**
 ```
 
 ## DC motors and stability

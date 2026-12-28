@@ -24,9 +24,11 @@ Kinds of singular point at $z = a$:
 Find the residue of $\dfrac{e^z}{z^2}$ at $z = 0$.
 :::given $e^z = 1 + z + \dfrac{z^2}{2} + \cdots$
 :::find the coefficient of $\dfrac1z$ in $\dfrac{e^z}{z^2}$
+:::idea The residue is the number in front of 1/z in the series.
 :::step Divide each term by $z^2$.
 $\dfrac{e^z}{z^2} = \dfrac{1}{z^2} + \dfrac{1}{z} + \dfrac12 + \cdots$
 :::answer $\ans{1}$. The point $0$ is a pole of order 2.
+:::remember **Write out the series and look.**
 ```
 
 ## Working out residues
@@ -42,40 +44,50 @@ $\dfrac{e^z}{z^2} = \dfrac{1}{z^2} + \dfrac{1}{z} + \dfrac12 + \cdots$
 Find the residues of $f(z) = \dfrac{2z + 1}{z(z - 1)}$.
 :::given simple poles at $0$ and $1$
 :::find cover up each factor
+:::idea Cover the factor and put in the number.
 :::step At $0$: $\dfrac{2(0) + 1}{0 - 1} = -1$. At $1$: $\dfrac{2(1) + 1}{1} = 3$.
 :::answer $\ans{\text{Res at } 0 = -1, \quad \text{Res at } 1 = 3}$
+:::remember **Simple pole: cover-up.**
 ```
 
 ```example Worked example 3: the $p/q'$ rule
 Find the residue of $\dfrac{1}{z^2 + 4}$ at $z = 2i$.
 :::given $p = 1$, $q = z^2 + 4$, $q' = 2z$
 :::find $\dfrac{p(2i)}{q'(2i)}$
+:::idea With a bottom that is hard to factor: top over slope of the bottom.
 :::answer $\ans{\dfrac{1}{4i} = -\dfrac{i}{4}}$
+:::remember **p(a)/q′(a).**
 ```
 
 ```example Worked example 4: a double pole
 Find the residue of $\dfrac{1}{z^2(z - 3)}$ at $z = 0$.
 :::given pole of order $m = 2$ at $0$
 :::find $\dfrac{1}{1!}\dfrac{d}{dz}\Big[z^2 f(z)\Big]$ at $z = 0$
+:::idea A double pole needs one derivative.
 :::step $z^2 f(z) = \dfrac{1}{z - 3}$, and $\dfrac{d}{dz}\dfrac{1}{z - 3} = -\dfrac{1}{(z - 3)^2}$.
 At $z = 0$: $-\dfrac19$
 :::answer $\ans{-\tfrac19}$
+:::remember **d/dz[(z − a)²f] at a.**
 ```
 
 ```example Worked example 5: the residue theorem
 Find $\displaystyle\oint_{|z| = 2} \frac{z + 2}{z(z - 1)}\,dz$.
 :::given simple poles at $0$ and $1$, both inside $|z| = 2$
 :::find the two residues
+:::idea Add the residues that are inside.
 :::step At $0$: $\dfrac{2}{-1} = -2$. At $1$: $\dfrac{3}{1} = 3$. Sum $= 1$.
 :::answer $\ans{2\pi i}$
+:::remember **∮ = 2πi Σ residues.**
 ```
 
 ```example Worked example 6: only one pole inside
 Find $\displaystyle\oint_{|z| = 2} \frac{dz}{(z - 1)(z - 4)}$.
 :::given poles at $1$ (inside) and $4$ (outside)
 :::find the residue at $1$ only
+:::idea Only count what lies within the circle.
 :::step $\dfrac{1}{1 - 4} = -\dfrac13$.
 :::answer $\ans{-\dfrac{2\pi i}{3}}$
+:::remember **Poles outside do not count.**
 ```
 
 ## A short cut for big circles
@@ -88,9 +100,11 @@ If $f = \dfrac{p(z)}{q(z)}$ with $\deg q \ge \deg p + 2$, then the residues at *
 Find $\displaystyle\oint_{|z| = 5} \frac{z}{(z - 1)^2(z + 2)}\,dz$.
 :::given poles at $1$ and $-2$, both inside; top degree 1, bottom degree 3
 :::find by the short cut
+:::idea With all poles inside and a much heavier bottom there is nothing left.
 :::step $3 \ge 1 + 2$, so the residues add to 0.
 Check: Res at $-2$ $= \dfrac{-2}{9}$; Res at $1$ $= \dfrac{d}{dz}\dfrac{z}{z + 2}\Big|_{z=1} = \dfrac{2}{(z + 2)^2}\Big|_{z=1} = \dfrac29$.
 :::answer $\ans{0}$
+:::remember **Degree at least 2 more below → sum 0.**
 ```
 
 ```remember

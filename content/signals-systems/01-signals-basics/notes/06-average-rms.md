@@ -65,6 +65,7 @@ Then RMS = $\sqrt{\text{mean square}}$. The same idea gives the average: average
 In each period $T$, a current rises as a ramp from 0 to $\given{4}$ A during the first half and is $\given{-4}$ A (flat) during the second half. Find its average and RMS values.
 :::given ramp 0 → 4 A for $T/2$; flat −4 A for $T/2$
 :::find $I_{\text{avg}}$ and $I_{\text{rms}}$
+:::idea Take each piece by itself: average and mean square. Then weigh with its time.
 :::step Average of each piece. $\fx{\text{ramp: } (a + b)/2}$
 ramp: $(0 + 4)/2 = 2$ A; flat: $-4$ A
 :::step Average of the waveform (each piece lasts half the period).
@@ -77,12 +78,14 @@ $\tfrac12 \times \tfrac{16}{3} + \tfrac12 \times 16 = \tfrac{8}{3} + 8 = \tfrac{
 $I_{\text{rms}} = \sqrt{32/3} = 4\sqrt{2/3} \approx 4 \times 0.816 = 3.27$ A
 :::answer $\ans{I_{\text{avg}} = -1\ \text{A},\ I_{\text{rms}} = 4\sqrt{2/3} \approx 3.27\ \text{A}}$
 **Sense check:** the RMS lies between the RMS of the ramp alone ($4/\sqrt3 = 2.31$) and the flat part (4). ✓ (With height $A$ in place of 4 the RMS is $\sqrt{2/3}\,A$: GATE 1995 asked this.)
+:::remember **Ramp 0→A: average A/2, mean square A²/3.** Root at the very end.
 ```
 
 ```example A waveform of three flat levels
 In each period of 4 ms a voltage is $\given{+6}$ V for 1 ms, $\given{-2}$ V for 2 ms and 0 for 1 ms. Find its average, mean square and RMS.
 :::given levels 6, −2, 0 for fractions ¼, ½, ¼
 :::find $V_{\text{avg}}$, mean square, $V_{\text{rms}}$
+:::idea Each level counts as long as it lasts.
 :::step Average. $\fx{\sum (\text{level} \times \text{fraction})}$
 $6 \times \tfrac14 + (-2) \times \tfrac12 + 0 \times \tfrac14 = 1.5 - 1 + 0 = 0.5$ V
 :::step Mean square. $\fx{\sum (\text{level}^2 \times \text{fraction})}$
@@ -91,12 +94,14 @@ $36 \times \tfrac14 + 4 \times \tfrac12 + 0 = 9 + 2 = 11$
 $\sqrt{11} \approx 3.32$ V
 :::answer $\ans{V_{\text{avg}} = 0.5\ \text{V},\ \text{mean square} = 11,\ V_{\text{rms}} \approx 3.32\ \text{V}}$
 Notice the −2 V level **lowers** the average but **raises** the mean square: squaring removes the sign.
+:::remember **Mean square = Σ level² × share of time.**
 ```
 
 ```example Worked example 2: a pulse train (duty cycle)
 A voltage is $\given{10}$ V for $\given{25\%}$ of each period and 0 for the rest. Find its average and RMS values.
 :::given height 10 V, on for $D = 0.25$ of the period
 :::find $V_{\text{avg}}$, $V_{\text{rms}}$
+:::idea On for a quarter: a quarter of the heat.
 :::step Average. $\fx{A \times D}$
 $10 \times 0.25 = 2.5$ V
 :::step Mean square. $\fx{A^2 \times D}$
@@ -105,6 +110,7 @@ $10^2 \times 0.25 = 100 \times 0.25 = 25$
 $\sqrt{25} = 5$ V
 :::answer $\ans{V_{\text{avg}} = 2.5\ \text{V},\ V_{\text{rms}} = 5\ \text{V}}$
 **Rule:** pulse of height $A$, duty cycle $D$: average $AD$, RMS $A\sqrt{D}$. A "half-wave rectified square wave" of 2 A ($D = \tfrac12$) has RMS $2\sqrt{1/2} = \sqrt2$ A.
+:::remember **avg = AD, rms = A√D.**
 ```
 
 ![A pulse train of height A that is on for a fraction D of each period (D = ¼ here). The average is AD and the RMS is A√D, which is higher](fig:sg1-duty-pulse)
@@ -115,6 +121,7 @@ $\sqrt{25} = 5$ V
 A current is $\given{+6}$ A for one quarter of each period and $\given{-2}$ A for the other three quarters. Find the average and RMS.
 :::given $+6$ A for $\tfrac14$; $-2$ A for $\tfrac34$
 :::find $I_{\text{avg}}$, $I_{\text{rms}}$
+:::idea Average zero still heats.
 :::step Average.
 $6 \times \tfrac14 + (-2) \times \tfrac34 = 1.5 - 1.5 = 0$
 :::step Mean square.
@@ -123,6 +130,7 @@ $36 \times \tfrac14 + 4 \times \tfrac34 = 9 + 3 = 12$
 $\sqrt{12} = 2\sqrt3 \approx 3.46$ A
 :::answer $\ans{I_{\text{avg}} = 0,\ I_{\text{rms}} = 2\sqrt3 \approx 3.46\ \text{A}}$
 A zero average does not mean zero heating ✓.
+:::remember **Rms is never zero for a live signal.**
 ```
 
 ## Waveforms made from a sine
@@ -147,6 +155,7 @@ Over any whole half cycle (0 to $\pi$) the $\sin 2\theta$ term is zero at both e
 $v(\theta) = V_m\sin\theta$ for $0 < \theta < \pi$ and 0 for $\pi < \theta < 2\pi$. Find the RMS value.
 :::given one period $2\pi$ (in angle $\theta = \omega t$)
 :::find $V_{\text{rms}}$
+:::idea Half the time, half the heat, so the rms goes by √2.
 :::step Area under $v^2$ in the "on" half. $\fx{\sin^2\theta = (1 - \cos2\theta)/2}$
 $\int_0^{\pi} V_m^2\sin^2\theta\,d\theta = V_m^2 \int_0^{\pi} \dfrac{1 - \cos 2\theta}{2}\,d\theta$
 $= V_m^2\left[\dfrac{\theta}{2} - \dfrac{\sin 2\theta}{4}\right]_0^{\pi} = V_m^2 \times \dfrac{\pi}{2}$
@@ -156,12 +165,14 @@ mean square $= \dfrac{V_m^2\,\pi/2}{2\pi} = \dfrac{V_m^2}{4}$
 $V_{\text{rms}} = V_m/2$
 :::answer $\ans{V_{\text{rms}} = V_m/2}$
 **Quick way:** the full sine has mean square $V_m^2/2$; keeping only half the time halves it to $V_m^2/4$.
+:::remember **Half wave: V_m/2.**
 ```
 
 ```example A sine switched on half way through each hump
 A controlled rectifier passes $v = V_m\sin\theta$ only from $\theta = \pi/2$ to $\pi$ in each period of $2\pi$, and gives 0 at all other times. Find its RMS value.
 :::given "on" from $\pi/2$ to $\pi$; period $2\pi$
 :::find $V_{\text{rms}}$
+:::idea Half of each hump is half of its area under the square, by symmetry.
 :::step Area under $\sin^2$ from $\pi/2$ to $\pi$. $\fx{\int\sin^2 = \tfrac{\theta}{2} - \tfrac{\sin 2\theta}{4}}$
 at $\pi$: $\tfrac{\pi}{2} - \tfrac{\sin 2\pi}{4} = \tfrac{\pi}{2} - 0$
 at $\pi/2$: $\tfrac{\pi}{4} - \tfrac{\sin\pi}{4} = \tfrac{\pi}{4} - 0$
@@ -172,6 +183,7 @@ $V_m^2 \times \tfrac{\pi}{4} \div 2\pi = \tfrac{V_m^2}{8}$
 $V_{\text{rms}} = \tfrac{V_m}{\sqrt8} = \tfrac{V_m}{2\sqrt2} \approx 0.354V_m$
 :::answer $\ans{V_{\text{rms}} = V_m/(2\sqrt2) \approx 0.354V_m}$
 Sense check: this is exactly half of each half-wave hump, so its mean square is half of $V_m^2/4$, that is $V_m^2/8$ ✓.
+:::remember **V_m/2 ÷ √2.**
 ```
 
 ## Sawtooth and triangle waves
@@ -186,6 +198,7 @@ A **triangle** from $-A$ to $+A$ is made of ramp pieces each going from $-A$ to 
 (a) A sawtooth voltage rises from 0 to $\given{12}$ V in each period. (b) A triangular voltage swings between $\given{-9}$ V and $\given{+9}$ V. Find the RMS of each.
 :::given (a) ramp 0 → 12; (b) ramps between −9 and 9
 :::find $V_{\text{rms}}$ of each
+:::idea Each straight line has a third of its peak square.
 :::step (a) Mean square of a ramp from 0 to $A$. $\fx{A^2/3}$
 $12^2/3 = 144/3 = 48$
 :::step (a) Root.
@@ -196,6 +209,7 @@ $(81 - 81 + 81)/3 = 27$
 $\sqrt{27} = 3\sqrt3 \approx 5.20$ V
 :::answer $\ans{(a)\ 4\sqrt3 \approx 6.93\ \text{V};\ (b)\ 3\sqrt3 \approx 5.20\ \text{V}}$
 Both are "peak ÷ √3" ✓.
+:::remember **Sawtooth and triangle: peak/√3.**
 ```
 
 ## Standard results to remember
@@ -248,6 +262,7 @@ It is like Pythagoras: two sides at right angles add as squares, not as lengths.
 A wire carries $\given{6}$ A DC together with a sinusoidal current of peak $\given{8}$ A. Find the RMS current.
 :::given $A_0 = 6$ A, sinusoid peak $A_1 = 8$ A
 :::find $I_{\text{rms}}$
+:::idea DC and AC heat independently.
 :::step Mean square of the DC part.
 $6^2 = 36$
 :::step Mean square of the sinusoid. $\fx{A_1^2/2}$
@@ -257,12 +272,14 @@ $I_{\text{rms}}^2 = 36 + 32 = 68$
 $I_{\text{rms}} = \sqrt{68} \approx 8.25$ A
 :::answer $\ans{I_{\text{rms}} = \sqrt{68} \approx 8.25\ \text{A}}$
 **Trap:** $6 + 8/\sqrt2 = 11.66$ A is wrong (RMS values do not add). **Estimate without a calculator:** $\sqrt{64} = 8$ and $\sqrt{81} = 9$, so $\sqrt{68}$ is a little above 8.
+:::remember **√(A₀² + A₁²/2). Never add the rms values.**
 ```
 
 ```example DC and two harmonics
 Find the RMS value of $x(t) = 2 + 3\cos t + 4\sin 2t$.
 :::given DC 2; sinusoid of peak 3 at $\omega = 1$; sinusoid of peak 4 at $\omega = 2$ (different frequencies)
 :::find $X_{\text{rms}}$
+:::idea The same with more parts.
 :::step DC part. $\fx{A_0^2}$
 $2^2 = 4$
 :::step First sinusoid. $\fx{A^2/2}$
@@ -274,6 +291,7 @@ $4 + 4.5 + 8 = 16.5$
 $\sqrt{16.5} \approx 4.06$
 :::answer $\ans{X_{\text{rms}} = \sqrt{16.5} \approx 4.06}$
 The mean square 16.5 is also the **power** of this signal in 1 Ω (Topic 5).
+:::remember **DC full square, each sine half its square.** Different frequencies only.
 ```
 
 ```watchout
@@ -300,6 +318,7 @@ So $y_{\text{avg}} = k\,x_{\text{avg}}$ always, but $y_{\text{rms}} = k\,x_{\tex
 A periodic voltage $x(t)$ has average $\given{1.5}$ V and RMS $\given{4}$ V. Find the average and RMS of $y(t) = -3x(t + 1)$.
 :::given $X_{\text{avg}} = 1.5$ V, $X_{\text{rms}} = 4$ V; $k = -3$, shift 1
 :::find $Y_{\text{avg}}$, $Y_{\text{rms}}$
+:::idea Shifting changes nothing, a factor scales both.
 :::step Shift: no effect.
 still 1.5 V and 4 V
 :::step Average scales by $k$.
@@ -308,6 +327,7 @@ $-3 \times 1.5 = -4.5$ V
 $|-3| \times 4 = 3 \times 4 = 12$ V
 :::answer $\ans{Y_{\text{avg}} = -4.5\ \text{V},\ Y_{\text{rms}} = 12\ \text{V}}$
 Sense check: turning a waveform upside down flips its average but not its heating ✓.
+:::remember **Average × k, rms × |k|.**
 ```
 
 ## How the exam asks it

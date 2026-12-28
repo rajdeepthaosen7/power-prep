@@ -26,12 +26,14 @@ $$i_L = \frac{V_m}{\omega L}(1 - \cos\omega t)$$
 An ideal diode connects an ac source to a pure inductance L.
 :::find
 For how long does the diode conduct?
+:::idea The coil gives back in the second half all it took in the first. The current just comes back to zero as the next cycle begins.
 :::step Current while conducting
 $i = (V_m/\omega L)(1 - \cos\omega t) \ge 0$ for every $\omega t$
 :::step The current never needs to reverse
 the diode never turns off
 :::answer
 **360°.**
+:::remember **Pure L: conducts always.**
 ```
 
 ```example Worked example 2: the shape of the current
@@ -39,6 +41,7 @@ the diode never turns off
 $v_s = 10\sin100\pi t$, ideal diode, $L = 0.1/\pi$ H.
 :::find
 The inductor current waveform.
+:::idea The current is a cosine lifted up so that it never goes below zero.
 :::step $\omega L$
 $100\pi\times0.1/\pi = 10$ Ω
 :::step Current
@@ -47,6 +50,7 @@ $i = (10/10)(1 - \cos100\pi t) = 1 - \cos100\pi t$ A
 zero at 0, 20, 40 ms; peak (2 A) at 10, 30 ms; never negative; smooth (no sharp corners)
 :::answer
 A **smooth wave** that touches zero once every 20 ms and peaks halfway between.
+:::remember **i = (V_m/ωL)(1 − cos ωt), peak 2V_m/ωL.**
 ```
 
 ```example Worked example 3: an SCR at zero firing angle
@@ -54,12 +58,14 @@ A **smooth wave** that touches zero once every 20 ms and peaks halfway between.
 $v = 230\sqrt2\sin(2\pi\times50t)$ V feeds an ideal inductor $L = 100$ mH through an ideal SCR fired at $\alpha = 0°$.
 :::find
 Peak inductor current.
+:::idea The SCR fired at 0° is the same as a diode.
 :::step $\omega L$
 $314.16\times0.1 = 31.42$ Ω
 :::step Peak $= 2V_m/\omega L$
 $2\times325.27/31.42$
 :::answer
 **20.71 A.**
+:::remember **Peak twice V_m/ωL.**
 ```
 
 ### Switching on part-way through the cycle
@@ -78,6 +84,7 @@ Switched on at $\theta_0$: peak $= \dfrac{V_m}{\omega L}(1 + \cos\theta_0)$, the
 $v_s = 100\sin\omega t$, $\omega = 100\pi$ rad/s, $L = 31.83$ mH, a switch and a diode in series with $L$. The switch closes at $t = 2.5$ ms; initial current zero.
 :::find
 Peak inductor current in the first cycle.
+:::idea Starting later leaves less of the positive half to build up current.
 :::step $\omega L$
 $314.16\times0.03183 = 10$ Ω
 :::step Switching angle
@@ -86,6 +93,7 @@ $\theta_0 = \omega t = 100\pi\times0.0025 = \pi/4 = 45°$
 $(100/10)(1 + 0.707)$
 :::answer
 **17.07 A.**
+:::remember **(V_m/ωL)(1 + cos θ₀).**
 ```
 
 ### Adding resistance
@@ -112,6 +120,7 @@ $$I_{avg} = \frac{1}{2\pi R}\int_{\theta_1}^{\pi-\theta_1}(V_m\sin\theta - E)\,d
 230 V, 50 Hz mains, 4:1 step-down transformer, half-wave diode charging a 12 V battery through 19.04 Ω.
 :::find
 Charging (average) current.
+:::idea The diode opens only when the supply is above the battery.
 :::step Secondary peak
 $V_s = 230/4 = 57.5$ V; $V_m = 57.5\sqrt2 = 81.32$ V
 :::step Turn-on angle
@@ -122,6 +131,7 @@ $2\times81.32\times\cos8.49° - 12(\pi - 0.296) = 160.85 - 34.14 = 126.71$
 $I_{avg} = 1.06$ A
 :::answer
 **About 1.06 A** (the nearest option in the GATE paper is 1.0 A).
+:::remember **sin θ₁ = E/V_m.** Peak value of the secondary!
 ```
 
 ```example Worked example 6: battery of 50 V
@@ -129,6 +139,7 @@ $I_{avg} = 1.06$ A
 $v_s = 100\sin(2\pi50t)$ V, ideal diode, $R = 10$ Ω, battery $V_{dc} = 50$ V.
 :::find
 Average diode current.
+:::idea The same: conducts from θ₁ to 180° − θ₁.
 :::step Turn-on angle
 $\theta_1 = \sin^{-1}(50/100) = 30° = \pi/6$
 :::step Bracket
@@ -137,6 +148,7 @@ $2\times100\times\cos30° - 50(\pi - \pi/3) = 173.21 - 104.72 = 68.49$
 $I_{avg} = 1.09$ A
 :::answer
 **1.09 A.**
+:::remember **I = [2V_m cos θ₁ − E(π − 2θ₁)]/2πR.**
 ```
 
 ## Which diodes conduct? Circuits with dc sources
@@ -155,6 +167,7 @@ When a circuit has several ideal diodes and dc sources, guess the states and che
 Common bottom rail. A 10 V cell feeds a 4 A dc current source into node X. D2 goes from X to node Y, which a 20 V cell holds at 20 V. A 2 A dc current source goes from Y into node Z. Switch S connects Z to the bottom rail. D3 goes from Z to a 40 V cell. D1 goes from X to Z. All ideal.
 :::find
 Which diodes conduct with S ON and with S OFF.
+:::idea A current source must have a way. Try the lowest voltage: there it will go, and this keeps the others shut.
 :::step S ON: Z is held at 0 V
 D3 has 0 V on its anode and 40 V on its cathode: **off**
 :::step The 4 A from X can go through D1 (to Z, 0 V) or D2 (to Y, 20 V)
@@ -165,6 +178,7 @@ through D3, so **D3 conducts** and Z = 40 V
 it takes D2, so X = 20 V and D1 (20 V anode, 40 V cathode) is **off**
 :::answer
 S ON: D1 conducts, D2 and D3 are off. S OFF: D1 is off, D2 and D3 conduct.
+:::remember **Current takes the lowest end.** Then check each diode.
 ```
 
 ## How the exam asks it

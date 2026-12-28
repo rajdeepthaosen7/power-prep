@@ -45,12 +45,14 @@ Change 15 V in series with 4 Ω into a current source.
 $\given{E = 15}$ V, $\given{R = 4\ \Omega}$ in series.
 :::find
 The equivalent $\find{I_s}$ in parallel with $R$.
+:::idea Two boxes are the same for the outside if they give the same current when shorted and the same voltage when open. Shorted, the first gives E/R; the resistor is not changed.
 :::step $I_s = E/R = 15/4$
 $\ans{3.75\text{ A}}$
 :::step $R$ stays the same, now in parallel
 $4\ \Omega$
 :::answer
 3.75 A in parallel with 4 Ω, arrow towards the old + terminal. Check: a short across either form draws 3.75 A; either form on open circuit shows $3.75\times4 = 15$ V ✓.
+:::remember **E in series with R → E/R beside R.**
 ```
 
 ```example Current form to voltage form
@@ -59,10 +61,12 @@ Change a 6 A source in parallel with 5 Ω into a voltage source.
 $\given{I_s = 6}$ A, $\given{R = 5\ \Omega}$ in parallel.
 :::find
 The equivalent $\find{E}$ in series with $R$.
+:::idea Backwards: left open, the 6 A must all go through the 5 Ω and make 30 V there. That is the voltage of the other box.
 :::step $E = I_sR = 6\times5$
 $\ans{30\text{ V}}$
 :::answer
 30 V in series with 5 Ω, with + at the terminal the arrow pointed to.
+:::remember **I beside R → I·R in series with R.**
 ```
 
 ```example Same outside, different inside
@@ -71,6 +75,7 @@ A 10 V source in series with 2 Ω is replaced by its equivalent 5 A source in pa
 Voltage form $\given{10}$ V, $\given{2\ \Omega}$; current form $\given{5}$ A, $\given{2\ \Omega}$; load $\given{3\ \Omega}$.
 :::find
 Load current, and the power lost in the internal 2 Ω, for each form.
+:::idea The two boxes are twins only from outside. Inside, the currents are different, so the heat inside is different too.
 :::step Voltage form: $I = 10/(2 + 3)$
 $2$ A
 :::step Loss inside: $I^2R = 2^2\times2$
@@ -83,6 +88,7 @@ $3$ A
 $18$ W
 :::answer
 The load gets 2 A (12 W) from both forms, but the internal losses are **8 W** and **18 W**. Equivalent outside, not inside.
+:::remember **Transform for the load, never for the loss inside.**
 ```
 
 ## Why it helps
@@ -101,6 +107,7 @@ A 15 V source with 4 Ω in series feeds a node X. From X to ground there are: a 
 $\given{15}$ V with $\given{4\ \Omega}$; $\given{2\ \Omega}$; $\given{6}$ A into X; $\given{3} + \given{5}$ Ω.
 :::find
 $\find{I_5}$, the current in the 5 Ω.
+:::idea A voltage source and a current source feed the same point. Turn the first into a current source; then currents simply add and one divider is left.
 :::step Transform 15 V with 4 Ω: $15/4$
 $3.75$ A in parallel with 4 Ω (panel b)
 :::step Current sources in parallel add: $3.75 + 6$
@@ -113,6 +120,7 @@ $7$ eighths
 $\dfrac{39}{28} \approx \ans{1.39\text{ A}}$
 :::answer
 About 1.39 A through the 5 Ω (it is in series with the 3 Ω, so the 8 Ω path's current is the 5 Ω's current). This is the same divider as in lesson 3.
+:::remember **Many branches on one node: make them all current sources.**
 ```
 
 ```example Two current sources become one loop
@@ -121,6 +129,7 @@ A 5 A current source in parallel with 4 Ω forms the left end, and a 10 A source
 Left: $\given{5}$ A ∥ $\given{4\ \Omega}$; right: $\given{10}$ A ∥ $\given{6\ \Omega}$; middle $\given{5\ \Omega}$.
 :::find
 The current in the $\find{5\ \Omega}$.
+:::idea Two ends with current sources and a resistor between. As voltage sources everything becomes one loop, and one loop is easy.
 :::step Left end to voltage form: $5\times4$
 $20$ V in series with 4 Ω, + at the top
 :::step Right end: $10\times6$
@@ -133,6 +142,7 @@ $15\ \Omega$
 $\ans{2.67\text{ A}}$
 :::answer
 About 2.67 A through the 5 Ω, flowing from the 10 A (stronger) side towards the 5 A side.
+:::remember **In a chain: make them all voltage sources.**
 ```
 
 ## Millman's theorem: many sources in parallel
@@ -169,6 +179,7 @@ Four branches, each a battery with a series resistor: 200 V with 50 Ω, 160 V wi
 $\given{200/50}$, $\given{160/40}$, $\given{100/25}$, $\given{80/20}$ (V/Ω), and $\given{20\ \Omega}$ alone.
 :::find
 The bus voltage $\find{V}$ and the current in the plain 20 Ω.
+:::idea Every battery tries to push the bus to its own voltage; the easier its path, the stronger its word. The bus settles at the fair mean.
 :::step Each battery branch gives $E/R$: $200/50$, $160/40$, $100/25$, $80/20$
 $4$ A each
 :::step Top: $4\times4$
@@ -183,6 +194,7 @@ $\approx \ans{86.5\text{ V}}$
 $\approx \ans{4.32\text{ A}}$
 :::answer
 About 86.5 V on the bus and 4.32 A in the 20 Ω load. (Not a weighted average of the batteries here, because the plain 20 Ω branch pulls the voltage down.)
+:::remember **Millman: sum of E/R ÷ sum of 1/R.** A plain resistor counts only below.
 ```
 
 ```example Two sources and one middle resistor
@@ -191,6 +203,7 @@ About 86.5 V on the bus and 4.32 A in the 20 Ω load. (Not a weighted average of
 $\given{8}$ V, $\given{12\ \Omega}$; $\given{2}$ V, $\given{8\ \Omega}$; $\given{8\ \Omega}$ alone.
 :::find
 $\find{V_M}$ and the current in the middle 8 Ω.
+:::idea The same mean with two batteries and a plain resistor. Choose a common denominator and the fractions disappear.
 :::step Work in 24ths: $\tfrac1{12} = \tfrac{2}{24}$, $\tfrac18 = \tfrac{3}{24}$
 unit $= \tfrac1{24}$ S
 :::step Top: $8\times\tfrac{2}{24} + 2\times\tfrac{3}{24}$
@@ -203,6 +216,7 @@ $22/8 = \ans{2.75\text{ V}}$
 $\approx \ans{0.34\text{ A}}$ from M to N
 :::answer
 $V_M = 2.75$ V; about 0.34 A flows down the middle 8 Ω.
+:::remember **Work in 24ths: top 22, bottom 8.**
 ```
 
 ```example A quick Millman
@@ -211,6 +225,7 @@ Three branches between the same two nodes: 12 V with 3 Ω, 6 V with 6 Ω (both +
 $\given{12/3}$, $\given{6/6}$ (V/Ω), and $\given{6\ \Omega}$.
 :::find
 $\find{V}$ of the top node.
+:::idea Add what each source would push into a short, then divide by all conductances.
 :::step Top: $12/3 + 6/6$
 $4 + 1 = 5$ A
 :::step Bottom: $\tfrac13 + \tfrac16 + \tfrac16$ (in sixths: $2 + 1 + 1$)
@@ -219,6 +234,7 @@ $\tfrac46 = \tfrac23$ S
 $\ans{7.5\text{ V}}$
 :::answer
 7.5 V. Sense check: it lies below the larger source (12 V), and the plain resistor pulls it down, as it should ✓.
+:::remember **The plain resistor pulls the voltage down.**
 ```
 
 ## Without a calculator

@@ -24,6 +24,7 @@ From the input: a 2 Ω series, a 3 Ω shunt, a 1 Ω series and a 6 Ω shunt (las
 $\given{2}$ series, $\given{3}$ shunt, $\given{1}$ series, $\given{6}$ shunt (Ω).
 :::find
 $\find{R_{in}}$.
+:::idea At the input everything hangs together, but at the far end the last two are simply in series. Start there and fold towards the input.
 :::step Far end: the 1 Ω series leads only into the 6 Ω shunt, so they are in series: $1 + 6$
 $7\ \Omega$ (panel b)
 :::step This 7 Ω hangs across the same two rails as the 3 Ω shunt: parallel, $3\times7/(3 + 7)$
@@ -32,6 +33,7 @@ $21/10 = 2.1\ \Omega$ (panel c)
 $R_{in} = \ans{4.1\ \Omega}$ (panel d)
 :::answer
 $R_{in} = 4.1$ Ω. Bounds check: more than the first series resistor (2 Ω), less than 2 Ω + 3 Ω = 5 Ω (the most the rest could add, since the rest is in parallel with 3 Ω) ✓.
+:::remember **Fold from the far end.**
 ```
 
 ```example Another finite ladder
@@ -40,6 +42,7 @@ From the input: a 5 Ω series, a 12 Ω shunt, a 2 Ω series and a 4 Ω shunt (la
 $\given{5}$ series, $\given{12}$ shunt, $\given{2}$ series, $\given{4}$ shunt (Ω).
 :::find
 $\find{R_{in}}$.
+:::idea The same folding. If one resistor is double the other, two thirds of the smaller one is the answer.
 :::step Far end in series: $2 + 4$
 $6\ \Omega$
 :::step In parallel with 12 Ω ($R \parallel 2R = \tfrac23\times6$)
@@ -48,6 +51,7 @@ $4\ \Omega$
 $R_{in} = \ans{9\ \Omega}$
 :::answer
 9 Ω. The ratio shortcut $R \parallel 2R = \tfrac23R$ (lesson 2) saved the product over sum.
+:::remember **R ∥ 2R = ⅔R.**
 ```
 
 ### Working backwards for voltages (the "assume 1 V" trick)
@@ -67,6 +71,7 @@ Ladder: 1 Ω series, 1 Ω shunt, 1 Ω series, 1 Ω shunt (last), fed with 13 V.
 All four resistors $\given{1\ \Omega}$; input $\given{13}$ V.
 :::find
 The voltage $\find{V_{out}}$ across the last shunt.
+:::idea Forward one would have to find many currents. Backward it is only counting: suppose 1 V at the end, walk to the input, then scale.
 :::step Assume 1 V across the last shunt. Its current: $1/1$
 $1$ A
 :::step The series 1 Ω before it carries the same 1 A; its drop: $1\times1$
@@ -87,6 +92,7 @@ $k = 2.6$
 $V_{out} = \ans{2.6\text{ V}}$
 :::answer
 2.6 V. Check by the forward way: $R_{in} = 1 + 1 \parallel (1 + 1) = 1 + \tfrac23 = \tfrac53$ Ω; input current $13\div\tfrac53 = 7.8$ A; middle node $13 - 7.8 = 5.2$ V; last shunt gets half of that, $2.6$ V ✓.
+:::remember **Assume 1, walk back, scale.**
 ```
 
 ```example A 2 Ω ladder fed with 15 V
@@ -95,6 +101,7 @@ Ladder: 2 Ω series, 2 Ω shunt, 2 Ω series, 2 Ω shunt (last), fed with 15 V.
 All four resistors $\given{2\ \Omega}$; input $\given{15}$ V.
 :::find
 $\find{V_{out}}$ across the last shunt.
+:::idea The same walk with 2 Ω. The voltages come out the same as before, because only ratios matter.
 :::step Assume 1 V at the end. Last shunt current: $1/2$
 $0.5$ A
 :::step Series drop before it: $0.5\times2$
@@ -115,6 +122,7 @@ $k = 3$
 $V_{out} = \ans{3\text{ V}}$
 :::answer
 3 V. Notice the ratio input : output is 5 : 1 for **any** ladder of four equal resistors of this shape, whatever their value, because scaling every resistor changes no ratio (lesson 3).
+:::remember **Equal resistors: always 5 : 1 for two sections.**
 ```
 
 ## The infinite ladder
@@ -149,6 +157,7 @@ Every section has a 2 Ω series resistor followed by a 1 Ω shunt.
 $\given{R_s = 2\ \Omega}$, $\given{R_p = 1\ \Omega}$.
 :::find
 $\find{R_{in}}$.
+:::idea An endless ladder without its first section is still endless: it looks the same. So put R itself in place of the rest.
 :::step Equation: $R^2 - R_sR - R_sR_p = 0$ with $R_s = 2$, $R_sR_p = 2$
 $R^2 - 2R - 2 = 0$
 :::step Quadratic formula: $R = \dfrac{2 + \sqrt{4 + 8}}{2}$
@@ -159,6 +168,7 @@ $R = 1 + \sqrt3$
 $R \approx \ans{2.73\ \Omega}$
 :::answer
 $1 + \sqrt3 \approx 2.73$ Ω. Bounds check: between $R_s = 2$ and $R_s + R_p = 3$ ✓.
+:::remember **R = R_s + (R_p ∥ R).**
 ```
 
 ```example The same ladder, but starting with a shunt (GATE 2016 type)
@@ -167,6 +177,7 @@ Ladder A is the infinite ladder of the last example (2 Ω series first, then 1 �
 $\given{R_A = 1 + \sqrt3}$ Ω; ladder B = 1 Ω shunt, then ladder A.
 :::find
 $\find{R_B}$ in terms of $R_A$.
+:::idea Behind the first shunt stands the whole old ladder, with its known R. Just put 1 Ω beside it.
 :::step Everything after the first 1 Ω shunt is exactly ladder A, connected across the same two rails
 $R_B = 1 \parallel R_A$
 :::step Product over sum
@@ -175,6 +186,7 @@ $R_B = \dfrac{1\times R_A}{1 + R_A} = \dfrac{R_A}{1 + R_A}$
 $R_B \approx \ans{0.73\ \Omega}$
 :::answer
 $R_B = \dfrac{R_A}{1 + R_A} \approx 0.73$ Ω, so $R_B < R_A$. A shunt at the input can only lower the resistance (parallel is smaller than the smallest).
+:::remember **Use what you already have.**
 ```
 
 ```example All sections equal: the golden ratio
@@ -183,6 +195,7 @@ Every series and every shunt resistor is $R$. Find the input resistance $R_{in}$
 $\given{R_s = R_p = R}$.
 :::find
 $\find{R_{in}}$ as a multiple of $R$.
+:::idea With all equal, only the multiple x is unknown. Taking R out leaves a small quadratic.
 :::step Write $R_{in} = xR$. The equation becomes $x^2R^2 - R\cdot xR - R\cdot R = 0$; divide by $R^2$
 $x^2 - x - 1 = 0$
 :::step Quadratic formula
@@ -191,6 +204,7 @@ $x = \dfrac{1 + \sqrt{1 + 4}}{2} = \dfrac{1 + \sqrt5}{2}$
 $x \approx 1.618$
 :::answer
 $R_{in} = \dfrac{1 + \sqrt5}{2}R \approx 1.618R$, the golden ratio. For 1 Ω resistors, $R_{in} \approx 1.618$ Ω.
+:::remember **Golden ratio: 1.618 R.**
 ```
 
 ```example Testing options instead of solving
@@ -199,12 +213,14 @@ An infinite ladder has a 1 Ω series resistor followed by a 2 Ω shunt in every 
 $\given{R_s = 1\ \Omega}$, $\given{R_p = 2\ \Omega}$.
 :::find
 $\find{R_{in}}$.
+:::idea In an exam: limit first, then try. R must be more than the first resistor and less than the first two together.
 :::step Bounds: between $R_s$ and $R_s + R_p$
 between 1 and 3: (A), (C) out
 :::step Test (B) in $R = R_s + (R_p \parallel R)$: right side $= 1 + (2 \parallel 2)$
 $1 + 1 = 2$ ✓
 :::answer
 $R_{in} = \ans{2\ \Omega}$, option (B). The quadratic agrees: $R^2 - R - 2 = 0$ factors as $(R - 2)(R + 1) = 0$.
+:::remember **Between R_s and R_s + R_p.**
 ```
 
 **For interest: the voltage falls by the same factor in every section.** In an infinite ladder, each node looks into the same resistance $R$ as the input. So each section is the same divider: the voltage at the next node is the voltage at this node times

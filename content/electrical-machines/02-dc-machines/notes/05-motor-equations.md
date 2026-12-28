@@ -46,6 +46,7 @@ Read the second form carefully. The current is set by the **difference** between
 A $\given{230\ \text{V}}$ DC motor has $R_a = \given{0.4\ \Omega}$. When running, its back emf is $\given{218\ \text{V}}$. Find the armature current. What would the current be at the moment of starting?
 :::given $V = 230$ V, $R_a = 0.4\ \Omega$, $E_b = 218$ V
 :::find $\find{I_a}$ running, and at start
+:::idea The turning armature makes its own voltage against the supply. Only the small rest drives the current. At standstill there is no such brake.
 :::step Voltage left to push current through $R_a$. $\fx{V - E_b}$
 $230 - 218 = 12$ V
 :::step Running current. $\fx{I_a = (V - E_b)/R_a}$
@@ -53,6 +54,7 @@ $12 \div 0.4 = 30$ A
 :::step At start the armature is still, so $E_b = 0$.
 $230 \div 0.4 = 575$ A
 :::answer $\ans{30\ \text{A running; 575 A at start}}$, about nineteen times the running current.
+:::remember **I_a = (V − E_b)/R_a.** That is why a starter is needed.
 ```
 
 ### Why the back emf is a blessing
@@ -117,6 +119,7 @@ At maximum power, half the input is lost in $R_a$, so efficiency is **below 50 %
 A $\given{240\ \text{V}}$ motor has $R_a = \given{0.5\ \Omega}$. Find the armature current and the power developed when $P_m$ is at its largest.
 :::given $V = 240$ V, $R_a = 0.5\ \Omega$
 :::find $\find{I_a}$ and $\find{P_{m,max}}$
+:::idea Maximum power comes when half the voltage is lost in the armature. Only half the input is useful, so nobody runs a motor like this.
 :::step Back emf at the peak.
 $E_b = 240 \div 2 = 120$ V
 :::step Current at the peak. $\fx{I_a = V/(2R_a)}$
@@ -124,6 +127,7 @@ $240 \div 1 = 240$ A
 :::step Power. $\fx{P_m = E_bI_a}$
 $120 \times 240 = 28{,}800$ W
 :::answer $\ans{I_a = 240\ \text{A},\ P_{m,max} = 28.8\ \text{kW}}$. Check: $V^2/(4R_a) = 57{,}600/2 = 28{,}800$ W ✓. Input is $240 \times 240 = 57.6$ kW, so half is wasted.
+:::remember **E_b = V/2 for the most power, 50 % efficiency.**
 ```
 
 ## The torque equation
@@ -168,6 +172,7 @@ In SI units, the **same** number $K\phi$ appears in $E_b = K\phi\omega$ (volts p
 A $\given{220\ \text{V}}$ separately excited motor runs at $\given{1500\ \text{rpm}}$ on no load (neglect $I_aR_a$ at no load). The field is constant. Find the torque when the armature current is $\given{10\ \text{A}}$.
 :::given $V = 220$ V, $N_0 = 1500$ rpm, $I_a = 10$ A
 :::find $\find{T}$
+:::idea One constant Kφ links both sides: volts per rad/s and torque per ampere. Get it from the no-load speed.
 :::step Convert speed to rad/s. $\fx{\omega = 2\pi N/60}$
 $2 \times 3.1416 \times 1500 = 9424.8$
 $9424.8 \div 60 = 157.08$ rad/s
@@ -176,12 +181,14 @@ $220 \div 157.08 = 1.4006$ V·s/rad
 :::step Torque. $\fx{T = K\phi I_a}$
 $1.4006 \times 10 = 14.0$ N·m
 :::answer $\ans{T \approx 14.0\ \text{N·m}}$. Check by power: $220 \times 10 \div 157.08 = 14.0$ ✓
+:::remember **E = Kφω, T = KφI.** Speed in rad/s.
 ```
 
 ```example Worked example 4: torque at standstill gives Kφ
 A separately excited motor has $R_a = \given{0.1\ \Omega}$ and constant field. With $\given{50\ \text{V}}$ applied and the rotor held still, it gives $\given{400\ \text{N·m}}$. Find its no-load speed at $\given{200\ \text{V}}$.
 :::given $R_a = 0.1\ \Omega$, $V_1 = 50$ V, $T = 400$ N·m at $\omega = 0$, $V_2 = 200$ V
 :::find $\find{\omega_0}$ at 200 V
+:::idea Held still, there is no back emf, so the current is simply V/R. The torque then gives Kφ, and Kφ gives the speed.
 :::step At standstill $E_b = 0$, so $I_a = V/R_a$.
 $50 \div 0.1 = 500$ A
 :::step $K\phi$ from torque. $\fx{K\phi = T/I_a}$
@@ -189,6 +196,7 @@ $400 \div 500 = 0.8$
 :::step At no load $E_b \approx V$. $\fx{\omega = E_b/K\phi}$
 $200 \div 0.8 = 250$ rad/s
 :::answer $\ans{\omega_0 = 250\ \text{rad/s}}$ (about 2390 rpm). The torque test at standstill and the no-load speed share the same $K\phi$.
+:::remember **Standstill gives Kφ, Kφ gives ω₀.**
 ```
 
 ## The speed equation
@@ -228,6 +236,7 @@ No-load speed $\omega_0 = V/K\phi$; speed drop at torque $T$ is $R_aT/(K\phi)^2$
 The motor of Worked example 3 ($K\phi = \given{1.4006}$, $V = \given{220\ \text{V}}$) has $R_a = \given{0.5\ \Omega}$. Find its speed when it delivers $\given{14\ \text{N·m}}$.
 :::given $K\phi = 1.4006$, $V = 220$ V, $R_a = 0.5\ \Omega$, $T = 14$ N·m
 :::find $\find{\omega}$ and $\find{N}$
+:::idea Start from the no-load speed and take off a little for the armature drop.
 :::step No-load speed. $\fx{\omega_0 = V/K\phi}$
 $220 \div 1.4006 = 157.08$ rad/s
 :::step $(K\phi)^2$.
@@ -240,6 +249,7 @@ $157.08 - 3.57 = 153.5$ rad/s
 :::step In rpm. $\fx{N = 60\omega/2\pi}$
 $153.5 \times 9.549 = 1466$ rpm
 :::answer $\ans{N \approx 1466\ \text{rpm}}$. Check another way: $I_a = 10$ A, $E_b = 220 - 5 = 215$ V, $\omega = 215/1.4006 = 153.5$ ✓. The speed fell only about 2 %.
+:::remember **ω = V/Kφ − R_aT/(Kφ)².**
 ```
 
 To compare two operating points of the same motor:
@@ -253,6 +263,7 @@ For a shunt motor with constant field, $\phi_1 = \phi_2$, so $N_2/N_1 = E_{b2}/E
 A separately excited motor runs at $\given{1200\ \text{rpm}}$ taking $\given{20\ \text{A}}$ from $\given{250\ \text{V}}$. $R_a = \given{0.5\ \Omega}$. The supply falls to $\given{200\ \text{V}}$. The field and the load torque do not change. Find the new speed.
 :::given $V_1 = 250$ V, $I_a = 20$ A, $N_1 = 1200$ rpm, $R_a = 0.5\ \Omega$, $V_2 = 200$ V
 :::find $\find{N_2}$
+:::idea The same torque needs the same current, so the same drop. Speed follows the **back emf**, not the supply.
 :::step Same torque and same flux, so same current ($T = K\phi I_a$).
 $I_a = 20$ A
 :::step Armature drop.
@@ -265,6 +276,7 @@ $200 - 10 = 190$ V
 $1200 \times 190 = 228{,}000$
 $228{,}000 \div 240 = 950$ rpm
 :::answer $\ans{N_2 = 950\ \text{rpm}}$. The trap answer 960 rpm scales speed with $V$ ($1200 \times 200/250$); it forgets that the 10 V drop does not shrink.
+:::remember **N ∝ E_b at fixed flux.**
 ```
 
 ## How the exam asks it

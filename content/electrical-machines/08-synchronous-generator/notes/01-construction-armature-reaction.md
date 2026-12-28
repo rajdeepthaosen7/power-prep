@@ -26,6 +26,7 @@ Why put the armature on the stator? Think of the two windings as two jobs. The *
 A $\given{210\ \text{MW}}$, $\given{15.75\ \text{kV}}$, star-connected, 3-phase turbo-alternator works at $\given{0.85}$ power factor. Find the line current.
 :::given $P = 210$ MW, $V_L = 15.75$ kV, $\cos\phi = 0.85$
 :::find $I_L$
+:::idea Three-phase power, turned round for the current. Nine thousand amperes: too much for slip rings.
 :::step 3-phase power: $\fx{P = \sqrt3\,V_L I_L\cos\phi}$, so $\fx{I_L = P/(\sqrt3 V_L\cos\phi)}$. First $\sqrt3 \times 15750$
 $1.732 \times 15750 = 27279$
 :::step Times the power factor
@@ -33,6 +34,7 @@ $27279 \times 0.85 = 23187$
 :::step Divide the power by it
 $210\,000\,000 \div 23187 = 9057$ A
 :::answer $\ans{I_L \approx 9060\ \text{A}}$ at 15.75 kV. The field of such a machine needs only a few thousand amperes at a few hundred volts, a tiny share of the output.
+:::remember **So the armature stands still and the field turns.**
 ```
 
 Now imagine passing **9,000 A at 15.75 kV** through sliding brushes on a spinning shaft. The sparking, wear and insulation problems would be impossible. So:
@@ -60,6 +62,7 @@ Now imagine passing **9,000 A at 15.75 kV** through sliding brushes on a spinnin
 Rim speed $v = \pi D N/60$ ($D$ = rotor diameter in m, $N$ in rpm, $v$ in m/s). Compare a hydro rotor of $\given{D = 10\ \text{m}}$ at $\given{150\ \text{rpm}}$ with a turbo rotor of $\given{D = 1.1\ \text{m}}$ at $\given{3000\ \text{rpm}}$.
 :::given Hydro: $D = 10$ m, $N = 150$ rpm. Turbo: $D = 1.1$ m, $N = 3000$ rpm.
 :::find $v$ for each
+:::idea Way of one turn times turns per second. A small fat rotor at 3000 rpm is as fast at the rim as a huge slow one.
 :::step Hydro: distance per turn $= \pi \times 10$
 $31.4$ m
 :::step Turns per second: $150 \div 60$
@@ -73,6 +76,7 @@ $50$
 :::step Turbo rim speed: $3.46 \times 50$
 $173$ m/s
 :::answer $\ans{78.5\ \text{m/s (hydro)};\ 173\ \text{m/s (turbo)}}$. With one-ninth of the diameter, the turbo rim still moves more than twice as fast, over 600 km/h. Projecting poles would tear off, so the turbo rotor is one solid forged steel drum, kept thin (about 1 m) and made long (several metres) to get enough size without a big diameter.
+:::remember **v = πDN/60.** The rim speed limits the diameter.
 ```
 
 The cylindrical rotor's field winding is **buried in slots** cut along the drum and held in by steel wedges. Because its air gap is the same all round, the flux is shaped into a sine wave by **spreading the field coils** over many slots. In a salient-pole rotor the sine shape comes from **shaping the pole face**, so the gap is shortest at the pole centre.
@@ -106,11 +110,13 @@ For 50 Hz: 2 poles → 3000 rpm, 4 → 1500, 6 → 1000, 8 → 750, 20 → 300 r
 A hydro generator runs at $\given{300\ \text{rpm}}$ on a $\given{50\ \text{Hz}}$ system. How many poles does it have?
 :::given $N_s = 300$ rpm, $f = 50$ Hz
 :::find $P$
+:::idea A slow turbine must pass many poles to make 50 cycles.
 :::step Rearrange $\fx{N_s = 120f/P}$ to $\fx{P = 120f/N_s}$. First $120 \times 50$
 $6000$
 :::step Divide by the speed
 $6000 \div 300 = 20$
 :::answer $\ans{20\ \text{poles}}$ (salient pole, as expected at such a low speed). Sense check: 10 pairs × 5 revolutions per second = 50 cycles per second ✓.
+:::remember **P = 120f/N. Slow water wheel, many poles.**
 ```
 
 ```watchout
@@ -139,6 +145,7 @@ $\phi$ = flux per pole (Wb), $T_{ph}$ = turns per phase in series, $k_w = k_p\,k
 A $\given{4\text{-pole}}$, $\given{50\ \text{Hz}}$, star-connected alternator has flux per pole $\given{0.05\ \text{Wb}}$, $\given{100}$ turns per phase and winding factor $\given{0.95}$. Find the phase and line emf.
 :::given $f = 50$ Hz, $\phi = 0.05$ Wb, $T_{ph} = 100$, $k_w = 0.95$
 :::find $E_{ph}$ and $E_L$
+:::idea The usual emf formula, less the small winding loss.
 :::step $\fx{E_{ph} = 4.44 f\phi T_{ph}k_w}$. First $4.44 \times 50$
 $222$
 :::step Times $\phi = 0.05$
@@ -150,6 +157,7 @@ $1110 \times 0.95 = 1054.5$ V
 :::step Star connection: $\fx{E_L = \sqrt3 E_{ph}}$
 $1.732 \times 1054.5 = 1826$ V
 :::answer $\ans{E_{ph} = 1054.5\ \text{V},\ E_L \approx 1826\ \text{V}}$
+:::remember **E_ph = 4.44 f φ T k_w; star × √3.**
 ```
 
 ```remember
@@ -260,6 +268,7 @@ $$\fx{E = \sqrt{(V\cos\phi + IR_a)^2 + (V\sin\phi \pm IX_s)^2}}$$
 An $\given{11\ \text{kV}}$, star-connected, 3-phase alternator has $\given{R_a = 0.4\ \Omega}$ and $\given{X_s = 6\ \Omega}$ per phase. It supplies $\given{300\ \text{A}}$ at $\given{0.8\ \text{pf lagging}}$ at rated voltage. Find the emf per phase and line.
 :::given $V_L = 11$ kV, $R_a = 0.4\ \Omega$, $X_s = 6\ \Omega$, $I = 300$ A, $\cos\phi = 0.8$, $\sin\phi = 0.6$
 :::find $E_{ph}$, $E_L$
+:::idea Split everything into "along the current" and "across the current". Drops of R lie along, of X across. Then Pythagoras.
 :::step Phase voltage: $11000 \div \sqrt3$
 $6351$ V
 :::step Along $I$: $V\cos\phi = 6351 \times 0.8$
@@ -281,6 +290,7 @@ $\sqrt{58.53 \times 10^6} = 7650$ V
 :::step Line value: $7650 \times 1.732$
 $13250$ V
 :::answer $\ans{E_{ph} \approx 7650\ \text{V},\ E_L \approx 13.25\ \text{kV}}$. Sense check: the field must make about 20 % more than the terminal voltage to cover the drop at this lagging load.
+:::remember **E² = (V cos φ + IR)² + (V sin φ + IX)².** Lagging +.
 ```
 
 Next, the same idea in per unit at three power factors. ("Per unit", pu, means "as a fraction of the rated value": $V = 1$ pu is rated voltage.)
@@ -298,6 +308,7 @@ This is armature reaction again, seen from outside: a lagging load demagnetises,
 A generator supplies $\given{V = 1.0\ \text{pu}}$ and $\given{I = 1.0\ \text{pu}}$ at $\given{0.8\ \text{pf lagging}}$, with $\given{X_s = 1.0\ \text{pu}}$ and $R_a = 0$. Find $E$.
 :::given $V = 1.0$, $I = 1.0\angle -36.87°$, $X_s = 1.0$
 :::find $|E|$
+:::idea The inductive load weakens the field, so the machine must be excited more.
 :::step Write $I$ in parts: $\cos = 0.8$, $\sin = 0.6$, lagging
 $\mathbf I = 0.8 - j0.6$
 :::step $\fx{jX_s\mathbf I}$: multiply by $j1.0$ (use $j \times -j = 1$)
@@ -309,12 +320,14 @@ $2.56 + 0.64 = 3.2$
 :::step Root
 $\sqrt{3.2} = 1.79$ pu
 :::answer $\ans{E = 1.79\ \text{pu}}$, far above $V$, because the lagging load demagnetises. Check by the formula: $\sqrt{0.8^2 + (0.6 + 1.0)^2} = \sqrt{0.64 + 2.56} = 1.79$ ✓.
+:::remember **Lagging: E well above V.**
 ```
 
 ```example Worked example 7: emf for a leading load (per unit)
 The same generator supplies $\given{I = 1.0\ \text{pu}}$ at $\given{0.8\ \text{pf leading}}$. Find $E$.
 :::given $V = 1.0$, $\mathbf I = 0.8 + j0.6$, $X_s = 1.0$
 :::find $|E|$
+:::idea The capacitive load helps the field. So E may be below V.
 :::step $\fx{jX_s\mathbf I}$: $j \times 0.8 = j0.8$ and $j \times j0.6 = -0.6$
 $-0.6 + j0.8$
 :::step $\fx{\mathbf E = \mathbf V + jX_s\mathbf I}$
@@ -324,6 +337,7 @@ $0.16 + 0.64 = 0.80$
 :::step Root
 $\sqrt{0.80} = 0.89$ pu
 :::answer $\ans{E = 0.89\ \text{pu}}$, less than $V$: the leading load magnetises, so less field current is needed. By the formula: $\sqrt{0.8^2 + (0.6 - 1.0)^2} = \sqrt{0.64 + 0.16} = 0.89$ ✓.
+:::remember **Leading: put −IX. E can be smaller than V.**
 ```
 
 ```watchout

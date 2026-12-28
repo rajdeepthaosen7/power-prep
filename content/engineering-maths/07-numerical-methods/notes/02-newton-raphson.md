@@ -19,52 +19,64 @@ The Newton-Raphson method is the GATE favourite of this chapter. It uses the tan
 Solve $x^3 - 2x - 5 = 0$ by Newton-Raphson, starting from $x_0 = 2$. Do two steps.
 :::given $f(x) = x^3 - 2x - 5$, $f'(x) = 3x^2 - 2$
 :::find $x_1$ and $x_2$
+:::idea Slide down the tangent to the axis and start again there.
 :::step $f(2) = 8 - 4 - 5 = -1$, $f'(2) = 12 - 2 = 10$, so $x_1 = 2 - \dfrac{-1}{10} = 2.1$.
 $f(2.1) = 9.261 - 4.2 - 5 = 0.061$, $f'(2.1) = 13.23 - 2 = 11.23$, so $x_2 = 2.1 - \dfrac{0.061}{11.23} = 2.0946$.
 :::answer $\ans{x_1 = 2.1,\ x_2 = 2.0946}$. The true root is $2.09455$, so two steps already give four decimals.
+:::remember **x − f/f′.**
 ```
 
 ```example Worked example 2: the square-root formula
 Find $\sqrt{10}$ by Newton-Raphson from $x_0 = 3$.
 :::given $f(x) = x^2 - 10$, $f'(x) = 2x$
 :::find the iteration formula and two steps
+:::idea For a root it is the mean of guess and N/guess.
 :::step $x_{n+1} = x_n - \dfrac{x_n^2 - 10}{2x_n} = \dfrac{2x_n^2 - x_n^2 + 10}{2x_n} = \dfrac12\left(x_n + \dfrac{10}{x_n}\right)$.
 $x_1 = \tfrac12(3 + 3.3333) = 3.1667$. $x_2 = \tfrac12(3.1667 + 3.1579) = 3.16228$.
 :::answer $\ans{x_{n+1} = \tfrac12\left(x_n + \tfrac{10}{x_n}\right),\ \sqrt{10} \approx 3.1623}$
+:::remember **½(x + N/x).**
 ```
 
 ```example Worked example 3: the error after two steps
 Solve $x^2 - 2 = 0$ from $x_0 = 1$. Find the absolute error after the second iteration.
 :::given $x_{n+1} = \tfrac12\left(x_n + \tfrac{2}{x_n}\right)$, true root $\sqrt2 = 1.414214$
 :::find $|x_2 - \sqrt2|$
+:::idea The error is squared each time, so it dies fast.
 :::step $x_1 = \tfrac12(1 + 2) = 1.5$. $x_2 = \tfrac12(1.5 + 1.3333) = 1.416667$.
 Error $= 1.416667 - 1.414214 = 0.002453$.
 :::answer $\ans{\approx 0.0025}$. After step 1 the error was $0.086$; after step 2 it is about $0.086^2/2.8$, which shows the squaring.
+:::remember **Correct digits about double.**
 ```
 
 ```example Worked example 4: an engineering equation in degrees
 A generator gives $P = 1.4\sin\delta + 0.15\sin 2\delta$ (per unit). Find $\delta$ for $P = 0.8$ with one Newton-Raphson step from $\delta_0 = 30^\circ$.
 :::given $f(\delta) = 1.4\sin\delta + 0.15\sin 2\delta - 0.8$, $f'(\delta) = 1.4\cos\delta + 0.3\cos 2\delta$ (per radian)
 :::find $\delta_1$ in degrees
+:::idea The slope is per radian, so the step comes in radians.
 :::step $f(30^\circ) = 0.7 + 0.1299 - 0.8 = 0.0299$. $f'(30^\circ) = 1.2124 + 0.15 = 1.3624$.
 Correction $= -\dfrac{0.0299}{1.3624} = -0.02195$ **radian** $= -1.258^\circ$.
 :::answer $\ans{\delta_1 \approx 28.74^\circ}$
+:::remember **× 57.3 for degrees.**
 ```
 
 ```example Worked example 5: when Newton-Raphson breaks down
 Try $f(x) = x^3 - 3x + 1$ from $x_0 = 1$.
 :::given $f'(x) = 3x^2 - 3$
 :::find $x_1$
+:::idea A flat tangent never meets the axis.
 :::step $f'(1) = 3 - 3 = 0$. The tangent at $x_0 = 1$ is flat, so it never meets the $x$-axis.
 :::answer $\ans{x_1 \text{ cannot be found}}$. Pick another start, such as $x_0 = 0$ (giving $x_1 = \tfrac13$).
+:::remember **f′ = 0 → take another start.**
 ```
 
 ```example Worked example 6: one secant step
 Use the secant method on $x^3 - x - 1 = 0$ with $x_0 = 1$, $x_1 = 2$.
 :::given $f(1) = -1$, $f(2) = 5$
 :::find $x_2$
+:::idea No derivative at hand: use the line through the last two points.
 :::step $x_2 = 2 - 5 \cdot \dfrac{2 - 1}{5 - (-1)} = 2 - \dfrac56$.
 :::answer $\ans{x_2 \approx 1.1667}$. The first secant step is the same as the first false-position step.
+:::remember **Secant: slope from two points.**
 ```
 
 ```remember

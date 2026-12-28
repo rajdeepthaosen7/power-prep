@@ -118,12 +118,14 @@ $$\eta_{\text{combined}} = \eta_1 + \eta_2(1 - \eta_1)$$
 Gas turbine efficiency 35 %; the steam cycle turns 30 % of the exhaust heat into work.
 :::find
 Overall efficiency of the combined cycle.
+:::idea The gas turbine's hot exhaust is a free gift. The steam cycle works with what was left over.
 :::step Work from the gas turbine
 0.35 of the fuel heat
 :::step Heat left in the exhaust, then work from the steam cycle
 (1 − 0.35) × 0.30 = 0.65 × 0.30 = 0.195
 :::answer
 η = 0.35 + 0.195 = **0.545, about 55 %**. Two modest machines in series beat either one alone, because the second one feeds on what the first threw away.
+:::remember **η = η₁ + (1 − η₁)η₂.**
 ```
 
 A combined-cycle plant can be used for base or intermediate load.

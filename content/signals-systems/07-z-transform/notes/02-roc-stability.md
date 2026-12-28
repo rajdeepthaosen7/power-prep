@@ -75,6 +75,7 @@ At a pole, $X(z)$ is infinite (the bottom of the fraction is zero). A sum that s
 ```example Two-sided exponential
 :::given $\given{x[n] = 0.9^{|n|}}$ (it falls away on both sides of $n = 0$)
 :::find $\find{\text{ROC}}$
+:::idea The right half needs outside, the left half inside.
 :::step Right part, $n \ge 0$: $|n| = n$
 $0.9^n u[n]$
 :::step It is $a^n u[n]$ with $a = 0.9$: ROC outside the pole
@@ -86,11 +87,13 @@ $|z| < 1/0.9 = 1.11$
 :::step Both parts must settle: the overlap
 $0.9 < |z| < 1.11$
 :::answer $\ans{0.9 < |z| < 1/0.9}$: a ring containing the unit circle, so the DTFT exists. Sense check: $0.9^{|n|}$ dies away on both sides, so of course its DTFT exists ✓.
+:::remember **Two-sided → ring.** Here 0.9 to 1/0.9.
 ```
 
 ```example A sum of two signals
 :::given $\given{x[n] = (0.5)^{|n|} + (0.8)^n u[n]}$
 :::find $\find{\text{ROC}}$
+:::idea Every part must be happy.
 :::step $(0.5)^{|n|}$: right part needs $|z| > 0.5$; left part $(1/0.5)^n = 2^n$ for $n \le -1$ needs
 $|z| < 2$
 :::step So the first term alone has
@@ -100,11 +103,13 @@ $|z| > 0.8$
 :::step Overlap of $0.5 < |z| < 2$ and $|z| > 0.8$
 $0.8 < |z| < 2$
 :::answer $\ans{0.8 < |z| < 2}$. The larger right-sided pole (0.8) sets the inner edge. Trap: forgetting the second term and answering $0.5 < |z| < 2$.
+:::remember **Overlap of all regions.**
 ```
 
 ```example A signal with no z-transform
 :::given $\given{x[n] = 1}$ for every $n$ (a constant that has always been there)
 :::find whether $X(z)$ exists
+:::idea One needs more than 1, the other less than 1: no place left.
 :::step Split: $x = u[n] + u[-n-1]$; right part $u[n]$ needs
 $|z| > 1$
 :::step Left part $u[-n-1]$ is $1^n$ for $n \le -1$, pole at 1; it needs
@@ -112,6 +117,7 @@ $|z| < 1$
 :::step Overlap of $|z| > 1$ and $|z| < 1$
 empty
 :::answer $\ans{\text{No z-transform}}$: no $z$ makes both halves settle. Two-sided signals need a real gap between the poles of the two sides.
+:::remember **No overlap → no transform.**
 ```
 
 ## Same $X(z)$, three ROCs, three signals
@@ -123,6 +129,7 @@ Now we can finish the inverse z-transform properly. Each pole of $X(z)$ gives on
 ```example One formula, three signals
 :::given $\given{X(z) = \dfrac{z}{(z-1)(z-0.5)} = \dfrac{2z}{z - 1} - \dfrac{2z}{z - 0.5}}$ (split in lesson 1)
 :::find $\find{x[n]}$ for each possible ROC
+:::idea The formula alone does not tell the signal. Draw the pole circles; each region is another one.
 :::step Pole radii 0.5 and 1 give three regions
 $|z| > 1$, $\ 0.5 < |z| < 1$, $\ |z| < 0.5$
 :::step $|z| > 1$: outside both poles, both terms right-sided
@@ -132,6 +139,7 @@ $x[n] = -2u[-n-1] - 2(0.5)^n u[n]$
 :::step $|z| < 0.5$: inside both poles, both terms left-sided
 $x[n] = -2u[-n-1] + 2(0.5)^n u[-n-1]$
 :::answer $\ans{\text{three different signals}}$: causal, two-sided and anti-causal. None of them has a DTFT: a pole sits **on** the unit circle (at $z = 1$), so no ROC can contain the whole circle.
+:::remember **Outside a pole → right-sided. Inside → left-sided.**
 ```
 
 ## When does the DTFT exist?
@@ -143,6 +151,7 @@ On the unit circle, $r = 1$, so the sum of sizes is $\sum |x[n]|\cdot 1^{-n} = \
 ```example Which ROC gives a DTFT?
 :::given $\given{X(z) = \dfrac{4z}{(z - \frac15)(z - \frac23)(z - 3)}}$
 :::find $\find{\text{the ROC for which the DTFT converges}}$
+:::idea The unit circle must lie in the region.
 :::step Pole radii
 $0.2$, $0.667$, $3$
 :::step Possible ROCs lie between neighbouring pole circles
@@ -150,6 +159,7 @@ $|z| < 0.2$, $\ 0.2 < |z| < 0.667$, $\ 0.667 < |z| < 3$, $\ |z| > 3$
 :::step Which one contains $|z| = 1$? Only the one whose edges are on both sides of 1
 $\tfrac23 < |z| < 3$
 :::answer $\ans{\tfrac23 < |z| < 3}$ (a two-sided signal). Trap: $|z| > 3$ (the causal choice) lies wholly outside the unit circle.
+:::remember **DTFT ⇔ |z| = 1 inside the ROC.**
 ```
 
 ## Causality and stability from the ROC
@@ -182,6 +192,7 @@ An **anti-causal** system works the mirror way: its ROC is inside the innermost 
 ```example Poles at 0.5 and 2: every possible system
 :::given A system function with poles at $\given{z = 0.5}$ and $\given{z = 2}$
 :::find $\find{\text{each possible ROC: causal? stable?}}$
+:::idea Two questions for each region: outermost? contains 1?
 :::step $|z| > 2$: outside the outermost pole, so causal; does it contain $|z| = 1$?
 no → causal, **unstable**
 :::step $0.5 < |z| < 2$: a ring, so two-sided (not causal); does it contain $|z| = 1$?
@@ -189,16 +200,19 @@ yes → non-causal, **stable**
 :::step $|z| < 0.5$: inside the innermost pole, so anti-causal; contains $|z| = 1$?
 no → anti-causal, **unstable**
 :::answer $\ans{\text{Only the ring } 0.5 < |z| < 2 \text{ is stable, and it is not causal.}}$ A causal system with these poles is unstable, because the pole at 2 lies outside the unit circle.
+:::remember **Outside all → causal. With |z| = 1 → stable.**
 ```
 
 ```example Anti-causal and stable
 :::given Choices: $\given{2 < |z| < 3}$, $\given{|z| < 3}$, $\given{|z| > 1}$, $\given{|z| < 0.5}$
 :::find $\find{\text{which can be anti-causal and stable}}$
+:::idea Anti-causal means the inside of a circle.
 :::step Anti-causal → the inside of a circle
 $|z| < 3$ or $|z| < 0.5$
 :::step Stable → must contain $|z| = 1$
 only $|z| < 3$
 :::answer $\ans{|z| < 3}$. Trap: $|z| < 0.5$ is anti-causal but misses the unit circle, so it is unstable.
+:::remember **And 1 must be in it: |z| < 3.**
 ```
 
 ## System function from a difference equation
@@ -228,6 +242,7 @@ A bank account is a good picture: balance today = 1.05 × yesterday's balance + 
 ```example A second-order system
 :::given $\given{y[n] - 0.75y[n-1] + 0.125y[n-2] = x[n]}$, causal
 :::find $\find{H(z)}$, stability, and $\find{h[n]}$
+:::idea Write z⁻¹ for each delay, then factor.
 :::step Transform each term ($y[n-2] \to z^{-2}Y$)
 $Y(1 - 0.75z^{-1} + 0.125z^{-2}) = X$
 :::step Divide, then multiply top and bottom by $z^2$
@@ -243,6 +258,7 @@ $\dfrac{0.25}{-0.25} = -1$
 :::step Multiply back by $z$ and read the table
 $h[n] = [2(0.5)^n - (0.25)^n]u[n]$
 :::answer $\ans{h[n] = [2(0.5)^n - (0.25)^n]u[n]}$, stable. Check straight from the equation with $x = \delta$: $h[0] = 1$, and $h[1] = 0.75h[0] = 0.75$. The formula gives $h[0] = 2 - 1 = 1$ ✓ and $h[1] = 1 - 0.25 = 0.75$ ✓.
+:::remember **Causal and all poles inside |z| = 1 → stable.**
 ```
 
 A system with **no feedback**, like $y[n] = x[n] + x[n-1]$, has $H(z) = 1 + z^{-1} = \dfrac{z + 1}{z}$. Its only pole is at $z = 0$, always inside the unit circle, so such a system (called FIR, finite impulse response) is **always stable**.
@@ -264,6 +280,7 @@ Walk round the circle from $\omega = 0$ (at $z = 1$) to $\omega = \pi$ (at $z = 
 ```example A low-pass filter by geometry
 :::given $\given{H(z) = \dfrac{z + 1}{z}}$ (zero at $-1$, pole at $0$)
 :::find $\find{|H|}$ at $\omega = 0$ and $\omega = \pi$
+:::idea Stand on the unit circle and measure to zeros and poles.
 :::step $\omega = 0$ is the point $z = 1$; distance from the zero at $-1$
 $|1 - (-1)| = 2$
 :::step Distance from the pole at 0 (always 1 on the unit circle)
@@ -273,6 +290,7 @@ $2 \div 1 = 2$
 :::step $\omega = \pi$ is the point $z = -1$: it sits on the zero
 distance $0$, so $|H| = 0$
 :::answer $\ans{|H(e^{j0})| = 2,\ |H(e^{j\pi})| = 0}$: **low-pass**. Chapter 6 found the same, $|H| = 2|\cos(\omega/2)|$, by algebra.
+:::remember **|H| = distance to zeros/distance to poles.** On a zero: 0.
 ```
 
 ```remember
@@ -319,6 +337,7 @@ $$z = e^{sT}, \qquad |z| = e^{\sigma T}, \qquad \text{angle} = \Omega T$$
 ```example Mapping two poles
 :::given $\given{T = 0.25}$ s; s-plane poles at $\given{s = -2}$ and $\given{s = -4 \pm j2\pi}$
 :::find $\find{\text{the z-plane poles}}$
+:::idea z = e^(sT): the left half becomes the inside of the circle.
 :::step First pole: $sT = -2\times0.25$
 $-0.5$
 :::step $z = e^{-0.5}$
@@ -330,6 +349,7 @@ $\pi/2$ (90°)
 :::step A point at radius 0.368 and angle ±90°
 $z = \pm j0.368$
 :::answer $\ans{z = 0.607 \text{ and } z = \pm j0.368}$, all inside the unit circle, as they must be for left-half-plane poles ✓.
+:::remember **Radius e^(σT), angle ΩT.**
 ```
 
 ## How the exam asks it

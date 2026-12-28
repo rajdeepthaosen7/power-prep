@@ -71,6 +71,7 @@ One cell gives only about 0.5 V, far too little to be useful. So a **module** (p
 36 cells in series. Each cell: $V_{oc} = 0.6$ V, $I_{sc} = 5$ A. Fill factor = 0.75. $V_{mp} = 0.8\,V_{oc}$.
 :::find
 Module $V_{oc}$, $I_{sc}$, maximum power and $I_{mp}$.
+:::idea Cells in a row add their voltage like torch batteries; the current stays. The curve is not a full rectangle, hence the fill factor.
 :::step Series cells add voltage, keep current
 V_oc = 36 × 0.6 = 21.6 V; I_sc = 5 A
 :::step Maximum power
@@ -79,6 +80,7 @@ P_max = FF × V_oc × I_sc = 0.75 × 21.6 × 5 = 81 W
 I_mp = P_max / V_mp = FF × I_sc / (V_mp/V_oc) = 0.75 × 5 / 0.8
 :::answer
 $V_{oc} = 21.6$ V, $I_{sc} = 5$ A, $P_{max} =$ **81 W**, $I_{mp} = 4.69$ A. Note that the number of cells cancels out of $I_{mp}$: $0.75/0.8 = 15/16$, and $5 \times 15/16 = 4.69$.
+:::remember **P_max = FF·V_oc·I_sc.**
 ```
 
 ## Wind power
@@ -105,12 +107,14 @@ The cube is the key fact: one $V$ comes from "more air arrives each second", and
 Air density 1.2 kg/m³, swept area 100 m², wind speed 10 m/s, power coefficient of the turbine 0.4.
 :::find
 Power in the wind and power from the turbine.
+:::idea The wind's energy comes from air mass and speed. A turbine may take only a part, never above 59 %.
 :::step P = ½ρAV³
 0.5 × 1.2 × 100 × 10³ = 0.5 × 1.2 × 100 × 1000 = 60 000 W
 :::step Turbine takes Cp of it
 0.4 × 60 kW
 :::answer
 Power in the wind = 60 kW; turbine output = **24 kW**.
+:::remember **P = ½ρAV³·C_p.**
 ```
 
 ```example 10 % more wind
@@ -118,10 +122,12 @@ Power in the wind = 60 kW; turbine output = **24 kW**.
 Wind speed rises by 10 %.
 :::find
 Change in power.
+:::idea Faster wind brings more air **and** each bit has more energy: the cube.
 :::step Power ∝ V³
 1.1³ = 1.331
 :::answer
 Power rises by about **33 %**.
+:::remember **+10 % wind = +33 % power.**
 ```
 
 ### The Betz limit, and why it is 16/27

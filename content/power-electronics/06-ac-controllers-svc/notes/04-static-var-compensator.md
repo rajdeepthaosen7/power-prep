@@ -21,12 +21,14 @@ Because each element is a plain L or C, the reactive power it gives depends on t
 A shunt reactor is rated 10 Mvar at 33 kV. It is used on a bus at 30 kV.
 :::find
 The reactive power it absorbs.
+:::idea Current and voltage both sink, so the VAr sink twice.
 :::step A fixed reactance
 $X$ does not change, so $Q \propto V^2$
 :::step Ratio
 $\left(\dfrac{30}{33}\right)^2 = 0.909^2 = 0.826$
 :::answer
 $Q = 0.826 \times 10 = $ **8.26 Mvar.** (Every passive shunt element follows $V^2$: this matters when the voltage dips.)
+:::remember **Q ∝ V².**
 ```
 
 ## The thyristor-controlled reactor (TCR)
@@ -69,6 +71,7 @@ Check: $\alpha = 90°$ gives $\dfrac{\pi + 0}{\pi} = 1$ (full $1/\omega L$); $\a
 A single-phase supply $V_s\sin\omega t$ feeds an inductance $L$ through an anti-parallel pair of thyristors. The forward thyristor is fired at $\alpha \ge \pi/2$ after the positive-going zero crossing, the reverse one at $\alpha$ after the negative-going zero crossing. The thyristor drops are negligible.
 :::find
 The inductor current in each cycle.
+:::idea The current starts at zero at α and builds as long as the voltage is positive; then it comes down the same way.
 :::step While the forward thyristor conducts
 $L\dfrac{di}{dt} = V_s\sin\omega t$, starting from $i = 0$ at $\omega t = \alpha$
 :::step Integrate
@@ -79,6 +82,7 @@ $i = 0$ again when $\cos\omega t = \cos\alpha$, at $\omega t = 2\pi - \alpha$
 the same shape, negative, half a cycle later: $i = -\dfrac{V_s}{\omega L}(\cos\alpha + \cos\omega t)$ for $\pi + \alpha \le \omega t \le 3\pi - \alpha$
 :::answer
 $i = \dfrac{V_s}{\omega L}(\cos\alpha - \cos\omega t)$ for $\alpha \le \omega t \le 2\pi - \alpha$, zero until $\pi + \alpha$, then the mirror pulse. **Peak $\dfrac{V_s}{\omega L}(1 + \cos\alpha)$ at $\omega t = \pi$.**
+:::remember **i = (V_m/ωL)(cos α − cos ωt), until 2π − α.**
 ```
 
 ```example Worked example 3: numbers for one TCR
@@ -86,6 +90,7 @@ $i = \dfrac{V_s}{\omega L}(\cos\alpha - \cos\omega t)$ for $\alpha \le \omega t 
 A TCR on a 230 V (rms), 50 Hz supply has $\omega L = 10$ Ω, fired at $\alpha = 120°$.
 :::find
 The peak current, the conduction angle of each thyristor, and the fundamental reactive power.
+:::idea First peak and duration, then the share of the full VAr.
 :::step Peak voltage
 $V_m = 230\sqrt2 = 325.3$ V
 :::step Peak current
@@ -98,6 +103,7 @@ $\dfrac{2(\pi - 2\pi/3) + \sin240°}{\pi} = \dfrac{2.094 - 0.866}{3.1416} = \dfr
 full $Q = \dfrac{230^2}{10} = 5290$ var; at 120°: $0.391 \times 5290 = 2068$ var
 :::answer
 **16.3 A peak, 120° conduction, about 2.07 kvar** (39 % of full).
+:::remember **B/B_L = [2(π − α) + sin 2α]/π.**
 ```
 
 ```example Worked example 4: the firing angle for half the VARs
@@ -105,6 +111,7 @@ full $Q = \dfrac{230^2}{10} = 5290$ var; at 120°: $0.391 \times 5290 = 2068$ va
 A TCR is to absorb half of its rated reactive power.
 :::find
 The firing angle.
+:::idea The share falls steeply at first, so half lies much before the middle.
 :::step Equation
 $\dfrac{2(\pi - \alpha) + \sin2\alpha}{\pi} = 0.5$
 :::step Try 120°
@@ -115,6 +122,7 @@ $\dfrac{2(1.222) + \sin220°}{\pi} = \dfrac{2.443 - 0.643}{3.1416} = 0.573$: too
 about $114°$ gives 0.50
 :::answer
 **About 114°**, not 135° (the midpoint of 90° and 180°): the susceptance is not a straight line in $\alpha$.
+:::remember **Half: about 114°.** By trial.
 ```
 
 ### Harmonics of the TCR
@@ -134,12 +142,14 @@ How a real SVC gets rid of them:
 A delta-connected three-phase TCR whose full fundamental branch current is 100 A. It is operated at the angles where each harmonic is largest.
 :::find
 The largest 3rd, 5th and 7th harmonic currents in a branch, and which reach the supply lines.
+:::idea In the delta the triplens run round in a circle and never reach the line.
 :::step Branch values
 3rd: $0.138 \times 100 = 13.8$ A; 5th: about 5 A; 7th: about 2.6 A
 :::step Triplens in delta
 the three branches' 3rd harmonics are in phase, so they circulate inside the delta
 :::answer
 **About 13.8 A of 3rd, 5 A of 5th and 2.6 A of 7th in each branch; only the 5th and 7th (and higher non-triplen) reach the lines**, which is why the 5th and 7th filters are fitted.
+:::remember **3rd: 13.8 %, 5th: 5 %, 7th: 2.6 % at most.**
 ```
 
 ## The thyristor-switched capacitor (TSC)
@@ -161,6 +171,7 @@ Because each branch is either fully on (a plain capacitor across a sine) or off,
 A TSC branch has $C = 100$ µF on a 400 V (rms), 50 Hz single-phase bus.
 :::find
 The reactive power of the branch when it is switched on, and the capacitor voltage after it is switched off.
+:::idea A capacitor is only on or off. Left charged to the peak, it is switched on again at the peak.
 :::step Reactance
 $X_C = \dfrac{1}{\omega C} = \dfrac{1}{314.16 \times 10^{-4}} = 31.8$ Ω
 :::step Reactive power
@@ -169,6 +180,7 @@ $Q = \dfrac{V^2}{X_C} = \dfrac{400^2}{31.8} = \dfrac{160000}{31.8} = 5027$ var (
 the thyristor stops at a current zero, which is a voltage peak: $400\sqrt2 = 566$ V
 :::answer
 **About 5.0 kvar per step; the capacitor stays charged to 566 V**, ready for a transient-free switch-on at the next peak of the same polarity.
+:::remember **Q = V²ωC.**
 ```
 
 ## Putting them together: FC-TCR and TSC-TCR
@@ -197,6 +209,7 @@ $$Q_{net} = Q_C - Q_L(\alpha)$$
 An FC-TCR has a 50 Mvar fixed capacitor and a TCR rated 60 Mvar (at rated voltage).
 :::find
 Its output range, and the TCR's firing angle for zero output.
+:::idea A fixed capacitor gives, the reactor takes away as much as wanted.
 :::step TCR off (α = 180°)
 $Q_{net} = 50 - 0 = 50$ Mvar capacitive
 :::step TCR full (α = 90°)
@@ -205,6 +218,7 @@ $Q_{net} = 50 - 60 = -10$ Mvar, i.e. 10 Mvar inductive
 the TCR must absorb 50 Mvar: share $50/60 = 0.833$ of full, which needs $\alpha \approx 97.5°$
 :::answer
 **From 50 Mvar capacitive to 10 Mvar inductive; zero output at α ≈ 97.5°**, where the TCR carries 83 % of its full current just to cancel the capacitor: that is the FC-TCR's loss problem.
+:::remember **Q = Q_C − Q_TCR.** Zero: TCR takes 50 of 60.
 ```
 
 ```example Worked example 8: the most versatile combination
@@ -212,6 +226,7 @@ the TCR must absorb 50 Mvar: share $50/60 = 0.833$ of full, which needs $\alpha 
 Four ways of compensating reactive power in parallel: TCR with a fixed capacitor; TCR with a capacitor bank; a TCR bank with a TSC bank; TCR banks with TSC banks.
 :::find
 The most accurate and versatile method.
+:::idea Steps from the capacitors, the fine part from the reactor.
 :::step What a TCR gives
 smooth control, inductive only
 :::step What a TSC gives
@@ -220,6 +235,7 @@ capacitive steps, fast, no harmonics, no transient
 coarse capacitive steps from several TSCs, fine smooth trimming from TCRs, inductive range from the TCRs, low losses
 :::answer
 **TCR banks and TSC banks (TSC-TCR).**
+:::remember **TSC + TCR: both sides, few losses.**
 ```
 
 ### The SVC's voltage-current characteristic
@@ -255,12 +271,14 @@ These are all **FACTS** devices (flexible ac transmission systems): power electr
 An SVC and a STATCOM are each rated 100 Mvar capacitive at 1.0 pu voltage. A fault makes the bus voltage fall to 0.5 pu. Each is at its capacitive limit.
 :::find
 The reactive power each can give.
+:::idea The SVC is a capacitor, so it weakens with V². The STATCOM is a source and holds its current.
 :::step SVC at its limit
 a fixed capacitor: $Q \propto V^2$, so $100 \times 0.5^2 = 25$ Mvar
 :::step STATCOM at its limit
 rated current at any voltage: $Q = VI \propto V$, so $100 \times 0.5 = 50$ Mvar
 :::answer
 **SVC 25 Mvar, STATCOM 50 Mvar.** The STATCOM gives twice as much exactly when the voltage needs the most support.
+:::remember **SVC V², STATCOM V.**
 ```
 
 ## How the exam asks it

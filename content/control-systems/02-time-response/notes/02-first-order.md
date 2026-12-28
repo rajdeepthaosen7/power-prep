@@ -41,6 +41,7 @@ So to read $\tau$ from any first-order transfer function, find the pole and take
 ```example Derive the step response
 :::given $\given{T(s) = \dfrac{1}{\tau s + 1}}$, unit step $\given{R(s) = 1/s}$
 :::find $\find{c(t)}$
+:::idea It runs toward the goal, slower the nearer it is.
 :::step Output transform
 $C(s) = \dfrac{1}{s(\tau s + 1)}$
 :::step Write $\tau s + 1 = \tau(s + 1/\tau)$ so each factor is "$s$ + number"
@@ -52,6 +53,7 @@ $\dfrac{1/\tau}{-1/\tau} = -1$
 :::step So $C(s) = \dfrac1s - \dfrac{1}{s + 1/\tau}$; inverse transform term by term
 $c(t) = 1 - e^{-t/\tau}$
 :::answer $\ans{c(t) = 1 - e^{-t/\tau}}$; with gain $K$: $c(t) = K(1 - e^{-t/\tau})$. Checks: $c(0) = 1 - 1 = 0$ ✓; $c(\infty) = 1 = T(0)$ ✓.
+:::remember **1 − e^(−t/τ): 63 % after one τ.**
 ```
 
 The "1" is the steady state (from the step's pole at 0); the $-e^{-t/\tau}$ is the transient (from the system's pole at $-1/\tau$), exactly as in topic 1.
@@ -117,6 +119,7 @@ The gain $K$ changes **how high** the output goes, not **how fast**. Speed depen
 ```example 98 % time
 :::given $\given{T(s) = \dfrac{2}{s+1}}$
 :::find Approximate time to reach 98 % of the final value
+:::idea The gain only sets the height, the pole the time.
 :::step Pole at $-1$
 $\tau = 1/1 = 1$ s
 :::step 98 % means the 2 % band
@@ -124,11 +127,13 @@ $t = 4\tau$
 :::step Multiply
 $4\times1 = 4$ s
 :::answer $\ans{4\ \text{s}}$. The 2 in the numerator only makes the final value 2; it does not change the timing.
+:::remember **2 % band: 4τ.**
 ```
 
 ```example Rise time, settling time and time constant
 :::given The step response transform is $\given{Y(s) = \dfrac{100}{s(s+100)}}$
 :::find Rise time (10–90 %), 2 % settling time, time constant
+:::idea All times hang on τ.
 :::step Remove the step's $1/s$: the system is $\dfrac{100}{s+100}$, pole at $-100$
 $\tau = 1/100 = 0.01$ s
 :::step Rise time $2.2\tau$
@@ -136,6 +141,7 @@ $2.2\times0.01 = 0.022$ s
 :::step Settling time $4\tau$
 $4\times0.01 = 0.04$ s
 :::answer $\ans{t_r = 0.022\ \text{s},\ t_s = 0.04\ \text{s},\ \tau = 0.01\ \text{s}}$. Sense check: $t_s/t_r = 4/2.2 \approx 1.8$, true for every first-order system ✓.
+:::remember **t_r = 2.2τ, t_s = 4τ.**
 ```
 
 ## Finding τ from measured data
@@ -145,6 +151,7 @@ In a laboratory you often have a few measured points and must find $\tau$.
 ```example Fit a time constant
 :::given Step response: $\given{0.6\ \text{s} \to 0.78}$; $\given{1.6\ \text{s} \to 1.65}$; $\given{2.6\ \text{s} \to 2.18}$; $\given{10\ \text{s} \to 2.98}$; final value $\given{3}$
 :::find $\find{\tau}$
+:::idea Look where it reaches 63 % of the end. Then check with a second point.
 :::step 63.2 % of the final value
 $0.632\times3 = 1.90$
 :::step The output passes 1.90 between 1.6 s (1.65) and 2.6 s (2.18), close to 2 s
@@ -156,6 +163,7 @@ $3\times0.551 = 1.65$ ✓ (measured 1.65)
 :::step Test at 0.6 s: $e^{-0.3} = 0.741$; $3\times(1 - 0.741)$
 $3\times0.259 = 0.78$ ✓ (measured 0.78)
 :::answer $\ans{\tau = 2\ \text{s}}$, so $T(s) = \dfrac{3}{2s + 1}$. Two points agree, so the fit is right.
+:::remember **τ = time to 63.2 %.**
 ```
 
 ## Feedback makes a first-order system faster
@@ -169,6 +177,7 @@ $$T(s) = \frac{G}{1 + G} = \frac{K/(s+a)}{1 + K/(s+a)} = \frac{K}{s + a + K}$$
 ```example Speeding up a plant with feedback
 :::given Plant $\given{G(s) = \dfrac{10}{s+1}}$, unity feedback
 :::find Time constant open loop and closed loop; final value for a unit step
+:::idea The pole moves out, so it is quicker, but does not quite reach 1.
 :::step Open loop: pole at $-1$
 $\tau = 1$ s
 :::step Closed loop: $T = \dfrac{10}{s + 1 + 10}$
@@ -178,6 +187,7 @@ $\tau = 1/11 = 0.091$ s
 :::step Final value $T(0)$
 $10/11 = 0.909$
 :::answer $\ans{\tau:\ 1\ \text{s} \to 0.091\ \text{s}}$, 11 times faster. The price: the output settles at 0.909, not 1, a steady-state error of 0.091 (topic 5 explains it).
+:::remember **τ ÷ (1 + K).**
 ```
 
 ## Ramp response: always τ behind
@@ -187,6 +197,7 @@ Now feed a unit ramp $r(t) = t$, i.e. $R(s) = 1/s^2$.
 ```example Derive the ramp response
 :::given $\given{T(s) = \dfrac{1}{\tau s + 1}}$, unit ramp $\given{R(s) = 1/s^2}$
 :::find $\find{c(t)}$ and the error $\find{e(t) = r(t) - c(t)}$
+:::idea It follows the ramp, always late by the same bit.
 :::step Output transform, in the "$s$ + number" form
 $C(s) = \dfrac{1/\tau}{s^2(s + 1/\tau)} = \dfrac{A}{s^2} + \dfrac{B}{s} + \dfrac{D}{s + 1/\tau}$
 :::step $A$: cover up $s^2$, put $s = 0$ in the rest
@@ -200,6 +211,7 @@ $c(t) = t - \tau + \tau e^{-t/\tau}$
 :::step Error $= t - c(t)$
 $e(t) = \tau - \tau e^{-t/\tau} = \tau(1 - e^{-t/\tau})$
 :::answer $\ans{c(t) = t - \tau + \tau e^{-t/\tau}}$; the error grows from 0 to $\ans{e_{ss} = \tau}$ and stays there.
+:::remember **e = τ.**
 ```
 
 ![Ramp response of a first-order system: after the start, the output runs parallel to the input, τ behind](fig:ct2-first-ramp)
@@ -213,6 +225,7 @@ The gap is $\tau$ in two senses (for a unit ramp): the output is $\tau$ **below*
 ```example Derive the impulse response
 :::given $\given{T(s) = \dfrac{1}{\tau s + 1}}$, unit impulse $\given{R(s) = 1}$
 :::find $\find{g(t)}$
+:::idea The impulse is the step's derivative, and so is the answer.
 :::step $C(s) = T(s)\times1$, in the "$s$ + number" form
 $C(s) = \dfrac{1/\tau}{s + 1/\tau}$
 :::step Inverse transform
@@ -220,6 +233,7 @@ $g(t) = \dfrac1\tau e^{-t/\tau}$
 :::step Check: derivative of the step response $1 - e^{-t/\tau}$
 $\dfrac{d}{dt}(1 - e^{-t/\tau}) = \dfrac1\tau e^{-t/\tau}$ ✓
 :::answer $\ans{g(t) = \dfrac{1}{\tau}e^{-t/\tau}}$: it jumps to $1/\tau$ at once and then decays with the same time constant.
+:::remember **(1/τ)e^(−t/τ).**
 ```
 
 ![Impulse response of a first-order system: starts at 1/τ and decays; its area is 1](fig:ct2-first-impulse)
@@ -229,6 +243,7 @@ The kick charges the system instantly (a capacitor gets a sudden lump of charge)
 ```example From impulse response back to the system
 :::given Impulse response $\given{g(t) = 5e^{-2t}}$
 :::find $T(s)$, $K$, $\tau$, and the unit step response
+:::idea The impulse shows the bare system; just transform it.
 :::step Transform: $e^{-2t} \to \dfrac{1}{s+2}$
 $T(s) = \dfrac{5}{s+2}$
 :::step Standard form: divide top and bottom by 2
@@ -236,6 +251,7 @@ $T(s) = \dfrac{2.5}{0.5s + 1}$, so $K = 2.5$, $\tau = 0.5$ s
 :::step Step response $K(1 - e^{-t/\tau})$
 $c(t) = 2.5(1 - e^{-2t})$
 :::answer $\ans{K = 2.5,\ \tau = 0.5\ \text{s},\ c(t) = 2.5(1 - e^{-2t})}$. Check: the step response's slope at 0 is $2.5\times2 = 5 = g(0)$ ✓.
+:::remember **ke^(−at) → k/(s + a); K = k/a, τ = 1/a.**
 ```
 
 ## Dominant pole: when a bigger system acts like first order
@@ -250,6 +266,7 @@ A system with more than one pole often behaves almost like a first-order system.
 ```example Drop the fast part
 :::given $\given{\dfrac{1}{s+1}\cdot\dfrac{s+40}{s+20}}$
 :::find A first-order, pole-only approximation with the same steady-state value
+:::idea A pole far out is over before one looks. But keep its value at s = 0.
 :::step Slow pole at $-1$; the pole $-20$ and zero $-40$ are 20 and 40 times farther out
 drop $\dfrac{s+40}{s+20}$
 :::step Its value at $s = 0$
@@ -257,6 +274,7 @@ $40/20 = 2$
 :::step Keep that factor as a plain number
 $\dfrac{1}{s+1}\times2$
 :::answer $\ans{\dfrac{2}{s+1}}$. Check: DC gain of the original $= 1\times\dfrac{40}{20} = 2$ ✓. Simply deleting the factor would give $\dfrac{1}{s+1}$, with half the correct final value.
+:::remember **Drop far poles (5 to 10 times), keep the DC gain.**
 ```
 
 ## How the exam asks it

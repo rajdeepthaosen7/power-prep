@@ -86,6 +86,7 @@ A **register** is a tiny, very fast store inside the processor. The 8085 has the
 The 8085 is executing a 3-byte instruction stored at 2000H, 2001H and 2002H. What does PC hold once the whole instruction has been fetched?
 :::given $\given{\text{instruction at } 2000H\text{–}2002H}$
 :::find $\find{PC}$
+:::idea The program counter is a finger on the next line to read. It moves on by one with every byte read.
 :::step First byte fetched from 2000H, PC moves on by 1.
 $PC = 2001H$
 :::step Second byte fetched, PC moves on by 1.
@@ -94,6 +95,7 @@ $PC = 2002H$
 $PC = 2003H$
 :::answer $\ans{PC = 2003H}$, the address of the **next** instruction.
 Sense check: a 3-byte instruction moves PC by 3, from 2000H to 2003H.
+:::remember **PC always shows the next byte.**
 ```
 
 ## The three buses
@@ -131,6 +133,7 @@ The 8085 has only 40 pins, so the lower 8 address lines and the 8 data lines sha
 MVI A, 32H takes 7 T-states. How long does it take on an 8085 running at 3 MHz?
 :::given $\given{7\ \text{T-states}}$, clock $\given{3\ \text{MHz}}$
 :::find time $\find{t}$
+:::idea One tick of the clock is one T-state. Count the ticks.
 :::step One T-state is one clock period.
 $T = \dfrac{1}{3 \times 10^6}\ \text{s}$
 :::step Work it out.
@@ -141,6 +144,7 @@ $t = 7 \times 0.333\ \mu\text{s}$
 $t = 2.33\ \mu\text{s}$
 :::answer $\ans{t \approx 2.33\ \mu\text{s}}$
 Sense check: a few T-states of a third of a microsecond each give a couple of microseconds.
+:::remember **time = T-states/f.**
 ```
 
 ## HLT, HOLD and the other control pins
@@ -311,6 +315,7 @@ After most arithmetic and logic instructions, the 8085 sets or clears five flags
 A = 98H and B = B1H. Find A and the flags after ADD B.
 :::given $\given{A = 98H = 1001\,1000}$, $\given{B = B1H = 1011\,0001}$
 :::find A and flags
+:::idea Add digit by digit in hex, where 16 makes a carry. The flags are only remarks on the result.
 :::step Add the low hex digits: 8 + 1.
 $9$, no carry into bit 4, so AC = 0
 :::step Add the high hex digits: 9 + B (B is 11).
@@ -325,6 +330,7 @@ P = 0
 S = 0, Z = 0
 :::answer $\ans{A = 49H}$, CY = 1, Z = 0, S = 0, P = 0, AC = 0.
 Sense check in decimal: 98H = 152 and B1H = 177; 152 + 177 = 329 = 256 + 73, and 73 = 49H.
+:::remember **CY: over 8 bits. P = 1: even number of ones. AC: carry from the low digit.**
 ```
 
 ## Data transfer group (no flag changes)
@@ -370,6 +376,7 @@ How the 8085 subtracts: it adds the 2''s complement of the number and then compl
 Find A after these three instructions (GATE EE 2009).
 :::given XRA A, MVI B, F0H, SUB B
 :::find $\find{A}$
+:::idea XRA A is the quick way to write zero. From zero one can only subtract by borrowing 100H.
 :::step XRA A makes A zero (any number XOR itself is 0).
 $A = 00H$
 :::step MVI B, F0H loads B.
@@ -380,6 +387,7 @@ $100H - F0H$
 $= 10H$
 :::answer $\ans{A = 10H}$, and CY = 1 because a borrow was needed.
 Sense check: $F0H + 10H = 100H$, which is 00H with a carry, so 00H − F0H = 10H.
+:::remember **0 − x = 100H − x, CY = 1.**
 ```
 
 ## Logic group
@@ -412,6 +420,7 @@ Sense check: $F0H + 10H = 100H$, which is 00H with a carry, so 00H − F0H = 10H
 A = 03H and CY = 0. Find A after RAR is done 4 times (GATE EE 2014).
 :::given $\given{A = 0000\,0011}$, $\given{CY = 0}$
 :::find $\find{A}$
+:::idea Think of a ring with nine places: eight bits and the carry. Each RAR turns it by one place.
 :::step 1st RAR: CY (0) goes into D7, D0 (1) goes into CY.
 $A = 0000\,0001$, CY = 1
 :::step 2nd RAR: CY (1) goes into D7, D0 (1) goes into CY.
@@ -422,6 +431,7 @@ $A = 1100\,0000$, CY = 0
 $A = 0110\,0000$, CY = 0
 :::answer $\ans{A = 60H}$
 Sense check: the two 1s walked right through the carry and came round to the top: 0110 0000.
+:::remember **RAR goes through CY; RRC does not.**
 ```
 
 ### Dividing a signed number by 2 with rotates
@@ -432,6 +442,7 @@ Shifting a binary number one place to the right divides it by 2. For a **signed*
 Reg holds the 2''s complement number 1101 0110. What should the result of dividing by 2 be?
 :::given $\given{1101\,0110}$ (2''s complement)
 :::find $\find{\text{Reg}/2}$
+:::idea A minus number must stay minus when halved. So the sign bit is copied in from the left.
 :::step The value: invert and add 1 to read the size.
 $0010\,1001 + 1 = 0010\,1010 = 42$, so the number is $-42$
 :::step Divide by 2.
@@ -442,6 +453,7 @@ $0001\,0101$
 $1110\,1010 + 1 = 1110\,1011$
 :::answer $\ans{1110\,1011}$: shift right with the sign bit 1 copied into D7.
 Sense check: arithmetic shift right of 1101 0110 is 1 + 110 1011 = 1110 1011.
+:::remember **Arithmetic shift: repeat the sign bit.**
 ```
 
 ## Branch group (no flag changes)
@@ -532,12 +544,14 @@ The stack always works with **pairs** (two bytes at a time).
 SP = 2000H, B = 32H, C = 57H. What happens on PUSH B?
 :::given $\given{SP = 2000H}$, $\given{B = 32H}$, $\given{C = 57H}$
 :::find memory and SP
+:::idea The stack grows downward, like a pile hanging from the ceiling. First the high byte, then the low one.
 :::step SP − 1, store the high byte B.
 $(1FFFH) = 32H$
 :::step SP − 1 again, store the low byte C.
 $(1FFEH) = 57H$
 :::answer $\ans{SP = 1FFEH}$, with 32H at 1FFFH and 57H at 1FFEH. B and C keep their values.
 Sense check: one PUSH always takes SP down by 2.
+:::remember **PUSH: SP − 2. POP: SP + 2.**
 ```
 
 ```remember
@@ -551,6 +565,7 @@ Sense check: one PUSH always takes SP down by 2.
 SP = A001H. Find SP after PUSH PSW, XTHL, PUSH D, JMP FC70H (GATE EE 1994).
 :::given $\given{SP = A001H}$
 :::find $\find{SP}$
+:::idea Only PUSH, POP, CALL, RET and RST move the pile. XTHL and JMP do not.
 :::step PUSH PSW takes SP down by 2.
 $A001H - 2 = 9FFFH$
 :::step XTHL swaps data only; SP stays.
@@ -561,6 +576,7 @@ $9FFFH - 2 = 9FFDH$
 $9FFDH$
 :::answer $\ans{SP = 9FFDH}$
 Sense check: two PUSHes, so SP is 4 less than A001H.
+:::remember **Count only what moves SP.**
 ```
 
 ## Subroutines: CALL and RET
@@ -592,6 +608,7 @@ On the real 8085, CALL does these steps in this order:
 SP = 2700H, PC = 2100H, HL = 0000H. At 2100H is DAD SP and at 2101H is PCHL. Find PC and SP after both run (GATE EE 2008).
 :::given $\given{SP = 2700H}$, $\given{HL = 0000H}$
 :::find $\find{PC}$, $\find{SP}$
+:::idea HL is zero, so adding SP just copies it. Then PCHL jumps there.
 :::step DAD SP: HL ← HL + SP.
 $HL = 0000H + 2700H = 2700H$
 :::step PCHL: PC ← HL.
@@ -600,6 +617,7 @@ $PC = 2700H$
 $SP = 2700H$
 :::answer $\ans{PC = 2700H}$, $\ans{SP = 2700H}$
 Sense check: the memory bytes around 2700H are never read; they are there to mislead.
+:::remember **PCHL = jump to the address in HL.**
 ```
 
 ## Tracing a program, line by line
@@ -610,6 +628,7 @@ The safest way to answer a "what is in A at the end?" question is to make a smal
 MVI A, 10H; MVI B, 10H; BACK: NOP; ADD B; RLC; JNC BACK; HLT. How many times is NOP done? (GATE EE 2001)
 :::given $\given{A = 10H}$, $\given{B = 10H}$
 :::find number of NOPs
+:::idea Do each round by hand, in hex, and watch the top bit before the RLC.
 :::step 1st pass: NOP, then ADD B.
 $A = 10H + 10H = 20H$
 :::step RLC moves D7 (0) into CY.
@@ -622,12 +641,14 @@ $A0H + 10H = B0H = 1011\,0000$
 $A = 61H$, CY = 1, no jump
 :::answer NOP runs $\ans{3}$ times.
 Sense check: the loop stops at the first pass where bit D7 is 1 before RLC.
+:::remember **JNC: goes back as long as CY = 0.**
 ```
 
 ```example Worked example 5: a nested delay loop
 MVI H, 255; MVI L, 255; LOOP: DCR L; JNZ LOOP; DCR H; JNZ LOOP. How many times does DCR L run? (GATE EE 2006)
 :::given $\given{H = 255}$, $\given{L = 255}$
 :::find count of DCR L
+:::idea The inner counter is loaded only once. After reaching 0, the next step makes it FF, so later rounds are 256 long.
 :::step First inner run: L goes from 255 down to 0.
 255 times
 :::step After that, L starts each run at 0; DCR L makes it FFH (255), so it counts 256 times before 0.
@@ -638,12 +659,14 @@ $254 \times 256 = 65024$
 $255 + 65024$
 :::answer DCR L runs $\ans{65279}$ times.
 Sense check: it is not 255 × 255, because L is not reloaded inside the loop.
+:::remember **Not reloaded: 255 once, then 256.**
 ```
 
 ```example Worked example 6: INR L does not carry into H
 LXI H, 1FFEH; MOV B, M; INR L; MOV A, M; ADD B; INR L; MOV M, A. Where is the sum stored? (GATE EE 2003)
 :::given $\given{HL = 1FFEH}$
 :::find address of the result
+:::idea INR L turns only the last two digits; FF goes to 00 and H knows nothing of it.
 :::step First INR L.
 $L = FFH$, HL = 1FFFH
 :::step Second INR L: FFH + 1 wraps round to 00H.
@@ -652,6 +675,7 @@ $L = 00H$
 $HL = 1F00H$
 :::answer The sum is stored at $\ans{1F00H}$, not at 2000H.
 Sense check: INX H would have given 2000H, because INX works on the whole 16-bit pair.
+:::remember **INR L: 8 bits. INX H: 16 bits.**
 ```
 
 ## Instruction timing and delay loops
@@ -747,6 +771,7 @@ The 8085 has five hardware interrupt pins:
 Device A must have the highest priority and C the lowest. Each is joined to a maskable vectored interrupt pin. Which pins?
 :::given A highest, B middle, C lowest
 :::find a pin for each device
+:::idea The larger the number of the RST, the louder its voice.
 :::step Maskable, vectored pins in order of priority.
 RST 7.5 > RST 6.5 > RST 5.5
 :::step The highest device takes the highest pin.
@@ -755,6 +780,7 @@ A → RST 7.5
 B → RST 6.5, C → RST 5.5
 :::answer $\ans{A: RST 7.5,\ B: RST 6.5,\ C: RST 5.5}$
 Sense check: TRAP is left out because it cannot be masked.
+:::remember **TRAP > 7.5 > 6.5 > 5.5 > INTR.** TRAP cannot be switched off.
 ```
 
 ### When the processor looks at its request pins
@@ -797,6 +823,7 @@ So CS-bar = 0 only when every plain input line is 1 and every bubbled line is 0.
 In the figure, A15 goes in through a bubble and A14, A13, A12 go in directly. A11–A0 go to the chip. Find the address range.
 :::given A15 bubbled; A14, A13, A12 direct
 :::find address range of the chip
+:::idea The NAND says 0 only if all inputs are 1. The bubble turns A15, so it must be 0.
 :::step CS-bar = 0 needs every NAND input at 1.
 A15 = 0, A14 = 1, A13 = 1, A12 = 1
 :::step Write the top hex digit from A15 A14 A13 A12.
@@ -805,6 +832,7 @@ $0111 = 7$
 $000H$ to $FFFH$
 :::answer $\ans{7000H \text{ to } 7FFFH}$ (4 KB).
 Sense check: 12 free lines give $2^{12} = 4096$ addresses = 4 KB.
+:::remember **Fixed lines give the first digit, free lines 0…0 to F…F.**
 ```
 
 ### Decoding with a 3-to-8 decoder (74LS138)
@@ -815,6 +843,7 @@ A 3-line to 8-line decoder has three select inputs (I2 I1 I0), eight active-low 
 I2 = A15, I1 = A14, I0 = A13. E1 = A12, E2-bar = A11, E3-bar = IO/M-bar. The port is driven by output 5. Its other address lines are not used. Find its address.
 :::given I2 I1 I0 = A15 A14 A13, output 5
 :::find address of the port
+:::idea The decoder''s output number is the code on its three select lines. Add what the enables ask for.
 :::step Output 5 is selected when I2 I1 I0 = 101.
 A15 = 1, A14 = 0, A13 = 1
 :::step Enables: E1 needs a 1, E2-bar needs a 0.
@@ -825,6 +854,7 @@ a memory-mapped port
 $1011\,0000\,0000\,0000$
 :::answer $\ans{B000H}$
 Sense check: IO/M-bar = 0 means it is used with memory instructions, so it has a 16-bit address.
+:::remember **Output 5 = 101. Write the bits in fours.**
 ```
 
 ```watchout

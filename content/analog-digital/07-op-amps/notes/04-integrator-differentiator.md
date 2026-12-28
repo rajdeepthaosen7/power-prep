@@ -17,12 +17,14 @@ Input resistor $R$, feedback capacitor $C$.
 $Z_1 = R$, $Z_f = 1/(sC)$.
 :::find
 $v_o(t)$.
+:::idea The input current fills the capacitor. Steady filling makes a steady ramp.
 :::step Transfer function $-Z_f/Z_1$
 $-\dfrac{1}{sRC}$
 :::step $1/s$ means integration in time
 $v_o = -\dfrac{1}{RC}\int v_i\,dt$
 :::answer
 The output is the (inverted) integral of the input. In plain words: the input current $v_i/R$ charges the capacitor, and the output is the capacitor voltage with a minus sign.
+:::remember **v_o = −(1/RC)∫v_i dt.**
 ```
 
 ```remember
@@ -51,6 +53,7 @@ $$\frac{V_o}{V_i} = -sRC \qquad v_o = -RC\frac{dv_i}{dt}, \qquad |H(j\omega)| = 
 $R = 10$ kΩ, $C = 0.1\ \mu$F; input ramps up at 2 V/ms.
 :::find
 Output.
+:::idea A steadily rising input pushes a steady current through the capacitor.
 :::step $RC = 10^4\times10^{-7}$
 $10^{-3}$ s
 :::step $dv_i/dt$
@@ -59,6 +62,7 @@ $2000$ V/s
 $-10^{-3}\times2000 = -2$ V
 :::answer
 A steady −2 V while the input ramps.
+:::remember **v_o = −RC·dv_i/dt. Ramp in, flat out.**
 ```
 
 ## The all-pass filter (phase shifter)
@@ -72,6 +76,7 @@ Circuit: $V_{in}$ goes to the − input through $R_1$ with an equal $R_1$ as fee
 The circuit above.
 :::find
 $V_o/V_{in}$ and its phase range.
+:::idea Numerator and denominator are equally long at each frequency; only their angles differ.
 :::step + input: an RC divider (C to ground)
 $V_+ = V_{in}\dfrac{1}{1 + sRC}$
 :::step Equal $R_1$'s: $V_o = 2V_- - V_{in}$, and $V_- = V_+$
@@ -84,6 +89,7 @@ $1$ at every frequency
 $0^\circ$ at $\omega = 0$, $-90^\circ$ at $\omega = 1/RC$, $-180^\circ$ as $\omega \to \infty$
 :::answer
 $H = \dfrac{1 - sRC}{1 + sRC}$; gain 1, phase from 0 to 180° (maximum shift 180°). Swapping $R$ and $C$ gives the phase-lead version.
+:::remember **All-pass: gain 1, phase −2 tan⁻¹ωRC.**
 ```
 
 ## How the exam asks it

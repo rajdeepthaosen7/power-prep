@@ -33,56 +33,68 @@ Probability is a number between 0 and 1 that says how likely something is. In GA
 A fair die is rolled. Find the probability of getting a number greater than 4.
 :::given 6 equally likely outcomes $\{1, 2, 3, 4, 5, 6\}$
 :::find $P(\text{number} > 4)$
+:::idea Count the good ones and divide by all.
 :::step Favourable outcomes.
 $\{5, 6\}$, that is 2 outcomes
 :::answer $\ans{P = \dfrac{2}{6} = \dfrac13}$
+:::remember **Only when all are equally likely.**
 ```
 
 ```example Worked example 2: two dice
 Two fair dice are rolled. Find the probability that the sum is 7.
 :::given $6 \times 6 = 36$ equally likely ordered pairs
 :::find $P(\text{sum} = 7)$
+:::idea Two dice are two different things: 36 pairs.
 :::step Pairs with sum 7.
 $(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)$: 6 pairs
 :::answer $\ans{P = \dfrac{6}{36} = \dfrac16}$
+:::remember **Sum 7: 6 pairs, the most of all.**
 ```
 
 ```example Worked example 3: complement ("at least one")
 A fair coin is tossed 4 times. Find the probability of at least one head.
 :::given $2^4 = 16$ outcomes, only one of them (TTTT) has no head
 :::find $P(\text{at least one head})$
+:::idea "At least one" has many cases, "none" has only one.
 :::step Use the complement.
 $P(\text{no head}) = \dfrac{1}{16}$
 :::answer $\ans{P = 1 - \dfrac{1}{16} = \dfrac{15}{16}}$. "At least one" is almost always easier through "none".
+:::remember **1 − P(none).**
 ```
 
 ```example Worked example 4: a die that is not fair
 On a loaded die, the chance of face $n$ is proportional to $n$. Find the chance of an even face.
 :::given $P(n) = kn$ for $n = 1, \dots, 6$
 :::find $P(\text{even})$
+:::idea The shares are 1 to 6, 21 in all.
 :::step All probabilities add up to 1.
 $k(1 + 2 + \dots + 6) = 21k = 1$, so $k = \dfrac1{21}$
 :::step Add the even faces.
 $\dfrac{2 + 4 + 6}{21} = \dfrac{12}{21}$
 :::answer $\ans{P(\text{even}) = \dfrac47}$
+:::remember **First make the total 1.**
 ```
 
 ```example Worked example 5: choosing a committee
 From 5 men and 4 women, 3 people are chosen at random. Find the probability that exactly 2 are women.
 :::given total ways $\binom{9}{3} = 84$
 :::find $P(\text{exactly 2 women})$
+:::idea Choose the women, choose the men, multiply.
 :::step Choose 2 of the 4 women and 1 of the 5 men.
 $\binom42 \times \binom51 = 6 \times 5 = 30$
 :::answer $\ans{P = \dfrac{30}{84} = \dfrac{5}{14}}$
+:::remember **C(4,2)·C(5,1)/C(9,3).**
 ```
 
 ```example Worked example 6: the birthday type question
 Four people are in a room. Each was born on one of the 7 days of the week, all days equally likely. Find the probability that at least two share the same day.
 :::given $7^4$ equally likely ways to give each person a day
 :::find $P(\text{at least two share})$
+:::idea It is easier to count when all are different.
 :::step Count the ways with all days different: $7 \times 6 \times 5 \times 4$.
 $P(\text{all different}) = \dfrac{840}{2401} \approx 0.35$
 :::answer $\ans{P(\text{at least two share}) \approx 1 - 0.35 = 0.65}$
+:::remember **1 − 7·6·5·4/7⁴.**
 ```
 
 ```remember

@@ -21,27 +21,33 @@ A function of $z$ is **analytic** when it has a derivative at every point of a r
 Check the CR equations for $f(z) = z^2$.
 :::given $z^2 = (x + iy)^2 = x^2 - y^2 + i\,2xy$, so $u = x^2 - y^2$, $v = 2xy$
 :::find $u_x, v_y, u_y, v_x$
+:::idea The slope must be the same from every direction. This gives two conditions.
 :::step Partial derivatives.
 $u_x = 2x = v_y$, $\quad u_y = -2y = -v_x$
 :::answer $\ans{\text{CR holds everywhere, so } z^2 \text{ is analytic (entire)}}$, and $f'(z) = u_x + iv_x = 2x + 2iy = 2z$.
+:::remember **u_x = v_y, u_y = −v_x.**
 ```
 
 ```example Worked example 2: $\bar z$ fails
 Is $f(z) = \bar z$ analytic?
 :::given $\bar z = x - iy$, so $u = x$, $v = -y$
 :::find $u_x$ and $v_y$
+:::idea A mirror picture breaks the condition.
 :::step First CR equation.
 $u_x = 1$ but $v_y = -1$
 :::answer $\ans{\text{not analytic anywhere}}$, even though $\bar z$ is continuous everywhere.
+:::remember **z̄: 1 ≠ −1, nowhere analytic.**
 ```
 
 ```example Worked example 3: a real-valued function
 Is $f(z) = z + \bar z$ analytic? Is it continuous?
 :::given $z + \bar z = 2x$, so $u = 2x$, $v = 0$
 :::find CR
+:::idea A purely real function that changes can never pass.
 :::step $u_x = 2$, $v_y = 0$.
 They are never equal.
 :::answer $\ans{\text{continuous everywhere, analytic nowhere}}$
+:::remember **v = 0 → u must be constant.**
 ```
 
 ```remember
@@ -55,26 +61,32 @@ They are never equal.
 Which of these is analytic in the region $|z| \le 1$: $\;\dfrac{1}{z}$, $\;\dfrac{1}{z - 0.5i}$, $\;\dfrac{z}{z - 3}$?
 :::given each is analytic except where its bottom is zero
 :::find which singular point lies outside the disc
+:::idea Only the zeros of the bottom are bad points.
 :::step The singular points are $0$, $0.5i$ and $3$, with moduli $0$, $0.5$ and $3$.
 Only $3$ lies outside $|z| \le 1$.
 :::answer $\ans{\dfrac{z}{z - 3}}$
+:::remember **Are they outside the region?**
 ```
 
 ```example Worked example 5: find the harmonic conjugate
 Show that $u = x^2 - y^2 + 2x$ is harmonic, and find $v$ and $f(z)$.
 :::given $u_{xx} = 2$, $u_{yy} = -2$, sum 0, so $u$ is harmonic
 :::find $v$ with $v_y = u_x$, $v_x = -u_y$
+:::idea From u get v by the two conditions, step by step.
 :::step $v_y = 2x + 2$, so $v = 2xy + 2y + g(x)$. Then $v_x = 2y + g'(x)$ must equal $-u_y = 2y$, so $g$ is a constant.
 $v = 2xy + 2y$
 :::answer $\ans{f(z) = z^2 + 2z}$ (plus an imaginary constant)
+:::remember **Integrate v_y = u_x, then fix g(x) with v_x.**
 ```
 
 ```example Worked example 6: choose the constants
 Find $a$ and $b$ so that $f(z) = (x^2 + a y^2) + i\,b\,xy$ is analytic.
 :::given $u = x^2 + ay^2$, $v = bxy$
 :::find CR
+:::idea Put it into both conditions and compare.
 :::step $u_x = 2x$, $v_y = bx$, so $b = 2$. $u_y = 2ay$, $-v_x = -by = -2y$, so $a = -1$.
 :::answer $\ans{a = -1, \; b = 2}$, and then $f(z) = z^2$.
+:::remember **x² − y² + 2ixy = z².**
 ```
 
 ```watchout

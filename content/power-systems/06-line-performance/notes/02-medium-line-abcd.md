@@ -141,6 +141,7 @@ So if power is fed from the other end, $A$ and $D$ swap places. For a line that 
 Nominal π: $A = D = 1 + \dfrac{YZ}{2}$, $B = Z$, $C = Y\left(1 + \dfrac{YZ}{4}\right)$.
 :::find
 $AD - BC$.
+:::idea A line is a passive box that works alike from both ends.
 :::step $AD = \left(1 + \dfrac{YZ}{2}\right)^2$
 $1 + YZ + \dfrac{Y^2Z^2}{4}$
 :::step $BC = Z\,Y\left(1 + \dfrac{YZ}{4}\right)$
@@ -149,6 +150,7 @@ $YZ + \dfrac{Y^2Z^2}{4}$
 $1$
 :::answer
 $AD - BC = 1$ ✓. For the short line: $1\times1 - Z\times0 = 1$ ✓.
+:::remember **AD − BC = 1: a check for every line.** Here also A = D.
 ```
 
 ### Networks in a row (cascade)
@@ -173,6 +175,7 @@ $$\begin{bmatrix}A & B\\ C & D\end{bmatrix} = \begin{bmatrix}A_1 & B_1\\ C_1 & D
 Two short lines with impedances $Z_1$ and $Z_2$, joined end to end.
 :::find
 The ABCD of the pair.
+:::idea In a row the matrices multiply, and out comes just the sum of the impedances.
 :::step $A = A_1A_2 + B_1C_2 = 1\times1 + Z_1\times0$
 $1$
 :::step $B = A_1B_2 + B_1D_2 = 1\times Z_2 + Z_1\times1$
@@ -183,6 +186,7 @@ $0$
 $1$
 :::answer
 A short line of impedance $Z_1 + Z_2$, exactly as common sense says for two impedances in series ✓.
+:::remember **Cascade: multiply ABCD.**
 ```
 
 ## Using A: the no-load voltage and regulation
@@ -201,6 +205,7 @@ Notice something new: in a medium line $A = 1 + YZ/2$. With $Y$ positive-imagina
 Nominal π: $Z = 100\angle80^\circ\ \Omega$ (take it as almost $j100$), each shunt branch $-j3300\ \Omega$. $V_S = 400$ kV, load removed.
 :::find
 $V_R$ at no load.
+:::idea Empty, the line's own capacitance draws a leading current, and this pushes the far end up.
 :::step Each shunt admittance $Y/2 = 1/(-j3300)$
 $j\,3.03\times10^{-4}$ S
 :::step $YZ/2 = (Y/2)\times Z = j3.03\times10^{-4}\times j100$
@@ -212,6 +217,7 @@ $412.5$ kV
 :::answer
 About 412 kV: **higher** than the sending voltage.
 A second way, by plain circuit sense: at no load the circuit is just $j100$ in series with $-j3300$ (the receiving capacitor). By the potential divider, $V_R = 400\times\dfrac{3300}{3300 - 100} = 400\times1.03125 = 412.5$ kV ✓. The capacitor's voltage is bigger than the source's because the inductor and the capacitor partly cancel, leaving a smaller total impedance.
+:::remember **V_R0 = V_S/|A|; |A| below 1 → rise.**
 ```
 
 ```example Regulation from A
@@ -219,6 +225,7 @@ A second way, by plain circuit sense: at no load the circuit is just $j100$ in s
 A medium line has $|A| = 0.96$. At full load $V_S = 138$ kV and $V_R = 132$ kV (line values).
 :::find
 Voltage regulation.
+:::idea Regulation compares no load with full load at the **far** end.
 :::step No-load receiving voltage $= V_S/|A| = 138/0.96$
 $13800/96 = 143.75$ kV
 :::step Rise when the load is removed
@@ -227,6 +234,7 @@ $143.75 - 132 = 11.75$ kV
 $11.75/132 = 0.089$
 :::answer
 About 8.9 %. Notice: using $(V_S - V_R)/V_R = 6/132 = 4.5\ \%$ would be wrong here, because at no load the receiving voltage is not $V_S$ but $V_S/A$.
+:::remember **(V_S/|A| − V_R)/V_R.**
 ```
 
 ## Efficiency of a medium line
@@ -240,6 +248,7 @@ Efficiency is still power received ÷ power sent, $\eta = P_R/P_S$. Now $P_S$ is
 132 kV, 3-phase, 100 km line; capacitance 0.01 µF/km per phase; 50 Hz.
 :::find
 Charging current per phase, and the reactive power the line makes (whole capacitance taken at full voltage, a rough value).
+:::idea The line makes reactive power like a big capacitor.
 :::step Total $C$
 $0.01\times100 = 1\ \mu\text{F}$
 :::step $X_C = 1/(2\pi fC) = 1/(314\times10^{-6})$
@@ -252,6 +261,7 @@ $23.9$ A
 $5.5$ MVAr
 :::answer
 About 24 A per phase, and the line makes about 5.5 MVAr all by itself, even at no load. It grows with **voltage** (both $V$ and $I_C$ rise) and with **length**. Topic 4 builds on this VAR.
+:::remember **Q = V²ωC (V line, C per phase).**
 ```
 
 ## How the exam asks it

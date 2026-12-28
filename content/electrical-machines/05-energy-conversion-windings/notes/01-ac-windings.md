@@ -43,6 +43,7 @@ Every angle in winding design (coil pitch, slot angle, short-pitch angle) is mea
 A factory needs $\given{60\ \text{Hz}}$ power for imported equipment, but the grid is $\given{50\ \text{Hz}}$. A synchronous motor on the grid drives a synchronous generator on the same shaft. Choose the smallest pole numbers for each.
 :::given $f_m = 50$ Hz (motor), $f_g = 60$ Hz (generator), one shaft, so one speed
 :::find $P_m$ and $P_g$
+:::idea Both machines sit on one shaft, so one speed. The higher frequency needs more poles.
 :::step Same speed: $\fx{N = 120f/P}$ for both, so $120f_m/P_m = 120f_g/P_g$. Cancel 120 and rearrange.
 $P_g/P_m = f_g/f_m$
 :::step Put in the numbers
@@ -54,6 +55,7 @@ $6000 \div 10 = 600$ rpm
 $12 \times 600 = 7200$
 $7200 \div 120 = 60$ Hz ✓
 :::answer $\ans{\text{Motor 10 poles, generator 12 poles (both at 600 rpm)}}$. Sense check: to get a **higher** frequency at the same speed, the generator needs **more** poles than the motor.
+:::remember **Poles in the ratio of the frequencies, both even.**
 ```
 
 ## Poles, slots and the slot angle
@@ -78,6 +80,7 @@ $$\text{slots per pole} = \frac{S}{P}, \qquad \fx{\beta = \frac{180°}{S/P} = \f
 A three-phase stator has $\given{24\ \text{slots}}$ and $\given{4\ \text{poles}}$. Find the slots per pole, the slot angle and the slots per pole per phase.
 :::given $S = 24$, $P = 4$, 3 phases
 :::find slots per pole, $\beta$, $m$
+:::idea One pole pitch is 180° electrical. Divide it among the slots, and the slots among the three phases.
 :::step Slots per pole $= S/P$
 $24 \div 4 = 6$
 :::step Slot angle $\fx{\beta = 180° / (\text{slots per pole})}$
@@ -89,6 +92,7 @@ $2 \times 15 = 30°$ ✓
 :::step Slots per pole per phase $\fx{m = \text{slots per pole} / 3}$
 $6 \div 3 = 2$
 :::answer $\ans{6 \text{ slots per pole},\ \beta = 30°,\ m = 2}$. The two-way check (30° both ways) shows the slot angle really is an electrical angle.
+:::remember **β = 180°/(slots per pole). m = slots/(poles · 3).**
 ```
 
 ## The emf of one conductor and one coil
@@ -160,6 +164,7 @@ To **remove** the $n$-th harmonic completely: $\cos\dfrac{n\alpha}{2} = 0$, so $
 An alternator's coils are to be short-pitched so that the 7th-harmonic emf is zero. Find the short-pitch angle, the coil span and the fundamental pitch factor.
 :::given remove $n = 7$
 :::find $\alpha$, coil span, $k_{p1}$
+:::idea Shorten the coil just so much that the harmonic's two sides cancel each other.
 :::step $\fx{\alpha = 180°/n}$
 $180 \div 7 = 25.7°$
 :::step Coil span $= 180° - \alpha$
@@ -168,12 +173,14 @@ $180 - 25.7 = 154.3°$ electrical
 $25.7 \div 2 = 12.86°$
 $\cos 12.86° = 0.975$
 :::answer $\ans{\alpha = 25.7°,\ \text{span} = 154.3°,\ k_p = 0.975}$. Sense check: a smaller short pitch than for the 5th (36°), so the fundamental loses even less (2.5 %).
+:::remember **α = 180°/n.** Little loss for the fundamental.
 ```
 
 ```example Worked example 4: the popular 5/6 pitch
 A coil spans $\given{5/6}$ of a pole pitch. Find the pitch factors for the fundamental, 5th and 7th harmonics.
 :::given span $= 5/6 \times 180° = 150°$, so $\alpha = 180° - 150° = 30°$
 :::find $k_{p1}$, $k_{p5}$, $k_{p7}$
+:::idea A short pitch hits each harmonic n times as hard in angle. 5/6 weakens the 5th and the 7th together.
 :::step Fundamental: $\cos(30/2)$
 $\cos15° = 0.966$
 :::step 5th: $\cos(5 \times 30/2)$
@@ -183,6 +190,7 @@ $\cos75° = 0.259$
 $7 \times 30 = 210$, $210 \div 2 = 105$
 $\cos105° = -0.259$ (size 0.259; the minus only means the 7th comes out reversed)
 :::answer $\ans{0.966,\ 0.259,\ 0.259}$. Both the 5th and the 7th drop to about a quarter, for only a 3.4 % loss of fundamental. That is why 5/6 pitch is so common.
+:::remember **k_pn = cos(nα/2), 5/6: α = 30°.**
 ```
 
 ```remember
@@ -233,6 +241,7 @@ Concentrated winding ($m = 1$): $k_d = 1$.
 A 3-phase, $\given{4\text{-pole}}$, $\given{36\text{-slot}}$ winding has its coils short-pitched by $\given{one\ slot}$. Find $k_d$, $k_p$ and $k_w$.
 :::given 36 slots, 4 poles, 3 phases, short by 1 slot
 :::find $k_d$, $k_p$, $k_w$
+:::idea The coils of one phase do not lie in one slot and do not span a full pole. So their emfs are not quite in step, and a little is lost.
 :::step Slots per pole
 $36 \div 4 = 9$
 :::step Slot angle $\fx{\beta = 180°/\text{slots per pole}}$
@@ -252,12 +261,14 @@ $\cos10° = 0.985$
 :::step $\fx{k_w = k_p k_d}$
 $0.985 \times 0.960 = 0.945$
 :::answer $\ans{k_d = 0.960,\ k_p = 0.985,\ k_w = 0.945}$. Sense check: both factors are a little below 1, so the winding keeps about 94 % of the "perfect" emf.
+:::remember **k_w = k_p · k_d.**
 ```
 
 ```example Worked example 6: distribution factor for the 5th harmonic
 For the same winding ($\given{m = 3}$, $\given{\beta = 20°}$), find the 5th-harmonic distribution factor.
 :::given $m = 3$, $\beta = 20°$, $n = 5$
 :::find $k_{d5}$
+:::idea A small slot angle for the fundamental is five times as large for the 5th harmonic. Its three arrows nearly cancel.
 :::step Top: $\sin(nm\beta/2)$
 $5 \times 3 \times 20 = 300$, $300 \div 2 = 150$
 $\sin150° = 0.5$
@@ -267,6 +278,7 @@ $3 \times \sin50° = 3 \times 0.766 = 2.298$
 :::step Divide
 $0.5 \div 2.298 = 0.218$
 :::answer $\ans{k_{d5} \approx 0.22}$, against $0.96$ for the fundamental. Distribution, too, cuts harmonics far more than the fundamental.
+:::remember **k_dn: put n in front of every β.**
 ```
 
 ```watchout
@@ -297,6 +309,7 @@ Real windings give up a few per cent of emf ($k_w \approx 0.9$ to $0.96$) in ret
 A 3-phase, $\given{4\text{-pole}}$, $\given{50\ \text{Hz}}$, star-connected alternator has $\given{36\ \text{slots}}$ with $\given{8\ \text{conductors per slot}}$, coils short-pitched by one slot. The flux per pole is $\given{0.025\ \text{Wb}}$. Find the phase and line emf.
 :::given $P = 4$, $f = 50$ Hz, $S = 36$, 8 conductors/slot, $\phi = 0.025$ Wb, star
 :::find $E_{ph}$, $E_{line}$
+:::idea A transformer's emf formula, with two losses for short and spread coils. Count: conductors → turns → turns per phase.
 :::step Winding factor (same winding as worked example 5)
 $k_w = 0.945$
 :::step Total conductors
@@ -313,6 +326,7 @@ $266.4 \times 0.945 = 251.7$ V
 :::step Star connection: line emf $= \sqrt3 \times$ phase emf
 $1.732 \times 251.7 = 435.9$ V
 :::answer $\ans{E_{ph} \approx 252\ \text{V},\ E_{line} \approx 436\ \text{V}}$. Sense check: without the winding factor it would be 266 V; the winding keeps about 94.5 % of it.
+:::remember **E_ph = 4.44 f φ T k_w. Star: × √3.**
 ```
 
 ## The rotating magnetic field of a three-phase winding
@@ -370,6 +384,7 @@ The same story as waves in space: each phase wave only grows and shrinks in plac
 For a balanced 3-phase winding, find the size and direction of the resultant mmf at $\given{\omega t = 90°}$, in terms of $F_m$.
 :::given $\omega t = 90°$; axes A at 0°, B at 120°, C at 240°
 :::find size and direction of the resultant
+:::idea Three coils, three currents at one instant. Draw three arrows and add them: always 1.5 times one, and it has turned.
 :::step Currents (per unit): $i_A = \cos 90°$
 $i_A = 0$
 :::step $i_B = \cos(90° - 120°) = \cos(-30°)$
@@ -381,12 +396,14 @@ $0.866\cos120° + 0.866\cos60° = -0.433 + 0.433 = 0$
 :::step Vertical parts
 $0.866\sin120° + 0.866\sin60° = 0.75 + 0.75 = 1.5$
 :::answer $\ans{1.5F_m \text{ along } 90°}$. Sense check: the field points along $\theta = \omega t = 90°$ and has the same size, $1.5F_m$, as at every other instant ✓.
+:::remember **1.5 F_m, turning with ωt.**
 ```
 
 ```example Worked example 9: how fast does the field turn?
 A 3-phase, $\given{6\text{-pole}}$ motor is fed at $\given{60\ \text{Hz}}$. Find the synchronous speed, and the angle the field turns through in $\given{1\ \text{ms}}$, in mechanical and electrical degrees.
 :::given $P = 6$, $f = 60$ Hz, $t = 0.001$ s
 :::find $N_s$; angle turned in 1 ms
+:::idea Per cycle the field moves on by one pole pair. Three pole pairs: a third of a turn.
 :::step $\fx{N_s = 120f/P}$
 $120 \times 60 = 7200$
 $7200 \div 6 = 1200$ rpm
@@ -399,6 +416,7 @@ $7200 \times 0.001 = 7.2°$ mechanical
 :::step Electrical: $\fx{\theta_e = (P/2)\theta_m}$
 $3 \times 7.2 = 21.6°$ electrical
 :::answer $\ans{N_s = 1200\ \text{rpm};\ 7.2° \text{ mechanical} = 21.6° \text{ electrical in 1 ms}}$. Sense check: $\omega t = 360 \times 60 \times 0.001 = 21.6°$, and the crest moves exactly with $\omega t$ ✓.
+:::remember **N_s = 120f/P. Electrical = pole pairs × mechanical.**
 ```
 
 **Reversing the field.** Swap any two supply lines, say B and C. Now B's current lags by 240° instead of 120°. Redo step 3: it is now the **backward** halves that line up and the forward halves that cancel. The field turns the other way. That is how every three-phase motor is reversed.

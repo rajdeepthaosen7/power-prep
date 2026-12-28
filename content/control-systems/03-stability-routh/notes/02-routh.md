@@ -28,6 +28,7 @@ Let us test the array on a polynomial whose roots we already know, so we can see
 Take $(s - 1)(s + 2)(s + 3)$: roots $+1$, $-2$, $-3$, so exactly **one** root on the right. Build the Routh array and see what its first column says.
 :::given $\given{(s - 1)(s + 2)(s + 3)}$
 :::find the array and its first column
+:::idea The array counts for you, without solving anything.
 :::step Multiply the last two factors.
 $(s + 2)(s + 3) = s^2 + 5s + 6$
 :::step Multiply by $(s - 1)$.
@@ -43,6 +44,7 @@ $\dfrac{-15}{2.5} = -6$
 :::step Read the first column from top to bottom.
 $1,\ 4,\ 2.5,\ -6$: signs $+,\ +,\ +,\ -$
 :::answer $\ans{\text{one sign change}}$ (from $2.5$ to $-6$), and there is exactly **one** root on the right. The array told the truth. Sense check: the last row of the array always equals the last coefficient ($-6$).
+:::remember **Sign changes in the first column = roots on the right.**
 ```
 
 Do the same with two more polynomials whose roots we know: all three cases agree.
@@ -86,6 +88,7 @@ Let us watch it happen.
 For $s^3 + 3s^2 + 2s + K = 0$, find the first column as a formula in $K$, and evaluate it at $K = 3$, $K = 6$ and $K = 9$.
 :::given $\given{s^3 + 3s^2 + 2s + K = 0}$
 :::find first column at three values of $K$
+:::idea While K grows, one entry shrinks, becomes zero and then minus.
 :::step Rows $s^3$ and $s^2$.
 $1,\ 2$ and $3,\ K$
 :::step Row $s^1$: $\dfrac{3\times2 - 1\times K}{3}$
@@ -99,6 +102,7 @@ $1,\ 3,\ 0,\ 6$: a zero, the crossing moment
 :::step $K = 9$: first column
 $1,\ 3,\ -1,\ 9$: two changes
 :::answer $\ans{(6 - K)/3 \text{ passes through zero at } K = 6}$. Below 6: no root on the right. At 6: a pair on the axis. Above 6: two roots on the right. The array and the moving roots in the picture tell the same story.
+:::remember **Zero = the limit.**
 ```
 
 ```remember
@@ -134,17 +138,20 @@ If the $s^3$ coefficient is not 1: for $a_0s^3 + a_1s^2 + a_2s + a_3$ the condit
 Find the range of $K$ for which all roots of $s^3 + 3s^2 + 2s + K = 0$ are in the left half.
 :::given $\given{a = 3,\ b = 2,\ c = K}$
 :::find range of $K$
+:::idea For a cubic no table is needed.
 :::step Cubic rule $\fx{ab > c}$
 $3\times2 > K$, so $K < 6$
 :::step And the last coefficient must be positive.
 $K > 0$
 :::answer $\ans{0 < K < 6}$. At $K = 6$ the roots are $\pm j\sqrt2 = \pm j1.41$ and $-3$ (as in the picture above).
+:::remember **ab > c, and all positive.**
 ```
 
 ```example From an open-loop transfer function
 The loop gain is $GH = \dfrac{K}{s(s + 2)(s + 4)}$. Find the $K$ at which the system just becomes unstable, and the frequency of oscillation there.
 :::given $\given{GH = \dfrac{K}{s(s + 2)(s + 4)}}$
 :::find $K_{\text{marginal}}$ and $\omega$
+:::idea First the characteristic equation, then ab = c.
 :::step Characteristic equation $1 + GH = 0$: multiply out the denominator.
 $s(s + 2)(s + 4) = s(s^2 + 6s + 8) = s^3 + 6s^2 + 8s$
 :::step Add $K$.
@@ -154,12 +161,14 @@ $6\times8 = K$, so $K = 48$
 :::step Frequency: $\fx{\omega = \sqrt b}$
 $\omega = \sqrt8 = 2.83\ \text{rad/s}$
 :::answer $\ans{K = 48,\ \omega = 2.83\ \text{rad/s}}$. Check: $(s + 6)(s^2 + 8) = s^3 + 6s^2 + 8s + 48$ ✓.
+:::remember **K = ab, ω = √b.**
 ```
 
 ```example Coefficients depending on K
 For $s^3 + Ks^2 + (K + 2)s + 3 = 0$, find the condition for stability.
 :::given $\given{a = K,\ b = K + 2,\ c = 3}$
 :::find condition on $K$
+:::idea The rule makes an inequality in K. Then remember that each coefficient must be plus.
 :::step Cubic rule $ab > c$.
 $K(K + 2) > 3$
 :::step Multiply out and bring 3 across.
@@ -169,6 +178,7 @@ $(K + 3)(K - 1) > 0$
 :::step This holds for $K > 1$ or $K < -3$; but $a = K$ must be positive.
 $K > 1$
 :::answer $\ans{K > 1}$. Check at $K = 2$: $s^3 + 2s^2 + 4s + 3$, and $2\times4 = 8 > 3$ ✓.
+:::remember **Keep only the positive range.**
 ```
 
 ## A fourth-order example: the full array
@@ -179,6 +189,7 @@ For order 4 and above there is no one-line shortcut; build the array.
 Find the range of $k$ for which $s^4 + 3s^3 + 3s^2 + s + k = 0$ is stable, and the oscillation frequency at the limit.
 :::given $\given{s^4 + 3s^3 + 3s^2 + s + k = 0}$
 :::find range of $k$, and $\omega$ at the limit
+:::idea From the fourth order on one must build the table.
 :::step Row $s^4$: first, third, fifth coefficients.
 $1,\ 3,\ k$
 :::step Row $s^3$: second and fourth.
@@ -198,6 +209,7 @@ $\dfrac83s^2 + \dfrac89 = 0$
 :::step Solve.
 $s^2 = -\dfrac{8}{9}\times\dfrac{3}{8} = -\dfrac13$, so $\omega = \dfrac{1}{\sqrt3} = 0.577\ \text{rad/s}$
 :::answer $\ans{0 < k < \tfrac89,\ \omega = 0.577\ \text{rad/s at the limit}}$. Check: at $s^2 = -\tfrac13$, $s^4 + 3s^2 + \tfrac89 = \tfrac19 - 1 + \tfrac89 = 0$ ✓.
+:::remember **Limit: s¹ row zero; ω from the s² row.**
 ```
 
 ## Range of K and the frequency of sustained oscillation
@@ -216,6 +228,7 @@ Most exam questions are of this kind: a gain $K$ sits in the characteristic equa
 Unity feedback, $G(s) = \dfrac{K}{s(s + 1)(s + 2)(s + 3)}$. Find the range of $K$ for stability and the frequency of oscillation at the limit.
 :::given $\given{G(s) = \dfrac{K}{s(s + 1)(s + 2)(s + 3)}}$
 :::find range of $K$, $\omega$
+:::idea The same way. Multiply out carefully first.
 :::step Denominator: $(s + 1)(s + 2) = s^2 + 3s + 2$; $s(s + 3) = s^2 + 3s$.
 $(s^2 + 3s)(s^2 + 3s + 2) = s^4 + 3s^3 + 2s^2 + 3s^3 + 9s^2 + 6s$
 :::step Collect, then add $K$.
@@ -233,12 +246,14 @@ $0 < K < 10$
 :::step At $K = 10$: auxiliary equation from row $s^2$.
 $10s^2 + 10 = 0$, so $s = \pm j1$
 :::answer $\ans{0 < K < 10,\ \omega = 1\ \text{rad/s}}$. Check: at $s = j$, $s^4 + 6s^3 + 11s^2 + 6s + 10 = 1 - 6j - 11 + 6j + 10 = 0$ ✓.
+:::remember **Auxiliary: a s² + K = 0.**
 ```
 
 ```example Oscillation frequency given, find the gain
 A unity feedback system has $G(s) = \dfrac{K(s + 1)}{s^3 + as^2 + 2s + 1}$ and oscillates at 2 rad/s. Find $K$ and $a$.
 :::given $\given{G(s) = \dfrac{K(s + 1)}{s^3 + as^2 + 2s + 1}}$, $\given{\omega = 2\ \text{rad/s}}$
 :::find $K$ and $a$
+:::idea At the limit a cubic is (s² + ω²)(s + a).
 :::step Characteristic equation: $s^3 + as^2 + 2s + 1 + K(s + 1) = 0$; collect powers.
 $s^3 + as^2 + (2 + K)s + (1 + K) = 0$
 :::step It is a cubic with $b = 2 + K$. Oscillation frequency $\fx{\omega^2 = b}$.
@@ -248,6 +263,7 @@ $a(2 + K) = 1 + K$, so $4a = 3$
 :::step Solve.
 $a = 0.75$
 :::answer $\ans{K = 2,\ a = 0.75}$. Check: $s^3 + 0.75s^2 + 4s + 3 = (s^2 + 4)(s + 0.75)$ ✓, roots $\pm j2$.
+:::remember **b = ω², c = ab.** Compare terms.
 ```
 
 ## Special case 1: a zero in the first column
@@ -264,6 +280,7 @@ Sometimes a first-column entry comes out zero while the rest of its row is not z
 How many roots of $s^4 + s^3 + 2s^2 + 2s + 3 = 0$ are in the right half?
 :::given $\given{s^4 + s^3 + 2s^2 + 2s + 3 = 0}$
 :::find number of right-half roots
+:::idea One zero in the first column: write a tiny number and go on.
 :::step Rows $s^4$ and $s^3$.
 $1,\ 2,\ 3$ and $1,\ 2$
 :::step Row $s^2$: $\dfrac{1\times2 - 1\times2}{1}$ and $\dfrac{1\times3 - 1\times0}{1}$
@@ -279,6 +296,7 @@ $3$
 :::step First column.
 $1,\ 1,\ \varepsilon,\ -298,\ 3$: signs $+,\ +,\ +,\ -,\ +$
 :::answer $\ans{2 \text{ sign changes: two roots on the right}}$ (they are $0.41 \pm j1.29$). With $\varepsilon = -0.01$ instead: $1, 1, -, +302, 3$, again two changes ✓.
+:::remember **ε small and plus, then count the signs.**
 ```
 
 A second way, useful as a check: multiply the polynomial by $(s + 1)$. This only adds a root at $-1$ (on the left), so the right-half count is unchanged, and usually the zero disappears. Here $(s^4 + s^3 + 2s^2 + 2s + 3)(s + 1) = s^5 + 2s^4 + 3s^3 + 4s^2 + 5s + 3$, whose first column is $1, 2, 1, -3, 4.5, 3$: two changes again.
@@ -307,6 +325,7 @@ Sometimes a **complete row** becomes zero. We saw why in "Piece 2": the long div
 Analyse $s^3 + 3s^2 + 4s + 12 = 0$.
 :::given $\given{s^3 + 3s^2 + 4s + 12 = 0}$
 :::find right-half roots, axis roots
+:::idea A whole row of zeros tells of mirror roots.
 :::step Rows $s^3$ and $s^2$.
 $1,\ 4$ and $3,\ 12$
 :::step Row $s^1$: $\dfrac{3\times4 - 1\times12}{3}$
@@ -322,12 +341,14 @@ $1,\ 3,\ 6,\ 12$: no sign change
 :::step Roots of $A(s) = 0$.
 $3s^2 = -12$, so $s^2 = -4$, $s = \pm j2$
 :::answer $\ans{\text{no root on the right; } \pm j2 \text{ on the axis; marginally stable}}$, oscillating at 2 rad/s. The third root: $(s^2 + 4)(s + 3)$ gives $-3$ ✓. Cubic check: $ab = 3\times4 = 12 = c$, marginal, $\omega = \sqrt4 = 2$ ✓.
+:::remember **Derivative of the row above; its roots lie on the axis.**
 ```
 
 ```example Zero row with a real pair ± σ
 How many roots of $s^4 + 5s^3 + 5s^2 - 5s - 6 = 0$ are on the right?
 :::given $\given{s^4 + 5s^3 + 5s^2 - 5s - 6 = 0}$
 :::find number of right-half roots
+:::idea Mirror roots can also be ±σ on the real axis. Then one is on the right.
 :::step Rows $s^4$ and $s^3$.
 $1,\ 5,\ -6$ and $5,\ -5$
 :::step Row $s^2$: $\dfrac{5\times5 - 1\times(-5)}{5}$ and $\dfrac{5\times(-6) - 1\times0}{5}$
@@ -343,6 +364,7 @@ $1,\ 5,\ 6,\ 12,\ -6$: one sign change
 :::step Roots of $A(s) = 0$.
 $s^2 = 1$, so $s = \pm1$
 :::answer $\ans{\text{one root on the right}}$ (it is $+1$, from the pair $\pm1$). Indeed the polynomial is $(s^2 - 1)(s + 2)(s + 3)$.
+:::remember **Zero row: solve A(s) = 0, do not guess ±jω.**
 ```
 
 ```watchout
@@ -363,6 +385,7 @@ In the new variable $z$, the line $s = -\sigma$ becomes $z = 0$, the new imagina
 Check whether all roots of $s^3 + 6s^2 + 11s + 6 = 0$ lie to the left of $s = -0.5$.
 :::given $\given{s^3 + 6s^2 + 11s + 6 = 0}$, $\given{\sigma = 0.5}$
 :::find yes or no
+:::idea Move the axis to the line and test again.
 :::step Put $s = z - 0.5$. First term: $(z - 0.5)^3$
 $z^3 - 1.5z^2 + 0.75z - 0.125$
 :::step $6(z - 0.5)^2 = 6(z^2 - z + 0.25)$
@@ -378,6 +401,7 @@ $-0.125 + 1.5 - 5.5 + 6 = 1.875$
 :::step New polynomial; use the cubic rule $\fx{ab > c}$.
 $z^3 + 4.5z^2 + 5.75z + 1.875$: $4.5\times5.75 = 25.9 > 1.875$
 :::answer $\ans{\text{yes, all roots are left of } s = -0.5}$ (all coefficients positive and $ab > c$). Check: the roots are $-1, -2, -3$, that is $z = -0.5, -1.5, -2.5$ ✓.
+:::remember **s = z − σ, then Routh in z.**
 ```
 
 ## How the exam asks it

@@ -19,26 +19,32 @@ A contour integral adds up $f(z)\,dz$ along a path in the complex plane, in the 
 Find $\displaystyle\int_C \bar z\,dz$ along the straight line from $0$ to $1 + i$.
 :::given $z = t(1 + i)$, $\bar z = t(1 - i)$, $dz = (1 + i)\,dt$, $0 \le t \le 1$
 :::find $\int_0^1 t(1 - i)(1 + i)\,dt$
+:::idea Not analytic: then the way matters and you must walk it.
 :::step $(1 - i)(1 + i) = 2$.
 $\displaystyle\int_0^1 2t\,dt$
 :::answer $\ans{1}$. Because $\bar z$ is not analytic, the answer would change on another path.
+:::remember **z = z(t), dz = z′dt.**
 ```
 
 ```example Worked example 2: $x$ and $y$ in the integrand
 Find $\displaystyle\int_C (x + iy^2)\,dz$ along the straight line from $0$ to $1 + i$.
 :::given on the line $y = x$, so $z = x(1 + i)$, $dz = (1 + i)\,dx$, $0 \le x \le 1$
 :::find the integral in $x$
+:::idea On the line y = x everything is in x.
 :::step Put $y = x$.
 $\displaystyle\int_0^1 (x + ix^2)(1 + i)\,dx = (1 + i)\left(\tfrac12 + \tfrac{i}{3}\right)$
 :::answer $\ans{\tfrac12 + \tfrac i3 + \tfrac i2 - \tfrac13 = \tfrac16 + \tfrac{5i}{6}}$
+:::remember **Put in both z and dz.**
 ```
 
 ```example Worked example 3: an analytic function, any path
 Find $\displaystyle\int_0^{1 + i} z^2\,dz$.
 :::given $z^2$ is entire, with $F = z^3/3$
 :::find $F(1 + i) - F(0)$
+:::idea Analytic: only the ends count, as with a hill.
 :::step $(1 + i)^2 = 2i$, so $(1 + i)^3 = 2i(1 + i) = -2 + 2i$.
 :::answer $\ans{\dfrac{-2 + 2i}{3}}$, the same on every path from $0$ to $1 + i$.
+:::remember **F(end) − F(start).**
 ```
 
 ## Cauchy's theorem
@@ -55,30 +61,38 @@ Find $\displaystyle\int_0^{1 + i} z^2\,dz$.
 Find $\displaystyle\oint_{|z| = 2} (e^z + z^3)\,dz$.
 :::given $e^z + z^3$ is analytic everywhere
 :::find by Cauchy's theorem
+:::idea No bad point anywhere: round trip gives nothing.
 :::answer $\ans{0}$
+:::remember **∮ = 0.**
 ```
 
 ```example Worked example 5: inside or outside?
 Find $\displaystyle\oint_C \frac{dz}{z - 2}$ counter-clockwise round (a) $|z| = 1$ and (b) $|z| = 3$.
 :::given the only singular point is $z = 2$, with $|2| = 2$
 :::find whether it is inside each circle
+:::idea Is the bad point fenced in or not?
 :::step (a) $2 > 1$: outside. (b) $2 < 3$: inside.
 :::answer $\ans{(a)\ 0 \qquad (b)\ 2\pi i}$
+:::remember **∮dz/(z − a) = 2πi inside, 0 outside.**
 ```
 
 ```example Worked example 6: $\bar z$ round the unit circle
 Find $\displaystyle\oint_{|z| = 1} \bar z\,dz$ counter-clockwise.
 :::given on $|z| = 1$, $z\bar z = 1$, so $\bar z = \dfrac1z$
 :::find $\oint \dfrac{dz}{z}$
+:::idea On the unit circle z̄ is 1/z.
 :::answer $\ans{2\pi i}$. This is not 0, because $\bar z$ is not analytic. The trick $\bar z = 1/z$ works only on the unit circle.
+:::remember **2πi.** Only there!
 ```
 
 ```example Worked example 7: clockwise
 Find $\displaystyle\oint_C \frac{dz}{z}$ with $C$ the circle $|z| = 1$ taken **clockwise**, and $\displaystyle\oint_C 5z\,dz$ on the same path.
 :::given clockwise flips the sign of the counter-clockwise answer
 :::find both
+:::idea The other way round only changes the sign.
 :::step Counter-clockwise these are $2\pi i$ and $0$.
 :::answer $\ans{-2\pi i \text{ and } 0}$. Minus zero is still zero.
+:::remember **Clockwise → minus.**
 ```
 
 ```remember

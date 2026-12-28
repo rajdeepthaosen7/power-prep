@@ -21,6 +21,7 @@ This topic collects the smaller ideas GATE asks about: vectors and their dot pro
 Are $u = [1, 1, 1]$ and $v = [1, a, a^2]$ orthogonal, where $a = -\tfrac12 + j\tfrac{\sqrt3}{2}$?
 :::given $\given{a}$ is a cube root of unity: $a^3 = 1$ and $1 + a + a^2 = 0$
 :::find whether $u \perp v$
+:::idea At right angles means the inner product is zero.
 :::step Inner product (the entries of $u$ are real, so conjugating $u$ changes nothing).
 $1 + a + a^2$
 :::step Use $1 + a + a^2 = 0$.
@@ -28,17 +29,20 @@ $0$
 :::step Lengths: $\|u\| = \sqrt3$, not 1.
 not orthonormal
 :::answer $\ans{\text{Orthogonal (but not orthonormal)}}$
+:::remember **1 + a + a² = 0.** Orthonormal also needs length 1.
 ```
 
 ```example Worked example 2: the normal to a plane (GATE 2023 style)
 $w = [1, 2, 3]^T$. Which vector is normal to the plane $w^Tx = 1$?
 :::given the plane $\given{x_1 + 2x_2 + 3x_3 = 1}$
 :::find a normal vector
+:::idea The numbers before x, y, z point straight out of the plane.
 :::step The coefficients of the plane's equation form the normal.
 $w = [1, 2, 3]^T$
 :::step Any non-zero multiple also works, for example $[2, 4, 6]^T$.
 same direction
 :::answer $\ans{[1, 2, 3]^T}$ (or any multiple of it).
+:::remember **wᵀx = c: normal is w.**
 ```
 
 ## Orthogonal matrices
@@ -60,6 +64,7 @@ same direction
 $u = [4, 3]^T$ and $v = [5, 0]^T$ have the same length 5. Find the rotation $A$ with $Au = v$.
 :::given $\given{u}$ makes angle $\theta$ with the x-axis: $\cos\theta = \tfrac45$, $\sin\theta = \tfrac35$
 :::find $\find{A}$
+:::idea Same length, so only turned. Find the angle.
 :::step $v$ lies on the x-axis, so $u$ must turn **clockwise** by $\theta$.
 clockwise rotation
 :::step $\fx{A = \begin{bmatrix} \cos\theta & \sin\theta \\ -\sin\theta & \cos\theta \end{bmatrix}}$
@@ -67,6 +72,7 @@ $\begin{bmatrix} 4/5 & 3/5 \\ -3/5 & 4/5 \end{bmatrix}$
 :::step Check: row 1 times $u$: $\tfrac{16}{5} + \tfrac{9}{5}$; row 2: $-\tfrac{12}{5} + \tfrac{12}{5}$.
 $[5, 0]^T$
 :::answer $\ans{A = \begin{bmatrix} 4/5 & 3/5 \\ -3/5 & 4/5 \end{bmatrix}}$
+:::remember **Clockwise: [cos sin; −sin cos].**
 ```
 
 ## A matrix as a transformation: circles and ellipses
@@ -77,6 +83,7 @@ A matrix $P$ moves each point $x$ to $Px$. A symmetric $P$ stretches the plane a
 $P = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}$. Describe the set of points $x$ for which $Px$ lies on the circle of radius 1.
 :::given $\given{\|Px\| = 1}$
 :::find the shape of the set of $x$
+:::idea Go backwards: where the matrix stretches much, the start must be short.
 :::step Eigenvalues: trace 6, determinant 8.
 $\lambda^2 - 6\lambda + 8 = 0$, $\lambda = 4, 2$
 :::step Eigenvectors: $\lambda = 4$ along $[1, 1]^T$; $\lambda = 2$ along $[1, -1]^T$.
@@ -84,6 +91,7 @@ two perpendicular directions
 :::step Along $[1, 1]$ distances are stretched 4 times, so $x$ needs length $\tfrac14$; along $[1, -1]$, length $\tfrac12$.
 semi-axes $\tfrac14$ and $\tfrac12$
 :::answer $\ans{\text{An ellipse with its minor axis along } (1, 1)}$ and its major axis along $(1, -1)$.
+:::remember **Half axis = 1/λ along each eigenvector.**
 ```
 
 ## LU decomposition
@@ -97,11 +105,13 @@ semi-axes $\tfrac14$ and $\tfrac12$
 Is $L = \begin{bmatrix} 2 & 0 \\ 4 & -3 \end{bmatrix}$, $U = \begin{bmatrix} 1 & 0.5 \\ 0 & 1 \end{bmatrix}$ a correct decomposition of $A = \begin{bmatrix} 2 & 1 \\ 4 & -1 \end{bmatrix}$?
 :::given $\given{L}$ and $\given{U}$
 :::find whether $LU = A$
+:::idea Just multiply back.
 :::step Row 1 of $L$ times $U$.
 $[2, \; 1]$
 :::step Row 2: $[4 \cdot 1 + (-3) \cdot 0, \;\; 4 \cdot 0.5 + (-3) \cdot 1]$.
 $[4, \; -1]$
 :::answer $\ans{LU = A}$: yes (this is the Crout form). In an exam, multiply each option out; only the right one gives back $A$.
+:::remember **L lower, U upper, LU = A.**
 ```
 
 ## Pseudo-inverse (for a tall full-rank matrix)

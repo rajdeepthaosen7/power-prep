@@ -47,6 +47,7 @@ The meaning of $\rho$: it is the resistance of a cube of the material 1 m long w
 Nichrome wire, $\given{\rho = 10^{-6}\ \Omega\text{m}}$, diameter $\given{d = 0.5\ \text{mm}}$. We want $\given{R = 20\ \Omega}$.
 :::find
 The length $l$ needed.
+:::idea A long thin wire resists more. Material and thickness are given, so the only thing left to choose is the length.
 :::step Area of a circle $= \pi d^2/4$; $d = 0.5\times10^{-3}$ m, so $d^2$
 $0.25\times10^{-6}$ m²
 :::step Multiply by $\pi$
@@ -59,6 +60,7 @@ $l = \dfrac{20\times0.1963\times10^{-6}}{10^{-6}}$
 $l = 20\times0.1963 = 3.93$ m
 :::answer
 $\ans{l \approx 3.9\ \text{m}}$. Sense check: nichrome has about 60 times the resistivity of copper, which is why a few metres of thin wire already give 20 Ω.
+:::remember **R = ρl/A. Diameter in metres first.**
 ```
 
 ### Conductor resistance and insulation resistance of a cable
@@ -81,6 +83,7 @@ When two cables are joined end to end:
 Cable 1: conductor $\given{0.4\ \Omega}$, insulation $\given{300\ \text{M}\Omega}$. Cable 2: conductor $\given{0.6\ \Omega}$, insulation $\given{600\ \text{M}\Omega}$.
 :::find
 The conductor and insulation resistance of the joined cable.
+:::idea The current runs **along** both conductors, one after the other: series. The leak runs **across** the insulation, at both cables side by side: parallel.
 :::step Conductor: series
 $R_c = 0.4 + 0.6 = 1.0\ \Omega$
 :::step Insulation: parallel, product
@@ -91,6 +94,7 @@ $300 + 600 = 900$
 $R_{ins} = 180\,000\div900 = 200$ MΩ
 :::answer
 $\ans{R_c = 1.0\ \Omega,\ R_{ins} = 200\ \text{M}\Omega}$. Sense check: the joined cable is longer, so its conductor resistance is more than either, and its insulation resistance is **less** than either ✓.
+:::remember **Longer cable: conductor R up, insulation R down.**
 ```
 
 ## Resistance changes with temperature
@@ -179,6 +183,7 @@ A lamp filament (tungsten) runs at about 2500 °C. Its hot resistance is roughly
 A lamp is rated $\given{60\ \text{W}, 240\ \text{V}}$. Its resistance at 20 °C is $\given{80\ \Omega}$ and $\given{\alpha_{20} = 5\times10^{-3}}$ /°C.
 :::find
 The filament temperature when it glows.
+:::idea The rating belongs to the glowing lamp, so it gives the **hot** resistance. How many times the cold one is it? The rise tells the temperature.
 :::step Hot resistance from the rating: $R_{hot} = V^2/P$; $240^2$
 $57\,600$
 :::step Divide by 60
@@ -195,6 +200,7 @@ $T - 20 = 11\times200 = 2200$
 $T = 2220$ °C
 :::answer
 $\ans{T \approx 2220\ ^\circ\text{C}}$. Sense check: the resistance became 12 times, i.e. it **rose by 11 times** $R_{20}$. Each °C adds 0.5 % $= 1/200$ of $R_{20}$, so we need $11\times200 = 2200$ °C of rise ✓.
+:::remember **Rated values are hot values.** That is why a lamp takes a rush of current when switched on.
 ```
 
 ```example Temperature coefficient from two readings
@@ -202,6 +208,7 @@ $\ans{T \approx 2220\ ^\circ\text{C}}$. Sense check: the resistance became 12 ti
 A resistor reads $\given{50\ \Omega}$ at 25 °C and $\given{57.2\ \Omega}$ at 70 °C.
 :::find
 Its temperature coefficient (a) at 25 °C, (b) at 0 °C.
+:::idea Resistance rises by the same number of ohms for each degree: a straight line. α only says which **part** of the starting resistance that is, so it depends on where you start.
 :::step Temperature rise
 $70 - 25 = 45$ °C
 :::step Resistance rise
@@ -220,6 +227,7 @@ $287.5 + 25 = 312.5$ ✓
 $\ans{\alpha_{25} = 0.0032\ /^\circ\text{C},\ \alpha_0 = 1/287.5 \approx 0.00348\ /^\circ\text{C}}$.
 Why they differ: both use the same 0.16 Ω per °C, but (a) divides by 50 Ω and (b) by 46 Ω. A smaller resistance underneath gives a bigger $\alpha$, so $\alpha_0 > \alpha_{25}$.
 Second check: $R_{70} = 46[1 + 70/287.5] = 46 + 46\times70/287.5 = 46 + 11.2 = 57.2\ \Omega$ ✓.
+:::remember **Same ohms per degree, different base.**
 ```
 
 **The same answer by the formula only (the way most books show it).** Write both readings with 0 °C as reference: $50 = R_0(1 + 25\alpha_0)$ and $57.2 = R_0(1 + 70\alpha_0)$. Divide the second by the first ($R_0$ cancels): $\dfrac{57.2}{50} = \dfrac{1 + 70\alpha_0}{1 + 25\alpha_0}$. Cross-multiply: $57.2 + 1430\,\alpha_0 = 50 + 3500\,\alpha_0$ (since $57.2\times25 = 1430$ and $50\times70 = 3500$). Collect: $7.2 = 2070\,\alpha_0$, so $\alpha_0 = 7.2/2070 = 1/287.5$. Both ways agree; the "ohms per °C first" way is quicker and safer in the exam.
@@ -254,6 +262,7 @@ $$J = \sigma E, \qquad R = \frac{E\,l}{J\,A} = \frac{l}{\sigma A} = \rho\frac{l}
 A wire $\given{4\ \text{m}}$ long and $\given{1\ \text{mm}^2}$ in area has $\given{2\ \text{V}}$ across it and carries $\given{10\ \text{A}}$.
 :::find
 $E$, $J$, $\sigma$ and $\rho$; check $R$.
+:::idea E is how steeply the voltage falls along the wire, J how crowded the current is. Their ratio is the material alone, whatever the size of the wire.
 :::step $E = V/l$
 $2\div4 = 0.5$ V/m
 :::step $J = I/A$, with $A = 10^{-6}$ m²
@@ -268,6 +277,7 @@ $2\div10 = 0.2\ \Omega$
 $20\times10^{-8}\div10^{-6} = 0.2\ \Omega$ ✓
 :::answer
 $\ans{E = 0.5\ \text{V/m},\ J = 10^7\ \text{A/m}^2,\ \sigma = 2\times10^7\ \text{S/m},\ \rho = 5\times10^{-8}\ \Omega\text{m}}$.
+:::remember **J = σE is Ohm's law without length and area.**
 ```
 
 ## Power in a resistor
@@ -311,6 +321,7 @@ In parallel each lamp gets its rated voltage, so each gives its rated power: the
 A $\given{25\ \text{W}, 230\ \text{V}}$ lamp and a $\given{100\ \text{W}, 230\ \text{V}}$ lamp in series across 230 V.
 :::find
 The power in each lamp, and which glows brighter.
+:::idea In series both lamps have the **same current**, so the larger resistance gets the larger share of heat. The 25 W lamp has the larger resistance.
 :::step $230^2$
 $52\,900$
 :::step $R_1 = 52\,900\div25$
@@ -329,6 +340,7 @@ $16$ W
 $4$ W
 :::answer
 $\ans{P_{25\text{ W lamp}} = 16\ \text{W},\ P_{100\text{ W lamp}} = 4\ \text{W}}$: the **25 W lamp glows brighter**. Total $= 20$ W, less than either rating ✓.
+:::remember **Series: the weaker lamp is brighter. Parallel (at home): the stronger.**
 ```
 
 ```example How many heaters in series?
@@ -336,6 +348,7 @@ $\ans{P_{25\text{ W lamp}} = 16\ \text{W},\ P_{100\text{ W lamp}} = 4\ \text{W}}
 Heaters rated $\given{120\ \text{W}, 240\ \text{V}}$, and one heater rated $\given{40\ \text{W}, 240\ \text{V}}$, all on a 240 V supply.
 :::find
 How many 120 W heaters in series take the same total power as one 40 W heater.
+:::idea Same voltage and same total power means the same total resistance. So count how many small resistances make one big one.
 :::step Same supply voltage and same power ⇒ same total resistance (since $P = V^2/R$). One 40 W heater: $240^2\div40$
 $57\,600\div40 = 1440\ \Omega$
 :::step Each 120 W heater: $57\,600\div120$
@@ -344,6 +357,7 @@ $480\ \Omega$
 $n = 1440\div480 = 3$
 :::answer
 $\ans{n = 3}$. Sense check: three in series share 240 V, 80 V each; each then takes $(1/3)^2 = 1/9$ of 120 W $= 13.3$ W; three of them $= 40$ W ✓.
+:::remember **At fixed V, P ∝ 1/R.**
 ```
 
 ### Power when the current changes with time
@@ -370,6 +384,7 @@ For $i = I_m\sin\omega t$ in $R$: $\;p = RI_m^2\sin^2\omega t$, never negative, 
 $\given{i = 3\sin 100t}$ A in a $\given{4\ \Omega}$ resistor.
 :::find
 $v(t)$, $p(t)$ and the average power.
+:::idea A resistor follows the current at each moment: voltage has the same shape. Power is a square, so it is never negative and has two humps in each cycle.
 :::step $v = Ri$
 $v = 4\times3\sin100t = 12\sin100t$ V
 :::step $p = vi$
@@ -378,6 +393,7 @@ $p = 12\times3\sin^2 100t = 36\sin^2100t$ W
 $P_{avg} = 36\times\tfrac12 = 18$ W
 :::answer
 $\ans{v = 12\sin100t\ \text{V},\ p = 36\sin^2 100t\ \text{W},\ P_{avg} = 18\ \text{W}}$. The power repeats at $200$ rad/s, twice the current's 100 rad/s.
+:::remember **Average of sin² is ½.**
 ```
 
 ## Resistors in series and in parallel
@@ -412,6 +428,7 @@ A non-linear resistor has a curved v–i rule, for example $V = kI^2$, or a resi
 A $\given{6\ \text{V}}$ source with internal resistance $\given{1\ \Omega}$ feeds a non-linear resistor with $\given{V = 2I^2}$.
 :::find
 The current, the voltage and the power in the resistor.
+:::idea The source has its rule, the resistor has its own. The true answer must obey both: the point where the two lines cross.
 :::step Rest of the circuit (load line)
 $V = 6 - I\times1$
 :::step Same $V$ in both rules
@@ -430,6 +447,7 @@ $2\times2.25 = 4.5$ V
 $4.5\times1.5 = 6.75$ W
 :::answer
 $\ans{I = 1.5\ \text{A},\ V = 4.5\ \text{V},\ P = 6.75\ \text{W}}$. Check on the load line: $6 - 1.5 = 4.5$ ✓.
+:::remember **Two roots? Keep the one where the passive part takes power.**
 ```
 
 ```example A resistance that depends on its current
@@ -437,6 +455,7 @@ $\ans{I = 1.5\ \text{A},\ V = 4.5\ \text{V},\ P = 6.75\ \text{W}}$. Check on the
 A resistor has $\given{R = (10 + I)\ \Omega}$, where $I$ is its current in amperes. It is connected to an ideal $\given{24\ \text{V}}$ source.
 :::find
 The current.
+:::idea R changes with I, so put R = 10 + I into V = IR and solve. A quadratic gives two answers; only one makes sense.
 :::step $V = IR$
 $24 = I(10 + I)$
 :::step Open the bracket and bring to one side
@@ -449,6 +468,7 @@ $I = 2$ A or $I = -12$ A
 $I = 2$ A
 :::answer
 $\ans{I = 2\ \text{A}}$. Check: $R = 12\ \Omega$, and $2\times12 = 24$ V ✓.
+:::remember **A negative resistance: throw it away.**
 ```
 
 ## Summary of this lesson

@@ -41,6 +41,7 @@ Right hand = generator (motion given, find the current). Left hand = motor (curr
 A conductor $\given{0.4\ \text{m}}$ long carries $\given{50\ \text{A}}$ at right angles to a field of $\given{0.6\ \text{T}}$. Find the force. What is the force if the conductor is turned to make $\given{30°}$ with the field?
 :::given $l = 0.4\ \text{m}$, $I = 50\ \text{A}$, $B = 0.6\ \text{T}$
 :::find $F$ at 90° and at 30°
+:::idea A wire with current is pushed sideways out of the field. Only the part of it across the field feels this.
 :::step At right angles, $\sin 90° = 1$. $\fx{F = BIl}$
 $F = 0.6 \times 50 \times 0.4$
 $0.6 \times 50 = 30$
@@ -48,6 +49,7 @@ $30 \times 0.4 = 12\ \text{N}$
 :::step At 30°, multiply by $\sin 30° = 0.5$.
 $F = 12 \times 0.5 = 6\ \text{N}$
 :::answer $\ans{12\ \text{N}}$ at right angles, $\ans{6\ \text{N}}$ at 30°.
+:::remember **F = BIl sin θ.**
 ```
 
 ```remember
@@ -70,6 +72,7 @@ This is how a DC motor and a moving-coil (PMMC) meter turn.
 The moving coil of a meter has $\given{40}$ turns and measures $\given{3\ \text{cm} \times 2\ \text{cm}}$. It sits in a radial field of $\given{0.25\ \text{T}}$ and carries $\given{10\ \text{mA}}$. Find the torque.
 :::given $N = 40$; coil $3\ \text{cm} \times 2\ \text{cm}$; $B = 0.25\ \text{T}$ (radial, so the plane is always along the field); $I = 10\ \text{mA}$
 :::find torque $T$
+:::idea Each side of the coil is pushed, one up and one down: it turns. In a radial field the push is the same at every angle.
 :::step Area in m².
 $A = 0.03 \times 0.02 = 6 \times 10^{-4}\ \text{m}^2$
 :::step Current in amperes.
@@ -81,6 +84,7 @@ $10 \times 0.01 = 0.1$
 $0.1 \times 6 \times 10^{-4} = 6 \times 10^{-5}\ \text{N·m}$
 :::answer $\ans{T = 6 \times 10^{-5}\ \text{N·m}}$
 **Sense check:** a tiny torque, which is why meter coils turn on jewelled bearings against a fine hair-spring. ✓
+:::remember **T = NBIA.**
 ```
 
 ## Electromechanical energy conversion
@@ -133,6 +137,7 @@ In air, $\mu = \mu_0$ is small, so $B^2/(2\mu_0)$ is **large**: for the same B, 
 A core has $\given{0.3\ \text{m}}$ of iron ($\mu_r = \given{2000}$) and a gap of $\given{0.5\ \text{mm}}$, both of area $\given{20\ \text{cm}^2}$. The flux density is $\given{1.2\ \text{T}}$ throughout. Find the energy stored in the iron and in the gap.
 :::given $l_i = 0.3\ \text{m}$, $\mu_r = 2000$, $l_g = 0.5\ \text{mm}$, $A = 20\ \text{cm}^2$, $B = 1.2\ \text{T}$
 :::find energy in the iron and in the gap
+:::idea Energy sits where it was hard to push the flux through. Air is 2000 times harder, so the tiny gap holds more than all the iron.
 :::step Energy density in air. $\fx{w_g = B^2 \div (2\mu_0)}$
 $B^2 = 1.44$
 $2\mu_0 = 25.13 \times 10^{-7}$
@@ -147,6 +152,7 @@ $W_g = 5.73 \times 10^{5} \times 10^{-6} = 0.573\ \text{J}$
 $W_i = 286.5 \times 6 \times 10^{-4} = 0.172\ \text{J}$
 :::answer $\ans{W_{iron} \approx 0.17\ \text{J};\ W_{gap} \approx 0.57\ \text{J}}$
 **Sense check:** the gap is 600 times shorter than the iron, yet it holds over three-quarters of the energy. ✓
+:::remember **w = B²/2μ.**
 ```
 
 ## The pull of an electromagnet
@@ -178,6 +184,7 @@ Why does the force go as $B^2$ and not $B$? Doubling B doubles the flux leaving 
 The flux density at the face of an iron pole is $\given{1\ \text{T}}$. Find the force per square metre on the face. Take $\mu_0 = 4\pi \times 10^{-7}$ H/m.
 :::given $B = 1\ \text{T}$
 :::find force density $\find{F/A}$
+:::idea The field in the gap is like stretched rubber: it pulls the faces together.
 :::step Square B.
 $B^2 = 1 \times 1 = 1$
 :::step Bottom of the formula. $\fx{2\mu_0}$
@@ -189,12 +196,14 @@ $1 \div 25 = 0.04$, so $1 \div 25.13 \approx 0.0398$
 $= 0.0398 \times 10^{7} = 3.98 \times 10^{5}\ \text{N/m}^2$
 :::answer $\ans{F/A \approx 3.98 \times 10^{5}\ \text{N/m}^2}$ (about 40 newton per square centimetre).
 **Quick scaling:** force density goes as $B^2$. At 1.6 T it is $1.6^2 = 2.56$ times bigger: $2.56 \times 3.98 \times 10^5 \approx 1.02 \times 10^6$ N/m².
+:::remember **40 N per cm² at 1 T, with B².**
 ```
 
 ```example Lifting force of a U-shaped magnet
 A U-shaped electromagnet has two pole faces, each $\given{5\ \text{cm} \times 4\ \text{cm}}$, touching an iron bar. The flux density at each face is $\given{0.9\ \text{T}}$ (DC). What mass can it hold? Take $g = 9.81\ \text{m/s}^2$.
 :::given two faces, each $A = 5\ \text{cm} \times 4\ \text{cm}$; $B = 0.9\ \text{T}$; DC
 :::find the total pull and the mass it can hold
+:::idea Each face pulls by itself, so take one and double.
 :::step Area of one face.
 $A = 0.05 \times 0.04 = 2 \times 10^{-3}\ \text{m}^2$
 :::step Force on one face. $\fx{F = B^2 A \div (2\mu_0)}$
@@ -208,18 +217,21 @@ $F = 2 \times 645 = 1290\ \text{N}$
 $m = 1290 \div 9.81 = 131\ \text{kg}$
 :::answer $\ans{F \approx 1290\ \text{N};\ m \approx 130\ \text{kg}}$
 **Sense check:** two faces the size of a matchbox hold about two grown-ups. That is why lifting magnets in scrap yards can lift cars. ✓
+:::remember **F = B²A/2μ₀ per face.**
 ```
 
 ```example Average pull of an AC magnet
 The same magnet is fed from AC so that the **peak** flux density at each face is $\given{0.9\ \text{T}}$. Find the average pull.
 :::given as before, but $B = 0.9\sin\omega t$ T
 :::find average pull
+:::idea The pull follows B², so it never pushes. On average over the sine it is half of the peak.
 :::step The pull follows $B^2$, and the average of $\sin^2$ over a cycle is ½.
 average pull $= \tfrac12 \times$ (pull at the peak)
 :::step Pull at the peak is the DC answer.
 $= \tfrac12 \times 1290 = 645\ \text{N}$
 :::answer $\ans{\text{about}\ 645\ \text{N}}$ on average, pulsing between 0 and 1290 N at 100 Hz.
 **Watch out:** if an AC question gives the **RMS** flux density instead, use $B_{rms}^2 A/(2\mu_0)$ directly, since $B_m^2/2 = B_{rms}^2$.
+:::remember **AC: half, pulsing at 2f.** So AC magnets need a shading ring.
 ```
 
 ## Energy and co-energy
@@ -268,6 +280,7 @@ For a linear system $W' = \tfrac12 L(x)\,i^2$, so $F = \tfrac12\,i^2\,\dfrac{dL}
 For an electromagnet, $\lambda = \dfrac{0.02\,i}{x}$ Wb-turn, where $x$ is the air gap in metre. Find the force on the armature when $\given{i = 5\ \text{A}}$ and $\given{x = 4\ \text{mm}}$.
 :::given $\lambda = 0.02\,i/x$, $i = 5\ \text{A}$, $x = 4\ \text{mm}$
 :::find the force $F$
+:::idea If λ is known as a function of i and x, first sum up over the current (co-energy), then ask how it changes with the gap.
 :::step Integrate λ with respect to i to get the co-energy ($x$ is a constant here).
 $W' = \int_0^{i} \dfrac{0.02\,i}{x}\,di$
 $= \dfrac{0.02}{x} \times \dfrac{i^2}{2}$
@@ -285,12 +298,14 @@ $= -(0.25 \div 1.6) \times 10^{5}$
 $0.25 \div 1.6 = 0.15625$
 $= -0.15625 \times 10^{5} = -15\,625\ \text{N}$
 :::answer $\ans{|F| \approx 15\,600\ \text{N}}$; the minus sign says the force acts to close the gap.
+:::remember **F = ∂W′/∂x at fixed i. Minus: closes the gap.**
 ```
 
 ```example Force from a changing inductance
 A relay coil's inductance depends on the armature gap as $L = \dfrac{6 \times 10^{-4}}{x}$ H ($x$ in metre). Find the force when the coil carries $\given{2\ \text{A}}$ and the gap is $\given{2\ \text{mm}}$.
 :::given $L(x) = 6 \times 10^{-4}/x$, $i = 2\ \text{A}$, $x = 2\ \text{mm}$
 :::find force $F$
+:::idea The force always tries to make L larger, so to close the gap.
 :::step The system is linear, so use $\fx{F = \tfrac12 i^2\,dL/dx}$. First find $dL/dx$.
 $dL/dx = 6 \times 10^{-4} \times (-1/x^2) = -6 \times 10^{-4}/x^2$
 :::step Put in $x = 0.002\ \text{m}$.
@@ -301,6 +316,7 @@ $\tfrac12 i^2 = \tfrac12 \times 4 = 2$
 $F = 2 \times (-150) = -300\ \text{N}$
 :::answer $\ans{|F| = 300\ \text{N}}$, acting to close the gap.
 **Sense check:** L grows as the gap closes, and the force always acts to **increase** L (pull the iron in to make the flux path easier). ✓
+:::remember **F = ½i² · dL/dx.**
 ```
 
 ## Summary of this topic

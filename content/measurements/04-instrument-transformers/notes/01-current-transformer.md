@@ -29,12 +29,14 @@ $$N_1I_1 = N_2I_2 \ \Rightarrow\ \frac{I_1}{I_2} = \frac{N_2}{N_1}$$
 100 : 5 A CT with a 5 A ammeter; ammeter reads 2.5 A.
 :::find
 Line current.
+:::idea The CT makes the current 20 times smaller; so make the reading 20 times larger.
 :::step $K_n = 100/5$
 $20$
 :::step $I_1 = 2.5\times20$
 $50$ A
 :::answer
 **50 A.**
+:::remember **Line = reading × ratio.** Never open the secondary.
 ```
 
 ## A CT is different from a power transformer
@@ -75,12 +77,14 @@ $$\text{VA} = I_2^2\,Z_{\text{burden}}$$
 5 A CT; total impedance of secondary winding, leads and burden $= 0.01$ Ω; fault current = 20 × rated.
 :::find
 VA output during the fault.
+:::idea In a fault the secondary carries 20 times its rating too, and the VA go with the square.
 :::step Secondary current $= 20\times5$
 $100$ A
 :::step $VA = I^2Z = 100^2\times0.01$
 $100$ VA
 :::answer
 **100 VA.**
+:::remember **VA = I²Z.**
 ```
 
 ## Errors of a CT
@@ -103,6 +107,7 @@ That is all the "theory of CT errors": one right-angled triangle.
 A 500/5 A bar-primary CT feeds 5 A into a purely resistive burden. The core needs 250 ampere-turns to magnetise it. Find the ratio error.
 :::given $\given{K_n = 100}$, so 100 secondary turns; $\given{5}$ A; magnetising $\given{250}$ AT
 :::find ratio error
+:::idea The primary must feed the load side and also magnetise the core. The two parts stand at right angles.
 :::step Secondary ampere-turns.
 $100 \times 5 = 500$
 :::step Primary ampere-turns: the two are at right angles.
@@ -113,6 +118,7 @@ $R = 559/5 = 111.8$
 $(100 - 111.8)/111.8 = -0.1056$
 :::answer $\ans{-10.56\%}$
 A real CT has a far better core. The big number is only to make the triangle easy to see. The phase error here is $\tan^{-1}(250/500) = 26.6°$.
+:::remember **√(500² + 250²). Ratio error from the core current.**
 ```
 
 **How to make the errors small?** Look at the triangle and shrink its short side. Use a core of high permeability and low loss. Keep the burden small, because then less voltage, and so less flux, is needed. There is also a sly trick called **turns compensation**: wind **one or two turns less** on the secondary. The secondary current rises a little and makes up for what the core took. If a 200-turn CT has a ratio error of −0.5 %, removing one turn (which is 0.5 %) brings it to 0. The phase error does not change.

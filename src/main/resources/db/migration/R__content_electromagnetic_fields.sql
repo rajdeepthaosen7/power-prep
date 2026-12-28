@@ -89,6 +89,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Find the unit vector from P(1, 2, 3) towards Q(3, 0, 4).
 :::given $\given{P(1, 2, 3)},\ \given{Q(3, 0, 4)}$
 :::find $\vec a_{PQ}$
+:::idea A unit vector only says "this way". So take end minus start, and divide by the length.
 :::step Distance vector = end minus start.
 $\vec R = (3 - 1)\vec a_x + (0 - 2)\vec a_y + (4 - 3)\vec a_z = 2\vec a_x - 2\vec a_y + \vec a_z$
 :::step Its length.
@@ -96,6 +97,7 @@ $|\vec R| = \sqrt{4 + 4 + 1} = 3$
 :::step Divide the vector by its length.
 $\vec a_{PQ} = \dfrac{2\vec a_x - 2\vec a_y + \vec a_z}{3}$
 :::answer $\ans{\vec a_{PQ} = \tfrac{2}{3}\vec a_x - \tfrac{2}{3}\vec a_y + \tfrac{1}{3}\vec a_z}$
+:::remember **End − start, then ÷ length.**
 ```
 
 ## Dot and cross products
@@ -124,11 +126,13 @@ $\vec a_{PQ} = \dfrac{2\vec a_x - 2\vec a_y + \vec a_z}{3}$
 $\vec A = 3\vec a_x + 4\vec a_y$ and $\vec B = 4\vec a_x - 3\vec a_y + 5\vec a_z$. Find the angle between them.
 :::given $\given{\vec A = (3, 4, 0)},\ \given{\vec B = (4, -3, 5)}$
 :::find $\theta$
+:::idea The dot product asks how much two arrows point the same way. Zero means not at all: they stand square.
 :::step Dot product.
 $\vec A \cdot \vec B = 12 - 12 + 0 = 0$
 :::step A zero dot product means $\cos\theta = 0$.
 $\theta = 90°$
 :::answer $\ans{\theta = 90°}$ (the two vectors are perpendicular)
+:::remember **A·B = 0 → 90°.**
 ```
 
 ## Coordinate systems
@@ -192,6 +196,7 @@ The **del operator** is $\nabla = \vec a_x\dfrac{\partial}{\partial x} + \vec a_
 For $\vec A = R^{n}\vec a_R$ (spherical), find $\nabla \cdot \vec A$. For which $n$ is it zero?
 :::given $\given{A_R = R^n}$
 :::find $\nabla \cdot \vec A$
+:::idea Divergence asks: does more flow out of a tiny ball than into it? A field that thins out as 1/R² just keeps its amount.
 :::step Radial formula.
 $\nabla \cdot \vec A = \dfrac{1}{R^2}\dfrac{d}{dR}\left(R^2 \cdot R^n\right) = \dfrac{1}{R^2}\dfrac{d}{dR}R^{n + 2}$
 :::step Differentiate.
@@ -200,12 +205,14 @@ $= \dfrac{(n + 2)R^{n + 1}}{R^2} = (n + 2)R^{n - 1}$
 $n = -2$
 :::answer $\ans{\nabla \cdot \vec A = (n + 2)R^{n - 1};\ \text{zero for } n = -2}$
 The field $\vec a_R/R^2$ (the field of a point charge) has zero divergence everywhere **except at the origin**, where all its "source" sits. Its total outflow through any sphere around the origin is $4\pi$.
+:::remember **1/R² has no divergence away from the charge.**
 ```
 
 ```example Worked example 2: divergence theorem
 Find the total outflow of $\vec v = x^2\vec a_x + y^2\vec a_y + z\vec a_z$ through the closed cylinder $x^2 + y^2 = 1$, $0 \le z \le 2$.
 :::given $\given{\vec v},\ \given{r = 1,\ h = 2}$
 :::find $\oint \vec v \cdot d\vec S$
+:::idea Instead of adding up the outflow over three surfaces, add up the sources inside. What is odd in x or y cancels.
 :::step Divergence.
 $\nabla \cdot \vec v = 2x + 2y + 1$
 :::step Over a cylinder centred on the z-axis, the terms $2x$ and $2y$ add to zero (as much positive as negative).
@@ -213,6 +220,7 @@ $\int (2x + 2y)\,dv = 0$
 :::step The constant term gives 1 × volume.
 $\int 1\,dv = \pi r^2 h = \pi \times 1 \times 2 = 2\pi$
 :::answer $\ans{\oint \vec v \cdot d\vec S = 2\pi}$
+:::remember **Outflow = ∫ divergence dv.**
 ```
 
 ## Curl and Stokes'' theorem
@@ -243,6 +251,7 @@ $\int 1\,dv = \pi r^2 h = \pi \times 1 \times 2 = 2\pi$
 Find $a$ and $b$ so that $\vec F = (2y + az)\vec a_x + (bx + 3z)\vec a_y + (4x + 3y)\vec a_z$ is conservative.
 :::given $\given{F_x = 2y + az},\ \given{F_y = bx + 3z},\ \given{F_z = 4x + 3y}$
 :::find $a, b$
+:::idea Conservative means: no whirl anywhere. So each of the three curl parts must be zero.
 :::step $x$-part of the curl must be zero.
 $\dfrac{\partial F_z}{\partial y} - \dfrac{\partial F_y}{\partial z} = 3 - 3 = 0$ ✓
 :::step $y$-part.
@@ -251,17 +260,20 @@ $\dfrac{\partial F_x}{\partial z} - \dfrac{\partial F_z}{\partial x} = a - 4 = 0
 $\dfrac{\partial F_y}{\partial x} - \dfrac{\partial F_x}{\partial y} = b - 2 = 0 \Rightarrow b = 2$
 :::answer $\ans{a = 4,\ b = 2}$
 Shortcut: in a conservative Cartesian field, the coefficient of $y$ in $F_x$ equals the coefficient of $x$ in $F_y$, and so on for each pair.
+:::remember **Pair up: y in F_x = x in F_y, and so on.**
 ```
 
 ```example Worked example 4: make a field solenoidal
 Find $c$ so that $\vec F = (3x + y)\vec a_x + (2y - z)\vec a_y + (x + cz)\vec a_z$ is solenoidal.
 :::given $\given{\vec F}$
 :::find $c$
+:::idea Solenoidal means: nothing starts, nothing ends. The three slopes must add to zero.
 :::step Divergence.
 $\nabla \cdot \vec F = 3 + 2 + c$
 :::step Set it to zero.
 $5 + c = 0$
 :::answer $\ans{c = -5}$
+:::remember **Conservative: curl 0. Solenoidal: div 0.**
 ```
 
 ```watchout
@@ -301,9 +313,11 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Three point charges Q, 2Q and 3Q act on one another. The force on 3Q is $3\vec F$ and the force on 2Q is $2\vec F$. Find the force on Q.
 :::given $\given{\vec F_{3Q} = 3\vec F},\ \given{\vec F_{2Q} = 2\vec F}$
 :::find $\vec F_Q$
+:::idea Three people pull each other on ice: the group as a whole does not move. So all forces add to zero.
 :::step The forces are only between the three charges, so they add to zero.
 $\vec F_Q + 2\vec F + 3\vec F = 0$
 :::answer $\ans{\vec F_Q = -5\vec F}$
+:::remember **Inner forces cancel (action = reaction).**
 ```
 
 ## Electric field intensity
@@ -319,6 +333,7 @@ $\vec F_Q + 2\vec F + 3\vec F = 0$
 A charge of $+1\ \mu$C sits at $(-1, 1, 1)$ m. Find $\vec E$ at $(1, 1, 0)$.
 :::given $\given{Q = 10^{-6}\ \text{C at } (-1, 1, 1)},\ \given{P(1, 1, 0)}$
 :::find $\vec E$
+:::idea Draw the arrow from the charge to the point. Its length gives the strength, its direction the direction.
 :::step Vector from the charge to P.
 $\vec R = (1 - (-1))\vec a_x + (1 - 1)\vec a_y + (0 - 1)\vec a_z = 2\vec a_x - \vec a_z$
 :::step Its length.
@@ -326,12 +341,14 @@ $|\vec R| = \sqrt{4 + 1} = \sqrt 5$
 :::step Put into $\vec E = \dfrac{Q\vec R}{4\pi\varepsilon_0|\vec R|^3}$; $|\vec R|^3 = 5\sqrt 5$.
 $\vec E = \dfrac{10^{-6}(2\vec a_x - \vec a_z)}{4\pi\varepsilon_0 \times 5\sqrt 5}$
 :::answer $\ans{\vec E = \dfrac{10^{-6}}{20\sqrt 5\,\pi\varepsilon_0}(2\vec a_x - \vec a_z)\ \text{V/m}}$
+:::remember **E = kQ·R/|R|³. The cube, as R is not yet a unit vector.**
 ```
 
 ```example Worked example 3: where is the field zero?
 Charges $-5Q$ and $+2Q$ are 50 cm apart. Where on the line through them is the field zero?
 :::given $\given{-5Q},\ \given{+2Q},\ \given{d = 0.5\ \text{m}}$
 :::find the zero-field point
+:::idea Between plus and minus both fields point the same way. Outside they oppose, and the zero lies near the weaker charge, so that nearness makes up for size.
 :::step Between unlike charges the two fields point the same way (towards $-5Q$), so they cannot cancel there.
 not between them
 :::step Outside, the point must be nearer the **smaller** charge, so that its field can match the larger charge''s field.
@@ -340,6 +357,7 @@ beyond $+2Q$
 $\sqrt{5}\,x = \sqrt{2}\,(0.5 + x) \Rightarrow x = \dfrac{0.707}{2.236 - 1.414} \approx 0.86$ m
 :::answer $\ans{\text{about 0.86 m beyond the } +2Q \text{ charge}}$
 Rule: for unlike charges the zero is outside, on the side of the smaller charge; for like charges it is between them, nearer the smaller one.
+:::remember **Unlike: outside, beside the smaller. Like: between.**
 ```
 
 ## Fields of standard charge shapes
@@ -364,6 +382,7 @@ Rule: for unlike charges the zero is outside, on the side of the smaller charge;
 Charges $Q$ at $(-1, 0, 0)$, $Q$ at $(1, 0, 0)$ and $\alpha Q$ at $(0, -1, 0)$. Find $\alpha$ so that $\vec E = 0$ at $(0, 0.5, 0)$.
 :::given $\given{Q, Q, \alpha Q}$, point $\given{(0, 0.5, 0)}$
 :::find $\alpha$
+:::idea The two equal charges push up together; sideways they cancel. The third, farther off, must pull down just as much.
 :::step Each $Q$ is at distance $\sqrt{1 + 0.25} = \sqrt{1.25}$; their x-parts cancel and each y-part is $\dfrac{kQ \times 0.5}{(1.25)^{3/2}}$.
 $E_{y,\,\text{both}} = \dfrac{kQ}{(1.25)^{3/2}} = \dfrac{kQ}{1.398} = 0.716\,kQ$ (along $+y$)
 :::step The charge $\alpha Q$ is 1.5 m below the point; its field along $+y$ is
@@ -371,6 +390,7 @@ $\dfrac{k\alpha Q}{1.5^2} = 0.444\,k\alpha Q$
 :::step Add and set to zero.
 $0.716 + 0.444\alpha = 0 \Rightarrow \alpha = -1.61$
 :::answer $\ans{\alpha \approx -1.6}$ (the third charge must be negative, to pull the field back down)
+:::remember **Symmetry first, then only one direction is left.**
 ```
 
 ```watchout
@@ -418,6 +438,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Inside a dielectric with $\varepsilon_r = 2$, $\vec E = 3r\,\vec a_r + \dfrac{5}{r}\vec a_\phi$ V/m (cylindrical). Find the volume charge density.
 :::given $\given{\varepsilon_r = 2},\ \given{E_r = 3r},\ \given{E_\phi = 5/r},\ \given{E_z = 0}$
 :::find $\rho_v$
+:::idea Where field lines begin, there is charge. The divergence of D counts them.
 :::step Cylindrical divergence.
 $\nabla \cdot \vec E = \dfrac{1}{r}\dfrac{\partial}{\partial r}(r \cdot 3r) + \dfrac{1}{r}\dfrac{\partial}{\partial \phi}\left(\dfrac{5}{r}\right) + 0$
 :::step Work each term; $E_\phi$ does not depend on $\phi$.
@@ -425,6 +446,7 @@ $= \dfrac{6r}{r} + 0 = 6$
 :::step $\rho_v = \varepsilon_0\varepsilon_r\,\nabla \cdot \vec E$.
 $\rho_v = 2\varepsilon_0 \times 6$
 :::answer $\ans{\rho_v = 12\varepsilon_0\ \text{C/m}^3}$
+:::remember **ρ = div D. In a cylinder: (1/r)·d(rE_r)/dr.**
 ```
 
 ## Using Gauss''s law: sphere, line and sheet
@@ -445,6 +467,7 @@ Pick a closed "Gaussian surface" on which $D$ is the same everywhere and points 
 A solid insulating sphere of radius $R$ carries total charge $Q$ spread uniformly. Find $E$ at radius $r < R$.
 :::given $\given{Q},\ \given{R},\ \given{r < R}$
 :::find $E(r)$
+:::idea Only the charge **inside** your ball counts. It grows with r³, the surface only with r².
 :::step Charge per unit volume.
 $\rho_v = \dfrac{Q}{\tfrac{4}{3}\pi R^3}$
 :::step Charge inside the Gaussian sphere of radius $r$.
@@ -452,17 +475,20 @@ $Q_{\text{enc}} = \rho_v \cdot \tfrac{4}{3}\pi r^3 = Q\dfrac{r^3}{R^3}$
 :::step Gauss: $\varepsilon_0E \cdot 4\pi r^2 = Q_{\text{enc}}$.
 $E = \dfrac{Qr^3/R^3}{4\pi\varepsilon_0 r^2}$
 :::answer $\ans{E = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Qr}{R^3}}$ (zero at the centre, largest at the surface)
+:::remember **Inside E ∝ r, outside 1/r².**
 ```
 
 ```example Worked example 3: flux through a plane
 Charges of 10 μC and 20 μC lie in the plane $z = 0$. Find the total electric flux through the plane $z = -2$.
 :::given $\given{Q_1 = 10\ \mu\text{C}},\ \given{Q_2 = 20\ \mu\text{C}}$, both in $z = 0$
 :::find flux through $z = -2$
+:::idea Each charge sends half its lines up and half down. An endless plane below catches all of the lower half.
 :::step Each charge sends its flux equally up and down; all the downward half crosses the infinite plane $z = -2$.
 $\psi = \tfrac{1}{2}(Q_1 + Q_2)$
 :::step Add.
 $\psi = \tfrac{1}{2}(30\ \mu\text{C})$
 :::answer $\ans{\psi = 15\ \mu\text{C}}$
+:::remember **Infinite plane: half the charge, wherever it lies.**
 ```
 
 ![Choosing the Gaussian surface for a point, a line and a sheet of charge](fig:em1-gauss)
@@ -553,6 +579,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 A point charge of $10^{-9}$ C is in free space. Find the potential difference between points 10 cm and 20 cm from it.
 :::given $\given{Q = 10^{-9}\ \text{C}},\ \given{r_1 = 0.1\ \text{m}},\ \given{r_2 = 0.2\ \text{m}}$
 :::find $V_1 - V_2$
+:::idea Potential is like height on a hill with the charge on top. Take the two heights and subtract.
 :::step $\dfrac{Q}{4\pi\varepsilon_0} = 9 \times 10^9 \times 10^{-9}$.
 $= 9$ V·m
 :::step Potentials.
@@ -560,12 +587,14 @@ $V_1 = \dfrac{9}{0.1} = 90$ V, $V_2 = \dfrac{9}{0.2} = 45$ V
 :::step Difference.
 $90 - 45 = 45$ V
 :::answer $\ans{45\ \text{V}}$ (the nearer point is at the higher potential)
+:::remember **V = kQ/r. kQ for 1 nC is 9.**
 ```
 
 ```example Worked example 2: work done does not depend on the path
 A 2 μC charge is at the origin. A 5 μC charge is moved from (0, 6, 0) to (3, 3, 3) and then to (3, 0, 0) (metres). Find the total work done.
 :::given $\given{Q = 2\ \mu\text{C}},\ \given{q = 5\ \mu\text{C}}$, start distance $\given{6\ \text{m}}$, end distance $\given{3\ \text{m}}$
 :::find $W$
+:::idea Climbing a hill costs the same by any path. Only start and end count.
 :::step Only the end points matter. Start: $r_A = 6$ m; end: $r_B = 3$ m.
 $W = q(V_B - V_A) = \dfrac{Qq}{4\pi\varepsilon_0}\left(\dfrac{1}{r_B} - \dfrac{1}{r_A}\right)$
 :::step $\dfrac{Qq}{4\pi\varepsilon_0} = 9 \times 10^9 \times 2 \times 10^{-6} \times 5 \times 10^{-6}$.
@@ -573,6 +602,7 @@ $= 0.09$ J·m
 :::step Bracket.
 $\dfrac{1}{3} - \dfrac{1}{6} = \dfrac{1}{6}$
 :::answer $\ans{W = 0.09/6 = 0.015\ \text{J} = 15\ \text{mJ}}$
+:::remember **W = kQq(1/r_B − 1/r_A).** Coming closer costs work.
 ```
 
 ## E as the negative gradient of V
@@ -587,6 +617,7 @@ $\dfrac{1}{3} - \dfrac{1}{6} = \dfrac{1}{6}$
 $V = 3x^2y - 2yz$ volts. Find $\vec E$ at $(1, 1, 1)$.
 :::given $\given{V = 3x^2y - 2yz}$
 :::find $\vec E$ at $(1, 1, 1)$
+:::idea The field runs downhill, as steep as the slope in each direction.
 :::step Partial derivatives.
 $\dfrac{\partial V}{\partial x} = 6xy,\ \dfrac{\partial V}{\partial y} = 3x^2 - 2z,\ \dfrac{\partial V}{\partial z} = -2y$
 :::step Values at $(1, 1, 1)$.
@@ -594,6 +625,7 @@ $6,\ 1,\ -2$
 :::step $\vec E = -\nabla V$.
 $\vec E = -6\vec a_x - \vec a_y + 2\vec a_z$
 :::answer $\ans{\vec E = -6\vec a_x - \vec a_y + 2\vec a_z\ \text{V/m}}$
+:::remember **E = −∇V. Never forget the minus.**
 ```
 
 ## Equipotential surfaces
@@ -731,6 +763,7 @@ The image is used only to find the field **above** the plane; below the plane (i
 $+1$ nC at (0, 0, 0.2) m above the grounded plane $z = 0$; $\varepsilon_0 = 8.85\times10^{-12}$ F/m.
 :::find
 $E_z$ at (0, 0, 0.1).
+:::idea A grounded plate acts like a mirror with an opposite charge behind it. Forget the plate and use the two charges.
 :::step Constant $k = 1/4\pi\varepsilon_0$
 $8.99\times10^9$
 :::step From the real charge (0.1 m above the point, pushing down): $-kQ/0.1^2$
@@ -741,6 +774,7 @@ $-99.9$ V/m
 $-999.1$ V/m
 :::answer
 **$E_z \approx -999.09$ V/m** (pointing towards the plane).
+:::remember **Image: same distance, opposite sign.** Here both push down.
 ```
 
 ```remember
@@ -764,6 +798,7 @@ Solving Laplace''s equation with the boundary voltages gives $V$ everywhere; $\v
 Plates at $x = 0$ ($V = 0$) and $x = d$ ($V = V_0$), no charge between.
 :::find
 $V(x)$ and $E$.
+:::idea No charge between the plates, so the potential runs in a straight line. Its slope is the field.
 :::step $\dfrac{d^2V}{dx^2} = 0$ → integrate twice
 $V = Ax + B$
 :::step $V(0) = 0$ → $B = 0$; $V(d) = V_0$ → $A = V_0/d$
@@ -772,6 +807,7 @@ $V = \dfrac{V_0x}{d}$
 $-\dfrac{V_0}{d}\hat a_x$
 :::answer
 **$V = V_0x/d$; uniform field $V_0/d$** pointing from the high-voltage plate to the low one.
+:::remember **V = V₀x/d, E = V₀/d.**
 ```
 
 ## How the exam asks it
@@ -845,12 +881,14 @@ With free surface charge $\rho_s$: $D_{1n} - D_{2n} = \rho_s$.
 Boundary $y = 0$; region 1 ($y < 0$): $\varepsilon_r = 2$, $\vec E_1 = 3\hat a_x + 4\hat a_y + 2\hat a_z$; region 2 ($y > 0$): $\varepsilon_r = 5$.
 :::find
 $\vec E_2$.
+:::idea Along the border the field stays as it is. Across it D stays, and so E shrinks in the denser material.
 :::step Normal is $y$: tangential parts ($x$, $z$) unchanged
 $E_{2x} = 3$, $E_{2z} = 2$
 :::step Normal D continuous: $2\times4 = 5E_{2y}$
 $E_{2y} = 1.6$
 :::answer
 **$\vec E_2 = 3\hat a_x + 1.6\hat a_y + 2\hat a_z$.**
+:::remember **E_t same, D_n same.** First find which direction is normal.
 ```
 
 ```watchout
@@ -903,6 +941,7 @@ Energy density in the field: $w = \frac12\varepsilon E^2 = \frac12\vec D\cdot\ve
 Plate area 100 mm², spacing 0.1 mm, air ($\varepsilon_0 = 8.85\times10^{-12}$ F/m), 100 V.
 :::find
 Stored energy.
+:::idea Large plates and a small gap store more. Get everything into metres first.
 :::step Convert units
 $A = 10^{-4}$ m², $d = 10^{-4}$ m
 :::step $C = \varepsilon_0A/d$
@@ -911,6 +950,7 @@ $8.85\times10^{-12}$ F
 $4.425\times10^{-8}$ J
 :::answer
 **44.25 nJ.**
+:::remember **C = εA/d, W = ½CV².** 1 mm² = 10⁻⁶ m².
 ```
 
 ## Capacitors with more than one dielectric
@@ -925,6 +965,7 @@ $4.425\times10^{-8}$ J
 Gap $d$: outer layers $\varepsilon_1$ (thickness $d/4$ each), middle slab $\varepsilon_2$ (thickness $d/2$). 10 V applied; 2 V across each outer layer.
 :::find
 $\varepsilon_1 : \varepsilon_2$.
+:::idea The layers lie one behind the other, so the same D goes through all. The weaker material takes the larger field.
 :::step Voltage across the middle slab
 $10 - 2 - 2 = 6$ V
 :::step Fields: $E_1 = 2/(d/4)$, $E_2 = 6/(d/2)$
@@ -933,6 +974,7 @@ $E_1 = 8/d$, $E_2 = 12/d$
 $12/8 = 1.5$
 :::answer
 **$\varepsilon_1 : \varepsilon_2 = 3 : 2$.**
+:::remember **ε₁E₁ = ε₂E₂, E = V/thickness.**
 ```
 
 ```example Coaxial capacitor with a sector replaced
@@ -940,6 +982,7 @@ $12/8 = 1.5$
 Coaxial capacitor with $\varepsilon_{r1} = 2$; a quarter (90° sector, full length) is replaced by $\varepsilon_{r2}$; capacitance doubles.
 :::find
 $\varepsilon_{r2}$.
+:::idea A slice of cake runs from the inner to the outer wire: such slices are in parallel. So average the ε by angle.
 :::step Sectors are in parallel: $C \propto \frac34\varepsilon_{r1} + \frac14\varepsilon_{r2}$
 $1.5 + \varepsilon_{r2}/4$
 :::step Must equal twice the original ($2\times2$)
@@ -948,6 +991,7 @@ $1.5 + \varepsilon_{r2}/4 = 4$
 $\varepsilon_{r2} = 10$
 :::answer
 **$\varepsilon_{r2} = 10$.**
+:::remember **Sectors: parallel. Rings: series.**
 ```
 
 ```example Half the gap filled
@@ -955,12 +999,14 @@ $\varepsilon_{r2} = 10$
 Air capacitor $C_0$ (gap $d$); half the **gap thickness** is filled with a dielectric of relative permittivity $\varepsilon_r$.
 :::find
 New capacitance.
+:::idea Half the gap filled makes two layers in series. The empty half still limits, so it can never more than double.
 :::step Two layers in series: $C_a = \dfrac{\varepsilon_0A}{d/2} = 2C_0$, $C_b = \dfrac{\varepsilon_r\varepsilon_0A}{d/2} = 2\varepsilon_rC_0$
 series
 :::step $C = \dfrac{C_aC_b}{C_a + C_b} = \dfrac{4\varepsilon_rC_0^2}{2C_0(1 + \varepsilon_r)}$
 $\dfrac{2\varepsilon_rC_0}{1 + \varepsilon_r}$
 :::answer
 **$C = \dfrac{2\varepsilon_r}{1 + \varepsilon_r}C_0$** (between $C_0$ and $2C_0$).
+:::remember **Gap filled = series, area filled = parallel.**
 ```
 
 ## How the exam asks it
@@ -1024,6 +1070,7 @@ The infinite-wire result follows from the finite-wire formula: an infinite wire 
 Long straight wire, 10 A; point 5 cm away; air.
 :::find
 $H$ and $B$.
+:::idea The field runs in circles round the wire and gets weaker as the circle grows.
 :::step $2\pi\rho = 2\times3.1416\times0.05$
 $0.314$ m
 :::step $H = 10/0.314$
@@ -1032,6 +1079,7 @@ $31.8$ A/m
 $4\times10^{-5}$ T $= 40\ \mu$T
 :::answer
 $H = 31.8$ A/m, $B = 40\ \mu$T (comparable to the Earth''s field). Shortcut: $B = \dfrac{\mu_0I}{2\pi\rho} = \dfrac{2\times10^{-7}I}{\rho}$.
+:::remember **H = I/2πρ; B in air: 2·10⁻⁷·I/ρ.**
 ```
 
 ## Two parallel wires
@@ -1049,6 +1097,7 @@ Each wire''s field circles round it. Midway between two wires:
 Two long wires 10 cm apart, 5 A in opposite directions.
 :::find
 $H$ midway.
+:::idea Right hand on both wires: between opposite currents both fields point the same way.
 :::step Distance from each wire
 $0.05$ m
 :::step One wire: $5/(2\pi\times0.05)$
@@ -1057,6 +1106,7 @@ $15.9$ A/m
 $31.8$ A/m
 :::answer
 31.8 A/m. (Same direction → 0.)
+:::remember **Opposite: add in the middle. Same way: cancel.**
 ```
 
 ## How the exam asks it
@@ -1102,6 +1152,7 @@ The **curl** of $\mathbf H$ at a point equals the current density there. Where t
 Long straight wire, current $I$.
 :::find
 $H$ at distance $\rho$.
+:::idea Walk once round the wire. Field times path is just the current you walked round.
 :::step By symmetry $H$ circles the wire and is the same all round a circle of radius $\rho$
 choose that circle as the path
 :::step $\oint H\,dl = H\times2\pi\rho$
@@ -1110,6 +1161,7 @@ $H\cdot2\pi\rho$
 $I$
 :::answer
 $H = \dfrac{I}{2\pi\rho}$, the same result as Biot–Savart in one line.
+:::remember **∮H·dl = I enclosed.** Choose a path where H is equal.
 ```
 
 ## Inside a conductor
@@ -1121,12 +1173,14 @@ Now the path is inside the conductor, so it encloses **only part** of the curren
 Long wire of radius $a$, current $I$ spread uniformly.
 :::find
 $H$ at $\rho < a$.
+:::idea Inside the wire your circle holds only part of the current, as much as its share of the area.
 :::step Enclosed fraction = area ratio
 $I_{enc} = I\dfrac{\pi\rho^2}{\pi a^2} = I\dfrac{\rho^2}{a^2}$
 :::step $H\cdot2\pi\rho = I\rho^2/a^2$
 $H = \dfrac{I\rho}{2\pi a^2}$
 :::answer
 $H$ grows **linearly** from 0 at the centre to $I/2\pi a$ at the surface, then falls as $1/\rho$ outside.
+:::remember **Inside: grows with ρ. Outside: 1/ρ.**
 ```
 
 ```example Non-uniform current density
@@ -1134,6 +1188,7 @@ $H$ grows **linearly** from 0 at the centre to $I/2\pi a$ at the surface, then f
 Long cylinder of radius $b$ along $z$; $\mathbf J = J_ar^3\,\hat z$ for $r < b$.
 :::find
 $H$ at $r < b$.
+:::idea The current is not even, so add it up ring by ring. Then Ampère as always.
 :::step Current in a thin ring of radius $r''$, width $dr''$: $J\times$ ring area
 $J_ar''^3\times2\pi r''\,dr''$
 :::step Add up from 0 to $r$
@@ -1144,6 +1199,7 @@ $H = \dfrac{2\pi J_ar^5/5}{2\pi r}$
 $H = \dfrac{J_ar^4}{5}$
 :::answer
 $\mathbf H = \dfrac{J_a}{5}r^4\,\hat\phi$. Check: 0 at the centre ✓; check by curl: $\dfrac1r\dfrac{d}{dr}(rH) = \dfrac1r\cdot\dfrac{5J_ar^4}{5} = J_ar^3$ ✓.
+:::remember **I_enc = ∫J·2πr dr.**
 ```
 
 ![Magnetic field of a long round wire, inside and outside](fig:em3-wire)
@@ -1246,6 +1302,7 @@ $$\nabla\cdot\mathbf B = \frac{\partial B_x}{\partial x} + \frac{\partial B_y}{\
 $\mathbf B = 4x\,\mathbf a_x + 2ky\,\mathbf a_y + 8\,\mathbf a_z$ Wb/m².
 :::find
 $k$.
+:::idea There is no single north pole, so magnetic lines never begin or end. The divergence is zero everywhere.
 :::step $\partial(4x)/\partial x$
 $4$
 :::step $\partial(2ky)/\partial y$
@@ -1256,6 +1313,7 @@ $0$
 $4 + 2k = 0$
 :::answer
 $k = -2$.
+:::remember **div B = 0 gives the unknown.**
 ```
 
 ```example Which one can be a magnetic field?
@@ -1263,6 +1321,7 @@ $k = -2$.
 A: $10x\hat x + 20y\hat y - 30z\hat z$; B: $10y\hat x + 20x\hat y - 10z\hat z$; C: $10z\hat x + 20y\hat y - 30x\hat z$; D: $10x\hat x - 30z\hat y + 20y\hat z$.
 :::find
 The valid $\mathbf B$.
+:::idea Test each one: the three slopes must add up to zero.
 :::step A: $10 + 20 - 30$
 $0$ ✓
 :::step B: $0 + 0 - 10$
@@ -1273,6 +1332,7 @@ $20$
 $10$
 :::answer
 Only **A** has zero divergence.
+:::remember **Only slopes of its own letter count: ∂B_x/∂x, …**
 ```
 
 ```remember
@@ -1300,6 +1360,7 @@ At the surface between two magnetic materials (permeabilities $\mu_1$ and $\mu_2
 A long solid iron cylinder is placed with its axis **parallel** to a uniform field $H_0$ in air.
 :::find
 The field inside.
+:::idea The field runs along the iron''s side, and along a border H stays the same.
 :::step On the side surface the field is tangential
 $H_{inside} = H_0$
 :::step $B$ inside
@@ -1307,6 +1368,7 @@ $\mu_0\mu_rH_0$, uniform
 :::answer
 The lines stay **straight and uniform** inside (same $H$, $B$ is $\mu_r$ times larger). Bending would happen only where lines cross a surface at an angle.
 This is for a very long cylinder. A real one has ends, and there the lines from the air bend **in towards the axis** to enter the iron. GATE 2017 (Set 1, Q4) asked for this and took "bend closer to the cylinder axis" as the answer.
+:::remember **Parallel: H same, B μᵣ times.**
 ```
 
 ```example Toroid round a wire
@@ -1314,12 +1376,14 @@ This is for a very long cylinder. A real one has ends, and there the lines from 
 A soft-iron toroid ($\mu_r = 100$) is concentric with a long straight wire carrying $I$.
 :::find
 Ratio of $B$ just inside and just outside the toroid surface.
+:::idea The wire''s field runs along the ring''s surface. So H is the same on both sides and only B jumps.
 :::step The wire''s $H = I/2\pi\rho$ circles the wire, i.e. along the toroid surface (tangential)
 $H_{in} = H_{out}$
 :::step $B = \mu H$
 $\dfrac{B_{in}}{B_{out}} = \dfrac{\mu_0\mu_rH}{\mu_0H}$
 :::answer
 100.
+:::remember **H_t same → B ratio = μᵣ.**
 ```
 
 ## How the exam asks it
@@ -1375,6 +1439,7 @@ Any vector crossed with itself is 0.
 Positive charge $q$; $\mathbf v = 5\hat x$; $\mathbf E = 4\hat y$; $\mathbf B = -6\hat z$.
 :::find
 Direction of the force.
+:::idea The electric field pushes along itself, the magnetic one sideways to motion and field. Find each, then add.
 :::step $\mathbf v\times\mathbf B = 5\hat x\times(-6\hat z)$
 $-30(\hat x\times\hat z)$
 :::step $\hat x\times\hat z = -\hat y$
@@ -1383,6 +1448,7 @@ $-30(-\hat y) = +30\hat y$
 $4\hat y + 30\hat y = 34\hat y$
 :::answer
 $\mathbf F = 34q\,\hat y$: along $+y$, the same direction as the electric field (both parts push the same way).
+:::remember **F = q(E + v × B). x × z = −y.**
 ```
 
 ## Force on a current-carrying wire
@@ -1400,10 +1466,12 @@ This is the force that turns every electric motor (Fleming''s left-hand rule in 
 A 0.5 m wire carries 4 A at right angles to a 0.2 T field.
 :::find
 Force.
+:::idea A current in a field is pushed sideways.
 :::step $BIl$
 $0.2\times4\times0.5$
 :::answer
 0.4 N.
+:::remember **F = BIl at 90°.**
 ```
 
 ## How the exam asks it
@@ -1457,6 +1525,7 @@ Transformers work on the first kind; generators and motors on the second.
 One-turn loop 10 cm × 5 cm, resistance 0.4 Ω, perpendicular to $B = 0.25\sin(2\pi\cdot50\,t)$ T.
 :::find
 Average power absorbed.
+:::idea The changing flux makes a voltage in the loop, the voltage a current, the current heat.
 :::step Area
 $0.1\times0.05 = 0.005$ m²
 :::step Peak flux $= 0.25\times0.005$
@@ -1469,6 +1538,7 @@ $0.278$ V
 $0.19$ W
 :::answer
 About 0.19 W.
+:::remember **E_m = ωBA; rms = ÷ √2; P = E²/R.**
 ```
 
 ```example Motional emf
@@ -1476,10 +1546,12 @@ About 0.19 W.
 A 0.5 m rod moves at 10 m/s at right angles to a 0.2 T field.
 :::find
 emf.
+:::idea The moving rod sweeps over field.
 :::step $Blu = 0.2\times0.5\times10$
 $1$ V
 :::answer
 1 V.
+:::remember **e = Blu, all at right angles.**
 ```
 
 ## How the exam asks it
@@ -1530,12 +1602,14 @@ $\mathbf J_d = \dfrac{\partial\mathbf D}{\partial t}$ = **displacement current d
 $\mathbf E = 10\sin(10^6t)$ V/m in air.
 :::find
 Peak displacement current density.
+:::idea A changing electric field acts like a current, though no charge moves. The faster it changes, the more.
 :::step $D = \varepsilon_0E$; $\dfrac{\partial D}{\partial t} = \varepsilon_0\times10\times10^6\cos(10^6t)$
 peak $= 8.854\times10^{-12}\times10^7$
 :::step Multiply
 $8.85\times10^{-5}$ A/m²
 :::answer
 About 88.5 µA/m².
+:::remember **J_d = ε dE/dt, peak ωεE.**
 ```
 
 ## Maxwell''s equations
@@ -1602,10 +1676,12 @@ $$\beta = k = \omega\sqrt{\mu\varepsilon} = \frac{2\pi}{\lambda}$$
 Plane wave in air with peak E = 377 V/m.
 :::find
 Peak H.
+:::idea In a wave E and H always go together in a fixed ratio, which in air is 377 Ω.
 :::step $H = E/\eta_0 = 377/377$
 $1$ A/m
 :::answer
 1 A/m.
+:::remember **E/H = 377 Ω.**
 ```
 
 ![A uniform plane wave: E and H at right angles to each other and to the direction of travel](fig:em4-wave)

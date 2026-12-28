@@ -108,11 +108,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Write the $2 \times 2$ matrix with $a_{ij} = i + 2j$.
 :::given $\given{a_{ij} = i + 2j}$, $i = 1, 2$ and $j = 1, 2$
 :::find the matrix
+:::idea i is the row, j is the seat in the row. Put both numbers into the rule.
 :::step Row 1: $i = 1$.
 $a_{11} = 1 + 2 = 3$, $a_{12} = 1 + 4 = 5$
 :::step Row 2: $i = 2$.
 $a_{21} = 2 + 2 = 4$, $a_{22} = 2 + 4 = 6$
 :::answer $\ans{A = \begin{bmatrix} 3 & 5 \\ 4 & 6 \end{bmatrix}}$
+:::remember **First row, then column.**
 ```
 
 ## Types of matrices
@@ -147,6 +149,7 @@ $AB$ is defined only when the **number of columns of $A$ = number of rows of $B$
 Find $AB$ for $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ and $B = \begin{bmatrix} 2 & 0 \\ 1 & 5 \end{bmatrix}$.
 :::given $\given{A}$ and $\given{B}$, both $2 \times 2$
 :::find $\find{AB}$
+:::idea Each box of the answer is one row meeting one column: multiply in pairs and add.
 :::step Row 1 of A with column 1 of B.
 $1 \times 2 + 2 \times 1 = 4$
 :::step Row 1 of A with column 2 of B.
@@ -157,18 +160,21 @@ $3 \times 2 + 4 \times 1 = 10$
 $3 \times 0 + 4 \times 5 = 20$
 :::answer $\ans{AB = \begin{bmatrix} 4 & 10 \\ 10 & 20 \end{bmatrix}}$
 Check $BA$ yourself: it is $\begin{bmatrix} 2 & 4 \\ 16 & 22 \end{bmatrix}$, which is different. Order matters.
+:::remember **Row × column. AB ≠ BA.**
 ```
 
 ```example Worked example 3: a column times a row
 $x = \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}$. Find $x^T x$ and $x x^T$.
 :::given $\given{x}$ is $3 \times 1$, so $x^T = [1 \;\; 2 \;\; 3]$ is $1 \times 3$
 :::find $\find{x^Tx}$ and $\find{xx^T}$
+:::idea The inner sizes must be the same and vanish; the outer ones remain.
 :::step $x^Tx$ is $(1 \times 3)(3 \times 1) = 1 \times 1$: a single number.
 $1 + 4 + 9 = 14$
 :::step $xx^T$ is $(3 \times 1)(1 \times 3) = 3 \times 3$. Row $i$ = $x_i$ times the row $[1 \;\; 2 \;\; 3]$.
 row 1: $[1 \;\; 2 \;\; 3]$, row 2: $[2 \;\; 4 \;\; 6]$, row 3: $[3 \;\; 6 \;\; 9]$
 :::answer $\ans{x^Tx = 14}$ (the square of the length of $x$); $\ans{xx^T}$ is a $3 \times 3$ matrix whose rows are all multiples of one row.
 This kind of matrix ($xx^T$) has **rank 1**: you will meet it again in the rank topic.
+:::remember **(m×n)(n×p) = m×p. xᵀx is a number, xxᵀ a matrix of rank 1.**
 ```
 
 ## Transpose and trace
@@ -202,11 +208,13 @@ Why is $x^TAx = 0$ for a skew-symmetric $A$? The number $x^TAx$ is $1 \times 1$,
 $A$ is $3 \times 3$ with $a_{ij} = (i - j)^3$. What type is it?
 :::given $\given{a_{ij} = (i - j)^3}$
 :::find the type of $A$
+:::idea Exchange i and j, and see what changes.
 :::step Diagonal: $i = j$.
 $a_{ii} = 0^3 = 0$
 :::step Swap $i$ and $j$.
 $a_{ji} = (j - i)^3 = -(i - j)^3 = -a_{ij}$
 :::answer $\ans{A^T = -A}$: $A$ is **skew-symmetric**. The matrix is $\begin{bmatrix} 0 & -1 & -8 \\ 1 & 0 & -1 \\ 8 & 1 & 0 \end{bmatrix}$.
+:::remember **a_ji = −a_ij and zeros on the diagonal → skew-symmetric.**
 ```
 
 ## Matrices with complex numbers
@@ -278,6 +286,7 @@ $$\begin{vmatrix} a_1 & a_2 & a_3 \\ b_1 & b_2 & b_3 \\ c_1 & c_2 & c_3 \end{vma
 Find $\begin{vmatrix} 2 & 1 & 3 \\ 0 & 4 & 1 \\ 1 & 2 & 0 \end{vmatrix}$.
 :::given the $3 \times 3$ matrix above
 :::find its determinant
+:::idea Break the big one into small 2 × 2 ones along a row.
 :::step Expand along row 1. First term: $2 \times (4 \cdot 0 - 1 \cdot 2)$.
 $2 \times (-2) = -4$
 :::step Second term (minus sign): $-1 \times (0 \cdot 0 - 1 \cdot 1)$.
@@ -287,6 +296,7 @@ $3 \times (-4) = -12$
 :::step Add.
 $-4 + 1 - 12 = -15$
 :::answer $\ans{|A| = -15}$
+:::remember **Signs + − +.** Take the row with the most zeros.
 ```
 
 ## Properties that save time
@@ -304,20 +314,24 @@ $-4 + 1 - 12 = -15$
 Find $\begin{vmatrix} 1 & 0 & 0 & 0 \\ 100 & 1 & 0 & 0 \\ 100 & 200 & 1 & 0 \\ 100 & 200 & 300 & 1 \end{vmatrix}$.
 :::given a lower triangular $4 \times 4$ matrix
 :::find its determinant
+:::idea With zeros on one side, every other product dies.
 :::step Triangular: multiply the diagonal. $\fx{|A| = a_{11}a_{22}a_{33}a_{44}}$
 $1 \times 1 \times 1 \times 1$
 :::answer $\ans{|A| = 1}$. The big numbers below the diagonal do not matter.
+:::remember **Triangular: only multiply the diagonal.**
 ```
 
 ```example Worked example 3: finding x that makes a matrix singular
 For what $x$ is $\begin{bmatrix} 2 & x \\ 3 & 6 \end{bmatrix}$ singular?
 :::given $\given{|A| = 0}$
 :::find $\find{x}$
+:::idea Singular means: the rows say the same thing.
 :::step $ad - bc = 0$.
 $2 \times 6 - 3x = 0$
 :::step Solve.
 $12 = 3x$, $x = 4$
 :::answer $\ans{x = 4}$. Then row 1 is $\tfrac23$ of row 2.
+:::remember **|A| = 0.**
 ```
 
 ## The inverse of a matrix
@@ -339,6 +353,7 @@ $12 = 3x$, $x = 4$
 Find the inverse of $A = \begin{bmatrix} 4 & 7 \\ 2 & 6 \end{bmatrix}$.
 :::given $\given{A}$
 :::find $\find{A^{-1}}$
+:::idea Turn the matrix round and divide by its size.
 :::step Determinant.
 $4 \times 6 - 7 \times 2 = 10$
 :::step Swap the diagonal, change the signs of the others.
@@ -347,12 +362,14 @@ $\begin{bmatrix} 6 & -7 \\ -2 & 4 \end{bmatrix}$
 $\begin{bmatrix} 0.6 & -0.7 \\ -0.2 & 0.4 \end{bmatrix}$
 :::answer $\ans{A^{-1} = \begin{bmatrix} 0.6 & -0.7 \\ -0.2 & 0.4 \end{bmatrix}}$
 Check: row 1 of $A$ times column 1 of $A^{-1}$: $4(0.6) + 7(-0.2) = 2.4 - 1.4 = 1$.
+:::remember **Swap the diagonal, change the two signs, divide by |A|.**
 ```
 
 ```example Worked example 5: inverse of a 3 × 3 matrix by the adjoint
 Find the inverse of $S = \begin{bmatrix} 1 & -1 & 0 \\ 1 & 1 & 1 \\ 0 & 0 & 1 \end{bmatrix}$.
 :::given $\given{S}$
 :::find $\find{S^{-1}}$
+:::idea For 3 × 3: all cofactors, then exchange rows and columns, then divide.
 :::step Determinant along row 3 (two zeros): only $1 \times \begin{vmatrix} 1 & -1 \\ 1 & 1 \end{vmatrix}$.
 $|S| = 1 \times (1 + 1) = 2$
 :::step Cofactors of row 1: $C_{11} = +(1 \cdot 1 - 1 \cdot 0)$, $C_{12} = -(1 \cdot 1 - 1 \cdot 0)$, $C_{13} = +(1 \cdot 0 - 1 \cdot 0)$.
@@ -367,17 +384,20 @@ $\begin{bmatrix} 1 & 1 & -1 \\ -1 & 1 & -1 \\ 0 & 0 & 2 \end{bmatrix}$
 $\begin{bmatrix} 0.5 & 0.5 & -0.5 \\ -0.5 & 0.5 & -0.5 \\ 0 & 0 & 1 \end{bmatrix}$
 :::answer $\ans{S^{-1} = \tfrac12\begin{bmatrix} 1 & 1 & -1 \\ -1 & 1 & -1 \\ 0 & 0 & 2 \end{bmatrix}}$
 Check row 1 of $S$ times column 3 of $S^{-1}$: $1(-0.5) + (-1)(-0.5) + 0(1) = 0$, as it should be (off-diagonal of $I$).
+:::remember **A⁻¹ = (cofactors)ᵀ/|A|.** Don''t forget the transpose.
 ```
 
 ```example Worked example 6: which matrix has an inverse? (GATE 2024 style)
 Which of these has an inverse? (A) $\begin{bmatrix} 1 & 4 & 8 \\ 0 & 4 & 2 \\ 0.5 & 2 & 4 \end{bmatrix}$ (B) $\begin{bmatrix} 1 & 4 & 8 \\ 0 & 4 & 2 \\ 1 & 2 & 4 \end{bmatrix}$
 :::given two $3 \times 3$ matrices
 :::find the non-singular one
+:::idea First look for rows that are copies of each other.
 :::step In (A), row 3 = $0.5 \times$ row 1.
 $|A| = 0$, no inverse
 :::step (B): expand along column 1: $1(4 \cdot 4 - 2 \cdot 2) + 1(4 \cdot 2 - 8 \cdot 4)$.
 $12 + (8 - 32) = -12$
 :::answer $\ans{\text{(B) has an inverse}}$ ($|B| = -12 \ne 0$). Look for a row that is a multiple of another before you expand.
+:::remember **|A| ≠ 0 ⇔ inverse exists.**
 ```
 
 ```remember
@@ -445,6 +465,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Find the rank of $A = \begin{bmatrix} 1 & 2 & 3 \\ 2 & 4 & 7 \\ 3 & 6 & 10 \end{bmatrix}$.
 :::given $\given{A}$, $3 \times 3$
 :::find $\find{r(A)}$
+:::idea Rank counts the rows that say something new. Clear away the copies.
 :::step $R_2 \to R_2 - 2R_1$.
 $[0 \;\; 0 \;\; 1]$
 :::step $R_3 \to R_3 - 3R_1$.
@@ -454,17 +475,20 @@ $[0 \;\; 0 \;\; 0]$
 :::step Count the non-zero rows: $[1 \;\; 2 \;\; 3]$ and $[0 \;\; 0 \;\; 1]$.
 2
 :::answer $\ans{r(A) = 2}$. So $|A| = 0$ too.
+:::remember **Rank = rows not all zero after the clearing.**
 ```
 
 ```example Worked example 2: rank from the determinant (GATE 2019 style)
 Find the rank of $M = \begin{bmatrix} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \end{bmatrix}$.
 :::given $\given{M}$, $3 \times 3$
 :::find $\find{r(M)}$
+:::idea If the determinant is not zero, all rows are new.
 :::step Expand along row 1: $0 - 1(0 - 1) + 1(1 - 0)$.
 $|M| = 1 + 1 = 2$
 :::step $|M| \ne 0$, so the matrix is full rank.
 $r = 3$
 :::answer $\ans{r(M) = 3}$
+:::remember **|A| ≠ 0 → full rank.**
 ```
 
 ## Systems of linear equations
@@ -496,6 +520,7 @@ For a square system ($n$ equations, $n$ unknowns) all of these say the same thin
 Discuss $x + y + z = 6$, $\; x + 2y + 3z = 14$, $\; x + 2y + \lambda z = \mu$.
 :::given the three equations, $n = 3$
 :::find when there is a unique solution, no solution, infinite solutions
+:::idea Clear down to the last row and ask what it says.
 :::step Augmented matrix rows: $[1 \; 1 \; 1 \,|\, 6]$, $[1 \; 2 \; 3 \,|\, 14]$, $[1 \; 2 \; \lambda \,|\, \mu]$.
 start
 :::step $R_2 - R_1$ and $R_3 - R_1$.
@@ -509,12 +534,14 @@ $r(A) = 2$, $r(A|b) = 3$: none
 :::step If $\lambda = 3$ and $\mu = 14$: last row is all zero.
 $r = 2 < 3$: infinite
 :::answer Unique when $\ans{\lambda \ne 3}$; no solution when $\lambda = 3, \mu \ne 14$; infinitely many when $\lambda = 3, \mu = 14$.
+:::remember **0 = 0: endless. 0 = number: none. Else: one.**
 ```
 
 ```example Worked example 4: more unknowns than equations (GATE 2014 style)
 How many solutions do $x + 2y + 2z = b_1$ and $5x + y + 3z = b_2$ have?
 :::given 2 equations, $\given{n = 3}$ unknowns
 :::find the nature of the solutions
+:::idea Two facts for three unknowns: one stays free.
 :::step The two rows $[1 \; 2 \; 2]$ and $[5 \; 1 \; 3]$ are not multiples of each other.
 $r(A) = 2$
 :::step $[A|b]$ has only 2 rows, so its rank cannot be more than 2.
@@ -522,12 +549,14 @@ $r(A|b) = 2$
 :::step Equal ranks, but $2 < 3$.
 $3 - 2 = 1$ free variable
 :::answer $\ans{\text{Infinitely many solutions for any } b_1, b_2}$.
+:::remember **Free variables = n − rank.**
 ```
 
 ```example Worked example 5: a system that has no solution
 Solve $x + 2y = 3$, $\; 2x + 4y = 7$.
 :::given 2 equations, 2 unknowns
 :::find the solutions
+:::idea Same left side, other right side: they contradict.
 :::step $|A| = 1 \cdot 4 - 2 \cdot 2$.
 $0$, so not unique
 :::step $R_2 - 2R_1$ on $[A|b]$.
@@ -535,6 +564,7 @@ $[0 \;\; 0 \,|\, 1]$
 :::step This row says $0 = 1$.
 $r(A) = 1$, $r(A|b) = 2$
 :::answer $\ans{\text{No solution}}$ (two parallel lines). If the second right-hand side were 6, the lines would be the same and there would be infinitely many solutions.
+:::remember **r(A) < r(A|b) → no solution.**
 ```
 
 ```remember
@@ -595,17 +625,20 @@ Why $|A - \lambda I| = 0$? From $Ax = \lambda x$ we get $(A - \lambda I)x = 0$. 
 A $2 \times 2$ matrix has trace $-2$ and determinant $-35$. Find its eigenvalues.
 :::given $\given{\text{trace} = -2}$, $\given{\text{det} = -35}$
 :::find the eigenvalues
+:::idea Two numbers whose sum and product you know.
 :::step $\fx{\lambda^2 - (\text{trace})\lambda + \text{det} = 0}$
 $\lambda^2 + 2\lambda - 35 = 0$
 :::step Factor: two numbers with product $-35$ and sum $2$.
 $(\lambda + 7)(\lambda - 5) = 0$
 :::answer $\ans{\lambda = -7 \text{ and } 5}$. Check: $-7 + 5 = -2$ and $(-7)(5) = -35$.
+:::remember **Sum = trace, product = determinant.**
 ```
 
 ```example Worked example 2: eigenvalues and eigenvectors of a 2 × 2 matrix
 Find them for $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$.
 :::given $\given{A}$
 :::find eigenvalues and eigenvectors
+:::idea An eigenvector is a direction that is only stretched, not turned.
 :::step Trace $= 7$, determinant $= 12 - 2 = 10$.
 $\lambda^2 - 7\lambda + 10 = 0$
 :::step Factor.
@@ -616,12 +649,14 @@ $x = [1, 1]^T$
 $x = [1, -2]^T$
 :::answer $\ans{\lambda = 5: [1, 1]^T}$ and $\ans{\lambda = 2: [1, -2]^T}$.
 Check: $A[1, 1]^T = [5, 5]^T = 5[1, 1]^T$.
+:::remember **|A − λI| = 0, then (A − λI)x = 0.**
 ```
 
 ```example Worked example 3: a 3 × 3 matrix
 Find the eigenvalues of $A = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & -3 & -4 \end{bmatrix}$.
 :::given $\given{A}$ (a "companion" matrix, common in state space)
 :::find the eigenvalues
+:::idea For 3 × 3 use trace, minors and determinant.
 :::step Trace.
 $0 + 0 - 4 = -4$
 :::step Sum of diagonal minors: delete row and column 1, 2, 3 in turn: $(0 \cdot (-4) - 1 \cdot (-3)) + (0 - 0) + (0 - 0)$.
@@ -633,6 +668,7 @@ $\lambda^3 + 4\lambda^2 + 3\lambda = 0$
 :::step Factor.
 $\lambda(\lambda + 1)(\lambda + 3) = 0$
 :::answer $\ans{\lambda = 0, -1, -3}$
+:::remember **λ³ − (trace)λ² + (minors)λ − |A| = 0.**
 ```
 
 ## Properties: learn this table
@@ -667,6 +703,7 @@ If $A$ has eigenvalue $\lambda$ with eigenvector $x$:
 $A$ ($2 \times 2$) has eigenvalues $1$ and $-2$ with eigenvectors $x_1$ and $x_2$. Find the eigenvalues and eigenvectors of $B = A^2 - 3A + 4I$.
 :::given $\given{\lambda = 1, -2}$
 :::find eigenvalues and eigenvectors of $\find{B}$
+:::idea On its own direction the matrix acts as a plain number, so put the number in.
 :::step $\fx{f(\lambda) = \lambda^2 - 3\lambda + 4}$ at $\lambda = 1$.
 $1 - 3 + 4 = 2$
 :::step At $\lambda = -2$.
@@ -674,23 +711,27 @@ $4 + 6 + 4 = 14$
 :::step A polynomial in $A$ keeps the eigenvectors.
 $x_1$ and $x_2$
 :::answer $\ans{2 \text{ and } 14}$, with the same eigenvectors $x_1$ and $x_2$.
+:::remember **f(A) has eigenvalues f(λ), same vectors.**
 ```
 
 ```example Worked example 5: determinant without the matrix (GATE 2018 style)
 A non-singular $2 \times 2$ matrix has $\text{tr}(A) = 4$ and $\text{tr}(A^2) = 5$. Find $|A|$.
 :::given $\given{\lambda_1 + \lambda_2 = 4}$, $\given{\lambda_1^2 + \lambda_2^2 = 5}$ (eigenvalues of $A^2$ are $\lambda^2$)
 :::find $\find{|A| = \lambda_1\lambda_2}$
+:::idea Square the sum, and the product comes out.
 :::step Square the sum: $(\lambda_1 + \lambda_2)^2 = \lambda_1^2 + \lambda_2^2 + 2\lambda_1\lambda_2$.
 $16 = 5 + 2\lambda_1\lambda_2$
 :::step Solve.
 $\lambda_1\lambda_2 = 5.5$
 :::answer $\ans{|A| = 5.5}$
+:::remember **tr(A²) = λ₁² + λ₂².**
 ```
 
 ```example Worked example 6: a matrix built from its eigenvalues (GATE 2013 style)
 A $2 \times 2$ matrix has eigenvalues $-1$ and $-2$, with eigenvectors $[1, -1]^T$ and $[1, -2]^T$. Find the matrix.
 :::given $\given{A[1, -1]^T = -1 \cdot [1, -1]^T}$ and $\given{A[1, -2]^T = -2 \cdot [1, -2]^T}$
 :::find $\find{A}$
+:::idea Build it from the directions and the stretches.
 :::step Put the eigenvectors as columns of $P$ and the eigenvalues in $D$. $\fx{A = PDP^{-1}}$
 $P = \begin{bmatrix} 1 & 1 \\ -1 & -2 \end{bmatrix}$, $D = \begin{bmatrix} -1 & 0 \\ 0 & -2 \end{bmatrix}$
 :::step $|P| = -2 + 1 = -1$, so $P^{-1} = \frac{1}{-1}\begin{bmatrix} -2 & -1 \\ 1 & 1 \end{bmatrix}$.
@@ -700,12 +741,14 @@ $\begin{bmatrix} -1 & -2 \\ 1 & 4 \end{bmatrix}$
 :::step $(PD)P^{-1}$: row 1: $[-2 + 2, \; -1 + 2]$; row 2: $[2 - 4, \; 1 - 4]$.
 $\begin{bmatrix} 0 & 1 \\ -2 & -3 \end{bmatrix}$
 :::answer $\ans{A = \begin{bmatrix} 0 & 1 \\ -2 & -3 \end{bmatrix}}$. Quick check in an exam: trace $= -3 = (-1) + (-2)$ and determinant $= 2 = (-1)(-2)$. Then test one eigenvector.
+:::remember **A = PDP⁻¹.** In the exam test the options by trace and determinant.
 ```
 
 ```example Worked example 7: ratio of eigenvalues of a 3 × 3 matrix (GATE 2014 style)
 $A = \begin{bmatrix} 0 & 1 & -1 \\ -6 & -11 & 6 \\ -6 & -11 & 5 \end{bmatrix}$. Find |largest eigenvalue ÷ smallest eigenvalue| (by size).
 :::given $\given{A}$
 :::find the ratio
+:::idea Try small whole numbers as a root, then a quadratic is left.
 :::step Trace.
 $0 - 11 + 5 = -6$
 :::step Diagonal minors: $(-11 \cdot 5 - 6 \cdot (-11)) + (0 \cdot 5 - (-1)(-6)) + (0 \cdot (-11) - 1 \cdot (-6))$.
@@ -717,6 +760,7 @@ $(\lambda + 1)(\lambda^2 + 5\lambda + 6) = 0$
 :::step Factor the quadratic.
 $\lambda = -1, -2, -3$
 :::answer Sizes 1, 2, 3, so the ratio is $\ans{3}$.
+:::remember **Try ±1, ±2, ±3 first.**
 ```
 
 ## Diagonalisation
@@ -777,15 +821,18 @@ $$A^{-1} = -\frac{1}{c_n}\left(A^{n-1} + c_1A^{n-2} + \dots + c_{n-1}I\right) \q
 $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$. Write $A^2$ as $\alpha A + \beta I$.
 :::given trace $= 5$, $|A| = 4 - 6 = -2$
 :::find $\find{\alpha}$, $\find{\beta}$
+:::idea A matrix obeys its own equation. So put A in place of λ.
 :::step $\fx{A^2 = (\text{tr}A)A - |A|I}$
 $A^2 = 5A + 2I$
 :::answer $\ans{A^2 = 5A + 2I}$. Check one element: $(A^2)_{11} = 1 + 6 = 7$ and $5 \cdot 1 + 2 = 7$.
+:::remember **A² = (tr)A − |A|I.**
 ```
 
 ```example Worked example 2: A³ (GATE 2012 style)
 $A = \begin{bmatrix} -5 & -3 \\ 2 & 0 \end{bmatrix}$. Find $A^3$ in terms of $A$ and $I$.
 :::given trace $= -5$, $|A| = 0 - (-6) = 6$
 :::find $\find{A^3}$
+:::idea Each time A² comes, replace it.
 :::step Characteristic equation.
 $\lambda^2 + 5\lambda + 6 = 0$
 :::step Cayley-Hamilton.
@@ -795,12 +842,14 @@ $A^3 = -5A^2 - 6A$
 :::step Put in $A^2$.
 $A^3 = -5(-5A - 6I) - 6A = 25A + 30I - 6A$
 :::answer $\ans{A^3 = 19A + 30I}$
+:::remember **Powers fall down to A and I.**
 ```
 
 ```example Worked example 3: a high power using eigenvalues (GATE 2007 style)
 $A = \begin{bmatrix} -3 & 2 \\ -1 & 0 \end{bmatrix}$. Write $A^9 = \alpha A + \beta I$.
 :::given trace $= -3$, $|A| = 0 + 2 = 2$
 :::find $\find{\alpha}$, $\find{\beta}$
+:::idea For a high power use the eigenvalues; two of them give two equations.
 :::step Characteristic equation.
 $\lambda^2 + 3\lambda + 2 = 0$, so $\lambda = -1, -2$
 :::step $\fx{\lambda^9 = \alpha\lambda + \beta}$ at $\lambda = -1$.
@@ -812,12 +861,14 @@ $-511 = -\alpha$, so $\alpha = 511$
 :::step Back into the first.
 $\beta = -1 + 511 = 510$
 :::answer $\ans{A^9 = 511A + 510I}$. This trick works for any power when the eigenvalues are distinct.
+:::remember **λⁿ = αλ + β for each λ.**
 ```
 
 ```example Worked example 4: the inverse from the characteristic equation (GATE 2008 style)
 The characteristic equation of a $3 \times 3$ matrix $P$ is $\lambda^3 + \lambda^2 + 2\lambda + 1 = 0$. Find $P^{-1}$.
 :::given $\given{P^3 + P^2 + 2P + I = O}$ (Cayley-Hamilton)
 :::find $\find{P^{-1}}$
+:::idea The constant term has an I, so the inverse can be taken out.
 :::step Move $I$ across.
 $P^3 + P^2 + 2P = -I$
 :::step Take out $P$.
@@ -825,12 +876,14 @@ $P(P^2 + P + 2I) = -I$
 :::step Multiply both sides by $P^{-1}$ on the left.
 $P^2 + P + 2I = -P^{-1}$
 :::answer $\ans{P^{-1} = -(P^2 + P + 2I)}$
+:::remember **Multiply by P⁻¹.**
 ```
 
 ```example Worked example 5: find unknown constants (GATE 2022 style)
 $A = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 4 & -2 \\ 0 & 1 & 1 \end{bmatrix}$ satisfies $6A^{-1} = A^2 + cA + dI$. Find $c + d$.
 :::given $\given{A}$
 :::find $\find{c + d}$
+:::idea Write the equation, multiply by A⁻¹, compare.
 :::step Trace.
 $1 + 4 + 1 = 6$
 :::step Diagonal minors: $(4 + 2) + (1 - 0) + (4 - 0)$.
@@ -844,6 +897,7 @@ $6A^{-1} = A^2 - 6A + 11I$
 :::step So $c = -6$, $d = 11$.
 $c + d = 5$
 :::answer $\ans{c + d = 5}$
+:::remember **c = −trace, d = minors.**
 ```
 
 ```remember
@@ -892,6 +946,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Are $u = [1, 1, 1]$ and $v = [1, a, a^2]$ orthogonal, where $a = -\tfrac12 + j\tfrac{\sqrt3}{2}$?
 :::given $\given{a}$ is a cube root of unity: $a^3 = 1$ and $1 + a + a^2 = 0$
 :::find whether $u \perp v$
+:::idea At right angles means the inner product is zero.
 :::step Inner product (the entries of $u$ are real, so conjugating $u$ changes nothing).
 $1 + a + a^2$
 :::step Use $1 + a + a^2 = 0$.
@@ -899,17 +954,20 @@ $0$
 :::step Lengths: $\|u\| = \sqrt3$, not 1.
 not orthonormal
 :::answer $\ans{\text{Orthogonal (but not orthonormal)}}$
+:::remember **1 + a + a² = 0.** Orthonormal also needs length 1.
 ```
 
 ```example Worked example 2: the normal to a plane (GATE 2023 style)
 $w = [1, 2, 3]^T$. Which vector is normal to the plane $w^Tx = 1$?
 :::given the plane $\given{x_1 + 2x_2 + 3x_3 = 1}$
 :::find a normal vector
+:::idea The numbers before x, y, z point straight out of the plane.
 :::step The coefficients of the plane''s equation form the normal.
 $w = [1, 2, 3]^T$
 :::step Any non-zero multiple also works, for example $[2, 4, 6]^T$.
 same direction
 :::answer $\ans{[1, 2, 3]^T}$ (or any multiple of it).
+:::remember **wᵀx = c: normal is w.**
 ```
 
 ## Orthogonal matrices
@@ -931,6 +989,7 @@ same direction
 $u = [4, 3]^T$ and $v = [5, 0]^T$ have the same length 5. Find the rotation $A$ with $Au = v$.
 :::given $\given{u}$ makes angle $\theta$ with the x-axis: $\cos\theta = \tfrac45$, $\sin\theta = \tfrac35$
 :::find $\find{A}$
+:::idea Same length, so only turned. Find the angle.
 :::step $v$ lies on the x-axis, so $u$ must turn **clockwise** by $\theta$.
 clockwise rotation
 :::step $\fx{A = \begin{bmatrix} \cos\theta & \sin\theta \\ -\sin\theta & \cos\theta \end{bmatrix}}$
@@ -938,6 +997,7 @@ $\begin{bmatrix} 4/5 & 3/5 \\ -3/5 & 4/5 \end{bmatrix}$
 :::step Check: row 1 times $u$: $\tfrac{16}{5} + \tfrac{9}{5}$; row 2: $-\tfrac{12}{5} + \tfrac{12}{5}$.
 $[5, 0]^T$
 :::answer $\ans{A = \begin{bmatrix} 4/5 & 3/5 \\ -3/5 & 4/5 \end{bmatrix}}$
+:::remember **Clockwise: [cos sin; −sin cos].**
 ```
 
 ## A matrix as a transformation: circles and ellipses
@@ -948,6 +1008,7 @@ A matrix $P$ moves each point $x$ to $Px$. A symmetric $P$ stretches the plane a
 $P = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}$. Describe the set of points $x$ for which $Px$ lies on the circle of radius 1.
 :::given $\given{\|Px\| = 1}$
 :::find the shape of the set of $x$
+:::idea Go backwards: where the matrix stretches much, the start must be short.
 :::step Eigenvalues: trace 6, determinant 8.
 $\lambda^2 - 6\lambda + 8 = 0$, $\lambda = 4, 2$
 :::step Eigenvectors: $\lambda = 4$ along $[1, 1]^T$; $\lambda = 2$ along $[1, -1]^T$.
@@ -955,6 +1016,7 @@ two perpendicular directions
 :::step Along $[1, 1]$ distances are stretched 4 times, so $x$ needs length $\tfrac14$; along $[1, -1]$, length $\tfrac12$.
 semi-axes $\tfrac14$ and $\tfrac12$
 :::answer $\ans{\text{An ellipse with its minor axis along } (1, 1)}$ and its major axis along $(1, -1)$.
+:::remember **Half axis = 1/λ along each eigenvector.**
 ```
 
 ## LU decomposition
@@ -968,11 +1030,13 @@ semi-axes $\tfrac14$ and $\tfrac12$
 Is $L = \begin{bmatrix} 2 & 0 \\ 4 & -3 \end{bmatrix}$, $U = \begin{bmatrix} 1 & 0.5 \\ 0 & 1 \end{bmatrix}$ a correct decomposition of $A = \begin{bmatrix} 2 & 1 \\ 4 & -1 \end{bmatrix}$?
 :::given $\given{L}$ and $\given{U}$
 :::find whether $LU = A$
+:::idea Just multiply back.
 :::step Row 1 of $L$ times $U$.
 $[2, \; 1]$
 :::step Row 2: $[4 \cdot 1 + (-3) \cdot 0, \;\; 4 \cdot 0.5 + (-3) \cdot 1]$.
 $[4, \; -1]$
 :::answer $\ans{LU = A}$: yes (this is the Crout form). In an exam, multiply each option out; only the right one gives back $A$.
+:::remember **L lower, U upper, LU = A.**
 ```
 
 ## Pseudo-inverse (for a tall full-rank matrix)
@@ -1081,17 +1145,20 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Find $\lim_{x \to 0} \dfrac{\sin 3x}{x}$.
 :::given $\given{\dfrac{\sin 3x}{x}}$ as $x \to 0$
 :::find the limit
+:::idea For small angles the sine is the angle itself.
 :::step Make the angle and the denominator match: multiply and divide by 3.
 $\dfrac{\sin 3x}{x} = 3 \cdot \dfrac{\sin 3x}{3x}$
 :::step As $x \to 0$, $3x \to 0$ too, so $\dfrac{\sin 3x}{3x} \to 1$.
 $3 \times 1$
 :::answer $\ans{3}$
+:::remember **sin(kx)/x → k.**
 ```
 
 ```example Worked example 2: L''Hospital''s rule used three times
 Find $\lim_{x \to 0} \dfrac{x - \sin x}{x^3}$.
 :::given putting $x = 0$ gives $\dfrac00$
 :::find the limit
+:::idea Both go to zero: then the slopes decide who is faster.
 :::step Differentiate top and bottom.
 $\dfrac{1 - \cos x}{3x^2}$, still $\dfrac00$
 :::step Again.
@@ -1099,6 +1166,7 @@ $\dfrac{\sin x}{6x}$, still $\dfrac00$
 :::step Again.
 $\dfrac{\cos x}{6} \to \dfrac16$
 :::answer $\ans{\dfrac16}$
+:::remember **0/0 → differentiate top and bottom, again if need be.**
 ```
 
 ## Continuity
@@ -1113,6 +1181,7 @@ $\dfrac{\cos x}{6} \to \dfrac16$
 $f(x) = \begin{cases} kx + 1, & x \le 2 \\ x^2 - 1, & x > 2 \end{cases}$. Find $k$ so that $f$ is continuous at $x = 2$.
 :::given the two pieces meet at $x = 2$
 :::find $\find{k}$
+:::idea The two pieces of road must meet at the same height.
 :::step LHL $= f(2)$ from the first piece.
 $2k + 1$
 :::step RHL from the second piece.
@@ -1120,6 +1189,7 @@ $4 - 1 = 3$
 :::step Set them equal.
 $2k + 1 = 3$
 :::answer $\ans{k = 1}$
+:::remember **Left value = right value.**
 ```
 
 ## Differentiability
@@ -1141,17 +1211,20 @@ $2k + 1 = 3$
 Is $f(x) = |x|$ differentiable at $x = 0$?
 :::given $f(x) = -x$ for $x < 0$ and $f(x) = x$ for $x \ge 0$
 :::find LHD and RHD at 0
+:::idea A corner has two slopes.
 :::step Left piece $-x$ has slope $-1$.
 LHD $= -1$
 :::step Right piece $x$ has slope $+1$.
 RHD $= +1$
 :::answer $\ans{\text{Not differentiable at } 0}$ (a corner). It is still continuous: both pieces give 0 at $x = 0$.
+:::remember **|x|: continuous, no derivative at 0.**
 ```
 
 ```example Worked example 5: finding two constants (GATE 2017 style)
 $f(x) = \begin{cases} x^2, & x < 1 \\ ax + b, & x \ge 1 \end{cases}$ is differentiable at $x = 1$. Find $a$ and $b$.
 :::given two pieces that must join smoothly at $x = 1$
 :::find $\find{a, b}$
+:::idea Smooth means: same height and same slope.
 :::step Values match: $1^2 = a + b$.
 $a + b = 1$
 :::step Slopes match: derivative of $x^2$ at 1 is $2$; derivative of $ax + b$ is $a$.
@@ -1159,6 +1232,7 @@ $a = 2$
 :::step Put $a = 2$ in the first equation.
 $b = -1$
 :::answer $\ans{a = 2, \; b = -1}$, one unique pair.
+:::remember **Two conditions, two unknowns.**
 ```
 
 ## Rules of differentiation and the chain rule
@@ -1173,22 +1247,26 @@ $b = -1$
 Find $\dfrac{dy}{dx}$ for $y = \sin(x^2 + 1)$ and for $y = e^{\cos x}$.
 :::given two composite functions
 :::find their derivatives
+:::idea Peel it from the outside in.
 :::step First: outside is $\sin$, inside is $x^2 + 1$.
 $\cos(x^2 + 1) \cdot 2x$
 :::step Second: outside is $e^{(\,)}$, inside is $\cos x$.
 $e^{\cos x} \cdot (-\sin x)$
 :::answer $\ans{2x\cos(x^2 + 1)}$ and $\ans{-\sin x \, e^{\cos x}}$
+:::remember **Slope of outside × slope of inside.**
 ```
 
 ```example Worked example 7: continuity of a composite function
 $g(x) = x + 1$ and $f(x) = \begin{cases} 1 - x, & x \le 0 \\ x^2, & x > 0 \end{cases}$. Where can $f(g(x))$ be discontinuous?
 :::given $f$ has its only joint at input 0
 :::find the points where $f(g(x))$ may break
+:::idea Look where the inner one reaches the break of the outer one.
 :::step $f(g(x))$ can only break where $g(x)$ passes through 0.
 $x + 1 = 0$, so $x = -1$
 :::step Check $f$ at 0: left piece gives $1 - 0 = 1$, right piece gives $0^2 = 0$. They differ.
 $f$ jumps at input 0
 :::answer $\ans{\text{one discontinuity, at } x = -1}$. Only look where the inside function hits a joint of the outside function.
+:::remember **g(x) = break point.**
 ```
 
 ```remember
@@ -1231,11 +1309,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Verify Rolle''s theorem for $f(x) = x^2 - 4x + 3$ on $[1, 3]$ and find $c$.
 :::given $\given{f(1) = 1 - 4 + 3 = 0, \; f(3) = 9 - 12 + 3 = 0}$
 :::find $\find{c}$ with $f''(c) = 0$
+:::idea If you start and end at the same height, somewhere the road is flat.
 :::step $f$ is a polynomial, so it is continuous and differentiable. The end values are equal.
 the conditions hold
 :::step $f''(x) = 2x - 4 = 0$.
 $x = 2$
 :::answer $\ans{c = 2}$, which lies inside $(1, 3)$.
+:::remember **f(a) = f(b) → f′(c) = 0.**
 ```
 
 ## Lagrange''s mean value theorem (MVT)
@@ -1252,33 +1332,39 @@ $$f''(c) = \frac{f(b) - f(a)}{b - a}$$
 Find $c$ for $f(x) = x^3$ on $[0, 2]$.
 :::given $\given{f(0) = 0, \; f(2) = 8}$
 :::find $\find{c}$
+:::idea Your average speed was also your real speed at some moment.
 :::step Chord slope.
 $\dfrac{8 - 0}{2 - 0} = 4$
 :::step Set $f''(c) = 3c^2$ equal to it.
 $3c^2 = 4$, $c^2 = \tfrac43$
 :::answer $\ans{c = \tfrac{2}{\sqrt3} \approx 1.155}$ (the negative root is outside $(0, 2)$).
+:::remember **f′(c) = [f(b) − f(a)]/(b − a).**
 ```
 
 ```example Worked example 3: the exact slope that must occur (GATE 2013 style)
 $y = 3x^2 + 2x$ on the interval $(1, 3)$. What value must $dy/dx$ take at least once?
 :::given $\given{y(1) = 5, \; y(3) = 33}$
 :::find the guaranteed slope
+:::idea The same: the slope of the chord must appear.
 :::step Chord slope.
 $\dfrac{33 - 5}{3 - 1} = 14$
 :::step Check with the midpoint rule for a quadratic: $c = 2$, $y''(2) = 6(2) + 2$.
 $14$
 :::answer $\ans{\dfrac{dy}{dx} = 14}$ somewhere in $(1, 3)$.
+:::remember **For a quadratic c is the middle.**
 ```
 
 ```example Worked example 4: Cauchy''s mean value theorem
 Find $c$ for $f(x) = x^2$ and $g(x) = x^3$ on $[1, 2]$.
 :::given $\given{f(2) - f(1) = 3, \; g(2) - g(1) = 7}$
 :::find $\find{c}$
+:::idea Two functions, and the ratio of their gains.
 :::step Ratio of derivatives.
 $\dfrac{f''(c)}{g''(c)} = \dfrac{2c}{3c^2} = \dfrac{2}{3c}$
 :::step Set it equal to $\dfrac37$.
 $\dfrac{2}{3c} = \dfrac37$, $9c = 14$
 :::answer $\ans{c = \tfrac{14}{9} \approx 1.56}$, inside $(1, 2)$.
+:::remember **f′(c)/g′(c) = Δf/Δg.**
 ```
 
 ```remember
@@ -1328,17 +1414,20 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Where is $f(x) = x^3 - 3x^2 - 9x + 4$ decreasing?
 :::given $\given{f''(x) = 3x^2 - 6x - 9}$
 :::find the interval where $f''(x) < 0$
+:::idea Falling means negative slope.
 :::step Factor.
 $3(x^2 - 2x - 3) = 3(x - 3)(x + 1)$
 :::step The product is negative between the roots.
 $-1 < x < 3$
 :::answer $\ans{f \text{ decreases on } (-1, 3)}$ and increases outside it.
+:::remember **Factor f′; negative between the roots (when it opens upwards).**
 ```
 
 ```example Worked example 2: local maximum and minimum
 Find the local maximum and minimum of $f(x) = x^3 - 6x^2 + 9x + 1$.
 :::given $\given{f''(x) = 3x^2 - 12x + 9, \; f''''(x) = 6x - 12}$
 :::find the turning points and their type
+:::idea On top and at the bottom the road is flat; the second derivative tells which.
 :::step $f''(x) = 3(x - 1)(x - 3) = 0$.
 $x = 1, \; x = 3$
 :::step $f''''(1) = -6 < 0$: maximum. $f(1) = 1 - 6 + 9 + 1$.
@@ -1346,61 +1435,72 @@ local max $= 5$ at $x = 1$
 :::step $f''''(3) = 6 > 0$: minimum. $f(3) = 27 - 54 + 27 + 1$.
 local min $= 1$ at $x = 3$
 :::answer $\ans{\text{max } 5 \text{ at } x = 1; \; \text{min } 1 \text{ at } x = 3}$
+:::remember **f″ < 0: top. f″ > 0: bottom.**
 ```
 
 ```example Worked example 3: absolute maximum on a closed interval
 Find the largest value of $f(x) = x^3 - 6x^2 + 9x + 1$ on $[0, 5]$.
 :::given the turning points $x = 1, 3$ from Worked example 2, both inside $[0, 5]$
 :::find the absolute maximum
+:::idea On a closed piece the end may be the highest.
 :::step Values at the turning points.
 $f(1) = 5, \; f(3) = 1$
 :::step Values at the ends.
 $f(0) = 1, \; f(5) = 125 - 150 + 45 + 1 = 21$
 :::answer $\ans{\text{absolute max} = 21 \text{ at } x = 5}$. The end point beats the local maximum. Always check the ends.
+:::remember **Always check the ends too.**
 ```
 
 ```example Worked example 4: a maximum on an open interval
 Find the maximum of $f(x) = x^2e^{-x}$ for $x > 0$.
 :::given $\given{f''(x) = 2xe^{-x} - x^2e^{-x} = xe^{-x}(2 - x)}$
 :::find the maximum value
+:::idea Only one flat point, first up and then down: this is the top.
 :::step For $x > 0$, $f'' = 0$ only at $x = 2$. Before 2, $f'' > 0$; after 2, $f'' < 0$.
 maximum at $x = 2$
 :::step Value.
 $f(2) = 4e^{-2}$
 :::answer $\ans{4e^{-2} \approx 0.54}$
+:::remember **x²e^(−x): at x = 2.**
 ```
 
 ```example Worked example 5: a minimum where the derivative does not exist
 Find the minimum of $f(x) = (x + 2)^{2/3}$.
 :::given $\given{f''(x) = \tfrac23 (x + 2)^{-1/3}}$
 :::find where the minimum is
+:::idea A sharp point can also be the lowest.
 :::step $f''$ is never 0, but it does not exist at $x = -2$ (a cusp).
 critical point $x = -2$
 :::step $f(x) \ge 0$ always, and $f(-2) = 0$.
 lowest value 0
 :::answer $\ans{\text{minimum at } x = -2}$. A critical point can be where $f''$ does not exist.
+:::remember **Check where f′ does not exist.**
 ```
 
 ```example Worked example 6: a function defined by an integral (GATE 2022 style)
 $f(x) = \displaystyle\int_0^x (t - 1)(t - 4)\,dt$. Where is $f$ decreasing?
 :::given the integrand $(t - 1)(t - 4)$
 :::find where $f''(x) < 0$
+:::idea Differentiating undoes the integral, so f′ stands there already.
 :::step Derivative of an integral with upper limit $x$ is the integrand at $x$.
 $f''(x) = (x - 1)(x - 4)$
 :::step Negative between the roots.
 $1 < x < 4$
 :::answer $\ans{f \text{ decreases on } (1, 4)}$. No need to do the integration.
+:::remember **f′(x) = the function inside at x.**
 ```
 
 ```example Worked example 7: counting minima of a squared function
 How many local minima does $f(x) = (x^2 - 1)^2$ have?
 :::given $\given{f''(x) = 2(x^2 - 1) \cdot 2x = 4x(x - 1)(x + 1)}$
 :::find the type of each critical point
+:::idea A square cannot go below zero, so its zeros are the lowest points.
 :::step Critical points.
 $x = -1, 0, 1$
 :::step $f(\pm1) = 0$ and $f \ge 0$ everywhere, so $\pm1$ are minima. $f(0) = 1$ is higher than its neighbours.
 two minima, one maximum
 :::answer $\ans{2 \text{ minima } (x = \pm1), \; 1 \text{ maximum } (x = 0)}$
+:::remember **Minima where the inside is 0.**
 ```
 
 ```remember
@@ -1446,11 +1546,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Find $\displaystyle\int_0^1 x e^{2x}\,dx$.
 :::given $u = x$ (algebraic), $v = e^{2x}$ (exponential)
 :::find the value
+:::idea One part becomes simpler when differentiated: x. The other is easy to integrate.
 :::step By parts.
 $\left[x\dfrac{e^{2x}}{2}\right]_0^1 - \displaystyle\int_0^1 \dfrac{e^{2x}}{2}dx$
 :::step First part: $\dfrac{e^2}{2}$. Second part: $\left[\dfrac{e^{2x}}{4}\right]_0^1 = \dfrac{e^2 - 1}{4}$.
 $\dfrac{e^2}{2} - \dfrac{e^2 - 1}{4}$
 :::answer $\ans{\dfrac{e^2 + 1}{4} \approx 2.10}$
+:::remember **∫uv = u∫v − ∫(u′∫v).**
 ```
 
 ## Properties that save time
@@ -1469,53 +1571,63 @@ $\dfrac{e^2}{2} - \dfrac{e^2 - 1}{4}$
 Find $\displaystyle\int_{-\pi}^{\pi} x^2\sin x\,dx$.
 :::given $x^2$ is even, $\sin x$ is odd
 :::find the value
+:::idea Left and right cancel.
 :::step Even $\times$ odd is odd, and the limits are symmetric.
 the area left of 0 cancels the area right of 0
 :::answer $\ans{0}$, without integrating.
+:::remember **Odd function, symmetric limits: 0.**
 ```
 
 ```example Worked example 3: the a + b − x trick
 Find $I = \displaystyle\int_0^{\pi/2} \dfrac{\sin x}{\sin x + \cos x}dx$.
 :::given $a + b - x = \tfrac\pi2 - x$ turns $\sin$ into $\cos$
 :::find $\find{I}$
+:::idea Read it from the other end and add both; everything becomes 1.
 :::step Replace $x$ by $\tfrac\pi2 - x$.
 $I = \displaystyle\int_0^{\pi/2} \dfrac{\cos x}{\cos x + \sin x}dx$
 :::step Add the two forms of $I$.
 $2I = \displaystyle\int_0^{\pi/2} 1\,dx = \dfrac\pi2$
 :::answer $\ans{I = \dfrac\pi4}$
+:::remember **x → a + b − x. Result (b − a)/2.**
 ```
 
 ```example Worked example 4: an average with product-to-sum
 Find $\dfrac{1}{2\pi}\displaystyle\int_0^{2\pi} \sin(t - \tau)\cos\tau\,d\tau$ for a fixed $t$.
 :::given $\given{\sin A\cos B = \tfrac12[\sin(A + B) + \sin(A - B)]}$ with $A = t - \tau$, $B = \tau$
 :::find the value
+:::idea Make a sum of the product; over a full turn only the constant stays.
 :::step Rewrite the integrand.
 $\tfrac12[\sin t + \sin(t - 2\tau)]$
 :::step Over a full period of $\tau$, $\sin(t - 2\tau)$ averages to 0; $\sin t$ is a constant.
 $\dfrac{1}{2\pi} \cdot \tfrac12 \cdot 2\pi\sin t$
 :::answer $\ans{\tfrac12\sin t}$
+:::remember **Average of any sine over a full period: 0.**
 ```
 
 ```example Worked example 5: the integral of the fractional part
 $[x]$ is the largest integer $\le x$. Find $\displaystyle\int_{0}^{2} (x - [x])\,dx$.
 :::given $x - [x]$ is a sawtooth: it rises from 0 to 1 on each unit interval, then drops
 :::find the area
+:::idea A row of equal triangles.
 :::step Each unit interval is a triangle of base 1 and height 1.
 area $\tfrac12$ each
 :::step Two such intervals.
 $2 \times \tfrac12$
 :::answer $\ans{1}$. Any interval of length 1 gives $\tfrac12$, wherever it starts.
+:::remember **½ for each unit.**
 ```
 
 ```example Worked example 6: distance and displacement
 A particle moves with velocity $v = \cos t$ m/s from $t = 0$. Find the displacement and the distance covered by $t = \pi$.
 :::given displacement $= \int v\,dt$, distance $= \int |v|\,dt$
 :::find both
+:::idea Displacement: where you are. Distance: how far you walked.
 :::step Displacement.
 $\int_0^{\pi}\cos t\,dt = [\sin t]_0^\pi = 0$
 :::step Distance: $v > 0$ up to $\tfrac\pi2$, then $v < 0$. Split.
 $\int_0^{\pi/2}\cos t\,dt + \int_{\pi/2}^{\pi}(-\cos t)\,dt = 1 + 1$
 :::answer $\ans{\text{displacement } 0 \text{ m, distance } 2 \text{ m}}$. The particle went 1 m out and came back.
+:::remember **Distance = ∫|v|. Split where v = 0.**
 ```
 
 ## Area
@@ -1532,22 +1644,26 @@ $\int_0^{\pi/2}\cos t\,dt + \int_{\pi/2}^{\pi}(-\cos t)\,dt = 1 + 1$
 Find the area between $y = x$ and $y = x^2$.
 :::given the curves meet where $x = x^2$
 :::find the area
+:::idea Upper minus lower, between the meeting points.
 :::step Meeting points.
 $x = 0, \; x = 1$
 :::step Between them $x > x^2$ (try $x = 0.5$: $0.5 > 0.25$).
 $\int_0^1 (x - x^2)\,dx = \tfrac12 - \tfrac13$
 :::answer $\ans{\tfrac16}$
+:::remember **∫(upper − lower)dx.**
 ```
 
 ```example Worked example 8: area of a cardioid
 Find the area inside $r = 1 + \cos\theta$.
 :::given $\given{A = \tfrac12\int_0^{2\pi} r^2\,d\theta}$
 :::find $\find{A}$
+:::idea Thin slices like a pizza from the centre.
 :::step Expand $r^2$.
 $1 + 2\cos\theta + \cos^2\theta$
 :::step Over $0$ to $2\pi$: $\int 1 = 2\pi$, $\int\cos\theta = 0$, $\int\cos^2\theta = \pi$.
 $2\pi + 0 + \pi = 3\pi$
 :::answer $\ans{A = \tfrac12 \times 3\pi = \tfrac{3\pi}{2} \approx 4.71}$
+:::remember **½∫r²dθ.**
 ```
 
 ```remember
@@ -1595,6 +1711,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 $f(x, y) = x^3y^2 + 4xy$. Find $f_x$, $f_y$ and $f_{xy}$.
 :::given $\given{f = x^3y^2 + 4xy}$
 :::find the partial derivatives
+:::idea Walk in one direction only; the other letter is a plain number.
 :::step $y$ constant.
 $f_x = 3x^2y^2 + 4y$
 :::step $x$ constant.
@@ -1602,28 +1719,33 @@ $f_y = 2x^3y + 4x$
 :::step Differentiate $f_x$ with respect to $y$.
 $f_{xy} = 6x^2y + 4$
 :::answer $\ans{f_x = 3x^2y^2 + 4y, \; f_y = 2x^3y + 4x, \; f_{xy} = 6x^2y + 4}$ (and $f_{yx}$ from $f_y$ is the same).
+:::remember **f_xy = f_yx.**
 ```
 
 ```example Worked example 2: a partial derivative at a point (GATE 2017 style)
 $f(x, y, z) = (x^2 + 3y)(y + z^2)$. Find $\dfrac{\partial f}{\partial x}$ at $(1, 2, 1)$.
 :::given only the first bracket contains $x$
 :::find $f_x(1, 2, 1)$
+:::idea The second bracket has no x, so it is only a factor.
 :::step Treat $(y + z^2)$ as a constant.
 $f_x = 2x(y + z^2)$
 :::step Put in the point.
 $2(1)(2 + 1) = 6$
 :::answer $\ans{6}$. Expanding the product first only wastes time.
+:::remember **Don''t multiply out.**
 ```
 
 ```example Worked example 3: Euler''s theorem
 Verify Euler''s theorem for $f = x^2 + 3xy + y^2$.
 :::given every term has degree 2, so $n = 2$
 :::find $\find{xf_x + yf_y}$
+:::idea If every term has the same degree n, scaling is easy.
 :::step $f_x = 2x + 3y$, $f_y = 3x + 2y$.
 $x(2x + 3y) + y(3x + 2y)$
 :::step Expand.
 $2x^2 + 6xy + 2y^2 = 2f$
 :::answer $\ans{xf_x + yf_y = 2f}$
+:::remember **x f_x + y f_y = n f.**
 ```
 
 ## Maxima and minima of f(x, y)
@@ -1639,6 +1761,7 @@ $2x^2 + 6xy + 2y^2 = 2f$
 Find the minimum of $f(x, y) = x^2 + y^2 - 4x + 6y + 15$.
 :::given $\given{f_x = 2x - 4, \; f_y = 2y + 6}$
 :::find the minimum value
+:::idea Flat in both directions, then test: valley, hill or saddle.
 :::step Stationary point.
 $x = 2, \; y = -3$
 :::step $r = 2$, $s = 0$, $t = 2$: $rt - s^2 = 4 > 0$ and $r > 0$.
@@ -1646,28 +1769,33 @@ minimum
 :::step Value: $4 + 9 - 8 - 18 + 15$.
 $2$
 :::answer $\ans{\text{min } 2 \text{ at } (2, -3)}$. Check by completing squares: $(x - 2)^2 + (y + 3)^2 + 2$.
+:::remember **rt − s² > 0: r > 0 minimum, r < 0 maximum.**
 ```
 
 ```example Worked example 5: a saddle point
 Classify the stationary point of $f(x, y) = xy$.
 :::given $\given{f_x = y, \; f_y = x}$
 :::find its type
+:::idea Up in one direction and down in the other, like a horse''s saddle.
 :::step Stationary point.
 $(0, 0)$
 :::step $r = 0$, $s = 1$, $t = 0$: $rt - s^2 = -1 < 0$.
 saddle point
 :::answer $\ans{\text{saddle point at } (0, 0)}$: $f$ is positive in two quarters and negative in the other two.
+:::remember **rt − s² < 0 → saddle.**
 ```
 
 ```example Worked example 6: a whole line of minimizers (GATE 2025 style)
 Find all points where $f(x, y) = (x - y)^2 + (x - y - 2)^2$ is smallest.
 :::given $f$ depends only on $u = x - y$
 :::find the set of minimizers
+:::idea Only x − y matters, so make one letter of it.
 :::step Write $g(u) = u^2 + (u - 2)^2$. $g''(u) = 2u + 2(u - 2) = 0$.
 $u = 1$
 :::step Every point with $x - y = 1$ gives the same smallest value $g(1) = 2$.
 a straight line
 :::answer $\ans{\text{infinitely many minimizers: the line } x - y = 1}$. Here $rt - s^2 = 4 \cdot 4 - (-4)^2 = 0$, so the test would have failed.
+:::remember **u = x − y; a whole line of answers.**
 ```
 
 ```remember
@@ -1712,33 +1840,39 @@ $$\int_{x=a}^{b}\int_{y = y_1(x)}^{y_2(x)} f(x, y)\,dy\,dx$$
 Find $\displaystyle\int_0^1\int_0^2 xy^2\,dy\,dx$.
 :::given a rectangle and a product $x \cdot y^2$
 :::find the value
+:::idea On a rectangle a product falls apart into two easy ones.
 :::step Split into two single integrals.
 $\left(\int_0^1 x\,dx\right)\left(\int_0^2 y^2\,dy\right)$
 :::step Each one.
 $\tfrac12 \times \tfrac83$
 :::answer $\ans{\tfrac43}$
+:::remember **∫∫f(x)g(y) = ∫f · ∫g, only on a rectangle.**
 ```
 
 ```example Worked example 2: volume over a triangle (GATE 2015 style)
 Find the volume under $z = e^{y}$ over the triangle bounded by $y = x$, $y = 0$ and $x = 1$.
 :::given the triangle: for each $x$ from 0 to 1, $y$ goes from 0 up to $x$
 :::find the volume
+:::idea Cut the triangle into thin strips and ask from where to where each strip goes.
 :::step Inner integral in $y$.
 $\int_0^x e^y\,dy = e^x - 1$
 :::step Outer integral in $x$.
 $\int_0^1 (e^x - 1)\,dx = (e - 1) - 1$
 :::answer $\ans{e - 2 \approx 0.718}$
+:::remember **Inner limits may hold x, outer ones only numbers.**
 ```
 
 ```example Worked example 3: a region between two curves
 Set up and find the area of the region where $y > x^2$ and $x > y^2$ (inside the unit square).
 :::given the curves $y = x^2$ and $x = y^2$ (that is $y = \sqrt x$) meet at $(0, 0)$ and $(1, 1)$
 :::find the area
+:::idea In each strip: from the lower curve to the upper.
 :::step For each $x$ from 0 to 1, $y$ runs from $x^2$ (lower) to $\sqrt{x}$ (upper).
 $\displaystyle\int_0^1\int_{x^2}^{\sqrt x} dy\,dx$
 :::step Inner: $\sqrt x - x^2$. Outer: $\tfrac23 - \tfrac13$.
 $\tfrac13$
 :::answer $\ans{\tfrac13}$. With $x$ inside instead: $\int_{y=0}^{1}\int_{x=y^2}^{\sqrt y} dx\,dy$, the same shape.
+:::remember **Area = ∫(√x − x²)dx = 1/3.**
 ```
 
 ## Changing the order of integration
@@ -1747,9 +1881,11 @@ $\tfrac13$
 Reverse the order in $\displaystyle\int_0^1\int_x^1 f(x, y)\,dy\,dx$.
 :::given for each $x$ in $[0, 1]$, $y$ runs from $x$ to 1: the triangle above the line $y = x$
 :::find the same region with $x$ inside
+:::idea The same land, now cut the other way.
 :::step The triangle has corners $(0, 0)$, $(0, 1)$ and $(1, 1)$. For each $y$ from 0 to 1, $x$ runs from 0 to $y$.
 $\displaystyle\int_0^1\int_0^y f(x, y)\,dx\,dy$
 :::answer $\ans{\int_{y=0}^{1}\int_{x=0}^{y} f\,dx\,dy}$. Always draw the region first.
+:::remember **Draw it, then read the limits again.**
 ```
 
 ## Change of variables and polar form
@@ -1764,22 +1900,26 @@ $\displaystyle\int_0^1\int_0^y f(x, y)\,dx\,dy$
 Rewrite $\displaystyle\int_0^4\int_{y}^{y + 2} (x - y)\,dx\,dy$ using $u = x - y$, $v = y$.
 :::given $\given{x = u + v, \; y = v}$
 :::find the new integral
+:::idea New letters make the slanting region a rectangle.
 :::step Jacobian: $x_u = 1$, $x_v = 1$, $y_u = 0$, $y_v = 1$.
 $J = 1 \cdot 1 - 1 \cdot 0 = 1$
 :::step Limits: $x = y$ gives $u = 0$; $x = y + 2$ gives $u = 2$. $y$ from 0 to 4 gives $v$ from 0 to 4.
 $u: 0 \to 2, \; v: 0 \to 4$
 :::answer $\ans{\int_0^4\int_0^2 u\,du\,dv = 8}$
+:::remember **dx dy = |J| du dv.**
 ```
 
 ```example Worked example 6: polar form
 Find $\displaystyle\iint_R (x^2 + y^2)\,dx\,dy$ over the disc $x^2 + y^2 \le 4$.
 :::given $x^2 + y^2 = r^2$, $r$ from 0 to 2, $\theta$ from 0 to $2\pi$
 :::find the value
+:::idea For a disc use rings; a ring farther out is longer, so there is the extra r.
 :::step Change to polar, remembering the extra $r$.
 $\displaystyle\int_0^{2\pi}\int_0^2 r^2 \cdot r\,dr\,d\theta$
 :::step Inner: $\left[\tfrac{r^4}{4}\right]_0^2 = 4$. Outer: $\times 2\pi$.
 $8\pi$
 :::answer $\ans{8\pi \approx 25.1}$
+:::remember **dA = r dr dθ.**
 ```
 
 ```remember
@@ -1822,29 +1962,35 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Find $1 + \tfrac13 + \tfrac19 + \tfrac1{27} + \dots$
 :::given first term $a = 1$, ratio $r = \tfrac13$
 :::find the sum
+:::idea Each step is a third of the one before, so there is an end.
 :::step $|r| < 1$, so it converges.
 $\dfrac{1}{1 - \frac13}$
 :::answer $\ans{\tfrac32}$
+:::remember **a/(1 − r), |r| < 1.**
 ```
 
 ```example Worked example 2: the sum of n r^n
 Find $\displaystyle\sum_{n=0}^{\infty} \frac{n}{2^n}$.
 :::given $\given{r = \tfrac12}$
 :::find the sum
+:::idea The slope of the geometric series gives the n in front.
 :::step Use $\dfrac{r}{(1 - r)^2}$.
 $\dfrac{1/2}{(1/2)^2}$
 :::answer $\ans{2}$
+:::remember **Σn rⁿ = r/(1 − r)².**
 ```
 
 ```example Worked example 3: the ratio test
 Does $\displaystyle\sum_{n=1}^{\infty} \frac{n^2}{3^n}$ converge?
 :::given $\given{a_n = \dfrac{n^2}{3^n}}$
 :::find $\find{L}$
+:::idea Ask how much smaller the next term is.
 :::step Ratio.
 $\dfrac{a_{n+1}}{a_n} = \dfrac{(n + 1)^2}{n^2} \cdot \dfrac13$
 :::step As $n \to \infty$, $\dfrac{(n + 1)^2}{n^2} \to 1$.
 $L = \tfrac13 < 1$
 :::answer $\ans{\text{converges}}$
+:::remember **Ratio < 1 → has a sum. The power beats n².**
 ```
 
 ## Taylor and Maclaurin series
@@ -1863,29 +2009,35 @@ $L = \tfrac13 < 1$
 Find the coefficient of $x^3$ in the Maclaurin series of $e^{2x}$.
 :::given $\given{e^u = \sum \dfrac{u^n}{n!}}$ with $u = 2x$
 :::find the $x^3$ coefficient
+:::idea Put 2x into the known series and take only the one term.
 :::step The $n = 3$ term.
 $\dfrac{(2x)^3}{3!} = \dfrac{8x^3}{6}$
 :::answer $\ans{\tfrac43}$
+:::remember **xⁿ of e^(ax): aⁿ/n!.**
 ```
 
 ```example Worked example 5: substituting x²
 Find the first three non-zero terms of $e^{x^2}$, and the coefficient of $x^5$.
 :::given replace $x$ by $x^2$ in $e^x$
 :::find the series
+:::idea The same with x² put in.
 :::step Substitute.
 $1 + x^2 + \dfrac{x^4}{2!} + \dfrac{x^6}{3!} + \dots$
 :::step Only even powers appear.
 coefficient of $x^5$ is 0
 :::answer $\ans{1 + x^2 + \tfrac{x^4}{2}; \; x^5 \text{ coefficient } = 0}$
+:::remember **Only even powers.**
 ```
 
 ```example Worked example 6: Taylor series about a point other than 0
 Find the Taylor series of $\ln x$ about $x = 1$ up to $(x - 1)^3$.
 :::given $\given{f(1) = 0, \; f'' = \tfrac1x, \; f'''' = -\tfrac1{x^2}, \; f'''''' = \tfrac{2}{x^3}}$
 :::find the first terms
+:::idea Seen from x = 1: height, slope, bend.
 :::step At $x = 1$: $f'' = 1$, $f'''' = -1$, $f'''''' = 2$.
 $0 + 1(x - 1) - \dfrac{1}{2!}(x - 1)^2 + \dfrac{2}{3!}(x - 1)^3$
 :::answer $\ans{(x - 1) - \tfrac12(x - 1)^2 + \tfrac13(x - 1)^3 - \dots}$
+:::remember **f⁽ⁿ⁾(a)/n! · (x − a)ⁿ.**
 ```
 
 ```remember
@@ -1929,42 +2081,50 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Find the roots of $x^3 - 2x^2 + 4x - 8 = 0$.
 :::given four terms, try grouping in pairs
 :::find the three roots
+:::idea Look at the terms in pairs; often the same bracket shows up twice.
 :::step Group.
 $x^2(x - 2) + 4(x - 2) = (x - 2)(x^2 + 4)$
 :::step Solve each factor.
 $x = 2$, $\;x^2 = -4 \Rightarrow x = \pm 2j$
 :::answer $\ans{2, \; 2j, \; -2j}$. The complex roots come as a conjugate pair, as they must with real coefficients.
+:::remember **Real coefficients → complex roots in pairs.**
 ```
 
 ```example Worked example 2: sum and product of roots
 For $2x^3 - 6x^2 + 5x - 4 = 0$, find the sum and the product of the roots.
 :::given $\given{a = 2, b = -6, c = 5, d = -4}$
 :::find sum and product
+:::idea The roots hide in the coefficients.
 :::step Sum $= -\dfrac{b}{a}$.
 $\dfrac{6}{2} = 3$
 :::step Product $= -\dfrac{d}{a}$.
 $\dfrac{4}{2} = 2$
 :::answer $\ans{\text{sum } 3, \; \text{product } 2}$
+:::remember **Sum −b/a, product −d/a (cubic).**
 ```
 
 ```example Worked example 3: counting roots in an interval
 How many roots does $p(x) = x^3 - 6x + 2$ have in $(0, 1)$?
 :::given $\given{p(0) = 2, \; p(1) = 1 - 6 + 2 = -3}$
 :::find the number of roots
+:::idea Plus at one end, minus at the other: it must have crossed.
 :::step Opposite signs: at least one root.
 at least 1
 :::step $p''(x) = 3x^2 - 6 < 0$ for $0 < x < 1$, so $p$ only falls there.
 it crosses zero once
 :::answer $\ans{\text{exactly one root in } (0, 1)}$
+:::remember **Always falling → only once.**
 ```
 
 ```example Worked example 4: complex coefficients
 $p(z) = z^2 + (1 + j)z + 1$. Can both roots be real?
 :::given the sum of the roots is $-(1 + j)$
 :::find whether both can be real
+:::idea Two real numbers cannot add up to a complex one.
 :::step Two real numbers always add up to a real number.
 but $-(1 + j)$ is not real
 :::answer $\ans{\text{No, the roots cannot all be real}}$. With complex coefficients the conjugate-pair rule does **not** apply.
+:::remember **Pairs only with real coefficients.**
 ```
 
 ## Simultaneous equations
@@ -1978,22 +2138,26 @@ but $-(1 + j)$ is not real
 Solve $x + y = 5$ and $x^2 + y^2 = 13$.
 :::given $\given{y = 5 - x}$
 :::find $\find{x, y}$
+:::idea Take one letter from the easy equation into the other.
 :::step Substitute.
 $x^2 + (5 - x)^2 = 13 \Rightarrow 2x^2 - 10x + 12 = 0$
 :::step Divide by 2 and factor.
 $(x - 2)(x - 3) = 0$
 :::answer $\ans{(2, 3) \text{ or } (3, 2)}$. Both give $x + y = 5$ and $4 + 9 = 13$.
+:::remember **x + y and x² + y² → a quadratic.**
 ```
 
 ```example Worked example 6: a hidden square
 Solve $y^2 - 4y + 4 = x$ and $\sqrt x + y = 6$, with $y \ge 2$.
 :::given $\given{y^2 - 4y + 4 = (y - 2)^2}$
 :::find $\find{x, y}$
+:::idea See the square before you calculate.
 :::step So $\sqrt x = |y - 2| = y - 2$ (as $y \ge 2$).
 $(y - 2) + y = 6$
 :::step Solve.
 $y = 4$, $\sqrt x = 2$, $x = 4$
 :::answer $\ans{x = 4, \; y = 4}$
+:::remember **√(a²) = |a|.**
 ```
 
 ## Circles
@@ -2009,18 +2173,22 @@ $y = 4$, $\sqrt x = 2$, $x = 4$
 The circles $x^2 + y^2 = 4$ and $(x - 3)^2 + y^2 = r^2$ cut orthogonally. Find $r$.
 :::given centres $(0, 0)$ and $(3, 0)$, so $d = 3$; $r_1 = 2$
 :::find $\find{r}$
+:::idea At a right angle the two radii and the line between the centres make a Pythagoras triangle.
 :::step Orthogonal: $d^2 = r_1^2 + r^2$.
 $9 = 4 + r^2$
 :::answer $\ans{r = \sqrt5}$
+:::remember **d² = r₁² + r₂².**
 ```
 
 ```example Worked example 8: the line through the meeting points
 Find the line through the meeting points of $x^2 + y^2 = 1$ and $(x - 1)^2 + y^2 = 1$.
 :::given two circles of radius 1
 :::find the common line
+:::idea Take one from the other, and the squares go away.
 :::step Expand the second: $x^2 - 2x + 1 + y^2 = 1$. Subtract the first.
 $-2x + 1 = 0$
 :::answer $\ans{x = \tfrac12}$. Both meeting points lie on it: $\left(\tfrac12, \pm\tfrac{\sqrt3}{2}\right)$.
+:::remember **Circle − circle = the common line.**
 ```
 
 ```remember
@@ -2131,56 +2299,68 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 A fair die is rolled. Find the probability of getting a number greater than 4.
 :::given 6 equally likely outcomes $\{1, 2, 3, 4, 5, 6\}$
 :::find $P(\text{number} > 4)$
+:::idea Count the good ones and divide by all.
 :::step Favourable outcomes.
 $\{5, 6\}$, that is 2 outcomes
 :::answer $\ans{P = \dfrac{2}{6} = \dfrac13}$
+:::remember **Only when all are equally likely.**
 ```
 
 ```example Worked example 2: two dice
 Two fair dice are rolled. Find the probability that the sum is 7.
 :::given $6 \times 6 = 36$ equally likely ordered pairs
 :::find $P(\text{sum} = 7)$
+:::idea Two dice are two different things: 36 pairs.
 :::step Pairs with sum 7.
 $(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)$: 6 pairs
 :::answer $\ans{P = \dfrac{6}{36} = \dfrac16}$
+:::remember **Sum 7: 6 pairs, the most of all.**
 ```
 
 ```example Worked example 3: complement ("at least one")
 A fair coin is tossed 4 times. Find the probability of at least one head.
 :::given $2^4 = 16$ outcomes, only one of them (TTTT) has no head
 :::find $P(\text{at least one head})$
+:::idea "At least one" has many cases, "none" has only one.
 :::step Use the complement.
 $P(\text{no head}) = \dfrac{1}{16}$
 :::answer $\ans{P = 1 - \dfrac{1}{16} = \dfrac{15}{16}}$. "At least one" is almost always easier through "none".
+:::remember **1 − P(none).**
 ```
 
 ```example Worked example 4: a die that is not fair
 On a loaded die, the chance of face $n$ is proportional to $n$. Find the chance of an even face.
 :::given $P(n) = kn$ for $n = 1, \dots, 6$
 :::find $P(\text{even})$
+:::idea The shares are 1 to 6, 21 in all.
 :::step All probabilities add up to 1.
 $k(1 + 2 + \dots + 6) = 21k = 1$, so $k = \dfrac1{21}$
 :::step Add the even faces.
 $\dfrac{2 + 4 + 6}{21} = \dfrac{12}{21}$
 :::answer $\ans{P(\text{even}) = \dfrac47}$
+:::remember **First make the total 1.**
 ```
 
 ```example Worked example 5: choosing a committee
 From 5 men and 4 women, 3 people are chosen at random. Find the probability that exactly 2 are women.
 :::given total ways $\binom{9}{3} = 84$
 :::find $P(\text{exactly 2 women})$
+:::idea Choose the women, choose the men, multiply.
 :::step Choose 2 of the 4 women and 1 of the 5 men.
 $\binom42 \times \binom51 = 6 \times 5 = 30$
 :::answer $\ans{P = \dfrac{30}{84} = \dfrac{5}{14}}$
+:::remember **C(4,2)·C(5,1)/C(9,3).**
 ```
 
 ```example Worked example 6: the birthday type question
 Four people are in a room. Each was born on one of the 7 days of the week, all days equally likely. Find the probability that at least two share the same day.
 :::given $7^4$ equally likely ways to give each person a day
 :::find $P(\text{at least two share})$
+:::idea It is easier to count when all are different.
 :::step Count the ways with all days different: $7 \times 6 \times 5 \times 4$.
 $P(\text{all different}) = \dfrac{840}{2401} \approx 0.35$
 :::answer $\ans{P(\text{at least two share}) \approx 1 - 0.35 = 0.65}$
+:::remember **1 − 7·6·5·4/7⁴.**
 ```
 
 ```remember
@@ -2231,40 +2411,48 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 A bag has 5 red and 3 green balls. Two balls are drawn one after the other without putting back. Find the probability that both are red.
 :::given first draw from 8 balls, second draw from the 7 that are left
 :::find $P(\text{red, red})$
+:::idea After the first ball the bag has changed.
 :::step First red.
 $\dfrac58$
 :::step Second red, given the first was red (4 red of 7 left).
 $\dfrac47$
 :::answer $\ans{P = \dfrac58 \times \dfrac47 = \dfrac{5}{14}}$
+:::remember **P(A)·P(B after A).**
 ```
 
 ```example Worked example 2: a condition that changes the count
 Two dice are rolled and the sum is 8. Find the probability that one of them shows 6.
 :::given the pairs with sum 8: $(2,6), (3,5), (4,4), (5,3), (6,2)$, 5 pairs
 :::find $P(\text{a } 6 \mid \text{sum} = 8)$
+:::idea With what you already know the world is smaller.
 :::step Pairs with a 6 among these.
 $(2,6), (6,2)$
 :::answer $\ans{P = \dfrac25}$. The condition makes the 5 pairs our new sample space.
+:::remember **Count only within the condition.**
 ```
 
 ```example Worked example 3: is it independent?
 For two switches, $P(A \text{ works}) = 0.6$, $P(B \text{ works}) = 0.5$ and $P(\text{both work}) = 0.3$. Are they independent?
 :::given $P(A)P(B) = 0.6 \times 0.5 = 0.3$
 :::find whether $P(A \cap B) = P(A)P(B)$
+:::idea Independent: one tells nothing about the other.
 :::step Compare.
 $0.3 = 0.3$
 :::answer $\ans{\text{Yes, independent}}$. If the product had not matched, they would be dependent.
+:::remember **P(both) = P(A)·P(B).**
 ```
 
 ```example Worked example 4: taking turns (a geometric series)
 A and B take turns to toss a fair coin, A first. Whoever gets the first head wins. Find the chance that A wins.
 :::given each toss gives a head with $p = \tfrac12$
 :::find $P(\text{A wins})$
+:::idea A wins now, or both miss and it starts again.
 :::step A wins on toss 1, 3, 5, ... Each round of two tails multiplies by $\tfrac14$.
 $P = \dfrac12 + \dfrac14\cdot\dfrac12 + \left(\dfrac14\right)^2\dfrac12 + \cdots$
 :::step Sum of a geometric series $\dfrac{a}{1 - r}$.
 $\dfrac{1/2}{1 - 1/4} = \dfrac23$
 :::answer $\ans{P(\text{A wins}) = \dfrac23}$. Short cut: $P = \dfrac{p}{1 - q^2}$ with $q = 1 - p$.
+:::remember **First player: p/(1 − q²).**
 ```
 
 ## Total probability and Bayes'' theorem
@@ -2280,20 +2468,24 @@ $\dfrac{1/2}{1 - 1/4} = \dfrac23$
 A box has 4 white and 6 black balls. One ball is taken out and thrown away without looking. Find the chance that the next ball is white.
 :::given the first ball is white with $\tfrac4{10}$, black with $\tfrac6{10}$
 :::find $P(\text{second white})$
+:::idea A ball you did not see changes nothing.
 :::step Total probability over the two cases.
 $\dfrac{4}{10}\cdot\dfrac39 + \dfrac{6}{10}\cdot\dfrac49 = \dfrac{12 + 24}{90}$
 :::answer $\ans{P = \dfrac{36}{90} = \dfrac25}$, the same as before. A ball we did not look at changes nothing.
+:::remember **Still 4 of 10.**
 ```
 
 ```example Worked example 6: Bayes with two machines
 Machine M1 makes 60% of the bulbs and 2% of its bulbs are faulty. Machine M2 makes 40% and 5% of its bulbs are faulty. A bulb is found faulty. Find the chance that M2 made it.
 :::given $P(M_1) = 0.6$, $P(F \mid M_1) = 0.02$, $P(M_2) = 0.4$, $P(F \mid M_2) = 0.05$
 :::find $P(M_2 \mid F)$
+:::idea Take 1000 bulbs: 12 bad ones from M1, 20 from M2. So 20 of 32.
 :::step Total probability of a faulty bulb.
 $P(F) = 0.6(0.02) + 0.4(0.05) = 0.012 + 0.020 = 0.032$
 :::step Bayes.
 $P(M_2 \mid F) = \dfrac{0.020}{0.032}$
 :::answer $\ans{P(M_2 \mid F) = 0.625}$
+:::remember **Bayes = this way ÷ all ways.**
 ```
 
 ```remember
@@ -2356,17 +2548,20 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 $X$ is the score on one fair die. Find $E[X]$ and $\operatorname{Var}(X)$.
 :::given $p_i = \tfrac16$ for $x = 1, \dots, 6$
 :::find $E[X]$, $\operatorname{Var}(X)$
+:::idea The mean is the balance point; the variance tells how wide it is spread.
 :::step Mean.
 $E[X] = \dfrac{1 + 2 + \dots + 6}{6} = \dfrac{21}{6} = 3.5$
 :::step Mean square.
 $E[X^2] = \dfrac{1 + 4 + 9 + 16 + 25 + 36}{6} = \dfrac{91}{6}$
 :::answer $\ans{\operatorname{Var}(X) = \dfrac{91}{6} - 3.5^2 = \dfrac{35}{12} \approx 2.92}$
+:::remember **Var = E[X²] − (E[X])².**
 ```
 
 ```example Worked example 2: a constant in a pdf
 $f(x) = kx$ for $0 < x < 2$, and 0 otherwise. Find $k$, $E[X]$ and $P(X < 1)$.
 :::given total area must be 1
 :::find $k$, $E[X]$, $P(X < 1)$
+:::idea The whole area is 1, and this gives k.
 :::step Area.
 $\displaystyle\int_0^2 kx\,dx = 2k = 1 \Rightarrow k = \tfrac12$
 :::step Mean.
@@ -2374,24 +2569,29 @@ $E[X] = \displaystyle\int_0^2 x\cdot\tfrac{x}{2}\,dx = \dfrac{8}{6} = \dfrac43$
 :::step Probability.
 $P(X < 1) = \displaystyle\int_0^1 \tfrac{x}{2}\,dx = \tfrac14$
 :::answer $\ans{k = \tfrac12, \; E[X] = \tfrac43, \; P(X < 1) = \tfrac14}$
+:::remember **∫f = 1 first.**
 ```
 
 ```example Worked example 3: rms of a random signal
 A noise voltage is uniform between $-2$ V and $+2$ V. Find its rms value.
 :::given $f(v) = \tfrac14$ on $(-2, 2)$, mean 0
 :::find $\sqrt{E[V^2]}$
+:::idea With mean 0 the rms is the standard deviation.
 :::step Mean square.
 $E[V^2] = \displaystyle\int_{-2}^{2} v^2 \cdot \tfrac14\,dv = \tfrac14 \cdot \dfrac{16}{3} = \dfrac43$
 :::answer $\ans{\text{rms} = \sqrt{4/3} = \dfrac{2}{\sqrt3} \approx 1.155 \text{ V}}$. In general, uniform on $(-a, a)$ has rms $\dfrac{a}{\sqrt3}$.
+:::remember **Uniform ±a: a/√3.**
 ```
 
 ```example Worked example 4: a mean that comes in pieces
 A bus comes every 10 minutes. You arrive at a random time. Find your expected wait.
 :::given arrival uniform over the 10 minutes, wait $= 10 - t$
 :::find $E[\text{wait}]$
+:::idea Sometimes just missed, sometimes just right: the middle.
 :::step The wait is uniform between 0 and 10.
 $E = \dfrac{0 + 10}{2}$
 :::answer $\ans{5 \text{ minutes}}$. If part of a cycle gives no wait at all, split the cycle: $E = \sum P(\text{part}) \times (\text{average wait in that part})$.
+:::remember **Half the interval.**
 ```
 
 ## A function of a random variable
@@ -2406,11 +2606,13 @@ $E = \dfrac{0 + 10}{2}$
 $X$ is uniform on $(0, 1)$ and $Y = \sqrt{X}$. Find the pdf of $Y$.
 :::given $F_X(x) = x$ on $(0, 1)$
 :::find $f_Y(y)$
+:::idea Go through the CDF: when is √X below y?
 :::step CDF of $Y$ for $0 < y < 1$.
 $F_Y(y) = P(\sqrt X \le y) = P(X \le y^2) = y^2$
 :::step Differentiate.
 $f_Y(y) = 2y$
 :::answer $\ans{f_Y(y) = 2y, \; 0 < y < 1}$. Check: $\int_0^1 2y\,dy = 1$.
+:::remember **CDF first, then differentiate.**
 ```
 
 ## Two random variables together
@@ -2427,20 +2629,24 @@ $f_Y(y) = 2y$
 $P(X = 0, Y = 0) = 0.1$, $P(X = 0, Y = 1) = 0.3$, $P(X = 1, Y = 0) = 0.2$, $P(X = 1, Y = 1) = 0.4$. Find $E[Y \mid X = 1]$.
 :::given the row $X = 1$: $0.2$ and $0.4$
 :::find $E[Y \mid X = 1]$
+:::idea Take only the row X = 1 and make it 1 in total.
 :::step Marginal.
 $P(X = 1) = 0.2 + 0.4 = 0.6$
 :::step Conditional chance of $Y = 1$.
 $P(Y = 1 \mid X = 1) = \dfrac{0.4}{0.6} = \dfrac23$
 :::answer $\ans{E[Y \mid X = 1] = 0 \cdot \tfrac13 + 1 \cdot \tfrac23 = \tfrac23}$
+:::remember **Divide by the row''s sum.**
 ```
 
 ```example Worked example 7: minimising a mean square
 $E[X^2] = 5$, $E[Y^2] = 4$, $E[XY] = 2$. Find $\alpha$ that makes $E[(X - \alpha Y)^2]$ smallest.
 :::given $E[(X - \alpha Y)^2] = E[X^2] - 2\alpha E[XY] + \alpha^2 E[Y^2] = 5 - 4\alpha + 4\alpha^2$
 :::find the minimising $\alpha$
+:::idea A parabola in α; look for its lowest point.
 :::step Set the derivative with respect to $\alpha$ to 0.
 $-4 + 8\alpha = 0$
 :::answer $\ans{\alpha = \tfrac12}$, which is $\dfrac{E[XY]}{E[Y^2]} = \dfrac24$.
+:::remember **α = E[XY]/E[Y²].**
 ```
 
 ```remember
@@ -2491,27 +2697,33 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 A fair die is rolled 4 times. Find the probability of exactly two sixes.
 :::given $n = 4$, $p = \tfrac16$, $q = \tfrac56$
 :::find $P(X = 2)$
+:::idea One order with two sixes, times the number of such orders.
 :::step Formula.
 $\dbinom42\left(\tfrac16\right)^2\left(\tfrac56\right)^2 = 6 \cdot \dfrac{1}{36}\cdot\dfrac{25}{36}$
 :::answer $\ans{P = \dfrac{150}{1296} \approx 0.116}$
+:::remember **C(n, k) pᵏ q^(n−k).**
 ```
 
 ```example Worked example 2: two or more faulty items
 Each fuse is faulty with probability 0.1. In a pack of 10, find the probability of two or more faulty fuses.
 :::given $n = 10$, $p = 0.1$, $q = 0.9$
 :::find $P(X \ge 2)$
+:::idea "Two or more" is everything but 0 and 1.
 :::step Zero and one faulty.
 $P(0) = 0.9^{10} \approx 0.349$, $\quad P(1) = 10(0.1)(0.9)^9 \approx 0.387$
 :::answer $\ans{P(X \ge 2) \approx 1 - 0.349 - 0.387 = 0.264}$
+:::remember **1 − P(0) − P(1).**
 ```
 
 ```example Worked example 3: a difference that cannot happen
 A fair coin is tossed 6 times. Find the probability that heads $-$ tails $= 3$.
 :::given heads $+$ tails $= 6$
 :::find $P(\text{heads} - \text{tails} = 3)$
+:::idea First ask whether it can happen at all.
 :::step Add the two equations: $2(\text{heads}) = 9$.
 heads $= 4.5$, not a whole number
 :::answer $\ans{P = 0}$
+:::remember **n even → difference even.**
 ```
 
 ## Geometric distribution
@@ -2531,16 +2743,20 @@ heads $= 4.5$, not a whole number
 A switch works on each try with probability 0.2. On average, how many tries are needed until it first works?
 :::given $p = 0.2$
 :::find $E[X]$
+:::idea It works one time in five, so about five tries.
 :::answer $\ans{E[X] = \dfrac{1}{0.2} = 5 \text{ tries}}$
+:::remember **Mean = 1/p.**
 ```
 
 ```example Worked example 5: from the mean back to a chance
 The expected number of tosses for the first head of a coin is 5. Find the chance that the first head comes on the third toss.
 :::given $\dfrac1p = 5$, so $p = 0.2$, $q = 0.8$
 :::find $P(X = 3)$
+:::idea First get p from the mean.
 :::step Two tails, then a head.
 $q^2p = 0.64 \times 0.2$
 :::answer $\ans{P(X = 3) = 0.128}$
+:::remember **qqp: miss, miss, hit.**
 ```
 
 ## Poisson distribution
@@ -2560,9 +2776,11 @@ $q^2p = 0.64 \times 0.2$
 1% of resistors are faulty. Find the chance of at least one faulty resistor in a box of 200 (use Poisson).
 :::given $\lambda = np = 200 \times 0.01 = 2$
 :::find $P(X \ge 1)$
+:::idea Many tries, small chance: Poisson.
 :::step None faulty.
 $P(0) = e^{-2} \approx 0.135$
 :::answer $\ans{P(X \ge 1) \approx 0.865}$
+:::remember **λ = np; P(none) = e^(−λ).**
 ```
 
 ```remember
@@ -2607,29 +2825,35 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 $X$ is uniform on $(-2, 6)$. Find $P(X > 1)$ and $E[X]$.
 :::given length of the interval $= 8$
 :::find $P(X > 1)$, $E[X]$
+:::idea The chance is only a length.
 :::step The piece from 1 to 6 has length 5.
 $P(X > 1) = \dfrac58$
 :::answer $\ans{P(X > 1) = 0.625, \; E[X] = \dfrac{-2 + 6}{2} = 2}$
+:::remember **Part ÷ whole.**
 ```
 
 ```example Worked example 2: the larger of two uniforms
 $X$ and $Y$ are independent and uniform on $(0, 2)$. Find $P(\max(X, Y) < 1.5)$.
 :::given $P(X < 1.5) = \dfrac{1.5}{2} = 0.75$, the same for $Y$
 :::find $P(\max < 1.5)$
+:::idea The larger is below only when both are.
 :::step The larger is below 1.5 only if both are.
 $0.75 \times 0.75$
 :::answer $\ans{P = 0.5625 = \tfrac{9}{16}}$
+:::remember **Multiply.**
 ```
 
 ```example Worked example 3: a pdf built from pieces
 $f(x) = 0.3$ for $0 < x < 2$ and $0.1$ for $2 < x < 6$ (0 elsewhere). Check it is a pdf and find $P(1 < X < 4)$.
 :::given two flat pieces
 :::find total area, then $P(1 < X < 4)$
+:::idea Areas of boxes.
 :::step Total area.
 $0.3 \times 2 + 0.1 \times 4 = 0.6 + 0.4 = 1$ (so it is a pdf)
 :::step Area from 1 to 4.
 $0.3 \times 1 + 0.1 \times 2 = 0.3 + 0.2$
 :::answer $\ans{P(1 < X < 4) = 0.5}$
+:::remember **Total must be 1.**
 ```
 
 ## Exponential distribution
@@ -2647,18 +2871,22 @@ $0.3 \times 1 + 0.1 \times 2 = 0.3 + 0.2$
 The life (in years) of a fan motor is exponential with mean 4 years. Find the chance that it lasts more than 2 years.
 :::given $\lambda = \dfrac14$
 :::find $P(X > 2)$
+:::idea Wear without memory.
 :::answer $\ans{P(X > 2) = e^{-2/4} = e^{-0.5} \approx 0.607}$
+:::remember **P(X > t) = e^(−t/mean).**
 ```
 
 ```example Worked example 5: a two-sided density
 $f(x) = a e^{-3|x|}$ for all $x$. Find $a$ and $P(X > 1)$.
 :::given area of each side $= \dfrac{a}{3}$
 :::find $a$, $P(X > 1)$
+:::idea Two equal halves; find the area of one.
 :::step Total area $= \dfrac{2a}{3} = 1$.
 $a = \dfrac32$
 :::step Right tail.
 $\displaystyle\int_1^\infty \tfrac32 e^{-3x}dx = \tfrac12 e^{-3}$
 :::answer $\ans{a = 1.5, \; P(X > 1) = \tfrac12 e^{-3} \approx 0.025}$
+:::remember **a = 3/2; each side has ½.**
 ```
 
 ## Normal (Gaussian) distribution
@@ -2676,9 +2904,11 @@ $\displaystyle\int_1^\infty \tfrac32 e^{-3x}dx = \tfrac12 e^{-3}$
 Resistor values are normal with mean 100 $\Omega$ and standard deviation 2 $\Omega$. About what fraction lies between 96 and 104 $\Omega$?
 :::given $\mu = 100$, $\sigma = 2$
 :::find $P(96 < X < 104)$
+:::idea How many standard deviations away?
 :::step 96 and 104 are $2\sigma$ below and above the mean.
 $z = \pm 2$
 :::answer $\ans{\text{about } 95\%}$
+:::remember **1σ: 68 %, 2σ: 95 %, 3σ: 99.7 %.**
 ```
 
 ```remember
@@ -2723,11 +2953,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Find the mean, median and mode of 4, 7, 2, 7, 9, 3.
 :::given sorted data: 2, 3, 4, 7, 7, 9 ($n = 6$)
 :::find mean, median, mode
+:::idea Put them in a row first.
 :::step Mean.
 $\dfrac{32}{6} \approx 5.33$
 :::step Median: average of the 3rd and 4th values.
 $\dfrac{4 + 7}{2} = 5.5$
 :::answer $\ans{\text{mean} \approx 5.33, \; \text{median} = 5.5, \; \text{mode} = 7}$
+:::remember **Median: middle one; even number → mean of the middle two.**
 ```
 
 ## Spread: variance and standard deviation
@@ -2743,18 +2975,22 @@ $\dfrac{4 + 7}{2} = 5.5$
 Find the standard deviation of 2, 4, 6, 8.
 :::given $\bar x = 5$
 :::find $\sigma$
+:::idea How far is each one from the middle? Square, average, root.
 :::step Squares of the differences from the mean.
 $9 + 1 + 1 + 9 = 20$
 :::answer $\ans{\sigma^2 = \dfrac{20}{4} = 5, \; \sigma = \sqrt5 \approx 2.24}$
+:::remember **Of the whole data: divide by n.**
 ```
 
 ```example Worked example 3: stacking independent pieces
 A stack has 50 independent plates. Each is 2 mm thick on average with variance 0.01 mm$^2$. Find the mean and standard deviation of the stack height.
 :::given 50 independent parts, each with mean 2 and variance 0.01
 :::find mean and $\sigma$ of the total
+:::idea Lengths add, and so do the variances, never the sigmas.
 :::step Means add and variances add.
 mean $= 100$ mm, $\quad$ variance $= 50 \times 0.01 = 0.5$
 :::answer $\ans{\text{mean} = 100 \text{ mm}, \; \sigma = \sqrt{0.5} \approx 0.71 \text{ mm}}$
+:::remember **σ_total = σ√n.**
 ```
 
 ## Estimating from a sample
@@ -2776,9 +3012,11 @@ mean $= 100$ mm, $\quad$ variance $= 50 \times 0.01 = 0.5$
 Noise samples have true mean 0 and variance $\sigma^2$. From 100 samples we compute $A = \dfrac{1}{100}\sum x_i^2$ and $B = \dfrac{1}{99}\sum x_i^2$. Which is unbiased?
 :::given $E[x_i^2] = \sigma^2$ because the mean is 0
 :::find $E[A]$ and $E[B]$
+:::idea The n − 1 is only there because we usually must guess the mean.
 :::step Expectation of a sum.
 $E\left[\sum x_i^2\right] = 100\sigma^2$
 :::answer $\ans{E[A] = \sigma^2 \text{ (unbiased)}, \; E[B] = \tfrac{100}{99}\sigma^2}$. The $n - 1$ rule is only for when the mean is estimated from the same data.
+:::remember **True mean known → n.**
 ```
 
 ## Correlation and regression
@@ -2795,9 +3033,11 @@ $E\left[\sum x_i^2\right] = 100\sigma^2$
 The regression slopes are $b_{yx} = 0.8$ and $b_{xy} = 0.45$. Find $r$.
 :::given both slopes are positive
 :::find $r$
+:::idea r is the geometric mean of the two slopes.
 :::step $r^2 = 0.8 \times 0.45$.
 $r^2 = 0.36$
 :::answer $\ans{r = +0.6}$ (positive, like the slopes).
+:::remember **r² = b_yx·b_xy, sign of the slopes.**
 ```
 
 ```remember
@@ -2899,11 +3139,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Find $\nabla\phi$ for $\phi = x^2y + yz^3$ at $(1, 2, 1)$.
 :::given $\phi = x^2y + yz^3$
 :::find $\nabla\phi$ at $(1, 2, 1)$
+:::idea How steep in x, in y, in z: together an arrow uphill.
 :::step Partial derivatives.
 $\phi_x = 2xy$, $\quad \phi_y = x^2 + z^3$, $\quad \phi_z = 3yz^2$
 :::step Put in $(1, 2, 1)$.
 $\phi_x = 4$, $\quad \phi_y = 1 + 1 = 2$, $\quad \phi_z = 6$
 :::answer $\ans{\nabla\phi = 4\mathbf i + 2\mathbf j + 6\mathbf k}$
+:::remember **∇φ = (φ_x, φ_y, φ_z).**
 ```
 
 ## Directional derivative
@@ -2919,53 +3161,63 @@ $\phi_x = 4$, $\quad \phi_y = 1 + 1 = 2$, $\quad \phi_z = 6$
 Find the directional derivative of $\phi = x^2 + y^2 + z^2$ at $(1, 1, 1)$ in the direction of $\mathbf i + 2\mathbf j + 2\mathbf k$.
 :::given $\nabla\phi = 2x\mathbf i + 2y\mathbf j + 2z\mathbf k = (2, 2, 2)$ at the point
 :::find $\nabla\phi \cdot \hat{\mathbf a}$
+:::idea Walk not straight uphill but in another direction: only its share counts.
 :::step Make the direction a unit vector.
 $|\mathbf a| = \sqrt{1 + 4 + 4} = 3$, $\quad \hat{\mathbf a} = \tfrac13(1, 2, 2)$
 :::step Dot product.
 $\tfrac13(2 \cdot 1 + 2 \cdot 2 + 2 \cdot 2) = \tfrac{10}{3}$
 :::answer $\ans{\tfrac{10}{3} \approx 3.33}$
+:::remember **∇φ · unit vector.** Divide by the length!
 ```
 
 ```example Worked example 3: the fastest climb
 For $\phi = xy + yz + zx$ at $(1, 2, 3)$, find the direction of fastest increase and the maximum rate of change.
 :::given $\nabla\phi = (y + z)\mathbf i + (x + z)\mathbf j + (x + y)\mathbf k$
 :::find direction and $|\nabla\phi|$
+:::idea The arrow itself shows the steepest way; its length is the steepness.
 :::step Put in the point.
 $\nabla\phi = 5\mathbf i + 4\mathbf j + 3\mathbf k$
 :::step Its length.
 $|\nabla\phi| = \sqrt{25 + 16 + 9} = \sqrt{50} = 5\sqrt2$
 :::answer $\ans{\text{direction } 5\mathbf i + 4\mathbf j + 3\mathbf k, \text{ maximum rate } 5\sqrt2 \approx 7.07}$
+:::remember **Maximum rate = |∇φ|.**
 ```
 
 ```example Worked example 4: towards a point (two variables)
 Find the rate of change of $f(x, y) = x^2 + 3y$ at $(1, 1)$ in the direction towards the point $(4, 5)$.
 :::given $\nabla f = (2x, 3) = (2, 3)$ at $(1, 1)$
 :::find $\nabla f \cdot \hat{\mathbf a}$
+:::idea First the direction: end minus start.
 :::step Direction from $(1, 1)$ to $(4, 5)$.
 $\mathbf a = (3, 4)$, $\quad |\mathbf a| = 5$, $\quad \hat{\mathbf a} = (0.6, 0.8)$
 :::step Dot product.
 $2(0.6) + 3(0.8) = 1.2 + 2.4$
 :::answer $\ans{3.6}$
+:::remember **3, 4 → length 5.**
 ```
 
 ```example Worked example 5: logs, split first
 Find the directional derivative of $\phi = \ln(x^2y^3z)$ at $(1, 1, 1)$ along $\mathbf i + 2\mathbf j + 2\mathbf k$.
 :::given $\phi = 2\ln x + 3\ln y + \ln z$ (split the log first)
 :::find $\nabla\phi \cdot \hat{\mathbf a}$
+:::idea Break up the log, and it is easy.
 :::step Gradient.
 $\nabla\phi = \left(\tfrac2x, \tfrac3y, \tfrac1z\right) = (2, 3, 1)$ at $(1, 1, 1)$
 :::step Unit direction $\tfrac13(1, 2, 2)$.
 $\tfrac13(2 + 6 + 2)$
 :::answer $\ans{\tfrac{10}{3}}$
+:::remember **ln(x²y³z) = 2 ln x + 3 ln y + ln z.**
 ```
 
 ```example Worked example 6: unit normal to a surface
 Find the unit normal to the sphere $x^2 + y^2 + z^2 = 9$ at $(1, 2, 2)$.
 :::given $\phi = x^2 + y^2 + z^2$, $\nabla\phi = (2x, 2y, 2z)$
 :::find $\nabla\phi / |\nabla\phi|$
+:::idea The gradient stands at right angles on the surface.
 :::step At the point.
 $\nabla\phi = (2, 4, 4)$, $\quad |\nabla\phi| = \sqrt{4 + 16 + 16} = 6$
 :::answer $\ans{\hat{\mathbf n} = \tfrac13(\mathbf i + 2\mathbf j + 2\mathbf k)}$, which points straight out from the centre, as it should.
+:::remember **n = ∇φ/|∇φ|.**
 ```
 
 ```remember
@@ -3017,36 +3269,44 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Find $\nabla\cdot\mathbf F$ for $\mathbf F = x^2y\,\mathbf i + yz\,\mathbf j + xz^2\,\mathbf k$ at $(1, 1, 1)$.
 :::given $F_1 = x^2y$, $F_2 = yz$, $F_3 = xz^2$
 :::find $\nabla\cdot\mathbf F$ at $(1, 1, 1)$
+:::idea Does more flow out of a small box than in?
 :::step Differentiate each component by its own variable.
 $\dfrac{\partial F_1}{\partial x} = 2xy$, $\quad \dfrac{\partial F_2}{\partial y} = z$, $\quad \dfrac{\partial F_3}{\partial z} = 2xz$
 :::answer $\ans{2 + 1 + 2 = 5}$
+:::remember **Each part by its own letter, then add.** A number.
 ```
 
 ```example Worked example 2: terms that cancel
 Find $\nabla\cdot\mathbf F$ for $\mathbf F = (x\sin y)\,\mathbf i + (\cos y)\,\mathbf j + z^3\,\mathbf k$.
 :::given $F_1 = x\sin y$, $F_2 = \cos y$, $F_3 = z^3$
 :::find $\nabla\cdot\mathbf F$
+:::idea The same; look for things that cancel.
 :::step Each part.
 $\dfrac{\partial F_1}{\partial x} = \sin y$, $\quad \dfrac{\partial F_2}{\partial y} = -\sin y$, $\quad \dfrac{\partial F_3}{\partial z} = 3z^2$
 :::answer $\ans{\nabla\cdot\mathbf F = 3z^2}$. The first two cancel; GATE likes fields built this way.
+:::remember **sin y − sin y.**
 ```
 
 ```example Worked example 3: divergence of a product
 $\mathbf A = x\mathbf i + y\mathbf j + z\mathbf k$ and $u = x^2 + y^2 + z^2$. Find $\nabla\cdot(u\mathbf A)$ at $(1, 1, 1)$.
 :::given $\nabla\cdot\mathbf A = 3$, $\nabla u = (2x, 2y, 2z)$
 :::find $\nabla\cdot(u\mathbf A) = u\,\nabla\cdot\mathbf A + \mathbf A\cdot\nabla u$
+:::idea A product rule here too.
 :::step First term.
 $u\,\nabla\cdot\mathbf A = 3 \times 3 = 9$
 :::step Second term.
 $\mathbf A\cdot\nabla u = 2x^2 + 2y^2 + 2z^2 = 6$
 :::answer $\ans{15}$. Direct check: $u\mathbf A = (xu, yu, zu)$ and $\sum \partial(xu)/\partial x = 3u + 2u = 5u = 15$.
+:::remember **u ∇·A + A·∇u.**
 ```
 
 ```example Worked example 4: making a field solenoidal
 Find $a$ so that $\mathbf F = (x + 3y)\,\mathbf i + (y - 2z)\,\mathbf j + (x + az)\,\mathbf k$ is solenoidal.
 :::given $\nabla\cdot\mathbf F = 1 + 1 + a$
 :::find $a$ with $\nabla\cdot\mathbf F = 0$
+:::idea No source and no drain.
 :::answer $\ans{a = -2}$
+:::remember **Solenoidal: ∇·F = 0.**
 ```
 
 ## Curl
@@ -3068,18 +3328,22 @@ Find $a$ so that $\mathbf F = (x + 3y)\,\mathbf i + (y - 2z)\,\mathbf j + (x + a
 Find $\nabla\times\mathbf F$ for $\mathbf F = yz\,\mathbf i + zx\,\mathbf j + xy\,\mathbf k$. Find a potential if one exists.
 :::given $F_1 = yz$, $F_2 = zx$, $F_3 = xy$
 :::find $\nabla\times\mathbf F$
+:::idea Put in a small wheel: does it turn?
 :::step The three components.
 $\mathbf i: x - x = 0$, $\quad \mathbf j: y - y = 0$, $\quad \mathbf k: z - z = 0$
 :::answer $\ans{\nabla\times\mathbf F = \mathbf 0}$, so $\mathbf F$ is irrotational with potential $\phi = xyz$ (check: $\nabla(xyz) = (yz, zx, xy)$).
+:::remember **Curl 0 → a potential exists.**
 ```
 
 ```example Worked example 6: a field that swirls
 Find $\nabla\times\mathbf F$ for $\mathbf F = -y\,\mathbf i + x\,\mathbf j$.
 :::given $F_1 = -y$, $F_2 = x$, $F_3 = 0$
 :::find $\nabla\times\mathbf F$
+:::idea Water that is stirred in a bucket.
 :::step Only the $\mathbf k$ part survives.
 $\dfrac{\partial F_2}{\partial x} - \dfrac{\partial F_1}{\partial y} = 1 - (-1) = 2$
 :::answer $\ans{\nabla\times\mathbf F = 2\mathbf k}$. This field turns round the $z$-axis, like water in a bucket being stirred.
+:::remember **−y i + x j: curl 2k.**
 ```
 
 ```remember
@@ -3132,36 +3396,44 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Find $\int_C \mathbf F\cdot d\mathbf r$ for $\mathbf F = x\,\mathbf i + y\,\mathbf j$ along the straight line from $(0, 0)$ to $(1, 2)$.
 :::given $x = t$, $y = 2t$, $dx = dt$, $dy = 2\,dt$, $0 \le t \le 1$
 :::find $\int (x\,dx + y\,dy)$
+:::idea Add up the push along the path. Write everything with one letter t.
 :::step Put in the path.
 $t\,dt + 2t \cdot 2\,dt = 5t\,dt$
 :::answer $\ans{\displaystyle\int_0^1 5t\,dt = \tfrac52}$
+:::remember **x, y, dx, dy by t.**
 ```
 
 ```example Worked example 2: along an axis
 Find $\int_C \mathbf F\cdot d\mathbf r$ for $\mathbf F = (x^2 + y)\,\mathbf i + xz\,\mathbf j + y^2\,\mathbf k$ along the $x$-axis from $x = 0$ to $x = 3$.
 :::given on the $x$-axis $y = z = 0$, $dy = dz = 0$
 :::find $\int F_1\,dx$
+:::idea On the axis the others are zero.
 :::step Only the $\mathbf i$ part counts, with $y = 0$.
 $\displaystyle\int_0^3 x^2\,dx$
 :::answer $\ans{9}$. If $F_1$ itself had a factor $y$ or $z$, the whole integral would be 0.
+:::remember **y = z = 0, dy = dz = 0.**
 ```
 
 ```example Worked example 3: along a parabola
 Find $\int_C (y\,dx - x\,dy)$ along $y = x^2$ from $(0, 0)$ to $(1, 1)$.
 :::given $y = x^2$, $dy = 2x\,dx$
 :::find the integral in $x$
+:::idea The curve gives y and dy.
 :::step Put in the curve.
 $x^2\,dx - x(2x\,dx) = -x^2\,dx$
 :::answer $\ans{\displaystyle\int_0^1 -x^2\,dx = -\tfrac13}$
+:::remember **All in x.**
 ```
 
 ```example Worked example 4: round a circle
 Find $\oint_C (-y\,dx + x\,dy)$ counter-clockwise round the unit circle.
 :::given $x = \cos t$, $y = \sin t$, $dx = -\sin t\,dt$, $dy = \cos t\,dt$
 :::find $\int_0^{2\pi}(\dots)\,dt$
+:::idea Go round with cos and sin.
 :::step Put in.
 $-\sin t(-\sin t) + \cos t\cos t = \sin^2 t + \cos^2 t = 1$
 :::answer $\ans{\displaystyle\int_0^{2\pi} dt = 2\pi}$. This is twice the area of the circle; Lesson 5 explains why.
+:::remember **−y dx + x dy = 2 × area.**
 ```
 
 ## Conservative fields: the short cut
@@ -3178,27 +3450,33 @@ $-\sin t(-\sin t) + \cos t\cos t = \sin^2 t + \cos^2 t = 1$
 Evaluate $\displaystyle\int (2xy + z)\,dx + x^2\,dy + x\,dz$ from $(0, 0, 0)$ to $(1, 2, 3)$.
 :::given try $\phi = x^2y + xz$
 :::find $\phi(1, 2, 3) - \phi(0, 0, 0)$
+:::idea With a potential only the heights at start and end count.
 :::step Check the guess.
 $\phi_x = 2xy + z$, $\quad \phi_y = x^2$, $\quad \phi_z = x$. All three match.
 :::answer $\ans{\phi(1, 2, 3) = 2 + 3 = 5}$, whatever the path.
+:::remember **φ(end) − φ(start).**
 ```
 
 ```example Worked example 6: a gradient over a broken path
 $f = x^2 + yz$. Find $\int_C \nabla f\cdot d\mathbf r$ along the path $(1, 0, 0) \to (1, 1, 0) \to (2, 1, 0) \to (2, 1, 3)$.
 :::given a gradient field, so only the end points matter
 :::find $f(2, 1, 3) - f(1, 0, 0)$
+:::idea Whatever the way, only the ends.
 :::step End values.
 $f(2, 1, 3) = 4 + 3 = 7$, $\quad f(1, 0, 0) = 1$
 :::answer $\ans{6}$. The three pieces of the path never need to be done one by one.
+:::remember **∇f → f(B) − f(A).**
 ```
 
 ```example Worked example 7: a curve given in $t$
 Find $\int_C \mathbf F\cdot d\mathbf r$ for $\mathbf F = yz\,\mathbf i$ along $\mathbf r(t) = (t, t^2, t^3)$, $0 \le t \le 1$.
 :::given $x = t$, $y = t^2$, $z = t^3$, $dx = dt$
 :::find $\int yz\,dx$
+:::idea Put the curve in, and an easy integral is left.
 :::step Put in.
 $t^2 \cdot t^3\,dt = t^5\,dt$
 :::answer $\ans{\tfrac16}$
+:::remember **t²·t³ = t⁵.**
 ```
 
 ```remember
@@ -3254,52 +3532,64 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Find $\oiint_S \mathbf r\cdot d\mathbf S$ over the sphere of radius $a$ centred at the origin.
 :::given $\nabla\cdot\mathbf r = 3$
 :::find $\iiint 3\,dV$
+:::idea All that goes out through the skin was made inside.
 :::step Divergence theorem.
 $3 \times \tfrac43\pi a^3$
 :::answer $\ans{4\pi a^3}$. Direct check: on the sphere $\mathbf r\cdot\hat{\mathbf n} = a$, and the area is $4\pi a^2$, so the flux is $a \cdot 4\pi a^2$.
+:::remember **∮∮F·dS = ∭∇·F dV.** ∇·r = 3.
 ```
 
 ```example Worked example 2: a constant divergence in a cube
 Find $\iiint_V (\nabla\cdot\mathbf F)\,dV$ for $\mathbf F = 2x\,\mathbf i + 3y\,\mathbf j + z\,\mathbf k$ over the unit cube $0 \le x, y, z \le 1$.
 :::given $\nabla\cdot\mathbf F = 2 + 3 + 1 = 6$
 :::find $6 \times$ volume
+:::idea The same source everywhere: times volume.
 :::answer $\ans{6 \times 1 = 6}$
+:::remember **Constant divergence × volume.**
 ```
 
 ```example Worked example 3: zero divergence
 Find the flux of $\mathbf F = y^2\,\mathbf i + x^2\,\mathbf j + 4\,\mathbf k$ out of any closed surface.
 :::given $F_1$ has no $x$, $F_2$ has no $y$, $F_3$ has no $z$
 :::find $\nabla\cdot\mathbf F$
+:::idea No source inside: as much in as out.
 :::step Divergence.
 $0 + 0 + 0 = 0$
 :::answer $\ans{0}$, for a sphere, a cube or any other closed surface.
+:::remember **Divergence 0 → flux 0.**
 ```
 
 ```example Worked example 4: a divergence that changes
 Find $\oiint \mathbf F\cdot d\mathbf S$ for $\mathbf F = x^2\,\mathbf i + y^2\,\mathbf j + z^2\,\mathbf k$ over the unit cube $0 \le x, y, z \le 1$.
 :::given $\nabla\cdot\mathbf F = 2x + 2y + 2z$
 :::find $\iiint (2x + 2y + 2z)\,dV$
+:::idea It changes, so integrate, one term at a time.
 :::step One term at a time.
 $\displaystyle\iiint 2x\,dV = 2 \cdot \tfrac12 \cdot 1 \cdot 1 = 1$, and the same for $y$ and $z$
 :::answer $\ans{3}$
+:::remember **Each 2x gives 1 in the unit cube.**
 ```
 
 ```example Worked example 5: one face on its own
 For $\mathbf F = x\,\mathbf i + y\,\mathbf j + z\,\mathbf k$, find the flux through the top face $z = 1$ of the unit cube, and then the total flux out of the cube.
 :::given on the top face $\hat{\mathbf n} = \mathbf k$, $z = 1$, area 1
 :::find $\iint z\,dA$ on the top, and $\iiint 3\,dV$
+:::idea For one face only its own part counts.
 :::step Top face.
 $\mathbf F\cdot\mathbf k = z = 1$, so the flux $= 1 \times 1 = 1$
 :::step Whole cube.
 $\nabla\cdot\mathbf F = 3$, volume 1
 :::answer $\ans{1 \text{ through the top}, \; 3 \text{ in total}}$. The three faces through the origin give 0 (on $x = 0$, $\mathbf F\cdot(-\mathbf i) = -x = 0$), and the three far faces give 1 each.
+:::remember **F·n × area.** Gauss is for the whole skin.
 ```
 
 ```example Worked example 6: a cylinder
 Find the flux of $\mathbf F = x\,\mathbf i + y\,\mathbf j$ out of the closed cylinder of radius 2 and height 3.
 :::given $\nabla\cdot\mathbf F = 2$
 :::find $2 \times \pi a^2 h$
+:::idea 2 × volume of the cylinder.
 :::answer $\ans{2 \times \pi \cdot 4 \cdot 3 = 24\pi}$
+:::remember **2·πa²h.**
 ```
 
 ```remember
@@ -3342,27 +3632,33 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Find $\oint_C (-y\,dx + x\,dy)$ counter-clockwise round the circle of radius 3.
 :::given $P = -y$, $Q = x$
 :::find $\iint \left(\dfrac{\partial Q}{\partial x} - \dfrac{\partial P}{\partial y}\right)dA$
+:::idea All small whirls inside add up to the big way round.
 :::step The integrand.
 $1 - (-1) = 2$
 :::answer $\ans{2 \times \pi \cdot 3^2 = 18\pi}$
+:::remember **∮P dx + Q dy = ∬(Q_x − P_y)dA.**
 ```
 
 ```example Worked example 2: area of an ellipse
 Use $\tfrac12\oint (x\,dy - y\,dx)$ to find the area inside $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$.
 :::given $x = a\cos t$, $y = b\sin t$, $0 \le t \le 2\pi$
 :::find $\tfrac12\int_0^{2\pi}(x\,y'' - y\,x'')\,dt$
+:::idea This also gives an area by walking round the edge.
 :::step Put in.
 $x\,dy - y\,dx = ab\cos^2 t\,dt + ab\sin^2 t\,dt = ab\,dt$
 :::answer $\ans{\tfrac12 \cdot ab \cdot 2\pi = \pi ab}$
+:::remember **½∮(x dy − y dx) = πab.**
 ```
 
 ```example Worked example 3: a square
 Find $\oint_C (x^2 - y)\,dx + (x + y^2)\,dy$ counter-clockwise round the square with corners $(0,0)$, $(1,0)$, $(1,1)$, $(0,1)$.
 :::given $P = x^2 - y$, $Q = x + y^2$
 :::find $\iint (Q_x - P_y)\,dA$
+:::idea One small integral in place of four sides.
 :::step The integrand.
 $1 - (-1) = 2$
 :::answer $\ans{2 \times 1 = 2}$. Doing the four sides one by one gives the same answer with much more work.
+:::remember **2 × area.**
 ```
 
 ## Stokes'' theorem
@@ -3378,16 +3674,20 @@ $1 - (-1) = 2$
 Find $\oint_C \mathbf F\cdot d\mathbf r$ for $\mathbf F = yz\,\mathbf i$ counter-clockwise round $x^2 + y^2 = 1$ in the plane $z = 1$.
 :::given $\nabla\times\mathbf F = \left(0, \dfrac{\partial(yz)}{\partial z}, -\dfrac{\partial(yz)}{\partial y}\right) = (0, y, -z)$
 :::find $\iint (\nabla\times\mathbf F)\cdot\mathbf k\,dA$ over the disc
+:::idea The same in space, with the curl through the surface.
 :::step On the disc $z = 1$, $\hat{\mathbf n} = \mathbf k$.
 $(\nabla\times\mathbf F)\cdot\mathbf k = -z = -1$
 :::answer $\ans{-1 \times \pi = -\pi}$. Line check: on $z = 1$ the integral is $\oint y\,dx = -(\text{area}) = -\pi$.
+:::remember **∮F·dr = ∬curl F · dS.**
 ```
 
 ```example Worked example 5: a gradient field round a loop
 Find $\oint_C \nabla(x^2y + z)\cdot d\mathbf r$ round any closed curve.
 :::given $\nabla\times(\nabla\phi) = \mathbf 0$
 :::find the circulation
+:::idea A hill: go round and you are back at the same height.
 :::answer $\ans{0}$
+:::remember **∮∇φ·dr = 0.**
 ```
 
 ## The four integral theorems side by side
@@ -3403,7 +3703,9 @@ Find $\oint_C \nabla(x^2y + z)\cdot d\mathbf r$ round any closed curve.
 Which theorem has a **curl** on one side and a **closed line integral** on the other?
 :::given divergence $\leftrightarrow$ volume and closed surface; curl $\leftrightarrow$ surface and closed line
 :::find the name
+:::idea See what stands on both sides.
 :::answer $\ans{\text{Stokes'' theorem}}$. Look at what is integrated: a volume integral of a divergence is Gauss''s divergence theorem; $\oint f(z)\,dz$ is Cauchy.
+:::remember **Curl + closed line: Stokes. Divergence + volume: Gauss.**
 ```
 
 ```remember
@@ -3501,18 +3803,22 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Write $z = 1 + i\sqrt3$ in polar form.
 :::given $x = 1$, $y = \sqrt3$
 :::find $r$ and $\theta$
+:::idea The same point, told by distance and direction.
 :::step Modulus and angle.
 $r = \sqrt{1 + 3} = 2$, $\quad \tan\theta = \sqrt3$ with $x, y > 0$, so $\theta = \pi/3$
 :::answer $\ans{z = 2e^{i\pi/3} = 2\left(\cos\tfrac\pi3 + i\sin\tfrac\pi3\right)}$
+:::remember **r = √(x² + y²), θ = tan⁻¹(y/x) (mind the quadrant).**
 ```
 
 ```example Worked example 2: where does $1/z$ go?
 $z = 3 + 4i$. Find $1/z$ and say where it lies.
 :::given $|z| = 5$, $z$ in the first quadrant
 :::find $1/z$
+:::idea One over: the length turns over, the angle turns its sign.
 :::step Multiply top and bottom by $\bar z$.
 $\dfrac{1}{3 + 4i} = \dfrac{3 - 4i}{25} = 0.12 - 0.16i$
 :::answer $\ans{0.12 - 0.16i}$. Its modulus is $1/5$ and its angle is minus the angle of $z$, so it lies in the **fourth** quadrant, closer to the origin.
+:::remember **1/z = z̄/|z|².**
 ```
 
 ```remember
@@ -3523,9 +3829,11 @@ A point **inside** the unit circle ($r < 1$) goes **outside** under $1/z$ ($1/r 
 What does $f(z) = z\bar z$ do to the points of the circle $|z| = 2$?
 :::given $z\bar z = |z|^2$
 :::find $f(z)$ on the circle
+:::idea z times its mirror picture is only the length squared.
 :::step Every point has $|z| = 2$.
 $f(z) = |z|^2 = 4$
 :::answer $\ans{\text{the whole circle goes to the single point } 4 \text{ (that is, } (4, 0))}$
+:::remember **z z̄ = |z|², always real.**
 ```
 
 ## Powers and roots
@@ -3542,36 +3850,44 @@ $f(z) = |z|^2 = 4$
 Find both square roots of $i$.
 :::given $i = e^{i\pi/2}$, so $R = 1$, $\phi = \pi/2$
 :::find $z_0$ and $z_1$
+:::idea A root takes the root of the length and half of the angle.
 :::step Halve the angle, then add $\pi$ for the second root.
 $z_0 = e^{i\pi/4}$, $\quad z_1 = e^{i(\pi/4 + \pi)} = e^{i5\pi/4}$
 :::answer $\ans{\pm\tfrac{1}{\sqrt2}(1 + i)}$. Check: $\left(\tfrac{1 + i}{\sqrt2}\right)^2 = \tfrac{1 + 2i - 1}{2} = i$.
+:::remember **√i = ±(1 + i)/√2.**
 ```
 
 ```example Worked example 5: cube roots of $-8$
 Find the cube roots of $-8$.
 :::given $-8 = 8e^{i\pi}$
 :::find $z_k = 2e^{i(\pi + 2k\pi)/3}$, $k = 0, 1, 2$
+:::idea Three roots stand evenly on a circle, 120° apart.
 :::step The three angles.
 $\pi/3$, $\pi$, $5\pi/3$
 :::answer $\ans{1 + i\sqrt3, \;\; -2, \;\; 1 - i\sqrt3}$
+:::remember **R^(1/3), angles (φ + 2kπ)/3.**
 ```
 
 ```example Worked example 6: the value of $i^i$
 Find all values of $i^i$.
 :::given $i^i = e^{i\ln i}$ and $\ln i = i\left(\tfrac\pi2 + 2k\pi\right)$ (because $|i| = 1$, so $\ln 1 = 0$)
 :::find $e^{i\ln i}$
+:::idea Write i as an exponential, then the two i''s make −1.
 :::step Multiply: $i \times i\left(\tfrac\pi2 + 2k\pi\right) = -\left(\tfrac\pi2 + 2k\pi\right)$.
 $i^i = e^{-\pi/2 - 2k\pi}$
 :::answer $\ans{\text{principal value } e^{-\pi/2} \approx 0.208}$. Every value is a **real, positive** number. In the same way $1^i = e^{i \cdot i2k\pi} = e^{-2k\pi}$: also all real and positive.
+:::remember **iⁱ = e^(−π/2), a real number.**
 ```
 
 ```example Worked example 7: a limit that looks like 0/0
 Find $\displaystyle\lim_{z \to 2i} \frac{z^2 + 4}{z^2 - 2iz}$.
 :::given at $z = 2i$: top $= -4 + 4 = 0$, bottom $= -4 + 4 = 0$
 :::find the limit
+:::idea 0/0 means: a common factor is hiding.
 :::step Factor and cancel $(z - 2i)$.
 $\dfrac{(z - 2i)(z + 2i)}{z(z - 2i)} = \dfrac{z + 2i}{z}$
 :::answer $\ans{\dfrac{4i}{2i} = 2}$
+:::remember **Factor, cancel, put in.**
 ```
 
 ```remember
@@ -3623,27 +3939,33 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Check the CR equations for $f(z) = z^2$.
 :::given $z^2 = (x + iy)^2 = x^2 - y^2 + i\,2xy$, so $u = x^2 - y^2$, $v = 2xy$
 :::find $u_x, v_y, u_y, v_x$
+:::idea The slope must be the same from every direction. This gives two conditions.
 :::step Partial derivatives.
 $u_x = 2x = v_y$, $\quad u_y = -2y = -v_x$
 :::answer $\ans{\text{CR holds everywhere, so } z^2 \text{ is analytic (entire)}}$, and $f''(z) = u_x + iv_x = 2x + 2iy = 2z$.
+:::remember **u_x = v_y, u_y = −v_x.**
 ```
 
 ```example Worked example 2: $\bar z$ fails
 Is $f(z) = \bar z$ analytic?
 :::given $\bar z = x - iy$, so $u = x$, $v = -y$
 :::find $u_x$ and $v_y$
+:::idea A mirror picture breaks the condition.
 :::step First CR equation.
 $u_x = 1$ but $v_y = -1$
 :::answer $\ans{\text{not analytic anywhere}}$, even though $\bar z$ is continuous everywhere.
+:::remember **z̄: 1 ≠ −1, nowhere analytic.**
 ```
 
 ```example Worked example 3: a real-valued function
 Is $f(z) = z + \bar z$ analytic? Is it continuous?
 :::given $z + \bar z = 2x$, so $u = 2x$, $v = 0$
 :::find CR
+:::idea A purely real function that changes can never pass.
 :::step $u_x = 2$, $v_y = 0$.
 They are never equal.
 :::answer $\ans{\text{continuous everywhere, analytic nowhere}}$
+:::remember **v = 0 → u must be constant.**
 ```
 
 ```remember
@@ -3657,26 +3979,32 @@ They are never equal.
 Which of these is analytic in the region $|z| \le 1$: $\;\dfrac{1}{z}$, $\;\dfrac{1}{z - 0.5i}$, $\;\dfrac{z}{z - 3}$?
 :::given each is analytic except where its bottom is zero
 :::find which singular point lies outside the disc
+:::idea Only the zeros of the bottom are bad points.
 :::step The singular points are $0$, $0.5i$ and $3$, with moduli $0$, $0.5$ and $3$.
 Only $3$ lies outside $|z| \le 1$.
 :::answer $\ans{\dfrac{z}{z - 3}}$
+:::remember **Are they outside the region?**
 ```
 
 ```example Worked example 5: find the harmonic conjugate
 Show that $u = x^2 - y^2 + 2x$ is harmonic, and find $v$ and $f(z)$.
 :::given $u_{xx} = 2$, $u_{yy} = -2$, sum 0, so $u$ is harmonic
 :::find $v$ with $v_y = u_x$, $v_x = -u_y$
+:::idea From u get v by the two conditions, step by step.
 :::step $v_y = 2x + 2$, so $v = 2xy + 2y + g(x)$. Then $v_x = 2y + g''(x)$ must equal $-u_y = 2y$, so $g$ is a constant.
 $v = 2xy + 2y$
 :::answer $\ans{f(z) = z^2 + 2z}$ (plus an imaginary constant)
+:::remember **Integrate v_y = u_x, then fix g(x) with v_x.**
 ```
 
 ```example Worked example 6: choose the constants
 Find $a$ and $b$ so that $f(z) = (x^2 + a y^2) + i\,b\,xy$ is analytic.
 :::given $u = x^2 + ay^2$, $v = bxy$
 :::find CR
+:::idea Put it into both conditions and compare.
 :::step $u_x = 2x$, $v_y = bx$, so $b = 2$. $u_y = 2ay$, $-v_x = -by = -2y$, so $a = -1$.
 :::answer $\ans{a = -1, \; b = 2}$, and then $f(z) = z^2$.
+:::remember **x² − y² + 2ixy = z².**
 ```
 
 ```watchout
@@ -3721,26 +4049,32 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Find $\displaystyle\int_C \bar z\,dz$ along the straight line from $0$ to $1 + i$.
 :::given $z = t(1 + i)$, $\bar z = t(1 - i)$, $dz = (1 + i)\,dt$, $0 \le t \le 1$
 :::find $\int_0^1 t(1 - i)(1 + i)\,dt$
+:::idea Not analytic: then the way matters and you must walk it.
 :::step $(1 - i)(1 + i) = 2$.
 $\displaystyle\int_0^1 2t\,dt$
 :::answer $\ans{1}$. Because $\bar z$ is not analytic, the answer would change on another path.
+:::remember **z = z(t), dz = z′dt.**
 ```
 
 ```example Worked example 2: $x$ and $y$ in the integrand
 Find $\displaystyle\int_C (x + iy^2)\,dz$ along the straight line from $0$ to $1 + i$.
 :::given on the line $y = x$, so $z = x(1 + i)$, $dz = (1 + i)\,dx$, $0 \le x \le 1$
 :::find the integral in $x$
+:::idea On the line y = x everything is in x.
 :::step Put $y = x$.
 $\displaystyle\int_0^1 (x + ix^2)(1 + i)\,dx = (1 + i)\left(\tfrac12 + \tfrac{i}{3}\right)$
 :::answer $\ans{\tfrac12 + \tfrac i3 + \tfrac i2 - \tfrac13 = \tfrac16 + \tfrac{5i}{6}}$
+:::remember **Put in both z and dz.**
 ```
 
 ```example Worked example 3: an analytic function, any path
 Find $\displaystyle\int_0^{1 + i} z^2\,dz$.
 :::given $z^2$ is entire, with $F = z^3/3$
 :::find $F(1 + i) - F(0)$
+:::idea Analytic: only the ends count, as with a hill.
 :::step $(1 + i)^2 = 2i$, so $(1 + i)^3 = 2i(1 + i) = -2 + 2i$.
 :::answer $\ans{\dfrac{-2 + 2i}{3}}$, the same on every path from $0$ to $1 + i$.
+:::remember **F(end) − F(start).**
 ```
 
 ## Cauchy''s theorem
@@ -3757,30 +4091,38 @@ Find $\displaystyle\int_0^{1 + i} z^2\,dz$.
 Find $\displaystyle\oint_{|z| = 2} (e^z + z^3)\,dz$.
 :::given $e^z + z^3$ is analytic everywhere
 :::find by Cauchy''s theorem
+:::idea No bad point anywhere: round trip gives nothing.
 :::answer $\ans{0}$
+:::remember **∮ = 0.**
 ```
 
 ```example Worked example 5: inside or outside?
 Find $\displaystyle\oint_C \frac{dz}{z - 2}$ counter-clockwise round (a) $|z| = 1$ and (b) $|z| = 3$.
 :::given the only singular point is $z = 2$, with $|2| = 2$
 :::find whether it is inside each circle
+:::idea Is the bad point fenced in or not?
 :::step (a) $2 > 1$: outside. (b) $2 < 3$: inside.
 :::answer $\ans{(a)\ 0 \qquad (b)\ 2\pi i}$
+:::remember **∮dz/(z − a) = 2πi inside, 0 outside.**
 ```
 
 ```example Worked example 6: $\bar z$ round the unit circle
 Find $\displaystyle\oint_{|z| = 1} \bar z\,dz$ counter-clockwise.
 :::given on $|z| = 1$, $z\bar z = 1$, so $\bar z = \dfrac1z$
 :::find $\oint \dfrac{dz}{z}$
+:::idea On the unit circle z̄ is 1/z.
 :::answer $\ans{2\pi i}$. This is not 0, because $\bar z$ is not analytic. The trick $\bar z = 1/z$ works only on the unit circle.
+:::remember **2πi.** Only there!
 ```
 
 ```example Worked example 7: clockwise
 Find $\displaystyle\oint_C \frac{dz}{z}$ with $C$ the circle $|z| = 1$ taken **clockwise**, and $\displaystyle\oint_C 5z\,dz$ on the same path.
 :::given clockwise flips the sign of the counter-clockwise answer
 :::find both
+:::idea The other way round only changes the sign.
 :::step Counter-clockwise these are $2\pi i$ and $0$.
 :::answer $\ans{-2\pi i \text{ and } 0}$. Minus zero is still zero.
+:::remember **Clockwise → minus.**
 ```
 
 ```remember
@@ -3827,49 +4169,61 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Find $\displaystyle\oint_{|z| = 2} \frac{e^z}{z - 1}\,dz$.
 :::given $f(z) = e^z$, $a = 1$, $|1| < 2$ so $a$ is inside
 :::find $2\pi i\,f(1)$
+:::idea The value at the fenced-in point is all that counts.
 :::answer $\ans{2\pi i e}$
+:::remember **∮f/(z − a)dz = 2πi f(a).**
 ```
 
 ```example Worked example 2: a polynomial on top
 Find $\displaystyle\oint_{|z| = 3} \frac{z^2 + 1}{z - 2}\,dz$.
 :::given $f(z) = z^2 + 1$, $a = 2$, inside $|z| = 3$
 :::find $2\pi i\,f(2)$
+:::idea The same: put a into the top.
 :::step $f(2) = 4 + 1 = 5$.
 :::answer $\ans{10\pi i}$
+:::remember **f(2) = 5 → 10πi.**
 ```
 
 ```example Worked example 3: the point is outside
 Find $\displaystyle\oint_{|z| = 1} \frac{\cos z}{z - \pi}\,dz$.
 :::given the only zero of the bottom is $z = \pi \approx 3.14$, outside $|z| = 1$
 :::find by Cauchy''s theorem
+:::idea First look: is the point inside at all?
 :::answer $\ans{0}$
+:::remember **Outside → 0.**
 ```
 
 ```example Worked example 4: a factorised bottom, one point inside
 Find $\displaystyle\oint_C \frac{dz}{z^2 + 1}$ where $C$ is $|z - i| = 1$, counter-clockwise.
 :::given $z^2 + 1 = (z - i)(z + i)$. Distance of $i$ from the centre $i$: 0, inside. Distance of $-i$: $2$, outside.
 :::find take $f(z) = \dfrac{1}{z + i}$ and $a = i$
+:::idea Two points, one inside. Put the other factor into f.
 :::step $f(i) = \dfrac{1}{2i}$.
 $2\pi i \times \dfrac{1}{2i}$
 :::answer $\ans{\pi}$
+:::remember **Factor first; distance from the centre.**
 ```
 
 ```example Worked example 5: both points inside
 Find $\displaystyle\oint_{|z| = 2} \frac{z}{z^2 - 1}\,dz$.
 :::given $z = 1$ and $z = -1$ are both inside $|z| = 2$
 :::find partial fractions
+:::idea Both inside: break into two simple ones.
 :::step $\dfrac{z}{(z - 1)(z + 1)} = \dfrac{1/2}{z - 1} + \dfrac{1/2}{z + 1}$.
 Each piece gives $2\pi i \times \tfrac12 = \pi i$.
 :::answer $\ans{2\pi i}$
+:::remember **2πi × sum.**
 ```
 
 ```example Worked example 6: a cube in the bottom
 Find $\displaystyle\oint_{|z| = 2} \frac{e^{2z}}{(z - 1)^3}\,dz$.
 :::given $f(z) = e^{2z}$, $a = 1$ inside, $n + 1 = 3$ so $n = 2$
 :::find $\dfrac{2\pi i}{2!}f''''(1)$
+:::idea A higher power asks for derivatives.
 :::step $f''''(z) = 4e^{2z}$, so $f''''(1) = 4e^2$.
 $\dfrac{2\pi i}{2} \times 4e^2$
 :::answer $\ans{4\pi i e^2}$
+:::remember **2πi f⁽ⁿ⁾(a)/n!, power n + 1.**
 ```
 
 ```remember
@@ -3925,9 +4279,11 @@ Kinds of singular point at $z = a$:
 Find the residue of $\dfrac{e^z}{z^2}$ at $z = 0$.
 :::given $e^z = 1 + z + \dfrac{z^2}{2} + \cdots$
 :::find the coefficient of $\dfrac1z$ in $\dfrac{e^z}{z^2}$
+:::idea The residue is the number in front of 1/z in the series.
 :::step Divide each term by $z^2$.
 $\dfrac{e^z}{z^2} = \dfrac{1}{z^2} + \dfrac{1}{z} + \dfrac12 + \cdots$
 :::answer $\ans{1}$. The point $0$ is a pole of order 2.
+:::remember **Write out the series and look.**
 ```
 
 ## Working out residues
@@ -3943,40 +4299,50 @@ $\dfrac{e^z}{z^2} = \dfrac{1}{z^2} + \dfrac{1}{z} + \dfrac12 + \cdots$
 Find the residues of $f(z) = \dfrac{2z + 1}{z(z - 1)}$.
 :::given simple poles at $0$ and $1$
 :::find cover up each factor
+:::idea Cover the factor and put in the number.
 :::step At $0$: $\dfrac{2(0) + 1}{0 - 1} = -1$. At $1$: $\dfrac{2(1) + 1}{1} = 3$.
 :::answer $\ans{\text{Res at } 0 = -1, \quad \text{Res at } 1 = 3}$
+:::remember **Simple pole: cover-up.**
 ```
 
 ```example Worked example 3: the $p/q''$ rule
 Find the residue of $\dfrac{1}{z^2 + 4}$ at $z = 2i$.
 :::given $p = 1$, $q = z^2 + 4$, $q'' = 2z$
 :::find $\dfrac{p(2i)}{q''(2i)}$
+:::idea With a bottom that is hard to factor: top over slope of the bottom.
 :::answer $\ans{\dfrac{1}{4i} = -\dfrac{i}{4}}$
+:::remember **p(a)/q′(a).**
 ```
 
 ```example Worked example 4: a double pole
 Find the residue of $\dfrac{1}{z^2(z - 3)}$ at $z = 0$.
 :::given pole of order $m = 2$ at $0$
 :::find $\dfrac{1}{1!}\dfrac{d}{dz}\Big[z^2 f(z)\Big]$ at $z = 0$
+:::idea A double pole needs one derivative.
 :::step $z^2 f(z) = \dfrac{1}{z - 3}$, and $\dfrac{d}{dz}\dfrac{1}{z - 3} = -\dfrac{1}{(z - 3)^2}$.
 At $z = 0$: $-\dfrac19$
 :::answer $\ans{-\tfrac19}$
+:::remember **d/dz[(z − a)²f] at a.**
 ```
 
 ```example Worked example 5: the residue theorem
 Find $\displaystyle\oint_{|z| = 2} \frac{z + 2}{z(z - 1)}\,dz$.
 :::given simple poles at $0$ and $1$, both inside $|z| = 2$
 :::find the two residues
+:::idea Add the residues that are inside.
 :::step At $0$: $\dfrac{2}{-1} = -2$. At $1$: $\dfrac{3}{1} = 3$. Sum $= 1$.
 :::answer $\ans{2\pi i}$
+:::remember **∮ = 2πi Σ residues.**
 ```
 
 ```example Worked example 6: only one pole inside
 Find $\displaystyle\oint_{|z| = 2} \frac{dz}{(z - 1)(z - 4)}$.
 :::given poles at $1$ (inside) and $4$ (outside)
 :::find the residue at $1$ only
+:::idea Only count what lies within the circle.
 :::step $\dfrac{1}{1 - 4} = -\dfrac13$.
 :::answer $\ans{-\dfrac{2\pi i}{3}}$
+:::remember **Poles outside do not count.**
 ```
 
 ## A short cut for big circles
@@ -3989,9 +4355,11 @@ If $f = \dfrac{p(z)}{q(z)}$ with $\deg q \ge \deg p + 2$, then the residues at *
 Find $\displaystyle\oint_{|z| = 5} \frac{z}{(z - 1)^2(z + 2)}\,dz$.
 :::given poles at $1$ and $-2$, both inside; top degree 1, bottom degree 3
 :::find by the short cut
+:::idea With all poles inside and a much heavier bottom there is nothing left.
 :::step $3 \ge 1 + 2$, so the residues add to 0.
 Check: Res at $-2$ $= \dfrac{-2}{9}$; Res at $1$ $= \dfrac{d}{dz}\dfrac{z}{z + 2}\Big|_{z=1} = \dfrac{2}{(z + 2)^2}\Big|_{z=1} = \dfrac29$.
 :::answer $\ans{0}$
+:::remember **Degree at least 2 more below → sum 0.**
 ```
 
 ```remember
@@ -4090,16 +4458,20 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Find the order and degree of $\left(\dfrac{d^2y}{dx^2}\right)^3 + \left(\dfrac{dy}{dx}\right)^4 + y = 0$.
 :::given the highest derivative is $y''''$, raised to the power 3
 :::find the order and the degree
+:::idea Order: how often differentiated. Degree: the power on that highest one.
 :::answer $\ans{\text{order } 2, \text{ degree } 3}$. The power 4 on $y''$ does not decide the degree.
+:::remember **Order first, then its power.**
 ```
 
 ```example Worked example 2: linear or not?
 Which of these are linear? (a) $t\,y'' + y = \sin t$ (b) $y\,y'' = 1$ (c) $y'' + \sin y = 0$ (d) $y'''' + 3y'' + 2y = e^t$
 :::given the tests in the box above
 :::find which equations pass every test
+:::idea The unknown must stand alone and simple.
 :::step (a) $t$ multiplies $y''$, but $t$ is not the unknown: linear, time-varying.
 (b) $y$ times $y''$: nonlinear. (c) $\sin y$: nonlinear. (d) constant coefficients: linear, time-invariant.
 :::answer $\ans{(a) \text{ and } (d)}$
+:::remember **No y·y′, no y², no sin y.** t may do what it wants.
 ```
 
 ## Direct integration and separable equations
@@ -4116,43 +4488,53 @@ Which of these are linear? (a) $t\,y'' + y = \sin t$ (b) $y\,y'' = 1$ (c) $y'' +
 Solve $\dfrac{dy}{dx} = e^{-2x}$.
 :::given $y = \int e^{-2x}\,dx$
 :::find the general solution
+:::idea Only x on the right: integrate and be done.
 :::step $\int e^{ax}\,dx = \dfrac{e^{ax}}{a}$ with $a = -2$.
 :::answer $\ans{y = -\tfrac12 e^{-2x} + K}$
+:::remember **Don''t forget the constant.**
 ```
 
 ```example Worked example 4: separate the variables
 Solve $\dfrac{dy}{dx} = xy$ with $y(0) = 2$.
 :::given $\dfrac{dy}{y} = x\,dx$
 :::find $y(x)$
+:::idea All y to one side, all x to the other.
 :::step $\ln|y| = \dfrac{x^2}{2} + C$, so $y = Ae^{x^2/2}$.
 $y(0) = A = 2$.
 :::answer $\ans{y = 2e^{x^2/2}}$
+:::remember **dy/y = x dx.**
 ```
 
 ```example Worked example 5: a nonlinear separable equation
 Solve $\dfrac{dy}{dx} = 1 + y^2$ with $y(0) = 0$.
 :::given $\dfrac{dy}{1 + y^2} = dx$
 :::find $y(x)$
+:::idea The same, with another known integral.
 :::step $\tan^{-1} y = x + C$; $y(0) = 0$ gives $C = 0$.
 :::answer $\ans{y = \tan x}$
+:::remember **∫dy/(1 + y²) = tan⁻¹y.**
 ```
 
 ```example Worked example 6: a chain of two equations
 Given $\dot x_1 = x_2$ and $\dot x_2 = 1$ for $t \ge 0$, with $x_1(0) = 0$ and $x_2(0) = 0$, find $x_1(2)$.
 :::given solve the second equation first, then feed it into the first
 :::find $x_1(t)$
+:::idea The second does not need the first, so begin there.
 :::step $x_2 = t$ (it starts at 0 and grows at rate 1).
 $\dot x_1 = t$, so $x_1 = \dfrac{t^2}{2}$.
 :::answer $\ans{x_1(2) = 2}$
+:::remember **Speed t → distance t²/2.**
 ```
 
 ```example Worked example 7: a number from an integral with no closed form
 Find $y(1)$ if $\dfrac{dy}{dt} = e^{-t^2}$ and $y(0) = 0$.
 :::given $y(1) = \displaystyle\int_0^1 e^{-t^2}\,dt$, which has no answer in simple functions
 :::find the value by Simpson''s rule with $h = 0.5$
+:::idea No formula exists, so measure the area.
 :::step $f(0) = 1$, $f(0.5) = e^{-0.25} = 0.7788$, $f(1) = e^{-1} = 0.3679$.
 $\dfrac{0.5}{3}\big[1 + 4(0.7788) + 0.3679\big] = \dfrac{4.4831}{6}$
 :::answer $\ans{y(1) \approx 0.747}$
+:::remember **Simpson: h/3(1, 4, 1).**
 ```
 
 ```remember
@@ -4202,34 +4584,42 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Solve $\dfrac{dy}{dx} + y = 1$ with $y(0) = 0$.
 :::given $P = 1$, $Q = 1$, IF $= e^x$
 :::find $y(x)$
+:::idea Multiply by a factor that makes the left side one single derivative.
 :::step $ye^x = \int e^x\,dx + C = e^x + C$, so $y = 1 + Ce^{-x}$.
 $y(0) = 1 + C = 0$, so $C = -1$.
 :::answer $\ans{y = 1 - e^{-x}}$
+:::remember **Factor e^(∫P dx).** This is the RC charging curve.
 ```
 
 ```example Worked example 2: the product shortcut
 Solve $x\dfrac{dy}{dx} + y = x^2$ with $y(1) = 1$, for $x > 0$.
 :::given the left side is $\dfrac{d}{dx}(xy)$
 :::find $y(x)$
+:::idea Sometimes it already is a product.
 :::step $xy = \dfrac{x^3}{3} + C$. At $x = 1$: $1 = \tfrac13 + C$, so $C = \tfrac23$.
 :::answer $\ans{y = \dfrac{x^2}{3} + \dfrac{2}{3x}}$
+:::remember **xy′ + y = (xy)′.**
 ```
 
 ```example Worked example 3: a ramp input
 Solve $\dfrac{dy}{dx} + 2y = 4x$ with $y(0) = 0$.
 :::given IF $= e^{2x}$
 :::find $y(x)$
+:::idea After a ramp the output follows as a ramp, a little behind.
 :::step $ye^{2x} = \int 4x\,e^{2x}\,dx = (2x - 1)e^{2x} + C$ (by parts).
 $y = 2x - 1 + Ce^{-2x}$; $y(0) = -1 + C = 0$, so $C = 1$.
 :::answer $\ans{y = 2x - 1 + e^{-2x}}$. Check: $y'' + 2y = 2 - 2e^{-2x} + 4x - 2 + 2e^{-2x} = 4x$.
+:::remember **y = 2x − 1 + e^(−2x).**
 ```
 
 ```example Worked example 4: decay, forwards and backwards
 A voltage obeys $\dfrac{dv}{dt} + 0.5v = 0$ with $v(0) = 10$. Find $v(2)$ and $v(-2)$.
 :::given $v(t) = 10e^{-0.5t}$
 :::find both values
+:::idea Forward it dies, backward it was larger.
 :::step $v(2) = 10e^{-1} = 3.68$. $v(-2) = 10e^{1} = 27.18$.
 :::answer $\ans{3.68 \text{ and } 27.18}$. Going back in time, a decaying quantity was **larger**.
+:::remember **e^(−0.5t): t = −2 → e⁺¹.**
 ```
 
 ## Where a unique solution exists
@@ -4245,8 +4635,10 @@ A voltage obeys $\dfrac{dv}{dt} + 0.5v = 0$ with $v(0) = 10$. Find $v(2)$ and $v
 On which interval is $(x^2 - 4)\dfrac{dy}{dx} + xy = 1$, $y(1) = 0$, sure to have a unique solution?
 :::given divide by $x^2 - 4$: $P = \dfrac{x}{x^2 - 4}$, $Q = \dfrac{1}{x^2 - 4}$
 :::find the break points and the piece holding $x_0 = 1$
+:::idea Bring it to the plain form, and look where it breaks.
 :::step $P$ and $Q$ break at $x = \pm 2$. The start point $1$ lies between them.
 :::answer $\ans{-2 < x < 2}$, or any open interval inside it that contains 1.
+:::remember **The piece between the breaks that holds the start.**
 ```
 
 ```remember
@@ -4301,60 +4693,74 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Solve $y'''' - 5y'' + 6y = 0$ with $y(0) = 0$ and $y''(0) = 1$.
 :::given $m^2 - 5m + 6 = 0$, so $m = 2, 3$
 :::find $C_1, C_2$ in $y = C_1e^{2x} + C_2e^{3x}$
+:::idea Try e^(mx): each derivative is a factor m.
 :::step $y(0)$: $C_1 + C_2 = 0$. $y''(0)$: $2C_1 + 3C_2 = 1$.
 So $C_2 = 1$, $C_1 = -1$.
 :::answer $\ans{y = e^{3x} - e^{2x}}$
+:::remember **Quadratic in m → two exponentials.**
 ```
 
 ```example Worked example 2: two negative roots
 Solve $y'''' + 4y'' + 3y = 0$ with $y(0) = 1$ and $y''(0) = 0$.
 :::given $m^2 + 4m + 3 = 0$, so $m = -1, -3$
 :::find $C_1, C_2$ in $y = C_1e^{-x} + C_2e^{-3x}$
+:::idea Two starting values fix two constants.
 :::step $C_1 + C_2 = 1$ and $-C_1 - 3C_2 = 0$.
 So $C_1 = \tfrac32$, $C_2 = -\tfrac12$.
 :::answer $\ans{y = \tfrac32 e^{-x} - \tfrac12 e^{-3x}}$
+:::remember **y(0) and y′(0).**
 ```
 
 ```example Worked example 3: a repeated root
 Solve $y'''' + 4y'' + 4y = 0$ with $y(0) = 1$ and $y''(0) = 0$.
 :::given $(m + 2)^2 = 0$, so $m = -2, -2$
 :::find $C_1, C_2$ in $y = (C_1 + C_2x)e^{-2x}$
+:::idea The same root twice: the second solution gets an x.
 :::step $y(0) = C_1 = 1$.
 $y'' = C_2e^{-2x} - 2(C_1 + C_2x)e^{-2x}$, so $y''(0) = C_2 - 2 = 0$ and $C_2 = 2$.
 :::answer $\ans{y = (1 + 2x)e^{-2x}}$
+:::remember **(C₁ + C₂x)e^(mx).**
 ```
 
 ```example Worked example 4: conditions at two points
 $y'''' - 2y'' + y = 0$, $y(0) = 1$ and $y(1) = 2e$. Find $y(2)$.
 :::given $(m - 1)^2 = 0$, so $y = (C_1 + C_2x)e^{x}$
 :::find $C_1$ and $C_2$, then $y(2)$
+:::idea The conditions may stand at two places.
 :::step $y(0) = C_1 = 1$. $y(1) = (1 + C_2)e = 2e$, so $C_2 = 1$.
 $y = (1 + x)e^{x}$.
 :::answer $\ans{y(2) = 3e^2}$
+:::remember **Put in each, then solve.**
 ```
 
 ```example Worked example 5: pure imaginary roots
 Solve $y'''' + 4y = 0$ with $y(0) = 2$ and $y''(0) = 6$.
 :::given $m^2 + 4 = 0$, so $m = \pm 2i$ and $y = C_1\cos 2x + C_2\sin 2x$
 :::find $C_1, C_2$
+:::idea No friction: it swings for ever.
 :::step $y(0) = C_1 = 2$. $y''(0) = 2C_2 = 6$, so $C_2 = 3$.
 :::answer $\ans{y = 2\cos 2x + 3\sin 2x}$
+:::remember **m = ±iω → cos ωx, sin ωx.**
 ```
 
 ```example Worked example 6: complex roots with damping
 Solve $y'''' + 2y'' + 5y = 0$ with $y(0) = 1$ and $y''(0) = 1$.
 :::given $m = \dfrac{-2 \pm \sqrt{4 - 20}}{2} = -1 \pm 2i$, so $y = e^{-x}(C_1\cos 2x + C_2\sin 2x)$
 :::find $C_1, C_2$
+:::idea With friction: it swings and gets smaller.
 :::step $y(0) = C_1 = 1$.
 $y''(0) = -C_1 + 2C_2 = 1$, so $C_2 = 1$.
 :::answer $\ans{y = e^{-x}(\cos 2x + \sin 2x)}$
+:::remember **e^(αx)(C₁ cos βx + C₂ sin βx).**
 ```
 
 ```example Worked example 7: third order
 Find the general solution of $y'''''' - y'' = 0$.
 :::given $m^3 - m = m(m - 1)(m + 1) = 0$
 :::find one term for each root
+:::idea One part for each root.
 :::answer $\ans{y = C_1 + C_2e^{x} + C_3e^{-x}}$. The root $m = 0$ gives the constant $C_1$.
+:::remember **m = 0 → a constant.**
 ```
 
 ```remember
@@ -4411,41 +4817,51 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Find the general solution of $y'''' + 3y'' + 2y = 4$.
 :::given CF from $m^2 + 3m + 2 = 0$: $m = -1, -2$
 :::find the PI and add it
+:::idea Own behaviour plus what the input forces.
 :::step Try $y_p = A$: then $2A = 4$, so $A = 2$.
 :::answer $\ans{y = C_1e^{-x} + C_2e^{-2x} + 2}$
+:::remember **y = CF + PI.** Constant: divide by the y-coefficient.
 ```
 
 ```example Worked example 2: an exponential right side
 Find a particular integral of $y'''' - y = e^{2x}$.
 :::given $f(m) = m^2 - 1$ and $a = 2$
 :::find $y_p = \dfrac{e^{2x}}{f(2)}$
+:::idea An exponential comes back as an exponential.
 :::step $f(2) = 4 - 1 = 3$.
 :::answer $\ans{y_p = \tfrac13 e^{2x}}$
+:::remember **e^(ax)/f(a).**
 ```
 
 ```example Worked example 3: when the short cut fails
 Find a particular integral of $y'''' - y = e^{x}$.
 :::given $f(1) = 0$, because $e^{x}$ is already in the CF $C_1e^{x} + C_2e^{-x}$
 :::find $y_p = Axe^{x}$
+:::idea If the input has the system''s own rhythm, it builds up.
 :::step $y_p'''' = A(2 + x)e^{x}$, so $y_p'''' - y_p = 2Ae^{x} = e^{x}$ and $A = \tfrac12$.
 :::answer $\ans{y_p = \tfrac12 x e^{x}}$
+:::remember **f(a) = 0 → put an x in front.**
 ```
 
 ```example Worked example 4: a sine right side
 Find a particular integral of $y'''' + 4y = \sin x$.
 :::given $f(D) = D^2 + 4$, with only even powers; $\omega = 1$
 :::find $\dfrac{\sin x}{f(-1)}$
+:::idea For a sine put D² = −ω².
 :::step $f(-1) = -1 + 4 = 3$.
 :::answer $\ans{y_p = \tfrac13\sin x}$
+:::remember **sin ωx/f(−ω²).**
 ```
 
 ```example Worked example 5: a full initial value problem
 Solve $y'''' + 3y'' + 2y = 2$ with $y(0) = 0$ and $y''(0) = 0$.
 :::given $y = C_1e^{-x} + C_2e^{-2x} + 1$
 :::find $C_1, C_2$
+:::idea First CF and PI, then the starting values, never before.
 :::step $y(0) = C_1 + C_2 + 1 = 0$. $y''(0) = -C_1 - 2C_2 = 0$.
 So $C_1 = -2C_2$, then $-C_2 + 1 = 0$: $C_2 = 1$, $C_1 = -2$.
 :::answer $\ans{y = 1 - 2e^{-x} + e^{-2x}}$
+:::remember **Constants last.**
 ```
 
 ## Variation of parameters
@@ -4460,9 +4876,11 @@ So $C_1 = -2C_2$, then $-C_2 + 1 = 0$: $C_2 = 1$, $C_1 = -2$.
 Find a particular integral of $y'''' + y = \sec x$.
 :::given $y_1 = \cos x$, $y_2 = \sin x$, $W = \cos^2 x + \sin^2 x = 1$
 :::find both integrals
+:::idea If the table fails, let the constants vary.
 :::step $\int \sin x\sec x\,dx = \int \tan x\,dx = -\ln|\cos x|$.
 $\int \cos x\sec x\,dx = x$.
 :::answer $\ans{y_p = \cos x\,\ln|\cos x| + x\sin x}$
+:::remember **W = y₁y₂′ − y₂y₁′.**
 ```
 
 ## An impulse on the right side
@@ -4478,8 +4896,10 @@ $\int \cos x\sec x\,dx = x$.
 $y'''' + 3y'' + 2y = \delta(t)$ with $y(0^-) = 1$ and $y''(0^-) = 0$. Find $y(0^+)$ and $y''(0^+)$.
 :::given integrate both sides from $0^-$ to $0^+$: only $y''''$ and $\delta$ give anything
 :::find the jumps
+:::idea A hammer blow changes the speed at once, but not the place.
 :::step $y''(0^+) - y''(0^-) = 1$. $y$ itself is continuous.
 :::answer $\ans{y(0^+) = 1, \; y''(0^+) = 1}$
+:::remember **y′ jumps by 1, y does not.**
 ```
 
 ```remember
@@ -4538,50 +4958,62 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Solve $x^2y'''' + xy'' - y = 0$.
 :::given $a = 1$, $b = -1$
 :::find the indicial roots
+:::idea The power of x and the order of the derivative fit together, so try x^m.
 :::step $m(m - 1) + m - 1 = m^2 - 1 = 0$, so $m = \pm 1$.
 :::answer $\ans{y = C_1x + \dfrac{C_2}{x}}$
+:::remember **m(m − 1) + am + b = 0.**
 ```
 
 ```example Worked example 2: another pair
 Solve $x^2y'''' - 2xy'' + 2y = 0$.
 :::given $a = -2$, $b = 2$
 :::find the indicial roots
+:::idea The same with other numbers.
 :::step $m(m - 1) - 2m + 2 = m^2 - 3m + 2 = 0$, so $m = 1, 2$.
 :::answer $\ans{y = C_1x + C_2x^2}$
+:::remember **Two roots → x^m₁, x^m₂.**
 ```
 
 ```example Worked example 3: a repeated root
 Solve $x^2y'''' - xy'' + y = 0$.
 :::given $a = -1$, $b = 1$
 :::find the indicial roots
+:::idea Root twice: here a ln x comes in, not an x.
 :::step $m(m - 1) - m + 1 = m^2 - 2m + 1 = (m - 1)^2$, so $m = 1, 1$.
 :::answer $\ans{y = x(C_1 + C_2\ln x)}$
+:::remember **x^m(C₁ + C₂ ln x).**
 ```
 
 ```example Worked example 4: complex roots
 Solve $x^2y'''' + xy'' + y = 0$.
 :::given $a = 1$, $b = 1$
 :::find the indicial roots
+:::idea Complex roots swing in ln x.
 :::step $m(m - 1) + m + 1 = m^2 + 1 = 0$, so $m = \pm i$ ($\alpha = 0$, $\beta = 1$).
 :::answer $\ans{y = C_1\cos(\ln x) + C_2\sin(\ln x)}$
+:::remember **cos(β ln x), sin(β ln x).**
 ```
 
 ```example Worked example 5: with starting values
 Solve $x^2y'''' - 2xy'' + 2y = 0$ with $y(1) = 0$ and $y''(1) = 1$.
 :::given from Worked example 2, $y = C_1x + C_2x^2$
 :::find $C_1, C_2$
+:::idea General answer first, then the starting values.
 :::step $y(1) = C_1 + C_2 = 0$. $y''(1) = C_1 + 2C_2 = 1$.
 So $C_2 = 1$, $C_1 = -1$.
 :::answer $\ans{y = x^2 - x}$
+:::remember **At x = 1 everything is easy.**
 ```
 
 ```example Worked example 6: which option is a solution?
 Which of $x^2$, $x^3$, $x^{-2}$, $\ln x$ solves $x^2y'''' + 2xy'' - 6y = 0$?
 :::given $a = 2$, $b = -6$
 :::find the indicial roots
+:::idea Find the roots and compare with the options.
 :::step $m(m - 1) + 2m - 6 = m^2 + m - 6 = (m + 3)(m - 2) = 0$, so $m = 2$ or $-3$.
 The solutions are $x^2$ and $x^{-3}$.
 :::answer $\ans{x^2}$
+:::remember **m = 2, −3.** Or just put in the options.
 ```
 
 ```remember
@@ -4635,23 +5067,29 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Name each: (a) $u_t = 4u_{xx}$ (b) $u_{tt} = 9u_{xx}$ (c) $u_{xx} + u_{yy} = 0$ (d) $u_{xx} + u_{yy} = xy$
 :::given look at the time derivative and the right side
 :::find the names
+:::idea Count the time derivatives.
 :::step (a) one $t$-derivative: heat. (b) two: wave. (c) no time, zero: Laplace. (d) no time, a source: Poisson.
 :::answer $\ans{\text{heat, wave, Laplace, Poisson}}$
+:::remember **One: heat. Two: wave. None: Laplace; with a source: Poisson.**
 ```
 
 ```example Worked example 2: classify by $B^2 - 4AC$
 Classify (a) $u_{xx} + 4u_{xy} + 4u_{yy} = 0$ (b) $u_{xx} - u_{yy} = 0$ (c) $u_{xx} + u_{yy} = 0$.
 :::given (a) $A = 1, B = 4, C = 4$ (b) $A = 1, B = 0, C = -1$ (c) $A = 1, B = 0, C = 1$
 :::find $B^2 - 4AC$ for each
+:::idea The same test as for conic sections.
 :::step (a) $16 - 16 = 0$ (b) $0 + 4 = 4$ (c) $0 - 4 = -4$.
 :::answer $\ans{\text{parabolic, hyperbolic, elliptic}}$
+:::remember **B² − 4AC: < 0 elliptic, = 0 parabolic, > 0 hyperbolic.**
 ```
 
 ```example Worked example 3: is it harmonic?
 Does $u = e^{x}\cos y$ satisfy Laplace''s equation?
 :::given $u_{xx} = e^{x}\cos y$ and $u_{yy} = -e^{x}\cos y$
 :::find $u_{xx} + u_{yy}$
+:::idea Harmonic: the bends in x and y cancel.
 :::answer $\ans{0}$, so yes, $u$ is harmonic.
+:::remember **u_xx + u_yy = 0.**
 ```
 
 ## Separation of variables
@@ -4668,16 +5106,20 @@ Does $u = e^{x}\cos y$ satisfy Laplace''s equation?
 Solve $u_t = u_{xx}$ for $0 < x < \pi$ with $u(0, t) = u(\pi, t) = 0$ and $u(x, 0) = 3\sin x$. Find $u(\pi/2, 1)$.
 :::given $L = \pi$, $c = 1$; the start is one sine term with $n = 1$
 :::find $u(x, t)$
+:::idea A sine keeps its form and only gets smaller.
 :::step $u = 3\sin x\,e^{-t}$.
 At $x = \pi/2$, $t = 1$: $3 \times 1 \times e^{-1}$.
 :::answer $\ans{u(\pi/2, 1) = 3/e \approx 1.10}$
+:::remember **e^(−c²(nπ/L)²t).** Short waves die first.
 ```
 
 ```example Worked example 5: a vibrating string
 Solve $u_{tt} = 4u_{xx}$ for $0 < x < \pi$ with ends fixed, $u(x, 0) = \sin x$ and $u_t(x, 0) = 0$.
 :::given $c = 2$, $L = \pi$; one term with $n = 1$; zero starting speed, so no sine-in-time part
 :::find $u(x, t)$
+:::idea A string swings in place.
 :::answer $\ans{u = \sin x\cos 2t}$
+:::remember **sin(nπx/L)·cos(cnπt/L).**
 ```
 
 ```remember
@@ -4773,18 +5215,22 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Show that $x^3 - x - 1 = 0$ has a root between 1 and 2.
 :::given $f(x) = x^3 - x - 1$, a polynomial, so continuous
 :::find the signs at the ends
+:::idea Below the river at one end, above it at the other: a bridge must be between.
 :::step $f(1) = 1 - 1 - 1 = -1 < 0$ and $f(2) = 8 - 2 - 1 = 5 > 0$.
 The product $f(1)f(2) = -5$ is negative, so the curve must cross zero in between.
 :::answer $\ans{\text{a root lies in } (1, 2)}$
+:::remember **Signs differ → a root.**
 ```
 
 ```example Worked example 2: a positive product does not prove "no root"
 Take $f(x) = x^2 - \tfrac14$ on $[-1, 1]$.
 :::given $f(-1) = \tfrac34$ and $f(1) = \tfrac34$
 :::find what the product tells us
+:::idea Same signs say nothing: it may have crossed twice.
 :::step $f(-1)f(1) = \tfrac{9}{16} > 0$, yet $x = -\tfrac12$ and $x = \tfrac12$ are both roots inside.
 The curve went below zero and came back, so the two crossings cancelled out in the sign test.
 :::answer $\ans{\text{"no root" forces } f(a)f(b) > 0 \text{, but } f(a)f(b) > 0 \text{ does not force "no root"}}$
+:::remember **f(a)f(b) > 0 proves nothing.**
 ```
 
 ## The bisection method
@@ -4803,19 +5249,23 @@ Keep cutting the bracket in half, and keep the half where the sign still changes
 Use bisection on $x^3 - x - 1 = 0$ in $[1, 2]$ for three steps.
 :::given $f(1) = -1$, $f(2) = 5$
 :::find the bracket after three steps
+:::idea Always look in the middle and keep the half with the change of sign.
 :::step $c = 1.5$: $f(1.5) = 3.375 - 1.5 - 1 = 0.875 > 0$. New bracket $[1, 1.5]$.
 $c = 1.25$: $f(1.25) = 1.953 - 1.25 - 1 = -0.297 < 0$. New bracket $[1.25, 1.5]$.
 $c = 1.375$: $f(1.375) = 2.600 - 1.375 - 1 = 0.225 > 0$. New bracket $[1.25, 1.375]$.
 :::answer $\ans{[1.25,\ 1.375]}$, so the next guess is $1.3125$. (The true root is $1.3247$.)
+:::remember **Slow, but sure.**
 ```
 
 ```example Worked example 4: how many steps?
 A root lies in $[0, 1]$. How many bisection steps make sure the error is at most $0.01$? And for a root in $[1, 2]$ with error at most $0.001$?
 :::given width $1$ in both cases
 :::find the smallest $n$
+:::idea Each step halves the doubt.
 :::step First case: $\dfrac{1}{2^n} \le 0.01$, so $2^n \ge 100$. $2^6 = 64$ is too small and $2^7 = 128$ is enough.
 Second case: $2^n \ge 1000$. $2^9 = 512$ is too small and $2^{10} = 1024$ is enough.
 :::answer $\ans{7 \text{ steps and } 10 \text{ steps}}$
+:::remember **(b − a)/2ⁿ ≤ error.**
 ```
 
 ## The false position (regula falsi) method
@@ -4830,8 +5280,10 @@ Second case: $2^n \ge 1000$. $2^9 = 512$ is too small and $2^{10} = 1024$ is eno
 Do one step of false position for $x^3 - x - 1 = 0$ in $[1, 2]$.
 :::given $f(1) = -1$, $f(2) = 5$
 :::find $c$
+:::idea In place of the middle take where the straight line crosses.
 :::step $c = \dfrac{1 \cdot 5 - 2 \cdot (-1)}{5 - (-1)} = \dfrac{7}{6}$.
 :::answer $\ans{c \approx 1.1667}$. Since $f(1.1667) = -0.579 < 0$, the new bracket is $[1.1667, 2]$.
+:::remember **c = (a f(b) − b f(a))/(f(b) − f(a)).**
 ```
 
 ```remember
@@ -4881,52 +5333,64 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Solve $x^3 - 2x - 5 = 0$ by Newton-Raphson, starting from $x_0 = 2$. Do two steps.
 :::given $f(x) = x^3 - 2x - 5$, $f''(x) = 3x^2 - 2$
 :::find $x_1$ and $x_2$
+:::idea Slide down the tangent to the axis and start again there.
 :::step $f(2) = 8 - 4 - 5 = -1$, $f''(2) = 12 - 2 = 10$, so $x_1 = 2 - \dfrac{-1}{10} = 2.1$.
 $f(2.1) = 9.261 - 4.2 - 5 = 0.061$, $f''(2.1) = 13.23 - 2 = 11.23$, so $x_2 = 2.1 - \dfrac{0.061}{11.23} = 2.0946$.
 :::answer $\ans{x_1 = 2.1,\ x_2 = 2.0946}$. The true root is $2.09455$, so two steps already give four decimals.
+:::remember **x − f/f′.**
 ```
 
 ```example Worked example 2: the square-root formula
 Find $\sqrt{10}$ by Newton-Raphson from $x_0 = 3$.
 :::given $f(x) = x^2 - 10$, $f''(x) = 2x$
 :::find the iteration formula and two steps
+:::idea For a root it is the mean of guess and N/guess.
 :::step $x_{n+1} = x_n - \dfrac{x_n^2 - 10}{2x_n} = \dfrac{2x_n^2 - x_n^2 + 10}{2x_n} = \dfrac12\left(x_n + \dfrac{10}{x_n}\right)$.
 $x_1 = \tfrac12(3 + 3.3333) = 3.1667$. $x_2 = \tfrac12(3.1667 + 3.1579) = 3.16228$.
 :::answer $\ans{x_{n+1} = \tfrac12\left(x_n + \tfrac{10}{x_n}\right),\ \sqrt{10} \approx 3.1623}$
+:::remember **½(x + N/x).**
 ```
 
 ```example Worked example 3: the error after two steps
 Solve $x^2 - 2 = 0$ from $x_0 = 1$. Find the absolute error after the second iteration.
 :::given $x_{n+1} = \tfrac12\left(x_n + \tfrac{2}{x_n}\right)$, true root $\sqrt2 = 1.414214$
 :::find $|x_2 - \sqrt2|$
+:::idea The error is squared each time, so it dies fast.
 :::step $x_1 = \tfrac12(1 + 2) = 1.5$. $x_2 = \tfrac12(1.5 + 1.3333) = 1.416667$.
 Error $= 1.416667 - 1.414214 = 0.002453$.
 :::answer $\ans{\approx 0.0025}$. After step 1 the error was $0.086$; after step 2 it is about $0.086^2/2.8$, which shows the squaring.
+:::remember **Correct digits about double.**
 ```
 
 ```example Worked example 4: an engineering equation in degrees
 A generator gives $P = 1.4\sin\delta + 0.15\sin 2\delta$ (per unit). Find $\delta$ for $P = 0.8$ with one Newton-Raphson step from $\delta_0 = 30^\circ$.
 :::given $f(\delta) = 1.4\sin\delta + 0.15\sin 2\delta - 0.8$, $f''(\delta) = 1.4\cos\delta + 0.3\cos 2\delta$ (per radian)
 :::find $\delta_1$ in degrees
+:::idea The slope is per radian, so the step comes in radians.
 :::step $f(30^\circ) = 0.7 + 0.1299 - 0.8 = 0.0299$. $f''(30^\circ) = 1.2124 + 0.15 = 1.3624$.
 Correction $= -\dfrac{0.0299}{1.3624} = -0.02195$ **radian** $= -1.258^\circ$.
 :::answer $\ans{\delta_1 \approx 28.74^\circ}$
+:::remember **× 57.3 for degrees.**
 ```
 
 ```example Worked example 5: when Newton-Raphson breaks down
 Try $f(x) = x^3 - 3x + 1$ from $x_0 = 1$.
 :::given $f''(x) = 3x^2 - 3$
 :::find $x_1$
+:::idea A flat tangent never meets the axis.
 :::step $f''(1) = 3 - 3 = 0$. The tangent at $x_0 = 1$ is flat, so it never meets the $x$-axis.
 :::answer $\ans{x_1 \text{ cannot be found}}$. Pick another start, such as $x_0 = 0$ (giving $x_1 = \tfrac13$).
+:::remember **f′ = 0 → take another start.**
 ```
 
 ```example Worked example 6: one secant step
 Use the secant method on $x^3 - x - 1 = 0$ with $x_0 = 1$, $x_1 = 2$.
 :::given $f(1) = -1$, $f(2) = 5$
 :::find $x_2$
+:::idea No derivative at hand: use the line through the last two points.
 :::step $x_2 = 2 - 5 \cdot \dfrac{2 - 1}{5 - (-1)} = 2 - \dfrac56$.
 :::answer $\ans{x_2 \approx 1.1667}$. The first secant step is the same as the first false-position step.
+:::remember **Secant: slope from two points.**
 ```
 
 ```remember
@@ -4986,43 +5450,53 @@ How good each rule is:
 Find $\displaystyle\int_0^1 x^2\,dx$ with $h = 0.5$, by the trapezoidal rule and by Simpson''s rule.
 :::given $y_0 = 0$, $y_1 = 0.25$, $y_2 = 1$; exact value $\tfrac13$
 :::find both estimates
+:::idea Straight tops or curved tops on the strips.
 :::step Trapezoidal: $\dfrac{0.5}{2}\big[0 + 2(0.25) + 1\big] = 0.25 \times 1.5 = 0.375$.
 Simpson: $\dfrac{0.5}{3}\big[0 + 4(0.25) + 1\big] = \dfrac{0.5}{3} \times 2 = 0.3333$.
 :::answer $\ans{0.375 \text{ and } \tfrac13}$. Simpson is exact for $x^2$; the trapezoidal rule is too big because the curve bends upwards.
+:::remember **Trapezium: h/2(1, 2, …, 1). Simpson: h/3(1, 4, 1).**
 ```
 
 ```example Worked example 2: a table with five points
 Find $\displaystyle\int_0^1 \frac{dx}{1 + x}$ with $h = 0.25$ by both rules.
 :::given $y = 1,\ 0.8,\ 0.6667,\ 0.5714,\ 0.5$ at $x = 0, 0.25, 0.5, 0.75, 1$; exact value $\ln 2 = 0.6931$
 :::find both estimates
+:::idea The same with more strips.
 :::step Trapezoidal: $0.125\big[1 + 2(0.8 + 0.6667 + 0.5714) + 0.5\big] = 0.125 \times 5.5762 = 0.6970$.
 Simpson: $\dfrac{0.25}{3}\big[1 + 4(0.8 + 0.5714) + 2(0.6667) + 0.5\big] = 0.08333 \times 8.3190 = 0.6933$.
 :::answer $\ans{0.6970 \text{ and } 0.6933}$. Simpson is off by only $0.0002$.
+:::remember **Simpson: 1, 4, 2, 4, 1; even number of strips.**
 ```
 
 ```example Worked example 3: Simpson on a sine curve
 Find $\displaystyle\int_0^{\pi}\sin x\,dx$ with four strips by both rules.
 :::given $h = \tfrac{\pi}{4}$; $y = 0,\ 0.7071,\ 1,\ 0.7071,\ 0$; exact value 2
 :::find both estimates
+:::idea A hill lies above its chords.
 :::step Trapezoidal: $\dfrac{\pi}{8}\big[0 + 2(0.7071 + 1 + 0.7071) + 0\big] = 0.3927 \times 4.8284 = 1.8961$.
 Simpson: $\dfrac{\pi}{12}\big[0 + 4(0.7071 + 0.7071) + 2(1) + 0\big] = 0.2618 \times 7.6569 = 2.0046$.
 :::answer $\ans{1.896 \text{ and } 2.005}$. This curve bends downwards, so the trapezoidal rule is too small.
+:::remember **Bends down → trapezium too small.**
 ```
 
 ```example Worked example 4: Simpson is exact for a cubic
 Find $\displaystyle\int_0^2 x^3\,dx$ by Simpson''s rule with $h = 1$.
 :::given $y_0 = 0$, $y_1 = 1$, $y_2 = 8$
 :::find the estimate
+:::idea Simpson is a little better than one would think.
 :::step $\dfrac13\big[0 + 4(1) + 8\big] = \dfrac{12}{3} = 4$.
 :::answer $\ans{4}$, which is exactly $\tfrac{2^4}{4}$.
+:::remember **Exact up to x³.**
 ```
 
 ```example Worked example 5: one trapezoidal step of a differential equation
 $\dfrac{dx}{dt} = e^{-t}$ for $t \ge 0$, with $x(0) = 0$. Find $x(0.1)$ by one trapezoidal step.
 :::given $h = 0.1$, $g(0) = 1$, $g(0.1) = e^{-0.1} = 0.904837$
 :::find $x(0.1)$
+:::idea A step in time is one strip.
 :::step $x(0.1) = 0 + \dfrac{0.1}{2}(1 + 0.904837) = 0.05 \times 1.904837$.
 :::answer $\ans{x(0.1) \approx 0.095242}$. The exact value $1 - e^{-0.1} = 0.095163$ is very close.
+:::remember **h/2(old slope + new slope).**
 ```
 
 ```remember
@@ -5073,27 +5547,33 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Solve $y'' = x + y$, $y(0) = 1$, with $h = 0.1$. Find $y(0.2)$.
 :::given $f(x, y) = x + y$
 :::find $y_2$
+:::idea Walk a small way in the direction in which you stand.
 :::step $y_1 = 1 + 0.1(0 + 1) = 1.1$.
 $y_2 = 1.1 + 0.1(0.1 + 1.1) = 1.1 + 0.12 = 1.22$.
 :::answer $\ans{y(0.2) \approx 1.22}$. The exact value $2e^{0.2} - 1.2 = 1.2428$ is a little larger.
+:::remember **y + h·f.**
 ```
 
 ```example Worked example 2: one Heun step
 Same problem, $y'' = x + y$, $y(0) = 1$, $h = 0.1$. Find $y(0.1)$ by Heun''s method.
 :::given $f(0, 1) = 1$
 :::find $y_1$
+:::idea Look also at the slope at the end and take the mean.
 :::step Euler guess: $y^{*} = 1 + 0.1(1) = 1.1$. Slope there: $f(0.1, 1.1) = 1.2$.
 $y_1 = 1 + 0.05(1 + 1.2) = 1.11$.
 :::answer $\ans{y(0.1) \approx 1.11}$. Exact: $2e^{0.1} - 1.1 = 1.1103$.
+:::remember **Heun: guess first, then average.**
 ```
 
 ```example Worked example 3: one Runge-Kutta step
 Solve $y'' = y$, $y(0) = 1$, with $h = 0.1$ by RK4.
 :::given $f(x, y) = y$
 :::find $y_1$
+:::idea Four looks at the slope, the middle ones count double.
 :::step $k_1 = 0.1$, $k_2 = 0.1(1.05) = 0.105$, $k_3 = 0.1(1.0525) = 0.10525$, $k_4 = 0.1(1.10525) = 0.110525$.
 $y_1 = 1 + \dfrac{0.1 + 0.21 + 0.2105 + 0.110525}{6} = 1 + 0.1051708$.
 :::answer $\ans{1.1051708}$, against $e^{0.1} = 1.1051709$.
+:::remember **(k₁ + 2k₂ + 2k₃ + k₄)/6.**
 ```
 
 ## When does Euler''s method blow up?
@@ -5113,25 +5593,31 @@ Test every method on the decay equation $y'' = -\lambda y$ ($\lambda > 0$). The 
 For $y'' = -10y$, $y(0) = 1$, what is the largest step for which forward Euler stays bounded? What happens with $h = 0.3$?
 :::given $\lambda = 10$
 :::find the limit and the behaviour at $h = 0.3$
+:::idea With too large steps you jump over the goal, farther each time.
 :::step The limit is $h \le \dfrac{2}{10} = 0.2$.
 With $h = 0.3$ the factor is $1 - 3 = -2$: $y = 1, -2, 4, -8, \dots$
 :::answer $\ans{h \le 0.2}$; with $h = 0.3$ the numbers flip sign and double each step, while the true answer goes to zero.
+:::remember **h ≤ 2/λ.**
 ```
 
 ```example Worked example 5: backward Euler with a big step
 Same equation, $y'' = -10y$, $y(0) = 1$, but use backward Euler with $h = 0.3$.
 :::given $y_1 = y_0 + h(-10y_1)$
 :::find $y_1$ and $y_2$
+:::idea Backward Euler uses the slope at the end, so it never runs away.
 :::step $y_1(1 + 3) = 1$, so $y_1 = 0.25$. Then $y_2 = 0.25/4 = 0.0625$.
 :::answer $\ans{0.25, \ 0.0625}$: it dies away, as it should, even with a large step.
+:::remember **y₁ = y₀/(1 + hλ).**
 ```
 
 ```example Worked example 6: an RC circuit
 A capacitor charges by $\dfrac{dv}{dt} = \dfrac{V - v}{RC}$ with $RC = 2$ ms. Forward Euler is used. Up to what step is it stable?
 :::given $\tau = RC = 2$ ms, so $\lambda = \tfrac{1}{\tau}$
 :::find the limit on $h$
+:::idea Two time constants are the limit.
 :::step $h < 2\tau = 4$ ms.
 :::answer $\ans{h < 4 \text{ ms}}$ (and below 2 ms there is no wiggle).
+:::remember **h < 2τ.**
 ```
 
 ```remember
@@ -5183,34 +5669,42 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Fit $y = a + bx$ to $(1, 2), (2, 3), (3, 5), (4, 6)$.
 :::given $n = 4$, $\sum x = 10$, $\sum y = 16$, $\sum xy = 2 + 6 + 15 + 24 = 47$, $\sum x^2 = 30$
 :::find $a$ and $b$
+:::idea The line that lies as near as possible to all points.
 :::step $b = \dfrac{4(47) - 10(16)}{4(30) - 10^2} = \dfrac{188 - 160}{120 - 100} = 1.4$.
 $a = \bar y - b\bar x = 4 - 1.4(2.5) = 0.5$.
 :::answer $\ans{y = 0.5 + 1.4x}$
+:::remember **b = (nΣxy − ΣxΣy)/(nΣx² − (Σx)²), a = ȳ − b x̄.**
 ```
 
 ```example Worked example 2: the symmetric shortcut
 Fit a line to $(-2, 1), (-1, 2), (0, 4), (1, 5), (2, 8)$.
 :::given $\sum x = 0$, $\sum y = 20$, $\sum xy = -2 - 2 + 0 + 5 + 16 = 17$, $\sum x^2 = 10$
 :::find $a$ and $b$
+:::idea If the x are symmetric about 0, much falls away.
 :::step $b = \dfrac{17}{10} = 1.7$, $a = \bar y = \dfrac{20}{5} = 4$.
 :::answer $\ans{y = 4 + 1.7x}$
+:::remember **b = Σxy/Σx², a = ȳ.**
 ```
 
 ```example Worked example 3: a line through the origin
 A resistor gives $(I, V) = (1, 2.1), (2, 3.9), (3, 6.2)$. Fit $V = RI$.
 :::given $\sum IV = 2.1 + 7.8 + 18.6 = 28.5$, $\sum I^2 = 14$
 :::find $R$
+:::idea A line through zero needs only one number.
 :::step $R = \dfrac{28.5}{14}$.
 :::answer $\ans{R \approx 2.04}$
+:::remember **R = ΣIV/ΣI².**
 ```
 
 ```example Worked example 4: how good is the fit?
 Find the sum of squared residuals for the line $y = 0.5 + 1.4x$ of Worked example 1.
 :::given predicted values $1.9, 3.3, 4.7, 6.1$ at $x = 1, 2, 3, 4$
 :::find $S$
+:::idea How far is each point from the line? Square, so that plus and minus don''t cancel.
 :::step Residuals: $2 - 1.9 = 0.1$, $3 - 3.3 = -0.3$, $5 - 4.7 = 0.3$, $6 - 6.1 = -0.1$.
 $S = 0.01 + 0.09 + 0.09 + 0.01 = 0.2$.
 :::answer $\ans{S = 0.2}$. The residuals add up to zero, as they always do for the least-squares line.
+:::remember **S = Σ(y − line)²; the residuals themselves add to 0.**
 ```
 
 ```remember

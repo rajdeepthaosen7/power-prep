@@ -91,6 +91,7 @@ So $y(t)$ rises in a straight line from 0 at $t = 0$ to 1 at $t = 1$, and falls 
 $x(t) = e^{-t}u(t)$, $h(t) = e^{-2t}u(t)$.
 :::find
 $z = x * h$.
+:::idea Turn one round, slide it over the other, and take the area where they overlap.
 :::step Flip and slide: $x(\tau)$ lives on $\tau > 0$; $h(t - \tau)$ lives where $t - \tau > 0$, i.e. $\tau < t$
 overlap is $0 < \tau < t$ (only when $t > 0$)
 :::step Write the integral over the overlap
@@ -105,6 +106,7 @@ $e^{-2t}(e^{t} - 1) = e^{-t} - e^{-2t}$
 $\ans{z(t) = (e^{-t} - e^{-2t})\,u(t)}$.
 Sense check 1: $z(0) = 1 - 1 = 0$. The overlap at $t = 0$ has zero width, so the output must start at 0 ✓.
 Sense check 2: area of $z$ $= 1 - \tfrac12 = \tfrac12$, and area of $x$ × area of $h$ $= 1\times\tfrac12 = \tfrac12$ ✓ (the area rule, derived below).
+:::remember **e^(−at) * e^(−bt) = (e^(−at) − e^(−bt))/(b − a).**
 ```
 
 ![For t > 0 the flipped h (green) overlaps x (blue) only between 0 and t: those are the limits of the integral](fig:ss2-flip-exp)
@@ -120,6 +122,7 @@ When one signal is a plain pulse of height 1, the flip and slide becomes very si
 $x(t) = 1$ for $-0.5 < t < 0.5$ (a unit pulse of width 1 centred at 0). $y(t) = t - 2$ for $0 < t < 4$, zero elsewhere.
 :::find
 The time $t$ at which $z = x * y$ is largest, and the largest value.
+:::idea The pulse is a window. Slide it to where it catches most.
 :::step Use $z(t) = \int y(\tau)\,x(t - \tau)\,d\tau$. $x(t - \tau) = 1$ when $-0.5 < t - \tau < 0.5$
 window: $t - 0.5 < \tau < t + 0.5$
 :::step So $z(t)$ is the area of $y$ inside a window of width 1 centred at $t$
@@ -134,6 +137,7 @@ $\dfrac{1.9^2 - 0.9^2}{2} = \dfrac{3.61 - 0.81}{2} = 1.4$
 $\dfrac{2^2 - 1.1^2}{2} = \dfrac{4 - 1.21}{2} = 1.395$
 :::answer
 Largest at $\ans{t = 3.5}$, value $\ans{1.5}$. Moving the window left brings in smaller values; moving it right loses part of the window past the end of $y$.
+:::remember **Pulse * y = area of y in the window.**
 ```
 
 ![A window of width 1 slides along y(t) = t - 2; the output is the shaded area in the window, largest when the window sits on 3 to 4](fig:ss2-moving-window)
@@ -153,6 +157,7 @@ $$x[n]:\ x[0] = 1,\ x[1] = 2,\ x[2] = 3; \qquad h[n]:\ h[0] = 1,\ h[1] = 1$$
 $x = 1, 2, 3$ at $n = 0, 1, 2$; $h = 1, 1$ at $n = 0, 1$.
 :::find
 $y[n] = x[n] * h[n]$.
+:::idea Slide and add up, sample by sample.
 :::step $n = 0$: flipped $h$ covers $k = -1, 0$; only $k = 0$ meets $x$
 $y[0] = x[0]\times1 = 1$
 :::step $n = 1$: covers $k = 0, 1$
@@ -165,6 +170,7 @@ $y[3] = 3\times1 = 3$
 $y = 0$
 :::answer
 $\ans{y = 1, 3, 5, 3}$ at $n = 0, 1, 2, 3$. Length $= 3 + 2 - 1 = 4$ ✓. Sum of $y$ $= 12$, and (sum of $x$) × (sum of $h$) $= 6\times2 = 12$ ✓.
+:::remember **Length N + M − 1; sum of y = product of the sums.**
 ```
 
 **A shortcut: long multiplication without carries.** Write the samples as digits and multiply: $123\times11 = 1353$. The digits 1, 3, 5, 3 are exactly our $y$. This is no accident. In long multiplication each digit of one number is multiplied by the whole other number, shifted one place for each position, and the rows are added: that is precisely "each sample starts a shifted, scaled copy, and the copies are added". The only difference is that convolution never carries (if a column adds to 12, the sample is simply 12).
@@ -174,6 +180,7 @@ $\ans{y = 1, 3, 5, 3}$ at $n = 0, 1, 2, 3$. Length $= 3 + 2 - 1 = 4$ ✓. Sum of
 $x[-1] = 2$, $x[0] = -1$; $h[0] = 1$, $h[1] = 2$, $h[2] = 1$ (zero elsewhere).
 :::find
 $y = x * h$.
+:::idea The starts add, and then it is the same.
 :::step Start index: (start of $x$) + (start of $h$)
 $-1 + 0 = -1$
 :::step Length: $2 + 3 - 1$
@@ -189,6 +196,7 @@ $y[1] = 2 - 2 = 0$
 $y[2] = -1$
 :::answer
 $\ans{y = 2, 3, 0, -1}$ at $n = -1, 0, 1, 2$. Sum check: $(2 - 1)\times(1 + 2 + 1) = 4$, and $2 + 3 + 0 - 1 = 4$ ✓.
+:::remember **Start = start of x + start of h.**
 ```
 
 ## Properties of convolution, each with its reason
@@ -227,12 +235,14 @@ $$x(t) * h(t)\ \leftrightarrow\ X(s)\,H(s)$$
 $g(t) = 1$ for $0 < t < 1$ (zero elsewhere). Two such blocks in cascade.
 :::find
 Peak of the overall impulse response.
+:::idea Two equal boxes make a triangle.
 :::step Overall $h = g * g$: two equal unit pulses give the triangle of Example 1, from 0 to 2
 peak at $t = 1$
 :::step Peak = area of full overlap $= 1\times1$
 $1$
 :::answer
 $\ans{\text{Peak} = 1}$ (a triangle of base 2, height 1).
+:::remember **Peak = full overlap; base = 2 widths.**
 ```
 
 ### 4. The impulse does nothing; a delayed impulse only delays
@@ -252,12 +262,14 @@ A system whose impulse response is $\delta(t - t_0)$ is a pure delay. Two such d
 $h_1[n] = \delta[n - 1] + \delta[n + 1]$, $h_2[n] = \delta[n] + \delta[n - 1]$.
 :::find
 Overall impulse response.
+:::idea Impulses only shift, so multiply out like brackets.
 :::step Cascade: $h = h_1 * h_2$. Spread it out like a product of brackets (distributive rule)
 $\delta[n-1]*\delta[n] + \delta[n-1]*\delta[n-1] + \delta[n+1]*\delta[n] + \delta[n+1]*\delta[n-1]$
 :::step Shifts add in each term: $(1 + 0),\ (1 + 1),\ (-1 + 0),\ (-1 + 1)$
 $\delta[n - 1] + \delta[n - 2] + \delta[n + 1] + \delta[n]$
 :::answer
 $\ans{h[n] = \delta[n-2] + \delta[n-1] + \delta[n] + \delta[n+1]}$.
+:::remember **δ[n − a] * δ[n − b] = δ[n − a − b].**
 ```
 
 ```watchout
@@ -339,12 +351,14 @@ Because the system is linear and time-invariant, an input built from steps gives
 $h(t) = t\,u(t)$, input $u(t - 1)$.
 :::find
 Output.
+:::idea First the answer to the plain step, then shift the whole.
 :::step Step response (input $u(t)$): running area of $h$, $\int_0^t \tau\,d\tau$
 $\dfrac{t^2}{2}u(t)$
 :::step The input is delayed by 1, so delay the **whole** output (replace every $t$ by $t - 1$)
 $\dfrac{(t - 1)^2}{2}\,u(t - 1)$
 :::answer
 $\ans{y(t) = \dfrac{(t-1)^2}{2}\,u(t - 1)}$. A common wrong answer delays only the $u$ and not the $t^2$.
+:::remember **Every t becomes t − 1.**
 ```
 
 ```example A pulse into an RC-like system
@@ -352,6 +366,7 @@ $\ans{y(t) = \dfrac{(t-1)^2}{2}\,u(t - 1)}$. A common wrong answer delays only t
 $h(t) = e^{-t}u(t)$, input a unit pulse from 0 to 1, $x = u(t) - u(t - 1)$.
 :::find
 $y(1)$ and $y(2)$.
+:::idea A pulse is step on, step off.
 :::step Step response: running area of $e^{-t}$
 $s(t) = (1 - e^{-t})\,u(t)$
 :::step Output $= s(t) - s(t - 1)$. At $t = 1$ the second part is still zero
@@ -362,6 +377,7 @@ $y(2) = (1 - e^{-2}) - (1 - e^{-1})$
 $y(2) = e^{-1} - e^{-2} = 0.368 - 0.135 = 0.233$
 :::answer
 $\ans{y(1) = 0.632}$, $\ans{y(2) = 0.233}$: the output charges up while the pulse is on, then decays.
+:::remember **y = s(t) − s(t − 1).**
 ```
 
 ## How the exam asks it

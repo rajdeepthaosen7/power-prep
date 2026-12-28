@@ -54,6 +54,7 @@ This is the same rule you met for transformers ($V/f$ sets the flux). A motor is
 A $\given{400\ \text{V}}$, $\given{50\ \text{Hz}}$ motor is fed at $\given{400\ \text{V}}$, $\given{40\ \text{Hz}}$ by mistake. What happens to the flux?
 :::given rated $V/f = 400/50$; new $V/f = 400/40$
 :::find new flux ÷ rated flux
+:::idea The flux must make the voltage. The same voltage in longer cycles needs more flux.
 :::step Rated $V/f$
 $400 \div 50 = 8$ V per Hz
 :::step New $V/f$
@@ -61,6 +62,7 @@ $400 \div 40 = 10$ V per Hz
 :::step Flux ratio $\fx{= (V/f)_{new} \div (V/f)_{rated}}$
 $10 \div 8 = 1.25$
 :::answer $\ans{\text{flux rises to 1.25 times rated}}$: deep into saturation, with a very large magnetising current. To keep the flux at rated, the drive should give $8 \times 40 = 320$ V at 40 Hz.
+:::remember **φ ∝ V/f: lower both together.**
 ```
 
 ### What the torque curve does when V/f is held constant
@@ -99,6 +101,7 @@ Like a family of identical hills placed side by side: the motor that settles 30 
 A $\given{6\text{-pole}}$, $\given{415\ \text{V}}$, $\given{50\ \text{Hz}}$ motor drives a constant-torque load at $\given{970\ \text{rpm}}$. A drive lowers the frequency to $\given{35\ \text{Hz}}$ with $V/f$ constant. Find the voltage and the new speed.
 :::given 6 poles, 415 V, 50 Hz, $N = 970$ rpm; new $f = 35$ Hz; same load torque
 :::find new $V$ and new $N$
+:::idea With the same flux and load the rotor lags by the same number of **rpm**, whatever the frequency.
 :::step Keep $\fx{V/f}$: $V = 415 \times 35 \div 50$
 $415 \times 0.7 = 290.5$ V
 :::step Old $N_s = 120 \times 50 \div 6$
@@ -110,6 +113,7 @@ $4200 \div 6 = 700$ rpm
 :::step Same torque, same slip speed: $N = 700 - 30$
 $670$ rpm
 :::answer $\ans{V = 290.5\ \text{V};\ N = 670\ \text{rpm}}$. Sense check: the slip as a fraction went up from $30/1000 = 3\ \%$ to $30/700 = 4.3\ \%$, but the gap in rpm stayed 30 ✓. (In practice the voltage is set a little higher, to make up for the stator resistance drop.)
+:::remember **V/f constant → slip speed constant.**
 ```
 
 ### Above base speed: field weakening
@@ -134,6 +138,7 @@ Follow it through, step by step, at rated current (the most the motor may carry 
 A $\given{400\ \text{V}}$, $\given{50\ \text{Hz}}$ cage motor is fed at $\given{400\ \text{V}}$, $\given{60\ \text{Hz}}$. Find the change in flux, in torque at rated current, in speed, in power, and in peak torque.
 :::given rated 400 V, 50 Hz; fed 400 V, 60 Hz
 :::find the five ratios
+:::idea Above 50 Hz the voltage cannot grow, so the flux thins out: more speed, less push.
 :::step Flux ratio = new $V/f$ ÷ rated $V/f$ $= (400/60) \div (400/50)$
 $50 \div 60 = 0.833$
 :::step Torque at rated current $\fx{\propto \phi I}$
@@ -145,6 +150,7 @@ $0.833 \times 1.2 = 1.0$
 :::step Peak torque $\fx{\propto \phi^2}$
 $0.833 \times 0.833 = 0.694$
 :::answer $\ans{\text{flux and usable torque } 0.83;\ \text{speed } 1.2;\ \text{power } 1.0;\ T_{max}\ 0.69}$. This is the constant power region: faster, but weaker. Sense check: torque fell and speed rose by the same factor, so the power did not change ✓.
+:::remember **Field weakening: P constant, T_max ∝ 1/f².**
 ```
 
 ### At very low frequency: the voltage boost
@@ -159,6 +165,7 @@ The key point: **$I_1R_1$ does not fall with frequency.** At rated current it is
 A motor has $\given{231\ \text{V}}$ per phase at $\given{50\ \text{Hz}}$. At rated current its stator drop is $\given{7\ \text{V}}$. The drive keeps $V/f$ strictly constant. Estimate the flux at $\given{5\ \text{Hz}}$, and the voltage needed to restore it.
 :::given $V = 231$ V at 50 Hz; $I_1R_1 = 7$ V; new $f = 5$ Hz
 :::find flux at 5 Hz as a fraction of rated; boosted voltage
+:::idea The winding's own drop does not shrink with the frequency. At 5 Hz it eats a third of the small voltage.
 :::step At 50 Hz: $E_1 = 231 - 7$
 $224$ V
 :::step At 5 Hz with pure V/f: $V = 231 \times 5 \div 50$
@@ -172,6 +179,7 @@ $0.72$
 :::step Voltage for rated flux $= 22.4 + 7$
 $29.4$ V
 :::answer $\ans{\text{flux falls to about 0.72 of rated; boost the voltage to about 29.4 V}}$. Sense check: at 50 Hz the 7 V drop was 3 % of the voltage; at 5 Hz it is $7 \div 23.1 = 30\ \%$, so it matters only at low speed ✓.
+:::remember **Low speed needs a voltage boost: E/f must stay.**
 ```
 
 ## 2. Stator voltage control
@@ -195,6 +203,7 @@ A **fan or pump** is different. Its torque falls fast as speed falls ($T \propto
 A $\given{4\text{-pole}}$, $\given{50\ \text{Hz}}$ cage motor runs a constant-torque load with slip $\given{0.04}$ at rated voltage. The voltage is cut to $\given{0.8}$ of rated. Find the new speed.
 :::given $s_1 = 0.04$ at $V$; new voltage $0.8V$; same torque
 :::find new speed
+:::idea Less voltage makes the curve flatter, so the rotor lags a bit more. A few rpm only, but the peak falls much.
 :::step $\fx{s \propto 1/V^2}$, so $s_2 = s_1 \div 0.8^2$
 $0.8 \times 0.8 = 0.64$
 :::step Divide
@@ -206,6 +215,7 @@ $1440$ rpm
 :::step New speed $1500 \times (1 - 0.0625)$
 $1406$ rpm
 :::answer $\ans{\text{about 1406 rpm}}$, only 34 rpm lower, while the peak torque fell to 64 %. Sense check: the rotor loss rose from 4 % to 6.25 % of the air-gap power: little speed range, more heat ✓.
+:::remember **s ∝ 1/V²: poor speed control.**
 ```
 
 ```watchout
@@ -232,6 +242,7 @@ Double the rotor-circuit resistance → double the slip. The peak torque does no
 A $\given{4\text{-pole}}$, $\given{50\ \text{Hz}}$ slip-ring motor runs at $\given{1440\ \text{rpm}}$ at full-load torque with its rings shorted. Rotor resistance is $\given{0.2\ \Omega}$ per phase. Find the external resistance per phase for $\given{1200\ \text{rpm}}$ at the same torque, and the share of air-gap power then wasted.
 :::given $N_s = 1500$ rpm, $N_1 = 1440$, $N_2 = 1200$, $R_2 = 0.2\ \Omega$
 :::find $R_{ext}$; loss share
+:::idea The same torque needs the same R₂/s. Five times the slip, five times the resistance.
 :::step $s_1 = (1500 - 1440) \div 1500$
 $60 \div 1500 = 0.04$
 :::step $s_2 = (1500 - 1200) \div 1500$
@@ -245,6 +256,7 @@ $0.8\ \Omega$
 :::step Loss share $\fx{= s_2}$
 $0.2$, that is 20 %
 :::answer $\ans{R_{ext} = 0.8\ \Omega\ \text{per phase; 20 \% of the air-gap power is burnt}}$. Sense check: for a 20 % speed cut we waste 20 % of the power: the loss share always equals the slip ✓.
+:::remember **R ∝ s; the share s is burnt.**
 ```
 
 ## 4. Slip-power recovery
@@ -272,6 +284,7 @@ At $s = 0.5$ it equals the whole output power.
 A slip-ring motor delivers $\given{45\ \text{kW}}$ at slip $\given{0.25}$. Find the slip power. Compare the efficiency of the rotor circuit with resistance control and with ideal slip-power recovery (friction and stator losses ignored).
 :::given $P_0 = 45$ kW, $s = 0.25$
 :::find $P_{slip}$; efficiency both ways
+:::idea The slip share of the power is not lost by nature. Bring it out over the rings and send it back to the line.
 :::step $\fx{P_g = P_0 / (1 - s)}$
 $45 \div 0.75 = 60$ kW
 :::step $\fx{P_{slip} = sP_g}$
@@ -283,6 +296,7 @@ $0.75$
 :::step Recovery: 15 kW returned, net drawn $= 60 - 15$
 $45$ kW, efficiency $45 \div 45 = 1.0$ (ideal)
 :::answer $\ans{P_{slip} = 15\ \text{kW}}$; resistance control 75 %, recovery close to 100 % (less the converter's own small losses). Sense check: the loss share with resistors equals the slip, 25 % ✓.
+:::remember **P_slip = s/(1 − s) · P_m.**
 ```
 
 ## 5. Pole changing
@@ -306,6 +320,7 @@ This works only for **cage** motors. A cage rotor has no fixed pole number: its 
 A $\given{50\ \text{Hz}}$ cage motor has two stator windings: winding A is a consequent-pole winding for $\given{4}$ or $\given{8}$ poles, winding B is a $\given{6}$-pole winding. Find the synchronous speeds available.
 :::given $f = 50$ Hz; pole numbers 4, 8 and 6
 :::find the synchronous speeds
+:::idea Join the coils another way and one winding makes twice as many poles.
 :::step $\fx{120f}$
 $120 \times 50 = 6000$
 :::step 4 poles: $6000 \div 4$
@@ -315,6 +330,7 @@ $750$ rpm
 :::step 6 poles: $6000 \div 6$
 $1000$ rpm
 :::answer $\ans{1500,\ 1000\ \text{and}\ 750\ \text{rpm}}$: a three-speed motor. Sense check: the consequent-pole pair 1500 and 750 is in the ratio 2 : 1 ✓.
+:::remember **Pole changing: speeds in steps.**
 ```
 
 ## 6. Cascade (concatenation)
@@ -343,6 +359,7 @@ $$\frac{120f}{P_1},\quad \frac{120f}{P_2},\quad \frac{120f}{P_1 + P_2}\ \text{(c
 Two motors with $\given{6}$ and $\given{4}$ poles are connected in cascade on a $\given{50\ \text{Hz}}$ supply. Find the possible synchronous speeds.
 :::given $P_1 = 6$, $P_2 = 4$, $f = 50$ Hz
 :::find the four speeds
+:::idea One motor's rotor feeds the other. Working together they count as one motor with all the poles; against each other with the difference.
 :::step First motor alone: $6000 \div 6$
 $1000$ rpm
 :::step Second motor alone: $6000 \div 4$
@@ -354,6 +371,7 @@ $3000$ rpm
 :::step Check the cumulative case: $\fx{s_1 = P_2/(P_1 + P_2)}$
 $4 \div 10 = 0.4$; motor 1 gives $1000 \times 0.6 = 600$ rpm
 :::answer $\ans{1000,\ 1500,\ 600,\ 3000\ \text{rpm}}$. Sense check: motor 2's field turns at $120 \times 0.4 \times 50 \div 4 = 600$ rpm, the same as the shaft ✓.
+:::remember **120f/(P₁ ± P₂).**
 ```
 
 Cascade is mostly of historical and exam interest now: the set is costly, and its efficiency is only fair.

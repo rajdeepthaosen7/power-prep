@@ -48,6 +48,7 @@ In the negative half cycle the diode is off and the load current is zero, so the
 Half-wave rectifier, silicon diode (drop 0.7 V), peak load current 40 mA through a 1200 Ω load.
 :::find
 PIV of the diode.
+:::idea In the blocked half all the supply voltage stands across the diode.
 :::step Peak load voltage
 $0.04 \times 1200 = 48$ V
 :::step Supply peak = load peak + diode drop
@@ -56,6 +57,7 @@ $V_m = 48 + 0.7 = 48.7$ V
 PIV $= V_m = 48.7$ V
 :::answer
 **48.7 V.**
+:::remember **Half wave and bridge: V_m. Centre tap: 2V_m.**
 ```
 
 ### Ripple frequency
@@ -67,10 +69,12 @@ The output repeats once every supply cycle (one hump, one gap). So the ripple fr
 Half-wave rectifier on a 60 Hz supply.
 :::find
 Frequency of the ac ripple at the output.
+:::idea Count the humps per cycle.
 :::step One hump per supply cycle
 ripple frequency $= f$
 :::answer
 **60 Hz.** (A full-wave rectifier would give 120 Hz.)
+:::remember **Half wave f, full wave 2f, three-phase bridge 6f.**
 ```
 
 ### Input power factor
@@ -92,6 +96,7 @@ $V_m$ and $R$ cancel: a half-wave rectifier with a resistor always has input pf 
 $v_s = 100\sin(100\pi t)$ V, ideal diode in series with 10 Ω.
 :::find
 Input power factor.
+:::idea The source works only half of the time, so the pf falls although the load is a resistor.
 :::step Real power
 $P = 100^2/(4\times10) = 250$ W
 :::step rms source current and apparent power
@@ -100,6 +105,7 @@ $I_s = 100/(2\times10) = 5$ A; $S = (100/\sqrt2)\times5 = 353.6$ VA
 $250/353.6 = 0.707$
 :::answer
 **0.71.**
+:::remember **Half wave: 1/√2.**
 ```
 
 ## Single-phase full-wave
@@ -137,10 +143,12 @@ PIV: half-wave $V_m$; centre-tapped $2V_m$; bridge $V_m$. That is why the bridge
 $v = 322\sin314t$ rectified by a bridge, resistive load.
 :::find
 Average output voltage.
+:::idea The average height of the humps.
 :::step $V_{dc} = 2V_m/\pi$
 $2\times322/\pi = 205$ V
 :::answer
 **205 V.** (230 V is the rms value of the supply, not the dc output.)
+:::remember **2V_m/π = 0.9V_rms. Half wave: half of it.**
 ```
 
 ```example Worked example 5: power in a bridge rectifier load
@@ -148,12 +156,14 @@ $2\times322/\pi = 205$ V
 Bridge, 200 V, 50 Hz supply, 50 Ω resistive load, ideal diodes.
 :::find
 Load power.
+:::idea Turning the negative half up does not change the heat.
 :::step Output rms equals input rms
 $V_{rms} = 200$ V
 :::step $P = V_{rms}^2/R$
 $200^2/50 = 800$ W
 :::answer
 **800 W.** (Using $V_{dc} = 180$ V gives 648 W, which is only the dc part of the power.)
+:::remember **Resistor: use the rms, V²/R.**
 ```
 
 ```example Worked example 6: PIV in a centre-tapped rectifier
@@ -161,12 +171,14 @@ $200^2/50 = 800$ W
 Transformer 230 V / 50–0–50 V, two diodes.
 :::find
 PIV of each diode.
+:::idea The diode that is off sees both halves of the winding.
 :::step Peak of each half of the secondary
 $50\sqrt2$ V
 :::step The off diode sees both halves
 $2\times50\sqrt2 = 100\sqrt2$ V
 :::answer
 **$100\sqrt2 = 141$ V.**
+:::remember **Centre tap: 2V_m.**
 ```
 
 ## Highly inductive load (constant current)
@@ -196,12 +208,14 @@ It has no dc part and no even harmonics, because its two halves are mirror image
 Bridge on 230 V, 50 Hz, feeding a constant 10 A load.
 :::find
 The resistor that would draw the same rms source current.
+:::idea A constant load makes a square current at the source. Its rms is just its height.
 :::step Square-wave source current: rms
 $10$ A
 :::step With a resistor the source current is a sine of rms $230/R$; set $230/R = 10$
 $R = 23$ Ω
 :::answer
 **23 Ω.**
+:::remember **Square: rms = I.**
 ```
 
 ## Source inductance: overlap
@@ -223,6 +237,7 @@ $$\cos\mu = 1 - \frac{2\omega L_sI_d}{V_m}$$
 Bridge on 220 V, 50 Hz, $L_s = 10$ mH, constant load current 14 A.
 :::find
 Conduction angle of D1.
+:::idea The source inductance makes the current change over slowly. During this time both diodes conduct.
 :::step $\omega L_s$ and $V_m$
 $\omega L_s = 314.16\times0.01 = 3.1416$ Ω; $V_m = 220\sqrt2 = 311.13$ V
 :::step $\cos\mu = 1 - 2\omega L_sI_d/V_m$
@@ -231,6 +246,7 @@ $1 - 2\times3.1416\times14/311.13 = 0.7173$, so $\mu = 44.17°$
 $224.17°$
 :::answer
 **About 224.17°.**
+:::remember **cos μ = 1 − 2ωL_sI/V_m; conducts 180° + μ.**
 ```
 
 The same idea explains a half-wave rectifier with a freewheeling diode and a little source inductance: each hand-over between the main diode and the freewheeling diode takes an overlap, so **both** diodes conduct for more than 180°.

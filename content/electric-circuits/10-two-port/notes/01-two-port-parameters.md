@@ -89,6 +89,7 @@ The T and the Z matrix fit each other perfectly: the shared arm $Z_c$ is the "tr
 T network: input series arm $\given{10\ \Omega}$, shunt arm $\given{50\ \Omega}$, output series arm $\given{5\ \Omega}$.
 :::find
 $\find{Z_{11}}$, $\find{Z_{12}}$, $\find{Z_{21}}$, $\find{Z_{22}}$.
+:::idea Z parameters are found with ports left **open**. Send a current in at one side and ask what voltage appears on each side.
 :::step $Z_{11}$: output open, so the input sees the 10 Ω and the 50 Ω in series
 $Z_{11} = 10 + 50 = 60\ \Omega$
 :::step $Z_{21}$: output open, $V_2$ = drop on the 50 Ω shunt (no drop on the 5 Ω, it carries no current)
@@ -100,6 +101,7 @@ $V_1 = 50\times I_2$, so $Z_{12} = 50\ \Omega$
 :::answer
 $\ans{Z_{11} = 60\ \Omega,\ Z_{12} = Z_{21} = 50\ \Omega,\ Z_{22} = 55\ \Omega}$.
 Sense check: $Z_{12} = Z_{21}$, as it must be for a network of plain resistors (see reciprocity below). The common trap is $Z_{12} = 55$: adding the output arm, which carries no current when the output is open.
+:::remember **T network: Z₁₁ = left + middle, Z₂₂ = right + middle, Z₁₂ = middle.**
 ```
 
 ### Z parameters of a π network
@@ -116,6 +118,7 @@ $$Z_{11} = \frac{Z_A(Z_B + Z_C)}{\Sigma},\qquad Z_{22} = \frac{Z_B(Z_A + Z_C)}{\
 π network: shunt $\given{10\ \Omega}$ at port 1, series $\given{5\ \Omega}$, shunt $\given{20\ \Omega}$ at port 2.
 :::find
 The Z parameters.
+:::idea The same two tests. With port 2 open, the current splits into the first arm and the long way round.
 :::step Total of the three arms
 $\Sigma = 10 + 5 + 20 = 35\ \Omega$
 :::step $Z_{11}$: 10 Ω in parallel with $(5 + 20)$
@@ -129,6 +132,7 @@ $\dfrac{20\times15}{35} = \dfrac{300}{35} = 8.57\ \Omega$
 :::answer
 $\ans{Z_{11} = 7.14,\ Z_{12} = Z_{21} = 5.71,\ Z_{22} = 8.57\ \Omega}$.
 Sense check: each of $Z_{11}$ and $Z_{22}$ is smaller than the shunt arm on its own side, as a parallel combination must be.
+:::remember **π by Z: Z₁₂ = product of the shunts ÷ sum of all.**
 ```
 
 ### A harder one: a bridged T
@@ -140,6 +144,7 @@ When a resistor bridges across the T, the open test still works. You just follow
 From terminal 1 a $\given{6\ \Omega}$ goes to node N, and a $\given{2\ \Omega}$ goes from N to terminal 2. A $\given{4\ \Omega}$ goes from N to the bottom wire. A $\given{1\ \Omega}$ bridges terminal 1 to terminal 2 directly.
 :::find
 $\find{Z_{21}}$.
+:::idea Follow the current. It has two ways to N, then all of it goes down the 4 Ω. Terminal 2 is not at N: the drop on the 2 Ω comes on top.
 :::step Port 2 open: $I_1$ can reach N by the 6 Ω, or by the 1 Ω then the 2 Ω
 path A $= 6\ \Omega$, path B $= 1 + 2 = 3\ \Omega$
 :::step Current divider: share in path B $= I_1\times\dfrac{6}{6 + 3}$
@@ -152,6 +157,7 @@ $2\times\dfrac{2}{3}I_1 = \dfrac{4}{3}I_1$
 $V_2 = 4I_1 + \dfrac43 I_1 = \dfrac{16}{3}I_1$
 :::answer
 $\ans{Z_{21} = 16/3 = 5.33\ \Omega}$. The trap: taking $V_2 = V_N$ (forgetting the drop in the 2 Ω) gives 4 Ω. Lesson 2 gets the same answer a second way, by adding Y matrices.
+:::remember **V₂ is measured at the terminal, not at the inner node.**
 ```
 
 **When Z does not exist.** Take a single impedance $Z$ in the top wire between the ports (bottom wire common). Open port 2: there is now no closed path at all, so $I_1 = 0$ whatever $V_1$ is. $Z_{11} = V_1/0$ is infinite. So a pure **series** element has **no Z parameters**.
@@ -198,6 +204,7 @@ Notice the pattern: the π fits Y just as neatly as the T fits Z.
 The same π: shunt $\given{10\ \Omega}$ at port 1, series $\given{5\ \Omega}$, shunt $\given{20\ \Omega}$ at port 2.
 :::find
 The Y parameters.
+:::idea Y parameters are found with ports **shorted**. For a π they can be read off: what touches the port adds, what lies between gives a minus.
 :::step Convert each arm to admittance: $1/10$, $1/5$, $1/20$
 $Y_a = 0.1$ S, $Y_c = 0.2$ S, $Y_b = 0.05$ S
 :::step $Y_{11} = Y_a + Y_c$
@@ -209,6 +216,7 @@ $-0.2$ S
 :::answer
 $\ans{Y_{11} = 0.3,\ Y_{12} = Y_{21} = -0.2,\ Y_{22} = 0.25\ \text{S}}$.
 Notice $Y_{11} = 0.3$ S while $1/Z_{11} = 1/7.14 = 0.14$ S. They are **not** reciprocals of each other, because they are measured with port 2 in different states (shorted for Y, open for Z).
+:::remember **π: Y₁₁ = Y_a + Y_c, Y₁₂ = −Y_c.**
 ```
 
 ### Y parameters of a T network
@@ -220,6 +228,7 @@ The T is not as neat in Y, but the short test still works step by step.
 The T from before: series $\given{10\ \Omega}$, shunt $\given{50\ \Omega}$, series $\given{5\ \Omega}$.
 :::find
 $\find{Y_{11}}$, $\find{Y_{21}}$, $\find{Y_{22}}$.
+:::idea A T with the far end shorted: the last arm falls beside the middle one. So first the parallel pair, then the share of the current.
 :::step Port 2 shorted: the 5 Ω now sits in parallel with the 50 Ω
 $\dfrac{50\times5}{50 + 5} = \dfrac{250}{55} = 4.545\ \Omega$
 :::step Input sees 10 Ω in series with that
@@ -237,6 +246,7 @@ $0.075$ S
 :::answer
 $\ans{Y_{11} = 0.06875,\ Y_{12} = Y_{21} = -0.0625,\ Y_{22} = 0.075\ \text{S}}$.
 Again $Y_{11} \ne 1/Z_{11}$ ($1/60 = 0.0167$). Lesson 2 shows that the whole Y matrix is the matrix inverse of the whole Z matrix.
+:::remember **Y₁₁ is not 1/Z₁₁: one is shorted, the other open.**
 ```
 
 **When Y does not exist.** Take a single impedance $Z$ connected **across** the line (shunt), with plain wires running from port 1 to port 2. Short port 2: that short also shorts port 1, so $V_1$ must be 0 whatever current flows. $Y_{11} = I_1/0$ is infinite. So a pure **shunt** element has **no Y parameters**. (Its Z parameters are all equal to $Z$.)
@@ -266,6 +276,7 @@ They are called **hybrid** (mixed) because the four numbers have different kinds
 The T: series $\given{10\ \Omega}$, shunt $\given{50\ \Omega}$, series $\given{5\ \Omega}$.
 :::find
 $\find{h_{11}}$, $\find{h_{21}}$, $\find{h_{12}}$, $\find{h_{22}}$.
+:::idea h is a mixture: short the output for h₁₁ and h₂₁, open the input for h₁₂ and h₂₂.
 :::step Short port 2. The input sees 10 Ω + (50 parallel 5), found above
 $h_{11} = 14.545\ \Omega$
 :::step Same test: the current into the short is $\dfrac{50}{55}I_1$, and it comes out of port 2
@@ -277,6 +288,7 @@ $h_{22} = \dfrac{1}{55} = 0.0182$ S
 :::answer
 $\ans{h_{11} = 14.55\ \Omega,\ h_{12} = 0.909,\ h_{21} = -0.909,\ h_{22} = 0.0182\ \text{S}}$.
 Sense check: $h_{12} = -h_{21}$. That is the reciprocity rule for h (proved below).
+:::remember **h₁₁ in Ω, h₂₂ in S, the other two plain numbers.**
 ```
 
 A **dependent source** inside the box changes the answers, often in a surprising way. Always include it in the KCL.
@@ -286,6 +298,7 @@ A **dependent source** inside the box changes the answers, often in a surprising
 From port 1 a $\given{1\ \Omega}$ carries $I_1$ to node X. From X, a $\given{2\ \Omega}$ goes down to the bottom wire, and another $\given{2\ \Omega}$ goes to port 2. A dependent current source of value $\given{0.5\,I_1}$ sits across this last 2 Ω, pushing current from X towards port 2.
 :::find
 $\find{h_{11}}$.
+:::idea Short the output, then ordinary KCL at X. The controlled source takes away half of the current, so less is left to make a voltage.
 :::step Short port 2 ($V_2 = 0$). Now both 2 Ω resistors go from X to 0 V. KCL at X: current in = current out
 $I_1 = \dfrac{V_X}{2} + \dfrac{V_X}{2} + 0.5I_1$
 :::step Collect
@@ -294,6 +307,7 @@ $I_1 - 0.5I_1 = V_X$, so $V_X = 0.5\,I_1$
 $V_1 = 1\times I_1 + 0.5I_1 = 1.5\,I_1$
 :::answer
 $\ans{h_{11} = 1.5\ \Omega}$. Without the source it would be $1 + (2\parallel2) = 2\ \Omega$. The source carries away half of $I_1$ by itself, so the resistors pass less current and the input looks smaller. A dependent source can make an input impedance smaller than the series resistor alone, even zero or negative.
+:::remember **Controlled source: keep it in, follow the current.**
 ```
 
 **g parameters** are the h set turned around: causes $V_1$ and $I_2$, so $I_1 = g_{11}V_1 + g_{12}I_2$ and $V_2 = g_{21}V_1 + g_{22}I_2$. The g matrix is the inverse of the h matrix. They suit an amplifier driven by a voltage, but exams rarely ask them.
@@ -324,6 +338,7 @@ A quick way to remember the units: $B$ multiplies a current to give a voltage, s
 The T: series $\given{10\ \Omega}$, shunt $\given{50\ \Omega}$, series $\given{5\ \Omega}$.
 :::find
 $\find{A, B, C, D}$.
+:::idea ABCD says what is needed at the **sending** end for something at the receiving end. Open end: A and C. Shorted end: B and D.
 :::step Port 2 open: $I_1$ flows through 10 Ω and 50 Ω; $V_2$ is the drop on the 50 Ω
 $V_1 = 60I_1$ and $V_2 = 50I_1$
 :::step $A = V_1/V_2 = 60/50$
@@ -337,6 +352,7 @@ $1.1$
 :::answer
 $\ans{A = 1.2,\ B = 16\ \Omega,\ C = 0.02\ \text{S},\ D = 1.1}$.
 Check: $AD - BC = 1.2\times1.1 - 16\times0.02 = 1.32 - 0.32 = 1$ ✓ (reciprocal). $A \ne D$, so not symmetric, as expected with unequal 10 Ω and 5 Ω arms.
+:::remember **T: AD − BC = 1 is the check.**
 ```
 
 Doing the same tests with letters gives the general results. For the π, the series arm is in one piece, so $B$ comes out as just that arm; for the T, the shunt arm is in one piece, so $C$ comes out as just that arm.
@@ -392,6 +408,7 @@ Now translate the theorem into each parameter set.
 A simple amplifier model: port 1 is a $\given{5\ \Omega}$ resistor to the bottom wire. Port 2 is a $\given{2\ \Omega}$ resistor in series with a dependent voltage source $\given{10\,I_1}$ (+ at the top).
 :::find
 The Z parameters, and whether the box is reciprocal.
+:::idea Write down the two voltages directly and read off the factors. From left to right something goes over, from right to left nothing.
 :::step Port 1 side: whatever happens at port 2, $V_1$ is just the drop on the 5 Ω
 $V_1 = 5I_1 + 0\times I_2$
 :::step Port 2 side: walk down through the 2 Ω and the source
@@ -400,6 +417,7 @@ $V_2 = 10I_1 + 2I_2$
 $Z_{11} = 5,\ Z_{12} = 0,\ Z_{21} = 10,\ Z_{22} = 2\ \Omega$
 :::answer
 $\ans{Z_{12} = 0 \ne Z_{21} = 10}$: **not reciprocal.** A signal at port 1 reaches port 2, but nothing at port 2 comes back to port 1. That is exactly what an amplifier is meant to do.
+:::remember **Z₁₂ ≠ Z₂₁: a one-way box (amplifier).**
 ```
 
 ## Symmetry: do the two ends look the same?
@@ -424,6 +442,7 @@ This is 1 exactly when $Z_{11} = Z_{22}$. So the h test for symmetry is $\mathbf
 A T with both series arms $\given{4\ \Omega}$ and shunt arm $\given{8\ \Omega}$.
 :::find
 ABCD, and check both conditions.
+:::idea Two questions: is it the same seen from both ends? Does a signal pass equally both ways?
 :::step $A = 1 + Z_a/Z_c = 1 + 4/8$
 $1.5$
 :::step $B = Z_a + Z_b + Z_aZ_b/Z_c = 4 + 4 + 16/8$
@@ -436,6 +455,7 @@ $1.5$
 $2.25 - 1.25 = 1$
 :::answer
 $\ans{A = D = 1.5,\ B = 10\ \Omega,\ C = 0.125\ \text{S}}$: reciprocal ($AD - BC = 1$) ✓ and symmetric ($A = D$) ✓. In Z: $Z_{11} = Z_{22} = 12\ \Omega$, $Z_{12} = Z_{21} = 8\ \Omega$.
+:::remember **Symmetric A = D. Reciprocal AD − BC = 1.**
 ```
 
 ```remember

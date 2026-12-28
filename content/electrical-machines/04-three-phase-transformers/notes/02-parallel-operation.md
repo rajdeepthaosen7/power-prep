@@ -59,6 +59,7 @@ This current flows **even with no load**. It heats both transformers (copper los
 Two transformers in parallel have open-circuit secondary voltages of $\given{440\ \text{V}}$ and $\given{430\ \text{V}}$. Their impedances (referred to the secondary) are $\given{0.05\ \Omega}$ and $\given{0.05\ \Omega}$. Find the circulating current at no load.
 :::given $E_1 = 440$ V, $E_2 = 430$ V, $Z_1 = Z_2 = 0.05\ \Omega$
 :::find $I_c$
+:::idea Two sources side by side with unequal voltages push a current round between themselves, and only their small impedances hold it back.
 :::step Difference of voltages.
 $440 - 430 = 10$ V
 :::step Total impedance round the loop.
@@ -66,17 +67,20 @@ $0.05 + 0.05 = 0.1\ \Omega$
 :::step $\fx{I_c = (E_1 - E_2)/(Z_1 + Z_2)}$
 $10 \div 0.1 = 100$ A
 :::answer $\ans{I_c = 100\ \text{A}}$, flowing with **no load at all**, just from a 2.3 % voltage mismatch.
+:::remember **I_c = ΔE/(Z₁ + Z₂).**
 ```
 
 ```example Worked example 2: the same idea in per unit
 Two equal transformers with impedances of $\given{4\ \%}$ and $\given{6\ \%}$ are paralleled. Their voltage ratios differ by $\given{1\ \%}$. What fraction of full-load current circulates at no load?
 :::given $E_1 - E_2 = 0.01$ pu, $Z_1 = 0.04$ pu, $Z_2 = 0.06$ pu
 :::find $I_c$ in pu
+:::idea The same in per unit: 1 % voltage error on 10 % loop impedance.
 :::step Loop impedance.
 $0.04 + 0.06 = 0.10$ pu
 :::step $\fx{I_c = (E_1 - E_2)/(Z_1 + Z_2)}$
 $0.01 \div 0.10 = 0.1$ pu
 :::answer $\ans{I_c = 10\ \%\ \text{of full-load current}}$. A 1 % ratio error costs 10 % of the rating. Rule of thumb: the percentage circulating current is the ratio error divided by the sum of the per-unit impedances.
+:::remember **1 % error → 10 % current.** Same ratio is a must.
 ```
 
 ### 3. Same phase sequence and vector group
@@ -96,6 +100,7 @@ $\theta$: angle between the two secondary voltages. $\theta = 30°$ gives 0.52 E
 A Yd1 and a Yd11 transformer, each of $\given{6\ \%}$ impedance and the same rating and voltage ratio, are wrongly paralleled. Find the circulating current.
 :::given $\theta = 30° - (-30°) = 60°$; $Z_1 = Z_2 = 0.06$ pu; $E = 1$ pu
 :::find $I_c$ in pu
+:::idea Equal voltages, but 60° apart. The tips of the arrows are then a full voltage apart.
 :::step Driving voltage. $\fx{|E_1 - E_2| = 2E\sin(\theta/2)}$
 $2 \times 1 \times \sin 30° = 2 \times 0.5 = 1$ pu
 :::step Loop impedance.
@@ -103,6 +108,7 @@ $0.06 + 0.06 = 0.12$ pu
 :::step $\fx{I_c = |E_1 - E_2|/(Z_1 + Z_2)}$
 $1 \div 0.12 = 8.33$ pu
 :::answer $\ans{I_c \approx 8.3 \times \text{full-load current}}$: a short circuit in all but name. The protection would trip at once.
+:::remember **2E sin(θ/2). Never mix clock groups 1 and 11.**
 ```
 
 The **phase sequence** must match for the same reason: if one transformer's lines are connected A-B-C and the other's A-C-B, two of the three phases are 120° apart, which gives an even larger difference. (Groups III and IV, the ±30° groups, can be paralleled only after relabelling the phases of one transformer so that their angles line up.)
@@ -138,6 +144,7 @@ If $Z_{1,pu} = Z_{2,pu}$, they cancel and $\dfrac{S_1}{S_2} = \dfrac{S_{1,rated}
 Two $\given{11\ \text{kV}/400\ \text{V}}$ single-phase transformers of $\given{500\ \text{kVA}}$ and $\given{300\ \text{kVA}}$ are in parallel and share a load of $\given{600\ \text{kVA}}$. Their reactances referred to the secondary are $\given{0.020\ \Omega}$ and $\given{0.030\ \Omega}$ (resistances negligible). Find the load on each.
 :::given $X_1 = 0.020\ \Omega$, $X_2 = 0.030\ \Omega$, $S = 600$ kVA
 :::find $S_1$, $S_2$
+:::idea Two roads side by side: more goes through the easier one.
 :::step Sum of reactances.
 $0.020 + 0.030 = 0.050\ \Omega$
 :::step Share of unit 1. $\fx{S_1 = S \times X_2/(X_1 + X_2)}$
@@ -149,12 +156,14 @@ $600 \times 0.4 = 240$ kVA
 :::step How loaded is each?
 $360 \div 500 = 72\ \%$; $\ 240 \div 300 = 80\ \%$
 :::answer $\ans{S_1 = 360\ \text{kVA},\ S_2 = 240\ \text{kVA}}$. Neither is overloaded. Check: $360 + 240 = 600$ ✓. Notice the **lower-reactance** unit takes more, and the two are not equally loaded (72 % and 80 %), so their per-unit impedances are not equal.
+:::remember **Own share = the other's X over the sum.**
 ```
 
 ```example Worked example 5: equal per-unit impedances
 A $\given{600\ \text{kVA}}$ and a $\given{300\ \text{kVA}}$ transformer, both with $\given{6\ \%}$ impedance and the same X/R ratio, share a $\given{720\ \text{kVA}}$ load. Find the load on each.
 :::given $S_{r1} = 600$ kVA, $S_{r2} = 300$ kVA, equal % impedance, $S = 720$ kVA
 :::find $S_1$, $S_2$
+:::idea With equal per-unit impedance each takes what it can bear.
 :::step Equal pu impedance → load shares in the ratio of ratings.
 $600 : 300 = 2 : 1$
 :::step $S_1$.
@@ -162,12 +171,14 @@ $720 \times 2 \div 3 = 480$ kVA
 :::step $S_2$.
 $720 \times 1 \div 3 = 240$ kVA
 :::answer $\ans{480\ \text{kVA and } 240\ \text{kVA}}$: both at 80 % of their rating. This is ideal sharing.
+:::remember **Same pu Z: share by rating.** Ideal.
 ```
 
 ```example Worked example 6: unequal per-unit impedances
 Two $\given{500\ \text{kVA}}$ transformers have impedances of $\given{4\ \%}$ and $\given{6\ \%}$ (same X/R). They share a $\given{900\ \text{kVA}}$ load. Find the load on each. Is either overloaded? What is the most load the pair can carry without overloading either?
 :::given $S_r = 500$ kVA each, $Z_1 = 4\ \%$, $Z_2 = 6\ \%$, $S = 900$ kVA
 :::find $S_1$, $S_2$, largest load
+:::idea The smaller impedance takes more, though both have the same size. It is full first and sets the limit.
 :::step Same rating, so shares go inversely as % impedance. Sum.
 $4 + 6 = 10$
 :::step $S_1$ (lower impedance takes more). $\fx{S_1 = S \times Z_2/(Z_1 + Z_2)}$
@@ -178,12 +189,14 @@ $900 \times 4 \div 10 = 360$ kVA
 $S_{max} \times 0.6 = 500$
 $S_{max} = 500 \div 0.6 = 833$ kVA
 :::answer $\ans{S_1 = 540\ \text{kVA (overloaded by 8 \%)},\ S_2 = 360\ \text{kVA}}$. The pair can carry only $\ans{833\ \text{kVA}}$, not their combined 1000 kVA, without overloading unit 1.
+:::remember **S_max: when the weaker-Z unit is full.**
 ```
 
 ```example Worked example 7: different ratings and different impedances
 A $\given{1000\ \text{kVA}}$, $\given{5\ \%}$ transformer and a $\given{500\ \text{kVA}}$, $\given{4\ \%}$ transformer (same ratio, same X/R) share a $\given{1200\ \text{kVA}}$ load. Find the share of each and the largest load before one is overloaded.
 :::given unit 1: 1000 kVA, 0.05 pu; unit 2: 500 kVA, 0.04 pu (each on its own rating)
 :::find $S_1$, $S_2$, $S_{max}$
+:::idea Different sizes and impedances: give each a weight, rating over impedance, and divide the load by weights.
 :::step "Weight" of unit 1. $\fx{S_{rated}/Z_{pu}}$
 $1000 \div 0.05 = 20{,}000$
 :::step Weight of unit 2.
@@ -199,6 +212,7 @@ $738.5 \div 1000 = 74\ \%$; $\ 461.5 \div 500 = 92\ \%$
 :::step Unit 2 (the more heavily loaded one) hits 500 kVA first. It always takes 12500/32500 of the total.
 $S_{max} = 500 \times 32500 \div 12500 = 1300$ kVA
 :::answer $\ans{S_1 \approx 738.5\ \text{kVA},\ S_2 \approx 461.5\ \text{kVA};\ S_{max} = 1300\ \text{kVA}}$ (out of 1500 kVA installed). Sense check: the smaller unit has the lower % impedance, so it is the one pushed harder.
+:::remember **Weight = S_rated/Z_pu.** The smaller Z_pu fills first.
 ```
 
 ### Why equal X/R matters too
@@ -213,6 +227,7 @@ If the X/R ratios differ, the fraction has an angle, and $I_1$ and $I_2$ point i
 Two $\given{500\ \text{kVA}}$ transformers of the same ratio have impedances $\given{Z_1 = (1 + j5)\ \%}$ and $\given{Z_2 = (2 + j4)\ \%}$. They share an $\given{800\ \text{kVA}}$ load at $\given{0.8}$ pf lagging. Find the kVA, kW and pf of each.
 :::given equal ratings, so the % values can be used directly; $S = 800\angle{-36.87°}$ kVA
 :::find $S_1$, $S_2$ and their power factors
+:::idea Now the angles differ too, so divide with complex numbers. The currents are then not quite in step.
 :::step Sum of impedances.
 $Z_1 + Z_2 = 3 + j9$
 :::step Size and angle of $Z_2$.
@@ -241,6 +256,7 @@ $P_1 = 377.1 \times \cos 45.0° = 377.1 \times 0.7071 = 266.7$ kW
 $P_2 = 430.0 \times \cos 29.75° = 430.0 \times 0.8682 = 373.3$ kW
 :::answer $\ans{S_1 = 377.1\ \text{kVA at pf 0.707},\ S_2 = 430.0\ \text{kVA at pf 0.868}}$.
 Check: $266.7 + 373.3 = 640$ kW $= 800 \times 0.8$ ✓. But $377.1 + 430.0 = 807.1$ kVA, more than the 800 kVA load: the mismatch in X/R wastes 7 kVA of capacity.
+:::remember **Unlike X/R: the kVA add to more than the load.**
 ```
 
 ### Unequal voltage ratios under load
@@ -263,6 +279,7 @@ Read it slowly: the first part is the current divider we already know; the secon
 Two transformers in parallel each have $\given{Z = j0.5\ \Omega}$ (referred to the secondary). Their open-circuit voltages differ by $\given{E_1 - E_2 = 10\ \text{V}}$. They supply a load current of $\given{200\ \text{A}}$ at $\given{0.8}$ pf lagging. Find the current in each.
 :::given $Z_1 = Z_2 = j0.5\ \Omega$; $E_1 - E_2 = 10$ V; $I = 200\angle{-36.87°}$ A
 :::find $|I_1|$, $|I_2|$
+:::idea Two stories on top of each other: the load, shared fairly, and the current round the loop.
 :::step Load current in parts ($\cos = 0.8$, $\sin = 0.6$).
 $200 \times 0.8 = 160$; $\ 200 \times 0.6 = 120$
 $I = 160 - j120$ A
@@ -279,6 +296,7 @@ $|I_1| = \sqrt{80^2 + 70^2} = \sqrt{11300} = 106.3$ A
 $80 - j60 + j10 = 80 - j50$
 $|I_2| = \sqrt{80^2 + 50^2} = \sqrt{8900} = 94.3$ A
 :::answer $\ans{|I_1| \approx 106.3\ \text{A},\ |I_2| \approx 94.3\ \text{A}}$. Without the 10 V mismatch each would carry 100 A. The circulating current is purely reactive here (the loop is a pure reactance), so it adds to the reactive part of one unit's current and takes it from the other's.
+:::remember **I₁ = share + I_c, I₂ = share − I_c.**
 ```
 
 ## How the exam asks it

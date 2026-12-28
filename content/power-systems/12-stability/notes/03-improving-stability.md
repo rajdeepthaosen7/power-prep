@@ -18,6 +18,7 @@ $P_{max} = EV/X$, so raise $E$ or $V$, or lower $X$. A taller curve helps twice.
 A $\given{50\ \text{Hz}}$ machine with $\given{H = 5\ \text{s}}$, $\given{E = 1.2,\ V = 1.0\ \text{pu}}$ sends $\given{1\ \text{pu}}$ through $\given{X = 0.6\ \text{pu}}$. A series capacitor cuts the reactance to $\given{0.4\ \text{pu}}$. For a three-phase terminal fault ($P_e = 0$), compare the critical clearing time before and after.
 :::given $E = 1.2$, $V = 1$, $P_m = 1$ pu; $X$: 0.6 → 0.4; $H = 5$ s
 :::find $t_{cr}$ in both cases
+:::idea Less X gives a higher curve: the rotor starts at a smaller angle and has more room to brake.
 :::step Before: $P_{max} = 1.2/0.6 = 2$, $\delta_0 = 30^\circ$; from the previous lesson
 $\delta_{cr} = 79.56^\circ$, $t_{cr} = 0.235$ s
 :::step After: $P_{max} = 1.2/0.4$
@@ -27,6 +28,7 @@ $-0.1222$, so $\delta_{cr} = 97.02^\circ$
 :::step $t_{cr} = \sqrt{4\times5\times(97.02^\circ - 19.47^\circ)/314.16}$ with the angle 1.3534 rad
 $\sqrt{0.0862} = 0.294$ s
 :::answer $\ans{0.235\ \text{s} \to 0.294\ \text{s}}$: the breaker gets about 3 more cycles
+:::remember **Smaller X, longer t_cr.**
 ```
 
 Ways to raise the curve, and why each works:
@@ -67,9 +69,11 @@ From $t_{cr} = \sqrt{4H(\delta_{cr} - \delta_0)/\omega_sP_m}$, the critical clea
 The machine above ($P_{max} = 2$, $P_m = 1$) has $t_{cr} = \given{0.235\ \text{s}}$ with $\given{H = 5\ \text{s}}$. What is $t_{cr}$ if $H$ were $\given{10\ \text{s}}$?
 :::given $t_{cr} = 0.235$ s at $H = 5$ s
 :::find $t_{cr}$ at $H = 10$ s
+:::idea A heavy rotor gathers speed slowly. The angle stays the same, only the time grows.
 :::step $t_{cr}$ is proportional to $\sqrt{H}$, so multiply by $\sqrt{10/5}$
 $0.235\times1.414$
 :::answer $\ans{t_{cr} \approx 0.332\ \text{s}}$ (same $\delta_{cr} = 79.6^\circ$)
+:::remember **t_cr ∝ √H.**
 ```
 
 Heavier rotors cost a lot, so this is a design choice, not something added later.
@@ -89,6 +93,7 @@ Why 30–45° and not closer to 90°? Two reasons from this chapter. Near 90° t
 A machine has $\given{E = 1.2\ \text{pu}}$, $\given{V = 1.0\ \text{pu}}$, $\given{X = 0.6\ \text{pu}}$ and carries $\given{1.0\ \text{pu}}$. Find the operating angle and the steady-state margin.
 :::given $E = 1.2$, $V = 1.0$, $X = 0.6$, $P_0 = 1.0$ pu
 :::find $\delta_0$ and the margin
+:::idea How far are we below the top?
 :::step $P_{max} = EV/X = 1.2/0.6$
 $2.0$ pu
 :::step $\sin\delta_0 = 1.0/2.0$
@@ -96,6 +101,7 @@ $\delta_0 = 30^\circ$
 :::step Margin $= (2.0 - 1.0)/2.0$
 $50\%$
 :::answer $\ans{\delta_0 = 30^\circ;\ \text{margin } 50\%}$
+:::remember **Margin = (P_max − P₀)/P_max.**
 ```
 
 ## How the exam asks it

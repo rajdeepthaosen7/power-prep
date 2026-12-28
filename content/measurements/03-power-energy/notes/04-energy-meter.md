@@ -56,6 +56,7 @@ $$K = \frac{\text{revolutions}}{\text{kWh}}, \qquad \text{revolutions} = K\times
 $K = 1200$ rev/kWh; 5 revolutions in 75 s.
 :::find
 Load power.
+:::idea The disc counts energy: so many turns for one unit. Turns per hour then tell the power.
 :::step Energy for 5 revs: $5/1200$
 $0.004167$ kWh
 :::step Hours: $75/3600$
@@ -64,6 +65,7 @@ $0.02083$ h
 $0.004167/0.02083 = 0.2$ kW
 :::answer
 200 W. Without a calculator: revs per hour $= 5\times3600/75 = 240$; $240/1200 = 0.2$ kW ✓.
+:::remember **kW = revs per hour/K.**
 ```
 
 ```example Meter constant
@@ -71,6 +73,7 @@ $0.004167/0.02083 = 0.2$ kW
 10 revolutions in 100 s with a 450 W load.
 :::find
 $K$ (rev/kWh).
+:::idea How far would it turn in an hour, and how many units is that?
 :::step kW
 $0.45$
 :::step Hours: $100/3600$
@@ -81,6 +84,7 @@ $0.0125$ kWh
 $800$
 :::answer
 800 rev/kWh. Without a calculator: in 1 hour (36 × 100 s) it would make 360 rev for 0.45 kWh; $360/0.45 = 800$ ✓.
+:::remember **K = revs/kWh.**
 ```
 
 ```example Meter constant from current and time
@@ -88,6 +92,7 @@ $800$
 230 V, 20 A, unity pf; 2300 revolutions in 2 hours.
 :::find
 $K$.
+:::idea First the units: kW times hours. Then turns per unit.
 :::step Power: $230\times20$
 $4600$ W $= 4.6$ kW
 :::step Energy in 2 h
@@ -96,6 +101,7 @@ $4.6\times2 = 9.2$ kWh
 $250$
 :::answer
 250 rev/kWh.
+:::remember **K = 2300/9.2.**
 ```
 
 Sometimes the question asks for units used in an hour. Same recipe: a 600 rev/unit meter that makes 500 turns in 30 s makes $500 \times 120 = 60\,000$ turns in an hour, so $60\,000/600 = 100$ units.
@@ -112,6 +118,7 @@ Each part of the picture has its own small screw or band, and each fault has a n
 The shunt flux lags the voltage by only 85°. What is the error at unity pf and at pf 0.5 lagging?
 :::given lag $\given{85°}$; $\phi = \given{0°}$ and $\given{60°}$
 :::find percentage error
+:::idea The disc needs exactly 90° between its fluxes. Five degrees short hardly shows at pf 1, but much at low pf.
 :::step The disc now registers $VI\sin(85° - \phi)$ in place of $VI\cos\phi$. At unity pf:
 $\sin85° = 0.996$ against $\cos0° = 1$: error $-0.4\%$
 :::step At pf 0.5:
@@ -120,6 +127,7 @@ $\sin(85° - 60°) = \sin25° = 0.423$ against $\cos60° = 0.5$
 $(0.423 - 0.5)/0.5 = -0.155$
 :::answer $\ans{-0.4\%\ \text{and}\ -15.5\%}$
 The same small fault is almost invisible at unity pf and large at low pf.
+:::remember **Registers sin(Δ − φ) in place of cos φ.** Cured by the shading ring.
 ```
 
 **It is slow at light load.** Friction matters most when the push is small. A small extra torque is added by a shading loop (light-load adjustment, done at unity pf).

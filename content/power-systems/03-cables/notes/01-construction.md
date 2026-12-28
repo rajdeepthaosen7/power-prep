@@ -33,6 +33,7 @@ About thirty times more capacitance per kilometre. And the conductors are close 
 A 132 kV cable has a capacitance of 0.3 μF/km. Its conductor can carry 700 A.
 :::find
 How many kilometres of cable use up the whole current rating in charging current alone.
+:::idea A cable is a long capacitor. It draws current even with no load, more with every km.
 :::step Phase voltage
 $132 / \sqrt3 = 76.2$ kV
 :::step Charging current per km, $I = \omega C V$
@@ -41,6 +42,7 @@ $314 \times 0.3 \times 10^{-6} \times 76\,200 = 7.2$ A per km
 700 / 7.2 = 97 km
 :::answer
 After about **100 km** the cable is full of its own charging current and can carry no load at all. Long submarine links therefore use **d.c.** (chapter 17), where there is no steady charging current.
+:::remember **I_c = ωCV per km. Long: use DC.**
 ```
 
 ## Parts of a cable

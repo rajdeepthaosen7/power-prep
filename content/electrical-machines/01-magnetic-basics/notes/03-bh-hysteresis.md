@@ -55,6 +55,7 @@ Why do designers work "near the knee" and not lower? Below the knee the iron is 
 A ring has a mean length of $\given{0.4\ \text{m}}$ and $\given{200}$ turns. From its B-H curve, $B = \given{1.2\ \text{T}}$ needs $H = \given{300\ \text{A/m}}$, and $B = \given{1.6\ \text{T}}$ needs $H = \given{2000\ \text{A/m}}$. Find the current for each flux density.
 :::given $l = 0.4\ \text{m}$, $N = 200$; point 1: $1.2\ \text{T}$ at $300\ \text{A/m}$; point 2: $1.6\ \text{T}$ at $2000\ \text{A/m}$
 :::find the current for each point
+:::idea Iron is like a sponge. At first it soaks up flux easily, but when nearly full each further bit costs much.
 :::step Point 1: MMF. $\fx{F = H \times l}$
 $F_1 = 300 \times 0.4 = 120\ \text{AT}$
 :::step Point 1: current. $\fx{I = F \div N}$
@@ -67,6 +68,7 @@ $I_2 = 800 \div 200 = 4\ \text{A}$
 B rises by $1.6 \div 1.2 = 1.33$ times; the current rises by $4 \div 0.6 = 6.7$ times.
 :::answer $\ans{0.6\ \text{A at 1.2 T};\ 4\ \text{A at 1.6 T}}$
 **Sense check:** one-third more flux for nearly seven times the current: that is what "past the knee" means. ✓
+:::remember **A third more B, seven times the current.**
 ```
 
 ### μr is not constant
@@ -79,6 +81,7 @@ Because the curve bends, the ratio $\mu_r = \dfrac{B}{\mu_0 H}$ changes along it
 For the steel of the last example, find $\mu_r$ (a) at $\given{1.2\ \text{T}}$, $\given{300\ \text{A/m}}$ and (b) at $\given{1.6\ \text{T}}$, $\given{2000\ \text{A/m}}$.
 :::given (a) $B = 1.2\ \text{T}$, $H = 300\ \text{A/m}$; (b) $B = 1.6\ \text{T}$, $H = 2000\ \text{A/m}$; $\mu_0 = 4\pi \times 10^{-7}$
 :::find $\mu_r$ at each point
+:::idea μᵣ is not a fixed number of the steel. It falls as the steel fills up.
 :::step (a) First find $\mu_0 H$.
 $\mu_0 H = 12.566 \times 10^{-7} \times 300 = 3770 \times 10^{-7} = 3.77 \times 10^{-4}$
 :::step (a) Divide. $\fx{\mu_r = B \div (\mu_0 H)}$
@@ -91,6 +94,7 @@ $\mu_0 H = 12.566 \times 10^{-7} \times 2000 = 2.513 \times 10^{-3}$
 $\mu_r = 1.6 \div (2.513 \times 10^{-3}) = 0.637 \times 10^{3} = 637$
 :::answer $\ans{(a)\ \mu_r \approx 3200;\ (b)\ \mu_r \approx 640}$
 **Sense check:** the same steel has a five times smaller $\mu_r$ in saturation. A single "μr of iron" is only true in the straight part. ✓
+:::remember **μᵣ is largest near the knee.**
 ```
 
 ## Hysteresis: the iron remembers
@@ -125,6 +129,7 @@ On alternating current this happens once every cycle: 50 times a second on a 50 
 A ring of mean length $\given{0.3\ \text{m}}$ has $\given{150}$ turns. Find the reverse current needed to bring B to zero if the ring is made of (a) silicon steel with $H_c = \given{40\ \text{A/m}}$, (b) a magnet alloy with $H_c = \given{50\,000\ \text{A/m}}$.
 :::given $l = 0.3\ \text{m}$, $N = 150$; (a) $H_c = 40\ \text{A/m}$; (b) $H_c = 50\,000\ \text{A/m}$
 :::find the reverse current in each case
+:::idea Soft steel forgets at a touch, a magnet alloy holds on. The coercive force says how hard one must push back.
 :::step (a) MMF needed. $\fx{F = H_c \times l}$
 $F = 40 \times 0.3 = 12\ \text{AT}$
 :::step (a) Current. $\fx{I = F \div N}$
@@ -135,6 +140,7 @@ $F = 50\,000 \times 0.3 = 15\,000\ \text{AT}$
 $I = 15\,000 \div 150 = 100\ \text{A}$
 :::answer $\ans{(a)\ 0.08\ \text{A};\ (b)\ 100\ \text{A}}$
 **Sense check:** the steel is wiped clean by a trickle of current; the magnet alloy shrugs off anything less than 100 A. That is exactly why one makes cores and the other makes magnets. ✓
+:::remember **Reverse push = H_c · l.**
 ```
 
 ### The loop area is energy lost
@@ -155,6 +161,7 @@ Check the unit: on the graph, H is in A/m and B in T (= Wb/m² = V·s/m²). Thei
 The hysteresis loop of a core steel has an area equal to $\given{300\ \text{J/m}^3}$. The core has a volume of $\given{1500\ \text{cm}^3}$ and is magnetised at $\given{50\ \text{Hz}}$. Find the hysteresis loss in watts.
 :::given loop area $= 300\ \text{J/m}^3$ per cycle; $V = 1500\ \text{cm}^3$; $f = 50\ \text{Hz}$
 :::find hysteresis loss $P_h$
+:::idea Each cycle the tiny magnets are turned round and back; the rubbing makes heat. The loop's area is this heat per m³.
 :::step Volume in m³ ($1\ \text{cm}^3 = 10^{-6}\ \text{m}^3$).
 $V = 1500 \times 10^{-6} = 1.5 \times 10^{-3}\ \text{m}^3$
 :::step Energy lost per cycle in the whole core.
@@ -163,6 +170,7 @@ $300 \times 1.5 \times 10^{-3} = 0.45\ \text{J}$
 $P_h = 0.45 \times 50 = 22.5\ \text{W}$
 :::answer $\ans{P_h = 22.5\ \text{W}}$
 **Sense check:** a 1.5-litre core losing a couple of tens of watts is about what a small distribution transformer does. ✓
+:::remember **Area × volume × f.**
 ```
 
 ![Hysteresis loops of a soft and a hard material](fig:em1-hysteresis)
@@ -231,10 +239,12 @@ In a transformer on 50 Hz, the flux goes through its cycle 50 times a second. Th
 A transformer is used in a country with a $\given{60\ \text{Hz}}$ supply. At what frequency does its core mainly hum?
 :::given $f = 60\ \text{Hz}$
 :::find the main hum frequency
+:::idea The iron stretches when magnetised, in either direction. So twice in each cycle.
 :::step The iron stretches once in each half-cycle, whatever the sign of B. $\fx{f_{hum} = 2f}$
 $f_{hum} = 2 \times 60 = 120\ \text{Hz}$
 :::answer $\ans{120\ \text{Hz}}$ (with harmonics at 240 Hz, 360 Hz, and so on)
 **Sense check:** on 50 Hz the same reasoning gives 100 Hz, the well-known transformer hum. ✓
+:::remember **Hum = 2f.**
 ```
 
 ```remember

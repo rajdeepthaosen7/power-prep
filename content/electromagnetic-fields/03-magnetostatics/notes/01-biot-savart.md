@@ -49,6 +49,7 @@ The infinite-wire result follows from the finite-wire formula: an infinite wire 
 Long straight wire, 10 A; point 5 cm away; air.
 :::find
 $H$ and $B$.
+:::idea The field runs in circles round the wire and gets weaker as the circle grows.
 :::step $2\pi\rho = 2\times3.1416\times0.05$
 $0.314$ m
 :::step $H = 10/0.314$
@@ -57,6 +58,7 @@ $31.8$ A/m
 $4\times10^{-5}$ T $= 40\ \mu$T
 :::answer
 $H = 31.8$ A/m, $B = 40\ \mu$T (comparable to the Earth's field). Shortcut: $B = \dfrac{\mu_0I}{2\pi\rho} = \dfrac{2\times10^{-7}I}{\rho}$.
+:::remember **H = I/2πρ; B in air: 2·10⁻⁷·I/ρ.**
 ```
 
 ## Two parallel wires
@@ -74,6 +76,7 @@ Each wire's field circles round it. Midway between two wires:
 Two long wires 10 cm apart, 5 A in opposite directions.
 :::find
 $H$ midway.
+:::idea Right hand on both wires: between opposite currents both fields point the same way.
 :::step Distance from each wire
 $0.05$ m
 :::step One wire: $5/(2\pi\times0.05)$
@@ -82,6 +85,7 @@ $15.9$ A/m
 $31.8$ A/m
 :::answer
 31.8 A/m. (Same direction → 0.)
+:::remember **Opposite: add in the middle. Same way: cancel.**
 ```
 
 ## How the exam asks it

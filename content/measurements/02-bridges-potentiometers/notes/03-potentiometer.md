@@ -31,12 +31,14 @@ $$\frac{E_1}{E_2} = \frac{l_1}{l_2}$$
 Standard cell 1.18 V balances at 600 mm; test cell balances at 680 mm.
 :::find
 Emf of the test cell.
+:::idea The wire is like a ruler for volts. The known cell tells what one millimetre is worth.
 :::step Volts per mm: $1.18/600$
 $1.967$ mV/mm
 :::step $E = 680\times1.967$ mV
 $1.337$ V
 :::answer
 About 1.34 V. (The slide-wire length and 2 V range do not enter.)
+:::remember **E₂/E₁ = l₂/l₁.** At balance no current is drawn.
 ```
 
 The working battery slowly runs down, so the check with the standard cell is repeated from time to time.

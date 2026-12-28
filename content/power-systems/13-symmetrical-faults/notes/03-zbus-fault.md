@@ -40,6 +40,7 @@ So a fault at bus $k$ needs only **column $k$** of $Z_{bus}$: the diagonal gives
 A 3-bus network has $Z_{bus}$ (pu, all $j$) with rows $\given{(0.059,\ 0.061,\ 0.038)}$, $\given{(0.061,\ 0.093,\ 0.066)}$ and $\given{(0.038,\ 0.066,\ 0.110)}$. A fault occurs at bus 2 through $\given{j0.007\ \text{pu}}$. Find the fault current and the voltages at buses 1, 2 and 3.
 :::given column 2 of $Z_{bus}$: $j0.061$, $j0.093$, $j0.066$; $Z_f = j0.007$
 :::find $I_f$, $V_1$, $V_2$, $V_3$
+:::idea The column of the faulted bus tells how much each other bus sinks.
 :::step $Z_{22} + Z_f = j0.093 + j0.007$
 $j0.100$
 :::step $I_f = 1/j0.1$
@@ -51,6 +52,7 @@ $0.66$, so $V_3 = 0.34$ pu
 :::step Bus 2: $V_2 = Z_f/(Z_{22} + Z_f) = 0.007/0.1$
 $0.07$ pu
 :::answer $\ans{I_f = 10\ \text{pu};\ V_1 = 0.39,\ V_2 = 0.07,\ V_3 = 0.34\ \text{pu}}$
+:::remember **V_i = 1 − Z_ik·I_f, I_f = 1/(Z_kk + Z_f).**
 ```
 
 The bus nearest the fault in the electrical sense (largest transfer impedance to bus 2) drops the most. Here that is bus 3, with $Z_{32} = 0.066$.
@@ -59,11 +61,13 @@ The bus nearest the fault in the electrical sense (largest transfer impedance to
 Using the same $Z_{bus}$, find which bus has the highest fault level and its bolted fault current.
 :::given diagonals $Z_{11} = 0.059$, $Z_{22} = 0.093$, $Z_{33} = 0.110$ pu
 :::find the strongest bus
+:::idea The diagonal is the Thevenin impedance of the bus.
 :::step Fault current $= 1/Z_{kk}$, so the smallest diagonal wins
 $Z_{11} = 0.059$
 :::step $I_f = 1/0.059$
 $\approx 17$ pu
 :::answer $\ans{\text{bus 1, about 17 pu}}$
+:::remember **Smallest Z_kk = strongest bus.**
 ```
 
 ## How the exam asks it

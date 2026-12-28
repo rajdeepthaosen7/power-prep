@@ -37,6 +37,7 @@ On ac the pointer averages this product. If the two currents have rms values $I_
 A dc current flows through a PMMC ammeter (100 turns, 0.2 Wb/m², coil area 80 mm²) and a dynamometer ammeter ($dM/d\theta = 0.5$ mH per degree) in series. The spring constants are equal. At what current are the deflections equal? (GATE 2014 treats both torques per degree with the same spring constant.)
 :::given PMMC $\given{N = 100}$, $\given{B = 0.2}$, $\given{A = 80 \times 10^{-6}}$ m²; dynamometer $\given{dM/d\theta = 0.5 \times 10^{-3}}$
 :::find $I$ for equal deflection
+:::idea One torque grows with I, the other with I². They cross at one current.
 :::step PMMC torque constant $NBA$.
 $100 \times 0.2 \times 80 \times 10^{-6} = 1.6 \times 10^{-3}$
 :::step PMMC torque.
@@ -49,6 +50,7 @@ $1.6 \times 10^{-3}\,I = 0.5 \times 10^{-3}\,I^2$
 $I = 1.6/0.5 = 3.2$ A
 :::answer $\ans{I = 3.2\ \text{A}}$
 Below 3.2 A the PMMC meter deflects more (linear beats square law at small current); above it, the dynamometer does.
+:::remember **NBA·I = I²·dM/dθ.**
 ```
 
 ## Thermal (thermocouple) instruments

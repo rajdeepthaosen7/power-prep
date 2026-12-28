@@ -28,6 +28,7 @@ Rules for the simplest answer:
 Minimise $f(X, Y, Z) = \sum m(2, 3, 4, 5)$ and list its prime implicants.
 :::given $\given{\sum m(2, 3, 4, 5)}$, $X$ the MSB
 :::find prime implicants
+:::idea Neighbours differ in one letter only, and that letter falls out.
 :::step Minterms in binary.
 $2 = 010,\ 3 = 011,\ 4 = 100,\ 5 = 101$
 :::step Pair 2 and 3: X = 0, Y = 1 stay fixed, Z changes.
@@ -37,12 +38,14 @@ $X\bar Y$
 :::step No bigger group is possible (2, 3 and 4, 5 are not neighbours of each other).
 two prime implicants
 :::answer $\ans{f = \bar XY + X\bar Y}$
+:::remember **Pair: 1 letter gone, four: 2, eight: 3.**
 ```
 
 ```example Worked example 2: with a don't care
 $F(A, B, C) = m_0 + m_2 + m_3 + m_5 + m_7$ with a don't care at $m_1$. Simplify.
 :::given ones at 0, 2, 3, 5, 7; X at 1
 :::find simplest SOP
+:::idea A don't care is a joker: use it as 1 where it makes a group larger.
 :::step Rows with A = 0 are 0, 1, 2, 3: all 1 or X.
 group of 4: $\bar A$
 :::step Rows with C = 1 are 1, 3, 5, 7: all 1 or X.
@@ -51,12 +54,14 @@ group of 4: $C$
 $\bar A + C$
 :::answer $\ans{F = \bar A + C}$
 Without the don't care, $m_1$ could not be used and the groups would be smaller.
+:::remember **Take jokers only when they help.**
 ```
 
 ```example Worked example 3: a POS from the zeros
 Find the minimal POS of $F(A, B, C, D) = \sum m(0, 1, 3, 7, 11)$.
 :::given ones at 0, 1, 3, 7, 11
 :::find minimal POS
+:::idea For POS group the zeros, and write each letter the other way round.
 :::step Zeros.
 $2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 15$
 :::step Group of zeros 4, 5, 12, 13 ($B = 1$, $C = 0$).
@@ -69,6 +74,7 @@ $(\bar A + \bar B)$
 $(\bar C + D)$
 :::answer $\ans{F = (\bar B + C)(\bar A + C)(\bar A + \bar B)(\bar C + D)}$
 Check: $m_7 = 0111$: $(\bar 1 + 1)(1 + 1)(1 + 0)(0 + 1) = 1$. ✓
+:::remember **Zero group B = 1, C = 0 → (B̄ + C).**
 ```
 
 ![A 4-variable K-map: one square group and one corner group give F = BD + B'D'](fig:ad1-kmap)

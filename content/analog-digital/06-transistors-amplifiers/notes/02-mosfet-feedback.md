@@ -28,10 +28,12 @@ Transconductance: $g_m = k(V_{GS} - V_{TH}) = \sqrt{2kI_D}$.
 $R_D = 4.7$ kΩ, $g_m = 520$ µA/V.
 :::find
 Voltage gain.
+:::idea The gate voltage makes a current, the current a voltage on R_D. More current pulls the output down.
 :::step $A_v = -g_mR_D = -520\times10^{-6}\times4700$
 $-2.44$
 :::answer
 **−2.44.**
+:::remember **A = −g_mR_D.**
 ```
 
 ## Negative feedback
@@ -58,10 +60,12 @@ Rule: **series** connection raises impedance; **shunt** lowers it.
 CCCS: $Z_{in} = 10$ Ω, $Z_{out} = 100$ kΩ; negative feedback with loop gain 9.
 :::find
 Closed-loop output impedance.
+:::idea Feedback that looks at the output **current** makes it stiffer: a higher output impedance.
 :::step Current sampling (series at output) multiplies $Z_{out}$ by $1 + 9$
 $100\text{ k}\times10$
 :::answer
 **1000 kΩ** (and $Z_{in}$ falls to 1 Ω).
+:::remember **Series × (1 + Aβ), shunt ÷ (1 + Aβ).**
 ```
 
 ## How the exam asks it

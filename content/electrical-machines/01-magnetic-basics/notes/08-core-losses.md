@@ -51,6 +51,7 @@ The second line follows from the same working: $\Phi = BA$ and MMF $= Hl$, so $\
 A hysteresis loop drawn for a sample of steel has an area of $\given{40\ \text{cm}^2}$. The scales are $\given{1\ \text{cm} = 0.1\ \text{T}}$ and $\given{1\ \text{cm} = 50\ \text{A/m}}$. The core volume is $\given{0.005\ \text{m}^3}$ and the frequency $\given{50\ \text{Hz}}$. Find the hysteresis loss.
 :::given area $= 40\ \text{cm}^2$; 1 cm = 0.1 T; 1 cm = 50 A/m; $V = 0.005\ \text{m}^3$; $f = 50\ \text{Hz}$
 :::find hysteresis loss $P_h$ in watts
+:::idea A square centimetre of the graph is worth so many tesla times so many A/m: that is joules per m³.
 :::step Value of 1 cm² of the graph.
 $1\ \text{cm}^2 = 0.1\ \text{T} \times 50\ \text{A/m} = 5\ \text{J/m}^3$
 :::step Energy per m³ per cycle (the loop area).
@@ -60,12 +61,14 @@ $200 \times 0.005 = 1\ \text{J per cycle}$
 :::step Power: cycles per second × energy per cycle.
 $P_h = 1 \times 50 = 50\ \text{W}$
 :::answer $\ans{P_h = 50\ \text{W}}$
+:::remember **B-H loop: J per m³ and cycle.**
 ```
 
 ```example Worked example 2: loss from a Φ-MMF loop
 The hysteresis loop of a core is drawn with $\given{1\ \text{cm} = 5\ \text{AT}}$ and $\given{1\ \text{cm} = 20\ \text{mWb}}$. Its area is $\given{4\ \text{cm}^2}$. Find the hysteresis loss at $\given{50\ \text{Hz}}$.
 :::given area $= 4\ \text{cm}^2$; 1 cm = 5 AT; 1 cm = 20 mWb; $f = 50\ \text{Hz}$
 :::find hysteresis loss $P_h$
+:::idea If the axes are flux and ampere-turns, the size of the core is already in them.
 :::step Value of 1 cm² of the graph.
 $20\ \text{mWb} = 0.02\ \text{Wb}$
 $1\ \text{cm}^2 = 5\ \text{AT} \times 0.02\ \text{Wb} = 0.1\ \text{J}$
@@ -74,12 +77,14 @@ $4 \times 0.1 = 0.4\ \text{J per cycle}$
 :::step Power.
 $P_h = 0.4 \times 50 = 20\ \text{W}$
 :::answer $\ans{P_h = 20\ \text{W}}$
+:::remember **Φ-mmf loop: J per cycle for the whole core. No volume.**
 ```
 
 ```example Worked example 3: energy lost per hour, given mass and density
 An iron specimen of mass $\given{60\ \text{kg}}$ (density $\given{7500\ \text{kg/m}^3}$) is taken through a hysteresis loop of area $\given{300\ \text{J/m}^3}$ at $\given{50\ \text{Hz}}$. Find the energy lost in one hour.
 :::given $m = 60\ \text{kg}$, density $= 7500\ \text{kg/m}^3$, loop $= 300\ \text{J/m}^3$, $f = 50\ \text{Hz}$
 :::find energy lost per hour
+:::idea Mass over density gives the volume, then loss per cycle, then count the cycles of an hour.
 :::step Volume = mass ÷ density.
 $V = 60 \div 7500 = 0.008\ \text{m}^3$
 :::step Energy per cycle.
@@ -90,6 +95,7 @@ $50 \times 3600 = 180\,000\ \text{cycles}$
 :::step Energy per hour.
 $2.4 \times 180\,000 = 432\,000\ \text{J}$
 :::answer $\ans{4.32 \times 10^{5}\ \text{J}}$ per hour (that is 120 W).
+:::remember **50 Hz: 180 000 cycles in an hour.**
 ```
 
 ### Steinmetz's formula
@@ -110,6 +116,7 @@ Read the formula as: (loop area per m³ $= \eta B_m^{1.6}$) × (volume) × (cycl
 A core of volume $\given{0.006\ \text{m}^3}$ has a Steinmetz coefficient $\eta = \given{300}$ (SI units). Find the hysteresis loss at $\given{50\ \text{Hz}}$ for $B_m = \given{1.2\ \text{T}}$, and say how it changes if $B_m$ rises to $\given{1.4\ \text{T}}$.
 :::given $V = 0.006\ \text{m}^3$, $\eta = 300$, $f = 50\ \text{Hz}$, $B_m = 1.2\ \text{T}$, then $1.4\ \text{T}$
 :::find $P_h$ at 1.2 T, and the change at 1.4 T
+:::idea The loop grows faster than B, but slower than B². Steinmetz found 1.6 by measuring.
 :::step $1.2^{1.6}$ (use a calculator, or logs).
 $1.2^{1.6} = 1.339$
 :::step $\fx{P_h = \eta B_m^{1.6} f V}$
@@ -122,6 +129,7 @@ $1.1667^{1.6} = 1.280$
 $P_h = 120.5 \times 1.28 = 154\ \text{W}$
 :::answer $\ans{P_h \approx 120\ \text{W at 1.2 T};\ \approx 154\ \text{W at 1.4 T}}$
 **Sense check:** 17 % more flux density gives 28 % more hysteresis loss: more than in proportion, less than the square. ✓
+:::remember **P_h = ηB^1.6 f V.**
 ```
 
 **To reduce hysteresis loss:** use a material with a narrow loop (silicon steel, CRGO) and do not work it at too high a flux density.
@@ -176,6 +184,7 @@ The derivation assumes the eddy currents are too weak to change the flux inside 
 A core is built of laminations $\given{0.35\ \text{mm}}$ thick, of silicon steel with resistivity $\given{0.5 \times 10^{-6}\ \Omega\,\text{m}}$. It works at $B_m = \given{1.2\ \text{T}}$, $\given{50\ \text{Hz}}$. Find the eddy loss per cubic metre, and the loss if the sheets were $\given{0.5\ \text{mm}}$ thick.
 :::given $t = 0.35\ \text{mm}$, $\rho = 0.5 \times 10^{-6}\ \Omega\,\text{m}$, $B_m = 1.2\ \text{T}$, $f = 50\ \text{Hz}$
 :::find eddy loss per m³ for 0.35 mm and for 0.5 mm sheets
+:::idea Eddy currents are small short circuits inside each sheet. A thinner sheet has less voltage and less room for them.
 :::step Top of the formula, $\pi^2 f^2 B_m^2 t^2$, one factor at a time.
 $\pi^2 = 9.870$
 $f^2 = 2500$, so $9.870 \times 2500 = 24\,674$
@@ -191,6 +200,7 @@ $(0.5 \div 0.35)^2 = 1.4286^2 = 2.04$
 $1451 \times 2.04 = 2961\ \text{W/m}^3$
 :::answer $\ans{\text{about}\ 1450\ \text{W/m}^3\ \text{at 0.35 mm};\ \text{about}\ 2960\ \text{W/m}^3\ \text{at 0.5 mm}}$
 **Sense check:** steel has a density of about 7650 kg/m³, so 1450 W/m³ is about 0.19 W/kg, a fraction of the total loss figure (around 1 W/kg) quoted for transformer steel. Real cores also lose more than this simple theory gives. ✓
+:::remember **P_e ∝ B²f²t²/ρ.**
 ```
 
 ```remember
@@ -237,6 +247,7 @@ Why is the eddy loss independent of frequency at constant voltage? Raise f: the 
 A transformer has an eddy current loss of $\given{80\ \text{W}}$ at $\given{200\ \text{V}}$, 50 Hz. Find the eddy current loss at $\given{250\ \text{V}}$, 50 Hz.
 :::given $P_{e1} = 80\ \text{W}$ at $V_1 = 200\ \text{V}$; $V_2 = 250\ \text{V}$; same frequency
 :::find $P_{e2}$
+:::idea At the same frequency more voltage means more flux, and the loss goes with its square.
 :::step Eddy loss goes as $V^2$. Find the voltage ratio.
 $V_2 \div V_1 = 250 \div 200 = 1.25$
 :::step Square it.
@@ -244,12 +255,14 @@ $1.25^2 = 1.5625$
 :::step Multiply the old loss.
 $P_{e2} = 80 \times 1.5625 = 125\ \text{W}$
 :::answer $\ans{P_{e2} = 125\ \text{W}}$
+:::remember **P_e ∝ V².**
 ```
 
 ```example Worked example 5: V and f both raised by 20 %
 For a transformer, the supply voltage and frequency are both raised by $\given{20\ \%}$. By what percentage do the hysteresis and eddy current losses change?
 :::given $V$ and $f$ both × 1.2
 :::find % change in $P_h$ and in $P_e$
+:::idea V/f is unchanged, so the flux too. Only the number of cycles grows.
 :::step $B_m \propto V/f$, and V/f is unchanged.
 $B_m$ stays the same
 :::step Hysteresis loss at fixed $B_m$ goes as $f$.
@@ -257,12 +270,14 @@ $P_h$ becomes $1.2$ times: a rise of 20 %
 :::step Eddy loss at fixed $B_m$ goes as $f^2$.
 $1.2^2 = 1.44$: a rise of 44 %
 :::answer $\ans{P_h\ \text{up}\ 20\,\%,\ P_e\ \text{up}\ 44\,\%}$
+:::remember **Fixed B: hysteresis f, eddy f².**
 ```
 
 ```example Lower frequency at the same voltage
 At $\given{400\ \text{V}}$, $\given{50\ \text{Hz}}$ a transformer has $P_h = \given{200\ \text{W}}$ and $P_e = \given{100\ \text{W}}$. Find the core loss at $\given{400\ \text{V}}$, $\given{40\ \text{Hz}}$ (Steinmetz power 1.6).
 :::given $P_h = 200\ \text{W}$, $P_e = 100\ \text{W}$ at 400 V, 50 Hz; new: 400 V, 40 Hz
 :::find the new $P_h$, $P_e$ and total
+:::idea The same voltage at lower frequency needs more flux: hysteresis goes up. Eddy does not notice, as B·f stays.
 :::step Eddy loss at the same voltage does not change.
 $P_e = 100\ \text{W}$
 :::step Hysteresis goes as $f^{-0.6}$ at fixed V.
@@ -273,6 +288,7 @@ $P_h = 200 \times 1.143 = 228.7\ \text{W}$
 $228.7 + 100 = 328.7\ \text{W}$
 :::answer $\ans{P_h \approx 229\ \text{W},\ P_e = 100\ \text{W},\ P_i \approx 329\ \text{W}}$
 **Sense check:** lower frequency at full voltage means more flux density (25 % more), so the loss goes up, and the core runs closer to saturation. ✓
+:::remember **Fixed V: eddy constant, hysteresis f^−0.6.**
 ```
 
 ## Separating the two losses
@@ -289,6 +305,7 @@ Divide by $f$: $\dfrac{P_i}{f} = A + B f$. This is a straight line when $P_i/f$ 
 At constant V/f, a transformer's core loss is $\given{1000\ \text{W}}$ at $\given{50\ \text{Hz}}$ and $\given{350\ \text{W}}$ at $\given{25\ \text{Hz}}$. Find the hysteresis and eddy current losses at 50 Hz.
 :::given $P_i = 1000\ \text{W}$ at 50 Hz; $P_i = 350\ \text{W}$ at 25 Hz; V/f constant
 :::find $P_h$ and $P_e$ at 50 Hz
+:::idea Divide each loss by its frequency: hysteresis gives a fixed part, eddy one that grows with f. Two tests, two unknowns.
 :::step Write $P_i / f = A + B f$ for each test.
 $1000 \div 50 = 20$, so $20 = A + 50B$
 $350 \div 25 = 14$, so $14 = A + 25B$
@@ -305,6 +322,7 @@ $P_h = A f = 8 \times 50 = 400\ \text{W}$
 $P_e = B f^2 = 0.24 \times 2500 = 600\ \text{W}$
 :::answer $\ans{P_h = 400\ \text{W},\ P_e = 600\ \text{W}}$ at 50 Hz.
 **Sense check:** $400 + 600 = 1000$ W ✓. At 25 Hz: $8 \times 25 + 0.24 \times 625 = 200 + 150 = 350$ W ✓.
+:::remember **P/f = A + Bf.**
 ```
 
 ```watchout

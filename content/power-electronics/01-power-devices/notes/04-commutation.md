@@ -23,11 +23,13 @@ The SCR decides $t_q$; the circuit decides $t_c$. If the circuit gives less time
 An SCR has a turn-off time of 40 μs. A commutation circuit keeps it reverse biased for 25 μs. Will it turn off? What should be done?
 :::given $\given{t_q = 40\ \mu\text{s}}$, $\given{t_c = 25\ \mu\text{s}}$
 :::find whether turn-off succeeds
+:::idea The SCR needs rest to forget. If the voltage returns too early, it goes on again.
 :::step Compare.
 $t_c = 25 < t_q = 40$
 :::step The stored charge is not gone when the forward voltage returns.
 the SCR turns on again
 :::answer $\ans{\text{No. Increase } t_c \text{ (larger capacitor) or use a faster SCR}}$
+:::remember **t_c > t_q, with margin.**
 ```
 
 ## Natural and forced commutation
@@ -87,6 +89,7 @@ $$i(t) = V\sqrt{\frac{C}{L}}\,\sin\omega_0t,\qquad \omega_0 = \frac{1}{\sqrt{LC}
 An SCR in series with $L = \dfrac{100}{\pi}\ \mu\text{H}$ and $C = \dfrac{100}{\pi}\ \mu\text{F}$ is fired once on 15 V dc. The capacitor starts uncharged and the latching and holding currents are zero. How long does it conduct?
 :::given $\given{L = (100/\pi) \times 10^{-6}}$ H, $\given{C = (100/\pi) \times 10^{-6}}$ F
 :::find conduction time
+:::idea L and C swing by themselves; after a half swing the current is zero and the SCR goes off.
 :::step $LC$.
 $\left(\dfrac{100}{\pi}\right)^2 \times 10^{-12}$
 :::step $\sqrt{LC}$.
@@ -95,6 +98,7 @@ $\dfrac{100}{\pi} \times 10^{-6}$ s
 $\pi \times \dfrac{100}{\pi} \times 10^{-6} = 100 \times 10^{-6}$ s
 :::answer $\ans{100\ \mu\text{s}}$
 The 10 μs gate pulse and the 15 V do not change the time.
+:::remember **t = π√(LC).** The voltage does not matter.
 ```
 
 ## An LC circuit across a conducting thyristor (class B)
@@ -122,6 +126,7 @@ $$i_{LC} = V_0\sqrt{\frac{C}{L}}\,\sin\omega_0t = I_p\sin\omega_0t$$
 An SCR carries a steady 5 A. A capacitor of 10 μF charged to 100 V, in series with a 1 mH inductor, is switched across it so that its discharge current flows through the SCR from cathode to anode. How long after the switch closes does the SCR turn off?
 :::given $\given{I = 5}$ A, $\given{C = 10\ \mu\text{F}}$, $\given{L = 1}$ mH, $\given{V_0 = 100}$ V
 :::find time to turn off
+:::idea The ringing current runs against the load current. When both are equal the SCR has none left.
 :::step Ringing frequency.
 $\omega_0 = 1/\sqrt{10^{-3} \times 10^{-5}} = 1/10^{-4} = 10^4$ rad/s
 :::step Peak ringing current.
@@ -131,12 +136,14 @@ $i_T = 5 - 10\sin(10^4t)$
 :::step Zero when $\sin(10^4t) = 0.5$, first at $10^4t = \pi/6$.
 $t = \dfrac{\pi/6}{10^4} = 52.4 \times 10^{-6}$ s
 :::answer $\ans{\approx 52\ \mu\text{s}}$
+:::remember **I_p sin ωt = I. I_p = V√(C/L).**
 ```
 
 ```example Worked example 4: ringing that first aids the load current
 A 100 V supply feeds a 4 Ω load through a thyristor T. A 1 μF capacitor and a 4 μH inductor in series are connected across T. In steady state with T off, the capacitor is charged to 100 V with its positive plate on T's anode. T is fired at $t = 0$. How long does it conduct?
 :::given $\given{V = 100}$ V, $\given{R = 4\ \Omega}$, $\given{C = 1\ \mu\text{F}}$, $\given{L = 4\ \mu\text{H}}$
 :::find conduction time
+:::idea Here the ring first adds to the load current. Only in its second half does it work against it.
 :::step Load current once T is on.
 $I = 100/4 = 25$ A
 :::step Ringing frequency.
@@ -149,6 +156,7 @@ $i_T = 25 + 50\sin(5 \times 10^5t)$
 $t = \dfrac{7\pi/6}{5 \times 10^5} = 7.33 \times 10^{-6}$ s
 :::answer $\ans{7.33\ \mu\text{s}}$
 The resistor does not change the ring: the LC loop closes through T itself.
+:::remember **Aids first: 180° + sin⁻¹(I/I_p).**
 ```
 
 ## Complementary and impulse commutation: the turn-off time
@@ -178,11 +186,13 @@ $$t_c = RC\ln 2 \approx 0.693\,RC$$
 Two SCRs feed two 10 Ω resistors from a dc supply and commutate each other through a capacitor. Each SCR has a turn-off time of 20 μs. What is the smallest capacitor that works?
 :::given $\given{R = 10\ \Omega}$, $\given{t_q = 20\ \mu\text{s}}$
 :::find smallest $C$
+:::idea The capacitor holds the voltage reversed until it has come up to zero.
 :::step Set $t_c = t_q$.
 $RC\ln2 = 20 \times 10^{-6}$
 :::step Solve.
 $C = \dfrac{20 \times 10^{-6}}{10 \times 0.693} = 2.89 \times 10^{-6}$ F
 :::answer $\ans{\approx 2.9\ \mu\text{F}}$ (a larger value in practice, for a margin)
+:::remember **t_c = RC ln 2 = 0.693RC.**
 ```
 
 ## Anti-parallel diode across a thyristor

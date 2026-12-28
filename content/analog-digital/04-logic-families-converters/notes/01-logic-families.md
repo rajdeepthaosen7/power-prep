@@ -32,12 +32,14 @@ A logic family is a type of circuit technology used to build gates. They differ 
 Two open-collector NAND gates (inputs P, Q and R, S) share one pull-up resistor.
 :::find
 Output.
+:::idea One resistor pulls up, any gate can pull down. So the line is high only if all let go.
 :::step Wired-AND of the two outputs
 $Y = \overline{PQ}\cdot\overline{RS}$
 :::step De Morgan
 $Y = \overline{PQ + RS}$
 :::answer
 **$Y = \overline{PQ + RS}$** (an AND-OR-INVERT function).
+:::remember **Wired AND of the outputs.**
 ```
 
 ## CMOS

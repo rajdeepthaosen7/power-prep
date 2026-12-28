@@ -25,6 +25,7 @@ $$(A = B) = (A_1\odot B_1)(A_0\odot B_0)$$
 2-bit A and B (each 0–3).
 :::find
 Number of input combinations with $A > B$.
+:::idea All pairs less the equal ones, and by symmetry half of the rest.
 :::step Total combinations
 $4\times4 = 16$
 :::step Equal pairs
@@ -33,6 +34,7 @@ $4\times4 = 16$
 $(16 - 4)/2 = 6$
 :::answer
 6. (Direct count: A=1 → 1, A=2 → 2, A=3 → 3.)
+:::remember **A > B: (4ⁿ − 2ⁿ)/2.**
 ```
 
 ## Comparators in analog-to-digital conversion

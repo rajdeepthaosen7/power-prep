@@ -37,6 +37,7 @@ Notice that $Z_{11}$ comes from $Y_{22}$, not from $1/Y_{11}$. This is the matri
 From lesson 1, the T (10 Ω, 50 Ω shunt, 5 Ω) has $\given{Z_{11} = 60,\ Z_{12} = Z_{21} = 50,\ Z_{22} = 55\ \Omega}$.
 :::find
 The Y parameters.
+:::idea Y is Z turned over, but as a whole matrix: swap the diagonal, change the sign of the others, divide by the determinant.
 :::step Determinant $\Delta_Z = Z_{11}Z_{22} - Z_{12}Z_{21} = 60\times55 - 50\times50$
 $3300 - 2500 = 800\ \Omega^2$
 :::step $Y_{11} = Z_{22}/\Delta_Z = 55/800$
@@ -47,6 +48,7 @@ $-0.0625$ S
 $0.075$ S
 :::answer
 $\ans{Y_{11} = 0.06875,\ Y_{12} = Y_{21} = -0.0625,\ Y_{22} = 0.075\ \text{S}}$: exactly what the short-circuit tests gave in lesson 1 ✓. Two routes, one answer.
+:::remember **Never turn over single entries.**
 ```
 
 ```example Z of the π network by inverting Y
@@ -54,6 +56,7 @@ $\ans{Y_{11} = 0.06875,\ Y_{12} = Y_{21} = -0.0625,\ Y_{22} = 0.075\ \text{S}}$:
 From lesson 1, the π (10 Ω shunt, 5 Ω series, 20 Ω shunt) has $\given{Y_{11} = 0.3,\ Y_{12} = Y_{21} = -0.2,\ Y_{22} = 0.25\ \text{S}}$.
 :::find
 The Z parameters.
+:::idea The way back is the same recipe with Y in place of Z.
 :::step $\Delta_Y = 0.3\times0.25 - (-0.2)\times(-0.2)$
 $0.075 - 0.04 = 0.035\ \text{S}^2$
 :::step $Z_{11} = Y_{22}/\Delta_Y = 0.25/0.035$
@@ -64,6 +67,7 @@ $5.71\ \Omega$
 $8.57\ \Omega$
 :::answer
 $\ans{Z_{11} = 7.14,\ Z_{12} = Z_{21} = 5.71,\ Z_{22} = 8.57\ \Omega}$: the same as the open-circuit tests in lesson 1 ✓.
+:::remember **Two boxes, same recipe, both directions.**
 ```
 
 **When the inverse fails.** If the determinant is zero, we cannot divide by it, and the other set does not exist. A single shunt impedance $Z$ has $Z_{11} = Z_{12} = Z_{21} = Z_{22} = Z$, so $\Delta_Z = Z^2 - Z^2 = 0$: no Y parameters, just as lesson 1 found by the short test.
@@ -93,6 +97,7 @@ Each result makes physical sense. $C = 1/Z_{21}$: with port 2 open, $V_2 = Z_{21
 $\given{Z_{11} = 60,\ Z_{12} = Z_{21} = 50,\ Z_{22} = 55\ \Omega}$, $\Delta_Z = 800$.
 :::find
 $\find{A, B, C, D}$.
+:::idea Everything is divided by Z₂₁, because A and C are "input per output".
 :::step $A = Z_{11}/Z_{21} = 60/50$
 $1.2$
 :::step $B = \Delta_Z/Z_{21} = 800/50$
@@ -104,6 +109,7 @@ $1.1$
 :::answer
 $\ans{A = 1.2,\ B = 16\ \Omega,\ C = 0.02\ \text{S},\ D = 1.1}$, the same as the direct tests of lesson 1 ✓.
 Notice: if $Z_{21} = 0$ (port 1 cannot affect port 2 at all), ABCD does not exist.
+:::remember **A = Z₁₁/Z₂₁, C = 1/Z₂₁.**
 ```
 
 ## h from Z
@@ -126,6 +132,7 @@ All four are divided by $Z_{22}$, because $I_2$ was taken out of the $Z_{22}$ eq
 $\given{Z_{11} = 60,\ Z_{12} = Z_{21} = 50,\ Z_{22} = 55\ \Omega}$, $\Delta_Z = 800$.
 :::find
 The h parameters.
+:::idea For h everything is divided by Z₂₂.
 :::step $h_{11} = \Delta_Z/Z_{22} = 800/55$
 $14.55\ \Omega$
 :::step $h_{12} = Z_{12}/Z_{22} = 50/55$
@@ -136,6 +143,7 @@ $-0.909$
 $0.0182$ S
 :::answer
 $\ans{h_{11} = 14.55\ \Omega,\ h_{12} = 0.909,\ h_{21} = -0.909,\ h_{22} = 0.0182\ \text{S}}$, matching lesson 1 ✓. Also $h_{12} = -h_{21}$ ✓ (reciprocal).
+:::remember **h: ÷ Z₂₂. ABCD: ÷ Z₂₁.**
 ```
 
 The same method, used on the other sets, fills the whole table below. You do not need to learn it by heart: in the exam, write down the two equations you have and rearrange them, as we just did. The table is for revision and for checking.
@@ -204,6 +212,7 @@ and the same for $V_2$. So the whole box has $Z_{11} = Z_{11a} + Z_{11b}$, and s
 A T with arms $\given{10\ \Omega}$, $\given{5\ \Omega}$ and shunt $\given{40\ \Omega}$, and a separate $\given{10\ \Omega}$ resistor put into the common bottom wire (in series–series with the T).
 :::find
 The Z matrix of the combination.
+:::idea Boxes in series share the current, so voltages add, and so do the Z's. The common 10 Ω is felt in all four tests.
 :::step Z of the T: $Z_{11} = 10 + 40$, $Z_{22} = 5 + 40$, $Z_{12} = Z_{21} = 40$
 $\begin{bmatrix}50 & 40\\ 40 & 45\end{bmatrix}$
 :::step A lone resistor $R$ in the common wire: every open test sees it, so all four terms are $R$
@@ -212,6 +221,7 @@ $\begin{bmatrix}10 & 10\\ 10 & 10\end{bmatrix}$
 $\begin{bmatrix}60 & 50\\ 50 & 55\end{bmatrix}$
 :::answer
 $\ans{Z_{11} = 60,\ Z_{12} = Z_{21} = 50,\ Z_{22} = 55\ \Omega}$. Sense check: the 10 Ω in the common wire is simply in series with the 40 Ω shunt, which gives our old T with a 50 Ω shunt ✓.
+:::remember **Series: Z adds.**
 ```
 
 ### Parallel–parallel: add the Y matrices
@@ -234,6 +244,7 @@ This gives a neat second method for a **bridged T**: it is a plain T in parallel
 The bridged T of lesson 1: T arms $\given{6\ \Omega}$ (port 1 side), $\given{2\ \Omega}$ (port 2 side), shunt $\given{4\ \Omega}$; bridge $\given{1\ \Omega}$.
 :::find
 $\find{Z_{21}}$ of the whole.
+:::idea The bridge lies beside the T, same voltages on both. So add the Y's and turn back to Z.
 :::step Z of the T alone: $Z_{11} = 6 + 4$, $Z_{22} = 2 + 4$, $Z_{12} = Z_{21} = 4$
 $\begin{bmatrix}10 & 4\\ 4 & 6\end{bmatrix}$
 :::step $\Delta_Z = 10\times6 - 4\times4$
@@ -250,6 +261,7 @@ $\dfrac{2700 - 2304}{1936} = \dfrac{396}{1936}$
 $\dfrac{48\times44}{396} = \dfrac{2112}{396} = 5.33\ \Omega$
 :::answer
 $\ans{Z_{21} = 5.33\ \Omega}$, the same $16/3$ we got in lesson 1 by following the current ✓. The direct route was quicker here; the Y route never needs you to guess how the current splits.
+:::remember **Parallel: Y adds. Cascade: ABCD multiply.**
 ```
 
 ### Series–parallel: add the h matrices
@@ -285,6 +297,7 @@ Matrix multiplication is not like ordinary multiplication: **the order matters**
 A series $\given{2\ \Omega}$ and a shunt $\given{4\ \Omega}$ (shunt admittance $0.25$ S).
 :::find
 ABCD with (i) the series arm first, (ii) the shunt arm first.
+:::idea In a chain what leaves the first box enters the second: multiply, in the order of the chain. Turned round it is another circuit.
 :::step Series element: $\begin{bmatrix}1 & 2\\0 & 1\end{bmatrix}$; shunt element: $\begin{bmatrix}1 & 0\\ 0.25 & 1\end{bmatrix}$
 (lesson 1 table)
 :::step (i) $A = 1\times1 + 2\times0.25$
@@ -302,6 +315,7 @@ $C = 0.25\ \text{S},\ D = 1.5$
 :::answer
 (i) $\ans{A = 1.5, B = 2, C = 0.25, D = 1}$; (ii) $\ans{A = 1, B = 2, C = 0.25, D = 1.5}$.
 Sense check by the open test: in (i), with the output open, the 2 Ω and 4 Ω form a potential divider, $V_2 = V_1\times4/6$, so $A = 6/4 = 1.5$ ✓. In (ii), the series 2 Ω carries no current when the output is open, so $V_2 = V_1$ and $A = 1$ ✓. Both have $AD - BC = 1$ ✓.
+:::remember **Order matters: series first ≠ shunt first.**
 ```
 
 Multiply three matrices (series $Z_a$, shunt $1/Z_c$, series $Z_b$) and you get the T row of the lesson 1 ABCD table. A long chain of identical sections, such as a ladder filter or a line split into many small pieces, is just one matrix raised to a power.
@@ -322,6 +336,7 @@ Why reciprocal only? A T or π of plain elements has three arms, so it can match
 The T with $\given{Y_{11} = 55/800,\ Y_{12} = Y_{21} = -50/800,\ Y_{22} = 60/800\ \text{S}}$ (from the first example).
 :::find
 The equivalent π, as resistances.
+:::idea Read the π backward from Y: the bridge is −Y₁₂, the shunts are what is left at each port.
 :::step Series arm $Y_c = -Y_{12} = 50/800$ S
 $R_c = 800/50 = 16\ \Omega$
 :::step Port 1 shunt $Y_a = Y_{11} + Y_{12} = (55 - 50)/800 = 5/800$ S
@@ -331,6 +346,7 @@ $R_b = 800/10 = 80\ \Omega$
 :::answer
 $\ans{\pi:\ 160\ \Omega\ \text{(port 1 shunt)},\ 16\ \Omega\ \text{(series)},\ 80\ \Omega\ \text{(port 2 shunt)}}$.
 Sense check with star–delta (the T is a star, the π a delta): $\Sigma(\text{products}) = 10\times5 + 5\times50 + 50\times10 = 800$. Each delta arm = 800 ÷ the opposite star arm: $800/50 = 16$, $800/5 = 160$, $800/10 = 80$ ✓.
+:::remember **T → π is just star → delta.**
 ```
 
 ## A two-port between a source and a load
@@ -364,6 +380,7 @@ Two checks to trust the formula. Load removed ($Z_L \to \infty$): $Z_{in} \to A/
 The T (10 Ω, 50 Ω shunt, 5 Ω): $A = 1.2$, $B = 16\ \Omega$, $C = 0.02$ S, $D = 1.1$. Source $\given{V_s = 140\ \text{V}}$, $\given{Z_s = 10\ \Omega}$; load $\given{Z_L = 20\ \Omega}$.
 :::find
 $\find{Z_{in}}$, $\find{V_2}$, $\find{Z_{out}}$.
+:::idea At the input the box with its load looks like one impedance. Then it is a simple loop. From the output side A and D change places.
 :::step $AZ_L + B = 1.2\times20 + 16$
 $24 + 16 = 40\ \Omega$
 :::step $CZ_L + D = 0.02\times20 + 1.1$
@@ -381,6 +398,7 @@ $27/1.4 = 19.29\ \Omega$
 :::answer
 $\ans{Z_{in} = 26.67\ \Omega,\ V_2 = 50.9\ \text{V},\ Z_{out} = 19.29\ \Omega}$.
 Check by plain circuit sense: looking in, $10 + 50\parallel(5 + 20) = 10 + 16.67 = 26.67$ ✓. Looking back from the load, $5 + 50\parallel(10 + 10) = 5 + 14.29 = 19.29$ ✓. Thevenin: $V_{Th} = 50\times140/70 = 100$ V, so $V_2 = 100\times20/39.29 = 50.9$ V ✓.
+:::remember **Z_in = (AZ_L + B)/(CZ_L + D).**
 ```
 
 ## Standard two-ports to know
@@ -429,12 +447,14 @@ A power line is the classic ABCD two-port: port 1 is the sending end (S), port 2
 A line has $\given{A = 0.96}$ (taken as a real number) and is fed at $\given{V_S = 220\ \text{kV}}$. The load is switched off.
 :::find
 $\find{V_R}$ at no load.
+:::idea With no load V_S = A·V_R, and A is a little below 1. So the far end is higher than the start: the line's capacitance pushes it up.
 :::step Port 2 open, so $V_S = A\,V_R$
 $V_R = V_S/A$
 :::step Divide
 $220/0.96 = 229.2$ kV
 :::answer
 $\ans{V_R \approx 229\ \text{kV}}$: higher than the sending voltage, because $A < 1$. This rise at no load (from the line's own capacitance) is the Ferranti effect of the power systems chapter.
+:::remember **No load: V_R = V_S/A (Ferranti).**
 ```
 
 ## How the exam asks it

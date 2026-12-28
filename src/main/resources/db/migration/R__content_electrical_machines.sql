@@ -175,6 +175,7 @@ Put a compass near a wire carrying direct current: the needle turns. (This was O
 A coil lies along a table, from left to right. Looking at its right-hand end, you see the current going round **anticlockwise**. Which end of the coil is its N-pole?
 :::given current anticlockwise as seen from the right-hand end
 :::find the N-pole
+:::idea Curl the fingers of the right hand the way the current runs round the coil. The thumb shows where the lines come out: that end is North.
 :::step Curl the fingers of the right hand the way the current goes, as seen from the right-hand end.
 anticlockwise as seen from the right-hand end
 :::step For fingers curling anticlockwise in front of you, the thumb points towards you.
@@ -183,6 +184,7 @@ thumb points out of the right-hand end
 N-pole = right-hand end
 :::answer $\ans{\text{The right-hand end is North.}}$
 **Sense check:** look at a N-pole from outside and the current always goes anticlockwise; look at a S-pole and it goes clockwise. ✓
+:::remember **Seen from outside: anticlockwise = N, clockwise = S.**
 ```
 
 ## Magnetic flux, Φ
@@ -238,6 +240,7 @@ Using $10^{-2}$ for cm² (a common slip) makes the answer 100 times wrong.
 A transformer core has a cross-section of $\given{40\ \text{cm}^2}$ and carries a flux of $\given{5\ \text{mWb}}$. Find the flux density in the core.
 :::given $A = 40\ \text{cm}^2$, $\Phi = 5\ \text{mWb}$
 :::find flux density $B$
+:::idea Flux is how many lines in all, flux density how closely they are packed. So divide by the area, in m².
 :::step Change both values to SI units.
 $A = 40\ \text{cm}^2 = 40 \times 10^{-4}\ \text{m}^2$
 $\Phi = 5\ \text{mWb} = 5 \times 10^{-3}\ \text{Wb}$
@@ -249,12 +252,14 @@ $= 0.125 \times 10^{1}$
 $= 1.25\ \text{T}$
 :::answer $\ans{B = 1.25\ \text{T}}$
 **Sense check:** 1.25 T is inside the normal working range of transformer iron (1 to 1.7 T). ✓
+:::remember **1 cm² = 10⁻⁴ m². Iron works at 1 to 1.7 T.**
 ```
 
 ```example Flux from the flux density (turned round)
 A core of cross-section $\given{12\ \text{cm} \times 10\ \text{cm}}$ is to work at $\given{B = 1.5\ \text{T}}$. What flux does it carry?
 :::given $A = 12\ \text{cm} \times 10\ \text{cm}$, $B = 1.5\ \text{T}$
 :::find flux $\Phi$
+:::idea The same turned round: so many lines per square metre, times the square metres.
 :::step Area in cm².
 $A = 12 \times 10 = 120\ \text{cm}^2$
 :::step Area in m² (× $10^{-4}$).
@@ -264,6 +269,7 @@ $\Phi = 1.5 \times 0.012$
 $= 0.018\ \text{Wb}$
 :::answer $\ans{\Phi = 18\ \text{mWb}}$
 **Sense check:** a big power-transformer core (about 10 cm × 12 cm) carries tens of milliwebers; a small 1 kVA core carries 1 to 2 mWb. ✓
+:::remember **Φ = B · A.**
 ```
 
 ## Magnetising force (field intensity), H
@@ -297,6 +303,7 @@ Why the **mean** length? Flux near the inner edge of the ring has a shorter trip
 A coil of $\given{100}$ turns carries $\given{2\ \text{A}}$. It is wound on a ring whose mean length is $\given{0.5\ \text{m}}$. Find H. What would H be if the same coil were wound on a ring of mean length 1 m?
 :::given $N = 100$, $I = 2\ \text{A}$, $l = 0.5\ \text{m}$
 :::find $H$, and $H$ on a 1 m ring
+:::idea The coil''s push, 200 ampere-turns, is spread over the whole ring. A longer ring gets less push on each metre.
 :::step Total push of the coil. $\fx{NI}$
 $NI = 100 \times 2 = 200\ \text{AT}$
 :::step Spread it over the path. $\fx{H = NI \div l}$
@@ -306,6 +313,7 @@ $= 400\ \text{A/m}$
 $H = 200 \div 1 = 200\ \text{A/m}$
 :::answer $\ans{H = 400\ \text{A/m}}$ on the 0.5 m ring, $\ans{200\ \text{A/m}}$ on the 1 m ring.
 **Sense check:** same coil, path twice as long, half the push per metre. ✓
+:::remember **H = NI/l.**
 ```
 
 Think of the difference between H and B like this: **H is the cause** (how hard the coil is pushing, per metre), **B is the effect** (how much flux per m² actually appears). H depends only on the coil and the length of the path; it does not care what the ring is made of. B depends on H **and** on the material. The link between them is the next idea.
@@ -346,6 +354,7 @@ $$\fx{B = \mu_0\,\mu_r\,H}$$
 An iron ring has a mean length of $\given{60\ \text{cm}}$. A coil of $\given{300}$ turns on it carries $\given{0.5\ \text{A}}$. The relative permeability of the iron is $\given{2000}$. Find H and B.
 :::given $l = 60\ \text{cm}$, $N = 300$, $I = 0.5\ \text{A}$, $\mu_r = 2000$
 :::find $H$ and $B$
+:::idea First the push per metre (H), which does not ask for the material. Then the material answers with B.
 :::step Change the length to metre.
 $l = 60\ \text{cm} = 60 \div 100 = 0.6\ \text{m}$
 :::step Find the ampere-turns. $\fx{NI}$
@@ -366,12 +375,14 @@ $B = 628.3 \times 10^{-3}$
 $= 0.628\ \text{T}$
 :::answer $\ans{H = 250\ \text{A/m}}$ and $\ans{B \approx 0.63\ \text{T}}$
 **Sense check:** with air instead of iron ($\mu_r = 1$) the same coil would give only $0.628 \div 2000 = 0.000314$ T. Iron multiplies the flux 2000 times. That is exactly why every machine has an iron core.
+:::remember **H is the cause, B the effect: B = μ₀μᵣH.**
 ```
 
 ```example Finding μr from a measurement
 A sample of steel gives $\given{B = 1.2\ \text{T}}$ when $\given{H = 600\ \text{A/m}}$. Find its permeability and its relative permeability.
 :::given $B = 1.2\ \text{T}$, $H = 600\ \text{A/m}$
 :::find $\mu$ and $\mu_r$
+:::idea How good is this iron compared with air? Take what it gives, divide by what air would give for the same H.
 :::step Permeability is B per unit H. $\fx{\mu = B \div H}$
 $\mu = 1.2 \div 600$
 $= 0.002\ \text{H/m}$
@@ -383,6 +394,7 @@ $= 0.0001592 \times 10^{7}$
 $= 1592$
 :::answer $\ans{\mu = 2 \times 10^{-3}\ \text{H/m}}$, $\ans{\mu_r \approx 1590}$
 **Sense check:** a relative permeability in the low thousands is just what transformer steel has. ✓
+:::remember **μᵣ = B/(μ₀H).**
 ```
 
 ## Kinds of magnetic materials
@@ -410,6 +422,7 @@ It is the "extra" that the material adds on top of free space: zero for vacuum, 
 Aluminium has a susceptibility of $\given{\chi = 2.1 \times 10^{-5}}$. Find its relative permeability. Is it worth using as a core?
 :::given $\chi = 2.1 \times 10^{-5}$
 :::find $\mu_r$
+:::idea Susceptibility says how much **more** than air. So just add 1.
 :::step Write χ as a decimal.
 $2.1 \times 10^{-5} = 0.000021$
 :::step Add 1. $\fx{\mu_r = 1 + \chi}$
@@ -417,6 +430,7 @@ $\mu_r = 1 + 0.000021$
 $= 1.000021$
 :::answer $\ans{\mu_r = 1.000021}$: aluminium is "almost air" magnetically, so it is useless as a core.
 **Sense check:** χ is small and positive, so aluminium is paramagnetic, just as the table says. ✓
+:::remember **μᵣ = 1 + χ.**
 ```
 
 ```remember
@@ -436,6 +450,7 @@ $= 1.000021$
 A coil of $\given{500}$ turns on a ring of mean length $\given{0.4\ \text{m}}$ must produce $\given{B = 1\ \text{T}}$. Find the current needed (a) with an iron ring of $\given{\mu_r = 4000}$, (b) with a wooden ring.
 :::given $N = 500$, $l = 0.4\ \text{m}$, $B = 1\ \text{T}$; $\mu_r = 4000$ or $1$
 :::find the current $I$ in each case
+:::idea Iron is about 4000 times more willing than wood. So wood needs 4000 times the current. That is why machines are made of iron.
 :::step Permeability of the iron. $\fx{\mu = \mu_0 \mu_r}$
 $\mu = 12.566 \times 10^{-7} \times 4000 = 5.026 \times 10^{-3}\ \text{H/m}$
 :::step H needed with iron. $\fx{H = B \div \mu}$
@@ -451,6 +466,7 @@ $H l = 7.96 \times 10^{5} \times 0.4 = 3.18 \times 10^{5}\ \text{AT}$
 $I = 3.18 \times 10^{5} \div 500 = 637\ \text{A}$
 :::answer $\ans{(a)\ 0.16\ \text{A}}$; $\ans{(b)\ \text{about}\ 640\ \text{A}}$
 **Sense check:** the ratio $637 \div 0.16 \approx 4000 = \mu_r$. 640 A would melt an ordinary coil: without iron, practical machines are impossible. ✓
+:::remember **NI = Bl/μ.**
 ```
 
 ## Summary of this topic
@@ -743,12 +759,14 @@ The right-hand side of Ampere''s law, $NI$, is the total push that drives flux r
 Coil A has $\given{500}$ turns carrying $\given{2\ \text{A}}$. Coil B has $\given{1000}$ turns carrying $\given{1\ \text{A}}$. Which one pushes harder on the iron?
 :::given coil A: $N = 500$, $I = 2\ \text{A}$; coil B: $N = 1000$, $I = 1\ \text{A}$
 :::find the MMF of each
+:::idea For the iron only turns times current counts. Many turns with little current push just as hard as few with much.
 :::step Coil A. $\fx{F = NI}$
 $F_A = 500 \times 2 = 1000\ \text{AT}$
 :::step Coil B.
 $F_B = 1000 \times 1 = 1000\ \text{AT}$
 :::answer $\ans{\text{Both give}\ 1000\ \text{AT}}$: the iron cannot tell the difference.
 **Sense check:** coil B uses half the current but twice the turns, so the copper loss and the size differ, but the magnetic push is the same. ✓
+:::remember **mmf = N · I.**
 ```
 
 ## Reluctance: where the formula comes from
@@ -793,6 +811,7 @@ $$\fx{S = \dfrac{l}{\mu_0\,\mu_r\,A}} \qquad\qquad \fx{\Phi = \dfrac{F}{S} = \df
 An iron core has a mean length of $\given{80\ \text{cm}}$, a cross-section of $\given{10\ \text{cm}^2}$ and a relative permeability of $\given{1600}$. Find its reluctance.
 :::given $l = 80\ \text{cm}$, $A = 10\ \text{cm}^2$, $\mu_r = 1600$
 :::find reluctance $S$
+:::idea Reluctance is the resistance of a road for flux: long makes it hard, wide and good iron make it easy.
 :::step Change to SI units.
 $l = 80\ \text{cm} = 0.8\ \text{m}$
 $A = 10\ \text{cm}^2 = 10 \times 10^{-4} = 10^{-3}\ \text{m}^2$
@@ -809,12 +828,14 @@ $0.8 \div 2.0106 = 0.3979$ (because $2 \times 0.4 = 0.8$, a little less than 0.4
 $S = 0.398 \times 10^{6}\ \text{AT/Wb}$
 :::answer $\ans{S \approx 3.98 \times 10^{5}\ \text{AT/Wb}}$
 **Without a calculator:** $4\pi \times 1600 \approx 12.57 \times 1600 \approx 20\,000$. So the bottom is about $2 \times 10^{-3} \times 10^{-3} = 2 \times 10^{-6}$, and $0.8 \div (2 \times 10^{-6}) = 4 \times 10^{5}$. Pick the option nearest to $4 \times 10^5$.
+:::remember **S = l/(μ₀μᵣA), like R = ρl/A.**
 ```
 
 ```example Worked example 2: current needed for a given flux
 An iron ring has a mean length of $\given{50\ \text{cm}}$ and a cross-section of $\given{4\ \text{cm}^2}$. Its relative permeability is $\given{1000}$. A coil of $\given{200}$ turns is wound on it. What $\find{\text{current}}$ is needed to set up a flux of $\given{0.5\ \text{mWb}}$?
 :::given $l = 50\ \text{cm}$, $A = 4\ \text{cm}^2$, $\mu_r = 1000$, $N = 200$, $\Phi = 0.5\ \text{mWb}$
 :::find current $I$
+:::idea Work backwards: wanted flux → B → H → ampere-turns → current. Each step is one small formula.
 :::step Change every value to SI units.
 $l = 50\ \text{cm} = 0.5\ \text{m}$
 $A = 4\ \text{cm}^2 = 4 \times 10^{-4}\ \text{m}^2$
@@ -839,6 +860,7 @@ $= 2.49\ \text{A}$
 :::answer $\ans{I \approx 2.49\ \text{A}}$
 **Sense check:** 200 turns × 2.49 A = 498 AT, the MMF we needed. ✓
 **Second way (reluctance):** $S = l \div (\mu A) = 0.5 \div (12.566 \times 10^{-4} \times 4 \times 10^{-4}) \approx 9.95 \times 10^{5}$ AT/Wb, so $F = \Phi S = 0.5 \times 10^{-3} \times 9.95 \times 10^{5} \approx 497$ AT. Same answer.
+:::remember **Φ, B, H, NI, I: always this order.**
 ```
 
 ## Series magnetic circuit: parts one after another
@@ -867,6 +889,7 @@ Air has $\mu_r = 1$, iron has $\mu_r$ in the thousands. So even a very short air
 The ring of Example 2 ($\given{l_i = 0.5\ \text{m}}$ of iron, $\given{\mu_r = 1000}$, $\given{A = 4\ \text{cm}^2}$) is cut to make an air gap of $\given{1\ \text{mm}}$. How many ampere-turns are now needed for the same flux of $\given{0.5\ \text{mWb}}$? (Ignore fringing: take the gap area equal to the iron area.)
 :::given $l_i = 0.5\ \text{m}$, $\mu_r = 1000$, $l_g = 1\ \text{mm}$, $A = 4 \times 10^{-4}\ \text{m}^2$, $\Phi = 0.5\ \text{mWb}$
 :::find total MMF $F$
+:::idea Iron and gap lie one after the other, with the same flux. The gap is only 1 mm, but air is 1000 times worse.
 :::step The flux density is the same as before (same flux, same area).
 $B = 1.25\ \text{T}$ (from Example 2)
 :::step Iron part: H and MMF are the same as before (the iron is only 1 mm shorter, which we can ignore).
@@ -885,6 +908,7 @@ $F = 497.5 + 995$
 $= 1492.5\ \text{AT}$
 :::answer $\ans{F \approx 1490\ \text{AT}}$, three times what the ring needed without the gap.
 **What it shows:** 1 mm of air needs twice the ampere-turns of 500 mm of iron. Reason: 1 mm of air is "worth" $1 \times 1000 = 1000$ mm of this iron, and the iron path is only 500 mm.
+:::remember **1 mm of air = 1 m of this iron.** Add the two mmfs.
 ```
 
 ![How the ampere-turns of Worked example 3 are shared: the 1 mm gap takes two-thirds of them](fig:em1-mmf-share)
@@ -907,6 +931,7 @@ If the iron is **ideal** ($\mu_r \to \infty$), the iron needs no MMF at all and 
 A core has an iron path of $\given{40\ \text{cm}}$ and an air gap of $\given{0.2\ \text{cm}}$. With ideal iron ($\mu_r = \infty$) the coil gives $\given{B = 1\ \text{T}}$ in the gap. What is $\find{B}$ with the same coil current if $\given{\mu_r = 1000}$?
 :::given $l_i = 40\ \text{cm}$, $l_g = 0.2\ \text{cm}$, $B_{ideal} = 1\ \text{T}$, $\mu_r = 1000$
 :::find the new flux density $B$
+:::idea Express the iron as a length of air: 40 cm of iron with μᵣ 1000 is as hard as 0.04 cm of air. Then compare total lengths.
 :::step Same MMF both times, and $B$ is MMF divided by the total "air length" (times $\mu_0$). So B falls in the ratio of the air lengths.
 $B_{new} \div B_{ideal} = l_g \div (l_g + l_i/\mu_r)$
 :::step Find the iron''s "air length". $\fx{l_i \div \mu_r}$
@@ -919,12 +944,14 @@ $0.2 \div 0.24 = 20 \div 24 = 5 \div 6$
 $= 0.833\ \text{T}$
 :::answer $\ans{B \approx 0.83\ \text{T}}$
 **Sense check:** real iron adds a little reluctance, so B must be a bit less than 1 T, but not much less because the gap still dominates. ✓
+:::remember **Iron counts as l/μᵣ of air.**
 ```
 
 ```example Ampere-turns for a gap with ideal iron
 An electromagnet has ideal iron and two air gaps of $\given{1.5\ \text{mm}}$ each in its flux path. The flux density in the gaps must be $\given{0.8\ \text{T}}$. Find the ampere-turns needed.
 :::given two gaps, each $l_g = 1.5\ \text{mm}$; $B = 0.8\ \text{T}$; $\mu_r = \infty$
 :::find $NI$
+:::idea Perfect iron costs nothing, so all ampere-turns go into the two gaps.
 :::step Both gaps are in series, so add their lengths.
 $l_g = 2 \times 1.5 = 3\ \text{mm} = 3 \times 10^{-3}\ \text{m}$
 :::step H in the air. $\fx{H = B \div \mu_0}$
@@ -936,6 +963,7 @@ $NI = 6.366 \times 10^{5} \times 3 \times 10^{-3}$
 $= 19.1 \times 10^{2} = 1910\ \text{AT}$
 :::answer $\ans{NI \approx 1910\ \text{AT}}$
 **Handy number:** in air, every 1 T of flux density needs about $8 \times 10^{5}$ A/m, that is about 800 AT for every millimetre of gap. Here $0.8 \times 800 \times 3 \approx 1920$ ✓.
+:::remember **800 AT per mm and tesla.**
 ```
 
 ## Parallel magnetic circuit
@@ -961,6 +989,7 @@ Two laws, both borrowed from Kirchhoff, solve every such core:
 A shell-type core has a centre limb of length $\given{0.2\ \text{m}}$ and area $\given{8\ \text{cm}^2}$. Each of the two outer paths has length $\given{0.5\ \text{m}}$ and area $\given{4\ \text{cm}^2}$. Take $\given{\mu_r = 1000}$ everywhere. A coil of $\given{400}$ turns on the centre limb must set up $\given{0.8\ \text{mWb}}$ in the centre limb. Find the current.
 :::given centre: $l_c = 0.2\ \text{m}$, $A_c = 8 \times 10^{-4}\ \text{m}^2$; each outer: $l_o = 0.5\ \text{m}$, $A_o = 4 \times 10^{-4}\ \text{m}^2$; $\mu_r = 1000$; $N = 400$; $\Phi = 0.8\ \text{mWb}$
 :::find the current $I$
+:::idea The flux goes up in the middle and splits into two equal streams. Walk along **one** way round, not both.
 :::step Flux in each outer limb (equal halves).
 $\Phi_o = 0.8 \div 2 = 0.4\ \text{mWb}$
 :::step Flux densities.
@@ -979,6 +1008,7 @@ $159 + 398 = 557\ \text{AT}$
 $I = 557 \div 400 = 1.39\ \text{A}$
 :::answer $\ans{I \approx 1.39\ \text{A}}$
 **Sense check:** adding both outer paths (giving 955 AT) would be the classic mistake, like adding the voltages of two parallel resistors. ✓
+:::remember **Parallel limbs: same mmf, count one only.**
 ```
 
 ## Leakage and fringing
@@ -1007,6 +1037,7 @@ Why does flux bulge? In the gap there is no iron to hold the lines in, and lines
 A gap of $\given{2\ \text{mm}}$ sits between square pole faces of $\given{4\ \text{cm} \times 4\ \text{cm}}$ that carry $\given{1.6\ \text{mWb}}$. Find B in the gap (a) ignoring fringing, (b) allowing for it by adding the gap length to each side.
 :::given $l_g = 2\ \text{mm} = 0.2\ \text{cm}$; face $4\ \text{cm} \times 4\ \text{cm}$; $\Phi = 1.6\ \text{mWb}$
 :::find $B$ in the gap, both ways
+:::idea At the gap the lines bulge outward: more area for the same flux, so it is thinner.
 :::step Face area.
 $4 \times 4 = 16\ \text{cm}^2 = 16 \times 10^{-4}\ \text{m}^2$
 :::step (a) No fringing. $\fx{B = \Phi \div A}$
@@ -1019,6 +1050,7 @@ $B = 1.6 \times 10^{-3} \div (17.64 \times 10^{-4})$
 $= 1.6 \div 1.764 = 0.907\ \text{T}$
 :::answer $\ans{(a)\ 1.0\ \text{T};\ (b)\ \text{about}\ 0.91\ \text{T}}$
 **Sense check:** fringing spreads the same flux over about 10 % more area, so B falls by about 10 %. ✓
+:::remember **Add the gap length to each side.**
 ```
 
 ## How magnetic circuits differ from electric circuits
@@ -1320,6 +1352,7 @@ Why do designers work "near the knee" and not lower? Below the knee the iron is 
 A ring has a mean length of $\given{0.4\ \text{m}}$ and $\given{200}$ turns. From its B-H curve, $B = \given{1.2\ \text{T}}$ needs $H = \given{300\ \text{A/m}}$, and $B = \given{1.6\ \text{T}}$ needs $H = \given{2000\ \text{A/m}}$. Find the current for each flux density.
 :::given $l = 0.4\ \text{m}$, $N = 200$; point 1: $1.2\ \text{T}$ at $300\ \text{A/m}$; point 2: $1.6\ \text{T}$ at $2000\ \text{A/m}$
 :::find the current for each point
+:::idea Iron is like a sponge. At first it soaks up flux easily, but when nearly full each further bit costs much.
 :::step Point 1: MMF. $\fx{F = H \times l}$
 $F_1 = 300 \times 0.4 = 120\ \text{AT}$
 :::step Point 1: current. $\fx{I = F \div N}$
@@ -1332,6 +1365,7 @@ $I_2 = 800 \div 200 = 4\ \text{A}$
 B rises by $1.6 \div 1.2 = 1.33$ times; the current rises by $4 \div 0.6 = 6.7$ times.
 :::answer $\ans{0.6\ \text{A at 1.2 T};\ 4\ \text{A at 1.6 T}}$
 **Sense check:** one-third more flux for nearly seven times the current: that is what "past the knee" means. ✓
+:::remember **A third more B, seven times the current.**
 ```
 
 ### μr is not constant
@@ -1344,6 +1378,7 @@ Because the curve bends, the ratio $\mu_r = \dfrac{B}{\mu_0 H}$ changes along it
 For the steel of the last example, find $\mu_r$ (a) at $\given{1.2\ \text{T}}$, $\given{300\ \text{A/m}}$ and (b) at $\given{1.6\ \text{T}}$, $\given{2000\ \text{A/m}}$.
 :::given (a) $B = 1.2\ \text{T}$, $H = 300\ \text{A/m}$; (b) $B = 1.6\ \text{T}$, $H = 2000\ \text{A/m}$; $\mu_0 = 4\pi \times 10^{-7}$
 :::find $\mu_r$ at each point
+:::idea μᵣ is not a fixed number of the steel. It falls as the steel fills up.
 :::step (a) First find $\mu_0 H$.
 $\mu_0 H = 12.566 \times 10^{-7} \times 300 = 3770 \times 10^{-7} = 3.77 \times 10^{-4}$
 :::step (a) Divide. $\fx{\mu_r = B \div (\mu_0 H)}$
@@ -1356,6 +1391,7 @@ $\mu_0 H = 12.566 \times 10^{-7} \times 2000 = 2.513 \times 10^{-3}$
 $\mu_r = 1.6 \div (2.513 \times 10^{-3}) = 0.637 \times 10^{3} = 637$
 :::answer $\ans{(a)\ \mu_r \approx 3200;\ (b)\ \mu_r \approx 640}$
 **Sense check:** the same steel has a five times smaller $\mu_r$ in saturation. A single "μr of iron" is only true in the straight part. ✓
+:::remember **μᵣ is largest near the knee.**
 ```
 
 ## Hysteresis: the iron remembers
@@ -1390,6 +1426,7 @@ On alternating current this happens once every cycle: 50 times a second on a 50 
 A ring of mean length $\given{0.3\ \text{m}}$ has $\given{150}$ turns. Find the reverse current needed to bring B to zero if the ring is made of (a) silicon steel with $H_c = \given{40\ \text{A/m}}$, (b) a magnet alloy with $H_c = \given{50\,000\ \text{A/m}}$.
 :::given $l = 0.3\ \text{m}$, $N = 150$; (a) $H_c = 40\ \text{A/m}$; (b) $H_c = 50\,000\ \text{A/m}$
 :::find the reverse current in each case
+:::idea Soft steel forgets at a touch, a magnet alloy holds on. The coercive force says how hard one must push back.
 :::step (a) MMF needed. $\fx{F = H_c \times l}$
 $F = 40 \times 0.3 = 12\ \text{AT}$
 :::step (a) Current. $\fx{I = F \div N}$
@@ -1400,6 +1437,7 @@ $F = 50\,000 \times 0.3 = 15\,000\ \text{AT}$
 $I = 15\,000 \div 150 = 100\ \text{A}$
 :::answer $\ans{(a)\ 0.08\ \text{A};\ (b)\ 100\ \text{A}}$
 **Sense check:** the steel is wiped clean by a trickle of current; the magnet alloy shrugs off anything less than 100 A. That is exactly why one makes cores and the other makes magnets. ✓
+:::remember **Reverse push = H_c · l.**
 ```
 
 ### The loop area is energy lost
@@ -1420,6 +1458,7 @@ Check the unit: on the graph, H is in A/m and B in T (= Wb/m² = V·s/m²). Thei
 The hysteresis loop of a core steel has an area equal to $\given{300\ \text{J/m}^3}$. The core has a volume of $\given{1500\ \text{cm}^3}$ and is magnetised at $\given{50\ \text{Hz}}$. Find the hysteresis loss in watts.
 :::given loop area $= 300\ \text{J/m}^3$ per cycle; $V = 1500\ \text{cm}^3$; $f = 50\ \text{Hz}$
 :::find hysteresis loss $P_h$
+:::idea Each cycle the tiny magnets are turned round and back; the rubbing makes heat. The loop''s area is this heat per m³.
 :::step Volume in m³ ($1\ \text{cm}^3 = 10^{-6}\ \text{m}^3$).
 $V = 1500 \times 10^{-6} = 1.5 \times 10^{-3}\ \text{m}^3$
 :::step Energy lost per cycle in the whole core.
@@ -1428,6 +1467,7 @@ $300 \times 1.5 \times 10^{-3} = 0.45\ \text{J}$
 $P_h = 0.45 \times 50 = 22.5\ \text{W}$
 :::answer $\ans{P_h = 22.5\ \text{W}}$
 **Sense check:** a 1.5-litre core losing a couple of tens of watts is about what a small distribution transformer does. ✓
+:::remember **Area × volume × f.**
 ```
 
 ![Hysteresis loops of a soft and a hard material](fig:em1-hysteresis)
@@ -1496,10 +1536,12 @@ In a transformer on 50 Hz, the flux goes through its cycle 50 times a second. Th
 A transformer is used in a country with a $\given{60\ \text{Hz}}$ supply. At what frequency does its core mainly hum?
 :::given $f = 60\ \text{Hz}$
 :::find the main hum frequency
+:::idea The iron stretches when magnetised, in either direction. So twice in each cycle.
 :::step The iron stretches once in each half-cycle, whatever the sign of B. $\fx{f_{hum} = 2f}$
 $f_{hum} = 2 \times 60 = 120\ \text{Hz}$
 :::answer $\ans{120\ \text{Hz}}$ (with harmonics at 240 Hz, 360 Hz, and so on)
 **Sense check:** on 50 Hz the same reasoning gives 100 Hz, the well-known transformer hum. ✓
+:::remember **Hum = 2f.**
 ```
 
 ```remember
@@ -1790,12 +1832,14 @@ A coil of $N$ turns with flux $\Phi$ passing through all of it "links" that flux
 A coil of $\given{500}$ turns has a flux of $\given{2\ \text{mWb}}$ passing through every turn. Find its flux linkage.
 :::given $N = 500$, $\Phi = 2\ \text{mWb}$
 :::find flux linkage $\lambda$
+:::idea The same flux goes through each of the 500 turns, and each one counts it.
 :::step Change the flux to webers.
 $\Phi = 2\ \text{mWb} = 0.002\ \text{Wb}$
 :::step Multiply by the turns. $\fx{\lambda = N\Phi}$
 $\lambda = 500 \times 0.002 = 1\ \text{Wb-turn}$
 :::answer $\ans{\lambda = 1\ \text{Wb-turn}}$
 **Sense check:** 500 turns each linking 2 mWb; $500 \times 2 = 1000$ mWb-turn $= 1$ Wb-turn. ✓
+:::remember **λ = N · Φ.**
 ```
 
 ## Faraday''s laws and Lenz''s law
@@ -1830,6 +1874,7 @@ Lenz''s law is really the law of **conservation of energy**. If the induced curr
 The flux linking a coil of $\given{400}$ turns falls steadily from $\given{3\ \text{mWb}}$ to $\given{1\ \text{mWb}}$ in $\given{0.02\ \text{s}}$. Find the EMF induced.
 :::given $N = 400$, $\Phi_1 = 3\ \text{mWb}$, $\Phi_2 = 1\ \text{mWb}$, $t = 0.02\ \text{s}$
 :::find the induced EMF $e$
+:::idea Not the flux makes voltage, but its **change**. How much per second, times the turns.
 :::step Find the change in flux.
 $\Delta\Phi = 3 - 1 = 2\ \text{mWb} = 2 \times 10^{-3}\ \text{Wb}$
 :::step Find the rate of change of flux. $\fx{\Delta\Phi \div \Delta t}$
@@ -1841,12 +1886,14 @@ $e = 400 \times 0.1$
 $= 40\ \text{V}$
 :::answer $\ans{e = 40\ \text{V}}$
 **Direction (Lenz):** the flux is falling, so the induced current flows the way that would keep the flux up.
+:::remember **e = N · ΔΦ/Δt.**
 ```
 
 ```example Flux reversed by a magnet turned round
 A coil of $\given{250}$ turns sits on a magnet that sends $\given{0.8\ \text{mWb}}$ through it. The magnet is turned end to end in $\given{0.05\ \text{s}}$, so the same flux now passes the other way. Find the average EMF.
 :::given $N = 250$; flux goes from $+0.8\ \text{mWb}$ to $-0.8\ \text{mWb}$; $\Delta t = 0.05\ \text{s}$
 :::find the average EMF
+:::idea Turning the magnet round first takes the flux away, then puts it in backward. So the change is twice the flux.
 :::step Change in flux (from plus to minus, so the change is twice the flux).
 $\Delta\Phi = 0.8 - (-0.8) = 1.6\ \text{mWb} = 1.6 \times 10^{-3}\ \text{Wb}$
 :::step Rate of change.
@@ -1855,6 +1902,7 @@ $1.6 \times 10^{-3} \div 0.05 = 0.032\ \text{Wb/s}$
 $e = 250 \times 0.032 = 8\ \text{V}$
 :::answer $\ans{e = 8\ \text{V}}$ (average)
 **Watch out:** a **reversal** changes the flux by **twice** its value. Using 0.8 mWb would give a wrong 4 V. ✓
+:::remember **Reversal: 2Φ.**
 ```
 
 ## Two ways to change the flux linkage
@@ -1894,17 +1942,20 @@ Why $\sin\theta$? Only the part of the velocity **across** the field lines cuts 
 A conductor of length $\given{0.5\ \text{m}}$ moves at $\given{20\ \text{m/s}}$ at right angles to a uniform field of $\given{0.8\ \text{T}}$. Find the EMF.
 :::given $l = 0.5\ \text{m}$, $v = 20\ \text{m/s}$, $B = 0.8\ \text{T}$
 :::find EMF $e$
+:::idea A wire sweeping through a field cuts lines. The longer, the quicker, the denser: the more.
 :::step All three are at right angles, so use $\fx{e = Blv}$.
 $e = 0.8 \times 0.5 \times 20$
 $0.8 \times 0.5 = 0.4$
 $0.4 \times 20 = 8$
 :::answer $\ans{e = 8\ \text{V}}$
+:::remember **e = Blv, all at right angles.**
 ```
 
 ```example A conductor cutting the field at a slant
 A conductor $\given{0.4\ \text{m}}$ long moves at $\given{15\ \text{m/s}}$ through a field of $\given{0.6\ \text{T}}$. Its direction of motion makes $\given{30°}$ with the field lines (the conductor itself is at right angles to both). Find the EMF.
 :::given $l = 0.4\ \text{m}$, $v = 15\ \text{m/s}$, $B = 0.6\ \text{T}$, $\theta = 30°$
 :::find EMF $e$
+:::idea Moving along the lines cuts none. Only the part of the speed **across** them counts.
 :::step Only the part of the speed across the lines counts. $\fx{v\sin\theta}$
 $\sin 30° = 0.5$
 $v\sin\theta = 15 \times 0.5 = 7.5\ \text{m/s}$
@@ -1914,12 +1965,14 @@ $0.6 \times 0.4 = 0.24$
 $0.24 \times 7.5 = 1.8\ \text{V}$
 :::answer $\ans{e = 1.8\ \text{V}}$
 **Sense check:** at right angles it would be $0.6 \times 0.4 \times 15 = 3.6$ V; at 30° it is half of that. ✓
+:::remember **v · sin θ.**
 ```
 
 ```example Worked example 3: a conductor going round in a circle
 A conductor $\given{0.5\ \text{m}}$ long is held parallel to an axis at a distance $\given{0.2\ \text{m}}$ from it and is turned round the axis at $\given{300\ \text{rpm}}$. The field is radial (pointing straight out from the axis) with $\given{B = 0.5\ \text{T}}$ where the conductor is. Find the EMF.
 :::given $l = 0.5\ \text{m}$, $r = 0.2\ \text{m}$, $N = 300\ \text{rpm}$, $B = 0.5\ \text{T}$ (radial)
 :::find EMF $e$
+:::idea In a radial field the wire always moves square to the lines. So find its speed on the circle and use e = Blv.
 :::step The conductor moves along a circle, so its velocity is along the circle: at right angles to the radial field and to its own length. So $e = Blv$ applies directly. First change rpm to revolutions per second.
 $300\ \text{rpm} = 300 \div 60 = 5\ \text{rev/s}$
 :::step Angular speed. $\fx{\omega = 2\pi \times \text{rev/s}}$
@@ -1933,6 +1986,7 @@ $0.5 \times 0.5 = 0.25$
 $0.25 \times 6.283 = 1.571$
 :::answer $\ans{e \approx 1.57\ \text{V}}$
 **Turned the other way round:** to get a given EMF, find $v = e/(Bl)$, then $\omega = v/r$, then rpm $= 60\,\omega/(2\pi)$.
+:::remember **v = ωr. Rev/s, not rpm.**
 ```
 
 ### A coil turning in a uniform field gives a sine wave
@@ -1963,6 +2017,7 @@ where $\Phi_m = BA$ is the largest flux through the coil and $\omega = 2\pi f$. 
 A single-turn circular loop of radius $\given{0.5\ \text{m}}$ turns at $\given{120\ \text{rpm}}$ about a diameter, in a uniform field $\given{B = 0.2\ \text{T}}$ at right angles to the axis of turning. Find the peak EMF.
 :::given $N = 1$, $r = 0.5\ \text{m}$, speed $= 120\ \text{rpm}$, $B = 0.2\ \text{T}$
 :::find peak EMF $E_m$
+:::idea The flux through a turning loop goes up and down like a cosine; its change is largest when the loop lies along the field.
 :::step Area of the loop. $\fx{A = \pi r^2}$
 $A = \pi \times 0.5^2 = \pi \times 0.25 = 0.785\ \text{m}^2$
 :::step Angular speed.
@@ -1975,6 +2030,7 @@ $0.157 \times 12.57 = 1.97$
 :::answer $\ans{E_m \approx 1.97\ \text{V}}$
 **Without a calculator:** $E_m = 0.2 \times \pi \times 0.25 \times 4\pi = 0.2\pi^2 \approx 0.2 \times 9.87 \approx 1.97$ V.
 **Watch out:** if the field is given as H (A/m) in air, first find $B = \mu_0 H$.
+:::remember **E_m = NBAω.** Turned about its diameter: whole area.
 ```
 
 The same sum works whether the coil turns in a still field (a generator) or the coil stands still while the flux through it rises and falls as a sine wave (a transformer). In both, the flux through the coil goes as a cosine, and the EMF comes out as a sine: a quarter-cycle (90°) away from the flux.
@@ -2003,10 +2059,12 @@ Where does $e = L\,di/dt$ come from? If L is constant, the flux linkage is $\lam
 The current in a $\given{2\ \text{H}}$ coil rises steadily at $\given{5\ \text{A/s}}$. Find the EMF of self-induction.
 :::given $L = 2\ \text{H}$, $di/dt = 5\ \text{A/s}$
 :::find the self-induced EMF $e$
+:::idea A coil fights any change of its own current with a voltage.
 :::step $\fx{e = L\,di/dt}$
 $e = 2 \times 5 = 10\ \text{V}$
 :::answer $\ans{e = 10\ \text{V}}$, acting against the rise of current.
 **Sense check:** 1 H gives 1 V for every ampere per second; 2 H at 5 A/s gives 10 V. ✓
+:::remember **1 H: 1 V for each A/s.**
 ```
 
 ### Inductance from the magnetic circuit
@@ -2033,6 +2091,7 @@ $$\fx{L = \dfrac{N^2}{S} = \dfrac{\mu_0\,\mu_r\,N^2\,A}{l}}$$
 A coil of $\given{500}$ turns is wound uniformly on a ring of non-magnetic material. The ring has a mean circumference of $\given{400\ \text{mm}}$ and a cross-section of $\given{400\ \text{mm}^2}$. Find the inductance.
 :::given $N = 500$, $l = 400\ \text{mm}$, $A = 400\ \text{mm}^2$, $\mu_r = 1$
 :::find inductance $L$
+:::idea Inductance: how much flux linkage per ampere. Turns count twice: they make the flux and they catch it.
 :::step Change to SI units.
 $l = 400\ \text{mm} = 0.4\ \text{m}$
 $A = 400\ \text{mm}^2 = 400 \times 10^{-6} = 4 \times 10^{-4}\ \text{m}^2$
@@ -2049,12 +2108,14 @@ $= 100\pi \times 10^{-6}$
 $= 314 \times 10^{-6}\ \text{H}$
 :::answer $\ans{L \approx 314\ \mu\text{H}}$
 **Note:** with a non-magnetic core the inductance is the same whatever the current. A question that gives "the magnetising current" for such a coil is giving you an unneeded number.
+:::remember **L = μN²A/l.**
 ```
 
 ```example Changing the turns and adding a gap
 A choke has $\given{300}$ turns on a core of reluctance $\given{1.5 \times 10^{6}\ \text{AT/Wb}}$. (a) Find L. (b) The turns are raised to $\given{600}$. (c) Then a gap is cut that doubles the reluctance. Find L each time.
 :::given $N = 300$, $S = 1.5 \times 10^{6}\ \text{AT/Wb}$; then $N = 600$; then $S$ doubled
 :::find L in the three cases
+:::idea Double the turns: four times. Double the reluctance: half.
 :::step (a) $\fx{L = N^2 / S}$
 $N^2 = 300^2 = 90\,000 = 9 \times 10^{4}$
 $L = 9 \times 10^{4} \div (1.5 \times 10^{6}) = 6 \times 10^{-2} = 0.06\ \text{H}$
@@ -2064,6 +2125,7 @@ $L = 4 \times 0.06 = 0.24\ \text{H}$
 $L = 0.24 \div 2 = 0.12\ \text{H}$
 :::answer $\ans{(a)\ 0.06\ \text{H};\ (b)\ 0.24\ \text{H};\ (c)\ 0.12\ \text{H}}$
 **Why cut a gap at all?** The gap''s reluctance does not change with current, so the choke''s L stays steady instead of falling as the iron saturates. ✓
+:::remember **L = N²/S.** The gap keeps L steady at large currents.
 ```
 
 ## Energy stored in an inductor
@@ -2090,6 +2152,7 @@ Valid when L is constant (no saturation). The energy sits in the magnetic field,
 A coil of $\given{0.5\ \text{H}}$ carries a steady current of $\given{4\ \text{A}}$. Find the energy stored.
 :::given $L = 0.5\ \text{H}$, $I = 4\ \text{A}$
 :::find stored energy $W$
+:::idea Energy is stored in the field like in a rolling cart.
 :::step Square the current.
 $I^2 = 4^2 = 16$
 :::step $\fx{W = \tfrac12 L I^2}$
@@ -2097,6 +2160,7 @@ $W = 0.5 \times 0.5 \times 16$
 $= 0.25 \times 16 = 4\ \text{J}$
 :::answer $\ans{W = 4\ \text{J}}$
 **Sense check:** doubling the current to 8 A would store four times as much, 16 J, since W goes as $I^2$. ✓
+:::remember **½LI².**
 ```
 
 ```watchout
@@ -2135,6 +2199,7 @@ Why is $k = 1$ with no leakage? Multiply the two self-inductances: $L_1 L_2 = \d
 Two coils of $\given{200}$ and $\given{400}$ turns are wound on an iron ring of reluctance $\given{4 \times 10^{5}\ \text{AT/Wb}}$. Assume no leakage. Find $L_1$, $L_2$, $M$ and $k$.
 :::given $N_1 = 200$, $N_2 = 400$, $S = 4 \times 10^{5}\ \text{AT/Wb}$
 :::find $L_1$, $L_2$, $M$, $k$
+:::idea Both coils share one ring and so one reluctance. Without leakage the coupling is perfect.
 :::step $\fx{L_1 = N_1^2 / S}$
 $N_1^2 = 200^2 = 40\,000 = 4 \times 10^{4}$
 $L_1 = (4 \times 10^{4}) \div (4 \times 10^{5}) = 0.1\ \text{H}$
@@ -2150,12 +2215,14 @@ $\sqrt{0.04} = 0.2$
 $k = 0.2 \div 0.2 = 1$
 :::answer $\ans{L_1 = 0.1\ \text{H},\ L_2 = 0.4\ \text{H},\ M = 0.2\ \text{H},\ k = 1}$
 **Sense check:** with no leakage $k$ must be 1, so $M = \sqrt{L_1 L_2}$. ✓
+:::remember **M = N₁N₂/S = √(L₁L₂).**
 ```
 
 ```example Mutually induced EMF
 Two coils have a mutual inductance of $\given{0.15\ \text{H}}$. The current in coil 1 falls steadily from $\given{6\ \text{A}}$ to $\given{2\ \text{A}}$ in $\given{0.02\ \text{s}}$. Find the EMF induced in coil 2.
 :::given $M = 0.15\ \text{H}$, $i_1$: $6 \to 2\ \text{A}$ in $0.02\ \text{s}$
 :::find $e_2$
+:::idea Coil 2 has no current, but the change in coil 1 passes through it.
 :::step Rate of change of $i_1$.
 $\Delta i_1 = 6 - 2 = 4\ \text{A}$
 $di_1/dt = 4 \div 0.02 = 200\ \text{A/s}$
@@ -2163,6 +2230,7 @@ $di_1/dt = 4 \div 0.02 = 200\ \text{A/s}$
 $e_2 = 0.15 \times 200 = 30\ \text{V}$
 :::answer $\ans{e_2 = 30\ \text{V}}$
 **Sense check:** coil 2 carries no current of its own, yet it gets 30 V; the energy comes through the shared flux. ✓
+:::remember **e₂ = M · change of i₁ per second.**
 ```
 
 ## Summary of this topic
@@ -2514,6 +2582,7 @@ Right hand = generator (motion given, find the current). Left hand = motor (curr
 A conductor $\given{0.4\ \text{m}}$ long carries $\given{50\ \text{A}}$ at right angles to a field of $\given{0.6\ \text{T}}$. Find the force. What is the force if the conductor is turned to make $\given{30°}$ with the field?
 :::given $l = 0.4\ \text{m}$, $I = 50\ \text{A}$, $B = 0.6\ \text{T}$
 :::find $F$ at 90° and at 30°
+:::idea A wire with current is pushed sideways out of the field. Only the part of it across the field feels this.
 :::step At right angles, $\sin 90° = 1$. $\fx{F = BIl}$
 $F = 0.6 \times 50 \times 0.4$
 $0.6 \times 50 = 30$
@@ -2521,6 +2590,7 @@ $30 \times 0.4 = 12\ \text{N}$
 :::step At 30°, multiply by $\sin 30° = 0.5$.
 $F = 12 \times 0.5 = 6\ \text{N}$
 :::answer $\ans{12\ \text{N}}$ at right angles, $\ans{6\ \text{N}}$ at 30°.
+:::remember **F = BIl sin θ.**
 ```
 
 ```remember
@@ -2543,6 +2613,7 @@ This is how a DC motor and a moving-coil (PMMC) meter turn.
 The moving coil of a meter has $\given{40}$ turns and measures $\given{3\ \text{cm} \times 2\ \text{cm}}$. It sits in a radial field of $\given{0.25\ \text{T}}$ and carries $\given{10\ \text{mA}}$. Find the torque.
 :::given $N = 40$; coil $3\ \text{cm} \times 2\ \text{cm}$; $B = 0.25\ \text{T}$ (radial, so the plane is always along the field); $I = 10\ \text{mA}$
 :::find torque $T$
+:::idea Each side of the coil is pushed, one up and one down: it turns. In a radial field the push is the same at every angle.
 :::step Area in m².
 $A = 0.03 \times 0.02 = 6 \times 10^{-4}\ \text{m}^2$
 :::step Current in amperes.
@@ -2554,6 +2625,7 @@ $10 \times 0.01 = 0.1$
 $0.1 \times 6 \times 10^{-4} = 6 \times 10^{-5}\ \text{N·m}$
 :::answer $\ans{T = 6 \times 10^{-5}\ \text{N·m}}$
 **Sense check:** a tiny torque, which is why meter coils turn on jewelled bearings against a fine hair-spring. ✓
+:::remember **T = NBIA.**
 ```
 
 ## Electromechanical energy conversion
@@ -2606,6 +2678,7 @@ In air, $\mu = \mu_0$ is small, so $B^2/(2\mu_0)$ is **large**: for the same B, 
 A core has $\given{0.3\ \text{m}}$ of iron ($\mu_r = \given{2000}$) and a gap of $\given{0.5\ \text{mm}}$, both of area $\given{20\ \text{cm}^2}$. The flux density is $\given{1.2\ \text{T}}$ throughout. Find the energy stored in the iron and in the gap.
 :::given $l_i = 0.3\ \text{m}$, $\mu_r = 2000$, $l_g = 0.5\ \text{mm}$, $A = 20\ \text{cm}^2$, $B = 1.2\ \text{T}$
 :::find energy in the iron and in the gap
+:::idea Energy sits where it was hard to push the flux through. Air is 2000 times harder, so the tiny gap holds more than all the iron.
 :::step Energy density in air. $\fx{w_g = B^2 \div (2\mu_0)}$
 $B^2 = 1.44$
 $2\mu_0 = 25.13 \times 10^{-7}$
@@ -2620,6 +2693,7 @@ $W_g = 5.73 \times 10^{5} \times 10^{-6} = 0.573\ \text{J}$
 $W_i = 286.5 \times 6 \times 10^{-4} = 0.172\ \text{J}$
 :::answer $\ans{W_{iron} \approx 0.17\ \text{J};\ W_{gap} \approx 0.57\ \text{J}}$
 **Sense check:** the gap is 600 times shorter than the iron, yet it holds over three-quarters of the energy. ✓
+:::remember **w = B²/2μ.**
 ```
 
 ## The pull of an electromagnet
@@ -2651,6 +2725,7 @@ Why does the force go as $B^2$ and not $B$? Doubling B doubles the flux leaving 
 The flux density at the face of an iron pole is $\given{1\ \text{T}}$. Find the force per square metre on the face. Take $\mu_0 = 4\pi \times 10^{-7}$ H/m.
 :::given $B = 1\ \text{T}$
 :::find force density $\find{F/A}$
+:::idea The field in the gap is like stretched rubber: it pulls the faces together.
 :::step Square B.
 $B^2 = 1 \times 1 = 1$
 :::step Bottom of the formula. $\fx{2\mu_0}$
@@ -2662,12 +2737,14 @@ $1 \div 25 = 0.04$, so $1 \div 25.13 \approx 0.0398$
 $= 0.0398 \times 10^{7} = 3.98 \times 10^{5}\ \text{N/m}^2$
 :::answer $\ans{F/A \approx 3.98 \times 10^{5}\ \text{N/m}^2}$ (about 40 newton per square centimetre).
 **Quick scaling:** force density goes as $B^2$. At 1.6 T it is $1.6^2 = 2.56$ times bigger: $2.56 \times 3.98 \times 10^5 \approx 1.02 \times 10^6$ N/m².
+:::remember **40 N per cm² at 1 T, with B².**
 ```
 
 ```example Lifting force of a U-shaped magnet
 A U-shaped electromagnet has two pole faces, each $\given{5\ \text{cm} \times 4\ \text{cm}}$, touching an iron bar. The flux density at each face is $\given{0.9\ \text{T}}$ (DC). What mass can it hold? Take $g = 9.81\ \text{m/s}^2$.
 :::given two faces, each $A = 5\ \text{cm} \times 4\ \text{cm}$; $B = 0.9\ \text{T}$; DC
 :::find the total pull and the mass it can hold
+:::idea Each face pulls by itself, so take one and double.
 :::step Area of one face.
 $A = 0.05 \times 0.04 = 2 \times 10^{-3}\ \text{m}^2$
 :::step Force on one face. $\fx{F = B^2 A \div (2\mu_0)}$
@@ -2681,18 +2758,21 @@ $F = 2 \times 645 = 1290\ \text{N}$
 $m = 1290 \div 9.81 = 131\ \text{kg}$
 :::answer $\ans{F \approx 1290\ \text{N};\ m \approx 130\ \text{kg}}$
 **Sense check:** two faces the size of a matchbox hold about two grown-ups. That is why lifting magnets in scrap yards can lift cars. ✓
+:::remember **F = B²A/2μ₀ per face.**
 ```
 
 ```example Average pull of an AC magnet
 The same magnet is fed from AC so that the **peak** flux density at each face is $\given{0.9\ \text{T}}$. Find the average pull.
 :::given as before, but $B = 0.9\sin\omega t$ T
 :::find average pull
+:::idea The pull follows B², so it never pushes. On average over the sine it is half of the peak.
 :::step The pull follows $B^2$, and the average of $\sin^2$ over a cycle is ½.
 average pull $= \tfrac12 \times$ (pull at the peak)
 :::step Pull at the peak is the DC answer.
 $= \tfrac12 \times 1290 = 645\ \text{N}$
 :::answer $\ans{\text{about}\ 645\ \text{N}}$ on average, pulsing between 0 and 1290 N at 100 Hz.
 **Watch out:** if an AC question gives the **RMS** flux density instead, use $B_{rms}^2 A/(2\mu_0)$ directly, since $B_m^2/2 = B_{rms}^2$.
+:::remember **AC: half, pulsing at 2f.** So AC magnets need a shading ring.
 ```
 
 ## Energy and co-energy
@@ -2741,6 +2821,7 @@ For a linear system $W'' = \tfrac12 L(x)\,i^2$, so $F = \tfrac12\,i^2\,\dfrac{dL
 For an electromagnet, $\lambda = \dfrac{0.02\,i}{x}$ Wb-turn, where $x$ is the air gap in metre. Find the force on the armature when $\given{i = 5\ \text{A}}$ and $\given{x = 4\ \text{mm}}$.
 :::given $\lambda = 0.02\,i/x$, $i = 5\ \text{A}$, $x = 4\ \text{mm}$
 :::find the force $F$
+:::idea If λ is known as a function of i and x, first sum up over the current (co-energy), then ask how it changes with the gap.
 :::step Integrate λ with respect to i to get the co-energy ($x$ is a constant here).
 $W'' = \int_0^{i} \dfrac{0.02\,i}{x}\,di$
 $= \dfrac{0.02}{x} \times \dfrac{i^2}{2}$
@@ -2758,12 +2839,14 @@ $= -(0.25 \div 1.6) \times 10^{5}$
 $0.25 \div 1.6 = 0.15625$
 $= -0.15625 \times 10^{5} = -15\,625\ \text{N}$
 :::answer $\ans{|F| \approx 15\,600\ \text{N}}$; the minus sign says the force acts to close the gap.
+:::remember **F = ∂W′/∂x at fixed i. Minus: closes the gap.**
 ```
 
 ```example Force from a changing inductance
 A relay coil''s inductance depends on the armature gap as $L = \dfrac{6 \times 10^{-4}}{x}$ H ($x$ in metre). Find the force when the coil carries $\given{2\ \text{A}}$ and the gap is $\given{2\ \text{mm}}$.
 :::given $L(x) = 6 \times 10^{-4}/x$, $i = 2\ \text{A}$, $x = 2\ \text{mm}$
 :::find force $F$
+:::idea The force always tries to make L larger, so to close the gap.
 :::step The system is linear, so use $\fx{F = \tfrac12 i^2\,dL/dx}$. First find $dL/dx$.
 $dL/dx = 6 \times 10^{-4} \times (-1/x^2) = -6 \times 10^{-4}/x^2$
 :::step Put in $x = 0.002\ \text{m}$.
@@ -2774,6 +2857,7 @@ $\tfrac12 i^2 = \tfrac12 \times 4 = 2$
 $F = 2 \times (-150) = -300\ \text{N}$
 :::answer $\ans{|F| = 300\ \text{N}}$, acting to close the gap.
 **Sense check:** L grows as the gap closes, and the force always acts to **increase** L (pull the iron in to make the flux path easier). ✓
+:::remember **F = ½i² · dL/dx.**
 ```
 
 ## Summary of this topic
@@ -2976,6 +3060,7 @@ Think of water pipes. To carry a lot of water through a thin pipe you need high 
 A power of $\given{50\ \text{MW}}$ (at unity power factor) is sent over a two-wire line of total resistance $\given{2\ \Omega}$. Find the line loss when it is sent at (a) $\given{33\ \text{kV}}$ and (b) $\given{132\ \text{kV}}$.
 :::given $P = 50\ \text{MW}$, $R = 2\ \Omega$; (a) $V = 33\ \text{kV}$; (b) $V = 132\ \text{kV}$
 :::find line loss in each case
+:::idea The same power at four times the voltage needs a quarter of the current. The heat goes with its square: a sixteenth.
 :::step (a) Current. $\fx{I = P \div V}$
 $I = 50 \times 10^{6} \div (33 \times 10^{3}) = 1515\ \text{A}$
 :::step (a) Loss. $\fx{P_{loss} = I^2 R}$
@@ -2988,6 +3073,7 @@ $379^2 = 1.435 \times 10^{5}$
 $P_{loss} = 1.435 \times 10^{5} \times 2 = 0.287 \times 10^{6}\ \text{W} = 0.287\ \text{MW}$
 :::answer $\ans{(a)\ 4.59\ \text{MW}\ (\text{about}\ 9\ \%);\ (b)\ 0.29\ \text{MW}\ (\text{about}\ 0.6\ \%)}$
 **Sense check:** 4 times the voltage gives one-quarter of the current and $4^2 = 16$ times less loss: $4.59 \div 16 = 0.287$. ✓
+:::remember **Loss ∝ 1/V².**
 ```
 
 ```definition
@@ -3029,12 +3115,14 @@ $\dfrac{E_1}{E_2} = \dfrac{N_1}{N_2}$
 A small transformer''s primary has $\given{460}$ turns and is fed at $\given{230\ \text{V}}$. How many secondary turns are needed for $\given{12\ \text{V}}$?
 :::given $N_1 = 460$, $E_1 = 230\ \text{V}$, $E_2 = 12\ \text{V}$
 :::find $N_2$
+:::idea Every turn, on either side, gives the same voltage. Find it once, then count turns.
 :::step Volts per turn (same on both windings).
 $230 \div 460 = 0.5\ \text{V per turn}$
 :::step Turns for 12 V. $\fx{N_2 = E_2 \div (\text{volts per turn})}$
 $N_2 = 12 \div 0.5 = 24\ \text{turns}$
 :::answer $\ans{N_2 = 24\ \text{turns}}$
 **Sense check:** $230 \div 12 = 19.2$ and $460 \div 24 = 19.2$: the voltage ratio equals the turns ratio. ✓
+:::remember **Turns = V ÷ volts per turn.**
 ```
 
 ![Why a transformer needs AC: with DC the flux is steady after switch-on and induces nothing](fig:em1-dc-vs-ac)
@@ -3051,12 +3139,14 @@ On AC, what limits the primary current when there is no load? The primary''s own
 The primary of a 230 V transformer has a resistance of $\given{0.4\ \Omega}$. On 230 V AC with no load it draws $\given{0.5\ \text{A}}$. What current flows if it is connected to $\given{230\ \text{V}}$ DC?
 :::given $R_1 = 0.4\ \Omega$, $V = 230\ \text{V}$ DC; no-load AC current $0.5\ \text{A}$
 :::find the DC current
+:::idea On AC the winding holds the current back by its own induced voltage. On DC the flux stands still, so nothing holds it but the thin wire.
 :::step With DC there is no induced EMF after the first instant, so only the resistance limits the current. $\fx{I = V \div R}$
 $I = 230 \div 0.4 = 575\ \text{A}$
 :::step Compare with the AC no-load current.
 $575 \div 0.5 = 1150$ times larger
 :::answer $\ans{I = 575\ \text{A}}$: the winding burns out in seconds (or the fuse blows).
 **Sense check:** the heating $I^2R = 575^2 \times 0.4 \approx 132$ kW in a winding meant for a few watts. ✓
+:::remember **Never DC on a transformer: I = V/R.**
 ```
 
 ## Parts of a transformer
@@ -3129,6 +3219,7 @@ The windings are circular (round coils are strongest against short-circuit force
 A core must have an iron area of $\given{0.02\ \text{m}^2}$. Compare the diameter of the round coil, and the length of each turn, for (a) a square core (fills $\given{64\ \%}$ of the circle) and (b) a cruciform (two-step) core (fills $\given{79\ \%}$ of the circle).
 :::given iron area $= 0.02\ \text{m}^2$; square fills 64 % (exactly half of $d^2$); cruciform fills 79 % of the circle
 :::find coil diameter $d$ and mean turn length $\pi d$ in each case
+:::idea Coils are round. The better the iron fills the circle, the smaller the circle and the shorter each turn.
 :::step (a) A square in a circle of diameter d has side $d/\sqrt2$, so its area is $d^2/2$.
 $d^2 \div 2 = 0.02$
 $d^2 = 0.04$, $d = 0.2\ \text{m}$
@@ -3144,6 +3235,7 @@ $\pi \times 0.1795 = 0.564\ \text{m}$
 $0.564 \div 0.628 = 0.898$, so each turn is about $10\ \%$ shorter
 :::answer $\ans{(a)\ d = 0.2\ \text{m},\ 0.628\ \text{m per turn};\ (b)\ d \approx 0.18\ \text{m},\ 0.564\ \text{m per turn}}$
 **Sense check:** 10 % less copper for the same turns also means 10 % less winding resistance and copper loss. More steps save more, but each step adds cost to cut and stack. ✓
+:::remember **More steps, less copper.**
 ```
 
 ## Air-cored transformers
@@ -3545,6 +3637,7 @@ The formula mixes an **rms** EMF with a **peak** flux. Putting in an rms flux, o
 A sinusoidal flux of peak value $\given{0.02\ \text{Wb}}$ links a winding of $\given{100}$ turns at $\given{50\ \text{Hz}}$. Find the rms EMF.
 :::given $\Phi_m = 0.02\ \text{Wb}$, $N = 100$, $f = 50\ \text{Hz}$
 :::find rms EMF $E$
+:::idea A flux swinging f times a second through N turns makes a voltage. 4.44 collects the 2π of the swing and the √2 of the rms.
 :::step Use $\fx{E = 4.44 f N \Phi_m}$. First multiply 4.44 by f.
 $4.44 \times 50 = 222$
 :::step Multiply by N.
@@ -3553,12 +3646,14 @@ $222 \times 100 = 22\,200$
 $22\,200 \times 0.02 = 444$
 :::answer $\ans{E = 444\ \text{V}}$
 **Without a calculator:** $4.44 \times 50 \times 100 \times 0.02 = 4.44 \times 100 = 444$ (because $50 \times 0.02 = 1$).
+:::remember **E = 4.44 f N Φ_m.**
 ```
 
 ```example Worked example 2: number of turns for a design
 A $\given{2200/220\ \text{V}}$, $\given{50\ \text{Hz}}$ transformer has a net core area of $\given{250\ \text{cm}^2}$ and is to work at a peak flux density of $\given{1.2\ \text{T}}$. Find the turns on each winding.
 :::given $V_1 = 2200\ \text{V}$, $V_2 = 220\ \text{V}$, $f = 50\ \text{Hz}$, $A = 250\ \text{cm}^2$, $B_m = 1.2\ \text{T}$
 :::find $N_1$ and $N_2$
+:::idea First the flux the iron can bear, then what one turn gives, then count turns.
 :::step Peak flux. $\fx{\Phi_m = B_m A}$
 $A = 250 \times 10^{-4} = 0.025\ \text{m}^2$
 $\Phi_m = 1.2 \times 0.025 = 0.03\ \text{Wb}$
@@ -3573,12 +3668,14 @@ $N_1 \approx 330$
 $N_2 = 220 \div 6.66 \approx 33$
 :::answer $\ans{N_1 \approx 330,\ N_2 \approx 33}$
 **Sense check:** $330 \div 33 = 10 = 2200 \div 220$. ✓
+:::remember **B·A → volts per turn → N.**
 ```
 
 ```example Peak flux density from the nameplate
 A $\given{230\ \text{V}}$, $\given{50\ \text{Hz}}$ winding has $\given{300}$ turns on a core of net area $\given{30\ \text{cm}^2}$. Find the peak flux and the peak flux density.
 :::given $E = 230\ \text{V}$, $f = 50\ \text{Hz}$, $N = 300$, $A = 30\ \text{cm}^2$
 :::find $\Phi_m$ and $B_m$
+:::idea The nameplate voltage fixes the flux, whatever the load. So turn the equation round.
 :::step Turn the formula round. $\fx{\Phi_m = E \div (4.44 f N)}$
 $4.44 \times 50 = 222$
 $222 \times 300 = 66\,600$
@@ -3589,6 +3686,7 @@ $A = 30 \times 10^{-4} = 3 \times 10^{-3}\ \text{m}^2$
 $B_m = 3.45 \times 10^{-3} \div (3 \times 10^{-3}) = 1.15\ \text{T}$
 :::answer $\ans{\Phi_m \approx 3.45\ \text{mWb};\ B_m \approx 1.15\ \text{T}}$
 **Sense check:** 1.15 T sits just below the knee of silicon steel, where designers like to work. ✓
+:::remember **Φ = E/(4.44 f N).**
 ```
 
 ## The core flux is set by the supply, not by the load
@@ -3610,6 +3708,7 @@ Why must $E_1$ be almost equal to $V_1$? Think of the primary as a coil connecte
 A $\given{400\ \text{V}}$, $\given{50\ \text{Hz}}$ transformer works at $B_m = \given{1.3\ \text{T}}$. Find $B_m$ when it is fed at (a) $\given{440\ \text{V}}$, $\given{50\ \text{Hz}}$ and (b) $\given{200\ \text{V}}$, $\given{25\ \text{Hz}}$.
 :::given rated $400\ \text{V}$, $50\ \text{Hz}$, $1.3\ \text{T}$; (a) $440\ \text{V}$, $50\ \text{Hz}$; (b) $200\ \text{V}$, $25\ \text{Hz}$
 :::find the new $B_m$ in each case
+:::idea The flux must make the voltage. More volts need more flux, fewer cycles too. So only V/f counts.
 :::step Rated V/f.
 $400 \div 50 = 8\ \text{V/Hz}$
 :::step (a) New V/f.
@@ -3621,6 +3720,7 @@ $200 \div 25 = 8\ \text{V/Hz}$, the same as rated
 $B = 1.3\ \text{T}$
 :::answer $\ans{(a)\ 1.43\ \text{T};\ (b)\ 1.3\ \text{T}\ (\text{unchanged})}$
 **Sense check:** 10 % over-voltage pushes the core 10 % harder, past the knee, so the magnetising current will rise much more than 10 %. Halving both V and f leaves the flux alone. ✓
+:::remember **B ∝ V/f.**
 ```
 
 ## When the flux is not a sine wave
@@ -3642,6 +3742,7 @@ Faraday''s law works for any shape: **the EMF at each instant is N × (slope of 
 The flux in a core rises in a straight line from $\given{0}$ to $\given{0.01\ \text{Wb}}$ in $\given{2\ \text{ms}}$, stays at 0.01 Wb for 2 ms, then falls to 0 in 2 ms. A winding of $\given{50}$ turns is on the core. Find the EMF in each part.
 :::given $N = 50$; rise 0.01 Wb in 2 ms; flat 2 ms; fall 0.01 Wb in 2 ms
 :::find the EMF in each of the three parts
+:::idea The voltage is the slope of the flux. Straight up: steady plus. Flat: nothing. Straight down: steady minus.
 :::step Rising part: slope of the flux.
 $\Delta\phi \div \Delta t = 0.01 \div 0.002 = 5\ \text{Wb/s}$
 $e = N \times 5 = 50 \times 5 = 250\ \text{V}$
@@ -3651,12 +3752,14 @@ $\Delta\phi = 0$, so $e = 0$
 $\Delta\phi \div \Delta t = -0.01 \div 0.002 = -5\ \text{Wb/s}$
 $e = 50 \times (-5) = -250\ \text{V}$
 :::answer $\ans{+250\ \text{V},\ 0,\ -250\ \text{V}}$: rectangular pulses with a gap.
+:::remember **e = N · slope.**
 ```
 
 ```example Peak flux from a square-wave voltage
 An inverter applies a square wave of $\given{\pm 100\ \text{V}}$ at $\given{50\ \text{Hz}}$ to a winding of $\given{200}$ turns. Find the peak flux. Compare with a sine wave of the same rms value (100 V).
 :::given square wave $\pm 100\ \text{V}$, $f = 50\ \text{Hz}$, $N = 200$
 :::find $\Phi_m$ for the square wave and for a 100 V rms sine wave
+:::idea With a square wave the voltage pushes with full force the whole half cycle, so the flux gets a little higher than with a sine of the same rms.
 :::step Each half cycle lasts $1/(2f)$.
 $1 \div 100 = 0.01\ \text{s}$
 :::step In a half cycle the flux climbs from $-\Phi_m$ to $+\Phi_m$, and the change is (voltage × time) ÷ N.
@@ -3667,6 +3770,7 @@ $4.44 \times 50 \times 200 = 44\,400$
 $\Phi_m = 100 \div 44\,400 = 2.25\ \text{mWb}$
 :::answer $\ans{2.5\ \text{mWb (square)};\ 2.25\ \text{mWb (sine)}}$
 **Why different?** A square wave''s rms and average are equal (form factor 1), so its "4.44" becomes 4. Same rms, 11 % more flux. ✓
+:::remember **Φ_m = V/(4fN), against 4.44.**
 ```
 
 ## Why the magnetising current is not a sine wave
@@ -3705,6 +3809,7 @@ So inrush is **least** when the transformer is switched on at the **peak** of th
 A transformer runs normally with a peak flux of $\given{2\ \text{mWb}}$, which is a flux density of $\given{1.4\ \text{T}}$. It is left with a residual flux of $\given{0.6\ \text{mWb}}$ in the same direction as the first half cycle of flux. Find the worst peak flux and flux density at switch-on.
 :::given steady $\Phi_m = 2\ \text{mWb}$ ($1.4\ \text{T}$); residual $0.6\ \text{mWb}$, same direction
 :::find worst-case peak flux and $B$
+:::idea Switched on at a voltage zero, the flux wants to climb twice its usual height, and what was left in the iron comes on top.
 :::step Worst case: switched on at a voltage zero, so the flux swing in the first half cycle is $2\Phi_m$.
 $2 \times 2 = 4\ \text{mWb}$
 :::step The swing starts from the residual flux, not from zero.
@@ -3714,6 +3819,7 @@ $4.6 \div 2 = 2.3$
 $B = 1.4 \times 2.3 = 3.22\ \text{T}$ (if the iron could carry it)
 :::answer $\ans{\text{about}\ 4.6\ \text{mWb},\ \text{i.e.}\ 2.3\ \text{times normal}}$
 **Sense check:** steel saturates near 2 T, so the core cannot reach 3.2 T; the extra flux has to be forced through like air, and the current shoots up to many times its rated value. ✓
+:::remember **Worst: 2Φ_m + Φ_r → saturation, inrush.**
 ```
 
 ## Summary of this topic
@@ -3893,6 +3999,7 @@ The second line follows from the same working: $\Phi = BA$ and MMF $= Hl$, so $\
 A hysteresis loop drawn for a sample of steel has an area of $\given{40\ \text{cm}^2}$. The scales are $\given{1\ \text{cm} = 0.1\ \text{T}}$ and $\given{1\ \text{cm} = 50\ \text{A/m}}$. The core volume is $\given{0.005\ \text{m}^3}$ and the frequency $\given{50\ \text{Hz}}$. Find the hysteresis loss.
 :::given area $= 40\ \text{cm}^2$; 1 cm = 0.1 T; 1 cm = 50 A/m; $V = 0.005\ \text{m}^3$; $f = 50\ \text{Hz}$
 :::find hysteresis loss $P_h$ in watts
+:::idea A square centimetre of the graph is worth so many tesla times so many A/m: that is joules per m³.
 :::step Value of 1 cm² of the graph.
 $1\ \text{cm}^2 = 0.1\ \text{T} \times 50\ \text{A/m} = 5\ \text{J/m}^3$
 :::step Energy per m³ per cycle (the loop area).
@@ -3902,12 +4009,14 @@ $200 \times 0.005 = 1\ \text{J per cycle}$
 :::step Power: cycles per second × energy per cycle.
 $P_h = 1 \times 50 = 50\ \text{W}$
 :::answer $\ans{P_h = 50\ \text{W}}$
+:::remember **B-H loop: J per m³ and cycle.**
 ```
 
 ```example Worked example 2: loss from a Φ-MMF loop
 The hysteresis loop of a core is drawn with $\given{1\ \text{cm} = 5\ \text{AT}}$ and $\given{1\ \text{cm} = 20\ \text{mWb}}$. Its area is $\given{4\ \text{cm}^2}$. Find the hysteresis loss at $\given{50\ \text{Hz}}$.
 :::given area $= 4\ \text{cm}^2$; 1 cm = 5 AT; 1 cm = 20 mWb; $f = 50\ \text{Hz}$
 :::find hysteresis loss $P_h$
+:::idea If the axes are flux and ampere-turns, the size of the core is already in them.
 :::step Value of 1 cm² of the graph.
 $20\ \text{mWb} = 0.02\ \text{Wb}$
 $1\ \text{cm}^2 = 5\ \text{AT} \times 0.02\ \text{Wb} = 0.1\ \text{J}$
@@ -3916,12 +4025,14 @@ $4 \times 0.1 = 0.4\ \text{J per cycle}$
 :::step Power.
 $P_h = 0.4 \times 50 = 20\ \text{W}$
 :::answer $\ans{P_h = 20\ \text{W}}$
+:::remember **Φ-mmf loop: J per cycle for the whole core. No volume.**
 ```
 
 ```example Worked example 3: energy lost per hour, given mass and density
 An iron specimen of mass $\given{60\ \text{kg}}$ (density $\given{7500\ \text{kg/m}^3}$) is taken through a hysteresis loop of area $\given{300\ \text{J/m}^3}$ at $\given{50\ \text{Hz}}$. Find the energy lost in one hour.
 :::given $m = 60\ \text{kg}$, density $= 7500\ \text{kg/m}^3$, loop $= 300\ \text{J/m}^3$, $f = 50\ \text{Hz}$
 :::find energy lost per hour
+:::idea Mass over density gives the volume, then loss per cycle, then count the cycles of an hour.
 :::step Volume = mass ÷ density.
 $V = 60 \div 7500 = 0.008\ \text{m}^3$
 :::step Energy per cycle.
@@ -3932,6 +4043,7 @@ $50 \times 3600 = 180\,000\ \text{cycles}$
 :::step Energy per hour.
 $2.4 \times 180\,000 = 432\,000\ \text{J}$
 :::answer $\ans{4.32 \times 10^{5}\ \text{J}}$ per hour (that is 120 W).
+:::remember **50 Hz: 180 000 cycles in an hour.**
 ```
 
 ### Steinmetz''s formula
@@ -3952,6 +4064,7 @@ Read the formula as: (loop area per m³ $= \eta B_m^{1.6}$) × (volume) × (cycl
 A core of volume $\given{0.006\ \text{m}^3}$ has a Steinmetz coefficient $\eta = \given{300}$ (SI units). Find the hysteresis loss at $\given{50\ \text{Hz}}$ for $B_m = \given{1.2\ \text{T}}$, and say how it changes if $B_m$ rises to $\given{1.4\ \text{T}}$.
 :::given $V = 0.006\ \text{m}^3$, $\eta = 300$, $f = 50\ \text{Hz}$, $B_m = 1.2\ \text{T}$, then $1.4\ \text{T}$
 :::find $P_h$ at 1.2 T, and the change at 1.4 T
+:::idea The loop grows faster than B, but slower than B². Steinmetz found 1.6 by measuring.
 :::step $1.2^{1.6}$ (use a calculator, or logs).
 $1.2^{1.6} = 1.339$
 :::step $\fx{P_h = \eta B_m^{1.6} f V}$
@@ -3964,6 +4077,7 @@ $1.1667^{1.6} = 1.280$
 $P_h = 120.5 \times 1.28 = 154\ \text{W}$
 :::answer $\ans{P_h \approx 120\ \text{W at 1.2 T};\ \approx 154\ \text{W at 1.4 T}}$
 **Sense check:** 17 % more flux density gives 28 % more hysteresis loss: more than in proportion, less than the square. ✓
+:::remember **P_h = ηB^1.6 f V.**
 ```
 
 **To reduce hysteresis loss:** use a material with a narrow loop (silicon steel, CRGO) and do not work it at too high a flux density.
@@ -4018,6 +4132,7 @@ The derivation assumes the eddy currents are too weak to change the flux inside 
 A core is built of laminations $\given{0.35\ \text{mm}}$ thick, of silicon steel with resistivity $\given{0.5 \times 10^{-6}\ \Omega\,\text{m}}$. It works at $B_m = \given{1.2\ \text{T}}$, $\given{50\ \text{Hz}}$. Find the eddy loss per cubic metre, and the loss if the sheets were $\given{0.5\ \text{mm}}$ thick.
 :::given $t = 0.35\ \text{mm}$, $\rho = 0.5 \times 10^{-6}\ \Omega\,\text{m}$, $B_m = 1.2\ \text{T}$, $f = 50\ \text{Hz}$
 :::find eddy loss per m³ for 0.35 mm and for 0.5 mm sheets
+:::idea Eddy currents are small short circuits inside each sheet. A thinner sheet has less voltage and less room for them.
 :::step Top of the formula, $\pi^2 f^2 B_m^2 t^2$, one factor at a time.
 $\pi^2 = 9.870$
 $f^2 = 2500$, so $9.870 \times 2500 = 24\,674$
@@ -4033,6 +4148,7 @@ $(0.5 \div 0.35)^2 = 1.4286^2 = 2.04$
 $1451 \times 2.04 = 2961\ \text{W/m}^3$
 :::answer $\ans{\text{about}\ 1450\ \text{W/m}^3\ \text{at 0.35 mm};\ \text{about}\ 2960\ \text{W/m}^3\ \text{at 0.5 mm}}$
 **Sense check:** steel has a density of about 7650 kg/m³, so 1450 W/m³ is about 0.19 W/kg, a fraction of the total loss figure (around 1 W/kg) quoted for transformer steel. Real cores also lose more than this simple theory gives. ✓
+:::remember **P_e ∝ B²f²t²/ρ.**
 ```
 
 ```remember
@@ -4079,6 +4195,7 @@ Why is the eddy loss independent of frequency at constant voltage? Raise f: the 
 A transformer has an eddy current loss of $\given{80\ \text{W}}$ at $\given{200\ \text{V}}$, 50 Hz. Find the eddy current loss at $\given{250\ \text{V}}$, 50 Hz.
 :::given $P_{e1} = 80\ \text{W}$ at $V_1 = 200\ \text{V}$; $V_2 = 250\ \text{V}$; same frequency
 :::find $P_{e2}$
+:::idea At the same frequency more voltage means more flux, and the loss goes with its square.
 :::step Eddy loss goes as $V^2$. Find the voltage ratio.
 $V_2 \div V_1 = 250 \div 200 = 1.25$
 :::step Square it.
@@ -4086,12 +4203,14 @@ $1.25^2 = 1.5625$
 :::step Multiply the old loss.
 $P_{e2} = 80 \times 1.5625 = 125\ \text{W}$
 :::answer $\ans{P_{e2} = 125\ \text{W}}$
+:::remember **P_e ∝ V².**
 ```
 
 ```example Worked example 5: V and f both raised by 20 %
 For a transformer, the supply voltage and frequency are both raised by $\given{20\ \%}$. By what percentage do the hysteresis and eddy current losses change?
 :::given $V$ and $f$ both × 1.2
 :::find % change in $P_h$ and in $P_e$
+:::idea V/f is unchanged, so the flux too. Only the number of cycles grows.
 :::step $B_m \propto V/f$, and V/f is unchanged.
 $B_m$ stays the same
 :::step Hysteresis loss at fixed $B_m$ goes as $f$.
@@ -4099,12 +4218,14 @@ $P_h$ becomes $1.2$ times: a rise of 20 %
 :::step Eddy loss at fixed $B_m$ goes as $f^2$.
 $1.2^2 = 1.44$: a rise of 44 %
 :::answer $\ans{P_h\ \text{up}\ 20\,\%,\ P_e\ \text{up}\ 44\,\%}$
+:::remember **Fixed B: hysteresis f, eddy f².**
 ```
 
 ```example Lower frequency at the same voltage
 At $\given{400\ \text{V}}$, $\given{50\ \text{Hz}}$ a transformer has $P_h = \given{200\ \text{W}}$ and $P_e = \given{100\ \text{W}}$. Find the core loss at $\given{400\ \text{V}}$, $\given{40\ \text{Hz}}$ (Steinmetz power 1.6).
 :::given $P_h = 200\ \text{W}$, $P_e = 100\ \text{W}$ at 400 V, 50 Hz; new: 400 V, 40 Hz
 :::find the new $P_h$, $P_e$ and total
+:::idea The same voltage at lower frequency needs more flux: hysteresis goes up. Eddy does not notice, as B·f stays.
 :::step Eddy loss at the same voltage does not change.
 $P_e = 100\ \text{W}$
 :::step Hysteresis goes as $f^{-0.6}$ at fixed V.
@@ -4115,6 +4236,7 @@ $P_h = 200 \times 1.143 = 228.7\ \text{W}$
 $228.7 + 100 = 328.7\ \text{W}$
 :::answer $\ans{P_h \approx 229\ \text{W},\ P_e = 100\ \text{W},\ P_i \approx 329\ \text{W}}$
 **Sense check:** lower frequency at full voltage means more flux density (25 % more), so the loss goes up, and the core runs closer to saturation. ✓
+:::remember **Fixed V: eddy constant, hysteresis f^−0.6.**
 ```
 
 ## Separating the two losses
@@ -4131,6 +4253,7 @@ Divide by $f$: $\dfrac{P_i}{f} = A + B f$. This is a straight line when $P_i/f$ 
 At constant V/f, a transformer''s core loss is $\given{1000\ \text{W}}$ at $\given{50\ \text{Hz}}$ and $\given{350\ \text{W}}$ at $\given{25\ \text{Hz}}$. Find the hysteresis and eddy current losses at 50 Hz.
 :::given $P_i = 1000\ \text{W}$ at 50 Hz; $P_i = 350\ \text{W}$ at 25 Hz; V/f constant
 :::find $P_h$ and $P_e$ at 50 Hz
+:::idea Divide each loss by its frequency: hysteresis gives a fixed part, eddy one that grows with f. Two tests, two unknowns.
 :::step Write $P_i / f = A + B f$ for each test.
 $1000 \div 50 = 20$, so $20 = A + 50B$
 $350 \div 25 = 14$, so $14 = A + 25B$
@@ -4147,6 +4270,7 @@ $P_h = A f = 8 \times 50 = 400\ \text{W}$
 $P_e = B f^2 = 0.24 \times 2500 = 600\ \text{W}$
 :::answer $\ans{P_h = 400\ \text{W},\ P_e = 600\ \text{W}}$ at 50 Hz.
 **Sense check:** $400 + 600 = 1000$ W ✓. At 25 Hz: $8 \times 25 + 0.24 \times 625 = 200 + 150 = 350$ W ✓.
+:::remember **P/f = A + Bf.**
 ```
 
 ```watchout
@@ -4410,6 +4534,7 @@ This is why the HV winding is wound with many turns of **thin** wire and the LV 
 An ideal transformer has $\given{200}$ primary turns and $\given{800}$ secondary turns. The primary is connected to $\given{230\ \text{V}}$, 50 Hz. The secondary feeds a load that draws $\given{2\ \text{A}}$ at a power factor of $\given{0.8}$ lagging. Find the secondary voltage, the primary current and the power to the load.
 :::given $N_1 = 200$, $N_2 = 800$, $V_1 = 230\ \text{V}$, $I_2 = 2\ \text{A}$, pf $= 0.8$ lagging
 :::find $V_2$, $I_1$ and the power $P$
+:::idea Four times the turns: four times the voltage, a quarter of the current. The power does not change.
 :::step Secondary voltage. $\fx{V_2 = V_1 \times N_2 / N_1}$
 $N_2 \div N_1 = 800 \div 200 = 4$
 $V_2 = 230 \times 4 = 920\ \text{V}$
@@ -4420,6 +4545,7 @@ $V_2 I_2 = 920 \times 2 = 1840\ \text{VA}$
 $P = 1840 \times 0.8 = 1472\ \text{W}$
 :::answer $\ans{V_2 = 920\ \text{V},\ I_1 = 8\ \text{A},\ P = 1472\ \text{W}}$
 **Sense check:** $V_1 I_1 = 230 \times 8 = 1840$ VA $= V_2 I_2$ ✓. Step-up in voltage, step-down in current.
+:::remember **V with turns, I against turns.**
 ```
 
 ### Load impedance from the rating
@@ -4432,6 +4558,7 @@ Step by step: $Z = \dfrac{V_2}{I_2} = \dfrac{V_2}{S/V_2} = \dfrac{V_2^2}{S}$.
 A $\given{25\ \text{kVA}}$, $\given{2400/240\ \text{V}}$ transformer is fully loaded on its 240 V side. Find the load impedance and the rated currents on both sides.
 :::given $S = 25\ \text{kVA} = 25\,000\ \text{VA}$, $V_1 = 2400\ \text{V}$, $V_2 = 240\ \text{V}$
 :::find load impedance $Z$, rated $I_1$ and $I_2$
+:::idea The rated load is the one that just draws the rated current. So voltage squared over VA.
 :::step Square the secondary voltage.
 $240^2 = 57\,600$
 :::step $\fx{Z = V_2^2 \div S}$
@@ -4442,6 +4569,7 @@ $I_2 = 25\,000 \div 240 = 104.2\ \text{A}$
 $I_1 = 25\,000 \div 2400 = 10.42\ \text{A}$
 :::answer $\ans{Z = 2.304\ \Omega;\ I_2 \approx 104\ \text{A};\ I_1 \approx 10.4\ \text{A}}$
 **Sense check:** $240 \div 2.304 = 104.2$ A, the rated current. ✓
+:::remember **Z = V²/S. I = S/V on each side.**
 ```
 
 ## The phasor diagram of the ideal transformer
@@ -4485,6 +4613,7 @@ $$\fx{Z'' = a^2 Z = \left(\dfrac{N_1}{N_2}\right)^2 Z} \qquad \text{(secondary i
 An ideal $\given{2000/250\ \text{V}}$ transformer feeds a load of $\given{3\ \Omega}$ resistance in series with $\given{4\ \Omega}$ reactance on its 250 V side. Find the load as seen from the 2000 V side, and the primary current.
 :::given $V_1 = 2000\ \text{V}$, $V_2 = 250\ \text{V}$; load $R = 3\ \Omega$, $X = 4\ \Omega$ on the secondary
 :::find the referred $R''$, $X''$ and $I_1$
+:::idea Seen from the high side the load looks larger, by the ratio squared. R and X alike.
 :::step Turns ratio. $\fx{a = V_1 \div V_2}$
 $a = 2000 \div 250 = 8$
 $a^2 = 64$
@@ -4497,24 +4626,28 @@ $Z'' = \sqrt{192^2 + 256^2} = \sqrt{36\,864 + 65\,536} = \sqrt{102\,400} = 320\ 
 $I_1 = 2000 \div 320 = 6.25\ \text{A}$
 :::answer $\ans{R'' = 192\ \Omega,\ X'' = 256\ \Omega,\ I_1 = 6.25\ \text{A}}$
 **Sense check (other side):** $Z_2 = 5\ \Omega$, so $I_2 = 250 \div 5 = 50$ A, and $I_1 = 50 \div 8 = 6.25$ A. ✓ The power factor is $3/5 = 0.6$ on both sides.
+:::remember **Z′ = a²Z.** 3-4-5 again.
 ```
 
 ```example Referring a capacitor
 A capacitor of $\given{40\ \mu\text{F}}$ is connected across the secondary of an ideal transformer with $N_1 : N_2 = \given{1 : 5}$. What capacitance does the primary supply see?
 :::given $C = 40\ \mu\text{F}$ on the secondary; $a = N_1/N_2 = 1/5$
 :::find the capacitance seen from the primary
+:::idea A capacitor''s impedance is 1/ωC. If the impedance shrinks 25 times, C must grow 25 times.
 :::step Impedance is multiplied by $a^2$.
 $a^2 = (1/5)^2 = 1/25$
 :::step A capacitor''s impedance is $1/(\omega C)$; multiplying it by $1/25$ is the same as multiplying C by 25. $\fx{C'' = C \div a^2}$
 $C'' = 40 \div (1/25) = 40 \times 25 = 1000\ \mu\text{F}$
 :::answer $\ans{C'' = 1000\ \mu\text{F}}$
 **Sense check:** seen from the low-voltage side, the load looks like a smaller impedance, and a smaller capacitive impedance means a **bigger** capacitor. ✓
+:::remember **Capacitor: C goes the other way.**
 ```
 
 ```example Worked example 2: impedance matching
 An amplifier has an internal resistance of $\given{800\ \Omega}$. It must drive an $\given{8\ \Omega}$ loudspeaker. Find the turns ratio of the matching transformer for maximum power transfer.
 :::given $R_s = 800\ \Omega$, $R_L = 8\ \Omega$
 :::find turns ratio $a = N_1/N_2$
+:::idea The amplifier wants to see 800 Ω. The transformer works like a lens that makes 8 look like 800.
 :::step For maximum power, the speaker seen from the amplifier must equal the amplifier''s resistance.
 $a^2 \times 8 = 800$
 :::step Solve for $a^2$.
@@ -4522,12 +4655,14 @@ $a^2 = 800 \div 8 = 100$
 :::step Take the square root.
 $a = \sqrt{100} = 10$
 :::answer $\ans{N_1 : N_2 = 10 : 1}$
+:::remember **a = √(R_s/R_L).**
 ```
 
 ```example Worked example 3: Thevenin equivalent through an ideal transformer
 A $\given{10\ \text{V}}$ source with a series resistance of $\given{5\ \Omega}$ feeds the primary of an ideal $\given{1 : 3}$ transformer. Find the Thevenin equivalent seen at the secondary terminals.
 :::given $V_s = 10\ \text{V}$, $R_s = 5\ \Omega$, $N_1 : N_2 = 1 : 3$ (so $a = 1/3$)
 :::find $V_{th}$ and $R_{th}$ at the secondary
+:::idea Look from the secondary: the voltage is raised three times, the resistance nine times.
 :::step Open-circuit voltage: no current, so no drop in $R_s$; the full 10 V is on the primary.
 $V_1 = 10\ \text{V}$
 $V_{th} = V_1 \times N_2 / N_1 = 10 \times 3 = 30\ \text{V}$
@@ -4536,6 +4671,7 @@ $(N_2/N_1)^2 = 3^2 = 9$
 $R_{th} = 5 \times 9 = 45\ \Omega$
 :::answer $\ans{V_{th} = 30\ \text{V},\ R_{th} = 45\ \Omega}$
 **Sense check:** short-circuit current at the secondary $= 30 \div 45 = 0.667$ A. On the primary that is $0.667 \times 3 = 2$ A, which is exactly $10\ \text{V} \div 5\ \Omega$ with the primary shorted. ✓
+:::remember **V × n, R × n².**
 ```
 
 ## Polarity and the dot convention
@@ -4559,12 +4695,14 @@ Why does current entering one dot **leave** the other? Current into a dotted end
 A transformer has a $\given{230\ \text{V}}$ primary and a $\given{110\ \text{V}}$ secondary. The secondary''s undotted end is joined to the primary''s dotted end, and a voltmeter is put across the two free ends. What does it read? What if the secondary''s dotted end is joined to the primary''s dotted end instead?
 :::given $V_1 = 230\ \text{V}$, $V_2 = 110\ \text{V}$ (in phase, + at the dots)
 :::find the voltmeter reading for the two connections
+:::idea The dots go plus together. Undotted to dotted: they stand on top of each other. Dot to dot: one works against the other.
 :::step First connection: undotted end of the secondary to the dotted (+) end of the primary. Going from the primary''s undotted end: up 230 V to its dot, then on through the secondary from its undotted end to its dot, up another 110 V.
 $230 + 110 = 340\ \text{V}$ (additive)
 :::step Second connection: dot joined to dot. Going from the primary''s undotted end up 230 V to the dot, then through the secondary from its dot down to its undotted end, down 110 V.
 $230 - 110 = 120\ \text{V}$ (subtractive)
 :::answer $\ans{340\ \text{V (additive)};\ 120\ \text{V (subtractive)}}$
 **Sense check:** this is the polarity test done on real transformers: a reading of $V_1 + V_2$ or $V_1 - V_2$ tells you which ends match. ✓
+:::remember **Polarity test: additive or subtractive.**
 ```
 
 ## Summary of this topic
@@ -4822,6 +4960,7 @@ Nearly every loss question is answered by two lines: $B_m$ is proportional to $V
 A choke for $\given{230\ \text{V}}$, $\given{50\ \text{Hz}}$ is wound on a core of net area $\given{25\ \text{cm}^2}$ with an air gap of $\given{0.8\ \text{mm}}$. Treat the iron as ideal and ignore resistance and fringing. The peak flux density is to be $\given{1.0\ \text{T}}$. Find the turns, the current, the inductance and the average pull across the gap.
 :::given $V = 230\ \text{V}$, $f = 50\ \text{Hz}$, $A = 25\ \text{cm}^2$, $l_g = 0.8\ \text{mm}$, $B_m = 1.0\ \text{T}$, ideal iron
 :::find $N$, rms current $I$, $L$, average pull $F$
+:::idea The whole chapter in one device: flux from B, turns from the voltage, ampere-turns from the gap, then current, L and pull.
 :::step Peak flux. $\fx{\Phi_m = B_m A}$
 $A = 25 \times 10^{-4}\ \text{m}^2$
 $\Phi_m = 1.0 \times 25 \times 10^{-4} = 2.5 \times 10^{-3}\ \text{Wb}$
@@ -4843,6 +4982,7 @@ $4\mu_0 = 50.27 \times 10^{-7}$
 $F = 1.0 \times 25 \times 10^{-4} \div (50.27 \times 10^{-7}) = 497\ \text{N}$
 :::answer $\ans{N \approx 414,\ I \approx 1.09\ \text{A},\ L \approx 0.67\ \text{H},\ F \approx 500\ \text{N}}$
 **Sense check:** the reactance is $2\pi \times 50 \times 0.673 \approx 211\ \Omega$, and $230 \div 211 \approx 1.09$ A, the same current found from the ampere-turns. ✓
+:::remember **Voltage fixes the flux; the gap fixes the current.**
 ```
 
 ### Traps
@@ -4970,22 +5110,26 @@ A generator uses Idea 1. A motor uses Idea 2. And as we will see at the end of t
 A conductor of active length $\given{0.25\ \text{m}}$ moves at $\given{20\ \text{m/s}}$ across a field of $\given{0.8\ \text{T}}$. Find the emf induced in it.
 :::given $B = 0.8$ T, $l = 0.25$ m, $v = 20$ m/s
 :::find the emf $\find{e}$
+:::idea Each conductor sweeps across the field and gets a small voltage. A machine puts hundreds of them in a row.
 :::step Multiply $B$ by $l$. $\fx{e = Blv}$
 $0.8 \times 0.25 = 0.2$
 :::step Multiply by $v$.
 $0.2 \times 20 = 4$ V
 :::answer $\ans{e = 4\ \text{V}}$ in one conductor. Sense check: flux cut per second $= 0.8\ \text{T} \times (0.25 \times 20)\ \text{m}^2 = 4$ Wb/s, and 1 Wb/s is 1 V ✓. A real armature joins hundreds of such conductors in series to get hundreds of volts.
+:::remember **e = Blv.**
 ```
 
 ```example Worked example 2: force on a conductor
 The conductor of Worked example 1 ($\given{B = 0.8\ \text{T}}$, $\given{l = 0.25\ \text{m}}$) now carries $\given{50\ \text{A}}$. Find the force on it.
 :::given $B = 0.8$ T, $l = 0.25$ m, $I = 50$ A
 :::find the force $\find{F}$
+:::idea The same conductor with a current is pushed. So the same machine is generator and motor.
 :::step Multiply $B$ by $I$. $\fx{F = BIl}$
 $0.8 \times 50 = 40$
 :::step Multiply by $l$.
 $40 \times 0.25 = 10$ N
 :::answer $\ans{F = 10\ \text{N}}$ on each conductor (about the weight of 1 kg). Hundreds of conductors, each pushed at some radius from the shaft, add up to the motor''s torque.
+:::remember **F = BIl.**
 ```
 
 ## From one wire to a coil: the emf is AC
@@ -5014,6 +5158,7 @@ So the emf **inside every armature coil is alternating (AC)**: it goes $0 \to + 
 A single-turn coil has sides of active length $\given{0.2\ \text{m}}$, each moving at $\given{15\ \text{m/s}}$ in a uniform field of $\given{0.5\ \text{T}}$. Find the coil emf at $\given{\theta = 30°}$ and at $\given{\theta = 90°}$.
 :::given $B = 0.5$ T, $l = 0.2$ m, $v = 15$ m/s
 :::find $\find{e}$ at 30° and at 90°
+:::idea The coil has two sides, and their voltages add. Only the part of the speed across the lines counts, so it goes up and down like a sine.
 :::step One side at full speed across the field. $\fx{Blv}$
 $0.5 \times 0.2 = 0.1$
 $0.1 \times 15 = 1.5$ V
@@ -5024,6 +5169,7 @@ $3 \times 0.5 = 1.5$ V
 :::step At 90°, $\sin 90° = 1$.
 $3 \times 1 = 3$ V
 :::answer $\ans{1.5\ \text{V at } 30°;\ 3\ \text{V at } 90°}$. At 0° and 180° it is 0 V, and at 270° it is −3 V. That is AC.
+:::remember **Inside every DC machine there is AC.**
 ```
 
 How then does a DC machine give DC at its terminals? With one clever part: the **commutator**.
@@ -5069,6 +5215,7 @@ $P$ = number of poles, $N$ = speed in rpm. This is the frequency of the AC insid
 A $\given{6}$-pole DC generator runs at $\given{1000\ \text{rpm}}$. How many times a second does the emf in one armature conductor complete a cycle?
 :::given $P = 6$, $N = 1000$ rpm
 :::find $\find{f}$
+:::idea Passing one pair of poles is one full cycle. Three pairs, three cycles in each turn.
 :::step Pairs of poles.
 $6 \div 2 = 3$ cycles per revolution
 :::step Revolutions per second.
@@ -5076,6 +5223,7 @@ $1000 \div 60 = 16.67$
 :::step Multiply. $\fx{f = PN/120}$
 $3 \times 16.67 = 50$ Hz
 :::answer $\ans{f = 50\ \text{Hz}}$, the same as the mains. Check: $6 \times 1000 / 120 = 50$ ✓. The armature core iron is magnetised back and forth at this frequency too, which is why it must be laminated (below).
+:::remember **f = PN/120.**
 ```
 
 ```remember
@@ -5563,6 +5711,7 @@ Each chain from the + brush to the − brush is called a **parallel path**.
 A $\given{6}$-pole lap-wound generator (we will see in a moment that a lap winding has as many paths as poles) delivers $\given{I_a = 90\ \text{A}}$ at $\given{750\ \text{rpm}}$. Find the current in one conductor, and how often it reverses.
 :::given $P = 6$, lap, $I_a = 90$ A, $N = 750$ rpm
 :::find the conductor current $\find{I_c}$ and its frequency $\find{f}$
+:::idea The current splits over the parallel paths, as many as poles in a lap winding.
 :::step Parallel paths for a lap winding. $\fx{A = P}$
 $A = 6$
 :::step Share the current between the paths. $\fx{I_c = I_a/A}$
@@ -5571,6 +5720,7 @@ $I_c = 90 \div 6 = 15$ A
 $6 \times 750 = 4500$
 $4500 \div 120 = 37.5$ Hz
 :::answer $\ans{I_c = 15\ \text{A}}$, reversing $\ans{37.5}$ times a second. So each conductor only needs to be thick enough for 15 A, not 90 A.
+:::remember **Lap: A = P. Wave: A = 2.**
 ```
 
 ![The current in one conductor: +Ic in one path, −Ic in the next, with a quick reversal under each brush](fig:em2-conductor-current)
@@ -5648,6 +5798,7 @@ $C$ = number of commutator segments (= number of coils).
 A $\given{4}$-pole armature has (a) $\given{21}$ coils, (b) $\given{20}$ coils. Find the wave-winding commutator pitch.
 :::given $P = 4$, so $P/2 = 2$; (a) $C = 21$, (b) $C = 20$
 :::find $\find{y_c}$
+:::idea The wave must come back **beside** its start, not on it. So one coil more or less must be divisible by the pole pairs.
 :::step (a) Try $C + 1$. $\fx{y_c = (C \pm 1)/(P/2)}$
 $(21 + 1) \div 2 = 11$
 :::step (a) Try $C - 1$.
@@ -5655,6 +5806,7 @@ $(21 - 1) \div 2 = 10$
 :::step (b) Try both.
 $(20 + 1) \div 2 = 10.5$; $(20 - 1) \div 2 = 9.5$
 :::answer (a) $\ans{y_c = 11 \text{ or } 10}$: fine. (b) no whole number: a 20-coil armature cannot be wave-wound with all its coils. Designers then leave one coil unconnected, a **dummy coil**, kept only for mechanical balance, and wind the other 19.
+:::remember **y_c = (C ± 1)/(P/2) must be whole.**
 ```
 
 ```formula
@@ -5721,6 +5873,7 @@ Where does the SI form come from? Put $N = \dfrac{60\,\omega}{2\pi}$ into the eq
 A $\given{4}$-pole generator has a **wave**-wound armature with $\given{45}$ slots and $\given{16}$ conductors in each slot. The emf is $\given{300\ \text{V}}$ at $\given{1250\ \text{rpm}}$. Find the flux per pole.
 :::given $P = 4$, wave, 45 slots × 16 conductors, $E = 300$ V, $N = 1250$ rpm
 :::find the flux per pole $\find{\phi}$
+:::idea Volts of one path: conductors in it × what each gives. Turn the equation round for the flux.
 :::step Total conductors.
 $Z = 45 \times 16 = 720$
 :::step Paths for a wave winding.
@@ -5735,12 +5888,14 @@ $2880 \times 1250 = 3{,}600{,}000$
 :::step Divide.
 $36{,}000 \div 3{,}600{,}000 = 0.01$ Wb
 :::answer $\ans{\phi = 0.01\ \text{Wb} = 10\ \text{mWb}}$. Check with the SI form: $K = PZ/(2\pi A) = 2880/12.57 = 229.2$; $\omega = 2\pi \times 1250/60 = 130.9$ rad/s; $E = 229.2 \times 0.01 \times 130.9 = 300$ V ✓.
+:::remember **E = φZN/60 · P/A.**
 ```
 
 ```example Worked example 4: how many conductors?
 A $\given{6}$-pole **lap**-wound generator must give $\given{240\ \text{V}}$ at $\given{600\ \text{rpm}}$ with a flux of $\given{0.02\ \text{Wb}}$ per pole. How many armature conductors does it need?
 :::given $P = 6$, lap, $E = 240$ V, $N = 600$ rpm, $\phi = 0.02$ Wb
 :::find $\find{Z}$
+:::idea In lap P and A cancel, which makes it easy.
 :::step Paths for lap.
 $A = P = 6$
 :::step Turn the equation round. $\fx{Z = \dfrac{60\,A\,E}{P\,\phi\,N}}$
@@ -5752,12 +5907,14 @@ $0.12 \times 600 = 72$
 :::step Divide.
 $86{,}400 \div 72 = 1200$
 :::answer $\ans{Z = 1200\ \text{conductors}}$ (600 turns). Notice that for a lap winding $A = P$, so $P$ and $A$ cancel: $E = \phi ZN/60$. Check: $0.02 \times 1200 \times 600 / 60 = 240$ V ✓.
+:::remember **Lap: E = φZN/60.**
 ```
 
 ```example Worked example 5: lap instead of wave
 A $\given{4}$-pole machine gives $\given{200\ \text{V}}$ when its armature is wave-wound. The same conductors are now lap-connected, with the same flux and speed. Find the new emf.
 :::given $P = 4$; wave $E = 200$ V; same $Z$, $\phi$, $N$
 :::find the emf with a lap winding
+:::idea The same conductors in twice as many paths: each path is only half as long, so half the voltage.
 :::step Paths before and after.
 $A = 2$ (wave); $A = P = 4$ (lap)
 :::step Emf is proportional to $1/A$. Ratio of new to old:
@@ -5765,12 +5922,14 @@ $2 \div 4 = 0.5$
 :::step New emf.
 $200 \times 0.5 = 100$ V
 :::answer $\ans{100\ \text{V}}$. More paths means fewer conductors per path, so less voltage; but twice as many paths can carry twice the current, so the **power stays the same**. The copper is the same, so the power must be too.
+:::remember **Wave: volts. Lap: amperes. Power equal.**
 ```
 
 ```example Worked example 6: using E ∝ φN
 A generator gives $\given{220\ \text{V}}$ at $\given{1000\ \text{rpm}}$. Find the emf at $\given{1200\ \text{rpm}}$ if the flux is reduced by $\given{10\%}$.
 :::given $E_1 = 220$ V, $N_1 = 1000$ rpm, $N_2 = 1200$ rpm, $\phi_2 = 0.9\,\phi_1$
 :::find $\find{E_2}$
+:::idea Nothing else changes in the machine: only flux and speed. So multiply by both ratios.
 :::step Speed ratio.
 $1200 \div 1000 = 1.2$
 :::step Flux ratio.
@@ -5779,6 +5938,7 @@ $0.9$
 $220 \times 1.2 = 264$
 $264 \times 0.9 = 237.6$ V
 :::answer $\ans{E_2 = 237.6\ \text{V}}$. Sense check: speed up 20 %, flux down 10 %, so a net rise of about 8 % ($1.2 \times 0.9 = 1.08$) ✓.
+:::remember **E ∝ φN.**
 ```
 
 ## How the exam asks it
@@ -6258,6 +6418,7 @@ $Z$ = total conductors, $I_c$ = current in **one conductor** $= I_a/A$, $P$ = po
 A $\given{6}$-pole, **wave**-wound armature has $\given{600}$ conductors and carries $\given{100\ \text{A}}$. The brushes are shifted $\given{6°}$ (mechanical) from the geometrical axis. Find the demagnetising ampere-turns per pole.
 :::given $P = 6$, wave, $Z = 600$, $I_a = 100$ A, $\theta_m = 6°$
 :::find demagnetising AT per pole
+:::idea When the brushes are shifted, the conductors between the two brush lines push straight against the poles. Count them: twice the angle.
 :::step Paths for wave winding.
 $A = 2$
 :::step Current in one conductor. $\fx{I_c = I_a/A}$
@@ -6269,12 +6430,14 @@ $6 \div 360 = 1/60$
 :::step Multiply by the fraction. $\fx{AT_d = Z I_c \theta_m/360}$
 $30{,}000 \div 60 = 500$
 :::answer $\ans{500\ \text{AT per pole}}$. (Using 100 A instead of the conductor current 50 A would give 1000, twice too big.)
+:::remember **AT_d = Z·I_c·θ/360, with the conductor current.**
 ```
 
 ```example Worked example 2: cross-magnetising AT, and the shift in electrical degrees
 Same machine as Worked example 1. Find the cross-magnetising ampere-turns per pole, and the brush shift in electrical degrees.
 :::given $Z I_c = 30{,}000$, $P = 6$, $\theta_m = 6°$
 :::find cross AT per pole, and $\find{\theta_e}$
+:::idea All other conductors push sideways. So total minus the demagnetising part.
 :::step Total armature AT per pole. $\fx{Z I_c/(2P)}$
 $30{,}000 \div 12 = 2500$
 :::step Subtract the demagnetising part.
@@ -6282,6 +6445,7 @@ $2500 - 500 = 2000$
 :::step Electrical angle. $\fx{\theta_e = (P/2)\,\theta_m}$
 $3 \times 6 = 18°$
 :::answer Cross AT $\ans{= 2000\ \text{per pole}}$; shift $\ans{18°}$ electrical. Check with the bracket form: $30{,}000 \times (1/12 - 1/60) = 30{,}000 \times 0.0667 = 2000$ ✓.
+:::remember **Electrical angle = pole pairs × mechanical.**
 ```
 
 ## Commutation: why brushes spark
@@ -6309,6 +6473,7 @@ Because of this **reactance voltage**, the current is late in reversing (the "la
 A commutator of diameter $\given{0.3\ \text{m}}$ runs at $\given{1000\ \text{rpm}}$. The brush is $\given{15.7\ \text{mm}}$ wide. Each conductor carries $\given{50\ \text{A}}$, and the coil inductance is $\given{0.1\ \text{mH}}$. Find the commutation period and the reactance voltage (assume straight-line commutation).
 :::given $D = 0.3$ m, $N = 1000$ rpm, brush width $= 0.0157$ m, $I_c = 50$ A, $L = 0.1 \times 10^{-3}$ H
 :::find $\find{T_c}$ and the reactance voltage
+:::idea While the brush covers a coil its current must turn round completely, from +50 to −50, in a millisecond. The coil''s inductance fights this.
 :::step Commutator circumference. $\fx{\pi D}$
 $3.1416 \times 0.3 = 0.9425$ m
 :::step Peripheral speed. $\fx{v = \pi D N/60}$
@@ -6322,6 +6487,7 @@ $2 \times 50 = 100$ A
 $100 \div 0.001 = 100{,}000$ A/s
 $0.0001 \times 100{,}000 = 10$ V
 :::answer $T_c = \ans{1\ \text{ms}}$, reactance voltage $\ans{= 10\ \text{V}}$. That sounds small, but it acts in a coil that is short-circuited through a brush contact of a few milliohms, so it can drive a large unwanted current and a spark.
+:::remember **Reactance voltage = L · 2I_c/T_c: the cause of sparking.**
 ```
 
 There is a second cause. Armature reaction has moved the MNA, so the coil being commutated (on the GNA) is no longer in a zero-flux region. It cuts some flux and gets an emf that also disturbs the reversal.
@@ -6375,11 +6541,13 @@ $$\text{Compensating AT per pole} = \frac{Z\,I_c}{2P}\times\frac{\text{pole arc}
 The machine of Worked example 1 (brushes now back on the GNA) has pole arcs covering $\given{70\%}$ of the pole pitch. Find the ampere-turns per pole the compensating winding must give.
 :::given $Z I_c = 30{,}000$, $P = 6$, pole arc / pole pitch $= 0.7$
 :::find compensating AT per pole
+:::idea A winding in the pole faces carries the armature current backward and wipes out its field under the poles.
 :::step Total armature AT per pole. $\fx{Z I_c/(2P)}$
 $30{,}000 \div 12 = 2500$
 :::step Keep only the part under the pole face.
 $2500 \times 0.7 = 1750$
 :::answer $\ans{1750\ \text{AT per pole}}$. The remaining 750 AT act in the gap between poles, where the interpoles deal with them.
+:::remember **AT_c = total AT per pole × pole arc/pitch.**
 ```
 
 The compensating winding is costly, so it is used only in **large** machines and in machines with heavy, fluctuating loads (rolling mills, big drives).
@@ -6717,6 +6885,7 @@ Why $I_a = I_L + I_{sh}$ in a shunt generator: the armature is the only source. 
 A shunt generator supplies a load of $\given{50\ \text{A}}$ at $\given{230\ \text{V}}$. Shunt field resistance $\given{115\ \Omega}$, armature resistance $\given{0.1\ \Omega}$. Neglect brush drop. Find the generated emf.
 :::given $I_L = 50$ A, $V = 230$ V, $R_{sh} = 115\ \Omega$, $R_a = 0.1\ \Omega$
 :::find $\find{E}$
+:::idea The armature feeds the load **and** its own field. And it must make a little more than 230 V, for its own drop.
 :::step Field current. $\fx{I_{sh} = V/R_{sh}}$
 $230 \div 115 = 2$ A
 :::step Armature current. $\fx{I_a = I_L + I_{sh}}$
@@ -6726,12 +6895,14 @@ $52 \times 0.1 = 5.2$ V
 :::step Generated emf. $\fx{E = V + I_aR_a}$
 $230 + 5.2 = 235.2$ V
 :::answer $\ans{E = 235.2\ \text{V}}$. Sense check: the emf is only about 2 % above the terminal voltage, as expected for a small $R_a$.
+:::remember **I_a = I_L + I_sh. E = V + I_aR_a.**
 ```
 
 ```example Worked example 2: series generator
 A series generator delivers $\given{40\ \text{A}}$ at $\given{250\ \text{V}}$. Armature resistance $\given{0.15\ \Omega}$, series field resistance $\given{0.1\ \Omega}$, brush drop $\given{2\ \text{V}}$. Find the generated emf.
 :::given $I = 40$ A, $V = 250$ V, $R_a = 0.15\ \Omega$, $R_{se} = 0.1\ \Omega$, $V_{brush} = 2$ V
 :::find $\find{E}$
+:::idea One road for the current: armature, field, load. Add all drops to the terminal voltage.
 :::step In a series machine one current flows everywhere.
 $I_a = I_{se} = I_L = 40$ A
 :::step Total resistance in the path.
@@ -6741,12 +6912,14 @@ $40 \times 0.25 = 10$ V
 :::step Add all drops to $V$. $\fx{E = V + I_a(R_a + R_{se}) + V_{brush}}$
 $250 + 10 + 2 = 262$ V
 :::answer $\ans{E = 262\ \text{V}}$
+:::remember **Series: one current. The brush drop is counted once.**
 ```
 
 ```example Worked example 3: long-shunt compound generator
 A long-shunt compound generator supplies $\given{60\ \text{A}}$ at $\given{250\ \text{V}}$. $R_{sh} = \given{125\ \Omega}$, $R_a = \given{0.1\ \Omega}$, $R_{se} = \given{0.05\ \Omega}$. Neglect brush drop. Find the generated emf.
 :::given $I_L = 60$ A, $V = 250$ V, $R_{sh} = 125\ \Omega$, $R_a = 0.1\ \Omega$, $R_{se} = 0.05\ \Omega$
 :::find $\find{E}$
+:::idea Long shunt: the shunt field lies across the terminals, so it sees 250 V. The series field carries the whole armature current.
 :::step Shunt field current (long shunt: it sits across the terminals). $\fx{I_{sh} = V/R_{sh}}$
 $250 \div 125 = 2$ A
 :::step Armature current, which also flows in the series field.
@@ -6758,6 +6931,7 @@ $62 \times 0.15 = 9.3$ V
 :::step Emf. $\fx{E = V + I_a(R_a + R_{se})}$
 $250 + 9.3 = 259.3$ V
 :::answer $\ans{E = 259.3\ \text{V}}$
+:::remember **Long: I_se = I_a. Short: I_se = I_L.**
 ```
 
 ## Generator or motor? Ask who is bigger
@@ -6777,6 +6951,7 @@ You can make the same machine switch from motor to generator just by driving it 
 A DC machine is connected to $\given{240\ \text{V}}$ mains. $R_a = \given{0.25\ \Omega}$. It must supply $\given{80\ \text{A}}$ to the mains. What emf must it generate? What would the emf be if it took 80 A from the mains as a motor?
 :::given $V = 240$ V, $R_a = 0.25\ \Omega$, $I_a = 80$ A
 :::find $\find{E}$ as generator and as motor
+:::idea Current flows out only if the machine pushes harder than the mains; it flows in when the mains push harder.
 :::step Armature drop.
 $80 \times 0.25 = 20$ V
 :::step Generator: $E$ must be above $V$. $\fx{E = V + I_aR_a}$
@@ -6784,6 +6959,7 @@ $240 + 20 = 260$ V
 :::step Motor: $E$ is below $V$. $\fx{E = V - I_aR_a}$
 $240 - 20 = 220$ V
 :::answer $\ans{260\ \text{V as generator; 220 V as motor}}$. Since $E$ is proportional to speed, the generator must run $260/220 = 1.18$ times faster than the motor, with the same field.
+:::remember **Generator: E above V. Motor: E below V.** The same drop, other sign.
 ```
 
 ## How a shunt generator builds up its own voltage
@@ -6856,6 +7032,7 @@ $R_c$ is read from the OCC at speed $N$.
 On the OCC at $\given{1000\ \text{rpm}}$, the straight part passes through $\given{100\ \text{V}}$ at $\given{0.5\ \text{A}}$. The field circuit resistance is $\given{150\ \Omega}$. Find the critical field resistance and the critical speed.
 :::given $N = 1000$ rpm, straight part: 100 V at 0.5 A, $R_f = 150\ \Omega$
 :::find $\find{R_c}$ and $\find{N_c}$
+:::idea The field must make enough voltage to feed itself. The steepest line that still touches the curve is the critical resistance; at lower speed the curve sinks.
 :::step Slope of the straight part. $\fx{R_c = E/I_f}$
 $100 \div 0.5 = 200\ \Omega$
 :::step Ratio of resistances.
@@ -6863,12 +7040,14 @@ $150 \div 200 = 0.75$
 :::step Critical speed. $\fx{N_c = N \times R_f/R_c}$
 $1000 \times 0.75 = 750$ rpm
 :::answer $R_c = \ans{200\ \Omega}$, $N_c = \ans{750\ \text{rpm}}$. Run it slower than 750 rpm, or raise the field resistance above 200 Ω at 1000 rpm, and it will not build up.
+:::remember **R_c = slope of the straight part. N_c = N·R_f/R_c.**
 ```
 
 ```example Worked example 6: how high will it build up?
 The same machine at $\given{1000\ \text{rpm}}$ has these OCC points: $(I_f, E) = (0.5, 100), (1.0, 190), (1.5, 240), (2.0, 260)$. With $R_f = \given{150\ \Omega}$, find the no-load voltage it settles at.
 :::given the OCC table, $R_f = 150\ \Omega$
 :::find the crossing of the OCC and the field line
+:::idea The voltage climbs as long as the machine makes more than the field needs. It stops where the curve and the field line cross.
 :::step Field line at each point. $\fx{V = I_f R_f}$
 $75, 150, 225, 300$ V
 :::step Gap OCC minus line at 1.5 A and 2.0 A.
@@ -6881,6 +7060,7 @@ $1.5 + 0.136 = 1.64$ A
 :::step Voltage there.
 $1.64 \times 150 = 245.5$ V
 :::answer About $\ans{245\ \text{V}}$. Sense check: it lies between 240 V and 260 V on the bent (saturated) part of the curve, as it should.
+:::remember **Build-up ends at OCC = I_f R_f.** Saturation sets the point.
 ```
 
 ### Why a shunt generator fails to build up
@@ -6952,11 +7132,13 @@ $V_{NL}$ = terminal voltage at no load, $V_{FL}$ = at full load, same speed and 
 A shunt generator gives $\given{240\ \text{V}}$ at no load and $\given{220\ \text{V}}$ at full load. Find its regulation.
 :::given $V_{NL} = 240$ V, $V_{FL} = 220$ V
 :::find % regulation
+:::idea How much does the voltage rise when the load is taken off, compared with full load?
 :::step Fall in voltage.
 $240 - 220 = 20$ V
 :::step Divide by the full-load voltage. $\fx{(V_{NL} - V_{FL})/V_{FL}}$
 $20 \div 220 = 0.0909$
 :::answer $\ans{9.1\ \%}$. Watch the bottom line: it is the **full-load** voltage, not the no-load one ($20/240$ would give 8.3 %).
+:::remember **Regulation = (V_NL − V_FL)/V_FL.**
 ```
 
 ## Generators in parallel (a short note)
@@ -7202,6 +7384,7 @@ Read the second form carefully. The current is set by the **difference** between
 A $\given{230\ \text{V}}$ DC motor has $R_a = \given{0.4\ \Omega}$. When running, its back emf is $\given{218\ \text{V}}$. Find the armature current. What would the current be at the moment of starting?
 :::given $V = 230$ V, $R_a = 0.4\ \Omega$, $E_b = 218$ V
 :::find $\find{I_a}$ running, and at start
+:::idea The turning armature makes its own voltage against the supply. Only the small rest drives the current. At standstill there is no such brake.
 :::step Voltage left to push current through $R_a$. $\fx{V - E_b}$
 $230 - 218 = 12$ V
 :::step Running current. $\fx{I_a = (V - E_b)/R_a}$
@@ -7209,6 +7392,7 @@ $12 \div 0.4 = 30$ A
 :::step At start the armature is still, so $E_b = 0$.
 $230 \div 0.4 = 575$ A
 :::answer $\ans{30\ \text{A running; 575 A at start}}$, about nineteen times the running current.
+:::remember **I_a = (V − E_b)/R_a.** That is why a starter is needed.
 ```
 
 ### Why the back emf is a blessing
@@ -7273,6 +7457,7 @@ At maximum power, half the input is lost in $R_a$, so efficiency is **below 50 %
 A $\given{240\ \text{V}}$ motor has $R_a = \given{0.5\ \Omega}$. Find the armature current and the power developed when $P_m$ is at its largest.
 :::given $V = 240$ V, $R_a = 0.5\ \Omega$
 :::find $\find{I_a}$ and $\find{P_{m,max}}$
+:::idea Maximum power comes when half the voltage is lost in the armature. Only half the input is useful, so nobody runs a motor like this.
 :::step Back emf at the peak.
 $E_b = 240 \div 2 = 120$ V
 :::step Current at the peak. $\fx{I_a = V/(2R_a)}$
@@ -7280,6 +7465,7 @@ $240 \div 1 = 240$ A
 :::step Power. $\fx{P_m = E_bI_a}$
 $120 \times 240 = 28{,}800$ W
 :::answer $\ans{I_a = 240\ \text{A},\ P_{m,max} = 28.8\ \text{kW}}$. Check: $V^2/(4R_a) = 57{,}600/2 = 28{,}800$ W ✓. Input is $240 \times 240 = 57.6$ kW, so half is wasted.
+:::remember **E_b = V/2 for the most power, 50 % efficiency.**
 ```
 
 ## The torque equation
@@ -7324,6 +7510,7 @@ In SI units, the **same** number $K\phi$ appears in $E_b = K\phi\omega$ (volts p
 A $\given{220\ \text{V}}$ separately excited motor runs at $\given{1500\ \text{rpm}}$ on no load (neglect $I_aR_a$ at no load). The field is constant. Find the torque when the armature current is $\given{10\ \text{A}}$.
 :::given $V = 220$ V, $N_0 = 1500$ rpm, $I_a = 10$ A
 :::find $\find{T}$
+:::idea One constant Kφ links both sides: volts per rad/s and torque per ampere. Get it from the no-load speed.
 :::step Convert speed to rad/s. $\fx{\omega = 2\pi N/60}$
 $2 \times 3.1416 \times 1500 = 9424.8$
 $9424.8 \div 60 = 157.08$ rad/s
@@ -7332,12 +7519,14 @@ $220 \div 157.08 = 1.4006$ V·s/rad
 :::step Torque. $\fx{T = K\phi I_a}$
 $1.4006 \times 10 = 14.0$ N·m
 :::answer $\ans{T \approx 14.0\ \text{N·m}}$. Check by power: $220 \times 10 \div 157.08 = 14.0$ ✓
+:::remember **E = Kφω, T = KφI.** Speed in rad/s.
 ```
 
 ```example Worked example 4: torque at standstill gives Kφ
 A separately excited motor has $R_a = \given{0.1\ \Omega}$ and constant field. With $\given{50\ \text{V}}$ applied and the rotor held still, it gives $\given{400\ \text{N·m}}$. Find its no-load speed at $\given{200\ \text{V}}$.
 :::given $R_a = 0.1\ \Omega$, $V_1 = 50$ V, $T = 400$ N·m at $\omega = 0$, $V_2 = 200$ V
 :::find $\find{\omega_0}$ at 200 V
+:::idea Held still, there is no back emf, so the current is simply V/R. The torque then gives Kφ, and Kφ gives the speed.
 :::step At standstill $E_b = 0$, so $I_a = V/R_a$.
 $50 \div 0.1 = 500$ A
 :::step $K\phi$ from torque. $\fx{K\phi = T/I_a}$
@@ -7345,6 +7534,7 @@ $400 \div 500 = 0.8$
 :::step At no load $E_b \approx V$. $\fx{\omega = E_b/K\phi}$
 $200 \div 0.8 = 250$ rad/s
 :::answer $\ans{\omega_0 = 250\ \text{rad/s}}$ (about 2390 rpm). The torque test at standstill and the no-load speed share the same $K\phi$.
+:::remember **Standstill gives Kφ, Kφ gives ω₀.**
 ```
 
 ## The speed equation
@@ -7384,6 +7574,7 @@ No-load speed $\omega_0 = V/K\phi$; speed drop at torque $T$ is $R_aT/(K\phi)^2$
 The motor of Worked example 3 ($K\phi = \given{1.4006}$, $V = \given{220\ \text{V}}$) has $R_a = \given{0.5\ \Omega}$. Find its speed when it delivers $\given{14\ \text{N·m}}$.
 :::given $K\phi = 1.4006$, $V = 220$ V, $R_a = 0.5\ \Omega$, $T = 14$ N·m
 :::find $\find{\omega}$ and $\find{N}$
+:::idea Start from the no-load speed and take off a little for the armature drop.
 :::step No-load speed. $\fx{\omega_0 = V/K\phi}$
 $220 \div 1.4006 = 157.08$ rad/s
 :::step $(K\phi)^2$.
@@ -7396,6 +7587,7 @@ $157.08 - 3.57 = 153.5$ rad/s
 :::step In rpm. $\fx{N = 60\omega/2\pi}$
 $153.5 \times 9.549 = 1466$ rpm
 :::answer $\ans{N \approx 1466\ \text{rpm}}$. Check another way: $I_a = 10$ A, $E_b = 220 - 5 = 215$ V, $\omega = 215/1.4006 = 153.5$ ✓. The speed fell only about 2 %.
+:::remember **ω = V/Kφ − R_aT/(Kφ)².**
 ```
 
 To compare two operating points of the same motor:
@@ -7409,6 +7601,7 @@ For a shunt motor with constant field, $\phi_1 = \phi_2$, so $N_2/N_1 = E_{b2}/E
 A separately excited motor runs at $\given{1200\ \text{rpm}}$ taking $\given{20\ \text{A}}$ from $\given{250\ \text{V}}$. $R_a = \given{0.5\ \Omega}$. The supply falls to $\given{200\ \text{V}}$. The field and the load torque do not change. Find the new speed.
 :::given $V_1 = 250$ V, $I_a = 20$ A, $N_1 = 1200$ rpm, $R_a = 0.5\ \Omega$, $V_2 = 200$ V
 :::find $\find{N_2}$
+:::idea The same torque needs the same current, so the same drop. Speed follows the **back emf**, not the supply.
 :::step Same torque and same flux, so same current ($T = K\phi I_a$).
 $I_a = 20$ A
 :::step Armature drop.
@@ -7421,6 +7614,7 @@ $200 - 10 = 190$ V
 $1200 \times 190 = 228{,}000$
 $228{,}000 \div 240 = 950$ rpm
 :::answer $\ans{N_2 = 950\ \text{rpm}}$. The trap answer 960 rpm scales speed with $V$ ($1200 \times 200/250$); it forgets that the 10 V drop does not shrink.
+:::remember **N ∝ E_b at fixed flux.**
 ```
 
 ## How the exam asks it
@@ -7639,6 +7833,7 @@ $N_{NL}$ = no-load speed, $N_{FL}$ = full-load speed (rpm). Small value → stea
 A $\given{240\ \text{V}}$ shunt motor has $R_a = \given{0.4\ \Omega}$. On no load it runs at $\given{1200\ \text{rpm}}$ with negligible armature current. At full load the armature current is $\given{30\ \text{A}}$. Flux is constant. Find the full-load speed and the speed regulation.
 :::given $V = 240$ V, $R_a = 0.4\ \Omega$, $N_0 = 1200$ rpm, $I_{a,FL} = 30$ A
 :::find $\find{N_{FL}}$ and % regulation
+:::idea The flux stays, so the speed only falls by the armature drop: 5 %.
 :::step No-load back emf ($I_a \approx 0$).
 $E_{b0} \approx 240$ V
 :::step Full-load drop.
@@ -7652,6 +7847,7 @@ $1200 \times 0.95 = 1140$ rpm
 $1200 - 1140 = 60$
 $60 \div 1140 = 0.0526$
 :::answer $\ans{N_{FL} = 1140\ \text{rpm; regulation} \approx 5.3\ \%}$. A typical shunt motor: only a 5 % drop in speed from no load to full load.
+:::remember **Shunt: nearly constant speed.**
 ```
 
 ## Series motor
@@ -7694,6 +7890,7 @@ On the graph: a curve falling steeply, like a **hyperbola**.
 An unsaturated series motor gives $\given{50\ \text{N·m}}$ at $\given{20\ \text{A}}$. Find the torque at $\given{40\ \text{A}}$.
 :::given $T_1 = 50$ N·m, $I_1 = 20$ A, $I_2 = 40$ A
 :::find $\find{T_2}$
+:::idea In a series motor the current makes the flux too. Double current: double flux and double push.
 :::step Unsaturated, so $T$ goes as $I^2$. Current ratio.
 $40 \div 20 = 2$
 :::step Square the ratio.
@@ -7701,12 +7898,14 @@ $2^2 = 4$
 :::step New torque.
 $4 \times 50 = 200$ N·m
 :::answer $\ans{T_2 = 200\ \text{N·m}}$. (A shunt motor would give only 100 N·m for the same rise in current.)
+:::remember **T ∝ I² until the iron is full.** Good for trains and hoists.
 ```
 
 ```example Worked example 3: series motor speed
 A $\given{230\ \text{V}}$ series motor has total resistance ($R_a + R_{se}$) of $\given{0.5\ \Omega}$. It runs at $\given{800\ \text{rpm}}$ taking $\given{40\ \text{A}}$. Find its speed when the load is reduced so that it takes $\given{20\ \text{A}}$. Assume flux proportional to current.
 :::given $V = 230$ V, $R = 0.5\ \Omega$, $N_1 = 800$ rpm, $I_1 = 40$ A, $I_2 = 20$ A
 :::find $\find{N_2}$
+:::idea Half the current means half the flux. The motor must run twice as fast to make its back emf.
 :::step Back emf at 40 A.
 $40 \times 0.5 = 20$
 $230 - 20 = 210$ V
@@ -7721,12 +7920,14 @@ $220 \div 210 = 1.0476$
 $800 \times 1.0476 = 838.1$
 $838.1 \times 2 = 1676$ rpm
 :::answer $\ans{N_2 \approx 1676\ \text{rpm}}$. Half the current, more than double the speed.
+:::remember **Series: N ∝ E_b/I.** Never without load.
 ```
 
 ```example Worked example 4: using T × N² = constant
 A series motor (unsaturated, resistance neglected) drives a hoist at $\given{900\ \text{rpm}}$ with a torque of $\given{60\ \text{N·m}}$. A heavier load slows it to $\given{600\ \text{rpm}}$. Find the torque it now gives.
 :::given $N_1 = 900$ rpm, $T_1 = 60$ N·m, $N_2 = 600$ rpm
 :::find $\find{T_2}$
+:::idea Slower means more current, and the torque goes with its square.
 :::step Speed ratio.
 $900 \div 600 = 1.5$
 :::step Square it. $\fx{T_2/T_1 = (N_1/N_2)^2}$
@@ -7734,6 +7935,7 @@ $1.5^2 = 2.25$
 :::step New torque.
 $60 \times 2.25 = 135$ N·m
 :::answer $\ans{T_2 = 135\ \text{N·m}}$. The current rose by 1.5 times (current goes as $1/N$), and torque goes as current squared ✓.
+:::remember **Series, R neglected: T·N² constant.**
 ```
 
 ### A series motor on AC: the universal motor
@@ -7924,6 +8126,7 @@ $R_a$ is a fraction of an ohm. So this current is ten or twenty times the rated 
 A $\given{250\ \text{V}}$ motor has $R_a = \given{0.25\ \Omega}$ and a rated current of $\given{50\ \text{A}}$. Find the current on direct switching. What resistance must be added in series to limit the starting current to $\given{1.5}$ times rated?
 :::given $V = 250$ V, $R_a = 0.25\ \Omega$, $I_{rated} = 50$ A
 :::find $\find{I_{start}}$ direct; $\find{R_{ext}}$
+:::idea At rest there is no back emf. An added resistance does its work until the motor turns.
 :::step Direct start ($E_b = 0$). $\fx{I = V/R_a}$
 $250 \div 0.25 = 1000$ A
 :::step Allowed starting current.
@@ -7933,6 +8136,7 @@ $250 \div 75 = 3.33\ \Omega$
 :::step Subtract what is already there.
 $3.33 - 0.25 = 3.08\ \Omega$
 :::answer $\ans{1000\ \text{A direct; add about } 3.08\ \Omega}$. Direct switching would draw 20 times the rated current.
+:::remember **R_total = V/I_allowed, then minus R_a.**
 ```
 
 What would 1000 A do? It would overheat the armature, cause heavy **sparking** at the commutator (topic 3), give the load a violent **jerk**, and pull down the supply voltage for everyone else on the line.
@@ -7984,6 +8188,7 @@ The totals form a **geometric series** (each one a fixed fraction of the last), 
 A $\given{240\ \text{V}}$ shunt motor has $R_a = \given{0.25\ \Omega}$. The starting current must not exceed $\given{60\ \text{A}}$. The starter has $\given{4}$ sections. Find the total resistance on each stud, the size of each section, and the lower current limit.
 :::given $V = 240$ V, $R_a = 0.25\ \Omega$, $I_1 = 60$ A, $n = 4$
 :::find the totals $R_1 \dots R_5$, the sections, and $\find{I_2}$
+:::idea The current falls as the motor speeds up; then a section is cut out and it jumps back up. Equal jumps need resistances in equal ratio.
 :::step First total. $\fx{R_1 = V/I_1}$
 $240 \div 60 = 4\ \Omega$
 :::step Find $k$. $\fx{k^n = I_1R_a/V}$
@@ -7998,6 +8203,7 @@ $4 - 2 = 2$; $2 - 1 = 1$; $1 - 0.5 = 0.5$; $0.5 - 0.25 = 0.25\ \Omega$
 :::step Lower current limit. $\fx{I_2 = kI_1}$
 $0.5 \times 60 = 30$ A
 :::answer Sections $\ans{2,\ 1,\ 0.5,\ 0.25\ \Omega}$ (starter total 3.75 Ω); current swings between $\ans{60\ \text{A and } 30\ \text{A}}$. Check: on the last step, $E_b$ when the current falls to 30 A on the 0.5 Ω total is $240 - 30 \times 0.5 = 225$ V; with only $R_a$ the current becomes $(240 - 225)/0.25 = 60$ A ✓.
+:::remember **kⁿ = I₁R_a/V. Each total = k × the last.**
 ```
 
 ## The three-point starter: a guided tour
@@ -8066,11 +8272,13 @@ Put a rheostat in series with the shunt field. More resistance → less field cu
 A shunt motor runs at $\given{1000\ \text{rpm}}$. Its flux is reduced by $\given{20\ \%}$. Neglect the change in armature drop. Find the new speed, and the torque available at rated current as a fraction of the old.
 :::given $N_1 = 1000$ rpm, $\phi_2 = 0.8\,\phi_1$
 :::find $\find{N_2}$, and $T_2/T_1$
+:::idea With less flux the motor must run faster to make the same back emf. But each ampere pushes less.
 :::step Speed goes as $1/\phi$ (same $E_b$). $\fx{N_2 = N_1 \times \phi_1/\phi_2}$
 $1000 \div 0.8 = 1250$ rpm
 :::step Torque goes as $\phi$ at the same current.
 $T_2/T_1 = 0.8$
 :::answer $\ans{N_2 = 1250\ \text{rpm}}$; torque at rated current $\ans{80\ \%}$ of before. Weakening the field **raises** speed; $1.25 \times 0.8 = 1$, so the power is unchanged ✓.
+:::remember **Weak field: speed up, torque down, power equal.**
 ```
 
 ### 2. Armature voltage control: speeds BELOW base speed
@@ -8109,6 +8317,7 @@ Half speed → about half the input burnt in the resistors.
 A $\given{240\ \text{V}}$ shunt motor has $R_a = \given{0.4\ \Omega}$. It takes $\given{30\ \text{A}}$ at $\given{1200\ \text{rpm}}$. A resistance of $\given{3.6\ \Omega}$ is put in series with the armature; the load torque stays the same. Find the new speed and the power wasted in the added resistance.
 :::given $V = 240$ V, $R_a = 0.4\ \Omega$, $I_a = 30$ A, $N_1 = 1200$ rpm, $R_{ext} = 3.6\ \Omega$
 :::find $\find{N_2}$ and the loss in $R_{ext}$
+:::idea A resistance eats part of the voltage, so less is left for back emf and speed. The eaten part is heat.
 :::step Same torque, same flux → same current.
 $I_a = 30$ A
 :::step Old back emf.
@@ -8125,6 +8334,7 @@ $1200 \times 0.526 = 632$ rpm
 $30^2 = 900$
 $900 \times 3.6 = 3240$ W
 :::answer $\ans{N_2 \approx 632\ \text{rpm}}$; $\ans{3.24\ \text{kW}}$ wasted. The armature input is $240 \times 30 = 7.2$ kW and $E_b/V = 120/240 = 50\ \%$: half the power is burnt, at about half the no-load speed ✓.
+:::remember **Below base speed, but wasteful.**
 ```
 
 ![Speed control regions of a DC motor](fig:em2-speed-regions)
@@ -8167,6 +8377,7 @@ To stop a motor quickly, we make it act as a **generator**. A generator''s curre
 A $\given{240\ \text{V}}$ motor with $R_a = \given{0.25\ \Omega}$ is running with a back emf of $\given{230\ \text{V}}$. For dynamic braking its armature is switched across a resistor. What resistor keeps the first braking current to $\given{100\ \text{A}}$?
 :::given $E_b = 230$ V, $R_a = 0.25\ \Omega$, $I_{max} = 100$ A
 :::find $\find{R_b}$
+:::idea Cut off from the supply the motor becomes a generator, and its energy goes into the resistor.
 :::step Only the armature''s own emf drives the current now.
 $230$ V
 :::step Total resistance needed. $\fx{R = E_b/I}$
@@ -8174,12 +8385,14 @@ $230 \div 100 = 2.3\ \Omega$
 :::step Subtract $R_a$.
 $2.3 - 0.25 = 2.05\ \Omega$
 :::answer $\ans{R_b \approx 2.05\ \Omega}$
+:::remember **R = E_b/I − R_a.** The brake fades with speed.
 ```
 
 ```example Worked example 6: current at the instant of plugging
 The same motor ($\given{240\ \text{V}}$, $R_a = \given{0.25\ \Omega}$, $E_b = \given{230\ \text{V}}$) is plugged instead. What resistance must be added so that the braking current does not exceed $\given{100\ \text{A}}$? What current flows just as the motor reaches zero speed?
 :::given $V = 240$ V, $E_b = 230$ V, $R_a = 0.25\ \Omega$, $I_{max} = 100$ A
 :::find $\find{R_{ext}}$, and the current at zero speed
+:::idea With the supply reversed both voltages push the same way: nearly twice the voltage.
 :::step In plugging, supply and back emf add.
 $240 + 230 = 470$ V
 :::step Total resistance needed. $\fx{R = (V + E_b)/I}$
@@ -8189,6 +8402,7 @@ $4.7 - 0.25 = 4.45\ \Omega$
 :::step At zero speed $E_b = 0$; only the supply drives the current.
 $240 \div 4.7 = 51$ A
 :::answer $\ans{R_{ext} \approx 4.45\ \Omega}$. Without it the current would be $470 \div 0.25 = 1880$ A. At zero speed about 51 A still flows, so the motor would start turning backwards unless it is switched off.
+:::remember **Plugging: (V + E_b)/I.** Switch off at zero, or it runs backward.
 ```
 
 ```formula
@@ -8459,6 +8673,7 @@ Iron and mechanical losses together are called **stray losses** or **rotational 
 At $\given{1000\ \text{rpm}}$, a DC machine''s hysteresis loss is $\given{300\ \text{W}}$ and its eddy-current loss is $\given{200\ \text{W}}$. Find the iron loss at $\given{1500\ \text{rpm}}$ with the same flux.
 :::given $N_1 = 1000$ rpm, $P_{h1} = 300$ W, $P_{e1} = 200$ W, $N_2 = 1500$ rpm
 :::find total iron loss at 1500 rpm
+:::idea The armature iron sees more reversals per second at higher speed.
 :::step Speed ratio (frequency goes with speed).
 $1500 \div 1000 = 1.5$
 :::step Hysteresis goes with $f$.
@@ -8469,6 +8684,7 @@ $200 \times 2.25 = 450$ W
 :::step Add.
 $450 + 450 = 900$ W
 :::answer $\ans{900\ \text{W}}$, up from 500 W. A 50 % rise in speed almost doubles the iron loss, because the eddy part grows with the square.
+:::remember **Hysteresis ∝ N, eddy ∝ N².**
 ```
 
 ## Power flow: generator and motor
@@ -8496,6 +8712,7 @@ Use the second form for a generator (you know the output) and the third for a mo
 A $\given{220\ \text{V}}$ shunt generator supplies $\given{100\ \text{A}}$. $R_a = \given{0.05\ \Omega}$, $R_{sh} = \given{110\ \Omega}$. Iron and mechanical losses are $\given{800\ \text{W}}$. Find the efficiency.
 :::given $V = 220$ V, $I_L = 100$ A, $R_a = 0.05\ \Omega$, $R_{sh} = 110\ \Omega$, stray loss $= 800$ W
 :::find $\find{\eta}$
+:::idea List the losses one by one: armature, field, the rest. Then output over output plus losses.
 :::step Output.
 $220 \times 100 = 22{,}000$ W
 :::step Field current.
@@ -8513,6 +8730,7 @@ $520.2 + 440 + 800 = 1760.2$ W
 $22{,}000 + 1760.2 = 23{,}760.2$
 $22{,}000 \div 23{,}760.2 = 0.926$
 :::answer $\ans{\eta \approx 92.6\ \%}$
+:::remember **η = out/(out + losses).** The armature carries I_L + I_sh.
 ```
 
 ## When is efficiency the highest?
@@ -8554,6 +8772,7 @@ This same rule appears for transformers (copper loss = iron loss). Learn it once
 A $\given{220\ \text{V}}$ DC generator has $R_a = \given{0.1\ \Omega}$ and constant losses of $\given{640\ \text{W}}$. At what armature current is its efficiency the highest, and what is that efficiency? (Take $I_L \approx I_a$.)
 :::given $V = 220$ V, $R_a = 0.1\ \Omega$, $W_c = 640$ W
 :::find $\find{I_a}$ for maximum efficiency, and $\find{\eta_{max}}$
+:::idea Losses that stay and losses that grow with I². The best point is where both are equal.
 :::step Set copper loss equal to constant loss. $\fx{I_a^2R_a = W_c}$
 $I_a^2 \times 0.1 = 640$
 :::step Divide.
@@ -8568,6 +8787,7 @@ $2 \times 640 = 1280$ W
 $17{,}600 + 1280 = 18{,}880$
 $17{,}600 \div 18{,}880 = 0.932$
 :::answer $\ans{I_a = 80\ \text{A},\ \eta_{max} \approx 93.2\ \%}$
+:::remember **I_a²R_a = constant losses.**
 ```
 
 ## Testing: how efficiency is found without loading the machine
@@ -8603,6 +8823,7 @@ Generator: $I_a = I + I_{sh}$, $\;\eta = \dfrac{VI}{VI + W_c + I_a^2R_a}$
 A $\given{250\ \text{V}}$ shunt machine takes $\given{4\ \text{A}}$ on no load at rated speed. $R_{sh} = \given{250\ \Omega}$, $R_a = \given{0.5\ \Omega}$. Find its efficiency when the line current is $\given{40\ \text{A}}$, (a) as a motor, (b) as a generator.
 :::given $V = 250$ V, $I_0 = 4$ A, $R_{sh} = 250\ \Omega$, $R_a = 0.5\ \Omega$, $I = 40$ A
 :::find $\find{\eta}$ as motor and as generator
+:::idea Run it empty and what goes in is the constant loss (after a small copper part). Then calculate any load.
 :::step Field current.
 $250 \div 250 = 1$ A
 :::step No-load armature current.
@@ -8627,6 +8848,7 @@ $41^2 = 1681$; $1681 \times 0.5 = 840.5$ W
 $995.5 + 840.5 = 1836$ W
 $10{,}000 \div (10{,}000 + 1836) = 10{,}000 \div 11{,}836 = 0.845$
 :::answer Motor $\ans{\eta \approx 82.4\ \%}$; generator $\ans{\eta \approx 84.5\ \%}$. The same machine at the same line current is a little more efficient as a generator here, because its losses are counted against a fixed output instead of a fixed input.
+:::remember **Swinburne: no loading needed.** Motor I − I_sh, generator I + I_sh.
 ```
 
 ```remember
@@ -8659,6 +8881,7 @@ $I_1$ = current from the supply (losses only), $I_2$ = generator output current.
 In a Hopkinson''s test on two identical shunt machines at $\given{230\ \text{V}}$, the generator delivers $\given{60\ \text{A}}$ and the supply gives $\given{12\ \text{A}}$. Neglecting field currents, find the efficiency of each machine.
 :::given $V = 230$ V, $I_2 = 60$ A, $I_1 = 12$ A
 :::find $\find{\eta}$
+:::idea The generator feeds the motor, and the motor turns the generator. The supply only covers the losses.
 :::step Motor input current.
 $60 + 12 = 72$ A
 :::step Ratio. $\fx{I_2/(I_1 + I_2)}$
@@ -8666,6 +8889,7 @@ $60 \div 72 = 0.8333$
 :::step Square root.
 $\sqrt{0.8333} = 0.9129$
 :::answer $\ans{\eta \approx 91.3\ \%}$ each. The supply gave only $230 \times 12 = 2.76$ kW, while the machines were running at about $230 \times 72 = 16.6$ kW: a full-load test for the cost of the losses.
+:::remember **η = √(I₂/(I₁ + I₂)).**
 ```
 
 ```remember
@@ -8919,6 +9143,7 @@ $f$ = frequency (Hz); $\phi_m$ = **peak** core flux (Wb); $B_m$ = peak flux dens
 A $\given{230\ \text{V}}$, $\given{50\ \text{Hz}}$ primary is wound on a core of net area $\given{0.01\ \text{m}^2}$. The peak flux density is to be $\given{1.2\ \text{T}}$. How many turns are needed?
 :::given $E_1 = 230$ V, $f = 50$ Hz, $A_i = 0.01$ m², $B_m = 1.2$ T
 :::find $N_1$
+:::idea Flux the iron can bear → volts per turn → turns.
 :::step Peak flux. $\fx{\phi_m = B_mA_i}$
 $1.2 \times 0.01 = 0.012$ Wb
 :::step Volts per turn. $\fx{4.44f\phi_m}$
@@ -8927,6 +9152,7 @@ $222 \times 0.012 = 2.664$ V per turn
 :::step Turns. $\fx{N_1 = E_1/(4.44f\phi_m)}$
 $230 \div 2.664 = 86.3$
 :::answer $\ans{N_1 \approx 87\ \text{turns}}$. Round **up**: more turns means less flux for the same voltage, so the flux density stays within 1.2 T.
+:::remember **Round turns up: less flux.**
 ```
 
 ## The transformation ratio
@@ -8954,6 +9180,7 @@ $K$ = **transformation ratio**, secondary turns ÷ primary turns. (Some books us
 A $\given{10\ \text{kVA}}$, $\given{2200/220\ \text{V}}$ transformer is at full load. Find the full-load currents and the turns ratio.
 :::given $S = 10{,}000$ VA, $V_1 = 2200$ V, $V_2 = 220$ V
 :::find $I_1$, $I_2$, $N_1/N_2$
+:::idea The kVA are the same on both sides. High voltage, little current.
 :::step HV current. $\fx{I_1 = S/V_1}$
 $10{,}000 \div 2200 = 4.55$ A
 :::step LV current. $\fx{I_2 = S/V_2}$
@@ -8961,6 +9188,7 @@ $10{,}000 \div 220 = 45.5$ A
 :::step Turns ratio. $\fx{N_1/N_2 = V_1/V_2}$
 $2200 \div 220 = 10$
 :::answer $\ans{I_1 = 4.55\ \text{A},\ I_2 = 45.5\ \text{A},\ N_1:N_2 = 10:1}$. Ten times the voltage, one tenth the current. Sense check: $2200 \times 4.55 \approx 220 \times 45.5 \approx 10{,}000$ VA ✓.
+:::remember **I = S/V on each side.**
 ```
 
 ## Voltage and frequency: keep V/f constant
@@ -9038,38 +9266,45 @@ Where does $f^{-0.6}$ come from? With $V$ fixed, $B_m \propto 1/f$, so $P_h \pro
 The LV winding of a $\given{400/230\ \text{V}}$, $\given{50\ \text{Hz}}$ transformer is to be fed at $\given{25\ \text{Hz}}$. What voltage should be applied to keep the magnetising current the same?
 :::given $V_1 = 230$ V at $f_1 = 50$ Hz, $f_2 = 25$ Hz
 :::find $V_2$ for the same flux
+:::idea At half the frequency the voltage has twice the time to build up flux. So half the voltage is enough.
 :::step Same magnetising current needs the same flux, so keep $V/f$ the same. $\fx{V_2 = V_1 \times f_2/f_1}$
 $25 \div 50 = 0.5$
 $230 \times 0.5 = 115$ V
 :::answer $\ans{115\ \text{V}}$. This is case (c) of the area picture: half the height, twice the length.
+:::remember **Same flux = same V/f.**
 ```
 
 ```example Worked example 4: exciting from the other side
 A $\given{400/200\ \text{V}}$, $\given{50\ \text{Hz}}$ transformer is to be excited at $\given{30\ \text{Hz}}$ from its $\given{200\ \text{V}}$ side. For the same exciting current as normal, what voltage should be applied?
 :::given 200 V side rated at 50 Hz; new $f = 30$ Hz
 :::find applied voltage
+:::idea Each winding has its own volts per hertz. Take the rating of the side that is fed.
 :::step Use the rating of the side that is being fed: 200 V at 50 Hz. Its V/f is
 $200 \div 50 = 4$ V per Hz
 :::step Same flux, same exciting current: keep 4 V per Hz at the new frequency. $\fx{V = 4 \times 30}$
 $4 \times 30 = 120$ V
 :::answer $\ans{120\ \text{V}}$. Trap: using the 400 V rating of the other side (that gives 240 V and twice the normal flux in the core).
+:::remember **V/f of the fed side.**
 ```
 
 ```example Worked example 5: a 60 Hz transformer on a 50 Hz supply
 A transformer designed for $\given{60\ \text{Hz}}$ works at $B_m = \given{1.4\ \text{T}}$ at rated voltage. It is connected to a $\given{50\ \text{Hz}}$ supply at the same voltage. Find the new peak flux density.
 :::given $B_{m1} = 1.4$ T at 60 Hz; same $V$; new $f = 50$ Hz
 :::find $B_{m2}$
+:::idea Fewer cycles: each half cycle lasts longer and the flux climbs higher.
 :::step $B_m$ goes as $V/f$; $V$ is the same, so $B_m$ goes as $1/f$. Ratio of the frequencies:
 $60 \div 50 = 1.2$
 :::step $\fx{B_{m2} = B_{m1} \times 1.2}$
 $1.4 \times 1.2 = 1.68$ T
 :::answer $\ans{B_m \approx 1.68\ \text{T}}$, a 20 % rise, past the knee of CRGO steel. The magnetising current and the core heating rise a lot. To run it safely, the voltage must be cut to $50/60$ of rated.
+:::remember **60 Hz unit on 50 Hz: 20 % more flux, saturates.**
 ```
 
 ```example Worked example 6: core loss at a new frequency
 At $\given{230\ \text{V}}$, $\given{50\ \text{Hz}}$ a transformer has hysteresis loss $\given{200\ \text{W}}$ and eddy loss $\given{100\ \text{W}}$. Find the core loss at $\given{230\ \text{V}}$, $\given{60\ \text{Hz}}$ (Steinmetz exponent 1.6).
 :::given $P_h = 200$ W, $P_e = 100$ W at 50 Hz; $V$ unchanged; new $f = 60$ Hz
 :::find new $P_h + P_e$
+:::idea Eddy loss only asks for the voltage. Hysteresis goes down, as higher frequency means less flux.
 :::step Eddy loss depends on $V$ only, and $V$ is unchanged.
 $P_e = 100$ W
 :::step Hysteresis: $P_h$ goes as $f^{-0.6}$ at fixed $V$. Frequency ratio:
@@ -9082,6 +9317,7 @@ $200 \div 1.116 = 179$ W
 :::step Add the two.
 $179 + 100 = 279$ W
 :::answer $\ans{\text{about } 279\ \text{W}}$ (it was 300 W). Sense check: at fixed voltage a higher frequency means less flux, so the core loss should fall a little, not rise ✓.
+:::remember **Fixed V: P_e same, P_h ∝ f^−0.6.**
 ```
 
 ## How the exam asks it
@@ -9330,6 +9566,7 @@ In admittance form (siemens): $G_0 = \dfrac{I_w}{V_1}$, $B_0 = \dfrac{I_\mu}{V_1
 A transformer on no load takes $\given{0.5\ \text{A}}$ at a power factor of $\given{0.2}$ lagging from a $\given{230\ \text{V}}$ supply. Find the iron loss and the two components of the no-load current.
 :::given $I_0 = 0.5$ A, $\cos\phi_0 = 0.2$, $V_1 = 230$ V
 :::find iron loss, $I_w$, $I_\mu$
+:::idea The no-load current does two jobs: a small part heats the iron, the large part makes the flux.
 :::step Working component. $\fx{I_w = I_0\cos\phi_0}$
 $0.5 \times 0.2 = 0.1$ A
 :::step $\sin\phi_0$ from $\cos\phi_0$.
@@ -9341,23 +9578,27 @@ $0.5 \times 0.98 = 0.49$ A
 :::step Iron loss. $\fx{V_1I_w}$
 $230 \times 0.1 = 23$ W
 :::answer $\ans{\text{iron loss } 23\ \text{W},\ I_w = 0.1\ \text{A},\ I_\mu = 0.49\ \text{A}}$. Almost all of $I_0$ is magnetising.
+:::remember **I_w = I₀cos φ₀, I_μ = I₀sin φ₀.**
 ```
 
 ```example Worked example 2: the shunt branch from example 1
 Using the results of worked example 1, find $R_0$ and $X_0$.
 :::given $V_1 = 230$ V, $I_w = 0.1$ A, $I_\mu = 0.49$ A
 :::find $R_0$, $X_0$
+:::idea Draw each job as a branch: a resistor for the heat, a reactor for the flux.
 :::step $\fx{R_0 = V_1/I_w}$
 $230 \div 0.1 = 2300\ \Omega$
 :::step $\fx{X_0 = V_1/I_\mu}$
 $230 \div 0.49 = 469\ \Omega$
 :::answer $\ans{R_0 = 2300\ \Omega,\ X_0 \approx 469\ \Omega}$. Check: $R_0$ takes $230^2/2300 = 23$ W, the iron loss ✓. $R_0$ is much bigger than $X_0$, because the loss current is much smaller than the magnetising current.
+:::remember **R₀ = V/I_w, X₀ = V/I_μ.**
 ```
 
 ```example Worked example 3: magnetising branch from waveforms (APSC-type)
 A voltage $v = \given{325\sin314t}$ is applied to a transformer on no load. The no-load current is $i_0 = \given{1.3\sin(314t - 80°)}$. Find the magnetising branch impedance and the iron loss.
 :::given $V_m = 325$ V, $I_m = 1.3$ A, current lags by $80°$
 :::find $Z_0$ and the iron loss
+:::idea Peak over peak gives the impedance, the shift in time its angle.
 :::step Magnitude: ratio of peaks (the same as the ratio of rms values). $\fx{|Z_0| = V_m/I_m}$
 $325 \div 1.3 = 250\ \Omega$
 :::step The current lags the voltage by 80°, so the impedance angle is $+80°$ (inductive).
@@ -9371,6 +9612,7 @@ $1.3 \div 1.414 = 0.919$ A
 $230 \times 0.919 = 211$
 $211 \times 0.174 = 36.7$ W
 :::answer $\ans{Z_0 = 250\angle80°\ \Omega}$; no-load pf 0.174 lagging; iron loss about 37 W. (Shortcut for the power: $\tfrac12V_mI_m\cos\phi = 0.5 \times 325 \times 1.3 \times 0.174 = 36.8$ W ✓.)
+:::remember **Power: ½·V_m·I_m·cos φ.**
 ```
 
 ## What happens when load is connected
@@ -9398,6 +9640,7 @@ This is the beautiful self-adjusting nature of a transformer: the primary takes 
 A transformer has a turns ratio $N_1:N_2 = \given{2:1}$. It feeds a purely resistive load taking $\given{4\ \text{A}}$. The magnetising current is $\given{1.5\ \text{A}}$. Neglect core loss and leakage. Find the primary current.
 :::given $N_2/N_1 = 0.5$, $I_\mu = 1.5$ A, $I_2 = 4$ A (in phase with $V$)
 :::find $I_1$
+:::idea The load current is in phase with the voltage, the magnetising current 90° behind. Add them like the sides of a right triangle.
 :::step Load component. $\fx{I_2'' = (N_2/N_1)I_2}$
 $0.5 \times 4 = 2$ A, in phase with $V$ (resistive load)
 :::step No core loss, so $I_0 = I_\mu$, lagging $V$ by 90°.
@@ -9406,12 +9649,14 @@ $1.5$ A at $-90°$
 $2^2 + 1.5^2 = 4 + 2.25 = 6.25$
 $\sqrt{6.25} = 2.5$ A
 :::answer $\ans{I_1 = 2.5\ \text{A}}$, not $2 + 1.5 = 3.5$ A: currents at 90° do not add arithmetically.
+:::remember **At 90°: Pythagoras, never plus.**
 ```
 
 ```example Worked example 5: primary current and pf with a lagging load
 On no load a transformer takes $I_0 = \given{1\ \text{A}}$ at $\given{0.2}$ pf lagging. On load, the load component is $I_2'' = \given{10\ \text{A}}$ at $\given{0.8}$ pf lagging. Find the primary current and its power factor.
 :::given $I_0 = 1$ A, $\cos\phi_0 = 0.2$; $I_2'' = 10$ A, $\cos\phi_2 = 0.8$; both lagging $V_1$
 :::find $|I_1|$ and $\cos\phi_1$
+:::idea Two currents at different angles. Split both into "along" and "behind", add each, then join.
 :::step Split $I_0$: part along $V_1$ and part 90° behind.
 $1 \times 0.2 = 0.2$ A along
 $1 \times 0.98 = 0.98$ A behind
@@ -9430,6 +9675,7 @@ $\sqrt{115.96} = 10.77$ A
 :::step $\fx{\cos\phi_1 = (\text{along part})/|I_1|}$
 $8.2 \div 10.77 = 0.761$
 :::answer $\ans{I_1 \approx 10.8\ \text{A at } 0.76\ \text{pf lagging}}$. Sense check: a little more than 10 A, and a little more lagging than the load (0.8), because $I_0$ is mostly lagging ✓.
+:::remember **The magnetising current makes the pf a little worse.**
 ```
 
 ## Harmonics in the magnetising current
@@ -9481,11 +9727,13 @@ which swings between 0 and $2\phi_m$ instead of between $-\phi_m$ and $+\phi_m$.
 A transformer normally runs at a peak flux density of $\given{1.5\ \text{T}}$. It is switched on at a voltage zero, with a residual flux density of $\given{0.4\ \text{T}}$ in the direction of the first half cycle. Find the highest flux density in the first cycle.
 :::given $B_m = 1.5$ T, $B_r = 0.4$ T, switched at a voltage zero
 :::find peak $B$ in the first cycle
+:::idea At a voltage zero the flux has to swing twice its height from where it stands.
 :::step The first half cycle adds a swing of $2B_m$.
 $2 \times 1.5 = 3.0$ T
 :::step It starts from the residual value. $\fx{B_{peak} = 2B_m + B_r}$
 $3.0 + 0.4 = 3.4$ T
 :::answer $\ans{\text{about } 3.4\ \text{T}}$ in theory. Real CRGO steel saturates near 2 T, so the iron cannot carry this: the extra flux is forced into the air paths, which needs a huge magnetising current. That is the inrush.
+:::remember **2B_m + B_r: inrush.**
 ```
 
 ## How the exam asks it
@@ -9793,6 +10041,7 @@ $$V_2'' = V_2\,\frac{N_1}{N_2}\qquad I_2'' = I_2\,\frac{N_2}{N_1}$$
 A $\given{2000/200\ \text{V}}$ transformer has a secondary resistance $R_2 = \given{0.02\ \Omega}$. Find $R_2$ referred to the HV side.
 :::given $N_1/N_2 = 2000/200$, $R_2 = 0.02\ \Omega$
 :::find $R_2''$
+:::idea The same loss must come out on both sides. The HV side has a tenth of the current, so a hundred times the resistance.
 :::step Turns ratio.
 $2000 \div 200 = 10$
 :::step Square it.
@@ -9800,6 +10049,7 @@ $10^2 = 100$
 :::step Multiply. $\fx{R_2'' = R_2(N_1/N_2)^2}$
 $0.02 \times 100 = 2\ \Omega$
 :::answer $\ans{R_2'' = 2\ \Omega}$. Check by power: at 100 A in the 200 V winding the loss is $100^2 \times 0.02 = 200$ W; the referred current is 10 A, and $10^2 \times 2 = 200$ W ✓.
+:::remember **To the HV side × a², to the LV side ÷ a².**
 ```
 
 ## The approximate equivalent circuit
@@ -9822,6 +10072,7 @@ For regulation we can go one step further and **drop the shunt branch altogether
 A $\given{2000/200\ \text{V}}$ transformer has $R_1 = \given{2\ \Omega}$, $X_1 = \given{4\ \Omega}$, $R_2 = \given{0.02\ \Omega}$, $X_2 = \given{0.04\ \Omega}$. Find the equivalent resistance and reactance referred to the HV side, and then referred to the LV side.
 :::given $(N_1/N_2)^2 = 100$
 :::find $R_{01}$, $X_{01}$, $R_{02}$, $X_{02}$
+:::idea Bring all to one side and add.
 :::step Refer $R_2$.
 $0.02 \times 100 = 2\ \Omega$
 :::step Refer $X_2$.
@@ -9834,12 +10085,14 @@ $4 + 4 = 8\ \Omega$
 $4 \div 100 = 0.04\ \Omega$
 $8 \div 100 = 0.08\ \Omega$
 :::answer $\ans{R_{01} = 4\ \Omega,\ X_{01} = 8\ \Omega;\ R_{02} = 0.04\ \Omega,\ X_{02} = 0.08\ \Omega}$
+:::remember **R₀₁ = R₁ + a²R₂.** Same for X.
 ```
 
 ```example Worked example 3: a load seen through the equivalent circuit
 The transformer of worked example 2 has a $\given{4\ \Omega}$ resistive load on its 200 V side and $\given{2000\ \text{V}}$ on its HV side. Using the approximate circuit (shunt branch ignored), find the secondary terminal voltage.
 :::given $R_{01} = 4\ \Omega$, $X_{01} = 8\ \Omega$, $Z_L = 4\ \Omega$ on the LV side, $V_1 = 2000$ V
 :::find $V_2$
+:::idea Seen from the HV side the load is 400 Ω. Then it is one series circuit. At the end go back over the ratio.
 :::step Refer the load to the HV side. $\fx{Z_L'' = Z_L \times 100}$
 $4 \times 100 = 400\ \Omega$
 :::step Total resistance in the loop.
@@ -9855,6 +10108,7 @@ $4.950 \times 400 = 1980$ V
 :::step Back to the LV side: divide by 10.
 $1980 \div 10 = 198$ V
 :::answer $\ans{V_2 \approx 198\ \text{V}}$ (instead of 200 V at no load). Sense check: the resistive drop is $4.95 \times 4 \approx 20$ V on the HV side, i.e. 1 %: the loss of 2 V on the LV side ✓.
+:::remember **Refer, solve, refer back.**
 ```
 
 ## Per-unit (percentage) drops
@@ -9876,6 +10130,7 @@ And why is it the same on both sides? $I_{FL}$ changes by the turns ratio one wa
 The transformer of worked example 2 is rated $\given{20\ \text{kVA}}$, 2000/200 V. Find $\varepsilon_r$, $\varepsilon_x$, $\varepsilon_z$ and the full-load copper loss.
 :::given $S = 20$ kVA, $V_1 = 2000$ V, $R_{01} = 4\ \Omega$, $X_{01} = 8\ \Omega$
 :::find $\varepsilon_r$, $\varepsilon_x$, $\varepsilon_z$, $P_{cu,FL}$
+:::idea Drops as a share of the rated voltage are the same on both sides. And pu resistance is also the full-load copper loss in pu.
 :::step Full-load HV current. $\fx{I_{FL} = S/V_1}$
 $20\,000 \div 2000 = 10$ A
 :::step $\fx{\varepsilon_r = I_{FL}R_{01}/V_1}$
@@ -9890,6 +10145,7 @@ $\sqrt{0.0020} = 0.0447$
 :::step Copper loss. $\fx{I_{FL}^2R_{01}}$
 $10^2 \times 4 = 400$ W
 :::answer $\ans{\varepsilon_r = 2\ \%,\ \varepsilon_x = 4\ \%,\ \varepsilon_z = 4.47\ \%,\ P_{cu,FL} = 400\ \text{W}}$. Check: $400/20\,000 = 2\ \%$ = $\varepsilon_r$ ✓. (We use this transformer again in lesson 5.)
+:::remember **ε_r = P_cu/S.**
 ```
 
 ```remember
@@ -9944,6 +10200,7 @@ This is the leakage inductance seen from the primary with the secondary shorted,
 A transformer has $L_1 = \given{500\ \text{mH}}$, $L_2 = \given{200\ \text{mH}}$ and $M = \given{240\ \text{mH}}$. Find the inductance seen by the source when the secondary is shorted (winding resistances neglected).
 :::given $L_1 = 500$ mH, $L_2 = 200$ mH, $M = 240$ mH
 :::find $L_{eff}$
+:::idea The shorted secondary works against the flux and takes most of it away. What is left is leakage.
 :::step Square $M$.
 $240^2 = 57\,600$
 :::step Divide by $L_2$. $\fx{M^2/L_2}$
@@ -9951,6 +10208,7 @@ $57\,600 \div 200 = 288$ mH
 :::step Subtract from $L_1$. $\fx{L_{eff} = L_1 - M^2/L_2}$
 $500 - 288 = 212$ mH
 :::answer $\ans{L_{eff} = 212\ \text{mH}}$. Check with $k$: $L_1L_2 = 100\,000$, $\sqrt{100\,000} = 316.2$, $k = 240/316.2 = 0.759$, $k^2 = 0.576$, and $500 \times (1 - 0.576) = 212$ ✓.
+:::remember **L₁ − M²/L₂ = L₁(1 − k²).**
 ```
 
 ## Why the flux falls slightly with load
@@ -10216,6 +10474,7 @@ $$I_w = I_0\cos\phi_0\qquad I_\mu = I_0\sin\phi_0\qquad R_0 = \frac{V_0}{I_w} = 
 An OC test on the LV side of a transformer gives $\given{230\ \text{V}}$, $\given{0.5\ \text{A}}$, $\given{25\ \text{W}}$. Find $R_0$ and $X_0$.
 :::given $V_0 = 230$ V, $I_0 = 0.5$ A, $W_0 = 25$ W
 :::find $R_0$, $X_0$
+:::idea Nothing on the other side, full voltage: only the iron works. The watts are the iron loss.
 :::step No-load pf. $\fx{\cos\phi_0 = W_0/(V_0I_0)}$
 $230 \times 0.5 = 115$
 $25 \div 115 = 0.217$
@@ -10232,6 +10491,7 @@ $230 \div 0.109 = 2110\ \Omega$
 :::step $\fx{X_0 = V_0/I_\mu}$
 $230 \div 0.488 = 471\ \Omega$
 :::answer $\ans{R_0 \approx 2.1\ \text{k}\Omega,\ X_0 \approx 471\ \Omega}$ (LV side). Iron loss = 25 W. Check with the shortcut: $230^2/25 = 52\,900/25 = 2116\ \Omega$ ✓.
+:::remember **OC: V, I, W → R₀, X₀.** LV side.
 ```
 
 ## The short-circuit test
@@ -10268,6 +10528,7 @@ If the test was not done at rated current: $P_{cu,FL} = W_{sc}\left(\dfrac{I_{ra
 An SC test on the HV side gives $\given{50\ \text{V}}$, $\given{10\ \text{A}}$, $\given{300\ \text{W}}$. Find $Z_{eq}$, $R_{eq}$ and $X_{eq}$ (HV side).
 :::given $V_{sc} = 50$ V, $I_{sc} = 10$ A, $W_{sc} = 300$ W
 :::find $Z_{eq}$, $R_{eq}$, $X_{eq}$
+:::idea Shorted, a few volts are enough for full current. The iron sleeps, the watts are copper loss.
 :::step $\fx{Z_{eq} = V_{sc}/I_{sc}}$
 $50 \div 10 = 5\ \Omega$
 :::step $\fx{R_{eq} = W_{sc}/I_{sc}^2}$
@@ -10277,17 +10538,20 @@ $300 \div 100 = 3\ \Omega$
 $5^2 - 3^2 = 25 - 9 = 16$
 $\sqrt{16} = 4\ \Omega$
 :::answer $\ans{Z_{eq} = 5\ \Omega,\ R_{eq} = 3\ \Omega,\ X_{eq} = 4\ \Omega}$. The SC power factor is $300/(50 \times 10) = 0.6$: moderate, not low.
+:::remember **SC: Z = V/I, R = W/I², X by Pythagoras.** HV side.
 ```
 
 ```example Worked example 3: SC test at 75 % current (APSC-type)
 An SC test done at $\given{75\ \%}$ of rated current gives a loss of $\given{45\ \text{W}}$. Find the full-load copper loss.
 :::given $W_{sc} = 45$ W at $I = 0.75\,I_{rated}$
 :::find $P_{cu,FL}$
+:::idea Copper loss goes with the square of the current. At 75 % current only 56 % of the loss is seen.
 :::step Copper loss goes as current squared. Square the fraction.
 $0.75^2 = 0.5625$
 :::step Scale up. $\fx{P_{cu,FL} = W_{sc}/0.5625}$
 $45 \div 0.5625 = 80$ W
 :::answer $\ans{P_{cu,FL} = 80\ \text{W}}$. Sense check: at 75 % current the loss should be a little over half the full-load loss, and $45/80 = 0.56$ ✓.
+:::remember **P_FL = W/(fraction)².**
 ```
 
 ## Putting the two tests together
@@ -10300,6 +10564,7 @@ OC test (LV side): $\given{200\ \text{V}}$, $\given{2\ \text{A}}$, $\given{120\ 
 Find the circuit referred to the HV side, and the % resistance and % impedance.
 :::given OC: 200 V, 2 A, 120 W (LV). SC: 100 V, 5 A, 250 W (HV). Turns ratio 10.
 :::find $R_0$, $X_0$ (HV side), $R_{eq}$, $X_{eq}$, $\varepsilon_r$, $\varepsilon_z$
+:::idea Each test shows one half of the circuit: the open test the iron branch, the short test the copper branch. Then bring both to the same side.
 :::step OC power factor.
 $200 \times 2 = 400$
 $120 \div 400 = 0.3$
@@ -10325,6 +10590,7 @@ $X_{eq} = \sqrt{20^2 - 10^2} = \sqrt{300} = 17.3\ \Omega$
 $250 \div 10\,000 = 0.025$
 $100 \div 2000 = 0.05$
 :::answer $\ans{R_0 = 33.3\ \text{k}\Omega,\ X_0 = 10.5\ \text{k}\Omega,\ R_{eq} = 10\ \Omega,\ X_{eq} = 17.3\ \Omega\ \text{(HV side)};\ \varepsilon_r = 2.5\ \%,\ \varepsilon_z = 5\ \%}$. Iron loss 120 W and full-load copper loss 250 W are now known too, which is all lesson 6 needs for efficiency.
+:::remember **LV to HV: × a².** ε_z = V_sc/V_rated.
 ```
 
 ## Choosing the meters
@@ -10344,6 +10610,7 @@ Each test has an unusual power factor, and that decides the wattmeter.
 A $\given{440/220\ \text{V}}$, $\given{5\ \text{kVA}}$ transformer is to be tested. Available: W1 300 V, 5 A, LPF; W2 300 V, 15 A, LPF; W3 100 V, 15 A, HPF; W4 100 V, 5 A, HPF. Which wattmeter for the OC test, and which for the SC test?
 :::given ratings of the four wattmeters
 :::find wattmeter for OC, wattmeter for SC
+:::idea Ask of each test: what voltage, what current, what power factor? The meter must just fit all three.
 :::step OC test: on the LV (220 V) side at rated voltage. Voltage range needed:
 at least 220 V → 300 V meters only (W1 or W2)
 :::step OC current is tiny: rated LV current is $5000 \div 220 = 22.7$ A, and $I_0$ is 2 to 5 % of it.
@@ -10359,6 +10626,7 @@ $0.10 \times 440 = 44$ V → a 100 V range is enough
 :::step Moderate pf → ordinary (HPF) meter.
 W3 (100 V, 15 A, HPF)
 :::answer $\ans{\text{W1 for the OC test, W3 for the SC test}}$
+:::remember **OC: full volts, small current, LPF. SC: few volts, full current, ordinary pf.**
 ```
 
 ## Two more tests worth knowing
@@ -10559,11 +10827,13 @@ Two things in this definition matter. The **primary voltage is held fixed**: we 
 A transformer gives $\given{230\ \text{V}}$ at its secondary terminals on no load. At full load (same primary voltage) the terminal voltage is $\given{220\ \text{V}}$. Find the regulation.
 :::given $V_{2,NL} = 230$ V, $V_{2,FL} = 220$ V
 :::find % regulation
+:::idea How much of the voltage is lost between empty and loaded, as a share of the no-load voltage?
 :::step Fall in voltage.
 $230 - 220 = 10$ V
 :::step Divide by the no-load voltage.
 $10 \div 230 = 0.0435$
 :::answer $\ans{4.35\ \%}$. (Divided by the full-load voltage it would be $10/220 = 4.55\ \%$: close, but read which one the question wants.)
+:::remember **Transformer: usually over V_NL; machines: over V_FL.** Read the question.
 ```
 
 ## Seeing the drop on a phasor diagram
@@ -10622,6 +10892,7 @@ Why the minus sign for a leading load? Then $I$ is **above** $V_2$, so the $IX$ 
 The $\given{20\ \text{kVA}}$, $\given{2000/200\ \text{V}}$ transformer of lesson 3 has $R_{02} = \given{0.04\ \Omega}$ and $X_{02} = \given{0.08\ \Omega}$ (LV side). Find the regulation at full load, $\given{0.8}$ pf lagging, and check how good the approximation is.
 :::given $S = 20$ kVA, $V_2 = 200$ V, $R = 0.04\ \Omega$, $X = 0.08\ \Omega$, $\cos\phi = 0.8$ lagging
 :::find % regulation
+:::idea Only the part of each drop that lies **along** the voltage counts: R with cos, X with sin.
 :::step Full-load LV current. $\fx{I = S/V_2}$
 $20\,000 \div 200 = 100$ A
 :::step $\sin\phi$ for pf 0.8 (the 3-4-5 triangle).
@@ -10643,6 +10914,7 @@ $100 \times (0.064 - 0.024) = 4$ V
 $4^2 = 16$
 $16 \div (2 \times 208) = 0.04$ V
 :::answer $\ans{4\ \%}$. The sideways part added only 0.04 V to an 8 V drop, so the shortcut is excellent ✓.
+:::remember **I(R cos φ + X sin φ).** Lagging plus.
 ```
 
 ## How power factor changes regulation
@@ -10663,6 +10935,7 @@ The curve shows everything at once. It crosses zero on the **leading** side, pas
 A transformer has $\varepsilon_r = \given{2\ \%}$ and $\varepsilon_x = \given{4\ \%}$. Find its full-load regulation at $\given{0.8}$ pf lagging, at unity pf, and at $\given{0.8}$ pf leading.
 :::given $\varepsilon_r = 2\ \%$, $\varepsilon_x = 4\ \%$; $\cos\phi = 0.8$, $\sin\phi = 0.6$
 :::find regulation at the three power factors
+:::idea The sign of the X part follows the load: lagging pulls the voltage down, leading pushes it up.
 :::step Resistance part at 0.8 pf.
 $2 \times 0.8 = 1.6$
 :::step Reactance part at 0.8 pf.
@@ -10674,6 +10947,7 @@ $2 \times 1 + 4 \times 0 = 2.0\ \%$
 :::step Leading: subtract.
 $1.6 - 2.4 = -0.8\ \%$
 :::answer $\ans{4.0\ \%\ \text{lagging},\ 2.0\ \%\ \text{unity},\ -0.8\ \%\ \text{leading}}$. The minus sign is real: at this leading load the terminal voltage **rises** by 0.8 % when the load comes on.
+:::remember **ε_r cos φ ± ε_x sin φ. Unity: ε_r alone.**
 ```
 
 ## Zero and maximum regulation
@@ -10717,6 +10991,7 @@ and its value is then $\varepsilon_z$ (the whole impedance drop lines up with $V
 A transformer has $\varepsilon_r = \given{2\ \%}$ and $\varepsilon_x = \given{4\ \%}$. Find the maximum regulation and the pf at which it occurs.
 :::given $\varepsilon_r = 2\ \%$, $\varepsilon_x = 4\ \%$
 :::find maximum regulation and its pf
+:::idea The drop is worst when the load has the same angle as the transformer itself. Then the whole impedance drop counts.
 :::step Impedance drop. $\fx{\varepsilon_z = \sqrt{\varepsilon_r^2 + \varepsilon_x^2}}$
 $2^2 + 4^2 = 4 + 16 = 20$
 $\sqrt{20} = 4.47\ \%$
@@ -10725,17 +11000,20 @@ $4.47\ \%$
 :::step Power factor. $\fx{\cos\phi = \varepsilon_r/\varepsilon_z}$
 $2 \div 4.47 = 0.447$ lagging
 :::answer $\ans{4.47\ \%\ \text{at } 0.447\ \text{pf lagging}}$. Check with the formula: $\sin\phi = 4/4.47 = 0.894$; $2 \times 0.447 + 4 \times 0.894 = 0.894 + 3.578 = 4.47$ ✓. It is higher than the 4.0 % at 0.8 pf, as it must be.
+:::remember **Max = ε_z, at cos φ = ε_r/ε_z lagging.**
 ```
 
 ```example Worked example 5: the pf for zero regulation
 For the same transformer ($\varepsilon_r = \given{2\ \%}$, $\varepsilon_x = \given{4\ \%}$), find the load power factor that gives zero regulation.
 :::given $\varepsilon_r = 2\ \%$, $\varepsilon_x = 4\ \%$
 :::find $\cos\phi$ for zero regulation
+:::idea The rise by the reactance just wipes out the drop by the resistance. That needs a leading load.
 :::step $\fx{\tan\phi = \varepsilon_r/\varepsilon_x}$ (leading)
 $2 \div 4 = 0.5$
 :::step $\fx{\cos\phi = \varepsilon_x/\varepsilon_z}$
 $4 \div 4.47 = 0.894$
 :::answer $\ans{0.894\ \text{pf leading}}$. Check: $\sin\phi = 2/4.47 = 0.447$; $2 \times 0.894 - 4 \times 0.447 = 1.789 - 1.789 = 0$ ✓. A little more leading than this, and the regulation turns negative (worked example 3 at 0.8 leading gave −0.8 %).
+:::remember **tan φ = ε_r/ε_x, leading.**
 ```
 
 ## Regulation at part load, and from the test results
@@ -10746,6 +11024,7 @@ The drops are proportional to the current, so at a fraction $x$ of full load eve
 The transformer of lesson 4, worked example 4, had $\varepsilon_r = \given{2.5\ \%}$ and $\varepsilon_z = \given{5\ \%}$ from its SC test. Find its regulation at $\given{75\ \%}$ of full load, $\given{0.8}$ pf lagging.
 :::given $\varepsilon_r = 2.5\ \%$, $\varepsilon_z = 5\ \%$, $x = 0.75$, $\cos\phi = 0.8$ lagging
 :::find % regulation
+:::idea V_sc gives ε_z, not ε_x. Find ε_x by Pythagoras first. Drops grow in step with the load.
 :::step Reactance drop. $\fx{\varepsilon_x = \sqrt{\varepsilon_z^2 - \varepsilon_r^2}}$
 $5^2 - 2.5^2 = 25 - 6.25 = 18.75$
 $\sqrt{18.75} = 4.33\ \%$
@@ -10756,6 +11035,7 @@ $2.0 + 2.6 = 4.6\ \%$
 :::step At 75 % load, multiply by $x$.
 $0.75 \times 4.6 = 3.45\ \%$
 :::answer $\ans{\text{about } 3.45\ \%}$. Trap: putting $\varepsilon_z = 5$ in place of $\varepsilon_x$ (that gives 5 % at full load, too high).
+:::remember **Part load: × x (not x²).**
 ```
 
 ## How the exam asks it
@@ -10932,6 +11212,7 @@ At a fraction $x$ of full load: $P_{cu} = x^2 P_{cu,FL}$, while $P_i$ stays the 
 A transformer has full-load copper loss $\given{1200\ \text{W}}$ and iron loss $\given{400\ \text{W}}$. Find the copper and iron losses at $\given{75\ \%}$ load.
 :::given $P_{cu,FL} = 1200$ W, $P_i = 400$ W, $x = 0.75$
 :::find $P_{cu}$ and $P_i$ at 75 % load
+:::idea The iron does not notice the load, as the voltage stays. The copper feels the square of the current.
 :::step Square the load fraction.
 $0.75^2 = 0.5625$
 :::step Copper loss. $\fx{P_{cu} = x^2P_{cu,FL}}$
@@ -10939,6 +11220,7 @@ $0.5625 \times 1200 = 675$ W
 :::step Iron loss does not change with load.
 $400$ W
 :::answer $\ans{675\ \text{W and } 400\ \text{W}}$. Trap: $0.75 \times 1200 = 900$ W (forgetting the square).
+:::remember **P_cu = x² · P_FL; P_i fixed.**
 ```
 
 ## Efficiency
@@ -10960,6 +11242,7 @@ $S$ = kVA rating, $x$ = fraction of full load, $\cos\phi$ = load power factor.
 A $\given{50\ \text{kVA}}$ transformer has iron loss $\given{500\ \text{W}}$ and full-load copper loss $\given{800\ \text{W}}$. Find its efficiency at full load and at half load, both at $\given{0.8}$ pf.
 :::given $S = 50$ kVA, $P_i = 500$ W, $P_{cu,FL} = 800$ W, $\cos\phi = 0.8$
 :::find $\eta$ at $x = 1$ and $x = 0.5$
+:::idea At half load: half the output, a quarter of the copper loss, the full iron loss.
 :::step Full-load output.
 $50{,}000 \times 0.8 = 40{,}000$ W
 :::step Full-load losses.
@@ -10978,6 +11261,7 @@ $500 + 200 = 700$ W
 $20{,}000 + 700 = 20{,}700$
 $20{,}000 \div 20{,}700 = 0.9662$
 :::answer $\ans{\eta_{FL} \approx 96.9\ \%,\ \eta_{HL} \approx 96.6\ \%}$. At half load the copper loss fell to a quarter, but the iron loss stayed, so the efficiency dropped a little.
+:::remember **η = x S cos φ/(x S cos φ + P_i + x² P_cu).**
 ```
 
 ## When is efficiency the highest?
@@ -11013,6 +11297,7 @@ $$\eta_{max} = \frac{x\,S\cos\phi}{x\,S\cos\phi + 2P_i}$$
 A $\given{200\ \text{kVA}}$ transformer has constant (iron) loss $\given{900\ \text{W}}$ and full-load copper loss $\given{1600\ \text{W}}$. At what load is its efficiency maximum, and what is that efficiency at unity pf?
 :::given $S = 200$ kVA, $P_i = 900$ W, $P_{cu,FL} = 1600$ W, $\cos\phi = 1$
 :::find load at $\eta_{max}$, and $\eta_{max}$
+:::idea The best load is where the copper loss has just grown up to the iron loss.
 :::step Ratio of losses.
 $900 \div 1600 = 0.5625$
 :::step Square root. $\fx{x = \sqrt{P_i/P_{cu,FL}}}$
@@ -11027,12 +11312,14 @@ $2 \times 900 = 1800$ W
 $150{,}000 + 1800 = 151{,}800$
 $150{,}000 \div 151{,}800 = 0.9881$
 :::answer $\ans{150\ \text{kVA (three-quarter load)},\ \eta_{max} \approx 98.8\ \%}$. Check: copper loss at 0.75 load $= 0.5625 \times 1600 = 900$ W = iron loss ✓.
+:::remember **x = √(P_i/P_cu). Losses there = 2P_i.**
 ```
 
 ```example Worked example 4: from OC and SC test results (APSC-type)
 An OC test gives a no-load loss of $\given{36\ \text{W}}$. An SC test at $\given{80\ \%}$ of rated current gives $\given{64\ \text{W}}$. At what fraction of rated current is the efficiency maximum?
 :::given $P_i = 36$ W, $W_{sc} = 64$ W at $0.8$ rated current
 :::find $x$ for $\eta_{max}$
+:::idea First bring the SC loss to full load, then compare with the iron loss.
 :::step Full-load copper loss (lesson 4: scale by current squared).
 $0.8^2 = 0.64$
 $64 \div 0.64 = 100$ W
@@ -11041,6 +11328,7 @@ $36 \div 100 = 0.36$
 :::step Square root.
 $\sqrt{0.36} = 0.6$
 :::answer $\ans{60\ \%\ \text{of rated current}}$. Check: at 0.6 the copper loss is $0.36 \times 100 = 36$ W = iron loss ✓.
+:::remember **Copper to full load first: ÷ 0.8².**
 ```
 
 ## Power factor and the maximum efficiency
@@ -11055,6 +11343,7 @@ But the **height** of the peak does depend on the pf: at a lower pf the same kVA
 For the transformer of worked example 3 ($\given{200\ \text{kVA}}$, $P_i = \given{900\ \text{W}}$, $P_{cu,FL} = \given{1600\ \text{W}}$), find $\eta_{max}$ at $\given{0.8}$ pf.
 :::given $x = 0.75$ (from worked example 3; independent of pf), $\cos\phi = 0.8$
 :::find $\eta_{max}$ at 0.8 pf
+:::idea The power factor changes the output, not the losses. So the best load stays where it is.
 :::step Output. $\fx{x\,S\cos\phi}$
 $0.75 \times 200{,}000 = 150{,}000$ VA
 $150{,}000 \times 0.8 = 120{,}000$ W
@@ -11064,6 +11353,7 @@ $1800$ W
 $120{,}000 + 1800 = 121{,}800$
 $120{,}000 \div 121{,}800 = 0.9852$
 :::answer $\ans{\eta_{max} \approx 98.5\ \%}$ at 0.8 pf, against 98.8 % at unity pf. Same load (150 kVA), lower peak ✓.
+:::remember **pf moves the height of the peak, not its place.**
 ```
 
 ## Same efficiency at two loads
@@ -11079,6 +11369,7 @@ Sometimes a question says the efficiency is the **same** at two loads $x_1$ and 
 A transformer has the same efficiency at full load and at $\given{64\ \%}$ load. At what load is its efficiency maximum, and how does its full-load copper loss compare with its iron loss?
 :::given $x_1 = 1$, $x_2 = 0.64$, same efficiency
 :::find $x$ at $\eta_{max}$; $P_{cu,FL}$ against $P_i$
+:::idea The peak lies between the two equal points, at their geometric mean.
 :::step $\fx{x = \sqrt{x_1x_2}}$
 $1 \times 0.64 = 0.64$
 $\sqrt{0.64} = 0.8$
@@ -11087,6 +11378,7 @@ $P_i = 0.64\,P_{cu,FL}$
 :::step Turn it round.
 $P_{cu,FL} = P_i \div 0.64 = 1.5625\,P_i$
 :::answer $\ans{\eta_{max}\ \text{at } 80\ \%\ \text{load};\ P_{cu,FL} \approx 1.56\,P_i}$. Whenever the maximum lies **below** full load, the full-load copper loss is **more** than the iron loss.
+:::remember **x_max = √(x₁x₂), P_i/P_cu = x₁x₂.**
 ```
 
 ```remember
@@ -11112,6 +11404,7 @@ Energy lost $= 24P_i + \sum (\text{copper loss} \times \text{hours})$ at each lo
 A $\given{100\ \text{kVA}}$ distribution transformer has iron loss $\given{1\ \text{kW}}$ and full-load copper loss $\given{2\ \text{kW}}$. In a day it runs: full load for $\given{6\ \text{h}}$, half load for $\given{10\ \text{h}}$, no load for $\given{8\ \text{h}}$ (the day in the figure above), all at unity pf. Find the all-day efficiency.
 :::given $S = 100$ kVA, $P_i = 1$ kW, $P_{cu,FL} = 2$ kW, unity pf
 :::find $\eta_{\text{all-day}}$
+:::idea A distribution transformer is on all day, loaded only some hours. So count energy, and iron loss for 24 hours.
 :::step Output energy at full load.
 $100 \times 6 = 600$ kWh
 :::step Output energy at half load.
@@ -11130,12 +11423,14 @@ $24 + 12 + 5 = 41$ kWh
 $1100 + 41 = 1141$
 $1100 \div 1141 = 0.964$
 :::answer $\ans{\eta_{\text{all-day}} \approx 96.4\ \%}$. Its full-load (power) efficiency is $100/(100 + 1 + 2) = 97.1\ \%$, higher. Notice the iron loss (24 kWh) is the biggest loss of the day.
+:::remember **Iron × 24 h, copper × x² × its hours.**
 ```
 
 ```example Worked example 8: which design suits a distribution transformer?
 Two 100 kVA transformers serve the load cycle of worked example 7 (unity pf). Design A: $P_i = \given{1\ \text{kW}}$, $P_{cu,FL} = \given{2\ \text{kW}}$. Design B: $P_i = \given{0.5\ \text{kW}}$, $P_{cu,FL} = \given{3\ \text{kW}}$. Which wastes less energy in a day?
 :::given Output 1100 kWh per day for both; load cycle 6 h full, 10 h half, 8 h none
 :::find daily energy lost by B, compared with A (41 kWh)
+:::idea Lightly loaded for most of the day: here iron loss costs more than copper loss.
 :::step B: iron loss energy.
 $0.5 \times 24 = 12$ kWh
 :::step B: copper loss at full load.
@@ -11148,6 +11443,7 @@ $12 + 18 + 7.5 = 37.5$ kWh
 $1100 + 37.5 = 1137.5$
 $1100 \div 1137.5 = 0.967$
 :::answer $\ans{\text{Design B: } 37.5\ \text{kWh lost},\ 96.7\ \%}$, better than A (41 kWh, 96.4 %), even though B''s full-load efficiency is **lower** ($100/103.5 = 96.6\ \%$ against 97.1 %). Cutting the all-day iron loss matters more than the few hours of copper loss.
+:::remember **Distribution: small iron loss. Power transformer: best near full load.**
 ```
 
 ```remember
@@ -11364,6 +11660,7 @@ Why choose one or the other?
 A 3-phase transformer has an $\given{11\ \text{kV}}$ star-connected HV side and a $\given{415\ \text{V}}$ delta-connected LV side. At full load the HV line current is $\given{26\ \text{A}}$ and the LV line current is $\given{690\ \text{A}}$. Find the voltage across, and the current in, one HV winding and one LV winding.
 :::given HV: star, $V_L = 11$ kV, $I_L = 26$ A. LV: delta, $V_L = 415$ V, $I_L = 690$ A
 :::find $V_{ph}$ and $I_{ph}$ on each side
+:::idea Ask what a single winding feels. In star it stands between line and neutral, in delta between two lines.
 :::step HV star: winding voltage. $\fx{V_{ph} = V_L/\sqrt3}$
 $11000 \div 1.732 = 6351$ V
 :::step HV star: winding current equals line current.
@@ -11378,6 +11675,7 @@ $6351 \times 26 = 165{,}100$ VA
 $415 \times 398 = 165{,}200$ VA
 :::answer HV winding: $\ans{6.35\ \text{kV},\ 26\ \text{A}}$. LV winding: $\ans{415\ \text{V},\ 398\ \text{A}}$.
 Sense check: both windings on a limb handle the same VA (about 165 kVA each, so about 495 kVA in all), as they must.
+:::remember **Star: V/√3, I full. Delta: V full, I/√3.**
 ```
 
 ## The four basic connections
@@ -11407,6 +11705,7 @@ Why these uses?
 Three single-phase transformers, each $\given{11\ \text{kV}/400\ \text{V}}$, are connected **Δ–Y**. The primary line voltage is $\given{11\ \text{kV}}$. Find the secondary line voltage.
 :::given each unit 11 kV / 400 V; HV in delta, LV in star; $V_{L1} = 11$ kV
 :::find $V_{L2}$
+:::idea Delta gives each winding the full line voltage. On the star side two windings stand between two lines.
 :::step HV side is delta, so each winding gets the full line voltage.
 $V_{ph1} = 11$ kV
 :::step Each unit steps 11 kV down to 400 V.
@@ -11414,12 +11713,14 @@ $V_{ph2} = 400$ V
 :::step LV side is star. $\fx{V_L = \sqrt3\,V_{ph}}$
 $1.732 \times 400 = 693$ V
 :::answer $\ans{V_{L2} \approx 693\ \text{V}}$ line to line (400 V line to neutral)
+:::remember **Δ–Y: line ratio × √3.**
 ```
 
 ```example Worked example 3: the turns ratio of a Y–Δ transformer
 A Y–Δ transformer steps $\given{33\ \text{kV}}$ (line) down to $\given{6.6\ \text{kV}}$ (line). Find the turns ratio of each phase.
 :::given HV star, $V_{L1} = 33$ kV; LV delta, $V_{L2} = 6.6$ kV
 :::find $a = N_1/N_2$
+:::idea Turns belong to windings, so compare **winding** voltages, not line voltages.
 :::step HV winding voltage (star). $\fx{V_{ph} = V_L/\sqrt3}$
 $33000 \div 1.732 = 19{,}053$ V
 :::step LV winding voltage (delta).
@@ -11427,12 +11728,14 @@ $V_{ph2} = 6600$ V
 :::step Turns ratio = ratio of **winding** voltages.
 $19053 \div 6600 = 2.887$
 :::answer $\ans{a \approx 2.89}$, not $33/6.6 = 5$. Check: line ratio $= \sqrt3\,a = 1.732 \times 2.887 = 5$ ✓.
+:::remember **Y–Δ: a = line ratio/√3.**
 ```
 
 ```example Worked example 4: ratio of winding currents in a Δ–Y transformer
 A Δ–Y transformer is rated $\given{66\ \text{kV}/11\ \text{kV}}$ (line voltages). Find the ratio of the current in a delta winding to the current in a star winding.
 :::given HV delta 66 kV; LV star 11 kV
 :::find $I_{ph,\Delta} : I_{ph,Y}$
+:::idea Again per winding: what voltage does each see? Current goes the other way.
 :::step Delta winding voltage.
 $66$ kV
 :::step Star winding voltage.
@@ -11442,6 +11745,7 @@ $66 \div 6.351 = 10.39$
 :::step One unit: the high-voltage winding carries the low current, in the inverse ratio.
 $I_{ph,\Delta} : I_{ph,Y} = 1 : 10.39$
 :::answer $\ans{1 : 6\sqrt3 \approx 1 : 10.4}$. (The **line** currents are in the ratio $1 : 6$; the extra $\sqrt3$ comes from the delta.)
+:::remember **66 against 11/√3.** Line currents are 1 : 6.
 ```
 
 ## Why some connections shift the phase by 30°
@@ -11523,6 +11827,7 @@ The LV leads the HV by 30°: this is **Dy11**. If instead winding A1A2 had been 
 The HV windings $A_1A_2$, $B_1B_2$, $C_1C_2$ are in star (ends $A_2$, $B_2$, $C_2$ joined; lines from $A_1$, $B_1$, $C_1$). The LV windings $a_1a_2$, $b_1b_2$, $c_1c_2$ sit on the same limbs as $A$, $B$, $C$ (ends numbered 1 have the same polarity). They are in delta with **$a_1$ joined to $b_2$, $b_1$ to $c_2$, $c_1$ to $a_2$**, and the LV lines leave from $a_1$, $b_1$, $c_1$. Find the vector group.
 :::given HV star; LV delta with $a_1$–$b_2$, $b_1$–$c_2$, $c_1$–$a_2$
 :::find clock number
+:::idea Windings on the same limb point the same way. Follow the wire: which winding, and which end up, lies between line a and b?
 :::step Same limb, same phase: each LV winding voltage (from end 2 to end 1) is in phase with its HV phase voltage.
 $V_{a_1a_2} \parallel V_A, \quad V_{b_1b_2} \parallel V_B, \quad V_{c_1c_2} \parallel V_C$
 :::step Line a is terminal $a_1$, which is joined to $b_2$. Line b is terminal $b_1$. So between line a and line b lies winding $b_1b_2$, read from $b_2$ to $b_1$.
@@ -11537,6 +11842,7 @@ $V_{AB}$ at $+30°$
 $60° - 30° = 30°$ ahead
 :::answer $\ans{\text{Yd11}}$: the LV leads the HV by 30°.
 Sense check: join the delta the other way round ($a_1$ to $c_2$, $b_1$ to $a_2$, $c_1$ to $b_2$) and $V_{ab}$ becomes $V_{a_1a_2}$, along $V_A$, which is 30° behind $V_{AB}$: Yd1.
+:::remember **30° ahead = 11 o''clock, 30° behind = 1 o''clock.**
 ```
 
 ### Negative sequence turns the other way
@@ -11617,6 +11923,7 @@ All three test values must first be put on the **same base** (same side, or same
 Short-circuit tests on a three-winding transformer give, all on the same base, $\given{Z_{12} = 0.08}$, $\given{Z_{13} = 0.10}$ and $\given{Z_{23} = 0.06}$ pu. Find $Z_1$, $Z_2$, $Z_3$.
 :::given $Z_{12} = 0.08$, $Z_{13} = 0.10$, $Z_{23} = 0.06$ pu
 :::find $Z_1$, $Z_2$, $Z_3$
+:::idea Each test measures two arms in series. Add the two that hold the arm, take off the one that does not, halve.
 :::step $\fx{Z_1 = \tfrac12(Z_{12} + Z_{13} - Z_{23})}$
 $0.08 + 0.10 - 0.06 = 0.12$
 $0.12 \div 2 = 0.06$ pu
@@ -11627,6 +11934,7 @@ $0.04 \div 2 = 0.02$ pu
 $0.10 + 0.06 - 0.08 = 0.08$
 $0.08 \div 2 = 0.04$ pu
 :::answer $\ans{Z_1 = 0.06,\ Z_2 = 0.02,\ Z_3 = 0.04\ \text{pu}}$. Check: $Z_1 + Z_2 = 0.08 = Z_{12}$ ✓. (In a real transformer one of the three can even come out slightly negative; that is normal for this model, not a mistake.)
+:::remember **Z₁ = ½(Z₁₂ + Z₁₃ − Z₂₃).**
 ```
 
 ## Open-delta (V–V) connection
@@ -11658,17 +11966,20 @@ At unity pf, $I_A$ is in phase with the phase voltage $V_{AN}$, while unit AB ha
 A Δ–Δ bank of three $\given{100\ \text{kVA}}$ transformers loses one unit. How much load can the remaining V–V bank supply?
 :::given three units of 100 kVA; one removed
 :::find V–V capacity
+:::idea Two units remain, but each now carries the full line current, which is √3 times what it was meant for.
 :::step Full bank capacity.
 $3 \times 100 = 300$ kVA
 :::step V–V is $1/\sqrt3$ of it. $\fx{S_{VV} = S_{\Delta\Delta}/\sqrt3}$
 $300 \div 1.732 = 173.2$ kVA
 :::answer $\ans{173.2\ \text{kVA}}$, not 200 kVA. (Equivalently $\sqrt3 \times 100 = 173.2$.)
+:::remember **57.7 % of the bank, not 66.7 %.**
 ```
 
 ```example Worked example 8: load on each unit in open delta
 Three $\given{25\ \text{kVA}}$ single-phase units in Δ–Δ supply a $\given{30\ \text{kVA}}$, unity-pf load. One unit is removed. Find the kVA carried by each remaining unit and the power factor at which each works.
 :::given unit rating 25 kVA; load 30 kVA at unity pf; V–V
 :::find kVA and pf of each unit
+:::idea Each unit has the line voltage and the line current, 30° apart.
 :::step Each unit carries the full line current at the line voltage. $\fx{S_{unit} = V_LI_L = S/\sqrt3}$
 $30 \div 1.732 = 17.32$ kVA
 :::step Is it within rating?
@@ -11678,6 +11989,7 @@ $\cos 30° = 0.866$
 :::step Real power of each unit.
 $17.32 \times 0.866 = 15.0$ kW
 :::answer $\ans{17.32\ \text{kVA each, at pf 0.866}}$. Check: $15 + 15 = 30$ kW = the load ✓. The tempting answer $30/2 = 15$ kVA is wrong: the units also pass reactive kVA between them.
+:::remember **Each unit S/√3, used at 86.6 %.**
 ```
 
 ```remember
@@ -12355,6 +12667,7 @@ This current flows **even with no load**. It heats both transformers (copper los
 Two transformers in parallel have open-circuit secondary voltages of $\given{440\ \text{V}}$ and $\given{430\ \text{V}}$. Their impedances (referred to the secondary) are $\given{0.05\ \Omega}$ and $\given{0.05\ \Omega}$. Find the circulating current at no load.
 :::given $E_1 = 440$ V, $E_2 = 430$ V, $Z_1 = Z_2 = 0.05\ \Omega$
 :::find $I_c$
+:::idea Two sources side by side with unequal voltages push a current round between themselves, and only their small impedances hold it back.
 :::step Difference of voltages.
 $440 - 430 = 10$ V
 :::step Total impedance round the loop.
@@ -12362,17 +12675,20 @@ $0.05 + 0.05 = 0.1\ \Omega$
 :::step $\fx{I_c = (E_1 - E_2)/(Z_1 + Z_2)}$
 $10 \div 0.1 = 100$ A
 :::answer $\ans{I_c = 100\ \text{A}}$, flowing with **no load at all**, just from a 2.3 % voltage mismatch.
+:::remember **I_c = ΔE/(Z₁ + Z₂).**
 ```
 
 ```example Worked example 2: the same idea in per unit
 Two equal transformers with impedances of $\given{4\ \%}$ and $\given{6\ \%}$ are paralleled. Their voltage ratios differ by $\given{1\ \%}$. What fraction of full-load current circulates at no load?
 :::given $E_1 - E_2 = 0.01$ pu, $Z_1 = 0.04$ pu, $Z_2 = 0.06$ pu
 :::find $I_c$ in pu
+:::idea The same in per unit: 1 % voltage error on 10 % loop impedance.
 :::step Loop impedance.
 $0.04 + 0.06 = 0.10$ pu
 :::step $\fx{I_c = (E_1 - E_2)/(Z_1 + Z_2)}$
 $0.01 \div 0.10 = 0.1$ pu
 :::answer $\ans{I_c = 10\ \%\ \text{of full-load current}}$. A 1 % ratio error costs 10 % of the rating. Rule of thumb: the percentage circulating current is the ratio error divided by the sum of the per-unit impedances.
+:::remember **1 % error → 10 % current.** Same ratio is a must.
 ```
 
 ### 3. Same phase sequence and vector group
@@ -12392,6 +12708,7 @@ $\theta$: angle between the two secondary voltages. $\theta = 30°$ gives 0.52 E
 A Yd1 and a Yd11 transformer, each of $\given{6\ \%}$ impedance and the same rating and voltage ratio, are wrongly paralleled. Find the circulating current.
 :::given $\theta = 30° - (-30°) = 60°$; $Z_1 = Z_2 = 0.06$ pu; $E = 1$ pu
 :::find $I_c$ in pu
+:::idea Equal voltages, but 60° apart. The tips of the arrows are then a full voltage apart.
 :::step Driving voltage. $\fx{|E_1 - E_2| = 2E\sin(\theta/2)}$
 $2 \times 1 \times \sin 30° = 2 \times 0.5 = 1$ pu
 :::step Loop impedance.
@@ -12399,6 +12716,7 @@ $0.06 + 0.06 = 0.12$ pu
 :::step $\fx{I_c = |E_1 - E_2|/(Z_1 + Z_2)}$
 $1 \div 0.12 = 8.33$ pu
 :::answer $\ans{I_c \approx 8.3 \times \text{full-load current}}$: a short circuit in all but name. The protection would trip at once.
+:::remember **2E sin(θ/2). Never mix clock groups 1 and 11.**
 ```
 
 The **phase sequence** must match for the same reason: if one transformer''s lines are connected A-B-C and the other''s A-C-B, two of the three phases are 120° apart, which gives an even larger difference. (Groups III and IV, the ±30° groups, can be paralleled only after relabelling the phases of one transformer so that their angles line up.)
@@ -12434,6 +12752,7 @@ If $Z_{1,pu} = Z_{2,pu}$, they cancel and $\dfrac{S_1}{S_2} = \dfrac{S_{1,rated}
 Two $\given{11\ \text{kV}/400\ \text{V}}$ single-phase transformers of $\given{500\ \text{kVA}}$ and $\given{300\ \text{kVA}}$ are in parallel and share a load of $\given{600\ \text{kVA}}$. Their reactances referred to the secondary are $\given{0.020\ \Omega}$ and $\given{0.030\ \Omega}$ (resistances negligible). Find the load on each.
 :::given $X_1 = 0.020\ \Omega$, $X_2 = 0.030\ \Omega$, $S = 600$ kVA
 :::find $S_1$, $S_2$
+:::idea Two roads side by side: more goes through the easier one.
 :::step Sum of reactances.
 $0.020 + 0.030 = 0.050\ \Omega$
 :::step Share of unit 1. $\fx{S_1 = S \times X_2/(X_1 + X_2)}$
@@ -12445,12 +12764,14 @@ $600 \times 0.4 = 240$ kVA
 :::step How loaded is each?
 $360 \div 500 = 72\ \%$; $\ 240 \div 300 = 80\ \%$
 :::answer $\ans{S_1 = 360\ \text{kVA},\ S_2 = 240\ \text{kVA}}$. Neither is overloaded. Check: $360 + 240 = 600$ ✓. Notice the **lower-reactance** unit takes more, and the two are not equally loaded (72 % and 80 %), so their per-unit impedances are not equal.
+:::remember **Own share = the other''s X over the sum.**
 ```
 
 ```example Worked example 5: equal per-unit impedances
 A $\given{600\ \text{kVA}}$ and a $\given{300\ \text{kVA}}$ transformer, both with $\given{6\ \%}$ impedance and the same X/R ratio, share a $\given{720\ \text{kVA}}$ load. Find the load on each.
 :::given $S_{r1} = 600$ kVA, $S_{r2} = 300$ kVA, equal % impedance, $S = 720$ kVA
 :::find $S_1$, $S_2$
+:::idea With equal per-unit impedance each takes what it can bear.
 :::step Equal pu impedance → load shares in the ratio of ratings.
 $600 : 300 = 2 : 1$
 :::step $S_1$.
@@ -12458,12 +12779,14 @@ $720 \times 2 \div 3 = 480$ kVA
 :::step $S_2$.
 $720 \times 1 \div 3 = 240$ kVA
 :::answer $\ans{480\ \text{kVA and } 240\ \text{kVA}}$: both at 80 % of their rating. This is ideal sharing.
+:::remember **Same pu Z: share by rating.** Ideal.
 ```
 
 ```example Worked example 6: unequal per-unit impedances
 Two $\given{500\ \text{kVA}}$ transformers have impedances of $\given{4\ \%}$ and $\given{6\ \%}$ (same X/R). They share a $\given{900\ \text{kVA}}$ load. Find the load on each. Is either overloaded? What is the most load the pair can carry without overloading either?
 :::given $S_r = 500$ kVA each, $Z_1 = 4\ \%$, $Z_2 = 6\ \%$, $S = 900$ kVA
 :::find $S_1$, $S_2$, largest load
+:::idea The smaller impedance takes more, though both have the same size. It is full first and sets the limit.
 :::step Same rating, so shares go inversely as % impedance. Sum.
 $4 + 6 = 10$
 :::step $S_1$ (lower impedance takes more). $\fx{S_1 = S \times Z_2/(Z_1 + Z_2)}$
@@ -12474,12 +12797,14 @@ $900 \times 4 \div 10 = 360$ kVA
 $S_{max} \times 0.6 = 500$
 $S_{max} = 500 \div 0.6 = 833$ kVA
 :::answer $\ans{S_1 = 540\ \text{kVA (overloaded by 8 \%)},\ S_2 = 360\ \text{kVA}}$. The pair can carry only $\ans{833\ \text{kVA}}$, not their combined 1000 kVA, without overloading unit 1.
+:::remember **S_max: when the weaker-Z unit is full.**
 ```
 
 ```example Worked example 7: different ratings and different impedances
 A $\given{1000\ \text{kVA}}$, $\given{5\ \%}$ transformer and a $\given{500\ \text{kVA}}$, $\given{4\ \%}$ transformer (same ratio, same X/R) share a $\given{1200\ \text{kVA}}$ load. Find the share of each and the largest load before one is overloaded.
 :::given unit 1: 1000 kVA, 0.05 pu; unit 2: 500 kVA, 0.04 pu (each on its own rating)
 :::find $S_1$, $S_2$, $S_{max}$
+:::idea Different sizes and impedances: give each a weight, rating over impedance, and divide the load by weights.
 :::step "Weight" of unit 1. $\fx{S_{rated}/Z_{pu}}$
 $1000 \div 0.05 = 20{,}000$
 :::step Weight of unit 2.
@@ -12495,6 +12820,7 @@ $738.5 \div 1000 = 74\ \%$; $\ 461.5 \div 500 = 92\ \%$
 :::step Unit 2 (the more heavily loaded one) hits 500 kVA first. It always takes 12500/32500 of the total.
 $S_{max} = 500 \times 32500 \div 12500 = 1300$ kVA
 :::answer $\ans{S_1 \approx 738.5\ \text{kVA},\ S_2 \approx 461.5\ \text{kVA};\ S_{max} = 1300\ \text{kVA}}$ (out of 1500 kVA installed). Sense check: the smaller unit has the lower % impedance, so it is the one pushed harder.
+:::remember **Weight = S_rated/Z_pu.** The smaller Z_pu fills first.
 ```
 
 ### Why equal X/R matters too
@@ -12509,6 +12835,7 @@ If the X/R ratios differ, the fraction has an angle, and $I_1$ and $I_2$ point i
 Two $\given{500\ \text{kVA}}$ transformers of the same ratio have impedances $\given{Z_1 = (1 + j5)\ \%}$ and $\given{Z_2 = (2 + j4)\ \%}$. They share an $\given{800\ \text{kVA}}$ load at $\given{0.8}$ pf lagging. Find the kVA, kW and pf of each.
 :::given equal ratings, so the % values can be used directly; $S = 800\angle{-36.87°}$ kVA
 :::find $S_1$, $S_2$ and their power factors
+:::idea Now the angles differ too, so divide with complex numbers. The currents are then not quite in step.
 :::step Sum of impedances.
 $Z_1 + Z_2 = 3 + j9$
 :::step Size and angle of $Z_2$.
@@ -12537,6 +12864,7 @@ $P_1 = 377.1 \times \cos 45.0° = 377.1 \times 0.7071 = 266.7$ kW
 $P_2 = 430.0 \times \cos 29.75° = 430.0 \times 0.8682 = 373.3$ kW
 :::answer $\ans{S_1 = 377.1\ \text{kVA at pf 0.707},\ S_2 = 430.0\ \text{kVA at pf 0.868}}$.
 Check: $266.7 + 373.3 = 640$ kW $= 800 \times 0.8$ ✓. But $377.1 + 430.0 = 807.1$ kVA, more than the 800 kVA load: the mismatch in X/R wastes 7 kVA of capacity.
+:::remember **Unlike X/R: the kVA add to more than the load.**
 ```
 
 ### Unequal voltage ratios under load
@@ -12559,6 +12887,7 @@ Read it slowly: the first part is the current divider we already know; the secon
 Two transformers in parallel each have $\given{Z = j0.5\ \Omega}$ (referred to the secondary). Their open-circuit voltages differ by $\given{E_1 - E_2 = 10\ \text{V}}$. They supply a load current of $\given{200\ \text{A}}$ at $\given{0.8}$ pf lagging. Find the current in each.
 :::given $Z_1 = Z_2 = j0.5\ \Omega$; $E_1 - E_2 = 10$ V; $I = 200\angle{-36.87°}$ A
 :::find $|I_1|$, $|I_2|$
+:::idea Two stories on top of each other: the load, shared fairly, and the current round the loop.
 :::step Load current in parts ($\cos = 0.8$, $\sin = 0.6$).
 $200 \times 0.8 = 160$; $\ 200 \times 0.6 = 120$
 $I = 160 - j120$ A
@@ -12575,6 +12904,7 @@ $|I_1| = \sqrt{80^2 + 70^2} = \sqrt{11300} = 106.3$ A
 $80 - j60 + j10 = 80 - j50$
 $|I_2| = \sqrt{80^2 + 50^2} = \sqrt{8900} = 94.3$ A
 :::answer $\ans{|I_1| \approx 106.3\ \text{A},\ |I_2| \approx 94.3\ \text{A}}$. Without the 10 V mismatch each would carry 100 A. The circulating current is purely reactive here (the loop is a pure reactance), so it adds to the reactive part of one unit''s current and takes it from the other''s.
+:::remember **I₁ = share + I_c, I₂ = share − I_c.**
 ```
 
 ## How the exam asks it
@@ -12802,6 +13132,7 @@ Series part carries $I_1$; common part carries $I_2 - I_1 = I_2(1 - k)$.
 An autotransformer gives $\given{200\ \text{V}}$ from a $\given{250\ \text{V}}$ supply and feeds a $\given{2.5\ \text{kVA}}$ load. Find the current in the series part and in the common part.
 :::given $V_1 = 250$ V, $V_2 = 200$ V, $S = 2.5$ kVA (ideal)
 :::find $I_1$, $I_{common}$
+:::idea One winding serves both sides. The common part only carries what the load needs beyond the input.
 :::step Output current. $\fx{I_2 = S/V_2}$
 $2500 \div 200 = 12.5$ A
 :::step Input current. $\fx{I_1 = S/V_1}$
@@ -12811,6 +13142,7 @@ $10$ A
 :::step Common part carries the difference.
 $12.5 - 10 = 2.5$ A
 :::answer Series part $\ans{10\ \text{A}}$; common part only $\ans{2.5\ \text{A}}$. A two-winding transformer would need a full 12.5 A secondary.
+:::remember **Common = I₂ − I₁.**
 ```
 
 ## Where does the saving come from?
@@ -12845,11 +13177,13 @@ $$\frac{\text{Copper in autotransformer}}{\text{Copper in two-winding transforme
 An autotransformer steps $\given{230\ \text{V}}$ down to $\given{200\ \text{V}}$. What fraction of copper does it save compared with a two-winding transformer?
 :::given $V_{high} = 230$ V, $V_{low} = 200$ V
 :::find copper saving
+:::idea The nearer the two voltages, the less has to be transformed and the less copper is needed.
 :::step $\fx{k = V_{low}/V_{high}}$
 $200 \div 230 = 0.87$
 :::step Saving equals $k$.
 $0.87 = 87\ \%$
 :::answer $\ans{87\ \%\ \text{saving}}$. Only 13 % of the copper is needed, because the two voltages are close.
+:::remember **Saving = V_low/V_high.**
 ```
 
 ```remember
@@ -12874,6 +13208,7 @@ So the core and windings need only be built for $(1 - k)S$. When $k$ is close to
 A $\given{500\ \text{V}}$ to $\given{400\ \text{V}}$ autotransformer supplies $\given{40\ \text{kVA}}$. How much power is transformed and how much is conducted?
 :::given $V_1 = 500$ V, $V_2 = 400$ V, $S = 40$ kVA
 :::find $S_{transformed}$, $S_{conducted}$
+:::idea Most of the power walks straight through by wire; only the rest goes over the iron.
 :::step $\fx{k = V_{low}/V_{high}}$
 $400 \div 500 = 0.8$
 :::step Transformed. $\fx{(1 - k)S}$
@@ -12884,6 +13219,7 @@ $0.8 \times 40 = 32$ kVA
 $40000 \div 500 = 80$ A
 $100 \times 80 = 8000$ VA ✓
 :::answer $\ans{8\ \text{kVA transformed},\ 32\ \text{kVA conducted}}$. A two-winding transformer of only 8 kVA has enough iron and copper for this job.
+:::remember **Transformed (1 − k), conducted k.**
 ```
 
 ## A two-winding transformer reconnected as an autotransformer
@@ -12907,6 +13243,7 @@ For a ratio close to 1, $(1 - k)$ is small and the rating becomes many times lar
 A $\given{20\ \text{kVA}}$, $\given{1000/250\ \text{V}}$ two-winding transformer is reconnected as a $\given{1250\ \text{V}/1000\ \text{V}}$ autotransformer. Find its kVA rating.
 :::given $S = 20$ kVA, windings 1000 V and 250 V
 :::find auto rating
+:::idea The same two windings, put on top of each other. The 250 V winding carries 80 A, now at 1250 V.
 :::step The 1000 V winding is across the 1000 V side (common). The 250 V winding is added in series.
 $1000 + 250 = 1250$ V ✓
 :::step Rated current of the 250 V winding. $\fx{I = S/V}$
@@ -12917,12 +13254,14 @@ $1250 \times 80 = 100{,}000$ VA
 $100000 \div 1000 = 100$ A; $\ 100 - 80 = 20$ A
 $20000 \div 1000 = 20$ A rated ✓
 :::answer $\ans{100\ \text{kVA}}$: **five times** the two-winding rating. Only 20 kVA is transformed; 80 kVA is conducted. Check with $S_{2w}/(1 - k)$: $k = 1000/1250 = 0.8$, so $20/0.2 = 100$ ✓.
+:::remember **S_auto = V_high × I of the series winding.**
 ```
 
 ```example Worked example 5: 2400 V up to 2640 V
 A $\given{12\ \text{kVA}}$, $\given{2400/240\ \text{V}}$ transformer is connected as an autotransformer to give $\given{2640\ \text{V}}$ from a 2400 V supply. Find its maximum kVA.
 :::given $S = 12$ kVA, windings 2400 V and 240 V, output 2640 V
 :::find auto rating
+:::idea The small winding stands in the output line. Its rated current now flows at the full output voltage.
 :::step Series winding = 240 V winding. Its rated current.
 $12{,}000 \div 240 = 50$ A
 :::step Output (2640 V) line current = series winding current.
@@ -12930,6 +13269,7 @@ $50$ A
 :::step $\fx{S_{auto} = V_{out} \times I_{series}}$
 $2640 \times 50 = 132{,}000$ VA
 :::answer $\ans{132\ \text{kVA}}$ (eleven times the two-winding rating, since $1 - k = 240/2640 = 1/11$)
+:::remember **S_auto = S/(1 − k).**
 ```
 
 ```formula
@@ -12957,6 +13297,7 @@ The rating rule stays the same in spirit: **the series winding carries the line 
 A $\given{5\ \text{kVA}}$, $\given{500/100\ \text{V}}$ transformer has its windings in series with the dots meeting at the joint. The input is across both windings and draws the rated current of the 100 V winding; the output is taken across the 500 V winding. Find the input voltage, the output current and the kVA.
 :::given windings 500 V and 100 V, subtractive; series winding = 100 V winding
 :::find $V_1$, $I_2$, kVA
+:::idea Dots together: the windings work against each other, and the voltages subtract.
 :::step Rated current of the 100 V winding (it carries the input line current).
 $5000 \div 100 = 50$ A
 :::step Subtractive: the outer terminals see the difference.
@@ -12968,6 +13309,7 @@ $20000 \div 500 = 40$ A
 $50 - 40 = 10$ A
 $5000 \div 500 = 10$ A rated ✓
 :::answer $\ans{V_1 = 400\ \text{V},\ I_2 = 40\ \text{A},\ 20\ \text{kVA}}$. Had the dots been at the same end (additive), $V_1$ would be 600 V and the input $600 \times 50 = 30$ kVA.
+:::remember **Subtractive: V_low = 500 − 100.** Check the common winding too.
 ```
 
 ## Higher efficiency, lower impedance
@@ -12978,6 +13320,7 @@ $5000 \div 500 = 10$ A rated ✓
 The $\given{20\ \text{kVA}}$, $\given{1000/250\ \text{V}}$ transformer of example 4 has a full-load efficiency of $\given{97\ \%}$ at unity pf as a two-winding transformer. Find its efficiency at full load, unity pf, as the 100 kVA autotransformer.
 :::given two-winding: 20 kW out at $\eta = 0.97$; auto: 100 kW out, same losses
 :::find $\eta_{auto}$
+:::idea The windings and iron work as before, so the losses are the same, but the output is five times as large.
 :::step Input as a two-winding transformer.
 $20 \div 0.97 = 20.619$ kW
 :::step Total losses.
@@ -12987,6 +13330,7 @@ $100 + 0.619 = 100.619$ kW
 :::step $\fx{\eta = \text{output}/\text{input}}$
 $100 \div 100.619 = 0.9938$
 :::answer $\ans{\eta \approx 99.4\ \%}$. The losses are now spread over five times the output.
+:::remember **Same losses, more output: better η.**
 ```
 
 **Impedance.** In the short-circuit test of the two-winding transformer, a voltage of (say) 5 % of 250 V = 12.5 V on the 250 V side drives rated currents through both windings. As an autotransformer the **same** windings carry the **same** rated currents through the **same** leakage, so they need the same 12.5 V to do it, but now that is measured against the auto''s 1250 V: only 1 %. In general
@@ -13248,6 +13592,7 @@ Every angle in winding design (coil pitch, slot angle, short-pitch angle) is mea
 A factory needs $\given{60\ \text{Hz}}$ power for imported equipment, but the grid is $\given{50\ \text{Hz}}$. A synchronous motor on the grid drives a synchronous generator on the same shaft. Choose the smallest pole numbers for each.
 :::given $f_m = 50$ Hz (motor), $f_g = 60$ Hz (generator), one shaft, so one speed
 :::find $P_m$ and $P_g$
+:::idea Both machines sit on one shaft, so one speed. The higher frequency needs more poles.
 :::step Same speed: $\fx{N = 120f/P}$ for both, so $120f_m/P_m = 120f_g/P_g$. Cancel 120 and rearrange.
 $P_g/P_m = f_g/f_m$
 :::step Put in the numbers
@@ -13259,6 +13604,7 @@ $6000 \div 10 = 600$ rpm
 $12 \times 600 = 7200$
 $7200 \div 120 = 60$ Hz ✓
 :::answer $\ans{\text{Motor 10 poles, generator 12 poles (both at 600 rpm)}}$. Sense check: to get a **higher** frequency at the same speed, the generator needs **more** poles than the motor.
+:::remember **Poles in the ratio of the frequencies, both even.**
 ```
 
 ## Poles, slots and the slot angle
@@ -13283,6 +13629,7 @@ $$\text{slots per pole} = \frac{S}{P}, \qquad \fx{\beta = \frac{180°}{S/P} = \f
 A three-phase stator has $\given{24\ \text{slots}}$ and $\given{4\ \text{poles}}$. Find the slots per pole, the slot angle and the slots per pole per phase.
 :::given $S = 24$, $P = 4$, 3 phases
 :::find slots per pole, $\beta$, $m$
+:::idea One pole pitch is 180° electrical. Divide it among the slots, and the slots among the three phases.
 :::step Slots per pole $= S/P$
 $24 \div 4 = 6$
 :::step Slot angle $\fx{\beta = 180° / (\text{slots per pole})}$
@@ -13294,6 +13641,7 @@ $2 \times 15 = 30°$ ✓
 :::step Slots per pole per phase $\fx{m = \text{slots per pole} / 3}$
 $6 \div 3 = 2$
 :::answer $\ans{6 \text{ slots per pole},\ \beta = 30°,\ m = 2}$. The two-way check (30° both ways) shows the slot angle really is an electrical angle.
+:::remember **β = 180°/(slots per pole). m = slots/(poles · 3).**
 ```
 
 ## The emf of one conductor and one coil
@@ -13365,6 +13713,7 @@ To **remove** the $n$-th harmonic completely: $\cos\dfrac{n\alpha}{2} = 0$, so $
 An alternator''s coils are to be short-pitched so that the 7th-harmonic emf is zero. Find the short-pitch angle, the coil span and the fundamental pitch factor.
 :::given remove $n = 7$
 :::find $\alpha$, coil span, $k_{p1}$
+:::idea Shorten the coil just so much that the harmonic''s two sides cancel each other.
 :::step $\fx{\alpha = 180°/n}$
 $180 \div 7 = 25.7°$
 :::step Coil span $= 180° - \alpha$
@@ -13373,12 +13722,14 @@ $180 - 25.7 = 154.3°$ electrical
 $25.7 \div 2 = 12.86°$
 $\cos 12.86° = 0.975$
 :::answer $\ans{\alpha = 25.7°,\ \text{span} = 154.3°,\ k_p = 0.975}$. Sense check: a smaller short pitch than for the 5th (36°), so the fundamental loses even less (2.5 %).
+:::remember **α = 180°/n.** Little loss for the fundamental.
 ```
 
 ```example Worked example 4: the popular 5/6 pitch
 A coil spans $\given{5/6}$ of a pole pitch. Find the pitch factors for the fundamental, 5th and 7th harmonics.
 :::given span $= 5/6 \times 180° = 150°$, so $\alpha = 180° - 150° = 30°$
 :::find $k_{p1}$, $k_{p5}$, $k_{p7}$
+:::idea A short pitch hits each harmonic n times as hard in angle. 5/6 weakens the 5th and the 7th together.
 :::step Fundamental: $\cos(30/2)$
 $\cos15° = 0.966$
 :::step 5th: $\cos(5 \times 30/2)$
@@ -13388,6 +13739,7 @@ $\cos75° = 0.259$
 $7 \times 30 = 210$, $210 \div 2 = 105$
 $\cos105° = -0.259$ (size 0.259; the minus only means the 7th comes out reversed)
 :::answer $\ans{0.966,\ 0.259,\ 0.259}$. Both the 5th and the 7th drop to about a quarter, for only a 3.4 % loss of fundamental. That is why 5/6 pitch is so common.
+:::remember **k_pn = cos(nα/2), 5/6: α = 30°.**
 ```
 
 ```remember
@@ -13438,6 +13790,7 @@ Concentrated winding ($m = 1$): $k_d = 1$.
 A 3-phase, $\given{4\text{-pole}}$, $\given{36\text{-slot}}$ winding has its coils short-pitched by $\given{one\ slot}$. Find $k_d$, $k_p$ and $k_w$.
 :::given 36 slots, 4 poles, 3 phases, short by 1 slot
 :::find $k_d$, $k_p$, $k_w$
+:::idea The coils of one phase do not lie in one slot and do not span a full pole. So their emfs are not quite in step, and a little is lost.
 :::step Slots per pole
 $36 \div 4 = 9$
 :::step Slot angle $\fx{\beta = 180°/\text{slots per pole}}$
@@ -13457,12 +13810,14 @@ $\cos10° = 0.985$
 :::step $\fx{k_w = k_p k_d}$
 $0.985 \times 0.960 = 0.945$
 :::answer $\ans{k_d = 0.960,\ k_p = 0.985,\ k_w = 0.945}$. Sense check: both factors are a little below 1, so the winding keeps about 94 % of the "perfect" emf.
+:::remember **k_w = k_p · k_d.**
 ```
 
 ```example Worked example 6: distribution factor for the 5th harmonic
 For the same winding ($\given{m = 3}$, $\given{\beta = 20°}$), find the 5th-harmonic distribution factor.
 :::given $m = 3$, $\beta = 20°$, $n = 5$
 :::find $k_{d5}$
+:::idea A small slot angle for the fundamental is five times as large for the 5th harmonic. Its three arrows nearly cancel.
 :::step Top: $\sin(nm\beta/2)$
 $5 \times 3 \times 20 = 300$, $300 \div 2 = 150$
 $\sin150° = 0.5$
@@ -13472,6 +13827,7 @@ $3 \times \sin50° = 3 \times 0.766 = 2.298$
 :::step Divide
 $0.5 \div 2.298 = 0.218$
 :::answer $\ans{k_{d5} \approx 0.22}$, against $0.96$ for the fundamental. Distribution, too, cuts harmonics far more than the fundamental.
+:::remember **k_dn: put n in front of every β.**
 ```
 
 ```watchout
@@ -13502,6 +13858,7 @@ Real windings give up a few per cent of emf ($k_w \approx 0.9$ to $0.96$) in ret
 A 3-phase, $\given{4\text{-pole}}$, $\given{50\ \text{Hz}}$, star-connected alternator has $\given{36\ \text{slots}}$ with $\given{8\ \text{conductors per slot}}$, coils short-pitched by one slot. The flux per pole is $\given{0.025\ \text{Wb}}$. Find the phase and line emf.
 :::given $P = 4$, $f = 50$ Hz, $S = 36$, 8 conductors/slot, $\phi = 0.025$ Wb, star
 :::find $E_{ph}$, $E_{line}$
+:::idea A transformer''s emf formula, with two losses for short and spread coils. Count: conductors → turns → turns per phase.
 :::step Winding factor (same winding as worked example 5)
 $k_w = 0.945$
 :::step Total conductors
@@ -13518,6 +13875,7 @@ $266.4 \times 0.945 = 251.7$ V
 :::step Star connection: line emf $= \sqrt3 \times$ phase emf
 $1.732 \times 251.7 = 435.9$ V
 :::answer $\ans{E_{ph} \approx 252\ \text{V},\ E_{line} \approx 436\ \text{V}}$. Sense check: without the winding factor it would be 266 V; the winding keeps about 94.5 % of it.
+:::remember **E_ph = 4.44 f φ T k_w. Star: × √3.**
 ```
 
 ## The rotating magnetic field of a three-phase winding
@@ -13575,6 +13933,7 @@ The same story as waves in space: each phase wave only grows and shrinks in plac
 For a balanced 3-phase winding, find the size and direction of the resultant mmf at $\given{\omega t = 90°}$, in terms of $F_m$.
 :::given $\omega t = 90°$; axes A at 0°, B at 120°, C at 240°
 :::find size and direction of the resultant
+:::idea Three coils, three currents at one instant. Draw three arrows and add them: always 1.5 times one, and it has turned.
 :::step Currents (per unit): $i_A = \cos 90°$
 $i_A = 0$
 :::step $i_B = \cos(90° - 120°) = \cos(-30°)$
@@ -13586,12 +13945,14 @@ $0.866\cos120° + 0.866\cos60° = -0.433 + 0.433 = 0$
 :::step Vertical parts
 $0.866\sin120° + 0.866\sin60° = 0.75 + 0.75 = 1.5$
 :::answer $\ans{1.5F_m \text{ along } 90°}$. Sense check: the field points along $\theta = \omega t = 90°$ and has the same size, $1.5F_m$, as at every other instant ✓.
+:::remember **1.5 F_m, turning with ωt.**
 ```
 
 ```example Worked example 9: how fast does the field turn?
 A 3-phase, $\given{6\text{-pole}}$ motor is fed at $\given{60\ \text{Hz}}$. Find the synchronous speed, and the angle the field turns through in $\given{1\ \text{ms}}$, in mechanical and electrical degrees.
 :::given $P = 6$, $f = 60$ Hz, $t = 0.001$ s
 :::find $N_s$; angle turned in 1 ms
+:::idea Per cycle the field moves on by one pole pair. Three pole pairs: a third of a turn.
 :::step $\fx{N_s = 120f/P}$
 $120 \times 60 = 7200$
 $7200 \div 6 = 1200$ rpm
@@ -13604,6 +13965,7 @@ $7200 \times 0.001 = 7.2°$ mechanical
 :::step Electrical: $\fx{\theta_e = (P/2)\theta_m}$
 $3 \times 7.2 = 21.6°$ electrical
 :::answer $\ans{N_s = 1200\ \text{rpm};\ 7.2° \text{ mechanical} = 21.6° \text{ electrical in 1 ms}}$. Sense check: $\omega t = 360 \times 60 \times 0.001 = 21.6°$, and the crest moves exactly with $\omega t$ ✓.
+:::remember **N_s = 120f/P. Electrical = pole pairs × mechanical.**
 ```
 
 **Reversing the field.** Swap any two supply lines, say B and C. Now B''s current lags by 240° instead of 120°. Redo step 3: it is now the **backward** halves that line up and the forward halves that cancel. The field turns the other way. That is how every three-phase motor is reversed.
@@ -14051,6 +14413,7 @@ For rotation, replace $F$ by torque $T$ (N·m) and $x$ by angle $\theta$ (rad).
 A coil carries a steady $\given{2\ \text{A}}$. As its plunger moves in by $\given{1\ \text{cm}}$, the inductance rises from $\given{0.2\ \text{H}}$ to $\given{0.3\ \text{H}}$. Find the electrical energy in, the rise in stored energy, the work done and the average force.
 :::given $i = 2$ A (constant), $L_a = 0.2$ H, $L_b = 0.3$ H, $\Delta x = 0.01$ m
 :::find $\Delta W_e$, $\Delta W_f$, $W_m$, $F$
+:::idea At steady current the supply pays twice: once for the work and once to fill the field. Half and half.
 :::step Flux linkage before, $\fx{\lambda = Li}$
 $0.2 \times 2 = 0.4$ Wb-t
 :::step Flux linkage after
@@ -14069,6 +14432,7 @@ $0.4 - 0.2 = 0.2$ J
 :::step Average force = work ÷ distance
 $0.2 \div 0.01 = 20$ N
 :::answer $\ans{0.4\ \text{J in};\ 0.2\ \text{J stored};\ 0.2\ \text{J of work};\ F = 20\ \text{N}}$. Sense check: exactly half and half, as the half-and-half rule says ✓.
+:::remember **Constant i: work = ½ of the energy taken in.**
 ```
 
 ## Force and torque from inductance
@@ -14092,11 +14456,13 @@ The current can be AC or DC: $i^2$ is never negative, so the pull is always the 
 The inductance of a solenoid rises with plunger position as $\given{L = 0.2 + 2x}$ H ($x$ in metres). Find the force when the coil carries $\given{3\ \text{A}}$.
 :::given $dL/dx = 2$ H/m, $i = 3$ A
 :::find $F$
+:::idea The plunger moves where L grows. How fast L grows tells how strong the pull is.
 :::step $\fx{F = \frac12 i^2\, dL/dx}$. Square the current
 $3 \times 3 = 9$
 :::step Multiply
 $\frac12 \times 9 \times 2 = 9$ N
 :::answer $\ans{9\ \text{N}}$, pulling the plunger further in (towards higher $L$). Sense check: the answer does not depend on $x$, because $L$ rises at the same rate everywhere.
+:::remember **F = ½i² dL/dx.**
 ```
 
 ## Reluctance torque: why a salient piece of iron turns to align
@@ -14144,6 +14510,7 @@ Largest at $\theta = 45°$: $T_{max} = \frac12 i^2 (L_d - L_q)$. Zero if $L_d = 
 A coil carries $\given{2\ \text{A}}$. The inductance of the magnetic system varies as $\given{L(\theta) = 0.1 + 0.05\cos2\theta}$ H. Find the torque at $\given{\theta = 45°}$.
 :::given $i = 2$ A, $L = 0.1 + 0.05\cos2\theta$
 :::find $T$ at $45°$
+:::idea A piece of iron wants to lie where the inductance is greatest.
 :::step Differentiate: $\fx{dL/d\theta = -0.1\sin2\theta}$. At $45°$, $2\theta = 90°$
 $-0.1\sin90° = -0.1$ H/rad
 :::step $\fx{T = \frac12 i^2\, dL/d\theta}$. Square the current
@@ -14151,12 +14518,14 @@ $2 \times 2 = 4$
 :::step Multiply
 $\frac12 \times 4 \times (-0.1) = -0.2$ N·m
 :::answer $\ans{T = -0.2\ \text{N·m}}$. The minus sign means it pulls $\theta$ **back towards 0°**, where $L$ is largest. Sense check with the formula: $L_d = 0.15$, $L_q = 0.05$, $\frac12 \times 4 \times 0.1 = 0.2$ ✓.
+:::remember **T = ½i² dL/dθ. Minus = back to 0°.**
 ```
 
 ```example Worked example 4: the largest pull of a reluctance motor
 A salient iron rotor has $\given{L_d = 0.5\ \text{H}}$ and $\given{L_q = 0.2\ \text{H}}$. The stator coil carries $\given{3\ \text{A}}$ (DC, or AC of 3 A rms). Find the largest reluctance torque and the angle where it occurs.
 :::given $L_d = 0.5$ H, $L_q = 0.2$ H, $i = 3$ A
 :::find $T_{max}$ and its angle
+:::idea The more the iron''s long and short way differ, the harder the pull to line up. Strongest halfway, at 45°.
 :::step Saliency difference
 $0.5 - 0.2 = 0.3$ H
 :::step Square the current
@@ -14165,6 +14534,7 @@ $3 \times 3 = 9$
 $0.5 \times 9 = 4.5$
 $4.5 \times 0.3 = 1.35$ N·m
 :::answer $\ans{T_{max} = 1.35\ \text{N·m at } \theta = 45°}$. With 3 A rms AC the **average** torque is the same 1.35 N·m, because the average of $i^2$ is $I_{rms}^2$.
+:::remember **T_max = ½i²(L_d − L_q).**
 ```
 
 ## Singly and doubly excited systems
@@ -14218,6 +14588,7 @@ This is exactly why a salient-pole synchronous machine has an extra $\sin2\delta
 A stator coil carries $\given{10\ \text{A}}$ and a round rotor coil carries $\given{5\ \text{A}}$. Their mutual inductance is $\given{M = 0.08\cos\theta}$ H. Find the torque at $\given{\theta = 60°}$ and the largest torque.
 :::given $i_1 = 10$ A, $i_2 = 5$ A, $M_0 = 0.08$ H, round rotor so $L_1$, $L_2$ constant
 :::find $T$ at $60°$; $T_{max}$
+:::idea Two coils behave like two magnets: they turn until they face the same way.
 :::step Round rotor: the reluctance terms are zero. Only $\fx{T = i_1 i_2\,dM/d\theta}$ is left. Differentiate
 $dM/d\theta = -0.08\sin\theta$
 :::step At $60°$, $\sin60° = 0.866$
@@ -14229,6 +14600,7 @@ $50 \times (-0.0693) = -3.46$ N·m
 :::step Largest torque at $\theta = 90°$, where $\sin\theta = 1$
 $50 \times 0.08 = 4$ N·m
 :::answer $\ans{T = -3.46\ \text{N·m at } 60°;\ T_{max} = 4\ \text{N·m at } 90°}$. The minus sign pulls the rotor coil back towards line-up with the stator coil.
+:::remember **T = i₁i₂ dM/dθ, largest at 90°.**
 ```
 
 ## How steady torque is made
@@ -14271,6 +14643,7 @@ In a DC machine the commutator rectifies this: $\fx{E = \dfrac{\phi ZNP}{60A}}$ 
 A $\given{4\text{-pole}}$, lap-wound DC generator ($\given{A = 4}$) has $\given{480}$ armature conductors and a flux of $\given{0.025\ \text{Wb}}$ per pole. Find the emf at $\given{1000\ \text{rpm}}$.
 :::given $P = 4$, $A = 4$, $Z = 480$, $\phi = 0.025$ Wb, $N = 1000$ rpm
 :::find $E$
+:::idea The DC machine''s emf again: each conductor cuts P·φ in every turn.
 :::step Top of $\fx{E = \phi ZNP/(60A)}$, one product at a time
 $0.025 \times 480 = 12$
 $12 \times 1000 = 12\,000$
@@ -14280,6 +14653,7 @@ $60 \times 4 = 240$
 :::step Divide
 $48\,000 \div 240 = 200$ V
 :::answer $\ans{E = 200\ \text{V}}$. Sense check: each conductor gives $P\phi N/60 = 4 \times 0.025 \times 1000 \div 60 = 1.67$ V, and $480 \div 4 = 120$ conductors in series give $120 \times 1.67 = 200$ V ✓.
+:::remember **E = φZNP/(60A). Lap: A = P.**
 ```
 
 ## How the exam asks it
@@ -14506,6 +14880,7 @@ So the magnetising mmf, and with it the **magnetising current**, rises in propor
 A motor needs a gap flux density of $\given{0.6\ \text{T}}$. Find the mmf needed to push the flux across a $\given{0.5\ \text{mm}}$ gap, and again across a $\given{1\ \text{mm}}$ gap.
 :::given $B = 0.6$ T, $g = 0.5$ mm and $1$ mm, $\mu_0 = 4\pi\times10^{-7}$ H/m
 :::find gap mmf in each case
+:::idea Almost all ampere-turns go into the thin gap of air. Twice the gap, twice the magnetising current.
 :::step $\mu_0 = 4\times3.1416\times10^{-7}$
 $12.566\times10^{-7}$ H/m
 :::step $H = B/\mu_0 = 0.6 \div (12.566\times10^{-7})$
@@ -14515,6 +14890,7 @@ $239$ A-turns
 :::step Gap mmf for 1 mm: $477\,500\times0.001$
 $477$ A-turns
 :::answer $\ans{239\ \text{and}\ 477\ \text{A-turns}}$. Doubling the gap doubles the magnetising current. The motor draws more lagging current for the same flux, so its power factor (mainly at light load) becomes worse.
+:::remember **mmf = B·g/μ₀. So small gaps.**
 ```
 
 ```remember
@@ -14588,6 +14964,7 @@ So twice the poles means half the speed. It is like a bicycle in a lower gear: t
 Find the synchronous speed of 2, 4, 6 and 8 pole motors on a $\given{50\ \text{Hz}}$ supply.
 :::given $f = 50$ Hz
 :::find $\find{N_s}$ for each pole number
+:::idea The field moves one pole pair per cycle. More poles, slower field.
 :::step $\fx{N_s = 120f/P}$. First work out $120f$.
 $120 \times 50 = 6000$
 :::step 2 poles
@@ -14599,6 +14976,7 @@ $6000 \div 6 = 1000$ rpm
 :::step 8 poles
 $6000 \div 8 = 750$ rpm
 :::answer $\ans{3000,\ 1500,\ 1000,\ 750\ \text{rpm}}$. Learn these by heart; half the numericals start here. At 60 Hz they become 3600, 1800, 1200, 900 rpm.
+:::remember **3000, 1500, 1000, 750 rpm at 50 Hz.**
 ```
 
 ```remember
@@ -14648,6 +15026,7 @@ Think of a person walking forward inside a moving train. Their speed relative to
 A $\given{6\text{-pole}}$, $\given{50\ \text{Hz}}$ motor runs at slip $\given{0.04}$. Find the speed of the rotor flux in mechanical rad/s, as seen by someone standing on the stator.
 :::given $P = 6$, $f = 50$ Hz, $s = 0.04$
 :::find rotor flux speed in space
+:::idea The rotor lags, but its own field runs ahead of it by just that lag. Seen from outside both fields turn together.
 :::step $\fx{N_s = 120f/P}$
 $6000 \div 6 = 1000$ rpm
 :::step Rotor speed $N = N_s(1 - s)$
@@ -14659,6 +15038,7 @@ $960 + 40 = 1000$ rpm
 :::step Convert rpm to rad/s by multiplying by $2\pi/60$
 $1000 \times 2\pi \div 60 = 104.7$ rad/s
 :::answer $\ans{104.7\ \text{rad/s}}$, which is $N_s$. The trap answer is the rotor''s own speed, 960 rpm $= 100.5$ rad/s.
+:::remember **N + sN_s = N_s, always.**
 ```
 
 ## Space harmonics: crawling and cogging
@@ -14689,6 +15069,7 @@ $$N_{s,n} = \frac{N_s}{n}$$
 A $\given{4\text{-pole}}$, $\given{50\ \text{Hz}}$ induction motor. Find the speed and direction of the 5th and the 7th space harmonic fields.
 :::given $P = 4$, $f = 50$ Hz, $n = 5$ and $7$
 :::find $\find{N_{s,5}}$, $\find{N_{s,7}}$ and their directions
+:::idea A harmonic field has n times as many poles, so it crawls n times slower. 5th against the turning, 7th with it.
 :::step $\fx{N_s = 120f/P}$
 $6000 \div 4 = 1500$ rpm
 :::step 5th: $\fx{N_{s,n} = N_s/n}$
@@ -14700,6 +15081,7 @@ $1500 \div 7 = 214.3$ rpm
 :::step Direction: $7 = 6(1) + 1$
 forward
 :::answer $\ans{5\text{th}: 300\ \text{rpm backward};\ 7\text{th}: 214.3\ \text{rpm forward}}$
+:::remember **N_s/n; 6k − 1 back, 6k + 1 forward.**
 ```
 
 ### Crawling
@@ -15091,6 +15473,7 @@ $E_2$, $X_2$ = standstill values. The rotor **resistance** $R_2$ does **not** ch
 A $\given{4\text{-pole}}$, $\given{50\ \text{Hz}}$ motor runs at $\given{1470\ \text{rpm}}$. Find the slip and the frequency of the rotor emf.
 :::given $P = 4$, $f = 50$ Hz, $N = 1470$ rpm
 :::find $\find{s}$ and $\find{f_r}$
+:::idea The rotor is a little slower than the field. Only this small difference cuts lines, so the rotor frequency is small.
 :::step $\fx{N_s = 120f/P}$
 $120\times50\div4 = 1500$ rpm
 :::step $\fx{s = (N_s - N)/N_s}$
@@ -15098,12 +15481,14 @@ $(1500 - 1470) \div 1500 = 30 \div 1500 = 0.02$
 :::step $\fx{f_r = sf}$
 $0.02 \times 50 = 1$ Hz
 :::answer $\ans{s = 0.02,\ f_r = 1\ \text{Hz}}$. Sense check: a full-load rotor frequency of 1 to 3 Hz is normal.
+:::remember **s = (N_s − N)/N_s, f_r = sf.**
 ```
 
 ```example Worked example 2: speed from stator and rotor frequencies
 A $\given{6\text{-pole}}$ motor is fed from a variable-frequency drive at $\given{30\ \text{Hz}}$. The rotor current frequency is $\given{1.2\ \text{Hz}}$. Find the speed.
 :::given $P = 6$, $f = 30$ Hz, $f_r = 1.2$ Hz
 :::find $\find{N}$
+:::idea Same story with a drive: the stator frequency sets the field, the rotor frequency the slip.
 :::step $\fx{N_s = 120f/P}$, using the drive frequency, not 50 Hz.
 $120 \times 30 = 3600$
 :::step Divide by the poles
@@ -15113,6 +15498,7 @@ $1.2 \div 30 = 0.04$
 :::step $\fx{N = N_s(1 - s)}$
 $600 \times 0.96 = 576$ rpm
 :::answer $\ans{576\ \text{rpm}}$. Sense check: a little below 600 rpm, as it must be.
+:::remember **s = f_r/f with the actual f.**
 ```
 
 ## Rotor current and rotor power factor
@@ -15129,6 +15515,7 @@ $I_2$ = rotor current per phase (A); $\phi_2$ = angle by which the rotor current
 A rotor has, per phase, standstill emf $\given{E_2 = 100\ \text{V}}$, $\given{R_2 = 0.2\ \Omega}$ and standstill reactance $\given{X_2 = 1.0\ \Omega}$. Find the rotor current and power factor (a) at standstill and (b) at slip $\given{0.04}$.
 :::given $E_2 = 100$ V, $R_2 = 0.2\ \Omega$, $X_2 = 1.0\ \Omega$
 :::find $\find{I_2}$ and $\find{\cos\phi_2}$ at $\find{s = 1}$ and at $\find{s = 0.04}$
+:::idea At start the rotor sees 50 Hz, so its reactance is large: much current, but lagging badly. Running, almost only resistance is left.
 :::step (a) $s = 1$: impedance squared $= 0.2^2 + 1.0^2$
 $0.04 + 1 = 1.04$
 :::step Impedance $= \sqrt{1.04}$
@@ -15150,6 +15537,7 @@ $19.6$ A
 :::step $\cos\phi_2 = 0.2 \div 0.204$
 $0.98$
 :::answer $\ans{(a)\ 98\ \text{A at pf } 0.20;\ (b)\ 19.6\ \text{A at pf } 0.98}$. At start: five times the current, almost all of it lagging. Running: a modest current, nearly in phase with its emf.
+:::remember **I₂ = sE₂/√(R₂² + (sX₂)²).**
 ```
 
 ```remember
@@ -15181,6 +15569,7 @@ Slip can be any number. Put different speeds into $s = (N_s - N)/N_s$ and see wh
 A $\given{4\text{-pole}}$, $\given{50\ \text{Hz}}$ motor runs at $\given{1440\ \text{rpm}}$. Two supply lines are swapped. Find the slip and the rotor frequency at that instant.
 :::given $N_s = 1500$ rpm, rotor at 1440 rpm, field now turning the other way
 :::find $\find{s}$ and $\find{f_r}$ just after plugging
+:::idea After the swap the field runs one way and the rotor still the other. The slip is nearly 2.
 :::step Measure speeds in the new field direction: the rotor speed is now negative
 $N = -1440$ rpm
 :::step $\fx{s = (N_s - N)/N_s}$
@@ -15190,6 +15579,7 @@ $s = 1.96$
 :::step $\fx{f_r = sf}$
 $1.96\times50 = 98$ Hz
 :::answer $\ans{s = 1.96,\ f_r = 98\ \text{Hz}}$. Between 1 and 2, so braking. The rotor currents are huge, so plugging is used only for short, sharp stops.
+:::remember **Plugging: s = 2 − s_old.**
 ```
 
 **Induction generator.** Drive the rotor faster than $N_s$ and the slip becomes negative. The rotor currents reverse, the torque opposes the drive, and power flows **back to the supply**. Small hydro and wind turbines use this, because the machine is cheap, rugged and needs no synchronising: just connect it to the grid and drive it a little above $N_s$.
@@ -15198,6 +15588,7 @@ $1.96\times50 = 98$ Hz
 A $\given{6\text{-pole}}$ machine works as a generator on a $\given{50\ \text{Hz}}$ grid. The rotor current frequency is $\given{2\ \text{Hz}}$. Find the rotor speed.
 :::given $P = 6$, $f = 50$ Hz, $f_r = 2$ Hz, generator
 :::find $\find{N}$
+:::idea A generator runs **faster** than the field, so the slip is negative.
 :::step $\fx{N_s = 120f/P}$
 $6000 \div 6 = 1000$ rpm
 :::step Size of the slip: $f_r/f$
@@ -15207,6 +15598,7 @@ $s = -0.04$
 :::step $\fx{N = N_s(1 - s)}$, and $1 - (-0.04) = 1.04$
 $1000 \times 1.04 = 1040$ rpm
 :::answer $\ans{1040\ \text{rpm}}$ (above synchronous speed, as a generator must be). The rotor frequency alone only gives the **size** of the slip; the word "generator" gives its sign.
+:::remember **N = N_s(1 + |s|).**
 ```
 
 ### The self-excited generator and its frequency
@@ -15271,6 +15663,7 @@ Why is high slip so wasteful? At $s = 0.5$, half of everything that crosses the 
 A $\given{4\text{-pole}}$, $\given{50\ \text{Hz}}$ motor runs at $\given{1425\ \text{rpm}}$. Stator losses, core loss and rotational losses are neglected. Find the efficiency.
 :::given $P = 4$, $f = 50$ Hz, $N = 1425$ rpm
 :::find $\find{\eta}$
+:::idea If only the rotor loses, the share lost is the slip.
 :::step $\fx{N_s = 120f/P}$
 $6000 \div 4 = 1500$ rpm
 :::step $\fx{s = (N_s - N)/N_s}$
@@ -15278,12 +15671,14 @@ $75 \div 1500 = 0.05$
 :::step Input = air-gap power (no stator loss); output = $P_m$ (no rotational loss). So $\fx{\eta = P_m/P_g = 1 - s}$
 $1 - 0.05 = 0.95$
 :::answer $\ans{95\ \%}$
+:::remember **η can never be above 1 − s.**
 ```
 
 ```example Worked example 7: full power flow
 A $\given{415\ \text{V}}$, $\given{50\ \text{Hz}}$, $\given{4\text{-pole}}$ motor runs at $\given{1440\ \text{rpm}}$. Input $\given{25\ \text{kW}}$, stator losses $\given{1\ \text{kW}}$, friction and windage $\given{0.5\ \text{kW}}$. Find the efficiency, and the torque developed.
 :::given $N_s = 1500$ rpm, $N = 1440$ rpm, $P_{in} = 25$ kW
 :::find $\find{\eta}$ and $\find{T}$
+:::idea Walk down the stairs: input, minus stator, gives air gap power; of that the share s heats the rotor, the rest turns.
 :::step $\fx{s = (N_s - N)/N_s}$
 $60 \div 1500 = 0.04$
 :::step $\fx{P_g = P_{in} - \text{stator losses}}$
@@ -15301,12 +15696,14 @@ $157.08$ rad/s
 :::step $\fx{T = P_g/\omega_s}$
 $24\,000 \div 157.08 = 152.8$ N·m
 :::answer $\ans{\eta = 90.2\ \%,\ T = 152.8\ \text{N·m}}$. Check the torque the other way: $P_m/\omega = 23\,040 \div (1440\times2\pi\div60) = 23\,040 \div 150.80 = 152.8$ N·m. The same, as it must be.
+:::remember **P_g : P_cu2 : P_m = 1 : s : 1 − s. T = P_g/ω_s.**
 ```
 
 ```example Worked example 8: shaft power from shaft torque
 A $\given{6\text{-pole}}$, $\given{50\ \text{Hz}}$ cage motor gives a shaft torque of $\given{100\ \text{N·m}}$. The rotor emf makes $\given{120}$ complete cycles per minute. Find the shaft output.
 :::given $P = 6$, $T_{shaft} = 100$ N·m, rotor emf 120 cycles/min
 :::find $\find{P_{out}}$
+:::idea Cycles per minute give the slip, the slip gives the speed. Shaft torque works at the shaft''s own speed.
 :::step Rotor frequency in Hz: cycles per minute ÷ 60
 $120 \div 60 = 2$ Hz
 :::step $\fx{s = f_r/f}$
@@ -15320,6 +15717,7 @@ $100.53$ rad/s
 :::step $\fx{P = T\omega}$
 $100 \times 100.53 = 10\,053$ W
 :::answer $\ans{10.05\ \text{kW}}$. With **shaft** torque, use the **rotor** speed, not $N_s$. (Using $N_s$ would give $100\times104.72 = 10.47$ kW, the trap answer.)
+:::remember **P_out = T_shaft · ω, not ω_s.**
 ```
 
 ## Speed regulation
@@ -15334,6 +15732,7 @@ $$\text{Speed regulation} = \frac{N_{no\,load} - N_{full\,load}}{N_{full\,load}}
 A $\given{6\text{-pole}}$, $\given{50\ \text{Hz}}$ motor has no-load slip $\given{0.5\ \%}$ and full-load slip $\given{4\ \%}$. Find its speed regulation.
 :::given $N_s = 1000$ rpm, $s_{nl} = 0.005$, $s_{fl} = 0.04$
 :::find speed regulation
+:::idea How much does the motor slow down from empty to full, compared with full-load speed?
 :::step No-load speed $= 1000\times(1 - 0.005)$
 $1000\times0.995 = 995$ rpm
 :::step Full-load speed $= 1000\times(1 - 0.04)$
@@ -15343,6 +15742,7 @@ $995 - 960 = 35$ rpm
 :::step $\fx{(N_{nl} - N_{fl})/N_{fl} \times 100}$
 $35 \div 960 \times 100 = 3.65\ \%$
 :::answer $\ans{3.65\ \%}$. Divide by the **full-load** speed, not the no-load speed (that would give 3.52 %).
+:::remember **Below = full-load speed.**
 ```
 
 The speed hardly changes from no load to full load, so an induction motor is a **nearly constant-speed** motor, much like a DC shunt motor. The reason: the motor needs only a tiny extra slip to make a lot of extra rotor current, because the rotor impedance at small slip is just the small $R_2$.
@@ -15555,6 +15955,7 @@ Check the ratio: $P_g : P_{cu2} : P_m = \frac1s : 1 : \frac{1-s}{s}$. Multiply e
 A motor has $\given{R_2'' = 0.5\ \Omega}$ per phase and runs at slip $\given{0.04}$. Find the resistance that represents the load, and the share of the air-gap power lost in the rotor copper.
 :::given $R_2'' = 0.5\ \Omega$, $s = 0.04$
 :::find $\find{R_2''(1-s)/s}$ and $\find{P_{cu2}/P_g}$
+:::idea Pretend the rotor stands still and hang a resistor on it that eats as much as the load.
 :::step $1 - s$
 $1 - 0.04 = 0.96$
 :::step $(1 - s)/s$
@@ -15566,6 +15967,7 @@ $0.5 \div 0.04 = 12.5\ \Omega$
 :::step Share lost in copper $= R_2'' \div (R_2''/s)$
 $0.5 \div 12.5 = 0.04$
 :::answer $\ans{12\ \Omega;\ 4\ \%}$ of the air-gap power is rotor copper loss, which is just $s$, as expected.
+:::remember **R₂(1 − s)/s = load, R₂ = copper, together R₂/s.**
 ```
 
 ```remember
@@ -15624,6 +16026,7 @@ Subtract the DC-measured $R_1$ to get $R_2''$. The test cannot split $X_1 + X_2'
 A $\given{400\ \text{V}}$, 50 Hz, 4-pole, star-connected motor takes $\given{6\ \text{A}}$ and $\given{600\ \text{W}}$ at no load and rated voltage. Its stator resistance is $\given{R_1 = 0.5\ \Omega}$ per phase, and the extended curve gave friction and windage of $\given{150\ \text{W}}$. Find the core loss, the no-load power factor and the magnetising reactance.
 :::given $V_L = 400$ V, $I_0 = 6$ A, $P_0 = 600$ W, $R_1 = 0.5\ \Omega$, F and W $= 150$ W
 :::find core loss, $\find{\cos\phi_0}$, $\find{X_m}$
+:::idea Empty, the motor only needs watts for iron, friction and a little copper. Take off what is known.
 :::step Stator copper loss $= 3I_0^2R_1 = 3\times36\times0.5$
 $54$ W
 :::step Core loss $= 600 - 54 - 150$
@@ -15641,12 +16044,14 @@ $230.9$ V
 :::step $X_m = V_{ph}/I_m$
 $230.9 \div 5.94 = 38.9\ \Omega$
 :::answer $\ans{396\ \text{W};\ 0.144\ \text{lagging};\ 38.9\ \Omega}$. Sense check: a no-load pf of about 0.1 to 0.2 is exactly what the air gap leads us to expect.
+:::remember **Core = P₀ − copper − friction.** pf 0.1 to 0.2.
 ```
 
 ```example Worked example 3: blocked-rotor test
 The same motor, with the rotor locked, takes rated current $\given{20\ \text{A}}$ and $\given{1200\ \text{W}}$ at $\given{100\ \text{V}}$ (line). Find $R_2''$ and $X_1 + X_2''$.
 :::given $V_{sc} = 100$ V (line), $I_{sc} = 20$ A, $P_{sc} = 1200$ W, star, $R_1 = 0.5\ \Omega$
 :::find $\find{R_2''}$ and $\find{X_1 + X_2''}$
+:::idea Locked, it is like the short-circuit test of a transformer.
 :::step Phase voltage $= 100 \div 1.732$
 $57.74$ V
 :::step $Z = 57.74 \div 20$
@@ -15662,6 +16067,7 @@ $7.333$
 :::step $X_1 + X_2'' = \sqrt{7.333}$
 $2.708\ \Omega$
 :::answer $\ans{R_2'' = 0.5\ \Omega,\ X_1 + X_2'' = 2.708\ \Omega}$ (so $X_1 = X_2'' = 1.354\ \Omega$). We use this motor again below.
+:::remember **R = P/3I², Z = V/I, X by Pythagoras.** Phase voltage!
 ```
 
 ## The torque equation
@@ -15704,6 +16110,7 @@ Why $V^2$? The flux is proportional to $V$, so the rotor emf $E_2$ is proportion
 Use the motor of examples 2 and 3: $\given{400\ \text{V}}$ (star, so $V = 230.9$ V per phase), 4-pole, 50 Hz, $\given{R_1 = R_2'' = 0.5\ \Omega}$, $\given{X_1 + X_2'' = 2.708\ \Omega}$. Find the rotor current and torque at slip $\given{0.04}$.
 :::given $V = 230.9$ V, $R_1 = 0.5\ \Omega$, $R_2'' = 0.5\ \Omega$, $X_1 + X_2'' = 2.708\ \Omega$, $s = 0.04$
 :::find $\find{I_2''}$ and $\find{T}$
+:::idea One series circuit gives the current. The watts in R₂/s cross the air gap and make torque.
 :::step $R_2''/s = 0.5 \div 0.04$
 $12.5\ \Omega$
 :::step Series resistance $R_1 + R_2''/s$
@@ -15723,6 +16130,7 @@ $157.08$ rad/s
 :::step $T = P_g/\omega_s$
 $11\,340 \div 157.08 = 72.2$ N·m
 :::answer $\ans{I_2'' = 17.4\ \text{A},\ T = 72.2\ \text{N·m}}$. Sense check: mechanical output $= (1 - s)P_g = 0.96\times11.34 = 10.9$ kW, a sensible rating for a motor drawing about 20 A at 400 V.
+:::remember **T = 3I²(R₂/s)/ω_s.**
 ```
 
 ## The torque–slip curve
@@ -15803,6 +16211,7 @@ Again $R_2''$ does not appear. Put $R_1 = 0$ and $X_1 = 0$, and both results shr
 For the motor of example 4 ($\given{R_1 = R_2'' = 0.5\ \Omega}$, $\given{X_1 + X_2'' = 2.708\ \Omega}$, $\given{V = 230.9\ \text{V}}$, $\omega_s = 157.08$ rad/s), find $s_m$ and $T_{max}$ including the stator impedance.
 :::given $R_1 = 0.5$, $R_2'' = 0.5$, $X = 2.708\ \Omega$, $V = 230.9$ V
 :::find $\find{s_m}$, $\find{T_{max}}$
+:::idea Torque is highest when the rotor branch matches what stands before it.
 :::step $Z_1 = \sqrt{R_1^2 + X^2} = \sqrt{0.25 + 7.333}$
 $\sqrt{7.583} = 2.754\ \Omega$
 :::step $s_m = R_2''/Z_1$
@@ -15818,6 +16227,7 @@ $24\,577$ W (this is the largest air-gap power)
 :::step Divide by $\omega_s$
 $24\,577 \div 157.08 = 156.5$ N·m
 :::answer $\ans{s_m = 0.18,\ T_{max} = 156.5\ \text{N·m}}$, about 2.2 times the torque at $s = 0.04$ (72.2 N·m). A breakdown torque of 2 to 2.5 times full-load torque is typical.
+:::remember **s_m = R₂/√(R₁² + X²). T_max does not contain R₂.**
 ```
 
 ### Why slip-ring motors exist
@@ -15851,6 +16261,7 @@ These need no voltages or constants at all, only slips. That makes them favourit
 A rotor has $\given{R_2 = 0.1\ \Omega}$ and $\given{X_2 = 0.5\ \Omega}$ per phase at standstill. Find the slip at maximum torque and the ratio $T_{start}/T_{max}$.
 :::given $R_2 = 0.1\ \Omega$, $X_2 = 0.5\ \Omega$
 :::find $\find{s_m}$ and $\find{T_{st}/T_{max}}$
+:::idea The whole curve hangs on one number, s_m. At start put s = 1.
 :::step $\fx{s_m = R_2/X_2}$
 $0.1 \div 0.5 = 0.2$
 :::step $\fx{T_{st}/T_{max} = 2s_m/(1 + s_m^2)}$. Top: $2 \times 0.2$
@@ -15860,12 +16271,14 @@ $1.04$
 :::step Divide
 $0.4 \div 1.04 = 0.385$
 :::answer $\ans{s_m = 0.2;\ T_{st} = 38.5\ \%\ \text{of}\ T_{max}}$. For maximum torque at start, make the rotor resistance equal $X_2 = 0.5\ \Omega$: add $0.4\ \Omega$ externally (slip-ring motor only).
+:::remember **T_st/T_max = 2s_m/(1 + s_m²).**
 ```
 
 ```example Worked example 7: full-load torque as a fraction of maximum torque
 The same motor ($\given{s_m = 0.2}$) runs at full load with slip $\given{0.05}$. What fraction of the maximum torque is the full-load torque?
 :::given $s_m = 0.2$, $s = 0.05$
 :::find $\find{T_{fl}/T_{max}}$
+:::idea The same curve at the slip of full load.
 :::step $\fx{T/T_{max} = 2ss_m/(s^2 + s_m^2)}$. Top: $2 \times 0.05 \times 0.2$
 $0.02$
 :::step Bottom: $0.05^2 + 0.2^2$
@@ -15873,12 +16286,14 @@ $0.0025 + 0.04 = 0.0425$
 :::step Divide
 $0.02 \div 0.0425 = 0.47$
 :::answer $\ans{T_{fl} = 0.47\,T_{max}}$, so the motor can take a sudden overload of about twice full-load torque before it stalls.
+:::remember **T/T_max = 2/(s/s_m + s_m/s).**
 ```
 
 ```example Worked example 8: effect of a voltage dip
 A motor gives a maximum torque of $\given{250\ \text{N·m}}$ at rated voltage. The supply voltage falls by $\given{20\ \%}$. Find the new maximum torque and say what happens to the slip at maximum torque.
 :::given $T_{max} = 250$ N·m, $V \to 0.8V$
 :::find new $\find{T_{max}}$
+:::idea Lower voltage means less flux **and** less rotor current. So the torque falls with the square.
 :::step $\fx{T_{max} \propto V^2}$
 $0.8^2 = 0.64$
 :::step New maximum torque
@@ -15886,6 +16301,7 @@ $0.64 \times 250 = 160$ N·m
 :::step $s_m = R_2/X_2$ has no $V$ in it
 unchanged
 :::answer $\ans{160\ \text{N·m}}$; the slip at maximum torque stays the same.
+:::remember **T ∝ V²; s_m unchanged.**
 ```
 
 ```watchout
@@ -15909,6 +16325,7 @@ $$I_{start} = \frac{V}{\sqrt{(R_1 + R_2'')^2 + (X_1 + X_2'')^2}}$$
 For the same motor ($\given{V = 230.9\ \text{V}}$, $\given{R_1 + R_2'' = 1.0\ \Omega}$, $\given{X_1 + X_2'' = 2.708\ \Omega}$, $\given{R_2'' = 0.5\ \Omega}$), find the starting current and starting torque at full voltage.
 :::given $V = 230.9$ V, $R_1 + R_2'' = 1.0\ \Omega$, $X = 2.708\ \Omega$
 :::find $\find{I_{st}}$, $\find{T_{st}}$
+:::idea At s = 1 the motor is only its impedance: much current, little torque.
 :::step Impedance squared $= 1.0^2 + 2.708^2$
 $1 + 7.333 = 8.333$
 :::step Impedance $= \sqrt{8.333}$
@@ -15922,6 +16339,7 @@ $9600$ W
 :::step $T_{st} = 9600 \div 157.08$
 $61.1$ N·m
 :::answer $\ans{I_{st} = 80\ \text{A},\ T_{st} = 61.1\ \text{N·m}}$. Compared with example 4, the motor takes $80/17.4 = 4.6$ times the running current but gives less torque (61 against 72 N·m): most of the starting current is lagging and does little useful work.
+:::remember **Start: I = V/Z, T = 3I²R₂/ω_s.**
 ```
 
 ## Double-cage and deep-bar rotors
@@ -16315,6 +16733,7 @@ Rotor currents due to the forward field have frequency $sf$; due to the backward
 A $\given{6\text{-pole}}$, $\given{50\ \text{Hz}}$ single-phase induction motor runs at $\given{960\ \text{rpm}}$. Find the slip with respect to each field, and the frequency of the rotor currents due to each.
 :::given $P = 6$, $f = 50$ Hz, $N = 960$ rpm
 :::find $\find{s}$, $\find{s_b}$, $\find{f_f}$, $\find{f_b}$
+:::idea One coil makes a field that beats, not turns. It is two fields, turning opposite ways. The rotor follows one and runs against the other.
 :::step $\fx{N_s = 120f/P}$
 $6000 \div 6 = 1000$ rpm
 :::step $\fx{s = (N_s - N)/N_s}$
@@ -16326,6 +16745,7 @@ $0.04\times50 = 2$ Hz
 :::step Backward-field rotor frequency $= (2 - s)f$
 $1.96 \times 50 = 98$ Hz
 :::answer $\ans{s = 0.04,\ s_b = 1.96;\ 2\ \text{Hz and}\ 98\ \text{Hz}}$. Sense check: the two frequencies add up to $2f = 100$ Hz, always.
+:::remember **Forward s, backward 2 − s.**
 ```
 
 ### Why the forward torque wins once the rotor turns
@@ -16346,6 +16766,7 @@ $$T_{net} = \frac{I^2}{\omega_s}\left[\frac{R_2''}{2s} - \frac{R_2''}{2(2 - s)}\
 A $\given{4\text{-pole}}$, $\given{50\ \text{Hz}}$ single-phase motor has $\given{R_2'' = 4\ \Omega}$ and runs at slip $\given{0.05}$ with a rotor-branch current of $\given{3\ \text{A}}$. Find the forward, backward and net torque.
 :::given $R_2'' = 4\ \Omega$, $s = 0.05$, $I = 3$ A, $N_s = 1500$ rpm
 :::find $\find{T_f}$, $\find{T_b}$, $\find{T_{net}}$
+:::idea Each field has its own half of the rotor branch. The backward one has little resistance, so little torque.
 :::step Forward resistance $R_2''/(2s) = 4 \div 0.1$
 $40\ \Omega$
 :::step Backward resistance $R_2''/(2(2 - s)) = 4 \div 3.9$
@@ -16365,6 +16786,7 @@ $0.06$ N·m
 :::step $T_{net} = 2.29 - 0.06$
 $2.23$ N·m
 :::answer $\ans{T_f = 2.29,\ T_b = 0.06,\ T_{net} = 2.23\ \text{N·m}}$. The backward torque is small when running, but its rotor currents (at 98 Hz) still cause extra copper loss.
+:::remember **T_net = (P_f − P_b)/ω_s.**
 ```
 
 ```remember
@@ -16426,6 +16848,7 @@ Once the motor reaches about **70 to 80 % of synchronous speed** (75 % is the us
 A split-phase motor has $\alpha = \given{25°}$. A capacitor-start motor of the same size has $\alpha = \given{85°}$. If the winding currents were the same in both, how many times larger would the capacitor motor''s starting torque be?
 :::given $\alpha_1 = 25°$, $\alpha_2 = 85°$, same $I_m$ and $I_a$
 :::find $\find{T_{st2}/T_{st1}}$
+:::idea Two currents far apart in time make a real turning push. 90° would be best.
 :::step $\fx{T_{st} \propto I_mI_a\sin\alpha}$; with equal currents only $\sin\alpha$ matters
 $T_{st2}/T_{st1} = \sin85° \div \sin25°$
 :::step $\sin 85°$
@@ -16435,12 +16858,14 @@ $0.423$
 :::step Divide
 $0.996 \div 0.423 = 2.36$
 :::answer $\ans{\text{about } 2.4 \text{ times}}$. (In real motors the capacitor also allows a larger auxiliary current, so the gain is even bigger: capacitor-start motors give 3 to 4.5 times full-load torque at start.)
+:::remember **T_st ∝ sin α.**
 ```
 
 ```example Worked example 4: choosing the starting capacitor
 The main winding current of a $\given{50\ \text{Hz}}$ motor lags the voltage by $\given{60°}$. The auxiliary winding has $\given{R = 10\ \Omega}$ and $\given{X_L = 15\ \Omega}$. Find the series capacitance that makes the two winding currents exactly 90° apart.
 :::given $\phi_m = 60°$ lag, $R_a = 10\ \Omega$, $X_L = 15\ \Omega$, $f = 50$ Hz
 :::find $\find{C}$
+:::idea The main current is 60° late. So the other one must be 30° early, and only a capacitor can do that.
 :::step For 90° between them, the auxiliary current must lead the voltage by $90° - 60°$
 $30°$ lead
 :::step A current leads when the branch is capacitive: $\tan30° = (X_C - X_L)/R_a$. So $X_C - X_L = R_a\tan30°$
@@ -16452,6 +16877,7 @@ $314.16\times20.77 = 6525$
 :::step $C = 1 \div 6525$
 $153\times10^{-6}$ F
 :::answer $\ans{C \approx 153\ \mu\text{F}}$. Starting capacitors are large (often 100 to 400 µF), so a cheap electrolytic type rated for short duty is used.
+:::remember **X_C = X_L + R tan 30°.**
 ```
 
 ## The family of single-phase motors
@@ -16667,11 +17093,13 @@ Why is the reactance so big at standstill? The rotor reactance depends on the ro
 A motor''s total standstill impedance per phase is $\given{0.16\ \text{pu}}$ (per unit means "as a fraction of the motor''s own base", so rated voltage is 1 pu and full-load current is about 1 pu). Find the starting current at rated voltage.
 :::given $Z_{st} = 0.16$ pu, $V = 1$ pu
 :::find $I_{st}$
+:::idea At standstill nothing but the small impedance holds the current back.
 :::step Starting current $\fx{= V / Z_{st}}$
 $1 \div 0.16$
 :::step Work it out
 $6.25$ pu
 :::answer $\ans{I_{st} = 6.25\ \text{pu}}$, about six times full-load current. Sense check: this is inside the usual "5 to 7 times" band ✓.
+:::remember **I_st = 1/Z in pu: 5 to 7 times.**
 ```
 
 So we have two goals that pull against each other:
@@ -16718,11 +17146,13 @@ That $x^2$ is the price of every reduced-voltage starter: **halve the voltage an
 A cage motor takes $\given{5}$ times full-load current when switched on directly. Its full-load slip is $\given{3\ \%}$. Find the starting torque as a fraction of full-load torque.
 :::given $I_{st}/I_{fl} = 5$, $s_{fl} = 0.03$
 :::find $T_{st}/T_{fl}$
+:::idea Torque goes with I²·R₂/s. At start s is 1, not 0.03, so much current gives little torque.
 :::step Square the current ratio
 $5 \times 5 = 25$
 :::step Multiply by $\fx{s_{fl}}$
 $25 \times 0.03 = 0.75$
 :::answer $\ans{T_{st} = 0.75\,T_{fl}}$. A huge current but only three quarters of full-load torque: at standstill most of the current is reactive and makes little torque. Sense check: DOL starting torque of 0.5 to 2 times full load is normal ✓.
+:::remember **T_st/T_fl = (I_st/I_fl)² · s_fl.**
 ```
 
 ```watchout
@@ -16779,11 +17209,13 @@ How is the switch-over done in practice? Each winding has **both** ends brought 
 A delta-connected motor, started direct on line, would take $\given{210\ \text{A}}$ from the line and give a starting torque of $\given{1.5}$ times full-load torque. Find the line current and the torque with a star–delta starter.
 :::given $I_{L,DOL} = 210$ A, $T_{DOL} = 1.5\,T_{fl}$
 :::find line current and torque in star
+:::idea In star each winding gets less voltage and the line loses the delta''s √3 too.
 :::step Line current falls to $\fx{1/3}$
 $210 \div 3 = 70$ A
 :::step Torque falls to $\fx{1/3}$
 $1.5 \div 3 = 0.5$
 :::answer $\ans{70\ \text{A and}\ 0.5\,T_{fl}}$. Sense check: current and torque fall by the same factor, so the torque per line ampere is unchanged ✓. But half of full-load torque cannot start a fully loaded conveyor.
+:::remember **Star start: line current ⅓, torque ⅓.**
 ```
 
 ```watchout
@@ -16822,6 +17254,7 @@ Unlike star–delta, the tap can be chosen, so the designer can pick the torque 
 A motor''s DOL starting current is $\given{6\ \text{pu}}$ and its DOL starting torque $\given{1.8\ \text{pu}}$. The line current at start must not exceed $\given{2\ \text{pu}}$. Find the tap and the starting torque.
 :::given $I_{DOL} = 6$ pu, $T_{DOL} = 1.8$ pu, line limit 2 pu
 :::find tap $x$ and $T_{st}$
+:::idea The tap lowers the motor voltage by x, and the transformer lowers the line current by x once more.
 :::step Line current $\fx{= x^2 I_{DOL}}$, set equal to the limit
 $x^2 \times 6 = 2$
 :::step Divide by 6
@@ -16831,12 +17264,14 @@ $x = \sqrt{0.333} = 0.577$ (58 %)
 :::step $\fx{T_{st} = x^2 T_{DOL}}$
 $0.333 \times 1.8 = 0.6$ pu
 :::answer $\ans{58\ \%\ \text{tap; starting torque 0.6 pu}}$ (60 % of full-load torque). Sense check: a 58 % tap is exactly what star–delta does, and here too current and torque both fell to one third ✓.
+:::remember **Line current x², torque x².**
 ```
 
 ```example Worked example 5: autotransformer against star–delta
 The same motor can be started either by star–delta or by an autotransformer with a $\given{70\ \%}$ tap. Compare the supply current at start.
 :::given tap $x = 0.7$; star–delta gives $1/3$ of DOL line current
 :::find (autotransformer line current) ÷ (star–delta line current)
+:::idea Star–delta is like a fixed tap of 58 %. A 70 % tap gives more of both.
 :::step Autotransformer line current $\fx{= x^2 I_{DOL}}$
 $0.7 \times 0.7 = 0.49$ of DOL
 :::step Divide by the star–delta value
@@ -16844,6 +17279,7 @@ $0.49 \div 0.333$
 :::step Work it out
 $1.47$
 :::answer $\ans{1.47\ \text{times}}$ the star–delta line current. It also gives 1.47 times the torque (0.49 against 0.333 of DOL). Sense check: a 70 % tap is higher than star–delta''s 58 %, so both current and torque must come out higher ✓.
+:::remember **0.49 against 0.33.**
 ```
 
 ## 4. Stator resistance or reactance starter
@@ -16866,6 +17302,7 @@ Torque per ampere of line current, compared with DOL: $\dfrac{x^2}{x} = x$. A fr
 A motor must start with $\given{25\ \%}$ of its DOL torque. Compare the line current taken by a series reactor starter and by an autotransformer starter.
 :::given $T_{st} = 0.25\,T_{DOL}$
 :::find line current in each case, as a fraction of $I_{DOL}$
+:::idea A reactor only lowers the voltage, it does not transform. So for the same torque the line pays more.
 :::step Both give torque $\fx{x^2 T_{DOL}}$, so $x^2 = 0.25$
 $x = \sqrt{0.25} = 0.5$
 :::step Reactor: line current $\fx{= x\,I_{DOL}}$
@@ -16873,6 +17310,7 @@ $0.5\,I_{DOL}$
 :::step Autotransformer: line current $\fx{= x^2 I_{DOL}}$
 $0.25\,I_{DOL}$
 :::answer $\ans{\text{reactor } 0.5\,I_{DOL};\ \text{autotransformer } 0.25\,I_{DOL}}$. For the same torque the reactor starter loads the supply twice as much. Sense check: torque per line ampere for the reactor is $0.25 \div 0.5 = 0.5$ of DOL, which equals $x$ ✓.
+:::remember **Reactor: I × x, T × x². Auto: both x².**
 ```
 
 ```watchout
@@ -16903,6 +17341,7 @@ The torque is largest when the bottom, $R + X_2^2/R$, is smallest. The two parts
 A slip-ring motor has, per phase at standstill, $\given{E_2 = 100\ \text{V}}$, $\given{R_2 = 0.05\ \Omega}$, $\given{X_2 = 0.4\ \Omega}$. Compare the starting current and torque with no external resistance and with $\given{R_{ext} = 0.35\ \Omega}$.
 :::given $E_2 = 100$ V, $R_2 = 0.05\ \Omega$, $X_2 = 0.4\ \Omega$, $R_{ext} = 0.35\ \Omega$
 :::find the change in $I_{st}$ and $T_{st}$
+:::idea More rotor resistance: less current, but better in step. So the torque grows.
 :::step No external resistance: $R^2 + X_2^2 = 0.05^2 + 0.4^2$
 $0.0025 + 0.16 = 0.1625$
 :::step Square root
@@ -16922,6 +17361,7 @@ $177 \times 177 \times 0.4 = 12\,532$
 :::step Ratios: current $177 \div 248$, torque $12\,532 \div 3075$
 current $0.71$, torque $4.1$
 :::answer $\ans{\text{current falls to 0.71; torque rises to 4.1 times}}$. Sense check: with $R = X_2$ this is the largest possible starting torque, equal to the motor''s maximum torque ✓.
+:::remember **Best start: R₂ + R_ext = X₂.**
 ```
 
 As the motor speeds up, the resistance is cut out **step by step**. Each step moves the motor onto a curve whose peak lies at a higher speed. At full speed the rings are shorted and the motor runs like a cage motor, with low slip and high efficiency.
@@ -16971,6 +17411,7 @@ Put all the results side by side. $I_{sc}$ is the full-voltage standstill curren
 A cage motor takes $\given{7}$ times full-load current on DOL and has a full-load slip of $\given{3.5\ \%}$. Find $T_{st}/T_{fl}$ with (a) DOL, (b) star–delta, (c) an autotransformer at $\given{60\ \%}$ tap, (d) a stator reactor that limits the line current to $\given{3}$ times full-load current.
 :::given $I_{sc}/I_{fl} = 7$, $s_{fl} = 0.035$
 :::find $T_{st}/T_{fl}$ for each starter
+:::idea One motor, four starters: find DOL once, then multiply.
 :::step (a) DOL: $\fx{(I_{sc}/I_{fl})^2 s_{fl}}$, first square
 $7 \times 7 = 49$
 :::step Multiply by the slip
@@ -16988,6 +17429,7 @@ $0.4286 \times 0.4286 = 0.1837$
 :::step Times DOL value
 $0.1837 \times 1.715 = 0.315$
 :::answer $\ans{(a)\ 1.72,\ (b)\ 0.57,\ (c)\ 0.62,\ (d)\ 0.32}$. Sense check: the reactor allows 3 times full-load line current (more than star–delta''s $7 \div 3 = 2.33$) yet gives the least torque ✓.
+:::remember **⅓, x², or (limit/I_sc)².**
 ```
 
 ## Reversing and plugging
@@ -17573,6 +18015,7 @@ This is the same rule you met for transformers ($V/f$ sets the flux). A motor is
 A $\given{400\ \text{V}}$, $\given{50\ \text{Hz}}$ motor is fed at $\given{400\ \text{V}}$, $\given{40\ \text{Hz}}$ by mistake. What happens to the flux?
 :::given rated $V/f = 400/50$; new $V/f = 400/40$
 :::find new flux ÷ rated flux
+:::idea The flux must make the voltage. The same voltage in longer cycles needs more flux.
 :::step Rated $V/f$
 $400 \div 50 = 8$ V per Hz
 :::step New $V/f$
@@ -17580,6 +18023,7 @@ $400 \div 40 = 10$ V per Hz
 :::step Flux ratio $\fx{= (V/f)_{new} \div (V/f)_{rated}}$
 $10 \div 8 = 1.25$
 :::answer $\ans{\text{flux rises to 1.25 times rated}}$: deep into saturation, with a very large magnetising current. To keep the flux at rated, the drive should give $8 \times 40 = 320$ V at 40 Hz.
+:::remember **φ ∝ V/f: lower both together.**
 ```
 
 ### What the torque curve does when V/f is held constant
@@ -17618,6 +18062,7 @@ Like a family of identical hills placed side by side: the motor that settles 30 
 A $\given{6\text{-pole}}$, $\given{415\ \text{V}}$, $\given{50\ \text{Hz}}$ motor drives a constant-torque load at $\given{970\ \text{rpm}}$. A drive lowers the frequency to $\given{35\ \text{Hz}}$ with $V/f$ constant. Find the voltage and the new speed.
 :::given 6 poles, 415 V, 50 Hz, $N = 970$ rpm; new $f = 35$ Hz; same load torque
 :::find new $V$ and new $N$
+:::idea With the same flux and load the rotor lags by the same number of **rpm**, whatever the frequency.
 :::step Keep $\fx{V/f}$: $V = 415 \times 35 \div 50$
 $415 \times 0.7 = 290.5$ V
 :::step Old $N_s = 120 \times 50 \div 6$
@@ -17629,6 +18074,7 @@ $4200 \div 6 = 700$ rpm
 :::step Same torque, same slip speed: $N = 700 - 30$
 $670$ rpm
 :::answer $\ans{V = 290.5\ \text{V};\ N = 670\ \text{rpm}}$. Sense check: the slip as a fraction went up from $30/1000 = 3\ \%$ to $30/700 = 4.3\ \%$, but the gap in rpm stayed 30 ✓. (In practice the voltage is set a little higher, to make up for the stator resistance drop.)
+:::remember **V/f constant → slip speed constant.**
 ```
 
 ### Above base speed: field weakening
@@ -17653,6 +18099,7 @@ Follow it through, step by step, at rated current (the most the motor may carry 
 A $\given{400\ \text{V}}$, $\given{50\ \text{Hz}}$ cage motor is fed at $\given{400\ \text{V}}$, $\given{60\ \text{Hz}}$. Find the change in flux, in torque at rated current, in speed, in power, and in peak torque.
 :::given rated 400 V, 50 Hz; fed 400 V, 60 Hz
 :::find the five ratios
+:::idea Above 50 Hz the voltage cannot grow, so the flux thins out: more speed, less push.
 :::step Flux ratio = new $V/f$ ÷ rated $V/f$ $= (400/60) \div (400/50)$
 $50 \div 60 = 0.833$
 :::step Torque at rated current $\fx{\propto \phi I}$
@@ -17664,6 +18111,7 @@ $0.833 \times 1.2 = 1.0$
 :::step Peak torque $\fx{\propto \phi^2}$
 $0.833 \times 0.833 = 0.694$
 :::answer $\ans{\text{flux and usable torque } 0.83;\ \text{speed } 1.2;\ \text{power } 1.0;\ T_{max}\ 0.69}$. This is the constant power region: faster, but weaker. Sense check: torque fell and speed rose by the same factor, so the power did not change ✓.
+:::remember **Field weakening: P constant, T_max ∝ 1/f².**
 ```
 
 ### At very low frequency: the voltage boost
@@ -17678,6 +18126,7 @@ The key point: **$I_1R_1$ does not fall with frequency.** At rated current it is
 A motor has $\given{231\ \text{V}}$ per phase at $\given{50\ \text{Hz}}$. At rated current its stator drop is $\given{7\ \text{V}}$. The drive keeps $V/f$ strictly constant. Estimate the flux at $\given{5\ \text{Hz}}$, and the voltage needed to restore it.
 :::given $V = 231$ V at 50 Hz; $I_1R_1 = 7$ V; new $f = 5$ Hz
 :::find flux at 5 Hz as a fraction of rated; boosted voltage
+:::idea The winding''s own drop does not shrink with the frequency. At 5 Hz it eats a third of the small voltage.
 :::step At 50 Hz: $E_1 = 231 - 7$
 $224$ V
 :::step At 5 Hz with pure V/f: $V = 231 \times 5 \div 50$
@@ -17691,6 +18140,7 @@ $0.72$
 :::step Voltage for rated flux $= 22.4 + 7$
 $29.4$ V
 :::answer $\ans{\text{flux falls to about 0.72 of rated; boost the voltage to about 29.4 V}}$. Sense check: at 50 Hz the 7 V drop was 3 % of the voltage; at 5 Hz it is $7 \div 23.1 = 30\ \%$, so it matters only at low speed ✓.
+:::remember **Low speed needs a voltage boost: E/f must stay.**
 ```
 
 ## 2. Stator voltage control
@@ -17714,6 +18164,7 @@ A **fan or pump** is different. Its torque falls fast as speed falls ($T \propto
 A $\given{4\text{-pole}}$, $\given{50\ \text{Hz}}$ cage motor runs a constant-torque load with slip $\given{0.04}$ at rated voltage. The voltage is cut to $\given{0.8}$ of rated. Find the new speed.
 :::given $s_1 = 0.04$ at $V$; new voltage $0.8V$; same torque
 :::find new speed
+:::idea Less voltage makes the curve flatter, so the rotor lags a bit more. A few rpm only, but the peak falls much.
 :::step $\fx{s \propto 1/V^2}$, so $s_2 = s_1 \div 0.8^2$
 $0.8 \times 0.8 = 0.64$
 :::step Divide
@@ -17725,6 +18176,7 @@ $1440$ rpm
 :::step New speed $1500 \times (1 - 0.0625)$
 $1406$ rpm
 :::answer $\ans{\text{about 1406 rpm}}$, only 34 rpm lower, while the peak torque fell to 64 %. Sense check: the rotor loss rose from 4 % to 6.25 % of the air-gap power: little speed range, more heat ✓.
+:::remember **s ∝ 1/V²: poor speed control.**
 ```
 
 ```watchout
@@ -17751,6 +18203,7 @@ Double the rotor-circuit resistance → double the slip. The peak torque does no
 A $\given{4\text{-pole}}$, $\given{50\ \text{Hz}}$ slip-ring motor runs at $\given{1440\ \text{rpm}}$ at full-load torque with its rings shorted. Rotor resistance is $\given{0.2\ \Omega}$ per phase. Find the external resistance per phase for $\given{1200\ \text{rpm}}$ at the same torque, and the share of air-gap power then wasted.
 :::given $N_s = 1500$ rpm, $N_1 = 1440$, $N_2 = 1200$, $R_2 = 0.2\ \Omega$
 :::find $R_{ext}$; loss share
+:::idea The same torque needs the same R₂/s. Five times the slip, five times the resistance.
 :::step $s_1 = (1500 - 1440) \div 1500$
 $60 \div 1500 = 0.04$
 :::step $s_2 = (1500 - 1200) \div 1500$
@@ -17764,6 +18217,7 @@ $0.8\ \Omega$
 :::step Loss share $\fx{= s_2}$
 $0.2$, that is 20 %
 :::answer $\ans{R_{ext} = 0.8\ \Omega\ \text{per phase; 20 \% of the air-gap power is burnt}}$. Sense check: for a 20 % speed cut we waste 20 % of the power: the loss share always equals the slip ✓.
+:::remember **R ∝ s; the share s is burnt.**
 ```
 
 ## 4. Slip-power recovery
@@ -17791,6 +18245,7 @@ At $s = 0.5$ it equals the whole output power.
 A slip-ring motor delivers $\given{45\ \text{kW}}$ at slip $\given{0.25}$. Find the slip power. Compare the efficiency of the rotor circuit with resistance control and with ideal slip-power recovery (friction and stator losses ignored).
 :::given $P_0 = 45$ kW, $s = 0.25$
 :::find $P_{slip}$; efficiency both ways
+:::idea The slip share of the power is not lost by nature. Bring it out over the rings and send it back to the line.
 :::step $\fx{P_g = P_0 / (1 - s)}$
 $45 \div 0.75 = 60$ kW
 :::step $\fx{P_{slip} = sP_g}$
@@ -17802,6 +18257,7 @@ $0.75$
 :::step Recovery: 15 kW returned, net drawn $= 60 - 15$
 $45$ kW, efficiency $45 \div 45 = 1.0$ (ideal)
 :::answer $\ans{P_{slip} = 15\ \text{kW}}$; resistance control 75 %, recovery close to 100 % (less the converter''s own small losses). Sense check: the loss share with resistors equals the slip, 25 % ✓.
+:::remember **P_slip = s/(1 − s) · P_m.**
 ```
 
 ## 5. Pole changing
@@ -17825,6 +18281,7 @@ This works only for **cage** motors. A cage rotor has no fixed pole number: its 
 A $\given{50\ \text{Hz}}$ cage motor has two stator windings: winding A is a consequent-pole winding for $\given{4}$ or $\given{8}$ poles, winding B is a $\given{6}$-pole winding. Find the synchronous speeds available.
 :::given $f = 50$ Hz; pole numbers 4, 8 and 6
 :::find the synchronous speeds
+:::idea Join the coils another way and one winding makes twice as many poles.
 :::step $\fx{120f}$
 $120 \times 50 = 6000$
 :::step 4 poles: $6000 \div 4$
@@ -17834,6 +18291,7 @@ $750$ rpm
 :::step 6 poles: $6000 \div 6$
 $1000$ rpm
 :::answer $\ans{1500,\ 1000\ \text{and}\ 750\ \text{rpm}}$: a three-speed motor. Sense check: the consequent-pole pair 1500 and 750 is in the ratio 2 : 1 ✓.
+:::remember **Pole changing: speeds in steps.**
 ```
 
 ## 6. Cascade (concatenation)
@@ -17862,6 +18320,7 @@ $$\frac{120f}{P_1},\quad \frac{120f}{P_2},\quad \frac{120f}{P_1 + P_2}\ \text{(c
 Two motors with $\given{6}$ and $\given{4}$ poles are connected in cascade on a $\given{50\ \text{Hz}}$ supply. Find the possible synchronous speeds.
 :::given $P_1 = 6$, $P_2 = 4$, $f = 50$ Hz
 :::find the four speeds
+:::idea One motor''s rotor feeds the other. Working together they count as one motor with all the poles; against each other with the difference.
 :::step First motor alone: $6000 \div 6$
 $1000$ rpm
 :::step Second motor alone: $6000 \div 4$
@@ -17873,6 +18332,7 @@ $3000$ rpm
 :::step Check the cumulative case: $\fx{s_1 = P_2/(P_1 + P_2)}$
 $4 \div 10 = 0.4$; motor 1 gives $1000 \times 0.6 = 600$ rpm
 :::answer $\ans{1000,\ 1500,\ 600,\ 3000\ \text{rpm}}$. Sense check: motor 2''s field turns at $120 \times 0.4 \times 50 \div 4 = 600$ rpm, the same as the shaft ✓.
+:::remember **120f/(P₁ ± P₂).**
 ```
 
 Cascade is mostly of historical and exam interest now: the set is costly, and its efficiency is only fair.
@@ -18237,6 +18697,7 @@ Why put the armature on the stator? Think of the two windings as two jobs. The *
 A $\given{210\ \text{MW}}$, $\given{15.75\ \text{kV}}$, star-connected, 3-phase turbo-alternator works at $\given{0.85}$ power factor. Find the line current.
 :::given $P = 210$ MW, $V_L = 15.75$ kV, $\cos\phi = 0.85$
 :::find $I_L$
+:::idea Three-phase power, turned round for the current. Nine thousand amperes: too much for slip rings.
 :::step 3-phase power: $\fx{P = \sqrt3\,V_L I_L\cos\phi}$, so $\fx{I_L = P/(\sqrt3 V_L\cos\phi)}$. First $\sqrt3 \times 15750$
 $1.732 \times 15750 = 27279$
 :::step Times the power factor
@@ -18244,6 +18705,7 @@ $27279 \times 0.85 = 23187$
 :::step Divide the power by it
 $210\,000\,000 \div 23187 = 9057$ A
 :::answer $\ans{I_L \approx 9060\ \text{A}}$ at 15.75 kV. The field of such a machine needs only a few thousand amperes at a few hundred volts, a tiny share of the output.
+:::remember **So the armature stands still and the field turns.**
 ```
 
 Now imagine passing **9,000 A at 15.75 kV** through sliding brushes on a spinning shaft. The sparking, wear and insulation problems would be impossible. So:
@@ -18271,6 +18733,7 @@ Now imagine passing **9,000 A at 15.75 kV** through sliding brushes on a spinnin
 Rim speed $v = \pi D N/60$ ($D$ = rotor diameter in m, $N$ in rpm, $v$ in m/s). Compare a hydro rotor of $\given{D = 10\ \text{m}}$ at $\given{150\ \text{rpm}}$ with a turbo rotor of $\given{D = 1.1\ \text{m}}$ at $\given{3000\ \text{rpm}}$.
 :::given Hydro: $D = 10$ m, $N = 150$ rpm. Turbo: $D = 1.1$ m, $N = 3000$ rpm.
 :::find $v$ for each
+:::idea Way of one turn times turns per second. A small fat rotor at 3000 rpm is as fast at the rim as a huge slow one.
 :::step Hydro: distance per turn $= \pi \times 10$
 $31.4$ m
 :::step Turns per second: $150 \div 60$
@@ -18284,6 +18747,7 @@ $50$
 :::step Turbo rim speed: $3.46 \times 50$
 $173$ m/s
 :::answer $\ans{78.5\ \text{m/s (hydro)};\ 173\ \text{m/s (turbo)}}$. With one-ninth of the diameter, the turbo rim still moves more than twice as fast, over 600 km/h. Projecting poles would tear off, so the turbo rotor is one solid forged steel drum, kept thin (about 1 m) and made long (several metres) to get enough size without a big diameter.
+:::remember **v = πDN/60.** The rim speed limits the diameter.
 ```
 
 The cylindrical rotor''s field winding is **buried in slots** cut along the drum and held in by steel wedges. Because its air gap is the same all round, the flux is shaped into a sine wave by **spreading the field coils** over many slots. In a salient-pole rotor the sine shape comes from **shaping the pole face**, so the gap is shortest at the pole centre.
@@ -18317,11 +18781,13 @@ For 50 Hz: 2 poles → 3000 rpm, 4 → 1500, 6 → 1000, 8 → 750, 20 → 300 r
 A hydro generator runs at $\given{300\ \text{rpm}}$ on a $\given{50\ \text{Hz}}$ system. How many poles does it have?
 :::given $N_s = 300$ rpm, $f = 50$ Hz
 :::find $P$
+:::idea A slow turbine must pass many poles to make 50 cycles.
 :::step Rearrange $\fx{N_s = 120f/P}$ to $\fx{P = 120f/N_s}$. First $120 \times 50$
 $6000$
 :::step Divide by the speed
 $6000 \div 300 = 20$
 :::answer $\ans{20\ \text{poles}}$ (salient pole, as expected at such a low speed). Sense check: 10 pairs × 5 revolutions per second = 50 cycles per second ✓.
+:::remember **P = 120f/N. Slow water wheel, many poles.**
 ```
 
 ```watchout
@@ -18350,6 +18816,7 @@ $\phi$ = flux per pole (Wb), $T_{ph}$ = turns per phase in series, $k_w = k_p\,k
 A $\given{4\text{-pole}}$, $\given{50\ \text{Hz}}$, star-connected alternator has flux per pole $\given{0.05\ \text{Wb}}$, $\given{100}$ turns per phase and winding factor $\given{0.95}$. Find the phase and line emf.
 :::given $f = 50$ Hz, $\phi = 0.05$ Wb, $T_{ph} = 100$, $k_w = 0.95$
 :::find $E_{ph}$ and $E_L$
+:::idea The usual emf formula, less the small winding loss.
 :::step $\fx{E_{ph} = 4.44 f\phi T_{ph}k_w}$. First $4.44 \times 50$
 $222$
 :::step Times $\phi = 0.05$
@@ -18361,6 +18828,7 @@ $1110 \times 0.95 = 1054.5$ V
 :::step Star connection: $\fx{E_L = \sqrt3 E_{ph}}$
 $1.732 \times 1054.5 = 1826$ V
 :::answer $\ans{E_{ph} = 1054.5\ \text{V},\ E_L \approx 1826\ \text{V}}$
+:::remember **E_ph = 4.44 f φ T k_w; star × √3.**
 ```
 
 ```remember
@@ -18471,6 +18939,7 @@ $$\fx{E = \sqrt{(V\cos\phi + IR_a)^2 + (V\sin\phi \pm IX_s)^2}}$$
 An $\given{11\ \text{kV}}$, star-connected, 3-phase alternator has $\given{R_a = 0.4\ \Omega}$ and $\given{X_s = 6\ \Omega}$ per phase. It supplies $\given{300\ \text{A}}$ at $\given{0.8\ \text{pf lagging}}$ at rated voltage. Find the emf per phase and line.
 :::given $V_L = 11$ kV, $R_a = 0.4\ \Omega$, $X_s = 6\ \Omega$, $I = 300$ A, $\cos\phi = 0.8$, $\sin\phi = 0.6$
 :::find $E_{ph}$, $E_L$
+:::idea Split everything into "along the current" and "across the current". Drops of R lie along, of X across. Then Pythagoras.
 :::step Phase voltage: $11000 \div \sqrt3$
 $6351$ V
 :::step Along $I$: $V\cos\phi = 6351 \times 0.8$
@@ -18492,6 +18961,7 @@ $\sqrt{58.53 \times 10^6} = 7650$ V
 :::step Line value: $7650 \times 1.732$
 $13250$ V
 :::answer $\ans{E_{ph} \approx 7650\ \text{V},\ E_L \approx 13.25\ \text{kV}}$. Sense check: the field must make about 20 % more than the terminal voltage to cover the drop at this lagging load.
+:::remember **E² = (V cos φ + IR)² + (V sin φ + IX)².** Lagging +.
 ```
 
 Next, the same idea in per unit at three power factors. ("Per unit", pu, means "as a fraction of the rated value": $V = 1$ pu is rated voltage.)
@@ -18509,6 +18979,7 @@ This is armature reaction again, seen from outside: a lagging load demagnetises,
 A generator supplies $\given{V = 1.0\ \text{pu}}$ and $\given{I = 1.0\ \text{pu}}$ at $\given{0.8\ \text{pf lagging}}$, with $\given{X_s = 1.0\ \text{pu}}$ and $R_a = 0$. Find $E$.
 :::given $V = 1.0$, $I = 1.0\angle -36.87°$, $X_s = 1.0$
 :::find $|E|$
+:::idea The inductive load weakens the field, so the machine must be excited more.
 :::step Write $I$ in parts: $\cos = 0.8$, $\sin = 0.6$, lagging
 $\mathbf I = 0.8 - j0.6$
 :::step $\fx{jX_s\mathbf I}$: multiply by $j1.0$ (use $j \times -j = 1$)
@@ -18520,12 +18991,14 @@ $2.56 + 0.64 = 3.2$
 :::step Root
 $\sqrt{3.2} = 1.79$ pu
 :::answer $\ans{E = 1.79\ \text{pu}}$, far above $V$, because the lagging load demagnetises. Check by the formula: $\sqrt{0.8^2 + (0.6 + 1.0)^2} = \sqrt{0.64 + 2.56} = 1.79$ ✓.
+:::remember **Lagging: E well above V.**
 ```
 
 ```example Worked example 7: emf for a leading load (per unit)
 The same generator supplies $\given{I = 1.0\ \text{pu}}$ at $\given{0.8\ \text{pf leading}}$. Find $E$.
 :::given $V = 1.0$, $\mathbf I = 0.8 + j0.6$, $X_s = 1.0$
 :::find $|E|$
+:::idea The capacitive load helps the field. So E may be below V.
 :::step $\fx{jX_s\mathbf I}$: $j \times 0.8 = j0.8$ and $j \times j0.6 = -0.6$
 $-0.6 + j0.8$
 :::step $\fx{\mathbf E = \mathbf V + jX_s\mathbf I}$
@@ -18535,6 +19008,7 @@ $0.16 + 0.64 = 0.80$
 :::step Root
 $\sqrt{0.80} = 0.89$ pu
 :::answer $\ans{E = 0.89\ \text{pu}}$, less than $V$: the leading load magnetises, so less field current is needed. By the formula: $\sqrt{0.8^2 + (0.6 - 1.0)^2} = \sqrt{0.64 + 0.16} = 0.89$ ✓.
+:::remember **Leading: put −IX. E can be smaller than V.**
 ```
 
 ```watchout
@@ -18894,6 +19368,7 @@ In words: switch off the full load, keep everything else the same, and see how m
 A generator has $\given{X_s = 1.0\ \text{pu}}$, $R_a = 0$. It delivers $\given{1.0\ \text{pu}}$ current at $\given{1.0\ \text{pu}}$ voltage. Find the regulation at 0.8 lagging, unity and 0.8 leading.
 :::given $V = 1$, $I = 1$, $X_s = 1$
 :::find regulation at three pfs
+:::idea Take the load away and the voltage jumps from V to E. How far, depends mostly on the power factor.
 :::step 0.8 lagging: from the last topic, $E = |1.6 + j0.8|$
 $1.79$ pu
 :::step Regulation $= (1.79 - 1)/1$
@@ -18903,12 +19378,14 @@ $|E| = \sqrt{1 + 1} = 1.414$ pu → $+41.4\ \%$
 :::step 0.8 leading: $\mathbf E = 0.4 + j0.8$
 $|E| = 0.89$ pu → $(0.89 - 1)/1 = -11\ \%$
 :::answer $\ans{+79\ \%,\ +41\ \%,\ -11\ \%}$. Lagging loads are the worst; a strongly leading load gives **negative** regulation.
+:::remember **Lag: much +. Unity: +. Lead: small or −.**
 ```
 
 ```example Worked example 2: regulation of a real machine
 The 11 kV machine of the last topic ($R_a = 0.4\ \Omega$, $X_s = 6\ \Omega$, $I = 300$ A) had $\given{E = 7650\ \text{V}}$ per phase at 0.8 lagging, with $\given{V = 6351\ \text{V}}$. Find the regulation at 0.8 lagging and at $\given{0.8\ \text{leading}}$.
 :::given $V = 6351$ V; along $I$: $V\cos\phi + IR_a = 5201$ V; $V\sin\phi = 3811$ V; $IX_s = 1800$ V
 :::find regulation at both pfs
+:::idea The same current, once dragging, once helping. Only the sign of IX changes.
 :::step Lagging: $E - V = 7650 - 6351$
 $1299$ V
 :::step Divide by $V$
@@ -18922,6 +19399,7 @@ $-775$ V
 :::step Divide by $V$
 $-775 \div 6351 = -0.122$ → $-12.2\ \%$
 :::answer $\ans{+20.5\ \%\ \text{(lagging)},\ -12.2\ \%\ \text{(leading)}}$. Same current, same machine; only the power factor changed.
+:::remember **Reg = (E − V)/V.**
 ```
 
 ### Why regulation can be negative
@@ -18947,6 +19425,7 @@ Leading pf **beyond** this angle → negative regulation. Less leading than this
 A $\given{3.3\ \text{kV}}$, star-connected alternator has $\given{X_s = 5\ \Omega}$ per phase, $R_a$ negligible. It supplies $\given{100\ \text{A}}$ to a leading load. At what power factor is the regulation zero?
 :::given $V_L = 3.3$ kV, $X_s = 5\ \Omega$, $I = 100$ A
 :::find $\cos\theta$ for $E = V$
+:::idea E and V are equally long, so the drop IX is the short side of an isosceles triangle. Half of it gives the angle.
 :::step Phase voltage: $3300 \div 1.732$
 $1905$ V
 :::step $IX_s = 100 \times 5$
@@ -18958,6 +19437,7 @@ $\sin\theta = 0.1312$
 :::step $\cos\theta = \sqrt{1 - 0.1312^2} = \sqrt{1 - 0.0172}$
 $\sqrt{0.9828} = 0.991$
 :::answer $\ans{\text{pf} \approx 0.991\ \text{leading}}$. Only a slight lead is needed, because $IX_s$ (500 V) is small next to $V$ (1905 V). Any load leading more than this gives negative regulation.
+:::remember **sin θ = IX/2V, leading.**
 ```
 
 ```remember
@@ -19015,17 +19495,20 @@ Because the OCC bends and the SCC does not, this $Z_s$ is **not one fixed number
 A field current of $\given{12\ \text{A}}$ gives $\given{300\ \text{A}}$ on short circuit and $\given{1800\ \text{V}}$ per phase on open circuit. Neglect $R_a$. Find the internal voltage drop at a load current of $\given{150\ \text{A}}$.
 :::given at $I_f = 12$ A: $E = 1800$ V, $I_{sc} = 300$ A
 :::find drop at 150 A
+:::idea Same field current: open it gives the emf, shorted the current. Their ratio is the inner impedance.
 :::step $\fx{Z_s = E/I_{sc}}$ (same field current)
 $1800 \div 300 = 6\ \Omega$
 :::step Drop $\fx{= IZ_s}$
 $150 \times 6 = 900$ V
 :::answer $\ans{900\ \text{V}}$. The field current itself does not enter the answer; it only tells us which two readings belong together.
+:::remember **Z_s = E_oc/I_sc at the same I_f.**
 ```
 
 ```example Worked example 5: scaling the SC current
 A star-connected, $\given{415\ \text{V}}$ machine gives $\given{415\ \text{V}}$ (line) on open circuit at $I_f = \given{3.0\ \text{A}}$. On short circuit it gives $\given{12\ \text{A}}$ at $I_f = \given{2.0\ \text{A}}$. $R_a = \given{1.0\ \Omega}$. Find $Z_s$ and $X_s$ per phase at rated voltage.
 :::given OC: 415 V line at 3.0 A. SC: 12 A at 2.0 A. $R_a = 1.0\ \Omega$.
 :::find $Z_s$, $X_s$ per phase
+:::idea Two readings at different field currents. The short-circuit line is straight, so scale it first.
 :::step The two readings are at different field currents. The SCC is straight, so scale it to 3.0 A: $12 \times 3.0$
 $36$
 :::step Divide by 2.0
@@ -19037,6 +19520,7 @@ $239.6 \div 18 = 13.31\ \Omega$
 :::step $\fx{X_s = \sqrt{Z_s^2 - R_a^2}}$: $13.31^2 = 177.2$
 $\sqrt{177.2 - 1.0} = \sqrt{176.2} = 13.27\ \Omega$
 :::answer $\ans{Z_s = 13.31\ \Omega,\ X_s = 13.27\ \Omega\ \text{per phase}}$. The two traps: use the **same field current**, and use the **phase** voltage. $R_a$ barely changes the answer.
+:::remember **Same I_f, then phase value, then ÷.**
 ```
 
 ## Short-circuit ratio
@@ -19063,6 +19547,7 @@ $$\fx{SCR = \frac{I_f\ \text{for rated voltage on open circuit}}{I_f\ \text{for 
 For the 415 V machine above, rated current is $\given{12\ \text{A}}$. Find the SCR and the per-unit synchronous impedance, and check it in ohms.
 :::given $I_{f1}$ (rated V on OC) $= 3.0$ A; $I_{f2}$ (rated I on SC) $= 2.0$ A
 :::find SCR, $Z_{s,pu}$
+:::idea How much field for full voltage, compared with field for full short-circuit current?
 :::step $\fx{SCR = I_{f1}/I_{f2}}$
 $3.0 \div 2.0 = 1.5$
 :::step $\fx{Z_{s,pu} \approx 1/SCR}$
@@ -19072,6 +19557,7 @@ $19.97\ \Omega$
 :::step $Z_s$ in pu $= 13.31 \div 19.97$
 $0.667$ pu ✓
 :::answer $\ans{SCR = 1.5;\ Z_s \approx 0.667\ \text{pu}}$. Both routes agree, which is exactly what the derivation promised.
+:::remember **SCR = 1/X_s(pu).** Large SCR: stiff, but costly machine.
 ```
 
 ```remember
@@ -19103,6 +19589,7 @@ Find $Z_s$ from the tests, then put it in $\mathbf E = \mathbf V + \mathbf IZ_s$
 Use the test machine above.
 :::given at $I_f = 40$ A: OCC gives $0.75$ pu, SCC gives $1.0$ pu
 :::find regulation by the EMF method
+:::idea The EMF method turns everything into reactance, as if the iron never filled up.
 :::step $\fx{Z_s = E_{oc}/I_{sc}}$ at 40 A
 $0.75 \div 1.0 = 0.75$ pu
 :::step $jX_s\mathbf I = j0.75(0.8 - j0.6)$
@@ -19112,6 +19599,7 @@ $1.45 + j0.60$
 :::step $|E| = \sqrt{2.1025 + 0.36}$
 $\sqrt{2.4625} = 1.569$ pu
 :::answer Regulation $= \ans{57\ \%}$. Hold on to this number.
+:::remember **EMF method: too high, pessimistic.**
 ```
 
 **Why the EMF method is pessimistic (gives too high a regulation).** Its $Z_s$ was measured on short circuit, where the flux is tiny and the iron is **unsaturated**. There, every ampere of armature mmf costs a lot of emf. On real load near rated voltage, the iron is **saturated**: the same armature mmf costs much less emf (the OCC is flat there). The method uses the big, unsaturated reactance at a saturated working point, so it **overestimates** the drop and the field needed.
@@ -19140,6 +19628,7 @@ Unity pf: $F_r = \sqrt{F_o^2 + F_{ar}^2}$ (cross). Zero pf lagging: $F_r = F_o +
 Use the test machine above.
 :::given $F_o$ = field for 1.0 pu on OCC $= 60$ A; $F_{ar}$ = field for rated I on SCC $= 40$ A; $\sin\phi = 0.6$
 :::find regulation by the MMF method
+:::idea The MMF method turns everything into ampere-turns and then reads the curve.
 :::step $F_o^2 + F_{ar}^2 = 3600 + 1600$
 $5200$
 :::step $2F_oF_{ar}\sin\phi = 2 \times 60 \times 40 \times 0.6$
@@ -19149,6 +19638,7 @@ $89.9$ A
 :::step Read the OCC at 89.9 A (just under the 90 A point)
 $E \approx 1.24$ pu
 :::answer Regulation $\approx \ans{24\ \%}$, far below the EMF method''s 57 %.
+:::remember **MMF method: too low, optimistic.**
 ```
 
 **Why the MMF method is optimistic (gives too low a regulation).** Two reasons. First, it treats the **whole** short-circuit field current as armature reaction, though part of it really drives the **leakage reactance drop**, which is a voltage, not an mmf; it is then added at the wrong angle. Second, it adds field currents as if the iron were linear, then reads the total off the flat, saturated top of the OCC, which squashes the answer. Both make $E$ come out **too low**.
@@ -19186,6 +19676,7 @@ Now the regulation, step by step:
 Use the test machine above. The Potier triangle gave $\given{IX_l = 0.15\ \text{pu}}$ and $\given{F_a = 32.5\ \text{A}}$.
 :::given $V = 1.0$, $\mathbf I = 0.8 - j0.6$, $X_l = 0.15$, $F_a = 32.5$ A
 :::find regulation by the ZPF method
+:::idea The best of both: leakage as a voltage, armature reaction as ampere-turns.
 :::step $jX_l\mathbf I = j0.15(0.8 - j0.6)$
 $0.09 + j0.12$
 :::step $\mathbf E_r = 1 + 0.09 + j0.12$
@@ -19207,6 +19698,7 @@ $95.2$ A
 :::step Read the OCC at 95.2 A: between 1.24 (90 A) and 1.29 (100 A); $0.52$ of the way
 $1.24 + 0.52 \times 0.05 = 1.266$ pu
 :::answer Regulation $\approx \ans{27\ \%}$. It sits between the MMF answer (24 %) and the EMF answer (57 %), as theory says. Sense check of the triangle: on short circuit $E_r = 0.15$ pu needs $0.15 \div 0.02 = 7.5$ A, and $7.5 + 32.5 = 40$ A, exactly the SCC field ✓.
+:::remember **Potier: in between, nearest the truth.**
 ```
 
 ```remember
@@ -19257,6 +19749,7 @@ $\mathbf I_d$ is at right angles to $\mathbf E$, so $j\mathbf I_d$ (turned 90° 
 A salient-pole generator has $\given{X_d = 1.1\ \text{pu}}$, $\given{X_q = 0.7\ \text{pu}}$, $R_a = 0$. It delivers $\given{1.0\ \text{pu}}$ current at $\given{0.8\ \text{pf lagging}}$ at $\given{1.0\ \text{pu}}$ voltage. Find $E$.
 :::given $V = 1$, $\mathbf I = 0.8 - j0.6$, $X_d = 1.1$, $X_q = 0.7$
 :::find $E$
+:::idea First find the direction of E with X_q. Then along this direction add what the d axis has more.
 :::step $jX_q\mathbf I = j0.7(0.8 - j0.6)$
 $0.42 + j0.56$
 :::step $\mathbf E'' = 1 + 0.42 + j0.56$
@@ -19274,6 +19767,7 @@ $0.341$
 :::step $E = 1.526 + 0.341$
 $1.867$ pu
 :::answer $\ans{E \approx 1.87\ \text{pu},\ \delta \approx 21.5°}$. Treating it as a round rotor with $X_s = X_d = 1.1$ would give $|1 + j1.1(0.8 - j0.6)| = |1.66 + j0.88| = 1.88$ pu, close in size but with the wrong load angle.
+:::remember **E = |V + jX_qI| + I_d(X_d − X_q).**
 ```
 
 ```watchout
@@ -19299,11 +19793,13 @@ $$X_d = \frac{V_{max}}{I_{min}}, \qquad X_q = \frac{V_{min}}{I_{max}}$$
 In a slip test, per phase: $\given{V_{max} = 110\ \text{V}}$, $\given{V_{min} = 105\ \text{V}}$, $\given{I_{max} = 12\ \text{A}}$, $\given{I_{min} = 8\ \text{A}}$. Find $X_d$ and $X_q$.
 :::given $V_{max} = 110$, $V_{min} = 105$, $I_{max} = 12$, $I_{min} = 8$
 :::find $X_d$, $X_q$
+:::idea The rotor slips slowly past the field. When the pole is under it, flux is easy: large X, small current.
 :::step $\fx{X_d = V_{max}/I_{min}}$ (pole aligned: high reactance, least current)
 $110 \div 8 = 13.75\ \Omega$
 :::step $\fx{X_q = V_{min}/I_{max}}$
 $105 \div 12 = 8.75\ \Omega$
 :::answer $\ans{X_d = 13.75\ \Omega,\ X_q = 8.75\ \Omega}$. Sense check: $X_q/X_d = 0.64$, in the usual 0.6 to 0.7 range ✓.
+:::remember **X_d = V_max/I_min, X_q = V_min/I_max.**
 ```
 
 ## How the exam asks it
@@ -19567,6 +20063,7 @@ For the whole 3-phase machine: multiply by 3, or use line values directly: $P = 
 A generator on an infinite bus ($\given{V = 1.0\ \text{pu}}$) delivers $\given{I = 1.0\ \text{pu}}$ at $\given{0.8\ \text{pf lagging}}$. Its $\given{X_s = 1.2\ \text{pu}}$. Find $E$ and $\delta$, then check $P$ and $Q$ with the new formulas. (pu = per unit: each quantity as a fraction of its base value.)
 :::given $V = 1$, $I = 1$ at $\cos\phi = 0.8$ lag, $X_s = 1.2$
 :::find $E$, $\delta$
+:::idea Add the drop to V as arrows. The angle between E and V is what carries the power.
 :::step $\sin\phi$ for pf 0.8 (3-4-5 triangle)
 $0.6$
 :::step Current as parts $I\cos\phi$ and $I\sin\phi$ (lagging, so below $V$)
@@ -19584,6 +20081,7 @@ $1.970 \times 1 \times 0.488 \div 1.2 = 0.80$ pu
 :::step Check $Q = (EV\cos\delta - V^2)/X_s$, with $\cos29.2° = 0.873$
 $(1.970 \times 0.873 - 1) \div 1.2 = 0.720 \div 1.2 = 0.60$ pu
 :::answer $\ans{E = 1.97\ \text{pu},\ \delta = 29.2°}$. Both checks agree with the load: $P = VI\cos\phi = 0.8$ and $Q = VI\sin\phi = 0.6$.
+:::remember **P = EV sin δ/X.** Two ways, one answer.
 ```
 
 ## Maximum power and the steady-state stability limit
@@ -19608,6 +20106,7 @@ To raise $P_{max}$ (more stability margin): raise $E$ (more field current), rais
 A $\given{6.6\ \text{kV}}$, 3-phase alternator on an infinite bus has $\given{X_s = 8\ \Omega}$ per phase. Its excitation gives $\given{E = 8\ \text{kV}}$ (line). Find the maximum power it can deliver at this excitation, and the power at $\given{\delta = 30°}$.
 :::given $V_L = 6.6$ kV, $E_L = 8$ kV, $X_s = 8\ \Omega$
 :::find $P_{max}$; $P$ at 30°
+:::idea The most it can give is at 90°. With line kV the three phases are already in.
 :::step With line values: $\fx{P_{max} = E_LV_L/X_s}$
 $8 \times 6.6 \div 8$
 :::step Units: kV × kV ÷ Ω gives MW
@@ -19615,12 +20114,14 @@ $6.6$ MW
 :::step At 30°: $\fx{P = P_{max}\sin\delta}$
 $6.6 \times 0.5 = 3.3$ MW
 :::answer $\ans{P_{max} = 6.6\ \text{MW}}$ at $\delta = 90°$, and 3.3 MW at 30°. Trap: line values multiplied by 3 again would give 19.8 MW, which is wrong.
+:::remember **kV·kV/Ω = MW. Never × 3 again.**
 ```
 
 ```example Worked example 3: load angle and margin for a given output
 A generator delivers $\given{0.5\ \text{pu}}$ power with $\given{E = 1.5\ \text{pu}}$, $\given{V = 1.0\ \text{pu}}$ and $\given{X_s = 1.5\ \text{pu}}$. Find $\delta$, the margin to the stability limit, and the reactive power.
 :::given $P = 0.5$, $E = 1.5$, $V = 1$, $X_s = 1.5$
 :::find $\delta$, $P_{max}$, $Q$
+:::idea First the ceiling, then how high we are under it.
 :::step $\fx{P_{max} = EV/X_s}$
 $1.5 \times 1 \div 1.5 = 1.0$ pu
 :::step $\fx{\sin\delta = P/P_{max}}$
@@ -19630,6 +20131,7 @@ $30°$
 :::step $\fx{Q = (EV\cos\delta - V^2)/X_s}$, with $\cos30° = 0.866$
 $(1.5 \times 0.866 - 1) \div 1.5 = 0.299 \div 1.5 = 0.20$ pu
 :::answer $\ans{\delta = 30°}$; the machine can take twice its present load before it pulls out. $Q = +0.2$ pu: it also sends some reactive power out, because $E\cos\delta = 1.3 > V$.
+:::remember **sin δ = P/P_max. 30° = half load.**
 ```
 
 ## Generator or motor: the sign of δ
@@ -19684,6 +20186,7 @@ $$P = \frac{EV}{X_d}\sin\delta + \frac{V^2}{2}\left(\frac{1}{X_q} - \frac{1}{X_d
 A salient-pole generator has $\given{E = 1.5}$, $\given{V = 1.0}$, $\given{X_d = 1.0}$, $\given{X_q = 0.6}$ (all pu). Find the load angle of maximum power and $P_{max}$.
 :::given $E = 1.5$, $V = 1$, $X_d = 1$, $X_q = 0.6$
 :::find $\delta$ at the peak, $P_{max}$
+:::idea A salient rotor also pulls by its shape, with sin 2δ. That moves the peak below 90°.
 :::step Field-term size $a = EV/X_d$
 $1.5 \times 1 \div 1 = 1.5$
 :::step Reluctance-term size $b = \frac{V^2}{2}(1/X_q - 1/X_d)$
@@ -19699,6 +20202,7 @@ $70.1°$
 :::step $P_{max} = 1.5\sin70.1° + 0.333\sin140.2°$
 $1.5 \times 0.940 + 0.333 \times 0.640 = 1.410 + 0.213 = 1.62$ pu
 :::answer $\ans{\delta \approx 70°,\ P_{max} \approx 1.62\ \text{pu}}$. Sense check: the peak is between 45° and 90°, and it is higher than the field term''s 1.5 pu alone.
+:::remember **P = EV/X_d sin δ + V²/2(1/X_q − 1/X_d) sin 2δ.**
 ```
 
 ```watchout
@@ -19749,6 +20253,7 @@ The tip of $E$ moves along an arc (its length is fixed). As $\delta$ grows, the 
 A motor has $\given{V = 1.0}$, $\given{E = 1.2}$ (fixed field) and $\given{X_s = 0.8}$, all pu. Find $\delta$ and the current at a load of $\given{0.3\ \text{pu}}$ and at $\given{1.2\ \text{pu}}$.
 :::given $V = 1$, $E = 1.2$, $X_s = 0.8$
 :::find $\delta$ and $I$ at both loads
+:::idea More load, larger angle, longer gap between the arrow tips, more current.
 :::step $\fx{P_{max} = EV/X_s}$
 $1.2 \times 1 \div 0.8 = 1.5$ pu
 :::step Light load: $\sin\delta = 0.3 \div 1.5$
@@ -19764,12 +20269,14 @@ $\sqrt{1 + 1.44 - 1.44} = \sqrt{1.0} = 1.0$
 :::step $I$
 $1.0 \div 0.8 = 1.25$ pu
 :::answer $\ans{\delta: 11.5° \to 53.1°;\ I: 0.37 \to 1.25\ \text{pu}}$. Notice in the figure: at light load the current **leads** ($E\cos\delta = 1.18 > V$), at heavy load it **lags** ($E\cos\delta = 0.72 < V$). At fixed field, adding load pulls the power factor towards lagging.
+:::remember **I = |V − E|/X.** Under light load this motor even leads.
 ```
 
 ```example Worked example 6: motor at unity power factor
 A star-connected cylindrical-rotor motor works from a $\given{3.3\ \text{kV}}$ grid with $\given{X_s = 5\ \Omega}$ per phase. It draws current at unity power factor with load angle $\given{20°}$. Find the power input.
 :::given $V_L = 3.3$ kV, $X_s = 5\ \Omega$, upf, $\delta = 20°$
 :::find $P$
+:::idea At unity pf V, the drop and E make a right triangle. The angle δ gives the drop straight away.
 :::step Phase voltage
 $3300 \div 1.732 = 1905.3$ V
 :::step At unity pf, $I$ is along $V$, so the drop $X_sI$ is at right angles to $V$. $V$, $X_sI$ and $E$ make a right triangle with $\delta$ opposite $X_sI$: $\fx{X_sI = V\tan\delta}$, with $\tan20° = 0.364$
@@ -19779,12 +20286,14 @@ $693.5 \div 5 = 138.7$ A
 :::step $\fx{P = 3V_{ph}I\cos\phi}$ with $\cos\phi = 1$
 $3 \times 1905.3 \times 138.7 = 792\,800$ W
 :::answer $\ans{\approx 793\ \text{kW}}$. Check: $E = V/\cos20° = 2027.6$ V, and $3EV\sin\delta/X_s = 3 \times 2027.6 \times 1905.3 \times 0.342 \div 5 = 792.7$ kW ✓.
+:::remember **IX = V tan δ.**
 ```
 
 ```example Worked example 7: load angle given in mechanical degrees
 A $\given{6.6\ \text{kV}}$, $\given{6\text{-pole}}$, star-connected synchronous motor has $E = V$ and in phase at no load. Under load the $E$ phasor swings back by $\given{1.5°\ \text{mechanical}}$. With $\given{X_s = 4\ \Omega}$ per phase, find the armature current.
 :::given $V_L = 6.6$ kV, $P = 6$, swing 1.5° mech, $X_s = 4\ \Omega$
 :::find $I$
+:::idea The angle on the shaft is not the electrical angle: each pole pair counts.
 :::step Electrical angle $\fx{= (P/2) \times \text{mechanical}}$
 $3 \times 1.5° = 4.5°$
 :::step Phase voltage
@@ -19794,6 +20303,7 @@ $2 \times 3810.5 \times 0.03926 = 299.2$ V
 :::step $\fx{I = |V - E|/X_s}$
 $299.2 \div 4 = 74.8$ A
 :::answer $\ans{\approx 74.8\ \text{A}}$. The trap is forgetting to turn mechanical degrees into electrical: using 1.5° gives about one third of this.
+:::remember **δ_e = P/2 · δ_m. Gap = 2V sin(δ/2).**
 ```
 
 ```remember
@@ -20101,6 +20611,7 @@ Follow the three colours:
 A generator sends $\given{P = 0.8\ \text{pu}}$ to an infinite bus ($\given{V = 1.0\ \text{pu}}$) through $\given{X_s = 1.0\ \text{pu}}$. Find $\delta$, $Q$, the current and the power factor for $\given{E = 1.0}$, $\given{E = 1.28}$ and $\given{E = 1.6\ \text{pu}}$.
 :::given $P = 0.8$, $V = 1$, $X_s = 1$; three values of $E$
 :::find $\delta$, $Q$, $I$, pf for each
+:::idea The power is fixed by the turbine, so E·sin δ stays. More field only makes the arrow longer and changes Q.
 :::step Fixed height: $\fx{E\sin\delta = PX_s/V}$
 $0.8 \times 1 \div 1 = 0.8$
 :::step **E = 1.0:** $\sin\delta = 0.8 \div 1.0 = 0.8$
@@ -20122,6 +20633,7 @@ $1 \times (1.386 - 1) = +0.386$ pu (sent out)
 :::step $I = \sqrt{0.64 + 0.149}$
 $\sqrt{0.789} = 0.888$ pu, pf $= 0.8 \div 0.888 = 0.90$ lagging
 :::answer $\ans{\delta: 53° \to 39° \to 30°;\ I: 0.89 \to 0.80 \to 0.89;\ \text{pf: leading} \to 1 \to \text{lagging}}$. The power stayed 0.8 pu all the time. Raising the field from the unity-pf point makes the current **rise**, the pf **lagging** and $\delta$ **smaller**.
+:::remember **Field → Q. Turbine → P.**
 ```
 
 ## The motor: same knob, opposite current
@@ -20157,6 +20669,7 @@ $$\fx{I_2 = I_1\,\frac{\cos\phi_1}{\cos\phi_2}}$$
 A synchronous motor draws $\given{150\ \text{A}}$ at $\given{0.8\ \text{pf lagging}}$. The field is raised, with the same load and voltage, first until the pf is $\given{unity}$ and then until it is $\given{0.6\ \text{leading}}$. Find the line current each time.
 :::given $I_1 = 150$ A, $\cos\phi_1 = 0.8$; then $\cos\phi = 1$, then $0.6$
 :::find the two new currents
+:::idea The working part of the current stays, 120 A. The reactive part comes and goes.
 :::step Working current, fixed: $\fx{I\cos\phi}$
 $150 \times 0.8 = 120$ A
 :::step At unity pf
@@ -20164,6 +20677,7 @@ $I = 120 \div 1 = 120$ A
 :::step At 0.6 leading
 $I = 120 \div 0.6 = 200$ A
 :::answer $\ans{120\ \text{A, then}\ 200\ \text{A}}$. The current first falls (to its least value at unity pf) and then rises again: the shape of a **V**.
+:::remember **I cos φ constant. Least current at unity.**
 ```
 
 ## V-curves
@@ -20180,6 +20694,7 @@ The two parts are at right angles, so $I = \sqrt{(I\cos\phi)^2 + (I\sin\phi)^2}$
 A motor has $\given{V = 1}$, $\given{X_s = 1}$ and carries $\given{P = 0.5\ \text{pu}}$. Find the current and pf for $\given{E = 0.7}$, $\given{E = 1.118}$ and $\given{E = 1.5\ \text{pu}}$.
 :::given $V = 1$, $X_s = 1$, $P = 0.5$
 :::find $I$ and pf at three values of $E$
+:::idea Weak field: takes reactive current. Strong field: gives it. In between is the lowest point.
 :::step Working current $P/V$ and fixed height $E\sin\delta = PX_s/V$
 $0.5$ and $0.5$
 :::step **E = 0.7:** $E\cos\delta = \sqrt{E^2 - 0.5^2}$
@@ -20195,6 +20710,7 @@ $\sqrt{2.0} = 1.414$, reactive part $+0.414$ (leading)
 :::step $I = \sqrt{0.25 + 0.171}$
 $\sqrt{0.421} = 0.649$, pf $= 0.5 \div 0.649 = 0.77$ leading
 :::answer $\ans{I = 0.71,\ 0.50,\ 0.65\ \text{pu}}$: down, then up. A V, with its lowest point at unity pf.
+:::remember **V-curve: bottom at pf 1.**
 ```
 
 ![Building the V-curve: a fixed working part and a reactive part that passes through zero; the power factor makes an inverted V](fig:em9-v-derive)
@@ -20239,6 +20755,7 @@ Why "nearly 90° leading"? With no shaft load, the only real power it takes is i
 A factory takes $\given{800\ \text{kW}}$ at $\given{0.8\ \text{pf lagging}}$. A synchronous condenser is to raise the pf to $\given{0.95\ \text{lagging}}$. Find the leading kVAr it must supply (ignore its losses).
 :::given $P = 800$ kW, $\cos\phi_1 = 0.8$, $\cos\phi_2 = 0.95$
 :::find condenser kVAr
+:::idea How much reactive power now, how much is allowed, and the machine gives the difference.
 :::step Present reactive power $\fx{Q_1 = P\tan\phi_1}$; $\tan\phi_1 = 0.6 \div 0.8 = 0.75$
 $800 \times 0.75 = 600$ kVAr
 :::step Target $\fx{Q_2 = P\tan\phi_2}$; $\sin\phi_2 = \sqrt{1 - 0.9025} = 0.312$, so $\tan\phi_2 = 0.312 \div 0.95 = 0.329$
@@ -20246,12 +20763,14 @@ $800 \times 0.329 = 263$ kVAr
 :::step Condenser supplies the difference
 $600 - 263 = 337$ kVAr
 :::answer $\ans{\approx 337\ \text{kVAr}}$ leading. Sense check: the kVA drawn falls from $800 \div 0.8 = 1000$ to $800 \div 0.95 = 842$, so the line current falls by about 16 %.
+:::remember **Q_c = P(tan φ₁ − tan φ₂).**
 ```
 
 ```example Worked example 5: a synchronous motor that also corrects the pf
 A factory takes $\given{600\ \text{kW}}$ at $\given{0.75\ \text{pf lagging}}$. A new $\given{200\ \text{kW}}$ synchronous motor (losses ignored) is added, and its field is set so that the whole factory works at $\given{0.95\ \text{pf lagging}}$. Find the kVAr the motor must supply and its own power factor.
 :::given old load 600 kW at 0.75 lag; motor 200 kW; target 0.95 lag
 :::find motor kVAr and pf
+:::idea The motor also adds real power. So work out the total kW first, then the allowed kVAr.
 :::step Old reactive power; $\tan\phi = \sqrt{1 - 0.5625} \div 0.75 = 0.661 \div 0.75 = 0.882$
 $600 \times 0.882 = 529$ kVAr
 :::step New total real power
@@ -20265,6 +20784,7 @@ $\sqrt{40000 + 70756} = \sqrt{110756} = 333$ kVA
 :::step Motor pf
 $200 \div 333 = 0.60$ leading
 :::answer $\ans{266\ \text{kVAr},\ \text{pf} \approx 0.6\ \text{leading}}$. One machine does useful work and corrects the pf at the same time; it must be rated for 333 kVA, not 200.
+:::remember **An overexcited motor works and corrects.**
 ```
 
 ## Connecting a generator to the grid: synchronising
@@ -20284,6 +20804,7 @@ When the breaker closes, the incoming generator''s voltage and the grid''s volta
 An $\given{11\ \text{kV}}$ generator, with voltage and frequency already matched, is switched on while it is still $\given{10°}$ out of phase with the grid. The reactance in the path at that first instant is $\given{2\ \Omega}$ per phase. Find the current that rushes in.
 :::given $V_L = 11$ kV, $\theta = 10°$, $X = 2\ \Omega$
 :::find the inrush current
+:::idea Equal voltages, but 10° apart: the small gap between the tips meets only the machine''s small reactance.
 :::step Phase voltage
 $11000 \div 1.732 = 6351$ V
 :::step Difference $\fx{= 2V\sin(\theta/2)}$, with $\sin5° = 0.0872$
@@ -20291,6 +20812,7 @@ $2 \times 6351 \times 0.0872 = 1107.6$ V
 :::step Current $\fx{= \text{difference}/X}$
 $1107.6 \div 2 = 553.8$ A
 :::answer $\ans{\approx 554\ \text{A}}$ in each phase, at the instant of closing, from a mistake of only 10°. Sense check: 10° is small, so the difference is only about 17 % of $V$, yet across a small reactance it still drives hundreds of amperes.
+:::remember **2V sin(θ/2)/X. Close at 0°.**
 ```
 
 ### The dark-lamp method
@@ -20310,11 +20832,13 @@ In the **bright-lamp** (two-bright-one-dark) method, one lamp is connected strai
 The grid is at $\given{50.0\ \text{Hz}}$ and the incoming machine is running at $\given{50.25\ \text{Hz}}$. How often do the lamps go dark?
 :::given $f_{grid} = 50.0$ Hz, $f_{gen} = 50.25$ Hz
 :::find the time from one dark moment to the next
+:::idea The faster machine overtakes the grid. Each overtaking is one bright and dark round of the lamps.
 :::step The machine voltage gains on the bus voltage by the frequency difference
 $50.25 - 50.0 = 0.25$ turns per second
 :::step One dark moment per turn, so time between dark moments
 $1 \div 0.25 = 4$ s
 :::answer $\ans{\text{once every 4 seconds}}$. Slow enough to close by hand. A difference of 2 Hz would give 2 dark moments every second: far too fast to catch.
+:::remember **1/Δf seconds.**
 ```
 
 **The synchroscope.** Today a **synchroscope** does the lamps'' job better. Its pointer turns at the frequency difference: one way ("fast") if the machine is fast, the other way ("slow") if it is slow, and it points straight up ("12 o''clock") when the two voltages are in phase. Voltmeters on both sides check that the voltages are equal.
@@ -20350,6 +20874,7 @@ When several generators feed the same grid, who carries how much? The answer fol
 A $\given{100\ \text{MW}}$ generator has a governor droop of $\given{4\ \%}$, and a $\given{200\ \text{MW}}$ generator has $\given{5\ \%}$. The grid frequency falls from $\given{50}$ to $\given{49.8\ \text{Hz}}$. How much extra power does each pick up?
 :::given 100 MW at 4 %, 200 MW at 5 %, $\Delta f = 0.2$ Hz
 :::find $\Delta P$ for each
+:::idea Droop says at how much frequency drop the machine gives its full rating. So take the share of it.
 :::step Frequency change as a fraction of rated
 $0.2 \div 50 = 0.004$
 :::step Machine 1: fraction of its rating picked up
@@ -20361,6 +20886,7 @@ $0.004 \div 0.05 = 0.08$
 :::step Times its rating
 $0.08 \times 200 = 16$ MW
 :::answer $\ans{10\ \text{MW and}\ 16\ \text{MW}}$, 26 MW in all. Per MW of rating, the 4 % machine responds more (10 % against 8 %).
+:::remember **ΔP = (Δf/f)/droop × rating.**
 ```
 
 ## Hunting

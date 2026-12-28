@@ -44,6 +44,7 @@ The turbine input jumps from $P_{m0}$ to $P_{m1}$. The rotor was resting at $\de
 A machine with $\given{P_{max} = 2\ \text{pu}}$ sends $\given{0.5\ \text{pu}}$. The input is suddenly raised to $\given{1.0\ \text{pu}}$. Find how far the rotor swings and whether it stays in step.
 :::given $P_{max} = 2$, $P_m$: 0.5 → 1.0 pu
 :::find the farthest angle $\delta_2$
+:::idea Going up to the new angle the rotor gathers speed (A₁); beyond it brakes (A₂). It turns back when both areas are equal.
 :::step Old angle $\sin\delta_0 = 0.5/2$
 $\delta_0 = 14.48^\circ$ (0.2527 rad)
 :::step New balance $\sin\delta_1 = 1/2$
@@ -55,6 +56,7 @@ $\delta_2 \approx 46.4^\circ$
 :::step Compare with the limit $\delta_{max} = 180^\circ - 30^\circ$
 $46.4^\circ$ is far below $150^\circ$
 :::answer $\ans{\text{stable}}$: the rotor rocks between 14.5° and 46.4° and settles at 30°
+:::remember **Overshoots, but turns before 180° − δ₁: stable.**
 ```
 
 Notice the overshoot: the rotor swings about as far past 30° as it started below it. A step that looks safe for the new steady point can still throw the rotor beyond 90° on the way.
@@ -63,6 +65,7 @@ Notice the overshoot: the rotor swings about as far past 30° as it started belo
 A machine on an infinite bus runs at no load ($\given{\delta_0 = 0}$), $P_e = P_{max}\sin\delta$. Find the largest sudden step of $P_m$ that keeps it stable.
 :::given $\delta_0 = 0$, $P_m = P_{max}\sin\delta_1$
 :::find the largest $P_m$
+:::idea A sudden load makes the rotor overshoot, so one cannot go up to the peak.
 :::step At the limit the swing just reaches $\delta_{max} = \pi - \delta_1$ with $A_1 = A_2$, so the whole area from 0 to $\delta_{max}$ cancels:
 $P_m\,\delta_{max} = \int_0^{\delta_{max}}P_{max}\sin\delta\,d\delta = P_{max}(1 - \cos\delta_{max})$
 :::step Put $P_m = P_{max}\sin\delta_1$ and $\delta_{max} = \pi - \delta_1$
@@ -72,6 +75,7 @@ $\delta_1 \approx 46.4^\circ$
 :::step $P_m = P_{max}\sin46.4^\circ$
 $0.724P_{max}$
 :::answer $\ans{\text{about } 72\%\text{ of } P_{max}}$, less than the steady-state limit
+:::remember **Sudden step from zero: 72 % of P_max.**
 ```
 
 ## A fault, and the race against the breaker
@@ -107,6 +111,7 @@ $$t_{cr} = \sqrt{\frac{4H(\delta_{cr} - \delta_0)}{\omega_sP_m}}$$
 A $\given{50\ \text{Hz}}$ generator with $\given{H = 5\ \text{s}}$ sends $\given{1\ \text{pu}}$ over a link with $\given{P_{max} = 2\ \text{pu}}$. A three-phase fault at its terminals stops all power transfer until cleared; the link is the same afterwards. Find the critical clearing angle and time.
 :::given $P_m = 1$, $P_{max} = 2$ pu, $H = 5$ s, $f = 50$ Hz
 :::find $\delta_{cr}$ and $t_{cr}$
+:::idea During the fault it only speeds up. The brakes after clearing must just suffice.
 :::step $\sin\delta_0 = 1/2$
 $\delta_0 = 30^\circ = 0.5236$ rad
 :::step $\fx{\cos\delta_{cr} = (\pi - 2\delta_0)\sin\delta_0 - \cos\delta_0} = (2.0944)(0.5) - 0.8660$
@@ -118,6 +123,7 @@ $2.0945 - 1.2294 = 0.865$ (equal, as it should be)
 :::step $\fx{t_{cr} = \sqrt{4H(\delta_{cr} - \delta_0)/\omega_sP_m}} = \sqrt{4\times5\times0.865/314.16}$
 $\sqrt{0.0551} = 0.235$ s
 :::answer $\ans{\delta_{cr} = 79.6^\circ,\ t_{cr} \approx 0.235\ \text{s}}$ (about 12 cycles)
+:::remember **cos δ_cr = (π − 2δ₀) sin δ₀ − cos δ₀. Radians!**
 ```
 
 ![During the fault the angle runs away faster and faster; it reaches 79.6° at 0.235 s](fig:c-ps12-clock)
@@ -140,6 +146,7 @@ with $\delta_{max} = 180^\circ - \sin^{-1}(P_m/P_3)$. Put $P_2 = 0$ and $P_3 = P
 Before the fault $\given{P_{max} = 2}$ and $\given{P_m = 1}$ pu. During the fault the link can carry $\given{P_2 = 0.5\sin\delta}$. The faulted line is then tripped, leaving $\given{P_3 = 1.5\sin\delta}$. Find the critical clearing angle.
 :::given $P_m = 1$, $\delta_0 = 30^\circ$, $P_2 = 0.5$, $P_3 = 1.5$
 :::find $\delta_{cr}$
+:::idea Three curves: before, during, after. Take each for its part of the way.
 :::step Post-fault limit $\delta_{max} = 180^\circ - \sin^{-1}(1/1.5)$
 $180^\circ - 41.81^\circ = 138.19^\circ$ (2.4119 rad)
 :::step Numerator $1\times(2.4119 - 0.5236) + 1.5\cos138.19^\circ - 0.5\cos30^\circ$
@@ -147,6 +154,7 @@ $1.8883 - 1.1180 - 0.4330 = 0.3372$
 :::step Divide by $P_3 - P_2 = 1.0$
 $\cos\delta_{cr} = 0.3372$
 :::answer $\ans{\delta_{cr} \approx 70.3^\circ}$
+:::remember **cos δ_cr = (P_m(δ_max − δ₀) + P₃cos δ_max − P₂cos δ₀)/(P₃ − P₂).**
 ```
 
 Compare with 79.6° for the same machine with the line intact after the fault. Losing a line lowers the post-fault curve, shrinks the room for $A_2$, and so the breaker must act earlier even though some power gets out during the fault.

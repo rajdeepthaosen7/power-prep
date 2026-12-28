@@ -74,6 +74,7 @@ Same for discrete signals with $n$ in place of $t$.
 Find the even and odd parts of $u(t)$, which is 1 for $t > 0$ and 0 for $t < 0$.
 :::given $x(t) = u(t)$
 :::find $x_e(t)$ and $x_o(t)$
+:::idea Lay the mirror image next to the signal. Half the sum is even, half the difference odd.
 :::step Write $x(-t)$. For $t > 0$, $-t$ is negative, so $u(-t) = 0$; for $t < 0$, $u(-t) = 1$.
 $t > 0$: $x(t) = 1$, $x(-t) = 0$
 $t < 0$: $x(t) = 0$, $x(-t) = 1$
@@ -85,6 +86,7 @@ $t > 0$: $(1 - 0)/2 = +1/2$
 $t < 0$: $(0 - 1)/2 = -1/2$
 :::answer $\ans{x_e(t) = \tfrac12}$ for all $t$, and $\ans{x_o(t) = \tfrac12\,\text{sgn}(t)}$ (+½ for $t > 0$, −½ for $t < 0$).
 **Check:** $x_e + x_o = \tfrac12 + \tfrac12 = 1$ for $t > 0$ and $\tfrac12 - \tfrac12 = 0$ for $t < 0$, which is $u(t)$ again.
+:::remember **x_e = (x(t) + x(−t))/2.**
 ```
 
 ![Splitting the unit step u(t) into its even part (a constant 1/2) and its odd part (1/2 sgn t)](fig:sg1-even-odd-step)
@@ -97,6 +99,7 @@ The same recipe works for a one-sided exponential. The picture shows how the mir
 Find the even and odd parts of $x(t) = \given{4}e^{-3t}u(t)$.
 :::given $x(t) = 4e^{-3t}$ for $t > 0$, zero for $t < 0$
 :::find $x_e(t)$, $x_o(t)$
+:::idea Half of the height goes to each side; the odd part turns the left one over.
 :::step Mirror image: replace $t$ by $-t$.
 $x(-t) = 4e^{3t}u(-t)$: equal to $4e^{3t}$ for $t < 0$, zero for $t > 0$
 :::step Even part for $t > 0$ (only $x(t)$ is there). $\fx{(x(t) + x(-t))/2}$
@@ -109,6 +112,7 @@ $x_e(t) = 2e^{-3|t|}$
 $t > 0$: $+2e^{-3t}$; $t < 0$: $-2e^{3t}$
 :::answer $\ans{x_e = 2e^{-3|t|},\ x_o = 2\,\text{sgn}(t)\,e^{-3|t|}}$
 **Check at $t = 0.1$:** $x_e + x_o = 2e^{-0.3} + 2e^{-0.3} = 4e^{-0.3} = x(0.1)$ ✓. At $t = -0.1$: $2e^{-0.3} - 2e^{-0.3} = 0 = x(-0.1)$ ✓.
+:::remember **e^(−a|t|).** Even + odd = the signal.
 ```
 
 ### Products and areas of even and odd signals
@@ -138,6 +142,7 @@ The left half of an odd signal is the right half turned upside down. So the left
 Find $\displaystyle\int_{-3}^{3} (t^5 + 2t\cos t + 6)\,dt$.
 :::given range $-3$ to $3$ (symmetric)
 :::find the integral
+:::idea An odd curve has as much area below as above.
 :::step $t^5$: odd power, so odd. Area 0.
 $0$
 :::step $2t\cos t$: $t$ is odd, $\cos t$ is even; odd × even = odd. Area 0.
@@ -146,6 +151,7 @@ $0$
 $6 \times (3 - (-3)) = 6 \times 6 = 36$
 :::answer $\ans{36}$
 No integration was needed for the first two terms. Sense check: only the flat part 6 can leave any net area ✓.
+:::remember **∫ of odd over −a to a = 0. Odd × even = odd.**
 ```
 
 ## Periodic signals
@@ -205,6 +211,7 @@ The ratio of the periods must be a ratio of two whole numbers, a **rational** nu
 Is $x(t) = \cos 2t + \cos 3t + \cos 5t$ periodic? If so, find its fundamental period.
 :::given $\omega_1 = 2$, $\omega_2 = 3$, $\omega_3 = 5$ rad/s
 :::find whether periodic, and $T_0$
+:::idea When do all three stand again at the start? At the greatest common step.
 :::step Check the ratios.
 $\omega_1/\omega_2 = 2/3$, rational
 $\omega_1/\omega_3 = 2/5$, rational
@@ -216,12 +223,14 @@ $\omega_0 = 1$ rad/s
 $T_0 = 2\pi/1 = 2\pi$ s
 :::answer $\ans{\text{periodic},\ T_0 = 2\pi\ \text{s}}$
 **Check with periods:** $T_1 = \pi$, $T_2 = 2\pi/3$, $T_3 = 2\pi/5$. In $2\pi$ seconds they complete 2, 3 and 5 whole cycles. ✓
+:::remember **ω₀ = HCF, T = 2π/ω₀.**
 ```
 
 ```example A sine plus a cosine, by the LCM of periods
 Find the fundamental period of $x(t) = \sin 6t + \cos 9t$.
 :::given $\omega_1 = 6$, $\omega_2 = 9$ rad/s
 :::find $T_0$
+:::idea By the periods it is the least common multiple.
 :::step Periods. $\fx{T = 2\pi/\omega}$
 $T_1 = 2\pi/6 = \pi/3$
 $T_2 = 2\pi/9$
@@ -233,17 +242,20 @@ $2 \times \pi/3 = 2\pi/3$ and $3 \times 2\pi/9 = 2\pi/3$, equal
 $\text{HCF}(6, 9) = 3$, so $T_0 = 2\pi/3$
 :::answer $\ans{T_0 = 2\pi/3\ \text{s}}$
 Sense check: in $2\pi/3$ s the sine turns $6 \times 2\pi/3 = 4\pi$ (2 cycles) and the cosine $9 \times 2\pi/3 = 6\pi$ (3 cycles) ✓. Note that "sin" or "cos" makes no difference to the period.
+:::remember **LCM of the periods = 2π/HCF of ω.**
 ```
 
 ```example Worked example 3: a sum that never repeats
 Is $x(t) = \cos t + \cos(\sqrt{2}\,t)$ periodic?
 :::given $\omega_1 = 1$, $\omega_2 = \sqrt{2}$
 :::find whether periodic
+:::idea If the ratio is not a fraction, they never meet again.
 :::step Ratio of the frequencies.
 $\omega_2/\omega_1 = \sqrt{2} = 1.41421...$
 $\sqrt{2}$ cannot be written as a ratio of two whole numbers (it is irrational)
 :::answer $\ans{\text{not periodic}}$
 The two cosines never come back into step at the same time.
+:::remember **Irrational ratio → not periodic.**
 ```
 
 The same trap hides in $\cos 2t + \sin \pi t$: the ratio $\pi/2$ has a $\pi$ on top and none below, so it is irrational, and the sum is **not periodic**. A $\pi$ must appear in **every** frequency or in **none** of them.
@@ -280,12 +292,14 @@ For $\cos(\pi n/6)$ in the picture: $\Omega_0/2\pi = (\pi/6)/(2\pi) = 1/12$, so 
 Find the fundamental period of $x[n] = \cos\left(\dfrac{3\pi n}{8}\right)$.
 :::given $\Omega_0 = \given{3\pi/8}$ rad per sample
 :::find $N_0$
+:::idea In discrete time the turn must fit into whole samples.
 :::step Divide by $2\pi$. $\fx{\Omega_0/2\pi}$
 $\dfrac{3\pi/8}{2\pi} = \dfrac{3}{8 \times 2} = \dfrac{3}{16}$
 :::step Lowest terms: 3 and 16 have no common factor, so $m = 3$, $N = 16$.
 $N_0 = 16$
 :::answer $\ans{N_0 = 16\ \text{samples}}$
 **Check:** after 16 samples the angle grows by $16 \times 3\pi/8 = 6\pi$, which is 3 whole turns. ✓
+:::remember **Ω/2π = m/N in lowest terms → N.**
 ```
 
 Notice that the continuous cosine $\cos(3\pi t/8)$ would have period $2\pi/(3\pi/8) = 16/3 \approx 5.33$ s. The discrete one cannot stop at 5.33 samples; it waits until 16 samples, where three continuous periods fit exactly ($3 \times 16/3 = 16$).

@@ -70,12 +70,14 @@ The name "passive" comes from passive elements (resistors), which always absorb.
 A $\given{12\ \text{V}}$ battery has $\given{3\ \text{A}}$ entering its + terminal (a charger is pushing current into it).
 :::find
 The power absorbed by the battery.
+:::idea Ask only one thing: at which end does the current go in? Into + means the element **takes** energy, like a phone on its charger.
 :::step Current enters the + end, so absorbed power $= +vi$
 $p = +12\times3$
 :::step Multiply
 $p = +36$ W
 :::answer
 $\ans{p_{\text{abs}} = +36\ \text{W}}$: the battery **takes in** 36 W (stored as chemical energy).
+:::remember **In at +: takes.**
 ```
 
 ```example The same battery driving a load
@@ -83,6 +85,7 @@ $\ans{p_{\text{abs}} = +36\ \text{W}}$: the battery **takes in** 36 W (stored as
 The same $\given{12\ \text{V}}$ battery now has $\given{3\ \text{A}}$ leaving its + terminal.
 :::find
 The power absorbed and the power delivered.
+:::idea Now the current comes **out** of +: the battery pushes and gives energy away. The number is the same, only the sign turns.
 :::step Current leaves the + end, so it enters the − end: absorbed $= -vi$
 $p_{\text{abs}} = -12\times3$
 :::step Multiply
@@ -91,6 +94,7 @@ $p_{\text{abs}} = -36$ W
 $p_{\text{del}} = +36$ W
 :::answer
 $\ans{\text{absorbs } -36\ \text{W, i.e. delivers } 36\ \text{W}}$. Same battery, same 12 V and 3 A: only the direction of the current changed the answer.
+:::remember **Out at +: gives. Absorbs −36 W = gives 36 W.**
 ```
 
 ```example An unknown element
@@ -98,12 +102,14 @@ $\ans{\text{absorbs } -36\ \text{W, i.e. delivers } 36\ \text{W}}$. Same battery
 An element has $\given{v = 8\ \text{V}}$ with + at the top. A current of $\given{2\ \text{A}}$ flows **upward** through it (it enters at the bottom).
 :::find
 Is it a load or a source? How much power?
+:::idea Do not look at the kind of element, look at the arrow. Inside, the current climbs from − to +: uphill. Only a source can push uphill.
 :::step The bottom is the − end, so the current enters the − end: absorbed $= -vi$
 $p_{\text{abs}} = -8\times2$
 :::step Multiply
 $p_{\text{abs}} = -16$ W
 :::answer
 $\ans{\text{It delivers } 16\ \text{W}}$: it is acting as a **source**. Sense check: inside it, the current is pushed from − (low) to + (high), i.e. uphill. Only a source can do that ✓.
+:::remember **Uphill inside: source.**
 ```
 
 ```example Negative numbers in the data
@@ -111,12 +117,14 @@ $\ans{\text{It delivers } 16\ \text{W}}$: it is acting as a **source**. Sense ch
 An element is marked $v = \given{-5\ \text{V}}$ (+ at the top) and $i = \given{3\ \text{A}}$ with the arrow entering the top.
 :::find
 The power absorbed.
+:::idea The marks on the drawing are only names. Use the rule with the marks as drawn and let the minus sign do its own work.
 :::step Arrow enters the + end, so absorbed $= +vi$; put in the signed values
 $p = (-5)\times3$
 :::step Multiply
 $p = -15$ W
 :::answer
 $\ans{p_{\text{abs}} = -15\ \text{W}}$: it delivers 15 W. The minus sign in $v$ means the bottom is really 5 V higher; the real current goes into the real − end. Use the rule with the **marked** signs and let the numbers carry their own signs.
+:::remember **Never turn a mark and a sign at once.**
 ```
 
 ```watchout
@@ -141,6 +149,7 @@ This is also called **Tellegen's balance**. It is a powerful check: after solvin
 A $\given{10\ \text{V}}$ source drives $\given{2\ \text{A}}$ through a $5\ \Omega$ resistor (see the figure above).
 :::find
 The absorbed power of each element, and the sum.
+:::idea Energy cannot vanish. What the source gives must turn up in the resistor, so all absorbed powers add up to zero.
 :::step Source: the current leaves its + end, so absorbed $= -vi$
 $-10\times2 = -20$ W
 :::step Resistor: the current enters its + end (the end joined to the source's +), so absorbed $= +vi$
@@ -149,6 +158,7 @@ $+10\times2 = +20$ W
 $-20 + 20 = 0$
 :::answer
 $\ans{\sum p_{\text{abs}} = 0}$ ✓. The source delivers 20 W and the resistor turns 20 W into heat.
+:::remember **Sum of all powers = 0: the best check of any circuit.**
 ```
 
 If you are given only **part** of a circuit (a few elements), the sum of their absorbed powers need **not** be zero. The rest of the circuit can give power to that part or take power from it.
@@ -158,6 +168,7 @@ If you are given only **part** of a circuit (a few elements), the sum of their a
 A current of $\given{5\ \text{A}}$ flows left to right along a chain of three elements: (1) a 50 V element, the current entering its + end; (2) a 30 V element, the current entering its − end; (3) a 20 V element, the current entering its + end.
 :::find
 The total power absorbed by the three.
+:::idea Take each element alone: in at + gives plus, in at − gives minus. Then add. As this is only a part of a circuit, the sum need not be zero.
 :::step Element 1: enters + ⇒ $+vi$
 $+50\times5 = +250$ W
 :::step Element 2: enters − ⇒ $-vi$
@@ -168,6 +179,7 @@ $+20\times5 = +100$ W
 $250 - 150 + 100 = 200$ W
 :::answer
 $\ans{200\ \text{W absorbed}}$ by these three together. The total is not zero, and that is fine: the rest of the circuit supplies these 200 W.
+:::remember **Zero only for the whole circuit.**
 ```
 
 ## Energy
@@ -188,6 +200,7 @@ $$1\ \text{kWh} = 1000\ \text{W}\times3600\ \text{s} = 3.6\times10^6\ \text{J} =
 The power into a device rises in a straight line from 0 to $\given{60\ \text{W}}$ in the first 10 s, then stays at 60 W until $t = 30$ s (figure above).
 :::find
 The energy taken in 30 s.
+:::idea Energy is the area under the power graph. Cut it into shapes you know: a triangle, then a rectangle.
 :::step Triangle from 0 to 10 s: $\tfrac12\times\text{base}\times\text{height}$
 $\tfrac12\times10\times60 = 300$ J
 :::step Width of the flat part
@@ -198,6 +211,7 @@ $60\times20 = 1200$ J
 $300 + 1200 = 1500$ J
 :::answer
 $\ans{w = 1500\ \text{J} = 1.5\ \text{kJ}}$. Sense check: had it been 60 W for the full 30 s we would get 1800 J; the slow start saves half of the first $60\times10 = 600$ J, i.e. 300 J, and $1800 - 300 = 1500$ ✓.
+:::remember **Area under p = energy.**
 ```
 
 ```example Finding the voltage from heat produced
@@ -205,12 +219,14 @@ $\ans{w = 1500\ \text{J} = 1.5\ \text{kJ}}$. Sense check: had it been 60 W for t
 A constant current of $\given{3\ \text{A}}$ flows for $\given{20\ \text{s}}$ through a heater, and $\given{1.8\ \text{kJ}}$ of heat is produced.
 :::find
 The voltage across the heater.
+:::idea Heat ÷ time gives power, power ÷ current gives voltage. Walk back one step at a time.
 :::step Constant power, so $P = w/t$
 $P = 1800\div20 = 90$ W
 :::step $P = v\,i$, so $v = P/i$
 $v = 90\div3 = 30$ V
 :::answer
 $\ans{v = 30\ \text{V}}$. Check: $w = v\,i\,t = 30\times3\times20 = 1800$ J ✓.
+:::remember **w = v · i · t.**
 ```
 
 ```example Electricity bill
@@ -218,6 +234,7 @@ $\ans{v = 30\ \text{V}}$. Check: $w = v\,i\,t = 30\times3\times20 = 1800$ J ✓.
 A $\given{100\ \text{W}}$ lamp is used $\given{5\ \text{hours}}$ a day for $\given{30\ \text{days}}$.
 :::find
 The energy used, in kWh and in joules.
+:::idea The meter counts kilowatts × hours. First all hours of the month, then times the power.
 :::step Total hours
 $5\times30 = 150$ h
 :::step Energy in watt-hours
@@ -228,6 +245,7 @@ $15$ kWh
 $15\times3.6\times10^6 = 54\times10^6$ J
 :::answer
 $\ans{15\ \text{kWh} = 54\ \text{MJ}}$ (15 "units" on the bill).
+:::remember **100 W for 10 hours = 1 unit.**
 ```
 
 ```example Power that changes with time
@@ -235,6 +253,7 @@ $\ans{15\ \text{kWh} = 54\ \text{MJ}}$ (15 "units" on the bill).
 An element has a constant $\given{v = 10\ \text{V}}$ across it and a current $\given{i = 2t}$ A entering its + end, from $t = 0$.
 :::find
 The power at $t = 3$ s, and the energy absorbed from 0 to 3 s.
+:::idea Voltage fixed, current rising: so the power rises too. For the energy take the area under the power line, a triangle.
 :::step $p = v\,i$ at every instant
 $p = 10\times2t = 20t$ W
 :::step At $t = 3$ s
@@ -243,6 +262,7 @@ $p = 20\times3 = 60$ W
 $w = 90$ J
 :::answer
 $\ans{p(3) = 60\ \text{W},\ w = 90\ \text{J}}$. By integration: $\int_0^3 20t\,dt = 10t^2\big|_0^3 = 90$ J ✓.
+:::remember **At one moment: p = vi. Over time: area.**
 ```
 
 ## Summary of this lesson

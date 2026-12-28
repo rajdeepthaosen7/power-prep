@@ -1,0 +1,7 @@
+title: "Every solved example in the electrical and maths chapters now starts with the idea"
+lines:
+  - "All 1,902 solved examples now say the idea first in plain words, show the full working, and end with one line to remember."
+links:
+  - page: /practise
+    label: Practise
+prs: [185]
