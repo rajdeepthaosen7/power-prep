@@ -1,0 +1,9 @@
+title: "Every finished mock has a Download PDF button"
+lines:
+  - "The button is at the top of each mock's result page, for old mocks too. New mocks get it by themselves."
+  - "Each question has a page with room to work. The next page has your answer, the right answer and the full solution, with a free strip for notes."
+  - "The small arrow beside the button gives only the wrong and blank questions."
+links:
+  - page: /tests
+    label: Mocks
+web_prs: [96]
