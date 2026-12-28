@@ -1134,10 +1134,12 @@ questions:
     topic: me5-cro
     status: UNVERIFIED
     stem: |
-      **Statement for Q80 and Q81:** Consider the R-L-C circuit shown in figure: a source $e_i$ in series with $R = 10\ \Omega$, $L = 1$ mH and $C = 10$ μF;
-      the output $e_o$ is taken across C.
+      **Statement for Q80 and Q81:** Consider the R-L-C circuit shown in figure.
 
-      If the above step response is to be observed on a non-storage CRO, then it would be best to have the $e_i$ as a
+      ![Source ei in series with R = 10 Ω, L = 1 mH and C = 10 μF; the output eo is taken across C](fig:q-gate2007-q80-s)
+
+      If the response $e_o$ of this circuit to a step input $e_i$ is to be observed on a non-storage CRO, then it would be best to have
+      the $e_i$ as a
     options:
       - {label: A, md: 'step function'}
       - {label: B, md: 'square wave of frequency 50 Hz'}
@@ -1189,9 +1191,10 @@ questions:
     topic: sg6-dtft
     status: UNVERIFIED
     stem: |
-      **Statement for Q84 and Q85.** A distortion-free causal filter gives a linear phase shift proportional to frequency.
+      **Statement for Q84 and Q85.** A signal is processed by a causal filter with transfer function $G(s)$, and the output waveform is
+      free from distortion.
 
-      $G(z) = \alpha z^{-1} + \beta z^{-3}$ is a low-pass digital filter with a phase characteristics same as that of the above question if
+      $G(z) = \alpha z^{-1} + \beta z^{-3}$ is a low-pass digital filter with the same phase characteristics as this distortion-free filter if
     options:
       - {label: A, md: '$\alpha = \beta$', correct: true}
       - {label: B, md: '$\alpha = -\beta$'}

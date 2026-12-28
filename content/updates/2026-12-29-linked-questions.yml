@@ -1,0 +1,11 @@
+title: Linked questions now come together, with their figure
+lines:
+  - "Past questions that share one figure or data come one after the other in every mock and set the portal makes, or not at all. 49 GATE sets (2003 to 2013) and one passage are marked."
+  - "Every second part now has its full statement and figure, so it also makes sense alone in Mistakes and Study."
+  - "The words that described a picture under a question are gone. FOREST 2025 Q7 has its figure."
+links:
+  - page: /tests
+    label: Mocks
+  - page: /mistakes
+    label: Mistakes
+prs: [189]

@@ -234,7 +234,9 @@
   difficulty: 3
   status: UNVERIFIED
   stem: |
-    (Same data as Question 74: a 1:1 pulse transformer from a 10 V supply fires an SCR with $I_L$ = 250 mA feeding 150 mH from 200 V dc; all junction drops 1.0 V.)
+    **Common data for Questions 74 and 75:** A 1:1 Pulse Transformer (PT) is used to trigger the SCR in the adjacent figure. The SCR is rated at 1.5 kV, 250 A with $I_L$ = 250 mA, $I_H$ = 150 mA, and $I_{Gmax}$ = 150 mA, $I_{Gmin}$ = 100 mA. The SCR is connected to an inductive load, where L = 150 mH in series with a small resistance and the supply voltage is 200 V dc. The forward drops of all transistors/diodes and gate-cathode junction during ON state are 1.0 V.
+
+    ![A +10 V supply feeds the pulse transformer's primary, switched by a transistor; the secondary feeds the gate through a diode and the resistance R; the SCR is in series with 1.0 Ω and L across 200 V dc.](fig:q-gate2007-74-s)
 
     The minimum approximate volt-second rating of the pulse transformer suitable for triggering the SCR should be: (volt-second rating is the maximum of product of the voltage and the width of the pulse that may be applied)
   options:
@@ -642,7 +644,7 @@
   stem: |
     Statement for Linked Answer Questions 54 and 55: the L-C circuit shown has an inductance $L = 1$ mH and a capacitance $C = 10\ \mu$F. The initial current through the inductor is zero, while the initial capacitor voltage is 100 V.
 
-    The L-C circuit of Q54 is used to commutate a thyristor, which is initially carrying a current of 5 A as shown in the figure below. The values and initial conditions of L and C are the same as in Q54. The switch is closed at $t = 0$. If the forward drop is negligible, the time taken for the device to turn off is
+    This L-C circuit is used to commutate a thyristor, which is initially carrying a current of 5 A as shown in the figure below. The values and initial conditions of L and C are as given above. The switch is closed at $t = 0$. If the forward drop is negligible, the time taken for the device to turn off is
 
     ![A 100 V source feeds a 20 ohm load through a thyristor carrying 5 A. Across the thyristor: a switch closed at t = 0, L = 1 mH and C = 10 microfarad charged to 100 V, with its + plate on the thyristor's cathode side, so its discharge drives current back through the thyristor from cathode to anode.](fig:q-gate2010-55)
   options:

@@ -1529,7 +1529,8 @@ questions:
     topic: ps12-swing
     status: REVIEWED
     stem: |
-      For the generator of the previous question (100 MVA, H = 5 MJ/MVA, 50 Hz): if the initial accelerating power is X pu,
+      A 100 MVA, 50 Hz generator with an inertia constant of 5 MJ/MVA feeds power to an infinite bus through a double circuit
+      transmission line. A 3 phase fault occurs at the middle point of one of the lines. If the initial accelerating power is X pu,
       the initial acceleration in elect deg/sec², and the inertia constant in MJ-sec/elect deg respectively will be
     options:
       - {label: A, md: '31.4X, 18'}
@@ -1575,9 +1576,10 @@ questions:
     topic: ad4-converters
     status: REVIEWED
     stem: |
-      For the 8 bit ADC with the first order RC anti-aliasing filter of the previous question (full-scale sinusoidal
-      input), what is the SNR (in dB) of the ADC? Also find the frequency (in decades, above the filter corner) at the
-      filter output at which the filter attenuation just exceeds the SNR of the ADC.
+      An 8 bit ADC has an anti-aliasing filter in front of it: a first order RC filter (series R, shunt C, the ADC taking the
+      capacitor voltage) with R = 1 Ω and C = 1 F. The ADC is designed to span a sinusoidal signal with peak to peak amplitude equal
+      to the full scale range of the ADC. What is the SNR (in dB) of the ADC? Also find the frequency (in decades, above the filter
+      corner) at the filter output at which the filter attenuation just exceeds the SNR of the ADC.
     options:
       - {label: A, md: '50 dB, 2 decades'}
       - {label: B, md: '50 dB, 2.5 decades', correct: true}
@@ -1619,8 +1621,8 @@ questions:
     topic: em3-efficiency
     status: REVIEWED
     stem: |
-      For the 300 kVA transformer of the previous question (iron loss 4.12 kW, full-load copper loss 8.51 kW), what is the
-      maximum efficiency (in %) at unity pf load?
+      A 300 kVA transformer has 95% efficiency at full load 0.8 pf lagging and 96% efficiency at half load, unity pf. What is
+      the maximum efficiency (in %) at unity pf load?
     options:
       - {label: A, md: '95.1'}
       - {label: B, md: '96.2', correct: true}
@@ -1664,11 +1666,12 @@ questions:
     topic: ps13-zbus
     status: REVIEWED
     stem: |
-      For the system of the previous question, the bus admittance matrix is
-      $Y_{bus} = \begin{bmatrix} -j8.75 & j1.25 & j2.50 \\ j1.25 & -j6.25 & j2.50 \\ j2.50 & j2.50 & -j5.00 \end{bmatrix}$ pu,
-      and generators (1.0 pu behind their reactances) are connected at buses 1 and 2. After the solid 3 phase fault at bus
-      2 (post-fault $V_1 = 0.667$ pu), the per unit fault feeds from the generators connected to buses 1 and 2 respectively
-      are
+      A power system for fault studies has
+      $Z_{bus} = \begin{bmatrix} j0.16 & j0.08 & j0.12 \\ j0.08 & j0.24 & j0.16 \\ j0.12 & j0.16 & j0.34 \end{bmatrix}$ pu and
+      $Y_{bus} = \begin{bmatrix} -j8.75 & j1.25 & j2.50 \\ j1.25 & -j6.25 & j2.50 \\ j2.50 & j2.50 & -j5.00 \end{bmatrix}$ pu.
+      Generators (1.0 pu behind their reactances) are connected at buses 1 and 2. The pre-fault voltages are 1.0 pu at all the
+      buses and the system was unloaded. After a solid 3 phase fault at bus 2, the per unit fault feeds from the generators
+      connected to buses 1 and 2 respectively are
     options:
       - {label: A, md: '1.20, 2.51'}
       - {label: B, md: '1.55, 2.61'}
@@ -1696,6 +1699,8 @@ questions:
       commutating capacitor is 1 μF; it reverses its charge through the main thyristor M, a 2 mH inductor and a diode;
       an auxiliary thyristor A turns M off. The load current is assumed to be constant at 10 A. The minimum time in μs for
       which the SCR M should be ON is
+
+      ![A voltage-commutated chopper from V = 250 V: main thyristor M on the top wire, a 1 μF capacitor, auxiliary thyristor A, a 2 mH inductor with its diode, a freewheeling diode, then a smoothing inductor and the dc motor (current i_L).](fig:q-gate2006-85-s)
     options:
       - {label: A, md: '280'}
       - {label: B, md: '140', correct: true}

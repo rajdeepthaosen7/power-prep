@@ -27,6 +27,9 @@ import java.util.Set;
  *
  * <p>Among equals, a question with a full solution always comes before one with only a short one (owner, 27 Dec 2026: every
  * question of a mock must be explained); the others are used only when a place cannot be filled otherwise.
+ *
+ * <p>Linked questions (one statement or figure, two or three questions; owner, 28 Dec 2026) come as a whole set, side by side, or not
+ * at all. A set takes as many places as it has parts; so the mock keeps its size.
  */
 final class ApgclMockPicker {
     /**
@@ -47,7 +50,7 @@ final class ApgclMockPicker {
 
     /** The question ids, subjects in the order of the paper; inside a subject the sources are shuffled. {@code half}: about 50. */
     static List<Integer> pick(List<MockCandidate> all, SameQuestions same, boolean half, Instant now, Random random) {
-        List<MockCandidate> pool = MockCandidate.onePerQuestion(all, same).stream().filter(MockCandidate::likely).toList();
+        List<MockCandidate> pool = MockCandidate.onePerSet(MockCandidate.onePerQuestion(all, same), same).stream().filter(MockCandidate::likely).toList();
         Map<Integer, Double> draw = drawKeys(pool, random);
         Picked picked = new Picked(half ? 2 : 1, same);
         List<ApgclMix.Cell> cells = new ArrayList<>(half ? ApgclMix.half(random.nextBoolean()) : ApgclMix.CELLS);
@@ -80,7 +83,7 @@ final class ApgclMockPicker {
         List<Integer> ids = new ArrayList<>();
         bySubject.values().forEach(list -> {
             Collections.shuffle(list, random);
-            ids.addAll(list);
+            list.forEach(id -> ids.addAll(same.partsOf(id)));
         });
         return ids;
     }
@@ -94,7 +97,8 @@ final class ApgclMockPicker {
         int left = n;
         for (MockCandidate c : order) {
             if (left == 0) break;
-            if (picked.add(c)) left--;
+            int size = picked.size(c);
+            if (size <= left && picked.add(c)) left -= size;
         }
         return left;
     }
@@ -105,9 +109,10 @@ final class ApgclMockPicker {
         for (boolean spread : new boolean[] {true, false})
             for (MockCandidate c : order) {
                 if (left == 0) return;
-                if (places.has(c) && (!spread || places.roomForAgain(c.subject())) && picked.add(c)) {
-                    places.take(c);
-                    left--;
+                int size = picked.size(c);
+                if (size <= left && places.has(c, size) && (!spread || places.roomForAgain(c.subject())) && picked.add(c)) {
+                    places.take(c, size);
+                    left -= size;
                 }
             }
     }
@@ -158,13 +163,13 @@ final class ApgclMockPicker {
 
         int free(ApgclMix.Cell c, int level) { return free.get(key(c.subject(), c.origin(), level)); }
 
-        boolean has(MockCandidate c) { return free.getOrDefault(key(c.subject(), c.origin(), c.difficulty()), 0) > 0; }
+        boolean has(MockCandidate c, int n) { return free.getOrDefault(key(c.subject(), c.origin(), c.difficulty()), 0) >= n; }
 
         boolean roomForAgain(String subject) { return again.getOrDefault(subject, 0) < Math.ceil(of.get(subject) * MOST_OF_A_SUBJECT); }
 
-        void take(MockCandidate c) {
-            free.merge(key(c.subject(), c.origin(), c.difficulty()), -1, Integer::sum);
-            again.merge(c.subject(), 1, Integer::sum);
+        void take(MockCandidate c, int n) {
+            free.merge(key(c.subject(), c.origin(), c.difficulty()), -n, Integer::sum);
+            again.merge(c.subject(), n, Integer::sum);
         }
     }
 
@@ -180,18 +185,22 @@ final class ApgclMockPicker {
         /** {@code part}: 1 for a full mock, 2 for a half one (half the limits, rounded up). */
         Picked(int part, SameQuestions same) { this.part = part; this.same = same; }
 
+        /** Questions it brings: the parts of a linked set, else 1. */
+        int size(MockCandidate c) { return same.partsOf(c.id()).size(); }
+
         private int limit(int full) { return (full + part - 1) / part; }
 
         boolean add(MockCandidate c) {
-            if (ids.contains(c.id()) || ids.stream().anyMatch(id -> same.alike(id, c.id()))) return false;
+            List<Integer> parts = same.partsOf(c.id());
+            if (ids.contains(c.id()) || parts.stream().anyMatch(part -> ids.stream().anyMatch(id -> same.alike(id, part)))) return false;
             if (c.apgcl2023() && fromApgcl2023 >= limit(MAX_FROM_APGCL_2023)) return false;
-            if (c.figure() && withFigure >= limit(MAX_WITH_FIGURE)) return false;
-            // no more from one topic than an APSC paper has ever asked
+            if (c.figure() && withFigure + parts.size() > limit(MAX_WITH_FIGURE)) return false;
+            // no more from one topic than an APSC paper has ever asked (a linked set counts once)
             if (perTopic.getOrDefault(c.topicId(), 0) >= limit(Math.max(1, c.topicMost()))) return false;
-            ids.add(c.id());
+            ids.addAll(parts);
             perTopic.merge(c.topicId(), 1, Integer::sum);
             if (c.apgcl2023()) fromApgcl2023++;
-            if (c.figure()) withFigure++;
+            if (c.figure()) withFigure += parts.size();
             return questions.add(c);
         }
     }

@@ -692,7 +692,7 @@ questions:
 
       ![Coil 1 between terminals A (dotted) and B; coil 2 between terminals C (dotted) and D, on the same core](fig:q-gate2009-q58-s)
 
-      In the autotransformer obtained in Question 57, the current in each coil is
+      In this auto-transformer, the current in each coil is
     options:
       - {label: A, md: 'Coil-1 is 25 A and Coil-2 is 10 A'}
       - {label: B, md: 'Coil-1 is 10 A and Coil-2 is 25 A'}

@@ -1268,8 +1268,10 @@ questions:
     topic: ec5-first-order
     status: REVIEWED
     stem: |
-      (Statement as in the previous question.) For the value as obtained in (a), the time taken for 95% of the stored
-      energy to be dissipated is close to
+      A coil of inductance 10 H and resistance 40 Ω is connected as shown in the figure. After the switch S has been in
+      contact with point 1 for a very long time, it is moved to point 2 at $t = 0$. The resistance $R$ is such that the voltage
+      across the coil is 120 V at $t = 0^+$. For this value of $R$, the time taken for 95% of the stored energy to be dissipated is
+      close to
 
       ![Switch S at point 1 connects a 120 V source across 20 ohm in series with the coil (10 H, 40 ohm); at point 2 the source is replaced by a resistor R](fig:q-gate2005-81a-s)
     options:
@@ -1318,8 +1320,8 @@ questions:
     topic: ct7-solution
     status: REVIEWED
     stem: |
-      (Continuing the previous question.) For the same system, with $X(0) = [-1 \;\; 3]^T$ and a unit step input, the state
-      transition equation (the solution) is
+      A state variable system $\dot X(t) = \begin{bmatrix}0 & 1\\0 & -3\end{bmatrix}X(t) + \begin{bmatrix}1\\0\end{bmatrix}u(t)$
+      has the initial condition $X(0) = [-1 \;\; 3]^T$ and a unit step input $u(t)$. Its state transition equation (the solution) is
     options:
       - {label: A, md: '$X(t) = \begin{bmatrix}t - e^{-t}\\e^{-t}\end{bmatrix}$'}
       - {label: B, md: '$X(t) = \begin{bmatrix}t - e^{-t}\\3e^{-3t}\end{bmatrix}$'}
@@ -1365,8 +1367,9 @@ questions:
     topic: em9-power-angle
     status: REVIEWED
     stem: |
-      (Continuing the previous question: 6.6 kV, star, $X_s = 20$ Ω, full load at unity pf.) The power (torque) angle is
-      close to
+      A 1000 kVA, 6.6 kV, 3-phase, star connected cylindrical pole synchronous generator has a synchronous reactance of
+      20 Ω. Neglect the armature resistance and consider operation at full load and unity power factor. The power (torque)
+      angle is close to
     options:
       - {label: A, md: '13.9°'}
       - {label: B, md: '18.3°'}
@@ -1407,8 +1410,8 @@ questions:
     topic: ps14-faults
     status: REVIEWED
     stem: |
-      (Continuing the previous question: 220 kV, three-phase fault level 4000 MVA, single line to ground fault level
-      5000 MVA.) The zero sequence driving point reactance at the bus is
+      At a 220 kV substation of a power system, the three-phase fault level is 4000 MVA and the single-line to ground fault
+      level is 5000 MVA. Neglecting resistance and shunt susceptances, the zero sequence driving point reactance at the bus is
     options:
       - {label: A, md: '2.2 Ω'}
       - {label: B, md: '4.84 Ω', correct: true}
@@ -1450,8 +1453,9 @@ questions:
     topic: ad6-mosfet-feedback
     status: REVIEWED
     stem: |
-      (Continuing the previous question: common-source amplifier, $g_m = 1$ mS, drain resistor 10 kΩ.) The voltage gain of
-      the amplifier is
+      An N-channel MOSFET amplifier (common source) has $V_{DD} = 25$ V, drain resistor $R = 10$ kΩ, and gate bias 2 V plus a
+      small signal $v_{in}$ = 2 mV. From its output characteristics (saturation region), the drain current is 1, 2, 3 and 4 mA for
+      $V_{GS}$ = 1, 2, 3 and 4 V respectively. The voltage gain of the amplifier is
     options:
       - {label: A, md: '+5'}
       - {label: B, md: '-7.5'}

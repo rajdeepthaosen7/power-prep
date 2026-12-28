@@ -246,9 +246,17 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
                 SELECT p.id, EXISTS (SELECT 1 FROM question_source qs JOIN source s ON s.id = qs.source_id
                                      WHERE qs.question_id = p.id AND qs.q_no NOT LIKE '~%' AND s.kind = 'STATE') AS apsc,
                        p.stem_md AS stem, o.options, coalesce(o.answers, p.nat_min::text) AS answers,
-                       l.is_correct AS last_correct, l.attempted_at AS last_at
-                FROM pool p LEFT JOIN opts o ON o.question_id = p.id LEFT JOIN last l ON l.question_id = p.id""")
+                       l.is_correct AS last_correct, l.attempted_at AS last_at, k.set_key AS linked_set, k.part::int AS linked_part,
+                       (SELECT count(*) FROM question_linked n WHERE n.set_key = k.set_key)::int AS linked_size
+                FROM pool p LEFT JOIN opts o ON o.question_id = p.id LEFT JOIN last l ON l.question_id = p.id
+                LEFT JOIN question_linked k ON k.question_id = p.id""")
             .param("uid", userId).param("ids", questionIds.toArray(Integer[]::new)).query(Rows.of(SameQuestions.Text.class)).list();
+    }
+
+    @Override
+    public LinkedQuestions linked() {
+        return new LinkedQuestions(jdbc.sql("SELECT question_id, set_key, part::int AS part FROM question_linked")
+            .query(Rows.of(LinkedQuestions.Part.class)).list());
     }
 
     @Override

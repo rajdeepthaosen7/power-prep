@@ -17749,7 +17749,9 @@ From 10 V take off three drops: transistor, diode, gate. The rest over R must gi
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', '(Same data as Question 74: a 1:1 pulse transformer from a 10 V supply fires an SCR with $IL$ = 250 mA feeding 150 mH from 200 V dc; all junction drops 1.0...', '(Same data as Question 74: a 1:1 pulse transformer from a 10 V supply fires an SCR with $I_L$ = 250 mA feeding 150 mH from 200 V dc; all junction drops 1.0 V.)
+    VALUES (subj, tid, 'NUMERICAL', 'Common data for Questions 74 and 75: A 1:1 Pulse Transformer (PT) is used to trigger the SCR in the adjacent figure. The SCR is rated at 1.5 kV, 250 A with...', '**Common data for Questions 74 and 75:** A 1:1 Pulse Transformer (PT) is used to trigger the SCR in the adjacent figure. The SCR is rated at 1.5 kV, 250 A with $I_L$ = 250 mA, $I_H$ = 150 mA, and $I_{Gmax}$ = 150 mA, $I_{Gmin}$ = 100 mA. The SCR is connected to an inductive load, where L = 150 mH in series with a small resistance and the supply voltage is 200 V dc. The forward drops of all transistors/diodes and gate-cathode junction during ON state are 1.0 V.
+
+![A +10 V supply feeds the pulse transformer''s primary, switched by a transistor; the secondary feeds the gate through a diode and the resistance R; the SCR is in series with 1.0 Ω and L across 200 V dc.](fig:q-gate2007-74-s)
 
 The minimum approximate volt-second rating of the pulse transformer suitable for triggering the SCR should be: (volt-second rating is the maximum of product of the voltage and the width of the pulse that may be applied)
 ', '**Answer: (A) 2000 μV-s.**
@@ -17769,7 +17771,9 @@ The rest are ten and more times too small: the iron would saturate and the pulse
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2007-75', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), '(Same data as Question 74: a 1:1 pulse transformer from a 10 V supply fires an SCR with $IL$ = 250 mA feeding 150 mH from 200 V dc; all junction drops 1.0...'), stem_md = '(Same data as Question 74: a 1:1 pulse transformer from a 10 V supply fires an SCR with $I_L$ = 250 mA feeding 150 mH from 200 V dc; all junction drops 1.0 V.)
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Common data for Questions 74 and 75: A 1:1 Pulse Transformer (PT) is used to trigger the SCR in the adjacent figure. The SCR is rated at 1.5 kV, 250 A with...'), stem_md = '**Common data for Questions 74 and 75:** A 1:1 Pulse Transformer (PT) is used to trigger the SCR in the adjacent figure. The SCR is rated at 1.5 kV, 250 A with $I_L$ = 250 mA, $I_H$ = 150 mA, and $I_{Gmax}$ = 150 mA, $I_{Gmin}$ = 100 mA. The SCR is connected to an inductive load, where L = 150 mH in series with a small resistance and the supply voltage is 200 V dc. The forward drops of all transistors/diodes and gate-cathode junction during ON state are 1.0 V.
+
+![A +10 V supply feeds the pulse transformer''s primary, switched by a transistor; the secondary feeds the gate through a diode and the resistance R; the SCR is in series with 1.0 Ω and L across 200 V dc.](fig:q-gate2007-74-s)
 
 The minimum approximate volt-second rating of the pulse transformer suitable for triggering the SCR should be: (volt-second rating is the maximum of product of the voltage and the width of the pulse that may be applied)
 ', solution_md = '**Answer: (A) 2000 μV-s.**
@@ -17797,6 +17801,87 @@ The rest are ten and more times too small: the iron would saturate and the pulse
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '20 μV-s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2.0 μV-s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2007-74-s', '<svg xmlns="http://www.w3.org/2000/svg" width="545" viewBox="0 0 545 260">
+<line x1="40.0" y1="90.0" x2="100.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="70.0" y1="90.0" x2="70.0" y2="66.0" stroke="currentColor" stroke-width="1.3"/><polygon points="70.0,66.0 72.4,71.5 67.6,71.5" fill="currentColor"/>
+<text x="70.0" y="56.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+10 V</text>
+<line x1="40.0" y1="90.0" x2="40.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="40.0,100.0 40.0,110.0 35.0,111.7 45.0,115.0 35.0,118.3 45.0,121.7 35.0,125.0 45.0,128.3 40.0,130.0 40.0,140.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="40.0" y1="180.0" x2="40.0" y2="166.4" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="155.6" x2="40.0" y2="142.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="46.3,166.4 33.7,166.4 40.0,155.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="46.3" y1="155.6" x2="33.7" y2="155.6" stroke="currentColor" stroke-width="1.8"/>
+<line x1="40.0" y1="180.0" x2="40.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="100.0" y1="90.0" x2="100.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 100 100 C 112 102.0, 112 118.0, 100 120.0 C 112 122.0, 112 138.0, 100 140.0 C 112 142.0, 112 158.0, 100 160.0 C 112 162.0, 112 178.0, 100 180.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
+<line x1="100.0" y1="180.0" x2="100.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="190.0" x2="100.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="100.0" cy="190.0" r="3" fill="currentColor"/>
+<line x1="84.0" y1="205.0" x2="84.0" y2="231.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="84.0" y1="218.0" x2="64.0" y2="218.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="84.0" y1="212.0" x2="100.0" y2="202.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="100.0" y1="202.0" x2="100.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="84.0" y1="224.0" x2="100.0" y2="234.0" stroke="currentColor" stroke-width="1.3"/><polygon points="100.0,234.0 94.1,233.2 96.7,229.0" fill="currentColor"/>
+<line x1="100.0" y1="234.0" x2="100.0" y2="246.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="100.0" y1="246.0" x2="100.0" y2="254.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="91.0" y1="254.0" x2="109.0" y2="254.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="94.0" y1="258.0" x2="106.0" y2="258.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="97.0" y1="262.0" x2="103.0" y2="262.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 12 228 L 12 208 L 22 208 L 22 228 L 32 228 L 32 208 L 42 208 L 42 228 L 52 228" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="52.0" y1="218.0" x2="64.0" y2="218.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 132 100 C 120 102.0, 120 118.0, 132 120.0 C 120 122.0, 120 138.0, 132 140.0 C 120 142.0, 120 158.0, 132 160.0 C 120 162.0, 120 178.0, 132 180.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
+<line x1="114.0" y1="102.0" x2="114.0" y2="178.0" stroke="currentColor" stroke-width="1.3"/>
+<line x1="118.0" y1="102.0" x2="118.0" y2="178.0" stroke="currentColor" stroke-width="1.3"/>
+<text x="116.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">PT</text>
+<line x1="132.0" y1="100.0" x2="132.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="132.0" y1="90.0" x2="160.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="172.0" y1="90.0" x2="200.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="160.0,97.0 160.0,83.0 172.0,90.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="172.0" y1="97.0" x2="172.0" y2="83.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="200.0" y1="90.0" x2="210.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="210.0" cy="90.0" r="3" fill="currentColor"/>
+<line x1="210.0" y1="90.0" x2="210.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="210.0" y1="190.0" x2="210.0" y2="150.4" stroke="currentColor" stroke-width="1.5"/>
+<line x1="210.0" y1="139.6" x2="210.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="216.3,150.4 203.7,150.4 210.0,139.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="216.3" y1="139.6" x2="203.7" y2="139.6" stroke="currentColor" stroke-width="1.8"/>
+<polyline points="210.0,90.0 225.0,90.0 227.5,95.0 232.5,85.0 237.5,95.0 242.5,85.0 247.5,95.0 252.5,85.0 255.0,90.0 270.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="240.0" y="72.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<line x1="270.0" y1="90.0" x2="280.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="280.0" cy="90.0" r="3" fill="currentColor"/>
+<line x1="280.0" y1="90.0" x2="280.0" y2="136.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="269.0" y1="136.0" x2="291.0" y2="136.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="269.0" y1="144.0" x2="291.0" y2="144.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="280.0" y1="144.0" x2="280.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="132.0" y1="180.0" x2="132.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="132.0" y1="190.0" x2="480.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="210.0" cy="190.0" r="3" fill="currentColor"/>
+<circle cx="280.0" cy="190.0" r="3" fill="currentColor"/>
+<line x1="320.0" y1="48.0" x2="320.0" y2="72.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="320.0" y1="84.0" x2="320.0" y2="108.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="313.0,72.0 327.0,72.0 320.0,84.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="313.0" y1="84.0" x2="327.0" y2="84.0" stroke="currentColor" stroke-width="1.8"/><line x1="313.0" y1="84.0" x2="307.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="90.0" x2="307.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="320.0" y1="108.0" x2="320.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="320.0" cy="190.0" r="3" fill="currentColor"/>
+<text x="332.0" y="72.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">SCR</text>
+<line x1="320.0" y1="48.0" x2="320.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="320.0" y1="30.0" x2="340.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="340.0,30.0 352.5,30.0 354.6,35.0 358.8,25.0 362.9,35.0 367.1,25.0 371.2,35.0 375.4,25.0 377.5,30.0 390.0,30.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="365.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 Ω</text>
+<line x1="390.0" y1="30.0" x2="400.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 400 30 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="425.0" y="12.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">L</text>
+<line x1="450.0" y1="30.0" x2="480.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="480.0" y1="30.0" x2="480.0" y2="95.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="480.0" y1="95.0" x2="480.0" y2="106.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="480.0" y1="114.0" x2="480.0" y2="125.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="467.0" y1="106.0" x2="493.0" y2="106.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="473.0" y1="114.0" x2="487.0" y2="114.0" stroke="currentColor" stroke-width="3"/>
+<line x1="480.0" y1="125.0" x2="480.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="496.0" y="110.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">200 V</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-scr');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -19112,7 +19197,7 @@ Option **(A)**.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Statement for Linked Answer Questions 54 and 55: the L-C circuit shown has an inductance $L = 1$ mH and a capacitance $C = 10\ \mu$F. The initial current...', 'Statement for Linked Answer Questions 54 and 55: the L-C circuit shown has an inductance $L = 1$ mH and a capacitance $C = 10\ \mu$F. The initial current through the inductor is zero, while the initial capacitor voltage is 100 V.
 
-The L-C circuit of Q54 is used to commutate a thyristor, which is initially carrying a current of 5 A as shown in the figure below. The values and initial conditions of L and C are the same as in Q54. The switch is closed at $t = 0$. If the forward drop is negligible, the time taken for the device to turn off is
+This L-C circuit is used to commutate a thyristor, which is initially carrying a current of 5 A as shown in the figure below. The values and initial conditions of L and C are as given above. The switch is closed at $t = 0$. If the forward drop is negligible, the time taken for the device to turn off is
 
 ![A 100 V source feeds a 20 ohm load through a thyristor carrying 5 A. Across the thyristor: a switch closed at t = 0, L = 1 mH and C = 10 microfarad charged to 100 V, with its + plate on the thyristor''s cathode side, so its discharge drives current back through the thyristor from cathode to anode.](fig:q-gate2010-55)
 ', '**Answer: (A) 52 μs.**
@@ -19136,7 +19221,7 @@ The capacitor sends a swinging current **backwards** through the thyristor. When
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 54 and 55: the L-C circuit shown has an inductance $L = 1$ mH and a capacitance $C = 10\ \mu$F. The initial current...'), stem_md = 'Statement for Linked Answer Questions 54 and 55: the L-C circuit shown has an inductance $L = 1$ mH and a capacitance $C = 10\ \mu$F. The initial current through the inductor is zero, while the initial capacitor voltage is 100 V.
 
-The L-C circuit of Q54 is used to commutate a thyristor, which is initially carrying a current of 5 A as shown in the figure below. The values and initial conditions of L and C are the same as in Q54. The switch is closed at $t = 0$. If the forward drop is negligible, the time taken for the device to turn off is
+This L-C circuit is used to commutate a thyristor, which is initially carrying a current of 5 A as shown in the figure below. The values and initial conditions of L and C are as given above. The switch is closed at $t = 0$. If the forward drop is negligible, the time taken for the device to turn off is
 
 ![A 100 V source feeds a 20 ohm load through a thyristor carrying 5 A. Across the thyristor: a switch closed at t = 0, L = 1 mH and C = 10 microfarad charged to 100 V, with its + plate on the thyristor''s cathode side, so its discharge drives current back through the thyristor from cathode to anode.](fig:q-gate2010-55)
 ', solution_md = '**Answer: (A) 52 μs.**
@@ -33593,7 +33678,10 @@ Negative voltage: pair 3, 4. Current in the wrong direction for Q: so D₃, D₄
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', '(Linked to the previous question: the square-wave VSI with an R-L load, $R = 3\ \Omega$, $L = 9.55$ mH, 50 Hz.) Appropriate transition i.e., Zero Voltage...', '(Linked to the previous question: the square-wave VSI with an R-L load, $R = 3\ \Omega$, $L = 9.55$ mH, 50 Hz.)
+    VALUES (subj, tid, 'THEORY', 'Statement for Linked Answer Questions 54 and 55: The Voltage Source Inverter (VSI) shown in the figure below is switched to provide a 50 Hz, square-wave ac...', 'Statement for Linked Answer Questions 54 and 55:
+The Voltage Source Inverter (VSI) shown in the figure below is switched to provide a 50 Hz, square-wave ac output voltage ($v_o$) across an R-L load. Reference polarity of $v_o$ and reference direction of the output current $i_o$ are indicated in the figure. It is given that $R = 3\ \Omega$, $L = 9.55$ mH.
+
+![A full-bridge VSI fed by Vdc: IGBT Q1 with diode D1 (upper left) and Q4 with D4 (lower left) form the left leg; Q3 with D3 (upper right) and Q2 with D2 (lower right) the right leg. The left midpoint feeds L and R in series to the right midpoint; v_o is positive at the left midpoint and i_o flows from the left midpoint through L.](fig:q-gate2013-54-s)
 
 Appropriate transition i.e., Zero Voltage Switching (ZVS)/Zero Current Switching (ZCS) of the IGBTs during turn-on/turn-off is
 ', '**Answer: (B) ZVS during turn-on** is the answer kept here. But read the note at the end: (D) ZCS during turn-on is also true in this circuit, and several books give (D).
@@ -33640,7 +33728,10 @@ Lagging load: the diode conducts **before** its switch, so the switch turns **on
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2013-55', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '(Linked to the previous question: the square-wave VSI with an R-L load, $R = 3\ \Omega$, $L = 9.55$ mH, 50 Hz.) Appropriate transition i.e., Zero Voltage...'), stem_md = '(Linked to the previous question: the square-wave VSI with an R-L load, $R = 3\ \Omega$, $L = 9.55$ mH, 50 Hz.)
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 54 and 55: The Voltage Source Inverter (VSI) shown in the figure below is switched to provide a 50 Hz, square-wave ac...'), stem_md = 'Statement for Linked Answer Questions 54 and 55:
+The Voltage Source Inverter (VSI) shown in the figure below is switched to provide a 50 Hz, square-wave ac output voltage ($v_o$) across an R-L load. Reference polarity of $v_o$ and reference direction of the output current $i_o$ are indicated in the figure. It is given that $R = 3\ \Omega$, $L = 9.55$ mH.
+
+![A full-bridge VSI fed by Vdc: IGBT Q1 with diode D1 (upper left) and Q4 with D4 (lower left) form the left leg; Q3 with D3 (upper right) and Q2 with D2 (lower right) the right leg. The left midpoint feeds L and R in series to the right midpoint; v_o is positive at the left midpoint and i_o flows from the left midpoint through L.](fig:q-gate2013-54-s)
 
 Appropriate transition i.e., Zero Voltage Switching (ZVS)/Zero Current Switching (ZCS) of the IGBTs during turn-on/turn-off is
 ', solution_md = '**Answer: (B) ZVS during turn-on** is the answer kept here. But read the note at the end: (D) ZCS during turn-on is also true in this circuit, and several books give (D).
@@ -33695,6 +33786,116 @@ Lagging load: the diode conducts **before** its switch, so the switch turns **on
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'ZCS during turn-off', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'ZCS during turn-on', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2013-54-s', '<svg xmlns="http://www.w3.org/2000/svg" width="510" viewBox="0 0 510 240">
+<line x1="50.0" y1="40.0" x2="280.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="220.0" x2="280.0" y2="220.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="134.0" y1="72.0" x2="134.0" y2="98.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="128.0" y1="75.0" x2="128.0" y2="95.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="128.0" y1="85.0" x2="112.0" y2="85.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="134.0" y1="79.0" x2="150.0" y2="69.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="69.0" x2="150.0" y2="57.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="134.0" y1="91.0" x2="150.0" y2="101.0" stroke="currentColor" stroke-width="1.3"/><polygon points="150.0,101.0 144.1,100.2 146.7,96.0" fill="currentColor"/>
+<line x1="150.0" y1="101.0" x2="150.0" y2="113.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="40.0" x2="150.0" y2="57.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="113.0" x2="150.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="63.0" x2="176.0" y2="63.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="176.0" y1="107.0" x2="176.0" y2="91.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="176.0" y1="79.0" x2="176.0" y2="63.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="183.0,91.0 169.0,91.0 176.0,79.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="183.0" y1="79.0" x2="169.0" y2="79.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="176.0" y1="107.0" x2="150.0" y2="107.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="150.0" cy="63.0" r="3" fill="currentColor"/>
+<circle cx="150.0" cy="107.0" r="3" fill="currentColor"/>
+<text x="92.6" y="85.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Q<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+<line x1="134.0" y1="162.0" x2="134.0" y2="188.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="128.0" y1="165.0" x2="128.0" y2="185.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="128.0" y1="175.0" x2="112.0" y2="175.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="134.0" y1="169.0" x2="150.0" y2="159.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="159.0" x2="150.0" y2="147.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="134.0" y1="181.0" x2="150.0" y2="191.0" stroke="currentColor" stroke-width="1.3"/><polygon points="150.0,191.0 144.1,190.2 146.7,186.0" fill="currentColor"/>
+<line x1="150.0" y1="191.0" x2="150.0" y2="203.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="130.0" x2="150.0" y2="147.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="203.0" x2="150.0" y2="220.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="153.0" x2="176.0" y2="153.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="176.0" y1="197.0" x2="176.0" y2="181.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="176.0" y1="169.0" x2="176.0" y2="153.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="183.0,181.0 169.0,181.0 176.0,169.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="183.0" y1="169.0" x2="169.0" y2="169.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="176.0" y1="197.0" x2="150.0" y2="197.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="150.0" cy="153.0" r="3" fill="currentColor"/>
+<circle cx="150.0" cy="197.0" r="3" fill="currentColor"/>
+<text x="92.6" y="175.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Q<tspan baseline-shift="sub" font-size="9">4</tspan></text>
+<circle cx="150.0" cy="130.0" r="3" fill="currentColor"/>
+<circle cx="150.0" cy="40.0" r="3" fill="currentColor"/>
+<circle cx="150.0" cy="220.0" r="3" fill="currentColor"/>
+<line x1="264.0" y1="72.0" x2="264.0" y2="98.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="258.0" y1="75.0" x2="258.0" y2="95.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="258.0" y1="85.0" x2="242.0" y2="85.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="264.0" y1="79.0" x2="280.0" y2="69.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="69.0" x2="280.0" y2="57.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="264.0" y1="91.0" x2="280.0" y2="101.0" stroke="currentColor" stroke-width="1.3"/><polygon points="280.0,101.0 274.1,100.2 276.7,96.0" fill="currentColor"/>
+<line x1="280.0" y1="101.0" x2="280.0" y2="113.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="40.0" x2="280.0" y2="57.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="113.0" x2="280.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="63.0" x2="306.0" y2="63.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="306.0" y1="107.0" x2="306.0" y2="91.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="306.0" y1="79.0" x2="306.0" y2="63.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="313.0,91.0 299.0,91.0 306.0,79.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="313.0" y1="79.0" x2="299.0" y2="79.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="306.0" y1="107.0" x2="280.0" y2="107.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="280.0" cy="63.0" r="3" fill="currentColor"/>
+<circle cx="280.0" cy="107.0" r="3" fill="currentColor"/>
+<text x="222.6" y="85.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Q<tspan baseline-shift="sub" font-size="9">3</tspan></text>
+<line x1="264.0" y1="162.0" x2="264.0" y2="188.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="258.0" y1="165.0" x2="258.0" y2="185.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="258.0" y1="175.0" x2="242.0" y2="175.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="264.0" y1="169.0" x2="280.0" y2="159.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="159.0" x2="280.0" y2="147.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="264.0" y1="181.0" x2="280.0" y2="191.0" stroke="currentColor" stroke-width="1.3"/><polygon points="280.0,191.0 274.1,190.2 276.7,186.0" fill="currentColor"/>
+<line x1="280.0" y1="191.0" x2="280.0" y2="203.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="130.0" x2="280.0" y2="147.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="203.0" x2="280.0" y2="220.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="153.0" x2="306.0" y2="153.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="306.0" y1="197.0" x2="306.0" y2="181.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="306.0" y1="169.0" x2="306.0" y2="153.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="313.0,181.0 299.0,181.0 306.0,169.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="313.0" y1="169.0" x2="299.0" y2="169.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="306.0" y1="197.0" x2="280.0" y2="197.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="280.0" cy="153.0" r="3" fill="currentColor"/>
+<circle cx="280.0" cy="197.0" r="3" fill="currentColor"/>
+<text x="222.6" y="175.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Q<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+<circle cx="280.0" cy="130.0" r="3" fill="currentColor"/>
+<circle cx="280.0" cy="40.0" r="3" fill="currentColor"/>
+<circle cx="280.0" cy="220.0" r="3" fill="currentColor"/>
+<circle cx="50" cy="130.0" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="50.0" y="124.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="50.0" y="138.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="50.0" y1="40.0" x2="50.0" y2="114.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="146.0" x2="50.0" y2="220.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="6.2" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V<tspan baseline-shift="sub" font-size="10">dc</tspan></text>
+<text x="190.0" y="72.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">D<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+<text x="320.0" y="72.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">D<tspan baseline-shift="sub" font-size="9">3</tspan></text>
+<text x="190.0" y="166.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">D<tspan baseline-shift="sub" font-size="9">4</tspan></text>
+<text x="320.0" y="166.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">D<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+<circle cx="150.0" cy="118.0" r="3" fill="currentColor"/>
+<line x1="150.0" y1="118.0" x2="275.0" y2="118.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 275 118 A 5 5 0 0 1 285 118" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="285.0" y1="118.0" x2="370.0" y2="118.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="280.0" cy="144.0" r="3" fill="currentColor"/>
+<line x1="280.0" y1="144.0" x2="460.0" y2="144.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="370.0" y1="118.0" x2="370.0" y2="70.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="370.0" y1="70.0" x2="380.0" y2="70.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 380 70 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="405.0" y="52.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">L</text>
+<line x1="430.0" y1="70.0" x2="460.0" y2="70.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="460.0,70.0 460.0,88.5 455.0,91.6 465.0,97.8 455.0,103.9 465.0,110.1 455.0,116.2 465.0,122.4 460.0,125.5 460.0,144.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="472.0" y="108.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<line x1="384.0" y1="86.0" x2="420.0" y2="86.0" stroke="currentColor" stroke-width="1.3"/><polygon points="420.0,86.0 414.5,88.4 414.5,83.6" fill="currentColor"/><text x="395.6" y="98.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">i<tspan baseline-shift="sub" font-size="9">o</tspan></text>
+<text x="352.0" y="108.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="352.0" y="156.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="388.5" y="131.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">v<tspan baseline-shift="sub" font-size="9">o</tspan></text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2013-55', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 265">
 <line x1="60.0" y1="141.0" x2="623.0" y2="141.0" stroke="currentColor" stroke-width="1.2"/>
 <polygon points="625.0,141.0 619.0,138.0 619.0,144.0" fill="currentColor"/>
@@ -33731,7 +33932,7 @@ Lagging load: the diode conducts **before** its switch, so the switch turns **on
 <text x="172.5" y="73.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">io</text>
 <text x="330.0" y="252.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">shaded: the voltage has reversed but the current has not yet; it flows back to the supply through the diodes</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-single-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -35685,7 +35886,7 @@ In the 3-phase inverter circuit shown, the load is balanced and the gating schem
 
 ![A three-phase bridge of six switches, S1, S3, S5 on top and S4, S6, S2 below, fed by a dc source Vd (+ at the top). The three leg midpoints feed a balanced star load of R = 20 ohm per phase; vph is marked across one resistor.](fig:q-gate2012-48)
 
-The rms value of load phase voltage is
+The rms value of load phase voltage is (the paper gives $V_d$ = 300 V only in the next question; it is needed here too)
 ', '**Answer: (B) 141.4 V.**
 
 ### The idea
@@ -35712,7 +35913,7 @@ In the 3-phase inverter circuit shown, the load is balanced and the gating schem
 
 ![A three-phase bridge of six switches, S1, S3, S5 on top and S4, S6, S2 below, fed by a dc source Vd (+ at the top). The three leg midpoints feed a balanced star load of R = 20 ohm per phase; vph is marked across one resistor.](fig:q-gate2012-48)
 
-The rms value of load phase voltage is
+The rms value of load phase voltage is (the paper gives $V_d$ = 300 V only in the next question; it is needed here too)
 ', solution_md = '**Answer: (B) 141.4 V.**
 
 ### The idea
@@ -35835,7 +36036,10 @@ The 300 V is printed only in the next question (Q49) of the paper.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', '(Common data with the previous question: 3-phase inverter in 180° conduction mode, balanced star load of $R = 20\ \Omega$ per phase.) If the dc bus voltage...', '(Common data with the previous question: 3-phase inverter in 180° conduction mode, balanced star load of $R = 20\ \Omega$ per phase.)
+    VALUES (subj, tid, 'NUMERICAL', 'Common Data for Questions 48 and 49: In the 3-phase inverter circuit shown, the load is balanced and the gating scheme is 180°-conduction mode. All the...', 'Common Data for Questions 48 and 49:
+In the 3-phase inverter circuit shown, the load is balanced and the gating scheme is 180°-conduction mode. All the switching devices are ideal.
+
+![A three-phase bridge of six switches, S1, S3, S5 on top and S4, S6, S2 below, fed by a dc source Vd (+ at the top). The three leg midpoints feed a balanced star load of R = 20 ohm per phase; vph is marked across one resistor.](fig:q-gate2012-48-s)
 
 If the dc bus voltage $V_d$ = 300 V, the power consumed by 3-phase load is
 ', '**Answer: (D) 3.0 kW.**
@@ -35866,7 +36070,10 @@ $$R_\text{total} = R + \frac{R}{2} = 1.5R, \qquad P = \frac{V_d^2}{1.5R}$$
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2012-49', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), '(Common data with the previous question: 3-phase inverter in 180° conduction mode, balanced star load of $R = 20\ \Omega$ per phase.) If the dc bus voltage...'), stem_md = '(Common data with the previous question: 3-phase inverter in 180° conduction mode, balanced star load of $R = 20\ \Omega$ per phase.)
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Common Data for Questions 48 and 49: In the 3-phase inverter circuit shown, the load is balanced and the gating scheme is 180°-conduction mode. All the...'), stem_md = 'Common Data for Questions 48 and 49:
+In the 3-phase inverter circuit shown, the load is balanced and the gating scheme is 180°-conduction mode. All the switching devices are ideal.
+
+![A three-phase bridge of six switches, S1, S3, S5 on top and S4, S6, S2 below, fed by a dc source Vd (+ at the top). The three leg midpoints feed a balanced star load of R = 20 ohm per phase; vph is marked across one resistor.](fig:q-gate2012-48-s)
 
 If the dc bus voltage $V_d$ = 300 V, the power consumed by 3-phase load is
 ', solution_md = '**Answer: (D) 3.0 kW.**
@@ -35905,6 +36112,85 @@ $$R_\text{total} = R + \frac{R}{2} = 1.5R, \qquad P = \frac{V_d^2}{1.5R}$$
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2.5 kW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '3.0 kW', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2012-48-s', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 265">
+<line x1="60.0" y1="40.0" x2="300.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="230.0" x2="300.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="40.0" x2="140.0" y2="71.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="103.5" x2="140.0" y2="135.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="71.5" x2="154.0" y2="99.5" stroke="currentColor" stroke-width="1.3"/><polygon points="154.0,99.5 149.4,95.7 153.7,93.5" fill="currentColor"/>
+<line x1="140.0" y1="135.0" x2="140.0" y2="166.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="198.5" x2="140.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="166.5" x2="154.0" y2="194.5" stroke="currentColor" stroke-width="1.3"/><polygon points="154.0,194.5 149.4,190.7 153.7,188.5" fill="currentColor"/>
+<circle cx="140.0" cy="135.0" r="3" fill="currentColor"/>
+<circle cx="140.0" cy="40.0" r="3" fill="currentColor"/>
+<circle cx="140.0" cy="230.0" r="3" fill="currentColor"/>
+<line x1="220.0" y1="40.0" x2="220.0" y2="71.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="103.5" x2="220.0" y2="135.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="71.5" x2="234.0" y2="99.5" stroke="currentColor" stroke-width="1.3"/><polygon points="234.0,99.5 229.4,95.7 233.7,93.5" fill="currentColor"/>
+<line x1="220.0" y1="135.0" x2="220.0" y2="166.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="198.5" x2="220.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="166.5" x2="234.0" y2="194.5" stroke="currentColor" stroke-width="1.3"/><polygon points="234.0,194.5 229.4,190.7 233.7,188.5" fill="currentColor"/>
+<circle cx="220.0" cy="135.0" r="3" fill="currentColor"/>
+<circle cx="220.0" cy="40.0" r="3" fill="currentColor"/>
+<circle cx="220.0" cy="230.0" r="3" fill="currentColor"/>
+<line x1="300.0" y1="40.0" x2="300.0" y2="71.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300.0" y1="103.5" x2="300.0" y2="135.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300.0" y1="71.5" x2="314.0" y2="99.5" stroke="currentColor" stroke-width="1.3"/><polygon points="314.0,99.5 309.4,95.7 313.7,93.5" fill="currentColor"/>
+<line x1="300.0" y1="135.0" x2="300.0" y2="166.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300.0" y1="198.5" x2="300.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300.0" y1="166.5" x2="314.0" y2="194.5" stroke="currentColor" stroke-width="1.3"/><polygon points="314.0,194.5 309.4,190.7 313.7,188.5" fill="currentColor"/>
+<circle cx="300.0" cy="135.0" r="3" fill="currentColor"/>
+<circle cx="300.0" cy="40.0" r="3" fill="currentColor"/>
+<circle cx="300.0" cy="230.0" r="3" fill="currentColor"/>
+<line x1="60.0" y1="120.0" x2="60.0" y2="131.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="139.0" x2="60.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="47.0" y1="131.0" x2="73.0" y2="131.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="53.0" y1="139.0" x2="67.0" y2="139.0" stroke="currentColor" stroke-width="3"/>
+<text x="80.0" y="123.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="80.0" y="149.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="23.4" y="135.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">V<tspan baseline-shift="sub" font-size="10">d</tspan></text>
+<line x1="60.0" y1="40.0" x2="60.0" y2="120.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="150.0" x2="60.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="118.6" y="87.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+<text x="118.6" y="182.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">4</tspan></text>
+<text x="198.6" y="87.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">3</tspan></text>
+<text x="198.6" y="182.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">6</tspan></text>
+<text x="278.6" y="87.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">5</tspan></text>
+<text x="278.6" y="182.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+<line x1="140.0" y1="135.0" x2="170.0" y2="135.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="170.0" y1="135.0" x2="170.0" y2="151.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="170.0" y1="151.0" x2="215.0" y2="151.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 215 151.0 A 5 5 0 0 1 225 151.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="225.0" y1="151.0" x2="295.0" y2="151.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 295 151.0 A 5 5 0 0 1 305 151.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="305.0" y1="151.0" x2="430.0" y2="151.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="430.0" y1="151.0" x2="430.0" y2="195.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="430.0" y1="195.0" x2="450.0" y2="195.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="135.0" x2="250.0" y2="135.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="135.0" x2="250.0" y2="143.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="143.0" x2="295.0" y2="143.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 295 143.0 A 5 5 0 0 1 305 143.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="305.0" y1="143.0" x2="450.0" y2="143.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300.0" y1="135.0" x2="410.0" y2="135.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="410.0" y1="135.0" x2="410.0" y2="95.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="410.0" y1="95.0" x2="450.0" y2="95.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="450.0,95.0 467.5,95.0 470.4,100.0 476.2,90.0 482.1,100.0 487.9,90.0 493.8,100.0 499.6,90.0 502.5,95.0 520.0,95.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="485.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R = 20 Ω</text>
+<polyline points="450.0,143.0 467.5,143.0 470.4,148.0 476.2,138.0 482.1,148.0 487.9,138.0 493.8,148.0 499.6,138.0 502.5,143.0 520.0,143.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="485.0" y="159.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text>
+<polyline points="450.0,195.0 467.5,195.0 470.4,200.0 476.2,190.0 482.1,200.0 487.9,190.0 493.8,200.0 499.6,190.0 502.5,195.0 520.0,195.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="485.0" y="211.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text>
+<line x1="520.0" y1="95.0" x2="520.0" y2="195.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="520.0" cy="143.0" r="3" fill="currentColor"/>
+<circle cx="520.0" cy="95.0" r="3" fill="currentColor"/>
+<circle cx="520.0" cy="195.0" r="3" fill="currentColor"/>
+<line x1="470.0" y1="109.0" x2="500.0" y2="109.0" stroke="currentColor" stroke-width="1.3"/><polygon points="500.0,109.0 495.4,111.0 495.4,107.0" fill="currentColor"/>
+<text x="475.3" y="122.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">v<tspan baseline-shift="sub" font-size="9">ph</tspan></text>
+<rect x="392.0" y="70.0" width="140.0" height="150.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="462.0" y="252.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3-phase balanced load</text>
+<text x="200.0" y="252.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3-phase inverter</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2012-49', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 185">
 <line x1="40.0" y1="30.0" x2="300.0" y2="30.0" stroke="currentColor" stroke-width="1.6"/>
 <line x1="40.0" y1="155.0" x2="300.0" y2="155.0" stroke="currentColor" stroke-width="1.6"/>
@@ -35927,7 +36213,7 @@ $$R_\text{total} = R + \frac{R}{2} = 1.5R, \qquad P = \frac{V_d^2}{1.5R}$$
 <text x="360.0" y="92.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
 <text x="210.0" y="176.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">total: R/2 + R = 1.5R = 30 Ω</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-three-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -39215,9 +39501,9 @@ INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELEC
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('pe-ch1-mock-fresh', 'Chapter 1 mock: fresh questions', 'CHAPTER', 27, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'power-devices'), 'FRESH', 'New APSC-style questions (one-line facts and hand-worked numericals, some from other APSC papers), at least one for every concept of the chapter.', 2) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'pe-ch1-mock-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'pe-ch1-mock-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'pe1-p-001'), (2, 'pe1-p-002'), (3, 'pe1-p-003'), (4, 'pe1-p-004'), (5, 'pe1-p-005'), (6, 'pe1-p-006'), (7, 'pe1-p-007'), (8, 'pe1-p-008'), (9, 'pe1-p-009'), (10, 'pe1-p-010'), (11, 'pe1-p-011'), (12, 'pe1-p-012'), (13, 'pe1-p-013'), (14, 'pe1-p-014'), (15, 'pe1-p-015'), (16, 'pe1-p-016'), (17, 'pe1-p-017'), (18, 'pe1-p-018'), (19, 'pe1-p-019'), (20, 'pe1-p-020'), (21, 'pe1-p-021'), (22, 'pe1-p-022'), (23, 'pe1-p-023'), (24, 'pe1-p-024'), (25, 'pe1-p-025'), (26, 'pe1-p-026'), (27, 'pe1-p-027'), (28, 'pe1-p-028'), (29, 'pe1-p-029'), (30, 'pe1-p-030'), (31, 'pe1-p-031'), (32, 'pe1-p-032')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('pe-ch1-mock-mix', 'Chapter 1 mock: mixed', 'CHAPTER', 28, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'power-devices'), 'MIX', 'Every concept again: about half exam questions, half new ones (none of them in the fresh mock).', 3) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('pe-ch1-mock-mix', 'Chapter 1 mock: mixed', 'CHAPTER', 30, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'power-devices'), 'MIX', 'Every concept again: about half exam questions, half new ones (none of them in the fresh mock).', 3) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'pe-ch1-mock-mix');
-INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'pe-ch1-mock-mix'), v.pos, qq.id, NULL FROM (VALUES (1, 'gate-2018-4'), (2, 'gate-2010-24'), (3, 'aegcl-2023-69'), (4, 'gate-2017_1-15'), (5, 'gate-2022-22'), (6, 'aegcl-2023-72'), (7, 'pe1-p-033'), (8, 'pe1-p-034'), (9, 'gate-2026-27'), (10, 'pe1-p-035'), (11, 'pe1-p-036'), (12, 'gate-2009-16'), (13, 'gate-2003-27'), (14, 'aegcl-2023-77'), (15, 'gate-2014-s2-q55'), (16, 'gate-2007-75'), (17, 'gate-2001-1-23'), (18, 'ese-2023-111'), (19, 'ese-2019-135'), (20, 'pe1-p-037'), (21, 'pe1-p-038'), (22, 'pe1-p-039'), (23, 'pe1-p-040'), (24, 'gate-1997-1-10'), (25, 'gate-1998-1-25'), (26, 'gate-2013-44'), (27, 'pe1-p-041'), (28, 'pe1-p-042'), (29, 'gate2016-s1-q23'), (30, 'gate-1998-1-24'), (31, 'ese-2017-126'), (32, 'ese-2023-110'), (33, 'ese-2024-141'), (34, 'ese-2026-65'), (35, 'pe1-p-043'), (36, 'pe1-p-044'), (37, 'pe1-p-045')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
+INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'pe-ch1-mock-mix'), v.pos, qq.id, NULL FROM (VALUES (1, 'gate-2018-4'), (2, 'gate-2010-24'), (3, 'aegcl-2023-69'), (4, 'gate-2017_1-15'), (5, 'gate-2022-22'), (6, 'aegcl-2023-72'), (7, 'pe1-p-033'), (8, 'pe1-p-034'), (9, 'gate-2026-27'), (10, 'pe1-p-035'), (11, 'pe1-p-036'), (12, 'gate-2009-16'), (13, 'gate-2003-27'), (14, 'aegcl-2023-77'), (15, 'gate-2014-s2-q55'), (16, 'gate-2007-74'), (17, 'gate-2007-75'), (18, 'gate-2001-1-23'), (19, 'ese-2023-111'), (20, 'ese-2019-135'), (21, 'pe1-p-037'), (22, 'pe1-p-038'), (23, 'pe1-p-039'), (24, 'pe1-p-040'), (25, 'gate-1997-1-10'), (26, 'gate-1998-1-25'), (27, 'gate-2013-44'), (28, 'pe1-p-041'), (29, 'pe1-p-042'), (30, 'gate2016-s1-q23'), (31, 'gate-1998-1-24'), (32, 'ese-2017-126'), (33, 'ese-2023-110'), (34, 'ese-2024-141'), (35, 'ese-2026-65'), (36, 'pe1-p-043'), (37, 'pe1-p-044'), (38, 'pe1-p-045')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
 -- fixes
 -- clean-up
 DELETE FROM question_link l WHERE NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = l.gate_question_id) OR NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = l.state_question_id);

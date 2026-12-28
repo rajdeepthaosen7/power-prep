@@ -4,13 +4,16 @@ import java.util.Collection;
 import java.util.List;
 
 interface StudiedMockRepository {
+    int ALL = Integer.MAX_VALUE;
+
     List<StudiedMockSummary.Chapter> studiedChapters(long userId);
 
     List<StudiedMockSummary.Mock> mocks(long userId);
 
     /**
      * Up to {@code length} questions of the chapters, spread evenly over them; inside a chapter the ones answered wrong
-     * last time come first, then the untried and the unsure ones, then the rest, at random.
+     * last time come first, then the untried and the unsure ones, then the rest, at random. With {@code length}
+     * {@link #ALL}: all of them, in that order.
      */
     List<Integer> pick(long userId, Collection<Integer> chapterIds, boolean pyqOnly, int length);
 
@@ -35,6 +38,9 @@ interface StudiedMockRepository {
 
     /** The words, options and right answers of these questions, to find the same question under another number. */
     List<SameQuestions.Text> texts(long userId, Collection<Integer> questionIds);
+
+    /** The past questions that share one statement, data or figure. */
+    LinkedQuestions linked();
 
     List<StudiedMockSummary.OldGate> oldGate(long userId);
 

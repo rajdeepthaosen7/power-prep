@@ -86,7 +86,7 @@
 
     ![A three-phase bridge of six switches, S1, S3, S5 on top and S4, S6, S2 below, fed by a dc source Vd (+ at the top). The three leg midpoints feed a balanced star load of R = 20 ohm per phase; vph is marked across one resistor.](fig:q-gate2012-48)
 
-    The rms value of load phase voltage is
+    The rms value of load phase voltage is (the paper gives $V_d$ = 300 V only in the next question; it is needed here too)
   options:
     - {label: A, md: "106.1 V"}
     - {label: B, md: "141.4 V", correct: true}
@@ -110,7 +110,10 @@
   difficulty: 1
   status: OFFICIAL_KEY
   stem: |
-    (Common data with the previous question: 3-phase inverter in 180° conduction mode, balanced star load of $R = 20\ \Omega$ per phase.)
+    Common Data for Questions 48 and 49:
+    In the 3-phase inverter circuit shown, the load is balanced and the gating scheme is 180°-conduction mode. All the switching devices are ideal.
+
+    ![A three-phase bridge of six switches, S1, S3, S5 on top and S4, S6, S2 below, fed by a dc source Vd (+ at the top). The three leg midpoints feed a balanced star load of R = 20 ohm per phase; vph is marked across one resistor.](fig:q-gate2012-48-s)
 
     If the dc bus voltage $V_d$ = 300 V, the power consumed by 3-phase load is
   options:

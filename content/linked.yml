@@ -1,0 +1,72 @@
+# Linked questions: past questions that share one statement, one set of data or one figure (GATE called them "Common Data
+# Questions" and "Statement for Linked Answer Questions", 2003 to 2013), and passages with several blanks.
+# One line = one set, its parts in the order of the paper. Built into table question_linked by content/tools/build_linked.py.
+# Rules (owner, 28 Dec 2026: "the second question from that linked question is only given in mock"):
+#   - a mock or set the portal makes takes every part, side by side and in this order, or none;
+#   - every part carries the whole statement, its data and its figure in its own stem, never "see the previous question",
+#     and never the answer of an earlier part (they stand side by side);
+#   - a new linked question goes in only with its other parts and a line here. The build stops when a stem points back or says
+#     "common data" / "linked answer" and has no line here.
+linked:
+  # GATE-2003
+  - [gate2003-q72, gate2003-q73]
+  - [gate2003-q88, gate2003-q89]
+  # GATE-2004
+  - [gate2004-q83, gate2004-q84]
+  # GATE-2005
+  - [gate2005-q81a, gate2005-q81b]
+  - [gate2005-q82a, gate2005-q82b]
+  - [gate2005-q83a, gate2005-q83b]
+  - [gate2005-q84a, gate2005-q84b]
+  - [gate2005-q85a, gate2005-q85b]
+  # GATE-2006
+  - [gate2006-q71, gate2006-q72, gate2006-q73]
+  - [gate2006-q74, gate2006-q75]
+  - [gate2006-q78, gate2006-q79]
+  - [gate2006-q80, gate2006-q81]
+  - [gate2006-q82, gate2006-q83]
+  - [gate2006-q84, gate-2006-85]
+  # GATE-2007
+  - [gate2007-q71, gate2007-q72, gate2007-q73]
+  - [gate-2007-74, gate-2007-75]
+  - [gate-2007-76, gate-2007-77]
+  - [gate2007-q78, gate-2007-79]
+  - [gate2007-q80, gate2007-q81]
+  - [gate-2007-82, gate-2007-83]
+  - [gate2007-q84, gate2007-q85]
+  # GATE-2008
+  - [gate2008-q71, gate2008-q72, gate2008-q73]
+  - [gate2008-q74, gate2008-q75]
+  - [gate-2008-76, gate2008-q77]
+  - [gate2008-q78, gate2008-q79]
+  - [gate2008-q80, gate2008-q81]
+  - [gate2008-q82, gate2008-q83]
+  - [gate2008-q84, gate2008-q85]
+  # GATE-2009
+  - [gate2009-q51, gate2009-q52]
+  - [gate-2009-53, gate2009-q54]
+  - [gate2009-q55, gate2009-q56]
+  - [gate2009-q57, gate2009-q58]
+  - [gate2009-q59, gate2009-q60]
+  # GATE-2010
+  - [gate2010-q48, gate2010-q49]
+  - [gate-2010-50, gate2010-q51]
+  - [gate-2010-52, gate2010-q53]
+  - [gate2010-q54, gate-2010-55]
+  # GATE-2011
+  - [gate-2011-48, gate-2011-49]
+  - [gate2011-q50, gate2011-q51]
+  - [gate2011-q52, gate2011-q53]
+  - [gate-2011-54, gate-2011-55]
+  # GATE-2012
+  - [gate-2012-48, gate-2012-49]
+  - [gate2012-q50, gate2012-q51]
+  - [gate2012-q52, gate2012-q53]
+  - [gate2012-q54, gate2012-q55]
+  # GATE-2013
+  - [gate-2013-48, gate-2013-49]
+  - [gate2013-q50, gate2013-q51]
+  - [gate2013-q52, gate2013-q53]
+  - [gate-2013-54, gate-2013-55]
+  # APDCL 2023 Paper II, a passage with 8 blanks
+  - [apdcl-gs-2023-77, apdcl-gs-2023-78, apdcl-gs-2023-79, apdcl-gs-2023-80, apdcl-gs-2023-81, apdcl-gs-2023-82, apdcl-gs-2023-83, apdcl-gs-2023-84]

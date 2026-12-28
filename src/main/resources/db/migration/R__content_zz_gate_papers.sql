@@ -33940,10 +33940,10 @@ $1.273\cdot0.866 = 1.10$; $\div\sqrt2 = 0.78$ V. Option **(A)**.
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2003-q89: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'With reference to the output waveform given in the figure of the previous question, the output of the converter will be free from the 5th harmonic when', 'With reference to the output waveform given in the figure of the previous question, the output of the converter will
-be free from the 5th harmonic when
+    VALUES (subj, tid, 'An inverter has a periodic output voltage with the output waveform as shown in the figure, with conduction angle α. The output of the converter will be free...', 'An inverter has a periodic output voltage with the output waveform as shown in the figure, with conduction angle α. The
+output of the converter will be free from the 5th harmonic when
 
-![The same quasi-square output as the previous question: pulses of width alpha in each half cycle](fig:q-gate2003-88-s)
+![Quasi-square output: +1 V for a pulse of width alpha centred in the positive half cycle, -1 V for a pulse of width alpha centred in the negative half cycle, and zero in between](fig:q-gate2003-88-s)
 ', '**Answer: (A) α = 72°.**
 
 ### The idea
@@ -33961,10 +33961,10 @@ One cycle of the 5th: $\dfrac{360}{5} = 72°$. Option **(A)**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2003-q89', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'With reference to the output waveform given in the figure of the previous question, the output of the converter will be free from the 5th harmonic when'), stem_md = 'With reference to the output waveform given in the figure of the previous question, the output of the converter will
-be free from the 5th harmonic when
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An inverter has a periodic output voltage with the output waveform as shown in the figure, with conduction angle α. The output of the converter will be free...'), stem_md = 'An inverter has a periodic output voltage with the output waveform as shown in the figure, with conduction angle α. The
+output of the converter will be free from the 5th harmonic when
 
-![The same quasi-square output as the previous question: pulses of width alpha in each half cycle](fig:q-gate2003-88-s)
+![Quasi-square output: +1 V for a pulse of width alpha centred in the positive half cycle, -1 V for a pulse of width alpha centred in the negative half cycle, and zero in between](fig:q-gate2003-88-s)
 ', solution_md = '**Answer: (A) α = 72°.**
 
 ### The idea
@@ -39841,8 +39841,8 @@ Small magnetising current → small error. So a CT core is made of very good iro
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2004-q84: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'In the CT of the previous question (50 Hz, bar primary, 500 secondary turns, 5 A into a purely resistive burden of 1 Ω, magnetizing ampere-turns 200), the...', 'In the CT of the previous question (50 Hz, bar primary, 500 secondary turns, 5 A into a purely resistive burden of
-1 Ω, magnetizing ampere-turns 200), the core flux under the given operating condition is
+    VALUES (subj, tid, 'A 50 Hz, bar primary CT has a secondary with 500 turns. The secondary supplies 5 A current into a purely resistive burden of 1 Ω. The magnetizing...', 'A 50 Hz, bar primary CT has a secondary with 500 turns. The secondary supplies 5 A current into a purely resistive
+burden of 1 Ω. The magnetizing ampere-turns is 200. The core flux in the CT under this operating condition is
 ', '**Answer: (B) 45.0 μWb.**
 
 ### The idea
@@ -39872,8 +39872,8 @@ A CT works with a very small flux. The 200 ampere-turns were needed only for the
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q84', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the CT of the previous question (50 Hz, bar primary, 500 secondary turns, 5 A into a purely resistive burden of 1 Ω, magnetizing ampere-turns 200), the...'), stem_md = 'In the CT of the previous question (50 Hz, bar primary, 500 secondary turns, 5 A into a purely resistive burden of
-1 Ω, magnetizing ampere-turns 200), the core flux under the given operating condition is
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 50 Hz, bar primary CT has a secondary with 500 turns. The secondary supplies 5 A current into a purely resistive burden of 1 Ω. The magnetizing...'), stem_md = 'A 50 Hz, bar primary CT has a secondary with 500 turns. The secondary supplies 5 A current into a purely resistive
+burden of 1 Ω. The magnetizing ampere-turns is 200. The core flux in the CT under this operating condition is
 ', solution_md = '**Answer: (B) 45.0 μWb.**
 
 ### The idea
@@ -44976,8 +44976,10 @@ The coil keeps its 2 A at the change. These 2 A must now go through the 20 Ω an
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2005-q81b: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, '(Statement as in the previous question.) For the value as obtained in (a), the time taken for 95% of the stored energy to be dissipated is close to', '(Statement as in the previous question.) For the value as obtained in (a), the time taken for 95% of the stored
-energy to be dissipated is close to
+    VALUES (subj, tid, 'A coil of inductance 10 H and resistance 40 Ω is connected as shown in the figure. After the switch S has been in contact with point 1 for a very long time,...', 'A coil of inductance 10 H and resistance 40 Ω is connected as shown in the figure. After the switch S has been in
+contact with point 1 for a very long time, it is moved to point 2 at $t = 0$. The resistance $R$ is such that the voltage
+across the coil is 120 V at $t = 0^+$. For this value of $R$, the time taken for 95% of the stored energy to be dissipated is
+close to
 
 ![Switch S at point 1 connects a 120 V source across 20 ohm in series with the coil (10 H, 40 ohm); at point 2 the source is replaced by a resistor R](fig:q-gate2005-81a-s)
 ', '**Answer: (B) 0.15 s.**
@@ -44999,8 +45001,10 @@ Energy goes with the **square** of the current. So it dies twice as fast: $e^{-2
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q81b', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), '(Statement as in the previous question.) For the value as obtained in (a), the time taken for 95% of the stored energy to be dissipated is close to'), stem_md = '(Statement as in the previous question.) For the value as obtained in (a), the time taken for 95% of the stored
-energy to be dissipated is close to
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A coil of inductance 10 H and resistance 40 Ω is connected as shown in the figure. After the switch S has been in contact with point 1 for a very long time,...'), stem_md = 'A coil of inductance 10 H and resistance 40 Ω is connected as shown in the figure. After the switch S has been in
+contact with point 1 for a very long time, it is moved to point 2 at $t = 0$. The resistance $R$ is such that the voltage
+across the coil is 120 V at $t = 0^+$. For this value of $R$, the time taken for 95% of the stored energy to be dissipated is
+close to
 
 ![Switch S at point 1 connects a 120 V source across 20 ohm in series with the coil (10 H, 40 ohm); at point 2 the source is replaced by a resistor R](fig:q-gate2005-81a-s)
 ', solution_md = '**Answer: (B) 0.15 s.**
@@ -45134,8 +45138,8 @@ Diagonal must be $1,\ e^{-3t}$: only (A) and (C). Then the test: derivative at $
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2005-q82b: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, '(Continuing the previous question.) For the same system, with $X(0) = [-1 \;\; 3]^T$ and a unit step input, the state transition equation (the solution) is', '(Continuing the previous question.) For the same system, with $X(0) = [-1 \;\; 3]^T$ and a unit step input, the state
-transition equation (the solution) is
+    VALUES (subj, tid, 'A state variable system $\dot X(t) = \begin{bmatrix}0 & 1\\0 & -3\end{bmatrix}X(t) + \begin{bmatrix}1\\0\end{bmatrix}u(t)$ has the initial condition $X(0) =...', 'A state variable system $\dot X(t) = \begin{bmatrix}0 & 1\\0 & -3\end{bmatrix}X(t) + \begin{bmatrix}1\\0\end{bmatrix}u(t)$
+has the initial condition $X(0) = [-1 \;\; 3]^T$ and a unit step input $u(t)$. Its state transition equation (the solution) is
 ', '**Answer: (C) $X(t) = \begin{bmatrix}t - e^{-3t}\\3e^{-3t}\end{bmatrix}$.**
 
 ### The idea
@@ -45154,8 +45158,8 @@ Read the matrix as two small equations and solve from the bottom.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2005-q82b', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), '(Continuing the previous question.) For the same system, with $X(0) = [-1 \;\; 3]^T$ and a unit step input, the state transition equation (the solution) is'), stem_md = '(Continuing the previous question.) For the same system, with $X(0) = [-1 \;\; 3]^T$ and a unit step input, the state
-transition equation (the solution) is
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A state variable system $\dot X(t) = \begin{bmatrix}0 & 1\\0 & -3\end{bmatrix}X(t) + \begin{bmatrix}1\\0\end{bmatrix}u(t)$ has the initial condition $X(0) =...'), stem_md = 'A state variable system $\dot X(t) = \begin{bmatrix}0 & 1\\0 & -3\end{bmatrix}X(t) + \begin{bmatrix}1\\0\end{bmatrix}u(t)$
+has the initial condition $X(0) = [-1 \;\; 3]^T$ and a unit step input $u(t)$. Its state transition equation (the solution) is
 ', solution_md = '**Answer: (C) $X(t) = \begin{bmatrix}t - e^{-3t}\\3e^{-3t}\end{bmatrix}$.**
 
 ### The idea
@@ -45258,8 +45262,9 @@ At unity power factor the drop $XI$ stands at right angles to the voltage: Pytha
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2005-q83b: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, '(Continuing the previous question: 6.6 kV, star, $Xs = 20$ Ω, full load at unity pf.) The power (torque) angle is close to', '(Continuing the previous question: 6.6 kV, star, $X_s = 20$ Ω, full load at unity pf.) The power (torque) angle is
-close to
+    VALUES (subj, tid, 'A 1000 kVA, 6.6 kV, 3-phase, star connected cylindrical pole synchronous generator has a synchronous reactance of 20 Ω. Neglect the armature resistance and...', 'A 1000 kVA, 6.6 kV, 3-phase, star connected cylindrical pole synchronous generator has a synchronous reactance of
+20 Ω. Neglect the armature resistance and consider operation at full load and unity power factor. The power (torque)
+angle is close to
 ', '**Answer: (C) 24.6°.**
 
 ### The idea
@@ -45276,8 +45281,9 @@ $\tan\delta = \dfrac{1750}{3810} = 0.46$: 24.6°. Option **(C)**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q83b', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), '(Continuing the previous question: 6.6 kV, star, $Xs = 20$ Ω, full load at unity pf.) The power (torque) angle is close to'), stem_md = '(Continuing the previous question: 6.6 kV, star, $X_s = 20$ Ω, full load at unity pf.) The power (torque) angle is
-close to
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 1000 kVA, 6.6 kV, 3-phase, star connected cylindrical pole synchronous generator has a synchronous reactance of 20 Ω. Neglect the armature resistance and...'), stem_md = 'A 1000 kVA, 6.6 kV, 3-phase, star connected cylindrical pole synchronous generator has a synchronous reactance of
+20 Ω. Neglect the armature resistance and consider operation at full load and unity power factor. The power (torque)
+angle is close to
 ', solution_md = '**Answer: (C) 24.6°.**
 
 ### The idea
@@ -45372,8 +45378,8 @@ $\dfrac{220^2}{4000} = 12.1\ \Omega$. Option **(D)**.
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2005-q84b: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, '(Continuing the previous question: 220 kV, three-phase fault level 4000 MVA, single line to ground fault level 5000 MVA.) The zero sequence driving point...', '(Continuing the previous question: 220 kV, three-phase fault level 4000 MVA, single line to ground fault level
-5000 MVA.) The zero sequence driving point reactance at the bus is
+    VALUES (subj, tid, 'At a 220 kV substation of a power system, the three-phase fault level is 4000 MVA and the single-line to ground fault level is 5000 MVA. Neglecting...', 'At a 220 kV substation of a power system, the three-phase fault level is 4000 MVA and the single-line to ground fault
+level is 5000 MVA. Neglecting resistance and shunt susceptances, the zero sequence driving point reactance at the bus is
 ', '**Answer: (B) 4.84 Ω.**
 
 ### The idea
@@ -45391,8 +45397,8 @@ From the earth-fault level get the sum $2X_1+X_0$, then take off what is known.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2005-q84b', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), '(Continuing the previous question: 220 kV, three-phase fault level 4000 MVA, single line to ground fault level 5000 MVA.) The zero sequence driving point...'), stem_md = '(Continuing the previous question: 220 kV, three-phase fault level 4000 MVA, single line to ground fault level
-5000 MVA.) The zero sequence driving point reactance at the bus is
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'At a 220 kV substation of a power system, the three-phase fault level is 4000 MVA and the single-line to ground fault level is 5000 MVA. Neglecting...'), stem_md = 'At a 220 kV substation of a power system, the three-phase fault level is 4000 MVA and the single-line to ground fault
+level is 5000 MVA. Neglecting resistance and shunt susceptances, the zero sequence driving point reactance at the bus is
 ', solution_md = '**Answer: (B) 4.84 Ω.**
 
 ### The idea
@@ -45490,8 +45496,9 @@ How much more current per volt at the gate?
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2005-q85b: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, '(Continuing the previous question: common-source amplifier, $gm = 1$ mS, drain resistor 10 kΩ.) The voltage gain of the amplifier is', '(Continuing the previous question: common-source amplifier, $g_m = 1$ mS, drain resistor 10 kΩ.) The voltage gain of
-the amplifier is
+    VALUES (subj, tid, 'An N-channel MOSFET amplifier (common source) has $V{DD} = 25$ V, drain resistor $R = 10$ kΩ, and gate bias 2 V plus a small signal $v{in}$ = 2 mV. From its...', 'An N-channel MOSFET amplifier (common source) has $V_{DD} = 25$ V, drain resistor $R = 10$ kΩ, and gate bias 2 V plus a
+small signal $v_{in}$ = 2 mV. From its output characteristics (saturation region), the drain current is 1, 2, 3 and 4 mA for
+$V_{GS}$ = 1, 2, 3 and 4 V respectively. The voltage gain of the amplifier is
 ', '**Answer: (D) -10.**
 
 ### The idea
@@ -45509,8 +45516,9 @@ $1\ \text{mS}\cdot10\ \text{k} = 10$. Option **(D)**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q85b', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), '(Continuing the previous question: common-source amplifier, $gm = 1$ mS, drain resistor 10 kΩ.) The voltage gain of the amplifier is'), stem_md = '(Continuing the previous question: common-source amplifier, $g_m = 1$ mS, drain resistor 10 kΩ.) The voltage gain of
-the amplifier is
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An N-channel MOSFET amplifier (common source) has $V{DD} = 25$ V, drain resistor $R = 10$ kΩ, and gate bias 2 V plus a small signal $v{in}$ = 2 mV. From its...'), stem_md = 'An N-channel MOSFET amplifier (common source) has $V_{DD} = 25$ V, drain resistor $R = 10$ kΩ, and gate bias 2 V plus a
+small signal $v_{in}$ = 2 mV. From its output characteristics (saturation region), the drain current is 1, 2, 3 and 4 mA for
+$V_{GS}$ = 1, 2, 3 and 4 V respectively. The voltage gain of the amplifier is
 ', solution_md = '**Answer: (D) -10.**
 
 ### The idea
@@ -51536,7 +51544,8 @@ $1.1\cdot0.8\cdot\sin30° = 0.44$; $1-0.44 = 0.56$. Option **(C)**.
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2006-q75: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'For the generator of the previous question (100 MVA, H = 5 MJ/MVA, 50 Hz): if the initial accelerating power is X pu, the initial acceleration in elect...', 'For the generator of the previous question (100 MVA, H = 5 MJ/MVA, 50 Hz): if the initial accelerating power is X pu,
+    VALUES (subj, tid, 'A 100 MVA, 50 Hz generator with an inertia constant of 5 MJ/MVA feeds power to an infinite bus through a double circuit transmission line. A 3 phase fault...', 'A 100 MVA, 50 Hz generator with an inertia constant of 5 MJ/MVA feeds power to an infinite bus through a double circuit
+transmission line. A 3 phase fault occurs at the middle point of one of the lines. If the initial accelerating power is X pu,
 the initial acceleration in elect deg/sec², and the inertia constant in MJ-sec/elect deg respectively will be
 ', '**Answer: (B) 1800X, 0.056.**
 
@@ -51555,7 +51564,8 @@ $\dfrac{180\cdot50}{5} = 1800$; $M = \dfrac{500}{9000} = 0.056$. Option **(B)**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q75', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the generator of the previous question (100 MVA, H = 5 MJ/MVA, 50 Hz): if the initial accelerating power is X pu, the initial acceleration in elect...'), stem_md = 'For the generator of the previous question (100 MVA, H = 5 MJ/MVA, 50 Hz): if the initial accelerating power is X pu,
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 100 MVA, 50 Hz generator with an inertia constant of 5 MJ/MVA feeds power to an infinite bus through a double circuit transmission line. A 3 phase fault...'), stem_md = 'A 100 MVA, 50 Hz generator with an inertia constant of 5 MJ/MVA feeds power to an infinite bus through a double circuit
+transmission line. A 3 phase fault occurs at the middle point of one of the lines. If the initial accelerating power is X pu,
 the initial acceleration in elect deg/sec², and the inertia constant in MJ-sec/elect deg respectively will be
 ', solution_md = '**Answer: (B) 1800X, 0.056.**
 
@@ -51656,9 +51666,10 @@ $\dfrac{1/sC}{R+1/sC} = \dfrac{1}{1+RCs}$. Option **(A)**.
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2006-q79: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'For the 8 bit ADC with the first order RC anti-aliasing filter of the previous question (full-scale sinusoidal input), what is the SNR (in dB) of the ADC?...', 'For the 8 bit ADC with the first order RC anti-aliasing filter of the previous question (full-scale sinusoidal
-input), what is the SNR (in dB) of the ADC? Also find the frequency (in decades, above the filter corner) at the
-filter output at which the filter attenuation just exceeds the SNR of the ADC.
+    VALUES (subj, tid, 'An 8 bit ADC has an anti-aliasing filter in front of it: a first order RC filter (series R, shunt C, the ADC taking the capacitor voltage) with R = 1 Ω and...', 'An 8 bit ADC has an anti-aliasing filter in front of it: a first order RC filter (series R, shunt C, the ADC taking the
+capacitor voltage) with R = 1 Ω and C = 1 F. The ADC is designed to span a sinusoidal signal with peak to peak amplitude equal
+to the full scale range of the ADC. What is the SNR (in dB) of the ADC? Also find the frequency (in decades, above the filter
+corner) at the filter output at which the filter attenuation just exceeds the SNR of the ADC.
 ', '**Answer: (B) 50 dB, 2.5 decades.**
 
 ### The idea
@@ -51676,9 +51687,10 @@ $6.02\cdot8+1.76 = 50$ dB; $\dfrac{50}{20} = 2.5$. Option **(B)**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q79', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the 8 bit ADC with the first order RC anti-aliasing filter of the previous question (full-scale sinusoidal input), what is the SNR (in dB) of the ADC?...'), stem_md = 'For the 8 bit ADC with the first order RC anti-aliasing filter of the previous question (full-scale sinusoidal
-input), what is the SNR (in dB) of the ADC? Also find the frequency (in decades, above the filter corner) at the
-filter output at which the filter attenuation just exceeds the SNR of the ADC.
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An 8 bit ADC has an anti-aliasing filter in front of it: a first order RC filter (series R, shunt C, the ADC taking the capacitor voltage) with R = 1 Ω and...'), stem_md = 'An 8 bit ADC has an anti-aliasing filter in front of it: a first order RC filter (series R, shunt C, the ADC taking the
+capacitor voltage) with R = 1 Ω and C = 1 F. The ADC is designed to span a sinusoidal signal with peak to peak amplitude equal
+to the full scale range of the ADC. What is the SNR (in dB) of the ADC? Also find the frequency (in decades, above the filter
+corner) at the filter output at which the filter attenuation just exceeds the SNR of the ADC.
 ', solution_md = '**Answer: (B) 50 dB, 2.5 decades.**
 
 ### The idea
@@ -51778,8 +51790,8 @@ Two runs, two unknowns. Iron loss stays, copper loss goes with the square of the
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2006-q81: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'For the 300 kVA transformer of the previous question (iron loss 4.12 kW, full-load copper loss 8.51 kW), what is the maximum efficiency (in %) at unity pf load?', 'For the 300 kVA transformer of the previous question (iron loss 4.12 kW, full-load copper loss 8.51 kW), what is the
-maximum efficiency (in %) at unity pf load?
+    VALUES (subj, tid, 'A 300 kVA transformer has 95% efficiency at full load 0.8 pf lagging and 96% efficiency at half load, unity pf. What is the maximum efficiency (in %) at...', 'A 300 kVA transformer has 95% efficiency at full load 0.8 pf lagging and 96% efficiency at half load, unity pf. What is
+the maximum efficiency (in %) at unity pf load?
 ', '**Answer: (B) 96.2.**
 
 ### The idea
@@ -51798,8 +51810,8 @@ Best where copper = iron. So whole loss = 2 × iron loss.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q81', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the 300 kVA transformer of the previous question (iron loss 4.12 kW, full-load copper loss 8.51 kW), what is the maximum efficiency (in %) at unity pf load?'), stem_md = 'For the 300 kVA transformer of the previous question (iron loss 4.12 kW, full-load copper loss 8.51 kW), what is the
-maximum efficiency (in %) at unity pf load?
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 300 kVA transformer has 95% efficiency at full load 0.8 pf lagging and 96% efficiency at half load, unity pf. What is the maximum efficiency (in %) at...'), stem_md = 'A 300 kVA transformer has 95% efficiency at full load 0.8 pf lagging and 96% efficiency at half load, unity pf. What is
+the maximum efficiency (in %) at unity pf load?
 ', solution_md = '**Answer: (B) 96.2.**
 
 ### The idea
@@ -51900,11 +51912,12 @@ Bus 1: $1-\dfrac{0.08}{0.24} = 0.67$. Bus 3: $1-\dfrac{0.16}{0.24} = 0.33$. Opti
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2006-q83: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'For the system of the previous question, the bus admittance matrix is $Y{bus} = \begin{bmatrix} -j8.75 & j1.25 & j2.50 \\ j1.25 & -j6.25 & j2.50 \\ j2.50 &...', 'For the system of the previous question, the bus admittance matrix is
-$Y_{bus} = \begin{bmatrix} -j8.75 & j1.25 & j2.50 \\ j1.25 & -j6.25 & j2.50 \\ j2.50 & j2.50 & -j5.00 \end{bmatrix}$ pu,
-and generators (1.0 pu behind their reactances) are connected at buses 1 and 2. After the solid 3 phase fault at bus
-2 (post-fault $V_1 = 0.667$ pu), the per unit fault feeds from the generators connected to buses 1 and 2 respectively
-are
+    VALUES (subj, tid, 'A power system for fault studies has $Z{bus} = \begin{bmatrix} j0.16 & j0.08 & j0.12 \\ j0.08 & j0.24 & j0.16 \\ j0.12 & j0.16 & j0.34 \end{bmatrix}$ pu and...', 'A power system for fault studies has
+$Z_{bus} = \begin{bmatrix} j0.16 & j0.08 & j0.12 \\ j0.08 & j0.24 & j0.16 \\ j0.12 & j0.16 & j0.34 \end{bmatrix}$ pu and
+$Y_{bus} = \begin{bmatrix} -j8.75 & j1.25 & j2.50 \\ j1.25 & -j6.25 & j2.50 \\ j2.50 & j2.50 & -j5.00 \end{bmatrix}$ pu.
+Generators (1.0 pu behind their reactances) are connected at buses 1 and 2. The pre-fault voltages are 1.0 pu at all the
+buses and the system was unloaded. After a solid 3 phase fault at bus 2, the per unit fault feeds from the generators
+connected to buses 1 and 2 respectively are
 ', '**Answer: (C) 1.66, 2.50.**
 
 ### The idea
@@ -51927,11 +51940,12 @@ Row sum of Y = what hangs from the bus to earth: here the generator. Its current
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2006-q83', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the system of the previous question, the bus admittance matrix is $Y{bus} = \begin{bmatrix} -j8.75 & j1.25 & j2.50 \\ j1.25 & -j6.25 & j2.50 \\ j2.50 &...'), stem_md = 'For the system of the previous question, the bus admittance matrix is
-$Y_{bus} = \begin{bmatrix} -j8.75 & j1.25 & j2.50 \\ j1.25 & -j6.25 & j2.50 \\ j2.50 & j2.50 & -j5.00 \end{bmatrix}$ pu,
-and generators (1.0 pu behind their reactances) are connected at buses 1 and 2. After the solid 3 phase fault at bus
-2 (post-fault $V_1 = 0.667$ pu), the per unit fault feeds from the generators connected to buses 1 and 2 respectively
-are
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A power system for fault studies has $Z{bus} = \begin{bmatrix} j0.16 & j0.08 & j0.12 \\ j0.08 & j0.24 & j0.16 \\ j0.12 & j0.16 & j0.34 \end{bmatrix}$ pu and...'), stem_md = 'A power system for fault studies has
+$Z_{bus} = \begin{bmatrix} j0.16 & j0.08 & j0.12 \\ j0.08 & j0.24 & j0.16 \\ j0.12 & j0.16 & j0.34 \end{bmatrix}$ pu and
+$Y_{bus} = \begin{bmatrix} -j8.75 & j1.25 & j2.50 \\ j1.25 & -j6.25 & j2.50 \\ j2.50 & j2.50 & -j5.00 \end{bmatrix}$ pu.
+Generators (1.0 pu behind their reactances) are connected at buses 1 and 2. The pre-fault voltages are 1.0 pu at all the
+buses and the system was unloaded. After a solid 3 phase fault at bus 2, the per unit fault feeds from the generators
+connected to buses 1 and 2 respectively are
 ', solution_md = '**Answer: (C) 1.66, 2.50.**
 
 ### The idea
@@ -51978,6 +51992,8 @@ Row sum of Y = what hangs from the bus to earth: here the generator. Its current
 commutating capacitor is 1 μF; it reverses its charge through the main thyristor M, a 2 mH inductor and a diode;
 an auxiliary thyristor A turns M off. The load current is assumed to be constant at 10 A. The minimum time in μs for
 which the SCR M should be ON is
+
+![A voltage-commutated chopper from V = 250 V: main thyristor M on the top wire, a 1 μF capacitor, auxiliary thyristor A, a 2 mH inductor with its diode, a freewheeling diode, then a smoothing inductor and the dc motor (current i_L).](fig:q-gate2006-85-s)
 ', '**Answer: (B) 140.**
 
 ### The idea
@@ -51999,6 +52015,8 @@ $\pi\sqrt{2\cdot10^{-3}\cdot10^{-6}} = 140\ \mu$s. Option **(B)**.
 commutating capacitor is 1 μF; it reverses its charge through the main thyristor M, a 2 mH inductor and a diode;
 an auxiliary thyristor A turns M off. The load current is assumed to be constant at 10 A. The minimum time in μs for
 which the SCR M should be ON is
+
+![A voltage-commutated chopper from V = 250 V: main thyristor M on the top wire, a 1 μF capacitor, auxiliary thyristor A, a 2 mH inductor with its diode, a freewheeling diode, then a smoothing inductor and the dc motor (current i_L).](fig:q-gate2006-85-s)
 ', solution_md = '**Answer: (B) 140.**
 
 ### The idea
@@ -52023,6 +52041,66 @@ $\pi\sqrt{2\cdot10^{-3}\cdot10^{-6}} = 140\ \mu$s. Option **(B)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '70', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2006-85-s', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 300">
+<circle cx="40.0" cy="50.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="40.0" cy="280.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="26.0" y="50.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="26.0" y="280.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="40.0" y1="120.0" x2="40.0" y2="58.0" stroke="currentColor" stroke-width="1.3"/><polygon points="40.0,58.0 42.4,63.5 37.6,63.5" fill="currentColor"/>
+<line x1="40.0" y1="190.0" x2="40.0" y2="272.0" stroke="currentColor" stroke-width="1.3"/><polygon points="40.0,272.0 37.6,266.5 42.4,266.5" fill="currentColor"/>
+<text x="40.0" y="155.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V = 250 V</text>
+<line x1="44.0" y1="50.0" x2="150.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="150.0" cy="50.0" r="3" fill="currentColor"/>
+<line x1="150.0" y1="50.0" x2="197.8" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="212.2" y1="50.0" x2="260.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="197.8,58.4 197.8,41.6 212.2,50.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="212.2" y1="58.4" x2="212.2" y2="41.6" stroke="currentColor" stroke-width="1.8"/><line x1="212.2" y1="58.4" x2="218.2" y2="64.4" stroke="currentColor" stroke-width="1.5"/>
+<text x="205.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">M</text>
+<line x1="260.0" y1="50.0" x2="320.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="320.0" cy="50.0" r="3" fill="currentColor"/>
+<line x1="150.0" y1="50.0" x2="150.0" y2="83.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="139.0" y1="83.5" x2="161.0" y2="83.5" stroke="currentColor" stroke-width="1.8"/>
+<line x1="139.0" y1="91.5" x2="161.0" y2="91.5" stroke="currentColor" stroke-width="1.8"/>
+<line x1="150.0" y1="91.5" x2="150.0" y2="125.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="132.0" y="88.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">1 μF</text>
+<circle cx="150.0" cy="125.0" r="3" fill="currentColor"/>
+<line x1="150.0" y1="125.0" x2="197.8" y2="125.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="212.2" y1="125.0" x2="260.0" y2="125.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="197.8,133.4 197.8,116.6 212.2,125.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="212.2" y1="133.4" x2="212.2" y2="116.6" stroke="currentColor" stroke-width="1.8"/><line x1="212.2" y1="133.4" x2="218.2" y2="139.4" stroke="currentColor" stroke-width="1.5"/>
+<text x="205.0" y="99.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<line x1="260.0" y1="125.0" x2="320.0" y2="125.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="320.0" cy="125.0" r="3" fill="currentColor"/>
+<line x1="320.0" y1="50.0" x2="320.0" y2="205.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="125.0" x2="150.0" y2="205.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 160 205 c 1.6 -9, 14.6 -9, 16.2 0 c 1.6 -9, 14.6 -9, 16.2 0 c 1.6 -9, 14.6 -9, 16.2 0 c 1.6 -9, 14.6 -9, 16.2 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="150.0" y1="205.0" x2="160.0" y2="205.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="192.0" y="227.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2 mH</text>
+<line x1="225.0" y1="205.0" x2="250.0" y2="205.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="320.0" y1="205.0" x2="292.2" y2="205.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="277.8" y1="205.0" x2="250.0" y2="205.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="292.2,196.6 292.2,213.4 277.8,205.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="277.8" y1="196.6" x2="277.8" y2="213.4" stroke="currentColor" stroke-width="1.8"/>
+<line x1="320.0" y1="50.0" x2="380.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="380.0" cy="50.0" r="3" fill="currentColor"/>
+<line x1="380.0" y1="280.0" x2="380.0" y2="172.2" stroke="currentColor" stroke-width="1.5"/>
+<line x1="380.0" y1="157.8" x2="380.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="388.4,172.2 371.6,172.2 380.0,157.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="388.4" y1="157.8" x2="371.6" y2="157.8" stroke="currentColor" stroke-width="1.8"/>
+<circle cx="380.0" cy="280.0" r="3" fill="currentColor"/>
+<line x1="380.0" y1="50.0" x2="420.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 420 50 c 1.5 -9, 13.5 -9, 15.0 0 c 1.5 -9, 13.5 -9, 15.0 0 c 1.5 -9, 13.5 -9, 15.0 0 c 1.5 -9, 13.5 -9, 15.0 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="480.0" y1="50.0" x2="500.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="500.0" y1="50.0" x2="500.0" y2="140.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="512.0" y1="75.0" x2="512.0" y2="105.0" stroke="currentColor" stroke-width="1.3"/><polygon points="512.0,105.0 509.6,99.5 514.4,99.5" fill="currentColor"/>
+<text x="522.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">i<tspan baseline-shift="sub" font-size="10">L</tspan></text>
+<circle cx="500" cy="165" r="20" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="494.0" y="137.0" width="12.0" height="6.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="494.0" y="187.0" width="12.0" height="6.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="500.0" y1="193.0" x2="500.0" y2="280.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="44.0" y1="280.0" x2="500.0" y2="280.0" stroke="currentColor" stroke-width="1.5"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2007-q6';
   IF qid IS NULL THEN
@@ -55509,10 +55587,12 @@ Series RLC: $\zeta = \frac R2\sqrt{C/L}$, more R = more brake. **ζ = 0.5 → 16
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2007-q81: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'Statement for Q80 and Q81: Consider the R-L-C circuit shown in figure: a source $ei$ in series with $R = 10\ \Omega$, $L = 1$ mH and $C = 10$ μF; the output...', '**Statement for Q80 and Q81:** Consider the R-L-C circuit shown in figure: a source $e_i$ in series with $R = 10\ \Omega$, $L = 1$ mH and $C = 10$ μF;
-the output $e_o$ is taken across C.
+    VALUES (subj, tid, 'Statement for Q80 and Q81: Consider the R-L-C circuit shown in figure. If the response $eo$ of this circuit to a step input $ei$ is to be observed on a...', '**Statement for Q80 and Q81:** Consider the R-L-C circuit shown in figure.
 
-If the above step response is to be observed on a non-storage CRO, then it would be best to have the $e_i$ as a
+![Source ei in series with R = 10 Ω, L = 1 mH and C = 10 μF; the output eo is taken across C](fig:q-gate2007-q80-s)
+
+If the response $e_o$ of this circuit to a step input $e_i$ is to be observed on a non-storage CRO, then it would be best to have
+the $e_i$ as a
 ', '**Answer: (C) square wave of frequency 300 Hz.**
 
 ### The idea
@@ -55532,10 +55612,12 @@ An old CRO forgets at once, so the picture must repeat. A square wave is a step 
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q81', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement for Q80 and Q81: Consider the R-L-C circuit shown in figure: a source $ei$ in series with $R = 10\ \Omega$, $L = 1$ mH and $C = 10$ μF; the output...'), stem_md = '**Statement for Q80 and Q81:** Consider the R-L-C circuit shown in figure: a source $e_i$ in series with $R = 10\ \Omega$, $L = 1$ mH and $C = 10$ μF;
-the output $e_o$ is taken across C.
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement for Q80 and Q81: Consider the R-L-C circuit shown in figure. If the response $eo$ of this circuit to a step input $ei$ is to be observed on a...'), stem_md = '**Statement for Q80 and Q81:** Consider the R-L-C circuit shown in figure.
 
-If the above step response is to be observed on a non-storage CRO, then it would be best to have the $e_i$ as a
+![Source ei in series with R = 10 Ω, L = 1 mH and C = 10 μF; the output eo is taken across C](fig:q-gate2007-q80-s)
+
+If the response $e_o$ of this circuit to a step input $e_i$ is to be observed on a non-storage CRO, then it would be best to have
+the $e_i$ as a
 ', solution_md = '**Answer: (C) square wave of frequency 300 Hz.**
 
 ### The idea
@@ -55562,6 +55644,35 @@ An old CRO forgets at once, so the picture must repeat. A square wave is a step 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'square wave of frequency 300 Hz', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'square wave of frequency 2.0 kHz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2007-q80-s', '<svg xmlns="http://www.w3.org/2000/svg" width="282" viewBox="-47.6 -125.0 256.0 140.0" font-family="sans-serif">
+<polyline points="0.0,-0.0 0.0,-32.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="0.0,-60.0 0.0,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="0.0" cy="-46.0" r="14.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="0.0" y="-48.5" font-size="13" text-anchor="middle" fill="currentColor">+</text>
+<text x="0.0" y="-34.5" font-size="13" text-anchor="middle" fill="currentColor">−</text>
+<text x="-25.0" y="-41.5" font-size="13" text-anchor="end" fill="currentColor">e<tspan dy="4" font-size="10">i</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="0.0,-92.0 20.8,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="52.8,-92.0 73.6,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="20.8,-92.0 23.5,-98.0 28.8,-86.0 34.1,-98.0 39.5,-86.0 44.8,-98.0 50.1,-86.0 52.8,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="36.8" y="-102.5" font-size="13" text-anchor="middle" fill="currentColor">R = 10 Ω</text>
+<polyline points="73.6,-92.0 97.0,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="133.0,-92.0 156.4,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 97.0 -92.0 C 97.9 -103.0 105.1 -103.0 106.0 -92.0 C 106.9 -103.0 114.1 -103.0 115.0 -92.0 C 115.9 -103.0 123.1 -103.0 124.0 -92.0 C 124.9 -103.0 132.1 -103.0 133.0 -92.0 " fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="115.0" y="-105.5" font-size="13" text-anchor="middle" fill="currentColor">L = 1 mH</text>
+<polyline points="156.4,-92.0 156.4,-49.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="156.4,-43.0 156.4,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="167.4,-49.0 145.4,-49.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="167.4,-43.0 145.4,-43.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<text x="135.4" y="-41.5" font-size="13" text-anchor="end" fill="currentColor">C = 10 μF</text>
+<polyline points="156.4,-92.0 184.0,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="0.0,-0.0 184.0,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="184.0" cy="-92.0" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="193.0" y="-87.5" font-size="13" text-anchor="start" fill="currentColor">+</text>
+<circle cx="184.0" cy="-0.0" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="193.0" y="4.5" font-size="13" text-anchor="start" fill="currentColor">−</text>
+<text x="193.2" y="-41.5" font-size="13" text-anchor="middle" fill="currentColor">e<tspan dy="4" font-size="10">o</tspan><tspan dy="-4">&#8203;</tspan></text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2007-q84';
   IF qid IS NULL THEN
@@ -55633,9 +55744,10 @@ $\angle G = -\omega t_0$. Option **(C)**.
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2007-q85: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'Statement for Q84 and Q85. A distortion-free causal filter gives a linear phase shift proportional to frequency. $G(z) = \alpha z^{-1} + \beta z^{-3}$ is a...', '**Statement for Q84 and Q85.** A distortion-free causal filter gives a linear phase shift proportional to frequency.
+    VALUES (subj, tid, 'Statement for Q84 and Q85. A signal is processed by a causal filter with transfer function $G(s)$, and the output waveform is free from distortion. $G(z) =...', '**Statement for Q84 and Q85.** A signal is processed by a causal filter with transfer function $G(s)$, and the output waveform is
+free from distortion.
 
-$G(z) = \alpha z^{-1} + \beta z^{-3}$ is a low-pass digital filter with a phase characteristics same as that of the above question if
+$G(z) = \alpha z^{-1} + \beta z^{-3}$ is a low-pass digital filter with the same phase characteristics as this distortion-free filter if
 ', '**Answer: (A) $\alpha = \beta$.**
 
 ### The idea
@@ -55654,9 +55766,10 @@ Linear phase needs symmetry: the coefficients must look the same from front and 
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q85', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement for Q84 and Q85. A distortion-free causal filter gives a linear phase shift proportional to frequency. $G(z) = \alpha z^{-1} + \beta z^{-3}$ is a...'), stem_md = '**Statement for Q84 and Q85.** A distortion-free causal filter gives a linear phase shift proportional to frequency.
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement for Q84 and Q85. A signal is processed by a causal filter with transfer function $G(s)$, and the output waveform is free from distortion. $G(z) =...'), stem_md = '**Statement for Q84 and Q85.** A signal is processed by a causal filter with transfer function $G(s)$, and the output waveform is
+free from distortion.
 
-$G(z) = \alpha z^{-1} + \beta z^{-3}$ is a low-pass digital filter with a phase characteristics same as that of the above question if
+$G(z) = \alpha z^{-1} + \beta z^{-3}$ is a low-pass digital filter with the same phase characteristics as this distortion-free filter if
 ', solution_md = '**Answer: (A) $\alpha = \beta$.**
 
 ### The idea
@@ -59393,7 +59506,7 @@ $R_3 = R_4 = R_B$:
 
 ![Op-amp with vi through R1 to the inverting input and through R2 to the + input; R4 from the + input to ground; R3 in parallel with C as feedback](fig:q-gate2008-q81-s)
 
-The output of this filter (the filter in Q.80) is given to the circuit shown in figure:
+The output of this filter is given to the circuit shown in figure:
 
 ![Series resistor RA/2 followed by a shunt capacitor C; vin at the left and vo across C](fig:q-gate2008-q81)
 
@@ -59422,7 +59535,7 @@ $R_3 = R_4 = R_B$:
 
 ![Op-amp with vi through R1 to the inverting input and through R2 to the + input; R4 from the + input to ground; R3 in parallel with C as feedback](fig:q-gate2008-q81-s)
 
-The output of this filter (the filter in Q.80) is given to the circuit shown in figure:
+The output of this filter is given to the circuit shown in figure:
 
 ![Series resistor RA/2 followed by a shunt capacitor C; vin at the left and vo across C](fig:q-gate2008-q81)
 
@@ -62164,7 +62277,7 @@ rated current of 25 A. Coil 1 is excited with single phase, 400 V, 50 Hz supply.
 
 ![Coil 1 between terminals A (dotted) and B; coil 2 between terminals C (dotted) and D, on the same core](fig:q-gate2009-q58-s)
 
-In the autotransformer obtained in Question 57, the current in each coil is
+In this auto-transformer, the current in each coil is
 ', '**Answer: (D) Coil-1 is 15 A and Coil-2 is 10 A.**
 
 ### The idea
@@ -62188,7 +62301,7 @@ rated current of 25 A. Coil 1 is excited with single phase, 400 V, 50 Hz supply.
 
 ![Coil 1 between terminals A (dotted) and B; coil 2 between terminals C (dotted) and D, on the same core](fig:q-gate2009-q58-s)
 
-In the autotransformer obtained in Question 57, the current in each coil is
+In this auto-transformer, the current in each coil is
 ', solution_md = '**Answer: (D) Coil-1 is 15 A and Coil-2 is 10 A.**
 
 ### The idea
@@ -68735,9 +68848,10 @@ $a<b$: option **(A)**.
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2012-q55: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'Statement for Linked Answer Questions 54 and 55: The transfer function of a compensator is given as $Gc(s) = \dfrac{s + a}{s + b}$. The phase of the above...', '**Statement for Linked Answer Questions 54 and 55:** The transfer function of a compensator is given as $G_c(s) = \dfrac{s + a}{s + b}$.
+    VALUES (subj, tid, 'Statement for Linked Answer Questions 54 and 55: The transfer function of a compensator is given as $Gc(s) = \dfrac{s + a}{s + b}$. Of the pairs $(a, b)$ =...', '**Statement for Linked Answer Questions 54 and 55:** The transfer function of a compensator is given as $G_c(s) = \dfrac{s + a}{s + b}$.
 
-The phase of the above lead compensator is maximum at (use the lead values $a = 1$, $b = 2$ of Question 54)
+Of the pairs $(a, b)$ = (1, 2), (3, 2), (−3, −1) and (3, 1), take the one that makes $G_c(s)$ a lead compensator. The phase of this lead
+compensator is maximum at
 ', '**Answer: (A) $\sqrt2$ rad/s.**
 
 ### The idea
@@ -68754,9 +68868,10 @@ $\omega_m = \sqrt{\text{zero}\times\text{pole}}$. Lead there: $\sin\phi = \dfrac
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q55', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 54 and 55: The transfer function of a compensator is given as $Gc(s) = \dfrac{s + a}{s + b}$. The phase of the above...'), stem_md = '**Statement for Linked Answer Questions 54 and 55:** The transfer function of a compensator is given as $G_c(s) = \dfrac{s + a}{s + b}$.
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 54 and 55: The transfer function of a compensator is given as $Gc(s) = \dfrac{s + a}{s + b}$. Of the pairs $(a, b)$ =...'), stem_md = '**Statement for Linked Answer Questions 54 and 55:** The transfer function of a compensator is given as $G_c(s) = \dfrac{s + a}{s + b}$.
 
-The phase of the above lead compensator is maximum at (use the lead values $a = 1$, $b = 2$ of Question 54)
+Of the pairs $(a, b)$ = (1, 2), (3, 2), (−3, −1) and (3, 1), take the one that makes $G_c(s)$ a lead compensator. The phase of this lead
+compensator is maximum at
 ', solution_md = '**Answer: (A) $\sqrt2$ rad/s.**
 
 ### The idea

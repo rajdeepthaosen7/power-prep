@@ -113,7 +113,7 @@ public class StudiedMockService {
         Integer testId = repo.testIdByCode(code);
         if (testId == null) {
             List<GrowingMock.Candidate> pool = repo.growingCandidates(userId);
-            List<GrowingMock.Section> sections = GrowingMockPicker.pick(mock, pool, List.of(),
+            List<GrowingMock.Section> sections = GrowingMockPicker.pick(mock, pool, repo.linked().sets(),
                 new SameQuestions(repo.texts(userId, pool.stream().map(GrowingMock.Candidate::id).toList())), new SecureRandom());
             testId = repo.createGrowing(code, "GATE growing mock " + no, "Past questions of GATE EE " + GrowingMock.FIRST_YEAR + " to "
                 + GrowingMock.LAST_YEAR + ": " + GrowingMockPicker.mix(no) + ".", userId, sections);
@@ -158,9 +158,12 @@ public class StudiedMockService {
         return startCoded(userId, code, sections, title, description, mode, style);
     }
 
+    /** The parts of a linked set always stand side by side, in the order of the paper ({@link LinkedQuestions}). */
     private StartedTest startCoded(long userId, String code, List<Section> sections, String title, String description, String mode, String style) {
         Integer existing = repo.testIdByCode(code);
-        int testId = existing != null ? existing : repo.createTest(code, title, description, userId, sections);
+        LinkedQuestions linked = existing != null ? LinkedQuestions.NONE : repo.linked();
+        int testId = existing != null ? existing : repo.createTest(code, title, description, userId,
+            sections.stream().map(s -> new Section(s.name(), linked.sideBySide(s.questionIds()))).toList());
         return tests.start(userId, testId, TestMode.parseOrTest(mode), TestStyle.parseOrApsc(style));
     }
 
@@ -177,7 +180,7 @@ public class StudiedMockService {
         if (chosen.isEmpty()) chosen = studied;
         else if (!studied.containsAll(chosen)) throw new BadRequestException("Choose only chapters you have marked studied.");
 
-        List<Integer> picked = repo.pick(userId, chosen, pyqOnly, length);
+        List<Integer> picked = repo.linked().first(repo.pick(userId, chosen, pyqOnly, StudiedMockRepository.ALL), length);
         if (picked.isEmpty()) throw new BadRequestException("These chapters have no questions for a mock yet.");
         List<String> names = repo.chapterNames(chosen);
         String title = titleOf(names, picked.size());
