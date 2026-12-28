@@ -1,6 +1,7 @@
 package com.rajdeep.powerprep.office;
 
 import com.rajdeep.powerprep.common.jdbc.Rows;
+import com.rajdeep.powerprep.question.SealedPapers;
 import com.rajdeep.powerprep.study.QuestionRow;
 import java.util.Collection;
 import java.util.List;
@@ -47,6 +48,7 @@ class JdbcOfficeRepository implements OfficeRepository {
                           WHEN b.gate_marks IS NULL AND b.difficulty = 3 THEN 'HARD'
                           ELSE 'EASY_SUM' END AS kind,
                      EXISTS (SELECT 1 FROM attempt a WHERE a.question_id = b.id AND a.user_id = :uid) AS done,
+                     b.id IN (SELECT question_id FROM sealed_question) AS sealed,
                      (SELECT a.is_correct FROM attempt a WHERE a.question_id = b.id AND a.user_id = :uid
                       ORDER BY a.attempted_at DESC, a.id DESC LIMIT 1) AS last_correct
               FROM base b)
@@ -58,6 +60,7 @@ class JdbcOfficeRepository implements OfficeRepository {
         if (f.bySource()) w.append(" AND EXISTS (SELECT 1 FROM question_source qs JOIN source s ON s.id = qs.source_id")
             .append(" WHERE qs.question_id = p.id AND qs.q_no NOT LIKE '~%' AND ").append(f.from().sql())
             .append(" AND s.year BETWEEN :yf AND :yt)");
+        w.append(f.bySource() ? " AND (NOT p.sealed OR " + SealedPapers.pickedFrom("yf") + ")" : " AND NOT p.sealed");
         if (f.subject() != null) w.append(" AND p.subject_slug = :subject");
         if (f.chapter() != null) w.append(" AND p.chapter_slug = :chapter");
         switch (f.status()) {
@@ -87,7 +90,7 @@ class JdbcOfficeRepository implements OfficeRepository {
                 SELECT p.paper, p.kind, count(*) AS total, count(*) FILTER (WHERE p.done) AS done,
                        count(*) FILTER (WHERE p.apsc) AS apsc, count(*) FILTER (WHERE p.apsc AND p.done) AS apsc_done,
                        count(*) FILTER (WHERE p.gate) AS gate, count(*) FILTER (WHERE p.gate AND p.done) AS gate_done
-                FROM pool p GROUP BY p.paper, p.kind
+                FROM pool p WHERE NOT p.sealed GROUP BY p.paper, p.kind
                 ORDER BY p.paper, CASE p.kind WHEN 'ONE_LINER' THEN 0 WHEN 'EASY_SUM' THEN 1 ELSE 2 END""")
             .param("uid", userId).query(Rows.of(OfficeSummary.Row.class)).list();
     }
@@ -98,7 +101,7 @@ class JdbcOfficeRepository implements OfficeRepository {
                 SELECT p.paper, p.subject_slug, p.subject_name, p.chapter_slug, p.chapter_name,
                        count(*) AS total, count(*) FILTER (WHERE p.done) AS done,
                        count(*) FILTER (WHERE p.last_correct = FALSE) AS wrong
-                FROM pool p
+                FROM pool p WHERE NOT p.sealed
                 GROUP BY p.paper, p.subject_slug, p.subject_name, p.subject_sort, p.chapter_slug, p.chapter_name, p.chapter_sort
                 ORDER BY p.paper, p.subject_sort, p.subject_slug, p.chapter_sort NULLS LAST, p.chapter_slug""")
             .param("uid", userId).query(Rows.of(OfficeSummary.ChapterRow.class)).list();

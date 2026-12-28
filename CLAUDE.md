@@ -35,6 +35,11 @@ If anything is missing (a source file, an answer key, a syllabus item), ask the 
   press. `over: false` = the fact lasts (a "first in India", a scheme still running, a language's status): tagged, and may still come.
   No mark for what is still in the news now, or for plain science and history. Real papers and practice sets keep every question.
   The tag shows in Study, prepare mode, the retest list, the bank and after a mock, never during one.
+- **Papers kept unseen** (owner, 28 Dec 2026: GATE 2025 and 2026 "should remain untouched until then"): table `sealed_paper` (V28) holds the
+  GATE years and the day each opens again; view `sealed_question` lists their questions (not those an APSC paper asked too) and empties by
+  itself. Everything the portal puts together by itself must leave them out: `q.id NOT IN (SELECT question_id FROM sealed_question)`
+  (mocks, Office, subject and chapter sets, mistakes). Whole papers, a year range picked by hand and the chapters keep them. The ready-made
+  chapter and crash mocks are cleaned by `afterMigrateApplied__sealed_papers.sql`. A new kind of mock needs the same line.
 - **Three mocks per chapter**: PYQ only, fresh only (our questions), mixed (about half each). Defined in `<chapter>/mocks.yml`.
 - **Question count follows coverage**, never a fixed number: every concept of the chapter at least once.
 - Our questions live in `<chapter>/practice-*.yml` (no sources, origin PRACTICE). They are shown only inside tests, never in Study or PYQ.

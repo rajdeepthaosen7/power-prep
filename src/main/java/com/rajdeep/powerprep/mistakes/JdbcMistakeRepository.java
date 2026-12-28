@@ -44,7 +44,7 @@ class JdbcMistakeRepository implements MistakeRepository {
                 FROM mistake_state ms JOIN question q ON q.id = ms.question_id
                 LEFT JOIN a ON a.question_id = q.id AND a.rn = 1
                 """ + DETAILS + """
-                WHERE ms.user_id = :uid AND q.stem_md IS NOT NULL
+                WHERE ms.user_id = :uid AND q.stem_md IS NOT NULL AND q.id NOT IN (SELECT question_id FROM sealed_question)
                 ORDER BY ms.sure_days, ms.priority, ms.last_bad_at DESC, q.id""")
             .param("uid", userId).query(Rows.of(MistakeRow.class)).list();
     }

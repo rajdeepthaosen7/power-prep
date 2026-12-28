@@ -2,6 +2,7 @@ package com.rajdeep.powerprep.pyq;
 
 import com.rajdeep.powerprep.common.jdbc.Rows;
 import com.rajdeep.powerprep.mocktest.TestList;
+import com.rajdeep.powerprep.question.SealedPapers;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
@@ -33,7 +34,7 @@ class JdbcPyqRepository implements PyqRepository {
                 WITH qx AS (
                   SELECT q.id, q.subject_id, q.topic_id, bool_or(%s) AS ready, min(s.year) AS year
                   FROM question q JOIN question_source qs ON qs.question_id = q.id JOIN source s ON s.id = qs.source_id
-                  WHERE s.kind = :exam AND q.origin = 'PYQ' GROUP BY q.id)
+                  WHERE s.kind = :exam AND q.origin = 'PYQ' AND q.id NOT IN (SELECT question_id FROM sealed_question) GROUP BY q.id)
                 SELECT sb.slug AS subject_slug, sb.name AS subject_name, sb.sort_order AS subject_sort,
                        c.slug AS chapter_slug, c.name AS chapter_name, c.sort_order AS chapter_sort,
                        count(*) FILTER (WHERE qx.ready)::int AS ready, count(*)::int AS total,
@@ -56,7 +57,8 @@ class JdbcPyqRepository implements PyqRepository {
             sql.append(" AND s.code = :code");
             if (paper.qPrefix() != null) sql.append(" AND qs.q_no LIKE :prefix");
         } else {
-            sql.append(" AND q.subject_id = (SELECT id FROM subject WHERE slug = :subject) AND s.year BETWEEN :from AND :to");
+            sql.append(" AND q.subject_id = (SELECT id FROM subject WHERE slug = :subject) AND s.year BETWEEN :from AND :to")
+                .append(" AND (q.id NOT IN (SELECT question_id FROM sealed_question) OR " + SealedPapers.pickedFrom("from") + ")");
             if (sel.chapter() != null) sql.append(" AND t.chapter_id = (SELECT c.id FROM chapter c JOIN subject sb ON sb.id = c.subject_id"
                 + " WHERE sb.slug = :subject AND c.slug = :chapter)");
         }
