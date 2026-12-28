@@ -39,4 +39,11 @@ public interface MockTestRepository {
     void saveScore(long attemptId, TestScore score, Long timeMs);
     List<TestResult.QuestionRow> resultQuestions(long attemptId, int testId);
     List<TestResult.HistoryEntry> history(long userId, int testId);
+
+    /** How often each question of a submitted attempt was gone back to, by question id; one never revisited is left out. */
+    Map<Integer, Revisit> revisits(long attemptId);
+    /** The user has read this question's solution: one more. */
+    void addRead(long attemptId, int questionId);
+    /** Takes the tick off: reads and tries so far no longer count. */
+    void clearRevisits(long attemptId, int questionId);
 }

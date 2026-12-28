@@ -24,8 +24,11 @@ public record StudiedMockSummary(List<Chapter> chapters, List<Mock> mocks, long 
      * again; {@code ofAttempt} = that test's attempt, null for every other kind).
      * {@code paper1Score} / {@code paper1Max}: the electrical part alone, for the mocks of 25 December 2026 that also had General Studies
      * questions (APSC style, submitted); null otherwise.
+     * {@code solvedAgain} / {@code rightAgain}: of its wrong and blank questions, how many were answered again anywhere since the
+     * submit, and how many of those were right the last time (the plan counts the mistakes as solved when none is left).
      */
     public record Mock(long attemptId, int testId, String kind, Long ofAttempt, String title, String status, String mode, String style, Instant startedAt,
                        Instant submittedAt, BigDecimal score, BigDecimal maxScore, Integer nCorrect, Integer nWrong,
-                       Integer nSkipped, int questions, BigDecimal paper1Score, BigDecimal paper1Max) {}
+                       Integer nSkipped, int questions, BigDecimal paper1Score, BigDecimal paper1Max,
+                       int solvedAgain, int rightAgain) {}
 }

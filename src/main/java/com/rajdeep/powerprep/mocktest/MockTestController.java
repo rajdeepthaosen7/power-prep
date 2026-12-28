@@ -54,6 +54,20 @@ public class MockTestController {
         return tests.submit(user.requireId(), id, req.answers(), req.timeMs());
     }
 
+    /** Result page: one question solved again, after the test. The test itself does not change. */
+    @PostMapping("/test-attempts/{id}/reattempts")
+    public Reattempt reattempt(@PathVariable long id, @RequestBody MockTestService.Answer answer, CurrentUser user) {
+        return tests.reattempt(user.requireId(), id, answer);
+    }
+
+    public record RevisitRequest(boolean on) {}
+
+    /** Result page: the tick "Revisited". on = its solution was read once more, off = take the tick off. */
+    @PostMapping("/test-attempts/{id}/revisits/{questionId}")
+    public Revisit revisit(@PathVariable long id, @PathVariable int questionId, @RequestBody RevisitRequest req, CurrentUser user) {
+        return tests.markRevisit(user.requireId(), id, questionId, req.on());
+    }
+
     @GetMapping("/test-attempts/{id}")
     public TestResult result(@PathVariable long id, CurrentUser user) {
         return tests.result(user.requireId(), id);

@@ -58,7 +58,8 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
                        CASE WHEN split_part(t.code, ':', 3) = 'fix' THEN split_part(t.code, ':', 4)::bigint END AS of_attempt, t.title, ta.status, ta.mode, ta.style, ta.started_at, ta.submitted_at,
                        ta.score, ta.max_score, ta.n_correct, ta.n_wrong, ta.n_unattempted AS n_skipped,
                        (SELECT count(*) FROM test_question tq WHERE tq.test_id = t.id)::int AS questions,
-                       p1.score AS paper1_score, p1.max_score AS paper1_max
+                       p1.score AS paper1_score, p1.max_score AS paper1_max,
+                       coalesce(ag.solved, 0)::int AS solved_again, coalesce(ag.right_now, 0)::int AS right_again
                 FROM test_attempt ta JOIN test t ON t.id = ta.test_id
                 LEFT JOIN LATERAL (
                   SELECT count(*) * t.marks_correct AS max_score,
@@ -67,6 +68,15 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
                   FROM test_question tq LEFT JOIN attempt a ON a.test_attempt_id = ta.id AND a.question_id = tq.question_id
                   WHERE tq.test_id = t.id AND tq.section = :paperOne HAVING count(*) > 0
                 ) p1 ON ta.status = 'SUBMITTED' AND ta.style = 'APSC'
+                LEFT JOIN LATERAL (
+                  SELECT count(*) AS solved, count(*) FILTER (WHERE x.is_correct) AS right_now FROM (
+                    SELECT DISTINCT ON (a.question_id) a.is_correct
+                    FROM test_question tq JOIN attempt a ON a.user_id = ta.user_id AND a.question_id = tq.question_id
+                      AND a.attempted_at > ta.submitted_at AND a.test_attempt_id IS DISTINCT FROM ta.id
+                    WHERE tq.test_id = t.id AND NOT EXISTS (SELECT 1 FROM attempt m WHERE m.test_attempt_id = ta.id
+                      AND m.question_id = tq.question_id AND m.is_correct)
+                    ORDER BY a.question_id, a.attempted_at DESC, a.id DESC) x
+                ) ag ON ta.status = 'SUBMITTED'
                 WHERE ta.user_id = :uid AND t.owner_user_id = :uid AND t.code LIKE :prefix
                 ORDER BY ta.started_at DESC LIMIT 60""")
             .param("uid", userId).param("prefix", CODE_PREFIX + userId + ":%")

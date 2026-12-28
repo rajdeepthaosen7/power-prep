@@ -20,9 +20,9 @@ public record TestResult(long attemptId, TestMeta test, String mode, String styl
                               Boolean correct, Integer timeMs, String answerType, BigDecimal natMin, BigDecimal natMax,
                               BigDecimal natValue, String selfMark, BigDecimal marks, String section, String comment) {}
 
-    /** {@code askedAs}: how the question was asked in this attempt (APSC style turns NAT and MSQ into MCQ). */
+    /** {@code askedAs}: how the question was asked in this attempt (APSC style turns NAT and MSQ into MCQ); {@code revisit}: gone back to since. */
     public record Question(@JsonUnwrapped QuestionRow question, String askedAs, List<OptionView> options,
-                           List<String> correctLabels, List<SourceView> sources, TopicLink topicLink) {}
+                           List<String> correctLabels, List<SourceView> sources, TopicLink topicLink, Revisit revisit) {}
 
     public record TopicScore(String slug, String name, int sort, int total, int correct, int wrong, int skipped) {}
 
