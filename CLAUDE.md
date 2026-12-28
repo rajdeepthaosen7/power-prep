@@ -35,6 +35,14 @@ If anything is missing (a source file, an answer key, a syllabus item), ask the 
   press. `over: false` = the fact lasts (a "first in India", a scheme still running, a language's status): tagged, and may still come.
   No mark for what is still in the news now, or for plain science and history. Real papers and practice sets keep every question.
   The tag shows in Study, prepare mode, the retest list, the bank and after a mock, never during one.
+- **Linked questions stay together** (owner, 28 Dec 2026: "the second question from that linked question is only given in mock"; "please make
+  sure this dont happpen in future"). Questions that share one statement, data or figure (GATE 2003 to 2013: "Common Data", "Linked Answer"; also a
+  passage with blanks) are one set in `content/linked.yml` (-> `python3 content/tools/build_linked.py` -> `R__content_zzzz_linked.sql`, table
+  `question_linked`, V30). (1) A new linked question goes in only with all its parts and a line there; the build and `LinkedCheckTest` stop otherwise.
+  (2) Every part has the whole statement, its data and its figure in its own stem (a figure belongs to one question: copy the file as `<key>-s.svg`),
+  never "see the previous question", and never the answer of an earlier part. (3) Everything the portal puts together takes all parts, side by side and
+  in order, or none: a picker asks `SameQuestions.partsOf(id)` (empty = leave it out) and counts every part as a question; other sets go through
+  `LinkedQuestions`. A new kind of mock needs the same call. A set of mistakes keeps only the parts that went wrong, side by side.
 - **Papers kept unseen** (owner, 28 Dec 2026: GATE 2025 and 2026 "should remain untouched until then"): table `sealed_paper` (V28) holds the
   GATE years and the day each opens again; view `sealed_question` lists their questions (not those an APSC paper asked too) and empties by
   itself. Everything the portal puts together by itself must leave them out: `q.id NOT IN (SELECT question_id FROM sealed_question)`

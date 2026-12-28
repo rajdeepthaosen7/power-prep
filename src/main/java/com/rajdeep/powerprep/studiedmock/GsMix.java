@@ -22,6 +22,9 @@ import java.util.Set;
  * mock. Nothing hard is asked, because no question of the 2023 papers was. Old current affairs that were only news of their
  * year stay out ({@code question.news_over}); those whose fact lasts may come. This year's are practised on their own.
  * Among equals, a question with a full solution comes first (owner, 27 Dec 2026: every mock question must be explained).
+ *
+ * <p>A passage with several blanks (a linked set, {@link SameQuestions#partsOf}) comes whole and in order or not at all, and
+ * takes at most half the places of its part; so the 8 blanks of APDCL 2023 come only in a full mock.
  */
 final class GsMix {
     /** {@code full} / {@code half}: questions of a chapter in a full and in a half mock. */
@@ -42,7 +45,7 @@ final class GsMix {
 
     /** The four sections. A chapter that runs out gives its places to the other one of its part; after that they stay empty. */
     static List<Section> pick(List<GsCandidate> all, SameQuestions same, boolean half, Random random) {
-        List<GsCandidate> pool = onePerQuestion(all.stream().filter(c -> c.difficulty() < HARD).toList(), same);
+        List<GsCandidate> pool = onePerSet(onePerQuestion(all.stream().filter(c -> c.difficulty() < HARD).toList(), same), same);
         Map<Integer, Double> draw = drawKeys(pool, random);
         Comparator<GsCandidate> order = Comparator.<GsCandidate>comparingInt(GsMix::rank).thenComparing(c -> !c.explained())
             .thenComparing(GsCandidate::lastAt, Comparator.nullsFirst(Comparator.naturalOrder())).thenComparing(c -> draw.get(c.id()));
@@ -59,7 +62,7 @@ final class GsMix {
         List<Section> out = new ArrayList<>();
         sections.forEach((name, ids) -> {
             Collections.shuffle(ids, random);
-            if (!ids.isEmpty()) out.add(new Section(name, ids));
+            if (!ids.isEmpty()) out.add(new Section(name, same.sideBySide(ids)));
         });
         return out;
     }
@@ -72,10 +75,12 @@ final class GsMix {
         int left = n;
         for (GsCandidate c : pool.stream().filter(x -> chapters.contains(x.chapter())).sorted(order).toList()) {
             if (left <= 0) return;
-            if (taken.contains(c.id()) || taken.stream().anyMatch(id -> same.alike(id, c.id()))) continue;
-            into.add(c.id());
-            taken.add(c.id());
-            left--;
+            List<Integer> parts = same.partsOf(c.id());
+            if (parts.size() > 1 && (parts.size() > left || parts.size() * 2 > n)) continue;
+            if (taken.contains(c.id()) || parts.stream().anyMatch(part -> taken.stream().anyMatch(id -> same.alike(id, part)))) continue;
+            into.addAll(parts);
+            taken.addAll(parts);
+            left -= parts.size();
         }
     }
 
@@ -91,6 +96,22 @@ final class GsMix {
             SameQuestions.Text last = same.latest(c.id());
             out.add(new GsCandidate(c.id(), c.topicId(), c.chapter(), c.apsc(), copies.stream().anyMatch(GsCandidate::kept), c.topicAsked(),
                 c.difficulty(), last == null ? null : last.lastCorrect(), last == null ? null : last.lastAt(), c.explained()));
+        }
+        return out;
+    }
+
+    /** One candidate for each linked set, under the number of its first part: it waits for the part whose turn comes last. */
+    private static List<GsCandidate> onePerSet(List<GsCandidate> pool, SameQuestions same) {
+        Map<Integer, GsCandidate> byId = new HashMap<>();
+        pool.forEach(c -> byId.put(c.id(), c));
+        List<GsCandidate> out = new ArrayList<>();
+        for (GsCandidate c : pool) {
+            List<Integer> ids = same.partsOf(c.id());
+            if (ids.size() == 1) { out.add(c); continue; }
+            if (ids.isEmpty() || ids.get(0) != c.id() || !byId.keySet().containsAll(ids)) continue;
+            GsCandidate last = ids.stream().map(byId::get).max(Comparator.comparingInt(GsMix::rank)).orElse(c);
+            out.add(new GsCandidate(c.id(), last.topicId(), c.chapter(), last.apsc(), last.kept(), last.topicAsked(), last.difficulty(),
+                last.lastCorrect(), last.lastAt(), last.explained()));
         }
         return out;
     }

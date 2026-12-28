@@ -1180,10 +1180,10 @@ questions:
     topic: pe5-pwm
     status: REVIEWED
     stem: |
-      With reference to the output waveform given in the figure of the previous question, the output of the converter will
-      be free from the 5th harmonic when
+      An inverter has a periodic output voltage with the output waveform as shown in the figure, with conduction angle α. The
+      output of the converter will be free from the 5th harmonic when
 
-      ![The same quasi-square output as the previous question: pulses of width alpha in each half cycle](fig:q-gate2003-88-s)
+      ![Quasi-square output: +1 V for a pulse of width alpha centred in the positive half cycle, -1 V for a pulse of width alpha centred in the negative half cycle, and zero in between](fig:q-gate2003-88-s)
     options:
       - {label: A, md: 'α = 72°', correct: true}
       - {label: B, md: 'α = 36°'}

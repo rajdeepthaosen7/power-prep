@@ -1331,8 +1331,8 @@ questions:
     topic: me4-ct
     status: REVIEWED
     stem: |
-      In the CT of the previous question (50 Hz, bar primary, 500 secondary turns, 5 A into a purely resistive burden of
-      1 Ω, magnetizing ampere-turns 200), the core flux under the given operating condition is
+      A 50 Hz, bar primary CT has a secondary with 500 turns. The secondary supplies 5 A current into a purely resistive
+      burden of 1 Ω. The magnetizing ampere-turns is 200. The core flux in the CT under this operating condition is
     options:
       - {label: A, md: '0'}
       - {label: B, md: '45.0 μWb', correct: true}

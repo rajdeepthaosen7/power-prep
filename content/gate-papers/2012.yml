@@ -481,7 +481,8 @@ questions:
     stem: |
       **Statement for Linked Answer Questions 54 and 55:** The transfer function of a compensator is given as $G_c(s) = \dfrac{s + a}{s + b}$.
 
-      The phase of the above lead compensator is maximum at (use the lead values $a = 1$, $b = 2$ of Question 54)
+      Of the pairs $(a, b)$ = (1, 2), (3, 2), (−3, −1) and (3, 1), take the one that makes $G_c(s)$ a lead compensator. The phase of this lead
+      compensator is maximum at
     options:
       - {label: A, md: '$\sqrt2$ rad/s', correct: true}
       - {label: B, md: '$\sqrt3$ rad/s'}

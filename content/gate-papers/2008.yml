@@ -1160,7 +1160,7 @@ questions:
 
       ![Op-amp with vi through R1 to the inverting input and through R2 to the + input; R4 from the + input to ground; R3 in parallel with C as feedback](fig:q-gate2008-q81-s)
 
-      The output of this filter (the filter in Q.80) is given to the circuit shown in figure:
+      The output of this filter is given to the circuit shown in figure:
 
       ![Series resistor RA/2 followed by a shunt capacitor C; vin at the left and vo across C](fig:q-gate2008-q81)
 

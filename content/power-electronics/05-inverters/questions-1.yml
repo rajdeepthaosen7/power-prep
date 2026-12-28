@@ -94,7 +94,10 @@
   difficulty: 2
   status: UNVERIFIED
   stem: |
-    (Linked to the previous question: the square-wave VSI with an R-L load, $R = 3\ \Omega$, $L = 9.55$ mH, 50 Hz.)
+    Statement for Linked Answer Questions 54 and 55:
+    The Voltage Source Inverter (VSI) shown in the figure below is switched to provide a 50 Hz, square-wave ac output voltage ($v_o$) across an R-L load. Reference polarity of $v_o$ and reference direction of the output current $i_o$ are indicated in the figure. It is given that $R = 3\ \Omega$, $L = 9.55$ mH.
+
+    ![A full-bridge VSI fed by Vdc: IGBT Q1 with diode D1 (upper left) and Q4 with D4 (lower left) form the left leg; Q3 with D3 (upper right) and Q2 with D2 (lower right) the right leg. The left midpoint feeds L and R in series to the right midpoint; v_o is positive at the left midpoint and i_o flows from the left midpoint through L.](fig:q-gate2013-54-s)
 
     Appropriate transition i.e., Zero Voltage Switching (ZVS)/Zero Current Switching (ZCS) of the IGBTs during turn-on/turn-off is
   options:

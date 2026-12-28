@@ -2063,7 +2063,7 @@ A minus number halved stays minus: so when shifting right, the **sign bit** must
 
 ![Rotate right instructions R1 and R2](fig:q-gate2007-82-s)
 
-Such a division can be correctly performed by the following set of operations
+If Reg holds a 2''s complement number, its division by 2 can be correctly performed by the following set of operations
 ', '**Answer: (A) L2, R2, R1.**
 
 ### The idea
@@ -2087,7 +2087,7 @@ The sign has to get into the carry first, and then through the carry into the to
 
 ![Rotate right instructions R1 and R2](fig:q-gate2007-82-s)
 
-Such a division can be correctly performed by the following set of operations
+If Reg holds a 2''s complement number, its division by 2 can be correctly performed by the following set of operations
 ', solution_md = '**Answer: (A) L2, R2, R1.**
 
 ### The idea

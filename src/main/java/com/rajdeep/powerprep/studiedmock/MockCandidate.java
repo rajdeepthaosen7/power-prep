@@ -64,6 +64,33 @@ record MockCandidate(int id, String subject, int topicId, Integer gateYear, bool
         return out;
     }
 
+    /**
+     * One candidate for each linked set ({@link SameQuestions#partsOf}), under the number of its first part and with that part's
+     * place in the paper; the other parts are left out here and come with it. It is likely only when every part is, new when no
+     * part was seen, weak when one went wrong. A set with a part that is not in the pool is left out.
+     */
+    static List<MockCandidate> onePerSet(List<MockCandidate> pool, SameQuestions same) {
+        Map<Integer, MockCandidate> byId = pool.stream().collect(Collectors.toMap(MockCandidate::id, c -> c, (a, b) -> a));
+        List<MockCandidate> out = new ArrayList<>();
+        for (MockCandidate c : pool) {
+            List<Integer> ids = same.partsOf(c.id());
+            if (ids.size() == 1) { out.add(c); continue; }
+            if (ids.isEmpty() || ids.get(0) != c.id()) continue;
+            List<MockCandidate> parts = ids.stream().map(byId::get).toList();
+            if (parts.contains(null)) continue;
+            List<Boolean> went = parts.stream().map(MockCandidate::lastCorrect).toList();
+            Boolean last = went.contains(false) ? Boolean.FALSE : went.contains(true) ? Boolean.TRUE : null;
+            out.add(new MockCandidate(c.id, c.subject, c.topicId, c.gateYear, parts.stream().anyMatch(MockCandidate::apgcl2023),
+                parts.stream().mapToInt(MockCandidate::otherApsc).max().orElse(0), parts.stream().mapToInt(MockCandidate::topicPapers).min().orElse(0),
+                c.topicApgcl, c.topicMost, c.difficulty, parts.stream().mapToInt(MockCandidate::stemLength).max().orElse(0),
+                parts.stream().anyMatch(MockCandidate::figure), parts.stream().allMatch(MockCandidate::fourOptions),
+                parts.stream().anyMatch(MockCandidate::oneMark), last,
+                parts.stream().map(MockCandidate::lastAt).filter(Objects::nonNull).max(Comparator.naturalOrder()).orElse(null),
+                parts.stream().allMatch(MockCandidate::explained)));
+        }
+        return out;
+    }
+
     boolean unseen() { return lastCorrect == null; }
 
     /** Wrong, guessed or left blank the last time, and long enough ago. */

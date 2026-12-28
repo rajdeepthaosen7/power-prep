@@ -141,7 +141,7 @@
   stem: |
     For the circuit shown in the figure below, the voltage across the capacitor during steady-state condition is
 
-    *(Figure in words: a 12 V DC source in series with a 2 Ω resistor and a 1 F capacitor.)*
+    ![A 12 V dc source in series with a 2 Ω resistor and a 1 F capacitor](fig:q-forest2025-7)
   options:
   - label: A
     md: 0 V

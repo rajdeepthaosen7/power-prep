@@ -22600,11 +22600,11 @@ The voltage on a capacitor is the **area** under its current graph, divided by $
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'Statement for Linked Answer Questions 76 and 77: The current $i(t)$ sketched in the figure flows through an initially uncharged 0.3 nF capacitor. Q.76 The...', '**Statement for Linked Answer Questions 76 and 77:** The current $i(t)$ sketched in the figure flows through an initially uncharged 0.3 nF capacitor.
+    VALUES (subj, tid, 'NUMERICAL', 'Statement for Linked Answer Questions 76 and 77: The current $i(t)$ sketched in the figure flows through an initially uncharged 0.3 nF capacitor. The charge...', '**Statement for Linked Answer Questions 76 and 77:** The current $i(t)$ sketched in the figure flows through an initially uncharged 0.3 nF capacitor.
 
 ![Figure](fig:q-gate2008-76)
 
-**Q.76** The charge stored in the capacitor at t = 5 µs, will be
+The charge stored in the capacitor at t = 5 µs, will be
 ', '**Answer: (C) 13 nC.**
 
 ### The idea
@@ -22636,11 +22636,11 @@ Area under current = charge. Area under power = energy. Area under voltage of a 
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-76', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 76 and 77: The current $i(t)$ sketched in the figure flows through an initially uncharged 0.3 nF capacitor. Q.76 The...'), stem_md = '**Statement for Linked Answer Questions 76 and 77:** The current $i(t)$ sketched in the figure flows through an initially uncharged 0.3 nF capacitor.
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 76 and 77: The current $i(t)$ sketched in the figure flows through an initially uncharged 0.3 nF capacitor. The charge...'), stem_md = '**Statement for Linked Answer Questions 76 and 77:** The current $i(t)$ sketched in the figure flows through an initially uncharged 0.3 nF capacitor.
 
 ![Figure](fig:q-gate2008-76)
 
-**Q.76** The charge stored in the capacitor at t = 5 µs, will be
+The charge stored in the capacitor at t = 5 µs, will be
 ', solution_md = '**Answer: (C) 13 nC.**
 
 ### The idea
@@ -42268,9 +42268,9 @@ Parallel: **R''s shrink, C''s add.** Twins cancel. To find $\tau$: one capacitor
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'For the circuit shown in the figure below, the voltage across the capacitor during steady-state condition is (Figure in words: a 12 V DC source in series...', 'For the circuit shown in the figure below, the voltage across the capacitor during steady-state condition is
+    VALUES (subj, tid, 'THEORY', 'For the circuit shown in the figure below, the voltage across the capacitor during steady-state condition is', 'For the circuit shown in the figure below, the voltage across the capacitor during steady-state condition is
 
-*(Figure in words: a 12 V DC source in series with a 2 Ω resistor and a 1 F capacitor.)*
+![A 12 V dc source in series with a 2 Ω resistor and a 1 F capacitor](fig:q-forest2025-7)
 ', '**Answer: (D) 12 V.**
 
 ### The idea
@@ -42290,9 +42290,9 @@ Option **(D)**.
 **Asked before (APSC):** Forest 2025 Q7.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-7', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For the circuit shown in the figure below, the voltage across the capacitor during steady-state condition is (Figure in words: a 12 V DC source in series...'), stem_md = 'For the circuit shown in the figure below, the voltage across the capacitor during steady-state condition is
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For the circuit shown in the figure below, the voltage across the capacitor during steady-state condition is'), stem_md = 'For the circuit shown in the figure below, the voltage across the capacitor during steady-state condition is
 
-*(Figure in words: a 12 V DC source in series with a 2 Ω resistor and a 1 F capacitor.)*
+![A 12 V dc source in series with a 2 Ω resistor and a 1 F capacitor](fig:q-forest2025-7)
 ', solution_md = '**Answer: (D) 12 V.**
 
 ### The idea
@@ -42320,6 +42320,28 @@ Option **(D)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '6 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '12 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-forest2025-7', '<svg xmlns="http://www.w3.org/2000/svg" width="340" viewBox="0 0 340 205">
+<line x1="70.0" y1="50.0" x2="70.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="70.0" y1="100.0" x2="70.0" y2="111.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="70.0" y1="119.0" x2="70.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="57.0" y1="111.0" x2="83.0" y2="111.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="63.0" y1="119.0" x2="77.0" y2="119.0" stroke="currentColor" stroke-width="3"/>
+<line x1="70.0" y1="130.0" x2="70.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="52.0" y="115.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">12 V</text>
+<line x1="70.0" y1="50.0" x2="130.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="130.0,50.0 139.6,50.0 144.7,56.0 154.8,44.0 164.9,56.0 175.1,44.0 185.2,56.0 195.3,44.0 200.4,50.0 210.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="170.0" y="34.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2 Ω</text>
+<line x1="210.0" y1="50.0" x2="270.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="270.0" y1="50.0" x2="270.0" y2="108.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="270.0" y1="108.0" x2="270.0" y2="111.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="259.0" y1="111.0" x2="281.0" y2="111.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="259.0" y1="119.0" x2="281.0" y2="119.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="270.0" y1="119.0" x2="270.0" y2="122.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="270.0" y1="122.0" x2="270.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="288.0" y="115.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">1 F</text>
+<line x1="70.0" y1="180.0" x2="270.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec5-initial-final');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';

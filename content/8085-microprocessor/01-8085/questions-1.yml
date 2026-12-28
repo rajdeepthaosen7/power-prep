@@ -269,7 +269,7 @@
 
     ![Rotate right instructions R1 and R2](fig:q-gate2007-82-s)
 
-    Such a division can be correctly performed by the following set of operations
+    If Reg holds a 2's complement number, its division by 2 can be correctly performed by the following set of operations
   options:
     - {label: A, md: 'L2, R2, R1', correct: true}
     - {label: B, md: 'L2, R1, R2'}
