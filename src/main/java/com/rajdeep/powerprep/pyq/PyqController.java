@@ -27,6 +27,10 @@ public class PyqController {
         return pyq.sets(exam, user.isSignedIn() ? user.id() : null);
     }
 
+    /** Every GATE question with the user's latest answer: the tracking sheet. */
+    @GetMapping("/tracker")
+    public PyqTracker tracker(CurrentUser user) { return pyq.tracker(user.requireId()); }
+
     /** Returns the started test; then the Tests screens run it through /api/test-attempts/... */
     @PostMapping("/start")
     public StartedTest start(@RequestBody PyqSelection selection, CurrentUser user) {

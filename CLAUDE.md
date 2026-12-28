@@ -40,6 +40,9 @@ If anything is missing (a source file, an answer key, a syllabus item), ask the 
   itself. Everything the portal puts together by itself must leave them out: `q.id NOT IN (SELECT question_id FROM sealed_question)`
   (mocks, Office, subject and chapter sets, mistakes). Whole papers, a year range picked by hand and the chapters keep them. The ready-made
   chapter and crash mocks are cleaned by `afterMigrateApplied__sealed_papers.sql`. A new kind of mock needs the same line.
+- **Growing GATE mocks** (owner, 28 Dec 2026): six whole GATE papers for January, past questions of 2010 to 2022 only, no question twice
+  (`studiedmock/GrowingMock` = the parts, `GrowingMockPicker` = the mix; days on the web page `/gate`). `GET /api/pyq/tracker` = every
+  GATE past question with the user's latest answer, shown on `/gate/pyqs`.
 - **Three mocks per chapter**: PYQ only, fresh only (our questions), mixed (about half each). Defined in `<chapter>/mocks.yml`.
 - **Question count follows coverage**, never a fixed number: every concept of the chapter at least once.
 - Our questions live in `<chapter>/practice-*.yml` (no sources, origin PRACTICE). They are shown only inside tests, never in Study or PYQ.

@@ -82,7 +82,7 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
                       AND m.question_id = tq.question_id AND m.is_correct)
                     ORDER BY a.question_id, a.attempted_at DESC, a.id DESC) x
                 ) ag ON ta.status = 'SUBMITTED'
-                WHERE ta.user_id = :uid AND t.owner_user_id = :uid AND t.code LIKE :prefix
+                WHERE ta.user_id = :uid AND t.owner_user_id = :uid AND t.code LIKE :prefix AND split_part(t.code, ':', 3) <> 'gate'
                 ORDER BY ta.started_at DESC LIMIT 60""")
             .param("uid", userId).param("prefix", CODE_PREFIX + userId + ":%")
             .param("paperOne", StudiedMockService.PAPER_ONE)
@@ -276,6 +276,62 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
                 SELECT c.name FROM chapter c JOIN subject s ON s.id = c.subject_id
                 WHERE c.id IN (:ids) ORDER BY s.sort_order, c.sort_order""")
             .param("ids", chapterIds).query(String.class).list();
+    }
+
+    @Override
+    public List<GrowingMock.Candidate> growingCandidates(long userId) {
+        return jdbc.sql("""
+                WITH asked AS (
+                  SELECT qs.question_id, min(qs.marks) FILTER (WHERE s.year BETWEEN :from AND :to) AS marks, bool_or(s.year > :to) AS later
+                  FROM question_source qs JOIN source s ON s.id = qs.source_id
+                  WHERE s.kind = 'GATE' AND qs.q_no NOT LIKE '~%' GROUP BY qs.question_id),
+                used AS (
+                  SELECT DISTINCT tq.question_id FROM test t JOIN test_question tq ON tq.test_id = t.id
+                  WHERE t.owner_user_id = :uid AND t.code LIKE :gate),
+                seen AS (
+                  SELECT a.question_id, a.attempted_at AS at, (a.is_correct AND coalesce(a.self_mark, '') NOT IN ('GUESSED', 'DONT_KNOW')) AS knew
+                  FROM attempt a WHERE a.user_id = :uid AND a.is_correct IS NOT NULL
+                  UNION ALL
+                  SELECT tq.question_id, ta.submitted_at, false FROM test_attempt ta JOIN test_question tq ON tq.test_id = ta.test_id
+                  WHERE ta.user_id = :uid AND ta.status = 'SUBMITTED' AND ta.mode = 'TEST' AND coalesce(ta.n_correct, 0) + coalesce(ta.n_wrong, 0) > 0
+                    AND NOT EXISTS (SELECT 1 FROM attempt a WHERE a.test_attempt_id = ta.id AND a.question_id = tq.question_id)),
+                last AS (SELECT DISTINCT ON (question_id) question_id, knew, at FROM seen ORDER BY question_id, at DESC, knew)
+                SELECT q.id, sb.slug AS subject, c.slug AS chapter, asked.marks::int AS marks, (u.question_id IS NOT NULL) AS used,
+                       l.knew, l.at AS last_at, (%s) AS explained
+                FROM asked JOIN question q ON q.id = asked.question_id JOIN subject sb ON sb.id = q.subject_id
+                JOIN topic t ON t.id = q.topic_id JOIN chapter c ON c.id = t.chapter_id
+                LEFT JOIN used u ON u.question_id = q.id LEFT JOIN last l ON l.question_id = q.id
+                WHERE asked.marks IN (1, 2) AND NOT asked.later AND q.status = 'READY' AND q.stem_md IS NOT NULL AND q.origin = 'PYQ'
+                  AND sb.slug <> '8085-microprocessor' AND c.slug <> 'numerical-methods'""".replace("(%s)", EXPLAINED))
+            .param("uid", userId).param("gate", growingCode(userId, "%")).param("from", GrowingMock.FIRST_YEAR).param("to", GrowingMock.LAST_YEAR)
+            .query(Rows.of(GrowingMock.Candidate.class)).list();
+    }
+
+    /** "own:<user>:gate:<number>": one test for each growing mock, so a second press opens the same questions. */
+    static String growingCode(long userId, String no) { return CODE_PREFIX + userId + ":gate:" + no; }
+
+    @Override
+    public List<GrowingMock.Try> growingTries(long userId) {
+        return jdbc.sql("""
+                SELECT split_part(t.code, ':', 4)::int AS no, t.id AS test_id, ta.id AS attempt_id, ta.status, ta.mode, ta.style, ta.started_at,
+                       ta.submitted_at, ta.score, ta.max_score, ta.n_correct, ta.n_wrong, ta.n_unattempted AS n_skipped
+                FROM test t JOIN test_attempt ta ON ta.test_id = t.id
+                WHERE t.owner_user_id = :uid AND ta.user_id = :uid AND t.code LIKE :gate ORDER BY ta.started_at DESC""")
+            .param("uid", userId).param("gate", growingCode(userId, "%")).query(Rows.of(GrowingMock.Try.class)).list();
+    }
+
+    @Override
+    public int createGrowing(String code, String title, String description, long ownerId, List<GrowingMock.Section> sections) {
+        int id = jdbc.sql("""
+                INSERT INTO test(code, title, kind, status, marks_correct, marks_wrong, description, owner_user_id)
+                VALUES (:code, :title, 'PYQ_SET', 'PUBLISHED', 1, 0.25, :description, :owner) RETURNING id""")
+            .param("code", code).param("title", title).param("description", description).param("owner", ownerId).query(Integer.class).single();
+        int position = 1;
+        for (GrowingMock.Section section : sections)
+            for (GrowingMock.Marked q : section.questions())
+                jdbc.sql("INSERT INTO test_question(test_id, position, question_id, marks, section) VALUES (:tid, :pos, :qid, :marks, :section)")
+                    .param("tid", id).param("pos", position++).param("qid", q.id()).param("marks", q.marks()).param("section", section.name()).update();
+        return id;
     }
 
     @Override

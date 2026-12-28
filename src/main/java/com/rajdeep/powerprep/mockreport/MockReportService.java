@@ -109,7 +109,7 @@ public class MockReportService {
         Integer answered = submitted ? Integer.valueOf(right + wrong) : mode == TestMode.PREPARE ? r.answersSaved() : null;
         TryKind kind = TryKind.of(submitted, answered == null ? 0 : answered, questions);
         boolean timed = mode == TestMode.TEST;
-        Integer allowed = !timed ? null : t.durationMin() != null ? t.durationMin()
+        Integer allowed = !timed ? null : groupOf(t) == MockGroup.GATE_GROWING ? Integer.valueOf(180) : t.durationMin() != null ? t.durationMin()
             : MIN_PER_QUESTION.multiply(BigDecimal.valueOf(t.questions())).setScale(0, RoundingMode.CEILING).intValue();
         Integer taken = r.timeMs() == null ? null : (int) Math.round(r.timeMs() / 60000.0);
         return new Try(r.id(), t.id(), t.num(), t.title(), groupOf(t), kind, timed, mode.name(), r.style(), r.startedAt(),
@@ -132,7 +132,7 @@ public class MockReportService {
         out.add(madeOnPress("APGCL-pattern Paper II half mock", MockGroup.HALF_PAPER_2, StudiedMockService.APGCL_HALF_QUESTIONS, made));
         for (TestRow t : tests) {
             MockGroup g = groupOf(t);
-            if (t.own() && g != MockGroup.OWN_SET) continue;
+            if (t.own() && g != MockGroup.OWN_SET && g != MockGroup.GATE_GROWING) continue;
             List<Try> own = byTest.getOrDefault(t.id(), List.of());
             out.add(new Mock(t.id(), t.num(), t.title(), g, t.subject(), t.chapterNo(), t.chapter(), t.variant(), t.questions(),
                 t.durationMin(), ids(own), finished(own)));

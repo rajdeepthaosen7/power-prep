@@ -100,6 +100,28 @@ public class StudiedMockService {
         return startOwn(userId, half ? "gs-half" : "gs", sections, title, description, mode, style);
     }
 
+    public List<GrowingMock.Try> growingTries(long userId) { return repo.growingTries(userId); }
+
+    /**
+     * Growing GATE mock {@code no} (1 to 6), always in GATE style: made at the first press, the same questions after that
+     * ({@link GrowingMockPicker}).
+     */
+    @Transactional
+    public StartedTest startGrowing(long userId, int no, String mode) {
+        GrowingMock mock = GrowingMock.of(no);
+        String code = JdbcStudiedMockRepository.growingCode(userId, String.valueOf(no));
+        Integer testId = repo.testIdByCode(code);
+        if (testId == null) {
+            List<GrowingMock.Candidate> pool = repo.growingCandidates(userId);
+            List<GrowingMock.Section> sections = GrowingMockPicker.pick(mock, pool,
+                new SameQuestions(repo.texts(userId, pool.stream().map(GrowingMock.Candidate::id).toList())), new SecureRandom());
+            testId = repo.createGrowing(code, "GATE growing mock " + no + ": " + mock.name(), "Past questions of GATE EE "
+                + GrowingMock.FIRST_YEAR + " to " + GrowingMock.LAST_YEAR + ": 15 marks aptitude, 13 maths, "
+                + (no == 1 ? "72 " + mock.name().toLowerCase() + "." : "36 " + mock.name().toLowerCase() + " and 36 the parts before it."), userId, sections);
+        }
+        return tests.start(userId, testId, TestMode.parseOrTest(mode), TestStyle.GATE);
+    }
+
     /**
      * One level of the mistakes as a set (owner, 27 Dec 2026): Level 1, or what is open today of Level 2 (a question opens there the
      * day after it was right). {@code subject} and {@code attemptId}: only those of one subject or of one finished test.
