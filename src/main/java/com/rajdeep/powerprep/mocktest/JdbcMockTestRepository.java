@@ -33,7 +33,7 @@ class JdbcMockTestRepository implements MockTestRepository {
                            BigDecimal marksCorrect, BigDecimal marksWrong, Integer chapterId, long questions) {
         TestList.Test toTest() {
             return new TestList.Test(id, num, code, title, variant, description, durationMin, marksCorrect, marksWrong,
-                chapterId, questions, List.of());
+                chapterId, questions, List.of(), null);
         }
     }
 
@@ -80,6 +80,17 @@ class JdbcMockTestRepository implements MockTestRepository {
                 FROM test_attempt ta JOIN test t ON t.id = ta.test_id
                 WHERE ta.user_id = :uid AND t.kind = 'MOCK' AND t.code LIKE 'crash-%' ORDER BY ta.started_at DESC""")
             .param("uid", userId).query(Rows.of(TestList.Attempt.class)).list();
+    }
+
+    @Override
+    public Map<Integer, Integer> leftByTest(long userId) {
+        record Row(int testId, int left) {}
+        return jdbc.sql("""
+                SELECT o.test_id, (count(*) FILTER (WHERE NOT EXISTS (
+                         SELECT 1 FROM attempt a WHERE a.user_id = :uid AND a.question_id = tq.question_id AND a.attempted_at >= o.opened)))::int AS "left"
+                FROM (SELECT test_id, min(started_at) AS opened FROM test_attempt WHERE user_id = :uid GROUP BY test_id) o
+                JOIN test_question tq ON tq.test_id = o.test_id GROUP BY o.test_id""")
+            .param("uid", userId).query(Rows.of(Row.class)).list().stream().collect(Collectors.toMap(Row::testId, Row::left));
     }
 
     @Override
