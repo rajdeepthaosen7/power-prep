@@ -66,23 +66,41 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('UTO-2025', 'STATE', '
     VALUES (subj, tid, 'The time constant of the network shown in the figure is', 'The time constant of the network shown in the figure is
 
 ![A 10 V dc source with a switch feeds a resistor R in series; after R, a resistor 2R and a capacitor C are both connected across the output (in parallel with each other).](fig:q-gate1992-1-3)
-', '**Idea used:** $\tau = R_{th}C$, where $R_{th}$ is the resistance seen by the capacitor with the source replaced by a short.
+', '**Answer: (D) $\dfrac{2RC}{3}$.**
 
-1. Seen from C: R (to the shorted source) in parallel with 2R.
-2. $R_{th} = \dfrac{R \times 2R}{3R} = \dfrac{2R}{3}$, so $\tau = \dfrac{2RC}{3}$.
+### The idea
+Sit on the capacitor and look out, with the source asleep (a wire). What do you see? Two ways to the other side: through $R$ and through $2R$. Side by side.
 
-**Answer: (D).**
+### This question
+$R\parallel2R = \dfrac{2R}{3}$, so $\tau = \dfrac{2RC}{3}$. Option **(D)**.
+
+### Why not the others
+- **(B) 3RC** puts them in series. The great trap: in the picture they come one after the other, but **the capacitor** sees them side by side.
+- **(A) 2RC** sees only its neighbour. **(C)** no.
+
+```remember
+**τ = C × the resistance that C sees.** The voltage value plays no part.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1992-q1.3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The time constant of the network shown in the figure is'), stem_md = 'The time constant of the network shown in the figure is
 
 ![A 10 V dc source with a switch feeds a resistor R in series; after R, a resistor 2R and a capacitor C are both connected across the output (in parallel with each other).](fig:q-gate1992-1-3)
-', solution_md = '**Idea used:** $\tau = R_{th}C$, where $R_{th}$ is the resistance seen by the capacitor with the source replaced by a short.
+', solution_md = '**Answer: (D) $\dfrac{2RC}{3}$.**
 
-1. Seen from C: R (to the shorted source) in parallel with 2R.
-2. $R_{th} = \dfrac{R \times 2R}{3R} = \dfrac{2R}{3}$, so $\tau = \dfrac{2RC}{3}$.
+### The idea
+Sit on the capacitor and look out, with the source asleep (a wire). What do you see? Two ways to the other side: through $R$ and through $2R$. Side by side.
 
-**Answer: (D).**
+### This question
+$R\parallel2R = \dfrac{2R}{3}$, so $\tau = \dfrac{2RC}{3}$. Option **(D)**.
+
+### Why not the others
+- **(B) 3RC** puts them in series. The great trap: in the picture they come one after the other, but **the capacitor** sees them side by side.
+- **(A) 2RC** sees only its neighbour. **(C)** no.
+
+```remember
+**τ = C × the resistance that C sees.** The voltage value plays no part.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1992-q1.3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1992'), '1.3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -1477,37 +1495,41 @@ In a power station each device looks after **one** quantity. Ask for each: what 
     VALUES (subj, tid, 'All resistances in the circuit in the figure are of $R$ ohms each. The switch is initially open. What happens to the lamp''s intensity when the switch is closed?', 'All resistances in the circuit in the figure are of $R$ ohms each. The switch is initially open. What happens to the lamp''s intensity when the switch is closed?
 
 ![A 220 V battery feeds a lamp in series with a bridge of five equal resistors R: two from the left corner to the top and bottom corners, two from the top and bottom corners to the right corner, and one between top and bottom. An open switch is connected between the top and the bottom corner](fig:q-gate1992-1-1)
-', '**Idea used:** a **balanced bridge** has no voltage between its two middle points, so joining those points changes nothing.
+', '**Answer: (C) remains the same.**
 
-1. Top corner: it sits between two equal resistors $R$ and $R$, so it is at half of the bridge voltage.
-2. Bottom corner: also between $R$ and $R$, so it is also at half of the bridge voltage.
-3. The voltage between the top and the bottom corner is therefore zero.
-4. The switch connects these two corners. With zero voltage across it, no current flows through it when it closes.
-5. So the bridge resistance, the battery current and the lamp current do not change.
+### The idea
+A new door between two rooms of the same height: open it, and no water flows. The bridge is balanced, so its upper and lower corners have the same voltage. The switch joins two equals.
 
-**Quick check:** switch open: $(R+R)\parallel(R+R) = R$. Switch closed: $(R\parallel R)+(R\parallel R) = \dfrac{R}{2}+\dfrac{R}{2} = R$. Same.
+### This question
+Before: $2R\parallel2R = R$. After: $\dfrac R2+\dfrac R2 = R$. The lamp notices nothing. Option **(C)**.
 
-**Trap:** closing a switch does not always lower the resistance. Look for balance first.
+### Why not the others
+- **(A) increases** is the great trap: *one more way, so less resistance*. Not when the new way carries nothing.
+- **(D)** all $R$ are equal, so the value does not matter.
 
-**Answer: (C).**
+```remember
+Balanced: the middle may be **cut or shorted**, both give the same. Use whichever is easier.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1992-q1.1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'All resistances in the circuit in the figure are of $R$ ohms each. The switch is initially open. What happens to the lamp''s intensity when the switch is closed?'), stem_md = 'All resistances in the circuit in the figure are of $R$ ohms each. The switch is initially open. What happens to the lamp''s intensity when the switch is closed?
 
 ![A 220 V battery feeds a lamp in series with a bridge of five equal resistors R: two from the left corner to the top and bottom corners, two from the top and bottom corners to the right corner, and one between top and bottom. An open switch is connected between the top and the bottom corner](fig:q-gate1992-1-1)
-', solution_md = '**Idea used:** a **balanced bridge** has no voltage between its two middle points, so joining those points changes nothing.
+', solution_md = '**Answer: (C) remains the same.**
 
-1. Top corner: it sits between two equal resistors $R$ and $R$, so it is at half of the bridge voltage.
-2. Bottom corner: also between $R$ and $R$, so it is also at half of the bridge voltage.
-3. The voltage between the top and the bottom corner is therefore zero.
-4. The switch connects these two corners. With zero voltage across it, no current flows through it when it closes.
-5. So the bridge resistance, the battery current and the lamp current do not change.
+### The idea
+A new door between two rooms of the same height: open it, and no water flows. The bridge is balanced, so its upper and lower corners have the same voltage. The switch joins two equals.
 
-**Quick check:** switch open: $(R+R)\parallel(R+R) = R$. Switch closed: $(R\parallel R)+(R\parallel R) = \dfrac{R}{2}+\dfrac{R}{2} = R$. Same.
+### This question
+Before: $2R\parallel2R = R$. After: $\dfrac R2+\dfrac R2 = R$. The lamp notices nothing. Option **(C)**.
 
-**Trap:** closing a switch does not always lower the resistance. Look for balance first.
+### Why not the others
+- **(A) increases** is the great trap: *one more way, so less resistance*. Not when the new way carries nothing.
+- **(D)** all $R$ are equal, so the value does not matter.
 
-**Answer: (C).**
+```remember
+Balanced: the middle may be **cut or shorted**, both give the same. Use whichever is easier.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1992-q1.1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1992'), '1.1', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -1582,35 +1604,41 @@ In a power station each device looks after **one** quantity. Ask for each: what 
     VALUES (subj, tid, 'All the resistances in the figure are 1 Ω each. The value of the current $I$ (the current supplied by the 1 V source) is', 'All the resistances in the figure are 1 Ω each. The value of the current $I$ (the current supplied by the 1 V source) is
 
 ![A 1 V source feeds one 1 ohm resistor, which splits into two branches of 1 ohm; each of these splits into two more, and each of those into two more. The eight last resistors all end on one common wire that returns to the source](fig:q-gate1992-1-2)
-', '**Idea used:** the network is symmetrical, so all points at the same level are at the same voltage. Equal-voltage points can be joined. Each level then becomes equal resistors in parallel.
+', '**Answer: (D) $\dfrac{8}{15}$ A.**
 
-1. Level 1: one resistor: $1$ Ω.
-2. Level 2: two resistors in parallel: $\dfrac{1}{2}$ Ω.
-3. Level 3: four in parallel: $\dfrac{1}{4}$ Ω.
-4. Level 4: eight in parallel: $\dfrac{1}{8}$ Ω.
-5. Add the levels in series: $1 + \dfrac{1}{2} + \dfrac{1}{4} + \dfrac{1}{8} = \dfrac{8+4+2+1}{8} = \dfrac{15}{8}$ Ω.
-6. $I = \dfrac{1}{15/8} = \dfrac{8}{15}$ A.
+### The idea
+The tree divides again and again into equal halves. So all points on one floor stand at the same height, and we may join them. Then each floor is only a group of equal resistors in parallel.
 
-**Without a calculator:** the total resistance is a little less than 2 Ω, so the current is a little more than 0.5 A. Only $\dfrac{8}{15} = 0.533$ A fits.
+### This question, step by step
+1. Floors: 1, 2, 4 and 8 resistors: $1+\dfrac12+\dfrac14+\dfrac18 = \dfrac{15}{8}\ \Omega$
+2. $I = \dfrac{1}{15/8} = \dfrac{8}{15}$ A. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+The resistance is just below 2 Ω, so the current is just **above** half an ampere. (A) to (C) are all below 0.3. The trap is $\frac{1}{15}$: all 15 resistors added in series.
+
+```remember
+**Same height → join.** Symmetry saves all equations.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1992-q1.2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'All the resistances in the figure are 1 Ω each. The value of the current $I$ (the current supplied by the 1 V source) is'), stem_md = 'All the resistances in the figure are 1 Ω each. The value of the current $I$ (the current supplied by the 1 V source) is
 
 ![A 1 V source feeds one 1 ohm resistor, which splits into two branches of 1 ohm; each of these splits into two more, and each of those into two more. The eight last resistors all end on one common wire that returns to the source](fig:q-gate1992-1-2)
-', solution_md = '**Idea used:** the network is symmetrical, so all points at the same level are at the same voltage. Equal-voltage points can be joined. Each level then becomes equal resistors in parallel.
+', solution_md = '**Answer: (D) $\dfrac{8}{15}$ A.**
 
-1. Level 1: one resistor: $1$ Ω.
-2. Level 2: two resistors in parallel: $\dfrac{1}{2}$ Ω.
-3. Level 3: four in parallel: $\dfrac{1}{4}$ Ω.
-4. Level 4: eight in parallel: $\dfrac{1}{8}$ Ω.
-5. Add the levels in series: $1 + \dfrac{1}{2} + \dfrac{1}{4} + \dfrac{1}{8} = \dfrac{8+4+2+1}{8} = \dfrac{15}{8}$ Ω.
-6. $I = \dfrac{1}{15/8} = \dfrac{8}{15}$ A.
+### The idea
+The tree divides again and again into equal halves. So all points on one floor stand at the same height, and we may join them. Then each floor is only a group of equal resistors in parallel.
 
-**Without a calculator:** the total resistance is a little less than 2 Ω, so the current is a little more than 0.5 A. Only $\dfrac{8}{15} = 0.533$ A fits.
+### This question, step by step
+1. Floors: 1, 2, 4 and 8 resistors: $1+\dfrac12+\dfrac14+\dfrac18 = \dfrac{15}{8}\ \Omega$
+2. $I = \dfrac{1}{15/8} = \dfrac{8}{15}$ A. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+The resistance is just below 2 Ω, so the current is just **above** half an ampere. (A) to (C) are all below 0.3. The trap is $\frac{1}{15}$: all 15 resistors added in series.
+
+```remember
+**Same height → join.** Symmetry saves all equations.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1992-q1.2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1992'), '1.2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -1879,37 +1907,41 @@ The Nyquist plot of $G$ encircles the origin
     VALUES (subj, tid, 'In the circuit of the figure the switch S is closed at $t = 0$ with $iL(0) = 0$ and $vc(0) = 0$. In the steady state $vc$ equals', 'In the circuit of the figure the switch S is closed at $t = 0$ with $i_L(0) = 0$ and $v_c(0) = 0$. In the steady state $v_c$ equals
 
 ![A 100 V dc supply, a switch S, a diode pointing away from the supply, an inductor L and a capacitor C, all in series. v_c is the capacitor voltage, positive at the top](fig:q-gate1992-1-25)
-', '**Idea used:** an L-C circuit without resistance swings. The diode allows only the first forward half swing and then blocks, so the capacitor keeps its peak voltage.
+', '**Answer: (A) 200 V.**
 
-1. Without the diode, $v_c = V(1 - \cos\omega_0 t)$ with $V = 100$ V.
-2. The current is $i_L = V\sqrt{\dfrac{C}{L}}\,\sin\omega_0 t$. It is positive for the first half cycle.
-3. At $\omega_0 t = \pi$ the current reaches zero and tries to reverse. The diode stops it.
-4. At that moment $v_c = 100(1 - \cos\pi) = 100(1 + 1) = 200$ V.
-5. No current can flow after that, so the capacitor holds 200 V.
+### The idea
+Push a child on a swing: it does not stop in the middle, it swings through to the other side. So $C$ does not stop at 100 V, it goes on to **200 V**. Now it wants to swing back. But the **diode** does not let it. It stays.
 
-**Quick check (energy):** source energy $= VQ = V C v_c$. Capacitor energy $= \dfrac{1}{2}Cv_c^2$. With no loss they are equal, so $v_c = 2V = 200$ V.
+### This question
+$v = 100(1-\cos\omega t)$, at the end of the first half-swing: 200 V. Option **(A)**.
 
-**Trap:** "steady state means the capacitor equals the supply" is true only when there is resistance to damp the swing.
+### Why not the others
+- **(B) 100 V** is right with a resistor in the circuit, which calms the swing. The great trap.
+- **(C)**, **(D)** no.
 
-**Answer: (A).**
+```remember
+**LC + diode → double voltage.** Used in thyristor commutation. (With a real resistance a bit less.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1992-q1.25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit of the figure the switch S is closed at $t = 0$ with $iL(0) = 0$ and $vc(0) = 0$. In the steady state $vc$ equals'), stem_md = 'In the circuit of the figure the switch S is closed at $t = 0$ with $i_L(0) = 0$ and $v_c(0) = 0$. In the steady state $v_c$ equals
 
 ![A 100 V dc supply, a switch S, a diode pointing away from the supply, an inductor L and a capacitor C, all in series. v_c is the capacitor voltage, positive at the top](fig:q-gate1992-1-25)
-', solution_md = '**Idea used:** an L-C circuit without resistance swings. The diode allows only the first forward half swing and then blocks, so the capacitor keeps its peak voltage.
+', solution_md = '**Answer: (A) 200 V.**
 
-1. Without the diode, $v_c = V(1 - \cos\omega_0 t)$ with $V = 100$ V.
-2. The current is $i_L = V\sqrt{\dfrac{C}{L}}\,\sin\omega_0 t$. It is positive for the first half cycle.
-3. At $\omega_0 t = \pi$ the current reaches zero and tries to reverse. The diode stops it.
-4. At that moment $v_c = 100(1 - \cos\pi) = 100(1 + 1) = 200$ V.
-5. No current can flow after that, so the capacitor holds 200 V.
+### The idea
+Push a child on a swing: it does not stop in the middle, it swings through to the other side. So $C$ does not stop at 100 V, it goes on to **200 V**. Now it wants to swing back. But the **diode** does not let it. It stays.
 
-**Quick check (energy):** source energy $= VQ = V C v_c$. Capacitor energy $= \dfrac{1}{2}Cv_c^2$. With no loss they are equal, so $v_c = 2V = 200$ V.
+### This question
+$v = 100(1-\cos\omega t)$, at the end of the first half-swing: 200 V. Option **(A)**.
 
-**Trap:** "steady state means the capacitor equals the supply" is true only when there is resistance to damp the swing.
+### Why not the others
+- **(B) 100 V** is right with a resistor in the circuit, which calms the swing. The great trap.
+- **(C)**, **(D)** no.
 
-**Answer: (A).**
+```remember
+**LC + diode → double voltage.** Used in thyristor commutation. (With a real resistance a bit less.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1992-q1.25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1992'), '1.25', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -1972,39 +2004,45 @@ The Nyquist plot of $G$ encircles the origin
     VALUES (subj, tid, 'Using the Thevenin equivalent circuit, determine the rms value of the voltage across the 100 ohm resistor after the switch is closed in the 3-phase circuit...', 'Using the Thevenin equivalent circuit, determine the rms value of the voltage across the 100 ohm resistor after the switch is closed in the 3-phase circuit shown in the figure. (Answer in volts. The paper gave no options; the four options are ours.)
 
 ![A 400 V, 3-phase balanced star source R, Y, B feeds three 300 ohm resistors in star. A switch P connects a 100 ohm resistor between line R and the star point Q of the resistors](fig:q-gate1992-2-1)
-', '**Idea used:** Thevenin across the open switch side: find the voltage between R and Q with the 100 Ω resistor disconnected, and the resistance seen from there with the sources dead.
+', '**Answer: (B) 115.5.**
 
-1. Switch open: the load is a balanced star, so its star point Q is at the source neutral.
-2. $V_{th} = V_{RQ} =$ phase voltage $= \dfrac{400}{\sqrt3} = 230.9$ V.
-3. Make the three sources zero. Then R, Y and B all join together.
-4. Seen between R and Q, the three 300 Ω resistors are in parallel: $R_{th} = \dfrac{300}{3} = 100$ Ω.
-5. Close the switch: $V = V_{th} \times \dfrac{100}{R_{th} + 100} = 230.9 \times \dfrac{100}{200}$.
-6. $V = 115.5$ V.
+### The idea
+The question itself says it: Thevenin. Take the 100 Ω away: then the load is balanced, and all is easy.
 
-**Without a calculator:** $R_{th}$ equals the load, so the voltage is exactly half of the phase voltage. Half of 231 is 115.5.
+### This question, step by step
+1. Balanced: the star point lies at neutral: $V_{RQ} = \dfrac{400}{\sqrt3} = 231$ V
+2. Sources asleep: R, Y, B are one point: three 300 Ω side by side: 100 Ω
+3. $231\times\dfrac{100}{200} = 115.5$ V. Option **(B)**.
 
-**Trap:** after closing the switch the star is unbalanced, so Q is no longer at the neutral. Do not take the full 230.9 V.
+### Why not the others
+- **(D) 230.9** stops at step 1. The great trap: the star point **moves** when the 100 Ω is there.
+- **(A)**, **(C)** no.
 
-**Answer: 115.5 V.**
+```remember
+**An unbalance added to a balanced net: Thevenin at that place.** Without it: two mesh equations with angles.
+```
 ', 'READY', 'NAT', 115, 116, 2, 'REVIEWED', 'gate1992-q2.1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Using the Thevenin equivalent circuit, determine the rms value of the voltage across the 100 ohm resistor after the switch is closed in the 3-phase circuit...'), stem_md = 'Using the Thevenin equivalent circuit, determine the rms value of the voltage across the 100 ohm resistor after the switch is closed in the 3-phase circuit shown in the figure. (Answer in volts. The paper gave no options; the four options are ours.)
 
 ![A 400 V, 3-phase balanced star source R, Y, B feeds three 300 ohm resistors in star. A switch P connects a 100 ohm resistor between line R and the star point Q of the resistors](fig:q-gate1992-2-1)
-', solution_md = '**Idea used:** Thevenin across the open switch side: find the voltage between R and Q with the 100 Ω resistor disconnected, and the resistance seen from there with the sources dead.
+', solution_md = '**Answer: (B) 115.5.**
 
-1. Switch open: the load is a balanced star, so its star point Q is at the source neutral.
-2. $V_{th} = V_{RQ} =$ phase voltage $= \dfrac{400}{\sqrt3} = 230.9$ V.
-3. Make the three sources zero. Then R, Y and B all join together.
-4. Seen between R and Q, the three 300 Ω resistors are in parallel: $R_{th} = \dfrac{300}{3} = 100$ Ω.
-5. Close the switch: $V = V_{th} \times \dfrac{100}{R_{th} + 100} = 230.9 \times \dfrac{100}{200}$.
-6. $V = 115.5$ V.
+### The idea
+The question itself says it: Thevenin. Take the 100 Ω away: then the load is balanced, and all is easy.
 
-**Without a calculator:** $R_{th}$ equals the load, so the voltage is exactly half of the phase voltage. Half of 231 is 115.5.
+### This question, step by step
+1. Balanced: the star point lies at neutral: $V_{RQ} = \dfrac{400}{\sqrt3} = 231$ V
+2. Sources asleep: R, Y, B are one point: three 300 Ω side by side: 100 Ω
+3. $231\times\dfrac{100}{200} = 115.5$ V. Option **(B)**.
 
-**Trap:** after closing the switch the star is unbalanced, so Q is no longer at the neutral. Do not take the full 230.9 V.
+### Why not the others
+- **(D) 230.9** stops at step 1. The great trap: the star point **moves** when the 100 Ω is there.
+- **(A)**, **(C)** no.
 
-**Answer: 115.5 V.**
+```remember
+**An unbalance added to a balanced net: Thevenin at that place.** Without it: two mesh equations with angles.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 115, nat_max = 116, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1992-q2.1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1992'), '2.1', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -2080,39 +2118,45 @@ The Nyquist plot of $G$ encircles the origin
     VALUES (subj, tid, 'The equivalent inductance seen at terminals A-B in the figure is H. (The paper gave no options; the four options are ours.)', 'The equivalent inductance seen at terminals A-B in the figure is ______ H. (The paper gave no options; the four options are ours.)
 
 ![Three 4 H coils in series from A to B: top coil, right coil, bottom coil. Dots: right end of the top coil, top end of the right coil, right end of the bottom coil. Mutual inductances: top and right 2 H, top and bottom 1 H, right and bottom 1 H](fig:q-gate1992-2-2)
-', '**Idea used:** for coils in series, $L = L_1 + L_2 + L_3 \pm 2M_{12} \pm 2M_{23} \pm 2M_{13}$. A mutual term is **plus** when the current enters both coils at the dot (or leaves both at the dot), and **minus** otherwise.
+', '**Answer: (C) 8.**
 
-1. Let the current enter at A. Follow it through each coil.
-2. Top coil: it enters at the left and leaves at the right, where the dot is. So it **leaves** at the dot.
-3. Right coil: it enters at the top, where the dot is. So it **enters** at the dot.
-4. Bottom coil: it enters at the right, where the dot is. So it **enters** at the dot.
-5. Top and right are opposite: $-2 \times 2 = -4$ H.
-6. Top and bottom are opposite: $-2 \times 1 = -2$ H.
-7. Right and bottom agree: $+2 \times 1 = +2$ H.
-8. $L = 4 + 4 + 4 - 4 - 2 + 2 = 8$ H.
+### The idea
+Walk with the current through each coil and note: do I come **in** at the dot, or go **out** at it? Two alike: plus. Different: minus. Each pair counts twice.
 
-**Trap:** each pair counts **twice** ($2M$), because each coil induces a voltage in the other.
+### This question, step by step
+1. Top: out at the dot. Right: in. Bottom: in.
+2. Top with right: $-2\times2 = -4$. Top with bottom: $-2\times1 = -2$. Right with bottom: $+2\times1 = +2$
+3. $12-4-2+2 = 8$ H. Option **(C)**.
 
-**Answer: 8 H.**
+### Why not the others
+- **(B) 16** and **(D) 12** come with other signs, or none. The great trap.
+- **(A) 4** all minus: not possible with three coils.
+
+```remember
+**Write *in* or *out* beside each coil first.** Then the signs come by themselves.
+```
 ', 'READY', 'NAT', 8, 8, 2, 'REVIEWED', 'gate1992-q2.2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The equivalent inductance seen at terminals A-B in the figure is H. (The paper gave no options; the four options are ours.)'), stem_md = 'The equivalent inductance seen at terminals A-B in the figure is ______ H. (The paper gave no options; the four options are ours.)
 
 ![Three 4 H coils in series from A to B: top coil, right coil, bottom coil. Dots: right end of the top coil, top end of the right coil, right end of the bottom coil. Mutual inductances: top and right 2 H, top and bottom 1 H, right and bottom 1 H](fig:q-gate1992-2-2)
-', solution_md = '**Idea used:** for coils in series, $L = L_1 + L_2 + L_3 \pm 2M_{12} \pm 2M_{23} \pm 2M_{13}$. A mutual term is **plus** when the current enters both coils at the dot (or leaves both at the dot), and **minus** otherwise.
+', solution_md = '**Answer: (C) 8.**
 
-1. Let the current enter at A. Follow it through each coil.
-2. Top coil: it enters at the left and leaves at the right, where the dot is. So it **leaves** at the dot.
-3. Right coil: it enters at the top, where the dot is. So it **enters** at the dot.
-4. Bottom coil: it enters at the right, where the dot is. So it **enters** at the dot.
-5. Top and right are opposite: $-2 \times 2 = -4$ H.
-6. Top and bottom are opposite: $-2 \times 1 = -2$ H.
-7. Right and bottom agree: $+2 \times 1 = +2$ H.
-8. $L = 4 + 4 + 4 - 4 - 2 + 2 = 8$ H.
+### The idea
+Walk with the current through each coil and note: do I come **in** at the dot, or go **out** at it? Two alike: plus. Different: minus. Each pair counts twice.
 
-**Trap:** each pair counts **twice** ($2M$), because each coil induces a voltage in the other.
+### This question, step by step
+1. Top: out at the dot. Right: in. Bottom: in.
+2. Top with right: $-2\times2 = -4$. Top with bottom: $-2\times1 = -2$. Right with bottom: $+2\times1 = +2$
+3. $12-4-2+2 = 8$ H. Option **(C)**.
 
-**Answer: 8 H.**
+### Why not the others
+- **(B) 16** and **(D) 12** come with other signs, or none. The great trap.
+- **(A) 4** all minus: not possible with three coils.
+
+```remember
+**Write *in* or *out* beside each coil first.** Then the signs come by themselves.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 8, nat_max = 8, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1992-q2.2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1992'), '2.2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -3592,32 +3636,44 @@ Temperature = voltage, power = current. Thermal resistances in series **add**: j
 source joins a-d, and current sources join b-d and c-d. Which set of branches can be chosen as a proper tree?
 
 ![The network (left) and its graph (right): resistors ab, bc and ac on top, a voltage source from a to d, current sources from b to d and from c to d](fig:q-gate1994-1-1)
-', '**Idea used:** a **proper tree** is a tree that puts every voltage source in a twig (tree branch) and every current
-source in a link. A voltage source fixes the voltage between its two nodes, which is what twigs carry; a current
-source fixes a branch current, which is what links carry.
+', '**Answer: (A) ab, bc, ad.**
 
-1. The graph has 4 nodes, so a tree has $4 - 1 = 3$ twigs and touches every node with no loop.
-2. The voltage source ad must be a twig. So (B) and (D) are out.
-3. The current sources bd and cd must be links. So (B), (C) and (D) are out.
-4. (A) ab, bc, ad: it reaches a, b, c, d, has no loop, holds the voltage source and leaves bd and cd as links.
+### The idea
+A *proper tree* has two house rules: every **voltage** source must be in the tree, every **current** source must stay outside. For a twig is known by its voltage, a link by its current.
 
-**Answer: (A).**
+### This question, step by step
+1. Voltage source ad must be in: (B) and (D) fall.
+2. Current sources bd, cd must be out: (C) falls.
+3. (A): reaches a, b, c, d, no ring ✓
+
+### Why not the others
+**(C) ac, bd, ad** is a tree, and it holds ad. But it also holds the current source bd. The near trap: a *tree*, not a *proper* tree.
+
+```remember
+**V in the tree, I in the links.** Also: capacitors in, coils out: so one finds the state variables.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1994-q1.1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The dc network shown has nodes a, b, c on top and d at the bottom. Resistors join a-b, b-c and a-c, a voltage source joins a-d, and current sources join b-d...'), stem_md = 'The dc network shown has nodes a, b, c on top and d at the bottom. Resistors join a-b, b-c and a-c, a voltage
 source joins a-d, and current sources join b-d and c-d. Which set of branches can be chosen as a proper tree?
 
 ![The network (left) and its graph (right): resistors ab, bc and ac on top, a voltage source from a to d, current sources from b to d and from c to d](fig:q-gate1994-1-1)
-', solution_md = '**Idea used:** a **proper tree** is a tree that puts every voltage source in a twig (tree branch) and every current
-source in a link. A voltage source fixes the voltage between its two nodes, which is what twigs carry; a current
-source fixes a branch current, which is what links carry.
+', solution_md = '**Answer: (A) ab, bc, ad.**
 
-1. The graph has 4 nodes, so a tree has $4 - 1 = 3$ twigs and touches every node with no loop.
-2. The voltage source ad must be a twig. So (B) and (D) are out.
-3. The current sources bd and cd must be links. So (B), (C) and (D) are out.
-4. (A) ab, bc, ad: it reaches a, b, c, d, has no loop, holds the voltage source and leaves bd and cd as links.
+### The idea
+A *proper tree* has two house rules: every **voltage** source must be in the tree, every **current** source must stay outside. For a twig is known by its voltage, a link by its current.
 
-**Answer: (A).**
+### This question, step by step
+1. Voltage source ad must be in: (B) and (D) fall.
+2. Current sources bd, cd must be out: (C) falls.
+3. (A): reaches a, b, c, d, no ring ✓
+
+### Why not the others
+**(C) ac, bd, ad** is a tree, and it holds ad. But it also holds the current source bd. The near trap: a *tree*, not a *proper* tree.
+
+```remember
+**V in the tree, I in the links.** Also: capacitors in, coils out: so one finds the state variables.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1994-q1.1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '1.1', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -4583,23 +4639,45 @@ Right: (P) Maxwell, (Q) Poynting''s vector, (R) Transmission line conductors, (S
     VALUES (subj, tid, 'In the given circuit, the voltage $\bar VL$ has a phase angle of degrees with respect to $\bar Vs$.', 'In the given circuit, the voltage $\bar V_L$ has a phase angle of ______ degrees with respect to $\bar V_s$.
 
 ![A source Vs drives a 17.32 ohm resistor in series with a j10 ohm inductor; VL is the voltage across the inductor](fig:q-gate1994-4-1)
-', '**Idea used:** the inductor voltage leads the current by 90°; the current lags the source by the impedance angle.
+', '**Answer: (B) 60.**
 
-1. $Z = 17.32 + j10 = 20\angle30°$, so I lags $V_s$ by 30°.
-2. $V_L = j10 \times I$ leads I by 90°: $-30° + 90° = +60°$.
+### The idea
+Two steps on the clock: from the source to the current, and from the current to the coil''s voltage.
 
-**Answer: +60° (leading).**
+### This question, step by step
+1. $Z = 17.32+j10 = 20\angle30°$: the current is 30° **behind** the source
+2. The coil''s voltage is 90° **ahead** of the current
+3. $-30°+90° = 60°$. Option **(B)**.
+
+### Why not the others
+- **(C) 90°** is against the **current**, not the source. The great trap.
+- **(A)**, **(D)** 30: the first step alone.
+
+```remember
+**17.32 : 10 = √3 : 1 → 30°.** The resistor''s voltage is at −30°, the coil''s at +60°: together a right angle.
+```
 ', 'READY', 'NAT', 60, 60, 2, 'REVIEWED', 'gate1994-q4.1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the given circuit, the voltage $\bar VL$ has a phase angle of degrees with respect to $\bar Vs$.'), stem_md = 'In the given circuit, the voltage $\bar V_L$ has a phase angle of ______ degrees with respect to $\bar V_s$.
 
 ![A source Vs drives a 17.32 ohm resistor in series with a j10 ohm inductor; VL is the voltage across the inductor](fig:q-gate1994-4-1)
-', solution_md = '**Idea used:** the inductor voltage leads the current by 90°; the current lags the source by the impedance angle.
+', solution_md = '**Answer: (B) 60.**
 
-1. $Z = 17.32 + j10 = 20\angle30°$, so I lags $V_s$ by 30°.
-2. $V_L = j10 \times I$ leads I by 90°: $-30° + 90° = +60°$.
+### The idea
+Two steps on the clock: from the source to the current, and from the current to the coil''s voltage.
 
-**Answer: +60° (leading).**
+### This question, step by step
+1. $Z = 17.32+j10 = 20\angle30°$: the current is 30° **behind** the source
+2. The coil''s voltage is 90° **ahead** of the current
+3. $-30°+90° = 60°$. Option **(B)**.
+
+### Why not the others
+- **(C) 90°** is against the **current**, not the source. The great trap.
+- **(A)**, **(D)** 30: the first step alone.
+
+```remember
+**17.32 : 10 = √3 : 1 → 30°.** The resistor''s voltage is at −30°, the coil''s at +60°: together a right angle.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 60, nat_max = 60, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1994-q4.1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '4.1', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -4648,26 +4726,46 @@ Right: (P) Maxwell, (Q) Poynting''s vector, (R) Transmission line conductors, (S
 power as the unbalanced delta-connected load shown. The value of $R_x$ is ______ Ω.
 
 ![An unbalanced delta-connected load on a 400 V, 3-phase supply (RYB): 100 ohm between lines R and Y, j50 ohm between R and B, and -j50 ohm between Y and B](fig:q-gate1994-4-2)
-', '**Idea used:** only resistors take real power.
+', '**Answer: (B) 100.**
 
-1. Delta load power: only the 100 Ω arm takes real power, with 400 V across it: $P = \dfrac{400^2}{100} = 1600$ W.
-2. Star resistors: each gets $400/\sqrt3$ V, so $P = 3 \times \dfrac{(400/\sqrt3)^2}{R_x} = \dfrac{400^2}{R_x}$.
-3. $\dfrac{160000}{R_x} = 1600$, so $R_x = 100$ Ω.
+### The idea
+Only resistors eat. So the triangle eats only in its 100 Ω arm. The star shall eat the same.
 
-**Answer: 100 Ω.**
+### This question, step by step
+1. Triangle: $\dfrac{400^2}{100} = 1600$ W
+2. Star of three: $3\times\dfrac{(400/\sqrt3)^2}{R} = \dfrac{400^2}{R}$
+3. Equal: $R = 100\ \Omega$. Option **(B)**.
+
+### Why not the others
+- **(D) 300** thinks of star and triangle: 3 times. The great trap: here **one** arm against **three**.
+- **(A)**, **(C)** no.
+
+```remember
+**R in one arm between two lines = a star of three R''s in power.** And with the coil and the capacitor here even the line currents are balanced: *Steinmetz circuit*, if $X = \sqrt3R$.
+```
 ', 'READY', 'NAT', 100, 100, 2, 'REVIEWED', 'gate1994-q4.2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A set of 3 equal resistors, each of value $Rx$, connected in star across RYB of the given figure, consumes the same power as the unbalanced delta-connected...'), stem_md = 'A set of 3 equal resistors, each of value $R_x$, connected in star across RYB of the given figure, consumes the same
 power as the unbalanced delta-connected load shown. The value of $R_x$ is ______ Ω.
 
 ![An unbalanced delta-connected load on a 400 V, 3-phase supply (RYB): 100 ohm between lines R and Y, j50 ohm between R and B, and -j50 ohm between Y and B](fig:q-gate1994-4-2)
-', solution_md = '**Idea used:** only resistors take real power.
+', solution_md = '**Answer: (B) 100.**
 
-1. Delta load power: only the 100 Ω arm takes real power, with 400 V across it: $P = \dfrac{400^2}{100} = 1600$ W.
-2. Star resistors: each gets $400/\sqrt3$ V, so $P = 3 \times \dfrac{(400/\sqrt3)^2}{R_x} = \dfrac{400^2}{R_x}$.
-3. $\dfrac{160000}{R_x} = 1600$, so $R_x = 100$ Ω.
+### The idea
+Only resistors eat. So the triangle eats only in its 100 Ω arm. The star shall eat the same.
 
-**Answer: 100 Ω.**
+### This question, step by step
+1. Triangle: $\dfrac{400^2}{100} = 1600$ W
+2. Star of three: $3\times\dfrac{(400/\sqrt3)^2}{R} = \dfrac{400^2}{R}$
+3. Equal: $R = 100\ \Omega$. Option **(B)**.
+
+### Why not the others
+- **(D) 300** thinks of star and triangle: 3 times. The great trap: here **one** arm against **three**.
+- **(A)**, **(C)** no.
+
+```remember
+**R in one arm between two lines = a star of three R''s in power.** And with the coil and the capacitor here even the line currents are balanced: *Steinmetz circuit*, if $X = \sqrt3R$.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 100, nat_max = 100, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1994-q4.2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '4.2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -6285,29 +6383,39 @@ Cycloconverters drive very big, slow machines: cement mills, ship propellers. Th
     VALUES (subj, tid, 'True or false? Superposition principle is not applicable to a network containing time-varying resistors.', 'True or false?
 
 Superposition principle is not applicable to a network containing time-varying resistors.
-', '**Idea used:** superposition needs a **linear** network. It does not need the elements to be constant in time.
+', '**Answer: (B) False.**
 
-1. A time-varying resistor still obeys $v(t) = R(t)\,i(t)$.
-2. At any instant $R(t)$ is just a number that does not depend on $i$. So doubling $i$ doubles $v$: the element is linear.
-3. For two currents: $R(t)(i_1 + i_2) = R(t)\,i_1 + R(t)\,i_2$. The effects add, so superposition works.
+### The idea
+Superposition asks one question: *double the current, is the voltage doubled?* A resistor whose value changes with **time** still says yes, at every moment: $v = R(t)\,i$. At this moment $R$ is just a number. So it is linear.
 
-**Trap:** mixing up "time-varying" and "non-linear". Superposition fails for a diode, whose $v$–$i$ law is curved.
+### This question
+The statement is **false**. Option **(B)**.
 
-**Answer: False.**
+### Why not the others
+**(A)** mixes up two things: changing with **time** (allowed) and changing with the **current** (not allowed, that is non-linear). The great trap.
+
+```remember
+**Linear and time-invariant are two different promises.** Superposition needs only the first. Impedance and transfer function need both.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1994-q2.1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'True or false? Superposition principle is not applicable to a network containing time-varying resistors.'), stem_md = 'True or false?
 
 Superposition principle is not applicable to a network containing time-varying resistors.
-', solution_md = '**Idea used:** superposition needs a **linear** network. It does not need the elements to be constant in time.
+', solution_md = '**Answer: (B) False.**
 
-1. A time-varying resistor still obeys $v(t) = R(t)\,i(t)$.
-2. At any instant $R(t)$ is just a number that does not depend on $i$. So doubling $i$ doubles $v$: the element is linear.
-3. For two currents: $R(t)(i_1 + i_2) = R(t)\,i_1 + R(t)\,i_2$. The effects add, so superposition works.
+### The idea
+Superposition asks one question: *double the current, is the voltage doubled?* A resistor whose value changes with **time** still says yes, at every moment: $v = R(t)\,i$. At this moment $R$ is just a number. So it is linear.
 
-**Trap:** mixing up "time-varying" and "non-linear". Superposition fails for a diode, whose $v$–$i$ law is curved.
+### This question
+The statement is **false**. Option **(B)**.
 
-**Answer: False.**
+### Why not the others
+**(A)** mixes up two things: changing with **time** (allowed) and changing with the **current** (not allowed, that is non-linear). The great trap.
+
+```remember
+**Linear and time-invariant are two different promises.** Superposition needs only the first. Impedance and transfer function need both.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1994-q2.1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '2.1', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -8724,27 +8832,43 @@ With an **inherent** (inborn) sense of direction: the **mho** relay. Option **(C
     VALUES (subj, tid, 'In the circuit of the figure, ammeter $A2$ reads 12 A and $A3$ reads 9 A. $A1$ will read A', 'In the circuit of the figure, ammeter $A_2$ reads 12 A and $A_3$ reads 9 A. $A_1$ will read ______ A
 
 ![AC source with ammeter A1 in the main line, feeding a resistor branch with A2 and an inductor branch with A3 in parallel](fig:q-gate1995-2-16)
-', '**Idea used:** in parallel branches the currents add as phasors, not as plain numbers.
+', '**Answer: (C) 15.**
 
-1. The resistor current (12 A) is in phase with the voltage.
-2. The inductor current (9 A) lags the voltage by 90°.
-3. So the total is $\sqrt{12^2 + 9^2} = \sqrt{225} = 15$ A.
-4. 21 A would be the plain sum, which is the trap.
+### The idea
+The resistor''s current goes with the voltage, the coil''s comes a quarter cycle later. Two walks at a right angle: 12 east, 9 south. Pythagoras.
 
-**Answer: 15 A.**
+### This question
+$\sqrt{144+81} = \sqrt{225} = 15$ A. Option **(C)**.
+
+### Why not the others
+- **(A) 21** added as in DC. The great trap.
+- **(B) 3** subtracted: right for coil with **capacitor**.
+- **(D) 10.5** the average.
+
+```remember
+**9-12-15 is 3-4-5 times three.** Power factor $\frac{12}{15} = 0.8$ lagging.
+```
 ', 'READY', 'NAT', 15, 15, 1, 'REVIEWED', 'gate1995-q2.16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit of the figure, ammeter $A2$ reads 12 A and $A3$ reads 9 A. $A1$ will read A'), stem_md = 'In the circuit of the figure, ammeter $A_2$ reads 12 A and $A_3$ reads 9 A. $A_1$ will read ______ A
 
 ![AC source with ammeter A1 in the main line, feeding a resistor branch with A2 and an inductor branch with A3 in parallel](fig:q-gate1995-2-16)
-', solution_md = '**Idea used:** in parallel branches the currents add as phasors, not as plain numbers.
+', solution_md = '**Answer: (C) 15.**
 
-1. The resistor current (12 A) is in phase with the voltage.
-2. The inductor current (9 A) lags the voltage by 90°.
-3. So the total is $\sqrt{12^2 + 9^2} = \sqrt{225} = 15$ A.
-4. 21 A would be the plain sum, which is the trap.
+### The idea
+The resistor''s current goes with the voltage, the coil''s comes a quarter cycle later. Two walks at a right angle: 12 east, 9 south. Pythagoras.
 
-**Answer: 15 A.**
+### This question
+$\sqrt{144+81} = \sqrt{225} = 15$ A. Option **(C)**.
+
+### Why not the others
+- **(A) 21** added as in DC. The great trap.
+- **(B) 3** subtracted: right for coil with **capacitor**.
+- **(D) 10.5** the average.
+
+```remember
+**9-12-15 is 3-4-5 times three.** Power factor $\frac{12}{15} = 0.8$ lagging.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 15, nat_max = 15, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1995-q2.16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '2.16', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -9360,33 +9484,47 @@ Most suited for: (P) Feeder, (Q) Transformer, (R) Radial distributor, (S) Genera
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A series R-L-C circuit has the following parameter values: $R = 10\ \Omega$, $L = 0.01$ H, $C = 100\ \mu$F. The Q factor of the circuit at resonance is ....', 'A series R-L-C circuit has the following parameter values: $R = 10\ \Omega$, $L = 0.01$ H, $C = 100\ \mu$F. The Q factor of the circuit at resonance is ______. (The paper gave no options; the four options are ours.)
-', '**Idea used:** for a series circuit, $Q = \dfrac{\omega_0 L}{R}$, with $\omega_0 = \dfrac{1}{\sqrt{LC}}$.
+', '**Answer: (B) 1.**
 
-1. $LC = 0.01 \times 100\times10^{-6} = 10^{-6}$.
-2. $\sqrt{LC} = 10^{-3}$, so $\omega_0 = 1000$ rad/s.
-3. $\omega_0 L = 1000 \times 0.01 = 10$ Ω.
-4. $Q = \dfrac{10}{10} = 1$.
+### The idea
+$Q$ = how strong the coil is against the resistor, at resonance.
 
-**Quick check:** $\dfrac{1}{\omega_0 C} = \dfrac{1}{1000 \times 10^{-4}} = 10$ Ω. The two reactances are equal, as they must be at resonance.
+```formula
+$$Q = \frac{\omega_0L}{R} = \frac1R\sqrt{\frac LC}$$
+```
 
-**Trap:** for a **parallel** R-L-C circuit the formula is turned over: $Q = \dfrac{R}{\omega_0 L}$. Here both would give 1, but only by chance.
+### This question, step by step
+1. $\sqrt{\dfrac{0.01}{10^{-4}}} = 10\ \Omega$
+2. $\dfrac{10}{10} = 1$. Option **(B)**.
 
-**Answer: 1.**
+### Why not the others
+**(C) 10** is $\omega_0L$ itself: forgets to divide by $R$. The great trap. **(A)**, **(D)** powers of ten.
+
+```remember
+**The short way: √(L/C) ÷ R**, no $\omega_0$ needed. $Q = 1$: a very flat peak.
+```
 ', 'READY', 'NAT', 1, 1, 1, 'REVIEWED', 'gate1995-q2.6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A series R-L-C circuit has the following parameter values: $R = 10\ \Omega$, $L = 0.01$ H, $C = 100\ \mu$F. The Q factor of the circuit at resonance is ....'), stem_md = 'A series R-L-C circuit has the following parameter values: $R = 10\ \Omega$, $L = 0.01$ H, $C = 100\ \mu$F. The Q factor of the circuit at resonance is ______. (The paper gave no options; the four options are ours.)
-', solution_md = '**Idea used:** for a series circuit, $Q = \dfrac{\omega_0 L}{R}$, with $\omega_0 = \dfrac{1}{\sqrt{LC}}$.
+', solution_md = '**Answer: (B) 1.**
 
-1. $LC = 0.01 \times 100\times10^{-6} = 10^{-6}$.
-2. $\sqrt{LC} = 10^{-3}$, so $\omega_0 = 1000$ rad/s.
-3. $\omega_0 L = 1000 \times 0.01 = 10$ Ω.
-4. $Q = \dfrac{10}{10} = 1$.
+### The idea
+$Q$ = how strong the coil is against the resistor, at resonance.
 
-**Quick check:** $\dfrac{1}{\omega_0 C} = \dfrac{1}{1000 \times 10^{-4}} = 10$ Ω. The two reactances are equal, as they must be at resonance.
+```formula
+$$Q = \frac{\omega_0L}{R} = \frac1R\sqrt{\frac LC}$$
+```
 
-**Trap:** for a **parallel** R-L-C circuit the formula is turned over: $Q = \dfrac{R}{\omega_0 L}$. Here both would give 1, but only by chance.
+### This question, step by step
+1. $\sqrt{\dfrac{0.01}{10^{-4}}} = 10\ \Omega$
+2. $\dfrac{10}{10} = 1$. Option **(B)**.
 
-**Answer: 1.**
+### Why not the others
+**(C) 10** is $\omega_0L$ itself: forgets to divide by $R$. The great trap. **(A)**, **(D)** powers of ten.
+
+```remember
+**The short way: √(L/C) ÷ R**, no $\omega_0$ needed. $Q = 1$: a very flat peak.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1, nat_max = 1, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1995-q2.6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '2.6', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -9884,15 +10022,21 @@ sets up a current of 1 A in the direction shown and absorbs a power $P_x$. It is
 power $P_x$ for another current $i$. The value of this current is
 
 ![Loop with element X, a 6 V cell and a 1 ohm resistor; current i shown clockwise](fig:q-gate1996-1-6)
-', '**Idea used:** whatever X is, the cell and the resistor fix the voltage across X for each current.
+', '**Answer: (C) 5 A.**
 
-1. KVL round the loop: $6 = v_X + 1 \cdot i$, so $v_X = 6 - i$.
-2. Power taken by X: $P = v_X\, i = 6i - i^2$.
-3. At $i = 1$ A: $P_x = 6 - 1 = 5$ W.
-4. Same power again: $6i - i^2 = 5 \Rightarrow i^2 - 6i + 5 = 0 \Rightarrow (i - 1)(i - 5) = 0$, so $i = 5$ A.
-5. Check: at 5 A, $v_X = 1$ V and $P = 5$ W. (The two currents sit either side of the maximum-power point, $i = 3$ A.)
+### The idea
+We do not know X, but we know the rest: the cell and the 1 Ω. They leave $6-i$ volt for X. Power is volts × ampere: small at a small current, small again at a large one. So each power (below the peak) comes **twice**.
 
-**Answer: (C).**
+### This question, step by step
+1. $P = i(6-i)$. At 1 A: 5 W
+2. $i(6-i) = 5$ again: $i = 5$ ✓ Option **(C)**.
+
+### Why not the others
+**(A)**, **(B)** come from a wrong sign in the quadratic. $i^2-6i+5 = (i-1)(i-5)$.
+
+```remember
+**The two currents add to 6** (the short-circuit current). The peak lies in the middle: 3 A, 9 W: matching.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1996-q1.6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown in the figure, X is an element which always absorbs power. During a particular operation, it sets up a current of 1 A in the direction...'), stem_md = 'In the circuit shown in the figure, X is an element which always absorbs power. During a particular operation, it
@@ -9900,15 +10044,21 @@ sets up a current of 1 A in the direction shown and absorbs a power $P_x$. It is
 power $P_x$ for another current $i$. The value of this current is
 
 ![Loop with element X, a 6 V cell and a 1 ohm resistor; current i shown clockwise](fig:q-gate1996-1-6)
-', solution_md = '**Idea used:** whatever X is, the cell and the resistor fix the voltage across X for each current.
+', solution_md = '**Answer: (C) 5 A.**
 
-1. KVL round the loop: $6 = v_X + 1 \cdot i$, so $v_X = 6 - i$.
-2. Power taken by X: $P = v_X\, i = 6i - i^2$.
-3. At $i = 1$ A: $P_x = 6 - 1 = 5$ W.
-4. Same power again: $6i - i^2 = 5 \Rightarrow i^2 - 6i + 5 = 0 \Rightarrow (i - 1)(i - 5) = 0$, so $i = 5$ A.
-5. Check: at 5 A, $v_X = 1$ V and $P = 5$ W. (The two currents sit either side of the maximum-power point, $i = 3$ A.)
+### The idea
+We do not know X, but we know the rest: the cell and the 1 Ω. They leave $6-i$ volt for X. Power is volts × ampere: small at a small current, small again at a large one. So each power (below the peak) comes **twice**.
 
-**Answer: (C).**
+### This question, step by step
+1. $P = i(6-i)$. At 1 A: 5 W
+2. $i(6-i) = 5$ again: $i = 5$ ✓ Option **(C)**.
+
+### Why not the others
+**(A)**, **(B)** come from a wrong sign in the quadratic. $i^2-6i+5 = (i-1)(i-5)$.
+
+```remember
+**The two currents add to 6** (the short-circuit current). The peak lies in the middle: 3 A, 9 W: matching.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1996-q1.6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.6', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -10090,23 +10240,43 @@ Power = **double frequency**, always, also with L and C. Three-phase balanced: c
     VALUES (subj, tid, 'In a series RC circuit, a 1 V d.c. source is switched on at $t = 0$ (capacitor initially uncharged), and the voltage across C starts increasing. The rate of...', 'In a series RC circuit, a 1 V d.c. source is switched on at $t = 0$ (capacitor initially uncharged), and the voltage
 across C starts increasing. The rate of increase of voltage across C at the instant just after the switch is closed
 (i.e., at $t = 0^+$), will be
-', '**Idea used:** $\dfrac{dv_C}{dt} = \dfrac iC$, and at $0^+$ the uncharged capacitor acts as a short, so $i = V/R$.
+', '**Answer: (D) 1/RC.**
 
-1. $i(0^+) = 1/R$.
-2. $\dfrac{dv_C}{dt} = \dfrac{1}{RC}$ V/s.
+### The idea
+In the first moment the capacitor is empty: a wire. So the full current flows, $\dfrac1R$. And current is what makes the capacitor''s voltage climb.
 
-**Answer: (D).**
+### This question
+$\dfrac{dv}{dt} = \dfrac iC = \dfrac{1}{RC}$ V/s. Option **(D)**.
+
+### Why not the others
+- **(A) zero**: the **voltage** is zero, not its rate. The great trap.
+- **(B) infinity** would need $R = 0$.
+- **(C) RC** is the time constant itself: seconds, not volts per second.
+
+```remember
+If it went on at this first rate, it would be full after exactly **one τ**. That is another meaning of τ.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q1.8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In a series RC circuit, a 1 V d.c. source is switched on at $t = 0$ (capacitor initially uncharged), and the voltage across C starts increasing. The rate of...'), stem_md = 'In a series RC circuit, a 1 V d.c. source is switched on at $t = 0$ (capacitor initially uncharged), and the voltage
 across C starts increasing. The rate of increase of voltage across C at the instant just after the switch is closed
 (i.e., at $t = 0^+$), will be
-', solution_md = '**Idea used:** $\dfrac{dv_C}{dt} = \dfrac iC$, and at $0^+$ the uncharged capacitor acts as a short, so $i = V/R$.
+', solution_md = '**Answer: (D) 1/RC.**
 
-1. $i(0^+) = 1/R$.
-2. $\dfrac{dv_C}{dt} = \dfrac{1}{RC}$ V/s.
+### The idea
+In the first moment the capacitor is empty: a wire. So the full current flows, $\dfrac1R$. And current is what makes the capacitor''s voltage climb.
 
-**Answer: (D).**
+### This question
+$\dfrac{dv}{dt} = \dfrac iC = \dfrac{1}{RC}$ V/s. Option **(D)**.
+
+### Why not the others
+- **(A) zero**: the **voltage** is zero, not its rate. The great trap.
+- **(B) infinity** would need $R = 0$.
+- **(C) RC** is the time constant itself: seconds, not volts per second.
+
+```remember
+If it went on at this first rate, it would be full after exactly **one τ**. That is another meaning of τ.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q1.8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.8', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -10134,14 +10304,23 @@ figure. If an inductance of value 6 mH is connected across the terminal-pair (A,
 will be
 
 ![A network of linear resistors and independent sources with terminals A and B, and its v-i line from 4 mA at v = 0 to 8 V at i = 0](fig:q-gate1996-1-9)
-', '**Idea used:** the $v$-$i$ line of a linear network gives its Thevenin equivalent, which is all the inductor sees.
+', '**Answer: (A) 3 μs.**
 
-1. Open circuit ($i = 0$): $V_{th} = 8$ V. Short circuit ($v = 0$): $I_{sc} = 4$ mA.
-2. $R_{th} = V_{th}/I_{sc} = 8 / 0.004 = 2$ kΩ.
-3. Time constant $\tau = L/R_{th} = 6 \times 10^{-3} / 2000 = 3 \times 10^{-6}$ s $= 3$ μs.
-4. (D) is the trap: we do not need the inside of the network, because its line tells us $R_{th}$.
+### The idea
+We do not see into the box. But its line tells all: 8 V when open, 4 mA when shorted. That is Thevenin, and more a coil cannot notice.
 
-**Answer: (A).**
+### This question, step by step
+1. $R = \dfrac{8\text{ V}}{4\text{ mA}} = 2$ kΩ
+2. $\tau = \dfrac LR = \dfrac{6\times10^{-3}}{2000} = 3\ \mu$s. Option **(A)**.
+
+### Why not the others
+- **(D) unknown** is the great trap: *I do not know the network*. You need not.
+- **(B) 12 s** $= L\times R$ in its numbers: for a coil one **divides**.
+- **(C)** no.
+
+```remember
+**The slope of the V-I line is $R_{th}$.** $\tau = \dfrac LR$, but $RC$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q1.9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The $v$-$i$ characteristic as seen from the terminal-pair (A, B) of the network of the figure is shown in the figure. If an inductance of value 6 mH is...'), stem_md = 'The $v$-$i$ characteristic as seen from the terminal-pair (A, B) of the network of the figure is shown in the
@@ -10149,14 +10328,23 @@ figure. If an inductance of value 6 mH is connected across the terminal-pair (A,
 will be
 
 ![A network of linear resistors and independent sources with terminals A and B, and its v-i line from 4 mA at v = 0 to 8 V at i = 0](fig:q-gate1996-1-9)
-', solution_md = '**Idea used:** the $v$-$i$ line of a linear network gives its Thevenin equivalent, which is all the inductor sees.
+', solution_md = '**Answer: (A) 3 μs.**
 
-1. Open circuit ($i = 0$): $V_{th} = 8$ V. Short circuit ($v = 0$): $I_{sc} = 4$ mA.
-2. $R_{th} = V_{th}/I_{sc} = 8 / 0.004 = 2$ kΩ.
-3. Time constant $\tau = L/R_{th} = 6 \times 10^{-3} / 2000 = 3 \times 10^{-6}$ s $= 3$ μs.
-4. (D) is the trap: we do not need the inside of the network, because its line tells us $R_{th}$.
+### The idea
+We do not see into the box. But its line tells all: 8 V when open, 4 mA when shorted. That is Thevenin, and more a coil cannot notice.
 
-**Answer: (A).**
+### This question, step by step
+1. $R = \dfrac{8\text{ V}}{4\text{ mA}} = 2$ kΩ
+2. $\tau = \dfrac LR = \dfrac{6\times10^{-3}}{2000} = 3\ \mu$s. Option **(A)**.
+
+### Why not the others
+- **(D) unknown** is the great trap: *I do not know the network*. You need not.
+- **(B) 12 s** $= L\times R$ in its numbers: for a coil one **divides**.
+- **(C)** no.
+
+```remember
+**The slope of the V-I line is $R_{th}$.** $\tau = \dfrac LR$, but $RC$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q1.9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.9', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -10208,19 +10396,39 @@ will be
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'If v, w, q stand for voltage, energy and charge, then v can be expressed as', 'If v, w, q stand for voltage, energy and charge, then v can be expressed as
-', '**Idea used:** voltage is energy per unit charge (1 V = 1 J/C).
+', '**Answer: (B) $v = \dfrac{dw}{dq}$.**
 
-1. $v = \dfrac{dw}{dq}$.
+### The idea
+Voltage is a **price**: how much energy each coulomb carries. A 12 V battery gives every coulomb 12 joules. So energy per charge.
 
-**Answer: (B).**
+### This question
+$v = \dfrac{dw}{dq}$, unit J/C. Option **(B)**.
+
+### Why not the others
+- **(A)** is upside down: coulomb per joule. The trap.
+- **(C)**, **(D)** put a $d$ before the $v$: a tiny voltage equal to an ordinary fraction. That cannot be.
+
+```remember
+$v = \dfrac{dw}{dq}$, $i = \dfrac{dq}{dt}$. Multiply: $vi = \dfrac{dw}{dt} = p$. The three belong together.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q1.11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'If v, w, q stand for voltage, energy and charge, then v can be expressed as'), stem_md = 'If v, w, q stand for voltage, energy and charge, then v can be expressed as
-', solution_md = '**Idea used:** voltage is energy per unit charge (1 V = 1 J/C).
+', solution_md = '**Answer: (B) $v = \dfrac{dw}{dq}$.**
 
-1. $v = \dfrac{dw}{dq}$.
+### The idea
+Voltage is a **price**: how much energy each coulomb carries. A 12 V battery gives every coulomb 12 joules. So energy per charge.
 
-**Answer: (B).**
+### This question
+$v = \dfrac{dw}{dq}$, unit J/C. Option **(B)**.
+
+### Why not the others
+- **(A)** is upside down: coulomb per joule. The trap.
+- **(C)**, **(D)** put a $d$ before the $v$: a tiny voltage equal to an ordinary fraction. That cannot be.
+
+```remember
+$v = \dfrac{dw}{dq}$, $i = \dfrac{dq}{dt}$. Multiply: $vi = \dfrac{dw}{dt} = p$. The three belong together.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q1.11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.11', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -12302,23 +12510,43 @@ for $t \ge 0$ is equal to
     VALUES (subj, tid, 'A coil (which can be modeled as a series RL circuit) has been designed for high-Q performance at a rated voltage and a specified frequency. If the frequency...', 'A coil (which can be modeled as a series RL circuit) has been designed for high-Q performance at a rated voltage and
 a specified frequency. If the frequency of operation is doubled, and the coil is operated at the same rated voltage,
 then the Q-factor and the active power P consumed by the coil will be affected as follows
-', '**Idea used:** $Q = \omega L/R$; with high Q, $X \gg R$, so $I \approx V/X$ and $P = I^2R \approx \dfrac{V^2R}{X^2}$.
+', '**Answer: (D) P decreased 4 times, Q is doubled.**
 
-1. Doubling f doubles X, so Q doubles.
-2. Current halves, so $P = I^2R$ falls to **one quarter**.
+### The idea
+High $Q$: the coil is nearly all reactance. Twice the frequency: twice the reactance, half the current. And the heat goes with the **square** of the current.
 
-**Answer: (D).**
+### This question, step by step
+1. $Q = \dfrac{\omega L}{R}$: × 2
+2. $P = I^2R$: $(\tfrac12)^2 = \tfrac14$. Option **(D)**.
+
+### Why not the others
+- **(B) halved** forgets the square. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**Same voltage, coil: $P\propto\dfrac{1}{f^2}$.** (The resistance is taken as unchanged.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1996-q2.3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A coil (which can be modeled as a series RL circuit) has been designed for high-Q performance at a rated voltage and a specified frequency. If the frequency...'), stem_md = 'A coil (which can be modeled as a series RL circuit) has been designed for high-Q performance at a rated voltage and
 a specified frequency. If the frequency of operation is doubled, and the coil is operated at the same rated voltage,
 then the Q-factor and the active power P consumed by the coil will be affected as follows
-', solution_md = '**Idea used:** $Q = \omega L/R$; with high Q, $X \gg R$, so $I \approx V/X$ and $P = I^2R \approx \dfrac{V^2R}{X^2}$.
+', solution_md = '**Answer: (D) P decreased 4 times, Q is doubled.**
 
-1. Doubling f doubles X, so Q doubles.
-2. Current halves, so $P = I^2R$ falls to **one quarter**.
+### The idea
+High $Q$: the coil is nearly all reactance. Twice the frequency: twice the reactance, half the current. And the heat goes with the **square** of the current.
 
-**Answer: (D).**
+### This question, step by step
+1. $Q = \dfrac{\omega L}{R}$: × 2
+2. $P = I^2R$: $(\tfrac12)^2 = \tfrac14$. Option **(D)**.
+
+### Why not the others
+- **(B) halved** forgets the square. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**Same voltage, coil: $P\propto\dfrac{1}{f^2}$.** (The resistance is taken as unchanged.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1996-q2.3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '2.3', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -13698,28 +13926,44 @@ Option **(B)**.
 four are ours)
 
 ![A pi network: a 10 ohm resistor across port 1, a 10 ohm resistor in series between the ports, and a 10 ohm resistor across port 2](fig:q-gate1997-2-1)
-', '**Idea used:** for a π network, $Y_{11} = y_a + y_b$, $Y_{22} = y_c + y_b$, $Y_{12} = Y_{21} = -y_b$ (b is the series branch).
+', '**Answer: (A) $\begin{bmatrix} 0.2 & -0.1 \\ -0.1 & 0.2 \end{bmatrix}$ S.**
 
-1. Each branch is 0.1 S.
-2. $Y_{11} = Y_{22} = 0.2$ S; $Y_{12} = Y_{21} = -0.1$ S.
+### The idea
+A π net and $Y$ belong together, as T and $Z$. On the diagonal: all conductances that touch the port. Beside it: minus the bridge between the ports.
 
-**Trap:** (D) is the z-matrix of a T network, a different thing.
+### This question, step by step
+1. Each 10 Ω: 0.1 S
+2. $Y_{11} = 0.1+0.1 = 0.2$. $Y_{12} = -0.1$. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C)** forgets the minus. The great trap.
+- **(B)** counts only the bridge. **(D)** is $Z$ of a T net.
+
+```remember
+**π → Y (minus beside). T → Z (plus beside).** Like the bus admittance matrix.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1997-q2.1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the two port network shown in the figure, the admittance matrix is (the paper gave no options; these four are ours)'), stem_md = 'For the two port network shown in the figure, the admittance matrix is ______ (the paper gave no options; these
 four are ours)
 
 ![A pi network: a 10 ohm resistor across port 1, a 10 ohm resistor in series between the ports, and a 10 ohm resistor across port 2](fig:q-gate1997-2-1)
-', solution_md = '**Idea used:** for a π network, $Y_{11} = y_a + y_b$, $Y_{22} = y_c + y_b$, $Y_{12} = Y_{21} = -y_b$ (b is the series branch).
+', solution_md = '**Answer: (A) $\begin{bmatrix} 0.2 & -0.1 \\ -0.1 & 0.2 \end{bmatrix}$ S.**
 
-1. Each branch is 0.1 S.
-2. $Y_{11} = Y_{22} = 0.2$ S; $Y_{12} = Y_{21} = -0.1$ S.
+### The idea
+A π net and $Y$ belong together, as T and $Z$. On the diagonal: all conductances that touch the port. Beside it: minus the bridge between the ports.
 
-**Trap:** (D) is the z-matrix of a T network, a different thing.
+### This question, step by step
+1. Each 10 Ω: 0.1 S
+2. $Y_{11} = 0.1+0.1 = 0.2$. $Y_{12} = -0.1$. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C)** forgets the minus. The great trap.
+- **(B)** counts only the bridge. **(D)** is $Z$ of a T net.
+
+```remember
+**π → Y (minus beside). T → Z (plus beside).** Like the bus admittance matrix.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1997-q2.1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '2.1', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -13777,27 +14021,47 @@ four are ours)
     VALUES (subj, tid, 'Two identical coils of negligible resistance when connected in series across a 200 V, 50 Hz source draw a current of 10 A. When the terminals of one of the...', 'Two identical coils of negligible resistance when connected in series across a 200 V, 50 Hz source draw a current of
 10 A. When the terminals of one of the coils are reversed, the current drawn is 8 A. The coefficient of coupling
 between the two coils is ______
-', '**Idea used:** series aiding gives $2L + 2M$, series opposing gives $2L - 2M$; aiding has the **larger** reactance, so the **smaller** current.
+', '**Answer: (A) 0.11.**
 
-1. 8 A (aiding): $\omega(2L + 2M) = 200/8 = 25$ Ω.
-2. 10 A (opposing): $\omega(2L - 2M) = 200/10 = 20$ Ω.
-3. Add: $4\omega L = 45$; subtract: $4\omega M = 5$.
-4. $k = \dfrac{M}{\sqrt{L \cdot L}} = \dfrac{M}{L} = \dfrac{5}{45} = 0.111$.
+### The idea
+When the coils help each other, the inductance is **larger**, so the current is **smaller**. So 8 A belongs to helping.
 
-**Answer: 0.11.**
+### This question, step by step
+1. Helping: $\dfrac{200}{8} = 25 = 2\omega L+2\omega M$
+2. Fighting: $\dfrac{200}{10} = 20 = 2\omega L-2\omega M$
+3. Sum: $\omega L = \dfrac{45}{4}$, difference: $\omega M = \dfrac54$
+4. $k = \dfrac{5}{45} = 0.11$. Option **(A)**.
+
+### Why not the others
+- **(B) 0.22** divides by the wrong sum: twice. The great trap.
+- **(C) 0.8** $= \frac{8}{10}$, copied.
+
+```remember
+**$k = \dfrac{\text{large}-\text{small}}{\text{large}+\text{small}}$** for two equal coils.
+```
 ', 'READY', 'NAT', 0.1, 0.12, 2, 'REVIEWED', 'gate1997-q2.7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Two identical coils of negligible resistance when connected in series across a 200 V, 50 Hz source draw a current of 10 A. When the terminals of one of the...'), stem_md = 'Two identical coils of negligible resistance when connected in series across a 200 V, 50 Hz source draw a current of
 10 A. When the terminals of one of the coils are reversed, the current drawn is 8 A. The coefficient of coupling
 between the two coils is ______
-', solution_md = '**Idea used:** series aiding gives $2L + 2M$, series opposing gives $2L - 2M$; aiding has the **larger** reactance, so the **smaller** current.
+', solution_md = '**Answer: (A) 0.11.**
 
-1. 8 A (aiding): $\omega(2L + 2M) = 200/8 = 25$ Ω.
-2. 10 A (opposing): $\omega(2L - 2M) = 200/10 = 20$ Ω.
-3. Add: $4\omega L = 45$; subtract: $4\omega M = 5$.
-4. $k = \dfrac{M}{\sqrt{L \cdot L}} = \dfrac{M}{L} = \dfrac{5}{45} = 0.111$.
+### The idea
+When the coils help each other, the inductance is **larger**, so the current is **smaller**. So 8 A belongs to helping.
 
-**Answer: 0.11.**
+### This question, step by step
+1. Helping: $\dfrac{200}{8} = 25 = 2\omega L+2\omega M$
+2. Fighting: $\dfrac{200}{10} = 20 = 2\omega L-2\omega M$
+3. Sum: $\omega L = \dfrac{45}{4}$, difference: $\omega M = \dfrac54$
+4. $k = \dfrac{5}{45} = 0.11$. Option **(A)**.
+
+### Why not the others
+- **(B) 0.22** divides by the wrong sum: twice. The great trap.
+- **(C) 0.8** $= \frac{8}{10}$, copied.
+
+```remember
+**$k = \dfrac{\text{large}-\text{small}}{\text{large}+\text{small}}$** for two equal coils.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.1, nat_max = 0.12, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1997-q2.7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '2.7', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -14356,33 +14620,47 @@ fault, and is removed, the load carried by each of the two transformers now oper
     VALUES (subj, tid, 'For the circuit shown in the figure, the Norton equivalent source current value is A and its resistance is Ohms. (The paper gave no options; these four are...', 'For the circuit shown in the figure, the Norton equivalent source current value is ______ A and its resistance is ______ Ohms. (The paper gave no options; these four are ours.)
 
 ![A 6 V source with 3 ohm in series and 3 ohm across it. From that node a 2 A current source, arrow towards A, in parallel with 3 ohm leads to terminal A. B is the bottom wire](fig:q-gate1997-2-2)
-', '**Idea used:** turn each part into a voltage source with a series resistor. Series parts then simply add.
+', '**Answer: (B) 2 A, 4.5 Ω.**
 
-1. Left part (6 V, 3 Ω, 3 Ω): open-circuit voltage $= 6 \times \dfrac{3}{3+3} = 3$ V.
-2. Its resistance $= 3 \parallel 3 = 1.5$ Ω.
-3. Right part (2 A in parallel with 3 Ω): voltage $= 2 \times 3 = 6$ V, in series with 3 Ω. The arrow points to A, so A is the positive side.
-4. Add: $V_{oc} = 3 + 6 = 9$ V and $R = 1.5 + 3 = 4.5$ Ω.
-5. Norton current $= \dfrac{V_{oc}}{R} = \dfrac{9}{4.5} = 2$ A.
+### The idea
+Turn each half into a voltage source with a series resistor. Things in series simply add.
 
-**Trap:** 9 is the Thevenin **voltage**, not the Norton current. Divide by the resistance.
+### This question, step by step
+1. Left: 6 V halved: 3 V behind $3\parallel3 = 1.5\ \Omega$
+2. Right: 2 A with 3 Ω: 6 V behind 3 Ω, plus towards A
+3. Together: 9 V, 4.5 Ω
+4. Norton: $\dfrac{9}{4.5} = 2$ A. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(C) 9 A** takes the Thevenin **voltage** for the current. The great trap.
+- **(A)**, **(D) 1.5 Ω** forgets the right half.
+
+```remember
+**Series parts: add volts, add ohms.** At the end divide for Norton.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1997-q2.2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the circuit shown in the figure, the Norton equivalent source current value is A and its resistance is Ohms. (The paper gave no options; these four are...'), stem_md = 'For the circuit shown in the figure, the Norton equivalent source current value is ______ A and its resistance is ______ Ohms. (The paper gave no options; these four are ours.)
 
 ![A 6 V source with 3 ohm in series and 3 ohm across it. From that node a 2 A current source, arrow towards A, in parallel with 3 ohm leads to terminal A. B is the bottom wire](fig:q-gate1997-2-2)
-', solution_md = '**Idea used:** turn each part into a voltage source with a series resistor. Series parts then simply add.
+', solution_md = '**Answer: (B) 2 A, 4.5 Ω.**
 
-1. Left part (6 V, 3 Ω, 3 Ω): open-circuit voltage $= 6 \times \dfrac{3}{3+3} = 3$ V.
-2. Its resistance $= 3 \parallel 3 = 1.5$ Ω.
-3. Right part (2 A in parallel with 3 Ω): voltage $= 2 \times 3 = 6$ V, in series with 3 Ω. The arrow points to A, so A is the positive side.
-4. Add: $V_{oc} = 3 + 6 = 9$ V and $R = 1.5 + 3 = 4.5$ Ω.
-5. Norton current $= \dfrac{V_{oc}}{R} = \dfrac{9}{4.5} = 2$ A.
+### The idea
+Turn each half into a voltage source with a series resistor. Things in series simply add.
 
-**Trap:** 9 is the Thevenin **voltage**, not the Norton current. Divide by the resistance.
+### This question, step by step
+1. Left: 6 V halved: 3 V behind $3\parallel3 = 1.5\ \Omega$
+2. Right: 2 A with 3 Ω: 6 V behind 3 Ω, plus towards A
+3. Together: 9 V, 4.5 Ω
+4. Norton: $\dfrac{9}{4.5} = 2$ A. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(C) 9 A** takes the Thevenin **voltage** for the current. The great trap.
+- **(A)**, **(D) 1.5 Ω** forgets the right half.
+
+```remember
+**Series parts: add volts, add ohms.** At the end divide for Norton.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1997-q2.2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '2.2', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -14447,35 +14725,47 @@ fault, and is removed, the load carried by each of the two transformers now oper
     VALUES (subj, tid, 'The values of $E$ and $I$ for the circuit shown in the figure are V and A. (The paper gave no options; these four are ours.)', 'The values of $E$ and $I$ for the circuit shown in the figure are ______ V and ______ A. (The paper gave no options; these four are ours.)
 
 ![A ladder: source E, 1 ohm in series carrying I, 6 ohm across, 1 ohm in series, then 4 ohm and 1 ohm in parallel. The current down through the 4 ohm is 2 A](fig:q-gate1997-2-4)
-', '**Idea used:** start at the far end, where a current is known, and walk back to the source. Use Ohm''s law and KCL one after the other.
+', '**Answer: (A) 31 V, 13 A.**
 
-1. Voltage across the 4 Ω: $2 \times 4 = 8$ V.
-2. The last 1 Ω is in parallel with it, so its current is $\dfrac{8}{1} = 8$ A.
-3. Current in the middle 1 Ω: $2 + 8 = 10$ A. Its voltage drop is $10 \times 1 = 10$ V.
-4. Voltage across the 6 Ω: $8 + 10 = 18$ V. Its current is $\dfrac{18}{6} = 3$ A.
-5. $I = 10 + 3 = 13$ A.
-6. $E = 18 + 13 \times 1 = 31$ V.
+### The idea
+A ladder is climbed from the far end. There one current is known. Then step by step: Ohm, add, Ohm, add, back to the source.
 
-**Quick check (power):** $31 \times 13 = 403$ W. Resistors: $169 + 54 + 100 + 16 + 64 = 403$ W. Equal.
+### This question, step by step
+1. 4 Ω with 2 A: 8 V. The 1 Ω beside it: 8 A.
+2. Together 10 A through the middle 1 Ω: 10 V.
+3. On the 6 Ω: $8+10 = 18$ V, so 3 A.
+4. $I = 10+3 = 13$ A, $E = 18+13 = 31$ V. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C) 31 V, 10 A** forgets the 3 A of the 6 Ω. The near trap.
+- **(B) 18 V, 10 A** stops at the 6 Ω. **(D)** a slip.
+
+```remember
+**Voltage: add along the series arms. Current: add at the cross arms.** Alternate, and nothing can go wrong.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1997-q2.4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The values of $E$ and $I$ for the circuit shown in the figure are V and A. (The paper gave no options; these four are ours.)'), stem_md = 'The values of $E$ and $I$ for the circuit shown in the figure are ______ V and ______ A. (The paper gave no options; these four are ours.)
 
 ![A ladder: source E, 1 ohm in series carrying I, 6 ohm across, 1 ohm in series, then 4 ohm and 1 ohm in parallel. The current down through the 4 ohm is 2 A](fig:q-gate1997-2-4)
-', solution_md = '**Idea used:** start at the far end, where a current is known, and walk back to the source. Use Ohm''s law and KCL one after the other.
+', solution_md = '**Answer: (A) 31 V, 13 A.**
 
-1. Voltage across the 4 Ω: $2 \times 4 = 8$ V.
-2. The last 1 Ω is in parallel with it, so its current is $\dfrac{8}{1} = 8$ A.
-3. Current in the middle 1 Ω: $2 + 8 = 10$ A. Its voltage drop is $10 \times 1 = 10$ V.
-4. Voltage across the 6 Ω: $8 + 10 = 18$ V. Its current is $\dfrac{18}{6} = 3$ A.
-5. $I = 10 + 3 = 13$ A.
-6. $E = 18 + 13 \times 1 = 31$ V.
+### The idea
+A ladder is climbed from the far end. There one current is known. Then step by step: Ohm, add, Ohm, add, back to the source.
 
-**Quick check (power):** $31 \times 13 = 403$ W. Resistors: $169 + 54 + 100 + 16 + 64 = 403$ W. Equal.
+### This question, step by step
+1. 4 Ω with 2 A: 8 V. The 1 Ω beside it: 8 A.
+2. Together 10 A through the middle 1 Ω: 10 V.
+3. On the 6 Ω: $8+10 = 18$ V, so 3 A.
+4. $I = 10+3 = 13$ A, $E = 18+13 = 31$ V. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C) 31 V, 10 A** forgets the 3 A of the 6 Ω. The near trap.
+- **(B) 18 V, 10 A** stops at the 6 Ω. **(D)** a slip.
+
+```remember
+**Voltage: add along the series arms. Current: add at the cross arms.** Alternate, and nothing can go wrong.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1997-q2.4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '2.4', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -15000,22 +15290,42 @@ fault, and is removed, the load carried by each of the two transformers now oper
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A circuit with a resistor, inductor and capacitor in series is resonant at $fo$ Hz. If all the component values are now doubled, the new resonant frequency is', 'A circuit with a resistor, inductor and capacitor in series is resonant at $f_o$ Hz. If all the component values are
 now doubled, the new resonant frequency is
-', '**Idea used:** $f_o = \dfrac{1}{2\pi\sqrt{LC}}$; R plays no part.
+', '**Answer: (D) $f_o/2$.**
 
-1. New $LC = (2L)(2C) = 4LC$, so $\sqrt{LC}$ doubles.
-2. New frequency $= f_o/2$.
+### The idea
+A heavier weight on a softer spring swings slower. $L$ and $C$ both doubled: product four times, root two times. It stands below: **half**.
 
-**Answer: (D) $f_o/2$.**
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(A)** goes the wrong way. The near trap.
+- **(C) ¼** forgets the root. The other trap.
+- **(B)** thinks of the resistor, that it helps. It plays no part.
+
+```remember
+**L and C both × n → f ÷ n.** $\sqrt{L/C}$ stays, and with $R$ doubled $Q$ is halved.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1998-q1.2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A circuit with a resistor, inductor and capacitor in series is resonant at $fo$ Hz. If all the component values are now doubled, the new resonant frequency is'), stem_md = 'A circuit with a resistor, inductor and capacitor in series is resonant at $f_o$ Hz. If all the component values are
 now doubled, the new resonant frequency is
-', solution_md = '**Idea used:** $f_o = \dfrac{1}{2\pi\sqrt{LC}}$; R plays no part.
+', solution_md = '**Answer: (D) $f_o/2$.**
 
-1. New $LC = (2L)(2C) = 4LC$, so $\sqrt{LC}$ doubles.
-2. New frequency $= f_o/2$.
+### The idea
+A heavier weight on a softer spring swings slower. $L$ and $C$ both doubled: product four times, root two times. It stands below: **half**.
 
-**Answer: (D) $f_o/2$.**
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(A)** goes the wrong way. The near trap.
+- **(C) ¼** forgets the root. The other trap.
+- **(B)** thinks of the resistor, that it helps. It plays no part.
+
+```remember
+**L and C both × n → f ÷ n.** $\sqrt{L/C}$ stays, and with $R$ doubled $Q$ is halved.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1998-q1.2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '1.2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -16889,37 +17199,45 @@ Values: (P) 0.7 V; (Q) 0.2 V; (R) 6 V; (S) 50 V.
     VALUES (subj, tid, 'Viewed from the terminals A, B the circuit shown in the figure can be reduced to an equivalent circuit of a single voltage source in series with a single...', 'Viewed from the terminals A, B the circuit shown in the figure can be reduced to an equivalent circuit of a single voltage source in series with a single resistor with the following parameters:
 
 ![Two branches in parallel between A and B: 10 V (positive at the top) in series with 6 ohm, and 4 ohm in series with 5 V (positive at the bottom)](fig:q-gate1998-2-1)
-', '**Idea used:** Millman''s theorem for parallel branches: $V_{AB} = \dfrac{\sum V_k/R_k}{\sum 1/R_k}$, and the resistance is the parallel value of the branch resistances.
+', '**Answer: (B) 1 volt source in series with 2.4 Ω resistor.**
 
-1. Resistance with the sources dead: $6 \parallel 4 = \dfrac{6 \times 4}{6 + 4} = 2.4$ Ω.
-2. Current from the 10 V branch: $\dfrac{10}{6} = 1.667$ A, towards A.
-3. Current from the 5 V branch: $\dfrac{5}{4} = 1.25$ A, away from A (its + is at the bottom).
-4. Net current: $1.667 - 1.25 = 0.4167$ A.
-5. $V_{AB} = 0.4167 \times 2.4 = 1$ V.
+### The idea
+Two branches between A and B, and their sources look in different directions. Millman: pushes up minus pushes down, divided by the conductances.
 
-**Quick elimination:** the resistance is $6 \parallel 4 = 2.4$ Ω, so only (B) and (C) are left. The voltage between A and B can never be larger than the biggest source, 10 V. So 15 V is impossible, and (B) remains.
+### This question, step by step
+1. $R = 6\parallel4 = 2.4\ \Omega$: only (B), (C) are left
+2. $\dfrac{10}{6}-\dfrac54 = 0.417$ A
+3. $0.417\times2.4 = 1$ V. Option **(B)**.
 
-**Trap:** the resistors are **not** in series as seen from A and B. So 10 Ω is wrong.
+### Why not the others
+- **(C) 15 V** adds the two sources. Not possible: between A and B there can never be more than the largest source.
+- **(A)**, **(D) 10 Ω** puts the resistors in series. The great trap: they form a ring, but **seen from A-B** they lie side by side.
 
-**Answer: (B).**
+```remember
+**From the terminals, not from the ring.** With both plus on top it would be 7 V.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1998-q2.1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Viewed from the terminals A, B the circuit shown in the figure can be reduced to an equivalent circuit of a single voltage source in series with a single...'), stem_md = 'Viewed from the terminals A, B the circuit shown in the figure can be reduced to an equivalent circuit of a single voltage source in series with a single resistor with the following parameters:
 
 ![Two branches in parallel between A and B: 10 V (positive at the top) in series with 6 ohm, and 4 ohm in series with 5 V (positive at the bottom)](fig:q-gate1998-2-1)
-', solution_md = '**Idea used:** Millman''s theorem for parallel branches: $V_{AB} = \dfrac{\sum V_k/R_k}{\sum 1/R_k}$, and the resistance is the parallel value of the branch resistances.
+', solution_md = '**Answer: (B) 1 volt source in series with 2.4 Ω resistor.**
 
-1. Resistance with the sources dead: $6 \parallel 4 = \dfrac{6 \times 4}{6 + 4} = 2.4$ Ω.
-2. Current from the 10 V branch: $\dfrac{10}{6} = 1.667$ A, towards A.
-3. Current from the 5 V branch: $\dfrac{5}{4} = 1.25$ A, away from A (its + is at the bottom).
-4. Net current: $1.667 - 1.25 = 0.4167$ A.
-5. $V_{AB} = 0.4167 \times 2.4 = 1$ V.
+### The idea
+Two branches between A and B, and their sources look in different directions. Millman: pushes up minus pushes down, divided by the conductances.
 
-**Quick elimination:** the resistance is $6 \parallel 4 = 2.4$ Ω, so only (B) and (C) are left. The voltage between A and B can never be larger than the biggest source, 10 V. So 15 V is impossible, and (B) remains.
+### This question, step by step
+1. $R = 6\parallel4 = 2.4\ \Omega$: only (B), (C) are left
+2. $\dfrac{10}{6}-\dfrac54 = 0.417$ A
+3. $0.417\times2.4 = 1$ V. Option **(B)**.
 
-**Trap:** the resistors are **not** in series as seen from A and B. So 10 Ω is wrong.
+### Why not the others
+- **(C) 15 V** adds the two sources. Not possible: between A and B there can never be more than the largest source.
+- **(A)**, **(D) 10 Ω** puts the resistors in series. The great trap: they form a ring, but **seen from A-B** they lie side by side.
 
-**Answer: (B).**
+```remember
+**From the terminals, not from the ring.** With both plus on top it would be 7 V.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1998-q2.1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '2.1', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -16976,39 +17294,47 @@ Values: (P) 0.7 V; (Q) 0.2 V; (R) 6 V; (S) 50 V.
     VALUES (subj, tid, 'The effective inductance of the circuit across the terminals A, B in the figure is', 'The effective inductance of the circuit across the terminals A, B in the figure is
 
 ![Three coils in series from A to B: 4 H at the top, 5 H at the right, 6 H at the bottom. Mutual inductances: 1 H between the 4 H and 5 H coils, 2 H between the 5 H and 6 H coils, 3 H between the 4 H and 6 H coils](fig:q-gate1998-2-2)
-', '**Idea used:** for series coils, $L = L_1 + L_2 + L_3 \pm 2M_{12} \pm 2M_{23} \pm 2M_{31}$. The signs come from the dots. But the three signs are not free: if you reverse one coil, **two** of them change together.
+', '**Answer: (C) 11 H.**
 
-1. Sum of the self inductances: $4 + 5 + 6 = 15$ H.
-2. All three coils aiding: $15 + 2(1 + 2 + 3) = 27$ H.
-3. The 4 H coil opposing the other two: its two mutual terms (1 and 3) become minus. $15 + 2(-1 + 2 - 3) = 15 - 4 = 11$ H.
-4. The 5 H coil opposing: the terms 1 and 2 become minus. $15 + 2(-1 - 2 + 3) = 15$ H.
-5. The 6 H coil opposing: the terms 2 and 3 become minus. $15 + 2(1 - 2 - 3) = 15 - 8 = 7$ H.
-6. The four possible answers are 27, 11, 15 and 7 H. Only **11 H** is in the options.
+### The idea
+Add the coils: 15. Then each pair with $\pm2M$. But the signs are not free: if one coil is turned, **two** pairs change at once.
 
-**Exam tip:** when a coupled-coil figure is hard to read, list the four possible values. Usually only one of them is among the options.
+### This question, step by step
+1. All helping: $15+2(1+2+3) = 27$
+2. The 4 H coil turned: $15+2(-1+2-3) = 11$ ✓
+3. The 5 H turned: 15. The 6 H turned: $15+2(1-2-3) = 7$
 
-**Trap:** 21 H and 9 H come from counting each mutual term once ($15 \pm 6$) instead of twice.
+Only 11 is in the list. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+**(A) 9**, **(B) 21**, **(D) 6** come from signs that cannot exist together. The great trap: to minus only one pair.
+
+```remember
+**One coil against two.** With the dots in the figure: 4 H is the odd one.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1998-q2.2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The effective inductance of the circuit across the terminals A, B in the figure is'), stem_md = 'The effective inductance of the circuit across the terminals A, B in the figure is
 
 ![Three coils in series from A to B: 4 H at the top, 5 H at the right, 6 H at the bottom. Mutual inductances: 1 H between the 4 H and 5 H coils, 2 H between the 5 H and 6 H coils, 3 H between the 4 H and 6 H coils](fig:q-gate1998-2-2)
-', solution_md = '**Idea used:** for series coils, $L = L_1 + L_2 + L_3 \pm 2M_{12} \pm 2M_{23} \pm 2M_{31}$. The signs come from the dots. But the three signs are not free: if you reverse one coil, **two** of them change together.
+', solution_md = '**Answer: (C) 11 H.**
 
-1. Sum of the self inductances: $4 + 5 + 6 = 15$ H.
-2. All three coils aiding: $15 + 2(1 + 2 + 3) = 27$ H.
-3. The 4 H coil opposing the other two: its two mutual terms (1 and 3) become minus. $15 + 2(-1 + 2 - 3) = 15 - 4 = 11$ H.
-4. The 5 H coil opposing: the terms 1 and 2 become minus. $15 + 2(-1 - 2 + 3) = 15$ H.
-5. The 6 H coil opposing: the terms 2 and 3 become minus. $15 + 2(1 - 2 - 3) = 15 - 8 = 7$ H.
-6. The four possible answers are 27, 11, 15 and 7 H. Only **11 H** is in the options.
+### The idea
+Add the coils: 15. Then each pair with $\pm2M$. But the signs are not free: if one coil is turned, **two** pairs change at once.
 
-**Exam tip:** when a coupled-coil figure is hard to read, list the four possible values. Usually only one of them is among the options.
+### This question, step by step
+1. All helping: $15+2(1+2+3) = 27$
+2. The 4 H coil turned: $15+2(-1+2-3) = 11$ ✓
+3. The 5 H turned: 15. The 6 H turned: $15+2(1-2-3) = 7$
 
-**Trap:** 21 H and 9 H come from counting each mutual term once ($15 \pm 6$) instead of twice.
+Only 11 is in the list. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+**(A) 9**, **(B) 21**, **(D) 6** come from signs that cannot exist together. The great trap: to minus only one pair.
+
+```remember
+**One coil against two.** With the dots in the figure: 4 H is the odd one.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1998-q2.2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '2.2', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -18491,19 +18817,43 @@ Resonant = "soft switching". Aim: less switching loss, so a higher frequency and
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The colour code of a 1 kΩ resistance is', 'The colour code of a 1 kΩ resistance is
-', '**Idea used:** bands = first digit, second digit, multiplier (black 0, brown 1, red 2, …).
+', '**Answer: (C) brown, black, red.**
 
-1. 1 kΩ = 10 × 10²: brown (1), black (0), red (×100).
+### The idea
+Three bands: first digit, second digit, number of **zeros**. The colours count 0, 1, 2, … like this:
 
-**Answer: (C).**
+**B B R O Y G B V G W**: black 0, brown 1, red 2, orange 3, yellow 4, green 5, blue 6, violet 7, grey 8, white 9.
+
+### This question
+1000 = 1, 0 and two zeros: brown, black, red. Option **(C)**.
+
+### Why not the others
+- **(A)** black, brown, red: 0, 1, two zeros = 100 Ω. The near trap: the two B''s exchanged.
+- **(B)** red, brown, brown: 210 Ω. **(D)**: 0.
+
+```remember
+**The third band is the number of zeros**, not a digit. Never begins with black. Gold 5%, silver 10%.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1999-q2.1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The colour code of a 1 kΩ resistance is'), stem_md = 'The colour code of a 1 kΩ resistance is
-', solution_md = '**Idea used:** bands = first digit, second digit, multiplier (black 0, brown 1, red 2, …).
+', solution_md = '**Answer: (C) brown, black, red.**
 
-1. 1 kΩ = 10 × 10²: brown (1), black (0), red (×100).
+### The idea
+Three bands: first digit, second digit, number of **zeros**. The colours count 0, 1, 2, … like this:
 
-**Answer: (C).**
+**B B R O Y G B V G W**: black 0, brown 1, red 2, orange 3, yellow 4, green 5, blue 6, violet 7, grey 8, white 9.
+
+### This question
+1000 = 1, 0 and two zeros: brown, black, red. Option **(C)**.
+
+### Why not the others
+- **(A)** black, brown, red: 0, 1, two zeros = 100 Ω. The near trap: the two B''s exchanged.
+- **(B)** red, brown, brown: 210 Ω. **(D)**: 0.
+
+```remember
+**The third band is the number of zeros**, not a digit. Never begins with black. Gold 5%, silver 10%.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1999-q2.1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '2.1', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -18632,26 +18982,42 @@ Build every box-shaped signal from steps up and down. $e^{-sT}$ = "the same, but
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A rectangular voltage pulse of magnitude V and duration T is applied to a series combination of resistance R and capacitance C (initially uncharged). The...', 'A rectangular voltage pulse of magnitude V and duration T is applied to a series combination of resistance R and
 capacitance C (initially uncharged). The maximum voltage developed across the capacitor is
-', '**Idea used:** the capacitor charges only while the pulse is on, and discharges after it ends.
+', '**Answer: (A) $V\left[1 - e^{-T/RC}\right]$.**
 
-1. During the pulse: $v_C = V(1 - e^{-t/RC})$, rising.
-2. The highest value is at $t = T$: $V(1 - e^{-T/RC})$.
+### The idea
+As long as the pulse is there, the capacitor fills. When it ends, the capacitor empties. So it is fullest exactly at the **end** of the pulse, at $t = T$.
 
-**Trap:** V (option C) would need $T \gg RC$.
+### This question
+Put $T$ in the charging curve. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C) $V$** needs a very long pulse. The great trap.
+- **(B) $\dfrac{VT}{RC}$** is right only for a very **short** pulse (straight line).
+- **(D)** is the emptying curve: at $T = 0$ it would give $V$.
+
+```remember
+**Test with T = 0:** the voltage must be 0. (C) and (D) fail at once.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1999-q2.3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A rectangular voltage pulse of magnitude V and duration T is applied to a series combination of resistance R and capacitance C (initially uncharged). The...'), stem_md = 'A rectangular voltage pulse of magnitude V and duration T is applied to a series combination of resistance R and
 capacitance C (initially uncharged). The maximum voltage developed across the capacitor is
-', solution_md = '**Idea used:** the capacitor charges only while the pulse is on, and discharges after it ends.
+', solution_md = '**Answer: (A) $V\left[1 - e^{-T/RC}\right]$.**
 
-1. During the pulse: $v_C = V(1 - e^{-t/RC})$, rising.
-2. The highest value is at $t = T$: $V(1 - e^{-T/RC})$.
+### The idea
+As long as the pulse is there, the capacitor fills. When it ends, the capacitor empties. So it is fullest exactly at the **end** of the pulse, at $t = T$.
 
-**Trap:** V (option C) would need $T \gg RC$.
+### This question
+Put $T$ in the charging curve. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C) $V$** needs a very long pulse. The great trap.
+- **(B) $\dfrac{VT}{RC}$** is right only for a very **short** pulse (straight line).
+- **(D)** is the emptying curve: at $T = 0$ it would give $V$.
+
+```remember
+**Test with T = 0:** the voltage must be 0. (C) and (D) fail at once.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1999-q2.3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '2.3', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -18914,26 +19280,42 @@ No load: $I_S = CV_R$ and $V_S = AV_R$. As $|A| < 1$, the far end has a **higher
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 3-phase, 11 kV, 50 Hz, 200 kW load has a power factor of 0.8 lag. A delta connected 3-phase capacitor bank is used to improve the power factor to unity....', 'A 3-phase, 11 kV, 50 Hz, 200 kW load has a power factor of 0.8 lag. A delta connected 3-phase capacitor bank is used
 to improve the power factor to unity. The capacitance per phase of the capacitor in microfarads is
-', '**Idea used:** the bank must supply all the load''s kVAR; in delta, each capacitor has the line voltage across it.
+', '**Answer: (B) 1.316.**
 
-1. $Q = 200 \times \tan(36.87°) = 200 \times 0.75 = 150$ kVAR, i.e. 50 kVAR per phase.
-2. $C = \dfrac{Q_{ph}}{\omega V^2} = \dfrac{50000}{314.16 \times 11000^2} = \dfrac{50000}{3.80\times10^{10}} = 1.316$ μF.
+### The idea
+Full correction: the capacitors give **all** reactive power of the load. In delta each capacitor has the full line voltage, so it can be small.
 
-**Trap:** star connection would need 3 times this (3.948 μF, option A).
+### This question, step by step
+1. $Q = 200\times0.75 = 150$ kVAR, 50 per capacitor
+2. $C = \dfrac{50000}{314\times11000^2} = 1.316\ \mu$F. Option **(B)**.
 
-**Answer: (B) 1.316.**
+### Why not the others
+- **(A) 3.948** is for a **star** (three times). The great trap.
+- **(C) 0.439** divides by 3 once too often. **(D)** three times too much again.
+
+```remember
+**Delta: a third of the capacitance of star.** So one uses delta at low voltage. pf 0.8 → tan 0.75.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1999-q2.12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 3-phase, 11 kV, 50 Hz, 200 kW load has a power factor of 0.8 lag. A delta connected 3-phase capacitor bank is used to improve the power factor to unity....'), stem_md = 'A 3-phase, 11 kV, 50 Hz, 200 kW load has a power factor of 0.8 lag. A delta connected 3-phase capacitor bank is used
 to improve the power factor to unity. The capacitance per phase of the capacitor in microfarads is
-', solution_md = '**Idea used:** the bank must supply all the load''s kVAR; in delta, each capacitor has the line voltage across it.
+', solution_md = '**Answer: (B) 1.316.**
 
-1. $Q = 200 \times \tan(36.87°) = 200 \times 0.75 = 150$ kVAR, i.e. 50 kVAR per phase.
-2. $C = \dfrac{Q_{ph}}{\omega V^2} = \dfrac{50000}{314.16 \times 11000^2} = \dfrac{50000}{3.80\times10^{10}} = 1.316$ μF.
+### The idea
+Full correction: the capacitors give **all** reactive power of the load. In delta each capacitor has the full line voltage, so it can be small.
 
-**Trap:** star connection would need 3 times this (3.948 μF, option A).
+### This question, step by step
+1. $Q = 200\times0.75 = 150$ kVAR, 50 per capacitor
+2. $C = \dfrac{50000}{314\times11000^2} = 1.316\ \mu$F. Option **(B)**.
 
-**Answer: (B) 1.316.**
+### Why not the others
+- **(A) 3.948** is for a **star** (three times). The great trap.
+- **(C) 0.439** divides by 3 once too often. **(D)** three times too much again.
+
+```remember
+**Delta: a third of the capacitance of star.** So one uses delta at low voltage. pf 0.8 → tan 0.75.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1999-q2.12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '2.12', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -19385,24 +19767,44 @@ $V_{in} = 100\times\dfrac{370.2}{300} = 123.4$ mV. A $3\frac12$-digit meter show
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Currents $I1$, $I2$ and $I3$ meet at a node; all are marked as entering the node. If $I1 = -6\sin\omega t$ mA and $I2 = 8\cos\omega t$ mA, then $I3$ will be', 'Currents $I_1$, $I_2$ and $I_3$ meet at a node; all are marked as entering the node. If $I_1 = -6\sin\omega t$ mA and
 $I_2 = 8\cos\omega t$ mA, then $I_3$ will be
-', '**Idea used:** KCL: $I_3 = -(I_1 + I_2)$; add the sinusoids as phasors.
+', '**Answer: (D) $-10\cos(\omega t + 36.87°)$ mA.**
 
-1. $I_3 = 6\sin\omega t - 8\cos\omega t$.
-2. Its size is $\sqrt{36 + 64} = 10$ mA (so B and C are out).
-3. $-10\cos(\omega t + 36.87°) = -10(0.8\cos\omega t - 0.6\sin\omega t) = 6\sin\omega t - 8\cos\omega t$. ✓
+### The idea
+All three go **into** the node, so their sum is zero: $I_3 = -(I_1+I_2)$. A sine and a cosine stand at a right angle: 6 and 8 make 10.
 
-**Answer: (D).**
+### This question, step by step
+1. $I_3 = 6\sin\omega t-8\cos\omega t$
+2. Size 10: (B), (C) are out
+3. At $t = 0$: $-8$. (D) gives $-10\cos36.87° = -8$ ✓ Option **(D)**.
+
+### Why not the others
+- **(A)** gives $+8$ at the start: that is $I_1+I_2$, without the minus. The great trap.
+- **(B)**, **(C) 14** add the peaks.
+
+```remember
+**Test at t = 0**: kills wrong signs in one line.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1999-q2.22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Currents $I1$, $I2$ and $I3$ meet at a node; all are marked as entering the node. If $I1 = -6\sin\omega t$ mA and $I2 = 8\cos\omega t$ mA, then $I3$ will be'), stem_md = 'Currents $I_1$, $I_2$ and $I_3$ meet at a node; all are marked as entering the node. If $I_1 = -6\sin\omega t$ mA and
 $I_2 = 8\cos\omega t$ mA, then $I_3$ will be
-', solution_md = '**Idea used:** KCL: $I_3 = -(I_1 + I_2)$; add the sinusoids as phasors.
+', solution_md = '**Answer: (D) $-10\cos(\omega t + 36.87°)$ mA.**
 
-1. $I_3 = 6\sin\omega t - 8\cos\omega t$.
-2. Its size is $\sqrt{36 + 64} = 10$ mA (so B and C are out).
-3. $-10\cos(\omega t + 36.87°) = -10(0.8\cos\omega t - 0.6\sin\omega t) = 6\sin\omega t - 8\cos\omega t$. ✓
+### The idea
+All three go **into** the node, so their sum is zero: $I_3 = -(I_1+I_2)$. A sine and a cosine stand at a right angle: 6 and 8 make 10.
 
-**Answer: (D).**
+### This question, step by step
+1. $I_3 = 6\sin\omega t-8\cos\omega t$
+2. Size 10: (B), (C) are out
+3. At $t = 0$: $-8$. (D) gives $-10\cos36.87° = -8$ ✓ Option **(D)**.
+
+### Why not the others
+- **(A)** gives $+8$ at the start: that is $I_1+I_2$, without the minus. The great trap.
+- **(B)**, **(C) 14** add the peaks.
+
+```remember
+**Test at t = 0**: kills wrong signs in one line.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1999-q2.22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '2.22', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -19428,25 +19830,45 @@ $I_2 = 8\cos\omega t$ mA, then $I_3$ will be
     VALUES (subj, tid, 'A fixed capacitor of reactance $-j0.02$ Ω is connected in parallel across a series combination of a fixed inductor of reactance $j0.01$ Ω and a variable...', 'A fixed capacitor of reactance $-j0.02$ Ω is connected in parallel across a series combination of a fixed inductor of
 reactance $j0.01$ Ω and a variable resistance R. As R is varied from zero to infinity, the locus diagram of the
 admittance of this L-C-R circuit will be
-', '**Idea used:** the admittance of $R + jX$ with R varying traces a semicircle of diameter $1/X$; the capacitor just shifts it.
+', '**Answer: (A) a semi-circle of diameter j100 and centre at zero.**
 
-1. Capacitor: $Y_C = \dfrac{1}{-j0.02} = +j50$ S.
-2. R-L branch: semicircle from $-j100$ (R = 0) to 0 (R = ∞), diameter 100, centre at $-j50$.
-3. Adding $+j50$ moves the centre to **0**: a semicircle of diameter 100 (from $-j50$ to $+j50$).
+### The idea
+The branch $R+jX$ with a changing $R$ gives in admittance a half circle with the diameter $\dfrac1X$. The capacitor beside it only pushes the whole figure up.
 
-**Answer: (A).**
+### This question, step by step
+1. Branch: from $\dfrac{1}{j0.01} = -j100$ (R = 0) to 0 (R = ∞): diameter 100, centre $-j50$
+2. Capacitor: $+j50$
+3. New centre: 0. Option **(A)**.
+
+### Why not the others
+- **(B)** diameter 50: the reactance of the capacitor taken for the circle. The great trap.
+- **(C)**, **(D)** straight lines: that is $Z$, not $Y$.
+
+```remember
+**Fixed X, changing R: line in Z, half circle in Y.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate1999-q2.24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A fixed capacitor of reactance $-j0.02$ Ω is connected in parallel across a series combination of a fixed inductor of reactance $j0.01$ Ω and a variable...'), stem_md = 'A fixed capacitor of reactance $-j0.02$ Ω is connected in parallel across a series combination of a fixed inductor of
 reactance $j0.01$ Ω and a variable resistance R. As R is varied from zero to infinity, the locus diagram of the
 admittance of this L-C-R circuit will be
-', solution_md = '**Idea used:** the admittance of $R + jX$ with R varying traces a semicircle of diameter $1/X$; the capacitor just shifts it.
+', solution_md = '**Answer: (A) a semi-circle of diameter j100 and centre at zero.**
 
-1. Capacitor: $Y_C = \dfrac{1}{-j0.02} = +j50$ S.
-2. R-L branch: semicircle from $-j100$ (R = 0) to 0 (R = ∞), diameter 100, centre at $-j50$.
-3. Adding $+j50$ moves the centre to **0**: a semicircle of diameter 100 (from $-j50$ to $+j50$).
+### The idea
+The branch $R+jX$ with a changing $R$ gives in admittance a half circle with the diameter $\dfrac1X$. The capacitor beside it only pushes the whole figure up.
 
-**Answer: (A).**
+### This question, step by step
+1. Branch: from $\dfrac{1}{j0.01} = -j100$ (R = 0) to 0 (R = ∞): diameter 100, centre $-j50$
+2. Capacitor: $+j50$
+3. New centre: 0. Option **(A)**.
+
+### Why not the others
+- **(B)** diameter 50: the reactance of the capacitor taken for the circle. The great trap.
+- **(C)**, **(D)** straight lines: that is $Z$, not $Y$.
+
+```remember
+**Fixed X, changing R: line in Z, half circle in Y.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate1999-q2.24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '2.24', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -19471,26 +19893,44 @@ admittance of this L-C-R circuit will be
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The voltage phasor of a circuit is $10\angle15°$ V and the current phasor is $2\angle-45°$ A. The active and the reactive powers in the circuit are', 'The voltage phasor of a circuit is $10\angle15°$ V and the current phasor is $2\angle-45°$ A. The active and the
 reactive powers in the circuit are
-', '**Idea used:** $S = VI^*$ (phasors taken as rms values).
+', '**Answer: (A) 10 W and 17.32 VAr.**
 
-1. $S = 10\angle15° \times 2\angle45° = 20\angle60°$.
-2. $P = 20\cos60° = 10$ W; $Q = 20\sin60° = 17.32$ VAr.
+### The idea
+Sizes multiply to the apparent power. The angle between the two decides how much of it works.
 
-**Trap:** treating them as peak values halves both (option B).
+### This question, step by step
+1. Angle: $15-(-45) = 60°$
+2. $S = 10\times2 = 20$
+3. $P = 20\cos60° = 10$, $Q = 20\sin60° = 17.3$. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)** takes the values as peaks and halves. The great trap: phasors are r.m.s. if nothing else is said.
+- **(C)**, **(D)** no.
+
+```remember
+**Minus a minus: 15 + 45.** $S = VI^*$. Check: $10^2+17.3^2 = 20^2$ ✓
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1999-q2.25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The voltage phasor of a circuit is $10\angle15°$ V and the current phasor is $2\angle-45°$ A. The active and the reactive powers in the circuit are'), stem_md = 'The voltage phasor of a circuit is $10\angle15°$ V and the current phasor is $2\angle-45°$ A. The active and the
 reactive powers in the circuit are
-', solution_md = '**Idea used:** $S = VI^*$ (phasors taken as rms values).
+', solution_md = '**Answer: (A) 10 W and 17.32 VAr.**
 
-1. $S = 10\angle15° \times 2\angle45° = 20\angle60°$.
-2. $P = 20\cos60° = 10$ W; $Q = 20\sin60° = 17.32$ VAr.
+### The idea
+Sizes multiply to the apparent power. The angle between the two decides how much of it works.
 
-**Trap:** treating them as peak values halves both (option B).
+### This question, step by step
+1. Angle: $15-(-45) = 60°$
+2. $S = 10\times2 = 20$
+3. $P = 20\cos60° = 10$, $Q = 20\sin60° = 17.3$. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)** takes the values as peaks and halves. The great trap: phasors are r.m.s. if nothing else is said.
+- **(C)**, **(D)** no.
+
+```remember
+**Minus a minus: 15 + 45.** $S = VI^*$. Check: $10^2+17.3^2 = 20^2$ ✓
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1999-q2.25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '2.25', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -20799,26 +21239,42 @@ Small for $G$, nearly full for $H$. Option **(C)**.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A two-port device is defined by the following pair of equations: $i1 = 2v1 + v2$ and $i2 = v1 + v2$. Its impedance parameters ($z{11}$, $z{12}$, $z{21}$,...', 'A two-port device is defined by the following pair of equations: $i_1 = 2v_1 + v_2$ and $i_2 = v_1 + v_2$. Its
 impedance parameters ($z_{11}$, $z_{12}$, $z_{21}$, $z_{22}$) are given by
-', '**Idea used:** these are y-parameters; $[z] = [y]^{-1}$.
+', '**Answer: (B) (1, −1, −1, 2).**
 
-1. $[y] = \begin{bmatrix}2 & 1\\1 & 1\end{bmatrix}$, $\Delta y = 2 - 1 = 1$.
-2. $[z] = \dfrac{1}{1}\begin{bmatrix}1 & -1\\-1 & 2\end{bmatrix}$.
+### The idea
+Currents are given by voltages: these are the **Y** values. $Z$ is the inverse matrix.
 
-**Trap:** (A) just copies the y-parameters.
+### This question, step by step
+1. $Y = \begin{bmatrix}2&1\\1&1\end{bmatrix}$, determinant $2-1 = 1$
+2. Inverse of 2×2: exchange the diagonal, turn the signs beside it, divide: $\begin{bmatrix}1&-1\\-1&2\end{bmatrix}$. Option **(B)**.
 
-**Answer: (B) (1, −1, −1, 2).**
+### Why not the others
+- **(D)** forgets to exchange the diagonal. The great trap.
+- **(C)** forgets the signs. **(A)** copies $Y$.
+
+```remember
+**Exchange, minus, divide.** Test: $2\times1+1\times(-1) = 1$ ✓
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2000-q2.1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A two-port device is defined by the following pair of equations: $i1 = 2v1 + v2$ and $i2 = v1 + v2$. Its impedance parameters ($z{11}$, $z{12}$, $z{21}$,...'), stem_md = 'A two-port device is defined by the following pair of equations: $i_1 = 2v_1 + v_2$ and $i_2 = v_1 + v_2$. Its
 impedance parameters ($z_{11}$, $z_{12}$, $z_{21}$, $z_{22}$) are given by
-', solution_md = '**Idea used:** these are y-parameters; $[z] = [y]^{-1}$.
+', solution_md = '**Answer: (B) (1, −1, −1, 2).**
 
-1. $[y] = \begin{bmatrix}2 & 1\\1 & 1\end{bmatrix}$, $\Delta y = 2 - 1 = 1$.
-2. $[z] = \dfrac{1}{1}\begin{bmatrix}1 & -1\\-1 & 2\end{bmatrix}$.
+### The idea
+Currents are given by voltages: these are the **Y** values. $Z$ is the inverse matrix.
 
-**Trap:** (A) just copies the y-parameters.
+### This question, step by step
+1. $Y = \begin{bmatrix}2&1\\1&1\end{bmatrix}$, determinant $2-1 = 1$
+2. Inverse of 2×2: exchange the diagonal, turn the signs beside it, divide: $\begin{bmatrix}1&-1\\-1&2\end{bmatrix}$. Option **(B)**.
 
-**Answer: (B) (1, −1, −1, 2).**
+### Why not the others
+- **(D)** forgets to exchange the diagonal. The great trap.
+- **(C)** forgets the signs. **(A)** copies $Y$.
+
+```remember
+**Exchange, minus, divide.** Test: $2\times1+1\times(-1) = 1$ ✓
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2000-q2.1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '2.1', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -20844,25 +21300,45 @@ impedance parameters ($z_{11}$, $z_{12}$, $z_{21}$, $z_{22}$) are given by
     VALUES (subj, tid, 'The circuit in the figure is equivalent to a load of', 'The circuit in the figure is equivalent to a load of
 
 ![A current I enters a node; from that node a 4 ohm resistor goes to the return line, and a 2 ohm resistor goes to the positive terminal of a dependent voltage source of value 2I, whose negative terminal is on the return line](fig:q-gate2000-2-2)
-', '**Idea used:** apply a voltage V at the terminals and find $V/I$.
+', '**Answer: (B) $\dfrac83$ ohms.**
 
-1. KCL at the node: $I = \dfrac{V}{4} + \dfrac{V - 2I}{2}$.
-2. $I = \dfrac{V}{4} + \dfrac{V}{2} - I$, so $2I = \dfrac{3V}{4}$.
-3. $\dfrac{V}{I} = \dfrac{8}{3}$ Ω.
+### The idea
+Let 1 A come in and see how high the node rises. The volts are then the ohms.
 
-**Answer: (B) 8/3 ohms.**
+### This question, step by step
+1. $I = 1$: the diamond is 2 V
+2. $1 = \dfrac V4+\dfrac{V-2}{2}$
+3. × 4: $4 = V+2V-4\Rightarrow V = \dfrac83$. Option **(B)**.
+
+### Why not the others
+- **(A) $\dfrac43$** $= 4\parallel2$ forgets the diamond. The great trap.
+- **(C)**, **(D)** a single resistor.
+
+```remember
+The diamond pushes **against** the current, so the resistance gets larger. Test current 1 A: the quickest way of all.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2000-q2.2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The circuit in the figure is equivalent to a load of'), stem_md = 'The circuit in the figure is equivalent to a load of
 
 ![A current I enters a node; from that node a 4 ohm resistor goes to the return line, and a 2 ohm resistor goes to the positive terminal of a dependent voltage source of value 2I, whose negative terminal is on the return line](fig:q-gate2000-2-2)
-', solution_md = '**Idea used:** apply a voltage V at the terminals and find $V/I$.
+', solution_md = '**Answer: (B) $\dfrac83$ ohms.**
 
-1. KCL at the node: $I = \dfrac{V}{4} + \dfrac{V - 2I}{2}$.
-2. $I = \dfrac{V}{4} + \dfrac{V}{2} - I$, so $2I = \dfrac{3V}{4}$.
-3. $\dfrac{V}{I} = \dfrac{8}{3}$ Ω.
+### The idea
+Let 1 A come in and see how high the node rises. The volts are then the ohms.
 
-**Answer: (B) 8/3 ohms.**
+### This question, step by step
+1. $I = 1$: the diamond is 2 V
+2. $1 = \dfrac V4+\dfrac{V-2}{2}$
+3. × 4: $4 = V+2V-4\Rightarrow V = \dfrac83$. Option **(B)**.
+
+### Why not the others
+- **(A) $\dfrac43$** $= 4\parallel2$ forgets the diamond. The great trap.
+- **(C)**, **(D)** a single resistor.
+
+```remember
+The diamond pushes **against** the current, so the resistance gets larger. Test current 1 A: the quickest way of all.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2000-q2.2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '2.2', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -20909,27 +21385,43 @@ impedance parameters ($z_{11}$, $z_{12}$, $z_{21}$, $z_{22}$) are given by
     VALUES (subj, tid, 'For the circuit in the figure, with an ideal 1 : 4 step-up transformer, the impedance seen by the source is', 'For the circuit in the figure, with an ideal 1 : 4 step-up transformer, the impedance seen by the source is
 
 ![A source feeds 4 ohm and -j2 ohm in series with the primary of an ideal 1 : 4 step-up transformer, whose secondary has a load ZL = 10 at an angle of 30 degrees ohm](fig:q-gate2000-2-3)
-', '**Idea used:** a load seen through an ideal $1:n$ transformer looks like $Z_L/n^2$ from the primary.
+', '**Answer: (C) $(4.54 - j1.69)$ ohms.**
 
-1. $Z_L/16 = 0.625\angle30° = 0.541 + j0.3125$ Ω.
-2. Add the series parts: $4 - j2 + 0.541 + j0.313 = $ **$4.54 - j1.69$** Ω.
+### The idea
+Seen through a 1 : 4 transformer a load looks **16** times smaller. Then add what stands in front.
 
-**Trap:** (A) is only the referred load.
+### This question, step by step
+1. $\dfrac{10\angle30°}{16} = 0.54+j0.31$
+2. $+4-j2$: $4.54-j1.69$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)** is only the load. **(B)** only the front. The two halves of the trap.
+- **(D)** wrong sign.
+
+```remember
+**Impedance ÷ n², not ÷ n.** Step-up seen from the low side: smaller.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2000-q2.3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the circuit in the figure, with an ideal 1 : 4 step-up transformer, the impedance seen by the source is'), stem_md = 'For the circuit in the figure, with an ideal 1 : 4 step-up transformer, the impedance seen by the source is
 
 ![A source feeds 4 ohm and -j2 ohm in series with the primary of an ideal 1 : 4 step-up transformer, whose secondary has a load ZL = 10 at an angle of 30 degrees ohm](fig:q-gate2000-2-3)
-', solution_md = '**Idea used:** a load seen through an ideal $1:n$ transformer looks like $Z_L/n^2$ from the primary.
+', solution_md = '**Answer: (C) $(4.54 - j1.69)$ ohms.**
 
-1. $Z_L/16 = 0.625\angle30° = 0.541 + j0.3125$ Ω.
-2. Add the series parts: $4 - j2 + 0.541 + j0.313 = $ **$4.54 - j1.69$** Ω.
+### The idea
+Seen through a 1 : 4 transformer a load looks **16** times smaller. Then add what stands in front.
 
-**Trap:** (A) is only the referred load.
+### This question, step by step
+1. $\dfrac{10\angle30°}{16} = 0.54+j0.31$
+2. $+4-j2$: $4.54-j1.69$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)** is only the load. **(B)** only the front. The two halves of the trap.
+- **(D)** wrong sign.
+
+```remember
+**Impedance ÷ n², not ÷ n.** Step-up seen from the low side: smaller.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2000-q2.3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '2.3', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -23632,24 +24124,42 @@ A second gain: the inner loop is very fast. If the mains voltage jumps, it corre
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A connected network of N 2 nodes has at most one branch directly connecting any pair of nodes. The graph of the network', 'A connected network of N > 2 nodes has at most one branch directly connecting any pair of nodes. The graph of the
 network
-', '**Idea used:** a connected graph of N nodes with no loop is a tree, with exactly $N - 1$ branches.
+', '**Answer: (A) must have at least N branches for one or more closed paths to exist.**
 
-1. Adding any one more branch (N in total) closes a loop.
-2. So a closed path needs **at least N** branches.
-3. (B) is wrong: with one branch per pair, the most is $N(N - 1)/2$. (C) is wrong for the same reason. (D) is wrong: the minimum is $N - 1$.
+### The idea
+N villages can be joined with N − 1 roads, without a ring. One road more, wherever you build it, closes a ring. So for a ring you need at least N.
 
-**Answer: (A).**
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B) unlimited**: only one road per pair is allowed, so at most $\dfrac{N(N-1)}{2}$.
+- **(C) at most N**: four villages can have six roads.
+- **(D)** the least is N − 1, so N decides it.
+
+```remember
+**N − 1: a tree. N: the first ring. $\frac{N(N-1)}2$: all joined with all.** Test with N = 4: 3, 4, 6.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2001-q2.2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A connected network of N 2 nodes has at most one branch directly connecting any pair of nodes. The graph of the network'), stem_md = 'A connected network of N > 2 nodes has at most one branch directly connecting any pair of nodes. The graph of the
 network
-', solution_md = '**Idea used:** a connected graph of N nodes with no loop is a tree, with exactly $N - 1$ branches.
+', solution_md = '**Answer: (A) must have at least N branches for one or more closed paths to exist.**
 
-1. Adding any one more branch (N in total) closes a loop.
-2. So a closed path needs **at least N** branches.
-3. (B) is wrong: with one branch per pair, the most is $N(N - 1)/2$. (C) is wrong for the same reason. (D) is wrong: the minimum is $N - 1$.
+### The idea
+N villages can be joined with N − 1 roads, without a ring. One road more, wherever you build it, closes a ring. So for a ring you need at least N.
 
-**Answer: (A).**
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B) unlimited**: only one road per pair is allowed, so at most $\dfrac{N(N-1)}{2}$.
+- **(C) at most N**: four villages can have six roads.
+- **(D)** the least is N − 1, so N decides it.
+
+```remember
+**N − 1: a tree. N: the first ring. $\frac{N(N-1)}2$: all joined with all.** Test with N = 4: 3, 4, 6.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2001-q2.2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '2.2', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -23676,30 +24186,46 @@ network
 terminals B and C with A open is 11 Ω, and between terminals C and A with B open is 9 Ω. Then
 
 ![A star network: resistors RA, RB, RC go from a common point to terminals A, B, C](fig:q-gate2001-2-3)
-', '**Idea used:** with one terminal open, the other two arms are in series.
+', '**Answer: (B) $R_A = 2$ Ω, $R_B = 4$ Ω, $R_C = 7$ Ω.**
 
-1. $R_A + R_B = 6$, $R_B + R_C = 11$, $R_C + R_A = 9$.
-2. Add all three: $2(R_A + R_B + R_C) = 26$, so the sum is 13.
-3. $R_C = 13 - 6 = 7$, $R_A = 13 - 11 = 2$, $R_B = 13 - 9 = 4$.
+### The idea
+If C hangs free, nothing flows in its arm. From A to B one then sees only the two arms A and B in series. Three such measurements, three sums.
 
-**Without a calculator:** just test the options: only (B) gives 6, 11 and 9.
+### This question, step by step
+1. $A+B = 6$, $B+C = 11$, $C+A = 9$
+2. All together twice: 26. So $A+B+C = 13$
+3. $C = 13-6 = 7$, $A = 13-11 = 2$, $B = 13-9 = 4$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** has A and B exchanged: 6 fits, but $2+5 = 7$, not 11. The near trap.
+- **(C)**, **(D)** also give 6 at first, then fail.
+
+```remember
+**Half of the sum, then take one away each time.** Or simply test the options with the second sum.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2001-q2.3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider the star network shown in the figure. The resistance between terminals A and B with C open is 6 Ω, between terminals B and C with A open is 11 Ω,...'), stem_md = 'Consider the star network shown in the figure. The resistance between terminals A and B with C open is 6 Ω, between
 terminals B and C with A open is 11 Ω, and between terminals C and A with B open is 9 Ω. Then
 
 ![A star network: resistors RA, RB, RC go from a common point to terminals A, B, C](fig:q-gate2001-2-3)
-', solution_md = '**Idea used:** with one terminal open, the other two arms are in series.
+', solution_md = '**Answer: (B) $R_A = 2$ Ω, $R_B = 4$ Ω, $R_C = 7$ Ω.**
 
-1. $R_A + R_B = 6$, $R_B + R_C = 11$, $R_C + R_A = 9$.
-2. Add all three: $2(R_A + R_B + R_C) = 26$, so the sum is 13.
-3. $R_C = 13 - 6 = 7$, $R_A = 13 - 11 = 2$, $R_B = 13 - 9 = 4$.
+### The idea
+If C hangs free, nothing flows in its arm. From A to B one then sees only the two arms A and B in series. Three such measurements, three sums.
 
-**Without a calculator:** just test the options: only (B) gives 6, 11 and 9.
+### This question, step by step
+1. $A+B = 6$, $B+C = 11$, $C+A = 9$
+2. All together twice: 26. So $A+B+C = 13$
+3. $C = 13-6 = 7$, $A = 13-11 = 2$, $B = 13-9 = 4$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** has A and B exchanged: 6 fits, but $2+5 = 7$, not 11. The near trap.
+- **(C)**, **(D)** also give 6 at first, then fail.
+
+```remember
+**Half of the sum, then take one away each time.** Or simply test the options with the second sum.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2001-q2.3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '2.3', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -23952,26 +24478,42 @@ factor should be
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 240 V single-phase ac source is connected to a load with an impedance of $10\angle60°$ Ω. A capacitor is connected in parallel with the load. If the...', 'A 240 V single-phase ac source is connected to a load with an impedance of $10\angle60°$ Ω. A capacitor is connected
 in parallel with the load. If the capacitor supplies 1250 VAR, the real power supplied by the source is
-', '**Idea used:** an ideal capacitor takes no real power, so the source''s real power is just the load''s.
+', '**Answer: (B) 2880 W.**
 
-1. $I = 240/10 = 24$ A.
-2. $P = VI\cos60° = 240 \times 24 \times 0.5 = $ **2880 W**.
+### The idea
+A capacitor takes and gives back, it never eats. So the real power of the source is only what the load eats. The capacitor in the question is a distraction.
 
-**Trap:** the 1250 VAR is a distractor; it changes only the reactive power.
+### This question, step by step
+1. $I = \dfrac{240}{10} = 24$ A
+2. $240\times24\times0.5 = 2880$ W. Option **(B)**.
 
-**Answer: (B) 2880 W.**
+### Why not the others
+- They come when one mixes the 1250 VAR into the watts. The great trap.
+- 5760 would be the VA.
+
+```remember
+**Capacitor: changes VAR and current, not W.** The meter for units (kWh) does not run slower with it.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2001-q2.10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 240 V single-phase ac source is connected to a load with an impedance of $10\angle60°$ Ω. A capacitor is connected in parallel with the load. If the...'), stem_md = 'A 240 V single-phase ac source is connected to a load with an impedance of $10\angle60°$ Ω. A capacitor is connected
 in parallel with the load. If the capacitor supplies 1250 VAR, the real power supplied by the source is
-', solution_md = '**Idea used:** an ideal capacitor takes no real power, so the source''s real power is just the load''s.
+', solution_md = '**Answer: (B) 2880 W.**
 
-1. $I = 240/10 = 24$ A.
-2. $P = VI\cos60° = 240 \times 24 \times 0.5 = $ **2880 W**.
+### The idea
+A capacitor takes and gives back, it never eats. So the real power of the source is only what the load eats. The capacitor in the question is a distraction.
 
-**Trap:** the 1250 VAR is a distractor; it changes only the reactive power.
+### This question, step by step
+1. $I = \dfrac{240}{10} = 24$ A
+2. $240\times24\times0.5 = 2880$ W. Option **(B)**.
 
-**Answer: (B) 2880 W.**
+### Why not the others
+- They come when one mixes the 1250 VAR into the watts. The great trap.
+- 5760 would be the VA.
+
+```remember
+**Capacitor: changes VAR and current, not W.** The meter for units (kWh) does not run slower with it.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2001-q2.10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '2.10', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -24571,21 +25113,39 @@ time duration of conduction of each feedback diode in a cycle?
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A current impulse, $5\delta(t)$, is forced through a capacitor C. The voltage, $VC(t)$, across the capacitor is given by', 'A current impulse, $5\delta(t)$, is forced through a capacitor C. The voltage, $V_C(t)$, across the capacitor is given by
-', '**Idea used:** $v_C = \dfrac{1}{C}\displaystyle\int i\,dt$, and the integral of an impulse is a step.
+', '**Answer: (D) $\dfrac{5u(t)}{C}$.**
 
-1. The impulse puts a charge of 5 C into the capacitor at $t = 0$.
-2. $v_C = \dfrac{1}{C}\displaystyle\int 5\delta(t)\,dt = \dfrac{5}{C}u(t)$: the voltage jumps to $5/C$ and stays there.
+### The idea
+An impulse of current is a whole bucket of charge poured in at one moment: here 5 coulomb. The voltage jumps up at once, and then stays, for nothing flows any more. A jump that stays = a **step**.
 
-**Answer: (D).**
+### This question
+$v = \dfrac QC = \dfrac5Cu(t)$. Option **(D)**.
+
+### Why not the others
+- **(C) $\dfrac5Ct$** is a slope: that is for a **constant** current of 5 A. The great trap.
+- **(A)** has no $C$. **(B)** subtracts a farad from a volt.
+
+```remember
+**Impulse → step → ramp**: each is the integral of the one before. *A capacitor''s voltage cannot jump*, except by an impulse of current.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2002-q1.1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A current impulse, $5\delta(t)$, is forced through a capacitor C. The voltage, $VC(t)$, across the capacitor is given by'), stem_md = 'A current impulse, $5\delta(t)$, is forced through a capacitor C. The voltage, $V_C(t)$, across the capacitor is given by
-', solution_md = '**Idea used:** $v_C = \dfrac{1}{C}\displaystyle\int i\,dt$, and the integral of an impulse is a step.
+', solution_md = '**Answer: (D) $\dfrac{5u(t)}{C}$.**
 
-1. The impulse puts a charge of 5 C into the capacitor at $t = 0$.
-2. $v_C = \dfrac{1}{C}\displaystyle\int 5\delta(t)\,dt = \dfrac{5}{C}u(t)$: the voltage jumps to $5/C$ and stays there.
+### The idea
+An impulse of current is a whole bucket of charge poured in at one moment: here 5 coulomb. The voltage jumps up at once, and then stays, for nothing flows any more. A jump that stays = a **step**.
 
-**Answer: (D).**
+### This question
+$v = \dfrac QC = \dfrac5Cu(t)$. Option **(D)**.
+
+### Why not the others
+- **(C) $\dfrac5Ct$** is a slope: that is for a **constant** current of 5 A. The great trap.
+- **(A)** has no $C$. **(B)** subtracts a farad from a volt.
+
+```remember
+**Impulse → step → ramp**: each is the integral of the one before. *A capacitor''s voltage cannot jump*, except by an impulse of current.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2002-q1.1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '1.1', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -25782,14 +26342,22 @@ $I_2 = Y_{21}E_1 + Y_{22}E_2$
 The admittance parameters $Y_{11}$, $Y_{12}$, $Y_{21}$ and $Y_{22}$ for the network shown are
 
 ![A two port T network in a dashed box: 2 ohm in series from port 1, 2 ohm in series to port 2, and 2 ohm in the shunt arm between them; currents I1 and I2 flow into the two ports, with voltages E1 and E2](fig:q-gate2002-2-1)
-', '**Idea used:** find z-parameters of the T first, then invert.
+', '**Answer: (B) $\tfrac13$, $-\tfrac16$, $-\tfrac16$ and $\tfrac13$ mho respectively.**
 
-1. $Z_{11} = 2 + 2 = 4$, $Z_{22} = 4$, $Z_{12} = Z_{21} = 2$; $\Delta Z = 16 - 4 = 12$.
-2. $Y_{11} = Y_{22} = 4/12 = 1/3$; $Y_{12} = Y_{21} = -2/12 = -1/6$ mho.
+### The idea
+A T net is easy in $Z$: read it off. Then turn the matrix over to get $Y$.
 
-**Check:** a passive network has $Y_{12} = Y_{21}$, and for a T they are negative. Only (B) fits.
+### This question, step by step
+1. $Z_{11} = Z_{22} = 2+2 = 4$, $Z_{12} = 2$ (the common leg)
+2. Determinant: $16-4 = 12$
+3. $Y_{11} = \dfrac4{12} = \dfrac13$, $Y_{12} = -\dfrac2{12} = -\dfrac16$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+A net of resistors only has $Y_{12} = Y_{21}$, and it is equal at both ends here. (A), (C), (D) all have $Y_{12}\ne Y_{21}$. So no sum is needed.
+
+```remember
+**First the symmetry, then the numbers.** The trap is $Y_{11} = \frac14$: one may not turn over single elements.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2002-q2.1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A two port network shown in the figure is described by the following equations $I1 = Y{11}E1 + Y{12}E2$ $I2 = Y{21}E1 + Y{22}E2$ The admittance parameters...'), stem_md = 'A two port network shown in the figure is described by the following equations
@@ -25801,14 +26369,22 @@ $I_2 = Y_{21}E_1 + Y_{22}E_2$
 The admittance parameters $Y_{11}$, $Y_{12}$, $Y_{21}$ and $Y_{22}$ for the network shown are
 
 ![A two port T network in a dashed box: 2 ohm in series from port 1, 2 ohm in series to port 2, and 2 ohm in the shunt arm between them; currents I1 and I2 flow into the two ports, with voltages E1 and E2](fig:q-gate2002-2-1)
-', solution_md = '**Idea used:** find z-parameters of the T first, then invert.
+', solution_md = '**Answer: (B) $\tfrac13$, $-\tfrac16$, $-\tfrac16$ and $\tfrac13$ mho respectively.**
 
-1. $Z_{11} = 2 + 2 = 4$, $Z_{22} = 4$, $Z_{12} = Z_{21} = 2$; $\Delta Z = 16 - 4 = 12$.
-2. $Y_{11} = Y_{22} = 4/12 = 1/3$; $Y_{12} = Y_{21} = -2/12 = -1/6$ mho.
+### The idea
+A T net is easy in $Z$: read it off. Then turn the matrix over to get $Y$.
 
-**Check:** a passive network has $Y_{12} = Y_{21}$, and for a T they are negative. Only (B) fits.
+### This question, step by step
+1. $Z_{11} = Z_{22} = 2+2 = 4$, $Z_{12} = 2$ (the common leg)
+2. Determinant: $16-4 = 12$
+3. $Y_{11} = \dfrac4{12} = \dfrac13$, $Y_{12} = -\dfrac2{12} = -\dfrac16$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+A net of resistors only has $Y_{12} = Y_{21}$, and it is equal at both ends here. (A), (C), (D) all have $Y_{12}\ne Y_{21}$. So no sum is needed.
+
+```remember
+**First the symmetry, then the numbers.** The trap is $Y_{11} = \frac14$: one may not turn over single elements.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2002-q2.1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '2.1', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -25861,22 +26437,42 @@ The admittance parameters $Y_{11}$, $Y_{12}$, $Y_{21}$ and $Y_{22}$ for the netw
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 230 V, 50 Hz source feeds a load $ZL = 30\angle40°$ Ω with a capacitor C connected in parallel with it. What value of C will cause unity power factor at...', 'A 230 V, 50 Hz source feeds a load $Z_L = 30\angle40°$ Ω with a capacitor C connected in parallel with it. What value
 of C will cause unity power factor at the ac source?
-', '**Idea used:** the capacitor current must cancel the reactive (quadrature) part of the load current.
+', '**Answer: (A) 68.1 μF.**
 
-1. $I_L = 230/30 = 7.667$ A at 40° lag; reactive part $= 7.667\sin40° = 4.93$ A.
-2. $I_C = \omega CV$, so $C = \dfrac{4.93}{314.16 \times 230} = 68.2$ μF.
+### The idea
+The load takes some current that is late by 90°. The capacitor takes one that is early by 90°. Make them equal, and the source sees neither.
 
-**Answer: (A) 68.1 μF.**
+### This question, step by step
+1. Late part: $\dfrac{230}{30}\sin40° = 4.93$ A
+2. $C = \dfrac{4.93}{314\times230} = 68\ \mu$F. Option **(A)**.
+
+### Why not the others
+- **(D)**, **(C)** 10 and 100 times too small.
+- **(B) 165** $= \dfrac{1}{314\times19.3}$: takes the **series** reactance $30\sin40°$ for the capacitor. The great trap: here it stands **beside** the load.
+
+```remember
+**In parallel: compare currents, not ohms.** $C = \dfrac{\sin\phi}{\omega Z}$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2002-q2.2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 230 V, 50 Hz source feeds a load $ZL = 30\angle40°$ Ω with a capacitor C connected in parallel with it. What value of C will cause unity power factor at...'), stem_md = 'A 230 V, 50 Hz source feeds a load $Z_L = 30\angle40°$ Ω with a capacitor C connected in parallel with it. What value
 of C will cause unity power factor at the ac source?
-', solution_md = '**Idea used:** the capacitor current must cancel the reactive (quadrature) part of the load current.
+', solution_md = '**Answer: (A) 68.1 μF.**
 
-1. $I_L = 230/30 = 7.667$ A at 40° lag; reactive part $= 7.667\sin40° = 4.93$ A.
-2. $I_C = \omega CV$, so $C = \dfrac{4.93}{314.16 \times 230} = 68.2$ μF.
+### The idea
+The load takes some current that is late by 90°. The capacitor takes one that is early by 90°. Make them equal, and the source sees neither.
 
-**Answer: (A) 68.1 μF.**
+### This question, step by step
+1. Late part: $\dfrac{230}{30}\sin40° = 4.93$ A
+2. $C = \dfrac{4.93}{314\times230} = 68\ \mu$F. Option **(A)**.
+
+### Why not the others
+- **(D)**, **(C)** 10 and 100 times too small.
+- **(B) 165** $= \dfrac{1}{314\times19.3}$: takes the **series** reactance $30\sin40°$ for the capacitor. The great trap: here it stands **beside** the load.
+
+```remember
+**In parallel: compare currents, not ohms.** $C = \dfrac{\sin\phi}{\omega Z}$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2002-q2.2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '2.2', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -25901,24 +26497,44 @@ of C will cause unity power factor at the ac source?
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A first order, low pass RC filter is given with R = 50 Ω and C = 5 μF. What is the frequency at which the gain of the voltage transfer function of the...', 'A first order, low pass RC filter is given with R = 50 Ω and C = 5 μF. What is the frequency at which the gain of the
 voltage transfer function of the filter is 0.25?
-', '**Idea used:** $|H| = \dfrac{1}{\sqrt{1 + (\omega RC)^2}}$.
+', '**Answer: (C) 2.46 kHz.**
 
-1. $|H| = 0.25$ means $1 + (\omega RC)^2 = 16$, so $\omega RC = \sqrt{15} = 3.873$.
-2. $RC = 50 \times 5\times10^{-6} = 250$ μs, so $\omega = 3.873/250\times10^{-6} = 15492$ rad/s.
-3. $f = 15492/2\pi = $ **2.46 kHz**.
+### The idea
+A low-pass lets less and less through as the frequency grows. Gain 0.25 lies well beyond the corner. The formula is Pythagoras with 1 and $\omega RC$.
 
-**Answer: (C) 2.46 kHz.**
+### This question, step by step
+1. $\sqrt{1+(\omega RC)^2} = 4\Rightarrow\omega RC = \sqrt{15} = 3.87$
+2. $RC = 250\ \mu$s: $\omega = 15{,}490$
+3. $f = \dfrac{15490}{2\pi} = 2.46$ kHz. Option **(C)**.
+
+### Why not the others
+- **(A) 4.92** double, **(D)** ten times, **(B)** a fifth.
+- 15.5 kHz is ω, not $f$: the usual trap.
+
+```remember
+**Corner here: 637 Hz.** Gain ¼ → about 4 times the corner: 2.5 kHz. Good enough to choose.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2002-q2.3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A first order, low pass RC filter is given with R = 50 Ω and C = 5 μF. What is the frequency at which the gain of the voltage transfer function of the...'), stem_md = 'A first order, low pass RC filter is given with R = 50 Ω and C = 5 μF. What is the frequency at which the gain of the
 voltage transfer function of the filter is 0.25?
-', solution_md = '**Idea used:** $|H| = \dfrac{1}{\sqrt{1 + (\omega RC)^2}}$.
+', solution_md = '**Answer: (C) 2.46 kHz.**
 
-1. $|H| = 0.25$ means $1 + (\omega RC)^2 = 16$, so $\omega RC = \sqrt{15} = 3.873$.
-2. $RC = 50 \times 5\times10^{-6} = 250$ μs, so $\omega = 3.873/250\times10^{-6} = 15492$ rad/s.
-3. $f = 15492/2\pi = $ **2.46 kHz**.
+### The idea
+A low-pass lets less and less through as the frequency grows. Gain 0.25 lies well beyond the corner. The formula is Pythagoras with 1 and $\omega RC$.
 
-**Answer: (C) 2.46 kHz.**
+### This question, step by step
+1. $\sqrt{1+(\omega RC)^2} = 4\Rightarrow\omega RC = \sqrt{15} = 3.87$
+2. $RC = 250\ \mu$s: $\omega = 15{,}490$
+3. $f = \dfrac{15490}{2\pi} = 2.46$ kHz. Option **(C)**.
+
+### Why not the others
+- **(A) 4.92** double, **(D)** ten times, **(B)** a fifth.
+- 15.5 kHz is ω, not $f$: the usual trap.
+
+```remember
+**Corner here: 637 Hz.** Gain ¼ → about 4 times the corner: 2.5 kHz. Good enough to choose.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2002-q2.3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '2.3', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -25942,29 +26558,49 @@ voltage transfer function of the filter is 0.25?
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A series R-L-C circuit has R = 50 Ω, L = 100 μH and C = 1 μF. The lower half power frequency of the circuit is', 'A series R-L-C circuit has R = 50 Ω, L = 100 μH and C = 1 μF. The lower half power frequency of the circuit is
-', '**Idea used:** $\omega_1 = -\dfrac{R}{2L} + \sqrt{\left(\dfrac{R}{2L}\right)^2 + \omega_0^2}$.
+', '**Answer: (B) 3.055 kHz.**
 
-1. $\omega_0^2 = \dfrac{1}{LC} = \dfrac{1}{10^{-4} \times 10^{-6}} = 10^{10}$.
-2. $\dfrac{R}{2L} = \dfrac{50}{2\times10^{-4}} = 2.5\times10^5$.
-3. $\omega_1 = -2.5\times10^5 + \sqrt{6.25\times10^{10} + 10^{10}} = -250000 + 269258 = 19258$ rad/s.
-4. $f_1 = 19258/2\pi = 3.06$ kHz, i.e. **3.055 kHz** (option B).
+### The idea
+A flat, wide resonance: the two half-power points lie far from the middle. The rule *middle ± half the bandwidth* does not work here. The exact one:
 
-**Note:** the Q here is low (0.2), so the simple $f_0 \pm BW/2$ rule does not work.
+```formula
+$$\omega_1 = -\frac{R}{2L}+\sqrt{\left(\frac{R}{2L}\right)^2+\frac{1}{LC}}$$
+```
 
-**Answer: (B).**
+### This question, step by step
+1. $\dfrac{R}{2L} = 2.5\times10^5$, $\dfrac{1}{LC} = 10^{10}$
+2. $\omega_1 = 10^5(-2.5+\sqrt{7.25}) = 0.193\times10^5$
+3. $f = \dfrac{19260}{2\pi} = 3.06$ kHz. Option **(B)**.
+
+### Why not the others
+**(A)** ten times. With $f_0 - \frac{BW}2 = 15.9-39.8$ one would get a **negative** frequency: the great trap.
+
+```remember
+**Quick:** at low Q the lower point is nearly $\dfrac{1}{2\pi RC} = 3.18$ kHz.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2002-q2.4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A series R-L-C circuit has R = 50 Ω, L = 100 μH and C = 1 μF. The lower half power frequency of the circuit is'), stem_md = 'A series R-L-C circuit has R = 50 Ω, L = 100 μH and C = 1 μF. The lower half power frequency of the circuit is
-', solution_md = '**Idea used:** $\omega_1 = -\dfrac{R}{2L} + \sqrt{\left(\dfrac{R}{2L}\right)^2 + \omega_0^2}$.
+', solution_md = '**Answer: (B) 3.055 kHz.**
 
-1. $\omega_0^2 = \dfrac{1}{LC} = \dfrac{1}{10^{-4} \times 10^{-6}} = 10^{10}$.
-2. $\dfrac{R}{2L} = \dfrac{50}{2\times10^{-4}} = 2.5\times10^5$.
-3. $\omega_1 = -2.5\times10^5 + \sqrt{6.25\times10^{10} + 10^{10}} = -250000 + 269258 = 19258$ rad/s.
-4. $f_1 = 19258/2\pi = 3.06$ kHz, i.e. **3.055 kHz** (option B).
+### The idea
+A flat, wide resonance: the two half-power points lie far from the middle. The rule *middle ± half the bandwidth* does not work here. The exact one:
 
-**Note:** the Q here is low (0.2), so the simple $f_0 \pm BW/2$ rule does not work.
+```formula
+$$\omega_1 = -\frac{R}{2L}+\sqrt{\left(\frac{R}{2L}\right)^2+\frac{1}{LC}}$$
+```
 
-**Answer: (B).**
+### This question, step by step
+1. $\dfrac{R}{2L} = 2.5\times10^5$, $\dfrac{1}{LC} = 10^{10}$
+2. $\omega_1 = 10^5(-2.5+\sqrt{7.25}) = 0.193\times10^5$
+3. $f = \dfrac{19260}{2\pi} = 3.06$ kHz. Option **(B)**.
+
+### Why not the others
+**(A)** ten times. With $f_0 - \frac{BW}2 = 15.9-39.8$ one would get a **negative** frequency: the great trap.
+
+```remember
+**Quick:** at low Q the lower point is nearly $\dfrac{1}{2\pi RC} = 3.18$ kHz.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2002-q2.4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '2.4', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -26157,26 +26793,46 @@ the no load current drawn by the motor from the supply
 completely discharged prior to applying the pulse, the peak value of the capacitor voltage is
 
 ![An 11 V pulse of 10 microseconds applied through a 1 kilo-ohm series resistor to a 10 kilo-ohm resistor and an 11 nF capacitor, both connected across the output](fig:q-gate2002-2-8)
-', '**Idea used:** replace the source, 1 kΩ and 10 kΩ by their Thevenin equivalent across the capacitor.
+', '**Answer: (C) 6.32 V.**
 
-1. $V_{th} = 11 \times \dfrac{10}{11} = 10$ V; $R_{th} = 1 \parallel 10 = 0.909$ kΩ.
-2. $\tau = 0.909\text{ kΩ} \times 11\text{ nF} = 10$ μs, exactly the pulse width.
-3. At the end of the pulse: $v_C = 10(1 - e^{-1}) = 10 \times 0.632 = $ **6.32 V** (the peak, as it falls after that).
+### The idea
+The capacitor sees not the bare 11 V, but the source **with** its divider. So first Thevenin, then the charging curve.
 
-**Answer: (C) 6.32 V.**
+### This question, step by step
+1. $11\times\dfrac{10}{11} = 10$ V, $1\parallel10 = 0.909$ kΩ
+2. $\tau = 0.909\times11 = 10\ \mu$s: just the length of the pulse
+3. $10\times0.632 = 6.32$ V. Option **(C)**.
+
+### Why not the others
+- **(A) 11 V** full. **(B)** half.
+- With $\tau = 1\text{ k}\times11\text{ nF} = 11\ \mu$s one gets 6.6: the trap, not offered.
+
+```remember
+**11 V, 11 nF, 10 k with 1 k**: the numbers are made to fit after Thevenin. **0.632 after one τ.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2002-q2.8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An 11 V pulse of 10 μs duration is applied to the circuit shown in the figure. Assuming that the capacitor is completely discharged prior to applying the...'), stem_md = 'An 11 V pulse of 10 μs duration is applied to the circuit shown in the figure. Assuming that the capacitor is
 completely discharged prior to applying the pulse, the peak value of the capacitor voltage is
 
 ![An 11 V pulse of 10 microseconds applied through a 1 kilo-ohm series resistor to a 10 kilo-ohm resistor and an 11 nF capacitor, both connected across the output](fig:q-gate2002-2-8)
-', solution_md = '**Idea used:** replace the source, 1 kΩ and 10 kΩ by their Thevenin equivalent across the capacitor.
+', solution_md = '**Answer: (C) 6.32 V.**
 
-1. $V_{th} = 11 \times \dfrac{10}{11} = 10$ V; $R_{th} = 1 \parallel 10 = 0.909$ kΩ.
-2. $\tau = 0.909\text{ kΩ} \times 11\text{ nF} = 10$ μs, exactly the pulse width.
-3. At the end of the pulse: $v_C = 10(1 - e^{-1}) = 10 \times 0.632 = $ **6.32 V** (the peak, as it falls after that).
+### The idea
+The capacitor sees not the bare 11 V, but the source **with** its divider. So first Thevenin, then the charging curve.
 
-**Answer: (C) 6.32 V.**
+### This question, step by step
+1. $11\times\dfrac{10}{11} = 10$ V, $1\parallel10 = 0.909$ kΩ
+2. $\tau = 0.909\times11 = 10\ \mu$s: just the length of the pulse
+3. $10\times0.632 = 6.32$ V. Option **(C)**.
+
+### Why not the others
+- **(A) 11 V** full. **(B)** half.
+- With $\tau = 1\text{ k}\times11\text{ nF} = 11\ \mu$s one gets 6.6: the trap, not offered.
+
+```remember
+**11 V, 11 nF, 10 k with 1 k**: the numbers are made to fit after Thevenin. **0.632 after one τ.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2002-q2.8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '2.8', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -26303,24 +26959,44 @@ of the input sine wave is
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A source $\sin\omega t$ (50 Hz) is switched at $t = t0$ onto a series circuit of 5 Ω and 0.01 H. A value of $t0$ which results in a transient free response is', 'A source $\sin\omega t$ (50 Hz) is switched at $t = t_0$ onto a series circuit of 5 Ω and 0.01 H. A value of $t_0$ which
 results in a transient free response is
-', '**Idea used:** there is no transient if the switch closes at the moment the steady-state current would pass through zero (the inductor starts at zero current).
+', '**Answer: (B) 1.78 ms.**
 
-1. The current lags the voltage by $\phi = \tan^{-1}\dfrac{\omega L}{R} = \tan^{-1}\dfrac{3.14}{5} = 32.1°$.
-2. Steady current $\propto \sin(\omega t - \phi)$ is zero at $\omega t = \phi$.
-3. $t_0 = \dfrac{32.1}{360} \times 20\text{ ms} = $ **1.78 ms**.
+### The idea
+A transient comes only to fill the gap between what **is** and what **should be**. The coil has zero current. If the steady current also passes zero at just this moment, there is no gap: no transient. (The paper means *transient-free*.)
 
-**Answer: (B).**
+### This question, step by step
+1. The current lags by $\tan^{-1}\dfrac{3.14}{5} = 32.1°$
+2. So its zero comes 32.1° after that of the voltage
+3. $\dfrac{32.1}{360}\times20 = 1.78$ ms. Option **(B)**.
+
+### Why not the others
+- **(A) 0 ms** is the zero of the **voltage**. The great trap.
+- **(C)**, **(D)** other angles.
+
+```remember
+**Switch at the zero of the current, not of the voltage.** 50 Hz: 1 ms = 18°.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2002-q2.12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A source $\sin\omega t$ (50 Hz) is switched at $t = t0$ onto a series circuit of 5 Ω and 0.01 H. A value of $t0$ which results in a transient free response is'), stem_md = 'A source $\sin\omega t$ (50 Hz) is switched at $t = t_0$ onto a series circuit of 5 Ω and 0.01 H. A value of $t_0$ which
 results in a transient free response is
-', solution_md = '**Idea used:** there is no transient if the switch closes at the moment the steady-state current would pass through zero (the inductor starts at zero current).
+', solution_md = '**Answer: (B) 1.78 ms.**
 
-1. The current lags the voltage by $\phi = \tan^{-1}\dfrac{\omega L}{R} = \tan^{-1}\dfrac{3.14}{5} = 32.1°$.
-2. Steady current $\propto \sin(\omega t - \phi)$ is zero at $\omega t = \phi$.
-3. $t_0 = \dfrac{32.1}{360} \times 20\text{ ms} = $ **1.78 ms**.
+### The idea
+A transient comes only to fill the gap between what **is** and what **should be**. The coil has zero current. If the steady current also passes zero at just this moment, there is no gap: no transient. (The paper means *transient-free*.)
 
-**Answer: (B).**
+### This question, step by step
+1. The current lags by $\tan^{-1}\dfrac{3.14}{5} = 32.1°$
+2. So its zero comes 32.1° after that of the voltage
+3. $\dfrac{32.1}{360}\times20 = 1.78$ ms. Option **(B)**.
+
+### Why not the others
+- **(A) 0 ms** is the zero of the **voltage**. The great trap.
+- **(C)**, **(D)** other angles.
+
+```remember
+**Switch at the zero of the current, not of the voltage.** 50 Hz: 1 ms = 18°.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2002-q2.12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '2.12', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -26947,33 +27623,45 @@ where $\omega = 2\pi \times 50$ rad/s. The power dissipated in the load resistor
     VALUES (subj, tid, 'In the circuit shown in the figure, it is found that the input ac voltage ($vi$) and current $i$ are in phase. The coupling coefficient is $K =...', 'In the circuit shown in the figure, it is found that the input ac voltage ($v_i$) and current $i$ are in phase. The coupling coefficient is $K = \dfrac{M}{\sqrt{L_1L_2}}$, where $M$ is the mutual inductance between the two coils. The value of $K$ and the dot polarity of the coil P-Q are
 
 ![A series circuit: −j12 ohm capacitor, 10 ohm, coil L1 of j8 ohm with its dot at the left end, then coil L2 of j8 ohm between P and Q. K couples the two coils](fig:q-gate2002-2-11)
-', '**Idea used:** voltage and current in phase means that the total reactance is zero. In a series circuit the mutual reactance appears twice: $\pm 2\omega M$.
+', '**Answer: (C) $K = 0.25$ and dot at Q.**
 
-1. Without coupling: $8 + 8 - 12 = +4$ Ω. It is still inductive.
-2. To bring it to zero, the coupling must **subtract**: $4 - 2\omega M = 0$, so $\omega M = 2$ Ω.
-3. $\omega\sqrt{L_1L_2} = \sqrt{8 \times 8} = 8$ Ω.
-4. $K = \dfrac{2}{8} = 0.25$.
-5. Minus sign: the current must enter one coil at its dot and leave the other at its dot. It enters $L_1$ at the dot (left end). So it must leave $L_2$ at the dot. It leaves at Q, so the dot is at Q.
+### The idea
+Voltage and current in step: total reactance zero. Without the coupling $8+8-12 = +4$ is left. The coupling must take this 4 away: the coils must **fight**.
 
-**Trap:** writing $\omega M$ once instead of $2\omega M$ gives $K = 0.5$, option (D).
+### This question, step by step
+1. $2\omega M = 4\Rightarrow\omega M = 2$
+2. $K = \dfrac{2}{8} = 0.25$
+3. Fighting: the current goes in at the first dot, so it must go **out** at the second: dot at Q. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(D) 0.5** forgets that $M$ counts twice. The great trap.
+- **(A)** helping coils: 20 − 12, worse.
+
+```remember
+**Series: ±2M, not ±M.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2002-q2.11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown in the figure, it is found that the input ac voltage ($vi$) and current $i$ are in phase. The coupling coefficient is $K =...'), stem_md = 'In the circuit shown in the figure, it is found that the input ac voltage ($v_i$) and current $i$ are in phase. The coupling coefficient is $K = \dfrac{M}{\sqrt{L_1L_2}}$, where $M$ is the mutual inductance between the two coils. The value of $K$ and the dot polarity of the coil P-Q are
 
 ![A series circuit: −j12 ohm capacitor, 10 ohm, coil L1 of j8 ohm with its dot at the left end, then coil L2 of j8 ohm between P and Q. K couples the two coils](fig:q-gate2002-2-11)
-', solution_md = '**Idea used:** voltage and current in phase means that the total reactance is zero. In a series circuit the mutual reactance appears twice: $\pm 2\omega M$.
+', solution_md = '**Answer: (C) $K = 0.25$ and dot at Q.**
 
-1. Without coupling: $8 + 8 - 12 = +4$ Ω. It is still inductive.
-2. To bring it to zero, the coupling must **subtract**: $4 - 2\omega M = 0$, so $\omega M = 2$ Ω.
-3. $\omega\sqrt{L_1L_2} = \sqrt{8 \times 8} = 8$ Ω.
-4. $K = \dfrac{2}{8} = 0.25$.
-5. Minus sign: the current must enter one coil at its dot and leave the other at its dot. It enters $L_1$ at the dot (left end). So it must leave $L_2$ at the dot. It leaves at Q, so the dot is at Q.
+### The idea
+Voltage and current in step: total reactance zero. Without the coupling $8+8-12 = +4$ is left. The coupling must take this 4 away: the coils must **fight**.
 
-**Trap:** writing $\omega M$ once instead of $2\omega M$ gives $K = 0.5$, option (D).
+### This question, step by step
+1. $2\omega M = 4\Rightarrow\omega M = 2$
+2. $K = \dfrac{2}{8} = 0.25$
+3. Fighting: the current goes in at the first dot, so it must go **out** at the second: dot at Q. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(D) 0.5** forgets that $M$ counts twice. The great trap.
+- **(A)** helping coils: 20 − 12, worse.
+
+```remember
+**Series: ±2M, not ±M.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2002-q2.11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '2.11', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -27245,31 +27933,41 @@ where $\omega = 2\pi \times 50$ rad/s. The power dissipated in the load resistor
     VALUES (subj, tid, 'In the circuit shown in the figure, the switch is closed at time $t = 0$. The steady state value of the voltage $vc$ is', 'In the circuit shown in the figure, the switch is closed at time $t = 0$. The steady state value of the voltage $v_c$ is
 
 ![A 10 V battery, a switch closing at t = 0, 1 mH and 1 ohm in series, then 1 mH in parallel with 5 microfarad, then 1 ohm in parallel with 5 microfarad. v_c is the voltage across the last capacitor](fig:q-gate2002-2-24)
-', '**Idea used:** with a dc source, in the steady state an inductor is a **short circuit** and a capacitor is an **open circuit**.
+', '**Answer: (C) 5 V.**
 
-1. Replace both 1 mH coils by wires. Remove both capacitors.
-2. What is left: 10 V, 1 Ω and 1 Ω in series.
-3. Current: $\dfrac{10}{1 + 1} = 5$ A.
-4. $v_c$ is the voltage across the lower 1 Ω: $5 \times 1 = 5$ V.
+### The idea
+The picture frightens with four L and C. But the question asks only for the **steady state** on DC. Coils: wires. Capacitors: gaps. Left are two resistors.
 
-**Trap:** do not try to solve the transient. The question asks only for the final value, so the values 1 mH and 5 μF are not needed.
+### This question
+10 V over $1+1\ \Omega$: 5 V on the lower. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(B) 10 V** forgets the first 1 Ω. The trap.
+- **(A) 0** the first moment. **(D)** no.
+
+```remember
+**Read what is asked.** Steady state: strike out L and C, done in ten seconds.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2002-q2.24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown in the figure, the switch is closed at time $t = 0$. The steady state value of the voltage $vc$ is'), stem_md = 'In the circuit shown in the figure, the switch is closed at time $t = 0$. The steady state value of the voltage $v_c$ is
 
 ![A 10 V battery, a switch closing at t = 0, 1 mH and 1 ohm in series, then 1 mH in parallel with 5 microfarad, then 1 ohm in parallel with 5 microfarad. v_c is the voltage across the last capacitor](fig:q-gate2002-2-24)
-', solution_md = '**Idea used:** with a dc source, in the steady state an inductor is a **short circuit** and a capacitor is an **open circuit**.
+', solution_md = '**Answer: (C) 5 V.**
 
-1. Replace both 1 mH coils by wires. Remove both capacitors.
-2. What is left: 10 V, 1 Ω and 1 Ω in series.
-3. Current: $\dfrac{10}{1 + 1} = 5$ A.
-4. $v_c$ is the voltage across the lower 1 Ω: $5 \times 1 = 5$ V.
+### The idea
+The picture frightens with four L and C. But the question asks only for the **steady state** on DC. Coils: wires. Capacitors: gaps. Left are two resistors.
 
-**Trap:** do not try to solve the transient. The question asks only for the final value, so the values 1 mH and 5 μF are not needed.
+### This question
+10 V over $1+1\ \Omega$: 5 V on the lower. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(B) 10 V** forgets the first 1 Ω. The trap.
+- **(A) 0** the first moment. **(D)** no.
+
+```remember
+**Read what is asked.** Steady state: strike out L and C, done in ten seconds.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2002-q2.24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '2.24', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -28511,29 +29209,43 @@ $C_x$ in pF is
     VALUES (subj, tid, 'Two ac sources feed a common variable resistive load $RL$. The left source is $110\angle0°$ V with a series impedance $(6 + j8)$ Ω; the right source is...', 'Two ac sources feed a common variable resistive load $R_L$. The left source is $110\angle0°$ V with a series
 impedance $(6 + j8)$ Ω; the right source is $90\angle0°$ V with a series impedance $(6 + j8)$ Ω. Under the maximum
 power transfer condition, the power absorbed by the load resistance $R_L$ is
-', '**Idea used:** find the Thevenin equivalent at $R_L$; a pure resistor gets maximum power when $R_L = |Z_{th}|$.
+', '**Answer: (D) 625 W.**
 
-1. Two equal branches in parallel: $V_{th} = \dfrac{110 + 90}{2} = 100$ V; $Z_{th} = \dfrac{6 + j8}{2} = 3 + j4$ Ω, $|Z_{th}| = 5$ Ω.
-2. $R_L = 5$ Ω: $|I| = \dfrac{100}{|3 + 5 + j4|} = \dfrac{100}{\sqrt{80}} = 11.18$ A.
-3. $P = 11.18^2 \times 5 = 125 \times 5 = $ **625 W**.
+### The idea
+Two equal branches side by side: the voltage is the **average**, the impedance the **half**. And as the load is a pure resistor, it should equal the **size** of the impedance.
 
-**Trap:** using $R_L = 3$ Ω (conjugate matching, not allowed for a pure resistor) gives a different value.
+### This question, step by step
+1. $V = \dfrac{110+90}{2} = 100$ V, $Z = 3+j4$, size 5
+2. $R_L = 5$: $I = \dfrac{100}{|8+j4|} = \dfrac{100}{\sqrt{80}}$
+3. $P = \dfrac{10000}{80}\times5 = 625$ W. Option **(D)**.
 
-**Answer: (D) 625 W.**
+### Why not the others
+$\dfrac{V^2}{4R} = \dfrac{10000}{12} = 833$ W is for a load with $-j4$ in it: the great trap, not offered. **(B)** is double the right one.
+
+```remember
+**Only R free → $R = |Z|$. R and X free → $Z^*$.** With $|Z|$ the simple formula $\frac{V^2}{4R}$ does not hold.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Two ac sources feed a common variable resistive load $RL$. The left source is $110\angle0°$ V with a series impedance $(6 + j8)$ Ω; the right source is...'), stem_md = 'Two ac sources feed a common variable resistive load $R_L$. The left source is $110\angle0°$ V with a series
 impedance $(6 + j8)$ Ω; the right source is $90\angle0°$ V with a series impedance $(6 + j8)$ Ω. Under the maximum
 power transfer condition, the power absorbed by the load resistance $R_L$ is
-', solution_md = '**Idea used:** find the Thevenin equivalent at $R_L$; a pure resistor gets maximum power when $R_L = |Z_{th}|$.
+', solution_md = '**Answer: (D) 625 W.**
 
-1. Two equal branches in parallel: $V_{th} = \dfrac{110 + 90}{2} = 100$ V; $Z_{th} = \dfrac{6 + j8}{2} = 3 + j4$ Ω, $|Z_{th}| = 5$ Ω.
-2. $R_L = 5$ Ω: $|I| = \dfrac{100}{|3 + 5 + j4|} = \dfrac{100}{\sqrt{80}} = 11.18$ A.
-3. $P = 11.18^2 \times 5 = 125 \times 5 = $ **625 W**.
+### The idea
+Two equal branches side by side: the voltage is the **average**, the impedance the **half**. And as the load is a pure resistor, it should equal the **size** of the impedance.
 
-**Trap:** using $R_L = 3$ Ω (conjugate matching, not allowed for a pure resistor) gives a different value.
+### This question, step by step
+1. $V = \dfrac{110+90}{2} = 100$ V, $Z = 3+j4$, size 5
+2. $R_L = 5$: $I = \dfrac{100}{|8+j4|} = \dfrac{100}{\sqrt{80}}$
+3. $P = \dfrac{10000}{80}\times5 = 625$ W. Option **(D)**.
 
-**Answer: (D) 625 W.**
+### Why not the others
+$\dfrac{V^2}{4R} = \dfrac{10000}{12} = 833$ W is for a load with $-j4$ in it: the great trap, not offered. **(B)** is double the right one.
+
+```remember
+**Only R free → $R = |Z|$. R and X free → $Z^*$.** With $|Z|$ the simple formula $\frac{V^2}{4R}$ does not hold.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '33', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -28559,25 +29271,45 @@ power transfer condition, the power absorbed by the load resistance $R_L$ is
     VALUES (subj, tid, 'A balanced delta connected load of $(8 + j6)$ Ω per phase is connected to 400 V, 50 Hz, 3-phase supply lines. If the input power factor is to be improved to...', 'A balanced delta connected load of $(8 + j6)$ Ω per phase is connected to 400 V, 50 Hz, 3-phase supply lines. If the
 input power factor is to be improved to 0.9 by connecting a bank of star connected capacitors, the required kVAR of
 the bank is
-', '**Idea used:** kVAR needed $= P(\tan\phi_1 - \tan\phi_2)$.
+', '**Answer: (B) 10.2.**
 
-1. Phase current $= 400/10 = 40$ A; $P = 3 \times 40^2 \times 8 = 38.4$ kW; $Q = 3 \times 40^2 \times 6 = 28.8$ kVAR.
-2. At pf 0.9: $Q = 38.4 \times \tan(25.84°) = 38.4 \times 0.484 = 18.6$ kVAR.
-3. Bank $= 28.8 - 18.6 = $ **10.2 kVAR** (how the bank is connected does not change the kVAR needed).
+### The idea
+Not to unity, only to 0.9. So the bank must give only the **difference** between the old and the new reactive power. The active power stays.
 
-**Answer: (B) 10.2.**
+### This question, step by step
+1. $\dfrac{400}{10} = 40$ A per phase: $P = 3\times1600\times8 = 38.4$ kW, $Q = 28.8$ kVAR
+2. At 0.9: $38.4\times0.484 = 18.6$ kVAR
+3. $28.8-18.6 = 10.2$. Option **(B)**.
+
+### Why not the others
+- **(C) 28.8** corrects to unity. The great trap.
+- **(D) 38.4** is the kW. **(A)** $= \frac{38.4}{0.9}$, the new kVA.
+
+```remember
+**$Q_C = P(\tan\phi_1-\tan\phi_2)$.** How the bank is connected does not matter for its kVAR.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A balanced delta connected load of $(8 + j6)$ Ω per phase is connected to 400 V, 50 Hz, 3-phase supply lines. If the input power factor is to be improved to...'), stem_md = 'A balanced delta connected load of $(8 + j6)$ Ω per phase is connected to 400 V, 50 Hz, 3-phase supply lines. If the
 input power factor is to be improved to 0.9 by connecting a bank of star connected capacitors, the required kVAR of
 the bank is
-', solution_md = '**Idea used:** kVAR needed $= P(\tan\phi_1 - \tan\phi_2)$.
+', solution_md = '**Answer: (B) 10.2.**
 
-1. Phase current $= 400/10 = 40$ A; $P = 3 \times 40^2 \times 8 = 38.4$ kW; $Q = 3 \times 40^2 \times 6 = 28.8$ kVAR.
-2. At pf 0.9: $Q = 38.4 \times \tan(25.84°) = 38.4 \times 0.484 = 18.6$ kVAR.
-3. Bank $= 28.8 - 18.6 = $ **10.2 kVAR** (how the bank is connected does not change the kVAR needed).
+### The idea
+Not to unity, only to 0.9. So the bank must give only the **difference** between the old and the new reactive power. The active power stays.
 
-**Answer: (B) 10.2.**
+### This question, step by step
+1. $\dfrac{400}{10} = 40$ A per phase: $P = 3\times1600\times8 = 38.4$ kW, $Q = 28.8$ kVAR
+2. At 0.9: $38.4\times0.484 = 18.6$ kVAR
+3. $28.8-18.6 = 10.2$. Option **(B)**.
+
+### Why not the others
+- **(C) 28.8** corrects to unity. The great trap.
+- **(D) 38.4** is the kW. **(A)** $= \frac{38.4}{0.9}$, the new kVA.
+
+```remember
+**$Q_C = P(\tan\phi_1-\tan\phi_2)$.** How the bank is connected does not matter for its kVAR.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '35', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -30705,37 +31437,43 @@ speed of the motor is
     VALUES (subj, tid, 'In the circuit of the figure, the magnitudes of $VL$ and $VC$ are twice that of $VR$. The inductance of the coil is (Take 50 Hz.)', 'In the circuit of the figure, the magnitudes of $V_L$ and $V_C$ are twice that of $V_R$. The inductance of the coil is (Take 50 Hz.)
 
 ![A source of 5 V at angle 0 in series with R = 5 ohm, a capacitor C with voltage V_C and a coil L with voltage V_L](fig:q-gate2003-q31)
-', '**Idea used:** in a series circuit $V_L$ and $V_C$ point in opposite directions. When they are equal, they cancel, and the circuit is in **resonance**.
+', '**Answer: (C) 31.8 mH.**
 
-1. $V_L = V_C$, so the whole source voltage is across R: $V_R = 5$ V.
-2. Current: $I = \dfrac{5}{5} = 1$ A.
-3. $V_L = 2V_R = 10$ V.
-4. $X_L = \dfrac{10}{1} = 10$ Ω.
-5. $L = \dfrac{X_L}{2\pi f} = \dfrac{10}{314} = 0.0318$ H $= 31.8$ mH.
+### The idea
+Coil and capacitor have equal voltages, and they point against each other. So they cancel, and the whole 5 V stands on the resistor. That is resonance.
 
-**Without a calculator:** $\dfrac{1}{314} = 3.18\times10^{-3}$ is worth remembering. Multiply by 10.
+### This question, step by step
+1. $V_R = 5$ V, $I = 1$ A
+2. $V_L = 10$ V, so $X_L = 10\ \Omega$
+3. $L = \dfrac{10}{314} = 31.8$ mH. Option **(C)**.
 
-**Trap:** do not add the voltages as numbers (5 = V + 2V + 2V). They are phasors.
+### Why not the others
+**(B) 5.30 H**, **(D) 1.32 H**: henries would give thousands of ohms. The trap: to split 5 V as 1 + 2 + 2 (then $V_R = 1$ V). The size of $X_L$ stays 10 even so, for it is twice $R$!
 
-**Answer: (C).**
+```remember
+$\dfrac{1}{314} = 3.18\times10^{-3}$: worth knowing. **$V_L = 2V_R$ → $X_L = 2R$**, one line.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit of the figure, the magnitudes of $VL$ and $VC$ are twice that of $VR$. The inductance of the coil is (Take 50 Hz.)'), stem_md = 'In the circuit of the figure, the magnitudes of $V_L$ and $V_C$ are twice that of $V_R$. The inductance of the coil is (Take 50 Hz.)
 
 ![A source of 5 V at angle 0 in series with R = 5 ohm, a capacitor C with voltage V_C and a coil L with voltage V_L](fig:q-gate2003-q31)
-', solution_md = '**Idea used:** in a series circuit $V_L$ and $V_C$ point in opposite directions. When they are equal, they cancel, and the circuit is in **resonance**.
+', solution_md = '**Answer: (C) 31.8 mH.**
 
-1. $V_L = V_C$, so the whole source voltage is across R: $V_R = 5$ V.
-2. Current: $I = \dfrac{5}{5} = 1$ A.
-3. $V_L = 2V_R = 10$ V.
-4. $X_L = \dfrac{10}{1} = 10$ Ω.
-5. $L = \dfrac{X_L}{2\pi f} = \dfrac{10}{314} = 0.0318$ H $= 31.8$ mH.
+### The idea
+Coil and capacitor have equal voltages, and they point against each other. So they cancel, and the whole 5 V stands on the resistor. That is resonance.
 
-**Without a calculator:** $\dfrac{1}{314} = 3.18\times10^{-3}$ is worth remembering. Multiply by 10.
+### This question, step by step
+1. $V_R = 5$ V, $I = 1$ A
+2. $V_L = 10$ V, so $X_L = 10\ \Omega$
+3. $L = \dfrac{10}{314} = 31.8$ mH. Option **(C)**.
 
-**Trap:** do not add the voltages as numbers (5 = V + 2V + 2V). They are phasors.
+### Why not the others
+**(B) 5.30 H**, **(D) 1.32 H**: henries would give thousands of ohms. The trap: to split 5 V as 1 + 2 + 2 (then $V_R = 1$ V). The size of $X_L$ stays 10 even so, for it is twice $R$!
 
-**Answer: (C).**
+```remember
+$\dfrac{1}{314} = 3.18\times10^{-3}$: worth knowing. **$V_L = 2V_R$ → $X_L = 2R$**, one line.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '31', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -30786,41 +31524,45 @@ speed of the motor is
     VALUES (subj, tid, 'In the figure, the potential difference between points P and Q is', 'In the figure, the potential difference between points P and Q is
 
 ![P and Q are joined through a 2 A source (arrow from P to Q). From P, 2 ohm goes to the middle top node and 8 ohm to the middle bottom node. From Q, 4 ohm goes to the middle top node and 6 ohm to the middle bottom node. A 10 V source is between the two middle nodes, positive at the top](fig:q-gate2003-q32)
-', '**Idea used:** take the bottom of the 10 V source as 0 V. Then the top middle node is at 10 V, and P and Q each need only **one** KCL equation.
+', '**Answer: (C) $V_P - V_Q = -6$ V.**
 
-1. At P (2 A leaves through the current source): $\dfrac{V_P - 10}{2} + \dfrac{V_P}{8} + 2 = 0$.
-2. Multiply by 8: $4V_P - 40 + V_P + 16 = 0$.
-3. $5V_P = 24$, so $V_P = 4.8$ V.
-4. At Q (2 A enters): $\dfrac{V_Q - 10}{4} + \dfrac{V_Q}{6} - 2 = 0$.
-5. Multiply by 12: $3V_Q - 30 + 2V_Q - 24 = 0$.
-6. $5V_Q = 54$, so $V_Q = 10.8$ V.
-7. $V_P - V_Q = 4.8 - 10.8 = -6$ V.
+### The idea
+The top node is held at 10 V by the source. So P and Q each have only one equation. The 2 A source carries water from P to Q: P sinks, Q rises.
 
-**Second way (superposition):** the 10 V source alone gives $V_P = 8$ V and $V_Q = 6$ V. The 2 A alone gives $V_P = -2 \times (2 \parallel 8) = -3.2$ V and $V_Q = +2 \times (4 \parallel 6) = 4.8$ V. Totals: 4.8 V and 10.8 V. The same.
+### This question, step by step
+1. P: $\dfrac{V_P-10}{2}+\dfrac{V_P}{8}+2 = 0\Rightarrow V_P = 4.8$ V
+2. Q: $\dfrac{V_Q-10}{4}+\dfrac{V_Q}{6}-2 = 0\Rightarrow V_Q = 10.8$ V
+3. Difference: $-6$ V. Option **(C)**.
 
-**Trap:** the current source takes current **out of** P, so P goes down and Q goes up. The difference is negative.
+### Why not the others
+- $+6$ V comes when the 2 A run the other way in the head. The great trap.
+- 2 V is the difference **without** the current source ($8-6$).
 
-**Answer: (C).**
+```remember
+**See it in two pictures:** source alone 8 and 6. The 2 A alone: $-3.2$ and $+4.8$. Add.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the figure, the potential difference between points P and Q is'), stem_md = 'In the figure, the potential difference between points P and Q is
 
 ![P and Q are joined through a 2 A source (arrow from P to Q). From P, 2 ohm goes to the middle top node and 8 ohm to the middle bottom node. From Q, 4 ohm goes to the middle top node and 6 ohm to the middle bottom node. A 10 V source is between the two middle nodes, positive at the top](fig:q-gate2003-q32)
-', solution_md = '**Idea used:** take the bottom of the 10 V source as 0 V. Then the top middle node is at 10 V, and P and Q each need only **one** KCL equation.
+', solution_md = '**Answer: (C) $V_P - V_Q = -6$ V.**
 
-1. At P (2 A leaves through the current source): $\dfrac{V_P - 10}{2} + \dfrac{V_P}{8} + 2 = 0$.
-2. Multiply by 8: $4V_P - 40 + V_P + 16 = 0$.
-3. $5V_P = 24$, so $V_P = 4.8$ V.
-4. At Q (2 A enters): $\dfrac{V_Q - 10}{4} + \dfrac{V_Q}{6} - 2 = 0$.
-5. Multiply by 12: $3V_Q - 30 + 2V_Q - 24 = 0$.
-6. $5V_Q = 54$, so $V_Q = 10.8$ V.
-7. $V_P - V_Q = 4.8 - 10.8 = -6$ V.
+### The idea
+The top node is held at 10 V by the source. So P and Q each have only one equation. The 2 A source carries water from P to Q: P sinks, Q rises.
 
-**Second way (superposition):** the 10 V source alone gives $V_P = 8$ V and $V_Q = 6$ V. The 2 A alone gives $V_P = -2 \times (2 \parallel 8) = -3.2$ V and $V_Q = +2 \times (4 \parallel 6) = 4.8$ V. Totals: 4.8 V and 10.8 V. The same.
+### This question, step by step
+1. P: $\dfrac{V_P-10}{2}+\dfrac{V_P}{8}+2 = 0\Rightarrow V_P = 4.8$ V
+2. Q: $\dfrac{V_Q-10}{4}+\dfrac{V_Q}{6}-2 = 0\Rightarrow V_Q = 10.8$ V
+3. Difference: $-6$ V. Option **(C)**.
 
-**Trap:** the current source takes current **out of** P, so P goes down and Q goes up. The difference is negative.
+### Why not the others
+- $+6$ V comes when the 2 A run the other way in the head. The great trap.
+- 2 V is the difference **without** the current source ($8-6$).
 
-**Answer: (C).**
+```remember
+**See it in two pictures:** source alone 8 and 6. The 2 A alone: $-3.2$ and $+4.8$. Add.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '32', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -30887,35 +31629,45 @@ speed of the motor is
     VALUES (subj, tid, 'In the figure, the value of R is', 'In the figure, the value of R is
 
 ![A 100 V source delivers 10 A into the left node and a 40 V source delivers 5 A into the right node. R joins the two nodes at the top. 14 ohm goes from the left node to the middle node, 1 ohm from the middle node to the right node, and 2 ohm from the middle node to the bottom wire](fig:q-gate2003-q34)
-', '**Idea used:** both sources send their current back through the bottom wire. The only way down is the 2 Ω. So its current is known at once.
+', '**Answer: (D) 12 Ω.**
 
-1. Current in the 2 Ω: $10 + 5 = 15$ A.
-2. Voltage of the middle node: $15 \times 2 = 30$ V.
-3. Current in the 14 Ω: $\dfrac{100 - 30}{14} = 5$ A.
-4. The 100 V source gives 10 A, so the current in R is $10 - 5 = 5$ A.
-5. Voltage across R: $100 - 40 = 60$ V.
-6. $R = \dfrac{60}{5} = 12$ Ω.
+### The idea
+Both currents, 10 A and 5 A, must return to their sources, and there is only one way down: the 2 Ω. So its current is known without any equation.
 
-**Quick check at the right node:** 5 A comes through R and 5 A from the 40 V source, together 10 A. The current in the 1 Ω is $\dfrac{40 - 30}{1} = 10$ A. Correct.
+### This question, step by step
+1. 2 Ω: 15 A, so the middle stands at 30 V
+2. 14 Ω: $\dfrac{100-30}{14} = 5$ A
+3. The rest of the 10 A goes through R: 5 A
+4. $R = \dfrac{100-40}{5} = 12\ \Omega$. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+They would give 6, 3.3 and 2.5 A in R, and then the left node would not get rid of its 10 A. The trap: to begin with mesh equations and three unknowns.
+
+```remember
+**Look for the narrow gate** where all currents must pass. Start there.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the figure, the value of R is'), stem_md = 'In the figure, the value of R is
 
 ![A 100 V source delivers 10 A into the left node and a 40 V source delivers 5 A into the right node. R joins the two nodes at the top. 14 ohm goes from the left node to the middle node, 1 ohm from the middle node to the right node, and 2 ohm from the middle node to the bottom wire](fig:q-gate2003-q34)
-', solution_md = '**Idea used:** both sources send their current back through the bottom wire. The only way down is the 2 Ω. So its current is known at once.
+', solution_md = '**Answer: (D) 12 Ω.**
 
-1. Current in the 2 Ω: $10 + 5 = 15$ A.
-2. Voltage of the middle node: $15 \times 2 = 30$ V.
-3. Current in the 14 Ω: $\dfrac{100 - 30}{14} = 5$ A.
-4. The 100 V source gives 10 A, so the current in R is $10 - 5 = 5$ A.
-5. Voltage across R: $100 - 40 = 60$ V.
-6. $R = \dfrac{60}{5} = 12$ Ω.
+### The idea
+Both currents, 10 A and 5 A, must return to their sources, and there is only one way down: the 2 Ω. So its current is known without any equation.
 
-**Quick check at the right node:** 5 A comes through R and 5 A from the 40 V source, together 10 A. The current in the 1 Ω is $\dfrac{40 - 30}{1} = 10$ A. Correct.
+### This question, step by step
+1. 2 Ω: 15 A, so the middle stands at 30 V
+2. 14 Ω: $\dfrac{100-30}{14} = 5$ A
+3. The rest of the 10 A goes through R: 5 A
+4. $R = \dfrac{100-40}{5} = 12\ \Omega$. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+They would give 6, 3.3 and 2.5 A in R, and then the left node would not get rid of its 10 A. The trap: to begin with mesh equations and three unknowns.
+
+```remember
+**Look for the narrow gate** where all currents must pass. Start there.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '34', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -30985,33 +31737,43 @@ speed of the motor is
     VALUES (subj, tid, 'In the circuit shown in the figure, the switch S is closed at time $t = 0$. The voltage across the inductance at $t = 0^+$ is', 'In the circuit shown in the figure, the switch S is closed at time $t = 0$. The voltage across the inductance at $t = 0^+$ is
 
 ![A 10 V source, switch S and 3 ohm in series feed three parallel branches: 4 F in series with 4 ohm, 4 ohm, and 4 H](fig:q-gate2003-q36)
-', '**Idea used:** at $t = 0^+$ an uncharged capacitor acts like a **short circuit** (its voltage is still 0). An inductor with no current acts like an **open circuit** (its current is still 0).
+', '**Answer: (B) 4 V.**
 
-1. Before closing, nothing is energised: capacitor voltage 0, inductor current 0.
-2. At $0^+$: the 4 F is a wire and the 4 H is open.
-3. What is left: 3 Ω in series with $4 \parallel 4 = 2$ Ω.
-4. Voltage across the parallel part: $10 \times \dfrac{2}{3 + 2} = 4$ V.
-5. The inductor is across this part, so $v_L(0^+) = 4$ V.
+### The idea
+First moment, all empty: the capacitor is a **wire** (0 V), the coil a **gap** (0 A).
 
-**Trap:** "open circuit" means no **current** in the inductor. Its voltage is not zero; it takes whatever voltage is there.
+### This question, step by step
+1. Left: 3 Ω, and behind it $4\parallel4 = 2\ \Omega$
+2. $10\times\dfrac25 = 4$ V. The coil lies beside: 4 V. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- Zero would be the great trap: *gap, so nothing there*. A gap has no **current**. The voltage can be anything.
+- **(D) 8**, **(A) 2**, **(C)** slips.
+
+```remember
+**Gap: no current. Wire: no voltage.** The values 4 F and 4 H play no part in the first moment.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2003-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown in the figure, the switch S is closed at time $t = 0$. The voltage across the inductance at $t = 0^+$ is'), stem_md = 'In the circuit shown in the figure, the switch S is closed at time $t = 0$. The voltage across the inductance at $t = 0^+$ is
 
 ![A 10 V source, switch S and 3 ohm in series feed three parallel branches: 4 F in series with 4 ohm, 4 ohm, and 4 H](fig:q-gate2003-q36)
-', solution_md = '**Idea used:** at $t = 0^+$ an uncharged capacitor acts like a **short circuit** (its voltage is still 0). An inductor with no current acts like an **open circuit** (its current is still 0).
+', solution_md = '**Answer: (B) 4 V.**
 
-1. Before closing, nothing is energised: capacitor voltage 0, inductor current 0.
-2. At $0^+$: the 4 F is a wire and the 4 H is open.
-3. What is left: 3 Ω in series with $4 \parallel 4 = 2$ Ω.
-4. Voltage across the parallel part: $10 \times \dfrac{2}{3 + 2} = 4$ V.
-5. The inductor is across this part, so $v_L(0^+) = 4$ V.
+### The idea
+First moment, all empty: the capacitor is a **wire** (0 V), the coil a **gap** (0 A).
 
-**Trap:** "open circuit" means no **current** in the inductor. Its voltage is not zero; it takes whatever voltage is there.
+### This question, step by step
+1. Left: 3 Ω, and behind it $4\parallel4 = 2\ \Omega$
+2. $10\times\dfrac25 = 4$ V. The coil lies beside: 4 V. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- Zero would be the great trap: *gap, so nothing there*. A gap has no **current**. The voltage can be anything.
+- **(D) 8**, **(A) 2**, **(C)** slips.
+
+```remember
+**Gap: no current. Wire: no voltage.** The values 4 F and 4 H play no part in the first moment.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2003-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '36', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -31079,33 +31841,45 @@ speed of the motor is
     VALUES (subj, tid, 'The h-parameters for a two-port network are defined by $\begin{bmatrix} E1 \\ I2 \end{bmatrix} = \begin{bmatrix} h{11} & h{12} \\ h{21} & h{22}...', 'The h-parameters for a two-port network are defined by $\begin{bmatrix} E_1 \\ I_2 \end{bmatrix} = \begin{bmatrix} h_{11} & h_{12} \\ h_{21} & h_{22} \end{bmatrix}\begin{bmatrix} I_1 \\ E_2 \end{bmatrix}$. For the two-port network shown in the figure, the value of $h_{12}$ is given by
 
 ![From port 1: 4 ohm in series, 2 ohm across, 2 ohm in series, 4 ohm across, 2 ohm in series to port 2](fig:q-gate2003-q37)
-', '**Idea used:** $h_{12} = \dfrac{E_1}{E_2}$ with $I_1 = 0$. So leave port 1 open, put $E_2$ on port 2, and use the voltage divider twice.
+', '**Answer: (D) 0.25.**
 
-1. Port 1 is open: no current in the left 4 Ω, so $E_1$ is the voltage across the left shunt 2 Ω.
-2. Seen from the 4 Ω shunt, the left side is $2 + 2 = 4$ Ω. In parallel with the 4 Ω it is $4 \parallel 4 = 2$ Ω.
-3. Voltage at that node: $E_2 \times \dfrac{2}{2 + 2} = \dfrac{E_2}{2}$.
-4. Voltage across the left 2 Ω: $\dfrac{E_2}{2} \times \dfrac{2}{2 + 2} = \dfrac{E_2}{4}$.
-5. $h_{12} = \dfrac{1}{4} = 0.25$.
+### The idea
+$h_{12} = \dfrac{E_1}{E_2}$ with port 1 **open**. So put voltage on port 2 and see how much arrives at port 1. A ladder walked backwards.
 
-**Trap:** the 4 Ω at port 1 carries no current, so it drops no voltage. Do not include it in the divider.
+### This question, step by step
+1. Left part seen from the 4 Ω: $2+2 = 4$, with the 4 Ω: 2 Ω
+2. Half of $E_2$ stands there (2 Ω against 2 Ω)
+3. Of this again half on the left 2 Ω: a quarter. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(A) 0.125** halves a third time, for the 4 Ω at port 1. The great trap: no current there, no drop.
+- **(B)**, **(C)** no.
+
+```remember
+**h: index 1 → port 2 shorted. Index 2 → port 1 open.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The h-parameters for a two-port network are defined by $\begin{bmatrix} E1 \\ I2 \end{bmatrix} = \begin{bmatrix} h{11} & h{12} \\ h{21} & h{22}...'), stem_md = 'The h-parameters for a two-port network are defined by $\begin{bmatrix} E_1 \\ I_2 \end{bmatrix} = \begin{bmatrix} h_{11} & h_{12} \\ h_{21} & h_{22} \end{bmatrix}\begin{bmatrix} I_1 \\ E_2 \end{bmatrix}$. For the two-port network shown in the figure, the value of $h_{12}$ is given by
 
 ![From port 1: 4 ohm in series, 2 ohm across, 2 ohm in series, 4 ohm across, 2 ohm in series to port 2](fig:q-gate2003-q37)
-', solution_md = '**Idea used:** $h_{12} = \dfrac{E_1}{E_2}$ with $I_1 = 0$. So leave port 1 open, put $E_2$ on port 2, and use the voltage divider twice.
+', solution_md = '**Answer: (D) 0.25.**
 
-1. Port 1 is open: no current in the left 4 Ω, so $E_1$ is the voltage across the left shunt 2 Ω.
-2. Seen from the 4 Ω shunt, the left side is $2 + 2 = 4$ Ω. In parallel with the 4 Ω it is $4 \parallel 4 = 2$ Ω.
-3. Voltage at that node: $E_2 \times \dfrac{2}{2 + 2} = \dfrac{E_2}{2}$.
-4. Voltage across the left 2 Ω: $\dfrac{E_2}{2} \times \dfrac{2}{2 + 2} = \dfrac{E_2}{4}$.
-5. $h_{12} = \dfrac{1}{4} = 0.25$.
+### The idea
+$h_{12} = \dfrac{E_1}{E_2}$ with port 1 **open**. So put voltage on port 2 and see how much arrives at port 1. A ladder walked backwards.
 
-**Trap:** the 4 Ω at port 1 carries no current, so it drops no voltage. Do not include it in the divider.
+### This question, step by step
+1. Left part seen from the 4 Ω: $2+2 = 4$, with the 4 Ω: 2 Ω
+2. Half of $E_2$ stands there (2 Ω against 2 Ω)
+3. Of this again half on the left 2 Ω: a quarter. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(A) 0.125** halves a third time, for the 4 Ω at port 1. The great trap: no current there, no drop.
+- **(B)**, **(C)** no.
+
+```remember
+**h: index 1 → port 2 shorted. Index 2 → port 1 open.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '37', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -32381,33 +33155,45 @@ Group II:
     VALUES (subj, tid, 'The value of Z in the figure which is most appropriate to cause parallel resonance at 500 Hz is', 'The value of Z in the figure which is most appropriate to cause parallel resonance at 500 Hz is
 
 ![A sinusoidal source feeds a 5 ohm resistor in series with a 2 H inductor in parallel with an element Z](fig:q-gate2004-1)
-', '**Idea used:** an inductor resonates with a **capacitor** when $\omega^2 LC = 1$.
+', '**Answer: (D) 0.05 μF.**
 
-1. $\omega = 2\pi \times 500 = 3141.6$ rad/s, so $\omega^2 = 9.87\times10^6$.
-2. $C = \dfrac{1}{\omega^2 L} = \dfrac{1}{9.87\times10^6 \times 2} = 5.07\times10^{-8}$ F.
-3. That is about **0.05 μF**.
+### The idea
+A coil needs a **capacitor** as a partner. And the partner must have the same reactance at 500 Hz.
 
-**Trap:** an inductor (option A) cannot resonate with another inductor.
+### This question, step by step
+1. $\omega^2 = (3142)^2\approx10^7$
+2. $C = \dfrac{1}{\omega^2L} = \dfrac{1}{10^7\times2} = 0.05\ \mu$F. Option **(D)**.
 
-**Without a calculator:** $(2\pi \times 500)^2 \approx 10^7$; $C \approx 1/(2\times10^7) = 0.05$ μF.
+### Why not the others
+- **(A)** a coil with a coil: never.
+- **(C) 2.0 µF**: the number 2 copied from 2 H. The trap.
+- **(B)** much too large: it would resonate at 6 Hz.
 
-**Answer: (D) 0.05 μF.**
+```remember
+**500 Hz → ω² = 10⁷.** Large L, small C. The 5 Ω in front does not matter for it.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The value of Z in the figure which is most appropriate to cause parallel resonance at 500 Hz is'), stem_md = 'The value of Z in the figure which is most appropriate to cause parallel resonance at 500 Hz is
 
 ![A sinusoidal source feeds a 5 ohm resistor in series with a 2 H inductor in parallel with an element Z](fig:q-gate2004-1)
-', solution_md = '**Idea used:** an inductor resonates with a **capacitor** when $\omega^2 LC = 1$.
+', solution_md = '**Answer: (D) 0.05 μF.**
 
-1. $\omega = 2\pi \times 500 = 3141.6$ rad/s, so $\omega^2 = 9.87\times10^6$.
-2. $C = \dfrac{1}{\omega^2 L} = \dfrac{1}{9.87\times10^6 \times 2} = 5.07\times10^{-8}$ F.
-3. That is about **0.05 μF**.
+### The idea
+A coil needs a **capacitor** as a partner. And the partner must have the same reactance at 500 Hz.
 
-**Trap:** an inductor (option A) cannot resonate with another inductor.
+### This question, step by step
+1. $\omega^2 = (3142)^2\approx10^7$
+2. $C = \dfrac{1}{\omega^2L} = \dfrac{1}{10^7\times2} = 0.05\ \mu$F. Option **(D)**.
 
-**Without a calculator:** $(2\pi \times 500)^2 \approx 10^7$; $C \approx 1/(2\times10^7) = 0.05$ μF.
+### Why not the others
+- **(A)** a coil with a coil: never.
+- **(C) 2.0 µF**: the number 2 copied from 2 H. The trap.
+- **(B)** much too large: it would resonate at 6 Hz.
 
-**Answer: (D) 0.05 μF.**
+```remember
+**500 Hz → ω² = 10⁷.** Large L, small C. The 5 Ω in front does not matter for it.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '1', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -32487,27 +33273,39 @@ $C = \dfrac{\varepsilon_0 A}{d_1/\varepsilon_{r1} + d_2/\varepsilon_{r2}}$.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Total instantaneous power supplied by a 3-phase ac supply to a balanced R-L load is', 'Total instantaneous power supplied by a 3-phase ac supply to a balanced R-L load is
-', '**Idea used:** each phase''s power has a constant part plus a part at $2\omega$.
+', '**Answer: (B) constant.**
 
-1. Phase power $= VI\cos\phi - VI\cos(2\omega t - \phi + \theta_k)$, where the three $\theta_k$ are 120° apart.
-2. The three $2\omega$ terms are equal in size and 120° (in fact 240°) apart, so they add to zero.
-3. Total $= 3VI\cos\phi$, a **constant**.
+### The idea
+One phase alone gives power in bursts, 100 times a second. Three phases take turns: when one is weak, the others are strong. The sum is perfectly **even**.
 
-**Also remember:** this is why 3-phase motors give smooth torque, while single-phase power pulsates at twice the supply frequency.
+### This question
+Option **(B)**: $3VI\cos\phi$ at every moment.
 
-**Answer: (B) constant.**
+### Why not the others
+- **(D) pulsating, average not zero**: one single phase. The great trap.
+- **(C)** a pure coil in one phase. **(A)** no, the R eats.
+
+```remember
+**That is why three-phase motors run so smoothly** and single-phase ones hum and tremble. With an *unbalanced* load it pulsates again.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Total instantaneous power supplied by a 3-phase ac supply to a balanced R-L load is'), stem_md = 'Total instantaneous power supplied by a 3-phase ac supply to a balanced R-L load is
-', solution_md = '**Idea used:** each phase''s power has a constant part plus a part at $2\omega$.
+', solution_md = '**Answer: (B) constant.**
 
-1. Phase power $= VI\cos\phi - VI\cos(2\omega t - \phi + \theta_k)$, where the three $\theta_k$ are 120° apart.
-2. The three $2\omega$ terms are equal in size and 120° (in fact 240°) apart, so they add to zero.
-3. Total $= 3VI\cos\phi$, a **constant**.
+### The idea
+One phase alone gives power in bursts, 100 times a second. Three phases take turns: when one is weak, the others are strong. The sum is perfectly **even**.
 
-**Also remember:** this is why 3-phase motors give smooth torque, while single-phase power pulsates at twice the supply frequency.
+### This question
+Option **(B)**: $3VI\cos\phi$ at every moment.
 
-**Answer: (B) constant.**
+### Why not the others
+- **(D) pulsating, average not zero**: one single phase. The great trap.
+- **(C)** a pure coil in one phase. **(A)** no, the R eats.
+
+```remember
+**That is why three-phase motors run so smoothly** and single-phase ones hum and tremble. With an *unbalanced* load it pulsates again.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '4', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -33479,28 +34277,44 @@ or in the saturation region (ON state). In the ON state, for the BJT
 $Y_C = 0 + j0.3$ respectively. The value of $I$ as a phasor when the voltage $E$ across the elements is $10\angle0°$ V is
 
 ![A current source I feeds three elements Y_R, Y_L and Y_C in parallel; E is the voltage across them](fig:q-gate2004-34)
-', '**Idea used:** admittances in parallel add, and $I = YE$.
+', '**Answer: (D) $5 - j12$.**
 
-1. $Y = 0.5 - j1.5 + j0.3 = 0.5 - j1.2$ S.
-2. $I = 10 \times (0.5 - j1.2) = $ **$5 - j12$** A.
+### The idea
+Admittance = how willingly it conducts. Side by side the willingness simply **adds**. Then $I = YE$.
 
-**Trap:** adding $j1.5$ and $j0.3$ with the same sign gives $5 - j18$ (option B).
+### This question, step by step
+1. $Y = 0.5-j1.5+j0.3 = 0.5-j1.2$
+2. × 10: $5-j12$ A. Option **(D)**.
 
-**Answer: (D) $5 - j12$.**
+### Why not the others
+- **(B) $5-j18$** adds 1.5 and 0.3. The great trap: coil and capacitor work against each other.
+- **(A)**, **(C)** no.
+
+```remember
+**In admittance the signs are turned:** coil $-j$, capacitor $+j$. 5-12-13: the current is 13 A.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the figure, the admittance values of the elements in siemens are $YR = 0.5 + j0$, $YL = 0 - j1.5$ and $YC = 0 + j0.3$ respectively. The value of $I$ as a...'), stem_md = 'In the figure, the admittance values of the elements in siemens are $Y_R = 0.5 + j0$, $Y_L = 0 - j1.5$ and
 $Y_C = 0 + j0.3$ respectively. The value of $I$ as a phasor when the voltage $E$ across the elements is $10\angle0°$ V is
 
 ![A current source I feeds three elements Y_R, Y_L and Y_C in parallel; E is the voltage across them](fig:q-gate2004-34)
-', solution_md = '**Idea used:** admittances in parallel add, and $I = YE$.
+', solution_md = '**Answer: (D) $5 - j12$.**
 
-1. $Y = 0.5 - j1.5 + j0.3 = 0.5 - j1.2$ S.
-2. $I = 10 \times (0.5 - j1.2) = $ **$5 - j12$** A.
+### The idea
+Admittance = how willingly it conducts. Side by side the willingness simply **adds**. Then $I = YE$.
 
-**Trap:** adding $j1.5$ and $j0.3$ with the same sign gives $5 - j18$ (option B).
+### This question, step by step
+1. $Y = 0.5-j1.5+j0.3 = 0.5-j1.2$
+2. × 10: $5-j12$ A. Option **(D)**.
 
-**Answer: (D) $5 - j12$.**
+### Why not the others
+- **(B) $5-j18$** adds 1.5 and 0.3. The great trap: coil and capacitor work against each other.
+- **(A)**, **(C)** no.
+
+```remember
+**In admittance the signs are turned:** coil $-j$, capacitor $+j$. 5-12-13: the current is 13 A.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '34', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -33529,32 +34343,46 @@ $Y_C = 0 + j0.3$ respectively. The value of $I$ as a phasor when the voltage $E$
 switch S is closed will be
 
 ![A 100 V dc source, a switch S, a 2 ohm resistor and a 0.5 F capacitor in series; the capacitor''s positive plate faces the source''s positive terminal, so its voltage opposes the source](fig:q-gate2004-36)
-', '**Idea used:** in an RC circuit charged from a dc source, $i(t) = \dfrac{V - V_0}{R}\,e^{-t/RC}$.
+', '**Answer: (A) 14.7 A.**
 
-1. Initial capacitor voltage $V_0 = Q/C = 10/0.5 = 20$ V.
-2. Current at $t = 0^+$ $= (100 - 20)/2 = 40$ A.
-3. Time constant $RC = 2 \times 0.5 = 1$ s.
-4. At $t = 1$ s: $i = 40e^{-1} = 40 \times 0.368 = $ **14.7 A**.
+### The idea
+The capacitor already has some voltage, and it pushes against the source. So only the **difference** drives the current. And this current dies away with $RC$.
 
-**Trap:** 40 A (option C) is the current at the instant of closing, not after 1 s.
+### This question, step by step
+1. $V_0 = \dfrac{10}{0.5} = 20$ V
+2. First current: $\dfrac{100-20}{2} = 40$ A
+3. $\tau = 1$ s. After 1 s: $40\times0.368 = 14.7$ A. Option **(A)**.
 
-**Answer: (A) 14.7 A.**
+### Why not the others
+- **(C) 40** is the first moment. The trap.
+- **(B) 18.5** $= 50\times0.37$: forgets the charge. **(D) 50** the same without the time.
+
+```remember
+**In a series RC the current always falls**, from (difference ÷ R) to zero.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the figure, the capacitor initially has a charge of 10 coulomb. The current in the circuit one second after the switch S is closed will be'), stem_md = 'In the figure, the capacitor initially has a charge of 10 coulomb. The current in the circuit one second after the
 switch S is closed will be
 
 ![A 100 V dc source, a switch S, a 2 ohm resistor and a 0.5 F capacitor in series; the capacitor''s positive plate faces the source''s positive terminal, so its voltage opposes the source](fig:q-gate2004-36)
-', solution_md = '**Idea used:** in an RC circuit charged from a dc source, $i(t) = \dfrac{V - V_0}{R}\,e^{-t/RC}$.
+', solution_md = '**Answer: (A) 14.7 A.**
 
-1. Initial capacitor voltage $V_0 = Q/C = 10/0.5 = 20$ V.
-2. Current at $t = 0^+$ $= (100 - 20)/2 = 40$ A.
-3. Time constant $RC = 2 \times 0.5 = 1$ s.
-4. At $t = 1$ s: $i = 40e^{-1} = 40 \times 0.368 = $ **14.7 A**.
+### The idea
+The capacitor already has some voltage, and it pushes against the source. So only the **difference** drives the current. And this current dies away with $RC$.
 
-**Trap:** 40 A (option C) is the current at the instant of closing, not after 1 s.
+### This question, step by step
+1. $V_0 = \dfrac{10}{0.5} = 20$ V
+2. First current: $\dfrac{100-20}{2} = 40$ A
+3. $\tau = 1$ s. After 1 s: $40\times0.368 = 14.7$ A. Option **(A)**.
 
-**Answer: (A) 14.7 A.**
+### Why not the others
+- **(C) 40** is the first moment. The trap.
+- **(B) 18.5** $= 50\times0.37$: forgets the charge. **(D) 50** the same without the time.
+
+```remember
+**In a series RC the current always falls**, from (difference ÷ R) to zero.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '36', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -33581,26 +34409,42 @@ switch S is closed will be
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The Z matrix of a 2-port network is given by $\begin{bmatrix} 0.9 & 0.2 \\ 0.2 & 0.6 \end{bmatrix}$. The element $Y{22}$ of the corresponding Y matrix of...', 'The Z matrix of a 2-port network is given by $\begin{bmatrix} 0.9 & 0.2 \\ 0.2 & 0.6 \end{bmatrix}$.
 The element $Y_{22}$ of the corresponding Y matrix of the same network is given by
-', '**Idea used:** $[Y] = [Z]^{-1}$, so $Y_{22} = Z_{11}/\Delta Z$.
+', '**Answer: (D) 1.8.**
 
-1. $\Delta Z = 0.9 \times 0.6 - 0.2 \times 0.2 = 0.54 - 0.04 = 0.5$.
-2. $Y_{22} = 0.9/0.5 = $ **1.8**.
+### The idea
+$Y$ is the inverse of $Z$. In the inverse of a 2×2 matrix the two on the diagonal **change places**.
 
-**Trap:** $Y_{22} = Z_{22}/\Delta Z = 1.2$ (option A) uses the wrong element; in the inverse the diagonal elements swap.
+### This question, step by step
+1. Determinant: $0.54-0.04 = 0.5$
+2. $Y_{22} = \dfrac{Z_{11}}{0.5} = \dfrac{0.9}{0.5} = 1.8$. Option **(D)**.
 
-**Answer: (D) 1.8.**
+### Why not the others
+- **(A) 1.2** $= \dfrac{0.6}{0.5}$: the wrong one of the two. The great trap.
+- **(C) −0.4** is $Y_{12}$. **(B)** the same without sign.
+
+```remember
+**Exchange, minus, divide.** $\frac{1}{0.6} = 1.67$ would be the slip of turning over a single element.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The Z matrix of a 2-port network is given by $\begin{bmatrix} 0.9 & 0.2 \\ 0.2 & 0.6 \end{bmatrix}$. The element $Y{22}$ of the corresponding Y matrix of...'), stem_md = 'The Z matrix of a 2-port network is given by $\begin{bmatrix} 0.9 & 0.2 \\ 0.2 & 0.6 \end{bmatrix}$.
 The element $Y_{22}$ of the corresponding Y matrix of the same network is given by
-', solution_md = '**Idea used:** $[Y] = [Z]^{-1}$, so $Y_{22} = Z_{11}/\Delta Z$.
+', solution_md = '**Answer: (D) 1.8.**
 
-1. $\Delta Z = 0.9 \times 0.6 - 0.2 \times 0.2 = 0.54 - 0.04 = 0.5$.
-2. $Y_{22} = 0.9/0.5 = $ **1.8**.
+### The idea
+$Y$ is the inverse of $Z$. In the inverse of a 2×2 matrix the two on the diagonal **change places**.
 
-**Trap:** $Y_{22} = Z_{22}/\Delta Z = 1.2$ (option A) uses the wrong element; in the inverse the diagonal elements swap.
+### This question, step by step
+1. Determinant: $0.54-0.04 = 0.5$
+2. $Y_{22} = \dfrac{Z_{11}}{0.5} = \dfrac{0.9}{0.5} = 1.8$. Option **(D)**.
 
-**Answer: (D) 1.8.**
+### Why not the others
+- **(A) 1.2** $= \dfrac{0.6}{0.5}$: the wrong one of the two. The great trap.
+- **(C) −0.4** is $Y_{12}$. **(B)** the same without sign.
+
+```remember
+**Exchange, minus, divide.** $\frac{1}{0.6} = 1.67$ would be the slip of turning over a single element.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '38', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -34317,32 +35161,48 @@ lagging, the magnitude of the line to line sending end voltage should be
 of 1.0 pu on the system base is to be connected to a bus having voltage $V_t$ in the existing power system. This
 existing power system can be represented by Thevenin''s voltage $E_{th} = 0.9\angle0°$ pu in series with Thevenin''s
 impedance $Z_{th} = 0.25\angle90°$ pu. The magnitude of the bus voltage $V_t$ of the system in pu will be
-', '**Idea used:** the generator and the Thevenin source form one loop; find the current, then $V_t = E_{th} + jX_{th}I$.
+', '**Answer: (B) 0.973.**
 
-1. $I = \dfrac{E_g - E_{th}}{j(1.0 + 0.25)} = \dfrac{0.312 + j0.70}{j1.25} = 0.56 - j0.2496$ pu.
-2. $jX_{th}I = j0.25(0.56 - j0.2496) = 0.0624 + j0.14$.
-3. $V_t = 0.9 + 0.0624 + j0.14 = 0.9624 + j0.14$.
-4. $|V_t| = \sqrt{0.9262 + 0.0196} = \sqrt{0.9458} = $ **0.973 pu**.
+### The idea
+Two sources push through two reactances in a row: $1.0$ and $0.25$. The bus lies between them, much nearer to the old system. So its voltage is nearly 0.9, drawn a bit toward the generator. It is a voltage divider with complex numbers.
 
-**Trap:** stopping at the real part gives 0.962 (close to option C).
+### This question, step by step
+1. $V_t = \dfrac{0.25E_g+1.0E_{th}}{1.25} = 0.2E_g+0.8E_{th}$
+2. $= 0.2(1.212+j0.7)+0.72 = 0.962+j0.14$
+3. Size: $\sqrt{0.962^2+0.14^2} = 0.973$. Option **(B)**.
 
-**Answer: (B) 0.973.**
+### Why not the others
+- **(C) 0.963** is only the real part. The great trap.
+- **(D) 0.900** is the voltage before.
+- **(A)** a slip.
+
+```remember
+**Weights crosswise:** each source counts with the **other** one''s reactance.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A new generator having $Eg = 1.4\angle30°$ pu [equivalent to $(1.212 + j0.70)$ pu] and synchronous reactance $Xs$ of 1.0 pu on the system base is to be...'), stem_md = 'A new generator having $E_g = 1.4\angle30°$ pu [equivalent to $(1.212 + j0.70)$ pu] and synchronous reactance $X_s$
 of 1.0 pu on the system base is to be connected to a bus having voltage $V_t$ in the existing power system. This
 existing power system can be represented by Thevenin''s voltage $E_{th} = 0.9\angle0°$ pu in series with Thevenin''s
 impedance $Z_{th} = 0.25\angle90°$ pu. The magnitude of the bus voltage $V_t$ of the system in pu will be
-', solution_md = '**Idea used:** the generator and the Thevenin source form one loop; find the current, then $V_t = E_{th} + jX_{th}I$.
+', solution_md = '**Answer: (B) 0.973.**
 
-1. $I = \dfrac{E_g - E_{th}}{j(1.0 + 0.25)} = \dfrac{0.312 + j0.70}{j1.25} = 0.56 - j0.2496$ pu.
-2. $jX_{th}I = j0.25(0.56 - j0.2496) = 0.0624 + j0.14$.
-3. $V_t = 0.9 + 0.0624 + j0.14 = 0.9624 + j0.14$.
-4. $|V_t| = \sqrt{0.9262 + 0.0196} = \sqrt{0.9458} = $ **0.973 pu**.
+### The idea
+Two sources push through two reactances in a row: $1.0$ and $0.25$. The bus lies between them, much nearer to the old system. So its voltage is nearly 0.9, drawn a bit toward the generator. It is a voltage divider with complex numbers.
 
-**Trap:** stopping at the real part gives 0.962 (close to option C).
+### This question, step by step
+1. $V_t = \dfrac{0.25E_g+1.0E_{th}}{1.25} = 0.2E_g+0.8E_{th}$
+2. $= 0.2(1.212+j0.7)+0.72 = 0.962+j0.14$
+3. Size: $\sqrt{0.962^2+0.14^2} = 0.973$. Option **(B)**.
 
-**Answer: (B) 0.973.**
+### Why not the others
+- **(C) 0.963** is only the real part. The great trap.
+- **(D) 0.900** is the voltage before.
+- **(A)** a slip.
+
+```remember
+**Weights crosswise:** each source counts with the **other** one''s reactance.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '55', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -36356,27 +37216,45 @@ So the output has narrow pulses at the 2nd and 4th clock pulses: waveform (b).
     VALUES (subj, tid, 'For the two port network shown in the figure the Z-matrix is given by', 'For the two port network shown in the figure the Z-matrix is given by
 
 ![Two-port network: Z1 is a shunt element across port 1, and Z2 is a series element from the top of port 1 to the top of port 2; currents I1 and I2 flow into the ports](fig:q-gate2005-3)
-', '**Idea used:** $Z_{11} = V_1/I_1$ and $Z_{21} = V_2/I_1$ with port 2 open; $Z_{22}$, $Z_{12}$ with port 1 open.
+', '**Answer: (D) $\begin{bmatrix} Z_1 & Z_1 \\ Z_1 & Z_1 + Z_2 \end{bmatrix}$.**
 
-1. Port 2 open: no current in $Z_2$, so $V_1 = I_1Z_1$ and $V_2 = V_1$. So $Z_{11} = Z_1$, $Z_{21} = Z_1$.
-2. Port 1 open: $I_2$ flows through $Z_2$ and then $Z_1$. $V_2 = I_2(Z_1 + Z_2)$, $V_1 = I_2Z_1$. So $Z_{22} = Z_1 + Z_2$, $Z_{12} = Z_1$.
+### The idea
+Stand at one port, leave the other open, and ask: through what does my current go?
 
-**Check:** a passive network is reciprocal, so $Z_{12} = Z_{21}$. Options (A) and (D) pass this; only (D) has $Z_{11} = Z_1$ and $Z_{22} = Z_1 + Z_2$.
+### This question, step by step
+1. Port 1: only $Z_1$ (behind $Z_2$ it is open): $Z_{11} = Z_1$
+2. Port 2: through $Z_2$ and $Z_1$: $Z_{22} = Z_1+Z_2$
+3. Common to both ways: $Z_1$: $Z_{12} = Z_{21} = Z_1$. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(C)** takes $Z_2$ as the common one. The great trap.
+- **(A)** puts the sum beside the diagonal. **(B)** is not symmetric.
+
+```remember
+**Z: diagonal = the whole way, beside = the common piece.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the two port network shown in the figure the Z-matrix is given by'), stem_md = 'For the two port network shown in the figure the Z-matrix is given by
 
 ![Two-port network: Z1 is a shunt element across port 1, and Z2 is a series element from the top of port 1 to the top of port 2; currents I1 and I2 flow into the ports](fig:q-gate2005-3)
-', solution_md = '**Idea used:** $Z_{11} = V_1/I_1$ and $Z_{21} = V_2/I_1$ with port 2 open; $Z_{22}$, $Z_{12}$ with port 1 open.
+', solution_md = '**Answer: (D) $\begin{bmatrix} Z_1 & Z_1 \\ Z_1 & Z_1 + Z_2 \end{bmatrix}$.**
 
-1. Port 2 open: no current in $Z_2$, so $V_1 = I_1Z_1$ and $V_2 = V_1$. So $Z_{11} = Z_1$, $Z_{21} = Z_1$.
-2. Port 1 open: $I_2$ flows through $Z_2$ and then $Z_1$. $V_2 = I_2(Z_1 + Z_2)$, $V_1 = I_2Z_1$. So $Z_{22} = Z_1 + Z_2$, $Z_{12} = Z_1$.
+### The idea
+Stand at one port, leave the other open, and ask: through what does my current go?
 
-**Check:** a passive network is reciprocal, so $Z_{12} = Z_{21}$. Options (A) and (D) pass this; only (D) has $Z_{11} = Z_1$ and $Z_{22} = Z_1 + Z_2$.
+### This question, step by step
+1. Port 1: only $Z_1$ (behind $Z_2$ it is open): $Z_{11} = Z_1$
+2. Port 2: through $Z_2$ and $Z_1$: $Z_{22} = Z_1+Z_2$
+3. Common to both ways: $Z_1$: $Z_{12} = Z_{21} = Z_1$. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(C)** takes $Z_2$ as the common one. The great trap.
+- **(A)** puts the sum beside the diagonal. **(B)** is not symmetric.
+
+```remember
+**Z: diagonal = the whole way, beside = the common piece.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -37823,29 +38701,45 @@ Bridge → line voltage. Half-wave (star point) → phase voltage. Then ask: r.m
     VALUES (subj, tid, 'A series RL circuit is fed from a constant magnitude, variable frequency sinusoidal voltage source $v{IN}$. At 100 Hz, the R and L elements each have a...', 'A series RL circuit is fed from a constant magnitude, variable frequency sinusoidal voltage source $v_{IN}$. At 100 Hz,
 the R and L elements each have a voltage drop $u_{RMS}$. If the frequency of the source is changed to 50 Hz, the new
 voltage drop across R is
-', '**Idea used:** equal drops mean $X_L = R$ at 100 Hz; $X_L$ halves at 50 Hz.
+', '**Answer: (C) $\sqrt{\dfrac85}\,u_{RMS}$.**
 
-1. At 100 Hz: $V_{IN} = \sqrt{u^2 + u^2} = \sqrt2\,u$.
-2. At 50 Hz: $X_L = R/2$, so $|Z| = R\sqrt{1 + 1/4} = R\sqrt{5}/2$.
-3. $V_R = V_{IN}\dfrac{R}{|Z|} = \sqrt2\,u \times \dfrac{2}{\sqrt5} = \sqrt{\dfrac{8}{5}}\,u$.
+### The idea
+Equal drops: $X = R$. Half the frequency: the coil shrinks to half. The source stays. So the resistor gets **more** than before.
 
-**Check:** less inductance means more voltage on R, so the answer must be more than $u$: only (C) and (D) are, and $\sqrt{8/5} < \sqrt2$ as it must be.
+### This question, step by step
+1. Source: $\sqrt2u$ (right angle)
+2. Now $X = \dfrac R2$: $|Z| = R\dfrac{\sqrt5}{2}$
+3. $V_R = \sqrt2u\cdot\dfrac{2}{\sqrt5} = \sqrt{\dfrac85}u$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)**, **(B)** are below 1: the resistor would get less. Out.
+- **(D) $\sqrt{1.5}$**: forgets the square of the half. The trap.
+
+```remember
+**Set R = 1:** 1 and 1, then 1 and ½. $V_R$ may not be above $\sqrt2u$: 1.26 ✓
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A series RL circuit is fed from a constant magnitude, variable frequency sinusoidal voltage source $v{IN}$. At 100 Hz, the R and L elements each have a...'), stem_md = 'A series RL circuit is fed from a constant magnitude, variable frequency sinusoidal voltage source $v_{IN}$. At 100 Hz,
 the R and L elements each have a voltage drop $u_{RMS}$. If the frequency of the source is changed to 50 Hz, the new
 voltage drop across R is
-', solution_md = '**Idea used:** equal drops mean $X_L = R$ at 100 Hz; $X_L$ halves at 50 Hz.
+', solution_md = '**Answer: (C) $\sqrt{\dfrac85}\,u_{RMS}$.**
 
-1. At 100 Hz: $V_{IN} = \sqrt{u^2 + u^2} = \sqrt2\,u$.
-2. At 50 Hz: $X_L = R/2$, so $|Z| = R\sqrt{1 + 1/4} = R\sqrt{5}/2$.
-3. $V_R = V_{IN}\dfrac{R}{|Z|} = \sqrt2\,u \times \dfrac{2}{\sqrt5} = \sqrt{\dfrac{8}{5}}\,u$.
+### The idea
+Equal drops: $X = R$. Half the frequency: the coil shrinks to half. The source stays. So the resistor gets **more** than before.
 
-**Check:** less inductance means more voltage on R, so the answer must be more than $u$: only (C) and (D) are, and $\sqrt{8/5} < \sqrt2$ as it must be.
+### This question, step by step
+1. Source: $\sqrt2u$ (right angle)
+2. Now $X = \dfrac R2$: $|Z| = R\dfrac{\sqrt5}{2}$
+3. $V_R = \sqrt2u\cdot\dfrac{2}{\sqrt5} = \sqrt{\dfrac85}u$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)**, **(B)** are below 1: the resistor would get less. Out.
+- **(D) $\sqrt{1.5}$**: forgets the square of the half. The trap.
+
+```remember
+**Set R = 1:** 1 and 1, then 1 and ½. $V_R$ may not be above $\sqrt2u$: 1.26 ✓
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '31', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -37871,25 +38765,45 @@ voltage drop across R is
     VALUES (subj, tid, 'For the three-phase circuit shown in the figure the ratio of the currents $IR : IY : IB$ is given by', 'For the three-phase circuit shown in the figure the ratio of the currents $I_R : I_Y : I_B$ is given by
 
 ![Two equal resistors R1 in series between lines R and Y of a three-phase supply, with line B connected to their middle point; line currents IR, IB and IY](fig:q-gate2005-32)
-', '**Idea used:** each resistor has a line voltage across it; the middle point is held at the B line.
+', '**Answer: (A) $1 : 1 : \sqrt3$.**
 
-1. $I_R = V_{RB}/R_1$ and $I_Y = V_{YB}/R_1$: both have size $V_L/R_1$.
-2. $I_B = -(I_R + I_Y)$. $V_{RB}$ and $V_{YB}$ are 60° apart, so their sum has size $2V_L\cos30° = \sqrt3\,V_L$.
-3. So $I_B = \sqrt3\,V_L/R_1$, and the ratio is $1 : 1 : \sqrt3$.
+### The idea
+Line B is joined to the middle. So each resistor hangs between B and one other line, with full line voltage. B carries both currents. They stand 60° apart.
 
-**Answer: (A) $1 : 1 : \sqrt3$.**
+### This question
+Two equal arrows at 60°: √3. Option **(A)**.
+
+### Why not the others
+- **(B) 2** adds as numbers. The great trap.
+- **(C) 0** is B not joined. **(D)** no.
+
+```remember
+**60° → √3.** The lines RB and YB stand 60° apart (RB and BY 120°: mind the order).
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q1.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the three-phase circuit shown in the figure the ratio of the currents $IR : IY : IB$ is given by'), stem_md = 'For the three-phase circuit shown in the figure the ratio of the currents $I_R : I_Y : I_B$ is given by
 
 ![Two equal resistors R1 in series between lines R and Y of a three-phase supply, with line B connected to their middle point; line currents IR, IB and IY](fig:q-gate2005-32)
-', solution_md = '**Idea used:** each resistor has a line voltage across it; the middle point is held at the B line.
+', solution_md = '**Answer: (A) $1 : 1 : \sqrt3$.**
 
-1. $I_R = V_{RB}/R_1$ and $I_Y = V_{YB}/R_1$: both have size $V_L/R_1$.
-2. $I_B = -(I_R + I_Y)$. $V_{RB}$ and $V_{YB}$ are 60° apart, so their sum has size $2V_L\cos30° = \sqrt3\,V_L$.
-3. So $I_B = \sqrt3\,V_L/R_1$, and the ratio is $1 : 1 : \sqrt3$.
+### The idea
+Line B is joined to the middle. So each resistor hangs between B and one other line, with full line voltage. B carries both currents. They stand 60° apart.
 
-**Answer: (A) $1 : 1 : \sqrt3$.**
+### This question
+Two equal arrows at 60°: √3. Option **(A)**.
+
+### Why not the others
+- **(B) 2** adds as numbers. The great trap.
+- **(C) 0** is B not joined. **(D)** no.
+
+```remember
+**60° → √3.** The lines RB and YB stand 60° apart (RB and BY 120°: mind the order).
+```
+
+**Asked before (APSC):** APGCL 2023 electrical Q1.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '32', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -37939,24 +38853,42 @@ voltage drop across R is
 is ideal, the current through the inductor at $t = 0^+$ equals
 
 ![A 10 V source feeds a 10 mH inductor through 10 ohm; a switch that closes at t = 0 is connected directly across the inductor](fig:q-gate2005-34)
-', '**Idea used:** inductor current cannot change instantly.
+', '**Answer: (C) 1 A.**
 
-1. Before closing, steady state: the inductor is a short, so $i_L = 10/10 = 1$ A.
-2. At $t = 0^+$ it is still **1 A** (it then circulates through the switch; an ideal inductor keeps it).
+### The idea
+A coil''s current cannot jump. So what flowed just before the switch, flows just after it.
 
-**Answer: (C) 1 A.**
+### This question
+Before, steady: the coil is a wire: $\dfrac{10}{10} = 1$ A. After: still 1 A. Option **(C)**.
+
+### Why not the others
+- **(A) 0 A** is the great trap: the switch shorts the coil, so one thinks the current goes round by the switch and the coil is empty. No: the coil''s current now circles through the switch, for ever, as it is ideal.
+- **(B)**, **(D)** no.
+
+```remember
+**Coil: current is the same. Capacitor: voltage is the same.** The source now sends its own 1 A straight through the switch.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The circuit shown in the figure is in steady state, when the switch is closed at $t = 0$. Assuming that the inductance is ideal, the current through the...'), stem_md = 'The circuit shown in the figure is in steady state, when the switch is closed at $t = 0$. Assuming that the inductance
 is ideal, the current through the inductor at $t = 0^+$ equals
 
 ![A 10 V source feeds a 10 mH inductor through 10 ohm; a switch that closes at t = 0 is connected directly across the inductor](fig:q-gate2005-34)
-', solution_md = '**Idea used:** inductor current cannot change instantly.
+', solution_md = '**Answer: (C) 1 A.**
 
-1. Before closing, steady state: the inductor is a short, so $i_L = 10/10 = 1$ A.
-2. At $t = 0^+$ it is still **1 A** (it then circulates through the switch; an ideal inductor keeps it).
+### The idea
+A coil''s current cannot jump. So what flowed just before the switch, flows just after it.
 
-**Answer: (C) 1 A.**
+### This question
+Before, steady: the coil is a wire: $\dfrac{10}{10} = 1$ A. After: still 1 A. Option **(C)**.
+
+### Why not the others
+- **(A) 0 A** is the great trap: the switch shorts the coil, so one thinks the current goes round by the switch and the coil is empty. No: the coil''s current now circles through the switch, for ever, as it is ideal.
+- **(B)**, **(D)** no.
+
+```remember
+**Coil: current is the same. Capacitor: voltage is the same.** The source now sends its own 1 A straight through the switch.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '34', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -38055,23 +38987,43 @@ field $|E|$ along $x$ is
     VALUES (subj, tid, 'In the given figure, the Thevenin''s equivalent pair (voltage, impedance), as seen at the terminals P-Q, is given by', 'In the given figure, the Thevenin''s equivalent pair (voltage, impedance), as seen at the terminals P-Q, is given by
 
 ![A 4 V source with 20 ohm across it; from its top, 10 ohm in series to terminal P; a second 10 ohm from P to Q (the source''s bottom); an unknown network is connected at P-Q](fig:q-gate2005-36)
-', '**Idea used:** a resistor straight across an ideal voltage source changes nothing seen from outside.
+', '**Answer: (A) (2 V, 5 Ω).**
 
-1. Ignore the 20 Ω. $V_{th} = 4 \times \dfrac{10}{10 + 10} = 2$ V.
-2. Kill the source (short): $R_{th} = 10 \parallel 10 = 5$ Ω (the 20 Ω is shorted out).
+### The idea
+The 20 Ω lies directly across the 4 V source. It only takes current from it, nobody else notices. Strike it out. What is left is a plain divider.
 
-**Answer: (A) (2 V, 5 Ω).**
+### This question, step by step
+1. $V = 4\times\dfrac{10}{20} = 2$ V
+2. Source = wire: $10\parallel10 = 5\ \Omega$. Option **(A)**.
+
+### Why not the others
+- **(B) 7.5 Ω** brings in the 20 Ω. The great trap. With the source as a wire it is shorted.
+- **(C)**, **(D) 4 V** forget the second 10 Ω.
+
+```remember
+Thevenin of two equal resistors: **half the voltage, half the resistance.** The *unknown network* plays no part: it is the load.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the given figure, the Thevenin''s equivalent pair (voltage, impedance), as seen at the terminals P-Q, is given by'), stem_md = 'In the given figure, the Thevenin''s equivalent pair (voltage, impedance), as seen at the terminals P-Q, is given by
 
 ![A 4 V source with 20 ohm across it; from its top, 10 ohm in series to terminal P; a second 10 ohm from P to Q (the source''s bottom); an unknown network is connected at P-Q](fig:q-gate2005-36)
-', solution_md = '**Idea used:** a resistor straight across an ideal voltage source changes nothing seen from outside.
+', solution_md = '**Answer: (A) (2 V, 5 Ω).**
 
-1. Ignore the 20 Ω. $V_{th} = 4 \times \dfrac{10}{10 + 10} = 2$ V.
-2. Kill the source (short): $R_{th} = 10 \parallel 10 = 5$ Ω (the 20 Ω is shorted out).
+### The idea
+The 20 Ω lies directly across the 4 V source. It only takes current from it, nobody else notices. Strike it out. What is left is a plain divider.
 
-**Answer: (A) (2 V, 5 Ω).**
+### This question, step by step
+1. $V = 4\times\dfrac{10}{20} = 2$ V
+2. Source = wire: $10\parallel10 = 5\ \Omega$. Option **(A)**.
+
+### Why not the others
+- **(B) 7.5 Ω** brings in the 20 Ω. The great trap. With the source as a wire it is shorted.
+- **(C)**, **(D) 4 V** forget the second 10 Ω.
+
+```remember
+Thevenin of two equal resistors: **half the voltage, half the resistance.** The *unknown network* plays no part: it is the load.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '36', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -39260,26 +40212,40 @@ Same $b$: the loads are shared in the **inverse** ratio of the $P^2$ coefficient
 constants are obtained. Given that, $C = 0.025\angle45°$, the value of $Z_2$ is
 
 ![Two networks in cascade: first a series impedance Z1 = 10 at 30 degrees ohm, then a shunt impedance Z2](fig:q-gate2005-62)
-', '**Idea used:** multiply the two ABCD matrices.
+', '**Answer: (B) $40\angle-45^\circ$ Ω.**
 
-1. Series $Z_1$: $\begin{bmatrix}1 & Z_1\\0 & 1\end{bmatrix}$; shunt $Z_2$: $\begin{bmatrix}1 & 0\\1/Z_2 & 1\end{bmatrix}$.
-2. Product: $C = 0 \times 1 + 1 \times \dfrac{1}{Z_2} = \dfrac{1}{Z_2}$.
-3. $Z_2 = \dfrac{1}{0.025\angle45°} = $ **$40\angle-45°$ Ω**.
+### The idea
+In a chain of nets one multiplies the ABCD matrices. $C$ = the current that is needed for one volt at the open end. That goes only through $Z_2$.
 
-**Answer: (B).**
+### This question
+$C = \dfrac1{Z_2}\Rightarrow Z_2 = \dfrac{1}{0.025\angle45°} = 40\angle-45°\ \Omega$. Option **(B)**.
+
+### Why not the others
+**(A)** is $Z_1$, copied. **(C)**, **(D)** no. The trap: the angle must **turn its sign** when one divides.
+
+```remember
+**C has the unit siemens, B ohm, A and D none.** So C is always one over an impedance. $\frac{1}{0.025} = 40$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q62', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Two networks are connected in cascade as shown in the figure. With usual notations the equivalent A, B, C and D constants are obtained. Given that, $C =...'), stem_md = 'Two networks are connected in cascade as shown in the figure. With usual notations the equivalent A, B, C and D
 constants are obtained. Given that, $C = 0.025\angle45°$, the value of $Z_2$ is
 
 ![Two networks in cascade: first a series impedance Z1 = 10 at 30 degrees ohm, then a shunt impedance Z2](fig:q-gate2005-62)
-', solution_md = '**Idea used:** multiply the two ABCD matrices.
+', solution_md = '**Answer: (B) $40\angle-45^\circ$ Ω.**
 
-1. Series $Z_1$: $\begin{bmatrix}1 & Z_1\\0 & 1\end{bmatrix}$; shunt $Z_2$: $\begin{bmatrix}1 & 0\\1/Z_2 & 1\end{bmatrix}$.
-2. Product: $C = 0 \times 1 + 1 \times \dfrac{1}{Z_2} = \dfrac{1}{Z_2}$.
-3. $Z_2 = \dfrac{1}{0.025\angle45°} = $ **$40\angle-45°$ Ω**.
+### The idea
+In a chain of nets one multiplies the ABCD matrices. $C$ = the current that is needed for one volt at the open end. That goes only through $Z_2$.
 
-**Answer: (B).**
+### This question
+$C = \dfrac1{Z_2}\Rightarrow Z_2 = \dfrac{1}{0.025\angle45°} = 40\angle-45°\ \Omega$. Option **(B)**.
+
+### Why not the others
+**(A)** is $Z_1$, copied. **(C)**, **(D)** no. The trap: the angle must **turn its sign** when one divides.
+
+```remember
+**C has the unit siemens, B ohm, A and D none.** So C is always one over an impedance. $\frac{1}{0.025} = 40$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '62', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -40277,13 +41243,23 @@ contact with point 1 for a very long time, it is moved to point 2 at $t = 0$. If
 the coil is 120 V, the value of resistance $R$ is
 
 ![Switch S at point 1 connects a 120 V source across 20 ohm in series with the coil (10 H, 40 ohm); at point 2 the source is replaced by a resistor R](fig:q-gate2005-81a)
-', '**Idea used:** the coil current cannot change at the switching instant.
+', '**Answer: (C) 40 Ω.**
 
-1. Before: $i = 120/(20 + 40) = 2$ A.
-2. After: the coil drives 2 A through 20 Ω and R in series, so the coil''s terminal voltage $= 2(20 + R)$.
-3. $2(20 + R) = 120$, so $R = $ **40 Ω**.
+### The idea
+The coil keeps its 2 A at the change. These 2 A must now go through the 20 Ω and $R$. And the voltage on the coil''s terminals is what these two need.
 
-**Answer: (C) 40 Ω.**
+### This question, step by step
+1. Before: $\dfrac{120}{20+40} = 2$ A
+2. After: $2(20+R) = 120$
+3. $R = 40\ \Omega$. Option **(C)**.
+
+### Why not the others
+- **(B) 20 Ω** comes when the coil''s own 40 Ω is put in: $2(40+R)$. The great trap: that resistance is **inside** the coil.
+- **(D) 60** forgets the 20 Ω. **(A)** no.
+
+```remember
+**The coil becomes a source of 2 A.** A small discharge resistor = a small voltage: so one protects the winding.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q81a', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A coil of inductance 10 H and resistance 40 Ω is connected as shown in the figure. After the switch S has been in contact with point 1 for a very long time,...'), stem_md = 'A coil of inductance 10 H and resistance 40 Ω is connected as shown in the figure. After the switch S has been in
@@ -40291,13 +41267,23 @@ contact with point 1 for a very long time, it is moved to point 2 at $t = 0$. If
 the coil is 120 V, the value of resistance $R$ is
 
 ![Switch S at point 1 connects a 120 V source across 20 ohm in series with the coil (10 H, 40 ohm); at point 2 the source is replaced by a resistor R](fig:q-gate2005-81a)
-', solution_md = '**Idea used:** the coil current cannot change at the switching instant.
+', solution_md = '**Answer: (C) 40 Ω.**
 
-1. Before: $i = 120/(20 + 40) = 2$ A.
-2. After: the coil drives 2 A through 20 Ω and R in series, so the coil''s terminal voltage $= 2(20 + R)$.
-3. $2(20 + R) = 120$, so $R = $ **40 Ω**.
+### The idea
+The coil keeps its 2 A at the change. These 2 A must now go through the 20 Ω and $R$. And the voltage on the coil''s terminals is what these two need.
 
-**Answer: (C) 40 Ω.**
+### This question, step by step
+1. Before: $\dfrac{120}{20+40} = 2$ A
+2. After: $2(20+R) = 120$
+3. $R = 40\ \Omega$. Option **(C)**.
+
+### Why not the others
+- **(B) 20 Ω** comes when the coil''s own 40 Ω is put in: $2(40+R)$. The great trap: that resistance is **inside** the coil.
+- **(D) 60** forgets the 20 Ω. **(A)** no.
+
+```remember
+**The coil becomes a source of 2 A.** A small discharge resistor = a small voltage: so one protects the winding.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q81a', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '81a', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -40358,30 +41344,46 @@ the coil is 120 V, the value of resistance $R$ is
 energy to be dissipated is close to
 
 ![Switch S at point 1 connects a 120 V source across 20 ohm in series with the coil (10 H, 40 ohm); at point 2 the source is replaced by a resistor R](fig:q-gate2005-81a-s)
-', '**Idea used:** current decays as $e^{-t/\tau}$, so energy ($\propto i^2$) decays as $e^{-2t/\tau}$.
+', '**Answer: (B) 0.15 s.**
 
-1. $\tau = L/R_{total} = 10/(40 + 20 + 40) = 0.1$ s.
-2. 5% energy left: $e^{-2t/0.1} = 0.05$, so $2t/0.1 = \ln20 = 3.0$.
-3. $t = 0.15$ s.
+### The idea
+Energy goes with the **square** of the current. So it dies twice as fast: $e^{-2t/\tau}$.
 
-**Trap:** using $e^{-t/\tau}$ for energy gives 0.3 s.
+### This question, step by step
+1. $\tau = \dfrac{10}{40+20+40} = 0.1$ s
+2. 5% left: $e^{-2t/\tau} = 0.05\Rightarrow\dfrac{2t}{\tau} = 3$
+3. $t = 0.15$ s. Option **(B)**.
 
-**Answer: (B) 0.15 s.**
+### Why not the others
+- 0.3 s comes with the **current** (95% after 3τ). The great trap, not offered.
+- **(A) 0.10**: after one τ 86% of the energy is gone. **(C)**, **(D)** too long.
+
+```remember
+**ln 20 = 3.** Current: 95% gone after 3τ. Energy: after 1.5τ. Now the coil''s own 40 Ω **does** count.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q81b', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), '(Statement as in the previous question.) For the value as obtained in (a), the time taken for 95% of the stored energy to be dissipated is close to'), stem_md = '(Statement as in the previous question.) For the value as obtained in (a), the time taken for 95% of the stored
 energy to be dissipated is close to
 
 ![Switch S at point 1 connects a 120 V source across 20 ohm in series with the coil (10 H, 40 ohm); at point 2 the source is replaced by a resistor R](fig:q-gate2005-81a-s)
-', solution_md = '**Idea used:** current decays as $e^{-t/\tau}$, so energy ($\propto i^2$) decays as $e^{-2t/\tau}$.
+', solution_md = '**Answer: (B) 0.15 s.**
 
-1. $\tau = L/R_{total} = 10/(40 + 20 + 40) = 0.1$ s.
-2. 5% energy left: $e^{-2t/0.1} = 0.05$, so $2t/0.1 = \ln20 = 3.0$.
-3. $t = 0.15$ s.
+### The idea
+Energy goes with the **square** of the current. So it dies twice as fast: $e^{-2t/\tau}$.
 
-**Trap:** using $e^{-t/\tau}$ for energy gives 0.3 s.
+### This question, step by step
+1. $\tau = \dfrac{10}{40+20+40} = 0.1$ s
+2. 5% left: $e^{-2t/\tau} = 0.05\Rightarrow\dfrac{2t}{\tau} = 3$
+3. $t = 0.15$ s. Option **(B)**.
 
-**Answer: (B) 0.15 s.**
+### Why not the others
+- 0.3 s comes with the **current** (95% after 3τ). The great trap, not offered.
+- **(A) 0.10**: after one τ 86% of the energy is gone. **(C)**, **(D)** too long.
+
+```remember
+**ln 20 = 3.** Current: 95% gone after 3τ. Energy: after 1.5τ. Now the coil''s own 40 Ω **does** count.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q81b', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '81b', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -41046,24 +42048,46 @@ Even → cosines. Odd → sines. **Upside down after half a period → only odd 
 Thevenin equivalent looking into the circuit across X-Y is
 
 ![A current source 1 at 0 degrees A across terminals X-Y; across the same terminals one branch of R = 1 ohm, ZL = 2j ohm and ZC = -j ohm in series](fig:q-gate2006-3)
-', '**Idea used:** with the current source open-circuited, only the R-L-C branch is seen; the open-circuit voltage is the source current times that branch.
+', '**Answer: (D) $\sqrt2\angle45°$ V, $(1 + j)$ Ω.**
 
-1. $Z_{th} = 1 + 2j - j = 1 + j$ Ω.
-2. $V_{th} = 1\angle0° \times (1 + j) = \sqrt2\angle45°$ V.
+### The idea
+A current source asleep is a **gap**. Then only the branch $R$, $L$, $C$ in series is seen. And awake, its 1 A all go through this branch.
 
-**Answer: (D).**
+### This question, step by step
+1. $Z = 1+2j-j = 1+j$
+2. $V = 1\times(1+j) = \sqrt2\angle45°$. Option **(D)**.
+
+### Why not the others
+- **(C) $2\angle45°$**: the size of $1+j$ is √2, not 2. The great trap.
+- **(A)** forgets the capacitor, and the angle.
+- **(B)** wrong sign.
+
+```remember
+**$1+j = \sqrt2\angle45°$.** With 1 A the voltage and the impedance are the same number. So (D) is the only one that agrees with itself.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2006-q3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the figure the current source is $1\angle0$ A, $R = 1$ Ω, the impedances are $ZC = -j$ Ω and $ZL = 2j$ Ω. The Thevenin equivalent looking into the...'), stem_md = 'In the figure the current source is $1\angle0$ A, $R = 1$ Ω, the impedances are $Z_C = -j$ Ω and $Z_L = 2j$ Ω. The
 Thevenin equivalent looking into the circuit across X-Y is
 
 ![A current source 1 at 0 degrees A across terminals X-Y; across the same terminals one branch of R = 1 ohm, ZL = 2j ohm and ZC = -j ohm in series](fig:q-gate2006-3)
-', solution_md = '**Idea used:** with the current source open-circuited, only the R-L-C branch is seen; the open-circuit voltage is the source current times that branch.
+', solution_md = '**Answer: (D) $\sqrt2\angle45°$ V, $(1 + j)$ Ω.**
 
-1. $Z_{th} = 1 + 2j - j = 1 + j$ Ω.
-2. $V_{th} = 1\angle0° \times (1 + j) = \sqrt2\angle45°$ V.
+### The idea
+A current source asleep is a **gap**. Then only the branch $R$, $L$, $C$ in series is seen. And awake, its 1 A all go through this branch.
 
-**Answer: (D).**
+### This question, step by step
+1. $Z = 1+2j-j = 1+j$
+2. $V = 1\times(1+j) = \sqrt2\angle45°$. Option **(D)**.
+
+### Why not the others
+- **(C) $2\angle45°$**: the size of $1+j$ is √2, not 2. The great trap.
+- **(A)** forgets the capacitor, and the angle.
+- **(B)** wrong sign.
+
+```remember
+**$1+j = \sqrt2\angle45°$.** With 1 A the voltage and the impedance are the same number. So (D) is the only one that agrees with itself.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2006-q3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -42693,26 +43717,48 @@ Integrator $= 1/s$: one pole at the origin, no finite zero, and **not** BIBO sta
 then output voltage, input impedance and output impedance respectively are
 
 ![R_i is in the top line from the input terminal to the + end of v_i; the two input terminals are otherwise left open, and v_i is the voltage across them. A dependent voltage source A v_i, in series with R_o, feeds the output terminals; the bottom line is common](fig:q-gate2006-28)
-', '**Idea used:** read the input side as an open circuit: no current can flow through $R_i$.
+', '**Answer: (A) 1 V, ∞, 10 Ω.**
 
-1. Output (open circuit, no current in $R_o$): $V_o = A v_i = 10^6 \times 10^{-6} = 1$ V.
-2. Input impedance: $R_i$ leads to an open end, so no current flows for any input voltage. Input impedance $= \infty$.
-3. Output impedance: switch off the input ($v_i = 0$), so the dependent source is 0; looking in from the output we see only $R_o = 10$ Ω.
+### The idea
+Look at the picture with care: the input side leads nowhere. $R_i$ ends at an open terminal. So no current can flow in, whatever voltage you put on.
 
-**Answer: (A).**
+### This question, step by step
+1. Output: $10^6\times10^{-6} = 1$ V
+2. Input: no current: **∞**
+3. Output resistance: input to zero, the diamond is dead, left is $R_o = 10\ \Omega$. Option **(A)**.
+
+### Why not the others
+- **(B)**, **(C)** zero at the input would be a short.
+- **(D) 10 V** a slip of tens.
+- The trap: to expect 1 MΩ. It is not even offered, a hint to look again.
+
+```remember
+**Impedance = voltage ÷ current. No current → ∞.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2006-q28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The parameters of the circuit shown in the figure are $Ri = 1$ MΩ, $Ro = 10$ Ω, $A = 10^6$ V/V. If $Vi = 1$ μV, then output voltage, input impedance and...'), stem_md = 'The parameters of the circuit shown in the figure are $R_i = 1$ MΩ, $R_o = 10$ Ω, $A = 10^6$ V/V. If $V_i = 1$ μV,
 then output voltage, input impedance and output impedance respectively are
 
 ![R_i is in the top line from the input terminal to the + end of v_i; the two input terminals are otherwise left open, and v_i is the voltage across them. A dependent voltage source A v_i, in series with R_o, feeds the output terminals; the bottom line is common](fig:q-gate2006-28)
-', solution_md = '**Idea used:** read the input side as an open circuit: no current can flow through $R_i$.
+', solution_md = '**Answer: (A) 1 V, ∞, 10 Ω.**
 
-1. Output (open circuit, no current in $R_o$): $V_o = A v_i = 10^6 \times 10^{-6} = 1$ V.
-2. Input impedance: $R_i$ leads to an open end, so no current flows for any input voltage. Input impedance $= \infty$.
-3. Output impedance: switch off the input ($v_i = 0$), so the dependent source is 0; looking in from the output we see only $R_o = 10$ Ω.
+### The idea
+Look at the picture with care: the input side leads nowhere. $R_i$ ends at an open terminal. So no current can flow in, whatever voltage you put on.
 
-**Answer: (A).**
+### This question, step by step
+1. Output: $10^6\times10^{-6} = 1$ V
+2. Input: no current: **∞**
+3. Output resistance: input to zero, the diamond is dead, left is $R_o = 10\ \Omega$. Option **(A)**.
+
+### Why not the others
+- **(B)**, **(C)** zero at the input would be a short.
+- **(D) 10 V** a slip of tens.
+- The trap: to expect 1 MΩ. It is not even offered, a hint to look again.
+
+```remember
+**Impedance = voltage ÷ current. No current → ∞.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2006-q28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '28', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -42767,14 +43813,23 @@ $R_1 = R_2 = R_3 = 1$ Ω, $L_1 = L_2 = L_3 = 1$ H, $C_1 = C_2 = 1$ F. The curren
 the voltage source V respectively will be
 
 ![On the left, current source I (pointing up) with L1 above it. Along the top, R1 then R2. After R1, a branch of C1 over L2 goes down to the bottom line. After R2 the right node has three branches to the bottom line: L3 over R3, C2, and the voltage source V (+ at the top)](fig:q-gate2006-29)
-', '**Idea used:** both sources are dc, so in the steady state every inductor is a short and every capacitor is open.
+', '**Answer: (D) 5, 4.**
 
-1. The $C_1$–$L_2$ branch and $C_2$ carry no current (capacitors open).
-2. The right node is held at 5 V by the source V. With $L_3$ shorted, $R_3$ has 5 V across it: current $= 5/1 = 5$ A.
-3. The current source sends its 1 A through $L_1$, $R_1$ and $R_2$ into the right node.
-4. Current balance at the right node: $1 + I_V = 5$, so the voltage source supplies $I_V = 4$ A.
+### The idea
+DC and a long time: coils are wires, capacitors are gaps. Redraw, and hardly anything is left.
 
-**Answer: (D).**
+### This question, step by step
+1. $R_3$ lies (through $L_3$, a wire) across the 5 V: **5 A**
+2. The 1 A source sends its ampere through $R_1$, $R_2$ into the same node
+3. The rest must come from the voltage source: $5-1 = 4$ A. Option **(D)**.
+
+### Why not the others
+- **(B)**, **(C)** have $R_3$ right but the source wrong. $5+1 = 6$ would come with a wrong sign.
+- **(A)** thinks that the 1 A goes through $R_3$ alone. The trap.
+
+```remember
+**The voltage source fixes the voltage, the current source gives its share, the voltage source fills up the rest.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2006-q29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown in the figure, the current source $I = 1$ A, voltage source $V = 5$ V, $R1 = R2 = R3 = 1$ Ω, $L1 = L2 = L3 = 1$ H, $C1 = C2 = 1$ F. The...'), stem_md = 'In the circuit shown in the figure, the current source $I = 1$ A, voltage source $V = 5$ V,
@@ -42782,14 +43837,23 @@ $R_1 = R_2 = R_3 = 1$ Ω, $L_1 = L_2 = L_3 = 1$ H, $C_1 = C_2 = 1$ F. The curren
 the voltage source V respectively will be
 
 ![On the left, current source I (pointing up) with L1 above it. Along the top, R1 then R2. After R1, a branch of C1 over L2 goes down to the bottom line. After R2 the right node has three branches to the bottom line: L3 over R3, C2, and the voltage source V (+ at the top)](fig:q-gate2006-29)
-', solution_md = '**Idea used:** both sources are dc, so in the steady state every inductor is a short and every capacitor is open.
+', solution_md = '**Answer: (D) 5, 4.**
 
-1. The $C_1$–$L_2$ branch and $C_2$ carry no current (capacitors open).
-2. The right node is held at 5 V by the source V. With $L_3$ shorted, $R_3$ has 5 V across it: current $= 5/1 = 5$ A.
-3. The current source sends its 1 A through $L_1$, $R_1$ and $R_2$ into the right node.
-4. Current balance at the right node: $1 + I_V = 5$, so the voltage source supplies $I_V = 4$ A.
+### The idea
+DC and a long time: coils are wires, capacitors are gaps. Redraw, and hardly anything is left.
 
-**Answer: (D).**
+### This question, step by step
+1. $R_3$ lies (through $L_3$, a wire) across the 5 V: **5 A**
+2. The 1 A source sends its ampere through $R_1$, $R_2$ into the same node
+3. The rest must come from the voltage source: $5-1 = 4$ A. Option **(D)**.
+
+### Why not the others
+- **(B)**, **(C)** have $R_3$ right but the source wrong. $5+1 = 6$ would come with a wrong sign.
+- **(A)** thinks that the 1 A goes through $R_3$ alone. The trap.
+
+```remember
+**The voltage source fixes the voltage, the current source gives its share, the voltage source fills up the rest.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2006-q29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '29', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -42861,30 +43925,48 @@ the voltage source V respectively will be
 shown are
 
 ![Port 1 on the left: the top line from terminal 1 stops short, so port 1 is open. Port 2 on the right: its top terminal is joined straight down to the common bottom line, so port 2 is shorted](fig:q-gate2006-30)
-', '**Idea used:** pick the parameter set whose **outputs** are the quantities the circuit fixes. Here $I_1 = 0$ always (port 1 open) and $V_2 = 0$ always (port 2 shorted).
+', '**Answer: (C) g parameters, $\begin{bmatrix}0&0\\0&0\end{bmatrix}$.**
 
-1. g parameters: $I_1 = g_{11}V_1 + g_{12}I_2$ and $V_2 = g_{21}V_1 + g_{22}I_2$.
-2. Since $I_1 = 0$ and $V_2 = 0$ for any $V_1$ and $I_2$, all four g parameters are 0: $\begin{bmatrix}0&0\\0&0\end{bmatrix}$.
-3. z and h parameters do not exist here: they would need $V_1$ as an output, but $V_1$ can be anything while $I_1 = 0$.
+### The idea
+Port 1 is open: $I_1 = 0$, always. Port 2 is shorted: $V_2 = 0$, always. Which set has just these two on the **left** side of its equations? The g set: $I_1 = \ldots$, $V_2 = \ldots$ Both are always zero: all four numbers are zero.
 
-**Note:** our copies print (C) as "h parameters"; with h parameters no option is correct. Another copy of the paper prints "g parameters", which we use.
+### This question
+Option **(C)**.
 
-**Answer: (C).**
+```watchout
+Some copies of the paper print *h parameters* in (C). Then no option would be right. With *g* it is.
+```
+
+### Why not the others
+z and h need $V_1$ on the left. But $V_1$ can be anything here, so these sets do not exist. The trap.
+
+```remember
+**g is the mirror of h:** h: $V_1, I_2$ left. g: $I_1, V_2$ left.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The parameter type and the matrix representation of the relevant two port parameters that describe the circuit shown are'), stem_md = 'The parameter type and the matrix representation of the relevant two port parameters that describe the circuit
 shown are
 
 ![Port 1 on the left: the top line from terminal 1 stops short, so port 1 is open. Port 2 on the right: its top terminal is joined straight down to the common bottom line, so port 2 is shorted](fig:q-gate2006-30)
-', solution_md = '**Idea used:** pick the parameter set whose **outputs** are the quantities the circuit fixes. Here $I_1 = 0$ always (port 1 open) and $V_2 = 0$ always (port 2 shorted).
+', solution_md = '**Answer: (C) g parameters, $\begin{bmatrix}0&0\\0&0\end{bmatrix}$.**
 
-1. g parameters: $I_1 = g_{11}V_1 + g_{12}I_2$ and $V_2 = g_{21}V_1 + g_{22}I_2$.
-2. Since $I_1 = 0$ and $V_2 = 0$ for any $V_1$ and $I_2$, all four g parameters are 0: $\begin{bmatrix}0&0\\0&0\end{bmatrix}$.
-3. z and h parameters do not exist here: they would need $V_1$ as an output, but $V_1$ can be anything while $I_1 = 0$.
+### The idea
+Port 1 is open: $I_1 = 0$, always. Port 2 is shorted: $V_2 = 0$, always. Which set has just these two on the **left** side of its equations? The g set: $I_1 = \ldots$, $V_2 = \ldots$ Both are always zero: all four numbers are zero.
 
-**Note:** our copies print (C) as "h parameters"; with h parameters no option is correct. Another copy of the paper prints "g parameters", which we use.
+### This question
+Option **(C)**.
 
-**Answer: (C).**
+```watchout
+Some copies of the paper print *h parameters* in (C). Then no option would be right. With *g* it is.
+```
+
+### Why not the others
+z and h need $V_1$ on the left. But $V_1$ can be anything here, so these sets do not exist. The trap.
+
+```remember
+**g is the mirror of h:** h: $V_1, I_2$ left. g: $I_1, V_2$ left.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '30', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -42981,15 +44063,21 @@ resonance with a current of I. The phasor diagram which is applicable to this ci
 the figure)
 
 ![Top left: the circuit. The source V1 with a resistor above it (current I) on the left; a middle branch of R, L and C in series. V2 is measured across the middle branch, V1 across the source and V_C across C. Then the four phasor options: (A) I, V2 and V1 all along one horizontal line, with V_C pointing straight down; (B) and (C) triangles of phasors with V_C slanting; (D) V1 and V2 straight up, I horizontal and V_C straight down](fig:q-gate2006-32)
-', '**Idea used:** at resonance the L and C voltages cancel, so the R–L–C branch acts like a pure resistance.
+', '**Answer: (A) I, $V_2$ and $V_1$ all in phase along one line ($V_1$ the longest), with $V_C$ at 90° behind them.**
 
-1. The source, the left resistor and the R–L–C branch are all in series, carrying I.
-2. At resonance $V_2 = I R_{mid}$, in phase with I.
-3. $V_1 = I R_{left} + V_2$, also in phase with I and longer than $V_2$.
-4. $V_C = I/(j\omega C)$ lags I by 90°.
-5. That is drawing (A): I, $V_2$, $V_1$ on one line and $V_C$ at right angles behind.
+### The idea
+At resonance the coil and the capacitor cancel. For all the others there are only two resistors in a row. So current and both voltages point the **same** way. Only the capacitor''s own voltage stands aside, 90° behind the current.
 
-**Answer: (A).**
+### This question
+Option **(A)**. $V_1$ is the longest, for it has the drop on the first resistor too.
+
+### Why not the others
+- **(B)**, **(C)** slanting triangles: away from resonance.
+- **(D)** the voltages 90° before the current: that is a pure coil. The trap.
+
+```remember
+**Resonance = all in one line.** Draw the current first, all else after it.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The circuit shown in the figure is energized by a sinusoidal voltage source $V1$ at a frequency which causes resonance with a current of I. The phasor...'), stem_md = 'The circuit shown in the figure is energized by a sinusoidal voltage source $V_1$ at a frequency which causes
@@ -42997,15 +44085,21 @@ resonance with a current of I. The phasor diagram which is applicable to this ci
 the figure)
 
 ![Top left: the circuit. The source V1 with a resistor above it (current I) on the left; a middle branch of R, L and C in series. V2 is measured across the middle branch, V1 across the source and V_C across C. Then the four phasor options: (A) I, V2 and V1 all along one horizontal line, with V_C pointing straight down; (B) and (C) triangles of phasors with V_C slanting; (D) V1 and V2 straight up, I horizontal and V_C straight down](fig:q-gate2006-32)
-', solution_md = '**Idea used:** at resonance the L and C voltages cancel, so the R–L–C branch acts like a pure resistance.
+', solution_md = '**Answer: (A) I, $V_2$ and $V_1$ all in phase along one line ($V_1$ the longest), with $V_C$ at 90° behind them.**
 
-1. The source, the left resistor and the R–L–C branch are all in series, carrying I.
-2. At resonance $V_2 = I R_{mid}$, in phase with I.
-3. $V_1 = I R_{left} + V_2$, also in phase with I and longer than $V_2$.
-4. $V_C = I/(j\omega C)$ lags I by 90°.
-5. That is drawing (A): I, $V_2$, $V_1$ on one line and $V_C$ at right angles behind.
+### The idea
+At resonance the coil and the capacitor cancel. For all the others there are only two resistors in a row. So current and both voltages point the **same** way. Only the capacitor''s own voltage stands aside, 90° behind the current.
 
-**Answer: (A).**
+### This question
+Option **(A)**. $V_1$ is the longest, for it has the drop on the first resistor too.
+
+### Why not the others
+- **(B)**, **(C)** slanting triangles: away from resonance.
+- **(D)** the voltages 90° before the current: that is a pure coil. The trap.
+
+```remember
+**Resonance = all in one line.** Draw the current first, all else after it.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '32', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -43096,23 +44190,43 @@ the figure)
     VALUES (subj, tid, 'An ideal capacitor is charged to a voltage $V0$ and connected at $t = 0$ across an ideal inductor L. (The circuit now consists of a capacitor and inductor...', 'An ideal capacitor is charged to a voltage $V_0$ and connected at $t = 0$ across an ideal inductor L. (The circuit now
 consists of a capacitor and inductor alone.) If we let $\omega_0 = \dfrac{1}{\sqrt{LC}}$, the voltage across the
 capacitor at time $t > 0$ is given by
-', '**Idea used:** a lossless LC circuit oscillates for ever at $\omega_0$.
+', '**Answer: (B) $V_0\cos(\omega_0t)$.**
 
-1. At $t = 0$: $v_C = V_0$ and $i = 0$ (the inductor current cannot jump), so the voltage starts at its peak: $V_0\cos\omega_0t$.
-2. No resistance, so no decay (D is wrong).
+### The idea
+Pull a pendulum to the side and let go. It begins at its **farthest** point, with no speed. The capacitor''s voltage is the position, the current is the speed.
 
-**Answer: (B).**
+### This question
+Starts at the peak: cosine. No resistor: it never gets less. Option **(B)**.
+
+### Why not the others
+- **(C) sine** begins at zero: that is the **current**. The great trap.
+- **(D)** dies away: needs a resistor.
+- **(A)** constant: nothing would move.
+
+```remember
+**Voltage cosine, current sine**, peak current $V_0\sqrt{\dfrac CL}$. Test at $t = 0$: must give $V_0$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2006-q33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An ideal capacitor is charged to a voltage $V0$ and connected at $t = 0$ across an ideal inductor L. (The circuit now consists of a capacitor and inductor...'), stem_md = 'An ideal capacitor is charged to a voltage $V_0$ and connected at $t = 0$ across an ideal inductor L. (The circuit now
 consists of a capacitor and inductor alone.) If we let $\omega_0 = \dfrac{1}{\sqrt{LC}}$, the voltage across the
 capacitor at time $t > 0$ is given by
-', solution_md = '**Idea used:** a lossless LC circuit oscillates for ever at $\omega_0$.
+', solution_md = '**Answer: (B) $V_0\cos(\omega_0t)$.**
 
-1. At $t = 0$: $v_C = V_0$ and $i = 0$ (the inductor current cannot jump), so the voltage starts at its peak: $V_0\cos\omega_0t$.
-2. No resistance, so no decay (D is wrong).
+### The idea
+Pull a pendulum to the side and let go. It begins at its **farthest** point, with no speed. The capacitor''s voltage is the position, the current is the speed.
 
-**Answer: (B).**
+### This question
+Starts at the peak: cosine. No resistor: it never gets less. Option **(B)**.
+
+### Why not the others
+- **(C) sine** begins at zero: that is the **current**. The great trap.
+- **(D)** dies away: needs a resistor.
+- **(A)** constant: nothing would move.
+
+```remember
+**Voltage cosine, current sine**, peak current $V_0\sqrt{\dfrac CL}$. Test at $t = 0$: must give $V_0$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2006-q33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '33', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -46874,18 +47988,21 @@ $(v_{an}, v_{bn}, v_{cn})$ respectively, and their rms values are denoted by V a
 If $R = \begin{bmatrix} v_{an} & v_{bn} & v_{cn} \end{bmatrix}
 \begin{bmatrix} 0 & \frac{1}{\sqrt3} & -\frac{1}{\sqrt3} \\ -\frac{1}{\sqrt3} & 0 & \frac{1}{\sqrt3} \\ \frac{1}{\sqrt3} & -\frac{1}{\sqrt3} & 0 \end{bmatrix}
 \begin{bmatrix} i_a \\ i_b \\ i_c \end{bmatrix}$, then the magnitude of $R$ is
-', '**Idea used:** multiply it out. The difference of two balanced phase currents is $\sqrt3$ times bigger and at $90^\circ$ to the third
-phase current. So this matrix turns each current by $90^\circ$, and $R$ measures reactive power.
+', '**Answer: (A) $3VI$.**
 
-1. $R = \dfrac{1}{\sqrt3}\left[v_{an}(i_b - i_c) + v_{bn}(i_c - i_a) + v_{cn}(i_a - i_b)\right]$.
-2. The phasor $I_b - I_c$ has size $\sqrt3 I$ and is at $90^\circ$ to $I_a$. After dividing by $\sqrt3$ its size is just $I$.
-3. The load is purely inductive, so $I_a$ is at $90^\circ$ to $V_{an}$. Two turns of $90^\circ$ make $(I_b - I_c)/\sqrt3$ in line with
-   $V_{an}$ (same or opposite direction).
-4. So each phase gives (rms) $V \times I$, and the three phases add to a constant: $|R| = 3VI$.
+### The idea
+The matrix takes for each phase the difference of the **two other** currents. This is √3 times as long and 90° turned. With the $\dfrac1{\sqrt3}$ in front: just the current, turned by 90°. So R measures the **reactive** power.
 
-**Remember:** $R$ is the total reactive power $3VI\sin\phi$. For a pure inductor $\sin\phi = 1$.
+### This question
+Pure coil: all is reactive: $3VI$. Option **(A)**.
 
-**Answer: (A) $3VI$.**
+### Why not the others
+- **(D) 0** is the active power of a pure coil. The great trap: one takes $v\cdot i$ in the head.
+- **(B)**, **(C)** one phase, or a part.
+
+```remember
+**So works a VAR meter:** the current of one phase with the voltage between the two others.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A three phase balanced star connected voltage source with frequency $\omega$ rad/s is connected to a star connected balanced load which is purely inductive....'), stem_md = 'A three phase balanced star connected voltage source with frequency $\omega$ rad/s is connected to a star connected balanced load
@@ -46895,18 +48012,21 @@ $(v_{an}, v_{bn}, v_{cn})$ respectively, and their rms values are denoted by V a
 If $R = \begin{bmatrix} v_{an} & v_{bn} & v_{cn} \end{bmatrix}
 \begin{bmatrix} 0 & \frac{1}{\sqrt3} & -\frac{1}{\sqrt3} \\ -\frac{1}{\sqrt3} & 0 & \frac{1}{\sqrt3} \\ \frac{1}{\sqrt3} & -\frac{1}{\sqrt3} & 0 \end{bmatrix}
 \begin{bmatrix} i_a \\ i_b \\ i_c \end{bmatrix}$, then the magnitude of $R$ is
-', solution_md = '**Idea used:** multiply it out. The difference of two balanced phase currents is $\sqrt3$ times bigger and at $90^\circ$ to the third
-phase current. So this matrix turns each current by $90^\circ$, and $R$ measures reactive power.
+', solution_md = '**Answer: (A) $3VI$.**
 
-1. $R = \dfrac{1}{\sqrt3}\left[v_{an}(i_b - i_c) + v_{bn}(i_c - i_a) + v_{cn}(i_a - i_b)\right]$.
-2. The phasor $I_b - I_c$ has size $\sqrt3 I$ and is at $90^\circ$ to $I_a$. After dividing by $\sqrt3$ its size is just $I$.
-3. The load is purely inductive, so $I_a$ is at $90^\circ$ to $V_{an}$. Two turns of $90^\circ$ make $(I_b - I_c)/\sqrt3$ in line with
-   $V_{an}$ (same or opposite direction).
-4. So each phase gives (rms) $V \times I$, and the three phases add to a constant: $|R| = 3VI$.
+### The idea
+The matrix takes for each phase the difference of the **two other** currents. This is √3 times as long and 90° turned. With the $\dfrac1{\sqrt3}$ in front: just the current, turned by 90°. So R measures the **reactive** power.
 
-**Remember:** $R$ is the total reactive power $3VI\sin\phi$. For a pure inductor $\sin\phi = 1$.
+### This question
+Pure coil: all is reactive: $3VI$. Option **(A)**.
 
-**Answer: (A) $3VI$.**
+### Why not the others
+- **(D) 0** is the active power of a pure coil. The great trap: one takes $v\cdot i$ in the head.
+- **(B)**, **(C)** one phase, or a part.
+
+```remember
+**So works a VAR meter:** the current of one phase with the voltage between the two others.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '29', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -47940,43 +49060,47 @@ $100 - 1.75 \approx 98.25\%$, so (C).
     VALUES (subj, tid, 'A 230 V (Phase), 50 Hz, three-phase, 4-wire system has a phase sequence ABC. A unity power-factor load of 4 kW is connected between phase A and neutral N....', 'A 230 V (Phase), 50 Hz, three-phase, 4-wire system has a phase sequence ABC. A unity power-factor load of 4 kW is connected between
 phase A and neutral N. It is desired to achieve zero neutral current through the use of a pure inductor and a pure capacitor in the
 other two phases. The value of inductor and capacitor is
-', '**Idea used:** the neutral current is $I_A + I_B + I_C$. So $I_B + I_C$ must equal $-I_A$, that is $I_A$''s size at an angle of $180^\circ$.
+', '**Answer: (B) 72.95 mH in phase B and 139.02 μF in phase C.**
 
-1. $I_A = \dfrac{4000}{230} = 17.39$ A at $0^\circ$.
-2. Voltages: $V_B$ at $-120^\circ$, $V_C$ at $+120^\circ$.
-3. Inductor in B (current lags by $90^\circ$): angle $-120 - 90 = -210^\circ = 150^\circ$.
-4. Capacitor in C (current leads by $90^\circ$): angle $120 + 90 = 210^\circ$.
-5. $150^\circ$ and $210^\circ$ are $30^\circ$ on each side of $180^\circ$. With equal sizes $I$ their sum is $2I\cos30^\circ = \sqrt3 I$ at $180^\circ$ ✓.
-   (Swapping them gives angles $\pm30^\circ$, which would add to $I_A$.)
-6. $\sqrt3 I = 17.39$, so $I = 10.04$ A.
-7. Reactance of each: $X = \dfrac{230}{10.04} = 22.9\ \Omega$.
-8. $L = \dfrac{22.9}{314.16} = 72.9$ mH and $C = \dfrac{1}{314.16 \times 22.9} = 139$ μF.
+### The idea
+The load current of A must be killed by the currents of B and C together. Coil and capacitor turn their currents by 90°, so that both lean to the back side of A.
 
-**Without a calculator:** step 5 leaves only (B) and (D). $X = \dfrac{\sqrt3 \times 230^2}{4000} \approx \dfrac{1.73 \times 52900}{4000} \approx 23\ \Omega$,
-and $23/314 \approx 73$ mH.
+### This question, step by step
+1. $I_A = \dfrac{4000}{230} = 17.4$ A at 0°
+2. Coil in B: $-120-90 = -210° = 150°$. Capacitor in C: $120+90 = 210°$
+3. Both have $\cos = -0.866$: $2I\times0.866 = 17.4\Rightarrow I = 10.04$ A
+4. $X = \dfrac{230}{10.04} = 22.9\ \Omega$: 72.95 mH, 139 µF. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** exchanged: then both lean **forward** and help A. The great trap.
+- **(C)**, **(D)** 13.2 Ω: √3 lost.
+
+```remember
+**Coil in the phase after, capacitor in the phase before.** $X = \sqrt3R$: $1.73\times13.2 = 22.9$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate2007-q49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 230 V (Phase), 50 Hz, three-phase, 4-wire system has a phase sequence ABC. A unity power-factor load of 4 kW is connected between phase A and neutral N....'), stem_md = 'A 230 V (Phase), 50 Hz, three-phase, 4-wire system has a phase sequence ABC. A unity power-factor load of 4 kW is connected between
 phase A and neutral N. It is desired to achieve zero neutral current through the use of a pure inductor and a pure capacitor in the
 other two phases. The value of inductor and capacitor is
-', solution_md = '**Idea used:** the neutral current is $I_A + I_B + I_C$. So $I_B + I_C$ must equal $-I_A$, that is $I_A$''s size at an angle of $180^\circ$.
+', solution_md = '**Answer: (B) 72.95 mH in phase B and 139.02 μF in phase C.**
 
-1. $I_A = \dfrac{4000}{230} = 17.39$ A at $0^\circ$.
-2. Voltages: $V_B$ at $-120^\circ$, $V_C$ at $+120^\circ$.
-3. Inductor in B (current lags by $90^\circ$): angle $-120 - 90 = -210^\circ = 150^\circ$.
-4. Capacitor in C (current leads by $90^\circ$): angle $120 + 90 = 210^\circ$.
-5. $150^\circ$ and $210^\circ$ are $30^\circ$ on each side of $180^\circ$. With equal sizes $I$ their sum is $2I\cos30^\circ = \sqrt3 I$ at $180^\circ$ ✓.
-   (Swapping them gives angles $\pm30^\circ$, which would add to $I_A$.)
-6. $\sqrt3 I = 17.39$, so $I = 10.04$ A.
-7. Reactance of each: $X = \dfrac{230}{10.04} = 22.9\ \Omega$.
-8. $L = \dfrac{22.9}{314.16} = 72.9$ mH and $C = \dfrac{1}{314.16 \times 22.9} = 139$ μF.
+### The idea
+The load current of A must be killed by the currents of B and C together. Coil and capacitor turn their currents by 90°, so that both lean to the back side of A.
 
-**Without a calculator:** step 5 leaves only (B) and (D). $X = \dfrac{\sqrt3 \times 230^2}{4000} \approx \dfrac{1.73 \times 52900}{4000} \approx 23\ \Omega$,
-and $23/314 \approx 73$ mH.
+### This question, step by step
+1. $I_A = \dfrac{4000}{230} = 17.4$ A at 0°
+2. Coil in B: $-120-90 = -210° = 150°$. Capacitor in C: $120+90 = 210°$
+3. Both have $\cos = -0.866$: $2I\times0.866 = 17.4\Rightarrow I = 10.04$ A
+4. $X = \dfrac{230}{10.04} = 22.9\ \Omega$: 72.95 mH, 139 µF. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** exchanged: then both lean **forward** and help A. The great trap.
+- **(C)**, **(D)** 13.2 Ω: √3 lost.
+
+```remember
+**Coil in the phase after, capacitor in the phase before.** $X = \sqrt3R$: $1.73\times13.2 = 22.9$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate2007-q49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '49', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -48003,38 +49127,44 @@ and $23/314 \approx 73$ mH.
 given by
 
 ![Source V in series with 3 Ω and 0.2 H (voltage VX across it, plus on the left) to a node. From the node 0.5 H carries I1 down; the other branch is 5 Ω in series with a dependent source 0.2 VX whose negative side is on top](fig:q-gate2007-q50)
-', '**Idea used:** the 0.5 H inductor''s voltage is the node voltage $v$, and $v = 0.5\dfrac{dI_1}{dt}$. So find $v$ in terms of $V$, $V_X$ and $I_1$.
+', '**Answer: (A) $\dfrac{dI_1}{dt} = -1.4V_X - 3.75I_1 + \dfrac54 V$.**
 
-1. Dependent source: its negative side is on top, so the lower end of the 5 Ω side sits at $-0.2V_X$. The current down the right branch is
-   $\dfrac{v + 0.2V_X}{5}$.
-2. Current through the 3 Ω: $I_2 = I_1 + \dfrac{v + 0.2V_X}{5} = I_1 + 0.2v + 0.04V_X$.
-3. Left loop: $V = 3I_2 + V_X + v$.
-4. Put in $I_2$: $V = 3I_1 + 0.6v + 0.12V_X + V_X + v = 3I_1 + 1.6v + 1.12V_X$.
-5. $v = \dfrac{V - 3I_1 - 1.12V_X}{1.6} = 0.625V - 1.875I_1 - 0.7V_X$.
-6. $\dfrac{dI_1}{dt} = \dfrac{v}{0.5} = 2v = 1.25V - 3.75I_1 - 1.4V_X$.
+### The idea
+Let the head do the work, not the algebra: what drives $I_1$, what brakes it? The source $V$ drives: plus. A larger $I_1$ takes more voltage on the 3 Ω: brakes, minus. A larger $V_X$ leaves less for the node: minus.
 
-**Quick elimination:** more $V$ must push $I_1$ up (so $+\frac54V$) and a passive circuit must pull $I_1$ down (so $-3.75I_1$). Only (A) has both signs.
+### This question, step by step
+Signs: $V$ plus, $I_1$ minus, $V_X$ minus. Only **(A)** has them.
 
-**Answer: (A).**
+**In full:** node voltage $v$: $V = 3I_1+1.6v+1.12V_X$, and $\dfrac{dI_1}{dt} = 2v = 1.25V-3.75I_1-1.4V_X$ ✓
+
+### Why not the others
+**(C)**, **(D)** have $+3.75I_1$: the current would grow for ever by itself. **(B)** has the source with minus.
+
+```remember
+**A passive circuit brakes itself: the own state has a minus.** This one look kills half the options.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate2007-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The state equation for the current $I1$ shown in the network shown below in terms of the voltage $VX$ and the independent source $V$, is given by'), stem_md = 'The state equation for the current $I_1$ shown in the network shown below in terms of the voltage $V_X$ and the independent source $V$, is
 given by
 
 ![Source V in series with 3 Ω and 0.2 H (voltage VX across it, plus on the left) to a node. From the node 0.5 H carries I1 down; the other branch is 5 Ω in series with a dependent source 0.2 VX whose negative side is on top](fig:q-gate2007-q50)
-', solution_md = '**Idea used:** the 0.5 H inductor''s voltage is the node voltage $v$, and $v = 0.5\dfrac{dI_1}{dt}$. So find $v$ in terms of $V$, $V_X$ and $I_1$.
+', solution_md = '**Answer: (A) $\dfrac{dI_1}{dt} = -1.4V_X - 3.75I_1 + \dfrac54 V$.**
 
-1. Dependent source: its negative side is on top, so the lower end of the 5 Ω side sits at $-0.2V_X$. The current down the right branch is
-   $\dfrac{v + 0.2V_X}{5}$.
-2. Current through the 3 Ω: $I_2 = I_1 + \dfrac{v + 0.2V_X}{5} = I_1 + 0.2v + 0.04V_X$.
-3. Left loop: $V = 3I_2 + V_X + v$.
-4. Put in $I_2$: $V = 3I_1 + 0.6v + 0.12V_X + V_X + v = 3I_1 + 1.6v + 1.12V_X$.
-5. $v = \dfrac{V - 3I_1 - 1.12V_X}{1.6} = 0.625V - 1.875I_1 - 0.7V_X$.
-6. $\dfrac{dI_1}{dt} = \dfrac{v}{0.5} = 2v = 1.25V - 3.75I_1 - 1.4V_X$.
+### The idea
+Let the head do the work, not the algebra: what drives $I_1$, what brakes it? The source $V$ drives: plus. A larger $I_1$ takes more voltage on the 3 Ω: brakes, minus. A larger $V_X$ leaves less for the node: minus.
 
-**Quick elimination:** more $V$ must push $I_1$ up (so $+\frac54V$) and a passive circuit must pull $I_1$ down (so $-3.75I_1$). Only (A) has both signs.
+### This question, step by step
+Signs: $V$ plus, $I_1$ minus, $V_X$ minus. Only **(A)** has them.
 
-**Answer: (A).**
+**In full:** node voltage $v$: $V = 3I_1+1.6v+1.12V_X$, and $\dfrac{dI_1}{dt} = 2v = 1.25V-3.75I_1-1.4V_X$ ✓
+
+### Why not the others
+**(C)**, **(D)** have $+3.75I_1$: the current would grow for ever by itself. **(B)** has the source with minus.
+
+```remember
+**A passive circuit brakes itself: the own state has a minus.** This one look kills half the options.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate2007-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '50', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -48206,18 +49336,24 @@ One secondary is shorted by a 10 Ω resistor R, and the other by a 15 μF capaci
 charged to 5 V with the left plate as positive. At $t = 0+$ the voltage $V_p$ and current $I_R$ are
 
 ![A 25 V battery feeds the primary through switch SW and a resistor; the primary''s dot is at the top. The upper secondary, dot at the top, feeds R with current IR out of the dotted end. The lower secondary, dot at the bottom, has capacitor C across it with its + (left) plate on the undotted top end](fig:q-gate2007-q57)
-', '**Idea used:** a capacitor''s voltage cannot jump. All windings have equal turns, so at every instant they all have the same voltage from
-dotted end to undotted end. The capacitor therefore fixes the voltage of every winding at $t = 0+$.
+', '**Answer: (D) −5.0 V, −0.5 A.**
 
-1. The capacitor''s left (positive) plate is joined to the *undotted* top end of its winding; the other plate goes to the dotted bottom end.
-2. So the dotted end is 5 V *below* the undotted end: the winding voltage, dot to non-dot, is $-5$ V.
-3. The primary has its dot at the top, and $V_p$ is measured with the top positive: $V_p = -5$ V.
-4. The upper secondary has its dot at the top too, so its top end is at $-5$ V: $I_R = \dfrac{-5}{10} = -0.5$ A.
+### The idea
+All windings have equal turns: at each moment **all** have the same voltage, from dot to no-dot. One of them has a capacitor, and a capacitor cannot jump. So the capacitor commands all.
 
-**Quick elimination:** the switch is open, so the 25 V battery no longer sets anything, out goes (A). The capacitor clamps the voltage, so
-it cannot be very large, out goes (B). The dot of the capacitor winding is at the opposite end, so the sign flips.
+### This question, step by step
+1. The capacitor''s plus is at the end **without** the dot. So dot to no-dot: $-5$ V
+2. Primary, dot on top: $V_p = -5$ V
+3. Resistor winding, dot on top: $\dfrac{-5}{10} = -0.5$ A. Option **(D)**.
 
-**Answer: (D) −5.0 V, −0.5 A.**
+### Why not the others
+- **(C)** has the right size, the wrong sign: the dots not looked at. The great trap.
+- **(B)** very large: that happens **without** a capacitor.
+- **(A)** no.
+
+```remember
+**The capacitor is a battery in the first moment**, and the transformer passes its voltage on.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate2007-q57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the figure, transformer $T1$ has two secondaries, all three windings having the same number of turns and with polarities as indicated. One secondary is...'), stem_md = 'In the figure, transformer $T_1$ has two secondaries, all three windings having the same number of turns and with polarities as indicated.
@@ -48225,18 +49361,24 @@ One secondary is shorted by a 10 Ω resistor R, and the other by a 15 μF capaci
 charged to 5 V with the left plate as positive. At $t = 0+$ the voltage $V_p$ and current $I_R$ are
 
 ![A 25 V battery feeds the primary through switch SW and a resistor; the primary''s dot is at the top. The upper secondary, dot at the top, feeds R with current IR out of the dotted end. The lower secondary, dot at the bottom, has capacitor C across it with its + (left) plate on the undotted top end](fig:q-gate2007-q57)
-', solution_md = '**Idea used:** a capacitor''s voltage cannot jump. All windings have equal turns, so at every instant they all have the same voltage from
-dotted end to undotted end. The capacitor therefore fixes the voltage of every winding at $t = 0+$.
+', solution_md = '**Answer: (D) −5.0 V, −0.5 A.**
 
-1. The capacitor''s left (positive) plate is joined to the *undotted* top end of its winding; the other plate goes to the dotted bottom end.
-2. So the dotted end is 5 V *below* the undotted end: the winding voltage, dot to non-dot, is $-5$ V.
-3. The primary has its dot at the top, and $V_p$ is measured with the top positive: $V_p = -5$ V.
-4. The upper secondary has its dot at the top too, so its top end is at $-5$ V: $I_R = \dfrac{-5}{10} = -0.5$ A.
+### The idea
+All windings have equal turns: at each moment **all** have the same voltage, from dot to no-dot. One of them has a capacitor, and a capacitor cannot jump. So the capacitor commands all.
 
-**Quick elimination:** the switch is open, so the 25 V battery no longer sets anything, out goes (A). The capacitor clamps the voltage, so
-it cannot be very large, out goes (B). The dot of the capacitor winding is at the opposite end, so the sign flips.
+### This question, step by step
+1. The capacitor''s plus is at the end **without** the dot. So dot to no-dot: $-5$ V
+2. Primary, dot on top: $V_p = -5$ V
+3. Resistor winding, dot on top: $\dfrac{-5}{10} = -0.5$ A. Option **(D)**.
 
-**Answer: (D) −5.0 V, −0.5 A.**
+### Why not the others
+- **(C)** has the right size, the wrong sign: the dots not looked at. The great trap.
+- **(B)** very large: that happens **without** a capacitor.
+- **(A)** no.
+
+```remember
+**The capacitor is a battery in the first moment**, and the transformer passes its voltage on.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate2007-q57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '57', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -48466,17 +49608,23 @@ capacitor is charged to 10 V with polarities as indicated. $SW_2$ is initially C
 current through C and the voltage across L at $t = 0+$ is
 
 ![R1 = 10 Ω, switch SW1 and inductor L (10 A flowing up) in parallel; SW2 then R2 = 10 Ω connect the top node to capacitor C, charged to 10 V with its top plate positive](fig:q-gate2007-q61)
-', '**Idea used:** at $t = 0+$ the inductor current is still 10 A (treat L as a 10 A current source) and the capacitor voltage is still 10 V
-(treat C as a 10 V battery). Then solve one node.
+', '**Answer: (D) 4.5 A, 55 V.**
 
-1. Let $v$ be the top node voltage. The 10 A flows up into this node.
-2. It leaves through $R_1$ and through $R_2$ into C: $10 = \dfrac{v}{10} + \dfrac{v - 10}{10}$.
-3. Multiply by 10: $100 = 2v - 10$, so $v = 55$ V. This is the voltage across L.
-4. Capacitor current: $\dfrac{55 - 10}{10} = 4.5$ A.
+### The idea
+In the first moment the coil is a **10 A source** and the capacitor a **10 V battery**. One node, one equation.
 
-**Quick check:** $R_1$ takes $55/10 = 5.5$ A, and $5.5 + 4.5 = 10$ A ✓.
+### This question, step by step
+1. $10 = \dfrac v{10}+\dfrac{v-10}{10}$
+2. $100 = 2v-10\Rightarrow v = 55$ V on the coil
+3. Capacitor: $\dfrac{55-10}{10} = 4.5$ A. Option **(D)**.
 
-**Answer: (D) 4.5 A, 55 V.**
+### Why not the others
+- **(B) 5.5 A, 45 V** is $R_1$''s current with a slip in the voltage. The near trap.
+- **(A)**, **(C)** 55 or 45 **A**: more than the 10 A that are there.
+
+```remember
+**Check: 5.5 + 4.5 = 10** ✓. The voltage of a coil may jump freely: here from 0 to 55 V.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q61', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown in figure switch $SW1$ is initially CLOSED and $SW2$ is OPEN. The inductor L carries a current of 10 A and the capacitor is charged to...'), stem_md = 'In the circuit shown in figure switch $SW_1$ is initially CLOSED and $SW_2$ is OPEN. The inductor L carries a current of 10 A and the
@@ -48484,17 +49632,23 @@ capacitor is charged to 10 V with polarities as indicated. $SW_2$ is initially C
 current through C and the voltage across L at $t = 0+$ is
 
 ![R1 = 10 Ω, switch SW1 and inductor L (10 A flowing up) in parallel; SW2 then R2 = 10 Ω connect the top node to capacitor C, charged to 10 V with its top plate positive](fig:q-gate2007-q61)
-', solution_md = '**Idea used:** at $t = 0+$ the inductor current is still 10 A (treat L as a 10 A current source) and the capacitor voltage is still 10 V
-(treat C as a 10 V battery). Then solve one node.
+', solution_md = '**Answer: (D) 4.5 A, 55 V.**
 
-1. Let $v$ be the top node voltage. The 10 A flows up into this node.
-2. It leaves through $R_1$ and through $R_2$ into C: $10 = \dfrac{v}{10} + \dfrac{v - 10}{10}$.
-3. Multiply by 10: $100 = 2v - 10$, so $v = 55$ V. This is the voltage across L.
-4. Capacitor current: $\dfrac{55 - 10}{10} = 4.5$ A.
+### The idea
+In the first moment the coil is a **10 A source** and the capacitor a **10 V battery**. One node, one equation.
 
-**Quick check:** $R_1$ takes $55/10 = 5.5$ A, and $5.5 + 4.5 = 10$ A ✓.
+### This question, step by step
+1. $10 = \dfrac v{10}+\dfrac{v-10}{10}$
+2. $100 = 2v-10\Rightarrow v = 55$ V on the coil
+3. Capacitor: $\dfrac{55-10}{10} = 4.5$ A. Option **(D)**.
 
-**Answer: (D) 4.5 A, 55 V.**
+### Why not the others
+- **(B) 5.5 A, 45 V** is $R_1$''s current with a slip in the voltage. The near trap.
+- **(A)**, **(C)** 55 or 45 **A**: more than the 10 A that are there.
+
+```remember
+**Check: 5.5 + 4.5 = 10** ✓. The voltage of a coil may jump freely: here from 0 to 55 V.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '61', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -48565,17 +49719,23 @@ AB for increasing frequency $\omega$ is
 ![A variable-frequency source across terminals A and B feeding R, L and C in series](fig:q-gate2007-q62)
 
 ![Four circular loci in the Re-Im plane. A and B are circles in the right half-plane touching the origin, centred on the real axis: A runs anticlockwise, B clockwise. C and D are circles above the real axis touching the origin: C runs anticlockwise, D clockwise](fig:q-gate2007-q62-2)
-', '**Idea used:** $Z = R + jX$ moves on a vertical straight line as $\omega$ changes. Its inverse $Y = 1/Z$ moves on a circle through the
-origin with diameter $1/R$ on the real axis.
+', '**Answer: (B) Locus (B).**
 
-1. The real part of $Y$ is $\dfrac{R}{R^2 + X^2}$, always positive. So the circle is in the right half: (A) or (B).
-2. At a low frequency the capacitor dominates, $X < 0$, so the current leads and $\mathrm{Im}\,Y > 0$: upper half.
-3. At resonance $X = 0$ and $Y = 1/R$: the far right point on the real axis.
-4. At a high frequency the inductor dominates, $\mathrm{Im}\,Y < 0$: lower half, going back to the origin.
+### The idea
+$Z = R+jX$ runs up a straight line. The reciprocal of a straight line is a **circle** through zero. Then only two questions: which side, which direction?
 
-So the point goes: origin, top, right, bottom, origin. That is **clockwise**, so at the bottom it moves to the left, as in (B).
+### This question, step by step
+1. The real part is always positive: right half: (A) or (B).
+2. Low frequency: the capacitor rules, the current is ahead: **above** the axis.
+3. High frequency: the coil rules: **below**.
+4. From above over the right point $\dfrac1R$ to below: clockwise. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+**(A)** runs the other way: the locus of $Z$ in the head. The great trap. **(C)**, **(D)** no.
+
+```remember
+**Y is upside down against Z:** capacitor above, coil below. The far right point is resonance.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q62', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The R-L-C series circuit shown is supplied from a variable frequency voltage source. The admittance-locus of the R-L-C network at terminals AB for...'), stem_md = 'The R-L-C series circuit shown is supplied from a variable frequency voltage source. The admittance-locus of the R-L-C network at terminals
@@ -48584,17 +49744,23 @@ AB for increasing frequency $\omega$ is
 ![A variable-frequency source across terminals A and B feeding R, L and C in series](fig:q-gate2007-q62)
 
 ![Four circular loci in the Re-Im plane. A and B are circles in the right half-plane touching the origin, centred on the real axis: A runs anticlockwise, B clockwise. C and D are circles above the real axis touching the origin: C runs anticlockwise, D clockwise](fig:q-gate2007-q62-2)
-', solution_md = '**Idea used:** $Z = R + jX$ moves on a vertical straight line as $\omega$ changes. Its inverse $Y = 1/Z$ moves on a circle through the
-origin with diameter $1/R$ on the real axis.
+', solution_md = '**Answer: (B) Locus (B).**
 
-1. The real part of $Y$ is $\dfrac{R}{R^2 + X^2}$, always positive. So the circle is in the right half: (A) or (B).
-2. At a low frequency the capacitor dominates, $X < 0$, so the current leads and $\mathrm{Im}\,Y > 0$: upper half.
-3. At resonance $X = 0$ and $Y = 1/R$: the far right point on the real axis.
-4. At a high frequency the inductor dominates, $\mathrm{Im}\,Y < 0$: lower half, going back to the origin.
+### The idea
+$Z = R+jX$ runs up a straight line. The reciprocal of a straight line is a **circle** through zero. Then only two questions: which side, which direction?
 
-So the point goes: origin, top, right, bottom, origin. That is **clockwise**, so at the bottom it moves to the left, as in (B).
+### This question, step by step
+1. The real part is always positive: right half: (A) or (B).
+2. Low frequency: the capacitor rules, the current is ahead: **above** the axis.
+3. High frequency: the coil rules: **below**.
+4. From above over the right point $\dfrac1R$ to below: clockwise. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+**(A)** runs the other way: the locus of $Z$ in the head. The great trap. **(C)**, **(D)** no.
+
+```remember
+**Y is upside down against Z:** capacitor above, coil below. The far right point is resonance.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '62', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -48697,18 +49863,22 @@ from zero to infinity is shown by
 ![Two sources V at angle 0 in series between O (bottom) and the top; X is their midpoint. A variable resistor R from the top to Y and a capacitor C from Y to O. VYX is measured from X to Y](fig:q-gate2007-q63)
 
 ![Four sketches with a line from O to 2V. In A and C the dashed semicircle is below the line, in B and D above it. In A and B the phasor VYX starts from the midpoint of the line; in C and D it starts from O](fig:q-gate2007-q63-2)
-', '**Idea used:** $V_{YX} = V_Y - V_X$. On a phasor diagram this is the arrow drawn from the tip of $V_X$ to the tip of $V_Y$.
+', '**Answer: (A) Sketch (A).**
 
-1. X is the midpoint of the two sources: $V_X = V\angle0^\circ$, fixed. So the arrow must start at the *middle* of the line from O to $2V$.
-   (C) and (D) are out.
-2. $V_Y$ is the capacitor voltage in a series RC circuit fed by $2V$. $V_R$ and $V_C$ are always at $90^\circ$ and add to $2V$, so the tip
-   of $V_Y$ moves on a semicircle with $2V$ as diameter.
-3. The capacitor voltage *lags* the supply (the current leads, and $V_C$ is $90^\circ$ behind the current). So the semicircle is *below* the line.
-4. Check the ends: $R = 0$ gives $V_Y = 2V$; $R = \infty$ gives $V_Y = 0$ ✓.
+### The idea
+$V_{YX}$ is an arrow from the tip of $V_X$ to the tip of $V_Y$. X sits fixed in the **middle** of the line. Y wanders.
 
-**Remember:** this circuit is an RC phase shifter: $|V_{YX}|$ is always $V$ (the radius) and only its angle changes, from $0^\circ$ to $-180^\circ$.
+### This question, step by step
+1. Start at the middle: (C), (D) are out.
+2. $V_R$ and $V_C$ stand always at a right angle and together make $2V$: so Y runs on a **half circle**.
+3. The capacitor''s voltage is **behind** the source: below the line. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+**(B)** has the half circle above: as for a coil in place of C. The great trap.
+
+```remember
+**Right angle over a fixed line → half circle** (Thales). The arrow has always the length $V$, only its angle turns: a phase shifter!
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the figure given below all phasors are with reference to the potential at point "O". The locus of voltage phasor $V{YX}$ as R is varied from zero to...'), stem_md = 'In the figure given below all phasors are with reference to the potential at point "O". The locus of voltage phasor $V_{YX}$ as R is varied
@@ -48717,18 +49887,22 @@ from zero to infinity is shown by
 ![Two sources V at angle 0 in series between O (bottom) and the top; X is their midpoint. A variable resistor R from the top to Y and a capacitor C from Y to O. VYX is measured from X to Y](fig:q-gate2007-q63)
 
 ![Four sketches with a line from O to 2V. In A and C the dashed semicircle is below the line, in B and D above it. In A and B the phasor VYX starts from the midpoint of the line; in C and D it starts from O](fig:q-gate2007-q63-2)
-', solution_md = '**Idea used:** $V_{YX} = V_Y - V_X$. On a phasor diagram this is the arrow drawn from the tip of $V_X$ to the tip of $V_Y$.
+', solution_md = '**Answer: (A) Sketch (A).**
 
-1. X is the midpoint of the two sources: $V_X = V\angle0^\circ$, fixed. So the arrow must start at the *middle* of the line from O to $2V$.
-   (C) and (D) are out.
-2. $V_Y$ is the capacitor voltage in a series RC circuit fed by $2V$. $V_R$ and $V_C$ are always at $90^\circ$ and add to $2V$, so the tip
-   of $V_Y$ moves on a semicircle with $2V$ as diameter.
-3. The capacitor voltage *lags* the supply (the current leads, and $V_C$ is $90^\circ$ behind the current). So the semicircle is *below* the line.
-4. Check the ends: $R = 0$ gives $V_Y = 2V$; $R = \infty$ gives $V_Y = 0$ ✓.
+### The idea
+$V_{YX}$ is an arrow from the tip of $V_X$ to the tip of $V_Y$. X sits fixed in the **middle** of the line. Y wanders.
 
-**Remember:** this circuit is an RC phase shifter: $|V_{YX}|$ is always $V$ (the radius) and only its angle changes, from $0^\circ$ to $-180^\circ$.
+### This question, step by step
+1. Start at the middle: (C), (D) are out.
+2. $V_R$ and $V_C$ stand always at a right angle and together make $2V$: so Y runs on a **half circle**.
+3. The capacitor''s voltage is **behind** the source: below the line. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+**(B)** has the half circle above: as for a coil in place of C. The great trap.
+
+```remember
+**Right angle over a fixed line → half circle** (Thales). The arrow has always the length $V$, only its angle turns: a phase shifter!
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '63', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -48983,16 +50157,23 @@ branch currents. The vector $\mathbf E = [e_1\ e_2\ e_3\ e_4]^T$ denotes the vec
 $$A = \begin{bmatrix} 1 & 1 & 1 & 0 & 0 & 0 \\ 0 & -1 & 0 & -1 & 1 & 0 \\ -1 & 0 & 0 & 0 & -1 & -1 \\ 0 & 0 & -1 & 1 & 0 & 1 \end{bmatrix}$$
 
 Which of the following statements is true?
-', '**Idea used:** each column tells where a branch starts ($+1$) and ends ($-1$), so each branch voltage is the start node voltage minus the end
-node voltage. In matrix form $\mathbf V = A^T\mathbf E$. (KCL is $A\mathbf I = 0$.)
+', '**Answer: (B) The equations $v_1 - v_3 - v_6 = 0$, $v_4 + v_5 - v_6 = 0$ are KVL equations for the network for some loops.**
 
-1. Read the columns: $v_1 = e_1 - e_3$, $v_2 = e_1 - e_2$, $v_3 = e_1 - e_4$, $v_4 = e_4 - e_2$, $v_5 = e_2 - e_3$, $v_6 = e_4 - e_3$.
-2. (B), first equation: $v_1 - v_3 - v_6 = (e_1 - e_3) - (e_1 - e_4) - (e_4 - e_3) = 0$ ✓.
-3. (B), second equation: $v_4 + v_5 - v_6 = (e_4 - e_2) + (e_2 - e_3) - (e_4 - e_3) = 0$ ✓.
-4. (A), first equation: $(e_1 - e_3) - (e_1 - e_2) + (e_1 - e_4) = e_1 + e_2 - e_3 - e_4$, not zero. Out.
-5. (C) should be $\mathbf V = A^T\mathbf E$, and (D) should be $A\mathbf I = 0$ (KCL, not KVL). Out.
+### The idea
+Each column tells of one branch: it starts at the $+1$ and ends at the $-1$. Its voltage = start − end.
 
-**Answer: (B).**
+### This question, step by step
+1. Read: $v_1 = e_1-e_3$, $v_3 = e_1-e_4$, $v_4 = e_4-e_2$, $v_5 = e_2-e_3$, $v_6 = e_4-e_3$
+2. $v_1-v_3-v_6 = e_1-e_3-e_1+e_4-e_4+e_3 = 0$ ✓
+3. $v_4+v_5-v_6 = e_4-e_2+e_2-e_3-e_4+e_3 = 0$ ✓ Option **(B)**.
+
+### Why not the others
+- **(A)** $v_1-v_2+v_3$ does not vanish: $e_1$ stays.
+- **(C)**, **(D)** the great trap: the right ones are $\mathbf V = A^T\mathbf E$ (KVL) and $A\,\mathbf I = 0$ (KCL).
+
+```remember
+**A with I: KCL. A transposed with E: KVL.** Rows are nodes, columns are branches.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate2007-q67', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The matrix $A$ given below is the node incidence matrix of a network. The columns correspond to branches of the network while the rows correspond to nodes....'), stem_md = 'The matrix $A$ given below is the node incidence matrix of a network. The columns correspond to branches of the network while the rows
@@ -49002,16 +50183,23 @@ branch currents. The vector $\mathbf E = [e_1\ e_2\ e_3\ e_4]^T$ denotes the vec
 $$A = \begin{bmatrix} 1 & 1 & 1 & 0 & 0 & 0 \\ 0 & -1 & 0 & -1 & 1 & 0 \\ -1 & 0 & 0 & 0 & -1 & -1 \\ 0 & 0 & -1 & 1 & 0 & 1 \end{bmatrix}$$
 
 Which of the following statements is true?
-', solution_md = '**Idea used:** each column tells where a branch starts ($+1$) and ends ($-1$), so each branch voltage is the start node voltage minus the end
-node voltage. In matrix form $\mathbf V = A^T\mathbf E$. (KCL is $A\mathbf I = 0$.)
+', solution_md = '**Answer: (B) The equations $v_1 - v_3 - v_6 = 0$, $v_4 + v_5 - v_6 = 0$ are KVL equations for the network for some loops.**
 
-1. Read the columns: $v_1 = e_1 - e_3$, $v_2 = e_1 - e_2$, $v_3 = e_1 - e_4$, $v_4 = e_4 - e_2$, $v_5 = e_2 - e_3$, $v_6 = e_4 - e_3$.
-2. (B), first equation: $v_1 - v_3 - v_6 = (e_1 - e_3) - (e_1 - e_4) - (e_4 - e_3) = 0$ ✓.
-3. (B), second equation: $v_4 + v_5 - v_6 = (e_4 - e_2) + (e_2 - e_3) - (e_4 - e_3) = 0$ ✓.
-4. (A), first equation: $(e_1 - e_3) - (e_1 - e_2) + (e_1 - e_4) = e_1 + e_2 - e_3 - e_4$, not zero. Out.
-5. (C) should be $\mathbf V = A^T\mathbf E$, and (D) should be $A\mathbf I = 0$ (KCL, not KVL). Out.
+### The idea
+Each column tells of one branch: it starts at the $+1$ and ends at the $-1$. Its voltage = start − end.
 
-**Answer: (B).**
+### This question, step by step
+1. Read: $v_1 = e_1-e_3$, $v_3 = e_1-e_4$, $v_4 = e_4-e_2$, $v_5 = e_2-e_3$, $v_6 = e_4-e_3$
+2. $v_1-v_3-v_6 = e_1-e_3-e_1+e_4-e_4+e_3 = 0$ ✓
+3. $v_4+v_5-v_6 = e_4-e_2+e_2-e_3-e_4+e_3 = 0$ ✓ Option **(B)**.
+
+### Why not the others
+- **(A)** $v_1-v_2+v_3$ does not vanish: $e_1$ stays.
+- **(C)**, **(D)** the great trap: the right ones are $\mathbf V = A^T\mathbf E$ (KVL) and $A\,\mathbf I = 0$ (KCL).
+
+```remember
+**A with I: KCL. A transposed with E: KVL.** Rows are nodes, columns are branches.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate2007-q67', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '67', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -49803,33 +50991,45 @@ the line impedances; it only sees $V$ and $I$.
     VALUES (subj, tid, 'The time constant for the given circuit will be', 'The time constant for the given circuit will be
 
 ![Two 1 F capacitors in parallel, in series with another 1 F and a 3 Ω resistor; then a 3 Ω resistor to the bottom wire in parallel with a 3 A current source](fig:q-gate2008-q21)
-', '**Idea used:** $\tau = R_{eq}C_{eq}$, where $R_{eq}$ is what the capacitors see with the sources switched off. A current source
-switched off is an open circuit.
+', '**Answer: (C) 4 s.**
 
-1. The two 1 F capacitors on the left are in parallel: $1 + 1 = 2$ F.
-2. This 2 F is in series with the third 1 F: $C_{eq} = \dfrac{2 \times 1}{2 + 1} = \dfrac{2}{3}$ F.
-3. Open the 3 A source. The capacitor current then passes through both 3 Ω resistors, one after the other: $R_{eq} = 3 + 3 = 6$ Ω.
-4. $\tau = 6 \times \dfrac{2}{3} = 4$ s.
+### The idea
+Reduce to **one** capacitor and **one** resistor. The current source asleep is a gap.
 
-**Trap:** do not take the two resistors in parallel. They look parallel only if the current source is wrongly shorted.
+### This question, step by step
+1. $1+1 = 2$ F, with 1 F in series: $\dfrac23$ F
+2. Resistors: the current must pass both: $3+3 = 6\ \Omega$
+3. $6\times\dfrac23 = 4$ s. Option **(C)**.
 
-**Answer: (C) 4 s.**
+### Why not the others
+- 1 s would come with $3\parallel3$: the source taken as a wire. The great trap.
+- **(D) 9** $= 6\times1.5$: capacitors combined wrongly. **(B) ¼** upside down.
+
+```remember
+**Capacitors: side by side add, in a row shrink.** Current source = gap.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The time constant for the given circuit will be'), stem_md = 'The time constant for the given circuit will be
 
 ![Two 1 F capacitors in parallel, in series with another 1 F and a 3 Ω resistor; then a 3 Ω resistor to the bottom wire in parallel with a 3 A current source](fig:q-gate2008-q21)
-', solution_md = '**Idea used:** $\tau = R_{eq}C_{eq}$, where $R_{eq}$ is what the capacitors see with the sources switched off. A current source
-switched off is an open circuit.
+', solution_md = '**Answer: (C) 4 s.**
 
-1. The two 1 F capacitors on the left are in parallel: $1 + 1 = 2$ F.
-2. This 2 F is in series with the third 1 F: $C_{eq} = \dfrac{2 \times 1}{2 + 1} = \dfrac{2}{3}$ F.
-3. Open the 3 A source. The capacitor current then passes through both 3 Ω resistors, one after the other: $R_{eq} = 3 + 3 = 6$ Ω.
-4. $\tau = 6 \times \dfrac{2}{3} = 4$ s.
+### The idea
+Reduce to **one** capacitor and **one** resistor. The current source asleep is a gap.
 
-**Trap:** do not take the two resistors in parallel. They look parallel only if the current source is wrongly shorted.
+### This question, step by step
+1. $1+1 = 2$ F, with 1 F in series: $\dfrac23$ F
+2. Resistors: the current must pass both: $3+3 = 6\ \Omega$
+3. $6\times\dfrac23 = 4$ s. Option **(C)**.
 
-**Answer: (C) 4 s.**
+### Why not the others
+- 1 s would come with $3\parallel3$: the source taken as a wire. The great trap.
+- **(D) 9** $= 6\times1.5$: capacitors combined wrongly. **(B) ¼** upside down.
+
+```remember
+**Capacitors: side by side add, in a row shrink.** Current source = gap.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '21', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -49894,33 +51094,43 @@ switched off is an open circuit.
     VALUES (subj, tid, 'The resonant frequency for the given circuit will be', 'The resonant frequency for the given circuit will be
 
 ![0.1 H inductor in series with the parallel pair 1 F and 1 Ω](fig:q-gate2008-q22)
-', '**Idea used:** at resonance the input impedance is purely resistive, so its imaginary part is zero.
+', '**Answer: (C) 3 rad/s.**
 
-1. The parallel pair: $Z_p = \dfrac{1}{1 + j\omega}$ (admittance is $1/R + j\omega C = 1 + j\omega$).
-2. Make the denominator real: $Z_p = \dfrac{1 - j\omega}{1 + \omega^2}$.
-3. Add the inductor: imaginary part $= 0.1\omega - \dfrac{\omega}{1 + \omega^2}$.
-4. Put it equal to zero and cancel $\omega$: $1 + \omega^2 = \dfrac{1}{0.1} = 10$.
-5. $\omega^2 = 9$, so $\omega = 3$ rad/s.
+### The idea
+Resonance means: no imaginary part. With a resistor beside the capacitor the simple formula is a bit off. So do it by hand.
 
-**Trap:** $1/\sqrt{LC} = \sqrt{10} = 3.16$ is not the answer, because the 1 Ω across the capacitor shifts the resonance a little lower.
+### This question, step by step
+1. $1\ \Omega\parallel1$ F: $\dfrac{1}{1+j\omega} = \dfrac{1-j\omega}{1+\omega^2}$
+2. $0.1\omega = \dfrac{\omega}{1+\omega^2}\Rightarrow1+\omega^2 = 10$
+3. $\omega = 3$. Option **(C)**.
 
-**Answer: (C) 3 rad/s.**
+### Why not the others
+$\dfrac{1}{\sqrt{LC}} = 3.16$: the great trap. It would lead to (C) too, by luck. **(D) 4** if one rounds up.
+
+```remember
+$\omega^2 = \dfrac{1}{LC}-\dfrac{1}{(RC)^2} = 10-1$. **A lossy partner lowers the resonance.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The resonant frequency for the given circuit will be'), stem_md = 'The resonant frequency for the given circuit will be
 
 ![0.1 H inductor in series with the parallel pair 1 F and 1 Ω](fig:q-gate2008-q22)
-', solution_md = '**Idea used:** at resonance the input impedance is purely resistive, so its imaginary part is zero.
+', solution_md = '**Answer: (C) 3 rad/s.**
 
-1. The parallel pair: $Z_p = \dfrac{1}{1 + j\omega}$ (admittance is $1/R + j\omega C = 1 + j\omega$).
-2. Make the denominator real: $Z_p = \dfrac{1 - j\omega}{1 + \omega^2}$.
-3. Add the inductor: imaginary part $= 0.1\omega - \dfrac{\omega}{1 + \omega^2}$.
-4. Put it equal to zero and cancel $\omega$: $1 + \omega^2 = \dfrac{1}{0.1} = 10$.
-5. $\omega^2 = 9$, so $\omega = 3$ rad/s.
+### The idea
+Resonance means: no imaginary part. With a resistor beside the capacitor the simple formula is a bit off. So do it by hand.
 
-**Trap:** $1/\sqrt{LC} = \sqrt{10} = 3.16$ is not the answer, because the 1 Ω across the capacitor shifts the resonance a little lower.
+### This question, step by step
+1. $1\ \Omega\parallel1$ F: $\dfrac{1}{1+j\omega} = \dfrac{1-j\omega}{1+\omega^2}$
+2. $0.1\omega = \dfrac{\omega}{1+\omega^2}\Rightarrow1+\omega^2 = 10$
+3. $\omega = 3$. Option **(C)**.
 
-**Answer: (C) 3 rad/s.**
+### Why not the others
+$\dfrac{1}{\sqrt{LC}} = 3.16$: the great trap. It would lead to (C) too, by luck. **(D) 4** if one rounds up.
+
+```remember
+$\omega^2 = \dfrac{1}{LC}-\dfrac{1}{(RC)^2} = 10-1$. **A lossy partner lowers the resonance.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '22', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -50022,35 +51232,43 @@ $\varepsilon_r$ behaves like an air gap of only $d/\varepsilon_r$, so just add t
     VALUES (subj, tid, 'In the circuit shown in the figure, the value of the current $i$ will be given by', 'In the circuit shown in the figure, the value of the current $i$ will be given by
 
 ![A 5 V source with 1 Ω in series and 1 Ω to the bottom wire, node a in between. Separately, node b with 1 Ω to the bottom wire, joined through 3 Ω to a dependent source 4Vab. Vab is the voltage of a above b. The current i goes down through the 1 Ω at node b](fig:q-gate2008-q26)
-', '**Idea used:** the two halves are joined only by the bottom wire, so no current passes from one to the other. Find each node
-voltage alone, then use $V_{ab} = V_a - V_b$.
+', '**Answer: (B) 1.25 A.**
 
-1. Left half (equal divider): $V_a = 5 \times \dfrac{1}{1 + 1} = 2.5$ V.
-2. Right half: the dependent source drives $i$ through $3 + 1 = 4$ Ω: $i = \dfrac{4V_{ab}}{4} = V_{ab}$.
-3. Node b: $V_b = i \times 1 = i$.
-4. So $V_{ab} = 2.5 - i$. But $V_{ab} = i$, so $i = 2.5 - i$.
-5. $2i = 2.5$, so $i = 1.25$ A.
+### The idea
+The two halves touch only at **one** wire. One bridge between two islands: nobody can go over and come back. So no current flows from one to the other, and each half can be solved alone.
 
-**Quick check:** $V_{ab} = 1.25$ V, source $= 5$ V, $5/4 = 1.25$ A. It agrees.
+### This question, step by step
+1. Left: $V_a = \dfrac52 = 2.5$ V
+2. Right: $i = \dfrac{4V_{ab}}{4} = V_{ab}$, and $V_b = i$
+3. $V_{ab} = 2.5-i = i\Rightarrow i = 1.25$ A. Option **(B)**.
 
-**Answer: (B) 1.25 A.**
+### Why not the others
+**(D) 2.5** forgets $V_b$: takes $V_{ab} = V_a$. The great trap. **(A)**, **(C)** slips.
+
+```remember
+**One joining wire carries no current.** For a current one needs a way there and a way back.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown in the figure, the value of the current $i$ will be given by'), stem_md = 'In the circuit shown in the figure, the value of the current $i$ will be given by
 
 ![A 5 V source with 1 Ω in series and 1 Ω to the bottom wire, node a in between. Separately, node b with 1 Ω to the bottom wire, joined through 3 Ω to a dependent source 4Vab. Vab is the voltage of a above b. The current i goes down through the 1 Ω at node b](fig:q-gate2008-q26)
-', solution_md = '**Idea used:** the two halves are joined only by the bottom wire, so no current passes from one to the other. Find each node
-voltage alone, then use $V_{ab} = V_a - V_b$.
+', solution_md = '**Answer: (B) 1.25 A.**
 
-1. Left half (equal divider): $V_a = 5 \times \dfrac{1}{1 + 1} = 2.5$ V.
-2. Right half: the dependent source drives $i$ through $3 + 1 = 4$ Ω: $i = \dfrac{4V_{ab}}{4} = V_{ab}$.
-3. Node b: $V_b = i \times 1 = i$.
-4. So $V_{ab} = 2.5 - i$. But $V_{ab} = i$, so $i = 2.5 - i$.
-5. $2i = 2.5$, so $i = 1.25$ A.
+### The idea
+The two halves touch only at **one** wire. One bridge between two islands: nobody can go over and come back. So no current flows from one to the other, and each half can be solved alone.
 
-**Quick check:** $V_{ab} = 1.25$ V, source $= 5$ V, $5/4 = 1.25$ A. It agrees.
+### This question, step by step
+1. Left: $V_a = \dfrac52 = 2.5$ V
+2. Right: $i = \dfrac{4V_{ab}}{4} = V_{ab}$, and $V_b = i$
+3. $V_{ab} = 2.5-i = i\Rightarrow i = 1.25$ A. Option **(B)**.
 
-**Answer: (B) 1.25 A.**
+### Why not the others
+**(D) 2.5** forgets $V_b$: takes $V_{ab} = V_a$. The great trap. **(A)**, **(C)** slips.
+
+```remember
+**One joining wire carries no current.** For a current one needs a way there and a way back.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '26', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -52790,24 +54008,23 @@ capacitor.
 
 The capacitor charged upto 5 μs, as per the current profile given in the figure, is connected across an inductor of 0.6 mH. Then the value
 of voltage across the capacitor after 1 μs will approximately be
-', '**Idea used:** the charge is the area under the current curve. After that, a charged capacitor across an inductor swings like
-$v = V_0\cos\omega t$ with $\omega = 1/\sqrt{LC}$.
+', '**Answer: (D) −30.6 V.**
 
-**Charge at 5 μs**
-1. Area from 0 to 2 μs (triangle): $\frac{1}{2} \times 2 \times 4 = 4$ nC.
-2. The current falls from 4 mA to 0 in 6 μs, so at 5 μs it is $4 - 4 \times \frac{3}{6} = 2$ mA.
-3. Area from 2 to 5 μs (trapezium): $\frac{4 + 2}{2} \times 3 = 9$ nC.
-4. Total charge: $4 + 9 = 13$ nC.
-5. $V_0 = \dfrac{Q}{C} = \dfrac{13}{0.3} = 43.3$ V.
+### The idea
+Two acts. First the charge: the area under the current. Then the swing with the coil: $V_0\cos\omega t$.
 
-**Swing with the inductor**
-6. $LC = 0.6 \times 10^{-3} \times 0.3 \times 10^{-9} = 1.8 \times 10^{-13}$, so $\omega = \dfrac{1}{\sqrt{1.8 \times 10^{-13}}} = 2.357 \times 10^6$ rad/s.
-7. At $t = 1$ μs: $\omega t = 2.357$ rad $= 135^\circ$.
-8. $v = 43.3 \times \cos 135^\circ = 43.3 \times (-0.707) = -30.6$ V.
+### This question, step by step
+1. Area to 5 µs: $\tfrac12\times2\times4+\dfrac{4+2}{2}\times3 = 13$ nC
+2. $V_0 = \dfrac{13}{0.3} = 43.3$ V
+3. $\omega = \dfrac{1}{\sqrt{0.6\text{ mH}\times0.3\text{ nF}}} = 2.36\times10^6$: after 1 µs 2.36 rad = 135°
+4. $43.3\cos135° = -30.6$ V. Option **(D)**.
 
-**Without a calculator:** $\frac{3\pi}{4} = 2.356$, so the angle is exactly $135^\circ$ and the factor is $-0.7$. $43 \times 0.7 \approx 30$.
+### Why not the others
+**(C) −23.5** comes from a wrong charge (10 nC). **(A)**, **(B)** are positive: but more than 90° have gone by. The trap: 2.36 taken as **degrees**.
 
-**Answer: (D) −30.6 V.**
+```remember
+**mA × µs = nC. ωt is in radians.** cos 135° = −0.707.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q77', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 76 and 77: The current $i(t)$ sketched in the figure flows through an initially uncharged 0.3 nF capacitor. The...'), stem_md = '**Statement for Linked Answer Questions 76 and 77:** The current $i(t)$ sketched in the figure flows through an initially uncharged 0.3 nF
@@ -52817,24 +54034,23 @@ capacitor.
 
 The capacitor charged upto 5 μs, as per the current profile given in the figure, is connected across an inductor of 0.6 mH. Then the value
 of voltage across the capacitor after 1 μs will approximately be
-', solution_md = '**Idea used:** the charge is the area under the current curve. After that, a charged capacitor across an inductor swings like
-$v = V_0\cos\omega t$ with $\omega = 1/\sqrt{LC}$.
+', solution_md = '**Answer: (D) −30.6 V.**
 
-**Charge at 5 μs**
-1. Area from 0 to 2 μs (triangle): $\frac{1}{2} \times 2 \times 4 = 4$ nC.
-2. The current falls from 4 mA to 0 in 6 μs, so at 5 μs it is $4 - 4 \times \frac{3}{6} = 2$ mA.
-3. Area from 2 to 5 μs (trapezium): $\frac{4 + 2}{2} \times 3 = 9$ nC.
-4. Total charge: $4 + 9 = 13$ nC.
-5. $V_0 = \dfrac{Q}{C} = \dfrac{13}{0.3} = 43.3$ V.
+### The idea
+Two acts. First the charge: the area under the current. Then the swing with the coil: $V_0\cos\omega t$.
 
-**Swing with the inductor**
-6. $LC = 0.6 \times 10^{-3} \times 0.3 \times 10^{-9} = 1.8 \times 10^{-13}$, so $\omega = \dfrac{1}{\sqrt{1.8 \times 10^{-13}}} = 2.357 \times 10^6$ rad/s.
-7. At $t = 1$ μs: $\omega t = 2.357$ rad $= 135^\circ$.
-8. $v = 43.3 \times \cos 135^\circ = 43.3 \times (-0.707) = -30.6$ V.
+### This question, step by step
+1. Area to 5 µs: $\tfrac12\times2\times4+\dfrac{4+2}{2}\times3 = 13$ nC
+2. $V_0 = \dfrac{13}{0.3} = 43.3$ V
+3. $\omega = \dfrac{1}{\sqrt{0.6\text{ mH}\times0.3\text{ nF}}} = 2.36\times10^6$: after 1 µs 2.36 rad = 135°
+4. $43.3\cos135° = -30.6$ V. Option **(D)**.
 
-**Without a calculator:** $\frac{3\pi}{4} = 2.356$, so the angle is exactly $135^\circ$ and the factor is $-0.7$. $43 \times 0.7 \approx 30$.
+### Why not the others
+**(C) −23.5** comes from a wrong charge (10 nC). **(A)**, **(B)** are positive: but more than 90° have gone by. The trap: 2.36 taken as **degrees**.
 
-**Answer: (D) −30.6 V.**
+```remember
+**mA × µs = nC. ωt is in radians.** cos 135° = −0.707.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q77', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '77', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -53703,33 +54919,43 @@ between the input power $P_{in}$ and output power $P_{out}$ in both the cases is
     VALUES (subj, tid, 'The equivalent capacitance of the input loop of the circuit shown is', 'The equivalent capacitance of the input loop of the circuit shown is
 
 ![Input current i1 passes through 1 kΩ, then another 1 kΩ, to a node with 100 μF to the bottom wire. A dependent current source 49i1 drives current into the same node; it is fed from the bottom wire through another 100 μF and 1 kΩ](fig:q-gate2009-q24)
-', '**Idea used:** the input current is only $i_1$, but the capacitor in the loop also gets $49i_1$ from the dependent source. It charges 50 times
-faster than $i_1$ alone would charge it, so to the input it looks like a much **smaller** capacitor.
+', '**Answer: (A) 2 μF.**
 
-1. Current into the first 100 μF capacitor: $i_1 + 49i_1 = 50i_1$.
-2. Its voltage: $v_c = \dfrac{1}{100\ \mu\text{F}}\displaystyle\int 50i_1\,dt$.
-3. Write this as if only $i_1$ were flowing: $v_c = \dfrac{1}{C_{eq}}\displaystyle\int i_1\,dt$.
-4. Compare: $C_{eq} = \dfrac{100}{50} = 2$ μF.
+### The idea
+You pour one glass into a tank, and a helper pours 49 glasses more. The level rises 50 times as fast. To you the tank seems 50 times **smaller**.
 
-**Note:** the second capacitor and its 1 kΩ are in series with a current source. They cannot change the current $49i_1$, so they do not matter.
+### This question, step by step
+1. Current into the capacitor: $i_1+49i_1 = 50i_1$
+2. $C = \dfrac{100}{50} = 2\ \mu$F. Option **(A)**.
 
-**Answer: (A) 2 μF.**
+### Why not the others
+- **(B) 100** forgets the helper.
+- **(D)**, **(C)** bring in the second capacitor. The trap: it lies in series with a current source and changes nothing.
+
+```remember
+**Current × 50 → C ÷ 50, but R × 50.** Both mean: impedance × 50.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2009-q24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The equivalent capacitance of the input loop of the circuit shown is'), stem_md = 'The equivalent capacitance of the input loop of the circuit shown is
 
 ![Input current i1 passes through 1 kΩ, then another 1 kΩ, to a node with 100 μF to the bottom wire. A dependent current source 49i1 drives current into the same node; it is fed from the bottom wire through another 100 μF and 1 kΩ](fig:q-gate2009-q24)
-', solution_md = '**Idea used:** the input current is only $i_1$, but the capacitor in the loop also gets $49i_1$ from the dependent source. It charges 50 times
-faster than $i_1$ alone would charge it, so to the input it looks like a much **smaller** capacitor.
+', solution_md = '**Answer: (A) 2 μF.**
 
-1. Current into the first 100 μF capacitor: $i_1 + 49i_1 = 50i_1$.
-2. Its voltage: $v_c = \dfrac{1}{100\ \mu\text{F}}\displaystyle\int 50i_1\,dt$.
-3. Write this as if only $i_1$ were flowing: $v_c = \dfrac{1}{C_{eq}}\displaystyle\int i_1\,dt$.
-4. Compare: $C_{eq} = \dfrac{100}{50} = 2$ μF.
+### The idea
+You pour one glass into a tank, and a helper pours 49 glasses more. The level rises 50 times as fast. To you the tank seems 50 times **smaller**.
 
-**Note:** the second capacitor and its 1 kΩ are in series with a current source. They cannot change the current $49i_1$, so they do not matter.
+### This question, step by step
+1. Current into the capacitor: $i_1+49i_1 = 50i_1$
+2. $C = \dfrac{100}{50} = 2\ \mu$F. Option **(A)**.
 
-**Answer: (A) 2 μF.**
+### Why not the others
+- **(B) 100** forgets the helper.
+- **(D)**, **(C)** bring in the second capacitor. The trap: it lies in series with a current source and changes nothing.
+
+```remember
+**Current × 50 → C ÷ 50, but R × 50.** Both mean: impedance × 50.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2009-q24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '24', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -54799,32 +56025,44 @@ proportional to $I_mI_a\sin\alpha$, where $\alpha$ is the angle between the two 
 the 2 Ω resistance.
 
 ![A 4 V voltage source, a 5 A current source and a 2 Ω resistor all in parallel](fig:q-gate2009-q47)
-', '**Idea used:** all three are in parallel, so they have the same voltage. An ideal voltage source fixes this voltage, whatever the current source does.
+', '**Answer: (B) (2 A; Put $V_S = 8$ V).**
 
-1. Voltage across the 2 Ω resistor: 4 V.
-2. Current: $4/2 = 2$ A.
-3. To double the current, double the voltage: $V_S = 8$ V, giving $8/2 = 4$ A.
+### The idea
+All three lie side by side. Who rules the voltage? The **voltage** source: 4 V, whatever the current source does. So the resistor sees 4 V.
 
-**Where do the 5 A go?** The resistor takes 2 A. The other 3 A go into the voltage source. Changing $I_S$ only changes this current, not the resistor
-current. So (C) and (D) cannot work.
+### This question, step by step
+1. $I = \dfrac42 = 2$ A
+2. Double the current → double the voltage → 8 V. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(C)**, **(D)** change the current source. That changes nothing in the resistor: the extra ampere go into the voltage source. The great trap.
+- **(A)** 5 A takes the current source for the resistor''s current.
+
+```remember
+**Side by side, the voltage source is the boss. In series, the current source is.** Here 3 A flow **into** the 4 V source: it is being charged.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2009-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the circuit shown, find out the current flowing through the 2 Ω resistance. Also identify the changes to be made to double the current through the 2 Ω...'), stem_md = 'For the circuit shown, find out the current flowing through the 2 Ω resistance. Also identify the changes to be made to double the current through
 the 2 Ω resistance.
 
 ![A 4 V voltage source, a 5 A current source and a 2 Ω resistor all in parallel](fig:q-gate2009-q47)
-', solution_md = '**Idea used:** all three are in parallel, so they have the same voltage. An ideal voltage source fixes this voltage, whatever the current source does.
+', solution_md = '**Answer: (B) (2 A; Put $V_S = 8$ V).**
 
-1. Voltage across the 2 Ω resistor: 4 V.
-2. Current: $4/2 = 2$ A.
-3. To double the current, double the voltage: $V_S = 8$ V, giving $8/2 = 4$ A.
+### The idea
+All three lie side by side. Who rules the voltage? The **voltage** source: 4 V, whatever the current source does. So the resistor sees 4 V.
 
-**Where do the 5 A go?** The resistor takes 2 A. The other 3 A go into the voltage source. Changing $I_S$ only changes this current, not the resistor
-current. So (C) and (D) cannot work.
+### This question, step by step
+1. $I = \dfrac42 = 2$ A
+2. Double the current → double the voltage → 8 V. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(C)**, **(D)** change the current source. That changes nothing in the resistor: the extra ampere go into the voltage source. The great trap.
+- **(A)** 5 A takes the current source for the resistor''s current.
+
+```remember
+**Side by side, the voltage source is the boss. In series, the current source is.** Here 3 A flow **into** the 4 V source: it is being charged.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2009-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '47', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -55388,17 +56626,23 @@ transformer has a magnetizing inductance of $400/\pi$ mH.
 ![Current source i(t) feeding a 1:1 transformer. The secondary terminals A and B feed a 30 Ω resistor through a switch S](fig:q-gate2009-q54)
 
 If the waveform of $i(t)$ is changed to $i(t) = 10\sin(100\pi t)$ A, the peak voltage across A and B with S closed is
-', '**Idea used:** the transformer is 1:1 and lossless, so the source simply sees its magnetising inductance in parallel with the 30 Ω load.
+', '**Answer: (B) 240 V.**
 
-1. Magnetising reactance: $X_m = 100\pi \times \dfrac{400}{\pi} \times 10^{-3} = 40$ Ω.
-2. 30 Ω in parallel with $j40$ Ω: the magnitude is $\dfrac{30 \times 40}{\sqrt{30^2 + 40^2}} = \dfrac{1200}{50} = 24$ Ω.
-3. Peak voltage: $10 \times 24 = 240$ V.
+### The idea
+A 1 : 1 transformer without loss: the source sees two things side by side, the 30 Ω load and the magnetising coil.
 
-**Without a calculator:** it is the 3-4-5 triangle: 30, 40, 50.
+### This question, step by step
+1. $X_m = 100\pi\times\dfrac{0.4}{\pi} = 40\ \Omega$
+2. $30\parallel j40$: size $\dfrac{30\times40}{50} = 24\ \Omega$
+3. $10\times24 = 240$ V. Option **(B)**.
 
-**Quick check:** the resistor takes $240/30 = 8$ A and the inductance $240/40 = 6$ A. $\sqrt{8^2 + 6^2} = 10$ A. Correct.
+### Why not the others
+- **(A) 400 V** is with S **open**. The great trap.
+- 300 V forgets the coil (not offered). **(C)**, **(D)** no.
 
-**Answer: (B) 240 V.**
+```remember
+**R beside X: product over the slanting side.** 3-4-5 again. Current source: more load, **less** voltage.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2009-q54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Common Data for Questions 53 and 54: The circuit diagram shows a two-winding, lossless transformer with no leakage flux, excited from a current source,...'), stem_md = '**Common Data for Questions 53 and 54:** The circuit diagram shows a two-winding, lossless transformer with no leakage flux, excited from a current source, $i(t)$. The
@@ -55407,17 +56651,23 @@ transformer has a magnetizing inductance of $400/\pi$ mH.
 ![Current source i(t) feeding a 1:1 transformer. The secondary terminals A and B feed a 30 Ω resistor through a switch S](fig:q-gate2009-q54)
 
 If the waveform of $i(t)$ is changed to $i(t) = 10\sin(100\pi t)$ A, the peak voltage across A and B with S closed is
-', solution_md = '**Idea used:** the transformer is 1:1 and lossless, so the source simply sees its magnetising inductance in parallel with the 30 Ω load.
+', solution_md = '**Answer: (B) 240 V.**
 
-1. Magnetising reactance: $X_m = 100\pi \times \dfrac{400}{\pi} \times 10^{-3} = 40$ Ω.
-2. 30 Ω in parallel with $j40$ Ω: the magnitude is $\dfrac{30 \times 40}{\sqrt{30^2 + 40^2}} = \dfrac{1200}{50} = 24$ Ω.
-3. Peak voltage: $10 \times 24 = 240$ V.
+### The idea
+A 1 : 1 transformer without loss: the source sees two things side by side, the 30 Ω load and the magnetising coil.
 
-**Without a calculator:** it is the 3-4-5 triangle: 30, 40, 50.
+### This question, step by step
+1. $X_m = 100\pi\times\dfrac{0.4}{\pi} = 40\ \Omega$
+2. $30\parallel j40$: size $\dfrac{30\times40}{50} = 24\ \Omega$
+3. $10\times24 = 240$ V. Option **(B)**.
 
-**Quick check:** the resistor takes $240/30 = 8$ A and the inductance $240/40 = 6$ A. $\sqrt{8^2 + 6^2} = 10$ A. Correct.
+### Why not the others
+- **(A) 400 V** is with S **open**. The great trap.
+- 300 V forgets the coil (not offered). **(C)**, **(D)** no.
 
-**Answer: (B) 240 V.**
+```remember
+**R beside X: product over the slanting side.** 3-4-5 again. Current source: more load, **less** voltage.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2009-q54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '54', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -55789,18 +57039,24 @@ In the autotransformer obtained in Question 57, the current in each coil is
 ![A 5 V source with 2 kΩ in series and 2 kΩ to the bottom wire. From this node a dependent source 3VAB (+ on the left) leads to terminal A. A 1 kΩ resistor joins A to B, the bottom wire](fig:q-gate2009-q59)
 
 For the circuit given above, the Thevenin''s resistance across the terminals A and B is
-', '**Idea used:** with a dependent source, switch off only the independent source, apply a test voltage $V$ at A-B and find the current $I$ it drives. Then
-$R_{th} = V/I$.
+', '**Answer: (B) 0.2 kΩ.**
 
-1. Short the 5 V source. The two 2 kΩ resistors are then in parallel: 1 kΩ from the left node to B.
-2. Apply $V$ at A, so $V_{AB} = V$.
-3. The dependent source has its + side on the left node. So the left node is at $V + 3V = 4V$.
-4. Current in the left 1 kΩ: $4V/1 = 4V$ mA (with $V$ in volts).
-5. Current in the 1 kΩ across A-B: $V/1 = V$ mA.
-6. Total current: $I = 5V$ mA.
-7. $R_{th} = \dfrac{V}{5V\ \text{mA}} = 0.2$ kΩ.
+### The idea
+With a dependent source: put the independent ones to sleep, press $V$ on the terminals yourself, and see how much current it takes.
 
-**Answer: (B) 0.2 kΩ.**
+### This question, step by step
+1. 5 V asleep: left $2\parallel2 = 1$ kΩ
+2. Press $V$ on A. The diamond lifts the left node to $V+3V = 4V$
+3. Currents: left $\dfrac{4V}{1}$, right $\dfrac V1$: together $5V$
+4. $R = \dfrac V{5V} = 0.2$ kΩ. Option **(B)**.
+
+### Why not the others
+- **(A) 0.5** $= 1\parallel1$ forgets the diamond. The great trap: a dependent source is **never** put to sleep.
+- **(D)**, **(C)** slips in $4V$.
+
+```remember
+**Press 1 V, count the milliampere, turn it over.** 5 mA → 0.2 kΩ.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2009-q59', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 59 and 60: For the circuit given above, the Thevenin''s resistance across the terminals A and B is'), stem_md = '**Statement for Linked Answer Questions 59 and 60:**
@@ -55808,18 +57064,24 @@ $R_{th} = V/I$.
 ![A 5 V source with 2 kΩ in series and 2 kΩ to the bottom wire. From this node a dependent source 3VAB (+ on the left) leads to terminal A. A 1 kΩ resistor joins A to B, the bottom wire](fig:q-gate2009-q59)
 
 For the circuit given above, the Thevenin''s resistance across the terminals A and B is
-', solution_md = '**Idea used:** with a dependent source, switch off only the independent source, apply a test voltage $V$ at A-B and find the current $I$ it drives. Then
-$R_{th} = V/I$.
+', solution_md = '**Answer: (B) 0.2 kΩ.**
 
-1. Short the 5 V source. The two 2 kΩ resistors are then in parallel: 1 kΩ from the left node to B.
-2. Apply $V$ at A, so $V_{AB} = V$.
-3. The dependent source has its + side on the left node. So the left node is at $V + 3V = 4V$.
-4. Current in the left 1 kΩ: $4V/1 = 4V$ mA (with $V$ in volts).
-5. Current in the 1 kΩ across A-B: $V/1 = V$ mA.
-6. Total current: $I = 5V$ mA.
-7. $R_{th} = \dfrac{V}{5V\ \text{mA}} = 0.2$ kΩ.
+### The idea
+With a dependent source: put the independent ones to sleep, press $V$ on the terminals yourself, and see how much current it takes.
 
-**Answer: (B) 0.2 kΩ.**
+### This question, step by step
+1. 5 V asleep: left $2\parallel2 = 1$ kΩ
+2. Press $V$ on A. The diamond lifts the left node to $V+3V = 4V$
+3. Currents: left $\dfrac{4V}{1}$, right $\dfrac V1$: together $5V$
+4. $R = \dfrac V{5V} = 0.2$ kΩ. Option **(B)**.
+
+### Why not the others
+- **(A) 0.5** $= 1\parallel1$ forgets the diamond. The great trap: a dependent source is **never** put to sleep.
+- **(D)**, **(C)** slips in $4V$.
+
+```remember
+**Press 1 V, count the milliampere, turn it over.** 5 mA → 0.2 kΩ.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2009-q59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '59', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -55884,17 +57146,24 @@ $R_{th} = V/I$.
 ![A 5 V source with 2 kΩ in series and 2 kΩ to the bottom wire. From this node a dependent source 3VAB (+ on the left) leads to terminal A. A 1 kΩ resistor joins A to B, the bottom wire](fig:q-gate2009-q60-s)
 
 For the circuit given above, the Thevenin''s voltage across the terminals A and B is
-', '**Idea used:** leave A-B open. The voltage there is the Thevenin voltage. Call it $V$, so the dependent source is $3V$.
+', '**Answer: (D) 0.5 V.**
 
-1. Replace the 5 V source and the two 2 kΩ resistors by their own Thevenin circuit: $5 \times \dfrac{2}{2 + 2} = 2.5$ V behind $2 \parallel 2 = 1$ kΩ.
-2. The left node is at $V + 3V = 4V$.
-3. Current from the 2.5 V through 1 kΩ: $\dfrac{2.5 - 4V}{1}$ mA.
-4. The same current passes through the 1 kΩ across A-B: $\dfrac{V}{1}$ mA.
-5. $2.5 - 4V = V$, so $5V = 2.5$ and $V = 0.5$ V.
+### The idea
+Make the left part small first (Thevenin of the 5 V and the two 2 kΩ). Then one loop with one unknown is left.
 
-**Quick check:** left node $= 2$ V, current $= 2.5 - 2 = 0.5$ mA, and $0.5\ \text{mA} \times 1\ \text{k}\Omega = 0.5$ V. Correct.
+### This question, step by step
+1. Left: 2.5 V behind 1 kΩ
+2. Unknown $V$ at A. The node before the diamond: $V+3V = 4V$
+3. Same current through both 1 kΩ: $2.5-4V = V$
+4. $V = 0.5$ V. Option **(D)**.
 
-**Answer: (D) 0.5 V.**
+### Why not the others
+- **(A) 1.25** $= \dfrac{2.5}{2}$ forgets the diamond. The great trap.
+- **(C) 1**, **(B) 0.25** slips.
+
+```remember
+Check with the question before: short current $= \dfrac{2.5}{1} = 2.5$ mA (short: $V = 0$, no diamond). $\dfrac{0.5}{2.5} = 0.2$ kΩ ✓
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2009-q60', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 59 and 60: For the circuit given above, the Thevenin''s voltage across the terminals A and B is'), stem_md = '**Statement for Linked Answer Questions 59 and 60:**
@@ -55902,17 +57171,24 @@ For the circuit given above, the Thevenin''s voltage across the terminals A and 
 ![A 5 V source with 2 kΩ in series and 2 kΩ to the bottom wire. From this node a dependent source 3VAB (+ on the left) leads to terminal A. A 1 kΩ resistor joins A to B, the bottom wire](fig:q-gate2009-q60-s)
 
 For the circuit given above, the Thevenin''s voltage across the terminals A and B is
-', solution_md = '**Idea used:** leave A-B open. The voltage there is the Thevenin voltage. Call it $V$, so the dependent source is $3V$.
+', solution_md = '**Answer: (D) 0.5 V.**
 
-1. Replace the 5 V source and the two 2 kΩ resistors by their own Thevenin circuit: $5 \times \dfrac{2}{2 + 2} = 2.5$ V behind $2 \parallel 2 = 1$ kΩ.
-2. The left node is at $V + 3V = 4V$.
-3. Current from the 2.5 V through 1 kΩ: $\dfrac{2.5 - 4V}{1}$ mA.
-4. The same current passes through the 1 kΩ across A-B: $\dfrac{V}{1}$ mA.
-5. $2.5 - 4V = V$, so $5V = 2.5$ and $V = 0.5$ V.
+### The idea
+Make the left part small first (Thevenin of the 5 V and the two 2 kΩ). Then one loop with one unknown is left.
 
-**Quick check:** left node $= 2$ V, current $= 2.5 - 2 = 0.5$ mA, and $0.5\ \text{mA} \times 1\ \text{k}\Omega = 0.5$ V. Correct.
+### This question, step by step
+1. Left: 2.5 V behind 1 kΩ
+2. Unknown $V$ at A. The node before the diamond: $V+3V = 4V$
+3. Same current through both 1 kΩ: $2.5-4V = V$
+4. $V = 0.5$ V. Option **(D)**.
 
-**Answer: (D) 0.5 V.**
+### Why not the others
+- **(A) 1.25** $= \dfrac{2.5}{2}$ forgets the diamond. The great trap.
+- **(C) 1**, **(B) 0.25** slips.
+
+```remember
+Check with the question before: short current $= \dfrac{2.5}{1} = 2.5$ mA (short: $V = 0$, no diamond). $\dfrac{0.5}{2.5} = 0.2$ kΩ ✓
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2009-q60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '60', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -56106,32 +57382,42 @@ So $h[n] = \{1, 1, 1, 1\}$.
 $z_{ij}$. A 1 Ω resistor is connected in series with the network at port 1 as shown in the figure. The impedance matrix of the modified two-port network (shown as a dashed box) is
 
 ![Two-port P with terminals a, b on the left and c, d on the right. A 1 Ω resistor from terminal e to a; f is joined to b. A dashed box encloses both, with ports (e, f) and (c, d)](fig:q-gate2010-q34)
-', '**Idea used:** the resistor carries only $I_1$, and its voltage drop appears only in $V_1$.
+', '**Answer: (C) $\begin{pmatrix} z_{11} + 1 & z_{12} \\ z_{21} & z_{22} \end{pmatrix}$.**
 
-1. Network P alone: $V_{ab} = z_{11}I_1 + z_{12}I_2$ and $V_2 = z_{21}I_1 + z_{22}I_2$.
-2. New port 1 voltage: $V_1 = 1 \times I_1 + V_{ab} = (z_{11} + 1)I_1 + z_{12}I_2$.
-3. Port 2 is not touched: $V_2 = z_{21}I_1 + z_{22}I_2$.
-4. So only $z_{11}$ changes, to $z_{11} + 1$.
+### The idea
+The new resistor carries only $I_1$, and it changes only $V_1$. So only the place *$V_1$ by $I_1$* changes: $z_{11}$.
 
-**Remember:** a series element at a port changes only the $z$ on the diagonal for that port.
+### This question
+$V_1 = 1\cdot I_1+z_{11}I_1+z_{12}I_2$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(D)** changes $z_{21}$ too: but with port 2 open the voltage there comes from the current $I_1$, which is the same. The great trap.
+- **(A)**, **(B)** touch $z_{22}$: port 2 was not touched.
+
+```remember
+**Series at port 1 → $z_{11}$ alone. Across port 1 → $y_{11}$ alone.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The two-port network P shown in the figure has ports 1 and 2, denoted by terminals (a, b) and (c, d), respectively. It has an impedance matrix $Z$ with...'), stem_md = 'The two-port network P shown in the figure has ports 1 and 2, denoted by terminals (a, b) and (c, d), respectively. It has an impedance matrix $Z$ with parameters denoted by
 $z_{ij}$. A 1 Ω resistor is connected in series with the network at port 1 as shown in the figure. The impedance matrix of the modified two-port network (shown as a dashed box) is
 
 ![Two-port P with terminals a, b on the left and c, d on the right. A 1 Ω resistor from terminal e to a; f is joined to b. A dashed box encloses both, with ports (e, f) and (c, d)](fig:q-gate2010-q34)
-', solution_md = '**Idea used:** the resistor carries only $I_1$, and its voltage drop appears only in $V_1$.
+', solution_md = '**Answer: (C) $\begin{pmatrix} z_{11} + 1 & z_{12} \\ z_{21} & z_{22} \end{pmatrix}$.**
 
-1. Network P alone: $V_{ab} = z_{11}I_1 + z_{12}I_2$ and $V_2 = z_{21}I_1 + z_{22}I_2$.
-2. New port 1 voltage: $V_1 = 1 \times I_1 + V_{ab} = (z_{11} + 1)I_1 + z_{12}I_2$.
-3. Port 2 is not touched: $V_2 = z_{21}I_1 + z_{22}I_2$.
-4. So only $z_{11}$ changes, to $z_{11} + 1$.
+### The idea
+The new resistor carries only $I_1$, and it changes only $V_1$. So only the place *$V_1$ by $I_1$* changes: $z_{11}$.
 
-**Remember:** a series element at a port changes only the $z$ on the diagonal for that port.
+### This question
+$V_1 = 1\cdot I_1+z_{11}I_1+z_{12}I_2$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(D)** changes $z_{21}$ too: but with port 2 open the voltage there comes from the current $I_1$, which is the same. The great trap.
+- **(A)**, **(B)** touch $z_{22}$: port 2 was not touched.
+
+```remember
+**Series at port 1 → $z_{11}$ alone. Across port 1 → $y_{11}$ alone.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '34', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -57678,16 +58964,22 @@ Which of the following circuits is a realization of the above function $F$?
 ![Switch closing at t = 0, inductor L with current i to the right, and capacitor C charged to 100 V with its lower plate positive, all in one loop](fig:q-gate2010-q54)
 
 The initial current through the inductor is zero, while the initial capacitor voltage is 100 V. The switch is closed at $t = 0$. The current $i$ through the circuit is:
-', '**Idea used:** a charged capacitor across an inductor gives a sine wave current that starts from zero. Its frequency is $\omega = \dfrac{1}{\sqrt{LC}}$, and its peak comes from energy: $\frac{1}{2}LI^2 = \frac{1}{2}CV^2$.
+', '**Answer: (D) $10\sin(10^4t)$ A.**
 
-1. The current starts at zero, so it is a **sine**, not a cosine. (A) and (C) are out.
-2. $LC = 10^{-3} \times 10 \times 10^{-6} = 10^{-8}$, so $\omega = \dfrac{1}{10^{-4}} = 10^4$ rad/s.
-3. Peak current: $I = V\sqrt{\dfrac{C}{L}} = 100 \times \sqrt{\dfrac{10^{-5}}{10^{-3}}} = 100 \times 0.1 = 10$ A.
-4. Direction: the lower plate is positive, so the current leaves it, goes through the switch and passes L from left to right, the same way as $i$. So $i$ is positive.
+### The idea
+Current starts at zero: a **sine**. How high? All the energy of the capacitor goes once completely into the coil.
 
-$i = 10\sin(10^4t)$ A.
+### This question, step by step
+1. $\omega = \dfrac{1}{\sqrt{10^{-3}\times10^{-5}}} = 10^4$
+2. $\tfrac12LI^2 = \tfrac12CV^2\Rightarrow I = 100\sqrt{\dfrac{10^{-5}}{10^{-3}}} = 10$ A. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(A)**, **(C)** cosine: a jump of the coil''s current. Not possible.
+- **(B) 5**: a lost factor. The near trap.
+
+```remember
+**$\sqrt{L/C}$ is the *resistance* of the swing**: here 10 Ω, so $\frac{100}{10} = 10$ A.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 54 and 55: The L-C circuit shown in the figure has an inductance $L = 1$ mH and a capacitance $C = 10$ μF. The initial...'), stem_md = '**Statement for Linked Answer Questions 54 and 55:** The L-C circuit shown in the figure has an inductance $L = 1$ mH and a capacitance $C = 10$ μF.
@@ -57695,16 +58987,22 @@ $i = 10\sin(10^4t)$ A.
 ![Switch closing at t = 0, inductor L with current i to the right, and capacitor C charged to 100 V with its lower plate positive, all in one loop](fig:q-gate2010-q54)
 
 The initial current through the inductor is zero, while the initial capacitor voltage is 100 V. The switch is closed at $t = 0$. The current $i$ through the circuit is:
-', solution_md = '**Idea used:** a charged capacitor across an inductor gives a sine wave current that starts from zero. Its frequency is $\omega = \dfrac{1}{\sqrt{LC}}$, and its peak comes from energy: $\frac{1}{2}LI^2 = \frac{1}{2}CV^2$.
+', solution_md = '**Answer: (D) $10\sin(10^4t)$ A.**
 
-1. The current starts at zero, so it is a **sine**, not a cosine. (A) and (C) are out.
-2. $LC = 10^{-3} \times 10 \times 10^{-6} = 10^{-8}$, so $\omega = \dfrac{1}{10^{-4}} = 10^4$ rad/s.
-3. Peak current: $I = V\sqrt{\dfrac{C}{L}} = 100 \times \sqrt{\dfrac{10^{-5}}{10^{-3}}} = 100 \times 0.1 = 10$ A.
-4. Direction: the lower plate is positive, so the current leaves it, goes through the switch and passes L from left to right, the same way as $i$. So $i$ is positive.
+### The idea
+Current starts at zero: a **sine**. How high? All the energy of the capacitor goes once completely into the coil.
 
-$i = 10\sin(10^4t)$ A.
+### This question, step by step
+1. $\omega = \dfrac{1}{\sqrt{10^{-3}\times10^{-5}}} = 10^4$
+2. $\tfrac12LI^2 = \tfrac12CV^2\Rightarrow I = 100\sqrt{\dfrac{10^{-5}}{10^{-3}}} = 10$ A. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(A)**, **(C)** cosine: a jump of the coil''s current. Not possible.
+- **(B) 5**: a lost factor. The near trap.
+
+```remember
+**$\sqrt{L/C}$ is the *resistance* of the swing**: here 10 Ω, so $\frac{100}{10} = 10$ A.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '54', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -58219,31 +59517,45 @@ The first digit must be 3 or 4. The other three places can each be 2, 3 or 4: $3
     VALUES (subj, tid, 'The r.m.s value of the current $i(t)$ in the circuit shown below is', 'The r.m.s value of the current $i(t)$ in the circuit shown below is
 
 ![The source 1.0 sin t V in series with 1 Ω drives current i(t) into two branches in parallel: 1 F in series with 1 H, and 1 Ω](fig:q-gate2011-q3)
-', '**Idea used:** at the frequency where $\omega L = \dfrac{1}{\omega C}$, a series L and C branch has zero impedance,
-so it shorts anything in parallel with it.
+', '**Answer: (B) $\dfrac{1}{\sqrt 2}$ A.**
 
-1. The source is $\sin t$, so $\omega = 1$ rad/s.
-2. Top branch: $j\omega L + \dfrac{1}{j\omega C} = j1 - j1 = 0$. It is a short circuit.
-3. The short puts the middle 1 Ω out of the circuit. Only the 1 Ω in series with the source is left.
-4. $i(t) = \dfrac{\sin t}{1} = \sin t$ A, with peak 1 A.
-5. r.m.s. value $= \dfrac{1}{\sqrt 2}$ A.
+### The idea
+$\sin t$ means $\omega = 1$. With 1 H and 1 F the two reactances are 1 and −1: in series they make **zero**. A wire! It shorts the 1 Ω beside it.
 
-**Answer: (B).**
+### This question, step by step
+1. Only the first 1 Ω is left: $i = \sin t$, peak 1 A
+2. r.m.s.: $\dfrac{1}{\sqrt2}$. Option **(B)**.
+
+### Why not the others
+- **(C) 1 A** is the peak. The great trap.
+- **(A) ½** takes the two resistors in series, without seeing the short.
+- **(D)** no.
+
+```remember
+**1 H, 1 F, sin t: smell of resonance.** r.m.s. is asked: read to the end.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate2011-q3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The r.m.s value of the current $i(t)$ in the circuit shown below is'), stem_md = 'The r.m.s value of the current $i(t)$ in the circuit shown below is
 
 ![The source 1.0 sin t V in series with 1 Ω drives current i(t) into two branches in parallel: 1 F in series with 1 H, and 1 Ω](fig:q-gate2011-q3)
-', solution_md = '**Idea used:** at the frequency where $\omega L = \dfrac{1}{\omega C}$, a series L and C branch has zero impedance,
-so it shorts anything in parallel with it.
+', solution_md = '**Answer: (B) $\dfrac{1}{\sqrt 2}$ A.**
 
-1. The source is $\sin t$, so $\omega = 1$ rad/s.
-2. Top branch: $j\omega L + \dfrac{1}{j\omega C} = j1 - j1 = 0$. It is a short circuit.
-3. The short puts the middle 1 Ω out of the circuit. Only the 1 Ω in series with the source is left.
-4. $i(t) = \dfrac{\sin t}{1} = \sin t$ A, with peak 1 A.
-5. r.m.s. value $= \dfrac{1}{\sqrt 2}$ A.
+### The idea
+$\sin t$ means $\omega = 1$. With 1 H and 1 F the two reactances are 1 and −1: in series they make **zero**. A wire! It shorts the 1 Ω beside it.
 
-**Answer: (B).**
+### This question, step by step
+1. Only the first 1 Ω is left: $i = \sin t$, peak 1 A
+2. r.m.s.: $\dfrac{1}{\sqrt2}$. Option **(B)**.
+
+### Why not the others
+- **(C) 1 A** is the peak. The great trap.
+- **(A) ½** takes the two resistors in series, without seeing the short.
+- **(D)** no.
+
+```remember
+**1 H, 1 F, sin t: smell of resonance.** r.m.s. is asked: read to the end.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate2011-q3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -59423,15 +60735,23 @@ This is characteristic (C).
 $V_S = 1\angle 0$ V, $\quad I_S = \sqrt2\angle\pi/4$ A, $\quad I_{RL} = \sqrt2\angle{-\pi/4}$ A
 
 The power dissipated in the resistor R is
-', '**Idea used:** L and C use no average power, so the resistor power is the power of the R-L branch: $P = VI\cos\phi$. (The phasors are rms values.)
+', '**Answer: (B) 1 W.**
 
-1. $V = 1$ V and $I_{RL} = \sqrt2$ A.
-2. The angle between them is $45^\circ$: $\cos 45^\circ = \dfrac{1}{\sqrt2}$.
-3. $P = 1 \times \sqrt2 \times \dfrac{1}{\sqrt2} = 1$ W.
+### The idea
+Coil and capacitor eat nothing. So all power of the branch is eaten by R.
 
-**Check with the source current:** $1 \times \sqrt2 \times \cos 45^\circ = 1$ W. The same, because the capacitor takes no power.
+### This question
+$1\times\sqrt2\times\cos45° = 1$ W. Option **(B)**.
 
-**Answer: (B) 1 W.**
+**Check with the source:** also 45°, also 1 W ✓
+
+### Why not the others
+- **(C) √2** forgets the cosine. The great trap.
+- **(A) 0.5** halves as for peaks. **(D) 2** no.
+
+```remember
+**Real part of the current × voltage:** $I_{RL} = 1-j$, so 1 A × 1 V. No cosine needed.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Common Data for Questions 50 and 51: An RLC circuit with relevant data is given below. $VS = 1\angle 0$ V, $\quad IS = \sqrt2\angle\pi/4$ A, $\quad I{RL} =...'), stem_md = '**Common Data for Questions 50 and 51:** An RLC circuit with relevant data is given below.
@@ -59441,15 +60761,23 @@ The power dissipated in the resistor R is
 $V_S = 1\angle 0$ V, $\quad I_S = \sqrt2\angle\pi/4$ A, $\quad I_{RL} = \sqrt2\angle{-\pi/4}$ A
 
 The power dissipated in the resistor R is
-', solution_md = '**Idea used:** L and C use no average power, so the resistor power is the power of the R-L branch: $P = VI\cos\phi$. (The phasors are rms values.)
+', solution_md = '**Answer: (B) 1 W.**
 
-1. $V = 1$ V and $I_{RL} = \sqrt2$ A.
-2. The angle between them is $45^\circ$: $\cos 45^\circ = \dfrac{1}{\sqrt2}$.
-3. $P = 1 \times \sqrt2 \times \dfrac{1}{\sqrt2} = 1$ W.
+### The idea
+Coil and capacitor eat nothing. So all power of the branch is eaten by R.
 
-**Check with the source current:** $1 \times \sqrt2 \times \cos 45^\circ = 1$ W. The same, because the capacitor takes no power.
+### This question
+$1\times\sqrt2\times\cos45° = 1$ W. Option **(B)**.
 
-**Answer: (B) 1 W.**
+**Check with the source:** also 45°, also 1 W ✓
+
+### Why not the others
+- **(C) √2** forgets the cosine. The great trap.
+- **(A) 0.5** halves as for peaks. **(D) 2** no.
+
+```remember
+**Real part of the current × voltage:** $I_{RL} = 1-j$, so 1 A × 1 V. No cosine needed.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '50', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -59513,15 +60841,23 @@ The power dissipated in the resistor R is
 $V_S = 1\angle 0$ V, $\quad I_S = \sqrt2\angle\pi/4$ A, $\quad I_{RL} = \sqrt2\angle{-\pi/4}$ A
 
 The current $I_C$ in the figure above is
-', '**Idea used:** Kirchhoff''s current law with phasors: $I_C = I_S - I_{RL}$.
+', '**Answer: (D) $+j2$ A.**
 
-1. $I_S = \sqrt2\angle 45^\circ = 1 + j1$.
-2. $I_{RL} = \sqrt2\angle{-45^\circ} = 1 - j1$.
-3. $I_C = (1 + j1) - (1 - j1) = j2$ A.
+### The idea
+What comes in − what goes one way = what goes the other way. With arrows, so use $a+jb$.
 
-**Quick check:** the current of a capacitor must lead its voltage by 90°. The voltage is at 0°, so $I_C$ must be $+j$. This removes (A) and (B) at once.
+### This question, step by step
+1. $\sqrt2\angle45° = 1+j$
+2. $\sqrt2\angle-45° = 1-j$
+3. Difference: $j2$. Option **(D)**.
 
-**Answer: (D) $+j2$ A.**
+### Why not the others
+- **(A)** wrong sign: the current of a coil. A capacitor''s current must be **ahead**: $+j$. So (A), (B) are out without a sum.
+- **(C)** a wrong size. The trap: subtracting only the lengths would give 0.
+
+```remember
+**√2∠45° = 1 + j.** The real parts cancel: a good sign, for a capacitor has none.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Common Data for Questions 50 and 51: An RLC circuit with relevant data is given below. $VS = 1\angle 0$ V, $\quad IS = \sqrt2\angle\pi/4$ A, $\quad I{RL} =...'), stem_md = '**Common Data for Questions 50 and 51:** An RLC circuit with relevant data is given below.
@@ -59531,15 +60867,23 @@ The current $I_C$ in the figure above is
 $V_S = 1\angle 0$ V, $\quad I_S = \sqrt2\angle\pi/4$ A, $\quad I_{RL} = \sqrt2\angle{-\pi/4}$ A
 
 The current $I_C$ in the figure above is
-', solution_md = '**Idea used:** Kirchhoff''s current law with phasors: $I_C = I_S - I_{RL}$.
+', solution_md = '**Answer: (D) $+j2$ A.**
 
-1. $I_S = \sqrt2\angle 45^\circ = 1 + j1$.
-2. $I_{RL} = \sqrt2\angle{-45^\circ} = 1 - j1$.
-3. $I_C = (1 + j1) - (1 - j1) = j2$ A.
+### The idea
+What comes in − what goes one way = what goes the other way. With arrows, so use $a+jb$.
 
-**Quick check:** the current of a capacitor must lead its voltage by 90°. The voltage is at 0°, so $I_C$ must be $+j$. This removes (A) and (B) at once.
+### This question, step by step
+1. $\sqrt2\angle45° = 1+j$
+2. $\sqrt2\angle-45° = 1-j$
+3. Difference: $j2$. Option **(D)**.
 
-**Answer: (D) $+j2$ A.**
+### Why not the others
+- **(A)** wrong sign: the current of a coil. A capacitor''s current must be **ahead**: $+j$. So (A), (B) are out without a sum.
+- **(C)** a wrong size. The trap: subtracting only the lengths would give 0.
+
+```remember
+**√2∠45° = 1 + j.** The real parts cancel: a good sign, for a capacitor has none.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '51', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -60339,35 +61683,43 @@ bowl had 17 toffees left, how many toffees were originally there in the bowl?
     VALUES (subj, tid, 'In the circuit shown below, the current through the inductor is', 'In the circuit shown below, the current through the inductor is
 
 ![Four outer nodes: left, top, right and bottom, and a centre node. Left to top 1 Ω; top to right j1 Ω carrying current I from top to right; left to bottom −j1 Ω; bottom to right 1 Ω. From the centre to the left node and to the right node: a 1∠0° V source each, plus side at the centre. From the centre up to the top node, and from the bottom node up to the centre: a 1∠0° A source each](fig:q-gate2012-q4)
-', '**Idea used:** nodal analysis. Take the centre node as the reference (0 V); the voltage sources then fix the left
-and right nodes straight away.
+', '**Answer: (C) $\dfrac{1}{1 + j}$ A.**
 
-1. Each voltage source has its + side at the centre, so $V_L = -1$ V and $V_R = -1$ V.
-2. KCL at the top node $T$: the current source pushes 1 A into $T$. It leaves through 1 Ω (to $L$) and
-   $j1\ \Omega$ (to $R$):
-   $\dfrac{V_T - (-1)}{1} + \dfrac{V_T - (-1)}{j1} = 1$.
-3. So $(V_T + 1)\left(1 + \dfrac{1}{j}\right) = (V_T + 1)(1 - j) = 1$, giving $V_T + 1 = \dfrac{1}{1 - j}$.
-4. Inductor current from $T$ to $R$: $I = \dfrac{V_T + 1}{j} = \dfrac{1}{j(1 - j)} = \dfrac{1}{1 + j}$ A.
-5. The bottom node does not matter here; it is a separate loop through the other sources.
+### The idea
+Choose the centre as zero. The two voltage sources then fix the left and the right node: both at −1 V. So left and right are at the **same** height, and the upper node sees two ways to the same height.
 
-**Answer: (C).**
+### This question, step by step
+1. 1 A comes into the top. It divides between 1 Ω and $j1\ \Omega$.
+2. Current divider: coil gets $\dfrac{1}{1+j}\times1$ A. Option **(C)**.
+
+### Why not the others
+- **(B)** wrong sign: arrow against. **(A)** counts the lower source too. The trap.
+- **(D) 0** would need a balanced bridge.
+
+```remember
+**Current divider: the *other* one above:** $\dfrac{1}{1+j1}$. Choose the zero point where most sources meet.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2012-q4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown below, the current through the inductor is'), stem_md = 'In the circuit shown below, the current through the inductor is
 
 ![Four outer nodes: left, top, right and bottom, and a centre node. Left to top 1 Ω; top to right j1 Ω carrying current I from top to right; left to bottom −j1 Ω; bottom to right 1 Ω. From the centre to the left node and to the right node: a 1∠0° V source each, plus side at the centre. From the centre up to the top node, and from the bottom node up to the centre: a 1∠0° A source each](fig:q-gate2012-q4)
-', solution_md = '**Idea used:** nodal analysis. Take the centre node as the reference (0 V); the voltage sources then fix the left
-and right nodes straight away.
+', solution_md = '**Answer: (C) $\dfrac{1}{1 + j}$ A.**
 
-1. Each voltage source has its + side at the centre, so $V_L = -1$ V and $V_R = -1$ V.
-2. KCL at the top node $T$: the current source pushes 1 A into $T$. It leaves through 1 Ω (to $L$) and
-   $j1\ \Omega$ (to $R$):
-   $\dfrac{V_T - (-1)}{1} + \dfrac{V_T - (-1)}{j1} = 1$.
-3. So $(V_T + 1)\left(1 + \dfrac{1}{j}\right) = (V_T + 1)(1 - j) = 1$, giving $V_T + 1 = \dfrac{1}{1 - j}$.
-4. Inductor current from $T$ to $R$: $I = \dfrac{V_T + 1}{j} = \dfrac{1}{j(1 - j)} = \dfrac{1}{1 + j}$ A.
-5. The bottom node does not matter here; it is a separate loop through the other sources.
+### The idea
+Choose the centre as zero. The two voltage sources then fix the left and the right node: both at −1 V. So left and right are at the **same** height, and the upper node sees two ways to the same height.
 
-**Answer: (C).**
+### This question, step by step
+1. 1 A comes into the top. It divides between 1 Ω and $j1\ \Omega$.
+2. Current divider: coil gets $\dfrac{1}{1+j}\times1$ A. Option **(C)**.
+
+### Why not the others
+- **(B)** wrong sign: arrow against. **(A)** counts the lower source too. The trap.
+- **(D) 0** would need a balanced bridge.
+
+```remember
+**Current divider: the *other* one above:** $\dfrac{1}{1+j1}$. Choose the zero point where most sources meet.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2012-q4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '4', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -61011,33 +62363,45 @@ field current of 1.8 A is
     VALUES (subj, tid, 'Assuming both the voltage sources are in phase, the value of R for which maximum power is transferred from circuit A to circuit B is', 'Assuming both the voltage sources are in phase, the value of R for which maximum power is transferred from circuit A to circuit B is
 
 ![Circuit A: a 10 V source in series with 2 Ω. Circuit B: R in series, then a capacitor of −j1 Ω in parallel with a 3 V source](fig:q-gate2012-q40)
-', '**Idea used:** the source side (10 V, 2 Ω) is fixed. It gives the most power when its terminal voltage is **half** of its open circuit voltage, whatever is connected.
+', '**Answer: (A) 0.8 Ω.**
 
-1. The capacitor is directly across the ideal 3 V source. It does not change the 3 V, so forget it.
-2. For maximum power the voltage between the two circuits must be $\dfrac{10}{2} = 5$ V.
-3. The current is then $\dfrac{10 - 5}{2} = 2.5$ A.
-4. The 5 V must be made by R and the 3 V source: $5 = 2.5R + 3$.
-5. $R = \dfrac{2}{2.5} = 0.8$ Ω.
+### The idea
+Circuit A gives the most when its terminal voltage is **half** of its 10 V. That holds for any B, also one with a source in it. The capacitor lies across the ideal 3 V source: forget it.
 
-**Trap:** "R = 2 Ω" (equal to the source resistance) forgets the 3 V source in circuit B.
+### This question, step by step
+1. Voltage between A and B: 5 V
+2. Current: $\dfrac{10-5}{2} = 2.5$ A
+3. $5 = 2.5R+3\Rightarrow R = 0.8\ \Omega$. Option **(A)**.
 
-**Answer: (A) 0.8 Ω.**
+### Why not the others
+- **(C) 2 Ω** $= $ source resistance, forgets the 3 V. The great trap.
+- **(D) 2.8** adds, **(B)** a slip.
+
+```remember
+**Half the open voltage: this form of the theorem always works**, for every load.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Assuming both the voltage sources are in phase, the value of R for which maximum power is transferred from circuit A to circuit B is'), stem_md = 'Assuming both the voltage sources are in phase, the value of R for which maximum power is transferred from circuit A to circuit B is
 
 ![Circuit A: a 10 V source in series with 2 Ω. Circuit B: R in series, then a capacitor of −j1 Ω in parallel with a 3 V source](fig:q-gate2012-q40)
-', solution_md = '**Idea used:** the source side (10 V, 2 Ω) is fixed. It gives the most power when its terminal voltage is **half** of its open circuit voltage, whatever is connected.
+', solution_md = '**Answer: (A) 0.8 Ω.**
 
-1. The capacitor is directly across the ideal 3 V source. It does not change the 3 V, so forget it.
-2. For maximum power the voltage between the two circuits must be $\dfrac{10}{2} = 5$ V.
-3. The current is then $\dfrac{10 - 5}{2} = 2.5$ A.
-4. The 5 V must be made by R and the 3 V source: $5 = 2.5R + 3$.
-5. $R = \dfrac{2}{2.5} = 0.8$ Ω.
+### The idea
+Circuit A gives the most when its terminal voltage is **half** of its 10 V. That holds for any B, also one with a source in it. The capacitor lies across the ideal 3 V source: forget it.
 
-**Trap:** "R = 2 Ω" (equal to the source resistance) forgets the 3 V source in circuit B.
+### This question, step by step
+1. Voltage between A and B: 5 V
+2. Current: $\dfrac{10-5}{2} = 2.5$ A
+3. $5 = 2.5R+3\Rightarrow R = 0.8\ \Omega$. Option **(A)**.
 
-**Answer: (A) 0.8 Ω.**
+### Why not the others
+- **(C) 2 Ω** $= $ source resistance, forgets the 3 V. The great trap.
+- **(D) 2.8** adds, **(B)** a slip.
+
+```remember
+**Half the open voltage: this form of the theorem always works**, for every load.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '40', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -61320,18 +62684,22 @@ transformer, then the no load current and power, respectively, are
 ![A box with port A (+ at the top) on the left and port B on the right](fig:q-gate2012-q50)
 
 For the same network, with 6 V dc connected at port A, 1 Ω connected at port B draws 7/3 A. If 8 V dc is connected to port A, the open circuit voltage at port B is
-', '**Idea used:** seen from port B the network is a Thevenin source $V_{oc}$ with a resistance $R_{th}$. $R_{th}$ does not change with the input. $V_{oc}$ changes with the input along a **straight line** (which need not pass through zero,
-because there can be sources inside).
+', '**Answer: (C) 8 V.**
 
-1. With 10 V: $V_{oc} = 3(R_{th} + 1)$ and $V_{oc} = 2(R_{th} + 2.5)$.
-2. $3R_{th} + 3 = 2R_{th} + 5$, so $R_{th} = 2$ Ω and $V_{oc} = 9$ V.
-3. With 6 V: $V_{oc} = \dfrac{7}{3}(2 + 1) = 7$ V.
-4. Straight line: 10 V gives 9 V and 6 V gives 7 V. 8 V is exactly in the middle.
-5. So $V_{oc} = \dfrac{9 + 7}{2} = 8$ V.
+### The idea
+From port B the box is a cell with a resistor. The resistor stays the same, only the cell''s voltage changes with the input, along a **straight line**. But this line need not go through zero: there may be sources in the box.
 
-**Trap:** simple proportion from 10 V gives $9 \times 0.8 = 7.2$ V. It is wrong, because the line does not pass through zero ($V_{oc} = 0.5V_A + 4$).
+### This question, step by step
+1. 10 V: $3(R+1) = 2(R+2.5)\Rightarrow R = 2$, $V_{oc} = 9$ V
+2. 6 V: $\dfrac73(2+1) = 7$ V
+3. 8 V lies just in the middle: $\dfrac{9+7}{2} = 8$ V. Option **(C)**.
 
-**Answer: (C) 8 V.**
+### Why not the others
+**7.2 V** (near (B)) comes from simple proportion, $9\times0.8$. The great trap: the line has an offset, $V_{oc} = 4+0.5V_A$. **(A)**, **(D)** no.
+
+```remember
+**Linear network: straight line, not always through zero.** The third measurement is given just for this.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Common Data for Questions 50 and 51: With 10 V dc connected at port A in the linear nonreciprocal two-port network shown below, the following were observed:...'), stem_md = '**Common Data for Questions 50 and 51:** With 10 V dc connected at port A in the linear nonreciprocal two-port network shown below, the following were observed:
@@ -61343,18 +62711,22 @@ because there can be sources inside).
 ![A box with port A (+ at the top) on the left and port B on the right](fig:q-gate2012-q50)
 
 For the same network, with 6 V dc connected at port A, 1 Ω connected at port B draws 7/3 A. If 8 V dc is connected to port A, the open circuit voltage at port B is
-', solution_md = '**Idea used:** seen from port B the network is a Thevenin source $V_{oc}$ with a resistance $R_{th}$. $R_{th}$ does not change with the input. $V_{oc}$ changes with the input along a **straight line** (which need not pass through zero,
-because there can be sources inside).
+', solution_md = '**Answer: (C) 8 V.**
 
-1. With 10 V: $V_{oc} = 3(R_{th} + 1)$ and $V_{oc} = 2(R_{th} + 2.5)$.
-2. $3R_{th} + 3 = 2R_{th} + 5$, so $R_{th} = 2$ Ω and $V_{oc} = 9$ V.
-3. With 6 V: $V_{oc} = \dfrac{7}{3}(2 + 1) = 7$ V.
-4. Straight line: 10 V gives 9 V and 6 V gives 7 V. 8 V is exactly in the middle.
-5. So $V_{oc} = \dfrac{9 + 7}{2} = 8$ V.
+### The idea
+From port B the box is a cell with a resistor. The resistor stays the same, only the cell''s voltage changes with the input, along a **straight line**. But this line need not go through zero: there may be sources in the box.
 
-**Trap:** simple proportion from 10 V gives $9 \times 0.8 = 7.2$ V. It is wrong, because the line does not pass through zero ($V_{oc} = 0.5V_A + 4$).
+### This question, step by step
+1. 10 V: $3(R+1) = 2(R+2.5)\Rightarrow R = 2$, $V_{oc} = 9$ V
+2. 6 V: $\dfrac73(2+1) = 7$ V
+3. 8 V lies just in the middle: $\dfrac{9+7}{2} = 8$ V. Option **(C)**.
 
-**Answer: (C) 8 V.**
+### Why not the others
+**7.2 V** (near (B)) comes from simple proportion, $9\times0.8$. The great trap: the line has an offset, $V_{oc} = 4+0.5V_A$. **(A)**, **(D)** no.
+
+```remember
+**Linear network: straight line, not always through zero.** The third measurement is given just for this.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '50', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -61402,17 +62774,23 @@ because there can be sources inside).
 ![A box with port A (+ at the top) on the left and port B on the right](fig:q-gate2012-q51-s)
 
 With 10 V dc connected at port A, the current drawn by 7 Ω connected at port B is
-', '**Idea used:** seen from port B the network is a Thevenin source. Two readings give its two unknowns.
+', '**Answer: (C) 1 A.**
 
-1. $V_{oc} = 3(R_{th} + 1)$.
-2. $V_{oc} = 2(R_{th} + 2.5)$.
-3. Equal: $3R_{th} + 3 = 2R_{th} + 5$, so $R_{th} = 2$ Ω.
-4. $V_{oc} = 3 \times 3 = 9$ V.
-5. With 7 Ω: $I = \dfrac{9}{2 + 7} = 1$ A.
+### The idea
+Two measurements at a box give its two secrets: cell and resistor. Then any load is one division.
 
-**Trap:** (D) 9/7 forgets $R_{th}$.
+### This question, step by step
+1. $E = 3(R+1)$ and $E = 2(R+2.5)$
+2. $3R+3 = 2R+5\Rightarrow R = 2$, $E = 9$ V
+3. $\dfrac{9}{2+7} = 1$ A. Option **(C)**.
 
-**Answer: (C) 1 A.**
+### Why not the others
+- **(D) $\frac97$** forgets the inner 2 Ω. The great trap.
+- **(A)**, **(B)** use the voltage at the load of a test.
+
+```remember
+**Two loads, two equations, both for the same $E$.** Set them equal.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Common Data for Questions 50 and 51: With 10 V dc connected at port A in the linear nonreciprocal two-port network shown below, the following were observed:...'), stem_md = '**Common Data for Questions 50 and 51:** With 10 V dc connected at port A in the linear nonreciprocal two-port network shown below, the following were observed:
@@ -61424,17 +62802,23 @@ With 10 V dc connected at port A, the current drawn by 7 Ω connected at port B 
 ![A box with port A (+ at the top) on the left and port B on the right](fig:q-gate2012-q51-s)
 
 With 10 V dc connected at port A, the current drawn by 7 Ω connected at port B is
-', solution_md = '**Idea used:** seen from port B the network is a Thevenin source. Two readings give its two unknowns.
+', solution_md = '**Answer: (C) 1 A.**
 
-1. $V_{oc} = 3(R_{th} + 1)$.
-2. $V_{oc} = 2(R_{th} + 2.5)$.
-3. Equal: $3R_{th} + 3 = 2R_{th} + 5$, so $R_{th} = 2$ Ω.
-4. $V_{oc} = 3 \times 3 = 9$ V.
-5. With 7 Ω: $I = \dfrac{9}{2 + 7} = 1$ A.
+### The idea
+Two measurements at a box give its two secrets: cell and resistor. Then any load is one division.
 
-**Trap:** (D) 9/7 forgets $R_{th}$.
+### This question, step by step
+1. $E = 3(R+1)$ and $E = 2(R+2.5)$
+2. $3R+3 = 2R+5\Rightarrow R = 2$, $E = 9$ V
+3. $\dfrac{9}{2+7} = 1$ A. Option **(C)**.
 
-**Answer: (C) 1 A.**
+### Why not the others
+- **(D) $\frac97$** forgets the inner 2 Ω. The great trap.
+- **(A)**, **(B)** use the voltage at the load of a test.
+
+```remember
+**Two loads, two equations, both for the same $E$.** Set them equal.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '51', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -61478,17 +62862,26 @@ With 10 V dc connected at port A, the current drawn by 7 Ω connected at port B 
 ![AC source with voltage V1, a resistor R with voltage V2 in series, then a load of RL and X in series with voltage V3](fig:q-gate2012-q52)
 
 The power factor of the load is
-', '**Idea used:** three-voltmeter method. $V_1$ is the phasor sum of $V_2$ (in phase with the current) and $V_3$ (at the load angle $\phi$):
-$V_1^2 = V_2^2 + V_3^2 + 2V_2V_3\cos\phi$.
+', '**Answer: (A) 0.45.**
 
-1. $V_1^2 = 48400$, $\;V_2^2 = 14884$, $\;V_3^2 = 18496$.
-2. $48400 - 14884 - 18496 = 15020$.
-3. $2V_2V_3 = 2 \times 122 \times 136 = 33184$.
-4. $\cos\phi = \dfrac{15020}{33184} = 0.453$.
+### The idea
+Three voltmeters, no wattmeter. The resistor''s voltage shows the direction of the current. The load''s voltage leans by its angle. The two make a triangle with the source. The cosine rule gives the angle.
 
-**Without a calculator:** $15/33 = 5/11 \approx 0.455$.
+```formula
+$$V_1^2 = V_2^2+V_3^2+2V_2V_3\cos\phi$$
+```
 
-**Answer: (A) 0.45.**
+### This question, step by step
+1. $48400-14884-18496 = 15020$
+2. $2\times122\times136 = 33184$
+3. $\dfrac{15020}{33184} = 0.45$. Option **(A)**.
+
+### Why not the others
+**(B) 0.50** waits for rounding, **(C)**, **(D)** for slips. The trap: a **minus** in the rule (as for an inner angle).
+
+```remember
+**Plus sign: the outer angle is the phase angle.** The resistance value is not needed.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 52 and 53: In the circuit shown, the three voltmeter readings are $V1 = 220$ V, $V2 = 122$ V, $V3 = 136$ V. The power...'), stem_md = '**Statement for Linked Answer Questions 52 and 53:** In the circuit shown, the three voltmeter readings are $V_1 = 220$ V, $V_2 = 122$ V, $V_3 = 136$ V.
@@ -61496,17 +62889,26 @@ $V_1^2 = V_2^2 + V_3^2 + 2V_2V_3\cos\phi$.
 ![AC source with voltage V1, a resistor R with voltage V2 in series, then a load of RL and X in series with voltage V3](fig:q-gate2012-q52)
 
 The power factor of the load is
-', solution_md = '**Idea used:** three-voltmeter method. $V_1$ is the phasor sum of $V_2$ (in phase with the current) and $V_3$ (at the load angle $\phi$):
-$V_1^2 = V_2^2 + V_3^2 + 2V_2V_3\cos\phi$.
+', solution_md = '**Answer: (A) 0.45.**
 
-1. $V_1^2 = 48400$, $\;V_2^2 = 14884$, $\;V_3^2 = 18496$.
-2. $48400 - 14884 - 18496 = 15020$.
-3. $2V_2V_3 = 2 \times 122 \times 136 = 33184$.
-4. $\cos\phi = \dfrac{15020}{33184} = 0.453$.
+### The idea
+Three voltmeters, no wattmeter. The resistor''s voltage shows the direction of the current. The load''s voltage leans by its angle. The two make a triangle with the source. The cosine rule gives the angle.
 
-**Without a calculator:** $15/33 = 5/11 \approx 0.455$.
+```formula
+$$V_1^2 = V_2^2+V_3^2+2V_2V_3\cos\phi$$
+```
 
-**Answer: (A) 0.45.**
+### This question, step by step
+1. $48400-14884-18496 = 15020$
+2. $2\times122\times136 = 33184$
+3. $\dfrac{15020}{33184} = 0.45$. Option **(A)**.
+
+### Why not the others
+**(B) 0.50** waits for rounding, **(C)**, **(D)** for slips. The trap: a **minus** in the rule (as for an inner angle).
+
+```remember
+**Plus sign: the outer angle is the phase angle.** The resistance value is not needed.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '52', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -61573,17 +62975,21 @@ $V_1^2 = V_2^2 + V_3^2 + 2V_2V_3\cos\phi$.
 ![AC source with voltage V1, a resistor R with voltage V2 in series, then a load of RL and X in series with voltage V3](fig:q-gate2012-q53-s)
 
 If $R_L = 5$ Ω, the approximate power consumption in the load is
-', '**Idea used:** only $R_L$ uses power. The voltage across $R_L$ is $V_3\cos\phi$, so $P = \dfrac{(V_3\cos\phi)^2}{R_L}$.
+', '**Answer: (B) 750 W.**
 
-1. Power factor of the load: $\cos\phi = \dfrac{V_1^2 - V_2^2 - V_3^2}{2V_2V_3} = \dfrac{15020}{33184} = 0.453$.
-2. $V_3\cos\phi = 136 \times 0.453 = 61.6$ V.
-3. $P = \dfrac{61.6^2}{5} = \dfrac{3790}{5} = 758$ W.
+### The idea
+Only $R_L$ eats. The voltage on it is the part of $V_3$ that goes with the current: $V_3\cos\phi$.
 
-The nearest option is 750 W.
+### This question, step by step
+1. $136\times0.453 = 61.6$ V
+2. $\dfrac{61.6^2}{5} = 758$ W. Nearest: option **(B)**.
 
-**Without a calculator:** $136 \times 0.45 \approx 61$, and $61^2 = 3721$, so $P \approx 744$ W.
+### Why not the others
+They are 50 W apart, so do not round too early: $0.45$ gives 749, $0.46$ gives 783. The great trap: $\dfrac{136^2}{5} = 3700$ W, the whole load voltage on $R_L$.
 
-**Answer: (B) 750 W.**
+```remember
+$I = \dfrac{61.6}{5} = 12.3$ A. Check: $136\times12.3\times0.453 = 758$ ✓
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 52 and 53: In the circuit shown, the three voltmeter readings are $V1 = 220$ V, $V2 = 122$ V, $V3 = 136$ V. If $RL =...'), stem_md = '**Statement for Linked Answer Questions 52 and 53:** In the circuit shown, the three voltmeter readings are $V_1 = 220$ V, $V_2 = 122$ V, $V_3 = 136$ V.
@@ -61591,17 +62997,21 @@ The nearest option is 750 W.
 ![AC source with voltage V1, a resistor R with voltage V2 in series, then a load of RL and X in series with voltage V3](fig:q-gate2012-q53-s)
 
 If $R_L = 5$ Ω, the approximate power consumption in the load is
-', solution_md = '**Idea used:** only $R_L$ uses power. The voltage across $R_L$ is $V_3\cos\phi$, so $P = \dfrac{(V_3\cos\phi)^2}{R_L}$.
+', solution_md = '**Answer: (B) 750 W.**
 
-1. Power factor of the load: $\cos\phi = \dfrac{V_1^2 - V_2^2 - V_3^2}{2V_2V_3} = \dfrac{15020}{33184} = 0.453$.
-2. $V_3\cos\phi = 136 \times 0.453 = 61.6$ V.
-3. $P = \dfrac{61.6^2}{5} = \dfrac{3790}{5} = 758$ W.
+### The idea
+Only $R_L$ eats. The voltage on it is the part of $V_3$ that goes with the current: $V_3\cos\phi$.
 
-The nearest option is 750 W.
+### This question, step by step
+1. $136\times0.453 = 61.6$ V
+2. $\dfrac{61.6^2}{5} = 758$ W. Nearest: option **(B)**.
 
-**Without a calculator:** $136 \times 0.45 \approx 61$, and $61^2 = 3721$, so $P \approx 744$ W.
+### Why not the others
+They are 50 W apart, so do not round too early: $0.45$ gives 749, $0.46$ gives 783. The great trap: $\dfrac{136^2}{5} = 3700$ W, the whole load voltage on $R_L$.
 
-**Answer: (B) 750 W.**
+```remember
+$I = \dfrac{61.6}{5} = 12.3$ A. Check: $136\times12.3\times0.453 = 758$ ✓
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '53', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -62234,29 +63644,45 @@ The approximate percentage of the monthly budget **NOT** spent on savings is
     VALUES (subj, tid, 'The transfer function $\dfrac{V2(s)}{V1(s)}$ of the circuit shown below is', 'The transfer function $\dfrac{V_2(s)}{V_1(s)}$ of the circuit shown below is
 
 ![A 100 μF capacitor in series from the input to the output; across the output, a 10 kΩ resistor in series with another 100 μF capacitor](fig:q-gate2013-q2)
-', '**Idea used:** with no load, the circuit is a voltage divider of impedances in the s-domain.
+', '**Answer: (D) $\dfrac{s + 1}{s + 2}$.**
 
-1. Output branch: $Z_2 = R + \dfrac{1}{sC}$. Series element: $Z_1 = \dfrac{1}{sC}$.
-2. $\dfrac{V_2}{V_1} = \dfrac{Z_2}{Z_1 + Z_2} = \dfrac{R + \frac{1}{sC}}{R + \frac{2}{sC}} = \dfrac{sRC + 1}{sRC + 2}$.
-3. $RC = 10^4 \times 100 \times 10^{-6} = 1$ s, so $\dfrac{V_2}{V_1} = \dfrac{s + 1}{s + 2}$.
-4. Quick check: at very low frequency the two equal capacitors act like a divider of two equal parts, so the output
-   is half the input; the answer gives $\dfrac{0 + 1}{0 + 2} = \dfrac12$.
+### The idea
+A divider: output part over the whole. With $\dfrac{1}{sC}$ for each capacitor.
 
-**Answer: (D).**
+### This question, step by step
+1. $\dfrac{R+\frac1{sC}}{R+\frac2{sC}} = \dfrac{sRC+1}{sRC+2}$
+2. $RC = 10^4\times10^{-4} = 1$. Option **(D)**.
+
+### Why not the others
+Test the ends:
+- Very fast: capacitors are wires, all arrives: **1**. (A) gives ½, (B) 3.
+- Very slow: two equal capacitors: **½**. (C) gives 2: more than put in. The great trap, upside down.
+
+```remember
+**s → 0 and s → ∞ in the circuit and in the formula.** Mostly this is enough.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The transfer function $\dfrac{V2(s)}{V1(s)}$ of the circuit shown below is'), stem_md = 'The transfer function $\dfrac{V_2(s)}{V_1(s)}$ of the circuit shown below is
 
 ![A 100 μF capacitor in series from the input to the output; across the output, a 10 kΩ resistor in series with another 100 μF capacitor](fig:q-gate2013-q2)
-', solution_md = '**Idea used:** with no load, the circuit is a voltage divider of impedances in the s-domain.
+', solution_md = '**Answer: (D) $\dfrac{s + 1}{s + 2}$.**
 
-1. Output branch: $Z_2 = R + \dfrac{1}{sC}$. Series element: $Z_1 = \dfrac{1}{sC}$.
-2. $\dfrac{V_2}{V_1} = \dfrac{Z_2}{Z_1 + Z_2} = \dfrac{R + \frac{1}{sC}}{R + \frac{2}{sC}} = \dfrac{sRC + 1}{sRC + 2}$.
-3. $RC = 10^4 \times 100 \times 10^{-6} = 1$ s, so $\dfrac{V_2}{V_1} = \dfrac{s + 1}{s + 2}$.
-4. Quick check: at very low frequency the two equal capacitors act like a divider of two equal parts, so the output
-   is half the input; the answer gives $\dfrac{0 + 1}{0 + 2} = \dfrac12$.
+### The idea
+A divider: output part over the whole. With $\dfrac{1}{sC}$ for each capacitor.
 
-**Answer: (D).**
+### This question, step by step
+1. $\dfrac{R+\frac1{sC}}{R+\frac2{sC}} = \dfrac{sRC+1}{sRC+2}$
+2. $RC = 10^4\times10^{-4} = 1$. Option **(D)**.
+
+### Why not the others
+Test the ends:
+- Very fast: capacitors are wires, all arrives: **1**. (A) gives ½, (B) 3.
+- Very slow: two equal capacitors: **½**. (C) gives 2: more than put in. The great trap, upside down.
+
+```remember
+**s → 0 and s → ∞ in the circuit and in the formula.** Mostly this is enough.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -62310,28 +63736,42 @@ The approximate percentage of the monthly budget **NOT** spent on savings is
 indicated. The correct relation among the voltmeter readings is
 
 ![A series loop carrying current I through a −j1 Ω capacitor (voltmeter V1 across it) and a j2 Ω inductor (voltmeter V2 across it); voltmeter V across the whole pair](fig:q-gate2013-q22)
-', '**Idea used:** a moving iron meter reads the rms value (the size), but the capacitor and inductor voltages are
-180° apart, so they subtract.
+', '**Answer: (D) $V = V_2 - V_1$.**
 
-1. With current $I$: $V_1 = |{-j1}\,I| = I$ and $V_2 = |j2\,I| = 2I$.
-2. Total voltage $= (-j1 + j2)I = j1\,I$, so $V = I$.
-3. So $V = 2I - I = V_2 - V_1$.
+### The idea
+In series the coil and the capacitor pull in opposite directions. The meters show only the sizes. So the whole is the **difference**, larger minus smaller.
 
-**Answer: (D).**
+### This question
+Coil 2 Ω, capacitor 1 Ω: $V_2 = 2I$, $V_1 = I$, $V = I = V_2-V_1$. Option **(D)**.
+
+### Why not the others
+- **(B)** the sum: as for two resistors. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**L and C: subtract. R with L or C: Pythagoras. Same kind: add.** Moving iron = true r.m.s.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate2013-q22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Three moving iron type voltmeters are connected as shown below. Voltmeter readings are $V$, $V1$ and $V2$, as indicated. The correct relation among the...'), stem_md = 'Three moving iron type voltmeters are connected as shown below. Voltmeter readings are $V$, $V_1$ and $V_2$, as
 indicated. The correct relation among the voltmeter readings is
 
 ![A series loop carrying current I through a −j1 Ω capacitor (voltmeter V1 across it) and a j2 Ω inductor (voltmeter V2 across it); voltmeter V across the whole pair](fig:q-gate2013-q22)
-', solution_md = '**Idea used:** a moving iron meter reads the rms value (the size), but the capacitor and inductor voltages are
-180° apart, so they subtract.
+', solution_md = '**Answer: (D) $V = V_2 - V_1$.**
 
-1. With current $I$: $V_1 = |{-j1}\,I| = I$ and $V_2 = |j2\,I| = 2I$.
-2. Total voltage $= (-j1 + j2)I = j1\,I$, so $V = I$.
-3. So $V = 2I - I = V_2 - V_1$.
+### The idea
+In series the coil and the capacitor pull in opposite directions. The meters show only the sizes. So the whole is the **difference**, larger minus smaller.
 
-**Answer: (D).**
+### This question
+Coil 2 Ω, capacitor 1 Ω: $V_2 = 2I$, $V_1 = I$, $V = I = V_2-V_1$. Option **(D)**.
+
+### Why not the others
+- **(B)** the sum: as for two resistors. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**L and C: subtract. R with L or C: Pythagoras. Same kind: add.** Moving iron = true r.m.s.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate2013-q22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '22', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -62636,31 +64076,45 @@ times as compared to that of the open-loop system is
     VALUES (subj, tid, 'In the circuit shown below, if the source voltage $VS = 100\angle 53.13^\circ$ V then the Thevenin''s equivalent voltage in Volts as seen by the load...', 'In the circuit shown below, if the source voltage $V_S = 100\angle 53.13^\circ$ V then the Thevenin''s equivalent voltage in Volts as seen by the load resistance $R_L$ is
 
 ![Left loop: VS, 3 Ω, j4 Ω (its voltage is VL1, + on the left) and a dependent source j40 I2, with current I1. Right loop: dependent source 10 VL1, j6 Ω, 5 Ω and RL = 10 Ω, with current I2](fig:q-gate2013-q29)
-', '**Idea used:** Thevenin voltage = voltage at the load terminals with the load **removed**. Then $I_2 = 0$, and this makes the circuit simple.
+', '**Answer: (C) $800\angle 90^\circ$.**
 
-1. $I_2 = 0$, so the dependent source $j40I_2$ is 0 V (a short).
-2. $I_1 = \dfrac{100\angle 53.13^\circ}{3 + j4} = \dfrac{100\angle 53.13^\circ}{5\angle 53.13^\circ} = 20\angle 0^\circ$ A.
-3. $V_{L1} = j4 \times 20 = 80\angle 90^\circ$ V.
-4. No current flows in $j6$ and 5 Ω, so they drop nothing. $V_{th} = 10V_{L1} = 800\angle 90^\circ$ V.
+### The idea
+Thevenin voltage: take the load **off**. Then $I_2 = 0$. With it the first diamond, $j40I_2$, is dead too, and the frightening circuit is only one little loop.
 
-**Remember:** 3-4-5 triangle: the angle of $3 + j4$ is 53.13°. That is why the source has this odd angle.
+### This question, step by step
+1. $I_1 = \dfrac{100\angle53.13°}{3+j4} = 20\angle0°$ A
+2. $V_{L1} = j4\times20 = 80\angle90°$
+3. $V_{th} = 10\times80\angle90° = 800\angle90°$ V. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(B) 800∠0°** forgets the $j$ of the coil. The great trap.
+- **(A)**, **(D)** forget the factor 10 or 8.
+
+```remember
+**53.13° in the source is a gift for $3+j4$.** Open terminals: first strike out all that hangs on $I_2$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown below, if the source voltage $VS = 100\angle 53.13^\circ$ V then the Thevenin''s equivalent voltage in Volts as seen by the load...'), stem_md = 'In the circuit shown below, if the source voltage $V_S = 100\angle 53.13^\circ$ V then the Thevenin''s equivalent voltage in Volts as seen by the load resistance $R_L$ is
 
 ![Left loop: VS, 3 Ω, j4 Ω (its voltage is VL1, + on the left) and a dependent source j40 I2, with current I1. Right loop: dependent source 10 VL1, j6 Ω, 5 Ω and RL = 10 Ω, with current I2](fig:q-gate2013-q29)
-', solution_md = '**Idea used:** Thevenin voltage = voltage at the load terminals with the load **removed**. Then $I_2 = 0$, and this makes the circuit simple.
+', solution_md = '**Answer: (C) $800\angle 90^\circ$.**
 
-1. $I_2 = 0$, so the dependent source $j40I_2$ is 0 V (a short).
-2. $I_1 = \dfrac{100\angle 53.13^\circ}{3 + j4} = \dfrac{100\angle 53.13^\circ}{5\angle 53.13^\circ} = 20\angle 0^\circ$ A.
-3. $V_{L1} = j4 \times 20 = 80\angle 90^\circ$ V.
-4. No current flows in $j6$ and 5 Ω, so they drop nothing. $V_{th} = 10V_{L1} = 800\angle 90^\circ$ V.
+### The idea
+Thevenin voltage: take the load **off**. Then $I_2 = 0$. With it the first diamond, $j40I_2$, is dead too, and the frightening circuit is only one little loop.
 
-**Remember:** 3-4-5 triangle: the angle of $3 + j4$ is 53.13°. That is why the source has this odd angle.
+### This question, step by step
+1. $I_1 = \dfrac{100\angle53.13°}{3+j4} = 20\angle0°$ A
+2. $V_{L1} = j4\times20 = 80\angle90°$
+3. $V_{th} = 10\times80\angle90° = 800\angle90°$ V. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(B) 800∠0°** forgets the $j$ of the coil. The great trap.
+- **(A)**, **(D)** forget the factor 10 or 8.
+
+```remember
+**53.13° in the source is a gift for $3+j4$.** Open terminals: first strike out all that hangs on $I_2$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '29', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -63221,27 +64675,37 @@ Z is 1 only when X = 0 and Y = 1: $Z = \overline{X}Y$.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Two magnetically uncoupled inductive coils have Q factors $q1$ and $q2$ at the chosen operating frequency. Their respective resistances are $R1$ and $R2$....', 'Two magnetically uncoupled inductive coils have Q factors $q_1$ and $q_2$ at the chosen operating frequency. Their respective resistances are $R_1$ and $R_2$. When connected in series, their effective Q factor at the same operating frequency is
-', '**Idea used:** Q of a coil is $\dfrac{\omega L}{R}$. In series, the reactances add and the resistances add.
+', '**Answer: (C) $(q_1R_1 + q_2R_2)/(R_1 + R_2)$.**
 
-1. $\omega L_1 = q_1R_1$ and $\omega L_2 = q_2R_2$.
-2. Total reactance: $q_1R_1 + q_2R_2$. Total resistance: $R_1 + R_2$.
-3. $Q = \dfrac{q_1R_1 + q_2R_2}{R_1 + R_2}$.
+### The idea
+In series reactances add and resistances add. $Q$ is one divided by the other. So write each reactance as $q\times R$.
 
-**Quick check:** Q has no unit, and two equal coils must give the same Q. Only (C) has no unit.
+### This question
+$Q = \dfrac{q_1R_1+q_2R_2}{R_1+R_2}$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+$Q$ has no unit. (A), (D) are ohms, (B) is one per ohm. So only (C) is possible at all!
+
+```remember
+**A weighted average:** the coil with the larger resistance counts more. Two equal coils: $Q$ unchanged ✓ (test: only (C) gives it).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Two magnetically uncoupled inductive coils have Q factors $q1$ and $q2$ at the chosen operating frequency. Their respective resistances are $R1$ and $R2$....'), stem_md = 'Two magnetically uncoupled inductive coils have Q factors $q_1$ and $q_2$ at the chosen operating frequency. Their respective resistances are $R_1$ and $R_2$. When connected in series, their effective Q factor at the same operating frequency is
-', solution_md = '**Idea used:** Q of a coil is $\dfrac{\omega L}{R}$. In series, the reactances add and the resistances add.
+', solution_md = '**Answer: (C) $(q_1R_1 + q_2R_2)/(R_1 + R_2)$.**
 
-1. $\omega L_1 = q_1R_1$ and $\omega L_2 = q_2R_2$.
-2. Total reactance: $q_1R_1 + q_2R_2$. Total resistance: $R_1 + R_2$.
-3. $Q = \dfrac{q_1R_1 + q_2R_2}{R_1 + R_2}$.
+### The idea
+In series reactances add and resistances add. $Q$ is one divided by the other. So write each reactance as $q\times R$.
 
-**Quick check:** Q has no unit, and two equal coils must give the same Q. Only (C) has no unit.
+### This question
+$Q = \dfrac{q_1R_1+q_2R_2}{R_1+R_2}$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+$Q$ has no unit. (A), (D) are ohms, (B) is one per ohm. So only (C) is possible at all!
+
+```remember
+**A weighted average:** the coil with the larger resistance counts more. Two equal coils: $Q$ unchanged ✓ (test: only (C) gives it).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '42', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -65156,35 +66620,45 @@ Note that −6 dB/octave = −20 dB/decade. The value of $\dfrac{a}{bK}$ is ____
     VALUES (subj, tid, 'The reading of the voltmeter (rms) in volts, for the circuit shown in the figure is', 'The reading of the voltmeter (rms) in volts, for the circuit shown in the figure is __________
 
 ![100 sin(ωt) source, R = 0.5 Ω in series, then two parallel branches. Left branch: inductor j1 Ω on top, capacitor 1/j Ω below. Right branch: capacitor 1/j Ω on top, inductor j1 Ω below. The voltmeter V joins the two middle points](fig:q-gate2014-s1-q47)
-', '**Idea used:** each branch is an L and a C in series with equal reactances. $j1 - j1 = 0$: series resonance. Both branches are short circuits, so only R limits the current.
+', '**Answer: (C) 141.4.**
 
-1. Total current (peak): $\dfrac{100}{0.5} = 200$ A.
-2. The two branches are equal: 100 A (peak) in each.
-3. Left middle point, measured from the top: $-j1 \times 100 = -j100$ V.
-4. Right middle point, measured from the top: $-(-j1) \times 100 = +j100$ V.
-5. Voltmeter: the difference is 200 V (peak).
-6. rms: $\dfrac{200}{\sqrt2} = 141.4$ V.
+### The idea
+Each branch has a coil and a capacitor of 1 Ω: together zero, a wire. So a giant current flows, held only by 0.5 Ω. And at the middle points stand large voltages, in the two branches just **opposite**.
 
-**Trap:** the source is given as a peak value (100 sin ωt), but the voltmeter reads rms.
+### This question, step by step
+1. Total: $\dfrac{100}{0.5} = 200$ A peak, 100 A in each branch
+2. Middle points: $-j100$ and $+j100$ V
+3. Difference: 200 V peak, $\dfrac{200}{\sqrt2} = 141.4$ V. Option **(C)**.
 
-**Answer: 141.4 V** (official range 140 to 142).
+### Why not the others
+- **(D) 200** is the peak. The great trap: a voltmeter shows r.m.s.
+- **(A) 70.7** only one branch. **(B)** no.
+
+```remember
+**LC in series at resonance = wire. But inside, high voltage.**
+```
 ', 'READY', 'NAT', 140, 142, 2, 'OFFICIAL_KEY', 'gate2014-s1-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The reading of the voltmeter (rms) in volts, for the circuit shown in the figure is'), stem_md = 'The reading of the voltmeter (rms) in volts, for the circuit shown in the figure is __________
 
 ![100 sin(ωt) source, R = 0.5 Ω in series, then two parallel branches. Left branch: inductor j1 Ω on top, capacitor 1/j Ω below. Right branch: capacitor 1/j Ω on top, inductor j1 Ω below. The voltmeter V joins the two middle points](fig:q-gate2014-s1-q47)
-', solution_md = '**Idea used:** each branch is an L and a C in series with equal reactances. $j1 - j1 = 0$: series resonance. Both branches are short circuits, so only R limits the current.
+', solution_md = '**Answer: (C) 141.4.**
 
-1. Total current (peak): $\dfrac{100}{0.5} = 200$ A.
-2. The two branches are equal: 100 A (peak) in each.
-3. Left middle point, measured from the top: $-j1 \times 100 = -j100$ V.
-4. Right middle point, measured from the top: $-(-j1) \times 100 = +j100$ V.
-5. Voltmeter: the difference is 200 V (peak).
-6. rms: $\dfrac{200}{\sqrt2} = 141.4$ V.
+### The idea
+Each branch has a coil and a capacitor of 1 Ω: together zero, a wire. So a giant current flows, held only by 0.5 Ω. And at the middle points stand large voltages, in the two branches just **opposite**.
 
-**Trap:** the source is given as a peak value (100 sin ωt), but the voltmeter reads rms.
+### This question, step by step
+1. Total: $\dfrac{100}{0.5} = 200$ A peak, 100 A in each branch
+2. Middle points: $-j100$ and $+j100$ V
+3. Difference: 200 V peak, $\dfrac{200}{\sqrt2} = 141.4$ V. Option **(C)**.
 
-**Answer: 141.4 V** (official range 140 to 142).
+### Why not the others
+- **(D) 200** is the peak. The great trap: a voltmeter shows r.m.s.
+- **(A) 70.7** only one branch. **(B)** no.
+
+```remember
+**LC in series at resonance = wire. But inside, high voltage.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 140, nat_max = 142, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q47', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -66293,18 +67767,22 @@ rated current of the series (100 V) winding.
 ![Voltage source 20 sin 10t with 1 Ω in series, a 1 F capacitor to the return line, then 1 H in series with a current source 10 sin 5t pointing up](fig:q-gate2014-s2-q30)
 
 The values of $A_1$ and $A_2$ respectively, are
-', '**Idea used:** the two sources have different frequencies. Take them one at a time (superposition).
+', '**Answer: (A) 2.0 and 1.98.**
 
-1. **Voltage source only** ($\omega = 10$): open the current source. No current in the inductor.
-2. Capacitor: $\dfrac{1}{\omega C} = 0.1$ Ω. $A_1 = 20 \times \dfrac{0.1}{\sqrt{1^2 + 0.1^2}} = \dfrac{2}{1.005} = 1.99 \approx 2.0$ V.
-3. **Current source only** ($\omega = 5$): short the voltage source. The 10 A goes into 1 Ω in parallel with the capacitor (0.2 Ω).
-4. $A_2 = \dfrac{10}{\sqrt{1^2 + 5^2}} = \dfrac{10}{5.1} = 1.96$ V. (The inductor in series with a current source changes nothing.)
+### The idea
+Two sources with **different** frequencies: each lives its own life. Take one at a time, the other asleep.
 
-The nearest option is 2.0 and 1.98.
+### This question, step by step
+1. Voltage source, $\omega = 10$: capacitor $\dfrac{1}{10} = 0.1\ \Omega$, resistor 1 Ω. $A_1\approx20\times0.1 = 2$ V
+2. Current source, $\omega = 5$: 10 A into 1 Ω beside $0.2\ \Omega$. $A_2\approx10\times0.2 = 2$ V (exactly 1.96)
+3. Option **(A)**.
 
-**Without a calculator:** the capacitor is almost a short, so the voltages are about $20 \times 0.1 = 2$ and $10 \times 0.2 = 2$. Only (A) has both near 2.
+### Why not the others
+**(B)**, **(C)**, **(D)** all have the second value too large. The trap: to bring in the 1 H coil. It lies in series with a **current** source and changes nothing.
 
-**Answer: (A).**
+```remember
+**1 Ω with 0.1 j: the small one hardly shows** ($\sqrt{1.01}$). So estimate, and choose.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s2-q30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The voltage across the capacitor, as shown in the figure, is expressed as $vc(t) = A1\sin(\omega1t - \theta1) + A2\sin(\omega2t - \theta2)$ The values of...'), stem_md = 'The voltage across the capacitor, as shown in the figure, is expressed as $v_c(t) = A_1\sin(\omega_1t - \theta_1) + A_2\sin(\omega_2t - \theta_2)$
@@ -66312,18 +67790,22 @@ The nearest option is 2.0 and 1.98.
 ![Voltage source 20 sin 10t with 1 Ω in series, a 1 F capacitor to the return line, then 1 H in series with a current source 10 sin 5t pointing up](fig:q-gate2014-s2-q30)
 
 The values of $A_1$ and $A_2$ respectively, are
-', solution_md = '**Idea used:** the two sources have different frequencies. Take them one at a time (superposition).
+', solution_md = '**Answer: (A) 2.0 and 1.98.**
 
-1. **Voltage source only** ($\omega = 10$): open the current source. No current in the inductor.
-2. Capacitor: $\dfrac{1}{\omega C} = 0.1$ Ω. $A_1 = 20 \times \dfrac{0.1}{\sqrt{1^2 + 0.1^2}} = \dfrac{2}{1.005} = 1.99 \approx 2.0$ V.
-3. **Current source only** ($\omega = 5$): short the voltage source. The 10 A goes into 1 Ω in parallel with the capacitor (0.2 Ω).
-4. $A_2 = \dfrac{10}{\sqrt{1^2 + 5^2}} = \dfrac{10}{5.1} = 1.96$ V. (The inductor in series with a current source changes nothing.)
+### The idea
+Two sources with **different** frequencies: each lives its own life. Take one at a time, the other asleep.
 
-The nearest option is 2.0 and 1.98.
+### This question, step by step
+1. Voltage source, $\omega = 10$: capacitor $\dfrac{1}{10} = 0.1\ \Omega$, resistor 1 Ω. $A_1\approx20\times0.1 = 2$ V
+2. Current source, $\omega = 5$: 10 A into 1 Ω beside $0.2\ \Omega$. $A_2\approx10\times0.2 = 2$ V (exactly 1.96)
+3. Option **(A)**.
 
-**Without a calculator:** the capacitor is almost a short, so the voltages are about $20 \times 0.1 = 2$ and $10 \times 0.2 = 2$. Only (A) has both near 2.
+### Why not the others
+**(B)**, **(C)**, **(D)** all have the second value too large. The trap: to bring in the 1 H coil. It lies in series with a **current** source and changes nothing.
 
-**Answer: (A).**
+```remember
+**1 Ω with 0.1 j: the small one hardly shows** ($\sqrt{1.01}$). So estimate, and choose.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-q30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q30', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -66382,16 +67864,24 @@ The nearest option is 2.0 and 1.98.
 ![AC source giving 10 A. The current divides: 2 A flows in 1 Ω in series with XC1, the rest in XC2 in parallel. Then the load, XL in series with R, with a 200 V voltmeter across it](fig:q-gate2014-s2-q31)
 
 The voltmeter, across the load, reads 200 V. The value of $X_L$ is ___________.
-', '**Idea used:** only the resistances use power. Take away the power of the 1 Ω, and the rest is in R of the load.
+', '**Answer: (B) 17.34.**
 
-1. Power in 1 Ω: $2^2 \times 1 = 4$ W.
-2. Power in R: $1000 - 4 = 996$ W. The load current is 10 A, so $R = \dfrac{996}{10^2} = 9.96$ Ω.
-3. Load impedance: $\dfrac{200}{10} = 20$ Ω.
-4. $X_L = \sqrt{20^2 - 9.96^2} = \sqrt{400 - 99.2} = \sqrt{300.8} = 17.34$ Ω.
+### The idea
+Only resistors eat power. Take away what the 1 Ω eats, the rest is $R$ of the load. Then the triangle gives $X$.
 
-**Without a calculator:** R is about 10, half of 20. So the angle is 60°, and $X_L \approx 20 \times 0.866 = 17.3$ Ω.
+### This question, step by step
+1. $2^2\times1 = 4$ W, rest 996 W
+2. $R = \dfrac{996}{100} = 9.96\ \Omega$
+3. $|Z| = \dfrac{200}{10} = 20\ \Omega$
+4. $X = \sqrt{400-99.2} = 17.34\ \Omega$. Option **(B)**.
 
-**Answer: 17.34 Ω** (official range 17.3 to 17.4).
+### Why not the others
+- **(D) 20** is $Z$, **(A) 9.96** is $R$: stopped too early. The trap.
+- 17.32 comes if one forgets the 4 W.
+
+```remember
+**R half of Z → 60°, X = 0.866 Z.** So about 17.3.
+```
 ', 'READY', 'NAT', 17.3, 17.4, 2, 'OFFICIAL_KEY', 'gate2014-s2-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The total power dissipated in the circuit, shown in the figure, is 1 kW. The voltmeter, across the load, reads 200 V. The value of $XL$ is .'), stem_md = 'The total power dissipated in the circuit, shown in the figure, is 1 kW.
@@ -66399,16 +67889,24 @@ The voltmeter, across the load, reads 200 V. The value of $X_L$ is ___________.
 ![AC source giving 10 A. The current divides: 2 A flows in 1 Ω in series with XC1, the rest in XC2 in parallel. Then the load, XL in series with R, with a 200 V voltmeter across it](fig:q-gate2014-s2-q31)
 
 The voltmeter, across the load, reads 200 V. The value of $X_L$ is ___________.
-', solution_md = '**Idea used:** only the resistances use power. Take away the power of the 1 Ω, and the rest is in R of the load.
+', solution_md = '**Answer: (B) 17.34.**
 
-1. Power in 1 Ω: $2^2 \times 1 = 4$ W.
-2. Power in R: $1000 - 4 = 996$ W. The load current is 10 A, so $R = \dfrac{996}{10^2} = 9.96$ Ω.
-3. Load impedance: $\dfrac{200}{10} = 20$ Ω.
-4. $X_L = \sqrt{20^2 - 9.96^2} = \sqrt{400 - 99.2} = \sqrt{300.8} = 17.34$ Ω.
+### The idea
+Only resistors eat power. Take away what the 1 Ω eats, the rest is $R$ of the load. Then the triangle gives $X$.
 
-**Without a calculator:** R is about 10, half of 20. So the angle is 60°, and $X_L \approx 20 \times 0.866 = 17.3$ Ω.
+### This question, step by step
+1. $2^2\times1 = 4$ W, rest 996 W
+2. $R = \dfrac{996}{100} = 9.96\ \Omega$
+3. $|Z| = \dfrac{200}{10} = 20\ \Omega$
+4. $X = \sqrt{400-99.2} = 17.34\ \Omega$. Option **(B)**.
 
-**Answer: 17.34 Ω** (official range 17.3 to 17.4).
+### Why not the others
+- **(D) 20** is $Z$, **(A) 9.96** is $R$: stopped too early. The trap.
+- 17.32 comes if one forgets the 4 W.
+
+```remember
+**R half of Z → 60°, X = 0.866 Z.** So about 17.3.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 17.3, nat_max = 17.4, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q31', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -68022,31 +69520,43 @@ The closest to 60° is (A).
     VALUES (subj, tid, 'The driving point impedance $Z(s)$ for the circuit shown below is', 'The driving point impedance $Z(s)$ for the circuit shown below is
 
 ![A ladder seen from the input: series 1 H, shunt 1 F, series 1 H, shunt 1 F](fig:q-gate2014-s3-q8)
-', '**Idea used:** work a ladder from the far end back to the input, adding series impedances and parallel
-admittances.
+', '**Answer: (A) $\dfrac{s^4 + 3s^2 + 1}{s^3 + 2s}$.**
 
-1. Last shunt 1 F: $Z = \dfrac{1}{s}$. Add the second 1 H in series: $s + \dfrac1s = \dfrac{s^2 + 1}{s}$.
-2. In parallel with the first 1 F (admittance $s$): $Y = s + \dfrac{s}{s^2 + 1} = \dfrac{s^3 + 2s}{s^2 + 1}$,
-   so $Z = \dfrac{s^2 + 1}{s^3 + 2s}$.
-3. Add the first 1 H in series: $Z(s) = s + \dfrac{s^2 + 1}{s^3 + 2s} = \dfrac{s^4 + 2s^2 + s^2 + 1}{s^3 + 2s} = \dfrac{s^4 + 3s^2 + 1}{s^3 + 2s}$.
-4. Quick check: at high $s$ the first inductor dominates, $Z \approx s$; option (A) gives $s^4/s^3 = s$.
+### The idea
+A ladder is climbed from the far end: turn over, add, turn over, add.
 
-**Answer: (A).**
+### This question, step by step
+1. Last C and coil: $s+\dfrac1s = \dfrac{s^2+1}{s}$
+2. Turn over, add the first C: $s+\dfrac{s}{s^2+1} = \dfrac{s^3+2s}{s^2+1}$
+3. Turn over, add the first coil: $s+\dfrac{s^2+1}{s^3+2s} = \dfrac{s^4+3s^2+1}{s^3+2s}$. Option **(A)**.
+
+### Why not the others
+At very high $s$ only the first coil is seen: $Z\to s$. (C) and (D) go to zero. (B) goes with $s^2$. So only (A) is possible.
+
+```remember
+**High-frequency look: the first element decides.** Pure L-C: even over odd, powers one apart.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s3-q8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The driving point impedance $Z(s)$ for the circuit shown below is'), stem_md = 'The driving point impedance $Z(s)$ for the circuit shown below is
 
 ![A ladder seen from the input: series 1 H, shunt 1 F, series 1 H, shunt 1 F](fig:q-gate2014-s3-q8)
-', solution_md = '**Idea used:** work a ladder from the far end back to the input, adding series impedances and parallel
-admittances.
+', solution_md = '**Answer: (A) $\dfrac{s^4 + 3s^2 + 1}{s^3 + 2s}$.**
 
-1. Last shunt 1 F: $Z = \dfrac{1}{s}$. Add the second 1 H in series: $s + \dfrac1s = \dfrac{s^2 + 1}{s}$.
-2. In parallel with the first 1 F (admittance $s$): $Y = s + \dfrac{s}{s^2 + 1} = \dfrac{s^3 + 2s}{s^2 + 1}$,
-   so $Z = \dfrac{s^2 + 1}{s^3 + 2s}$.
-3. Add the first 1 H in series: $Z(s) = s + \dfrac{s^2 + 1}{s^3 + 2s} = \dfrac{s^4 + 2s^2 + s^2 + 1}{s^3 + 2s} = \dfrac{s^4 + 3s^2 + 1}{s^3 + 2s}$.
-4. Quick check: at high $s$ the first inductor dominates, $Z \approx s$; option (A) gives $s^4/s^3 = s$.
+### The idea
+A ladder is climbed from the far end: turn over, add, turn over, add.
 
-**Answer: (A).**
+### This question, step by step
+1. Last C and coil: $s+\dfrac1s = \dfrac{s^2+1}{s}$
+2. Turn over, add the first C: $s+\dfrac{s}{s^2+1} = \dfrac{s^3+2s}{s^2+1}$
+3. Turn over, add the first coil: $s+\dfrac{s^2+1}{s^3+2s} = \dfrac{s^4+3s^2+1}{s^3+2s}$. Option **(A)**.
+
+### Why not the others
+At very high $s$ only the first coil is seen: $Z\to s$. (C) and (D) go to zero. (B) goes with $s^2$. So only (A) is possible.
+
+```remember
+**High-frequency look: the first element decides.** Pure L-C: even over odd, powers one apart.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q8', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -68147,29 +69657,51 @@ respectively. If the transformer core is made using 100 such varnish coated lami
     VALUES (subj, tid, 'The Norton''s equivalent source in amperes as seen into the terminals X and Y is .', 'The Norton''s equivalent source in amperes as seen into the terminals X and Y is _______.
 
 ![5 V source (+ at the top) in series with 5 Ω, connected across another 5 Ω. From their upper joint, 2.5 Ω and then a 2.5 V battery (+ on the right) lead to X. A 5 Ω resistor is across X and Y](fig:q-gate2014-s3-q29)
-', '**Idea used:** Norton current = current in a short circuit from X to Y. The 5 Ω across X and Y is then shorted and carries nothing, so forget it.
+', '**Answer: (A) 1.**
 
-1. Simplify the left side: 5 V with 5 Ω and 5 Ω. Open voltage: $5 \times \dfrac{5}{10} = 2.5$ V. Resistance: $5 \parallel 5 = 2.5$ Ω.
-2. Now there is one loop: 2.5 V, then 2.5 Ω + 2.5 Ω, then the 2.5 V battery which helps (its + is towards X).
-3. $I_{sc} = \dfrac{2.5 + 2.5}{2.5 + 2.5} = 1$ A.
+### The idea
+Norton''s current is the current in a **short circuit** from X to Y. The 5 Ω across X-Y is then shorted: forget it.
 
-**About the official key:** it prints 2. We checked the figure again, and it gives 1 A. Published solutions also give 1 A. So keep the method, and take the key as an error.
+### This question, step by step
+1. Left part: 5 V over 5 Ω and 5 Ω: 2.5 V behind 2.5 Ω
+2. One loop: $2.5+2.5 = 5$ V (the second battery helps), $2.5+2.5 = 5\ \Omega$
+3. $I = 1$ A. Option **(A)**.
 
-**Answer: 1 A** (official key: 2).
+```watchout
+The official key prints 2. The figure, solved in two ways, gives 1 A, and published solutions also say 1 A. The portal keeps 1.
+```
+
+### Why not the others
+**(C) 0.5** counts only one of the two sources. **(D) 2.5** is a voltage. The trap is to keep the 5 Ω in the sum.
+
+```remember
+**Short circuit: what lies across it is dead.**
+```
 ', 'READY', 'NAT', 1, 1, 2, 'UNVERIFIED', 'gate2014-s3-q29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The Norton''s equivalent source in amperes as seen into the terminals X and Y is .'), stem_md = 'The Norton''s equivalent source in amperes as seen into the terminals X and Y is _______.
 
 ![5 V source (+ at the top) in series with 5 Ω, connected across another 5 Ω. From their upper joint, 2.5 Ω and then a 2.5 V battery (+ on the right) lead to X. A 5 Ω resistor is across X and Y](fig:q-gate2014-s3-q29)
-', solution_md = '**Idea used:** Norton current = current in a short circuit from X to Y. The 5 Ω across X and Y is then shorted and carries nothing, so forget it.
+', solution_md = '**Answer: (A) 1.**
 
-1. Simplify the left side: 5 V with 5 Ω and 5 Ω. Open voltage: $5 \times \dfrac{5}{10} = 2.5$ V. Resistance: $5 \parallel 5 = 2.5$ Ω.
-2. Now there is one loop: 2.5 V, then 2.5 Ω + 2.5 Ω, then the 2.5 V battery which helps (its + is towards X).
-3. $I_{sc} = \dfrac{2.5 + 2.5}{2.5 + 2.5} = 1$ A.
+### The idea
+Norton''s current is the current in a **short circuit** from X to Y. The 5 Ω across X-Y is then shorted: forget it.
 
-**About the official key:** it prints 2. We checked the figure again, and it gives 1 A. Published solutions also give 1 A. So keep the method, and take the key as an error.
+### This question, step by step
+1. Left part: 5 V over 5 Ω and 5 Ω: 2.5 V behind 2.5 Ω
+2. One loop: $2.5+2.5 = 5$ V (the second battery helps), $2.5+2.5 = 5\ \Omega$
+3. $I = 1$ A. Option **(A)**.
 
-**Answer: 1 A** (official key: 2).
+```watchout
+The official key prints 2. The figure, solved in two ways, gives 1 A, and published solutions also say 1 A. The portal keeps 1.
+```
+
+### Why not the others
+**(C) 0.5** counts only one of the two sources. **(D) 2.5** is a voltage. The trap is to keep the 5 Ω in the sum.
+
+```remember
+**Short circuit: what lies across it is dead.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1, nat_max = 1, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2014-s3-q29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q29', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -68309,30 +69841,50 @@ respectively. If the transformer core is made using 100 such varnish coated lami
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A series RLC circuit is observed at two frequencies. At $\omega1 = 1$ krad/s, we note that source voltage $V1 = 100\angle 0^\circ$ V results in a current...', 'A series *RLC* circuit is observed at two frequencies. At $\omega_1 = 1$ krad/s, we note that source voltage $V_1 = 100\angle 0^\circ$ V results in a current $I_1 = 0.03\angle 31^\circ$ A. At $\omega_2 = 2$ krad/s, the source voltage $V_2 = 100\angle
 0^\circ$ V results in a current $I_2 = 2\angle 0^\circ$ A. The closest values for *R, L, C* out of the following options are
-', '**Idea used:** at $\omega_2$ the current is in phase with the voltage, so this is resonance. At $\omega_1$ use the angle.
+', '**Answer: (B) R = 50 Ω; L = 10 mH; C = 25 μF.**
 
-1. At $\omega_2$: $R = \dfrac{100}{2} = 50$ Ω and $LC = \dfrac{1}{\omega_2^2} = \dfrac{1}{4 \times 10^6}$. All four options fit this. So the other frequency must decide.
-2. At $\omega_1$ the current leads by 31°: $\dfrac{X_C - X_L}{R} = \tan 31^\circ = 0.6$, so $X_C - X_L = 30$ Ω.
-3. At $\omega_1 = 1000$: (A) $X_C - X_L = 100 - 25 = 75$. (B) $40 - 10 = 30$. (C) $200 - 50 = 150$. (D) $20 - 5 = 15$.
-4. Only (B) gives 30 Ω.
+### The idea
+At 2 krad/s the current is in step: resonance. That fits all four. So the **other** frequency must decide, by its angle.
 
-**A misprint:** with these values $I_1 = \dfrac{100}{\sqrt{50^2 + 30^2}} = 1.7$ A, not 0.03 A. The angle is right.
+### This question, step by step
+1. $R = \dfrac{100}{2} = 50\ \Omega$
+2. At 1 krad/s: $X = R\tan31° = 30\ \Omega$ (capacitive)
+3. $\dfrac{1}{\omega C}-\omega L$: (B): $40-10 = 30$ ✓ Option **(B)**.
 
-**Answer: (B).**
+```watchout
+The paper has a **misprint**: with these values the first current is 1.7 A, not 0.03 A. The angle is right, and it is enough for the choice.
+```
+
+### Why not the others
+(A): $100-25 = 75$. (C): $200-50 = 150$. (D): $20-5 = 15$. The trap: to stop when *LC fits*.
+
+```remember
+**If all options pass the first test, use the second fact.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2014-s3-q32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A series RLC circuit is observed at two frequencies. At $\omega1 = 1$ krad/s, we note that source voltage $V1 = 100\angle 0^\circ$ V results in a current...'), stem_md = 'A series *RLC* circuit is observed at two frequencies. At $\omega_1 = 1$ krad/s, we note that source voltage $V_1 = 100\angle 0^\circ$ V results in a current $I_1 = 0.03\angle 31^\circ$ A. At $\omega_2 = 2$ krad/s, the source voltage $V_2 = 100\angle
 0^\circ$ V results in a current $I_2 = 2\angle 0^\circ$ A. The closest values for *R, L, C* out of the following options are
-', solution_md = '**Idea used:** at $\omega_2$ the current is in phase with the voltage, so this is resonance. At $\omega_1$ use the angle.
+', solution_md = '**Answer: (B) R = 50 Ω; L = 10 mH; C = 25 μF.**
 
-1. At $\omega_2$: $R = \dfrac{100}{2} = 50$ Ω and $LC = \dfrac{1}{\omega_2^2} = \dfrac{1}{4 \times 10^6}$. All four options fit this. So the other frequency must decide.
-2. At $\omega_1$ the current leads by 31°: $\dfrac{X_C - X_L}{R} = \tan 31^\circ = 0.6$, so $X_C - X_L = 30$ Ω.
-3. At $\omega_1 = 1000$: (A) $X_C - X_L = 100 - 25 = 75$. (B) $40 - 10 = 30$. (C) $200 - 50 = 150$. (D) $20 - 5 = 15$.
-4. Only (B) gives 30 Ω.
+### The idea
+At 2 krad/s the current is in step: resonance. That fits all four. So the **other** frequency must decide, by its angle.
 
-**A misprint:** with these values $I_1 = \dfrac{100}{\sqrt{50^2 + 30^2}} = 1.7$ A, not 0.03 A. The angle is right.
+### This question, step by step
+1. $R = \dfrac{100}{2} = 50\ \Omega$
+2. At 1 krad/s: $X = R\tan31° = 30\ \Omega$ (capacitive)
+3. $\dfrac{1}{\omega C}-\omega L$: (B): $40-10 = 30$ ✓ Option **(B)**.
 
-**Answer: (B).**
+```watchout
+The paper has a **misprint**: with these values the first current is 1.7 A, not 0.03 A. The angle is right, and it is enough for the choice.
+```
+
+### Why not the others
+(A): $100-25 = 75$. (C): $200-50 = 150$. (D): $20-5 = 15$. The trap: to stop when *LC fits*.
+
+```remember
+**If all options pass the first test, use the second fact.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q32', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -68613,16 +70165,23 @@ reactance with respect to the angle of the terminal voltage in degrees is ______
 ![50 Hz AC source with 1 Ω in series. A reactance X is in parallel with the primary of a 2:1 ideal transformer. The secondary gives 110 V to the load ZL](fig:q-gate2014-s3-q39)
 
 Assuming the transformer to be ideal, the value of the reactance X to improve the input power factor to unity is ___________.
-', '**Idea used:** X must supply all the reactive power of the load. X is on the primary side, so it has the primary voltage.
+', '**Answer: (C) 23.6.**
 
-1. $\tan\phi = \dfrac{\sqrt{1 - 0.89^2}}{0.89} = \dfrac{0.456}{0.89} = 0.512$.
-2. $Q = 4000 \times 0.512 = 2049$ VAR.
-3. Primary voltage: $2 \times 110 = 220$ V.
-4. $X = \dfrac{V^2}{Q} = \dfrac{220^2}{2049} = \dfrac{48400}{2049} = 23.6$ Ω (capacitive).
+### The idea
+X must give all the reactive power that the load wants. An ideal transformer passes it on unchanged. But X lies on the **primary** side, with twice the voltage.
 
-**Trap:** (A) uses 110 V: four times too small.
+### This question, step by step
+1. $Q = 4000\tan(\cos^{-1}0.89) = 2049$ VAR
+2. $V = 2\times110 = 220$ V
+3. $X = \dfrac{220^2}{2049} = 23.6\ \Omega$ (capacitive). Option **(C)**.
 
-**Answer: 23.6 Ω** (official range 23 to 24).
+### Why not the others
+- **(A) 5.9** uses 110 V: a quarter. The great trap.
+- **(B)**, **(D)** half and double.
+
+```remember
+**Which side? Look, then square.** pf 0.89 → tan 0.51. The 1 Ω plays no part for the point after it.
+```
 ', 'READY', 'NAT', 23, 24, 2, 'OFFICIAL_KEY', 'gate2014-s3-q39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The load shown in the figure absorbs 4 kW at a power factor of 0.89 lagging. Assuming the transformer to be ideal, the value of the reactance X to improve...'), stem_md = 'The load shown in the figure absorbs 4 kW at a power factor of 0.89 lagging.
@@ -68630,16 +70189,23 @@ Assuming the transformer to be ideal, the value of the reactance X to improve th
 ![50 Hz AC source with 1 Ω in series. A reactance X is in parallel with the primary of a 2:1 ideal transformer. The secondary gives 110 V to the load ZL](fig:q-gate2014-s3-q39)
 
 Assuming the transformer to be ideal, the value of the reactance X to improve the input power factor to unity is ___________.
-', solution_md = '**Idea used:** X must supply all the reactive power of the load. X is on the primary side, so it has the primary voltage.
+', solution_md = '**Answer: (C) 23.6.**
 
-1. $\tan\phi = \dfrac{\sqrt{1 - 0.89^2}}{0.89} = \dfrac{0.456}{0.89} = 0.512$.
-2. $Q = 4000 \times 0.512 = 2049$ VAR.
-3. Primary voltage: $2 \times 110 = 220$ V.
-4. $X = \dfrac{V^2}{Q} = \dfrac{220^2}{2049} = \dfrac{48400}{2049} = 23.6$ Ω (capacitive).
+### The idea
+X must give all the reactive power that the load wants. An ideal transformer passes it on unchanged. But X lies on the **primary** side, with twice the voltage.
 
-**Trap:** (A) uses 110 V: four times too small.
+### This question, step by step
+1. $Q = 4000\tan(\cos^{-1}0.89) = 2049$ VAR
+2. $V = 2\times110 = 220$ V
+3. $X = \dfrac{220^2}{2049} = 23.6\ \Omega$ (capacitive). Option **(C)**.
 
-**Answer: 23.6 Ω** (official range 23 to 24).
+### Why not the others
+- **(A) 5.9** uses 110 V: a quarter. The great trap.
+- **(B)**, **(D)** half and double.
+
+```remember
+**Which side? Look, then square.** pf 0.89 → tan 0.51. The 1 Ω plays no part for the point after it.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 23, nat_max = 24, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q39', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -70217,18 +71783,23 @@ figure. The output voltage is represented as a phasor with magnitude $V_o$ and p
 the value of the output phase angle $\delta$ (in radian) relative to the phase angle of the input voltage?
 
 ![Op-amp with a floating input source vi: one terminal through C to the inverting input, the other through C to the non-inverting input; R from the inverting input to the output; R from the non-inverting input to ground](fig:q-gate2015-s1-q23)
-', '**Idea used:** an ideal op-amp keeps both inputs at the same voltage $V$, and the floating source pushes the same
-current out of one terminal that it takes into the other.
+', '**Answer: (D) $-\pi/2$.**
 
-1. Let the source terminals be at $V_a$ (top) and $V_b$ (bottom), with $V_a - V_b = V_i$.
-2. The two capacitor currents are equal and opposite: $(V_a - V)sC = -(V_b - V)sC$, so $V_a = V + \dfrac{V_i}{2}$
-   and $V_b = V - \dfrac{V_i}{2}$.
-3. Bottom branch (into $R$ to ground): $-\dfrac{V_i}{2}\,sC = \dfrac{V}{R}$, so $V = -\dfrac{sCR}{2}V_i$.
-4. Top branch (through the feedback $R$): $\dfrac{V_i}{2}\,sC = \dfrac{V - V_o}{R}$, so
-   $V_o = V - \dfrac{sCR}{2}V_i = -sCR\,V_i$.
-5. With $s = j\omega$: $\dfrac{V_o}{V_i} = -j\omega CR$, a negative imaginary number, so $\delta = -\dfrac{\pi}{2}$.
+### The idea
+The source floats: it can only push current **round** from one capacitor to the other. Both see half of the voltage. The circuit takes the **slope** of the input (capacitor at the input) and turns it over.
 
-**Answer: (D).**
+### This question, step by step
+1. By symmetry: capacitor current $\dfrac{V_i}{2}sC$
+2. This current in both $R$: $V_o = -sCR\,V_i$
+3. $-j$: angle $-90°$. Option **(D)**.
+
+### Why not the others
+- **(C) $+\pi/2$** forgets the minus of the inverting input. The great trap.
+- **(A)**, **(B)** would be amplifiers without capacitors.
+
+```remember
+**Differentiator: $-j\omega RC$ → −90°. Integrator: $-\dfrac{1}{j\omega RC}$ → +90°.** At 50 Hz the size is 0.314.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2015-s1-q23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider the circuit shown in the figure. In this circuit $R = 1$ kΩ and $C = 1$ μF. The input voltage is sinusoidal with a frequency of 50 Hz, represented...'), stem_md = 'Consider the circuit shown in the figure. In this circuit $R = 1$ kΩ and $C = 1$ μF. The input voltage is sinusoidal
@@ -70237,18 +71808,23 @@ figure. The output voltage is represented as a phasor with magnitude $V_o$ and p
 the value of the output phase angle $\delta$ (in radian) relative to the phase angle of the input voltage?
 
 ![Op-amp with a floating input source vi: one terminal through C to the inverting input, the other through C to the non-inverting input; R from the inverting input to the output; R from the non-inverting input to ground](fig:q-gate2015-s1-q23)
-', solution_md = '**Idea used:** an ideal op-amp keeps both inputs at the same voltage $V$, and the floating source pushes the same
-current out of one terminal that it takes into the other.
+', solution_md = '**Answer: (D) $-\pi/2$.**
 
-1. Let the source terminals be at $V_a$ (top) and $V_b$ (bottom), with $V_a - V_b = V_i$.
-2. The two capacitor currents are equal and opposite: $(V_a - V)sC = -(V_b - V)sC$, so $V_a = V + \dfrac{V_i}{2}$
-   and $V_b = V - \dfrac{V_i}{2}$.
-3. Bottom branch (into $R$ to ground): $-\dfrac{V_i}{2}\,sC = \dfrac{V}{R}$, so $V = -\dfrac{sCR}{2}V_i$.
-4. Top branch (through the feedback $R$): $\dfrac{V_i}{2}\,sC = \dfrac{V - V_o}{R}$, so
-   $V_o = V - \dfrac{sCR}{2}V_i = -sCR\,V_i$.
-5. With $s = j\omega$: $\dfrac{V_o}{V_i} = -j\omega CR$, a negative imaginary number, so $\delta = -\dfrac{\pi}{2}$.
+### The idea
+The source floats: it can only push current **round** from one capacitor to the other. Both see half of the voltage. The circuit takes the **slope** of the input (capacitor at the input) and turns it over.
 
-**Answer: (D).**
+### This question, step by step
+1. By symmetry: capacitor current $\dfrac{V_i}{2}sC$
+2. This current in both $R$: $V_o = -sCR\,V_i$
+3. $-j$: angle $-90°$. Option **(D)**.
+
+### Why not the others
+- **(C) $+\pi/2$** forgets the minus of the inverting input. The great trap.
+- **(A)**, **(B)** would be amplifiers without capacitors.
+
+```remember
+**Differentiator: $-j\omega RC$ → −90°. Integrator: $-\dfrac{1}{j\omega RC}$ → +90°.** At 50 Hz the size is 0.314.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q23', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -70315,28 +71891,46 @@ current out of one terminal that it takes into the other.
 from terminal AB is _______.
 
 ![A 2 V source feeds node X through 1 Ω; a 1 Ω resistor from X to the bottom line carries current i downward; a dependent source 20i (plus side towards A) joins X to A; 2 Ω from A to B](fig:q-gate2015-s1-q29)
-', '**Idea used:** find the open-circuit voltage at A by writing one node equation at X.
+', '**Answer: (C) 3.36.**
 
-1. Let the voltage at X be $V_x$. The current down the 1 Ω is $i = V_x$.
-2. $V_A = V_x + 20i = 21V_x$, and the 2 Ω carries $\dfrac{V_A}{2} = 10.5V_x$.
-3. KCL at X: $\dfrac{2 - V_x}{1} = V_x + 10.5V_x$, so $2 = 12.5V_x$ and $V_x = 0.16$ V.
-4. $V_{Th} = V_A = 21 \times 0.16 = 3.36$ V.
+### The idea
+A strong diamond, $20i$, lifts A far above X. Write all with $i$: as the resistor is 1 Ω, the voltage at X is just $i$.
 
-**Answer: about 3.36 V.**
+### This question, step by step
+1. $V_X = i$, $V_A = i+20i = 21i$
+2. Node X: $\dfrac{2-i}{1} = i+\dfrac{21i}{2}\Rightarrow2 = 12.5i$, $i = 0.16$
+3. $V_A = 21\times0.16 = 3.36$ V. Option **(C)**.
+
+### Why not the others
+- **(A) 0.16** is $V_X$, stopped too early. The trap.
+- **(D) 4.2** forgets a term of the node. **(B) 2** the source.
+
+```remember
+**The 2 Ω across A-B is part of the network**, so its current counts, though the terminals are open.
+```
 ', 'READY', 'NAT', 3.3, 3.4, 2, 'OFFICIAL_KEY', 'gate2015-s1-q29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the given circuit, the Thevenin equivalent is to be determined. The Thevenin voltage, $V{Th}$ (in Volt), seen from terminal AB is .'), stem_md = 'For the given circuit, the Thevenin equivalent is to be determined. The Thevenin voltage, $V_{Th}$ (in Volt), seen
 from terminal AB is _______.
 
 ![A 2 V source feeds node X through 1 Ω; a 1 Ω resistor from X to the bottom line carries current i downward; a dependent source 20i (plus side towards A) joins X to A; 2 Ω from A to B](fig:q-gate2015-s1-q29)
-', solution_md = '**Idea used:** find the open-circuit voltage at A by writing one node equation at X.
+', solution_md = '**Answer: (C) 3.36.**
 
-1. Let the voltage at X be $V_x$. The current down the 1 Ω is $i = V_x$.
-2. $V_A = V_x + 20i = 21V_x$, and the 2 Ω carries $\dfrac{V_A}{2} = 10.5V_x$.
-3. KCL at X: $\dfrac{2 - V_x}{1} = V_x + 10.5V_x$, so $2 = 12.5V_x$ and $V_x = 0.16$ V.
-4. $V_{Th} = V_A = 21 \times 0.16 = 3.36$ V.
+### The idea
+A strong diamond, $20i$, lifts A far above X. Write all with $i$: as the resistor is 1 Ω, the voltage at X is just $i$.
 
-**Answer: about 3.36 V.**
+### This question, step by step
+1. $V_X = i$, $V_A = i+20i = 21i$
+2. Node X: $\dfrac{2-i}{1} = i+\dfrac{21i}{2}\Rightarrow2 = 12.5i$, $i = 0.16$
+3. $V_A = 21\times0.16 = 3.36$ V. Option **(C)**.
+
+### Why not the others
+- **(A) 0.16** is $V_X$, stopped too early. The trap.
+- **(D) 4.2** forgets a term of the node. **(B) 2** the source.
+
+```remember
+**The 2 Ω across A-B is part of the network**, so its current counts, though the terminals are open.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 3.3, nat_max = 3.4, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q29', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -71838,26 +73432,42 @@ is ______.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'In a linear two-port network, when 10 V is applied to Port 1, a current of 4 A flows through Port 2 when it is short-circuited. When 5 V is applied to Port...', 'In a linear two-port network, when 10 V is applied to Port 1, a current of 4 A flows through Port 2 when it is short-circuited. When 5 V is applied to Port 1, a current of 1.25 A flows through a 1 Ω resistance connected across Port 2. When 3 V is applied to
 Port 1, the current (in Ampere) through a 2 Ω resistance connected across Port 2 is _______.
-', '**Idea used:** seen from port 2, the network is a Thevenin source: voltage $kV_1$ in series with $R$. Two tests give the two unknowns.
+', '**Answer: (B) 0.545.**
 
-1. Test 1 (short circuit): $\dfrac{10k}{R} = 4$, so $k = 0.4R$.
-2. Test 2: $\dfrac{5k}{R + 1} = 1.25$. Put $k = 0.4R$: $2R = 1.25R + 1.25$.
-3. $0.75R = 1.25$, so $R = \dfrac{5}{3}$ Ω and $k = \dfrac{2}{3}$.
-4. Now 3 V and 2 Ω: $I = \dfrac{3 \times \frac{2}{3}}{\frac{5}{3} + 2} = \dfrac{2}{11/3} = \dfrac{6}{11} = 0.545$ A.
+### The idea
+From port 2: a cell $kV_1$ with a resistor $R$. No sources inside, so the cell is in plain proportion to the input. Two tests, two unknowns.
 
-**Answer: 0.545 A** (official range 0.4 to 0.6).
+### This question, step by step
+1. Shorted: $\dfrac{10k}{R} = 4\Rightarrow k = 0.4R$
+2. With 1 Ω: $\dfrac{5k}{R+1} = 1.25\Rightarrow2R = 1.25R+1.25$, $R = \dfrac53$, $k = \dfrac23$
+3. 3 V: cell 2 V. $\dfrac{2}{\frac53+2} = 0.545$ A. Option **(B)**.
+
+### Why not the others
+**(D) 1.2** $= \dfrac{2}{5/3}$ forgets the 2 Ω load. The great trap. **(A)**, **(C)** scale the test current with the voltage alone.
+
+```remember
+**Short-circuit test first: it has only R in it.** Then the loaded one.
+```
 ', 'READY', 'NAT', 0.4, 0.6, 3, 'OFFICIAL_KEY', 'gate2015-s1-q56', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In a linear two-port network, when 10 V is applied to Port 1, a current of 4 A flows through Port 2 when it is short-circuited. When 5 V is applied to Port...'), stem_md = 'In a linear two-port network, when 10 V is applied to Port 1, a current of 4 A flows through Port 2 when it is short-circuited. When 5 V is applied to Port 1, a current of 1.25 A flows through a 1 Ω resistance connected across Port 2. When 3 V is applied to
 Port 1, the current (in Ampere) through a 2 Ω resistance connected across Port 2 is _______.
-', solution_md = '**Idea used:** seen from port 2, the network is a Thevenin source: voltage $kV_1$ in series with $R$. Two tests give the two unknowns.
+', solution_md = '**Answer: (B) 0.545.**
 
-1. Test 1 (short circuit): $\dfrac{10k}{R} = 4$, so $k = 0.4R$.
-2. Test 2: $\dfrac{5k}{R + 1} = 1.25$. Put $k = 0.4R$: $2R = 1.25R + 1.25$.
-3. $0.75R = 1.25$, so $R = \dfrac{5}{3}$ Ω and $k = \dfrac{2}{3}$.
-4. Now 3 V and 2 Ω: $I = \dfrac{3 \times \frac{2}{3}}{\frac{5}{3} + 2} = \dfrac{2}{11/3} = \dfrac{6}{11} = 0.545$ A.
+### The idea
+From port 2: a cell $kV_1$ with a resistor $R$. No sources inside, so the cell is in plain proportion to the input. Two tests, two unknowns.
 
-**Answer: 0.545 A** (official range 0.4 to 0.6).
+### This question, step by step
+1. Shorted: $\dfrac{10k}{R} = 4\Rightarrow k = 0.4R$
+2. With 1 Ω: $\dfrac{5k}{R+1} = 1.25\Rightarrow2R = 1.25R+1.25$, $R = \dfrac53$, $k = \dfrac23$
+3. 3 V: cell 2 V. $\dfrac{2}{\frac53+2} = 0.545$ A. Option **(B)**.
+
+### Why not the others
+**(D) 1.2** $= \dfrac{2}{5/3}$ forgets the 2 Ω load. The great trap. **(A)**, **(C)** scale the test current with the voltage alone.
+
+```remember
+**Short-circuit test first: it has only R in it.** Then the loaded one.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.4, nat_max = 0.6, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q56', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -71883,29 +73493,43 @@ Port 1, the current (in Ampere) through a 2 Ω resistance connected across Port 
     VALUES (subj, tid, 'In the given circuit, the parameter $k$ is positive, and the power dissipated in the 2 Ω resistor is 12.5 W. The value of $k$ is .', 'In the given circuit, the parameter $k$ is positive, and the power dissipated in the 2 Ω resistor is 12.5 W. The value of $k$ is ________.
 
 ![4 V source, then 2 Ω with voltage V0 (+ on the left) to a middle node. From this node 5 Ω leads to a 5 A source pointing down. From the bottom, a dependent current source kV0 pointing up feeds the middle node through 10 Ω](fig:q-gate2015-s1-q57)
-', '**Idea used:** the power gives the size of $V_0$. Then KCL at the middle node gives $k$. The resistors in series with current sources do not matter.
+', '**Answer: (B) 0.50.**
 
-1. $\dfrac{V_0^2}{2} = 12.5$, so $V_0^2 = 25$ and $V_0 = \pm5$ V.
-2. Current through the 2 Ω to the right: $\dfrac{V_0}{2}$.
-3. KCL at the middle node (in = out): $\dfrac{V_0}{2} + kV_0 = 5$.
-4. $V_0 = +5$: $2.5 + 5k = 5$, so $k = 0.5$. Positive, accepted.
-5. $V_0 = -5$: $-2.5 - 5k = 5$, so $k = -1.5$. Negative, not allowed.
+### The idea
+The power tells the voltage $V_0$. Then one node equation tells $k$. The 5 Ω and the 10 Ω lie in series with **current** sources: they do not matter.
 
-**Answer: 0.5** (official range 0.48 to 0.52).
+### This question, step by step
+1. $\dfrac{V_0^2}{2} = 12.5\Rightarrow V_0 = \pm5$ V
+2. Into the node: $\dfrac{V_0}{2}+kV_0 = 5$
+3. $+5$: $2.5+5k = 5\Rightarrow k = 0.5$ ✓. $-5$ gives $k = -1.5$: not positive. Option **(B)**.
+
+### Why not the others
+**(C) 1.50** is the other solution without its minus. The great trap: that is why the question says *k is positive*.
+
+```remember
+**From a square come two signs.** Test both, throw one out.
+```
 ', 'READY', 'NAT', 0.48, 0.52, 2, 'OFFICIAL_KEY', 'gate2015-s1-q57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the given circuit, the parameter $k$ is positive, and the power dissipated in the 2 Ω resistor is 12.5 W. The value of $k$ is .'), stem_md = 'In the given circuit, the parameter $k$ is positive, and the power dissipated in the 2 Ω resistor is 12.5 W. The value of $k$ is ________.
 
 ![4 V source, then 2 Ω with voltage V0 (+ on the left) to a middle node. From this node 5 Ω leads to a 5 A source pointing down. From the bottom, a dependent current source kV0 pointing up feeds the middle node through 10 Ω](fig:q-gate2015-s1-q57)
-', solution_md = '**Idea used:** the power gives the size of $V_0$. Then KCL at the middle node gives $k$. The resistors in series with current sources do not matter.
+', solution_md = '**Answer: (B) 0.50.**
 
-1. $\dfrac{V_0^2}{2} = 12.5$, so $V_0^2 = 25$ and $V_0 = \pm5$ V.
-2. Current through the 2 Ω to the right: $\dfrac{V_0}{2}$.
-3. KCL at the middle node (in = out): $\dfrac{V_0}{2} + kV_0 = 5$.
-4. $V_0 = +5$: $2.5 + 5k = 5$, so $k = 0.5$. Positive, accepted.
-5. $V_0 = -5$: $-2.5 - 5k = 5$, so $k = -1.5$. Negative, not allowed.
+### The idea
+The power tells the voltage $V_0$. Then one node equation tells $k$. The 5 Ω and the 10 Ω lie in series with **current** sources: they do not matter.
 
-**Answer: 0.5** (official range 0.48 to 0.52).
+### This question, step by step
+1. $\dfrac{V_0^2}{2} = 12.5\Rightarrow V_0 = \pm5$ V
+2. Into the node: $\dfrac{V_0}{2}+kV_0 = 5$
+3. $+5$: $2.5+5k = 5\Rightarrow k = 0.5$ ✓. $-5$ gives $k = -1.5$: not positive. Option **(B)**.
+
+### Why not the others
+**(C) 1.50** is the other solution without its minus. The great trap: that is why the question says *k is positive*.
+
+```remember
+**From a square come two signs.** Test both, throw one out.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.48, nat_max = 0.52, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q57', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -74211,31 +75835,47 @@ magnetizing current is neglected and $\bar I_s = 100\angle0^\circ$ A, then what 
     VALUES (subj, tid, 'In the given network $V1 = 100\angle0^\circ$ V, $V2 = 100\angle-120^\circ$ V, $V3 = 100\angle+120^\circ$ V. The phasor current $i$ (in Ampere) is', 'In the given network $V_1 = 100\angle0^\circ$ V, $V_2 = 100\angle-120^\circ$ V, $V_3 = 100\angle+120^\circ$ V. The phasor current $i$ (in Ampere) is
 
 ![Three branches between the same left and right nodes: V1 with −j1, V2 with j1, and V3 alone with the current i flowing to the right](fig:q-gate2015-s2-q54)
-', '**Idea used:** the third branch has only a source. So the voltage between the two nodes is fixed at $V_3$. Then the other two currents are simple.
+', '**Answer: (A) $173.2\angle-60^\circ$.**
 
-1. $i_1 = \dfrac{V_1 - V_3}{-j1}$. $V_1 - V_3 = 173.2\angle-30^\circ$. Dividing by $-j$ adds 90°: $i_1 = 173.2\angle60^\circ$.
-2. $i_2 = \dfrac{V_2 - V_3}{j1}$. $V_2 - V_3 = 173.2\angle-90^\circ$. Dividing by $j$ takes away 90°: $i_2 = 173.2\angle-180^\circ$.
-3. $i_1 + i_2$: two equal phasors 120° apart. Their sum has the same size, in the middle direction: $173.2\angle120^\circ$.
-4. KCL at the right node: $i_1 + i_2 + i = 0$. So $i = -173.2\angle120^\circ = 173.2\angle-60^\circ$ A.
+### The idea
+The third branch has only a source in it, no impedance. So it alone fixes the voltage between the two nodes. The other two currents are then simple divisions.
 
-**Trap:** (B) forgets the minus sign of step 4.
+### This question, step by step
+1. $i_1 = \dfrac{V_1-V_3}{-j1} = \dfrac{173.2\angle-30°}{1\angle-90°} = 173.2\angle60°$
+2. $i_2 = \dfrac{V_2-V_3}{j1} = \dfrac{173.2\angle-90°}{1\angle90°} = 173.2\angle180°$
+3. Sum of two equal arrows 120° apart: same size, in the middle: $173.2\angle120°$
+4. All three together zero: $i = -173.2\angle120° = 173.2\angle-60°$. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)** forgets the minus of step 4. The great trap.
+- **(C)**, **(D)** 100: no √3.
+
+```remember
+**Two equal arrows at 120°: the sum is just as long.** Minus = turn by 180°.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s2-q54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the given network $V1 = 100\angle0^\circ$ V, $V2 = 100\angle-120^\circ$ V, $V3 = 100\angle+120^\circ$ V. The phasor current $i$ (in Ampere) is'), stem_md = 'In the given network $V_1 = 100\angle0^\circ$ V, $V_2 = 100\angle-120^\circ$ V, $V_3 = 100\angle+120^\circ$ V. The phasor current $i$ (in Ampere) is
 
 ![Three branches between the same left and right nodes: V1 with −j1, V2 with j1, and V3 alone with the current i flowing to the right](fig:q-gate2015-s2-q54)
-', solution_md = '**Idea used:** the third branch has only a source. So the voltage between the two nodes is fixed at $V_3$. Then the other two currents are simple.
+', solution_md = '**Answer: (A) $173.2\angle-60^\circ$.**
 
-1. $i_1 = \dfrac{V_1 - V_3}{-j1}$. $V_1 - V_3 = 173.2\angle-30^\circ$. Dividing by $-j$ adds 90°: $i_1 = 173.2\angle60^\circ$.
-2. $i_2 = \dfrac{V_2 - V_3}{j1}$. $V_2 - V_3 = 173.2\angle-90^\circ$. Dividing by $j$ takes away 90°: $i_2 = 173.2\angle-180^\circ$.
-3. $i_1 + i_2$: two equal phasors 120° apart. Their sum has the same size, in the middle direction: $173.2\angle120^\circ$.
-4. KCL at the right node: $i_1 + i_2 + i = 0$. So $i = -173.2\angle120^\circ = 173.2\angle-60^\circ$ A.
+### The idea
+The third branch has only a source in it, no impedance. So it alone fixes the voltage between the two nodes. The other two currents are then simple divisions.
 
-**Trap:** (B) forgets the minus sign of step 4.
+### This question, step by step
+1. $i_1 = \dfrac{V_1-V_3}{-j1} = \dfrac{173.2\angle-30°}{1\angle-90°} = 173.2\angle60°$
+2. $i_2 = \dfrac{V_2-V_3}{j1} = \dfrac{173.2\angle-90°}{1\angle90°} = 173.2\angle180°$
+3. Sum of two equal arrows 120° apart: same size, in the middle: $173.2\angle120°$
+4. All three together zero: $i = -173.2\angle120° = 173.2\angle-60°$. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)** forgets the minus of step 4. The great trap.
+- **(C)**, **(D)** 100: no √3.
+
+```remember
+**Two equal arrows at 120°: the sum is just as long.** Minus = turn by 180°.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q54', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -74297,30 +75937,48 @@ magnetizing current is neglected and $\bar I_s = 100\angle0^\circ$ A, then what 
 capacitor voltage (in Volt) is ________.
 
 ![Square wave source feeding L, C and R in series](fig:q-gate2015-s2-q55)
-', '**Idea used:** take the fundamental of the square wave. At resonance the capacitor voltage is $Q$ times the source voltage.
+', '**Answer: (C) 191.**
 
-1. $\omega = \dfrac{2\pi}{0.4\pi \times 10^{-3}} = 5000$ rad/s. So 5000 rad/s is the fundamental.
-2. Its amplitude: $\dfrac{4 \times 15}{\pi} = 19.1$ V.
-3. Resonance: $\dfrac{1}{\sqrt{LC}} = \dfrac{1}{\sqrt{10^{-2} \times 4 \times 10^{-6}}} = \dfrac{1}{2 \times 10^{-4}} = 5000$ rad/s. Exactly at resonance.
-4. $Q = \dfrac{\omega L}{R} = \dfrac{5000 \times 0.01}{5} = 10$.
-5. $V_C = 10 \times 19.1 = 191$ V.
+### The idea
+A square wave is a sum of sines. The first one is a little higher than the square itself: $\dfrac4\pi$. If just this one meets the resonance, the capacitor makes it $Q$ times larger.
 
-**Answer: 191 V** (official range 190 to 192).
+### This question, step by step
+1. $\omega = \dfrac{2\pi}{0.4\pi\text{ ms}} = 5000$: the first wave
+2. Its peak: $\dfrac{4\times15}{\pi} = 19.1$ V
+3. $\dfrac{1}{\sqrt{LC}} = 5000$: resonance. $Q = \dfrac{50}{5} = 10$
+4. 191 V. Option **(C)**.
+
+### Why not the others
+- **(B) 150** $= 15\times10$: forgets the $\frac4\pi$. The great trap.
+- **(A) 19.1** forgets $Q$. **(D)** takes 30 V.
+
+```remember
+**Square wave: first harmonic $\dfrac{4V}{\pi} = 1.27V$.**
+```
 ', 'READY', 'NAT', 190, 192, 2, 'OFFICIAL_KEY', 'gate2015-s2-q55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A symmetrical square wave of 50% duty cycle has amplitude of ±15 V and time period of $0.4\pi$ ms. This square wave is applied across a series RLC circuit...'), stem_md = 'A symmetrical square wave of 50% duty cycle has amplitude of ±15 V and time period of $0.4\pi$ ms. This square wave is applied across a series RLC circuit with $R = 5\ \Omega$, $L = 10$ mH, and $C = 4\ \mu$F. The amplitude of the 5000 rad/s component of the
 capacitor voltage (in Volt) is ________.
 
 ![Square wave source feeding L, C and R in series](fig:q-gate2015-s2-q55)
-', solution_md = '**Idea used:** take the fundamental of the square wave. At resonance the capacitor voltage is $Q$ times the source voltage.
+', solution_md = '**Answer: (C) 191.**
 
-1. $\omega = \dfrac{2\pi}{0.4\pi \times 10^{-3}} = 5000$ rad/s. So 5000 rad/s is the fundamental.
-2. Its amplitude: $\dfrac{4 \times 15}{\pi} = 19.1$ V.
-3. Resonance: $\dfrac{1}{\sqrt{LC}} = \dfrac{1}{\sqrt{10^{-2} \times 4 \times 10^{-6}}} = \dfrac{1}{2 \times 10^{-4}} = 5000$ rad/s. Exactly at resonance.
-4. $Q = \dfrac{\omega L}{R} = \dfrac{5000 \times 0.01}{5} = 10$.
-5. $V_C = 10 \times 19.1 = 191$ V.
+### The idea
+A square wave is a sum of sines. The first one is a little higher than the square itself: $\dfrac4\pi$. If just this one meets the resonance, the capacitor makes it $Q$ times larger.
 
-**Answer: 191 V** (official range 190 to 192).
+### This question, step by step
+1. $\omega = \dfrac{2\pi}{0.4\pi\text{ ms}} = 5000$: the first wave
+2. Its peak: $\dfrac{4\times15}{\pi} = 19.1$ V
+3. $\dfrac{1}{\sqrt{LC}} = 5000$: resonance. $Q = \dfrac{50}{5} = 10$
+4. 191 V. Option **(C)**.
+
+### Why not the others
+- **(B) 150** $= 15\times10$: forgets the $\frac4\pi$. The great trap.
+- **(A) 19.1** forgets $Q$. **(D)** takes 30 V.
+
+```remember
+**Square wave: first harmonic $\dfrac{4V}{\pi} = 1.27V$.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 190, nat_max = 192, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q55', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -74367,29 +76025,39 @@ capacitor voltage (in Volt) is ________.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Two identical coils each having inductance $L$ are placed together on the same core. If an overall inductance of $\alpha L$ is obtained by interconnecting...', 'Two identical coils each having inductance $L$ are placed together on the same core. If an overall inductance of $\alpha L$ is obtained by interconnecting these two coils, the minimum value of $\alpha$ is ____.
-', '**Idea used:** two coils in series opposition give $L_1 + L_2 - 2M$. On the same core the coupling can be perfect: $M = \sqrt{L_1L_2} = L$.
+', '**Answer: (A) 0.**
 
-1. Series opposing: $L + L - 2L = 0$.
-2. So the smallest $\alpha$ is 0.
+### The idea
+Two identical coils on one core, joined so that they fight. The flux of one kills the flux of the other completely. No flux, no inductance.
 
-**In words:** the two coils make equal and opposite flux. The core has no flux, so there is no inductance.
+### This question
+$L+L-2L = 0$. Option **(A)**.
 
-**Trap:** 0.5 is for two coils in parallel **without** coupling.
+### Why not the others
+- **(B) 0.5** is two coils side by side **without** coupling. The great trap.
+- **(C) 1** side by side, helping. **(D) 2** in a row without coupling. The largest: 4, in a row, helping.
 
-**Answer: 0.**
+```remember
+**From 0 to 4L.** Wire-wound resistors are wound so, with the wire folded double: *non-inductive winding*.
+```
 ', 'READY', 'NAT', 0, 0, 2, 'OFFICIAL_KEY', 'gate2015-s2-q56', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Two identical coils each having inductance $L$ are placed together on the same core. If an overall inductance of $\alpha L$ is obtained by interconnecting...'), stem_md = 'Two identical coils each having inductance $L$ are placed together on the same core. If an overall inductance of $\alpha L$ is obtained by interconnecting these two coils, the minimum value of $\alpha$ is ____.
-', solution_md = '**Idea used:** two coils in series opposition give $L_1 + L_2 - 2M$. On the same core the coupling can be perfect: $M = \sqrt{L_1L_2} = L$.
+', solution_md = '**Answer: (A) 0.**
 
-1. Series opposing: $L + L - 2L = 0$.
-2. So the smallest $\alpha$ is 0.
+### The idea
+Two identical coils on one core, joined so that they fight. The flux of one kills the flux of the other completely. No flux, no inductance.
 
-**In words:** the two coils make equal and opposite flux. The core has no flux, so there is no inductance.
+### This question
+$L+L-2L = 0$. Option **(A)**.
 
-**Trap:** 0.5 is for two coils in parallel **without** coupling.
+### Why not the others
+- **(B) 0.5** is two coils side by side **without** coupling. The great trap.
+- **(C) 1** side by side, helping. **(D) 2** in a row without coupling. The largest: 4, in a row, helping.
 
-**Answer: 0.**
+```remember
+**From 0 to 4L.** Wire-wound resistors are wound so, with the wire folded double: *non-inductive winding*.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q56', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -75676,37 +77344,47 @@ sideways.
     VALUES (subj, tid, 'In the given circuit, the current supplied by the battery, in ampere, is .', 'In the given circuit, the current supplied by the battery, in ampere, is _______.
 
 ![1 V battery, 1 ohm carrying I1 to a node; from the node a dependent current source of value I2 to ground, and 1 ohm plus 1 ohm in series carrying I2](fig:q-gate2016-s1-q18)
-', '**Idea used:** call the node voltage $V$ and write KCL at that node. The dependent source copies the current $I_2$ of the right branch.
+', '**Answer: (C) 0.5.**
 
-1. Right branch: two 1 Ω in series, so $I_2 = \dfrac{V}{2}$.
-2. KCL at the node: current in = current out, so $I_1 = I_2 + I_2 = 2I_2 = V$ (the dependent source takes another $I_2$).
-3. Left branch: $I_1 = \dfrac{1 - V}{1} = 1 - V$.
-4. So $V = 1 - V$, which gives $V = 0.5$ V and $I_1 = 0.5$ A.
+### The idea
+The dependent source copies the current $I_2$ of the right branch. So to the node it looks like a second branch, the twin of the first.
 
-**Check:** $I_2 = 0.25$ A in each path to ground, total $0.5$ A. ✔
+### This question, step by step
+1. Right branch: $I_2 = \dfrac V2$ (two 1 Ω)
+2. Twin: the same. Together $V$ ampere: like **1 Ω** to ground
+3. With the 1 Ω in front: 2 Ω on 1 V: $0.5$ A. Option **(C)**.
 
-**Without a calculator:** the dependent source makes the node "see" two equal paths of 2 Ω each, i.e. 1 Ω to ground.
-With the 1 Ω in series that is 2 Ω across 1 V: $I_1 = 0.5$ A. Option B (0.33) is what you get if you forget the dependent source.
+### Why not the others
+- **(B) 0.33** $= \dfrac{1}{3}$ forgets the dependent source. The great trap.
+- **(A) 0.25** is $I_2$ itself.
+- **(D) 1** forgets everything behind the first resistor.
 
-**Answer: 0.5 A.**
+```remember
+**A source that takes a copy of a branch''s current halves the branch''s resistance.**
+```
 ', 'READY', 'NAT', 0.5, 0.5, 2, 'OFFICIAL_KEY', 'gate2016-s1-q18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the given circuit, the current supplied by the battery, in ampere, is .'), stem_md = 'In the given circuit, the current supplied by the battery, in ampere, is _______.
 
 ![1 V battery, 1 ohm carrying I1 to a node; from the node a dependent current source of value I2 to ground, and 1 ohm plus 1 ohm in series carrying I2](fig:q-gate2016-s1-q18)
-', solution_md = '**Idea used:** call the node voltage $V$ and write KCL at that node. The dependent source copies the current $I_2$ of the right branch.
+', solution_md = '**Answer: (C) 0.5.**
 
-1. Right branch: two 1 Ω in series, so $I_2 = \dfrac{V}{2}$.
-2. KCL at the node: current in = current out, so $I_1 = I_2 + I_2 = 2I_2 = V$ (the dependent source takes another $I_2$).
-3. Left branch: $I_1 = \dfrac{1 - V}{1} = 1 - V$.
-4. So $V = 1 - V$, which gives $V = 0.5$ V and $I_1 = 0.5$ A.
+### The idea
+The dependent source copies the current $I_2$ of the right branch. So to the node it looks like a second branch, the twin of the first.
 
-**Check:** $I_2 = 0.25$ A in each path to ground, total $0.5$ A. ✔
+### This question, step by step
+1. Right branch: $I_2 = \dfrac V2$ (two 1 Ω)
+2. Twin: the same. Together $V$ ampere: like **1 Ω** to ground
+3. With the 1 Ω in front: 2 Ω on 1 V: $0.5$ A. Option **(C)**.
 
-**Without a calculator:** the dependent source makes the node "see" two equal paths of 2 Ω each, i.e. 1 Ω to ground.
-With the 1 Ω in series that is 2 Ω across 1 V: $I_1 = 0.5$ A. Option B (0.33) is what you get if you forget the dependent source.
+### Why not the others
+- **(B) 0.33** $= \dfrac{1}{3}$ forgets the dependent source. The great trap.
+- **(A) 0.25** is $I_2$ itself.
+- **(D) 1** forgets everything behind the first resistor.
 
-**Answer: 0.5 A.**
+```remember
+**A source that takes a copy of a branch''s current halves the branch''s resistance.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.5, nat_max = 0.5, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q18', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -76733,42 +78411,46 @@ out go (B) and (D). At full scale (111) $B_0 = 1$, but $X_2 \oplus X_1 = 0$ ther
 change of current through the inductor, in amperes per second, is _____.
 
 ![Left: 3 V source, switch S1 (closes at t = 0) and 1 ohm to the top node. Middle: 1 H inductor from the top node to the bottom. Right: switch S2 (closed for a long time), 2 ohm and a 3 V source (+ at top) to the bottom](fig:q-gate2016-s1-q39)
-', '**Idea used:** the inductor current cannot jump. Find it just before $t = 0$ (steady state, inductor = short), keep it at $0^+$,
-then find the inductor voltage $v_L$ at $0^+$. Then $\dfrac{di_L}{dt} = \dfrac{v_L}{L}$.
+', '**Answer: (C) 2.**
 
-1. **Before $t = 0$** ($S_1$ open, $S_2$ closed, long time): the inductor is a short. The right source pushes
-   $i_L = 3 \text{ V} \div 2\ \Omega = 1.5$ A down through the inductor.
-2. **At $t = 0^+$:** $i_L = 1.5$ A still. Call the top node voltage $v$ (this is $v_L$).
-3. KCL at the top node (currents in = current out through $L$):
-   $\dfrac{3 - v}{1} + \dfrac{3 - v}{2} = 1.5$.
-4. $(3 - v)\left(1 + \tfrac12\right) = 1.5$, so $(3 - v) \times 1.5 = 1.5$ and $3 - v = 1$, $v = 2$ V.
-5. $\dfrac{di_L}{dt} = \dfrac{v}{L} = \dfrac{2}{1} = 2$ A/s.
+### The idea
+How fast a coil''s current changes depends on the **voltage** on it at this moment: $\dfrac{di}{dt} = \dfrac vL$. So find the coil''s current before, freeze it, and find the voltage.
 
-**Without a calculator:** two 3 V sources behind 1 Ω and 2 Ω act like one 3 V source behind $\tfrac23\ \Omega$ (Millman).
-Pushing 1.5 A through $\tfrac23\ \Omega$ drops 1 V, leaving 2 V across the 1 H inductor.
+### This question, step by step
+1. Before: the right source: $\dfrac32 = 1.5$ A in the coil
+2. After: $\dfrac{3-v}{1}+\dfrac{3-v}{2} = 1.5\Rightarrow3-v = 1$, $v = 2$ V
+3. $\dfrac{2}{1} = 2$ A/s. Option **(C)**.
 
-**Answer: 2 A/s.**
+### Why not the others
+- **(D) 3** takes the whole 3 V: right only if the coil were empty. The great trap.
+- **(B) 1.5** is the current. **(A)** the drop.
+
+```remember
+**Current frozen → node → voltage ÷ L.** Three steps, always the same.
+```
 ', 'READY', 'NAT', 1.9, 2.1, 2, 'OFFICIAL_KEY', 'gate2016-s1-q39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown, switch $S2$ has been closed for a long time. At time $t = 0$ switch $S1$ is closed. At $t = 0^+$, the rate of change of current...'), stem_md = 'In the circuit shown, switch $S_2$ has been closed for a long time. At time $t = 0$ switch $S_1$ is closed. At $t = 0^+$, the rate of
 change of current through the inductor, in amperes per second, is _____.
 
 ![Left: 3 V source, switch S1 (closes at t = 0) and 1 ohm to the top node. Middle: 1 H inductor from the top node to the bottom. Right: switch S2 (closed for a long time), 2 ohm and a 3 V source (+ at top) to the bottom](fig:q-gate2016-s1-q39)
-', solution_md = '**Idea used:** the inductor current cannot jump. Find it just before $t = 0$ (steady state, inductor = short), keep it at $0^+$,
-then find the inductor voltage $v_L$ at $0^+$. Then $\dfrac{di_L}{dt} = \dfrac{v_L}{L}$.
+', solution_md = '**Answer: (C) 2.**
 
-1. **Before $t = 0$** ($S_1$ open, $S_2$ closed, long time): the inductor is a short. The right source pushes
-   $i_L = 3 \text{ V} \div 2\ \Omega = 1.5$ A down through the inductor.
-2. **At $t = 0^+$:** $i_L = 1.5$ A still. Call the top node voltage $v$ (this is $v_L$).
-3. KCL at the top node (currents in = current out through $L$):
-   $\dfrac{3 - v}{1} + \dfrac{3 - v}{2} = 1.5$.
-4. $(3 - v)\left(1 + \tfrac12\right) = 1.5$, so $(3 - v) \times 1.5 = 1.5$ and $3 - v = 1$, $v = 2$ V.
-5. $\dfrac{di_L}{dt} = \dfrac{v}{L} = \dfrac{2}{1} = 2$ A/s.
+### The idea
+How fast a coil''s current changes depends on the **voltage** on it at this moment: $\dfrac{di}{dt} = \dfrac vL$. So find the coil''s current before, freeze it, and find the voltage.
 
-**Without a calculator:** two 3 V sources behind 1 Ω and 2 Ω act like one 3 V source behind $\tfrac23\ \Omega$ (Millman).
-Pushing 1.5 A through $\tfrac23\ \Omega$ drops 1 V, leaving 2 V across the 1 H inductor.
+### This question, step by step
+1. Before: the right source: $\dfrac32 = 1.5$ A in the coil
+2. After: $\dfrac{3-v}{1}+\dfrac{3-v}{2} = 1.5\Rightarrow3-v = 1$, $v = 2$ V
+3. $\dfrac{2}{1} = 2$ A/s. Option **(C)**.
 
-**Answer: 2 A/s.**
+### Why not the others
+- **(D) 3** takes the whole 3 V: right only if the coil were empty. The great trap.
+- **(B) 1.5** is the current. **(A)** the drop.
+
+```remember
+**Current frozen → node → voltage ÷ L.** Three steps, always the same.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.9, nat_max = 2.1, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q39', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -77396,36 +79078,46 @@ $D = GMD^{1.5} = 1.275 \times \sqrt{1.275} \approx 1.275 \times 1.13 \approx 1.4
 resistor, in amperes, is ______.
 
 ![From the left rail: 4 ohm to a top node P, and a 250 microfarad parallel 4 mH tank to a lower node Q. 1 ohm from P to Q. From P: a 2 microfarad parallel 500 mH tank to the right rail. From Q: 5 ohm to the right rail. The source 10 sin(1000t) joins the two rails at the bottom](fig:q-gate2016-s1-q52)
-', '**Idea used:** a parallel L-C tank at its resonant frequency has infinite impedance (an open circuit). Check each tank at
-$\omega = 1000$ rad/s.
+', '**Answer: (B) 1.**
 
-1. Lower tank: $X_L = 1000 \times 4 \times 10^{-3} = 4\ \Omega$; $X_C = \dfrac{1}{1000 \times 250 \times 10^{-6}} = 4\ \Omega$. Equal, so it is **open**.
-2. Upper tank: $X_L = 1000 \times 0.5 = 500\ \Omega$; $X_C = \dfrac{1}{1000 \times 2 \times 10^{-6}} = 500\ \Omega$. Equal, so it is **open** too.
-3. Only one path is left: 4 Ω → 1 Ω → 5 Ω, total 10 Ω.
-4. Peak current $= 10 \div 10 = 1$ A, and all of it flows through the 1 Ω.
+### The idea
+A coil and a capacitor side by side with equal reactance: a **gap**. Test each such pair at 1000 rad/s before you do anything else.
 
-**Without a calculator:** whenever a paper gives "odd" L and C values with a round $\omega$, check $\omega^2 LC = 1$ first:
-$10^6 \times 4 \times 10^{-3} \times 250 \times 10^{-6} = 1$ and $10^6 \times 0.5 \times 2 \times 10^{-6} = 1$.
+### This question, step by step
+1. 4 mH: 4 Ω. 250 µF: 4 Ω. Gap.
+2. 500 mH: 500 Ω. 2 µF: 500 Ω. Gap.
+3. One way is left: $4+1+5 = 10\ \Omega$. $\dfrac{10}{10} = 1$ A. Option **(B)**.
 
-**Answer: 1 A.**
+### Why not the others
+- **(C) 2**, **(D) 2.5** leave one resistor out.
+- **(A) 0** takes the pairs as wires. The great trap: that would be **series** resonance.
+
+```remember
+**Side by side: gap. In a row: wire.** An ugly circuit with nice numbers: test for resonance.
+```
 ', 'READY', 'NAT', 1, 1, 2, 'OFFICIAL_KEY', 'gate2016-s1-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown below, the supply voltage is $10\sin(1000t)$ volts. The peak value of the steady state current through the 1 Ω resistor, in amperes, is .'), stem_md = 'In the circuit shown below, the supply voltage is $10\sin(1000t)$ volts. The peak value of the steady state current through the 1 Ω
 resistor, in amperes, is ______.
 
 ![From the left rail: 4 ohm to a top node P, and a 250 microfarad parallel 4 mH tank to a lower node Q. 1 ohm from P to Q. From P: a 2 microfarad parallel 500 mH tank to the right rail. From Q: 5 ohm to the right rail. The source 10 sin(1000t) joins the two rails at the bottom](fig:q-gate2016-s1-q52)
-', solution_md = '**Idea used:** a parallel L-C tank at its resonant frequency has infinite impedance (an open circuit). Check each tank at
-$\omega = 1000$ rad/s.
+', solution_md = '**Answer: (B) 1.**
 
-1. Lower tank: $X_L = 1000 \times 4 \times 10^{-3} = 4\ \Omega$; $X_C = \dfrac{1}{1000 \times 250 \times 10^{-6}} = 4\ \Omega$. Equal, so it is **open**.
-2. Upper tank: $X_L = 1000 \times 0.5 = 500\ \Omega$; $X_C = \dfrac{1}{1000 \times 2 \times 10^{-6}} = 500\ \Omega$. Equal, so it is **open** too.
-3. Only one path is left: 4 Ω → 1 Ω → 5 Ω, total 10 Ω.
-4. Peak current $= 10 \div 10 = 1$ A, and all of it flows through the 1 Ω.
+### The idea
+A coil and a capacitor side by side with equal reactance: a **gap**. Test each such pair at 1000 rad/s before you do anything else.
 
-**Without a calculator:** whenever a paper gives "odd" L and C values with a round $\omega$, check $\omega^2 LC = 1$ first:
-$10^6 \times 4 \times 10^{-3} \times 250 \times 10^{-6} = 1$ and $10^6 \times 0.5 \times 2 \times 10^{-6} = 1$.
+### This question, step by step
+1. 4 mH: 4 Ω. 250 µF: 4 Ω. Gap.
+2. 500 mH: 500 Ω. 2 µF: 500 Ω. Gap.
+3. One way is left: $4+1+5 = 10\ \Omega$. $\dfrac{10}{10} = 1$ A. Option **(B)**.
 
-**Answer: 1 A.**
+### Why not the others
+- **(C) 2**, **(D) 2.5** leave one resistor out.
+- **(A) 0** takes the pairs as wires. The great trap: that would be **series** resonance.
+
+```remember
+**Side by side: gap. In a row: wire.** An ugly circuit with nice numbers: test for resonance.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1, nat_max = 1, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q52', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -77454,36 +79146,50 @@ $10^6 \times 4 \times 10^{-3} \times 250 \times 10^{-6} = 1$ and $10^6 \times 0.
 conductance at all frequencies is _____________.
 
 ![Two branches in parallel across a sinusoidal source: 100 microfarad in series with R, and 0.02 H in series with R](fig:q-gate2016-s1-q54)
-', '**Idea used (constant-resistance network):** an R-L branch in parallel with an R-C branch, both with the same R, looks like a pure
-resistance $R$ at **every** frequency when $R^2 = \dfrac{L}{C}$.
+', '**Answer: (B) 14.14.**
 
-1. $\dfrac{L}{C} = \dfrac{0.02}{100 \times 10^{-6}} = \dfrac{0.02}{10^{-4}} = 200\ \Omega^2$.
-2. $R = \sqrt{200} = 10\sqrt2 \approx 14.14\ \Omega$.
+### The idea
+One branch gets more willing with frequency (C), the other less (L). With the right $R$ in both, the one gains exactly what the other loses, at **every** frequency.
 
-**Why it works:** with $R^2 = L/C$ the admittance $\dfrac{1}{R + j\omega L} + \dfrac{1}{R + \frac{1}{j\omega C}}$ works out to exactly $\dfrac{1}{R}$
-for every $\omega$; the reactive parts of the two branches cancel.
+```formula
+$$R = \sqrt{\frac LC}$$
+```
 
-**Without a calculator:** $\sqrt{200} = 10\sqrt2 \approx 14.1$. Option C forgets the square root.
+### This question
+$\sqrt{\dfrac{0.02}{10^{-4}}} = \sqrt{200} = 14.14\ \Omega$. Option **(B)**.
 
-**Answer: about 14.14 Ω.**
+### Why not the others
+- **(C) 200** forgets the root. The great trap.
+- **(D) 0.07** is upside down. **(A) 10** no.
+
+```remember
+**√(L/C) has the unit ohm.** Then the whole circuit is just $R$. It also resonates everywhere: a favourite question.
+```
 ', 'READY', 'NAT', 14.0, 14.2, 2, 'OFFICIAL_KEY', 'gate2016-s1-q54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The circuit below is excited by a sinusoidal source. The value of R, in Ω, for which the admittance of the circuit becomes a pure conductance at all...'), stem_md = 'The circuit below is excited by a sinusoidal source. The value of R, in Ω, for which the admittance of the circuit becomes a pure
 conductance at all frequencies is _____________.
 
 ![Two branches in parallel across a sinusoidal source: 100 microfarad in series with R, and 0.02 H in series with R](fig:q-gate2016-s1-q54)
-', solution_md = '**Idea used (constant-resistance network):** an R-L branch in parallel with an R-C branch, both with the same R, looks like a pure
-resistance $R$ at **every** frequency when $R^2 = \dfrac{L}{C}$.
+', solution_md = '**Answer: (B) 14.14.**
 
-1. $\dfrac{L}{C} = \dfrac{0.02}{100 \times 10^{-6}} = \dfrac{0.02}{10^{-4}} = 200\ \Omega^2$.
-2. $R = \sqrt{200} = 10\sqrt2 \approx 14.14\ \Omega$.
+### The idea
+One branch gets more willing with frequency (C), the other less (L). With the right $R$ in both, the one gains exactly what the other loses, at **every** frequency.
 
-**Why it works:** with $R^2 = L/C$ the admittance $\dfrac{1}{R + j\omega L} + \dfrac{1}{R + \frac{1}{j\omega C}}$ works out to exactly $\dfrac{1}{R}$
-for every $\omega$; the reactive parts of the two branches cancel.
+```formula
+$$R = \sqrt{\frac LC}$$
+```
 
-**Without a calculator:** $\sqrt{200} = 10\sqrt2 \approx 14.1$. Option C forgets the square root.
+### This question
+$\sqrt{\dfrac{0.02}{10^{-4}}} = \sqrt{200} = 14.14\ \Omega$. Option **(B)**.
 
-**Answer: about 14.14 Ω.**
+### Why not the others
+- **(C) 200** forgets the root. The great trap.
+- **(D) 0.07** is upside down. **(A) 10** no.
+
+```remember
+**√(L/C) has the unit ohm.** Then the whole circuit is just $R$. It also resonates everywhere: a favourite question.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 14.0, nat_max = 14.2, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q54', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -77511,45 +79217,45 @@ for every $\omega$; the reactive parts of the two branches cancel.
     VALUES (subj, tid, 'In the circuit shown below, the node voltage $VA$ is V.', 'In the circuit shown below, the node voltage $V_A$ is ___________ V.
 
 ![Node A at the top. From A to ground: 5 ohm; a 5 A source pushing current into A; 5 ohm in series with a dependent voltage source 10 I1 (minus at the top, plus at the ground end). From A: 5 ohm carrying I1 to the right, then 5 ohm and a 10 V source (+ at the top) to ground](fig:q-gate2016-s1-q55)
-', '**Idea used:** one KCL equation at node A, with $I_1$ written in terms of $V_A$.
+', '**Answer: (A) 11.43.**
 
-1. Right branch: 5 Ω + 5 Ω down to a 10 V source (+ at top). So $I_1 = \dfrac{V_A - 10}{10}$.
-2. Middle branch: the dependent source has its + end at ground, so its top end is at $-10I_1$. Current down this branch
-   $= \dfrac{V_A - (-10I_1)}{5} = \dfrac{V_A + 10I_1}{5}$.
-3. Left: current down the 5 Ω $= \dfrac{V_A}{5}$. The 5 A source pushes 5 A **into** A.
-4. KCL at A: $5 = \dfrac{V_A}{5} + \dfrac{V_A + 10I_1}{5} + I_1$.
-5. Put $10I_1 = V_A - 10$: middle current $= \dfrac{2V_A - 10}{5}$, and $I_1 = \dfrac{V_A - 10}{10}$.
-6. $5 = 0.2V_A + 0.4V_A - 2 + 0.1V_A - 1 = 0.7V_A - 3$.
-7. $0.7V_A = 8$, so $V_A = 80 \div 7 \approx 11.43$ V.
+### The idea
+One node A, one equation. Only first write the control $I_1$ with $V_A$.
 
-**Check:** $I_1 = (11.43 - 10)/10 = 0.143$ A. Currents leaving A: left $= 11.43/5 = 2.286$ A, middle $= (11.43 + 1.43)/5 = 2.571$ A,
-right $= 0.143$ A. Total $= 5.0$ A. ✔
+### This question, step by step
+1. Right: $I_1 = \dfrac{V-10}{10}$
+2. Middle: the dependent source has its plus at the **ground**, so its top is at $-10I_1$: current $\dfrac{V+10I_1}{5}$
+3. Node: $5 = \dfrac V5+\dfrac{V+10I_1}{5}+I_1$
+4. Put in: $5 = 0.7V-3\Rightarrow V = \dfrac{8}{0.7} = 11.43$ V. Option **(A)**.
 
-**Without a calculator:** keep fractions: $V_A = \dfrac{80}{7}$, and $\dfrac{80}{7} \approx 11.4$.
+### Why not the others
+**(B) 10** would make $I_1$ zero. **(C)**, **(D)** come with the dependent source the wrong way or a term lost. The trap: look for the plus of the diamond.
 
-**Answer: about 11.43 V.**
+```remember
+**Diamond with plus at the ground: its top is negative.**
+```
 ', 'READY', 'NAT', 11.25, 11.5, 2, 'OFFICIAL_KEY', 'gate2016-s1-q55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown below, the node voltage $VA$ is V.'), stem_md = 'In the circuit shown below, the node voltage $V_A$ is ___________ V.
 
 ![Node A at the top. From A to ground: 5 ohm; a 5 A source pushing current into A; 5 ohm in series with a dependent voltage source 10 I1 (minus at the top, plus at the ground end). From A: 5 ohm carrying I1 to the right, then 5 ohm and a 10 V source (+ at the top) to ground](fig:q-gate2016-s1-q55)
-', solution_md = '**Idea used:** one KCL equation at node A, with $I_1$ written in terms of $V_A$.
+', solution_md = '**Answer: (A) 11.43.**
 
-1. Right branch: 5 Ω + 5 Ω down to a 10 V source (+ at top). So $I_1 = \dfrac{V_A - 10}{10}$.
-2. Middle branch: the dependent source has its + end at ground, so its top end is at $-10I_1$. Current down this branch
-   $= \dfrac{V_A - (-10I_1)}{5} = \dfrac{V_A + 10I_1}{5}$.
-3. Left: current down the 5 Ω $= \dfrac{V_A}{5}$. The 5 A source pushes 5 A **into** A.
-4. KCL at A: $5 = \dfrac{V_A}{5} + \dfrac{V_A + 10I_1}{5} + I_1$.
-5. Put $10I_1 = V_A - 10$: middle current $= \dfrac{2V_A - 10}{5}$, and $I_1 = \dfrac{V_A - 10}{10}$.
-6. $5 = 0.2V_A + 0.4V_A - 2 + 0.1V_A - 1 = 0.7V_A - 3$.
-7. $0.7V_A = 8$, so $V_A = 80 \div 7 \approx 11.43$ V.
+### The idea
+One node A, one equation. Only first write the control $I_1$ with $V_A$.
 
-**Check:** $I_1 = (11.43 - 10)/10 = 0.143$ A. Currents leaving A: left $= 11.43/5 = 2.286$ A, middle $= (11.43 + 1.43)/5 = 2.571$ A,
-right $= 0.143$ A. Total $= 5.0$ A. ✔
+### This question, step by step
+1. Right: $I_1 = \dfrac{V-10}{10}$
+2. Middle: the dependent source has its plus at the **ground**, so its top is at $-10I_1$: current $\dfrac{V+10I_1}{5}$
+3. Node: $5 = \dfrac V5+\dfrac{V+10I_1}{5}+I_1$
+4. Put in: $5 = 0.7V-3\Rightarrow V = \dfrac{8}{0.7} = 11.43$ V. Option **(A)**.
 
-**Without a calculator:** keep fractions: $V_A = \dfrac{80}{7}$, and $\dfrac{80}{7} \approx 11.4$.
+### Why not the others
+**(B) 10** would make $I_1$ zero. **(C)**, **(D)** come with the dependent source the wrong way or a term lost. The trap: look for the plus of the diamond.
 
-**Answer: about 11.43 V.**
+```remember
+**Diamond with plus at the ground: its top is negative.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 11.25, nat_max = 11.5, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q55', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -78404,50 +80110,50 @@ sine terms remain.
 below. The rms values of plausible voltages across the resistance ($V_R$) and coil ($V_C$) respectively, in volts, are
 
 ![Source VS feeding a resistance (voltage VR) in series with a coil, drawn as a resistance and an inductance inside a dashed box (voltage VC)](fig:q-gate2016-s2-q11)
-', '**The official key gave marks to all four options**, because the question is not sharp enough. Here is how to test each pair;
-(D) is the only one that works with a coil that really has inductance.
+', '**Answer: (D) 60, 80.**
 
-**Idea used:** the coil voltage $V_C$ has a resistive part $V_r$ (in phase with the current, like $V_R$) and a reactive part $V_X$
-(at 90°). So $V_S^2 = (V_R + V_r)^2 + V_X^2$ and $V_C^2 = V_r^2 + V_X^2$. Subtracting:
-$$V_r = \frac{V_S^2 - V_R^2 - V_C^2}{2V_R}$$
-A real coil needs $0 \le V_r < V_C$ (some reactance).
+### The idea
+A real coil has some resistance too. So its voltage leans: not quite at a right angle to the resistor''s. The two must together reach 100 V, as sides of a triangle.
 
-| Pair | $V_r$ | Meaning |
-|---|---|---|
-| (A) 65, 35 | $\dfrac{10\,000 - 4225 - 1225}{130} = 35 = V_C$ | no reactance: the "coil" is a pure resistor |
-| (B) 50, 50 | $\dfrac{10\,000 - 2500 - 2500}{100} = 50 = V_C$ | no reactance again |
-| (C) 60, 90 | $\dfrac{10\,000 - 3600 - 8100}{120} < 0$ | impossible |
-| (D) 60, 80 | $\dfrac{10\,000 - 3600 - 6400}{120} = 0$ | a pure inductance: $60^2 + 80^2 = 100^2$ |
+### This question
+$60^2+80^2 = 100^2$ ✓: a coil with (nearly) no resistance. Option **(D)**.
 
-**Without a calculator:** (A) and (B) add up to exactly 100 V, which can only happen if both voltages are in phase (no reactance).
-(D) is the 3-4-5 triangle (60-80-100), the classic R-L answer.
+```watchout
+The official key gave marks for **all four** options, for the question is not sharp. Read strictly, only (D) fits a coil which has inductance and no negative resistance.
+```
 
-**Answer: (D)** (the official key accepted every option).
+### Why not the others
+- **(A) 65, 35**, **(B) 50, 50**: they add up straight to 100: then the coil is a plain resistor.
+- **(C) 60, 90**: $60^2+90^2>100^2$: the coil would need a negative resistance. The trap.
+
+```remember
+**Between straight sum and Pythagoras** lies every real coil.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2016-s2-q11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A resistance and a coil are connected in series and supplied from a single phase, 100 V, 50 Hz ac source as shown in the figure below. The rms values of...'), stem_md = 'A resistance and a coil are connected in series and supplied from a single phase, 100 V, 50 Hz ac source as shown in the figure
 below. The rms values of plausible voltages across the resistance ($V_R$) and coil ($V_C$) respectively, in volts, are
 
 ![Source VS feeding a resistance (voltage VR) in series with a coil, drawn as a resistance and an inductance inside a dashed box (voltage VC)](fig:q-gate2016-s2-q11)
-', solution_md = '**The official key gave marks to all four options**, because the question is not sharp enough. Here is how to test each pair;
-(D) is the only one that works with a coil that really has inductance.
+', solution_md = '**Answer: (D) 60, 80.**
 
-**Idea used:** the coil voltage $V_C$ has a resistive part $V_r$ (in phase with the current, like $V_R$) and a reactive part $V_X$
-(at 90°). So $V_S^2 = (V_R + V_r)^2 + V_X^2$ and $V_C^2 = V_r^2 + V_X^2$. Subtracting:
-$$V_r = \frac{V_S^2 - V_R^2 - V_C^2}{2V_R}$$
-A real coil needs $0 \le V_r < V_C$ (some reactance).
+### The idea
+A real coil has some resistance too. So its voltage leans: not quite at a right angle to the resistor''s. The two must together reach 100 V, as sides of a triangle.
 
-| Pair | $V_r$ | Meaning |
-|---|---|---|
-| (A) 65, 35 | $\dfrac{10\,000 - 4225 - 1225}{130} = 35 = V_C$ | no reactance: the "coil" is a pure resistor |
-| (B) 50, 50 | $\dfrac{10\,000 - 2500 - 2500}{100} = 50 = V_C$ | no reactance again |
-| (C) 60, 90 | $\dfrac{10\,000 - 3600 - 8100}{120} < 0$ | impossible |
-| (D) 60, 80 | $\dfrac{10\,000 - 3600 - 6400}{120} = 0$ | a pure inductance: $60^2 + 80^2 = 100^2$ |
+### This question
+$60^2+80^2 = 100^2$ ✓: a coil with (nearly) no resistance. Option **(D)**.
 
-**Without a calculator:** (A) and (B) add up to exactly 100 V, which can only happen if both voltages are in phase (no reactance).
-(D) is the 3-4-5 triangle (60-80-100), the classic R-L answer.
+```watchout
+The official key gave marks for **all four** options, for the question is not sharp. Read strictly, only (D) fits a coil which has inductance and no negative resistance.
+```
 
-**Answer: (D)** (the official key accepted every option).
+### Why not the others
+- **(A) 65, 35**, **(B) 50, 50**: they add up straight to 100: then the coil is a plain resistor.
+- **(C) 60, 90**: $60^2+90^2>100^2$: the coil would need a negative resistance. The trap.
+
+```remember
+**Between straight sum and Pythagoras** lies every real coil.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2016-s2-q11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q11', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -78476,34 +80182,44 @@ A real coil needs $0 \le V_r < V_C$ (some reactance).
 $v(t) = 100\sin(\omega t)$,
 $i(t) = 10\sin(\omega t - 60^\circ) + 2\sin(3\omega t) + 5\sin(5\omega t)$.
 The average power consumed by the load, in W, is___________.
-', '**Idea used:** average power comes only from voltage and current harmonics **of the same frequency**:
-$P = \sum \tfrac12 V_n I_n \cos\varphi_n$. The voltage has only the fundamental.
+', '**Answer: (B) 250.**
 
-1. Fundamental: $V_1 = 100$, $I_1 = 10$, angle between them $60^\circ$.
-2. $P = \tfrac12 \times 100 \times 10 \times \cos 60^\circ = 500 \times 0.5 = 250$ W.
-3. The 3rd and 5th current harmonics meet no voltage of their frequency, so they add nothing.
+### The idea
+A current wave can only work with a voltage wave of the **same** frequency. The voltage has only the first. So the 3rd and the 5th current earn nothing.
 
-**Without a calculator:** peaks need the $\tfrac12$ ($V_{rms} I_{rms} = \tfrac{V_m I_m}{2}$). Option A forgets $\cos 60^\circ$;
-option C uses $\sin 60^\circ$.
+### This question
+$\dfrac{100\times10}{2}\cos60° = 250$ W. Option **(B)**.
 
-**Answer: 250 W.**
+### Why not the others
+- **(A) 500** forgets the ½ or the cosine. The trap.
+- **(C) 433** uses the sine of 60°.
+- **(D) 285** brings in the other currents.
+
+```remember
+**Different frequencies: power zero.** But the extra currents still heat the **wires**: that is why harmonics are bad.
+```
 ', 'READY', 'NAT', 249, 251, 1, 'OFFICIAL_KEY', 'gate2016-s2-q12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The voltage (V) and current (A) across a load are as follows. $v(t) = 100\sin(\omega t)$, $i(t) = 10\sin(\omega t - 60^\circ) + 2\sin(3\omega t) +...'), stem_md = 'The voltage (V) and current (A) across a load are as follows.
 $v(t) = 100\sin(\omega t)$,
 $i(t) = 10\sin(\omega t - 60^\circ) + 2\sin(3\omega t) + 5\sin(5\omega t)$.
 The average power consumed by the load, in W, is___________.
-', solution_md = '**Idea used:** average power comes only from voltage and current harmonics **of the same frequency**:
-$P = \sum \tfrac12 V_n I_n \cos\varphi_n$. The voltage has only the fundamental.
+', solution_md = '**Answer: (B) 250.**
 
-1. Fundamental: $V_1 = 100$, $I_1 = 10$, angle between them $60^\circ$.
-2. $P = \tfrac12 \times 100 \times 10 \times \cos 60^\circ = 500 \times 0.5 = 250$ W.
-3. The 3rd and 5th current harmonics meet no voltage of their frequency, so they add nothing.
+### The idea
+A current wave can only work with a voltage wave of the **same** frequency. The voltage has only the first. So the 3rd and the 5th current earn nothing.
 
-**Without a calculator:** peaks need the $\tfrac12$ ($V_{rms} I_{rms} = \tfrac{V_m I_m}{2}$). Option A forgets $\cos 60^\circ$;
-option C uses $\sin 60^\circ$.
+### This question
+$\dfrac{100\times10}{2}\cos60° = 250$ W. Option **(B)**.
 
-**Answer: 250 W.**
+### Why not the others
+- **(A) 500** forgets the ½ or the cosine. The trap.
+- **(C) 433** uses the sine of 60°.
+- **(D) 285** brings in the other currents.
+
+```remember
+**Different frequencies: power zero.** But the extra currents still heat the **wires**: that is why harmonics are bad.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 249, nat_max = 251, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q12', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -79344,37 +81060,49 @@ band-limited, but that does not matter after multiplying.
     VALUES (subj, tid, 'The driving point input impedance seen from the source $VS$ of the circuit shown below, in Ω, is .', 'The driving point input impedance seen from the source $V_S$ of the circuit shown below, in Ω, is ______.
 
 ![Vs, a series 2 ohm resistor (V1 across it, + on the source side, current Is) to a node; from that node to ground: 3 ohm, a dependent current source 4V1 pointing up into the node, and a 2 ohm in series with 4 ohm](fig:q-gate2016-s2-q34)
-', '**Idea used:** with a dependent source, find $V_S$ and $I_S$ in terms of one unknown ($V_1$) and divide.
+', '**Answer: (A) 20.**
 
-1. $I_S = V_1 / 2$. Call the node voltage $V_N$; then $V_S = V_1 + V_N$.
-2. To the right of the node: 3 Ω in parallel with $(2 + 4) = 6$ Ω, which is 2 Ω.
-3. KCL at the node: current in $= I_S + 4V_1$; current out $= V_N / 2$.
-   $\dfrac{V_1}{2} + 4V_1 = \dfrac{V_N}{2}$, so $V_N = 9V_1$.
-4. $V_S = V_1 + 9V_1 = 10V_1$.
-5. $Z_{in} = \dfrac{V_S}{I_S} = \dfrac{10V_1}{V_1/2} = 20$ Ω.
+### The idea
+Resistance *seen by the source* = voltage ÷ current. With a dependent source one cannot simply add ohms: it pushes in extra current, and that lifts the node.
 
-**Without a calculator:** $3 \parallel 6 = 2$. The source pushes 8 times $I_S$ extra into that 2 Ω, so $V_N = 9 I_S \times 2$.
-Slips: 4 Ω ignores the dependent source ($2 + 2$); $-12$ takes the arrow the wrong way (out of the node), giving $V_N = -7V_1$.
+### This question, step by step
+1. Right of the node: $3\parallel(2+4) = 2\ \Omega$
+2. $V_1 = 2I$, the diamond pushes $4V_1 = 8I$ in
+3. Through the 2 Ω go $I+8I = 9I$: node at $18I$
+4. $V_S = 2I+18I = 20I$: **20 Ω**. Option **(A)**.
 
-**Answer: 20 Ω.**
+### Why not the others
+- **(B) 4** $= 2+2$ forgets the diamond. The great trap.
+- **(C) −12** has its arrow the wrong way.
+- **(D)** only the part behind.
+
+```remember
+**Set I = 1 A, then the voltage is the ohms.** Here: 2 V, 8 A more, 18 V, together 20 V.
+```
 ', 'READY', 'NAT', 19.5, 20.5, 2, 'OFFICIAL_KEY', 'gate2016-s2-q34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The driving point input impedance seen from the source $VS$ of the circuit shown below, in Ω, is .'), stem_md = 'The driving point input impedance seen from the source $V_S$ of the circuit shown below, in Ω, is ______.
 
 ![Vs, a series 2 ohm resistor (V1 across it, + on the source side, current Is) to a node; from that node to ground: 3 ohm, a dependent current source 4V1 pointing up into the node, and a 2 ohm in series with 4 ohm](fig:q-gate2016-s2-q34)
-', solution_md = '**Idea used:** with a dependent source, find $V_S$ and $I_S$ in terms of one unknown ($V_1$) and divide.
+', solution_md = '**Answer: (A) 20.**
 
-1. $I_S = V_1 / 2$. Call the node voltage $V_N$; then $V_S = V_1 + V_N$.
-2. To the right of the node: 3 Ω in parallel with $(2 + 4) = 6$ Ω, which is 2 Ω.
-3. KCL at the node: current in $= I_S + 4V_1$; current out $= V_N / 2$.
-   $\dfrac{V_1}{2} + 4V_1 = \dfrac{V_N}{2}$, so $V_N = 9V_1$.
-4. $V_S = V_1 + 9V_1 = 10V_1$.
-5. $Z_{in} = \dfrac{V_S}{I_S} = \dfrac{10V_1}{V_1/2} = 20$ Ω.
+### The idea
+Resistance *seen by the source* = voltage ÷ current. With a dependent source one cannot simply add ohms: it pushes in extra current, and that lifts the node.
 
-**Without a calculator:** $3 \parallel 6 = 2$. The source pushes 8 times $I_S$ extra into that 2 Ω, so $V_N = 9 I_S \times 2$.
-Slips: 4 Ω ignores the dependent source ($2 + 2$); $-12$ takes the arrow the wrong way (out of the node), giving $V_N = -7V_1$.
+### This question, step by step
+1. Right of the node: $3\parallel(2+4) = 2\ \Omega$
+2. $V_1 = 2I$, the diamond pushes $4V_1 = 8I$ in
+3. Through the 2 Ω go $I+8I = 9I$: node at $18I$
+4. $V_S = 2I+18I = 20I$: **20 Ω**. Option **(A)**.
 
-**Answer: 20 Ω.**
+### Why not the others
+- **(B) 4** $= 2+2$ forgets the diamond. The great trap.
+- **(C) −12** has its arrow the wrong way.
+- **(D)** only the part behind.
+
+```remember
+**Set I = 1 A, then the voltage is the ohms.** Here: 2 V, 8 A more, 18 V, together 20 V.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 19.5, nat_max = 20.5, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q34', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -79403,38 +81131,46 @@ Slips: 4 Ω ignores the dependent source ($2 + 2$); $-12$ takes the arrow the wr
 and $z_{22} = 100\ \Omega$. The average power delivered to $R_L = 20\ \Omega$, in watts, is _______.
 
 ![A 20 V source with a 10 ohm series resistor feeds port 1 (V1, current I1 flowing in) of a two-port network Z; port 2 (V2, current I2 flowing in) is loaded by RL](fig:q-gate2016-s2-q35)
-', '**Idea used:** write the two z-equations, then add one equation for each side''s outside circuit. Both currents are taken as
-flowing **into** the box.
+', '**Answer: (A) 35.6.**
 
-1. $V_1 = 40I_1 + 60I_2$ and $V_2 = 80I_1 + 100I_2$.
-2. Source side: $V_1 = 20 - 10I_1$. Load side: $I_2$ flows into the box, so it flows **up** through $R_L$: $V_2 = -20I_2$.
-3. Port 2: $-20I_2 = 80I_1 + 100I_2$, so $80I_1 = -120I_2$, $I_1 = -1.5I_2$.
-4. Port 1: $20 - 10I_1 = 40I_1 + 60I_2$, so $20 = 50I_1 + 60I_2 = -75I_2 + 60I_2 = -15I_2$.
-5. $I_2 = -\dfrac{4}{3}$ A. Power $= I_2^2 R_L = \dfrac{16}{9} \times 20 = \dfrac{320}{9} \approx 35.6$ W.
+### The idea
+Four unknowns, four equations: two of the box, one for each outside. Careful with the load: $I_2$ is counted **into** the box, so $V_2 = -20I_2$.
 
-**Without a calculator:** $320/9 = 35.5\ldots$. Slips: 80 W comes from writing $V_2 = +20I_2$ (wrong sign for the load);
-17.8 W halves the answer as if it were an ac peak value (the source here is dc).
+### This question, step by step
+1. Port 2: $-20I_2 = 80I_1+100I_2\Rightarrow I_1 = -1.5I_2$
+2. Port 1: $20 = 50I_1+60I_2 = -15I_2\Rightarrow I_2 = -\dfrac43$ A
+3. $P = \dfrac{16}{9}\times20 = 35.6$ W. Option **(A)**.
 
-**Answer: 35.6 W.**
+### Why not the others
+- **(C) 17.8** halves, as if 20 V were a peak. The near trap.
+- **(B)**, **(D)** come from a wrong sign at the load.
+
+```remember
+**Load side first: it gives the ratio of the currents.** Then one unknown is left.
+```
 ', 'READY', 'NAT', 34.0, 36.0, 2, 'OFFICIAL_KEY', 'gate2016-s2-q35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The $z$-parameters of the two port network shown in the figure are $z{11} = 40\ \Omega$, $z{12} = 60\ \Omega$, $z{21} = 80\ \Omega$ and $z{22} = 100\...'), stem_md = 'The $z$-parameters of the two port network shown in the figure are $z_{11} = 40\ \Omega$, $z_{12} = 60\ \Omega$, $z_{21} = 80\ \Omega$
 and $z_{22} = 100\ \Omega$. The average power delivered to $R_L = 20\ \Omega$, in watts, is _______.
 
 ![A 20 V source with a 10 ohm series resistor feeds port 1 (V1, current I1 flowing in) of a two-port network Z; port 2 (V2, current I2 flowing in) is loaded by RL](fig:q-gate2016-s2-q35)
-', solution_md = '**Idea used:** write the two z-equations, then add one equation for each side''s outside circuit. Both currents are taken as
-flowing **into** the box.
+', solution_md = '**Answer: (A) 35.6.**
 
-1. $V_1 = 40I_1 + 60I_2$ and $V_2 = 80I_1 + 100I_2$.
-2. Source side: $V_1 = 20 - 10I_1$. Load side: $I_2$ flows into the box, so it flows **up** through $R_L$: $V_2 = -20I_2$.
-3. Port 2: $-20I_2 = 80I_1 + 100I_2$, so $80I_1 = -120I_2$, $I_1 = -1.5I_2$.
-4. Port 1: $20 - 10I_1 = 40I_1 + 60I_2$, so $20 = 50I_1 + 60I_2 = -75I_2 + 60I_2 = -15I_2$.
-5. $I_2 = -\dfrac{4}{3}$ A. Power $= I_2^2 R_L = \dfrac{16}{9} \times 20 = \dfrac{320}{9} \approx 35.6$ W.
+### The idea
+Four unknowns, four equations: two of the box, one for each outside. Careful with the load: $I_2$ is counted **into** the box, so $V_2 = -20I_2$.
 
-**Without a calculator:** $320/9 = 35.5\ldots$. Slips: 80 W comes from writing $V_2 = +20I_2$ (wrong sign for the load);
-17.8 W halves the answer as if it were an ac peak value (the source here is dc).
+### This question, step by step
+1. Port 2: $-20I_2 = 80I_1+100I_2\Rightarrow I_1 = -1.5I_2$
+2. Port 1: $20 = 50I_1+60I_2 = -15I_2\Rightarrow I_2 = -\dfrac43$ A
+3. $P = \dfrac{16}{9}\times20 = 35.6$ W. Option **(A)**.
 
-**Answer: 35.6 W.**
+### Why not the others
+- **(C) 17.8** halves, as if 20 V were a peak. The near trap.
+- **(B)**, **(D)** come from a wrong sign at the load.
+
+```remember
+**Load side first: it gives the ratio of the currents.** Then one unknown is left.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 34.0, nat_max = 36.0, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q35', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -79463,36 +81199,44 @@ flowing **into** the box.
 which all the line currents are zero, in millifarads, is ___________.
 
 ![Three supply lines go to the corners of a delta of three inductors L; inside the delta, a star of three capacitors C joins the centre to the three corners](fig:q-gate2016-s2-q36)
-', '**Idea used:** line currents are zero when the inductive load and the capacitive load are in **parallel resonance**. To compare
-them, turn the star of C into an equivalent delta. For a balanced load, $Z_\Delta = 3Z_Y$, so each delta capacitor is $C/3$.
+', '**Answer: (A) 3.04.**
 
-1. Star C to delta: $\dfrac{1}{\omega C_\Delta} = 3 \times \dfrac{1}{\omega C}$, so $C_\Delta = \dfrac{C}{3}$.
-2. Each delta branch is now $L$ in parallel with $C/3$. Resonance: $\omega L = \dfrac{1}{\omega C/3}$.
-3. $C = \dfrac{3}{\omega^2 L} = \dfrac{3}{(100\pi)^2 \times 0.01}$.
-4. $(100\pi)^2 \approx 98\,700$, so $\omega^2 L \approx 987$. $C \approx \dfrac{3}{987} \approx 3.04 \times 10^{-3}$ F $= 3.04$ mF.
+### The idea
+No line current: coils and capacitors feed each other, **parallel resonance**. To compare them, bring both into the same form: a star of $C$ is a triangle of $\dfrac C3$.
 
-**Without a calculator:** $\pi^2 \approx 9.87$, so $(100\pi)^2 \times 0.01 \approx 987$, and $3/987 \approx 3/1000$. Slips: 1.01 mF
-forgets the star-delta change; 0.34 mF uses $3C$ instead of $C/3$.
+### This question, step by step
+1. $\omega L = \dfrac{1}{\omega C/3}$
+2. $C = \dfrac{3}{\omega^2L} = \dfrac{3}{98700\times0.01} = 3.04$ mF. Option **(A)**.
 
-**Answer: 3.04 mF.**
+### Why not the others
+- **(B) 1.01** forgets the 3. The great trap.
+- **(C) 0.34** divides by 3. **(D)** ten times.
+
+```remember
+**Star → triangle: Z × 3, C ÷ 3.** Resonance: gap. $\omega^2\approx10^5$ at 50 Hz.
+```
 ', 'READY', 'NAT', 2.9, 3.1, 2, 'OFFICIAL_KEY', 'gate2016-s2-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the balanced 3-phase, 50 Hz, circuit shown below, the value of inductance (L) is 10 mH. The value of the capacitance (C) for which all the line currents...'), stem_md = 'In the balanced 3-phase, 50 Hz, circuit shown below, the value of inductance (L) is 10 mH. The value of the capacitance (C) for
 which all the line currents are zero, in millifarads, is ___________.
 
 ![Three supply lines go to the corners of a delta of three inductors L; inside the delta, a star of three capacitors C joins the centre to the three corners](fig:q-gate2016-s2-q36)
-', solution_md = '**Idea used:** line currents are zero when the inductive load and the capacitive load are in **parallel resonance**. To compare
-them, turn the star of C into an equivalent delta. For a balanced load, $Z_\Delta = 3Z_Y$, so each delta capacitor is $C/3$.
+', solution_md = '**Answer: (A) 3.04.**
 
-1. Star C to delta: $\dfrac{1}{\omega C_\Delta} = 3 \times \dfrac{1}{\omega C}$, so $C_\Delta = \dfrac{C}{3}$.
-2. Each delta branch is now $L$ in parallel with $C/3$. Resonance: $\omega L = \dfrac{1}{\omega C/3}$.
-3. $C = \dfrac{3}{\omega^2 L} = \dfrac{3}{(100\pi)^2 \times 0.01}$.
-4. $(100\pi)^2 \approx 98\,700$, so $\omega^2 L \approx 987$. $C \approx \dfrac{3}{987} \approx 3.04 \times 10^{-3}$ F $= 3.04$ mF.
+### The idea
+No line current: coils and capacitors feed each other, **parallel resonance**. To compare them, bring both into the same form: a star of $C$ is a triangle of $\dfrac C3$.
 
-**Without a calculator:** $\pi^2 \approx 9.87$, so $(100\pi)^2 \times 0.01 \approx 987$, and $3/987 \approx 3/1000$. Slips: 1.01 mF
-forgets the star-delta change; 0.34 mF uses $3C$ instead of $C/3$.
+### This question, step by step
+1. $\omega L = \dfrac{1}{\omega C/3}$
+2. $C = \dfrac{3}{\omega^2L} = \dfrac{3}{98700\times0.01} = 3.04$ mF. Option **(A)**.
 
-**Answer: 3.04 mF.**
+### Why not the others
+- **(B) 1.01** forgets the 3. The great trap.
+- **(C) 0.34** divides by 3. **(D)** ten times.
+
+```remember
+**Star → triangle: Z × 3, C ÷ 3.** Resonance: gap. $\omega^2\approx10^5$ at 50 Hz.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 2.9, nat_max = 3.1, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q36', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -79521,34 +81265,48 @@ forgets the star-delta change; 0.34 mF uses $3C$ instead of $C/3$.
 capacitor from $t = 25$ µs to $t = 100$ µs is ____________.
 
 ![A 5 microfarad capacitor charged to 4 V, switch S1 and a 5 ohm resistor in one loop](fig:q-gate2016-s2-q37)
-', '**Idea used:** a capacitor discharging through R: $v(t) = V_0 e^{-t/\tau}$ with $\tau = RC$. Charge $q = Cv$.
+', '**Answer: (A) 7.0.**
 
-1. $\tau = 5 \times 5 \times 10^{-6} = 25$ µs. Initial charge $Q_0 = CV_0 = 5 \times 4 = 20$ µC.
-2. At 25 µs ($t = \tau$): $q = 20e^{-1} \approx 20 \times 0.368 = 7.36$ µC.
-3. At 100 µs ($t = 4\tau$): $q = 20e^{-4} \approx 20 \times 0.018 = 0.37$ µC.
-4. Charge lost $= 7.36 - 0.37 \approx 7.0$ µC.
+### The idea
+The charge dies away like the voltage. *Lost between two times* = what was there at the first − what is left at the second.
 
-**Without a calculator:** remember $e^{-1} \approx 0.368$ and $e^{-4} \approx 0.018$. Slips: 20 µC is all the charge; 7.4 µC
-forgets the bit still left at 100 µs; 12.6 µC is the charge lost in the **first** 25 µs.
+### This question, step by step
+1. $\tau = 5\times5 = 25\ \mu$s. First charge 20 µC
+2. At 25 µs (1τ): $20\times0.368 = 7.36$
+3. At 100 µs (4τ): $20\times0.018 = 0.37$
+4. $7.36-0.37 = 7.0\ \mu$C. Option **(A)**.
 
-**Answer: about 7.0 µC.**
+### Why not the others
+- **(C) 7.4** forgets what is still left at 100 µs. The near trap.
+- **(D) 12.6** is lost in the first 25 µs. **(B) 20** is all.
+
+```remember
+**Ω × µF = µs.** $e^{-1} = 0.37$, $e^{-2} = 0.14$, $e^{-3} = 0.05$, $e^{-4} = 0.02$.
+```
 ', 'READY', 'NAT', 6.8, 7.2, 2, 'OFFICIAL_KEY', 'gate2016-s2-q37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown below, the initial capacitor voltage is 4 V. Switch S$1$ is closed at $t = 0$. The charge (in µC) lost by the capacitor from $t = 25$...'), stem_md = 'In the circuit shown below, the initial capacitor voltage is 4 V. Switch S$_1$ is closed at $t = 0$. The charge (in µC) lost by the
 capacitor from $t = 25$ µs to $t = 100$ µs is ____________.
 
 ![A 5 microfarad capacitor charged to 4 V, switch S1 and a 5 ohm resistor in one loop](fig:q-gate2016-s2-q37)
-', solution_md = '**Idea used:** a capacitor discharging through R: $v(t) = V_0 e^{-t/\tau}$ with $\tau = RC$. Charge $q = Cv$.
+', solution_md = '**Answer: (A) 7.0.**
 
-1. $\tau = 5 \times 5 \times 10^{-6} = 25$ µs. Initial charge $Q_0 = CV_0 = 5 \times 4 = 20$ µC.
-2. At 25 µs ($t = \tau$): $q = 20e^{-1} \approx 20 \times 0.368 = 7.36$ µC.
-3. At 100 µs ($t = 4\tau$): $q = 20e^{-4} \approx 20 \times 0.018 = 0.37$ µC.
-4. Charge lost $= 7.36 - 0.37 \approx 7.0$ µC.
+### The idea
+The charge dies away like the voltage. *Lost between two times* = what was there at the first − what is left at the second.
 
-**Without a calculator:** remember $e^{-1} \approx 0.368$ and $e^{-4} \approx 0.018$. Slips: 20 µC is all the charge; 7.4 µC
-forgets the bit still left at 100 µs; 12.6 µC is the charge lost in the **first** 25 µs.
+### This question, step by step
+1. $\tau = 5\times5 = 25\ \mu$s. First charge 20 µC
+2. At 25 µs (1τ): $20\times0.368 = 7.36$
+3. At 100 µs (4τ): $20\times0.018 = 0.37$
+4. $7.36-0.37 = 7.0\ \mu$C. Option **(A)**.
 
-**Answer: about 7.0 µC.**
+### Why not the others
+- **(C) 7.4** forgets what is still left at 100 µs. The near trap.
+- **(D) 12.6** is lost in the first 25 µs. **(B) 20** is all.
+
+```remember
+**Ω × µF = µs.** $e^{-1} = 0.37$, $e^{-2} = 0.14$, $e^{-3} = 0.05$, $e^{-4} = 0.02$.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 6.8, nat_max = 7.2, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q37', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -81249,16 +83007,20 @@ $V_2 = A_2V_3 + B_2I_3$
 $I_2 = C_2V_3 + D_2I_3$
 
 $A_1, B_1, C_1, D_1, A_2, B_2, C_2$, and $D_2$ are the generalized circuit constants. If the Thevenin equivalent circuit at port 3 consists of a voltage source $V_T$ and an impedance $Z_T$, connected in series, then
-', '**Idea used:** for cascaded networks the ABCD matrices are multiplied. Then use open circuit for $V_T$ and short circuit for $Z_T$.
+', '**Answer: (D) $V_T = \dfrac{V_1}{A_1A_2 + B_1C_2},\ Z_T = \dfrac{A_1B_2 + B_1D_2}{A_1A_2 + B_1C_2}$.**
 
-1. $V_1 = AV_3 + BI_3$, with $A = A_1A_2 + B_1C_2$ and $B = A_1B_2 + B_1D_2$ (first row × columns).
-2. Open port 3 ($I_3 = 0$): $V_1 = AV_3$, so $V_T = \dfrac{V_1}{A}$.
-3. Short port 3 ($V_3 = 0$): $I_{sc} = \dfrac{V_1}{B}$.
-4. $Z_T = \dfrac{V_T}{I_{sc}} = \dfrac{B}{A}$.
+### The idea
+A chain: multiply the matrices. Then for the whole: $V_1 = AV_3+BI_3$. Open: $V_T = \dfrac{V_1}{A}$. Shorted: $I = \dfrac{V_1}{B}$. So $Z_T = \dfrac BA$.
 
-**Remember:** for any ABCD network fed by a source $V_1$: $V_T = V_1/A$ and $Z_T = B/A$. Both have the same denominator. Only (C) and (D) do, and (C) has no product.
+### This question
+$A = A_1A_2+B_1C_2$, $B = A_1B_2+B_1D_2$. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+Both must have the **same** bottom, $A$. (A) and (B) have two different ones: out. (C) adds in place of multiplying. The trap.
+
+```remember
+**$V_T = V_1/A$, $Z_T = B/A$.** Row times column.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2017-s1-q29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Two passive two-port networks are connected in cascade as shown in figure. A voltage source is connected at port 1. Given $V1 = A1V2 + B1I2$ $I1 = C1V2 +...'), stem_md = 'Two passive two-port networks are connected in cascade as shown in figure. A voltage source is connected at port 1.
@@ -81276,16 +83038,20 @@ $V_2 = A_2V_3 + B_2I_3$
 $I_2 = C_2V_3 + D_2I_3$
 
 $A_1, B_1, C_1, D_1, A_2, B_2, C_2$, and $D_2$ are the generalized circuit constants. If the Thevenin equivalent circuit at port 3 consists of a voltage source $V_T$ and an impedance $Z_T$, connected in series, then
-', solution_md = '**Idea used:** for cascaded networks the ABCD matrices are multiplied. Then use open circuit for $V_T$ and short circuit for $Z_T$.
+', solution_md = '**Answer: (D) $V_T = \dfrac{V_1}{A_1A_2 + B_1C_2},\ Z_T = \dfrac{A_1B_2 + B_1D_2}{A_1A_2 + B_1C_2}$.**
 
-1. $V_1 = AV_3 + BI_3$, with $A = A_1A_2 + B_1C_2$ and $B = A_1B_2 + B_1D_2$ (first row × columns).
-2. Open port 3 ($I_3 = 0$): $V_1 = AV_3$, so $V_T = \dfrac{V_1}{A}$.
-3. Short port 3 ($V_3 = 0$): $I_{sc} = \dfrac{V_1}{B}$.
-4. $Z_T = \dfrac{V_T}{I_{sc}} = \dfrac{B}{A}$.
+### The idea
+A chain: multiply the matrices. Then for the whole: $V_1 = AV_3+BI_3$. Open: $V_T = \dfrac{V_1}{A}$. Shorted: $I = \dfrac{V_1}{B}$. So $Z_T = \dfrac BA$.
 
-**Remember:** for any ABCD network fed by a source $V_1$: $V_T = V_1/A$ and $Z_T = B/A$. Both have the same denominator. Only (C) and (D) do, and (C) has no product.
+### This question
+$A = A_1A_2+B_1C_2$, $B = A_1B_2+B_1D_2$. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+Both must have the **same** bottom, $A$. (A) and (B) have two different ones: out. (C) adds in place of multiplying. The trap.
+
+```remember
+**$V_T = V_1/A$, $Z_T = B/A$.** Row times column.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '29', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -81927,28 +83693,44 @@ The output is 1 only when both inputs are 0: **NOR**.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A load is supplied by a 230 V, 50 Hz source. The active power P and the reactive power Q consumed by the load are such that 1 kW ≤ P ≤ 2 kW and 1 kVAR ≤ Q ≤...', 'A load is supplied by a 230 V, 50 Hz source. The active power P and the reactive power Q consumed by the load are such that 1 kW ≤ P ≤ 2 kW and 1 kVAR ≤ Q ≤ 2 kVAR. A capacitor connected across the load for power factor correction generates 1 kVAR reactive
 power. The worst case power factor after power factor correction is
-', '**Idea used:** after correction the source gives P and $Q - 1$. The power factor is worst when Q is large and P is small.
+', '**Answer: (B) 0.707 lag.**
 
-1. Net Q goes from $1 - 1 = 0$ to $2 - 1 = 1$ kVAR.
-2. Worst case: net Q = 1 kVAR and P = 1 kW.
-3. $\tan\phi = \dfrac{1}{1} = 1$, so $\phi = 45^\circ$ and $\cos\phi = 0.707$ lag.
+### The idea
+*Worst case*: much reactive power left, little active power. Take the corner of the box where this is so.
 
-**Trap:** (A) 0.447 is the worst case without the capacitor ($P = 1$, $Q = 2$).
+### This question, step by step
+1. Q left: from $1-1 = 0$ to $2-1 = 1$ kVAR. Worst: 1
+2. P: worst: 1 kW
+3. 45°: $\cos45° = 0.707$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A) 0.447** is the worst **before** the capacitor (Q = 2, P = 1). The great trap.
+- **(C) 0.894** with P = 2, Q = 1. **(D)** the best.
+
+```remember
+**Range question: test the corners.** Smallest P with largest Q.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s1-q39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A load is supplied by a 230 V, 50 Hz source. The active power P and the reactive power Q consumed by the load are such that 1 kW ≤ P ≤ 2 kW and 1 kVAR ≤ Q ≤...'), stem_md = 'A load is supplied by a 230 V, 50 Hz source. The active power P and the reactive power Q consumed by the load are such that 1 kW ≤ P ≤ 2 kW and 1 kVAR ≤ Q ≤ 2 kVAR. A capacitor connected across the load for power factor correction generates 1 kVAR reactive
 power. The worst case power factor after power factor correction is
-', solution_md = '**Idea used:** after correction the source gives P and $Q - 1$. The power factor is worst when Q is large and P is small.
+', solution_md = '**Answer: (B) 0.707 lag.**
 
-1. Net Q goes from $1 - 1 = 0$ to $2 - 1 = 1$ kVAR.
-2. Worst case: net Q = 1 kVAR and P = 1 kW.
-3. $\tan\phi = \dfrac{1}{1} = 1$, so $\phi = 45^\circ$ and $\cos\phi = 0.707$ lag.
+### The idea
+*Worst case*: much reactive power left, little active power. Take the corner of the box where this is so.
 
-**Trap:** (A) 0.447 is the worst case without the capacitor ($P = 1$, $Q = 2$).
+### This question, step by step
+1. Q left: from $1-1 = 0$ to $2-1 = 1$ kVAR. Worst: 1
+2. P: worst: 1 kW
+3. 45°: $\cos45° = 0.707$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A) 0.447** is the worst **before** the capacitor (Q = 2, P = 1). The great trap.
+- **(C) 0.894** with P = 2, Q = 1. **(D)** the best.
+
+```remember
+**Range question: test the corners.** Smallest P with largest Q.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '39', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -82065,33 +83847,45 @@ If this transmission line is removed from service, what is the modified bus admi
     VALUES (subj, tid, 'The switch in the figure below was closed for a long time. It is opened at $t = 0$. The current in the inductor of 2 H for $t \ge 0$, is', 'The switch in the figure below was closed for a long time. It is opened at $t = 0$. The current in the inductor of 2 H for $t \ge 0$, is
 
 ![50 V source, 6 Ω and a switch to node a. 8 Ω from node a to the return line, 8 Ω from node a to node b. From node b to the return line: 32 Ω, another 32 Ω and the 2 H inductor in parallel](fig:q-gate2017-s1-q41)
-', '**Idea used:** $i(t) = i(0)e^{-t/\tau}$ with $\tau = \dfrac{L}{R}$. Before $t = 0$ the inductor is a short.
+', '**Answer: (A) $2.5e^{-4t}$.**
 
-1. **Before:** the short makes node b the return line. Both 32 Ω carry nothing. The two 8 Ω are in parallel: 4 Ω.
-2. Source current: $\dfrac{50}{6 + 4} = 5$ A. Half of it goes through the 8 Ω to b and the inductor: $i(0) = 2.5$ A.
-3. **After:** the inductor sees $32 \parallel 32 \parallel (8 + 8) = 16 \parallel 16 = 8$ Ω.
-4. $\tau = \dfrac{2}{8} = 0.25$ s, so the exponent is $-4t$.
-5. $i(t) = 2.5e^{-4t}$ A.
+### The idea
+Two things: how much current at the start (coil = wire), and how fast it dies (what the coil sees afterwards).
 
-**Trap:** (C) uses $\tau$ in place of $1/\tau$.
+### This question, step by step
+1. Before: the coil shorts both 32 Ω. $8\parallel8 = 4$: total $\dfrac{50}{10} = 5$ A, half of it through the coil: **2.5 A**
+2. After: $32\parallel32\parallel(8+8) = 16\parallel16 = 8\ \Omega$
+3. $\tau = \dfrac28 = 0.25$ s → $e^{-4t}$. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B) 5** the whole source current. The trap.
+- **(C)**, **(D)** $e^{-0.25t}$: τ written in place of $\dfrac1\tau$. The second trap.
+
+```remember
+**The exponent is R/L.** Here $\frac82 = 4$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2017-s1-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The switch in the figure below was closed for a long time. It is opened at $t = 0$. The current in the inductor of 2 H for $t \ge 0$, is'), stem_md = 'The switch in the figure below was closed for a long time. It is opened at $t = 0$. The current in the inductor of 2 H for $t \ge 0$, is
 
 ![50 V source, 6 Ω and a switch to node a. 8 Ω from node a to the return line, 8 Ω from node a to node b. From node b to the return line: 32 Ω, another 32 Ω and the 2 H inductor in parallel](fig:q-gate2017-s1-q41)
-', solution_md = '**Idea used:** $i(t) = i(0)e^{-t/\tau}$ with $\tau = \dfrac{L}{R}$. Before $t = 0$ the inductor is a short.
+', solution_md = '**Answer: (A) $2.5e^{-4t}$.**
 
-1. **Before:** the short makes node b the return line. Both 32 Ω carry nothing. The two 8 Ω are in parallel: 4 Ω.
-2. Source current: $\dfrac{50}{6 + 4} = 5$ A. Half of it goes through the 8 Ω to b and the inductor: $i(0) = 2.5$ A.
-3. **After:** the inductor sees $32 \parallel 32 \parallel (8 + 8) = 16 \parallel 16 = 8$ Ω.
-4. $\tau = \dfrac{2}{8} = 0.25$ s, so the exponent is $-4t$.
-5. $i(t) = 2.5e^{-4t}$ A.
+### The idea
+Two things: how much current at the start (coil = wire), and how fast it dies (what the coil sees afterwards).
 
-**Trap:** (C) uses $\tau$ in place of $1/\tau$.
+### This question, step by step
+1. Before: the coil shorts both 32 Ω. $8\parallel8 = 4$: total $\dfrac{50}{10} = 5$ A, half of it through the coil: **2.5 A**
+2. After: $32\parallel32\parallel(8+8) = 16\parallel16 = 8\ \Omega$
+3. $\tau = \dfrac28 = 0.25$ s → $e^{-4t}$. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B) 5** the whole source current. The trap.
+- **(C)**, **(D)** $e^{-0.25t}$: τ written in place of $\dfrac1\tau$. The second trap.
+
+```remember
+**The exponent is R/L.** Here $\frac82 = 4$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '41', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -82166,31 +83960,43 @@ If this transmission line is removed from service, what is the modified bus admi
     VALUES (subj, tid, 'In the circuit shown below, the maximum power transferred to the resistor R is W.', 'In the circuit shown below, the maximum power transferred to the resistor R is _______ W.
 
 ![5 V source with 5 Ω to node a. R from node a to the return line. From node a to node b a 6 V source, + at b, with 3 Ω across it. From node b to the return line: 5 Ω and a 2 A source pointing down](fig:q-gate2017-s1-q43)
-', '**Idea used:** find the Thevenin voltage and resistance seen by R. Maximum power $= \dfrac{V_{th}^2}{4R_{th}}$.
+', '**Answer: (B) 3.03.**
 
-1. The 3 Ω is directly across the 6 V source. It changes nothing outside. Remove it.
-2. **Open circuit** (R removed): let node a be $V$. Then node b is $V + 6$.
-3. KCL for a and b together: $\dfrac{V - 5}{5} + \dfrac{V + 6}{5} + 2 = 0$.
-4. Multiply by 5: $2V + 1 + 10 = 0$, so $V_{th} = -5.5$ V.
-5. **Resistance:** short the voltage sources, open the current source: $5 \parallel 5 = 2.5$ Ω.
-6. $P = \dfrac{5.5^2}{4 \times 2.5} = \dfrac{30.25}{10} = 3.025$ W.
+### The idea
+Thevenin at R, then $\dfrac{V^2}{4R}$. The 3 Ω lies across the ideal 6 V source: strike it out. And the two nodes a and b, tied by the 6 V, can be taken as one big node.
 
-**Answer: 3.025 W** (official range 3 to 3.1).
+### This question, step by step
+1. $\dfrac{V-5}{5}+\dfrac{V+6}{5}+2 = 0\Rightarrow2V+11 = 0$, $V = -5.5$ V
+2. Asleep: $5\parallel5 = 2.5\ \Omega$
+3. $P = \dfrac{30.25}{10} = 3.03$ W. Option **(B)**.
+
+### Why not the others
+- **(C) 6.05** divides by $2R$, **(D) 12.1** by $R$. **(A)** by $8R$. The trap: the 4.
+
+```remember
+**Voltage source between two nodes → supernode**, one equation for both. The minus sign goes out in the square.
+```
 ', 'READY', 'NAT', 3, 3.1, 3, 'OFFICIAL_KEY', 'gate2017-s1-q43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown below, the maximum power transferred to the resistor R is W.'), stem_md = 'In the circuit shown below, the maximum power transferred to the resistor R is _______ W.
 
 ![5 V source with 5 Ω to node a. R from node a to the return line. From node a to node b a 6 V source, + at b, with 3 Ω across it. From node b to the return line: 5 Ω and a 2 A source pointing down](fig:q-gate2017-s1-q43)
-', solution_md = '**Idea used:** find the Thevenin voltage and resistance seen by R. Maximum power $= \dfrac{V_{th}^2}{4R_{th}}$.
+', solution_md = '**Answer: (B) 3.03.**
 
-1. The 3 Ω is directly across the 6 V source. It changes nothing outside. Remove it.
-2. **Open circuit** (R removed): let node a be $V$. Then node b is $V + 6$.
-3. KCL for a and b together: $\dfrac{V - 5}{5} + \dfrac{V + 6}{5} + 2 = 0$.
-4. Multiply by 5: $2V + 1 + 10 = 0$, so $V_{th} = -5.5$ V.
-5. **Resistance:** short the voltage sources, open the current source: $5 \parallel 5 = 2.5$ Ω.
-6. $P = \dfrac{5.5^2}{4 \times 2.5} = \dfrac{30.25}{10} = 3.025$ W.
+### The idea
+Thevenin at R, then $\dfrac{V^2}{4R}$. The 3 Ω lies across the ideal 6 V source: strike it out. And the two nodes a and b, tied by the 6 V, can be taken as one big node.
 
-**Answer: 3.025 W** (official range 3 to 3.1).
+### This question, step by step
+1. $\dfrac{V-5}{5}+\dfrac{V+6}{5}+2 = 0\Rightarrow2V+11 = 0$, $V = -5.5$ V
+2. Asleep: $5\parallel5 = 2.5\ \Omega$
+3. $P = \dfrac{30.25}{10} = 3.03$ W. Option **(B)**.
+
+### Why not the others
+- **(C) 6.05** divides by $2R$, **(D) 12.1** by $R$. **(A)** by $8R$. The trap: the 4.
+
+```remember
+**Voltage source between two nodes → supernode**, one equation for both. The minus sign goes out in the square.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 3, nat_max = 3.1, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '43', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -83485,15 +85291,23 @@ turns round a point.
 ![Star connected source van, vbn, vcn joined to a star connected load with impedance Z in each phase, neutrals n and N joined](fig:q-gate2017-s2-q29)
 
 The approximate value of the impedance $Z$ is
-', '**Idea used:** for a star load, total apparent power $S = \dfrac{V_L^2}{|Z|}$.
+', '**Answer: (C) $60\angle-53.1^\circ\ \Omega$.**
 
-1. $S = \dfrac{P}{\cos\phi} = \dfrac{432}{0.6} = 720$ VA.
-2. $|Z| = \dfrac{208^2}{720} = \dfrac{43264}{720} = 60$ Ω.
-3. Angle: $\cos^{-1}0.6 = 53.1^\circ$. Leading power factor = capacitive load, so the angle of Z is **negative**.
+### The idea
+From power and power factor comes the VA, from VA and voltage the size of $Z$. And *leading* means capacitor: the angle of $Z$ is **negative**.
 
-**Trap:** (D) 180 Ω is the value for a delta load (three times).
+### This question, step by step
+1. $S = \dfrac{432}{0.6} = 720$ VA
+2. $|Z| = \dfrac{208^2}{720} = 60\ \Omega$
+3. $\cos^{-1}0.6 = 53.1°$, minus. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(B)** plus: a coil. The near trap: the current leads, so the **impedance** has a minus.
+- **(D) 180** is for a delta. **(A)** no.
+
+```remember
+**Star: $S = \dfrac{V_L^2}{Z}$, no 3. Delta: $\dfrac{3V_L^2}{Z}$.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s2-q29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the balanced Y-Y connected 3-phase circuit shown in the figure below, the line-line voltage is 208 V rms and the total power absorbed by the load is 432...'), stem_md = 'For the balanced Y-Y connected 3-phase circuit shown in the figure below, the line-line voltage is 208 V rms and the total power absorbed by the load is 432 W at a power factor of 0.6 leading.
@@ -83501,15 +85315,23 @@ The approximate value of the impedance $Z$ is
 ![Star connected source van, vbn, vcn joined to a star connected load with impedance Z in each phase, neutrals n and N joined](fig:q-gate2017-s2-q29)
 
 The approximate value of the impedance $Z$ is
-', solution_md = '**Idea used:** for a star load, total apparent power $S = \dfrac{V_L^2}{|Z|}$.
+', solution_md = '**Answer: (C) $60\angle-53.1^\circ\ \Omega$.**
 
-1. $S = \dfrac{P}{\cos\phi} = \dfrac{432}{0.6} = 720$ VA.
-2. $|Z| = \dfrac{208^2}{720} = \dfrac{43264}{720} = 60$ Ω.
-3. Angle: $\cos^{-1}0.6 = 53.1^\circ$. Leading power factor = capacitive load, so the angle of Z is **negative**.
+### The idea
+From power and power factor comes the VA, from VA and voltage the size of $Z$. And *leading* means capacitor: the angle of $Z$ is **negative**.
 
-**Trap:** (D) 180 Ω is the value for a delta load (three times).
+### This question, step by step
+1. $S = \dfrac{432}{0.6} = 720$ VA
+2. $|Z| = \dfrac{208^2}{720} = 60\ \Omega$
+3. $\cos^{-1}0.6 = 53.1°$, minus. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(B)** plus: a coil. The near trap: the current leads, so the **impedance** has a minus.
+- **(D) 180** is for a delta. **(A)** no.
+
+```remember
+**Star: $S = \dfrac{V_L^2}{Z}$, no 3. Delta: $\dfrac{3V_L^2}{Z}$.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '29', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -83581,29 +85403,45 @@ The approximate value of the impedance $Z$ is
     VALUES (subj, tid, 'In the circuit shown below, the value of capacitor C required for maximum power to be transferred to the load is', 'In the circuit shown below, the value of capacitor C required for maximum power to be transferred to the load is
 
 ![Source v(t) = 10 sin(100t), Rs = 0.5 Ω, load = 5 mH in series with the parallel combination of 1 Ω and C](fig:q-gate2017-s2-q30)
-', '**Idea used:** maximum power goes to the load when $Z_{load} = Z_s^* = 0.5 + j0$ Ω.
+', '**Answer: (D) 10 mF.**
 
-1. Inductor: $\omega L = 100 \times 5 \times 10^{-3} = 0.5$ Ω.
-2. Let $b = \omega C \times 1$. Then $1 \parallel C = \dfrac{1}{1 + jb} = \dfrac{1 - jb}{1 + b^2}$.
-3. Real part must be 0.5: $\dfrac{1}{1 + b^2} = 0.5$, so $b = 1$.
-4. Imaginary part: $-\dfrac{1}{2} + 0.5 = 0$. Good, it cancels the inductor.
-5. $\omega C = 1$, so $C = \dfrac{1}{100} = 10$ mF.
+### The idea
+For the most power the load must look like 0.5 Ω, pure resistance. We have 1 Ω with a capacitor beside it (this makes the resistance smaller) and a coil that cancels the rest.
 
-**Answer: (D).**
+### This question, step by step
+1. Coil: $100\times5\text{ mH} = 0.5\ \Omega$
+2. $1\parallel C = \dfrac{1}{1+jb}$. Real part 0.5: $\dfrac{1}{1+b^2} = 0.5\Rightarrow b = 1$
+3. Then the imaginary part is $-0.5$: cancels the coil ✓
+4. $b = \omega C\Rightarrow C = \dfrac1{100} = 10$ mF. Option **(D)**.
+
+### Why not the others
+Only powers of ten differ. With **(C)** 1 mF: $b = 0.1$, hardly any effect.
+
+```remember
+**R and C equal in size, side by side: half and −half.** $1\parallel(-j1) = 0.5-j0.5$. Learn it.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2017-s2-q30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown below, the value of capacitor C required for maximum power to be transferred to the load is'), stem_md = 'In the circuit shown below, the value of capacitor C required for maximum power to be transferred to the load is
 
 ![Source v(t) = 10 sin(100t), Rs = 0.5 Ω, load = 5 mH in series with the parallel combination of 1 Ω and C](fig:q-gate2017-s2-q30)
-', solution_md = '**Idea used:** maximum power goes to the load when $Z_{load} = Z_s^* = 0.5 + j0$ Ω.
+', solution_md = '**Answer: (D) 10 mF.**
 
-1. Inductor: $\omega L = 100 \times 5 \times 10^{-3} = 0.5$ Ω.
-2. Let $b = \omega C \times 1$. Then $1 \parallel C = \dfrac{1}{1 + jb} = \dfrac{1 - jb}{1 + b^2}$.
-3. Real part must be 0.5: $\dfrac{1}{1 + b^2} = 0.5$, so $b = 1$.
-4. Imaginary part: $-\dfrac{1}{2} + 0.5 = 0$. Good, it cancels the inductor.
-5. $\omega C = 1$, so $C = \dfrac{1}{100} = 10$ mF.
+### The idea
+For the most power the load must look like 0.5 Ω, pure resistance. We have 1 Ω with a capacitor beside it (this makes the resistance smaller) and a coil that cancels the rest.
 
-**Answer: (D).**
+### This question, step by step
+1. Coil: $100\times5\text{ mH} = 0.5\ \Omega$
+2. $1\parallel C = \dfrac{1}{1+jb}$. Real part 0.5: $\dfrac{1}{1+b^2} = 0.5\Rightarrow b = 1$
+3. Then the imaginary part is $-0.5$: cancels the coil ✓
+4. $b = \omega C\Rightarrow C = \dfrac1{100} = 10$ mF. Option **(D)**.
+
+### Why not the others
+Only powers of ten differ. With **(C)** 1 mF: $b = 0.1$, hardly any effect.
+
+```remember
+**R and C equal in size, side by side: half and −half.** $1\parallel(-j1) = 0.5-j0.5$. Learn it.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '30', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -84186,27 +86024,47 @@ Which one of the following is TRUE?
     VALUES (subj, tid, 'For the network given in figure below, the Thevenin''s voltage $V{ab}$ is', 'For the network given in figure below, the Thevenin''s voltage $V_{ab}$ is
 
 ![6 A source pointing down in parallel with 5 Ω, 10 Ω to node a. From node a to the return line (b): 10 Ω, and 10 Ω in series with a 16 V source](fig:q-gate2017-s2-q41)
-', '**Idea used:** change the current source to a voltage source. Then one node equation is enough.
+', '**Answer: (A) −1.5 V.**
 
-1. 6 A down with 5 Ω: a source of $-30$ V in series with 5 Ω. With the 10 Ω: 15 Ω.
-2. KCL at a: $\dfrac{V + 30}{15} + \dfrac{V}{10} + \dfrac{V - 16}{10} = 0$.
-3. Multiply by 30: $2V + 60 + 3V + 3V - 48 = 0$.
-4. $8V = -12$, so $V = -1.5$ V.
+### The idea
+Three branches meet at a. Turn the current source into a voltage source, then Millman or one node equation.
 
-**Answer: (A).**
+### This question, step by step
+1. 6 A **down** with 5 Ω: $-30$ V behind $5+10 = 15\ \Omega$
+2. $\dfrac{V+30}{15}+\dfrac{V}{10}+\dfrac{V-16}{10} = 0$
+3. × 30: $8V+12 = 0\Rightarrow V = -1.5$ V. Option **(A)**.
+
+### Why not the others
+- **(D) +1.5** loses the sign at the end.
+- With the 6 A taken as **up** one gets a large positive value: the great trap, look at the arrow.
+- **(B)**, **(C)** slips.
+
+```remember
+**Arrow down → the top is negative.** Multiply by the common bottom (30) first, then no fractions are left.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s2-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the network given in figure below, the Thevenin''s voltage $V{ab}$ is'), stem_md = 'For the network given in figure below, the Thevenin''s voltage $V_{ab}$ is
 
 ![6 A source pointing down in parallel with 5 Ω, 10 Ω to node a. From node a to the return line (b): 10 Ω, and 10 Ω in series with a 16 V source](fig:q-gate2017-s2-q41)
-', solution_md = '**Idea used:** change the current source to a voltage source. Then one node equation is enough.
+', solution_md = '**Answer: (A) −1.5 V.**
 
-1. 6 A down with 5 Ω: a source of $-30$ V in series with 5 Ω. With the 10 Ω: 15 Ω.
-2. KCL at a: $\dfrac{V + 30}{15} + \dfrac{V}{10} + \dfrac{V - 16}{10} = 0$.
-3. Multiply by 30: $2V + 60 + 3V + 3V - 48 = 0$.
-4. $8V = -12$, so $V = -1.5$ V.
+### The idea
+Three branches meet at a. Turn the current source into a voltage source, then Millman or one node equation.
 
-**Answer: (A).**
+### This question, step by step
+1. 6 A **down** with 5 Ω: $-30$ V behind $5+10 = 15\ \Omega$
+2. $\dfrac{V+30}{15}+\dfrac{V}{10}+\dfrac{V-16}{10} = 0$
+3. × 30: $8V+12 = 0\Rightarrow V = -1.5$ V. Option **(A)**.
+
+### Why not the others
+- **(D) +1.5** loses the sign at the end.
+- With the 6 A taken as **up** one gets a large positive value: the great trap, look at the arrow.
+- **(B)**, **(C)** slips.
+
+```remember
+**Arrow down → the top is negative.** Multiply by the common bottom (30) first, then no fractions are left.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '41', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -85713,35 +87571,41 @@ the initial guess is 30°, then its value (in degree) at the end of the first it
     VALUES (subj, tid, 'A DC voltage source is connected to a series L-C circuit by turning on the switch S at time $t = 0$ as shown in the figure. Assume $i(0) = 0$, $v(0) = 0$....', 'A DC voltage source is connected to a series L-C circuit by turning on the switch S at time $t = 0$ as shown in the figure. Assume $i(0) = 0$, $v(0) = 0$. Which one of the following circular loci represents the plot of $i(t)$ versus $v(t)$?
 
 ![5 V source, switch S, L = 1 H and C = 1 F in series. v(t) is the capacitor voltage](fig:q-gate2018-q31)
-', '**Idea used:** a lossless LC circuit oscillates. The capacitor voltage swings around the source voltage.
+', '**Answer: (B) A circle with centre at $v = 5$, $i = 0$, passing through the origin.**
 
-1. $\omega = \dfrac{1}{\sqrt{LC}} = 1$ rad/s.
-2. $v(t) = 5(1 - \cos t)$. It goes from 0 to 10 V, with the middle at 5 V.
-3. $i(t) = C\dfrac{dv}{dt} = 5\sin t$. The middle is 0.
-4. $(v - 5)^2 + i^2 = 25$: a circle with centre (5, 0) and radius 5.
+### The idea
+A swing without friction: draw speed against place, and you get a circle. Its centre is the point of rest. Where is that? The capacitor would rest at the source''s 5 V, with no current.
 
-(In the paper the four options are drawings of these circles.)
+### This question
+Centre (5, 0), and it starts at (0, 0). Option **(B)**.
 
-**Quick way:** $v$ never becomes negative, so (D) is out. The average current of a capacitor is 0, so (A) and (C) are out.
+### Why not the others
+- **(D)** centre at −5: the capacitor would become negative. Never.
+- **(A)**, **(C)** centre at $i = \pm5$: then a DC current would flow through the capacitor on average. Not possible.
 
-**Answer: (B).**
+```remember
+**Centre = the end value that friction would lead to.** $v$ goes from 0 to 10: double, as always in an LC circuit.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2018-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A DC voltage source is connected to a series L-C circuit by turning on the switch S at time $t = 0$ as shown in the figure. Assume $i(0) = 0$, $v(0) = 0$....'), stem_md = 'A DC voltage source is connected to a series L-C circuit by turning on the switch S at time $t = 0$ as shown in the figure. Assume $i(0) = 0$, $v(0) = 0$. Which one of the following circular loci represents the plot of $i(t)$ versus $v(t)$?
 
 ![5 V source, switch S, L = 1 H and C = 1 F in series. v(t) is the capacitor voltage](fig:q-gate2018-q31)
-', solution_md = '**Idea used:** a lossless LC circuit oscillates. The capacitor voltage swings around the source voltage.
+', solution_md = '**Answer: (B) A circle with centre at $v = 5$, $i = 0$, passing through the origin.**
 
-1. $\omega = \dfrac{1}{\sqrt{LC}} = 1$ rad/s.
-2. $v(t) = 5(1 - \cos t)$. It goes from 0 to 10 V, with the middle at 5 V.
-3. $i(t) = C\dfrac{dv}{dt} = 5\sin t$. The middle is 0.
-4. $(v - 5)^2 + i^2 = 25$: a circle with centre (5, 0) and radius 5.
+### The idea
+A swing without friction: draw speed against place, and you get a circle. Its centre is the point of rest. Where is that? The capacitor would rest at the source''s 5 V, with no current.
 
-(In the paper the four options are drawings of these circles.)
+### This question
+Centre (5, 0), and it starts at (0, 0). Option **(B)**.
 
-**Quick way:** $v$ never becomes negative, so (D) is out. The average current of a capacitor is 0, so (A) and (C) are out.
+### Why not the others
+- **(D)** centre at −5: the capacitor would become negative. Never.
+- **(A)**, **(C)** centre at $i = \pm5$: then a DC current would flow through the capacitor on average. Not possible.
 
-**Answer: (B).**
+```remember
+**Centre = the end value that friction would lead to.** $v$ goes from 0 to 10: double, as always in an LC circuit.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '31', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -85798,31 +87662,47 @@ the initial guess is 30°, then its value (in degree) at the end of the first it
     VALUES (subj, tid, 'The equivalent impedance $Z{eq}$ for the infinite ladder circuit shown in the figure is', 'The equivalent impedance $Z_{eq}$ for the infinite ladder circuit shown in the figure is
 
 ![Infinite ladder: series j9 Ω, shunt j5 Ω in series with −j1 Ω, repeated](fig:q-gate2018-q32)
-', '**Idea used:** taking away one section from an infinite ladder changes nothing. So behind the first section we see $Z_{eq}$ again.
+', '**Answer: (A) j12 Ω.**
 
-1. Shunt branch: $j5 - j1 = j4$ Ω.
-2. $Z = j9 + (j4 \parallel Z)$. All are reactances, so put $Z = jx$: $x = 9 + \dfrac{4x}{4 + x}$.
-3. $x^2 + 4x = 36 + 9x + 4x$, so $x^2 - 9x - 36 = 0$.
-4. $(x - 12)(x + 3) = 0$. All elements are net inductive, so $x = 12$.
+### The idea
+Endless ladder: behind the first step stands the same $Z$ again. So $Z$ = series part + (cross part ∥ $Z$).
 
-**Quick check:** $j4 \parallel j12 = j3$, and $j9 + j3 = j12$. Correct.
+### This question, step by step
+1. Cross part: $j5-j1 = j4$
+2. With $Z = jx$: $x = 9+\dfrac{4x}{4+x}$
+3. $x^2-9x-36 = 0\Rightarrow(x-12)(x+3) = 0$: $x = 12$. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B) −j12**: the sign. All pieces are inductive on the whole, so plus.
+- **(C) j13** $= 9+4$: the first step alone. The great trap.
+- **(D)** a real 13 Ω out of pure coils and capacitors? Not here.
+
+```remember
+**Check in the head:** $4\parallel12 = 3$, $9+3 = 12$ ✓. Quicker than the equation.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2018-q32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The equivalent impedance $Z{eq}$ for the infinite ladder circuit shown in the figure is'), stem_md = 'The equivalent impedance $Z_{eq}$ for the infinite ladder circuit shown in the figure is
 
 ![Infinite ladder: series j9 Ω, shunt j5 Ω in series with −j1 Ω, repeated](fig:q-gate2018-q32)
-', solution_md = '**Idea used:** taking away one section from an infinite ladder changes nothing. So behind the first section we see $Z_{eq}$ again.
+', solution_md = '**Answer: (A) j12 Ω.**
 
-1. Shunt branch: $j5 - j1 = j4$ Ω.
-2. $Z = j9 + (j4 \parallel Z)$. All are reactances, so put $Z = jx$: $x = 9 + \dfrac{4x}{4 + x}$.
-3. $x^2 + 4x = 36 + 9x + 4x$, so $x^2 - 9x - 36 = 0$.
-4. $(x - 12)(x + 3) = 0$. All elements are net inductive, so $x = 12$.
+### The idea
+Endless ladder: behind the first step stands the same $Z$ again. So $Z$ = series part + (cross part ∥ $Z$).
 
-**Quick check:** $j4 \parallel j12 = j3$, and $j9 + j3 = j12$. Correct.
+### This question, step by step
+1. Cross part: $j5-j1 = j4$
+2. With $Z = jx$: $x = 9+\dfrac{4x}{4+x}$
+3. $x^2-9x-36 = 0\Rightarrow(x-12)(x+3) = 0$: $x = 12$. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B) −j12**: the sign. All pieces are inductive on the whole, so plus.
+- **(C) j13** $= 9+4$: the first step alone. The great trap.
+- **(D)** a real 13 Ω out of pure coils and capacitors? Not here.
+
+```remember
+**Check in the head:** $4\parallel12 = 3$, $9+3 = 12$ ✓. Quicker than the equation.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-q32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '32', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -86368,32 +88248,48 @@ the relative permittivity of the dielectric is ____________ (up to 2 decimal pla
 value of R for zero current in the neutral wire is ___________ Ω (up to 2 decimal places).
 
 ![Star connected load: R in phase a, j10 in phase b, −j10 in phase c, star point joined to the neutral n](fig:q-gate2018-q47)
-', '**Idea used:** the neutral current is the sum of the three phase currents. It must be zero.
+', '**Answer: (B) 5.77.**
 
-1. $I_b = \dfrac{100\angle-120^\circ}{10\angle90^\circ} = 10\angle-210^\circ = -8.66 + j5$.
-2. $I_c = \dfrac{100\angle-240^\circ}{10\angle-90^\circ} = 10\angle-150^\circ = -8.66 - j5$.
-3. Sum: $-17.32$ A.
-4. $I_a = \dfrac{100}{R}$ must be $+17.32$ A: $R = 5.77$ Ω.
+### The idea
+Neutral current zero: the three currents close. Coil in b and capacitor in c both push backwards, the resistor must push forwards just as much.
 
-**Remember:** $R = \dfrac{X}{\sqrt3}$ for this arrangement (L in phase b, C in phase c). If L and C are exchanged, no positive R is possible.
+### This question, step by step
+1. $I_b = \dfrac{100\angle-120°}{10\angle90°} = 10\angle150°$
+2. $I_c = \dfrac{100\angle120°}{10\angle-90°} = 10\angle210°$
+3. Sum: $-17.32$ A
+4. $\dfrac{100}{R} = 17.32\Rightarrow R = 5.77\ \Omega$. Option **(B)**.
 
-**Answer: 5.77 Ω** (official range 5.70 to 5.85).
+### Why not the others
+- **(C) 10** *all equal, so balanced*: the great trap.
+- **(D) 17.32** the current taken for ohms. **(A)** no.
+
+```remember
+**$R = \dfrac{X}{\sqrt3}$.** With coil and capacitor exchanged there is no solution.
+```
 ', 'READY', 'NAT', 5.7, 5.85, 3, 'OFFICIAL_KEY', 'gate2018-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A three-phase load is connected to a three-phase balanced supply as shown in the figure. If $V{an} = 100\angle0^\circ$ V, $V{bn} = 100\angle-120^\circ$ V...'), stem_md = 'A three-phase load is connected to a three-phase balanced supply as shown in the figure. If $V_{an} = 100\angle0^\circ$ V, $V_{bn} = 100\angle-120^\circ$ V and $V_{cn} = 100\angle-240^\circ$ V (angles are considered positive in the anti-clockwise direction), the
 value of R for zero current in the neutral wire is ___________ Ω (up to 2 decimal places).
 
 ![Star connected load: R in phase a, j10 in phase b, −j10 in phase c, star point joined to the neutral n](fig:q-gate2018-q47)
-', solution_md = '**Idea used:** the neutral current is the sum of the three phase currents. It must be zero.
+', solution_md = '**Answer: (B) 5.77.**
 
-1. $I_b = \dfrac{100\angle-120^\circ}{10\angle90^\circ} = 10\angle-210^\circ = -8.66 + j5$.
-2. $I_c = \dfrac{100\angle-240^\circ}{10\angle-90^\circ} = 10\angle-150^\circ = -8.66 - j5$.
-3. Sum: $-17.32$ A.
-4. $I_a = \dfrac{100}{R}$ must be $+17.32$ A: $R = 5.77$ Ω.
+### The idea
+Neutral current zero: the three currents close. Coil in b and capacitor in c both push backwards, the resistor must push forwards just as much.
 
-**Remember:** $R = \dfrac{X}{\sqrt3}$ for this arrangement (L in phase b, C in phase c). If L and C are exchanged, no positive R is possible.
+### This question, step by step
+1. $I_b = \dfrac{100\angle-120°}{10\angle90°} = 10\angle150°$
+2. $I_c = \dfrac{100\angle120°}{10\angle-90°} = 10\angle210°$
+3. Sum: $-17.32$ A
+4. $\dfrac{100}{R} = 17.32\Rightarrow R = 5.77\ \Omega$. Option **(B)**.
 
-**Answer: 5.77 Ω** (official range 5.70 to 5.85).
+### Why not the others
+- **(C) 10** *all equal, so balanced*: the great trap.
+- **(D) 17.32** the current taken for ohms. **(A)** no.
+
+```remember
+**$R = \dfrac{X}{\sqrt3}$.** With coil and capacitor exchanged there is no solution.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 5.7, nat_max = 5.85, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '47', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -86454,15 +88350,23 @@ $i(t) = 5 + X\cos(\omega t)$ A
 where ω = 100π radian/s. If the average power delivered to the circuit is zero, then the value of X (in Ampere) is _____ (up to 2 decimal places).
 
 ![Two-terminal electrical circuit with voltage v(t) and current i(t) entering at the + terminal](fig:q-gate2018-q48)
-', '**Idea used:** DC gives power only with DC. AC gives power only with AC of the same frequency.
+', '**Answer: (C) 10.00.**
 
-1. DC part: $5 \times 5 = 25$ W.
-2. AC part: $-\dfrac{10 \times X}{2}\cos60^\circ = -2.5X$.
-3. Sum zero: $25 - 2.5X = 0$, so $X = 10$ A.
+### The idea
+DC makes power only with DC. A wave makes power only with a wave of the **same** frequency. So count both alone and let them cancel.
 
-**Trap:** forgetting the $\dfrac{1}{2}$ for peak values gives 5.
+### This question, step by step
+1. DC: $5\times5 = 25$ W
+2. AC: $\dfrac{-10\times X}{2}\cos60° = -2.5X$
+3. $25 = 2.5X\Rightarrow X = 10$ A. Option **(C)**.
 
-**Answer: 10 A.**
+### Why not the others
+- **(B) 5** forgets the ½ of the peaks. The great trap.
+- **(D) 20** halves the angle''s part once too often. **(A)** no.
+
+```remember
+**DC: no ½. AC peaks: ½.** Mixed products average to zero.
+```
 ', 'READY', 'NAT', 10, 10, 2, 'OFFICIAL_KEY', 'gate2018-q48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The voltage across the circuit in the figure, and the current through it, are given by the following expressions: $v(t) = 5 - 10\cos(\omega t + 60^\circ)$ V...'), stem_md = 'The voltage across the circuit in the figure, and the current through it, are given by the following expressions:
@@ -86474,15 +88378,23 @@ $i(t) = 5 + X\cos(\omega t)$ A
 where ω = 100π radian/s. If the average power delivered to the circuit is zero, then the value of X (in Ampere) is _____ (up to 2 decimal places).
 
 ![Two-terminal electrical circuit with voltage v(t) and current i(t) entering at the + terminal](fig:q-gate2018-q48)
-', solution_md = '**Idea used:** DC gives power only with DC. AC gives power only with AC of the same frequency.
+', solution_md = '**Answer: (C) 10.00.**
 
-1. DC part: $5 \times 5 = 25$ W.
-2. AC part: $-\dfrac{10 \times X}{2}\cos60^\circ = -2.5X$.
-3. Sum zero: $25 - 2.5X = 0$, so $X = 10$ A.
+### The idea
+DC makes power only with DC. A wave makes power only with a wave of the **same** frequency. So count both alone and let them cancel.
 
-**Trap:** forgetting the $\dfrac{1}{2}$ for peak values gives 5.
+### This question, step by step
+1. DC: $5\times5 = 25$ W
+2. AC: $\dfrac{-10\times X}{2}\cos60° = -2.5X$
+3. $25 = 2.5X\Rightarrow X = 10$ A. Option **(C)**.
 
-**Answer: 10 A.**
+### Why not the others
+- **(B) 5** forgets the ½ of the peaks. The great trap.
+- **(D) 20** halves the angle''s part once too often. **(A)** no.
+
+```remember
+**DC: no ½. AC peaks: ½.** Mixed products average to zero.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 10, nat_max = 10, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-q48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '48', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -86736,26 +88648,46 @@ no-load lagging power factor of the motor is ____________ (up to 3 decimal place
 terminals $a$ and $b$ is ________ (up to 2 decimal places).
 
 ![Inductor L from terminal a, then 100 μF in parallel with 100 Ω to terminal b](fig:q-gate2018-q55)
-', '**Idea used:** voltage and current in phase = resonance. Z is purely resistive, so it is only the real part of the R-C part.
+', '**Answer: (B) 50.00.**
 
-1. $X_C = \dfrac{1}{100 \times 100 \times 10^{-6}} = 100$ Ω.
-2. $100 \parallel (-j100) = \dfrac{-j10000}{100 - j100} = 50 - j50$ Ω.
-3. L cancels $-j50$. Left: $Z = 50$ Ω.
+### The idea
+*In phase* = the reactances have cancelled. What is left is the real part of the R-C group.
 
-**Answer: 50.00 Ω.**
+### This question, step by step
+1. $X_C = \dfrac{1}{100\times10^{-4}} = 100\ \Omega$
+2. $100\parallel(-j100) = 50-j50$
+3. The coil takes the $-j50$ away. Left: 50 Ω. Option **(B)**.
+
+### Why not the others
+- **(D) 100** takes the resistor itself. The great trap: beside a capacitor its real part shrinks.
+- **(C) 70.7** is the size of $50-j50$: forgets the coil.
+
+```remember
+**Equal R and C side by side: half − j half.** The coil would be 0.5 H.
+```
 ', 'READY', 'NAT', 50, 50, 2, 'OFFICIAL_KEY', 'gate2018-q55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The voltage $v(t)$ across the terminals $a$ and $b$ as shown in the figure, is a sinusoidal voltage having a frequency ω = 100 radian/s. When the inductor...'), stem_md = 'The voltage $v(t)$ across the terminals $a$ and $b$ as shown in the figure, is a sinusoidal voltage having a frequency ω = 100 radian/s. When the inductor current $i(t)$ is in phase with the voltage $v(t)$, the magnitude of the impedance Z (in Ω) seen between the
 terminals $a$ and $b$ is ________ (up to 2 decimal places).
 
 ![Inductor L from terminal a, then 100 μF in parallel with 100 Ω to terminal b](fig:q-gate2018-q55)
-', solution_md = '**Idea used:** voltage and current in phase = resonance. Z is purely resistive, so it is only the real part of the R-C part.
+', solution_md = '**Answer: (B) 50.00.**
 
-1. $X_C = \dfrac{1}{100 \times 100 \times 10^{-6}} = 100$ Ω.
-2. $100 \parallel (-j100) = \dfrac{-j10000}{100 - j100} = 50 - j50$ Ω.
-3. L cancels $-j50$. Left: $Z = 50$ Ω.
+### The idea
+*In phase* = the reactances have cancelled. What is left is the real part of the R-C group.
 
-**Answer: 50.00 Ω.**
+### This question, step by step
+1. $X_C = \dfrac{1}{100\times10^{-4}} = 100\ \Omega$
+2. $100\parallel(-j100) = 50-j50$
+3. The coil takes the $-j50$ away. Left: 50 Ω. Option **(B)**.
+
+### Why not the others
+- **(D) 100** takes the resistor itself. The great trap: beside a capacitor its real part shrinks.
+- **(C) 70.7** is the size of $50-j50$: forgets the coil.
+
+```remember
+**Equal R and C side by side: half − j half.** The coil would be 0.5 H.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 50, nat_max = 50, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-q55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '55', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -87714,45 +89646,41 @@ where $y$ is the output, and $r$ is the input. The damping ratio ξ and the unda
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The line currents of a three-phase four wire system are square waves with amplitude of 100 A. These three currents are phase shifted by 120° with respect to...', 'The line currents of a three-phase four wire system are square waves with amplitude of 100 A. These three currents are phase shifted by 120° with respect to each other. The rms value of neutral current is
-', '**Idea used:** the neutral carries the sum of the three currents. Add them piece by piece.
+', '**Answer: (C) 100 A.**
 
-Every current is always +100 or −100. In steps of 60°:
+### The idea
+Three square waves, each always +100 or −100. Add three such numbers: never zero, for three is odd! Always two against one, so ±100.
 
-| Angle | a | b | c | Sum |
-|---|---|---|---|---|
-| 0–60° | + | − | + | +100 |
-| 60–120° | + | − | − | −100 |
-| 120–180° | + | + | − | +100 |
-| 180–240° | − | + | − | −100 |
-| 240–300° | − | + | + | +100 |
-| 300–360° | − | − | + | −100 |
+### This question
+The neutral current is again a square wave of 100 A (with three times the frequency). Its r.m.s. is 100 A. Option **(C)**.
 
-The neutral current is a square wave of ±100 A (three times the frequency). Its rms value is 100 A.
+### Why not the others
+- **(A) 0** is right for **sine** waves. The great trap.
+- **(D) 300** all the same way: never.
+- **(B)** no.
 
-**Trap:** (A) 0 A is true only for sine waves. The third harmonics of the three phases add up in the neutral.
-
-**Answer: (C) 100 A.**
+```remember
+**The third harmonics add in the neutral.** That is why the neutral in offices full of computers gets hot.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2019-q38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The line currents of a three-phase four wire system are square waves with amplitude of 100 A. These three currents are phase shifted by 120° with respect to...'), stem_md = 'The line currents of a three-phase four wire system are square waves with amplitude of 100 A. These three currents are phase shifted by 120° with respect to each other. The rms value of neutral current is
-', solution_md = '**Idea used:** the neutral carries the sum of the three currents. Add them piece by piece.
+', solution_md = '**Answer: (C) 100 A.**
 
-Every current is always +100 or −100. In steps of 60°:
+### The idea
+Three square waves, each always +100 or −100. Add three such numbers: never zero, for three is odd! Always two against one, so ±100.
 
-| Angle | a | b | c | Sum |
-|---|---|---|---|---|
-| 0–60° | + | − | + | +100 |
-| 60–120° | + | − | − | −100 |
-| 120–180° | + | + | − | +100 |
-| 180–240° | − | + | − | −100 |
-| 240–300° | − | + | + | +100 |
-| 300–360° | − | − | + | −100 |
+### This question
+The neutral current is again a square wave of 100 A (with three times the frequency). Its r.m.s. is 100 A. Option **(C)**.
 
-The neutral current is a square wave of ±100 A (three times the frequency). Its rms value is 100 A.
+### Why not the others
+- **(A) 0** is right for **sine** waves. The great trap.
+- **(D) 300** all the same way: never.
+- **(B)** no.
 
-**Trap:** (A) 0 A is true only for sine waves. The third harmonics of the three phases add up in the neutral.
-
-**Answer: (C) 100 A.**
+```remember
+**The third harmonics add in the neutral.** That is why the neutral in offices full of computers gets hot.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '38', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -87776,27 +89704,51 @@ The neutral current is a square wave of ±100 A (three times the frequency). Its
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 0.1 μF capacitor charged to 100 V is discharged through a 1 kΩ resistor. The time in ms (round off to two decimal places) required for the voltage across...', 'A 0.1 μF capacitor charged to 100 V is discharged through a 1 kΩ resistor. The time in ms (round off to two decimal places) required for the voltage across the capacitor to drop to 1 V is ___________.
-', '**Idea used:** $v = V_0e^{-t/RC}$, so $t = RC\ln\dfrac{V_0}{v}$.
+', '**Answer: (B) 0.46.**
 
-1. $RC = 1000 \times 0.1 \times 10^{-6} = 10^{-4}$ s = 0.1 ms.
-2. $\ln\dfrac{100}{1} = 4.605$.
-3. $t = 0.1 \times 4.605 = 0.46$ ms.
+### The idea
+How long till only a hundredth is left? Turn the curve round:
 
-**Remember:** after about 4.6 time constants 1% is left; after 5, less than 1%.
+```formula
+$$t = RC\,\ln\frac{V_0}{v}$$
+```
 
-**Answer: 0.46 ms** (official range 0.45 to 0.47).
+### This question, step by step
+1. $RC = 1000\times0.1\ \mu\text{F} = 0.1$ ms
+2. $\ln100 = 4.6$
+3. $0.46$ ms. Option **(B)**.
+
+### Why not the others
+- **(D) 4.61** forgets the 0.1. **(A) 0.10** is one τ.
+- **(C)** no.
+
+```remember
+**ln 10 = 2.3, ln 100 = 4.6, ln 2 = 0.69, ln 20 = 3.** With these four all such questions go without a calculator. kΩ × µF = ms.
+```
 ', 'READY', 'NAT', 0.45, 0.47, 2, 'OFFICIAL_KEY', 'gate2019-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 0.1 μF capacitor charged to 100 V is discharged through a 1 kΩ resistor. The time in ms (round off to two decimal places) required for the voltage across...'), stem_md = 'A 0.1 μF capacitor charged to 100 V is discharged through a 1 kΩ resistor. The time in ms (round off to two decimal places) required for the voltage across the capacitor to drop to 1 V is ___________.
-', solution_md = '**Idea used:** $v = V_0e^{-t/RC}$, so $t = RC\ln\dfrac{V_0}{v}$.
+', solution_md = '**Answer: (B) 0.46.**
 
-1. $RC = 1000 \times 0.1 \times 10^{-6} = 10^{-4}$ s = 0.1 ms.
-2. $\ln\dfrac{100}{1} = 4.605$.
-3. $t = 0.1 \times 4.605 = 0.46$ ms.
+### The idea
+How long till only a hundredth is left? Turn the curve round:
 
-**Remember:** after about 4.6 time constants 1% is left; after 5, less than 1%.
+```formula
+$$t = RC\,\ln\frac{V_0}{v}$$
+```
 
-**Answer: 0.46 ms** (official range 0.45 to 0.47).
+### This question, step by step
+1. $RC = 1000\times0.1\ \mu\text{F} = 0.1$ ms
+2. $\ln100 = 4.6$
+3. $0.46$ ms. Option **(B)**.
+
+### Why not the others
+- **(D) 4.61** forgets the 0.1. **(A) 0.10** is one τ.
+- **(C)** no.
+
+```remember
+**ln 10 = 2.3, ln 100 = 4.6, ln 2 = 0.69, ln 20 = 3.** With these four all such questions go without a calculator. kΩ × µF = ms.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.45, nat_max = 0.47, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '41', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -87826,15 +89778,23 @@ $v(t) = -170\sin\left(377t - \dfrac{\pi}{6}\right)$ V
 $i(t) = 8\cos\left(377t + \dfrac{\pi}{6}\right)$ A
 
 The average power in watts (round off to one decimal place) consumed by the load is ________.
-', '**Idea used:** write both as cosine. $-\sin\theta = \cos(\theta + 90^\circ)$.
+', '**Answer: (C) 588.9.**
 
-1. $v = 170\cos(377t - 30^\circ + 90^\circ) = 170\cos(377t + 60^\circ)$.
-2. $i = 8\cos(377t + 30^\circ)$. Phase difference: 30°.
-3. $P = \dfrac{170 \times 8}{2}\cos30^\circ = 680 \times 0.866 = 588.9$ W.
+### The idea
+One is a sine with a minus, the other a cosine. First bring both into the same clothes, then compare the angles.
 
-**Trap:** (D) forgets the $\dfrac{1}{2}$ for peak values.
+### This question, step by step
+1. $-\sin\theta = \cos(\theta+90°)$: $v = 170\cos(377t+60°)$
+2. $i = 8\cos(377t+30°)$: difference 30°
+3. $\dfrac{170\times8}{2}\cos30° = 680\times0.866 = 588.9$ W. Option **(C)**.
 
-**Answer: 588.9 W** (official range 585.0 to 590.0).
+### Why not the others
+- **(D) 1177.8** forgets the ½.
+- **(A) 340** $= 680\cos60°$: the angle −30° against +30°, without changing the clothes. The great trap.
+
+```remember
+**Minus sine = cosine + 90°. Sine = cosine − 90°.**
+```
 ', 'READY', 'NAT', 585, 590, 2, 'OFFICIAL_KEY', 'gate2019-q43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The voltage across and the current through a load are expressed as follows $v(t) = -170\sin\left(377t - \dfrac{\pi}{6}\right)$ V $i(t) = 8\cos\left(377t +...'), stem_md = 'The voltage across and the current through a load are expressed as follows
@@ -87844,15 +89804,23 @@ $v(t) = -170\sin\left(377t - \dfrac{\pi}{6}\right)$ V
 $i(t) = 8\cos\left(377t + \dfrac{\pi}{6}\right)$ A
 
 The average power in watts (round off to one decimal place) consumed by the load is ________.
-', solution_md = '**Idea used:** write both as cosine. $-\sin\theta = \cos(\theta + 90^\circ)$.
+', solution_md = '**Answer: (C) 588.9.**
 
-1. $v = 170\cos(377t - 30^\circ + 90^\circ) = 170\cos(377t + 60^\circ)$.
-2. $i = 8\cos(377t + 30^\circ)$. Phase difference: 30°.
-3. $P = \dfrac{170 \times 8}{2}\cos30^\circ = 680 \times 0.866 = 588.9$ W.
+### The idea
+One is a sine with a minus, the other a cosine. First bring both into the same clothes, then compare the angles.
 
-**Trap:** (D) forgets the $\dfrac{1}{2}$ for peak values.
+### This question, step by step
+1. $-\sin\theta = \cos(\theta+90°)$: $v = 170\cos(377t+60°)$
+2. $i = 8\cos(377t+30°)$: difference 30°
+3. $\dfrac{170\times8}{2}\cos30° = 680\times0.866 = 588.9$ W. Option **(C)**.
 
-**Answer: 588.9 W** (official range 585.0 to 590.0).
+### Why not the others
+- **(D) 1177.8** forgets the ½.
+- **(A) 340** $= 680\cos60°$: the angle −30° against +30°, without changing the clothes. The great trap.
+
+```remember
+**Minus sine = cosine + 90°. Sine = cosine − 90°.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 585, nat_max = 590, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-q43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '43', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -88690,26 +90658,42 @@ Which of the following conclusions are true?
 The reading of the ammeter A1 (rounded off to 3 decimal places) is _______ A.
 
 ![Current I1 through ammeter A1 reaches a node and splits into I2 through ammeter A2 and I3 through ammeter A3](fig:q-gate2020-q18)
-', '**Idea used:** KCL holds for phasors, so the currents add as vectors, not as plain numbers.
+', '**Answer: (C) 1.732.**
 
-1. $I_1 = 1\angle 10^\circ + 1\angle 70^\circ$.
-2. Two equal phasors $60^\circ$ apart add to $2\cos 30^\circ$ along the middle direction $40^\circ$.
-3. $|I_1| = 2 \times 0.866 = 1.732$ A.
+### The idea
+Two equal arrows, 60° apart. The sum lies in the middle and is √3 long.
 
-**Answer: 1.732 A.**
+### This question
+$2\times1\times\cos30° = 1.732$ A. Option **(C)**.
+
+### Why not the others
+- **(D) 2** adds as numbers. The great trap.
+- **(B) 1.414** is for 90°, **(A) 1** for 120°.
+
+```remember
+**0° → 2, 60° → √3, 90° → √2, 120° → 1.** $2\cos\dfrac\theta2$ for all of them.
+```
 ', 'READY', 'NAT', 1.7, 1.75, 1, 'OFFICIAL_KEY', 'gate2020-q18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Currents through ammeters A2 and A3 in the figure are $1\angle 10^\circ$ and $1\angle 70^\circ$, respectively. The reading of the ammeter A1 (rounded off to...'), stem_md = 'Currents through ammeters A2 and A3 in the figure are $1\angle 10^\circ$ and $1\angle 70^\circ$, respectively.
 The reading of the ammeter A1 (rounded off to 3 decimal places) is _______ A.
 
 ![Current I1 through ammeter A1 reaches a node and splits into I2 through ammeter A2 and I3 through ammeter A3](fig:q-gate2020-q18)
-', solution_md = '**Idea used:** KCL holds for phasors, so the currents add as vectors, not as plain numbers.
+', solution_md = '**Answer: (C) 1.732.**
 
-1. $I_1 = 1\angle 10^\circ + 1\angle 70^\circ$.
-2. Two equal phasors $60^\circ$ apart add to $2\cos 30^\circ$ along the middle direction $40^\circ$.
-3. $|I_1| = 2 \times 0.866 = 1.732$ A.
+### The idea
+Two equal arrows, 60° apart. The sum lies in the middle and is √3 long.
 
-**Answer: 1.732 A.**
+### This question
+$2\times1\times\cos30° = 1.732$ A. Option **(C)**.
+
+### Why not the others
+- **(D) 2** adds as numbers. The great trap.
+- **(B) 1.414** is for 90°, **(A) 1** for 120°.
+
+```remember
+**0° → 2, 60° → √3, 90° → √2, 120° → 1.** $2\cos\dfrac\theta2$ for all of them.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.7, nat_max = 1.75, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-q18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '18', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -89395,34 +91379,44 @@ A. Readings taken are marked as respective (x, y) coordinates in the figure. Rat
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A resistor and a capacitor are connected in series to a 10 V dc supply through a switch. The switch is closed at $t = 0$, and the capacitor voltage is found...', 'A resistor and a capacitor are connected in series to a 10 V dc supply through a switch. The switch is closed at $t = 0$, and the capacitor voltage is found to cross 0 V at $t = 0.4\tau$, where τ is the circuit time constant. The absolute value of percentage change
 required in the initial capacitor voltage if the zero crossing has to happen at $t = 0.2\tau$ is ____________ (rounded off to 2 decimal places).
-', '**Idea used:** $v(t) = 10 + (V_0 - 10)e^{-t/\tau}$. Set it to zero.
+', '**Answer: (C) 54.98.**
 
-1. $V_0 = 10\left(1 - e^{t/\tau}\right)$ at the time of the zero crossing.
-2. At $0.4\tau$: $e^{0.4} = 1.4918$, so $V_0 = -4.918$ V.
-3. At $0.2\tau$: $e^{0.2} = 1.2214$, so $V_0 = -2.214$ V.
-4. Change: $\dfrac{4.918 - 2.214}{4.918} \times 100 = 54.98\%$.
+### The idea
+The capacitor begins **below** zero and climbs toward +10 V. When does it pass zero? The deeper it begins, the later.
 
-**Without a calculator:** $e^x \approx 1 + x + \dfrac{x^2}{2}$: 0.48 and 0.22. Change: $\dfrac{0.26}{0.48} = 54\%$.
+### This question, step by step
+1. $0 = 10+(V_0-10)e^{-t/\tau}\Rightarrow V_0 = 10(1-e^{t/\tau})$
+2. $0.4$: $-4.918$ V. $0.2$: $-2.214$ V
+3. Change: $\dfrac{4.918-2.214}{4.918} = 55\%$. Option **(C)**.
 
-**Trap:** (B) 45% is the ratio $\dfrac{2.214}{4.918}$, not the change.
+### Why not the others
+- **(B) 45.02** is $\dfrac{2.214}{4.918}$: what is **left**, not the change. The great trap: the two add up to 100.
+- **(A) 22.14** the new value ×10. **(D)** $e^{-0.2}$.
 
-**Answer: 54.98%** (official range 54 to 56).
+```remember
+**Percent change: compared with the old value.**
+```
 ', 'READY', 'NAT', 54, 56, 3, 'OFFICIAL_KEY', 'gate2020-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A resistor and a capacitor are connected in series to a 10 V dc supply through a switch. The switch is closed at $t = 0$, and the capacitor voltage is found...'), stem_md = 'A resistor and a capacitor are connected in series to a 10 V dc supply through a switch. The switch is closed at $t = 0$, and the capacitor voltage is found to cross 0 V at $t = 0.4\tau$, where τ is the circuit time constant. The absolute value of percentage change
 required in the initial capacitor voltage if the zero crossing has to happen at $t = 0.2\tau$ is ____________ (rounded off to 2 decimal places).
-', solution_md = '**Idea used:** $v(t) = 10 + (V_0 - 10)e^{-t/\tau}$. Set it to zero.
+', solution_md = '**Answer: (C) 54.98.**
 
-1. $V_0 = 10\left(1 - e^{t/\tau}\right)$ at the time of the zero crossing.
-2. At $0.4\tau$: $e^{0.4} = 1.4918$, so $V_0 = -4.918$ V.
-3. At $0.2\tau$: $e^{0.2} = 1.2214$, so $V_0 = -2.214$ V.
-4. Change: $\dfrac{4.918 - 2.214}{4.918} \times 100 = 54.98\%$.
+### The idea
+The capacitor begins **below** zero and climbs toward +10 V. When does it pass zero? The deeper it begins, the later.
 
-**Without a calculator:** $e^x \approx 1 + x + \dfrac{x^2}{2}$: 0.48 and 0.22. Change: $\dfrac{0.26}{0.48} = 54\%$.
+### This question, step by step
+1. $0 = 10+(V_0-10)e^{-t/\tau}\Rightarrow V_0 = 10(1-e^{t/\tau})$
+2. $0.4$: $-4.918$ V. $0.2$: $-2.214$ V
+3. Change: $\dfrac{4.918-2.214}{4.918} = 55\%$. Option **(C)**.
 
-**Trap:** (B) 45% is the ratio $\dfrac{2.214}{4.918}$, not the change.
+### Why not the others
+- **(B) 45.02** is $\dfrac{2.214}{4.918}$: what is **left**, not the change. The great trap: the two add up to 100.
+- **(A) 22.14** the new value ×10. **(D)** $e^{-0.2}$.
 
-**Answer: 54.98%** (official range 54 to 56).
+```remember
+**Percent change: compared with the old value.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 54, nat_max = 56, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '45', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -90221,29 +92215,43 @@ rupees) in 2014 was ______.
     VALUES (subj, tid, 'In the given circuit, the value of capacitor C that makes current $I = 0$ is μF.', 'In the given circuit, the value of capacitor C that makes current $I = 0$ is _______ μF.
 
 ![A 10 V source at ω = 5k rad/s drives current I through 10 Ω and j5 Ω in series; then a shunt j5 Ω, and a last branch of j5 Ω in series with C](fig:q-gate2021-q14)
-', '**Idea used:** the source current can be zero only if the source sees an infinite impedance. Two branches in
-parallel give infinite impedance when they resonate (their reactances are equal and opposite).
+', '**Answer: (C) 20.**
 
-1. The shunt branch is $j5\ \Omega$. The other branch is $j5 - jX_C$.
-2. Parallel resonance: $j5 + (j5 - jX_C) = 0$, so $X_C = 10\ \Omega$.
-3. $C = \dfrac{1}{\omega X_C} = \dfrac{1}{5000 \times 10} = 20 \times 10^{-6}$ F $= 20$ μF.
-4. Check: the parallel impedance is $\dfrac{(j5)(-j5)}{j5 - j5} = \dfrac{25}{0}$, infinite, so $I = 0$.
+### The idea
+The source gives no current: then it sees an **endless** resistance. That happens when two branches side by side resonate: one is $+j5$, the other must be $-j5$.
 
-**Answer: 20 μF.**
+### This question, step by step
+1. Last branch: $j5-jX_C = -j5\Rightarrow X_C = 10\ \Omega$
+2. $C = \dfrac{1}{5000\times10} = 20\ \mu$F. Option **(C)**.
+
+### Why not the others
+- **(D) 40** makes $X_C = 5$: the branch becomes a wire. Series resonance. The great trap: then the current is large.
+- **(B)**, **(A)** 20 and 40 Ω.
+
+```remember
+**I = 0 → parallel resonance.** Reactances of the two branches: sum zero.
+```
 ', 'READY', 'NAT', 20, 20, 2, 'OFFICIAL_KEY', 'gate2021-q14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the given circuit, the value of capacitor C that makes current $I = 0$ is μF.'), stem_md = 'In the given circuit, the value of capacitor C that makes current $I = 0$ is _______ μF.
 
 ![A 10 V source at ω = 5k rad/s drives current I through 10 Ω and j5 Ω in series; then a shunt j5 Ω, and a last branch of j5 Ω in series with C](fig:q-gate2021-q14)
-', solution_md = '**Idea used:** the source current can be zero only if the source sees an infinite impedance. Two branches in
-parallel give infinite impedance when they resonate (their reactances are equal and opposite).
+', solution_md = '**Answer: (C) 20.**
 
-1. The shunt branch is $j5\ \Omega$. The other branch is $j5 - jX_C$.
-2. Parallel resonance: $j5 + (j5 - jX_C) = 0$, so $X_C = 10\ \Omega$.
-3. $C = \dfrac{1}{\omega X_C} = \dfrac{1}{5000 \times 10} = 20 \times 10^{-6}$ F $= 20$ μF.
-4. Check: the parallel impedance is $\dfrac{(j5)(-j5)}{j5 - j5} = \dfrac{25}{0}$, infinite, so $I = 0$.
+### The idea
+The source gives no current: then it sees an **endless** resistance. That happens when two branches side by side resonate: one is $+j5$, the other must be $-j5$.
 
-**Answer: 20 μF.**
+### This question, step by step
+1. Last branch: $j5-jX_C = -j5\Rightarrow X_C = 10\ \Omega$
+2. $C = \dfrac{1}{5000\times10} = 20\ \mu$F. Option **(C)**.
+
+### Why not the others
+- **(D) 40** makes $X_C = 5$: the branch becomes a wire. Series resonance. The great trap: then the current is large.
+- **(B)**, **(A)** 20 and 40 Ω.
+
+```remember
+**I = 0 → parallel resonance.** Reactances of the two branches: sum zero.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 20, nat_max = 20, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '14', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -90439,31 +92447,47 @@ KCL at the base node.
     VALUES (subj, tid, 'In the circuit, switch ''S'' is in the closed position for a very long time. If the switch is opened at time $t = 0$, then $iL(t)$ in amperes, for $t \ge 0$ is', 'In the circuit, switch ''S'' is in the closed position for a very long time. If the switch is opened at time $t = 0$, then $i_L(t)$ in amperes, for $t \ge 0$ is
 
 ![10 V battery, then the switch S in parallel with 4 Ω in series with a 30 V battery, then 1 Ω and 0.5 H back to the 10 V battery](fig:q-gate2021-q29)
-', '**Idea used:** $i(t) = i_\infty + (i_0 - i_\infty)e^{-t/\tau}$.
+', '**Answer: (C) $8 + 2e^{-10t}$.**
 
-1. **Before:** S is closed and shorts the branch of 4 Ω and 30 V. The inductor is a short. $i_0 = \dfrac{10}{1} = 10$ A.
-2. **After a long time:** S is open. Both batteries push in the same direction: $i_\infty = \dfrac{10 + 30}{4 + 1} = 8$ A.
-3. $\tau = \dfrac{L}{R} = \dfrac{0.5}{5} = 0.1$ s.
-4. $i_L = 8 + (10 - 8)e^{-10t} = 8 + 2e^{-10t}$ A.
+### The idea
+Begin, end, speed.
 
-**Quick way:** at $t = 0$ it must be 10: (B) or (C). It must change after the switch opens: (C).
+### This question, step by step
+1. **Begin:** S shorts the 30 V branch: $\dfrac{10}{1} = 10$ A
+2. **End:** both batteries push the same way: $\dfrac{40}{5} = 8$ A
+3. **Speed:** $\dfrac RL = \dfrac5{0.5} = 10$
+4. $8+(10-8)e^{-10t}$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)** begins at 8 and ends at 0. **(D)** begins at 0.
+- **(B) 10**: nothing changes? But the circuit did.
+
+```remember
+**Test t = 0 (10) and t = ∞ (8):** only one option passes. Look how the two batteries stand: here in a row, so they add.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2021-q29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit, switch ''S'' is in the closed position for a very long time. If the switch is opened at time $t = 0$, then $iL(t)$ in amperes, for $t \ge 0$ is'), stem_md = 'In the circuit, switch ''S'' is in the closed position for a very long time. If the switch is opened at time $t = 0$, then $i_L(t)$ in amperes, for $t \ge 0$ is
 
 ![10 V battery, then the switch S in parallel with 4 Ω in series with a 30 V battery, then 1 Ω and 0.5 H back to the 10 V battery](fig:q-gate2021-q29)
-', solution_md = '**Idea used:** $i(t) = i_\infty + (i_0 - i_\infty)e^{-t/\tau}$.
+', solution_md = '**Answer: (C) $8 + 2e^{-10t}$.**
 
-1. **Before:** S is closed and shorts the branch of 4 Ω and 30 V. The inductor is a short. $i_0 = \dfrac{10}{1} = 10$ A.
-2. **After a long time:** S is open. Both batteries push in the same direction: $i_\infty = \dfrac{10 + 30}{4 + 1} = 8$ A.
-3. $\tau = \dfrac{L}{R} = \dfrac{0.5}{5} = 0.1$ s.
-4. $i_L = 8 + (10 - 8)e^{-10t} = 8 + 2e^{-10t}$ A.
+### The idea
+Begin, end, speed.
 
-**Quick way:** at $t = 0$ it must be 10: (B) or (C). It must change after the switch opens: (C).
+### This question, step by step
+1. **Begin:** S shorts the 30 V branch: $\dfrac{10}{1} = 10$ A
+2. **End:** both batteries push the same way: $\dfrac{40}{5} = 8$ A
+3. **Speed:** $\dfrac RL = \dfrac5{0.5} = 10$
+4. $8+(10-8)e^{-10t}$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)** begins at 8 and ends at 0. **(D)** begins at 0.
+- **(B) 10**: nothing changes? But the circuit did.
+
+```remember
+**Test t = 0 (10) and t = ∞ (8):** only one option passes. Look how the two batteries stand: here in a row, so they add.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '29', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -90531,29 +92555,53 @@ KCL at the base node.
     VALUES (subj, tid, 'The input impedance, $Z{in}(s)$, for the network shown is', 'The input impedance, $Z_{in}(s)$, for the network shown is
 
 ![4 Ω in series with a 6 H coil, coupled by M = 1 H to a 4 H coil which feeds 5 Ω](fig:q-gate2021-q30)
-', '**Idea used:** coupled coils: $Z_{in} = R_1 + sL_1 - \dfrac{(sM)^2}{sL_2 + R_L}$.
+', '**Answer: (A) $\dfrac{23s^2 + 46s + 20}{4s + 5}$.**
 
-1. $Z_{in} = 4 + 6s - \dfrac{s^2}{4s + 5}$.
-2. $(6s + 4)(4s + 5) = 24s^2 + 30s + 16s + 20 = 24s^2 + 46s + 20$.
-3. Take away $s^2$: $\dfrac{23s^2 + 46s + 20}{4s + 5}$.
+### The idea
+What does the primary feel of the secondary? The *reflected* part:
 
-**Trap:** (D) adds $s^2$. The reflected term is $-(sM)^2 = +(\omega M)^2$ for $s = j\omega$, but with $s$ it has a minus sign. The dots do not matter here, because M is squared.
+```formula
+$$Z_{in} = R_1+sL_1-\frac{(sM)^2}{sL_2+R_L}$$
+```
 
-**Answer: (A).**
+### This question, step by step
+1. $4+6s-\dfrac{s^2}{4s+5}$
+2. $(6s+4)(4s+5) = 24s^2+46s+20$
+3. Minus $s^2$: $23s^2$. Option **(A)**.
+
+### Why not the others
+- **(D) 25 s²** adds. The great trap: with $s$ it is **minus**. (With $\omega$: $+(\omega M)^2$, for $s^2 = -\omega^2$.)
+- **(B)**, **(C)** forget the secondary.
+
+```remember
+**The dots do not matter:** M stands squared.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2021-q30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The input impedance, $Z{in}(s)$, for the network shown is'), stem_md = 'The input impedance, $Z_{in}(s)$, for the network shown is
 
 ![4 Ω in series with a 6 H coil, coupled by M = 1 H to a 4 H coil which feeds 5 Ω](fig:q-gate2021-q30)
-', solution_md = '**Idea used:** coupled coils: $Z_{in} = R_1 + sL_1 - \dfrac{(sM)^2}{sL_2 + R_L}$.
+', solution_md = '**Answer: (A) $\dfrac{23s^2 + 46s + 20}{4s + 5}$.**
 
-1. $Z_{in} = 4 + 6s - \dfrac{s^2}{4s + 5}$.
-2. $(6s + 4)(4s + 5) = 24s^2 + 30s + 16s + 20 = 24s^2 + 46s + 20$.
-3. Take away $s^2$: $\dfrac{23s^2 + 46s + 20}{4s + 5}$.
+### The idea
+What does the primary feel of the secondary? The *reflected* part:
 
-**Trap:** (D) adds $s^2$. The reflected term is $-(sM)^2 = +(\omega M)^2$ for $s = j\omega$, but with $s$ it has a minus sign. The dots do not matter here, because M is squared.
+```formula
+$$Z_{in} = R_1+sL_1-\frac{(sM)^2}{sL_2+R_L}$$
+```
 
-**Answer: (A).**
+### This question, step by step
+1. $4+6s-\dfrac{s^2}{4s+5}$
+2. $(6s+4)(4s+5) = 24s^2+46s+20$
+3. Minus $s^2$: $23s^2$. Option **(A)**.
+
+### Why not the others
+- **(D) 25 s²** adds. The great trap: with $s$ it is **minus**. (With $\omega$: $+(\omega M)^2$, for $s^2 = -\omega^2$.)
+- **(B)**, **(C)** forget the secondary.
+
+```remember
+**The dots do not matter:** M stands squared.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '30', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -90996,33 +93044,45 @@ $I_C = (1\angle120^\circ + 0.1)$ p.u, then $I_B$ in p.u is
     VALUES (subj, tid, 'A three-phase balanced voltage is applied to the load shown. The phase sequence is RYB. The ratio $\dfrac{|IB|}{|IR|}$ is .', 'A three-phase balanced voltage is applied to the load shown. The phase sequence is RYB. The ratio $\dfrac{|I_B|}{|I_R|}$ is _______.
 
 ![Line R goes through −j10 Ω to a common point. Line Y goes through j10 Ω to the same point. Line B goes directly to it](fig:q-gate2021-q39)
-', '**Idea used:** the capacitor sees the line voltage $V_{RB}$. The inductor sees $V_{YB}$. Then $I_B = -(I_R + I_Y)$.
+', '**Answer: (C) 1.**
 
-1. Take $V_{RN} = 1\angle0^\circ$. Then $V_{RB} = \sqrt3\angle-30^\circ$ and $V_{YB} = \sqrt3\angle-90^\circ$.
-2. $I_R = \dfrac{\sqrt3\angle-30^\circ}{10\angle-90^\circ} = 0.173\angle60^\circ$.
-3. $I_Y = \dfrac{\sqrt3\angle-90^\circ}{10\angle90^\circ} = 0.173\angle-180^\circ$.
-4. The two currents are equal and 120° apart. Their sum has the same size: 0.173.
-5. Ratio: 1.
+### The idea
+B is joined directly to the common point. So the capacitor sees the voltage R-B, the coil Y-B. The two currents add up in B.
 
-**Remember:** two equal phasors at 120° add to the same length. (With the other phase sequence they would be 60° apart, and the ratio would be $\sqrt3$.)
+### This question, step by step
+1. $V_{RB} = \sqrt3\angle-30°$, $V_{YB} = \sqrt3\angle-90°$
+2. Capacitor: $-30+90 = 60°$. Coil: $-90-90 = 180°$
+3. Two equal arrows, 120° apart: the sum is just as long. Ratio 1. Option **(C)**.
 
-**Answer: 1.**
+### Why not the others
+- **(D) 1.732** is for 60° apart: with the other phase sequence, or with two resistors. The great trap.
+- **(A) 0** if they were opposite.
+
+```remember
+**120° → 1.** The turning by ±90° changes 60° into 120°.
+```
 ', 'READY', 'NAT', 1, 1, 3, 'OFFICIAL_KEY', 'gate2021-q39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A three-phase balanced voltage is applied to the load shown. The phase sequence is RYB. The ratio $\dfrac{|IB|}{|IR|}$ is .'), stem_md = 'A three-phase balanced voltage is applied to the load shown. The phase sequence is RYB. The ratio $\dfrac{|I_B|}{|I_R|}$ is _______.
 
 ![Line R goes through −j10 Ω to a common point. Line Y goes through j10 Ω to the same point. Line B goes directly to it](fig:q-gate2021-q39)
-', solution_md = '**Idea used:** the capacitor sees the line voltage $V_{RB}$. The inductor sees $V_{YB}$. Then $I_B = -(I_R + I_Y)$.
+', solution_md = '**Answer: (C) 1.**
 
-1. Take $V_{RN} = 1\angle0^\circ$. Then $V_{RB} = \sqrt3\angle-30^\circ$ and $V_{YB} = \sqrt3\angle-90^\circ$.
-2. $I_R = \dfrac{\sqrt3\angle-30^\circ}{10\angle-90^\circ} = 0.173\angle60^\circ$.
-3. $I_Y = \dfrac{\sqrt3\angle-90^\circ}{10\angle90^\circ} = 0.173\angle-180^\circ$.
-4. The two currents are equal and 120° apart. Their sum has the same size: 0.173.
-5. Ratio: 1.
+### The idea
+B is joined directly to the common point. So the capacitor sees the voltage R-B, the coil Y-B. The two currents add up in B.
 
-**Remember:** two equal phasors at 120° add to the same length. (With the other phase sequence they would be 60° apart, and the ratio would be $\sqrt3$.)
+### This question, step by step
+1. $V_{RB} = \sqrt3\angle-30°$, $V_{YB} = \sqrt3\angle-90°$
+2. Capacitor: $-30+90 = 60°$. Coil: $-90-90 = 180°$
+3. Two equal arrows, 120° apart: the sum is just as long. Ratio 1. Option **(C)**.
 
-**Answer: 1.**
+### Why not the others
+- **(D) 1.732** is for 60° apart: with the other phase sequence, or with two resistors. The great trap.
+- **(A) 0** if they were opposite.
+
+```remember
+**120° → 1.** The turning by ±90° changes 60° into 120°.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1, nat_max = 1, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '39', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -91076,31 +93136,45 @@ $I_C = (1\angle120^\circ + 0.1)$ p.u, then $I_B$ in p.u is
     VALUES (subj, tid, 'In the given circuit, for maximum power to be delivered to $RL$, its value should be Ω. (Round off to 2 decimal places.)', 'In the given circuit, for maximum power to be delivered to $R_L$, its value should be ________ Ω. (Round off to 2 decimal places.)
 
 ![AC source with ω = 1k rad/s, 4 mH in the upper line, 0.5 mF in the lower line, 2 Ω across, then RL](fig:q-gate2021-q40)
-', '**Idea used:** when only a resistor can be chosen, maximum power needs $R_L = |Z_{th}|$.
+', '**Answer: (B) 1.41.**
 
-1. $\omega L = 1000 \times 4 \times 10^{-3} = 4$ Ω. $\dfrac{1}{\omega C} = \dfrac{1}{1000 \times 0.5 \times 10^{-3}} = 2$ Ω.
-2. Series part: $j4 - j2 = j2$ Ω.
-3. $Z_{th} = 2 \parallel j2 = \dfrac{j4}{2 + j2} = 1 + j1$ Ω.
-4. $R_L = |1 + j1| = \sqrt2 = 1.41$ Ω.
+### The idea
+Load is only a resistor → take the **size** of the Thevenin impedance.
 
-**Trap:** (A) 1 is only the real part. It is right only when the load can also have a reactance.
+### This question, step by step
+1. Coil 4 Ω, capacitor 2 Ω, in series: $j2$
+2. $2\parallel j2 = \dfrac{j4}{2+j2} = 1+j1$
+3. $|1+j1| = 1.41\ \Omega$. Option **(B)**.
 
-**Answer: 1.41 Ω** (official range 1.40 to 1.42).
+### Why not the others
+- **(A) 1.00** takes only the real part. The great trap: right if the load could also have $-j1$.
+- **(C) 2** the resistor itself. **(D) 2.83** $= |2+j2|$: in series in place of parallel.
+
+```remember
+**Equal sizes side by side: half and half.** $2\parallel j2 = 1+j1$. Coil and capacitor in the two different wires are still in series.
+```
 ', 'READY', 'NAT', 1.4, 1.42, 2, 'OFFICIAL_KEY', 'gate2021-q40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the given circuit, for maximum power to be delivered to $RL$, its value should be Ω. (Round off to 2 decimal places.)'), stem_md = 'In the given circuit, for maximum power to be delivered to $R_L$, its value should be ________ Ω. (Round off to 2 decimal places.)
 
 ![AC source with ω = 1k rad/s, 4 mH in the upper line, 0.5 mF in the lower line, 2 Ω across, then RL](fig:q-gate2021-q40)
-', solution_md = '**Idea used:** when only a resistor can be chosen, maximum power needs $R_L = |Z_{th}|$.
+', solution_md = '**Answer: (B) 1.41.**
 
-1. $\omega L = 1000 \times 4 \times 10^{-3} = 4$ Ω. $\dfrac{1}{\omega C} = \dfrac{1}{1000 \times 0.5 \times 10^{-3}} = 2$ Ω.
-2. Series part: $j4 - j2 = j2$ Ω.
-3. $Z_{th} = 2 \parallel j2 = \dfrac{j4}{2 + j2} = 1 + j1$ Ω.
-4. $R_L = |1 + j1| = \sqrt2 = 1.41$ Ω.
+### The idea
+Load is only a resistor → take the **size** of the Thevenin impedance.
 
-**Trap:** (A) 1 is only the real part. It is right only when the load can also have a reactance.
+### This question, step by step
+1. Coil 4 Ω, capacitor 2 Ω, in series: $j2$
+2. $2\parallel j2 = \dfrac{j4}{2+j2} = 1+j1$
+3. $|1+j1| = 1.41\ \Omega$. Option **(B)**.
 
-**Answer: 1.41 Ω** (official range 1.40 to 1.42).
+### Why not the others
+- **(A) 1.00** takes only the real part. The great trap: right if the load could also have $-j1$.
+- **(C) 2** the resistor itself. **(D) 2.83** $= |2+j2|$: in series in place of parallel.
+
+```remember
+**Equal sizes side by side: half and half.** $2\parallel j2 = 1+j1$. Coil and capacitor in the two different wires are still in series.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.4, nat_max = 1.42, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '40', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -91593,33 +93667,43 @@ where, $x$ is the state variable, $u$ is the control input and $y$ is the contro
     VALUES (subj, tid, 'An air-core radio-frequency transformer as shown has a primary winding and a secondary winding. The mutual inductance M between the windings of the...', 'An air-core radio-frequency transformer as shown has a primary winding and a secondary winding. The mutual inductance M between the windings of the transformer is ______ μH. (Round off to 2 decimal places.)
 
 ![100 kHz source feeds the primary in series with 22 Ω. The voltage across 22 Ω is 5.0 V p-p. The open secondary has 7.3 V p-p](fig:q-gate2021-q50)
-', '**Idea used:** the 22 Ω resistor measures the primary current. The open secondary voltage is $\omega MI$.
+', '**Answer: (B) 51.1.**
 
-1. $I = \dfrac{5.0}{22} = 0.2273$ A p-p.
-2. $\omega = 2\pi \times 10^5 = 6.283 \times 10^5$ rad/s.
-3. $M = \dfrac{7.3}{6.283 \times 10^5 \times 0.2273} = 51.1 \times 10^{-6}$ H.
+### The idea
+The 22 Ω is a little spy: its voltage tells the primary current. The open secondary then shows $\omega MI$.
 
-**Note:** both voltages are peak to peak, so no change to rms is needed.
+### This question, step by step
+1. $I = \dfrac{5}{22} = 0.227$ A
+2. $M = \dfrac{7.3}{2\pi\times10^5\times0.227} = 51.1\ \mu$H. Option **(B)**.
 
-**Trap:** (D) 321 forgets the $2\pi$.
+### Why not the others
+- **(D) 321** forgets the $2\pi$. The great trap.
+- **(C) 102** doubles, **(A) 16** no.
 
-**Answer: 51.12 μH** (official range 50 to 52).
+```remember
+**Peak-to-peak on both sides: leave it so**, it goes out. $V_2 = \omega MI_1$, whatever the secondary''s own resistance, for no current flows there.
+```
 ', 'READY', 'NAT', 50, 52, 2, 'OFFICIAL_KEY', 'gate2021-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An air-core radio-frequency transformer as shown has a primary winding and a secondary winding. The mutual inductance M between the windings of the...'), stem_md = 'An air-core radio-frequency transformer as shown has a primary winding and a secondary winding. The mutual inductance M between the windings of the transformer is ______ μH. (Round off to 2 decimal places.)
 
 ![100 kHz source feeds the primary in series with 22 Ω. The voltage across 22 Ω is 5.0 V p-p. The open secondary has 7.3 V p-p](fig:q-gate2021-q50)
-', solution_md = '**Idea used:** the 22 Ω resistor measures the primary current. The open secondary voltage is $\omega MI$.
+', solution_md = '**Answer: (B) 51.1.**
 
-1. $I = \dfrac{5.0}{22} = 0.2273$ A p-p.
-2. $\omega = 2\pi \times 10^5 = 6.283 \times 10^5$ rad/s.
-3. $M = \dfrac{7.3}{6.283 \times 10^5 \times 0.2273} = 51.1 \times 10^{-6}$ H.
+### The idea
+The 22 Ω is a little spy: its voltage tells the primary current. The open secondary then shows $\omega MI$.
 
-**Note:** both voltages are peak to peak, so no change to rms is needed.
+### This question, step by step
+1. $I = \dfrac{5}{22} = 0.227$ A
+2. $M = \dfrac{7.3}{2\pi\times10^5\times0.227} = 51.1\ \mu$H. Option **(B)**.
 
-**Trap:** (D) 321 forgets the $2\pi$.
+### Why not the others
+- **(D) 321** forgets the $2\pi$. The great trap.
+- **(C) 102** doubles, **(A) 16** no.
 
-**Answer: 51.12 μH** (official range 50 to 52).
+```remember
+**Peak-to-peak on both sides: leave it so**, it goes out. $V_2 = \omega MI_1$, whatever the secondary''s own resistance, for no current flows there.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 50, nat_max = 52, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '50', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -91685,32 +93769,44 @@ where, $x$ is the state variable, $u$ is the control input and $y$ is the contro
 places.)
 
 ![Series capacitor C, then R across the output](fig:q-gate2021-q51)
-', '**Idea used:** a capacitor cannot change its voltage at once. So every jump of 5 V at the input appears fully at the output. Between the jumps the output decays.
+', '**Answer: (C) 12.46.**
 
-1. In the steady state the output is symmetric: it jumps up to $+3.1$ V and down to $-3.1$ V (6.2 V p-p).
-2. After a half period the positive part has decayed to $3.1x$, with $x = e^{-T/2RC}$.
-3. Then it falls by 5 V: $3.1x - 5 = -3.1$. So $x = \dfrac{1.9}{3.1} = 0.613$.
-4. $\dfrac{T}{2RC} = \ln\dfrac{3.1}{1.9} = 0.4895$.
-5. Half period: $\dfrac{1}{2 \times 100} = 5$ ms. $RC = \dfrac{5}{0.4895} = 10.21$ ms.
-6. $C = \dfrac{10.21 \times 10^{-3}}{820} = 12.46 \times 10^{-6}$ F.
+### The idea
+A capacitor cannot jump. So every jump of 5 V at the input goes fully through to the output. In between, the output sinks toward zero. In the steady state it is symmetric: from +3.1 to −3.1 V.
 
-**Answer: 12.46 μF** (official range 12.30 to 12.60).
+### This question, step by step
+1. Starts at 3.1, sinks for half a period (5 ms) to $x$, then jumps by −5 V to −3.1: so $x = 1.9$ V
+2. $1.9 = 3.1e^{-5/\tau}\Rightarrow\tau = \dfrac{5}{\ln(3.1/1.9)} = 10.2$ ms
+3. $C = \dfrac{10.2\text{ ms}}{820} = 12.46\ \mu$F. Option **(C)**.
+
+### Why not the others
+- **(D) 24.92** takes the full period. The great trap. **(A) 6.23** halves once too often.
+
+```remember
+**Jump goes through, then it sinks.** ms ÷ Ω = mF.
+```
 ', 'READY', 'NAT', 12.3, 12.6, 3, 'OFFICIAL_KEY', 'gate2021-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 100 Hz square wave, switching between 0 V and 5 V, is applied to a CR high-pass filter circuit as shown. The output voltage waveform across the resistor...'), stem_md = 'A 100 Hz square wave, switching between 0 V and 5 V, is applied to a CR high-pass filter circuit as shown. The output voltage waveform across the resistor is 6.2 V peak-to-peak. If the resistance R is 820 Ω, then the value C is ______ μF. (Round off to 2 decimal
 places.)
 
 ![Series capacitor C, then R across the output](fig:q-gate2021-q51)
-', solution_md = '**Idea used:** a capacitor cannot change its voltage at once. So every jump of 5 V at the input appears fully at the output. Between the jumps the output decays.
+', solution_md = '**Answer: (C) 12.46.**
 
-1. In the steady state the output is symmetric: it jumps up to $+3.1$ V and down to $-3.1$ V (6.2 V p-p).
-2. After a half period the positive part has decayed to $3.1x$, with $x = e^{-T/2RC}$.
-3. Then it falls by 5 V: $3.1x - 5 = -3.1$. So $x = \dfrac{1.9}{3.1} = 0.613$.
-4. $\dfrac{T}{2RC} = \ln\dfrac{3.1}{1.9} = 0.4895$.
-5. Half period: $\dfrac{1}{2 \times 100} = 5$ ms. $RC = \dfrac{5}{0.4895} = 10.21$ ms.
-6. $C = \dfrac{10.21 \times 10^{-3}}{820} = 12.46 \times 10^{-6}$ F.
+### The idea
+A capacitor cannot jump. So every jump of 5 V at the input goes fully through to the output. In between, the output sinks toward zero. In the steady state it is symmetric: from +3.1 to −3.1 V.
 
-**Answer: 12.46 μF** (official range 12.30 to 12.60).
+### This question, step by step
+1. Starts at 3.1, sinks for half a period (5 ms) to $x$, then jumps by −5 V to −3.1: so $x = 1.9$ V
+2. $1.9 = 3.1e^{-5/\tau}\Rightarrow\tau = \dfrac{5}{\ln(3.1/1.9)} = 10.2$ ms
+3. $C = \dfrac{10.2\text{ ms}}{820} = 12.46\ \mu$F. Option **(C)**.
+
+### Why not the others
+- **(D) 24.92** takes the full period. The great trap. **(A) 6.23** halves once too often.
+
+```remember
+**Jump goes through, then it sinks.** ms ÷ Ω = mF.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 12.3, nat_max = 12.6, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '51', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -93080,27 +95176,45 @@ the radial distance. The expression for $V(r)$ in the region between $r = c$ and
     VALUES (subj, tid, 'In the circuit shown below, the magnitude of the voltage $V1$ in volts, across the 8 kΩ resistor is . (round off to nearest integer)', 'In the circuit shown below, the magnitude of the voltage $V_1$ in volts, across the 8 kΩ resistor is ______________. (round off to nearest integer)
 
 ![75 V, 2 kΩ carrying I, dependent source 0.5 V1, then a wire to the return line. On the right a dependent current source I feeds 8 kΩ, with the voltage V1](fig:q-gate2022-q55)
-', '**Idea used:** the wire in the middle separates the circuit into two loops. They are linked only by $I$ and $V_1$.
+', '**Answer: (C) 100.**
 
-1. Right loop: $V_1 = 8I$ (I in mA, V in volts).
-2. Left loop: $75 = 2I + 0.5V_1 = 2I + 4I = 6I$.
-3. $I = 12.5$ mA.
-4. $V_1 = 8 \times 12.5 = 100$ V.
+### The idea
+Two loops that talk only by diamonds. The right one says: $V_1 = 8I$. The left one uses this $V_1$. So everything goes back to $I$.
 
-**Answer: 100 V** (official range 98 to 102).
+### This question, step by step
+1. $V_1 = 8I$ (mA, V)
+2. $75 = 2I+0.5\times8I = 6I\Rightarrow I = 12.5$ mA
+3. $V_1 = 8\times12.5 = 100$ V. Option **(C)**.
+
+### Why not the others
+- **(B) 75** is the source. **(A) 50** is $0.5V_1$, stopped too early: the trap.
+- **(D) 200** has the diamond with the wrong sign or size.
+
+```remember
+**mA × kΩ = V.** The diamond acts here like 4 kΩ more: $2+4 = 6$.
+```
 ', 'READY', 'NAT', 98, 102, 2, 'OFFICIAL_KEY', 'gate2022-q55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown below, the magnitude of the voltage $V1$ in volts, across the 8 kΩ resistor is . (round off to nearest integer)'), stem_md = 'In the circuit shown below, the magnitude of the voltage $V_1$ in volts, across the 8 kΩ resistor is ______________. (round off to nearest integer)
 
 ![75 V, 2 kΩ carrying I, dependent source 0.5 V1, then a wire to the return line. On the right a dependent current source I feeds 8 kΩ, with the voltage V1](fig:q-gate2022-q55)
-', solution_md = '**Idea used:** the wire in the middle separates the circuit into two loops. They are linked only by $I$ and $V_1$.
+', solution_md = '**Answer: (C) 100.**
 
-1. Right loop: $V_1 = 8I$ (I in mA, V in volts).
-2. Left loop: $75 = 2I + 0.5V_1 = 2I + 4I = 6I$.
-3. $I = 12.5$ mA.
-4. $V_1 = 8 \times 12.5 = 100$ V.
+### The idea
+Two loops that talk only by diamonds. The right one says: $V_1 = 8I$. The left one uses this $V_1$. So everything goes back to $I$.
 
-**Answer: 100 V** (official range 98 to 102).
+### This question, step by step
+1. $V_1 = 8I$ (mA, V)
+2. $75 = 2I+0.5\times8I = 6I\Rightarrow I = 12.5$ mA
+3. $V_1 = 8\times12.5 = 100$ V. Option **(C)**.
+
+### Why not the others
+- **(B) 75** is the source. **(A) 50** is $0.5V_1$, stopped too early: the trap.
+- **(D) 200** has the diamond with the wrong sign or size.
+
+```remember
+**mA × kΩ = V.** The diamond acts here like 4 kΩ more: $2+4 = 6$.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 98, nat_max = 102, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '55', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -94101,31 +96215,45 @@ when $\delta = \beta$.
     VALUES (subj, tid, 'For the circuit shown in the figure, $V1$ = 8 V, DC and $I1$ = 8 A, DC. The voltage $V{ab}$ in Volts is (Round off to 1 decimal place).', 'For the circuit shown in the figure, $V_1$ = 8 V, DC and $I_1$ = 8 A, DC. The voltage $V_{ab}$ in Volts is __________ (Round off to 1 decimal place).
 
 ![The 8 V source V1 joins the top left corner to the middle point. 0.5 Ω goes from the corner to a. From a there is 3 Ω to b and 3 Ω down to the middle point. b is joined by a wire to the middle point](fig:q-gate2023-q32)
-', '**Idea used:** find what is directly across the 8 V source. The current source and the two 2 Ω resistors do not matter for $V_{ab}$.
+', '**Answer: (C) 6.0.**
 
-1. $V_1$ is between the top left corner and the middle point. b is joined to the middle point by a wire. So $V_{corner} - V_b = 8$ V.
-2. From a to b there are two resistors of 3 Ω in parallel (one directly, one through the middle point): 1.5 Ω.
-3. The 0.5 Ω is in series with them, across 8 V.
-4. $V_{ab} = 8 \times \dfrac{1.5}{0.5 + 1.5} = 6$ V.
+### The idea
+An ideal voltage source is a wall. It holds its two points at 8 V, and what happens on the other side of the wall does not matter. So forget the 8 A source and the 2 Ω resistors. Look only at what hangs directly on the 8 V.
 
-**Trap:** the 8 A source looks important. But an ideal voltage source fixes the voltage of this part completely.
+### This question, step by step
+1. From a to b: 3 Ω and 3 Ω side by side (b is joined to the middle point): 1.5 Ω
+2. In front of it: 0.5 Ω
+3. $V_{ab} = 8\times\dfrac{1.5}{2} = 6$ V. Option **(C)**.
 
-**Answer: 6.0 V** (official range 5.9 to 6.1).
+### Why not the others
+- **(D) 8** forgets the 0.5 Ω.
+- **(B)**, **(A)** come from calculating the 8 A in. The great trap: big numbers draw the eye.
+
+```remember
+**Ask first: which part does the source fix?** Then cut off the rest.
+```
 ', 'READY', 'NAT', 5.9, 6.1, 2, 'OFFICIAL_KEY', 'gate2023-q32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the circuit shown in the figure, $V1$ = 8 V, DC and $I1$ = 8 A, DC. The voltage $V{ab}$ in Volts is (Round off to 1 decimal place).'), stem_md = 'For the circuit shown in the figure, $V_1$ = 8 V, DC and $I_1$ = 8 A, DC. The voltage $V_{ab}$ in Volts is __________ (Round off to 1 decimal place).
 
 ![The 8 V source V1 joins the top left corner to the middle point. 0.5 Ω goes from the corner to a. From a there is 3 Ω to b and 3 Ω down to the middle point. b is joined by a wire to the middle point](fig:q-gate2023-q32)
-', solution_md = '**Idea used:** find what is directly across the 8 V source. The current source and the two 2 Ω resistors do not matter for $V_{ab}$.
+', solution_md = '**Answer: (C) 6.0.**
 
-1. $V_1$ is between the top left corner and the middle point. b is joined to the middle point by a wire. So $V_{corner} - V_b = 8$ V.
-2. From a to b there are two resistors of 3 Ω in parallel (one directly, one through the middle point): 1.5 Ω.
-3. The 0.5 Ω is in series with them, across 8 V.
-4. $V_{ab} = 8 \times \dfrac{1.5}{0.5 + 1.5} = 6$ V.
+### The idea
+An ideal voltage source is a wall. It holds its two points at 8 V, and what happens on the other side of the wall does not matter. So forget the 8 A source and the 2 Ω resistors. Look only at what hangs directly on the 8 V.
 
-**Trap:** the 8 A source looks important. But an ideal voltage source fixes the voltage of this part completely.
+### This question, step by step
+1. From a to b: 3 Ω and 3 Ω side by side (b is joined to the middle point): 1.5 Ω
+2. In front of it: 0.5 Ω
+3. $V_{ab} = 8\times\dfrac{1.5}{2} = 6$ V. Option **(C)**.
 
-**Answer: 6.0 V** (official range 5.9 to 6.1).
+### Why not the others
+- **(D) 8** forgets the 0.5 Ω.
+- **(B)**, **(A)** come from calculating the 8 A in. The great trap: big numbers draw the eye.
+
+```remember
+**Ask first: which part does the source fix?** Then cut off the rest.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 5.9, nat_max = 6.1, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '32', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -94968,35 +97096,47 @@ Note that $x_p[n] = \sum_{k=0}^{N-1}a_ke^{j\frac{2\pi}{N}kn}$. The magnitude of 
     VALUES (subj, tid, 'For the circuit shown, if $i = \sin1000t$, the instantaneous value of the Thevenin''s equivalent voltage (in Volts) across the terminals a-b at time $t = 5$...', 'For the circuit shown, if $i = \sin1000t$, the instantaneous value of the Thevenin''s equivalent voltage (in Volts) across the terminals a-b at time $t = 5$ ms is __________ (Round off to 2 decimal places).
 
 ![From a: 10 Ω and −j10 Ω in series to b, carrying ix. A dependent source 4ix joins a (+) to a second node (−). From this node: 10 Ω and j10 Ω in series to b, and the current source i](fig:q-gate2023-q51)
-', '**Idea used:** nothing is connected at a-b. So write everything with $i_x$.
+', '**Answer: (A) −11.99.**
 
-1. $V_{ab} = i_x(10 - j10)$.
-2. Second node: $V_c = V_{ab} - 4i_x = i_x(6 - j10)$.
-3. The source current i divides into two: through the right branch, and through the dependent source to the left branch ($i_x$). $i = i_x + \dfrac{V_c}{10 + j10}$.
-4. $i = i_x\dfrac{10 + j10 + 6 - j10}{10 + j10} = \dfrac{16i_x}{10 + j10}$.
-5. $V_{ab} = \dfrac{(10 + j10)(10 - j10)}{16}i = \dfrac{200}{16}i = 12.5i$. It is in phase with i.
-6. At 5 ms: $\sin(5\ \text{rad}) = -0.9589$. $V_{ab} = 12.5 \times (-0.9589) = -11.99$ V.
+### The idea
+Write all with $i_x$, then find how the open voltage hangs on the source current. At the end put in the time. Watch: $1000t$ is in **radians**.
 
-**Trap:** 1000t is in **radians**. $5$ rad $= 286.5^\circ$, so the sine is negative.
+### This question, step by step
+1. $V_{ab} = i_x(10-j10)$, second node: $i_x(6-j10)$
+2. $i = i_x+\dfrac{i_x(6-j10)}{10+j10} = \dfrac{16\,i_x}{10+j10}$
+3. $V_{ab} = \dfrac{(10-j10)(10+j10)}{16}i = 12.5\,i$: a real number, no shift
+4. $\sin(5\text{ rad}) = -0.959$: $-11.99$ V. Option **(A)**.
 
-**Answer: −11.99 V** (official range −12.1 to −11.9).
+### Why not the others
+- **(C) +11.99** loses the sign. 5 rad = 286°: the sine is negative there.
+- **(D) 12.5** is the peak. **(B)** a wrong factor.
+
+```remember
+**Calculator to RAD.** With degrees: $12.5\sin5° = 1.09$, the great trap.
+```
 ', 'READY', 'NAT', -12.1, -11.9, 3, 'OFFICIAL_KEY', 'gate2023-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the circuit shown, if $i = \sin1000t$, the instantaneous value of the Thevenin''s equivalent voltage (in Volts) across the terminals a-b at time $t = 5$...'), stem_md = 'For the circuit shown, if $i = \sin1000t$, the instantaneous value of the Thevenin''s equivalent voltage (in Volts) across the terminals a-b at time $t = 5$ ms is __________ (Round off to 2 decimal places).
 
 ![From a: 10 Ω and −j10 Ω in series to b, carrying ix. A dependent source 4ix joins a (+) to a second node (−). From this node: 10 Ω and j10 Ω in series to b, and the current source i](fig:q-gate2023-q51)
-', solution_md = '**Idea used:** nothing is connected at a-b. So write everything with $i_x$.
+', solution_md = '**Answer: (A) −11.99.**
 
-1. $V_{ab} = i_x(10 - j10)$.
-2. Second node: $V_c = V_{ab} - 4i_x = i_x(6 - j10)$.
-3. The source current i divides into two: through the right branch, and through the dependent source to the left branch ($i_x$). $i = i_x + \dfrac{V_c}{10 + j10}$.
-4. $i = i_x\dfrac{10 + j10 + 6 - j10}{10 + j10} = \dfrac{16i_x}{10 + j10}$.
-5. $V_{ab} = \dfrac{(10 + j10)(10 - j10)}{16}i = \dfrac{200}{16}i = 12.5i$. It is in phase with i.
-6. At 5 ms: $\sin(5\ \text{rad}) = -0.9589$. $V_{ab} = 12.5 \times (-0.9589) = -11.99$ V.
+### The idea
+Write all with $i_x$, then find how the open voltage hangs on the source current. At the end put in the time. Watch: $1000t$ is in **radians**.
 
-**Trap:** 1000t is in **radians**. $5$ rad $= 286.5^\circ$, so the sine is negative.
+### This question, step by step
+1. $V_{ab} = i_x(10-j10)$, second node: $i_x(6-j10)$
+2. $i = i_x+\dfrac{i_x(6-j10)}{10+j10} = \dfrac{16\,i_x}{10+j10}$
+3. $V_{ab} = \dfrac{(10-j10)(10+j10)}{16}i = 12.5\,i$: a real number, no shift
+4. $\sin(5\text{ rad}) = -0.959$: $-11.99$ V. Option **(A)**.
 
-**Answer: −11.99 V** (official range −12.1 to −11.9).
+### Why not the others
+- **(C) +11.99** loses the sign. 5 rad = 286°: the sine is negative there.
+- **(D) 12.5** is the peak. **(B)** a wrong factor.
+
+```remember
+**Calculator to RAD.** With degrees: $12.5\sin5° = 1.09$, the great trap.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = -12.1, nat_max = -11.9, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '51', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -95070,17 +97210,25 @@ Note that $x_p[n] = \sum_{k=0}^{N-1}a_ke^{j\frac{2\pi}{N}kn}$. The magnitude of 
 The power delivered to the load resistor $R_L$ in Watt is __________ (Round off to 2 decimal places).
 
 ![20 V at port 1, RL = 6 Ω at port 2, and a 3 Ω resistor directly between terminals 1 and 2](fig:q-gate2023-q52)
-', '**Idea used:** the 3 Ω is in parallel with the network. So add its y-parameters: $\dfrac{1}{3}$ to $y_{22}$ and $-\dfrac{1}{3}$ to $y_{21}$.
+', '**Answer: (C) 237.93.**
 
-1. $y_{21}'' = -2.5 - \dfrac{1}{3} = -\dfrac{17}{6}$. $y_{22}'' = 1 + \dfrac{1}{3} = \dfrac{4}{3}$.
-2. Output: $I_2 = y_{21}'' \times 20 + y_{22}''V_2 = -\dfrac{V_2}{6}$.
-3. $V_2\left(\dfrac{4}{3} + \dfrac{1}{6}\right) = \dfrac{17}{6} \times 20 = 56.67$.
-4. $V_2 = \dfrac{56.67}{1.5} = 37.78$ V.
-5. $P = \dfrac{37.78^2}{6} = 237.9$ W.
+### The idea
+The 3 Ω bridges the two ports, so it lies **in parallel** with the box. In parallel the $Y$ values add.
 
-**Note:** the output is more than 20 V. With these numbers $y_{12}y_{21} = 6.25$ is larger than $y_{11}y_{22} = 5$, so a real passive network cannot have them. The calculation asked in the exam is as above.
+### This question, step by step
+1. $y_{21}'' = -2.5-\dfrac13 = -\dfrac{17}6$, $y_{22}'' = 1+\dfrac13 = \dfrac43$
+2. Port 2 with load: $\dfrac{17}{6}\times20 = V_2\left(\dfrac43+\dfrac16\right)\Rightarrow V_2 = 37.8$ V
+3. $P = \dfrac{37.8^2}{6} = 237.9$ W. Option **(C)**.
 
-**Answer: 237.93 W** (official range 237 to 239).
+### Why not the others
+- **(A) 150**, **(B)**, **(D)** leave the 3 Ω out or count it wrongly.
+- The trap: $y_{21}$ gets **minus** ⅓.
+
+(Such numbers no real passive box can have: the output is above 20 V. For the sum it does not matter.)
+
+```remember
+**Parallel: add Y. Series: add Z. Chain: multiply ABCD.**
+```
 ', 'READY', 'NAT', 237, 239, 3, 'OFFICIAL_KEY', 'gate2023-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The admittance parameters of the passive resistive two-port network shown in the figure are $y{11} = 5$ S, $y{22} = 1$ S, $y{12} = y{21} = -2.5$ S. The...'), stem_md = 'The admittance parameters of the passive resistive two-port network shown in the figure are $y_{11} = 5$ S, $y_{22} = 1$ S, $y_{12} = y_{21} = -2.5$ S.
@@ -95088,17 +97236,25 @@ The power delivered to the load resistor $R_L$ in Watt is __________ (Round off 
 The power delivered to the load resistor $R_L$ in Watt is __________ (Round off to 2 decimal places).
 
 ![20 V at port 1, RL = 6 Ω at port 2, and a 3 Ω resistor directly between terminals 1 and 2](fig:q-gate2023-q52)
-', solution_md = '**Idea used:** the 3 Ω is in parallel with the network. So add its y-parameters: $\dfrac{1}{3}$ to $y_{22}$ and $-\dfrac{1}{3}$ to $y_{21}$.
+', solution_md = '**Answer: (C) 237.93.**
 
-1. $y_{21}'' = -2.5 - \dfrac{1}{3} = -\dfrac{17}{6}$. $y_{22}'' = 1 + \dfrac{1}{3} = \dfrac{4}{3}$.
-2. Output: $I_2 = y_{21}'' \times 20 + y_{22}''V_2 = -\dfrac{V_2}{6}$.
-3. $V_2\left(\dfrac{4}{3} + \dfrac{1}{6}\right) = \dfrac{17}{6} \times 20 = 56.67$.
-4. $V_2 = \dfrac{56.67}{1.5} = 37.78$ V.
-5. $P = \dfrac{37.78^2}{6} = 237.9$ W.
+### The idea
+The 3 Ω bridges the two ports, so it lies **in parallel** with the box. In parallel the $Y$ values add.
 
-**Note:** the output is more than 20 V. With these numbers $y_{12}y_{21} = 6.25$ is larger than $y_{11}y_{22} = 5$, so a real passive network cannot have them. The calculation asked in the exam is as above.
+### This question, step by step
+1. $y_{21}'' = -2.5-\dfrac13 = -\dfrac{17}6$, $y_{22}'' = 1+\dfrac13 = \dfrac43$
+2. Port 2 with load: $\dfrac{17}{6}\times20 = V_2\left(\dfrac43+\dfrac16\right)\Rightarrow V_2 = 37.8$ V
+3. $P = \dfrac{37.8^2}{6} = 237.9$ W. Option **(C)**.
 
-**Answer: 237.93 W** (official range 237 to 239).
+### Why not the others
+- **(A) 150**, **(B)**, **(D)** leave the 3 Ω out or count it wrongly.
+- The trap: $y_{21}$ gets **minus** ⅓.
+
+(Such numbers no real passive box can have: the output is above 20 V. For the sum it does not matter.)
+
+```remember
+**Parallel: add Y. Series: add Z. Chain: multiply ABCD.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 237, nat_max = 239, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '52', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -95157,36 +97313,48 @@ The power delivered to the load resistor $R_L$ in Watt is __________ (Round off 
 such that there is no transient in the voltage across the 100 μF capacitor, is ____________ (Round off to 2 decimal places).
 
 ![10 Ω, the current source sin 1000t, the switch K and the 100 μF capacitor hang from the top line. The bottom line has the switch K̄ between K and the capacitor. Below it, 10 Ω and 5 V are in series across K̄](fig:q-gate2023-q54)
-', '**Idea used:** the capacitor voltage cannot jump. There is no transient if its value at $t_1$ is already the new steady value.
+', '**Answer: (B) 1.57.**
 
-1. **After switching:** K shorts the current source and its 10 Ω. The capacitor is in series with 10 Ω and the 5 V battery. New steady value: $v_C = 5$ V.
-2. **Before:** the capacitor is in parallel with 10 Ω and the current source. $X_C = \dfrac{1}{1000 \times 10^{-4}} = 10$ Ω.
-3. $Z = 10 \parallel -j10 = 5 - j5 = 7.07\angle-45^\circ$ Ω.
-4. $v_C = 7.07\sin(1000t - 45^\circ)$.
-5. $7.07\sin(1000t_1 - 45^\circ) = 5$ gives $\sin(\dots) = 0.707$, so $1000t_1 - 45^\circ = 45^\circ$.
-6. $1000t_1 = 90^\circ = 1.571$ rad. $t_1 = 1.57$ ms.
+### The idea
+The capacitor cannot jump. If at the moment of switching it already **has** the voltage it shall have afterwards, nothing happens: no transient. So find the new rest value, then wait for the wave to pass it.
 
-**Trap:** (A) 0.79 ms forgets the 45° lag of the capacitor voltage.
+### This question, step by step
+1. After: the capacitor rests at the battery''s **5 V**
+2. Before: $X_C = 10\ \Omega$, $10\parallel(-j10) = 7.07\angle-45°$, so $v = 7.07\sin(1000t-45°)$
+3. $= 5$: the sine is 0.707: 45°. $1000t = 90° = 1.57$ rad
+4. $t = 1.57$ ms. Option **(B)**.
 
-**Answer: 1.57 ms** (official range 1.56 to 1.58).
+### Why not the others
+- **(A) 0.79** forgets the −45°. The great trap.
+- **(C)** the second time. **(D)** no.
+
+```remember
+**No transient = old value equals new rest value.**
+```
 ', 'READY', 'NAT', 1.56, 1.58, 3, 'OFFICIAL_KEY', 'gate2023-q54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The circuit shown in the figure is initially in the steady state with the switch K in open condition and $\overline K$ in closed condition. The switch K is...'), stem_md = 'The circuit shown in the figure is initially in the steady state with the switch K in open condition and $\overline K$ in closed condition. The switch K is closed and $\overline K$ is opened simultaneously at the instant $t = t_1$, where $t_1 > 0$. The minimum value of $t_1$ in milliseconds,
 such that there is no transient in the voltage across the 100 μF capacitor, is ____________ (Round off to 2 decimal places).
 
 ![10 Ω, the current source sin 1000t, the switch K and the 100 μF capacitor hang from the top line. The bottom line has the switch K̄ between K and the capacitor. Below it, 10 Ω and 5 V are in series across K̄](fig:q-gate2023-q54)
-', solution_md = '**Idea used:** the capacitor voltage cannot jump. There is no transient if its value at $t_1$ is already the new steady value.
+', solution_md = '**Answer: (B) 1.57.**
 
-1. **After switching:** K shorts the current source and its 10 Ω. The capacitor is in series with 10 Ω and the 5 V battery. New steady value: $v_C = 5$ V.
-2. **Before:** the capacitor is in parallel with 10 Ω and the current source. $X_C = \dfrac{1}{1000 \times 10^{-4}} = 10$ Ω.
-3. $Z = 10 \parallel -j10 = 5 - j5 = 7.07\angle-45^\circ$ Ω.
-4. $v_C = 7.07\sin(1000t - 45^\circ)$.
-5. $7.07\sin(1000t_1 - 45^\circ) = 5$ gives $\sin(\dots) = 0.707$, so $1000t_1 - 45^\circ = 45^\circ$.
-6. $1000t_1 = 90^\circ = 1.571$ rad. $t_1 = 1.57$ ms.
+### The idea
+The capacitor cannot jump. If at the moment of switching it already **has** the voltage it shall have afterwards, nothing happens: no transient. So find the new rest value, then wait for the wave to pass it.
 
-**Trap:** (A) 0.79 ms forgets the 45° lag of the capacitor voltage.
+### This question, step by step
+1. After: the capacitor rests at the battery''s **5 V**
+2. Before: $X_C = 10\ \Omega$, $10\parallel(-j10) = 7.07\angle-45°$, so $v = 7.07\sin(1000t-45°)$
+3. $= 5$: the sine is 0.707: 45°. $1000t = 90° = 1.57$ rad
+4. $t = 1.57$ ms. Option **(B)**.
 
-**Answer: 1.57 ms** (official range 1.56 to 1.58).
+### Why not the others
+- **(A) 0.79** forgets the −45°. The great trap.
+- **(C)** the second time. **(D)** no.
+
+```remember
+**No transient = old value equals new rest value.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.56, nat_max = 1.58, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '54', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -95695,36 +97863,46 @@ The maximum frequency present in the filtered signal in Hz is ______________ (Ro
 shown in the figure. Considering the change in the supply terminal voltage with loading to be negligible, the magnitude of the voltage across the terminals $V_{AB}$ in Volts is ______________ (Round off to the nearest integer).
 
 ![Each supply line has L. Between A, B and C there is a delta of R and C in series](fig:q-gate2023-q64)
-', '**Idea used:** change the delta to a star (÷ 3). Then use voltage division per phase.
+', '**Answer: (B) 415.**
 
-1. $X_C = \dfrac{1}{314.16 \times 212.21 \times 10^{-6}} = 15$ Ω. Delta: $15 - j15$ Ω.
-2. Star: $5 - j5$ Ω.
-3. Line: $X_L = 314.16 \times 0.03183 = 10$ Ω.
-4. Total per phase: $5 - j5 + j10 = 5 + j5$ Ω.
-5. $\dfrac{V_{load}}{V_{supply}} = \dfrac{|5 - j5|}{|5 + j5|} = 1$.
-6. $V_{AB} = 415$ V.
+### The idea
+Triangle into star, then a voltage divider per phase. The line''s coil and the load''s capacitor work against each other.
 
-**Remember:** the capacitor lifts the voltage exactly as much as the line lowers it.
+### This question, step by step
+1. $X_C = 15\ \Omega$: $15-j15$, as a star: $5-j5$
+2. Line: $j10$. Together $5+j5$
+3. Load over whole: $\dfrac{|5-j5|}{|5+j5|} = 1$: no change: 415 V. Option **(B)**.
 
-**Answer: 415 V** (official range 414 to 416).
+### Why not the others
+- **(A) 293**: $415/\sqrt2$. **(C)** $415\sqrt2$. **(D)** √3.
+- The trap: *there is an impedance in the way, so the voltage must fall*. Not with a capacitive load.
+
+```remember
+**Only the sizes count for the voltage**: $-j5$ and $+j5$ are equally long.
+```
 ', 'READY', 'NAT', 414, 416, 3, 'OFFICIAL_KEY', 'gate2023-q64', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A balanced delta connected load consisting of the series connection of one resistor (R = 15 Ω) and a capacitor (C = 212.21 μF) in each phase is connected to...'), stem_md = 'A balanced delta connected load consisting of the series connection of one resistor (R = 15 Ω) and a capacitor (C = 212.21 μF) in each phase is connected to three-phase, 50 Hz, 415 V supply terminals through a line having an inductance of L = 31.83 mH per phase, as
 shown in the figure. Considering the change in the supply terminal voltage with loading to be negligible, the magnitude of the voltage across the terminals $V_{AB}$ in Volts is ______________ (Round off to the nearest integer).
 
 ![Each supply line has L. Between A, B and C there is a delta of R and C in series](fig:q-gate2023-q64)
-', solution_md = '**Idea used:** change the delta to a star (÷ 3). Then use voltage division per phase.
+', solution_md = '**Answer: (B) 415.**
 
-1. $X_C = \dfrac{1}{314.16 \times 212.21 \times 10^{-6}} = 15$ Ω. Delta: $15 - j15$ Ω.
-2. Star: $5 - j5$ Ω.
-3. Line: $X_L = 314.16 \times 0.03183 = 10$ Ω.
-4. Total per phase: $5 - j5 + j10 = 5 + j5$ Ω.
-5. $\dfrac{V_{load}}{V_{supply}} = \dfrac{|5 - j5|}{|5 + j5|} = 1$.
-6. $V_{AB} = 415$ V.
+### The idea
+Triangle into star, then a voltage divider per phase. The line''s coil and the load''s capacitor work against each other.
 
-**Remember:** the capacitor lifts the voltage exactly as much as the line lowers it.
+### This question, step by step
+1. $X_C = 15\ \Omega$: $15-j15$, as a star: $5-j5$
+2. Line: $j10$. Together $5+j5$
+3. Load over whole: $\dfrac{|5-j5|}{|5+j5|} = 1$: no change: 415 V. Option **(B)**.
 
-**Answer: 415 V** (official range 414 to 416).
+### Why not the others
+- **(A) 293**: $415/\sqrt2$. **(C)** $415\sqrt2$. **(D)** √3.
+- The trap: *there is an impedance in the way, so the voltage must fall*. Not with a capacitive load.
+
+```remember
+**Only the sizes count for the voltage**: $-j5$ and $+j5$ are equally long.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 414, nat_max = 416, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '64', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -96719,27 +98897,45 @@ injections $P_1$ and $P_2$ are in pu. If $P_1 = mP_2$, where $m > 0$, and the re
     VALUES (subj, tid, 'Two passive two-port networks P and Q are connected as shown in the figure. The impedance matrix of network P is $ZP = \begin{bmatrix} 40\ Ω & 60\ Ω \\ 80\...', 'Two passive two-port networks **P** and **Q** are connected as shown in the figure. The impedance matrix of network **P** is $Z_P = \begin{bmatrix} 40\ Ω & 60\ Ω \\ 80\ Ω & 100\ Ω \end{bmatrix}$. The admittance matrix of network **Q** is $Y_Q = \begin{bmatrix} 5\ S & -2.5\ S \\ -2.5\ S & 1\ S \end{bmatrix}$. Let the ABCD matrix of the two-port network **R** in the figure be $\begin{bmatrix} α & β \\ γ & δ \end{bmatrix}$. The value of β in Ω is ________________ (rounded off to 2 decimal places).
 
 ![Network P followed by network Q in cascade. Together they form network R](fig:q-gate2024-q48)
-', '**Idea used:** cascade: multiply the ABCD matrices. Only β is asked: $\beta = A_PB_Q + B_PD_Q$.
+', '**Answer: (A) −19.80.**
 
-1. **P** from Z: $A_P = \dfrac{z_{11}}{z_{21}} = \dfrac{40}{80} = 0.5$.
-2. $B_P = \dfrac{z_{11}z_{22} - z_{12}z_{21}}{z_{21}} = \dfrac{4000 - 4800}{80} = -10$ Ω.
-3. **Q** from Y: $B_Q = -\dfrac{1}{y_{21}} = \dfrac{1}{2.5} = 0.4$ Ω. $D_Q = -\dfrac{y_{11}}{y_{21}} = \dfrac{5}{2.5} = 2$.
-4. $\beta = 0.5 \times 0.4 + (-10) \times 2 = 0.2 - 20 = -19.8$ Ω.
+### The idea
+A chain: multiply ABCD. Only β is asked: first row times second column: $A_PB_Q+B_PD_Q$. So only four numbers are needed.
 
-**Answer: −19.80 Ω** (official range −19.90 to −19.70).
+### This question, step by step
+1. P from Z: $A = \dfrac{z_{11}}{z_{21}} = 0.5$, $B = \dfrac{4000-4800}{80} = -10$
+2. Q from Y: $B = -\dfrac1{y_{21}} = 0.4$, $D = -\dfrac{y_{11}}{y_{21}} = 2$
+3. $\beta = 0.5\times0.4-10\times2 = -19.8\ \Omega$. Option **(A)**.
+
+### Why not the others
+- **(D) 20.2** loses the sign of the determinant. The great trap.
+- **(C) 0.2** only the first part. **(B)** no.
+
+```remember
+**From Z: divide all by $z_{21}$. From Y: divide by $-y_{21}$.**
+```
 ', 'READY', 'NAT', -19.9, -19.7, 3, 'OFFICIAL_KEY', 'gate2024-q48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Two passive two-port networks P and Q are connected as shown in the figure. The impedance matrix of network P is $ZP = \begin{bmatrix} 40\ Ω & 60\ Ω \\ 80\...'), stem_md = 'Two passive two-port networks **P** and **Q** are connected as shown in the figure. The impedance matrix of network **P** is $Z_P = \begin{bmatrix} 40\ Ω & 60\ Ω \\ 80\ Ω & 100\ Ω \end{bmatrix}$. The admittance matrix of network **Q** is $Y_Q = \begin{bmatrix} 5\ S & -2.5\ S \\ -2.5\ S & 1\ S \end{bmatrix}$. Let the ABCD matrix of the two-port network **R** in the figure be $\begin{bmatrix} α & β \\ γ & δ \end{bmatrix}$. The value of β in Ω is ________________ (rounded off to 2 decimal places).
 
 ![Network P followed by network Q in cascade. Together they form network R](fig:q-gate2024-q48)
-', solution_md = '**Idea used:** cascade: multiply the ABCD matrices. Only β is asked: $\beta = A_PB_Q + B_PD_Q$.
+', solution_md = '**Answer: (A) −19.80.**
 
-1. **P** from Z: $A_P = \dfrac{z_{11}}{z_{21}} = \dfrac{40}{80} = 0.5$.
-2. $B_P = \dfrac{z_{11}z_{22} - z_{12}z_{21}}{z_{21}} = \dfrac{4000 - 4800}{80} = -10$ Ω.
-3. **Q** from Y: $B_Q = -\dfrac{1}{y_{21}} = \dfrac{1}{2.5} = 0.4$ Ω. $D_Q = -\dfrac{y_{11}}{y_{21}} = \dfrac{5}{2.5} = 2$.
-4. $\beta = 0.5 \times 0.4 + (-10) \times 2 = 0.2 - 20 = -19.8$ Ω.
+### The idea
+A chain: multiply ABCD. Only β is asked: first row times second column: $A_PB_Q+B_PD_Q$. So only four numbers are needed.
 
-**Answer: −19.80 Ω** (official range −19.90 to −19.70).
+### This question, step by step
+1. P from Z: $A = \dfrac{z_{11}}{z_{21}} = 0.5$, $B = \dfrac{4000-4800}{80} = -10$
+2. Q from Y: $B = -\dfrac1{y_{21}} = 0.4$, $D = -\dfrac{y_{11}}{y_{21}} = 2$
+3. $\beta = 0.5\times0.4-10\times2 = -19.8\ \Omega$. Option **(A)**.
+
+### Why not the others
+- **(D) 20.2** loses the sign of the determinant. The great trap.
+- **(C) 0.2** only the first part. **(B)** no.
+
+```remember
+**From Z: divide all by $z_{21}$. From Y: divide by $-y_{21}$.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = -19.9, nat_max = -19.7, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '48', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -96791,30 +98987,48 @@ injections $P_1$ and $P_2$ are in pu. If $P_1 = mP_2$, where $m > 0$, and the re
 _________ (rounded off to 2 decimal places).
 
 ![From P: 4 Ω in series, 4 Ω across, 2 Ω in series, then the 125 mH coil. It is coupled (5 mH) to the 1 mH coil which has 50 μF across it](fig:q-gate2024-q49)
-', '**Idea used:** the secondary appears in the primary as $\dfrac{(\omega M)^2}{Z_2}$.
+', '**Answer: (B) 5.33.**
 
-1. Secondary: $\omega L_2 = 5000 \times 10^{-3} = 5$ Ω. $\dfrac{1}{\omega C} = \dfrac{1}{5000 \times 50 \times 10^{-6}} = 4$ Ω. $Z_2 = j5 - j4 = j1$ Ω.
-2. $\omega M = 5000 \times 0.005 = 25$ Ω. Reflected: $\dfrac{625}{j1} = -j625$ Ω.
-3. Primary coil: $\omega L_1 = 5000 \times 0.125 = 625$ Ω: $+j625$ Ω.
-4. They cancel: the coil is like a short circuit.
-5. $Z_{th} = 4 + (4 \parallel 2) = 4 + 1.33 = 5.33$ Ω.
+### The idea
+The secondary shows itself in the primary as $\dfrac{(\omega M)^2}{Z_2}$, turned over: a coil appears as a capacitor. Perhaps it cancels the primary coil?
 
-**Answer: 5.33 Ω** (official range 5.32 to 5.34).
+### This question, step by step
+1. $Z_2 = j5-j4 = j1$
+2. $\omega M = 25$: $\dfrac{625}{j1} = -j625$
+3. Primary: $+j625$. Together **zero**: a wire
+4. $4+(4\parallel2) = 5.33\ \Omega$. Option **(B)**.
+
+### Why not the others
+- **(D) 8** forgets the 2 Ω branch: as if the coil were a gap. The great trap.
+- **(C) 6**, **(A) 4** no.
+
+```remember
+**Large ugly numbers that cancel** are the examiner''s signature. $4\parallel2 = 1.33$.
+```
 ', 'READY', 'NAT', 5.32, 5.34, 3, 'OFFICIAL_KEY', 'gate2024-q49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the circuit shown in the figure, the source frequency is 5000 rad/sec. The mutual inductance between the magnetically coupled inductors is 5 mH with...'), stem_md = 'For the circuit shown in the figure, the source frequency is 5000 rad/sec. The mutual inductance between the magnetically coupled inductors is 5 mH with their self inductances being 125 mH and 1 mH. The Thevenin''s impedance, $Z_{th}$, between the terminals P and Q in Ω is
 _________ (rounded off to 2 decimal places).
 
 ![From P: 4 Ω in series, 4 Ω across, 2 Ω in series, then the 125 mH coil. It is coupled (5 mH) to the 1 mH coil which has 50 μF across it](fig:q-gate2024-q49)
-', solution_md = '**Idea used:** the secondary appears in the primary as $\dfrac{(\omega M)^2}{Z_2}$.
+', solution_md = '**Answer: (B) 5.33.**
 
-1. Secondary: $\omega L_2 = 5000 \times 10^{-3} = 5$ Ω. $\dfrac{1}{\omega C} = \dfrac{1}{5000 \times 50 \times 10^{-6}} = 4$ Ω. $Z_2 = j5 - j4 = j1$ Ω.
-2. $\omega M = 5000 \times 0.005 = 25$ Ω. Reflected: $\dfrac{625}{j1} = -j625$ Ω.
-3. Primary coil: $\omega L_1 = 5000 \times 0.125 = 625$ Ω: $+j625$ Ω.
-4. They cancel: the coil is like a short circuit.
-5. $Z_{th} = 4 + (4 \parallel 2) = 4 + 1.33 = 5.33$ Ω.
+### The idea
+The secondary shows itself in the primary as $\dfrac{(\omega M)^2}{Z_2}$, turned over: a coil appears as a capacitor. Perhaps it cancels the primary coil?
 
-**Answer: 5.33 Ω** (official range 5.32 to 5.34).
+### This question, step by step
+1. $Z_2 = j5-j4 = j1$
+2. $\omega M = 25$: $\dfrac{625}{j1} = -j625$
+3. Primary: $+j625$. Together **zero**: a wire
+4. $4+(4\parallel2) = 5.33\ \Omega$. Option **(B)**.
+
+### Why not the others
+- **(D) 8** forgets the 2 Ω branch: as if the coil were a gap. The great trap.
+- **(C) 6**, **(A) 4** no.
+
+```remember
+**Large ugly numbers that cancel** are the examiner''s signature. $4\parallel2 = 1.33$.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 5.32, nat_max = 5.34, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '49', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -98512,20 +100726,22 @@ positive and $R$ is the radial distance) and $\rho = 0$ for $R > a$?
 ![A variable resistor R in series, a capacitor C across the output. The input is a square wave between −1 V and 1 V](fig:q-gate2025-q39)
 
 ![Four output sketches. A: a triangle wave between −1 V and 1 V. B: a square wave between −1 V and 1 V. C: a small triangle wave around 0 V, much smaller than ±1 V. D: thin spikes to 1 V and −1 V that die out](fig:q-gate2025-q39-2)
-', '**Idea used:** an RC circuit with the output across $C$ is a low-pass filter. When the time constant $\tau = RC$ is much longer than the period of the input, the capacitor has no time to charge. The circuit then works as an **integrator**, and its output is small.
+', '**Answer: (C) Figure (C).**
 
-1. $R$ and $C$ are very large, so $\tau = RC$ is very large.
-2. The frequency is very high, so the period $T$ is very small. Therefore $T \ll \tau$.
-3. In one half period the capacitor voltage changes only a little, so almost the whole input stays across $R$: $i \approx \dfrac{V_{in}}{R}$, a constant $\pm\dfrac{1}{R}$.
-4. A constant current makes the capacitor voltage change along a **straight line**: up in one half, down in the other. That is a triangle wave.
-5. The size of the change in one half period is about $\dfrac{1}{RC} \times \dfrac{T}{2}$ volts, which is much smaller than 1 V.
-6. The average of the input is 0, so the small triangle sits around 0 V.
+### The idea
+A very large tank with a very thin pipe. The pressure changes its direction very quickly. Before the level can rise a little, it must already sink again. So the level only **trembles** a bit around zero: small, straight up, straight down.
 
-**Quick check with numbers:** $RC = 1$ s and $T = 0.01$ s give a change of $1 \times 0.005 = 0.005$ V. Very small.
+### This question
+Small triangle. Option **(C)**.
 
-**Trap:** (A) has the right shape but the wrong size: it would need the capacitor to charge right up to ±1 V, and then the curve would be a bent exponential, not a straight line. (D) is the output across $R$ in a high-pass circuit with a small $RC$. (B) is what you get when $RC$ is very small.
+### Why not the others
+- **(A)** a triangle of full height: the shape is right, the size is wrong. The great trap.
+- **(B)** a square: with **small** RC.
+- **(D)** spikes: output on the **resistor**, a differentiator.
 
-**Answer: (C).**
+```remember
+**RC ≫ T: integrator, small triangle on C. RC ≪ T: C follows, spikes on R.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2025-q39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit, shown below, if the values of $R$ and $C$ are very large, the form of the output voltage for a very high frequency square wave input, is...'), stem_md = 'In the circuit, shown below, if the values of $R$ and $C$ are very large, the form of the output voltage for a very high frequency square wave input, is best represented by
@@ -98533,20 +100749,22 @@ positive and $R$ is the radial distance) and $\rho = 0$ for $R > a$?
 ![A variable resistor R in series, a capacitor C across the output. The input is a square wave between −1 V and 1 V](fig:q-gate2025-q39)
 
 ![Four output sketches. A: a triangle wave between −1 V and 1 V. B: a square wave between −1 V and 1 V. C: a small triangle wave around 0 V, much smaller than ±1 V. D: thin spikes to 1 V and −1 V that die out](fig:q-gate2025-q39-2)
-', solution_md = '**Idea used:** an RC circuit with the output across $C$ is a low-pass filter. When the time constant $\tau = RC$ is much longer than the period of the input, the capacitor has no time to charge. The circuit then works as an **integrator**, and its output is small.
+', solution_md = '**Answer: (C) Figure (C).**
 
-1. $R$ and $C$ are very large, so $\tau = RC$ is very large.
-2. The frequency is very high, so the period $T$ is very small. Therefore $T \ll \tau$.
-3. In one half period the capacitor voltage changes only a little, so almost the whole input stays across $R$: $i \approx \dfrac{V_{in}}{R}$, a constant $\pm\dfrac{1}{R}$.
-4. A constant current makes the capacitor voltage change along a **straight line**: up in one half, down in the other. That is a triangle wave.
-5. The size of the change in one half period is about $\dfrac{1}{RC} \times \dfrac{T}{2}$ volts, which is much smaller than 1 V.
-6. The average of the input is 0, so the small triangle sits around 0 V.
+### The idea
+A very large tank with a very thin pipe. The pressure changes its direction very quickly. Before the level can rise a little, it must already sink again. So the level only **trembles** a bit around zero: small, straight up, straight down.
 
-**Quick check with numbers:** $RC = 1$ s and $T = 0.01$ s give a change of $1 \times 0.005 = 0.005$ V. Very small.
+### This question
+Small triangle. Option **(C)**.
 
-**Trap:** (A) has the right shape but the wrong size: it would need the capacitor to charge right up to ±1 V, and then the curve would be a bent exponential, not a straight line. (D) is the output across $R$ in a high-pass circuit with a small $RC$. (B) is what you get when $RC$ is very small.
+### Why not the others
+- **(A)** a triangle of full height: the shape is right, the size is wrong. The great trap.
+- **(B)** a square: with **small** RC.
+- **(D)** spikes: output on the **resistor**, a differentiator.
 
-**Answer: (C).**
+```remember
+**RC ≫ T: integrator, small triangle on C. RC ≪ T: C follows, spikes on R.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '39', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -99259,43 +101477,43 @@ Only Fig. (ii) shows all of this. In Fig. (iv) the first part of the deceleratin
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Consider two coupled circuits, having self-inductances $L1$ and $L2$, that carry non-zero currents $I1$ and $I2$, respectively. The mutual inductance...', 'Consider two coupled circuits, having self-inductances $L_1$ and $L_2$, that carry non-zero currents $I_1$ and $I_2$, respectively. The mutual inductance between the circuits is $M$ with unity coupling coefficient. The stored magnetic energy of the coupled circuits is minimum at which of the following value(s) of $\dfrac{I_1}{I_2}$?
-', '**Idea used:** the stored energy is $W = \dfrac{1}{2}L_1I_1^2 + \dfrac{1}{2}L_2I_2^2 + MI_1I_2$. Energy can never be negative, so the lowest possible value is zero. With unity coupling, $M^2 = L_1L_2$, and $W$ becomes a perfect square.
+', '**Answer: (A, D) $-\dfrac{M}{L_1}$ and $-\dfrac{L_2}{M}$.**
 
-1. Put $M = \sqrt{L_1L_2}$:
-   $W = \dfrac{1}{2}\left(\sqrt{L_1}\,I_1 + \sqrt{L_2}\,I_2\right)^2$.
-2. The minimum is $W = 0$, when $\sqrt{L_1}\,I_1 = -\sqrt{L_2}\,I_2$.
-3. So $\dfrac{I_1}{I_2} = -\sqrt{\dfrac{L_2}{L_1}}$.
-4. Check (A): $\dfrac{M}{L_1} = \dfrac{\sqrt{L_1L_2}}{L_1} = \sqrt{\dfrac{L_2}{L_1}}$. Right.
-5. Check (D): $\dfrac{L_2}{M} = \dfrac{L_2}{\sqrt{L_1L_2}} = \sqrt{\dfrac{L_2}{L_1}}$. Right.
-6. (B) and (C) both give $-\sqrt{\dfrac{L_1}{L_2}}$, the inverse. Wrong.
+### The idea
+Energy can never be below zero. With perfect coupling it can reach zero: when the two currents make fluxes that kill each other.
 
-**Quick check with numbers:** $L_1 = 4$, $L_2 = 1$, $M = 2$. (A): $-2/4 = -0.5$. (D): $-1/2 = -0.5$. With $I_1 = -0.5$, $I_2 = 1$: $W = 0.5 + 0.5 - 1 = 0$. Right.
+### This question, step by step
+1. $W = \tfrac12L_1I_1^2+\tfrac12L_2I_2^2+MI_1I_2$
+2. Perfect: $M = \sqrt{L_1L_2}$: $W = \tfrac12(\sqrt{L_1}I_1+\sqrt{L_2}I_2)^2$
+3. Zero: $\dfrac{I_1}{I_2} = -\sqrt{\dfrac{L_2}{L_1}}$
+4. Same as $-\dfrac{M}{L_1}$ and as $-\dfrac{L_2}{M}$. Options **(A)** and **(D)**.
 
-**Meaning:** the two currents make equal and opposite fluxes, and with perfect coupling they cancel completely.
+### Why not the others
+**(B)**, **(C)** are the same value upside down. The great trap: and to tick only one of the two right ones.
 
-**Trap:** the two right options look different, but with $k = 1$ they are the same number, because $M^2 = L_1L_2$.
-
-**Answer: (A) and (D).**
+```remember
+**$M^2 = L_1L_2$ → $\dfrac{M}{L_1} = \dfrac{L_2}{M}$.** Two dresses, one value.
+```
 ', 'READY', 'MSQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2025-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider two coupled circuits, having self-inductances $L1$ and $L2$, that carry non-zero currents $I1$ and $I2$, respectively. The mutual inductance...'), stem_md = 'Consider two coupled circuits, having self-inductances $L_1$ and $L_2$, that carry non-zero currents $I_1$ and $I_2$, respectively. The mutual inductance between the circuits is $M$ with unity coupling coefficient. The stored magnetic energy of the coupled circuits is minimum at which of the following value(s) of $\dfrac{I_1}{I_2}$?
-', solution_md = '**Idea used:** the stored energy is $W = \dfrac{1}{2}L_1I_1^2 + \dfrac{1}{2}L_2I_2^2 + MI_1I_2$. Energy can never be negative, so the lowest possible value is zero. With unity coupling, $M^2 = L_1L_2$, and $W$ becomes a perfect square.
+', solution_md = '**Answer: (A, D) $-\dfrac{M}{L_1}$ and $-\dfrac{L_2}{M}$.**
 
-1. Put $M = \sqrt{L_1L_2}$:
-   $W = \dfrac{1}{2}\left(\sqrt{L_1}\,I_1 + \sqrt{L_2}\,I_2\right)^2$.
-2. The minimum is $W = 0$, when $\sqrt{L_1}\,I_1 = -\sqrt{L_2}\,I_2$.
-3. So $\dfrac{I_1}{I_2} = -\sqrt{\dfrac{L_2}{L_1}}$.
-4. Check (A): $\dfrac{M}{L_1} = \dfrac{\sqrt{L_1L_2}}{L_1} = \sqrt{\dfrac{L_2}{L_1}}$. Right.
-5. Check (D): $\dfrac{L_2}{M} = \dfrac{L_2}{\sqrt{L_1L_2}} = \sqrt{\dfrac{L_2}{L_1}}$. Right.
-6. (B) and (C) both give $-\sqrt{\dfrac{L_1}{L_2}}$, the inverse. Wrong.
+### The idea
+Energy can never be below zero. With perfect coupling it can reach zero: when the two currents make fluxes that kill each other.
 
-**Quick check with numbers:** $L_1 = 4$, $L_2 = 1$, $M = 2$. (A): $-2/4 = -0.5$. (D): $-1/2 = -0.5$. With $I_1 = -0.5$, $I_2 = 1$: $W = 0.5 + 0.5 - 1 = 0$. Right.
+### This question, step by step
+1. $W = \tfrac12L_1I_1^2+\tfrac12L_2I_2^2+MI_1I_2$
+2. Perfect: $M = \sqrt{L_1L_2}$: $W = \tfrac12(\sqrt{L_1}I_1+\sqrt{L_2}I_2)^2$
+3. Zero: $\dfrac{I_1}{I_2} = -\sqrt{\dfrac{L_2}{L_1}}$
+4. Same as $-\dfrac{M}{L_1}$ and as $-\dfrac{L_2}{M}$. Options **(A)** and **(D)**.
 
-**Meaning:** the two currents make equal and opposite fluxes, and with perfect coupling they cancel completely.
+### Why not the others
+**(B)**, **(C)** are the same value upside down. The great trap: and to tick only one of the two right ones.
 
-**Trap:** the two right options look different, but with $k = 1$ they are the same number, because $M^2 = L_1L_2$.
-
-**Answer: (A) and (D).**
+```remember
+**$M^2 = L_1L_2$ → $\dfrac{M}{L_1} = \dfrac{L_2}{M}$.** Two dresses, one value.
+```
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '52', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -99444,63 +101662,45 @@ Call the voltage at the + input of op-amp 1 $V_1$ and at the + input of op-amp 2
     VALUES (subj, tid, 'The switch (S) closes at $t = 0$ sec. The time, in sec, the capacitor takes to charge to 50 V is (round off to one decimal place).', 'The switch (S) closes at $t = 0$ sec. The time, in sec, the capacitor takes to charge to 50 V is _____ (round off to one decimal place).
 
 ![A 100 V source (+ on top) feeds a 5 F capacitor to the top node, and a 2 Ω resistor joins the bottom of the source to the bottom node. Between the top and bottom nodes are the switch S, a 25 Ω resistor and a 3 A current source pointing up](fig:q-gate2025-q57)
-', '**Idea used:** find the capacitor voltage just before the switch closes, its final value, and the time constant. Then use $v(t) = v_{final} + (v_{start} - v_{final})e^{-t/\tau}$.
+', '**Answer: (C) 4.1.**
 
-**Before $t = 0$ (switch open, steady state)**
+### The idea
+Begin, end, speed again. The capacitor starts with some charge, and that must be found first.
 
-1. In DC steady state no current flows through the capacitor.
-2. All 3 A of the current source goes down through 25 Ω: $3 \times 25 = 75$ V, with + at the top node.
-3. No current means no drop in 2 Ω. Go round the left loop: $v_C = 100 - 75 = 25$ V (+ on the source side).
+### This question, step by step
+1. Before: 3 A through 25 Ω: 75 V. No current in the 2 Ω, so the capacitor has $100-75 = 25$ V
+2. After: the switch shorts 25 Ω and 3 A. The capacitor goes to 100 V with $\tau = 2\times5 = 10$ s
+3. $50 = 100-75e^{-t/10}\Rightarrow t = 10\ln1.5 = 4.05$ s. Option **(C)**.
 
-**After $t = 0$ (switch closed)**
+### Why not the others
+- **(D) 6.9** $= 10\ln2$: starts from zero. The great trap.
+- **(A) 2.9** $= 10\ln\frac43$. **(B)** a slip.
 
-4. The switch joins the top node to the bottom node. The 25 Ω and 3 A are shorted and have no effect on the left loop.
-5. The left loop is now 100 V, 2 Ω and 5 F: $\tau = 2 \times 5 = 10$ s.
-6. Final value: 100 V. Start: 25 V.
-7. $v_C(t) = 100 - 75e^{-t/10}$.
-
-**Time to reach 50 V**
-
-8. $50 = 100 - 75e^{-t/10}$.
-9. $75e^{-t/10} = 50$, so $e^{t/10} = \dfrac{75}{50} = 1.5$.
-10. $t = 10 \ln 1.5 = 10 \times 0.405 = 4.05$ s $\approx 4.1$ s.
-
-**Trap:** starting from 0 V gives $10\ln 2 = 6.9$ s, which is wrong. The capacitor already has 25 V.
-
-**Without a calculator:** $\ln 1.5 = \ln 3 - \ln 2 = 1.099 - 0.693 = 0.406$. (The official key accepts 4.0 to 4.2.)
-
-**Answer: about 4.1 s, option (C).**
+```remember
+$t = \tau\ln\dfrac{\text{way still to go at the start}}{\text{way still to go at the end}} = 10\ln\dfrac{75}{50}$.
+```
 ', 'READY', 'NAT', 4.0, 4.2, 2, 'OFFICIAL_KEY', 'gate2025-q57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The switch (S) closes at $t = 0$ sec. The time, in sec, the capacitor takes to charge to 50 V is (round off to one decimal place).'), stem_md = 'The switch (S) closes at $t = 0$ sec. The time, in sec, the capacitor takes to charge to 50 V is _____ (round off to one decimal place).
 
 ![A 100 V source (+ on top) feeds a 5 F capacitor to the top node, and a 2 Ω resistor joins the bottom of the source to the bottom node. Between the top and bottom nodes are the switch S, a 25 Ω resistor and a 3 A current source pointing up](fig:q-gate2025-q57)
-', solution_md = '**Idea used:** find the capacitor voltage just before the switch closes, its final value, and the time constant. Then use $v(t) = v_{final} + (v_{start} - v_{final})e^{-t/\tau}$.
+', solution_md = '**Answer: (C) 4.1.**
 
-**Before $t = 0$ (switch open, steady state)**
+### The idea
+Begin, end, speed again. The capacitor starts with some charge, and that must be found first.
 
-1. In DC steady state no current flows through the capacitor.
-2. All 3 A of the current source goes down through 25 Ω: $3 \times 25 = 75$ V, with + at the top node.
-3. No current means no drop in 2 Ω. Go round the left loop: $v_C = 100 - 75 = 25$ V (+ on the source side).
+### This question, step by step
+1. Before: 3 A through 25 Ω: 75 V. No current in the 2 Ω, so the capacitor has $100-75 = 25$ V
+2. After: the switch shorts 25 Ω and 3 A. The capacitor goes to 100 V with $\tau = 2\times5 = 10$ s
+3. $50 = 100-75e^{-t/10}\Rightarrow t = 10\ln1.5 = 4.05$ s. Option **(C)**.
 
-**After $t = 0$ (switch closed)**
+### Why not the others
+- **(D) 6.9** $= 10\ln2$: starts from zero. The great trap.
+- **(A) 2.9** $= 10\ln\frac43$. **(B)** a slip.
 
-4. The switch joins the top node to the bottom node. The 25 Ω and 3 A are shorted and have no effect on the left loop.
-5. The left loop is now 100 V, 2 Ω and 5 F: $\tau = 2 \times 5 = 10$ s.
-6. Final value: 100 V. Start: 25 V.
-7. $v_C(t) = 100 - 75e^{-t/10}$.
-
-**Time to reach 50 V**
-
-8. $50 = 100 - 75e^{-t/10}$.
-9. $75e^{-t/10} = 50$, so $e^{t/10} = \dfrac{75}{50} = 1.5$.
-10. $t = 10 \ln 1.5 = 10 \times 0.405 = 4.05$ s $\approx 4.1$ s.
-
-**Trap:** starting from 0 V gives $10\ln 2 = 6.9$ s, which is wrong. The capacitor already has 25 V.
-
-**Without a calculator:** $\ln 1.5 = \ln 3 - \ln 2 = 1.099 - 0.693 = 0.406$. (The official key accepts 4.0 to 4.2.)
-
-**Answer: about 4.1 s, option (C).**
+```remember
+$t = \tau\ln\dfrac{\text{way still to go at the start}}{\text{way still to go at the end}} = 10\ln\dfrac{75}{50}$.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 4.0, nat_max = 4.2, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '57', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -101632,31 +103832,23 @@ Average power = $V_{rms}I_{rms}\cos\theta = \frac{V_mI_m}{2}\cos\theta$. Power s
 ![A 10 V source in series with 25 kΩ feeds the top node. From the top node to the bottom there are a 10 µF capacitor, a step current source pointing up (0 to 1 mA at t = 0) and a 100 kΩ resistor](fig:q-gate2026-q43)
 
 The voltage across the capacitor at time instants (in seconds) $t = 0^+$, $t = 0.50$, and $t = \infty$, respectively, is:
-', '**Idea used:** a capacitor voltage cannot jump. Find the value before the step, the final value and the time constant, then use $v(t) = v_\infty + (v_0 - v_\infty)e^{-t/\tau}$.
+', '**Answer: (B) 8.00 V, 26.36 V, 28.00 V.**
 
-**At $t = 0^+$**
+### The idea
+The capacitor cannot jump, then climbs, and never goes beyond its end value. So the three numbers must **rise**, in this order.
 
-1. Before the step only the 10 V source works. The capacitor is open in DC.
-2. Voltage divider: $v = 10 \times \dfrac{100}{25 + 100} = 8$ V.
-3. No jump, so $v(0^+) = 8$ V.
+### This question, step by step
+1. Start: divider: $10\times\dfrac{100}{125} = 8$ V
+2. End: $8+1\text{ mA}\times(25\parallel100 = 20\text{ k}) = 28$ V
+3. $\tau = 20\text{ k}\times10\ \mu\text{F} = 0.2$ s. At 0.5 s: $28-20e^{-2.5} = 26.36$ V. Option **(B)**.
 
-**At $t = \infty$**
+### Why not the others
+- **(A)**, **(D)** go to 28 and back to 26.36. First order never does that.
+- **(C)** starts at 10 V: forgets the divider. The near trap.
 
-4. The capacitor is open again. The two resistors seen from the node: $25 \parallel 100 = \dfrac{2500}{125} = 20$ kΩ.
-5. The 1 mA source adds $1 \text{ mA} \times 20 \text{ k}\Omega = 20$ V.
-6. $v_\infty = 8 + 20 = 28$ V.
-
-**At $t = 0.5$ s**
-
-7. $\tau = 20 \text{ k}\Omega \times 10\ \mu\text{F} = 0.2$ s.
-8. $\dfrac{t}{\tau} = \dfrac{0.5}{0.2} = 2.5$.
-9. $v = 28 + (8 - 28)e^{-2.5} = 28 - 20 \times 0.0821 = 28 - 1.64 = 26.36$ V.
-
-**Without a calculator:** the start is 8 V, so (C) and (D) are out. The voltage rises steadily to its final value, so the value at 0.5 s must be smaller than the final value. This leaves (B).
-
-**Trap:** 10 V is the source voltage, not the capacitor voltage. The 100 kΩ load pulls it down to 8 V.
-
-**Answer: (B).**
+```remember
+**One capacitor: no overshoot.** With the start value alone the choice is done.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2026-q43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The electrical network shown has an independent voltage source (10 V) and a current source (1 u(t) mA). The voltage across the capacitor at time instants...'), stem_md = 'The electrical network shown has an independent voltage source (10 V) and a current source (1 u(t) mA).
@@ -101664,31 +103856,23 @@ The voltage across the capacitor at time instants (in seconds) $t = 0^+$, $t = 0
 ![A 10 V source in series with 25 kΩ feeds the top node. From the top node to the bottom there are a 10 µF capacitor, a step current source pointing up (0 to 1 mA at t = 0) and a 100 kΩ resistor](fig:q-gate2026-q43)
 
 The voltage across the capacitor at time instants (in seconds) $t = 0^+$, $t = 0.50$, and $t = \infty$, respectively, is:
-', solution_md = '**Idea used:** a capacitor voltage cannot jump. Find the value before the step, the final value and the time constant, then use $v(t) = v_\infty + (v_0 - v_\infty)e^{-t/\tau}$.
+', solution_md = '**Answer: (B) 8.00 V, 26.36 V, 28.00 V.**
 
-**At $t = 0^+$**
+### The idea
+The capacitor cannot jump, then climbs, and never goes beyond its end value. So the three numbers must **rise**, in this order.
 
-1. Before the step only the 10 V source works. The capacitor is open in DC.
-2. Voltage divider: $v = 10 \times \dfrac{100}{25 + 100} = 8$ V.
-3. No jump, so $v(0^+) = 8$ V.
+### This question, step by step
+1. Start: divider: $10\times\dfrac{100}{125} = 8$ V
+2. End: $8+1\text{ mA}\times(25\parallel100 = 20\text{ k}) = 28$ V
+3. $\tau = 20\text{ k}\times10\ \mu\text{F} = 0.2$ s. At 0.5 s: $28-20e^{-2.5} = 26.36$ V. Option **(B)**.
 
-**At $t = \infty$**
+### Why not the others
+- **(A)**, **(D)** go to 28 and back to 26.36. First order never does that.
+- **(C)** starts at 10 V: forgets the divider. The near trap.
 
-4. The capacitor is open again. The two resistors seen from the node: $25 \parallel 100 = \dfrac{2500}{125} = 20$ kΩ.
-5. The 1 mA source adds $1 \text{ mA} \times 20 \text{ k}\Omega = 20$ V.
-6. $v_\infty = 8 + 20 = 28$ V.
-
-**At $t = 0.5$ s**
-
-7. $\tau = 20 \text{ k}\Omega \times 10\ \mu\text{F} = 0.2$ s.
-8. $\dfrac{t}{\tau} = \dfrac{0.5}{0.2} = 2.5$.
-9. $v = 28 + (8 - 28)e^{-2.5} = 28 - 20 \times 0.0821 = 28 - 1.64 = 26.36$ V.
-
-**Without a calculator:** the start is 8 V, so (C) and (D) are out. The voltage rises steadily to its final value, so the value at 0.5 s must be smaller than the final value. This leaves (B).
-
-**Trap:** 10 V is the source voltage, not the capacitor voltage. The 100 kΩ load pulls it down to 8 V.
-
-**Answer: (B).**
+```remember
+**One capacitor: no overshoot.** With the start value alone the choice is done.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2026-q43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '43', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -101756,29 +103940,23 @@ The voltage across the capacitor at time instants (in seconds) $t = 0^+$, $t = 0
 ![Figure (a): a box marked Electrical Network with terminals X (+) and Y (−); the current i_t flows into the network at X. Figure (b): a current source I_N pointing up in parallel with R_N, with terminals X (+) and Y (−)](fig:q-gate2026-q44)
 
 The correct choice for the parameters ($I_N$, $R_N$) of the Norton equivalent circuit shown in Figure (b) is:
-', '**Idea used:** a linear network has a straight-line $v$-$i$ relation. In Figure (a) the current $i_t$ goes **into** the network, so $v_t = V_{oc} + i_tR_N$. The slope gives $R_N$ and the voltage at zero current gives $V_{oc}$.
+', '**Answer: (C) $I_N$ = 2.0 A, $R_N$ = 12.0 Ω.**
 
-1. Slope from the first two rows: $R_N = \dfrac{30 - 18}{0.5 - (-0.5)} = \dfrac{12}{1} = 12\ \Omega$.
-2. Open-circuit voltage, from the second row: $30 = V_{oc} + 0.5 \times 12$.
-3. $V_{oc} = 30 - 6 = 24$ V.
-4. Norton current: $I_N = \dfrac{V_{oc}}{R_N} = \dfrac{24}{12} = 2$ A.
+### The idea
+A linear box has a straight line between voltage and current. The slope is the resistance. The height at current zero is the open voltage.
 
-**Quick check with the third row:** $24 + 1 \times 12 = 36$ V. Right.
+### This question, step by step
+1. From −0.5 to 0.5 A (1 A more) the voltage climbs 12 V: $R = 12\ \Omega$
+2. Zero lies in the middle: $V_{oc} = \dfrac{18+30}{2} = 24$ V
+3. $I_N = \dfrac{24}{12} = 2$ A. Option **(C)**.
 
-**Without a calculator:** the current $0$ is halfway between $-0.5$ and $+0.5$, so $V_{oc}$ is halfway between 18 and 30: 24 V. Only (C) has $I_NR_N = 24$ V.
+### Why not the others
+- **(D)** takes the 24 of the voltage for ohms. The great trap.
+- **(B)** has the two numbers exchanged. **(A)** no.
 
-| Option | $I_NR_N$ |
-|---|---|
-| A | 72 V |
-| B | 24 V, but $R_N$ = 2 Ω gives the wrong slope |
-| C | 24 V |
-| D | 48 V |
-
-So (B) also has 24 V; the slope of 12 Ω removes it.
-
-**Trap:** watch the direction of $i_t$. It enters the network, so the voltage **rises** with $i_t$.
-
-**Answer: (C).**
+```remember
+**Slope = R. Voltage at zero current = $V_{oc}$.** Third row as a check: $24+12 = 36$ ✓. Current here goes **in**, so the voltage climbs with it.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2026-q44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The terminal voltage and current of a linear electrical network shown in Figure (a) are given in the table. | Terminal voltage ($vt$) | Terminal current...'), stem_md = 'The terminal voltage and current of a linear electrical network shown in Figure (a) are given in the table.
@@ -101792,29 +103970,23 @@ So (B) also has 24 V; the slope of 12 Ω removes it.
 ![Figure (a): a box marked Electrical Network with terminals X (+) and Y (−); the current i_t flows into the network at X. Figure (b): a current source I_N pointing up in parallel with R_N, with terminals X (+) and Y (−)](fig:q-gate2026-q44)
 
 The correct choice for the parameters ($I_N$, $R_N$) of the Norton equivalent circuit shown in Figure (b) is:
-', solution_md = '**Idea used:** a linear network has a straight-line $v$-$i$ relation. In Figure (a) the current $i_t$ goes **into** the network, so $v_t = V_{oc} + i_tR_N$. The slope gives $R_N$ and the voltage at zero current gives $V_{oc}$.
+', solution_md = '**Answer: (C) $I_N$ = 2.0 A, $R_N$ = 12.0 Ω.**
 
-1. Slope from the first two rows: $R_N = \dfrac{30 - 18}{0.5 - (-0.5)} = \dfrac{12}{1} = 12\ \Omega$.
-2. Open-circuit voltage, from the second row: $30 = V_{oc} + 0.5 \times 12$.
-3. $V_{oc} = 30 - 6 = 24$ V.
-4. Norton current: $I_N = \dfrac{V_{oc}}{R_N} = \dfrac{24}{12} = 2$ A.
+### The idea
+A linear box has a straight line between voltage and current. The slope is the resistance. The height at current zero is the open voltage.
 
-**Quick check with the third row:** $24 + 1 \times 12 = 36$ V. Right.
+### This question, step by step
+1. From −0.5 to 0.5 A (1 A more) the voltage climbs 12 V: $R = 12\ \Omega$
+2. Zero lies in the middle: $V_{oc} = \dfrac{18+30}{2} = 24$ V
+3. $I_N = \dfrac{24}{12} = 2$ A. Option **(C)**.
 
-**Without a calculator:** the current $0$ is halfway between $-0.5$ and $+0.5$, so $V_{oc}$ is halfway between 18 and 30: 24 V. Only (C) has $I_NR_N = 24$ V.
+### Why not the others
+- **(D)** takes the 24 of the voltage for ohms. The great trap.
+- **(B)** has the two numbers exchanged. **(A)** no.
 
-| Option | $I_NR_N$ |
-|---|---|
-| A | 72 V |
-| B | 24 V, but $R_N$ = 2 Ω gives the wrong slope |
-| C | 24 V |
-| D | 48 V |
-
-So (B) also has 24 V; the slope of 12 Ω removes it.
-
-**Trap:** watch the direction of $i_t$. It enters the network, so the voltage **rises** with $i_t$.
-
-**Answer: (C).**
+```remember
+**Slope = R. Voltage at zero current = $V_{oc}$.** Third row as a check: $24+12 = 36$ ✓. Current here goes **in**, so the voltage climbs with it.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2026-q44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '44', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -102714,43 +104886,43 @@ Neglecting rotational losses, the actual per phase rotor winding resistance is _
     VALUES (subj, tid, 'Consider the two-port network shown. For maximum power transfer to the resistive load ($RL$), the value of $RL$ should be Ω (Round off to two decimal places)', 'Consider the two-port network shown. For maximum power transfer to the resistive load ($R_L$), the value of $R_L$ should be __________ Ω *(Round off to two decimal places)*
 
 ![A 10 V source at port 1. The two-port network is a π network: 5 Ω across port 1, 10 Ω in series, 4 Ω across port 2. The load R_L is at port 2](fig:q-gate2026-q60)
-', '**Idea used:** maximum power goes to $R_L$ when $R_L$ equals the Thevenin resistance seen from its terminals, with the independent sources switched off.
+', '**Answer: (B) 2.86.**
 
-1. Switch off the 10 V source: a voltage source becomes a short circuit.
-2. The 5 Ω resistor is directly across this short, so it has no effect.
-3. The left end of the 10 Ω resistor is now joined to the bottom wire.
-4. From the load terminals: 10 Ω in parallel with 4 Ω.
-5. $R_{th} = \dfrac{10 \times 4}{10 + 4} = \dfrac{40}{14} = 2.857\ \Omega$.
-6. So $R_L = 2.86\ \Omega$.
+### The idea
+Look back from the load with the source asleep. A voltage source asleep is a wire: it shorts the 5 Ω that lies across it.
 
-**Quick check:** the parallel value must be less than the smaller resistor (4 Ω). It is.
+### This question, step by step
+1. 5 Ω: gone
+2. 10 Ω and 4 Ω side by side: $\dfrac{40}{14} = 2.86\ \Omega$. Option **(B)**.
 
-**Trap:** (C) comes from adding 5 Ω to 10 Ω: $15 \parallel 4 = 3.16$. The ideal source shorts the 5 Ω, so it must be left out.
+### Why not the others
+- **(C) 3.16** $= 15\parallel4$: keeps the 5 Ω. The great trap.
+- **(D) 14** in series. **(A) 4** only the nearest.
 
-**Without a calculator:** $\dfrac{40}{14} = \dfrac{20}{7} = 2.857$ (remember $1/7 = 0.1429$).
-
-**Answer: 2.86 Ω, option (B).**
+```remember
+**Resistor across an ideal voltage source: strike it out**, awake or asleep. Must be below 4.
+```
 ', 'READY', 'NAT', 2.81, 2.91, 1, 'OFFICIAL_KEY', 'gate2026-q60', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider the two-port network shown. For maximum power transfer to the resistive load ($RL$), the value of $RL$ should be Ω (Round off to two decimal places)'), stem_md = 'Consider the two-port network shown. For maximum power transfer to the resistive load ($R_L$), the value of $R_L$ should be __________ Ω *(Round off to two decimal places)*
 
 ![A 10 V source at port 1. The two-port network is a π network: 5 Ω across port 1, 10 Ω in series, 4 Ω across port 2. The load R_L is at port 2](fig:q-gate2026-q60)
-', solution_md = '**Idea used:** maximum power goes to $R_L$ when $R_L$ equals the Thevenin resistance seen from its terminals, with the independent sources switched off.
+', solution_md = '**Answer: (B) 2.86.**
 
-1. Switch off the 10 V source: a voltage source becomes a short circuit.
-2. The 5 Ω resistor is directly across this short, so it has no effect.
-3. The left end of the 10 Ω resistor is now joined to the bottom wire.
-4. From the load terminals: 10 Ω in parallel with 4 Ω.
-5. $R_{th} = \dfrac{10 \times 4}{10 + 4} = \dfrac{40}{14} = 2.857\ \Omega$.
-6. So $R_L = 2.86\ \Omega$.
+### The idea
+Look back from the load with the source asleep. A voltage source asleep is a wire: it shorts the 5 Ω that lies across it.
 
-**Quick check:** the parallel value must be less than the smaller resistor (4 Ω). It is.
+### This question, step by step
+1. 5 Ω: gone
+2. 10 Ω and 4 Ω side by side: $\dfrac{40}{14} = 2.86\ \Omega$. Option **(B)**.
 
-**Trap:** (C) comes from adding 5 Ω to 10 Ω: $15 \parallel 4 = 3.16$. The ideal source shorts the 5 Ω, so it must be left out.
+### Why not the others
+- **(C) 3.16** $= 15\parallel4$: keeps the 5 Ω. The great trap.
+- **(D) 14** in series. **(A) 4** only the nearest.
 
-**Without a calculator:** $\dfrac{40}{14} = \dfrac{20}{7} = 2.857$ (remember $1/7 = 0.1429$).
-
-**Answer: 2.86 Ω, option (B).**
+```remember
+**Resistor across an ideal voltage source: strike it out**, awake or asleep. Must be below 4.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 2.81, nat_max = 2.91, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2026-q60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '60', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
