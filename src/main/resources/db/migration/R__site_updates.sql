@@ -896,6 +896,7 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-28-half-done-sets', 3, 'pr', 'Site PR #98', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/98'),
   ('2026-12-28-mock-experiment', 1, 'page', 'Mocks', '', '/tests'),
   ('2026-12-28-mock-experiment', 2, 'pr', 'Content PR #171', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/171'),
+  ('2026-12-28-mock-experiment', 3, 'pr', 'Site PR #102', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/102'),
   ('2026-12-28-mock-pdf', 1, 'page', 'Mocks', '', '/tests'),
   ('2026-12-28-mock-pdf', 2, 'pr', 'Site PR #96', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/96'),
   ('2026-12-28-mock-review-levels', 1, 'page', 'Mistakes', '', '/mistakes'),
