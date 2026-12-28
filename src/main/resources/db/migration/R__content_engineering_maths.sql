@@ -10164,25 +10164,43 @@ $f(-2) = 128$; $f(-3) = 118$; $f(3) = 28$. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The maximum value attained by the function $f(x) = x(x-1)(x-2)$ in the interval $[1, 2]$ is .', 'The maximum value attained by the function $f(x) = x(x-1)(x-2)$ in the interval $[1, 2]$ is ______.
-', '**Idea:** on a closed interval, the largest value is at an end point or at a turning point *inside* the interval. See *Maxima and minima → Worked example 3*.
+', '**Answer: (A) $0$.**
 
-**Steps:**
-- Ends: $f(1) = 1 \times 0 \times (-1) = 0$ and $f(2) = 2 \times 1 \times 0 = 0$.
-- Between 1 and 2: $x > 0$, $(x - 1) > 0$ and $(x - 2) < 0$, so $f(x)$ is **negative** there.
-- Nothing inside beats the ends. The maximum is **0**.
+### The idea
+Between 1 and 2 the signs are +, +, −: below zero. At the ends it is 0.
 
-**Trap:** $f''(x) = 3x^2 - 6x + 2 = 0$ gives $x = 1 \pm \tfrac{1}{\sqrt3}$. The local maximum ($f \approx 0.385$) is at $x \approx 0.42$, **outside** $[1, 2]$. Option (B) is that value. Official key: 0.
+### This question
+The largest is 0. Option **(A)**.
+
+### Why not the others
+- **(B) 0.385** the hill at x = 0.42: outside. The great trap.
+- **(C)** the lowest. **(D)** no.
+
+```remember
+**Look at the signs first.**
+```
+
+*Official key: 0.*
 ', 'READY', 'NAT', 0, 0, 1, 'OFFICIAL_KEY', 'gate2016-s1-q1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The maximum value attained by the function $f(x) = x(x-1)(x-2)$ in the interval $[1, 2]$ is .'), stem_md = 'The maximum value attained by the function $f(x) = x(x-1)(x-2)$ in the interval $[1, 2]$ is ______.
-', solution_md = '**Idea:** on a closed interval, the largest value is at an end point or at a turning point *inside* the interval. See *Maxima and minima → Worked example 3*.
+', solution_md = '**Answer: (A) $0$.**
 
-**Steps:**
-- Ends: $f(1) = 1 \times 0 \times (-1) = 0$ and $f(2) = 2 \times 1 \times 0 = 0$.
-- Between 1 and 2: $x > 0$, $(x - 1) > 0$ and $(x - 2) < 0$, so $f(x)$ is **negative** there.
-- Nothing inside beats the ends. The maximum is **0**.
+### The idea
+Between 1 and 2 the signs are +, +, −: below zero. At the ends it is 0.
 
-**Trap:** $f''(x) = 3x^2 - 6x + 2 = 0$ gives $x = 1 \pm \tfrac{1}{\sqrt3}$. The local maximum ($f \approx 0.385$) is at $x \approx 0.42$, **outside** $[1, 2]$. Option (B) is that value. Official key: 0.
+### This question
+The largest is 0. Option **(A)**.
+
+### Why not the others
+- **(B) 0.385** the hill at x = 0.42: outside. The great trap.
+- **(C)** the lowest. **(D)** no.
+
+```remember
+**Look at the signs first.**
+```
+
+*Official key: 0.*
 ', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -10394,15 +10412,39 @@ Option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Let $f(x) = \displaystyle\int0^x e^t (t - 1)(t - 2)\,dt$. Then $f(x)$ decreases in the interval', 'Let $f(x) = \displaystyle\int_0^x e^t (t - 1)(t - 2)\,dt$. Then $f(x)$ decreases in the interval
-', '**Idea:** the derivative of an integral with upper limit $x$ is the integrand at $x$. See *Maxima and minima → Worked example 6*.
+', '**Answer: (A) $x \in (1, 2)$.**
 
-**Steps:** $f''(x) = e^x(x - 1)(x - 2)$. $e^x > 0$ always, and $(x - 1)(x - 2) < 0$ only between 1 and 2. So $f$ decreases on **$(1, 2)$ (A)**.
+### The idea
+The slope of an integral is what stands inside. It falls where that is negative.
+
+### This question
+$e^x$ is always positive; $(x-1)(x-2)$ is negative between 1 and 2. Option **(A)**.
+
+### Why not the others
+- **(C)** both brackets minus: plus. The great trap.
+- **(B)**, **(D)** positive too.
+
+```remember
+**d/dx of ∫₀ˣ g = g(x).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2022-41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $f(x) = \displaystyle\int0^x e^t (t - 1)(t - 2)\,dt$. Then $f(x)$ decreases in the interval'), stem_md = 'Let $f(x) = \displaystyle\int_0^x e^t (t - 1)(t - 2)\,dt$. Then $f(x)$ decreases in the interval
-', solution_md = '**Idea:** the derivative of an integral with upper limit $x$ is the integrand at $x$. See *Maxima and minima → Worked example 6*.
+', solution_md = '**Answer: (A) $x \in (1, 2)$.**
 
-**Steps:** $f''(x) = e^x(x - 1)(x - 2)$. $e^x > 0$ always, and $(x - 1)(x - 2) < 0$ only between 1 and 2. So $f$ decreases on **$(1, 2)$ (A)**.
+### The idea
+The slope of an integral is what stands inside. It falls where that is negative.
+
+### This question
+$e^x$ is always positive; $(x-1)(x-2)$ is negative between 1 and 2. Option **(A)**.
+
+### Why not the others
+- **(C)** both brackets minus: plus. The great trap.
+- **(B)**, **(D)** positive too.
+
+```remember
+**d/dx of ∫₀ˣ g = g(x).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2022-41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '41', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -10428,27 +10470,39 @@ Option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Let $f(t)$ be a real-valued function whose second derivative is positive for $-\infty < t < \infty$. Which of the following statements is/are always true?', 'Let $f(t)$ be a real-valued function whose second derivative is positive for $-\infty < t < \infty$. Which of the following statements is/are always true?
-', '**Idea:** $f'''' > 0$ means $f''$ only increases, so $f'' = 0$ can happen at most once. See *Maxima and minima* (formula box).
+', '**Answer: (B) $f(t)$ cannot have two distinct local minima.**
 
-**Steps:**
-- (B) true: two local minima would need $f'' = 0$ twice (with a maximum between them).
-- (A) false: $f(t) = e^t$ has $f'''' > 0$ and no minimum at all.
-- (C) false: a local maximum needs $f'''' \le 0$ there.
-- (D) false: $f(t) = t^2 - 5$ has minimum $-5$.
+### The idea
+Bent upwards everywhere: a bowl. But the bowl may be endlessly tilted.
 
-Answer: **B only**.
+### This question
+Two bottoms are impossible. Option **(B)**.
+
+### Why not the others
+- **(A)** $e^t$ is bent upwards and has no minimum. The great trap.
+- **(C)** never. **(D)** $t^2-5$.
+
+```remember
+**"Always true": look for one counterexample.**
+```
 ', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2024-43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $f(t)$ be a real-valued function whose second derivative is positive for $-\infty < t < \infty$. Which of the following statements is/are always true?'), stem_md = 'Let $f(t)$ be a real-valued function whose second derivative is positive for $-\infty < t < \infty$. Which of the following statements is/are always true?
-', solution_md = '**Idea:** $f'''' > 0$ means $f''$ only increases, so $f'' = 0$ can happen at most once. See *Maxima and minima* (formula box).
+', solution_md = '**Answer: (B) $f(t)$ cannot have two distinct local minima.**
 
-**Steps:**
-- (B) true: two local minima would need $f'' = 0$ twice (with a maximum between them).
-- (A) false: $f(t) = e^t$ has $f'''' > 0$ and no minimum at all.
-- (C) false: a local maximum needs $f'''' \le 0$ there.
-- (D) false: $f(t) = t^2 - 5$ has minimum $-5$.
+### The idea
+Bent upwards everywhere: a bowl. But the bowl may be endlessly tilted.
 
-Answer: **B only**.
+### This question
+Two bottoms are impossible. Option **(B)**.
+
+### Why not the others
+- **(A)** $e^t$ is bent upwards and has no minimum. The great trap.
+- **(C)** never. **(D)** $t^2-5$.
+
+```remember
+**"Always true": look for one counterexample.**
+```
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '43', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -10478,15 +10532,39 @@ Answer: **B only**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The value of the quantity $P$, where $P = \displaystyle\int0^1 xe^x\,dx$, is equal to', 'The value of the quantity $P$, where $P = \displaystyle\int_0^1 xe^x\,dx$, is equal to
-', '**Idea:** integration by parts with $u = x$. See *Definite integrals and area → Worked example 1*.
+', '**Answer: (B) 1.**
 
-**Steps:** $\int xe^x dx = xe^x - e^x$. From 0 to 1: $(e - e) - (0 - 1) = 1$. **(B)**.
+### The idea
+By parts: $xe^x-e^x$.
+
+### This question
+Top: 0. Bottom: −1. So 1. Option **(B)**.
+
+### Why not the others
+- **(A)** forgets the lower end. The great trap.
+- **(C)** too large: x e^x averages less. **(D)** no.
+
+```remember
+$\int xe^x = e^x(x-1)$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The value of the quantity $P$, where $P = \displaystyle\int0^1 xe^x\,dx$, is equal to'), stem_md = 'The value of the quantity $P$, where $P = \displaystyle\int_0^1 xe^x\,dx$, is equal to
-', solution_md = '**Idea:** integration by parts with $u = x$. See *Definite integrals and area → Worked example 1*.
+', solution_md = '**Answer: (B) 1.**
 
-**Steps:** $\int xe^x dx = xe^x - e^x$. From 0 to 1: $(e - e) - (0 - 1) = 1$. **(B)**.
+### The idea
+By parts: $xe^x-e^x$.
+
+### This question
+Top: 0. Bottom: −1. So 1. Option **(B)**.
+
+### Why not the others
+- **(A)** forgets the lower end. The great trap.
+- **(C)** too large: x e^x averages less. **(D)** no.
+
+```remember
+$\int xe^x = e^x(x-1)$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -10512,15 +10590,39 @@ Answer: **B only**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The integral $\dfrac{1}{2\pi}\displaystyle\int0^{2\pi} \sin(t - \tau)\cos\tau\,d\tau$ equals', 'The integral $\dfrac{1}{2\pi}\displaystyle\int_0^{2\pi} \sin(t - \tau)\cos\tau\,d\tau$ equals
-', '**Idea:** product to sum, then a full period of a sine averages to 0. See *Definite integrals and area → Worked example 4*.
+', '**Answer: (D) $(1/2)\sin t$.**
 
-**Steps:** $\sin(t - \tau)\cos\tau = \tfrac12[\sin t + \sin(t - 2\tau)]$. Over $\tau$ from 0 to $2\pi$ the second part integrates to 0, the first gives $\tfrac12\sin t \cdot 2\pi$. Divide by $2\pi$: **$\tfrac12\sin t$ (D)**.
+### The idea
+Product into a sum. The part that still swings with τ gives 0 over a full round.
+
+### This question
+$\sin(t-\tau)\cos\tau = \tfrac12[\sin t+\sin(t-2\tau)]$. Option **(D)**.
+
+### Why not the others
+- **(B)** as if all of it swung. The great trap.
+- **(C)** shifted. **(A)** no.
+
+```remember
+**Test t = 0: 0. t = 90°: mean of cos² = ½ ✓.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The integral $\dfrac{1}{2\pi}\displaystyle\int0^{2\pi} \sin(t - \tau)\cos\tau\,d\tau$ equals'), stem_md = 'The integral $\dfrac{1}{2\pi}\displaystyle\int_0^{2\pi} \sin(t - \tau)\cos\tau\,d\tau$ equals
-', solution_md = '**Idea:** product to sum, then a full period of a sine averages to 0. See *Definite integrals and area → Worked example 4*.
+', solution_md = '**Answer: (D) $(1/2)\sin t$.**
 
-**Steps:** $\sin(t - \tau)\cos\tau = \tfrac12[\sin t + \sin(t - 2\tau)]$. Over $\tau$ from 0 to $2\pi$ the second part integrates to 0, the first gives $\tfrac12\sin t \cdot 2\pi$. Divide by $2\pi$: **$\tfrac12\sin t$ (D)**.
+### The idea
+Product into a sum. The part that still swings with τ gives 0 over a full round.
+
+### This question
+$\sin(t-\tau)\cos\tau = \tfrac12[\sin t+\sin(t-2\tau)]$. Option **(D)**.
+
+### Why not the others
+- **(B)** as if all of it swung. The great trap.
+- **(C)** shifted. **(A)** no.
+
+```remember
+**Test t = 0: 0. t = 90°: mean of cos² = ½ ✓.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '52', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -10546,25 +10648,43 @@ Answer: **B only**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A particle, starting from origin at $t = 0$ s, is traveling along $x$-axis with velocity $v = \dfrac{\pi}{2}\cos\left(\dfrac{\pi}{2}t\right)$ m/s. At $t =...', 'A particle, starting from origin at $t = 0$ s, is traveling along $x$-axis with velocity $v = \dfrac{\pi}{2}\cos\left(\dfrac{\pi}{2}t\right)$ m/s. At $t = 3$ s, the difference between the distance covered by the particle and the magnitude of displacement from the origin is _________.
-', '**Idea:** displacement uses $v$, distance uses $|v|$. See *Definite integrals and area → Worked example 6*.
+', '**Answer: (C) 2.**
 
-**Steps:**
-- Position: $x(t) = \int_0^t v\,dt = \sin\left(\tfrac\pi2 t\right)$. At $t = 3$: $x = \sin\tfrac{3\pi}{2} = -1$, so the displacement magnitude is 1 m.
-- $v$ changes sign at $t = 1$. From $t = 0$ to 1 the particle goes from 0 to 1 (1 m); from $t = 1$ to 3 it goes from 1 to $-1$ (2 m). Distance $= 3$ m.
-- Difference $= 3 - 1 =$ **2**.
+### The idea
+Displacement: how far from home. Distance: how much walked. He walks forth and back.
 
-Official key: 2.
+### This question
+Position $\sin\dfrac{\pi t}{2}$: 0 → 1 → 0 → −1. Walked 3, away 1. Option **(C)**.
+
+### Why not the others
+- **(D) 3** the distance. **(B)** the displacement. The great traps.
+- **(A)** no.
+
+```remember
+**∫v: displacement. ∫|v|: distance.**
+```
+
+*Official key: 2.*
 ', 'READY', 'NAT', 2, 2, 2, 'OFFICIAL_KEY', 'gate-2014-s3-q2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A particle, starting from origin at $t = 0$ s, is traveling along $x$-axis with velocity $v = \dfrac{\pi}{2}\cos\left(\dfrac{\pi}{2}t\right)$ m/s. At $t =...'), stem_md = 'A particle, starting from origin at $t = 0$ s, is traveling along $x$-axis with velocity $v = \dfrac{\pi}{2}\cos\left(\dfrac{\pi}{2}t\right)$ m/s. At $t = 3$ s, the difference between the distance covered by the particle and the magnitude of displacement from the origin is _________.
-', solution_md = '**Idea:** displacement uses $v$, distance uses $|v|$. See *Definite integrals and area → Worked example 6*.
+', solution_md = '**Answer: (C) 2.**
 
-**Steps:**
-- Position: $x(t) = \int_0^t v\,dt = \sin\left(\tfrac\pi2 t\right)$. At $t = 3$: $x = \sin\tfrac{3\pi}{2} = -1$, so the displacement magnitude is 1 m.
-- $v$ changes sign at $t = 1$. From $t = 0$ to 1 the particle goes from 0 to 1 (1 m); from $t = 1$ to 3 it goes from 1 to $-1$ (2 m). Distance $= 3$ m.
-- Difference $= 3 - 1 =$ **2**.
+### The idea
+Displacement: how far from home. Distance: how much walked. He walks forth and back.
 
-Official key: 2.
+### This question
+Position $\sin\dfrac{\pi t}{2}$: 0 → 1 → 0 → −1. Walked 3, away 1. Option **(C)**.
+
+### Why not the others
+- **(D) 3** the distance. **(B)** the displacement. The great traps.
+- **(A)** no.
+
+```remember
+**∫v: displacement. ∫|v|: distance.**
+```
+
+*Official key: 2.*
 ', status = 'READY', answer_type = 'NAT', nat_min = 2, nat_max = 2, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s3-q2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -10590,27 +10710,43 @@ Official key: 2.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The value of the integral $2\displaystyle\int{-\infty}^{\infty} \left(\frac{\sin 2\pi t}{\pi t}\right) dt$ is equal to', 'The value of the integral $2\displaystyle\int_{-\infty}^{\infty} \left(\frac{\sin 2\pi t}{\pi t}\right) dt$ is equal to
-', '**Idea:** the standard result $\displaystyle\int_{-\infty}^{\infty} \frac{\sin at}{t}\,dt = \pi$ for any $a > 0$. See *Definite integrals and area* (formula box).
+', '**Answer: (D) 2.**
 
-**Steps:**
-- $\displaystyle\int_{-\infty}^{\infty} \frac{\sin 2\pi t}{\pi t}\,dt = \frac{1}{\pi}\int_{-\infty}^{\infty} \frac{\sin 2\pi t}{t}\,dt = \frac{1}{\pi} \times \pi = 1$.
-- Times 2: the value is **2 (D)**.
+### The idea
+The area under $\dfrac{\sin at}{t}$ is π for any a.
 
-**Another way (Fourier):** $\dfrac{\sin Wt}{\pi t}$ is the inverse transform of a box of height 1 from $-W$ to $W$. The area under a signal equals its transform at $\omega = 0$, which is 1.
+### This question
+$2\cdot\dfrac1\pi\cdot\pi = 2$. Option **(D)**.
 
-**Trap:** the $2\pi$ inside the sine does not change the area; only the $\pi$ outside does. Option C forgets the factor 2 in front. Official key: D.
+### Why not the others
+- **(C) 1** forgets the 2 in front. The great trap.
+- **(B)** the 2π counted. **(A)** no.
+
+```remember
+**Faster, but lower: same area.**
+```
+
+*Official key: D.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s2-q29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The value of the integral $2\displaystyle\int{-\infty}^{\infty} \left(\frac{\sin 2\pi t}{\pi t}\right) dt$ is equal to'), stem_md = 'The value of the integral $2\displaystyle\int_{-\infty}^{\infty} \left(\frac{\sin 2\pi t}{\pi t}\right) dt$ is equal to
-', solution_md = '**Idea:** the standard result $\displaystyle\int_{-\infty}^{\infty} \frac{\sin at}{t}\,dt = \pi$ for any $a > 0$. See *Definite integrals and area* (formula box).
+', solution_md = '**Answer: (D) 2.**
 
-**Steps:**
-- $\displaystyle\int_{-\infty}^{\infty} \frac{\sin 2\pi t}{\pi t}\,dt = \frac{1}{\pi}\int_{-\infty}^{\infty} \frac{\sin 2\pi t}{t}\,dt = \frac{1}{\pi} \times \pi = 1$.
-- Times 2: the value is **2 (D)**.
+### The idea
+The area under $\dfrac{\sin at}{t}$ is π for any a.
 
-**Another way (Fourier):** $\dfrac{\sin Wt}{\pi t}$ is the inverse transform of a box of height 1 from $-W$ to $W$. The area under a signal equals its transform at $\omega = 0$, which is 1.
+### This question
+$2\cdot\dfrac1\pi\cdot\pi = 2$. Option **(D)**.
 
-**Trap:** the $2\pi$ inside the sine does not change the area; only the $\pi$ outside does. Option C forgets the factor 2 in front. Official key: D.
+### Why not the others
+- **(C) 1** forgets the 2 in front. The great trap.
+- **(B)** the 2π counted. **(A)** no.
+
+```remember
+**Faster, but lower: same area.**
+```
+
+*Official key: D.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q29', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -10636,19 +10772,43 @@ Official key: 2.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Let $f$ be a real-valued function of a real variable defined as $f(x) = x - [x]$, where $[x]$ denotes the largest integer less than or equal to $x$. The...', 'Let $f$ be a real-valued function of a real variable defined as $f(x) = x - [x]$, where $[x]$ denotes the largest integer less than or equal to $x$. The value of $\displaystyle\int_{0.25}^{1.25} f(x)\,dx$ is _______ (up to 2 decimal places).
-', '**Idea:** $x - [x]$ is a sawtooth of period 1; over any interval of length 1 its area is $\tfrac12$. See *Definite integrals and area → Worked example 5*.
+', '**Answer: (B) 0.50.**
 
-**Steps:** $\int_{0.25}^{1} x\,dx + \int_{1}^{1.25} (x - 1)\,dx = (0.5 - 0.03125) + 0.03125 =$ **0.50**.
+### The idea
+A saw, period 1. Over any full tooth the area is ½.
 
-Official key: 0.49 to 0.51.
+### This question
+From 0.25 to 1.25: one full period. Option **(B)**.
+
+### Why not the others
+- **(C) 0.75** integrates x and forgets the jump at 1. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Over a full period it does not matter where you start.**
+```
+
+*Official key: 0.49 to 0.51.*
 ', 'READY', 'NAT', 0.49, 0.51, 1, 'OFFICIAL_KEY', 'gate-2018-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $f$ be a real-valued function of a real variable defined as $f(x) = x - [x]$, where $[x]$ denotes the largest integer less than or equal to $x$. The...'), stem_md = 'Let $f$ be a real-valued function of a real variable defined as $f(x) = x - [x]$, where $[x]$ denotes the largest integer less than or equal to $x$. The value of $\displaystyle\int_{0.25}^{1.25} f(x)\,dx$ is _______ (up to 2 decimal places).
-', solution_md = '**Idea:** $x - [x]$ is a sawtooth of period 1; over any interval of length 1 its area is $\tfrac12$. See *Definite integrals and area → Worked example 5*.
+', solution_md = '**Answer: (B) 0.50.**
 
-**Steps:** $\int_{0.25}^{1} x\,dx + \int_{1}^{1.25} (x - 1)\,dx = (0.5 - 0.03125) + 0.03125 =$ **0.50**.
+### The idea
+A saw, period 1. Over any full tooth the area is ½.
 
-Official key: 0.49 to 0.51.
+### This question
+From 0.25 to 1.25: one full period. Option **(B)**.
+
+### Why not the others
+- **(C) 0.75** integrates x and forgets the jump at 1. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Over a full period it does not matter where you start.**
+```
+
+*Official key: 0.49 to 0.51.*
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.49, nat_max = 0.51, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -10674,27 +10834,43 @@ Official key: 0.49 to 0.51.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following is true for all possible non-zero choices of integers $m, n$; $m \ne n$, or all possible non-zero choices of real numbers $p, q$; $p...', 'Which of the following is true for all possible non-zero choices of integers $m, n$; $m \ne n$, or all possible non-zero choices of real numbers $p, q$; $p \ne q$, as applicable?
-', '**Idea:** look for a statement that holds for **every** allowed choice; one counter-example kills the others. See *Definite integrals and area → Worked example 2* and *Watch out*.
+', '**Answer: (C) $\dfrac{1}{2\pi}\int_{-\pi}^{\pi} \sin p\theta \cos q\theta\, d\theta = 0$.**
 
-**Steps:**
-- (C): $\sin p\theta$ is odd and $\cos q\theta$ is even, so the product is odd. Over $[-\pi, \pi]$ it integrates to 0 for **any** real $p, q$. True.
-- (A) fails for $n = -m$ (non-zero and $m \ne n$): $\sin m\theta\sin(-m\theta) = -\sin^2 m\theta$, which integrates to $-\tfrac\pi2$.
-- (D) fails for $q = -p$ in the same way: the average of $-\sin^2 p\theta$ is $-\tfrac12$.
-- (B) fails for general reals, for example $p = 1$, $q = 2$ gives a non-zero value over a half period.
+### The idea
+Odd times even = odd. Over equal parts left and right: 0. For **every** p and q.
 
-**(C)**. Official key: C.
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A)** m = −n: not zero. The great trap: "non-zero integers" may be negative.
+- **(D)** p = −q as well. **(B)** no.
+
+```remember
+**Odd function, equal limits: 0, without calculating.**
+```
+
+*Official key: C.*
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate-2020-2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following is true for all possible non-zero choices of integers $m, n$; $m \ne n$, or all possible non-zero choices of real numbers $p, q$; $p...'), stem_md = 'Which of the following is true for all possible non-zero choices of integers $m, n$; $m \ne n$, or all possible non-zero choices of real numbers $p, q$; $p \ne q$, as applicable?
-', solution_md = '**Idea:** look for a statement that holds for **every** allowed choice; one counter-example kills the others. See *Definite integrals and area → Worked example 2* and *Watch out*.
+', solution_md = '**Answer: (C) $\dfrac{1}{2\pi}\int_{-\pi}^{\pi} \sin p\theta \cos q\theta\, d\theta = 0$.**
 
-**Steps:**
-- (C): $\sin p\theta$ is odd and $\cos q\theta$ is even, so the product is odd. Over $[-\pi, \pi]$ it integrates to 0 for **any** real $p, q$. True.
-- (A) fails for $n = -m$ (non-zero and $m \ne n$): $\sin m\theta\sin(-m\theta) = -\sin^2 m\theta$, which integrates to $-\tfrac\pi2$.
-- (D) fails for $q = -p$ in the same way: the average of $-\sin^2 p\theta$ is $-\tfrac12$.
-- (B) fails for general reals, for example $p = 1$, $q = 2$ gives a non-zero value over a half period.
+### The idea
+Odd times even = odd. Over equal parts left and right: 0. For **every** p and q.
 
-**(C)**. Official key: C.
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A)** m = −n: not zero. The great trap: "non-zero integers" may be negative.
+- **(D)** p = −q as well. **(B)** no.
+
+```remember
+**Odd function, equal limits: 0, without calculating.**
+```
+
+*Official key: C.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2020-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -10720,25 +10896,39 @@ Official key: 0.49 to 0.51.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The integral $\dfrac{1}{\pi}\displaystyle\int0^{\infty} \frac{x^{2026}}{(1 + x^{2026})(1 + x^2)}\,dx$ evaluates to (Round off to two decimal places)', 'The integral $\dfrac{1}{\pi}\displaystyle\int_0^{\infty} \frac{x^{2026}}{(1 + x^{2026})(1 + x^2)}\,dx$ evaluates to _________ (Round off to two decimal places)
-', '**Idea:** the substitution $x = 1/u$ swaps the integral with its partner, and the two add up to $\int_0^\infty \frac{dx}{1 + x^2} = \frac\pi2$. See *Definite integrals and area → Worked example 3* (the same pairing idea).
+', '**Answer: (A) 0.25.**
 
-**Steps:** write $n = 2026$, $I = \displaystyle\int_0^\infty \frac{x^n\,dx}{(1 + x^n)(1 + x^2)}$ and $J = \displaystyle\int_0^\infty \frac{dx}{(1 + x^n)(1 + x^2)}$.
-- Put $x = 1/u$ in $J$: $dx = -du/u^2$, $1 + x^n = \dfrac{1 + u^n}{u^n}$, $1 + x^2 = \dfrac{1 + u^2}{u^2}$. The $u^2$ cancels and $J$ becomes $\displaystyle\int_0^\infty \frac{u^n\,du}{(1 + u^n)(1 + u^2)} = I$.
-- $I + J = \displaystyle\int_0^\infty \frac{1 + x^n}{(1 + x^n)(1 + x^2)}dx = \int_0^\infty \frac{dx}{1 + x^2} = \frac\pi2$. So $I = \dfrac\pi4$.
-- $\dfrac1\pi \times \dfrac\pi4 =$ **0.25**.
+### The idea
+Put $x = \dfrac1u$: the integral turns into its partner, with a 1 above instead of $x^{2026}$. Both together: $\int\dfrac{dx}{1+x^2} = \dfrac\pi2$.
 
-**Trap:** the large power 2026 is there to scare; the answer is the same for any power.
+### This question
+Each half of it: $\dfrac\pi4$; ÷ π = 0.25. Option **(A)**.
+
+### Why not the others
+- **(B) 0.50** both together. The great trap.
+- **(D)** "huge power, so 0". **(C)** no.
+
+```remember
+**The power 2026 does not matter: only the symmetry.** (Below x = 1 the first fraction is about 0, above it about 1.)
+```
 ', 'READY', 'NAT', 0.24, 0.26, 3, 'UNVERIFIED', 'gate-2026-65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The integral $\dfrac{1}{\pi}\displaystyle\int0^{\infty} \frac{x^{2026}}{(1 + x^{2026})(1 + x^2)}\,dx$ evaluates to (Round off to two decimal places)'), stem_md = 'The integral $\dfrac{1}{\pi}\displaystyle\int_0^{\infty} \frac{x^{2026}}{(1 + x^{2026})(1 + x^2)}\,dx$ evaluates to _________ (Round off to two decimal places)
-', solution_md = '**Idea:** the substitution $x = 1/u$ swaps the integral with its partner, and the two add up to $\int_0^\infty \frac{dx}{1 + x^2} = \frac\pi2$. See *Definite integrals and area → Worked example 3* (the same pairing idea).
+', solution_md = '**Answer: (A) 0.25.**
 
-**Steps:** write $n = 2026$, $I = \displaystyle\int_0^\infty \frac{x^n\,dx}{(1 + x^n)(1 + x^2)}$ and $J = \displaystyle\int_0^\infty \frac{dx}{(1 + x^n)(1 + x^2)}$.
-- Put $x = 1/u$ in $J$: $dx = -du/u^2$, $1 + x^n = \dfrac{1 + u^n}{u^n}$, $1 + x^2 = \dfrac{1 + u^2}{u^2}$. The $u^2$ cancels and $J$ becomes $\displaystyle\int_0^\infty \frac{u^n\,du}{(1 + u^n)(1 + u^2)} = I$.
-- $I + J = \displaystyle\int_0^\infty \frac{1 + x^n}{(1 + x^n)(1 + x^2)}dx = \int_0^\infty \frac{dx}{1 + x^2} = \frac\pi2$. So $I = \dfrac\pi4$.
-- $\dfrac1\pi \times \dfrac\pi4 =$ **0.25**.
+### The idea
+Put $x = \dfrac1u$: the integral turns into its partner, with a 1 above instead of $x^{2026}$. Both together: $\int\dfrac{dx}{1+x^2} = \dfrac\pi2$.
 
-**Trap:** the large power 2026 is there to scare; the answer is the same for any power.
+### This question
+Each half of it: $\dfrac\pi4$; ÷ π = 0.25. Option **(A)**.
+
+### Why not the others
+- **(B) 0.50** both together. The great trap.
+- **(D)** "huge power, so 0". **(C)** no.
+
+```remember
+**The power 2026 does not matter: only the symmetry.** (Below x = 1 the first fraction is about 0, above it about 1.)
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.24, nat_max = 0.26, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2026-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '65', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -10768,15 +10958,20 @@ Official key: 0.49 to 0.51.
 $$|x_1|^p + |x_2|^p = 1 \text{ for } p > 0$$
 
 Which of the following statement(s) is/are true.
-', '**Idea:** draw the curve for each $p$. See *Definite integrals and area* (formula box: circle and diamond).
+', '**Answer: (A, B, D) all but the third.**
 
-**Steps:**
-- $p = 2$: $x_1^2 + x_2^2 = 1$, the unit circle, area $\pi$. True.
-- $p = 1$: $|x_1| + |x_2| = 1$, a diamond with corners $(\pm1, 0)$, $(0, \pm1)$; diagonals 2 and 2, area $\tfrac12 \times 2 \times 2 = 2$. True.
-- $p \to \infty$: the curve fills out to the square $|x_1| \le 1$, $|x_2| \le 1$, area 4. True.
-- $p \to 0$: the curve shrinks onto the two axes (a thin cross), area $\to 0$, not 1. False.
+### The idea
+Draw it: p = 1 a square on its corner, 2 a circle, very large a full square. Small p: a thin star.
 
-Answer: **A, B and D**.
+### This question
+π ✓, 4 ✓, 2 ✓. Options **(A)**, **(B)**, **(D)**.
+
+### Why not the others
+- **(C)** p → 0: the star gets thinner and thinner: area → 0, not 1. The great trap.
+
+```remember
+**The larger p, the fuller the shape.**
+```
 ', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2023-42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following equation in a 2-D real-space. $$|x1|^p + |x2|^p = 1 \text{ for } p 0$$ Which of the following statement(s) is/are true.'), stem_md = 'Consider the following equation in a 2-D real-space.
@@ -10784,15 +10979,20 @@ Answer: **A, B and D**.
 $$|x_1|^p + |x_2|^p = 1 \text{ for } p > 0$$
 
 Which of the following statement(s) is/are true.
-', solution_md = '**Idea:** draw the curve for each $p$. See *Definite integrals and area* (formula box: circle and diamond).
+', solution_md = '**Answer: (A, B, D) all but the third.**
 
-**Steps:**
-- $p = 2$: $x_1^2 + x_2^2 = 1$, the unit circle, area $\pi$. True.
-- $p = 1$: $|x_1| + |x_2| = 1$, a diamond with corners $(\pm1, 0)$, $(0, \pm1)$; diagonals 2 and 2, area $\tfrac12 \times 2 \times 2 = 2$. True.
-- $p \to \infty$: the curve fills out to the square $|x_1| \le 1$, $|x_2| \le 1$, area 4. True.
-- $p \to 0$: the curve shrinks onto the two axes (a thin cross), area $\to 0$, not 1. False.
+### The idea
+Draw it: p = 1 a square on its corner, 2 a circle, very large a full square. Small p: a thin star.
 
-Answer: **A, B and D**.
+### This question
+π ✓, 4 ✓, 2 ✓. Options **(A)**, **(B)**, **(D)**.
+
+### Why not the others
+- **(C)** p → 0: the star gets thinner and thinner: area → 0, not 1. The great trap.
+
+```remember
+**The larger p, the fuller the shape.**
+```
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '42', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -10828,13 +11028,21 @@ $r = 1 + \cos\theta$, where $r = \sqrt{x^2 + y^2}$; $x = r\cos\theta$, $y = r\si
 The magnitude of the line integral of the vector field $F = -y\hat{i} + x\hat{j}$ around the closed curve is ____________ (Round off to 2 decimal places).
 
 ![A heart-shaped curve, a cardioid, with its point at the origin and reaching out to x = 2.](fig:q-gate2023-62)
-', '**Idea:** $\oint(-y\,dx + x\,dy) = 2 \times$ (area inside the curve). The area of the cardioid comes from $\tfrac12\int r^2 d\theta$. See *Definite integrals and area → Worked example 8*.
+', '**Answer: (B) 9.42.**
 
-**Steps:**
-- Area $= \tfrac12\displaystyle\int_0^{2\pi}(1 + \cos\theta)^2 d\theta = \tfrac12(2\pi + 0 + \pi) = \tfrac{3\pi}{2}$.
-- Line integral $= 2 \times \tfrac{3\pi}{2} = 3\pi \approx$ **9.42**.
+### The idea
+This line integral is twice the area inside (Green). So find the area of the heart.
 
-**Trap:** 4.71 is the area itself; the line integral is twice the area (Green''s theorem, Chapter 4).
+### This question
+Area $\tfrac12\int(1+\cos\theta)^2 = \tfrac12\cdot3\pi$; twice: $3\pi = 9.42$. Option **(B)**.
+
+### Why not the others
+- **(A) 4.71** the area. The great trap.
+- **(C)**, **(D)** a circle.
+
+```remember
+**Curl of (−y, x) = 2.**
+```
 ', 'READY', 'NAT', 9.4, 9.44, 3, 'UNVERIFIED', 'gate-2023-62', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The closed curve shown in the figure is described by $r = 1 + \cos\theta$, where $r = \sqrt{x^2 + y^2}$; $x = r\cos\theta$, $y = r\sin\theta$ The magnitude...'), stem_md = 'The closed curve shown in the figure is described by
@@ -10844,13 +11052,21 @@ $r = 1 + \cos\theta$, where $r = \sqrt{x^2 + y^2}$; $x = r\cos\theta$, $y = r\si
 The magnitude of the line integral of the vector field $F = -y\hat{i} + x\hat{j}$ around the closed curve is ____________ (Round off to 2 decimal places).
 
 ![A heart-shaped curve, a cardioid, with its point at the origin and reaching out to x = 2.](fig:q-gate2023-62)
-', solution_md = '**Idea:** $\oint(-y\,dx + x\,dy) = 2 \times$ (area inside the curve). The area of the cardioid comes from $\tfrac12\int r^2 d\theta$. See *Definite integrals and area → Worked example 8*.
+', solution_md = '**Answer: (B) 9.42.**
 
-**Steps:**
-- Area $= \tfrac12\displaystyle\int_0^{2\pi}(1 + \cos\theta)^2 d\theta = \tfrac12(2\pi + 0 + \pi) = \tfrac{3\pi}{2}$.
-- Line integral $= 2 \times \tfrac{3\pi}{2} = 3\pi \approx$ **9.42**.
+### The idea
+This line integral is twice the area inside (Green). So find the area of the heart.
 
-**Trap:** 4.71 is the area itself; the line integral is twice the area (Green''s theorem, Chapter 4).
+### This question
+Area $\tfrac12\int(1+\cos\theta)^2 = \tfrac12\cdot3\pi$; twice: $3\pi = 9.42$. Option **(B)**.
+
+### Why not the others
+- **(A) 4.71** the area. The great trap.
+- **(C)**, **(D)** a circle.
+
+```remember
+**Curl of (−y, x) = 2.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 9.4, nat_max = 9.44, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2023-62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '62', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -10883,23 +11099,39 @@ The magnitude of the line integral of the vector field $F = -y\hat{i} + x\hat{j}
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If $S = \displaystyle\int1^{\infty} x^{-3}\,dx$, then S has the value', 'If $S = \displaystyle\int_1^{\infty} x^{-3}\,dx$, then S has the value
-', '**Idea:** an integral up to $\infty$ is the limit of the integral up to $b$ as $b \to \infty$. Use $\int x^n dx = \dfrac{x^{n+1}}{n+1}$.
+', '**Answer: (C) $\tfrac{1}{2}$.**
 
-**Steps:**
-- $\displaystyle\int_1^{b} x^{-3}\,dx = \left[\frac{x^{-2}}{-2}\right]_1^{b} = -\frac{1}{2b^2} + \frac{1}{2}$.
-- As $b \to \infty$, $\dfrac{1}{2b^2} \to 0$, so $S = \dfrac12$. **(C)**.
+### The idea
+Raise the power by one, divide by it. At infinity nothing is left.
 
-**Trap:** using $\dfrac{x^{n+1}}{n+1}$ with $n + 1 = -3 + 1$ but dividing by $-3$ instead of $-2$ gives a wrong answer like $-\tfrac13$ (A). The area of a positive function can never be negative.
+### This question
+$\left[-\dfrac{1}{2x^2}\right]_1^\infty = \dfrac12$. Option **(C)**.
+
+### Why not the others
+- **(A)** divides by −3; and an area above the axis is never negative. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+$\int_1^\infty x^{-n} = \dfrac{1}{n-1}$ for n > 1.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2005-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If $S = \displaystyle\int1^{\infty} x^{-3}\,dx$, then S has the value'), stem_md = 'If $S = \displaystyle\int_1^{\infty} x^{-3}\,dx$, then S has the value
-', solution_md = '**Idea:** an integral up to $\infty$ is the limit of the integral up to $b$ as $b \to \infty$. Use $\int x^n dx = \dfrac{x^{n+1}}{n+1}$.
+', solution_md = '**Answer: (C) $\tfrac{1}{2}$.**
 
-**Steps:**
-- $\displaystyle\int_1^{b} x^{-3}\,dx = \left[\frac{x^{-2}}{-2}\right]_1^{b} = -\frac{1}{2b^2} + \frac{1}{2}$.
-- As $b \to \infty$, $\dfrac{1}{2b^2} \to 0$, so $S = \dfrac12$. **(C)**.
+### The idea
+Raise the power by one, divide by it. At infinity nothing is left.
 
-**Trap:** using $\dfrac{x^{n+1}}{n+1}$ with $n + 1 = -3 + 1$ but dividing by $-3$ instead of $-2$ gives a wrong answer like $-\tfrac13$ (A). The area of a positive function can never be negative.
+### This question
+$\left[-\dfrac{1}{2x^2}\right]_1^\infty = \dfrac12$. Option **(C)**.
+
+### Why not the others
+- **(A)** divides by −3; and an area above the axis is never negative. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+$\int_1^\infty x^{-n} = \dfrac{1}{n-1}$ for n > 1.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2005-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -10925,19 +11157,43 @@ The magnitude of the line integral of the vector field $F = -y\hat{i} + x\hat{j}
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Let $f(x, y, z) = (x^2 + y^2 - 2z^2)(y^2 + z^2)$. The partial derivative of $f$ with respect to $x$ at the point $x = 2, y = 1$ and $z = 3$ is .', 'Let $f(x, y, z) = (x^2 + y^2 - 2z^2)(y^2 + z^2)$. The partial derivative of $f$ with respect to $x$ at the point $x = 2, y = 1$ and $z = 3$ is _______.
-', '**Idea:** only the first bracket contains $x$; the second is a constant. See *Partial derivatives → Worked example 2*.
+', '**Answer: (A) 40.**
 
-**Steps:** $f_x = 2x(y^2 + z^2) = 2(2)(1 + 9) =$ **40**.
+### The idea
+Only x moves; all else stands still like a number.
 
-Official key: 40.
+### This question
+$2x(y^2+z^2) = 4\cdot10 = 40$. Option **(A)**.
+
+### Why not the others
+- **(C) 4** only 2x. The great trap: the second bracket stays as a factor.
+- **(D)** the value of f. **(B)** no.
+
+```remember
+**Partial: freeze the others.**
+```
+
+*Official key: 40.*
 ', 'READY', 'NAT', 40, 40, 1, 'OFFICIAL_KEY', 'gate-2017_2-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $f(x, y, z) = (x^2 + y^2 - 2z^2)(y^2 + z^2)$. The partial derivative of $f$ with respect to $x$ at the point $x = 2, y = 1$ and $z = 3$ is .'), stem_md = 'Let $f(x, y, z) = (x^2 + y^2 - 2z^2)(y^2 + z^2)$. The partial derivative of $f$ with respect to $x$ at the point $x = 2, y = 1$ and $z = 3$ is _______.
-', solution_md = '**Idea:** only the first bracket contains $x$; the second is a constant. See *Partial derivatives → Worked example 2*.
+', solution_md = '**Answer: (A) 40.**
 
-**Steps:** $f_x = 2x(y^2 + z^2) = 2(2)(1 + 9) =$ **40**.
+### The idea
+Only x moves; all else stands still like a number.
 
-Official key: 40.
+### This question
+$2x(y^2+z^2) = 4\cdot10 = 40$. Option **(A)**.
+
+### Why not the others
+- **(C) 4** only 2x. The great trap: the second bracket stays as a factor.
+- **(D)** the value of f. **(B)** no.
+
+```remember
+**Partial: freeze the others.**
+```
+
+*Official key: 40.*
 ', status = 'READY', answer_type = 'NAT', nat_min = 40, nat_max = 40, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017_2-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -10967,9 +11223,21 @@ Official key: 40.
 $$f(x, y) = (x + y - 1)^2 + (x + y)^2$$
 
 Which of the following statements is true about the set $S$?
-', '**Idea:** $f$ depends only on $u = x + y$. See *Partial derivatives → Worked example 6*.
+', '**Answer: (B) The number of elements in the set $S$ is infinite.**
 
-**Steps:** $g(u) = (u - 1)^2 + u^2$, $g''(u) = 2(u - 1) + 2u = 0$ at $u = \tfrac12$. Every point on the line $x + y = \tfrac12$ gives the smallest value $\tfrac12$. **Infinitely many (B)**.
+### The idea
+Only the sum x + y counts. The best sum is ½. Many pairs have it.
+
+### This question
+All points on the line $x+y = \tfrac12$. Option **(B)**.
+
+### Why not the others
+- **(D)** one best **sum**, not one point. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**A valley, not a hollow.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2025-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the set $S$ of points $(x, y) \in \Re^2$ which minimize the real valued function $$f(x, y) = (x + y - 1)^2 + (x + y)^2$$ Which of the following...'), stem_md = 'Consider the set $S$ of points $(x, y) \in \Re^2$ which minimize the real valued function
@@ -10977,9 +11245,21 @@ Which of the following statements is true about the set $S$?
 $$f(x, y) = (x + y - 1)^2 + (x + y)^2$$
 
 Which of the following statements is true about the set $S$?
-', solution_md = '**Idea:** $f$ depends only on $u = x + y$. See *Partial derivatives → Worked example 6*.
+', solution_md = '**Answer: (B) The number of elements in the set $S$ is infinite.**
 
-**Steps:** $g(u) = (u - 1)^2 + u^2$, $g''(u) = 2(u - 1) + 2u = 0$ at $u = \tfrac12$. Every point on the line $x + y = \tfrac12$ gives the smallest value $\tfrac12$. **Infinitely many (B)**.
+### The idea
+Only the sum x + y counts. The best sum is ½. Many pairs have it.
+
+### This question
+All points on the line $x+y = \tfrac12$. Option **(B)**.
+
+### Why not the others
+- **(D)** one best **sum**, not one point. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**A valley, not a hollow.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11005,19 +11285,39 @@ Which of the following statements is true about the set $S$?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '$f(x, y)$ is a continuous function defined over $(x, y) \in [0, 1] \times [0, 1]$. Given the two constraints, $x y^2$ and $y x^2$, the volume under $f(x, y)$ is', '$f(x, y)$ is a continuous function defined over $(x, y) \in [0, 1] \times [0, 1]$. Given the two constraints, $x > y^2$ and $y > x^2$, the volume under $f(x, y)$ is
-', '**Idea:** draw the region; outer limits must be numbers. See *Double integrals and volume → Worked example 3*.
+', '**Answer: (A) $\int_{y=0}^{1}\int_{x=y^2}^{\sqrt{y}} f\,dx\,dy$.**
 
-**Steps:**
-- $y > x^2$ means $x < \sqrt y$; $x > y^2$. So for each $y$ from 0 to 1, $x$ runs from $y^2$ to $\sqrt y$. That is **(A)**.
-- (B) and (D) have variables in the outer limits, so they cannot be right. (C) is the whole square.
+### The idea
+Inside may stand curves, outside only **numbers**.
+
+### This question
+For each y: x from $y^2$ to $\sqrt y$. Option **(A)**.
+
+### Why not the others
+- **(B)**, **(D)** a variable at the outer integral. The great trap.
+- **(C)** the whole square.
+
+```remember
+**Quick: outer limits with letters → out.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '$f(x, y)$ is a continuous function defined over $(x, y) \in [0, 1] \times [0, 1]$. Given the two constraints, $x y^2$ and $y x^2$, the volume under $f(x, y)$ is'), stem_md = '$f(x, y)$ is a continuous function defined over $(x, y) \in [0, 1] \times [0, 1]$. Given the two constraints, $x > y^2$ and $y > x^2$, the volume under $f(x, y)$ is
-', solution_md = '**Idea:** draw the region; outer limits must be numbers. See *Double integrals and volume → Worked example 3*.
+', solution_md = '**Answer: (A) $\int_{y=0}^{1}\int_{x=y^2}^{\sqrt{y}} f\,dx\,dy$.**
 
-**Steps:**
-- $y > x^2$ means $x < \sqrt y$; $x > y^2$. So for each $y$ from 0 to 1, $x$ runs from $y^2$ to $\sqrt y$. That is **(A)**.
-- (B) and (D) have variables in the outer limits, so they cannot be right. (C) is the whole square.
+### The idea
+Inside may stand curves, outside only **numbers**.
+
+### This question
+For each y: x from $y^2$ to $\sqrt y$. Option **(A)**.
+
+### Why not the others
+- **(B)**, **(D)** a variable at the outer integral. The great trap.
+- **(C)** the whole square.
+
+```remember
+**Quick: outer limits with letters → out.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '33', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11043,25 +11343,45 @@ Which of the following statements is true about the set $S$?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'To evaluate the double integral $\displaystyle\int0^8\left(\int{y/2}^{(y/2)+1}\left(\frac{2x - y}{2}\right)dx\right)dy$, we make the substitution $u =...', 'To evaluate the double integral $\displaystyle\int_0^8\left(\int_{y/2}^{(y/2)+1}\left(\frac{2x - y}{2}\right)dx\right)dy$, we make the substitution $u = \left(\dfrac{2x - y}{2}\right)$ and $v = \dfrac{y}{2}$. The integral will reduce to
-', '**Idea:** change the limits and multiply by the Jacobian. See *Double integrals and volume → Worked example 5*.
+', '**Answer: (B) $\int_0^4\left(\int_0^1 2u\,du\right)dv$.**
 
-**Steps:**
-- Back-substitute: $y = 2v$, $x = u + v$. Jacobian $\begin{vmatrix} x_u & x_v \\ y_u & y_v \end{vmatrix} = \begin{vmatrix} 1 & 1 \\ 0 & 2 \end{vmatrix} = 2$, so $dx\,dy = 2\,du\,dv$.
-- Limits: $x = \tfrac y2$ gives $u = 0$; $x = \tfrac y2 + 1$ gives $u = 1$; $y$ from 0 to 8 gives $v$ from 0 to 4.
-- Integrand $\dfrac{2x - y}{2} = u$. So the integral is $\displaystyle\int_0^4\int_0^1 2u\,du\,dv$: **(B)**.
+### The idea
+New variables: new limits **and** a factor for the changed size of the little area.
 
-**Trap:** (C) forgets the Jacobian. Official key: B.
+### This question, step by step
+1. $x = u+v$, $y = 2v$: factor 2
+2. x = y/2 → u = 0; y/2 + 1 → u = 1; v: 0 to 4. Option **(B)**.
+
+### Why not the others
+- **(C)** forgets the factor. The great trap.
+- **(A)**, **(D)** wrong limits.
+
+```remember
+**Jacobian: how much one little square grows.**
+```
+
+*Official key: B.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2014-s2-q26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'To evaluate the double integral $\displaystyle\int0^8\left(\int{y/2}^{(y/2)+1}\left(\frac{2x - y}{2}\right)dx\right)dy$, we make the substitution $u =...'), stem_md = 'To evaluate the double integral $\displaystyle\int_0^8\left(\int_{y/2}^{(y/2)+1}\left(\frac{2x - y}{2}\right)dx\right)dy$, we make the substitution $u = \left(\dfrac{2x - y}{2}\right)$ and $v = \dfrac{y}{2}$. The integral will reduce to
-', solution_md = '**Idea:** change the limits and multiply by the Jacobian. See *Double integrals and volume → Worked example 5*.
+', solution_md = '**Answer: (B) $\int_0^4\left(\int_0^1 2u\,du\right)dv$.**
 
-**Steps:**
-- Back-substitute: $y = 2v$, $x = u + v$. Jacobian $\begin{vmatrix} x_u & x_v \\ y_u & y_v \end{vmatrix} = \begin{vmatrix} 1 & 1 \\ 0 & 2 \end{vmatrix} = 2$, so $dx\,dy = 2\,du\,dv$.
-- Limits: $x = \tfrac y2$ gives $u = 0$; $x = \tfrac y2 + 1$ gives $u = 1$; $y$ from 0 to 8 gives $v$ from 0 to 4.
-- Integrand $\dfrac{2x - y}{2} = u$. So the integral is $\displaystyle\int_0^4\int_0^1 2u\,du\,dv$: **(B)**.
+### The idea
+New variables: new limits **and** a factor for the changed size of the little area.
 
-**Trap:** (C) forgets the Jacobian. Official key: B.
+### This question, step by step
+1. $x = u+v$, $y = 2v$: factor 2
+2. x = y/2 → u = 0; y/2 + 1 → u = 1; v: 0 to 4. Option **(B)**.
+
+### Why not the others
+- **(C)** forgets the factor. The great trap.
+- **(A)**, **(D)** wrong limits.
+
+```remember
+**Jacobian: how much one little square grows.**
+```
+
+*Official key: B.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-q26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q26', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11087,23 +11407,43 @@ Which of the following statements is true about the set $S$?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The volume enclosed by the surface $f(x, y) = e^x$ over the triangle bounded by the lines $x = y$; $x = 0$; $y = 1$ in the $xy$ plane is .', 'The volume enclosed by the surface $f(x, y) = e^x$ over the triangle bounded by the lines $x = y$; $x = 0$; $y = 1$ in the $xy$ plane is ________.
-', '**Idea:** for each $y$, $x$ runs across the triangle from 0 to $y$. See *Double integrals and volume → Worked example 2*.
+', '**Answer: (A) 0.72.**
 
-**Steps:**
-- The triangle has corners $(0, 0)$, $(0, 1)$, $(1, 1)$: $0 \le x \le y$, $0 \le y \le 1$.
-- Inner: $\int_0^y e^x dx = e^y - 1$. Outer: $\int_0^1 (e^y - 1)dy = (e - 1) - 1 = e - 2 \approx$ **0.72**.
+### The idea
+For each y, x runs from 0 to y. Choose the order that is easy.
 
-Official key: 0.70 to 0.76.
+### This question
+$\int_0^1(e^y-1)dy = e-2 = 0.72$. Option **(A)**.
+
+### Why not the others
+- **(B) 1.72** = e − 1: the last −1 forgotten. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Base ½, height between 1 and e: so 0.5 to 1.36 ✓.**
+```
+
+*Official key: 0.70 to 0.76.*
 ', 'READY', 'NAT', 0.7, 0.76, 2, 'OFFICIAL_KEY', 'gate-2015-s2-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The volume enclosed by the surface $f(x, y) = e^x$ over the triangle bounded by the lines $x = y$; $x = 0$; $y = 1$ in the $xy$ plane is .'), stem_md = 'The volume enclosed by the surface $f(x, y) = e^x$ over the triangle bounded by the lines $x = y$; $x = 0$; $y = 1$ in the $xy$ plane is ________.
-', solution_md = '**Idea:** for each $y$, $x$ runs across the triangle from 0 to $y$. See *Double integrals and volume → Worked example 2*.
+', solution_md = '**Answer: (A) 0.72.**
 
-**Steps:**
-- The triangle has corners $(0, 0)$, $(0, 1)$, $(1, 1)$: $0 \le x \le y$, $0 \le y \le 1$.
-- Inner: $\int_0^y e^x dx = e^y - 1$. Outer: $\int_0^1 (e^y - 1)dy = (e - 1) - 1 = e - 2 \approx$ **0.72**.
+### The idea
+For each y, x runs from 0 to y. Choose the order that is easy.
 
-Official key: 0.70 to 0.76.
+### This question
+$\int_0^1(e^y-1)dy = e-2 = 0.72$. Option **(A)**.
+
+### Why not the others
+- **(B) 1.72** = e − 1: the last −1 forgotten. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Base ½, height between 1 and e: so 0.5 to 1.36 ✓.**
+```
+
+*Official key: 0.70 to 0.76.*
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.7, nat_max = 0.76, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q36', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11131,27 +11471,43 @@ Official key: 0.70 to 0.76.
     VALUES (subj, tid, 'NUMERICAL', 'Let $I = c\displaystyle\iintR xy^2\,dx\,dy$, where $R$ is the region shown in the figure and $c = 6 \times 10^{-4}$. The value of $I$ equals . (Give the...', 'Let $I = c\displaystyle\iint_R xy^2\,dx\,dy$, where $R$ is the region shown in the figure and $c = 6 \times 10^{-4}$. The value of $I$ equals ________. (Give the answer up to two decimal places.)
 
 ![R: the region between the lines x = 1 and x = 5, above the x-axis and below the line y = 2x, which runs from (1, 2) to (5, 10).](fig:q-gate2017-1-17)
-', '**Idea:** for each $x$ from 1 to 5, $y$ runs from 0 up to $2x$. See *Double integrals and volume → Worked example 2*.
+', '**Answer: (A) 1.00.**
 
-**Steps:**
-- Inner: $\int_0^{2x} xy^2\,dy = x \cdot \dfrac{(2x)^3}{3} = \dfrac{8x^4}{3}$.
-- Outer: $\int_1^5 \dfrac{8x^4}{3}dx = \dfrac83 \cdot \dfrac{5^5 - 1}{5} = \dfrac83 \times 624.8 \approx 1666.1$.
-- $I = 6 \times 10^{-4} \times 1666.1 \approx$ **1.00**.
+### The idea
+Strips upwards: y from 0 to 2x; then x from 1 to 5.
 
-Official key: 0.99 to 1.01.
+### This question
+$\int\dfrac{8x^4}{3} = \dfrac{8\cdot3124}{15} = 1666$; · $6\cdot10^{-4}$ = 1.00. Option **(A)**.
+
+### Why not the others
+- **(B)**, **(C)**, **(D)** factors; the great trap: forgetting the x in front of y².
+
+```remember
+**Inner integral: carry x along as a number.**
+```
+
+*Official key: 0.99 to 1.01.*
 ', 'READY', 'NAT', 0.99, 1.01, 2, 'OFFICIAL_KEY', 'gate-2017_1-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $I = c\displaystyle\iintR xy^2\,dx\,dy$, where $R$ is the region shown in the figure and $c = 6 \times 10^{-4}$. The value of $I$ equals . (Give the...'), stem_md = 'Let $I = c\displaystyle\iint_R xy^2\,dx\,dy$, where $R$ is the region shown in the figure and $c = 6 \times 10^{-4}$. The value of $I$ equals ________. (Give the answer up to two decimal places.)
 
 ![R: the region between the lines x = 1 and x = 5, above the x-axis and below the line y = 2x, which runs from (1, 2) to (5, 10).](fig:q-gate2017-1-17)
-', solution_md = '**Idea:** for each $x$ from 1 to 5, $y$ runs from 0 up to $2x$. See *Double integrals and volume → Worked example 2*.
+', solution_md = '**Answer: (A) 1.00.**
 
-**Steps:**
-- Inner: $\int_0^{2x} xy^2\,dy = x \cdot \dfrac{(2x)^3}{3} = \dfrac{8x^4}{3}$.
-- Outer: $\int_1^5 \dfrac{8x^4}{3}dx = \dfrac83 \cdot \dfrac{5^5 - 1}{5} = \dfrac83 \times 624.8 \approx 1666.1$.
-- $I = 6 \times 10^{-4} \times 1666.1 \approx$ **1.00**.
+### The idea
+Strips upwards: y from 0 to 2x; then x from 1 to 5.
 
-Official key: 0.99 to 1.01.
+### This question
+$\int\dfrac{8x^4}{3} = \dfrac{8\cdot3124}{15} = 1666$; · $6\cdot10^{-4}$ = 1.00. Option **(A)**.
+
+### Why not the others
+- **(B)**, **(C)**, **(D)** factors; the great trap: forgetting the x in front of y².
+
+```remember
+**Inner integral: carry x along as a number.**
+```
+
+*Official key: 0.99 to 1.01.*
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.99, nat_max = 1.01, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017_1-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11189,29 +11545,43 @@ Official key: 0.99 to 1.01.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Let $S = \displaystyle\sum{n=0}^{\infty} n\alpha^n$ where $|\alpha| < 1$. The value of $\alpha$ in the range $0 < \alpha < 1$, such that $S = 2\alpha$ is .', 'Let $S = \displaystyle\sum_{n=0}^{\infty} n\alpha^n$ where $|\alpha| < 1$. The value of $\alpha$ in the range $0 < \alpha < 1$, such that $S = 2\alpha$ is _______.
-', '**Idea:** the standard sum $\displaystyle\sum_{n=0}^{\infty} n\alpha^n = \frac{\alpha}{(1 - \alpha)^2}$ for $|\alpha| < 1$. See *Series and Taylor expansion → Worked example 2*.
+', '**Answer: (A) 0.29.**
 
-**Where it comes from:** $\sum \alpha^n = \dfrac{1}{1 - \alpha}$. Differentiate with respect to $\alpha$: $\sum n\alpha^{n-1} = \dfrac{1}{(1 - \alpha)^2}$. Multiply by $\alpha$.
+### The idea
+$\sum n\alpha^n = \dfrac{\alpha}{(1-\alpha)^2}$.
 
-**Steps:**
-- Set $\dfrac{\alpha}{(1 - \alpha)^2} = 2\alpha$. Since $\alpha \ne 0$, divide by $\alpha$: $(1 - \alpha)^2 = \dfrac12$.
-- $1 - \alpha = \dfrac{1}{\sqrt2} \approx 0.707$ (the positive root, because $0 < \alpha < 1$).
-- $\alpha = 1 - 0.707 \approx$ **0.29**.
+### This question
+$(1-\alpha)^2 = \tfrac12$: $1-\alpha = 0.707$; $\alpha = 0.29$. Option **(A)**.
 
-**Trap:** option C (0.71) is $1 - \alpha$, not $\alpha$. Official key: 0.28 to 0.31.
+### Why not the others
+- **(C) 0.71** is 1 − α. The great trap.
+- **(D)**, **(B)** no.
+
+```remember
+**From the sum 1/(1 − α): differentiate, times α.**
+```
+
+*Official key: 0.28 to 0.31.*
 ', 'READY', 'NAT', 0.28, 0.31, 3, 'OFFICIAL_KEY', 'gate2016-s1-q27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $S = \displaystyle\sum{n=0}^{\infty} n\alpha^n$ where $|\alpha| < 1$. The value of $\alpha$ in the range $0 < \alpha < 1$, such that $S = 2\alpha$ is .'), stem_md = 'Let $S = \displaystyle\sum_{n=0}^{\infty} n\alpha^n$ where $|\alpha| < 1$. The value of $\alpha$ in the range $0 < \alpha < 1$, such that $S = 2\alpha$ is _______.
-', solution_md = '**Idea:** the standard sum $\displaystyle\sum_{n=0}^{\infty} n\alpha^n = \frac{\alpha}{(1 - \alpha)^2}$ for $|\alpha| < 1$. See *Series and Taylor expansion → Worked example 2*.
+', solution_md = '**Answer: (A) 0.29.**
 
-**Where it comes from:** $\sum \alpha^n = \dfrac{1}{1 - \alpha}$. Differentiate with respect to $\alpha$: $\sum n\alpha^{n-1} = \dfrac{1}{(1 - \alpha)^2}$. Multiply by $\alpha$.
+### The idea
+$\sum n\alpha^n = \dfrac{\alpha}{(1-\alpha)^2}$.
 
-**Steps:**
-- Set $\dfrac{\alpha}{(1 - \alpha)^2} = 2\alpha$. Since $\alpha \ne 0$, divide by $\alpha$: $(1 - \alpha)^2 = \dfrac12$.
-- $1 - \alpha = \dfrac{1}{\sqrt2} \approx 0.707$ (the positive root, because $0 < \alpha < 1$).
-- $\alpha = 1 - 0.707 \approx$ **0.29**.
+### This question
+$(1-\alpha)^2 = \tfrac12$: $1-\alpha = 0.707$; $\alpha = 0.29$. Option **(A)**.
 
-**Trap:** option C (0.71) is $1 - \alpha$, not $\alpha$. Official key: 0.28 to 0.31.
+### Why not the others
+- **(C) 0.71** is 1 − α. The great trap.
+- **(D)**, **(B)** no.
+
+```remember
+**From the sum 1/(1 − α): differentiate, times α.**
+```
+
+*Official key: 0.28 to 0.31.*
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.28, nat_max = 0.31, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q27', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11237,19 +11607,39 @@ Official key: 0.99 to 1.01.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Consider the complex function $f(z) = \cos z + e^{z^2}$. The coefficient of $z^5$ in the Taylor series expansion of $f(z)$ about the origin is (rounded off...', 'Consider the complex function $f(z) = \cos z + e^{z^2}$. The coefficient of $z^5$ in the Taylor series expansion of $f(z)$ about the origin is ______ (rounded off to 1 decimal place).
-', '**Idea:** even functions have only even powers. See *Series and Taylor expansion → Worked example 5*.
+', '**Answer: (A) 0.0.**
 
-**Steps:** $\cos z = 1 - \frac{z^2}{2} + \frac{z^4}{24} - \dots$ and $e^{z^2} = 1 + z^2 + \frac{z^4}{2} + \dots$ have only even powers of $z$. So the coefficient of $z^5$ is **0.0**.
+### The idea
+Both parts are even functions: only even powers.
 
-**Trap:** misreading $e^{z^2}$ as $e^z$ gives $\frac{1}{5!} \approx 0.008$, which also rounds to 0.0, but for the wrong reason.
+### This question
+$z^5$: none. Option **(A)**.
+
+### Why not the others
+- **(C)** the coefficient of $z^4$ ($\tfrac1{24}+\tfrac12$, about ½). The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Even function: even powers only.**
+```
 ', 'READY', 'NAT', 0, 0, 1, 'UNVERIFIED', 'gate-2024-31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the complex function $f(z) = \cos z + e^{z^2}$. The coefficient of $z^5$ in the Taylor series expansion of $f(z)$ about the origin is (rounded off...'), stem_md = 'Consider the complex function $f(z) = \cos z + e^{z^2}$. The coefficient of $z^5$ in the Taylor series expansion of $f(z)$ about the origin is ______ (rounded off to 1 decimal place).
-', solution_md = '**Idea:** even functions have only even powers. See *Series and Taylor expansion → Worked example 5*.
+', solution_md = '**Answer: (A) 0.0.**
 
-**Steps:** $\cos z = 1 - \frac{z^2}{2} + \frac{z^4}{24} - \dots$ and $e^{z^2} = 1 + z^2 + \frac{z^4}{2} + \dots$ have only even powers of $z$. So the coefficient of $z^5$ is **0.0**.
+### The idea
+Both parts are even functions: only even powers.
 
-**Trap:** misreading $e^{z^2}$ as $e^z$ gives $\frac{1}{5!} \approx 0.008$, which also rounds to 0.0, but for the wrong reason.
+### This question
+$z^5$: none. Option **(A)**.
+
+### Why not the others
+- **(C)** the coefficient of $z^4$ ($\tfrac1{24}+\tfrac12$, about ½). The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Even function: even powers only.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '31', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11275,19 +11665,39 @@ Official key: 0.99 to 1.01.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Roots of the algebraic equation $x^3 + x^2 + x + 1 = 0$ are', 'Roots of the algebraic equation $x^3 + x^2 + x + 1 = 0$ are
-', '**Idea:** factor by grouping. See *Algebra toolkit → Worked example 1*.
+', '**Answer: (D) $(-1, +j, -j)$.**
 
-**Steps:** $x^2(x + 1) + (x + 1) = (x + 1)(x^2 + 1) = 0$. So $x = -1$ or $x^2 = -1$, $x = \pm j$. **(D)**.
+### The idea
+Take out x + 1.
 
-**Quick check:** the sum of the roots must be $-\tfrac ba = -1$: only (D) gives $-1 + j - j = -1$.
+### This question
+$(x+1)(x^2+1) = 0$. Option **(D)**.
+
+### Why not the others
+- **(A)** +1 gives 4. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**All plus signs: no positive root.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Roots of the algebraic equation $x^3 + x^2 + x + 1 = 0$ are'), stem_md = 'Roots of the algebraic equation $x^3 + x^2 + x + 1 = 0$ are
-', solution_md = '**Idea:** factor by grouping. See *Algebra toolkit → Worked example 1*.
+', solution_md = '**Answer: (D) $(-1, +j, -j)$.**
 
-**Steps:** $x^2(x + 1) + (x + 1) = (x + 1)(x^2 + 1) = 0$. So $x = -1$ or $x^2 = -1$, $x = \pm j$. **(D)**.
+### The idea
+Take out x + 1.
 
-**Quick check:** the sum of the roots must be $-\tfrac ba = -1$: only (D) gives $-1 + j - j = -1$.
+### This question
+$(x+1)(x^2+1) = 0$. Option **(D)**.
+
+### Why not the others
+- **(A)** +1 gives 4. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**All plus signs: no positive root.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11313,27 +11723,49 @@ Official key: 0.99 to 1.01.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '$ax^3 + bx^2 + cx + d$ is a polynomial on real $x$ over real coefficients $a, b, c, d$ wherein $a \ne 0$. Which of the following statements is true?', '$ax^3 + bx^2 + cx + d$ is a polynomial on real $x$ over real coefficients $a, b, c, d$ wherein $a \ne 0$. Which of the following statements is true?
-', '**Idea:** test each statement with a quick example. See *Algebra toolkit* (formula box).
+', '**Answer: (A) $d$ can be chosen to ensure that $x = 0$ is a root for any given set $a, b, c$.**
 
-**Steps:**
-- (A): choose $d = 0$; then $x = 0$ is a root whatever $a, b, c$ are. True.
-- (B): false. $(x - 1)^3 = x^3 - 3x^2 + 3x - 1$ has all three roots equal.
-- (C): false. A real cubic always has at least one real root.
-- (D): for fixed $a, b, d$, a large enough negative $c$ (with $a > 0$) gives two turning points far apart and three real roots, so read plainly (D) is false.
+### The idea
+At x = 0 only d is left.
 
-**(A)**. The official key reads "A or D": marks were given for either, probably because (D) can be read in more than one way. (A) is the safe answer.
+### This question
+d = 0. Option **(A)**.
+
+### Why not the others
+- **(C)** a real cubic always crosses the axis. The great trap.
+- **(B)** $(x-1)^3$: all three alike.
+- **(D)** read plainly it is false: a very negative c bends the curve enough for three roots.
+
+```watchout
+The official key reads "A or D": marks were given for either, as (D) can be read in two ways. (A) is the safe one.
+```
+
+```remember
+**Odd degree: at least one real root.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2020-1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '$ax^3 + bx^2 + cx + d$ is a polynomial on real $x$ over real coefficients $a, b, c, d$ wherein $a \ne 0$. Which of the following statements is true?'), stem_md = '$ax^3 + bx^2 + cx + d$ is a polynomial on real $x$ over real coefficients $a, b, c, d$ wherein $a \ne 0$. Which of the following statements is true?
-', solution_md = '**Idea:** test each statement with a quick example. See *Algebra toolkit* (formula box).
+', solution_md = '**Answer: (A) $d$ can be chosen to ensure that $x = 0$ is a root for any given set $a, b, c$.**
 
-**Steps:**
-- (A): choose $d = 0$; then $x = 0$ is a root whatever $a, b, c$ are. True.
-- (B): false. $(x - 1)^3 = x^3 - 3x^2 + 3x - 1$ has all three roots equal.
-- (C): false. A real cubic always has at least one real root.
-- (D): for fixed $a, b, d$, a large enough negative $c$ (with $a > 0$) gives two turning points far apart and three real roots, so read plainly (D) is false.
+### The idea
+At x = 0 only d is left.
 
-**(A)**. The official key reads "A or D": marks were given for either, probably because (D) can be read in more than one way. (A) is the safe answer.
+### This question
+d = 0. Option **(A)**.
+
+### Why not the others
+- **(C)** a real cubic always crosses the axis. The great trap.
+- **(B)** $(x-1)^3$: all three alike.
+- **(D)** read plainly it is false: a very negative c bends the curve enough for three roots.
+
+```watchout
+The official key reads "A or D": marks were given for either, as (D) can be read in two ways. (A) is the safe one.
+```
+
+```remember
+**Odd degree: at least one real root.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2020-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11359,23 +11791,43 @@ Official key: 0.99 to 1.01.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Let $p(z) = z^3 + (1 + j)z^2 + (2 + j)z + 3$, where $z$ is a complex number. Which one of the following is true?', 'Let $p(z) = z^3 + (1 + j)z^2 + (2 + j)z + 3$, where $z$ is a complex number. Which one of the following is true?
-', '**Idea:** with complex coefficients the conjugate-pair rule fails; use the sum of the roots. See *Algebra toolkit → Worked example 4*.
+', '**Answer: (D) All the roots cannot be real.**
 
-**Steps:**
-- Sum of the roots $= -(1 + j)$, which is not real. So (B) is false, and the roots cannot all be real (three real numbers add up to a real number): (D) is true.
-- (A) and (C) need real coefficients, which $p$ does not have. For example $\overline{p(z)}$ has $(1 - j)$ where $p(\bar z)$ has $(1 + j)$.
+### The idea
+The sum of the roots is $-(1+j)$: not real. So not all roots can be.
 
-**(D)**. Official key: D.
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(C)** pairs only for **real** coefficients. The great trap.
+- **(A)** the same. **(B)** no.
+
+```remember
+**Sum of roots = −(second coefficient).**
+```
+
+*Official key: D.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2021-2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $p(z) = z^3 + (1 + j)z^2 + (2 + j)z + 3$, where $z$ is a complex number. Which one of the following is true?'), stem_md = 'Let $p(z) = z^3 + (1 + j)z^2 + (2 + j)z + 3$, where $z$ is a complex number. Which one of the following is true?
-', solution_md = '**Idea:** with complex coefficients the conjugate-pair rule fails; use the sum of the roots. See *Algebra toolkit → Worked example 4*.
+', solution_md = '**Answer: (D) All the roots cannot be real.**
 
-**Steps:**
-- Sum of the roots $= -(1 + j)$, which is not real. So (B) is false, and the roots cannot all be real (three real numbers add up to a real number): (D) is true.
-- (A) and (C) need real coefficients, which $p$ does not have. For example $\overline{p(z)}$ has $(1 - j)$ where $p(\bar z)$ has $(1 + j)$.
+### The idea
+The sum of the roots is $-(1+j)$: not real. So not all roots can be.
 
-**(D)**. Official key: D.
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(C)** pairs only for **real** coefficients. The great trap.
+- **(A)** the same. **(B)** no.
+
+```remember
+**Sum of roots = −(second coefficient).**
+```
+
+*Official key: D.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2021-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11401,23 +11853,43 @@ Official key: 0.99 to 1.01.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'In the open interval $(0, 1)$, the polynomial $p(x) = x^4 - 4x^3 + 2$ has', 'In the open interval $(0, 1)$, the polynomial $p(x) = x^4 - 4x^3 + 2$ has
-', '**Idea:** a sign change gives at least one root; a function that only falls gives at most one. See *Algebra toolkit → Worked example 3*.
+', '**Answer: (B) one real root.**
 
-**Steps:**
-- $p(0) = 2 > 0$, $p(1) = 1 - 4 + 2 = -1 < 0$: at least one root in $(0, 1)$.
-- $p''(x) = 4x^3 - 12x^2 = 4x^2(x - 3) < 0$ for $0 < x < 1$: $p$ only falls there, so it crosses zero once.
+### The idea
+Sign change: at least one. Always falling: at most one.
 
-**One real root (B)**. Official key: B.
+### This question
+$p(0) = 2$, $p(1) = -1$; slope $4x^2(x-3) < 0$. Option **(B)**.
+
+### Why not the others
+- **(A)** the great trap: degree 4 has more roots, but not in (0, 1).
+- **(C)**, **(D)** no.
+
+```remember
+**Sign change + one direction = exactly one.**
+```
+
+*Official key: B.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2021-26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the open interval $(0, 1)$, the polynomial $p(x) = x^4 - 4x^3 + 2$ has'), stem_md = 'In the open interval $(0, 1)$, the polynomial $p(x) = x^4 - 4x^3 + 2$ has
-', solution_md = '**Idea:** a sign change gives at least one root; a function that only falls gives at most one. See *Algebra toolkit → Worked example 3*.
+', solution_md = '**Answer: (B) one real root.**
 
-**Steps:**
-- $p(0) = 2 > 0$, $p(1) = 1 - 4 + 2 = -1 < 0$: at least one root in $(0, 1)$.
-- $p''(x) = 4x^3 - 12x^2 = 4x^2(x - 3) < 0$ for $0 < x < 1$: $p$ only falls there, so it crosses zero once.
+### The idea
+Sign change: at least one. Always falling: at most one.
 
-**One real root (B)**. Official key: B.
+### This question
+$p(0) = 2$, $p(1) = -1$; slope $4x^2(x-3) < 0$. Option **(B)**.
+
+### Why not the others
+- **(A)** the great trap: degree 4 has more roots, but not in (0, 1).
+- **(C)**, **(D)** no.
+
+```remember
+**Sign change + one direction = exactly one.**
+```
+
+*Official key: B.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2021-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '26', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11448,14 +11920,22 @@ $$2x^2 + y^2 = 34$$
 $$x + 2y = 11$$
 
 The value of $(x + y)$ is _______.
-', '**Idea:** substitute from the linear equation. See *Algebra toolkit → Worked example 5*.
+', '**Answer: (A) 7.**
 
-**Steps:**
-- $x = 11 - 2y$. Then $2(11 - 2y)^2 + y^2 = 34$ gives $9y^2 - 88y + 208 = 0$.
-- $y = \dfrac{88 \pm 16}{18}$: $y = 4$ (an integer) or $y = \tfrac{52}{9}$ (not an integer).
-- $y = 4$, $x = 3$. Check: $18 + 16 = 34$. So $x + y =$ **7**.
+### The idea
+Whole numbers: try. $2x^2+y^2 = 34$ has few.
 
-**Faster:** try small integers: $y^2 \le 34$ and $34 - y^2$ must be twice a square: $y = 4$ gives $2x^2 = 18$, $x = \pm3$; only $x = 3$ fits $x + 2y = 11$. Official key: 7.
+### This question
+$y = 4$, $x = 3$: $18+16$ ✓; $3+8 = 11$ ✓. Sum 7. Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)**, **(D)** the great trap: the second root of the quadratic is no whole number.
+
+```remember
+**"Integers" is a hint: try.**
+```
+
+*Official key: 7.*
 ', 'READY', 'NAT', 7, 7, 1, 'OFFICIAL_KEY', 'gate-2017_2-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $x$ and $y$ be integers satisfying the following equations $$2x^2 + y^2 = 34$$ $$x + 2y = 11$$ The value of $(x + y)$ is .'), stem_md = 'Let $x$ and $y$ be integers satisfying the following equations
@@ -11464,14 +11944,22 @@ $$2x^2 + y^2 = 34$$
 $$x + 2y = 11$$
 
 The value of $(x + y)$ is _______.
-', solution_md = '**Idea:** substitute from the linear equation. See *Algebra toolkit → Worked example 5*.
+', solution_md = '**Answer: (A) 7.**
 
-**Steps:**
-- $x = 11 - 2y$. Then $2(11 - 2y)^2 + y^2 = 34$ gives $9y^2 - 88y + 208 = 0$.
-- $y = \dfrac{88 \pm 16}{18}$: $y = 4$ (an integer) or $y = \tfrac{52}{9}$ (not an integer).
-- $y = 4$, $x = 3$. Check: $18 + 16 = 34$. So $x + y =$ **7**.
+### The idea
+Whole numbers: try. $2x^2+y^2 = 34$ has few.
 
-**Faster:** try small integers: $y^2 \le 34$ and $34 - y^2$ must be twice a square: $y = 4$ gives $2x^2 = 18$, $x = \pm3$; only $x = 3$ fits $x + 2y = 11$. Official key: 7.
+### This question
+$y = 4$, $x = 3$: $18+16$ ✓; $3+8 = 11$ ✓. Sum 7. Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)**, **(D)** the great trap: the second root of the quadratic is no whole number.
+
+```remember
+**"Integers" is a hint: try.**
+```
+
+*Official key: 7.*
 ', status = 'READY', answer_type = 'NAT', nat_min = 7, nat_max = 7, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017_2-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11497,25 +11985,43 @@ The value of $(x + y)$ is _______.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Let $y^2 - 2y + 1 = x$ and $\sqrt{x} + y = 5$. The value of $x + \sqrt{y}$ equals . (Give the answer up to three decimal places)', 'Let $y^2 - 2y + 1 = x$ and $\sqrt{x} + y = 5$. The value of $x + \sqrt{y}$ equals _______. (Give the answer up to three decimal places)
-', '**Idea:** the left side of the first equation is a perfect square. See *Algebra toolkit → Worked example 6*.
+', '**Answer: (A) 5.732.**
 
-**Steps:**
-- $x = (y - 1)^2$, so $\sqrt x = |y - 1|$.
-- If $y \ge 1$: $(y - 1) + y = 5$, so $y = 3$ and $x = 4$. (If $y < 1$: $(1 - y) + y = 1 \ne 5$, no solution.)
-- $x + \sqrt y = 4 + \sqrt3 \approx$ **5.732**.
+### The idea
+The left side is $(y-1)^2$: so $\sqrt x = y-1$.
 
-Official key: 5.7 to 5.8.
+### This question
+$2y-1 = 5$: y = 3, x = 4; $4+\sqrt3 = 5.732$. Option **(A)**.
+
+### Why not the others
+- **(C) 4.732** x = 3. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+$\sqrt3 = 1.732$.
+```
+
+*Official key: 5.7 to 5.8.*
 ', 'READY', 'NAT', 5.7, 5.8, 2, 'OFFICIAL_KEY', 'gate-2017_2-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $y^2 - 2y + 1 = x$ and $\sqrt{x} + y = 5$. The value of $x + \sqrt{y}$ equals . (Give the answer up to three decimal places)'), stem_md = 'Let $y^2 - 2y + 1 = x$ and $\sqrt{x} + y = 5$. The value of $x + \sqrt{y}$ equals _______. (Give the answer up to three decimal places)
-', solution_md = '**Idea:** the left side of the first equation is a perfect square. See *Algebra toolkit → Worked example 6*.
+', solution_md = '**Answer: (A) 5.732.**
 
-**Steps:**
-- $x = (y - 1)^2$, so $\sqrt x = |y - 1|$.
-- If $y \ge 1$: $(y - 1) + y = 5$, so $y = 3$ and $x = 4$. (If $y < 1$: $(1 - y) + y = 1 \ne 5$, no solution.)
-- $x + \sqrt y = 4 + \sqrt3 \approx$ **5.732**.
+### The idea
+The left side is $(y-1)^2$: so $\sqrt x = y-1$.
 
-Official key: 5.7 to 5.8.
+### This question
+$2y-1 = 5$: y = 3, x = 4; $4+\sqrt3 = 5.732$. Option **(A)**.
+
+### Why not the others
+- **(C) 4.732** x = 3. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+$\sqrt3 = 1.732$.
+```
+
+*Official key: 5.7 to 5.8.*
 ', status = 'READY', answer_type = 'NAT', nat_min = 5.7, nat_max = 5.8, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017_2-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11541,25 +12047,43 @@ Official key: 5.7 to 5.8.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Suppose the circles $x^2 + y^2 = 1$ and $(x - 1)^2 + (y - 1)^2 = r^2$ intersect each other orthogonally at the point $(u, v)$. Then $u + v =$ .', 'Suppose the circles $x^2 + y^2 = 1$ and $(x - 1)^2 + (y - 1)^2 = r^2$ intersect each other orthogonally at the point $(u, v)$. Then $u + v =$ ________.
-', '**Idea:** orthogonal circles: $d^2 = r_1^2 + r_2^2$; then subtract the equations to get the line through the meeting points. See *Algebra toolkit → Worked examples 7 and 8*.
+', '**Answer: (A) 1.**
 
-**Steps:**
-- Centres $(0, 0)$ and $(1, 1)$: $d^2 = 2$. So $2 = 1 + r^2$ and $r = 1$.
-- Second circle: $x^2 - 2x + 1 + y^2 - 2y + 1 = 1$. Subtract $x^2 + y^2 = 1$: $-2x - 2y + 2 = 0$, so $x + y = 1$.
-- The meeting point $(u, v)$ lies on this line: $u + v =$ **1**.
+### The idea
+At right angles: Pythagoras between the centres: $2 = 1+r^2$: r = 1. Then subtract the circles.
 
-Official key: 1.
+### This question
+$2x+2y-2 = 1-1$: $x+y = 1$. Option **(A)**.
+
+### Why not the others
+- **(D) 1.41** the distance of the centres. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**Circle − circle = the line through the meeting points.**
+```
+
+*Official key: 1.*
 ', 'READY', 'NAT', 1, 1, 2, 'OFFICIAL_KEY', 'gate-2021-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Suppose the circles $x^2 + y^2 = 1$ and $(x - 1)^2 + (y - 1)^2 = r^2$ intersect each other orthogonally at the point $(u, v)$. Then $u + v =$ .'), stem_md = 'Suppose the circles $x^2 + y^2 = 1$ and $(x - 1)^2 + (y - 1)^2 = r^2$ intersect each other orthogonally at the point $(u, v)$. Then $u + v =$ ________.
-', solution_md = '**Idea:** orthogonal circles: $d^2 = r_1^2 + r_2^2$; then subtract the equations to get the line through the meeting points. See *Algebra toolkit → Worked examples 7 and 8*.
+', solution_md = '**Answer: (A) 1.**
 
-**Steps:**
-- Centres $(0, 0)$ and $(1, 1)$: $d^2 = 2$. So $2 = 1 + r^2$ and $r = 1$.
-- Second circle: $x^2 - 2x + 1 + y^2 - 2y + 1 = 1$. Subtract $x^2 + y^2 = 1$: $-2x - 2y + 2 = 0$, so $x + y = 1$.
-- The meeting point $(u, v)$ lies on this line: $u + v =$ **1**.
+### The idea
+At right angles: Pythagoras between the centres: $2 = 1+r^2$: r = 1. Then subtract the circles.
 
-Official key: 1.
+### This question
+$2x+2y-2 = 1-1$: $x+y = 1$. Option **(A)**.
+
+### Why not the others
+- **(D) 1.41** the distance of the centres. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**Circle − circle = the line through the meeting points.**
+```
+
+*Official key: 1.*
 ', status = 'READY', answer_type = 'NAT', nat_min = 1, nat_max = 1, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2021-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11737,29 +12261,39 @@ $x$ and $y$ are both made of $t$. So put them in at once. Then only one letter i
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two fair dice are rolled and the sum $r$ of the numbers turned up is considered', 'Two fair dice are rolled and the sum $r$ of the numbers turned up is considered
-', '**Idea:** there are $6 \times 6 = 36$ equally likely outcomes. Count the ways to get each sum, then check each option. For "given that" (conditional) chances, count only inside the given group. See *Counting and basic probability* and *Conditional probability*.
+', '**Answer: (C) $\Pr(r = 8 \mid r/4 \text{ is an integer}) = \tfrac{5}{9}$.**
 
-**Steps:**
-- Ways to get each sum: 2→1, 3→2, 4→3, 5→4, 6→5, 7→6, 8→5, 9→4, 10→3, 11→2, 12→1.
-- (A): $r > 6$ means sums 7 to 12: $6 + 5 + 4 + 3 + 2 + 1 = 21$ ways, so $21/36 = 7/12$, not $1/6$. False.
-- (B): $r$ is 3, 6, 9 or 12: $2 + 5 + 4 + 1 = 12$ ways, so $12/36 = 1/3$, not $5/6$. False.
-- (C): $r/4$ is an integer when $r$ is 4, 8 or 12: $3 + 5 + 1 = 9$ ways. Of these, $r = 8$ is 5 ways. So the chance is $5/9$. True. **(C)**.
-- (D): $r/5$ is an integer when $r$ is 5 or 10. Then $r$ can never be 6, so the chance is 0, not $1/18$. False.
+### The idea
+"Given that" shrinks the world. Count only there.
 
-**Trap:** in (C), dividing by all 36 outcomes gives $5/36$. "Given that $r/4$ is an integer" shrinks the outcomes to those 9 cases first.
+### This question
+Sums 4, 8, 12: 3 + 5 + 1 = 9 ways; 8: 5. Option **(C)**.
+
+### Why not the others
+- **(A)** 21/36. **(B)** 12/36.
+- **(D)** 6 is not divisible by 5: 0. The great trap.
+
+```remember
+**Ways: 2 → 1, up to 7 → 6, down to 12 → 1.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2006-27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two fair dice are rolled and the sum $r$ of the numbers turned up is considered'), stem_md = 'Two fair dice are rolled and the sum $r$ of the numbers turned up is considered
-', solution_md = '**Idea:** there are $6 \times 6 = 36$ equally likely outcomes. Count the ways to get each sum, then check each option. For "given that" (conditional) chances, count only inside the given group. See *Counting and basic probability* and *Conditional probability*.
+', solution_md = '**Answer: (C) $\Pr(r = 8 \mid r/4 \text{ is an integer}) = \tfrac{5}{9}$.**
 
-**Steps:**
-- Ways to get each sum: 2→1, 3→2, 4→3, 5→4, 6→5, 7→6, 8→5, 9→4, 10→3, 11→2, 12→1.
-- (A): $r > 6$ means sums 7 to 12: $6 + 5 + 4 + 3 + 2 + 1 = 21$ ways, so $21/36 = 7/12$, not $1/6$. False.
-- (B): $r$ is 3, 6, 9 or 12: $2 + 5 + 4 + 1 = 12$ ways, so $12/36 = 1/3$, not $5/6$. False.
-- (C): $r/4$ is an integer when $r$ is 4, 8 or 12: $3 + 5 + 1 = 9$ ways. Of these, $r = 8$ is 5 ways. So the chance is $5/9$. True. **(C)**.
-- (D): $r/5$ is an integer when $r$ is 5 or 10. Then $r$ can never be 6, so the chance is 0, not $1/18$. False.
+### The idea
+"Given that" shrinks the world. Count only there.
 
-**Trap:** in (C), dividing by all 36 outcomes gives $5/36$. "Given that $r/4$ is an integer" shrinks the outcomes to those 9 cases first.
+### This question
+Sums 4, 8, 12: 3 + 5 + 1 = 9 ways; 8: 5. Option **(C)**.
+
+### Why not the others
+- **(A)** 21/36. **(B)** 12/36.
+- **(D)** 6 is not divisible by 5: 0. The great trap.
+
+```remember
+**Ways: 2 → 1, up to 7 → 6, down to 12 → 1.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2006-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '27', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11791,13 +12325,21 @@ $x$ and $y$ are both made of $t$. So put them in at once. Then only one letter i
 | Probability | 1/4 | 1/8 | 1/8 | 1/8 | 1/8 | 1/4 |
 
 If three identical dice as the above are thrown, the probability of occurrence of values 1, 5 and 6 on the three dice is
-', '**Idea:** the dice are independent, so multiply the chances. See *Counting and basic probability → Worked example 4*.
+', '**Answer: (C) $1/128$.**
 
-**Steps:**
-- Read as "the first die shows 1, the second 5, the third 6": $\tfrac14 \times \tfrac18 \times \tfrac14 = \tfrac{1}{128}$. **(C)**.
-- Check (A): $3, 4, 5$ gives $\left(\tfrac18\right)^3 = \tfrac{1}{512}$. Check (B): $1, 2, 5$ gives $\tfrac14 \cdot \tfrac18 \cdot \tfrac18 = \tfrac{1}{256}$. Neither equals $\tfrac{1}{128}$.
+### The idea
+Independent: multiply.
 
-**Trap:** if the values could come in any order, multiply by $3! = 6$ to get $\tfrac{6}{128} = \tfrac{3}{64}$. That is not an option, so the paper means one fixed order. (D) is just the sum $\tfrac14 + \tfrac18 + \tfrac14$, which is wrong because the dice must all happen together.
+### This question
+$\tfrac14\cdot\tfrac18\cdot\tfrac14 = \dfrac{1}{128}$. Option **(C)**.
+
+### Why not the others
+- **(B)** 1, 2, 5: 1/256. **(A)** 1/512.
+- **(D) 5/8** added. The great trap.
+
+```remember
+**Here in the given order. In any order it would be six times that.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A loaded dice has following probability distribution of occurrences | Dice value | 1 | 2 | 3 | 4 | 5 | 6 | |---|---|---|---|---|---|---| | Probability | 1/4...'), stem_md = 'A loaded dice has following probability distribution of occurrences
@@ -11807,13 +12349,21 @@ If three identical dice as the above are thrown, the probability of occurrence o
 | Probability | 1/4 | 1/8 | 1/8 | 1/8 | 1/8 | 1/4 |
 
 If three identical dice as the above are thrown, the probability of occurrence of values 1, 5 and 6 on the three dice is
-', solution_md = '**Idea:** the dice are independent, so multiply the chances. See *Counting and basic probability → Worked example 4*.
+', solution_md = '**Answer: (C) $1/128$.**
 
-**Steps:**
-- Read as "the first die shows 1, the second 5, the third 6": $\tfrac14 \times \tfrac18 \times \tfrac14 = \tfrac{1}{128}$. **(C)**.
-- Check (A): $3, 4, 5$ gives $\left(\tfrac18\right)^3 = \tfrac{1}{512}$. Check (B): $1, 2, 5$ gives $\tfrac14 \cdot \tfrac18 \cdot \tfrac18 = \tfrac{1}{256}$. Neither equals $\tfrac{1}{128}$.
+### The idea
+Independent: multiply.
 
-**Trap:** if the values could come in any order, multiply by $3! = 6$ to get $\tfrac{6}{128} = \tfrac{3}{64}$. That is not an option, so the paper means one fixed order. (D) is just the sum $\tfrac14 + \tfrac18 + \tfrac14$, which is wrong because the dice must all happen together.
+### This question
+$\tfrac14\cdot\tfrac18\cdot\tfrac14 = \dfrac{1}{128}$. Option **(C)**.
+
+### Why not the others
+- **(B)** 1, 2, 5: 1/256. **(A)** 1/512.
+- **(D) 5/8** added. The great trap.
+
+```remember
+**Here in the given order. In any order it would be six times that.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '54', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11839,23 +12389,39 @@ If three identical dice as the above are thrown, the probability of occurrence o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Assume for simplicity that $N$ people, all born in April (a month of 30 days), are collected in a room. Consider the event of at least two people in the...', 'Assume for simplicity that $N$ people, all born in April (a month of 30 days), are collected in a room. Consider the event of at least two people in the room being born on the same date of the month, even if in different years, e.g. 1980 and 1985. What is the smallest $N$ so that the probability of this event exceeds 0.5?
-', '**Idea:** find the chance that all dates are different, then take it away from 1. See *Counting and basic probability → Worked example 6*.
+', '**Answer: (B) 7.**
 
-**Steps:** $P(\text{all different}) = \dfrac{30}{30}\cdot\dfrac{29}{30}\cdot\dfrac{28}{30}\cdots$
-- $N = 6$: $P(\text{all different}) = \dfrac{30 \cdot 29 \cdot 28 \cdot 27 \cdot 26 \cdot 25}{30^6} \approx 0.586$, so $P(\text{share}) \approx 0.414$.
-- $N = 7$: multiply by $\tfrac{24}{30}$: $0.586 \times 0.8 \approx 0.469$, so $P(\text{share}) \approx 0.531 > 0.5$.
+### The idea
+Count the opposite: all dates different.
 
-Smallest $N = 7$. **(B)**.
+### This question
+$\dfrac{29}{30}\cdot\dfrac{28}{30}\cdots$: 6 people 0.59; 7 people 0.47 < ½. Option **(B)**.
+
+### Why not the others
+- **(C) 15**, **(D) 16** half the month. The great trap.
+- **(A)** no.
+
+```remember
+**About 1.2·√30 = 6.5.** (Year: 23.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Assume for simplicity that $N$ people, all born in April (a month of 30 days), are collected in a room. Consider the event of at least two people in the...'), stem_md = 'Assume for simplicity that $N$ people, all born in April (a month of 30 days), are collected in a room. Consider the event of at least two people in the room being born on the same date of the month, even if in different years, e.g. 1980 and 1985. What is the smallest $N$ so that the probability of this event exceeds 0.5?
-', solution_md = '**Idea:** find the chance that all dates are different, then take it away from 1. See *Counting and basic probability → Worked example 6*.
+', solution_md = '**Answer: (B) 7.**
 
-**Steps:** $P(\text{all different}) = \dfrac{30}{30}\cdot\dfrac{29}{30}\cdot\dfrac{28}{30}\cdots$
-- $N = 6$: $P(\text{all different}) = \dfrac{30 \cdot 29 \cdot 28 \cdot 27 \cdot 26 \cdot 25}{30^6} \approx 0.586$, so $P(\text{share}) \approx 0.414$.
-- $N = 7$: multiply by $\tfrac{24}{30}$: $0.586 \times 0.8 \approx 0.469$, so $P(\text{share}) \approx 0.531 > 0.5$.
+### The idea
+Count the opposite: all dates different.
 
-Smallest $N = 7$. **(B)**.
+### This question
+$\dfrac{29}{30}\cdot\dfrac{28}{30}\cdots$: 6 people 0.59; 7 people 0.47 < ½. Option **(B)**.
+
+### Why not the others
+- **(C) 15**, **(D) 16** half the month. The great trap.
+- **(A)** no.
+
+```remember
+**About 1.2·√30 = 6.5.** (Year: 23.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '34', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11881,19 +12447,43 @@ Smallest $N = 7$. **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Consider a dice with the property that the probability of a face with $n$ dots showing up is proportional to $n$. The probability of the face with three...', 'Consider a dice with the property that the probability of a face with $n$ dots showing up is proportional to $n$. The probability of the face with three dots showing up is ________.
-', '**Idea:** write $P(n) = kn$ and make all six chances add up to 1. See *Counting and basic probability → Worked example 4*.
+', '**Answer: (A) $0.143$.**
 
-**Steps:** $k(1 + 2 + 3 + 4 + 5 + 6) = 21k = 1$, so $k = \tfrac{1}{21}$. Then $P(3) = \tfrac{3}{21} = \tfrac17 \approx 0.143$.
+### The idea
+Shares 1 to 6: together 21.
 
-**Trap:** $\tfrac16 \approx 0.167$ is the fair die. If the chance were proportional to $n^2$ the answer would be $\tfrac{9}{91} \approx 0.099$. Official key: 0.13 to 0.15.
+### This question
+$\dfrac{3}{21} = \dfrac17$. Option **(A)**.
+
+### Why not the others
+- **(B)** a fair die. The great trap.
+- **(C)** with n². **(D)** no.
+
+```remember
+**Share ÷ sum of shares.**
+```
+
+*Official key: 0.13 to 0.15.*
 ', 'READY', 'NAT', 0.13, 0.15, 1, 'OFFICIAL_KEY', 'gate-2014-s2-q2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider a dice with the property that the probability of a face with $n$ dots showing up is proportional to $n$. The probability of the face with three...'), stem_md = 'Consider a dice with the property that the probability of a face with $n$ dots showing up is proportional to $n$. The probability of the face with three dots showing up is ________.
-', solution_md = '**Idea:** write $P(n) = kn$ and make all six chances add up to 1. See *Counting and basic probability → Worked example 4*.
+', solution_md = '**Answer: (A) $0.143$.**
 
-**Steps:** $k(1 + 2 + 3 + 4 + 5 + 6) = 21k = 1$, so $k = \tfrac{1}{21}$. Then $P(3) = \tfrac{3}{21} = \tfrac17 \approx 0.143$.
+### The idea
+Shares 1 to 6: together 21.
 
-**Trap:** $\tfrac16 \approx 0.167$ is the fair die. If the chance were proportional to $n^2$ the answer would be $\tfrac{9}{91} \approx 0.099$. Official key: 0.13 to 0.15.
+### This question
+$\dfrac{3}{21} = \dfrac17$. Option **(A)**.
+
+### Why not the others
+- **(B)** a fair die. The great trap.
+- **(C)** with n². **(D)** no.
+
+```remember
+**Share ÷ sum of shares.**
+```
+
+*Official key: 0.13 to 0.15.*
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.13, nat_max = 0.15, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-q2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11920,40 +12510,48 @@ Smallest $N = 7$. **(B)**.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Candidates were asked to come to an interview with 3 pens each. Black, blue, green and red were the permitted pen colours that the candidate could bring....', 'Candidates were asked to come to an interview with 3 pens each. Black, blue, green and red were the permitted pen colours that the
 candidate could bring. The probability that a candidate comes with all 3 pens having the same colour is _____.
-', '**Idea used (the way the official key counts):** what matters is the *set of colours* a candidate brings, and every possible set is
-taken as equally likely. The order of the pens does not matter and a colour may repeat. See *Counting and basic probability → Counting tools*.
+', '**Answer: (B) 0.2.**
 
-1. Count the possible colour sets of 3 pens from 4 colours (repetition allowed, order not important).
-   - All three the same: 4 ways (BBB, LLL, GGG, RRR).
-   - Two the same and one different: choose the repeated colour (4) and the other colour (3): $4 \times 3 = 12$ ways.
-   - All three different: choose 3 of the 4 colours: 4 ways.
-   - Total $= 4 + 12 + 4 = 20$. (Formula: $\binom{4 + 3 - 1}{3} = \binom{6}{3} = 20$.)
-2. Favourable (all the same colour) $= 4$.
-3. Probability $= 4 \div 20 = 0.2$.
+### The idea
+The key counts **sets of colours**, not orders. How many different sets of 3 pens from 4 colours?
 
-**Note:** if each pen''s colour were chosen independently (64 ordered outcomes), the answer would be $4/64 = 0.0625$ (option A).
-GATE''s key used the colour-set count, 0.2.
+### This question
+$^{4+3-1}C_3 = 20$ sets; 4 of one colour: 0.2. Option **(B)**.
 
-**Answer: 0.2.**
+### Why not the others
+- **(A) 0.0625** if every pen is chosen by itself: $\dfrac{4}{64}$. The great trap.
+- **(C)**, **(D)** no.
+
+```watchout
+Both ways of counting can be defended: the question does not say how the pens are chosen. The official key takes 0.2.
+```
+
+```remember
+**With repetition, order does not matter: ⁿ⁺ʳ⁻¹Cᵣ.**
+```
 ', 'READY', 'NAT', 0.2, 0.2, 2, 'OFFICIAL_KEY', 'gate2016-s1-q26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Candidates were asked to come to an interview with 3 pens each. Black, blue, green and red were the permitted pen colours that the candidate could bring....'), stem_md = 'Candidates were asked to come to an interview with 3 pens each. Black, blue, green and red were the permitted pen colours that the
 candidate could bring. The probability that a candidate comes with all 3 pens having the same colour is _____.
-', solution_md = '**Idea used (the way the official key counts):** what matters is the *set of colours* a candidate brings, and every possible set is
-taken as equally likely. The order of the pens does not matter and a colour may repeat. See *Counting and basic probability → Counting tools*.
+', solution_md = '**Answer: (B) 0.2.**
 
-1. Count the possible colour sets of 3 pens from 4 colours (repetition allowed, order not important).
-   - All three the same: 4 ways (BBB, LLL, GGG, RRR).
-   - Two the same and one different: choose the repeated colour (4) and the other colour (3): $4 \times 3 = 12$ ways.
-   - All three different: choose 3 of the 4 colours: 4 ways.
-   - Total $= 4 + 12 + 4 = 20$. (Formula: $\binom{4 + 3 - 1}{3} = \binom{6}{3} = 20$.)
-2. Favourable (all the same colour) $= 4$.
-3. Probability $= 4 \div 20 = 0.2$.
+### The idea
+The key counts **sets of colours**, not orders. How many different sets of 3 pens from 4 colours?
 
-**Note:** if each pen''s colour were chosen independently (64 ordered outcomes), the answer would be $4/64 = 0.0625$ (option A).
-GATE''s key used the colour-set count, 0.2.
+### This question
+$^{4+3-1}C_3 = 20$ sets; 4 of one colour: 0.2. Option **(B)**.
 
-**Answer: 0.2.**
+### Why not the others
+- **(A) 0.0625** if every pen is chosen by itself: $\dfrac{4}{64}$. The great trap.
+- **(C)**, **(D)** no.
+
+```watchout
+Both ways of counting can be defended: the question does not say how the pens are chosen. The official key takes 0.2.
+```
+
+```remember
+**With repetition, order does not matter: ⁿ⁺ʳ⁻¹Cᵣ.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.2, nat_max = 0.2, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q26', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11979,19 +12577,39 @@ GATE''s key used the colour-set count, 0.2.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A box contains 4 white balls and 3 red balls. In succession, two balls are randomly selected and removed from the box. Given that the first removed ball is...', 'A box contains 4 white balls and 3 red balls. In succession, two balls are randomly selected and removed from the box. Given that the first removed ball is white, the probability that the second removed ball is red is
-', '**Idea:** once the first ball (white) is out, count what is left. See *Conditional probability, independence and Bayes → Worked example 1*.
+', '**Answer: (C) $1/2$.**
 
-**Steps:** left in the box: 3 white and 3 red, 6 balls. $P(\text{red}) = \tfrac36 = \tfrac12$. **(C)**.
+### The idea
+A white one is out. Look at what is left.
 
-**Trap:** $\tfrac37$ (B) is the chance of red on the first draw; it ignores the ball already removed.
+### This question
+3 white, 3 red: ½. Option **(C)**.
+
+### Why not the others
+- **(B) 3/7** the old box. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**"Given": count again.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A box contains 4 white balls and 3 red balls. In succession, two balls are randomly selected and removed from the box. Given that the first removed ball is...'), stem_md = 'A box contains 4 white balls and 3 red balls. In succession, two balls are randomly selected and removed from the box. Given that the first removed ball is white, the probability that the second removed ball is red is
-', solution_md = '**Idea:** once the first ball (white) is out, count what is left. See *Conditional probability, independence and Bayes → Worked example 1*.
+', solution_md = '**Answer: (C) $1/2$.**
 
-**Steps:** left in the box: 3 white and 3 red, 6 balls. $P(\text{red}) = \tfrac36 = \tfrac12$. **(C)**.
+### The idea
+A white one is out. Look at what is left.
 
-**Trap:** $\tfrac37$ (B) is the chance of red on the first draw; it ignores the ball already removed.
+### This question
+3 white, 3 red: ½. Option **(C)**.
+
+### Why not the others
+- **(B) 3/7** the old box. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**"Given": count again.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '27', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12017,19 +12635,43 @@ GATE''s key used the colour-set count, 0.2.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'An urn contains 5 red balls and 5 black balls. In the first draw, one ball is picked at random and discarded without noticing its colour. The probability to...', 'An urn contains 5 red balls and 5 black balls. In the first draw, one ball is picked at random and discarded without noticing its colour. The probability to get a red ball in the second draw is
-', '**Idea:** total probability over the colour of the unseen first ball. See *Conditional probability, independence and Bayes → Worked example 5*.
+', '**Answer: (A) $\dfrac12$.**
 
-**Steps:** $P(\text{red second}) = \tfrac12 \cdot \tfrac49 + \tfrac12 \cdot \tfrac59 = \tfrac{4 + 5}{18} = \tfrac12$. **(A)**.
+### The idea
+A ball thrown away unseen tells nothing. It might as well have stayed in.
 
-**Short cut:** a ball thrown away without looking gives no information, so the chance stays $\tfrac{5}{10}$. (B) and (C) are the two cases on their own. Official key: A.
+### This question
+5 of 10. Option **(A)**.
+
+### Why not the others
+- **(B) 4/9**, **(C) 5/9** as if one knew its colour. The great traps.
+- **(D)** no.
+
+```remember
+**No information → no change.**
+```
+
+*Official key: A.*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2017_2-1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An urn contains 5 red balls and 5 black balls. In the first draw, one ball is picked at random and discarded without noticing its colour. The probability to...'), stem_md = 'An urn contains 5 red balls and 5 black balls. In the first draw, one ball is picked at random and discarded without noticing its colour. The probability to get a red ball in the second draw is
-', solution_md = '**Idea:** total probability over the colour of the unseen first ball. See *Conditional probability, independence and Bayes → Worked example 5*.
+', solution_md = '**Answer: (A) $\dfrac12$.**
 
-**Steps:** $P(\text{red second}) = \tfrac12 \cdot \tfrac49 + \tfrac12 \cdot \tfrac59 = \tfrac{4 + 5}{18} = \tfrac12$. **(A)**.
+### The idea
+A ball thrown away unseen tells nothing. It might as well have stayed in.
 
-**Short cut:** a ball thrown away without looking gives no information, so the chance stays $\tfrac{5}{10}$. (B) and (C) are the two cases on their own. Official key: A.
+### This question
+5 of 10. Option **(A)**.
+
+### Why not the others
+- **(B) 4/9**, **(C) 5/9** as if one knew its colour. The great traps.
+- **(D)** no.
+
+```remember
+**No information → no change.**
+```
+
+*Official key: A.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017_2-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12055,23 +12697,43 @@ GATE''s key used the colour-set count, 0.2.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Two coins R and S are tossed. The 4 joint events $HRHS$, $TRTS$, $HRTS$, $TRHS$ have probabilities 0.28, 0.18, 0.30, 0.24, respectively, where $H$...', 'Two coins R and S are tossed. The 4 joint events $H_RH_S$, $T_RT_S$, $H_RT_S$, $T_RH_S$ have probabilities 0.28, 0.18, 0.30, 0.24, respectively, where $H$ represents head and $T$ represents tail. Which one of the following is TRUE?
-', '**Idea:** get each coin''s own chance by adding, then test $P(H_RH_S) = P(H_R)P(H_S)$. See *Conditional probability, independence and Bayes → Worked example 3*.
+', '**Answer: (D) The coin tosses are dependent.**
 
-**Steps:**
-- $P(H_R) = 0.28 + 0.30 = 0.58$, so R is not fair. $P(H_S) = 0.28 + 0.24 = 0.52$, so S is not fair. (B) and (C) are false.
-- $P(H_R)P(H_S) = 0.58 \times 0.52 = 0.3016 \ne 0.28$. Not independent, so the tosses are **dependent**. **(D)**.
+### The idea
+Each coin''s own chance by adding; then test the product.
 
-Official key: D.
+### This question
+R head 0.58, S head 0.52: $0.58\cdot0.52 = 0.30 \neq 0.28$. Option **(D)**.
+
+### Why not the others
+- **(A)** close, but not equal. The great trap.
+- **(B)**, **(C)** neither is fair.
+
+```remember
+**Independent: joint = product, exactly.**
+```
+
+*Official key: D.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2015-s2-q37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Two coins R and S are tossed. The 4 joint events $HRHS$, $TRTS$, $HRTS$, $TRHS$ have probabilities 0.28, 0.18, 0.30, 0.24, respectively, where $H$...'), stem_md = 'Two coins R and S are tossed. The 4 joint events $H_RH_S$, $T_RT_S$, $H_RT_S$, $T_RH_S$ have probabilities 0.28, 0.18, 0.30, 0.24, respectively, where $H$ represents head and $T$ represents tail. Which one of the following is TRUE?
-', solution_md = '**Idea:** get each coin''s own chance by adding, then test $P(H_RH_S) = P(H_R)P(H_S)$. See *Conditional probability, independence and Bayes → Worked example 3*.
+', solution_md = '**Answer: (D) The coin tosses are dependent.**
 
-**Steps:**
-- $P(H_R) = 0.28 + 0.30 = 0.58$, so R is not fair. $P(H_S) = 0.28 + 0.24 = 0.52$, so S is not fair. (B) and (C) are false.
-- $P(H_R)P(H_S) = 0.58 \times 0.52 = 0.3016 \ne 0.28$. Not independent, so the tosses are **dependent**. **(D)**.
+### The idea
+Each coin''s own chance by adding; then test the product.
 
-Official key: D.
+### This question
+R head 0.58, S head 0.52: $0.58\cdot0.52 = 0.30 \neq 0.28$. Option **(D)**.
+
+### Why not the others
+- **(A)** close, but not equal. The great trap.
+- **(B)**, **(C)** neither is fair.
+
+```remember
+**Independent: joint = product, exactly.**
+```
+
+*Official key: D.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q37', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12097,21 +12759,43 @@ Official key: D.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two players, A and B, alternately keep rolling a fair dice. The person to get a six first wins the game. Given that player A starts the game, the...', 'Two players, A and B, alternately keep rolling a fair dice. The person to get a six first wins the game. Given that player A starts the game, the probability that A wins the game is
-', '**Idea:** A wins on roll 1, 3, 5, ...; this is a geometric series. See *Conditional probability, independence and Bayes → Worked example 4*.
+', '**Answer: (D) $6/11$.**
 
-**Steps:** with $p = \tfrac16$, $q = \tfrac56$:
-$P(\text{A wins}) = p + q^2p + q^4p + \cdots = \dfrac{p}{1 - q^2} = \dfrac{1/6}{1 - 25/36} = \dfrac{1/6}{11/36} = \dfrac{6}{11}$. **(D)**.
+### The idea
+A''s chance is a bit larger: A throws first. B then stands where A stood, with 5/6.
 
-**Check:** B wins with $\tfrac{5}{11}$ (option A), and the two add to 1. Starting first is an advantage, so the answer must be above $\tfrac12$. Official key: D.
+### This question
+$a+\tfrac56a = 1$: $a = \dfrac{6}{11}$. Option **(D)**.
+
+### Why not the others
+- **(A)** is B. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**B = (5/6)·A, and together 1.**
+```
+
+*Official key: D.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2015-s1-q39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two players, A and B, alternately keep rolling a fair dice. The person to get a six first wins the game. Given that player A starts the game, the...'), stem_md = 'Two players, A and B, alternately keep rolling a fair dice. The person to get a six first wins the game. Given that player A starts the game, the probability that A wins the game is
-', solution_md = '**Idea:** A wins on roll 1, 3, 5, ...; this is a geometric series. See *Conditional probability, independence and Bayes → Worked example 4*.
+', solution_md = '**Answer: (D) $6/11$.**
 
-**Steps:** with $p = \tfrac16$, $q = \tfrac56$:
-$P(\text{A wins}) = p + q^2p + q^4p + \cdots = \dfrac{p}{1 - q^2} = \dfrac{1/6}{1 - 25/36} = \dfrac{1/6}{11/36} = \dfrac{6}{11}$. **(D)**.
+### The idea
+A''s chance is a bit larger: A throws first. B then stands where A stood, with 5/6.
 
-**Check:** B wins with $\tfrac{5}{11}$ (option A), and the two add to 1. Starting first is an advantage, so the answer must be above $\tfrac12$. Official key: D.
+### This question
+$a+\tfrac56a = 1$: $a = \dfrac{6}{11}$. Option **(D)**.
+
+### Why not the others
+- **(A)** is B. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**B = (5/6)·A, and together 1.**
+```
+
+*Official key: D.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-q39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q39', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12137,19 +12821,43 @@ $P(\text{A wins}) = p + q^2p + q^4p + \cdots = \dfrac{p}{1 - q^2} = \dfrac{1/6}{
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A fair coin is tossed till a head appears for the first time. The probability that the number of required tosses is odd, is', 'A fair coin is tossed till a head appears for the first time. The probability that the number of required tosses is odd, is
-', '**Idea:** the first head on toss $k$ has chance $\left(\tfrac12\right)^k$; add the odd $k$. See *Conditional probability, independence and Bayes → Worked example 4*.
+', '**Answer: (C) $2/3$.**
 
-**Steps:** $\tfrac12 + \tfrac18 + \tfrac{1}{32} + \cdots = \dfrac{1/2}{1 - 1/4} = \dfrac23$. **(C)**.
+### The idea
+Odd: 1st, 3rd, 5th toss. Every pair of tosses the same picture repeats, a quarter as likely.
 
-**Check:** even number of tosses $= \tfrac14 + \tfrac1{16} + \cdots = \tfrac13$, and $\tfrac23 + \tfrac13 = 1$. Official key: C.
+### This question
+$\dfrac{1/2}{1-1/4} = \dfrac23$. Option **(C)**.
+
+### Why not the others
+- **(B)** "half of the numbers are odd". The great trap: the first toss is the most likely.
+- **(A)** even. **(D)** no.
+
+```remember
+**First term ÷ (1 − ratio).**
+```
+
+*Official key: C.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2012-37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A fair coin is tossed till a head appears for the first time. The probability that the number of required tosses is odd, is'), stem_md = 'A fair coin is tossed till a head appears for the first time. The probability that the number of required tosses is odd, is
-', solution_md = '**Idea:** the first head on toss $k$ has chance $\left(\tfrac12\right)^k$; add the odd $k$. See *Conditional probability, independence and Bayes → Worked example 4*.
+', solution_md = '**Answer: (C) $2/3$.**
 
-**Steps:** $\tfrac12 + \tfrac18 + \tfrac{1}{32} + \cdots = \dfrac{1/2}{1 - 1/4} = \dfrac23$. **(C)**.
+### The idea
+Odd: 1st, 3rd, 5th toss. Every pair of tosses the same picture repeats, a quarter as likely.
 
-**Check:** even number of tosses $= \tfrac14 + \tfrac1{16} + \cdots = \tfrac13$, and $\tfrac23 + \tfrac13 = 1$. Official key: C.
+### This question
+$\dfrac{1/2}{1-1/4} = \dfrac23$. Option **(C)**.
+
+### Why not the others
+- **(B)** "half of the numbers are odd". The great trap: the first toss is the most likely.
+- **(A)** even. **(D)** no.
+
+```remember
+**First term ÷ (1 − ratio).**
+```
+
+*Official key: C.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '37', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12175,27 +12883,39 @@ $P(\text{A wins}) = p + q^2p + q^4p + \cdots = \dfrac{p}{1 - q^2} = \dfrac{1/6}{
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If P and Q are two random events, then the following is TRUE:', 'If P and Q are two random events, then the following is TRUE:
-', '**Idea:** $P \cap Q$ is a part of $P$, and a part can never be more likely than the whole. Test the other options with the definitions of *independent* ($\Pr(P \cap Q) = \Pr(P)\Pr(Q)$) and *mutually exclusive* ($\Pr(P \cap Q) = 0$).
+', '**Answer: (D) Probability $(P \cap Q) \le$ Probability (P).**
 
-**Steps:**
-- (A): independent means $\Pr(P \cap Q) = \Pr(P)\Pr(Q)$, which is 0 only if one event is impossible. False.
-- (B): $\Pr(P \cup Q) = \Pr(P) + \Pr(Q) - \Pr(P \cap Q)$, so it is **at most** the sum, not at least. False.
-- (C): mutually exclusive gives $\Pr(P \cap Q) = 0$, but independence needs $\Pr(P)\Pr(Q)$, which is not 0 when both can happen. So such events are actually **dependent** (one happening rules out the other). False.
-- (D): every outcome in $P \cap Q$ is also in $P$, so $\Pr(P \cap Q) \le \Pr(P)$. True. **(D)**.
+### The idea
+A part is never more likely than the whole.
 
-**Trap:** "mutually exclusive" and "independent" sound alike but are close to opposites.
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(C)** if one excludes the other, they depend on each other strongly. The great trap.
+- **(A)** that is "exclusive". **(B)** the sign is turned: ≤.
+
+```remember
+**Independent: P·Q. Exclusive: 0.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2005-10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If P and Q are two random events, then the following is TRUE:'), stem_md = 'If P and Q are two random events, then the following is TRUE:
-', solution_md = '**Idea:** $P \cap Q$ is a part of $P$, and a part can never be more likely than the whole. Test the other options with the definitions of *independent* ($\Pr(P \cap Q) = \Pr(P)\Pr(Q)$) and *mutually exclusive* ($\Pr(P \cap Q) = 0$).
+', solution_md = '**Answer: (D) Probability $(P \cap Q) \le$ Probability (P).**
 
-**Steps:**
-- (A): independent means $\Pr(P \cap Q) = \Pr(P)\Pr(Q)$, which is 0 only if one event is impossible. False.
-- (B): $\Pr(P \cup Q) = \Pr(P) + \Pr(Q) - \Pr(P \cap Q)$, so it is **at most** the sum, not at least. False.
-- (C): mutually exclusive gives $\Pr(P \cap Q) = 0$, but independence needs $\Pr(P)\Pr(Q)$, which is not 0 when both can happen. So such events are actually **dependent** (one happening rules out the other). False.
-- (D): every outcome in $P \cap Q$ is also in $P$, so $\Pr(P \cap Q) \le \Pr(P)$. True. **(D)**.
+### The idea
+A part is never more likely than the whole.
 
-**Trap:** "mutually exclusive" and "independent" sound alike but are close to opposites.
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(C)** if one excludes the other, they depend on each other strongly. The great trap.
+- **(A)** that is "exclusive". **(B)** the sign is turned: ≤.
+
+```remember
+**Independent: P·Q. Exclusive: 0.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2005-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12221,19 +12941,39 @@ $P(\text{A wins}) = p + q^2p + q^4p + \cdots = \dfrac{p}{1 - q^2} = \dfrac{1/6}{
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', '$X$ is a uniformly distributed random variable that takes values between 0 and 1. The value of $E\{X^3\}$ will be', '$X$ is a uniformly distributed random variable that takes values between 0 and 1. The value of $E\{X^3\}$ will be
-', '**Idea:** $E[g(X)] = \int g(x)f(x)\,dx$ with $f(x) = 1$ on $(0, 1)$. See *Random variables, mean and variance → Worked example 2*.
+', '**Answer: (C) $1/4$.**
 
-**Steps:** $E[X^3] = \displaystyle\int_0^1 x^3\,dx = \tfrac14$. **(C)**.
+### The idea
+Average of x³ over 0 to 1.
 
-**Trap:** $(E[X])^3 = \left(\tfrac12\right)^3 = \tfrac18$ (B). The mean of a cube is not the cube of the mean.
+### This question
+$\int_0^1x^3 = \tfrac14$. Option **(C)**.
+
+### Why not the others
+- **(B) 1/8** the mean ½, cubed. The great trap.
+- **(D)** the mean of X. **(A)** no.
+
+```remember
+**Mean of the cube ≠ cube of the mean.** E[Xⁿ] = 1/(n + 1).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), '$X$ is a uniformly distributed random variable that takes values between 0 and 1. The value of $E\{X^3\}$ will be'), stem_md = '$X$ is a uniformly distributed random variable that takes values between 0 and 1. The value of $E\{X^3\}$ will be
-', solution_md = '**Idea:** $E[g(X)] = \int g(x)f(x)\,dx$ with $f(x) = 1$ on $(0, 1)$. See *Random variables, mean and variance → Worked example 2*.
+', solution_md = '**Answer: (C) $1/4$.**
 
-**Steps:** $E[X^3] = \displaystyle\int_0^1 x^3\,dx = \tfrac14$. **(C)**.
+### The idea
+Average of x³ over 0 to 1.
 
-**Trap:** $(E[X])^3 = \left(\tfrac12\right)^3 = \tfrac18$ (B). The mean of a cube is not the cube of the mean.
+### This question
+$\int_0^1x^3 = \tfrac14$. Option **(C)**.
+
+### Why not the others
+- **(B) 1/8** the mean ½, cubed. The great trap.
+- **(D)** the mean of X. **(A)** no.
+
+```remember
+**Mean of the cube ≠ cube of the mean.** E[Xⁿ] = 1/(n + 1).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12259,19 +12999,39 @@ $P(\text{A wins}) = p + q^2p + q^4p + \cdots = \dfrac{p}{1 - q^2} = \dfrac{1/6}{
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A zero mean random signal is uniformly distributed between limits $-a$ and $+a$ and its mean square value is equal to its variance. Then the r.m.s value of...', 'A zero mean random signal is uniformly distributed between limits $-a$ and $+a$ and its mean square value is equal to its variance. Then the r.m.s value of the signal is
-', '**Idea:** rms $= \sqrt{E[X^2]}$ with $f(x) = \tfrac{1}{2a}$ on $(-a, a)$. See *Random variables, mean and variance → Worked example 3*.
+', '**Answer: (A) $\dfrac{a}{\sqrt3}$.**
 
-**Steps:** $E[X^2] = \dfrac{1}{2a}\displaystyle\int_{-a}^{a}x^2\,dx = \dfrac{1}{2a}\cdot\dfrac{2a^3}{3} = \dfrac{a^2}{3}$. rms $= \dfrac{a}{\sqrt3}$. **(A)**.
+### The idea
+Mean of the squares, then the root.
 
-**Trap:** $\tfrac{a}{\sqrt2}$ (B) is the rms of a sine wave of peak $a$, not of a uniform random signal.
+### This question
+$\dfrac1a\int_0^ax^2 = \dfrac{a^2}{3}$. Option **(A)**.
+
+### Why not the others
+- **(B)** a sine wave. The great trap.
+- **(C)**, **(D)** larger than the peak: impossible.
+
+```remember
+**Uniform and triangle: ÷√3. Sine: ÷√2. Square: ÷1.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A zero mean random signal is uniformly distributed between limits $-a$ and $+a$ and its mean square value is equal to its variance. Then the r.m.s value of...'), stem_md = 'A zero mean random signal is uniformly distributed between limits $-a$ and $+a$ and its mean square value is equal to its variance. Then the r.m.s value of the signal is
-', solution_md = '**Idea:** rms $= \sqrt{E[X^2]}$ with $f(x) = \tfrac{1}{2a}$ on $(-a, a)$. See *Random variables, mean and variance → Worked example 3*.
+', solution_md = '**Answer: (A) $\dfrac{a}{\sqrt3}$.**
 
-**Steps:** $E[X^2] = \dfrac{1}{2a}\displaystyle\int_{-a}^{a}x^2\,dx = \dfrac{1}{2a}\cdot\dfrac{2a^3}{3} = \dfrac{a^2}{3}$. rms $= \dfrac{a}{\sqrt3}$. **(A)**.
+### The idea
+Mean of the squares, then the root.
 
-**Trap:** $\tfrac{a}{\sqrt2}$ (B) is the rms of a sine wave of peak $a$, not of a uniform random signal.
+### This question
+$\dfrac1a\int_0^ax^2 = \dfrac{a^2}{3}$. Option **(A)**.
+
+### Why not the others
+- **(B)** a sine wave. The great trap.
+- **(C)**, **(D)** larger than the peak: impossible.
+
+```remember
+**Uniform and triangle: ÷√3. Sine: ÷√2. Square: ÷1.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '30', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12297,25 +13057,43 @@ $P(\text{A wins}) = p + q^2p + q^4p + \cdots = \dfrac{p}{1 - q^2} = \dfrac{1/6}{
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Assume that in a traffic junction, the cycle of the traffic signal lights is 2 minutes of green (vehicle does not stop) and 3 minutes of red (vehicle...', 'Assume that in a traffic junction, the cycle of the traffic signal lights is 2 minutes of green (vehicle does not stop) and 3 minutes of red (vehicle stops). Consider that the arrival time of vehicles at the junction is uniformly distributed over 5 minute cycle. The expected waiting time (in minutes) for the vehicle at the junction is ________
-', '**Idea:** split the cycle into the part with no wait and the part with a wait. See *Random variables, mean and variance → Worked example 4*.
+', '**Answer: (A) $0.9$.**
 
-**Steps:**
-- Green (chance $\tfrac25$): wait 0.
-- Red (chance $\tfrac35$): the arrival is uniform over the 3 red minutes, so the wait is uniform between 0 and 3, average 1.5.
-- $E[\text{wait}] = \tfrac25 \times 0 + \tfrac35 \times 1.5 = 0.9$ minutes.
+### The idea
+Green: no wait. Red: on average half of 3 minutes.
 
-**Trap:** 1.5 (B) forgets the green part. Official key: 0.9.
+### This question
+$\tfrac35\cdot1.5 = 0.9$. Option **(A)**.
+
+### Why not the others
+- **(B) 1.5** only for those who meet red. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Mean = share × mean within the share.**
+```
+
+*Official key: 0.9.*
 ', 'READY', 'NAT', 0.9, 0.9, 2, 'OFFICIAL_KEY', 'gate-2017_2-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Assume that in a traffic junction, the cycle of the traffic signal lights is 2 minutes of green (vehicle does not stop) and 3 minutes of red (vehicle...'), stem_md = 'Assume that in a traffic junction, the cycle of the traffic signal lights is 2 minutes of green (vehicle does not stop) and 3 minutes of red (vehicle stops). Consider that the arrival time of vehicles at the junction is uniformly distributed over 5 minute cycle. The expected waiting time (in minutes) for the vehicle at the junction is ________
-', solution_md = '**Idea:** split the cycle into the part with no wait and the part with a wait. See *Random variables, mean and variance → Worked example 4*.
+', solution_md = '**Answer: (A) $0.9$.**
 
-**Steps:**
-- Green (chance $\tfrac25$): wait 0.
-- Red (chance $\tfrac35$): the arrival is uniform over the 3 red minutes, so the wait is uniform between 0 and 3, average 1.5.
-- $E[\text{wait}] = \tfrac25 \times 0 + \tfrac35 \times 1.5 = 0.9$ minutes.
+### The idea
+Green: no wait. Red: on average half of 3 minutes.
 
-**Trap:** 1.5 (B) forgets the green part. Official key: 0.9.
+### This question
+$\tfrac35\cdot1.5 = 0.9$. Option **(A)**.
+
+### Why not the others
+- **(B) 1.5** only for those who meet red. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Mean = share × mean within the share.**
+```
+
+*Official key: 0.9.*
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.9, nat_max = 0.9, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017_2-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12341,25 +13119,43 @@ $P(\text{A wins}) = p + q^2p + q^4p + \cdots = \dfrac{p}{1 - q^2} = \dfrac{1/6}{
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A person decides to toss a fair coin repeatedly until he gets a head. He will make at most 3 tosses. Let the random variable $Y$ denote the number of heads....', 'A person decides to toss a fair coin repeatedly until he gets a head. He will make at most 3 tosses. Let the random variable $Y$ denote the number of heads. The value of $\text{var}\{Y\}$, where $\text{var}\{\cdot\}$ denotes the variance, equals
-', '**Idea:** he stops at the first head, so $Y$ is either 1 or 0. Then use $\operatorname{Var} = E[Y^2] - (E[Y])^2$. See *Random variables, mean and variance → Worked example 1*.
+', '**Answer: (C) $\dfrac{7}{64}$.**
 
-**Steps:**
-- $Y = 0$ only if all 3 tosses are tails: $P = \tfrac18$. So $P(Y = 1) = \tfrac78$.
-- $E[Y] = \tfrac78$, $E[Y^2] = \tfrac78$ (because $1^2 = 1$).
-- $\operatorname{Var}(Y) = \tfrac78 - \tfrac{49}{64} = \tfrac{56 - 49}{64} = \tfrac{7}{64}$. **(C)**.
+### The idea
+He stops at the first head: so Y is 1 or 0, never more.
 
-**Trap:** (A) is the mean and (B) is the square of the mean. Official key: C.
+### This question
+$P(1) = \tfrac78$: variance $\tfrac78\cdot\tfrac18 = \tfrac7{64}$. Option **(C)**.
+
+### Why not the others
+- **(A)** the mean. The great trap.
+- **(B)** its square. **(D)** no.
+
+```remember
+**0 or 1: variance p(1 − p).**
+```
+
+*Official key: C.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2017_2-40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A person decides to toss a fair coin repeatedly until he gets a head. He will make at most 3 tosses. Let the random variable $Y$ denote the number of heads....'), stem_md = 'A person decides to toss a fair coin repeatedly until he gets a head. He will make at most 3 tosses. Let the random variable $Y$ denote the number of heads. The value of $\text{var}\{Y\}$, where $\text{var}\{\cdot\}$ denotes the variance, equals
-', solution_md = '**Idea:** he stops at the first head, so $Y$ is either 1 or 0. Then use $\operatorname{Var} = E[Y^2] - (E[Y])^2$. See *Random variables, mean and variance → Worked example 1*.
+', solution_md = '**Answer: (C) $\dfrac{7}{64}$.**
 
-**Steps:**
-- $Y = 0$ only if all 3 tosses are tails: $P = \tfrac18$. So $P(Y = 1) = \tfrac78$.
-- $E[Y] = \tfrac78$, $E[Y^2] = \tfrac78$ (because $1^2 = 1$).
-- $\operatorname{Var}(Y) = \tfrac78 - \tfrac{49}{64} = \tfrac{56 - 49}{64} = \tfrac{7}{64}$. **(C)**.
+### The idea
+He stops at the first head: so Y is 1 or 0, never more.
 
-**Trap:** (A) is the mean and (B) is the square of the mean. Official key: C.
+### This question
+$P(1) = \tfrac78$: variance $\tfrac78\cdot\tfrac18 = \tfrac7{64}$. Option **(C)**.
+
+### Why not the others
+- **(A)** the mean. The great trap.
+- **(B)** its square. **(D)** no.
+
+```remember
+**0 or 1: variance p(1 − p).**
+```
+
+*Official key: C.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017_2-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '40', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12385,19 +13181,43 @@ $P(\text{A wins}) = p + q^2p + q^4p + \cdots = \dfrac{p}{1 - q^2} = \dfrac{1/6}{
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The mean-square of a zero-mean random process is $\dfrac{kT}{C}$, where $k$ is Boltzmann''s constant, $T$ is the absolute temperature, and $C$ is a...', 'The mean-square of a zero-mean random process is $\dfrac{kT}{C}$, where $k$ is Boltzmann''s constant, $T$ is the absolute temperature, and $C$ is a capacitance. The standard deviation of the random process is
-', '**Idea:** with zero mean, variance $= E[X^2] - 0 =$ mean square. See the mean and variance formula box in *Random variables, mean and variance*.
+', '**Answer: (B) $\sqrt{\dfrac{kT}{C}}$.**
 
-**Steps:** variance $= \dfrac{kT}{C}$, so standard deviation $= \sqrt{\dfrac{kT}{C}}$. **(B)**.
+### The idea
+Mean zero: mean square = variance. The deviation is its root.
 
-**Trap:** (A) is the variance, not the standard deviation. Official key: B.
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A)** the variance. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**This is the noise voltage left on a capacitor.**
+```
+
+*Official key: B.*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2019-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The mean-square of a zero-mean random process is $\dfrac{kT}{C}$, where $k$ is Boltzmann''s constant, $T$ is the absolute temperature, and $C$ is a...'), stem_md = 'The mean-square of a zero-mean random process is $\dfrac{kT}{C}$, where $k$ is Boltzmann''s constant, $T$ is the absolute temperature, and $C$ is a capacitance. The standard deviation of the random process is
-', solution_md = '**Idea:** with zero mean, variance $= E[X^2] - 0 =$ mean square. See the mean and variance formula box in *Random variables, mean and variance*.
+', solution_md = '**Answer: (B) $\sqrt{\dfrac{kT}{C}}$.**
 
-**Steps:** variance $= \dfrac{kT}{C}$, so standard deviation $= \sqrt{\dfrac{kT}{C}}$. **(B)**.
+### The idea
+Mean zero: mean square = variance. The deviation is its root.
 
-**Trap:** (A) is the variance, not the standard deviation. Official key: B.
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A)** the variance. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**This is the noise voltage left on a capacitor.**
+```
+
+*Official key: B.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2019-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12423,27 +13243,37 @@ $P(\text{A wins}) = p + q^2p + q^4p + \cdots = \dfrac{p}{1 - q^2} = \dfrac{1/6}{
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Let $X$ be a discrete random variable that is uniformly distributed over the set $\{-10, -9, \cdots, 0, \cdots, 9, 10\}$. Which of the following random...', 'Let $X$ be a discrete random variable that is uniformly distributed over the set $\{-10, -9, \cdots, 0, \cdots, 9, 10\}$. Which of the following random variables is/are uniformly distributed?
-', '**Idea:** each of the 21 values of $X$ has chance $\tfrac{1}{21}$. A new variable stays uniform only if no two values of $X$ go to the same value. See *Random variables, mean and variance → A function of a random variable*.
+', '**Answer: (B, D) $X^3$ and $(X + 10)^2$.**
 
-**Steps:**
-- (A) $X^2$: $-3$ and $3$ both give 9, so $P(9) = \tfrac{2}{21}$ but $P(0) = \tfrac{1}{21}$. Not uniform.
-- (B) $X^3$: different $X$ give different cubes. Uniform on 21 values.
-- (C) $X - 5$ runs from $-15$ to $5$; $-5$ and $5$ both give 25, but $-15$ gives 225 alone. Not uniform.
-- (D) $X + 10$ runs from 0 to 20, all non-negative, so squaring keeps them different. Uniform.
+### The idea
+It stays even only if no two values fall together.
 
-Answer: **(B) and (D)**.
+### This question
+$X^3$: all different ✓. $X+10$ runs from 0 to 20: squares all different ✓. Options **(B)**, **(D)**.
+
+### Why not the others
+- **(A)** ±3 both give 9. **(C)** ±5 both give 25. The great trap: 0 (or the lonely ones) then has less.
+
+```remember
+**One to one: stays uniform.**
+```
 ', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2024-29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $X$ be a discrete random variable that is uniformly distributed over the set $\{-10, -9, \cdots, 0, \cdots, 9, 10\}$. Which of the following random...'), stem_md = 'Let $X$ be a discrete random variable that is uniformly distributed over the set $\{-10, -9, \cdots, 0, \cdots, 9, 10\}$. Which of the following random variables is/are uniformly distributed?
-', solution_md = '**Idea:** each of the 21 values of $X$ has chance $\tfrac{1}{21}$. A new variable stays uniform only if no two values of $X$ go to the same value. See *Random variables, mean and variance → A function of a random variable*.
+', solution_md = '**Answer: (B, D) $X^3$ and $(X + 10)^2$.**
 
-**Steps:**
-- (A) $X^2$: $-3$ and $3$ both give 9, so $P(9) = \tfrac{2}{21}$ but $P(0) = \tfrac{1}{21}$. Not uniform.
-- (B) $X^3$: different $X$ give different cubes. Uniform on 21 values.
-- (C) $X - 5$ runs from $-15$ to $5$; $-5$ and $5$ both give 25, but $-15$ gives 225 alone. Not uniform.
-- (D) $X + 10$ runs from 0 to 20, all non-negative, so squaring keeps them different. Uniform.
+### The idea
+It stays even only if no two values fall together.
 
-Answer: **(B) and (D)**.
+### This question
+$X^3$: all different ✓. $X+10$ runs from 0 to 20: squares all different ✓. Options **(B)**, **(D)**.
+
+### Why not the others
+- **(A)** ±3 both give 9. **(C)** ±5 both give 25. The great trap: 0 (or the lonely ones) then has less.
+
+```remember
+**One to one: stays uniform.**
+```
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '29', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12479,14 +13309,21 @@ $P(X = 0 \text{ and } Y = 0) = \tfrac14$, $\quad P(X = 1 \text{ and } Y = 0) = \
 $P(X = 0 \text{ and } Y = 1) = \tfrac12$, $\quad P(X = 1 \text{ and } Y = 1) = \tfrac18$.
 
 Given $X = 1$, the expected value of $Y$ is
-', '**Idea:** keep only the cases with $X = 1$ and divide by their total. See *Random variables, mean and variance → Worked example 6*.
+', '**Answer: (B) $\dfrac12$.**
 
-**Steps:**
-- $P(X = 1) = \tfrac18 + \tfrac18 = \tfrac14$.
-- $P(Y = 1 \mid X = 1) = \dfrac{1/8}{1/4} = \tfrac12$.
-- $E[Y \mid X = 1] = 0 \cdot \tfrac12 + 1 \cdot \tfrac12 = \tfrac12$. **(B)**.
+### The idea
+"Given X = 1": keep only this column and make it full again.
 
-**Trap:** (C) uses the joint chance $\tfrac18$ without dividing by $P(X = 1)$.
+### This question
+⅛ and ⅛: half and half. E[Y] = ½. Option **(B)**.
+
+### Why not the others
+- **(C) 1/8** not divided by the total. The great trap.
+- **(A)** that total. **(D)** no.
+
+```remember
+**Joint ÷ total of the condition.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2025-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider discrete random variables $X$ and $Y$ with probabilities as follows: $P(X = 0 \text{ and } Y = 0) = \tfrac14$, $\quad P(X = 1 \text{ and } Y = 0) =...'), stem_md = 'Consider discrete random variables $X$ and $Y$ with probabilities as follows:
@@ -12496,14 +13333,21 @@ $P(X = 0 \text{ and } Y = 0) = \tfrac14$, $\quad P(X = 1 \text{ and } Y = 0) = \
 $P(X = 0 \text{ and } Y = 1) = \tfrac12$, $\quad P(X = 1 \text{ and } Y = 1) = \tfrac18$.
 
 Given $X = 1$, the expected value of $Y$ is
-', solution_md = '**Idea:** keep only the cases with $X = 1$ and divide by their total. See *Random variables, mean and variance → Worked example 6*.
+', solution_md = '**Answer: (B) $\dfrac12$.**
 
-**Steps:**
-- $P(X = 1) = \tfrac18 + \tfrac18 = \tfrac14$.
-- $P(Y = 1 \mid X = 1) = \dfrac{1/8}{1/4} = \tfrac12$.
-- $E[Y \mid X = 1] = 0 \cdot \tfrac12 + 1 \cdot \tfrac12 = \tfrac12$. **(B)**.
+### The idea
+"Given X = 1": keep only this column and make it full again.
 
-**Trap:** (C) uses the joint chance $\tfrac18$ without dividing by $P(X = 1)$.
+### This question
+⅛ and ⅛: half and half. E[Y] = ½. Option **(B)**.
+
+### Why not the others
+- **(C) 1/8** not divided by the total. The great trap.
+- **(A)** that total. **(D)** no.
+
+```remember
+**Joint ÷ total of the condition.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12529,19 +13373,39 @@ Given $X = 1$, the expected value of $Y$ is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Let $X$ and $Y$ be continuous random variables with probability density functions $PX(x)$ and $PY(y)$, respectively. Further, let $Y = X^2$ and $PX(x) =...', 'Let $X$ and $Y$ be continuous random variables with probability density functions $P_X(x)$ and $P_Y(y)$, respectively. Further, let $Y = X^2$ and $P_X(x) = \begin{cases} 1, & x \in (0, 1] \\ 0, & \text{otherwise} \end{cases}$. Which one of the following options is correct?
-', '**Idea:** find the CDF of $Y$ first, then differentiate. See *Random variables, mean and variance → Worked example 5*.
+', '**Answer: (A) $\dfrac{1}{2\sqrt y}$ for $y \in (0, 1]$.**
 
-**Steps:** for $0 < y \le 1$: $F_Y(y) = P(X^2 \le y) = P(X \le \sqrt y) = \sqrt y$. So $P_Y(y) = \dfrac{d}{dy}\sqrt y = \dfrac{1}{2\sqrt y}$. **(A)**.
+### The idea
+Squaring pushes small numbers together near 0: so there it gets dense.
 
-**Check:** $\displaystyle\int_0^1 \frac{dy}{2\sqrt y} = 1$. (B) would mean $Y$ is still uniform, which is false: squaring pushes values towards 0. (D) is the pdf of $\sqrt X$, the other way round.
+### This question
+$P(Y \le y) = \sqrt y$; slope $\dfrac{1}{2\sqrt y}$. Option **(A)**.
+
+### Why not the others
+- **(D) 2y** just the other way. The great trap.
+- **(B)** as if nothing changed. **(C)** no.
+
+```remember
+**First the total up to y, then the slope.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2025-36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $X$ and $Y$ be continuous random variables with probability density functions $PX(x)$ and $PY(y)$, respectively. Further, let $Y = X^2$ and $PX(x) =...'), stem_md = 'Let $X$ and $Y$ be continuous random variables with probability density functions $P_X(x)$ and $P_Y(y)$, respectively. Further, let $Y = X^2$ and $P_X(x) = \begin{cases} 1, & x \in (0, 1] \\ 0, & \text{otherwise} \end{cases}$. Which one of the following options is correct?
-', solution_md = '**Idea:** find the CDF of $Y$ first, then differentiate. See *Random variables, mean and variance → Worked example 5*.
+', solution_md = '**Answer: (A) $\dfrac{1}{2\sqrt y}$ for $y \in (0, 1]$.**
 
-**Steps:** for $0 < y \le 1$: $F_Y(y) = P(X^2 \le y) = P(X \le \sqrt y) = \sqrt y$. So $P_Y(y) = \dfrac{d}{dy}\sqrt y = \dfrac{1}{2\sqrt y}$. **(A)**.
+### The idea
+Squaring pushes small numbers together near 0: so there it gets dense.
 
-**Check:** $\displaystyle\int_0^1 \frac{dy}{2\sqrt y} = 1$. (B) would mean $Y$ is still uniform, which is false: squaring pushes values towards 0. (D) is the pdf of $\sqrt X$, the other way round.
+### This question
+$P(Y \le y) = \sqrt y$; slope $\dfrac{1}{2\sqrt y}$. Option **(A)**.
+
+### Why not the others
+- **(D) 2y** just the other way. The great trap.
+- **(B)** as if nothing changed. **(C)** no.
+
+```remember
+**First the total up to y, then the slope.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '36', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12567,21 +13431,39 @@ Given $X = 1$, the expected value of $Y$ is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Let $X$ and $Y$ be two real-valued random variables with $E(X) = 1$, $E(Y) = 2$, $E(X^2) = 4$, $E(Y^2) = 9$, and $E(XY) = 0.9$, where $E$ denotes the...', 'Let $X$ and $Y$ be two real-valued random variables with $E(X) = 1$, $E(Y) = 2$, $E(X^2) = 4$, $E(Y^2) = 9$, and $E(XY) = 0.9$, where $E$ denotes the expectation operator. The value of $\alpha$ that minimizes $E\left((X - \alpha Y)^2\right)$ is __________ (Round off to one decimal place)
-', '**Idea:** expand the square and set the derivative with respect to $\alpha$ to 0. See *Random variables, mean and variance → Worked example 7*.
+', '**Answer: (A) $0.1$.**
 
-**Steps:** $E((X - \alpha Y)^2) = E(X^2) - 2\alpha E(XY) + \alpha^2E(Y^2) = 4 - 1.8\alpha + 9\alpha^2$.
-Derivative: $-1.8 + 18\alpha = 0$, so $\alpha = 0.1$.
+### The idea
+A parabola in α: lowest where its slope is 0.
 
-**Note:** $E(X)$ and $E(Y)$ are not needed. The rule is $\alpha = \dfrac{E(XY)}{E(Y^2)} = \dfrac{0.9}{9}$. Option (B) is $\tfrac{E(X)}{E(Y)}$, a common wrong guess.
+### This question
+$-2E(XY)+2\alpha E(Y^2) = 0$: $\dfrac{0.9}{9} = 0.1$. Option **(A)**.
+
+### Why not the others
+- **(B) 0.5** the ratio of the means. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Best factor: E(XY) ÷ E(Y²).** The means are bait.
+```
 ', 'READY', 'NAT', 0.1, 0.1, 2, 'UNVERIFIED', 'gate-2026-64', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $X$ and $Y$ be two real-valued random variables with $E(X) = 1$, $E(Y) = 2$, $E(X^2) = 4$, $E(Y^2) = 9$, and $E(XY) = 0.9$, where $E$ denotes the...'), stem_md = 'Let $X$ and $Y$ be two real-valued random variables with $E(X) = 1$, $E(Y) = 2$, $E(X^2) = 4$, $E(Y^2) = 9$, and $E(XY) = 0.9$, where $E$ denotes the expectation operator. The value of $\alpha$ that minimizes $E\left((X - \alpha Y)^2\right)$ is __________ (Round off to one decimal place)
-', solution_md = '**Idea:** expand the square and set the derivative with respect to $\alpha$ to 0. See *Random variables, mean and variance → Worked example 7*.
+', solution_md = '**Answer: (A) $0.1$.**
 
-**Steps:** $E((X - \alpha Y)^2) = E(X^2) - 2\alpha E(XY) + \alpha^2E(Y^2) = 4 - 1.8\alpha + 9\alpha^2$.
-Derivative: $-1.8 + 18\alpha = 0$, so $\alpha = 0.1$.
+### The idea
+A parabola in α: lowest where its slope is 0.
 
-**Note:** $E(X)$ and $E(Y)$ are not needed. The rule is $\alpha = \dfrac{E(XY)}{E(Y^2)} = \dfrac{0.9}{9}$. Option (B) is $\tfrac{E(X)}{E(Y)}$, a common wrong guess.
+### This question
+$-2E(XY)+2\alpha E(Y^2) = 0$: $\dfrac{0.9}{9} = 0.1$. Option **(A)**.
+
+### Why not the others
+- **(B) 0.5** the ratio of the means. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Best factor: E(XY) ÷ E(Y²).** The means are bait.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.1, nat_max = 0.1, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '64', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12607,19 +13489,43 @@ Derivative: $-1.8 + 18\alpha = 0$, so $\alpha = 0.1$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A fair coin is tossed $n$ times. The probability that the difference between the number of heads and tails is $(n - 3)$ is', 'A fair coin is tossed $n$ times. The probability that the difference between the number of heads and tails is $(n - 3)$ is
-', '**Idea:** with $h$ heads and $t$ tails, $h + t = n$, so $h - t = 2h - n$. See *Binomial, geometric and Poisson → Worked example 3*.
+', '**Answer: (B) 0.**
 
-**Steps:** set $2h - n = n - 3$, so $h = n - \tfrac32$. That is not a whole number, so this can never happen. Probability $= 0$. **(B)**.
+### The idea
+Heads minus tails is $n-2t$: it goes in steps of 2 from n. So n − 3 never comes.
 
-**Check the other sign too:** $t - h = n - 3$ gives $h = \tfrac32$, also not whole. Rule: $h - t$ always has the same parity (odd or even) as $n$, and $n - 3$ has the opposite parity. Official key: B.
+### This question
+Impossible: 0. Option **(B)**.
+
+### Why not the others
+- **(C)** the formula without thinking. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Difference and n: both even or both odd.**
+```
+
+*Official key: B.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2014-s1-q27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A fair coin is tossed $n$ times. The probability that the difference between the number of heads and tails is $(n - 3)$ is'), stem_md = 'A fair coin is tossed $n$ times. The probability that the difference between the number of heads and tails is $(n - 3)$ is
-', solution_md = '**Idea:** with $h$ heads and $t$ tails, $h + t = n$, so $h - t = 2h - n$. See *Binomial, geometric and Poisson → Worked example 3*.
+', solution_md = '**Answer: (B) 0.**
 
-**Steps:** set $2h - n = n - 3$, so $h = n - \tfrac32$. That is not a whole number, so this can never happen. Probability $= 0$. **(B)**.
+### The idea
+Heads minus tails is $n-2t$: it goes in steps of 2 from n. So n − 3 never comes.
 
-**Check the other sign too:** $t - h = n - 3$ gives $h = \tfrac32$, also not whole. Rule: $h - t$ always has the same parity (odd or even) as $n$, and $n - 3$ has the opposite parity. Official key: B.
+### This question
+Impossible: 0. Option **(B)**.
+
+### Why not the others
+- **(C)** the formula without thinking. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Difference and n: both even or both odd.**
+```
+
+*Official key: B.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s1-q27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q27', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12645,29 +13551,43 @@ Derivative: $-1.8 + 18\alpha = 0$, so $\alpha = 0.1$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The probability of a resistor being defective is 0.02. There are 50 such resistors in a circuit. The probability of two or more defective resistors in the...', 'The probability of a resistor being defective is 0.02. There are 50 such resistors in a circuit. The probability of two or more defective resistors in the circuit (round off to two decimal places) is __________.
-', '**Idea:** "two or more" $= 1 - P(0) - P(1)$. See *Binomial, geometric and Poisson → Worked example 2*.
+', '**Answer: (A) $0.26$.**
 
-**Steps (binomial, $n = 50$, $p = 0.02$):**
-- $P(0) = 0.98^{50} \approx 0.364$.
-- $P(1) = 50 \times 0.02 \times 0.98^{49} \approx 0.372$.
-- $P(\ge 2) = 1 - 0.364 - 0.372 \approx 0.264 \approx 0.26$.
+### The idea
+"Two or more" = all except none and one.
 
-**Poisson check:** $\lambda = np = 1$: $1 - e^{-1} - e^{-1} = 1 - 0.736 = 0.264$. Same answer.
+### This question
+$0.98^{50} = 0.364$; $50\cdot0.02\cdot0.98^{49} = 0.372$; $1-0.736 = 0.26$. Option **(A)**.
 
-**Trap:** 0.74 (B) is $P(0) + P(1)$, the chance of *at most one*; 0.36 (C) is just $P(0)$. Official key: 0.25 to 0.27.
+### Why not the others
+- **(B) 0.74** at most one. The great trap.
+- **(C)** none. **(D)** exactly two.
+
+```remember
+**Quick: Poisson with 1: 1 − 2/e = 0.264.**
+```
+
+*Official key: 0.25 to 0.27.*
 ', 'READY', 'NAT', 0.25, 0.27, 2, 'OFFICIAL_KEY', 'gate-2019-40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The probability of a resistor being defective is 0.02. There are 50 such resistors in a circuit. The probability of two or more defective resistors in the...'), stem_md = 'The probability of a resistor being defective is 0.02. There are 50 such resistors in a circuit. The probability of two or more defective resistors in the circuit (round off to two decimal places) is __________.
-', solution_md = '**Idea:** "two or more" $= 1 - P(0) - P(1)$. See *Binomial, geometric and Poisson → Worked example 2*.
+', solution_md = '**Answer: (A) $0.26$.**
 
-**Steps (binomial, $n = 50$, $p = 0.02$):**
-- $P(0) = 0.98^{50} \approx 0.364$.
-- $P(1) = 50 \times 0.02 \times 0.98^{49} \approx 0.372$.
-- $P(\ge 2) = 1 - 0.364 - 0.372 \approx 0.264 \approx 0.26$.
+### The idea
+"Two or more" = all except none and one.
 
-**Poisson check:** $\lambda = np = 1$: $1 - e^{-1} - e^{-1} = 1 - 0.736 = 0.264$. Same answer.
+### This question
+$0.98^{50} = 0.364$; $50\cdot0.02\cdot0.98^{49} = 0.372$; $1-0.736 = 0.26$. Option **(A)**.
 
-**Trap:** 0.74 (B) is $P(0) + P(1)$, the chance of *at most one*; 0.36 (C) is just $P(0)$. Official key: 0.25 to 0.27.
+### Why not the others
+- **(B) 0.74** at most one. The great trap.
+- **(C)** none. **(D)** exactly two.
+
+```remember
+**Quick: Poisson with 1: 1 − 2/e = 0.264.**
+```
+
+*Official key: 0.25 to 0.27.*
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.25, nat_max = 0.27, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2019-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '40', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12693,19 +13613,43 @@ Derivative: $-1.8 + 18\alpha = 0$, so $\alpha = 0.1$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Suppose the probability that a coin toss shows "head" is $p$, where $0 < p < 1$. The coin is tossed repeatedly until the first "head" appears. The expected...', 'Suppose the probability that a coin toss shows "head" is $p$, where $0 < p < 1$. The coin is tossed repeatedly until the first "head" appears. The expected number of tosses required is
-', '**Idea:** the number of tosses up to and including the first head is geometric, with mean $\tfrac1p$. See *Binomial, geometric and Poisson → Worked example 4*.
+', '**Answer: (C) $1/p$.**
 
-**Steps:** $E[N] = \displaystyle\sum_{k\ge1} k(1-p)^{k-1}p = \dfrac{p}{p^2} = \dfrac1p$. **(C)**.
+### The idea
+A chance of 1 in 10 needs 10 tries on average.
 
-**Check:** a fair coin ($p = \tfrac12$) needs 2 tosses on average. **Trap:** $(1-p)/p$ (B) counts only the tails *before* the head. Official key: C.
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(B)** counts only the tails before. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Fair coin: 2. Die, till a six: 6.**
+```
+
+*Official key: C.*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2021-27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Suppose the probability that a coin toss shows "head" is $p$, where $0 < p < 1$. The coin is tossed repeatedly until the first "head" appears. The expected...'), stem_md = 'Suppose the probability that a coin toss shows "head" is $p$, where $0 < p < 1$. The coin is tossed repeatedly until the first "head" appears. The expected number of tosses required is
-', solution_md = '**Idea:** the number of tosses up to and including the first head is geometric, with mean $\tfrac1p$. See *Binomial, geometric and Poisson → Worked example 4*.
+', solution_md = '**Answer: (C) $1/p$.**
 
-**Steps:** $E[N] = \displaystyle\sum_{k\ge1} k(1-p)^{k-1}p = \dfrac{p}{p^2} = \dfrac1p$. **(C)**.
+### The idea
+A chance of 1 in 10 needs 10 tries on average.
 
-**Check:** a fair coin ($p = \tfrac12$) needs 2 tosses on average. **Trap:** $(1-p)/p$ (B) counts only the tails *before* the head. Official key: C.
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(B)** counts only the tails before. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Fair coin: 2. Die, till a six: 6.**
+```
+
+*Official key: C.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2021-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '27', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12731,19 +13675,39 @@ Derivative: $-1.8 + 18\alpha = 0$, so $\alpha = 0.1$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The expected number of trials for first occurrence of a "head" in a biased coin is known to be 4. The probability of first occurrence of a "head" in the...', 'The expected number of trials for first occurrence of a "head" in a biased coin is known to be 4. The probability of first occurrence of a "head" in the second trial is __________ (Round off to 3 decimal places).
-', '**Idea:** geometric mean $= \tfrac1p = 4$, so $p = \tfrac14$. See *Binomial, geometric and Poisson → Worked example 5*.
+', '**Answer: (A) $0.188$.**
 
-**Steps:** first head on trial 2 means tail then head: $(1 - p)p = \tfrac34 \times \tfrac14 = \tfrac{3}{16} = 0.1875 \approx 0.188$.
+### The idea
+Mean 4 tries: p = ¼. Second try: first tail, then head.
 
-**Trap:** 0.250 (B) is the head on the first trial; 0.141 (C) is the head on the third trial, $\left(\tfrac34\right)^2\tfrac14$.
+### This question
+$\tfrac34\cdot\tfrac14 = 0.1875$. Option **(A)**.
+
+### Why not the others
+- **(B)** at the first try. The great trap.
+- **(C)** at the third. **(D)** no.
+
+```remember
+**(1 − p)ⁿ⁻¹ · p.**
+```
 ', 'READY', 'NAT', 0.187, 0.188, 2, 'UNVERIFIED', 'gate-2023-45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The expected number of trials for first occurrence of a "head" in a biased coin is known to be 4. The probability of first occurrence of a "head" in the...'), stem_md = 'The expected number of trials for first occurrence of a "head" in a biased coin is known to be 4. The probability of first occurrence of a "head" in the second trial is __________ (Round off to 3 decimal places).
-', solution_md = '**Idea:** geometric mean $= \tfrac1p = 4$, so $p = \tfrac14$. See *Binomial, geometric and Poisson → Worked example 5*.
+', solution_md = '**Answer: (A) $0.188$.**
 
-**Steps:** first head on trial 2 means tail then head: $(1 - p)p = \tfrac34 \times \tfrac14 = \tfrac{3}{16} = 0.1875 \approx 0.188$.
+### The idea
+Mean 4 tries: p = ¼. Second try: first tail, then head.
 
-**Trap:** 0.250 (B) is the head on the first trial; 0.141 (C) is the head on the third trial, $\left(\tfrac34\right)^2\tfrac14$.
+### This question
+$\tfrac34\cdot\tfrac14 = 0.1875$. Option **(A)**.
+
+### Why not the others
+- **(B)** at the first try. The great trap.
+- **(C)** at the third. **(D)** no.
+
+```remember
+**(1 − p)ⁿ⁻¹ · p.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.187, nat_max = 0.188, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '45', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12769,19 +13733,43 @@ Derivative: $-1.8 + 18\alpha = 0$, so $\alpha = 0.1$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two independent random variables $X$ and $Y$ are uniformly distributed in the interval $[-1, 1]$. The probability that $\max[X, Y]$ is less than $1/2$ is', 'Two independent random variables $X$ and $Y$ are uniformly distributed in the interval $[-1, 1]$. The probability that $\max[X, Y]$ is less than $1/2$ is
-', '**Idea:** the larger one is below $\tfrac12$ only if *both* are below $\tfrac12$. See *Uniform, exponential and normal → Worked example 2*.
+', '**Answer: (B) $9/16$.**
 
-**Steps:** $P(X < \tfrac12) = \dfrac{\tfrac12 - (-1)}{2} = \tfrac34$. Same for $Y$. Independent, so $P = \tfrac34 \times \tfrac34 = \tfrac{9}{16}$. **(B)**.
+### The idea
+The larger one is below ½ only if **both** are.
 
-**Trap:** (A) is the chance for one variable alone. Official key: B.
+### This question
+From −1 to ½: 1.5 of 2 = ¾. Squared: 9/16. Option **(B)**.
+
+### Why not the others
+- **(A) 3/4** one alone. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**max < c: all. min > c: all.**
+```
+
+*Official key: B.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2012-1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two independent random variables $X$ and $Y$ are uniformly distributed in the interval $[-1, 1]$. The probability that $\max[X, Y]$ is less than $1/2$ is'), stem_md = 'Two independent random variables $X$ and $Y$ are uniformly distributed in the interval $[-1, 1]$. The probability that $\max[X, Y]$ is less than $1/2$ is
-', solution_md = '**Idea:** the larger one is below $\tfrac12$ only if *both* are below $\tfrac12$. See *Uniform, exponential and normal → Worked example 2*.
+', solution_md = '**Answer: (B) $9/16$.**
 
-**Steps:** $P(X < \tfrac12) = \dfrac{\tfrac12 - (-1)}{2} = \tfrac34$. Same for $Y$. Independent, so $P = \tfrac34 \times \tfrac34 = \tfrac{9}{16}$. **(B)**.
+### The idea
+The larger one is below ½ only if **both** are.
 
-**Trap:** (A) is the chance for one variable alone. Official key: B.
+### This question
+From −1 to ½: 1.5 of 2 = ¾. Squared: 9/16. Option **(B)**.
+
+### Why not the others
+- **(A) 3/4** one alone. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**max < c: all. min > c: all.**
+```
+
+*Official key: B.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12807,19 +13795,39 @@ Derivative: $-1.8 + 18\alpha = 0$, so $\alpha = 0.1$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A continuous random variable $X$ has a probability density function $f(x) = e^{-x}$, $0 < x < \infty$. Then $P\{X 1\}$ is', 'A continuous random variable $X$ has a probability density function $f(x) = e^{-x}$, $0 < x < \infty$. Then $P\{X > 1\}$ is
-', '**Idea:** for an exponential, $P(X > a) = e^{-\lambda a}$. See *Uniform, exponential and normal → Worked example 4*.
+', '**Answer: (A) 0.368.**
 
-**Steps:** $P(X > 1) = \displaystyle\int_1^\infty e^{-x}\,dx = e^{-1} \approx 0.368$. **(A)**.
+### The idea
+The tail of an exponential.
 
-**Trap:** 0.632 (C) is $P(X < 1) = 1 - e^{-1}$.
+### This question
+$e^{-1} = 0.368$. Option **(A)**.
+
+### Why not the others
+- **(C) 0.632** below 1. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**After one mean: 37% are left. Like an RC.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A continuous random variable $X$ has a probability density function $f(x) = e^{-x}$, $0 < x < \infty$. Then $P\{X 1\}$ is'), stem_md = 'A continuous random variable $X$ has a probability density function $f(x) = e^{-x}$, $0 < x < \infty$. Then $P\{X > 1\}$ is
-', solution_md = '**Idea:** for an exponential, $P(X > a) = e^{-\lambda a}$. See *Uniform, exponential and normal → Worked example 4*.
+', solution_md = '**Answer: (A) 0.368.**
 
-**Steps:** $P(X > 1) = \displaystyle\int_1^\infty e^{-x}\,dx = e^{-1} \approx 0.368$. **(A)**.
+### The idea
+The tail of an exponential.
 
-**Trap:** 0.632 (C) is $P(X < 1) = 1 - e^{-1}$.
+### This question
+$e^{-1} = 0.368$. Option **(A)**.
+
+### Why not the others
+- **(C) 0.632** below 1. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**After one mean: 37% are left. Like an RC.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12849,15 +13857,23 @@ Derivative: $-1.8 + 18\alpha = 0$, so $\alpha = 0.1$.
 $$f(x) = \begin{cases} 0.2, & \text{for } |x| \le 1 \\ 0.1, & \text{for } 1 < |x| \le 4 \\ 0, & \text{otherwise} \end{cases}$$
 
 The probability $P(0.5 < X < 5)$ is __________.
-', '**Idea:** probability = area under the pdf; add the pieces, and stop where $f$ becomes 0. See *Uniform, exponential and normal → Worked example 3*.
+', '**Answer: (A) $0.4$.**
 
-**Steps:**
-- From 0.5 to 1: $0.2 \times 0.5 = 0.1$.
-- From 1 to 4: $0.1 \times 3 = 0.3$.
-- From 4 to 5: $f = 0$, nothing.
-- Total $= 0.4$.
+### The idea
+Area in strips; stop where the density stops.
 
-**Check the pdf is valid:** $0.2 \times 2 + 0.1 \times 6 = 1$. **Trap:** 0.5 (B) runs the 0.1 strip on to 5. Official key: 0.35 to 0.45.
+### This question
+$0.5\cdot0.2+3\cdot0.1 = 0.4$. Option **(A)**.
+
+### Why not the others
+- **(B) 0.5** runs on to 5. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**First check where f becomes 0.**
+```
+
+*Official key: 0.35 to 0.45.*
 ', 'READY', 'NAT', 0.35, 0.45, 2, 'OFFICIAL_KEY', 'gate-2014-s2-q27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $X$ be a random variable with probability density function $$f(x) = \begin{cases} 0.2, & \text{for } |x| \le 1 \\ 0.1, & \text{for } 1 < |x| \le 4 \\ 0,...'), stem_md = 'Let $X$ be a random variable with probability density function
@@ -12865,15 +13881,23 @@ The probability $P(0.5 < X < 5)$ is __________.
 $$f(x) = \begin{cases} 0.2, & \text{for } |x| \le 1 \\ 0.1, & \text{for } 1 < |x| \le 4 \\ 0, & \text{otherwise} \end{cases}$$
 
 The probability $P(0.5 < X < 5)$ is __________.
-', solution_md = '**Idea:** probability = area under the pdf; add the pieces, and stop where $f$ becomes 0. See *Uniform, exponential and normal → Worked example 3*.
+', solution_md = '**Answer: (A) $0.4$.**
 
-**Steps:**
-- From 0.5 to 1: $0.2 \times 0.5 = 0.1$.
-- From 1 to 4: $0.1 \times 3 = 0.3$.
-- From 4 to 5: $f = 0$, nothing.
-- Total $= 0.4$.
+### The idea
+Area in strips; stop where the density stops.
 
-**Check the pdf is valid:** $0.2 \times 2 + 0.1 \times 6 = 1$. **Trap:** 0.5 (B) runs the 0.1 strip on to 5. Official key: 0.35 to 0.45.
+### This question
+$0.5\cdot0.2+3\cdot0.1 = 0.4$. Option **(A)**.
+
+### Why not the others
+- **(B) 0.5** runs on to 5. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**First check where f becomes 0.**
+```
+
+*Official key: 0.35 to 0.45.*
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.35, nat_max = 0.45, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-q27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q27', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12899,19 +13923,43 @@ The probability $P(0.5 < X < 5)$ is __________.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Lifetime of an electric bulb is a random variable with density $f(x) = kx^2$, where $x$ is measured in years. If the minimum and maximum lifetimes of bulb...', 'Lifetime of an electric bulb is a random variable with density $f(x) = kx^2$, where $x$ is measured in years. If the minimum and maximum lifetimes of bulb are 1 and 2 years respectively, then the value of $k$ is __________.
-', '**Idea:** total area under the pdf, from the minimum to the maximum lifetime, is 1. See *Random variables, mean and variance → Worked example 2*.
+', '**Answer: (A) $0.43$.**
 
-**Steps:** $\displaystyle\int_1^2 kx^2\,dx = k\cdot\dfrac{8 - 1}{3} = \dfrac{7k}{3} = 1$, so $k = \dfrac37 \approx 0.43$.
+### The idea
+The whole area is 1, from 1 to 2 years.
 
-**Trap:** integrating from 0 to 2 gives $k = \tfrac38 = 0.375$ (B). The bulb never fails before 1 year, so the lower limit is 1. Official key: 0.4 to 0.5.
+### This question
+$k\cdot\dfrac{8-1}{3} = 1$: $\dfrac37$. Option **(A)**.
+
+### Why not the others
+- **(B) 0.375** from 0. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Limits: least and greatest value.**
+```
+
+*Official key: 0.4 to 0.5.*
 ', 'READY', 'NAT', 0.4, 0.5, 1, 'OFFICIAL_KEY', 'gate-2014-s3-q4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Lifetime of an electric bulb is a random variable with density $f(x) = kx^2$, where $x$ is measured in years. If the minimum and maximum lifetimes of bulb...'), stem_md = 'Lifetime of an electric bulb is a random variable with density $f(x) = kx^2$, where $x$ is measured in years. If the minimum and maximum lifetimes of bulb are 1 and 2 years respectively, then the value of $k$ is __________.
-', solution_md = '**Idea:** total area under the pdf, from the minimum to the maximum lifetime, is 1. See *Random variables, mean and variance → Worked example 2*.
+', solution_md = '**Answer: (A) $0.43$.**
 
-**Steps:** $\displaystyle\int_1^2 kx^2\,dx = k\cdot\dfrac{8 - 1}{3} = \dfrac{7k}{3} = 1$, so $k = \dfrac37 \approx 0.43$.
+### The idea
+The whole area is 1, from 1 to 2 years.
 
-**Trap:** integrating from 0 to 2 gives $k = \tfrac38 = 0.375$ (B). The bulb never fails before 1 year, so the lower limit is 1. Official key: 0.4 to 0.5.
+### This question
+$k\cdot\dfrac{8-1}{3} = 1$: $\dfrac37$. Option **(A)**.
+
+### Why not the others
+- **(B) 0.375** from 0. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Limits: least and greatest value.**
+```
+
+*Official key: 0.4 to 0.5.*
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.4, nat_max = 0.5, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s3-q4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12941,15 +13989,23 @@ The probability $P(0.5 < X < 5)$ is __________.
 $$f(x) = \begin{cases} a + bx & \text{for } 0 < x < 1 \\ 0 & \text{otherwise} \end{cases}$$
 
 If the expected value $E[X] = 2/3$, then $\Pr[X < 0.5]$ is __________.
-', '**Idea:** two unknowns, two facts: area = 1 and mean = $\tfrac23$. See *Random variables, mean and variance → Worked example 2*.
+', '**Answer: (A) $0.25$.**
 
-**Steps:**
-- Area: $a + \tfrac{b}{2} = 1$.
-- Mean: $\displaystyle\int_0^1 x(a + bx)\,dx = \tfrac{a}{2} + \tfrac{b}{3} = \tfrac23$.
-- From the first, $a = 1 - \tfrac b2$. Put in the second: $\tfrac12 - \tfrac b4 + \tfrac b3 = \tfrac23$, so $\tfrac{b}{12} = \tfrac16$, $b = 2$, $a = 0$.
-- $f(x) = 2x$. $\Pr[X < 0.5] = \displaystyle\int_0^{0.5} 2x\,dx = 0.25$.
+### The idea
+Two facts for two unknowns: area 1 and mean ⅔.
 
-Official key: 0.25.
+### This question
+$a+\tfrac b2 = 1$, $\tfrac a2+\tfrac b3 = \tfrac23$: a = 0, b = 2. $\int_0^{0.5}2x = 0.25$. Option **(A)**.
+
+### Why not the others
+- **(B)** half of the way. The great trap.
+- **(C)** the rest. **(D)** no.
+
+```remember
+**Triangle: mean at ⅔.** Seen at once: f = 2x.
+```
+
+*Official key: 0.25.*
 ', 'READY', 'NAT', 0.25, 0.25, 2, 'OFFICIAL_KEY', 'gate-2015-s1-q11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A random variable $X$ has probability density function $f(x)$ as given below: $$f(x) = \begin{cases} a + bx & \text{for } 0 < x < 1 \\ 0 & \text{otherwise}...'), stem_md = 'A random variable $X$ has probability density function $f(x)$ as given below:
@@ -12957,15 +14013,23 @@ Official key: 0.25.
 $$f(x) = \begin{cases} a + bx & \text{for } 0 < x < 1 \\ 0 & \text{otherwise} \end{cases}$$
 
 If the expected value $E[X] = 2/3$, then $\Pr[X < 0.5]$ is __________.
-', solution_md = '**Idea:** two unknowns, two facts: area = 1 and mean = $\tfrac23$. See *Random variables, mean and variance → Worked example 2*.
+', solution_md = '**Answer: (A) $0.25$.**
 
-**Steps:**
-- Area: $a + \tfrac{b}{2} = 1$.
-- Mean: $\displaystyle\int_0^1 x(a + bx)\,dx = \tfrac{a}{2} + \tfrac{b}{3} = \tfrac23$.
-- From the first, $a = 1 - \tfrac b2$. Put in the second: $\tfrac12 - \tfrac b4 + \tfrac b3 = \tfrac23$, so $\tfrac{b}{12} = \tfrac16$, $b = 2$, $a = 0$.
-- $f(x) = 2x$. $\Pr[X < 0.5] = \displaystyle\int_0^{0.5} 2x\,dx = 0.25$.
+### The idea
+Two facts for two unknowns: area 1 and mean ⅔.
 
-Official key: 0.25.
+### This question
+$a+\tfrac b2 = 1$, $\tfrac a2+\tfrac b3 = \tfrac23$: a = 0, b = 2. $\int_0^{0.5}2x = 0.25$. Option **(A)**.
+
+### Why not the others
+- **(B)** half of the way. The great trap.
+- **(C)** the rest. **(D)** no.
+
+```remember
+**Triangle: mean at ⅔.** Seen at once: f = 2x.
+```
+
+*Official key: 0.25.*
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.25, nat_max = 0.25, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-q11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12995,17 +14059,23 @@ Official key: 0.25.
 $$f_X(x) = \frac{3}{2}e^{-3x}u(x) + a\,e^{4x}u(-x)$$
 
 where $u(x)$ is the unit step function. Then the value of $a$ and $\text{Prob}\{X \le 0\}$, respectively, are
-', '**Idea:** total area under a pdf is 1. Use $\displaystyle\int_0^\infty k e^{-cx}dx = \frac{k}{c}$. See *Uniform, exponential and normal → Worked example 5*.
+', '**Answer: (A) $2,\ \dfrac{1}{2}$.**
 
-**Steps:**
-1. Area for $x > 0$: $\dfrac{3/2}{3} = \dfrac{1}{2}$.
-2. Area for $x < 0$: $\displaystyle\int_{-\infty}^{0} a e^{4x}dx = \dfrac{a}{4}$.
-3. Total $= \dfrac{1}{2} + \dfrac{a}{4} = 1$, so $a = 2$.
-4. $\text{Prob}\{X \le 0\}$ = area for $x < 0$ $= \dfrac{2}{4} = \dfrac{1}{2}$.
+### The idea
+Area right + area left = 1.
 
-**Without a calculator:** the right half already has area $\tfrac12$, so the left half must have $\tfrac12$ too; that is both answers at once.
+### This question
+Right: $\dfrac{3/2}{3} = \tfrac12$. Left: $\dfrac a4 = \tfrac12$: a = 2. Option **(A)**.
 
-**Trap:** option B sets $a/4 = 1$, forgetting the right half. Official key: A.
+### Why not the others
+- **(B)** a/4 = 1. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Exponential: factor ÷ rate = area.**
+```
+
+*Official key: A.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s2-q33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let the probability density function of a random variable, $X$, be given as: $$fX(x) = \frac{3}{2}e^{-3x}u(x) + a\,e^{4x}u(-x)$$ where $u(x)$ is the unit...'), stem_md = 'Let the probability density function of a random variable, $X$, be given as:
@@ -13013,17 +14083,23 @@ where $u(x)$ is the unit step function. Then the value of $a$ and $\text{Prob}\{
 $$f_X(x) = \frac{3}{2}e^{-3x}u(x) + a\,e^{4x}u(-x)$$
 
 where $u(x)$ is the unit step function. Then the value of $a$ and $\text{Prob}\{X \le 0\}$, respectively, are
-', solution_md = '**Idea:** total area under a pdf is 1. Use $\displaystyle\int_0^\infty k e^{-cx}dx = \frac{k}{c}$. See *Uniform, exponential and normal → Worked example 5*.
+', solution_md = '**Answer: (A) $2,\ \dfrac{1}{2}$.**
 
-**Steps:**
-1. Area for $x > 0$: $\dfrac{3/2}{3} = \dfrac{1}{2}$.
-2. Area for $x < 0$: $\displaystyle\int_{-\infty}^{0} a e^{4x}dx = \dfrac{a}{4}$.
-3. Total $= \dfrac{1}{2} + \dfrac{a}{4} = 1$, so $a = 2$.
-4. $\text{Prob}\{X \le 0\}$ = area for $x < 0$ $= \dfrac{2}{4} = \dfrac{1}{2}$.
+### The idea
+Area right + area left = 1.
 
-**Without a calculator:** the right half already has area $\tfrac12$, so the left half must have $\tfrac12$ too; that is both answers at once.
+### This question
+Right: $\dfrac{3/2}{3} = \tfrac12$. Left: $\dfrac a4 = \tfrac12$: a = 2. Option **(A)**.
 
-**Trap:** option B sets $a/4 = 1$, forgetting the right half. Official key: A.
+### Why not the others
+- **(B)** a/4 = 1. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Exponential: factor ÷ rate = area.**
+```
+
+*Official key: A.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q33', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13053,11 +14129,21 @@ where $u(x)$ is the unit step function. Then the value of $a$ and $\text{Prob}\{
 $$f(x) = a\,e^{-2|x|}$$
 
 The value of ''$a$'' is __________.
-', '**Idea:** $f$ is even, so the area is twice the area on $x > 0$. See *Uniform, exponential and normal → Worked example 5*.
+', '**Answer: (A) $1$.**
 
-**Steps:** $2\displaystyle\int_0^\infty a e^{-2x}\,dx = 2 \cdot \dfrac{a}{2} = a = 1$.
+### The idea
+Two equal halves, left and right.
 
-**Rule:** for $a e^{-c|x|}$, $a = \tfrac{c}{2}$. **Trap:** forgetting the left half gives $a = 2$ (B).
+### This question
+$2a\cdot\tfrac12 = 1$. Option **(A)**.
+
+### Why not the others
+- **(B) 2** only one half. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**|x|: twice the right side.**
+```
 ', 'READY', 'NAT', 1, 1, 1, 'UNVERIFIED', 'gate-2022-54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let the probability density function of a random variable $x$ be given as $$f(x) = a\,e^{-2|x|}$$ The value of ''$a$'' is .'), stem_md = 'Let the probability density function of a random variable $x$ be given as
@@ -13065,11 +14151,21 @@ The value of ''$a$'' is __________.
 $$f(x) = a\,e^{-2|x|}$$
 
 The value of ''$a$'' is __________.
-', solution_md = '**Idea:** $f$ is even, so the area is twice the area on $x > 0$. See *Uniform, exponential and normal → Worked example 5*.
+', solution_md = '**Answer: (A) $1$.**
 
-**Steps:** $2\displaystyle\int_0^\infty a e^{-2x}\,dx = 2 \cdot \dfrac{a}{2} = a = 1$.
+### The idea
+Two equal halves, left and right.
 
-**Rule:** for $a e^{-c|x|}$, $a = \tfrac{c}{2}$. **Trap:** forgetting the left half gives $a = 2$ (B).
+### This question
+$2a\cdot\tfrac12 = 1$. Option **(A)**.
+
+### Why not the others
+- **(B) 2** only one half. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**|x|: twice the right side.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1, nat_max = 1, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '54', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13101,15 +14197,21 @@ The $\sigma_0$ is estimated by randomly drawing out 10,000 numbers of samples ($
 $$\hat\sigma_1^2 = \frac{1}{10000}\sum_{n=1}^{10000} x_n^2 \qquad \hat\sigma_2^2 = \frac{1}{9999}\sum_{n=1}^{10000} x_n^2$$
 
 Which of the following statements is true?
-', '**Idea:** the mean is *known* to be 0 and is not estimated from the data, so dividing by $n$ is already unbiased. See *Statistics: averages, spread and estimates → Worked example 4*.
+', '**Answer: (C) $E(\hat\sigma_1^2) = \sigma_0^2$.**
 
-**Steps:**
-- $E(x_n^2) = \sigma_0^2$ for each sample (mean 0).
-- $E(\hat\sigma_1^2) = \dfrac{1}{10000}\cdot 10000\,\sigma_0^2 = \sigma_0^2$. **(C)** is true.
-- $E(\hat\sigma_2^2) = \dfrac{10000}{9999}\sigma_0^2 \ne \sigma_0^2$, so (A) is false. $\hat\sigma_2$ is always a little bigger than $\hat\sigma_1$, so (D) is false.
-- (B): a square root does not pass through an expectation, so even an unbiased variance gives a slightly low $E(\hat\sigma)$.
+### The idea
+The n − 1 is needed only when the mean is itself taken from the data. Here it is **known**: 0.
 
-**Trap:** "divide by $n - 1$" is only right when the mean is worked out from the same samples.
+### This question
+So dividing by n is right. Option **(C)**.
+
+### Why not the others
+- **(A)** the rule n − 1, used blindly. The great trap.
+- **(B)**, **(D)** the root spoils it.
+
+```remember
+**Mean known: n. Mean estimated: n − 1.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2023-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'One million random numbers are generated from a statistically stationary process with a Gaussian distribution with mean zero and standard deviation...'), stem_md = 'One million random numbers are generated from a statistically stationary process with a Gaussian distribution with mean zero and standard deviation $\sigma_0$.
@@ -13119,15 +14221,21 @@ The $\sigma_0$ is estimated by randomly drawing out 10,000 numbers of samples ($
 $$\hat\sigma_1^2 = \frac{1}{10000}\sum_{n=1}^{10000} x_n^2 \qquad \hat\sigma_2^2 = \frac{1}{9999}\sum_{n=1}^{10000} x_n^2$$
 
 Which of the following statements is true?
-', solution_md = '**Idea:** the mean is *known* to be 0 and is not estimated from the data, so dividing by $n$ is already unbiased. See *Statistics: averages, spread and estimates → Worked example 4*.
+', solution_md = '**Answer: (C) $E(\hat\sigma_1^2) = \sigma_0^2$.**
 
-**Steps:**
-- $E(x_n^2) = \sigma_0^2$ for each sample (mean 0).
-- $E(\hat\sigma_1^2) = \dfrac{1}{10000}\cdot 10000\,\sigma_0^2 = \sigma_0^2$. **(C)** is true.
-- $E(\hat\sigma_2^2) = \dfrac{10000}{9999}\sigma_0^2 \ne \sigma_0^2$, so (A) is false. $\hat\sigma_2$ is always a little bigger than $\hat\sigma_1$, so (D) is false.
-- (B): a square root does not pass through an expectation, so even an unbiased variance gives a slightly low $E(\hat\sigma)$.
+### The idea
+The n − 1 is needed only when the mean is itself taken from the data. Here it is **known**: 0.
 
-**Trap:** "divide by $n - 1$" is only right when the mean is worked out from the same samples.
+### This question
+So dividing by n is right. Option **(C)**.
+
+### Why not the others
+- **(A)** the rule n − 1, used blindly. The great trap.
+- **(B)**, **(D)** the root spoils it.
+
+```remember
+**Mean known: n. Mean estimated: n − 1.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13305,27 +14413,41 @@ Sense check: the average is $np = 1$ bad bulb. So 0, 1 and 2 are common: 0.35, 0
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The value of the directional derivative of the function $\Phi(x, y, z) = xy^2 + yz^2 + zx^2$ at the point $(2, -1, 1)$ in the direction of the vector...', 'The value of the directional derivative of the function $\Phi(x, y, z) = xy^2 + yz^2 + zx^2$ at the point $(2, -1, 1)$ in the direction of the vector $\mathbf p = \mathbf i + 2\mathbf j + 2\mathbf k$ is
-', '**Idea:** directional derivative $= \nabla\Phi \cdot \hat{\mathbf p}$. See *Gradient and directional derivative → Worked example 2*.
+', '**Answer: (A) 1.**
 
-**Steps:**
-- $\nabla\Phi = (y^2 + 2zx,\; 2xy + z^2,\; 2yz + x^2)$.
-- At $(2, -1, 1)$: $(1 + 4,\; -4 + 1,\; -2 + 4) = (5, -3, 2)$.
-- $|\mathbf p| = \sqrt{1 + 4 + 4} = 3$, so $\hat{\mathbf p} = \tfrac13(1, 2, 2)$.
-- $\nabla\Phi\cdot\hat{\mathbf p} = \tfrac13(5 - 6 + 4) = 1$. **(A)**.
+### The idea
+Gradient, then its part along the arrow (length 1!).
 
-**Trap:** each term of $\Phi$ gives two partial derivatives; $zx^2$ gives $2zx$ in $\Phi_x$ and $x^2$ in $\Phi_z$. Official key: A.
+### This question
+$\nabla = (5,-3,2)$; $\dfrac{5-6+4}{3} = 1$. Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)**, **(D)** the great trap is 3 (not divided by the length), not listed.
+
+```remember
+**(1, 2, 2): length 3.**
+```
+
+*Official key: A.*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2018-12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The value of the directional derivative of the function $\Phi(x, y, z) = xy^2 + yz^2 + zx^2$ at the point $(2, -1, 1)$ in the direction of the vector...'), stem_md = 'The value of the directional derivative of the function $\Phi(x, y, z) = xy^2 + yz^2 + zx^2$ at the point $(2, -1, 1)$ in the direction of the vector $\mathbf p = \mathbf i + 2\mathbf j + 2\mathbf k$ is
-', solution_md = '**Idea:** directional derivative $= \nabla\Phi \cdot \hat{\mathbf p}$. See *Gradient and directional derivative → Worked example 2*.
+', solution_md = '**Answer: (A) 1.**
 
-**Steps:**
-- $\nabla\Phi = (y^2 + 2zx,\; 2xy + z^2,\; 2yz + x^2)$.
-- At $(2, -1, 1)$: $(1 + 4,\; -4 + 1,\; -2 + 4) = (5, -3, 2)$.
-- $|\mathbf p| = \sqrt{1 + 4 + 4} = 3$, so $\hat{\mathbf p} = \tfrac13(1, 2, 2)$.
-- $\nabla\Phi\cdot\hat{\mathbf p} = \tfrac13(5 - 6 + 4) = 1$. **(A)**.
+### The idea
+Gradient, then its part along the arrow (length 1!).
 
-**Trap:** each term of $\Phi$ gives two partial derivatives; $zx^2$ gives $2zx$ in $\Phi_x$ and $x^2$ in $\Phi_z$. Official key: A.
+### This question
+$\nabla = (5,-3,2)$; $\dfrac{5-6+4}{3} = 1$. Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)**, **(D)** the great trap is 3 (not divided by the length), not listed.
+
+```remember
+**(1, 2, 2): length 3.**
+```
+
+*Official key: A.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13351,23 +14473,39 @@ Sense check: the average is $np = 1$ bad bulb. So 0, 1 and 2 are common: 0.35, 0
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Let, $f(x, y, z) = 4x^2 + 7xy + 3xz^2$. The direction in which the function $f(x, y, z)$ increases most rapidly at point $P = (1, 0, 2)$ is', 'Let, $f(x, y, z) = 4x^2 + 7xy + 3xz^2$. The direction in which the function $f(x, y, z)$ increases most rapidly at point $P = (1, 0, 2)$ is
-', '**Idea:** the fastest increase is along $\nabla f$. See *Gradient and directional derivative → Worked example 3*.
+', '**Answer: (B) $20\hat\imath + 7\hat\jmath + 12\hat k$.**
 
-**Steps:**
-- $\nabla f = (8x + 7y + 3z^2,\; 7x,\; 6xz)$.
-- At $(1, 0, 2)$: $(8 + 0 + 12,\; 7,\; 12) = (20, 7, 12)$. **(B)**.
+### The idea
+Steepest way up: the gradient.
 
-**Trap:** $y = 0$ at $P$ does not make $\partial f/\partial y$ zero; $\partial f/\partial y = 7x = 7$.
+### This question
+$8+12 = 20$; $7$; $6xz = 12$. Option **(B)**.
+
+### Why not the others
+- **(A)** forgets z. The great trap.
+- **(C)** y = 0, but the slope is 7x. **(D)** no.
+
+```remember
+**First differentiate, then put in the point.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2022-50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let, $f(x, y, z) = 4x^2 + 7xy + 3xz^2$. The direction in which the function $f(x, y, z)$ increases most rapidly at point $P = (1, 0, 2)$ is'), stem_md = 'Let, $f(x, y, z) = 4x^2 + 7xy + 3xz^2$. The direction in which the function $f(x, y, z)$ increases most rapidly at point $P = (1, 0, 2)$ is
-', solution_md = '**Idea:** the fastest increase is along $\nabla f$. See *Gradient and directional derivative → Worked example 3*.
+', solution_md = '**Answer: (B) $20\hat\imath + 7\hat\jmath + 12\hat k$.**
 
-**Steps:**
-- $\nabla f = (8x + 7y + 3z^2,\; 7x,\; 6xz)$.
-- At $(1, 0, 2)$: $(8 + 0 + 12,\; 7,\; 12) = (20, 7, 12)$. **(B)**.
+### The idea
+Steepest way up: the gradient.
 
-**Trap:** $y = 0$ at $P$ does not make $\partial f/\partial y$ zero; $\partial f/\partial y = 7x = 7$.
+### This question
+$8+12 = 20$; $7$; $6xz = 12$. Option **(B)**.
+
+### Why not the others
+- **(A)** forgets z. The great trap.
+- **(C)** y = 0, but the slope is 7x. **(D)** no.
+
+```remember
+**First differentiate, then put in the point.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '50', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13397,14 +14535,21 @@ Sense check: the average is $np = 1$ bad bulb. So 0, 1 and 2 are common: 0.35, 0
 $$f(x_1, x_2) = x_1^2 + 2x_2^2 + 3x_1 + 3x_2 + x_1x_2 + 1$$
 
 The magnitude of the maximum rate of change of the function at the point $(1, 1)$ is __________ (Round off to the nearest integer).
-', '**Idea:** maximum rate of change $= |\nabla f|$. See *Gradient and directional derivative → Worked example 3*.
+', '**Answer: (A) 10.**
 
-**Steps:**
-- $\dfrac{\partial f}{\partial x_1} = 2x_1 + 3 + x_2 = 6$ at $(1, 1)$.
-- $\dfrac{\partial f}{\partial x_2} = 4x_2 + 3 + x_1 = 8$ at $(1, 1)$.
-- $|\nabla f| = \sqrt{36 + 64} = 10$.
+### The idea
+Greatest rate = length of the gradient.
 
-**Trap:** 14 is $6 + 8$ (adding instead of using the length); 100 is $|\nabla f|^2$.
+### This question
+$2+3+1 = 6$; $4+3+1 = 8$; $\sqrt{36+64} = 10$. Option **(A)**.
+
+### Why not the others
+- **(B) 14** added. **(D) 100** no root. The great traps.
+- **(C)** no.
+
+```remember
+**6-8-10.**
+```
 ', 'READY', 'NAT', 10, 10, 1, 'UNVERIFIED', 'gate-2023-65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A quadratic function of two variables is given as $$f(x1, x2) = x1^2 + 2x2^2 + 3x1 + 3x2 + x1x2 + 1$$ The magnitude of the maximum rate of change of the...'), stem_md = 'A quadratic function of two variables is given as
@@ -13412,14 +14557,21 @@ The magnitude of the maximum rate of change of the function at the point $(1, 1)
 $$f(x_1, x_2) = x_1^2 + 2x_2^2 + 3x_1 + 3x_2 + x_1x_2 + 1$$
 
 The magnitude of the maximum rate of change of the function at the point $(1, 1)$ is __________ (Round off to the nearest integer).
-', solution_md = '**Idea:** maximum rate of change $= |\nabla f|$. See *Gradient and directional derivative → Worked example 3*.
+', solution_md = '**Answer: (A) 10.**
 
-**Steps:**
-- $\dfrac{\partial f}{\partial x_1} = 2x_1 + 3 + x_2 = 6$ at $(1, 1)$.
-- $\dfrac{\partial f}{\partial x_2} = 4x_2 + 3 + x_1 = 8$ at $(1, 1)$.
-- $|\nabla f| = \sqrt{36 + 64} = 10$.
+### The idea
+Greatest rate = length of the gradient.
 
-**Trap:** 14 is $6 + 8$ (adding instead of using the length); 100 is $|\nabla f|^2$.
+### This question
+$2+3+1 = 6$; $4+3+1 = 8$; $\sqrt{36+64} = 10$. Option **(A)**.
+
+### Why not the others
+- **(B) 14** added. **(D) 100** no root. The great traps.
+- **(C)** no.
+
+```remember
+**6-8-10.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 10, nat_max = 10, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2023-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '65', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13445,27 +14597,39 @@ The magnitude of the maximum rate of change of the function at the point $(1, 1)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Consider a vector $\bar u = 2\hat x + \hat y + 2\hat z$, where $\hat x, \hat y, \hat z$ represent unit vectors along the coordinate axes $x, y, z$...', 'Consider a vector $\bar u = 2\hat x + \hat y + 2\hat z$, where $\hat x, \hat y, \hat z$ represent unit vectors along the coordinate axes $x, y, z$ respectively. The directional derivative of the function $f(x, y, z) = 2\ln(xy) + \ln(yz) + 3\ln(xz)$ at the point $(x, y, z) = (1, 1, 1)$ in the direction of $\bar u$ is
-', '**Idea:** split the logs first, then $\nabla f\cdot\hat{\mathbf u}$. See *Gradient and directional derivative → Worked example 5*.
+', '**Answer: (C) 7.**
 
-**Steps:**
-- $f = 2\ln x + 2\ln y + \ln y + \ln z + 3\ln x + 3\ln z = 5\ln x + 3\ln y + 4\ln z$.
-- $\nabla f = \left(\tfrac5x, \tfrac3y, \tfrac4z\right) = (5, 3, 4)$ at $(1, 1, 1)$.
-- $|\bar u| = \sqrt{4 + 1 + 4} = 3$, $\hat{\mathbf u} = \tfrac13(2, 1, 2)$.
-- $\nabla f\cdot\hat{\mathbf u} = \tfrac13(10 + 3 + 8) = 7$. **(C)**.
+### The idea
+Logs of products: split them first.
 
-**Trap:** 21 forgets to divide by $|\bar u| = 3$. (B) divides by $|\nabla f| = 5\sqrt2$ instead.
+### This question
+$5\ln x+3\ln y+4\ln z$: $(5,3,4)$; $\dfrac{10+3+8}{3} = 7$. Option **(C)**.
+
+### Why not the others
+- **(D) 21** not divided by 3. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**At 1 the slope of ln is 1.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2024-36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider a vector $\bar u = 2\hat x + \hat y + 2\hat z$, where $\hat x, \hat y, \hat z$ represent unit vectors along the coordinate axes $x, y, z$...'), stem_md = 'Consider a vector $\bar u = 2\hat x + \hat y + 2\hat z$, where $\hat x, \hat y, \hat z$ represent unit vectors along the coordinate axes $x, y, z$ respectively. The directional derivative of the function $f(x, y, z) = 2\ln(xy) + \ln(yz) + 3\ln(xz)$ at the point $(x, y, z) = (1, 1, 1)$ in the direction of $\bar u$ is
-', solution_md = '**Idea:** split the logs first, then $\nabla f\cdot\hat{\mathbf u}$. See *Gradient and directional derivative → Worked example 5*.
+', solution_md = '**Answer: (C) 7.**
 
-**Steps:**
-- $f = 2\ln x + 2\ln y + \ln y + \ln z + 3\ln x + 3\ln z = 5\ln x + 3\ln y + 4\ln z$.
-- $\nabla f = \left(\tfrac5x, \tfrac3y, \tfrac4z\right) = (5, 3, 4)$ at $(1, 1, 1)$.
-- $|\bar u| = \sqrt{4 + 1 + 4} = 3$, $\hat{\mathbf u} = \tfrac13(2, 1, 2)$.
-- $\nabla f\cdot\hat{\mathbf u} = \tfrac13(10 + 3 + 8) = 7$. **(C)**.
+### The idea
+Logs of products: split them first.
 
-**Trap:** 21 forgets to divide by $|\bar u| = 3$. (B) divides by $|\nabla f| = 5\sqrt2$ instead.
+### This question
+$5\ln x+3\ln y+4\ln z$: $(5,3,4)$; $\dfrac{10+3+8}{3} = 7$. Option **(C)**.
+
+### Why not the others
+- **(D) 21** not divided by 3. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**At 1 the slope of ln is 1.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '36', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13495,15 +14659,21 @@ The magnitude of the maximum rate of change of the function at the point $(1, 1)
 $$V(x, y) = x^2 + x + y^2 + 1$$
 
 at the origin in the direction of the point $(1, 2)$ is __________ (round off to the nearest integer).
-', '**Idea:** directional derivative $= \nabla V\cdot\hat{\mathbf a}$, with $\mathbf a$ from the origin to $(1, 2)$. See *Gradient and directional derivative → Worked example 4*.
+', '**Answer: (A) 0.**
 
-**Steps:**
-- $\nabla V = (2x + 1, 2y) = (1, 0)$ at the origin.
-- $\mathbf a = (1, 2)$, $|\mathbf a| = \sqrt5$, $\hat{\mathbf a} = \tfrac{1}{\sqrt5}(1, 2)$.
-- Rate $= \dfrac{1 \cdot 1 + 0 \cdot 2}{\sqrt5} = \dfrac{1}{\sqrt5} \approx 0.447$.
-- Rounded to the nearest integer: **0**.
+### The idea
+Gradient at 0: (1, 0). Direction: (1, 2), length √5.
 
-**Trap:** 1 is $\nabla V\cdot\mathbf a$ without dividing by $|\mathbf a|$. The exact value is 0.447; the paper asked for the nearest integer, so the answer to enter is 0.
+### This question
+$\dfrac{1}{\sqrt5} = 0.45$: rounded 0. Option **(A)**.
+
+### Why not the others
+- **(B) 1** not divided. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**The rounding asked for makes it 0, not the maths.**
+```
 ', 'READY', 'NAT', 0, 0, 2, 'UNVERIFIED', 'gate-2025-53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $(x, y) \in \Re^2$. The rate of change of the real valued function, $$V(x, y) = x^2 + x + y^2 + 1$$ at the origin in the direction of the point $(1, 2)$...'), stem_md = 'Let $(x, y) \in \Re^2$. The rate of change of the real valued function,
@@ -13511,15 +14681,21 @@ at the origin in the direction of the point $(1, 2)$ is __________ (round off to
 $$V(x, y) = x^2 + x + y^2 + 1$$
 
 at the origin in the direction of the point $(1, 2)$ is __________ (round off to the nearest integer).
-', solution_md = '**Idea:** directional derivative $= \nabla V\cdot\hat{\mathbf a}$, with $\mathbf a$ from the origin to $(1, 2)$. See *Gradient and directional derivative → Worked example 4*.
+', solution_md = '**Answer: (A) 0.**
 
-**Steps:**
-- $\nabla V = (2x + 1, 2y) = (1, 0)$ at the origin.
-- $\mathbf a = (1, 2)$, $|\mathbf a| = \sqrt5$, $\hat{\mathbf a} = \tfrac{1}{\sqrt5}(1, 2)$.
-- Rate $= \dfrac{1 \cdot 1 + 0 \cdot 2}{\sqrt5} = \dfrac{1}{\sqrt5} \approx 0.447$.
-- Rounded to the nearest integer: **0**.
+### The idea
+Gradient at 0: (1, 0). Direction: (1, 2), length √5.
 
-**Trap:** 1 is $\nabla V\cdot\mathbf a$ without dividing by $|\mathbf a|$. The exact value is 0.447; the paper asked for the nearest integer, so the answer to enter is 0.
+### This question
+$\dfrac{1}{\sqrt5} = 0.45$: rounded 0. Option **(A)**.
+
+### Why not the others
+- **(B) 1** not divided. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**The rounding asked for makes it 0, not the maths.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '53', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13549,15 +14725,21 @@ at the origin in the direction of the point $(1, 2)$ is __________ (round off to
 $$\mathbf V(x, y, z) = -(x\cos xy + y)\,\mathbf i + (y\cos xy)\,\mathbf j + (\sin z^2 + x^2 + y^2)\,\mathbf k$$
 
 is
-', '**Idea:** differentiate each component by its own variable only. See *Divergence and curl → Worked example 2*.
+', '**Answer: (A) $2z\cos z^2$.**
 
-**Steps:**
-- $\dfrac{\partial}{\partial x}\left[-x\cos xy - y\right] = -\cos xy + xy\sin xy$.
-- $\dfrac{\partial}{\partial y}\left[y\cos xy\right] = \cos xy - xy\sin xy$.
-- $\dfrac{\partial}{\partial z}\left[\sin z^2 + x^2 + y^2\right] = 2z\cos z^2$.
-- Sum: the first two cancel, leaving $2z\cos z^2$. **(A)**.
+### The idea
+Each part by its own letter only. Then look what cancels.
 
-**Trap:** $x^2 + y^2$ in the $\mathbf k$ component do not depend on $z$, so they drop out.
+### This question
+x part: $-\cos xy+xy\sin xy$. y part: $\cos xy-xy\sin xy$. Together 0. z part is left. Option **(A)**.
+
+### Why not the others
+- **(B)** a rest that does not cancel. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**x² + y² in the z part: no z, no share.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Divergence of the vector field $$\mathbf V(x, y, z) = -(x\cos xy + y)\,\mathbf i + (y\cos xy)\,\mathbf j + (\sin z^2 + x^2 + y^2)\,\mathbf k$$ is'), stem_md = 'Divergence of the vector field
@@ -13565,15 +14747,21 @@ is
 $$\mathbf V(x, y, z) = -(x\cos xy + y)\,\mathbf i + (y\cos xy)\,\mathbf j + (\sin z^2 + x^2 + y^2)\,\mathbf k$$
 
 is
-', solution_md = '**Idea:** differentiate each component by its own variable only. See *Divergence and curl → Worked example 2*.
+', solution_md = '**Answer: (A) $2z\cos z^2$.**
 
-**Steps:**
-- $\dfrac{\partial}{\partial x}\left[-x\cos xy - y\right] = -\cos xy + xy\sin xy$.
-- $\dfrac{\partial}{\partial y}\left[y\cos xy\right] = \cos xy - xy\sin xy$.
-- $\dfrac{\partial}{\partial z}\left[\sin z^2 + x^2 + y^2\right] = 2z\cos z^2$.
-- Sum: the first two cancel, leaving $2z\cos z^2$. **(A)**.
+### The idea
+Each part by its own letter only. Then look what cancels.
 
-**Trap:** $x^2 + y^2$ in the $\mathbf k$ component do not depend on $z$, so they drop out.
+### This question
+x part: $-\cos xy+xy\sin xy$. y part: $\cos xy-xy\sin xy$. Together 0. z part is left. Option **(A)**.
+
+### Why not the others
+- **(B)** a rest that does not cancel. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**x² + y² in the z part: no z, no share.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13599,19 +14787,39 @@ is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Divergence of the three-dimensional radial vector field $\vec r$ is', 'Divergence of the three-dimensional radial vector field $\vec r$ is
-', '**Idea:** $\vec r = x\,\hat\imath + y\,\hat\jmath + z\,\hat k$. See the divergence formula box in *Divergence and curl*.
+', '**Answer: (A) 3.**
 
-**Steps:** $\nabla\cdot\vec r = \dfrac{\partial x}{\partial x} + \dfrac{\partial y}{\partial y} + \dfrac{\partial z}{\partial z} = 3$. **(A)**.
+### The idea
+Divergence is a number: 1 + 1 + 1.
 
-**Trap:** a divergence is a scalar, so (C) and (D), which are vectors, cannot be right.
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(C)**, **(D)** vectors: the great trap.
+- **(B)** no.
+
+```remember
+**div r = 3, curl r = 0.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Divergence of the three-dimensional radial vector field $\vec r$ is'), stem_md = 'Divergence of the three-dimensional radial vector field $\vec r$ is
-', solution_md = '**Idea:** $\vec r = x\,\hat\imath + y\,\hat\jmath + z\,\hat k$. See the divergence formula box in *Divergence and curl*.
+', solution_md = '**Answer: (A) 3.**
 
-**Steps:** $\nabla\cdot\vec r = \dfrac{\partial x}{\partial x} + \dfrac{\partial y}{\partial y} + \dfrac{\partial z}{\partial z} = 3$. **(A)**.
+### The idea
+Divergence is a number: 1 + 1 + 1.
 
-**Trap:** a divergence is a scalar, so (C) and (D), which are vectors, cannot be right.
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(C)**, **(D)** vectors: the great trap.
+- **(B)** no.
+
+```remember
+**div r = 3, curl r = 0.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13637,23 +14845,43 @@ is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Let $\nabla\cdot(f\,\mathbf v) = x^2y + y^2z + z^2x$, where $f$ and $\mathbf v$ are scalar and vector fields respectively. If $\mathbf v = y\mathbf i +...', 'Let $\nabla\cdot(f\,\mathbf v) = x^2y + y^2z + z^2x$, where $f$ and $\mathbf v$ are scalar and vector fields respectively. If $\mathbf v = y\mathbf i + z\mathbf j + x\mathbf k$, then $\mathbf v\cdot\nabla f$ is
-', '**Idea:** $\nabla\cdot(f\mathbf v) = f\,(\nabla\cdot\mathbf v) + \mathbf v\cdot\nabla f$. See *Divergence and curl → Worked example 3*.
+', '**Answer: (A) $x^2y + y^2z + z^2x$.**
 
-**Steps:**
-- $\nabla\cdot\mathbf v = \dfrac{\partial y}{\partial x} + \dfrac{\partial z}{\partial y} + \dfrac{\partial x}{\partial z} = 0$.
-- So $\mathbf v\cdot\nabla f = \nabla\cdot(f\mathbf v) = x^2y + y^2z + z^2x$. **(A)**.
+### The idea
+Product rule: $\nabla\cdot(f\mathbf v) = f\,\nabla\cdot\mathbf v+\mathbf v\cdot\nabla f$.
 
-Official key: A.
+### This question
+$\mathbf v = (y, z, x)$: each part does not contain its own letter: divergence 0. So all is left. Option **(A)**.
+
+### Why not the others
+- **(D)** the great trap: "0" is the other part.
+- **(B)**, **(C)** no.
+
+```remember
+**First the easy part: div v.**
+```
+
+*Official key: A.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2014-s3-q3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $\nabla\cdot(f\,\mathbf v) = x^2y + y^2z + z^2x$, where $f$ and $\mathbf v$ are scalar and vector fields respectively. If $\mathbf v = y\mathbf i +...'), stem_md = 'Let $\nabla\cdot(f\,\mathbf v) = x^2y + y^2z + z^2x$, where $f$ and $\mathbf v$ are scalar and vector fields respectively. If $\mathbf v = y\mathbf i + z\mathbf j + x\mathbf k$, then $\mathbf v\cdot\nabla f$ is
-', solution_md = '**Idea:** $\nabla\cdot(f\mathbf v) = f\,(\nabla\cdot\mathbf v) + \mathbf v\cdot\nabla f$. See *Divergence and curl → Worked example 3*.
+', solution_md = '**Answer: (A) $x^2y + y^2z + z^2x$.**
 
-**Steps:**
-- $\nabla\cdot\mathbf v = \dfrac{\partial y}{\partial x} + \dfrac{\partial z}{\partial y} + \dfrac{\partial x}{\partial z} = 0$.
-- So $\mathbf v\cdot\nabla f = \nabla\cdot(f\mathbf v) = x^2y + y^2z + z^2x$. **(A)**.
+### The idea
+Product rule: $\nabla\cdot(f\mathbf v) = f\,\nabla\cdot\mathbf v+\mathbf v\cdot\nabla f$.
 
-Official key: A.
+### This question
+$\mathbf v = (y, z, x)$: each part does not contain its own letter: divergence 0. So all is left. Option **(A)**.
+
+### Why not the others
+- **(D)** the great trap: "0" is the other part.
+- **(B)**, **(C)** no.
+
+```remember
+**First the easy part: div v.**
+```
+
+*Official key: A.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s3-q3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13679,25 +14907,43 @@ Official key: A.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If $\mathbf A = 2x\mathbf i + 3y\mathbf j + 4z\mathbf k$ and $u = x^2 + y^2 + z^2$, then $\text{div}(u\mathbf A)$ at $(1, 1, 1)$ is .', 'If $\mathbf A = 2x\mathbf i + 3y\mathbf j + 4z\mathbf k$ and $u = x^2 + y^2 + z^2$, then $\text{div}(u\mathbf A)$ at $(1, 1, 1)$ is __________.
-', '**Idea:** $\nabla\cdot(u\mathbf A) = u\,\nabla\cdot\mathbf A + \mathbf A\cdot\nabla u$. See *Divergence and curl → Worked example 3*.
+', '**Answer: (A) 45.**
 
-**Steps:**
-- At $(1, 1, 1)$: $u = 3$ and $\nabla\cdot\mathbf A = 2 + 3 + 4 = 9$, so $u\,\nabla\cdot\mathbf A = 27$.
-- $\nabla u = (2x, 2y, 2z) = (2, 2, 2)$ and $\mathbf A = (2, 3, 4)$, so $\mathbf A\cdot\nabla u = 4 + 6 + 8 = 18$.
-- Total $= 27 + 18 = 45$.
+### The idea
+Product rule: two parts.
 
-**Trap:** 27 and 18 are the two halves on their own. Official key: 45.
+### This question
+$u\cdot9 = 27$; $\mathbf A\cdot\nabla u = 4+6+8 = 18$. Together 45. Option **(A)**.
+
+### Why not the others
+- **(B)**, **(C)** one part only. The great trap.
+- **(D)** no.
+
+```remember
+**u·div A + A·grad u.**
+```
+
+*Official key: 45.*
 ', 'READY', 'NAT', 45, 45, 2, 'OFFICIAL_KEY', 'gate-2019-39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If $\mathbf A = 2x\mathbf i + 3y\mathbf j + 4z\mathbf k$ and $u = x^2 + y^2 + z^2$, then $\text{div}(u\mathbf A)$ at $(1, 1, 1)$ is .'), stem_md = 'If $\mathbf A = 2x\mathbf i + 3y\mathbf j + 4z\mathbf k$ and $u = x^2 + y^2 + z^2$, then $\text{div}(u\mathbf A)$ at $(1, 1, 1)$ is __________.
-', solution_md = '**Idea:** $\nabla\cdot(u\mathbf A) = u\,\nabla\cdot\mathbf A + \mathbf A\cdot\nabla u$. See *Divergence and curl → Worked example 3*.
+', solution_md = '**Answer: (A) 45.**
 
-**Steps:**
-- At $(1, 1, 1)$: $u = 3$ and $\nabla\cdot\mathbf A = 2 + 3 + 4 = 9$, so $u\,\nabla\cdot\mathbf A = 27$.
-- $\nabla u = (2x, 2y, 2z) = (2, 2, 2)$ and $\mathbf A = (2, 3, 4)$, so $\mathbf A\cdot\nabla u = 4 + 6 + 8 = 18$.
-- Total $= 27 + 18 = 45$.
+### The idea
+Product rule: two parts.
 
-**Trap:** 27 and 18 are the two halves on their own. Official key: 45.
+### This question
+$u\cdot9 = 27$; $\mathbf A\cdot\nabla u = 4+6+8 = 18$. Together 45. Option **(A)**.
+
+### Why not the others
+- **(B)**, **(C)** one part only. The great trap.
+- **(D)** no.
+
+```remember
+**u·div A + A·grad u.**
+```
+
+*Official key: 45.*
 ', status = 'READY', answer_type = 'NAT', nat_min = 45, nat_max = 45, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2019-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '39', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13723,29 +14969,45 @@ Official key: A.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A surface $S(x, y) = 2x + 5y - 3$ is integrated once over a path consisting of the points that satisfy $(x + 1)^2 + (y - 1)^2 = \sqrt{2}$. The integral...', 'A surface $S(x, y) = 2x + 5y - 3$ is integrated once over a path consisting of the points that satisfy $(x + 1)^2 + (y - 1)^2 = \sqrt{2}$. The integral evaluates to
-', '**Idea:** the path is a circle with centre $(-1, 1)$. Going once round a circle, a straight-line (linear) function like $S$ averages out to its value at the centre, because each point is balanced by the opposite point. So the integral is $S(\text{centre}) \times (\text{length of the circle})$. See *Line integrals*.
+', '**Answer: (D) 0.**
 
-**Steps:**
-- Radius: $r^2 = \sqrt{2}$, so $r = 2^{1/4}$. Put $x = -1 + r\cos\theta$, $y = 1 + r\sin\theta$, and $ds = r\,d\theta$.
-- Then $S = 2(-1 + r\cos\theta) + 5(1 + r\sin\theta) - 3 = 0 + 2r\cos\theta + 5r\sin\theta$.
-- The constant part is $S(-1, 1) = -2 + 5 - 3 = 0$.
-- $\int_0^{2\pi} (2r\cos\theta + 5r\sin\theta)\,r\,d\theta = 0$, since $\cos\theta$ and $\sin\theta$ each add up to zero over a full turn.
-- So the integral is 0. **(D)**.
+### The idea
+Once round a circle a straight function goes up as much as down: its mean is its value in the **centre**.
 
-**Trap:** the publisher''s answer list gives (A). Every non-zero option assumes $S$ is not zero at the centre, but $2(-1) + 5(1) - 3 = 0$, so nothing is left after the $\cos$ and $\sin$ parts cancel.
+### This question
+Centre (−1, 1): $-2+5-3 = 0$. So 0. Option **(D)**.
+
+### Why not the others
+**(A)**, **(B)**, **(C)** need a value in the centre that is not 0. The great trap is to integrate at once.
+
+```watchout
+A printed answer list gives (A). But the value in the centre is 0, so the integral is 0. There is no official key for this paper.
+```
+
+```remember
+**Linear function round a circle: centre value × length.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2006-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A surface $S(x, y) = 2x + 5y - 3$ is integrated once over a path consisting of the points that satisfy $(x + 1)^2 + (y - 1)^2 = \sqrt{2}$. The integral...'), stem_md = 'A surface $S(x, y) = 2x + 5y - 3$ is integrated once over a path consisting of the points that satisfy $(x + 1)^2 + (y - 1)^2 = \sqrt{2}$. The integral evaluates to
-', solution_md = '**Idea:** the path is a circle with centre $(-1, 1)$. Going once round a circle, a straight-line (linear) function like $S$ averages out to its value at the centre, because each point is balanced by the opposite point. So the integral is $S(\text{centre}) \times (\text{length of the circle})$. See *Line integrals*.
+', solution_md = '**Answer: (D) 0.**
 
-**Steps:**
-- Radius: $r^2 = \sqrt{2}$, so $r = 2^{1/4}$. Put $x = -1 + r\cos\theta$, $y = 1 + r\sin\theta$, and $ds = r\,d\theta$.
-- Then $S = 2(-1 + r\cos\theta) + 5(1 + r\sin\theta) - 3 = 0 + 2r\cos\theta + 5r\sin\theta$.
-- The constant part is $S(-1, 1) = -2 + 5 - 3 = 0$.
-- $\int_0^{2\pi} (2r\cos\theta + 5r\sin\theta)\,r\,d\theta = 0$, since $\cos\theta$ and $\sin\theta$ each add up to zero over a full turn.
-- So the integral is 0. **(D)**.
+### The idea
+Once round a circle a straight function goes up as much as down: its mean is its value in the **centre**.
 
-**Trap:** the publisher''s answer list gives (A). Every non-zero option assumes $S$ is not zero at the centre, but $2(-1) + 5(1) - 3 = 0$, so nothing is left after the $\cos$ and $\sin$ parts cancel.
+### This question
+Centre (−1, 1): $-2+5-3 = 0$. So 0. Option **(D)**.
+
+### Why not the others
+**(A)**, **(B)**, **(C)** need a value in the centre that is not 0. The great trap is to integrate at once.
+
+```watchout
+A printed answer list gives (A). But the value in the centre is 0, so the integral is 0. There is no official key for this paper.
+```
+
+```remember
+**Linear function round a circle: centre value × length.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2006-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '24', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13771,23 +15033,39 @@ Official key: A.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Given a vector field $\vec F = y^2x\,\hat ax - yz\,\hat ay - x^2\,\hat az$, the line integral $\int \vec F\cdot d\vec l$ evaluated along a segment on the...', 'Given a vector field $\vec F = y^2x\,\hat a_x - yz\,\hat a_y - x^2\,\hat a_z$, the line integral $\int \vec F\cdot d\vec l$ evaluated along a segment on the $x$-axis from $x = 1$ to $x = 2$ is
-', '**Idea:** on the $x$-axis, $y = z = 0$ and $d\vec l = dx\,\hat a_x$. See *Line integrals → Worked example 2*.
+', '**Answer: (B) 0.**
 
-**Steps:**
-- Only the $\hat a_x$ part counts: $F_x = y^2x = 0$ on the $x$-axis.
-- So $\int_1^2 0\,dx = 0$. **(B)**.
+### The idea
+On the x axis y = 0. Only the x part counts: $y^2x$.
 
-**Trap:** 2.33 is $\int_1^2 x^2\,dx$, taking the $\hat a_z$ part, which is at right angles to the path.
+### This question
+0. Option **(B)**.
+
+### Why not the others
+- **(A) −2.33** takes $-x^2$, but this points along z. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**First: which part lies along the path?**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Given a vector field $\vec F = y^2x\,\hat ax - yz\,\hat ay - x^2\,\hat az$, the line integral $\int \vec F\cdot d\vec l$ evaluated along a segment on the...'), stem_md = 'Given a vector field $\vec F = y^2x\,\hat a_x - yz\,\hat a_y - x^2\,\hat a_z$, the line integral $\int \vec F\cdot d\vec l$ evaluated along a segment on the $x$-axis from $x = 1$ to $x = 2$ is
-', solution_md = '**Idea:** on the $x$-axis, $y = z = 0$ and $d\vec l = dx\,\hat a_x$. See *Line integrals → Worked example 2*.
+', solution_md = '**Answer: (B) 0.**
 
-**Steps:**
-- Only the $\hat a_x$ part counts: $F_x = y^2x = 0$ on the $x$-axis.
-- So $\int_1^2 0\,dx = 0$. **(B)**.
+### The idea
+On the x axis y = 0. Only the x part counts: $y^2x$.
 
-**Trap:** 2.33 is $\int_1^2 x^2\,dx$, taking the $\hat a_z$ part, which is at right angles to the path.
+### This question
+0. Option **(B)**.
+
+### Why not the others
+- **(A) −2.33** takes $-x^2$, but this points along z. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**First: which part lies along the path?**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13813,27 +15091,39 @@ Official key: A.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', '$F(x, y) = (x^2 + xy)\,\hat ax + (y^2 + xy)\,\hat ay$. It''s line integral over the straight line from $(x, y) = (0, 2)$ to $(x, y) = (2, 0)$ evaluates to', '$F(x, y) = (x^2 + xy)\,\hat a_x + (y^2 + xy)\,\hat a_y$. It''s line integral over the straight line from $(x, y) = (0, 2)$ to $(x, y) = (2, 0)$ evaluates to
-', '**Idea:** write $y$ in terms of $x$ on the line, then integrate in $x$. See *Line integrals → Worked example 1*.
+', '**Answer: (D) 0.**
 
-**Steps:**
-- The line is $y = 2 - x$, so $dy = -dx$, and $x$ goes from 0 to 2.
-- $F\cdot d\mathbf r = (x^2 + xy)\,dx + (y^2 + xy)\,dy = (x^2 + xy - y^2 - xy)\,dx = (x^2 - y^2)\,dx$.
-- $x^2 - (2 - x)^2 = 4x - 4$.
-- $\displaystyle\int_0^2 (4x - 4)\,dx = 8 - 8 = 0$. **(D)**.
+### The idea
+On the line y = 2 − x. Then $dy = -dx$.
 
-**Trap:** this field is not a gradient, so you cannot skip the path. The answer is 0 only for this line.
+### This question
+$x(x+y) = 2x$, $y(x+y) = 2y$: $\int_0^2(2x-2y)dx = \int(4x-4) = 0$. Option **(D)**.
+
+### Why not the others
+- **(C) 8** forgets the minus of dy. The great trap.
+- **(A)**, **(B)** halves.
+
+```remember
+**On the line x + y = 2: put it in first.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), '$F(x, y) = (x^2 + xy)\,\hat ax + (y^2 + xy)\,\hat ay$. It''s line integral over the straight line from $(x, y) = (0, 2)$ to $(x, y) = (2, 0)$ evaluates to'), stem_md = '$F(x, y) = (x^2 + xy)\,\hat a_x + (y^2 + xy)\,\hat a_y$. It''s line integral over the straight line from $(x, y) = (0, 2)$ to $(x, y) = (2, 0)$ evaluates to
-', solution_md = '**Idea:** write $y$ in terms of $x$ on the line, then integrate in $x$. See *Line integrals → Worked example 1*.
+', solution_md = '**Answer: (D) 0.**
 
-**Steps:**
-- The line is $y = 2 - x$, so $dy = -dx$, and $x$ goes from 0 to 2.
-- $F\cdot d\mathbf r = (x^2 + xy)\,dx + (y^2 + xy)\,dy = (x^2 + xy - y^2 - xy)\,dx = (x^2 - y^2)\,dx$.
-- $x^2 - (2 - x)^2 = 4x - 4$.
-- $\displaystyle\int_0^2 (4x - 4)\,dx = 8 - 8 = 0$. **(D)**.
+### The idea
+On the line y = 2 − x. Then $dy = -dx$.
 
-**Trap:** this field is not a gradient, so you cannot skip the path. The answer is 0 only for this line.
+### This question
+$x(x+y) = 2x$, $y(x+y) = 2y$: $\int_0^2(2x-2y)dx = \int(4x-4) = 0$. Option **(D)**.
+
+### Why not the others
+- **(C) 8** forgets the minus of dy. The great trap.
+- **(A)**, **(B)** halves.
+
+```remember
+**On the line x + y = 2: put it in first.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '40', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13865,13 +15155,23 @@ $$\vec F = \vec a_x\,y - \vec a_y\,x$$
 The line integral of the above function $\int_C \vec F\cdot d\vec l$ along the curve $C$, which follows the parabola $y = x^2$ as shown below is __________ (rounded off to 2 decimal places).
 
 ![The parabola y = x^2 from the point (-1, 1) through the origin to the point (2, 4).](fig:q-gate2020-44)
-', '**Idea:** put $y = x^2$, $dy = 2x\,dx$ and integrate in $x$ from $-1$ to $2$. See *Line integrals → Worked example 3*.
+', '**Answer: (A) $-3$.**
 
-**Steps:**
-- $\vec F\cdot d\vec l = y\,dx - x\,dy = x^2\,dx - x(2x\,dx) = -x^2\,dx$.
-- $\displaystyle\int_{-1}^{2} -x^2\,dx = -\left[\frac{x^3}{3}\right]_{-1}^{2} = -\frac{8 + 1}{3} = -3$.
+### The idea
+Put y = x² and dy = 2x dx.
 
-**Trap:** the lower limit is $x = -1$, not 0; starting at 0 gives $-8/3 \approx -2.67$. Official key: $-3.05$ to $-2.95$.
+### This question
+$x^2-2x^2 = -x^2$; from −1 to 2: −3. Option **(A)**.
+
+### Why not the others
+- **(B)** the sign. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**The start is x = −1, not 0.**
+```
+
+*Official key: −3.05 to −2.95.*
 ', 'READY', 'NAT', -3.05, -2.95, 2, 'OFFICIAL_KEY', 'gate-2020-44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $\vec ax$ and $\vec ay$ be unit vectors along $x$ and $y$ directions, respectively. A vector function is given by $$\vec F = \vec ax\,y - \vec ay\,x$$...'), stem_md = 'Let $\vec a_x$ and $\vec a_y$ be unit vectors along $x$ and $y$ directions, respectively. A vector function is given by
@@ -13881,13 +15181,23 @@ $$\vec F = \vec a_x\,y - \vec a_y\,x$$
 The line integral of the above function $\int_C \vec F\cdot d\vec l$ along the curve $C$, which follows the parabola $y = x^2$ as shown below is __________ (rounded off to 2 decimal places).
 
 ![The parabola y = x^2 from the point (-1, 1) through the origin to the point (2, 4).](fig:q-gate2020-44)
-', solution_md = '**Idea:** put $y = x^2$, $dy = 2x\,dx$ and integrate in $x$ from $-1$ to $2$. See *Line integrals → Worked example 3*.
+', solution_md = '**Answer: (A) $-3$.**
 
-**Steps:**
-- $\vec F\cdot d\vec l = y\,dx - x\,dy = x^2\,dx - x(2x\,dx) = -x^2\,dx$.
-- $\displaystyle\int_{-1}^{2} -x^2\,dx = -\left[\frac{x^3}{3}\right]_{-1}^{2} = -\frac{8 + 1}{3} = -3$.
+### The idea
+Put y = x² and dy = 2x dx.
 
-**Trap:** the lower limit is $x = -1$, not 0; starting at 0 gives $-8/3 \approx -2.67$. Official key: $-3.05$ to $-2.95$.
+### This question
+$x^2-2x^2 = -x^2$; from −1 to 2: −3. Option **(A)**.
+
+### Why not the others
+- **(B)** the sign. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**The start is x = −1, not 0.**
+```
+
+*Official key: −3.05 to −2.95.*
 ', status = 'READY', answer_type = 'NAT', nat_min = -3.05, nat_max = -2.95, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2020-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '44', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13933,27 +15243,43 @@ The line integral of the above function $\int_C \vec F\cdot d\vec l$ along the c
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The line integral of the vector field $F = 5xz\,\hat\imath + (3x^2 + 2y)\,\hat\jmath + x^2 z\,\hat k$ along a path from $(0,0,0)$ to $(1,1,1)$ parametrized...', 'The line integral of the vector field $F = 5xz\,\hat\imath + (3x^2 + 2y)\,\hat\jmath + x^2 z\,\hat k$ along a path from $(0,0,0)$ to $(1,1,1)$ parametrized by $(t, t^2, t)$ is ______.
-', '**Idea:** put the path into $F$ and into $d\mathbf r$, then integrate in $t$ from 0 to 1. See *Line integrals → Worked example 7*.
+', '**Answer: (A) 4.42.**
 
-**Steps:**
-- On the path: $x = t$, $y = t^2$, $z = t$, so $dx = dt$, $dy = 2t\,dt$, $dz = dt$.
-- $F_x = 5t^2$, $F_y = 3t^2 + 2t^2 = 5t^2$, $F_z = t^3$.
-- $F\cdot d\mathbf r = 5t^2\,dt + 5t^2(2t\,dt) + t^3\,dt = (5t^2 + 11t^3)\,dt$.
-- $\displaystyle\int_0^1 (5t^2 + 11t^3)\,dt = \frac53 + \frac{11}{4} = \frac{53}{12} \approx 4.42$.
+### The idea
+Write all with t: field and step.
 
-**Trap:** 3.58 takes $dy = dt$ and forgets the $2t$. Official key: 4.40 to 4.45.
+### This question
+$5t^2+5t^2\cdot2t+t^3 = 5t^2+11t^3$: $\tfrac53+\tfrac{11}4 = 4.42$. Option **(A)**.
+
+### Why not the others
+- **(B) 3.58** dy = dt. The great trap.
+- **(C)**, **(D)** one part.
+
+```remember
+**dy = 2t dt: do not forget the inner slope.**
+```
+
+*Official key: 4.40 to 4.45.*
 ', 'READY', 'NAT', 4.4, 4.45, 2, 'OFFICIAL_KEY', 'gate2016-s2-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The line integral of the vector field $F = 5xz\,\hat\imath + (3x^2 + 2y)\,\hat\jmath + x^2 z\,\hat k$ along a path from $(0,0,0)$ to $(1,1,1)$ parametrized...'), stem_md = 'The line integral of the vector field $F = 5xz\,\hat\imath + (3x^2 + 2y)\,\hat\jmath + x^2 z\,\hat k$ along a path from $(0,0,0)$ to $(1,1,1)$ parametrized by $(t, t^2, t)$ is ______.
-', solution_md = '**Idea:** put the path into $F$ and into $d\mathbf r$, then integrate in $t$ from 0 to 1. See *Line integrals → Worked example 7*.
+', solution_md = '**Answer: (A) 4.42.**
 
-**Steps:**
-- On the path: $x = t$, $y = t^2$, $z = t$, so $dx = dt$, $dy = 2t\,dt$, $dz = dt$.
-- $F_x = 5t^2$, $F_y = 3t^2 + 2t^2 = 5t^2$, $F_z = t^3$.
-- $F\cdot d\mathbf r = 5t^2\,dt + 5t^2(2t\,dt) + t^3\,dt = (5t^2 + 11t^3)\,dt$.
-- $\displaystyle\int_0^1 (5t^2 + 11t^3)\,dt = \frac53 + \frac{11}{4} = \frac{53}{12} \approx 4.42$.
+### The idea
+Write all with t: field and step.
 
-**Trap:** 3.58 takes $dy = dt$ and forgets the $2t$. Official key: 4.40 to 4.45.
+### This question
+$5t^2+5t^2\cdot2t+t^3 = 5t^2+11t^3$: $\tfrac53+\tfrac{11}4 = 4.42$. Option **(A)**.
+
+### Why not the others
+- **(B) 3.58** dy = dt. The great trap.
+- **(C)**, **(D)** one part.
+
+```remember
+**dy = 2t dt: do not forget the inner slope.**
+```
+
+*Official key: 4.40 to 4.45.*
 ', status = 'READY', answer_type = 'NAT', nat_min = 4.4, nat_max = 4.45, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q31', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13983,13 +15309,23 @@ The line integral of the above function $\int_C \vec F\cdot d\vec l$ along the c
 $$\int_C \left(2xy^2\,dx + 2x^2y\,dy + dz\right)$$
 
 along a path joining the origin $(0, 0, 0)$ and the point $(1, 1, 1)$ is
-', '**Idea:** the integrand is an exact differential $d\phi$, so the answer is $\phi(\text{end}) - \phi(\text{start})$ on any path. See *Line integrals → Worked example 5*.
+', '**Answer: (B) 2.**
 
-**Steps:**
-- $2xy^2\,dx + 2x^2y\,dy = d(x^2y^2)$ and $dz = d(z)$, so $\phi = x^2y^2 + z$.
-- Value $= \phi(1, 1, 1) - \phi(0, 0, 0) = 2 - 0 = 2$. **(B)**.
+### The idea
+"A path", without saying which: so it must not matter: a potential.
 
-**Trap:** "a path" without saying which one is the hint that the field is a gradient. Official key: B.
+### This question
+$\phi = x^2y^2+z$: $1+1 = 2$. Option **(B)**.
+
+### Why not the others
+- **(C)**, **(D)** parts counted twice: $x^2y^2$ covers both terms. The great trap.
+- **(A)** a closed path.
+
+```remember
+**Path not given → end minus start.**
+```
+
+*Official key: B.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s2-q9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The value of the line integral $$\intC \left(2xy^2\,dx + 2x^2y\,dy + dz\right)$$ along a path joining the origin $(0, 0, 0)$ and the point $(1, 1, 1)$ is'), stem_md = 'The value of the line integral
@@ -13997,13 +15333,23 @@ along a path joining the origin $(0, 0, 0)$ and the point $(1, 1, 1)$ is
 $$\int_C \left(2xy^2\,dx + 2x^2y\,dy + dz\right)$$
 
 along a path joining the origin $(0, 0, 0)$ and the point $(1, 1, 1)$ is
-', solution_md = '**Idea:** the integrand is an exact differential $d\phi$, so the answer is $\phi(\text{end}) - \phi(\text{start})$ on any path. See *Line integrals → Worked example 5*.
+', solution_md = '**Answer: (B) 2.**
 
-**Steps:**
-- $2xy^2\,dx + 2x^2y\,dy = d(x^2y^2)$ and $dz = d(z)$, so $\phi = x^2y^2 + z$.
-- Value $= \phi(1, 1, 1) - \phi(0, 0, 0) = 2 - 0 = 2$. **(B)**.
+### The idea
+"A path", without saying which: so it must not matter: a potential.
 
-**Trap:** "a path" without saying which one is the hint that the field is a gradient. Official key: B.
+### This question
+$\phi = x^2y^2+z$: $1+1 = 2$. Option **(B)**.
+
+### Why not the others
+- **(C)**, **(D)** parts counted twice: $x^2y^2$ covers both terms. The great trap.
+- **(A)** a closed path.
+
+```remember
+**Path not given → end minus start.**
+```
+
+*Official key: B.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14035,13 +15381,22 @@ $$\int_C \left(y^2 + 2yx\right)dx + \left(2xy + x^2\right)dy$$
 is __________ (up to 2 decimal places).
 
 ![The quarter circle of radius 3 in the first quadrant, from (3, 0) to (0, 3).](fig:q-gate2018-42)
-', '**Idea:** check for a potential before touching the circle. See *Line integrals → Worked example 5*.
+', '**Answer: (A) 0.**
 
-**Steps:**
-- Try $\phi = xy^2 + x^2y$: $\phi_x = y^2 + 2xy$ and $\phi_y = 2xy + x^2$. Both match.
-- Value $= \phi(0, 3) - \phi(3, 0) = 0 - 0 = 0$.
+### The idea
+Is there a potential? $\phi = xy^2+x^2y$ ✓. Then only the ends count.
 
-**Trap:** putting $x = 3\cos\theta$, $y = 3\sin\theta$ works but takes much longer and invites slips. Official key: 0.
+### This question
+At both ends one of x, y is 0: $0-0 = 0$. Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)**, **(D)** the great trap is to go along the circle.
+
+```remember
+**Test: ∂P/∂y = ∂Q/∂x.**
+```
+
+*Official key: 0.*
 ', 'READY', 'NAT', 0, 0, 2, 'OFFICIAL_KEY', 'gate-2018-42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'As shown in the figure, $C$ is the arc from the point $(3, 0)$ to the point $(0, 3)$ on the circle $x^2 + y^2 = 9$. The value of the integral $$\intC...'), stem_md = 'As shown in the figure, $C$ is the arc from the point $(3, 0)$ to the point $(0, 3)$ on the circle $x^2 + y^2 = 9$. The value of the integral
@@ -14051,13 +15406,22 @@ $$\int_C \left(y^2 + 2yx\right)dx + \left(2xy + x^2\right)dy$$
 is __________ (up to 2 decimal places).
 
 ![The quarter circle of radius 3 in the first quadrant, from (3, 0) to (0, 3).](fig:q-gate2018-42)
-', solution_md = '**Idea:** check for a potential before touching the circle. See *Line integrals → Worked example 5*.
+', solution_md = '**Answer: (A) 0.**
 
-**Steps:**
-- Try $\phi = xy^2 + x^2y$: $\phi_x = y^2 + 2xy$ and $\phi_y = 2xy + x^2$. Both match.
-- Value $= \phi(0, 3) - \phi(3, 0) = 0 - 0 = 0$.
+### The idea
+Is there a potential? $\phi = xy^2+x^2y$ ✓. Then only the ends count.
 
-**Trap:** putting $x = 3\cos\theta$, $y = 3\sin\theta$ works but takes much longer and invites slips. Official key: 0.
+### This question
+At both ends one of x, y is 0: $0-0 = 0$. Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)**, **(D)** the great trap is to go along the circle.
+
+```remember
+**Test: ∂P/∂y = ∂Q/∂x.**
+```
+
+*Official key: 0.*
 ', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '42', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14095,25 +15459,43 @@ is __________ (up to 2 decimal places).
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If $f = 2x^3 + 3y^2 + 4z$, the value of line integral $\intC \text{grad}\,f\cdot d\mathbf r$ evaluated over contour $C$ formed by the segments $(-3, -3, 2)...', 'If $f = 2x^3 + 3y^2 + 4z$, the value of line integral $\int_C \text{grad}\,f\cdot d\mathbf r$ evaluated over contour $C$ formed by the segments $(-3, -3, 2) \to (2, -3, 2) \to (2, 6, 2) \to (2, 6, -1)$ is __________.
-', '**Idea:** the line integral of a gradient is $f(\text{end}) - f(\text{start})$; the corners in between do not matter. See *Line integrals → Worked example 6*.
+', '**Answer: (A) 139.**
 
-**Steps:**
-- $f(2, 6, -1) = 16 + 108 - 4 = 120$.
-- $f(-3, -3, 2) = -54 + 27 + 8 = -19$.
-- Value $= 120 - (-19) = 139$.
+### The idea
+Integral of a gradient: end minus start. The corners do not matter.
 
-**Trap:** 101 is $120 + (-19)$. Official key: 139.
+### This question
+End: $16+108-4 = 120$. Start: $-54+27+8 = -19$. 139. Option **(A)**.
+
+### Why not the others
+- **(D) 101** added with the sign. The great trap.
+- **(B)**, **(C)** one end.
+
+```remember
+**As with height: only top and bottom count.**
+```
+
+*Official key: 139.*
 ', 'READY', 'NAT', 139, 139, 1, 'OFFICIAL_KEY', 'gate-2019-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If $f = 2x^3 + 3y^2 + 4z$, the value of line integral $\intC \text{grad}\,f\cdot d\mathbf r$ evaluated over contour $C$ formed by the segments $(-3, -3, 2)...'), stem_md = 'If $f = 2x^3 + 3y^2 + 4z$, the value of line integral $\int_C \text{grad}\,f\cdot d\mathbf r$ evaluated over contour $C$ formed by the segments $(-3, -3, 2) \to (2, -3, 2) \to (2, 6, 2) \to (2, 6, -1)$ is __________.
-', solution_md = '**Idea:** the line integral of a gradient is $f(\text{end}) - f(\text{start})$; the corners in between do not matter. See *Line integrals → Worked example 6*.
+', solution_md = '**Answer: (A) 139.**
 
-**Steps:**
-- $f(2, 6, -1) = 16 + 108 - 4 = 120$.
-- $f(-3, -3, 2) = -54 + 27 + 8 = -19$.
-- Value $= 120 - (-19) = 139$.
+### The idea
+Integral of a gradient: end minus start. The corners do not matter.
 
-**Trap:** 101 is $120 + (-19)$. Official key: 139.
+### This question
+End: $16+108-4 = 120$. Start: $-54+27+8 = -19$. 139. Option **(A)**.
+
+### Why not the others
+- **(D) 101** added with the sign. The great trap.
+- **(B)**, **(C)** one end.
+
+```remember
+**As with height: only top and bottom count.**
+```
+
+*Official key: 139.*
 ', status = 'READY', answer_type = 'NAT', nat_min = 139, nat_max = 139, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2019-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14139,19 +15521,39 @@ is __________ (up to 2 decimal places).
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Let $\vec E(x, y, z) = 2x\,\hat\imath + 5y\,\hat\jmath + 3z\,\hat k$. The value of $\iiintV (\nabla\cdot\vec E)\,dV$, where $V$ is the volume enclosed by...', 'Let $\vec E(x, y, z) = 2x\,\hat\imath + 5y\,\hat\jmath + 3z\,\hat k$. The value of $\iiint_V (\nabla\cdot\vec E)\,dV$, where $V$ is the volume enclosed by the unit cube defined by $0 \le x \le 1$, $0 \le y \le 1$, and $0 \le z \le 1$, is
-', '**Idea:** a constant divergence times the volume. See *Flux and the divergence theorem → Worked example 2*.
+', '**Answer: (C) 10.**
 
-**Steps:**
-- $\nabla\cdot\vec E = 2 + 5 + 3 = 10$, the same at every point.
-- Volume of the unit cube $= 1$, so the integral is $10 \times 1 = 10$. **(C)**.
+### The idea
+Divergence constant: times the volume.
+
+### This question
+$2+5+3 = 10$; volume 1. Option **(C)**.
+
+### Why not the others
+- **(D)** halved. The great trap: as if one still had to integrate x.
+- **(A)**, **(B)** a part left out.
+
+```remember
+**The rest of the integral is just the volume.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2022-52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $\vec E(x, y, z) = 2x\,\hat\imath + 5y\,\hat\jmath + 3z\,\hat k$. The value of $\iiintV (\nabla\cdot\vec E)\,dV$, where $V$ is the volume enclosed by...'), stem_md = 'Let $\vec E(x, y, z) = 2x\,\hat\imath + 5y\,\hat\jmath + 3z\,\hat k$. The value of $\iiint_V (\nabla\cdot\vec E)\,dV$, where $V$ is the volume enclosed by the unit cube defined by $0 \le x \le 1$, $0 \le y \le 1$, and $0 \le z \le 1$, is
-', solution_md = '**Idea:** a constant divergence times the volume. See *Flux and the divergence theorem → Worked example 2*.
+', solution_md = '**Answer: (C) 10.**
 
-**Steps:**
-- $\nabla\cdot\vec E = 2 + 5 + 3 = 10$, the same at every point.
-- Volume of the unit cube $= 1$, so the integral is $10 \times 1 = 10$. **(C)**.
+### The idea
+Divergence constant: times the volume.
+
+### This question
+$2+5+3 = 10$; volume 1. Option **(C)**.
+
+### Why not the others
+- **(D)** halved. The great trap: as if one still had to integrate x.
+- **(A)**, **(B)** a part left out.
+
+```remember
+**The rest of the integral is just the volume.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '52', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14177,23 +15579,39 @@ is __________ (up to 2 decimal places).
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Given that $\vec F(x, y, z) = \sin(y)\,\hat x + \cos(x)\,\hat y + 5\,\hat z$, the integral $\oiintS \vec F(x, y, z)\cdot d\vec s$ over the unit sphere $S$...', 'Given that $\vec F(x, y, z) = \sin(y)\,\hat x + \cos(x)\,\hat y + 5\,\hat z$, the integral $\oiint_S \vec F(x, y, z)\cdot d\vec s$ over the unit sphere $S$ centered at the origin evaluates to __________ (Round off to one decimal place).
-', '**Idea:** closed surface, so use the divergence theorem. See *Flux and the divergence theorem → Worked example 3*.
+', '**Answer: (A) 0.0.**
 
-**Steps:**
-- $\nabla\cdot\vec F = \dfrac{\partial}{\partial x}\sin y + \dfrac{\partial}{\partial y}\cos x + \dfrac{\partial}{\partial z}5 = 0$.
-- So the flux out of the sphere is $\iiint 0\,dV = 0.0$.
+### The idea
+Closed surface: count the sources inside. $\sin y$ does not depend on x, and so on.
 
-**Trap:** each part depends only on the *other* variables, so every partial derivative is zero. 20.9 is $5 \times \tfrac43\pi$, a wrong guess at "5 times the volume".
+### This question
+Divergence 0: 0. Option **(A)**.
+
+### Why not the others
+- **(D) 62.8** = 5·4π: the great trap: 5 flows in below and out above.
+- **(B)**, **(C)** no.
+
+```remember
+**Each part without its own letter: divergence 0.**
+```
 ', 'READY', 'NAT', 0, 0, 1, 'UNVERIFIED', 'gate-2026-32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Given that $\vec F(x, y, z) = \sin(y)\,\hat x + \cos(x)\,\hat y + 5\,\hat z$, the integral $\oiintS \vec F(x, y, z)\cdot d\vec s$ over the unit sphere $S$...'), stem_md = 'Given that $\vec F(x, y, z) = \sin(y)\,\hat x + \cos(x)\,\hat y + 5\,\hat z$, the integral $\oiint_S \vec F(x, y, z)\cdot d\vec s$ over the unit sphere $S$ centered at the origin evaluates to __________ (Round off to one decimal place).
-', solution_md = '**Idea:** closed surface, so use the divergence theorem. See *Flux and the divergence theorem → Worked example 3*.
+', solution_md = '**Answer: (A) 0.0.**
 
-**Steps:**
-- $\nabla\cdot\vec F = \dfrac{\partial}{\partial x}\sin y + \dfrac{\partial}{\partial y}\cos x + \dfrac{\partial}{\partial z}5 = 0$.
-- So the flux out of the sphere is $\iiint 0\,dV = 0.0$.
+### The idea
+Closed surface: count the sources inside. $\sin y$ does not depend on x, and so on.
 
-**Trap:** each part depends only on the *other* variables, so every partial derivative is zero. 20.9 is $5 \times \tfrac43\pi$, a wrong guess at "5 times the volume".
+### This question
+Divergence 0: 0. Option **(A)**.
+
+### Why not the others
+- **(D) 62.8** = 5·4π: the great trap: 5 flows in below and out above.
+- **(B)**, **(C)** no.
+
+```remember
+**Each part without its own letter: divergence 0.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2026-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '32', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14219,25 +15637,43 @@ is __________ (up to 2 decimal places).
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The line integral of function $F = yz\,\mathbf i$, in the counterclockwise direction, along the circle $x^2 + y^2 = 1$ at $z = 1$ is', 'The line integral of function $F = yz\,\mathbf i$, in the counterclockwise direction, along the circle $x^2 + y^2 = 1$ at $z = 1$ is
-', '**Idea:** at $z = 1$, $F\cdot d\mathbf r = y\,dx$; use Green''s theorem or go round the circle. See *Green''s and Stokes'' theorems → Worked example 4*.
+', '**Answer: (B) $-\pi$.**
 
-**Steps:**
-- On the circle, $z = 1$, so the integral is $\oint y\,dx$.
-- Green''s theorem with $P = y$, $Q = 0$: $\oint y\,dx = \iint (0 - 1)\,dA = -(\text{area}) = -\pi$. **(B)**.
-- Check: $x = \cos t$, $y = \sin t$ gives $\int_0^{2\pi} \sin t\,(-\sin t)\,dt = -\pi$.
+### The idea
+At z = 1 only $\oint y\,dx$ is left. By Green that is minus the area.
 
-**Trap:** $+\pi$ is the clockwise answer. Official key: B.
+### This question
+−π. Option **(B)**.
+
+### Why not the others
+- **(C)** the sign. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**∮x dy = +area, ∮y dx = −area (counterclockwise).**
+```
+
+*Official key: B.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2014-s1-q28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The line integral of function $F = yz\,\mathbf i$, in the counterclockwise direction, along the circle $x^2 + y^2 = 1$ at $z = 1$ is'), stem_md = 'The line integral of function $F = yz\,\mathbf i$, in the counterclockwise direction, along the circle $x^2 + y^2 = 1$ at $z = 1$ is
-', solution_md = '**Idea:** at $z = 1$, $F\cdot d\mathbf r = y\,dx$; use Green''s theorem or go round the circle. See *Green''s and Stokes'' theorems → Worked example 4*.
+', solution_md = '**Answer: (B) $-\pi$.**
 
-**Steps:**
-- On the circle, $z = 1$, so the integral is $\oint y\,dx$.
-- Green''s theorem with $P = y$, $Q = 0$: $\oint y\,dx = \iint (0 - 1)\,dA = -(\text{area}) = -\pi$. **(B)**.
-- Check: $x = \cos t$, $y = \sin t$ gives $\int_0^{2\pi} \sin t\,(-\sin t)\,dt = -\pi$.
+### The idea
+At z = 1 only $\oint y\,dx$ is left. By Green that is minus the area.
 
-**Trap:** $+\pi$ is the clockwise answer. Official key: B.
+### This question
+−π. Option **(B)**.
+
+### Why not the others
+- **(C)** the sign. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**∮x dy = +area, ∮y dx = −area (counterclockwise).**
+```
+
+*Official key: B.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s1-q28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q28', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14263,27 +15699,37 @@ is __________ (up to 2 decimal places).
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Let $R$ be a region in the first quadrant of the $xy$ plane enclosed by a closed curve $C$ considered in counter-clockwise direction. Which of the following...', 'Let $R$ be a region in the first quadrant of the $xy$ plane enclosed by a closed curve $C$ considered in counter-clockwise direction. Which of the following expressions does not represent the area of the region $R$?
-', '**Idea:** Green''s theorem turns each loop integral into an area integral. See *Green''s and Stokes'' theorems → Worked example 2*.
+', '**Answer: (C) $\oint_C y\,dx$.**
 
-**Steps:**
-- $\oint x\,dy = \iint (1 - 0)\,dA = $ area. So (B) is the area.
-- $\oint y\,dx = \iint (0 - 1)\,dA = -$area. So (C) is **minus** the area.
-- $\tfrac12\oint (x\,dy - y\,dx) = \tfrac12\iint (1 + 1)\,dA = $ area. So (D) is the area.
-- The answer is **(C)**.
+### The idea
+Counterclockwise $\oint y\,dx$ gives **minus** the area.
 
-**Trap:** the sign matters; going counter-clockwise, area $= -\oint y\,dx$.
+### This question
+"Does **not** represent": option **(C)**.
+
+### Why not the others
+**(A)**, **(B)**, **(D)** all give the area. The great trap: missing the "not", or that a minus sign matters.
+
+```remember
+**½∮(x dy − y dx): area of any loop.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2022-51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $R$ be a region in the first quadrant of the $xy$ plane enclosed by a closed curve $C$ considered in counter-clockwise direction. Which of the following...'), stem_md = 'Let $R$ be a region in the first quadrant of the $xy$ plane enclosed by a closed curve $C$ considered in counter-clockwise direction. Which of the following expressions does not represent the area of the region $R$?
-', solution_md = '**Idea:** Green''s theorem turns each loop integral into an area integral. See *Green''s and Stokes'' theorems → Worked example 2*.
+', solution_md = '**Answer: (C) $\oint_C y\,dx$.**
 
-**Steps:**
-- $\oint x\,dy = \iint (1 - 0)\,dA = $ area. So (B) is the area.
-- $\oint y\,dx = \iint (0 - 1)\,dA = -$area. So (C) is **minus** the area.
-- $\tfrac12\oint (x\,dy - y\,dx) = \tfrac12\iint (1 + 1)\,dA = $ area. So (D) is the area.
-- The answer is **(C)**.
+### The idea
+Counterclockwise $\oint y\,dx$ gives **minus** the area.
 
-**Trap:** the sign matters; going counter-clockwise, area $= -\oint y\,dx$.
+### This question
+"Does **not** represent": option **(C)**.
+
+### Why not the others
+**(A)**, **(B)**, **(D)** all give the area. The great trap: missing the "not", or that a minus sign matters.
+
+```remember
+**½∮(x dy − y dx): area of any loop.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2022-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '51', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14316,16 +15762,23 @@ is __________ (up to 2 decimal places).
 | Q. Gauss''s Theorem | 2. $\oint f(z)\,dz = 0$ |
 | R. Divergence Theorem | 3. $\iiint (\nabla\cdot\mathbf A)\,dv = \oiint \mathbf A\cdot d\mathbf s$ |
 | S. Cauchy''s Integral Theorem | 4. $\iint (\nabla\times\mathbf A)\cdot d\mathbf s = \oint \mathbf A\cdot d\mathbf l$ |
-', '**Idea:** know each theorem by its shape. See *Green''s and Stokes'' theorems → Worked example 6*.
+', '**Answer: (B) P-4 Q-1 R-3 S-2.**
 
-**Steps:**
-- Stokes: curl over a surface = line integral round its edge → 4.
-- Gauss''s law: flux of $\mathbf D$ = charge enclosed → 1.
-- Divergence theorem: divergence in a volume = flux out of its surface → 3.
-- Cauchy: loop integral of an analytic function is 0 → 2.
-- So P-4, Q-1, R-3, S-2. **(B)**.
+### The idea
+Look at the shapes: curl ↔ loop (Stokes); divergence ↔ closed surface; charge (Gauss); complex loop = 0 (Cauchy).
 
-**Trap:** "Gauss''s Theorem" here means Gauss''s law of electrostatics (item 1), and the divergence theorem is listed separately. Official key: B.
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(C)** Gauss and divergence swapped. The great trap: here "Gauss" is the law with charge Q.
+- **(A)**, **(D)** no.
+
+```remember
+**Stokes: edge ↔ surface. Divergence: skin ↔ body.**
+```
+
+*Official key: B.*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2015-s2-q13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the following. | | | |---|---| | P. Stokes''s Theorem | 1. $\oiint \mathbf D\cdot d\mathbf s = Q$ | | Q. Gauss''s Theorem | 2. $\oint f(z)\,dz = 0$ | |...'), stem_md = 'Match the following.
@@ -14336,16 +15789,23 @@ is __________ (up to 2 decimal places).
 | Q. Gauss''s Theorem | 2. $\oint f(z)\,dz = 0$ |
 | R. Divergence Theorem | 3. $\iiint (\nabla\cdot\mathbf A)\,dv = \oiint \mathbf A\cdot d\mathbf s$ |
 | S. Cauchy''s Integral Theorem | 4. $\iint (\nabla\times\mathbf A)\cdot d\mathbf s = \oint \mathbf A\cdot d\mathbf l$ |
-', solution_md = '**Idea:** know each theorem by its shape. See *Green''s and Stokes'' theorems → Worked example 6*.
+', solution_md = '**Answer: (B) P-4 Q-1 R-3 S-2.**
 
-**Steps:**
-- Stokes: curl over a surface = line integral round its edge → 4.
-- Gauss''s law: flux of $\mathbf D$ = charge enclosed → 1.
-- Divergence theorem: divergence in a volume = flux out of its surface → 3.
-- Cauchy: loop integral of an analytic function is 0 → 2.
-- So P-4, Q-1, R-3, S-2. **(B)**.
+### The idea
+Look at the shapes: curl ↔ loop (Stokes); divergence ↔ closed surface; charge (Gauss); complex loop = 0 (Cauchy).
 
-**Trap:** "Gauss''s Theorem" here means Gauss''s law of electrostatics (item 1), and the divergence theorem is listed separately. Official key: B.
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(C)** Gauss and divergence swapped. The great trap: here "Gauss" is the law with charge Q.
+- **(A)**, **(D)** no.
+
+```remember
+**Stokes: edge ↔ surface. Divergence: skin ↔ body.**
+```
+
+*Official key: B.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-q13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14451,25 +15911,43 @@ Look for a shortcut before you compute: is the bracket the total change of somet
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If $x = \sqrt{-1}$, then the value of $x^x$ is', 'If $x = \sqrt{-1}$, then the value of $x^x$ is
-', '**Idea:** $x^x = i^i = e^{i\ln i}$. See *Complex numbers and the complex plane → Worked example 6*.
+', '**Answer: (A) $e^{-\pi/2}$.**
 
-**Steps:**
-- $i = e^{i\pi/2}$, so the principal value of $\ln i$ is $i\dfrac\pi2$.
-- $i\ln i = i \cdot i\dfrac\pi2 = -\dfrac\pi2$.
-- $i^i = e^{-\pi/2}$. **(A)**.
+### The idea
+$j = e^{j\pi/2}$. Raise it to the power j: j · j = −1.
 
-**Trap:** (B) loses the minus sign from $i \times i = -1$. Official key: A.
+### This question
+$e^{-\pi/2} = 0.21$: a real number. Option **(A)**.
+
+### Why not the others
+- **(B)** the sign. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**First write the base as e to something.**
+```
+
+*Official key: A.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2012-2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If $x = \sqrt{-1}$, then the value of $x^x$ is'), stem_md = 'If $x = \sqrt{-1}$, then the value of $x^x$ is
-', solution_md = '**Idea:** $x^x = i^i = e^{i\ln i}$. See *Complex numbers and the complex plane → Worked example 6*.
+', solution_md = '**Answer: (A) $e^{-\pi/2}$.**
 
-**Steps:**
-- $i = e^{i\pi/2}$, so the principal value of $\ln i$ is $i\dfrac\pi2$.
-- $i\ln i = i \cdot i\dfrac\pi2 = -\dfrac\pi2$.
-- $i^i = e^{-\pi/2}$. **(A)**.
+### The idea
+$j = e^{j\pi/2}$. Raise it to the power j: j · j = −1.
 
-**Trap:** (B) loses the minus sign from $i \times i = -1$. Official key: A.
+### This question
+$e^{-\pi/2} = 0.21$: a real number. Option **(A)**.
+
+### Why not the others
+- **(B)** the sign. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**First write the base as e to something.**
+```
+
+*Official key: A.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14495,25 +15973,39 @@ Look for a shortcut before you compute: is the bracket the total change of somet
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Square roots of $-i$, where $i = \sqrt{-1}$, are', 'Square roots of $-i$, where $i = \sqrt{-1}$, are
-', '**Idea:** halve the angle, then add $\pi$ for the second root. See *Complex numbers and the complex plane → Worked example 4*.
+', '**Answer: (B) angles $-\frac{\pi}{4}$ and $\frac{3\pi}{4}$.**
 
-**Steps:**
-- $-i = e^{-i\pi/2}$, modulus 1.
-- First root: $e^{-i\pi/4} = \cos\left(-\tfrac\pi4\right) + i\sin\left(-\tfrac\pi4\right)$.
-- Second root: $e^{i(-\pi/4 + \pi)} = e^{i3\pi/4}$. **(B)**.
+### The idea
+Halve the angle; the second root stands opposite.
 
-**Trap:** the two square roots must be negatives of each other. Work out (C): its first number is $\tfrac{1}{\sqrt2}(1 + i) = e^{i\pi/4}$, whose square is $+i$, not $-i$. (D) has the same fault, and (A) squares to $-1$.
+### This question
+−90° → −45°, and −45° + 180° = 135°. Option **(B)**.
+
+### Why not the others
+- **(C)**, **(D)** cos and sin of different angles. The great trap.
+- **(A)** roots of −1.
+
+```remember
+**Two roots: always opposite.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2013-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Square roots of $-i$, where $i = \sqrt{-1}$, are'), stem_md = 'Square roots of $-i$, where $i = \sqrt{-1}$, are
-', solution_md = '**Idea:** halve the angle, then add $\pi$ for the second root. See *Complex numbers and the complex plane → Worked example 4*.
+', solution_md = '**Answer: (B) angles $-\frac{\pi}{4}$ and $\frac{3\pi}{4}$.**
 
-**Steps:**
-- $-i = e^{-i\pi/2}$, modulus 1.
-- First root: $e^{-i\pi/4} = \cos\left(-\tfrac\pi4\right) + i\sin\left(-\tfrac\pi4\right)$.
-- Second root: $e^{i(-\pi/4 + \pi)} = e^{i3\pi/4}$. **(B)**.
+### The idea
+Halve the angle; the second root stands opposite.
 
-**Trap:** the two square roots must be negatives of each other. Work out (C): its first number is $\tfrac{1}{\sqrt2}(1 + i) = e^{i\pi/4}$, whose square is $+i$, not $-i$. (D) has the same fault, and (A) squares to $-1$.
+### This question
+−90° → −45°, and −45° + 180° = 135°. Option **(B)**.
+
+### Why not the others
+- **(C)**, **(D)** cos and sin of different angles. The great trap.
+- **(A)** roots of −1.
+
+```remember
+**Two roots: always opposite.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2013-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14539,19 +16031,43 @@ Look for a shortcut before you compute: is the bracket the total change of somet
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Let $S$ be the set of points in the complex plane corresponding to the unit circle. (That is, $S = \{z : |z| = 1\}$). Consider the function $f(z) = z\,z^$...', 'Let $S$ be the set of points in the complex plane corresponding to the unit circle. (That is, $S = \{z : |z| = 1\}$). Consider the function $f(z) = z\,z^*$ where $z^*$ denotes the complex conjugate of $z$. The $f(z)$ maps $S$ to which one of the following in the complex plane
-', '**Idea:** $z z^* = |z|^2$. See *Complex numbers and the complex plane → Worked example 3*.
+', '**Answer: (C) the point $(1, 0)$.**
 
-**Steps:** on $S$, $|z| = 1$, so $f(z) = 1$ for every point. The whole circle goes to the single point $1$, that is $(1, 0)$. **(C)**.
+### The idea
+A number times its mirror image = its length squared.
 
-Official key: C.
+### This question
+On the circle: 1, for all. One point. Option **(C)**.
+
+### Why not the others
+- **(A)** the circle stays? No. The great trap.
+- **(B)** with |z| up to 1. **(D)** no.
+
+```remember
+**z·z* = |z|².**
+```
+
+*Official key: C.*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2014-s1-q5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $S$ be the set of points in the complex plane corresponding to the unit circle. (That is, $S = \{z : |z| = 1\}$). Consider the function $f(z) = z\,z^$...'), stem_md = 'Let $S$ be the set of points in the complex plane corresponding to the unit circle. (That is, $S = \{z : |z| = 1\}$). Consider the function $f(z) = z\,z^*$ where $z^*$ denotes the complex conjugate of $z$. The $f(z)$ maps $S$ to which one of the following in the complex plane
-', solution_md = '**Idea:** $z z^* = |z|^2$. See *Complex numbers and the complex plane → Worked example 3*.
+', solution_md = '**Answer: (C) the point $(1, 0)$.**
 
-**Steps:** on $S$, $|z| = 1$, so $f(z) = 1$ for every point. The whole circle goes to the single point $1$, that is $(1, 0)$. **(C)**.
+### The idea
+A number times its mirror image = its length squared.
 
-Official key: C.
+### This question
+On the circle: 1, for all. One point. Option **(C)**.
+
+### Why not the others
+- **(A)** the circle stays? No. The great trap.
+- **(B)** with |z| up to 1. **(D)** no.
+
+```remember
+**z·z* = |z|².**
+```
+
+*Official key: C.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s1-q5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14577,25 +16093,43 @@ Official key: C.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'All the values of the multi-valued complex function $1^i$, where $i = \sqrt{-1}$, are', 'All the values of the multi-valued complex function $1^i$, where $i = \sqrt{-1}$, are
-', '**Idea:** $1^i = e^{i\ln 1}$ and $\ln 1$ has many values. See *Complex numbers and the complex plane → Worked example 6*.
+', '**Answer: (B) real and non-negative.**
 
-**Steps:**
-- $1 = e^{i2k\pi}$, so $\ln 1 = i2k\pi$ for $k = 0, \pm1, \pm2, \dots$
-- $1^i = e^{i \cdot i2k\pi} = e^{-2k\pi}$.
-- Each value is a positive real number ($1$, $e^{-2\pi}$, $e^{2\pi}$, ...). **(B)**.
+### The idea
+1 has many logs: $j2\pi k$. Times j: real.
 
-**Trap:** only $k = 0$ gives a value on the unit circle, so (C) is not true of **all** the values. Official key: B.
+### This question
+$e^{-2\pi k}$: 1, 0.0019, 535 …: all real, positive. Option **(B)**.
+
+### Why not the others
+- **(C)** only for k = 0. The great trap: "all the values".
+- **(A)**, **(D)** no.
+
+```remember
+**ln 1 = 0, but also ±j2π, ±j4π …**
+```
+
+*Official key: B.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2014-s2-q4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'All the values of the multi-valued complex function $1^i$, where $i = \sqrt{-1}$, are'), stem_md = 'All the values of the multi-valued complex function $1^i$, where $i = \sqrt{-1}$, are
-', solution_md = '**Idea:** $1^i = e^{i\ln 1}$ and $\ln 1$ has many values. See *Complex numbers and the complex plane → Worked example 6*.
+', solution_md = '**Answer: (B) real and non-negative.**
 
-**Steps:**
-- $1 = e^{i2k\pi}$, so $\ln 1 = i2k\pi$ for $k = 0, \pm1, \pm2, \dots$
-- $1^i = e^{i \cdot i2k\pi} = e^{-2k\pi}$.
-- Each value is a positive real number ($1$, $e^{-2\pi}$, $e^{2\pi}$, ...). **(B)**.
+### The idea
+1 has many logs: $j2\pi k$. Times j: real.
 
-**Trap:** only $k = 0$ gives a value on the unit circle, so (C) is not true of **all** the values. Official key: B.
+### This question
+$e^{-2\pi k}$: 1, 0.0019, 535 …: all real, positive. Option **(B)**.
+
+### Why not the others
+- **(C)** only for k = 0. The great trap: "all the values".
+- **(A)**, **(D)** no.
+
+```remember
+**ln 1 = 0, but also ±j2π, ±j4π …**
+```
+
+*Official key: B.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-q4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14625,13 +16159,21 @@ Official key: C.
 ![The unit circle, with the point z inside it, in the first quadrant](fig:q-gate2011-14)
 
 The plot of the complex number $y = \dfrac{1}{z}$ is
-', '**Idea:** $\dfrac1z$ has modulus $\dfrac1r$ and angle $-\theta$. See *Complex numbers and the complex plane → Worked example 2*.
+', '**Answer: (D) Y outside the unit circle, in the fourth quadrant.**
 
-**Steps:**
-- $z$ is inside the unit circle, so $r < 1$ and $\dfrac1r > 1$: $y$ is **outside**.
-- $z$ is in the first quadrant, $0 < \theta < \tfrac\pi2$, so $-\theta$ puts $y$ in the **fourth** quadrant. **(D)**.
+### The idea
+1/z: length turned over, angle turned over.
 
-**Trap:** (A) gets the quadrant right but forgets that the modulus becomes $1/r$.
+### This question
+Inside → outside. First quadrant → fourth. Option **(D)**.
+
+### Why not the others
+- **(A)** right angle, but still inside. The great trap.
+- **(B)**, **(C)** wrong quadrant.
+
+```remember
+**As with impedance and admittance.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A point $z$ has been plotted in the complex plane, as shown in figure below. The plot of the complex number $y = \dfrac{1}{z}$ is'), stem_md = 'A point $z$ has been plotted in the complex plane, as shown in figure below.
@@ -14639,13 +16181,21 @@ The plot of the complex number $y = \dfrac{1}{z}$ is
 ![The unit circle, with the point z inside it, in the first quadrant](fig:q-gate2011-14)
 
 The plot of the complex number $y = \dfrac{1}{z}$ is
-', solution_md = '**Idea:** $\dfrac1z$ has modulus $\dfrac1r$ and angle $-\theta$. See *Complex numbers and the complex plane → Worked example 2*.
+', solution_md = '**Answer: (D) Y outside the unit circle, in the fourth quadrant.**
 
-**Steps:**
-- $z$ is inside the unit circle, so $r < 1$ and $\dfrac1r > 1$: $y$ is **outside**.
-- $z$ is in the first quadrant, $0 < \theta < \tfrac\pi2$, so $-\theta$ puts $y$ in the **fourth** quadrant. **(D)**.
+### The idea
+1/z: length turned over, angle turned over.
 
-**Trap:** (A) gets the quadrant right but forgets that the modulus becomes $1/r$.
+### This question
+Inside → outside. First quadrant → fourth. Option **(D)**.
+
+### Why not the others
+- **(A)** right angle, but still inside. The great trap.
+- **(B)**, **(C)** wrong quadrant.
+
+```remember
+**As with impedance and admittance.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14723,25 +16273,43 @@ The plot of the complex number $y = \dfrac{1}{z}$ is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'For a complex number $z$, $\displaystyle\lim{z \to i} \frac{z^2 + 1}{z^3 + 2z - i(z^2 + 2)}$ is', 'For a complex number $z$, $\displaystyle\lim_{z \to i} \frac{z^2 + 1}{z^3 + 2z - i(z^2 + 2)}$ is
-', '**Idea:** both top and bottom are 0 at $z = i$, so factor out $(z - i)$. See *Complex numbers and the complex plane → Worked example 7*.
+', '**Answer: (D) $2i$.**
 
-**Steps:**
-- Top: $z^2 + 1 = (z - i)(z + i)$.
-- Bottom: $z^3 - iz^2 + 2z - 2i = z^2(z - i) + 2(z - i) = (z - i)(z^2 + 2)$.
-- Cancel $(z - i)$: $\dfrac{z + i}{z^2 + 2}$. At $z = i$: $\dfrac{2i}{-1 + 2} = 2i$. **(D)**.
+### The idea
+0/0: a common factor hides in top and bottom. Group the bottom: $z^2(z-i)+2(z-i)$.
 
-**Trap:** group the bottom as $z^2(z - i) + 2(z - i)$; expanding it any other way hides the common factor. Official key: D.
+### This question
+$\dfrac{(z-i)(z+i)}{(z-i)(z^2+2)}$: at i: $\dfrac{2i}{1} = 2i$. Option **(D)**.
+
+### Why not the others
+- **(A)** the sign: $i^2+2 = +1$. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**0/0 at a: the factor (z − a) is in both.** Or take the slopes of both.
+```
+
+*Official key: D.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2017_1-2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For a complex number $z$, $\displaystyle\lim{z \to i} \frac{z^2 + 1}{z^3 + 2z - i(z^2 + 2)}$ is'), stem_md = 'For a complex number $z$, $\displaystyle\lim_{z \to i} \frac{z^2 + 1}{z^3 + 2z - i(z^2 + 2)}$ is
-', solution_md = '**Idea:** both top and bottom are 0 at $z = i$, so factor out $(z - i)$. See *Complex numbers and the complex plane → Worked example 7*.
+', solution_md = '**Answer: (D) $2i$.**
 
-**Steps:**
-- Top: $z^2 + 1 = (z - i)(z + i)$.
-- Bottom: $z^3 - iz^2 + 2z - 2i = z^2(z - i) + 2(z - i) = (z - i)(z^2 + 2)$.
-- Cancel $(z - i)$: $\dfrac{z + i}{z^2 + 2}$. At $z = i$: $\dfrac{2i}{-1 + 2} = 2i$. **(D)**.
+### The idea
+0/0: a common factor hides in top and bottom. Group the bottom: $z^2(z-i)+2(z-i)$.
 
-**Trap:** group the bottom as $z^2(z - i) + 2(z - i)$; expanding it any other way hides the common factor. Official key: D.
+### This question
+$\dfrac{(z-i)(z+i)}{(z-i)(z^2+2)}$: at i: $\dfrac{2i}{1} = 2i$. Option **(D)**.
+
+### Why not the others
+- **(A)** the sign: $i^2+2 = +1$. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**0/0 at a: the factor (z − a) is in both.** Or take the slopes of both.
+```
+
+*Official key: D.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017_1-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14767,25 +16335,43 @@ The plot of the complex number $y = \dfrac{1}{z}$ is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Consider the function $f(z) = z + z^$ where $z$ is a complex variable and $z^$ denotes its complex conjugate. Which one of the following is TRUE?', 'Consider the function $f(z) = z + z^*$ where $z$ is a complex variable and $z^*$ denotes its complex conjugate. Which one of the following is TRUE?
-', '**Idea:** write $f$ in $x$ and $y$, then test the Cauchy-Riemann equations. See *Analytic functions and the Cauchy-Riemann equations → Worked example 3*.
+', '**Answer: (B) $f(z)$ is continuous but not analytic.**
 
-**Steps:**
-- $f = (x + jy) + (x - jy) = 2x$, so $u = 2x$, $v = 0$.
-- $2x$ is continuous everywhere.
-- $u_x = 2$ but $v_y = 0$, so CR fails everywhere: not analytic. **(B)**.
+### The idea
+$z+z^* = 2x$: only the real part, twice. Smooth, but it contains $z^*$.
 
-**Trap:** a real-valued function can be analytic only if it is a constant. Official key: B.
+### This question
+Continuous ✓; $u_x = 2$, $v_y = 0$: Cauchy-Riemann fails. Option **(B)**.
+
+### Why not the others
+- **(A)** the great trap: "smooth, so analytic".
+- **(C)** impossible: analytic is always continuous. **(D)** no.
+
+```remember
+**Always real and not constant: never analytic.**
+```
+
+*Official key: B.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s2-q6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the function $f(z) = z + z^$ where $z$ is a complex variable and $z^$ denotes its complex conjugate. Which one of the following is TRUE?'), stem_md = 'Consider the function $f(z) = z + z^*$ where $z$ is a complex variable and $z^*$ denotes its complex conjugate. Which one of the following is TRUE?
-', solution_md = '**Idea:** write $f$ in $x$ and $y$, then test the Cauchy-Riemann equations. See *Analytic functions and the Cauchy-Riemann equations → Worked example 3*.
+', solution_md = '**Answer: (B) $f(z)$ is continuous but not analytic.**
 
-**Steps:**
-- $f = (x + jy) + (x - jy) = 2x$, so $u = 2x$, $v = 0$.
-- $2x$ is continuous everywhere.
-- $u_x = 2$ but $v_y = 0$, so CR fails everywhere: not analytic. **(B)**.
+### The idea
+$z+z^* = 2x$: only the real part, twice. Smooth, but it contains $z^*$.
 
-**Trap:** a real-valued function can be analytic only if it is a constant. Official key: B.
+### This question
+Continuous ✓; $u_x = 2$, $v_y = 0$: Cauchy-Riemann fails. Option **(B)**.
+
+### Why not the others
+- **(A)** the great trap: "smooth, so analytic".
+- **(C)** impossible: analytic is always continuous. **(D)** no.
+
+```remember
+**Always real and not constant: never analytic.**
+```
+
+*Official key: B.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14811,27 +16397,43 @@ The plot of the complex number $y = \dfrac{1}{z}$ is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Given $f(z) = g(z) + h(z)$, where $f, g, h$ are complex valued functions of a complex variable $z$. Which one of the following statements is TRUE?', 'Given $f(z) = g(z) + h(z)$, where $f, g, h$ are complex valued functions of a complex variable $z$. Which one of the following statements is TRUE?
-', '**Idea:** the sum of two differentiable functions is differentiable; the reverse is not true. See the rules box and the *remember* box in *Analytic functions and the Cauchy-Riemann equations*.
+', '**Answer: (B) If $g(z)$ and $h(z)$ are differentiable at $z_0$, then $f(z)$ is also differentiable at $z_0$.**
 
-**Steps:**
-- (A) is false: take $g = \bar z$ and $h = -\bar z$. Neither is differentiable, but $f = 0$ is.
-- (B) is true: $f''(z_0) = g''(z_0) + h''(z_0)$.
-- (C) is false: $\bar z$ is continuous but not differentiable.
-- (D) is false: for $f = z$, the real part $x$ is real-valued and not differentiable as a function of $z$. **(B)**.
+### The idea
+Two smooth parts give a smooth sum. But a smooth sum can hide two rough parts that cancel.
 
-Official key: B.
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A)** $\bar z-\bar z = 0$: smooth sum, rough parts. The great trap.
+- **(C)** $\bar z$ is continuous only. **(D)** x alone is not analytic.
+
+```remember
+**From the parts to the sum: yes. Back: no.**
+```
+
+*Official key: B.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2015-s2-q11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Given $f(z) = g(z) + h(z)$, where $f, g, h$ are complex valued functions of a complex variable $z$. Which one of the following statements is TRUE?'), stem_md = 'Given $f(z) = g(z) + h(z)$, where $f, g, h$ are complex valued functions of a complex variable $z$. Which one of the following statements is TRUE?
-', solution_md = '**Idea:** the sum of two differentiable functions is differentiable; the reverse is not true. See the rules box and the *remember* box in *Analytic functions and the Cauchy-Riemann equations*.
+', solution_md = '**Answer: (B) If $g(z)$ and $h(z)$ are differentiable at $z_0$, then $f(z)$ is also differentiable at $z_0$.**
 
-**Steps:**
-- (A) is false: take $g = \bar z$ and $h = -\bar z$. Neither is differentiable, but $f = 0$ is.
-- (B) is true: $f''(z_0) = g''(z_0) + h''(z_0)$.
-- (C) is false: $\bar z$ is continuous but not differentiable.
-- (D) is false: for $f = z$, the real part $x$ is real-valued and not differentiable as a function of $z$. **(B)**.
+### The idea
+Two smooth parts give a smooth sum. But a smooth sum can hide two rough parts that cancel.
 
-Official key: B.
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A)** $\bar z-\bar z = 0$: smooth sum, rough parts. The great trap.
+- **(C)** $\bar z$ is continuous only. **(D)** x alone is not analytic.
+
+```remember
+**From the parts to the sum: yes. Back: no.**
+```
+
+*Official key: B.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-q11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14857,19 +16459,41 @@ Official key: B.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following functions is analytic in the region $|z| \le 1$?', 'Which one of the following functions is analytic in the region $|z| \le 1$?
-', '**Idea:** a quotient is analytic except where its bottom is zero. See *Analytic functions and the Cauchy-Riemann equations → Worked example 4*.
+', '**Answer: (B) $\dfrac{z^2 - 1}{z + 2}$.**
 
-**Steps:** the bottoms are zero at $0$, $-2$, $0.5$ and $-j0.5$. Only $-2$ (modulus 2) lies outside $|z| \le 1$. **(B)**.
+### The idea
+A quotient breaks only where its bottom is 0. Is that point in the disc?
 
-Official key: B.
+### This question
+−2 lies outside. Option **(B)**.
+
+### Why not the others
+**(A)** 0, **(C)** 0.5, **(D)** −0.5j: all inside. The great trap: look at size, not sign.
+
+```remember
+**Analytic = no pole in the region.**
+```
+
+*Official key: B.*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2019-4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following functions is analytic in the region $|z| \le 1$?'), stem_md = 'Which one of the following functions is analytic in the region $|z| \le 1$?
-', solution_md = '**Idea:** a quotient is analytic except where its bottom is zero. See *Analytic functions and the Cauchy-Riemann equations → Worked example 4*.
+', solution_md = '**Answer: (B) $\dfrac{z^2 - 1}{z + 2}$.**
 
-**Steps:** the bottoms are zero at $0$, $-2$, $0.5$ and $-j0.5$. Only $-2$ (modulus 2) lies outside $|z| \le 1$. **(B)**.
+### The idea
+A quotient breaks only where its bottom is 0. Is that point in the disc?
 
-Official key: B.
+### This question
+−2 lies outside. Option **(B)**.
+
+### Why not the others
+**(A)** 0, **(C)** 0.5, **(D)** −0.5j: all inside. The great trap: look at size, not sign.
+
+```remember
+**Analytic = no pole in the region.**
+```
+
+*Official key: B.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2019-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14895,29 +16519,37 @@ Official key: B.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following complex functions is/are analytic on the complex plane?', 'Which of the following complex functions is/are analytic on the complex plane?
-', '**Idea:** test each with the Cauchy-Riemann equations. See *Analytic functions and the Cauchy-Riemann equations → Worked examples 2 and 3*.
+', '**Answer: (D) $f(z) = z^2 - z$.**
 
-**Steps:**
-- (A) $jx$: $u = 0$, $v = x$. $u_y = 0$ but $-v_x = -1$. Not analytic.
-- (B) $y$: $u = y$, $v = 0$. $u_y = 1 \ne -v_x = 0$. Not analytic.
-- (C) $e^{|z|}$ is real-valued and not constant. Not analytic.
-- (D) a polynomial in $z$: analytic everywhere.
-- Answer: **(D) only**.
+### The idea
+Analytic functions know only z itself. Re, Im and |z| need the mirror image $\bar z$: not analytic.
 
-**Trap:** $\text{Re}(z)$, $\text{Im}(z)$ and $|z|$ are smooth in $x$ and $y$, but that is not enough; CR must hold.
+### This question
+Only a polynomial in z: option **(D)**.
+
+### Why not the others
+**(A)**, **(B)**, **(C)** look smooth in x and y. The great trap: that is not enough.
+
+```remember
+**Contains z̄ (also hidden): not analytic.**
+```
 ', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2024-30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following complex functions is/are analytic on the complex plane?'), stem_md = 'Which of the following complex functions is/are analytic on the complex plane?
-', solution_md = '**Idea:** test each with the Cauchy-Riemann equations. See *Analytic functions and the Cauchy-Riemann equations → Worked examples 2 and 3*.
+', solution_md = '**Answer: (D) $f(z) = z^2 - z$.**
 
-**Steps:**
-- (A) $jx$: $u = 0$, $v = x$. $u_y = 0$ but $-v_x = -1$. Not analytic.
-- (B) $y$: $u = y$, $v = 0$. $u_y = 1 \ne -v_x = 0$. Not analytic.
-- (C) $e^{|z|}$ is real-valued and not constant. Not analytic.
-- (D) a polynomial in $z$: analytic everywhere.
-- Answer: **(D) only**.
+### The idea
+Analytic functions know only z itself. Re, Im and |z| need the mirror image $\bar z$: not analytic.
 
-**Trap:** $\text{Re}(z)$, $\text{Im}(z)$ and $|z|$ are smooth in $x$ and $y$, but that is not enough; CR must hold.
+### This question
+Only a polynomial in z: option **(D)**.
+
+### Why not the others
+**(A)**, **(B)**, **(C)** look smooth in x and y. The great trap: that is not enough.
+
+```remember
+**Contains z̄ (also hidden): not analytic.**
+```
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '30', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14951,14 +16583,22 @@ Official key: B.
 ![The straight line C from (0, 0) to the point (1, i), that is from z = 0 to z = 1 + i.](fig:q-gate2017-1-28)
 
 The value of $I$ is
-', '**Idea:** the integrand is not analytic, so put in the path. See *Contour integrals and Cauchy''s theorem → Worked example 2*.
+', '**Answer: (B) $\dfrac23 i$.**
 
-**Steps:**
-- On $C$, $y = x$, so $z = x(1 + i)$ and $dz = (1 + i)\,dx$, $0 \le x \le 1$.
-- $x^2 + iy^2 = x^2(1 + i)$.
-- $I = \displaystyle\int_0^1 x^2(1 + i)^2\,dx = \frac{(1 + i)^2}{3} = \frac{2i}{3}$. **(B)**.
+### The idea
+Not analytic: so walk the path. On the line y = x.
 
-**Trap:** $(1 + i)^2 = 2i$, not 2. Official key: B.
+### This question
+$x^2(1+i)\cdot(1+i)dx = 2ix^2dx$: $\dfrac23i$. Option **(B)**.
+
+### Why not the others
+**(A)**, **(C)**, **(D)** the great trap: $(1+i)^2 = 2i$, not 2.
+
+```remember
+**dz = (1 + i) dx on this line.**
+```
+
+*Official key: B.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2017_1-28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the line integral $I = \displaystyle\intC (x^2 + iy^2)\,dz$, where $z = x + iy$. The line $C$ is shown in the figure below. The value of $I$ is'), stem_md = 'Consider the line integral $I = \displaystyle\int_C (x^2 + iy^2)\,dz$, where $z = x + iy$. The line $C$ is shown in the figure below.
@@ -14966,14 +16606,22 @@ The value of $I$ is
 ![The straight line C from (0, 0) to the point (1, i), that is from z = 0 to z = 1 + i.](fig:q-gate2017-1-28)
 
 The value of $I$ is
-', solution_md = '**Idea:** the integrand is not analytic, so put in the path. See *Contour integrals and Cauchy''s theorem → Worked example 2*.
+', solution_md = '**Answer: (B) $\dfrac23 i$.**
 
-**Steps:**
-- On $C$, $y = x$, so $z = x(1 + i)$ and $dz = (1 + i)\,dx$, $0 \le x \le 1$.
-- $x^2 + iy^2 = x^2(1 + i)$.
-- $I = \displaystyle\int_0^1 x^2(1 + i)^2\,dx = \frac{(1 + i)^2}{3} = \frac{2i}{3}$. **(B)**.
+### The idea
+Not analytic: so walk the path. On the line y = x.
 
-**Trap:** $(1 + i)^2 = 2i$, not 2. Official key: B.
+### This question
+$x^2(1+i)\cdot(1+i)dx = 2ix^2dx$: $\dfrac23i$. Option **(B)**.
+
+### Why not the others
+**(A)**, **(C)**, **(D)** the great trap: $(1+i)^2 = 2i$, not 2.
+
+```remember
+**dz = (1 + i) dx on this line.**
+```
+
+*Official key: B.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017_1-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '28', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15012,19 +16660,39 @@ The value of $I$ is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Let $C$ be a clockwise oriented closed curve in the complex plane defined by $|z| = 1$. Further, let $f(z) = jz$ be a complex function, where $j =...', 'Let $C$ be a clockwise oriented closed curve in the complex plane defined by $|z| = 1$. Further, let $f(z) = jz$ be a complex function, where $j = \sqrt{-1}$. Then, $\displaystyle\oint_C f(z)\,dz =$ __________ (round off to the nearest integer).
-', '**Idea:** $jz$ is analytic everywhere, so Cauchy''s theorem gives 0. See *Contour integrals and Cauchy''s theorem → Worked example 7*.
+', '**Answer: (A) 0.**
 
-**Steps:** $f(z) = jz$ is a polynomial, with no singular point. Round any closed curve, in either direction, $\oint f\,dz = 0$.
+### The idea
+A smooth function, no hole inside: the loop gives 0.
 
-**Trap:** "clockwise" only changes the sign, and minus zero is zero. 6 is $2\pi$ rounded, which would come from $\oint \frac{dz}{z}$, not from this function.
+### This question
+$jz$ is smooth everywhere. Option **(A)**.
+
+### Why not the others
+- **(B)**, **(C)** 2π as for 1/z. The great trap. "Clockwise" does not matter for 0.
+- **(D)** no.
+
+```remember
+**No pole, no integral.**
+```
 ', 'READY', 'NAT', 0, 0, 1, 'UNVERIFIED', 'gate-2025-55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $C$ be a clockwise oriented closed curve in the complex plane defined by $|z| = 1$. Further, let $f(z) = jz$ be a complex function, where $j =...'), stem_md = 'Let $C$ be a clockwise oriented closed curve in the complex plane defined by $|z| = 1$. Further, let $f(z) = jz$ be a complex function, where $j = \sqrt{-1}$. Then, $\displaystyle\oint_C f(z)\,dz =$ __________ (round off to the nearest integer).
-', solution_md = '**Idea:** $jz$ is analytic everywhere, so Cauchy''s theorem gives 0. See *Contour integrals and Cauchy''s theorem → Worked example 7*.
+', solution_md = '**Answer: (A) 0.**
 
-**Steps:** $f(z) = jz$ is a polynomial, with no singular point. Round any closed curve, in either direction, $\oint f\,dz = 0$.
+### The idea
+A smooth function, no hole inside: the loop gives 0.
 
-**Trap:** "clockwise" only changes the sign, and minus zero is zero. 6 is $2\pi$ rounded, which would come from $\oint \frac{dz}{z}$, not from this function.
+### This question
+$jz$ is smooth everywhere. Option **(A)**.
+
+### Why not the others
+- **(B)**, **(C)** 2π as for 1/z. The great trap. "Clockwise" does not matter for 0.
+- **(D)** no.
+
+```remember
+**No pole, no integral.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '55', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15050,25 +16718,43 @@ The value of $I$ is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Given $f(z) = \dfrac{1}{z + 1} - \dfrac{2}{z + 3}$. If $C$ is a counterclockwise path in the $z$-plane such that $|z + 1| = 1$, the value of $\dfrac{1}{2\pi...', 'Given $f(z) = \dfrac{1}{z + 1} - \dfrac{2}{z + 3}$. If $C$ is a counterclockwise path in the $z$-plane such that $|z + 1| = 1$, the value of $\dfrac{1}{2\pi j}\displaystyle\oint_C f(z)\,dz$ is
-', '**Idea:** only the singular points inside the circle count. See *Cauchy''s integral formula → Worked example 1* and the box on the factor $\frac{1}{2\pi i}$.
+', '**Answer: (C) 1.**
 
-**Steps:**
-- The circle has centre $-1$ and radius 1.
-- $z = -1$ is the centre: inside. $z = -3$ is at distance 2: outside.
-- $\dfrac{1}{2\pi j}\oint \dfrac{dz}{z + 1} = 1$, and the $\dfrac{2}{z + 3}$ part gives 0. **(C)**.
+### The idea
+Only −1 is inside; −3 is outside.
 
-**Trap:** (B) counts both terms, as if $-3$ were inside: $1 - 2 = -1$. Official key: C.
+### This question
+Its number above: 1. Option **(C)**.
+
+### Why not the others
+- **(B) −1** both poles. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**In partial fractions the residue stands on top.**
+```
+
+*Official key: C.*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2012-3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Given $f(z) = \dfrac{1}{z + 1} - \dfrac{2}{z + 3}$. If $C$ is a counterclockwise path in the $z$-plane such that $|z + 1| = 1$, the value of $\dfrac{1}{2\pi...'), stem_md = 'Given $f(z) = \dfrac{1}{z + 1} - \dfrac{2}{z + 3}$. If $C$ is a counterclockwise path in the $z$-plane such that $|z + 1| = 1$, the value of $\dfrac{1}{2\pi j}\displaystyle\oint_C f(z)\,dz$ is
-', solution_md = '**Idea:** only the singular points inside the circle count. See *Cauchy''s integral formula → Worked example 1* and the box on the factor $\frac{1}{2\pi i}$.
+', solution_md = '**Answer: (C) 1.**
 
-**Steps:**
-- The circle has centre $-1$ and radius 1.
-- $z = -1$ is the centre: inside. $z = -3$ is at distance 2: outside.
-- $\dfrac{1}{2\pi j}\oint \dfrac{dz}{z + 1} = 1$, and the $\dfrac{2}{z + 3}$ part gives 0. **(C)**.
+### The idea
+Only −1 is inside; −3 is outside.
 
-**Trap:** (B) counts both terms, as if $-3$ were inside: $1 - 2 = -1$. Official key: C.
+### This question
+Its number above: 1. Option **(C)**.
+
+### Why not the others
+- **(B) −1** both poles. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**In partial fractions the residue stands on top.**
+```
+
+*Official key: C.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15094,25 +16780,39 @@ The value of $I$ is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The value of $\displaystyle\ointC \frac{dz}{(1 + z^2)}$ where $C$ is the contour $|z - i/2| = 1$ is', 'The value of $\displaystyle\oint_C \frac{dz}{(1 + z^2)}$ where $C$ is the contour $|z - i/2| = 1$ is
-', '**Idea:** factor the bottom, keep the point inside, cover up. See *Cauchy''s integral formula → Worked example 4*.
+', '**Answer: (B) $\pi$.**
 
-**Steps:**
-- $1 + z^2 = (z - i)(z + i)$. The circle has centre $\tfrac i2$, radius 1.
-- Distance of $i$ from $\tfrac i2$: $\tfrac12 < 1$, inside. Distance of $-i$: $\tfrac32 > 1$, outside.
-- $\oint \dfrac{1/(z + i)}{z - i}\,dz = 2\pi i \times \dfrac{1}{2i} = \pi$. **(B)**.
+### The idea
+Which pole is inside? Centre i/2, radius 1: i yes, −i no.
 
-**Trap:** (C) and (D) still contain $z$; a definite integral round a contour is a number. The contour is taken counter-clockwise, as usual when no direction is given.
+### This question
+$2\pi i\cdot\dfrac{1}{2i} = \pi$. Option **(B)**.
+
+### Why not the others
+- **(A)** forgets to divide by 2i. The great trap.
+- **(C)**, **(D)** not even numbers.
+
+```remember
+**Cover the bracket, put the pole into the rest.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The value of $\displaystyle\ointC \frac{dz}{(1 + z^2)}$ where $C$ is the contour $|z - i/2| = 1$ is'), stem_md = 'The value of $\displaystyle\oint_C \frac{dz}{(1 + z^2)}$ where $C$ is the contour $|z - i/2| = 1$ is
-', solution_md = '**Idea:** factor the bottom, keep the point inside, cover up. See *Cauchy''s integral formula → Worked example 4*.
+', solution_md = '**Answer: (B) $\pi$.**
 
-**Steps:**
-- $1 + z^2 = (z - i)(z + i)$. The circle has centre $\tfrac i2$, radius 1.
-- Distance of $i$ from $\tfrac i2$: $\tfrac12 < 1$, inside. Distance of $-i$: $\tfrac32 > 1$, outside.
-- $\oint \dfrac{1/(z + i)}{z - i}\,dz = 2\pi i \times \dfrac{1}{2i} = \pi$. **(B)**.
+### The idea
+Which pole is inside? Centre i/2, radius 1: i yes, −i no.
 
-**Trap:** (C) and (D) still contain $z$; a definite integral round a contour is a number. The contour is taken counter-clockwise, as usual when no direction is given.
+### This question
+$2\pi i\cdot\dfrac{1}{2i} = \pi$. Option **(B)**.
+
+### Why not the others
+- **(A)** forgets to divide by 2i. The great trap.
+- **(C)**, **(D)** not even numbers.
+
+```remember
+**Cover the bracket, put the pole into the rest.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '40', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15138,25 +16838,43 @@ The value of $I$ is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The value of the integral $\displaystyle\ointC \frac{z + 1}{z^2 - 4}\,dz$ in counter clockwise direction around a circle $C$ of radius 1 with center at the...', 'The value of the integral $\displaystyle\oint_C \frac{z + 1}{z^2 - 4}\,dz$ in counter clockwise direction around a circle $C$ of radius 1 with center at the point $z = -2$ is
-', '**Idea:** only $z = -2$ is inside; cover up $(z + 2)$. See *Cauchy''s integral formula → Worked example 4*.
+', '**Answer: (A) $\dfrac{\pi i}{2}$.**
 
-**Steps:**
-- $z^2 - 4 = (z - 2)(z + 2)$. The circle is centred at $-2$, so $-2$ is inside and $2$ (distance 4) is outside.
-- $f(z) = \dfrac{z + 1}{z - 2}$, so $f(-2) = \dfrac{-1}{-4} = \dfrac14$.
-- Integral $= 2\pi i \times \tfrac14 = \dfrac{\pi i}{2}$. **(A)**.
+### The idea
+Only −2 is inside. Cover its bracket.
 
-**Trap:** (C) comes from a sign slip in $f(-2)$. Official key: A.
+### This question
+$\dfrac{-2+1}{-2-2} = \tfrac14$: $\dfrac{\pi i}{2}$. Option **(A)**.
+
+### Why not the others
+- **(C)** one sign lost. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Minus ÷ minus = plus.**
+```
+
+*Official key: A.*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2018-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The value of the integral $\displaystyle\ointC \frac{z + 1}{z^2 - 4}\,dz$ in counter clockwise direction around a circle $C$ of radius 1 with center at the...'), stem_md = 'The value of the integral $\displaystyle\oint_C \frac{z + 1}{z^2 - 4}\,dz$ in counter clockwise direction around a circle $C$ of radius 1 with center at the point $z = -2$ is
-', solution_md = '**Idea:** only $z = -2$ is inside; cover up $(z + 2)$. See *Cauchy''s integral formula → Worked example 4*.
+', solution_md = '**Answer: (A) $\dfrac{\pi i}{2}$.**
 
-**Steps:**
-- $z^2 - 4 = (z - 2)(z + 2)$. The circle is centred at $-2$, so $-2$ is inside and $2$ (distance 4) is outside.
-- $f(z) = \dfrac{z + 1}{z - 2}$, so $f(-2) = \dfrac{-1}{-4} = \dfrac14$.
-- Integral $= 2\pi i \times \tfrac14 = \dfrac{\pi i}{2}$. **(A)**.
+### The idea
+Only −2 is inside. Cover its bracket.
 
-**Trap:** (C) comes from a sign slip in $f(-2)$. Official key: A.
+### This question
+$\dfrac{-2+1}{-2-2} = \tfrac14$: $\dfrac{\pi i}{2}$. Option **(A)**.
+
+### Why not the others
+- **(C)** one sign lost. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Minus ÷ minus = plus.**
+```
+
+*Official key: A.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15184,25 +16902,45 @@ The value of $I$ is
     VALUES (subj, tid, 'NUMERICAL', 'The value of the following complex integral, with $C$ representing the unit circle centered at origin in the counterclockwise sense, is: $$\intC \frac{z^2 +...', 'The value of the following complex integral, with $C$ representing the unit circle centered at origin in the counterclockwise sense, is:
 
 $$\int_C \frac{z^2 + 1}{z^2 - 2z}\,dz$$
-', '**Idea:** $z^2 - 2z = z(z - 2)$; only $z = 0$ is inside the unit circle. See *Cauchy''s integral formula → Worked example 4*.
+', '**Answer: (C) $-\pi i$.**
 
-**Steps:**
-- $f(z) = \dfrac{z^2 + 1}{z - 2}$, so $f(0) = -\dfrac12$.
-- Integral $= 2\pi i \times \left(-\tfrac12\right) = -\pi i$. **(C)**.
+### The idea
+$z(z-2)$: only 0 is inside.
 
-**Trap:** (D) drops the minus sign of $0 - 2$. Official key: C.
+### This question
+$\dfrac{1}{-2}\cdot2\pi i = -\pi i$. Option **(C)**.
+
+### Why not the others
+- **(D)** loses the minus. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**First factor, then ask who is inside.**
+```
+
+*Official key: C.*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2020-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The value of the following complex integral, with $C$ representing the unit circle centered at origin in the counterclockwise sense, is: $$\intC \frac{z^2 +...'), stem_md = 'The value of the following complex integral, with $C$ representing the unit circle centered at origin in the counterclockwise sense, is:
 
 $$\int_C \frac{z^2 + 1}{z^2 - 2z}\,dz$$
-', solution_md = '**Idea:** $z^2 - 2z = z(z - 2)$; only $z = 0$ is inside the unit circle. See *Cauchy''s integral formula → Worked example 4*.
+', solution_md = '**Answer: (C) $-\pi i$.**
 
-**Steps:**
-- $f(z) = \dfrac{z^2 + 1}{z - 2}$, so $f(0) = -\dfrac12$.
-- Integral $= 2\pi i \times \left(-\tfrac12\right) = -\pi i$. **(C)**.
+### The idea
+$z(z-2)$: only 0 is inside.
 
-**Trap:** (D) drops the minus sign of $0 - 2$. Official key: C.
+### This question
+$\dfrac{1}{-2}\cdot2\pi i = -\pi i$. Option **(C)**.
+
+### Why not the others
+- **(D)** loses the minus. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**First factor, then ask who is inside.**
+```
+
+*Official key: C.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2020-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15232,13 +16970,23 @@ $$\int_C \frac{z^2 + 1}{z^2 - 2z}\,dz$$
 $$\oint \frac{z^3 - 2z + 3}{z - 2}\,dz$$
 
 along the contour $|z| = 3$, taken counter-clockwise is
-', '**Idea:** $z = 2$ is inside $|z| = 3$; the top is a polynomial. See *Cauchy''s integral formula → Worked example 2*.
+', '**Answer: (C) $14\pi i$.**
 
-**Steps:**
-- $f(z) = z^3 - 2z + 3$, so $f(2) = 8 - 4 + 3 = 7$.
-- Integral $= 2\pi i \times 7 = 14\pi i$. **(C)**.
+### The idea
+Put the pole into the top.
 
-Official key: C.
+### This question
+$8-4+3 = 7$: $14\pi i$. Option **(C)**.
+
+### Why not the others
+- **(B)** if 2 were outside. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**2πi · f(pole).**
+```
+
+*Official key: C.*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2017_2-27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The value of the contour integral in the complex-plane $$\oint \frac{z^3 - 2z + 3}{z - 2}\,dz$$ along the contour $|z| = 3$, taken counter-clockwise is'), stem_md = 'The value of the contour integral in the complex-plane
@@ -15246,13 +16994,23 @@ Official key: C.
 $$\oint \frac{z^3 - 2z + 3}{z - 2}\,dz$$
 
 along the contour $|z| = 3$, taken counter-clockwise is
-', solution_md = '**Idea:** $z = 2$ is inside $|z| = 3$; the top is a polynomial. See *Cauchy''s integral formula → Worked example 2*.
+', solution_md = '**Answer: (C) $14\pi i$.**
 
-**Steps:**
-- $f(z) = z^3 - 2z + 3$, so $f(2) = 8 - 4 + 3 = 7$.
-- Integral $= 2\pi i \times 7 = 14\pi i$. **(C)**.
+### The idea
+Put the pole into the top.
 
-Official key: C.
+### This question
+$8-4+3 = 7$: $14\pi i$. Option **(C)**.
+
+### Why not the others
+- **(B)** if 2 were outside. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**2πi · f(pole).**
+```
+
+*Official key: C.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017_2-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '27', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15282,13 +17040,23 @@ Official key: C.
 $$\oint_{|z| = 5} \frac{z^3 + z^2 + 8}{z + 2}\,dz$$
 
 evaluated counter-clockwise, is
-', '**Idea:** $z = -2$ is inside $|z| = 5$; put it in the top. See *Cauchy''s integral formula → Worked example 2*.
+', '**Answer: (A) $+8j\pi$.**
 
-**Steps:**
-- $f(-2) = -8 + 4 + 8 = 4$.
-- Integral $= 2\pi j \times 4 = 8j\pi$. **(A)**.
+### The idea
+Put −2 into the top.
 
-**Trap:** $(-2)^3 = -8$ and $(-2)^2 = +4$; mixing up those signs gives the other options. Official key: A.
+### This question
+$-8+4+8 = 4$: $8\pi j$. Option **(A)**.
+
+### Why not the others
+- **(B)** the sign. The great trap: $(-2)^3 = -8$, but $(-2)^2 = +4$.
+- **(C)**, **(D)** no.
+
+```remember
+**Pole −2: write it down with its sign.**
+```
+
+*Official key: A.*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2019-27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The closed loop line integral $$\oint{|z| = 5} \frac{z^3 + z^2 + 8}{z + 2}\,dz$$ evaluated counter-clockwise, is'), stem_md = 'The closed loop line integral
@@ -15296,13 +17064,23 @@ evaluated counter-clockwise, is
 $$\oint_{|z| = 5} \frac{z^3 + z^2 + 8}{z + 2}\,dz$$
 
 evaluated counter-clockwise, is
-', solution_md = '**Idea:** $z = -2$ is inside $|z| = 5$; put it in the top. See *Cauchy''s integral formula → Worked example 2*.
+', solution_md = '**Answer: (A) $+8j\pi$.**
 
-**Steps:**
-- $f(-2) = -8 + 4 + 8 = 4$.
-- Integral $= 2\pi j \times 4 = 8j\pi$. **(A)**.
+### The idea
+Put −2 into the top.
 
-**Trap:** $(-2)^3 = -8$ and $(-2)^2 = +4$; mixing up those signs gives the other options. Official key: A.
+### This question
+$-8+4+8 = 4$: $8\pi j$. Option **(A)**.
+
+### Why not the others
+- **(B)** the sign. The great trap: $(-2)^3 = -8$, but $(-2)^2 = +4$.
+- **(C)**, **(D)** no.
+
+```remember
+**Pole −2: write it down with its sign.**
+```
+
+*Official key: A.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2019-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '27', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15328,25 +17106,43 @@ evaluated counter-clockwise, is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Integration of the complex function $f(z) = \dfrac{z^2}{z^2 - 1}$, in the counterclockwise direction, around $|z - 1| = 1$, is', 'Integration of the complex function $f(z) = \dfrac{z^2}{z^2 - 1}$, in the counterclockwise direction, around $|z - 1| = 1$, is
-', '**Idea:** poles at $\pm1$; only $z = 1$ is inside the circle centred at 1. See *Series, residues and the residue theorem → Worked example 6*.
+', '**Answer: (C) $\pi i$.**
 
-**Steps:**
-- Distance of $1$ from the centre 1: 0, inside. Distance of $-1$: 2, outside.
-- Residue at $1$: $\dfrac{z^2}{z + 1}\Big|_{z = 1} = \dfrac12$.
-- Integral $= 2\pi i \times \tfrac12 = \pi i$. **(C)**.
+### The idea
+Only +1 is inside.
 
-Official key: C.
+### This question
+$\dfrac{1}{1+1}\cdot2\pi i = \pi i$. Option **(C)**.
+
+### Why not the others
+- **(D)** forgets the ½. The great trap.
+- **(B)** both poles. **(A)** no.
+
+```remember
+**Distance to the centre < radius: inside.**
+```
+
+*Official key: C.*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2014-s3-q26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Integration of the complex function $f(z) = \dfrac{z^2}{z^2 - 1}$, in the counterclockwise direction, around $|z - 1| = 1$, is'), stem_md = 'Integration of the complex function $f(z) = \dfrac{z^2}{z^2 - 1}$, in the counterclockwise direction, around $|z - 1| = 1$, is
-', solution_md = '**Idea:** poles at $\pm1$; only $z = 1$ is inside the circle centred at 1. See *Series, residues and the residue theorem → Worked example 6*.
+', solution_md = '**Answer: (C) $\pi i$.**
 
-**Steps:**
-- Distance of $1$ from the centre 1: 0, inside. Distance of $-1$: 2, outside.
-- Residue at $1$: $\dfrac{z^2}{z + 1}\Big|_{z = 1} = \dfrac12$.
-- Integral $= 2\pi i \times \tfrac12 = \pi i$. **(C)**.
+### The idea
+Only +1 is inside.
 
-Official key: C.
+### This question
+$\dfrac{1}{1+1}\cdot2\pi i = \pi i$. Option **(C)**.
+
+### Why not the others
+- **(D)** forgets the ½. The great trap.
+- **(B)** both poles. **(A)** no.
+
+```remember
+**Distance to the centre < radius: inside.**
+```
+
+*Official key: C.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s3-q26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q26', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15372,25 +17168,39 @@ Official key: C.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', '$\displaystyle\oint \frac{z^2 - 4}{z^2 + 4}\,dz$ evaluated anticlockwise around the circle $|z - i| = 2$, where $i = \sqrt{-1}$, is', '$\displaystyle\oint \frac{z^2 - 4}{z^2 + 4}\,dz$ evaluated anticlockwise around the circle $|z - i| = 2$, where $i = \sqrt{-1}$, is
-', '**Idea:** poles at $\pm 2i$; check which lies within 2 of the centre $i$. See *Series, residues and the residue theorem → Worked example 3*.
+', '**Answer: (A) $-4\pi$.**
 
-**Steps:**
-- Distance of $2i$ from $i$: 1, inside. Distance of $-2i$: 3, outside.
-- Residue at $2i$ by $p/q''$: $\dfrac{z^2 - 4}{2z}\Big|_{z = 2i} = \dfrac{-4 - 4}{4i} = \dfrac{-2}{i} = 2i$.
-- Integral $= 2\pi i \times 2i = -4\pi$. **(A)**.
+### The idea
+Circle around i, radius 2: 2i is inside (distance 1), −2i not (3).
 
-**Trap:** $i \times i = -1$ turns the answer into a real number. (C) and (D) mix real and imaginary parts in a way no residue sum can give.
+### This question
+$\dfrac{(2i)^2-4}{4i} = \dfrac{-8}{4i} = 2i$; $2\pi i\cdot2i = -4\pi$. Option **(A)**.
+
+### Why not the others
+- **(B)** both poles: they cancel. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**i · i = −1: a real answer is possible.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2013-36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), '$\displaystyle\oint \frac{z^2 - 4}{z^2 + 4}\,dz$ evaluated anticlockwise around the circle $|z - i| = 2$, where $i = \sqrt{-1}$, is'), stem_md = '$\displaystyle\oint \frac{z^2 - 4}{z^2 + 4}\,dz$ evaluated anticlockwise around the circle $|z - i| = 2$, where $i = \sqrt{-1}$, is
-', solution_md = '**Idea:** poles at $\pm 2i$; check which lies within 2 of the centre $i$. See *Series, residues and the residue theorem → Worked example 3*.
+', solution_md = '**Answer: (A) $-4\pi$.**
 
-**Steps:**
-- Distance of $2i$ from $i$: 1, inside. Distance of $-2i$: 3, outside.
-- Residue at $2i$ by $p/q''$: $\dfrac{z^2 - 4}{2z}\Big|_{z = 2i} = \dfrac{-4 - 4}{4i} = \dfrac{-2}{i} = 2i$.
-- Integral $= 2\pi i \times 2i = -4\pi$. **(A)**.
+### The idea
+Circle around i, radius 2: 2i is inside (distance 1), −2i not (3).
 
-**Trap:** $i \times i = -1$ turns the answer into a real number. (C) and (D) mix real and imaginary parts in a way no residue sum can give.
+### This question
+$\dfrac{(2i)^2-4}{4i} = \dfrac{-8}{4i} = 2i$; $2\pi i\cdot2i = -4\pi$. Option **(A)**.
+
+### Why not the others
+- **(B)** both poles: they cancel. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**i · i = −1: a real answer is possible.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2013-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '36', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15420,14 +17230,23 @@ Official key: C.
 $$\oint_C \frac{2z + 5}{\left(z - \tfrac{1}{2}\right)\left(z^2 - 4z + 5\right)}\,dz$$
 
 over the contour $|z| = 1$, taken in the anti-clockwise direction, would be
-', '**Idea:** residue theorem with only the poles inside $|z| = 1$. See *Series, residues and the residue theorem → Worked example 6*.
+', '**Answer: (B) $\dfrac{48\pi i}{13}$.**
 
-**Steps:**
-- Poles: $z = \tfrac12$, and the roots of $z^2 - 4z + 5 = 0$, which are $2 \pm i$ (modulus $\sqrt5 > 1$, outside).
-- Residue at $\tfrac12$: top $2 \cdot \tfrac12 + 5 = 6$; rest of the bottom $\tfrac14 - 2 + 5 = \tfrac{13}{4}$; residue $= 6 \div \tfrac{13}{4} = \tfrac{24}{13}$.
-- Integral $= 2\pi i \times \tfrac{24}{13} = \dfrac{48\pi i}{13}$. **(B)**.
+### The idea
+Poles: ½ and 2 ± i. Only ½ is inside.
 
-**Trap:** (A) forgets the 2 in $2\pi i$; (C) and (D) have no $i$ at all. Official key: B.
+### This question
+$\dfrac{6}{\tfrac14-2+5} = \dfrac{24}{13}$; · 2πi. Option **(B)**.
+
+### Why not the others
+- **(A)** without the 2. The great trap.
+- **(C)**, **(D)** without i.
+
+```remember
+**6 ÷ 13/4 = 24/13.**
+```
+
+*Official key: B.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s1-q5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The value of the integral $$\ointC \frac{2z + 5}{\left(z - \tfrac{1}{2}\right)\left(z^2 - 4z + 5\right)}\,dz$$ over the contour $|z| = 1$, taken in the...'), stem_md = 'The value of the integral
@@ -15435,14 +17254,23 @@ over the contour $|z| = 1$, taken in the anti-clockwise direction, would be
 $$\oint_C \frac{2z + 5}{\left(z - \tfrac{1}{2}\right)\left(z^2 - 4z + 5\right)}\,dz$$
 
 over the contour $|z| = 1$, taken in the anti-clockwise direction, would be
-', solution_md = '**Idea:** residue theorem with only the poles inside $|z| = 1$. See *Series, residues and the residue theorem → Worked example 6*.
+', solution_md = '**Answer: (B) $\dfrac{48\pi i}{13}$.**
 
-**Steps:**
-- Poles: $z = \tfrac12$, and the roots of $z^2 - 4z + 5 = 0$, which are $2 \pm i$ (modulus $\sqrt5 > 1$, outside).
-- Residue at $\tfrac12$: top $2 \cdot \tfrac12 + 5 = 6$; rest of the bottom $\tfrac14 - 2 + 5 = \tfrac{13}{4}$; residue $= 6 \div \tfrac{13}{4} = \tfrac{24}{13}$.
-- Integral $= 2\pi i \times \tfrac{24}{13} = \dfrac{48\pi i}{13}$. **(B)**.
+### The idea
+Poles: ½ and 2 ± i. Only ½ is inside.
 
-**Trap:** (A) forgets the 2 in $2\pi i$; (C) and (D) have no $i$ at all. Official key: B.
+### This question
+$\dfrac{6}{\tfrac14-2+5} = \dfrac{24}{13}$; · 2πi. Option **(B)**.
+
+### Why not the others
+- **(A)** without the 2. The great trap.
+- **(C)**, **(D)** without i.
+
+```remember
+**6 ÷ 13/4 = 24/13.**
+```
+
+*Official key: B.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15468,25 +17296,41 @@ over the contour $|z| = 1$, taken in the anti-clockwise direction, would be
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Let $(-1 - j)$, $(3 - j)$, $(3 + j)$ and $(-1 + j)$ be the vertices of a rectangle $C$ in the complex plane. Assuming that $C$ is traversed in...', 'Let $(-1 - j)$, $(3 - j)$, $(3 + j)$ and $(-1 + j)$ be the vertices of a rectangle $C$ in the complex plane. Assuming that $C$ is traversed in counter-clockwise direction, the value of the contour integral $\displaystyle\oint_C \frac{dz}{z^2(z - 4)}$ is
-', '**Idea:** the rectangle runs from $x = -1$ to $3$ and $y = -1$ to $1$; it holds the double pole at 0 but not the pole at 4. See *Series, residues and the residue theorem → Worked example 4*.
+', '**Answer: (C) $-j\pi/8$.**
 
-**Steps:**
-- $z = 0$ is inside; $z = 4$ is to the right of $x = 3$, outside.
-- Double pole at 0: residue $= \dfrac{d}{dz}\left[\dfrac{1}{z - 4}\right]_{z = 0} = -\dfrac{1}{(0 - 4)^2} = -\dfrac{1}{16}$.
-- Integral $= 2\pi j \times \left(-\tfrac{1}{16}\right) = -\dfrac{j\pi}{8}$. **(C)**.
+### The idea
+Only 0 is inside, but as a **double** pole: so take the slope of the rest.
 
-**Trap:** cover-up alone at the double pole gives $-\tfrac14$ and the answer $-\tfrac{j\pi}{2}$, which is not an option; (B) would be right only if both poles were inside. Official key: C.
+### This question
+$\left(\dfrac{1}{z-4}\right)'' = \dfrac{-1}{(z-4)^2} = -\dfrac1{16}$; $2\pi j$: $-\dfrac{j\pi}{8}$. Option **(C)**.
+
+### Why not the others
+$-\tfrac{j\pi}2$ (without the slope) is the great trap, not listed. **(B)** both poles. **(D)** sign and 2. **(A)** no.
+
+```remember
+**Single pole: value. Double pole: slope.**
+```
+
+*Official key: C.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2021-28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $(-1 - j)$, $(3 - j)$, $(3 + j)$ and $(-1 + j)$ be the vertices of a rectangle $C$ in the complex plane. Assuming that $C$ is traversed in...'), stem_md = 'Let $(-1 - j)$, $(3 - j)$, $(3 + j)$ and $(-1 + j)$ be the vertices of a rectangle $C$ in the complex plane. Assuming that $C$ is traversed in counter-clockwise direction, the value of the contour integral $\displaystyle\oint_C \frac{dz}{z^2(z - 4)}$ is
-', solution_md = '**Idea:** the rectangle runs from $x = -1$ to $3$ and $y = -1$ to $1$; it holds the double pole at 0 but not the pole at 4. See *Series, residues and the residue theorem → Worked example 4*.
+', solution_md = '**Answer: (C) $-j\pi/8$.**
 
-**Steps:**
-- $z = 0$ is inside; $z = 4$ is to the right of $x = 3$, outside.
-- Double pole at 0: residue $= \dfrac{d}{dz}\left[\dfrac{1}{z - 4}\right]_{z = 0} = -\dfrac{1}{(0 - 4)^2} = -\dfrac{1}{16}$.
-- Integral $= 2\pi j \times \left(-\tfrac{1}{16}\right) = -\dfrac{j\pi}{8}$. **(C)**.
+### The idea
+Only 0 is inside, but as a **double** pole: so take the slope of the rest.
 
-**Trap:** cover-up alone at the double pole gives $-\tfrac14$ and the answer $-\tfrac{j\pi}{2}$, which is not an option; (B) would be right only if both poles were inside. Official key: C.
+### This question
+$\left(\dfrac{1}{z-4}\right)'' = \dfrac{-1}{(z-4)^2} = -\dfrac1{16}$; $2\pi j$: $-\dfrac{j\pi}{8}$. Option **(C)**.
+
+### Why not the others
+$-\tfrac{j\pi}2$ (without the slope) is the great trap, not listed. **(B)** both poles. **(D)** sign and 2. **(A)** no.
+
+```remember
+**Single pole: value. Double pole: slope.**
+```
+
+*Official key: C.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2021-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '28', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15512,27 +17356,41 @@ over the contour $|z| = 1$, taken in the anti-clockwise direction, would be
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If $C$ is a circle $|z| = 4$ and $f(z) = \dfrac{z^2}{(z^2 - 3z + 2)^2}$, then $\displaystyle\ointC f(z)\,dz$ is', 'If $C$ is a circle $|z| = 4$ and $f(z) = \dfrac{z^2}{(z^2 - 3z + 2)^2}$, then $\displaystyle\oint_C f(z)\,dz$ is
-', '**Idea:** both poles are inside and the bottom''s degree is at least 2 more than the top''s, so the residues add to 0. See *Series, residues and the residue theorem → Worked example 7*.
+', '**Answer: (B) 0.**
 
-**Steps:**
-- $z^2 - 3z + 2 = (z - 1)(z - 2)$, so $f = \dfrac{z^2}{(z - 1)^2(z - 2)^2}$: double poles at 1 and 2, both inside $|z| = 4$.
-- Top degree 2, bottom degree 4, and $4 \ge 2 + 2$: the residues add to 0.
-- Check: residue at 1 $= \dfrac{d}{dz}\dfrac{z^2}{(z - 2)^2}\Big|_{z = 1} = \dfrac{2z(z - 2) - 2z^2}{(z - 2)^3}\Big|_{z = 1} = \dfrac{-2 - 2}{-1} = 4$; residue at 2 $= \dfrac{d}{dz}\dfrac{z^2}{(z - 1)^2}\Big|_{z = 2} = \dfrac{2z(z - 1) - 2z^2}{(z - 1)^3}\Big|_{z = 2} = \dfrac{4 - 8}{1} = -4$. Sum 0.
-- Integral $= 0$. **(B)**.
+### The idea
+All poles are inside, and far away the function falls faster than 1/z: like 1/z². A huge circle then gives 0.
 
-Official key: B.
+### This question
+Top 2, bottom 4: difference 2. Option **(B)**.
+
+### Why not the others
+**(A)**, **(C)**, **(D)** the great trap is to work out two double poles.
+
+```remember
+**All poles inside, degree difference ≥ 2: 0.**
+```
+
+*Official key: B.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2018-35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If $C$ is a circle $|z| = 4$ and $f(z) = \dfrac{z^2}{(z^2 - 3z + 2)^2}$, then $\displaystyle\ointC f(z)\,dz$ is'), stem_md = 'If $C$ is a circle $|z| = 4$ and $f(z) = \dfrac{z^2}{(z^2 - 3z + 2)^2}$, then $\displaystyle\oint_C f(z)\,dz$ is
-', solution_md = '**Idea:** both poles are inside and the bottom''s degree is at least 2 more than the top''s, so the residues add to 0. See *Series, residues and the residue theorem → Worked example 7*.
+', solution_md = '**Answer: (B) 0.**
 
-**Steps:**
-- $z^2 - 3z + 2 = (z - 1)(z - 2)$, so $f = \dfrac{z^2}{(z - 1)^2(z - 2)^2}$: double poles at 1 and 2, both inside $|z| = 4$.
-- Top degree 2, bottom degree 4, and $4 \ge 2 + 2$: the residues add to 0.
-- Check: residue at 1 $= \dfrac{d}{dz}\dfrac{z^2}{(z - 2)^2}\Big|_{z = 1} = \dfrac{2z(z - 2) - 2z^2}{(z - 2)^3}\Big|_{z = 1} = \dfrac{-2 - 2}{-1} = 4$; residue at 2 $= \dfrac{d}{dz}\dfrac{z^2}{(z - 1)^2}\Big|_{z = 2} = \dfrac{2z(z - 1) - 2z^2}{(z - 1)^3}\Big|_{z = 2} = \dfrac{4 - 8}{1} = -4$. Sum 0.
-- Integral $= 0$. **(B)**.
+### The idea
+All poles are inside, and far away the function falls faster than 1/z: like 1/z². A huge circle then gives 0.
 
-Official key: B.
+### This question
+Top 2, bottom 4: difference 2. Option **(B)**.
+
+### Why not the others
+**(A)**, **(C)**, **(D)** the great trap is to work out two double poles.
+
+```remember
+**All poles inside, degree difference ≥ 2: 0.**
+```
+
+*Official key: B.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '35', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15564,14 +17422,21 @@ $$\oint_C \left(\frac{(z + 1)^2}{(z - i)(z - 2)}\right) dz$$
 over the contour $C: |z - 2 - i| = 3/2$ is __________ (Round off to two decimal places)
 
 Note: $z$ is a complex variable and $i = \sqrt{-1}$
-', '**Idea:** the circle has centre $2 + i$ and radius $1.5$; find which pole is inside, then take the modulus. See *Series, residues and the residue theorem → Worked example 6* and the last *watch out* line.
+', '**Answer: (A) 25.29.**
 
-**Steps:**
-- Distance of $i$ from $2 + i$: 2, outside. Distance of $2$ from $2 + i$: 1, inside.
-- Residue at 2: $\dfrac{(2 + 1)^2}{2 - i} = \dfrac{9}{2 - i}$.
-- Integral $= 2\pi i \cdot \dfrac{9}{2 - i}$. Its modulus is $\dfrac{2\pi \times 9}{|2 - i|} = \dfrac{18\pi}{\sqrt5} \approx 25.29$.
+### The idea
+Centre 2 + i, radius 1.5: the pole 2 is 1 away: inside. i is 2 away: outside.
 
-**Trap:** 56.55 is $18\pi$ without dividing by $|2 - i| = \sqrt5$. Taking both poles as inside gives a different number.
+### This question
+$2\pi\cdot\dfrac{9}{|2-i|} = \dfrac{56.55}{2.236} = 25.29$. Option **(A)**.
+
+### Why not the others
+- **(C) 56.55** not divided. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Size of a quotient = quotient of the sizes.**
+```
 ', 'READY', 'NAT', 25.28, 25.3, 3, 'UNVERIFIED', 'gate-2026-62', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The magnitude of the contour integral $$\ointC \left(\frac{(z + 1)^2}{(z - i)(z - 2)}\right) dz$$ over the contour $C: |z - 2 - i| = 3/2$ is (Round off to...'), stem_md = 'The magnitude of the contour integral
@@ -15581,14 +17446,21 @@ $$\oint_C \left(\frac{(z + 1)^2}{(z - i)(z - 2)}\right) dz$$
 over the contour $C: |z - 2 - i| = 3/2$ is __________ (Round off to two decimal places)
 
 Note: $z$ is a complex variable and $i = \sqrt{-1}$
-', solution_md = '**Idea:** the circle has centre $2 + i$ and radius $1.5$; find which pole is inside, then take the modulus. See *Series, residues and the residue theorem → Worked example 6* and the last *watch out* line.
+', solution_md = '**Answer: (A) 25.29.**
 
-**Steps:**
-- Distance of $i$ from $2 + i$: 2, outside. Distance of $2$ from $2 + i$: 1, inside.
-- Residue at 2: $\dfrac{(2 + 1)^2}{2 - i} = \dfrac{9}{2 - i}$.
-- Integral $= 2\pi i \cdot \dfrac{9}{2 - i}$. Its modulus is $\dfrac{2\pi \times 9}{|2 - i|} = \dfrac{18\pi}{\sqrt5} \approx 25.29$.
+### The idea
+Centre 2 + i, radius 1.5: the pole 2 is 1 away: inside. i is 2 away: outside.
 
-**Trap:** 56.55 is $18\pi$ without dividing by $|2 - i| = \sqrt5$. Taking both poles as inside gives a different number.
+### This question
+$2\pi\cdot\dfrac{9}{|2-i|} = \dfrac{56.55}{2.236} = 25.29$. Option **(A)**.
+
+### Why not the others
+- **(C) 56.55** not divided. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Size of a quotient = quotient of the sizes.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 25.28, nat_max = 25.3, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2026-62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '62', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15758,19 +17630,39 @@ The residue at $z = 1$ (4th order) would need three derivatives. Trick: **all** 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'With $K$ as a constant, the possible solution for the first order differential equation $\dfrac{dy}{dx} = e^{-3x}$ is', 'With $K$ as a constant, the possible solution for the first order differential equation $\dfrac{dy}{dx} = e^{-3x}$ is
-', '**Idea:** the right side depends on $x$ only, so integrate directly. See *What a differential equation is → Worked example 3*.
+', '**Answer: (A) $-\dfrac13 e^{-3x} + K$.**
 
-**Steps:** $y = \displaystyle\int e^{-3x}\,dx = \frac{e^{-3x}}{-3} + K = -\frac13 e^{-3x} + K$. **(A)**.
+### The idea
+Integrate: divide by the −3.
 
-**Trap:** (C) multiplies by $-3$ instead of dividing (that is differentiating, not integrating). Check by differentiating (A): you get back $e^{-3x}$.
+### This question
+Test: the slope of (A) is $e^{-3x}$ ✓.
+
+### Why not the others
+- **(C)** multiplied: that is differentiating. The great trap.
+- **(B)**, **(D)** the power changed.
+
+```remember
+**Check by differentiating.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'With $K$ as a constant, the possible solution for the first order differential equation $\dfrac{dy}{dx} = e^{-3x}$ is'), stem_md = 'With $K$ as a constant, the possible solution for the first order differential equation $\dfrac{dy}{dx} = e^{-3x}$ is
-', solution_md = '**Idea:** the right side depends on $x$ only, so integrate directly. See *What a differential equation is → Worked example 3*.
+', solution_md = '**Answer: (A) $-\dfrac13 e^{-3x} + K$.**
 
-**Steps:** $y = \displaystyle\int e^{-3x}\,dx = \frac{e^{-3x}}{-3} + K = -\frac13 e^{-3x} + K$. **(A)**.
+### The idea
+Integrate: divide by the −3.
 
-**Trap:** (C) multiplies by $-3$ instead of dividing (that is differentiating, not integrating). Check by differentiating (A): you get back $e^{-3x}$.
+### This question
+Test: the slope of (A) is $e^{-3x}$ ✓.
+
+### Why not the others
+- **(C)** multiplied: that is differentiating. The great trap.
+- **(B)**, **(D)** the power changed.
+
+```remember
+**Check by differentiating.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15800,14 +17692,21 @@ The residue at $z = 1$ (4th order) would need three derivatives. Trick: **all** 
 $$t^2\frac{d^2y}{dt^2} + 7t\frac{dy}{dt} + 8ty = 10\sin(t)$$
 
 Which one of the following options is correct?
-', '**Idea:** linear is about $y$, not $t$. See *What a differential equation is → Worked example 2*.
+', '**Answer: (A) It is a linear differential equation.**
 
-**Steps:**
-- $y$, $y''$ and $y''''$ each appear to the first power and are never multiplied together: **linear**.
-- The coefficients $t^2$, $7t$, $8t$ change with $t$: time-varying, so (C) is false.
-- Only one independent variable $t$: an ODE, so (D) is false. Answer **(A)**.
+### The idea
+y, y′, y″ stand alone, first power. t may be anywhere.
 
-**Trap:** the $t^2$ and $8t$ do not make it nonlinear; only powers or products of $y$ and its derivatives would.
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B)** because of t² and sin t? No. The great trap.
+- **(C)** the coefficients change with t. **(D)** only one variable.
+
+```remember
+**Linear: about y. Time-invariant: about the coefficients.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2026-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following differential equation: $$t^2\frac{d^2y}{dt^2} + 7t\frac{dy}{dt} + 8ty = 10\sin(t)$$ Which one of the following options is correct?'), stem_md = 'Consider the following differential equation:
@@ -15815,14 +17714,21 @@ Which one of the following options is correct?
 $$t^2\frac{d^2y}{dt^2} + 7t\frac{dy}{dt} + 8ty = 10\sin(t)$$
 
 Which one of the following options is correct?
-', solution_md = '**Idea:** linear is about $y$, not $t$. See *What a differential equation is → Worked example 2*.
+', solution_md = '**Answer: (A) It is a linear differential equation.**
 
-**Steps:**
-- $y$, $y''$ and $y''''$ each appear to the first power and are never multiplied together: **linear**.
-- The coefficients $t^2$, $7t$, $8t$ change with $t$: time-varying, so (C) is false.
-- Only one independent variable $t$: an ODE, so (D) is false. Answer **(A)**.
+### The idea
+y, y′, y″ stand alone, first power. t may be anywhere.
 
-**Trap:** the $t^2$ and $8t$ do not make it nonlinear; only powers or products of $y$ and its derivatives would.
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B)** because of t² and sin t? No. The great trap.
+- **(C)** the coefficients change with t. **(D)** only one variable.
+
+```remember
+**Linear: about y. Time-invariant: about the coefficients.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2026-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15848,29 +17754,37 @@ Which one of the following options is correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following differential equations is/are nonlinear?', 'Which of the following differential equations is/are nonlinear?
-', '**Idea:** look for $x$ times $x''$, or $x''$ inside another function. See *What a differential equation is → Worked example 2*.
+', '**Answer: (B, D) the second and the fourth.**
 
-**Steps:**
-- (A) $t\,x + x''$: $t$ is not the unknown. Linear.
-- (B) $x\,\dfrac{dx}{dt}$: the unknown times its derivative. **Nonlinear**.
-- (C) $x\cos t - x''\sin t$: coefficients depend on $t$ only. Linear.
-- (D) $e^{dx/dt}$: the derivative inside an exponential. **Nonlinear**.
-- Answer: **(B) and (D)**.
+### The idea
+Look only at x and its slope. x times slope, or slope in an exponent: not linear.
 
-**Trap:** $\cos t$, $\sin t$, $e^{t}$ and $t^2$ are functions of the independent variable; they never make an equation nonlinear.
+### This question
+(B): $x\,\dot x$. (D): $e^{\dot x}$. 
+
+### Why not the others
+- **(A)**, **(C)** t may do what it likes: $te^t$, cos t. The great trap.
+
+```remember
+**Linear: x and its slopes alone, to the first power.**
+```
 ', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2024-45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following differential equations is/are nonlinear?'), stem_md = 'Which of the following differential equations is/are nonlinear?
-', solution_md = '**Idea:** look for $x$ times $x''$, or $x''$ inside another function. See *What a differential equation is → Worked example 2*.
+', solution_md = '**Answer: (B, D) the second and the fourth.**
 
-**Steps:**
-- (A) $t\,x + x''$: $t$ is not the unknown. Linear.
-- (B) $x\,\dfrac{dx}{dt}$: the unknown times its derivative. **Nonlinear**.
-- (C) $x\cos t - x''\sin t$: coefficients depend on $t$ only. Linear.
-- (D) $e^{dx/dt}$: the derivative inside an exponential. **Nonlinear**.
-- Answer: **(B) and (D)**.
+### The idea
+Look only at x and its slope. x times slope, or slope in an exponent: not linear.
 
-**Trap:** $\cos t$, $\sin t$, $e^{t}$ and $t^2$ are functions of the independent variable; they never make an equation nonlinear.
+### This question
+(B): $x\,\dot x$. (D): $e^{\dot x}$. 
+
+### Why not the others
+- **(A)**, **(C)** t may do what it likes: $te^t$, cos t. The great trap.
+
+```remember
+**Linear: x and its slopes alone, to the first power.**
+```
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '45', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15908,14 +17822,21 @@ $\dot x_2(t) = r(t)$
 with initial conditions $x_1(0) = 1$ and $x_2(0) = 0$.
 
 If $r(t) = \begin{cases} 1, & t \ge 0 \\ 0, & t < 0 \end{cases}$, then at $t = 1$, $x_1(t) =$ __________ (round off to the nearest integer).
-', '**Idea:** solve the second equation first and feed it into the first. See *What a differential equation is → Worked example 6*.
+', '**Answer: (A) 2.**
 
-**Steps:**
-- For $t \ge 0$, $\dot x_2 = 1$ and $x_2(0) = 0$, so $x_2 = t$.
-- $\dot x_1 = 2t$, so $x_1 = 1 + t^2$.
-- $x_1(1) = 1 + 1 = 2$.
+### The idea
+First the second equation, then the first.
 
-**Trap:** 1 forgets the starting value $x_1(0) = 1$; 3 uses $x_1 = 1 + 2t$ (treating $x_2$ as 1 instead of $t$).
+### This question
+$x_2 = t$; $\dot x_1 = 2t$: $x_1 = 1+t^2 = 2$. Option **(A)**.
+
+### Why not the others
+- **(B)** forgets the start or the growth. The great trap.
+- **(C)**: $1+2t$. **(D)** no.
+
+```remember
+**Feed from the end of the chain.**
+```
 ', 'READY', 'NAT', 2, 2, 2, 'UNVERIFIED', 'gate-2025-54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider ordinary differential equations given by $\dot x1(t) = 2x2(t)$ $\dot x2(t) = r(t)$ with initial conditions $x1(0) = 1$ and $x2(0) = 0$. If $r(t) =...'), stem_md = 'Consider ordinary differential equations given by
@@ -15927,14 +17848,21 @@ $\dot x_2(t) = r(t)$
 with initial conditions $x_1(0) = 1$ and $x_2(0) = 0$.
 
 If $r(t) = \begin{cases} 1, & t \ge 0 \\ 0, & t < 0 \end{cases}$, then at $t = 1$, $x_1(t) =$ __________ (round off to the nearest integer).
-', solution_md = '**Idea:** solve the second equation first and feed it into the first. See *What a differential equation is → Worked example 6*.
+', solution_md = '**Answer: (A) 2.**
 
-**Steps:**
-- For $t \ge 0$, $\dot x_2 = 1$ and $x_2(0) = 0$, so $x_2 = t$.
-- $\dot x_1 = 2t$, so $x_1 = 1 + t^2$.
-- $x_1(1) = 1 + 1 = 2$.
+### The idea
+First the second equation, then the first.
 
-**Trap:** 1 forgets the starting value $x_1(0) = 1$; 3 uses $x_1 = 1 + 2t$ (treating $x_2$ as 1 instead of $t$).
+### This question
+$x_2 = t$; $\dot x_1 = 2t$: $x_1 = 1+t^2 = 2$. Option **(A)**.
+
+### Why not the others
+- **(B)** forgets the start or the growth. The great trap.
+- **(C)**: $1+2t$. **(D)** no.
+
+```remember
+**Feed from the end of the chain.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 2, nat_max = 2, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '54', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15962,27 +17890,39 @@ If $r(t) = \begin{cases} 1, & t \ge 0 \\ 0, & t < 0 \end{cases}$, then at $t = 1
     VALUES (subj, tid, 'NUMERICAL', 'In the following differential equation, the numerically obtained value of $y(t)$, at $t = 1$, is (Round off to 2 decimal places). $$\frac{dy}{dt} =...', 'In the following differential equation, the numerically obtained value of $y(t)$, at $t = 1$, is __________ (Round off to 2 decimal places).
 
 $$\frac{dy}{dt} = \frac{e^{-\alpha t}}{2 + \alpha t}, \qquad \alpha = 0.01 \text{ and } y(0) = 0$$
-', '**Idea:** the right side depends on $t$ only, so $y(1) = \int_0^1$ of it; this integral has no neat closed form, so find it numerically. See *What a differential equation is → Worked example 7*.
+', '**Answer: (A) 0.50.**
 
-**Steps:**
-- $f(t) = \dfrac{e^{-0.01t}}{2 + 0.01t}$: $f(0) = 0.5$, $f(0.5) = \dfrac{0.99501}{2.005} = 0.49627$, $f(1) = \dfrac{0.99005}{2.01} = 0.49256$.
-- Simpson''s rule with $h = 0.5$: $\dfrac{0.5}{3}\big[0.5 + 4(0.49627) + 0.49256\big] = \dfrac{2.97764}{6} = 0.4963$.
-- Rounded to 2 decimals: **0.50**.
+### The idea
+α is tiny: in the whole second hardly anything changes. The slope stays about ½.
 
-**Trap:** because $\alpha$ is so small, $f(t)$ stays close to $\tfrac12$ all the way, which is a quick check on the answer.
+### This question
+$\tfrac12\cdot1 \approx 0.4963$: 0.50. Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)**, **(D)** the great trap is to search for a formula: there is none.
+
+```remember
+**Small α: put 0, see what is left.**
+```
 ', 'READY', 'NAT', 0.49, 0.51, 2, 'UNVERIFIED', 'gate-2023-34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the following differential equation, the numerically obtained value of $y(t)$, at $t = 1$, is (Round off to 2 decimal places). $$\frac{dy}{dt} =...'), stem_md = 'In the following differential equation, the numerically obtained value of $y(t)$, at $t = 1$, is __________ (Round off to 2 decimal places).
 
 $$\frac{dy}{dt} = \frac{e^{-\alpha t}}{2 + \alpha t}, \qquad \alpha = 0.01 \text{ and } y(0) = 0$$
-', solution_md = '**Idea:** the right side depends on $t$ only, so $y(1) = \int_0^1$ of it; this integral has no neat closed form, so find it numerically. See *What a differential equation is → Worked example 7*.
+', solution_md = '**Answer: (A) 0.50.**
 
-**Steps:**
-- $f(t) = \dfrac{e^{-0.01t}}{2 + 0.01t}$: $f(0) = 0.5$, $f(0.5) = \dfrac{0.99501}{2.005} = 0.49627$, $f(1) = \dfrac{0.99005}{2.01} = 0.49256$.
-- Simpson''s rule with $h = 0.5$: $\dfrac{0.5}{3}\big[0.5 + 4(0.49627) + 0.49256\big] = \dfrac{2.97764}{6} = 0.4963$.
-- Rounded to 2 decimals: **0.50**.
+### The idea
+α is tiny: in the whole second hardly anything changes. The slope stays about ½.
 
-**Trap:** because $\alpha$ is so small, $f(t)$ stays close to $\tfrac12$ all the way, which is a quick check on the answer.
+### This question
+$\tfrac12\cdot1 \approx 0.4963$: 0.50. Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)**, **(D)** the great trap is to search for a formula: there is none.
+
+```remember
+**Small α: put 0, see what is left.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.49, nat_max = 0.51, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '34', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16012,14 +17952,22 @@ $$\frac{dy}{dt} = \frac{e^{-\alpha t}}{2 + \alpha t}, \qquad \alpha = 0.01 \text
 $$t\frac{dx}{dt} + x = t$$
 
 is
-', '**Idea:** the left side is the derivative of a product. See *Linear first-order equations → Worked example 2*.
+', '**Answer: (D) $x = \dfrac{t}{2}$.**
 
-**Steps:**
-- $t\dfrac{dx}{dt} + x = \dfrac{d}{dt}(tx)$, so $tx = \dfrac{t^2}{2} + C$.
-- $x(1) = 0.5$: $0.5 = 0.5 + C$, so $C = 0$.
-- $x = \dfrac{t}{2}$. **(D)**.
+### The idea
+The left side is the slope of t · x.
 
-**Trap:** (A), (B) and (C) all give $x(1) = 0.5$ too, so the starting value alone cannot decide; put each into the equation. For (D): $t \cdot \tfrac12 + \tfrac t2 = t$. Official key: D.
+### This question
+$tx = \dfrac{t^2}{2}+c$; x(1) = ½: c = 0. Option **(D)**.
+
+### Why not the others
+**(A)**, **(B)**, **(C)** all give ½ at t = 1. The great trap: the start value alone decides nothing.
+
+```remember
+**Put the option into the equation.**
+```
+
+*Official key: D.*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2012-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'With initial condition $x(1) = 0.5$, the solution of the differential equation $$t\frac{dx}{dt} + x = t$$ is'), stem_md = 'With initial condition $x(1) = 0.5$, the solution of the differential equation
@@ -16027,14 +17975,22 @@ is
 $$t\frac{dx}{dt} + x = t$$
 
 is
-', solution_md = '**Idea:** the left side is the derivative of a product. See *Linear first-order equations → Worked example 2*.
+', solution_md = '**Answer: (D) $x = \dfrac{t}{2}$.**
 
-**Steps:**
-- $t\dfrac{dx}{dt} + x = \dfrac{d}{dt}(tx)$, so $tx = \dfrac{t^2}{2} + C$.
-- $x(1) = 0.5$: $0.5 = 0.5 + C$, so $C = 0$.
-- $x = \dfrac{t}{2}$. **(D)**.
+### The idea
+The left side is the slope of t · x.
 
-**Trap:** (A), (B) and (C) all give $x(1) = 0.5$ too, so the starting value alone cannot decide; put each into the equation. For (D): $t \cdot \tfrac12 + \tfrac t2 = t$. Official key: D.
+### This question
+$tx = \dfrac{t^2}{2}+c$; x(1) = ½: c = 0. Option **(D)**.
+
+### Why not the others
+**(A)**, **(B)**, **(C)** all give ½ at t = 1. The great trap: the start value alone decides nothing.
+
+```remember
+**Put the option into the equation.**
+```
+
+*Official key: D.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16060,23 +18016,43 @@ is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A differential equation $\dfrac{di}{dt} - 0.2i = 0$ is applicable over $-10 < t < 10$. If $i(4) = 10$, then $i(-5)$ is .', 'A differential equation $\dfrac{di}{dt} - 0.2i = 0$ is applicable over $-10 < t < 10$. If $i(4) = 10$, then $i(-5)$ is __________.
-', '**Idea:** $i'' = ki$ gives $i(t) = i(t_0)\,e^{k(t - t_0)}$. See *Linear first-order equations → Worked example 4*.
+', '**Answer: (A) 1.65.**
 
-**Steps:**
-- $k = 0.2$, $t_0 = 4$: $i(t) = 10\,e^{0.2(t - 4)}$.
-- $i(-5) = 10\,e^{0.2(-9)} = 10\,e^{-1.8} = 10 \times 0.1653 = 1.65$.
+### The idea
+$\dot i = +0.2i$: it grows. Going back, it must be smaller.
 
-**Trap:** $\dfrac{di}{dt} - 0.2i = 0$ means **growth** ($i'' = +0.2i$), so going back in time $i$ gets smaller. 60.50 uses the wrong sign. Official key: 1.6 to 1.7.
+### This question
+$10e^{-1.8} = 1.65$. Option **(A)**.
+
+### Why not the others
+- **(B) 60.5** the sign. The great trap.
+- **(C)**, **(D)** wrong time.
+
+```remember
+**From 4 to −5: 9 seconds.**
+```
+
+*Official key: 1.6 to 1.7.*
 ', 'READY', 'NAT', 1.6, 1.7, 1, 'OFFICIAL_KEY', 'gate-2015-s2-q38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A differential equation $\dfrac{di}{dt} - 0.2i = 0$ is applicable over $-10 < t < 10$. If $i(4) = 10$, then $i(-5)$ is .'), stem_md = 'A differential equation $\dfrac{di}{dt} - 0.2i = 0$ is applicable over $-10 < t < 10$. If $i(4) = 10$, then $i(-5)$ is __________.
-', solution_md = '**Idea:** $i'' = ki$ gives $i(t) = i(t_0)\,e^{k(t - t_0)}$. See *Linear first-order equations → Worked example 4*.
+', solution_md = '**Answer: (A) 1.65.**
 
-**Steps:**
-- $k = 0.2$, $t_0 = 4$: $i(t) = 10\,e^{0.2(t - 4)}$.
-- $i(-5) = 10\,e^{0.2(-9)} = 10\,e^{-1.8} = 10 \times 0.1653 = 1.65$.
+### The idea
+$\dot i = +0.2i$: it grows. Going back, it must be smaller.
 
-**Trap:** $\dfrac{di}{dt} - 0.2i = 0$ means **growth** ($i'' = +0.2i$), so going back in time $i$ gets smaller. 60.50 uses the wrong sign. Official key: 1.6 to 1.7.
+### This question
+$10e^{-1.8} = 1.65$. Option **(A)**.
+
+### Why not the others
+- **(B) 60.5** the sign. The great trap.
+- **(C)**, **(D)** wrong time.
+
+```remember
+**From 4 to −5: 9 seconds.**
+```
+
+*Official key: 1.6 to 1.7.*
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.6, nat_max = 1.7, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q38', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16104,27 +18080,45 @@ is
     VALUES (subj, tid, 'NUMERICAL', 'Consider the initial value problem below. The value of $y$ at $x = \ln 2$, (rounded off to 3 decimal places) is . $$\frac{dy}{dx} = 2x - y, \qquad y(0) = 1$$', 'Consider the initial value problem below. The value of $y$ at $x = \ln 2$, (rounded off to 3 decimal places) is __________.
 
 $$\frac{dy}{dx} = 2x - y, \qquad y(0) = 1$$
-', '**Idea:** rewrite as $y'' + y = 2x$ and use the integrating factor $e^{x}$. See *Linear first-order equations → Worked example 3*.
+', '**Answer: (A) 0.886.**
 
-**Steps:**
-- $ye^{x} = \int 2x\,e^{x}\,dx = (2x - 2)e^{x} + C$, so $y = 2x - 2 + Ce^{-x}$.
-- $y(0) = -2 + C = 1$, so $C = 3$: $y = 2x - 2 + 3e^{-x}$.
-- At $x = \ln 2$: $e^{-x} = \tfrac12$, so $y = 2(0.6931) - 2 + 1.5 = 0.886$.
+### The idea
+A particular solution plus $Ce^{-x}$.
 
-**Trap:** forgetting the $-2$ from integrating by parts gives 1.886. Official key: 0.8774 to 0.8952.
+### This question
+Try $2x-2$ ✓. $C = 3$. At ln 2: $1.386-2+1.5 = 0.886$. Option **(A)**.
+
+### Why not the others
+- **(C) 1.886** the great trap: slip by 1.
+- **(D)** ln 2. **(B)** no.
+
+```remember
+$e^{-\ln2} = \tfrac12$.
+```
+
+*Official key: 0.8774 to 0.8952.*
 ', 'READY', 'NAT', 0.8774, 0.8952, 2, 'OFFICIAL_KEY', 'gate-2020-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the initial value problem below. The value of $y$ at $x = \ln 2$, (rounded off to 3 decimal places) is . $$\frac{dy}{dx} = 2x - y, \qquad y(0) = 1$$'), stem_md = 'Consider the initial value problem below. The value of $y$ at $x = \ln 2$, (rounded off to 3 decimal places) is __________.
 
 $$\frac{dy}{dx} = 2x - y, \qquad y(0) = 1$$
-', solution_md = '**Idea:** rewrite as $y'' + y = 2x$ and use the integrating factor $e^{x}$. See *Linear first-order equations → Worked example 3*.
+', solution_md = '**Answer: (A) 0.886.**
 
-**Steps:**
-- $ye^{x} = \int 2x\,e^{x}\,dx = (2x - 2)e^{x} + C$, so $y = 2x - 2 + Ce^{-x}$.
-- $y(0) = -2 + C = 1$, so $C = 3$: $y = 2x - 2 + 3e^{-x}$.
-- At $x = \ln 2$: $e^{-x} = \tfrac12$, so $y = 2(0.6931) - 2 + 1.5 = 0.886$.
+### The idea
+A particular solution plus $Ce^{-x}$.
 
-**Trap:** forgetting the $-2$ from integrating by parts gives 1.886. Official key: 0.8774 to 0.8952.
+### This question
+Try $2x-2$ ✓. $C = 3$. At ln 2: $1.386-2+1.5 = 0.886$. Option **(A)**.
+
+### Why not the others
+- **(C) 1.886** the great trap: slip by 1.
+- **(D)** ln 2. **(B)** no.
+
+```remember
+$e^{-\ln2} = \tfrac12$.
+```
+
+*Official key: 0.8774 to 0.8952.*
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.8774, nat_max = 0.8952, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2020-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16150,25 +18144,41 @@ $$\frac{dy}{dx} = 2x - y, \qquad y(0) = 1$$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Consider the differential equation $(t^2 - 81)\dfrac{dy}{dt} + 5t\,y = \sin(t)$ with $y(1) = 2\pi$. There exists a unique solution for this differential...', 'Consider the differential equation $(t^2 - 81)\dfrac{dy}{dt} + 5t\,y = \sin(t)$ with $y(1) = 2\pi$. There exists a unique solution for this differential equation when $t$ belongs to the interval
-', '**Idea:** in standard form, $P$ and $Q$ must be continuous on an interval that contains the start point. See *Linear first-order equations → Worked example 5*.
+', '**Answer: (A) $(-2, 2)$.**
 
-**Steps:**
-- Divide by $t^2 - 81$: $P = \dfrac{5t}{t^2 - 81}$, $Q = \dfrac{\sin t}{t^2 - 81}$. Both break at $t = \pm 9$.
-- The start point $t = 1$ lies in $(-9, 9)$, so a unique solution is sure on any open interval inside $(-9, 9)$ that contains 1.
-- (A) $(-2, 2)$ fits. (B) holds both $\pm 9$, (C) holds $-9$, (D) holds $9$. **(A)**.
+### The idea
+At t = ±9 the first coefficient is 0: there the equation breaks. The interval must hold the start (1) and stay away from ±9.
 
-**Trap:** the widest-looking interval is not the answer; any interval that crosses $t = \pm 9$ fails. Official key: A.
+### This question
+Only (−2, 2). Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)**, **(D)** cross −9 or 9. The great trap: "the widest is best".
+
+```remember
+**Divide by the first coefficient: where is it 0?**
+```
+
+*Official key: A.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2017_1-27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the differential equation $(t^2 - 81)\dfrac{dy}{dt} + 5t\,y = \sin(t)$ with $y(1) = 2\pi$. There exists a unique solution for this differential...'), stem_md = 'Consider the differential equation $(t^2 - 81)\dfrac{dy}{dt} + 5t\,y = \sin(t)$ with $y(1) = 2\pi$. There exists a unique solution for this differential equation when $t$ belongs to the interval
-', solution_md = '**Idea:** in standard form, $P$ and $Q$ must be continuous on an interval that contains the start point. See *Linear first-order equations → Worked example 5*.
+', solution_md = '**Answer: (A) $(-2, 2)$.**
 
-**Steps:**
-- Divide by $t^2 - 81$: $P = \dfrac{5t}{t^2 - 81}$, $Q = \dfrac{\sin t}{t^2 - 81}$. Both break at $t = \pm 9$.
-- The start point $t = 1$ lies in $(-9, 9)$, so a unique solution is sure on any open interval inside $(-9, 9)$ that contains 1.
-- (A) $(-2, 2)$ fits. (B) holds both $\pm 9$, (C) holds $-9$, (D) holds $9$. **(A)**.
+### The idea
+At t = ±9 the first coefficient is 0: there the equation breaks. The interval must hold the start (1) and stay away from ±9.
 
-**Trap:** the widest-looking interval is not the answer; any interval that crosses $t = \pm 9$ fails. Official key: A.
+### This question
+Only (−2, 2). Option **(A)**.
+
+### Why not the others
+**(B)**, **(C)**, **(D)** cross −9 or 9. The great trap: "the widest is best".
+
+```remember
+**Divide by the first coefficient: where is it 0?**
+```
+
+*Official key: A.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017_1-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '27', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16194,25 +18204,39 @@ $$\frac{dy}{dx} = 2x - y, \qquad y(0) = 1$$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The solution of the first order differential equation $\dot{x}(t) = -3x(t)$, $x(0) = x0$ is:', 'The solution of the first order differential equation $\dot{x}(t) = -3x(t)$, $x(0) = x_0$ is:
-', '**Idea:** separate the variables: $\dfrac{dx}{x} = -3\,dt$.
+', '**Answer: (A) $x(t) = x_0 e^{-3t}$.**
 
-**Steps:**
-- Integrate: $\ln x = -3t + c$, so $x = A e^{-3t}$.
-- At $t = 0$: $x(0) = A = x_0$. So $x(t) = x_0 e^{-3t}$. **(A)**.
-- Check: $\dot x = -3x_0 e^{-3t} = -3x$. Correct.
+### The idea
+What falls in proportion to itself, falls exponentially.
 
-**Trap:** (B) has no $t$ in it, so it is a constant and cannot satisfy $\dot x = -3x$ unless $x_0 = 0$. (C) has time constant 3 s; here the time constant is $1/3$ s.
+### This question
+Test: slope = −3 times itself ✓.
+
+### Why not the others
+- **(C)** the 3 as time constant. The great trap: it is the rate.
+- **(B)** constant. **(D)** no.
+
+```remember
+**ẋ = −ax: e^(−at), τ = 1/a.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2005-12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The solution of the first order differential equation $\dot{x}(t) = -3x(t)$, $x(0) = x0$ is:'), stem_md = 'The solution of the first order differential equation $\dot{x}(t) = -3x(t)$, $x(0) = x_0$ is:
-', solution_md = '**Idea:** separate the variables: $\dfrac{dx}{x} = -3\,dt$.
+', solution_md = '**Answer: (A) $x(t) = x_0 e^{-3t}$.**
 
-**Steps:**
-- Integrate: $\ln x = -3t + c$, so $x = A e^{-3t}$.
-- At $t = 0$: $x(0) = A = x_0$. So $x(t) = x_0 e^{-3t}$. **(A)**.
-- Check: $\dot x = -3x_0 e^{-3t} = -3x$. Correct.
+### The idea
+What falls in proportion to itself, falls exponentially.
 
-**Trap:** (B) has no $t$ in it, so it is a constant and cannot satisfy $\dot x = -3x$ unless $x_0 = 0$. (C) has time constant 3 s; here the time constant is $1/3$ s.
+### This question
+Test: slope = −3 times itself ✓.
+
+### Why not the others
+- **(C)** the 3 as time constant. The great trap: it is the rate.
+- **(B)** constant. **(D)** no.
+
+```remember
+**ẋ = −ax: e^(−at), τ = 1/a.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2005-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16242,14 +18266,23 @@ $$\frac{dy}{dx} = 2x - y, \qquad y(0) = 1$$
 $$\frac{d^2x}{dt^2} = -9x,$$
 
 with initial conditions $x(0) = 1$ and $\left.\dfrac{dx}{dt}\right|_{t=0} = 1$, is
-', '**Idea:** $x'''' + 9x = 0$ has roots $\pm 3i$, so $x = C_1\cos 3t + C_2\sin 3t$. See *Linear equations with constant coefficients → Worked example 5*.
+', '**Answer: (C) $\frac13\sin 3t + \cos 3t$.**
 
-**Steps:**
-- $x(0) = C_1 = 1$.
-- $x''(0) = 3C_2 = 1$, so $C_2 = \tfrac13$.
-- $x = \cos 3t + \tfrac13\sin 3t$. **(C)**.
+### The idea
+A free swing with ω = 3.
 
-**Trap:** (B) and (D) also start at 1, but contain terms ($\tfrac23$, $t$) that do not solve $x'''' = -9x$. Official key: C.
+### This question
+Start 1 ✓; slope $\tfrac13\cdot3 = 1$ ✓. Option **(C)**.
+
+### Why not the others
+- **(D)**, **(B)** the right start, but t or ⅔ do not swing. The great trap.
+- **(A)** no.
+
+```remember
+**The slope brings a factor 3: so ⅓.**
+```
+
+*Official key: C.*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2014-s1-q3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The solution for the differential equation $$\frac{d^2x}{dt^2} = -9x,$$ with initial conditions $x(0) = 1$ and $\left.\dfrac{dx}{dt}\right|{t=0} = 1$, is'), stem_md = 'The solution for the differential equation
@@ -16257,14 +18290,23 @@ with initial conditions $x(0) = 1$ and $\left.\dfrac{dx}{dt}\right|_{t=0} = 1$, 
 $$\frac{d^2x}{dt^2} = -9x,$$
 
 with initial conditions $x(0) = 1$ and $\left.\dfrac{dx}{dt}\right|_{t=0} = 1$, is
-', solution_md = '**Idea:** $x'''' + 9x = 0$ has roots $\pm 3i$, so $x = C_1\cos 3t + C_2\sin 3t$. See *Linear equations with constant coefficients → Worked example 5*.
+', solution_md = '**Answer: (C) $\frac13\sin 3t + \cos 3t$.**
 
-**Steps:**
-- $x(0) = C_1 = 1$.
-- $x''(0) = 3C_2 = 1$, so $C_2 = \tfrac13$.
-- $x = \cos 3t + \tfrac13\sin 3t$. **(C)**.
+### The idea
+A free swing with ω = 3.
 
-**Trap:** (B) and (D) also start at 1, but contain terms ($\tfrac23$, $t$) that do not solve $x'''' = -9x$. Official key: C.
+### This question
+Start 1 ✓; slope $\tfrac13\cdot3 = 1$ ✓. Option **(C)**.
+
+### Why not the others
+- **(D)**, **(B)** the right start, but t or ⅔ do not swing. The great trap.
+- **(A)** no.
+
+```remember
+**The slope brings a factor 3: so ⅓.**
+```
+
+*Official key: C.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s1-q3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16290,25 +18332,39 @@ with initial conditions $x(0) = 1$ and $\left.\dfrac{dx}{dt}\right|_{t=0} = 1$, 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'For the differential equation $\dfrac{d^2x}{dt^2} + 6\dfrac{dx}{dt} + 8x = 0$ with initial conditions $x(0) = 1$ and $\left.\dfrac{dx}{dt}\right|{t=0} = 0$,...', 'For the differential equation $\dfrac{d^2x}{dt^2} + 6\dfrac{dx}{dt} + 8x = 0$ with initial conditions $x(0) = 1$ and $\left.\dfrac{dx}{dt}\right|_{t=0} = 0$, the solution is
-', '**Idea:** two real roots. See *Linear equations with constant coefficients → Worked example 2*.
+', '**Answer: (B) $x(t) = 2e^{-2t} - e^{-4t}$.**
 
-**Steps:**
-- $m^2 + 6m + 8 = 0$, so $m = -2, -4$, and only (B) and (D) have these exponents.
-- $x = C_1e^{-2t} + C_2e^{-4t}$: $C_1 + C_2 = 1$ and $-2C_1 - 4C_2 = 0$.
-- $C_1 = 2$, $C_2 = -1$: $x = 2e^{-2t} - e^{-4t}$. **(B)**.
+### The idea
+$m^2+6m+8 = 0$: −2 and −4. Only two options have these.
 
-**Trap:** (D) has the right exponents but $x(0) = 3$. Check $x(0)$ in every option.
+### This question
+Slope at 0: (B): $-4+4 = 0$ ✓. Option **(B)**.
+
+### Why not the others
+- **(D)** starts at 3. The great trap.
+- **(A)**, **(C)** −6: no root.
+
+```remember
+**First roots, then start values.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the differential equation $\dfrac{d^2x}{dt^2} + 6\dfrac{dx}{dt} + 8x = 0$ with initial conditions $x(0) = 1$ and $\left.\dfrac{dx}{dt}\right|{t=0} = 0$,...'), stem_md = 'For the differential equation $\dfrac{d^2x}{dt^2} + 6\dfrac{dx}{dt} + 8x = 0$ with initial conditions $x(0) = 1$ and $\left.\dfrac{dx}{dt}\right|_{t=0} = 0$, the solution is
-', solution_md = '**Idea:** two real roots. See *Linear equations with constant coefficients → Worked example 2*.
+', solution_md = '**Answer: (B) $x(t) = 2e^{-2t} - e^{-4t}$.**
 
-**Steps:**
-- $m^2 + 6m + 8 = 0$, so $m = -2, -4$, and only (B) and (D) have these exponents.
-- $x = C_1e^{-2t} + C_2e^{-4t}$: $C_1 + C_2 = 1$ and $-2C_1 - 4C_2 = 0$.
-- $C_1 = 2$, $C_2 = -1$: $x = 2e^{-2t} - e^{-4t}$. **(B)**.
+### The idea
+$m^2+6m+8 = 0$: −2 and −4. Only two options have these.
 
-**Trap:** (D) has the right exponents but $x(0) = 3$. Check $x(0)$ in every option.
+### This question
+Slope at 0: (B): $-4+4 = 0$ ✓. Option **(B)**.
+
+### Why not the others
+- **(D)** starts at 3. The great trap.
+- **(A)**, **(C)** −6: no root.
+
+```remember
+**First roots, then start values.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '29', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16334,25 +18390,43 @@ with initial conditions $x(0) = 1$ and $\left.\dfrac{dx}{dt}\right|_{t=0} = 1$, 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A solution of the ordinary differential equation $\dfrac{d^2y}{dt^2} + 5\dfrac{dy}{dt} + 6y = 0$ is such that $y(0) = 2$ and $y(1) = -\dfrac{1 - 3e}{e^3}$....', 'A solution of the ordinary differential equation $\dfrac{d^2y}{dt^2} + 5\dfrac{dy}{dt} + 6y = 0$ is such that $y(0) = 2$ and $y(1) = -\dfrac{1 - 3e}{e^3}$. The value of $\dfrac{dy}{dt}(0)$ is __________.
-', '**Idea:** find $C_1, C_2$ from the two given values, then differentiate. See *Linear equations with constant coefficients → Worked example 4*.
+', '**Answer: (A) -3.**
 
-**Steps:**
-- $m^2 + 5m + 6 = 0$, so $m = -2, -3$: $y = C_1e^{-2t} + C_2e^{-3t}$.
-- $y(1) = -\dfrac{1 - 3e}{e^3} = \dfrac{3e - 1}{e^3} = 3e^{-2} - e^{-3}$, which matches $C_1 = 3$, $C_2 = -1$. And $C_1 + C_2 = 2 = y(0)$.
-- $y''(0) = -2C_1 - 3C_2 = -6 + 3 = -3$.
+### The idea
+Read the given value apart: $\dfrac{3e-1}{e^3} = 3e^{-2}-e^{-3}$.
 
-**Trap:** split the given $y(1)$ into $e^{-2}$ and $e^{-3}$ parts; then the constants can be read off. Official key: −3.
+### This question
+So $y = 3e^{-2t}-e^{-3t}$ (start 2 ✓). Slope: $-6+3 = -3$. Option **(A)**.
+
+### Why not the others
+- **(B)** the sign. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Odd-looking values hide the constants.**
+```
+
+*Official key: −3.*
 ', 'READY', 'NAT', -3, -3, 2, 'OFFICIAL_KEY', 'gate-2015-s1-q37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A solution of the ordinary differential equation $\dfrac{d^2y}{dt^2} + 5\dfrac{dy}{dt} + 6y = 0$ is such that $y(0) = 2$ and $y(1) = -\dfrac{1 - 3e}{e^3}$....'), stem_md = 'A solution of the ordinary differential equation $\dfrac{d^2y}{dt^2} + 5\dfrac{dy}{dt} + 6y = 0$ is such that $y(0) = 2$ and $y(1) = -\dfrac{1 - 3e}{e^3}$. The value of $\dfrac{dy}{dt}(0)$ is __________.
-', solution_md = '**Idea:** find $C_1, C_2$ from the two given values, then differentiate. See *Linear equations with constant coefficients → Worked example 4*.
+', solution_md = '**Answer: (A) -3.**
 
-**Steps:**
-- $m^2 + 5m + 6 = 0$, so $m = -2, -3$: $y = C_1e^{-2t} + C_2e^{-3t}$.
-- $y(1) = -\dfrac{1 - 3e}{e^3} = \dfrac{3e - 1}{e^3} = 3e^{-2} - e^{-3}$, which matches $C_1 = 3$, $C_2 = -1$. And $C_1 + C_2 = 2 = y(0)$.
-- $y''(0) = -2C_1 - 3C_2 = -6 + 3 = -3$.
+### The idea
+Read the given value apart: $\dfrac{3e-1}{e^3} = 3e^{-2}-e^{-3}$.
 
-**Trap:** split the given $y(1)$ into $e^{-2}$ and $e^{-3}$ parts; then the constants can be read off. Official key: −3.
+### This question
+So $y = 3e^{-2t}-e^{-3t}$ (start 2 ✓). Slope: $-6+3 = -3$. Option **(A)**.
+
+### Why not the others
+- **(B)** the sign. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Odd-looking values hide the constants.**
+```
+
+*Official key: −3.*
 ', status = 'READY', answer_type = 'NAT', nat_min = -3, nat_max = -3, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q37', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16378,25 +18452,43 @@ with initial conditions $x(0) = 1$ and $\left.\dfrac{dx}{dt}\right|_{t=0} = 1$, 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A function $y(t)$, such that $y(0) = 1$ and $y(1) = 3e^{-1}$, is a solution of the differential equation $\dfrac{d^2y}{dt^2} + 2\dfrac{dy}{dt} + y = 0$....', 'A function $y(t)$, such that $y(0) = 1$ and $y(1) = 3e^{-1}$, is a solution of the differential equation $\dfrac{d^2y}{dt^2} + 2\dfrac{dy}{dt} + y = 0$. Then $y(2)$ is
-', '**Idea:** repeated root $-1$, so $y = (C_1 + C_2t)e^{-t}$. See *Linear equations with constant coefficients → Worked example 4*.
+', '**Answer: (B) $5e^{-2}$.**
 
-**Steps:**
-- $y(0) = C_1 = 1$.
-- $y(1) = (1 + C_2)e^{-1} = 3e^{-1}$, so $C_2 = 2$.
-- $y = (1 + 2t)e^{-t}$ and $y(2) = 5e^{-2}$. **(B)**.
+### The idea
+Double root: $(1+Ct)e^{-t}$.
 
-**Trap:** at $t = 2$ the factor is $e^{-2}$, which rules out (A) and (C) at once. Official key: B.
+### This question
+$1+C = 3$: C = 2. $y(2) = 5e^{-2}$. Option **(B)**.
+
+### Why not the others
+- **(A)** $e^{-1}$ at t = 2. The great trap.
+- **(C)**, **(D)** 7: no.
+
+```remember
+**1, 3, 5: rises by 2 each second.**
+```
+
+*Official key: B.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s1-q4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A function $y(t)$, such that $y(0) = 1$ and $y(1) = 3e^{-1}$, is a solution of the differential equation $\dfrac{d^2y}{dt^2} + 2\dfrac{dy}{dt} + y = 0$....'), stem_md = 'A function $y(t)$, such that $y(0) = 1$ and $y(1) = 3e^{-1}$, is a solution of the differential equation $\dfrac{d^2y}{dt^2} + 2\dfrac{dy}{dt} + y = 0$. Then $y(2)$ is
-', solution_md = '**Idea:** repeated root $-1$, so $y = (C_1 + C_2t)e^{-t}$. See *Linear equations with constant coefficients → Worked example 4*.
+', solution_md = '**Answer: (B) $5e^{-2}$.**
 
-**Steps:**
-- $y(0) = C_1 = 1$.
-- $y(1) = (1 + C_2)e^{-1} = 3e^{-1}$, so $C_2 = 2$.
-- $y = (1 + 2t)e^{-t}$ and $y(2) = 5e^{-2}$. **(B)**.
+### The idea
+Double root: $(1+Ct)e^{-t}$.
 
-**Trap:** at $t = 2$ the factor is $e^{-2}$, which rules out (A) and (C) at once. Official key: B.
+### This question
+$1+C = 3$: C = 2. $y(2) = 5e^{-2}$. Option **(B)**.
+
+### Why not the others
+- **(A)** $e^{-1}$ at t = 2. The great trap.
+- **(C)**, **(D)** 7: no.
+
+```remember
+**1, 3, 5: rises by 2 each second.**
+```
+
+*Official key: B.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16422,25 +18514,41 @@ with initial conditions $x(0) = 1$ and $\left.\dfrac{dx}{dt}\right|_{t=0} = 1$, 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The solution of the differential equation, for $t 0$, $y''''(t) + 2y''(t) + y(t) = 0$ with initial conditions $y(0) = 0$ and $y''(0) = 1$, is ($u(t)$ denotes...', 'The solution of the differential equation, for $t > 0$, $y''''(t) + 2y''(t) + y(t) = 0$ with initial conditions $y(0) = 0$ and $y''(0) = 1$, is ($u(t)$ denotes the unit step function),
-', '**Idea:** repeated root $-1$: $y = (C_1 + C_2t)e^{-t}$. See *Linear equations with constant coefficients → Worked example 3*.
+', '**Answer: (A) $te^{-t}u(t)$.**
 
-**Steps:**
-- $y(0) = C_1 = 0$.
-- $y''(0) = C_2 + (-1)C_1 = C_2 = 1$.
-- $y = te^{-t}$ for $t > 0$. **(A)**.
+### The idea
+Double root −1, starts at 0.
 
-**Trap:** only (A) starts at 0; (B) and (D) start at 1 and (C) at $-1$. Official key: A.
+### This question
+Only (A) starts at 0. Slope 1 ✓.
+
+### Why not the others
+**(B)**, **(D)** start at 1, **(C)** at −1. The great trap is to solve it all.
+
+```remember
+**This is the impulse answer of a critically damped system.**
+```
+
+*Official key: A.*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2016-s2-q8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The solution of the differential equation, for $t 0$, $y''''(t) + 2y''(t) + y(t) = 0$ with initial conditions $y(0) = 0$ and $y''(0) = 1$, is ($u(t)$ denotes...'), stem_md = 'The solution of the differential equation, for $t > 0$, $y''''(t) + 2y''(t) + y(t) = 0$ with initial conditions $y(0) = 0$ and $y''(0) = 1$, is ($u(t)$ denotes the unit step function),
-', solution_md = '**Idea:** repeated root $-1$: $y = (C_1 + C_2t)e^{-t}$. See *Linear equations with constant coefficients → Worked example 3*.
+', solution_md = '**Answer: (A) $te^{-t}u(t)$.**
 
-**Steps:**
-- $y(0) = C_1 = 0$.
-- $y''(0) = C_2 + (-1)C_1 = C_2 = 1$.
-- $y = te^{-t}$ for $t > 0$. **(A)**.
+### The idea
+Double root −1, starts at 0.
 
-**Trap:** only (A) starts at 0; (B) and (D) start at 1 and (C) at $-1$. Official key: A.
+### This question
+Only (A) starts at 0. Slope 1 ✓.
+
+### Why not the others
+**(B)**, **(D)** start at 1, **(C)** at −1. The great trap is to solve it all.
+
+```remember
+**This is the impulse answer of a critically damped system.**
+```
+
+*Official key: A.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16466,25 +18574,43 @@ with initial conditions $x(0) = 1$ and $\left.\dfrac{dx}{dt}\right|_{t=0} = 1$, 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Let $y(x)$ be the solution of the differential equation $\dfrac{d^2y}{dx^2} - 4\dfrac{dy}{dx} + 4y = 0$ with initial conditions $y(0) = 0$ and...', 'Let $y(x)$ be the solution of the differential equation $\dfrac{d^2y}{dx^2} - 4\dfrac{dy}{dx} + 4y = 0$ with initial conditions $y(0) = 0$ and $\left.\dfrac{dy}{dx}\right|_{x=0} = 1$. Then the value of $y(1)$ is __________.
-', '**Idea:** repeated root $+2$: $y = (C_1 + C_2x)e^{2x}$. See *Linear equations with constant coefficients → Worked example 3*.
+', '**Answer: (A) 7.39.**
 
-**Steps:**
-- $y(0) = C_1 = 0$, so $y = C_2x\,e^{2x}$.
-- $y''(0) = C_2 + 2C_1 = C_2 = 1$.
-- $y = x\,e^{2x}$, so $y(1) = e^2 \approx 7.39$.
+### The idea
+Double root **+2**: $Cxe^{2x}$.
 
-**Trap:** the root is $+2$ here (note $-4y''$). 3.69 comes from writing $y''(0) = 2C_2$; 0 forgets the $C_2x$ term. Official key: 7.0 to 7.5.
+### This question
+C = 1: $e^2 = 7.39$. Option **(A)**.
+
+### Why not the others
+- **(B) 3.69** C = ½. The great trap.
+- **(C)** $e^1$. **(D)** no.
+
+```remember
+**−4y′: the root is positive.**
+```
+
+*Official key: 7.0 to 7.5.*
 ', 'READY', 'NAT', 7.0, 7.5, 2, 'OFFICIAL_KEY', 'gate2016-s2-q30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $y(x)$ be the solution of the differential equation $\dfrac{d^2y}{dx^2} - 4\dfrac{dy}{dx} + 4y = 0$ with initial conditions $y(0) = 0$ and...'), stem_md = 'Let $y(x)$ be the solution of the differential equation $\dfrac{d^2y}{dx^2} - 4\dfrac{dy}{dx} + 4y = 0$ with initial conditions $y(0) = 0$ and $\left.\dfrac{dy}{dx}\right|_{x=0} = 1$. Then the value of $y(1)$ is __________.
-', solution_md = '**Idea:** repeated root $+2$: $y = (C_1 + C_2x)e^{2x}$. See *Linear equations with constant coefficients → Worked example 3*.
+', solution_md = '**Answer: (A) 7.39.**
 
-**Steps:**
-- $y(0) = C_1 = 0$, so $y = C_2x\,e^{2x}$.
-- $y''(0) = C_2 + 2C_1 = C_2 = 1$.
-- $y = x\,e^{2x}$, so $y(1) = e^2 \approx 7.39$.
+### The idea
+Double root **+2**: $Cxe^{2x}$.
 
-**Trap:** the root is $+2$ here (note $-4y''$). 3.69 comes from writing $y''(0) = 2C_2$; 0 forgets the $C_2x$ term. Official key: 7.0 to 7.5.
+### This question
+C = 1: $e^2 = 7.39$. Option **(A)**.
+
+### Why not the others
+- **(B) 3.69** C = ½. The great trap.
+- **(C)** $e^1$. **(D)** no.
+
+```remember
+**−4y′: the root is positive.**
+```
+
+*Official key: 7.0 to 7.5.*
 ', status = 'READY', answer_type = 'NAT', nat_min = 7.0, nat_max = 7.5, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q30', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16518,14 +18644,21 @@ with initial conditions
 $$y(0) = 1, \qquad \left.\frac{dy}{dx}\right|_{x=0} = 1$$
 
 The solution is given by
-', '**Idea:** complex roots $\alpha \pm i\beta$, and $y''(0) = \alpha C_1 + \beta C_2$. See *Linear equations with constant coefficients → Worked example 6*.
+', '**Answer: (A) with $+\sqrt3\sin\left(\frac{\sqrt3 x}{2}\right)$.**
 
-**Steps:**
-- $m^2 + m + 1 = 0$: $m = -\tfrac12 \pm i\tfrac{\sqrt3}{2}$, so $y = e^{-x/2}\big(C_1\cos\tfrac{\sqrt3 x}{2} + C_2\sin\tfrac{\sqrt3 x}{2}\big)$.
-- $y(0) = C_1 = 1$ (all four options pass this).
-- $y''(0) = -\tfrac12 + \tfrac{\sqrt3}{2}C_2 = 1$, so $C_2 = \tfrac{3}{\sqrt3} = \sqrt3$. **(A)**.
+### The idea
+All options start at 1. So only the slope decides.
 
-**Trap:** (B) is the answer for $y''(0) = 0$; forgetting the $-\tfrac12$ from the decay gives $C_2 = \tfrac{2}{\sqrt3}$, which is not an option.
+### This question
+$-\tfrac12+\tfrac{\sqrt3}2C = 1$: $C = \sqrt3$. Option **(A)**.
+
+### Why not the others
+- **(B)** $\tfrac1{\sqrt3}$: slope 0. The great trap: it forgets that the 1 has to be reached from −½.
+- **(C)**, **(D)** minus.
+
+```remember
+**The e-part has a slope of its own: −½.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2026-50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the second-order differential equation $$\frac{d^2y}{dx^2} + \frac{dy}{dx} + y = 0$$ with initial conditions $$y(0) = 1, \qquad...'), stem_md = 'Consider the second-order differential equation
@@ -16537,14 +18670,21 @@ with initial conditions
 $$y(0) = 1, \qquad \left.\frac{dy}{dx}\right|_{x=0} = 1$$
 
 The solution is given by
-', solution_md = '**Idea:** complex roots $\alpha \pm i\beta$, and $y''(0) = \alpha C_1 + \beta C_2$. See *Linear equations with constant coefficients → Worked example 6*.
+', solution_md = '**Answer: (A) with $+\sqrt3\sin\left(\frac{\sqrt3 x}{2}\right)$.**
 
-**Steps:**
-- $m^2 + m + 1 = 0$: $m = -\tfrac12 \pm i\tfrac{\sqrt3}{2}$, so $y = e^{-x/2}\big(C_1\cos\tfrac{\sqrt3 x}{2} + C_2\sin\tfrac{\sqrt3 x}{2}\big)$.
-- $y(0) = C_1 = 1$ (all four options pass this).
-- $y''(0) = -\tfrac12 + \tfrac{\sqrt3}{2}C_2 = 1$, so $C_2 = \tfrac{3}{\sqrt3} = \sqrt3$. **(A)**.
+### The idea
+All options start at 1. So only the slope decides.
 
-**Trap:** (B) is the answer for $y''(0) = 0$; forgetting the $-\tfrac12$ from the decay gives $C_2 = \tfrac{2}{\sqrt3}$, which is not an option.
+### This question
+$-\tfrac12+\tfrac{\sqrt3}2C = 1$: $C = \sqrt3$. Option **(A)**.
+
+### Why not the others
+- **(B)** $\tfrac1{\sqrt3}$: slope 0. The great trap: it forgets that the 1 has to be reached from −½.
+- **(C)**, **(D)** minus.
+
+```remember
+**The e-part has a slope of its own: −½.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '50', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16574,14 +18714,23 @@ The solution is given by
 $$\frac{d^2y(t)}{dt^2} + 2\frac{dy(t)}{dt} + y(t) = \delta(t) \text{ with } y(t)\big|_{t=0^-} = -2 \text{ and } \left.\frac{dy}{dt}\right|_{t=0^-} = 0.$$
 
 The numerical value of $\left.\dfrac{dy}{dt}\right|_{t=0^+}$ is
-', '**Idea:** an impulse makes $y''$ jump by 1 when the coefficient of $y''''$ is 1. See *Non-homogeneous equations and the particular integral → Worked example 7*.
+', '**Answer: (D) 1.**
 
-**Steps:**
-- Integrate both sides from $0^-$ to $0^+$. $y$ and $y''$ stay finite, so their integrals over zero width vanish.
-- Left: $y''(0^+) - y''(0^-)$. Right: $\int \delta = 1$.
-- $y''(0^+) = 0 + 1 = 1$. **(D)**.
+### The idea
+An impulse is a hammer blow: position stays, speed jumps by 1.
 
-**Trap:** $y(0^-) = -2$ does not matter for this question; it would matter for $y''''(0^+)$. Official key: D.
+### This question
+$0+1 = 1$. Option **(D)**.
+
+### Why not the others
+- **(A) −2** the position. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**δ on the right: the highest slope but one jumps.**
+```
+
+*Official key: D.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2012-39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the differential equation $$\frac{d^2y(t)}{dt^2} + 2\frac{dy(t)}{dt} + y(t) = \delta(t) \text{ with } y(t)\big|{t=0^-} = -2 \text{ and }...'), stem_md = 'Consider the differential equation
@@ -16589,14 +18738,23 @@ The numerical value of $\left.\dfrac{dy}{dt}\right|_{t=0^+}$ is
 $$\frac{d^2y(t)}{dt^2} + 2\frac{dy(t)}{dt} + y(t) = \delta(t) \text{ with } y(t)\big|_{t=0^-} = -2 \text{ and } \left.\frac{dy}{dt}\right|_{t=0^-} = 0.$$
 
 The numerical value of $\left.\dfrac{dy}{dt}\right|_{t=0^+}$ is
-', solution_md = '**Idea:** an impulse makes $y''$ jump by 1 when the coefficient of $y''''$ is 1. See *Non-homogeneous equations and the particular integral → Worked example 7*.
+', solution_md = '**Answer: (D) 1.**
 
-**Steps:**
-- Integrate both sides from $0^-$ to $0^+$. $y$ and $y''$ stay finite, so their integrals over zero width vanish.
-- Left: $y''(0^+) - y''(0^-)$. Right: $\int \delta = 1$.
-- $y''(0^+) = 0 + 1 = 1$. **(D)**.
+### The idea
+An impulse is a hammer blow: position stays, speed jumps by 1.
 
-**Trap:** $y(0^-) = -2$ does not matter for this question; it would matter for $y''''(0^+)$. Official key: D.
+### This question
+$0+1 = 1$. Option **(D)**.
+
+### Why not the others
+- **(A) −2** the position. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**δ on the right: the highest slope but one jumps.**
+```
+
+*Official key: D.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '39', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16622,25 +18780,43 @@ The numerical value of $\left.\dfrac{dy}{dt}\right|_{t=0^+}$ is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Consider the differential equation $x^2\dfrac{d^2y}{dx^2} + x\dfrac{dy}{dx} - y = 0$. Which of the following is a solution to this differential equation for...', 'Consider the differential equation $x^2\dfrac{d^2y}{dx^2} + x\dfrac{dy}{dx} - y = 0$. Which of the following is a solution to this differential equation for $x > 0$?
-', '**Idea:** a Cauchy-Euler equation; try $y = x^m$. See *Cauchy-Euler equations → Worked example 1*.
+', '**Answer: (C) $1/x$.**
 
-**Steps:**
-- $m(m - 1) + m - 1 = m^2 - 1 = 0$, so $m = 1$ or $-1$.
-- Solutions: $x$ and $x^{-1} = 1/x$. Only $1/x$ is offered. **(C)**.
-- Check: $y = x^{-1}$, $y'' = -x^{-2}$, $y'''' = 2x^{-3}$: $2x^{-1} - x^{-1} - x^{-1} = 0$.
+### The idea
+Try $x^m$: $m^2 = 1$.
 
-**Trap:** $x^2$ gives $2x^2 + 2x^2 - x^2 = 3x^2 \ne 0$. Official key: C.
+### This question
+m = 1 or −1. Option **(C)**.
+
+### Why not the others
+- **(B)** $m = 2$: $3x^2$ is left. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**x²y″, xy′, y: try a power.**
+```
+
+*Official key: C.*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2014-s2-q5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the differential equation $x^2\dfrac{d^2y}{dx^2} + x\dfrac{dy}{dx} - y = 0$. Which of the following is a solution to this differential equation for...'), stem_md = 'Consider the differential equation $x^2\dfrac{d^2y}{dx^2} + x\dfrac{dy}{dx} - y = 0$. Which of the following is a solution to this differential equation for $x > 0$?
-', solution_md = '**Idea:** a Cauchy-Euler equation; try $y = x^m$. See *Cauchy-Euler equations → Worked example 1*.
+', solution_md = '**Answer: (C) $1/x$.**
 
-**Steps:**
-- $m(m - 1) + m - 1 = m^2 - 1 = 0$, so $m = 1$ or $-1$.
-- Solutions: $x$ and $x^{-1} = 1/x$. Only $1/x$ is offered. **(C)**.
-- Check: $y = x^{-1}$, $y'' = -x^{-2}$, $y'''' = 2x^{-3}$: $2x^{-1} - x^{-1} - x^{-1} = 0$.
+### The idea
+Try $x^m$: $m^2 = 1$.
 
-**Trap:** $x^2$ gives $2x^2 + 2x^2 - x^2 = 3x^2 \ne 0$. Official key: C.
+### This question
+m = 1 or −1. Option **(C)**.
+
+### Why not the others
+- **(B)** $m = 2$: $3x^2$ is left. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**x²y″, xy′, y: try a power.**
+```
+
+*Official key: C.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-q5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16670,11 +18846,23 @@ The numerical value of $\left.\dfrac{dy}{dt}\right|_{t=0^+}$ is
 $$\frac{\partial^2 u}{\partial t^2} - c^2\left(\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}\right) = 0; \text{ where } c \ne 0$$
 
 is known as
-', '**Idea:** count the time derivatives. See *Partial differential equations → Worked example 1*.
+', '**Answer: (B) wave equation.**
 
-**Steps:** it reads $u_{tt} = c^2(u_{xx} + u_{yy})$: a **second** derivative in time equal to $c^2\nabla^2u$. That is the wave equation. **(B)**.
+### The idea
+Count the slopes in time: two: it swings: a wave.
 
-**Trap:** the heat equation has only $\dfrac{\partial u}{\partial t}$; Laplace and Poisson have no time derivative at all. Official key: B.
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A)** heat: only one. The great trap.
+- **(D)** none, right side 0. **(C)** none, right side given.
+
+```remember
+**2: wave. 1: heat. 0: Laplace.**
+```
+
+*Official key: B.*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2019-3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The partial differential equation $$\frac{\partial^2 u}{\partial t^2} - c^2\left(\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial...'), stem_md = 'The partial differential equation
@@ -16682,11 +18870,23 @@ is known as
 $$\frac{\partial^2 u}{\partial t^2} - c^2\left(\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}\right) = 0; \text{ where } c \ne 0$$
 
 is known as
-', solution_md = '**Idea:** count the time derivatives. See *Partial differential equations → Worked example 1*.
+', solution_md = '**Answer: (B) wave equation.**
 
-**Steps:** it reads $u_{tt} = c^2(u_{xx} + u_{yy})$: a **second** derivative in time equal to $c^2\nabla^2u$. That is the wave equation. **(B)**.
+### The idea
+Count the slopes in time: two: it swings: a wave.
 
-**Trap:** the heat equation has only $\dfrac{\partial u}{\partial t}$; Laplace and Poisson have no time derivative at all. Official key: B.
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A)** heat: only one. The great trap.
+- **(D)** none, right side 0. **(C)** none, right side given.
+
+```remember
+**2: wave. 1: heat. 0: Laplace.**
+```
+
+*Official key: B.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2019-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16786,25 +18986,43 @@ Which function stays like itself when you derive it? $e^{mx}$: each derivative o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If a continuous function $f(x)$ does not have a root in the interval $[a, b]$, then which one of the following statements is TRUE?', 'If a continuous function $f(x)$ does not have a root in the interval $[a, b]$, then which one of the following statements is TRUE?
-', '**Idea:** a continuous curve with no root never crosses zero, so it keeps one sign. See *Roots of equations and the bisection method → Worked example 2*.
+', '**Answer: (C) $f(a)\cdot f(b) > 0$.**
 
-**Steps:**
-- No root in $[a, b]$, so $f(x) \ne 0$ at every point, the ends included. That rules out (A).
-- If $f(a)$ and $f(b)$ had opposite signs, the curve would have to cross zero in between. So they have the **same** sign.
-- Same sign means $f(a)\cdot f(b) > 0$ (and $f(a)/f(b) > 0$, so (D) is false too). Answer **(C)**.
+### The idea
+No zero: it never crosses. Both ends on the same side.
 
-**Trap:** (B) is the test for a root being **inside** the interval. Official key: C.
+### This question
+Same sign: product positive. Option **(C)**.
+
+### Why not the others
+- **(B)** then there would be a root. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**The other way round it does not hold: same signs can hide two roots.**
+```
+
+*Official key: C.*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2015-s1-q12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If a continuous function $f(x)$ does not have a root in the interval $[a, b]$, then which one of the following statements is TRUE?'), stem_md = 'If a continuous function $f(x)$ does not have a root in the interval $[a, b]$, then which one of the following statements is TRUE?
-', solution_md = '**Idea:** a continuous curve with no root never crosses zero, so it keeps one sign. See *Roots of equations and the bisection method → Worked example 2*.
+', solution_md = '**Answer: (C) $f(a)\cdot f(b) > 0$.**
 
-**Steps:**
-- No root in $[a, b]$, so $f(x) \ne 0$ at every point, the ends included. That rules out (A).
-- If $f(a)$ and $f(b)$ had opposite signs, the curve would have to cross zero in between. So they have the **same** sign.
-- Same sign means $f(a)\cdot f(b) > 0$ (and $f(a)/f(b) > 0$, so (D) is false too). Answer **(C)**.
+### The idea
+No zero: it never crosses. Both ends on the same side.
 
-**Trap:** (B) is the test for a root being **inside** the interval. Official key: C.
+### This question
+Same sign: product positive. Option **(C)**.
+
+### Why not the others
+- **(B)** then there would be a root. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**The other way round it does not hold: same signs can hide two roots.**
+```
+
+*Official key: C.*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-q12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16830,25 +19048,43 @@ Which function stays like itself when you derive it? $e^{mx}$: each derivative o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Only one of the real roots of $f(x) = x^6 - x - 1$ lies in the interval $1 \le x \le 2$ and bisection method is used to find its value. For achieving an...', 'Only one of the real roots of $f(x) = x^6 - x - 1$ lies in the interval $1 \le x \le 2$ and bisection method is used to find its value. For achieving an accuracy of $0.001$, the required minimum number of iterations is __________.
-', '**Idea:** each bisection step halves the bracket. See *Roots of equations and the bisection method → Worked example 4*.
+', '**Answer: (A) 10.**
 
-**Steps:**
-- Width $b - a = 2 - 1 = 1$. After $n$ steps the error is at most $\dfrac{1}{2^n}$.
-- Need $\dfrac{1}{2^n} \le 0.001$, that is $2^n \ge 1000$.
-- $2^9 = 512$ is not enough; $2^{10} = 1024$ is. So $n = 10$.
+### The idea
+Each step halves the interval.
 
-**Trap:** $\log_2 1000 = 9.97$; rounding down to 9 leaves the error at $0.002$. The function itself ($x^6 - x - 1$) does not matter for the count. Official key: 10 to 10.
+### This question
+$2^{10} = 1024 > 1000$. Option **(A)**.
+
+### Why not the others
+- **(B) 9** gives 1/512. The great trap: round up.
+- **(C)**, **(D)** no.
+
+```remember
+**10 halvings = a thousandth.**
+```
+
+*Official key: 10 to 10.*
 ', 'READY', 'NAT', 10, 10, 2, 'OFFICIAL_KEY', 'gate-2017_1-42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Only one of the real roots of $f(x) = x^6 - x - 1$ lies in the interval $1 \le x \le 2$ and bisection method is used to find its value. For achieving an...'), stem_md = 'Only one of the real roots of $f(x) = x^6 - x - 1$ lies in the interval $1 \le x \le 2$ and bisection method is used to find its value. For achieving an accuracy of $0.001$, the required minimum number of iterations is __________.
-', solution_md = '**Idea:** each bisection step halves the bracket. See *Roots of equations and the bisection method → Worked example 4*.
+', solution_md = '**Answer: (A) 10.**
 
-**Steps:**
-- Width $b - a = 2 - 1 = 1$. After $n$ steps the error is at most $\dfrac{1}{2^n}$.
-- Need $\dfrac{1}{2^n} \le 0.001$, that is $2^n \ge 1000$.
-- $2^9 = 512$ is not enough; $2^{10} = 1024$ is. So $n = 10$.
+### The idea
+Each step halves the interval.
 
-**Trap:** $\log_2 1000 = 9.97$; rounding down to 9 leaves the error at $0.002$. The function itself ($x^6 - x - 1$) does not matter for the count. Official key: 10 to 10.
+### This question
+$2^{10} = 1024 > 1000$. Option **(A)**.
+
+### Why not the others
+- **(B) 9** gives 1/512. The great trap: round up.
+- **(C)**, **(D)** no.
+
+```remember
+**10 halvings = a thousandth.**
+```
+
+*Official key: 10 to 10.*
 ', status = 'READY', answer_type = 'NAT', nat_min = 10, nat_max = 10, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017_1-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '42', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16875,28 +19111,40 @@ Which function stays like itself when you derive it? $e^{mx}$: each derivative o
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The number of positive real roots of the equation $s^3 - 2s + 2 = 0$ is . (The paper gave no options; these four are ours.)', 'The number of positive real roots of the equation $s^3 - 2s + 2 = 0$ is __________. (The paper gave no options; these
 four are ours.)
-', '**Idea:** Descartes'' rule gives the most it can be; the lowest point of the curve settles it.
+', '**Answer: (A) 0.**
 
-**Steps:**
-- Signs of the coefficients: $+, -, +$ (the $s^2$ term is 0). That is 2 sign changes, so there are 2 or 0 positive roots.
-- For $s > 0$ the curve $f(s) = s^3 - 2s + 2$ is lowest where $f''(s) = 3s^2 - 2 = 0$, at $s = \sqrt{2/3} \approx 0.816$.
-- $f(0.816) \approx 0.544 - 1.633 + 2 = 0.91 > 0$. The curve never comes down to zero for $s > 0$.
-- So there are **0** positive real roots. (The one real root is negative, near $s = -1.77$.)
+### The idea
+Look for the lowest point on the positive side.
 
-**Trap:** 2 sign changes does not mean 2 roots; it means 2 **or** 0.
+### This question
+Lowest at $\sqrt{2/3} = 0.82$: $0.54-1.63+2 = 0.91 > 0$. It never touches. Option **(A)**.
+
+### Why not the others
+- **(C) 2** Descartes: "two or none". The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Descartes gives the most, not the number.**
+```
 ', 'READY', 'NAT', 0, 0, 2, 'UNVERIFIED', 'gate-1994-4-9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The number of positive real roots of the equation $s^3 - 2s + 2 = 0$ is . (The paper gave no options; these four are ours.)'), stem_md = 'The number of positive real roots of the equation $s^3 - 2s + 2 = 0$ is __________. (The paper gave no options; these
 four are ours.)
-', solution_md = '**Idea:** Descartes'' rule gives the most it can be; the lowest point of the curve settles it.
+', solution_md = '**Answer: (A) 0.**
 
-**Steps:**
-- Signs of the coefficients: $+, -, +$ (the $s^2$ term is 0). That is 2 sign changes, so there are 2 or 0 positive roots.
-- For $s > 0$ the curve $f(s) = s^3 - 2s + 2$ is lowest where $f''(s) = 3s^2 - 2 = 0$, at $s = \sqrt{2/3} \approx 0.816$.
-- $f(0.816) \approx 0.544 - 1.633 + 2 = 0.91 > 0$. The curve never comes down to zero for $s > 0$.
-- So there are **0** positive real roots. (The one real root is negative, near $s = -1.77$.)
+### The idea
+Look for the lowest point on the positive side.
 
-**Trap:** 2 sign changes does not mean 2 roots; it means 2 **or** 0.
+### This question
+Lowest at $\sqrt{2/3} = 0.82$: $0.54-1.63+2 = 0.91 > 0$. It never touches. Option **(A)**.
+
+### Why not the others
+- **(C) 2** Descartes: "two or none". The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Descartes gives the most, not the number.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-1994-4-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '4.9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16922,25 +19170,39 @@ four are ours.)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Equation $e^x - 1 = 0$ is required to be solved using Newton''s method with an initial guess $x0 = -1$. Then, after one step of Newton''s method, estimate...', 'Equation $e^x - 1 = 0$ is required to be solved using Newton''s method with an initial guess $x_0 = -1$. Then, after one step of Newton''s method, estimate $x_1$ of the solution will be given by
-', '**Idea:** one use of $x_1 = x_0 - f(x_0)/f''(x_0)$. See *The Newton-Raphson method → Worked example 1*.
+', '**Answer: (A) $0.71828$.**
 
-**Steps:**
-- $f(x) = e^x - 1$, $f''(x) = e^x$.
-- $f(-1) = e^{-1} - 1 = -0.63212$, $f''(-1) = e^{-1} = 0.36788$.
-- $x_1 = -1 - \dfrac{-0.63212}{0.36788} = -1 + 1.71828 = e - 2 = 0.71828$. **(A)**.
+### The idea
+One step: $x-\dfrac{f}{f''}$.
 
-**Trap:** (B) is $e^{-1}$, the slope, not the new guess; (D) is the true root, which one step does not reach.
+### This question
+$-1-\dfrac{e^{-1}-1}{e^{-1}} = -1-1+e = 0.718$. Option **(A)**.
+
+### Why not the others
+- **(B) 0.368** $e^{-1}$. The great trap.
+- **(D)** the true root. **(C)** no.
+
+```remember
+**e − 2.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Equation $e^x - 1 = 0$ is required to be solved using Newton''s method with an initial guess $x0 = -1$. Then, after one step of Newton''s method, estimate...'), stem_md = 'Equation $e^x - 1 = 0$ is required to be solved using Newton''s method with an initial guess $x_0 = -1$. Then, after one step of Newton''s method, estimate $x_1$ of the solution will be given by
-', solution_md = '**Idea:** one use of $x_1 = x_0 - f(x_0)/f''(x_0)$. See *The Newton-Raphson method → Worked example 1*.
+', solution_md = '**Answer: (A) $0.71828$.**
 
-**Steps:**
-- $f(x) = e^x - 1$, $f''(x) = e^x$.
-- $f(-1) = e^{-1} - 1 = -0.63212$, $f''(-1) = e^{-1} = 0.36788$.
-- $x_1 = -1 - \dfrac{-0.63212}{0.36788} = -1 + 1.71828 = e - 2 = 0.71828$. **(A)**.
+### The idea
+One step: $x-\dfrac{f}{f''}$.
 
-**Trap:** (B) is $e^{-1}$, the slope, not the new guess; (D) is the true root, which one step does not reach.
+### This question
+$-1-\dfrac{e^{-1}-1}{e^{-1}} = -1-1+e = 0.718$. Option **(A)**.
+
+### Why not the others
+- **(B) 0.368** $e^{-1}$. The great trap.
+- **(D)** the true root. **(C)** no.
+
+```remember
+**e − 2.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '35', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16966,25 +19228,37 @@ four are ours.)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Let $x^2 - 117 = 0$. The iterative steps for the solution using Newton-Raphson''s method is given by', 'Let $x^2 - 117 = 0$. The iterative steps for the solution using Newton-Raphson''s method is given by
-', '**Idea:** this is the square-root formula. See *The Newton-Raphson method → Worked example 2*.
+', '**Answer: (A) $x_{k+1} = \dfrac12\left(x_k + \dfrac{117}{x_k}\right)$.**
 
-**Steps:**
-- $f(x) = x^2 - 117$, $f''(x) = 2x$.
-- $x_{k+1} = x_k - \dfrac{x_k^2 - 117}{2x_k} = \dfrac{2x_k^2 - x_k^2 + 117}{2x_k} = \dfrac{x_k^2 + 117}{2x_k}$.
-- That is $\dfrac12\left(x_k + \dfrac{117}{x_k}\right)$. **(A)**.
+### The idea
+Root of 117: take a guess, divide, take the mean of both.
 
-**Trap:** (B) drops the $2x_k$ in the bottom. Check (A) at the root: $x = \sqrt{117}$ gives $\tfrac12(\sqrt{117} + \sqrt{117}) = \sqrt{117}$, so the root stays put, as it must.
+### This question
+Option **(A)**.
+
+### Why not the others
+Test with the true root: it must stay. **(B)** gives 0, **(D)** 0, **(C)** changes. The great trap is (D): the right piece taken away.
+
+```remember
+**The old Babylonian way.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2009-39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $x^2 - 117 = 0$. The iterative steps for the solution using Newton-Raphson''s method is given by'), stem_md = 'Let $x^2 - 117 = 0$. The iterative steps for the solution using Newton-Raphson''s method is given by
-', solution_md = '**Idea:** this is the square-root formula. See *The Newton-Raphson method → Worked example 2*.
+', solution_md = '**Answer: (A) $x_{k+1} = \dfrac12\left(x_k + \dfrac{117}{x_k}\right)$.**
 
-**Steps:**
-- $f(x) = x^2 - 117$, $f''(x) = 2x$.
-- $x_{k+1} = x_k - \dfrac{x_k^2 - 117}{2x_k} = \dfrac{2x_k^2 - x_k^2 + 117}{2x_k} = \dfrac{x_k^2 + 117}{2x_k}$.
-- That is $\dfrac12\left(x_k + \dfrac{117}{x_k}\right)$. **(A)**.
+### The idea
+Root of 117: take a guess, divide, take the mean of both.
 
-**Trap:** (B) drops the $2x_k$ in the bottom. Check (A) at the root: $x = \sqrt{117}$ gives $\tfrac12(\sqrt{117} + \sqrt{117}) = \sqrt{117}$, so the root stays put, as it must.
+### This question
+Option **(A)**.
+
+### Why not the others
+Test with the true root: it must stay. **(B)** gives 0, **(D)** 0, **(C)** changes. The great trap is (D): the right piece taken away.
+
+```remember
+**The old Babylonian way.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2009-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '39', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17010,25 +19284,39 @@ four are ours.)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'When the Newton-Raphson method is applied to solve the equation $f(x) = x^3 + 2x - 1 = 0$, the solution at the end of the first iteration with the initial...', 'When the Newton-Raphson method is applied to solve the equation $f(x) = x^3 + 2x - 1 = 0$, the solution at the end of the first iteration with the initial guess value as $x_0 = 1.2$ is
-', '**Idea:** one Newton-Raphson step. See *The Newton-Raphson method → Worked example 1*.
+', '**Answer: (C) $0.705$.**
 
-**Steps:**
-- $f(1.2) = 1.728 + 2.4 - 1 = 3.128$.
-- $f''(x) = 3x^2 + 2$, so $f''(1.2) = 4.32 + 2 = 6.32$.
-- $x_1 = 1.2 - \dfrac{3.128}{6.32} = 1.2 - 0.495 = 0.705$. **(C)**.
+### The idea
+Value, slope, step.
 
-**Trap:** (B) $0.49$ is the correction $f/f''$, not the new guess; (D) $1.69$ adds it instead of subtracting.
+### This question
+$f = 3.128$; $f'' = 6.32$; $1.2-0.495 = 0.705$. Option **(C)**.
+
+### Why not the others
+- **(B) 0.49** only the step. **(D)** added. The great traps.
+- **(A)** no.
+
+```remember
+**New = old − value ÷ slope.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'When the Newton-Raphson method is applied to solve the equation $f(x) = x^3 + 2x - 1 = 0$, the solution at the end of the first iteration with the initial...'), stem_md = 'When the Newton-Raphson method is applied to solve the equation $f(x) = x^3 + 2x - 1 = 0$, the solution at the end of the first iteration with the initial guess value as $x_0 = 1.2$ is
-', solution_md = '**Idea:** one Newton-Raphson step. See *The Newton-Raphson method → Worked example 1*.
+', solution_md = '**Answer: (C) $0.705$.**
 
-**Steps:**
-- $f(1.2) = 1.728 + 2.4 - 1 = 3.128$.
-- $f''(x) = 3x^2 + 2$, so $f''(1.2) = 4.32 + 2 = 6.32$.
-- $x_1 = 1.2 - \dfrac{3.128}{6.32} = 1.2 - 0.495 = 0.705$. **(C)**.
+### The idea
+Value, slope, step.
 
-**Trap:** (B) $0.49$ is the correction $f/f''$, not the new guess; (D) $1.69$ adds it instead of subtracting.
+### This question
+$f = 3.128$; $f'' = 6.32$; $1.2-0.495 = 0.705$. Option **(C)**.
+
+### Why not the others
+- **(B) 0.49** only the step. **(D)** added. The great traps.
+- **(A)** no.
+
+```remember
+**New = old − value ÷ slope.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '47', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17054,27 +19342,43 @@ four are ours.)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The function $f(x) = e^x - 1$ is to be solved using Newton-Raphson method. If the initial value of $x0$ is taken as $1.0$, then the absolute error observed...', 'The function $f(x) = e^x - 1$ is to be solved using Newton-Raphson method. If the initial value of $x_0$ is taken as $1.0$, then the absolute error observed at 2nd iteration is __________.
-', '**Idea:** do two steps, then compare with the true root, which is $x = 0$. See *The Newton-Raphson method → Worked example 3*.
+', '**Answer: (A) 0.06.**
 
-**Steps:**
-- $x_{n+1} = x_n - \dfrac{e^{x_n} - 1}{e^{x_n}} = x_n - 1 + e^{-x_n}$.
-- $x_1 = 1 - 1 + e^{-1} = 0.3679$.
-- $x_2 = 0.3679 - 1 + e^{-0.3679} = 0.3679 - 1 + 0.6922 = 0.0601$.
-- True root $0$, so the absolute error is $|0.0601 - 0| \approx 0.06$.
+### The idea
+The true root is 0: so the error is the value itself. Step: $x-1+e^{-x}$.
 
-**Trap:** 0.37 is the error after the **first** iteration. Official key: 0.05 to 0.07.
+### This question
+1 → 0.368 → 0.060. Option **(A)**.
+
+### Why not the others
+- **(B) 0.37** after one step. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Near the root the error is about squared and halved.**
+```
+
+*Official key: 0.05 to 0.07.*
 ', 'READY', 'NAT', 0.05, 0.07, 2, 'OFFICIAL_KEY', 'gate-2014-s3-q28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The function $f(x) = e^x - 1$ is to be solved using Newton-Raphson method. If the initial value of $x0$ is taken as $1.0$, then the absolute error observed...'), stem_md = 'The function $f(x) = e^x - 1$ is to be solved using Newton-Raphson method. If the initial value of $x_0$ is taken as $1.0$, then the absolute error observed at 2nd iteration is __________.
-', solution_md = '**Idea:** do two steps, then compare with the true root, which is $x = 0$. See *The Newton-Raphson method → Worked example 3*.
+', solution_md = '**Answer: (A) 0.06.**
 
-**Steps:**
-- $x_{n+1} = x_n - \dfrac{e^{x_n} - 1}{e^{x_n}} = x_n - 1 + e^{-x_n}$.
-- $x_1 = 1 - 1 + e^{-1} = 0.3679$.
-- $x_2 = 0.3679 - 1 + e^{-0.3679} = 0.3679 - 1 + 0.6922 = 0.0601$.
-- True root $0$, so the absolute error is $|0.0601 - 0| \approx 0.06$.
+### The idea
+The true root is 0: so the error is the value itself. Step: $x-1+e^{-x}$.
 
-**Trap:** 0.37 is the error after the **first** iteration. Official key: 0.05 to 0.07.
+### This question
+1 → 0.368 → 0.060. Option **(A)**.
+
+### Why not the others
+- **(B) 0.37** after one step. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Near the root the error is about squared and halved.**
+```
+
+*Official key: 0.05 to 0.07.*
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.05, nat_max = 0.07, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s3-q28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q28', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17100,25 +19404,39 @@ four are ours.)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A differential equation $\dfrac{dx}{dt} = e^{-2t}u(t)$ has to be solved using trapezoidal rule of integration with a step size $h = 0.01$ s. Function $u(t)$...', 'A differential equation $\dfrac{dx}{dt} = e^{-2t}u(t)$ has to be solved using trapezoidal rule of integration with a step size $h = 0.01$ s. Function $u(t)$ indicates a unit step function. If $x(0^-) = 0$, then value of $x$ at $t = 0.01$ s will be given by:
-', '**Idea:** one trapezoidal step, $x(h) = x(0) + \dfrac h2\big[g(0) + g(h)\big]$. See *Numerical integration: trapezoidal and Simpson''s rules → Worked example 5*.
+', '**Answer: (C) $0.0099$.**
 
-**Steps:**
-- The step switches on at $t = 0$, so $g(0) = e^{0} = 1$ and $g(0.01) = e^{-0.02} = 0.9802$.
-- $x(0.01) = 0 + \dfrac{0.01}{2}(1 + 0.9802) = 0.005 \times 1.9802 = 0.0099$. **(C)**.
-- Check: the exact value $\tfrac12(1 - e^{-0.02}) = 0.0099$ agrees.
+### The idea
+Mean of both ends times the step.
 
-**Trap:** (B) uses only one end ($0.005 \times 0.99$); (D) forgets the $\tfrac12$; (A) is ten times too small. Count the zeros carefully.
+### This question
+$0.01\cdot\dfrac{1+0.980}{2} = 0.0099$. Option **(C)**.
+
+### Why not the others
+- **(D) 0.0198** without the half. **(B)** halved again. The great traps.
+- **(A)** power of ten.
+
+```remember
+**Trapezium: mean height × width.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A differential equation $\dfrac{dx}{dt} = e^{-2t}u(t)$ has to be solved using trapezoidal rule of integration with a step size $h = 0.01$ s. Function $u(t)$...'), stem_md = 'A differential equation $\dfrac{dx}{dt} = e^{-2t}u(t)$ has to be solved using trapezoidal rule of integration with a step size $h = 0.01$ s. Function $u(t)$ indicates a unit step function. If $x(0^-) = 0$, then value of $x$ at $t = 0.01$ s will be given by:
-', solution_md = '**Idea:** one trapezoidal step, $x(h) = x(0) + \dfrac h2\big[g(0) + g(h)\big]$. See *Numerical integration: trapezoidal and Simpson''s rules → Worked example 5*.
+', solution_md = '**Answer: (C) $0.0099$.**
 
-**Steps:**
-- The step switches on at $t = 0$, so $g(0) = e^{0} = 1$ and $g(0.01) = e^{-0.02} = 0.9802$.
-- $x(0.01) = 0 + \dfrac{0.01}{2}(1 + 0.9802) = 0.005 \times 1.9802 = 0.0099$. **(C)**.
-- Check: the exact value $\tfrac12(1 - e^{-0.02}) = 0.0099$ agrees.
+### The idea
+Mean of both ends times the step.
 
-**Trap:** (B) uses only one end ($0.005 \times 0.99$); (D) forgets the $\tfrac12$; (A) is ten times too small. Count the zeros carefully.
+### This question
+$0.01\cdot\dfrac{1+0.980}{2} = 0.0099$. Option **(C)**.
+
+### Why not the others
+- **(D) 0.0198** without the half. **(B)** halved again. The great traps.
+- **(A)** power of ten.
+
+```remember
+**Trapezium: mean height × width.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '37', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17144,25 +19462,39 @@ four are ours.)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The differential equation $\dfrac{dx}{dt} = \dfrac{1 - x}{\tau}$ is discretised using Euler''s numerical integration method with a time step $\Delta T 0$....', 'The differential equation $\dfrac{dx}{dt} = \dfrac{1 - x}{\tau}$ is discretised using Euler''s numerical integration method with a time step $\Delta T > 0$. What is the maximum permissible value of $\Delta T$ to ensure stability of the solution of the corresponding discrete time equation?
-', '**Idea:** forward Euler on a decay with time constant $\tau$ is stable for steps up to $2\tau$. See *Euler''s method and other step-by-step methods → Worked example 4*.
+', '**Answer: (D) $2\tau$.**
 
-**Steps:**
-- Euler: $x_{n+1} = x_n + \dfrac{\Delta T}{\tau}(1 - x_n)$.
-- Let $e_n = x_n - 1$. Then $e_{n+1} = \left(1 - \dfrac{\Delta T}{\tau}\right)e_n$.
-- Stable when $\left|1 - \dfrac{\Delta T}{\tau}\right| \le 1$, that is $0 < \Delta T \le 2\tau$. **(D)**.
+### The idea
+Each step multiplies the error by $1-\dfrac{\Delta T}{\tau}$. That must stay between −1 and 1.
 
-**Trap:** $\Delta T = \tau$ is where the answer stops wiggling (it jumps to the final value in one step), not where it becomes unstable.
+### This question
+Up to $2\tau$. Option **(D)**.
+
+### Why not the others
+- **(C) τ** from there on it swings, but still dies away. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**Below τ smooth, up to 2τ swinging, beyond: it explodes.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The differential equation $\dfrac{dx}{dt} = \dfrac{1 - x}{\tau}$ is discretised using Euler''s numerical integration method with a time step $\Delta T 0$....'), stem_md = 'The differential equation $\dfrac{dx}{dt} = \dfrac{1 - x}{\tau}$ is discretised using Euler''s numerical integration method with a time step $\Delta T > 0$. What is the maximum permissible value of $\Delta T$ to ensure stability of the solution of the corresponding discrete time equation?
-', solution_md = '**Idea:** forward Euler on a decay with time constant $\tau$ is stable for steps up to $2\tau$. See *Euler''s method and other step-by-step methods → Worked example 4*.
+', solution_md = '**Answer: (D) $2\tau$.**
 
-**Steps:**
-- Euler: $x_{n+1} = x_n + \dfrac{\Delta T}{\tau}(1 - x_n)$.
-- Let $e_n = x_n - 1$. Then $e_{n+1} = \left(1 - \dfrac{\Delta T}{\tau}\right)e_n$.
-- Stable when $\left|1 - \dfrac{\Delta T}{\tau}\right| \le 1$, that is $0 < \Delta T \le 2\tau$. **(D)**.
+### The idea
+Each step multiplies the error by $1-\dfrac{\Delta T}{\tau}$. That must stay between −1 and 1.
 
-**Trap:** $\Delta T = \tau$ is where the answer stops wiggling (it jumps to the final value in one step), not where it becomes unstable.
+### This question
+Up to $2\tau$. Option **(D)**.
+
+### Why not the others
+- **(C) τ** from there on it swings, but still dies away. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**Below τ smooth, up to 2τ swinging, beyond: it explodes.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '23', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17188,25 +19520,39 @@ four are ours.)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Three points in the x-y plane are $(-1, 0.8)$, $(0, 2.2)$ and $(1, 2.8)$. The value of the slope of the best fit straight line in the least square sense is...', 'Three points in the x-y plane are $(-1, 0.8)$, $(0, 2.2)$ and $(1, 2.8)$. The value of the slope of the best fit straight line in the least square sense is __________ (Round off to 2 decimal places).
-', '**Idea:** the $x$ values $-1, 0, 1$ add up to zero, so the slope is $\sum xy / \sum x^2$. See *Fitting a straight line by least squares → Worked example 2*.
+', '**Answer: (A) 1.00.**
 
-**Steps:**
-- $\sum xy = (-1)(0.8) + 0 + (1)(2.8) = 2.0$.
-- $\sum x^2 = 1 + 0 + 1 = 2$.
-- Slope $b = \dfrac{2.0}{2} = 1.00$. (The intercept is $\bar y = 1.93$.)
+### The idea
+x values −1, 0, 1: their mean is 0. Then slope = $\dfrac{\sum xy}{\sum x^2}$.
 
-**Trap:** 1.93 is the intercept, not the slope; 2.00 is $\sum xy$ before dividing by $\sum x^2$.
+### This question
+$\dfrac{-0.8+2.8}{2} = 1$. Option **(A)**.
+
+### Why not the others
+- **(B) 1.93** the height of the line (mean of y). The great trap.
+- **(C)** not divided. **(D)** first piece only.
+
+```remember
+**The middle point does not change the slope.**
+```
 ', 'READY', 'NAT', 0.99, 1.01, 1, 'UNVERIFIED', 'gate-2023-35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Three points in the x-y plane are $(-1, 0.8)$, $(0, 2.2)$ and $(1, 2.8)$. The value of the slope of the best fit straight line in the least square sense is...'), stem_md = 'Three points in the x-y plane are $(-1, 0.8)$, $(0, 2.2)$ and $(1, 2.8)$. The value of the slope of the best fit straight line in the least square sense is __________ (Round off to 2 decimal places).
-', solution_md = '**Idea:** the $x$ values $-1, 0, 1$ add up to zero, so the slope is $\sum xy / \sum x^2$. See *Fitting a straight line by least squares → Worked example 2*.
+', solution_md = '**Answer: (A) 1.00.**
 
-**Steps:**
-- $\sum xy = (-1)(0.8) + 0 + (1)(2.8) = 2.0$.
-- $\sum x^2 = 1 + 0 + 1 = 2$.
-- Slope $b = \dfrac{2.0}{2} = 1.00$. (The intercept is $\bar y = 1.93$.)
+### The idea
+x values −1, 0, 1: their mean is 0. Then slope = $\dfrac{\sum xy}{\sum x^2}$.
 
-**Trap:** 1.93 is the intercept, not the slope; 2.00 is $\sum xy$ before dividing by $\sum x^2$.
+### This question
+$\dfrac{-0.8+2.8}{2} = 1$. Option **(A)**.
+
+### Why not the others
+- **(B) 1.93** the height of the line (mean of y). The great trap.
+- **(C)** not divided. **(D)** first piece only.
+
+```remember
+**The middle point does not change the slope.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.99, nat_max = 1.01, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2023-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '35', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
