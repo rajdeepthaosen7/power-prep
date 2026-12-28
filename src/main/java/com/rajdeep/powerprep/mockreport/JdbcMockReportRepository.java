@@ -65,4 +65,23 @@ class JdbcMockReportRepository implements MockReportRepository {
                 WHERE ta.user_id = :uid ORDER BY ta.started_at DESC, ta.id DESC, tq.position""")
             .param("uid", userId).query(Rows.of(CommentRow.class)).list();
     }
+
+    @Override
+    public List<MockReport.Experiment> experiments(long userId) {
+        return jdbc.sql("""
+                SELECT ta.id AS try_id,
+                       count(*) FILTER (WHERE CASE WHEN e.part IS NULL THEN a.is_correct ELSE e.before_correct END)::int AS known_right,
+                       count(*) FILTER (WHERE NOT CASE WHEN e.part IS NULL THEN a.is_correct ELSE e.before_correct END)::int AS known_wrong,
+                       count(*) FILTER (WHERE e.part = 'CUT' AND e.before_correct IS NULL AND a.is_correct)::int AS cut_right,
+                       count(*) FILTER (WHERE e.part = 'CUT' AND e.before_correct IS NULL AND NOT a.is_correct)::int AS cut_wrong,
+                       count(*) FILTER (WHERE e.part = 'GUESS' AND e.before_correct IS NULL AND a.is_correct)::int AS guess_right,
+                       count(*) FILTER (WHERE e.part = 'GUESS' AND e.before_correct IS NULL AND NOT a.is_correct)::int AS guess_wrong,
+                       count(*) FILTER (WHERE e.before_correct IS NOT NULL)::int AS changed
+                FROM test_attempt ta JOIN test_question tq ON tq.test_id = ta.test_id
+                LEFT JOIN attempt a ON a.test_attempt_id = ta.id AND a.question_id = tq.question_id
+                LEFT JOIN test_experiment e ON e.test_attempt_id = ta.id AND e.question_id = tq.question_id
+                WHERE ta.user_id = :uid AND EXISTS (SELECT 1 FROM test_experiment x WHERE x.test_attempt_id = ta.id)
+                GROUP BY ta.id ORDER BY ta.id DESC""")
+            .param("uid", userId).query(Rows.of(MockReport.Experiment.class)).list();
+    }
 }

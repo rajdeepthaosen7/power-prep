@@ -123,6 +123,11 @@ included (lessons `gs-*`; numbered `GA1`-`GA10` where the paper numbers them apa
 - "Add comment" on a mock question (owner, 25 Dec 2026: "a comment for you to know my knowledge"): what he knew, like which options were out,
   also on a blank question. Kept in the browser with the answers, sent with the submit, table `test_comment`. Read it on `/mock-report`
   ("Comments written during mocks") before any analysis of a mock. It is not a report of a broken question.
+- "Experiment" in a timed test (owner, 28 Dec 2026: "Which I'll toggle when my attempt is complete based on my knowledge and then i
+  start eliminations and somewhere pure guess"): a switch under Submit. The answers at that moment are the knowledge part; each later one
+  counts as options cut unless "Pure guess" is pressed. All of them are saved as GUESSED, so a lucky one never counts as known. The browser
+  keeps it with the answers (power-prep-web `src/experiment.ts`); on submit it goes to table `test_experiment` (V29). The result shows
+  what each part added (`ExperimentSplit`; an answer changed later stays as first given in the knowledge part), `/mock-report` the counts.
 - Mocks made on press (package `studiedmock`, `/api/office/studied-mock`): `apgcl` = Paper I, electrical only (100 or 50), `gs` = Paper II in four
   equal parts (`GsMix`, 100 or 50), `mistakes` = what was wrong or blank in one test. Electrical and GS are separate mocks (owner, 25 Dec 2026).
 - Spaced revision: `chapter_progress` (studied, then revisions after 1, 7, 21 days). A chapter is marked studied automatically when all

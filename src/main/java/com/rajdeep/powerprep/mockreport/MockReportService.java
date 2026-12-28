@@ -57,7 +57,9 @@ public class MockReportService {
         var tries = start(() -> repo.tries(userId));
         var topics = start(() -> repo.topics(userId));
         var comments = start(() -> repo.comments(userId));
-        return build(clock.instant(), await(tests), await(tries), await(topics)).withComments(comments(await(comments)));
+        var experiments = start(() -> repo.experiments(userId));
+        return build(clock.instant(), await(tests), await(tries), await(topics))
+            .with(comments(await(comments)), await(experiments));
     }
 
     /** Each comment with its question as it was asked in that try (APSC style can turn a number or MSQ into one choice). */
@@ -91,7 +93,7 @@ public class MockReportService {
         return new MockReport(now, totals(tests, groups, tries), groups, mocks, tries,
             areas(counted, kinds, r -> new AreaKey(r.subject(), null, null)),
             areas(counted, kinds, r -> new AreaKey(r.subject(), r.chapter(), null)),
-            areas(counted, kinds, r -> new AreaKey(r.subject(), r.chapter(), r.topic())), List.of());
+            areas(counted, kinds, r -> new AreaKey(r.subject(), r.chapter(), r.topic())), List.of(), List.of());
     }
 
     // ------------------------------------------------------------------ helpers

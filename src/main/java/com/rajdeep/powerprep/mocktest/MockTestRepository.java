@@ -40,6 +40,9 @@ public interface MockTestRepository {
 
     /** The user's comments on questions of this attempt, by question id. */
     void saveComments(long attemptId, Map<Integer, String> comments);
+    /** The answers given or changed after the switch "Experiment" was put on. */
+    void saveExperiment(long attemptId, List<ExperimentAnswer> answers);
+    Map<Integer, ExperimentAnswer> experiment(long attemptId);
     void saveScore(long attemptId, TestScore score, Long timeMs);
     List<TestResult.QuestionRow> resultQuestions(long attemptId, int testId);
     List<TestResult.HistoryEntry> history(long userId, int testId);
