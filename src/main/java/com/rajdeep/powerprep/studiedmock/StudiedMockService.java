@@ -113,11 +113,10 @@ public class StudiedMockService {
         Integer testId = repo.testIdByCode(code);
         if (testId == null) {
             List<GrowingMock.Candidate> pool = repo.growingCandidates(userId);
-            List<GrowingMock.Section> sections = GrowingMockPicker.pick(mock, pool,
+            List<GrowingMock.Section> sections = GrowingMockPicker.pick(mock, pool, List.of(),
                 new SameQuestions(repo.texts(userId, pool.stream().map(GrowingMock.Candidate::id).toList())), new SecureRandom());
-            testId = repo.createGrowing(code, "GATE growing mock " + no + ": " + mock.name(), "Past questions of GATE EE "
-                + GrowingMock.FIRST_YEAR + " to " + GrowingMock.LAST_YEAR + ": 15 marks aptitude, 13 maths, "
-                + (no == 1 ? "72 " + mock.name().toLowerCase() + "." : "36 " + mock.name().toLowerCase() + " and 36 the parts before it."), userId, sections);
+            testId = repo.createGrowing(code, "GATE growing mock " + no, "Past questions of GATE EE " + GrowingMock.FIRST_YEAR + " to "
+                + GrowingMock.LAST_YEAR + ": " + GrowingMockPicker.mix(no) + ".", userId, sections);
         }
         return tests.start(userId, testId, TestMode.parseOrTest(mode), TestStyle.GATE);
     }
