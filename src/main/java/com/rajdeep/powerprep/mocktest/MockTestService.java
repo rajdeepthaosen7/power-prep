@@ -69,8 +69,9 @@ public class MockTestService {
             ? tests.attempts(user.id(), subjectSlug).stream()
                 .collect(Collectors.groupingBy(TestList.Attempt::testId, LinkedHashMap::new, Collectors.toList()))
             : Map.of();
+        Map<Integer, Integer> left = attemptsByTest.isEmpty() ? Map.of() : tests.leftByTest(user.id());
         List<TestList.Test> withAttempts = published.stream()
-            .map(t -> t.withAttempts(attemptsByTest.getOrDefault(t.id(), List.of()))).toList();
+            .map(t -> t.withAttempts(attemptsByTest.getOrDefault(t.id(), List.of()), left.get(t.id()))).toList();
         List<TestList.Chapter> chapters = tests.chaptersOf(subjectSlug).stream()
             .map(c -> new TestList.Chapter(c.id(), c.slug(), c.name(), c.sortOrder(),
                 withAttempts.stream().filter(t -> t.chapterId() != null && t.chapterId() == c.id()).toList()))
@@ -92,7 +93,8 @@ public class MockTestService {
         if (!user.isSignedIn() || all.isEmpty()) return all;
         Map<Integer, List<TestList.Attempt>> by = tests.crashAttempts(user.id()).stream()
             .collect(Collectors.groupingBy(TestList.Attempt::testId, LinkedHashMap::new, Collectors.toList()));
-        return all.stream().map(t -> t.withAttempts(by.getOrDefault(t.id(), List.of()))).toList();
+        Map<Integer, Integer> left = by.isEmpty() ? Map.of() : tests.leftByTest(user.id());
+        return all.stream().map(t -> t.withAttempts(by.getOrDefault(t.id(), List.of()), left.get(t.id()))).toList();
     }
 
     /** Starts a test, or resumes the attempt of the same mode and style that is still running. */
