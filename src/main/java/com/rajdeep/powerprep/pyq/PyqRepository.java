@@ -2,6 +2,7 @@ package com.rajdeep.powerprep.pyq;
 
 import com.rajdeep.powerprep.mocktest.TestList;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
@@ -18,6 +19,13 @@ public interface PyqRepository {
     /** Written questions of the selection, with the source they are picked by. */
     record Picked(int questionId, String sourceCode, String qNo, BigDecimal marks, int year) {}
     List<Picked> pick(PyqSelection selection, PaperRef paper);
+
+    /** A GATE question of one paper with the user's latest answer; papers kept unseen for now are left out. */
+    record TrackRow(Integer num, String sourceCode, String qNo, int year, BigDecimal marks, String type, String subject, String chapter,
+                    Integer mock, long tries, Boolean correct, String selfMark, Instant lastAt, Boolean lastBadBlank, Long sureDays) {}
+    List<TrackRow> trackRows(long userId);
+    List<PyqTracker.Chapter> chapters();
+    List<Integer> sealedYears();
 
     Optional<String> subjectName(String slug);
     Optional<String> chapterName(String subjectSlug, String chapterSlug);

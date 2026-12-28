@@ -74,6 +74,39 @@ class JdbcPyqRepository implements PyqRepository {
     }
 
     @Override
+    public List<TrackRow> trackRows(long userId) {
+        return jdbc.sql("""
+                WITH mine AS (
+                  SELECT question_id, count(*) AS tries, (array_agg(is_correct ORDER BY attempted_at DESC, id DESC))[1] AS correct,
+                         (array_agg(self_mark ORDER BY attempted_at DESC, id DESC))[1] AS self_mark, max(attempted_at) AS last_at
+                  FROM attempt WHERE user_id = :uid GROUP BY question_id),
+                growing AS (
+                  SELECT tq.question_id, min(split_part(t.code, ':', 4))::int AS mock FROM test t JOIN test_question tq ON tq.test_id = t.id
+                  WHERE t.owner_user_id = :uid AND t.code LIKE 'own:%:gate:%' GROUP BY tq.question_id),
+                bad AS MATERIALIZED (SELECT question_id, last_bad_blank, sure_days FROM mistake_state WHERE user_id = :uid)
+                SELECT q.num, s.code AS source_code, qs.q_no, s.year, qs.marks, q.answer_type AS type, sb.slug AS subject, c.slug AS chapter,
+                       g.mock, coalesce(m.tries, 0) AS tries, m.correct, m.self_mark, m.last_at, bad.last_bad_blank, bad.sure_days
+                FROM question_source qs JOIN source s ON s.id = qs.source_id JOIN question q ON q.id = qs.question_id
+                JOIN subject sb ON sb.id = q.subject_id LEFT JOIN topic t ON t.id = q.topic_id LEFT JOIN chapter c ON c.id = t.chapter_id
+                LEFT JOIN mine m ON m.question_id = q.id LEFT JOIN growing g ON g.question_id = q.id LEFT JOIN bad ON bad.question_id = q.id
+                WHERE s.kind = 'GATE' AND qs.q_no NOT LIKE '~%' AND q.status = 'READY' AND q.stem_md IS NOT NULL
+                  AND NOT (s.year = ANY (:sealed))""")
+            .param("uid", userId).param("sealed", sealedYears().toArray(Integer[]::new)).query(Rows.of(TrackRow.class)).list();
+    }
+
+    @Override
+    public List<PyqTracker.Chapter> chapters() {
+        return jdbc.sql("""
+                SELECT sb.slug AS subject, sb.name AS subject_name, c.slug AS chapter, c.name FROM chapter c JOIN subject sb ON sb.id = c.subject_id
+                ORDER BY sb.sort_order, c.sort_order""").query(Rows.of(PyqTracker.Chapter.class)).list();
+    }
+
+    @Override
+    public List<Integer> sealedYears() {
+        return jdbc.sql("SELECT year FROM sealed_paper WHERE (now() AT TIME ZONE 'Asia/Kolkata')::date < opens_on ORDER BY year").query(Integer.class).list();
+    }
+
+    @Override
     public Optional<String> subjectName(String slug) {
         return jdbc.sql("SELECT name FROM subject WHERE slug = :slug").param("slug", slug).query(String.class).optional();
     }

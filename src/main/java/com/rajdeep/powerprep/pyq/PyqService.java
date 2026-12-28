@@ -2,6 +2,7 @@ package com.rajdeep.powerprep.pyq;
 
 import com.rajdeep.powerprep.common.error.BadRequestException;
 import com.rajdeep.powerprep.common.error.NotFoundException;
+import com.rajdeep.powerprep.mistakes.RetestRule;
 import com.rajdeep.powerprep.mocktest.MockTestService;
 import com.rajdeep.powerprep.mocktest.StartedTest;
 import com.rajdeep.powerprep.mocktest.TestList;
@@ -92,6 +93,22 @@ public class PyqService {
             subjects.add(new PyqSets.Subject(slug, rows.get(0).subjectName(), ready, total, first, last, chapters, attempts));
         });
         return new PyqSets(ex, subjects);
+    }
+
+    /** Newest paper first, each in its own order. */
+    public PyqTracker tracker(long userId) {
+        record Placed(PaperRef paper, int number, PyqRepository.TrackRow row) {}
+        return new PyqTracker(pyq.trackRows(userId).stream()
+            .map(r -> new Placed(PaperRef.of(r.sourceCode(), r.qNo()), PaperRef.number(r.qNo()).orElse(Integer.MAX_VALUE), r))
+            .sorted(Comparator.comparing((Placed p) -> -p.paper().year()).thenComparing(p -> p.paper().set() == null ? 0 : p.paper().set())
+                .thenComparing(Placed::number))
+            .map(p -> {
+                PyqRepository.TrackRow r = p.row();
+                Integer level = RetestRule.level(r.sureDays());
+                return new PyqTracker.Row(r.num(), r.year(), r.year() + (p.paper().set() == null ? "" : " S" + p.paper().set()),
+                    r.qNo().replaceFirst("^S\\d+-Q", ""), r.marks(), r.type(), r.subject(), r.chapter(), r.mock(), r.tries(), r.correct(), r.selfMark(),
+                    r.lastAt(), Boolean.TRUE.equals(r.lastBadBlank()) && Integer.valueOf(1).equals(level), level);
+            }).toList(), pyq.chapters(), pyq.sealedYears());
     }
 
     @Transactional

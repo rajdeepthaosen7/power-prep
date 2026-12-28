@@ -40,6 +40,7 @@ class MockReportServiceTest {
     void groupsComeFromKindAndCode() {
         assertEquals(MockGroup.FULL_PAPER_1, MockGroup.of("PYQ_SET", "own:1:apgcl:ab12", true));
         assertEquals(MockGroup.OWN_SET, MockGroup.of("PYQ_SET", "own:1:studied:ab12", true));
+        assertEquals(MockGroup.GATE_GROWING, MockGroup.of("PYQ_SET", "own:1:gate:3", true));
         assertEquals(MockGroup.FULL_PAPER_2, MockGroup.of("MOCK", "gs-model-apgcl", false));
         assertEquals(MockGroup.PAPER_2_TOPIC, MockGroup.of("MOCK", "crash-gs-ei", false));
         assertEquals(MockGroup.ROUND, MockGroup.of("MOCK", "crash-r1-m1", false));

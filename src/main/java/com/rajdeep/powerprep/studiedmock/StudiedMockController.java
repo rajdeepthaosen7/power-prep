@@ -3,6 +3,7 @@ package com.rajdeep.powerprep.studiedmock;
 import com.rajdeep.powerprep.common.error.BadRequestException;
 import com.rajdeep.powerprep.common.web.CurrentUser;
 import com.rajdeep.powerprep.mocktest.StartedTest;
+import java.util.List;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -64,6 +65,18 @@ public class StudiedMockController {
     public StartedTest gs(@RequestBody(required = false) ApgclMockRequest request, CurrentUser user) {
         ApgclMockRequest r = request == null ? new ApgclMockRequest(null, null, null) : request;
         return mocks.startGsMock(user.requireId(), r.half(), r.mode(), r.style());
+    }
+
+    /** The tries at the six growing GATE mocks, newest first. */
+    @GetMapping("/growing")
+    public List<GrowingMock.Try> growing(CurrentUser user) { return mocks.growingTries(user.requireId()); }
+
+    public record GrowingRequest(int no, String mode) {}
+
+    /** Starts a growing GATE mock, or carries on with it: 65 questions, 100 marks, GATE style. */
+    @PostMapping("/growing")
+    public StartedTest startGrowing(@RequestBody GrowingRequest r, CurrentUser user) {
+        return mocks.startGrowing(user.requireId(), r.no(), r.mode());
     }
 
     public record MistakesRequest(Long attemptId, String mode, String style) {}

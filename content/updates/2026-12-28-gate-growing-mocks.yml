@@ -1,0 +1,10 @@
+title: Growing GATE mocks and a tracking page for every GATE past question
+lines:
+  - "Six full GATE mocks for January: 65 past questions of 2010 to 2022, 100 marks, 3 hours. Each brings a new part of the syllabus, and the parts before it come back."
+  - The tracking page lists every GATE past question with your last answer, the mock it came in and whether to solve it again.
+links:
+  - page: /gate
+    label: GATE plan
+  - page: /gate/pyqs
+    label: GATE past questions
+prs: [187]

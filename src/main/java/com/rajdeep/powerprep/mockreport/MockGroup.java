@@ -16,6 +16,8 @@ public enum MockGroup {
         "Past questions of one weak subject at a time, set by the week plan before the electrical mocks. Solved untimed, with the full solution after each answer, so the score is not a mock score."),
     PAPER_2_TOPIC("Paper II single-topic sets", false, "One part of Paper II at a time. Not full length."),
     CHAPTER("Chapter mocks", false, "One chapter at a time: past questions, fresh questions, or both mixed."),
+    GATE_GROWING("Growing GATE mocks, January 2027", false,
+        "Six mocks for GATE EE, made at the first press: 65 past questions of 2010 to 2022, 100 marks, 3 hours, GATE marking. Each brings a new part of the syllabus and its maths chapter, and the parts before it come back. Not counted among the full mocks, which are for APSC."),
     OWN_SET("Sets made on press", false,
         "Made by the user: mocks from studied chapters, wrong-answers sprints, the mistakes of one mock again (title \"Mistakes again\", so a high score there is normal) and past-question sets or papers. Listed only once started.");
 
@@ -40,6 +42,7 @@ public enum MockGroup {
             case "apgcl-half" -> HALF_PAPER_1;
             case "gs" -> FULL_PAPER_2;
             case "gs-half" -> HALF_PAPER_2;
+            case "gate" -> GATE_GROWING;
             default -> OWN_SET;
         };
         return switch (kind) {

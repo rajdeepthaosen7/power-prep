@@ -41,6 +41,14 @@ interface StudiedMockRepository {
     /** The chapters' names, in the order given. */
     List<String> chapterNames(Collection<Integer> chapterIds);
 
+    /** The past questions of 2010 to 2022 a growing GATE mock may ask, and those already in one of the user's. */
+    List<GrowingMock.Candidate> growingCandidates(long userId);
+
+    /** The user's tries at the growing mocks, newest first. */
+    List<GrowingMock.Try> growingTries(long userId);
+
+    int createGrowing(String code, String title, String description, long ownerId, List<GrowingMock.Section> sections);
+
     Integer testIdByCode(String code);
 
     /** A named part of a test ({@code name} null: the test has no parts). */
