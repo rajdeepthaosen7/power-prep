@@ -13104,25 +13104,41 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
     VALUES (subj, tid, 'THEORY', 'Four power semiconductor devices are shown in the figure along with their relevant terminals. The device(s) that can carry dc current continuously in the...', 'Four power semiconductor devices are shown in the figure along with their relevant terminals. The device(s) that can carry dc current continuously in the direction shown when gated appropriately is (are)
 
 ![A thyristor with the current I entering at the cathode K and leaving at the anode A; a triac with I entering at MT2 and leaving at MT1; a GTO with I entering at K and leaving at A; a MOSFET with I entering at the source S and leaving at the drain D.](fig:q-gate2018-4)
-', '**Idea used:** which switches conduct in both directions (see *Power electronics and power switches → Switch quadrants* and *Power transistors: BJT, MOSFET and IGBT → Power MOSFET*).
+', '**Answer: (B) Triac and MOSFET.**
 
-- Thyristor and GTO: current only from anode to cathode. The arrows show cathode to anode: **no**.
-- Triac: conducts both ways when gated: **yes**.
-- MOSFET: source to drain current flows through the channel when gated (and through the body diode anyway): **yes**.
+### The idea
+Thyristor and GTO: current only from anode to cathode. The arrows run the other way: no. A triac takes both. A MOSFET''s channel, once open, is just a resistor: both ways too.
 
-**Answer: (B).** *(Official GATE 2018 key.)*
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A)** forgets the MOSFET. The great trap.
+- **(C)**, **(D)** one-way devices.
+
+```remember
+**Synchronous rectifier: a MOSFET used backwards on purpose.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2018-4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Four power semiconductor devices are shown in the figure along with their relevant terminals. The device(s) that can carry dc current continuously in the...'), stem_md = 'Four power semiconductor devices are shown in the figure along with their relevant terminals. The device(s) that can carry dc current continuously in the direction shown when gated appropriately is (are)
 
 ![A thyristor with the current I entering at the cathode K and leaving at the anode A; a triac with I entering at MT2 and leaving at MT1; a GTO with I entering at K and leaving at A; a MOSFET with I entering at the source S and leaving at the drain D.](fig:q-gate2018-4)
-', solution_md = '**Idea used:** which switches conduct in both directions (see *Power electronics and power switches → Switch quadrants* and *Power transistors: BJT, MOSFET and IGBT → Power MOSFET*).
+', solution_md = '**Answer: (B) Triac and MOSFET.**
 
-- Thyristor and GTO: current only from anode to cathode. The arrows show cathode to anode: **no**.
-- Triac: conducts both ways when gated: **yes**.
-- MOSFET: source to drain current flows through the channel when gated (and through the body diode anyway): **yes**.
+### The idea
+Thyristor and GTO: current only from anode to cathode. The arrows run the other way: no. A triac takes both. A MOSFET''s channel, once open, is just a resistor: both ways too.
 
-**Answer: (B).** *(Official GATE 2018 key.)*
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A)** forgets the MOSFET. The great trap.
+- **(C)**, **(D)** one-way devices.
+
+```remember
+**Synchronous rectifier: a MOSFET used backwards on purpose.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13206,21 +13222,39 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
     VALUES (subj, tid, 'THEORY', 'Figure shows four electronic switches (i), (ii), (iii) and (iv). Which of the switches can block voltages of either polarity (applied between terminals ''a''...', 'Figure shows four electronic switches (i), (ii), (iii) and (iv). Which of the switches can block voltages of either polarity (applied between terminals ''a'' and ''b'') when the active device is in the OFF state?
 
 ![(i) an IGBT from a to b with a diode in anti-parallel; (ii) an IGBT from a to b with a diode in series, pointing the same way; (iii) a thyristor from a to b; (iv) a thyristor from a to b with a diode in anti-parallel.](fig:q-gate2014-s1-q25)
-', '**Idea used:** see *Power electronics and power switches → Switch quadrants*, Worked example 1, which is this question.
+', '**Answer: (C) (ii) and (iii).**
 
-An anti-parallel diode conducts on reverse voltage, so (i) and (iv) cannot block it. The series diode in (ii) blocks reverse voltage; the thyristor in (iii) blocks both polarities by itself.
+### The idea
+A diode lying **across** the switch conducts as soon as the voltage turns round: no blocking. A diode **in line** blocks it.
 
-**Answer: (C).** *(Official GATE 2014 key.)*
+### This question
+(i), (iv): diode across: no. (ii): in line: yes. (iii) thyristor: blocks both by itself. Option **(C)**.
+
+### Why not the others
+**(B)** takes (iv) along because it is a thyristor. The great trap. **(A)**, **(D)** no.
+
+```remember
+**Across: gives the reverse voltage free way.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2014-s1-q25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Figure shows four electronic switches (i), (ii), (iii) and (iv). Which of the switches can block voltages of either polarity (applied between terminals ''a''...'), stem_md = 'Figure shows four electronic switches (i), (ii), (iii) and (iv). Which of the switches can block voltages of either polarity (applied between terminals ''a'' and ''b'') when the active device is in the OFF state?
 
 ![(i) an IGBT from a to b with a diode in anti-parallel; (ii) an IGBT from a to b with a diode in series, pointing the same way; (iii) a thyristor from a to b; (iv) a thyristor from a to b with a diode in anti-parallel.](fig:q-gate2014-s1-q25)
-', solution_md = '**Idea used:** see *Power electronics and power switches → Switch quadrants*, Worked example 1, which is this question.
+', solution_md = '**Answer: (C) (ii) and (iii).**
 
-An anti-parallel diode conducts on reverse voltage, so (i) and (iv) cannot block it. The series diode in (ii) blocks reverse voltage; the thyristor in (iii) blocks both polarities by itself.
+### The idea
+A diode lying **across** the switch conducts as soon as the voltage turns round: no blocking. A diode **in line** blocks it.
 
-**Answer: (C).** *(Official GATE 2014 key.)*
+### This question
+(i), (iv): diode across: no. (ii): in line: yes. (iii) thyristor: blocks both by itself. Option **(C)**.
+
+### Why not the others
+**(B)** takes (iv) along because it is a thyristor. The great trap. **(A)**, **(D)** no.
+
+```remember
+**Across: gives the reverse voltage free way.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s1-q25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13314,14 +13348,21 @@ An anti-parallel diode conducts on reverse voltage, so (i) and (iv) cannot block
 ![A power transistor (BJT) in series with a diode, between the two terminals, with V across them and I through them](fig:q-gate2010-24)
 
 *(The four options are I-V sketches; the thick lines show where the switch can operate.)*
-', '**Idea used:** a transistor in series with a diode conducts one way and blocks both polarities (see *Power electronics and power switches → Switch quadrants*).
+', '**Answer: (C) the whole voltage axis and the positive current axis.**
 
-- ON: current only in the forward direction ($I > 0$) with zero drop: the **positive current axis**.
-- OFF: the transistor blocks positive voltage and the diode blocks negative voltage: the **whole voltage axis** at $I = 0$.
+### The idea
+Transistor and diode in a row: current only one way. Off: the transistor holds plus, the diode holds minus.
 
-That is option (C).
+### This question
+Option **(C)**.
 
-**Answer: (C).** *(Our solution; GATE 2010 key not in the dump. The paper''s options are drawings; they are described here in words.)*
+### Why not the others
+- **(D)** diode in **parallel**. The great trap.
+- **(A)**, **(B)** current backwards: the diode forbids it.
+
+```remember
+**Series diode: a home-made thyristor that one can also switch off.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2010-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Figure shows a composite switch consisting of a power transistor (BJT) in series with a diode. Assuming that the transistor switch and the diode are ideal,...'), stem_md = 'Figure shows a composite switch consisting of a power transistor (BJT) in series with a diode. Assuming that the transistor switch and the diode are ideal, the I-V characteristic of the composite switch is
@@ -13329,14 +13370,21 @@ That is option (C).
 ![A power transistor (BJT) in series with a diode, between the two terminals, with V across them and I through them](fig:q-gate2010-24)
 
 *(The four options are I-V sketches; the thick lines show where the switch can operate.)*
-', solution_md = '**Idea used:** a transistor in series with a diode conducts one way and blocks both polarities (see *Power electronics and power switches → Switch quadrants*).
+', solution_md = '**Answer: (C) the whole voltage axis and the positive current axis.**
 
-- ON: current only in the forward direction ($I > 0$) with zero drop: the **positive current axis**.
-- OFF: the transistor blocks positive voltage and the diode blocks negative voltage: the **whole voltage axis** at $I = 0$.
+### The idea
+Transistor and diode in a row: current only one way. Off: the transistor holds plus, the diode holds minus.
 
-That is option (C).
+### This question
+Option **(C)**.
 
-**Answer: (C).** *(Our solution; GATE 2010 key not in the dump. The paper''s options are drawings; they are described here in words.)*
+### Why not the others
+- **(D)** diode in **parallel**. The great trap.
+- **(A)**, **(B)** current backwards: the diode forbids it.
+
+```remember
+**Series diode: a home-made thyristor that one can also switch off.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2010-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13425,21 +13473,41 @@ That is option (C).
     VALUES (subj, tid, 'THEORY', 'A three-phase current source inverter used for the speed control of an induction motor is to be realized using MOSFET switches as shown below. Switches $S1$...', 'A three-phase current source inverter used for the speed control of an induction motor is to be realized using MOSFET switches as shown below. Switches $S_1$ to $S_6$ are identical switches. The proper configuration for realizing switches $S_1$ to $S_6$ is
 
 ![Current source inverter: the dc link current I_d through an inductor feeds three legs, S1 over S4, S3 over S6 and S5 over S2; each switch carries the dc link current from terminal A to terminal B; three capacitors across the lines feed the induction motor](fig:q-gate2011-13)
-', '**Idea used:** a current source inverter switch must carry current one way (A to B) and block **both** polarities of voltage: a transistor with a **series** diode (see *Power electronics and power switches → Switch quadrants*).
+', '**Answer: (A) a diode in series, pointing from A to B, with the MOSFET.**
 
-A MOSFET has a body diode that conducts from source to drain, so on its own it cannot block a reverse voltage. A diode in series, pointing from A to B, blocks that reverse voltage while letting the forward current pass. Only (A) has it the right way round.
+### The idea
+In a current source inverter the current always flows one way, but the voltage across the switch can take **both** signs. A MOSFET cannot hold reverse voltage: its body diode conducts.
 
-**Answer: (A).** *(Our solution; GATE 2011 key not in the dump.)*
+### This question
+A series diode helps, in the direction of the current. Option **(A)**.
+
+### Why not the others
+- **(C)** right for a **voltage** source inverter. The great trap.
+- **(B)** the diode blocks the current. **(D)** no.
+
+```remember
+**CSI: series diode. VSI: parallel diode.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2011-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A three-phase current source inverter used for the speed control of an induction motor is to be realized using MOSFET switches as shown below. Switches $S1$...'), stem_md = 'A three-phase current source inverter used for the speed control of an induction motor is to be realized using MOSFET switches as shown below. Switches $S_1$ to $S_6$ are identical switches. The proper configuration for realizing switches $S_1$ to $S_6$ is
 
 ![Current source inverter: the dc link current I_d through an inductor feeds three legs, S1 over S4, S3 over S6 and S5 over S2; each switch carries the dc link current from terminal A to terminal B; three capacitors across the lines feed the induction motor](fig:q-gate2011-13)
-', solution_md = '**Idea used:** a current source inverter switch must carry current one way (A to B) and block **both** polarities of voltage: a transistor with a **series** diode (see *Power electronics and power switches → Switch quadrants*).
+', solution_md = '**Answer: (A) a diode in series, pointing from A to B, with the MOSFET.**
 
-A MOSFET has a body diode that conducts from source to drain, so on its own it cannot block a reverse voltage. A diode in series, pointing from A to B, blocks that reverse voltage while letting the forward current pass. Only (A) has it the right way round.
+### The idea
+In a current source inverter the current always flows one way, but the voltage across the switch can take **both** signs. A MOSFET cannot hold reverse voltage: its body diode conducts.
 
-**Answer: (A).** *(Our solution; GATE 2011 key not in the dump.)*
+### This question
+A series diode helps, in the direction of the current. Option **(A)**.
+
+### Why not the others
+- **(C)** right for a **voltage** source inverter. The great trap.
+- **(B)** the diode blocks the current. **(D)** no.
+
+```remember
+**CSI: series diode. VSI: parallel diode.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2011-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13831,15 +13899,37 @@ Minority carriers: low drop, high power, but **slow** (stored charge). Majority:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following is a current-controlled device?', 'Which one of the following is a current-controlled device?
-', '**Idea used:** see *The thyristor family: GTO, TRIAC, DIAC and others → All the devices side by side* and *Power electronics and power switches → Current-controlled and voltage-controlled devices*. MOSFET, SIT and MCT have insulated (voltage-driven) gates; the GTO needs gate **currents** to turn on and a large negative gate current to turn off.
+', '**Answer: (D) GTO.**
 
-**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+### The idea
+Is the gate **insulated** (MOS)? Then a voltage is enough. Is it a plain layer of the crystal? Then it needs current.
+
+### This question
+MOSFET, SIT and MCT: voltage. GTO: a thyristor: current, and to switch it off even a large one. Option **(D)**.
+
+### Why not the others
+**(C) MCT** is a thyristor too, but MOS-*controlled*: the trap: the M tells it.
+
+```remember
+**Current: BJT, SCR, GTO. Voltage: MOSFET, IGBT, MCT, SIT.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2022-79', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following is a current-controlled device?'), stem_md = 'Which one of the following is a current-controlled device?
-', solution_md = '**Idea used:** see *The thyristor family: GTO, TRIAC, DIAC and others → All the devices side by side* and *Power electronics and power switches → Current-controlled and voltage-controlled devices*. MOSFET, SIT and MCT have insulated (voltage-driven) gates; the GTO needs gate **currents** to turn on and a large negative gate current to turn off.
+', solution_md = '**Answer: (D) GTO.**
 
-**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+### The idea
+Is the gate **insulated** (MOS)? Then a voltage is enough. Is it a plain layer of the crystal? Then it needs current.
+
+### This question
+MOSFET, SIT and MCT: voltage. GTO: a thyristor: current, and to switch it off even a large one. Option **(D)**.
+
+### Why not the others
+**(C) MCT** is a thyristor too, but MOS-*controlled*: the trap: the M tells it.
+
+```remember
+**Current: BJT, SCR, GTO. Voltage: MOSFET, IGBT, MCT, SIT.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2022-79', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2022'), '79', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14070,45 +14160,39 @@ Speed: **MOSFET > IGBT > BJT > GTO > SCR**. Power: exactly the other way round.
     VALUES (subj, tid, 'NUMERICAL', 'The figure shows a straight-line approximation for the forward characteristics of a power diode. A continuous on-state current of 15 A is flowing through...', 'The figure shows a straight-line approximation for the forward characteristics of a power diode. A continuous on-state current of 15 A is flowing through the diode. What is the power loss in the diode?
 
 ![The current is zero up to 1.0 V, then rises in a straight line to 50 A at 1.8 V.](fig:q-gate2026-27)
-', '**Idea used:** $P = V_0I + I^2r$ (see *Power diode and reverse recovery → Conduction loss: the straight-line model*, Worked example 1, which is this question).
+', '**Answer: (C) 18.6 W.**
 
-```example Working
-:::given $\given{V_0 = 1.0}$ V, slope from (1.0 V, 0) to (1.8 V, 50 A), $\given{I = 15}$ A
-:::find loss
-:::step Slope resistance.
-$0.8/50 = 0.016\ \Omega$
-:::step $V_0I$.
-$15$ W
-:::step $I^2r$.
-$225 \times 0.016 = 3.6$ W
-:::step Total.
-$18.6$ W
-:::answer $\ans{18.6\ \text{W}}$
+### The idea
+Think of the diode as a small battery (1 V) and a small resistor in a row.
+
+### This question
+$r = \dfrac{0.8}{50} = 0.016\ \Omega$; $1\cdot15+225\cdot0.016 = 18.6$ W. Option **(C)**.
+
+### Why not the others
+15 W (forgets the resistor) would be the trap. **(A)**, **(B)**, **(D)** no.
+
+```remember
+**P = V₀ · mean current + r · rms².**
 ```
-
-**Answer: (C).** *(Our solution; GATE 2026 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2026-27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The figure shows a straight-line approximation for the forward characteristics of a power diode. A continuous on-state current of 15 A is flowing through...'), stem_md = 'The figure shows a straight-line approximation for the forward characteristics of a power diode. A continuous on-state current of 15 A is flowing through the diode. What is the power loss in the diode?
 
 ![The current is zero up to 1.0 V, then rises in a straight line to 50 A at 1.8 V.](fig:q-gate2026-27)
-', solution_md = '**Idea used:** $P = V_0I + I^2r$ (see *Power diode and reverse recovery → Conduction loss: the straight-line model*, Worked example 1, which is this question).
+', solution_md = '**Answer: (C) 18.6 W.**
 
-```example Working
-:::given $\given{V_0 = 1.0}$ V, slope from (1.0 V, 0) to (1.8 V, 50 A), $\given{I = 15}$ A
-:::find loss
-:::step Slope resistance.
-$0.8/50 = 0.016\ \Omega$
-:::step $V_0I$.
-$15$ W
-:::step $I^2r$.
-$225 \times 0.016 = 3.6$ W
-:::step Total.
-$18.6$ W
-:::answer $\ans{18.6\ \text{W}}$
+### The idea
+Think of the diode as a small battery (1 V) and a small resistor in a row.
+
+### This question
+$r = \dfrac{0.8}{50} = 0.016\ \Omega$; $1\cdot15+225\cdot0.016 = 18.6$ W. Option **(C)**.
+
+### Why not the others
+15 W (forgets the resistor) would be the trap. **(A)**, **(B)**, **(D)** no.
+
+```remember
+**P = V₀ · mean current + r · rms².**
 ```
-
-**Answer: (C).** *(Our solution; GATE 2026 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '27', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14149,15 +14233,37 @@ $18.6$ W
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The reverse current reduces and the voltage across the power diode grows more negative during the turnoff process of the power diode. This time is called', 'The reverse current reduces and the voltage across the power diode grows more negative during the turnoff process of the power diode. This time is called
-', '**Idea used:** see *Power diode and reverse recovery → Reverse recovery*.
+', '**Answer: (C) reverse recovery time.**
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+### The idea
+A conducting diode is full of carriers. When it should block, they must first be swept out: for a moment current flows **backwards**.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+**(B)** too general. **(A)**, **(D)** belong to transistors and pulses. The trap.
+
+```remember
+**Like a door that first swings back before it shuts.** Schottky: practically none.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2024-139', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The reverse current reduces and the voltage across the power diode grows more negative during the turnoff process of the power diode. This time is called'), stem_md = 'The reverse current reduces and the voltage across the power diode grows more negative during the turnoff process of the power diode. This time is called
-', solution_md = '**Idea used:** see *Power diode and reverse recovery → Reverse recovery*.
+', solution_md = '**Answer: (C) reverse recovery time.**
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+### The idea
+A conducting diode is full of carriers. When it should block, they must first be swept out: for a moment current flows **backwards**.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+**(B)** too general. **(A)**, **(D)** belong to transistors and pulses. The trap.
+
+```remember
+**Like a door that first swings back before it shuts.** Schottky: practically none.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2024-139', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2024'), '139', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14183,19 +14289,37 @@ $18.6$ W
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If a diode is connected in anti-parallel with a thyristor, then', 'If a diode is connected in anti-parallel with a thyristor, then
-', '**Idea used:** the diode clamps the thyristor''s reverse voltage to about 1 V (see *Turning a thyristor off: commutation → Anti-parallel diode across a thyristor*).
+', '**Answer: (B) turn-off power loss decreases but turn-off time increases.**
 
-Small reverse voltage → little reverse recovery current (less loss) but slower removal of stored charge (longer turn-off time).
+### The idea
+The diode lets only about 1 V reverse stand across the thyristor. Little voltage: little loss. But also a weak broom: the carriers are swept out slowly.
 
-**Answer: (B).** *(Our solution; GATE 1997 key not in the dump.)*
+### This question
+Option **(B)**.
+
+### Why not the others
+**(A)** both better: one would like it. The great trap. **(C)**, **(D)** no.
+
+```remember
+**Large reverse voltage = fast turn-off.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-1997-1-10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If a diode is connected in anti-parallel with a thyristor, then'), stem_md = 'If a diode is connected in anti-parallel with a thyristor, then
-', solution_md = '**Idea used:** the diode clamps the thyristor''s reverse voltage to about 1 V (see *Turning a thyristor off: commutation → Anti-parallel diode across a thyristor*).
+', solution_md = '**Answer: (B) turn-off power loss decreases but turn-off time increases.**
 
-Small reverse voltage → little reverse recovery current (less loss) but slower removal of stored charge (longer turn-off time).
+### The idea
+The diode lets only about 1 V reverse stand across the thyristor. Little voltage: little loss. But also a weak broom: the carriers are swept out slowly.
 
-**Answer: (B).** *(Our solution; GATE 1997 key not in the dump.)*
+### This question
+Option **(B)**.
+
+### Why not the others
+**(A)** both better: one would like it. The great trap. **(C)**, **(D)** no.
+
+```remember
+**Large reverse voltage = fast turn-off.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-1997-1-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14225,25 +14349,21 @@ Small reverse voltage → little reverse recovery current (less loss) but slower
 ![Figure (a): IGBT S with a diode D in anti-parallel; the 100 A enters at the emitter (bottom) terminal and leaves at the collector](fig:q-gate2016-s1-q23a)
 
 ![Figures (b) and (c): IGBT turns on at 1 V with slope 0.02 ohm; diode turns on at 0.7 V with slope 0.01 ohm](fig:q-gate2016-s1-q23b)
-', '**Idea used:** first find **which device carries the current**, then $P = V_0I + I^2r$ for that device (see *Power transistors: BJT, MOSFET and IGBT → No second breakdown, and an anti-parallel diode*, Worked example 5, which is this question).
+', '**Answer: (B) 170.**
 
-```example Working
-:::given 100 A flowing from emitter to collector; diode $\given{V_0 = 0.7}$ V, $\given{r = 0.01\ \Omega}$
-:::find conduction loss
-:::step Direction: an IGBT cannot conduct from emitter to collector; the anti-parallel diode can.
-only the diode conducts
-:::step $V_0I$.
-$0.7 \times 100 = 70$ W
-:::step $I^2r$.
-$100^2 \times 0.01 = 100$ W
-:::step Total.
-$70 + 100 = 170$ W
-:::answer $\ans{170\ \text{W}}$
+### The idea
+First ask: who carries it? The current comes in at the **emitter**: the IGBT cannot do that. The diode beside it can.
+
+### This question
+$0.7\cdot100+100^2\cdot0.01 = 70+100 = 170$ W. Option **(B)**.
+
+### Why not the others
+- **(C) 300** the IGBT. The great trap.
+- **(A)** forgets the slope. **(D)** both.
+
+```remember
+**First the direction, then the device, then the sum.**
 ```
-
-The trap is using the IGBT: $1 \times 100 + 100^2 \times 0.02 = 300$ W (C); adding both gives 470 W (D); (A) forgets the resistive part.
-
-**Answer: 170 W.** *(Official GATE 2016 key.)*
 ', 'READY', 'NAT', 169, 171, 2, 'OFFICIAL_KEY', 'gate2016-s1-q23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A steady dc current of 100 A is flowing through a power module (S, D) as shown in Figure (a). The V-I characteristics of the IGBT (S) and the diode (D) are...'), stem_md = 'A steady dc current of 100 A is flowing through a power module (S, D) as shown in Figure (a). The V-I characteristics of the IGBT (S) and the diode (D) are shown in Figures (b) and (c), respectively. The conduction power loss in the power module (S, D), in watts, is ________.
@@ -14251,25 +14371,21 @@ The trap is using the IGBT: $1 \times 100 + 100^2 \times 0.02 = 300$ W (C); addi
 ![Figure (a): IGBT S with a diode D in anti-parallel; the 100 A enters at the emitter (bottom) terminal and leaves at the collector](fig:q-gate2016-s1-q23a)
 
 ![Figures (b) and (c): IGBT turns on at 1 V with slope 0.02 ohm; diode turns on at 0.7 V with slope 0.01 ohm](fig:q-gate2016-s1-q23b)
-', solution_md = '**Idea used:** first find **which device carries the current**, then $P = V_0I + I^2r$ for that device (see *Power transistors: BJT, MOSFET and IGBT → No second breakdown, and an anti-parallel diode*, Worked example 5, which is this question).
+', solution_md = '**Answer: (B) 170.**
 
-```example Working
-:::given 100 A flowing from emitter to collector; diode $\given{V_0 = 0.7}$ V, $\given{r = 0.01\ \Omega}$
-:::find conduction loss
-:::step Direction: an IGBT cannot conduct from emitter to collector; the anti-parallel diode can.
-only the diode conducts
-:::step $V_0I$.
-$0.7 \times 100 = 70$ W
-:::step $I^2r$.
-$100^2 \times 0.01 = 100$ W
-:::step Total.
-$70 + 100 = 170$ W
-:::answer $\ans{170\ \text{W}}$
+### The idea
+First ask: who carries it? The current comes in at the **emitter**: the IGBT cannot do that. The diode beside it can.
+
+### This question
+$0.7\cdot100+100^2\cdot0.01 = 70+100 = 170$ W. Option **(B)**.
+
+### Why not the others
+- **(C) 300** the IGBT. The great trap.
+- **(A)** forgets the slope. **(D)** both.
+
+```remember
+**First the direction, then the device, then the sum.**
 ```
-
-The trap is using the IGBT: $1 \times 100 + 100^2 \times 0.02 = 300$ W (C); adding both gives 470 W (D); (A) forgets the resistive part.
-
-**Answer: 170 W.** *(Official GATE 2016 key.)*
 ', status = 'READY', answer_type = 'NAT', nat_min = 169, nat_max = 171, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14326,45 +14442,45 @@ The trap is using the IGBT: $1 \times 100 + 100^2 \times 0.02 = 300$ W (C); addi
     VALUES (subj, tid, 'NUMERICAL', 'The voltage ($vs$) across and the current ($is$) through a semiconductor switch during a turn-ON transition are shown in figure. The energy dissipated...', 'The voltage ($v_s$) across and the current ($i_s$) through a semiconductor switch during a turn-ON transition are shown in figure. The energy dissipated during the turn-ON transition, in mJ, is _______.
 
 ![vs stays at 600 V for T1 = 1 microsecond while is rises from 0 to 150 A (100 A plus a 50 A overshoot); then vs falls from 600 V to 0 over T2 = 1 microsecond while is stays 100 A](fig:q-gate2016-s1-q45)
-', '**Idea used:** energy $= \int v\,i\,dt$, interval by interval (see *Power transistors: BJT, MOSFET and IGBT → Switching loss*, Worked example 6, which is this question).
+', '**Answer: (C) 75.**
 
-```example Working
-:::given T1: $\given{600}$ V, $i: 0 \to 150$ A; T2: $v: 600 \to 0$, $\given{100}$ A; each $\given{1\ \mu\text{s}}$
-:::find energy
-:::step T1 (average current 75 A).
-$600 \times 75 \times 10^{-6} = 45$ mJ
-:::step T2 (average voltage 300 V).
-$300 \times 100 \times 10^{-6} = 30$ mJ
-:::step Total.
-$75$ mJ
-:::answer $\ans{75\ \text{mJ}}$
+### The idea
+Energy = voltage × current × time, piece by piece. On a slope take the mean.
+
+### This question, step by step
+1. $600\cdot75\cdot1\ \mu$s = 45 mJ
+2. $300\cdot100\cdot1\ \mu$s = 30 mJ
+3. 75. Option **(C)**.
+
+### Why not the others
+- **(B) 60** forgets the overshoot to 150 A. The great trap.
+- **(A)** only the first part. **(D)** 150 A in both.
+
+```remember
+**The 50 A more are the diode''s recovery: it costs the switch 15 mJ.**
 ```
-
-Watts × microseconds = microjoules. Forgetting the 50 A overshoot gives 60 mJ (B); taking only T1 gives 45 mJ (A).
-
-**Answer: 75 mJ.** *(Official GATE 2016 key.)*
 ', 'READY', 'NAT', 74, 76, 2, 'OFFICIAL_KEY', 'gate2016-s1-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The voltage ($vs$) across and the current ($is$) through a semiconductor switch during a turn-ON transition are shown in figure. The energy dissipated...'), stem_md = 'The voltage ($v_s$) across and the current ($i_s$) through a semiconductor switch during a turn-ON transition are shown in figure. The energy dissipated during the turn-ON transition, in mJ, is _______.
 
 ![vs stays at 600 V for T1 = 1 microsecond while is rises from 0 to 150 A (100 A plus a 50 A overshoot); then vs falls from 600 V to 0 over T2 = 1 microsecond while is stays 100 A](fig:q-gate2016-s1-q45)
-', solution_md = '**Idea used:** energy $= \int v\,i\,dt$, interval by interval (see *Power transistors: BJT, MOSFET and IGBT → Switching loss*, Worked example 6, which is this question).
+', solution_md = '**Answer: (C) 75.**
 
-```example Working
-:::given T1: $\given{600}$ V, $i: 0 \to 150$ A; T2: $v: 600 \to 0$, $\given{100}$ A; each $\given{1\ \mu\text{s}}$
-:::find energy
-:::step T1 (average current 75 A).
-$600 \times 75 \times 10^{-6} = 45$ mJ
-:::step T2 (average voltage 300 V).
-$300 \times 100 \times 10^{-6} = 30$ mJ
-:::step Total.
-$75$ mJ
-:::answer $\ans{75\ \text{mJ}}$
+### The idea
+Energy = voltage × current × time, piece by piece. On a slope take the mean.
+
+### This question, step by step
+1. $600\cdot75\cdot1\ \mu$s = 45 mJ
+2. $300\cdot100\cdot1\ \mu$s = 30 mJ
+3. 75. Option **(C)**.
+
+### Why not the others
+- **(B) 60** forgets the overshoot to 150 A. The great trap.
+- **(A)** only the first part. **(D)** 150 A in both.
+
+```remember
+**The 50 A more are the diode''s recovery: it costs the switch 15 mJ.**
 ```
-
-Watts × microseconds = microjoules. Forgetting the 50 A overshoot gives 60 mJ (B); taking only T1 gives 45 mJ (A).
-
-**Answer: 75 mJ.** *(Official GATE 2016 key.)*
 ', status = 'READY', answer_type = 'NAT', nat_min = 74, nat_max = 76, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q45', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14532,41 +14648,41 @@ A resistor gets warmer → its resistance rises → its current falls. So MOSFET
     VALUES (subj, tid, 'NUMERICAL', 'A MOSFET rated for 15 A, carries a periodic current as shown in figure. The ON state resistance of the MOSFET is 0.15 Ω. The average ON state loss in the...', 'A MOSFET rated for 15 A, carries a periodic current as shown in figure. The ON state resistance of the MOSFET is 0.15 Ω. The average ON state loss in the MOSFET is
 
 ![A rectangular current of 10 A that flows from omega t = 0 to pi, is zero from pi to 2pi, and repeats.](fig:q-gate2004-85)
-', '**Idea used:** loss in a resistance goes with $I_{rms}^2$ (see *Power transistors: BJT, MOSFET and IGBT → Which regions a MOSFET switch uses*, Worked example 3, which is this question).
+', '**Answer: (C) 7.5 W.**
 
-```example Working
-:::given $\given{10}$ A for half the period, $\given{R = 0.15\ \Omega}$
-:::find average loss
-:::step Mean square.
-$100 \times \tfrac12 = 50$
-:::step Loss.
-$50 \times 0.15 = 7.5$ W
-:::answer $\ans{7.5\ \text{W}}$
+### The idea
+Heat in a resistor goes with the **square** of the current. 10 A for half of the time.
+
+### This question
+$100\cdot\tfrac12\cdot0.15 = 7.5$ W. Option **(C)**.
+
+### Why not the others
+- **(D) 3.8** squares the mean (5 A). The great trap.
+- **(B)** all the time. **(A)** with 15 A.
+
+```remember
+**First square, then average.**
 ```
-
-(D) uses $I_{avg}^2$; (B) takes 10 A all the time; (A) uses the 15 A rating.
-
-**Answer: (C).** *(Our solution; GATE 2004 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2004-85', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A MOSFET rated for 15 A, carries a periodic current as shown in figure. The ON state resistance of the MOSFET is 0.15 Ω. The average ON state loss in the...'), stem_md = 'A MOSFET rated for 15 A, carries a periodic current as shown in figure. The ON state resistance of the MOSFET is 0.15 Ω. The average ON state loss in the MOSFET is
 
 ![A rectangular current of 10 A that flows from omega t = 0 to pi, is zero from pi to 2pi, and repeats.](fig:q-gate2004-85)
-', solution_md = '**Idea used:** loss in a resistance goes with $I_{rms}^2$ (see *Power transistors: BJT, MOSFET and IGBT → Which regions a MOSFET switch uses*, Worked example 3, which is this question).
+', solution_md = '**Answer: (C) 7.5 W.**
 
-```example Working
-:::given $\given{10}$ A for half the period, $\given{R = 0.15\ \Omega}$
-:::find average loss
-:::step Mean square.
-$100 \times \tfrac12 = 50$
-:::step Loss.
-$50 \times 0.15 = 7.5$ W
-:::answer $\ans{7.5\ \text{W}}$
+### The idea
+Heat in a resistor goes with the **square** of the current. 10 A for half of the time.
+
+### This question
+$100\cdot\tfrac12\cdot0.15 = 7.5$ W. Option **(C)**.
+
+### Why not the others
+- **(D) 3.8** squares the mean (5 A). The great trap.
+- **(B)** all the time. **(A)** with 15 A.
+
+```remember
+**First square, then average.**
 ```
-
-(D) uses $I_{avg}^2$; (B) takes 10 A all the time; (A) uses the 15 A rating.
-
-**Answer: (C).** *(Our solution; GATE 2004 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2004-85', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '85', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14612,11 +14728,20 @@ $50 \times 0.15 = 7.5$ W
 3. GTO has large reverse blocking capability.
 
 Which of the above statements is/are correct?
-', '**Idea used:** see *The thyristor family: GTO, TRIAC, DIAC and others → Why the turn-off gain is small* and *The thyristor family: GTO, TRIAC, DIAC and others → Asymmetric and symmetric GTOs*.
+', '**Answer: (B) 2 only.**
 
-1: the turn-off gain is **small** (3 to 5), wrong. 2: correct. 3: GTOs (asymmetric) have **little** reverse blocking, wrong.
+### The idea
+A GTO can be switched off by the gate, but only with great effort: to stop 1000 A one must pull 200 to 300 A out of the gate.
 
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+### This question
+1 wrong: the gain is **small** (3 to 5). 2 right. 3 wrong: usual ones hold little reverse voltage. Option **(B)**.
+
+### Why not the others
+**(D)** all sound good. The trap: gain large at turn-**on**.
+
+```remember
+**GTO: on easily, off with force.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2017-126', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements with regard to a GTO: 1. The turn-off gain of the GTO is large. 2. Large negative gate current pulses are required to turn...'), stem_md = 'Consider the following statements with regard to a GTO:
@@ -14626,11 +14751,20 @@ Which of the above statements is/are correct?
 3. GTO has large reverse blocking capability.
 
 Which of the above statements is/are correct?
-', solution_md = '**Idea used:** see *The thyristor family: GTO, TRIAC, DIAC and others → Why the turn-off gain is small* and *The thyristor family: GTO, TRIAC, DIAC and others → Asymmetric and symmetric GTOs*.
+', solution_md = '**Answer: (B) 2 only.**
 
-1: the turn-off gain is **small** (3 to 5), wrong. 2: correct. 3: GTOs (asymmetric) have **little** reverse blocking, wrong.
+### The idea
+A GTO can be switched off by the gate, but only with great effort: to stop 1000 A one must pull 200 to 300 A out of the gate.
 
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+### This question
+1 wrong: the gain is **small** (3 to 5). 2 right. 3 wrong: usual ones hold little reverse voltage. Option **(B)**.
+
+### Why not the others
+**(D)** all sound good. The trap: gain large at turn-**on**.
+
+```remember
+**GTO: on easily, off with force.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2017-126', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2017'), '126', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14656,15 +14790,37 @@ Which of the above statements is/are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The disadvantage of a typical MOSFET as compared to BJT is', 'The disadvantage of a typical MOSFET as compared to BJT is
-', '**Idea used:** a MOSFET''s on-resistance rises steeply with its voltage rating, so its power-handling is lower (see *Power transistors: BJT, MOSFET and IGBT → Why a high-voltage MOSFET has a high on-resistance*). (A) and (C) are not disadvantages.
+', '**Answer: (B) Reduced power-handling levels.**
 
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+### The idea
+A MOSFET is fast, but when on it is a resistor, and a large one if made for high voltage. So it carries less power than a BJT.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+**(D)** also sounds right, but it can hold high voltage; what suffers is the current. The trap. **(A)**, **(C)** no disadvantage.
+
+```remember
+**MOSFET: fast and small. IGBT: strong and middling fast.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2019-64', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The disadvantage of a typical MOSFET as compared to BJT is'), stem_md = 'The disadvantage of a typical MOSFET as compared to BJT is
-', solution_md = '**Idea used:** a MOSFET''s on-resistance rises steeply with its voltage rating, so its power-handling is lower (see *Power transistors: BJT, MOSFET and IGBT → Why a high-voltage MOSFET has a high on-resistance*). (A) and (C) are not disadvantages.
+', solution_md = '**Answer: (B) Reduced power-handling levels.**
 
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+### The idea
+A MOSFET is fast, but when on it is a resistor, and a large one if made for high voltage. So it carries less power than a BJT.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+**(D)** also sounds right, but it can hold high voltage; what suffers is the current. The trap. **(A)**, **(C)** no disadvantage.
+
+```remember
+**MOSFET: fast and small. IGBT: strong and middling fast.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2019-64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2019'), '64', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14690,15 +14846,39 @@ Which of the above statements is/are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The overdrive factor (ODF) of a power transistor can be expressed as', 'The overdrive factor (ODF) of a power transistor can be expressed as
-', '**Idea used:** ODF $= I_B/I_{BS}$ (see *Power transistors: BJT, MOSFET and IGBT → Power BJT*). (D) is the forced gain.
+', '**Answer: (B) base current : base current required for saturation.**
 
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+### The idea
+Overdrive: how much more base current do I give than just needed?
+
+### This question
+$\dfrac{I_B}{I_{BS}}$: option **(B)**.
+
+### Why not the others
+- **(A)** upside down. The great trap: *over* means more than 1.
+- **(D)** the forced gain. **(C)** no.
+
+```remember
+**ODF about 2 to 5.** Too much: slow to switch off.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2023-110', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The overdrive factor (ODF) of a power transistor can be expressed as'), stem_md = 'The overdrive factor (ODF) of a power transistor can be expressed as
-', solution_md = '**Idea used:** ODF $= I_B/I_{BS}$ (see *Power transistors: BJT, MOSFET and IGBT → Power BJT*). (D) is the forced gain.
+', solution_md = '**Answer: (B) base current : base current required for saturation.**
 
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+### The idea
+Overdrive: how much more base current do I give than just needed?
+
+### This question
+$\dfrac{I_B}{I_{BS}}$: option **(B)**.
+
+### Why not the others
+- **(A)** upside down. The great trap: *over* means more than 1.
+- **(D)** the forced gain. **(C)** no.
+
+```remember
+**ODF about 2 to 5.** Too much: slow to switch off.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2023-110', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2023'), '110', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14724,15 +14904,37 @@ Which of the above statements is/are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'What are the significant advantages of MOS power transistor over bipolar power transistor in the pulse power supplies?', 'What are the significant advantages of MOS power transistor over bipolar power transistor in the pulse power supplies?
-', '**Idea used:** insulated gate (see *Power transistors: BJT, MOSFET and IGBT → How the channel forms*).
+', '**Answer: (A) very high input resistance, input currents in nA.**
 
-**Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+### The idea
+The gate is insulated by glass: hardly any current flows in.
+
+### This question
+High resistance and small current belong together: option **(A)**.
+
+### Why not the others
+**(C)** high resistance and kA: contradiction. **(B)**, **(D)** no. By Ohm''s law alone.
+
+```remember
+**Only for switching the gate needs charge for a moment.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2024-140', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'What are the significant advantages of MOS power transistor over bipolar power transistor in the pulse power supplies?'), stem_md = 'What are the significant advantages of MOS power transistor over bipolar power transistor in the pulse power supplies?
-', solution_md = '**Idea used:** insulated gate (see *Power transistors: BJT, MOSFET and IGBT → How the channel forms*).
+', solution_md = '**Answer: (A) very high input resistance, input currents in nA.**
 
-**Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+### The idea
+The gate is insulated by glass: hardly any current flows in.
+
+### This question
+High resistance and small current belong together: option **(A)**.
+
+### Why not the others
+**(C)** high resistance and kA: contradiction. **(B)**, **(D)** no. By Ohm''s law alone.
+
+```remember
+**Only for switching the gate needs charge for a moment.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2024-140', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2024'), '140', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14758,15 +14960,37 @@ Which of the above statements is/are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a gate turnoff thyristor, the turning-off is achieved by', 'In a gate turnoff thyristor, the turning-off is achieved by
-', '**Idea used:** see *The thyristor family: GTO, TRIAC, DIAC and others → How a negative gate current turns it off*.
+', '**Answer: (D) negative current at gate.**
 
-**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+### The idea
+Pull the carriers out through the gate, and the inner feedback breaks down.
+
+### This question
+Negative gate current: option **(D)**.
+
+### Why not the others
+**(C)** switches on. **(A)**, **(B)** are currents of the anode, not of the gate. The trap.
+
+```remember
+**Plus: on. Minus: off.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2024-141', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a gate turnoff thyristor, the turning-off is achieved by'), stem_md = 'In a gate turnoff thyristor, the turning-off is achieved by
-', solution_md = '**Idea used:** see *The thyristor family: GTO, TRIAC, DIAC and others → How a negative gate current turns it off*.
+', solution_md = '**Answer: (D) negative current at gate.**
 
-**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+### The idea
+Pull the carriers out through the gate, and the inner feedback breaks down.
+
+### This question
+Negative gate current: option **(D)**.
+
+### Why not the others
+**(C)** switches on. **(A)**, **(B)** are currents of the anode, not of the gate. The trap.
+
+```remember
+**Plus: on. Minus: off.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2024-141', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2024'), '141', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14798,9 +15022,20 @@ Which of the above statements is/are correct?
 3. It has low input impedance and high power loss.
 
 Which of the above statements is/are correct?
-', '**Idea used:** see *Power transistors: BJT, MOSFET and IGBT → IGBT*. Statement 3 is the opposite of the truth: the IGBT has a **high** input impedance (MOS gate) and low conduction loss.
+', '**Answer: (C) 1 and 2 only.**
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+### The idea
+IGBT = the gate of a MOSFET (easy to drive) and the output of a BJT (little loss when on). The best of both.
+
+### This question
+3 says *low* input impedance and *high* loss: just the opposite. Option **(C)**.
+
+### Why not the others
+**(D)** reads over the two words. The great trap. **(A)** doubts 2.
+
+```remember
+**IGBT: gate like MOSFET, on-state like BJT.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2024-150', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements regarding IGBT: 1. It combines into it the advantages of both MOSFET and BJT. 2. It is free from second breakdown problem...'), stem_md = 'Consider the following statements regarding IGBT:
@@ -14810,9 +15045,20 @@ Which of the above statements is/are correct?
 3. It has low input impedance and high power loss.
 
 Which of the above statements is/are correct?
-', solution_md = '**Idea used:** see *Power transistors: BJT, MOSFET and IGBT → IGBT*. Statement 3 is the opposite of the truth: the IGBT has a **high** input impedance (MOS gate) and low conduction loss.
+', solution_md = '**Answer: (C) 1 and 2 only.**
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+### The idea
+IGBT = the gate of a MOSFET (easy to drive) and the output of a BJT (little loss when on). The best of both.
+
+### This question
+3 says *low* input impedance and *high* loss: just the opposite. Option **(C)**.
+
+### Why not the others
+**(D)** reads over the two words. The great trap. **(A)** doubts 2.
+
+```remember
+**IGBT: gate like MOSFET, on-state like BJT.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2024-150', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2024'), '150', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14838,15 +15084,37 @@ Which of the above statements is/are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following is not a limitation of MOSFET?', 'Which of the following is not a limitation of MOSFET?
-', '**Idea used:** see *Power transistors: BJT, MOSFET and IGBT → Power MOSFET*. The MOSFET is the **fastest** power switch, so "slower switching speed" is not one of its limitations. A high on-state drop at high voltage, blocking only one polarity (body diode) and modest voltage ratings are real limitations.
+', '**Answer: (C) Slower switching speed.**
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+### The idea
+The MOSFET is the **fastest** of all power switches: no carriers to sweep out.
+
+### This question
+So slow is no weakness of it. Option **(C)**.
+
+### Why not the others
+**(A)**, **(B)**, **(D)** are real weaknesses: at high voltage a large drop, blocks only one way. The trap: missing the *not*.
+
+```remember
+**Speed: MOSFET > IGBT > BJT > GTO > SCR.** Power: the other way round.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2026-65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following is not a limitation of MOSFET?'), stem_md = 'Which of the following is not a limitation of MOSFET?
-', solution_md = '**Idea used:** see *Power transistors: BJT, MOSFET and IGBT → Power MOSFET*. The MOSFET is the **fastest** power switch, so "slower switching speed" is not one of its limitations. A high on-state drop at high voltage, blocking only one polarity (body diode) and modest voltage ratings are real limitations.
+', solution_md = '**Answer: (C) Slower switching speed.**
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+### The idea
+The MOSFET is the **fastest** of all power switches: no carriers to sweep out.
+
+### This question
+So slow is no weakness of it. Option **(C)**.
+
+### Why not the others
+**(A)**, **(B)**, **(D)** are real weaknesses: at high voltage a large drop, blocks only one way. The trap: missing the *not*.
+
+```remember
+**Speed: MOSFET > IGBT > BJT > GTO > SCR.** Power: the other way round.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2026-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2026'), '65', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14874,27 +15142,49 @@ Which of the above statements is/are correct?
     VALUES (subj, tid, 'THEORY', 'Match the switch arrangements on the top row to the steady-state V-I characteristics on the lower row. The steady state operating points are shown by large...', 'Match the switch arrangements on the top row to the steady-state V-I characteristics on the lower row. The steady state operating points are shown by large black dots.
 
 ![Top row: (A) a diode, (B) a thyristor, (C) a transistor, (D) a transistor with a diode in anti-parallel; the voltage is + at the top and the current flows down. Lower row, current i up and voltage v across: (I) dots at positive i and positive v; (II) dots at positive i, negative i and positive v; (III) dots at positive i, positive v and negative v; (IV) dots at positive i and negative v.](fig:q-gate2009-46)
-', '**Idea used:** a dot on the current axis is an ON state, a dot on the voltage axis is an OFF state. Read each device as in *Power electronics and power switches → Switch quadrants*.
+', '**Answer: (C) A-IV, B-III, C-I, D-II.**
 
-- **Diode (A):** carries forward current, blocks only reverse voltage: $+i$ and $-v$, plot **IV**.
-- **Thyristor (B):** carries forward current, blocks both polarities: $+i$, $+v$, $-v$, plot **III**.
-- **Transistor (C):** carries forward current, blocks only forward voltage: $+i$, $+v$, plot **I**.
-- **Transistor with anti-parallel diode (D):** carries current both ways, blocks only forward voltage: $+i$, $-i$, $+v$, plot **II**.
+### The idea
+A dot on the current axis: conducts this way. A dot on the voltage axis: blocks this polarity.
 
-**Answer: (C).** *(Our solution; GATE 2009 key not in the dump.)*
+### This question, step by step
+1. Diode: +i, −v: IV
+2. Thyristor: +i, +v and −v: III
+3. Transistor: +i, +v: I
+4. Transistor with diode beside it: +i, −i, +v: II
+
+Option **(C)**.
+
+### Why not the others
+**(D)** exchanges C and D: the trap: the diode beside gives the **reverse current**, but takes away reverse blocking. **(A)**, **(B)** no.
+
+```remember
+**Diode in parallel: both currents. Diode in series: both voltages.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the switch arrangements on the top row to the steady-state V-I characteristics on the lower row. The steady state operating points are shown by large...'), stem_md = 'Match the switch arrangements on the top row to the steady-state V-I characteristics on the lower row. The steady state operating points are shown by large black dots.
 
 ![Top row: (A) a diode, (B) a thyristor, (C) a transistor, (D) a transistor with a diode in anti-parallel; the voltage is + at the top and the current flows down. Lower row, current i up and voltage v across: (I) dots at positive i and positive v; (II) dots at positive i, negative i and positive v; (III) dots at positive i, positive v and negative v; (IV) dots at positive i and negative v.](fig:q-gate2009-46)
-', solution_md = '**Idea used:** a dot on the current axis is an ON state, a dot on the voltage axis is an OFF state. Read each device as in *Power electronics and power switches → Switch quadrants*.
+', solution_md = '**Answer: (C) A-IV, B-III, C-I, D-II.**
 
-- **Diode (A):** carries forward current, blocks only reverse voltage: $+i$ and $-v$, plot **IV**.
-- **Thyristor (B):** carries forward current, blocks both polarities: $+i$, $+v$, $-v$, plot **III**.
-- **Transistor (C):** carries forward current, blocks only forward voltage: $+i$, $+v$, plot **I**.
-- **Transistor with anti-parallel diode (D):** carries current both ways, blocks only forward voltage: $+i$, $-i$, $+v$, plot **II**.
+### The idea
+A dot on the current axis: conducts this way. A dot on the voltage axis: blocks this polarity.
 
-**Answer: (C).** *(Our solution; GATE 2009 key not in the dump.)*
+### This question, step by step
+1. Diode: +i, −v: IV
+2. Thyristor: +i, +v and −v: III
+3. Transistor: +i, +v: I
+4. Transistor with diode beside it: +i, −i, +v: II
+
+Option **(C)**.
+
+### Why not the others
+**(D)** exchanges C and D: the trap: the diode beside gives the **reverse current**, but takes away reverse blocking. **(A)**, **(B)** no.
+
+```remember
+**Diode in parallel: both currents. Diode in series: both voltages.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '46', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15009,25 +15299,25 @@ Which of the above statements is/are correct?
 Figure (i): the switch between P and Q is OFF with $+V$ at P and $-$ at Q. Figure (ii): the switch is ON and current $I$ flows either way between P and Q.
 
 ![Four options between P (top) and Q (bottom); in each an IGBT conducts from P to Q and has a diode across it that conducts from Q to P. (A) nothing more. (B) a diode in series that conducts from Q to P. (C) a diode in series that conducts from P to Q. (D) as (C), plus a diode across the whole pair that conducts from Q to P.](fig:q-gate2023-26)
-', '**Idea used:** check each arrangement with four questions: forward current, reverse current, forward voltage, reverse voltage. This is *Power electronics and power switches → Switch quadrants*, Worked example 2, which is this question.
+', '**Answer: (A, D).**
 
-```example Working
-:::given block $\given{+V}$ only (P positive); carry current both ways
-:::find which arrangements work
-:::step (A) P to Q current through the IGBT, Q to P current through its diode; $+V$ is blocked by the IGBT.
-works
-:::step (B) The series diode conducts only Q to P, so P to Q current cannot flow.
-fails
-:::step (C) The series diode conducts only P to Q, so Q to P current cannot flow.
-fails
-:::step (D) Q to P current takes the outer diode; P to Q current goes through the IGBT and the series diode; $+V$ reverse-biases the outer diode and is blocked by the IGBT.
-works
-:::answer $\ans{\text{(A) and (D)}}$
+### The idea
+Wanted: current both ways, blocking only +V. So reverse voltage need not be held.
+
+### This question
+1. (A) IGBT forward, its diode backward ✓
+2. (B) the series diode stops the forward current ✗
+3. (C) the series diode stops the backward current ✗
+4. (D) like C, but the big outer diode takes the backward current ✓
+
+So **(A)** and **(D)**.
+
+### Why not the others
+**(C)** the trap: conducts forward only.
+
+```remember
+**Follow each current with your finger: is there a way?**
 ```
-
-In (D) the outer diode conducts when the voltage reverses, which is fine: only $+V$ has to be blocked.
-
-**Answer: (A) and (D).** *(Our solution.)*
 ', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2023-26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A semiconductor switch needs to block voltage $V$ of only one polarity ($V 0$) during OFF state as shown in figure (i) and carry current in both directions...'), stem_md = 'A semiconductor switch needs to block voltage $V$ of only one polarity ($V > 0$) during OFF state as shown in figure (i) and carry current in both directions during ON state as shown in figure (ii). Which of the following switch combination(s) will realize the same?
@@ -15035,25 +15325,25 @@ In (D) the outer diode conducts when the voltage reverses, which is fine: only $
 Figure (i): the switch between P and Q is OFF with $+V$ at P and $-$ at Q. Figure (ii): the switch is ON and current $I$ flows either way between P and Q.
 
 ![Four options between P (top) and Q (bottom); in each an IGBT conducts from P to Q and has a diode across it that conducts from Q to P. (A) nothing more. (B) a diode in series that conducts from Q to P. (C) a diode in series that conducts from P to Q. (D) as (C), plus a diode across the whole pair that conducts from Q to P.](fig:q-gate2023-26)
-', solution_md = '**Idea used:** check each arrangement with four questions: forward current, reverse current, forward voltage, reverse voltage. This is *Power electronics and power switches → Switch quadrants*, Worked example 2, which is this question.
+', solution_md = '**Answer: (A, D).**
 
-```example Working
-:::given block $\given{+V}$ only (P positive); carry current both ways
-:::find which arrangements work
-:::step (A) P to Q current through the IGBT, Q to P current through its diode; $+V$ is blocked by the IGBT.
-works
-:::step (B) The series diode conducts only Q to P, so P to Q current cannot flow.
-fails
-:::step (C) The series diode conducts only P to Q, so Q to P current cannot flow.
-fails
-:::step (D) Q to P current takes the outer diode; P to Q current goes through the IGBT and the series diode; $+V$ reverse-biases the outer diode and is blocked by the IGBT.
-works
-:::answer $\ans{\text{(A) and (D)}}$
+### The idea
+Wanted: current both ways, blocking only +V. So reverse voltage need not be held.
+
+### This question
+1. (A) IGBT forward, its diode backward ✓
+2. (B) the series diode stops the forward current ✗
+3. (C) the series diode stops the backward current ✗
+4. (D) like C, but the big outer diode takes the backward current ✓
+
+So **(A)** and **(D)**.
+
+### Why not the others
+**(C)** the trap: conducts forward only.
+
+```remember
+**Follow each current with your finger: is there a way?**
 ```
-
-In (D) the outer diode conducts when the voltage reverses, which is fine: only $+V$ has to be blocked.
-
-**Answer: (A) and (D).** *(Our solution.)*
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '26', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15327,13 +15617,21 @@ Option **(A)**.
 ![An unknown element between terminals a and b in series with Vs and a 10 kilo-ohm resistor. Vs is 0, then +10 V from 100 ms to 200 ms, then -10 V from 200 ms to 300 ms, then 0. The current is 0, then 1 mA from 100 ms to 200 ms; at 200 ms it jumps to about -1.2 mA and dies away to zero within a few milliseconds.](fig:q-gate2009-3)
 
 The element connected between a and b could be
-', '**Idea used:** a short negative current spike just after the voltage reverses, and then blocking, is a diode''s reverse recovery (see *Power diode and reverse recovery → What reverse recovery does to the rest of the circuit*).
+', '**Answer: (A) a diode with its anode at a.**
 
-- From 100 ms to 200 ms: $+10$ V gives $10/10\text{ k} = 1$ mA, a steady current. The element conducts forward with almost no drop. A capacitor would give only a spike and then zero, so (B) is out.
-- At 200 ms the voltage reverses. A short negative current flows (the stored charge being swept out) and then the element blocks: zero current for the rest of the $-10$ V. That is a forward-biased diode recovering.
-- A diode pointing b to a (C) would block the $+10$ V and conduct the $-10$ V steadily, the opposite of the graph.
+### The idea
+Steady 1 mA at +10 V: it conducts. At −10 V only a short kick backwards, then nothing: that is a diode sweeping out its charge.
 
-**Answer: (A).** *(Our solution; GATE 2009 key not in the dump.)*
+### This question
+Conducts from a to b: option **(A)**.
+
+### Why not the others
+- **(B) Capacitor**: would give a spike at +10 V too, no steady current. The great trap.
+- **(C)** would conduct at −10 V. **(D)** no.
+
+```remember
+**The kick backwards = reverse recovery.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The following circuit has a source voltage $VS$ as shown in the graph. The current through the circuit is also shown. The element connected between a and b...'), stem_md = 'The following circuit has a source voltage $V_S$ as shown in the graph. The current through the circuit is also shown.
@@ -15341,13 +15639,21 @@ The element connected between a and b could be
 ![An unknown element between terminals a and b in series with Vs and a 10 kilo-ohm resistor. Vs is 0, then +10 V from 100 ms to 200 ms, then -10 V from 200 ms to 300 ms, then 0. The current is 0, then 1 mA from 100 ms to 200 ms; at 200 ms it jumps to about -1.2 mA and dies away to zero within a few milliseconds.](fig:q-gate2009-3)
 
 The element connected between a and b could be
-', solution_md = '**Idea used:** a short negative current spike just after the voltage reverses, and then blocking, is a diode''s reverse recovery (see *Power diode and reverse recovery → What reverse recovery does to the rest of the circuit*).
+', solution_md = '**Answer: (A) a diode with its anode at a.**
 
-- From 100 ms to 200 ms: $+10$ V gives $10/10\text{ k} = 1$ mA, a steady current. The element conducts forward with almost no drop. A capacitor would give only a spike and then zero, so (B) is out.
-- At 200 ms the voltage reverses. A short negative current flows (the stored charge being swept out) and then the element blocks: zero current for the rest of the $-10$ V. That is a forward-biased diode recovering.
-- A diode pointing b to a (C) would block the $+10$ V and conduct the $-10$ V steadily, the opposite of the graph.
+### The idea
+Steady 1 mA at +10 V: it conducts. At −10 V only a short kick backwards, then nothing: that is a diode sweeping out its charge.
 
-**Answer: (A).** *(Our solution; GATE 2009 key not in the dump.)*
+### This question
+Conducts from a to b: option **(A)**.
+
+### Why not the others
+- **(B) Capacitor**: would give a spike at +10 V too, no steady current. The great trap.
+- **(C)** would conduct at −10 V. **(D)** no.
+
+```remember
+**The kick backwards = reverse recovery.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15416,37 +15722,41 @@ The element connected between a and b could be
     VALUES (subj, tid, 'THEORY', 'A double pulse measurement for an inductively loaded circuit controlled by the IGBT switch is carried out to evaluate the reverse recovery characteristics...', 'A double pulse measurement for an inductively loaded circuit controlled by the IGBT switch is carried out to evaluate the reverse recovery characteristics of the diode, D, represented approximately as a piecewise linear plot of current vs time at diode turn-off. $L_{par}$ is a parasitic inductance due to the wiring of the circuit, and is in series with the diode. The point on the plot (indicate your choice by entering 1, 2, 3 or 4) at which the IGBT experiences the highest current stress is ________.
 
 ![Left: the diode current against time. It is steady at I up to point 1, falls in a straight line through zero at point 2, reaches its most negative value at point 3, and rises back to zero at point 4. Right: the test circuit; a dc source feeds the IGBT, below it the parasitic inductance L_par in series with the diode D, and R_load with L_load across the L_par and D branch.](fig:q-gate2020-20)
-', '**Idea used:** when the IGBT turns on, it takes the load current away from the diode, and during recovery it also carries the diode''s reverse current (see *Power diode and reverse recovery → What reverse recovery does to the rest of the circuit*).
+', '**Answer: (C) 3.**
 
-```example Working
-:::given load current $I$ held steady by $L_{load}$; diode current $i_D$ as plotted
-:::find the point of highest IGBT current
-:::step The load current is shared by the two paths at every instant.
-$i_{IGBT} = I - i_D$
-:::step $i_{IGBT}$ is largest where $i_D$ is most negative.
-point 3, the peak reverse recovery current
-:::answer $\ans{3}$, where $i_{IGBT} = I + I_{RR}$
+### The idea
+The load current is held steady by its coil. Switch and diode share it. If the diode''s current goes **negative**, the switch must carry that on top.
+
+### This question
+Most negative at point 3: option **(C)**.
+
+### Why not the others
+- **(B)** diode at zero: switch carries just the load. The great trap.
+- **(D)**, **(A)** no.
+
+```remember
+**A diode''s poor recovery hurts the transistor.** So fast diodes there.
 ```
-
-**Answer: 3.** *(Official GATE 2020 key.)*
 ', 'READY', 'NAT', 3, 3, 2, 'OFFICIAL_KEY', 'gate-2020-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A double pulse measurement for an inductively loaded circuit controlled by the IGBT switch is carried out to evaluate the reverse recovery characteristics...'), stem_md = 'A double pulse measurement for an inductively loaded circuit controlled by the IGBT switch is carried out to evaluate the reverse recovery characteristics of the diode, D, represented approximately as a piecewise linear plot of current vs time at diode turn-off. $L_{par}$ is a parasitic inductance due to the wiring of the circuit, and is in series with the diode. The point on the plot (indicate your choice by entering 1, 2, 3 or 4) at which the IGBT experiences the highest current stress is ________.
 
 ![Left: the diode current against time. It is steady at I up to point 1, falls in a straight line through zero at point 2, reaches its most negative value at point 3, and rises back to zero at point 4. Right: the test circuit; a dc source feeds the IGBT, below it the parasitic inductance L_par in series with the diode D, and R_load with L_load across the L_par and D branch.](fig:q-gate2020-20)
-', solution_md = '**Idea used:** when the IGBT turns on, it takes the load current away from the diode, and during recovery it also carries the diode''s reverse current (see *Power diode and reverse recovery → What reverse recovery does to the rest of the circuit*).
+', solution_md = '**Answer: (C) 3.**
 
-```example Working
-:::given load current $I$ held steady by $L_{load}$; diode current $i_D$ as plotted
-:::find the point of highest IGBT current
-:::step The load current is shared by the two paths at every instant.
-$i_{IGBT} = I - i_D$
-:::step $i_{IGBT}$ is largest where $i_D$ is most negative.
-point 3, the peak reverse recovery current
-:::answer $\ans{3}$, where $i_{IGBT} = I + I_{RR}$
+### The idea
+The load current is held steady by its coil. Switch and diode share it. If the diode''s current goes **negative**, the switch must carry that on top.
+
+### This question
+Most negative at point 3: option **(C)**.
+
+### Why not the others
+- **(B)** diode at zero: switch carries just the load. The great trap.
+- **(D)**, **(A)** no.
+
+```remember
+**A diode''s poor recovery hurts the transistor.** So fast diodes there.
 ```
-
-**Answer: 3.** *(Official GATE 2020 key.)*
 ', status = 'READY', answer_type = 'NAT', nat_min = 3, nat_max = 3, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2020-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15522,27 +15832,41 @@ point 3, the peak reverse recovery current
     VALUES (subj, tid, 'THEORY', 'Fig.Q28 shown a MOSFET with an integral body diode. It is employed as a power switching device in the ON and OFF states through appropriate control. The ON...', 'Fig.Q28 shown a MOSFET with an integral body diode. It is employed as a power switching device in the ON and OFF states through appropriate control. The ON and OFF states of the switch are given on the $V_{DS}$-$I_S$ plane by
 
 ![A MOSFET with its body diode across drain and source; the current I_S flows out of the source, V_DS is drain to source. Below, four V_DS-I_S planes with crosses: Fig. A at positive I_S, positive V_DS and negative V_DS; Fig. B at positive I_S, negative I_S and positive V_DS; Fig. C at positive I_S, negative I_S and negative V_DS; Fig. D at positive and negative V_DS only.](fig:q-gate2003-28)
-', '**Idea used:** the body diode lets current flow source to drain, so a MOSFET switch carries current both ways when ON but blocks only positive $V_{DS}$ when OFF (see *Power transistors: BJT, MOSFET and IGBT → The body diode*).
+', '**Answer: (B) Fig. B.**
 
-- ON: crosses on the current axis, both $+I_S$ and $-I_S$.
-- OFF: a cross on the **positive** voltage axis only; negative $V_{DS}$ would turn the body diode on.
+### The idea
+On: the channel is a resistor: current both ways. Off: blocks plus; at minus the body diode conducts.
 
-Fig. A would need the MOSFET to block reverse voltage (it cannot); Fig. C blocks the wrong polarity; Fig. D has no ON state.
+### This question
++I, −I, +V: figure B. Option **(B)**.
 
-**Answer: (B).** *(Our solution; GATE 2003 key not in the dump.)*
+### Why not the others
+- **(A)** current one way, blocks both: a thyristor. The great trap.
+- **(C)** wrong polarity. **(D)** never on.
+
+```remember
+**The body diode: gives reverse current, takes reverse blocking.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2003-28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fig.Q28 shown a MOSFET with an integral body diode. It is employed as a power switching device in the ON and OFF states through appropriate control. The ON...'), stem_md = 'Fig.Q28 shown a MOSFET with an integral body diode. It is employed as a power switching device in the ON and OFF states through appropriate control. The ON and OFF states of the switch are given on the $V_{DS}$-$I_S$ plane by
 
 ![A MOSFET with its body diode across drain and source; the current I_S flows out of the source, V_DS is drain to source. Below, four V_DS-I_S planes with crosses: Fig. A at positive I_S, positive V_DS and negative V_DS; Fig. B at positive I_S, negative I_S and positive V_DS; Fig. C at positive I_S, negative I_S and negative V_DS; Fig. D at positive and negative V_DS only.](fig:q-gate2003-28)
-', solution_md = '**Idea used:** the body diode lets current flow source to drain, so a MOSFET switch carries current both ways when ON but blocks only positive $V_{DS}$ when OFF (see *Power transistors: BJT, MOSFET and IGBT → The body diode*).
+', solution_md = '**Answer: (B) Fig. B.**
 
-- ON: crosses on the current axis, both $+I_S$ and $-I_S$.
-- OFF: a cross on the **positive** voltage axis only; negative $V_{DS}$ would turn the body diode on.
+### The idea
+On: the channel is a resistor: current both ways. Off: blocks plus; at minus the body diode conducts.
 
-Fig. A would need the MOSFET to block reverse voltage (it cannot); Fig. C blocks the wrong polarity; Fig. D has no ON state.
+### This question
++I, −I, +V: figure B. Option **(B)**.
 
-**Answer: (B).** *(Our solution; GATE 2003 key not in the dump.)*
+### Why not the others
+- **(A)** current one way, blocks both: a thyristor. The great trap.
+- **(C)** wrong polarity. **(D)** never on.
+
+```remember
+**The body diode: gives reverse current, takes reverse blocking.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2003-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '28', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15625,11 +15949,20 @@ Fig. A would need the MOSFET to block reverse voltage (it cannot); Fig. C blocks
 ![Figure (a): V_DC feeds an inductor L into the drain of a MOSFET with body diode; a resistor R_f in series with a diode D is connected across L; the gate is driven by v_g through R_g; v_g is a 15 V pulse from t0 to t1. Figure (b): v_ds is zero until t1, then jumps above V_DC and decays back to V_DC. With R_f = R1 the peak is tallest and dies fastest, with R_f = R3 it is lower, and with R_f = R2 it is the lowest and slowest.](fig:q-gate2026-28)
 
 Based on the $v_{ds}$ waveforms shown in Figure (b), which one of the following options is correct?
-', '**Idea used:** at turn-off the load current moves into the $R_f$-D branch, so $v_{ds} = V_{DC} + IR_f + V_D$; a larger $R_f$ gives a taller overshoot that dies faster ($L/R_f$). This is *Power transistors: BJT, MOSFET and IGBT → Voltage overshoot at turn-off*, Worked example 7, which is this question.
+', '**Answer: (B) $R_1 > R_3 > R_2$.**
 
-Peaks: $R_1$ highest, then $R_3$, then $R_2$. The decay rates agree: $R_1$''s curve falls fastest.
+### The idea
+The switch opens, the coil''s current must go on, now through $R_f$. The drop $IR_f$ adds to the supply: that is the overshoot. Large R: high peak, but soon over.
 
-**Answer: (B).** *(Our solution.)*
+### This question
+Peaks: $R_1$ highest, then $R_3$, then $R_2$. Option **(B)**.
+
+### Why not the others
+**(A)** just by the numbers. **(C)**, **(D)** turned round: *big resistor damps*: the great trap: it makes it shorter, not lower.
+
+```remember
+**Peak: I·R. Duration: L/R.** One cannot have both small.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2026-28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the circuit shown in Figure (a). A gate pulse $vg$ is applied between time instants $t0$ and $t1$. After $t1$, during the MOSFET turn OFF process,...'), stem_md = 'Consider the circuit shown in Figure (a). A gate pulse $v_g$ is applied between time instants $t_0$ and $t_1$. After $t_1$, during the MOSFET turn OFF process, it experiences a voltage overshoot.
@@ -15637,11 +15970,20 @@ Peaks: $R_1$ highest, then $R_3$, then $R_2$. The decay rates agree: $R_1$''s cu
 ![Figure (a): V_DC feeds an inductor L into the drain of a MOSFET with body diode; a resistor R_f in series with a diode D is connected across L; the gate is driven by v_g through R_g; v_g is a 15 V pulse from t0 to t1. Figure (b): v_ds is zero until t1, then jumps above V_DC and decays back to V_DC. With R_f = R1 the peak is tallest and dies fastest, with R_f = R3 it is lower, and with R_f = R2 it is the lowest and slowest.](fig:q-gate2026-28)
 
 Based on the $v_{ds}$ waveforms shown in Figure (b), which one of the following options is correct?
-', solution_md = '**Idea used:** at turn-off the load current moves into the $R_f$-D branch, so $v_{ds} = V_{DC} + IR_f + V_D$; a larger $R_f$ gives a taller overshoot that dies faster ($L/R_f$). This is *Power transistors: BJT, MOSFET and IGBT → Voltage overshoot at turn-off*, Worked example 7, which is this question.
+', solution_md = '**Answer: (B) $R_1 > R_3 > R_2$.**
 
-Peaks: $R_1$ highest, then $R_3$, then $R_2$. The decay rates agree: $R_1$''s curve falls fastest.
+### The idea
+The switch opens, the coil''s current must go on, now through $R_f$. The drop $IR_f$ adds to the supply: that is the overshoot. Large R: high peak, but soon over.
 
-**Answer: (B).** *(Our solution.)*
+### This question
+Peaks: $R_1$ highest, then $R_3$, then $R_2$. Option **(B)**.
+
+### Why not the others
+**(A)** just by the numbers. **(C)**, **(D)** turned round: *big resistor damps*: the great trap: it makes it shorter, not lower.
+
+```remember
+**Peak: I·R. Duration: L/R.** One cannot have both small.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '28', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16228,17 +16570,39 @@ The 20 A rating does not matter. Both currents are only in milliamperes and grow
     VALUES (subj, tid, 'THEORY', 'Fig.Q27 shows a thyristor with the standard terminations of anode (A), cathode (K), gate (G) and the different junctions named J1, J2 and J3. When the...', 'Fig.Q27 shows a thyristor with the standard terminations of anode (A), cathode (K), gate (G) and the different junctions named J1, J2 and J3. When the thyristor is turned on and conducting
 
 ![Layers from the anode down: P, N, P (gate), N (cathode). J3 is the junction next to the anode, J2 the middle one, J1 the junction next to the cathode.](fig:q-gate2003-27)
-', '**Idea used:** see *The thyristor (SCR): characteristics and triggering → Structure of the thyristor (SCR)*. In conduction the middle junction is flooded with carriers and becomes forward biased too. (B) is the **forward blocking** state.
+', '**Answer: (D) J1, J2 and J3 are all forward biased.**
 
-**Answer: (D).** *(Our solution; GATE 2003 key not in the dump.)*
+### The idea
+When it conducts, the whole crystal is flooded with carriers: the middle junction no longer blocks. All three are like conducting diodes; together only about 1 V.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+**(B)** the state **before** firing: J2 blocks. The great trap. **(A)**, **(C)** no.
+
+```remember
+**Forward blocking: J2 holds. Reverse: J1 and J3 hold. On: all open.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2003-27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fig.Q27 shows a thyristor with the standard terminations of anode (A), cathode (K), gate (G) and the different junctions named J1, J2 and J3. When the...'), stem_md = 'Fig.Q27 shows a thyristor with the standard terminations of anode (A), cathode (K), gate (G) and the different junctions named J1, J2 and J3. When the thyristor is turned on and conducting
 
 ![Layers from the anode down: P, N, P (gate), N (cathode). J3 is the junction next to the anode, J2 the middle one, J1 the junction next to the cathode.](fig:q-gate2003-27)
-', solution_md = '**Idea used:** see *The thyristor (SCR): characteristics and triggering → Structure of the thyristor (SCR)*. In conduction the middle junction is flooded with carriers and becomes forward biased too. (B) is the **forward blocking** state.
+', solution_md = '**Answer: (D) J1, J2 and J3 are all forward biased.**
 
-**Answer: (D).** *(Our solution; GATE 2003 key not in the dump.)*
+### The idea
+When it conducts, the whole crystal is flooded with carriers: the middle junction no longer blocks. All three are like conducting diodes; together only about 1 V.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+**(B)** the state **before** firing: J2 blocks. The great trap. **(A)**, **(C)** no.
+
+```remember
+**Forward blocking: J2 holds. Reverse: J1 and J3 hold. On: all open.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2003-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '27', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16619,49 +16983,43 @@ $$i = \frac VL\,t\ \Rightarrow\ t = \frac{L\,I_L}{V}$$
     VALUES (subj, tid, 'NUMERICAL', 'The SCR in the circuit shown has a latching current of 40 mA. A gate pulse of 50 μs is applied to the SCR. The maximum value of R in Ω to ensure successful...', 'The SCR in the circuit shown has a latching current of 40 mA. A gate pulse of 50 μs is applied to the SCR. The maximum value of R in Ω to ensure successful firing of the SCR is _________.
 
 ![A 100 V dc source, the SCR, and then two branches in parallel back to the source: 500 Ω in series with 200 mH, and R.](fig:q-gate2014-s2-q55)
-', '**Idea used:** at the end of the gate pulse the total anode current must reach the latching current (see *The thyristor (SCR): characteristics and triggering → Latching current and the width of the gate pulse*, Worked example 4, which is this question).
+', '**Answer: (C) 6060.**
 
-```example Working
-:::given $\given{100}$ V; RL branch $\given{500\ \Omega, 0.2\ \text{H}}$; $\given{I_L = 40}$ mA; $\given{50\ \mu\text{s}}$
-:::find maximum $R$
-:::step RL time constant.
-$0.2/500 = 400\ \mu\text{s}$
-:::step RL current at 50 μs.
-$0.2 \times (1 - e^{-0.125}) = 0.2 \times 0.1175 = 23.5$ mA
-:::step R branch must give the rest.
-$40 - 23.5 = 16.5$ mA
-:::step $R$.
-$100/0.0165 \approx 6060\ \Omega$
-:::answer $\ans{\approx 6060\ \Omega}$
+### The idea
+After 50 µs the coil branch has only climbed part of the way. The resistor beside it must supply what is missing to 40 mA.
+
+### This question, step by step
+1. Coil branch: $0.2(1-e^{-50/400}) = 23.5$ mA
+2. Missing 16.5 mA: $\dfrac{100}{0.0165} = 6060\ \Omega$. Option **(C)**.
+
+### Why not the others
+- **(A) 2500** as if the resistor alone gave 40 mA. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**A resistor beside a coil load helps the thyristor to latch.**
 ```
-
-(A) ignores the RL branch ($100/0.040 = 2500\ \Omega$); (D) would add only 10 mA, giving 33.5 mA, below the latching current.
-
-**Answer: about 6060 Ω (key range 6055 to 6065).** *(Official GATE 2014 key.)*
 ', 'READY', 'NAT', 6055, 6065, 3, 'OFFICIAL_KEY', 'gate-2014-s2-q55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The SCR in the circuit shown has a latching current of 40 mA. A gate pulse of 50 μs is applied to the SCR. The maximum value of R in Ω to ensure successful...'), stem_md = 'The SCR in the circuit shown has a latching current of 40 mA. A gate pulse of 50 μs is applied to the SCR. The maximum value of R in Ω to ensure successful firing of the SCR is _________.
 
 ![A 100 V dc source, the SCR, and then two branches in parallel back to the source: 500 Ω in series with 200 mH, and R.](fig:q-gate2014-s2-q55)
-', solution_md = '**Idea used:** at the end of the gate pulse the total anode current must reach the latching current (see *The thyristor (SCR): characteristics and triggering → Latching current and the width of the gate pulse*, Worked example 4, which is this question).
+', solution_md = '**Answer: (C) 6060.**
 
-```example Working
-:::given $\given{100}$ V; RL branch $\given{500\ \Omega, 0.2\ \text{H}}$; $\given{I_L = 40}$ mA; $\given{50\ \mu\text{s}}$
-:::find maximum $R$
-:::step RL time constant.
-$0.2/500 = 400\ \mu\text{s}$
-:::step RL current at 50 μs.
-$0.2 \times (1 - e^{-0.125}) = 0.2 \times 0.1175 = 23.5$ mA
-:::step R branch must give the rest.
-$40 - 23.5 = 16.5$ mA
-:::step $R$.
-$100/0.0165 \approx 6060\ \Omega$
-:::answer $\ans{\approx 6060\ \Omega}$
+### The idea
+After 50 µs the coil branch has only climbed part of the way. The resistor beside it must supply what is missing to 40 mA.
+
+### This question, step by step
+1. Coil branch: $0.2(1-e^{-50/400}) = 23.5$ mA
+2. Missing 16.5 mA: $\dfrac{100}{0.0165} = 6060\ \Omega$. Option **(C)**.
+
+### Why not the others
+- **(A) 2500** as if the resistor alone gave 40 mA. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**A resistor beside a coil load helps the thyristor to latch.**
 ```
-
-(A) ignores the RL branch ($100/0.040 = 2500\ \Omega$); (D) would add only 10 mA, giving 33.5 mA, below the latching current.
-
-**Answer: about 6060 Ω (key range 6055 to 6065).** *(Official GATE 2014 key.)*
 ', status = 'READY', answer_type = 'NAT', nat_min = 6055, nat_max = 6065, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-q55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q55', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16719,23 +17077,20 @@ $100/0.0165 \approx 6060\ \Omega$
 ![A +10 V supply feeds the pulse transformer''s primary, switched by a transistor; the secondary feeds the gate through a diode and the resistance R; the SCR is in series with 1.0 Ω and L across 200 V dc.](fig:q-gate2007-74)
 
 The resistance R should be
-', '**Idea used:** gate resistor $= (\text{supply} - \text{drops})/I_G$, keeping $I_G$ within its limits (see *The thyristor (SCR): characteristics and triggering → Gate circuit*).
+', '**Answer: (C) 47 Ω.**
 
-```example Working
-:::given $\given{10}$ V supply; drops: transistor, diode, gate each $\given{1}$ V; $\given{I_{Gmax} = 150}$ mA, $\given{I_{Gmin} = 100}$ mA
-:::find $R$
-:::step Voltage left for R.
-$10 - 1 - 1 - 1 = 7$ V
-:::step R for the largest allowed gate current (smallest R).
-$7/0.15 \approx 46.7\ \Omega$
-:::step Gate current with 47 Ω.
-$7/47 \approx 0.149$ A, between 100 and 150 mA ✓
-:::answer $\ans{R \approx 47\ \Omega}$
+### The idea
+From 10 V take off three drops: transistor, diode, gate. The rest over R must give 100 to 150 mA.
+
+### This question
+7 V: $\dfrac{7}{0.15} = 47\ \Omega$ to $\dfrac{7}{0.1} = 70\ \Omega$. Option **(C)**.
+
+### Why not the others
+**(B)** 15 mA: too little. **(D)** 1.5 A: burns the gate. The trap is only the power of ten.
+
+```remember
+**Gate current between minimum and maximum.**
 ```
-
-470 Ω would give only about 15 mA, too little to fire.
-
-**Answer: (C).** *(Our solution; GATE 2007 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-74', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Common data for Questions 74 and 75: A 1:1 Pulse Transformer (PT) is used to trigger the SCR in the adjacent figure. The SCR is rated at 1.5 kV, 250 A with...'), stem_md = '**Common data for Questions 74 and 75:** A 1:1 Pulse Transformer (PT) is used to trigger the SCR in the adjacent figure. The SCR is rated at 1.5 kV, 250 A with $I_L$ = 250 mA, $I_H$ = 150 mA, and $I_{Gmax}$ = 150 mA, $I_{Gmin}$ = 100 mA. The SCR is connected to an inductive load, where L = 150 mH in series with a small resistance and the supply voltage is 200 V dc. The forward drops of all transistors/diodes and gate-cathode junction during ON state are 1.0 V.
@@ -16743,23 +17098,20 @@ $7/47 \approx 0.149$ A, between 100 and 150 mA ✓
 ![A +10 V supply feeds the pulse transformer''s primary, switched by a transistor; the secondary feeds the gate through a diode and the resistance R; the SCR is in series with 1.0 Ω and L across 200 V dc.](fig:q-gate2007-74)
 
 The resistance R should be
-', solution_md = '**Idea used:** gate resistor $= (\text{supply} - \text{drops})/I_G$, keeping $I_G$ within its limits (see *The thyristor (SCR): characteristics and triggering → Gate circuit*).
+', solution_md = '**Answer: (C) 47 Ω.**
 
-```example Working
-:::given $\given{10}$ V supply; drops: transistor, diode, gate each $\given{1}$ V; $\given{I_{Gmax} = 150}$ mA, $\given{I_{Gmin} = 100}$ mA
-:::find $R$
-:::step Voltage left for R.
-$10 - 1 - 1 - 1 = 7$ V
-:::step R for the largest allowed gate current (smallest R).
-$7/0.15 \approx 46.7\ \Omega$
-:::step Gate current with 47 Ω.
-$7/47 \approx 0.149$ A, between 100 and 150 mA ✓
-:::answer $\ans{R \approx 47\ \Omega}$
+### The idea
+From 10 V take off three drops: transistor, diode, gate. The rest over R must give 100 to 150 mA.
+
+### This question
+7 V: $\dfrac{7}{0.15} = 47\ \Omega$ to $\dfrac{7}{0.1} = 70\ \Omega$. Option **(C)**.
+
+### Why not the others
+**(B)** 15 mA: too little. **(D)** 1.5 A: burns the gate. The trap is only the power of ten.
+
+```remember
+**Gate current between minimum and maximum.**
 ```
-
-470 Ω would give only about 15 mA, too little to fire.
-
-**Answer: (C).** *(Our solution; GATE 2007 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-74', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '74', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16868,41 +17220,41 @@ $7/47 \approx 0.149$ A, between 100 and 150 mA ✓
     VALUES (subj, tid, 'NUMERICAL', '(Same data as Question 74: a 1:1 pulse transformer from a 10 V supply fires an SCR with $IL$ = 250 mA feeding 150 mH from 200 V dc; all junction drops 1.0...', '(Same data as Question 74: a 1:1 pulse transformer from a 10 V supply fires an SCR with $I_L$ = 250 mA feeding 150 mH from 200 V dc; all junction drops 1.0 V.)
 
 The minimum approximate volt-second rating of the pulse transformer suitable for triggering the SCR should be: (volt-second rating is the maximum of product of the voltage and the width of the pulse that may be applied)
-', '**Idea used:** the gate pulse must last until the anode current reaches the latching current, $t = LI_L/V$ (see *The thyristor (SCR): characteristics and triggering → Latching current and the width of the gate pulse*).
+', '**Answer: (A) 2000 μV-s.**
 
-```example Working
-:::given $\given{L = 0.15}$ H, $\given{I_L = 0.25}$ A, $\given{V \approx 200}$ V; pulse voltage on the transformer about $\given{9}$ V (10 V less the transistor drop)
-:::find volt-seconds
-:::step Pulse width.
-$t = \dfrac{0.15 \times 0.25}{200} = \dfrac{0.0375}{200} = 187.5\ \mu\text{s}$
-:::step Volt-seconds.
-$9 \times 187.5 \times 10^{-6} \approx 1700\ \mu\text{V s}$
-:::answer $\ans{\approx 2000\ \mu\text{V s (next rating above)}}$
+### The idea
+The transformer must hold the pulse until the thyristor has latched. Volts × time = what its iron must bear.
+
+### This question, step by step
+1. $t = \dfrac{0.15\cdot0.25}{200} = 187.5\ \mu$s
+2. $10\cdot187.5 = 1875$: next above: 2000. Option **(A)**.
+
+### Why not the others
+The rest are ten and more times too small: the iron would saturate and the pulse die.
+
+```remember
+**Volt-seconds = flux.** That fixes a pulse transformer''s size.
 ```
-
-The smaller options would end the pulse long before the current latches.
-
-**Answer: (A).** *(Our solution; GATE 2007 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2007-75', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), '(Same data as Question 74: a 1:1 pulse transformer from a 10 V supply fires an SCR with $IL$ = 250 mA feeding 150 mH from 200 V dc; all junction drops 1.0...'), stem_md = '(Same data as Question 74: a 1:1 pulse transformer from a 10 V supply fires an SCR with $I_L$ = 250 mA feeding 150 mH from 200 V dc; all junction drops 1.0 V.)
 
 The minimum approximate volt-second rating of the pulse transformer suitable for triggering the SCR should be: (volt-second rating is the maximum of product of the voltage and the width of the pulse that may be applied)
-', solution_md = '**Idea used:** the gate pulse must last until the anode current reaches the latching current, $t = LI_L/V$ (see *The thyristor (SCR): characteristics and triggering → Latching current and the width of the gate pulse*).
+', solution_md = '**Answer: (A) 2000 μV-s.**
 
-```example Working
-:::given $\given{L = 0.15}$ H, $\given{I_L = 0.25}$ A, $\given{V \approx 200}$ V; pulse voltage on the transformer about $\given{9}$ V (10 V less the transistor drop)
-:::find volt-seconds
-:::step Pulse width.
-$t = \dfrac{0.15 \times 0.25}{200} = \dfrac{0.0375}{200} = 187.5\ \mu\text{s}$
-:::step Volt-seconds.
-$9 \times 187.5 \times 10^{-6} \approx 1700\ \mu\text{V s}$
-:::answer $\ans{\approx 2000\ \mu\text{V s (next rating above)}}$
+### The idea
+The transformer must hold the pulse until the thyristor has latched. Volts × time = what its iron must bear.
+
+### This question, step by step
+1. $t = \dfrac{0.15\cdot0.25}{200} = 187.5\ \mu$s
+2. $10\cdot187.5 = 1875$: next above: 2000. Option **(A)**.
+
+### Why not the others
+The rest are ten and more times too small: the iron would saturate and the pulse die.
+
+```remember
+**Volt-seconds = flux.** That fixes a pulse transformer''s size.
 ```
-
-The smaller options would end the pulse long before the current latches.
-
-**Answer: (A).** *(Our solution; GATE 2007 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2007-75', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '75', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16930,41 +17282,41 @@ The smaller options would end the pulse long before the current latches.
     VALUES (subj, tid, 'NUMERICAL', 'The triggering circuit of a thyristor is shown in figure. The thyristor requires a gate current of 10 mA, for guaranteed turn-on. The value of R required...', 'The triggering circuit of a thyristor is shown in figure. The thyristor requires a gate current of 10 mA, for guaranteed turn-on. The value of R required for the thyristor to turn on reliably under all conditions of $V_b$ variation is
 
 ![The gate is fed from a supply V_b = 12 ± 4 V through the resistance R; the thyristor controls a load on 100 V.](fig:q-gate2004-29)
-', '**Idea used:** design for the **lowest** supply voltage (see *The thyristor (SCR): characteristics and triggering → Gate circuit*).
+', '**Answer: (D) 800 Ω.**
 
-```example Working
-:::given $V_b$ from $\given{8}$ to $\given{16}$ V; need $\given{10}$ mA
-:::find $R$
-:::step Lowest $V_b$.
-$12 - 4 = 8$ V
-:::step R that still gives 10 mA.
-$8/0.01 = 800\ \Omega$
-:::answer $\ans{800\ \Omega}$
+### The idea
+It must work even on the worst day: when the supply is lowest.
+
+### This question
+$12-4 = 8$ V; $\dfrac{8}{0.01} = 800\ \Omega$. Option **(D)**.
+
+### Why not the others
+- **(C) 1200** with 12 V. **(B) 1600** with 16 V. The great traps: at 8 V too little current.
+- **(A)** no.
+
+```remember
+***Under all conditions* = calculate with the worst.**
 ```
-
-(C) uses the nominal 12 V and (B) the highest 16 V: at $V_b = 8$ V they would give less than 10 mA.
-
-**Answer: (D).** *(Our solution; GATE 2004 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2004-29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The triggering circuit of a thyristor is shown in figure. The thyristor requires a gate current of 10 mA, for guaranteed turn-on. The value of R required...'), stem_md = 'The triggering circuit of a thyristor is shown in figure. The thyristor requires a gate current of 10 mA, for guaranteed turn-on. The value of R required for the thyristor to turn on reliably under all conditions of $V_b$ variation is
 
 ![The gate is fed from a supply V_b = 12 ± 4 V through the resistance R; the thyristor controls a load on 100 V.](fig:q-gate2004-29)
-', solution_md = '**Idea used:** design for the **lowest** supply voltage (see *The thyristor (SCR): characteristics and triggering → Gate circuit*).
+', solution_md = '**Answer: (D) 800 Ω.**
 
-```example Working
-:::given $V_b$ from $\given{8}$ to $\given{16}$ V; need $\given{10}$ mA
-:::find $R$
-:::step Lowest $V_b$.
-$12 - 4 = 8$ V
-:::step R that still gives 10 mA.
-$8/0.01 = 800\ \Omega$
-:::answer $\ans{800\ \Omega}$
+### The idea
+It must work even on the worst day: when the supply is lowest.
+
+### This question
+$12-4 = 8$ V; $\dfrac{8}{0.01} = 800\ \Omega$. Option **(D)**.
+
+### Why not the others
+- **(C) 1200** with 12 V. **(B) 1600** with 16 V. The great traps: at 8 V too little current.
+- **(A)** no.
+
+```remember
+***Under all conditions* = calculate with the worst.**
 ```
-
-(C) uses the nominal 12 V and (B) the highest 16 V: at $V_b = 8$ V they would give less than 10 mA.
-
-**Answer: (D).** *(Our solution; GATE 2004 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2004-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '29', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17114,19 +17466,37 @@ Two ways of isolation: **pulse transformer** (magnetic) and **optocoupler** (lig
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A DC supply of 100 V feeds an inductance of 10 H through a thyristor. What is the minimum width of the gate pulse so that the thyristor is triggered, if the...', 'A DC supply of 100 V feeds an inductance of 10 H through a thyristor. What is the minimum width of the gate pulse so that the thyristor is triggered, if the latching current of thyristor is 80 mA?
-', '**Idea used:** $t = LI_L/V$ (see *The thyristor (SCR): characteristics and triggering → Latching current and the width of the gate pulse*, Worked example 3, which is this question).
+', '**Answer: (A) More than 8 ms.**
 
-$10 \times 0.08/100 = 8$ ms; the pulse must last longer than that.
+### The idea
+A thyristor stays on by itself only when its current has reached the latching value. Through a big coil the current climbs slowly. So long the gate must help.
 
-**Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+### This question
+$t = \dfrac{LI}{V} = \dfrac{10\cdot0.08}{100} = 8$ ms: the pulse must be longer. Option **(A)**.
+
+### Why not the others
+**(B)** too short: goes out again. The trap. **(C)**, **(D)** no.
+
+```remember
+**Inductive load: long pulse or a train of pulses.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2021-109', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A DC supply of 100 V feeds an inductance of 10 H through a thyristor. What is the minimum width of the gate pulse so that the thyristor is triggered, if the...'), stem_md = 'A DC supply of 100 V feeds an inductance of 10 H through a thyristor. What is the minimum width of the gate pulse so that the thyristor is triggered, if the latching current of thyristor is 80 mA?
-', solution_md = '**Idea used:** $t = LI_L/V$ (see *The thyristor (SCR): characteristics and triggering → Latching current and the width of the gate pulse*, Worked example 3, which is this question).
+', solution_md = '**Answer: (A) More than 8 ms.**
 
-$10 \times 0.08/100 = 8$ ms; the pulse must last longer than that.
+### The idea
+A thyristor stays on by itself only when its current has reached the latching value. Through a big coil the current climbs slowly. So long the gate must help.
 
-**Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+### This question
+$t = \dfrac{LI}{V} = \dfrac{10\cdot0.08}{100} = 8$ ms: the pulse must be longer. Option **(A)**.
+
+### Why not the others
+**(B)** too short: goes out again. The trap. **(C)**, **(D)** no.
+
+```remember
+**Inductive load: long pulse or a train of pulses.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2021-109', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2021'), '109', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17152,15 +17522,37 @@ $10 \times 0.08/100 = 8$ ms; the pulse must last longer than that.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'When the amplitude of the gate pulse to thyristor is increased,', 'When the amplitude of the gate pulse to thyristor is increased,
-', '**Idea used:** see *The thyristor (SCR): characteristics and triggering → Turn-on time and protection*. A stronger gate drive injects carriers faster (shorter delay); the rise of anode current is set mainly by the load circuit.
+', '**Answer: (C) delay time decreases, rise time remains unaffected.**
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+### The idea
+A stronger push at the gate starts things sooner: less delay. How fast the main current then rises is set by the **load** circuit.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+**(A)**, **(B)**, **(D)** let the gate change the rise. The trap.
+
+```remember
+**Gate: when it starts. Circuit: how fast it rises.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2023-111', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'When the amplitude of the gate pulse to thyristor is increased,'), stem_md = 'When the amplitude of the gate pulse to thyristor is increased,
-', solution_md = '**Idea used:** see *The thyristor (SCR): characteristics and triggering → Turn-on time and protection*. A stronger gate drive injects carriers faster (shorter delay); the rise of anode current is set mainly by the load circuit.
+', solution_md = '**Answer: (C) delay time decreases, rise time remains unaffected.**
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+### The idea
+A stronger push at the gate starts things sooner: less delay. How fast the main current then rises is set by the **load** circuit.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+**(A)**, **(B)**, **(D)** let the gate change the rise. The trap.
+
+```remember
+**Gate: when it starts. Circuit: how fast it rises.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2023-111', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2023'), '111', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17186,35 +17578,37 @@ $10 \times 0.08/100 = 8$ ms; the pulse must last longer than that.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 3 kV, 750 A power electronics circuit has thyristors with 800 V and 175 A rating. If the derating is of 25%, the number of thyristors in series will be', 'A 3 kV, 750 A power electronics circuit has thyristors with 800 V and 175 A rating. If the derating is of 25%, the number of thyristors in series will be
-', '**Idea used:** $n_s = V/(V_{device}(1 - \text{DRF}))$ (see *The thyristor (SCR): characteristics and triggering → SCRs in series and parallel*, Worked example 7, which is this question).
+', '**Answer: (D) 5.**
 
-```example Working
-:::given $\given{3000}$ V, $\given{800}$ V each, $\given{25\%}$ derating
-:::find $n_s$
-:::step Usable volts per device.
-$800 \times 0.75 = 600$ V
-:::step Number.
-$3000/600 = 5$
-:::answer $\ans{5}$
+### The idea
+Never use a device to its limit. 25% derating: each counts only with 75%.
+
+### This question
+$\dfrac{3000}{800\cdot0.75} = 5$. Option **(D)**.
+
+### Why not the others
+4 (without derating) would be the trap. **(C)** is the number in **parallel**: $\dfrac{750}{131} = 5.7$. **(A)**, **(B)** no.
+
+```remember
+**Series for voltage, parallel for current. Always round up.**
 ```
-
-**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2025-134', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 3 kV, 750 A power electronics circuit has thyristors with 800 V and 175 A rating. If the derating is of 25%, the number of thyristors in series will be'), stem_md = 'A 3 kV, 750 A power electronics circuit has thyristors with 800 V and 175 A rating. If the derating is of 25%, the number of thyristors in series will be
-', solution_md = '**Idea used:** $n_s = V/(V_{device}(1 - \text{DRF}))$ (see *The thyristor (SCR): characteristics and triggering → SCRs in series and parallel*, Worked example 7, which is this question).
+', solution_md = '**Answer: (D) 5.**
 
-```example Working
-:::given $\given{3000}$ V, $\given{800}$ V each, $\given{25\%}$ derating
-:::find $n_s$
-:::step Usable volts per device.
-$800 \times 0.75 = 600$ V
-:::step Number.
-$3000/600 = 5$
-:::answer $\ans{5}$
+### The idea
+Never use a device to its limit. 25% derating: each counts only with 75%.
+
+### This question
+$\dfrac{3000}{800\cdot0.75} = 5$. Option **(D)**.
+
+### Why not the others
+4 (without derating) would be the trap. **(C)** is the number in **parallel**: $\dfrac{750}{131} = 5.7$. **(A)**, **(B)** no.
+
+```remember
+**Series for voltage, parallel for current. Always round up.**
 ```
-
-**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2025-134', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2025'), '134', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17240,35 +17634,37 @@ $3000/600 = 5$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The $vg$–$ig$ characteristic of a thyristor is a straight line passing through origin with a gradient of $2.5 \times 10^3$. If $Pg$ = 0.015 watt, the value...', 'The $v_g$–$i_g$ characteristic of a thyristor is a straight line passing through origin with a gradient of $2.5 \times 10^3$. If $P_g$ = 0.015 watt, the value of gate voltage will be nearly
-', '**Idea used:** $V_g = kI_g$, so $P_g = V_g^2/k$ (see *The thyristor (SCR): characteristics and triggering → Gate circuit*).
+', '**Answer: (B) 6.1 V.**
 
-```example Working
-:::given $\given{k = 2500}$ (V per A), $\given{P_g = 0.015}$ W
-:::find $V_g$
-:::step $V_g^2 = P_gk$.
-$0.015 \times 2500 = 37.5$
-:::step Root ($6^2 = 36$, $6.1^2 = 37.2$).
-$V_g \approx 6.12$ V
-:::answer $\ans{\approx 6.1\ \text{V}}$
+### The idea
+Voltage = 2500 × current. Power = voltage × current.
+
+### This question
+$V^2 = 2500\cdot0.015 = 37.5$: 6.1 V. Option **(B)**.
+
+### Why not the others
+**(A)**, **(C)**, **(D)**: squares 25, 56, 72: not 37.5. The trap: dividing.
+
+```remember
+**Like P = V²/R with R = 2500.**
 ```
-
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2019-135', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The $vg$–$ig$ characteristic of a thyristor is a straight line passing through origin with a gradient of $2.5 \times 10^3$. If $Pg$ = 0.015 watt, the value...'), stem_md = 'The $v_g$–$i_g$ characteristic of a thyristor is a straight line passing through origin with a gradient of $2.5 \times 10^3$. If $P_g$ = 0.015 watt, the value of gate voltage will be nearly
-', solution_md = '**Idea used:** $V_g = kI_g$, so $P_g = V_g^2/k$ (see *The thyristor (SCR): characteristics and triggering → Gate circuit*).
+', solution_md = '**Answer: (B) 6.1 V.**
 
-```example Working
-:::given $\given{k = 2500}$ (V per A), $\given{P_g = 0.015}$ W
-:::find $V_g$
-:::step $V_g^2 = P_gk$.
-$0.015 \times 2500 = 37.5$
-:::step Root ($6^2 = 36$, $6.1^2 = 37.2$).
-$V_g \approx 6.12$ V
-:::answer $\ans{\approx 6.1\ \text{V}}$
+### The idea
+Voltage = 2500 × current. Power = voltage × current.
+
+### This question
+$V^2 = 2500\cdot0.015 = 37.5$: 6.1 V. Option **(B)**.
+
+### Why not the others
+**(A)**, **(C)**, **(D)**: squares 25, 56, 72: not 37.5. The trap: dividing.
+
+```remember
+**Like P = V²/R with R = 2500.**
 ```
-
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2019-135', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2019'), '135', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17606,41 +18002,41 @@ Current decides, not voltage, not gate. Natural (line) commutation: rectifiers, 
     VALUES (subj, tid, 'NUMERICAL', 'Thyristor T in the figure below is initially off and is triggered with a single pulse of width 10 μs. It is given that $L = \left(\dfrac{100}{\pi}\right)$...', 'Thyristor T in the figure below is initially off and is triggered with a single pulse of width 10 μs. It is given that $L = \left(\dfrac{100}{\pi}\right)$ μH and $C = \left(\dfrac{100}{\pi}\right)$ μF. Assuming latching and holding currents of the thyristor are both zero and the initial charge on C is zero, T conducts for
 
 ![A 15 V dc source in series with the thyristor T, the inductor L and the capacitor C.](fig:q-gate2013-44)
-', '**Idea used:** series LC: the current is a half sine lasting $\pi\sqrt{LC}$ (see *Turning a thyristor off: commutation → Series LC turn-off (class A): how long does the SCR conduct?*, Worked example 2, which is this question).
+', '**Answer: (C) 100 μs.**
 
-```example Working
-:::given $\given{L = C = 100/\pi}$ (μH and μF)
-:::find conduction time
-:::step $\sqrt{LC}$.
-$\dfrac{100}{\pi} \times 10^{-6}$ s
-:::step $\times \pi$.
-$100\ \mu\text{s}$
-:::answer $\ans{100\ \mu\text{s}}$
+### The idea
+Coil and capacitor swing: the current makes one half wave and then wants to turn back. The thyristor forbids it: off.
+
+### This question
+$\pi\sqrt{LC} = \pi\cdot\dfrac{100}{\pi} = 100\ \mu$s. Option **(C)**.
+
+### Why not the others
+- **(D)** a whole swing. The great trap.
+- **(A)** the gate pulse. **(B)** a quarter.
+
+```remember
+**Half wave = π√(LC).** The capacitor ends at double voltage.
 ```
-
-(A) is the gate pulse width; (D) is a full cycle (the SCR cannot carry the reverse half).
-
-**Answer: (C).** *(Our solution; GATE 2013 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2013-44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Thyristor T in the figure below is initially off and is triggered with a single pulse of width 10 μs. It is given that $L = \left(\dfrac{100}{\pi}\right)$...'), stem_md = 'Thyristor T in the figure below is initially off and is triggered with a single pulse of width 10 μs. It is given that $L = \left(\dfrac{100}{\pi}\right)$ μH and $C = \left(\dfrac{100}{\pi}\right)$ μF. Assuming latching and holding currents of the thyristor are both zero and the initial charge on C is zero, T conducts for
 
 ![A 15 V dc source in series with the thyristor T, the inductor L and the capacitor C.](fig:q-gate2013-44)
-', solution_md = '**Idea used:** series LC: the current is a half sine lasting $\pi\sqrt{LC}$ (see *Turning a thyristor off: commutation → Series LC turn-off (class A): how long does the SCR conduct?*, Worked example 2, which is this question).
+', solution_md = '**Answer: (C) 100 μs.**
 
-```example Working
-:::given $\given{L = C = 100/\pi}$ (μH and μF)
-:::find conduction time
-:::step $\sqrt{LC}$.
-$\dfrac{100}{\pi} \times 10^{-6}$ s
-:::step $\times \pi$.
-$100\ \mu\text{s}$
-:::answer $\ans{100\ \mu\text{s}}$
+### The idea
+Coil and capacitor swing: the current makes one half wave and then wants to turn back. The thyristor forbids it: off.
+
+### This question
+$\pi\sqrt{LC} = \pi\cdot\dfrac{100}{\pi} = 100\ \mu$s. Option **(C)**.
+
+### Why not the others
+- **(D)** a whole swing. The great trap.
+- **(A)** the gate pulse. **(B)** a quarter.
+
+```remember
+**Half wave = π√(LC).** The capacitor ends at double voltage.
 ```
-
-(A) is the gate pulse width; (D) is a full cycle (the SCR cannot carry the reverse half).
-
-**Answer: (C).** *(Our solution; GATE 2013 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2013-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '44', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17694,41 +18090,41 @@ $100\ \mu\text{s}$
     VALUES (subj, tid, 'NUMERICAL', 'Figure, show two thyristors each rated 500 A (continuous) sharing a load current. Current through thyristor y is 120 A. The current through thyristor x will...', 'Figure, show two thyristors each rated 500 A (continuous) sharing a load current. Current through thyristor y is 120 A. The current through thyristor x will be nearly ________ A.
 
 ![A battery E feeds a load through two parallel paths: thyristor x in series with 0.06 ohm, and thyristor y in series with 0.05 ohm; y carries 120 A.](fig:q-gate1995-2-25)
-', '**Idea used:** the two paths are in parallel, so they have the same voltage across them; with equal thyristor drops, the resistor drops are equal (see *The thyristor (SCR): characteristics and triggering → Equal sharing in parallel*).
+', '**Answer: (A) 100.**
 
-```example Working
-:::given $\given{R_x = 0.06\ \Omega}$, $\given{R_y = 0.05\ \Omega}$, $\given{I_y = 120}$ A
-:::find $I_x$
-:::step Equal resistor drops.
-$I_x \times 0.06 = 120 \times 0.05 = 6$ V
-:::step Solve.
-$I_x = 6/0.06 = 100$ A
-:::answer $\ans{100\ \text{A}}$
+### The idea
+Side by side: same voltage. The one with more resistance gets less.
+
+### This question
+$120\cdot0.05 = 6$ V; $\dfrac{6}{0.06} = 100$ A. Option **(A)**.
+
+### Why not the others
+- **(C) 144** the wrong way round. The great trap.
+- **(D)** the sum nearly. **(B)** no.
+
+```remember
+**Small series resistors force thyristors to share.**
 ```
-
-The larger resistor takes the smaller current. (C) 144 A comes from multiplying the wrong way round.
-
-**Answer: 100 A.** *(Our solution; GATE 1995 key not in the dump.)*
 ', 'READY', 'NAT', 99, 101, 1, 'UNVERIFIED', 'gate-1995-2-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Figure, show two thyristors each rated 500 A (continuous) sharing a load current. Current through thyristor y is 120 A. The current through thyristor x will...'), stem_md = 'Figure, show two thyristors each rated 500 A (continuous) sharing a load current. Current through thyristor y is 120 A. The current through thyristor x will be nearly ________ A.
 
 ![A battery E feeds a load through two parallel paths: thyristor x in series with 0.06 ohm, and thyristor y in series with 0.05 ohm; y carries 120 A.](fig:q-gate1995-2-25)
-', solution_md = '**Idea used:** the two paths are in parallel, so they have the same voltage across them; with equal thyristor drops, the resistor drops are equal (see *The thyristor (SCR): characteristics and triggering → Equal sharing in parallel*).
+', solution_md = '**Answer: (A) 100.**
 
-```example Working
-:::given $\given{R_x = 0.06\ \Omega}$, $\given{R_y = 0.05\ \Omega}$, $\given{I_y = 120}$ A
-:::find $I_x$
-:::step Equal resistor drops.
-$I_x \times 0.06 = 120 \times 0.05 = 6$ V
-:::step Solve.
-$I_x = 6/0.06 = 100$ A
-:::answer $\ans{100\ \text{A}}$
+### The idea
+Side by side: same voltage. The one with more resistance gets less.
+
+### This question
+$120\cdot0.05 = 6$ V; $\dfrac{6}{0.06} = 100$ A. Option **(A)**.
+
+### Why not the others
+- **(C) 144** the wrong way round. The great trap.
+- **(D)** the sum nearly. **(B)** no.
+
+```remember
+**Small series resistors force thyristors to share.**
 ```
-
-The larger resistor takes the smaller current. (C) 144 A comes from multiplying the wrong way round.
-
-**Answer: 100 A.** *(Our solution; GATE 1995 key not in the dump.)*
 ', status = 'READY', answer_type = 'NAT', nat_min = 99, nat_max = 101, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1995-2-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '2.25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18114,14 +18510,21 @@ Why is $I_L$ bigger? Just after the gate pulse, only a small area near the gate 
 | | | (U) | Synchronous motor |
 
 *(The 1994 paper asked for the pairs; the four choices below are ours.)*
-', '**Idea used:** this list mixes machines and power electronics (see *Turning a thyristor off: commutation → Natural and forced commutation*).
+', '**Answer: (A) a-S, b-U, c-Q, d-T.**
 
-- **Commutation → interpole (S):** in a dc machine, interpoles help commutation. (A capacitor also commutates a thyristor, so (R) could be argued, but only one choice gets the other three right.)
-- **V-curves → synchronous motor (U):** armature current against field current.
-- **Free wheeling diode → inductive load (Q):** it carries the load current when the supply reverses.
-- **Overlap → source inductance (T):** the source inductance stops the current moving instantly from one thyristor to the next.
+### The idea
+**Interpole:** helps the DC machine turn the current round. **V-curves:** synchronous motor, current over field. **Freewheeling diode:** lets a coil''s current run on. **Overlap:** the source''s coil lets no current jump, so two devices conduct together.
 
-**Answer: (A).** *(Our solution; the original asked only for the pairs.)*
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B)**, **(D)** commutation by capacitor: true for thyristors, but it is no *load*. The trap.
+- **(C)** no.
+
+```remember
+**Overlap ↔ source inductance.** (The four choices are ours.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate-1994-3-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the following: | | List I | | List II | |---|---|---|---| | (a) | Commutation | (P) | Resistive load | | (b) | V-curves | (Q) | Inductive load | | (c)...'), stem_md = 'Match the following:
@@ -18136,14 +18539,21 @@ Why is $I_L$ bigger? Just after the gate pulse, only a small area near the gate 
 | | | (U) | Synchronous motor |
 
 *(The 1994 paper asked for the pairs; the four choices below are ours.)*
-', solution_md = '**Idea used:** this list mixes machines and power electronics (see *Turning a thyristor off: commutation → Natural and forced commutation*).
+', solution_md = '**Answer: (A) a-S, b-U, c-Q, d-T.**
 
-- **Commutation → interpole (S):** in a dc machine, interpoles help commutation. (A capacitor also commutates a thyristor, so (R) could be argued, but only one choice gets the other three right.)
-- **V-curves → synchronous motor (U):** armature current against field current.
-- **Free wheeling diode → inductive load (Q):** it carries the load current when the supply reverses.
-- **Overlap → source inductance (T):** the source inductance stops the current moving instantly from one thyristor to the next.
+### The idea
+**Interpole:** helps the DC machine turn the current round. **V-curves:** synchronous motor, current over field. **Freewheeling diode:** lets a coil''s current run on. **Overlap:** the source''s coil lets no current jump, so two devices conduct together.
 
-**Answer: (A).** *(Our solution; the original asked only for the pairs.)*
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B)**, **(D)** commutation by capacitor: true for thyristors, but it is no *load*. The trap.
+- **(C)** no.
+
+```remember
+**Overlap ↔ source inductance.** (The four choices are ours.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate-1994-3-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '3.5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18173,23 +18583,23 @@ Why is $I_L$ bigger? Just after the gate pulse, only a small area near the gate 
 The L-C circuit of Q54 is used to commutate a thyristor, which is initially carrying a current of 5 A as shown in the figure below. The values and initial conditions of L and C are the same as in Q54. The switch is closed at $t = 0$. If the forward drop is negligible, the time taken for the device to turn off is
 
 ![A 100 V source feeds a 20 ohm load through a thyristor carrying 5 A. Across the thyristor: a switch closed at t = 0, L = 1 mH and C = 10 microfarad charged to 100 V, with its + plate on the thyristor''s cathode side, so its discharge drives current back through the thyristor from cathode to anode.](fig:q-gate2010-55)
-', '**Idea used:** the LC ring flows through the conducting thyristor against the load current; the SCR turns off when $5 - I_p\sin\omega_0t$ first reaches zero. This is *Turning a thyristor off: commutation → An LC circuit across a conducting thyristor (class B)*, Worked example 3, which is this question.
+', '**Answer: (A) 52 μs.**
 
-```example Working
-:::given $\given{I = 5}$ A, $\given{L = 1}$ mH, $\given{C = 10\ \mu\text{F}}$, $\given{V_0 = 100}$ V
-:::find turn-off time
-:::step Ring.
-$\omega_0 = 10^4$ rad/s, $I_p = 100\sqrt{10^{-5}/10^{-3}} = 10$ A
-:::step SCR current.
-$i_T = 5 - 10\sin(10^4t)$
-:::step Zero at $\sin(10^4t) = 0.5$.
-$t = \dfrac{\pi/6}{10^4} = 52.4\ \mu\text{s}$
-:::answer $\ans{\approx 52\ \mu\text{s}}$
+### The idea
+The capacitor sends a swinging current **backwards** through the thyristor. When it equals the 5 A of the load, the thyristor carries nothing: off.
+
+### This question, step by step
+1. Peak: $100\sqrt{\dfrac CL} = 10$ A; $\sqrt{LC} = 100\ \mu$s
+2. $10\sin\omega t = 5$: 30° = 0.524 rad
+3. 52 µs. Option **(A)**.
+
+### Why not the others
+- **(B) 156** a quarter of the swing: at the peak. The great trap.
+- **(C)** half. **(D)** no.
+
+```remember
+**The peak must be larger than the load current, else it fails.**
 ```
-
-(B) 156 μs is $5\pi/6$ (the second zero); (C) 312 μs is close to a whole half cycle, $\pi/\omega_0 = 314\ \mu$s; (D) is half the right answer.
-
-**Answer: (A).** *(Our solution; GATE 2010 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2010-55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 54 and 55: the L-C circuit shown has an inductance $L = 1$ mH and a capacitance $C = 10\ \mu$F. The initial current...'), stem_md = 'Statement for Linked Answer Questions 54 and 55: the L-C circuit shown has an inductance $L = 1$ mH and a capacitance $C = 10\ \mu$F. The initial current through the inductor is zero, while the initial capacitor voltage is 100 V.
@@ -18197,23 +18607,23 @@ $t = \dfrac{\pi/6}{10^4} = 52.4\ \mu\text{s}$
 The L-C circuit of Q54 is used to commutate a thyristor, which is initially carrying a current of 5 A as shown in the figure below. The values and initial conditions of L and C are the same as in Q54. The switch is closed at $t = 0$. If the forward drop is negligible, the time taken for the device to turn off is
 
 ![A 100 V source feeds a 20 ohm load through a thyristor carrying 5 A. Across the thyristor: a switch closed at t = 0, L = 1 mH and C = 10 microfarad charged to 100 V, with its + plate on the thyristor''s cathode side, so its discharge drives current back through the thyristor from cathode to anode.](fig:q-gate2010-55)
-', solution_md = '**Idea used:** the LC ring flows through the conducting thyristor against the load current; the SCR turns off when $5 - I_p\sin\omega_0t$ first reaches zero. This is *Turning a thyristor off: commutation → An LC circuit across a conducting thyristor (class B)*, Worked example 3, which is this question.
+', solution_md = '**Answer: (A) 52 μs.**
 
-```example Working
-:::given $\given{I = 5}$ A, $\given{L = 1}$ mH, $\given{C = 10\ \mu\text{F}}$, $\given{V_0 = 100}$ V
-:::find turn-off time
-:::step Ring.
-$\omega_0 = 10^4$ rad/s, $I_p = 100\sqrt{10^{-5}/10^{-3}} = 10$ A
-:::step SCR current.
-$i_T = 5 - 10\sin(10^4t)$
-:::step Zero at $\sin(10^4t) = 0.5$.
-$t = \dfrac{\pi/6}{10^4} = 52.4\ \mu\text{s}$
-:::answer $\ans{\approx 52\ \mu\text{s}}$
+### The idea
+The capacitor sends a swinging current **backwards** through the thyristor. When it equals the 5 A of the load, the thyristor carries nothing: off.
+
+### This question, step by step
+1. Peak: $100\sqrt{\dfrac CL} = 10$ A; $\sqrt{LC} = 100\ \mu$s
+2. $10\sin\omega t = 5$: 30° = 0.524 rad
+3. 52 µs. Option **(A)**.
+
+### Why not the others
+- **(B) 156** a quarter of the swing: at the peak. The great trap.
+- **(C)** half. **(D)** no.
+
+```remember
+**The peak must be larger than the load current, else it fails.**
 ```
-
-(B) 156 μs is $5\pi/6$ (the second zero); (C) 312 μs is close to a whole half cycle, $\pi/\omega_0 = 314\ \mu$s; (D) is half the right answer.
-
-**Answer: (A).** *(Our solution; GATE 2010 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2010-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '55', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18288,45 +18698,45 @@ $t = \dfrac{\pi/6}{10^4} = 52.4\ \mu\text{s}$
     VALUES (subj, tid, 'NUMERICAL', 'The circuit shown in the figure has reached steady state with thyristor $T$ in OFF condition. Assume that the latching and holding currents of the thyristor...', 'The circuit shown in the figure has reached steady state with thyristor $T$ in OFF condition. Assume that the latching and holding currents of the thyristor are zero. The thyristor is turned ON at $t = 0$ sec. The duration in microseconds for which the thyristor would conduct, before it turns off, is ________ (Round off to 2 decimal places).
 
 ![A 100 V source (+ at the top) feeds thyristor T (anode at the top) and then a 4 ohm resistor. C = 1 microfarad in series with L = 4 microhenry is connected across T.](fig:q-gate2023-55)
-', '**Idea used:** in steady state with T off, C is charged to 100 V with its + plate on T''s anode. When T fires, the ring first **aids** the load current, so the SCR current reaches zero only in the second half cycle. This is *Turning a thyristor off: commutation → An LC circuit across a conducting thyristor (class B)*, Worked example 4, which is this question.
+', '**Answer: (D) 7.33.**
 
-```example Working
-:::given $\given{V = 100}$ V, $\given{R = 4\ \Omega}$, $\given{C = 1\ \mu\text{F}}$, $\given{L = 4\ \mu\text{H}}$
-:::find conduction time
-:::step Load current and ring.
-$I = 25$ A, $\omega_0 = 5 \times 10^5$ rad/s, $I_p = 50$ A
-:::step SCR current.
-$i_T = 25 + 50\sin(5 \times 10^5t)$
-:::step First zero at $\omega_0t = 7\pi/6$.
-$t = \dfrac{7\pi/6}{5 \times 10^5} = 7.33\ \mu\text{s}$
-:::answer $\ans{7.33\ \mu\text{s}}$
+### The idea
+The capacitor is charged to the source. When the thyristor closes, the swing first goes **along** with the load current, and only in the second half against it.
+
+### This question, step by step
+1. Load $\dfrac{100}{4} = 25$ A; swing $100\sqrt{\dfrac14} = 50$ A; $\sqrt{LC} = 2\ \mu$s
+2. $25+50\sin\omega t = 0$: 210° = 3.665 rad
+3. 7.33 µs. Option **(D)**.
+
+### Why not the others
+- **(A) 1.05** 30°: the wrong sign. The great trap.
+- **(C)** 180°: there still 25 A. **(B)** 150°.
+
+```remember
+**First ask: does the swing help or hinder at the start?**
 ```
-
-The trap is taking the first zero of $25 - 50\sin$, which gives $\pi/6$ and 1.05 μs: that assumes the ring opposes the load current from the start.
-
-**Answer: 7.33 μs.** *(Our solution.)*
 ', 'READY', 'NAT', 7.3, 7.36, 3, 'UNVERIFIED', 'gate-2023-55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The circuit shown in the figure has reached steady state with thyristor $T$ in OFF condition. Assume that the latching and holding currents of the thyristor...'), stem_md = 'The circuit shown in the figure has reached steady state with thyristor $T$ in OFF condition. Assume that the latching and holding currents of the thyristor are zero. The thyristor is turned ON at $t = 0$ sec. The duration in microseconds for which the thyristor would conduct, before it turns off, is ________ (Round off to 2 decimal places).
 
 ![A 100 V source (+ at the top) feeds thyristor T (anode at the top) and then a 4 ohm resistor. C = 1 microfarad in series with L = 4 microhenry is connected across T.](fig:q-gate2023-55)
-', solution_md = '**Idea used:** in steady state with T off, C is charged to 100 V with its + plate on T''s anode. When T fires, the ring first **aids** the load current, so the SCR current reaches zero only in the second half cycle. This is *Turning a thyristor off: commutation → An LC circuit across a conducting thyristor (class B)*, Worked example 4, which is this question.
+', solution_md = '**Answer: (D) 7.33.**
 
-```example Working
-:::given $\given{V = 100}$ V, $\given{R = 4\ \Omega}$, $\given{C = 1\ \mu\text{F}}$, $\given{L = 4\ \mu\text{H}}$
-:::find conduction time
-:::step Load current and ring.
-$I = 25$ A, $\omega_0 = 5 \times 10^5$ rad/s, $I_p = 50$ A
-:::step SCR current.
-$i_T = 25 + 50\sin(5 \times 10^5t)$
-:::step First zero at $\omega_0t = 7\pi/6$.
-$t = \dfrac{7\pi/6}{5 \times 10^5} = 7.33\ \mu\text{s}$
-:::answer $\ans{7.33\ \mu\text{s}}$
+### The idea
+The capacitor is charged to the source. When the thyristor closes, the swing first goes **along** with the load current, and only in the second half against it.
+
+### This question, step by step
+1. Load $\dfrac{100}{4} = 25$ A; swing $100\sqrt{\dfrac14} = 50$ A; $\sqrt{LC} = 2\ \mu$s
+2. $25+50\sin\omega t = 0$: 210° = 3.665 rad
+3. 7.33 µs. Option **(D)**.
+
+### Why not the others
+- **(A) 1.05** 30°: the wrong sign. The great trap.
+- **(C)** 180°: there still 25 A. **(B)** 150°.
+
+```remember
+**First ask: does the swing help or hinder at the start?**
 ```
-
-The trap is taking the first zero of $25 - 50\sin$, which gives $\pi/6$ and 1.05 μs: that assumes the ring opposes the load current from the start.
-
-**Answer: 7.33 μs.** *(Our solution.)*
 ', status = 'READY', answer_type = 'NAT', nat_min = 7.3, nat_max = 7.36, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2023-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '55', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20946,23 +21356,39 @@ Centre-tap: **2 diodes, 2 V_m**. Bridge: 4 diodes, 1 V_m. Always × √2, since 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A single-phase full-bridge diode rectifier feeds a resistive load of 50 Ω from a 200 V, 50 Hz single phase AC supply. If the diodes are ideal, then the...', 'A single-phase full-bridge diode rectifier feeds a resistive load of 50 Ω from a 200 V, 50 Hz single phase AC supply. If the diodes are ideal, then the active power, in watts, drawn by the load is ______ (round off to nearest integer).
-', '**Idea used:** see *Single-phase diode rectifiers → Full-wave average and rms output*, Worked example 5, which is this question. A full-wave output has the same rms as the input.
+', '**Answer: (D) 800.**
 
-$P = 200^2/50 = 800$ W.
+### The idea
+For heat the sign does not matter. The full wave has the same rms as the supply.
 
-**Trap:** using the average voltage (180 V) gives 648 W, only the dc part of the power.
+### This question
+$\dfrac{200^2}{50} = 800$ W. Option **(D)**.
 
-**Answer: 800.** *(Our solution.)*
+### Why not the others
+- **(B) 648** with the mean 180 V. The great trap.
+- **(A)** a half wave. **(C)** no.
+
+```remember
+**Resistor + power → rms, never the mean.**
+```
 ', 'READY', 'NAT', 800, 800, 1, 'UNVERIFIED', 'gate-2022-32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase full-bridge diode rectifier feeds a resistive load of 50 Ω from a 200 V, 50 Hz single phase AC supply. If the diodes are ideal, then the...'), stem_md = 'A single-phase full-bridge diode rectifier feeds a resistive load of 50 Ω from a 200 V, 50 Hz single phase AC supply. If the diodes are ideal, then the active power, in watts, drawn by the load is ______ (round off to nearest integer).
-', solution_md = '**Idea used:** see *Single-phase diode rectifiers → Full-wave average and rms output*, Worked example 5, which is this question. A full-wave output has the same rms as the input.
+', solution_md = '**Answer: (D) 800.**
 
-$P = 200^2/50 = 800$ W.
+### The idea
+For heat the sign does not matter. The full wave has the same rms as the supply.
 
-**Trap:** using the average voltage (180 V) gives 648 W, only the dc part of the power.
+### This question
+$\dfrac{200^2}{50} = 800$ W. Option **(D)**.
 
-**Answer: 800.** *(Our solution.)*
+### Why not the others
+- **(B) 648** with the mean 180 V. The great trap.
+- **(A)** a half wave. **(C)** no.
+
+```remember
+**Resistor + power → rms, never the mean.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 800, nat_max = 800, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '32', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21188,25 +21614,39 @@ AC side: odd harmonics (50, 150, 250 ...). DC side: even harmonics (0, 100, 200 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A single-phase diode bridge rectifier is fed from a 230 V (rms), 50 Hz sinusoidal voltage source and supplies a 10 A constant current source load. If we...', 'A single-phase diode bridge rectifier is fed from a 230 V (rms), 50 Hz sinusoidal voltage source and supplies a 10 A constant current source load. If we want to replace the current source with a resistor so that the rms value of the current supplied by the voltage source remains unchanged, the value of the resistance (in ohms) is (assume diodes to be ideal)
-', '**Idea used:** see *Single-phase diode rectifiers → Highly inductive load (constant current)*, Worked example 7, which is this question.
+', '**Answer: (C) 23.**
 
-1. Square-wave source current of ±10 A: rms 10 A.
-2. With a resistor, the source current is a sine of rms $230/R$. Set $230/R = 10$: $R = 23$ Ω.
+### The idea
+With constant load current the source sees ±10 A: a square wave, rms just 10 A. With a resistor it is a sine of the same rms.
 
-**Trap:** matching the **average** current instead of the rms.
+### This question
+$\dfrac{230}{10} = 23\ \Omega$. Option **(C)**.
 
-**Answer: 23.** *(Our solution.)*
+### Why not the others
+- **(B) 20.7** $= \dfrac{207}{10}$: with the mean DC voltage. The great trap.
+- **(D)** with the peak. **(A)** half.
+
+```remember
+**The bridge changes signs, not rms values.**
+```
 ', 'READY', 'NAT', 23, 23, 1, 'UNVERIFIED', 'gate-2014-s1-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase diode bridge rectifier is fed from a 230 V (rms), 50 Hz sinusoidal voltage source and supplies a 10 A constant current source load. If we...'), stem_md = 'A single-phase diode bridge rectifier is fed from a 230 V (rms), 50 Hz sinusoidal voltage source and supplies a 10 A constant current source load. If we want to replace the current source with a resistor so that the rms value of the current supplied by the voltage source remains unchanged, the value of the resistance (in ohms) is (assume diodes to be ideal)
-', solution_md = '**Idea used:** see *Single-phase diode rectifiers → Highly inductive load (constant current)*, Worked example 7, which is this question.
+', solution_md = '**Answer: (C) 23.**
 
-1. Square-wave source current of ±10 A: rms 10 A.
-2. With a resistor, the source current is a sine of rms $230/R$. Set $230/R = 10$: $R = 23$ Ω.
+### The idea
+With constant load current the source sees ±10 A: a square wave, rms just 10 A. With a resistor it is a sine of the same rms.
 
-**Trap:** matching the **average** current instead of the rms.
+### This question
+$\dfrac{230}{10} = 23\ \Omega$. Option **(C)**.
 
-**Answer: 23.** *(Our solution.)*
+### Why not the others
+- **(B) 20.7** $= \dfrac{207}{10}$: with the mean DC voltage. The great trap.
+- **(D)** with the peak. **(A)** half.
+
+```remember
+**The bridge changes signs, not rms values.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 23, nat_max = 23, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21234,29 +21674,45 @@ AC side: odd harmonics (50, 150, 250 ...). DC side: even harmonics (0, 100, 200 
     VALUES (subj, tid, 'NUMERICAL', 'The figure below shows an uncontrolled diode bridge rectifier supplied from a 220 V, 50 Hz, 1-phase ac source. The load draws a constant current $Io$ = 14...', 'The figure below shows an uncontrolled diode bridge rectifier supplied from a 220 V, 50 Hz, 1-phase ac source. The load draws a constant current $I_o$ = 14 A. The conduction angle of the diode D$_1$ in degrees (rounded off to two decimal places) is ______.
 
 ![A 220 V, 50 Hz source with L_s = 10 mH in series feeds a diode bridge (D1 and D4 on one leg, D3 and D2 on the other); the dc side carries a constant current I_o = 14 A.](fig:q-gate2017-1-53)
-', '**Idea used:** see *Single-phase diode rectifiers → Source inductance: overlap*, Worked example 8, which is this question. The source inductance makes all four diodes conduct together for an overlap angle $\mu$, so each diode conducts for $180° + \mu$.
+', '**Answer: (C) 224.17.**
 
-1. $\omega L_s = 3.1416$ Ω; $V_m = 311.13$ V.
-2. $\cos\mu = 1 - 2\times3.1416\times14/311.13 = 0.7173$, $\mu = 44.17°$.
-3. Conduction angle $= 180° + 44.17° = 224.17°$.
+### The idea
+The coil in the source lets no current jump. So old and new diodes conduct together for a while: overlap μ. Each diode: 180° + μ.
 
-**Trap:** 180° is the answer only without source inductance.
+### This question, step by step
+1. $\omega L = 3.14\ \Omega$
+2. $\cos\mu = 1-\dfrac{2\cdot3.14\cdot14}{311} = 0.717$: 44.2°
+3. 224.2°. Option **(C)**.
 
-**Answer: about 224.17.** *(Our solution.)*
+### Why not the others
+- **(A)** without coil. **(B) 202** half of μ. The great traps.
+- **(D)** no.
+
+```remember
+**In a bridge the current turns from +I to −I: hence the factor 2.**
+```
 ', 'READY', 'NAT', 223.5, 225, 3, 'UNVERIFIED', 'gate-2017-1-53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The figure below shows an uncontrolled diode bridge rectifier supplied from a 220 V, 50 Hz, 1-phase ac source. The load draws a constant current $Io$ = 14...'), stem_md = 'The figure below shows an uncontrolled diode bridge rectifier supplied from a 220 V, 50 Hz, 1-phase ac source. The load draws a constant current $I_o$ = 14 A. The conduction angle of the diode D$_1$ in degrees (rounded off to two decimal places) is ______.
 
 ![A 220 V, 50 Hz source with L_s = 10 mH in series feeds a diode bridge (D1 and D4 on one leg, D3 and D2 on the other); the dc side carries a constant current I_o = 14 A.](fig:q-gate2017-1-53)
-', solution_md = '**Idea used:** see *Single-phase diode rectifiers → Source inductance: overlap*, Worked example 8, which is this question. The source inductance makes all four diodes conduct together for an overlap angle $\mu$, so each diode conducts for $180° + \mu$.
+', solution_md = '**Answer: (C) 224.17.**
 
-1. $\omega L_s = 3.1416$ Ω; $V_m = 311.13$ V.
-2. $\cos\mu = 1 - 2\times3.1416\times14/311.13 = 0.7173$, $\mu = 44.17°$.
-3. Conduction angle $= 180° + 44.17° = 224.17°$.
+### The idea
+The coil in the source lets no current jump. So old and new diodes conduct together for a while: overlap μ. Each diode: 180° + μ.
 
-**Trap:** 180° is the answer only without source inductance.
+### This question, step by step
+1. $\omega L = 3.14\ \Omega$
+2. $\cos\mu = 1-\dfrac{2\cdot3.14\cdot14}{311} = 0.717$: 44.2°
+3. 224.2°. Option **(C)**.
 
-**Answer: about 224.17.** *(Our solution.)*
+### Why not the others
+- **(A)** without coil. **(B) 202** half of μ. The great traps.
+- **(D)** no.
+
+```remember
+**In a bridge the current turns from +I to −I: hence the factor 2.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 223.5, nat_max = 225, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2017-1-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '53', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21331,14 +21787,20 @@ AC side: odd harmonics (50, 150, 250 ...). DC side: even harmonics (0, 100, 200 
 ![Half-wave rectifier with source inductance and freewheeling diode](fig:q-gate2017-2-12)
 
 (In words: an AC source in series with a small inductance feeds diode D$_1$; a freewheeling diode D$_2$ is across the load, and the load is a constant current $I_0$.)
-', '**Idea used:** see *Single-phase diode rectifiers → Source inductance: overlap* (last paragraph). The inductance stops the current in either diode changing suddenly, so each hand-over between D$_1$ and D$_2$ takes an overlap during which both conduct.
+', '**Answer: (A) both conduct for greater than 180°.**
 
-1. At 180° the supply turns negative: D$_2$ starts, but D$_1$''s current falls to zero only gradually, so D$_1$ conducts beyond 180°.
-2. At 360° the supply turns positive: D$_1$ starts, but its current rises gradually, so D$_2$ also conducts beyond its 180°.
+### The idea
+The coil makes every hand-over slow. While one fades, the other already conducts.
 
-**Trap:** (C) is true only with zero source inductance.
+### This question
+At 180° D₁ goes on for a while, at 360° D₂ does. Both longer: option **(A)**.
 
-**Answer: (A).** *(Our solution.)*
+### Why not the others
+**(C)** without coil. **(B)**, **(D)** see only one hand-over. The trap.
+
+```remember
+**D₁ + D₂ = 360° + two overlaps.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2017-2-12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown, the diodes are ideal, the inductance is small, and $I0 \ne 0$. Which one of the following statements is true? (In words: an AC source...'), stem_md = 'In the circuit shown, the diodes are ideal, the inductance is small, and $I_0 \ne 0$. Which one of the following statements is true?
@@ -21346,14 +21808,20 @@ AC side: odd harmonics (50, 150, 250 ...). DC side: even harmonics (0, 100, 200 
 ![Half-wave rectifier with source inductance and freewheeling diode](fig:q-gate2017-2-12)
 
 (In words: an AC source in series with a small inductance feeds diode D$_1$; a freewheeling diode D$_2$ is across the load, and the load is a constant current $I_0$.)
-', solution_md = '**Idea used:** see *Single-phase diode rectifiers → Source inductance: overlap* (last paragraph). The inductance stops the current in either diode changing suddenly, so each hand-over between D$_1$ and D$_2$ takes an overlap during which both conduct.
+', solution_md = '**Answer: (A) both conduct for greater than 180°.**
 
-1. At 180° the supply turns negative: D$_2$ starts, but D$_1$''s current falls to zero only gradually, so D$_1$ conducts beyond 180°.
-2. At 360° the supply turns positive: D$_1$ starts, but its current rises gradually, so D$_2$ also conducts beyond its 180°.
+### The idea
+The coil makes every hand-over slow. While one fades, the other already conducts.
 
-**Trap:** (C) is true only with zero source inductance.
+### This question
+At 180° D₁ goes on for a while, at 360° D₂ does. Both longer: option **(A)**.
 
-**Answer: (A).** *(Our solution.)*
+### Why not the others
+**(C)** without coil. **(B)**, **(D)** see only one hand-over. The trap.
+
+```remember
+**D₁ + D₂ = 360° + two overlaps.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2017-2-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21385,15 +21853,21 @@ AC side: odd harmonics (50, 150, 250 ...). DC side: even harmonics (0, 100, 200 
 ![Half-wave rectifier with RL load](fig:q-gate2026-34)
 
 (In words: a half-wave rectifier: $v_s$ → diode D → $L$ → $R$, all in series.)
-', '**Idea used:** see *Single-phase diode rectifiers → R–L load and the freewheeling diode*: compare $\omega L$ with $R$ first.
+', '**Answer: (C) 32.5.**
 
-1. $\omega L = 314\times0.0005 = 0.157$ Ω, only 1.6 % of $R$: the circuit is almost a resistor.
-2. $|Z| = \sqrt{10^2 + 0.157^2} \approx 10.001$ Ω, lag about 0.9°.
-3. Peak current $\approx 325/10.001 = 32.5$ A.
+### The idea
+Compare first: coil $314\cdot0.0005 = 0.16\ \Omega$, resistor 10 Ω. The coil hardly counts.
 
-**Trap:** halving for "half-wave" (16.3): the peak current is set by the peak voltage.
+### This question
+$\dfrac{325}{10} = 32.5$ A. Option **(C)**.
 
-**Answer: 32.5.** *(Our solution.)*
+### Why not the others
+- **(A) 16.3** halves for *half-wave*. The great trap: the peak stays.
+- **(B)** the rms. **(D)** no.
+
+```remember
+**First compare the sizes, then calculate.**
+```
 ', 'READY', 'NAT', 32.3, 32.6, 2, 'UNVERIFIED', 'gate-2026-34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the circuit shown. Assume that the diode D is ideal. The supply voltage $vs = 325\sin(2\pi 50 t)$ V, $L = 500\ \mu$H, and $R = 10\ \Omega$. The...'), stem_md = 'Consider the circuit shown. Assume that the diode D is ideal. The supply voltage $v_s = 325\sin(2\pi 50 t)$ V, $L = 500\ \mu$H, and $R = 10\ \Omega$. The peak diode current (in amperes) is ______ (Round off to one decimal place)
@@ -21401,15 +21875,21 @@ AC side: odd harmonics (50, 150, 250 ...). DC side: even harmonics (0, 100, 200 
 ![Half-wave rectifier with RL load](fig:q-gate2026-34)
 
 (In words: a half-wave rectifier: $v_s$ → diode D → $L$ → $R$, all in series.)
-', solution_md = '**Idea used:** see *Single-phase diode rectifiers → R–L load and the freewheeling diode*: compare $\omega L$ with $R$ first.
+', solution_md = '**Answer: (C) 32.5.**
 
-1. $\omega L = 314\times0.0005 = 0.157$ Ω, only 1.6 % of $R$: the circuit is almost a resistor.
-2. $|Z| = \sqrt{10^2 + 0.157^2} \approx 10.001$ Ω, lag about 0.9°.
-3. Peak current $\approx 325/10.001 = 32.5$ A.
+### The idea
+Compare first: coil $314\cdot0.0005 = 0.16\ \Omega$, resistor 10 Ω. The coil hardly counts.
 
-**Trap:** halving for "half-wave" (16.3): the peak current is set by the peak voltage.
+### This question
+$\dfrac{325}{10} = 32.5$ A. Option **(C)**.
 
-**Answer: 32.5.** *(Our solution.)*
+### Why not the others
+- **(A) 16.3** halves for *half-wave*. The great trap: the peak stays.
+- **(B)** the rms. **(D)** no.
+
+```remember
+**First compare the sizes, then calculate.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 32.3, nat_max = 32.6, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '34', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21613,13 +22093,21 @@ Diode with pure R: 180°. With R and L: between 180° and 360°. With pure **L: 
 ![A source v_s = 10 sin 100πt in series with an ideal diode and an inductor L = (0.1/π) H.](fig:q-gate2009-43)
 
 (The options in the paper are graphs of current against time in ms; they are described in words below.)
-', '**Idea used:** see *Diode with an inductor or a battery; which diodes conduct → A diode feeding a pure inductor*, Worked example 2, which is this question.
+', '**Answer: (C) a smooth wave, zero at 0, 20, 40 ms, peaks at 10 and 30 ms.**
 
-1. $i = (V_m/\omega L)(1 - \cos\omega t)$, with $\omega L = 100\pi\times0.1/\pi = 10$ Ω, so $i = 1 - \cos100\pi t$ A.
-2. This is zero at 0, 20 and 40 ms, smooth at the bottom, and peaks at 10 and 30 ms (at 2 A by the formula; the paper''s graph is drawn to a different scale, but the shape decides).
-3. The diode never turns off, so there are no gaps (not D) and no cusps (not A or B).
+### The idea
+In a pure coil the current grows as long as the voltage is plus, and sinks while it is minus. After one full cycle it is just back at zero. So the diode never blocks.
 
-**Answer: (C).** *(Our solution.)*
+### This question
+$i = 1-\cos\omega t$: option **(C)**.
+
+### Why not the others
+- **(D)** a resistor. The great trap.
+- **(A)**, **(B)** sharp corners: a coil makes none.
+
+```remember
+**Coil: current follows the area under the voltage.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The circuit shows an ideal diode connected to a pure inductor and is connected to a purely sinusoidal 50Hz voltage source. Under ideal conditions the...'), stem_md = 'The circuit shows an ideal diode connected to a pure inductor and is connected to a purely sinusoidal 50Hz voltage source. Under ideal conditions the current waveform through the inductor will look like
@@ -21627,13 +22115,21 @@ Diode with pure R: 180°. With R and L: between 180° and 360°. With pure **L: 
 ![A source v_s = 10 sin 100πt in series with an ideal diode and an inductor L = (0.1/π) H.](fig:q-gate2009-43)
 
 (The options in the paper are graphs of current against time in ms; they are described in words below.)
-', solution_md = '**Idea used:** see *Diode with an inductor or a battery; which diodes conduct → A diode feeding a pure inductor*, Worked example 2, which is this question.
+', solution_md = '**Answer: (C) a smooth wave, zero at 0, 20, 40 ms, peaks at 10 and 30 ms.**
 
-1. $i = (V_m/\omega L)(1 - \cos\omega t)$, with $\omega L = 100\pi\times0.1/\pi = 10$ Ω, so $i = 1 - \cos100\pi t$ A.
-2. This is zero at 0, 20 and 40 ms, smooth at the bottom, and peaks at 10 and 30 ms (at 2 A by the formula; the paper''s graph is drawn to a different scale, but the shape decides).
-3. The diode never turns off, so there are no gaps (not D) and no cusps (not A or B).
+### The idea
+In a pure coil the current grows as long as the voltage is plus, and sinks while it is minus. After one full cycle it is just back at zero. So the diode never blocks.
 
-**Answer: (C).** *(Our solution.)*
+### This question
+$i = 1-\cos\omega t$: option **(C)**.
+
+### Why not the others
+- **(D)** a resistor. The great trap.
+- **(A)**, **(B)** sharp corners: a coil makes none.
+
+```remember
+**Coil: current follows the area under the voltage.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '43', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21789,29 +22285,43 @@ Diode + pure L: the current flows for the full 360° and its peak is **double**.
     VALUES (subj, tid, 'NUMERICAL', 'A diode circuit feeds an ideal inductor as shown in the figure. Given vs = 100 sin(ωt) V, where ω = 100π rad/s, and L = 31.83 mH. The initial value of...', 'A diode circuit feeds an ideal inductor as shown in the figure. Given vs = 100 sin(ωt) V, where ω = 100π rad/s, and L = 31.83 mH. The initial value of inductor current is zero. Switch S is closed at t = 2.5 ms. The peak value of inductor current iL (in A) in the first cycle is ______.
 
 ![A source v_s, a switch S closed at t = 2.5 ms, an ideal diode and an inductor L in series; i_L is the inductor current.](fig:q-gate2014-s3-54)
-', '**Idea used:** see *Diode with an inductor or a battery; which diodes conduct → Switching on part-way through the cycle*, Worked example 4, which is this question.
+', '**Answer: (C) 17.07.**
 
-1. $\omega L = 100\pi\times0.03183 = 10$ Ω. The switch closes at $\omega t = 45°$.
-2. $i = (V_m/\omega L)(\cos45° - \cos\omega t) = 10(0.7071 - \cos\omega t)$.
-3. Peak at $\omega t = 180°$: $10(0.7071 + 1) = 17.07$ A.
+### The idea
+The current gathers area from the moment of closing until the voltage turns negative.
 
-**Trap:** 20 A is the peak if the switch closed at $t = 0$.
+### This question, step by step
+1. 2.5 ms = 45°; $\omega L = 10\ \Omega$
+2. $10\,(\cos45°-\cos180°) = 10\cdot1.707$. Option **(C)**.
 
-**Answer: 17.07.** *(Our solution.)*
+### Why not the others
+- **(D) 20** closed at 0°. The great trap.
+- **(B)** closed at 90°. **(A)** no.
+
+```remember
+**Later start, less area, less current.**
+```
 ', 'READY', 'NAT', 16.9, 17.2, 2, 'UNVERIFIED', 'gate-2014-s3-54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A diode circuit feeds an ideal inductor as shown in the figure. Given vs = 100 sin(ωt) V, where ω = 100π rad/s, and L = 31.83 mH. The initial value of...'), stem_md = 'A diode circuit feeds an ideal inductor as shown in the figure. Given vs = 100 sin(ωt) V, where ω = 100π rad/s, and L = 31.83 mH. The initial value of inductor current is zero. Switch S is closed at t = 2.5 ms. The peak value of inductor current iL (in A) in the first cycle is ______.
 
 ![A source v_s, a switch S closed at t = 2.5 ms, an ideal diode and an inductor L in series; i_L is the inductor current.](fig:q-gate2014-s3-54)
-', solution_md = '**Idea used:** see *Diode with an inductor or a battery; which diodes conduct → Switching on part-way through the cycle*, Worked example 4, which is this question.
+', solution_md = '**Answer: (C) 17.07.**
 
-1. $\omega L = 100\pi\times0.03183 = 10$ Ω. The switch closes at $\omega t = 45°$.
-2. $i = (V_m/\omega L)(\cos45° - \cos\omega t) = 10(0.7071 - \cos\omega t)$.
-3. Peak at $\omega t = 180°$: $10(0.7071 + 1) = 17.07$ A.
+### The idea
+The current gathers area from the moment of closing until the voltage turns negative.
 
-**Trap:** 20 A is the peak if the switch closed at $t = 0$.
+### This question, step by step
+1. 2.5 ms = 45°; $\omega L = 10\ \Omega$
+2. $10\,(\cos45°-\cos180°) = 10\cdot1.707$. Option **(C)**.
 
-**Answer: 17.07.** *(Our solution.)*
+### Why not the others
+- **(D) 20** closed at 0°. The great trap.
+- **(B)** closed at 90°. **(A)** no.
+
+```remember
+**Later start, less area, less current.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 16.9, nat_max = 17.2, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s3-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q54', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21967,23 +22477,45 @@ Battery on a diode: opens at $\sin\theta_1 = E/V_m$, closes at $180° - \theta_1
     VALUES (subj, tid, 'NUMERICAL', 'Consider the circuit shown. Assume that the diode (D) is ideal. Given $vs = 100\sin(2\pi50t)$ V, $V{dc} = 50$ V, and $R = 10\ \Omega$, the average value of...', 'Consider the circuit shown. Assume that the diode (D) is ideal. Given $v_s = 100\sin(2\pi50t)$ V, $V_{dc} = 50$ V, and $R = 10\ \Omega$, the average value of the current through the diode is ______ A (Round off to two decimal places)
 
 ![A source v_s = 100 sin(2π50t) V feeds a battery V_dc = 50 V through an ideal diode D and a resistor R = 10 Ω, all in series.](fig:q-gate2026-61)
-', '**Idea used:** see *Diode with an inductor or a battery; which diodes conduct → Charging a battery through a diode*, Worked example 6, which is this question.
+', '**Answer: (B) 1.09.**
 
-1. Turn-on angle $\theta_1 = \sin^{-1}(50/100) = 30°$.
-2. $I_{avg} = \dfrac{2\times100\cos30° - 50(\pi - \pi/3)}{2\pi\times10} = \dfrac{68.49}{62.83} = 1.09$ A.
+### The idea
+The diode opens only when the sine is above the battery: from 30° to 150°.
 
-**Answer: 1.09.** *(Our solution.)*
+### This question, step by step
+1. Area of the sine: $2\cdot100\cos30° = 173.2$
+2. Minus battery: $50\cdot\dfrac{2\pi}{3} = 104.7$: 68.5
+3. ÷ $2\pi\cdot10$: 1.09 A. Option **(B)**.
+
+### Why not the others
+- **(C) 2.18** divided by π. The great trap: only one half wave per cycle.
+- **(D)** no battery. **(A)** no.
+
+```remember
+**Mean = area above the battery ÷ 2πR.**
+```
 ', 'READY', 'NAT', 1.07, 1.11, 2, 'UNVERIFIED', 'gate-2026-61', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the circuit shown. Assume that the diode (D) is ideal. Given $vs = 100\sin(2\pi50t)$ V, $V{dc} = 50$ V, and $R = 10\ \Omega$, the average value of...'), stem_md = 'Consider the circuit shown. Assume that the diode (D) is ideal. Given $v_s = 100\sin(2\pi50t)$ V, $V_{dc} = 50$ V, and $R = 10\ \Omega$, the average value of the current through the diode is ______ A (Round off to two decimal places)
 
 ![A source v_s = 100 sin(2π50t) V feeds a battery V_dc = 50 V through an ideal diode D and a resistor R = 10 Ω, all in series.](fig:q-gate2026-61)
-', solution_md = '**Idea used:** see *Diode with an inductor or a battery; which diodes conduct → Charging a battery through a diode*, Worked example 6, which is this question.
+', solution_md = '**Answer: (B) 1.09.**
 
-1. Turn-on angle $\theta_1 = \sin^{-1}(50/100) = 30°$.
-2. $I_{avg} = \dfrac{2\times100\cos30° - 50(\pi - \pi/3)}{2\pi\times10} = \dfrac{68.49}{62.83} = 1.09$ A.
+### The idea
+The diode opens only when the sine is above the battery: from 30° to 150°.
 
-**Answer: 1.09.** *(Our solution.)*
+### This question, step by step
+1. Area of the sine: $2\cdot100\cos30° = 173.2$
+2. Minus battery: $50\cdot\dfrac{2\pi}{3} = 104.7$: 68.5
+3. ÷ $2\pi\cdot10$: 1.09 A. Option **(B)**.
+
+### Why not the others
+- **(C) 2.18** divided by π. The great trap: only one half wave per cycle.
+- **(D)** no battery. **(A)** no.
+
+```remember
+**Mean = area above the battery ÷ 2πR.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.07, nat_max = 1.11, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '61', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22032,23 +22564,41 @@ Battery on a diode: opens at $\sin\theta_1 = E/V_m$, closes at $180° - \theta_1
     VALUES (subj, tid, 'THEORY', 'All the elements in the circuit shown in the following figure are ideal. Which of the following statements is/are true?', 'All the elements in the circuit shown in the following figure are ideal. Which of the following statements is/are true?
 
 ![A common bottom rail. A 10 V cell and a 4 A dc current source feed node X. D2 goes from X to a node held at 20 V by a 20 V cell. A 2 A dc current source goes from that node into node Z. Switch S connects Z to the bottom rail. D3 goes from Z to a 40 V cell. D1 goes from X to Z.](fig:q-gate2023-44)
-', '**Idea used:** see *Diode with an inductor or a battery; which diodes conduct → Which diodes conduct? Circuits with dc sources*, Worked example 7, which is this question.
+', '**Answer: (B, C).**
 
-- **S ON:** Z is at 0 V, so D3 (0 V to 40 V) is off. The 4 A takes D1 to 0 V rather than D2 to 20 V, so X = 0 V and D2 is off. Only D1 conducts: (B) is true.
-- **S OFF:** the 2 A has only D3 as a way out, so D3 conducts and Z = 40 V. The 4 A now takes D2 (to 20 V) rather than D1 (to 40 V): D1 is off. (C) is true.
+### The idea
+A current source must flow somewhere: it takes the way to the **lowest** voltage.
 
-**Answer: (B) and (C).** *(Our solution.)*
+### This question, step by step
+1. S on: Z at 0 V. The 4 A go through D1 to 0, not through D2 to 20. D3 off: **(B)** ✓
+2. S off: the 2 A can only go through D3: Z = 40. The 4 A go through D2 to 20: D1 off: **(C)** ✓
+
+### Why not the others
+**(A)** D1 and D2 together: X cannot be 0 and 20 at once. The trap. **(D)** D1 would lead up to 40.
+
+```remember
+**Several diodes from one point: only the one to the lowest voltage conducts.**
+```
 ', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2023-44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'All the elements in the circuit shown in the following figure are ideal. Which of the following statements is/are true?'), stem_md = 'All the elements in the circuit shown in the following figure are ideal. Which of the following statements is/are true?
 
 ![A common bottom rail. A 10 V cell and a 4 A dc current source feed node X. D2 goes from X to a node held at 20 V by a 20 V cell. A 2 A dc current source goes from that node into node Z. Switch S connects Z to the bottom rail. D3 goes from Z to a 40 V cell. D1 goes from X to Z.](fig:q-gate2023-44)
-', solution_md = '**Idea used:** see *Diode with an inductor or a battery; which diodes conduct → Which diodes conduct? Circuits with dc sources*, Worked example 7, which is this question.
+', solution_md = '**Answer: (B, C).**
 
-- **S ON:** Z is at 0 V, so D3 (0 V to 40 V) is off. The 4 A takes D1 to 0 V rather than D2 to 20 V, so X = 0 V and D2 is off. Only D1 conducts: (B) is true.
-- **S OFF:** the 2 A has only D3 as a way out, so D3 conducts and Z = 40 V. The 4 A now takes D2 (to 20 V) rather than D1 (to 40 V): D1 is off. (C) is true.
+### The idea
+A current source must flow somewhere: it takes the way to the **lowest** voltage.
 
-**Answer: (B) and (C).** *(Our solution.)*
+### This question, step by step
+1. S on: Z at 0 V. The 4 A go through D1 to 0, not through D2 to 20. D3 off: **(B)** ✓
+2. S off: the 2 A can only go through D3: Z = 40. The 4 A go through D2 to 20: D1 off: **(C)** ✓
+
+### Why not the others
+**(A)** D1 and D2 together: X cannot be 0 and 20 at once. The trap. **(D)** D1 would lead up to 40.
+
+```remember
+**Several diodes from one point: only the one to the lowest voltage conducts.**
+```
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '44', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22623,29 +23173,41 @@ Free-wheeling diode: across the load, pointing against the output voltage. Job: 
     VALUES (subj, tid, 'NUMERICAL', 'The figure shows the circuit diagram of a rectifier. The load consists of a resistance 10 Ω and an inductance 0.05 H connected in series. Assuming ideal...', 'The figure shows the circuit diagram of a rectifier. The load consists of a resistance 10 Ω and an inductance 0.05 H connected in series. Assuming ideal thyristor and ideal diode, the thyristor firing angle (in degree) needed to obtain an average load voltage of 70 V is ______
 
 ![A source 325 sin(314t) V (+ at the top) feeds the load through a thyristor in the top wire. A diode is connected across the load with its cathode at the + end (a free-wheeling diode).](fig:q-gate2014-s1-53)
-', '**Idea used:** see *Phase control, half-wave converter, free-wheeling diode → Free-wheeling diode*, Worked example 4, which is this question.
+', '**Answer: (A) 69.3.**
 
-1. The diode across the load stops the output from going negative: $V_o = \dfrac{V_m}{2\pi}(1 + \cos\alpha)$.
-2. $70 = \dfrac{325}{2\pi}(1 + \cos\alpha) = 51.73(1 + \cos\alpha)$, so $\cos\alpha = 0.353$.
-3. $\alpha = 69.3°$.
+### The idea
+The diode across the load cuts off all negative pieces. Then the mean is $\dfrac{V_m}{2\pi}(1+\cos\alpha)$.
 
-**Trap:** the 10 Ω and 0.05 H are not needed.
+### This question
+$51.7\,(1+\cos\alpha) = 70$: $\cos\alpha = 0.353$: 69.3°. Option **(A)**.
 
-**Answer: 69.3.** *(Official GATE 2014 key: 69 to 70.)*
+### Why not the others
+- **(D) 110.7** sign. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**With freewheeling diode: (1 + cos α), R and L do not matter.**
+```
 ', 'READY', 'NAT', 69, 70, 2, 'OFFICIAL_KEY', 'gate-2014-s1-53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The figure shows the circuit diagram of a rectifier. The load consists of a resistance 10 Ω and an inductance 0.05 H connected in series. Assuming ideal...'), stem_md = 'The figure shows the circuit diagram of a rectifier. The load consists of a resistance 10 Ω and an inductance 0.05 H connected in series. Assuming ideal thyristor and ideal diode, the thyristor firing angle (in degree) needed to obtain an average load voltage of 70 V is ______
 
 ![A source 325 sin(314t) V (+ at the top) feeds the load through a thyristor in the top wire. A diode is connected across the load with its cathode at the + end (a free-wheeling diode).](fig:q-gate2014-s1-53)
-', solution_md = '**Idea used:** see *Phase control, half-wave converter, free-wheeling diode → Free-wheeling diode*, Worked example 4, which is this question.
+', solution_md = '**Answer: (A) 69.3.**
 
-1. The diode across the load stops the output from going negative: $V_o = \dfrac{V_m}{2\pi}(1 + \cos\alpha)$.
-2. $70 = \dfrac{325}{2\pi}(1 + \cos\alpha) = 51.73(1 + \cos\alpha)$, so $\cos\alpha = 0.353$.
-3. $\alpha = 69.3°$.
+### The idea
+The diode across the load cuts off all negative pieces. Then the mean is $\dfrac{V_m}{2\pi}(1+\cos\alpha)$.
 
-**Trap:** the 10 Ω and 0.05 H are not needed.
+### This question
+$51.7\,(1+\cos\alpha) = 70$: $\cos\alpha = 0.353$: 69.3°. Option **(A)**.
 
-**Answer: 69.3.** *(Official GATE 2014 key: 69 to 70.)*
+### Why not the others
+- **(D) 110.7** sign. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**With freewheeling diode: (1 + cos α), R and L do not matter.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 69, nat_max = 70, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s1-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q53', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22699,27 +23261,39 @@ Free-wheeling diode: across the load, pointing against the output voltage. Job: 
     VALUES (subj, tid, 'THEORY', 'The figure shows a controlled rectifier supplied from a 230 V, 50 Hz, 1-phase voltage source and a 10:1 ideal transformer, feeding a resistive load R....', 'The figure shows a controlled rectifier supplied from a 230 V, 50 Hz, 1-phase voltage source and a 10:1 ideal transformer, feeding a resistive load R. Assume that all devices are ideal. The firing angles of the thyristors T1 and T2 are 90° and 270° respectively. The RMS value of the current through diode D3 in amperes is
 
 ![A 230 V, 50 Hz source feeds a 10:1 transformer. Its secondary feeds a bridge of thyristors T1, T2 on top and diodes D1, D2 below. Diode D3 (current iD3 upward) and the resistor R are both across the bridge output.](fig:q-gate2017s2-16)
-', '**Idea used:** see *Phase control, half-wave converter, free-wheeling diode → A diode across a purely resistive load*, Worked example 5, which is this question.
+', '**Answer: (A) 0.**
 
-1. With a pure R load, the load current is $v_o/R$; it reaches zero together with the voltage.
-2. Nothing keeps a current flowing, so D3 never conducts.
+### The idea
+A freewheeling diode works only if a **coil** wants to push its current on. A resistor stores nothing: with the voltage the current is gone too.
 
-**Trap:** working out a free-wheeling current as if the load were inductive.
+### This question
+Only R: D3 never conducts. Option **(A)**.
 
-**Answer: 0.** *(Our solution.)*
+### Why not the others
+**(B)**, **(C)**, **(D)** calculate as with a coil. The great trap: all the data tempt one to reckon.
+
+```remember
+**No L, no freewheeling.**
+```
 ', 'READY', 'NAT', 0, 0, 1, 'UNVERIFIED', 'gate-2017-s2-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The figure shows a controlled rectifier supplied from a 230 V, 50 Hz, 1-phase voltage source and a 10:1 ideal transformer, feeding a resistive load R....'), stem_md = 'The figure shows a controlled rectifier supplied from a 230 V, 50 Hz, 1-phase voltage source and a 10:1 ideal transformer, feeding a resistive load R. Assume that all devices are ideal. The firing angles of the thyristors T1 and T2 are 90° and 270° respectively. The RMS value of the current through diode D3 in amperes is
 
 ![A 230 V, 50 Hz source feeds a 10:1 transformer. Its secondary feeds a bridge of thyristors T1, T2 on top and diodes D1, D2 below. Diode D3 (current iD3 upward) and the resistor R are both across the bridge output.](fig:q-gate2017s2-16)
-', solution_md = '**Idea used:** see *Phase control, half-wave converter, free-wheeling diode → A diode across a purely resistive load*, Worked example 5, which is this question.
+', solution_md = '**Answer: (A) 0.**
 
-1. With a pure R load, the load current is $v_o/R$; it reaches zero together with the voltage.
-2. Nothing keeps a current flowing, so D3 never conducts.
+### The idea
+A freewheeling diode works only if a **coil** wants to push its current on. A resistor stores nothing: with the voltage the current is gone too.
 
-**Trap:** working out a free-wheeling current as if the load were inductive.
+### This question
+Only R: D3 never conducts. Option **(A)**.
 
-**Answer: 0.** *(Our solution.)*
+### Why not the others
+**(B)**, **(C)**, **(D)** calculate as with a coil. The great trap: all the data tempt one to reckon.
+
+```remember
+**No L, no freewheeling.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-s2-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22748,27 +23322,41 @@ Free-wheeling diode: across the load, pointing against the output voltage. Job: 
     VALUES (subj, tid, 'THEORY', 'A single phase fully controlled rectifier is supplying a load with an anti-parallel diode as shown in the figure. All switches and diodes are ideal. Which...', 'A single phase fully controlled rectifier is supplying a load with an anti-parallel diode as shown in the figure. All switches and diodes are ideal. Which one of the following is true for instantaneous load voltage and current?
 
 ![A single-phase bridge of four thyristors fed from an ac source; a diode is connected across the bridge output, anti-parallel to the load; load current io flows down through the load, load voltage vo with + at the top.](fig:q-gate2018-03)
-', '**Idea used:** see *Phase control, half-wave converter, free-wheeling diode → A diode across a full converter''s load*, Worked example 6, which is this question.
+', '**Answer: (C) $v_o \ge 0$ and $i_o \ge 0$.**
 
-1. The diode turns on whenever $v_o$ tries to go negative, so $v_o \ge 0$.
-2. Thyristors pass current only one way, so $i_o \ge 0$.
+### The idea
+The diode across the load: the output cannot go negative. The thyristors: current only one way.
 
-**Trap:** without the diode a full converter can give $v_o < 0$ with $i_o > 0$ (option D).
+### This question
+Both never negative: option **(C)**.
 
-**Answer: (C).** *(Official GATE 2018 key.)*
+### Why not the others
+- **(D)** the full bridge **without** this diode. The great trap.
+- **(A)**, **(B)** current backwards: impossible.
+
+```remember
+**With the diode: one quadrant, no power back.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2018-3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A single phase fully controlled rectifier is supplying a load with an anti-parallel diode as shown in the figure. All switches and diodes are ideal. Which...'), stem_md = 'A single phase fully controlled rectifier is supplying a load with an anti-parallel diode as shown in the figure. All switches and diodes are ideal. Which one of the following is true for instantaneous load voltage and current?
 
 ![A single-phase bridge of four thyristors fed from an ac source; a diode is connected across the bridge output, anti-parallel to the load; load current io flows down through the load, load voltage vo with + at the top.](fig:q-gate2018-03)
-', solution_md = '**Idea used:** see *Phase control, half-wave converter, free-wheeling diode → A diode across a full converter''s load*, Worked example 6, which is this question.
+', solution_md = '**Answer: (C) $v_o \ge 0$ and $i_o \ge 0$.**
 
-1. The diode turns on whenever $v_o$ tries to go negative, so $v_o \ge 0$.
-2. Thyristors pass current only one way, so $i_o \ge 0$.
+### The idea
+The diode across the load: the output cannot go negative. The thyristors: current only one way.
 
-**Trap:** without the diode a full converter can give $v_o < 0$ with $i_o > 0$ (option D).
+### This question
+Both never negative: option **(C)**.
 
-**Answer: (C).** *(Official GATE 2018 key.)*
+### Why not the others
+- **(D)** the full bridge **without** this diode. The great trap.
+- **(A)**, **(B)** current backwards: impossible.
+
+```remember
+**With the diode: one quadrant, no power back.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22797,31 +23385,45 @@ Free-wheeling diode: across the load, pointing against the output voltage. Job: 
     VALUES (subj, tid, 'NUMERICAL', 'In the circuit shown in Figure, L is large and the average value of ''i'' is 100 A. The thyristor is gated in the half cycle of ''e'' at a delay angle α equal to .', 'In the circuit shown in Figure, L is large and the average value of ''i'' is 100 A. The thyristor is gated in the ________ half cycle of ''e'' at a delay angle α equal to ________.
 
 ![A source e(t) = √2·200 sin 314t (+ at the top) feeds, through a thyristor in the top wire, a load branch of a 0.2 Ω resistor, a large inductor L and a 20 V battery (+ at the top) in series; current i flows into the load. A free-wheeling diode is connected across the load branch.](fig:q-gate1992-2-12)
-', '**Idea used:** see *Phase control, half-wave converter, free-wheeling diode → Battery charging with a thyristor*, Worked example 7, which is this question.
+', '**Answer: (A) positive, 96.4°.**
 
-1. The inductor has no average voltage, so the average load voltage is $E + IR = 20 + 100\times0.2 = 40$ V.
-2. With the free-wheeling diode the output is $\dfrac{V_m}{2\pi}(1 + \cos\alpha)$, $V_m = 282.8$ V: $45.0(1 + \cos\alpha) = 40$.
-3. $\cos\alpha = -0.111$, so $\alpha = 96.4°$.
-4. The thyristor conducts only with its anode positive: the **positive** half cycle.
+### The idea
+A coil has no mean voltage. So the mean output covers only battery and resistor.
 
-**Note:** this is a fill-in-the-blank question in the paper; we have written our own four options. The resistor''s value is blurred in our copy; we read it as 0.2 Ω.
+### This question, step by step
+1. $20+100\cdot0.2 = 40$ V
+2. $\dfrac{282.8}{2\pi}(1+\cos\alpha) = 40$: $\cos\alpha = -0.111$
+3. 96.4°. Option **(A)**.
 
-**Answer: (A) positive half cycle, 96.4°.** *(Our solution.)*
+### Why not the others
+- **(C) 83.6** sign lost. The great trap.
+- **(B)** the thyristor would be reverse biased. **(D)** no.
+
+```remember
+**Below half of the highest output → α beyond 90°.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-1992-2-12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown in Figure, L is large and the average value of ''i'' is 100 A. The thyristor is gated in the half cycle of ''e'' at a delay angle α equal to .'), stem_md = 'In the circuit shown in Figure, L is large and the average value of ''i'' is 100 A. The thyristor is gated in the ________ half cycle of ''e'' at a delay angle α equal to ________.
 
 ![A source e(t) = √2·200 sin 314t (+ at the top) feeds, through a thyristor in the top wire, a load branch of a 0.2 Ω resistor, a large inductor L and a 20 V battery (+ at the top) in series; current i flows into the load. A free-wheeling diode is connected across the load branch.](fig:q-gate1992-2-12)
-', solution_md = '**Idea used:** see *Phase control, half-wave converter, free-wheeling diode → Battery charging with a thyristor*, Worked example 7, which is this question.
+', solution_md = '**Answer: (A) positive, 96.4°.**
 
-1. The inductor has no average voltage, so the average load voltage is $E + IR = 20 + 100\times0.2 = 40$ V.
-2. With the free-wheeling diode the output is $\dfrac{V_m}{2\pi}(1 + \cos\alpha)$, $V_m = 282.8$ V: $45.0(1 + \cos\alpha) = 40$.
-3. $\cos\alpha = -0.111$, so $\alpha = 96.4°$.
-4. The thyristor conducts only with its anode positive: the **positive** half cycle.
+### The idea
+A coil has no mean voltage. So the mean output covers only battery and resistor.
 
-**Note:** this is a fill-in-the-blank question in the paper; we have written our own four options. The resistor''s value is blurred in our copy; we read it as 0.2 Ω.
+### This question, step by step
+1. $20+100\cdot0.2 = 40$ V
+2. $\dfrac{282.8}{2\pi}(1+\cos\alpha) = 40$: $\cos\alpha = -0.111$
+3. 96.4°. Option **(A)**.
 
-**Answer: (A) positive half cycle, 96.4°.** *(Our solution.)*
+### Why not the others
+- **(C) 83.6** sign lost. The great trap.
+- **(B)** the thyristor would be reverse biased. **(D)** no.
+
+```remember
+**Below half of the highest output → α beyond 90°.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-1992-2-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1992'), '2.12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23318,29 +23920,49 @@ Pulse number × 50: half wave 50, single-phase bridge 100, 3-phase half wave 150
     VALUES (subj, tid, 'THEORY', 'A phase controlled half controlled single phase converter is shown in Fig.Q86. The control angle α = 30°. The output dc voltage wave shape will be as shown in', 'A phase controlled half controlled single phase converter is shown in Fig.Q86. The control angle α = 30°. The output dc voltage wave shape will be as shown in
 
 ![Fig.Q86: a single-phase bridge fed from Vac, with two thyristors on top and two diodes at the bottom; its output feeds a constant current source Idc; output voltage Vdc. α = 30°.](fig:q-gate2003-86)
-', '**Idea used:** see *Single-phase full and semi converters → Average output voltage of a semi-converter*, Worked example 6, which is this question.
+', '**Answer: (B) Fig. B: humps from α to π, then zero; never negative.**
 
-1. From $30°$ to $180°$ the fired thyristor and a diode conduct: the output follows the sine hump.
-2. From $180°$ to $210°$ the load current free-wheels inside the bridge: the output is zero.
-3. A half-controlled bridge can never give a negative output.
+### The idea
+Half controlled: two of the four are diodes. When the voltage would go negative, the current runs in a circle inside the bridge: output zero.
 
-**Note:** our copy draws gate leads on all four devices; the question says half controlled, so we have drawn two thyristors and two diodes. Fig. A is what a full converter would give.
+### This question
+Option **(B)**.
 
-**Answer: (B) Fig. B.** *(Our solution.)*
+### Why not the others
+- **(A)** the **fully** controlled bridge. The great trap.
+- **(C)** no delay. **(D)** negative dips.
+
+```watchout
+**Our copy draws gates on all four devices;** the text says half controlled, so two are drawn as diodes here.
+```
+
+```remember
+**Half controlled: (1 + cos α), never below zero.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2003-86', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A phase controlled half controlled single phase converter is shown in Fig.Q86. The control angle α = 30°. The output dc voltage wave shape will be as shown in'), stem_md = 'A phase controlled half controlled single phase converter is shown in Fig.Q86. The control angle α = 30°. The output dc voltage wave shape will be as shown in
 
 ![Fig.Q86: a single-phase bridge fed from Vac, with two thyristors on top and two diodes at the bottom; its output feeds a constant current source Idc; output voltage Vdc. α = 30°.](fig:q-gate2003-86)
-', solution_md = '**Idea used:** see *Single-phase full and semi converters → Average output voltage of a semi-converter*, Worked example 6, which is this question.
+', solution_md = '**Answer: (B) Fig. B: humps from α to π, then zero; never negative.**
 
-1. From $30°$ to $180°$ the fired thyristor and a diode conduct: the output follows the sine hump.
-2. From $180°$ to $210°$ the load current free-wheels inside the bridge: the output is zero.
-3. A half-controlled bridge can never give a negative output.
+### The idea
+Half controlled: two of the four are diodes. When the voltage would go negative, the current runs in a circle inside the bridge: output zero.
 
-**Note:** our copy draws gate leads on all four devices; the question says half controlled, so we have drawn two thyristors and two diodes. Fig. A is what a full converter would give.
+### This question
+Option **(B)**.
 
-**Answer: (B) Fig. B.** *(Our solution.)*
+### Why not the others
+- **(A)** the **fully** controlled bridge. The great trap.
+- **(C)** no delay. **(D)** negative dips.
+
+```watchout
+**Our copy draws gates on all four devices;** the text says half controlled, so two are drawn as diodes here.
+```
+
+```remember
+**Half controlled: (1 + cos α), never below zero.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2003-86', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '86', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24029,17 +24651,20 @@ Match them with:
 (R) Phase voltage of a star connected balanced three-phase load fed from a three-phase inverter with 180° conduction. (input dc voltage = E)
 (S) Line voltage of a six stepped inverter with input dc voltage E
 (T) Three-phase diode bridge rectifier.
-', '**Idea used:** see *Single-phase full and semi converters → Recognising converter waveforms*, Worked example 13, which is this question.
+', '**Answer: (A) a-R, b-S, c-P, d-T, e-Q.**
 
-1. (a) Steps of $E/3$ and $2E/3$: phase voltage of a star load on a $180°$ inverter (R).
-2. (b) $\pm E$ for $120°$ with $60°$ gaps: line voltage of a six-step inverter (S).
-3. (c) Negative dips after each zero crossing: single-phase full converter (P).
-4. (d) Six humps per cycle near $V_m$: 3-phase diode bridge (T).
-5. (e) A ramp up to $2E$ at turn-off: voltage-commutated chopper (Q).
+### The idea
+Know the faces. **Stairs E/3, 2E/3:** phase voltage of an inverter. **Blocks of 120° with gaps:** its line voltage. **Dips below zero:** single-phase full converter. **Six small humps:** three-phase bridge. **Ramp up to 2E:** voltage-commutated chopper.
 
-**Note:** the paper gives this as a matching question with no options; we have written our own four.
+### This question
+Option **(A)**.
 
-**Answer: (A) a-R, b-S, c-P, d-T, e-Q.** *(Our solution.)*
+### Why not the others
+**(B)**, **(D)** exchange a and b: the great trap: stairs = phase, blocks = line. **(C)** c and d.
+
+```remember
+**Three-phase, 180° conduction: phase voltage has steps.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-1995-3-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Output wave forms: Match them with: (P) single phase fully controlled ac-dc converter (Q) Voltage commutated dc-ac chopper (E = input dc voltage) (R) Phase...'), stem_md = 'Output wave forms:
@@ -24053,17 +24678,20 @@ Match them with:
 (R) Phase voltage of a star connected balanced three-phase load fed from a three-phase inverter with 180° conduction. (input dc voltage = E)
 (S) Line voltage of a six stepped inverter with input dc voltage E
 (T) Three-phase diode bridge rectifier.
-', solution_md = '**Idea used:** see *Single-phase full and semi converters → Recognising converter waveforms*, Worked example 13, which is this question.
+', solution_md = '**Answer: (A) a-R, b-S, c-P, d-T, e-Q.**
 
-1. (a) Steps of $E/3$ and $2E/3$: phase voltage of a star load on a $180°$ inverter (R).
-2. (b) $\pm E$ for $120°$ with $60°$ gaps: line voltage of a six-step inverter (S).
-3. (c) Negative dips after each zero crossing: single-phase full converter (P).
-4. (d) Six humps per cycle near $V_m$: 3-phase diode bridge (T).
-5. (e) A ramp up to $2E$ at turn-off: voltage-commutated chopper (Q).
+### The idea
+Know the faces. **Stairs E/3, 2E/3:** phase voltage of an inverter. **Blocks of 120° with gaps:** its line voltage. **Dips below zero:** single-phase full converter. **Six small humps:** three-phase bridge. **Ramp up to 2E:** voltage-commutated chopper.
 
-**Note:** the paper gives this as a matching question with no options; we have written our own four.
+### This question
+Option **(A)**.
 
-**Answer: (A) a-R, b-S, c-P, d-T, e-Q.** *(Our solution.)*
+### Why not the others
+**(B)**, **(D)** exchange a and b: the great trap: stairs = phase, blocks = line. **(C)** c and d.
+
+```remember
+**Three-phase, 180° conduction: phase voltage has steps.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-1995-3-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '3.5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

@@ -1297,24 +1297,40 @@ First $K$ from the run at 20 A. The torque then goes simply with the current.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'In load flow studies of a power system, the quantities specified at a voltage-controlled bus are and (The paper gave no options; these four are ours.)', 'In load flow studies of a power system, the quantities specified at a voltage-controlled bus are ______ and ______
 (The paper gave no options; these four are ours.)
-', '**Idea used:** each bus has four quantities ($P$, $Q$, $|V|$, $\delta$); two are given and two are found.
+', '**Answer: (C) real power $P$ and voltage magnitude $|V|$.**
 
-1. A voltage-controlled (PV, generator) bus: the turbine sets $P$ and the exciter holds $|V|$. $Q$ and $\delta$ are found.
-2. A load (PQ) bus has $P$ and $Q$ given (option A).
-3. The slack bus has $|V|$ and $\delta$ given (option B).
+### The idea
+At a generator the turbine sets P and the exciter holds the voltage. Q and the angle come out by themselves.
 
-**Answer: (C).**
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A)** a load bus. **(B)** the slack bus. The traps.
+- **(D)** no such bus.
+
+```remember
+**Every bus: 4 quantities, 2 given, 2 sought.** (The options are ours.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1992-q2.11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In load flow studies of a power system, the quantities specified at a voltage-controlled bus are and (The paper gave no options; these four are ours.)'), stem_md = 'In load flow studies of a power system, the quantities specified at a voltage-controlled bus are ______ and ______
 (The paper gave no options; these four are ours.)
-', solution_md = '**Idea used:** each bus has four quantities ($P$, $Q$, $|V|$, $\delta$); two are given and two are found.
+', solution_md = '**Answer: (C) real power $P$ and voltage magnitude $|V|$.**
 
-1. A voltage-controlled (PV, generator) bus: the turbine sets $P$ and the exciter holds $|V|$. $Q$ and $\delta$ are found.
-2. A load (PQ) bus has $P$ and $Q$ given (option A).
-3. The slack bus has $|V|$ and $\delta$ given (option B).
+### The idea
+At a generator the turbine sets P and the exciter holds the voltage. Q and the angle come out by themselves.
 
-**Answer: (C).**
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A)** a load bus. **(B)** the slack bus. The traps.
+- **(D)** no such bus.
+
+```remember
+**Every bus: 4 quantities, 2 given, 2 sought.** (The options are ours.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1992-q2.11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1992'), '2.11', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -3429,26 +3445,42 @@ Fed side: $f$. Other side: $sf$. Always.
 breakers 2 and 3 on either side, from which the load is fed through breaker 5, then breaker 4 at the right supply. The
 system is to be protected by an over current system of protection. For proper fault discrimination, directional over
 current relays will be required at locations
-', '**Idea used:** with sources at both ends, fault current can flow through a breaker in either direction. A relay needs to be directional where current flows **away from the fault side** towards it during a fault elsewhere.
+', '**Answer: (B) 2 and 3.**
 
-1. Breakers 1 and 4 at the source ends: fault current through them always flows out of their own source, so plain time-graded overcurrent works.
-2. Breakers 2 and 3 at the middle bus: for a fault on the other section, current flows through them **into** their own section from the bus; they must trip only for current flowing into their own section, so they need directional relays.
-3. Breaker 5 feeds only the load (no source beyond it): non-directional.
+### The idea
+Fed from both ends. Breakers 1 and 4 sit at the sources: current there only flows outwards. Breakers 2 and 3 at the middle bus see it from either side.
 
-**Answer: (B).**
+### This question
+Fault on the left piece: 2 must open, 3 must stay. Both see the same current: only the direction tells. Option **(B)**.
+
+### Why not the others
+- **(A)** at the sources: not needed. The great trap.
+- **(C)**, **(D)** 5 feeds only the load: one direction.
+
+```remember
+**At a source or a load: plain. In between: directional.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1993-q6.20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A distribution feeder is supplied at 33 kV from both ends. Going from the left supply: breaker 1, then a bus with breakers 2 and 3 on either side, from...'), stem_md = 'A distribution feeder is supplied at 33 kV from both ends. Going from the left supply: breaker 1, then a bus with
 breakers 2 and 3 on either side, from which the load is fed through breaker 5, then breaker 4 at the right supply. The
 system is to be protected by an over current system of protection. For proper fault discrimination, directional over
 current relays will be required at locations
-', solution_md = '**Idea used:** with sources at both ends, fault current can flow through a breaker in either direction. A relay needs to be directional where current flows **away from the fault side** towards it during a fault elsewhere.
+', solution_md = '**Answer: (B) 2 and 3.**
 
-1. Breakers 1 and 4 at the source ends: fault current through them always flows out of their own source, so plain time-graded overcurrent works.
-2. Breakers 2 and 3 at the middle bus: for a fault on the other section, current flows through them **into** their own section from the bus; they must trip only for current flowing into their own section, so they need directional relays.
-3. Breaker 5 feeds only the load (no source beyond it): non-directional.
+### The idea
+Fed from both ends. Breakers 1 and 4 sit at the sources: current there only flows outwards. Breakers 2 and 3 at the middle bus see it from either side.
 
-**Answer: (B).**
+### This question
+Fault on the left piece: 2 must open, 3 must stay. Both see the same current: only the direction tells. Option **(B)**.
+
+### Why not the others
+- **(A)** at the sources: not needed. The great trap.
+- **(C)**, **(D)** 5 feeds only the load: one direction.
+
+```remember
+**At a source or a load: plain. In between: directional.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1993-q6.20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1993'), '6.20', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -5423,27 +5455,41 @@ Above 50 Hz the voltage cannot go beyond its rated value. Then the flux falls, a
     VALUES (subj, tid, 'In a system, there are two generators operating in parallel. One generator, of rating 250 MVA, has an inertia constant of 6 MJ/MVA while the other generator...', 'In a system, there are two generators operating in parallel. One generator, of rating 250 MVA, has an inertia
 constant of 6 MJ/MVA while the other generator of 150 MVA has an inertia constant of 4 MJ/MVA. The inertia constant
 for the combined system on 100 MVA common base is ______ MJ/MVA.
-', '**Idea used:** machines swinging together add their stored energies; $H = \dfrac{\text{stored energy}}{\text{base MVA}}$.
+', '**Answer: (C) 21.**
 
-1. Stored energy $= 250 \times 6 + 150 \times 4 = 1500 + 600 = 2100$ MJ.
-2. On 100 MVA base: $H = 2100/100 = 21$ MJ/MVA.
+### The idea
+Inertia constant = stored energy ÷ base MVA. Energies may be added, the constants not.
 
-**Trap:** 5.25 (A) uses the combined rating (400 MVA) as the base.
+### This question
+$250\cdot6+150\cdot4 = 2100$ MJ; ÷ 100 = 21. Option **(C)**.
 
-**Answer: 21 MJ/MVA.**
+### Why not the others
+- **(B) 10** adds 6 + 4. The great trap.
+- **(A) 5.25** ÷ 400: on its own rating. **(D)** no.
+
+```remember
+**Smaller base, larger number.** The heavy rotor stays the same.
+```
 ', 'READY', 'NAT', 21, 21, 1, 'REVIEWED', 'gate1994-q4.7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In a system, there are two generators operating in parallel. One generator, of rating 250 MVA, has an inertia constant of 6 MJ/MVA while the other generator...'), stem_md = 'In a system, there are two generators operating in parallel. One generator, of rating 250 MVA, has an inertia
 constant of 6 MJ/MVA while the other generator of 150 MVA has an inertia constant of 4 MJ/MVA. The inertia constant
 for the combined system on 100 MVA common base is ______ MJ/MVA.
-', solution_md = '**Idea used:** machines swinging together add their stored energies; $H = \dfrac{\text{stored energy}}{\text{base MVA}}$.
+', solution_md = '**Answer: (C) 21.**
 
-1. Stored energy $= 250 \times 6 + 150 \times 4 = 1500 + 600 = 2100$ MJ.
-2. On 100 MVA base: $H = 2100/100 = 21$ MJ/MVA.
+### The idea
+Inertia constant = stored energy ÷ base MVA. Energies may be added, the constants not.
 
-**Trap:** 5.25 (A) uses the combined rating (400 MVA) as the base.
+### This question
+$250\cdot6+150\cdot4 = 2100$ MJ; ÷ 100 = 21. Option **(C)**.
 
-**Answer: 21 MJ/MVA.**
+### Why not the others
+- **(B) 10** adds 6 + 4. The great trap.
+- **(A) 5.25** ÷ 400: on its own rating. **(D)** no.
+
+```remember
+**Smaller base, larger number.** The heavy rotor stays the same.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 21, nat_max = 21, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q4.7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '4.7', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -5825,19 +5871,37 @@ Fluxmeter: **no control, heavy damping**: the reading does not depend on how fas
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A triac can be triggered by a gate pulse of polarity. (The paper gave no options; these four are ours.)', 'A triac can be triggered by a gate pulse of ______ polarity. (The paper gave no options; these four are ours.)
-', '**Idea used:** a triac is two thyristors in anti-parallel with one gate (see *The thyristor family: GTO, TRIAC, DIAC and others → The four triggering modes*, Worked example 3, which is this question).
+', '**Answer: (C) either positive or negative.**
 
-1. It can be turned on by a **positive or a negative** gate pulse, in either half cycle (four triggering modes; I+ is the most sensitive, III+ the least).
+### The idea
+A triac is made to work in both half waves, and its gate takes both signs too.
 
-**Answer: (C).**
+### This question
+Option **(C)**.
+
+### Why not the others
+**(D)** gate of the same sign as the supply is the most **sensitive** way, but not the only one. The great trap. **(A)**, **(B)** no.
+
+```remember
+**Four ways: two supply signs × two gate signs.** (The options are ours.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q4.17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A triac can be triggered by a gate pulse of polarity. (The paper gave no options; these four are ours.)'), stem_md = 'A triac can be triggered by a gate pulse of ______ polarity. (The paper gave no options; these four are ours.)
-', solution_md = '**Idea used:** a triac is two thyristors in anti-parallel with one gate (see *The thyristor family: GTO, TRIAC, DIAC and others → The four triggering modes*, Worked example 3, which is this question).
+', solution_md = '**Answer: (C) either positive or negative.**
 
-1. It can be turned on by a **positive or a negative** gate pulse, in either half cycle (four triggering modes; I+ is the most sensitive, III+ the least).
+### The idea
+A triac is made to work in both half waves, and its gate takes both signs too.
 
-**Answer: (C).**
+### This question
+Option **(C)**.
+
+### Why not the others
+**(D)** gate of the same sign as the supply is the most **sensitive** way, but not the only one. The great trap. **(A)**, **(B)** no.
+
+```remember
+**Four ways: two supply signs × two gate signs.** (The options are ours.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q4.17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '4.17', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -6039,33 +6103,41 @@ Count how often the curve touches the **top** (that is how often it goes up: $f_
     VALUES (subj, tid, 'Referring to the figure, the type of load is', 'Referring to the figure, the type of load is
 
 ![A thyristor in series with a load on an ac supply. The input is a sine wave. The output voltage v_o jumps up at the firing angle alpha, follows the sine wave down until it is below its resting level, and then goes back to a constant positive level until the next firing](fig:q-gate1994-1-20)
-', '**Idea used:** look at the output voltage **while the thyristor is off**. No current flows then, so the voltage across the load is only what the load makes by itself.
+', '**Answer: (C) dc motor.**
 
-1. With a resistive load, zero current means $v_o = 0$ in the off period.
-2. With a purely inductive load, $v_o$ is also zero once the current has stopped.
-3. Here $v_o$ stays at a constant **positive** level in the off period. So the load has a voltage of its own.
-4. A running dc motor has such a voltage: its back emf $E_b$, which is almost constant.
-5. During conduction, $v_o$ follows the sine wave. The current goes on for a short time after the sine wave falls below $E_b$, because of the armature inductance. That is why $v_o$ dips below the level before it jumps back to $E_b$.
+### The idea
+Look at the time when nothing conducts. Then the load shows only what it has **of its own**. A turning motor has a back EMF.
 
-**Trap:** a charged capacitor also gives a voltage in the off period, but it would discharge slowly. A constant level means back emf.
+### This question
+A constant positive level remains: motor. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(B)**, **(A)** zero in the pause.
+- **(D) capacitor** would sink slowly. The great trap.
+
+```remember
+**Voltage in the pause = back EMF.** So one can even measure speed there.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1994-q1.20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Referring to the figure, the type of load is'), stem_md = 'Referring to the figure, the type of load is
 
 ![A thyristor in series with a load on an ac supply. The input is a sine wave. The output voltage v_o jumps up at the firing angle alpha, follows the sine wave down until it is below its resting level, and then goes back to a constant positive level until the next firing](fig:q-gate1994-1-20)
-', solution_md = '**Idea used:** look at the output voltage **while the thyristor is off**. No current flows then, so the voltage across the load is only what the load makes by itself.
+', solution_md = '**Answer: (C) dc motor.**
 
-1. With a resistive load, zero current means $v_o = 0$ in the off period.
-2. With a purely inductive load, $v_o$ is also zero once the current has stopped.
-3. Here $v_o$ stays at a constant **positive** level in the off period. So the load has a voltage of its own.
-4. A running dc motor has such a voltage: its back emf $E_b$, which is almost constant.
-5. During conduction, $v_o$ follows the sine wave. The current goes on for a short time after the sine wave falls below $E_b$, because of the armature inductance. That is why $v_o$ dips below the level before it jumps back to $E_b$.
+### The idea
+Look at the time when nothing conducts. Then the load shows only what it has **of its own**. A turning motor has a back EMF.
 
-**Trap:** a charged capacitor also gives a voltage in the off period, but it would discharge slowly. A constant level means back emf.
+### This question
+A constant positive level remains: motor. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(B)**, **(A)** zero in the pause.
+- **(D) capacitor** would sink slowly. The great trap.
+
+```remember
+**Voltage in the pause = back EMF.** So one can even measure speed there.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1994-q1.20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '1.20', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -6819,35 +6891,39 @@ It keeps turning, a little slower, humming, with about √3 times the current or
     VALUES (subj, tid, 'True or false? In a power system, the 3-phase fault MVA is always higher than the single-line-to-ground fault MVA at a bus.', 'True or false?
 
 In a power system, the 3-phase fault MVA is always higher than the single-line-to-ground fault MVA at a bus.
-', '**Idea used:** compare the two fault currents, using the sequence reactances (fault impedance zero, $X_2 = X_1$).
+', '**Answer: (B) False.**
 
-1. Three-phase fault: $I_{3\phi} = \dfrac{E}{X_1}$.
-2. Line-to-ground fault: $I_{LG} = \dfrac{3E}{X_1 + X_2 + X_0} = \dfrac{3E}{2X_1 + X_0}$.
-3. If $X_0 = X_1$, then $I_{LG} = \dfrac{3E}{3X_1} = \dfrac{E}{X_1}$: both are equal.
-4. If $X_0 < X_1$, the line-to-ground fault is the **larger** one. This happens near a generator or transformer with a solidly earthed neutral.
+### The idea
+Three-phase: $\dfrac{1}{X_1}$. Earth fault: $\dfrac{3}{2X_1+X_0}$. If $X_0$ is **smaller** than $X_1$, the earth fault is larger.
 
-**Example:** $X_1 = X_2 = 0.2$ and $X_0 = 0.05$ pu, $E = 1$. $I_{3\phi} = \dfrac{1}{0.2} = 5$ pu. $I_{LG} = \dfrac{3}{0.45} = 6.67$ pu.
+### This question
+At a generator with solidly earthed neutral just that is so. *Always* is wrong: option **(B)**.
 
-**Trap:** the word "always". On long lines $X_0$ is about 3 times $X_1$, so there the 3-phase fault is usually larger.
+### Why not the others
+**(A)** true far out on the lines, where $X_0$ is large. The great trap: *always*.
 
-**Answer: False.**
+```remember
+**That is why generator neutrals get a reactor or resistor.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1994-q2.5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'True or false? In a power system, the 3-phase fault MVA is always higher than the single-line-to-ground fault MVA at a bus.'), stem_md = 'True or false?
 
 In a power system, the 3-phase fault MVA is always higher than the single-line-to-ground fault MVA at a bus.
-', solution_md = '**Idea used:** compare the two fault currents, using the sequence reactances (fault impedance zero, $X_2 = X_1$).
+', solution_md = '**Answer: (B) False.**
 
-1. Three-phase fault: $I_{3\phi} = \dfrac{E}{X_1}$.
-2. Line-to-ground fault: $I_{LG} = \dfrac{3E}{X_1 + X_2 + X_0} = \dfrac{3E}{2X_1 + X_0}$.
-3. If $X_0 = X_1$, then $I_{LG} = \dfrac{3E}{3X_1} = \dfrac{E}{X_1}$: both are equal.
-4. If $X_0 < X_1$, the line-to-ground fault is the **larger** one. This happens near a generator or transformer with a solidly earthed neutral.
+### The idea
+Three-phase: $\dfrac{1}{X_1}$. Earth fault: $\dfrac{3}{2X_1+X_0}$. If $X_0$ is **smaller** than $X_1$, the earth fault is larger.
 
-**Example:** $X_1 = X_2 = 0.2$ and $X_0 = 0.05$ pu, $E = 1$. $I_{3\phi} = \dfrac{1}{0.2} = 5$ pu. $I_{LG} = \dfrac{3}{0.45} = 6.67$ pu.
+### This question
+At a generator with solidly earthed neutral just that is so. *Always* is wrong: option **(B)**.
 
-**Trap:** the word "always". On long lines $X_0$ is about 3 times $X_1$, so there the 3-phase fault is usually larger.
+### Why not the others
+**(A)** true far out on the lines, where $X_0$ is large. The great trap: *always*.
 
-**Answer: False.**
+```remember
+**That is why generator neutrals get a reactor or resistor.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1994-q2.5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '2.5', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -8864,30 +8940,38 @@ A cable always works below SIL, so it always **makes** VAR, day and night. The c
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'In load-flow analysis, a voltage-controlled bus is treated as a load bus in subsequent iterations when its (The paper gave no options; these four are ours.)', 'In load-flow analysis, a voltage-controlled bus is treated as a load bus in subsequent iterations when its ______
 (The paper gave no options; these four are ours.)
-', '**Idea used:** a voltage-controlled (PV) bus holds its voltage only by adjusting the generator''s reactive power $Q$.
+', '**Answer: (C) reactive power limit is violated.**
 
-1. At a PV bus, $P$ and $|V|$ are fixed, and $Q$ is worked out in each iteration.
-2. If the needed $Q$ goes past the generator''s limit ($Q_{min}$ or $Q_{max}$), the generator cannot hold the voltage.
-3. So $Q$ is fixed at that limit and $|V|$ is set free: the bus is now treated like a load (PQ) bus.
+### The idea
+A generator holds its voltage by giving more or less Q. When it is at its limit, it can no longer hold: Q is fixed, the voltage gives way. That is a load bus.
 
-**Note:** the end of this question is jumbled in our copy (it runs into Q2.13); the wording above is the standard
-form of this question.
+### This question
+Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+**(A)** the voltage is held: the consequence, not the cause. The trap. **(B)**, **(D)** no.
+
+```remember
+**PV → PQ at the Q limit, and back when it is free again.** (The options are ours.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1995-q2.12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In load-flow analysis, a voltage-controlled bus is treated as a load bus in subsequent iterations when its (The paper gave no options; these four are ours.)'), stem_md = 'In load-flow analysis, a voltage-controlled bus is treated as a load bus in subsequent iterations when its ______
 (The paper gave no options; these four are ours.)
-', solution_md = '**Idea used:** a voltage-controlled (PV) bus holds its voltage only by adjusting the generator''s reactive power $Q$.
+', solution_md = '**Answer: (C) reactive power limit is violated.**
 
-1. At a PV bus, $P$ and $|V|$ are fixed, and $Q$ is worked out in each iteration.
-2. If the needed $Q$ goes past the generator''s limit ($Q_{min}$ or $Q_{max}$), the generator cannot hold the voltage.
-3. So $Q$ is fixed at that limit and $|V|$ is set free: the bus is now treated like a load (PQ) bus.
+### The idea
+A generator holds its voltage by giving more or less Q. When it is at its limit, it can no longer hold: Q is fixed, the voltage gives way. That is a load bus.
 
-**Note:** the end of this question is jumbled in our copy (it runs into Q2.13); the wording above is the standard
-form of this question.
+### This question
+Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+**(A)** the voltage is held: the consequence, not the cause. The trap. **(B)**, **(D)** no.
+
+```remember
+**PV → PQ at the Q limit, and back when it is free again.** (The options are ours.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1995-q2.12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '2.12', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -9799,15 +9883,21 @@ current relay, (E) Negative sequence relay.
 Most suited for: (P) Feeder, (Q) Transformer, (R) Radial distributor, (S) Generator, (T) Ring main distributor,
 (U) Long overhead transmission line.
 (The paper asked for matched pairs; these four options are ours.)
-', '**Idea used:** one line each.
+', '**Answer: (A) A-Q, B-P, C-U, D-T, E-S.**
 
-1. Buchholz: gas-operated relay in oil-filled **transformers** (A-Q).
-2. Translay: a pilot-wire (voltage balance) scheme for **feeders** (B-P).
-3. Carrier phase comparison: needs a communication link, used on **long transmission lines** (C-U).
-4. Directional overcurrent: needed where power can flow either way, as in a **ring main** (D-T); a radial feeder needs only plain time-graded overcurrent.
-5. Negative sequence: protects **generators** from unbalanced loading (rotor heating) (E-S).
+### The idea
+**Buchholz:** gas in the oil: transformer. **Translay:** pilot wire: feeder. **Carrier:** signal over the line itself: long line. **Directional:** current from both sides: ring main. **Negative sequence:** heats the rotor: generator.
 
-**Answer: (A).**
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B)** directional on a radial line: current comes only from one side. The great trap.
+- **(C)**, **(D)** exchanged pairs.
+
+```remember
+**Short: pilot wire. Long: carrier.** (The combined options are ours.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1995-q3.3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Match each type of relay with what it is most suited for. Relays: (A) Buchholz relay, (B) Translay relay, (C) Carrier current, phase comparison relay, (D)...'), stem_md = 'Match each type of relay with what it is most suited for.
@@ -9816,15 +9906,21 @@ current relay, (E) Negative sequence relay.
 Most suited for: (P) Feeder, (Q) Transformer, (R) Radial distributor, (S) Generator, (T) Ring main distributor,
 (U) Long overhead transmission line.
 (The paper asked for matched pairs; these four options are ours.)
-', solution_md = '**Idea used:** one line each.
+', solution_md = '**Answer: (A) A-Q, B-P, C-U, D-T, E-S.**
 
-1. Buchholz: gas-operated relay in oil-filled **transformers** (A-Q).
-2. Translay: a pilot-wire (voltage balance) scheme for **feeders** (B-P).
-3. Carrier phase comparison: needs a communication link, used on **long transmission lines** (C-U).
-4. Directional overcurrent: needed where power can flow either way, as in a **ring main** (D-T); a radial feeder needs only plain time-graded overcurrent.
-5. Negative sequence: protects **generators** from unbalanced loading (rotor heating) (E-S).
+### The idea
+**Buchholz:** gas in the oil: transformer. **Translay:** pilot wire: feeder. **Carrier:** signal over the line itself: long line. **Directional:** current from both sides: ring main. **Negative sequence:** heats the rotor: generator.
 
-**Answer: (A).**
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B)** directional on a radial line: current comes only from one side. The great trap.
+- **(C)**, **(D)** exchanged pairs.
+
+```remember
+**Short: pilot wire. Long: carrier.** (The combined options are ours.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1995-q3.3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '3.3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -12106,22 +12202,40 @@ Overlap grows with $L_s$ and with $I_d$. The loss acts like a resistance $\dfrac
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'If the reference bus is changed in two load flow runs with same system data, and the power obtained for the reference bus in the first run is taken as the...', 'If the reference bus is changed in two load flow runs with same system data, and the power obtained for the
 reference bus in the first run is taken as the specified P and Q in the latter run,
-', '**Idea used:** the second run has the same power injections at every bus, so the physical operating state is the same.
+', '**Answer: (A) losses unchanged, but complex bus voltages will change.**
 
-1. Same flows, same losses.
-2. But the angle reference has moved to another bus, so every bus voltage angle shifts by the same amount: the **complex** voltages (as numbers) change.
+### The idea
+The network really does the same as before: same flows, same losses. Only the clock is set to another bus: every **angle** shifts by the same amount.
 
-**Answer: (A).**
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(D)** nothing changes. The great trap: *complex* voltage includes the angle.
+- **(B)**, **(C)** new losses: from where?
+
+```remember
+**Slack = zero point of the angles.** Like measuring heights from another town.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate1996-q1.34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'If the reference bus is changed in two load flow runs with same system data, and the power obtained for the reference bus in the first run is taken as the...'), stem_md = 'If the reference bus is changed in two load flow runs with same system data, and the power obtained for the
 reference bus in the first run is taken as the specified P and Q in the latter run,
-', solution_md = '**Idea used:** the second run has the same power injections at every bus, so the physical operating state is the same.
+', solution_md = '**Answer: (A) losses unchanged, but complex bus voltages will change.**
 
-1. Same flows, same losses.
-2. But the angle reference has moved to another bus, so every bus voltage angle shifts by the same amount: the **complex** voltages (as numbers) change.
+### The idea
+The network really does the same as before: same flows, same losses. Only the clock is set to another bus: every **angle** shifts by the same amount.
 
-**Answer: (A).**
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(D)** nothing changes. The great trap: *complex* voltage includes the angle.
+- **(B)**, **(C)** new losses: from where?
+
+```remember
+**Slack = zero point of the angles.** Like measuring heights from another town.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate1996-q1.34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.34', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -16574,30 +16688,42 @@ Inside every op-amp chip, current mirrors take the place of big resistors. A lar
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The neutral of a 10 MVA, 11 kV alternator is earthed through a resistance of 5 ohms. The earth fault relay is set to operate at 0.75 A. The CTs have a ratio...', 'The neutral of a 10 MVA, 11 kV alternator is earthed through a resistance of 5 ohms. The earth fault relay is set to
 operate at 0.75 A. The CTs have a ratio of 1000 : 5. What percentage of the alternator winding is protected?
-', '**Idea used:** a fault at a fraction $x$ of the winding from the neutral drives current $xV_{ph}/R_n$; faults too near the neutral give too little current to trip the relay.
+', '**Answer: (B) 88.2%.**
 
-1. Relay current 0.75 A on the CT secondary means $0.75 \times 1000/5 = 150$ A in the primary.
-2. $V_{ph} = 11000/\sqrt3 = 6351$ V.
-3. Unprotected part: $x \times 6351/5 = 150$, so $x = 750/6351 = 0.118$ (11.8%).
-4. Protected $= 100 - 11.8 = $ **88.2%**.
+### The idea
+A fault near the neutral has little voltage behind it, so little current: the relay sleeps. That lower part stays unguarded.
 
-**Trap:** 11.8% (option D) is the **unprotected** part near the neutral.
+### This question, step by step
+1. $0.75\cdot200 = 150$ A; · 5 Ω = 750 V
+2. $\dfrac{750}{6351} = 11.8\%$ unguarded: 88.2% guarded. Option **(B)**.
 
-**Answer: (B) 88.2%.**
+### Why not the others
+- **(D) 11.8** the unguarded part. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**Faults near the neutral are rare and weak: one accepts it.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1998-q2.3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The neutral of a 10 MVA, 11 kV alternator is earthed through a resistance of 5 ohms. The earth fault relay is set to operate at 0.75 A. The CTs have a ratio...'), stem_md = 'The neutral of a 10 MVA, 11 kV alternator is earthed through a resistance of 5 ohms. The earth fault relay is set to
 operate at 0.75 A. The CTs have a ratio of 1000 : 5. What percentage of the alternator winding is protected?
-', solution_md = '**Idea used:** a fault at a fraction $x$ of the winding from the neutral drives current $xV_{ph}/R_n$; faults too near the neutral give too little current to trip the relay.
+', solution_md = '**Answer: (B) 88.2%.**
 
-1. Relay current 0.75 A on the CT secondary means $0.75 \times 1000/5 = 150$ A in the primary.
-2. $V_{ph} = 11000/\sqrt3 = 6351$ V.
-3. Unprotected part: $x \times 6351/5 = 150$, so $x = 750/6351 = 0.118$ (11.8%).
-4. Protected $= 100 - 11.8 = $ **88.2%**.
+### The idea
+A fault near the neutral has little voltage behind it, so little current: the relay sleeps. That lower part stays unguarded.
 
-**Trap:** 11.8% (option D) is the **unprotected** part near the neutral.
+### This question, step by step
+1. $0.75\cdot200 = 150$ A; · 5 Ω = 750 V
+2. $\dfrac{750}{6351} = 11.8\%$ unguarded: 88.2% guarded. Option **(B)**.
 
-**Answer: (B) 88.2%.**
+### Why not the others
+- **(D) 11.8** the unguarded part. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**Faults near the neutral are rare and weak: one accepts it.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1998-q2.3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '2.3', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -17026,26 +17152,42 @@ Yes, and that is all right. A big energy is shared by a **small** base of 100 MV
 point reactance of node 3 is
 
 ![Generator 1 (star, solidly grounded, zero sequence reactance 0.1) at bus 1; a transformer (reactance 0.15) with its delta winding on bus 1 and its solidly grounded star winding on bus 2; a line (0.05) from bus 2 to bus 3; generator 2 (star, solidly grounded, 0.2) at bus 3](fig:q-gate1998-2-11)
-', '**Idea used:** in the zero sequence network a Δ-Yg transformer connects the star side to the reference through $x_{t0}$ and isolates the delta side.
+', '**Answer: (C) 0.10.**
 
-1. Path 1 from bus 3: generator 2 to ground, 0.2.
-2. Path 2: line 0.05 to bus 2, then the transformer''s 0.15 to ground, total 0.2. (Generator 1 is cut off by the delta.)
-3. In parallel: $0.2 \parallel 0.2 = $ **0.10**.
+### The idea
+Stand at node 3 and look for ways to earth. A transformer with earthed star and delta ends in earth: behind the delta nobody is seen.
 
-**Answer: (C) 0.10.**
+### This question
+Way 1: generator 2: 0.2. Way 2: $0.05+0.15 = 0.2$. Together 0.1. Option **(C)**.
+
+### Why not the others
+- **(A) 0.12** adds generator 1 (0.1) on the way: $0.3\parallel0.2$. The great trap.
+- **(D)** only one way. **(B)** no.
+
+```remember
+**The delta is a wall with its back to earth.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1998-q2.11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the network shown in the figure, the zero sequence reactances in p.u. are indicated. The zero sequence driving point reactance of node 3 is'), stem_md = 'For the network shown in the figure, the zero sequence reactances in p.u. are indicated. The zero sequence driving
 point reactance of node 3 is
 
 ![Generator 1 (star, solidly grounded, zero sequence reactance 0.1) at bus 1; a transformer (reactance 0.15) with its delta winding on bus 1 and its solidly grounded star winding on bus 2; a line (0.05) from bus 2 to bus 3; generator 2 (star, solidly grounded, 0.2) at bus 3](fig:q-gate1998-2-11)
-', solution_md = '**Idea used:** in the zero sequence network a Δ-Yg transformer connects the star side to the reference through $x_{t0}$ and isolates the delta side.
+', solution_md = '**Answer: (C) 0.10.**
 
-1. Path 1 from bus 3: generator 2 to ground, 0.2.
-2. Path 2: line 0.05 to bus 2, then the transformer''s 0.15 to ground, total 0.2. (Generator 1 is cut off by the delta.)
-3. In parallel: $0.2 \parallel 0.2 = $ **0.10**.
+### The idea
+Stand at node 3 and look for ways to earth. A transformer with earthed star and delta ends in earth: behind the delta nobody is seen.
 
-**Answer: (C) 0.10.**
+### This question
+Way 1: generator 2: 0.2. Way 2: $0.05+0.15 = 0.2$. Together 0.1. Option **(C)**.
+
+### Why not the others
+- **(A) 0.12** adds generator 1 (0.1) on the way: $0.3\parallel0.2$. The great trap.
+- **(D)** only one way. **(B)** no.
+
+```remember
+**The delta is a wall with its back to earth.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1998-q2.11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '2.11', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -19290,24 +19432,40 @@ Stability = staying **in step**. Small slow change: steady-state stability. Sudd
 indicated in the figure,
 
 ![A radial feeder fed from the left has three sections with circuit breakers CB1-CB2, CB3-CB4 and CB5-CB6 in that order from the source; the fault F is between CB5 and CB6, in the last section](fig:q-gate1999-1-19)
-', '**Idea used:** selectivity: the breaker nearest the fault, on the source side, must clear it first; the others are back-up.
+', '**Answer: (D) CB5 must trip before CB1, CB2, CB3 and CB4.**
 
-1. CB5 is nearest to F, so it must trip **first**.
-2. CB1–CB4 are back-up and must wait (graded with time delays), so that only the faulty section is lost.
+### The idea
+The one nearest to the fault acts first, so that as few people as possible sit in the dark. The others wait as a reserve.
 
-**Answer: (D).**
+### This question
+CB5 just before the fault: first. Option **(D)**.
+
+### Why not the others
+**(A)**, **(B)**, **(C)** let others go first: healthy sections lose supply. The trap: thinking from the source outward.
+
+```remember
+**The nearer to the source, the longer the delay.** Its weakness: the largest faults wait longest.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1999-q1.19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Three sections of a feeder are provided with circuit breakers CB1, CB2, CB3, CB4, CB5 and CB6. For a fault F as indicated in the figure,'), stem_md = 'Three sections of a feeder are provided with circuit breakers CB1, CB2, CB3, CB4, CB5 and CB6. For a fault F as
 indicated in the figure,
 
 ![A radial feeder fed from the left has three sections with circuit breakers CB1-CB2, CB3-CB4 and CB5-CB6 in that order from the source; the fault F is between CB5 and CB6, in the last section](fig:q-gate1999-1-19)
-', solution_md = '**Idea used:** selectivity: the breaker nearest the fault, on the source side, must clear it first; the others are back-up.
+', solution_md = '**Answer: (D) CB5 must trip before CB1, CB2, CB3 and CB4.**
 
-1. CB5 is nearest to F, so it must trip **first**.
-2. CB1–CB4 are back-up and must wait (graded with time delays), so that only the faulty section is lost.
+### The idea
+The one nearest to the fault acts first, so that as few people as possible sit in the dark. The others wait as a reserve.
 
-**Answer: (D).**
+### This question
+CB5 just before the fault: first. Option **(D)**.
+
+### Why not the others
+**(A)**, **(B)**, **(C)** let others go first: healthy sections lose supply. The trap: thinking from the source outward.
+
+```remember
+**The nearer to the source, the longer the delay.** Its weakness: the largest faults wait longest.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1999-q1.19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '1.19', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -21722,28 +21880,40 @@ $Z_{pu}$ goes **up** with $S_b$ and **down** with $V_b^2$. New = old × $\dfrac{
 system at the two terminals; (iii) no substantial effect on the fault level of the two systems at the terminals in
 spite of the interconnection; (iv) no corona problems. The considerations which constitute advantages of HVDC
 transmission are
-', '**Idea used:** check each claim.
+', '**Answer: (B) (i) and (iii).**
 
-1. (i) True: dc has no power angle, so no stability limit on distance.
-2. (ii) False: line-commutated converters draw reactive power (about 50–60% of the power).
-3. (iii) True: a dc link does not add fault current from one ac system to the other.
-4. (iv) False: dc lines have corona too (smaller, but present).
+### The idea
+DC knows no angle, so no stability limit over distance (i). And it passes on no short-circuit current from one grid to the other (iii).
 
-**Answer: (B) (i) and (iii).**
+### This question
+(ii) false: thyristor converters need much reactive power. (iv) false: DC lines have corona too. Option **(B)**.
+
+### Why not the others
+**(A)** all advantages at once. The great trap: *no reactive power* holds for the **line**, not for the stations.
+
+```remember
+**HVDC: long, sea cable, or linking 50 and 60 Hz.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2000-q1.15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider: (i) no distance limitation related to steady state stability; (ii) no reactive power requirement from the system at the two terminals; (iii) no...'), stem_md = 'Consider: (i) no distance limitation related to steady state stability; (ii) no reactive power requirement from the
 system at the two terminals; (iii) no substantial effect on the fault level of the two systems at the terminals in
 spite of the interconnection; (iv) no corona problems. The considerations which constitute advantages of HVDC
 transmission are
-', solution_md = '**Idea used:** check each claim.
+', solution_md = '**Answer: (B) (i) and (iii).**
 
-1. (i) True: dc has no power angle, so no stability limit on distance.
-2. (ii) False: line-commutated converters draw reactive power (about 50–60% of the power).
-3. (iii) True: a dc link does not add fault current from one ac system to the other.
-4. (iv) False: dc lines have corona too (smaller, but present).
+### The idea
+DC knows no angle, so no stability limit over distance (i). And it passes on no short-circuit current from one grid to the other (iii).
 
-**Answer: (B) (i) and (iii).**
+### This question
+(ii) false: thyristor converters need much reactive power. (iv) false: DC lines have corona too. Option **(B)**.
+
+### Why not the others
+**(A)** all advantages at once. The great trap: *no reactive power* holds for the **line**, not for the stations.
+
+```remember
+**HVDC: long, sea cable, or linking 50 and 60 Hz.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2000-q1.15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '1.15', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -22863,26 +23033,42 @@ $K$ from no load, current from the torque, then take off the drop.
 provided to maintain a constant voltage (equal to the end voltages) either at the midpoint of the line or at 75% of the
 distance from the sending end. Then the maximum power transfer capabilities of the line in the original case and the
 other two cases respectively will be in the ratios
-', '**Idea used:** $P_{max} = V^2/X$ for each section; the line can carry only what its **weakest (longest) section** can.
+', '**Answer: (B) 1 : 2 : $\dfrac{1}{0.75}$.**
 
-1. Original: one section of reactance X, $P_{max} = V^2/X$.
-2. Midpoint source: two sections of $X/2$, each can carry $2V^2/X$: ratio 2.
-3. Source at 75%: sections of $0.75X$ and $0.25X$; the longer one limits: $V^2/(0.75X)$: ratio $1/0.75$.
+### The idea
+A chain is as strong as its weakest link. The longest section decides.
 
-**Answer: (B).**
+### This question
+Middle: sections ½, ½: twice. At 75%: sections ¾ and ¼: $\dfrac{1}{0.75} = 1.33$. Option **(B)**.
+
+### Why not the others
+- **(C)** 4 by the short section. The great trap.
+- **(D)**, **(A)** no.
+
+```remember
+**The best place for support is the middle.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2000-q2.13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A transmission line has equal voltages at the two ends, maintained constant by two sources. A third source is to be provided to maintain a constant voltage...'), stem_md = 'A transmission line has equal voltages at the two ends, maintained constant by two sources. A third source is to be
 provided to maintain a constant voltage (equal to the end voltages) either at the midpoint of the line or at 75% of the
 distance from the sending end. Then the maximum power transfer capabilities of the line in the original case and the
 other two cases respectively will be in the ratios
-', solution_md = '**Idea used:** $P_{max} = V^2/X$ for each section; the line can carry only what its **weakest (longest) section** can.
+', solution_md = '**Answer: (B) 1 : 2 : $\dfrac{1}{0.75}$.**
 
-1. Original: one section of reactance X, $P_{max} = V^2/X$.
-2. Midpoint source: two sections of $X/2$, each can carry $2V^2/X$: ratio 2.
-3. Source at 75%: sections of $0.75X$ and $0.25X$; the longer one limits: $V^2/(0.75X)$: ratio $1/0.75$.
+### The idea
+A chain is as strong as its weakest link. The longest section decides.
 
-**Answer: (B).**
+### This question
+Middle: sections ½, ½: twice. At 75%: sections ¾ and ¼: $\dfrac{1}{0.75} = 1.33$. Option **(B)**.
+
+### Why not the others
+- **(C)** 4 by the short section. The great trap.
+- **(D)**, **(A)** no.
+
+```remember
+**The best place for support is the middle.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2000-q2.13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '2.13', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -22908,29 +23094,41 @@ other two cases respectively will be in the ratios
     VALUES (subj, tid, 'The severity of line-to-ground and three phase faults at the terminals of an unloaded synchronous generator is to be the same. If the terminal voltage is...', 'The severity of line-to-ground and three phase faults at the terminals of an unloaded synchronous generator is to be
 the same. If the terminal voltage is 1.0 p.u. and $z_1 = z_2 = j0.1$ p.u., $z_0 = j0.05$ p.u. for the alternator, then
 the required inductive reactance for neutral grounding is
-', '**Idea used:** 3-phase fault: $I = E/X_1$; single line to ground: $I = \dfrac{3E}{X_1 + X_2 + X_0 + 3X_n}$.
+', '**Answer: (A) 0.0166 p.u.**
 
-1. Three-phase: $1/0.1 = 10$ p.u.
-2. Set $\dfrac{3}{0.1 + 0.1 + 0.05 + 3X_n} = 10$, so $0.25 + 3X_n = 0.3$.
-3. $X_n = 0.05/3 = $ **0.0167 p.u.**
+### The idea
+Make the earth fault as small as the three-phase one: $\dfrac{3}{sum} = 10$, so the sum must be 0.3.
 
-**Trap:** forgetting the factor 3 on $X_n$ gives 0.05 (option B).
+### This question
+$0.1+0.1+0.05 = 0.25$; missing 0.05 = $3X_n$: 0.0166. Option **(A)**.
 
-**Answer: (A) 0.0166 p.u.**
+### Why not the others
+- **(B) 0.05** forgets the 3. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+$X_n = \dfrac{X_1-X_0}{3}$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2000-q2.17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The severity of line-to-ground and three phase faults at the terminals of an unloaded synchronous generator is to be the same. If the terminal voltage is...'), stem_md = 'The severity of line-to-ground and three phase faults at the terminals of an unloaded synchronous generator is to be
 the same. If the terminal voltage is 1.0 p.u. and $z_1 = z_2 = j0.1$ p.u., $z_0 = j0.05$ p.u. for the alternator, then
 the required inductive reactance for neutral grounding is
-', solution_md = '**Idea used:** 3-phase fault: $I = E/X_1$; single line to ground: $I = \dfrac{3E}{X_1 + X_2 + X_0 + 3X_n}$.
+', solution_md = '**Answer: (A) 0.0166 p.u.**
 
-1. Three-phase: $1/0.1 = 10$ p.u.
-2. Set $\dfrac{3}{0.1 + 0.1 + 0.05 + 3X_n} = 10$, so $0.25 + 3X_n = 0.3$.
-3. $X_n = 0.05/3 = $ **0.0167 p.u.**
+### The idea
+Make the earth fault as small as the three-phase one: $\dfrac{3}{sum} = 10$, so the sum must be 0.3.
 
-**Trap:** forgetting the factor 3 on $X_n$ gives 0.05 (option B).
+### This question
+$0.1+0.1+0.05 = 0.25$; missing 0.05 = $3X_n$: 0.0166. Option **(A)**.
 
-**Answer: (A) 0.0166 p.u.**
+### Why not the others
+- **(B) 0.05** forgets the 3. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+$X_n = \dfrac{X_1-X_0}{3}$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2000-q2.17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '2.17', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -24101,26 +24299,38 @@ Same start, above the unity curve: C. Option **(C)**.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, '$Xd$, $Xd''$ and $Xd''''$ are the steady state d-axis synchronous reactance, transient d-axis reactance and sub-transient d-axis reactance of a synchronous...', '$X_d$, $X_d''$ and $X_d''''$ are the steady state d-axis synchronous reactance, transient d-axis reactance and
 sub-transient d-axis reactance of a synchronous machine respectively. Which of the following statements is true?
-', '**Idea used:** just after a fault, the damper and field windings oppose the change of flux, so the flux is pushed into leakage paths and the reactance is small; it grows as these currents die away.
+', '**Answer: (A) $X_d > X_d'' > X_d''''$.**
 
-1. Sub-transient (first few cycles, dampers active): smallest, $X_d''''$.
-2. Transient (field still opposing): $X_d''$.
-3. Steady state: largest, $X_d$.
-4. So $X_d > X_d'' > X_d''''$ (typical values 1.0, 0.3, 0.2 p.u.).
+### The idea
+Right after a short circuit, damper and field windings hold the old flux and push the new one into narrow leakage paths: small reactance, huge current. Then they tire, first the damper, then the field: the reactance grows.
 
-**Answer: (A).**
+### This question
+Steady > transient > subtransient: option **(A)**.
+
+### Why not the others
+**(D)** exchanges the last two. The trap: more dashes, earlier in time, smaller. **(B)**, **(C)** no.
+
+```remember
+**About 1.5, then 0.3, then 0.2 pu.** Breakers are chosen by the smallest.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2001-q1.10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), '$Xd$, $Xd''$ and $Xd''''$ are the steady state d-axis synchronous reactance, transient d-axis reactance and sub-transient d-axis reactance of a synchronous...'), stem_md = '$X_d$, $X_d''$ and $X_d''''$ are the steady state d-axis synchronous reactance, transient d-axis reactance and
 sub-transient d-axis reactance of a synchronous machine respectively. Which of the following statements is true?
-', solution_md = '**Idea used:** just after a fault, the damper and field windings oppose the change of flux, so the flux is pushed into leakage paths and the reactance is small; it grows as these currents die away.
+', solution_md = '**Answer: (A) $X_d > X_d'' > X_d''''$.**
 
-1. Sub-transient (first few cycles, dampers active): smallest, $X_d''''$.
-2. Transient (field still opposing): $X_d''$.
-3. Steady state: largest, $X_d$.
-4. So $X_d > X_d'' > X_d''''$ (typical values 1.0, 0.3, 0.2 p.u.).
+### The idea
+Right after a short circuit, damper and field windings hold the old flux and push the new one into narrow leakage paths: small reactance, huge current. Then they tire, first the damper, then the field: the reactance grows.
 
-**Answer: (A).**
+### This question
+Steady > transient > subtransient: option **(A)**.
+
+### Why not the others
+**(D)** exchanges the last two. The trap: more dashes, earlier in time, smaller. **(B)**, **(C)** no.
+
+```remember
+**About 1.5, then 0.3, then 0.2 pu.** Breakers are chosen by the smallest.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2001-q1.10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '1.10', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -25602,28 +25812,40 @@ A capacitor takes and gives back, it never eats. So the real power of the source
 $P_1 = 50(50 - f)$ and $P_2 = 100(51 - f)$, where $f$ is the system frequency in Hz and $P_1$, $P_2$ are the power
 outputs (in MW) of turbines 1 and 2. Assuming the generators and transmission network to be lossless, the system
 frequency for a total load of 400 MW is
-', '**Idea used:** both units run at the same frequency, and together they supply the load.
+', '**Answer: (B) 48.0 Hz.**
 
-1. $50(50 - f) + 100(51 - f) = 400$.
-2. $2500 + 5100 - 150f = 400$, so $150f = 7200$ and $f = $ **48 Hz**.
+### The idea
+One grid, one frequency. The two powers together make 400.
 
-**Check:** $P_1 = 100$ MW, $P_2 = 300$ MW, total 400 MW.
+### This question
+$2500+5100-150f = 400$: $f = 48$. Option **(B)**.
 
-**Answer: (B) 48.0 Hz.**
+### Why not the others
+**(A)**, **(C)**, **(D)**: put them in: 475, 325, 250 MW. Trying the options is just as quick.
+
+```remember
+**Check: 100 + 300 = 400 ✓.** The unit set to 51 Hz carries more.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2001-q2.13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A power system has two synchronous generators. The governor-turbine characteristics of the generators are $P1 = 50(50 - f)$ and $P2 = 100(51 - f)$, where...'), stem_md = 'A power system has two synchronous generators. The governor-turbine characteristics of the generators are
 $P_1 = 50(50 - f)$ and $P_2 = 100(51 - f)$, where $f$ is the system frequency in Hz and $P_1$, $P_2$ are the power
 outputs (in MW) of turbines 1 and 2. Assuming the generators and transmission network to be lossless, the system
 frequency for a total load of 400 MW is
-', solution_md = '**Idea used:** both units run at the same frequency, and together they supply the load.
+', solution_md = '**Answer: (B) 48.0 Hz.**
 
-1. $50(50 - f) + 100(51 - f) = 400$.
-2. $2500 + 5100 - 150f = 400$, so $150f = 7200$ and $f = $ **48 Hz**.
+### The idea
+One grid, one frequency. The two powers together make 400.
 
-**Check:** $P_1 = 100$ MW, $P_2 = 300$ MW, total 400 MW.
+### This question
+$2500+5100-150f = 400$: $f = 48$. Option **(B)**.
 
-**Answer: (B) 48.0 Hz.**
+### Why not the others
+**(A)**, **(C)**, **(D)**: put them in: 475, 325, 250 MW. Trying the options is just as quick.
+
+```remember
+**Check: 100 + 300 = 400 ✓.** The unit set to 51 Hz carries more.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2001-q2.13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '2.13', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -26062,22 +26284,40 @@ applied gate-to-source voltage ($V_{GS}$) is −3 V. Its maximum transconductanc
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A half-wave thyristor converter supplies a purely inductive load from $Vm\sin\omega t$. If the triggering angle of the thyristor is 120°, the extinction...', 'A half-wave thyristor converter supplies a purely inductive load from $V_m\sin\omega t$. If the triggering angle of the
 thyristor is 120°, the extinction angle will be
-', '**Idea used:** with a pure inductor, $i = \dfrac{1}{\omega L}\displaystyle\int_\alpha^{\omega t} V_m\sin\theta\,d\theta$; it falls back to zero when the volt-seconds sum to zero.
+', '**Answer: (A) 240°.**
 
-1. $i \propto \cos\alpha - \cos\omega t$, which is zero again when $\cos\omega t = \cos\alpha$.
-2. The next such angle after α is $360° - \alpha = 360° - 120° = $ **240°** (current symmetric about 180°).
+### The idea
+In a pure coil the current is gone when the negative area is as large as the positive one was. The sine is a mirror about 180°.
 
-**Answer: (A) 240°.**
+### This question
+60° before 180, so 60° after: 240°. Option **(A)**.
+
+### Why not the others
+- **(B) 180** a resistor. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Pure L: β = 360° − α.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2001-q2.24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A half-wave thyristor converter supplies a purely inductive load from $Vm\sin\omega t$. If the triggering angle of the thyristor is 120°, the extinction...'), stem_md = 'A half-wave thyristor converter supplies a purely inductive load from $V_m\sin\omega t$. If the triggering angle of the
 thyristor is 120°, the extinction angle will be
-', solution_md = '**Idea used:** with a pure inductor, $i = \dfrac{1}{\omega L}\displaystyle\int_\alpha^{\omega t} V_m\sin\theta\,d\theta$; it falls back to zero when the volt-seconds sum to zero.
+', solution_md = '**Answer: (A) 240°.**
 
-1. $i \propto \cos\alpha - \cos\omega t$, which is zero again when $\cos\omega t = \cos\alpha$.
-2. The next such angle after α is $360° - \alpha = 360° - 120° = $ **240°** (current symmetric about 180°).
+### The idea
+In a pure coil the current is gone when the negative area is as large as the positive one was. The sine is a mirror about 180°.
 
-**Answer: (A) 240°.**
+### This question
+60° before 180, so 60° after: 240°. Option **(A)**.
+
+### Why not the others
+- **(B) 180** a resistor. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**Pure L: β = 360° − α.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2001-q2.24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '2.24', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -26937,25 +27177,41 @@ $\ln(2x) = \ln x + 0.69$. In line formulas, doubling a distance changes $L$ and 
     VALUES (subj, tid, 'Consider a power system with three identical generators. The transmission losses are negligible. One generator (G1) has a speed governor which maintains its...', 'Consider a power system with three identical generators. The transmission losses are negligible. One generator (G1)
 has a speed governor which maintains its speed constant at the rated value, while the other generators (G2 and G3)
 have governors with a droop of 5%. If the load of the system is increased, then in steady state
-', '**Idea used:** a droop governor changes its output only if the frequency changes.
+', '**Answer: (B) generation of G1 alone is increased while G2 and G3 are unchanged.**
 
-1. G1 is isochronous: it holds the frequency at exactly the rated value.
-2. So the frequency does not change in steady state, and G2 and G3 (5% droop) stay at their old outputs.
-3. G1 alone picks up all the extra load.
+### The idea
+A droop governor acts only when the frequency has fallen. But G1 holds the frequency quite fast. So the other two notice nothing.
 
-**Answer: (B).**
+### This question
+G1 takes all of it: option **(B)**.
+
+### Why not the others
+- **(C)** equal machines, so equal shares. The great trap: right if all three had droop.
+- **(A)**, **(D)** no.
+
+```remember
+**No frequency change, no reaction.** Two such constant-speed units together would fight each other.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2002-q1.16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider a power system with three identical generators. The transmission losses are negligible. One generator (G1) has a speed governor which maintains its...'), stem_md = 'Consider a power system with three identical generators. The transmission losses are negligible. One generator (G1)
 has a speed governor which maintains its speed constant at the rated value, while the other generators (G2 and G3)
 have governors with a droop of 5%. If the load of the system is increased, then in steady state
-', solution_md = '**Idea used:** a droop governor changes its output only if the frequency changes.
+', solution_md = '**Answer: (B) generation of G1 alone is increased while G2 and G3 are unchanged.**
 
-1. G1 is isochronous: it holds the frequency at exactly the rated value.
-2. So the frequency does not change in steady state, and G2 and G3 (5% droop) stay at their old outputs.
-3. G1 alone picks up all the extra load.
+### The idea
+A droop governor acts only when the frequency has fallen. But G1 holds the frequency quite fast. So the other two notice nothing.
 
-**Answer: (B).**
+### This question
+G1 takes all of it: option **(B)**.
+
+### Why not the others
+- **(C)** equal machines, so equal shares. The great trap: right if all three had droop.
+- **(A)**, **(D)** no.
+
+```remember
+**No frequency change, no reaction.** Two such constant-speed units together would fight each other.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2002-q1.16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '1.16', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -27082,15 +27338,21 @@ system (Fig.1.18). The Zone 1 and Zone 2 settings for both the relays are indica
 following indicates the correct time setting for the Zone 2 of relays R1 and R2.
 
 ![Three lines in a row. R1 is at the start of the first line, R2 at the start of the second. Zone 1 of R1 ends inside the first line; Zone 2 of R1 reaches into the second line and ends beyond the end of Zone 1 of R2. Zone 1 of R2 ends inside the second line; Zone 2 of R2 reaches into the third line](fig:q-gate2002-1-18)
-', '**Idea used:** where two relays'' zones overlap, the relay nearer the fault must trip first; the farther relay waits
-one grading step longer.
+', '**Answer: (A) $T_{Z2R1} = 0.6$ s, $T_{Z2R2} = 0.3$ s.**
 
-1. Zone 2 of R1 reaches past the end of Zone 1 of R2. A fault in that gap is seen by Zone 2 of R1 and by Zone 2 of R2.
-2. R2 is nearer, so R2 should clear it, and R1 should act only as back-up. So $T_{Z2R1}$ must be **longer** than
-   $T_{Z2R2}$.
-3. Only (A) has $T_{Z2R1} > T_{Z2R2}$ (0.6 s against 0.3 s).
+### The idea
+In one stretch both zone 2''s overlap. There R2, being nearer, must act first; R1 waits one step longer.
 
-**Answer: (A).**
+### This question
+R1 longer than R2: only option **(A)**.
+
+### Why not the others
+- **(C)** equal: both trip, too much is cut off. The great trap: usually zone 2 is equal, but only when they do **not** overlap.
+- **(B)**, **(D)** R1 first.
+
+```remember
+**Overlap → one time step more for the farther one.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2002-q1.18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider the problem of relay co-ordination for the distance relays R1 and R2 on adjacent lines of a transmission system (Fig.1.18). The Zone 1 and Zone 2...'), stem_md = 'Consider the problem of relay co-ordination for the distance relays R1 and R2 on adjacent lines of a transmission
@@ -27098,15 +27360,21 @@ system (Fig.1.18). The Zone 1 and Zone 2 settings for both the relays are indica
 following indicates the correct time setting for the Zone 2 of relays R1 and R2.
 
 ![Three lines in a row. R1 is at the start of the first line, R2 at the start of the second. Zone 1 of R1 ends inside the first line; Zone 2 of R1 reaches into the second line and ends beyond the end of Zone 1 of R2. Zone 1 of R2 ends inside the second line; Zone 2 of R2 reaches into the third line](fig:q-gate2002-1-18)
-', solution_md = '**Idea used:** where two relays'' zones overlap, the relay nearer the fault must trip first; the farther relay waits
-one grading step longer.
+', solution_md = '**Answer: (A) $T_{Z2R1} = 0.6$ s, $T_{Z2R2} = 0.3$ s.**
 
-1. Zone 2 of R1 reaches past the end of Zone 1 of R2. A fault in that gap is seen by Zone 2 of R1 and by Zone 2 of R2.
-2. R2 is nearer, so R2 should clear it, and R1 should act only as back-up. So $T_{Z2R1}$ must be **longer** than
-   $T_{Z2R2}$.
-3. Only (A) has $T_{Z2R1} > T_{Z2R2}$ (0.6 s against 0.3 s).
+### The idea
+In one stretch both zone 2''s overlap. There R2, being nearer, must act first; R1 waits one step longer.
 
-**Answer: (A).**
+### This question
+R1 longer than R2: only option **(A)**.
+
+### Why not the others
+- **(C)** equal: both trip, too much is cut off. The great trap: usually zone 2 is equal, but only when they do **not** overlap.
+- **(B)**, **(D)** R1 first.
+
+```remember
+**Overlap → one time step more for the farther one.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2002-q1.18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '1.18', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -28189,22 +28457,40 @@ A transient comes only to fill the gap between what **is** and what **should be*
 natural commutation) is constrained to lie between 5° and 30°. If the dc side current and ac side voltage magnitudes
 are constant, which of the following statements is true? (Neglect harmonics in the ac side currents and commutation
 overlap.)
-', '**Idea used:** with constant $I_d$ and ac voltage, the apparent power is constant, $P \propto \cos\alpha$ and $Q \propto \sin\alpha$.
+', '**Answer: (B) maximum when α = 30°.**
 
-1. $\sin\alpha$ rises with α in 5°–30°, so Q is largest at **30°**.
+### The idea
+Firing later pushes the current behind the voltage: the converter looks like a coil. The angle of the current is just α.
 
-**Answer: (B).**
+### This question
+$Q\propto\sin\alpha$: largest at the largest α: 30°. Option **(B)**.
+
+### Why not the others
+**(A)** the smallest angle has the **least** Q. The great trap. **(C)**, **(D)** no.
+
+```remember
+**cos α ≈ power factor.** So rectifiers run at small α.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2002-q2.13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A three phase thyristor bridge rectifier is used in an HVDC link. The firing angle α (measured from the point of natural commutation) is constrained to lie...'), stem_md = 'A three phase thyristor bridge rectifier is used in an HVDC link. The firing angle α (measured from the point of
 natural commutation) is constrained to lie between 5° and 30°. If the dc side current and ac side voltage magnitudes
 are constant, which of the following statements is true? (Neglect harmonics in the ac side currents and commutation
 overlap.)
-', solution_md = '**Idea used:** with constant $I_d$ and ac voltage, the apparent power is constant, $P \propto \cos\alpha$ and $Q \propto \sin\alpha$.
+', solution_md = '**Answer: (B) maximum when α = 30°.**
 
-1. $\sin\alpha$ rises with α in 5°–30°, so Q is largest at **30°**.
+### The idea
+Firing later pushes the current behind the voltage: the converter looks like a coil. The angle of the current is just α.
 
-**Answer: (B).**
+### This question
+$Q\propto\sin\alpha$: largest at the largest α: 30°. Option **(B)**.
+
+### Why not the others
+**(A)** the smallest angle has the **least** Q. The great trap. **(C)**, **(D)** no.
+
+```remember
+**cos α ≈ power factor.** So rectifiers run at small α.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2002-q2.13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '2.13', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -28230,23 +28516,39 @@ overlap.)
     VALUES (subj, tid, 'A power system consists of 2 areas (Area 1 and Area 2) connected by a single tie line. It is required to carry out a load flow study on this system. While...', 'A power system consists of 2 areas (Area 1 and Area 2) connected by a single tie line. It is required to carry out a
 load flow study on this system. While entering the network data, the tie-line data (connectivity and parameters) is
 inadvertently left out. If the load flow program is run with this incomplete data
-', '**Idea used:** without the tie line the network is two separate islands.
+', '**Answer: (D) will not converge if only one slack bus is specified.**
 
-1. Each island must have its own slack bus to balance its power and fix its angle reference.
-2. With only one slack bus, the other island''s power cannot balance (its Jacobian is singular), so the load flow fails.
+### The idea
+Without the tie line there are two islands. Each island needs its own balance and its own zero for the angle. One slack can serve only one.
 
-**Answer: (D).**
+### This question
+Option **(D)**.
+
+### Why not the others
+**(C)** the great trap: one area works, but the **whole** run does not. **(A)**, **(B)** no.
+
+```remember
+**One slack per island.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2002-q2.14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A power system consists of 2 areas (Area 1 and Area 2) connected by a single tie line. It is required to carry out a load flow study on this system. While...'), stem_md = 'A power system consists of 2 areas (Area 1 and Area 2) connected by a single tie line. It is required to carry out a
 load flow study on this system. While entering the network data, the tie-line data (connectivity and parameters) is
 inadvertently left out. If the load flow program is run with this incomplete data
-', solution_md = '**Idea used:** without the tie line the network is two separate islands.
+', solution_md = '**Answer: (D) will not converge if only one slack bus is specified.**
 
-1. Each island must have its own slack bus to balance its power and fix its angle reference.
-2. With only one slack bus, the other island''s power cannot balance (its Jacobian is singular), so the load flow fails.
+### The idea
+Without the tie line there are two islands. Each island needs its own balance and its own zero for the angle. One slack can serve only one.
 
-**Answer: (D).**
+### This question
+Option **(D)**.
+
+### Why not the others
+**(C)** the great trap: one area works, but the **whole** run does not. **(A)**, **(B)** no.
+
+```remember
+**One slack per island.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2002-q2.14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '2.14', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -28634,24 +28936,40 @@ Triangular (or diagonal) matrix: read the diagonal. And always: sum of eigenvalu
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'In a single phase diode bridge rectifier, the load resistor is R = 50 Ω. The source voltage is $v = 200\sin\omega t$, where $\omega = 2\pi \times 50$ rad/s....', 'In a single phase diode bridge rectifier, the load resistor is R = 50 Ω. The source voltage is $v = 200\sin\omega t$,
 where $\omega = 2\pi \times 50$ rad/s. The power dissipated in the load resistor R is
-', '**Idea used:** a full-wave rectified sine has the same **rms** value as the sine itself.
+', '**Answer: (C) 400 W.**
 
-1. $V_{rms} = 200/\sqrt2$, so $P = \dfrac{V_{rms}^2}{R} = \dfrac{20000}{50} = $ **400 W**.
+### The idea
+200 is the **peak** here. Heat goes with the rms.
 
-**Trap:** using the dc value $2V_m/\pi$ gives $\dfrac{(400/\pi)^2}{50} = \dfrac{3200}{\pi^2}$ W, which is only the dc part of the power.
+### This question
+$\dfrac{(200/\sqrt2)^2}{50} = 400$ W. Option **(C)**.
 
-**Answer: (C) 400 W.**
+### Why not the others
+- **(D) 800** takes 200 as rms. The great trap.
+- **(A)**, **(B)** with means.
+
+```remember
+**200 sin ωt: peak. 200 V AC: rms.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2002-q2.25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In a single phase diode bridge rectifier, the load resistor is R = 50 Ω. The source voltage is $v = 200\sin\omega t$, where $\omega = 2\pi \times 50$ rad/s....'), stem_md = 'In a single phase diode bridge rectifier, the load resistor is R = 50 Ω. The source voltage is $v = 200\sin\omega t$,
 where $\omega = 2\pi \times 50$ rad/s. The power dissipated in the load resistor R is
-', solution_md = '**Idea used:** a full-wave rectified sine has the same **rms** value as the sine itself.
+', solution_md = '**Answer: (C) 400 W.**
 
-1. $V_{rms} = 200/\sqrt2$, so $P = \dfrac{V_{rms}^2}{R} = \dfrac{20000}{50} = $ **400 W**.
+### The idea
+200 is the **peak** here. Heat goes with the rms.
 
-**Trap:** using the dc value $2V_m/\pi$ gives $\dfrac{(400/\pi)^2}{50} = \dfrac{3200}{\pi^2}$ W, which is only the dc part of the power.
+### This question
+$\dfrac{(200/\sqrt2)^2}{50} = 400$ W. Option **(C)**.
 
-**Answer: (C) 400 W.**
+### Why not the others
+- **(D) 800** takes 200 as rms. The great trap.
+- **(A)**, **(B)** with means.
+
+```remember
+**200 sin ωt: peak. 200 V AC: rms.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2002-q2.25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '2.25', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -28907,37 +29225,43 @@ Voltage and current in step: total reactance zero. Without the coupling $8+8-12 
     VALUES (subj, tid, 'A generator is connected to a transformer which feeds another transformer through a short feeder (see figure). The zero sequence impedance values are...', 'A generator is connected to a transformer which feeds another transformer through a short feeder (see figure). The zero sequence impedance values are expressed in pu on a common base and are indicated in the figure. The Thevenin equivalent zero sequence impedance at point B is
 
 ![Generator, X0 = 0.03, star with neutral grounded through 0.25. Transformer 1, X0 = 0.1, delta on the generator side, solidly grounded star on the feeder side. Feeder X0 = 0.05. Transformer 2, X0 = 0.07, solidly grounded star on the feeder side, star grounded through 0.25 on the side of B](fig:q-gate2002-2-16)
-', '**Idea used:** zero-sequence currents are the same in all three phases. They need a path to ground. A grounded star lets them through; a delta lets them circulate inside, but not go out to the line. A neutral resistance $R_n$ counts as $3R_n$.
+', '**Answer: (B) $0.75 + j0.22$.**
 
-1. Stand at B and look back towards the generator.
-2. Transformer 2 is star–star with both neutrals grounded, so the zero-sequence current passes through it: $j0.07$.
-3. Its neutral on the B side is grounded through 0.25. This adds $3 \times 0.25 = 0.75$.
-4. Then comes the feeder: $j0.05$.
-5. Transformer 1 has a grounded star on the feeder side and a delta behind it. The circuit closes to ground through its own reactance: $j0.1$.
-6. The delta stops the zero-sequence current. So the generator and its neutral resistor do **not** count.
-7. $Z_0 = 0.75 + j(0.07 + 0.05 + 0.1) = 0.75 + j0.22$.
+### The idea
+Walk from B towards the generator, until earth. A resistor in the neutral carries all three currents: counts **three times**.
 
-**Trap:** adding the generator''s $j0.03$ gives option (C), and adding its neutral resistor too gives option (D). The delta cuts both off.
+### This question, step by step
+1. Neutral at B: $3\cdot0.25 = 0.75$
+2. $T_2$ 0.07, feeder 0.05, $T_1$ 0.1: then the delta: earth. Sum 0.22. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(C)** 0.25 goes on to the generator (+0.03). The great trap: the delta blocks.
+- **(D)** both neutrals. **(A)** no.
+
+```remember
+**Neutral × 3.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2002-q2.16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A generator is connected to a transformer which feeds another transformer through a short feeder (see figure). The zero sequence impedance values are...'), stem_md = 'A generator is connected to a transformer which feeds another transformer through a short feeder (see figure). The zero sequence impedance values are expressed in pu on a common base and are indicated in the figure. The Thevenin equivalent zero sequence impedance at point B is
 
 ![Generator, X0 = 0.03, star with neutral grounded through 0.25. Transformer 1, X0 = 0.1, delta on the generator side, solidly grounded star on the feeder side. Feeder X0 = 0.05. Transformer 2, X0 = 0.07, solidly grounded star on the feeder side, star grounded through 0.25 on the side of B](fig:q-gate2002-2-16)
-', solution_md = '**Idea used:** zero-sequence currents are the same in all three phases. They need a path to ground. A grounded star lets them through; a delta lets them circulate inside, but not go out to the line. A neutral resistance $R_n$ counts as $3R_n$.
+', solution_md = '**Answer: (B) $0.75 + j0.22$.**
 
-1. Stand at B and look back towards the generator.
-2. Transformer 2 is star–star with both neutrals grounded, so the zero-sequence current passes through it: $j0.07$.
-3. Its neutral on the B side is grounded through 0.25. This adds $3 \times 0.25 = 0.75$.
-4. Then comes the feeder: $j0.05$.
-5. Transformer 1 has a grounded star on the feeder side and a delta behind it. The circuit closes to ground through its own reactance: $j0.1$.
-6. The delta stops the zero-sequence current. So the generator and its neutral resistor do **not** count.
-7. $Z_0 = 0.75 + j(0.07 + 0.05 + 0.1) = 0.75 + j0.22$.
+### The idea
+Walk from B towards the generator, until earth. A resistor in the neutral carries all three currents: counts **three times**.
 
-**Trap:** adding the generator''s $j0.03$ gives option (C), and adding its neutral resistor too gives option (D). The delta cuts both off.
+### This question, step by step
+1. Neutral at B: $3\cdot0.25 = 0.75$
+2. $T_2$ 0.07, feeder 0.05, $T_1$ 0.1: then the delta: earth. Sum 0.22. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(C)** 0.25 goes on to the generator (+0.03). The great trap: the delta blocks.
+- **(D)** both neutrals. **(A)** no.
+
+```remember
+**Neutral × 3.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2002-q2.16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '2.16', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -29695,26 +30019,42 @@ $E-V = X_sI$: option **(A)**.
 power support and 15 buses are the ones with fixed shunt capacitors. All the other buses are load buses. It is
 proposed to perform a load flow analysis for the system using the Newton-Raphson method. The size of the
 Newton-Raphson Jacobian matrix is
-', '**Idea used:** Jacobian size $= 2(N - 1) - N_{PV}$ (polar form): every non-slack bus has a δ equation; every PQ bus also has a |V| equation.
+', '**Answer: (D) 554 × 554.**
 
-1. One generator bus is the slack. PV buses $= (20 - 1) + 25 = 44$ (reactive-support buses hold their voltage, so they are PV).
-2. Fixed shunt capacitors cannot control voltage, so those 15 buses stay PQ.
-3. Size $= 2 \times 299 - 44 = 598 - 44 = $ **554**.
+### The idea
+Two per bus, except: slack none, voltage-held buses only one. Who holds the voltage? Generators and buses with **adjustable** Q. Fixed capacitors hold nothing.
 
-**Answer: (D) 554 × 554.**
+### This question
+PV: $19+25 = 44$; $2\cdot299-44 = 554$. Option **(D)**.
+
+### Why not the others
+- **(A) 553** forgets that one generator is the slack. The great trap.
+- **(B) 540** counts the fixed capacitors too nearly. **(C)** no.
+
+```remember
+**Fixed capacitor = PQ. Controlled = PV.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A power system consists of 300 buses, out of which 20 buses are generator buses, 25 buses are the ones with reactive power support and 15 buses are the ones...'), stem_md = 'A power system consists of 300 buses, out of which 20 buses are generator buses, 25 buses are the ones with reactive
 power support and 15 buses are the ones with fixed shunt capacitors. All the other buses are load buses. It is
 proposed to perform a load flow analysis for the system using the Newton-Raphson method. The size of the
 Newton-Raphson Jacobian matrix is
-', solution_md = '**Idea used:** Jacobian size $= 2(N - 1) - N_{PV}$ (polar form): every non-slack bus has a δ equation; every PQ bus also has a |V| equation.
+', solution_md = '**Answer: (D) 554 × 554.**
 
-1. One generator bus is the slack. PV buses $= (20 - 1) + 25 = 44$ (reactive-support buses hold their voltage, so they are PV).
-2. Fixed shunt capacitors cannot control voltage, so those 15 buses stay PQ.
-3. Size $= 2 \times 299 - 44 = 598 - 44 = $ **554**.
+### The idea
+Two per bus, except: slack none, voltage-held buses only one. Who holds the voltage? Generators and buses with **adjustable** Q. Fixed capacitors hold nothing.
 
-**Answer: (D) 554 × 554.**
+### This question
+PV: $19+25 = 44$; $2\cdot299-44 = 554$. Option **(D)**.
+
+### Why not the others
+- **(A) 553** forgets that one generator is the slack. The great trap.
+- **(B) 540** counts the fixed capacitors too nearly. **(C)** no.
+
+```remember
+**Fixed capacitor = PQ. Controlled = PV.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '12', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -29835,26 +30175,42 @@ HVDC station = converter + **smoothing reactor** + **filters** + **reactive powe
 synchronous motor with internal voltage $E_2 = 1.3$ p.u. and X = 1.2 p.u. The reactance of the line connecting the
 generator to the motor is 0.5 p.u. When the generator supplies 0.5 p.u. power, the rotor angle difference between the
 machines will be
-', '**Idea used:** $P = \dfrac{E_1E_2}{X}\sin\delta$ with X the total reactance between the two internal emfs.
+', '**Answer: (C) 32.58°.**
 
-1. $X = 1.1 + 0.5 + 1.2 = 2.8$ p.u.
-2. $\sin\delta = \dfrac{0.5 \times 2.8}{2.0 \times 1.3} = \dfrac{1.4}{2.6} = 0.538$.
-3. $\delta = $ **32.58°** (the stable value, below 90°).
+### The idea
+Between the two inner voltages lie all three reactances in a row.
 
-**Answer: (C).**
+### This question
+$X = 2.8$; $\sin\delta = \dfrac{0.5\cdot2.8}{2.6} = 0.538$: 32.6°. Option **(C)**.
+
+### Why not the others
+- **(A) 57.4** the cosine. **(D) 122.6** 90° more. The traps.
+- **(B)** no.
+
+```remember
+**Rotor angle between machines: X from inside to inside.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2003-q14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A round rotor generator with internal voltage $E1 = 2.0$ p.u. and X = 1.1 p.u. is connected to a round rotor synchronous motor with internal voltage $E2 =...'), stem_md = 'A round rotor generator with internal voltage $E_1 = 2.0$ p.u. and X = 1.1 p.u. is connected to a round rotor
 synchronous motor with internal voltage $E_2 = 1.3$ p.u. and X = 1.2 p.u. The reactance of the line connecting the
 generator to the motor is 0.5 p.u. When the generator supplies 0.5 p.u. power, the rotor angle difference between the
 machines will be
-', solution_md = '**Idea used:** $P = \dfrac{E_1E_2}{X}\sin\delta$ with X the total reactance between the two internal emfs.
+', solution_md = '**Answer: (C) 32.58°.**
 
-1. $X = 1.1 + 0.5 + 1.2 = 2.8$ p.u.
-2. $\sin\delta = \dfrac{0.5 \times 2.8}{2.0 \times 1.3} = \dfrac{1.4}{2.6} = 0.538$.
-3. $\delta = $ **32.58°** (the stable value, below 90°).
+### The idea
+Between the two inner voltages lie all three reactances in a row.
 
-**Answer: (C).**
+### This question
+$X = 2.8$; $\sin\delta = \dfrac{0.5\cdot2.8}{2.6} = 0.538$: 32.6°. Option **(C)**.
+
+### Why not the others
+- **(A) 57.4** the cosine. **(D) 122.6** 90° more. The traps.
+- **(B)** no.
+
+```remember
+**Rotor angle between machines: X from inside to inside.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2003-q14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '14', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -31456,14 +31812,23 @@ $j0.04$ p.u.; its neutral is grounded through a reactor of $j0.05$ p.u. It feeds
 sequence impedances $j0.1$ and zero sequence impedance $j0.3$ p.u. (all on the machine rating). A solid ground fault
 occurs on one phase at the far end of the line. The voltage of the alternator neutral with respect to ground during
 the fault is
-', '**Idea used:** single line to ground: $I_1 = I_2 = I_0 = \dfrac{E}{Z_1 + Z_2 + Z_0}$, with $3Z_n$ in the zero sequence; the neutral carries $3I_0$.
+', '**Answer: (D) 642.2 V.**
 
-1. $Z_1 = Z_2 = 0.1 + 0.1 = 0.2$; $Z_0 = 0.04 + 0.3 + 3 \times 0.05 = 0.49$.
-2. $I_0 = 1/(0.2 + 0.2 + 0.49) = 1/0.89 = 1.124$ p.u.
-3. Neutral voltage $= 3I_0 \times X_n = 3 \times 1.124 \times 0.05 = 0.1685$ p.u.
-4. Base phase voltage $= 6600/\sqrt3 = 3810$ V, so $V_n = 0.1685 \times 3810 = $ **642 V**.
+### The idea
+All three zero currents flow home through the neutral: $3I_0$ over the reactor.
 
-**Answer: (D) 642.2 V.**
+### This question, step by step
+1. $Z_1 = Z_2 = 0.2$; $Z_0 = 0.04+3\cdot0.05+0.3 = 0.49$
+2. $I_0 = \dfrac{1}{0.89} = 1.124$
+3. $3\cdot1.124\cdot0.05 = 0.1685$; · 3810 V = 642. Option **(D)**.
+
+### Why not the others
+- **(C) 1112** with the line voltage 6600. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**Neutral voltage: base is the phase voltage.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2003-q56', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 20 MVA, 6.6 kV, 3-phase alternator has positive, negative and zero sequence impedances of $j0.1$, $j0.1$ and $j0.04$ p.u.; its neutral is grounded through...'), stem_md = 'A 20 MVA, 6.6 kV, 3-phase alternator has positive, negative and zero sequence impedances of $j0.1$, $j0.1$ and
@@ -31471,14 +31836,23 @@ $j0.04$ p.u.; its neutral is grounded through a reactor of $j0.05$ p.u. It feeds
 sequence impedances $j0.1$ and zero sequence impedance $j0.3$ p.u. (all on the machine rating). A solid ground fault
 occurs on one phase at the far end of the line. The voltage of the alternator neutral with respect to ground during
 the fault is
-', solution_md = '**Idea used:** single line to ground: $I_1 = I_2 = I_0 = \dfrac{E}{Z_1 + Z_2 + Z_0}$, with $3Z_n$ in the zero sequence; the neutral carries $3I_0$.
+', solution_md = '**Answer: (D) 642.2 V.**
 
-1. $Z_1 = Z_2 = 0.1 + 0.1 = 0.2$; $Z_0 = 0.04 + 0.3 + 3 \times 0.05 = 0.49$.
-2. $I_0 = 1/(0.2 + 0.2 + 0.49) = 1/0.89 = 1.124$ p.u.
-3. Neutral voltage $= 3I_0 \times X_n = 3 \times 1.124 \times 0.05 = 0.1685$ p.u.
-4. Base phase voltage $= 6600/\sqrt3 = 3810$ V, so $V_n = 0.1685 \times 3810 = $ **642 V**.
+### The idea
+All three zero currents flow home through the neutral: $3I_0$ over the reactor.
 
-**Answer: (D) 642.2 V.**
+### This question, step by step
+1. $Z_1 = Z_2 = 0.2$; $Z_0 = 0.04+3\cdot0.05+0.3 = 0.49$
+2. $I_0 = \dfrac{1}{0.89} = 1.124$
+3. $3\cdot1.124\cdot0.05 = 0.1685$; · 3810 V = 642. Option **(D)**.
+
+### Why not the others
+- **(C) 1112** with the line voltage 6600. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**Neutral voltage: base is the phase voltage.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2003-q56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '56', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -31504,27 +31878,43 @@ the fault is
     VALUES (subj, tid, 'Incremental fuel costs for a plant of three units are $IC1 = 20 + 0.3P1$, $IC2 = 30 + 0.4P2$ and $IC3 = 30$, with $Pi$ in MW. All three units run all the...', 'Incremental fuel costs for a plant of three units are $IC_1 = 20 + 0.3P_1$, $IC_2 = 30 + 0.4P_2$ and $IC_3 = 30$, with
 $P_i$ in MW. All three units run all the time; the minimum and maximum loads on each unit are 50 MW and 300 MW. For
 economic dispatch of a total demand of 700 MW, the power generated by each unit is
-', '**Idea used:** load the cheapest increments first; a unit with a flat incremental cost of 30 goes to its maximum as soon as λ is above 30.
+', '**Answer: (A) $P_1 = 242.86$, $P_2 = 157.14$, $P_3 = 300$ MW.**
 
-1. For 700 MW, λ will be well above 30, so $P_3 = 300$ MW (its limit).
-2. The remaining 400 MW: $20 + 0.3P_1 = 30 + 0.4P_2$ with $P_1 + P_2 = 400$.
-3. $20 + 0.3P_1 = 30 + 160 - 0.4P_1$, so $0.7P_1 = 170$: $P_1 = 242.86$ and $P_2 = 157.14$ MW.
-4. Check: λ $= 20 + 0.3 \times 242.86 = 92.9 > 30$, and all units are within 50–300 MW.
+### The idea
+Unit 3 always costs 30, however much it gives. The others soon cost far more. So unit 3 full.
 
-**Answer: (A).**
+### This question, step by step
+1. $P_3 = 300$, left 400
+2. $20+0.3P_1 = 30+0.4(400-P_1)$: $P_1 = 242.86$. Option **(A)**.
+
+### Why not the others
+- **(B)** exchanged: the dearer unit would give more. The great trap.
+- **(D)** equal shares. **(C)** no.
+
+```remember
+**Flat cost → full first.** Common price: about 93.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Incremental fuel costs for a plant of three units are $IC1 = 20 + 0.3P1$, $IC2 = 30 + 0.4P2$ and $IC3 = 30$, with $Pi$ in MW. All three units run all the...'), stem_md = 'Incremental fuel costs for a plant of three units are $IC_1 = 20 + 0.3P_1$, $IC_2 = 30 + 0.4P_2$ and $IC_3 = 30$, with
 $P_i$ in MW. All three units run all the time; the minimum and maximum loads on each unit are 50 MW and 300 MW. For
 economic dispatch of a total demand of 700 MW, the power generated by each unit is
-', solution_md = '**Idea used:** load the cheapest increments first; a unit with a flat incremental cost of 30 goes to its maximum as soon as λ is above 30.
+', solution_md = '**Answer: (A) $P_1 = 242.86$, $P_2 = 157.14$, $P_3 = 300$ MW.**
 
-1. For 700 MW, λ will be well above 30, so $P_3 = 300$ MW (its limit).
-2. The remaining 400 MW: $20 + 0.3P_1 = 30 + 0.4P_2$ with $P_1 + P_2 = 400$.
-3. $20 + 0.3P_1 = 30 + 160 - 0.4P_1$, so $0.7P_1 = 170$: $P_1 = 242.86$ and $P_2 = 157.14$ MW.
-4. Check: λ $= 20 + 0.3 \times 242.86 = 92.9 > 30$, and all units are within 50–300 MW.
+### The idea
+Unit 3 always costs 30, however much it gives. The others soon cost far more. So unit 3 full.
 
-**Answer: (A).**
+### This question, step by step
+1. $P_3 = 300$, left 400
+2. $20+0.3P_1 = 30+0.4(400-P_1)$: $P_1 = 242.86$. Option **(A)**.
+
+### Why not the others
+- **(B)** exchanged: the dearer unit would give more. The great trap.
+- **(D)** equal shares. **(C)** no.
+
+```remember
+**Flat cost → full first.** Common price: about 93.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '57', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -31637,28 +32027,46 @@ In a *match* question **begin with the one that has only one home**: Buchholz = 
 is 2.0 p.u. A three phase fault at the generator terminals reduces its output to zero. The fault is cleared after
 $t_c$ seconds and the original network is restored. The maximum swing of the rotor angle is found to be
 $\delta_{max} = 110°$ electrical. The rotor angle in electrical degrees at $t = t_c$ is
-', '**Idea used:** equal area: accelerating area (from $\delta_0$ to $\delta_c$, $P_e = 0$) = decelerating area (from $\delta_c$ to $\delta_{max}$, $P_e = 2\sin\delta$).
+', '**Answer: (C) 69.14.**
 
-1. $\sin\delta_0 = 1/2$, so $\delta_0 = 30°$.
-2. $1 \times (\delta_c - \delta_0) = \displaystyle\int_{\delta_c}^{\delta_{max}} (2\sin\delta - 1)\,d\delta = 2(\cos\delta_c - \cos\delta_{max}) - (\delta_{max} - \delta_c)$.
-3. The $\delta_c$ terms cancel: $2\cos\delta_c = (\delta_{max} - \delta_0) + 2\cos\delta_{max} = 1.396 + 2(-0.342) = 0.712$ (angles in radians).
-4. $\cos\delta_c = 0.356$, so $\delta_c = $ **69.14°**.
+### The idea
+During the fault the rotor gathers speed (area 1). After clearing it is braked (area 2). It turns round where both areas are equal.
 
-**Answer: (C).**
+### This question, step by step
+1. Start: $\sin\delta_0 = 0.5$: 30°
+2. From 30° to 110° the turbine gives 1 · 1.396
+3. Braking: $2(\cos\delta_c-\cos110°) = 1.396$: $\cos\delta_c = 0.356$: 69.1°. Option **(C)**.
+
+### Why not the others
+- **(B) 70** the middle of 30 and 110. The great trap, very near.
+- **(A)**, **(D)** no.
+
+```remember
+**Turbine works the whole way, the line only after clearing.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2003-q59', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A generator delivers 1.0 p.u. to an infinite bus through a purely reactive network; the maximum power it could deliver is 2.0 p.u. A three phase fault at...'), stem_md = 'A generator delivers 1.0 p.u. to an infinite bus through a purely reactive network; the maximum power it could deliver
 is 2.0 p.u. A three phase fault at the generator terminals reduces its output to zero. The fault is cleared after
 $t_c$ seconds and the original network is restored. The maximum swing of the rotor angle is found to be
 $\delta_{max} = 110°$ electrical. The rotor angle in electrical degrees at $t = t_c$ is
-', solution_md = '**Idea used:** equal area: accelerating area (from $\delta_0$ to $\delta_c$, $P_e = 0$) = decelerating area (from $\delta_c$ to $\delta_{max}$, $P_e = 2\sin\delta$).
+', solution_md = '**Answer: (C) 69.14.**
 
-1. $\sin\delta_0 = 1/2$, so $\delta_0 = 30°$.
-2. $1 \times (\delta_c - \delta_0) = \displaystyle\int_{\delta_c}^{\delta_{max}} (2\sin\delta - 1)\,d\delta = 2(\cos\delta_c - \cos\delta_{max}) - (\delta_{max} - \delta_c)$.
-3. The $\delta_c$ terms cancel: $2\cos\delta_c = (\delta_{max} - \delta_0) + 2\cos\delta_{max} = 1.396 + 2(-0.342) = 0.712$ (angles in radians).
-4. $\cos\delta_c = 0.356$, so $\delta_c = $ **69.14°**.
+### The idea
+During the fault the rotor gathers speed (area 1). After clearing it is braked (area 2). It turns round where both areas are equal.
 
-**Answer: (C).**
+### This question, step by step
+1. Start: $\sin\delta_0 = 0.5$: 30°
+2. From 30° to 110° the turbine gives 1 · 1.396
+3. Braking: $2(\cos\delta_c-\cos110°) = 1.396$: $\cos\delta_c = 0.356$: 69.1°. Option **(C)**.
+
+### Why not the others
+- **(B) 70** the middle of 30 and 110. The great trap, very near.
+- **(A)**, **(D)** no.
+
+```remember
+**Turbine works the whole way, the line only after clearing.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2003-q59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '59', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -31687,14 +32095,22 @@ grounded. The phase voltages of the alternator are $E_a = 10\angle0°$ V, $E_b =
 $E_c = 10\angle120°$ V. The positive-sequence component of the load current is
 
 ![Each phase: the alternator source, a line of j1.0 ohm, then the load; load impedances j1.0, j2.0 and j3.0 ohm in phases a, b, c; both star points grounded](fig:q-gate2003-60)
-', '**Idea used:** both neutrals are grounded, so each phase is a separate loop; find the phase currents, then $I_1 = \tfrac13(I_a + aI_b + a^2I_c)$.
+', '**Answer: (D) $3.510\angle-81°$ A.**
 
-1. $I_a = \dfrac{10}{j2} = 5\angle-90°$; $I_b = \dfrac{10\angle-90°}{j3} = 3.333\angle180°$; $I_c = \dfrac{10\angle120°}{j4} = 2.5\angle30°$.
-2. $aI_b = 3.333\angle300° = 1.667 - j2.887$; $a^2I_c = 2.5\angle270° = -j2.5$.
-3. Sum $= -j5 + 1.667 - j2.887 - j2.5 = 1.667 - j10.39 = 10.52\angle-80.9°$.
-4. $I_1 = 3.51\angle-81°$ A.
+### The idea
+Both star points are earthed: each phase is a circuit of its own. First the three currents, then the positive part.
 
-**Answer: (D).**
+### This question, step by step
+1. $I_a = -j5$; $I_b = \dfrac{10\angle-90°}{j3} = -3.33$; $I_c = 2.5\angle30°$
+2. $aI_b = 1.67-j2.89$; $a^2I_c = -j2.5$
+3. Sum $1.67-j10.4$; ÷ 3: $3.51\angle-81°$. Option **(D)**.
+
+### Why not the others
+**(A)**, **(B)**, **(C)** far too small: all currents lie between 2.5 and 5. That alone settles it.
+
+```remember
+$I_1 = \tfrac13(I_a+aI_b+a^2I_c)$. **Unequal loads: never use sequence networks, first the phases.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2003-q60', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A three-phase alternator generating unbalanced voltages is connected to an unbalanced load through a 3-phase transmission line as shown in the figure. The...'), stem_md = 'A three-phase alternator generating unbalanced voltages is connected to an unbalanced load through a 3-phase
@@ -31703,14 +32119,22 @@ grounded. The phase voltages of the alternator are $E_a = 10\angle0°$ V, $E_b =
 $E_c = 10\angle120°$ V. The positive-sequence component of the load current is
 
 ![Each phase: the alternator source, a line of j1.0 ohm, then the load; load impedances j1.0, j2.0 and j3.0 ohm in phases a, b, c; both star points grounded](fig:q-gate2003-60)
-', solution_md = '**Idea used:** both neutrals are grounded, so each phase is a separate loop; find the phase currents, then $I_1 = \tfrac13(I_a + aI_b + a^2I_c)$.
+', solution_md = '**Answer: (D) $3.510\angle-81°$ A.**
 
-1. $I_a = \dfrac{10}{j2} = 5\angle-90°$; $I_b = \dfrac{10\angle-90°}{j3} = 3.333\angle180°$; $I_c = \dfrac{10\angle120°}{j4} = 2.5\angle30°$.
-2. $aI_b = 3.333\angle300° = 1.667 - j2.887$; $a^2I_c = 2.5\angle270° = -j2.5$.
-3. Sum $= -j5 + 1.667 - j2.887 - j2.5 = 1.667 - j10.39 = 10.52\angle-80.9°$.
-4. $I_1 = 3.51\angle-81°$ A.
+### The idea
+Both star points are earthed: each phase is a circuit of its own. First the three currents, then the positive part.
 
-**Answer: (D).**
+### This question, step by step
+1. $I_a = -j5$; $I_b = \dfrac{10\angle-90°}{j3} = -3.33$; $I_c = 2.5\angle30°$
+2. $aI_b = 1.67-j2.89$; $a^2I_c = -j2.5$
+3. Sum $1.67-j10.4$; ÷ 3: $3.51\angle-81°$. Option **(D)**.
+
+### Why not the others
+**(A)**, **(B)**, **(C)** far too small: all currents lie between 2.5 and 5. That alone settles it.
+
+```remember
+$I_1 = \tfrac13(I_a+aI_b+a^2I_c)$. **Unequal loads: never use sequence networks, first the phases.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2003-q60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '60', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -35825,26 +36249,40 @@ Look at the unit of the constant: V per **(rad/s)** → speed → one $s$ if the
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A bipolar junction transistor (BJT) is used as a power control switch by biasing it in the cut-off region (OFF state) or in the saturation region (ON...', 'A bipolar junction transistor (BJT) is used as a power control switch by biasing it in the cut-off region (OFF state)
 or in the saturation region (ON state). In the ON state, for the BJT
-', '**Idea used:** the four regions of a BJT by junction bias.
+', '**Answer: (D) both junctions are forward biased.**
 
-1. Cut-off: both junctions reverse biased (option A), the OFF state.
-2. Active: BE forward, BC reverse (option C), used in amplifiers.
-3. **Saturation:** both junctions forward biased, the ON state of a switch ($V_{CE(sat)}$ only about 0.2 V).
-4. Option B is the inverse-active region.
+### The idea
+As a switch the BJT is driven so hard that it is flooded. Then both junctions conduct and only about 0.2 V remain.
 
-**Answer: (D) both junctions forward biased.**
+### This question
+Saturation: both forward: option **(D)**.
+
+### Why not the others
+- **(C)** the **active** region: for amplifiers. The great trap.
+- **(A)** off. **(B)** used backwards.
+
+```remember
+**Both back: off. Both forward: on. One each: amplifier.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A bipolar junction transistor (BJT) is used as a power control switch by biasing it in the cut-off region (OFF state) or in the saturation region (ON...'), stem_md = 'A bipolar junction transistor (BJT) is used as a power control switch by biasing it in the cut-off region (OFF state)
 or in the saturation region (ON state). In the ON state, for the BJT
-', solution_md = '**Idea used:** the four regions of a BJT by junction bias.
+', solution_md = '**Answer: (D) both junctions are forward biased.**
 
-1. Cut-off: both junctions reverse biased (option A), the OFF state.
-2. Active: BE forward, BC reverse (option C), used in amplifiers.
-3. **Saturation:** both junctions forward biased, the ON state of a switch ($V_{CE(sat)}$ only about 0.2 V).
-4. Option B is the inverse-active region.
+### The idea
+As a switch the BJT is driven so hard that it is flooded. Then both junctions conduct and only about 0.2 V remain.
 
-**Answer: (D) both junctions forward biased.**
+### This question
+Saturation: both forward: option **(D)**.
+
+### Why not the others
+- **(C)** the **active** region: for amplifiers. The great trap.
+- **(A)** off. **(B)** used backwards.
+
+```remember
+**Both back: off. Both forward: on. One each: amplifier.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '27', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -36971,30 +37409,44 @@ Two sources push through two reactances in a row: $1.0$ and $0.25$. The bus lies
 direct axis sub-transient reactance $X_d'''' = 19\%$, transient reactance $X_d'' = 26\%$ and synchronous reactance 130%.
 The generator is operating at no load and rated voltage when a three-phase short circuit fault occurs between the
 breakers and the transformer. The magnitude of the initial symmetrical rms current in the breakers will be
-', '**Idea used:** the initial symmetrical current uses the **sub-transient** reactance: $I'''' = E/X_d''''$.
+', '**Answer: (C) 30.39 kA.**
 
-1. $I'''' = 1/0.19 = 5.263$ pu.
-2. Base current $= \dfrac{110\times10^6}{\sqrt3 \times 11\times10^3} = 5773.5$ A.
-3. $I'''' = 5.263 \times 5773.5 = $ **30.39 kA**.
+### The idea
+*Initial* current: the subtransient reactance counts.
 
-**Trap:** $X_d''$ gives 22.2 kA (transient), $X_d$ gives 4.44 kA (steady state).
+### This question, step by step
+1. Rated: $\dfrac{110}{\sqrt3\cdot11} = 5.77$ kA
+2. ÷ 0.19 = 30.4 kA. Option **(C)**.
 
-**Answer: (C) 30.39 kA.**
+### Why not the others
+- **(B) 22.2** transient. **(A) 4.44** steady. The great traps.
+- **(D)** no.
+
+```remember
+**Initial: X″. After a few cycles: X′. Lasting: X.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q56', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 3-phase generator rated at 110 MVA, 11 kV is connected through circuit breakers to a transformer. The generator has direct axis sub-transient reactance...'), stem_md = 'A 3-phase generator rated at 110 MVA, 11 kV is connected through circuit breakers to a transformer. The generator has
 direct axis sub-transient reactance $X_d'''' = 19\%$, transient reactance $X_d'' = 26\%$ and synchronous reactance 130%.
 The generator is operating at no load and rated voltage when a three-phase short circuit fault occurs between the
 breakers and the transformer. The magnitude of the initial symmetrical rms current in the breakers will be
-', solution_md = '**Idea used:** the initial symmetrical current uses the **sub-transient** reactance: $I'''' = E/X_d''''$.
+', solution_md = '**Answer: (C) 30.39 kA.**
 
-1. $I'''' = 1/0.19 = 5.263$ pu.
-2. Base current $= \dfrac{110\times10^6}{\sqrt3 \times 11\times10^3} = 5773.5$ A.
-3. $I'''' = 5.263 \times 5773.5 = $ **30.39 kA**.
+### The idea
+*Initial* current: the subtransient reactance counts.
 
-**Trap:** $X_d''$ gives 22.2 kA (transient), $X_d$ gives 4.44 kA (steady state).
+### This question, step by step
+1. Rated: $\dfrac{110}{\sqrt3\cdot11} = 5.77$ kA
+2. ÷ 0.19 = 30.4 kA. Option **(C)**.
 
-**Answer: (C) 30.39 kA.**
+### Why not the others
+- **(B) 22.2** transient. **(A) 4.44** steady. The great traps.
+- **(D)** no.
+
+```remember
+**Initial: X″. After a few cycles: X′. Lasting: X.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '56', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -37020,29 +37472,41 @@ breakers and the transformer. The magnitude of the initial symmetrical rms curre
     VALUES (subj, tid, 'A 3-phase transmission line supplies a Δ-connected load Z. The conductor c of the line develops an open circuit fault, so the line currents are $Ia =...', 'A 3-phase transmission line supplies a Δ-connected load Z. The conductor c of the line develops an open circuit
 fault, so the line currents are $I_a = 10\angle0°$ A, $I_b = 10\angle180°$ A and $I_c = 0$. The positive sequence
 current component in line a will be
-', '**Idea used:** $I_{a1} = \tfrac13(I_a + aI_b + a^2I_c)$, with $a = 1\angle120°$.
+', '**Answer: (A) $5.78\angle-30°$.**
 
-1. $aI_b = 10\angle(180° + 120°) = 10\angle300° = 5 - j8.66$.
-2. $I_a + aI_b + 0 = 10 + 5 - j8.66 = 15 - j8.66 = 17.32\angle-30°$.
-3. $I_{a1} = 17.32/3\angle-30° = $ **$5.77\angle-30°$** A.
+### The idea
+One wire open: the other two carry the same current to and fro. Turn $I_b$ by 120° and add.
 
-**Without a calculator:** $15 - j8.66$ is $\sqrt3 \times 10$ at $-30°$; divide by 3 to get $10/\sqrt3 = 5.77$.
+### This question
+$10+10\angle300° = 17.3\angle-30°$; ÷ 3 = $5.78\angle-30°$. Option **(A)**.
 
-**Answer: (A) $5.78\angle-30°$.**
+### Why not the others
+- **(D) 10** without the third. The great trap.
+- **(B)**, **(C)** wrong angle.
+
+```remember
+**One wire open: positive and negative part equal, 10/√3.** The zero part is 0.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 3-phase transmission line supplies a Δ-connected load Z. The conductor c of the line develops an open circuit fault, so the line currents are $Ia =...'), stem_md = 'A 3-phase transmission line supplies a Δ-connected load Z. The conductor c of the line develops an open circuit
 fault, so the line currents are $I_a = 10\angle0°$ A, $I_b = 10\angle180°$ A and $I_c = 0$. The positive sequence
 current component in line a will be
-', solution_md = '**Idea used:** $I_{a1} = \tfrac13(I_a + aI_b + a^2I_c)$, with $a = 1\angle120°$.
+', solution_md = '**Answer: (A) $5.78\angle-30°$.**
 
-1. $aI_b = 10\angle(180° + 120°) = 10\angle300° = 5 - j8.66$.
-2. $I_a + aI_b + 0 = 10 + 5 - j8.66 = 15 - j8.66 = 17.32\angle-30°$.
-3. $I_{a1} = 17.32/3\angle-30° = $ **$5.77\angle-30°$** A.
+### The idea
+One wire open: the other two carry the same current to and fro. Turn $I_b$ by 120° and add.
 
-**Without a calculator:** $15 - j8.66$ is $\sqrt3 \times 10$ at $-30°$; divide by 3 to get $10/\sqrt3 = 5.77$.
+### This question
+$10+10\angle300° = 17.3\angle-30°$; ÷ 3 = $5.78\angle-30°$. Option **(A)**.
 
-**Answer: (A) $5.78\angle-30°$.**
+### Why not the others
+- **(D) 10** without the third. The great trap.
+- **(B)**, **(C)** wrong angle.
+
+```remember
+**One wire open: positive and negative part equal, 10/√3.** The zero part is 0.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '57', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -37069,28 +37533,42 @@ current component in line a will be
 solidly grounded. Its sequence reactances are $X_1 = X_2 = 0.15$ and $X_0 = 0.05$ pu. It is operating at rated
 voltage and disconnected from the rest of the system (no load). The magnitude of the sub-transient line current for a
 single line to ground fault at the generator terminal in pu will be
-', '**Idea used:** for a solid single line to ground fault, $I_f = \dfrac{3E}{X_1 + X_2 + X_0}$.
+', '**Answer: (D) 8.553.**
 
-1. $X_1 + X_2 + X_0 = 0.15 + 0.15 + 0.05 = 0.35$ pu.
-2. $I_f = 3 \times 1/0.35 = 8.57$ pu, which matches option (D) 8.553 (the small gap is rounding in the paper).
+### The idea
+Earth fault: three over the sum of the three reactances.
 
-**Trap:** $1/0.35 = 2.857$ (option A) is only the sequence current $I_{a1}$; the line current is 3 times it.
+### This question
+$\dfrac{3}{0.35} = 8.57$: nearest: option **(D)**.
 
-**Answer: (D) 8.553.**
+### Why not the others
+- **(A) 2.851** forgets the 3. **(C) 6.667** the three-phase fault. The great traps.
+- **(B)** no.
+
+```remember
+**Larger than the three-phase fault, since X₀ is small.** (The paper rounds a little differently.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q58', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 500 MVA, 50 Hz, 3-phase turbo-generator produces power at 22 kV. The generator is Y-connected and its neutral is solidly grounded. Its sequence reactances...'), stem_md = 'A 500 MVA, 50 Hz, 3-phase turbo-generator produces power at 22 kV. The generator is Y-connected and its neutral is
 solidly grounded. Its sequence reactances are $X_1 = X_2 = 0.15$ and $X_0 = 0.05$ pu. It is operating at rated
 voltage and disconnected from the rest of the system (no load). The magnitude of the sub-transient line current for a
 single line to ground fault at the generator terminal in pu will be
-', solution_md = '**Idea used:** for a solid single line to ground fault, $I_f = \dfrac{3E}{X_1 + X_2 + X_0}$.
+', solution_md = '**Answer: (D) 8.553.**
 
-1. $X_1 + X_2 + X_0 = 0.15 + 0.15 + 0.05 = 0.35$ pu.
-2. $I_f = 3 \times 1/0.35 = 8.57$ pu, which matches option (D) 8.553 (the small gap is rounding in the paper).
+### The idea
+Earth fault: three over the sum of the three reactances.
 
-**Trap:** $1/0.35 = 2.857$ (option A) is only the sequence current $I_{a1}$; the line current is 3 times it.
+### This question
+$\dfrac{3}{0.35} = 8.57$: nearest: option **(D)**.
 
-**Answer: (D) 8.553.**
+### Why not the others
+- **(A) 2.851** forgets the 3. **(C) 6.667** the three-phase fault. The great traps.
+- **(B)** no.
+
+```remember
+**Larger than the three-phase fault, since X₀ is small.** (The paper rounds a little differently.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '58', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -37116,31 +37594,43 @@ single line to ground fault at the generator terminal in pu will be
     VALUES (subj, tid, 'A 50 Hz, 4-pole, 500 MVA, 22 kV turbo-generator is delivering rated megavolt-amperes at 0.8 power factor. Suddenly a fault occurs reducing its electric...', 'A 50 Hz, 4-pole, 500 MVA, 22 kV turbo-generator is delivering rated megavolt-amperes at 0.8 power factor. Suddenly a
 fault occurs reducing its electric power output by 40%. Neglect losses and assume constant power input to the shaft.
 The accelerating torque in the generator in MNm at the time of the fault will be
-', '**Idea used:** accelerating power = mechanical input − electrical output; torque = power / synchronous speed.
+', '**Answer: (B) 1.018.**
 
-1. Input power $= 500 \times 0.8 = 400$ MW (it stays the same).
-2. Electrical output after the fault $= 0.6 \times 400 = 240$ MW, so $P_a = 160$ MW.
-3. $\omega_s = 2\pi \times 1500/60 = 157.08$ rad/s.
-4. $T_a = 160\times10^6/157.08 = $ **1.018 MN·m**.
+### The idea
+The turbine still pushes fully, the grid takes 40% less. This surplus speeds the rotor up.
 
-**Trap:** using 500 MVA instead of 400 MW gives 200 MW and 1.27 MN·m (not an option); using 40% of 500 gives the same 1.27.
+### This question, step by step
+1. 400 MW; surplus 160 MW
+2. ÷ 157 rad/s (4 poles): 1.018 MNm. Option **(B)**.
 
-**Answer: (B) 1.018.**
+### Why not the others
+- **(A) 1.528** the remaining 60%. The great trap.
+- **(D) 0.509** with 2 poles. **(C)** no.
+
+```remember
+**Torque = surplus power ÷ speed.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q59', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 50 Hz, 4-pole, 500 MVA, 22 kV turbo-generator is delivering rated megavolt-amperes at 0.8 power factor. Suddenly a fault occurs reducing its electric...'), stem_md = 'A 50 Hz, 4-pole, 500 MVA, 22 kV turbo-generator is delivering rated megavolt-amperes at 0.8 power factor. Suddenly a
 fault occurs reducing its electric power output by 40%. Neglect losses and assume constant power input to the shaft.
 The accelerating torque in the generator in MNm at the time of the fault will be
-', solution_md = '**Idea used:** accelerating power = mechanical input − electrical output; torque = power / synchronous speed.
+', solution_md = '**Answer: (B) 1.018.**
 
-1. Input power $= 500 \times 0.8 = 400$ MW (it stays the same).
-2. Electrical output after the fault $= 0.6 \times 400 = 240$ MW, so $P_a = 160$ MW.
-3. $\omega_s = 2\pi \times 1500/60 = 157.08$ rad/s.
-4. $T_a = 160\times10^6/157.08 = $ **1.018 MN·m**.
+### The idea
+The turbine still pushes fully, the grid takes 40% less. This surplus speeds the rotor up.
 
-**Trap:** using 500 MVA instead of 400 MW gives 200 MW and 1.27 MN·m (not an option); using 40% of 500 gives the same 1.27.
+### This question, step by step
+1. 400 MW; surplus 160 MW
+2. ÷ 157 rad/s (4 poles): 1.018 MNm. Option **(B)**.
 
-**Answer: (B) 1.018.**
+### Why not the others
+- **(A) 1.528** the remaining 60%. The great trap.
+- **(D) 0.509** with 2 poles. **(C)** no.
+
+```remember
+**Torque = surplus power ÷ speed.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '59', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -40430,23 +40920,37 @@ $2^4 = 16$, $2^8 = 256$, $2^{10} = 1024$, $2^{12} = 4096$, $2^{16} = 65\,536$.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The conduction loss versus device current characteristic of a power MOSFET is best approximated by', 'The conduction loss versus device current characteristic of a power MOSFET is best approximated by
-', '**Idea used:** an ON MOSFET behaves as a resistance $R_{DS(on)}$.
+', '**Answer: (A) a parabola.**
 
-1. Conduction loss $= I^2R_{DS(on)}$, which is a **parabola** in $I$.
+### The idea
+A switched-on MOSFET is a resistor: loss $I^2R$.
 
-**Trap:** a diode, thyristor or IGBT has a near-constant voltage drop, so its loss $\approx V_{on}I$ is nearly a straight line.
+### This question
+A square: parabola: option **(A)**.
 
-**Answer: (A) a parabola.**
+### Why not the others
+**(B)** a straight line fits a device with constant drop: diode, thyristor, IGBT. The great trap. **(C)**, **(D)** no.
+
+```remember
+**Resistor: I². Constant drop: I.** So at high current the IGBT wins.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The conduction loss versus device current characteristic of a power MOSFET is best approximated by'), stem_md = 'The conduction loss versus device current characteristic of a power MOSFET is best approximated by
-', solution_md = '**Idea used:** an ON MOSFET behaves as a resistance $R_{DS(on)}$.
+', solution_md = '**Answer: (A) a parabola.**
 
-1. Conduction loss $= I^2R_{DS(on)}$, which is a **parabola** in $I$.
+### The idea
+A switched-on MOSFET is a resistor: loss $I^2R$.
 
-**Trap:** a diode, thyristor or IGBT has a near-constant voltage drop, so its loss $\approx V_{on}I$ is nearly a straight line.
+### This question
+A square: parabola: option **(A)**.
 
-**Answer: (A) a parabola.**
+### Why not the others
+**(B)** a straight line fits a device with constant drop: diode, thyristor, IGBT. The great trap. **(C)**, **(D)** no.
+
+```remember
+**Resistor: I². Constant drop: I.** So at high current the IGBT wins.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '28', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -42350,30 +42854,44 @@ $C = \dfrac1{Z_2}\Rightarrow Z_2 = \dfrac{1}{0.025\angle45°} = 40\angle-45°\ \
 and a double-circuit line to an infinite bus. The infinite bus voltage is maintained at 1.0 p.u. Neglecting the
 resistances and susceptances of the system, the steady state stability power limit of the system is 6.25 p.u. If one of
 the double circuits is tripped, the resulting steady state stability power limit in p.u. will be
-', '**Idea used:** $P_{max} = \dfrac{V_1V_2}{X_{total}}$.
+', '**Answer: (D) 5.0 p.u.**
 
-1. Both circuits: $X = 1/6.25 = 0.16$ p.u. So the two lines in parallel are $0.16 - 0.12 = 0.04$, and one line is 0.08 p.u.
-2. One circuit out: $X = 0.12 + 0.08 = 0.20$ p.u.
-3. $P_{max} = 1/0.20 = $ **5.0 p.u.**
+### The idea
+Greatest power = 1 ÷ total reactance. The transformer stays, only the line part doubles.
 
-**Trap:** halving 6.25 to 3.125 (option B) forgets that the transformer reactance does not double.
+### This question, step by step
+1. $\dfrac{1}{6.25} = 0.16$; lines $0.16-0.12 = 0.04$
+2. One line: 0.08; total 0.20: 5. Option **(D)**.
 
-**Answer: (D) 5.0 p.u.**
+### Why not the others
+- **(B) 3.125** just half. The great trap.
+- **(A)**, **(C)** more than before: no.
+
+```remember
+**Only what changes may change: the 0.12 stays.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A generator with constant 1.0 p.u. terminal voltage supplies power through a step-up transformer of 0.12 p.u. reactance and a double-circuit line to an...'), stem_md = 'A generator with constant 1.0 p.u. terminal voltage supplies power through a step-up transformer of 0.12 p.u. reactance
 and a double-circuit line to an infinite bus. The infinite bus voltage is maintained at 1.0 p.u. Neglecting the
 resistances and susceptances of the system, the steady state stability power limit of the system is 6.25 p.u. If one of
 the double circuits is tripped, the resulting steady state stability power limit in p.u. will be
-', solution_md = '**Idea used:** $P_{max} = \dfrac{V_1V_2}{X_{total}}$.
+', solution_md = '**Answer: (D) 5.0 p.u.**
 
-1. Both circuits: $X = 1/6.25 = 0.16$ p.u. So the two lines in parallel are $0.16 - 0.12 = 0.04$, and one line is 0.08 p.u.
-2. One circuit out: $X = 0.12 + 0.08 = 0.20$ p.u.
-3. $P_{max} = 1/0.20 = $ **5.0 p.u.**
+### The idea
+Greatest power = 1 ÷ total reactance. The transformer stays, only the line part doubles.
 
-**Trap:** halving 6.25 to 3.125 (option B) forgets that the transformer reactance does not double.
+### This question, step by step
+1. $\dfrac{1}{6.25} = 0.16$; lines $0.16-0.12 = 0.04$
+2. One line: 0.08; total 0.20: 5. Option **(D)**.
 
-**Answer: (D) 5.0 p.u.**
+### Why not the others
+- **(B) 3.125** just half. The great trap.
+- **(A)**, **(C)** more than before: no.
+
+```remember
+**Only what changes may change: the 0.12 stays.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '63', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -43109,14 +43627,21 @@ switching transition. Is the transition a turn ON transition or a turn OFF trans
 during the transition?
 
 ![For time t1 the voltage across the device stays at V while the current rises in a straight line from 0 to I; then for time t2 the current stays at I while the voltage falls in a straight line from V to 0](fig:q-gate2005-76)
-', '**Idea used:** energy = area under $v \times i$.
+', '**Answer: (A) Turn ON, $\dfrac{VI}{2}(t_1 + t_2)$.**
 
-1. Current rises and voltage falls: the device is **turning ON**.
-2. During $t_1$: $v = V$, $i$ ramps 0 → I: energy $= V \times \tfrac{I}{2} \times t_1$.
-3. During $t_2$: $i = I$, $v$ ramps V → 0: energy $= I \times \tfrac{V}{2} \times t_2$.
-4. Total $= \tfrac{VI}{2}(t_1 + t_2)$.
+### The idea
+First current rises, then voltage falls: the switch is closing. While both are there, heat is made.
 
-**Answer: (A).**
+### This question
+In $t_1$: full V, mean current $\dfrac I2$. In $t_2$: full I, mean voltage $\dfrac V2$. Option **(A)**.
+
+### Why not the others
+- **(D)** turn off: voltage would rise first. The great trap.
+- **(B)**, **(C)** forget the ½ of the triangles.
+
+```remember
+**This happens at every cycle: switching loss ∝ frequency.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q76', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The figure shows the voltage across a power semiconductor device and the current through the device during a switching transition. Is the transition a turn...'), stem_md = 'The figure shows the voltage across a power semiconductor device and the current through the device during a
@@ -43124,14 +43649,21 @@ switching transition. Is the transition a turn ON transition or a turn OFF trans
 during the transition?
 
 ![For time t1 the voltage across the device stays at V while the current rises in a straight line from 0 to I; then for time t2 the current stays at I while the voltage falls in a straight line from V to 0](fig:q-gate2005-76)
-', solution_md = '**Idea used:** energy = area under $v \times i$.
+', solution_md = '**Answer: (A) Turn ON, $\dfrac{VI}{2}(t_1 + t_2)$.**
 
-1. Current rises and voltage falls: the device is **turning ON**.
-2. During $t_1$: $v = V$, $i$ ramps 0 → I: energy $= V \times \tfrac{I}{2} \times t_1$.
-3. During $t_2$: $i = I$, $v$ ramps V → 0: energy $= I \times \tfrac{V}{2} \times t_2$.
-4. Total $= \tfrac{VI}{2}(t_1 + t_2)$.
+### The idea
+First current rises, then voltage falls: the switch is closing. While both are there, heat is made.
 
-**Answer: (A).**
+### This question
+In $t_1$: full V, mean current $\dfrac I2$. In $t_2$: full I, mean voltage $\dfrac V2$. Option **(A)**.
+
+### Why not the others
+- **(D)** turn off: voltage would rise first. The great trap.
+- **(B)**, **(C)** forget the ½ of the triangles.
+
+```remember
+**This happens at every cycle: switching loss ∝ frequency.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q76', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '76', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -43180,14 +43712,20 @@ in its ON state. Which of the following are valid realizations of S?
 (P) a thyristor; (Q) a transistor with a diode connected in antiparallel across it; (R) a transistor with a diode in
 series, pointing the same way as the transistor''s current; (S) a transistor with a series diode, and another diode in
 antiparallel across the pair.
-', '**Idea used:** we need forward and reverse blocking, and one-way conduction.
+', '**Answer: (C) P and R.**
 
-1. P: a thyristor blocks both polarities when off and conducts one way: valid.
-2. Q: the antiparallel diode conducts in reverse, so it cannot block reverse voltage: not valid.
-3. R: the series diode blocks reverse voltage (a transistor alone cannot), and current flows one way: valid.
-4. S: the antiparallel diode again conducts in reverse: not valid.
+### The idea
+Block both ways, conduct one way.
 
-**Answer: (C) P and R.**
+### This question
+P thyristor: yes. Q diode across: conducts back: no. R series diode: yes. S outer diode across: no. Option **(C)**.
+
+### Why not the others
+**(D)** S has a series diode too: the great trap: but the outer one spoils it. **(A)** forgets R. **(B)** no.
+
+```remember
+**Any diode across the whole = no reverse blocking.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q77', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An electronic switch S must block voltages of either polarity in its OFF state, and must conduct in only one direction in its ON state. Which of the...'), stem_md = 'An electronic switch S must block voltages of either polarity in its OFF state, and must conduct in only one direction
@@ -43196,14 +43734,20 @@ in its ON state. Which of the following are valid realizations of S?
 (P) a thyristor; (Q) a transistor with a diode connected in antiparallel across it; (R) a transistor with a diode in
 series, pointing the same way as the transistor''s current; (S) a transistor with a series diode, and another diode in
 antiparallel across the pair.
-', solution_md = '**Idea used:** we need forward and reverse blocking, and one-way conduction.
+', solution_md = '**Answer: (C) P and R.**
 
-1. P: a thyristor blocks both polarities when off and conducts one way: valid.
-2. Q: the antiparallel diode conducts in reverse, so it cannot block reverse voltage: not valid.
-3. R: the series diode blocks reverse voltage (a transistor alone cannot), and current flows one way: valid.
-4. S: the antiparallel diode again conducts in reverse: not valid.
+### The idea
+Block both ways, conduct one way.
 
-**Answer: (C) P and R.**
+### This question
+P thyristor: yes. Q diode across: conducts back: no. R series diode: yes. S outer diode across: no. Option **(C)**.
+
+### Why not the others
+**(D)** S has a series diode too: the great trap: but the outer one spoils it. **(A)** forgets R. **(B)** no.
+
+```remember
+**Any diode across the whole = no reverse blocking.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q77', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '77', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -43268,26 +43812,38 @@ antiparallel across the pair.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A thyristor in series with a resistive load R is fed from 230 V (RMS), 50 Hz. It is fired at an angle α in every positive half cycle. If the peak value of...', 'A thyristor in series with a resistive load R is fed from 230 V (RMS), 50 Hz. It is fired at an angle α in every
 positive half cycle. If the peak value of the instantaneous output voltage equals 230 V, the firing angle α is close to
-', '**Idea used:** if α is before 90°, the output reaches the full peak $230\sqrt2 = 325$ V; a lower peak means firing **after** 90°, and the peak is then $V_m\sin\alpha$.
+', '**Answer: (B) 135°.**
 
-1. $325.3\sin\alpha = 230$, so $\sin\alpha = 0.707$.
-2. α after 90°: **135°**.
+### The idea
+The peak of the supply is 325 V. If the output reaches only 230, the peak was already over when it fired.
 
-**Trap:** 45° (option A) also has $\sin = 0.707$, but firing at 45° lets the output reach 325 V at 90°.
+### This question
+$325\sin\alpha = 230$: 45° or 135°. Before 90° the full peak would come: so 135°. Option **(B)**.
 
-**Answer: (B) 135°.**
+### Why not the others
+**(A)** the great trap: right equation, wrong answer. **(C)** would give 325. **(D)** no.
+
+```remember
+**Fired before 90°: full peak. After: sin α of it.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q80', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A thyristor in series with a resistive load R is fed from 230 V (RMS), 50 Hz. It is fired at an angle α in every positive half cycle. If the peak value of...'), stem_md = 'A thyristor in series with a resistive load R is fed from 230 V (RMS), 50 Hz. It is fired at an angle α in every
 positive half cycle. If the peak value of the instantaneous output voltage equals 230 V, the firing angle α is close to
-', solution_md = '**Idea used:** if α is before 90°, the output reaches the full peak $230\sqrt2 = 325$ V; a lower peak means firing **after** 90°, and the peak is then $V_m\sin\alpha$.
+', solution_md = '**Answer: (B) 135°.**
 
-1. $325.3\sin\alpha = 230$, so $\sin\alpha = 0.707$.
-2. α after 90°: **135°**.
+### The idea
+The peak of the supply is 325 V. If the output reaches only 230, the peak was already over when it fired.
 
-**Trap:** 45° (option A) also has $\sin = 0.707$, but firing at 45° lets the output reach 325 V at 90°.
+### This question
+$325\sin\alpha = 230$: 45° or 135°. Before 90° the full peak would come: so 135°. Option **(B)**.
 
-**Answer: (B) 135°.**
+### Why not the others
+**(A)** the great trap: right equation, wrong answer. **(C)** would give 325. **(D)** no.
+
+```remember
+**Fired before 90°: full peak. After: sin α of it.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q80', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '80', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -43753,21 +44309,39 @@ $\tan\delta = \dfrac{1750}{3810} = 0.46$: 24.6°. Option **(C)**.
     VALUES (subj, tid, 'At a 220 kV substation of a power system, the three-phase fault level is 4000 MVA and the single-line to ground fault level is 5000 MVA. Neglecting...', 'At a 220 kV substation of a power system, the three-phase fault level is 4000 MVA and the single-line to ground fault
 level is 5000 MVA. Neglecting resistance and shunt susceptances, the positive sequence driving point reactance at the
 bus is
-', '**Idea used:** 3-phase fault MVA $= V_L^2/X_1$ (MVA with kV).
+', '**Answer: (D) 12.1 Ω.**
 
-1. $X_1 = 220^2/4000 = 48400/4000 = $ **12.1 Ω**.
+### The idea
+Three-phase fault: only the positive sequence. $X = \dfrac{V^2}{S}$.
 
-**Answer: (D) 12.1 Ω.**
+### This question
+$\dfrac{220^2}{4000} = 12.1\ \Omega$. Option **(D)**.
+
+### Why not the others
+9.68 (with 5000) would be the great trap. **(B)** 12.1 ÷ 3. **(A)**, **(C)** no.
+
+```remember
+**kV² ÷ MVA = Ω.** The line-to-ground level serves for X₀ later.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q84a', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'At a 220 kV substation of a power system, the three-phase fault level is 4000 MVA and the single-line to ground fault level is 5000 MVA. Neglecting...'), stem_md = 'At a 220 kV substation of a power system, the three-phase fault level is 4000 MVA and the single-line to ground fault
 level is 5000 MVA. Neglecting resistance and shunt susceptances, the positive sequence driving point reactance at the
 bus is
-', solution_md = '**Idea used:** 3-phase fault MVA $= V_L^2/X_1$ (MVA with kV).
+', solution_md = '**Answer: (D) 12.1 Ω.**
 
-1. $X_1 = 220^2/4000 = 48400/4000 = $ **12.1 Ω**.
+### The idea
+Three-phase fault: only the positive sequence. $X = \dfrac{V^2}{S}$.
 
-**Answer: (D) 12.1 Ω.**
+### This question
+$\dfrac{220^2}{4000} = 12.1\ \Omega$. Option **(D)**.
+
+### Why not the others
+9.68 (with 5000) would be the great trap. **(B)** 12.1 ÷ 3. **(A)**, **(C)** no.
+
+```remember
+**kV² ÷ MVA = Ω.** The line-to-ground level serves for X₀ later.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q84a', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '84a', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -43792,22 +44366,40 @@ bus is
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, '(Continuing the previous question: 220 kV, three-phase fault level 4000 MVA, single line to ground fault level 5000 MVA.) The zero sequence driving point...', '(Continuing the previous question: 220 kV, three-phase fault level 4000 MVA, single line to ground fault level
 5000 MVA.) The zero sequence driving point reactance at the bus is
-', '**Idea used:** single line to ground fault MVA $= \dfrac{3V_L^2}{X_1 + X_2 + X_0}$, with $X_2 = X_1$.
+', '**Answer: (B) 4.84 Ω.**
 
-1. $X_1 + X_2 + X_0 = \dfrac{3 \times 48400}{5000} = 29.04$ Ω.
-2. $X_0 = 29.04 - 2 \times 12.1 = $ **4.84 Ω**.
+### The idea
+From the earth-fault level get the sum $2X_1+X_0$, then take off what is known.
 
-**Answer: (B) 4.84 Ω.**
+### This question, step by step
+1. Sum: $\dfrac{3\cdot220^2}{5000} = 29.04\ \Omega$
+2. $29.04-24.2 = 4.84$. Option **(B)**.
+
+### Why not the others
+- **(A)**, **(C)**, **(D)** no. The trap: taking off only one 12.1 (16.9).
+
+```remember
+**5000 > 4000 → X₀ must be smaller than X₁ ✓.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2005-q84b', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), '(Continuing the previous question: 220 kV, three-phase fault level 4000 MVA, single line to ground fault level 5000 MVA.) The zero sequence driving point...'), stem_md = '(Continuing the previous question: 220 kV, three-phase fault level 4000 MVA, single line to ground fault level
 5000 MVA.) The zero sequence driving point reactance at the bus is
-', solution_md = '**Idea used:** single line to ground fault MVA $= \dfrac{3V_L^2}{X_1 + X_2 + X_0}$, with $X_2 = X_1$.
+', solution_md = '**Answer: (B) 4.84 Ω.**
 
-1. $X_1 + X_2 + X_0 = \dfrac{3 \times 48400}{5000} = 29.04$ Ω.
-2. $X_0 = 29.04 - 2 \times 12.1 = $ **4.84 Ω**.
+### The idea
+From the earth-fault level get the sum $2X_1+X_0$, then take off what is known.
 
-**Answer: (B) 4.84 Ω.**
+### This question, step by step
+1. Sum: $\dfrac{3\cdot220^2}{5000} = 29.04\ \Omega$
+2. $29.04-24.2 = 4.84$. Option **(B)**.
+
+### Why not the others
+- **(A)**, **(C)**, **(D)** no. The trap: taking off only one 12.1 (16.9).
+
+```remember
+**5000 > 4000 → X₀ must be smaller than X₁ ✓.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2005-q84b', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '84b', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -45578,13 +46170,21 @@ input for isolation. Assuming the load current to be constant and $V = V_m\sin\o
 through diode $D_2$ will be
 
 ![Isolating transformer from Vin to V; diode D1 in series with the load (an inductor L in series with a resistor); diode D2 across the load as a freewheeling diode; load current iL](fig:q-gate2006-20)
-', '**Idea used:** each diode carries the constant load current for the half cycle it is on.
+', '**Answer: (D) zero from 0 to π, a rectangular pulse from π to 2π.**
 
-1. Positive half (0 to π): $D_1$ conducts, $D_2$ is reverse biased.
-2. Negative half (π to 2π): $D_1$ blocks, and the inductor keeps the current going through $D_2$.
-3. With constant load current and no source inductance, the transfer is instant: a rectangular pulse from π to 2π.
+### The idea
+Constant load current: in the plus half D₁ carries it, in the minus half D₂. Without a coil in the source the change is instant.
 
-**Answer: (D).**
+### This question
+D₂: second half, sharp corners: option **(D)**.
+
+### Why not the others
+- **(C)** rounded corners: with source coil. The great trap.
+- **(A)**, **(B)** that is D₁.
+
+```remember
+**Freewheeling diode works while the supply is negative.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2006-q20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A single-phase half wave uncontrolled converter circuit is shown in figure. A 2-winding transformer is used at the input for isolation. Assuming the load...'), stem_md = 'A single-phase half wave uncontrolled converter circuit is shown in figure. A 2-winding transformer is used at the
@@ -45592,13 +46192,21 @@ input for isolation. Assuming the load current to be constant and $V = V_m\sin\o
 through diode $D_2$ will be
 
 ![Isolating transformer from Vin to V; diode D1 in series with the load (an inductor L in series with a resistor); diode D2 across the load as a freewheeling diode; load current iL](fig:q-gate2006-20)
-', solution_md = '**Idea used:** each diode carries the constant load current for the half cycle it is on.
+', solution_md = '**Answer: (D) zero from 0 to π, a rectangular pulse from π to 2π.**
 
-1. Positive half (0 to π): $D_1$ conducts, $D_2$ is reverse biased.
-2. Negative half (π to 2π): $D_1$ blocks, and the inductor keeps the current going through $D_2$.
-3. With constant load current and no source inductance, the transfer is instant: a rectangular pulse from π to 2π.
+### The idea
+Constant load current: in the plus half D₁ carries it, in the minus half D₂. Without a coil in the source the change is instant.
 
-**Answer: (D).**
+### This question
+D₂: second half, sharp corners: option **(D)**.
+
+### Why not the others
+- **(C)** rounded corners: with source coil. The great trap.
+- **(A)**, **(B)** that is D₁.
+
+```remember
+**Freewheeling diode works while the supply is negative.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2006-q20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '20', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -47252,28 +47860,42 @@ The two power wires carry current to and fro. Both make flux through the telepho
 isolated. The symmetrical components of the line voltages in pu are $V_{ab1} = X\angle\theta_1$,
 $V_{ab2} = Y\angle\theta_2$. If all the pu calculations are with the respective base values, the phase to neutral
 sequence voltages are
-', '**Idea used:** positive sequence line voltage leads phase voltage by 30°; negative sequence line voltage **lags** by 30°. In volts the size is $\sqrt3$ times.
+', '**Answer: (B) $V_{an1} = X\angle(\theta_1 - 30°)$, $V_{an2} = Y\angle(\theta_2 + 30°)$.**
 
-1. Volts: $V_{an1} = \dfrac{V_{ab1}}{\sqrt3}\angle-30°$, $V_{an2} = \dfrac{V_{ab2}}{\sqrt3}\angle+30°$.
-2. In per unit, the line base is $\sqrt3$ times the phase base, so the $\sqrt3$ drops out: $V_{an1} = X\angle(\theta_1 - 30°)$, $V_{an2} = Y\angle(\theta_2 + 30°)$.
+### The idea
+Phase voltage stands 30° **behind** the line voltage in the positive system, 30° **ahead** in the negative one. The √3 vanishes in p.u., as each has its own base.
 
-**Trap:** (C) keeps the $1/\sqrt3$ (that is the answer in volts, not per unit) and gives both the same −30° shift. (The answer list in our copy says (C).)
+### This question
+Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(C)** keeps $\dfrac1{\sqrt3}$. **(A)** both signs turned. The great traps.
+- **(D)** 60°: no.
+
+```remember
+**Per unit eats √3, but never the angle.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2006-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Three identical star connected resistors of 1.0 pu are connected to an unbalanced 3 phase supply. The load neutral is isolated. The symmetrical components...'), stem_md = 'Three identical star connected resistors of 1.0 pu are connected to an unbalanced 3 phase supply. The load neutral is
 isolated. The symmetrical components of the line voltages in pu are $V_{ab1} = X\angle\theta_1$,
 $V_{ab2} = Y\angle\theta_2$. If all the pu calculations are with the respective base values, the phase to neutral
 sequence voltages are
-', solution_md = '**Idea used:** positive sequence line voltage leads phase voltage by 30°; negative sequence line voltage **lags** by 30°. In volts the size is $\sqrt3$ times.
+', solution_md = '**Answer: (B) $V_{an1} = X\angle(\theta_1 - 30°)$, $V_{an2} = Y\angle(\theta_2 + 30°)$.**
 
-1. Volts: $V_{an1} = \dfrac{V_{ab1}}{\sqrt3}\angle-30°$, $V_{an2} = \dfrac{V_{ab2}}{\sqrt3}\angle+30°$.
-2. In per unit, the line base is $\sqrt3$ times the phase base, so the $\sqrt3$ drops out: $V_{an1} = X\angle(\theta_1 - 30°)$, $V_{an2} = Y\angle(\theta_2 + 30°)$.
+### The idea
+Phase voltage stands 30° **behind** the line voltage in the positive system, 30° **ahead** in the negative one. The √3 vanishes in p.u., as each has its own base.
 
-**Trap:** (C) keeps the $1/\sqrt3$ (that is the answer in volts, not per unit) and gives both the same −30° shift. (The answer list in our copy says (C).)
+### This question
+Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(C)** keeps $\dfrac1{\sqrt3}$. **(A)** both signs turned. The great traps.
+- **(D)** 60°: no.
+
+```remember
+**Per unit eats √3, but never the angle.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2006-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '45', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -47359,21 +47981,37 @@ Load base = system base (10 MVA, 69 kV): 0.72 stays 0.72. Option **(C)**.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The Gauss Seidel load flow method has following disadvantages. Tick the incorrect statement.', 'The Gauss Seidel load flow method has following disadvantages. Tick the incorrect statement.
-', '**Idea used:** compare Gauss-Seidel with Newton-Raphson.
+', '**Answer: (D) A good initial guess is essential: incorrect for Gauss-Seidel.**
 
-1. GS really is slow (linear convergence), can fail to converge on ill-conditioned systems, and its convergence depends on which bus is slack.
-2. GS usually works from a flat start (all 1∠0°); needing a **good initial guess** is a weakness of NR, not GS. So (D) is the incorrect statement.
+### The idea
+**Gauss-Seidel:** slow walker, but finds the way from almost anywhere; one starts flat (all 1). **Newton-Raphson:** a jumper: fast, if it starts near.
 
-**Answer: (D).**
+### This question
+(D) belongs to Newton-Raphson. Option **(D)**.
+
+### Why not the others
+**(A)**, **(B)**, **(C)** are real weaknesses of Gauss-Seidel. The trap: the question seeks the **wrong** statement.
+
+```remember
+**GS: many small steps. NR: 3 to 5 big ones.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The Gauss Seidel load flow method has following disadvantages. Tick the incorrect statement.'), stem_md = 'The Gauss Seidel load flow method has following disadvantages. Tick the incorrect statement.
-', solution_md = '**Idea used:** compare Gauss-Seidel with Newton-Raphson.
+', solution_md = '**Answer: (D) A good initial guess is essential: incorrect for Gauss-Seidel.**
 
-1. GS really is slow (linear convergence), can fail to converge on ill-conditioned systems, and its convergence depends on which bus is slack.
-2. GS usually works from a flat start (all 1∠0°); needing a **good initial guess** is a weakness of NR, not GS. So (D) is the incorrect statement.
+### The idea
+**Gauss-Seidel:** slow walker, but finds the way from almost anywhere; one starts flat (all 1). **Newton-Raphson:** a jumper: fast, if it starts near.
 
-**Answer: (D).**
+### This question
+(D) belongs to Newton-Raphson. Option **(D)**.
+
+### Why not the others
+**(A)**, **(B)**, **(C)** are real weaknesses of Gauss-Seidel. The trap: the question seeks the **wrong** statement.
+
+```remember
+**GS: many small steps. NR: 3 to 5 big ones.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '47', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -49257,24 +49895,42 @@ input displacement factor (IDF) and the input power factor (IPF) of the converte
 is considered, then what will be the approximate minimum value of capacitor required for proper commutation?
 
 ![A 100 V dc source feeds two thyristors Th1 and Th2, each through its own 50 ohm load resistor; a capacitor C is connected between the anodes of the two thyristors](fig:q-gate2006-67)
-', '**Idea used:** when one thyristor fires, the capacitor voltage swings from −V to +V through R; the off-going thyristor is reverse biased until it crosses zero, which takes $t_c = RC\ln2$.
+', '**Answer: (A) 2.88 μF.**
 
-1. Needed $t_c = 2 \times 50 = 100$ μs.
-2. $C = \dfrac{t_c}{R\ln2} = \dfrac{100\times10^{-6}}{50 \times 0.693} = 2.89$ μF.
+### The idea
+The capacitor puts −100 V across the thyristor to be switched off and then recharges over 50 Ω. Until it crosses **zero**, the thyristor has time.
 
-**Answer: (A).**
+### This question
+$RC\ln2 = 2\cdot50\ \mu$s: $C = \dfrac{100}{50\cdot0.693} = 2.88\ \mu$F. Option **(A)**.
+
+### Why not the others
+- **(B) 1.44** forgets the safety of 2. The great trap.
+- **(C)** ln 3. **(D)** no.
+
+```remember
+**From −V towards +V, zero at half way: 0.693 RC.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q67', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A voltage commutation circuit is shown in figure. If the turn-off time of the SCR is 50 μs and a safety margin of 2 is considered, then what will be the...'), stem_md = 'A voltage commutation circuit is shown in figure. If the turn-off time of the SCR is 50 μs and a safety margin of 2
 is considered, then what will be the approximate minimum value of capacitor required for proper commutation?
 
 ![A 100 V dc source feeds two thyristors Th1 and Th2, each through its own 50 ohm load resistor; a capacitor C is connected between the anodes of the two thyristors](fig:q-gate2006-67)
-', solution_md = '**Idea used:** when one thyristor fires, the capacitor voltage swings from −V to +V through R; the off-going thyristor is reverse biased until it crosses zero, which takes $t_c = RC\ln2$.
+', solution_md = '**Answer: (A) 2.88 μF.**
 
-1. Needed $t_c = 2 \times 50 = 100$ μs.
-2. $C = \dfrac{t_c}{R\ln2} = \dfrac{100\times10^{-6}}{50 \times 0.693} = 2.89$ μF.
+### The idea
+The capacitor puts −100 V across the thyristor to be switched off and then recharges over 50 Ω. Until it crosses **zero**, the thyristor has time.
 
-**Answer: (A).**
+### This question
+$RC\ln2 = 2\cdot50\ \mu$s: $C = \dfrac{100}{50\cdot0.693} = 2.88\ \mu$F. Option **(A)**.
+
+### Why not the others
+- **(B) 1.44** forgets the safety of 2. The great trap.
+- **(C)** ln 3. **(D)** no.
+
+```remember
+**From −V towards +V, zero at half way: 0.693 RC.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q67', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '67', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -49339,15 +49995,26 @@ short duration pulse and is used in the circuit shown in figure. The minimum pul
 will be
 
 ![A 100 V dc source in series with the SCR and a load of two parallel branches: 20 ohm in series with 0.5 H, and 5 kilo-ohm](fig:q-gate2006-70)
-', '**Idea used:** the gate pulse must last until the anode current reaches the latching current.
+', '**Answer: (B) 150 μs.**
 
-1. The 5 kΩ branch gives $100/5000 = 20$ mA at once.
-2. The R-L branch gives $5(1 - e^{-40t})$ A; it must supply the other 30 mA.
-3. $1 - e^{-40t} = 0.006$, so $t = \dfrac{-\ln(0.994)}{40} = 150$ μs.
+### The idea
+The 5 kΩ gives its 20 mA at once. The coil branch must bring the missing 30.
 
-**Trap:** forgetting the 5 kΩ branch gives about 250 μs (A). (The answer list in our copy says (A).)
+### This question, step by step
+1. $\dfrac{100}{5000} = 20$ mA
+2. Coil: slope $\dfrac{100}{0.5} = 200$ A/s: 30 mA after 150 µs. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A) 251** forgets the 5 kΩ. The great trap.
+- **(C)**, **(D)** no.
+
+```watchout
+**The answer list in our copy says (A).** The figure has the 5 kΩ branch, so (B) is right. We mark (B).
+```
+
+```remember
+**Turn-on time (5 µs) does not count here: the coil is much slower.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2006-q70', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An SCR having a turn ON time of 5 μs, latching current of 50 mA and holding current of 40 mA is triggered by a short duration pulse and is used in the...'), stem_md = 'An SCR having a turn ON time of 5 μs, latching current of 50 mA and holding current of 40 mA is triggered by a
@@ -49355,15 +50022,26 @@ short duration pulse and is used in the circuit shown in figure. The minimum pul
 will be
 
 ![A 100 V dc source in series with the SCR and a load of two parallel branches: 20 ohm in series with 0.5 H, and 5 kilo-ohm](fig:q-gate2006-70)
-', solution_md = '**Idea used:** the gate pulse must last until the anode current reaches the latching current.
+', solution_md = '**Answer: (B) 150 μs.**
 
-1. The 5 kΩ branch gives $100/5000 = 20$ mA at once.
-2. The R-L branch gives $5(1 - e^{-40t})$ A; it must supply the other 30 mA.
-3. $1 - e^{-40t} = 0.006$, so $t = \dfrac{-\ln(0.994)}{40} = 150$ μs.
+### The idea
+The 5 kΩ gives its 20 mA at once. The coil branch must bring the missing 30.
 
-**Trap:** forgetting the 5 kΩ branch gives about 250 μs (A). (The answer list in our copy says (A).)
+### This question, step by step
+1. $\dfrac{100}{5000} = 20$ mA
+2. Coil: slope $\dfrac{100}{0.5} = 200$ A/s: 30 mA after 150 µs. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A) 251** forgets the 5 kΩ. The great trap.
+- **(C)**, **(D)** no.
+
+```watchout
+**The answer list in our copy says (A).** The figure has the 5 kΩ branch, so (B) is right. We mark (B).
+```
+
+```remember
+**Turn-on time (5 µs) does not count here: the coil is much slower.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2006-q70', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '70', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -49605,12 +50283,21 @@ middle point of one of the lines. The infinite bus voltage is 1 pu, the transien
 is 1.1 pu and the equivalent transfer admittance during fault is 0.8 pu. The 100 MVA generator has an inertia
 constant of 5 MJ/MVA and it was delivering 1.0 pu power prior to the fault with rotor power angle of 30°. The system
 frequency is 50 Hz. The initial accelerating power (in pu) will be
-', '**Idea used:** $P_a = P_m - P_{e,fault}$, and the rotor angle cannot change at the instant of the fault.
+', '**Answer: (C) 0.56.**
 
-1. $P_{e,fault} = EVY\sin\delta = 1.1 \times 1 \times 0.8 \times \sin30° = 0.44$ pu.
-2. $P_a = 1.0 - 0.44 = 0.56$ pu.
+### The idea
+A heavy rotor cannot jump: in the first moment the angle is still 30°. Only the network has changed.
 
-**Answer: (C).**
+### This question
+$1.1\cdot0.8\cdot\sin30° = 0.44$; $1-0.44 = 0.56$. Option **(C)**.
+
+### Why not the others
+- **(B) 0.6** forgets the 1.1. The great trap.
+- **(A)** no output at all. **(D)** no.
+
+```remember
+**Surplus = turbine − what still goes out.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2006-q74', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A generator feeds power to an infinite bus through a double circuit transmission line. A 3 phase fault occurs at the middle point of one of the lines. The...'), stem_md = 'A generator feeds power to an infinite bus through a double circuit transmission line. A 3 phase fault occurs at the
@@ -49618,12 +50305,21 @@ middle point of one of the lines. The infinite bus voltage is 1 pu, the transien
 is 1.1 pu and the equivalent transfer admittance during fault is 0.8 pu. The 100 MVA generator has an inertia
 constant of 5 MJ/MVA and it was delivering 1.0 pu power prior to the fault with rotor power angle of 30°. The system
 frequency is 50 Hz. The initial accelerating power (in pu) will be
-', solution_md = '**Idea used:** $P_a = P_m - P_{e,fault}$, and the rotor angle cannot change at the instant of the fault.
+', solution_md = '**Answer: (C) 0.56.**
 
-1. $P_{e,fault} = EVY\sin\delta = 1.1 \times 1 \times 0.8 \times \sin30° = 0.44$ pu.
-2. $P_a = 1.0 - 0.44 = 0.56$ pu.
+### The idea
+A heavy rotor cannot jump: in the first moment the angle is still 30°. Only the network has changed.
 
-**Answer: (C).**
+### This question
+$1.1\cdot0.8\cdot\sin30° = 0.44$; $1-0.44 = 0.56$. Option **(C)**.
+
+### Why not the others
+- **(B) 0.6** forgets the 1.1. The great trap.
+- **(A)** no output at all. **(D)** no.
+
+```remember
+**Surplus = turbine − what still goes out.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2006-q74', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '74', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -49648,26 +50344,40 @@ frequency is 50 Hz. The initial accelerating power (in pu) will be
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'For the generator of the previous question (100 MVA, H = 5 MJ/MVA, 50 Hz): if the initial accelerating power is X pu, the initial acceleration in elect...', 'For the generator of the previous question (100 MVA, H = 5 MJ/MVA, 50 Hz): if the initial accelerating power is X pu,
 the initial acceleration in elect deg/sec², and the inertia constant in MJ-sec/elect deg respectively will be
-', '**Idea used:** swing equation $\dfrac{d^2\delta}{dt^2} = \dfrac{180f}{H}P_a$ (degrees), and $M = \dfrac{GH}{180f}$.
+', '**Answer: (B) 1800X, 0.056.**
 
-1. Acceleration $= \dfrac{180 \times 50}{5}X = 1800X$ elect deg/s².
-2. $M = \dfrac{100 \times 5}{180 \times 50} = 0.0556$ MJ-s/elect deg.
+### The idea
+Swing equation: the surplus turns the heavy rotor faster. In degrees the factor is $\dfrac{180f}{H}$.
 
-**Note:** the answer list in our copy says (C), which inverts the acceleration.
+### This question
+$\dfrac{180\cdot50}{5} = 1800$; $M = \dfrac{500}{9000} = 0.056$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** in radians. The great trap: *elect deg*.
+- **(C)** upside down. **(D)** no.
+
+```remember
+**Degrees: 180f. Radians: πf.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q75', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the generator of the previous question (100 MVA, H = 5 MJ/MVA, 50 Hz): if the initial accelerating power is X pu, the initial acceleration in elect...'), stem_md = 'For the generator of the previous question (100 MVA, H = 5 MJ/MVA, 50 Hz): if the initial accelerating power is X pu,
 the initial acceleration in elect deg/sec², and the inertia constant in MJ-sec/elect deg respectively will be
-', solution_md = '**Idea used:** swing equation $\dfrac{d^2\delta}{dt^2} = \dfrac{180f}{H}P_a$ (degrees), and $M = \dfrac{GH}{180f}$.
+', solution_md = '**Answer: (B) 1800X, 0.056.**
 
-1. Acceleration $= \dfrac{180 \times 50}{5}X = 1800X$ elect deg/s².
-2. $M = \dfrac{100 \times 5}{180 \times 50} = 0.0556$ MJ-s/elect deg.
+### The idea
+Swing equation: the surplus turns the heavy rotor faster. In degrees the factor is $\dfrac{180f}{H}$.
 
-**Note:** the answer list in our copy says (C), which inverts the acceleration.
+### This question
+$\dfrac{180\cdot50}{5} = 1800$; $M = \dfrac{500}{9000} = 0.056$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** in radians. The great trap: *elect deg*.
+- **(C)** upside down. **(D)** no.
+
+```remember
+**Degrees: 180f. Radians: πf.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q75', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '75', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -49920,24 +50630,42 @@ Best where copper = iron. So whole loss = 2 × iron loss.
 $Z_{bus} = \begin{bmatrix} j0.16 & j0.08 & j0.12 \\ j0.08 & j0.24 & j0.16 \\ j0.12 & j0.16 & j0.34 \end{bmatrix}$ pu.
 The pre-fault voltages are 1.0 pu at all the buses. The system was unloaded prior to the fault. A solid 3 phase fault
 takes place at bus 2. The post fault voltages at buses 1 and 3 in per unit respectively are
-', '**Idea used:** for a fault at bus k: $V_i = 1 - \dfrac{Z_{ik}}{Z_{kk}}$.
+', '**Answer: (D) 0.67, 0.33.**
 
-1. $V_1 = 1 - \dfrac{0.08}{0.24} = 0.667$.
-2. $V_3 = 1 - \dfrac{0.16}{0.24} = 0.333$.
+### The idea
+Fault at bus 2: the voltage of the others falls by $\dfrac{Z_{i2}}{Z_{22}}$.
 
-**Answer: (D).**
+### This question
+Bus 1: $1-\dfrac{0.08}{0.24} = 0.67$. Bus 3: $1-\dfrac{0.16}{0.24} = 0.33$. Option **(D)**.
+
+### Why not the others
+- **(C)** exchanged or only the drops. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**The larger $Z_{i2}$, the nearer to the fault, the lower the voltage.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q82', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For a power system the bus impedance matrix for fault studies is $Z{bus} = \begin{bmatrix} j0.16 & j0.08 & j0.12 \\ j0.08 & j0.24 & j0.16 \\ j0.12 & j0.16 &...'), stem_md = 'For a power system the bus impedance matrix for fault studies is
 $Z_{bus} = \begin{bmatrix} j0.16 & j0.08 & j0.12 \\ j0.08 & j0.24 & j0.16 \\ j0.12 & j0.16 & j0.34 \end{bmatrix}$ pu.
 The pre-fault voltages are 1.0 pu at all the buses. The system was unloaded prior to the fault. A solid 3 phase fault
 takes place at bus 2. The post fault voltages at buses 1 and 3 in per unit respectively are
-', solution_md = '**Idea used:** for a fault at bus k: $V_i = 1 - \dfrac{Z_{ik}}{Z_{kk}}$.
+', solution_md = '**Answer: (D) 0.67, 0.33.**
 
-1. $V_1 = 1 - \dfrac{0.08}{0.24} = 0.667$.
-2. $V_3 = 1 - \dfrac{0.16}{0.24} = 0.333$.
+### The idea
+Fault at bus 2: the voltage of the others falls by $\dfrac{Z_{i2}}{Z_{22}}$.
 
-**Answer: (D).**
+### This question
+Bus 1: $1-\dfrac{0.08}{0.24} = 0.67$. Bus 3: $1-\dfrac{0.16}{0.24} = 0.33$. Option **(D)**.
+
+### Why not the others
+- **(C)** exchanged or only the drops. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**The larger $Z_{i2}$, the nearer to the fault, the lower the voltage.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q82', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '82', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -49965,16 +50693,26 @@ $Y_{bus} = \begin{bmatrix} -j8.75 & j1.25 & j2.50 \\ j1.25 & -j6.25 & j2.50 \\ j
 and generators (1.0 pu behind their reactances) are connected at buses 1 and 2. After the solid 3 phase fault at bus
 2 (post-fault $V_1 = 0.667$ pu), the per unit fault feeds from the generators connected to buses 1 and 2 respectively
 are
-', '**Idea used:** the generator admittance to ground at a bus is the sum of that row of $Y_{bus}$ (the line terms cancel out).
+', '**Answer: (C) 1.66, 2.50.**
 
-1. Row 1: $-8.75 + 1.25 + 2.50 = -5.0$, so generator 1 has $y_1 = -j5$ (reactance 0.2 pu). Row 2: $1.25 - 6.25 + 2.50 = -2.5$, so $y_2 = -j2.5$ (0.4 pu).
-2. Generator 1: $I = (1 - 0.667) \times 5 = 1.67$ pu.
-3. Generator 2: its bus is at 0, so $I = 1 \times 2.5 = 2.5$ pu.
-4. Check: total fault current $= 1/0.24 = 4.17 = 1.67 + 2.5$ ✓.
+### The idea
+Row sum of Y = what hangs from the bus to earth: here the generator. Its current = (1 − bus voltage) × that.
 
-**Notes:** our copy prints the (3, 2) term as $-j2.50$, a misprint (Y is symmetric). The answer list in our copy says (D); 5.0 would be generator 1''s current for a fault at its own bus.
+### This question, step by step
+1. Row 1: $-5$: $(1-0.667)\cdot5 = 1.66$
+2. Row 2: $-2.5$: $(1-0)\cdot2.5 = 2.5$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(D) 5.00** generator 1 as if its own bus were at zero. The great trap.
+- **(A)**, **(B)** no.
+
+```watchout
+**The answer list in our copy says (D).** Bus 1 still has 0.667, so generator 1 gives only 1.66: (C). Our copy also prints the (3, 2) term as −j2.50; it must be +j2.50.
+```
+
+```remember
+**Check: together 4.17 = 1 ÷ 0.24 ✓.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2006-q83', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the system of the previous question, the bus admittance matrix is $Y{bus} = \begin{bmatrix} -j8.75 & j1.25 & j2.50 \\ j1.25 & -j6.25 & j2.50 \\ j2.50 &...'), stem_md = 'For the system of the previous question, the bus admittance matrix is
@@ -49982,16 +50720,26 @@ $Y_{bus} = \begin{bmatrix} -j8.75 & j1.25 & j2.50 \\ j1.25 & -j6.25 & j2.50 \\ j
 and generators (1.0 pu behind their reactances) are connected at buses 1 and 2. After the solid 3 phase fault at bus
 2 (post-fault $V_1 = 0.667$ pu), the per unit fault feeds from the generators connected to buses 1 and 2 respectively
 are
-', solution_md = '**Idea used:** the generator admittance to ground at a bus is the sum of that row of $Y_{bus}$ (the line terms cancel out).
+', solution_md = '**Answer: (C) 1.66, 2.50.**
 
-1. Row 1: $-8.75 + 1.25 + 2.50 = -5.0$, so generator 1 has $y_1 = -j5$ (reactance 0.2 pu). Row 2: $1.25 - 6.25 + 2.50 = -2.5$, so $y_2 = -j2.5$ (0.4 pu).
-2. Generator 1: $I = (1 - 0.667) \times 5 = 1.67$ pu.
-3. Generator 2: its bus is at 0, so $I = 1 \times 2.5 = 2.5$ pu.
-4. Check: total fault current $= 1/0.24 = 4.17 = 1.67 + 2.5$ ✓.
+### The idea
+Row sum of Y = what hangs from the bus to earth: here the generator. Its current = (1 − bus voltage) × that.
 
-**Notes:** our copy prints the (3, 2) term as $-j2.50$, a misprint (Y is symmetric). The answer list in our copy says (D); 5.0 would be generator 1''s current for a fault at its own bus.
+### This question, step by step
+1. Row 1: $-5$: $(1-0.667)\cdot5 = 1.66$
+2. Row 2: $-2.5$: $(1-0)\cdot2.5 = 2.5$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(D) 5.00** generator 1 as if its own bus were at zero. The great trap.
+- **(A)**, **(B)** no.
+
+```watchout
+**The answer list in our copy says (D).** Bus 1 still has 0.667, so generator 1 gives only 1.66: (C). Our copy also prints the (3, 2) term as −j2.50; it must be +j2.50.
+```
+
+```remember
+**Check: together 4.17 = 1 ÷ 0.24 ✓.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2006-q83', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '83', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -50361,17 +51109,21 @@ capacitor dc voltage is equal to $V_{dc0}$. You may neglect all losses and harmo
 capacitor dc voltage slowly to a new steady state value?
 
 ![Capacitor C on the dc side of a three phase voltage source converter; its ac side, E at angle δ, connects through an inductor to a source E at angle 0](fig:q-gate2007-q26)
-', '**Idea used:** real power flows from the leading voltage to the lagging voltage: $P = \dfrac{E^2}{X}\sin\delta$ from the converter to
-the grid. The capacitor charges only when real power comes *into* the converter.
+', '**Answer: (D) Make δ negative and return it to its original value.**
 
-1. $\delta > 0$: the converter leads, power leaves it, the capacitor discharges. So (A) and (B) are out.
-2. $\delta < 0$: power flows from the grid into the converter. With no losses it can only go into the capacitor, so $V_{dc}$ rises.
-3. If $\delta$ stayed negative, power would keep coming and $V_{dc}$ would never settle.
-4. So bring $\delta$ back to 0 when the wanted voltage is reached: no power flow, and the capacitor holds its new voltage.
+### The idea
+The capacitor is a tank. To fill it, let power flow **in** for a while (converter behind the grid), then close the tap.
 
-**Remember:** this is how a STATCOM trims its dc voltage: a small, short negative angle.
+### This question
+δ negative: power in, voltage rises. Then back to 0: it stays there. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(C)** keep it so: the tank would run over. The great trap: *new steady value*.
+- **(A)**, **(B)** empty it.
+
+```remember
+**Behind = receives. Ahead = gives.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The figure below shows a three phase self-commutated voltage source converter connected to a power system. The converter''s dc bus capacitor is marked as C...'), stem_md = 'The figure below shows a three phase self-commutated voltage source converter connected to a power system. The converter''s dc
@@ -50380,17 +51132,21 @@ capacitor dc voltage is equal to $V_{dc0}$. You may neglect all losses and harmo
 capacitor dc voltage slowly to a new steady state value?
 
 ![Capacitor C on the dc side of a three phase voltage source converter; its ac side, E at angle δ, connects through an inductor to a source E at angle 0](fig:q-gate2007-q26)
-', solution_md = '**Idea used:** real power flows from the leading voltage to the lagging voltage: $P = \dfrac{E^2}{X}\sin\delta$ from the converter to
-the grid. The capacitor charges only when real power comes *into* the converter.
+', solution_md = '**Answer: (D) Make δ negative and return it to its original value.**
 
-1. $\delta > 0$: the converter leads, power leaves it, the capacitor discharges. So (A) and (B) are out.
-2. $\delta < 0$: power flows from the grid into the converter. With no losses it can only go into the capacitor, so $V_{dc}$ rises.
-3. If $\delta$ stayed negative, power would keep coming and $V_{dc}$ would never settle.
-4. So bring $\delta$ back to 0 when the wanted voltage is reached: no power flow, and the capacitor holds its new voltage.
+### The idea
+The capacitor is a tank. To fill it, let power flow **in** for a while (converter behind the grid), then close the tap.
 
-**Remember:** this is how a STATCOM trims its dc voltage: a small, short negative angle.
+### This question
+δ negative: power in, voltage rises. Then back to 0: it stays there. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(C)** keep it so: the tank would run over. The great trap: *new steady value*.
+- **(A)**, **(B)** empty it.
+
+```remember
+**Behind = receives. Ahead = gives.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '26', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -50442,21 +51198,22 @@ single line to ground fault with zero fault impedance occurs at the midpoint of 
 fails to operate ("stuck breaker"). If the relays are coordinated correctly, a valid sequence of circuit breaker operations is
 
 ![Bus A has breakers 1 and 2 with a line leaving from between them to a point between breakers 3 and 4 at bus B. Breakers 3, 4, 5 are in one vertical string at bus B. The faulted line leaves from between breakers 4 and 5 and ends between breakers 6 and 7 at bus C. Fault F is at its midpoint; breaker 4 is stuck](fig:q-gate2007-q28)
-', '**Idea used:** first the breakers next to the faulted line trip (primary protection). If one of them is stuck, the breakers just
-behind it trip after a delay (breaker-failure and back-up protection).
+', '**Answer: (C) 5, 6, 7, 3, 1, 2.**
 
-1. The faulted line is held by breakers 4 and 5 at bus B and by 6 and 7 at bus C. The relays trip 4, 5, 6, 7.
-2. 5, 6 and 7 open. Breaker 4 stays closed, so the fault is still fed through 4.
-3. The current through 4 comes from two places: through breaker 3, and from bus A along the healthy line.
-4. Breaker 3 (local back-up at bus B) opens next.
-5. The healthy line still feeds the fault from bus A, so breakers 1 and 2 open last (remote back-up).
+### The idea
+First the breakers right at the faulty line. If one is stuck, the ones **behind it** step in.
 
-The sequence is 5, 6, 7, then 3, then 1, 2.
+### This question, step by step
+1. The line is held by 4, 5 and 6, 7: 5, 6, 7 open, 4 is stuck
+2. Current still comes through 4: from bus B by 3, from A by the line
+3. So 3, then 1 and 2. Option **(C)**.
 
-**Quick elimination:** a valid sequence must start with the breakers of the faulted line itself. Only (C) opens 5, 6, 7 before
-the others.
+### Why not the others
+- **(A)**, **(B)**, **(D)** open 1 and 2 (or 3) before all near ones. The trap.
 
-**Answer: (C).**
+```remember
+**First the nearest, then who stands behind the stuck one.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider the protection system shown in the figure below. The circuit breakers, numbered from 1 to 7 are of identical type. A single line to ground fault...'), stem_md = 'Consider the protection system shown in the figure below. The circuit breakers, numbered from 1 to 7 are of identical type. A
@@ -50464,21 +51221,22 @@ single line to ground fault with zero fault impedance occurs at the midpoint of 
 fails to operate ("stuck breaker"). If the relays are coordinated correctly, a valid sequence of circuit breaker operations is
 
 ![Bus A has breakers 1 and 2 with a line leaving from between them to a point between breakers 3 and 4 at bus B. Breakers 3, 4, 5 are in one vertical string at bus B. The faulted line leaves from between breakers 4 and 5 and ends between breakers 6 and 7 at bus C. Fault F is at its midpoint; breaker 4 is stuck](fig:q-gate2007-q28)
-', solution_md = '**Idea used:** first the breakers next to the faulted line trip (primary protection). If one of them is stuck, the breakers just
-behind it trip after a delay (breaker-failure and back-up protection).
+', solution_md = '**Answer: (C) 5, 6, 7, 3, 1, 2.**
 
-1. The faulted line is held by breakers 4 and 5 at bus B and by 6 and 7 at bus C. The relays trip 4, 5, 6, 7.
-2. 5, 6 and 7 open. Breaker 4 stays closed, so the fault is still fed through 4.
-3. The current through 4 comes from two places: through breaker 3, and from bus A along the healthy line.
-4. Breaker 3 (local back-up at bus B) opens next.
-5. The healthy line still feeds the fault from bus A, so breakers 1 and 2 open last (remote back-up).
+### The idea
+First the breakers right at the faulty line. If one is stuck, the ones **behind it** step in.
 
-The sequence is 5, 6, 7, then 3, then 1, 2.
+### This question, step by step
+1. The line is held by 4, 5 and 6, 7: 5, 6, 7 open, 4 is stuck
+2. Current still comes through 4: from bus B by 3, from A by the line
+3. So 3, then 1 and 2. Option **(C)**.
 
-**Quick elimination:** a valid sequence must start with the breakers of the faulted line itself. Only (C) opens 5, 6, 7 before
-the others.
+### Why not the others
+- **(A)**, **(B)**, **(D)** open 1 and 2 (or 3) before all near ones. The trap.
 
-**Answer: (C).**
+```remember
+**First the nearest, then who stands behind the stuck one.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '28', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -50617,17 +51375,20 @@ figure. The maximum value of the per unit line reactance, $x$, such that the sys
 tripping is
 
 ![Generator 1.0 at angle δ behind x'' = 0.1 pu feeds two parallel lines of reactance x to the infinite bus 1.0 at angle 0. Beside it, δ oscillates with peaks at 130° and one line trips at a peak](fig:q-gate2007-q30)
-', '**Idea used:** at the peak of the swing the rotor speed equals synchronous speed for a moment. After that instant the rotor swings
-back only if the electrical power is at least the mechanical power. If $P_e < P_m$ there, the angle keeps growing and synchronism is lost.
+', '**Answer: (C) 0.67.**
 
-1. After one line trips, the total reactance is $0.1 + x$.
-2. Electrical power at that instant: $P_e = \dfrac{1 \times 1}{0.1 + x}\sin 130^\circ$.
-3. Condition: $\dfrac{0.766}{0.1 + x} \ge 1$ (since $P_m = 1$).
-4. $0.1 + x \le 0.766$, so $x \le 0.666 \approx 0.67$ pu.
+### The idea
+At the turning point the rotor stands still for a moment (against the field). It swings back only if the line pulls at least as strongly as the turbine pushes.
 
-**Without a calculator:** $\sin 130^\circ = \sin 50^\circ \approx 0.77$. Take away 0.1: about 0.67.
+### This question
+$\dfrac{\sin130°}{0.1+x} \ge 1$: $x \le 0.766-0.1 = 0.67$. Option **(C)**.
 
-**Answer: (C) 0.67.**
+### Why not the others
+0.766 (forgets the 0.1) would be the great trap; **(B)** lies near it. **(A)**, **(D)** no.
+
+```remember
+**At the peak only the balance of forces counts, no area needed.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider a synchronous generator connected to an infinite bus by two identical parallel transmission lines. The transient reactance $x''$ of the generator is...'), stem_md = 'Consider a synchronous generator connected to an infinite bus by two identical parallel transmission lines. The transient
@@ -50638,17 +51399,20 @@ figure. The maximum value of the per unit line reactance, $x$, such that the sys
 tripping is
 
 ![Generator 1.0 at angle δ behind x'' = 0.1 pu feeds two parallel lines of reactance x to the infinite bus 1.0 at angle 0. Beside it, δ oscillates with peaks at 130° and one line trips at a peak](fig:q-gate2007-q30)
-', solution_md = '**Idea used:** at the peak of the swing the rotor speed equals synchronous speed for a moment. After that instant the rotor swings
-back only if the electrical power is at least the mechanical power. If $P_e < P_m$ there, the angle keeps growing and synchronism is lost.
+', solution_md = '**Answer: (C) 0.67.**
 
-1. After one line trips, the total reactance is $0.1 + x$.
-2. Electrical power at that instant: $P_e = \dfrac{1 \times 1}{0.1 + x}\sin 130^\circ$.
-3. Condition: $\dfrac{0.766}{0.1 + x} \ge 1$ (since $P_m = 1$).
-4. $0.1 + x \le 0.766$, so $x \le 0.666 \approx 0.67$ pu.
+### The idea
+At the turning point the rotor stands still for a moment (against the field). It swings back only if the line pulls at least as strongly as the turbine pushes.
 
-**Without a calculator:** $\sin 130^\circ = \sin 50^\circ \approx 0.77$. Take away 0.1: about 0.67.
+### This question
+$\dfrac{\sin130°}{0.1+x} \ge 1$: $x \le 0.766-0.1 = 0.67$. Option **(C)**.
 
-**Answer: (C) 0.67.**
+### Why not the others
+0.766 (forgets the 0.1) would be the great trap; **(B)** lies near it. **(A)**, **(D)** no.
+
+```remember
+**At the peak only the balance of forces counts, no area needed.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '30', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -50718,19 +51482,21 @@ $$\begin{bmatrix} V_p \\ V_n \\ V_o \end{bmatrix} = \begin{bmatrix} 0.5 & 0 & 0 
 \begin{bmatrix} V_a \\ V_b \\ V_c \end{bmatrix} = Z \begin{bmatrix} i_a \\ i_b \\ i_c \end{bmatrix}$$
 
 then,
-', '**Idea used:** if the positive and negative sequence impedances are equal, the phase network is symmetrical: every phase has the same
-self impedance $Z_s$ and every pair the same mutual impedance $Z_m$, with $Z_p = Z_n = Z_s - Z_m$ and $Z_o = Z_s + 2Z_m$.
+', '**Answer: (B) own 1.0, mutual 0.5 everywhere.**
 
-1. The same $k$ multiplies both voltages and currents, so it cancels in $Z$. (C) and (D) are out.
-2. $Z_s - Z_m = 0.5$ and $Z_s + 2Z_m = 2.0$.
-3. Subtract: $3Z_m = 1.5$, so $Z_m = 0.5$.
-4. $Z_s = 0.5 + 0.5 = 1.0$.
+### The idea
+Positive and negative impedance equal: then all three phases are alike and each pair too. So the matrix must be **symmetrical**.
 
-So $Z$ has 1.0 on the diagonal and 0.5 everywhere else.
+### This question
+$Z_s = \dfrac{2+2\cdot0.5}{3} = 1$; $Z_m = \dfrac{2-0.5}{3} = 0.5$. Option **(B)**.
 
-**Quick check:** each row of $Z$ must add to $Z_o$: $1 + 0.5 + 0.5 = 2$ ✓.
+### Why not the others
+- **(A)**, **(C)** unequal beside the diagonal: only with $Z_1\ne Z_2$ (machines). The great trap.
+- **(D)** keeps a k: it cancels.
 
-**Answer: (B).**
+```remember
+$Z_s = \dfrac{Z_0+2Z_1}{3}$, $Z_m = \dfrac{Z_0-Z_1}{3}$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Suppose we define a sequence transformation between "a-b-c" and "p-n-o" variables as follows: $$\begin{bmatrix} fa \\ fb \\ fc \end{bmatrix} = k...'), stem_md = 'Suppose we define a sequence transformation between "a-b-c" and "p-n-o" variables as follows:
@@ -50745,19 +51511,21 @@ $$\begin{bmatrix} V_p \\ V_n \\ V_o \end{bmatrix} = \begin{bmatrix} 0.5 & 0 & 0 
 \begin{bmatrix} V_a \\ V_b \\ V_c \end{bmatrix} = Z \begin{bmatrix} i_a \\ i_b \\ i_c \end{bmatrix}$$
 
 then,
-', solution_md = '**Idea used:** if the positive and negative sequence impedances are equal, the phase network is symmetrical: every phase has the same
-self impedance $Z_s$ and every pair the same mutual impedance $Z_m$, with $Z_p = Z_n = Z_s - Z_m$ and $Z_o = Z_s + 2Z_m$.
+', solution_md = '**Answer: (B) own 1.0, mutual 0.5 everywhere.**
 
-1. The same $k$ multiplies both voltages and currents, so it cancels in $Z$. (C) and (D) are out.
-2. $Z_s - Z_m = 0.5$ and $Z_s + 2Z_m = 2.0$.
-3. Subtract: $3Z_m = 1.5$, so $Z_m = 0.5$.
-4. $Z_s = 0.5 + 0.5 = 1.0$.
+### The idea
+Positive and negative impedance equal: then all three phases are alike and each pair too. So the matrix must be **symmetrical**.
 
-So $Z$ has 1.0 on the diagonal and 0.5 everywhere else.
+### This question
+$Z_s = \dfrac{2+2\cdot0.5}{3} = 1$; $Z_m = \dfrac{2-0.5}{3} = 0.5$. Option **(B)**.
 
-**Quick check:** each row of $Z$ must add to $Z_o$: $1 + 0.5 + 0.5 = 2$ ✓.
+### Why not the others
+- **(A)**, **(C)** unequal beside the diagonal: only with $Z_1\ne Z_2$ (machines). The great trap.
+- **(D)** keeps a k: it cancels.
 
-**Answer: (B).**
+```remember
+$Z_s = \dfrac{Z_0+2Z_1}{3}$, $Z_m = \dfrac{Z_0-Z_1}{3}$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '31', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -50790,18 +51558,23 @@ $P_1 = P_2 = Q_1 = Q_2 = 0$.
 ![Figure A, two separate systems. Left: generator buses 1.02 at 0° and 1.02 at 10° (bus X), load bus 1.0 at −20°. Right: generator buses 1.02 at 0° and 1.02 at 15° (bus Y), load bus 1.0 at −5°. Figure B: the two load buses joined by a short line carrying P1, Q1 and P2, Q2](fig:q-gate2007-q32)
 
 The bus voltage phase angular difference between generator bus X and generator bus Y after the interconnection is
-', '**Idea used:** if no real and no reactive power flows in the joining line, its two end voltages are identical (same size and same
-angle). Each system has its own angle reference, so shift one system''s angles until the two load buses agree. Angle differences
-*inside* a system do not change.
+', '**Answer: (A) $10^\circ$.**
 
-1. In the left system, X is ahead of its load bus by $10^\circ - (-20^\circ) = 30^\circ$.
-2. In the right system, Y is ahead of its load bus by $15^\circ - (-5^\circ) = 20^\circ$.
-3. After joining, both load buses are at the same angle, say $\theta$. So X is at $\theta + 30^\circ$ and Y at $\theta + 20^\circ$.
-4. Difference X − Y $= 30^\circ - 20^\circ = 10^\circ$.
+### The idea
+Nothing flows in the new line: so its two ends have the **same** angle. Within each system the differences stay.
 
-**Trap:** taking $10^\circ - 15^\circ = -5^\circ$ directly mixes two different references.
+### This question, step by step
+1. X is ahead of its load bus by 30°
+2. Y is ahead of its own by 20°
+3. The load buses are now equal: $30-20 = 10°$. Option **(A)**.
 
-**Answer: (A) $10^\circ$.**
+### Why not the others
+- $10-15 = -5°$ would be the great trap: two different zero points.
+- **(D)**, **(C)**, **(B)** no.
+
+```remember
+**Angles of separate systems cannot be compared until joined.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider the two power systems shown in figure A below, which are initially not interconnected, and are operating in steady state at the same frequency....'), stem_md = 'Consider the two power systems shown in figure A below, which are initially not interconnected, and are operating in steady state at
@@ -50814,18 +51587,23 @@ $P_1 = P_2 = Q_1 = Q_2 = 0$.
 ![Figure A, two separate systems. Left: generator buses 1.02 at 0° and 1.02 at 10° (bus X), load bus 1.0 at −20°. Right: generator buses 1.02 at 0° and 1.02 at 15° (bus Y), load bus 1.0 at −5°. Figure B: the two load buses joined by a short line carrying P1, Q1 and P2, Q2](fig:q-gate2007-q32)
 
 The bus voltage phase angular difference between generator bus X and generator bus Y after the interconnection is
-', solution_md = '**Idea used:** if no real and no reactive power flows in the joining line, its two end voltages are identical (same size and same
-angle). Each system has its own angle reference, so shift one system''s angles until the two load buses agree. Angle differences
-*inside* a system do not change.
+', solution_md = '**Answer: (A) $10^\circ$.**
 
-1. In the left system, X is ahead of its load bus by $10^\circ - (-20^\circ) = 30^\circ$.
-2. In the right system, Y is ahead of its load bus by $15^\circ - (-5^\circ) = 20^\circ$.
-3. After joining, both load buses are at the same angle, say $\theta$. So X is at $\theta + 30^\circ$ and Y at $\theta + 20^\circ$.
-4. Difference X − Y $= 30^\circ - 20^\circ = 10^\circ$.
+### The idea
+Nothing flows in the new line: so its two ends have the **same** angle. Within each system the differences stay.
 
-**Trap:** taking $10^\circ - 15^\circ = -5^\circ$ directly mixes two different references.
+### This question, step by step
+1. X is ahead of its load bus by 30°
+2. Y is ahead of its own by 20°
+3. The load buses are now equal: $30-20 = 10°$. Option **(A)**.
 
-**Answer: (A) $10^\circ$.**
+### Why not the others
+- $10-15 = -5°$ would be the great trap: two different zero points.
+- **(D)**, **(C)**, **(B)** no.
+
+```remember
+**Angles of separate systems cannot be compared until joined.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '32', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -52919,37 +53697,45 @@ Each column tells of one branch: it starts at the $+1$ and ends at the $-1$. Its
     VALUES (subj, tid, 'An isolated 50 Hz synchronous generator is rated at 15 MW which is also the maximum continuous power limit of its prime mover. It is equipped with a speed...', 'An isolated 50 Hz synchronous generator is rated at 15 MW which is also the maximum continuous power limit of its prime mover. It is equipped
 with a speed governor with 5% droop. Initially, the generator is feeding three loads of 4 MW each at 50 Hz. One of these loads is programmed to
 trip *permanently* if the frequency falls below 48 Hz. If an additional load of 3.5 MW is connected then the frequency will settle down to
-', '**Idea used:** the governor can hold the frequency only while the load is within the prime mover''s limit. Above the limit the frequency keeps
-falling until some load trips.
+', '**Answer: (C) 50.083 Hz.**
 
-1. Load after connection: $3 \times 4 + 3.5 = 15.5$ MW, more than the 15 MW limit. So the frequency keeps falling.
-2. Below 48 Hz one 4 MW load trips for good. Remaining load: $15.5 - 4 = 11.5$ MW.
-3. Droop: $5\%$ of 50 Hz $= 2.5$ Hz for 15 MW, so $\dfrac{2.5}{15} = \dfrac16$ Hz per MW.
-4. Compared with the start (12 MW at 50 Hz) the load is now lower by 0.5 MW, so the frequency is higher by $0.5 \times \dfrac16 = 0.083$ Hz.
-5. Final frequency: $50.083$ Hz.
+### The idea
+A turbine cannot give more than its limit. If the load is higher, the frequency falls and falls, until something trips. Only then does the droop line hold again.
 
-**Without a calculator:** the final load is less than the original 12 MW, so the frequency must end just above 50 Hz. A 0.5 MW change is small, so
-50.083 and not 50.583.
+### This question, step by step
+1. $12+3.5 = 15.5 > 15$: falls below 48: one 4 MW load trips
+2. Left: 11.5 MW: half a MW less than the 12 at 50 Hz
+3. Droop: 2.5 Hz for 15 MW: 0.167 Hz per MW: +0.083. Option **(C)**.
 
-**Answer: (C) 50.083 Hz.**
+### Why not the others
+- **(A) 49.417** as if it could carry 15.5. The great trap.
+- **(B)** wrong sign. **(D)** no.
+
+```remember
+**First: is there enough power? Then the droop.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q68', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An isolated 50 Hz synchronous generator is rated at 15 MW which is also the maximum continuous power limit of its prime mover. It is equipped with a speed...'), stem_md = 'An isolated 50 Hz synchronous generator is rated at 15 MW which is also the maximum continuous power limit of its prime mover. It is equipped
 with a speed governor with 5% droop. Initially, the generator is feeding three loads of 4 MW each at 50 Hz. One of these loads is programmed to
 trip *permanently* if the frequency falls below 48 Hz. If an additional load of 3.5 MW is connected then the frequency will settle down to
-', solution_md = '**Idea used:** the governor can hold the frequency only while the load is within the prime mover''s limit. Above the limit the frequency keeps
-falling until some load trips.
+', solution_md = '**Answer: (C) 50.083 Hz.**
 
-1. Load after connection: $3 \times 4 + 3.5 = 15.5$ MW, more than the 15 MW limit. So the frequency keeps falling.
-2. Below 48 Hz one 4 MW load trips for good. Remaining load: $15.5 - 4 = 11.5$ MW.
-3. Droop: $5\%$ of 50 Hz $= 2.5$ Hz for 15 MW, so $\dfrac{2.5}{15} = \dfrac16$ Hz per MW.
-4. Compared with the start (12 MW at 50 Hz) the load is now lower by 0.5 MW, so the frequency is higher by $0.5 \times \dfrac16 = 0.083$ Hz.
-5. Final frequency: $50.083$ Hz.
+### The idea
+A turbine cannot give more than its limit. If the load is higher, the frequency falls and falls, until something trips. Only then does the droop line hold again.
 
-**Without a calculator:** the final load is less than the original 12 MW, so the frequency must end just above 50 Hz. A 0.5 MW change is small, so
-50.083 and not 50.583.
+### This question, step by step
+1. $12+3.5 = 15.5 > 15$: falls below 48: one 4 MW load trips
+2. Left: 11.5 MW: half a MW less than the 12 at 50 Hz
+3. Droop: 2.5 Hz for 15 MW: 0.167 Hz per MW: +0.083. Option **(C)**.
 
-**Answer: (C) 50.083 Hz.**
+### Why not the others
+- **(A) 49.417** as if it could carry 15.5. The great trap.
+- **(B)** wrong sign. **(D)** no.
+
+```remember
+**First: is there enough power? Then the droop.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q68', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '68', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -53711,17 +54497,21 @@ and zero sequence impedance of $Z_0\ \Omega$.
 An ''a'' phase to ground fault with zero fault impedance occurs at the centre of the transmission line. Bus voltage
 at X and line current from X to F for the phase ''a'', are given by $V_a$ Volts and $I_a$ Amperes, respectively.
 Then, the impedance measured by the ground distance relay located at the terminal X of line XY will be given by
-', '**Idea used:** a distance relay measures the ratio of the voltage and current that reach it. It does not know
-the line impedances; it only sees $V$ and $I$.
+', '**Answer: (D) $V_a/I_a\ \Omega$.**
 
-1. The relay at X is fed the phase-a bus voltage $V_a$ and the phase-a line current $I_a$.
-2. So the impedance it measures is $Z = V_a / I_a$.
-3. Why not simply $Z_1/2$: for a ground fault the phase current also holds zero sequence current, and the line''s
-   zero sequence impedance $Z_0$ is different from $Z_1$. Also, both machines feed the fault, so current from Y
-   changes the voltage at F. A plain ratio $V_a/I_a$ equals $Z_1/2$ only after residual (zero sequence)
-   compensation, which the question does not mention.
+### The idea
+A relay knows no line data. It gets a voltage and a current and divides. That is all it measures.
 
-**Answer: (D).**
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(A) $Z_1/2$** what one would **like** it to show. The great trap: with an earth fault the zero-sequence drop disturbs, so it reads too much, unless the current is compensated.
+- **(B)**, **(C)** no.
+
+```remember
+**Right would be:** $\dfrac{V_a}{I_a+KI_0}$, with $K = \dfrac{Z_0-Z_1}{Z_1}$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A two machine power system is shown below. Transmission line XY has positive sequence impedance of $Z1\ \Omega$ and zero sequence impedance of $Z0\ \Omega$....'), stem_md = 'A two machine power system is shown below. Transmission line XY has positive sequence impedance of $Z_1\ \Omega$
@@ -53732,17 +54522,21 @@ and zero sequence impedance of $Z_0\ \Omega$.
 An ''a'' phase to ground fault with zero fault impedance occurs at the centre of the transmission line. Bus voltage
 at X and line current from X to F for the phase ''a'', are given by $V_a$ Volts and $I_a$ Amperes, respectively.
 Then, the impedance measured by the ground distance relay located at the terminal X of line XY will be given by
-', solution_md = '**Idea used:** a distance relay measures the ratio of the voltage and current that reach it. It does not know
-the line impedances; it only sees $V$ and $I$.
+', solution_md = '**Answer: (D) $V_a/I_a\ \Omega$.**
 
-1. The relay at X is fed the phase-a bus voltage $V_a$ and the phase-a line current $I_a$.
-2. So the impedance it measures is $Z = V_a / I_a$.
-3. Why not simply $Z_1/2$: for a ground fault the phase current also holds zero sequence current, and the line''s
-   zero sequence impedance $Z_0$ is different from $Z_1$. Also, both machines feed the fault, so current from Y
-   changes the voltage at F. A plain ratio $V_a/I_a$ equals $Z_1/2$ only after residual (zero sequence)
-   compensation, which the question does not mention.
+### The idea
+A relay knows no line data. It gets a voltage and a current and divides. That is all it measures.
 
-**Answer: (D).**
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(A) $Z_1/2$** what one would **like** it to show. The great trap: with an earth fault the zero-sequence drop disturbs, so it reads too much, unless the current is compensated.
+- **(B)**, **(C)** no.
+
+```remember
+**Right would be:** $\dfrac{V_a}{I_a+KI_0}$, with $K = \dfrac{Z_0-Z_1}{Z_1}$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '14', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -55478,37 +56272,39 @@ Air-gap power = what is left after the **stator** has taken its share: its coppe
     VALUES (subj, tid, 'Voltage phasors at the two terminals of a transmission line of length 70 km have a magnitude of 1.0 per unit but are 180 degrees out of phase. Assuming that...', 'Voltage phasors at the two terminals of a transmission line of length 70 km have a magnitude of 1.0 per unit but are 180 degrees out of
 phase. Assuming that the maximum load current in the line is 1/5th of minimum 3-phase fault current, which one of the following
 transmission line protection schemes will NOT pick up for this condition?
-', '**Idea used:** with the two ends at $+1$ and $-1$ pu, the voltage falls evenly along the line and is zero at the middle (the electrical
-centre). Each end feels as if there is a three phase short circuit at the middle of the line.
+', '**Answer: (D) segregated phase comparison.**
 
-1. **Mho relay, zone 1 (80%):** it sees an impedance of about 50% of the line. That is inside 80%, so it picks up.
-2. **Directional overcurrent:** it is set at $1.25 \times \frac{1}{5} = 0.25$ of the minimum fault current. The current now is as large as
-   a fault current, so it picks up.
-3. **Directional comparison:** each end sees a "fault" in front of it, inside the line. Both ends say "forward", so it picks up.
-4. **Segregated phase comparison:** it compares the phase of the current at the two ends, phase by phase. There is no real fault, so the
-   same current enters at one end and leaves at the other. This looks like a through current, so it does **not** pick up.
+### The idea
+Both ends opposite: the voltage is zero in the **middle** of the line. Each end thinks: short circuit in the middle. But there is none: the current goes in at one end and out at the other.
 
-**Remember:** schemes that compare the *currents* at the two ends (phase comparison, differential) are not fooled by a power swing.
+### This question
+Phase comparison looks just at that: in and out are alike: healthy. It stays quiet. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(A)** sees half the line''s impedance: trips. **(B)** 5 times the load current: trips. **(C)** both ends see forward: trips. The trap: *pilot* schemes sound equally clever.
+
+```remember
+**Compare currents of both ends: immune to power swings.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Voltage phasors at the two terminals of a transmission line of length 70 km have a magnitude of 1.0 per unit but are 180 degrees out of phase. Assuming that...'), stem_md = 'Voltage phasors at the two terminals of a transmission line of length 70 km have a magnitude of 1.0 per unit but are 180 degrees out of
 phase. Assuming that the maximum load current in the line is 1/5th of minimum 3-phase fault current, which one of the following
 transmission line protection schemes will NOT pick up for this condition?
-', solution_md = '**Idea used:** with the two ends at $+1$ and $-1$ pu, the voltage falls evenly along the line and is zero at the middle (the electrical
-centre). Each end feels as if there is a three phase short circuit at the middle of the line.
+', solution_md = '**Answer: (D) segregated phase comparison.**
 
-1. **Mho relay, zone 1 (80%):** it sees an impedance of about 50% of the line. That is inside 80%, so it picks up.
-2. **Directional overcurrent:** it is set at $1.25 \times \frac{1}{5} = 0.25$ of the minimum fault current. The current now is as large as
-   a fault current, so it picks up.
-3. **Directional comparison:** each end sees a "fault" in front of it, inside the line. Both ends say "forward", so it picks up.
-4. **Segregated phase comparison:** it compares the phase of the current at the two ends, phase by phase. There is no real fault, so the
-   same current enters at one end and leaves at the other. This looks like a through current, so it does **not** pick up.
+### The idea
+Both ends opposite: the voltage is zero in the **middle** of the line. Each end thinks: short circuit in the middle. But there is none: the current goes in at one end and out at the other.
 
-**Remember:** schemes that compare the *currents* at the two ends (phase comparison, differential) are not fooled by a power swing.
+### This question
+Phase comparison looks just at that: in and out are alike: healthy. It stays quiet. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(A)** sees half the line''s impedance: trips. **(B)** 5 times the load current: trips. **(C)** both ends see forward: trips. The trap: *pilot* schemes sound equally clever.
+
+```remember
+**Compare currents of both ends: immune to power swings.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '50', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -55645,18 +56441,22 @@ $C_1(P_{G1}) = P_{G1} + 0.055 \times P_{G1}^2$
 $C_2(P_{G2}) = 3P_{G2} + 0.03 \times P_{G2}^2$
 
 where $P_{G1}$ and $P_{G2}$ are the MW injections from generator G1 and G2 respectively. Then, the minimum cost dispatch will be
-', '**Idea used:** the cost is lowest when both generators have the same incremental cost $dC/dP$. If one were cheaper for the next MW, we
-would shift load to it.
+', '**Answer: (C) $P_{G1} = 100$ MW; $P_{G2} = 150$ MW.**
 
-1. $\dfrac{dC_1}{dP_{G1}} = 1 + 0.11P_{G1}$.
-2. $\dfrac{dC_2}{dP_{G2}} = 3 + 0.06P_{G2}$.
-3. Make them equal, with $P_{G2} = 250 - P_{G1}$: $1 + 0.11P_{G1} = 3 + 0.06(250 - P_{G1}) = 18 - 0.06P_{G1}$.
-4. $0.17P_{G1} = 17$, so $P_{G1} = 100$ MW.
-5. $P_{G2} = 250 - 100 = 150$ MW.
+### The idea
+Cheapest when the **next** MW costs the same at both. So set the slopes equal.
 
-**Without solving:** test the options. For (C): $1 + 11 = 12$ and $3 + 9 = 12$. Equal, so (C) is right.
+### This question, step by step
+1. $1+0.11P_1 = 3+0.06P_2$, $P_1+P_2 = 250$
+2. $0.17P_1 = 17$: 100 and 150. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)** G1 starts cheaper, so give it all. The great trap: it soon gets dear.
+- **(B)** exchanged. **(D)** no.
+
+```remember
+**Check: both 12 ✓.** Quick test for options.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A lossless power system has to serve a load of 250 MW. There are two generators (G1 and G2) in the system with cost curves $C1$ and $C2$ respectively...'), stem_md = 'A lossless power system has to serve a load of 250 MW. There are two generators (G1 and G2) in the system with cost curves $C_1$ and
@@ -55667,18 +56467,22 @@ $C_1(P_{G1}) = P_{G1} + 0.055 \times P_{G1}^2$
 $C_2(P_{G2}) = 3P_{G2} + 0.03 \times P_{G2}^2$
 
 where $P_{G1}$ and $P_{G2}$ are the MW injections from generator G1 and G2 respectively. Then, the minimum cost dispatch will be
-', solution_md = '**Idea used:** the cost is lowest when both generators have the same incremental cost $dC/dP$. If one were cheaper for the next MW, we
-would shift load to it.
+', solution_md = '**Answer: (C) $P_{G1} = 100$ MW; $P_{G2} = 150$ MW.**
 
-1. $\dfrac{dC_1}{dP_{G1}} = 1 + 0.11P_{G1}$.
-2. $\dfrac{dC_2}{dP_{G2}} = 3 + 0.06P_{G2}$.
-3. Make them equal, with $P_{G2} = 250 - P_{G1}$: $1 + 0.11P_{G1} = 3 + 0.06(250 - P_{G1}) = 18 - 0.06P_{G1}$.
-4. $0.17P_{G1} = 17$, so $P_{G1} = 100$ MW.
-5. $P_{G2} = 250 - 100 = 150$ MW.
+### The idea
+Cheapest when the **next** MW costs the same at both. So set the slopes equal.
 
-**Without solving:** test the options. For (C): $1 + 11 = 12$ and $3 + 9 = 12$. Equal, so (C) is right.
+### This question, step by step
+1. $1+0.11P_1 = 3+0.06P_2$, $P_1+P_2 = 250$
+2. $0.17P_1 = 17$: 100 and 150. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)** G1 starts cheaper, so give it all. The great trap: it soon gets dear.
+- **(B)** exchanged. **(D)** no.
+
+```remember
+**Check: both 12 ✓.** Quick test for options.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '52', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -55708,21 +56512,21 @@ would shift load to it.
 The synchronous generator transfers 1.0 per unit of power to the infinite bus. The critical clearing time of circuit breaker is
 0.28 s. If another identical synchronous generator is connected in parallel to the existing generator and each generator is scheduled to
 supply 0.5 per unit of power, then the critical clearing time of the circuit breaker will
-', '**Idea used:** during the fault the rotor speeds up because the turbine keeps pushing and little electrical power leaves. The critical
-clearing time depends on how hard each rotor is pushed ($P_m$) and on how heavy it is ($H$):
-$t_{cr} = \sqrt{\dfrac{2H(\delta_{cr} - \delta_0)}{\pi f_0 P_m}}$ (fault with zero electrical output).
+', '**Answer: (D) increase beyond 0.28 s.**
 
-1. Each machine now gives 0.5 pu instead of 1.0 pu. With the same $H$, the accelerating power is halved, so the rotor speeds up at half
-   the rate.
-2. Two machines in parallel have half the source reactance, so the starting angle $\delta_0$ is smaller and the peak of the power curve is
-   higher. There is more decelerating area, and $\delta_{cr}$ is larger.
-3. In the formula $P_m$ falls and $(\delta_{cr} - \delta_0)$ grows. Both make $t_{cr}$ longer.
+### The idea
+Each machine now carries only half: during the fault its rotor is pushed only half as hard. It also starts from a smaller angle. So it takes **longer** to run away.
 
-So the critical clearing time is more than 0.28 s.
+### This question
+Option **(D)**.
 
-**Remember:** lighter loading and more machines in parallel always help stability.
+### Why not the others
+- **(A)**, **(B)** more machines, more trouble. The great trap.
+- **(C)** no.
 
-**Answer: (D).**
+```remember
+**Less load per machine = more time.** $t_{cr}\propto\dfrac{1}{\sqrt{P_m}}$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A lossless single machine infinite bus power system is shown below: The synchronous generator transfers 1.0 per unit of power to the infinite bus. The...'), stem_md = 'A lossless single machine infinite bus power system is shown below:
@@ -55732,21 +56536,21 @@ So the critical clearing time is more than 0.28 s.
 The synchronous generator transfers 1.0 per unit of power to the infinite bus. The critical clearing time of circuit breaker is
 0.28 s. If another identical synchronous generator is connected in parallel to the existing generator and each generator is scheduled to
 supply 0.5 per unit of power, then the critical clearing time of the circuit breaker will
-', solution_md = '**Idea used:** during the fault the rotor speeds up because the turbine keeps pushing and little electrical power leaves. The critical
-clearing time depends on how hard each rotor is pushed ($P_m$) and on how heavy it is ($H$):
-$t_{cr} = \sqrt{\dfrac{2H(\delta_{cr} - \delta_0)}{\pi f_0 P_m}}$ (fault with zero electrical output).
+', solution_md = '**Answer: (D) increase beyond 0.28 s.**
 
-1. Each machine now gives 0.5 pu instead of 1.0 pu. With the same $H$, the accelerating power is halved, so the rotor speeds up at half
-   the rate.
-2. Two machines in parallel have half the source reactance, so the starting angle $\delta_0$ is smaller and the peak of the power curve is
-   higher. There is more decelerating area, and $\delta_{cr}$ is larger.
-3. In the formula $P_m$ falls and $(\delta_{cr} - \delta_0)$ grows. Both make $t_{cr}$ longer.
+### The idea
+Each machine now carries only half: during the fault its rotor is pushed only half as hard. It also starts from a smaller angle. So it takes **longer** to run away.
 
-So the critical clearing time is more than 0.28 s.
+### This question
+Option **(D)**.
 
-**Remember:** lighter loading and more machines in parallel always help stability.
+### Why not the others
+- **(A)**, **(B)** more machines, more trouble. The great trap.
+- **(C)** no.
 
-**Answer: (D).**
+```remember
+**Less load per machine = more time.** $t_{cr}\propto\dfrac{1}{\sqrt{P_m}}$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '53', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -55796,23 +56600,23 @@ impedances. The load current values indicated in the figure are in per unit.
 ![Source at the top bus. Branch e1 to the left bus with load 1 + j0, branch e2 to the right bus with load 5 + j0. Branch e3 from the left bus and e4 from the right bus meet at the bottom bus with load 2 + j0](fig:q-gate2008-q54)
 
 Distribution company''s policy requires radial system operation with minimum loss. This can be achieved by opening of the branch
-', '**Idea used:** the loss in each branch is $I^2R$. All branches are equal, so only compare the sum of $I^2$ after opening each branch.
+', '**Answer: (D) $e_4$.**
 
-| Open | $e_1$ | $e_2$ | $e_3$ | $e_4$ | Sum of $I^2$ |
-|---|---|---|---|---|---|
-| $e_1$ | 0 | 8 | 1 | 3 | 64 + 1 + 9 = 74 |
-| $e_2$ | 8 | 0 | 7 | 5 | 64 + 49 + 25 = 138 |
-| $e_3$ | 1 | 7 | 0 | 2 | 1 + 49 + 4 = 54 |
-| $e_4$ | 3 | 5 | 2 | 0 | 9 + 25 + 4 = 38 |
+### The idea
+Equal branches: only the squares of the currents count. Large currents weigh most.
 
-How the last row is found: with $e_4$ open, $e_3$ carries the bottom load (2), $e_1$ carries $1 + 2 = 3$ and $e_2$ carries only its own 5.
+### This question
+1. Open $e_1$: 64 + 1 + 9 = 74
+2. Open $e_2$: 138
+3. Open $e_3$: 1 + 49 + 4 = 54
+4. Open $e_4$: 9 + 25 + 4 = 38: least. Option **(D)**.
 
-The smallest is 38, with $e_4$ open.
+### Why not the others
+**(C)** the great trap: it carries little when open, but then $e_2$ has 7.
 
-**Without a table:** squares punish big currents, so share the load as evenly as possible between $e_1$ and $e_2$. The best split of the
-total 8 is 3 and 5, which needs the middle load on the lightly loaded left side.
-
-**Answer: (D) $e_4$.**
+```remember
+**Share the load as evenly as possible: 3 and 5 instead of 1 and 7.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Single line diagram of a 4-bus single source distribution system is shown below. Branches $e1$, $e2$, $e3$ and $e4$ have equal impedances. The load current...'), stem_md = 'Single line diagram of a 4-bus single source distribution system is shown below. Branches $e_1$, $e_2$, $e_3$ and $e_4$ have equal
@@ -55821,23 +56625,23 @@ impedances. The load current values indicated in the figure are in per unit.
 ![Source at the top bus. Branch e1 to the left bus with load 1 + j0, branch e2 to the right bus with load 5 + j0. Branch e3 from the left bus and e4 from the right bus meet at the bottom bus with load 2 + j0](fig:q-gate2008-q54)
 
 Distribution company''s policy requires radial system operation with minimum loss. This can be achieved by opening of the branch
-', solution_md = '**Idea used:** the loss in each branch is $I^2R$. All branches are equal, so only compare the sum of $I^2$ after opening each branch.
+', solution_md = '**Answer: (D) $e_4$.**
 
-| Open | $e_1$ | $e_2$ | $e_3$ | $e_4$ | Sum of $I^2$ |
-|---|---|---|---|---|---|
-| $e_1$ | 0 | 8 | 1 | 3 | 64 + 1 + 9 = 74 |
-| $e_2$ | 8 | 0 | 7 | 5 | 64 + 49 + 25 = 138 |
-| $e_3$ | 1 | 7 | 0 | 2 | 1 + 49 + 4 = 54 |
-| $e_4$ | 3 | 5 | 2 | 0 | 9 + 25 + 4 = 38 |
+### The idea
+Equal branches: only the squares of the currents count. Large currents weigh most.
 
-How the last row is found: with $e_4$ open, $e_3$ carries the bottom load (2), $e_1$ carries $1 + 2 = 3$ and $e_2$ carries only its own 5.
+### This question
+1. Open $e_1$: 64 + 1 + 9 = 74
+2. Open $e_2$: 138
+3. Open $e_3$: 1 + 49 + 4 = 54
+4. Open $e_4$: 9 + 25 + 4 = 38: least. Option **(D)**.
 
-The smallest is 38, with $e_4$ open.
+### Why not the others
+**(C)** the great trap: it carries little when open, but then $e_2$ has 7.
 
-**Without a table:** squares punish big currents, so share the load as evenly as possible between $e_1$ and $e_2$. The best split of the
-total 8 is 3 and 5, which needs the middle load on the lightly loaded left side.
-
-**Answer: (D) $e_4$.**
+```remember
+**Share the load as evenly as possible: 3 and 5 instead of 1 and 7.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '54', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -56327,18 +57131,23 @@ initial value. Assume that the negative sequence impedances are equal to positiv
 are three times positive sequence impedances.
 
 The instant ($t_0$) of the fault will be
-', '**Idea used:** the current cannot jump at the moment of the fault. The dc offset is whatever is needed to cancel the ac part at $t_0$.
+', '**Answer: (A) 4.682 ms.**
 
-1. The ac part of the fault current: $i_{ac} = I_m\cos(\omega t - \theta)$, where $\theta$ is the angle of the impedance.
-2. $\theta = \tan^{-1}\dfrac{0.04}{0.004} = \tan^{-1}10 = 84.29^\circ$.
-3. The load current before the fault is zero (the two source voltages are equal). So the dc part at $t_0$ is
-   $-I_m\cos(\omega t_0 - \theta)$.
-4. It is negative and largest when $\cos(\omega t_0 - \theta) = 1$, so $\omega t_0 = \theta = 84.29^\circ$.
-5. One cycle ($360^\circ$) takes 20 ms: $t_0 = \dfrac{84.29}{360} \times 20 = 4.683$ ms.
+### The idea
+A current through a coil cannot jump. If the steady wave wants to start at its **top**, a DC part of the same size downwards must make up for it.
 
-**Without a calculator:** $84^\circ$ is a little less than $90^\circ$, and $90^\circ$ is 5 ms. So the answer is just under 5 ms.
+### This question, step by step
+1. The current lags by $\tan^{-1}10 = 84.3°$
+2. Negative DC largest: steady part at its positive top: $\omega t_0 = 84.3°$
+3. $\dfrac{84.3}{360}\cdot20 = 4.68$ ms. Option **(A)**.
 
-**Answer: (A) 4.682 ms.**
+### Why not the others
+- 14.68 ms (half a cycle later): positive offset: **(C)**, the great trap.
+- **(B)**, **(D)** no offset.
+
+```remember
+**DC part = minus the steady value at the first moment.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q71', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Common data for Questions 71, 72 and 73. Consider a power system shown below: Given that: $V{s1} = V{s2} = 1.0 + j0.0$ pu. The positive sequence impedances...'), stem_md = '**Common data for Questions 71, 72 and 73.** Consider a power system shown below:
@@ -56355,18 +57164,23 @@ initial value. Assume that the negative sequence impedances are equal to positiv
 are three times positive sequence impedances.
 
 The instant ($t_0$) of the fault will be
-', solution_md = '**Idea used:** the current cannot jump at the moment of the fault. The dc offset is whatever is needed to cancel the ac part at $t_0$.
+', solution_md = '**Answer: (A) 4.682 ms.**
 
-1. The ac part of the fault current: $i_{ac} = I_m\cos(\omega t - \theta)$, where $\theta$ is the angle of the impedance.
-2. $\theta = \tan^{-1}\dfrac{0.04}{0.004} = \tan^{-1}10 = 84.29^\circ$.
-3. The load current before the fault is zero (the two source voltages are equal). So the dc part at $t_0$ is
-   $-I_m\cos(\omega t_0 - \theta)$.
-4. It is negative and largest when $\cos(\omega t_0 - \theta) = 1$, so $\omega t_0 = \theta = 84.29^\circ$.
-5. One cycle ($360^\circ$) takes 20 ms: $t_0 = \dfrac{84.29}{360} \times 20 = 4.683$ ms.
+### The idea
+A current through a coil cannot jump. If the steady wave wants to start at its **top**, a DC part of the same size downwards must make up for it.
 
-**Without a calculator:** $84^\circ$ is a little less than $90^\circ$, and $90^\circ$ is 5 ms. So the answer is just under 5 ms.
+### This question, step by step
+1. The current lags by $\tan^{-1}10 = 84.3°$
+2. Negative DC largest: steady part at its positive top: $\omega t_0 = 84.3°$
+3. $\dfrac{84.3}{360}\cdot20 = 4.68$ ms. Option **(A)**.
 
-**Answer: (A) 4.682 ms.**
+### Why not the others
+- 14.68 ms (half a cycle later): positive offset: **(C)**, the great trap.
+- **(B)**, **(D)** no offset.
+
+```remember
+**DC part = minus the steady value at the first moment.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q71', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '71', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -56440,18 +57254,21 @@ A symmetrical three phase fault occurs at centre of the line, i.e. point ''F''. 
 ''F'' equals $0.004 + j0.04$ pu.
 
 The rms value of the ac component of fault current ($I_X$) will be
-', '**Idea used:** for a balanced fault use the positive sequence circuit only. $I_X$ comes from source $S_1$ alone.
+', '**Answer: (A) 3.59 kA.**
 
-1. Magnitude of the impedance: $\sqrt{0.004^2 + 0.04^2} = 0.0402$ pu.
-2. Fault current from side X: $I_X = \dfrac{1}{0.0402} = 24.88$ pu.
-3. Base current: $\dfrac{100 \times 10^6}{\sqrt3 \times 400 \times 10^3} = 144.3$ A.
-4. $I_X = 24.88 \times 144.3 = 3590$ A $= 3.59$ kA.
+### The idea
+$I_X$ is only what comes from the **left** source. Voltage over the impedance on that side.
 
-**Traps:** (C) 7.18 kA is the total fault current $I_F$ from both sides. (B) 5.07 kA is the peak value, not the rms.
+### This question
+$\dfrac{1}{0.0402} = 24.9$ pu; base $\dfrac{100}{\sqrt3\cdot400} = 144$ A: 3.59 kA. Option **(A)**.
 
-**Without a calculator:** about $25 \times 144 = 3600$ A.
+### Why not the others
+- **(C) 7.18** both sides together. **(B) 5.07** the peak. The great traps.
+- **(D)** both.
 
-**Answer: (A) 3.59 kA.**
+```remember
+**Read which arrow is asked: I_X or I_F.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q72', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Common data for Questions 71, 72 and 73. Consider a power system shown below: Given that: $V{s1} = V{s2} = 1.0 + j0.0$ pu. The positive sequence impedances...'), stem_md = '**Common data for Questions 71, 72 and 73.** Consider a power system shown below:
@@ -56465,18 +57282,21 @@ A symmetrical three phase fault occurs at centre of the line, i.e. point ''F''. 
 ''F'' equals $0.004 + j0.04$ pu.
 
 The rms value of the ac component of fault current ($I_X$) will be
-', solution_md = '**Idea used:** for a balanced fault use the positive sequence circuit only. $I_X$ comes from source $S_1$ alone.
+', solution_md = '**Answer: (A) 3.59 kA.**
 
-1. Magnitude of the impedance: $\sqrt{0.004^2 + 0.04^2} = 0.0402$ pu.
-2. Fault current from side X: $I_X = \dfrac{1}{0.0402} = 24.88$ pu.
-3. Base current: $\dfrac{100 \times 10^6}{\sqrt3 \times 400 \times 10^3} = 144.3$ A.
-4. $I_X = 24.88 \times 144.3 = 3590$ A $= 3.59$ kA.
+### The idea
+$I_X$ is only what comes from the **left** source. Voltage over the impedance on that side.
 
-**Traps:** (C) 7.18 kA is the total fault current $I_F$ from both sides. (B) 5.07 kA is the peak value, not the rms.
+### This question
+$\dfrac{1}{0.0402} = 24.9$ pu; base $\dfrac{100}{\sqrt3\cdot400} = 144$ A: 3.59 kA. Option **(A)**.
 
-**Without a calculator:** about $25 \times 144 = 3600$ A.
+### Why not the others
+- **(C) 7.18** both sides together. **(B) 5.07** the peak. The great traps.
+- **(D)** both.
 
-**Answer: (A) 3.59 kA.**
+```remember
+**Read which arrow is asked: I_X or I_F.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q72', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '72', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -56550,18 +57370,23 @@ sequence impedances.
 
 Instead of the three phase fault, if a single line to ground fault occurs on phase ''a'' at point ''F'' with zero fault impedance, then the
 rms value of the ac component of fault current ($I_X$) for phase ''a'' will be
-', '**Idea used:** for a line to ground fault the three sequence networks are in series: $I_F = \dfrac{3V}{Z_1 + Z_2 + Z_0}$.
+', '**Answer: (C) 14.93 pu.**
 
-1. Impedance from one source to F: 0.0402 pu (magnitude of $0.004 + j0.04$).
-2. The two sides are equal and in parallel at F: $Z_1 = \dfrac{0.0402}{2} = 0.0201$ pu.
-3. $Z_2 = Z_1 = 0.0201$ pu, and $Z_0 = 3Z_1 = 0.0603$ pu. All have the same angle, so magnitudes can be added.
-4. Sum: $0.0201 + 0.0201 + 0.0603 = 0.1005$ pu.
-5. Total fault current: $I_F = \dfrac{3}{0.1005} = 29.85$ pu.
-6. The two sides are identical in all three networks, so half comes from side X: $I_X = \dfrac{29.85}{2} = 14.93$ pu.
+### The idea
+Now all three networks in a row, each with two equal sides in parallel. At the end half comes from each side.
 
-**Trap:** (D) 29.85 pu is the total current $I_F$, not $I_X$.
+### This question, step by step
+1. $Z_1 = Z_2 = 0.0201$, $Z_0 = 0.0603$: sum 0.1005
+2. $I_F = \dfrac{3}{0.1005} = 29.85$
+3. Half: 14.93. Option **(C)**.
 
-**Answer: (C) 14.93 pu.**
+### Why not the others
+- **(D) 29.85** the whole. The great trap.
+- **(A)** one sequence of one side. **(B)** no.
+
+```remember
+**The network is a mirror about F: always half and half.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q73', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Common data for Questions 71, 72 and 73. Consider a power system shown below: Given that: $V{s1} = V{s2} = 1.0 + j0.0$ pu. The positive sequence impedances...'), stem_md = '**Common data for Questions 71, 72 and 73.** Consider a power system shown below:
@@ -56575,18 +57400,23 @@ sequence impedances.
 
 Instead of the three phase fault, if a single line to ground fault occurs on phase ''a'' at point ''F'' with zero fault impedance, then the
 rms value of the ac component of fault current ($I_X$) for phase ''a'' will be
-', solution_md = '**Idea used:** for a line to ground fault the three sequence networks are in series: $I_F = \dfrac{3V}{Z_1 + Z_2 + Z_0}$.
+', solution_md = '**Answer: (C) 14.93 pu.**
 
-1. Impedance from one source to F: 0.0402 pu (magnitude of $0.004 + j0.04$).
-2. The two sides are equal and in parallel at F: $Z_1 = \dfrac{0.0402}{2} = 0.0201$ pu.
-3. $Z_2 = Z_1 = 0.0201$ pu, and $Z_0 = 3Z_1 = 0.0603$ pu. All have the same angle, so magnitudes can be added.
-4. Sum: $0.0201 + 0.0201 + 0.0603 = 0.1005$ pu.
-5. Total fault current: $I_F = \dfrac{3}{0.1005} = 29.85$ pu.
-6. The two sides are identical in all three networks, so half comes from side X: $I_X = \dfrac{29.85}{2} = 14.93$ pu.
+### The idea
+Now all three networks in a row, each with two equal sides in parallel. At the end half comes from each side.
 
-**Trap:** (D) 29.85 pu is the total current $I_F$, not $I_X$.
+### This question, step by step
+1. $Z_1 = Z_2 = 0.0201$, $Z_0 = 0.0603$: sum 0.1005
+2. $I_F = \dfrac{3}{0.1005} = 29.85$
+3. Half: 14.93. Option **(C)**.
 
-**Answer: (C) 14.93 pu.**
+### Why not the others
+- **(D) 29.85** the whole. The great trap.
+- **(A)** one sequence of one side. **(B)** no.
+
+```remember
+**The network is a mirror about F: always half and half.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q73', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '73', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -58344,14 +59174,21 @@ Power factor: shunt capacitor. Ripple: series reactor, for a coil dislikes chang
 | a. Short Line | 1. Ohm Relay |
 | b. Medium Line | 2. Reactance Relay |
 | c. Long Line | 3. Mho Relay |
-', '**Idea used:** two things can fool a distance relay: arc resistance (it matters on short lines) and power swings (they matter on long lines).
+', '**Answer: (A) a→2, b→1, c→3.**
 
-1. **Short line:** the line impedance is small, so the arc resistance is a large part of what the relay sees. A **reactance relay** ignores
-   resistance: a→2.
-2. **Long line:** power swings are common. The **mho relay** covers the smallest area on the R-X diagram, so a swing is least likely to enter it: c→3.
-3. **Medium line:** the simple impedance type (ohm relay) is good enough: b→1.
+### The idea
+**Short line:** the arc''s resistance would disturb: take a relay that sees only reactance. **Long line:** power swings would disturb: take the one with the smallest area: mho. **Middle:** impedance relay.
 
-**Answer: (A).**
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(D)**, **(C)** put the ohm relay on the short line. The great trap.
+- **(B)** mho on the short: the arc pushes the point out of its circle.
+
+```remember
+**Short: reactance. Long: mho.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2009-q30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Match the items in List-I with the items in List-II and select the correct answer using the codes given below the lists. | List I: Type of transmission line...'), stem_md = 'Match the items in List-I with the items in List-II and select the correct answer using the codes given below the lists.
@@ -58361,14 +59198,21 @@ Power factor: shunt capacitor. Ripple: series reactor, for a coil dislikes chang
 | a. Short Line | 1. Ohm Relay |
 | b. Medium Line | 2. Reactance Relay |
 | c. Long Line | 3. Mho Relay |
-', solution_md = '**Idea used:** two things can fool a distance relay: arc resistance (it matters on short lines) and power swings (they matter on long lines).
+', solution_md = '**Answer: (A) a→2, b→1, c→3.**
 
-1. **Short line:** the line impedance is small, so the arc resistance is a large part of what the relay sees. A **reactance relay** ignores
-   resistance: a→2.
-2. **Long line:** power swings are common. The **mho relay** covers the smallest area on the R-X diagram, so a swing is least likely to enter it: c→3.
-3. **Medium line:** the simple impedance type (ohm relay) is good enough: b→1.
+### The idea
+**Short line:** the arc''s resistance would disturb: take a relay that sees only reactance. **Long line:** power swings would disturb: take the one with the smallest area: mho. **Middle:** impedance relay.
 
-**Answer: (A).**
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(D)**, **(C)** put the ohm relay on the short line. The great trap.
+- **(B)** mho on the short: the arc pushes the point out of its circle.
+
+```remember
+**Short: reactance. Long: mho.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2009-q30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '30', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -58400,14 +59244,21 @@ Power factor: shunt capacitor. Ripple: series reactor, for a coil dislikes chang
 | Generator-3 | 100 | 40 | 0.03 |
 
 In the event of increased load power demand, which of the following will happen?
-', '**Idea used:** all generators see the same drop in frequency. Each picks up load $\Delta P = -\dfrac{\Delta f}{R}$. So a **smaller** regulation R means a
-**larger** share. Efficiency plays no part.
+', '**Answer: (C) Generator-1 will share more power compared to Generator-2.**
 
-1. Shares are in the ratio $\dfrac{1}{0.02} : \dfrac{1}{0.04} : \dfrac{1}{0.03} = 50 : 25 : 33.3$.
-2. So Generator-1 takes the most, then Generator-3, then Generator-2.
-3. Only statement (C), Generator-1 more than Generator-2, agrees.
+### The idea
+All see the same fall of frequency. The one with the **smallest** droop reacts most.
 
-**Answer: (C).**
+### This question
+0.02, 0.04, 0.03: order 1, 3, 2. So 1 more than 2: option **(C)**.
+
+### Why not the others
+- **(B)** 3 has the best efficiency. The great trap: the governor does not know it.
+- **(D)** 2 takes least. **(A)** only with equal droop.
+
+```remember
+**Share ∝ 1 ÷ droop.** Economy comes later, by dispatch.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2009-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Three generators are feeding a load of 100 MW. The details of the generators are | | Rating (MW) | Efficiency (%) | Regulation (p.u.) on 100 MVA base |...'), stem_md = 'Three generators are feeding a load of 100 MW. The details of the generators are
@@ -58419,14 +59270,21 @@ In the event of increased load power demand, which of the following will happen?
 | Generator-3 | 100 | 40 | 0.03 |
 
 In the event of increased load power demand, which of the following will happen?
-', solution_md = '**Idea used:** all generators see the same drop in frequency. Each picks up load $\Delta P = -\dfrac{\Delta f}{R}$. So a **smaller** regulation R means a
-**larger** share. Efficiency plays no part.
+', solution_md = '**Answer: (C) Generator-1 will share more power compared to Generator-2.**
 
-1. Shares are in the ratio $\dfrac{1}{0.02} : \dfrac{1}{0.04} : \dfrac{1}{0.03} = 50 : 25 : 33.3$.
-2. So Generator-1 takes the most, then Generator-3, then Generator-2.
-3. Only statement (C), Generator-1 more than Generator-2, agrees.
+### The idea
+All see the same fall of frequency. The one with the **smallest** droop reacts most.
 
-**Answer: (C).**
+### This question
+0.02, 0.04, 0.03: order 1, 3, 2. So 1 more than 2: option **(C)**.
+
+### Why not the others
+- **(B)** 3 has the best efficiency. The great trap: the governor does not know it.
+- **(D)** 2 takes least. **(A)** only with equal droop.
+
+```remember
+**Share ∝ 1 ÷ droop.** Economy comes later, by dispatch.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2009-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '31', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -62782,18 +63640,21 @@ equation (i): $10x_2\sin x_1 - 0.8 = 0$
 equation (ii): $10x_2^2 - 10x_2\cos x_1 - 0.6 = 0$
 
 Assuming the initial values $x_1 = 0.0$ and $x_2 = 1.0$, the Jacobian matrix is
-', '**Idea used:** the Jacobian holds the slopes: row = equation, column = variable. Differentiate each equation with respect to $x_1$ and $x_2$, then put the starting values.
+', '**Answer: (B) $\begin{bmatrix} 10 & 0 \\ 0 & 10 \end{bmatrix}$.**
 
-1. $\dfrac{\partial f_1}{\partial x_1} = 10x_2\cos x_1 = 10 \times 1 \times 1 = 10$.
-2. $\dfrac{\partial f_1}{\partial x_2} = 10\sin x_1 = 10 \times 0 = 0$.
-3. $\dfrac{\partial f_2}{\partial x_1} = 10x_2\sin x_1 = 0$.
-4. $\dfrac{\partial f_2}{\partial x_2} = 20x_2 - 10\cos x_1 = 20 - 10 = 10$.
+### The idea
+Jacobian: how fast does each equation change with each unknown? Row = equation, column = unknown.
 
-$J = \begin{bmatrix} 10 & 0 \\ 0 & 10 \end{bmatrix}$
+### This question, step by step
+1. Row 1: $10x_2\cos x_1 = 10$; $10\sin x_1 = 0$
+2. Row 2: $10x_2\sin x_1 = 0$; $20x_2-10\cos x_1 = 10$. Option **(B)**.
 
-**Shortcut:** the constants −0.8 and −0.6 vanish on differentiating, so (A) and (C), which contain them, are out at once.
+### Why not the others
+**(A)**, **(C)** put the constants 0.8 and 0.6 in. The great trap: constants vanish. **(D)** no.
 
-**Answer: (B).**
+```remember
+**First differentiate, then put in the start values.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Solution of the variables $x1$ and $x2$ for the following equations is to be obtained by employing the Newton-Raphson iterative method. equation (i):...'), stem_md = 'Solution of the variables $x_1$ and $x_2$ for the following equations is to be obtained by employing the Newton-Raphson iterative method.
@@ -62803,18 +63664,21 @@ equation (i): $10x_2\sin x_1 - 0.8 = 0$
 equation (ii): $10x_2^2 - 10x_2\cos x_1 - 0.6 = 0$
 
 Assuming the initial values $x_1 = 0.0$ and $x_2 = 1.0$, the Jacobian matrix is
-', solution_md = '**Idea used:** the Jacobian holds the slopes: row = equation, column = variable. Differentiate each equation with respect to $x_1$ and $x_2$, then put the starting values.
+', solution_md = '**Answer: (B) $\begin{bmatrix} 10 & 0 \\ 0 & 10 \end{bmatrix}$.**
 
-1. $\dfrac{\partial f_1}{\partial x_1} = 10x_2\cos x_1 = 10 \times 1 \times 1 = 10$.
-2. $\dfrac{\partial f_1}{\partial x_2} = 10\sin x_1 = 10 \times 0 = 0$.
-3. $\dfrac{\partial f_2}{\partial x_1} = 10x_2\sin x_1 = 0$.
-4. $\dfrac{\partial f_2}{\partial x_2} = 20x_2 - 10\cos x_1 = 20 - 10 = 10$.
+### The idea
+Jacobian: how fast does each equation change with each unknown? Row = equation, column = unknown.
 
-$J = \begin{bmatrix} 10 & 0 \\ 0 & 10 \end{bmatrix}$
+### This question, step by step
+1. Row 1: $10x_2\cos x_1 = 10$; $10\sin x_1 = 0$
+2. Row 2: $10x_2\sin x_1 = 0$; $20x_2-10\cos x_1 = 10$. Option **(B)**.
 
-**Shortcut:** the constants −0.8 and −0.6 vanish on differentiating, so (A) and (C), which contain them, are out at once.
+### Why not the others
+**(A)**, **(C)** put the constants 0.8 and 0.6 in. The great trap: constants vanish. **(D)** no.
 
-**Answer: (B).**
+```remember
+**First differentiate, then put in the start values.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '26', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -63021,40 +63885,42 @@ Weaker field: for the same torque **more** current. And at the same speed **less
 cost characteristics. The *minimum loss generation schedule* for supplying the 120 MW load is
 
 ![G1 on the left, 25 km line to the load bus of 120 MW, then a 75 km line to a bus with generators G2 and G3](fig:q-gate2011-q32)
-', '**Idea used:** line loss is $I^2R$. The resistance goes with the length, and at the same voltage the current goes with the power. So compare
-$25 \times P_1^2 + 75 \times (P_2 + P_3)^2$.
+', '**Answer: (A) P1 = 80 MW + losses; P2 = 20 MW; P3 = 20 MW.**
 
-1. Divide by 25: compare $P_1^2 + 3(P_2 + P_3)^2$.
-2. (A): $80^2 + 3 \times 40^2 = 6400 + 4800 = 11200$.
-3. (B): $60^2 + 3 \times 60^2 = 3600 + 10800 = 14400$.
-4. (C): $40^2 + 3 \times 80^2 = 1600 + 19200 = 20800$.
-5. (D): $30^2 + 3 \times 90^2 = 900 + 24300 = 25200$.
+### The idea
+Asked is the **least loss**, not the least cost. The near station (25 km) should give more than the far one (75 km): three times as much.
 
-The smallest is (A).
+### This question
+Loss $25P^2+75(120-P)^2$ is least at $P = 90$. Nearest option: 80 / 40. Option **(A)**.
 
-**Without numbers:** send most of the power over the short line. The near station G1 should give the largest share, and it should also supply the losses.
+### Why not the others
+- **(C)** equal machines, so equal shares. The great trap: that is the least **cost** without losses.
+- **(B)**, **(D)** more from afar.
 
-**Answer: (A).**
+```remember
+**Least loss: shares opposite to the resistances.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A load center of 120 MW derives power from two power stations connected by 220 kV transmission lines of 25 km and 75 km as shown in the figure below. The...'), stem_md = 'A load center of 120 MW derives power from two power stations connected by 220 kV transmission lines of 25 km and 75 km as shown in the figure below. The three generators G1, G2 and G3 are of 100 MW capacity each and have identical fuel
 cost characteristics. The *minimum loss generation schedule* for supplying the 120 MW load is
 
 ![G1 on the left, 25 km line to the load bus of 120 MW, then a 75 km line to a bus with generators G2 and G3](fig:q-gate2011-q32)
-', solution_md = '**Idea used:** line loss is $I^2R$. The resistance goes with the length, and at the same voltage the current goes with the power. So compare
-$25 \times P_1^2 + 75 \times (P_2 + P_3)^2$.
+', solution_md = '**Answer: (A) P1 = 80 MW + losses; P2 = 20 MW; P3 = 20 MW.**
 
-1. Divide by 25: compare $P_1^2 + 3(P_2 + P_3)^2$.
-2. (A): $80^2 + 3 \times 40^2 = 6400 + 4800 = 11200$.
-3. (B): $60^2 + 3 \times 60^2 = 3600 + 10800 = 14400$.
-4. (C): $40^2 + 3 \times 80^2 = 1600 + 19200 = 20800$.
-5. (D): $30^2 + 3 \times 90^2 = 900 + 24300 = 25200$.
+### The idea
+Asked is the **least loss**, not the least cost. The near station (25 km) should give more than the far one (75 km): three times as much.
 
-The smallest is (A).
+### This question
+Loss $25P^2+75(120-P)^2$ is least at $P = 90$. Nearest option: 80 / 40. Option **(A)**.
 
-**Without numbers:** send most of the power over the short line. The near station G1 should give the largest share, and it should also supply the losses.
+### Why not the others
+- **(C)** equal machines, so equal shares. The great trap: that is the least **cost** without losses.
+- **(B)**, **(D)** more from afar.
 
-**Answer: (A).**
+```remember
+**Least loss: shares opposite to the resistances.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '32', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -64306,16 +65172,22 @@ G2 = 100 MVA, 15 kV, positive sequence reactance X = 10% on its own base
 $L_1$ and $L_2$ = 10 km, positive sequence reactance X = 0.225 Ω/km
 
 In the above system, the three-phase fault MVA at the bus 3 is
-', '**Idea used:** fault MVA $= \dfrac{\text{base MVA}}{X_{th}\ \text{(pu)}}$, where $X_{th}$ is the reactance seen from the faulted bus.
+', '**Answer: (D) 181.82 MVA.**
 
-1. On a 100 MVA base: G1 $= 0.25 \times \dfrac{100}{250} = 0.1$, G2 $= 0.1$, each line $= \dfrac{2.25}{15^2/100} = 1.0$.
-2. From bus 3 to the left: $0.1 + 1.0 = 1.1$. To the right: also 1.1.
-3. The two sides are in parallel: $X_{th} = \dfrac{1.1}{2} = 0.55$ pu.
-4. Fault MVA: $\dfrac{100}{0.55} = 181.82$ MVA.
+### The idea
+Look from the fault into the network: two ways to a source, both 1.1 pu, side by side.
 
-**Without a calculator:** each side alone gives $100/1.1 \approx 91$ MVA, two sides give about 182 MVA.
+### This question, step by step
+1. $0.1+1.0 = 1.1$ on each side
+2. Together 0.55; $\dfrac{100}{0.55} = 181.8$. Option **(D)**.
 
-**Answer: (D) 181.82 MVA.**
+### Why not the others
+- 90.9 (one side only) would be the trap; **(B)**, **(A)** near.
+- **(C)** no.
+
+```remember
+**The lines rule, not the big machines:** ten times the reactance.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 52 and 53: Two generator units G1 and G2 are connected by 15 kV line with a bus at the mid-point as shown below. G1 =...'), stem_md = '**Statement for Linked Answer Questions 52 and 53:** Two generator units G1 and G2 are connected by 15 kV line with a bus at the mid-point as shown below.
@@ -64329,16 +65201,22 @@ G2 = 100 MVA, 15 kV, positive sequence reactance X = 10% on its own base
 $L_1$ and $L_2$ = 10 km, positive sequence reactance X = 0.225 Ω/km
 
 In the above system, the three-phase fault MVA at the bus 3 is
-', solution_md = '**Idea used:** fault MVA $= \dfrac{\text{base MVA}}{X_{th}\ \text{(pu)}}$, where $X_{th}$ is the reactance seen from the faulted bus.
+', solution_md = '**Answer: (D) 181.82 MVA.**
 
-1. On a 100 MVA base: G1 $= 0.25 \times \dfrac{100}{250} = 0.1$, G2 $= 0.1$, each line $= \dfrac{2.25}{15^2/100} = 1.0$.
-2. From bus 3 to the left: $0.1 + 1.0 = 1.1$. To the right: also 1.1.
-3. The two sides are in parallel: $X_{th} = \dfrac{1.1}{2} = 0.55$ pu.
-4. Fault MVA: $\dfrac{100}{0.55} = 181.82$ MVA.
+### The idea
+Look from the fault into the network: two ways to a source, both 1.1 pu, side by side.
 
-**Without a calculator:** each side alone gives $100/1.1 \approx 91$ MVA, two sides give about 182 MVA.
+### This question, step by step
+1. $0.1+1.0 = 1.1$ on each side
+2. Together 0.55; $\dfrac{100}{0.55} = 181.8$. Option **(D)**.
 
-**Answer: (D) 181.82 MVA.**
+### Why not the others
+- 90.9 (one side only) would be the trap; **(B)**, **(A)** near.
+- **(C)** no.
+
+```remember
+**The lines rule, not the big machines:** ten times the reactance.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '53', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -65534,38 +66412,42 @@ $y[1] = h[0]g[1]+h[1]g[0]$: **the indices always add to 1.**
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A cylindrical rotor generator delivers 0.5 pu power in the steady-state to an infinite bus through a transmission line of reactance 0.5 pu. The generator...', 'A cylindrical rotor generator delivers 0.5 pu power in the steady-state to an infinite bus through a transmission line of reactance 0.5 pu. The generator no-load voltage is 1.5 pu and the infinite bus voltage is 1 pu. The inertia constant of the
 generator is 5 MW-s/MVA and the generator reactance is 1 pu. The critical clearing angle, in degrees, for a three-phase dead short circuit fault at the generator terminal is
-', '**Idea used:** equal area. During a dead short at the terminals no power goes out. After the fault is cleared the old curve comes back. Then
-$\cos\delta_c = (\pi - 2\delta_0)\sin\delta_0 - \cos\delta_0$.
+', '**Answer: (D) 79.6.**
 
-1. Total reactance: $1 + 0.5 = 1.5$ pu. $P_{max} = \dfrac{1.5 \times 1}{1.5} = 1$ pu.
-2. Starting angle: $\sin\delta_0 = \dfrac{0.5}{1} = 0.5$, so $\delta_0 = 30^\circ$.
-3. $\pi - 2\delta_0 = 180^\circ - 60^\circ = 120^\circ = 2.094$ rad.
-4. $\cos\delta_c = 2.094 \times 0.5 - 0.866 = 1.047 - 0.866 = 0.181$.
-5. $\delta_c = 79.6^\circ$.
+### The idea
+Dead short: nothing goes out. After clearing the old curve is back. The critical angle is where both areas just balance.
 
-**Without a calculator:** $\cos 80^\circ \approx 0.17$. So the angle is just below 80°: only (D) fits.
+### This question, step by step
+1. $P_{max} = \dfrac{1.5}{1.5} = 1$; $\sin\delta_0 = 0.5$: 30°, far limit 150°
+2. $\cos\delta_c = \dfrac{2\pi}{3}\cdot0.5+\cos150° = 1.047-0.866 = 0.181$
+3. 79.6°. Option **(D)**.
 
-**Where the formula comes from:** accelerating area $P_m(\delta_c - \delta_0)$ = decelerating area $\int_{\delta_c}^{\pi - \delta_0}(P_{max}\sin\delta - P_m)\,d\delta$. The inertia constant is needed for the *time*, not for the angle.
+### Why not the others
+**(A)**, **(B)**, **(C)** no. Trap: taking 1.5 as peak: forgets the reactance 1.5.
 
-**Answer: (D) 79.6°.**
+```remember
+$\cos\delta_c = (\pi-2\delta_0)\sin\delta_0-\cos\delta_0$. **For δ₀ = 30°: 79.6°.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2012-q34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A cylindrical rotor generator delivers 0.5 pu power in the steady-state to an infinite bus through a transmission line of reactance 0.5 pu. The generator...'), stem_md = 'A cylindrical rotor generator delivers 0.5 pu power in the steady-state to an infinite bus through a transmission line of reactance 0.5 pu. The generator no-load voltage is 1.5 pu and the infinite bus voltage is 1 pu. The inertia constant of the
 generator is 5 MW-s/MVA and the generator reactance is 1 pu. The critical clearing angle, in degrees, for a three-phase dead short circuit fault at the generator terminal is
-', solution_md = '**Idea used:** equal area. During a dead short at the terminals no power goes out. After the fault is cleared the old curve comes back. Then
-$\cos\delta_c = (\pi - 2\delta_0)\sin\delta_0 - \cos\delta_0$.
+', solution_md = '**Answer: (D) 79.6.**
 
-1. Total reactance: $1 + 0.5 = 1.5$ pu. $P_{max} = \dfrac{1.5 \times 1}{1.5} = 1$ pu.
-2. Starting angle: $\sin\delta_0 = \dfrac{0.5}{1} = 0.5$, so $\delta_0 = 30^\circ$.
-3. $\pi - 2\delta_0 = 180^\circ - 60^\circ = 120^\circ = 2.094$ rad.
-4. $\cos\delta_c = 2.094 \times 0.5 - 0.866 = 1.047 - 0.866 = 0.181$.
-5. $\delta_c = 79.6^\circ$.
+### The idea
+Dead short: nothing goes out. After clearing the old curve is back. The critical angle is where both areas just balance.
 
-**Without a calculator:** $\cos 80^\circ \approx 0.17$. So the angle is just below 80°: only (D) fits.
+### This question, step by step
+1. $P_{max} = \dfrac{1.5}{1.5} = 1$; $\sin\delta_0 = 0.5$: 30°, far limit 150°
+2. $\cos\delta_c = \dfrac{2\pi}{3}\cdot0.5+\cos150° = 1.047-0.866 = 0.181$
+3. 79.6°. Option **(D)**.
 
-**Where the formula comes from:** accelerating area $P_m(\delta_c - \delta_0)$ = decelerating area $\int_{\delta_c}^{\pi - \delta_0}(P_{max}\sin\delta - P_m)\,d\delta$. The inertia constant is needed for the *time*, not for the angle.
+### Why not the others
+**(A)**, **(B)**, **(C)** no. Trap: taking 1.5 as peak: forgets the reactance 1.5.
 
-**Answer: (D) 79.6°.**
+```remember
+$\cos\delta_c = (\pi-2\delta_0)\sin\delta_0-\cos\delta_0$. **For δ₀ = 30°: 79.6°.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '34', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -67671,30 +68553,42 @@ In both half cycles the voltage across WX is 0.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'For a power system network with $n$ nodes, $Z{33}$ of its bus impedance matrix is $j0.5$ per unit. The voltage at node 3 is $1.3\angle{-10^\circ}$ per unit....', 'For a power system network with $n$ nodes, $Z_{33}$ of its bus impedance matrix is $j0.5$ per unit. The voltage at node 3 is $1.3\angle{-10^\circ}$ per unit. If a capacitor having reactance of $-j3.5$ per unit is now added to the network between node 3 and
 the reference node, the current drawn by the capacitor per unit is
-', '**Idea used:** $Z_{33}$ is the Thevenin impedance seen at bus 3, and the voltage before the change is the Thevenin voltage.
+', '**Answer: (D) $0.433\angle 80^\circ$.**
 
-1. Total impedance: $j0.5 - j3.5 = -j3 = 3\angle{-90^\circ}$.
-2. $I = \dfrac{1.3\angle{-10^\circ}}{3\angle{-90^\circ}} = 0.433\angle 80^\circ$ pu.
+### The idea
+$Z_{33}$ is all the network seen from node 3: one source (1.3) behind one impedance (j0.5).
 
-**Trap:** (A) and (B) use $|0.5 + 3.5| = 4$. The two reactances have opposite signs, so they **subtract**.
+### This question, step by step
+1. $j0.5-j3.5 = -j3$
+2. $\dfrac{1.3\angle-10°}{3\angle-90°} = 0.433\angle80°$. Option **(D)**.
 
-**Quick check:** a capacitor current must lead the voltage by 90°: $-10^\circ + 90^\circ = 80^\circ$. This removes (A) and (C).
+### Why not the others
+- **(B) 0.325** adds 0.5 and 3.5. **(C)**, 0.371 only the capacitor. The great traps.
+- **(A)** no.
 
-**Answer: (D).**
+```remember
+**The diagonal of Z_bus = Thevenin impedance.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For a power system network with $n$ nodes, $Z{33}$ of its bus impedance matrix is $j0.5$ per unit. The voltage at node 3 is $1.3\angle{-10^\circ}$ per unit....'), stem_md = 'For a power system network with $n$ nodes, $Z_{33}$ of its bus impedance matrix is $j0.5$ per unit. The voltage at node 3 is $1.3\angle{-10^\circ}$ per unit. If a capacitor having reactance of $-j3.5$ per unit is now added to the network between node 3 and
 the reference node, the current drawn by the capacitor per unit is
-', solution_md = '**Idea used:** $Z_{33}$ is the Thevenin impedance seen at bus 3, and the voltage before the change is the Thevenin voltage.
+', solution_md = '**Answer: (D) $0.433\angle 80^\circ$.**
 
-1. Total impedance: $j0.5 - j3.5 = -j3 = 3\angle{-90^\circ}$.
-2. $I = \dfrac{1.3\angle{-10^\circ}}{3\angle{-90^\circ}} = 0.433\angle 80^\circ$ pu.
+### The idea
+$Z_{33}$ is all the network seen from node 3: one source (1.3) behind one impedance (j0.5).
 
-**Trap:** (A) and (B) use $|0.5 + 3.5| = 4$. The two reactances have opposite signs, so they **subtract**.
+### This question, step by step
+1. $j0.5-j3.5 = -j3$
+2. $\dfrac{1.3\angle-10°}{3\angle-90°} = 0.433\angle80°$. Option **(D)**.
 
-**Quick check:** a capacitor current must lead the voltage by 90°: $-10^\circ + 90^\circ = 80^\circ$. This removes (A) and (C).
+### Why not the others
+- **(B) 0.325** adds 0.5 and 3.5. **(C)**, 0.371 only the capacitor. The great traps.
+- **(A)** no.
 
-**Answer: (D).**
+```remember
+**The diagonal of Z_bus = Thevenin impedance.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '33', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -68318,16 +69212,22 @@ $j1$ Ω.
 ![Three buses in a triangle, each line j1 Ω. Bus 1 is the slack bus with a generator, bus 2 has a generator giving P2 = 0.1 pu, bus 3 has a load P3 = 0.2 pu](fig:q-gate2013-q52)
 
 The voltage phase angles in rad at buses 2 and 3 are
-', '**Idea used:** with small angles and voltages of 1 pu, the power in a line is simply $\dfrac{\theta_i - \theta_j}{X}$ (DC load flow). Here $X = 1$. The slack bus has $\theta_1 = 0$.
+', '**Answer: (B) $\theta_2 = 0,\ \theta_3 = -0.1$.**
 
-1. Bus 2 sends out 0.1: $(\theta_2 - 0) + (\theta_2 - \theta_3) = 0.1$, so $2\theta_2 - \theta_3 = 0.1$.
-2. Bus 3 takes in 0.2: $(\theta_3 - 0) + (\theta_3 - \theta_2) = -0.2$, so $2\theta_3 - \theta_2 = -0.2$.
-3. From the first: $\theta_3 = 2\theta_2 - 0.1$. Put it in the second: $4\theta_2 - 0.2 - \theta_2 = -0.2$.
-4. $\theta_2 = 0$ and $\theta_3 = -0.1$ rad.
+### The idea
+Small angles: the flow in a line is just the difference of the angles ÷ X. Here X = 1.
 
-**By elimination:** bus 3 is a load bus, so its angle must be negative: (C) and (D) are out. (A) in the first equation: $-0.2 + 0.2 = 0 \ne 0.1$. (B): $0 + 0.1 = 0.1$, correct.
+### This question
+1. Bus 2: $2\theta_2-\theta_3 = 0.1$
+2. Bus 3: $2\theta_3-\theta_2 = -0.2$
+3. $\theta_2 = 0$, $\theta_3 = -0.1$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+**(C)**, **(D)** positive at a load. **(A)** the trap: bus 2 gives power, so should not be behind.
+
+```remember
+**Try the options: put them into the balance of bus 3.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 52 and 53: In the following network, the voltage magnitudes at all buses are equal to 1 p.u., the voltage phase angles...'), stem_md = '**Statement for Linked Answer Questions 52 and 53:** In the following network, the voltage magnitudes at all buses are equal to 1 p.u., the voltage phase angles are very small, and the line resistances are negligible. All the line reactances are equal to
@@ -68336,16 +69236,22 @@ $j1$ Ω.
 ![Three buses in a triangle, each line j1 Ω. Bus 1 is the slack bus with a generator, bus 2 has a generator giving P2 = 0.1 pu, bus 3 has a load P3 = 0.2 pu](fig:q-gate2013-q52)
 
 The voltage phase angles in rad at buses 2 and 3 are
-', solution_md = '**Idea used:** with small angles and voltages of 1 pu, the power in a line is simply $\dfrac{\theta_i - \theta_j}{X}$ (DC load flow). Here $X = 1$. The slack bus has $\theta_1 = 0$.
+', solution_md = '**Answer: (B) $\theta_2 = 0,\ \theta_3 = -0.1$.**
 
-1. Bus 2 sends out 0.1: $(\theta_2 - 0) + (\theta_2 - \theta_3) = 0.1$, so $2\theta_2 - \theta_3 = 0.1$.
-2. Bus 3 takes in 0.2: $(\theta_3 - 0) + (\theta_3 - \theta_2) = -0.2$, so $2\theta_3 - \theta_2 = -0.2$.
-3. From the first: $\theta_3 = 2\theta_2 - 0.1$. Put it in the second: $4\theta_2 - 0.2 - \theta_2 = -0.2$.
-4. $\theta_2 = 0$ and $\theta_3 = -0.1$ rad.
+### The idea
+Small angles: the flow in a line is just the difference of the angles ÷ X. Here X = 1.
 
-**By elimination:** bus 3 is a load bus, so its angle must be negative: (C) and (D) are out. (A) in the first equation: $-0.2 + 0.2 = 0 \ne 0.1$. (B): $0 + 0.1 = 0.1$, correct.
+### This question
+1. Bus 2: $2\theta_2-\theta_3 = 0.1$
+2. Bus 3: $2\theta_3-\theta_2 = -0.2$
+3. $\theta_2 = 0$, $\theta_3 = -0.1$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+**(C)**, **(D)** positive at a load. **(A)** the trap: bus 2 gives power, so should not be behind.
+
+```remember
+**Try the options: put them into the balance of bus 3.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '52', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -68411,13 +69317,22 @@ $j1$ Ω.
 ![Three buses in a triangle, each line j1 Ω. Bus 1 is the slack bus with a generator, bus 2 has a generator giving P2 = 0.1 pu, bus 3 has a load P3 = 0.2 pu](fig:q-gate2013-q53-s)
 
 If the base impedance and the line-to-line base voltage are 100 Ω and 100 kV, respectively, then the real power in MW delivered by the generator connected at the slack bus is
-', '**Idea used:** the lines have no resistance, so there is no loss. Generation = load.
+', '**Answer: (C) 10.**
 
-1. Load: 0.2 pu. Bus 2 gives 0.1 pu. So the slack bus gives $0.2 - 0.1 = 0.1$ pu.
-2. Base power: $\dfrac{V^2}{Z} = \dfrac{(100\ \text{kV})^2}{100\ \Omega} = 100$ MVA.
-3. Power: $0.1 \times 100 = 10$ MW.
+### The idea
+No losses: the slack bus gives what is missing. Then from p.u. to MW with the base power.
 
-**Answer: (C) 10 MW.**
+### This question, step by step
+1. $0.2-0.1 = 0.1$ pu
+2. Base: $\dfrac{100^2}{100} = 100$ MVA: 10 MW. Option **(C)**.
+
+### Why not the others
+- **(A)** wrong sign. **(D)** the whole load. The traps.
+- **(B)** no.
+
+```remember
+**S = V²/Z with kV gives MVA straight away.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 52 and 53: In the following network, the voltage magnitudes at all buses are equal to 1 p.u., the voltage phase angles...'), stem_md = '**Statement for Linked Answer Questions 52 and 53:** In the following network, the voltage magnitudes at all buses are equal to 1 p.u., the voltage phase angles are very small, and the line resistances are negligible. All the line reactances are equal to
@@ -68426,13 +69341,22 @@ $j1$ Ω.
 ![Three buses in a triangle, each line j1 Ω. Bus 1 is the slack bus with a generator, bus 2 has a generator giving P2 = 0.1 pu, bus 3 has a load P3 = 0.2 pu](fig:q-gate2013-q53-s)
 
 If the base impedance and the line-to-line base voltage are 100 Ω and 100 kV, respectively, then the real power in MW delivered by the generator connected at the slack bus is
-', solution_md = '**Idea used:** the lines have no resistance, so there is no loss. Generation = load.
+', solution_md = '**Answer: (C) 10.**
 
-1. Load: 0.2 pu. Bus 2 gives 0.1 pu. So the slack bus gives $0.2 - 0.1 = 0.1$ pu.
-2. Base power: $\dfrac{V^2}{Z} = \dfrac{(100\ \text{kV})^2}{100\ \Omega} = 100$ MVA.
-3. Power: $0.1 \times 100 = 10$ MW.
+### The idea
+No losses: the slack bus gives what is missing. Then from p.u. to MW with the base power.
 
-**Answer: (C) 10 MW.**
+### This question, step by step
+1. $0.2-0.1 = 0.1$ pu
+2. Base: $\dfrac{100^2}{100} = 100$ MVA: 10 MW. Option **(C)**.
+
+### Why not the others
+- **(A)** wrong sign. **(D)** the whole load. The traps.
+- **(B)** no.
+
+```remember
+**S = V²/Z with kV gives MVA straight away.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '53', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -69181,35 +70105,43 @@ Average: 0.5. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'In an unbalanced three phase system, phase current $Ia = 1\angle(-90^\circ)$ pu, negative sequence current $I{b2} = 4\angle(-150^\circ)$ pu, zero sequence...', 'In an unbalanced three phase system, phase current $I_a = 1\angle(-90^\circ)$ pu, negative sequence current $I_{b2} = 4\angle(-150^\circ)$ pu, zero sequence current $I_{c0} = 3\angle 90^\circ$ pu. The magnitude of phase current $I_b$ in pu is
-', '**Idea used:** each phase current is the sum of its three components: $I_a = I_{a0} + I_{a1} + I_{a2}$. Find the missing positive sequence part from phase $a$, then build phase $b$.
+', '**Answer: (C) 11.53.**
 
-1. Zero sequence is the same in all phases: $I_{a0} = I_{b0} = 3\angle 90^\circ = j3$.
-2. In negative sequence, phase $b$ leads phase $a$ by 120°. So $I_{a2} = I_{b2}\angle{-120^\circ} = 4\angle{-270^\circ} = 4\angle 90^\circ = j4$.
-3. $I_{a1} = I_a - I_{a0} - I_{a2} = -j1 - j3 - j4 = -j8 = 8\angle{-90^\circ}$.
-4. In positive sequence, phase $b$ lags phase $a$ by 120°: $I_{b1} = 8\angle{-210^\circ} = 8\angle 150^\circ = -6.93 + j4$.
-5. $I_{b2} = 4\angle{-150^\circ} = -3.46 - j2$.
-6. $I_b = j3 + (-6.93 + j4) + (-3.46 - j2) = -10.39 + j5$.
-7. $|I_b| = \sqrt{10.39^2 + 5^2} = \sqrt{108 + 25} = \sqrt{133} = 11.53$.
+### The idea
+Each phase is the sum of its three parts. Carry the given ones to phase a, find the missing one, carry all to phase b.
 
-**Without a calculator:** $10.39 = 6\sqrt3$, so its square is exactly 108. $\sqrt{133}$ lies between 11.5 and 12.
+### This question, step by step
+1. Zero: $j3$ in every phase
+2. $I_{a2} = I_{b2}$ turned back by 120°: $4\angle90° = j4$
+3. $I_{a1} = -j1-j3-j4 = -j8$; $I_{b1} = 8\angle150°$
+4. $I_b = j3+(-6.93+j4)+(-3.46-j2) = -10.4+j5$: 11.53. Option **(C)**.
 
-**Answer: (C) 11.53.**
+### Why not the others
+**(D) 13** and similar add sizes. The trap. **(A)**, **(B)** no.
+
+```remember
+**Positive: b is 120° behind a. Negative: b is 120° ahead. Zero: equal.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2014-s1-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In an unbalanced three phase system, phase current $Ia = 1\angle(-90^\circ)$ pu, negative sequence current $I{b2} = 4\angle(-150^\circ)$ pu, zero sequence...'), stem_md = 'In an unbalanced three phase system, phase current $I_a = 1\angle(-90^\circ)$ pu, negative sequence current $I_{b2} = 4\angle(-150^\circ)$ pu, zero sequence current $I_{c0} = 3\angle 90^\circ$ pu. The magnitude of phase current $I_b$ in pu is
-', solution_md = '**Idea used:** each phase current is the sum of its three components: $I_a = I_{a0} + I_{a1} + I_{a2}$. Find the missing positive sequence part from phase $a$, then build phase $b$.
+', solution_md = '**Answer: (C) 11.53.**
 
-1. Zero sequence is the same in all phases: $I_{a0} = I_{b0} = 3\angle 90^\circ = j3$.
-2. In negative sequence, phase $b$ leads phase $a$ by 120°. So $I_{a2} = I_{b2}\angle{-120^\circ} = 4\angle{-270^\circ} = 4\angle 90^\circ = j4$.
-3. $I_{a1} = I_a - I_{a0} - I_{a2} = -j1 - j3 - j4 = -j8 = 8\angle{-90^\circ}$.
-4. In positive sequence, phase $b$ lags phase $a$ by 120°: $I_{b1} = 8\angle{-210^\circ} = 8\angle 150^\circ = -6.93 + j4$.
-5. $I_{b2} = 4\angle{-150^\circ} = -3.46 - j2$.
-6. $I_b = j3 + (-6.93 + j4) + (-3.46 - j2) = -10.39 + j5$.
-7. $|I_b| = \sqrt{10.39^2 + 5^2} = \sqrt{108 + 25} = \sqrt{133} = 11.53$.
+### The idea
+Each phase is the sum of its three parts. Carry the given ones to phase a, find the missing one, carry all to phase b.
 
-**Without a calculator:** $10.39 = 6\sqrt3$, so its square is exactly 108. $\sqrt{133}$ lies between 11.5 and 12.
+### This question, step by step
+1. Zero: $j3$ in every phase
+2. $I_{a2} = I_{b2}$ turned back by 120°: $4\angle90° = j4$
+3. $I_{a1} = -j1-j3-j4 = -j8$; $I_{b1} = 8\angle150°$
+4. $I_b = j3+(-6.93+j4)+(-3.46-j2) = -10.4+j5$: 11.53. Option **(C)**.
 
-**Answer: (C) 11.53.**
+### Why not the others
+**(D) 13** and similar add sizes. The trap. **(A)**, **(B)** no.
+
+```remember
+**Positive: b is 120° behind a. Negative: b is 120° ahead. Zero: equal.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q31', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -69847,17 +70779,22 @@ Plant $P_1$: $C_1 = 0.05P_{g1}^2 + AP_{g1} + B$
 Plant $P_2$: $C_2 = 0.10P_{g2}^2 + 3AP_{g2} + 2B$
 
 where, $P_{g1}$ and $P_{g2}$ are the generated powers of two plants, and A and B are the constants. If the two plants optimally share 1000 MW load at incremental fuel cost of 100 Rs/MWh, the ratio of load shared by plants $P_1$ and $P_2$ is
-', '**Idea used:** at the best sharing both plants have the same incremental cost $\dfrac{dC}{dP}$. Here it is 100.
+', '**Answer: (D) 4:1.**
 
-1. Plant 1: $0.1P_{g1} + A = 100$, so $P_{g1} = 10(100 - A)$.
-2. Plant 2: $0.2P_{g2} + 3A = 100$, so $P_{g2} = 5(100 - 3A)$.
-3. Total: $1000 - 10A + 500 - 15A = 1000$, so $25A = 500$ and $A = 20$.
-4. $P_{g1} = 10 \times 80 = 800$ MW and $P_{g2} = 5 \times 40 = 200$ MW.
-5. Ratio $800 : 200 = 4 : 1$.
+### The idea
+Both slopes equal 100. That gives both powers with A in them; the sum 1000 gives A.
 
-**By testing options:** (D) 800 and 200: $A = 100 - 80 = 20$, then $0.2 \times 200 + 60 = 100$. It fits.
+### This question, step by step
+1. $P_1 = 10(100-A)$, $P_2 = 5(100-3A)$
+2. $1500-25A = 1000$: $A = 20$
+3. 800 and 200. Option **(D)**.
 
-**Answer: (D) 4:1.**
+### Why not the others
+2:1 (only the squares) would be the trap. **(A)** exchanged. **(B)**, **(C)** no.
+
+```remember
+**B is a fixed cost: does not matter for sharing.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s1-q42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The fuel cost functions of two power plants are Plant $P1$: $C1 = 0.05P{g1}^2 + AP{g1} + B$ Plant $P2$: $C2 = 0.10P{g2}^2 + 3AP{g2} + 2B$ where, $P{g1}$ and...'), stem_md = 'The fuel cost functions of two power plants are
@@ -69867,17 +70804,22 @@ Plant $P_1$: $C_1 = 0.05P_{g1}^2 + AP_{g1} + B$
 Plant $P_2$: $C_2 = 0.10P_{g2}^2 + 3AP_{g2} + 2B$
 
 where, $P_{g1}$ and $P_{g2}$ are the generated powers of two plants, and A and B are the constants. If the two plants optimally share 1000 MW load at incremental fuel cost of 100 Rs/MWh, the ratio of load shared by plants $P_1$ and $P_2$ is
-', solution_md = '**Idea used:** at the best sharing both plants have the same incremental cost $\dfrac{dC}{dP}$. Here it is 100.
+', solution_md = '**Answer: (D) 4:1.**
 
-1. Plant 1: $0.1P_{g1} + A = 100$, so $P_{g1} = 10(100 - A)$.
-2. Plant 2: $0.2P_{g2} + 3A = 100$, so $P_{g2} = 5(100 - 3A)$.
-3. Total: $1000 - 10A + 500 - 15A = 1000$, so $25A = 500$ and $A = 20$.
-4. $P_{g1} = 10 \times 80 = 800$ MW and $P_{g2} = 5 \times 40 = 200$ MW.
-5. Ratio $800 : 200 = 4 : 1$.
+### The idea
+Both slopes equal 100. That gives both powers with A in them; the sum 1000 gives A.
 
-**By testing options:** (D) 800 and 200: $A = 100 - 80 = 20$, then $0.2 \times 200 + 60 = 100$. It fits.
+### This question, step by step
+1. $P_1 = 10(100-A)$, $P_2 = 5(100-3A)$
+2. $1500-25A = 1000$: $A = 20$
+3. 800 and 200. Option **(D)**.
 
-**Answer: (D) 4:1.**
+### Why not the others
+2:1 (only the squares) would be the trap. **(A)** exchanged. **(B)**, **(C)** no.
+
+```remember
+**B is a fixed cost: does not matter for sharing.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-q42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q42', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -69907,18 +70849,22 @@ where, $P_{g1}$ and $P_{g2}$ are the generated powers of two plants, and A and B
 The relays are IDMT in nature having the characteristic $t_{op} = \dfrac{0.14 \times \text{Time Multiplier Setting}}{(\text{Plug Setting Multiplier})^{0.02} - 1}$
 
 The maximum and minimum fault currents at bus B are 2000 A and 500 A respectively. Assuming the time multiplier setting and plug setting for relay $R_B$ to be 0.1 and 5A respectively, the operating time of $R_B$ (in seconds) is _____________
-', '**Idea used:** the plug setting multiplier (PSM) tells how many times the fault current is larger than the current at which the relay just starts.
+', '**Answer: (B) 0.227.**
 
-1. $R_B$ protects the line from B to C, which carries 100 A. A plug setting of 5 A on a 100/5 A CT means the relay starts at 100 A in the line.
-2. Largest fault current: 2000 A. $PSM = \dfrac{2000}{100} = 20$.
-3. $20^{0.02} = e^{0.02 \times \ln 20} = e^{0.02 \times 3} = e^{0.06} = 1.062$.
-4. $t = \dfrac{0.14 \times 0.1}{1.062 - 1} = \dfrac{0.014}{0.0617} = 0.227$ s.
+### The idea
+How many times over its starting value is the current? The formula turns that into a time: more current, shorter time.
 
-**Without a calculator:** for a small power, $x^{0.02} - 1 \approx 0.02\ln x$. So $t \approx \dfrac{0.014}{0.06} = 0.23$ s.
+### This question, step by step
+1. $R_B$ watches the 100 A line: starts at 100 A
+2. $\dfrac{2000}{100} = 20$
+3. $\dfrac{0.014}{20^{0.02}-1} = \dfrac{0.014}{0.0617} = 0.227$ s. Option **(B)**.
 
-**Remember:** IDMT (inverse definite minimum time) relay: a larger current gives a shorter time.
+### Why not the others
+With 500 A it would be 0.43 s: the trap. **(A)**, **(C)**, **(D)** no.
 
-**Answer: 0.227 s** (official range 0.21 to 0.23).
+```remember
+**20 times → about 2.27 s · TMS.**
+```
 ', 'READY', 'NAT', 0.21, 0.23, 2, 'OFFICIAL_KEY', 'gate2014-s1-q43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The overcurrent relays for the line protection and loads connected at the buses are shown in the figure. The relays are IDMT in nature having the...'), stem_md = 'The overcurrent relays for the line protection and loads connected at the buses are shown in the figure.
@@ -69928,18 +70874,22 @@ The maximum and minimum fault currents at bus B are 2000 A and 500 A respectivel
 The relays are IDMT in nature having the characteristic $t_{op} = \dfrac{0.14 \times \text{Time Multiplier Setting}}{(\text{Plug Setting Multiplier})^{0.02} - 1}$
 
 The maximum and minimum fault currents at bus B are 2000 A and 500 A respectively. Assuming the time multiplier setting and plug setting for relay $R_B$ to be 0.1 and 5A respectively, the operating time of $R_B$ (in seconds) is _____________
-', solution_md = '**Idea used:** the plug setting multiplier (PSM) tells how many times the fault current is larger than the current at which the relay just starts.
+', solution_md = '**Answer: (B) 0.227.**
 
-1. $R_B$ protects the line from B to C, which carries 100 A. A plug setting of 5 A on a 100/5 A CT means the relay starts at 100 A in the line.
-2. Largest fault current: 2000 A. $PSM = \dfrac{2000}{100} = 20$.
-3. $20^{0.02} = e^{0.02 \times \ln 20} = e^{0.02 \times 3} = e^{0.06} = 1.062$.
-4. $t = \dfrac{0.14 \times 0.1}{1.062 - 1} = \dfrac{0.014}{0.0617} = 0.227$ s.
+### The idea
+How many times over its starting value is the current? The formula turns that into a time: more current, shorter time.
 
-**Without a calculator:** for a small power, $x^{0.02} - 1 \approx 0.02\ln x$. So $t \approx \dfrac{0.014}{0.06} = 0.23$ s.
+### This question, step by step
+1. $R_B$ watches the 100 A line: starts at 100 A
+2. $\dfrac{2000}{100} = 20$
+3. $\dfrac{0.014}{20^{0.02}-1} = \dfrac{0.014}{0.0617} = 0.227$ s. Option **(B)**.
 
-**Remember:** IDMT (inverse definite minimum time) relay: a larger current gives a shorter time.
+### Why not the others
+With 500 A it would be 0.43 s: the trap. **(A)**, **(C)**, **(D)** no.
 
-**Answer: 0.227 s** (official range 0.21 to 0.23).
+```remember
+**20 times → about 2.27 s · TMS.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.21, nat_max = 0.23, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-q43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q43', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -72110,28 +73060,40 @@ $Q = \dfrac{V(E\cos\delta-V)}{X}$. **E cos δ above V: gives Q.**
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'There are two generators in a power system. No-load frequencies of the generators are 51.5 Hz and 51 Hz, respectively, and both are having droop constant of...', 'There are two generators in a power system. No-load frequencies of the generators are 51.5 Hz and 51 Hz, respectively, and both are having droop constant of 1 Hz/MW. Total load in the system is 2.5 MW. Assuming that the generators are operating under
 their respective droop characteristics, the frequency of the power system in Hz in the steady state is __________.
-', '**Idea used:** both generators run at the same frequency $f$. With a droop of 1 Hz/MW, each gives as many MW as the frequency has fallen (in Hz) from its no-load value.
+', '**Answer: (C) 50.00.**
 
-1. $P_1 = 51.5 - f$ and $P_2 = 51 - f$.
-2. $P_1 + P_2 = 102.5 - 2f = 2.5$.
-3. $2f = 100$, so $f = 50$ Hz.
+### The idea
+One frequency for both. Each gives 1 MW for every hertz it has been pulled down.
 
-**Check:** $P_1 = 1.5$ MW, $P_2 = 1$ MW, together 2.5 MW.
+### This question
+$(51.5-f)+(51-f) = 2.5$: $f = 50$. Option **(C)**.
 
-**Answer: 50 Hz.**
+### Why not the others
+- **(A) 48.75** 2.5 Hz under the mean: forgets that two share. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Check: 1.5 + 1 = 2.5 MW ✓.**
+```
 ', 'READY', 'NAT', 49.9, 50.1, 2, 'OFFICIAL_KEY', 'gate2014-s2-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'There are two generators in a power system. No-load frequencies of the generators are 51.5 Hz and 51 Hz, respectively, and both are having droop constant of...'), stem_md = 'There are two generators in a power system. No-load frequencies of the generators are 51.5 Hz and 51 Hz, respectively, and both are having droop constant of 1 Hz/MW. Total load in the system is 2.5 MW. Assuming that the generators are operating under
 their respective droop characteristics, the frequency of the power system in Hz in the steady state is __________.
-', solution_md = '**Idea used:** both generators run at the same frequency $f$. With a droop of 1 Hz/MW, each gives as many MW as the frequency has fallen (in Hz) from its no-load value.
+', solution_md = '**Answer: (C) 50.00.**
 
-1. $P_1 = 51.5 - f$ and $P_2 = 51 - f$.
-2. $P_1 + P_2 = 102.5 - 2f = 2.5$.
-3. $2f = 100$, so $f = 50$ Hz.
+### The idea
+One frequency for both. Each gives 1 MW for every hertz it has been pulled down.
 
-**Check:** $P_1 = 1.5$ MW, $P_2 = 1$ MW, together 2.5 MW.
+### This question
+$(51.5-f)+(51-f) = 2.5$: $f = 50$. Option **(C)**.
 
-**Answer: 50 Hz.**
+### Why not the others
+- **(A) 48.75** 2.5 Hz under the mean: forgets that two share. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Check: 1.5 + 1 = 2.5 MW ✓.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 49.9, nat_max = 50.1, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q41', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -72268,28 +73230,42 @@ Diameter given? Halve it. For **capacitance** use the true radius $r$; for **ind
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A three phase, 100 MVA, 25 kV generator has solidly grounded neutral. The positive, negative, and the zero sequence reactances of the generator are 0.2 pu,...', 'A three phase, 100 MVA, 25 kV generator has solidly grounded neutral. The positive, negative, and the zero sequence reactances of the generator are 0.2 pu, 0.2 pu, and 0.05 pu, respectively, at the machine base quantities. If a bolted single phase to
 ground fault occurs at the terminal of the unloaded generator, the fault current in amperes immediately after the fault is _________.
-', '**Idea used:** for a line to ground fault the three sequence networks are in series, and $I_f = 3I_{a0} = \dfrac{3E}{X_1 + X_2 + X_0}$.
+', '**Answer: (D) 15396.**
 
-1. $I_f = \dfrac{3 \times 1}{0.2 + 0.2 + 0.05} = \dfrac{3}{0.45} = 6.667$ pu.
-2. Base current: $\dfrac{100 \times 10^6}{\sqrt3 \times 25 \times 10^3} = \dfrac{4000}{1.732} = 2309.4$ A.
-3. $I_f = 6.667 \times 2309.4 = 15396$ A.
+### The idea
+Earth fault: 3 over the sum. Then base current.
 
-**Trap:** (A) 5132 A forgets the factor 3. (C) 11547 A is the three-phase fault current ($1/0.2 = 5$ pu).
+### This question, step by step
+1. $\dfrac{3}{0.45} = 6.67$ pu
+2. $\dfrac{100}{\sqrt3\cdot25} = 2309$ A: 15 396. Option **(D)**.
 
-**Answer: 15396 A** (official range 15300 to 15500).
+### Why not the others
+- **(C) 11 547** the three-phase fault. **(A) 5132** forgets the 3. The great traps.
+- **(B)** one √3 more.
+
+```remember
+**Base current always with √3.**
+```
 ', 'READY', 'NAT', 15300, 15500, 2, 'OFFICIAL_KEY', 'gate2014-s2-q43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A three phase, 100 MVA, 25 kV generator has solidly grounded neutral. The positive, negative, and the zero sequence reactances of the generator are 0.2 pu,...'), stem_md = 'A three phase, 100 MVA, 25 kV generator has solidly grounded neutral. The positive, negative, and the zero sequence reactances of the generator are 0.2 pu, 0.2 pu, and 0.05 pu, respectively, at the machine base quantities. If a bolted single phase to
 ground fault occurs at the terminal of the unloaded generator, the fault current in amperes immediately after the fault is _________.
-', solution_md = '**Idea used:** for a line to ground fault the three sequence networks are in series, and $I_f = 3I_{a0} = \dfrac{3E}{X_1 + X_2 + X_0}$.
+', solution_md = '**Answer: (D) 15396.**
 
-1. $I_f = \dfrac{3 \times 1}{0.2 + 0.2 + 0.05} = \dfrac{3}{0.45} = 6.667$ pu.
-2. Base current: $\dfrac{100 \times 10^6}{\sqrt3 \times 25 \times 10^3} = \dfrac{4000}{1.732} = 2309.4$ A.
-3. $I_f = 6.667 \times 2309.4 = 15396$ A.
+### The idea
+Earth fault: 3 over the sum. Then base current.
 
-**Trap:** (A) 5132 A forgets the factor 3. (C) 11547 A is the three-phase fault current ($1/0.2 = 5$ pu).
+### This question, step by step
+1. $\dfrac{3}{0.45} = 6.67$ pu
+2. $\dfrac{100}{\sqrt3\cdot25} = 2309$ A: 15 396. Option **(D)**.
 
-**Answer: 15396 A** (official range 15300 to 15500).
+### Why not the others
+- **(C) 11 547** the three-phase fault. **(A) 5132** forgets the 3. The great traps.
+- **(B)** one √3 more.
+
+```remember
+**Base current always with √3.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 15300, nat_max = 15500, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-q43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q43', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -74264,17 +75240,22 @@ Load 1: at least 0.75. Load 0.5: at most 0.75. Only 0.75 fits. Option **(C)**.
 The inertia constant of the synchronous generator $H = 5$ MW-s/MVA. Frequency is 50 Hz. Mechanical power is 1 pu. The system is operating at the stable equilibrium point with rotor angle $\delta$ equal to 30°. A three phase short circuit fault occurs at a
 certain location on one of the circuits of the double circuit transmission line. During fault, electrical power in pu is $P_{max}\sin\delta$. If the values of $\delta$ and $d\delta/dt$ at the instant of fault clearing are 45° and 3.762 radian/s
 respectively, then $P_{max}$ (in pu) is ________.
-', '**Idea used:** the accelerating area equals the kinetic energy gained by the rotor. From the swing equation: $\left(\dfrac{d\delta}{dt}\right)^2 = \dfrac{2\pi f}{H}\displaystyle\int(P_m - P_e)\,d\delta$.
+', '**Answer: (B) 0.23.**
 
-1. $\dfrac{2\pi f}{H} = \dfrac{314.16}{5} = 62.83$.
-2. $3.762^2 = 14.15$. So the area is $\dfrac{14.15}{62.83} = 0.2252$.
-3. The area of $P_m$ from 30° to 45°: $1 \times 15^\circ = \dfrac{\pi}{12} = 0.2618$.
-4. The area of $P_e$: $P_{max}(\cos 30^\circ - \cos 45^\circ) = P_{max}(0.8660 - 0.7071) = 0.1589\,P_{max}$.
-5. $0.2618 - 0.1589\,P_{max} = 0.2252$, so $P_{max} = \dfrac{0.0366}{0.1589} = 0.23$ pu.
+### The idea
+The surplus area under the curve becomes speed of the rotor. Speed is given, so the area is known, so also $P_{max}$.
 
-**Trap:** angles must be in radians in step 3.
+### This question, step by step
+1. $\dfrac{3.762^2}{62.83} = 0.225$ (with $\dfrac{2\pi f}{H} = 62.83$)
+2. Push of the turbine: 15° = 0.262
+3. The difference 0.0366 $= P_{max}(\cos30°-\cos45°) = 0.159P_{max}$: 0.23. Option **(B)**.
 
-**Answer: 0.23 pu** (official range 0.22 to 0.24).
+### Why not the others
+**(C)**, **(D)**, **(A)** no. The trap: 15 in degrees instead of 0.262.
+
+```remember
+**Areas always with radians.**
+```
 ', 'READY', 'NAT', 0.22, 0.24, 3, 'OFFICIAL_KEY', 'gate2014-s3-q43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The figure shows the single line diagram of a single machine infinite bus system. The inertia constant of the synchronous generator $H = 5$ MW-s/MVA....'), stem_md = 'The figure shows the single line diagram of a single machine infinite bus system.
@@ -74284,17 +75265,22 @@ respectively, then $P_{max}$ (in pu) is ________.
 The inertia constant of the synchronous generator $H = 5$ MW-s/MVA. Frequency is 50 Hz. Mechanical power is 1 pu. The system is operating at the stable equilibrium point with rotor angle $\delta$ equal to 30°. A three phase short circuit fault occurs at a
 certain location on one of the circuits of the double circuit transmission line. During fault, electrical power in pu is $P_{max}\sin\delta$. If the values of $\delta$ and $d\delta/dt$ at the instant of fault clearing are 45° and 3.762 radian/s
 respectively, then $P_{max}$ (in pu) is ________.
-', solution_md = '**Idea used:** the accelerating area equals the kinetic energy gained by the rotor. From the swing equation: $\left(\dfrac{d\delta}{dt}\right)^2 = \dfrac{2\pi f}{H}\displaystyle\int(P_m - P_e)\,d\delta$.
+', solution_md = '**Answer: (B) 0.23.**
 
-1. $\dfrac{2\pi f}{H} = \dfrac{314.16}{5} = 62.83$.
-2. $3.762^2 = 14.15$. So the area is $\dfrac{14.15}{62.83} = 0.2252$.
-3. The area of $P_m$ from 30° to 45°: $1 \times 15^\circ = \dfrac{\pi}{12} = 0.2618$.
-4. The area of $P_e$: $P_{max}(\cos 30^\circ - \cos 45^\circ) = P_{max}(0.8660 - 0.7071) = 0.1589\,P_{max}$.
-5. $0.2618 - 0.1589\,P_{max} = 0.2252$, so $P_{max} = \dfrac{0.0366}{0.1589} = 0.23$ pu.
+### The idea
+The surplus area under the curve becomes speed of the rotor. Speed is given, so the area is known, so also $P_{max}$.
 
-**Trap:** angles must be in radians in step 3.
+### This question, step by step
+1. $\dfrac{3.762^2}{62.83} = 0.225$ (with $\dfrac{2\pi f}{H} = 62.83$)
+2. Push of the turbine: 15° = 0.262
+3. The difference 0.0366 $= P_{max}(\cos30°-\cos45°) = 0.159P_{max}$: 0.23. Option **(B)**.
 
-**Answer: 0.23 pu** (official range 0.22 to 0.24).
+### Why not the others
+**(C)**, **(D)**, **(A)** no. The trap: 15 in degrees instead of 0.262.
+
+```remember
+**Areas always with radians.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.22, nat_max = 0.24, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q43', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -77057,16 +78043,21 @@ $C_1(P_1) = 0.01P_1^2 + 30P_1 + 10$ ; $\quad 100\ \text{MW} \le P_1 \le 150\ \te
 $C_2(P_2) = 0.05P_2^2 + 10P_2 + 10$ ; $\quad 100\ \text{MW} \le P_2 \le 180\ \text{MW}$
 
 The incremental cost (in Rs/MWh) of the power plant when it supplies 200 MW is ______.
-', '**Idea used:** look at the limits first. The plant incremental cost is the cost of the **next** MW from the cheapest unit that can still increase.
+', '**Answer: (A) 20.**
 
-1. Both units have a minimum of 100 MW. So for 200 MW: $P_1 = 100$, $P_2 = 100$. There is no choice.
-2. $\dfrac{dC_1}{dP_1} = 0.02 \times 100 + 30 = 32$.
-3. $\dfrac{dC_2}{dP_2} = 0.1 \times 100 + 10 = 20$.
-4. The next MW will come from the cheaper unit, unit 2. So the plant incremental cost is 20 Rs/MWh.
+### The idea
+Both must run at 100 at least. So with 200 MW both sit at their lower limit. What does the **next** MW cost? The cheaper one will give it.
 
-**Trap:** (B) 26 is the average. Setting the two costs equal here would ask unit 1 to go below its minimum.
+### This question
+Unit 1: $30+0.02\cdot100 = 32$. Unit 2: $10+0.1\cdot100 = 20$. Next MW from unit 2: 20. Option **(A)**.
 
-**Answer: 20 Rs/MWh.**
+### Why not the others
+- **(C) 32** the other unit. **(B) 26** the mean. The great traps.
+- **(D)** the sum.
+
+```remember
+**Price of the plant = price of the next MW.**
+```
 ', 'READY', 'NAT', 20, 20, 3, 'OFFICIAL_KEY', 'gate2015-s1-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider the economic dispatch problem for a power plant having two generating units. The fuel costs in Rs/MWh along with the generation limits for the two...'), stem_md = 'Consider the economic dispatch problem for a power plant having two generating units. The fuel costs in Rs/MWh along with the generation limits for the two units are given below:
@@ -77076,16 +78067,21 @@ $C_1(P_1) = 0.01P_1^2 + 30P_1 + 10$ ; $\quad 100\ \text{MW} \le P_1 \le 150\ \te
 $C_2(P_2) = 0.05P_2^2 + 10P_2 + 10$ ; $\quad 100\ \text{MW} \le P_2 \le 180\ \text{MW}$
 
 The incremental cost (in Rs/MWh) of the power plant when it supplies 200 MW is ______.
-', solution_md = '**Idea used:** look at the limits first. The plant incremental cost is the cost of the **next** MW from the cheapest unit that can still increase.
+', solution_md = '**Answer: (A) 20.**
 
-1. Both units have a minimum of 100 MW. So for 200 MW: $P_1 = 100$, $P_2 = 100$. There is no choice.
-2. $\dfrac{dC_1}{dP_1} = 0.02 \times 100 + 30 = 32$.
-3. $\dfrac{dC_2}{dP_2} = 0.1 \times 100 + 10 = 20$.
-4. The next MW will come from the cheaper unit, unit 2. So the plant incremental cost is 20 Rs/MWh.
+### The idea
+Both must run at 100 at least. So with 200 MW both sit at their lower limit. What does the **next** MW cost? The cheaper one will give it.
 
-**Trap:** (B) 26 is the average. Setting the two costs equal here would ask unit 1 to go below its minimum.
+### This question
+Unit 1: $30+0.02\cdot100 = 32$. Unit 2: $10+0.1\cdot100 = 20$. Next MW from unit 2: 20. Option **(A)**.
 
-**Answer: 20 Rs/MWh.**
+### Why not the others
+- **(C) 32** the other unit. **(B) 26** the mean. The great traps.
+- **(D)** the sum.
+
+```remember
+**Price of the plant = price of the next MW.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 20, nat_max = 20, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q51', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -77113,15 +78109,20 @@ The incremental cost (in Rs/MWh) of the power plant when it supplies 200 MW is _
 Assertion: Fast decoupled load flow method gives approximate load flow solution because it uses several assumptions.
 
 Reason: Accuracy depends on the power mismatch vector tolerance.
-', '**Idea used:** the assumptions of the fast decoupled method are only in the **Jacobian**. The power mismatches are still worked out with the exact equations.
+', '**Answer: (D) [a] is false and [r] is true.**
 
-1. The Jacobian only decides how big the next correction is, so it changes the path and the number of iterations.
-2. The method stops when the exact mismatch is below the tolerance. So the final answer is as accurate as with Newton-Raphson. The assertion is **false**.
-3. How accurate the answer is depends on the tolerance we choose. The reason is **true**.
+### The idea
+The fast method simplifies only the **steps**, not the goal. At every step the real mismatch is worked out exactly; it stops only when that is nearly zero. So the end result is exact.
 
-**Picture:** a rough map may make you take more steps, but you stop only when you really see the house.
+### This question
+[a] false, [r] true: option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+**(B)** the great trap: *assumptions, so approximate*: sounds right.
+
+```remember
+**A rough map, but one checks the address at the door.** DC load flow, however, IS approximate.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2015-s1-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Determine the correctness or otherwise of the following Assertion [a] and the Reason [r]. Assertion: Fast decoupled load flow method gives approximate load...'), stem_md = 'Determine the correctness or otherwise of the following Assertion [a] and the Reason [r].
@@ -77129,15 +78130,20 @@ Reason: Accuracy depends on the power mismatch vector tolerance.
 Assertion: Fast decoupled load flow method gives approximate load flow solution because it uses several assumptions.
 
 Reason: Accuracy depends on the power mismatch vector tolerance.
-', solution_md = '**Idea used:** the assumptions of the fast decoupled method are only in the **Jacobian**. The power mismatches are still worked out with the exact equations.
+', solution_md = '**Answer: (D) [a] is false and [r] is true.**
 
-1. The Jacobian only decides how big the next correction is, so it changes the path and the number of iterations.
-2. The method stops when the exact mismatch is below the tolerance. So the final answer is as accurate as with Newton-Raphson. The assertion is **false**.
-3. How accurate the answer is depends on the tolerance we choose. The reason is **true**.
+### The idea
+The fast method simplifies only the **steps**, not the goal. At every step the real mismatch is worked out exactly; it stops only when that is nearly zero. So the end result is exact.
 
-**Picture:** a rough map may make you take more steps, but you stop only when you really see the house.
+### This question
+[a] false, [r] true: option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+**(B)** the great trap: *assumptions, so approximate*: sounds right.
+
+```remember
+**A rough map, but one checks the address at the door.** DC load flow, however, IS approximate.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q52', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -77162,30 +78168,42 @@ Reason: Accuracy depends on the power mismatch vector tolerance.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 50 Hz generating unit has $H$-constant of 2 MJ/MVA. The machine is initially operating in steady state at synchronous speed, and producing 1 pu of real...', 'A 50 Hz generating unit has $H$-constant of 2 MJ/MVA. The machine is initially operating in steady state at synchronous speed, and producing 1 pu of real power. The initial value of the rotor angle $\delta$ is 5°, when a bolted three phase to ground short circuit
 fault occurs at the terminal of the generator. Assuming the input mechanical power to remain at 1 pu, the value of $\delta$ in degrees, 0.02 second after the fault is _________.
-', '**Idea used:** with a fault at the terminals $P_e = 0$. The accelerating power is constant, so the rotor angle grows like a body with constant acceleration: $\Delta\delta = \frac{1}{2}\alpha t^2$.
+', '**Answer: (B) 5.9.**
 
-1. Swing equation in degrees: $\dfrac{H}{180f}\,\alpha = P_m - P_e$.
-2. $\alpha = \dfrac{180 \times 50}{2} \times (1 - 0) = 4500$ degrees/s².
-3. $\Delta\delta = \dfrac{1}{2} \times 4500 \times 0.02^2 = 2250 \times 0.0004 = 0.9^\circ$.
-4. $\delta = 5 + 0.9 = 5.9^\circ$.
+### The idea
+Short circuit at the terminals: nothing goes out. Constant push: the angle grows like a falling stone: $\tfrac12\alpha t^2$.
 
-**Trap:** (C) 6.8 forgets the $\frac{1}{2}$.
+### This question, step by step
+1. $\alpha = \dfrac{180\cdot50}{2} = 4500$ °/s²
+2. $\tfrac12\cdot4500\cdot0.0004 = 0.9°$: 5.9. Option **(B)**.
 
-**Answer: 5.9°** (official range 5.7 to 6.1).
+### Why not the others
+- **(C) 6.8** forgets the ½. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**In one cycle hardly 1°: that is why fast breakers save the day.**
+```
 ', 'READY', 'NAT', 5.7, 6.1, 2, 'OFFICIAL_KEY', 'gate2015-s1-q53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 50 Hz generating unit has $H$-constant of 2 MJ/MVA. The machine is initially operating in steady state at synchronous speed, and producing 1 pu of real...'), stem_md = 'A 50 Hz generating unit has $H$-constant of 2 MJ/MVA. The machine is initially operating in steady state at synchronous speed, and producing 1 pu of real power. The initial value of the rotor angle $\delta$ is 5°, when a bolted three phase to ground short circuit
 fault occurs at the terminal of the generator. Assuming the input mechanical power to remain at 1 pu, the value of $\delta$ in degrees, 0.02 second after the fault is _________.
-', solution_md = '**Idea used:** with a fault at the terminals $P_e = 0$. The accelerating power is constant, so the rotor angle grows like a body with constant acceleration: $\Delta\delta = \frac{1}{2}\alpha t^2$.
+', solution_md = '**Answer: (B) 5.9.**
 
-1. Swing equation in degrees: $\dfrac{H}{180f}\,\alpha = P_m - P_e$.
-2. $\alpha = \dfrac{180 \times 50}{2} \times (1 - 0) = 4500$ degrees/s².
-3. $\Delta\delta = \dfrac{1}{2} \times 4500 \times 0.02^2 = 2250 \times 0.0004 = 0.9^\circ$.
-4. $\delta = 5 + 0.9 = 5.9^\circ$.
+### The idea
+Short circuit at the terminals: nothing goes out. Constant push: the angle grows like a falling stone: $\tfrac12\alpha t^2$.
 
-**Trap:** (C) 6.8 forgets the $\frac{1}{2}$.
+### This question, step by step
+1. $\alpha = \dfrac{180\cdot50}{2} = 4500$ °/s²
+2. $\tfrac12\cdot4500\cdot0.0004 = 0.9°$: 5.9. Option **(B)**.
 
-**Answer: 5.9°** (official range 5.7 to 6.1).
+### Why not the others
+- **(C) 6.8** forgets the ½. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**In one cycle hardly 1°: that is why fast breakers save the day.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 5.7, nat_max = 6.1, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q53', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -77211,25 +78229,45 @@ fault occurs at the terminal of the generator. Assuming the input mechanical pow
     VALUES (subj, tid, 'A sustained three-phase fault occurs in the power system shown in the figure. The current and voltage phasors during the fault (on a common reference),...', 'A sustained three-phase fault occurs in the power system shown in the figure. The current and voltage phasors during the fault (on a common reference), after the natural transients have died down, are also shown. Where is the fault located?
 
 ![Two sources joined by two parallel transmission lines. V1 is the left bus, V2 the right bus. I1 and I2 leave the left bus into the upper and lower line, I3 and I4 leave the right bus into the upper and lower line. P is on the left bus, Q on the upper line near the left bus, R on the lower line near the left bus, S on the upper line near the right bus. Phasors: V1 short and vertical, V2 longer, almost vertical; I1, I3 and I4 to the right, I2 to the left](fig:q-gate2015-s1-q54)
-', '**Idea used:** in a healthy line the current which goes in at one end comes out at the other. In a faulty line current goes in from **both** ends.
+', '**Answer: (B) Location Q.**
 
-1. **Lower line:** $I_2$ and $I_4$ are both measured *into* the line. In the phasors they are equal and opposite. So the same current just passes through. The lower line is healthy. (C) is out.
-2. **Upper line:** $I_1$ and $I_3$ are both into the line and point in nearly the same direction. So both ends feed the fault. The fault is on the upper line: Q or S. (A) is out.
-3. $V_1$ is smaller than $V_2$, and $I_1$ is larger than $I_3$. So the fault is nearer to the left bus: **Q**.
+### The idea
+A healthy line gives out at one end what goes in at the other. Into a **faulty** line current flows from **both** ends.
 
-**Answer: (B) Location Q.**
+### This question, step by step
+1. Lower line: $I_2$ and $I_4$ opposite and equal: passes through: healthy
+2. Upper line: $I_1$ and $I_3$ both into it: fault there: Q or S
+3. $V_1$ is the short one: the fault is near bus 1: Q. Option **(B)**.
+
+### Why not the others
+- **(D)** the far end: then $V_2$ would be small. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**Current from both ends: which line. Low voltage: which end.** Differential and distance protection.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2015-s1-q54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A sustained three-phase fault occurs in the power system shown in the figure. The current and voltage phasors during the fault (on a common reference),...'), stem_md = 'A sustained three-phase fault occurs in the power system shown in the figure. The current and voltage phasors during the fault (on a common reference), after the natural transients have died down, are also shown. Where is the fault located?
 
 ![Two sources joined by two parallel transmission lines. V1 is the left bus, V2 the right bus. I1 and I2 leave the left bus into the upper and lower line, I3 and I4 leave the right bus into the upper and lower line. P is on the left bus, Q on the upper line near the left bus, R on the lower line near the left bus, S on the upper line near the right bus. Phasors: V1 short and vertical, V2 longer, almost vertical; I1, I3 and I4 to the right, I2 to the left](fig:q-gate2015-s1-q54)
-', solution_md = '**Idea used:** in a healthy line the current which goes in at one end comes out at the other. In a faulty line current goes in from **both** ends.
+', solution_md = '**Answer: (B) Location Q.**
 
-1. **Lower line:** $I_2$ and $I_4$ are both measured *into* the line. In the phasors they are equal and opposite. So the same current just passes through. The lower line is healthy. (C) is out.
-2. **Upper line:** $I_1$ and $I_3$ are both into the line and point in nearly the same direction. So both ends feed the fault. The fault is on the upper line: Q or S. (A) is out.
-3. $V_1$ is smaller than $V_2$, and $I_1$ is larger than $I_3$. So the fault is nearer to the left bus: **Q**.
+### The idea
+A healthy line gives out at one end what goes in at the other. Into a **faulty** line current flows from **both** ends.
 
-**Answer: (B) Location Q.**
+### This question, step by step
+1. Lower line: $I_2$ and $I_4$ opposite and equal: passes through: healthy
+2. Upper line: $I_1$ and $I_3$ both into it: fault there: Q or S
+3. $V_1$ is the short one: the fault is near bus 1: Q. Option **(B)**.
+
+### Why not the others
+- **(D)** the far end: then $V_2$ would be small. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**Current from both ends: which line. Low voltage: which end.** Differential and distance protection.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q54', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -79651,18 +80689,23 @@ $$\frac{dC_1}{dP_1} = 0.2P_1 + 50, \qquad \frac{dC_2}{dP_2} = 0.24P_2 + 40$$
 where 20 MW ≤ $P_1$ ≤ 150 MW and 20 MW ≤ $P_2$ ≤ 150 MW.
 
 For a certain load demand, $P_1$ and $P_2$ have been chosen such that $dC_1/dP_1 = 76$ Rs/MWh and $dC_2/dP_2 = 68.8$ Rs/MWh. If the generations are rescheduled to minimize the total cost, then $P_2$ is ________.
-', '**Idea used:** first find the total load from the present values. Then make the incremental costs equal.
+', '**Answer: (C) 136.4.**
 
-1. $P_1 = \dfrac{76 - 50}{0.2} = 130$ MW.
-2. $P_2 = \dfrac{68.8 - 40}{0.24} = 120$ MW.
-3. Load: 250 MW. It stays the same.
-4. Equal costs: $0.2P_1 + 50 = 0.24P_2 + 40$, with $P_1 = 250 - P_2$.
-5. $50 - 0.2P_2 + 50 = 0.24P_2 + 40$, so $60 = 0.44P_2$.
-6. $P_2 = 136.4$ MW. $P_1 = 113.6$ MW. Both are within the limits.
+### The idea
+The load stays. First find it from the present costs, then share it anew.
 
-**Sense check:** unit 2 was cheaper at the margin (68.8 against 76), so its power must go up from 120.
+### This question, step by step
+1. $P_1 = 130$, $P_2 = 120$: 250 MW
+2. $50+0.2(250-P_2) = 40+0.24P_2$
+3. $P_2 = \dfrac{60}{0.44} = 136.4$. Option **(C)**.
 
-**Answer: 136.4 MW** (official range 135 to 137).
+### Why not the others
+- **(A) 113.6** is $P_1$. The great trap.
+- **(B)** before. **(D)** the limit.
+
+```remember
+**Unit 2 was cheaper (68.8), so it must go up.**
+```
 ', 'READY', 'NAT', 135, 137, 2, 'OFFICIAL_KEY', 'gate2015-s2-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The incremental costs (in Rupees/MWh) of operating two generating units are functions of their respective powers $P1$ and $P2$ in MW, and are given by...'), stem_md = 'The incremental costs (in Rupees/MWh) of operating two generating units are functions of their respective powers $P_1$ and $P_2$ in MW, and are given by
@@ -79672,18 +80715,23 @@ $$\frac{dC_1}{dP_1} = 0.2P_1 + 50, \qquad \frac{dC_2}{dP_2} = 0.24P_2 + 40$$
 where 20 MW ≤ $P_1$ ≤ 150 MW and 20 MW ≤ $P_2$ ≤ 150 MW.
 
 For a certain load demand, $P_1$ and $P_2$ have been chosen such that $dC_1/dP_1 = 76$ Rs/MWh and $dC_2/dP_2 = 68.8$ Rs/MWh. If the generations are rescheduled to minimize the total cost, then $P_2$ is ________.
-', solution_md = '**Idea used:** first find the total load from the present values. Then make the incremental costs equal.
+', solution_md = '**Answer: (C) 136.4.**
 
-1. $P_1 = \dfrac{76 - 50}{0.2} = 130$ MW.
-2. $P_2 = \dfrac{68.8 - 40}{0.24} = 120$ MW.
-3. Load: 250 MW. It stays the same.
-4. Equal costs: $0.2P_1 + 50 = 0.24P_2 + 40$, with $P_1 = 250 - P_2$.
-5. $50 - 0.2P_2 + 50 = 0.24P_2 + 40$, so $60 = 0.44P_2$.
-6. $P_2 = 136.4$ MW. $P_1 = 113.6$ MW. Both are within the limits.
+### The idea
+The load stays. First find it from the present costs, then share it anew.
 
-**Sense check:** unit 2 was cheaper at the margin (68.8 against 76), so its power must go up from 120.
+### This question, step by step
+1. $P_1 = 130$, $P_2 = 120$: 250 MW
+2. $50+0.2(250-P_2) = 40+0.24P_2$
+3. $P_2 = \dfrac{60}{0.44} = 136.4$. Option **(C)**.
 
-**Answer: 136.4 MW** (official range 135 to 137).
+### Why not the others
+- **(A) 113.6** is $P_1$. The great trap.
+- **(B)** before. **(D)** the limit.
+
+```remember
+**Unit 2 was cheaper (68.8), so it must go up.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 135, nat_max = 137, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q50', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -81845,38 +82893,44 @@ PV → PQ happens when $Q$ hits its limit. Each such change adds **one** unknown
 resistances in the system and consider the pre-fault system to be unloaded. The pre-fault voltage at all buses in the system is
 1.0 pu. The voltage magnitude at bus B during a three-phase fault at bus A is 0.8 pu. The voltage magnitude at bus A during a
 three-phase fault at bus B, in pu, is ________.
-', '**Idea used (bus impedance matrix):** for a fault at bus $k$, the fault current is $I_f = \dfrac{V_{pre}}{Z_{kk}}$ and the voltage at any
-other bus $j$ drops to $V_j = V_{pre} - Z_{jk} I_f$. The network is passive, so $Z_{jk} = Z_{kj}$.
+', '**Answer: (B) 0.84.**
 
-1. Fault at A: $I_A = 10$, so $Z_{AA} = 1 / 10 = 0.1$ pu.
-2. Fault at B: $I_B = 8$, so $Z_{BB} = 1 / 8 = 0.125$ pu.
-3. Fault at A, voltage at B: $0.8 = 1 - Z_{BA} \times 10$, so $Z_{BA} \times 10 = 0.2$ and $Z_{BA} = 0.02$ pu.
-4. Fault at B, voltage at A: $V_A = 1 - Z_{AB} \times 8 = 1 - 0.02 \times 8 = 1 - 0.16 = 0.84$ pu.
+### The idea
+How strongly A feels a fault at B is the same number as how strongly B feels one at A: $Z_{AB} = Z_{BA}$. But the fault currents differ.
 
-**Without a calculator:** the drop at the far bus is (transfer impedance) × (fault current). The transfer impedance is shared, so
-the drop scales with the fault current: $0.2 \times \dfrac{8}{10} = 0.16$, and $1 - 0.16 = 0.84$.
-Option D is the drop itself; option A forgets that the fault current is different.
+### This question, step by step
+1. $1-10Z_{AB} = 0.8$: $Z_{AB} = 0.02$
+2. $1-8\cdot0.02 = 0.84$. Option **(B)**.
 
-**Answer: 0.84 pu.**
+### Why not the others
+- **(A) 0.80** takes it as symmetrical. The great trap.
+- **(D)** only the drop. **(C)** no.
+
+```remember
+$V_j = 1-Z_{jk}I_f$. **Smaller fault, smaller dip.**
+```
 ', 'READY', 'NAT', 0.83, 0.85, 2, 'OFFICIAL_KEY', 'gate2016-s1-q20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The magnitude of three-phase fault currents at buses A and B of a power system are 10 pu and 8 pu, respectively. Neglect all resistances in the system and...'), stem_md = 'The magnitude of three-phase fault currents at buses A and B of a power system are 10 pu and 8 pu, respectively. Neglect all
 resistances in the system and consider the pre-fault system to be unloaded. The pre-fault voltage at all buses in the system is
 1.0 pu. The voltage magnitude at bus B during a three-phase fault at bus A is 0.8 pu. The voltage magnitude at bus A during a
 three-phase fault at bus B, in pu, is ________.
-', solution_md = '**Idea used (bus impedance matrix):** for a fault at bus $k$, the fault current is $I_f = \dfrac{V_{pre}}{Z_{kk}}$ and the voltage at any
-other bus $j$ drops to $V_j = V_{pre} - Z_{jk} I_f$. The network is passive, so $Z_{jk} = Z_{kj}$.
+', solution_md = '**Answer: (B) 0.84.**
 
-1. Fault at A: $I_A = 10$, so $Z_{AA} = 1 / 10 = 0.1$ pu.
-2. Fault at B: $I_B = 8$, so $Z_{BB} = 1 / 8 = 0.125$ pu.
-3. Fault at A, voltage at B: $0.8 = 1 - Z_{BA} \times 10$, so $Z_{BA} \times 10 = 0.2$ and $Z_{BA} = 0.02$ pu.
-4. Fault at B, voltage at A: $V_A = 1 - Z_{AB} \times 8 = 1 - 0.02 \times 8 = 1 - 0.16 = 0.84$ pu.
+### The idea
+How strongly A feels a fault at B is the same number as how strongly B feels one at A: $Z_{AB} = Z_{BA}$. But the fault currents differ.
 
-**Without a calculator:** the drop at the far bus is (transfer impedance) × (fault current). The transfer impedance is shared, so
-the drop scales with the fault current: $0.2 \times \dfrac{8}{10} = 0.16$, and $1 - 0.16 = 0.84$.
-Option D is the drop itself; option A forgets that the fault current is different.
+### This question, step by step
+1. $1-10Z_{AB} = 0.8$: $Z_{AB} = 0.02$
+2. $1-8\cdot0.02 = 0.84$. Option **(B)**.
 
-**Answer: 0.84 pu.**
+### Why not the others
+- **(A) 0.80** takes it as symmetrical. The great trap.
+- **(D)** only the drop. **(C)** no.
+
+```remember
+$V_j = 1-Z_{jk}I_f$. **Smaller fault, smaller dip.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.83, nat_max = 0.85, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q20', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -82889,48 +83943,46 @@ Same heat = same current = same kVA. More kW fit in only if kVAR goes down.
 15% and 5% respectively. A reactance ($X_n$) is connected between the neutral of the generator and ground. A double line to ground
 fault takes place involving phases ''b'' and ''c'', with a fault impedance of $j0.1$ p.u. The value of $X_n$ (in p.u.) that will limit the
 positive sequence generator current to 4270 A is _________.
-', '**Idea used:** for a double line to ground (LLG) fault, the three sequence networks connect as: positive network in series with
-(negative network in parallel with the zero network). Any impedance in the ground path (fault impedance $Z_f$, neutral reactance
-$X_n$) appears **three times** in the zero network, because all three zero-sequence currents flow through it.
+', '**Answer: (A) 1.07.**
 
-$$I_1 = \frac{E}{Z_1 + \dfrac{Z_2\,Z_0''}{Z_2 + Z_0''}},\qquad Z_0'' = Z_0 + 3Z_f + 3X_n$$
+### The idea
+Double earth fault: the positive network in a row with **negative beside zero**. What lies in the earth path (neutral, fault) counts three times.
 
-1. Base current $= \dfrac{30 \times 10^6}{\sqrt3 \times 13.8 \times 10^3} \approx 1255$ A.
-2. $I_1 = 4270 \div 1255 \approx 3.402$ p.u. With $E = 1$: $Z_1 + Z_2 \parallel Z_0'' = 1 / 3.402 \approx 0.2939$.
-3. $Z_2 \parallel Z_0'' = 0.2939 - 0.15 = 0.1439$.
-4. $\dfrac{0.15\,Z_0''}{0.15 + Z_0''} = 0.1439$ gives $Z_0'' = \dfrac{0.15 \times 0.1439}{0.15 - 0.1439} \approx 3.56$.
-5. $3X_n = Z_0'' - Z_0 - 3Z_f = 3.56 - 0.05 - 0.3 = 3.21$, so $X_n \approx 1.07$ p.u.
+### This question, step by step
+1. $\dfrac{4270}{1255} = 3.40$ pu: whole reactance 0.294
+2. $0.294-0.15 = 0.144 = 0.15\parallel Z_0''$: $Z_0'' = 3.55$
+3. $0.05+3\cdot0.1+3X_n = 3.55$: $X_n = 1.07$. Option **(A)**.
 
-**Check:** with $X_n = 1.07$, $Z_0'' = 3.56$, $Z_2 \parallel Z_0'' = 0.144$, $I_1 = 1/0.294 = 3.40$ p.u. $= 4270$ A. ✔
+### Why not the others
+- **(B) 3.21** is $3X_n$. The great trap.
+- **(C)**, **(D)** no.
 
-**Careful:** step 4 divides by a small difference ($0.15 - 0.144$), so keep 3 to 4 digits until the end; rounding early can move
-the answer a lot. Option B forgets to divide $3X_n$ by 3; option C leaves out the factor 3 on both $Z_f$ and $X_n$.
-
-**Answer: about 1.07 p.u.** (GATE accepted 1.05 to 1.15).
+```remember
+**One earth fault: all in a row. Double earth fault: 1 + (2 ∥ 0).**
+```
 ', 'READY', 'NAT', 1.05, 1.15, 3, 'OFFICIAL_KEY', 'gate2016-s1-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 30 MVA, 3-phase, 50 Hz, 13.8 kV, star-connected synchronous generator has positive, negative and zero sequence reactances, 15%, 15% and 5% respectively. A...'), stem_md = 'A 30 MVA, 3-phase, 50 Hz, 13.8 kV, star-connected synchronous generator has positive, negative and zero sequence reactances, 15%,
 15% and 5% respectively. A reactance ($X_n$) is connected between the neutral of the generator and ground. A double line to ground
 fault takes place involving phases ''b'' and ''c'', with a fault impedance of $j0.1$ p.u. The value of $X_n$ (in p.u.) that will limit the
 positive sequence generator current to 4270 A is _________.
-', solution_md = '**Idea used:** for a double line to ground (LLG) fault, the three sequence networks connect as: positive network in series with
-(negative network in parallel with the zero network). Any impedance in the ground path (fault impedance $Z_f$, neutral reactance
-$X_n$) appears **three times** in the zero network, because all three zero-sequence currents flow through it.
+', solution_md = '**Answer: (A) 1.07.**
 
-$$I_1 = \frac{E}{Z_1 + \dfrac{Z_2\,Z_0''}{Z_2 + Z_0''}},\qquad Z_0'' = Z_0 + 3Z_f + 3X_n$$
+### The idea
+Double earth fault: the positive network in a row with **negative beside zero**. What lies in the earth path (neutral, fault) counts three times.
 
-1. Base current $= \dfrac{30 \times 10^6}{\sqrt3 \times 13.8 \times 10^3} \approx 1255$ A.
-2. $I_1 = 4270 \div 1255 \approx 3.402$ p.u. With $E = 1$: $Z_1 + Z_2 \parallel Z_0'' = 1 / 3.402 \approx 0.2939$.
-3. $Z_2 \parallel Z_0'' = 0.2939 - 0.15 = 0.1439$.
-4. $\dfrac{0.15\,Z_0''}{0.15 + Z_0''} = 0.1439$ gives $Z_0'' = \dfrac{0.15 \times 0.1439}{0.15 - 0.1439} \approx 3.56$.
-5. $3X_n = Z_0'' - Z_0 - 3Z_f = 3.56 - 0.05 - 0.3 = 3.21$, so $X_n \approx 1.07$ p.u.
+### This question, step by step
+1. $\dfrac{4270}{1255} = 3.40$ pu: whole reactance 0.294
+2. $0.294-0.15 = 0.144 = 0.15\parallel Z_0''$: $Z_0'' = 3.55$
+3. $0.05+3\cdot0.1+3X_n = 3.55$: $X_n = 1.07$. Option **(A)**.
 
-**Check:** with $X_n = 1.07$, $Z_0'' = 3.56$, $Z_2 \parallel Z_0'' = 0.144$, $I_1 = 1/0.294 = 3.40$ p.u. $= 4270$ A. ✔
+### Why not the others
+- **(B) 3.21** is $3X_n$. The great trap.
+- **(C)**, **(D)** no.
 
-**Careful:** step 4 divides by a small difference ($0.15 - 0.144$), so keep 3 to 4 digits until the end; rounding early can move
-the answer a lot. Option B forgets to divide $3X_n$ by 3; option C leaves out the factor 3 on both $Z_f$ and $X_n$.
-
-**Answer: about 1.07 p.u.** (GATE accepted 1.05 to 1.15).
+```remember
+**One earth fault: all in a row. Double earth fault: 1 + (2 ∥ 0).**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.05, nat_max = 1.15, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q41', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -84629,19 +85681,21 @@ six overcurrent relays $R_1$ to $R_6$. Assuming a mix of directional and nondire
 backup relays for $R_4$ are
 
 ![One-line diagram: generator S1 on bus 1; two parallel lines from bus 1 to bus 2, the upper with R1 (bus 1 end) and R2 (bus 2 end), the lower with R3 (bus 1 end) and R4 (bus 2 end); a line from bus 2 to bus 3 with R5 (bus 2 end) and R6 (bus 3 end); generator S2 on bus 3](fig:q-gate2016-s2-q13)
-', '**Idea used:** a remote backup relay sits **one bus further back**, on a line that feeds current into the bus where the main
-relay is. If the main relay fails, the backup trips its own line and stops that feed.
+', '**Answer: (D) $R_1$, $R_6$.**
 
-1. $R_4$ is at the bus 2 end of the lower line. It trips for a fault on the lower line, fed **from bus 2**.
-2. Current reaches bus 2 (and so the fault) through two other lines:
-   - the upper line from bus 1: the relay at its far end, looking towards bus 2, is $R_1$;
-   - the line from bus 3 (S2): the relay at its far end is $R_6$.
-3. So the remote backups for $R_4$ are $R_1$ and $R_6$.
+### The idea
+A remote reserve sits **one bus further back** and looks in the same direction. If $R_4$ fails, who feeds bus 2? Cut those feeds at their far ends.
 
-**Why not $R_2$ or $R_5$:** they sit at bus 2 itself (local relays). Being directional, they look away from bus 2 into their own
-lines, so they do not see a fault on the lower line.
+### This question
+Upper line from bus 1: $R_1$. Line from bus 3: $R_6$. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(C)**, **(B)** $R_2$, $R_5$ sit on the same bus 2: local, not remote. The great trap.
+- **(A)** no.
+
+```remember
+**Remote = at the other end of the feeding lines.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s2-q13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A power system with two generators is shown in the figure below. The system (generators, buses and transmission lines) is protected by six overcurrent...'), stem_md = 'A power system with two generators is shown in the figure below. The system (generators, buses and transmission lines) is protected by
@@ -84649,19 +85703,21 @@ six overcurrent relays $R_1$ to $R_6$. Assuming a mix of directional and nondire
 backup relays for $R_4$ are
 
 ![One-line diagram: generator S1 on bus 1; two parallel lines from bus 1 to bus 2, the upper with R1 (bus 1 end) and R2 (bus 2 end), the lower with R3 (bus 1 end) and R4 (bus 2 end); a line from bus 2 to bus 3 with R5 (bus 2 end) and R6 (bus 3 end); generator S2 on bus 3](fig:q-gate2016-s2-q13)
-', solution_md = '**Idea used:** a remote backup relay sits **one bus further back**, on a line that feeds current into the bus where the main
-relay is. If the main relay fails, the backup trips its own line and stops that feed.
+', solution_md = '**Answer: (D) $R_1$, $R_6$.**
 
-1. $R_4$ is at the bus 2 end of the lower line. It trips for a fault on the lower line, fed **from bus 2**.
-2. Current reaches bus 2 (and so the fault) through two other lines:
-   - the upper line from bus 1: the relay at its far end, looking towards bus 2, is $R_1$;
-   - the line from bus 3 (S2): the relay at its far end is $R_6$.
-3. So the remote backups for $R_4$ are $R_1$ and $R_6$.
+### The idea
+A remote reserve sits **one bus further back** and looks in the same direction. If $R_4$ fails, who feeds bus 2? Cut those feeds at their far ends.
 
-**Why not $R_2$ or $R_5$:** they sit at bus 2 itself (local relays). Being directional, they look away from bus 2 into their own
-lines, so they do not see a fault on the lower line.
+### This question
+Upper line from bus 1: $R_1$. Line from bus 3: $R_6$. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(C)**, **(B)** $R_2$, $R_5$ sit on the same bus 2: local, not remote. The great trap.
+- **(A)** no.
+
+```remember
+**Remote = at the other end of the feeding lines.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q13', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -84855,33 +85911,41 @@ $E_B = E_A = 4$ kV/cm. Option **(C)**.
     VALUES (subj, tid, 'A 50 MVA, 10 kV, 50 Hz, star-connected, unloaded three-phase alternator has a synchronous reactance of 1 p.u. and a sub-transient reactance of 0.2 p.u. If a...', 'A 50 MVA, 10 kV, 50 Hz, star-connected, unloaded three-phase alternator has a synchronous reactance of 1 p.u. and a sub-transient
 reactance of 0.2 p.u. If a 3-phase short circuit occurs close to the generator terminals, the ratio of initial and final values of
 the sinusoidal component of the short circuit current is ________.
-', '**Idea used:** right after the fault the current is limited by the sub-transient reactance $X_d''''$. In steady state (final value)
-it is limited by the synchronous reactance $X_d$. The voltage behind them is the same (unloaded machine, $E = 1$ p.u.).
+', '**Answer: (A) 5.**
 
-1. Initial current $= E / X_d'''' = 1 / 0.2 = 5$ p.u.
-2. Final current $= E / X_d = 1 / 1 = 1$ p.u.
-3. Ratio $= 5 / 1 = 5$.
+### The idea
+Same voltage, first 0.2, in the end 1: currents the other way round.
 
-**Without a calculator:** ratio $= X_d / X_d'''' = 1 / 0.2 = 5$. The MVA and kV figures are not needed. Option B (0.2) is the
-ratio turned upside down; option C (25) squares it.
+### This question
+$\dfrac{1/0.2}{1/1} = 5$. Option **(A)**.
 
-**Answer: 5.**
+### Why not the others
+- **(B) 0.2** upside down. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**The lasting short-circuit current may even be below rated current.** MVA and kV not needed.
+```
 ', 'READY', 'NAT', 4.9, 5.1, 1, 'OFFICIAL_KEY', 'gate2016-s2-q17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 50 MVA, 10 kV, 50 Hz, star-connected, unloaded three-phase alternator has a synchronous reactance of 1 p.u. and a sub-transient reactance of 0.2 p.u. If a...'), stem_md = 'A 50 MVA, 10 kV, 50 Hz, star-connected, unloaded three-phase alternator has a synchronous reactance of 1 p.u. and a sub-transient
 reactance of 0.2 p.u. If a 3-phase short circuit occurs close to the generator terminals, the ratio of initial and final values of
 the sinusoidal component of the short circuit current is ________.
-', solution_md = '**Idea used:** right after the fault the current is limited by the sub-transient reactance $X_d''''$. In steady state (final value)
-it is limited by the synchronous reactance $X_d$. The voltage behind them is the same (unloaded machine, $E = 1$ p.u.).
+', solution_md = '**Answer: (A) 5.**
 
-1. Initial current $= E / X_d'''' = 1 / 0.2 = 5$ p.u.
-2. Final current $= E / X_d = 1 / 1 = 1$ p.u.
-3. Ratio $= 5 / 1 = 5$.
+### The idea
+Same voltage, first 0.2, in the end 1: currents the other way round.
 
-**Without a calculator:** ratio $= X_d / X_d'''' = 1 / 0.2 = 5$. The MVA and kV figures are not needed. Option B (0.2) is the
-ratio turned upside down; option C (25) squares it.
+### This question
+$\dfrac{1/0.2}{1/1} = 5$. Option **(A)**.
 
-**Answer: 5.**
+### Why not the others
+- **(B) 0.2** upside down. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**The lasting short-circuit current may even be below rated current.** MVA and kV not needed.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 4.9, nat_max = 5.1, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q17', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -84970,34 +86034,40 @@ $\dfrac{1}{|1+j|} = \dfrac{1}{\sqrt2}$. Option **(A)**.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A three-phase diode bridge rectifier is feeding a constant DC current of 100 A to a highly inductive load. If three-phase, 415 V, 50 Hz AC source is...', 'A three-phase diode bridge rectifier is feeding a constant DC current of 100 A to a highly inductive load. If three-phase, 415 V,
 50 Hz AC source is supplying to this bridge rectifier then the rms value of the current in each diode, in ampere, is _____________.
-', '**Idea used:** in a 3-phase bridge each diode carries the full load current for $120°$ out of every $360°$, that is one third of
-the time, and zero for the rest.
+', '**Answer: (A) 57.7.**
 
-1. Diode current: 100 A for 1/3 of the cycle, 0 otherwise.
-2. RMS $= \sqrt{\dfrac{1}{3} \times 100^2} = \dfrac{100}{\sqrt 3}$.
-3. $= 57.7$ A.
+### The idea
+In the three-phase bridge three diodes share: each carries the full current a third of the time.
 
-**Without a calculator:** $100/\sqrt 3 = 100\sqrt 3 / 3 \approx 173.2 / 3 \approx 57.7$. The 415 V and 50 Hz are not needed.
-Slips: 33.3 A is the **average** diode current; 81.6 A ($100\sqrt{2/3}$) is the rms **line** current, which flows through two
-diodes (one each half).
+### This question
+$\sqrt{\tfrac13}\cdot100 = 57.7$ A. Option **(A)**.
 
-**Answer: 57.7 A.**
+### Why not the others
+- **(B) 33.3** the mean. **(C) 81.6** the supply line. The great traps.
+- **(D)** no.
+
+```remember
+**Diode: mean I/3, rms I/√3. Line: 0.816 I.**
+```
 ', 'READY', 'NAT', 57, 58, 2, 'OFFICIAL_KEY', 'gate2016-s2-q19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A three-phase diode bridge rectifier is feeding a constant DC current of 100 A to a highly inductive load. If three-phase, 415 V, 50 Hz AC source is...'), stem_md = 'A three-phase diode bridge rectifier is feeding a constant DC current of 100 A to a highly inductive load. If three-phase, 415 V,
 50 Hz AC source is supplying to this bridge rectifier then the rms value of the current in each diode, in ampere, is _____________.
-', solution_md = '**Idea used:** in a 3-phase bridge each diode carries the full load current for $120°$ out of every $360°$, that is one third of
-the time, and zero for the rest.
+', solution_md = '**Answer: (A) 57.7.**
 
-1. Diode current: 100 A for 1/3 of the cycle, 0 otherwise.
-2. RMS $= \sqrt{\dfrac{1}{3} \times 100^2} = \dfrac{100}{\sqrt 3}$.
-3. $= 57.7$ A.
+### The idea
+In the three-phase bridge three diodes share: each carries the full current a third of the time.
 
-**Without a calculator:** $100/\sqrt 3 = 100\sqrt 3 / 3 \approx 173.2 / 3 \approx 57.7$. The 415 V and 50 Hz are not needed.
-Slips: 33.3 A is the **average** diode current; 81.6 A ($100\sqrt{2/3}$) is the rms **line** current, which flows through two
-diodes (one each half).
+### This question
+$\sqrt{\tfrac13}\cdot100 = 57.7$ A. Option **(A)**.
 
-**Answer: 57.7 A.**
+### Why not the others
+- **(B) 33.3** the mean. **(C) 81.6** the supply line. The great traps.
+- **(D)** no.
+
+```remember
+**Diode: mean I/3, rms I/√3. Line: 0.816 I.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 57, nat_max = 58, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q19', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -86810,18 +87880,21 @@ negative and zero sequence impedances of j0.4 p.u., j0.3 p.u. and j0.15 p.u., re
 line-to-ground (L-G) fault at the terminals of the generators, the fault current, in p.u., is ___________.
 
 ![Two generators on one bus: the upper one star-connected with its neutral not grounded, the lower one star-connected with its neutral grounded](fig:q-gate2016-s2-q53)
-', '**Idea used:** for an L-G fault, $I_f = \dfrac{3E}{Z_1 + Z_2 + Z_0}$. Zero-sequence current can flow only through a **grounded**
-neutral, so the ungrounded generator drops out of $Z_0$.
+', '**Answer: (A) 6.**
 
-1. $Z_1$: two generators in parallel, $\dfrac{0.4}{2} = 0.2$.
-2. $Z_2$: $\dfrac{0.3}{2} = 0.15$.
-3. $Z_0$: only the grounded generator, $0.15$.
-4. $I_f = \dfrac{3 \times 1}{0.2 + 0.15 + 0.15} = \dfrac{3}{0.5} = 6$ p.u.
+### The idea
+Two machines side by side halve positive and negative. But zero current needs an earthed neutral: only one machine has it.
 
-**Without a calculator:** the sum is a neat 0.5. Slips: 7.06 halves $Z_0$ too (as if both were grounded); 3.53 uses one
-generator only; 2 forgets the 3 in $3E$.
+### This question
+$\dfrac{3}{0.2+0.15+0.15} = 6$. Option **(A)**.
 
-**Answer: 6 p.u.**
+### Why not the others
+- **(B) 7.06** halves the zero part too. The great trap.
+- **(C)** one machine alone. **(D)** forgets the 3.
+
+```remember
+**Free star: not present in the zero network.**
+```
 ', 'READY', 'NAT', 5.5, 6.5, 2, 'OFFICIAL_KEY', 'gate2016-s2-q53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Two identical unloaded generators are connected in parallel as shown in the figure. Both the generators are having positive, negative and zero sequence...'), stem_md = 'Two identical unloaded generators are connected in parallel as shown in the figure. Both the generators are having positive,
@@ -86829,18 +87902,21 @@ negative and zero sequence impedances of j0.4 p.u., j0.3 p.u. and j0.15 p.u., re
 line-to-ground (L-G) fault at the terminals of the generators, the fault current, in p.u., is ___________.
 
 ![Two generators on one bus: the upper one star-connected with its neutral not grounded, the lower one star-connected with its neutral grounded](fig:q-gate2016-s2-q53)
-', solution_md = '**Idea used:** for an L-G fault, $I_f = \dfrac{3E}{Z_1 + Z_2 + Z_0}$. Zero-sequence current can flow only through a **grounded**
-neutral, so the ungrounded generator drops out of $Z_0$.
+', solution_md = '**Answer: (A) 6.**
 
-1. $Z_1$: two generators in parallel, $\dfrac{0.4}{2} = 0.2$.
-2. $Z_2$: $\dfrac{0.3}{2} = 0.15$.
-3. $Z_0$: only the grounded generator, $0.15$.
-4. $I_f = \dfrac{3 \times 1}{0.2 + 0.15 + 0.15} = \dfrac{3}{0.5} = 6$ p.u.
+### The idea
+Two machines side by side halve positive and negative. But zero current needs an earthed neutral: only one machine has it.
 
-**Without a calculator:** the sum is a neat 0.5. Slips: 7.06 halves $Z_0$ too (as if both were grounded); 3.53 uses one
-generator only; 2 forgets the 3 in $3E$.
+### This question
+$\dfrac{3}{0.2+0.15+0.15} = 6$. Option **(A)**.
 
-**Answer: 6 p.u.**
+### Why not the others
+- **(B) 7.06** halves the zero part too. The great trap.
+- **(C)** one machine alone. **(D)** forgets the 3.
+
+```remember
+**Free star: not present in the zero network.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 5.5, nat_max = 6.5, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q53', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -89249,28 +90325,40 @@ block shown is _______. (Give the answer up to one decimal place.)
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The positive, negative, and zero sequence reactances of a wye-connected synchronous generator are 0.2 pu, 0.2 pu, and 0.1 pu, respectively. The generator is...', 'The positive, negative, and zero sequence reactances of a wye-connected synchronous generator are 0.2 pu, 0.2 pu, and 0.1 pu, respectively. The generator is on open circuit with a terminal voltage of 1 pu. The minimum value of the inductive reactance, in pu,
 required to be connected between neutral and ground so that the fault current does not exceed 3.75 pu if a single line to ground fault occurs at the terminals is ______ (assume fault impedance to be zero). (Give the answer up to one decimal place.)
-', '**Idea used:** line to ground fault: $I_f = \dfrac{3E}{X_1 + X_2 + X_0 + 3X_n}$. The neutral reactance counts three times.
+', '**Answer: (A) 0.1.**
 
-1. Total needed: $\dfrac{3 \times 1}{3.75} = 0.8$ pu.
-2. Machine: $0.2 + 0.2 + 0.1 = 0.5$ pu.
-3. $3X_n = 0.8 - 0.5 = 0.3$, so $X_n = 0.1$ pu.
+### The idea
+A larger sum lets less current through. The reactor in the neutral counts three times.
 
-**Trap:** (C) 0.3 forgets to divide by 3.
+### This question
+$\dfrac{3}{3.75} = 0.8$; present 0.5; missing $0.3 = 3X_n$: 0.1. Option **(A)**.
 
-**Answer: 0.1 pu.**
+### Why not the others
+- **(C) 0.3** forgets the 3. **(D)** the whole sum. The great traps.
+- **(B)** no.
+
+```remember
+**Reactor in the neutral: a small thing with a threefold effect.**
+```
 ', 'READY', 'NAT', 0.1, 0.1, 2, 'OFFICIAL_KEY', 'gate2017-s1-q54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The positive, negative, and zero sequence reactances of a wye-connected synchronous generator are 0.2 pu, 0.2 pu, and 0.1 pu, respectively. The generator is...'), stem_md = 'The positive, negative, and zero sequence reactances of a wye-connected synchronous generator are 0.2 pu, 0.2 pu, and 0.1 pu, respectively. The generator is on open circuit with a terminal voltage of 1 pu. The minimum value of the inductive reactance, in pu,
 required to be connected between neutral and ground so that the fault current does not exceed 3.75 pu if a single line to ground fault occurs at the terminals is ______ (assume fault impedance to be zero). (Give the answer up to one decimal place.)
-', solution_md = '**Idea used:** line to ground fault: $I_f = \dfrac{3E}{X_1 + X_2 + X_0 + 3X_n}$. The neutral reactance counts three times.
+', solution_md = '**Answer: (A) 0.1.**
 
-1. Total needed: $\dfrac{3 \times 1}{3.75} = 0.8$ pu.
-2. Machine: $0.2 + 0.2 + 0.1 = 0.5$ pu.
-3. $3X_n = 0.8 - 0.5 = 0.3$, so $X_n = 0.1$ pu.
+### The idea
+A larger sum lets less current through. The reactor in the neutral counts three times.
 
-**Trap:** (C) 0.3 forgets to divide by 3.
+### This question
+$\dfrac{3}{3.75} = 0.8$; present 0.5; missing $0.3 = 3X_n$: 0.1. Option **(A)**.
 
-**Answer: 0.1 pu.**
+### Why not the others
+- **(C) 0.3** forgets the 3. **(D)** the whole sum. The great traps.
+- **(B)** no.
+
+```remember
+**Reactor in the neutral: a small thing with a threefold effect.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.1, nat_max = 0.1, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '54', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -89298,16 +90386,22 @@ mechanical power equal to 1 pu. If one of the transmission line circuits is remo
 $P_{max}\sin\delta$, the value of $P_{max}$, in pu is ______. (Give the answer up to three decimal places.)
 
 ![Generator, transformer, double circuit line and a second machine](fig:q-gate2017-s1-q55)
-', '**Idea used:** equal area. From the start angle $\delta_0$ to the largest angle $\delta_m$, the work of $P_m$ is equal to the work of $P_e$.
+', '**Answer: (B) 1.220.**
 
-1. Start: $1.5\sin\delta_0 = 1$, so $\delta_0 = \sin^{-1}0.6667 = 0.7297$ rad. $\cos\delta_0 = 0.7454$.
-2. Work of $P_m$: $1 \times (1.221 - 0.7297) = 0.4913$.
-3. Work of $P_e$: $P_{max}(\cos\delta_0 - \cos\delta_m) = P_{max}(0.7454 - 0.3428) = 0.4026P_{max}$.
-4. $P_{max} = \dfrac{0.4913}{0.4026} = 1.22$ pu.
+### The idea
+From the start angle to the farthest angle: work of the turbine = work of the line.
 
-**Trap:** (A) $1.064 = 1/\sin(1.221)$ takes 1.221 rad as a rest position. At the end of the swing the speed is zero, but the power is **not** balanced.
+### This question, step by step
+1. $\delta_0 = \sin^{-1}\dfrac{1}{1.5} = 0.730$ rad
+2. $1.221-0.730 = P_{max}(\cos0.730-\cos1.221) = 0.403P_{max}$
+3. 1.22. Option **(B)**.
 
-**Answer: 1.22 pu** (official range 1.20 to 1.24).
+### Why not the others
+1.064 $= \dfrac{1}{\sin1.221}$: **(A)**, the great trap: at the peak there is no balance, it is just turning. **(C)**, **(D)** no.
+
+```remember
+**Farthest angle: areas equal, not powers.**
+```
 ', 'READY', 'NAT', 1.2, 1.24, 3, 'OFFICIAL_KEY', 'gate2017-s1-q55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The figure shows the single line diagram of a power system with a double circuit transmission line. The expression for electrical power is $1.5\sin\delta$,...'), stem_md = 'The figure shows the single line diagram of a power system with a double circuit transmission line. The expression for electrical power is $1.5\sin\delta$, where $\delta$ is the rotor angle. The system is operating at the stable equilibrium point with
@@ -89315,16 +90409,22 @@ mechanical power equal to 1 pu. If one of the transmission line circuits is remo
 $P_{max}\sin\delta$, the value of $P_{max}$, in pu is ______. (Give the answer up to three decimal places.)
 
 ![Generator, transformer, double circuit line and a second machine](fig:q-gate2017-s1-q55)
-', solution_md = '**Idea used:** equal area. From the start angle $\delta_0$ to the largest angle $\delta_m$, the work of $P_m$ is equal to the work of $P_e$.
+', solution_md = '**Answer: (B) 1.220.**
 
-1. Start: $1.5\sin\delta_0 = 1$, so $\delta_0 = \sin^{-1}0.6667 = 0.7297$ rad. $\cos\delta_0 = 0.7454$.
-2. Work of $P_m$: $1 \times (1.221 - 0.7297) = 0.4913$.
-3. Work of $P_e$: $P_{max}(\cos\delta_0 - \cos\delta_m) = P_{max}(0.7454 - 0.3428) = 0.4026P_{max}$.
-4. $P_{max} = \dfrac{0.4913}{0.4026} = 1.22$ pu.
+### The idea
+From the start angle to the farthest angle: work of the turbine = work of the line.
 
-**Trap:** (A) $1.064 = 1/\sin(1.221)$ takes 1.221 rad as a rest position. At the end of the swing the speed is zero, but the power is **not** balanced.
+### This question, step by step
+1. $\delta_0 = \sin^{-1}\dfrac{1}{1.5} = 0.730$ rad
+2. $1.221-0.730 = P_{max}(\cos0.730-\cos1.221) = 0.403P_{max}$
+3. 1.22. Option **(B)**.
 
-**Answer: 1.22 pu** (official range 1.20 to 1.24).
+### Why not the others
+1.064 $= \dfrac{1}{\sin1.221}$: **(A)**, the great trap: at the peak there is no balance, it is just turning. **(C)**, **(D)** no.
+
+```remember
+**Farthest angle: areas equal, not powers.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.2, nat_max = 1.24, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '55', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -91510,32 +92610,42 @@ Forgetting √3 (550 V) gives about 0.6: **(A)**, the great trap. **(B)**, **(D)
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Two generating units rated 300 MW and 400 MW have governor speed regulation of 6% and 4% respectively from no load to full load. Both the generating units...', 'Two generating units rated 300 MW and 400 MW have governor speed regulation of 6% and 4% respectively from no load to full load. Both the generating units are operating in parallel to share a load of 600 MW. Assuming free governor action, the load shared by the
 larger unit is ______ MW.
-', '**Idea used:** in parallel both have the same frequency, so the same % drop in speed. Load = rating × (drop ÷ regulation).
+', '**Answer: (C) 400.**
 
-1. Let the common drop be $x$ %.
-2. 300 MW unit: $300 \times \dfrac{x}{6} = 50x$.
-3. 400 MW unit: $400 \times \dfrac{x}{4} = 100x$.
-4. $150x = 600$, so $x = 4$.
-5. Larger unit: $100 \times 4 = 400$ MW. (The other gives 200 MW.)
+### The idea
+Same speed for both, so the same fall. The unit with less droop is loaded higher.
 
-**Trap:** (B) 343 MW divides the load by rating. That is right only for equal % regulation.
+### This question, step by step
+1. Fall $x$ %: $300\cdot\dfrac x6+400\cdot\dfrac x4 = 50x+100x = 600$: $x = 4$
+2. Larger: 400 MW: just full. Option **(C)**.
 
-**Answer: 400 MW** (official range 395 to 405).
+### Why not the others
+- **(B) 343** by rating. The great trap.
+- **(A)** the smaller unit. **(D)** more than its rating.
+
+```remember
+**By rating only with equal per cent droop.**
+```
 ', 'READY', 'NAT', 395, 405, 2, 'OFFICIAL_KEY', 'gate2017-s2-q53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Two generating units rated 300 MW and 400 MW have governor speed regulation of 6% and 4% respectively from no load to full load. Both the generating units...'), stem_md = 'Two generating units rated 300 MW and 400 MW have governor speed regulation of 6% and 4% respectively from no load to full load. Both the generating units are operating in parallel to share a load of 600 MW. Assuming free governor action, the load shared by the
 larger unit is ______ MW.
-', solution_md = '**Idea used:** in parallel both have the same frequency, so the same % drop in speed. Load = rating × (drop ÷ regulation).
+', solution_md = '**Answer: (C) 400.**
 
-1. Let the common drop be $x$ %.
-2. 300 MW unit: $300 \times \dfrac{x}{6} = 50x$.
-3. 400 MW unit: $400 \times \dfrac{x}{4} = 100x$.
-4. $150x = 600$, so $x = 4$.
-5. Larger unit: $100 \times 4 = 400$ MW. (The other gives 200 MW.)
+### The idea
+Same speed for both, so the same fall. The unit with less droop is loaded higher.
 
-**Trap:** (B) 343 MW divides the load by rating. That is right only for equal % regulation.
+### This question, step by step
+1. Fall $x$ %: $300\cdot\dfrac x6+400\cdot\dfrac x4 = 50x+100x = 600$: $x = 4$
+2. Larger: 400 MW: just full. Option **(C)**.
 
-**Answer: 400 MW** (official range 395 to 405).
+### Why not the others
+- **(B) 343** by rating. The great trap.
+- **(A)** the smaller unit. **(D)** more than its rating.
+
+```remember
+**By rating only with equal per cent droop.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 395, nat_max = 405, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '53', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -91560,34 +92670,44 @@ larger unit is ______ MW.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 3-phase, 2-pole, 50 Hz, synchronous generator has a rating of 250 MVA, 0.8 pf lagging. The kinetic energy of the machine at synchronous speed is 1000 MJ....', 'A 3-phase, 2-pole, 50 Hz, synchronous generator has a rating of 250 MVA, 0.8 pf lagging. The kinetic energy of the machine at synchronous speed is 1000 MJ. The machine is running steadily at synchronous speed and delivering 60 MW power at a power angle of 10
 electrical degrees. If the load is suddenly removed, assuming the acceleration is constant for 10 cycles, the value of the power angle after 5 cycles is ________________ electrical degrees.
-', '**Idea used:** swing equation: $M\dfrac{d^2\delta}{dt^2} = P_a$ with $M = \dfrac{GH}{180f}$ in MJ·s per electrical degree.
+', '**Answer: (B) 12.7.**
 
-1. $GH$ = stored energy = 1000 MJ. $M = \dfrac{1000}{180 \times 50} = \dfrac{1}{9}$.
-2. The load is removed: $P_a = 60 - 0 = 60$ MW.
-3. Acceleration: $60 \times 9 = 540$ degrees/s².
-4. 5 cycles: $t = \dfrac{5}{50} = 0.1$ s.
-5. Change of angle: $\dfrac{1}{2} \times 540 \times 0.1^2 = 2.7^\circ$.
-6. $\delta = 10 + 2.7 = 12.7^\circ$.
+### The idea
+Load gone: 60 MW too much. Constant acceleration, then $\tfrac12\alpha t^2$.
 
-**Trap:** (D) uses 10 cycles (0.2 s).
+### This question, step by step
+1. $\alpha = \dfrac{180\cdot50\cdot60}{1000} = 540$ °/s²
+2. 5 cycles = 0.1 s: $\tfrac12\cdot540\cdot0.01 = 2.7°$
+3. 12.7. Option **(B)**.
 
-**Answer: 12.7°** (official range 12.5 to 12.9).
+### Why not the others
+- **(C) 15.4** forgets the ½. **(D) 20.8** with 10 cycles. The great traps.
+- **(A)** no.
+
+```remember
+**The 250 MVA are not needed: the energy is given directly.**
+```
 ', 'READY', 'NAT', 12.5, 12.9, 3, 'OFFICIAL_KEY', 'gate2017-s2-q54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 3-phase, 2-pole, 50 Hz, synchronous generator has a rating of 250 MVA, 0.8 pf lagging. The kinetic energy of the machine at synchronous speed is 1000 MJ....'), stem_md = 'A 3-phase, 2-pole, 50 Hz, synchronous generator has a rating of 250 MVA, 0.8 pf lagging. The kinetic energy of the machine at synchronous speed is 1000 MJ. The machine is running steadily at synchronous speed and delivering 60 MW power at a power angle of 10
 electrical degrees. If the load is suddenly removed, assuming the acceleration is constant for 10 cycles, the value of the power angle after 5 cycles is ________________ electrical degrees.
-', solution_md = '**Idea used:** swing equation: $M\dfrac{d^2\delta}{dt^2} = P_a$ with $M = \dfrac{GH}{180f}$ in MJ·s per electrical degree.
+', solution_md = '**Answer: (B) 12.7.**
 
-1. $GH$ = stored energy = 1000 MJ. $M = \dfrac{1000}{180 \times 50} = \dfrac{1}{9}$.
-2. The load is removed: $P_a = 60 - 0 = 60$ MW.
-3. Acceleration: $60 \times 9 = 540$ degrees/s².
-4. 5 cycles: $t = \dfrac{5}{50} = 0.1$ s.
-5. Change of angle: $\dfrac{1}{2} \times 540 \times 0.1^2 = 2.7^\circ$.
-6. $\delta = 10 + 2.7 = 12.7^\circ$.
+### The idea
+Load gone: 60 MW too much. Constant acceleration, then $\tfrac12\alpha t^2$.
 
-**Trap:** (D) uses 10 cycles (0.2 s).
+### This question, step by step
+1. $\alpha = \dfrac{180\cdot50\cdot60}{1000} = 540$ °/s²
+2. 5 cycles = 0.1 s: $\tfrac12\cdot540\cdot0.01 = 2.7°$
+3. 12.7. Option **(B)**.
 
-**Answer: 12.7°** (official range 12.5 to 12.9).
+### Why not the others
+- **(C) 15.4** forgets the ½. **(D) 20.8** with 10 cycles. The great traps.
+- **(A)** no.
+
+```remember
+**The 250 MVA are not needed: the energy is given directly.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 12.5, nat_max = 12.9, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '54', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -92218,30 +93338,40 @@ If the possibility of a thunderstorm is given by how fast air pressure rises or 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The positive, negative and zero sequence impedances of a three phase generator are $Z1$, $Z2$ and $Z0$ respectively. For a line-to-line fault with fault...', 'The positive, negative and zero sequence impedances of a three phase generator are $Z_1$, $Z_2$ and $Z_0$ respectively. For a line-to-line fault with fault impedance $Z_f$, the fault current is $I_{f1} = kI_f$, where $I_f$ is the fault current with zero fault
 impedance. The relation between $Z_f$ and $k$ is
-', '**Idea used:** line-to-line fault: $I_f = \dfrac{\sqrt3E}{Z_1 + Z_2 + Z_f}$. The zero sequence takes no part.
+', '**Answer: (A) $Z_f = \dfrac{(Z_1 + Z_2)(1 - k)}{k}$.**
 
-1. Without fault impedance: $I_f = \dfrac{\sqrt3E}{Z_1 + Z_2}$.
-2. Ratio: $k = \dfrac{Z_1 + Z_2}{Z_1 + Z_2 + Z_f}$.
-3. $Z_1 + Z_2 + Z_f = \dfrac{Z_1 + Z_2}{k}$.
-4. $Z_f = (Z_1 + Z_2)\left(\dfrac{1}{k} - 1\right) = \dfrac{(Z_1 + Z_2)(1 - k)}{k}$.
+### The idea
+Fault between two wires: $\dfrac{\sqrt3E}{Z_1+Z_2+Z_f}$. The fault impedance only makes the sum longer.
 
-**By limits:** $k = 1$ must give $Z_f = 0$: only (A). 
+### This question
+$k = \dfrac{Z_1+Z_2}{Z_1+Z_2+Z_f}$; solved for $Z_f$: option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C)** upside down. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Test: k = 1 must give 0, k → 0 must give ∞.** Only (A) does.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2018-q28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The positive, negative and zero sequence impedances of a three phase generator are $Z1$, $Z2$ and $Z0$ respectively. For a line-to-line fault with fault...'), stem_md = 'The positive, negative and zero sequence impedances of a three phase generator are $Z_1$, $Z_2$ and $Z_0$ respectively. For a line-to-line fault with fault impedance $Z_f$, the fault current is $I_{f1} = kI_f$, where $I_f$ is the fault current with zero fault
 impedance. The relation between $Z_f$ and $k$ is
-', solution_md = '**Idea used:** line-to-line fault: $I_f = \dfrac{\sqrt3E}{Z_1 + Z_2 + Z_f}$. The zero sequence takes no part.
+', solution_md = '**Answer: (A) $Z_f = \dfrac{(Z_1 + Z_2)(1 - k)}{k}$.**
 
-1. Without fault impedance: $I_f = \dfrac{\sqrt3E}{Z_1 + Z_2}$.
-2. Ratio: $k = \dfrac{Z_1 + Z_2}{Z_1 + Z_2 + Z_f}$.
-3. $Z_1 + Z_2 + Z_f = \dfrac{Z_1 + Z_2}{k}$.
-4. $Z_f = (Z_1 + Z_2)\left(\dfrac{1}{k} - 1\right) = \dfrac{(Z_1 + Z_2)(1 - k)}{k}$.
+### The idea
+Fault between two wires: $\dfrac{\sqrt3E}{Z_1+Z_2+Z_f}$. The fault impedance only makes the sum longer.
 
-**By limits:** $k = 1$ must give $Z_f = 0$: only (A). 
+### This question
+$k = \dfrac{Z_1+Z_2}{Z_1+Z_2+Z_f}$; solved for $Z_f$: option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C)** upside down. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Test: k = 1 must give 0, k → 0 must give ∞.** Only (A) does.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-q28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '28', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -95039,30 +96169,42 @@ No load: the far end rises. $V_R = \dfrac{V_S}{A}$, with $A$ a bit below 1.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 30 kV, 50 Hz, 50 MVA generator has the positive, negative, and zero sequence reactances of 0.25 pu, 0.15 pu, and 0.05 pu, respectively. The neutral of the...', 'A 30 kV, 50 Hz, 50 MVA generator has the positive, negative, and zero sequence reactances of 0.25 pu, 0.15 pu, and 0.05 pu, respectively. The neutral of the generator is grounded with a reactance so that the fault current for a bolted LG fault and that of a bolted
 three-phase fault at the generator terminal are equal. The value of grounding reactance in ohms (round off to one decimal place) is ________.
-', '**Idea used:** set the two fault currents equal.
+', '**Answer: (B) 1.8.**
 
-1. $\dfrac{3}{X_1 + X_2 + X_0 + 3X_n} = \dfrac{1}{X_1}$, so $X_2 + X_0 + 3X_n = 2X_1$.
-2. $0.15 + 0.05 + 3X_n = 0.5$, so $X_n = 0.1$ pu.
-3. Base impedance: $\dfrac{30^2}{50} = 18$ Ω.
-4. $X_n = 0.1 \times 18 = 1.8$ Ω.
+### The idea
+Make both fault currents equal, then from p.u. to ohms.
 
-**Trap:** (A) 0.1 is in pu. (C) 5.4 forgets the 3.
+### This question, step by step
+1. $0.25+0.15+0.05+3X_n = 3\cdot0.25$: $X_n = 0.1$ pu
+2. $\dfrac{30^2}{50} = 18\ \Omega$: 1.8. Option **(B)**.
 
-**Answer: 1.8 Ω** (official range 1.7 to 1.9).
+### Why not the others
+- **(A) 0.1** left in p.u. **(C) 5.4** three times. The great traps.
+- **(D)** the base.
+
+```remember
+**The last step is often: p.u. → Ω.**
+```
 ', 'READY', 'NAT', 1.7, 1.9, 2, 'OFFICIAL_KEY', 'gate2019-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 30 kV, 50 Hz, 50 MVA generator has the positive, negative, and zero sequence reactances of 0.25 pu, 0.15 pu, and 0.05 pu, respectively. The neutral of the...'), stem_md = 'A 30 kV, 50 Hz, 50 MVA generator has the positive, negative, and zero sequence reactances of 0.25 pu, 0.15 pu, and 0.05 pu, respectively. The neutral of the generator is grounded with a reactance so that the fault current for a bolted LG fault and that of a bolted
 three-phase fault at the generator terminal are equal. The value of grounding reactance in ohms (round off to one decimal place) is ________.
-', solution_md = '**Idea used:** set the two fault currents equal.
+', solution_md = '**Answer: (B) 1.8.**
 
-1. $\dfrac{3}{X_1 + X_2 + X_0 + 3X_n} = \dfrac{1}{X_1}$, so $X_2 + X_0 + 3X_n = 2X_1$.
-2. $0.15 + 0.05 + 3X_n = 0.5$, so $X_n = 0.1$ pu.
-3. Base impedance: $\dfrac{30^2}{50} = 18$ Ω.
-4. $X_n = 0.1 \times 18 = 1.8$ Ω.
+### The idea
+Make both fault currents equal, then from p.u. to ohms.
 
-**Trap:** (A) 0.1 is in pu. (C) 5.4 forgets the 3.
+### This question, step by step
+1. $0.25+0.15+0.05+3X_n = 3\cdot0.25$: $X_n = 0.1$ pu
+2. $\dfrac{30^2}{50} = 18\ \Omega$: 1.8. Option **(B)**.
 
-**Answer: 1.8 Ω** (official range 1.7 to 1.9).
+### Why not the others
+- **(A) 0.1** left in p.u. **(C) 5.4** three times. The great traps.
+- **(D)** the base.
+
+```remember
+**The last step is often: p.u. → Ω.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.7, nat_max = 1.9, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '50', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -95172,28 +96314,40 @@ $E = V+jXI$; its angle is wanted. All reactances on the way, the two lines in pa
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'In a 132 kV system, the series inductance up to the point of circuit breaker location is 50 mH. The shunt capacitance at the circuit breaker terminal is...', 'In a 132 kV system, the series inductance up to the point of circuit breaker location is 50 mH. The shunt capacitance at the circuit breaker terminal is 0.05 μF. The critical value of resistance in ohms required to be connected across the circuit breaker contacts
 which will give no transient oscillation is _______.
-', '**Idea used:** resistance switching. The resistor is in **parallel** with C. Critical damping: $R = \dfrac{1}{2}\sqrt{\dfrac{L}{C}}$.
+', '**Answer: (B) 500.**
 
-1. $\dfrac{L}{C} = \dfrac{50 \times 10^{-3}}{0.05 \times 10^{-6}} = 10^6$.
-2. $\sqrt{10^6} = 1000$ Ω.
-3. $R = \dfrac{1000}{2} = 500$ Ω.
+### The idea
+A resistor across the contacts brakes the swinging of the voltage. It lies **beside** the capacitor: so a **small** R brakes well.
 
-**Trap:** (D) $2\sqrt{L/C}$ is for a series circuit.
+### This question
+$R = \tfrac12\sqrt{\dfrac LC} = \tfrac12\sqrt{10^6} = 500\ \Omega$. Option **(B)**.
 
-**Answer: 500 Ω.**
+### Why not the others
+- **(D) 2000** $= 2\sqrt{L/C}$: the series rule. **(C)** without the half. The great traps.
+- **(A)** no.
+
+```remember
+**Parallel: ½√(L/C). Series: 2√(L/C).**
+```
 ', 'READY', 'NAT', 500, 500, 2, 'OFFICIAL_KEY', 'gate2019-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In a 132 kV system, the series inductance up to the point of circuit breaker location is 50 mH. The shunt capacitance at the circuit breaker terminal is...'), stem_md = 'In a 132 kV system, the series inductance up to the point of circuit breaker location is 50 mH. The shunt capacitance at the circuit breaker terminal is 0.05 μF. The critical value of resistance in ohms required to be connected across the circuit breaker contacts
 which will give no transient oscillation is _______.
-', solution_md = '**Idea used:** resistance switching. The resistor is in **parallel** with C. Critical damping: $R = \dfrac{1}{2}\sqrt{\dfrac{L}{C}}$.
+', solution_md = '**Answer: (B) 500.**
 
-1. $\dfrac{L}{C} = \dfrac{50 \times 10^{-3}}{0.05 \times 10^{-6}} = 10^6$.
-2. $\sqrt{10^6} = 1000$ Ω.
-3. $R = \dfrac{1000}{2} = 500$ Ω.
+### The idea
+A resistor across the contacts brakes the swinging of the voltage. It lies **beside** the capacitor: so a **small** R brakes well.
 
-**Trap:** (D) $2\sqrt{L/C}$ is for a series circuit.
+### This question
+$R = \tfrac12\sqrt{\dfrac LC} = \tfrac12\sqrt{10^6} = 500\ \Omega$. Option **(B)**.
 
-**Answer: 500 Ω.**
+### Why not the others
+- **(D) 2000** $= 2\sqrt{L/C}$: the series rule. **(C)** without the half. The great traps.
+- **(A)** no.
+
+```remember
+**Parallel: ½√(L/C). Series: 2√(L/C).**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 500, nat_max = 500, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '52', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -96692,28 +97846,42 @@ Without angle: $Q = \dfrac{V_1(V_1-V_2)}{X}$. $X$ is not known, but it cancels i
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A cylindrical rotor synchronous generator has steady state synchronous reactance of 0.7 pu and subtransient reactance of 0.2 pu. It is operating at (1 + j0)...', 'A cylindrical rotor synchronous generator has steady state synchronous reactance of 0.7 pu and subtransient reactance of 0.2 pu. It is operating at (1 + j0) pu terminal voltage with an internal emf of (1 + j0.7) pu. Following a three-phase solid short circuit fault
 at the terminal of the generator, the magnitude of the subtransient internal emf (rounded off to 2 decimal places) is ___________ pu.
-', '**Idea used:** the emf behind the subtransient reactance is found from the load current **before** the fault. $E'''' = V + jX''''I$.
+', '**Answer: (B) 1.02.**
 
-1. Load current: $I = \dfrac{E - V}{jX_s} = \dfrac{j0.7}{j0.7} = 1$ pu.
-2. $E'''' = 1 + j0.2 \times 1 = 1 + j0.2$.
-3. $|E''''| = \sqrt{1 + 0.04} = 1.02$ pu.
+### The idea
+Before the fault a current flowed. The voltage behind the subtransient reactance belongs to **that** current and cannot jump.
 
-**Trap:** (D) 1.22 is $\sqrt{1 + 0.49}$, the steady state emf.
+### This question, step by step
+1. $I = \dfrac{j0.7}{j0.7} = 1$
+2. $1+j0.2$: size 1.02. Option **(B)**.
 
-**Answer: 1.02 pu** (official range 1.01 to 1.03).
+### Why not the others
+- **(D) 1.22** the steady EMF; **1.2** adds straight. The great traps.
+- **(A)** no load. **(C)** no.
+
+```remember
+**E″ = V + jX″I, with the load current before the fault.**
+```
 ', 'READY', 'NAT', 1.01, 1.03, 2, 'OFFICIAL_KEY', 'gate2020-q49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A cylindrical rotor synchronous generator has steady state synchronous reactance of 0.7 pu and subtransient reactance of 0.2 pu. It is operating at (1 + j0)...'), stem_md = 'A cylindrical rotor synchronous generator has steady state synchronous reactance of 0.7 pu and subtransient reactance of 0.2 pu. It is operating at (1 + j0) pu terminal voltage with an internal emf of (1 + j0.7) pu. Following a three-phase solid short circuit fault
 at the terminal of the generator, the magnitude of the subtransient internal emf (rounded off to 2 decimal places) is ___________ pu.
-', solution_md = '**Idea used:** the emf behind the subtransient reactance is found from the load current **before** the fault. $E'''' = V + jX''''I$.
+', solution_md = '**Answer: (B) 1.02.**
 
-1. Load current: $I = \dfrac{E - V}{jX_s} = \dfrac{j0.7}{j0.7} = 1$ pu.
-2. $E'''' = 1 + j0.2 \times 1 = 1 + j0.2$.
-3. $|E''''| = \sqrt{1 + 0.04} = 1.02$ pu.
+### The idea
+Before the fault a current flowed. The voltage behind the subtransient reactance belongs to **that** current and cannot jump.
 
-**Trap:** (D) 1.22 is $\sqrt{1 + 0.49}$, the steady state emf.
+### This question, step by step
+1. $I = \dfrac{j0.7}{j0.7} = 1$
+2. $1+j0.2$: size 1.02. Option **(B)**.
 
-**Answer: 1.02 pu** (official range 1.01 to 1.03).
+### Why not the others
+- **(D) 1.22** the steady EMF; **1.2** adds straight. The great traps.
+- **(A)** no load. **(C)** no.
+
+```remember
+**E″ = V + jX″I, with the load current before the fault.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.01, nat_max = 1.03, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-q49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '49', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -98165,30 +99333,40 @@ The point in the middle is not a bus: it must be worked out. $Y_{11}$: put 1 vol
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Suppose $IA$, $IB$ and $IC$ are a set of unbalanced current phasors in a three-phase system. The phase-B zero-sequence current $I{B0} = 0.1\angle0^\circ$...', 'Suppose $I_A$, $I_B$ and $I_C$ are a set of unbalanced current phasors in a three-phase system. The phase-B zero-sequence current $I_{B0} = 0.1\angle0^\circ$ p.u. If phase-A current $I_A = 1.1\angle0^\circ$ p.u and phase-C current
 $I_C = (1\angle120^\circ + 0.1)$ p.u, then $I_B$ in p.u is
-', '**Idea used:** the zero sequence current is the same in all three phases: $I_A + I_B + I_C = 3I_0$.
+', '**Answer: (D) $1\angle-120^\circ + 0.1\angle0^\circ$.**
 
-1. $3I_0 = 0.3$.
-2. $I_B = 0.3 - 1.1 - 0.1 - 1\angle120^\circ = -0.9 - 1\angle120^\circ$.
-3. $= -0.9 + 0.5 - j0.866 = -0.4 - j0.866$.
-4. $= (-0.5 - j0.866) + 0.1 = 1\angle-120^\circ + 0.1$.
+### The idea
+Look at A and C: each is a balanced 1 pu arrow **plus 0.1**. That 0.1 is the zero part, equal in all. So B must look the same.
 
-**Quick way:** take 0.1 away from every phase. A: $1\angle0^\circ$. C: $1\angle120^\circ$. The sum must now be zero, so B is $1\angle-120^\circ$. Then add 0.1 again.
+### This question
+$1\angle-120°+0.1$. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(A)** minus 0.1. The great trap.
+- **(B)**, **(C)** 1.1 turned: only in phase A do both add up straight.
+
+```remember
+**Check: the sum must be 0.3 ✓.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2021-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Suppose $IA$, $IB$ and $IC$ are a set of unbalanced current phasors in a three-phase system. The phase-B zero-sequence current $I{B0} = 0.1\angle0^\circ$...'), stem_md = 'Suppose $I_A$, $I_B$ and $I_C$ are a set of unbalanced current phasors in a three-phase system. The phase-B zero-sequence current $I_{B0} = 0.1\angle0^\circ$ p.u. If phase-A current $I_A = 1.1\angle0^\circ$ p.u and phase-C current
 $I_C = (1\angle120^\circ + 0.1)$ p.u, then $I_B$ in p.u is
-', solution_md = '**Idea used:** the zero sequence current is the same in all three phases: $I_A + I_B + I_C = 3I_0$.
+', solution_md = '**Answer: (D) $1\angle-120^\circ + 0.1\angle0^\circ$.**
 
-1. $3I_0 = 0.3$.
-2. $I_B = 0.3 - 1.1 - 0.1 - 1\angle120^\circ = -0.9 - 1\angle120^\circ$.
-3. $= -0.9 + 0.5 - j0.866 = -0.4 - j0.866$.
-4. $= (-0.5 - j0.866) + 0.1 = 1\angle-120^\circ + 0.1$.
+### The idea
+Look at A and C: each is a balanced 1 pu arrow **plus 0.1**. That 0.1 is the zero part, equal in all. So B must look the same.
 
-**Quick way:** take 0.1 away from every phase. A: $1\angle0^\circ$. C: $1\angle120^\circ$. The sum must now be zero, so B is $1\angle-120^\circ$. Then add 0.1 again.
+### This question
+$1\angle-120°+0.1$. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(A)** minus 0.1. The great trap.
+- **(B)**, **(C)** 1.1 turned: only in phase A do both add up straight.
+
+```remember
+**Check: the sum must be 0.3 ✓.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '36', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -100197,15 +101375,20 @@ Plant 2: $C_2 = 450 + aP_2 + 0.003P_2^2$
 
 where $P_1$ and $P_2$ are power generated by plant 1 and plant 2, respectively, in MW and $a$ is constant. The incremental cost of power (λ) is 8 rupees per MWh. The two thermal power plants together meet a total power demand of 550 MW. The optimal generation of
 plant 1 and plant 2 in MW, respectively, are
-', '**Idea used:** at the best sharing, the incremental cost of each plant equals λ.
+', '**Answer: (B) 250, 300.**
 
-1. Plant 1: $\dfrac{dC_1}{dP_1} = 6 + 0.008P_1 = 8$.
-2. $P_1 = \dfrac{2}{0.008} = 250$ MW.
-3. $P_2 = 550 - 250 = 300$ MW.
+### The idea
+Slope of plant 1 = 8. That gives $P_1$, the rest is $P_2$.
 
-**Note:** the unknown $a$ is not needed. It comes out as $8 - 0.006 \times 300 = 6.2$.
+### This question
+$6+0.008P_1 = 8$: 250; $550-250 = 300$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+500 (with 0.004) would be the trap: the square brings a factor 2. **(A)**, **(C)**, **(D)** no.
+
+```remember
+**a is not needed** (it would be 6.2).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2022-q43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The fuel cost functions in rupees/hour for two 600 MW thermal power plants are given by Plant 1: $C1 = 350 + 6P1 + 0.004P1^2$ Plant 2: $C2 = 450 + aP2 +...'), stem_md = 'The fuel cost functions in rupees/hour for two 600 MW thermal power plants are given by
@@ -100216,15 +101399,20 @@ Plant 2: $C_2 = 450 + aP_2 + 0.003P_2^2$
 
 where $P_1$ and $P_2$ are power generated by plant 1 and plant 2, respectively, in MW and $a$ is constant. The incremental cost of power (λ) is 8 rupees per MWh. The two thermal power plants together meet a total power demand of 550 MW. The optimal generation of
 plant 1 and plant 2 in MW, respectively, are
-', solution_md = '**Idea used:** at the best sharing, the incremental cost of each plant equals λ.
+', solution_md = '**Answer: (B) 250, 300.**
 
-1. Plant 1: $\dfrac{dC_1}{dP_1} = 6 + 0.008P_1 = 8$.
-2. $P_1 = \dfrac{2}{0.008} = 250$ MW.
-3. $P_2 = 550 - 250 = 300$ MW.
+### The idea
+Slope of plant 1 = 8. That gives $P_1$, the rest is $P_2$.
 
-**Note:** the unknown $a$ is not needed. It comes out as $8 - 0.006 \times 300 = 6.2$.
+### This question
+$6+0.008P_1 = 8$: 250; $550-250 = 300$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+500 (with 0.004) would be the trap: the square brings a factor 2. **(A)**, **(C)**, **(D)** no.
+
+```remember
+**a is not needed** (it would be 6.2).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '43', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -100759,32 +101947,40 @@ Two loops that talk only by diamonds. The right one says: $V_1 = 8I$. The left o
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Two generating units rated for 250 MW and 400 MW have governor speed regulations of 6% and 6.4%, respectively, from no load to full load. Both the...', 'Two generating units rated for 250 MW and 400 MW have governor speed regulations of 6% and 6.4%, respectively, from no load to full load. Both the generating units are operating in parallel to share a load of 500 MW. Assuming free governor action, the load
 shared in MW, by the 250 MW generating unit is _________. (round off to nearest integer)
-', '**Idea used:** both units have the same frequency. So their frequency drops are equal: $\dfrac{P_1}{250} \times 6 = \dfrac{P_2}{400} \times 6.4$.
+', '**Answer: (B) 200.**
 
-1. $0.024P_1 = 0.016P_2$, so $P_2 = 1.5P_1$.
-2. $P_1 + P_2 = 2.5P_1 = 500$.
-3. $P_1 = 200$ MW, $P_2 = 300$ MW.
+### The idea
+Same frequency, same fall for both. MW per per cent: rating ÷ droop.
 
-**Trap:** (A) 192 shares the load in the ratio of the ratings only ($500 \times 250/650$). That is right only when the two regulations are equal.
+### This question
+$\dfrac{250}{6} = 41.7$; $\dfrac{400}{6.4} = 62.5$: 2 : 3. $500\cdot\dfrac25 = 200$. Option **(B)**.
 
-**Note:** the official key accepts 188 to 192 or 198 to 202.
+### Why not the others
+- **(A) 192** by rating. The great trap.
+- **(D)** the other unit. **(C)** no.
 
-**Answer: 200 MW.**
+```remember
+**Check the limit too: 200 < 250 ✓, 300 < 400 ✓.**
+```
 ', 'READY', 'NAT', 198, 202, 2, 'OFFICIAL_KEY', 'gate2022-q56', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Two generating units rated for 250 MW and 400 MW have governor speed regulations of 6% and 6.4%, respectively, from no load to full load. Both the...'), stem_md = 'Two generating units rated for 250 MW and 400 MW have governor speed regulations of 6% and 6.4%, respectively, from no load to full load. Both the generating units are operating in parallel to share a load of 500 MW. Assuming free governor action, the load
 shared in MW, by the 250 MW generating unit is _________. (round off to nearest integer)
-', solution_md = '**Idea used:** both units have the same frequency. So their frequency drops are equal: $\dfrac{P_1}{250} \times 6 = \dfrac{P_2}{400} \times 6.4$.
+', solution_md = '**Answer: (B) 200.**
 
-1. $0.024P_1 = 0.016P_2$, so $P_2 = 1.5P_1$.
-2. $P_1 + P_2 = 2.5P_1 = 500$.
-3. $P_1 = 200$ MW, $P_2 = 300$ MW.
+### The idea
+Same frequency, same fall for both. MW per per cent: rating ÷ droop.
 
-**Trap:** (A) 192 shares the load in the ratio of the ratings only ($500 \times 250/650$). That is right only when the two regulations are equal.
+### This question
+$\dfrac{250}{6} = 41.7$; $\dfrac{400}{6.4} = 62.5$: 2 : 3. $500\cdot\dfrac25 = 200$. Option **(B)**.
 
-**Note:** the official key accepts 188 to 192 or 198 to 202.
+### Why not the others
+- **(A) 192** by rating. The great trap.
+- **(D)** the other unit. **(C)** no.
 
-**Answer: 200 MW.**
+```remember
+**Check the limit too: 200 < 250 ✓, 300 < 400 ✓.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 198, nat_max = 202, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '56', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -100808,27 +102004,41 @@ shared in MW, by the 250 MW generating unit is _________. (round off to nearest 
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 20 MVA, 11.2 kV, 4-pole, 50 Hz alternator has an inertia constant of 15 MJ/MVA. If the input and output powers of the alternator are 15 MW and 10 MW,...', 'A 20 MVA, 11.2 kV, 4-pole, 50 Hz alternator has an inertia constant of 15 MJ/MVA. If the input and output powers of the alternator are 15 MW and 10 MW, respectively, the angular acceleration in mechanical degree/s² is __________. (round off to nearest integer)
-', '**Idea used:** swing equation: $M\alpha = P_m - P_e$, with $M = \dfrac{GH}{180f}$ in MJ·s per electrical degree.
+', '**Answer: (B) 75.**
 
-1. $M = \dfrac{20 \times 15}{180 \times 50} = \dfrac{300}{9000} = \dfrac{1}{30}$.
-2. $\alpha = \dfrac{15 - 10}{1/30} = 150$ electrical degrees/s².
-3. Mechanical degrees = electrical degrees ÷ pole pairs: $\dfrac{150}{2} = 75$.
+### The idea
+The formula gives electrical degrees. With 4 poles one turn of the shaft is two electrical ones: halve it.
 
-**Trap:** (C) 150 is in electrical degrees.
+### This question, step by step
+1. Energy 300 MJ: $\alpha = \dfrac{9000\cdot5}{300} = 150$ electrical
+2. ÷ 2 = 75 mechanical. Option **(B)**.
 
-**Answer: 75** (official range 74 to 76).
+### Why not the others
+- **(C) 150** electrical. The great trap.
+- **(A)** halved twice. **(D)** no.
+
+```remember
+**Mechanical = electrical ÷ pole pairs.**
+```
 ', 'READY', 'NAT', 74, 76, 2, 'OFFICIAL_KEY', 'gate2022-q57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 20 MVA, 11.2 kV, 4-pole, 50 Hz alternator has an inertia constant of 15 MJ/MVA. If the input and output powers of the alternator are 15 MW and 10 MW,...'), stem_md = 'A 20 MVA, 11.2 kV, 4-pole, 50 Hz alternator has an inertia constant of 15 MJ/MVA. If the input and output powers of the alternator are 15 MW and 10 MW, respectively, the angular acceleration in mechanical degree/s² is __________. (round off to nearest integer)
-', solution_md = '**Idea used:** swing equation: $M\alpha = P_m - P_e$, with $M = \dfrac{GH}{180f}$ in MJ·s per electrical degree.
+', solution_md = '**Answer: (B) 75.**
 
-1. $M = \dfrac{20 \times 15}{180 \times 50} = \dfrac{300}{9000} = \dfrac{1}{30}$.
-2. $\alpha = \dfrac{15 - 10}{1/30} = 150$ electrical degrees/s².
-3. Mechanical degrees = electrical degrees ÷ pole pairs: $\dfrac{150}{2} = 75$.
+### The idea
+The formula gives electrical degrees. With 4 poles one turn of the shaft is two electrical ones: halve it.
 
-**Trap:** (C) 150 is in electrical degrees.
+### This question, step by step
+1. Energy 300 MJ: $\alpha = \dfrac{9000\cdot5}{300} = 150$ electrical
+2. ÷ 2 = 75 mechanical. Option **(B)**.
 
-**Answer: 75** (official range 74 to 76).
+### Why not the others
+- **(C) 150** electrical. The great trap.
+- **(A)** halved twice. **(D)** no.
+
+```remember
+**Mechanical = electrical ÷ pole pairs.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 74, nat_max = 76, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '57', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -102292,30 +103502,42 @@ Look at the staircase: the first step comes at **half** a step height (9.8 mV). 
 and controlled such that the magnitude of the bus 1 voltage is maintained at 1.05 p.u. and the phase angle of the source current, $\phi = \theta_1 \pm \dfrac{\pi}{2}$, where $\theta_1$ is the phase angle of the bus 1 voltage. The three buses can be categorized for load flow analysis as
 
 ![Bus 2 with the alternator, bus 3 with the infinite bus, bus 1 with the controlled current source. Reactances j0.4, j0.3 and j0.3](fig:q-gate2023-q41)
-', '**Idea used:** the type of a bus depends on which two quantities are **known**.
+', '**Answer: (D) Bus 1 P − |V|, Bus 2 P − Q, Bus 3 Slack.**
 
-1. **Bus 3:** |V| and the angle are known: slack bus.
-2. **Bus 2:** P = 200 MW and Q = 40 MVAr are known: P-Q bus.
-3. **Bus 1:** |V| = 1.05 is known. The current is at 90° to the voltage, so its active power is zero: $P = 0$ is known too. So it is a P-|V| bus.
+### The idea
+Ask only: what is **known**? Voltage and angle: slack. P and Q: PQ. P and voltage: PV.
 
-**Trap:** an alternator does not always make a P-|V| bus. Here its Q is given, not its voltage. (Bus 1 works like a STATCOM: only reactive power.)
+### This question
+Bus 3: V and angle: slack. Bus 2: 200 MW, 40 MVAr: PQ. Bus 1: V = 1.05; current at 90°: P = 0: PV. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(B)** alternator, so PV. The great trap: its Q is given, not its voltage.
+- **(A)**, **(C)** no.
+
+```remember
+**Current at 90° to the voltage: P = 0. This is a STATCOM.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2023-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The three-bus power system shown in the figure has one alternator connected to bus 2 which supplies 200 MW and 40 MVAr power. Bus 3 is infinite bus having a...'), stem_md = 'The three-bus power system shown in the figure has one alternator connected to bus 2 which supplies 200 MW and 40 MVAr power. Bus 3 is infinite bus having a voltage of magnitude $|V_3|$ = 1.0 p.u. and angle of −15°. A variable current source, $|I|\angle\phi$ is connected at bus 1
 and controlled such that the magnitude of the bus 1 voltage is maintained at 1.05 p.u. and the phase angle of the source current, $\phi = \theta_1 \pm \dfrac{\pi}{2}$, where $\theta_1$ is the phase angle of the bus 1 voltage. The three buses can be categorized for load flow analysis as
 
 ![Bus 2 with the alternator, bus 3 with the infinite bus, bus 1 with the controlled current source. Reactances j0.4, j0.3 and j0.3](fig:q-gate2023-q41)
-', solution_md = '**Idea used:** the type of a bus depends on which two quantities are **known**.
+', solution_md = '**Answer: (D) Bus 1 P − |V|, Bus 2 P − Q, Bus 3 Slack.**
 
-1. **Bus 3:** |V| and the angle are known: slack bus.
-2. **Bus 2:** P = 200 MW and Q = 40 MVAr are known: P-Q bus.
-3. **Bus 1:** |V| = 1.05 is known. The current is at 90° to the voltage, so its active power is zero: $P = 0$ is known too. So it is a P-|V| bus.
+### The idea
+Ask only: what is **known**? Voltage and angle: slack. P and Q: PQ. P and voltage: PV.
 
-**Trap:** an alternator does not always make a P-|V| bus. Here its Q is given, not its voltage. (Bus 1 works like a STATCOM: only reactive power.)
+### This question
+Bus 3: V and angle: slack. Bus 2: 200 MW, 40 MVAr: PQ. Bus 1: V = 1.05; current at 90°: P = 0: PV. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(B)** alternator, so PV. The great trap: its Q is given, not its voltage.
+- **(A)**, **(C)** no.
+
+```remember
+**Current at 90° to the voltage: P = 0. This is a STATCOM.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '41', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -103278,16 +104500,22 @@ sequence diagrams are in p.u. For a bolted line-to-line fault (fault impedance =
 places).
 
 ![Positive, negative and zero sequence networks. Positive and negative: j0.1 at bus 2, j0.1 between the buses, j0.3 at bus 1. Zero: bus 1 has only j0.06 and j0.09 to the reference](fig:q-gate2023-q60)
-', '**Idea used:** line-to-line fault: no zero sequence. $I_f = \dfrac{\sqrt3E}{X_1 + X_2}$.
+', '**Answer: (C) 7.22.**
 
-1. From bus 1: to the left $0.1 + 0.1 = 0.2$, to the right $0.3$.
-2. $X_1 = \dfrac{0.2 \times 0.3}{0.5} = 0.12$. $X_2$ is the same: 0.12.
-3. No current before the fault: $E = 1$ p.u.
-4. $I_f = \dfrac{1.732}{0.24} = 7.22$ p.u.
+### The idea
+Wire to wire: no earth, no zero network. Positive and negative in a row, and √3 on top.
 
-**Trap:** (D) 8.33 is the three-phase fault current $1/0.12$. The line-to-line fault is $\dfrac{\sqrt3}{2} = 0.866$ of it when $X_1 = X_2$.
+### This question, step by step
+1. At bus 1: $0.2\parallel0.3 = 0.12$, both networks
+2. $\dfrac{\sqrt3}{0.24} = 7.22$. Option **(C)**.
 
-**Answer: 7.22** (official range 7.1 to 7.3).
+### Why not the others
+- **(D) 8.33** the three-phase fault. The great trap.
+- **(A) 4.17** forgets √3. **(B)** no.
+
+```remember
+**Two-phase fault = 86.6% of the three-phase one** (if X₁ = X₂).
+```
 ', 'READY', 'NAT', 7.1, 7.3, 2, 'OFFICIAL_KEY', 'gate2023-q60', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The two-bus power system shown in figure (i) has one alternator supplying a synchronous motor load through a Y-Δ transformer. The positive, negative and...'), stem_md = 'The two-bus power system shown in figure (i) has one alternator supplying a synchronous motor load through a Y-Δ transformer. The positive, negative and zero-sequence diagrams of the system are shown in figures (ii), (iii) and (iv), respectively. All reactances in the
@@ -103295,16 +104523,22 @@ sequence diagrams are in p.u. For a bolted line-to-line fault (fault impedance =
 places).
 
 ![Positive, negative and zero sequence networks. Positive and negative: j0.1 at bus 2, j0.1 between the buses, j0.3 at bus 1. Zero: bus 1 has only j0.06 and j0.09 to the reference](fig:q-gate2023-q60)
-', solution_md = '**Idea used:** line-to-line fault: no zero sequence. $I_f = \dfrac{\sqrt3E}{X_1 + X_2}$.
+', solution_md = '**Answer: (C) 7.22.**
 
-1. From bus 1: to the left $0.1 + 0.1 = 0.2$, to the right $0.3$.
-2. $X_1 = \dfrac{0.2 \times 0.3}{0.5} = 0.12$. $X_2$ is the same: 0.12.
-3. No current before the fault: $E = 1$ p.u.
-4. $I_f = \dfrac{1.732}{0.24} = 7.22$ p.u.
+### The idea
+Wire to wire: no earth, no zero network. Positive and negative in a row, and √3 on top.
 
-**Trap:** (D) 8.33 is the three-phase fault current $1/0.12$. The line-to-line fault is $\dfrac{\sqrt3}{2} = 0.866$ of it when $X_1 = X_2$.
+### This question, step by step
+1. At bus 1: $0.2\parallel0.3 = 0.12$, both networks
+2. $\dfrac{\sqrt3}{0.24} = 7.22$. Option **(C)**.
 
-**Answer: 7.22** (official range 7.1 to 7.3).
+### Why not the others
+- **(D) 8.33** the three-phase fault. The great trap.
+- **(A) 4.17** forgets √3. **(B)** no.
+
+```remember
+**Two-phase fault = 86.6% of the three-phase one** (if X₁ = X₂).
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 7.1, nat_max = 7.3, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '60', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -104507,27 +105741,39 @@ $P_1 = \dfrac{\Delta}{\beta x}$, $P_2 = \dfrac{\Delta}{\gamma x}$: $m = \dfrac\g
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'For a two-phase network, the phase voltages $Vp$ and $Vq$ are to be expressed in terms of sequence voltages $V\alpha$ and $V\beta$ as $\begin{bmatrix} Vp \\...', 'For a two-phase network, the phase voltages $V_p$ and $V_q$ are to be expressed in terms of sequence voltages $V_\alpha$ and $V_\beta$ as $\begin{bmatrix} V_p \\ V_q \end{bmatrix} = \mathbf S\begin{bmatrix} V_\alpha \\ V_\beta \end{bmatrix}$. The possible option(s) for matrix $\mathbf S$ is/are
-', '**Idea used:** each column of S is one **balanced set** for the two phases, as in symmetrical components. The two balanced sets are: both phases equal (1, 1), and both phases opposite (1, −1).
+', '**Answer: (A, D).**
 
-1. The matrix must also have an inverse, so that $V_\alpha$ and $V_\beta$ can be found from the phase voltages.
-2. (A) Columns (1, 1) and (1, −1): right.
-3. (D) Columns (−1, 1) and (1, 1): the same two sets in the other order: right.
-4. (B) Both columns are the same. The determinant is 0. Wrong.
-5. (C) The second column (1, 0) means that one phase has a voltage and the other has none. This is not a balanced set. Wrong. (The two columns are also not at a right angle: $1 \times 1 + 1 \times 0 \ne 0$.)
+### The idea
+Two phases: two *balanced sets*: both equal (1, 1) and both opposite (1, −1). Each column of the matrix is one set.
 
-**Answer: (A) and (D).**
+### This question
+**(A)** columns (1, 1) and (1, −1) ✓. **(D)** columns (−1, 1) and (1, 1) ✓.
+
+### Why not the others
+- **(B)** both columns alike: cannot be turned round. 
+- **(C)** (1, 0): only one phase: not balanced. The trap, since it can be inverted.
+
+```remember
+**In three phases the sets turn by 120°, in two by 180°.**
+```
 ', 'READY', 'MSQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2024-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For a two-phase network, the phase voltages $Vp$ and $Vq$ are to be expressed in terms of sequence voltages $V\alpha$ and $V\beta$ as $\begin{bmatrix} Vp \\...'), stem_md = 'For a two-phase network, the phase voltages $V_p$ and $V_q$ are to be expressed in terms of sequence voltages $V_\alpha$ and $V_\beta$ as $\begin{bmatrix} V_p \\ V_q \end{bmatrix} = \mathbf S\begin{bmatrix} V_\alpha \\ V_\beta \end{bmatrix}$. The possible option(s) for matrix $\mathbf S$ is/are
-', solution_md = '**Idea used:** each column of S is one **balanced set** for the two phases, as in symmetrical components. The two balanced sets are: both phases equal (1, 1), and both phases opposite (1, −1).
+', solution_md = '**Answer: (A, D).**
 
-1. The matrix must also have an inverse, so that $V_\alpha$ and $V_\beta$ can be found from the phase voltages.
-2. (A) Columns (1, 1) and (1, −1): right.
-3. (D) Columns (−1, 1) and (1, 1): the same two sets in the other order: right.
-4. (B) Both columns are the same. The determinant is 0. Wrong.
-5. (C) The second column (1, 0) means that one phase has a voltage and the other has none. This is not a balanced set. Wrong. (The two columns are also not at a right angle: $1 \times 1 + 1 \times 0 \ne 0$.)
+### The idea
+Two phases: two *balanced sets*: both equal (1, 1) and both opposite (1, −1). Each column of the matrix is one set.
 
-**Answer: (A) and (D).**
+### This question
+**(A)** columns (1, 1) and (1, −1) ✓. **(D)** columns (−1, 1) and (1, 1) ✓.
+
+### Why not the others
+- **(B)** both columns alike: cannot be turned round. 
+- **(C)** (1, 0): only one phase: not balanced. The trap, since it can be inverted.
+
+```remember
+**In three phases the sets turn by 120°, in two by 180°.**
+```
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '46', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -104555,23 +105801,37 @@ $P_1 = \dfrac{\Delta}{\beta x}$, $P_2 = \dfrac{\Delta}{\gamma x}$: $m = \dfrac\g
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Which of the following options is/are correct for the Automatic Generation Control (AGC) and Automatic Voltage Regulator (AVR) installed with synchronous...', 'Which of the following options is/are correct for the Automatic Generation Control (AGC) and Automatic Voltage Regulator (AVR) installed with synchronous generators?
-', '**Idea used:** active power ↔ frequency ↔ steam/water. Reactive power ↔ voltage ↔ field current.
+', '**Answer: (B, D) AGC acts globally on frequency by the mechanical power, AVR locally on voltage by the field current.**
 
-1. **AGC** changes the steam or water input (mechanical power). Frequency is the same in the whole system: a **global** effect.
-2. **AVR** changes the field current. It changes the voltage near the generator only: a **local** effect.
-3. So (B) and (D) are true. (A) and (C) have the two interchanged.
+### The idea
+Frequency is the same in the whole grid: who changes it, changes it for all. Voltage is a local matter. And: steam → P → frequency; field current → Q → voltage.
 
-**Answer: (B) and (D).**
+### This question
+**(B)** and **(D)**.
+
+### Why not the others
+**(A)**, **(C)** just turned round. The trap: read which one comes first.
+
+```remember
+**AGC: steam valve, slow. AVR: field, fast.**
+```
 ', 'READY', 'MSQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2024-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Which of the following options is/are correct for the Automatic Generation Control (AGC) and Automatic Voltage Regulator (AVR) installed with synchronous...'), stem_md = 'Which of the following options is/are correct for the Automatic Generation Control (AGC) and Automatic Voltage Regulator (AVR) installed with synchronous generators?
-', solution_md = '**Idea used:** active power ↔ frequency ↔ steam/water. Reactive power ↔ voltage ↔ field current.
+', solution_md = '**Answer: (B, D) AGC acts globally on frequency by the mechanical power, AVR locally on voltage by the field current.**
 
-1. **AGC** changes the steam or water input (mechanical power). Frequency is the same in the whole system: a **global** effect.
-2. **AVR** changes the field current. It changes the voltage near the generator only: a **local** effect.
-3. So (B) and (D) are true. (A) and (C) have the two interchanged.
+### The idea
+Frequency is the same in the whole grid: who changes it, changes it for all. Voltage is a local matter. And: steam → P → frequency; field current → Q → voltage.
 
-**Answer: (B) and (D).**
+### This question
+**(B)** and **(D)**.
+
+### Why not the others
+**(A)**, **(C)** just turned round. The trap: read which one comes first.
+
+```remember
+**AGC: steam valve, slow. AVR: field, fast.**
+```
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '47', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -105123,17 +106383,22 @@ that the power output of the generator is less than $0.5P_{max}$ during the faul
 _______ times $P_{max}$ (rounded off to 2 decimal places).
 
 ![Generator, transformer, two parallel lines, infinite bus](fig:q-gate2024-q56)
-', '**Idea used:** at the critical clearing angle: accelerating area = decelerating area. The second one can be calculated.
+', '**Answer: (A) 0.11.**
 
-1. Largest angle: where the last curve meets $P_m$ again. $\dfrac{1}{\sqrt2}\sin\delta = 0.5$, so $\sin\delta = 0.707$ and $\delta_{max} = 180^\circ - 45^\circ = 135^\circ$.
-2. $A_2 = \displaystyle\int_{90^\circ}^{135^\circ}\left(\dfrac{\sin\delta}{\sqrt2} - 0.5\right)d\delta$.
-3. First part: $\dfrac{1}{\sqrt2}(\cos90^\circ - \cos135^\circ) = \dfrac{1}{\sqrt2} \times \dfrac{1}{\sqrt2} = 0.5$.
-4. Second part: $0.5 \times \dfrac{\pi}{4} = 0.393$.
-5. $A_1 = A_2 = 0.5 - 0.393 = 0.107$.
+### The idea
+At the critical angle both areas are equal. The braking one can be worked out: from 90° to the last possible angle.
 
-**Remember:** the angle must be in radians in step 4.
+### This question, step by step
+1. Last angle: $\dfrac{\sin\delta}{\sqrt2} = 0.5$: 135°
+2. Area: $\dfrac{1}{\sqrt2}(\cos90°-\cos135°)-0.5\cdot\dfrac\pi4 = 0.5-0.393 = 0.107$. Option **(A)**.
 
-**Answer: 0.11** (official range 0.10 to 0.12).
+### Why not the others
+- **(C) 0.50** forgets the turbine part. The great trap.
+- **(D)** adds. **(B)** double.
+
+```remember
+**The curve during the fault is unknown: so go by the other area.**
+```
 ', 'READY', 'NAT', 0.1, 0.12, 3, 'OFFICIAL_KEY', 'gate2024-q56', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The single line diagram of a lossless system is shown in the figure. The system is operating in steady-state at a stable equilibrium point with the power...'), stem_md = 'The single line diagram of a lossless system is shown in the figure. The system is operating in steady-state at a stable equilibrium point with the power output of the generator being $P_{max}\sin\delta$, where δ is the load angle and the mechanical power input is $0.5P_{max}$. A fault occurs on line 2 such
@@ -105141,17 +106406,22 @@ that the power output of the generator is less than $0.5P_{max}$ during the faul
 _______ times $P_{max}$ (rounded off to 2 decimal places).
 
 ![Generator, transformer, two parallel lines, infinite bus](fig:q-gate2024-q56)
-', solution_md = '**Idea used:** at the critical clearing angle: accelerating area = decelerating area. The second one can be calculated.
+', solution_md = '**Answer: (A) 0.11.**
 
-1. Largest angle: where the last curve meets $P_m$ again. $\dfrac{1}{\sqrt2}\sin\delta = 0.5$, so $\sin\delta = 0.707$ and $\delta_{max} = 180^\circ - 45^\circ = 135^\circ$.
-2. $A_2 = \displaystyle\int_{90^\circ}^{135^\circ}\left(\dfrac{\sin\delta}{\sqrt2} - 0.5\right)d\delta$.
-3. First part: $\dfrac{1}{\sqrt2}(\cos90^\circ - \cos135^\circ) = \dfrac{1}{\sqrt2} \times \dfrac{1}{\sqrt2} = 0.5$.
-4. Second part: $0.5 \times \dfrac{\pi}{4} = 0.393$.
-5. $A_1 = A_2 = 0.5 - 0.393 = 0.107$.
+### The idea
+At the critical angle both areas are equal. The braking one can be worked out: from 90° to the last possible angle.
 
-**Remember:** the angle must be in radians in step 4.
+### This question, step by step
+1. Last angle: $\dfrac{\sin\delta}{\sqrt2} = 0.5$: 135°
+2. Area: $\dfrac{1}{\sqrt2}(\cos90°-\cos135°)-0.5\cdot\dfrac\pi4 = 0.5-0.393 = 0.107$. Option **(A)**.
 
-**Answer: 0.11** (official range 0.10 to 0.12).
+### Why not the others
+- **(C) 0.50** forgets the turbine part. The great trap.
+- **(D)** adds. **(B)** double.
+
+```remember
+**The curve during the fault is unknown: so go by the other area.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.1, nat_max = 0.12, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '56', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -107012,28 +108282,21 @@ Load ∝ speed³, motor torque ∝ $I^2$. Half speed: an eighth of the torque.
 ![A generator bus and a grid bus joined by two parallel lines. The upper line has CB1 at the generator end and CB2 at the grid end. The fault F is on this line just after CB1](fig:q-gate2025-q49)
 
 ![Four power-angle sketches, each with a steep upper curve and a lower curve. Dark area = accelerating, light area = decelerating. Fig. (i): the dark area is only between the input power line and the lower curve, starting on the upper curve; the light area is up to the upper curve. Fig. (ii): starts on the upper curve; a dark strip goes down to zero power, then a small dark triangle down to the lower curve; the light area is below the lower curve and, near δmax, below the upper curve. Fig. (iii): starts on the lower curve, a dark strip down to zero; the light area first goes up to the upper curve and then drops to the lower curve. Fig. (iv): starts on the upper curve, a dark strip down to zero; the light area rises to a flat step and then to the upper curve](fig:q-gate2025-q49-2)
-', '**Idea used:** equal area criterion. Follow the electrical power $P_e$ in time and compare it with the constant mechanical input $P_m$. Where $P_e < P_m$ the rotor speeds up (accelerating area). Where $P_e > P_m$ it slows down (decelerating area).
+', '**Answer: (B) Fig. (ii).**
 
-**Which curve is used when?**
+### The idea
+Follow the power in time. **Before:** two lines: high curve. **Fault right beside the generator:** nothing goes out: zero. **Line open:** the other line alone: lower curve. **Reclosed:** high curve again.
 
-| Time | Line condition | $P_e$ |
-|---|---|---|
-| Before the fault | both lines in | upper curve |
-| During the fault | bolted LLLG fault next to the generator bus | zero |
-| Breakers open | one line only | lower curve |
-| After reclosing | both lines in again | upper curve |
+### This question
+Start on the upper curve, strip down to zero, then lower curve, then up to the upper one near the end: figure (ii). Option **(B)**.
 
-1. Before the fault both lines work, so $\delta_0$ is where the $P_m$ line meets the **upper** curve. Fig. (iii) starts on the lower curve, so it is out.
-2. The fault is at the generator end, three phases to ground, with no fault resistance. The bus voltage is zero, so $P_e = 0$. The first accelerating area is a full strip from $P_m$ down to **zero**. Fig. (i) has no such strip, so it is out.
-3. The breakers open. $P_e$ jumps to the **lower** curve. At this angle the lower curve is still below $P_m$, so there is a small extra accelerating area until the lower curve crosses $P_m$.
-4. After that point the lower curve is above $P_m$: the decelerating area starts, bounded by the lower curve.
-5. The breakers reclose. $P_e$ jumps to the **upper** curve, so the last part of the decelerating area goes up to the upper curve, until $\delta_{max}$.
+### Why not the others
+- **(A)** not down to zero: a fault far away. The great trap.
+- **(C)** starts on the lower curve. **(D)** no lower curve.
 
-Only Fig. (ii) shows all of this. In Fig. (iv) the first part of the decelerating area ends at a flat step that belongs to no curve.
-
-**Trap:** do not stop the accelerating area when the fault is cleared. With one line out, $P_e$ can still be below $P_m$ for some time.
-
-**Answer: (B).**
+```remember
+**High → zero → low → high.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2025-q49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the system shown below, the generator was initially supplying power to the grid. A temporary LLLG bolted fault occurs at F very close to circuit breaker...'), stem_md = 'In the system shown below, the generator was initially supplying power to the grid. A temporary LLLG bolted fault occurs at F very close to circuit breaker 1. The circuit breakers open to isolate the line. The fault self-clears. The circuit breakers reclose and restore the line. Which one of the following diagrams best indicates the rotor accelerating and decelerating areas?
@@ -107041,28 +108304,21 @@ Only Fig. (ii) shows all of this. In Fig. (iv) the first part of the deceleratin
 ![A generator bus and a grid bus joined by two parallel lines. The upper line has CB1 at the generator end and CB2 at the grid end. The fault F is on this line just after CB1](fig:q-gate2025-q49)
 
 ![Four power-angle sketches, each with a steep upper curve and a lower curve. Dark area = accelerating, light area = decelerating. Fig. (i): the dark area is only between the input power line and the lower curve, starting on the upper curve; the light area is up to the upper curve. Fig. (ii): starts on the upper curve; a dark strip goes down to zero power, then a small dark triangle down to the lower curve; the light area is below the lower curve and, near δmax, below the upper curve. Fig. (iii): starts on the lower curve, a dark strip down to zero; the light area first goes up to the upper curve and then drops to the lower curve. Fig. (iv): starts on the upper curve, a dark strip down to zero; the light area rises to a flat step and then to the upper curve](fig:q-gate2025-q49-2)
-', solution_md = '**Idea used:** equal area criterion. Follow the electrical power $P_e$ in time and compare it with the constant mechanical input $P_m$. Where $P_e < P_m$ the rotor speeds up (accelerating area). Where $P_e > P_m$ it slows down (decelerating area).
+', solution_md = '**Answer: (B) Fig. (ii).**
 
-**Which curve is used when?**
+### The idea
+Follow the power in time. **Before:** two lines: high curve. **Fault right beside the generator:** nothing goes out: zero. **Line open:** the other line alone: lower curve. **Reclosed:** high curve again.
 
-| Time | Line condition | $P_e$ |
-|---|---|---|
-| Before the fault | both lines in | upper curve |
-| During the fault | bolted LLLG fault next to the generator bus | zero |
-| Breakers open | one line only | lower curve |
-| After reclosing | both lines in again | upper curve |
+### This question
+Start on the upper curve, strip down to zero, then lower curve, then up to the upper one near the end: figure (ii). Option **(B)**.
 
-1. Before the fault both lines work, so $\delta_0$ is where the $P_m$ line meets the **upper** curve. Fig. (iii) starts on the lower curve, so it is out.
-2. The fault is at the generator end, three phases to ground, with no fault resistance. The bus voltage is zero, so $P_e = 0$. The first accelerating area is a full strip from $P_m$ down to **zero**. Fig. (i) has no such strip, so it is out.
-3. The breakers open. $P_e$ jumps to the **lower** curve. At this angle the lower curve is still below $P_m$, so there is a small extra accelerating area until the lower curve crosses $P_m$.
-4. After that point the lower curve is above $P_m$: the decelerating area starts, bounded by the lower curve.
-5. The breakers reclose. $P_e$ jumps to the **upper** curve, so the last part of the decelerating area goes up to the upper curve, until $\delta_{max}$.
+### Why not the others
+- **(A)** not down to zero: a fault far away. The great trap.
+- **(C)** starts on the lower curve. **(D)** no lower curve.
 
-Only Fig. (ii) shows all of this. In Fig. (iv) the first part of the decelerating area ends at a flat step that belongs to no curve.
-
-**Trap:** do not stop the accelerating area when the fault is cleared. With one line out, $P_e$ can still be below $P_m$ for some time.
-
-**Answer: (B).**
+```remember
+**High → zero → low → high.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '49', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -107943,57 +109199,43 @@ P stays, Q shrinks. The difference is the capacitor''s; then current = Q ÷ (√
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Two units, rated at 100 MW and 150 MW, are enabled for economic load dispatch. When the overall incremental cost is 10,000 Rs./MWh, the units are dispatched...', 'Two units, rated at 100 MW and 150 MW, are enabled for economic load dispatch. When the overall incremental cost is 10,000 Rs./MWh, the units are dispatched to 50 MW and 80 MW respectively. At an overall incremental cost of 10,600 Rs./MWh, the power output of the units are 80 MW and 92 MW, respectively. The total plant MW-output (without overloading any unit) at an overall incremental cost of 11,800 Rs./MWh is ________ (round off to the nearest integer).
-', '**Idea used:** the incremental cost of each unit is a straight line, $\lambda = b + cP$. Two points fix each line. When a unit reaches its limit it stays at the limit.
+', '**Answer: (D) 216.**
 
-**Unit 1 (limit 100 MW)**
+### The idea
+Each unit''s cost line is straight. Draw it on to 11 800, but stop at the unit''s limit.
 
-1. $\lambda$ rises by $10600 - 10000 = 600$ while $P_1$ rises by $80 - 50 = 30$ MW.
-2. Slope: $\dfrac{600}{30} = 20$ Rs/MWh per MW.
-3. From 10,000 to 11,800 is a rise of 1800. $P_1$ would rise by $\dfrac{1800}{20} = 90$ MW.
-4. $P_1 = 50 + 90 = 140$ MW. This is more than the rating of 100 MW.
-5. So unit 1 is held at $P_1 = 100$ MW.
+### This question, step by step
+1. Unit 1: 600 Rs for 30 MW; 1800 Rs: +90: 140: too much, so 100
+2. Unit 2: 600 Rs for 12 MW; 1800: +36: 116
+3. 216. Option **(D)**.
 
-**Unit 2 (limit 150 MW)**
+### Why not the others
+- **(B) 256** without the limit. The great trap.
+- **(A)** both full. **(C)** no.
 
-6. $P_2$ rises by $92 - 80 = 12$ MW for 600.
-7. Slope: $\dfrac{600}{12} = 50$.
-8. For a rise of 1800: $\dfrac{1800}{50} = 36$ MW.
-9. $P_2 = 80 + 36 = 116$ MW. Within the limit.
-
-**Total:** $100 + 116 = 216$ MW.
-
-**Without a calculator:** the rise 1800 is 3 times 600. So $P_1 = 50 + 3 \times 30 = 140 \to 100$, and $P_2 = 80 + 3 \times 12 = 116$.
-
-**Trap:** (B) 256 forgets the 100 MW limit of unit 1.
-
-**Answer: 216 MW, option (D).**
+```remember
+**The words *without overloading* are the hint.**
+```
 ', 'READY', 'NAT', 216, 216, 2, 'OFFICIAL_KEY', 'gate2025-q64', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Two units, rated at 100 MW and 150 MW, are enabled for economic load dispatch. When the overall incremental cost is 10,000 Rs./MWh, the units are dispatched...'), stem_md = 'Two units, rated at 100 MW and 150 MW, are enabled for economic load dispatch. When the overall incremental cost is 10,000 Rs./MWh, the units are dispatched to 50 MW and 80 MW respectively. At an overall incremental cost of 10,600 Rs./MWh, the power output of the units are 80 MW and 92 MW, respectively. The total plant MW-output (without overloading any unit) at an overall incremental cost of 11,800 Rs./MWh is ________ (round off to the nearest integer).
-', solution_md = '**Idea used:** the incremental cost of each unit is a straight line, $\lambda = b + cP$. Two points fix each line. When a unit reaches its limit it stays at the limit.
+', solution_md = '**Answer: (D) 216.**
 
-**Unit 1 (limit 100 MW)**
+### The idea
+Each unit''s cost line is straight. Draw it on to 11 800, but stop at the unit''s limit.
 
-1. $\lambda$ rises by $10600 - 10000 = 600$ while $P_1$ rises by $80 - 50 = 30$ MW.
-2. Slope: $\dfrac{600}{30} = 20$ Rs/MWh per MW.
-3. From 10,000 to 11,800 is a rise of 1800. $P_1$ would rise by $\dfrac{1800}{20} = 90$ MW.
-4. $P_1 = 50 + 90 = 140$ MW. This is more than the rating of 100 MW.
-5. So unit 1 is held at $P_1 = 100$ MW.
+### This question, step by step
+1. Unit 1: 600 Rs for 30 MW; 1800 Rs: +90: 140: too much, so 100
+2. Unit 2: 600 Rs for 12 MW; 1800: +36: 116
+3. 216. Option **(D)**.
 
-**Unit 2 (limit 150 MW)**
+### Why not the others
+- **(B) 256** without the limit. The great trap.
+- **(A)** both full. **(C)** no.
 
-6. $P_2$ rises by $92 - 80 = 12$ MW for 600.
-7. Slope: $\dfrac{600}{12} = 50$.
-8. For a rise of 1800: $\dfrac{1800}{50} = 36$ MW.
-9. $P_2 = 80 + 36 = 116$ MW. Within the limit.
-
-**Total:** $100 + 116 = 216$ MW.
-
-**Without a calculator:** the rise 1800 is 3 times 600. So $P_1 = 50 + 3 \times 30 = 140 \to 100$, and $P_2 = 80 + 3 \times 12 = 116$.
-
-**Trap:** (B) 256 forgets the 100 MW limit of unit 1.
-
-**Answer: 216 MW, option (D).**
+```remember
+**The words *without overloading* are the hint.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 216, nat_max = 216, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '64', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -109105,34 +110347,23 @@ $$I_A = 572.812 + j50.115 \text{ A}, \quad I_B = -254.525 - j459.175 \text{ A}, 
 ![Main CTs (300:5) on the three phases A, B and C feed three equal star-connected resistors R. The three CT secondaries also feed the star-connected primary (neutral grounded) of an auxiliary transformer, whose secondary windings are joined in a closed delta. I_AR is the current in the R of phase A](fig:q-gate2026-q39)
 
 Given that the CTs are ideal with no saturation, and the turns ratio of the Main CT is 300:5 and that of the Auxiliary Transformer (YnΔ) is 2:1 on every phase, the value of $I_{AR}$, rounded off to three decimal places, is:
-', '**Idea used:** the auxiliary transformer has a grounded star on one side and a **closed delta** on the other. This is a zero-sequence trap: it is a very low impedance for the equal (zero-sequence) part of the three currents and an open circuit for the rest. So the zero-sequence current goes into the auxiliary transformer, and only the remaining part goes to the resistors.
+', '**Answer: (D) 8.954 ∠4.105° A.**
 
-**Step 1: zero-sequence part of phase A**
+### The idea
+An earthed star with a closed delta is a **trap for zero sequence**: that part runs in there easily. Only the rest goes through the resistor.
 
-1. Real parts: $572.812 - 254.525 - 207.083 = 111.204$.
-2. Imaginary parts: $50.115 - 459.175 + 444.091 = 35.031$.
-3. $I_0 = \dfrac{111.204 + j35.031}{3} = 37.068 + j11.677$ A.
+### This question, step by step
+1. Zero part: a third of the sum: $37.07+j11.68$
+2. A without it: $535.7+j38.4 = 537.2\angle4.1°$
+3. ÷ 60: 8.954 A. Option **(D)**.
 
-**Step 2: what is left in phase A**
+### Why not the others
+- **(C) 537** the primary value. **(B) 0.653** just the zero part. The great traps.
+- **(A)** no.
 
-4. $I_A - I_0 = (572.812 - 37.068) + j(50.115 - 11.677) = 535.744 + j38.438$ A.
-5. Magnitude: $\sqrt{535.744^2 + 38.438^2} \approx 537.1$ A.
-6. Angle: $\tan^{-1}\dfrac{38.438}{535.744} \approx 4.10^\circ$.
-
-**Step 3: go to the CT secondary**
-
-7. CT ratio: $\dfrac{300}{5} = 60$.
-8. $I_{AR} = \dfrac{537.1}{60} \approx 8.95$ A at $4.1^\circ$.
-
-The closest option is (D). (The printed option is about 0.002 A higher because of rounding in the question data.)
-
-**Why the 2:1 ratio does not matter:** in a closed delta, the same current flows in all three secondary windings. This forces the three primary currents to be equal, whatever the turns ratio is. Equal currents = zero-sequence currents only.
-
-**Without a calculator:** the resistors get a secondary current, so 537 A is impossible: (C) is out. $573/60 \approx 9.5$ A minus the zero-sequence part ($37/60 \approx 0.6$) gives about $8.9$ A: (D).
-
-**Trap:** (B) 0.65 A is close to the zero-sequence current itself, which flows in the auxiliary transformer and not in R.
-
-**Answer: (D).**
+```remember
+**That is how one keeps outside earth faults from tripping a transformer relay.** The 2 : 1 is not needed.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2026-q39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown, the phase currents are $$IA = 572.812 + j50.115 \text{ A}, \quad IB = -254.525 - j459.175 \text{ A}, \quad IC = -207.083 + j444.091...'), stem_md = 'In the circuit shown, the phase currents are
@@ -109142,34 +110373,23 @@ $$I_A = 572.812 + j50.115 \text{ A}, \quad I_B = -254.525 - j459.175 \text{ A}, 
 ![Main CTs (300:5) on the three phases A, B and C feed three equal star-connected resistors R. The three CT secondaries also feed the star-connected primary (neutral grounded) of an auxiliary transformer, whose secondary windings are joined in a closed delta. I_AR is the current in the R of phase A](fig:q-gate2026-q39)
 
 Given that the CTs are ideal with no saturation, and the turns ratio of the Main CT is 300:5 and that of the Auxiliary Transformer (YnΔ) is 2:1 on every phase, the value of $I_{AR}$, rounded off to three decimal places, is:
-', solution_md = '**Idea used:** the auxiliary transformer has a grounded star on one side and a **closed delta** on the other. This is a zero-sequence trap: it is a very low impedance for the equal (zero-sequence) part of the three currents and an open circuit for the rest. So the zero-sequence current goes into the auxiliary transformer, and only the remaining part goes to the resistors.
+', solution_md = '**Answer: (D) 8.954 ∠4.105° A.**
 
-**Step 1: zero-sequence part of phase A**
+### The idea
+An earthed star with a closed delta is a **trap for zero sequence**: that part runs in there easily. Only the rest goes through the resistor.
 
-1. Real parts: $572.812 - 254.525 - 207.083 = 111.204$.
-2. Imaginary parts: $50.115 - 459.175 + 444.091 = 35.031$.
-3. $I_0 = \dfrac{111.204 + j35.031}{3} = 37.068 + j11.677$ A.
+### This question, step by step
+1. Zero part: a third of the sum: $37.07+j11.68$
+2. A without it: $535.7+j38.4 = 537.2\angle4.1°$
+3. ÷ 60: 8.954 A. Option **(D)**.
 
-**Step 2: what is left in phase A**
+### Why not the others
+- **(C) 537** the primary value. **(B) 0.653** just the zero part. The great traps.
+- **(A)** no.
 
-4. $I_A - I_0 = (572.812 - 37.068) + j(50.115 - 11.677) = 535.744 + j38.438$ A.
-5. Magnitude: $\sqrt{535.744^2 + 38.438^2} \approx 537.1$ A.
-6. Angle: $\tan^{-1}\dfrac{38.438}{535.744} \approx 4.10^\circ$.
-
-**Step 3: go to the CT secondary**
-
-7. CT ratio: $\dfrac{300}{5} = 60$.
-8. $I_{AR} = \dfrac{537.1}{60} \approx 8.95$ A at $4.1^\circ$.
-
-The closest option is (D). (The printed option is about 0.002 A higher because of rounding in the question data.)
-
-**Why the 2:1 ratio does not matter:** in a closed delta, the same current flows in all three secondary windings. This forces the three primary currents to be equal, whatever the turns ratio is. Equal currents = zero-sequence currents only.
-
-**Without a calculator:** the resistors get a secondary current, so 537 A is impossible: (C) is out. $573/60 \approx 9.5$ A minus the zero-sequence part ($37/60 \approx 0.6$) gives about $8.9$ A: (D).
-
-**Trap:** (B) 0.65 A is close to the zero-sequence current itself, which flows in the auxiliary transformer and not in R.
-
-**Answer: (D).**
+```remember
+**That is how one keeps outside earth faults from tripping a transformer relay.** The 2 : 1 is not needed.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2026-q39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '39', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -110364,36 +111584,23 @@ $P_{Loss} = 0.001(P_{G2} - 50)^2$ MW
 When the generators are operating at their optimal generation, meeting the total load requirement, the real power loss in the system is ________ MW *(Round off to one decimal place)*
 
 Consider the Lagrange multiplier $\lambda = 70.25$ for optimal generation.
-', '**Idea used:** with line losses, the condition for the cheapest generation is $\dfrac{dC_i}{dP_i} = \lambda\left(1 - \dfrac{\partial P_{Loss}}{\partial P_i}\right)$ for each unit. $\lambda$ is given, so solve each unit alone.
+', '**Answer: (B) 20.0.**
 
-**Unit 2 (the loss depends only on $P_{G2}$)**
+### The idea
+With losses: cost of the next MW = λ × the part of it that **arrives**. λ is given, so unit 2 can be solved alone.
 
-1. Incremental cost: $\dfrac{dC_2}{dP_{G2}} = 50 + 0.002P_{G2}$.
-2. Incremental loss: $\dfrac{\partial P_{Loss}}{\partial P_{G2}} = 0.002(P_{G2} - 50) = 0.002P_{G2} - 0.1$.
-3. $1 - $ incremental loss $= 1.1 - 0.002P_{G2}$.
-4. Condition: $50 + 0.002P_{G2} = 70.25(1.1 - 0.002P_{G2})$.
-5. Right side: $77.275 - 0.1405P_{G2}$.
-6. Collect: $0.1425P_{G2} = 27.275$.
-7. $P_{G2} = \dfrac{27.275}{0.1425} = 191.4$ MW.
+### This question, step by step
+1. $50+0.002P = 70.25\,(1-0.002(P-50))$
+2. $0.1425P = 27.275$: 191.4 MW
+3. $0.001\cdot141.4^2 = 20.0$ MW. Option **(B)**.
 
-**Loss**
+### Why not the others
+- **(C) 36.6** $= 0.001\cdot191.4^2$: forgets −50. The great trap.
+- **(D)** the 141.4 itself. **(A)** no.
 
-8. $P_{G2} - 50 = 141.4$.
-9. $P_{Loss} = 0.001 \times 141.4^2 = 0.001 \times 19994 = 20.0$ MW.
-
-**Check with unit 1 and the power balance**
-
-10. Unit 1 has no effect on the loss: $50 + 0.02P_{G1} = 70.25$, so $P_{G1} = \dfrac{20.25}{0.02} = 1012.5$ MW.
-11. Total generation: $1012.5 + 191.4 = 1203.9$ MW.
-12. Load + loss: $1184 + 20.0 = 1204.0$ MW. They agree.
-
-**Without a calculator:** use the power balance. $P_{G1} = 1012.5$ is easy. Then $P_{G2} = 1184 + P_{Loss} - 1012.5 = 171.5 + P_{Loss}$. Try 20: $P_{G2} = 191.5$, and $0.001 \times 141.5^2 \approx 20.0$. It fits.
-
-**About the official key:** marks were given to all. The paper prints the cost in Rs/MWh, but a cost function of this form is in Rs/h.
-
-**Trap:** do not put $\dfrac{dC_2}{dP_{G2}} = \lambda$ without the loss term. That gives a very large $P_{G2}$.
-
-**Answer: 20.0 MW, option (B).**
+```remember
+**The loss does not contain P₁: so unit 1 is not needed.**
+```
 ', 'READY', 'NAT', 19.8, 20.1, 3, 'UNVERIFIED', 'gate2026-q58', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A system with two generators G1 and G2 (without generator limits) is shown. The total load on the system is 1184 MW. The expressions for the cost of...'), stem_md = 'A system with two generators G1 and G2 (without generator limits) is shown.
@@ -110411,36 +111618,23 @@ $P_{Loss} = 0.001(P_{G2} - 50)^2$ MW
 When the generators are operating at their optimal generation, meeting the total load requirement, the real power loss in the system is ________ MW *(Round off to one decimal place)*
 
 Consider the Lagrange multiplier $\lambda = 70.25$ for optimal generation.
-', solution_md = '**Idea used:** with line losses, the condition for the cheapest generation is $\dfrac{dC_i}{dP_i} = \lambda\left(1 - \dfrac{\partial P_{Loss}}{\partial P_i}\right)$ for each unit. $\lambda$ is given, so solve each unit alone.
+', solution_md = '**Answer: (B) 20.0.**
 
-**Unit 2 (the loss depends only on $P_{G2}$)**
+### The idea
+With losses: cost of the next MW = λ × the part of it that **arrives**. λ is given, so unit 2 can be solved alone.
 
-1. Incremental cost: $\dfrac{dC_2}{dP_{G2}} = 50 + 0.002P_{G2}$.
-2. Incremental loss: $\dfrac{\partial P_{Loss}}{\partial P_{G2}} = 0.002(P_{G2} - 50) = 0.002P_{G2} - 0.1$.
-3. $1 - $ incremental loss $= 1.1 - 0.002P_{G2}$.
-4. Condition: $50 + 0.002P_{G2} = 70.25(1.1 - 0.002P_{G2})$.
-5. Right side: $77.275 - 0.1405P_{G2}$.
-6. Collect: $0.1425P_{G2} = 27.275$.
-7. $P_{G2} = \dfrac{27.275}{0.1425} = 191.4$ MW.
+### This question, step by step
+1. $50+0.002P = 70.25\,(1-0.002(P-50))$
+2. $0.1425P = 27.275$: 191.4 MW
+3. $0.001\cdot141.4^2 = 20.0$ MW. Option **(B)**.
 
-**Loss**
+### Why not the others
+- **(C) 36.6** $= 0.001\cdot191.4^2$: forgets −50. The great trap.
+- **(D)** the 141.4 itself. **(A)** no.
 
-8. $P_{G2} - 50 = 141.4$.
-9. $P_{Loss} = 0.001 \times 141.4^2 = 0.001 \times 19994 = 20.0$ MW.
-
-**Check with unit 1 and the power balance**
-
-10. Unit 1 has no effect on the loss: $50 + 0.02P_{G1} = 70.25$, so $P_{G1} = \dfrac{20.25}{0.02} = 1012.5$ MW.
-11. Total generation: $1012.5 + 191.4 = 1203.9$ MW.
-12. Load + loss: $1184 + 20.0 = 1204.0$ MW. They agree.
-
-**Without a calculator:** use the power balance. $P_{G1} = 1012.5$ is easy. Then $P_{G2} = 1184 + P_{Loss} - 1012.5 = 171.5 + P_{Loss}$. Try 20: $P_{G2} = 191.5$, and $0.001 \times 141.5^2 \approx 20.0$. It fits.
-
-**About the official key:** marks were given to all. The paper prints the cost in Rs/MWh, but a cost function of this form is in Rs/h.
-
-**Trap:** do not put $\dfrac{dC_2}{dP_{G2}} = \lambda$ without the loss term. That gives a very large $P_{G2}$.
-
-**Answer: 20.0 MW, option (B).**
+```remember
+**The loss does not contain P₁: so unit 1 is not needed.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 19.8, nat_max = 20.1, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate2026-q58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '58', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;

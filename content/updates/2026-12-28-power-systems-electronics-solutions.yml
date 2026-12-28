@@ -1,0 +1,7 @@
+title: "Full solutions for the rest of Power Systems and the first part of Power Electronics"
+lines:
+  - "The rest of Power Systems (load flow, economic dispatch, stability, faults, protection, HVDC) and the first part of Power Electronics (devices, rectifiers) now have full solutions in the mock analysis style."
+links:
+  - page: /practise
+    label: Practise
+prs: [179]
