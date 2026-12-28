@@ -1173,26 +1173,44 @@ $T = T_1\left(1+\dfrac{V_{in}}{V_{ref}}\right)$. **Whole mains periods as fillin
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'An electrostatic potential is given by $\phi = 2x\sqrt{y}$ volts in the rectangular co-ordinate system. The magnitude of the electric field at $x = 1$ m, $y...', 'An electrostatic potential is given by $\phi = 2x\sqrt{y}$ volts in the rectangular co-ordinate system. The
 magnitude of the electric field at $x = 1$ m, $y = 1$ m is ______ V/m
-', '**Idea used:** the electric field is minus the gradient of the potential, $\vec E = -\nabla \phi$.
+', '**Answer: (D) 2.236.**
 
-1. $\dfrac{\partial \phi}{\partial x} = 2\sqrt{y} = 2$ at $y = 1$.
-2. $\dfrac{\partial \phi}{\partial y} = 2x \cdot \dfrac{1}{2\sqrt{y}} = \dfrac{x}{\sqrt{y}} = 1$ at $x = 1$, $y = 1$.
-3. So $\vec E = -(2\,\hat a_x + 1\,\hat a_y)$ and $|\vec E| = \sqrt{2^2 + 1^2} = \sqrt 5 \approx 2.236$ V/m.
-4. Adding the two parts as plain numbers gives 3, which is the trap.
+### The idea
+Field = slope of the potential. Slope along x and slope along y stand at a right angle: Pythagoras.
 
-**Answer: about 2.236 V/m.**
+### This question, step by step
+1. Along x: $2\sqrt y = 2$
+2. Along y: $\dfrac{x}{\sqrt y} = 1$
+3. $\sqrt{4+1} = 2.236$ V/m. Option **(D)**.
+
+### Why not the others
+- **(B) 3** adds straight. The great trap.
+- **(A)**, **(C)** only one part.
+
+```remember
+**Magnitude: root of squares.** (Direction: minus both, downhill.)
+```
 ', 'READY', 'NAT', 2.23, 2.24, 1, 'REVIEWED', 'gate1992-q2.9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An electrostatic potential is given by $\phi = 2x\sqrt{y}$ volts in the rectangular co-ordinate system. The magnitude of the electric field at $x = 1$ m, $y...'), stem_md = 'An electrostatic potential is given by $\phi = 2x\sqrt{y}$ volts in the rectangular co-ordinate system. The
 magnitude of the electric field at $x = 1$ m, $y = 1$ m is ______ V/m
-', solution_md = '**Idea used:** the electric field is minus the gradient of the potential, $\vec E = -\nabla \phi$.
+', solution_md = '**Answer: (D) 2.236.**
 
-1. $\dfrac{\partial \phi}{\partial x} = 2\sqrt{y} = 2$ at $y = 1$.
-2. $\dfrac{\partial \phi}{\partial y} = 2x \cdot \dfrac{1}{2\sqrt{y}} = \dfrac{x}{\sqrt{y}} = 1$ at $x = 1$, $y = 1$.
-3. So $\vec E = -(2\,\hat a_x + 1\,\hat a_y)$ and $|\vec E| = \sqrt{2^2 + 1^2} = \sqrt 5 \approx 2.236$ V/m.
-4. Adding the two parts as plain numbers gives 3, which is the trap.
+### The idea
+Field = slope of the potential. Slope along x and slope along y stand at a right angle: Pythagoras.
 
-**Answer: about 2.236 V/m.**
+### This question, step by step
+1. Along x: $2\sqrt y = 2$
+2. Along y: $\dfrac{x}{\sqrt y} = 1$
+3. $\sqrt{4+1} = 2.236$ V/m. Option **(D)**.
+
+### Why not the others
+- **(B) 3** adds straight. The great trap.
+- **(A)**, **(C)** only one part.
+
+```remember
+**Magnitude: root of squares.** (Direction: minus both, downhill.)
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 2.23, nat_max = 2.24, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1992-q2.9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1992'), '2.9', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -1749,16 +1767,21 @@ The resistance is just below 2 Ω, so the current is just **above** half an ampe
 $$G(s) = \frac{1}{(s-1)(s+2)(s+3)}$$
 
 The Nyquist plot of $G$ encircles the origin
-', '**Idea used:** the principle of the argument. When $s$ goes once around the whole right half plane, the number of times $G(s)$ goes around the **origin** is $Z - P$. Here $Z$ and $P$ are the zeros and poles of $G(s)$ itself inside the right half plane.
+', '**Answer: (B) Once.**
 
-1. Zeros of $G(s)$: none, so $Z = 0$.
-2. Poles of $G(s)$: $s = +1,\ -2,\ -3$. Only $s = +1$ is in the right half plane, so $P = 1$.
-3. Number of encirclements $= Z - P = 0 - 1 = -1$.
-4. The minus sign gives only the direction (opposite to that of the $s$ contour). So the plot goes around the origin **once**.
+### The idea
+Round the **origin**, not round −1. Then one counts simply the zeros and poles of $G$ itself in the right half: turns = $Z-P$.
 
-**Trap:** for stability we count encirclements of $-1$, where $Z$ means zeros of $1 + G$. This question asks about the **origin**, so the zeros and poles of $G$ itself are used.
+### This question
+Zeros: none. Pole on the right: one ($s = 1$). So one turn (anticlockwise). Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** if one looks only at zeros. The trap.
+- **(D)** counts all poles.
+
+```remember
+**Round 0: poles and zeros of G. Round −1: those of 1+G.** Read which point is asked.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1992-q1.4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A unity feedback system has the open loop transfer function $$G(s) = \frac{1}{(s-1)(s+2)(s+3)}$$ The Nyquist plot of $G$ encircles the origin'), stem_md = 'A unity feedback system has the open loop transfer function
@@ -1766,16 +1789,21 @@ The Nyquist plot of $G$ encircles the origin
 $$G(s) = \frac{1}{(s-1)(s+2)(s+3)}$$
 
 The Nyquist plot of $G$ encircles the origin
-', solution_md = '**Idea used:** the principle of the argument. When $s$ goes once around the whole right half plane, the number of times $G(s)$ goes around the **origin** is $Z - P$. Here $Z$ and $P$ are the zeros and poles of $G(s)$ itself inside the right half plane.
+', solution_md = '**Answer: (B) Once.**
 
-1. Zeros of $G(s)$: none, so $Z = 0$.
-2. Poles of $G(s)$: $s = +1,\ -2,\ -3$. Only $s = +1$ is in the right half plane, so $P = 1$.
-3. Number of encirclements $= Z - P = 0 - 1 = -1$.
-4. The minus sign gives only the direction (opposite to that of the $s$ contour). So the plot goes around the origin **once**.
+### The idea
+Round the **origin**, not round −1. Then one counts simply the zeros and poles of $G$ itself in the right half: turns = $Z-P$.
 
-**Trap:** for stability we count encirclements of $-1$, where $Z$ means zeros of $1 + G$. This question asks about the **origin**, so the zeros and poles of $G$ itself are used.
+### This question
+Zeros: none. Pole on the right: one ($s = 1$). So one turn (anticlockwise). Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** if one looks only at zeros. The trap.
+- **(D)** counts all poles.
+
+```remember
+**Round 0: poles and zeros of G. Round −1: those of 1+G.** Read which point is asked.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1992-q1.4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1992'), '1.4', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -1801,35 +1829,43 @@ The Nyquist plot of $G$ encircles the origin
     VALUES (subj, tid, 'For what values of $a$ does the system shown in the figure have a zero steady state error [i.e., $\lim\limits{t\to\infty} \varepsilon(t) = 0$] for a step input?', 'For what values of $a$ does the system shown in the figure have a zero steady state error [i.e., $\lim\limits_{t\to\infty} \varepsilon(t) = 0$] for a step input?
 
 ![A loop with forward block (s + 1)/(s² + 5s + a) and negative feedback block 1/(s + 4). The error epsilon(t) is the output of the summing point](fig:q-gate1992-1-7)
-', '**Idea used:** for a unit step, $\varepsilon(\infty) = \dfrac{1}{1 + G(0)H(0)}$. It is zero only when $G(0)H(0)$ is infinite, that is, when the loop has a pole at $s = 0$.
+', '**Answer: (B) $a = 0$.**
 
-1. $G(0) = \dfrac{0+1}{0+0+a} = \dfrac{1}{a}$.
-2. $H(0) = \dfrac{1}{4}$.
-3. $\varepsilon(\infty) = \dfrac{1}{1 + \frac{1}{4a}} = \dfrac{4a}{4a+1}$.
-4. This is zero only for $a = 0$.
-5. Check that the loop is stable for $a = 0$. Characteristic equation: $s(s+5)(s+4) + (s+1) = 0$.
-6. Multiply out: $s^3 + 9s^2 + 21s + 1 = 0$. All coefficients are positive and $9 \times 21 > 1 \times 1$, so it is stable (Routh).
+### The idea
+A step leaves no error only if there is an **integrator** in the loop: a pole at $s = 0$. The bottom $s^2+5s+a$ has one just when $a = 0$.
 
-**Trap:** always check stability. A zero steady-state error has a meaning only in a stable loop.
+### This question, step by step
+1. $a = 0$: $s(s+5)$ ✓
+2. Stable? $s^3+9s^2+21s+1$: $9\cdot21>1$ ✓. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)**, **(C)** any $a>0$ leaves $\dfrac{4a}{4a+1}$. The trap: *more must be better*.
+- **(D)** no.
+
+```remember
+**No error to a step ⇔ integrator in the loop (type 1) and stable.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1992-q1.7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For what values of $a$ does the system shown in the figure have a zero steady state error [i.e., $\lim\limits{t\to\infty} \varepsilon(t) = 0$] for a step input?'), stem_md = 'For what values of $a$ does the system shown in the figure have a zero steady state error [i.e., $\lim\limits_{t\to\infty} \varepsilon(t) = 0$] for a step input?
 
 ![A loop with forward block (s + 1)/(s² + 5s + a) and negative feedback block 1/(s + 4). The error epsilon(t) is the output of the summing point](fig:q-gate1992-1-7)
-', solution_md = '**Idea used:** for a unit step, $\varepsilon(\infty) = \dfrac{1}{1 + G(0)H(0)}$. It is zero only when $G(0)H(0)$ is infinite, that is, when the loop has a pole at $s = 0$.
+', solution_md = '**Answer: (B) $a = 0$.**
 
-1. $G(0) = \dfrac{0+1}{0+0+a} = \dfrac{1}{a}$.
-2. $H(0) = \dfrac{1}{4}$.
-3. $\varepsilon(\infty) = \dfrac{1}{1 + \frac{1}{4a}} = \dfrac{4a}{4a+1}$.
-4. This is zero only for $a = 0$.
-5. Check that the loop is stable for $a = 0$. Characteristic equation: $s(s+5)(s+4) + (s+1) = 0$.
-6. Multiply out: $s^3 + 9s^2 + 21s + 1 = 0$. All coefficients are positive and $9 \times 21 > 1 \times 1$, so it is stable (Routh).
+### The idea
+A step leaves no error only if there is an **integrator** in the loop: a pole at $s = 0$. The bottom $s^2+5s+a$ has one just when $a = 0$.
 
-**Trap:** always check stability. A zero steady-state error has a meaning only in a stable loop.
+### This question, step by step
+1. $a = 0$: $s(s+5)$ ✓
+2. Stable? $s^3+9s^2+21s+1$: $9\cdot21>1$ ✓. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)**, **(C)** any $a>0$ leaves $\dfrac{4a}{4a+1}$. The trap: *more must be better*.
+- **(D)** no.
+
+```remember
+**No error to a step ⇔ integrator in the loop (type 1) and stable.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1992-q1.7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1992'), '1.7', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -3997,21 +4033,39 @@ $h$ mixes voltage and current → **minus** sign. $Z$ and $Y$ do not mix → pla
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'When a charge is given to a conductor', 'When a charge is given to a conductor
-', '**Idea used:** in a conductor the charges move until the field inside is zero, so all the charge sits on the **surface**, and the whole conductor is at one potential.
+', '**Answer: (C) it distributes on the surface, inversely proportional to the radius of curvature.**
 
-1. Equal potential everywhere needs more charge where the surface is sharply curved (small radius): surface charge density $\propto 1/r$ (this is why sharp points discharge, as in lightning rods).
-2. Uniform spread (A) happens only for a sphere. (The answer list in our copy says (A), which holds only for a sphere.)
+### The idea
+Equal charges push each other away and flee to the skin. At a point they crowd: there they are pushed together from only one side.
 
-**Answer: (C).**
+### This question
+Small radius (sharp) = much charge. Option **(C)**.
+
+### Why not the others
+- **(A)** *uniformly*: only on a **ball**. The great trap.
+- **(B)** in the volume: that holds for insulators. **(D)** likewise.
+
+```remember
+**Sharp = crowded = strong field.** So lightning rods are pointed and high-voltage parts are round.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1994-q1.4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'When a charge is given to a conductor'), stem_md = 'When a charge is given to a conductor
-', solution_md = '**Idea used:** in a conductor the charges move until the field inside is zero, so all the charge sits on the **surface**, and the whole conductor is at one potential.
+', solution_md = '**Answer: (C) it distributes on the surface, inversely proportional to the radius of curvature.**
 
-1. Equal potential everywhere needs more charge where the surface is sharply curved (small radius): surface charge density $\propto 1/r$ (this is why sharp points discharge, as in lightning rods).
-2. Uniform spread (A) happens only for a sphere. (The answer list in our copy says (A), which holds only for a sphere.)
+### The idea
+Equal charges push each other away and flee to the skin. At a point they crowd: there they are pushed together from only one side.
 
-**Answer: (C).**
+### This question
+Small radius (sharp) = much charge. Option **(C)**.
+
+### Why not the others
+- **(A)** *uniformly*: only on a **ball**. The great trap.
+- **(B)** in the volume: that holds for insulators. **(D)** likewise.
+
+```remember
+**Sharp = crowded = strong field.** So lightning rods are pointed and high-voltage parts are round.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1994-q1.4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '1.4', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -4308,24 +4362,42 @@ HVDC: good line, costly ends. It can also join two grids of different frequency.
 figure is
 
 ![R(s) passes through a gain block of 3 to a summing junction; the junction output goes through an integrator 1/s to give C(s), and C(s) is fed back (unity, negative) to the summing junction](fig:q-gate1994-1-10)
-', '**Idea used:** one integrator means one state; take the integrator output as the state, $x = c$.
+', '**Answer: (C) [−1].**
 
-1. $\dot x = 3r - x$.
-2. So $A = [-1]$ (and $B = [3]$). The system is first order, so A is 1 × 1 (rules out A, B).
+### The idea
+As many states as integrators. Here one: so $A$ is a single number.
 
-**Answer: (C).**
+### This question
+$\dot x = 3r-x$: $A = [-1]$. Option **(C)**.
+
+### Why not the others
+- **(D) [3]** is $B$. The great trap.
+- **(A)**, **(B)** two states: too many.
+
+```remember
+**What comes back to the integrator is A, what comes from outside is B.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q1.10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The matrix A of any state-space equations for the transfer function C(s)/R(s) of the system shown below in the figure is'), stem_md = 'The matrix A of any state-space equations for the transfer function C(s)/R(s) of the system shown below in the
 figure is
 
 ![R(s) passes through a gain block of 3 to a summing junction; the junction output goes through an integrator 1/s to give C(s), and C(s) is fed back (unity, negative) to the summing junction](fig:q-gate1994-1-10)
-', solution_md = '**Idea used:** one integrator means one state; take the integrator output as the state, $x = c$.
+', solution_md = '**Answer: (C) [−1].**
 
-1. $\dot x = 3r - x$.
-2. So $A = [-1]$ (and $B = [3]$). The system is first order, so A is 1 × 1 (rules out A, B).
+### The idea
+As many states as integrators. Here one: so $A$ is a single number.
 
-**Answer: (C).**
+### This question
+$\dot x = 3r-x$: $A = [-1]$. Option **(C)**.
+
+### Why not the others
+- **(D) [3]** is $B$. The great trap.
+- **(A)**, **(B)** two states: too many.
+
+```remember
+**What comes back to the integrator is A, what comes from outside is B.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q1.10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '1.10', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -4619,14 +4691,24 @@ Left: (a) Line charge, (b) Magnetic flux density, (c) Displacement current, (d) 
 Right: (P) Maxwell, (Q) Poynting''s vector, (R) Transmission line conductors, (S) Biot-Savart''s law, (T) Gauss''s law,
 (U) Faraday''s law.
 (The paper asked for matched pairs; these four options are ours.)
-', '**Idea used:** link each quantity with the law or idea used to find it.
+', '**Answer: (A) a-T, b-S, c-P, d-Q.**
 
-1. Field of a line charge: found with **Gauss''s law** (a-T).
-2. Magnetic flux density of a current: **Biot-Savart''s law** (b-S).
-3. Displacement current: added to Ampere''s law by **Maxwell** (c-P).
-4. Power flow per unit area: **Poynting''s vector** (d-Q).
+### The idea
+Ask of each: who found out, or by which law does one reckon it?
 
-**Answer: (A).**
+### This question, step by step
+1. Field of a line charge: Gauss (T)
+2. Flux density of a current: Biot-Savart (S)
+3. Displacement current: Maxwell''s own idea (P)
+4. Power flow of a wave: Poynting (Q). Option **(A)**.
+
+### Why not the others
+- **(C)** Faraday for $B$: he gives a **voltage** from a changing B. The great trap.
+- **(B)**, **(D)** transmission line: sounds like *line charge* and *power flow*.
+
+```remember
+**Poynting: $\vec S = \vec E\times\vec H$, W/m².** (Paper asked for pairs; the four options are ours.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q3.2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Match the items. Left: (a) Line charge, (b) Magnetic flux density, (c) Displacement current, (d) Power flow. Right: (P) Maxwell, (Q) Poynting''s vector, (R)...'), stem_md = 'Match the items.
@@ -4634,14 +4716,24 @@ Left: (a) Line charge, (b) Magnetic flux density, (c) Displacement current, (d) 
 Right: (P) Maxwell, (Q) Poynting''s vector, (R) Transmission line conductors, (S) Biot-Savart''s law, (T) Gauss''s law,
 (U) Faraday''s law.
 (The paper asked for matched pairs; these four options are ours.)
-', solution_md = '**Idea used:** link each quantity with the law or idea used to find it.
+', solution_md = '**Answer: (A) a-T, b-S, c-P, d-Q.**
 
-1. Field of a line charge: found with **Gauss''s law** (a-T).
-2. Magnetic flux density of a current: **Biot-Savart''s law** (b-S).
-3. Displacement current: added to Ampere''s law by **Maxwell** (c-P).
-4. Power flow per unit area: **Poynting''s vector** (d-Q).
+### The idea
+Ask of each: who found out, or by which law does one reckon it?
 
-**Answer: (A).**
+### This question, step by step
+1. Field of a line charge: Gauss (T)
+2. Flux density of a current: Biot-Savart (S)
+3. Displacement current: Maxwell''s own idea (P)
+4. Power flow of a wave: Poynting (Q). Option **(A)**.
+
+### Why not the others
+- **(C)** Faraday for $B$: he gives a **voltage** from a changing B. The great trap.
+- **(B)**, **(D)** transmission line: sounds like *line charge* and *power flow*.
+
+```remember
+**Poynting: $\vec S = \vec E\times\vec H$, W/m².** (Paper asked for pairs; the four options are ours.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q3.2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '3.2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -6505,29 +6597,39 @@ The statement is **false**. Option **(B)**.
     VALUES (subj, tid, 'True or false? In an electrostatic field, $\nabla \times \vec E = 0$.', 'True or false?
 
 In an electrostatic field, $\nabla \times \vec E = 0$.
-', '**Idea used:** the curl measures how much a field "goes round". Charges at rest make field lines that start on + and end on −. They never close on themselves.
+', '**Answer: (A) True.**
 
-1. The work done in taking a charge round any closed path in an electrostatic field is zero: $\oint \vec E\cdot d\vec l = 0$.
-2. By Stokes'' theorem this means $\nabla \times \vec E = 0$ everywhere.
-3. This is why we can write $\vec E = -\nabla V$: the curl of a gradient is always zero.
+### The idea
+Curl = how much a field runs in circles. Lines of resting charges begin at plus and end at minus; they never close. So one gains nothing on a round trip.
 
-**Remember:** when the magnetic field changes with time, $\nabla \times \vec E = -\dfrac{\partial \vec B}{\partial t}$, which is not zero.
+### This question
+True: option **(A)**. Because of that one can write $\vec E = -\nabla V$.
 
-**Answer: True.**
+### Why not the others
+**(B)** holds if a magnetic field changes in time: $\nabla\times\vec E = -\dfrac{\partial\vec B}{\partial t}$. The trap: the word *electrostatic*.
+
+```remember
+**E static: no curl. B always: no divergence.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q2.2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'True or false? In an electrostatic field, $\nabla \times \vec E = 0$.'), stem_md = 'True or false?
 
 In an electrostatic field, $\nabla \times \vec E = 0$.
-', solution_md = '**Idea used:** the curl measures how much a field "goes round". Charges at rest make field lines that start on + and end on −. They never close on themselves.
+', solution_md = '**Answer: (A) True.**
 
-1. The work done in taking a charge round any closed path in an electrostatic field is zero: $\oint \vec E\cdot d\vec l = 0$.
-2. By Stokes'' theorem this means $\nabla \times \vec E = 0$ everywhere.
-3. This is why we can write $\vec E = -\nabla V$: the curl of a gradient is always zero.
+### The idea
+Curl = how much a field runs in circles. Lines of resting charges begin at plus and end at minus; they never close. So one gains nothing on a round trip.
 
-**Remember:** when the magnetic field changes with time, $\nabla \times \vec E = -\dfrac{\partial \vec B}{\partial t}$, which is not zero.
+### This question
+True: option **(A)**. Because of that one can write $\vec E = -\nabla V$.
 
-**Answer: True.**
+### Why not the others
+**(B)** holds if a magnetic field changes in time: $\nabla\times\vec E = -\dfrac{\partial\vec B}{\partial t}$. The trap: the word *electrostatic*.
+
+```remember
+**E static: no curl. B always: no divergence.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q2.2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '2.2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -6551,29 +6653,39 @@ In an electrostatic field, $\nabla \times \vec E = 0$.
     VALUES (subj, tid, 'True or false? Static magnetic fields induce currents in closed conducting loops.', 'True or false?
 
 Static magnetic fields induce currents in closed conducting loops.
-', '**Idea used:** Faraday''s law. An emf appears only when the flux through the loop **changes**: $e = -\dfrac{d\Phi}{dt}$.
+', '**Answer: (B) False.**
 
-1. A static field does not change with time.
-2. With the loop at rest, the flux $\Phi$ is constant, so $\dfrac{d\Phi}{dt} = 0$.
-3. No emf means no induced current.
+### The idea
+A magnet lying still beside a ring does nothing. Only when the flux **changes** does a voltage come: by moving, turning or switching.
 
-**Trap:** a static field *can* induce a current if the loop moves, turns or changes its area. The static field by itself does not.
+### This question
+Static field, loop at rest: nothing. False: option **(B)**.
 
-**Answer: False.**
+### Why not the others
+**(A)** confuses *flux* with *change of flux*. The trap.
+
+```remember
+**e = −dΦ/dt.** (If the loop moves in an uneven static field, then yes: that is a generator.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q2.3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'True or false? Static magnetic fields induce currents in closed conducting loops.'), stem_md = 'True or false?
 
 Static magnetic fields induce currents in closed conducting loops.
-', solution_md = '**Idea used:** Faraday''s law. An emf appears only when the flux through the loop **changes**: $e = -\dfrac{d\Phi}{dt}$.
+', solution_md = '**Answer: (B) False.**
 
-1. A static field does not change with time.
-2. With the loop at rest, the flux $\Phi$ is constant, so $\dfrac{d\Phi}{dt} = 0$.
-3. No emf means no induced current.
+### The idea
+A magnet lying still beside a ring does nothing. Only when the flux **changes** does a voltage come: by moving, turning or switching.
 
-**Trap:** a static field *can* induce a current if the loop moves, turns or changes its area. The static field by itself does not.
+### This question
+Static field, loop at rest: nothing. False: option **(B)**.
 
-**Answer: False.**
+### Why not the others
+**(A)** confuses *flux* with *change of flux*. The trap.
+
+```remember
+**e = −dΦ/dt.** (If the loop moves in an uneven static field, then yes: that is a generator.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q2.3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '2.3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -6745,20 +6857,20 @@ The charging current of a 400 kV transmission line is more than that of a 220 kV
 The closed loop system of the figure is stable if the transfer function $T(s) = \dfrac{C(s)}{R(s)}$ is stable.
 
 ![R(s) enters a summing point; the output of the summing point goes through G(s) to C(s); C(s) is fed back through H(s) to the minus input of the summing point](fig:q-gate1994-2-7)
-', '**Idea used:** the whole loop is stable only when **all** roots of $1 + G(s)H(s) = 0$, taken before any cancellation, are in the left half plane. When $T(s)$ is simplified, an unstable factor can cancel and disappear from it.
+', '**Answer: (B) False.**
 
-**Example:** $G = \dfrac{s - 2}{s + 1}$ and $H = \dfrac{1}{s - 2}$.
+### The idea
+$T(s)$ shows only what one sees from outside. If a bad pole of $H$ is cancelled by a zero of $G$, it does not appear in $T$, but inside something still grows without end.
 
-1. $GH = \dfrac{1}{s + 1}$, after cancelling $(s - 2)$.
-2. $T = \dfrac{G}{1 + GH} = \dfrac{(s - 2)/(s + 1)}{(s + 2)/(s + 1)} = \dfrac{s - 2}{s + 2}$. Its only pole is $s = -2$, so $T$ looks stable.
-3. Without cancelling, the characteristic equation is $(s + 1)(s - 2) + (s - 2) = (s - 2)(s + 2) = 0$.
-4. The root $s = +2$ is still there, inside $H$. The signal at the output of $H$ can grow without limit.
+### This question
+Example: $G = \dfrac{s-2}{s+1}$, $H = \dfrac1{s-2}$: $T = \dfrac{s-2}{s+2}$ looks healthy, yet the output of $H$ explodes. So: false. Option **(B)**.
 
-So a stable $T(s)$ does not guarantee a stable loop.
+### Why not the others
+**(A)** holds in all ordinary cases, without cancellation. The trap.
 
-**Trap:** when nothing cancels, $T(s)$ does tell the whole story. The statement does not say that nothing cancels.
-
-**Answer: False.**
+```remember
+**Check the roots of $1+GH$ before cancelling anything.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1994-q2.7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'True or false? The closed loop system of the figure is stable if the transfer function $T(s) = \dfrac{C(s)}{R(s)}$ is stable.'), stem_md = 'True or false?
@@ -6766,20 +6878,20 @@ So a stable $T(s)$ does not guarantee a stable loop.
 The closed loop system of the figure is stable if the transfer function $T(s) = \dfrac{C(s)}{R(s)}$ is stable.
 
 ![R(s) enters a summing point; the output of the summing point goes through G(s) to C(s); C(s) is fed back through H(s) to the minus input of the summing point](fig:q-gate1994-2-7)
-', solution_md = '**Idea used:** the whole loop is stable only when **all** roots of $1 + G(s)H(s) = 0$, taken before any cancellation, are in the left half plane. When $T(s)$ is simplified, an unstable factor can cancel and disappear from it.
+', solution_md = '**Answer: (B) False.**
 
-**Example:** $G = \dfrac{s - 2}{s + 1}$ and $H = \dfrac{1}{s - 2}$.
+### The idea
+$T(s)$ shows only what one sees from outside. If a bad pole of $H$ is cancelled by a zero of $G$, it does not appear in $T$, but inside something still grows without end.
 
-1. $GH = \dfrac{1}{s + 1}$, after cancelling $(s - 2)$.
-2. $T = \dfrac{G}{1 + GH} = \dfrac{(s - 2)/(s + 1)}{(s + 2)/(s + 1)} = \dfrac{s - 2}{s + 2}$. Its only pole is $s = -2$, so $T$ looks stable.
-3. Without cancelling, the characteristic equation is $(s + 1)(s - 2) + (s - 2) = (s - 2)(s + 2) = 0$.
-4. The root $s = +2$ is still there, inside $H$. The signal at the output of $H$ can grow without limit.
+### This question
+Example: $G = \dfrac{s-2}{s+1}$, $H = \dfrac1{s-2}$: $T = \dfrac{s-2}{s+2}$ looks healthy, yet the output of $H$ explodes. So: false. Option **(B)**.
 
-So a stable $T(s)$ does not guarantee a stable loop.
+### Why not the others
+**(A)** holds in all ordinary cases, without cancellation. The trap.
 
-**Trap:** when nothing cancels, $T(s)$ does tell the whole story. The statement does not say that nothing cancels.
-
-**Answer: False.**
+```remember
+**Check the roots of $1+GH$ before cancelling anything.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1994-q2.7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '2.7', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -8041,22 +8153,40 @@ Type 1: **step 0, ramp $\frac{1}{K_v}$, parabola ∞.**
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Closed loop stability implies that $1 + G(s)H(s)$ has only in the left half of the s-plane. (The paper gave no options; these four are ours.)', 'Closed loop stability implies that $1 + G(s)H(s)$ has only ______ in the left half of the s-plane. (The paper gave
 no options; these four are ours.)
-', '**Idea used:** the closed-loop poles are the roots of $1 + G(s)H(s) = 0$, i.e. the **zeros** of $1 + GH$.
+', '**Answer: (B) zeros.**
 
-1. Stable means all closed-loop poles in the left half plane, so all zeros of $1 + GH$ there.
-2. (The poles of $1 + GH$ are the open-loop poles; they may be anywhere. This is the basis of the Nyquist criterion.)
+### The idea
+$1+GH$ is a fraction. Its **zeros** (top) are the closed-loop poles. Its **poles** (bottom) are just the open-loop poles.
 
-**Answer: (B).**
+### This question
+Closed loop stable: the zeros of $1+GH$ must lie left. Option **(B)**.
+
+### Why not the others
+- **(A)** poles: the great trap. They may even lie right: feedback can save an unstable plant.
+- **(C)** too much. **(D)** limit case.
+
+```remember
+**Zeros of 1+GH = closed poles. Poles of 1+GH = open poles.** The basis of Nyquist. (The paper gave no options; these are ours.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1995-q2.3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Closed loop stability implies that $1 + G(s)H(s)$ has only in the left half of the s-plane. (The paper gave no options; these four are ours.)'), stem_md = 'Closed loop stability implies that $1 + G(s)H(s)$ has only ______ in the left half of the s-plane. (The paper gave
 no options; these four are ours.)
-', solution_md = '**Idea used:** the closed-loop poles are the roots of $1 + G(s)H(s) = 0$, i.e. the **zeros** of $1 + GH$.
+', solution_md = '**Answer: (B) zeros.**
 
-1. Stable means all closed-loop poles in the left half plane, so all zeros of $1 + GH$ there.
-2. (The poles of $1 + GH$ are the open-loop poles; they may be anywhere. This is the basis of the Nyquist criterion.)
+### The idea
+$1+GH$ is a fraction. Its **zeros** (top) are the closed-loop poles. Its **poles** (bottom) are just the open-loop poles.
 
-**Answer: (B).**
+### This question
+Closed loop stable: the zeros of $1+GH$ must lie left. Option **(B)**.
+
+### Why not the others
+- **(A)** poles: the great trap. They may even lie right: feedback can save an unstable plant.
+- **(C)** too much. **(D)** limit case.
+
+```remember
+**Zeros of 1+GH = closed poles. Poles of 1+GH = open poles.** The basis of Nyquist. (The paper gave no options; these are ours.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1995-q2.3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '2.3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -9346,15 +9476,24 @@ unit step response (P to T, right).
 ![Left: five s-plane pole plots A to E. Right: five unit step responses P to T](fig:q-gate1995-3-1)
 
 (The paper asked for matched pairs; these four options are ours.)
-', '**Idea used:** real part of a pole = growth or decay; imaginary part = oscillation.
+', '**Answer: (A) A-T, B-S, C-P, D-R, E-Q.**
 
-1. A, two real poles in the left half: each term dies out with no oscillation, so the output rises to 1 with no overshoot (T).
-2. B, complex poles in the left half: decaying oscillation that settles at 1 (S).
-3. C, poles on the $j\omega$ axis (zero real part): the oscillation neither grows nor dies, so it goes on for ever (P).
-4. D, complex poles in the right half: growing oscillation (R).
-5. E, real poles in the right half: grows without bound with no oscillation (Q).
+### The idea
+Two questions for each pole: **left or right?** (dies or grows). **On the axis or beside it?** (without or with swinging).
 
-**Answer: (A).**
+### This question, step by step
+1. A left, real: smooth to 1 (T)
+2. B left, complex: swings and settles (S)
+3. C on the vertical axis: swings for ever (P)
+4. D right, complex: grows swinging (R)
+5. E right, real: grows without swinging (Q). Option **(A)**.
+
+### Why not the others
+**(C)** exchanges C and D, **(D)** D and E, **(B)** A and B: always one pair twisted.
+
+```remember
+**Real part = fate, imaginary part = swinging.** (Paper asked for pairs; the four options are ours.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1995-q3.1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Match each set of root locations of the characteristic equation of a second-order system (A to E, left) with its unit step response (P to T, right). (The...'), stem_md = 'Match each set of root locations of the characteristic equation of a second-order system (A to E, left) with its
@@ -9363,15 +9502,24 @@ unit step response (P to T, right).
 ![Left: five s-plane pole plots A to E. Right: five unit step responses P to T](fig:q-gate1995-3-1)
 
 (The paper asked for matched pairs; these four options are ours.)
-', solution_md = '**Idea used:** real part of a pole = growth or decay; imaginary part = oscillation.
+', solution_md = '**Answer: (A) A-T, B-S, C-P, D-R, E-Q.**
 
-1. A, two real poles in the left half: each term dies out with no oscillation, so the output rises to 1 with no overshoot (T).
-2. B, complex poles in the left half: decaying oscillation that settles at 1 (S).
-3. C, poles on the $j\omega$ axis (zero real part): the oscillation neither grows nor dies, so it goes on for ever (P).
-4. D, complex poles in the right half: growing oscillation (R).
-5. E, real poles in the right half: grows without bound with no oscillation (Q).
+### The idea
+Two questions for each pole: **left or right?** (dies or grows). **On the axis or beside it?** (without or with swinging).
 
-**Answer: (A).**
+### This question, step by step
+1. A left, real: smooth to 1 (T)
+2. B left, complex: swings and settles (S)
+3. C on the vertical axis: swings for ever (P)
+4. D right, complex: grows swinging (R)
+5. E right, real: grows without swinging (Q). Option **(A)**.
+
+### Why not the others
+**(C)** exchanges C and D, **(D)** D and E, **(B)** A and B: always one pair twisted.
+
+```remember
+**Real part = fate, imaginary part = swinging.** (Paper asked for pairs; the four options are ours.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1995-q3.1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '3.1', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -12569,24 +12717,38 @@ Last number = $\omega_n^2$, middle number = $2\zeta\omega_n$. Rate feedback chan
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The unit impulse response of a system is given as $c(t) = -4e^{-t} + 6e^{-2t}$. The step response of the same system for $t \ge 0$ is equal to', 'The unit impulse response of a system is given as $c(t) = -4e^{-t} + 6e^{-2t}$. The step response of the same system
 for $t \ge 0$ is equal to
-', '**Idea used:** step response = integral of the impulse response from 0 to t.
+', '**Answer: (B) $-3e^{-2t} + 4e^{-t} - 1$.**
 
-1. $\int_0^t(-4e^{-\tau} + 6e^{-2\tau})\,d\tau = 4(e^{-t} - 1) - 3(e^{-2t} - 1) = 4e^{-t} - 3e^{-2t} - 1$.
+### The idea
+Step = sum of impulses, so the step answer is the integral of the impulse answer. It must start at 0.
 
-**Quick check:** the step response must be 0 at t = 0: in (B), $-3 + 4 - 1 = 0$ ✓; in (A), (C), (D) it is not.
+### This question
+Test at $t=0$: (A) −6, **(B) 0**, (C) −8, (D) 6. Only **(B)**.
 
-**Answer: (B).**
+### Why not the others
+All fail at the start. **(A)** is near by its signs: the trap.
+
+```remember
+**Two checks are enough:** 0 at the start; derivative back: $6e^{-2t}-4e^{-t}$ ✓.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q2.2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The unit impulse response of a system is given as $c(t) = -4e^{-t} + 6e^{-2t}$. The step response of the same system for $t \ge 0$ is equal to'), stem_md = 'The unit impulse response of a system is given as $c(t) = -4e^{-t} + 6e^{-2t}$. The step response of the same system
 for $t \ge 0$ is equal to
-', solution_md = '**Idea used:** step response = integral of the impulse response from 0 to t.
+', solution_md = '**Answer: (B) $-3e^{-2t} + 4e^{-t} - 1$.**
 
-1. $\int_0^t(-4e^{-\tau} + 6e^{-2\tau})\,d\tau = 4(e^{-t} - 1) - 3(e^{-2t} - 1) = 4e^{-t} - 3e^{-2t} - 1$.
+### The idea
+Step = sum of impulses, so the step answer is the integral of the impulse answer. It must start at 0.
 
-**Quick check:** the step response must be 0 at t = 0: in (B), $-3 + 4 - 1 = 0$ ✓; in (A), (C), (D) it is not.
+### This question
+Test at $t=0$: (A) −6, **(B) 0**, (C) −8, (D) 6. Only **(B)**.
 
-**Answer: (B).**
+### Why not the others
+All fail at the start. **(A)** is near by its signs: the trap.
+
+```remember
+**Two checks are enough:** 0 at the start; derivative back: $6e^{-2t}-4e^{-t}$ ✓.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q2.2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '2.2', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -14199,19 +14361,39 @@ When the coils help each other, the inductance is **larger**, so the current is 
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The capacitance of an isolated sphere of radius 10 cm in air is equal to pF.', 'The capacitance of an isolated sphere of radius 10 cm in air is equal to ______ pF.
-', '**Idea used:** $C = 4\pi\varepsilon_0 r$, and $4\pi\varepsilon_0 = \dfrac{1}{9\times10^9}$.
+', '**Answer: (B) 11.1.**
 
-1. $C = \dfrac{0.1}{9\times10^9} = 1.11\times10^{-11}$ F $= 11.1$ pF.
+### The idea
+Even a single ball is a capacitor; the other plate is infinitely far. $C = 4\pi\varepsilon_0r$.
 
-**Answer: 11.1 pF.**
+### This question
+$\dfrac{0.1}{9\times10^9} = 11.1$ pF. Option **(B)**.
+
+### Why not the others
+**(A)**, **(C)** a zero. The trap: 10 cm = 0.1 m.
+**(D)** no.
+
+```remember
+**About 1.1 pF per centimetre of radius.** The whole Earth: only 0.7 mF.
+```
 ', 'READY', 'NAT', 11.0, 11.2, 1, 'REVIEWED', 'gate1997-q2.8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The capacitance of an isolated sphere of radius 10 cm in air is equal to pF.'), stem_md = 'The capacitance of an isolated sphere of radius 10 cm in air is equal to ______ pF.
-', solution_md = '**Idea used:** $C = 4\pi\varepsilon_0 r$, and $4\pi\varepsilon_0 = \dfrac{1}{9\times10^9}$.
+', solution_md = '**Answer: (B) 11.1.**
 
-1. $C = \dfrac{0.1}{9\times10^9} = 1.11\times10^{-11}$ F $= 11.1$ pF.
+### The idea
+Even a single ball is a capacitor; the other plate is infinitely far. $C = 4\pi\varepsilon_0r$.
 
-**Answer: 11.1 pF.**
+### This question
+$\dfrac{0.1}{9\times10^9} = 11.1$ pF. Option **(B)**.
+
+### Why not the others
+**(A)**, **(C)** a zero. The trap: 10 cm = 0.1 m.
+**(D)** no.
+
+```remember
+**About 1.1 pF per centimetre of radius.** The whole Earth: only 0.7 mF.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 11.0, nat_max = 11.2, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1997-q2.8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '2.8', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -14319,32 +14501,48 @@ paper gave no options; these four are ours.)
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The system represented by the transfer function $G(s) = \dfrac{s^2 + 10s + 24}{s^4 + 6s^3 - 39s^2 + 19s + 84}$ has pole(s) in the right-half s-plane.', 'The system represented by the transfer function $G(s) = \dfrac{s^2 + 10s + 24}{s^4 + 6s^3 - 39s^2 + 19s + 84}$ has
 ______ pole(s) in the right-half s-plane.
-', '**Idea used:** Routh array of the denominator; the number of sign changes in the first column = poles in the right half.
+', '**Answer: (C) 2.**
 
-1. $s^4$: 1, −39, 84. $s^3$: 6, 19.
-2. $s^2$: $\dfrac{6(-39) - 19}{6} = -42.17$, 84.
-3. $s^1$: $\dfrac{-42.17 \times 19 - 6 \times 84}{-42.17} = \dfrac{-801 - 504}{-42.17} = 30.95$.
-4. $s^0$: 84.
-5. First column: 1, 6, −42.17, 30.95, 84: two sign changes → **2 poles** in the right half.
+### The idea
+A coefficient is negative (−39): surely unstable. How many poles on the right? Routh counts them: changes of sign in the first column.
 
-**Quick check:** the −39 coefficient alone shows the system is unstable (not all coefficients positive).
+### This question, step by step
+1. 1, 6
+2. $\dfrac{6(-39)-19}{6} = -42.2$
+3. $\dfrac{-42.2\cdot19-6\cdot84}{-42.2} = +31$
+4. 84
+5. $+,+,-,+,+$: two changes. Option **(C)**.
 
-**Answer: 2.**
+### Why not the others
+- **(B) 1** counts the negative number instead of the changes. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Last term +, power 4: the number on the right is even.** So only 0 or 2, and 0 is out because of −39.
+```
 ', 'READY', 'NAT', 2, 2, 2, 'REVIEWED', 'gate1997-q2.15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The system represented by the transfer function $G(s) = \dfrac{s^2 + 10s + 24}{s^4 + 6s^3 - 39s^2 + 19s + 84}$ has pole(s) in the right-half s-plane.'), stem_md = 'The system represented by the transfer function $G(s) = \dfrac{s^2 + 10s + 24}{s^4 + 6s^3 - 39s^2 + 19s + 84}$ has
 ______ pole(s) in the right-half s-plane.
-', solution_md = '**Idea used:** Routh array of the denominator; the number of sign changes in the first column = poles in the right half.
+', solution_md = '**Answer: (C) 2.**
 
-1. $s^4$: 1, −39, 84. $s^3$: 6, 19.
-2. $s^2$: $\dfrac{6(-39) - 19}{6} = -42.17$, 84.
-3. $s^1$: $\dfrac{-42.17 \times 19 - 6 \times 84}{-42.17} = \dfrac{-801 - 504}{-42.17} = 30.95$.
-4. $s^0$: 84.
-5. First column: 1, 6, −42.17, 30.95, 84: two sign changes → **2 poles** in the right half.
+### The idea
+A coefficient is negative (−39): surely unstable. How many poles on the right? Routh counts them: changes of sign in the first column.
 
-**Quick check:** the −39 coefficient alone shows the system is unstable (not all coefficients positive).
+### This question, step by step
+1. 1, 6
+2. $\dfrac{6(-39)-19}{6} = -42.2$
+3. $\dfrac{-42.2\cdot19-6\cdot84}{-42.2} = +31$
+4. 84
+5. $+,+,-,+,+$: two changes. Option **(C)**.
 
-**Answer: 2.**
+### Why not the others
+- **(B) 1** counts the negative number instead of the changes. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**Last term +, power 4: the number on the right is even.** So only 0 or 2, and 0 is out because of −39.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 2, nat_max = 2, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1997-q2.15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '2.15', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -14369,32 +14567,44 @@ ______ pole(s) in the right-half s-plane.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A unity feedback system with the open loop transfer function $G(s) = \dfrac{1}{s(s+2)(s+4)}$ has gain margin of dB.', 'A unity feedback system with the open loop transfer function $G(s) = \dfrac{1}{s(s+2)(s+4)}$ has gain margin of
 ______ dB.
-', '**Idea used:** at the phase crossover the phase is −180°; GM $= 1/|G(j\omega_{pc})|$.
+', '**Answer: (C) 33.6.**
 
-1. $90° + \tan^{-1}\dfrac\omega2 + \tan^{-1}\dfrac\omega4 = 180°$, so $\dfrac\omega2 \cdot \dfrac\omega4 = 1$: $\omega_{pc} = \sqrt8$.
-2. $|G| = \dfrac{1}{\sqrt8\sqrt{12}\sqrt{24}} = \dfrac{1}{\sqrt{2304}} = \dfrac1{48}$.
-3. GM $= 48$, i.e. $20\log48 = 33.6$ dB.
+### The idea
+Gain margin: by how much may the gain grow until it swings? Routh tells that at once.
 
-**Hand check:** Routh on $s^3 + 6s^2 + 8s + K$ gives $K_{max} = 48$ ✓; $20\log48 = 20(1.681) = 33.6$.
+### This question, step by step
+1. $s^3+6s^2+8s+K$: edge at $K = 48$
+2. Now $K = 1$: margin 48 times
+3. $20\log48 = 33.6$ dB. Option **(C)**.
 
-**Trap:** 48 (D) is the GM as a ratio, not in dB.
+### Why not the others
+- **(D) 48** as if it were already decibels. The great trap.
+- **(A)**, **(B)** 6, 24 times.
 
-**Answer: 33.6 dB.**
+```remember
+**GM = K_edge ÷ K.** 48 ≈ 50: 34 dB. Quick.
+```
 ', 'READY', 'NAT', 33.4, 33.8, 2, 'REVIEWED', 'gate1997-q2.16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A unity feedback system with the open loop transfer function $G(s) = \dfrac{1}{s(s+2)(s+4)}$ has gain margin of dB.'), stem_md = 'A unity feedback system with the open loop transfer function $G(s) = \dfrac{1}{s(s+2)(s+4)}$ has gain margin of
 ______ dB.
-', solution_md = '**Idea used:** at the phase crossover the phase is −180°; GM $= 1/|G(j\omega_{pc})|$.
+', solution_md = '**Answer: (C) 33.6.**
 
-1. $90° + \tan^{-1}\dfrac\omega2 + \tan^{-1}\dfrac\omega4 = 180°$, so $\dfrac\omega2 \cdot \dfrac\omega4 = 1$: $\omega_{pc} = \sqrt8$.
-2. $|G| = \dfrac{1}{\sqrt8\sqrt{12}\sqrt{24}} = \dfrac{1}{\sqrt{2304}} = \dfrac1{48}$.
-3. GM $= 48$, i.e. $20\log48 = 33.6$ dB.
+### The idea
+Gain margin: by how much may the gain grow until it swings? Routh tells that at once.
 
-**Hand check:** Routh on $s^3 + 6s^2 + 8s + K$ gives $K_{max} = 48$ ✓; $20\log48 = 20(1.681) = 33.6$.
+### This question, step by step
+1. $s^3+6s^2+8s+K$: edge at $K = 48$
+2. Now $K = 1$: margin 48 times
+3. $20\log48 = 33.6$ dB. Option **(C)**.
 
-**Trap:** 48 (D) is the GM as a ratio, not in dB.
+### Why not the others
+- **(D) 48** as if it were already decibels. The great trap.
+- **(A)**, **(B)** 6, 24 times.
 
-**Answer: 33.6 dB.**
+```remember
+**GM = K_edge ÷ K.** 48 ≈ 50: 34 dB. Quick.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 33.4, nat_max = 33.8, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1997-q2.16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '2.16', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -14567,20 +14777,40 @@ ours.)
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The velocity of propagation of electromagnetic wave on an underground cable with relative permittivity of 3 will be m/s (in units of $10^8$ m/s).', 'The velocity of propagation of electromagnetic wave on an underground cable with relative permittivity of 3 will be
 ______ m/s (in units of $10^8$ m/s).
-', '**Idea used:** $v = \dfrac{c}{\sqrt{\varepsilon_r}}$ (non-magnetic insulation).
+', '**Answer: (B) 1.73.**
 
-1. $v = \dfrac{3\times10^8}{\sqrt3} = \sqrt3 \times 10^8 = 1.73\times10^8$ m/s.
+### The idea
+In a material a wave is slower: by the **root** of $\varepsilon_r$.
 
-**Answer: 1.73 × 10⁸ m/s.**
+### This question
+$\dfrac{3}{\sqrt3} = \sqrt3 = 1.73$. Option **(B)**.
+
+### Why not the others
+- **(A) 1.0** divides by 3. The great trap.
+- **(C)** air. **(D)** faster than light: never.
+
+```remember
+$v = \dfrac{1}{\sqrt{LC}} = \dfrac{c}{\sqrt{\varepsilon_r}}$. In cables about half to two thirds of the speed of light.
+```
 ', 'READY', 'NAT', 1.72, 1.74, 1, 'REVIEWED', 'gate1997-q2.21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The velocity of propagation of electromagnetic wave on an underground cable with relative permittivity of 3 will be m/s (in units of $10^8$ m/s).'), stem_md = 'The velocity of propagation of electromagnetic wave on an underground cable with relative permittivity of 3 will be
 ______ m/s (in units of $10^8$ m/s).
-', solution_md = '**Idea used:** $v = \dfrac{c}{\sqrt{\varepsilon_r}}$ (non-magnetic insulation).
+', solution_md = '**Answer: (B) 1.73.**
 
-1. $v = \dfrac{3\times10^8}{\sqrt3} = \sqrt3 \times 10^8 = 1.73\times10^8$ m/s.
+### The idea
+In a material a wave is slower: by the **root** of $\varepsilon_r$.
 
-**Answer: 1.73 × 10⁸ m/s.**
+### This question
+$\dfrac{3}{\sqrt3} = \sqrt3 = 1.73$. Option **(B)**.
+
+### Why not the others
+- **(A) 1.0** divides by 3. The great trap.
+- **(C)** air. **(D)** faster than light: never.
+
+```remember
+$v = \dfrac{1}{\sqrt{LC}} = \dfrac{c}{\sqrt{\varepsilon_r}}$. In cables about half to two thirds of the speed of light.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.72, nat_max = 1.74, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1997-q2.21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '2.21', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -14946,41 +15176,45 @@ A ladder is climbed from the far end. There one current is known. Then step by s
     VALUES (subj, tid, 'The capacitance of the arrangement shown in the figure is pF. (The paper gave no options; the four options are ours.)', 'The capacitance of the arrangement shown in the figure is ______ pF. (The paper gave no options; the four options are ours.)
 
 ![Two 20 cm square conducting plates 20 cm apart. The left half (10 cm wide) is filled with E1 = 1 in the upper 10 cm and E2 = 2 in the lower 10 cm. The right half (10 cm wide) is filled with E3 = 4 over the full 20 cm](fig:q-gate1997-2-6)
-', '**Idea used:** the two halves have the same voltage across them, so they are in **parallel**. Inside the left half, the two layers are one after the other, so they are in **series**. (Fringing is neglected.)
+', '**Answer: (C) 4.72.**
 
-1. Area of each half: $0.2 \times 0.1 = 0.02$ m².
-2. Upper left: $C_1 = \dfrac{\varepsilon_0 \times 1 \times 0.02}{0.1} = 0.2\,\varepsilon_0$.
-3. Lower left: $C_2 = \dfrac{\varepsilon_0 \times 2 \times 0.02}{0.1} = 0.4\,\varepsilon_0$.
-4. In series: $\dfrac{0.2 \times 0.4}{0.2 + 0.4}\,\varepsilon_0 = \dfrac{0.08}{0.6}\,\varepsilon_0 = 0.1333\,\varepsilon_0$.
-5. Right half: $C_3 = \dfrac{\varepsilon_0 \times 4 \times 0.02}{0.2} = 0.4\,\varepsilon_0$.
-6. Total: $0.1333\,\varepsilon_0 + 0.4\,\varepsilon_0 = 0.5333\,\varepsilon_0$.
-7. $C = 0.5333 \times 8.854 = 4.72$ pF.
+### The idea
+Left and right half stand side by side: parallel. In the left half two layers lie one on the other: series.
 
-**Without a calculator:** $\dfrac{8}{15} \times 8.85 \approx \dfrac{70.8}{15} \approx 4.7$ pF.
+### This question, step by step
+1. Left: $C_1 = 0.2\varepsilon_0$, $C_2 = 0.4\varepsilon_0$, in series $0.133\varepsilon_0$
+2. Right: $\dfrac{4\cdot0.02}{0.2} = 0.4\varepsilon_0$
+3. $0.533\times8.85 = 4.72$ pF. Option **(C)**.
 
-**Trap:** the right half is 20 cm thick, not 10 cm.
+### Why not the others
+- **(B) 3.54** only the right. **(A) 1.18** only the left. The traps.
+- **(D)** doubled.
 
-**Answer: 4.72 pF.**
+```remember
+**Series of capacitors like parallel of resistors.** (The paper gave no options; these are ours.)
+```
 ', 'READY', 'NAT', 4.6, 4.8, 2, 'REVIEWED', 'gate1997-q2.6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The capacitance of the arrangement shown in the figure is pF. (The paper gave no options; the four options are ours.)'), stem_md = 'The capacitance of the arrangement shown in the figure is ______ pF. (The paper gave no options; the four options are ours.)
 
 ![Two 20 cm square conducting plates 20 cm apart. The left half (10 cm wide) is filled with E1 = 1 in the upper 10 cm and E2 = 2 in the lower 10 cm. The right half (10 cm wide) is filled with E3 = 4 over the full 20 cm](fig:q-gate1997-2-6)
-', solution_md = '**Idea used:** the two halves have the same voltage across them, so they are in **parallel**. Inside the left half, the two layers are one after the other, so they are in **series**. (Fringing is neglected.)
+', solution_md = '**Answer: (C) 4.72.**
 
-1. Area of each half: $0.2 \times 0.1 = 0.02$ m².
-2. Upper left: $C_1 = \dfrac{\varepsilon_0 \times 1 \times 0.02}{0.1} = 0.2\,\varepsilon_0$.
-3. Lower left: $C_2 = \dfrac{\varepsilon_0 \times 2 \times 0.02}{0.1} = 0.4\,\varepsilon_0$.
-4. In series: $\dfrac{0.2 \times 0.4}{0.2 + 0.4}\,\varepsilon_0 = \dfrac{0.08}{0.6}\,\varepsilon_0 = 0.1333\,\varepsilon_0$.
-5. Right half: $C_3 = \dfrac{\varepsilon_0 \times 4 \times 0.02}{0.2} = 0.4\,\varepsilon_0$.
-6. Total: $0.1333\,\varepsilon_0 + 0.4\,\varepsilon_0 = 0.5333\,\varepsilon_0$.
-7. $C = 0.5333 \times 8.854 = 4.72$ pF.
+### The idea
+Left and right half stand side by side: parallel. In the left half two layers lie one on the other: series.
 
-**Without a calculator:** $\dfrac{8}{15} \times 8.85 \approx \dfrac{70.8}{15} \approx 4.7$ pF.
+### This question, step by step
+1. Left: $C_1 = 0.2\varepsilon_0$, $C_2 = 0.4\varepsilon_0$, in series $0.133\varepsilon_0$
+2. Right: $\dfrac{4\cdot0.02}{0.2} = 0.4\varepsilon_0$
+3. $0.533\times8.85 = 4.72$ pF. Option **(C)**.
 
-**Trap:** the right half is 20 cm thick, not 10 cm.
+### Why not the others
+- **(B) 3.54** only the right. **(A) 1.18** only the left. The traps.
+- **(D)** doubled.
 
-**Answer: 4.72 pF.**
+```remember
+**Series of capacitors like parallel of resistors.** (The paper gave no options; these are ours.)
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 4.6, nat_max = 4.8, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1997-q2.6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '2.6', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -15782,24 +16016,40 @@ Series C: **more power, better stability, better voltage**. Bad sides: distance 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'None of the poles of a linear control system lie in the right half of the s-plane. For a bounded input, the output of this system', 'None of the poles of a linear control system lie in the right half of the s-plane. For a bounded input, the output of
 this system
-', '**Idea used:** "not in the right half" still allows poles **on** the $j\omega$ axis.
+', '**Answer: (B) could be unbounded.**
 
-1. Example: $\dfrac{1}{s^2 + 1}$ has poles at $\pm j1$, none in the right half.
-2. Input $\sin t$ (bounded) gives an output with a $t\cos t$ term, which grows without limit (resonance).
-3. So the output **could be unbounded**. BIBO stability needs all poles strictly in the left half.
+### The idea
+*Not in the right half* still allows poles **on the fence**, the vertical axis. An integrator is such a one: a steady small input fills it without end.
 
-**Answer: (B).**
+### This question
+$\dfrac1s$ with a step: ramp. So: could be unbounded. Option **(B)**.
+
+### Why not the others
+- **(A)** *always bounded*: only if all poles are truly **left**. The great trap.
+- **(C)** no. **(D)** (B) fits.
+
+```remember
+**Stable = truly left. On the axis = marginal:** a bounded input that hits the pole makes it grow.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1998-q1.13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'None of the poles of a linear control system lie in the right half of the s-plane. For a bounded input, the output of this system'), stem_md = 'None of the poles of a linear control system lie in the right half of the s-plane. For a bounded input, the output of
 this system
-', solution_md = '**Idea used:** "not in the right half" still allows poles **on** the $j\omega$ axis.
+', solution_md = '**Answer: (B) could be unbounded.**
 
-1. Example: $\dfrac{1}{s^2 + 1}$ has poles at $\pm j1$, none in the right half.
-2. Input $\sin t$ (bounded) gives an output with a $t\cos t$ term, which grows without limit (resonance).
-3. So the output **could be unbounded**. BIBO stability needs all poles strictly in the left half.
+### The idea
+*Not in the right half* still allows poles **on the fence**, the vertical axis. An integrator is such a one: a steady small input fills it without end.
 
-**Answer: (B).**
+### This question
+$\dfrac1s$ with a step: ramp. So: could be unbounded. Option **(B)**.
+
+### Why not the others
+- **(A)** *always bounded*: only if all poles are truly **left**. The great trap.
+- **(C)** no. **(D)** (B) fits.
+
+```remember
+**Stable = truly left. On the axis = marginal:** a bounded input that hits the pole makes it grow.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1998-q1.13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '1.13', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -23488,29 +23738,41 @@ Inrush → **2nd** harmonic. Over-excitation (too much voltage) → **5th** harm
     VALUES (subj, tid, 'The polar plot of a type-1, 3-pole, open-loop system is shown in the figure. The closed loop system is', 'The polar plot of a type-1, 3-pole, open-loop system is shown in the figure. The closed loop system is
 
 ![The polar plot of a type-1, 3-pole open-loop system with all open-loop poles in the left half plane or at the origin: it comes in from infinity at the bottom as omega goes to 0, crosses the negative real axis at -1.42, and ends at the origin as omega goes to infinity](fig:q-gate2001-1-14)
-', '**Idea used:** Nyquist criterion $Z = P + N$ (N = clockwise encirclements of −1).
+', '**Answer: (D) unstable with two poles on the right half s-plane.**
 
-1. The plot crosses the negative real axis at −1.42, to the **left** of −1.
-2. The full Nyquist contour then encircles −1 twice clockwise: $N = 2$.
-3. $P = 0$ (no open-loop poles in the right half), so $Z = 2$: **two** closed-loop poles in the right half.
+### The idea
+The curve passes left of −1. With its mirror half (negative frequencies) it goes round −1 **twice**.
 
-**Check:** gain margin $= 1/1.42 < 1$, so the gain is already too high: unstable.
+### This question
+$P = 0$, $N = 2$: $Z = 2$. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(C)** one pole: the great trap. Complex poles cross the axis in **pairs**.
+- **(A)**, **(B)** the gain margin is below 1.
+
+```remember
+**Three poles, too much gain: always two on the right** (the third runs left).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2001-q1.14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The polar plot of a type-1, 3-pole, open-loop system is shown in the figure. The closed loop system is'), stem_md = 'The polar plot of a type-1, 3-pole, open-loop system is shown in the figure. The closed loop system is
 
 ![The polar plot of a type-1, 3-pole open-loop system with all open-loop poles in the left half plane or at the origin: it comes in from infinity at the bottom as omega goes to 0, crosses the negative real axis at -1.42, and ends at the origin as omega goes to infinity](fig:q-gate2001-1-14)
-', solution_md = '**Idea used:** Nyquist criterion $Z = P + N$ (N = clockwise encirclements of −1).
+', solution_md = '**Answer: (D) unstable with two poles on the right half s-plane.**
 
-1. The plot crosses the negative real axis at −1.42, to the **left** of −1.
-2. The full Nyquist contour then encircles −1 twice clockwise: $N = 2$.
-3. $P = 0$ (no open-loop poles in the right half), so $Z = 2$: **two** closed-loop poles in the right half.
+### The idea
+The curve passes left of −1. With its mirror half (negative frequencies) it goes round −1 **twice**.
 
-**Check:** gain margin $= 1/1.42 < 1$, so the gain is already too high: unstable.
+### This question
+$P = 0$, $N = 2$: $Z = 2$. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(C)** one pole: the great trap. Complex poles cross the axis in **pairs**.
+- **(A)**, **(B)** the gain margin is below 1.
+
+```remember
+**Three poles, too much gain: always two on the right** (the third runs left).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2001-q1.14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '1.14', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -24827,26 +25089,46 @@ An integral with $(t - \tau)$ = convolution. Read off $h(t)$, take its Laplace. 
 and one zero is shown in the figure. Its transfer function is
 
 ![Asymptotic log-magnitude plot: slope -40 dB/dec at low frequency, with the line at 54 dB when omega = 0.1 rad/s; the slope changes to -60 dB/dec at 2 rad/s, back to -40 dB/dec at 5 rad/s, and to -60 dB/dec at 25 rad/s](fig:q-gate2001-2-16)
-', '**Idea used:** −40 dB/dec from the start means $1/s^2$; the corners give poles at 2 and 25 and a zero at 5. That leaves (C) or (D); the gain decides.
+', '**Answer: (D) $\dfrac{50(s + 5)}{s^2(s + 2)(s + 25)}$.**
 
-1. At low frequency $G \approx \dfrac{K \times 5}{s^2 \times 2 \times 25} = \dfrac{K}{10s^2}$.
-2. At $\omega = 0.1$: $|G| = \dfrac{K}{10 \times 0.01} = 10K$.
-3. 54 dB is a ratio of $10^{54/20} = 501$, so $10K \approx 500$ and $K = 50$.
+### The idea
+Shape first, height second. −40 at the start: $s^2$. So only C or D. The 54 dB decide.
 
-**Answer: (D).**
+### This question, step by step
+1. Low: $G\approx\dfrac{5K}{50s^2} = \dfrac{K}{10s^2}$; at 0.1: $10K$
+2. 54 dB = 500 (60 dB = 1000, minus 6 dB = half)
+3. $K = 50$. Option **(D)**.
+
+### Why not the others
+- **(C) 20**: 46 dB. The trap.
+- **(A)**, **(B)** wrong number of integrators.
+
+```remember
+**54 = 60 − 6: 1000 ÷ 2.** Know 3 dB = 1.41, 6 dB = 2, 20 dB = 10.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2001-q2.16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The asymptotic approximation of the log-magnitude versus frequency plot of a minimum phase system with real poles and one zero is shown in the figure. Its...'), stem_md = 'The asymptotic approximation of the log-magnitude versus frequency plot of a minimum phase system with real poles
 and one zero is shown in the figure. Its transfer function is
 
 ![Asymptotic log-magnitude plot: slope -40 dB/dec at low frequency, with the line at 54 dB when omega = 0.1 rad/s; the slope changes to -60 dB/dec at 2 rad/s, back to -40 dB/dec at 5 rad/s, and to -60 dB/dec at 25 rad/s](fig:q-gate2001-2-16)
-', solution_md = '**Idea used:** −40 dB/dec from the start means $1/s^2$; the corners give poles at 2 and 25 and a zero at 5. That leaves (C) or (D); the gain decides.
+', solution_md = '**Answer: (D) $\dfrac{50(s + 5)}{s^2(s + 2)(s + 25)}$.**
 
-1. At low frequency $G \approx \dfrac{K \times 5}{s^2 \times 2 \times 25} = \dfrac{K}{10s^2}$.
-2. At $\omega = 0.1$: $|G| = \dfrac{K}{10 \times 0.01} = 10K$.
-3. 54 dB is a ratio of $10^{54/20} = 501$, so $10K \approx 500$ and $K = 50$.
+### The idea
+Shape first, height second. −40 at the start: $s^2$. So only C or D. The 54 dB decide.
 
-**Answer: (D).**
+### This question, step by step
+1. Low: $G\approx\dfrac{5K}{50s^2} = \dfrac{K}{10s^2}$; at 0.1: $10K$
+2. 54 dB = 500 (60 dB = 1000, minus 6 dB = half)
+3. $K = 50$. Option **(D)**.
+
+### Why not the others
+- **(C) 20**: 46 dB. The trap.
+- **(A)**, **(B)** wrong number of integrators.
+
+```remember
+**54 = 60 − 6: 1000 ÷ 2.** Know 3 dB = 1.41, 6 dB = 2, 20 dB = 10.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2001-q2.16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '2.16', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -25203,35 +25485,41 @@ time duration of conduction of each feedback diode in a cycle?
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Given the potential function in free space to be $V(x) = (50x^2 + 50y^2 + 50z^2)$ volts, the magnitude (in volts/metre) and the direction of the electric...', 'Given the potential function in free space to be $V(x) = (50x^2 + 50y^2 + 50z^2)$ volts, the magnitude (in volts/metre) and the direction of the electric field at a point $(1, -1, 1)$, where the dimensions are in metres, are
-', '**Idea used:** the electric field is the negative gradient of the potential: $\vec E = -\nabla V$.
+', '**Answer: (D) $100\sqrt3;\ \dfrac{-\hat i + \hat j - \hat k}{\sqrt3}$.**
 
-1. $\dfrac{\partial V}{\partial x} = 100x$, $\ \dfrac{\partial V}{\partial y} = 100y$, $\ \dfrac{\partial V}{\partial z} = 100z$.
-2. $\vec E = -100x\,\hat i - 100y\,\hat j - 100z\,\hat k$.
-3. Put in $(1, -1, 1)$: $\vec E = -100\,\hat i + 100\,\hat j - 100\,\hat k$.
-4. Magnitude: $100\sqrt{1 + 1 + 1} = 100\sqrt3$ V/m.
-5. Direction (unit vector): $\dfrac{-\hat i + \hat j - \hat k}{\sqrt3}$.
+### The idea
+The field points **downhill**: minus the slope. And put in the signs of the point.
 
-**Quick check:** the potential grows with the distance from the origin. The field points from high to low potential, so it points **towards the origin**. From $(1, -1, 1)$ the origin is in the direction $(-1, +1, -1)$. This matches.
+### This question, step by step
+1. $\vec E = -100(x,y,z)$
+2. At $(1,-1,1)$: $(-100,+100,-100)$, size $100\sqrt3$. Option **(D)**.
 
-**Trap:** forgetting the minus sign reverses the direction. Only the signs of $\hat j$ separate (C) and (D).
+### Why not the others
+- **(C)** forgets that $y = -1$. The great trap.
+- **(A)**, **(B)** wrong size and no minus.
 
-**Answer: (D).**
+```remember
+**The potential grows outwards, so E points to the origin.** Check: from (1,−1,1) to 0 is (−1,1,−1) ✓.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2001-q2.4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Given the potential function in free space to be $V(x) = (50x^2 + 50y^2 + 50z^2)$ volts, the magnitude (in volts/metre) and the direction of the electric...'), stem_md = 'Given the potential function in free space to be $V(x) = (50x^2 + 50y^2 + 50z^2)$ volts, the magnitude (in volts/metre) and the direction of the electric field at a point $(1, -1, 1)$, where the dimensions are in metres, are
-', solution_md = '**Idea used:** the electric field is the negative gradient of the potential: $\vec E = -\nabla V$.
+', solution_md = '**Answer: (D) $100\sqrt3;\ \dfrac{-\hat i + \hat j - \hat k}{\sqrt3}$.**
 
-1. $\dfrac{\partial V}{\partial x} = 100x$, $\ \dfrac{\partial V}{\partial y} = 100y$, $\ \dfrac{\partial V}{\partial z} = 100z$.
-2. $\vec E = -100x\,\hat i - 100y\,\hat j - 100z\,\hat k$.
-3. Put in $(1, -1, 1)$: $\vec E = -100\,\hat i + 100\,\hat j - 100\,\hat k$.
-4. Magnitude: $100\sqrt{1 + 1 + 1} = 100\sqrt3$ V/m.
-5. Direction (unit vector): $\dfrac{-\hat i + \hat j - \hat k}{\sqrt3}$.
+### The idea
+The field points **downhill**: minus the slope. And put in the signs of the point.
 
-**Quick check:** the potential grows with the distance from the origin. The field points from high to low potential, so it points **towards the origin**. From $(1, -1, 1)$ the origin is in the direction $(-1, +1, -1)$. This matches.
+### This question, step by step
+1. $\vec E = -100(x,y,z)$
+2. At $(1,-1,1)$: $(-100,+100,-100)$, size $100\sqrt3$. Option **(D)**.
 
-**Trap:** forgetting the minus sign reverses the direction. Only the signs of $\hat j$ separate (C) and (D).
+### Why not the others
+- **(C)** forgets that $y = -1$. The great trap.
+- **(A)**, **(B)** wrong size and no minus.
 
-**Answer: (D).**
+```remember
+**The potential grows outwards, so E points to the origin.** Check: from (1,−1,1) to 0 is (−1,1,−1) ✓.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2001-q2.4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '2.4', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -28006,33 +28294,41 @@ Voltage and current in step: total reactance zero. Without the coupling $8+8-12 
     VALUES (subj, tid, 'A unity feedback system has an open loop transfer function $G(s) = \dfrac{K}{s^2}$. The root locus plot is', 'A unity feedback system has an open loop transfer function $G(s) = \dfrac{K}{s^2}$. The root locus plot is
 
 ![Four plots, each with a double pole at the origin. (a) branches along the real axis, left and right. (b) branches along the imaginary axis, up and down. (c) branches curving into the right half plane. (d) branches curving into the left half plane](fig:q-gate2002-2-18)
-', '**Idea used:** the root locus is the path of the roots of $1 + G(s) = 0$ as $K$ grows from 0.
+', '**Answer: (B) Plot (b).**
 
-1. $1 + \dfrac{K}{s^2} = 0$, so $s^2 + K = 0$.
-2. $s = \pm j\sqrt{K}$.
-3. For every positive $K$ the roots are purely imaginary: one goes up and one goes down along the $j\omega$ axis.
+### The idea
+Just solve: $s^2+K = 0$, so $s = \pm j\sqrt K$. Always exactly on the vertical axis, ever higher.
 
-**Check with the rules:** two poles and no zero give two asymptotes at $\pm90°$ from the centroid, which is the origin. The branches lie exactly on these lines.
+### This question
+Up and down the $j\omega$ axis: option **(B)**.
 
-**Trap:** to bend the branches into the left half plane, as in (d), the system needs a **zero** on the left (for example PD control). With only $\dfrac{K}{s^2}$ the system always oscillates.
+### Why not the others
+- **(D)** bends to the left: only with a zero on the left. The great trap: one wishes it so.
+- **(A)** would be $-K$. **(C)** no.
 
-**Answer: (B).**
+```remember
+**Double integrator alone: swings for ever.** One helps it with a zero (PD, lead).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2002-q2.18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A unity feedback system has an open loop transfer function $G(s) = \dfrac{K}{s^2}$. The root locus plot is'), stem_md = 'A unity feedback system has an open loop transfer function $G(s) = \dfrac{K}{s^2}$. The root locus plot is
 
 ![Four plots, each with a double pole at the origin. (a) branches along the real axis, left and right. (b) branches along the imaginary axis, up and down. (c) branches curving into the right half plane. (d) branches curving into the left half plane](fig:q-gate2002-2-18)
-', solution_md = '**Idea used:** the root locus is the path of the roots of $1 + G(s) = 0$ as $K$ grows from 0.
+', solution_md = '**Answer: (B) Plot (b).**
 
-1. $1 + \dfrac{K}{s^2} = 0$, so $s^2 + K = 0$.
-2. $s = \pm j\sqrt{K}$.
-3. For every positive $K$ the roots are purely imaginary: one goes up and one goes down along the $j\omega$ axis.
+### The idea
+Just solve: $s^2+K = 0$, so $s = \pm j\sqrt K$. Always exactly on the vertical axis, ever higher.
 
-**Check with the rules:** two poles and no zero give two asymptotes at $\pm90°$ from the centroid, which is the origin. The branches lie exactly on these lines.
+### This question
+Up and down the $j\omega$ axis: option **(B)**.
 
-**Trap:** to bend the branches into the left half plane, as in (d), the system needs a **zero** on the left (for example PD control). With only $\dfrac{K}{s^2}$ the system always oscillates.
+### Why not the others
+- **(D)** bends to the left: only with a zero on the left. The great trap: one wishes it so.
+- **(A)** would be $-K$. **(C)** no.
 
-**Answer: (B).**
+```remember
+**Double integrator alone: swings for ever.** One helps it with a zero (PD, lead).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2002-q2.18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '2.18', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -28217,30 +28513,46 @@ The picture frightens with four L and C. But the question asks only for the **st
 intensity $\vec H$ at point P is
 
 ![Axes: X to the right, Y downward, Z into the page. The left conductor carries +I (into the page), the right conductor carries -I (out of the page); P is midway between them, at distance d from each](fig:q-gate2003-4)
-', '**Idea used:** a long wire gives $H = \dfrac{I}{2\pi r}$, circling the wire by the right-hand rule.
+', '**Answer: (A) $\dfrac{I}{\pi d}\,\hat y$.**
 
-1. Left wire (current into the page): its field circles clockwise as you look at the page, so at P (to its right) it points **down** ($+\hat y$).
-2. Right wire (current out of the page): its field circles anticlockwise, so at P (to its left) it also points **down**.
-3. Each gives $\dfrac{I}{2\pi d}$; together $\dfrac{I}{\pi d}\,\hat y$.
+### The idea
+Between a forward and a return wire both fields point the **same** way. Use the right hand on each.
 
-**Trap:** (C) counts only one wire.
+### This question, step by step
+1. Left, into the page: clockwise: on its right side downwards ($+y$ here)
+2. Right, out of the page: anticlockwise: on its left side also downwards
+3. $2\cdot\dfrac{I}{2\pi d} = \dfrac{I}{\pi d}$. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C)** only one wire. The great trap.
+- **(B)**, **(D)** along x: the field stands across the line joining the wires.
+
+```remember
+**Opposite currents: strong between, weak outside** (they push apart). Note: y points down in the drawing.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Two conductors are carrying forward and return currents of $+I$ and $-I$ as shown in the figure. The magnetic field intensity $\vec H$ at point P is'), stem_md = 'Two conductors are carrying forward and return currents of $+I$ and $-I$ as shown in the figure. The magnetic field
 intensity $\vec H$ at point P is
 
 ![Axes: X to the right, Y downward, Z into the page. The left conductor carries +I (into the page), the right conductor carries -I (out of the page); P is midway between them, at distance d from each](fig:q-gate2003-4)
-', solution_md = '**Idea used:** a long wire gives $H = \dfrac{I}{2\pi r}$, circling the wire by the right-hand rule.
+', solution_md = '**Answer: (A) $\dfrac{I}{\pi d}\,\hat y$.**
 
-1. Left wire (current into the page): its field circles clockwise as you look at the page, so at P (to its right) it points **down** ($+\hat y$).
-2. Right wire (current out of the page): its field circles anticlockwise, so at P (to its left) it also points **down**.
-3. Each gives $\dfrac{I}{2\pi d}$; together $\dfrac{I}{\pi d}\,\hat y$.
+### The idea
+Between a forward and a return wire both fields point the **same** way. Use the right hand on each.
 
-**Trap:** (C) counts only one wire.
+### This question, step by step
+1. Left, into the page: clockwise: on its right side downwards ($+y$ here)
+2. Right, out of the page: anticlockwise: on its left side also downwards
+3. $2\cdot\dfrac{I}{2\pi d} = \dfrac{I}{\pi d}$. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C)** only one wire. The great trap.
+- **(B)**, **(D)** along x: the field stands across the line joining the wires.
+
+```remember
+**Opposite currents: strong between, weak outside** (they push apart). Note: y points down in the drawing.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '4', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -29525,25 +29837,45 @@ Not to unity, only to 0.9. So the bank must give only the **difference** between
     VALUES (subj, tid, 'A composite parallel plate capacitor has two dielectric layers separated by a conducting foil F: the layer next to the 100 V plate has $\varepsilon{r1} = 3$...', 'A composite parallel plate capacitor has two dielectric layers separated by a conducting foil F: the layer next to the
 100 V plate has $\varepsilon_{r1} = 3$ and thickness $t_1 = 0.5$ mm; the layer next to the 0 V plate has
 $\varepsilon_{r2} = 4$ and $t_2 = 1$ mm. The voltage of the conducting foil is
-', '**Idea used:** two capacitors in series share the voltage in inverse ratio of their capacitances, $C \propto \varepsilon_r/t$.
+', '**Answer: (B) 60 V.**
 
-1. $C_1 \propto 3/0.5 = 6$, $C_2 \propto 4/1 = 4$.
-2. $V_1 : V_2 = C_2 : C_1 = 4 : 6$, so $V_1 = 40$ V and $V_2 = 60$ V.
-3. The foil is 60 V above the 0 V plate: **60 V**.
+### The idea
+Two capacitors in a row carry the same charge. The **smaller** gets the larger voltage.
 
-**Answer: (B) 60 V.**
+### This question, step by step
+1. $C\propto\dfrac{\varepsilon_r}{t}$: 6 and 4
+2. First gets $\dfrac{4}{10}\cdot100 = 40$ V
+3. Foil: $100-40 = 60$ V. Option **(B)**.
+
+### Why not the others
+- 40 V would be the trap (voltage **over** the first, not of the foil).
+- **(C)**, **(D)** only by thickness. **(A)** no.
+
+```remember
+**Foil against 0 V = voltage of the lower capacitor.** Leakage resistance does not matter in the first moment.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A composite parallel plate capacitor has two dielectric layers separated by a conducting foil F: the layer next to the 100 V plate has $\varepsilon{r1} = 3$...'), stem_md = 'A composite parallel plate capacitor has two dielectric layers separated by a conducting foil F: the layer next to the
 100 V plate has $\varepsilon_{r1} = 3$ and thickness $t_1 = 0.5$ mm; the layer next to the 0 V plate has
 $\varepsilon_{r2} = 4$ and $t_2 = 1$ mm. The voltage of the conducting foil is
-', solution_md = '**Idea used:** two capacitors in series share the voltage in inverse ratio of their capacitances, $C \propto \varepsilon_r/t$.
+', solution_md = '**Answer: (B) 60 V.**
 
-1. $C_1 \propto 3/0.5 = 6$, $C_2 \propto 4/1 = 4$.
-2. $V_1 : V_2 = C_2 : C_1 = 4 : 6$, so $V_1 = 40$ V and $V_2 = 60$ V.
-3. The foil is 60 V above the 0 V plate: **60 V**.
+### The idea
+Two capacitors in a row carry the same charge. The **smaller** gets the larger voltage.
 
-**Answer: (B) 60 V.**
+### This question, step by step
+1. $C\propto\dfrac{\varepsilon_r}{t}$: 6 and 4
+2. First gets $\dfrac{4}{10}\cdot100 = 40$ V
+3. Foil: $100-40 = 60$ V. Option **(B)**.
+
+### Why not the others
+- 40 V would be the trap (voltage **over** the first, not of the foil).
+- **(C)**, **(D)** only by thickness. **(A)** no.
+
+```remember
+**Foil against 0 V = voltage of the lower capacitor.** Leakage resistance does not matter in the first moment.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '40', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -31095,28 +31427,46 @@ Read the **order of the states** first. The gift row (1 and 0) alone decides mos
 and dB gain at a frequency of $\omega = 0.5a$ are respectively
 
 ![Magnitude: flat at 20 log K up to omega = a, then falling at -20 dB/decade. Phase: 0 up to 0.1a, falling at -45 degrees per decade to -90 degrees at 10a](fig:q-gate2003-76)
-', '**Idea used:** compare the true value with the straight-line value at $\omega = 0.5a$.
+', '**Answer: (A) 4.9°, 0.97 dB.**
 
-1. Gain: true $= -10\log(1 + 0.25) = -0.97$ dB; the asymptote says 0 dB. Error **0.97 dB**.
-2. Phase: true $= -\tan^{-1}0.5 = -26.57°$; asymptote $= -45° \times \log_{10}5 = -45 \times 0.699 = -31.45°$. Error **4.9°**.
+### The idea
+The straight lines are only a help. How far off are they at half the corner frequency?
 
-**Trap:** 3 dB is the error at the corner $\omega = a$, not at 0.5a.
+### This question, step by step
+1. Gain: true $10\log1.25 = 0.97$ dB, line 0: error 0.97
+2. Phase: true $\tan^{-1}0.5 = 26.6°$
+3. Line: starts at $0.1a$; $45\log5 = 31.5°$: error 4.9°. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)**, **(C) 3 dB**: at the corner itself. The great trap.
+- **(D) 5.7°** the error at $0.1a$.
+
+```remember
+**Gain error: 1 dB at half and double, 3 dB at the corner. Phase error: 0° at the corner, about 6° at 0.1 and 10 times.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q76', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The asymptotic Bode plot of the transfer function $K/[1 + (s/a)]$ is given in the figure. The errors in phase angle and dB gain at a frequency of $\omega =...'), stem_md = 'The asymptotic Bode plot of the transfer function $K/[1 + (s/a)]$ is given in the figure. The errors in phase angle
 and dB gain at a frequency of $\omega = 0.5a$ are respectively
 
 ![Magnitude: flat at 20 log K up to omega = a, then falling at -20 dB/decade. Phase: 0 up to 0.1a, falling at -45 degrees per decade to -90 degrees at 10a](fig:q-gate2003-76)
-', solution_md = '**Idea used:** compare the true value with the straight-line value at $\omega = 0.5a$.
+', solution_md = '**Answer: (A) 4.9°, 0.97 dB.**
 
-1. Gain: true $= -10\log(1 + 0.25) = -0.97$ dB; the asymptote says 0 dB. Error **0.97 dB**.
-2. Phase: true $= -\tan^{-1}0.5 = -26.57°$; asymptote $= -45° \times \log_{10}5 = -45 \times 0.699 = -31.45°$. Error **4.9°**.
+### The idea
+The straight lines are only a help. How far off are they at half the corner frequency?
 
-**Trap:** 3 dB is the error at the corner $\omega = a$, not at 0.5a.
+### This question, step by step
+1. Gain: true $10\log1.25 = 0.97$ dB, line 0: error 0.97
+2. Phase: true $\tan^{-1}0.5 = 26.6°$
+3. Line: starts at $0.1a$; $45\log5 = 31.5°$: error 4.9°. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)**, **(C) 3 dB**: at the corner itself. The great trap.
+- **(D) 5.7°** the error at $0.1a$.
+
+```remember
+**Gain error: 1 dB at half and double, 3 dB at the corner. Phase error: 0° at the corner, about 6° at 0.1 and 10 times.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q76', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '76', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -33153,35 +33503,41 @@ Address lines → **how many places** ($2^{10} = 1$K, $2^{12} = 4$K, $2^{13} = 8
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A unity feedback closed loop system has the forward path $\dfrac{3}{s + 15} \cdot \dfrac{15}{s + 1}$. The roots of the closed loop characteristic equation...', 'A unity feedback closed loop system has the forward path $\dfrac{3}{s + 15} \cdot \dfrac{15}{s + 1}$. The roots of the closed loop characteristic equation of the system are
-', '**Idea used:** for unity feedback the characteristic equation is $1 + G(s) = 0$.
+', '**Answer: (D) −6 and −10.**
 
-1. $1 + \dfrac{45}{(s + 15)(s + 1)} = 0$.
-2. $(s + 15)(s + 1) + 45 = 0$.
-3. $s^2 + 16s + 15 + 45 = s^2 + 16s + 60 = 0$.
-4. Two numbers with sum 16 and product 60: 6 and 10. So $(s + 6)(s + 10) = 0$.
-5. Roots: $s = -6$ and $s = -10$.
+### The idea
+Characteristic equation: bottom + top = 0.
 
-**Quick elimination:** the sum of the roots must be $-16$. (A) gives −16 but with product 15, not 60. (B) gives +16. (C) gives −19. Only (D) has sum −16 and product 60.
+### This question, step by step
+1. $(s+15)(s+1)+45 = s^2+16s+60$
+2. $(s+6)(s+10)$. Option **(D)**.
 
-**Trap:** (A) gives the **open-loop** poles.
+### Why not the others
+- **(A)** the open-loop poles. The great trap: feedback moves them.
+- **(B)** signs forgotten: would be unstable. **(C)** product is right, sum is not (19).
 
-**Answer: (D).**
+```remember
+**The sum of the roots stays (−16),** since the top has a much lower power. (A) also has it, (C) not.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2003-q73', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A unity feedback closed loop system has the forward path $\dfrac{3}{s + 15} \cdot \dfrac{15}{s + 1}$. The roots of the closed loop characteristic equation...'), stem_md = 'A unity feedback closed loop system has the forward path $\dfrac{3}{s + 15} \cdot \dfrac{15}{s + 1}$. The roots of the closed loop characteristic equation of the system are
-', solution_md = '**Idea used:** for unity feedback the characteristic equation is $1 + G(s) = 0$.
+', solution_md = '**Answer: (D) −6 and −10.**
 
-1. $1 + \dfrac{45}{(s + 15)(s + 1)} = 0$.
-2. $(s + 15)(s + 1) + 45 = 0$.
-3. $s^2 + 16s + 15 + 45 = s^2 + 16s + 60 = 0$.
-4. Two numbers with sum 16 and product 60: 6 and 10. So $(s + 6)(s + 10) = 0$.
-5. Roots: $s = -6$ and $s = -10$.
+### The idea
+Characteristic equation: bottom + top = 0.
 
-**Quick elimination:** the sum of the roots must be $-16$. (A) gives −16 but with product 15, not 60. (B) gives +16. (C) gives −19. Only (D) has sum −16 and product 60.
+### This question, step by step
+1. $(s+15)(s+1)+45 = s^2+16s+60$
+2. $(s+6)(s+10)$. Option **(D)**.
 
-**Trap:** (A) gives the **open-loop** poles.
+### Why not the others
+- **(A)** the open-loop poles. The great trap: feedback moves them.
+- **(B)** signs forgotten: would be unstable. **(C)** product is right, sum is not (19).
 
-**Answer: (D).**
+```remember
+**The sum of the roots stays (−16),** since the top has a much lower power. (A) also has it, (C) not.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2003-q73', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '73', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -33479,35 +33835,43 @@ A coil needs a **capacitor** as a partner. And the partner must have the same re
     VALUES (subj, tid, 'A parallel plate capacitor is made of two square metal plates of 400 mm side. The 14 mm space between the plates is filled with two layers of dielectric:...', 'A parallel plate capacitor is made of two square metal plates of 400 mm side. The 14 mm space between the plates is
 filled with two layers of dielectric: $\varepsilon_r = 4$, 6 mm thick, and $\varepsilon_r = 2$, 8 mm thick
 ($\varepsilon_0 = 8.85\times10^{-12}$ F/m). Neglecting fringing of fields at the edges, the capacitance is
-', '**Idea used:** layers stacked one above the other are capacitors **in series**:
-$C = \dfrac{\varepsilon_0 A}{d_1/\varepsilon_{r1} + d_2/\varepsilon_{r2}}$.
+', '**Answer: (D) 257 pF.**
 
-1. $A = 0.4 \times 0.4 = 0.16$ m², so $\varepsilon_0 A = 8.85\times10^{-12}\times0.16 = 1.416\times10^{-12}$.
-2. $d_1/\varepsilon_{r1} + d_2/\varepsilon_{r2} = 0.006/4 + 0.008/2 = 0.0015 + 0.004 = 0.0055$ m.
-3. $C = 1.416\times10^{-12}/0.0055 = 2.575\times10^{-10}$ F $=$ **257 pF**.
+### The idea
+A layer with $\varepsilon_r$ counts like an air gap that is $\varepsilon_r$ times thinner. So turn all into air.
 
-**Trap:** treating the layers as parallel (side by side) gives a much bigger value.
+### This question, step by step
+1. $\dfrac64+\dfrac82 = 5.5$ mm of air
+2. $\dfrac{8.85\cdot0.16}{0.0055} = 257$ pF. Option **(D)**.
 
-**Without a calculator:** $1.416/5.5 \approx 0.26$, so about 260 pF; only (D) is near.
+### Why not the others
+- **(A) 1298** adds the two: parallel. The great trap.
+- **(B)**, **(C)** each layer alone.
 
-**Answer: (D) 257 pF.**
+```remember
+$C = \dfrac{\varepsilon_0A}{\sum d/\varepsilon_r}$. **In a row the result is smaller than each one.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A parallel plate capacitor is made of two square metal plates of 400 mm side. The 14 mm space between the plates is filled with two layers of dielectric:...'), stem_md = 'A parallel plate capacitor is made of two square metal plates of 400 mm side. The 14 mm space between the plates is
 filled with two layers of dielectric: $\varepsilon_r = 4$, 6 mm thick, and $\varepsilon_r = 2$, 8 mm thick
 ($\varepsilon_0 = 8.85\times10^{-12}$ F/m). Neglecting fringing of fields at the edges, the capacitance is
-', solution_md = '**Idea used:** layers stacked one above the other are capacitors **in series**:
-$C = \dfrac{\varepsilon_0 A}{d_1/\varepsilon_{r1} + d_2/\varepsilon_{r2}}$.
+', solution_md = '**Answer: (D) 257 pF.**
 
-1. $A = 0.4 \times 0.4 = 0.16$ m², so $\varepsilon_0 A = 8.85\times10^{-12}\times0.16 = 1.416\times10^{-12}$.
-2. $d_1/\varepsilon_{r1} + d_2/\varepsilon_{r2} = 0.006/4 + 0.008/2 = 0.0015 + 0.004 = 0.0055$ m.
-3. $C = 1.416\times10^{-12}/0.0055 = 2.575\times10^{-10}$ F $=$ **257 pF**.
+### The idea
+A layer with $\varepsilon_r$ counts like an air gap that is $\varepsilon_r$ times thinner. So turn all into air.
 
-**Trap:** treating the layers as parallel (side by side) gives a much bigger value.
+### This question, step by step
+1. $\dfrac64+\dfrac82 = 5.5$ mm of air
+2. $\dfrac{8.85\cdot0.16}{0.0055} = 257$ pF. Option **(D)**.
 
-**Without a calculator:** $1.416/5.5 \approx 0.26$, so about 260 pF; only (D) is near.
+### Why not the others
+- **(A) 1298** adds the two: parallel. The great trap.
+- **(B)**, **(C)** each layer alone.
 
-**Answer: (D) 257 pF.**
+```remember
+$C = \dfrac{\varepsilon_0A}{\sum d/\varepsilon_r}$. **In a row the result is smaller than each one.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -36303,31 +36667,41 @@ Routh counts the **right** side. Read the question again before marking: left or
     VALUES (subj, tid, 'The state variable description of a linear autonomous system is $\dot X = AX$, where $X$ is the two dimensional state vector and $A$ is the system matrix...', 'The state variable description of a linear autonomous system is $\dot X = AX$, where $X$ is the two dimensional
 state vector and $A$ is the system matrix given by $A = \begin{bmatrix} 0 & 2 \\ 2 & 0 \end{bmatrix}$. The roots of
 the characteristic equation are
-', '**Idea used:** the characteristic equation is $|sI - A| = 0$.
+', '**Answer: (A, D) −2 and +2.**
 
-1. $\begin{vmatrix} s & -2 \\ -2 & s \end{vmatrix} = s^2 - 4 = 0$.
-2. $s = \pm 2$.
+### The idea
+The roots are the eigenvalues. Trace 0: they are opposite. Determinant $0-4 = -4$: product −4.
 
-**Note:** options (A) and (D) say the same thing, so either is right.
+### This question
+$s^2-4 = 0$: $s = \pm2$. (A) and (D) say the same thing in another order: either is right.
 
-**Trap:** $s^2 + 4$ (roots $\pm j2$, option B) comes from $A = \begin{bmatrix} 0 & 2 \\ -2 & 0 \end{bmatrix}$.
+### Why not the others
+- **(B) ±j2** $s^2+4$: sign of the determinant. The great trap.
+- **(C)** the trace would be −4.
 
-**Answer: −2 and +2, (A) or (D).**
+```remember
+**Symmetric matrix: always real roots.** With 2 and −2 in the corners one would get ±j2.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q73', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The state variable description of a linear autonomous system is $\dot X = AX$, where $X$ is the two dimensional state vector and $A$ is the system matrix...'), stem_md = 'The state variable description of a linear autonomous system is $\dot X = AX$, where $X$ is the two dimensional
 state vector and $A$ is the system matrix given by $A = \begin{bmatrix} 0 & 2 \\ 2 & 0 \end{bmatrix}$. The roots of
 the characteristic equation are
-', solution_md = '**Idea used:** the characteristic equation is $|sI - A| = 0$.
+', solution_md = '**Answer: (A, D) −2 and +2.**
 
-1. $\begin{vmatrix} s & -2 \\ -2 & s \end{vmatrix} = s^2 - 4 = 0$.
-2. $s = \pm 2$.
+### The idea
+The roots are the eigenvalues. Trace 0: they are opposite. Determinant $0-4 = -4$: product −4.
 
-**Note:** options (A) and (D) say the same thing, so either is right.
+### This question
+$s^2-4 = 0$: $s = \pm2$. (A) and (D) say the same thing in another order: either is right.
 
-**Trap:** $s^2 + 4$ (roots $\pm j2$, option B) comes from $A = \begin{bmatrix} 0 & 2 \\ -2 & 0 \end{bmatrix}$.
+### Why not the others
+- **(B) ±j2** $s^2+4$: sign of the determinant. The great trap.
+- **(C)** the trace would be −4.
 
-**Answer: −2 and +2, (A) or (D).**
+```remember
+**Symmetric matrix: always real roots.** With 2 and −2 in the corners one would get ±j2.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q73', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '73', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -36354,26 +36728,46 @@ the characteristic equation are
 system has a damping ratio of 0.7 and an undamped natural frequency $\omega_n$ of 5 rad/s are respectively equal to
 
 ![Forward path K/(s(s + 2)) from R(s) to C(s); feedback path 1 + sP from C(s) back to the summing point with a minus sign](fig:q-gate2004-74)
-', '**Idea used:** compare the closed-loop characteristic equation with $s^2 + 2\zeta\omega_n s + \omega_n^2$.
+', '**Answer: (D) 25 and 0.2.**
 
-1. $1 + GH = 0$: $s(s + 2) + K(1 + sP) = 0$, i.e. $s^2 + (2 + KP)s + K = 0$.
-2. $\omega_n^2 = K = 25$.
-3. $2\zeta\omega_n = 2 \times 0.7 \times 5 = 7 = 2 + 25P$, so $P = 0.2$.
+### The idea
+Write the bottom of the closed loop and compare it letter by letter with $s^2+2\zeta\omega_ns+\omega_n^2$.
 
-**Answer: (D) 25 and 0.2.**
+### This question, step by step
+1. $s^2+(2+KP)s+K$
+2. $K = 25$
+3. $2+25P = 2\times0.7\times5 = 7\Rightarrow P = 0.2$. Option **(D)**.
+
+### Why not the others
+- **(C) 0.3** $\approx\dfrac7{25}$: forgets the 2 the motor already has. The great trap.
+- **(A)**, **(B)** $K$ must be $\omega_n^2$.
+
+```remember
+**Speed feedback $P$ touches only the damping, not $\omega_n$.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q74', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The block diagram of a closed loop control system is given in the figure. The values of $K$ and $P$ such that the system has a damping ratio of 0.7 and an...'), stem_md = 'The block diagram of a closed loop control system is given in the figure. The values of $K$ and $P$ such that the
 system has a damping ratio of 0.7 and an undamped natural frequency $\omega_n$ of 5 rad/s are respectively equal to
 
 ![Forward path K/(s(s + 2)) from R(s) to C(s); feedback path 1 + sP from C(s) back to the summing point with a minus sign](fig:q-gate2004-74)
-', solution_md = '**Idea used:** compare the closed-loop characteristic equation with $s^2 + 2\zeta\omega_n s + \omega_n^2$.
+', solution_md = '**Answer: (D) 25 and 0.2.**
 
-1. $1 + GH = 0$: $s(s + 2) + K(1 + sP) = 0$, i.e. $s^2 + (2 + KP)s + K = 0$.
-2. $\omega_n^2 = K = 25$.
-3. $2\zeta\omega_n = 2 \times 0.7 \times 5 = 7 = 2 + 25P$, so $P = 0.2$.
+### The idea
+Write the bottom of the closed loop and compare it letter by letter with $s^2+2\zeta\omega_ns+\omega_n^2$.
 
-**Answer: (D) 25 and 0.2.**
+### This question, step by step
+1. $s^2+(2+KP)s+K$
+2. $K = 25$
+3. $2+25P = 2\times0.7\times5 = 7\Rightarrow P = 0.2$. Option **(D)**.
+
+### Why not the others
+- **(C) 0.3** $\approx\dfrac7{25}$: forgets the 2 the motor already has. The great trap.
+- **(A)**, **(B)** $K$ must be $\omega_n^2$.
+
+```remember
+**Speed feedback $P$ touches only the damping, not $\omega_n$.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q74', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '74', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -36421,26 +36815,42 @@ system has a damping ratio of 0.7 and an undamped natural frequency $\omega_n$ o
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The unit impulse response of a second order under-damped system starting from rest is given by $c(t) = 12.5e^{-6t}\sin 8t$, $t \ge 0$. The steady-state...', 'The unit impulse response of a second order under-damped system starting from rest is given by
 $c(t) = 12.5e^{-6t}\sin 8t$, $t \ge 0$. The steady-state value of the unit step response of the system is equal to
-', '**Idea used:** the transfer function is the Laplace transform of the impulse response; the final step value is $T(0)$.
+', '**Answer: (D) 1.0.**
 
-1. $T(s) = 12.5 \times \dfrac{8}{(s + 6)^2 + 64} = \dfrac{100}{s^2 + 12s + 100}$.
-2. Final value of the step response $= \lim_{s\to0} s \cdot \dfrac{1}{s} T(s) = T(0) = 100/100 = $ **1**.
+### The idea
+End value of the step answer = area under the impulse answer = $T(0)$.
 
-**Trap:** the impulse response itself settles to 0 (option A).
+### This question, step by step
+1. $T = \dfrac{12.5\times8}{(s+6)^2+64}$
+2. $T(0) = \dfrac{100}{36+64} = 1$. Option **(D)**.
 
-**Answer: (D) 1.0.**
+### Why not the others
+- **(A) 0** the impulse answer itself dies to 0. The great trap: *step* is asked.
+- **(B)**, **(C)** no.
+
+```remember
+**6, 8, 10: again the right triangle.** $\omega_n = 10$, $\zeta = 0.6$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q75', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The unit impulse response of a second order under-damped system starting from rest is given by $c(t) = 12.5e^{-6t}\sin 8t$, $t \ge 0$. The steady-state...'), stem_md = 'The unit impulse response of a second order under-damped system starting from rest is given by
 $c(t) = 12.5e^{-6t}\sin 8t$, $t \ge 0$. The steady-state value of the unit step response of the system is equal to
-', solution_md = '**Idea used:** the transfer function is the Laplace transform of the impulse response; the final step value is $T(0)$.
+', solution_md = '**Answer: (D) 1.0.**
 
-1. $T(s) = 12.5 \times \dfrac{8}{(s + 6)^2 + 64} = \dfrac{100}{s^2 + 12s + 100}$.
-2. Final value of the step response $= \lim_{s\to0} s \cdot \dfrac{1}{s} T(s) = T(0) = 100/100 = $ **1**.
+### The idea
+End value of the step answer = area under the impulse answer = $T(0)$.
 
-**Trap:** the impulse response itself settles to 0 (option A).
+### This question, step by step
+1. $T = \dfrac{12.5\times8}{(s+6)^2+64}$
+2. $T(0) = \dfrac{100}{36+64} = 1$. Option **(D)**.
 
-**Answer: (D) 1.0.**
+### Why not the others
+- **(A) 0** the impulse answer itself dies to 0. The great trap: *step* is asked.
+- **(B)**, **(C)** no.
+
+```remember
+**6, 8, 10: again the right triangle.** $\omega_n = 10$, $\zeta = 0.6$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q75', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '75', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -37700,26 +38110,40 @@ $s^2 + a^2$ on top blocks the frequency $a$. $s^2 + a^2$ at the bottom would do 
 function is
 
 ![Root locus of three straight lines starting at the origin: one along the negative real axis, and two at plus and minus 60 degrees through 1 plus or minus j root 3 and 2 plus or minus j 2 root 3](fig:q-gate2005-7)
-', '**Idea used:** with three open-loop poles and no zeros, the asymptotes are at 60°, 180°, 300° from the centroid.
+', '**Answer: (A) $\dfrac{K}{s^3}$.**
 
-1. All three branches are straight lines from the origin, so all three poles are **at the origin** and the centroid is 0.
-2. Check: $1 + K/s^3 = 0$ gives $s^3 = -K$, so $s = K^{1/3}\angle60°$, $\angle180°$, $\angle300°$: exactly the three rays.
-3. The other options have poles away from the origin (−1, $\pm j$, $\pm1$), so their loci would not all start at 0.
+### The idea
+All three branches start at **one** point, the origin. Branches start at the poles. So all three poles are there.
 
-**Answer: (A) $K/s^3$.**
+### This question
+$s^3 = -K$: directions 60°, 180°, 300° ✓. Option **(A)**.
+
+### Why not the others
+**(B)** one at −1, **(C)** at ±j, **(D)** at ±1: they would start there. **(B)** is the near trap: only two at the origin.
+
+```remember
+**Start = poles, end = zeros (or infinity).** Check the point $1+j\sqrt3$: angle 60° ✓.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Figure shows the root locus plot (location of poles not given) of a third order system whose open loop transfer function is'), stem_md = 'Figure shows the root locus plot (location of poles not given) of a third order system whose open loop transfer
 function is
 
 ![Root locus of three straight lines starting at the origin: one along the negative real axis, and two at plus and minus 60 degrees through 1 plus or minus j root 3 and 2 plus or minus j 2 root 3](fig:q-gate2005-7)
-', solution_md = '**Idea used:** with three open-loop poles and no zeros, the asymptotes are at 60°, 180°, 300° from the centroid.
+', solution_md = '**Answer: (A) $\dfrac{K}{s^3}$.**
 
-1. All three branches are straight lines from the origin, so all three poles are **at the origin** and the centroid is 0.
-2. Check: $1 + K/s^3 = 0$ gives $s^3 = -K$, so $s = K^{1/3}\angle60°$, $\angle180°$, $\angle300°$: exactly the three rays.
-3. The other options have poles away from the origin (−1, $\pm j$, $\pm1$), so their loci would not all start at 0.
+### The idea
+All three branches start at **one** point, the origin. Branches start at the poles. So all three poles are there.
 
-**Answer: (A) $K/s^3$.**
+### This question
+$s^3 = -K$: directions 60°, 180°, 300° ✓. Option **(A)**.
+
+### Why not the others
+**(B)** one at −1, **(C)** at ±j, **(D)** at ±1: they would start there. **(B)** is the near trap: only two at the origin.
+
+```remember
+**Start = poles, end = zeros (or infinity).** Check the point $1+j\sqrt3$: angle 60° ✓.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '7', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -39228,28 +39652,42 @@ Before, steady: the coil is a wire: $\dfrac{10}{10} = 1$ A. After: still 1 A. Op
 semiconductor from $X_2$ to $X_3$. There is positive surface charge on the metal at $X_1$, no charge in the dielectric,
 and negative charge in the semiconductor whose density decreases from $X_2$ to $X_3$. The magnitude of the electric
 field $|E|$ along $x$ is
-', '**Idea used:** Gauss''s law in one dimension: $dE/dx = \rho/\varepsilon$.
+', '**Answer: (A) zero from 0 to $X_1$; constant from $X_1$ to $X_2$; falling to zero from $X_2$ to $X_3$.**
 
-1. Inside the metal (a conductor), $E = 0$.
-2. The positive surface charge at $X_1$ makes $E$ **jump** to a value there.
-3. In the dielectric $\rho = 0$, so $E$ stays **constant**.
-4. In the semiconductor $\rho$ is negative, so $E$ **falls**, reaching zero at $X_3$ where all the field lines have ended on the negative charge.
+### The idea
+The field changes only where charge sits. Metal inside: 0. At its skin a jump. In the dielectric no charge: stays. In the semiconductor the minus charge eats it up bit by bit.
 
-**Answer: (A).**
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(D)** falls already in the dielectric: the great trap: no charge, no change.
+- **(B)**, **(C)** field inside metal: never.
+
+```remember
+$\dfrac{dE}{dx} = \dfrac{\rho}{\varepsilon}$. This is the MOS capacitor.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A metal-dielectric-semiconductor specimen lies along $x$: metal from 0 to $X1$, dielectric from $X1$ to $X2$, semiconductor from $X2$ to $X3$. There is...'), stem_md = 'A metal-dielectric-semiconductor specimen lies along $x$: metal from 0 to $X_1$, dielectric from $X_1$ to $X_2$,
 semiconductor from $X_2$ to $X_3$. There is positive surface charge on the metal at $X_1$, no charge in the dielectric,
 and negative charge in the semiconductor whose density decreases from $X_2$ to $X_3$. The magnitude of the electric
 field $|E|$ along $x$ is
-', solution_md = '**Idea used:** Gauss''s law in one dimension: $dE/dx = \rho/\varepsilon$.
+', solution_md = '**Answer: (A) zero from 0 to $X_1$; constant from $X_1$ to $X_2$; falling to zero from $X_2$ to $X_3$.**
 
-1. Inside the metal (a conductor), $E = 0$.
-2. The positive surface charge at $X_1$ makes $E$ **jump** to a value there.
-3. In the dielectric $\rho = 0$, so $E$ stays **constant**.
-4. In the semiconductor $\rho$ is negative, so $E$ **falls**, reaching zero at $X_3$ where all the field lines have ended on the negative charge.
+### The idea
+The field changes only where charge sits. Metal inside: 0. At its skin a jump. In the dielectric no charge: stays. In the semiconductor the minus charge eats it up bit by bit.
 
-**Answer: (A).**
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(D)** falls already in the dielectric: the great trap: no charge, no change.
+- **(B)**, **(C)** field inside metal: never.
+
+```remember
+$\dfrac{dE}{dx} = \dfrac{\rho}{\varepsilon}$. This is the MOS capacitor.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '35', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -39367,29 +39805,43 @@ Thevenin of two equal resistors: **half the voltage, half the resistance.** The 
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A unity feedback system, having an open loop gain $G(s)H(s) = \dfrac{K(1 - s)}{(1 + s)}$, becomes stable when', 'A unity feedback system, having an open loop gain $G(s)H(s) = \dfrac{K(1 - s)}{(1 + s)}$, becomes stable when
-', '**Idea used:** find the closed-loop pole and keep it in the left half plane.
+', '**Answer: (C) $|K| < 1$.**
 
-1. $1 + GH = 0$: $(1 + s) + K(1 - s) = 0$, i.e. $s(1 - K) + (1 + K) = 0$.
-2. $s = -\dfrac{1 + K}{1 - K}$.
-3. Stable needs $\dfrac{1 + K}{1 - K} > 0$: both positive gives $-1 < K < 1$ (both negative is impossible).
-4. So $|K| < 1$.
+### The idea
+Find the one closed-loop pole and demand that it lies left.
 
-**Check:** $K = 0$ gives $s = -1$ (stable); $K = 2$ gives $s = +3$ (unstable).
+### This question, step by step
+1. $(1+s)+K(1-s) = (1-K)s+(1+K) = 0$
+2. Both numbers of the same sign: $1-K>0$ and $1+K>0$
+3. $-1<K<1$. Option **(C)**.
 
-**Answer: (C) $|K| < 1$.**
+### Why not the others
+- **(B)**, **(A)** *more gain*: just wrong because of the zero on the right: it pulls the pole over. The great trap.
+- **(D)** $K<-1$: $1+K$ negative.
+
+```remember
+**First order: both coefficients the same sign.** Zero on the right → gain is limited.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A unity feedback system, having an open loop gain $G(s)H(s) = \dfrac{K(1 - s)}{(1 + s)}$, becomes stable when'), stem_md = 'A unity feedback system, having an open loop gain $G(s)H(s) = \dfrac{K(1 - s)}{(1 + s)}$, becomes stable when
-', solution_md = '**Idea used:** find the closed-loop pole and keep it in the left half plane.
+', solution_md = '**Answer: (C) $|K| < 1$.**
 
-1. $1 + GH = 0$: $(1 + s) + K(1 - s) = 0$, i.e. $s(1 - K) + (1 + K) = 0$.
-2. $s = -\dfrac{1 + K}{1 - K}$.
-3. Stable needs $\dfrac{1 + K}{1 - K} > 0$: both positive gives $-1 < K < 1$ (both negative is impossible).
-4. So $|K| < 1$.
+### The idea
+Find the one closed-loop pole and demand that it lies left.
 
-**Check:** $K = 0$ gives $s = -1$ (stable); $K = 2$ gives $s = +3$ (unstable).
+### This question, step by step
+1. $(1+s)+K(1-s) = (1-K)s+(1+K) = 0$
+2. Both numbers of the same sign: $1-K>0$ and $1+K>0$
+3. $-1<K<1$. Option **(C)**.
 
-**Answer: (C) $|K| < 1$.**
+### Why not the others
+- **(B)**, **(A)** *more gain*: just wrong because of the zero on the right: it pulls the pole over. The great trap.
+- **(D)** $K<-1$: $1+K$ negative.
+
+```remember
+**First order: both coefficients the same sign.** Zero on the right → gain is limited.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '37', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -39415,27 +39867,45 @@ Thevenin of two equal resistors: **half the voltage, half the resistance.** The 
     VALUES (subj, tid, 'When subject to a unit step input, the closed loop control system shown in the figure will have a steady state error of', 'When subject to a unit step input, the closed loop control system shown in the figure will have a steady state error of
 
 ![The error R minus Y goes through a gain of 3 into a second summing point, where R(s) itself is subtracted; that summer drives 2/(s + 2), whose output is Y(s), fed back with a minus sign to the first summer](fig:q-gate2005-38)
-', '**Idea used:** write the output directly, then error $= R - Y$ at steady state.
+', '**Answer: (D) 0.5.**
 
-1. Input to the plant $= 3(R - Y) - R = 2R - 3Y$.
-2. $Y(s + 2) = 2(2R - 3Y)$, so $Y(s + 8) = 4R$ and $\dfrac{Y}{R} = \dfrac{4}{s + 8}$.
-3. For a unit step, $y(\infty) = 4/8 = 0.5$.
-4. Error $= 1 - 0.5 = $ **0.5**.
+### The idea
+In the end all is still: put $s = 0$ and work with plain numbers. The block $\dfrac{2}{s+2}$ becomes 1.
 
-**Answer: (D) 0.5.**
+### This question, step by step
+1. $Y = 3(R-Y)-R = 2R-3Y$
+2. $4Y = 2$: $Y = 0.5$ (with R = 1)
+3. Error $1-0.5 = 0.5$. Option **(D)**.
+
+### Why not the others
+- **(B) −0.5** the sign turned.
+- **(C)** no integrator here. The trap. **(A)** no.
+
+```remember
+**Steady state: every $s$ = 0, then school algebra.** (Without the extra $-R$: $Y = 0.75$.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'When subject to a unit step input, the closed loop control system shown in the figure will have a steady state error of'), stem_md = 'When subject to a unit step input, the closed loop control system shown in the figure will have a steady state error of
 
 ![The error R minus Y goes through a gain of 3 into a second summing point, where R(s) itself is subtracted; that summer drives 2/(s + 2), whose output is Y(s), fed back with a minus sign to the first summer](fig:q-gate2005-38)
-', solution_md = '**Idea used:** write the output directly, then error $= R - Y$ at steady state.
+', solution_md = '**Answer: (D) 0.5.**
 
-1. Input to the plant $= 3(R - Y) - R = 2R - 3Y$.
-2. $Y(s + 2) = 2(2R - 3Y)$, so $Y(s + 8) = 4R$ and $\dfrac{Y}{R} = \dfrac{4}{s + 8}$.
-3. For a unit step, $y(\infty) = 4/8 = 0.5$.
-4. Error $= 1 - 0.5 = $ **0.5**.
+### The idea
+In the end all is still: put $s = 0$ and work with plain numbers. The block $\dfrac{2}{s+2}$ becomes 1.
 
-**Answer: (D) 0.5.**
+### This question, step by step
+1. $Y = 3(R-Y)-R = 2R-3Y$
+2. $4Y = 2$: $Y = 0.5$ (with R = 1)
+3. Error $1-0.5 = 0.5$. Option **(D)**.
+
+### Why not the others
+- **(B) −0.5** the sign turned.
+- **(C)** no integrator here. The trap. **(A)** no.
+
+```remember
+**Steady state: every $s$ = 0, then school algebra.** (Without the extra $-R$: $Y = 0.75$.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '38', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -39908,14 +40378,23 @@ the instant considered, the S pole is on the left and the N pole on the right (N
 $c_1$ (near N) and $c_1''$ (near S) lie on the line joining the pole centres; coil sides $c_2$ (bottom) and $c_2''$
 (top) lie on the line at 90° to it. (⊙ = emf out of the page, ⊗ = into the page.) The polarity of the induced emf at
 this instant in coil sides $c_1$ and $c_2$ is
-', '**Idea used:** emf is largest in a conductor under a pole and zero on the neutral axis; its direction is $\vec v \times \vec B$ with $\vec v$ the conductor''s velocity **relative to the field**.
+', '**Answer: (A) ⊙ in $c_1$, no emf in $c_2$.**
 
-1. $c_2$, $c_2''$ are midway between the poles (neutral axis): **no emf**. So the answer is (A) or (B).
-2. At $c_1$ the flux goes from the N pole (right) into the armature: $\vec B$ points left.
-3. The N pole moves down, so relative to the field the conductor moves **up**.
-4. up × left = out of the page (⊙).
+### The idea
+A conductor under a pole cuts lines: voltage. A conductor just between the poles cuts none: zero. So $c_2$ is out at once. For the direction: what counts is the motion of the conductor **against the field**.
 
-**Answer: (A).**
+### This question, step by step
+1. $c_2$ midway: 0
+2. N pole on the right moves down: seen from it, $c_1$ moves **up**
+3. Field from N to the left. Up × left = out of the page: ⊙. Option **(A)**.
+
+### Why not the others
+- **(B)** takes the motion of the pole. The great trap.
+- **(C)**, **(D)** voltage in the neutral zone.
+
+```remember
+**Poles turn? Then turn the direction round** and use the right hand as usual.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2005-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Two magnetic poles revolve clockwise around a stationary armature carrying two coils ($c1 - c1''$, $c2 - c2''$). At the instant considered, the S pole is on...'), stem_md = 'Two magnetic poles revolve clockwise around a stationary armature carrying two coils ($c_1 - c_1''$, $c_2 - c_2''$). At
@@ -39923,14 +40402,23 @@ the instant considered, the S pole is on the left and the N pole on the right (N
 $c_1$ (near N) and $c_1''$ (near S) lie on the line joining the pole centres; coil sides $c_2$ (bottom) and $c_2''$
 (top) lie on the line at 90° to it. (⊙ = emf out of the page, ⊗ = into the page.) The polarity of the induced emf at
 this instant in coil sides $c_1$ and $c_2$ is
-', solution_md = '**Idea used:** emf is largest in a conductor under a pole and zero on the neutral axis; its direction is $\vec v \times \vec B$ with $\vec v$ the conductor''s velocity **relative to the field**.
+', solution_md = '**Answer: (A) ⊙ in $c_1$, no emf in $c_2$.**
 
-1. $c_2$, $c_2''$ are midway between the poles (neutral axis): **no emf**. So the answer is (A) or (B).
-2. At $c_1$ the flux goes from the N pole (right) into the armature: $\vec B$ points left.
-3. The N pole moves down, so relative to the field the conductor moves **up**.
-4. up × left = out of the page (⊙).
+### The idea
+A conductor under a pole cuts lines: voltage. A conductor just between the poles cuts none: zero. So $c_2$ is out at once. For the direction: what counts is the motion of the conductor **against the field**.
 
-**Answer: (A).**
+### This question, step by step
+1. $c_2$ midway: 0
+2. N pole on the right moves down: seen from it, $c_1$ moves **up**
+3. Field from N to the left. Up × left = out of the page: ⊙. Option **(A)**.
+
+### Why not the others
+- **(B)** takes the motion of the pole. The great trap.
+- **(C)**, **(D)** voltage in the neutral zone.
+
+```remember
+**Poles turn? Then turn the direction round** and use the right hand as usual.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2005-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '50', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -41762,28 +42250,40 @@ Energy goes with the **square** of the current. So it dies twice as fast: $e^{-2
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A state variable system $\dot X(t) = \begin{bmatrix}0 & 1\\0 & -3\end{bmatrix}X(t) + \begin{bmatrix}1\\0\end{bmatrix}u(t)$, with initial condition $X(0) =...', 'A state variable system $\dot X(t) = \begin{bmatrix}0 & 1\\0 & -3\end{bmatrix}X(t) + \begin{bmatrix}1\\0\end{bmatrix}u(t)$,
 with initial condition $X(0) = [-1 \;\; 3]^T$ and unit step input $u(t)$, has the state transition matrix
-', '**Idea used:** $\Phi(t) = \mathcal{L}^{-1}\{(sI - A)^{-1}\}$.
+', '**Answer: (A) $\begin{bmatrix}1 & \tfrac13(1 - e^{-3t})\\0 & e^{-3t}\end{bmatrix}$.**
 
-1. $sI - A = \begin{bmatrix}s & -1\\0 & s + 3\end{bmatrix}$, so $(sI - A)^{-1} = \begin{bmatrix}\tfrac1s & \tfrac{1}{s(s + 3)}\\0 & \tfrac{1}{s + 3}\end{bmatrix}$.
-2. $\dfrac{1}{s(s + 3)} = \dfrac13\left(\dfrac1s - \dfrac{1}{s + 3}\right) \leftrightarrow \tfrac13(1 - e^{-3t})$.
-3. So $\Phi = \begin{bmatrix}1 & \tfrac13(1 - e^{-3t})\\0 & e^{-3t}\end{bmatrix}$.
+### The idea
+The transition matrix tells how the states move on **by themselves**. For a triangular $A$ the diagonal gives the modes: here 0 and −3, so 1 and $e^{-3t}$.
 
-**Check:** $\Phi(0) = I$. Only (A) has $e^{-3t}$ in the corner with the eigenvalues 0 and −3.
+### This question
+Diagonal must be $1,\ e^{-3t}$: only (A) and (C). Then the test: derivative at $t=0$ must give $A$: upper right 1. (A): $\tfrac13\cdot3 = 1$ ✓. (C): $\tfrac13(-1+3) = \tfrac23$ ✗. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+**(C)** the great trap: right diagonal, but an $e^{-t}$ that belongs to no eigenvalue.
+**(B)**, **(D)** wrong modes.
+
+```remember
+**Two tests: $\Phi(0) = I$ and $\Phi''(0) = A$.** They replace the whole Laplace work.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q82a', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A state variable system $\dot X(t) = \begin{bmatrix}0 & 1\\0 & -3\end{bmatrix}X(t) + \begin{bmatrix}1\\0\end{bmatrix}u(t)$, with initial condition $X(0) =...'), stem_md = 'A state variable system $\dot X(t) = \begin{bmatrix}0 & 1\\0 & -3\end{bmatrix}X(t) + \begin{bmatrix}1\\0\end{bmatrix}u(t)$,
 with initial condition $X(0) = [-1 \;\; 3]^T$ and unit step input $u(t)$, has the state transition matrix
-', solution_md = '**Idea used:** $\Phi(t) = \mathcal{L}^{-1}\{(sI - A)^{-1}\}$.
+', solution_md = '**Answer: (A) $\begin{bmatrix}1 & \tfrac13(1 - e^{-3t})\\0 & e^{-3t}\end{bmatrix}$.**
 
-1. $sI - A = \begin{bmatrix}s & -1\\0 & s + 3\end{bmatrix}$, so $(sI - A)^{-1} = \begin{bmatrix}\tfrac1s & \tfrac{1}{s(s + 3)}\\0 & \tfrac{1}{s + 3}\end{bmatrix}$.
-2. $\dfrac{1}{s(s + 3)} = \dfrac13\left(\dfrac1s - \dfrac{1}{s + 3}\right) \leftrightarrow \tfrac13(1 - e^{-3t})$.
-3. So $\Phi = \begin{bmatrix}1 & \tfrac13(1 - e^{-3t})\\0 & e^{-3t}\end{bmatrix}$.
+### The idea
+The transition matrix tells how the states move on **by themselves**. For a triangular $A$ the diagonal gives the modes: here 0 and −3, so 1 and $e^{-3t}$.
 
-**Check:** $\Phi(0) = I$. Only (A) has $e^{-3t}$ in the corner with the eigenvalues 0 and −3.
+### This question
+Diagonal must be $1,\ e^{-3t}$: only (A) and (C). Then the test: derivative at $t=0$ must give $A$: upper right 1. (A): $\tfrac13\cdot3 = 1$ ✓. (C): $\tfrac13(-1+3) = \tfrac23$ ✗. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+**(C)** the great trap: right diagonal, but an $e^{-t}$ that belongs to no eigenvalue.
+**(B)**, **(D)** wrong modes.
+
+```remember
+**Two tests: $\Phi(0) = I$ and $\Phi''(0) = A$.** They replace the whole Laplace work.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q82a', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '82a', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -41808,28 +42308,42 @@ with initial condition $X(0) = [-1 \;\; 3]^T$ and unit step input $u(t)$, has th
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, '(Continuing the previous question.) For the same system, with $X(0) = [-1 \;\; 3]^T$ and a unit step input, the state transition equation (the solution) is', '(Continuing the previous question.) For the same system, with $X(0) = [-1 \;\; 3]^T$ and a unit step input, the state
 transition equation (the solution) is
-', '**Idea used:** $X(t) = \Phi(t)X(0) + \displaystyle\int_0^t \Phi(t - \tau)Bu(\tau)\,d\tau$.
+', '**Answer: (C) $X(t) = \begin{bmatrix}t - e^{-3t}\\3e^{-3t}\end{bmatrix}$.**
 
-1. Free part: $\Phi X(0) = \begin{bmatrix}-1 + \tfrac13(1 - e^{-3t}) \times 3\\3e^{-3t}\end{bmatrix} = \begin{bmatrix}-e^{-3t}\\3e^{-3t}\end{bmatrix}$.
-2. Forced part: $\Phi(t - \tau)B = \begin{bmatrix}1\\0\end{bmatrix}$, so the integral is $\begin{bmatrix}t\\0\end{bmatrix}$.
-3. $X(t) = \begin{bmatrix}t - e^{-3t}\\3e^{-3t}\end{bmatrix}$.
+### The idea
+Read the matrix as two small equations and solve from the bottom.
 
-**Check:** at $t = 0$ it gives $[-1, 3]$, the initial condition.
+### This question, step by step
+1. $\dot x_2 = -3x_2$, start 3: $x_2 = 3e^{-3t}$
+2. $\dot x_1 = x_2+1$, start −1: $x_1 = -1+(1-e^{-3t})+t = t-e^{-3t}$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(B)** $e^{-t}$ in the first. The great trap: that mode does not exist here.
+- **(A)**, **(D)** $x_2$ starts at 1, not 3.
+
+```remember
+**Check the start values: $t=0$ gives (−1, 3)** ✓. That strikes out (A), (D).
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2005-q82b', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), '(Continuing the previous question.) For the same system, with $X(0) = [-1 \;\; 3]^T$ and a unit step input, the state transition equation (the solution) is'), stem_md = '(Continuing the previous question.) For the same system, with $X(0) = [-1 \;\; 3]^T$ and a unit step input, the state
 transition equation (the solution) is
-', solution_md = '**Idea used:** $X(t) = \Phi(t)X(0) + \displaystyle\int_0^t \Phi(t - \tau)Bu(\tau)\,d\tau$.
+', solution_md = '**Answer: (C) $X(t) = \begin{bmatrix}t - e^{-3t}\\3e^{-3t}\end{bmatrix}$.**
 
-1. Free part: $\Phi X(0) = \begin{bmatrix}-1 + \tfrac13(1 - e^{-3t}) \times 3\\3e^{-3t}\end{bmatrix} = \begin{bmatrix}-e^{-3t}\\3e^{-3t}\end{bmatrix}$.
-2. Forced part: $\Phi(t - \tau)B = \begin{bmatrix}1\\0\end{bmatrix}$, so the integral is $\begin{bmatrix}t\\0\end{bmatrix}$.
-3. $X(t) = \begin{bmatrix}t - e^{-3t}\\3e^{-3t}\end{bmatrix}$.
+### The idea
+Read the matrix as two small equations and solve from the bottom.
 
-**Check:** at $t = 0$ it gives $[-1, 3]$, the initial condition.
+### This question, step by step
+1. $\dot x_2 = -3x_2$, start 3: $x_2 = 3e^{-3t}$
+2. $\dot x_1 = x_2+1$, start −1: $x_1 = -1+(1-e^{-3t})+t = t-e^{-3t}$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(B)** $e^{-t}$ in the first. The great trap: that mode does not exist here.
+- **(A)**, **(D)** $x_2$ starts at 1, not 3.
+
+```remember
+**Check the start values: $t=0$ gives (−1, 3)** ✓. That strikes out (A), (D).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2005-q82b', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '82b', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -42475,30 +42989,42 @@ A current source asleep is a **gap**. Then only the branch $R$, $L$, $C$ in seri
 measured individually with a single phase AC source. The inductance of the windings as connected will be
 
 ![A three-limbed core with a winding on each limb, marked R, Y and B. The tops of all three windings are joined to one line and the bottoms to another line, so the three windings are in parallel](fig:q-gate2006-4)
-', '**Idea used:** inductance is large only when the flux of a winding has an iron path to come back through.
+', '**Answer: (A) very low.**
 
-1. One winding alone: its flux goes up its own limb and comes back down through the other two limbs. The path is all iron, so the inductance is L.
-2. As connected, the three windings are in parallel and wound the same way, so the same voltage drives the same upward flux in all three limbs at the same moment.
-3. In a three-limbed core the three limb fluxes must add to zero (the flux of one limb can only return through the other two). Three equal upward fluxes cannot do that.
-4. So the flux has to close through the air outside the core, a path of very high reluctance. Small flux for the applied voltage means a very low inductance.
-5. This is the same reason a three-limbed core transformer has a low zero-sequence magnetizing reactance.
+### The idea
+Three pumps all pumping **upwards** at the same moment: where shall the water come back? No way in the iron. So the flux must squeeze through air: hardly any flux, hardly any inductance.
 
-**Answer: (A).**
+### This question
+Three windings parallel, same sense: fluxes together must be zero in the iron: very low. Option **(A)**.
+
+### Why not the others
+- **(B) L/3** the usual rule for parallel coils. The great trap: it holds only for coils that do not know of each other.
+- **(C)**, **(D)** no.
+
+```remember
+**That is why a three-limb transformer has a low zero-sequence impedance.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The three limbed non ideal core shown in the figure has three windings with nominal inductances L each when measured individually with a single phase AC...'), stem_md = 'The three limbed non ideal core shown in the figure has three windings with nominal inductances L each when
 measured individually with a single phase AC source. The inductance of the windings as connected will be
 
 ![A three-limbed core with a winding on each limb, marked R, Y and B. The tops of all three windings are joined to one line and the bottoms to another line, so the three windings are in parallel](fig:q-gate2006-4)
-', solution_md = '**Idea used:** inductance is large only when the flux of a winding has an iron path to come back through.
+', solution_md = '**Answer: (A) very low.**
 
-1. One winding alone: its flux goes up its own limb and comes back down through the other two limbs. The path is all iron, so the inductance is L.
-2. As connected, the three windings are in parallel and wound the same way, so the same voltage drives the same upward flux in all three limbs at the same moment.
-3. In a three-limbed core the three limb fluxes must add to zero (the flux of one limb can only return through the other two). Three equal upward fluxes cannot do that.
-4. So the flux has to close through the air outside the core, a path of very high reluctance. Small flux for the applied voltage means a very low inductance.
-5. This is the same reason a three-limbed core transformer has a low zero-sequence magnetizing reactance.
+### The idea
+Three pumps all pumping **upwards** at the same moment: where shall the water come back? No way in the iron. So the flux must squeeze through air: hardly any flux, hardly any inductance.
 
-**Answer: (A).**
+### This question
+Three windings parallel, same sense: fluxes together must be zero in the iron: very low. Option **(A)**.
+
+### Why not the others
+- **(B) L/3** the usual rule for parallel coils. The great trap: it holds only for coils that do not know of each other.
+- **(C)**, **(D)** no.
+
+```remember
+**That is why a three-limb transformer has a low zero-sequence impedance.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '4', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -44402,12 +44928,20 @@ z and h need $V_1$ on the left. But $V_1$ can be anything here, so these sets do
 (3) This is Maxwell''s divergence equation.
 (4) This represents the conservation of charge.
 Select the correct answer.
-', '**Idea used:** this is the continuity equation, which says charge is conserved.
+', '**Answer: (D) 1, 2 and 4 are true.**
 
-1. (1), (2), (4) are all ways of saying it: current leaving a point equals the rate of fall of charge there.
-2. (3) is false: Maxwell''s divergence equations are $\nabla \cdot \vec D = \rho$ and $\nabla \cdot \vec B = 0$.
+### The idea
+What flows away from a place is missing there afterwards. Like a bank account: outflow = fall of the balance. Charge is never lost.
 
-**Answer: (D).**
+### This question
+1 ✓ continuity, 2 ✓ in words, 4 ✓ conservation. 3 ✗: Maxwell''s divergence equations speak of $D$ and $B$. Option **(D)**.
+
+### Why not the others
+**(B)**, **(C)** hold 3. The trap: *it contains a divergence*. **(A)** forgets 1.
+
+```remember
+**Maxwell added ∂D/∂t to Ampere just so that this equation holds.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2006-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements with reference to the equation $\nabla \cdot \vec J = -\dfrac{\partial\rho}{\partial t}$: (1) This is a point form of the...'), stem_md = 'Consider the following statements with reference to the equation $\nabla \cdot \vec J = -\dfrac{\partial\rho}{\partial t}$:
@@ -44416,12 +44950,20 @@ Select the correct answer.
 (3) This is Maxwell''s divergence equation.
 (4) This represents the conservation of charge.
 Select the correct answer.
-', solution_md = '**Idea used:** this is the continuity equation, which says charge is conserved.
+', solution_md = '**Answer: (D) 1, 2 and 4 are true.**
 
-1. (1), (2), (4) are all ways of saying it: current leaving a point equals the rate of fall of charge there.
-2. (3) is false: Maxwell''s divergence equations are $\nabla \cdot \vec D = \rho$ and $\nabla \cdot \vec B = 0$.
+### The idea
+What flows away from a place is missing there afterwards. Like a bank account: outflow = fall of the balance. Charge is never lost.
 
-**Answer: (D).**
+### This question
+1 ✓ continuity, 2 ✓ in words, 4 ✓ conservation. 3 ✗: Maxwell''s divergence equations speak of $D$ and $B$. Option **(D)**.
+
+### Why not the others
+**(B)**, **(C)** hold 3. The trap: *it contains a divergence*. **(A)** forgets 1.
+
+```remember
+**Maxwell added ∂D/∂t to Ampere just so that this equation holds.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2006-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '31', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -45424,30 +45966,42 @@ of 10 MVA and 69 kV in load circuit, the value of the load (in per unit) in gene
 are drawn in the figure)
 
 ![Four Bode magnitude graphs, |H| in dB against log ω, with marks from -1 to +3 and from -40 to 40 dB. (A) flat at -20 dB up to 0, rising to 0 dB at +1, flat to +2, then falling steeply. (B) flat at +20 dB up to 0, falling to 0 dB at +1, flat to +2, then falling steeply. (C) like (B) but rising steeply after +2. (D) 0 dB up to 0, falling to -20 dB at +1, flat to +2, then rising steeply](fig:q-gate2006-48)
-', '**Idea used:** start from the low-frequency level, then change the slope at each corner.
+', '**Answer: (A) flat at −20 dB up to log ω = 0, rising to 0 dB at +1, flat to +2, then falling steeply.**
 
-1. Low frequency: $|H| = \dfrac{10^4}{10 \times 100^2} = 0.1$, which is −20 dB.
-2. Zero at ω = 1 (log ω = 0): slope becomes +20 dB/decade, so the curve rises to 0 dB at log ω = 1.
-3. Pole at ω = 10 (log ω = 1): slope back to 0, flat at 0 dB.
-4. Double pole at ω = 100 (log ω = 2): slope −40 dB/decade, falling.
-5. Only (A) has this shape.
+### The idea
+Start height, then the corners in order: 1 (zero), 10 (pole), 100 (double pole).
 
-**Answer: (A).**
+### This question, step by step
+1. $\omega\to0$: $\dfrac{10^4}{10\cdot10^4} = 0.1$: −20 dB
+2. At 1: up; at 10: flat; at 100: down with −40. Only **(A)**.
+
+### Why not the others
+**(B)** starts at +20: the great trap, a sign. **(C)**, **(D)** rise at the end: impossible with three poles and one zero.
+
+```remember
+**One look at the start height is enough here:** only (A) has −20.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The Bode magnitude plot of $H(j\omega) = \dfrac{10^4(1 + j\omega)}{(10 + j\omega)(100 + j\omega)^2}$ is (the options are drawn in the figure)'), stem_md = 'The Bode magnitude plot of $H(j\omega) = \dfrac{10^4(1 + j\omega)}{(10 + j\omega)(100 + j\omega)^2}$ is (the options
 are drawn in the figure)
 
 ![Four Bode magnitude graphs, |H| in dB against log ω, with marks from -1 to +3 and from -40 to 40 dB. (A) flat at -20 dB up to 0, rising to 0 dB at +1, flat to +2, then falling steeply. (B) flat at +20 dB up to 0, falling to 0 dB at +1, flat to +2, then falling steeply. (C) like (B) but rising steeply after +2. (D) 0 dB up to 0, falling to -20 dB at +1, flat to +2, then rising steeply](fig:q-gate2006-48)
-', solution_md = '**Idea used:** start from the low-frequency level, then change the slope at each corner.
+', solution_md = '**Answer: (A) flat at −20 dB up to log ω = 0, rising to 0 dB at +1, flat to +2, then falling steeply.**
 
-1. Low frequency: $|H| = \dfrac{10^4}{10 \times 100^2} = 0.1$, which is −20 dB.
-2. Zero at ω = 1 (log ω = 0): slope becomes +20 dB/decade, so the curve rises to 0 dB at log ω = 1.
-3. Pole at ω = 10 (log ω = 1): slope back to 0, flat at 0 dB.
-4. Double pole at ω = 100 (log ω = 2): slope −40 dB/decade, falling.
-5. Only (A) has this shape.
+### The idea
+Start height, then the corners in order: 1 (zero), 10 (pole), 100 (double pole).
 
-**Answer: (A).**
+### This question, step by step
+1. $\omega\to0$: $\dfrac{10^4}{10\cdot10^4} = 0.1$: −20 dB
+2. At 1: up; at 10: flat; at 100: down with −40. Only **(A)**.
+
+### Why not the others
+**(B)** starts at +20: the great trap, a sign. **(C)**, **(D)** rise at the end: impossible with three poles and one zero.
+
+```remember
+**One look at the start height is enough here:** only (A) has −20.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '48', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -45565,28 +46119,44 @@ are drawn in the figure)
 against K is (the options are drawn in the figure)
 
 ![Four root locus sketches. (A) and (B): poles at -2, -1 and +2, zero at +1; branches on the real axis between -2 and -1 that break away and go straight up and down, and a branch from +2 to +1. (A) also draws arrows on the real axis left of -2, between -1 and 0 and right of +2; (B) has no locus there. (C) and (D): a zero at -1 and poles at -2, +1 and +2, with branches breaking away between +1 and +2](fig:q-gate2006-49)
-', '**Idea used:** write it as $1 + K\,G(s) = 0$ and use the root locus rules.
+', '**Answer: (B) poles −2, −1, +2 and zero +1, with locus only on (−2, −1), breaking away vertically, and on (+1, +2).**
 
-1. $G(s) = \dfrac{s - 1}{(s - 2)(s + 2)(s + 1)}$: poles at +2, −2, −1; zero at +1. So (C) and (D), with the zero at −1, are out.
-2. Real-axis locus: a point is on it if the number of poles and zeros to its right is odd. That gives (+1, +2) and (−2, −1) only. (A) wrongly adds (−∞, −2), (−1, 0) and (+2, ∞).
-3. Two branches go to infinity (3 poles − 1 zero), along ±90°, centred at $\sigma = \dfrac{(2 - 2 - 1) - (1)}{2} = -1$.
-4. So the branches from −2 and −1 meet, break away and go straight up and down; the branch from +2 ends at the zero +1. That is (B).
+### The idea
+What stands with $K$ is the zero: +1. What stands without: the poles: ±2, −1. Then the real axis: locus where the number of points to the right is **odd**.
 
-**Answer: (B).**
+### This question, step by step
+1. Zero at +1: C, D out
+2. Between 1 and 2: one to the right ✓. Between −1 and 1: two ✗. Between −2 and −1: three ✓. Left of −2: four ✗
+3. Option **(B)**.
+
+### Why not the others
+**(A)** draws on forbidden pieces. The trap.
+
+```remember
+**Centre: $\dfrac{(2-2-1)-1}{2} = -1$**, asymptotes straight up and down. One pole starts at +2: unstable at small K.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A closed-loop system has the characteristic function $(s^2 - 4)(s + 1) + K(s - 1) = 0$. Its root locus plot against K is (the options are drawn in the figure)'), stem_md = 'A closed-loop system has the characteristic function $(s^2 - 4)(s + 1) + K(s - 1) = 0$. Its root locus plot
 against K is (the options are drawn in the figure)
 
 ![Four root locus sketches. (A) and (B): poles at -2, -1 and +2, zero at +1; branches on the real axis between -2 and -1 that break away and go straight up and down, and a branch from +2 to +1. (A) also draws arrows on the real axis left of -2, between -1 and 0 and right of +2; (B) has no locus there. (C) and (D): a zero at -1 and poles at -2, +1 and +2, with branches breaking away between +1 and +2](fig:q-gate2006-49)
-', solution_md = '**Idea used:** write it as $1 + K\,G(s) = 0$ and use the root locus rules.
+', solution_md = '**Answer: (B) poles −2, −1, +2 and zero +1, with locus only on (−2, −1), breaking away vertically, and on (+1, +2).**
 
-1. $G(s) = \dfrac{s - 1}{(s - 2)(s + 2)(s + 1)}$: poles at +2, −2, −1; zero at +1. So (C) and (D), with the zero at −1, are out.
-2. Real-axis locus: a point is on it if the number of poles and zeros to its right is odd. That gives (+1, +2) and (−2, −1) only. (A) wrongly adds (−∞, −2), (−1, 0) and (+2, ∞).
-3. Two branches go to infinity (3 poles − 1 zero), along ±90°, centred at $\sigma = \dfrac{(2 - 2 - 1) - (1)}{2} = -1$.
-4. So the branches from −2 and −1 meet, break away and go straight up and down; the branch from +2 ends at the zero +1. That is (B).
+### The idea
+What stands with $K$ is the zero: +1. What stands without: the poles: ±2, −1. Then the real axis: locus where the number of points to the right is **odd**.
 
-**Answer: (B).**
+### This question, step by step
+1. Zero at +1: C, D out
+2. Between 1 and 2: one to the right ✓. Between −1 and 1: two ✗. Between −2 and −1: three ✓. Left of −2: four ✗
+3. Option **(B)**.
+
+### Why not the others
+**(A)** draws on forbidden pieces. The trap.
+
+```remember
+**Centre: $\dfrac{(2-2-1)-1}{2} = -1$**, asymptotes straight up and down. One pole starts at +2: unstable at small K.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '49', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -45966,28 +46536,42 @@ Row of zeros: go one row up, write it as an equation in $s^2$, solve it. And bef
 represents a stable closed loop system?
 
 ![Four Nyquist plots, each ending at the origin at ω = ∞, with -1 marked on the real axis. (1) comes up from below, crosses the negative real axis between -1 and 0, and curls into the origin. (2) comes down from above, goes round -1 and into the origin. (3) comes up from below-left, crosses the negative real axis to the left of -1, and curls over into the origin. (4) like (3), crossing to the left of -1, then dipping just below the axis near -1 before reaching the origin](fig:q-gate2006-52)
-', '**Idea used:** for an open-loop stable system, the closed loop is stable when the Nyquist plot does not enclose the point −1.
+', '**Answer: (A) (1) only.**
 
-1. (1) crosses the negative real axis between −1 and 0, so −1 stays outside: stable (gain margin above 1).
-2. (2) goes round −1: encircled, unstable.
-3. (3) and (4) cross the negative real axis to the left of −1, so −1 is enclosed: unstable.
-4. Only plot (1) is stable.
+### The idea
+Look only at one thing: where does the curve cross the negative real axis? Between 0 and −1: good. Beyond: bad.
 
-**Answer: (A).**
+### This question
+(1) inside: stable. (2) goes round −1. (3), (4) cross left of −1. Option **(A)**.
+
+### Why not the others
+**(D)** takes (2) too: the trap, since it comes from above and looks different.
+**(B)**, **(C)** no.
+
+```remember
+**Walk along the curve with growing ω: −1 must lie on your left hand.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider the following Nyquist plots of loop transfer functions over ω = 0 to ω = ∞. Which of these plots represents a stable closed loop system?'), stem_md = 'Consider the following Nyquist plots of loop transfer functions over ω = 0 to ω = ∞. Which of these plots
 represents a stable closed loop system?
 
 ![Four Nyquist plots, each ending at the origin at ω = ∞, with -1 marked on the real axis. (1) comes up from below, crosses the negative real axis between -1 and 0, and curls into the origin. (2) comes down from above, goes round -1 and into the origin. (3) comes up from below-left, crosses the negative real axis to the left of -1, and curls over into the origin. (4) like (3), crossing to the left of -1, then dipping just below the axis near -1 before reaching the origin](fig:q-gate2006-52)
-', solution_md = '**Idea used:** for an open-loop stable system, the closed loop is stable when the Nyquist plot does not enclose the point −1.
+', solution_md = '**Answer: (A) (1) only.**
 
-1. (1) crosses the negative real axis between −1 and 0, so −1 stays outside: stable (gain margin above 1).
-2. (2) goes round −1: encircled, unstable.
-3. (3) and (4) cross the negative real axis to the left of −1, so −1 is enclosed: unstable.
-4. Only plot (1) is stable.
+### The idea
+Look only at one thing: where does the curve cross the negative real axis? Between 0 and −1: good. Beyond: bad.
 
-**Answer: (A).**
+### This question
+(1) inside: stable. (2) goes round −1. (3), (4) cross left of −1. Option **(A)**.
+
+### Why not the others
+**(D)** takes (2) too: the trap, since it comes from above and looks different.
+**(B)**, **(C)** no.
+
+```remember
+**Walk along the curve with growing ω: −1 must lie on your left hand.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '52', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -48838,34 +49422,42 @@ angle). Each system has its own angle reference, so shift one system''s angles u
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'If $x = \mathrm{Re}\,G(j\omega)$, and $y = \mathrm{Im}\,G(j\omega)$ then for $\omega \to 0^+$, the Nyquist plot for $G(s) = \dfrac{1}{s(s+1)(s+2)}$ becomes...', 'If $x = \mathrm{Re}\,G(j\omega)$, and $y = \mathrm{Im}\,G(j\omega)$ then for $\omega \to 0^+$, the Nyquist plot for
 $G(s) = \dfrac{1}{s(s+1)(s+2)}$ becomes asymptotic to the line
-', '**Idea used:** a type-1 system goes to $-j\infty$ as $\omega \to 0$, but its real part settles at a finite value. That value is the
-vertical asymptote.
+', '**Answer: (B) $x = -3/4$.**
 
-1. Put $s = j\omega$: $(j\omega + 1)(j\omega + 2) = 2 - \omega^2 + j3\omega$.
-2. $G = \dfrac{1}{j\omega\,(2 - \omega^2 + j3\omega)} = \dfrac{1}{-3\omega^2 + j\omega(2 - \omega^2)}$.
-3. Real part: $x = \dfrac{-3\omega^2}{9\omega^4 + \omega^2(2 - \omega^2)^2} = \dfrac{-3}{9\omega^2 + (2 - \omega^2)^2}$.
-4. As $\omega \to 0$: $x \to \dfrac{-3}{4}$, while $y \to -\infty$. So the asymptote is $x = -3/4$.
+### The idea
+With one integrator the curve comes from far below. But not straight under the origin: a little to the left. How far? That is the real part for ω → 0.
 
-**Short cut:** for $\dfrac{K}{s(1 + sT_1)(1 + sT_2)}$ the asymptote is $x = -K(T_1 + T_2)$. Here $K = \tfrac12$, $T_1 = 1$,
-$T_2 = \tfrac12$: $x = -\tfrac12 \times \tfrac32 = -\tfrac34$ ✓.
+### This question, step by step
+1. For small $s$: $\dfrac{1}{(1+s)(2+s)}\approx\dfrac12\left(1-\dfrac32s\right)$
+2. Divided by $s$: $\dfrac1{2s}-\dfrac34$. Option **(B)**.
 
-**Answer: (B) $x = -3/4$.**
+### Why not the others
+- **(A) x = 0** neglects the other poles. The great trap.
+- **(C)**, **(D)** sloping lines: no.
+
+```remember
+**Asymptote = −K × (sum of time constants):** $-\dfrac12\left(1+\dfrac12\right) = -\dfrac34$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'If $x = \mathrm{Re}\,G(j\omega)$, and $y = \mathrm{Im}\,G(j\omega)$ then for $\omega \to 0^+$, the Nyquist plot for $G(s) = \dfrac{1}{s(s+1)(s+2)}$ becomes...'), stem_md = 'If $x = \mathrm{Re}\,G(j\omega)$, and $y = \mathrm{Im}\,G(j\omega)$ then for $\omega \to 0^+$, the Nyquist plot for
 $G(s) = \dfrac{1}{s(s+1)(s+2)}$ becomes asymptotic to the line
-', solution_md = '**Idea used:** a type-1 system goes to $-j\infty$ as $\omega \to 0$, but its real part settles at a finite value. That value is the
-vertical asymptote.
+', solution_md = '**Answer: (B) $x = -3/4$.**
 
-1. Put $s = j\omega$: $(j\omega + 1)(j\omega + 2) = 2 - \omega^2 + j3\omega$.
-2. $G = \dfrac{1}{j\omega\,(2 - \omega^2 + j3\omega)} = \dfrac{1}{-3\omega^2 + j\omega(2 - \omega^2)}$.
-3. Real part: $x = \dfrac{-3\omega^2}{9\omega^4 + \omega^2(2 - \omega^2)^2} = \dfrac{-3}{9\omega^2 + (2 - \omega^2)^2}$.
-4. As $\omega \to 0$: $x \to \dfrac{-3}{4}$, while $y \to -\infty$. So the asymptote is $x = -3/4$.
+### The idea
+With one integrator the curve comes from far below. But not straight under the origin: a little to the left. How far? That is the real part for ω → 0.
 
-**Short cut:** for $\dfrac{K}{s(1 + sT_1)(1 + sT_2)}$ the asymptote is $x = -K(T_1 + T_2)$. Here $K = \tfrac12$, $T_1 = 1$,
-$T_2 = \tfrac12$: $x = -\tfrac12 \times \tfrac32 = -\tfrac34$ ✓.
+### This question, step by step
+1. For small $s$: $\dfrac{1}{(1+s)(2+s)}\approx\dfrac12\left(1-\dfrac32s\right)$
+2. Divided by $s$: $\dfrac1{2s}-\dfrac34$. Option **(B)**.
 
-**Answer: (B) $x = -3/4$.**
+### Why not the others
+- **(A) x = 0** neglects the other poles. The great trap.
+- **(C)**, **(D)** sloping lines: no.
+
+```remember
+**Asymptote = −K × (sum of time constants):** $-\dfrac12\left(1+\dfrac12\right) = -\dfrac34$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '34', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -48890,30 +49482,42 @@ $T_2 = \tfrac12$: $x = -\tfrac12 \times \tfrac32 = -\tfrac34$ ✓.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The system $\dfrac{900}{s(s+1)(s+9)}$ is to be compensated such that its gain-crossover frequency becomes same as its uncompensated phase-crossover...', 'The system $\dfrac{900}{s(s+1)(s+9)}$ is to be compensated such that its gain-crossover frequency becomes same as its uncompensated
 phase-crossover frequency and provides a $45^\circ$ phase margin. To achieve this, one may use
-', '**Idea used:** find the phase-crossover frequency (phase $= -180^\circ$), then see what gain and what extra phase are needed there.
+', '**Answer: (D) a lag-lead compensator that provides an attenuation of 20 dB and phase lead of $45^\circ$ at the frequency of 3 rad/s.**
 
-1. Phase: $-90^\circ - \tan^{-1}\omega - \tan^{-1}(\omega/9) = -180^\circ$, so the two angles add to $90^\circ$.
-2. Two angles add to $90^\circ$ when $\omega \times \dfrac{\omega}{9} = 1$, so $\omega = 3$ rad/s.
-3. Gain at 3 rad/s: $\dfrac{900}{3 \times \sqrt{1 + 9} \times \sqrt{9 + 81}} = \dfrac{900}{3\sqrt{10}\sqrt{90}} = \dfrac{900}{3 \times 30} = 10$, which is 20 dB.
-4. To make 3 rad/s the gain crossover, the gain there must be 1 (0 dB): **attenuate by 20 dB**.
-5. The phase there is $-180^\circ$, so the margin is $0^\circ$. For a $45^\circ$ margin, add **$45^\circ$ of lead**.
-6. Attenuation comes from a lag part and phase lead from a lead part, so a lag-lead compensator is needed.
+### The idea
+Look at the place where the phase is just −180°. There the margin shall be 45°: so 45° **lead** is needed. And the gain there must become 1.
 
-**Answer: (D).**
+### This question, step by step
+1. $\tan^{-1}\omega+\tan^{-1}\frac\omega9 = 90°$: $\omega^2 = 9$: 3 rad/s
+2. Gain: $\dfrac{900}{3\sqrt{10}\sqrt{90}} = 10$: 20 dB too much. Option **(D)**.
+
+### Why not the others
+- **(B)** amplification: the great trap: it is already too loud.
+- **(A)**, **(C)** lag of 45°: wrong way.
+
+```remember
+**Two arctans together 90° → product of the ratios = 1.** Lead alone would amplify; hence lag-lead.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The system $\dfrac{900}{s(s+1)(s+9)}$ is to be compensated such that its gain-crossover frequency becomes same as its uncompensated phase-crossover...'), stem_md = 'The system $\dfrac{900}{s(s+1)(s+9)}$ is to be compensated such that its gain-crossover frequency becomes same as its uncompensated
 phase-crossover frequency and provides a $45^\circ$ phase margin. To achieve this, one may use
-', solution_md = '**Idea used:** find the phase-crossover frequency (phase $= -180^\circ$), then see what gain and what extra phase are needed there.
+', solution_md = '**Answer: (D) a lag-lead compensator that provides an attenuation of 20 dB and phase lead of $45^\circ$ at the frequency of 3 rad/s.**
 
-1. Phase: $-90^\circ - \tan^{-1}\omega - \tan^{-1}(\omega/9) = -180^\circ$, so the two angles add to $90^\circ$.
-2. Two angles add to $90^\circ$ when $\omega \times \dfrac{\omega}{9} = 1$, so $\omega = 3$ rad/s.
-3. Gain at 3 rad/s: $\dfrac{900}{3 \times \sqrt{1 + 9} \times \sqrt{9 + 81}} = \dfrac{900}{3\sqrt{10}\sqrt{90}} = \dfrac{900}{3 \times 30} = 10$, which is 20 dB.
-4. To make 3 rad/s the gain crossover, the gain there must be 1 (0 dB): **attenuate by 20 dB**.
-5. The phase there is $-180^\circ$, so the margin is $0^\circ$. For a $45^\circ$ margin, add **$45^\circ$ of lead**.
-6. Attenuation comes from a lag part and phase lead from a lead part, so a lag-lead compensator is needed.
+### The idea
+Look at the place where the phase is just −180°. There the margin shall be 45°: so 45° **lead** is needed. And the gain there must become 1.
 
-**Answer: (D).**
+### This question, step by step
+1. $\tan^{-1}\omega+\tan^{-1}\frac\omega9 = 90°$: $\omega^2 = 9$: 3 rad/s
+2. Gain: $\dfrac{900}{3\sqrt{10}\sqrt{90}} = 10$: 20 dB too much. Option **(D)**.
+
+### Why not the others
+- **(B)** amplification: the great trap: it is already too loud.
+- **(A)**, **(C)** lag of 45°: wrong way.
+
+```remember
+**Two arctans together 90° → product of the ratios = 1.** Lead alone would amplify; hence lag-lead.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '35', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -48942,21 +49546,24 @@ $g(3) = g(4) = \dots = 0$.
 ![Input to a summer, then G(z) to the output; the output is fed back through K to the summer with a plus sign](fig:q-gate2007-q36)
 
 This system is stable for range of values of K
-', '**Idea used:** a discrete system is stable when all closed-loop poles are inside the unit circle. For $z^2 + a_1 z + a_0$ the test is
-$|a_0| < 1$, $P(1) > 0$ and $P(-1) > 0$.
+', '**Answer: (A) $[-1, 1/2]$.**
 
-1. $G(z) = z^{-1} + z^{-2}$.
-2. The feedback is positive, so the characteristic equation is $1 - K G(z) = 0$: $1 - K z^{-1} - K z^{-2} = 0$.
-3. Multiply by $z^2$: $P(z) = z^2 - Kz - K = 0$.
-4. $|a_0| < 1$: $|K| < 1$.
-5. $P(1) = 1 - 2K > 0$: $K < \tfrac12$.
-6. $P(-1) = 1 + K - K = 1 > 0$: always true.
+### The idea
+Feedback is **plus** (look at the drawing): $1-KG = 0$. And discrete means: poles inside the circle.
 
-Together: $-1 < K < \tfrac12$.
+### This question, step by step
+1. $z^2-Kz-K = 0$
+2. Last number: $|K|<1$
+3. $z = 1$: $1-2K>0$: $K<\tfrac12$
+4. $z = -1$: $1+K-K = 1$ ✓. Together $-1$ to $\tfrac12$. Option **(A)**.
 
-**Without the test:** try $K = 1$: $z^2 - z - 1 = 0$ has the root 1.618, outside the circle. That removes (B), (C) and (D).
+### Why not the others
+- **(C)** the mirror: minus feedback. The great trap.
+- **(B)** only the first test. **(D)** no.
 
-**Answer: (A).**
+```remember
+**Second degree in z: $|a_0|<1$, $P(1)>0$, $P(-1)>0$.** (The ends themselves are the edge of stability.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider the discrete-time system shown in the figure where the impulse response of $G(z)$ is $g(0) = 0$, $g(1) = g(2) = 1$, $g(3) = g(4) = \dots = 0$. This...'), stem_md = 'Consider the discrete-time system shown in the figure where the impulse response of $G(z)$ is $g(0) = 0$, $g(1) = g(2) = 1$,
@@ -48965,21 +49572,24 @@ $g(3) = g(4) = \dots = 0$.
 ![Input to a summer, then G(z) to the output; the output is fed back through K to the summer with a plus sign](fig:q-gate2007-q36)
 
 This system is stable for range of values of K
-', solution_md = '**Idea used:** a discrete system is stable when all closed-loop poles are inside the unit circle. For $z^2 + a_1 z + a_0$ the test is
-$|a_0| < 1$, $P(1) > 0$ and $P(-1) > 0$.
+', solution_md = '**Answer: (A) $[-1, 1/2]$.**
 
-1. $G(z) = z^{-1} + z^{-2}$.
-2. The feedback is positive, so the characteristic equation is $1 - K G(z) = 0$: $1 - K z^{-1} - K z^{-2} = 0$.
-3. Multiply by $z^2$: $P(z) = z^2 - Kz - K = 0$.
-4. $|a_0| < 1$: $|K| < 1$.
-5. $P(1) = 1 - 2K > 0$: $K < \tfrac12$.
-6. $P(-1) = 1 + K - K = 1 > 0$: always true.
+### The idea
+Feedback is **plus** (look at the drawing): $1-KG = 0$. And discrete means: poles inside the circle.
 
-Together: $-1 < K < \tfrac12$.
+### This question, step by step
+1. $z^2-Kz-K = 0$
+2. Last number: $|K|<1$
+3. $z = 1$: $1-2K>0$: $K<\tfrac12$
+4. $z = -1$: $1+K-K = 1$ ✓. Together $-1$ to $\tfrac12$. Option **(A)**.
 
-**Without the test:** try $K = 1$: $z^2 - z - 1 = 0$ has the root 1.618, outside the circle. That removes (B), (C) and (D).
+### Why not the others
+- **(C)** the mirror: minus feedback. The great trap.
+- **(B)** only the first test. **(D)** no.
 
-**Answer: (A).**
+```remember
+**Second degree in z: $|a_0|<1$, $P(1)>0$, $P(-1)>0$.** (The ends themselves are the edge of stability.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '36', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -49095,36 +49705,44 @@ A square of ±1 has a fundamental of size $\dfrac4\pi$ (a bit larger than the sq
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'If the loop gain $K$ of a negative feedback system having a loop transfer function $\dfrac{K(s+3)}{(s+8)^2}$ is to be adjusted to induce a sustained...', 'If the loop gain $K$ of a negative feedback system having a loop transfer function $\dfrac{K(s+3)}{(s+8)^2}$ is to be adjusted to
 induce a sustained oscillation then
-', '**Idea used:** sustained oscillation needs closed-loop poles on the imaginary axis. For $s^2 + bs + c = 0$ that means $b = 0$ and
-$c > 0$, and the frequency is $\sqrt c$.
+', '**Answer: (B) The frequency of this oscillation must be 4 rad/s.**
 
-1. Characteristic equation: $(s+8)^2 + K(s+3) = 0$.
-2. $s^2 + (16 + K)s + (64 + 3K) = 0$.
-3. $16 + K = 0$ gives $K = -16$.
-4. Then $c = 64 + 3(-16) = 16 > 0$, so $\omega = \sqrt{16} = 4$ rad/s.
+### The idea
+Swinging for ever: the middle term must vanish, then $\omega = \sqrt{\text{last term}}$.
 
-$K$ is negative here. For positive $K$ this second-order loop is always stable, but the question allows any $K$.
+### This question, step by step
+1. $s^2+(16+K)s+(64+3K) = 0$
+2. $K = -16$
+3. $64-48 = 16$: $\omega = 4$. Option **(B)**.
 
-**Trap:** (D) is right only if $K$ must be positive. The question does not say so.
+### Why not the others
+- **(D)** *no such K*: thinks K must be positive. The great trap: nobody said so.
+- **(A)**, **(C)** no.
 
-**Answer: (B) 4 rad/s.**
+```remember
+**$s^2+c$: swings at $\sqrt c$, if c is positive.** Always check the c.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'If the loop gain $K$ of a negative feedback system having a loop transfer function $\dfrac{K(s+3)}{(s+8)^2}$ is to be adjusted to induce a sustained...'), stem_md = 'If the loop gain $K$ of a negative feedback system having a loop transfer function $\dfrac{K(s+3)}{(s+8)^2}$ is to be adjusted to
 induce a sustained oscillation then
-', solution_md = '**Idea used:** sustained oscillation needs closed-loop poles on the imaginary axis. For $s^2 + bs + c = 0$ that means $b = 0$ and
-$c > 0$, and the frequency is $\sqrt c$.
+', solution_md = '**Answer: (B) The frequency of this oscillation must be 4 rad/s.**
 
-1. Characteristic equation: $(s+8)^2 + K(s+3) = 0$.
-2. $s^2 + (16 + K)s + (64 + 3K) = 0$.
-3. $16 + K = 0$ gives $K = -16$.
-4. Then $c = 64 + 3(-16) = 16 > 0$, so $\omega = \sqrt{16} = 4$ rad/s.
+### The idea
+Swinging for ever: the middle term must vanish, then $\omega = \sqrt{\text{last term}}$.
 
-$K$ is negative here. For positive $K$ this second-order loop is always stable, but the question allows any $K$.
+### This question, step by step
+1. $s^2+(16+K)s+(64+3K) = 0$
+2. $K = -16$
+3. $64-48 = 16$: $\omega = 4$. Option **(B)**.
 
-**Trap:** (D) is right only if $K$ must be positive. The question does not say so.
+### Why not the others
+- **(D)** *no such K*: thinks K must be positive. The great trap: nobody said so.
+- **(A)**, **(C)** no.
 
-**Answer: (B) 4 rad/s.**
+```remember
+**$s^2+c$: swings at $\sqrt c$, if c is positive.** Always check the c.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '38', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -50500,17 +51118,21 @@ parameters $k_p = 4$, $k_i = 10$, $\omega = 500$ and $\xi = 0.7$.
 ![Unit step into a summer with unity negative feedback. The error goes to kp and to ki/s (output z) in parallel; their sum drives the plant ω²/(s² + 2ξωs + ω²)](fig:q-gate2007-q65)
 
 The steady state value of $z$ is
-', '**Idea used:** the integrator keeps changing its output until its input (the error) is zero. So in the steady state the error is zero and
-the integrator alone supplies the plant''s input.
+', '**Answer: (A) 1.**
 
-1. Integral action with a stable loop: steady-state error $= 0$, so the output is 1.
-2. DC gain of the plant (put $s = 0$): $\dfrac{\omega^2}{\omega^2} = 1$. For an output of 1 the plant input must be 1.
-3. Plant input $= z + k_p \times \text{error} = z + 0$.
-4. So $z = 1$.
+### The idea
+An integrator rests only when its input, the **error**, is zero. Then the P part gives nothing either. So $z$ alone must hold the plant at 1.
 
-The numbers $k_p$, $k_i$, $\omega$, $\xi$ are not needed.
+### This question
+Plant gain at DC: $\dfrac{\omega^2}{\omega^2} = 1$. So $z = 1$. Option **(A)**.
 
-**Answer: (A) 1.**
+### Why not the others
+- **(D) 0** the great trap: error zero, so output of the integrator zero? No: an integrator **keeps** what it has gathered.
+- **(B)**, **(C)** $\dfrac1{k_p}$, $\dfrac{1}{k_i}$: these numbers do not matter.
+
+```remember
+**Input of an integrator in rest: 0. Its output: whatever is needed.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider the feedback control system shown below which is subjected to a unit step input. The system is stable and has the following parameters $kp = 4$,...'), stem_md = 'Consider the feedback control system shown below which is subjected to a unit step input. The system is stable and has the following
@@ -50519,17 +51141,21 @@ parameters $k_p = 4$, $k_i = 10$, $\omega = 500$ and $\xi = 0.7$.
 ![Unit step into a summer with unity negative feedback. The error goes to kp and to ki/s (output z) in parallel; their sum drives the plant ω²/(s² + 2ξωs + ω²)](fig:q-gate2007-q65)
 
 The steady state value of $z$ is
-', solution_md = '**Idea used:** the integrator keeps changing its output until its input (the error) is zero. So in the steady state the error is zero and
-the integrator alone supplies the plant''s input.
+', solution_md = '**Answer: (A) 1.**
 
-1. Integral action with a stable loop: steady-state error $= 0$, so the output is 1.
-2. DC gain of the plant (put $s = 0$): $\dfrac{\omega^2}{\omega^2} = 1$. For an output of 1 the plant input must be 1.
-3. Plant input $= z + k_p \times \text{error} = z + 0$.
-4. So $z = 1$.
+### The idea
+An integrator rests only when its input, the **error**, is zero. Then the P part gives nothing either. So $z$ alone must hold the plant at 1.
 
-The numbers $k_p$, $k_i$, $\omega$, $\xi$ are not needed.
+### This question
+Plant gain at DC: $\dfrac{\omega^2}{\omega^2} = 1$. So $z = 1$. Option **(A)**.
 
-**Answer: (A) 1.**
+### Why not the others
+- **(D) 0** the great trap: error zero, so output of the integrator zero? No: an integrator **keeps** what it has gathered.
+- **(B)**, **(C)** $\dfrac1{k_p}$, $\dfrac{1}{k_i}$: these numbers do not matter.
+
+```remember
+**Input of an integrator in rest: 0. Its output: whatever is needed.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '65', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -51714,35 +52340,43 @@ $\omega^2 = \dfrac{1}{LC}-\dfrac{1}{(RC)^2} = 10-1$. **A lossy partner lowers th
     VALUES (subj, tid, 'A capacitor consists of two metal plates each 500 × 500 mm² and spaced 6 mm apart. The space between the metal plates is filled with a glass plate of 4 mm...', 'A capacitor consists of two metal plates each 500 × 500 mm² and spaced 6 mm apart. The space between the metal plates is filled
 with a glass plate of 4 mm thickness and a layer of paper of 2 mm thickness. The relative permittivities of the glass and paper
 are 8 and 2 respectively. Neglecting the fringing effect, the capacitance will be (Given that $\varepsilon_0 = 8.85 \times 10^{-12}$ F/m)
-', '**Idea used:** two layers one behind the other are two capacitors in series. A layer of thickness $d$ and permittivity
-$\varepsilon_r$ behaves like an air gap of only $d/\varepsilon_r$, so just add these air gaps.
+', '**Answer: (B) 1475 pF.**
 
-1. Area: $A = 0.5 \times 0.5 = 0.25$ m².
-2. Glass as an air gap: $4/8 = 0.5$ mm.
-3. Paper as an air gap: $2/2 = 1$ mm.
-4. Total air gap: $0.5 + 1 = 1.5$ mm $= 1.5 \times 10^{-3}$ m.
-5. $C = \dfrac{\varepsilon_0 A}{d} = \dfrac{8.85 \times 10^{-12} \times 0.25}{1.5 \times 10^{-3}} = \dfrac{8.85}{6} \times 10^{-9} = 1.475 \times 10^{-9}$ F.
+### The idea
+Turn each layer into its equal air gap: thickness ÷ $\varepsilon_r$.
 
-**Quick check:** 8.85/6 is just below 1.5, so about 1.5 nF. Only (B) fits.
+### This question, step by step
+1. $\dfrac48+\dfrac22 = 1.5$ mm
+2. $\dfrac{8.85\cdot0.25}{0.0015} = 1475$ pF. Option **(B)**.
 
-**Answer: (B) 1475 pF.**
+### Why not the others
+- **(D)** and **(C)** add in parallel. The great trap.
+- **(A)** no.
+
+```remember
+**The thin paper counts double as much as the thick glass:** ε decides.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A capacitor consists of two metal plates each 500 × 500 mm² and spaced 6 mm apart. The space between the metal plates is filled with a glass plate of 4 mm...'), stem_md = 'A capacitor consists of two metal plates each 500 × 500 mm² and spaced 6 mm apart. The space between the metal plates is filled
 with a glass plate of 4 mm thickness and a layer of paper of 2 mm thickness. The relative permittivities of the glass and paper
 are 8 and 2 respectively. Neglecting the fringing effect, the capacitance will be (Given that $\varepsilon_0 = 8.85 \times 10^{-12}$ F/m)
-', solution_md = '**Idea used:** two layers one behind the other are two capacitors in series. A layer of thickness $d$ and permittivity
-$\varepsilon_r$ behaves like an air gap of only $d/\varepsilon_r$, so just add these air gaps.
+', solution_md = '**Answer: (B) 1475 pF.**
 
-1. Area: $A = 0.5 \times 0.5 = 0.25$ m².
-2. Glass as an air gap: $4/8 = 0.5$ mm.
-3. Paper as an air gap: $2/2 = 1$ mm.
-4. Total air gap: $0.5 + 1 = 1.5$ mm $= 1.5 \times 10^{-3}$ m.
-5. $C = \dfrac{\varepsilon_0 A}{d} = \dfrac{8.85 \times 10^{-12} \times 0.25}{1.5 \times 10^{-3}} = \dfrac{8.85}{6} \times 10^{-9} = 1.475 \times 10^{-9}$ F.
+### The idea
+Turn each layer into its equal air gap: thickness ÷ $\varepsilon_r$.
 
-**Quick check:** 8.85/6 is just below 1.5, so about 1.5 nF. Only (B) fits.
+### This question, step by step
+1. $\dfrac48+\dfrac22 = 1.5$ mm
+2. $\dfrac{8.85\cdot0.25}{0.0015} = 1475$ pF. Option **(B)**.
 
-**Answer: (B) 1475 pF.**
+### Why not the others
+- **(D)** and **(C)** add in parallel. The great trap.
+- **(A)** no.
+
+```remember
+**The thin paper counts double as much as the thick glass:** ε decides.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '24', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -53752,14 +54386,22 @@ Final slope $= -20 \times (\text{poles} - \text{zeros})$. Starting slope $= -20 
 ![Unity negative feedback loop with forward block K / (s(s + 3)(s + 10))](fig:q-gate2008-q67)
 
 The range of $K$ for which the system is stable will be given by
-', '**Idea used:** for a cubic $s^3 + as^2 + bs + c$, the Routh test says it is stable when all coefficients are positive and $ab > c$.
+', '**Answer: (C) $0 < K < 390$.**
 
-1. Characteristic equation: $s(s + 3)(s + 10) + K = 0$.
-2. Multiply out: $s^3 + 13s^2 + 30s + K = 0$.
-3. All coefficients positive: $K > 0$.
-4. Inner product more than outer product: $13 \times 30 > K$, so $K < 390$.
+### The idea
+For a cubic there is a pocket rule from Routh: *inner product larger than outer product*.
 
-**Answer: (C) $0 < K < 390$.**
+### This question, step by step
+1. $s^3+13s^2+30s+K = 0$
+2. $13\times30>1\times K$: $K<390$, and $K>0$. Option **(C)**.
+
+### Why not the others
+- **(B) 39** $= 13\times3$: a lost zero. **(A)** only the 30. The traps.
+- **(D)** turned round: too much gain spoils, not saves.
+
+```remember
+$s^3+as^2+bs+c$: **stable if all plus and $ab>c$.** At K = 390 it swings with $\sqrt{30}$ rad/s.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q67', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Figure shows a feedback system where $K 0$. The range of $K$ for which the system is stable will be given by'), stem_md = 'Figure shows a feedback system where $K > 0$.
@@ -53767,14 +54409,22 @@ The range of $K$ for which the system is stable will be given by
 ![Unity negative feedback loop with forward block K / (s(s + 3)(s + 10))](fig:q-gate2008-q67)
 
 The range of $K$ for which the system is stable will be given by
-', solution_md = '**Idea used:** for a cubic $s^3 + as^2 + bs + c$, the Routh test says it is stable when all coefficients are positive and $ab > c$.
+', solution_md = '**Answer: (C) $0 < K < 390$.**
 
-1. Characteristic equation: $s(s + 3)(s + 10) + K = 0$.
-2. Multiply out: $s^3 + 13s^2 + 30s + K = 0$.
-3. All coefficients positive: $K > 0$.
-4. Inner product more than outer product: $13 \times 30 > K$, so $K < 390$.
+### The idea
+For a cubic there is a pocket rule from Routh: *inner product larger than outer product*.
 
-**Answer: (C) $0 < K < 390$.**
+### This question, step by step
+1. $s^3+13s^2+30s+K = 0$
+2. $13\times30>1\times K$: $K<390$, and $K>0$. Option **(C)**.
+
+### Why not the others
+- **(B) 39** $= 13\times3$: a lost zero. **(A)** only the 30. The traps.
+- **(D)** turned round: too much gain spoils, not saves.
+
+```remember
+$s^3+as^2+bs+c$: **stable if all plus and $ab>c$.** At K = 390 it swings with $\sqrt{30}$ rad/s.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q67', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '67', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -54695,16 +55345,22 @@ where $x$ is state vector, $u$ is input, $y$ is output and
 $A = \begin{bmatrix} 0 & 1 \\ 0 & -2 \end{bmatrix}$, $B = \begin{bmatrix} 0 \\ 1 \end{bmatrix}$, $C = \begin{bmatrix} 1 & 0 \end{bmatrix}$.
 
 The transfer function $G(s)$ of this system will be
-', '**Idea used:** write out the state equations as ordinary equations and take Laplace transforms. It is quicker than inverting a matrix.
+', '**Answer: (D) $\dfrac{1}{s(s + 2)}$.**
 
-1. First row: $\dot{x}_1 = x_2$, so $sX_1 = X_2$.
-2. Second row: $\dot{x}_2 = -2x_2 + u$, so $(s + 2)X_2 = U$, that is $X_2 = \dfrac{U}{s + 2}$.
-3. Output: $y = x_1$, so $Y = X_1 = \dfrac{X_2}{s} = \dfrac{U}{s(s + 2)}$.
-4. $G(s) = \dfrac{Y}{U} = \dfrac{1}{s(s + 2)}$.
+### The idea
+Write the matrix as two small sentences: $\dot x_1 = x_2$ and $\dot x_2 = -2x_2+u$.
 
-**Quick check:** the poles are the eigenvalues of A. A is triangular, so they are on the diagonal: 0 and −2. Only (D) has these poles.
+### This question, step by step
+1. $X_2 = \dfrac{U}{s+2}$
+2. $X_1 = \dfrac{X_2}{s}$. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(B)**, **(C)** $s-2$: sign slip.
+- **(A)** differentiated instead of integrated. The trap.
+
+```remember
+**Position, speed, friction 2:** a motor. Poles = eigenvalues 0 and −2 (triangular: on the diagonal).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q78', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 78 and 79: The state space equation of a system is described by $\dot{x} = Ax + Bu$, $\quad y = Cx$ where $x$ is state...'), stem_md = '**Statement for Linked Answer Questions 78 and 79:** The state space equation of a system is described by
@@ -54715,16 +55371,22 @@ where $x$ is state vector, $u$ is input, $y$ is output and
 $A = \begin{bmatrix} 0 & 1 \\ 0 & -2 \end{bmatrix}$, $B = \begin{bmatrix} 0 \\ 1 \end{bmatrix}$, $C = \begin{bmatrix} 1 & 0 \end{bmatrix}$.
 
 The transfer function $G(s)$ of this system will be
-', solution_md = '**Idea used:** write out the state equations as ordinary equations and take Laplace transforms. It is quicker than inverting a matrix.
+', solution_md = '**Answer: (D) $\dfrac{1}{s(s + 2)}$.**
 
-1. First row: $\dot{x}_1 = x_2$, so $sX_1 = X_2$.
-2. Second row: $\dot{x}_2 = -2x_2 + u$, so $(s + 2)X_2 = U$, that is $X_2 = \dfrac{U}{s + 2}$.
-3. Output: $y = x_1$, so $Y = X_1 = \dfrac{X_2}{s} = \dfrac{U}{s(s + 2)}$.
-4. $G(s) = \dfrac{Y}{U} = \dfrac{1}{s(s + 2)}$.
+### The idea
+Write the matrix as two small sentences: $\dot x_1 = x_2$ and $\dot x_2 = -2x_2+u$.
 
-**Quick check:** the poles are the eigenvalues of A. A is triangular, so they are on the diagonal: 0 and −2. Only (D) has these poles.
+### This question, step by step
+1. $X_2 = \dfrac{U}{s+2}$
+2. $X_1 = \dfrac{X_2}{s}$. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(B)**, **(C)** $s-2$: sign slip.
+- **(A)** differentiated instead of integrated. The trap.
+
+```remember
+**Position, speed, friction 2:** a motor. Poles = eigenvalues 0 and −2 (triangular: on the diagonal).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q78', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '78', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -54759,17 +55421,23 @@ A unity feedback is provided to the above system $G(s)$ to make it a closed loop
 ![Unity negative feedback loop around G(s), input r(t), output y(t)](fig:q-gate2008-q79)
 
 For a unit step input $r(t)$, the steady state error in the output will be
-', '**Idea used:** for a step input, $e_{ss} = \dfrac{1}{1 + K_p}$ with $K_p = \lim_{s \to 0}G(s)$. An integrator ($1/s$) in the loop makes
-$K_p$ infinite.
+', '**Answer: (A) 0.**
 
-1. From the state equations: $\dot{x}_1 = x_2$ and $\dot{x}_2 = -2x_2 + u$, so $G(s) = \dfrac{1}{s(s + 2)}$.
-2. $K_p = \lim_{s \to 0}\dfrac{1}{s(s + 2)} = \infty$.
-3. $e_{ss} = \dfrac{1}{1 + \infty} = 0$.
-4. Is the closed loop stable? $s^2 + 2s + 1 = (s + 1)^2$. Both poles are at −1, so yes, and the result is valid.
+### The idea
+Find $G$: $x_1$ is the integral of $x_2$. So an integrator stands in the loop. That kills the error to a step.
 
-**Remember:** a type 1 system follows a step with no error.
+### This question, step by step
+1. $G = \dfrac{1}{s(s+2)}$: type 1
+2. Closed: $(s+1)^2$: stable
+3. Error 0. Option **(A)**.
 
-**Answer: (A) 0.**
+### Why not the others
+- **(C) 2** is the error to a **ramp** ($\frac{1}{K_v} = 2$). The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Type 1: step 0, ramp 1/K_v, parabola ∞.** A zero column in A (here the first) = integrator.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q79', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 78 and 79: The state space equation of a system is described by $\dot{x} = Ax + Bu$, $\quad y = Cx$ where $x$ is state...'), stem_md = '**Statement for Linked Answer Questions 78 and 79:** The state space equation of a system is described by
@@ -54784,17 +55452,23 @@ A unity feedback is provided to the above system $G(s)$ to make it a closed loop
 ![Unity negative feedback loop around G(s), input r(t), output y(t)](fig:q-gate2008-q79)
 
 For a unit step input $r(t)$, the steady state error in the output will be
-', solution_md = '**Idea used:** for a step input, $e_{ss} = \dfrac{1}{1 + K_p}$ with $K_p = \lim_{s \to 0}G(s)$. An integrator ($1/s$) in the loop makes
-$K_p$ infinite.
+', solution_md = '**Answer: (A) 0.**
 
-1. From the state equations: $\dot{x}_1 = x_2$ and $\dot{x}_2 = -2x_2 + u$, so $G(s) = \dfrac{1}{s(s + 2)}$.
-2. $K_p = \lim_{s \to 0}\dfrac{1}{s(s + 2)} = \infty$.
-3. $e_{ss} = \dfrac{1}{1 + \infty} = 0$.
-4. Is the closed loop stable? $s^2 + 2s + 1 = (s + 1)^2$. Both poles are at −1, so yes, and the result is valid.
+### The idea
+Find $G$: $x_1$ is the integral of $x_2$. So an integrator stands in the loop. That kills the error to a step.
 
-**Remember:** a type 1 system follows a step with no error.
+### This question, step by step
+1. $G = \dfrac{1}{s(s+2)}$: type 1
+2. Closed: $(s+1)^2$: stable
+3. Error 0. Option **(A)**.
 
-**Answer: (A) 0.**
+### Why not the others
+- **(C) 2** is the error to a **ramp** ($\frac{1}{K_v} = 2$). The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Type 1: step 0, ramp 1/K_v, parabola ∞.** A zero column in A (here the first) = integrator.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q79', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '79', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -57357,17 +58031,22 @@ $y(t) = x_1(t)$
 where $u(t)$ is the input and $y(t)$ is the output.
 
 The system transfer function is
-', '**Idea used:** take the Laplace transform of each equation and remove $x_2$.
+', '**Answer: (C) $\dfrac{2s + 5}{s^2 + 5s + 6}$.**
 
-1. Second equation: $(s + 2)X_2 = U$, so $X_2 = \dfrac{U}{s + 2}$.
-2. First equation: $(s + 3)X_1 = X_2 + 2U = \dfrac{U}{s + 2} + 2U$.
-3. Put over one denominator: $\dfrac{1 + 2(s + 2)}{s + 2}U = \dfrac{2s + 5}{s + 2}U$.
-4. $\dfrac{Y}{U} = \dfrac{X_1}{U} = \dfrac{2s + 5}{(s + 2)(s + 3)} = \dfrac{2s + 5}{s^2 + 5s + 6}$.
+### The idea
+Solve from the bottom: first $x_2$, then put it into the first.
 
-**Without working:** the matrix A is triangular, so its poles are the diagonal terms −3 and −2, giving $s^2 + 5s + 6$. Only (B) and (C) are left. For very
-fast changes only the direct term $2u$ matters, so the numerator must start with $2s$. That is (C).
+### This question, step by step
+1. $X_2 = \dfrac{U}{s+2}$
+2. $(s+3)X_1 = \dfrac{U}{s+2}+2U = \dfrac{2s+5}{s+2}U$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)**, **(D)** −6: product of −3 and −2 is +6. 
+- **(B)** forgets the direct $2u$. The great trap.
+
+```remember
+**The direct $2u$ into $x_1$ gives the $2s$ above.** Poles −3, −2 from the diagonal.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2009-q55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Common Data for Questions 55 and 56: A system is described by the following state and output equations $\dfrac{dx1(t)}{dt} = -3x1(t) + x2(t) + 2u(t)$...'), stem_md = '**Common Data for Questions 55 and 56:** A system is described by the following state and output equations
@@ -57381,17 +58060,22 @@ $y(t) = x_1(t)$
 where $u(t)$ is the input and $y(t)$ is the output.
 
 The system transfer function is
-', solution_md = '**Idea used:** take the Laplace transform of each equation and remove $x_2$.
+', solution_md = '**Answer: (C) $\dfrac{2s + 5}{s^2 + 5s + 6}$.**
 
-1. Second equation: $(s + 2)X_2 = U$, so $X_2 = \dfrac{U}{s + 2}$.
-2. First equation: $(s + 3)X_1 = X_2 + 2U = \dfrac{U}{s + 2} + 2U$.
-3. Put over one denominator: $\dfrac{1 + 2(s + 2)}{s + 2}U = \dfrac{2s + 5}{s + 2}U$.
-4. $\dfrac{Y}{U} = \dfrac{X_1}{U} = \dfrac{2s + 5}{(s + 2)(s + 3)} = \dfrac{2s + 5}{s^2 + 5s + 6}$.
+### The idea
+Solve from the bottom: first $x_2$, then put it into the first.
 
-**Without working:** the matrix A is triangular, so its poles are the diagonal terms −3 and −2, giving $s^2 + 5s + 6$. Only (B) and (C) are left. For very
-fast changes only the direct term $2u$ matters, so the numerator must start with $2s$. That is (C).
+### This question, step by step
+1. $X_2 = \dfrac{U}{s+2}$
+2. $(s+3)X_1 = \dfrac{U}{s+2}+2U = \dfrac{2s+5}{s+2}U$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)**, **(D)** −6: product of −3 and −2 is +6. 
+- **(B)** forgets the direct $2u$. The great trap.
+
+```remember
+**The direct $2u$ into $x_1$ gives the $2s$ above.** Poles −3, −2 from the diagonal.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2009-q55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '55', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -57425,18 +58109,21 @@ $y(t) = x_1(t)$
 where $u(t)$ is the input and $y(t)$ is the output.
 
 The state-transition matrix of the above system is
-', '**Idea used:** the state-transition matrix is $\phi(t) = \mathcal{L}^{-1}\left[(sI - A)^{-1}\right]$.
+', '**Answer: (B) $\begin{bmatrix} e^{-3t} & e^{-2t} - e^{-3t} \\ 0 & e^{-2t} \end{bmatrix}$.**
 
-1. $A = \begin{bmatrix} -3 & 1 \\ 0 & -2 \end{bmatrix}$, so $sI - A = \begin{bmatrix} s + 3 & -1 \\ 0 & s + 2 \end{bmatrix}$.
-2. Its determinant is $(s + 3)(s + 2)$.
-3. Inverse: $\begin{bmatrix} \dfrac{1}{s + 3} & \dfrac{1}{(s + 3)(s + 2)} \\ 0 & \dfrac{1}{s + 2} \end{bmatrix}$.
-4. Partial fractions: $\dfrac{1}{(s + 3)(s + 2)} = \dfrac{1}{s + 2} - \dfrac{1}{s + 3}$, which gives $e^{-2t} - e^{-3t}$.
-5. So $\phi(t) = \begin{bmatrix} e^{-3t} & e^{-2t} - e^{-3t} \\ 0 & e^{-2t} \end{bmatrix}$.
+### The idea
+At $t = 0$ nothing has moved yet: the matrix must be the **unit matrix**. And where $A$ has a zero below, $\Phi$ has one too.
 
-**Fast elimination:** at $t = 0$ the matrix must be the identity matrix. In (A) and (C) the corner term $e^{-2t} + e^{-3t}$ becomes 2, not 0. In (D) $e^{3t}$ grows, but the
-system has only the poles −3 and −2. Only (B) is left.
+### This question
+At 0 the upper right must be 0: $1-1 = 0$ ✓ (B). Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(C)** gives 2 there. The great trap: only a sign.
+- **(A)** the wrong corner. **(D)** $e^{+3t}$: grows.
+
+```remember
+**Put $t = 0$ first.** Then compare the slope with A (here 1: $-2+3$ ✓).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2009-q56', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Common Data for Questions 55 and 56: A system is described by the following state and output equations $\dfrac{dx1(t)}{dt} = -3x1(t) + x2(t) + 2u(t)$...'), stem_md = '**Common Data for Questions 55 and 56:** A system is described by the following state and output equations
@@ -57450,18 +58137,21 @@ $y(t) = x_1(t)$
 where $u(t)$ is the input and $y(t)$ is the output.
 
 The state-transition matrix of the above system is
-', solution_md = '**Idea used:** the state-transition matrix is $\phi(t) = \mathcal{L}^{-1}\left[(sI - A)^{-1}\right]$.
+', solution_md = '**Answer: (B) $\begin{bmatrix} e^{-3t} & e^{-2t} - e^{-3t} \\ 0 & e^{-2t} \end{bmatrix}$.**
 
-1. $A = \begin{bmatrix} -3 & 1 \\ 0 & -2 \end{bmatrix}$, so $sI - A = \begin{bmatrix} s + 3 & -1 \\ 0 & s + 2 \end{bmatrix}$.
-2. Its determinant is $(s + 3)(s + 2)$.
-3. Inverse: $\begin{bmatrix} \dfrac{1}{s + 3} & \dfrac{1}{(s + 3)(s + 2)} \\ 0 & \dfrac{1}{s + 2} \end{bmatrix}$.
-4. Partial fractions: $\dfrac{1}{(s + 3)(s + 2)} = \dfrac{1}{s + 2} - \dfrac{1}{s + 3}$, which gives $e^{-2t} - e^{-3t}$.
-5. So $\phi(t) = \begin{bmatrix} e^{-3t} & e^{-2t} - e^{-3t} \\ 0 & e^{-2t} \end{bmatrix}$.
+### The idea
+At $t = 0$ nothing has moved yet: the matrix must be the **unit matrix**. And where $A$ has a zero below, $\Phi$ has one too.
 
-**Fast elimination:** at $t = 0$ the matrix must be the identity matrix. In (A) and (C) the corner term $e^{-2t} + e^{-3t}$ becomes 2, not 0. In (D) $e^{3t}$ grows, but the
-system has only the poles −3 and −2. Only (B) is left.
+### This question
+At 0 the upper right must be 0: $1-1 = 0$ ✓ (B). Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(C)** gives 2 there. The great trap: only a sign.
+- **(A)** the wrong corner. **(D)** $e^{+3t}$: grows.
+
+```remember
+**Put $t = 0$ first.** Then compare the slope with A (here 1: $-2+3$ ✓).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2009-q56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '56', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -58205,37 +58895,43 @@ Maxwell''s trick: measure a coil with a **capacitor**, since good capacitors are
     VALUES (subj, tid, 'The frequency response of $G(s) = 1/[s(s + 1)(s + 2)]$ plotted in the complex $G(j\omega)$ plane (for $0 < \omega < \infty$) is', 'The frequency response of $G(s) = 1/[s(s + 1)(s + 2)]$ plotted in the complex $G(j\omega)$ plane (for $0 < \omega < \infty$) is
 
 ![Four polar plots. A: starts far below along the dashed line Re = −3/4, crosses the negative real axis and enters the origin from above. B: mirror image of A, starting far above along Re = −3/4. C: starts far above along Re = −1/6, crosses and enters the origin from below. D: starts far below along Re = −1/6 and enters the origin from above](fig:q-gate2010-q36)
-', '**Idea used:** a polar plot is fixed by its start ($\omega \to 0$) and its end ($\omega \to \infty$).
+', '**Answer: (A) Plot (A).**
 
-1. **Angle:** $-90^\circ - \tan^{-1}\omega - \tan^{-1}\dfrac{\omega}{2}$. It goes from $-90^\circ$ (start) to $-270^\circ$ (end).
-2. **Start:** at $-90^\circ$ the point is far **below** (negative imaginary side). This removes (B) and (C).
-3. **End:** $-270^\circ$ is the same as $+90^\circ$, so it enters the origin from **above**. Both (A) and (D) do this.
-4. **Which vertical line does it follow at the start?** For small $\omega$: $\dfrac{1}{(s + 1)(s + 2)} = \dfrac{1}{2 + 3s + s^2} \approx \dfrac{1}{2}\left(1 - \dfrac{3}{2}s\right)$.
-5. Divide by $s$: $G \approx \dfrac{1}{2s} - \dfrac{3}{4}$. With $s = j\omega$ the first term is purely imaginary, so the real part is $-\dfrac{3}{4}$.
+### The idea
+A polar plot is fixed by its beginning, its end and its asymptote.
 
-So the line is at $-3/4$: plot (A).
+### This question, step by step
+1. Begin: −90°, very large: far **below**: B, C out
+2. End: −270° = +90°: enters the origin from **above**
+3. Asymptote: $-\dfrac34$ (not $-\dfrac16$). Option **(A)**.
 
-**Note:** $-1/6$ is where the plot crosses the real axis ($\omega = \sqrt2$). It is put there as a trap.
+### Why not the others
+- **(D)** has −1/6: that is the crossing of the axis. The great trap.
 
-**Answer: (A).**
+```remember
+**−1/6 = crossing ($\omega = \sqrt2$: $-\dfrac{1}{2\cdot3}$). −3/4 = asymptote.** Both belong to this function.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The frequency response of $G(s) = 1/[s(s + 1)(s + 2)]$ plotted in the complex $G(j\omega)$ plane (for $0 < \omega < \infty$) is'), stem_md = 'The frequency response of $G(s) = 1/[s(s + 1)(s + 2)]$ plotted in the complex $G(j\omega)$ plane (for $0 < \omega < \infty$) is
 
 ![Four polar plots. A: starts far below along the dashed line Re = −3/4, crosses the negative real axis and enters the origin from above. B: mirror image of A, starting far above along Re = −3/4. C: starts far above along Re = −1/6, crosses and enters the origin from below. D: starts far below along Re = −1/6 and enters the origin from above](fig:q-gate2010-q36)
-', solution_md = '**Idea used:** a polar plot is fixed by its start ($\omega \to 0$) and its end ($\omega \to \infty$).
+', solution_md = '**Answer: (A) Plot (A).**
 
-1. **Angle:** $-90^\circ - \tan^{-1}\omega - \tan^{-1}\dfrac{\omega}{2}$. It goes from $-90^\circ$ (start) to $-270^\circ$ (end).
-2. **Start:** at $-90^\circ$ the point is far **below** (negative imaginary side). This removes (B) and (C).
-3. **End:** $-270^\circ$ is the same as $+90^\circ$, so it enters the origin from **above**. Both (A) and (D) do this.
-4. **Which vertical line does it follow at the start?** For small $\omega$: $\dfrac{1}{(s + 1)(s + 2)} = \dfrac{1}{2 + 3s + s^2} \approx \dfrac{1}{2}\left(1 - \dfrac{3}{2}s\right)$.
-5. Divide by $s$: $G \approx \dfrac{1}{2s} - \dfrac{3}{4}$. With $s = j\omega$ the first term is purely imaginary, so the real part is $-\dfrac{3}{4}$.
+### The idea
+A polar plot is fixed by its beginning, its end and its asymptote.
 
-So the line is at $-3/4$: plot (A).
+### This question, step by step
+1. Begin: −90°, very large: far **below**: B, C out
+2. End: −270° = +90°: enters the origin from **above**
+3. Asymptote: $-\dfrac34$ (not $-\dfrac16$). Option **(A)**.
 
-**Note:** $-1/6$ is where the plot crosses the real axis ($\omega = \sqrt2$). It is put there as a trap.
+### Why not the others
+- **(D)** has −1/6: that is the crossing of the axis. The great trap.
 
-**Answer: (A).**
+```remember
+**−1/6 = crossing ($\omega = \sqrt2$: $-\dfrac{1}{2\cdot3}$). −3/4 = asymptote.** Both belong to this function.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '36', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -58453,33 +59149,39 @@ Unstable and controllable is good news: a feedback controller can still make it 
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The characteristic equation of a closed-loop system is $s(s + 1)(s + 3) + k(s + 2) = 0$, $k 0$. Which of the following statements is true?', 'The characteristic equation of a closed-loop system is $s(s + 1)(s + 3) + k(s + 2) = 0$, $k > 0$. Which of the following statements is true?
-', '**Idea used:** this is a root locus with $G(s) = \dfrac{k(s + 2)}{s(s + 1)(s + 3)}$: poles at 0, −1, −3 and a zero at −2.
+', '**Answer: (C) Two of its roots tend to infinity along the asymptotes $\text{Re}[s] = -1$.**
 
-1. Number of branches going to infinity: $3 - 1 = 2$. Their asymptotes are at $\pm 90^\circ$ (vertical).
-2. Where the asymptotes cross the real axis: $\dfrac{\text{sum of poles} - \text{sum of zeros}}{2} = \dfrac{(0 - 1 - 3) - (-2)}{2} = \dfrac{-2}{2} = -1$.
-3. So two roots go to infinity along $\text{Re}[s] = -1$. Statement (C) is true.
+### The idea
+Three poles (0, −1, −3), one zero (−2). One branch ends in the zero, two go to infinity, straight up and down. Where? At the balance point.
 
-**Why the others fail**
-- (A) Two branches leave the real axis, so the roots become complex for larger $k$.
-- (B) The real axis between 0 and −1 lies between two poles and belongs to the locus. The branches must break away there.
-- (D) Routh test on $s^3 + 4s^2 + (3 + k)s + 2k$: $4(3 + k) > 2k$ is true for every $k > 0$. So no root ever reaches the right half plane.
+### This question
+$\dfrac{(0-1-3)-(-2)}{2} = -1$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(B)** between 0 and −1 two poles run towards each other: there they **must** break away. The great trap: *cannot*.
+- **(A)** no, later complex. **(D)** the asymptote lies left, it never goes over.
+
+```remember
+**Balance = (sum of poles − sum of zeros) ÷ number of branches left over.** 
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The characteristic equation of a closed-loop system is $s(s + 1)(s + 3) + k(s + 2) = 0$, $k 0$. Which of the following statements is true?'), stem_md = 'The characteristic equation of a closed-loop system is $s(s + 1)(s + 3) + k(s + 2) = 0$, $k > 0$. Which of the following statements is true?
-', solution_md = '**Idea used:** this is a root locus with $G(s) = \dfrac{k(s + 2)}{s(s + 1)(s + 3)}$: poles at 0, −1, −3 and a zero at −2.
+', solution_md = '**Answer: (C) Two of its roots tend to infinity along the asymptotes $\text{Re}[s] = -1$.**
 
-1. Number of branches going to infinity: $3 - 1 = 2$. Their asymptotes are at $\pm 90^\circ$ (vertical).
-2. Where the asymptotes cross the real axis: $\dfrac{\text{sum of poles} - \text{sum of zeros}}{2} = \dfrac{(0 - 1 - 3) - (-2)}{2} = \dfrac{-2}{2} = -1$.
-3. So two roots go to infinity along $\text{Re}[s] = -1$. Statement (C) is true.
+### The idea
+Three poles (0, −1, −3), one zero (−2). One branch ends in the zero, two go to infinity, straight up and down. Where? At the balance point.
 
-**Why the others fail**
-- (A) Two branches leave the real axis, so the roots become complex for larger $k$.
-- (B) The real axis between 0 and −1 lies between two poles and belongs to the locus. The branches must break away there.
-- (D) Routh test on $s^3 + 4s^2 + (3 + k)s + 2k$: $4(3 + k) > 2k$ is true for every $k > 0$. So no root ever reaches the right half plane.
+### This question
+$\dfrac{(0-1-3)-(-2)}{2} = -1$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(B)** between 0 and −1 two poles run towards each other: there they **must** break away. The great trap: *cannot*.
+- **(A)** no, later complex. **(D)** the asymptote lies left, it never goes over.
+
+```remember
+**Balance = (sum of poles − sum of zeros) ÷ number of branches left over.** 
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '38', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -60329,32 +61031,42 @@ $J = \begin{bmatrix} 10 & 0 \\ 0 & 10 \end{bmatrix}$
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A lossy capacitor $CX$, rated for operation at 5 kV, 50 Hz is represented by an equivalent circuit with an ideal capacitor $CP$ in parallel with a resistor...', 'A lossy capacitor $C_X$, rated for operation at 5 kV, 50 Hz is represented by an equivalent circuit with an ideal capacitor $C_P$ in parallel with a resistor $R_P$. The value of $C_P$ is found to be 0.102 μF
 and the value of $R_P = 1.25$ MΩ. Then the power loss and $\tan\delta$ of the lossy capacitor operating at the rated voltage, respectively, are
-', '**Idea used:** all the loss is in the resistor. $\tan\delta$ is (resistor current)/(capacitor current) for the parallel circuit.
+', '**Answer: (C) 20 W and 0.025.**
 
-1. Loss: $P = \dfrac{V^2}{R_P} = \dfrac{(5000)^2}{1.25 \times 10^6} = \dfrac{25}{1.25} = 20$ W.
-2. $\tan\delta = \dfrac{V/R_P}{V\omega C_P} = \dfrac{1}{\omega C_PR_P}$.
-3. $\omega C_P = 314.16 \times 0.102 \times 10^{-6} = 32 \times 10^{-6}$ S.
-4. $\omega C_PR_P = 32 \times 10^{-6} \times 1.25 \times 10^6 = 40$.
-5. $\tan\delta = \dfrac{1}{40} = 0.025$.
+### The idea
+All the loss lies in the parallel resistor. tan δ = lost current ÷ capacitor current.
 
-**Trap:** (D) 0.04 is $1/25$, a slip in the last division.
+### This question, step by step
+1. $\dfrac{(5000)^2}{1.25\times10^6} = 20$ W
+2. $\tan\delta = \dfrac{1}{\omega CR} = \dfrac{1}{314\cdot0.102\times10^{-6}\cdot1.25\times10^6} = \dfrac1{40} = 0.025$. Option **(C)**.
 
-**Answer: (C) 20 W and 0.025.**
+### Why not the others
+- **(D) 0.04** no; 40 is the bottom. The trap.
+- **(A)**, **(B)** 10 W: a forgotten 2.
+
+```remember
+**Parallel: 1/ωCR. Series: ωCR.** Small tan δ = good insulation; watched over the years in transformers and bushings.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A lossy capacitor $CX$, rated for operation at 5 kV, 50 Hz is represented by an equivalent circuit with an ideal capacitor $CP$ in parallel with a resistor...'), stem_md = 'A lossy capacitor $C_X$, rated for operation at 5 kV, 50 Hz is represented by an equivalent circuit with an ideal capacitor $C_P$ in parallel with a resistor $R_P$. The value of $C_P$ is found to be 0.102 μF
 and the value of $R_P = 1.25$ MΩ. Then the power loss and $\tan\delta$ of the lossy capacitor operating at the rated voltage, respectively, are
-', solution_md = '**Idea used:** all the loss is in the resistor. $\tan\delta$ is (resistor current)/(capacitor current) for the parallel circuit.
+', solution_md = '**Answer: (C) 20 W and 0.025.**
 
-1. Loss: $P = \dfrac{V^2}{R_P} = \dfrac{(5000)^2}{1.25 \times 10^6} = \dfrac{25}{1.25} = 20$ W.
-2. $\tan\delta = \dfrac{V/R_P}{V\omega C_P} = \dfrac{1}{\omega C_PR_P}$.
-3. $\omega C_P = 314.16 \times 0.102 \times 10^{-6} = 32 \times 10^{-6}$ S.
-4. $\omega C_PR_P = 32 \times 10^{-6} \times 1.25 \times 10^6 = 40$.
-5. $\tan\delta = \dfrac{1}{40} = 0.025$.
+### The idea
+All the loss lies in the parallel resistor. tan δ = lost current ÷ capacitor current.
 
-**Trap:** (D) 0.04 is $1/25$, a slip in the last division.
+### This question, step by step
+1. $\dfrac{(5000)^2}{1.25\times10^6} = 20$ W
+2. $\tan\delta = \dfrac{1}{\omega CR} = \dfrac{1}{314\cdot0.102\times10^{-6}\cdot1.25\times10^6} = \dfrac1{40} = 0.025$. Option **(C)**.
 
-**Answer: (C) 20 W and 0.025.**
+### Why not the others
+- **(D) 0.04** no; 40 is the bottom. The trap.
+- **(A)**, **(B)** 10 W: a forgotten 2.
+
+```remember
+**Parallel: 1/ωCR. Series: ωCR.** Small tan δ = good insulation; watched over the years in transformers and bushings.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '28', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -61080,19 +61792,21 @@ $\frac1j = -j$. Diagonal: **add all**. Beside: **minus**. No line → 0. Check o
 ![R(s) into a summer, then a second summer, then the motor 1/(s(s + 1)) giving Y(s). The tacho-generator ks feeds Y back to the second summer (−), and Y is fed back directly to the first summer (−)](fig:q-gate2011-q45)
 
 The gain $k$ of the Tacho-generator influences mainly the
-', '**Idea used:** find the closed loop transfer function and see where $k$ appears.
+', '**Answer: (A) peak overshoot.**
 
-1. Inner loop: $\dfrac{\frac{1}{s(s + 1)}}{1 + \frac{ks}{s(s + 1)}} = \dfrac{1}{s(s + 1 + k)}$.
-2. Outer loop (unity feedback): $\dfrac{Y}{R} = \dfrac{1}{s^2 + (1 + k)s + 1}$.
-3. Compare with $s^2 + 2\zeta\omega_ns + \omega_n^2$: $\omega_n = 1$, it does **not** depend on $k$.
-4. $2\zeta\omega_n = 1 + k$, so $\zeta = \dfrac{1 + k}{2}$. Only the damping depends on $k$.
-5. Damping decides the peak overshoot.
+### The idea
+A tachogenerator measures the speed and brakes the motor when it runs too fast: like friction, but without heat. So it changes the **damping**.
 
-At very low frequency the phase is 0° and at very high frequency −180°, whatever $k$ is. So (C) and (D) are out.
+### This question
+$s^2+(1+k)s+1$: $\omega_n = 1$ stays, $\zeta = \dfrac{1+k}2$. Damping decides the overshoot: option **(A)**.
 
-**Remember:** tacho (rate) feedback adds damping.
+### Why not the others
+- **(B)** $\omega_n$ has no $k$. The great trap.
+- **(C)** always 0° at DC. **(D)** always −180° at the end.
 
-**Answer: (A) peak overshoot.**
+```remember
+**Tacho feedback = more damping, less overshoot, but a bit larger ramp error.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A two-loop position control system is shown below. The gain $k$ of the Tacho-generator influences mainly the'), stem_md = 'A two-loop position control system is shown below.
@@ -61100,19 +61814,21 @@ At very low frequency the phase is 0° and at very high frequency −180°, what
 ![R(s) into a summer, then a second summer, then the motor 1/(s(s + 1)) giving Y(s). The tacho-generator ks feeds Y back to the second summer (−), and Y is fed back directly to the first summer (−)](fig:q-gate2011-q45)
 
 The gain $k$ of the Tacho-generator influences mainly the
-', solution_md = '**Idea used:** find the closed loop transfer function and see where $k$ appears.
+', solution_md = '**Answer: (A) peak overshoot.**
 
-1. Inner loop: $\dfrac{\frac{1}{s(s + 1)}}{1 + \frac{ks}{s(s + 1)}} = \dfrac{1}{s(s + 1 + k)}$.
-2. Outer loop (unity feedback): $\dfrac{Y}{R} = \dfrac{1}{s^2 + (1 + k)s + 1}$.
-3. Compare with $s^2 + 2\zeta\omega_ns + \omega_n^2$: $\omega_n = 1$, it does **not** depend on $k$.
-4. $2\zeta\omega_n = 1 + k$, so $\zeta = \dfrac{1 + k}{2}$. Only the damping depends on $k$.
-5. Damping decides the peak overshoot.
+### The idea
+A tachogenerator measures the speed and brakes the motor when it runs too fast: like friction, but without heat. So it changes the **damping**.
 
-At very low frequency the phase is 0° and at very high frequency −180°, whatever $k$ is. So (C) and (D) are out.
+### This question
+$s^2+(1+k)s+1$: $\omega_n = 1$ stays, $\zeta = \dfrac{1+k}2$. Damping decides the overshoot: option **(A)**.
 
-**Remember:** tacho (rate) feedback adds damping.
+### Why not the others
+- **(B)** $\omega_n$ has no $k$. The great trap.
+- **(C)** always 0° at DC. **(D)** always −180° at the end.
 
-**Answer: (A) peak overshoot.**
+```remember
+**Tacho feedback = more damping, less overshoot, but a bit larger ramp error.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '45', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -63166,16 +63882,21 @@ Circuit A gives the most when its terminal voltage is **half** of its 10 V. That
 $$\begin{bmatrix} \dot x_1 \\ \dot x_2 \\ \dot x_3 \end{bmatrix} = \begin{bmatrix} 0 & a_1 & 0 \\ 0 & 0 & a_2 \\ a_3 & 0 & 0 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix} + \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}u, \qquad y = \begin{bmatrix} 1 & 0 & 0 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}$$
 
 where $y$ is the output and $u$ is the input. The system is controllable for
-', '**Idea used:** the system is controllable if the matrix $[B\ \ AB\ \ A^2B]$ has a non-zero determinant.
+', '**Answer: (D) $a_1 \ne 0,\ a_2 \ne 0,\ a_3 = 0$.**
 
-1. $B = \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}$, $\;AB = \begin{bmatrix} 0 \\ a_2 \\ 0 \end{bmatrix}$ (the third column of $A$), $\;A^2B = \begin{bmatrix} a_1a_2 \\ 0 \\ 0 \end{bmatrix}$.
-2. Determinant (size only): $1 \times a_2 \times a_1a_2 = a_1a_2^2$.
-3. It is not zero when $a_1 \ne 0$ **and** $a_2 \ne 0$. $a_3$ does not matter.
-4. Only (D) has both non-zero.
+### The idea
+Controllable = the input can reach **every** state. Follow the way: $u\to x_3\to(a_2)\to x_2\to(a_1)\to x_1$.
 
-**Follow the input:** $u$ drives $x_3$. $x_3$ drives $x_2$ through $a_2$. $x_2$ drives $x_1$ through $a_1$. If $a_1$ or $a_2$ is zero, the chain is cut.
+### This question
+The way needs $a_2$ and $a_1$. $a_3$ only leads back; it does not matter. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(A)** $a_2 = 0$: road broken at once.
+- **(B)**, **(C)** $a_1 = 0$: $x_1$ is not reached. The trap in (D): one thinks $a_3$ must not be zero either.
+
+```remember
+**Read $A$ as a road map:** row = to, column = from. No matrix needed.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The state variable description of an LTI system is given by $$\begin{bmatrix} \dot x1 \\ \dot x2 \\ \dot x3 \end{bmatrix} = \begin{bmatrix} 0 & a1 & 0 \\ 0...'), stem_md = 'The state variable description of an LTI system is given by
@@ -63183,16 +63904,21 @@ where $y$ is the output and $u$ is the input. The system is controllable for
 $$\begin{bmatrix} \dot x_1 \\ \dot x_2 \\ \dot x_3 \end{bmatrix} = \begin{bmatrix} 0 & a_1 & 0 \\ 0 & 0 & a_2 \\ a_3 & 0 & 0 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix} + \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}u, \qquad y = \begin{bmatrix} 1 & 0 & 0 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}$$
 
 where $y$ is the output and $u$ is the input. The system is controllable for
-', solution_md = '**Idea used:** the system is controllable if the matrix $[B\ \ AB\ \ A^2B]$ has a non-zero determinant.
+', solution_md = '**Answer: (D) $a_1 \ne 0,\ a_2 \ne 0,\ a_3 = 0$.**
 
-1. $B = \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}$, $\;AB = \begin{bmatrix} 0 \\ a_2 \\ 0 \end{bmatrix}$ (the third column of $A$), $\;A^2B = \begin{bmatrix} a_1a_2 \\ 0 \\ 0 \end{bmatrix}$.
-2. Determinant (size only): $1 \times a_2 \times a_1a_2 = a_1a_2^2$.
-3. It is not zero when $a_1 \ne 0$ **and** $a_2 \ne 0$. $a_3$ does not matter.
-4. Only (D) has both non-zero.
+### The idea
+Controllable = the input can reach **every** state. Follow the way: $u\to x_3\to(a_2)\to x_2\to(a_1)\to x_1$.
 
-**Follow the input:** $u$ drives $x_3$. $x_3$ drives $x_2$ through $a_2$. $x_2$ drives $x_1$ through $a_1$. If $a_1$ or $a_2$ is zero, the chain is cut.
+### This question
+The way needs $a_2$ and $a_1$. $a_3$ only leads back; it does not matter. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(A)** $a_2 = 0$: road broken at once.
+- **(B)**, **(C)** $a_1 = 0$: $x_1$ is not reached. The trap in (D): one thinks $a_3$ must not be zero either.
+
+```remember
+**Read $A$ as a road map:** row = to, column = from. No matrix needed.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '41', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -63276,29 +64002,45 @@ $\dfrac{2\sin a\omega}{\omega}$: **height 1.** So $\dfrac{\sin a\omega}\omega$: 
     VALUES (subj, tid, 'The feedback system shown below oscillates at 2 rad/s when', 'The feedback system shown below oscillates at 2 rad/s when
 
 ![Unity negative feedback system with forward transfer function K(s + 1)/(s³ + as² + 2s + 1)](fig:q-gate2012-q43)
-', '**Idea used:** if the system oscillates at 2 rad/s, then $s = j2$ is a root of the characteristic equation. Put it in; the real part and the imaginary part must both be zero.
+', '**Answer: (A) $K = 2$ and $a = 0.75$.**
 
-1. Characteristic equation: $s^3 + as^2 + 2s + 1 + K(s + 1) = 0$, or $s^3 + as^2 + (2 + K)s + (1 + K) = 0$.
-2. Odd powers: $s^3 + (2 + K)s = 0 \Rightarrow s^2 = -(2 + K)$, so $\omega^2 = 2 + K$.
-3. $4 = 2 + K$, so $K = 2$.
-4. Even powers: $as^2 + (1 + K) = 0 \Rightarrow a\omega^2 = 1 + K$.
-5. $4a = 3$, so $a = 0.75$.
+### The idea
+On the edge of stability inner = outer product, and the swinging frequency squared is the third coefficient.
 
-**Answer: (A).**
+### This question, step by step
+1. $s^3+as^2+(2+K)s+(1+K) = 0$
+2. $\omega^2 = 2+K = 4\Rightarrow K = 2$
+3. $a\cdot4 = 1+K = 3\Rightarrow a = 0.75$. Option **(A)**.
+
+### Why not the others
+- **(C) K = 4** takes $\omega^2 = K$. The great trap: the 2 is already there.
+- **(D)**, **(B)** only half right.
+
+```remember
+**Cubic on the edge: $\omega^2 = b$ and $ab = c$.** Two lines, done.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The feedback system shown below oscillates at 2 rad/s when'), stem_md = 'The feedback system shown below oscillates at 2 rad/s when
 
 ![Unity negative feedback system with forward transfer function K(s + 1)/(s³ + as² + 2s + 1)](fig:q-gate2012-q43)
-', solution_md = '**Idea used:** if the system oscillates at 2 rad/s, then $s = j2$ is a root of the characteristic equation. Put it in; the real part and the imaginary part must both be zero.
+', solution_md = '**Answer: (A) $K = 2$ and $a = 0.75$.**
 
-1. Characteristic equation: $s^3 + as^2 + 2s + 1 + K(s + 1) = 0$, or $s^3 + as^2 + (2 + K)s + (1 + K) = 0$.
-2. Odd powers: $s^3 + (2 + K)s = 0 \Rightarrow s^2 = -(2 + K)$, so $\omega^2 = 2 + K$.
-3. $4 = 2 + K$, so $K = 2$.
-4. Even powers: $as^2 + (1 + K) = 0 \Rightarrow a\omega^2 = 1 + K$.
-5. $4a = 3$, so $a = 0.75$.
+### The idea
+On the edge of stability inner = outer product, and the swinging frequency squared is the third coefficient.
 
-**Answer: (A).**
+### This question, step by step
+1. $s^3+as^2+(2+K)s+(1+K) = 0$
+2. $\omega^2 = 2+K = 4\Rightarrow K = 2$
+3. $a\cdot4 = 1+K = 3\Rightarrow a = 0.75$. Option **(A)**.
+
+### Why not the others
+- **(C) K = 4** takes $\omega^2 = K$. The great trap: the 2 is already there.
+- **(D)**, **(B)** only half right.
+
+```remember
+**Cubic on the edge: $\omega^2 = b$ and $ab = c$.** Two lines, done.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '43', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -63794,29 +64536,41 @@ $I = \dfrac{61.6}{5} = 12.3$ A. Check: $136\times12.3\times0.453 = 758$ ✓
     VALUES (subj, tid, 'Statement for Linked Answer Questions 54 and 55: The transfer function of a compensator is given as $Gc(s) = \dfrac{s + a}{s + b}$. $Gc(s)$ is a lead...', '**Statement for Linked Answer Questions 54 and 55:** The transfer function of a compensator is given as $G_c(s) = \dfrac{s + a}{s + b}$.
 
 $G_c(s)$ is a lead compensator if
-', '**Idea used:** the phase is $\tan^{-1}\dfrac{\omega}{a} - \tan^{-1}\dfrac{\omega}{b}$. For a lead it must be positive, so the zero must be **nearer the origin** than the pole: $a < b$ (both positive).
+', '**Answer: (A) $a = 1,\ b = 2$.**
 
-1. (A) $a = 1 < b = 2$: lead.
-2. (B) and (D): $a > b$: lag.
-3. (C) the pole is at $s = +1$, in the right half plane. The compensator would be unstable, so it is not used.
+### The idea
+Lead: the zero comes **first** (nearer to the origin) and lifts the phase, before the pole pulls it down.
 
-**Remember:** lead: zero first, then pole (going away from the origin).
+### This question
+$a<b$: option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)**, **(D)** pole first: lag. The great trap.
+- **(C)** both on the right: a pole there is unstable.
+
+```remember
+**Zero nearer: lead. Pole nearer: lag.** (zero first, so ahead.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 54 and 55: The transfer function of a compensator is given as $Gc(s) = \dfrac{s + a}{s + b}$. $Gc(s)$ is a lead...'), stem_md = '**Statement for Linked Answer Questions 54 and 55:** The transfer function of a compensator is given as $G_c(s) = \dfrac{s + a}{s + b}$.
 
 $G_c(s)$ is a lead compensator if
-', solution_md = '**Idea used:** the phase is $\tan^{-1}\dfrac{\omega}{a} - \tan^{-1}\dfrac{\omega}{b}$. For a lead it must be positive, so the zero must be **nearer the origin** than the pole: $a < b$ (both positive).
+', solution_md = '**Answer: (A) $a = 1,\ b = 2$.**
 
-1. (A) $a = 1 < b = 2$: lead.
-2. (B) and (D): $a > b$: lag.
-3. (C) the pole is at $s = +1$, in the right half plane. The compensator would be unstable, so it is not used.
+### The idea
+Lead: the zero comes **first** (nearer to the origin) and lifts the phase, before the pole pulls it down.
 
-**Remember:** lead: zero first, then pole (going away from the origin).
+### This question
+$a<b$: option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)**, **(D)** pole first: lag. The great trap.
+- **(C)** both on the right: a pole there is unstable.
+
+```remember
+**Zero nearer: lead. Pole nearer: lag.** (zero first, so ahead.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '54', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -63842,31 +64596,39 @@ $G_c(s)$ is a lead compensator if
     VALUES (subj, tid, 'Statement for Linked Answer Questions 54 and 55: The transfer function of a compensator is given as $Gc(s) = \dfrac{s + a}{s + b}$. The phase of the above...', '**Statement for Linked Answer Questions 54 and 55:** The transfer function of a compensator is given as $G_c(s) = \dfrac{s + a}{s + b}$.
 
 The phase of the above lead compensator is maximum at (use the lead values $a = 1$, $b = 2$ of Question 54)
-', '**Idea used:** the phase of a lead compensator is largest at the geometric mean of its two corner frequencies: $\omega_m = \sqrt{ab}$.
+', '**Answer: (A) $\sqrt2$ rad/s.**
 
-1. The lead compensator of Question 54 has $a = 1$ and $b = 2$.
-2. $\omega_m = \sqrt{1 \times 2} = \sqrt2$ rad/s.
+### The idea
+The best lead lies in the middle between zero and pole, on a logarithmic scale: the geometric mean.
 
-**Trap:** (C) $\sqrt6$ and (B) $\sqrt3$ come from the lag choices $a = 3, b = 2$ and $a = 3, b = 1$.
+### This question
+$\sqrt{1\times2} = \sqrt2$. Option **(A)**.
 
-(The words in brackets are ours. In the paper the answer of Question 54 has to be used.)
+### Why not the others
+1.5 (the ordinary mean) would be the trap. **(B)** $\sqrt{3\cdot1}$ and **(C)** $\sqrt{3\cdot2}$ belong to the wrong values of the question before.
 
-**Answer: (A) $\sqrt2$ rad/s.**
+```remember
+$\omega_m = \sqrt{\text{zero}\times\text{pole}}$. Lead there: $\sin\phi = \dfrac{2-1}{2+1}$: 19.5°.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 54 and 55: The transfer function of a compensator is given as $Gc(s) = \dfrac{s + a}{s + b}$. The phase of the above...'), stem_md = '**Statement for Linked Answer Questions 54 and 55:** The transfer function of a compensator is given as $G_c(s) = \dfrac{s + a}{s + b}$.
 
 The phase of the above lead compensator is maximum at (use the lead values $a = 1$, $b = 2$ of Question 54)
-', solution_md = '**Idea used:** the phase of a lead compensator is largest at the geometric mean of its two corner frequencies: $\omega_m = \sqrt{ab}$.
+', solution_md = '**Answer: (A) $\sqrt2$ rad/s.**
 
-1. The lead compensator of Question 54 has $a = 1$ and $b = 2$.
-2. $\omega_m = \sqrt{1 \times 2} = \sqrt2$ rad/s.
+### The idea
+The best lead lies in the middle between zero and pole, on a logarithmic scale: the geometric mean.
 
-**Trap:** (C) $\sqrt6$ and (B) $\sqrt3$ come from the lag choices $a = 3, b = 2$ and $a = 3, b = 1$.
+### This question
+$\sqrt{1\times2} = \sqrt2$. Option **(A)**.
 
-(The words in brackets are ours. In the paper the answer of Question 54 has to be used.)
+### Why not the others
+1.5 (the ordinary mean) would be the trap. **(B)** $\sqrt{3\cdot1}$ and **(C)** $\sqrt{3\cdot2}$ belong to the wrong values of the question before.
 
-**Answer: (A) $\sqrt2$ rad/s.**
+```remember
+$\omega_m = \sqrt{\text{zero}\times\text{pole}}$. Lead there: $\sin\phi = \dfrac{2-1}{2+1}$: 19.5°.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '55', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -64732,32 +65494,42 @@ $V_0\approx\dfrac{V_i}{4}\times\dfrac{\Delta R}{R}$: $3\times0.01 = 30$ mV. Two 
 times as compared to that of the open-loop system is
 
 ![Unity negative feedback loop: R(s), summer, gain Ka, then 10/(1 + 10s), output ω(s)](fig:q-gate2013-q28)
-', '**Idea used:** bring the closed loop transfer function to the form $\dfrac{K}{1 + \tau s}$ and read the time constant.
+', '**Answer: (C) 10.**
 
-1. $\dfrac{\omega}{R} = \dfrac{10K_a}{1 + 10s + 10K_a}$.
-2. Divide by $(1 + 10K_a)$: the time constant is $\tau = \dfrac{10}{1 + 10K_a}$.
-3. It must be one hundredth of 10 s, that is 0.1 s. So $1 + 10K_a = 100$.
-4. $K_a = 9.9 \approx 10$.
+### The idea
+Feedback makes a first-order system faster by just the factor $1+$ loop gain.
 
-**Remember:** feedback divides the time constant of a first order system by $(1 + \text{loop gain})$.
+### This question
+$1+10K_a = 100\Rightarrow K_a = 9.9\approx10$. Option **(C)**.
 
-**Answer: (C) 10.**
+### Why not the others
+- **(D) 100** forgets that the motor already has a gain of 10. The great trap.
+- **(A)**, **(B)** too small: 11 and 51 times.
+
+```remember
+**Loop gain = K_a × 10.** Faster ×100, but gain ÷100: nothing is free.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The open-loop transfer function of a dc motor is given as $\dfrac{\omega(s)}{Va(s)} = \dfrac{10}{1 + 10s}$. When connected in feedback as shown below, the...'), stem_md = 'The open-loop transfer function of a dc motor is given as $\dfrac{\omega(s)}{V_a(s)} = \dfrac{10}{1 + 10s}$. When connected in feedback as shown below, the approximate value of $K_a$ that will reduce the time constant of the closed loop system by one hundred
 times as compared to that of the open-loop system is
 
 ![Unity negative feedback loop: R(s), summer, gain Ka, then 10/(1 + 10s), output ω(s)](fig:q-gate2013-q28)
-', solution_md = '**Idea used:** bring the closed loop transfer function to the form $\dfrac{K}{1 + \tau s}$ and read the time constant.
+', solution_md = '**Answer: (C) 10.**
 
-1. $\dfrac{\omega}{R} = \dfrac{10K_a}{1 + 10s + 10K_a}$.
-2. Divide by $(1 + 10K_a)$: the time constant is $\tau = \dfrac{10}{1 + 10K_a}$.
-3. It must be one hundredth of 10 s, that is 0.1 s. So $1 + 10K_a = 100$.
-4. $K_a = 9.9 \approx 10$.
+### The idea
+Feedback makes a first-order system faster by just the factor $1+$ loop gain.
 
-**Remember:** feedback divides the time constant of a first order system by $(1 + \text{loop gain})$.
+### This question
+$1+10K_a = 100\Rightarrow K_a = 9.9\approx10$. Option **(C)**.
 
-**Answer: (C) 10.**
+### Why not the others
+- **(D) 100** forgets that the motor already has a gain of 10. The great trap.
+- **(A)**, **(B)** too small: 11 and 51 times.
+
+```remember
+**Loop gain = K_a × 10.** Faster ×100, but gain ÷100: nothing is free.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '28', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -65063,32 +65835,44 @@ the reference node, the current drawn by the capacitor per unit is
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A dielectric slab with 500 mm × 500 mm cross-section is 0.4 m long. The slab is subjected to a uniform electric field of $\mathbf{E} = 6\mathbf{a}x +...', 'A dielectric slab with 500 mm × 500 mm cross-section is 0.4 m long. The slab is subjected to a uniform electric field of $\mathbf{E} = 6\mathbf{a}_x + 8\mathbf{a}_y$ kV/mm. The relative permittivity of the dielectric material is equal to 2. The value of
 constant $\varepsilon_0$ is $8.85 \times 10^{-12}$ F/m. The energy stored in the dielectric in Joules is
-', '**Idea used:** energy per cubic metre is $\frac{1}{2}\varepsilon E^2$. Multiply by the volume.
+', '**Answer: (C) 88.5.**
 
-1. Size of the field: $\sqrt{6^2 + 8^2} = 10$ kV/mm.
-2. In V/m: $10 \times 10^3 \times 10^3 = 10^7$ V/m. So $E^2 = 10^{14}$.
-3. Energy per m³: $\frac{1}{2} \times 2 \times 8.85 \times 10^{-12} \times 10^{14} = 885$ J/m³.
-4. Volume: $0.5 \times 0.5 \times 0.4 = 0.1$ m³.
-5. Energy: $885 \times 0.1 = 88.5$ J.
+### The idea
+Energy per cubic metre $\tfrac12\varepsilon E^2$, times the volume. The two field parts join by Pythagoras: 6, 8, 10.
 
-**Trap:** (D) 885 forgets the volume.
+### This question, step by step
+1. $E = 10$ kV/mm $= 10^7$ V/m
+2. $\tfrac12\cdot2\cdot8.85\times10^{-12}\cdot10^{14} = 885$ J/m³
+3. Volume $0.5\cdot0.5\cdot0.4 = 0.1$: 88.5 J. Option **(C)**.
 
-**Answer: (C) 88.5 J.**
+### Why not the others
+- **(D) 885** forgets the volume. The great trap.
+- **(A)**, **(B)** kV/mm not turned into V/m.
+
+```remember
+**1 kV/mm = 10⁶ V/m.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A dielectric slab with 500 mm × 500 mm cross-section is 0.4 m long. The slab is subjected to a uniform electric field of $\mathbf{E} = 6\mathbf{a}x +...'), stem_md = 'A dielectric slab with 500 mm × 500 mm cross-section is 0.4 m long. The slab is subjected to a uniform electric field of $\mathbf{E} = 6\mathbf{a}_x + 8\mathbf{a}_y$ kV/mm. The relative permittivity of the dielectric material is equal to 2. The value of
 constant $\varepsilon_0$ is $8.85 \times 10^{-12}$ F/m. The energy stored in the dielectric in Joules is
-', solution_md = '**Idea used:** energy per cubic metre is $\frac{1}{2}\varepsilon E^2$. Multiply by the volume.
+', solution_md = '**Answer: (C) 88.5.**
 
-1. Size of the field: $\sqrt{6^2 + 8^2} = 10$ kV/mm.
-2. In V/m: $10 \times 10^3 \times 10^3 = 10^7$ V/m. So $E^2 = 10^{14}$.
-3. Energy per m³: $\frac{1}{2} \times 2 \times 8.85 \times 10^{-12} \times 10^{14} = 885$ J/m³.
-4. Volume: $0.5 \times 0.5 \times 0.4 = 0.1$ m³.
-5. Energy: $885 \times 0.1 = 88.5$ J.
+### The idea
+Energy per cubic metre $\tfrac12\varepsilon E^2$, times the volume. The two field parts join by Pythagoras: 6, 8, 10.
 
-**Trap:** (D) 885 forgets the volume.
+### This question, step by step
+1. $E = 10$ kV/mm $= 10^7$ V/m
+2. $\tfrac12\cdot2\cdot8.85\times10^{-12}\cdot10^{14} = 885$ J/m³
+3. Volume $0.5\cdot0.5\cdot0.4 = 0.1$: 88.5 J. Option **(C)**.
 
-**Answer: (C) 88.5 J.**
+### Why not the others
+- **(D) 885** forgets the volume. The great trap.
+- **(A)**, **(B)** kV/mm not turned into V/m.
+
+```remember
+**1 kV/mm = 10⁶ V/m.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '34', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -65509,14 +66293,21 @@ $Q$ has no unit. (A), (D) are ohms, (B) is one per ohm. So only (C) is possible 
 $$\begin{bmatrix} \dot x_1 \\ \dot x_2 \end{bmatrix} = \begin{bmatrix} -2 & 0 \\ 0 & -1 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix} + \begin{bmatrix} 1 \\ 1 \end{bmatrix}u, \quad x_1(0) = 0,\ x_2(0) = 0 \text{ and } y = \begin{bmatrix} 1 & 0 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix}$$
 
 The system is
-', '**Idea used:** when $A$ is diagonal with different values, just look. Every state must get the input (no zero in $B$) to be controllable. Every state must reach the output (no zero in $C$) to be observable.
+', '**Answer: (A) controllable but not observable.**
 
-1. $B = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$ has no zero: **controllable**.
-2. $C = \begin{bmatrix} 1 & 0 \end{bmatrix}$ has a zero for $x_2$: the output never shows $x_2$. **Not observable**.
+### The idea
+Diagonal $A$: the two states live side by side and know nothing of each other. So just look: does the input reach each? Does each reach the output?
 
-**With the matrices:** $\begin{vmatrix} 1 & -2 \\ 1 & -1 \end{vmatrix} = -1 + 2 = 1 \ne 0$ (controllable). $\begin{vmatrix} 1 & 0 \\ -2 & 0 \end{vmatrix} = 0$ (not observable).
+### This question
+$B = (1,1)$: both reached ✓. $C = (1,0)$: $x_2$ is not seen ✗. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)** exchanged: the great trap. B goes with *control*, C with *observe*.
+- **(C)**, **(D)** no.
+
+```remember
+**Diagonal with different values: a zero in B → not controllable, a zero in C → not observable.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Common Data for Questions 50 and 51: The state variable formulation of a system is given as $$\begin{bmatrix} \dot x1 \\ \dot x2 \end{bmatrix} =...'), stem_md = '**Common Data for Questions 50 and 51:** The state variable formulation of a system is given as
@@ -65524,14 +66315,21 @@ The system is
 $$\begin{bmatrix} \dot x_1 \\ \dot x_2 \end{bmatrix} = \begin{bmatrix} -2 & 0 \\ 0 & -1 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix} + \begin{bmatrix} 1 \\ 1 \end{bmatrix}u, \quad x_1(0) = 0,\ x_2(0) = 0 \text{ and } y = \begin{bmatrix} 1 & 0 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix}$$
 
 The system is
-', solution_md = '**Idea used:** when $A$ is diagonal with different values, just look. Every state must get the input (no zero in $B$) to be controllable. Every state must reach the output (no zero in $C$) to be observable.
+', solution_md = '**Answer: (A) controllable but not observable.**
 
-1. $B = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$ has no zero: **controllable**.
-2. $C = \begin{bmatrix} 1 & 0 \end{bmatrix}$ has a zero for $x_2$: the output never shows $x_2$. **Not observable**.
+### The idea
+Diagonal $A$: the two states live side by side and know nothing of each other. So just look: does the input reach each? Does each reach the output?
 
-**With the matrices:** $\begin{vmatrix} 1 & -2 \\ 1 & -1 \end{vmatrix} = -1 + 2 = 1 \ne 0$ (controllable). $\begin{vmatrix} 1 & 0 \\ -2 & 0 \end{vmatrix} = 0$ (not observable).
+### This question
+$B = (1,1)$: both reached ✓. $C = (1,0)$: $x_2$ is not seen ✗. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)** exchanged: the great trap. B goes with *control*, C with *observe*.
+- **(C)**, **(D)** no.
+
+```remember
+**Diagonal with different values: a zero in B → not controllable, a zero in C → not observable.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '50', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -65559,15 +66357,21 @@ The system is
 $$\begin{bmatrix} \dot x_1 \\ \dot x_2 \end{bmatrix} = \begin{bmatrix} -2 & 0 \\ 0 & -1 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix} + \begin{bmatrix} 1 \\ 1 \end{bmatrix}u, \quad x_1(0) = 0,\ x_2(0) = 0 \text{ and } y = \begin{bmatrix} 1 & 0 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix}$$
 
 The response $y(t)$ to a unit step input is
-', '**Idea used:** $y = x_1$, and the first line of the matrix equation has only $x_1$. So solve one simple equation.
+', '**Answer: (A) $\dfrac{1}{2} - \dfrac{1}{2}e^{-2t}$.**
 
-1. $\dot x_1 = -2x_1 + 1$, with $x_1(0) = 0$.
-2. Final value: $\dot x_1 = 0$, so $x_1 = \dfrac{1}{2}$.
-3. Time constant $\dfrac{1}{2}$ s, start at 0: $y = \dfrac{1}{2}\left(1 - e^{-2t}\right)$.
+### The idea
+Only $x_1$ is asked, and it lives alone: $\dot x_1 = -2x_1+1$. First order: start 0, end ½, speed 2.
 
-**Quick check:** the output cannot contain $e^{-t}$, because $x_2$ never reaches it. Only (A) is without $e^{-t}$.
+### This question
+Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(D)** that is $x_2$. The great trap.
+- **(B)** the sum of both. **(C)** no.
+
+```remember
+**End value: 0 = −2x + 1.** What cannot be observed does not appear in the answer either.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Common Data for Questions 50 and 51: The state variable formulation of a system is given as $$\begin{bmatrix} \dot x1 \\ \dot x2 \end{bmatrix} =...'), stem_md = '**Common Data for Questions 50 and 51:** The state variable formulation of a system is given as
@@ -65575,15 +66379,21 @@ The response $y(t)$ to a unit step input is
 $$\begin{bmatrix} \dot x_1 \\ \dot x_2 \end{bmatrix} = \begin{bmatrix} -2 & 0 \\ 0 & -1 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix} + \begin{bmatrix} 1 \\ 1 \end{bmatrix}u, \quad x_1(0) = 0,\ x_2(0) = 0 \text{ and } y = \begin{bmatrix} 1 & 0 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix}$$
 
 The response $y(t)$ to a unit step input is
-', solution_md = '**Idea used:** $y = x_1$, and the first line of the matrix equation has only $x_1$. So solve one simple equation.
+', solution_md = '**Answer: (A) $\dfrac{1}{2} - \dfrac{1}{2}e^{-2t}$.**
 
-1. $\dot x_1 = -2x_1 + 1$, with $x_1(0) = 0$.
-2. Final value: $\dot x_1 = 0$, so $x_1 = \dfrac{1}{2}$.
-3. Time constant $\dfrac{1}{2}$ s, start at 0: $y = \dfrac{1}{2}\left(1 - e^{-2t}\right)$.
+### The idea
+Only $x_1$ is asked, and it lives alone: $\dot x_1 = -2x_1+1$. First order: start 0, end ½, speed 2.
 
-**Quick check:** the output cannot contain $e^{-t}$, because $x_2$ never reaches it. Only (A) is without $e^{-t}$.
+### This question
+Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(D)** that is $x_2$. The great trap.
+- **(B)** the sum of both. **(C)** no.
+
+```remember
+**End value: 0 = −2x + 1.** What cannot be observed does not appear in the answer either.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '51', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -66527,27 +67337,37 @@ Average: 0.5. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The following four vector fields are given in Cartesian co-ordinate system. The vector field which does not satisfy the property of magnetic flux density is', 'The following four vector fields are given in Cartesian co-ordinate system. The vector field which does not satisfy the property of magnetic flux density is
-', '**Idea used:** there are no magnetic charges, so magnetic field lines are closed loops: $\nabla \cdot \mathbf{B} = 0$ always.
+', '**Answer: (C) $x^2\mathbf{a}_x + y^2\mathbf{a}_y + z^2\mathbf{a}_z$.**
 
-1. Divergence $= \dfrac{\partial B_x}{\partial x} + \dfrac{\partial B_y}{\partial y} + \dfrac{\partial B_z}{\partial z}$.
-2. In (A), (B) and (D) the x-part has no $x$, the y-part has no $y$, the z-part has no $z$. All three derivatives are 0.
-3. In (C): $2x + 2y + 2z$, which is not zero everywhere.
+### The idea
+B has no divergence. Now look: does the x-part contain an $x$, the y-part a $y$, the z-part a $z$? If none does, the divergence is 0 at once.
 
-**Fast way:** look for the field whose x-part contains $x$.
+### This question
+A, B, D: none contains its own letter: 0. C: $2x+2y+2z$: not 0. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+They all could be a B field. The trap: the question asks which does **not** fit.
+
+```remember
+**No own letter → no divergence.** Two seconds.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s1-q32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The following four vector fields are given in Cartesian co-ordinate system. The vector field which does not satisfy the property of magnetic flux density is'), stem_md = 'The following four vector fields are given in Cartesian co-ordinate system. The vector field which does not satisfy the property of magnetic flux density is
-', solution_md = '**Idea used:** there are no magnetic charges, so magnetic field lines are closed loops: $\nabla \cdot \mathbf{B} = 0$ always.
+', solution_md = '**Answer: (C) $x^2\mathbf{a}_x + y^2\mathbf{a}_y + z^2\mathbf{a}_z$.**
 
-1. Divergence $= \dfrac{\partial B_x}{\partial x} + \dfrac{\partial B_y}{\partial y} + \dfrac{\partial B_z}{\partial z}$.
-2. In (A), (B) and (D) the x-part has no $x$, the y-part has no $y$, the z-part has no $z$. All three derivatives are 0.
-3. In (C): $2x + 2y + 2z$, which is not zero everywhere.
+### The idea
+B has no divergence. Now look: does the x-part contain an $x$, the y-part a $y$, the z-part a $z$? If none does, the divergence is 0 at once.
 
-**Fast way:** look for the field whose x-part contains $x$.
+### This question
+A, B, D: none contains its own letter: 0. C: $2x+2y+2z$: not 0. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+They all could be a B field. The trap: the question asks which does **not** fit.
+
+```remember
+**No own letter → no divergence.** Two seconds.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-q32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q32', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -67227,31 +68047,45 @@ The maximum and minimum fault currents at bus B are 2000 A and 500 A respectivel
     VALUES (subj, tid, 'For the given system, it is desired that the system be stable. The minimum value of $\alpha$ for this condition is .', 'For the given system, it is desired that the system be stable. The minimum value of $\alpha$ for this condition is _______________.
 
 ![Unity negative feedback system with forward transfer function (s + α)/(s³ + (1 + α)s² + (α − 1)s + (1 − α))](fig:q-gate2014-s1-q44)
-', '**Idea used:** write the characteristic equation, then use the Routh rule for a cubic $s^3 + as^2 + bs + c$: all positive and $ab > c$.
+', '**Answer: (C) 0.618.**
 
-1. Characteristic equation: $s^3 + (1 + \alpha)s^2 + (\alpha - 1)s + (1 - \alpha) + s + \alpha = 0$.
-2. Collect: $s^3 + (1 + \alpha)s^2 + \alpha s + 1 = 0$.
-3. Condition: $(1 + \alpha)\alpha > 1$, that is $\alpha^2 + \alpha - 1 > 0$.
-4. Roots of $\alpha^2 + \alpha - 1 = 0$: $\alpha = \dfrac{-1 \pm \sqrt5}{2}$. The positive one is $\dfrac{2.236 - 1}{2} = 0.618$.
+### The idea
+Unity feedback: characteristic = bottom + top. Much cancels. Then the cubic rule.
 
-So the system is stable for $\alpha > 0.618$.
+### This question, step by step
+1. $s^3+(1+\alpha)s^2+\alpha s+1 = 0$
+2. $(1+\alpha)\alpha>1$: $\alpha^2+\alpha-1>0$
+3. $\alpha>\dfrac{\sqrt5-1}{2} = 0.618$. Option **(C)**.
 
-**Answer: 0.618** (official range 0.61 to 0.63).
+### Why not the others
+- **(D) 1.618** the other golden number: sign slip. The great trap.
+- **(A)** only positive coefficients checked. **(B)** no.
+
+```remember
+**First add the top, then judge.** (Open loop has $\alpha-1$ inside, which would mislead.)
+```
 ', 'READY', 'NAT', 0.61, 0.63, 2, 'OFFICIAL_KEY', 'gate2014-s1-q44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the given system, it is desired that the system be stable. The minimum value of $\alpha$ for this condition is .'), stem_md = 'For the given system, it is desired that the system be stable. The minimum value of $\alpha$ for this condition is _______________.
 
 ![Unity negative feedback system with forward transfer function (s + α)/(s³ + (1 + α)s² + (α − 1)s + (1 − α))](fig:q-gate2014-s1-q44)
-', solution_md = '**Idea used:** write the characteristic equation, then use the Routh rule for a cubic $s^3 + as^2 + bs + c$: all positive and $ab > c$.
+', solution_md = '**Answer: (C) 0.618.**
 
-1. Characteristic equation: $s^3 + (1 + \alpha)s^2 + (\alpha - 1)s + (1 - \alpha) + s + \alpha = 0$.
-2. Collect: $s^3 + (1 + \alpha)s^2 + \alpha s + 1 = 0$.
-3. Condition: $(1 + \alpha)\alpha > 1$, that is $\alpha^2 + \alpha - 1 > 0$.
-4. Roots of $\alpha^2 + \alpha - 1 = 0$: $\alpha = \dfrac{-1 \pm \sqrt5}{2}$. The positive one is $\dfrac{2.236 - 1}{2} = 0.618$.
+### The idea
+Unity feedback: characteristic = bottom + top. Much cancels. Then the cubic rule.
 
-So the system is stable for $\alpha > 0.618$.
+### This question, step by step
+1. $s^3+(1+\alpha)s^2+\alpha s+1 = 0$
+2. $(1+\alpha)\alpha>1$: $\alpha^2+\alpha-1>0$
+3. $\alpha>\dfrac{\sqrt5-1}{2} = 0.618$. Option **(C)**.
 
-**Answer: 0.618** (official range 0.61 to 0.63).
+### Why not the others
+- **(D) 1.618** the other golden number: sign slip. The great trap.
+- **(A)** only positive coefficients checked. **(B)** no.
+
+```remember
+**First add the top, then judge.** (Open loop has $\alpha-1$ inside, which would mislead.)
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.61, nat_max = 0.63, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-q44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q44', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -67301,16 +68135,22 @@ So the system is stable for $\alpha > 0.618$.
 Note that −6 dB/octave = −20 dB/decade. The value of $\dfrac{a}{bK}$ is ______________.
 
 ![Bode magnitude plot: −6 dB/octave from 0.01 to 2 rad/s, 0 dB/octave from 2 to 4, +6 dB/octave from 4 to 8, 0 dB/octave from 8 to 24, −6 dB/octave from 24 to 36, then −12 dB/octave. The first slope drawn on (dashed) meets the 0 dB axis at 8 rad/s](fig:q-gate2014-s1-q45)
-', '**Idea used:** every change of slope is a corner. +6 dB/octave more means a zero, −6 dB/octave more means a pole. K comes from the first slope.
+', '**Answer: (C) 0.75.**
 
-1. Corner at 2: slope goes up: zero $(1 + 0.5s)$. Known.
-2. Corner at 4: slope goes up: the other zero, $(1 + as)$. So $a = \dfrac{1}{4}$.
-3. Corner at 8: slope goes down: pole $(1 + s/8)$. Known.
-4. Corner at 24: slope goes down: pole $(1 + bs)$. So $b = \dfrac{1}{24}$.
-5. The first part is $\dfrac{K}{s}$. Its line meets 0 dB where $\dfrac{K}{\omega} = 1$, that is $\omega = K$. In the plot this is at 8: $K = 8$.
-6. $\dfrac{a}{bK} = \dfrac{1/4}{(1/24) \times 8} = \dfrac{0.25}{0.333} = 0.75$.
+### The idea
+Read the corners from left to right: 2, 4, 8, 24, 36. Up = zero, down = pole. The first line gives $K$.
 
-**Answer: 0.75** (official range 0.7 to 0.8).
+### This question, step by step
+1. At 4 up: $a = \dfrac14$. At 24 down: $b = \dfrac1{24}$
+2. First line $\dfrac Ks$ meets 0 dB at 8: $K = 8$
+3. $\dfrac{24}{4\times8} = 0.75$. Option **(C)**.
+
+### Why not the others
+- **(D) 1.5** $K = 4$. **(A)** only $a$. **(B)** no. The trap: taking 4 or 24 themselves, not their reciprocals.
+
+```remember
+**Bracket $(1+as)$: corner at 1/a.** $\dfrac Ks$: 0 dB at ω = K.
+```
 ', 'READY', 'NAT', 0.7, 0.8, 2, 'OFFICIAL_KEY', 'gate2014-s1-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The Bode magnitude plot of the transfer function $G(s) = \dfrac{K(1 + 0.5s)(1 + as)}{s\left(1 + \frac{s}{8}\right)(1 + bs)\left(1 + \frac{s}{36}\right)}$ is...'), stem_md = 'The Bode magnitude plot of the transfer function $G(s) = \dfrac{K(1 + 0.5s)(1 + as)}{s\left(1 + \frac{s}{8}\right)(1 + bs)\left(1 + \frac{s}{36}\right)}$ is shown below:
@@ -67318,16 +68158,22 @@ Note that −6 dB/octave = −20 dB/decade. The value of $\dfrac{a}{bK}$ is ____
 Note that −6 dB/octave = −20 dB/decade. The value of $\dfrac{a}{bK}$ is ______________.
 
 ![Bode magnitude plot: −6 dB/octave from 0.01 to 2 rad/s, 0 dB/octave from 2 to 4, +6 dB/octave from 4 to 8, 0 dB/octave from 8 to 24, −6 dB/octave from 24 to 36, then −12 dB/octave. The first slope drawn on (dashed) meets the 0 dB axis at 8 rad/s](fig:q-gate2014-s1-q45)
-', solution_md = '**Idea used:** every change of slope is a corner. +6 dB/octave more means a zero, −6 dB/octave more means a pole. K comes from the first slope.
+', solution_md = '**Answer: (C) 0.75.**
 
-1. Corner at 2: slope goes up: zero $(1 + 0.5s)$. Known.
-2. Corner at 4: slope goes up: the other zero, $(1 + as)$. So $a = \dfrac{1}{4}$.
-3. Corner at 8: slope goes down: pole $(1 + s/8)$. Known.
-4. Corner at 24: slope goes down: pole $(1 + bs)$. So $b = \dfrac{1}{24}$.
-5. The first part is $\dfrac{K}{s}$. Its line meets 0 dB where $\dfrac{K}{\omega} = 1$, that is $\omega = K$. In the plot this is at 8: $K = 8$.
-6. $\dfrac{a}{bK} = \dfrac{1/4}{(1/24) \times 8} = \dfrac{0.25}{0.333} = 0.75$.
+### The idea
+Read the corners from left to right: 2, 4, 8, 24, 36. Up = zero, down = pole. The first line gives $K$.
 
-**Answer: 0.75** (official range 0.7 to 0.8).
+### This question, step by step
+1. At 4 up: $a = \dfrac14$. At 24 down: $b = \dfrac1{24}$
+2. First line $\dfrac Ks$ meets 0 dB at 8: $K = 8$
+3. $\dfrac{24}{4\times8} = 0.75$. Option **(C)**.
+
+### Why not the others
+- **(D) 1.5** $K = 4$. **(A)** only $a$. **(B)** no. The trap: taking 4 or 24 themselves, not their reciprocals.
+
+```remember
+**Bracket $(1+as)$: corner at 1/a.** $\dfrac Ks$: 0 dB at ω = K.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.7, nat_max = 0.8, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q45', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -68747,15 +69593,23 @@ along x, y and z axes respectively.
 ![x and y axes with 4 A along +x and 2 A along +y. The point (2, 1, 0) is marked](fig:q-gate2014-s2-q32)
 
 Assuming right handed coordinate system, magnetic field intensity, $\vec H$ at coordinate (2,1,0) will be
-', '**Idea used:** $H = \dfrac{I}{2\pi d}$ for each wire. The right hand rule (thumb along the current, fingers show H) gives the direction. Then add.
+', '**Answer: (C) $\dfrac{3}{2\pi}\hat k$ A/m.**
 
-1. Wire on the x-axis: distance to (2, 1) is $d = 1$ m. $H_1 = \dfrac{4}{2\pi \times 1}$. Above a wire that carries current to the right, H comes out of the page: $+\hat k$.
-2. Wire on the y-axis: distance is $d = 2$ m. $H_2 = \dfrac{2}{2\pi \times 2} = \dfrac{1}{2\pi}$. To the right of a wire that carries current upwards, H goes into the page: $-\hat k$.
-3. $H = \dfrac{4 - 1}{2\pi}\hat k = \dfrac{3}{2\pi}\hat k$ A/m.
+### The idea
+Each wire by itself, distance measured **across** the wire, direction by the right hand.
 
-**Trap:** (A) has the same number but the unit of B. H is in A/m.
+### This question, step by step
+1. Wire along x: distance 1 (the y): $\dfrac{4}{2\pi}$, out of the page
+2. Wire along y: distance 2 (the x): $\dfrac{2}{4\pi} = \dfrac{1}{2\pi}$, into the page
+3. $\dfrac{3}{2\pi}\hat k$ A/m. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)** right number, wrong unit: weber/m² is $B$. The great trap.
+- **(D)**, **(B)** no.
+
+```remember
+**H in A/m, B in Wb/m² (tesla).** Always read the unit in the option.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s2-q32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The magnitude of magnetic flux density $(\vec B)$ at a point having normal distance $d$ meters from an infinitely extended wire carrying current of $I$ A is...'), stem_md = 'The magnitude of magnetic flux density $(\vec B)$ at a point having normal distance $d$ meters from an infinitely extended wire carrying current of $I$ A is $\dfrac{\mu_0I}{2\pi d}$ (in SI units). An infinitely extended wire is laid along the x-axis and
@@ -68765,15 +69619,23 @@ along x, y and z axes respectively.
 ![x and y axes with 4 A along +x and 2 A along +y. The point (2, 1, 0) is marked](fig:q-gate2014-s2-q32)
 
 Assuming right handed coordinate system, magnetic field intensity, $\vec H$ at coordinate (2,1,0) will be
-', solution_md = '**Idea used:** $H = \dfrac{I}{2\pi d}$ for each wire. The right hand rule (thumb along the current, fingers show H) gives the direction. Then add.
+', solution_md = '**Answer: (C) $\dfrac{3}{2\pi}\hat k$ A/m.**
 
-1. Wire on the x-axis: distance to (2, 1) is $d = 1$ m. $H_1 = \dfrac{4}{2\pi \times 1}$. Above a wire that carries current to the right, H comes out of the page: $+\hat k$.
-2. Wire on the y-axis: distance is $d = 2$ m. $H_2 = \dfrac{2}{2\pi \times 2} = \dfrac{1}{2\pi}$. To the right of a wire that carries current upwards, H goes into the page: $-\hat k$.
-3. $H = \dfrac{4 - 1}{2\pi}\hat k = \dfrac{3}{2\pi}\hat k$ A/m.
+### The idea
+Each wire by itself, distance measured **across** the wire, direction by the right hand.
 
-**Trap:** (A) has the same number but the unit of B. H is in A/m.
+### This question, step by step
+1. Wire along x: distance 1 (the y): $\dfrac{4}{2\pi}$, out of the page
+2. Wire along y: distance 2 (the x): $\dfrac{2}{4\pi} = \dfrac{1}{2\pi}$, into the page
+3. $\dfrac{3}{2\pi}\hat k$ A/m. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)** right number, wrong unit: weber/m² is $B$. The great trap.
+- **(D)**, **(B)** no.
+
+```remember
+**H in A/m, B in Wb/m² (tesla).** Always read the unit in the option.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-q32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q32', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -68825,13 +69687,21 @@ Assuming right handed coordinate system, magnetic field intensity, $\vec H$ at c
 $$\begin{bmatrix} X_1(k + 1) \\ X_2(k + 1) \end{bmatrix} = \begin{bmatrix} a & a - 1 \\ a + 1 & a \end{bmatrix}\begin{bmatrix} X_1(k) \\ X_2(k) \end{bmatrix}$$
 
 It has initial conditions $X_1(0) = 1$; $X_2(0) = 0$. The pole locations of the system for $a = 1$, are
-', '**Idea used:** the poles are the eigenvalues of the system matrix. The initial conditions do not matter.
+', '**Answer: (A) $1 \pm j0$.**
 
-1. For $a = 1$: $A = \begin{bmatrix} 1 & 0 \\ 2 & 1 \end{bmatrix}$.
-2. This matrix is triangular, so its eigenvalues are the diagonal values: 1 and 1.
-3. Poles: $1 \pm j0$ (a double pole at 1).
+### The idea
+Put in $a = 1$: the matrix becomes triangular. Then the poles are simply the diagonal.
 
-**Answer: (A).**
+### This question
+$\begin{bmatrix}1&0\\2&1\end{bmatrix}$: 1 and 1. Option **(A)**.
+
+### Why not the others
+- **(C)** ±1: product −1, but the determinant is +1. The trap.
+- **(B)**, **(D)** trace does not fit (2).
+
+```remember
+**Start values never change the poles.** Double pole on the circle: grows, unstable.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s2-q33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A discrete system is represented by the difference equation $$\begin{bmatrix} X1(k + 1) \\ X2(k + 1) \end{bmatrix} = \begin{bmatrix} a & a - 1 \\ a + 1 & a...'), stem_md = 'A discrete system is represented by the difference equation
@@ -68839,13 +69709,21 @@ It has initial conditions $X_1(0) = 1$; $X_2(0) = 0$. The pole locations of the 
 $$\begin{bmatrix} X_1(k + 1) \\ X_2(k + 1) \end{bmatrix} = \begin{bmatrix} a & a - 1 \\ a + 1 & a \end{bmatrix}\begin{bmatrix} X_1(k) \\ X_2(k) \end{bmatrix}$$
 
 It has initial conditions $X_1(0) = 1$; $X_2(0) = 0$. The pole locations of the system for $a = 1$, are
-', solution_md = '**Idea used:** the poles are the eigenvalues of the system matrix. The initial conditions do not matter.
+', solution_md = '**Answer: (A) $1 \pm j0$.**
 
-1. For $a = 1$: $A = \begin{bmatrix} 1 & 0 \\ 2 & 1 \end{bmatrix}$.
-2. This matrix is triangular, so its eigenvalues are the diagonal values: 1 and 1.
-3. Poles: $1 \pm j0$ (a double pole at 1).
+### The idea
+Put in $a = 1$: the matrix becomes triangular. Then the poles are simply the diagonal.
 
-**Answer: (A).**
+### This question
+$\begin{bmatrix}1&0\\2&1\end{bmatrix}$: 1 and 1. Option **(A)**.
+
+### Why not the others
+- **(C)** ±1: product −1, but the determinant is +1. The trap.
+- **(B)**, **(D)** trace does not fit (2).
+
+```remember
+**Start values never change the poles.** Double pole on the circle: grows, unstable.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-q33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q33', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -69421,25 +70299,41 @@ ground fault occurs at the terminal of the unloaded generator, the fault current
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A system with the open loop transfer function $G(s) = \dfrac{K}{s(s + 2)(s^2 + 2s + 2)}$ is connected in a negative feedback configuration with a feedback...', 'A system with the open loop transfer function $G(s) = \dfrac{K}{s(s + 2)(s^2 + 2s + 2)}$ is connected in a negative feedback configuration with a feedback gain of unity. For the closed loop system to be marginally stable, the value of K is ______
-', '**Idea used:** at marginal stability $s = j\omega$ is a root. The odd powers and the even powers must both add to zero.
+', '**Answer: (B) 5.**
 
-1. $s(s + 2) = s^2 + 2s$. Multiply by $s^2 + 2s + 2$: $s^4 + 4s^3 + 6s^2 + 4s$.
-2. Characteristic equation: $s^4 + 4s^3 + 6s^2 + 4s + K = 0$.
-3. Odd powers: $4s^3 + 4s = 0$, so $s^2 = -1$ ($\omega = 1$ rad/s).
-4. Even powers: $s^4 + 6s^2 + K = 1 - 6 + K = 0$, so $K = 5$.
+### The idea
+On the edge the thing swings at one $\omega$: odd powers for themselves are zero, even powers for themselves too.
 
-**Answer: 5.**
+### This question, step by step
+1. $s^4+4s^3+6s^2+4s+K$
+2. Odd: $4s^2+4 = 0$: $\omega^2 = 1$
+3. Even: $1-6+K = 0$: $K = 5$. Option **(B)**.
+
+### Why not the others
+- **(C) 6**, **(A) 4** just read coefficients. **(D)** no. The trap: forgetting $s^4 = +1$.
+
+```remember
+**Put $s^2 = -\omega^2$, $s^4 = +\omega^4$.** Quicker than the Routh table.
+```
 ', 'READY', 'NAT', 5, 5, 2, 'OFFICIAL_KEY', 'gate2014-s2-q44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A system with the open loop transfer function $G(s) = \dfrac{K}{s(s + 2)(s^2 + 2s + 2)}$ is connected in a negative feedback configuration with a feedback...'), stem_md = 'A system with the open loop transfer function $G(s) = \dfrac{K}{s(s + 2)(s^2 + 2s + 2)}$ is connected in a negative feedback configuration with a feedback gain of unity. For the closed loop system to be marginally stable, the value of K is ______
-', solution_md = '**Idea used:** at marginal stability $s = j\omega$ is a root. The odd powers and the even powers must both add to zero.
+', solution_md = '**Answer: (B) 5.**
 
-1. $s(s + 2) = s^2 + 2s$. Multiply by $s^2 + 2s + 2$: $s^4 + 4s^3 + 6s^2 + 4s$.
-2. Characteristic equation: $s^4 + 4s^3 + 6s^2 + 4s + K = 0$.
-3. Odd powers: $4s^3 + 4s = 0$, so $s^2 = -1$ ($\omega = 1$ rad/s).
-4. Even powers: $s^4 + 6s^2 + K = 1 - 6 + K = 0$, so $K = 5$.
+### The idea
+On the edge the thing swings at one $\omega$: odd powers for themselves are zero, even powers for themselves too.
 
-**Answer: 5.**
+### This question, step by step
+1. $s^4+4s^3+6s^2+4s+K$
+2. Odd: $4s^2+4 = 0$: $\omega^2 = 1$
+3. Even: $1-6+K = 0$: $K = 5$. Option **(B)**.
+
+### Why not the others
+- **(C) 6**, **(A) 4** just read coefficients. **(D)** no. The trap: forgetting $s^4 = +1$.
+
+```remember
+**Put $s^2 = -\omega^2$, $s^4 = +\omega^4$.** Quicker than the Routh table.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 5, nat_max = 5, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-q44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q44', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -69463,25 +70357,41 @@ ground fault occurs at the terminal of the unloaded generator, the fault current
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'For the transfer function $G(s) = \dfrac{5(s + 4)}{s(s + 0.25)(s^2 + 4s + 25)}$. The values of the constant gain term and the highest corner frequency of...', 'For the transfer function $G(s) = \dfrac{5(s + 4)}{s(s + 0.25)(s^2 + 4s + 25)}$. The values of the constant gain term and the highest corner frequency of the Bode plot respectively are
-', '**Idea used:** write every factor in the form $(1 + \dots)$. The number left in front is the gain term. The corner of a quadratic factor is $\omega_n$.
+', '**Answer: (A) 3.2, 5.0.**
 
-1. $5(s + 4) = 20\left(1 + \dfrac{s}{4}\right)$.
-2. $(s + 0.25) = 0.25(1 + 4s)$ and $(s^2 + 4s + 25) = 25(1 + \dots)$.
-3. Gain term: $\dfrac{20}{0.25 \times 25} = \dfrac{20}{6.25} = 3.2$.
-4. Corners: 0.25, 4 and $\sqrt{25} = 5$ rad/s. The highest is 5.
+### The idea
+Bring each factor to the form *1 + …*. The number that is left over is the gain constant.
 
-**Answer: (A) 3.2, 5.0.**
+### This question, step by step
+1. $\dfrac{5\times4}{0.25\times25} = \dfrac{20}{6.25} = 3.2$
+2. Corners: 4, 0.25, and $\sqrt{25} = 5$. Highest 5. Option **(A)**.
+
+### Why not the others
+- **(C) 4** forgets the quadratic. The great trap.
+- **(B)**, **(D) 16** divide by 1.25: slips.
+
+```remember
+**Quadratic: corner at $\omega_n$**, the root of the last number.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s2-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the transfer function $G(s) = \dfrac{5(s + 4)}{s(s + 0.25)(s^2 + 4s + 25)}$. The values of the constant gain term and the highest corner frequency of...'), stem_md = 'For the transfer function $G(s) = \dfrac{5(s + 4)}{s(s + 0.25)(s^2 + 4s + 25)}$. The values of the constant gain term and the highest corner frequency of the Bode plot respectively are
-', solution_md = '**Idea used:** write every factor in the form $(1 + \dots)$. The number left in front is the gain term. The corner of a quadratic factor is $\omega_n$.
+', solution_md = '**Answer: (A) 3.2, 5.0.**
 
-1. $5(s + 4) = 20\left(1 + \dfrac{s}{4}\right)$.
-2. $(s + 0.25) = 0.25(1 + 4s)$ and $(s^2 + 4s + 25) = 25(1 + \dots)$.
-3. Gain term: $\dfrac{20}{0.25 \times 25} = \dfrac{20}{6.25} = 3.2$.
-4. Corners: 0.25, 4 and $\sqrt{25} = 5$ rad/s. The highest is 5.
+### The idea
+Bring each factor to the form *1 + …*. The number that is left over is the gain constant.
 
-**Answer: (A) 3.2, 5.0.**
+### This question, step by step
+1. $\dfrac{5\times4}{0.25\times25} = \dfrac{20}{6.25} = 3.2$
+2. Corners: 4, 0.25, and $\sqrt{25} = 5$. Highest 5. Option **(A)**.
+
+### Why not the others
+- **(C) 4** forgets the quadratic. The great trap.
+- **(B)**, **(D) 16** divide by 1.25: slips.
+
+```remember
+**Quadratic: corner at $\omega_n$**, the root of the last number.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q45', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -69509,14 +70419,21 @@ ground fault occurs at the terminal of the unloaded generator, the fault current
 $$P = \begin{bmatrix} -1 & 1 \\ 0 & -3 \end{bmatrix} \quad Q = \begin{bmatrix} 0 \\ 1 \end{bmatrix} \quad R = \begin{bmatrix} 0 & 1 \end{bmatrix}$$
 
 The system has the following controllability and observability properties:
-', '**Idea used:** controllable if $|Q\ \ PQ| \ne 0$. Observable if $\begin{vmatrix} R \\ RP \end{vmatrix} \ne 0$.
+', '**Answer: (C) Controllable but not observable.**
 
-1. $PQ = \begin{bmatrix} 1 \\ -3 \end{bmatrix}$. $\begin{vmatrix} 0 & 1 \\ 1 & -3 \end{vmatrix} = -1 \ne 0$: **controllable**.
-2. $RP = \begin{bmatrix} 0 & -3 \end{bmatrix}$. $\begin{vmatrix} 0 & 1 \\ 0 & -3 \end{vmatrix} = 0$: **not observable**.
+### The idea
+Follow the roads. Input goes into $x_2$, from there (the 1 above) into $x_1$: both reached. Output sees $x_2$. Does $x_1$ get into $x_2$? The zero below says no. So $x_1$ stays unseen.
 
-**By looking:** the output is $x_2$, and $\dot x_2 = -3x_2 + u$ has no $x_1$ in it. So the output can never tell us about $x_1$. The input drives $x_2$, and $x_2$ drives $x_1$, so both can be controlled.
+### This question
+Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)** thinks the 1 above helps the seeing. The great trap: it leads the wrong way.
+- **(B)**, **(D)** no.
+
+```remember
+**Reckoned:** $|Q\ PQ| = -1\ne0$ ✓; $R = (0,1),\ RP = (0,-3)$: in proportion ✗.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s2-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The second order dynamic system $\dfrac{dX}{dt} = PX + Qu$, $\;y = RX$ has the matrices P, Q and R as follows: $$P = \begin{bmatrix} -1 & 1 \\ 0 & -3...'), stem_md = 'The second order dynamic system $\dfrac{dX}{dt} = PX + Qu$, $\;y = RX$ has the matrices P, Q and R as follows:
@@ -69524,14 +70441,21 @@ The system has the following controllability and observability properties:
 $$P = \begin{bmatrix} -1 & 1 \\ 0 & -3 \end{bmatrix} \quad Q = \begin{bmatrix} 0 \\ 1 \end{bmatrix} \quad R = \begin{bmatrix} 0 & 1 \end{bmatrix}$$
 
 The system has the following controllability and observability properties:
-', solution_md = '**Idea used:** controllable if $|Q\ \ PQ| \ne 0$. Observable if $\begin{vmatrix} R \\ RP \end{vmatrix} \ne 0$.
+', solution_md = '**Answer: (C) Controllable but not observable.**
 
-1. $PQ = \begin{bmatrix} 1 \\ -3 \end{bmatrix}$. $\begin{vmatrix} 0 & 1 \\ 1 & -3 \end{vmatrix} = -1 \ne 0$: **controllable**.
-2. $RP = \begin{bmatrix} 0 & -3 \end{bmatrix}$. $\begin{vmatrix} 0 & 1 \\ 0 & -3 \end{vmatrix} = 0$: **not observable**.
+### The idea
+Follow the roads. Input goes into $x_2$, from there (the 1 above) into $x_1$: both reached. Output sees $x_2$. Does $x_1$ get into $x_2$? The zero below says no. So $x_1$ stays unseen.
 
-**By looking:** the output is $x_2$, and $\dot x_2 = -3x_2 + u$ has no $x_1$ in it. So the output can never tell us about $x_1$. The input drives $x_2$, and $x_2$ drives $x_1$, so both can be controlled.
+### This question
+Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)** thinks the 1 above helps the seeing. The great trap: it leads the wrong way.
+- **(B)**, **(D)** no.
+
+```remember
+**Reckoned:** $|Q\ PQ| = -1\ne0$ ✓; $R = (0,1),\ RP = (0,-3)$: in proportion ✗.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q46', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -70558,34 +71482,46 @@ The official key prints 2. The figure, solved in two ways, gives 1 A, and publis
 \hat k$ to be unit vectors along x, y and z axes respectively. At the coordinate $(\sqrt2, \sqrt2, 0)$, the electric field vector $\vec E$ (Newtons/Coulomb) will be
 
 ![A charge at (0,0,2) on the z axis above a conducting plate in the x-y plane. The point (√2, √2, 0) is on the plate](fig:q-gate2014-s3-q31)
-', '**Idea used:** method of images. The conducting plate acts like an equal and opposite charge $-Q$ at the mirror point (0, 0, −2). On the plate the sideways parts cancel and the vertical parts add.
+', '**Answer: (B) $-2\,\hat k$.**
 
-1. Distance from the axis: $\rho = \sqrt{(\sqrt2)^2 + (\sqrt2)^2} = 2$. Height: $h = 2$.
-2. Distance from the charge: $r = \sqrt{2^2 + 2^2} = 2\sqrt2$, so $r^2 = 8$.
-3. Field of one charge: $\dfrac{Q}{4\pi\varepsilon_0r^2} = \dfrac{32\pi\varepsilon_0\sqrt2}{4\pi\varepsilon_0 \times 8} = \sqrt2$.
-4. Its vertical part: $\sqrt2 \times \dfrac{h}{r} = \sqrt2 \times \dfrac{2}{2\sqrt2} = 1$, pointing down.
-5. The image adds the same: total 2, downwards: $-2\hat k$.
+### The idea
+Metal plate = mirror: think of an opposite charge just as deep below. At the plate the sideways parts cancel, the vertical ones double.
 
-**Quick check:** field lines go from a positive charge **into** the plate, so the direction must be $-\hat k$. This removes (A) and (C).
+### This question, step by step
+1. Sideways 2, height 2: $r^2 = 8$
+2. One charge: $\dfrac{32\sqrt2}{4\cdot8} = \sqrt2$
+3. Vertical part: $\sqrt2\cdot\dfrac{1}{\sqrt2} = 1$; two: 2, downwards. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(C)** upwards. The great trap: a plus charge above pushes field **into** the plate.
+- **(A)**, **(D)** forget the angle.
+
+```remember
+**On metal the field is always upright.** At once: only ±k possible.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2014-s3-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A perfectly conducting metal plate is placed in x-y plane in a right handed coordinate system. A charge of $+32\pi\varepsilon0\sqrt2$ coulombs is placed at...'), stem_md = 'A perfectly conducting metal plate is placed in x-y plane in a right handed coordinate system. A charge of $+32\pi\varepsilon_0\sqrt2$ coulombs is placed at coordinate (0, 0, 2). $\varepsilon_0$ is the permittivity of free space. Assume $\hat i, \hat j,
 \hat k$ to be unit vectors along x, y and z axes respectively. At the coordinate $(\sqrt2, \sqrt2, 0)$, the electric field vector $\vec E$ (Newtons/Coulomb) will be
 
 ![A charge at (0,0,2) on the z axis above a conducting plate in the x-y plane. The point (√2, √2, 0) is on the plate](fig:q-gate2014-s3-q31)
-', solution_md = '**Idea used:** method of images. The conducting plate acts like an equal and opposite charge $-Q$ at the mirror point (0, 0, −2). On the plate the sideways parts cancel and the vertical parts add.
+', solution_md = '**Answer: (B) $-2\,\hat k$.**
 
-1. Distance from the axis: $\rho = \sqrt{(\sqrt2)^2 + (\sqrt2)^2} = 2$. Height: $h = 2$.
-2. Distance from the charge: $r = \sqrt{2^2 + 2^2} = 2\sqrt2$, so $r^2 = 8$.
-3. Field of one charge: $\dfrac{Q}{4\pi\varepsilon_0r^2} = \dfrac{32\pi\varepsilon_0\sqrt2}{4\pi\varepsilon_0 \times 8} = \sqrt2$.
-4. Its vertical part: $\sqrt2 \times \dfrac{h}{r} = \sqrt2 \times \dfrac{2}{2\sqrt2} = 1$, pointing down.
-5. The image adds the same: total 2, downwards: $-2\hat k$.
+### The idea
+Metal plate = mirror: think of an opposite charge just as deep below. At the plate the sideways parts cancel, the vertical ones double.
 
-**Quick check:** field lines go from a positive charge **into** the plate, so the direction must be $-\hat k$. This removes (A) and (C).
+### This question, step by step
+1. Sideways 2, height 2: $r^2 = 8$
+2. One charge: $\dfrac{32\sqrt2}{4\cdot8} = \sqrt2$
+3. Vertical part: $\sqrt2\cdot\dfrac{1}{\sqrt2} = 1$; two: 2, downwards. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(C)** upwards. The great trap: a plus charge above pushes field **into** the plate.
+- **(A)**, **(D)** forget the angle.
+
+```remember
+**On metal the field is always upright.** At once: only ±k possible.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q31', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -71459,14 +72395,23 @@ Mason: collect the forward path and three loops, then try the options.
 $$\begin{bmatrix} \dot x_1 \\ \dot x_2 \end{bmatrix} = \begin{bmatrix} 0 & 1 \\ -1 & -1 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix} + \begin{bmatrix} 0 \\ 1 \end{bmatrix}u; \quad y = \begin{bmatrix} 1 & 0 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix}$$
 
 If $u$ is unit step input, then the steady state error of the system is
-', '**Idea used:** in steady state nothing changes, so both derivatives are 0. Find the final output and compare it with the input.
+', '**Answer: (A) 0.**
 
-1. $\dot x_1 = x_2 = 0$.
-2. $\dot x_2 = -x_1 - x_2 + u = 0$, so $x_1 = u = 1$.
-3. $y = x_1 = 1$.
-4. Error $= u - y = 1 - 1 = 0$.
+### The idea
+At the end nothing changes: both derivatives 0. Then see what $y$ is.
 
-**Answer: (A) 0.**
+### This question, step by step
+1. $x_2 = 0$
+2. $-x_1-0+1 = 0$: $x_1 = 1 = y$
+3. Error 0. Option **(A)**.
+
+### Why not the others
+**(B)** treats it as an open loop with feedback still to come ($K_p = 1$). The great trap: the matrix is already the whole system.
+**(C)**, **(D)** no.
+
+```remember
+$T = \dfrac{1}{s^2+s+1}$, $T(0) = 1$. **−CA⁻¹B gives the end value.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s3-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider the system described by following state space equations $$\begin{bmatrix} \dot x1 \\ \dot x2 \end{bmatrix} = \begin{bmatrix} 0 & 1 \\ -1 & -1...'), stem_md = 'Consider the system described by following state space equations
@@ -71474,14 +72419,23 @@ If $u$ is unit step input, then the steady state error of the system is
 $$\begin{bmatrix} \dot x_1 \\ \dot x_2 \end{bmatrix} = \begin{bmatrix} 0 & 1 \\ -1 & -1 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix} + \begin{bmatrix} 0 \\ 1 \end{bmatrix}u; \quad y = \begin{bmatrix} 1 & 0 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix}$$
 
 If $u$ is unit step input, then the steady state error of the system is
-', solution_md = '**Idea used:** in steady state nothing changes, so both derivatives are 0. Find the final output and compare it with the input.
+', solution_md = '**Answer: (A) 0.**
 
-1. $\dot x_1 = x_2 = 0$.
-2. $\dot x_2 = -x_1 - x_2 + u = 0$, so $x_1 = u = 1$.
-3. $y = x_1 = 1$.
-4. Error $= u - y = 1 - 1 = 0$.
+### The idea
+At the end nothing changes: both derivatives 0. Then see what $y$ is.
 
-**Answer: (A) 0.**
+### This question, step by step
+1. $x_2 = 0$
+2. $-x_1-0+1 = 0$: $x_1 = 1 = y$
+3. Error 0. Option **(A)**.
+
+### Why not the others
+**(B)** treats it as an open loop with feedback still to come ($K_p = 1$). The great trap: the matrix is already the whole system.
+**(C)**, **(D)** no.
+
+```remember
+$T = \dfrac{1}{s^2+s+1}$, $T(0) = 1$. **−CA⁻¹B gives the end value.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q45', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -71509,15 +72463,22 @@ If $u$ is unit step input, then the steady state error of the system is
 ![Magnitude in dB against log ω: 0 dB up to ω = 1/3, then a slope of +20 dB/decade up to ω = 1, then flat](fig:q-gate2014-s3-q46)
 
 The maximum phase angle $\phi_m$ and the corresponding gain $G_m$ respectively, are
-', '**Idea used:** the slope goes up at 1/3 (a zero) and comes back at 1 (a pole). Zero first: a **lead** network, so the phase is positive.
+', '**Answer: (C) +30° and 4.77 dB.**
 
-1. $\sin\phi_m = \dfrac{\omega_p - \omega_z}{\omega_p + \omega_z} = \dfrac{1 - \frac{1}{3}}{1 + \frac{1}{3}} = \dfrac{1}{2}$, so $\phi_m = +30^\circ$.
-2. This happens in the middle (on the log scale): $\omega_m = \sqrt{\frac{1}{3} \times 1}$.
-3. The full rise is $20\log\dfrac{1}{1/3} = 20\log 3 = 9.54$ dB. At the middle it is half: 4.77 dB.
+### The idea
+Slope up at 1/3 (zero), flat again at 1 (pole): zero first: **lead**, plus sign. The gain there is **half** of the whole rise (in dB).
 
-**Trap:** 1.73 is $\sqrt3$, the gain as a plain number, not in dB.
+### This question, step by step
+1. $\sin\phi = \dfrac{3-1}{3+1} = \dfrac12$: 30°
+2. Whole: $20\log3 = 9.54$; half 4.77 dB. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(D) 1.73** is $\sqrt3$ as a number, not in dB. The great trap.
+- **(A)**, **(B)** minus: lag.
+
+```remember
+**Ratio 3 → 30°.** Easy to keep. Gain there $\sqrt3$ = 4.77 dB.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s3-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The magnitude Bode plot of a network is shown in the figure The maximum phase angle $\phim$ and the corresponding gain $Gm$ respectively, are'), stem_md = 'The magnitude Bode plot of a network is shown in the figure
@@ -71525,15 +72486,22 @@ The maximum phase angle $\phi_m$ and the corresponding gain $G_m$ respectively, 
 ![Magnitude in dB against log ω: 0 dB up to ω = 1/3, then a slope of +20 dB/decade up to ω = 1, then flat](fig:q-gate2014-s3-q46)
 
 The maximum phase angle $\phi_m$ and the corresponding gain $G_m$ respectively, are
-', solution_md = '**Idea used:** the slope goes up at 1/3 (a zero) and comes back at 1 (a pole). Zero first: a **lead** network, so the phase is positive.
+', solution_md = '**Answer: (C) +30° and 4.77 dB.**
 
-1. $\sin\phi_m = \dfrac{\omega_p - \omega_z}{\omega_p + \omega_z} = \dfrac{1 - \frac{1}{3}}{1 + \frac{1}{3}} = \dfrac{1}{2}$, so $\phi_m = +30^\circ$.
-2. This happens in the middle (on the log scale): $\omega_m = \sqrt{\frac{1}{3} \times 1}$.
-3. The full rise is $20\log\dfrac{1}{1/3} = 20\log 3 = 9.54$ dB. At the middle it is half: 4.77 dB.
+### The idea
+Slope up at 1/3 (zero), flat again at 1 (pole): zero first: **lead**, plus sign. The gain there is **half** of the whole rise (in dB).
 
-**Trap:** 1.73 is $\sqrt3$, the gain as a plain number, not in dB.
+### This question, step by step
+1. $\sin\phi = \dfrac{3-1}{3+1} = \dfrac12$: 30°
+2. Whole: $20\log3 = 9.54$; half 4.77 dB. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(D) 1.73** is $\sqrt3$ as a number, not in dB. The great trap.
+- **(A)**, **(B)** minus: lag.
+
+```remember
+**Ratio 3 → 30°.** Easy to keep. Gain there $\sqrt3$ = 4.77 dB.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q46', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -73692,30 +74660,44 @@ $|z|>0.25$ and $|z|<0.5$: a ring. Option **(C)**.
 capacitor without any breakdown, is ______.
 
 ![Two plates 10 mm apart. The upper 5 mm is air with εr = 1.0, the lower 5 mm is glass with εr = 4.0](fig:q-gate2015-s1-q46)
-', '**Idea used:** the layers are in series, so $D = \varepsilon_rE$ is the same in both. The air has the higher field **and** the lower strength, so it breaks first.
+', '**Answer: (B) 18.75.**
 
-1. Let the air be at its limit: $E_{air} = 30$ kV/cm.
-2. Glass: $E_{glass} = \dfrac{E_{air}}{4} = 7.5$ kV/cm. This is far below 300, so the glass is safe.
-3. Voltage: $30 \times 0.5 + 7.5 \times 0.5 = 15 + 3.75 = 18.75$ kV.
+### The idea
+Air and glass in a row: $D$ is the same, so the air gets **four times** the field of the glass. And it is the weaker one too. So the air decides.
 
-**Traps:** (D) adds both limits, $15 + 150$, which can never happen together. (A) forgets the glass voltage.
+### This question, step by step
+1. Air at its limit: 30 kV/cm. Glass then 7.5
+2. $30\cdot0.5+7.5\cdot0.5 = 18.75$ kV. Option **(B)**.
 
-**Answer: 18.75 kV** (official range 17 to 20).
+### Why not the others
+- **(D) 165** both at their limits: the great trap: the air would long be broken.
+- **(A)** forgets the glass. **(C)** only glass.
+
+```remember
+**In a row: small ε, large field.** So air bubbles in insulation are deadly.
+```
 ', 'READY', 'NAT', 17, 20, 2, 'OFFICIAL_KEY', 'gate2015-s1-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A parallel plate capacitor is partially filled with glass of dielectric constant 4.0 as shown below. The dielectric strengths of air and glass are 30 kV/cm...'), stem_md = 'A parallel plate capacitor is partially filled with glass of dielectric constant 4.0 as shown below. The dielectric strengths of air and glass are 30 kV/cm and 300 kV/cm, respectively. The maximum voltage (in kilovolts), which can be applied across the
 capacitor without any breakdown, is ______.
 
 ![Two plates 10 mm apart. The upper 5 mm is air with εr = 1.0, the lower 5 mm is glass with εr = 4.0](fig:q-gate2015-s1-q46)
-', solution_md = '**Idea used:** the layers are in series, so $D = \varepsilon_rE$ is the same in both. The air has the higher field **and** the lower strength, so it breaks first.
+', solution_md = '**Answer: (B) 18.75.**
 
-1. Let the air be at its limit: $E_{air} = 30$ kV/cm.
-2. Glass: $E_{glass} = \dfrac{E_{air}}{4} = 7.5$ kV/cm. This is far below 300, so the glass is safe.
-3. Voltage: $30 \times 0.5 + 7.5 \times 0.5 = 15 + 3.75 = 18.75$ kV.
+### The idea
+Air and glass in a row: $D$ is the same, so the air gets **four times** the field of the glass. And it is the weaker one too. So the air decides.
 
-**Traps:** (D) adds both limits, $15 + 150$, which can never happen together. (A) forgets the glass voltage.
+### This question, step by step
+1. Air at its limit: 30 kV/cm. Glass then 7.5
+2. $30\cdot0.5+7.5\cdot0.5 = 18.75$ kV. Option **(B)**.
 
-**Answer: 18.75 kV** (official range 17 to 20).
+### Why not the others
+- **(D) 165** both at their limits: the great trap: the air would long be broken.
+- **(A)** forgets the glass. **(C)** only glass.
+
+```remember
+**In a row: small ε, large field.** So air bubbles in insulation are deadly.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 17, nat_max = 20, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q46', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -74704,31 +75686,47 @@ kVA) is _______.
     VALUES (subj, tid, 'In the signal flow diagram given in the figure, $u1$ and $u2$ are possible inputs whereas $y1$ and $y2$ are possible outputs. When would the SISO system...', 'In the signal flow diagram given in the figure, $u_1$ and $u_2$ are possible inputs whereas $y_1$ and $y_2$ are possible outputs. When would the SISO system derived from this diagram be controllable and observable?
 
 ![Two integrators with outputs x1 and x2. Into the first integrator: 5 x1, −2 x2 and u1. Into the second integrator: 2 x1, 1 x2, u1 and u2. Outputs: y1 = x1 and y2 = x1 − x2](fig:q-gate2015-s1-q62)
-', '**Idea used:** write the state equations from the figure. Then test each input for controllability ($|B\ \ AB| \ne 0$) and each output for observability ($C$ and $CA$ not in proportion).
+', '**Answer: (B) When $u_2$ is the only input and $y_1$ is the only output.**
 
-1. $\dot x_1 = 5x_1 - 2x_2 + u_1$ and $\dot x_2 = 2x_1 + x_2 + u_1 + u_2$. So $A = \begin{bmatrix} 5 & -2 \\ 2 & 1 \end{bmatrix}$.
-2. **Input $u_1$:** $B = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$, $AB = \begin{bmatrix} 3 \\ 3 \end{bmatrix}$. In proportion, so **not** controllable.
-3. **Input $u_2$:** $B = \begin{bmatrix} 0 \\ 1 \end{bmatrix}$, $AB = \begin{bmatrix} -2 \\ 1 \end{bmatrix}$. Determinant $= 0 \times 1 - (-2) \times 1 = 2 \ne 0$: controllable.
-4. **Output $y_1$:** $C = [1\ \ 0]$, $CA = [5\ {-2}]$. Not in proportion: observable.
-5. **Output $y_2$:** $C = [1\ {-1}]$, $CA = [3\ {-3}]$. In proportion, so **not** observable.
-6. So we need $u_2$ and $y_1$.
+### The idea
+Test each input and each output once. If $AB$ is just a multiple of $B$, the push always goes in the same direction and the other is never reached.
 
-**Answer: (B).**
+### This question, step by step
+1. $A = \begin{bmatrix}5&-2\\2&1\end{bmatrix}$
+2. $u_1$: $B = (1,1)$, $AB = (3,3)$: multiple ✗
+3. $u_2$: $(0,1)\to(-2,1)$ ✓
+4. $y_2$: $(1,-1)\to(3,-3)$: multiple ✗
+5. $y_1$: $(1,0)\to(5,-2)$ ✓. Option **(B)**.
+
+### Why not the others
+**(A)**, **(C)** have $u_1$, **(D)** has $y_2$. The trap: $u_1$ goes into **both** integrators and so looks better.
+
+```remember
+**B an eigenvector of A → not controllable.** More arrows do not mean more control.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2015-s1-q62', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the signal flow diagram given in the figure, $u1$ and $u2$ are possible inputs whereas $y1$ and $y2$ are possible outputs. When would the SISO system...'), stem_md = 'In the signal flow diagram given in the figure, $u_1$ and $u_2$ are possible inputs whereas $y_1$ and $y_2$ are possible outputs. When would the SISO system derived from this diagram be controllable and observable?
 
 ![Two integrators with outputs x1 and x2. Into the first integrator: 5 x1, −2 x2 and u1. Into the second integrator: 2 x1, 1 x2, u1 and u2. Outputs: y1 = x1 and y2 = x1 − x2](fig:q-gate2015-s1-q62)
-', solution_md = '**Idea used:** write the state equations from the figure. Then test each input for controllability ($|B\ \ AB| \ne 0$) and each output for observability ($C$ and $CA$ not in proportion).
+', solution_md = '**Answer: (B) When $u_2$ is the only input and $y_1$ is the only output.**
 
-1. $\dot x_1 = 5x_1 - 2x_2 + u_1$ and $\dot x_2 = 2x_1 + x_2 + u_1 + u_2$. So $A = \begin{bmatrix} 5 & -2 \\ 2 & 1 \end{bmatrix}$.
-2. **Input $u_1$:** $B = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$, $AB = \begin{bmatrix} 3 \\ 3 \end{bmatrix}$. In proportion, so **not** controllable.
-3. **Input $u_2$:** $B = \begin{bmatrix} 0 \\ 1 \end{bmatrix}$, $AB = \begin{bmatrix} -2 \\ 1 \end{bmatrix}$. Determinant $= 0 \times 1 - (-2) \times 1 = 2 \ne 0$: controllable.
-4. **Output $y_1$:** $C = [1\ \ 0]$, $CA = [5\ {-2}]$. Not in proportion: observable.
-5. **Output $y_2$:** $C = [1\ {-1}]$, $CA = [3\ {-3}]$. In proportion, so **not** observable.
-6. So we need $u_2$ and $y_1$.
+### The idea
+Test each input and each output once. If $AB$ is just a multiple of $B$, the push always goes in the same direction and the other is never reached.
 
-**Answer: (B).**
+### This question, step by step
+1. $A = \begin{bmatrix}5&-2\\2&1\end{bmatrix}$
+2. $u_1$: $B = (1,1)$, $AB = (3,3)$: multiple ✗
+3. $u_2$: $(0,1)\to(-2,1)$ ✓
+4. $y_2$: $(1,-1)\to(3,-3)$: multiple ✗
+5. $y_1$: $(1,0)\to(5,-2)$ ✓. Option **(B)**.
+
+### Why not the others
+**(A)**, **(C)** have $u_1$, **(D)** has $y_2$. The trap: $u_1$ goes into **both** integrators and so looks better.
+
+```remember
+**B an eigenvector of A → not controllable.** More arrows do not mean more control.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q62', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -75039,30 +76037,42 @@ Same input + added outputs = **parallel**. When unsure, put 1 for all blocks and
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The open loop poles of a third order unity feedback system are at 0, −1, −2. Let the frequency corresponding to the point where the root locus of the system...', 'The open loop poles of a third order unity feedback system are at 0, −1, −2. Let the frequency corresponding to the point where the root locus of the system transits to unstable region be K. Now suppose we introduce a zero in the open loop transfer function at
 −3, while keeping all the earlier open loop poles intact. Which one of the following is TRUE about the point where the root locus of the modified system transits to unstable region?
-', '**Idea used:** use the Routh condition for the modified system. For a third order system $s^3 + as^2 + bs + c$, stable when $ab > c$.
+', '**Answer: (D) Root locus of modified system never transits to unstable region.**
 
-1. Characteristic equation: $s(s + 1)(s + 2) + K(s + 3) = 0$.
-2. $s^3 + 3s^2 + (2 + K)s + 3K = 0$.
-3. Condition: $3(2 + K) > 3K$, or $6 > 0$. This is always true.
-4. So the system is stable for every positive gain, and the locus never crosses the imaginary axis.
+### The idea
+A zero on the left pulls the branches to the left. Is it enough? Ask Routh.
 
-**Another check:** two branches go to infinity (3 poles − 1 zero). They go along vertical lines at $\sigma = \dfrac{(0 - 1 - 2) - (-3)}{2} = 0$, the imaginary axis itself. The locus comes closer to it but does not cross.
+### This question, step by step
+1. $s^3+3s^2+(2+K)s+3K = 0$
+2. $3(2+K)>3K$: $6>0$: always true. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+**(A)**, **(B)** expect only a shifted crossing. The trap: here it vanishes altogether.
+**(C)** nothing changed: no.
+
+```remember
+**Asymptote now at $\dfrac{-3+3}{2} = 0$:** they come close to the axis, but never over it. A zero nearer than −3 is quite safe.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2015-s1-q65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The open loop poles of a third order unity feedback system are at 0, −1, −2. Let the frequency corresponding to the point where the root locus of the system...'), stem_md = 'The open loop poles of a third order unity feedback system are at 0, −1, −2. Let the frequency corresponding to the point where the root locus of the system transits to unstable region be K. Now suppose we introduce a zero in the open loop transfer function at
 −3, while keeping all the earlier open loop poles intact. Which one of the following is TRUE about the point where the root locus of the modified system transits to unstable region?
-', solution_md = '**Idea used:** use the Routh condition for the modified system. For a third order system $s^3 + as^2 + bs + c$, stable when $ab > c$.
+', solution_md = '**Answer: (D) Root locus of modified system never transits to unstable region.**
 
-1. Characteristic equation: $s(s + 1)(s + 2) + K(s + 3) = 0$.
-2. $s^3 + 3s^2 + (2 + K)s + 3K = 0$.
-3. Condition: $3(2 + K) > 3K$, or $6 > 0$. This is always true.
-4. So the system is stable for every positive gain, and the locus never crosses the imaginary axis.
+### The idea
+A zero on the left pulls the branches to the left. Is it enough? Ask Routh.
 
-**Another check:** two branches go to infinity (3 poles − 1 zero). They go along vertical lines at $\sigma = \dfrac{(0 - 1 - 2) - (-3)}{2} = 0$, the imaginary axis itself. The locus comes closer to it but does not cross.
+### This question, step by step
+1. $s^3+3s^2+(2+K)s+3K = 0$
+2. $3(2+K)>3K$: $6>0$: always true. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+**(A)**, **(B)** expect only a shifted crossing. The trap: here it vanishes altogether.
+**(C)** nothing changed: no.
+
+```remember
+**Asymptote now at $\dfrac{-3+3}{2} = 0$:** they come close to the axis, but never over it. A zero nearer than −3 is quite safe.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q65', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -76101,32 +77111,44 @@ First difference = now minus one step before: $Y = X-z^{-1}X$.
 is given by
 
 ![Grounded conducting sheets along the +x axis and the +y axis. The charge +Q is at distance d from each](fig:q-gate2015-s2-q46)
-', '**Idea used:** method of images. For a 90° corner there are three images: $-Q$ at $(-d, d)$, $-Q$ at $(d, -d)$ and $+Q$ at $(-d, -d)$.
+', '**Answer: (D) $\dfrac{1 - 2\sqrt2}{8\sqrt2}\hat i + \dfrac{1 - 2\sqrt2}{8\sqrt2}\hat j$.**
 
-1. First image: distance $2d$, pulls to the left: $-\dfrac{1}{4}\hat i$ (in units of $\dfrac{Q^2}{4\pi\varepsilon_0d^2}$).
-2. Second image: distance $2d$, pulls down: $-\dfrac{1}{4}\hat j$.
-3. Third image ($+Q$): distance $2\sqrt2\,d$, pushes away along the diagonal with $\dfrac{1}{8}$. Each component: $\dfrac{1}{8} \times \dfrac{1}{\sqrt2} = \dfrac{1}{8\sqrt2}$.
-4. x-part: $-\dfrac{1}{4} + \dfrac{1}{8\sqrt2} = \dfrac{-2\sqrt2 + 1}{8\sqrt2}$. The y-part is the same.
+### The idea
+Two mirrors in a corner: three images. Two with minus beside and below, and one with **plus** in the far corner (image of the image).
 
-**Trap:** (B) forgets the third image.
+### This question, step by step
+1. The two minus ones at $2d$: pull with $\dfrac14$ each
+2. The plus at $2\sqrt2d$: pushes with $\dfrac18$, each part $\dfrac1{8\sqrt2}$
+3. Per direction: $-\dfrac14+\dfrac{1}{8\sqrt2}$. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+**(B)** forgets the third image. The great trap. **(C)**, **(A)** no.
+
+```remember
+**Corner angle: number of images = $\dfrac{360}{\text{angle}}-1$:** 90° → 3. The net pull goes into the corner.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2015-s2-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Two semi-infinite conducting sheets are placed at right angles to each other as shown in the figure. A point charge of +Q is placed at a distance of $d$...'), stem_md = 'Two semi-infinite conducting sheets are placed at right angles to each other as shown in the figure. A point charge of +Q is placed at a distance of $d$ from both sheets. The net force on the charge is $\dfrac{Q^2}{4\pi\varepsilon_0}\dfrac{K}{d^2}$, where $K$
 is given by
 
 ![Grounded conducting sheets along the +x axis and the +y axis. The charge +Q is at distance d from each](fig:q-gate2015-s2-q46)
-', solution_md = '**Idea used:** method of images. For a 90° corner there are three images: $-Q$ at $(-d, d)$, $-Q$ at $(d, -d)$ and $+Q$ at $(-d, -d)$.
+', solution_md = '**Answer: (D) $\dfrac{1 - 2\sqrt2}{8\sqrt2}\hat i + \dfrac{1 - 2\sqrt2}{8\sqrt2}\hat j$.**
 
-1. First image: distance $2d$, pulls to the left: $-\dfrac{1}{4}\hat i$ (in units of $\dfrac{Q^2}{4\pi\varepsilon_0d^2}$).
-2. Second image: distance $2d$, pulls down: $-\dfrac{1}{4}\hat j$.
-3. Third image ($+Q$): distance $2\sqrt2\,d$, pushes away along the diagonal with $\dfrac{1}{8}$. Each component: $\dfrac{1}{8} \times \dfrac{1}{\sqrt2} = \dfrac{1}{8\sqrt2}$.
-4. x-part: $-\dfrac{1}{4} + \dfrac{1}{8\sqrt2} = \dfrac{-2\sqrt2 + 1}{8\sqrt2}$. The y-part is the same.
+### The idea
+Two mirrors in a corner: three images. Two with minus beside and below, and one with **plus** in the far corner (image of the image).
 
-**Trap:** (B) forgets the third image.
+### This question, step by step
+1. The two minus ones at $2d$: pull with $\dfrac14$ each
+2. The plus at $2\sqrt2d$: pushes with $\dfrac18$, each part $\dfrac1{8\sqrt2}$
+3. Per direction: $-\dfrac14+\dfrac{1}{8\sqrt2}$. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+**(B)** forgets the third image. The great trap. **(C)**, **(A)** no.
+
+```remember
+**Corner angle: number of images = $\dfrac{360}{\text{angle}}-1$:** 90° → 3. The net pull goes into the corner.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q46', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -77457,33 +78479,43 @@ For this discrete-time system, which one of the following statements is TRUE?
     VALUES (subj, tid, 'The unit step response of a system with the transfer function $G(s) = \dfrac{1 - 2s}{1 + s}$ is given by which one of the following waveforms?', 'The unit step response of a system with the transfer function $G(s) = \dfrac{1 - 2s}{1 + s}$ is given by which one of the following waveforms?
 
 ![Four step responses. A: starts at −2 and rises to 1. B: starts at 2 and falls to 1. C: starts at −0.75 and rises towards 2. D: starts a little above 0 and falls to −2](fig:q-gate2015-s2-q63)
-', '**Idea used:** check only the two ends of the curve. Start: $y(0^+) = \lim_{s \to \infty}G(s)$. End: $y(\infty) = G(0)$. (For a unit step the factor $s \times \frac{1}{s}$ is 1.)
+', '**Answer: (A) Waveform (A).**
 
-1. Start: $\dfrac{-2s}{s} = -2$.
-2. End: $\dfrac{1}{1} = 1$.
-3. Only (A) starts at −2 and ends at 1.
+### The idea
+Only the two ends count. At the start: $s\to\infty$. At the end: $s = 0$.
 
-**Full answer:** $y(t) = 1 - 3e^{-t}$.
+### This question, step by step
+1. Start: $\dfrac{-2s}{s} = -2$
+2. End: $\dfrac11 = 1$. Only **(A)**.
 
-**Remember:** a zero in the right half plane makes the response start in the wrong direction.
+### Why not the others
+- **(B)** starts at +2: forgets the minus. The great trap.
+- **(D)** exchanges start and end. **(C)** no.
 
-**Answer: (A).**
+```remember
+**Start = G(∞), end = G(0)** (unit step). Right zero: begins on the wrong side.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s2-q63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The unit step response of a system with the transfer function $G(s) = \dfrac{1 - 2s}{1 + s}$ is given by which one of the following waveforms?'), stem_md = 'The unit step response of a system with the transfer function $G(s) = \dfrac{1 - 2s}{1 + s}$ is given by which one of the following waveforms?
 
 ![Four step responses. A: starts at −2 and rises to 1. B: starts at 2 and falls to 1. C: starts at −0.75 and rises towards 2. D: starts a little above 0 and falls to −2](fig:q-gate2015-s2-q63)
-', solution_md = '**Idea used:** check only the two ends of the curve. Start: $y(0^+) = \lim_{s \to \infty}G(s)$. End: $y(\infty) = G(0)$. (For a unit step the factor $s \times \frac{1}{s}$ is 1.)
+', solution_md = '**Answer: (A) Waveform (A).**
 
-1. Start: $\dfrac{-2s}{s} = -2$.
-2. End: $\dfrac{1}{1} = 1$.
-3. Only (A) starts at −2 and ends at 1.
+### The idea
+Only the two ends count. At the start: $s\to\infty$. At the end: $s = 0$.
 
-**Full answer:** $y(t) = 1 - 3e^{-t}$.
+### This question, step by step
+1. Start: $\dfrac{-2s}{s} = -2$
+2. End: $\dfrac11 = 1$. Only **(A)**.
 
-**Remember:** a zero in the right half plane makes the response start in the wrong direction.
+### Why not the others
+- **(B)** starts at +2: forgets the minus. The great trap.
+- **(D)** exchanges start and end. **(C)** no.
 
-**Answer: (A).**
+```remember
+**Start = G(∞), end = G(0)** (unit step). Right zero: begins on the wrong side.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q63', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -77554,16 +78586,22 @@ For this discrete-time system, which one of the following statements is TRUE?
 $$G(s) = \frac{K}{s(s + 1)(s + 2)}$$
 
 For a unity feedback system, the breakaway point of the root loci on the real axis occurs at,
-', '**Idea used:** at a breakaway point $\dfrac{dK}{ds} = 0$, and the point must lie on the locus.
+', '**Answer: (A) −0.42.**
 
-1. $K = -(s^3 + 3s^2 + 2s)$.
-2. $\dfrac{dK}{ds} = 0$: $3s^2 + 6s + 2 = 0$.
-3. $s = \dfrac{-6 \pm \sqrt{36 - 24}}{6} = -1 \pm 0.577$. So −0.42 or −1.58.
-4. The locus on the real axis is between 0 and −1, and to the left of −2 (odd number of poles to the right). −0.42 is on it. −1.58 is not.
+### The idea
+Where two poles meet and part, $K$ is just at a maximum: derivative zero. But the point must also lie **on the locus**.
 
-**Without a calculator:** the breakaway point must be between 0 and −1, so only (A) is possible.
+### This question, step by step
+1. $3s^2+6s+2 = 0$: $-0.42$ and $-1.58$
+2. Locus: 0 to −1 and left of −2. Only −0.42 lies on it. Option **(A)**.
 
-**Answer: (A) −0.42.**
+### Why not the others
+- **(C)** takes both. The great trap.
+- **(B)** belongs to negative $K$. **(D)** no.
+
+```remember
+**Derivative gives candidates, the real axis chooses.** It lies a bit nearer to 0 than the middle (−0.5): pushed by the pole at −2.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s2-q64', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An open loop transfer function $G(s)$ of a system is $$G(s) = \frac{K}{s(s + 1)(s + 2)}$$ For a unity feedback system, the breakaway point of the root loci...'), stem_md = 'An open loop transfer function $G(s)$ of a system is
@@ -77571,16 +78609,22 @@ For a unity feedback system, the breakaway point of the root loci on the real ax
 $$G(s) = \frac{K}{s(s + 1)(s + 2)}$$
 
 For a unity feedback system, the breakaway point of the root loci on the real axis occurs at,
-', solution_md = '**Idea used:** at a breakaway point $\dfrac{dK}{ds} = 0$, and the point must lie on the locus.
+', solution_md = '**Answer: (A) −0.42.**
 
-1. $K = -(s^3 + 3s^2 + 2s)$.
-2. $\dfrac{dK}{ds} = 0$: $3s^2 + 6s + 2 = 0$.
-3. $s = \dfrac{-6 \pm \sqrt{36 - 24}}{6} = -1 \pm 0.577$. So −0.42 or −1.58.
-4. The locus on the real axis is between 0 and −1, and to the left of −2 (odd number of poles to the right). −0.42 is on it. −1.58 is not.
+### The idea
+Where two poles meet and part, $K$ is just at a maximum: derivative zero. But the point must also lie **on the locus**.
 
-**Without a calculator:** the breakaway point must be between 0 and −1, so only (A) is possible.
+### This question, step by step
+1. $3s^2+6s+2 = 0$: $-0.42$ and $-1.58$
+2. Locus: 0 to −1 and left of −2. Only −0.42 lies on it. Option **(A)**.
 
-**Answer: (A) −0.42.**
+### Why not the others
+- **(C)** takes both. The great trap.
+- **(B)** belongs to negative $K$. **(D)** no.
+
+```remember
+**Derivative gives candidates, the real axis chooses.** It lies a bit nearer to 0 than the middle (−0.5): pushed by the pole at −2.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q64', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -77612,16 +78656,22 @@ $dx_2/dt = -2x_1 + u$
 $y = 3x_1$
 
 the transfer function Y(s)/U(s) is given by
-', '**Idea used:** take the Laplace transform and remove $X_2$.
+', '**Answer: (A) $3(s + 1)/(s^2 - 2s + 2)$.**
 
-1. $sX_2 = -2X_1 + U$, so $X_2 = \dfrac{-2X_1 + U}{s}$.
-2. $(s - 2)X_1 = X_2 + U = \dfrac{-2X_1 + U}{s} + U$.
-3. Multiply by $s$: $(s^2 - 2s + 2)X_1 = (s + 1)U$.
-4. $\dfrac{Y}{U} = \dfrac{3(s + 1)}{s^2 - 2s + 2}$.
+### The idea
+Bottom: $s^2-$ trace $\cdot s+$ determinant. Top: from the equations.
 
-**Quick way:** the denominator is $s^2 - (\text{trace})s + (\text{determinant}) = s^2 - 2s + 2$. This leaves (A) and (D). For large $s$, $\dfrac{Y}{U} \to \dfrac{CB}{s} = \dfrac{3}{s}$. Only (A) fits.
+### This question, step by step
+1. Trace 2, determinant $0+2 = 2$: $s^2-2s+2$: B, C out
+2. $sX_2 = -2X_1+U$; $s(s-2)X_1 = -2X_1+U+sU$
+3. $X_1 = \dfrac{s+1}{s^2-2s+2}U$, times 3. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+**(D)** $2s+1$ above: the near trap. For large $s$: $sX_1\approx U$, so the first number must be 1.
+
+```remember
+**Top''s first number = C·B:** $3\cdot1 = 3$, not 6.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s2-q65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the system governed by the set of equations: $dx1/dt = 2x1 + x2 + u$ $dx2/dt = -2x1 + u$ $y = 3x1$ the transfer function Y(s)/U(s) is given by'), stem_md = 'For the system governed by the set of equations:
@@ -77633,16 +78683,22 @@ $dx_2/dt = -2x_1 + u$
 $y = 3x_1$
 
 the transfer function Y(s)/U(s) is given by
-', solution_md = '**Idea used:** take the Laplace transform and remove $X_2$.
+', solution_md = '**Answer: (A) $3(s + 1)/(s^2 - 2s + 2)$.**
 
-1. $sX_2 = -2X_1 + U$, so $X_2 = \dfrac{-2X_1 + U}{s}$.
-2. $(s - 2)X_1 = X_2 + U = \dfrac{-2X_1 + U}{s} + U$.
-3. Multiply by $s$: $(s^2 - 2s + 2)X_1 = (s + 1)U$.
-4. $\dfrac{Y}{U} = \dfrac{3(s + 1)}{s^2 - 2s + 2}$.
+### The idea
+Bottom: $s^2-$ trace $\cdot s+$ determinant. Top: from the equations.
 
-**Quick way:** the denominator is $s^2 - (\text{trace})s + (\text{determinant}) = s^2 - 2s + 2$. This leaves (A) and (D). For large $s$, $\dfrac{Y}{U} \to \dfrac{CB}{s} = \dfrac{3}{s}$. Only (A) fits.
+### This question, step by step
+1. Trace 2, determinant $0+2 = 2$: $s^2-2s+2$: B, C out
+2. $sX_2 = -2X_1+U$; $s(s-2)X_1 = -2X_1+U+sU$
+3. $X_1 = \dfrac{s+1}{s^2-2s+2}U$, times 3. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+**(D)** $2s+1$ above: the near trap. For large $s$: $sX_1\approx U$, so the first number must be 1.
+
+```remember
+**Top''s first number = C·B:** $3\cdot1 = 3$, not 6.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q65', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -78228,35 +79284,41 @@ current (then $I_B = 1$ mA and $\beta = 9$), or forgetting the 0.6 V drop (then 
     VALUES (subj, tid, 'A soft-iron toroid is concentric with a long straight conductor carrying a direct current $I$. If the relative permeability $\mur$ of soft-iron is 100, the...', 'A soft-iron toroid is concentric with a long straight conductor carrying a direct current $I$. If the relative permeability
 $\mu_r$ of soft-iron is 100, the ratio of the magnetic flux densities at two adjacent points located just inside and just outside
 the toroid, is _______.
-', '**Idea used:** around a long straight wire, $H$ goes round in circles with $H = \dfrac{I}{2\pi r}$ (Ampère''s law), whatever the
-material. Then $B = \mu H = \mu_0\mu_r H$.
+', '**Answer: (D) 100.**
 
-1. The toroid is concentric with the wire, so $H$ is along the iron''s surface (tangential). The tangential $H$ is the same just
-   inside and just outside (boundary condition, no surface current).
-2. Inside the iron: $B_{in} = \mu_0 \times 100 \times H$. Just outside (air): $B_{out} = \mu_0 \times 1 \times H$.
-3. Ratio $B_{in} / B_{out} = 100$.
+### The idea
+Round a wire $H = \dfrac{I}{2\pi r}$, no matter what stands there. Iron only multiplies: $B = \mu H$.
 
-**Without a calculator:** same $H$ on both sides of the boundary, so the flux densities differ only by $\mu_r$. Answer 100.
-(Option B is the ratio upside down.)
+### This question
+Same radius, same $H$: $B$ 100 times. Option **(D)**.
 
-**Answer: 100.**
+### Why not the others
+- **(A) 1**: that $B$ goes on unchanged holds for the part **upright** to the surface. Here it runs **along** it. The great trap.
+- **(B)** upside down. **(C)** no.
+
+```remember
+**Upright: B same. Along: H same.**
+```
 ', 'READY', 'NAT', 99, 101, 2, 'OFFICIAL_KEY', 'gate2016-s1-q14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A soft-iron toroid is concentric with a long straight conductor carrying a direct current $I$. If the relative permeability $\mur$ of soft-iron is 100, the...'), stem_md = 'A soft-iron toroid is concentric with a long straight conductor carrying a direct current $I$. If the relative permeability
 $\mu_r$ of soft-iron is 100, the ratio of the magnetic flux densities at two adjacent points located just inside and just outside
 the toroid, is _______.
-', solution_md = '**Idea used:** around a long straight wire, $H$ goes round in circles with $H = \dfrac{I}{2\pi r}$ (Ampère''s law), whatever the
-material. Then $B = \mu H = \mu_0\mu_r H$.
+', solution_md = '**Answer: (D) 100.**
 
-1. The toroid is concentric with the wire, so $H$ is along the iron''s surface (tangential). The tangential $H$ is the same just
-   inside and just outside (boundary condition, no surface current).
-2. Inside the iron: $B_{in} = \mu_0 \times 100 \times H$. Just outside (air): $B_{out} = \mu_0 \times 1 \times H$.
-3. Ratio $B_{in} / B_{out} = 100$.
+### The idea
+Round a wire $H = \dfrac{I}{2\pi r}$, no matter what stands there. Iron only multiplies: $B = \mu H$.
 
-**Without a calculator:** same $H$ on both sides of the boundary, so the flux densities differ only by $\mu_r$. Answer 100.
-(Option B is the ratio upside down.)
+### This question
+Same radius, same $H$: $B$ 100 times. Option **(D)**.
 
-**Answer: 100.**
+### Why not the others
+- **(A) 1**: that $B$ goes on unchanged holds for the part **upright** to the surface. Here it runs **along** it. The great trap.
+- **(B)** upside down. **(C)** no.
+
+```remember
+**Upright: B same. Along: H same.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 99, nat_max = 101, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q14', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -78842,21 +79904,23 @@ Outside DC, inside **AC**: frequency $\dfrac{PN}{120} = 20$ Hz here. The commuta
 ![Asymptotic Bode magnitude plot: rises at 20 dB/dec through 0 dB at 0.5 rad/s, flat at 12 dB, then falls at -40 dB/dec through 0 dB at 8 rad/s](fig:q-gate2016-s1-q30)
 
 Which one of the following transfer functions is best represented by the above Bode magnitude plot?
-', '**Idea used:** read the plot from left to right. Each change of slope is a corner; $-20$ dB/dec per pole, $+20$ per zero.
-A factor $(1 + s/\omega_c)$ has its corner at $\omega_c$, so $(1 + 0.5s)$ is a corner at 2 rad/s and $(1 + 0.25s)$ at 4 rad/s.
+', '**Answer: (A) $\dfrac{2s}{(1 + 0.5s)(1 + 0.25s)^2}$.**
 
-1. **Start at +20 dB/dec through 0 dB at $\omega = 0.5$:** a term $Ks$ with $|K \times 0.5| = 1$, so $K = 2$: the numerator is $2s$.
-2. **Where does it reach 12 dB?** $20\log_{10}(2\omega) = 12$ gives $2\omega \approx 4$, so $\omega \approx 2$. The slope becomes 0,
-   so one pole at 2 rad/s: $(1 + 0.5s)$.
-3. **Flat until the slope becomes $-40$:** that needs two more poles at the same corner. From 12 dB, falling 40 dB/dec, it reaches
-   0 dB at 8 rad/s; $40\log_{10}(8/\omega_c) = 12$ gives $8/\omega_c \approx 2$, so $\omega_c = 4$: $(1 + 0.25s)^2$.
-4. So $G(s) = \dfrac{2s}{(1 + 0.5s)(1 + 0.25s)^2}$.
+### The idea
+Starts rising: $s$ on top. Goes flat: one pole. Falls with −40: a **double** pole. And from the heights the corners.
 
-**Without a calculator:** 12 dB is "×4" (6 dB per doubling, two doublings), and 40 dB/dec is 12 dB per octave (per doubling).
-From 4 to 8 rad/s is one doubling: $12$ dB down. (C) and (D) have corners at 0.5 and 0.25 rad/s, far too low; (B) starts with
-$-20$ dB/dec (a pole at the origin), not $+20$.
+### This question, step by step
+1. 0 dB at 0.5: $Ks$ with $K = 2$
+2. 12 dB = 4: reached at ω = 2: pole $(1+0.5s)$
+3. From 12 dB down to 0 at 8 with −40: corner at 4: $(1+0.25s)^2$. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(D)** has $(1+2s)$: corner at 0.5. The great trap: corner = 1 ÷ number.
+- **(B)** starts falling. **(C)** ends at −20.
+
+```remember
+**−40 dB/dec: 12 dB is one doubling** (4 → 8). −20: 6 dB per doubling.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s1-q30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider the following asymptotic Bode magnitude plot ($\omega$ is in rad/s). Which one of the following transfer functions is best represented by the above...'), stem_md = 'Consider the following asymptotic Bode magnitude plot ($\omega$ is in rad/s).
@@ -78864,21 +79928,23 @@ $-20$ dB/dec (a pole at the origin), not $+20$.
 ![Asymptotic Bode magnitude plot: rises at 20 dB/dec through 0 dB at 0.5 rad/s, flat at 12 dB, then falls at -40 dB/dec through 0 dB at 8 rad/s](fig:q-gate2016-s1-q30)
 
 Which one of the following transfer functions is best represented by the above Bode magnitude plot?
-', solution_md = '**Idea used:** read the plot from left to right. Each change of slope is a corner; $-20$ dB/dec per pole, $+20$ per zero.
-A factor $(1 + s/\omega_c)$ has its corner at $\omega_c$, so $(1 + 0.5s)$ is a corner at 2 rad/s and $(1 + 0.25s)$ at 4 rad/s.
+', solution_md = '**Answer: (A) $\dfrac{2s}{(1 + 0.5s)(1 + 0.25s)^2}$.**
 
-1. **Start at +20 dB/dec through 0 dB at $\omega = 0.5$:** a term $Ks$ with $|K \times 0.5| = 1$, so $K = 2$: the numerator is $2s$.
-2. **Where does it reach 12 dB?** $20\log_{10}(2\omega) = 12$ gives $2\omega \approx 4$, so $\omega \approx 2$. The slope becomes 0,
-   so one pole at 2 rad/s: $(1 + 0.5s)$.
-3. **Flat until the slope becomes $-40$:** that needs two more poles at the same corner. From 12 dB, falling 40 dB/dec, it reaches
-   0 dB at 8 rad/s; $40\log_{10}(8/\omega_c) = 12$ gives $8/\omega_c \approx 2$, so $\omega_c = 4$: $(1 + 0.25s)^2$.
-4. So $G(s) = \dfrac{2s}{(1 + 0.5s)(1 + 0.25s)^2}$.
+### The idea
+Starts rising: $s$ on top. Goes flat: one pole. Falls with −40: a **double** pole. And from the heights the corners.
 
-**Without a calculator:** 12 dB is "×4" (6 dB per doubling, two doublings), and 40 dB/dec is 12 dB per octave (per doubling).
-From 4 to 8 rad/s is one doubling: $12$ dB down. (C) and (D) have corners at 0.5 and 0.25 rad/s, far too low; (B) starts with
-$-20$ dB/dec (a pole at the origin), not $+20$.
+### This question, step by step
+1. 0 dB at 0.5: $Ks$ with $K = 2$
+2. 12 dB = 4: reached at ω = 2: pole $(1+0.5s)$
+3. From 12 dB down to 0 at 8 with −40: corner at 4: $(1+0.25s)^2$. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(D)** has $(1+2s)$: corner at 0.5. The great trap: corner = 1 ÷ number.
+- **(B)** starts falling. **(C)** ends at −20.
+
+```remember
+**−40 dB/dec: 12 dB is one doubling** (4 → 8). −20: 6 dB per doubling.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q30', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -78924,32 +79990,42 @@ $-20$ dB/dec (a pole at the origin), not $+20$.
 $$\dot{\mathbf{x}}(t) = \begin{bmatrix} 1 & 0 \\ 0 & 2 \end{bmatrix}\mathbf{x}(t),\quad y(t) = \mathbf{c}^{\mathrm T}\mathbf{x}(t),\quad
 \mathbf{c} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}\ \text{and}\ \mathbf{x}(0) = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$$
 The value of $y(t)$ for $t = \log_e 2$ is __________.
-', '**Idea used:** the matrix is diagonal, so each state moves on its own: $\dot{x}_1 = x_1$ and $\dot{x}_2 = 2x_2$.
+', '**Answer: (C) 6.**
 
-1. $x_1(t) = x_1(0)\,e^{t} = e^{t}$.
-2. $x_2(t) = x_2(0)\,e^{2t} = e^{2t}$.
-3. $y = x_1 + x_2 = e^{t} + e^{2t}$.
-4. At $t = \ln 2$: $e^{\ln 2} = 2$ and $e^{2\ln 2} = (e^{\ln 2})^2 = 4$. So $y = 2 + 4 = 6$.
+### The idea
+Diagonal: each state grows for itself: $e^t$ and $e^{2t}$.
 
-**Without a calculator:** $e^{\ln 2} = 2$ is the whole trick. Option A ($2 + 1$) and option B ($2 \times 2$) are the usual slips.
+### This question
+At $t = \ln2$: $2+4 = 6$. Option **(C)**.
 
-**Answer: 6.**
+### Why not the others
+- **(B) 4** only the second, or $2+2$. The great trap: $e^{2\ln2} = 2^2$.
+- **(A)**, **(D)** no.
+
+```remember
+$e^{\ln2} = 2$. **ln 2 is chosen so that no calculator is needed.**
+```
 ', 'READY', 'NAT', 5.9, 6.1, 1, 'OFFICIAL_KEY', 'gate2016-s1-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider the following state-space representation of a linear time-invariant system. $$\dot{\mathbf{x}}(t) = \begin{bmatrix} 1 & 0 \\ 0 & 2...'), stem_md = 'Consider the following state-space representation of a linear time-invariant system.
 $$\dot{\mathbf{x}}(t) = \begin{bmatrix} 1 & 0 \\ 0 & 2 \end{bmatrix}\mathbf{x}(t),\quad y(t) = \mathbf{c}^{\mathrm T}\mathbf{x}(t),\quad
 \mathbf{c} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}\ \text{and}\ \mathbf{x}(0) = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$$
 The value of $y(t)$ for $t = \log_e 2$ is __________.
-', solution_md = '**Idea used:** the matrix is diagonal, so each state moves on its own: $\dot{x}_1 = x_1$ and $\dot{x}_2 = 2x_2$.
+', solution_md = '**Answer: (C) 6.**
 
-1. $x_1(t) = x_1(0)\,e^{t} = e^{t}$.
-2. $x_2(t) = x_2(0)\,e^{2t} = e^{2t}$.
-3. $y = x_1 + x_2 = e^{t} + e^{2t}$.
-4. At $t = \ln 2$: $e^{\ln 2} = 2$ and $e^{2\ln 2} = (e^{\ln 2})^2 = 4$. So $y = 2 + 4 = 6$.
+### The idea
+Diagonal: each state grows for itself: $e^t$ and $e^{2t}$.
 
-**Without a calculator:** $e^{\ln 2} = 2$ is the whole trick. Option A ($2 + 1$) and option B ($2 \times 2$) are the usual slips.
+### This question
+At $t = \ln2$: $2+4 = 6$. Option **(C)**.
 
-**Answer: 6.**
+### Why not the others
+- **(B) 4** only the second, or $2+2$. The great trap: $e^{2\ln2} = 2^2$.
+- **(A)**, **(D)** no.
+
+```remember
+$e^{\ln2} = 2$. **ln 2 is chosen so that no calculator is needed.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 5.9, nat_max = 6.1, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q31', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -78974,56 +80050,44 @@ The value of $y(t)$ for $t = \log_e 2$ is __________.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Loop transfer function of a feedback system is $G(s)H(s) = \dfrac{s + 3}{s^2(s - 3)}$. Take the Nyquist contour in the clockwise direction. Then, the...', 'Loop transfer function of a feedback system is $G(s)H(s) = \dfrac{s + 3}{s^2(s - 3)}$. Take the Nyquist contour in the clockwise
 direction. Then, the Nyquist plot of $G(s)H(s)$ encircles $-1 + j0$
-', '**Idea used (Nyquist criterion):** with a clockwise contour, $N = Z - P$, where
-$N$ = clockwise encirclements of $-1$, $P$ = open-loop poles in the right half plane, $Z$ = closed-loop poles in the right half plane.
-$Z$ can be found from the characteristic equation without drawing the plot.
+', '**Answer: (A) once in clockwise direction.**
 
-1. **P:** the open-loop pole at $s = +3$ is in the right half plane; the two poles at the origin are on the contour (indented around),
-   not inside. So $P = 1$.
-2. **Characteristic equation:** $1 + GH = 0$ gives $s^2(s - 3) + (s + 3) = 0$, i.e. $s^3 - 3s^2 + s + 3 = 0$.
-3. **Routh table:**
+### The idea
+Do not draw. Count: clockwise turns = closed poles on the right − open poles on the right.
 
-   | | | |
-   |---|---|---|
-   | $s^3$ | 1 | 1 |
-   | $s^2$ | $-3$ | 3 |
-   | $s^1$ | $\dfrac{(-3)(1) - (1)(3)}{-3} = 2$ | |
-   | $s^0$ | 3 | |
+### This question, step by step
+1. Open: one ($s = 3$)
+2. Closed: $s^3-3s^2+s+3 = 0$. Routh: $1, -3, 2, 3$: two changes: 2
+3. $N = 2-1 = 1$. Option **(A)**.
 
-   First column: $1, -3, 2, 3$. Two sign changes, so $Z = 2$.
-4. $N = Z - P = 2 - 1 = 1$: **one clockwise** encirclement.
+### Why not the others
+- **(B)** forgets to take off the open pole. The great trap.
+- **(C)** would be stable. **(D)** no.
 
-**Without a calculator:** a negative coefficient ($-3s^2$) already tells you the closed loop is unstable ($Z \ge 1$), so the
-plot cannot encircle anticlockwise enough to cancel $P$; the Routh table gives the exact count.
-
-**Answer: (A).**
+```remember
+$N = Z-P$. **Routh for Z, a look for P.** Quicker than any sketch.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2016-s1-q32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Loop transfer function of a feedback system is $G(s)H(s) = \dfrac{s + 3}{s^2(s - 3)}$. Take the Nyquist contour in the clockwise direction. Then, the...'), stem_md = 'Loop transfer function of a feedback system is $G(s)H(s) = \dfrac{s + 3}{s^2(s - 3)}$. Take the Nyquist contour in the clockwise
 direction. Then, the Nyquist plot of $G(s)H(s)$ encircles $-1 + j0$
-', solution_md = '**Idea used (Nyquist criterion):** with a clockwise contour, $N = Z - P$, where
-$N$ = clockwise encirclements of $-1$, $P$ = open-loop poles in the right half plane, $Z$ = closed-loop poles in the right half plane.
-$Z$ can be found from the characteristic equation without drawing the plot.
+', solution_md = '**Answer: (A) once in clockwise direction.**
 
-1. **P:** the open-loop pole at $s = +3$ is in the right half plane; the two poles at the origin are on the contour (indented around),
-   not inside. So $P = 1$.
-2. **Characteristic equation:** $1 + GH = 0$ gives $s^2(s - 3) + (s + 3) = 0$, i.e. $s^3 - 3s^2 + s + 3 = 0$.
-3. **Routh table:**
+### The idea
+Do not draw. Count: clockwise turns = closed poles on the right − open poles on the right.
 
-   | | | |
-   |---|---|---|
-   | $s^3$ | 1 | 1 |
-   | $s^2$ | $-3$ | 3 |
-   | $s^1$ | $\dfrac{(-3)(1) - (1)(3)}{-3} = 2$ | |
-   | $s^0$ | 3 | |
+### This question, step by step
+1. Open: one ($s = 3$)
+2. Closed: $s^3-3s^2+s+3 = 0$. Routh: $1, -3, 2, 3$: two changes: 2
+3. $N = 2-1 = 1$. Option **(A)**.
 
-   First column: $1, -3, 2, 3$. Two sign changes, so $Z = 2$.
-4. $N = Z - P = 2 - 1 = 1$: **one clockwise** encirclement.
+### Why not the others
+- **(B)** forgets to take off the open pole. The great trap.
+- **(C)** would be stable. **(D)** no.
 
-**Without a calculator:** a negative coefficient ($-3s^2$) already tells you the closed loop is unstable ($Z \ge 1$), so the
-plot cannot encircle anticlockwise enough to cancel $P$; the Routh table gives the exact count.
-
-**Answer: (A).**
+```remember
+$N = Z-P$. **Routh for Z, a look for P.** Quicker than any sketch.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q32', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -79049,41 +80113,45 @@ plot cannot encircle anticlockwise enough to cancel $P$; the Routh table gives t
     VALUES (subj, tid, 'Given the following polynomial equation $$s^3 + 5.5\,s^2 + 8.5\,s + 3 = 0,$$ the number of roots of the polynomial, which have real parts strictly less than...', 'Given the following polynomial equation
 $$s^3 + 5.5\,s^2 + 8.5\,s + 3 = 0,$$
 the number of roots of the polynomial, which have real parts strictly less than $-1$, is ________ .
-', '**Idea used:** shift the axis. Put $s = z - 1$; a root with real part less than $-1$ in $s$ is a root with negative real part in $z$.
-Then count with Routh. (Here the roots can also be found directly.)
+', '**Answer: (C) 2.**
 
-**Direct way:**
-1. Try $s = -0.5$: $-0.125 + 5.5(0.25) - 8.5(0.5) + 3 = -0.125 + 1.375 - 4.25 + 3 = 0$. So $(s + 0.5)$ is a factor.
-2. Divide: $s^3 + 5.5s^2 + 8.5s + 3 = (s + 0.5)(s^2 + 5s + 6) = (s + 0.5)(s + 2)(s + 3)$.
-3. Roots: $-0.5,\ -2,\ -3$. Real part less than $-1$: $-2$ and $-3$. **Two** roots.
+### The idea
+*Less than −1*, not *less than 0*. Here the roots can simply be guessed.
 
-**Shift-and-Routh way:** with $s = z - 1$ the equation becomes $z^3 + 2.5z^2 + 0.5z - 1 = 0$. The first column of the Routh table ($1,\ 2.5,\ 0.9,\ -1$)
-changes sign once, so one root has $z > 0$ (that is $s > -1$) and the other **two** have $s < -1$.
+### This question, step by step
+1. Try $-0.5$: $-0.125+1.375-4.25+3 = 0$ ✓
+2. Rest: $s^2+5s+6 = (s+2)(s+3)$
+3. Left of −1: −2 and −3. Option **(C)**.
 
-**Without a calculator:** the numbers 5.5, 8.5, 3 suggest a half: try $s = -\tfrac12$. Once it works, the quadratic
-$s^2 + 5s + 6$ factors at sight.
+### Why not the others
+- **(D) 3** counts all left of 0. The great trap.
+- **(A)**, **(B)** no.
 
-**Answer: 2.**
+```remember
+**Cannot guess? Shift the axis:** put $s = z-1$ and use Routh on $z$.
+```
 ', 'READY', 'NAT', 2, 2, 2, 'OFFICIAL_KEY', 'gate2016-s1-q33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Given the following polynomial equation $$s^3 + 5.5\,s^2 + 8.5\,s + 3 = 0,$$ the number of roots of the polynomial, which have real parts strictly less than...'), stem_md = 'Given the following polynomial equation
 $$s^3 + 5.5\,s^2 + 8.5\,s + 3 = 0,$$
 the number of roots of the polynomial, which have real parts strictly less than $-1$, is ________ .
-', solution_md = '**Idea used:** shift the axis. Put $s = z - 1$; a root with real part less than $-1$ in $s$ is a root with negative real part in $z$.
-Then count with Routh. (Here the roots can also be found directly.)
+', solution_md = '**Answer: (C) 2.**
 
-**Direct way:**
-1. Try $s = -0.5$: $-0.125 + 5.5(0.25) - 8.5(0.5) + 3 = -0.125 + 1.375 - 4.25 + 3 = 0$. So $(s + 0.5)$ is a factor.
-2. Divide: $s^3 + 5.5s^2 + 8.5s + 3 = (s + 0.5)(s^2 + 5s + 6) = (s + 0.5)(s + 2)(s + 3)$.
-3. Roots: $-0.5,\ -2,\ -3$. Real part less than $-1$: $-2$ and $-3$. **Two** roots.
+### The idea
+*Less than −1*, not *less than 0*. Here the roots can simply be guessed.
 
-**Shift-and-Routh way:** with $s = z - 1$ the equation becomes $z^3 + 2.5z^2 + 0.5z - 1 = 0$. The first column of the Routh table ($1,\ 2.5,\ 0.9,\ -1$)
-changes sign once, so one root has $z > 0$ (that is $s > -1$) and the other **two** have $s < -1$.
+### This question, step by step
+1. Try $-0.5$: $-0.125+1.375-4.25+3 = 0$ ✓
+2. Rest: $s^2+5s+6 = (s+2)(s+3)$
+3. Left of −1: −2 and −3. Option **(C)**.
 
-**Without a calculator:** the numbers 5.5, 8.5, 3 suggest a half: try $s = -\tfrac12$. Once it works, the quadratic
-$s^2 + 5s + 6$ factors at sight.
+### Why not the others
+- **(D) 3** counts all left of 0. The great trap.
+- **(A)**, **(B)** no.
 
-**Answer: 2.**
+```remember
+**Cannot guess? Shift the axis:** put $s = z-1$ and use Routh on $z$.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 2, nat_max = 2, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q33', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -81422,34 +82490,42 @@ Then $400^2 / 400 = 400$ MW.
 4 kV/cm, the electric field in the region B, in kV/cm, is
 
 ![Two parallel plates 2 cm apart; the space between them is split side by side into region A (relative permittivity 1) and region B (relative permittivity 4)](fig:q-gate2016-s2-q16)
-', '**Idea used:** here the two dielectrics sit **side by side**, both touching both plates. So both see the same voltage across the
-same gap, and $E = V/d$ is the same in both.
+', '**Answer: (C) 4.**
 
-1. Voltage across A = voltage across B = $V$ (both are connected plate to plate).
-2. Gap is 2 cm for both, so $E_A = E_B = V/d$.
-3. $E_B = E_A = 4$ kV/cm.
+### The idea
+Look at how they lie: **side by side**. Both touch both plates: same voltage, same gap, so the same field.
 
-**Without a calculator:** no working needed. The permittivity changes $D = \varepsilon E$ (so $D$ in B is 4 times bigger), not $E$.
-Option A (1) is the slip of using the "layers one above the other" rule, where $D$ is equal and $E$ divides by $\varepsilon_r$.
+### This question
+$E_B = E_A = 4$ kV/cm. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A) 1** divides by 4: that would be layers one on the other. The great trap.
+- **(D)** multiplies. **(B)** no.
+
+```remember
+**Side by side: E same. One on the other: D same.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2016-s2-q16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A parallel plate capacitor filled with two dielectrics is shown in the figure below. If the electric field in the region A is 4 kV/cm, the electric field in...'), stem_md = 'A parallel plate capacitor filled with two dielectrics is shown in the figure below. If the electric field in the region A is
 4 kV/cm, the electric field in the region B, in kV/cm, is
 
 ![Two parallel plates 2 cm apart; the space between them is split side by side into region A (relative permittivity 1) and region B (relative permittivity 4)](fig:q-gate2016-s2-q16)
-', solution_md = '**Idea used:** here the two dielectrics sit **side by side**, both touching both plates. So both see the same voltage across the
-same gap, and $E = V/d$ is the same in both.
+', solution_md = '**Answer: (C) 4.**
 
-1. Voltage across A = voltage across B = $V$ (both are connected plate to plate).
-2. Gap is 2 cm for both, so $E_A = E_B = V/d$.
-3. $E_B = E_A = 4$ kV/cm.
+### The idea
+Look at how they lie: **side by side**. Both touch both plates: same voltage, same gap, so the same field.
 
-**Without a calculator:** no working needed. The permittivity changes $D = \varepsilon E$ (so $D$ in B is 4 times bigger), not $E$.
-Option A (1) is the slip of using the "layers one above the other" rule, where $D$ is equal and $E$ divides by $\varepsilon_r$.
+### This question
+$E_B = E_A = 4$ kV/cm. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A) 1** divides by 4: that would be layers one on the other. The great trap.
+- **(D)** multiplies. **(B)** no.
+
+```remember
+**Side by side: E same. One on the other: D same.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q16', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -81543,16 +82619,21 @@ ratio turned upside down; option C (25) squares it.
 $$H(s) = \frac{1}{s + 1}$$
 
 If the input is $\cos(t)$ and the steady state output is $A\cos(t + \alpha)$, then the value of $A$ is _________.
-', '**Idea used:** for a sinusoid input of frequency $\omega$, the steady-state output amplitude is input amplitude $\times |H(j\omega)|$.
+', '**Answer: (A) 0.707.**
 
-1. Here $\omega = 1$ rad/s, so put $s = j1$: $H(j1) = \dfrac{1}{1 + j}$.
-2. $|H(j1)| = \dfrac{1}{\sqrt{1^2 + 1^2}} = \dfrac{1}{\sqrt 2}$.
-3. $A = 1 \times \dfrac{1}{\sqrt 2} \approx 0.707$. (The phase is $\alpha = -45°$.)
+### The idea
+A steady sine comes out with the size times $|H(j\omega)|$. Here $\omega = 1$, just the corner.
 
-**Without a calculator:** $1/\sqrt 2 = \sqrt 2 / 2 \approx 1.414 / 2 = 0.707$. At $\omega = 1$ this system is exactly at its corner
-frequency, the familiar "3 dB down" point. Option C (0.5) forgets the square root.
+### This question
+$\dfrac{1}{|1+j|} = \dfrac{1}{\sqrt2}$. Option **(A)**.
 
-**Answer: 0.707.**
+### Why not the others
+- **(C) ½** adds 1 + 1 straight. The great trap.
+- **(D)** upside down. **(B)** at DC.
+
+```remember
+**At the corner: 0.707, −3 dB, −45°.** So α = −45°.
+```
 ', 'READY', 'NAT', 0.69, 0.72, 1, 'OFFICIAL_KEY', 'gate2016-s2-q18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider a linear time-invariant system with transfer function $$H(s) = \frac{1}{s + 1}$$ If the input is $\cos(t)$ and the steady state output is $A\cos(t...'), stem_md = 'Consider a linear time-invariant system with transfer function
@@ -81560,16 +82641,21 @@ frequency, the familiar "3 dB down" point. Option C (0.5) forgets the square roo
 $$H(s) = \frac{1}{s + 1}$$
 
 If the input is $\cos(t)$ and the steady state output is $A\cos(t + \alpha)$, then the value of $A$ is _________.
-', solution_md = '**Idea used:** for a sinusoid input of frequency $\omega$, the steady-state output amplitude is input amplitude $\times |H(j\omega)|$.
+', solution_md = '**Answer: (A) 0.707.**
 
-1. Here $\omega = 1$ rad/s, so put $s = j1$: $H(j1) = \dfrac{1}{1 + j}$.
-2. $|H(j1)| = \dfrac{1}{\sqrt{1^2 + 1^2}} = \dfrac{1}{\sqrt 2}$.
-3. $A = 1 \times \dfrac{1}{\sqrt 2} \approx 0.707$. (The phase is $\alpha = -45°$.)
+### The idea
+A steady sine comes out with the size times $|H(j\omega)|$. Here $\omega = 1$, just the corner.
 
-**Without a calculator:** $1/\sqrt 2 = \sqrt 2 / 2 \approx 1.414 / 2 = 0.707$. At $\omega = 1$ this system is exactly at its corner
-frequency, the familiar "3 dB down" point. Option C (0.5) forgets the square root.
+### This question
+$\dfrac{1}{|1+j|} = \dfrac{1}{\sqrt2}$. Option **(A)**.
 
-**Answer: 0.707.**
+### Why not the others
+- **(C) ½** adds 1 + 1 straight. The great trap.
+- **(D)** upside down. **(B)** at DC.
+
+```remember
+**At the corner: 0.707, −3 dB, −45°.** So α = −45°.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.69, nat_max = 0.72, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q18', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -81711,37 +82797,43 @@ Option D (12) subtracts instead of adding; options B and C pick one side only.
     VALUES (subj, tid, 'For the network shown in the figure below, the frequency (in rad/s) at which the maximum phase lag occurs is, .', 'For the network shown in the figure below, the frequency (in rad/s) at which the maximum phase lag occurs is, ___________.
 
 ![Lag network: input vin, a 9 ohm resistor in series, then a shunt branch of 1 ohm in series with 1 F across the output vo](fig:q-gate2016-s2-q21)
-', '**Idea used:** this is a lag network. For $\dfrac{1 + sT}{1 + s\beta T}$ the largest phase lag comes at the
-**geometric mean** of the two corner frequencies: $\omega_m = \dfrac{1}{T\sqrt{\beta}}$.
+', '**Answer: (A) 0.316.**
 
-1. Voltage divider: $\dfrac{V_o}{V_{in}} = \dfrac{1 + \frac{1}{s}}{9 + 1 + \frac{1}{s}} = \dfrac{1 + s}{1 + 10s}$.
-2. So $T = 1$ s and $\beta = 10$. Corners at $\omega = 1$ (zero) and $\omega = 0.1$ (pole).
-3. $\omega_m = \sqrt{1 \times 0.1} = \dfrac{1}{\sqrt{10}} \approx 0.316$ rad/s.
+### The idea
+A lag network: 9 Ω in front, 1 Ω with 1 F behind. Two corners; the largest lag lies at their geometric mean.
 
-**Check:** phase $= \tan^{-1}\omega - \tan^{-1}10\omega$. At $\omega = 0.316$: $17.5° - 72.5° = -55°$, the largest lag.
+### This question, step by step
+1. $\dfrac{1+s}{1+10s}$: corners 1 and 0.1
+2. $\sqrt{0.1} = 0.316$. Option **(A)**.
 
-**Without a calculator:** $\sqrt{10} \approx 3.16$, so $1/3.16 \approx 0.316$. Slips: picking one corner (1 or 0.1) instead
-of their geometric mean, or $\sqrt{10}$ itself (3.16).
+### Why not the others
+- **(B)**, **(C)** the corners themselves. The great trap.
+- **(D) 3.16** upside down.
 
-**Answer: 0.316 rad/s.**
+```remember
+**Below stand all resistors in the way (9 + 1), above only the lower one.**
+```
 ', 'READY', 'NAT', 0.3, 0.33, 2, 'OFFICIAL_KEY', 'gate2016-s2-q21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the network shown in the figure below, the frequency (in rad/s) at which the maximum phase lag occurs is, .'), stem_md = 'For the network shown in the figure below, the frequency (in rad/s) at which the maximum phase lag occurs is, ___________.
 
 ![Lag network: input vin, a 9 ohm resistor in series, then a shunt branch of 1 ohm in series with 1 F across the output vo](fig:q-gate2016-s2-q21)
-', solution_md = '**Idea used:** this is a lag network. For $\dfrac{1 + sT}{1 + s\beta T}$ the largest phase lag comes at the
-**geometric mean** of the two corner frequencies: $\omega_m = \dfrac{1}{T\sqrt{\beta}}$.
+', solution_md = '**Answer: (A) 0.316.**
 
-1. Voltage divider: $\dfrac{V_o}{V_{in}} = \dfrac{1 + \frac{1}{s}}{9 + 1 + \frac{1}{s}} = \dfrac{1 + s}{1 + 10s}$.
-2. So $T = 1$ s and $\beta = 10$. Corners at $\omega = 1$ (zero) and $\omega = 0.1$ (pole).
-3. $\omega_m = \sqrt{1 \times 0.1} = \dfrac{1}{\sqrt{10}} \approx 0.316$ rad/s.
+### The idea
+A lag network: 9 Ω in front, 1 Ω with 1 F behind. Two corners; the largest lag lies at their geometric mean.
 
-**Check:** phase $= \tan^{-1}\omega - \tan^{-1}10\omega$. At $\omega = 0.316$: $17.5° - 72.5° = -55°$, the largest lag.
+### This question, step by step
+1. $\dfrac{1+s}{1+10s}$: corners 1 and 0.1
+2. $\sqrt{0.1} = 0.316$. Option **(A)**.
 
-**Without a calculator:** $\sqrt{10} \approx 3.16$, so $1/3.16 \approx 0.316$. Slips: picking one corner (1 or 0.1) instead
-of their geometric mean, or $\sqrt{10}$ itself (3.16).
+### Why not the others
+- **(B)**, **(C)** the corners themselves. The great trap.
+- **(D) 3.16** upside down.
 
-**Answer: 0.316 rad/s.**
+```remember
+**Below stand all resistors in the way (9 + 1), above only the lower one.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.3, nat_max = 0.33, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q21', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -82483,19 +83575,22 @@ Slips: 1.60 treats line 2 as simply switched off ($X = 0.8$); 1.14 is the faulte
 $$G(s) = \frac{K(s + 1)}{s(1 + Ts)(1 + 2s)}, \qquad K > 0,\ T > 0.$$
 
 The closed loop system will be stable if,
-', '**Idea used:** for a cubic $a_3s^3 + a_2s^2 + a_1s + a_0$, Routh says it is stable when all coefficients are positive and
-$a_2 a_1 > a_3 a_0$.
+', '**Answer: (C) $0 < K < \dfrac{T + 2}{T - 2}$.**
 
-1. $1 + G(s) = 0$: $s(1 + Ts)(1 + 2s) + K(s + 1) = 0$.
-2. Expand: $2Ts^3 + (T + 2)s^2 + (1 + K)s + K = 0$.
-3. Condition: $(T + 2)(1 + K) > 2T \cdot K$.
-4. $T + 2 + TK + 2K > 2TK$, so $T + 2 > K(T - 2)$.
-5. For $T > 2$: $K < \dfrac{T + 2}{T - 2}$. (For $T \le 2$ it is stable for every $K > 0$.)
+### The idea
+Again the cubic rule; now with letters.
 
-**Without a calculator:** "middle two beat outer two": $(T+2)(1+K) > 2TK$. Option B has an extra factor 4 that comes from a
-wrong expansion.
+### This question, step by step
+1. $2Ts^3+(T+2)s^2+(1+K)s+K = 0$
+2. $(T+2)(1+K)>2TK$
+3. $T+2>K(2T-T-2) = K(T-2)$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(B)** a stray 4. **(A)**, **(D)** solved for $T$ with stray factors: right would be $\dfrac{2(K+1)}{K-1}$. The traps.
+
+```remember
+**First coefficient not 1: outer product = first × last.** (For $T\le2$ every $K>0$ is fine.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s2-q39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The open loop transfer function of a unity feedback control system is given by $$G(s) = \frac{K(s + 1)}{s(1 + Ts)(1 + 2s)}, \qquad K 0,\ T 0.$$ The closed...'), stem_md = 'The open loop transfer function of a unity feedback control system is given by
@@ -82503,19 +83598,22 @@ wrong expansion.
 $$G(s) = \frac{K(s + 1)}{s(1 + Ts)(1 + 2s)}, \qquad K > 0,\ T > 0.$$
 
 The closed loop system will be stable if,
-', solution_md = '**Idea used:** for a cubic $a_3s^3 + a_2s^2 + a_1s + a_0$, Routh says it is stable when all coefficients are positive and
-$a_2 a_1 > a_3 a_0$.
+', solution_md = '**Answer: (C) $0 < K < \dfrac{T + 2}{T - 2}$.**
 
-1. $1 + G(s) = 0$: $s(1 + Ts)(1 + 2s) + K(s + 1) = 0$.
-2. Expand: $2Ts^3 + (T + 2)s^2 + (1 + K)s + K = 0$.
-3. Condition: $(T + 2)(1 + K) > 2T \cdot K$.
-4. $T + 2 + TK + 2K > 2TK$, so $T + 2 > K(T - 2)$.
-5. For $T > 2$: $K < \dfrac{T + 2}{T - 2}$. (For $T \le 2$ it is stable for every $K > 0$.)
+### The idea
+Again the cubic rule; now with letters.
 
-**Without a calculator:** "middle two beat outer two": $(T+2)(1+K) > 2TK$. Option B has an extra factor 4 that comes from a
-wrong expansion.
+### This question, step by step
+1. $2Ts^3+(T+2)s^2+(1+K)s+K = 0$
+2. $(T+2)(1+K)>2TK$
+3. $T+2>K(2T-T-2) = K(T-2)$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(B)** a stray 4. **(A)**, **(D)** solved for $T$ with stray factors: right would be $\dfrac{2(K+1)}{K-1}$. The traps.
+
+```remember
+**First coefficient not 1: outer product = first × last.** (For $T\le2$ every $K>0$ is fine.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q39', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -83123,15 +84221,22 @@ a) the damping ratio $\zeta = 0.5$ and undamped natural frequency $\omega_n = 10
 b) the steady state value of the output, to a unit step input, is 1.02.
 
 The transfer function of the system is
-', '**Idea used:** standard form $G(s) = \dfrac{K\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}$. The step response settles at
-$G(0) = K$.
+', '**Answer: (B) $\dfrac{102}{s^2 + 10s + 100}$.**
 
-1. $2\zeta\omega_n = 2 \times 0.5 \times 10 = 10$ and $\omega_n^2 = 100$. Denominator: $s^2 + 10s + 100$.
-2. Steady state $= G(0) = \dfrac{\text{numerator}}{100} = 1.02$, so numerator $= 102$.
+### The idea
+Bottom from ζ and $\omega_n$. Top such that at $s = 0$ just the end value comes out.
 
-**Without a calculator:** check the middle term first ($10s$ removes A and D), then $G(0)$ ($102/100 = 1.02$ removes C).
+### This question, step by step
+1. $2\zeta\omega_n = 10$, $\omega_n^2 = 100$
+2. $\dfrac{x}{100} = 1.02\Rightarrow x = 102$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(C)** ends at 1. The great trap.
+- **(D)**, **(A)** $5s$: forget the 2.
+
+```remember
+**The end value is always G(0), not always 1.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2016-s2-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A second-order real system has the following properties: a) the damping ratio $\zeta = 0.5$ and undamped natural frequency $\omegan = 10$ rad/s, b) the...'), stem_md = 'A second-order real system has the following properties:
@@ -83141,15 +84246,22 @@ a) the damping ratio $\zeta = 0.5$ and undamped natural frequency $\omega_n = 10
 b) the steady state value of the output, to a unit step input, is 1.02.
 
 The transfer function of the system is
-', solution_md = '**Idea used:** standard form $G(s) = \dfrac{K\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}$. The step response settles at
-$G(0) = K$.
+', solution_md = '**Answer: (B) $\dfrac{102}{s^2 + 10s + 100}$.**
 
-1. $2\zeta\omega_n = 2 \times 0.5 \times 10 = 10$ and $\omega_n^2 = 100$. Denominator: $s^2 + 10s + 100$.
-2. Steady state $= G(0) = \dfrac{\text{numerator}}{100} = 1.02$, so numerator $= 102$.
+### The idea
+Bottom from ζ and $\omega_n$. Top such that at $s = 0$ just the end value comes out.
 
-**Without a calculator:** check the middle term first ($10s$ removes A and D), then $G(0)$ ($102/100 = 1.02$ removes C).
+### This question, step by step
+1. $2\zeta\omega_n = 10$, $\omega_n^2 = 100$
+2. $\dfrac{x}{100} = 1.02\Rightarrow x = 102$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(C)** ends at 1. The great trap.
+- **(D)**, **(A)** $5s$: forget the 2.
+
+```remember
+**The end value is always G(0), not always 1.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q50', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -84426,14 +85538,21 @@ It is a DC motor in arrows: voltage → current ($L$, $R$) → torque ($k_1$) �
 $$\begin{bmatrix} \dot x_1(t) \\ \dot x_2(t) \end{bmatrix} = \begin{bmatrix} 1 & 2 \\ 2 & 0 \end{bmatrix}\begin{bmatrix} x_1(t) \\ x_2(t) \end{bmatrix} + \begin{bmatrix} 1 \\ 2 \end{bmatrix}u(t)$$
 
 $$y(t) = \begin{bmatrix} 1 & 0 \end{bmatrix}\begin{bmatrix} x_1(t) \\ x_2(t) \end{bmatrix}$$
-', '**Idea used:** the denominator is $s^2 - (\text{trace})s + (\text{determinant})$.
+', '**Answer: (D) $\dfrac{(s + 4)}{(s^2 - s - 4)}$.**
 
-1. Trace: $1 + 0 = 1$. Determinant: $1 \times 0 - 2 \times 2 = -4$. Denominator: $s^2 - s - 4$. Only (D) has it.
-2. **Full working:** $sX_2 = 2X_1 + 2U$ and $(s - 1)X_1 = 2X_2 + U$.
-3. Put $X_2$: $(s - 1)X_1 = \dfrac{4X_1 + 4U}{s} + U$.
-4. Times $s$: $(s^2 - s - 4)X_1 = (s + 4)U$.
+### The idea
+Only the bottom: $s^2-$ trace $\cdot s+$ determinant.
 
-**Answer: (D).**
+### This question
+Trace 1, determinant $0-4 = -4$: $s^2-s-4$. Only **(D)** has it.
+
+### Why not the others
+- **(B)**, **(C)** $+s$: sign of the trace. The great trap.
+- **(A)** no.
+
+```remember
+**2×2: trace with minus, determinant with plus.** Often this alone answers the question.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s1-q33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The transfer function of the system Y(s)/U(s) whose state-space equations are given below is: $$\begin{bmatrix} \dot x1(t) \\ \dot x2(t) \end{bmatrix} =...'), stem_md = 'The transfer function of the system Y(s)/U(s) whose state-space equations are given below is:
@@ -84441,14 +85560,21 @@ $$y(t) = \begin{bmatrix} 1 & 0 \end{bmatrix}\begin{bmatrix} x_1(t) \\ x_2(t) \en
 $$\begin{bmatrix} \dot x_1(t) \\ \dot x_2(t) \end{bmatrix} = \begin{bmatrix} 1 & 2 \\ 2 & 0 \end{bmatrix}\begin{bmatrix} x_1(t) \\ x_2(t) \end{bmatrix} + \begin{bmatrix} 1 \\ 2 \end{bmatrix}u(t)$$
 
 $$y(t) = \begin{bmatrix} 1 & 0 \end{bmatrix}\begin{bmatrix} x_1(t) \\ x_2(t) \end{bmatrix}$$
-', solution_md = '**Idea used:** the denominator is $s^2 - (\text{trace})s + (\text{determinant})$.
+', solution_md = '**Answer: (D) $\dfrac{(s + 4)}{(s^2 - s - 4)}$.**
 
-1. Trace: $1 + 0 = 1$. Determinant: $1 \times 0 - 2 \times 2 = -4$. Denominator: $s^2 - s - 4$. Only (D) has it.
-2. **Full working:** $sX_2 = 2X_1 + 2U$ and $(s - 1)X_1 = 2X_2 + U$.
-3. Put $X_2$: $(s - 1)X_1 = \dfrac{4X_1 + 4U}{s} + U$.
-4. Times $s$: $(s^2 - s - 4)X_1 = (s + 4)U$.
+### The idea
+Only the bottom: $s^2-$ trace $\cdot s+$ determinant.
 
-**Answer: (D).**
+### This question
+Trace 1, determinant $0-4 = -4$: $s^2-s-4$. Only **(D)** has it.
+
+### Why not the others
+- **(B)**, **(C)** $+s$: sign of the trace. The great trap.
+- **(A)** no.
+
+```remember
+**2×2: trace with minus, determinant with plus.** Often this alone answers the question.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '33', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -85164,32 +86290,46 @@ Thevenin at R, then $\dfrac{V^2}{4R}$. The 3 Ω lies across the ideal 6 V source
 decimal places.)
 
 ![Regular hexagon loop with side 1 m carrying the current I, with its centre marked](fig:q-gate2017-s1-q44)
-', '**Idea used:** field of a straight piece of wire at distance $d$: $B = \dfrac{\mu_0I}{4\pi d}(\sin\theta_1 + \sin\theta_2)$. The six sides give equal fields in the same direction.
+', '**Answer: (B) 0.69.**
 
-1. The centre and one side make an equilateral triangle of side 1 m. Its height: $d = \dfrac{\sqrt3}{2} = 0.866$ m.
-2. The two ends are at 30° from the perpendicular: $\sin30^\circ + \sin30^\circ = 1$.
-3. One side: $B = \dfrac{\mu_0I}{4\pi d} = \dfrac{10^{-7} \times 1}{0.866} = 1.155 \times 10^{-7}$ T.
-4. Six sides: $6.93 \times 10^{-7}$ T = 0.69 μT.
+### The idea
+Six equal sides, all pushing the field the same way. So one side times six.
 
-**Quick check:** a circle of radius 0.95 m (between the inner and outer circle) gives $\dfrac{4\pi \times 10^{-7}}{2 \times 0.95} = 0.66$ μT. Close.
+### This question, step by step
+1. Distance to a side: $\dfrac{\sqrt3}{2} = 0.866$ m
+2. One side: $\dfrac{10^{-7}}{0.866}(\sin30°+\sin30°) = 0.1155\ \mu$T
+3. × 6 = 0.69. Option **(B)**.
 
-**Answer: 0.69 μT** (official range 0.65 to 0.75).
+### Why not the others
+- **(A) 0.35** only one sin 30°. The great trap.
+- **(C)** takes endless wires (2 instead of 1). **(D)** no.
+
+```remember
+**Fence: a circle of radius 0.866 to 1 m gives $\dfrac{0.628}{r}$: 0.63 to 0.73.** ✓
+```
 ', 'READY', 'NAT', 0.65, 0.75, 2, 'OFFICIAL_KEY', 'gate2017-s1-q44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The magnitude of magnetic flux density (B) in micro Teslas (μT), at the center of a loop of wire wound as a regular hexagon of side length 1 m carrying a...'), stem_md = 'The magnitude of magnetic flux density (B) in micro Teslas (μT), at the center of a loop of wire wound as a regular hexagon of side length 1 m carrying a current (I = 1 A), and placed in vacuum as shown in the figure is _______. (Give the answer up to two
 decimal places.)
 
 ![Regular hexagon loop with side 1 m carrying the current I, with its centre marked](fig:q-gate2017-s1-q44)
-', solution_md = '**Idea used:** field of a straight piece of wire at distance $d$: $B = \dfrac{\mu_0I}{4\pi d}(\sin\theta_1 + \sin\theta_2)$. The six sides give equal fields in the same direction.
+', solution_md = '**Answer: (B) 0.69.**
 
-1. The centre and one side make an equilateral triangle of side 1 m. Its height: $d = \dfrac{\sqrt3}{2} = 0.866$ m.
-2. The two ends are at 30° from the perpendicular: $\sin30^\circ + \sin30^\circ = 1$.
-3. One side: $B = \dfrac{\mu_0I}{4\pi d} = \dfrac{10^{-7} \times 1}{0.866} = 1.155 \times 10^{-7}$ T.
-4. Six sides: $6.93 \times 10^{-7}$ T = 0.69 μT.
+### The idea
+Six equal sides, all pushing the field the same way. So one side times six.
 
-**Quick check:** a circle of radius 0.95 m (between the inner and outer circle) gives $\dfrac{4\pi \times 10^{-7}}{2 \times 0.95} = 0.66$ μT. Close.
+### This question, step by step
+1. Distance to a side: $\dfrac{\sqrt3}{2} = 0.866$ m
+2. One side: $\dfrac{10^{-7}}{0.866}(\sin30°+\sin30°) = 0.1155\ \mu$T
+3. × 6 = 0.69. Option **(B)**.
 
-**Answer: 0.69 μT** (official range 0.65 to 0.75).
+### Why not the others
+- **(A) 0.35** only one sin 30°. The great trap.
+- **(C)** takes endless wires (2 instead of 1). **(D)** no.
+
+```remember
+**Fence: a circle of radius 0.866 to 1 m gives $\dfrac{0.628}{r}$: 0.63 to 0.73.** ✓
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.65, nat_max = 0.75, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '44', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -85474,27 +86614,43 @@ to the DC grid is _______. (Give the answer up to one decimal place.)
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'For a system having transfer function $G(s) = \dfrac{-s + 1}{s + 1}$, a unit step input is applied at time $t = 0$. The value of the response of the system...', 'For a system having transfer function $G(s) = \dfrac{-s + 1}{s + 1}$, a unit step input is applied at time $t = 0$. The value of the response of the system at $t = 1.5$ sec (rounded off to three decimal places) is ________
-', '**Idea used:** a first order response goes from its start value to its final value with $e^{-t/\tau}$.
+', '**Answer: (C) 0.554.**
 
-1. Start: $y(0^+) = G(\infty) = -1$. Final: $G(0) = 1$. $\tau = 1$ s.
-2. $y(t) = 1 + (-1 - 1)e^{-t} = 1 - 2e^{-t}$.
-3. At 1.5 s: $e^{-1.5} = 0.2231$. $y = 1 - 0.4463 = 0.554$.
+### The idea
+First order: one runs from the start value to the end value, and the distance melts like $e^{-t}$.
 
-**Trap:** (D) 0.777 is $1 - e^{-1.5}$: it forgets the zero.
+### This question, step by step
+1. Start $G(\infty) = -1$, end $G(0) = 1$
+2. $y = 1-2e^{-t}$
+3. $e^{-1.5} = 0.223$: $1-0.446 = 0.554$. Option **(C)**.
 
-**Answer: 0.554** (official range 0.550 to 0.556).
+### Why not the others
+- **(D) 0.777** $= 1-0.223$: thinks it starts at 0. The great trap.
+- **(A)**, **(B)** stop halfway.
+
+```remember
+**y = end + (start − end) e^{−t/τ}.** An all-pass: starts at −1.
+```
 ', 'READY', 'NAT', 0.55, 0.556, 2, 'OFFICIAL_KEY', 'gate2017-s1-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For a system having transfer function $G(s) = \dfrac{-s + 1}{s + 1}$, a unit step input is applied at time $t = 0$. The value of the response of the system...'), stem_md = 'For a system having transfer function $G(s) = \dfrac{-s + 1}{s + 1}$, a unit step input is applied at time $t = 0$. The value of the response of the system at $t = 1.5$ sec (rounded off to three decimal places) is ________
-', solution_md = '**Idea used:** a first order response goes from its start value to its final value with $e^{-t/\tau}$.
+', solution_md = '**Answer: (C) 0.554.**
 
-1. Start: $y(0^+) = G(\infty) = -1$. Final: $G(0) = 1$. $\tau = 1$ s.
-2. $y(t) = 1 + (-1 - 1)e^{-t} = 1 - 2e^{-t}$.
-3. At 1.5 s: $e^{-1.5} = 0.2231$. $y = 1 - 0.4463 = 0.554$.
+### The idea
+First order: one runs from the start value to the end value, and the distance melts like $e^{-t}$.
 
-**Trap:** (D) 0.777 is $1 - e^{-1.5}$: it forgets the zero.
+### This question, step by step
+1. Start $G(\infty) = -1$, end $G(0) = 1$
+2. $y = 1-2e^{-t}$
+3. $e^{-1.5} = 0.223$: $1-0.446 = 0.554$. Option **(C)**.
 
-**Answer: 0.554** (official range 0.550 to 0.556).
+### Why not the others
+- **(D) 0.777** $= 1-0.223$: thinks it starts at 0. The great trap.
+- **(A)**, **(B)** stop halfway.
+
+```remember
+**y = end + (start − end) e^{−t/τ}.** An all-pass: starts at −1.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.55, nat_max = 0.556, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '50', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -86301,34 +87457,42 @@ P, Q, R, S, T get submerged?
 Which one of the following choices is true?
 
 ![Three panels. X: arrows pointing straight out from a centre in all directions. Y: arrows going round closed loops. Z: curved arms that swirl out from a centre](fig:q-gate2017-2-q3)
-', '**Idea used:** divergence measures how much a field spreads out from a point (a source); curl measures how much it
-turns round a point.
+', '**Answer: (C) $\nabla\cdot\vec X \ne 0,\ \nabla\times\vec Y \ne 0,\ \nabla\times\vec Z \ne 0$.**
 
-1. $\vec X$: arrows only spread outward from the centre, like the field of a point charge. There is a source, so
-   $\nabla\cdot\vec X \ne 0$.
-2. $\vec Y$: arrows go round closed loops. A small paddle wheel placed in it would turn, so $\nabla\times\vec Y \ne 0$.
-3. $\vec Z$: arrows swirl out along curved arms, so the field both spreads and turns. Its turning part gives
-   $\nabla\times\vec Z \ne 0$.
-4. Only (C) has all three as "not zero".
+### The idea
+**Divergence**: does it stream out of a point like from a spring? **Curl**: would a little paddle wheel turn?
 
-**Answer: (C).**
+### This question
+X streams out: divergence. Y goes round: curl. Z swirls out: both. Option **(C)**.
+
+### Why not the others
+- **(A)** Z without curl: the great trap: the arms bend, so it turns.
+- **(B)**, **(D)** Y without curl: no.
+
+```remember
+**Straight out: div. Round: curl. Spiral: both.** Water in a drain: a spiral.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate2017-s2-q3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The figures show diagramatic representations of vector fields $\vec X$, $\vec Y$, and $\vec Z$, respectively. Which one of the following choices is true?'), stem_md = 'The figures show diagramatic representations of vector fields $\vec X$, $\vec Y$, and $\vec Z$, respectively.
 Which one of the following choices is true?
 
 ![Three panels. X: arrows pointing straight out from a centre in all directions. Y: arrows going round closed loops. Z: curved arms that swirl out from a centre](fig:q-gate2017-2-q3)
-', solution_md = '**Idea used:** divergence measures how much a field spreads out from a point (a source); curl measures how much it
-turns round a point.
+', solution_md = '**Answer: (C) $\nabla\cdot\vec X \ne 0,\ \nabla\times\vec Y \ne 0,\ \nabla\times\vec Z \ne 0$.**
 
-1. $\vec X$: arrows only spread outward from the centre, like the field of a point charge. There is a source, so
-   $\nabla\cdot\vec X \ne 0$.
-2. $\vec Y$: arrows go round closed loops. A small paddle wheel placed in it would turn, so $\nabla\times\vec Y \ne 0$.
-3. $\vec Z$: arrows swirl out along curved arms, so the field both spreads and turns. Its turning part gives
-   $\nabla\times\vec Z \ne 0$.
-4. Only (C) has all three as "not zero".
+### The idea
+**Divergence**: does it stream out of a point like from a spring? **Curl**: would a little paddle wheel turn?
 
-**Answer: (C).**
+### This question
+X streams out: divergence. Y goes round: curl. Z swirls out: both. Option **(C)**.
+
+### Why not the others
+- **(A)** Z without curl: the great trap: the arms bend, so it turns.
+- **(B)**, **(D)** Y without curl: no.
+
+```remember
+**Straight out: div. Round: curl. Spiral: both.** Water in a drain: a spiral.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate2017-s2-q3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -87476,16 +88640,23 @@ $$\begin{bmatrix} \dot x_1(t) \\ \dot x_2(t) \end{bmatrix} = \begin{bmatrix} 0 &
 $$y(t) = \begin{bmatrix} 1 & 0 \end{bmatrix}\begin{bmatrix} x_1(t) \\ x_2(t) \end{bmatrix}$$
 
 If $u(t)$ is a unit step input and $\begin{bmatrix} x_1(0) \\ x_2(0) \end{bmatrix} = \begin{bmatrix} 1 \\ 0 \end{bmatrix}$, the value of output $y(t)$ at $t = 1$ sec (rounded off to three decimal places) is __________
-', '**Idea used:** the second equation contains only $x_2$. Solve it first, then integrate to get $x_1$.
+', '**Answer: (C) 1.284.**
 
-1. $\dot x_2 = -2x_2 + 1$ with $x_2(0) = 0$: $x_2 = \dfrac{1}{2}(1 - e^{-2t})$.
-2. $\dot x_1 = x_2$, so $x_1(1) = 1 + \displaystyle\int_0^1\dfrac{1}{2}(1 - e^{-2t})\,dt$.
-3. The integral: $\dfrac{1}{2}\left[1 - \dfrac{1 - e^{-2}}{2}\right] = \dfrac{1}{2}\left[1 - 0.4323\right] = 0.284$.
-4. $y(1) = 1.284$.
+### The idea
+Again from the bottom: first the speed $x_2$, then its integral, the way $x_1$. And do not forget where it started.
 
-**Trap:** (A) forgets the start value $x_1(0) = 1$.
+### This question, step by step
+1. $x_2 = \tfrac12(1-e^{-2t})$
+2. $x_1(1) = 1+\tfrac12\left(1-\dfrac{1-e^{-2}}{2}\right) = 1+\tfrac12(1-0.432)$
+3. 1.284. Option **(C)**.
 
-**Answer: 1.284** (official range 1.280 to 1.287).
+### Why not the others
+- **(A) 0.284** forgets the start value 1. The great trap.
+- **(D) 1.5** speed ½ at once. **(B)** slip.
+
+```remember
+**A motor''s angle: first it must get up speed, so a bit less than ½ way.**
+```
 ', 'READY', 'NAT', 1.28, 1.287, 2, 'OFFICIAL_KEY', 'gate2017-s2-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider the system described by the following state space representation $$\begin{bmatrix} \dot x1(t) \\ \dot x2(t) \end{bmatrix} = \begin{bmatrix} 0 & 1...'), stem_md = 'Consider the system described by the following state space representation
@@ -87495,16 +88666,23 @@ $$\begin{bmatrix} \dot x_1(t) \\ \dot x_2(t) \end{bmatrix} = \begin{bmatrix} 0 &
 $$y(t) = \begin{bmatrix} 1 & 0 \end{bmatrix}\begin{bmatrix} x_1(t) \\ x_2(t) \end{bmatrix}$$
 
 If $u(t)$ is a unit step input and $\begin{bmatrix} x_1(0) \\ x_2(0) \end{bmatrix} = \begin{bmatrix} 1 \\ 0 \end{bmatrix}$, the value of output $y(t)$ at $t = 1$ sec (rounded off to three decimal places) is __________
-', solution_md = '**Idea used:** the second equation contains only $x_2$. Solve it first, then integrate to get $x_1$.
+', solution_md = '**Answer: (C) 1.284.**
 
-1. $\dot x_2 = -2x_2 + 1$ with $x_2(0) = 0$: $x_2 = \dfrac{1}{2}(1 - e^{-2t})$.
-2. $\dot x_1 = x_2$, so $x_1(1) = 1 + \displaystyle\int_0^1\dfrac{1}{2}(1 - e^{-2t})\,dt$.
-3. The integral: $\dfrac{1}{2}\left[1 - \dfrac{1 - e^{-2}}{2}\right] = \dfrac{1}{2}\left[1 - 0.4323\right] = 0.284$.
-4. $y(1) = 1.284$.
+### The idea
+Again from the bottom: first the speed $x_2$, then its integral, the way $x_1$. And do not forget where it started.
 
-**Trap:** (A) forgets the start value $x_1(0) = 1$.
+### This question, step by step
+1. $x_2 = \tfrac12(1-e^{-2t})$
+2. $x_1(1) = 1+\tfrac12\left(1-\dfrac{1-e^{-2}}{2}\right) = 1+\tfrac12(1-0.432)$
+3. 1.284. Option **(C)**.
 
-**Answer: 1.284** (official range 1.280 to 1.287).
+### Why not the others
+- **(A) 0.284** forgets the start value 1. The great trap.
+- **(D) 1.5** speed ½ at once. **(B)** slip.
+
+```remember
+**A motor''s angle: first it must get up speed, so a bit less than ½ way.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.28, nat_max = 1.287, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '46', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -87947,16 +89125,23 @@ of radius $r$. The volume of the soap in the thin bubble is $4\pi R^2a$ and that
 answer up to two decimal places.)
 
 ![A thin bubble of radius R and wall thickness a bursts and becomes a small drop of radius r](fig:q-gate2017-s2-q55)
-', '**Idea used:** the charge stays the same. The potential of a sphere is $V = \dfrac{Q}{4\pi\varepsilon_0 \times \text{radius}}$, so a smaller radius gives a higher potential.
+', '**Answer: (C) 10.03.**
 
-1. The soap volume is the same: $\dfrac{4}{3}\pi r^3 = 4\pi R^2a$, so $r^3 = 3R^2a$.
-2. $r^3 = 3 \times (10^{-2})^2 \times 3.3 \times 10^{-6} = 9.9 \times 10^{-10}$ m³.
-3. $r = 0.997 \times 10^{-3}$ m, about 1 mm.
-4. $V = 1 \times \dfrac{R}{r} = \dfrac{10}{0.997} = 10.03$ V.
+### The idea
+When the bubble bursts, charge and soap stay the same, only the shape changes. Same charge on a smaller ball: higher potential.
 
-**Without a calculator:** $9.9 \times 10^{-10} \approx 10^{-9}$, so $r \approx 1$ mm and the ratio is 10.
+### This question, step by step
+1. $r^3 = 3R^2a = 3\cdot10^{-4}\cdot3.3\times10^{-6} = 9.9\times10^{-10}$
+2. $r\approx1$ mm (0.997)
+3. $V = \dfrac{10}{0.997} = 10.03$ V. Option **(C)**.
 
-**Answer: 10.03 V** (official range 9.50 to 10.50).
+### Why not the others
+- **(A)** upside down. The trap.
+- **(B)** nothing changes. **(D)** no.
+
+```remember
+**Same Q: V × radius stays.** So lightning clouds grow dangerous when drops run together.
+```
 ', 'READY', 'NAT', 9.5, 10.5, 3, 'OFFICIAL_KEY', 'gate2017-s2-q55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A thin soap bubble of radius $R$ = 1 cm, and thickness $a$ = 3.3 μm ($a \ll R$), is at a potential of 1 V with respect to a reference point at infinity. The...'), stem_md = 'A thin soap bubble of radius $R$ = 1 cm, and thickness $a$ = 3.3 μm ($a \ll R$), is at a potential of 1 V with respect to a reference point at infinity. The bubble bursts and becomes a single spherical drop of soap (assuming all the soap is contained in the drop)
@@ -87964,16 +89149,23 @@ of radius $r$. The volume of the soap in the thin bubble is $4\pi R^2a$ and that
 answer up to two decimal places.)
 
 ![A thin bubble of radius R and wall thickness a bursts and becomes a small drop of radius r](fig:q-gate2017-s2-q55)
-', solution_md = '**Idea used:** the charge stays the same. The potential of a sphere is $V = \dfrac{Q}{4\pi\varepsilon_0 \times \text{radius}}$, so a smaller radius gives a higher potential.
+', solution_md = '**Answer: (C) 10.03.**
 
-1. The soap volume is the same: $\dfrac{4}{3}\pi r^3 = 4\pi R^2a$, so $r^3 = 3R^2a$.
-2. $r^3 = 3 \times (10^{-2})^2 \times 3.3 \times 10^{-6} = 9.9 \times 10^{-10}$ m³.
-3. $r = 0.997 \times 10^{-3}$ m, about 1 mm.
-4. $V = 1 \times \dfrac{R}{r} = \dfrac{10}{0.997} = 10.03$ V.
+### The idea
+When the bubble bursts, charge and soap stay the same, only the shape changes. Same charge on a smaller ball: higher potential.
 
-**Without a calculator:** $9.9 \times 10^{-10} \approx 10^{-9}$, so $r \approx 1$ mm and the ratio is 10.
+### This question, step by step
+1. $r^3 = 3R^2a = 3\cdot10^{-4}\cdot3.3\times10^{-6} = 9.9\times10^{-10}$
+2. $r\approx1$ mm (0.997)
+3. $V = \dfrac{10}{0.997} = 10.03$ V. Option **(C)**.
 
-**Answer: 10.03 V** (official range 9.50 to 10.50).
+### Why not the others
+- **(A)** upside down. The trap.
+- **(B)** nothing changes. **(D)** no.
+
+```remember
+**Same Q: V × radius stays.** So lightning clouds grow dangerous when drops run together.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 9.5, nat_max = 10.5, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '55', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -88969,53 +90161,47 @@ The initial conditions are such that $x_1(0) < x_2(0) < \infty$. Let $x_{1f} = \
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The number of roots of the polynomial, $s^7 + s^6 + 7s^5 + 14s^4 + 31s^3 + 73s^2 + 25s + 200$, in the open left half of the complex plane is', 'The number of roots of the polynomial, $s^7 + s^6 + 7s^5 + 14s^4 + 31s^3 + 73s^2 + 25s + 200$, in the open left half of the complex plane is
-', '**Idea used:** Routh table. Every sign change in the first column = one root in the right half.
+', '**Answer: (A) 3.**
 
-| | | | | |
-|---|---|---|---|---|
-| $s^7$ | 1 | 7 | 31 | 25 |
-| $s^6$ | 1 | 14 | 73 | 200 |
-| $s^5$ | −7 | −42 | −175 | |
-| ÷ 7 | −1 | −6 | −25 | |
-| $s^4$ | 8 | 48 | 200 | |
-| ÷ 8 | 1 | 6 | 25 | |
-| $s^3$ | 0 | 0 | | row of zeros |
-| new | 4 | 12 | | from $\dfrac{d}{ds}(s^4 + 6s^2 + 25)$ |
-| ÷ 4 | 1 | 3 | | |
-| $s^2$ | 3 | 25 | | |
-| $s^1$ | −16/3 | | | |
-| $s^0$ | 25 | | | |
+### The idea
+Routh counts the roots on the **right** by changes of sign. Here a whole row becomes zero: then go on with the derivative of the row above.
 
-1. First column signs: +, +, −, +, +, +, −, +. That is 4 changes: 4 roots in the right half.
-2. Is any root on the imaginary axis? The auxiliary equation $s^4 + 6s^2 + 25 = 0$ gives $s^2 = -3 \pm j4$, so $s = \pm(1 \pm j2)$. None is on the axis.
-3. Left half: $7 - 4 = 3$.
+### This question, step by step
+1. $s^5$: $-7,-42,-175$ → $-1,-6,-25$
+2. $s^4$: $8,48,200$ → $1,6,25$
+3. $s^3$: zeros! Take $4s^3+12s$ → $1,3$
+4. $s^2$: $3,25$; $s^1$: $-\dfrac{16}{3}$; $s^0$: 25
+5. Signs: $+,+,-,+,+,+,-,+$: 4 changes. Left: $7-4 = 3$. Option **(A)**.
 
-**Answer: (A) 3.**
+### Why not the others
+**(B) 4** is the number on the **right**. The great trap: read *left half*.
+**(C)**, **(D)** no.
+
+```remember
+**Zero row: roots mirror-like about the origin.** A row may be divided by any plus number.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2018-q34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The number of roots of the polynomial, $s^7 + s^6 + 7s^5 + 14s^4 + 31s^3 + 73s^2 + 25s + 200$, in the open left half of the complex plane is'), stem_md = 'The number of roots of the polynomial, $s^7 + s^6 + 7s^5 + 14s^4 + 31s^3 + 73s^2 + 25s + 200$, in the open left half of the complex plane is
-', solution_md = '**Idea used:** Routh table. Every sign change in the first column = one root in the right half.
+', solution_md = '**Answer: (A) 3.**
 
-| | | | | |
-|---|---|---|---|---|
-| $s^7$ | 1 | 7 | 31 | 25 |
-| $s^6$ | 1 | 14 | 73 | 200 |
-| $s^5$ | −7 | −42 | −175 | |
-| ÷ 7 | −1 | −6 | −25 | |
-| $s^4$ | 8 | 48 | 200 | |
-| ÷ 8 | 1 | 6 | 25 | |
-| $s^3$ | 0 | 0 | | row of zeros |
-| new | 4 | 12 | | from $\dfrac{d}{ds}(s^4 + 6s^2 + 25)$ |
-| ÷ 4 | 1 | 3 | | |
-| $s^2$ | 3 | 25 | | |
-| $s^1$ | −16/3 | | | |
-| $s^0$ | 25 | | | |
+### The idea
+Routh counts the roots on the **right** by changes of sign. Here a whole row becomes zero: then go on with the derivative of the row above.
 
-1. First column signs: +, +, −, +, +, +, −, +. That is 4 changes: 4 roots in the right half.
-2. Is any root on the imaginary axis? The auxiliary equation $s^4 + 6s^2 + 25 = 0$ gives $s^2 = -3 \pm j4$, so $s = \pm(1 \pm j2)$. None is on the axis.
-3. Left half: $7 - 4 = 3$.
+### This question, step by step
+1. $s^5$: $-7,-42,-175$ → $-1,-6,-25$
+2. $s^4$: $8,48,200$ → $1,6,25$
+3. $s^3$: zeros! Take $4s^3+12s$ → $1,3$
+4. $s^2$: $3,25$; $s^1$: $-\dfrac{16}{3}$; $s^0$: 25
+5. Signs: $+,+,-,+,+,+,-,+$: 4 changes. Left: $7-4 = 3$. Option **(A)**.
 
-**Answer: (A) 3.**
+### Why not the others
+**(B) 4** is the number on the **right**. The great trap: read *left half*.
+**(C)**, **(D)** no.
+
+```remember
+**Zero row: roots mirror-like about the origin.** A row may be divided by any plus number.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-q34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '34', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -89293,36 +90479,42 @@ to 2 decimal places).
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The capacitance of an air-filled parallel-plate capacitor is 60 pF. When a dielectric slab whose thickness is half the distance between the plates, is...', 'The capacitance of an air-filled parallel-plate capacitor is 60 pF. When a dielectric slab whose thickness is half the distance between the plates, is placed on one of the plates covering it entirely, the capacitance becomes 86 pF. Neglecting the fringing effects,
 the relative permittivity of the dielectric is ____________ (up to 2 decimal places).
-', '**Idea used:** two capacitors in series, each with half of the distance.
+', '**Answer: (C) 2.53.**
 
-1. Air half: half the distance, so $2 \times 60 = 120$ pF.
-2. Dielectric half: $120\varepsilon_r$ pF.
-3. Series: $\dfrac{1}{86} = \dfrac{1}{120} + \dfrac{1}{120\varepsilon_r}$.
-4. Multiply by 120: $1.395 = 1 + \dfrac{1}{\varepsilon_r}$.
-5. $\varepsilon_r = \dfrac{1}{0.395} = 2.53$.
+### The idea
+Half the gap air, half slab: in a row. Each half alone would have double the capacitance: 120 pF and $120\varepsilon_r$.
 
-**Check of the limit:** even a very large $\varepsilon_r$ can give at most 120 pF.
+### This question, step by step
+1. $\dfrac1{86}-\dfrac1{120} = \dfrac{34}{10320}$: 303.5 pF
+2. $\dfrac{303.5}{120} = 2.53$. Option **(C)**.
 
-**Trap:** (B) 1.87 is for a slab that covers half of the **area** (parallel): $\dfrac{1 + \varepsilon_r}{2} = 1.433$.
+### Why not the others
+- **(A) 1.43** $= \dfrac{86}{60}$. The great trap: the slab fills only half.
+- **(B)** side by side. **(D)** divides by 60.
 
-**Answer: 2.53** (official range 2.50 to 2.55).
+```remember
+**Half the gap: at most double, however large ε is.** So 86 of 120 is already much.
+```
 ', 'READY', 'NAT', 2.5, 2.55, 2, 'OFFICIAL_KEY', 'gate2018-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The capacitance of an air-filled parallel-plate capacitor is 60 pF. When a dielectric slab whose thickness is half the distance between the plates, is...'), stem_md = 'The capacitance of an air-filled parallel-plate capacitor is 60 pF. When a dielectric slab whose thickness is half the distance between the plates, is placed on one of the plates covering it entirely, the capacitance becomes 86 pF. Neglecting the fringing effects,
 the relative permittivity of the dielectric is ____________ (up to 2 decimal places).
-', solution_md = '**Idea used:** two capacitors in series, each with half of the distance.
+', solution_md = '**Answer: (C) 2.53.**
 
-1. Air half: half the distance, so $2 \times 60 = 120$ pF.
-2. Dielectric half: $120\varepsilon_r$ pF.
-3. Series: $\dfrac{1}{86} = \dfrac{1}{120} + \dfrac{1}{120\varepsilon_r}$.
-4. Multiply by 120: $1.395 = 1 + \dfrac{1}{\varepsilon_r}$.
-5. $\varepsilon_r = \dfrac{1}{0.395} = 2.53$.
+### The idea
+Half the gap air, half slab: in a row. Each half alone would have double the capacitance: 120 pF and $120\varepsilon_r$.
 
-**Check of the limit:** even a very large $\varepsilon_r$ can give at most 120 pF.
+### This question, step by step
+1. $\dfrac1{86}-\dfrac1{120} = \dfrac{34}{10320}$: 303.5 pF
+2. $\dfrac{303.5}{120} = 2.53$. Option **(C)**.
 
-**Trap:** (B) 1.87 is for a slab that covers half of the **area** (parallel): $\dfrac{1 + \varepsilon_r}{2} = 1.433$.
+### Why not the others
+- **(A) 1.43** $= \dfrac{86}{60}$. The great trap: the slab fills only half.
+- **(B)** side by side. **(D)** divides by 60.
 
-**Answer: 2.53** (official range 2.50 to 2.55).
+```remember
+**Half the gap: at most double, however large ε is.** So 86 of 120 is already much.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 2.5, nat_max = 2.55, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '45', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -89348,29 +90540,43 @@ the relative permittivity of the dielectric is ____________ (up to 2 decimal pla
     VALUES (subj, tid, 'The unit step response $y(t)$ of a unity feedback system with open loop transfer function $G(s)H(s) = \dfrac{K}{(s + 1)^2(s + 2)}$ is shown in the figure....', 'The unit step response $y(t)$ of a unity feedback system with open loop transfer function $G(s)H(s) = \dfrac{K}{(s + 1)^2(s + 2)}$ is shown in the figure. The value of K is _______ (up to 2 decimal places).
 
 ![Step response: first peak 1.2 at about 2 s, then a decaying oscillation around the final value 0.8](fig:q-gate2018-q46)
-', '**Idea used:** final value of a unity feedback system for a unit step: $\dfrac{K_p}{1 + K_p}$, with $K_p = G(0)$.
+', '**Answer: (C) 8.0.**
 
-1. $K_p = \dfrac{K}{1^2 \times 2} = \dfrac{K}{2}$.
-2. The graph settles at 0.8: $\dfrac{K_p}{1 + K_p} = 0.8$, so $K_p = \dfrac{0.8}{0.2} = 4$.
-3. $K = 8$.
+### The idea
+The picture settles at 0.8, not at 1. This gap tells the gain at DC.
 
-**Trap:** (B) 4 is $K_p$, not K. The peak 1.2 is not needed.
+### This question, step by step
+1. $\dfrac{K_p}{1+K_p} = 0.8\Rightarrow K_p = 4$
+2. $K_p = \dfrac{K}{1\cdot2}$: $K = 8$. Option **(C)**.
 
-**Answer: 8.0.**
+### Why not the others
+- **(B) 4** is $K_p$, not K. The great trap.
+- **(A)** the end value. **(D)** no.
+
+```remember
+**The peak is there only to distract.** The loop is stable up to K = 18, so 8 is allowed.
+```
 ', 'READY', 'NAT', 8, 8, 2, 'OFFICIAL_KEY', 'gate2018-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The unit step response $y(t)$ of a unity feedback system with open loop transfer function $G(s)H(s) = \dfrac{K}{(s + 1)^2(s + 2)}$ is shown in the figure....'), stem_md = 'The unit step response $y(t)$ of a unity feedback system with open loop transfer function $G(s)H(s) = \dfrac{K}{(s + 1)^2(s + 2)}$ is shown in the figure. The value of K is _______ (up to 2 decimal places).
 
 ![Step response: first peak 1.2 at about 2 s, then a decaying oscillation around the final value 0.8](fig:q-gate2018-q46)
-', solution_md = '**Idea used:** final value of a unity feedback system for a unit step: $\dfrac{K_p}{1 + K_p}$, with $K_p = G(0)$.
+', solution_md = '**Answer: (C) 8.0.**
 
-1. $K_p = \dfrac{K}{1^2 \times 2} = \dfrac{K}{2}$.
-2. The graph settles at 0.8: $\dfrac{K_p}{1 + K_p} = 0.8$, so $K_p = \dfrac{0.8}{0.2} = 4$.
-3. $K = 8$.
+### The idea
+The picture settles at 0.8, not at 1. This gap tells the gain at DC.
 
-**Trap:** (B) 4 is $K_p$, not K. The peak 1.2 is not needed.
+### This question, step by step
+1. $\dfrac{K_p}{1+K_p} = 0.8\Rightarrow K_p = 4$
+2. $K_p = \dfrac{K}{1\cdot2}$: $K = 8$. Option **(C)**.
 
-**Answer: 8.0.**
+### Why not the others
+- **(B) 4** is $K_p$, not K. The great trap.
+- **(A)** the end value. **(D)** no.
+
+```remember
+**The peak is there only to distract.** The loop is stable up to K = 18, so 8 is allowed.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 8, nat_max = 8, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '46', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -90471,15 +91677,21 @@ Statement I: Transfer function $G(s)$ has three poles and one zero.
 Statement II: At very high frequency ($\omega \to \infty$), the phase angle $\angle G(j\omega) = -\dfrac{3\pi}{2}$.
 
 Which one of the following options is correct?
-', '**Idea used:** every −20 dB/decade of slope = one pole. A zero would bend the plot **upwards**.
+', '**Answer: (B) Statement I is false and statement II is true.**
 
-1. Start −20: one pole at the origin. At 1: one more pole. At 20: one more pole. Three poles.
-2. The plot never bends upwards: no zero. Statement I is false.
-3. Minimum phase with three poles and no zero: phase at high frequency $= 3 \times (-90^\circ) = -270^\circ = -\dfrac{3\pi}{2}$. Statement II is true.
+### The idea
+Each time the slope gets 20 steeper: one pole. A zero would bend it **upwards**. It never does.
 
-**Remember:** final slope of $-20n$ dB/decade ↔ final phase of $-90n$ degrees (minimum phase).
+### This question
+−20, −40, −60: three poles, no zero: I ✗. Three poles: $3\times(-90°) = -270° = -\dfrac{3\pi}2$: II ✓. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(C)** believes I because of *three poles*. The great trap: read to the end.
+- **(A)**, **(D)** no.
+
+```remember
+**Minimum phase: final slope −20n ↔ final phase −90n°.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2019-q29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The asymptotic Bode magnitude plot of a minimum phase transfer function $G(s)$ is shown below. Consider the following two statements. Statement I: Transfer...'), stem_md = 'The asymptotic Bode magnitude plot of a minimum phase transfer function $G(s)$ is shown below.
@@ -90493,15 +91705,21 @@ Statement I: Transfer function $G(s)$ has three poles and one zero.
 Statement II: At very high frequency ($\omega \to \infty$), the phase angle $\angle G(j\omega) = -\dfrac{3\pi}{2}$.
 
 Which one of the following options is correct?
-', solution_md = '**Idea used:** every −20 dB/decade of slope = one pole. A zero would bend the plot **upwards**.
+', solution_md = '**Answer: (B) Statement I is false and statement II is true.**
 
-1. Start −20: one pole at the origin. At 1: one more pole. At 20: one more pole. Three poles.
-2. The plot never bends upwards: no zero. Statement I is false.
-3. Minimum phase with three poles and no zero: phase at high frequency $= 3 \times (-90^\circ) = -270^\circ = -\dfrac{3\pi}{2}$. Statement II is true.
+### The idea
+Each time the slope gets 20 steeper: one pole. A zero would bend it **upwards**. It never does.
 
-**Remember:** final slope of $-20n$ dB/decade ↔ final phase of $-90n$ degrees (minimum phase).
+### This question
+−20, −40, −60: three poles, no zero: I ✗. Three poles: $3\times(-90°) = -270° = -\dfrac{3\pi}2$: II ✓. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(C)** believes I because of *three poles*. The great trap: read to the end.
+- **(A)**, **(D)** no.
+
+```remember
+**Minimum phase: final slope −20n ↔ final phase −90n°.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-q29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '29', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -90551,14 +91769,21 @@ Which one of the following options is correct?
 $$D(s) = \frac{3\left(s + \frac{1}{3T}\right)}{\left(s + \frac{1}{T}\right)}$$
 
 The frequency (in rad/sec), at which $\angle D(j\omega)$ is maximum, is
-', '**Idea used:** the phase lead is largest at the **geometric mean** of the zero and the pole.
+', '**Answer: (B) $\sqrt{\dfrac{1}{3T^2}}$.**
 
-1. Zero: $\dfrac{1}{3T}$. Pole: $\dfrac{1}{T}$.
-2. $\omega_m = \sqrt{\dfrac{1}{3T} \times \dfrac{1}{T}} = \sqrt{\dfrac{1}{3T^2}}$.
+### The idea
+Geometric mean of zero $\dfrac{1}{3T}$ and pole $\dfrac1T$.
 
-**By elimination:** the unit must be 1/second, so (C) and (D) are out. $\omega_m$ must lie between $\dfrac{1}{3T}$ and $\dfrac{1}{T}$. (A) is $\dfrac{1.73}{T}$, too large.
+### This question
+$\sqrt{\dfrac{1}{3T}\cdot\dfrac1T}$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** $\dfrac{\sqrt3}{T}$: beyond the pole, not between. The great trap.
+- **(C)**, **(D)** grow with $T$: units of time, not of frequency.
+
+```remember
+**Units first: rad/s is 1/T.** (C), (D) fall at once. Then: it must lie between zero and pole.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2019-q30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The transfer function of a phase lead compensator is given by $$D(s) = \frac{3\left(s + \frac{1}{3T}\right)}{\left(s + \frac{1}{T}\right)}$$ The frequency...'), stem_md = 'The transfer function of a phase lead compensator is given by
@@ -90566,14 +91791,21 @@ The frequency (in rad/sec), at which $\angle D(j\omega)$ is maximum, is
 $$D(s) = \frac{3\left(s + \frac{1}{3T}\right)}{\left(s + \frac{1}{T}\right)}$$
 
 The frequency (in rad/sec), at which $\angle D(j\omega)$ is maximum, is
-', solution_md = '**Idea used:** the phase lead is largest at the **geometric mean** of the zero and the pole.
+', solution_md = '**Answer: (B) $\sqrt{\dfrac{1}{3T^2}}$.**
 
-1. Zero: $\dfrac{1}{3T}$. Pole: $\dfrac{1}{T}$.
-2. $\omega_m = \sqrt{\dfrac{1}{3T} \times \dfrac{1}{T}} = \sqrt{\dfrac{1}{3T^2}}$.
+### The idea
+Geometric mean of zero $\dfrac{1}{3T}$ and pole $\dfrac1T$.
 
-**By elimination:** the unit must be 1/second, so (C) and (D) are out. $\omega_m$ must lie between $\dfrac{1}{3T}$ and $\dfrac{1}{T}$. (A) is $\dfrac{1.73}{T}$, too large.
+### This question
+$\sqrt{\dfrac{1}{3T}\cdot\dfrac1T}$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** $\dfrac{\sqrt3}{T}$: beyond the pole, not between. The great trap.
+- **(C)**, **(D)** grow with $T$: units of time, not of frequency.
+
+```remember
+**Units first: rad/s is 1/T.** (C), (D) fall at once. Then: it must lie between zero and pole.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-q30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '30', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -90603,14 +91835,21 @@ $$\begin{bmatrix} \dot x_1 \\ \dot x_2 \end{bmatrix} = \begin{bmatrix} 0 & 1 \\ 
 $$y = \begin{bmatrix} 1 & 0 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix}$$
 
 where $y$ is the output, and $r$ is the input. The damping ratio ξ and the undamped natural frequency $\omega_n$ (rad/sec) of the system are given by
-', '**Idea used:** characteristic equation $s^2 - (\text{trace})s + \det = 0$. Compare it with $s^2 + 2\xi\omega_ns + \omega_n^2 = 0$.
+', '**Answer: (A) $\xi = \dfrac{\beta}{\sqrt\alpha};\ \omega_n = \sqrt\alpha$.**
 
-1. Trace $= -2\beta$. Determinant $= \alpha$.
-2. $s^2 + 2\beta s + \alpha = 0$.
-3. $\omega_n = \sqrt\alpha$.
-4. $2\xi\omega_n = 2\beta$, so $\xi = \dfrac{\beta}{\sqrt\alpha}$.
+### The idea
+The last row holds the equation: $s^2+2\beta s+\alpha$. Compare with $s^2+2\xi\omega_ns+\omega_n^2$.
 
-**Answer: (A).**
+### This question
+$\omega_n = \sqrt\alpha$, $2\xi\sqrt\alpha = 2\beta$. Option **(A)**.
+
+### Why not the others
+- **(B)** exchanged. **(C)** upside down. The traps.
+- **(D)** only half right.
+
+```remember
+**Last row, signs turned, read backwards = coefficients.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2019-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider a state-variable model of a system $$\begin{bmatrix} \dot x1 \\ \dot x2 \end{bmatrix} = \begin{bmatrix} 0 & 1 \\ -\alpha & -2\beta...'), stem_md = 'Consider a state-variable model of a system
@@ -90620,14 +91859,21 @@ $$\begin{bmatrix} \dot x_1 \\ \dot x_2 \end{bmatrix} = \begin{bmatrix} 0 & 1 \\ 
 $$y = \begin{bmatrix} 1 & 0 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix}$$
 
 where $y$ is the output, and $r$ is the input. The damping ratio ξ and the undamped natural frequency $\omega_n$ (rad/sec) of the system are given by
-', solution_md = '**Idea used:** characteristic equation $s^2 - (\text{trace})s + \det = 0$. Compare it with $s^2 + 2\xi\omega_ns + \omega_n^2 = 0$.
+', solution_md = '**Answer: (A) $\xi = \dfrac{\beta}{\sqrt\alpha};\ \omega_n = \sqrt\alpha$.**
 
-1. Trace $= -2\beta$. Determinant $= \alpha$.
-2. $s^2 + 2\beta s + \alpha = 0$.
-3. $\omega_n = \sqrt\alpha$.
-4. $2\xi\omega_n = 2\beta$, so $\xi = \dfrac{\beta}{\sqrt\alpha}$.
+### The idea
+The last row holds the equation: $s^2+2\beta s+\alpha$. Compare with $s^2+2\xi\omega_ns+\omega_n^2$.
 
-**Answer: (A).**
+### This question
+$\omega_n = \sqrt\alpha$, $2\xi\sqrt\alpha = 2\beta$. Option **(A)**.
+
+### Why not the others
+- **(B)** exchanged. **(C)** upside down. The traps.
+- **(D)** only half right.
+
+```remember
+**Last row, signs turned, read backwards = coefficients.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '31', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -92167,28 +93413,42 @@ circuit is biased so that voltage, $V > 0$ and current, $I < 0$. If you had to d
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Consider a permanent magnet dc (PMDC) motor which is initially at rest. At $t = 0$, a dc voltage of 5 V is applied to the motor. Its speed monotonically...', 'Consider a permanent magnet dc (PMDC) motor which is initially at rest. At $t = 0$, a dc voltage of 5 V is applied to the motor. Its speed monotonically increases from 0 rad/s to 6.32 rad/s in 0.5 s and finally settles to 10 rad/s. Assuming that the armature
 inductance of the motor is negligible, the transfer function for the motor is
-', '**Idea used:** first order system: gain = final output ÷ input. At one time constant the output is 63.2% of the final value.
+', '**Answer: (B) $\dfrac{2}{0.5s + 1}$.**
 
-1. Gain: $\dfrac{10}{5} = 2$.
-2. 6.32 is 63.2% of 10. So $\tau = 0.5$ s.
-3. $G(s) = \dfrac{2}{0.5s + 1}$.
+### The idea
+6.32 of 10 rings a bell: 63.2%: that is just one time constant. And gain = end value ÷ input.
 
-**Trap:** (C) has $\tau = 2$ s and gain 4.
+### This question, step by step
+1. $\tau = 0.5$ s
+2. $\dfrac{10}{5} = 2$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** gain 10: forgets that 5 V were put on. The great trap.
+- **(C)** 0.5 as pole: τ would be 2 s. **(D)** both.
+
+```remember
+**63.2% → τ.** Form $\dfrac{K}{\tau s+1}$: K is the DC gain at once.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2020-q34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider a permanent magnet dc (PMDC) motor which is initially at rest. At $t = 0$, a dc voltage of 5 V is applied to the motor. Its speed monotonically...'), stem_md = 'Consider a permanent magnet dc (PMDC) motor which is initially at rest. At $t = 0$, a dc voltage of 5 V is applied to the motor. Its speed monotonically increases from 0 rad/s to 6.32 rad/s in 0.5 s and finally settles to 10 rad/s. Assuming that the armature
 inductance of the motor is negligible, the transfer function for the motor is
-', solution_md = '**Idea used:** first order system: gain = final output ÷ input. At one time constant the output is 63.2% of the final value.
+', solution_md = '**Answer: (B) $\dfrac{2}{0.5s + 1}$.**
 
-1. Gain: $\dfrac{10}{5} = 2$.
-2. 6.32 is 63.2% of 10. So $\tau = 0.5$ s.
-3. $G(s) = \dfrac{2}{0.5s + 1}$.
+### The idea
+6.32 of 10 rings a bell: 63.2%: that is just one time constant. And gain = end value ÷ input.
 
-**Trap:** (C) has $\tau = 2$ s and gain 4.
+### This question, step by step
+1. $\tau = 0.5$ s
+2. $\dfrac{10}{5} = 2$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** gain 10: forgets that 5 V were put on. The great trap.
+- **(C)** 0.5 as pole: τ would be 2 s. **(D)** both.
+
+```remember
+**63.2% → τ.** Form $\dfrac{K}{\tau s+1}$: K is the DC gain at once.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-q34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '34', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -92464,37 +93724,45 @@ Option **(C)**.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A stable real linear time-invariant system with single pole at $p$, has a transfer function $H(s) = \dfrac{s^2 + 100}{s - p}$ with a dc gain of 5. The...', 'A stable real linear time-invariant system with single pole at $p$, has a transfer function $H(s) = \dfrac{s^2 + 100}{s - p}$ with a dc gain of 5. The smallest positive frequency, in rad/s, at unity gain is closest to:
-', '**Idea used:** the DC gain gives the pole. Then set $|H(j\omega)| = 1$.
+', '**Answer: (A) 8.84.**
 
-1. $H(0) = \dfrac{100}{-p} = 5$, so $p = -20$.
-2. $|H(j\omega)| = \dfrac{|100 - \omega^2|}{\sqrt{\omega^2 + 400}} = 1$.
-3. Put $x = \omega^2$: $(100 - x)^2 = x + 400$.
-4. $x^2 - 201x + 9600 = 0$.
-5. $x = \dfrac{201 \pm \sqrt{40401 - 38400}}{2} = \dfrac{201 \pm 44.7}{2}$: 78.13 or 122.87.
-6. $\omega = \sqrt{78.13} = 8.84$ rad/s.
+### The idea
+First the DC gain gives the pole. Then set the size equal to 1.
 
-**Without a calculator:** the gain is zero at $\omega = 10$ and 5 at $\omega = 0$. So it becomes 1 just before 10. Only 8.84 fits.
+### This question, step by step
+1. $\dfrac{100}{-p} = 5\Rightarrow p = -20$ (stable ✓)
+2. $(100-x)^2 = x+400$ with $x = \omega^2$
+3. $x^2-201x+9600 = 0$: $x = 78.1$ or 122.9
+4. $\sqrt{78.1} = 8.84$. Option **(A)**.
 
-**Trap:** (C) and (D) are $\omega^2$. (B) is the second crossing.
+### Why not the others
+- **(C) 78.13** forgets the root. The great trap.
+- **(B) 11.08** the second frequency. **(D)** both.
 
-**Answer: (A) 8.84.**
+```remember
+**At ω = 10 the gain is 0 (zero there), so it crosses 1 once before and once after.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2020-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A stable real linear time-invariant system with single pole at $p$, has a transfer function $H(s) = \dfrac{s^2 + 100}{s - p}$ with a dc gain of 5. The...'), stem_md = 'A stable real linear time-invariant system with single pole at $p$, has a transfer function $H(s) = \dfrac{s^2 + 100}{s - p}$ with a dc gain of 5. The smallest positive frequency, in rad/s, at unity gain is closest to:
-', solution_md = '**Idea used:** the DC gain gives the pole. Then set $|H(j\omega)| = 1$.
+', solution_md = '**Answer: (A) 8.84.**
 
-1. $H(0) = \dfrac{100}{-p} = 5$, so $p = -20$.
-2. $|H(j\omega)| = \dfrac{|100 - \omega^2|}{\sqrt{\omega^2 + 400}} = 1$.
-3. Put $x = \omega^2$: $(100 - x)^2 = x + 400$.
-4. $x^2 - 201x + 9600 = 0$.
-5. $x = \dfrac{201 \pm \sqrt{40401 - 38400}}{2} = \dfrac{201 \pm 44.7}{2}$: 78.13 or 122.87.
-6. $\omega = \sqrt{78.13} = 8.84$ rad/s.
+### The idea
+First the DC gain gives the pole. Then set the size equal to 1.
 
-**Without a calculator:** the gain is zero at $\omega = 10$ and 5 at $\omega = 0$. So it becomes 1 just before 10. Only 8.84 fits.
+### This question, step by step
+1. $\dfrac{100}{-p} = 5\Rightarrow p = -20$ (stable ✓)
+2. $(100-x)^2 = x+400$ with $x = \omega^2$
+3. $x^2-201x+9600 = 0$: $x = 78.1$ or 122.9
+4. $\sqrt{78.1} = 8.84$. Option **(A)**.
 
-**Trap:** (C) and (D) are $\omega^2$. (B) is the second crossing.
+### Why not the others
+- **(C) 78.13** forgets the root. The great trap.
+- **(B) 11.08** the second frequency. **(D)** both.
 
-**Answer: (A) 8.84.**
+```remember
+**At ω = 10 the gain is 0 (zero there), so it crosses 1 once before and once after.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '41', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -92882,30 +94150,44 @@ The current depends on two uncertain things, $V$ and $V_T$. Ask for each: how mu
 __________.
 
 ![Long straight wire along z with I = 2 A, and a square loop of side a = 1 m whose near side is d = 1 m away](fig:q-gate2020-q55)
-', '**Idea used:** the field of the wire is $B = \dfrac{\mu_0I}{2\pi r}$. Add up the flux through the loop, then $M = \dfrac{\Phi}{I}$.
+', '**Answer: (B) 138.63.**
 
-1. $\Phi = \displaystyle\int_1^2\dfrac{\mu_0I}{2\pi r} \times 1\,dr = \dfrac{\mu_0I}{2\pi}\ln2$.
-2. $M = \dfrac{\mu_0}{2\pi}\ln2 = 2 \times 10^{-7} \times 0.6931$.
-3. $M = 1.386 \times 10^{-7}$ H = 138.6 nH.
+### The idea
+The wire''s field gets weaker with distance, so one must add up strip by strip over the loop: that gives a logarithm.
 
-**Trap:** M does not depend on the current. (D) 277 nWb is the flux for 2 A.
+### This question, step by step
+1. $\Phi = \dfrac{\mu_0I}{2\pi}\cdot1\cdot\ln\dfrac21$
+2. $M = \dfrac\Phi I = 2\times10^{-7}\cdot0.693 = 138.6$ nH. Option **(B)**.
 
-**Answer: 138.63 nH** (official range 138.10 to 139.20).
+### Why not the others
+- **(D) 277** the flux for 2 A, not divided. The great trap.
+- **(C) 200** field at 1 m everywhere. **(A)** at 2 m.
+
+```remember
+$M = \dfrac{\mu_0a}{2\pi}\ln\dfrac{\text{far}}{\text{near}}$. **The current cancels.** Between 100 and 200 ✓.
+```
 ', 'READY', 'NAT', 138.1, 139.2, 2, 'OFFICIAL_KEY', 'gate2020-q55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A conducting square loop of side length 1 m is placed at a distance of 1 m from a long straight wire carrying a current I = 2 A as shown below. The mutual...'), stem_md = 'A conducting square loop of side length 1 m is placed at a distance of 1 m from a long straight wire carrying a current I = 2 A as shown below. The mutual inductance, in nH (rounded off to 2 decimal places), between the conducting loop and the long wire is
 __________.
 
 ![Long straight wire along z with I = 2 A, and a square loop of side a = 1 m whose near side is d = 1 m away](fig:q-gate2020-q55)
-', solution_md = '**Idea used:** the field of the wire is $B = \dfrac{\mu_0I}{2\pi r}$. Add up the flux through the loop, then $M = \dfrac{\Phi}{I}$.
+', solution_md = '**Answer: (B) 138.63.**
 
-1. $\Phi = \displaystyle\int_1^2\dfrac{\mu_0I}{2\pi r} \times 1\,dr = \dfrac{\mu_0I}{2\pi}\ln2$.
-2. $M = \dfrac{\mu_0}{2\pi}\ln2 = 2 \times 10^{-7} \times 0.6931$.
-3. $M = 1.386 \times 10^{-7}$ H = 138.6 nH.
+### The idea
+The wire''s field gets weaker with distance, so one must add up strip by strip over the loop: that gives a logarithm.
 
-**Trap:** M does not depend on the current. (D) 277 nWb is the flux for 2 A.
+### This question, step by step
+1. $\Phi = \dfrac{\mu_0I}{2\pi}\cdot1\cdot\ln\dfrac21$
+2. $M = \dfrac\Phi I = 2\times10^{-7}\cdot0.693 = 138.6$ nH. Option **(B)**.
 
-**Answer: 138.63 nH** (official range 138.10 to 139.20).
+### Why not the others
+- **(D) 277** the flux for 2 A, not divided. The great trap.
+- **(C) 200** field at 1 m everywhere. **(A)** at 2 m.
+
+```remember
+$M = \dfrac{\mu_0a}{2\pi}\ln\dfrac{\text{far}}{\text{near}}$. **The current cancels.** Between 100 and 200 ✓.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 138.1, nat_max = 139.2, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-q55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '55', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -94493,27 +95775,45 @@ Load is only a resistor → take the **size** of the Thevenin impedance.
     VALUES (subj, tid, 'One coulomb of point charge moving with a uniform velocity $10\hat x$ m/s enters the region $x \ge 0$ having a magnetic flux density $\vec B = (10y\hat x +...', 'One coulomb of point charge moving with a uniform velocity $10\hat x$ m/s enters the region $x \ge 0$ having a magnetic flux density $\vec B = (10y\hat x + 10x\hat y + 10\hat z)$ T. The magnitude of force on the charge at $x = 0^+$ is ________ N.
 
 ($\hat x$, $\hat y$, and $\hat z$ are unit vectors along x-axis, y-axis, and z-axis, respectively.)
-', '**Idea used:** $\vec F = q\vec v \times \vec B$. The part of B along the velocity gives no force.
+', '**Answer: (B) 100.**
 
-1. $x$ part ($10y$): along the velocity. No force.
-2. $y$ part: $10x = 0$ at $x = 0^+$.
-3. $z$ part: 10 T, at a right angle to the velocity.
-4. $F = 1 \times 10 \times 10 = 100$ N (in the $-y$ direction, because $\hat x \times \hat z = -\hat y$).
+### The idea
+A magnetic field pushes only **across** the motion. What of B lies along the velocity does nothing.
 
-**Answer: 100 N.**
+### This question, step by step
+1. x part: along the velocity: 0
+2. y part: $10x = 0$ at the entry
+3. z part: 10 T: $1\cdot10\cdot10 = 100$ N. Option **(B)**.
+
+### Why not the others
+- **(C)**, **(D)** put in $x = 1$ or $y = 1$. The great trap: at $x = 0^+$ this part is zero.
+- **(A)** forgets the z part.
+
+```remember
+**F = q v B sin(angle), upright to both.** It never changes the speed, only the direction.
+```
 ', 'READY', 'NAT', 100, 100, 2, 'OFFICIAL_KEY', 'gate2021-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'One coulomb of point charge moving with a uniform velocity $10\hat x$ m/s enters the region $x \ge 0$ having a magnetic flux density $\vec B = (10y\hat x +...'), stem_md = 'One coulomb of point charge moving with a uniform velocity $10\hat x$ m/s enters the region $x \ge 0$ having a magnetic flux density $\vec B = (10y\hat x + 10x\hat y + 10\hat z)$ T. The magnitude of force on the charge at $x = 0^+$ is ________ N.
 
 ($\hat x$, $\hat y$, and $\hat z$ are unit vectors along x-axis, y-axis, and z-axis, respectively.)
-', solution_md = '**Idea used:** $\vec F = q\vec v \times \vec B$. The part of B along the velocity gives no force.
+', solution_md = '**Answer: (B) 100.**
 
-1. $x$ part ($10y$): along the velocity. No force.
-2. $y$ part: $10x = 0$ at $x = 0^+$.
-3. $z$ part: 10 T, at a right angle to the velocity.
-4. $F = 1 \times 10 \times 10 = 100$ N (in the $-y$ direction, because $\hat x \times \hat z = -\hat y$).
+### The idea
+A magnetic field pushes only **across** the motion. What of B lies along the velocity does nothing.
 
-**Answer: 100 N.**
+### This question, step by step
+1. x part: along the velocity: 0
+2. y part: $10x = 0$ at the entry
+3. z part: 10 T: $1\cdot10\cdot10 = 100$ N. Option **(B)**.
+
+### Why not the others
+- **(C)**, **(D)** put in $x = 1$ or $y = 1$. The great trap: at $x = 0^+$ this part is zero.
+- **(A)** forgets the z part.
+
+```remember
+**F = q v B sin(angle), upright to both.** It never changes the speed, only the direction.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 100, nat_max = 100, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '41', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -94538,26 +95838,40 @@ Load is only a resistor → take the **size** of the Thevenin impedance.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Consider a large parallel plate capacitor. The gap $d$ between the two plates is filled entirely with a dielectric slab of relative permittivity 5. The...', 'Consider a large parallel plate capacitor. The gap $d$ between the two plates is filled entirely with a dielectric slab of relative permittivity 5. The plates are initially charged to a potential difference of V volts and then disconnected from the source. If the
 dielectric slab is pulled out completely, then the ratio of the new electric field $E_2$ in the gap to the original electric field $E_1$ is _________.
-', '**Idea used:** the source is disconnected, so the **charge** cannot change.
+', '**Answer: (C) 5.**
 
-1. $E = \dfrac{D}{\varepsilon} = \dfrac{\sigma}{\varepsilon_0\varepsilon_r}$. σ is constant.
-2. $\varepsilon_r$ goes from 5 to 1. So E becomes 5 times.
+### The idea
+First question: battery on or off? Off: the **charge** is caught and stays. The material no longer weakens the field: it rises to the 5-fold.
 
-**Trap:** (B) 1 is right when the source stays connected (V constant).
+### This question
+$E = \dfrac{\sigma}{\varepsilon}$, ε drops to a fifth: 5. Option **(C)**.
 
-**Answer: 5.**
+### Why not the others
+- **(B) 1** if the battery were still connected. The great trap.
+- **(A)** upside down. **(D)** squared.
+
+```remember
+**Disconnected: Q fixed. Connected: V fixed.** (Pulling the slab out costs work: the energy also rises 5-fold.)
+```
 ', 'READY', 'NAT', 5, 5, 2, 'OFFICIAL_KEY', 'gate2021-q42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider a large parallel plate capacitor. The gap $d$ between the two plates is filled entirely with a dielectric slab of relative permittivity 5. The...'), stem_md = 'Consider a large parallel plate capacitor. The gap $d$ between the two plates is filled entirely with a dielectric slab of relative permittivity 5. The plates are initially charged to a potential difference of V volts and then disconnected from the source. If the
 dielectric slab is pulled out completely, then the ratio of the new electric field $E_2$ in the gap to the original electric field $E_1$ is _________.
-', solution_md = '**Idea used:** the source is disconnected, so the **charge** cannot change.
+', solution_md = '**Answer: (C) 5.**
 
-1. $E = \dfrac{D}{\varepsilon} = \dfrac{\sigma}{\varepsilon_0\varepsilon_r}$. σ is constant.
-2. $\varepsilon_r$ goes from 5 to 1. So E becomes 5 times.
+### The idea
+First question: battery on or off? Off: the **charge** is caught and stays. The material no longer weakens the field: it rises to the 5-fold.
 
-**Trap:** (B) 1 is right when the source stays connected (V constant).
+### This question
+$E = \dfrac{\sigma}{\varepsilon}$, ε drops to a fifth: 5. Option **(C)**.
 
-**Answer: 5.**
+### Why not the others
+- **(B) 1** if the battery were still connected. The great trap.
+- **(A)** upside down. **(D)** squared.
+
+```remember
+**Disconnected: Q fixed. Connected: V fixed.** (Pulling the slab out costs work: the energy also rises 5-fold.)
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 5, nat_max = 5, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '42', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -94738,30 +96052,46 @@ ________ Ω. (Round off to 2 decimal places.) Neglect magnetizing current and st
 rad/s. (Round off to 2 decimal places.)
 
 ![Unity feedback loop with Gc(s) and Gp(s) in series](fig:q-gate2021-q46)
-', '**Idea used:** find the closed loop denominator, then $\omega_d = \omega_n\sqrt{1 - \zeta^2}$.
+', '**Answer: (B) 10.91.**
 
-1. $s(1 + 0.1s) + 14.4 = 0$. Times 10: $s^2 + 10s + 144 = 0$.
-2. $\omega_n = 12$ rad/s. The real part of the poles is $-5$.
-3. $\omega_d = \sqrt{144 - 25} = \sqrt{119} = 10.91$ rad/s.
+### The idea
+The poles are at $-5\pm j\ldots$. The damped frequency is the **height** of the pole, $\omega_n$ its distance from the origin. Pythagoras.
 
-**Without a calculator:** $11^2 = 121$, so $\sqrt{119}$ is a little below 11.
+### This question, step by step
+1. $s^2+10s+144$
+2. $\omega_n = 12$, real part 5
+3. $\sqrt{144-25} = 10.91$. Option **(B)**.
 
-**Answer: 10.91 rad/s** (official range 10.80 to 11.00).
+### Why not the others
+- **(C) 12** the undamped one. The great trap.
+- **(A) 5** the real part. **(D) 13** adds instead of taking off.
+
+```remember
+$\omega_d = \sqrt{\omega_n^2-(\zeta\omega_n)^2}$. No need for ζ itself.
+```
 ', 'READY', 'NAT', 10.8, 11.0, 2, 'OFFICIAL_KEY', 'gate2021-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider a closed-loop system as shown. $Gp(s) = \dfrac{14.4}{s(1 + 0.1s)}$ is the plant transfer function and $Gc(s) = 1$ is the compensator. For a...'), stem_md = 'Consider a closed-loop system as shown. $G_p(s) = \dfrac{14.4}{s(1 + 0.1s)}$ is the plant transfer function and $G_c(s) = 1$ is the compensator. For a unit-step input, the output response has damped oscillations. The damped natural frequency is _______________
 rad/s. (Round off to 2 decimal places.)
 
 ![Unity feedback loop with Gc(s) and Gp(s) in series](fig:q-gate2021-q46)
-', solution_md = '**Idea used:** find the closed loop denominator, then $\omega_d = \omega_n\sqrt{1 - \zeta^2}$.
+', solution_md = '**Answer: (B) 10.91.**
 
-1. $s(1 + 0.1s) + 14.4 = 0$. Times 10: $s^2 + 10s + 144 = 0$.
-2. $\omega_n = 12$ rad/s. The real part of the poles is $-5$.
-3. $\omega_d = \sqrt{144 - 25} = \sqrt{119} = 10.91$ rad/s.
+### The idea
+The poles are at $-5\pm j\ldots$. The damped frequency is the **height** of the pole, $\omega_n$ its distance from the origin. Pythagoras.
 
-**Without a calculator:** $11^2 = 121$, so $\sqrt{119}$ is a little below 11.
+### This question, step by step
+1. $s^2+10s+144$
+2. $\omega_n = 12$, real part 5
+3. $\sqrt{144-25} = 10.91$. Option **(B)**.
 
-**Answer: 10.91 rad/s** (official range 10.80 to 11.00).
+### Why not the others
+- **(C) 12** the undamped one. The great trap.
+- **(A) 5** the real part. **(D) 13** adds instead of taking off.
+
+```remember
+$\omega_d = \sqrt{\omega_n^2-(\zeta\omega_n)^2}$. No need for ζ itself.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 10.8, nat_max = 11.0, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '46', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -94813,32 +96143,46 @@ rad/s. (Round off to 2 decimal places.)
 should not exceed 0.1 unit. The minimum value of K is __________. (Round off to 2 decimal places.)
 
 ![Unity feedback loop. The disturbance D(s) is added between Gc(s) and Gp(s)](fig:q-gate2021-q47)
-', '**Idea used:** with R = 0 the output made by the disturbance is the error. In steady state use the DC gains.
+', '**Answer: (C) 9.55.**
 
-1. $\dfrac{C}{D} = \dfrac{G_p}{1 + G_cG_p}$.
-2. DC gains: $G_p(0) = 2.2$ and $G_c(0) = K$.
-3. $\dfrac{2.2}{1 + 2.2K} \le 0.1$.
-4. $1 + 2.2K \ge 22$, so $K \ge \dfrac{21}{2.2} = 9.545$.
+### The idea
+Only the disturbance is at work (R = 0). What it leaves at the output **is** the error. In the end all time constants are 1: only the bare gains count.
 
-**Trap:** the time constants do not matter in the steady state.
+### This question, step by step
+1. $\dfrac{2.2}{1+2.2K}\le0.1$
+2. $1+2.2K\ge22$
+3. $K\ge9.55$. Option **(C)**.
 
-**Answer: 9.55** (official range 9.50 to 9.60).
+### Why not the others
+- **(A) 4.09** $= \dfrac{9}{2.2}$: takes the error of a set-point step ($\frac{1}{1+2.2K}$). The great trap.
+- **(D)** forgets the 1. **(B)** $\frac{10}{2.2}$.
+
+```remember
+**Above stands only what lies between disturbance and output,** below the whole loop.
+```
 ', 'READY', 'NAT', 9.5, 9.6, 3, 'OFFICIAL_KEY', 'gate2021-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the given figure, plant $Gp(s) = \dfrac{2.2}{(1 + 0.1s)(1 + 0.4s)(1 + 1.2s)}$ and compensator $Gc(s) = K\left(\dfrac{1 + T1s}{1 + T2s}\right)$. The...'), stem_md = 'In the given figure, plant $G_p(s) = \dfrac{2.2}{(1 + 0.1s)(1 + 0.4s)(1 + 1.2s)}$ and compensator $G_c(s) = K\left(\dfrac{1 + T_1s}{1 + T_2s}\right)$. The external disturbance input is D(s). It is desired that when the disturbance is a unit step, the steady-state error
 should not exceed 0.1 unit. The minimum value of K is __________. (Round off to 2 decimal places.)
 
 ![Unity feedback loop. The disturbance D(s) is added between Gc(s) and Gp(s)](fig:q-gate2021-q47)
-', solution_md = '**Idea used:** with R = 0 the output made by the disturbance is the error. In steady state use the DC gains.
+', solution_md = '**Answer: (C) 9.55.**
 
-1. $\dfrac{C}{D} = \dfrac{G_p}{1 + G_cG_p}$.
-2. DC gains: $G_p(0) = 2.2$ and $G_c(0) = K$.
-3. $\dfrac{2.2}{1 + 2.2K} \le 0.1$.
-4. $1 + 2.2K \ge 22$, so $K \ge \dfrac{21}{2.2} = 9.545$.
+### The idea
+Only the disturbance is at work (R = 0). What it leaves at the output **is** the error. In the end all time constants are 1: only the bare gains count.
 
-**Trap:** the time constants do not matter in the steady state.
+### This question, step by step
+1. $\dfrac{2.2}{1+2.2K}\le0.1$
+2. $1+2.2K\ge22$
+3. $K\ge9.55$. Option **(C)**.
 
-**Answer: 9.55** (official range 9.50 to 9.60).
+### Why not the others
+- **(A) 4.09** $= \dfrac{9}{2.2}$: takes the error of a set-point step ($\frac{1}{1+2.2K}$). The great trap.
+- **(D)** forgets the 1. **(B)** $\frac{10}{2.2}$.
+
+```remember
+**Above stands only what lies between disturbance and output,** below the whole loop.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 9.5, nat_max = 9.6, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '47', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -94899,13 +96243,21 @@ should not exceed 0.1 unit. The minimum value of K is __________. (Round off to 
 $$\dot x = -x + u, \qquad y = x$$
 
 where, $x$ is the state variable, $u$ is the control input and $y$ is the controlled output. Let $u = -Kx$ be the control law, where K is the controller gain. To place a closed-loop pole at −2, the value of K is ______________.
-', '**Idea used:** put the control law in the equation.
+', '**Answer: (A) 1.**
 
-1. $\dot x = -x - Kx = -(1 + K)x$.
-2. Pole: $s = -(1 + K) = -2$.
-3. $K = 1$.
+### The idea
+Feedback $-Kx$ simply joins the $-x$ that is there already.
 
-**Answer: 1.**
+### This question
+$\dot x = -(1+K)x$. Pole −2: $K = 1$. Option **(A)**.
+
+### Why not the others
+- **(B) 2** forgets the pole the system has. The great trap.
+- **(C)**, **(D)** signs.
+
+```remember
+**One pushes the pole from −1 to −2: distance 1.**
+```
 ', 'READY', 'NAT', 1, 1, 1, 'OFFICIAL_KEY', 'gate2021-q49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The state space representation of a first-order system is given as $$\dot x = -x + u, \qquad y = x$$ where, $x$ is the state variable, $u$ is the control...'), stem_md = 'The state space representation of a first-order system is given as
@@ -94913,13 +96265,21 @@ where, $x$ is the state variable, $u$ is the control input and $y$ is the contro
 $$\dot x = -x + u, \qquad y = x$$
 
 where, $x$ is the state variable, $u$ is the control input and $y$ is the controlled output. Let $u = -Kx$ be the control law, where K is the controller gain. To place a closed-loop pole at −2, the value of K is ______________.
-', solution_md = '**Idea used:** put the control law in the equation.
+', solution_md = '**Answer: (A) 1.**
 
-1. $\dot x = -x - Kx = -(1 + K)x$.
-2. Pole: $s = -(1 + K) = -2$.
-3. $K = 1$.
+### The idea
+Feedback $-Kx$ simply joins the $-x$ that is there already.
 
-**Answer: 1.**
+### This question
+$\dot x = -(1+K)x$. Pole −2: $K = 1$. Option **(A)**.
+
+### Why not the others
+- **(B) 2** forgets the pole the system has. The great trap.
+- **(C)**, **(D)** signs.
+
+```remember
+**One pushes the pole from −1 to −2: distance 1.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1, nat_max = 1, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '49', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -95836,17 +97196,27 @@ Based on the above statements, the only INCORRECT option given below is:
 The steady state output of the system, to the input $r(t)$, is given as $y(t) = a + b\sin(10t + \theta)$. The values of ''a'' and ''b'' will be
 
 ![Input r(t) = 1 + 0.1 sin(10t) goes through G(s) and gives y(t)](fig:q-gate2022-q37)
-', '**Idea used:** in steady state each part of the input is multiplied by the gain at its own frequency.
+', '**Answer: (A) $a = 1, b = 10$.**
 
-**With the denominator $s^2 + 0.1s + 100$:**
+### The idea
+Each part of the input gets the gain at **its own** frequency: the constant at 0, the sine at 10.
 
-1. Constant part ($\omega = 0$): $G(0) = \dfrac{100}{100} = 1$. So $a = 1 \times 1 = 1$.
-2. Sine part ($\omega = 10$): $(j10)^2 = -100$. This cancels the +100. $G(j10) = \dfrac{100}{j1}$, size 100.
-3. $b = 0.1 \times 100 = 10$.
+### This question, step by step (with 100 as last term)
+1. $G(0) = 1$: $a = 1$
+2. $G(j10) = \dfrac{100}{-100+j1+100}$: size 100
+3. $b = 0.1\times100 = 10$. Option **(A)**.
 
-**About the misprint:** with 10 as printed, $a = \dfrac{100}{10} = 10$ and $b = 0.1 \times \dfrac{100}{90} = 0.11$. No option has these values. The official answer is (A), so the paper meant 100: the sine is then exactly at the resonance of the system.
+### Why not the others
+- **(C) 100** forgets the 0.1. The great trap.
+- **(B)**, **(D)** exchanged.
 
-**Answer: (A).**
+```watchout
+**Misprint in the paper:** it prints $s^2+0.1s+10$. Then $a = 10$ and $b\approx0.11$, which is no option. With 100 the official answer (A) comes out.
+```
+
+```remember
+**Resonance: $s^2$ and $\omega_n^2$ cancel, only the damping is left.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2022-q37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An LTI system is shown in the figure where $G(s) = \dfrac{100}{s^2 + 0.1s + 10}$ (the paper prints 10 as the last term; it must be read as 100, see the...'), stem_md = 'An LTI system is shown in the figure where $G(s) = \dfrac{100}{s^2 + 0.1s + 10}$ (the paper prints 10 as the last term; it must be read as **100**, see the solution).
@@ -95854,17 +97224,27 @@ The steady state output of the system, to the input $r(t)$, is given as $y(t) = 
 The steady state output of the system, to the input $r(t)$, is given as $y(t) = a + b\sin(10t + \theta)$. The values of ''a'' and ''b'' will be
 
 ![Input r(t) = 1 + 0.1 sin(10t) goes through G(s) and gives y(t)](fig:q-gate2022-q37)
-', solution_md = '**Idea used:** in steady state each part of the input is multiplied by the gain at its own frequency.
+', solution_md = '**Answer: (A) $a = 1, b = 10$.**
 
-**With the denominator $s^2 + 0.1s + 100$:**
+### The idea
+Each part of the input gets the gain at **its own** frequency: the constant at 0, the sine at 10.
 
-1. Constant part ($\omega = 0$): $G(0) = \dfrac{100}{100} = 1$. So $a = 1 \times 1 = 1$.
-2. Sine part ($\omega = 10$): $(j10)^2 = -100$. This cancels the +100. $G(j10) = \dfrac{100}{j1}$, size 100.
-3. $b = 0.1 \times 100 = 10$.
+### This question, step by step (with 100 as last term)
+1. $G(0) = 1$: $a = 1$
+2. $G(j10) = \dfrac{100}{-100+j1+100}$: size 100
+3. $b = 0.1\times100 = 10$. Option **(A)**.
 
-**About the misprint:** with 10 as printed, $a = \dfrac{100}{10} = 10$ and $b = 0.1 \times \dfrac{100}{90} = 0.11$. No option has these values. The official answer is (A), so the paper meant 100: the sine is then exactly at the resonance of the system.
+### Why not the others
+- **(C) 100** forgets the 0.1. The great trap.
+- **(B)**, **(D)** exchanged.
 
-**Answer: (A).**
+```watchout
+**Misprint in the paper:** it prints $s^2+0.1s+10$. Then $a = 10$ and $b\approx0.11$, which is no option. With 100 the official answer (A) comes out.
+```
+
+```remember
+**Resonance: $s^2$ and $\omega_n^2$ cancel, only the damping is left.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '37', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -95904,16 +97284,23 @@ The Nyquist contour in the $s$-plane encloses the entire right half plane and a 
 corresponding to the Nyquist contour, is denoted as $N$. Then $N$ equals to
 
 ![Nyquist contour: up the imaginary axis, passing the origin on its left side, and closing by a large half circle on the right](fig:q-gate2022-q38)
-', '**Idea used:** encirclements = difference between the poles and the zeros of $1 + G(s)$ inside the contour: $|N| = |P - Z|$.
+', '**Answer: (B) 1.**
 
-1. Poles of G: $s = 0$ and $s = -1$.
-2. The contour goes around the origin on the **left** side. So the pole at $s = 0$ is **inside**: $P = 1$. (The pole at $-1$ is outside.)
-3. Zeros of $1 + G$: $s^2 + s + 1 = 0$. Both roots are in the left half plane: $Z = 0$.
-4. $N = P - Z = 1$ (counter-clockwise).
+### The idea
+The usual path avoids the pole at the origin on its right side, leaving it outside. Here the path goes round it on the **left**: so the pole counts as inside.
 
-**Trap:** the usual contour leaves the pole at the origin outside. Then $P = 0$ and $N = 0$. The closed loop is stable in both cases.
+### This question, step by step
+1. $P = 1$ (the origin)
+2. Closed: $s^2+s+1$: both left: $Z = 0$
+3. One turn. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+**(A) 0** is the answer for the usual path. The great trap: look at the drawing.
+**(C)**, **(D)** no.
+
+```remember
+**Same system, other path, other number of turns; the system stays stable.** (Anticlockwise here.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2022-q38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The open loop transfer function of a unity gain negative feedback system is given as $G(s) = \dfrac{1}{s(s + 1)}$. The Nyquist contour in the $s$-plane...'), stem_md = 'The open loop transfer function of a unity gain negative feedback system is given as $G(s) = \dfrac{1}{s(s + 1)}$.
@@ -95922,16 +97309,23 @@ The Nyquist contour in the $s$-plane encloses the entire right half plane and a 
 corresponding to the Nyquist contour, is denoted as $N$. Then $N$ equals to
 
 ![Nyquist contour: up the imaginary axis, passing the origin on its left side, and closing by a large half circle on the right](fig:q-gate2022-q38)
-', solution_md = '**Idea used:** encirclements = difference between the poles and the zeros of $1 + G(s)$ inside the contour: $|N| = |P - Z|$.
+', solution_md = '**Answer: (B) 1.**
 
-1. Poles of G: $s = 0$ and $s = -1$.
-2. The contour goes around the origin on the **left** side. So the pole at $s = 0$ is **inside**: $P = 1$. (The pole at $-1$ is outside.)
-3. Zeros of $1 + G$: $s^2 + s + 1 = 0$. Both roots are in the left half plane: $Z = 0$.
-4. $N = P - Z = 1$ (counter-clockwise).
+### The idea
+The usual path avoids the pole at the origin on its right side, leaving it outside. Here the path goes round it on the **left**: so the pole counts as inside.
 
-**Trap:** the usual contour leaves the pole at the origin outside. Then $P = 0$ and $N = 0$. The closed loop is stable in both cases.
+### This question, step by step
+1. $P = 1$ (the origin)
+2. Closed: $s^2+s+1$: both left: $Z = 0$
+3. One turn. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+**(A) 0** is the answer for the usual path. The great trap: look at the drawing.
+**(C)**, **(D)** no.
+
+```remember
+**Same system, other path, other number of turns; the system stays stable.** (Anticlockwise here.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '38', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -95979,27 +97373,45 @@ corresponding to the Nyquist contour, is denoted as $N$. Then $N$ equals to
     VALUES (subj, tid, 'The damping ratio and undamped natural frequency of a closed loop system as shown in the figure, are denoted as ζ and $\omegan$, respectively. The values of...', 'The damping ratio and undamped natural frequency of a closed loop system as shown in the figure, are denoted as ζ and $\omega_n$, respectively. The values of ζ and $\omega_n$ are
 
 ![Two blocks 10/s in series. Unity feedback around the first block, and unity feedback around everything](fig:q-gate2022-q39)
-', '**Idea used:** solve the inner loop first, then the outer loop.
+', '**Answer: (A) $\zeta = 0.5$ and $\omega_n = 10$ rad/s.**
 
-1. Inner loop: $\dfrac{10/s}{1 + 10/s} = \dfrac{10}{s + 10}$.
-2. Forward path: $\dfrac{10}{s + 10} \times \dfrac{10}{s} = \dfrac{100}{s^2 + 10s}$.
-3. Outer loop: $\dfrac{100}{s^2 + 10s + 100}$.
-4. $\omega_n = \sqrt{100} = 10$ rad/s. $2\zeta\omega_n = 10$, so $\zeta = 0.5$.
+### The idea
+First the inner loop: an integrator with feedback is $\dfrac{10}{s+10}$. Then the outer one.
 
-**Answer: (A).**
+### This question, step by step
+1. Forward: $\dfrac{100}{s(s+10)}$
+2. Closed: $\dfrac{100}{s^2+10s+100}$
+3. $\omega_n = 10$, $2\zeta\cdot10 = 10$: $\zeta = 0.5$. Option **(A)**.
+
+### Why not the others
+- **(D) 100** forgets the root. **(C)** guess.
+- **(B)** forgets the 2 and more. The trap.
+
+```remember
+**Without the inner loop:** $s^2+100$: no damping, swings for ever. The inner loop is the brake.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2022-q39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The damping ratio and undamped natural frequency of a closed loop system as shown in the figure, are denoted as ζ and $\omegan$, respectively. The values of...'), stem_md = 'The damping ratio and undamped natural frequency of a closed loop system as shown in the figure, are denoted as ζ and $\omega_n$, respectively. The values of ζ and $\omega_n$ are
 
 ![Two blocks 10/s in series. Unity feedback around the first block, and unity feedback around everything](fig:q-gate2022-q39)
-', solution_md = '**Idea used:** solve the inner loop first, then the outer loop.
+', solution_md = '**Answer: (A) $\zeta = 0.5$ and $\omega_n = 10$ rad/s.**
 
-1. Inner loop: $\dfrac{10/s}{1 + 10/s} = \dfrac{10}{s + 10}$.
-2. Forward path: $\dfrac{10}{s + 10} \times \dfrac{10}{s} = \dfrac{100}{s^2 + 10s}$.
-3. Outer loop: $\dfrac{100}{s^2 + 10s + 100}$.
-4. $\omega_n = \sqrt{100} = 10$ rad/s. $2\zeta\omega_n = 10$, so $\zeta = 0.5$.
+### The idea
+First the inner loop: an integrator with feedback is $\dfrac{10}{s+10}$. Then the outer one.
 
-**Answer: (A).**
+### This question, step by step
+1. Forward: $\dfrac{100}{s(s+10)}$
+2. Closed: $\dfrac{100}{s^2+10s+100}$
+3. $\omega_n = 10$, $2\zeta\cdot10 = 10$: $\zeta = 0.5$. Option **(A)**.
+
+### Why not the others
+- **(D) 100** forgets the root. **(C)** guess.
+- **(B)** forgets the 2 and more. The trap.
+
+```remember
+**Without the inner loop:** $s^2+100$: no damping, swings for ever. The inner loop is the brake.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '39', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -96209,29 +97621,45 @@ plant 1 and plant 2 in MW, respectively, are
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'If the magnetic field intensity (H) in a conducting region is given by the expression, $\mathbf H = x^2\hat i + x^2y^2\hat j + x^2y^2z^2\hat k$ A/m. The...', 'If the magnetic field intensity (**H**) in a conducting region is given by the expression, $\mathbf H = x^2\hat i + x^2y^2\hat j + x^2y^2z^2\hat k$ A/m. The magnitude of the current density, in A/m², at $x = 1$ m, $y = 2$ m, and $z = 1$ m, is
-', '**Idea used:** $\vec J = \nabla \times \vec H$ (Ampere''s law for steady currents).
+', '**Answer: (B) 12.**
 
-1. $J_x = \dfrac{\partial H_z}{\partial y} - \dfrac{\partial H_y}{\partial z} = 2x^2yz^2 - 0 = 4$.
-2. $J_y = \dfrac{\partial H_x}{\partial z} - \dfrac{\partial H_z}{\partial x} = 0 - 2xy^2z^2 = -8$.
-3. $J_z = \dfrac{\partial H_y}{\partial x} - \dfrac{\partial H_x}{\partial y} = 2xy^2 - 0 = 8$.
-4. $|J| = \sqrt{4^2 + 8^2 + 8^2} = \sqrt{144} = 12$ A/m².
+### The idea
+Ampere: current density = curl of H. Three crosswise differences, then Pythagoras in space.
 
-**Without a calculator:** $4(1, 2, 2)$, and $\sqrt{1 + 4 + 4} = 3$. So $4 \times 3 = 12$.
+### This question, step by step (x = 1, y = 2, z = 1)
+1. $J_x = 2x^2yz^2 = 4$
+2. $J_y = -2xy^2z^2 = -8$
+3. $J_z = 2xy^2 = 8$
+4. $\sqrt{16+64+64} = 12$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(D) 20** adds straight. The great trap.
+- **(A)**, **(C)** only one or two parts.
+
+```remember
+**4, 8, 8 → 12** (like 1, 2, 2 → 3).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2022-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'If the magnetic field intensity (H) in a conducting region is given by the expression, $\mathbf H = x^2\hat i + x^2y^2\hat j + x^2y^2z^2\hat k$ A/m. The...'), stem_md = 'If the magnetic field intensity (**H**) in a conducting region is given by the expression, $\mathbf H = x^2\hat i + x^2y^2\hat j + x^2y^2z^2\hat k$ A/m. The magnitude of the current density, in A/m², at $x = 1$ m, $y = 2$ m, and $z = 1$ m, is
-', solution_md = '**Idea used:** $\vec J = \nabla \times \vec H$ (Ampere''s law for steady currents).
+', solution_md = '**Answer: (B) 12.**
 
-1. $J_x = \dfrac{\partial H_z}{\partial y} - \dfrac{\partial H_y}{\partial z} = 2x^2yz^2 - 0 = 4$.
-2. $J_y = \dfrac{\partial H_x}{\partial z} - \dfrac{\partial H_z}{\partial x} = 0 - 2xy^2z^2 = -8$.
-3. $J_z = \dfrac{\partial H_y}{\partial x} - \dfrac{\partial H_x}{\partial y} = 2xy^2 - 0 = 8$.
-4. $|J| = \sqrt{4^2 + 8^2 + 8^2} = \sqrt{144} = 12$ A/m².
+### The idea
+Ampere: current density = curl of H. Three crosswise differences, then Pythagoras in space.
 
-**Without a calculator:** $4(1, 2, 2)$, and $\sqrt{1 + 4 + 4} = 3$. So $4 \times 3 = 12$.
+### This question, step by step (x = 1, y = 2, z = 1)
+1. $J_x = 2x^2yz^2 = 4$
+2. $J_y = -2xy^2z^2 = -8$
+3. $J_z = 2xy^2 = 8$
+4. $\sqrt{16+64+64} = 12$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(D) 20** adds straight. The great trap.
+- **(A)**, **(C)** only one or two parts.
+
+```remember
+**4, 8, 8 → 12** (like 1, 2, 2 → 3).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '45', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -96434,30 +97862,40 @@ In discrete time the coefficients repeat like the days of the week, here with 3.
 the radial distance. The expression for $V(r)$ in the region between $r = c$ and $r = d$ is
 
 ![Two concentric spheres: the inner one of radius c at V1, the outer one of radius d at V2](fig:q-gate2022-q53)
-', '**Idea used:** between the shells there is no charge. For a sphere: $V(r) = \dfrac{A}{r} + B$.
+', '**Answer: (B) $V(r) = \dfrac{cd(V_1 - V_2)}{(d - c)r} + \dfrac{V_2d - V_1c}{d - c}$.**
 
-1. $\dfrac{A}{c} + B = V_1$ and $\dfrac{A}{d} + B = V_2$.
-2. Subtract: $A\left(\dfrac{1}{c} - \dfrac{1}{d}\right) = V_1 - V_2$. So $A = \dfrac{cd(V_1 - V_2)}{d - c}$.
-3. $B = V_2 - \dfrac{A}{d} = V_2 - \dfrac{c(V_1 - V_2)}{d - c} = \dfrac{V_2d - V_1c}{d - c}$.
+### The idea
+Do not derive, **test**: put in $r = c$, there must come out $V_1$; at $r = d$: $V_2$.
 
-**Quick test by substitution:** put $V_2 = 0$ and $r = d$. The answer must be 0. (B): $\dfrac{cV_1}{d - c} - \dfrac{cV_1}{d - c} = 0$. For $r = c$: $\dfrac{dV_1 - cV_1}{d - c} = V_1$. Correct.
+### This question
+(B) at $r = c$: $\dfrac{d(V_1-V_2)+V_2d-V_1c}{d-c} = V_1$ ✓. At $r = d$: $\dfrac{cV_1-cV_2+V_2d-V_1c}{d-c} = V_2$ ✓. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+**(A)**, **(D)** fall as $V_2-V_1$ in front: at small $r$ they go the wrong way. **(C)** fails at $r = c$. The trap: comparing long formulas with the eye.
+
+```remember
+**Ball: V = A/r + B. Cylinder: A ln r + B. Plates: Ax + B.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2022-q53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'As shown in the figure below, two concentric conducting spherical shells, centered at $r = 0$ and having radii $r = c$ and $r = d$ are maintained at...'), stem_md = 'As shown in the figure below, two concentric conducting spherical shells, centered at $r = 0$ and having radii $r = c$ and $r = d$ are maintained at potentials such that the potential $V(r)$ at $r = c$ is $V_1$ and $V(r)$ at $r = d$ is $V_2$. Assume that $V(r)$ depends only on $r$, where $r$ is
 the radial distance. The expression for $V(r)$ in the region between $r = c$ and $r = d$ is
 
 ![Two concentric spheres: the inner one of radius c at V1, the outer one of radius d at V2](fig:q-gate2022-q53)
-', solution_md = '**Idea used:** between the shells there is no charge. For a sphere: $V(r) = \dfrac{A}{r} + B$.
+', solution_md = '**Answer: (B) $V(r) = \dfrac{cd(V_1 - V_2)}{(d - c)r} + \dfrac{V_2d - V_1c}{d - c}$.**
 
-1. $\dfrac{A}{c} + B = V_1$ and $\dfrac{A}{d} + B = V_2$.
-2. Subtract: $A\left(\dfrac{1}{c} - \dfrac{1}{d}\right) = V_1 - V_2$. So $A = \dfrac{cd(V_1 - V_2)}{d - c}$.
-3. $B = V_2 - \dfrac{A}{d} = V_2 - \dfrac{c(V_1 - V_2)}{d - c} = \dfrac{V_2d - V_1c}{d - c}$.
+### The idea
+Do not derive, **test**: put in $r = c$, there must come out $V_1$; at $r = d$: $V_2$.
 
-**Quick test by substitution:** put $V_2 = 0$ and $r = d$. The answer must be 0. (B): $\dfrac{cV_1}{d - c} - \dfrac{cV_1}{d - c} = 0$. For $r = c$: $\dfrac{dV_1 - cV_1}{d - c} = V_1$. Correct.
+### This question
+(B) at $r = c$: $\dfrac{d(V_1-V_2)+V_2d-V_1c}{d-c} = V_1$ ✓. At $r = d$: $\dfrac{cV_1-cV_2+V_2d-V_1c}{d-c} = V_2$ ✓. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+**(A)**, **(D)** fall as $V_2-V_1$ in front: at small $r$ they go the wrong way. **(C)** fails at $r = c$. The trap: comparing long formulas with the eye.
+
+```remember
+**Ball: V = A/r + B. Cylinder: A ln r + B. Plates: Ax + B.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '53', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -97644,29 +99082,43 @@ An ideal voltage source is a wall. It holds its two points at 8 V, and what happ
     VALUES (subj, tid, 'The magnitude and phase plots of an LTI system are shown in the figure. The transfer function of the system is', 'The magnitude and phase plots of an LTI system are shown in the figure. The transfer function of the system is
 
 ![Magnitude: 8 dB at all frequencies. Phase: a straight line from 0°, with −60° at ω = 1 rad/s](fig:q-gate2023-q36)
-', '**Idea used:** constant magnitude + phase that falls in a **straight line** with ω = a gain with a time delay: $Ke^{-sT}$.
+', '**Answer: (D) $2.51e^{-1.047s}$.**
 
-1. $20\log K = 8$, so $K = 10^{0.4} = 2.51$.
-2. Phase $= -\omega T$ in radians. At $\omega = 1$: $T = 60^\circ = \dfrac{\pi}{3} = 1.047$ s.
-3. $G(s) = 2.51e^{-1.047s}$.
+### The idea
+Same loudness at all frequencies, phase a straight line: nothing but a **delay** with a constant gain.
 
-**Without a calculator:** 6 dB is 2 and 8 dB is a little more: 2.5. Only (A) and (D) are left. $\dfrac{\pi}{3} \approx 1.05$: (D).
+### This question, step by step
+1. 8 dB = 2.51: B, C out
+2. $\omega T = 60° = \dfrac\pi3 = 1.047$. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(A) 0.032** wrong: must be in radian at ω = 1. The great trap would be 60 itself.
+- **(C)** exchanges the numbers. **(B)** a pole: size would fall.
+
+```remember
+$e^{-sT}$: **size 1, phase −ωT (radian).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2023-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The magnitude and phase plots of an LTI system are shown in the figure. The transfer function of the system is'), stem_md = 'The magnitude and phase plots of an LTI system are shown in the figure. The transfer function of the system is
 
 ![Magnitude: 8 dB at all frequencies. Phase: a straight line from 0°, with −60° at ω = 1 rad/s](fig:q-gate2023-q36)
-', solution_md = '**Idea used:** constant magnitude + phase that falls in a **straight line** with ω = a gain with a time delay: $Ke^{-sT}$.
+', solution_md = '**Answer: (D) $2.51e^{-1.047s}$.**
 
-1. $20\log K = 8$, so $K = 10^{0.4} = 2.51$.
-2. Phase $= -\omega T$ in radians. At $\omega = 1$: $T = 60^\circ = \dfrac{\pi}{3} = 1.047$ s.
-3. $G(s) = 2.51e^{-1.047s}$.
+### The idea
+Same loudness at all frequencies, phase a straight line: nothing but a **delay** with a constant gain.
 
-**Without a calculator:** 6 dB is 2 and 8 dB is a little more: 2.5. Only (A) and (D) are left. $\dfrac{\pi}{3} \approx 1.05$: (D).
+### This question, step by step
+1. 8 dB = 2.51: B, C out
+2. $\omega T = 60° = \dfrac\pi3 = 1.047$. Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(A) 0.032** wrong: must be in radian at ω = 1. The great trap would be 60 itself.
+- **(C)** exchanges the numbers. **(B)** a pole: size would fall.
+
+```remember
+$e^{-sT}$: **size 1, phase −ωT (radian).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '36', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -97815,31 +99267,43 @@ An ideal voltage source is a wall. It holds its two points at 8 V, and what happ
     VALUES (subj, tid, 'Consider a lead compensator of the form $K(s) = \dfrac{1 + \frac{s}{a}}{1 + \frac{s}{\beta a}}$, $\beta 1$, $a 0$ The frequency at which this compensator...', 'Consider a lead compensator of the form $K(s) = \dfrac{1 + \frac{s}{a}}{1 + \frac{s}{\beta a}}$, $\beta > 1$, $a > 0$
 
 The frequency at which this compensator produces maximum phase lead is 4 rad/s. At this frequency, the gain amplification provided by the controller, assuming asymptotic Bode-magnitude plot of $K(s)$, is 6 dB. The values of $a$, $\beta$, respectively, are
-', '**Idea used:** the maximum lead is at the geometric mean of the two corner frequencies: $\omega_m = \sqrt{a \times \beta a} = a\sqrt\beta$.
+', '**Answer: (B) 2, 4.**
 
-1. $a\sqrt\beta = 4$.
-2. The straight-line plot rises by 20 dB/decade from $a$: gain at $\omega_m$ is $20\log\dfrac{\omega_m}{a} = 20\log\sqrt\beta$.
-3. $20\log\sqrt\beta = 6$ dB, so $\sqrt\beta = 2$ and $\beta = 4$.
-4. $a = \dfrac{4}{2} = 2$.
+### The idea
+Middle frequency $a\sqrt\beta$, and straight-line gain there $\sqrt\beta$ (half of the rise).
 
-**Quick elimination:** $a\sqrt\beta$ must be 4. (A): 4, (B): 4, (D): 4. For 6 dB we need $\sqrt\beta = 2$: only (B).
+### This question, step by step
+1. 6 dB = 2: $\sqrt\beta = 2$, $\beta = 4$
+2. $a\cdot2 = 4$: $a = 2$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A) 1, 16** also fits 4 rad/s, but gives 12 dB. The great trap.
+- **(D)** too: 3.5 dB. **(C)** no.
+
+```remember
+**Whole rise β, at the middle √β.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2023-q38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider a lead compensator of the form $K(s) = \dfrac{1 + \frac{s}{a}}{1 + \frac{s}{\beta a}}$, $\beta 1$, $a 0$ The frequency at which this compensator...'), stem_md = 'Consider a lead compensator of the form $K(s) = \dfrac{1 + \frac{s}{a}}{1 + \frac{s}{\beta a}}$, $\beta > 1$, $a > 0$
 
 The frequency at which this compensator produces maximum phase lead is 4 rad/s. At this frequency, the gain amplification provided by the controller, assuming asymptotic Bode-magnitude plot of $K(s)$, is 6 dB. The values of $a$, $\beta$, respectively, are
-', solution_md = '**Idea used:** the maximum lead is at the geometric mean of the two corner frequencies: $\omega_m = \sqrt{a \times \beta a} = a\sqrt\beta$.
+', solution_md = '**Answer: (B) 2, 4.**
 
-1. $a\sqrt\beta = 4$.
-2. The straight-line plot rises by 20 dB/decade from $a$: gain at $\omega_m$ is $20\log\dfrac{\omega_m}{a} = 20\log\sqrt\beta$.
-3. $20\log\sqrt\beta = 6$ dB, so $\sqrt\beta = 2$ and $\beta = 4$.
-4. $a = \dfrac{4}{2} = 2$.
+### The idea
+Middle frequency $a\sqrt\beta$, and straight-line gain there $\sqrt\beta$ (half of the rise).
 
-**Quick elimination:** $a\sqrt\beta$ must be 4. (A): 4, (B): 4, (D): 4. For 6 dB we need $\sqrt\beta = 2$: only (B).
+### This question, step by step
+1. 6 dB = 2: $\sqrt\beta = 2$, $\beta = 4$
+2. $a\cdot2 = 4$: $a = 2$. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A) 1, 16** also fits 4 rad/s, but gives 12 dB. The great trap.
+- **(D)** too: 3.5 dB. **(C)** no.
+
+```remember
+**Whole rise β, at the middle √β.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '38', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -98158,17 +99622,25 @@ and controlled such that the magnitude of the bus 1 voltage is maintained at 1.0
 (The words and the figure of the paper do not agree. Use the **figure**: E along z, B along x.)
 
 ![E along the z axis, B along the x axis, charge q at the origin](fig:q-gate2023-q43)
-', '**Idea used:** $\vec F = q(\vec E + \vec v \times \vec B)$. With crossed fields a charge moves in loops and drifts along $\vec E \times \vec B$.
+', '**Answer: (B, D) it stays on the y-z plane, and progresses in the direction of y.**
 
-1. The charge starts from rest. First only E acts: it moves up along z.
-2. Then B (along x) gives a force $q\vec v \times \vec B$. It is at a right angle to B. So it has no x part.
-3. No force along x and no speed along x: the charge stays in the **y-z plane**. (B) is true.
-4. Drift direction: $\vec E \times \vec B$ = $\hat z \times \hat x = \hat y$. The charge moves forward along **y**. (D) is true.
-5. The path is a cycloid (like a point on a rolling wheel), not a circle. (C) is false. The velocity is not constant. (A) is false.
+### The idea
+The charge is pulled up by $E$. As soon as it runs, $B$ bends its way. It falls back, starts anew: hop after hop, like a point on a rolling wheel. It wanders along $\vec E\times\vec B$.
 
-**About the official key:** marks were given to all, because the words (E along x, B along z) and the figure do not agree.
+### This question, step by step (by the figure: E along z, B along x)
+1. No force along $B$: it stays in the y-z plane: (B) ✓
+2. $\hat z\times\hat x = \hat y$: (D) ✓
 
-**Answer: (B) and (D)**, using the figure.
+### Why not the others
+- **(C)** a circle: only without E. The great trap. **(A)** straight and steady: no.
+
+```watchout
+**Words and figure of the paper do not agree** (the words say E along x, B along z). The official answer fits the figure.
+```
+
+```remember
+**Speed of the drift: E/B, not depending on charge or mass.** The path is a cycloid.
+```
 ', 'READY', 'MSQ', NULL, NULL, 3, 'UNVERIFIED', 'gate2023-q43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the figure, the electric field E and the magnetic field B point to x and z directions, respectively, and have constant magnitudes. A positive charge...'), stem_md = 'In the figure, the electric field ***E*** and the magnetic field ***B*** point to x and z directions, respectively, and have constant magnitudes. A positive charge ''$q$'' is released from rest at the origin. Which of the following statement(s) is/are true.
@@ -98176,17 +99648,25 @@ and controlled such that the magnitude of the bus 1 voltage is maintained at 1.0
 (The words and the figure of the paper do not agree. Use the **figure**: E along z, B along x.)
 
 ![E along the z axis, B along the x axis, charge q at the origin](fig:q-gate2023-q43)
-', solution_md = '**Idea used:** $\vec F = q(\vec E + \vec v \times \vec B)$. With crossed fields a charge moves in loops and drifts along $\vec E \times \vec B$.
+', solution_md = '**Answer: (B, D) it stays on the y-z plane, and progresses in the direction of y.**
 
-1. The charge starts from rest. First only E acts: it moves up along z.
-2. Then B (along x) gives a force $q\vec v \times \vec B$. It is at a right angle to B. So it has no x part.
-3. No force along x and no speed along x: the charge stays in the **y-z plane**. (B) is true.
-4. Drift direction: $\vec E \times \vec B$ = $\hat z \times \hat x = \hat y$. The charge moves forward along **y**. (D) is true.
-5. The path is a cycloid (like a point on a rolling wheel), not a circle. (C) is false. The velocity is not constant. (A) is false.
+### The idea
+The charge is pulled up by $E$. As soon as it runs, $B$ bends its way. It falls back, starts anew: hop after hop, like a point on a rolling wheel. It wanders along $\vec E\times\vec B$.
 
-**About the official key:** marks were given to all, because the words (E along x, B along z) and the figure do not agree.
+### This question, step by step (by the figure: E along z, B along x)
+1. No force along $B$: it stays in the y-z plane: (B) ✓
+2. $\hat z\times\hat x = \hat y$: (D) ✓
 
-**Answer: (B) and (D)**, using the figure.
+### Why not the others
+- **(C)** a circle: only without E. The great trap. **(A)** straight and steady: no.
+
+```watchout
+**Words and figure of the paper do not agree** (the words say E along x, B along z). The official answer fits the figure.
+```
+
+```remember
+**Speed of the drift: E/B, not depending on charge or mass.** The path is a cycloid.
+```
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate2023-q43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '43', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -98238,14 +99718,22 @@ and controlled such that the magnitude of the bus 1 voltage is maintained at 1.0
 $$A = \begin{bmatrix} 0 & 1 \\ -1 & -2 \end{bmatrix}, \quad B = \begin{bmatrix} 0 \\ 1 \end{bmatrix}, \quad C = \begin{bmatrix} 3 & -2 \end{bmatrix}, \quad D = 1$$
 
 For the input, $\sin(\omega t)$, $\omega > 0$, the value of $\omega$ for which the steady-state output of the system will be zero, is ____________ (Round off to the nearest integer).
-', '**Idea used:** the steady output of a sine is zero when the transfer function is zero at $s = j\omega$.
+', '**Answer: (B) 2.**
 
-1. A is in controllable form: denominator $s^2 + 2s + 1$. The first state gives 1, the second gives $s$.
-2. $C(sI - A)^{-1}B = \dfrac{3 - 2s}{s^2 + 2s + 1}$.
-3. Add D = 1: $H(s) = \dfrac{3 - 2s + s^2 + 2s + 1}{(s + 1)^2} = \dfrac{s^2 + 4}{(s + 1)^2}$.
-4. $H(j\omega) = 0$ for $\omega^2 = 4$, so $\omega = 2$ rad/s.
+### The idea
+A sine vanishes at the output if the transfer function has a **zero** just at that frequency. So find the top. And do not forget $D$.
 
-**Answer: 2.**
+### This question, step by step
+1. Bottom: $s^2+2s+1$. From C: $3-2s$
+2. Plus $D = 1$: $3-2s+s^2+2s+1 = s^2+4$
+3. Zero at $\pm j2$: ω = 2. Option **(B)**.
+
+### Why not the others
+**(A) 1** the pole. Without $D$ there would be no such zero at all: the trap.
+
+```remember
+**G = C(…)B + D.** C in controllable form: number first, then $s$.
+```
 ', 'READY', 'NAT', 2, 2, 3, 'OFFICIAL_KEY', 'gate2023-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider the state-space description of an LTI system with matrices $$A = \begin{bmatrix} 0 & 1 \\ -1 & -2 \end{bmatrix}, \quad B = \begin{bmatrix} 0 \\ 1...'), stem_md = 'Consider the state-space description of an LTI system with matrices
@@ -98253,14 +99741,22 @@ For the input, $\sin(\omega t)$, $\omega > 0$, the value of $\omega$ for which t
 $$A = \begin{bmatrix} 0 & 1 \\ -1 & -2 \end{bmatrix}, \quad B = \begin{bmatrix} 0 \\ 1 \end{bmatrix}, \quad C = \begin{bmatrix} 3 & -2 \end{bmatrix}, \quad D = 1$$
 
 For the input, $\sin(\omega t)$, $\omega > 0$, the value of $\omega$ for which the steady-state output of the system will be zero, is ____________ (Round off to the nearest integer).
-', solution_md = '**Idea used:** the steady output of a sine is zero when the transfer function is zero at $s = j\omega$.
+', solution_md = '**Answer: (B) 2.**
 
-1. A is in controllable form: denominator $s^2 + 2s + 1$. The first state gives 1, the second gives $s$.
-2. $C(sI - A)^{-1}B = \dfrac{3 - 2s}{s^2 + 2s + 1}$.
-3. Add D = 1: $H(s) = \dfrac{3 - 2s + s^2 + 2s + 1}{(s + 1)^2} = \dfrac{s^2 + 4}{(s + 1)^2}$.
-4. $H(j\omega) = 0$ for $\omega^2 = 4$, so $\omega = 2$ rad/s.
+### The idea
+A sine vanishes at the output if the transfer function has a **zero** just at that frequency. So find the top. And do not forget $D$.
 
-**Answer: 2.**
+### This question, step by step
+1. Bottom: $s^2+2s+1$. From C: $3-2s$
+2. Plus $D = 1$: $3-2s+s^2+2s+1 = s^2+4$
+3. Zero at $\pm j2$: ω = 2. Option **(B)**.
+
+### Why not the others
+**(A) 1** the pole. Without $D$ there would be no such zero at all: the trap.
+
+```remember
+**G = C(…)B + D.** C in controllable form: number first, then $s$.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 2, nat_max = 2, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '46', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -99126,27 +100622,41 @@ places).
     VALUES (subj, tid, 'An infinite surface of linear current density $\mathbf K = 5\hat ax$ A/m exists on the x-y plane, as shown in the figure. The magnitude of the magnetic...', 'An infinite surface of linear current density $\mathbf K = 5\hat a_x$ A/m exists on the x-y plane, as shown in the figure. The magnitude of the magnetic field intensity (H) at a point (1,1,1) due to the surface current in Ampere/meter is ________ (Round off to 2 decimal places).
 
 ![Current sheet on the x-y plane, with the current along x](fig:q-gate2023-q61)
-', '**Idea used:** an infinite current sheet gives the same field at every distance: $H = \dfrac{K}{2}$.
+', '**Answer: (A) 2.50.**
 
-1. $H = \dfrac{5}{2} = 2.5$ A/m.
-2. Direction for $z > 0$: $\dfrac{1}{2}\vec K \times \hat a_z = \dfrac{5}{2}(\hat a_x \times \hat a_z) = -2.5\hat a_y$.
+### The idea
+An endless sheet of current is seen the same from every height: if one goes farther off, each strip is weaker, but one sees more of them. So the field is even: half of $K$ above, half below.
 
-**Trap:** the point (1,1,1) is given only to confuse. The distance does not matter.
+### This question
+$\dfrac52 = 2.5$ A/m. Option **(A)**.
 
-**Answer: 2.50 A/m** (official range 2.49 to 2.51).
+### Why not the others
+- **(B) 5** forgets the half: the field parts to both sides. The great trap.
+- **(C)**, **(D)** use the point (1, 1, 1): only a distraction.
+
+```remember
+**Current sheet: H = K/2. Charge sheet: E = σ/2ε.** The same thought. Direction: along −y above.
+```
 ', 'READY', 'NAT', 2.49, 2.51, 2, 'OFFICIAL_KEY', 'gate2023-q61', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An infinite surface of linear current density $\mathbf K = 5\hat ax$ A/m exists on the x-y plane, as shown in the figure. The magnitude of the magnetic...'), stem_md = 'An infinite surface of linear current density $\mathbf K = 5\hat a_x$ A/m exists on the x-y plane, as shown in the figure. The magnitude of the magnetic field intensity (H) at a point (1,1,1) due to the surface current in Ampere/meter is ________ (Round off to 2 decimal places).
 
 ![Current sheet on the x-y plane, with the current along x](fig:q-gate2023-q61)
-', solution_md = '**Idea used:** an infinite current sheet gives the same field at every distance: $H = \dfrac{K}{2}$.
+', solution_md = '**Answer: (A) 2.50.**
 
-1. $H = \dfrac{5}{2} = 2.5$ A/m.
-2. Direction for $z > 0$: $\dfrac{1}{2}\vec K \times \hat a_z = \dfrac{5}{2}(\hat a_x \times \hat a_z) = -2.5\hat a_y$.
+### The idea
+An endless sheet of current is seen the same from every height: if one goes farther off, each strip is weaker, but one sees more of them. So the field is even: half of $K$ above, half below.
 
-**Trap:** the point (1,1,1) is given only to confuse. The distance does not matter.
+### This question
+$\dfrac52 = 2.5$ A/m. Option **(A)**.
 
-**Answer: 2.50 A/m** (official range 2.49 to 2.51).
+### Why not the others
+- **(B) 5** forgets the half: the field parts to both sides. The great trap.
+- **(C)**, **(D)** use the point (1, 1, 1): only a distraction.
+
+```remember
+**Current sheet: H = K/2. Charge sheet: E = σ/2ε.** The same thought. Direction: along −y above.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 2.49, nat_max = 2.51, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '61', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -100620,30 +102130,44 @@ Do not think of a theorem, just take each meter: its voltage, its current, the a
 the nearest integer).
 
 $$\bar H(r, \theta, \phi) = \frac{1}{r^3}(\hat rP\cos\theta + \hat\theta\sin\theta)$$
-', '**Idea used:** magnetic flux lines have no beginning and no end: $\nabla \cdot \bar H = 0$ in free space.
+', '**Answer: (C) 2.**
 
-1. r part: $\dfrac{1}{r^2}\dfrac{\partial}{\partial r}\left(r^2 \cdot \dfrac{P\cos\theta}{r^3}\right) = -\dfrac{P\cos\theta}{r^4}$.
-2. θ part: $\dfrac{1}{r\sin\theta}\dfrac{\partial}{\partial\theta}\left(\sin\theta \cdot \dfrac{\sin\theta}{r^3}\right) = \dfrac{2\cos\theta}{r^4}$.
-3. Sum = 0: $P = 2$.
+### The idea
+Magnetic lines close on themselves: no divergence. This demand fixes $P$.
 
-**Remember:** this is the field of a small magnet (dipole): $2\cos\theta$ and $\sin\theta$, with $\dfrac{1}{r^3}$.
+### This question, step by step
+1. r part: $\dfrac{1}{r^2}\dfrac{d}{dr}\dfrac{P\cos\theta}{r} = -\dfrac{P\cos\theta}{r^4}$
+2. θ part: $\dfrac{1}{r\sin\theta}\dfrac{d}{d\theta}\dfrac{\sin^2\theta}{r^3} = \dfrac{2\cos\theta}{r^4}$
+3. Sum 0: $P = 2$. Option **(C)**.
 
-**Answer: 2.**
+### Why not the others
+**(D) 3** takes the power of $r$. The trap. **(A)**, **(B)** no.
+
+```remember
+**This is the little magnet (dipole):** at the pole twice as strong as at the equator. Just like the Earth.
+```
 ', 'READY', 'NAT', 2, 2, 3, 'OFFICIAL_KEY', 'gate2024-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The given equation represents a magnetic field strength $\bar H(r, \theta, \phi)$ in the spherical coordinate system, in free space. Here, $\hat r$ and...'), stem_md = 'The given equation represents a magnetic field strength $\bar H(r, \theta, \phi)$ in the spherical coordinate system, in free space. Here, $\hat r$ and $\hat\theta$ represent the unit vectors along $r$ and θ, respectively. The value of $P$ in the equation should be _____________ (rounded off to
 the nearest integer).
 
 $$\bar H(r, \theta, \phi) = \frac{1}{r^3}(\hat rP\cos\theta + \hat\theta\sin\theta)$$
-', solution_md = '**Idea used:** magnetic flux lines have no beginning and no end: $\nabla \cdot \bar H = 0$ in free space.
+', solution_md = '**Answer: (C) 2.**
 
-1. r part: $\dfrac{1}{r^2}\dfrac{\partial}{\partial r}\left(r^2 \cdot \dfrac{P\cos\theta}{r^3}\right) = -\dfrac{P\cos\theta}{r^4}$.
-2. θ part: $\dfrac{1}{r\sin\theta}\dfrac{\partial}{\partial\theta}\left(\sin\theta \cdot \dfrac{\sin\theta}{r^3}\right) = \dfrac{2\cos\theta}{r^4}$.
-3. Sum = 0: $P = 2$.
+### The idea
+Magnetic lines close on themselves: no divergence. This demand fixes $P$.
 
-**Remember:** this is the field of a small magnet (dipole): $2\cos\theta$ and $\sin\theta$, with $\dfrac{1}{r^3}$.
+### This question, step by step
+1. r part: $\dfrac{1}{r^2}\dfrac{d}{dr}\dfrac{P\cos\theta}{r} = -\dfrac{P\cos\theta}{r^4}$
+2. θ part: $\dfrac{1}{r\sin\theta}\dfrac{d}{d\theta}\dfrac{\sin^2\theta}{r^3} = \dfrac{2\cos\theta}{r^4}$
+3. Sum 0: $P = 2$. Option **(C)**.
 
-**Answer: 2.**
+### Why not the others
+**(D) 3** takes the power of $r$. The trap. **(A)**, **(B)** no.
+
+```remember
+**This is the little magnet (dipole):** at the pole twice as strong as at the equator. Just like the Earth.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 2, nat_max = 2, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '52', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -100850,17 +102374,24 @@ _______ times $P_{max}$ (rounded off to 2 decimal places).
 The root locus for the closed-loop system is to be drawn for $0 \le K < \infty$. The angle of departure (between 0° and 360°) of the root locus branch drawn from the pole $(-1 + j2)$, in degrees, is __________________ (rounded off to the nearest integer).
 
 ![Unity negative feedback around G(s)](fig:q-gate2024-q57)
-', '**Idea used:** angle of departure $= 180^\circ - \sum(\text{angles from the other poles}) + \sum(\text{angles from the zeros})$.
+', '**Answer: (A) 7.**
 
-1. Poles: $-1 \pm j2$. Zeros: $1 \pm j1$.
-2. From the pole $-1 - j2$ to $-1 + j2$: straight up, 90°.
-3. From the zero $1 + j1$ to $-1 + j2$: $(-2, +1)$: $180^\circ - 26.6^\circ = 153.4^\circ$.
-4. From the zero $1 - j1$: $(-2, +3)$: $180^\circ - 56.3^\circ = 123.7^\circ$.
-5. $180 - 90 + 153.4 + 123.7 = 367.1^\circ$, which is $7.1^\circ$.
+### The idea
+Stand at the pole and look at all the others. Angles from other poles are subtracted, from zeros added, starting at 180°.
 
-**Meaning:** the branch leaves the pole almost to the right, towards the zeros in the right half plane.
+### This question, step by step
+1. Other pole ($-1-j2$): straight below: 90°
+2. Zero $1+j$: vector $(-2,1)$: 153.4°
+3. Zero $1-j$: vector $(-2,3)$: 123.7°
+4. $180-90+153.4+123.7 = 367 = 7°$. Option **(A)**.
 
-**Answer: 7°** (official range 4 to 8).
+### Why not the others
+- **(C) 173** is $180-7$: a sign slip. The great trap.
+- **(B)**, **(D)** slips by 90°.
+
+```remember
+**Vectors go from the other point TO your pole.** 7° means: to the right, towards the zeros: danger.
+```
 ', 'READY', 'NAT', 4, 8, 3, 'OFFICIAL_KEY', 'gate2024-q57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider the closed-loop system shown in the figure with $G(s) = \dfrac{K(s^2 - 2s + 2)}{(s^2 + 2s + 5)}$. The root locus for the closed-loop system is to...'), stem_md = 'Consider the closed-loop system shown in the figure with $G(s) = \dfrac{K(s^2 - 2s + 2)}{(s^2 + 2s + 5)}$.
@@ -100868,17 +102399,24 @@ The root locus for the closed-loop system is to be drawn for $0 \le K < \infty$.
 The root locus for the closed-loop system is to be drawn for $0 \le K < \infty$. The angle of departure (between 0° and 360°) of the root locus branch drawn from the pole $(-1 + j2)$, in degrees, is __________________ (rounded off to the nearest integer).
 
 ![Unity negative feedback around G(s)](fig:q-gate2024-q57)
-', solution_md = '**Idea used:** angle of departure $= 180^\circ - \sum(\text{angles from the other poles}) + \sum(\text{angles from the zeros})$.
+', solution_md = '**Answer: (A) 7.**
 
-1. Poles: $-1 \pm j2$. Zeros: $1 \pm j1$.
-2. From the pole $-1 - j2$ to $-1 + j2$: straight up, 90°.
-3. From the zero $1 + j1$ to $-1 + j2$: $(-2, +1)$: $180^\circ - 26.6^\circ = 153.4^\circ$.
-4. From the zero $1 - j1$: $(-2, +3)$: $180^\circ - 56.3^\circ = 123.7^\circ$.
-5. $180 - 90 + 153.4 + 123.7 = 367.1^\circ$, which is $7.1^\circ$.
+### The idea
+Stand at the pole and look at all the others. Angles from other poles are subtracted, from zeros added, starting at 180°.
 
-**Meaning:** the branch leaves the pole almost to the right, towards the zeros in the right half plane.
+### This question, step by step
+1. Other pole ($-1-j2$): straight below: 90°
+2. Zero $1+j$: vector $(-2,1)$: 153.4°
+3. Zero $1-j$: vector $(-2,3)$: 123.7°
+4. $180-90+153.4+123.7 = 367 = 7°$. Option **(A)**.
 
-**Answer: 7°** (official range 4 to 8).
+### Why not the others
+- **(C) 173** is $180-7$: a sign slip. The great trap.
+- **(B)**, **(D)** slips by 90°.
+
+```remember
+**Vectors go from the other point TO your pole.** 7° means: to the right, towards the zeros: danger.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 4, nat_max = 8, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '57', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -100925,30 +102463,42 @@ The root locus for the closed-loop system is to be drawn for $0 \le K < \infty$.
 till ω = 10 rad/sec. The steady-state error of the closed-loop system for a unit ramp input is _______________ (rounded off to 2 decimal places).
 
 ![Unity negative feedback around G(s)](fig:q-gate2024-q58-s)
-', '**Idea used:** a slope of −20 dB/decade from the beginning means one pole at the origin (type 1). At low frequency $G(s) = \dfrac{K}{s}$.
+', '**Answer: (B) 0.10.**
 
-1. At the crossover the gain is 1: $\dfrac{K}{10} = 1$, so $K = 10$.
-2. $K_v = \lim_{s \to 0}sG(s) = 10$.
-3. Error for a unit ramp: $\dfrac{1}{K_v} = 0.1$.
+### The idea
+A slope of −20 from the very start = one integrator: $G\approx\dfrac Ks$. It crosses 1 (0 dB) at $\omega = K$.
 
-**Remember:** for a type 1 system the first −20 dB line cuts the 0 dB axis at $\omega = K_v$.
+### This question
+$K = 10 = K_v$. Ramp error $\dfrac{1}{10} = 0.1$. Option **(B)**.
 
-**Answer: 0.10** (official range 0.09 to 0.11).
+### Why not the others
+- **(D) 10** the $K_v$ itself. The great trap.
+- **(A)** takes 100 rad/s. **(C)** no.
+
+```remember
+**First −20 line meets 0 dB at $K_v$. First −40 line at $\sqrt{K_a}$.**
+```
 ', 'READY', 'NAT', 0.09, 0.11, 2, 'OFFICIAL_KEY', 'gate2024-q58', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider the stable closed-loop system shown in the figure. The asymptotic Bode magnitude plot of $G(s)$ has a constant slope of −20 dB/decade at least till...'), stem_md = 'Consider the stable closed-loop system shown in the figure. The asymptotic Bode magnitude plot of $G(s)$ has a constant slope of −20 dB/decade at least till 100 rad/sec with the gain crossover frequency being 10 rad/sec. The asymptotic Bode phase plot remains constant at −90° at least
 till ω = 10 rad/sec. The steady-state error of the closed-loop system for a unit ramp input is _______________ (rounded off to 2 decimal places).
 
 ![Unity negative feedback around G(s)](fig:q-gate2024-q58-s)
-', solution_md = '**Idea used:** a slope of −20 dB/decade from the beginning means one pole at the origin (type 1). At low frequency $G(s) = \dfrac{K}{s}$.
+', solution_md = '**Answer: (B) 0.10.**
 
-1. At the crossover the gain is 1: $\dfrac{K}{10} = 1$, so $K = 10$.
-2. $K_v = \lim_{s \to 0}sG(s) = 10$.
-3. Error for a unit ramp: $\dfrac{1}{K_v} = 0.1$.
+### The idea
+A slope of −20 from the very start = one integrator: $G\approx\dfrac Ks$. It crosses 1 (0 dB) at $\omega = K$.
 
-**Remember:** for a type 1 system the first −20 dB line cuts the 0 dB axis at $\omega = K_v$.
+### This question
+$K = 10 = K_v$. Ramp error $\dfrac{1}{10} = 0.1$. Option **(B)**.
 
-**Answer: 0.10** (official range 0.09 to 0.11).
+### Why not the others
+- **(D) 10** the $K_v$ itself. The great trap.
+- **(A)** takes 100 rad/s. **(C)** no.
+
+```remember
+**First −20 line meets 0 dB at $K_v$. First −40 line at $\sqrt{K_a}$.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.09, nat_max = 0.11, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '58', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -101001,19 +102551,23 @@ till ω = 10 rad/sec. The steady-state error of the closed-loop system for a uni
 | 10.0 | −40 | −200 |
 
 ![Unity feedback loop with KI/s and G(s) in series](fig:q-gate2024-q59)
-', '**Idea used:** phase margin = 180° + total phase at the frequency where the total gain is 1 (0 dB).
+', '**Answer: (C) 1.12.**
 
-1. Total phase needed: $50 - 180 = -130^\circ$.
-2. $\dfrac{K_I}{s}$ gives −90°. So G must give −40°: $\omega = 0.5$ rad/s.
-3. There G has −7 dB. So $\dfrac{K_I}{\omega}$ must have +7 dB.
-4. $\dfrac{K_I}{0.5} = 10^{7/20} = 2.24$.
-5. $K_I = 1.12$.
+### The idea
+Margin 50°: the whole phase must be −130° where the whole gain is 1. The integrator already takes −90°. So $G$ may only give −40°.
 
-**Without a calculator:** 6 dB is 2, so 7 dB is a little more: 2.24. Half of it: 1.12.
+### This question, step by step
+1. $G = -40°$ at ω = 0.5: −7 dB
+2. So $\dfrac{K_I}{0.5}$ must be +7 dB = 2.24
+3. $K_I = 1.12$. Option **(C)**.
 
-**Trap:** the row with −130° ($\omega = 2$) looks right, but it forgets the −90° of the integrator.
+### Why not the others
+- **(D) 2.24** forgets the ω. The great trap.
+- The row with −130° tempts, but forgets the integrator. **(A)**, **(B)** no.
 
-**Answer: 1.12** (official range 1.11 to 1.13).
+```remember
+**First the phase finds ω, then the gain finds K.**
+```
 ', 'READY', 'NAT', 1.11, 1.13, 2, 'OFFICIAL_KEY', 'gate2024-q59', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider the stable closed-loop system shown in the figure. The magnitude and phase values of the frequency response of $G(s)$ are given in the table. The...'), stem_md = 'Consider the stable closed-loop system shown in the figure. The magnitude and phase values of the frequency response of $G(s)$ are given in the table. The value of the gain $K_I$ (> 0) for a 50° phase margin is ________ (rounded off to 2 decimal places).
@@ -101026,19 +102580,23 @@ till ω = 10 rad/sec. The steady-state error of the closed-loop system for a uni
 | 10.0 | −40 | −200 |
 
 ![Unity feedback loop with KI/s and G(s) in series](fig:q-gate2024-q59)
-', solution_md = '**Idea used:** phase margin = 180° + total phase at the frequency where the total gain is 1 (0 dB).
+', solution_md = '**Answer: (C) 1.12.**
 
-1. Total phase needed: $50 - 180 = -130^\circ$.
-2. $\dfrac{K_I}{s}$ gives −90°. So G must give −40°: $\omega = 0.5$ rad/s.
-3. There G has −7 dB. So $\dfrac{K_I}{\omega}$ must have +7 dB.
-4. $\dfrac{K_I}{0.5} = 10^{7/20} = 2.24$.
-5. $K_I = 1.12$.
+### The idea
+Margin 50°: the whole phase must be −130° where the whole gain is 1. The integrator already takes −90°. So $G$ may only give −40°.
 
-**Without a calculator:** 6 dB is 2, so 7 dB is a little more: 2.24. Half of it: 1.12.
+### This question, step by step
+1. $G = -40°$ at ω = 0.5: −7 dB
+2. So $\dfrac{K_I}{0.5}$ must be +7 dB = 2.24
+3. $K_I = 1.12$. Option **(C)**.
 
-**Trap:** the row with −130° ($\omega = 2$) looks right, but it forgets the −90° of the integrator.
+### Why not the others
+- **(D) 2.24** forgets the ω. The great trap.
+- The row with −130° tempts, but forgets the integrator. **(A)**, **(B)** no.
 
-**Answer: 1.12** (official range 1.11 to 1.13).
+```remember
+**First the phase finds ω, then the gain finds K.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.11, nat_max = 1.13, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '59', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -101837,17 +103395,22 @@ cloud of electrons with a volume charge density, $\rho = -3\rho_0$ for $0 \le R 
 positive and $R$ is the radial distance) and $\rho = 0$ for $R > a$?
 
 ![Four sketches of E_R against R. Each is a straight line from zero up to R = a and then falls off towards zero. Fig. (i) rises to ρ₀a/ε₀; Fig. (ii) rises to 2ρ₀a/ε₀; Fig. (iii) falls to −ρ₀a/ε₀; Fig. (iv) falls to −2ρ₀a/ε₀](fig:q-gate2025-q25)
-', '**Idea used:** Gauss''s law on a sphere of radius $R$: $E_R \cdot 4\pi R^2 = \dfrac{Q_{enc}}{\varepsilon_0}$.
+', '**Answer: (C) Fig. (iii).**
 
-1. Inside ($R \le a$): $Q_{enc} = \rho \cdot \dfrac43\pi R^3 = -3\rho_0 \cdot \dfrac43\pi R^3 = -4\pi\rho_0 R^3$.
-2. $E_R = \dfrac{-4\pi\rho_0 R^3}{4\pi\varepsilon_0 R^2} = -\dfrac{\rho_0 R}{\varepsilon_0}$. It is a straight line,
-   negative (the charge is negative, so the field points inward).
-3. At $R = a$: $E_R = -\dfrac{\rho_0 a}{\varepsilon_0}$.
-4. Outside ($R > a$): all the charge is enclosed, so $E_R = -\dfrac{\rho_0 a^3}{\varepsilon_0 R^2}$. It falls off as
-   $1/R^2$ back towards zero.
-5. This is the shape of Fig. (iii).
+### The idea
+Inside an evenly charged ball the field grows evenly from the middle; outside it falls like that of a point charge. Electrons: minus: it points inwards.
 
-**Answer: (C).**
+### This question, step by step
+1. Inside: $E = \dfrac{\rho R}{3\varepsilon_0} = -\dfrac{\rho_0R}{\varepsilon_0}$
+2. At the edge: $-\dfrac{\rho_0a}{\varepsilon_0}$. Option **(C)**.
+
+### Why not the others
+- **(A)** plus. The great trap: *electrons*.
+- **(D)**, **(B)** double: forgets the 3 below (cylinder has 2).
+
+```remember
+**Ball ρR/3ε, cylinder ρr/2ε, plate ρx/ε.** 3, 2, 1. The −3ρ₀ is chosen to cancel the 3.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2025-q25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Which one of the following figures represents the radial electric field distribution $ER$ caused by a spherical cloud of electrons with a volume charge...'), stem_md = 'Which one of the following figures represents the radial electric field distribution $E_R$ caused by a spherical
@@ -101855,17 +103418,22 @@ cloud of electrons with a volume charge density, $\rho = -3\rho_0$ for $0 \le R 
 positive and $R$ is the radial distance) and $\rho = 0$ for $R > a$?
 
 ![Four sketches of E_R against R. Each is a straight line from zero up to R = a and then falls off towards zero. Fig. (i) rises to ρ₀a/ε₀; Fig. (ii) rises to 2ρ₀a/ε₀; Fig. (iii) falls to −ρ₀a/ε₀; Fig. (iv) falls to −2ρ₀a/ε₀](fig:q-gate2025-q25)
-', solution_md = '**Idea used:** Gauss''s law on a sphere of radius $R$: $E_R \cdot 4\pi R^2 = \dfrac{Q_{enc}}{\varepsilon_0}$.
+', solution_md = '**Answer: (C) Fig. (iii).**
 
-1. Inside ($R \le a$): $Q_{enc} = \rho \cdot \dfrac43\pi R^3 = -3\rho_0 \cdot \dfrac43\pi R^3 = -4\pi\rho_0 R^3$.
-2. $E_R = \dfrac{-4\pi\rho_0 R^3}{4\pi\varepsilon_0 R^2} = -\dfrac{\rho_0 R}{\varepsilon_0}$. It is a straight line,
-   negative (the charge is negative, so the field points inward).
-3. At $R = a$: $E_R = -\dfrac{\rho_0 a}{\varepsilon_0}$.
-4. Outside ($R > a$): all the charge is enclosed, so $E_R = -\dfrac{\rho_0 a^3}{\varepsilon_0 R^2}$. It falls off as
-   $1/R^2$ back towards zero.
-5. This is the shape of Fig. (iii).
+### The idea
+Inside an evenly charged ball the field grows evenly from the middle; outside it falls like that of a point charge. Electrons: minus: it points inwards.
 
-**Answer: (C).**
+### This question, step by step
+1. Inside: $E = \dfrac{\rho R}{3\varepsilon_0} = -\dfrac{\rho_0R}{\varepsilon_0}$
+2. At the edge: $-\dfrac{\rho_0a}{\varepsilon_0}$. Option **(C)**.
+
+### Why not the others
+- **(A)** plus. The great trap: *electrons*.
+- **(D)**, **(B)** double: forgets the 3 below (cylinder has 2).
+
+```remember
+**Ball ρR/3ε, cylinder ρr/2ε, plate ρx/ε.** 3, 2, 1. The −3ρ₀ is chosen to cancel the 3.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2025-q25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '25', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -101934,41 +103502,41 @@ positive and $R$ is the radial distance) and $\rho = 0$ for $R > a$?
     VALUES (subj, tid, 'The Nyquist plot of a strictly stable $G(s)$ having the numerator polynomial as $(s-3)$ encircles the critical point $-1$ once in the anti-clockwise...', 'The Nyquist plot of a strictly stable $G(s)$ having the numerator polynomial as $(s-3)$ encircles the critical point $-1$ once in the anti-clockwise direction. Which one of the following statements on the closed-loop system shown in figure, is correct?
 
 ![Unity negative feedback loop with the forward block G(s)](fig:q-gate2025-q23)
-', '**Idea used:** Nyquist criterion. $Z = P - N$, where $P$ = open-loop poles in the right half plane, $N$ = anti-clockwise encirclements of $-1$, and $Z$ = closed-loop poles in the right half plane. The closed loop is stable only when $Z = 0$.
+', '**Answer: (D) The system is unstable.**
 
-1. $G(s)$ is strictly stable, so it has no pole in the right half: $P = 0$.
-2. For a stable closed loop we need $Z = 0$.
-3. Put these in: $0 = 0 - N$, so $N$ must be $0$.
-4. That means: with a stable $G(s)$, the plot must **not** go round $-1$ at all.
-5. Here the plot goes round $-1$ once. So the condition fails, and the closed loop is unstable.
+### The idea
+An open-loop stable system has nothing that needs to be saved. So the curve must **not** go round −1 at all. Any turn is bad news.
 
-**What is odd in this question:** with the usual clockwise contour, one anti-clockwise turn would give $Z = 0 - 1 = -1$, and a number of poles cannot be negative. If the contour is taken anti-clockwise, the same turn means $Z = +1$: one closed-loop pole in the right half. Either way the loop is not stable, so (D) is the official answer.
+### This question
+$P = 0$, one turn: not zero, so not stable. Option **(D)**.
 
-**Trap:** the zero at $s = 3$ is in the right half, but a zero of $G(s)$ does not count in $P$. Only poles count.
+### Why not the others
+- **(C)** *anticlockwise = good*: the great trap: good only if $P = 1$.
+- **(A)**, **(B)** no.
 
-**Without a calculator:** stable $G$ + any encirclement of $-1$ = unstable loop.
-
-**Answer: (D).**
+```remember
+**Turns wanted: exactly P anticlockwise.** (With $P = 0$ an anticlockwise turn could not even occur, $Z = -1$; for the answer that does not matter.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2025-q23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The Nyquist plot of a strictly stable $G(s)$ having the numerator polynomial as $(s-3)$ encircles the critical point $-1$ once in the anti-clockwise...'), stem_md = 'The Nyquist plot of a strictly stable $G(s)$ having the numerator polynomial as $(s-3)$ encircles the critical point $-1$ once in the anti-clockwise direction. Which one of the following statements on the closed-loop system shown in figure, is correct?
 
 ![Unity negative feedback loop with the forward block G(s)](fig:q-gate2025-q23)
-', solution_md = '**Idea used:** Nyquist criterion. $Z = P - N$, where $P$ = open-loop poles in the right half plane, $N$ = anti-clockwise encirclements of $-1$, and $Z$ = closed-loop poles in the right half plane. The closed loop is stable only when $Z = 0$.
+', solution_md = '**Answer: (D) The system is unstable.**
 
-1. $G(s)$ is strictly stable, so it has no pole in the right half: $P = 0$.
-2. For a stable closed loop we need $Z = 0$.
-3. Put these in: $0 = 0 - N$, so $N$ must be $0$.
-4. That means: with a stable $G(s)$, the plot must **not** go round $-1$ at all.
-5. Here the plot goes round $-1$ once. So the condition fails, and the closed loop is unstable.
+### The idea
+An open-loop stable system has nothing that needs to be saved. So the curve must **not** go round −1 at all. Any turn is bad news.
 
-**What is odd in this question:** with the usual clockwise contour, one anti-clockwise turn would give $Z = 0 - 1 = -1$, and a number of poles cannot be negative. If the contour is taken anti-clockwise, the same turn means $Z = +1$: one closed-loop pole in the right half. Either way the loop is not stable, so (D) is the official answer.
+### This question
+$P = 0$, one turn: not zero, so not stable. Option **(D)**.
 
-**Trap:** the zero at $s = 3$ is in the right half, but a zero of $G(s)$ does not count in $P$. Only poles count.
+### Why not the others
+- **(C)** *anticlockwise = good*: the great trap: good only if $P = 1$.
+- **(A)**, **(B)** no.
 
-**Without a calculator:** stable $G$ + any encirclement of $-1$ = unstable loop.
-
-**Answer: (D).**
+```remember
+**Turns wanted: exactly P anticlockwise.** (With $P = 0$ an anticlockwise turn could not even occur, $Z = -1$; for the answer that does not matter.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '23', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -102342,41 +103910,45 @@ Do not convolve! The **area** of a convolution is the product of the two areas.
     VALUES (subj, tid, 'Let $G(s) = \dfrac{1}{(s+1)(s+2)}$. Then the closed-loop system shown in the figure below, is', 'Let $G(s) = \dfrac{1}{(s+1)(s+2)}$. Then the closed-loop system shown in the figure below, is
 
 ![Unity negative feedback loop with the forward block K(s−1)G(s)](fig:q-gate2025-q41)
-', '**Idea used:** write $1 + $ (loop gain) $= 0$. A second-order characteristic equation is stable only when all three coefficients have the same sign.
+', '**Answer: (B) unstable for all $K > 2$.**
 
-1. Characteristic equation: $1 + \dfrac{K(s-1)}{(s+1)(s+2)} = 0$.
-2. Multiply out: $(s+1)(s+2) + K(s-1) = 0$.
-3. Open the brackets: $s^2 + 3s + 2 + Ks - K = 0$.
-4. Collect terms: $s^2 + (3+K)s + (2-K) = 0$.
-5. Stable needs $3 + K > 0$, so $K > -3$.
-6. Stable also needs $2 - K > 0$, so $K < 2$.
-7. So the loop is stable for $-3 < K < 2$ and unstable for every $K > 2$.
+### The idea
+Second degree: stable only if all three coefficients have the same sign.
 
-**Quick check:** at $K = 1.5$: $s^2 + 4.5s + 0.5 = 0$ is stable. So (C), "unstable for all $K > 1$", is wrong.
+### This question, step by step
+1. $(s+1)(s+2)+K(s-1) = s^2+(3+K)s+(2-K)$
+2. $2-K>0$: $K<2$
+3. Above 2: unstable. Option **(B)**.
 
-**Without a calculator:** as $K$ grows, one closed-loop pole moves towards the open-loop zero at $s = +1$. That zero is in the right half, so a large $K$ must be unstable. This removes (A) and (D) at once.
+### Why not the others
+- **(C)** *for all K > 1*: between 1 and 2 it is still stable. The great trap.
+- **(A)**, **(D)** wrong way.
 
-**Answer: (B).**
+```remember
+**The zero at +1 pulls one pole to the right.** With growing gain poles run into the zeros.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2025-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Let $G(s) = \dfrac{1}{(s+1)(s+2)}$. Then the closed-loop system shown in the figure below, is'), stem_md = 'Let $G(s) = \dfrac{1}{(s+1)(s+2)}$. Then the closed-loop system shown in the figure below, is
 
 ![Unity negative feedback loop with the forward block K(s−1)G(s)](fig:q-gate2025-q41)
-', solution_md = '**Idea used:** write $1 + $ (loop gain) $= 0$. A second-order characteristic equation is stable only when all three coefficients have the same sign.
+', solution_md = '**Answer: (B) unstable for all $K > 2$.**
 
-1. Characteristic equation: $1 + \dfrac{K(s-1)}{(s+1)(s+2)} = 0$.
-2. Multiply out: $(s+1)(s+2) + K(s-1) = 0$.
-3. Open the brackets: $s^2 + 3s + 2 + Ks - K = 0$.
-4. Collect terms: $s^2 + (3+K)s + (2-K) = 0$.
-5. Stable needs $3 + K > 0$, so $K > -3$.
-6. Stable also needs $2 - K > 0$, so $K < 2$.
-7. So the loop is stable for $-3 < K < 2$ and unstable for every $K > 2$.
+### The idea
+Second degree: stable only if all three coefficients have the same sign.
 
-**Quick check:** at $K = 1.5$: $s^2 + 4.5s + 0.5 = 0$ is stable. So (C), "unstable for all $K > 1$", is wrong.
+### This question, step by step
+1. $(s+1)(s+2)+K(s-1) = s^2+(3+K)s+(2-K)$
+2. $2-K>0$: $K<2$
+3. Above 2: unstable. Option **(B)**.
 
-**Without a calculator:** as $K$ grows, one closed-loop pole moves towards the open-loop zero at $s = +1$. That zero is in the right half, so a large $K$ must be unstable. This removes (A) and (D) at once.
+### Why not the others
+- **(C)** *for all K > 1*: between 1 and 2 it is still stable. The great trap.
+- **(A)**, **(D)** wrong way.
 
-**Answer: (B).**
+```remember
+**The zero at +1 pulls one pole to the right.** With growing gain poles run into the zeros.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '41', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -102806,43 +104378,41 @@ Only Fig. (ii) shows all of this. In Fig. (iv) the first part of the deceleratin
     VALUES (subj, tid, 'An air filled cylindrical capacitor (capacitance $C0$) of length $L$, with $a$ and $b$ as its inner and outer radii, respectively, consists of two coaxial...', 'An air filled cylindrical capacitor (capacitance $C_0$) of length $L$, with $a$ and $b$ as its inner and outer radii, respectively, consists of two coaxial conducting surfaces. Its cross-sectional view is shown in Fig. (i). In order to increase the capacitance, a dielectric material of relative permittivity $\varepsilon_r$ is inserted inside 50% of the annular region as shown in Fig. (ii). The value of $\varepsilon_r$ for which the capacitance of the capacitor in Fig. (ii), becomes $5C_0$ is
 
 ![Two coaxial circles of radii a and b. In Fig. (i) the whole gap is air. In Fig. (ii) the right half of the gap is filled with the dielectric and the left half is air](fig:q-gate2025-q50)
-', '**Idea used:** the dielectric fills half of the **angle** (180° out of 360°). Both halves join the same inner and outer conductors, so the two halves are capacitors in **parallel**, and parallel capacitances add.
+', '**Answer: (C) 9.**
 
-1. Full air capacitor: $C_0$. Half of the angle gives half of the capacitance.
-2. Air half: $\dfrac{C_0}{2}$.
-3. Dielectric half: $\varepsilon_r \times \dfrac{C_0}{2}$.
-4. Total: $C = \dfrac{C_0}{2}(1 + \varepsilon_r)$.
-5. This must be $5C_0$: $\dfrac{1 + \varepsilon_r}{2} = 5$.
-6. $1 + \varepsilon_r = 10$, so $\varepsilon_r = 9$.
+### The idea
+Half of the round filled: both halves go from inside to outside: parallel.
 
-**Quick check:** the average of the two permittivities is $\dfrac{1 + 9}{2} = 5$. Right.
+### This question
+$\dfrac{1+\varepsilon_r}{2} = 5\Rightarrow\varepsilon_r = 9$. Option **(C)**.
 
-**Trap:** if the dielectric were a ring (filling part of the radius), the two parts would be in series. Here it fills part of the angle, so parallel.
+### Why not the others
+- **(D) 10** forgets the air half. The great trap.
+- **(B)** thinks all is filled. **(A)** no.
 
-**Without a calculator:** the average of 1 and $\varepsilon_r$ must be 5, so $\varepsilon_r = 9$.
-
-**Answer: (C).**
+```remember
+**The mean of 1 and ε_r must be 5.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2025-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An air filled cylindrical capacitor (capacitance $C0$) of length $L$, with $a$ and $b$ as its inner and outer radii, respectively, consists of two coaxial...'), stem_md = 'An air filled cylindrical capacitor (capacitance $C_0$) of length $L$, with $a$ and $b$ as its inner and outer radii, respectively, consists of two coaxial conducting surfaces. Its cross-sectional view is shown in Fig. (i). In order to increase the capacitance, a dielectric material of relative permittivity $\varepsilon_r$ is inserted inside 50% of the annular region as shown in Fig. (ii). The value of $\varepsilon_r$ for which the capacitance of the capacitor in Fig. (ii), becomes $5C_0$ is
 
 ![Two coaxial circles of radii a and b. In Fig. (i) the whole gap is air. In Fig. (ii) the right half of the gap is filled with the dielectric and the left half is air](fig:q-gate2025-q50)
-', solution_md = '**Idea used:** the dielectric fills half of the **angle** (180° out of 360°). Both halves join the same inner and outer conductors, so the two halves are capacitors in **parallel**, and parallel capacitances add.
+', solution_md = '**Answer: (C) 9.**
 
-1. Full air capacitor: $C_0$. Half of the angle gives half of the capacitance.
-2. Air half: $\dfrac{C_0}{2}$.
-3. Dielectric half: $\varepsilon_r \times \dfrac{C_0}{2}$.
-4. Total: $C = \dfrac{C_0}{2}(1 + \varepsilon_r)$.
-5. This must be $5C_0$: $\dfrac{1 + \varepsilon_r}{2} = 5$.
-6. $1 + \varepsilon_r = 10$, so $\varepsilon_r = 9$.
+### The idea
+Half of the round filled: both halves go from inside to outside: parallel.
 
-**Quick check:** the average of the two permittivities is $\dfrac{1 + 9}{2} = 5$. Right.
+### This question
+$\dfrac{1+\varepsilon_r}{2} = 5\Rightarrow\varepsilon_r = 9$. Option **(C)**.
 
-**Trap:** if the dielectric were a ring (filling part of the radius), the two parts would be in series. Here it fills part of the angle, so parallel.
+### Why not the others
+- **(D) 10** forgets the air half. The great trap.
+- **(B)** thinks all is filled. **(A)** no.
 
-**Without a calculator:** the average of 1 and $\varepsilon_r$ must be 5, so $\varepsilon_r = 9$.
-
-**Answer: (C).**
+```remember
+**The mean of 1 and ε_r must be 5.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '50', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -103461,19 +105031,21 @@ where $\mathbf{x}(t)$, $r(t)$, $y(t)$ are the state, input and output, respectiv
 $$A = \begin{bmatrix} 0 & 1 \\ -2 & -3 \end{bmatrix}, \quad B = \begin{bmatrix} 0 \\ 1 \end{bmatrix}, \quad C = \begin{bmatrix} 1 & 0 \end{bmatrix}$$
 
 The sum of the magnitudes of the poles is _______________ (round off to nearest integer).
-', '**Idea used:** the poles are the eigenvalues of $A$, that is, the roots of $|sI - A| = 0$. This $A$ is in companion form, so the last row gives the equation directly.
+', '**Answer: (A) 3.**
 
-1. $|sI - A| = \begin{vmatrix} s & -1 \\ 2 & s+3 \end{vmatrix}$.
-2. $= s(s+3) + 2 = s^2 + 3s + 2$.
-3. Factor: $(s+1)(s+2) = 0$.
-4. Poles: $s = -1$ and $s = -2$.
-5. Magnitudes: 1 and 2. The sum is $1 + 2 = 3$.
+### The idea
+The last row gives the equation: $s^2+3s+2$.
 
-**Is any pole cancelled?** The transfer function is $\dfrac{1}{s^2 + 3s + 2}$. The numerator is 1, so nothing cancels.
+### This question
+$(s+1)(s+2)$: poles −1 and −2. Sizes $1+2 = 3$. Option **(A)**.
 
-**Without a calculator:** both poles are real and negative, so the sum of magnitudes is just minus the trace: $-(0 - 3) = 3$.
+### Why not the others
+- **(B) 2** the product. The great trap.
+- **(C)**, **(D)** no.
 
-**Answer: 3, option (A).**
+```remember
+**If all poles are real and negative, the sum of sizes = −trace.** At once 3.
+```
 ', 'READY', 'NAT', 3, 3, 1, 'OFFICIAL_KEY', 'gate2025-q62', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider the state-space model $$\dot{\mathbf{x}}(t) = A\mathbf{x}(t) + Br(t), \qquad y(t) = C\mathbf{x}(t)$$ where $\mathbf{x}(t)$, $r(t)$, $y(t)$ are the...'), stem_md = 'Consider the state-space model
@@ -103485,19 +105057,21 @@ where $\mathbf{x}(t)$, $r(t)$, $y(t)$ are the state, input and output, respectiv
 $$A = \begin{bmatrix} 0 & 1 \\ -2 & -3 \end{bmatrix}, \quad B = \begin{bmatrix} 0 \\ 1 \end{bmatrix}, \quad C = \begin{bmatrix} 1 & 0 \end{bmatrix}$$
 
 The sum of the magnitudes of the poles is _______________ (round off to nearest integer).
-', solution_md = '**Idea used:** the poles are the eigenvalues of $A$, that is, the roots of $|sI - A| = 0$. This $A$ is in companion form, so the last row gives the equation directly.
+', solution_md = '**Answer: (A) 3.**
 
-1. $|sI - A| = \begin{vmatrix} s & -1 \\ 2 & s+3 \end{vmatrix}$.
-2. $= s(s+3) + 2 = s^2 + 3s + 2$.
-3. Factor: $(s+1)(s+2) = 0$.
-4. Poles: $s = -1$ and $s = -2$.
-5. Magnitudes: 1 and 2. The sum is $1 + 2 = 3$.
+### The idea
+The last row gives the equation: $s^2+3s+2$.
 
-**Is any pole cancelled?** The transfer function is $\dfrac{1}{s^2 + 3s + 2}$. The numerator is 1, so nothing cancels.
+### This question
+$(s+1)(s+2)$: poles −1 and −2. Sizes $1+2 = 3$. Option **(A)**.
 
-**Without a calculator:** both poles are real and negative, so the sum of magnitudes is just minus the trace: $-(0 - 3) = 3$.
+### Why not the others
+- **(B) 2** the product. The great trap.
+- **(C)**, **(D)** no.
 
-**Answer: 3, option (A).**
+```remember
+**If all poles are real and negative, the sum of sizes = −trace.** At once 3.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 3, nat_max = 3, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '62', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -103655,51 +105229,43 @@ The sum of the magnitudes of the poles is _______________ (round off to nearest 
     VALUES (subj, tid, 'A controller $D(s)$ of the form $(1 + KDs)$ is to be designed for the plant $G(s) = \dfrac{1000\sqrt{2}}{s(s+10)^2}$ as shown in the figure. The value of...', 'A controller $D(s)$ of the form $(1 + K_Ds)$ is to be designed for the plant $G(s) = \dfrac{1000\sqrt{2}}{s(s+10)^2}$ as shown in the figure. The value of $K_D$ that yields a phase margin of 45° at the gain cross-over frequency of 10 rad/sec is ________________ (round off to one decimal place).
 
 ![Unity negative feedback loop with D(s) followed by G(s) in the forward path](fig:q-gate2025-q65)
-', '**Idea used:** phase margin $= 180^\circ + $ phase of $D(j\omega)G(j\omega)$ at the gain cross-over frequency. Put $\omega = 10$ rad/s.
+', '**Answer: (B) 0.1.**
 
-**Phase of the plant at $\omega = 10$**
+### The idea
+At 10 rad/s the plant has just −180°: margin 0. The controller must give the missing 45°.
 
-1. $\dfrac{1}{s}$ gives $-90^\circ$.
-2. Each $\dfrac{1}{s+10}$ gives $-\tan^{-1}\dfrac{10}{10} = -45^\circ$. Two of them give $-90^\circ$.
-3. Total: $-180^\circ$. Without the controller the margin is zero.
+### This question, step by step
+1. $-90-45-45 = -180°$
+2. $\tan^{-1}(10K_D) = 45°$: $K_D = 0.1$. Option **(B)**.
 
-**Phase needed from the controller**
+### Why not the others
+- **(D) 1.0** $\tan^{-1}(K_D) = 45°$: forgets the ω. The great trap.
+- **(A)**, **(C)** no.
 
-4. Phase margin 45° means $D(j10)$ must add $+45^\circ$.
-5. Phase of $1 + jK_D\omega$ is $\tan^{-1}(10K_D)$.
-6. $\tan^{-1}(10K_D) = 45^\circ$, so $10K_D = 1$.
-7. $K_D = 0.1$.
-
-**Quick check of the gain:** $|G(j10)| = \dfrac{1000\sqrt{2}}{10 \times (\sqrt{200})^2} = \dfrac{1000\sqrt{2}}{2000} = \dfrac{1}{\sqrt{2}}$. $|D(j10)| = |1 + j1| = \sqrt{2}$. The product is 1, so 10 rad/s really is the cross-over frequency.
-
-**Without a calculator:** all the angles are 45° and 90°, so everything is mental.
-
-**Answer: 0.1, option (B).**
+```remember
+**Gain check:** $\dfrac{1000\sqrt2}{10\cdot200}\cdot\sqrt2 = 1$ ✓: 10 rad/s really is the crossing.
+```
 ', 'READY', 'NAT', 0.1, 0.1, 2, 'OFFICIAL_KEY', 'gate2025-q65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A controller $D(s)$ of the form $(1 + KDs)$ is to be designed for the plant $G(s) = \dfrac{1000\sqrt{2}}{s(s+10)^2}$ as shown in the figure. The value of...'), stem_md = 'A controller $D(s)$ of the form $(1 + K_Ds)$ is to be designed for the plant $G(s) = \dfrac{1000\sqrt{2}}{s(s+10)^2}$ as shown in the figure. The value of $K_D$ that yields a phase margin of 45° at the gain cross-over frequency of 10 rad/sec is ________________ (round off to one decimal place).
 
 ![Unity negative feedback loop with D(s) followed by G(s) in the forward path](fig:q-gate2025-q65)
-', solution_md = '**Idea used:** phase margin $= 180^\circ + $ phase of $D(j\omega)G(j\omega)$ at the gain cross-over frequency. Put $\omega = 10$ rad/s.
+', solution_md = '**Answer: (B) 0.1.**
 
-**Phase of the plant at $\omega = 10$**
+### The idea
+At 10 rad/s the plant has just −180°: margin 0. The controller must give the missing 45°.
 
-1. $\dfrac{1}{s}$ gives $-90^\circ$.
-2. Each $\dfrac{1}{s+10}$ gives $-\tan^{-1}\dfrac{10}{10} = -45^\circ$. Two of them give $-90^\circ$.
-3. Total: $-180^\circ$. Without the controller the margin is zero.
+### This question, step by step
+1. $-90-45-45 = -180°$
+2. $\tan^{-1}(10K_D) = 45°$: $K_D = 0.1$. Option **(B)**.
 
-**Phase needed from the controller**
+### Why not the others
+- **(D) 1.0** $\tan^{-1}(K_D) = 45°$: forgets the ω. The great trap.
+- **(A)**, **(C)** no.
 
-4. Phase margin 45° means $D(j10)$ must add $+45^\circ$.
-5. Phase of $1 + jK_D\omega$ is $\tan^{-1}(10K_D)$.
-6. $\tan^{-1}(10K_D) = 45^\circ$, so $10K_D = 1$.
-7. $K_D = 0.1$.
-
-**Quick check of the gain:** $|G(j10)| = \dfrac{1000\sqrt{2}}{10 \times (\sqrt{200})^2} = \dfrac{1000\sqrt{2}}{2000} = \dfrac{1}{\sqrt{2}}$. $|D(j10)| = |1 + j1| = \sqrt{2}$. The product is 1, so 10 rad/s really is the cross-over frequency.
-
-**Without a calculator:** all the angles are 45° and 90°, so everything is mental.
-
-**Answer: 0.1, option (B).**
+```remember
+**Gain check:** $\dfrac{1000\sqrt2}{10\cdot200}\cdot\sqrt2 = 1$ ✓: 10 rad/s really is the crossing.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.1, nat_max = 0.1, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '65', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -105626,31 +107192,23 @@ $$\vec{B}_1 = \dfrac{m}{\sqrt{2}}\sin(\omega t)\,(1\hat{x} + 0\hat{y} + 1\hat{z}
 ![X, Y and Z axes. A closed loop A of irregular shape lies in the XY plane. Inside it are two separate small regions marked a1 and a2](fig:q-gate2026-q51)
 
 What is the expression for the induced rms voltage in loop A?
-', '**Idea used:** the loop lies in the XY plane, so its normal is along $z$. Only the $z$ part of each field passes through it. EMF = rate of change of flux. For two EMFs of **different frequencies**, the rms values add as squares.
+', '**Answer: (A) $\sqrt{\dfrac{a_1^2\omega^2m^2 + 4a_2^2\omega^2n^2}{4}}$.**
 
-**Region 1 (frequency $\omega$)**
+### The idea
+The loop lies flat: only the **z** parts pass through. Each region gives a voltage of its own frequency (ω and 2ω); r.m.s. values join as squares.
 
-1. $z$ part of the field: $\dfrac{m}{\sqrt{2}}\sin\omega t$.
-2. Flux: $\phi_1 = \dfrac{a_1m}{\sqrt{2}}\sin\omega t$.
-3. EMF size: $\dfrac{d\phi_1}{dt} = \dfrac{a_1m\omega}{\sqrt{2}}\cos\omega t$. Peak $= \dfrac{a_1m\omega}{\sqrt{2}}$.
-4. RMS: divide the peak by $\sqrt{2}$: $E_1 = \dfrac{a_1m\omega}{2}$.
+### This question, step by step
+1. Region 1: peak $\dfrac{a_1m\omega}{\sqrt2}$, r.m.s. $\dfrac{a_1m\omega}2$
+2. Region 2: peak $\dfrac{2a_2n\omega}{\sqrt2}$, r.m.s. $a_2n\omega$
+3. $\sqrt{\dfrac{a_1^2m^2\omega^2}{4}+a_2^2n^2\omega^2}$. Option **(A)**.
 
-**Region 2 (frequency $2\omega$)**
+### Why not the others
+- **(B)** forgets one of the two $\sqrt2$ (field part, r.m.s.). The great trap.
+- **(C)** a minus among squares: never. **(D)** no.
 
-5. $z$ part: $-\dfrac{n}{\sqrt{2}}\cos(2\omega t + \pi/4)$.
-6. EMF peak: $a_2 \times \dfrac{n}{\sqrt{2}} \times 2\omega = \sqrt{2}\,a_2n\omega$.
-7. RMS: $E_2 = a_2n\omega$.
-
-**Together**
-
-8. $E = \sqrt{E_1^2 + E_2^2} = \sqrt{\dfrac{a_1^2\omega^2m^2}{4} + a_2^2\omega^2n^2}$.
-9. $= \sqrt{\dfrac{a_1^2\omega^2m^2 + 4a_2^2\omega^2n^2}{4}}$.
-
-**Quick check:** put $n = 0$. We must get $\dfrac{a_1\omega m}{2}$. Option (A) gives this. (B) gives $\dfrac{a_1\omega m}{\sqrt{2}}$: wrong.
-
-**Trap:** the $x$ and $y$ parts of the fields give no flux through this loop. The phase angle $\pi/4$ also has no effect on the rms value.
-
-**Answer: (A).**
+```remember
+**Twice the frequency → twice the voltage** (the 4 in front of $a_2^2$).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2026-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The figure shows an arbitrarily shaped planar conducting loop A in the XY plane. Two nonintersecting regions with areas $a1$ and $a2$ within the loop are...'), stem_md = 'The figure shows an arbitrarily shaped planar conducting loop A in the XY plane. Two nonintersecting regions with areas $a_1$ and $a_2$ within the loop are subjected to magnetic fields
@@ -105660,31 +107218,23 @@ $$\vec{B}_1 = \dfrac{m}{\sqrt{2}}\sin(\omega t)\,(1\hat{x} + 0\hat{y} + 1\hat{z}
 ![X, Y and Z axes. A closed loop A of irregular shape lies in the XY plane. Inside it are two separate small regions marked a1 and a2](fig:q-gate2026-q51)
 
 What is the expression for the induced rms voltage in loop A?
-', solution_md = '**Idea used:** the loop lies in the XY plane, so its normal is along $z$. Only the $z$ part of each field passes through it. EMF = rate of change of flux. For two EMFs of **different frequencies**, the rms values add as squares.
+', solution_md = '**Answer: (A) $\sqrt{\dfrac{a_1^2\omega^2m^2 + 4a_2^2\omega^2n^2}{4}}$.**
 
-**Region 1 (frequency $\omega$)**
+### The idea
+The loop lies flat: only the **z** parts pass through. Each region gives a voltage of its own frequency (ω and 2ω); r.m.s. values join as squares.
 
-1. $z$ part of the field: $\dfrac{m}{\sqrt{2}}\sin\omega t$.
-2. Flux: $\phi_1 = \dfrac{a_1m}{\sqrt{2}}\sin\omega t$.
-3. EMF size: $\dfrac{d\phi_1}{dt} = \dfrac{a_1m\omega}{\sqrt{2}}\cos\omega t$. Peak $= \dfrac{a_1m\omega}{\sqrt{2}}$.
-4. RMS: divide the peak by $\sqrt{2}$: $E_1 = \dfrac{a_1m\omega}{2}$.
+### This question, step by step
+1. Region 1: peak $\dfrac{a_1m\omega}{\sqrt2}$, r.m.s. $\dfrac{a_1m\omega}2$
+2. Region 2: peak $\dfrac{2a_2n\omega}{\sqrt2}$, r.m.s. $a_2n\omega$
+3. $\sqrt{\dfrac{a_1^2m^2\omega^2}{4}+a_2^2n^2\omega^2}$. Option **(A)**.
 
-**Region 2 (frequency $2\omega$)**
+### Why not the others
+- **(B)** forgets one of the two $\sqrt2$ (field part, r.m.s.). The great trap.
+- **(C)** a minus among squares: never. **(D)** no.
 
-5. $z$ part: $-\dfrac{n}{\sqrt{2}}\cos(2\omega t + \pi/4)$.
-6. EMF peak: $a_2 \times \dfrac{n}{\sqrt{2}} \times 2\omega = \sqrt{2}\,a_2n\omega$.
-7. RMS: $E_2 = a_2n\omega$.
-
-**Together**
-
-8. $E = \sqrt{E_1^2 + E_2^2} = \sqrt{\dfrac{a_1^2\omega^2m^2}{4} + a_2^2\omega^2n^2}$.
-9. $= \sqrt{\dfrac{a_1^2\omega^2m^2 + 4a_2^2\omega^2n^2}{4}}$.
-
-**Quick check:** put $n = 0$. We must get $\dfrac{a_1\omega m}{2}$. Option (A) gives this. (B) gives $\dfrac{a_1\omega m}{\sqrt{2}}$: wrong.
-
-**Trap:** the $x$ and $y$ parts of the fields give no flux through this loop. The phase angle $\pi/4$ also has no effect on the rms value.
-
-**Answer: (A).**
+```remember
+**Twice the frequency → twice the voltage** (the 4 in front of $a_2^2$).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2026-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '51', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -105730,20 +107280,22 @@ What is the expression for the induced rms voltage in loop A?
 $$\dot{\mathbf{x}} = \begin{bmatrix} a & b \\ -a & 0 \end{bmatrix}\mathbf{x} + \begin{bmatrix} 1 \\ 0 \end{bmatrix}u, \qquad y = \begin{bmatrix} 1 & 2 \end{bmatrix}\mathbf{x}$$
 
 What are the values of $a$ and $b$ for which the poles of the transfer function are at $-2 + j3$ and $-2 - j3$?
-', '**Idea used:** the poles are the eigenvalues of the matrix. For a 2 × 2 matrix, sum of eigenvalues = trace, and product of eigenvalues = determinant.
+', '**Answer: (D) $a = -4$, $b = -3.25$.**
 
-1. Sum of the poles: $(-2 + j3) + (-2 - j3) = -4$.
-2. Trace of the matrix: $a + 0 = a$.
-3. So $a = -4$.
-4. Product of the poles: $(-2)^2 + 3^2 = 4 + 9 = 13$.
-5. Determinant: $a \times 0 - b \times (-a) = ab$.
-6. $ab = 13$, so $b = \dfrac{13}{-4} = -3.25$.
+### The idea
+Sum of the poles = trace, product = determinant.
 
-**Quick check:** the characteristic equation is $s^2 - as + ab = s^2 + 4s + 13$. Its roots are $-2 \pm \sqrt{4 - 13} = -2 \pm j3$. Right.
+### This question, step by step
+1. Sum −4 = $a$
+2. Product $4+9 = 13 = ab$: $b = -3.25$. Option **(D)**.
 
-**Without a calculator:** the poles are in the left half, so the trace must be negative: $a = -4$. The product $ab$ must be positive, so $b$ is negative too. Only (D) fits.
+### Why not the others
+- **(B)** $b$ plus: sign of the determinant $0-b(-a) = +ab$. The great trap.
+- **(A)**, **(C)** $a = +4$: unstable.
 
-**Answer: (D).**
+```remember
+$(p+jq)(p-jq) = p^2+q^2$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2026-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A system is characterized by the following state equation and output equation ($u$: input, $\mathbf{x}$: state vector, $y$: output) $$\dot{\mathbf{x}} =...'), stem_md = 'A system is characterized by the following state equation and output equation ($u$: input, $\mathbf{x}$: state vector, $y$: output)
@@ -105751,20 +107303,22 @@ What are the values of $a$ and $b$ for which the poles of the transfer function 
 $$\dot{\mathbf{x}} = \begin{bmatrix} a & b \\ -a & 0 \end{bmatrix}\mathbf{x} + \begin{bmatrix} 1 \\ 0 \end{bmatrix}u, \qquad y = \begin{bmatrix} 1 & 2 \end{bmatrix}\mathbf{x}$$
 
 What are the values of $a$ and $b$ for which the poles of the transfer function are at $-2 + j3$ and $-2 - j3$?
-', solution_md = '**Idea used:** the poles are the eigenvalues of the matrix. For a 2 × 2 matrix, sum of eigenvalues = trace, and product of eigenvalues = determinant.
+', solution_md = '**Answer: (D) $a = -4$, $b = -3.25$.**
 
-1. Sum of the poles: $(-2 + j3) + (-2 - j3) = -4$.
-2. Trace of the matrix: $a + 0 = a$.
-3. So $a = -4$.
-4. Product of the poles: $(-2)^2 + 3^2 = 4 + 9 = 13$.
-5. Determinant: $a \times 0 - b \times (-a) = ab$.
-6. $ab = 13$, so $b = \dfrac{13}{-4} = -3.25$.
+### The idea
+Sum of the poles = trace, product = determinant.
 
-**Quick check:** the characteristic equation is $s^2 - as + ab = s^2 + 4s + 13$. Its roots are $-2 \pm \sqrt{4 - 13} = -2 \pm j3$. Right.
+### This question, step by step
+1. Sum −4 = $a$
+2. Product $4+9 = 13 = ab$: $b = -3.25$. Option **(D)**.
 
-**Without a calculator:** the poles are in the left half, so the trace must be negative: $a = -4$. The product $ab$ must be positive, so $b$ is negative too. Only (D) fits.
+### Why not the others
+- **(B)** $b$ plus: sign of the determinant $0-b(-a) = +ab$. The great trap.
+- **(A)**, **(C)** $a = +4$: unstable.
 
-**Answer: (D).**
+```remember
+$(p+jq)(p-jq) = p^2+q^2$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2026-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '52', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -105794,39 +107348,21 @@ $$\dot{\mathbf{x}} = \begin{bmatrix} 1 & 2 \\ -3 & 0 \end{bmatrix}\mathbf{x} + \
 Consider the new state vector $\mathbf{z} = \begin{bmatrix} 2 & 1 \\ -1 & 0 \end{bmatrix}\mathbf{x}$
 
 What is the state-space representation of the system in terms of the new state vector $\mathbf{z}$?
-', '**Idea used:** if $\mathbf{z} = T\mathbf{x}$, then $\mathbf{x} = T^{-1}\mathbf{z}$. Put this in: the new matrices are $TAT^{-1}$, $TB$ and $CT^{-1}$.
+', '**Answer: (C) $\dot z = \begin{bmatrix} 4 & 9 \\ -2 & -3 \end{bmatrix}z + \begin{bmatrix} 4 \\ -1 \end{bmatrix}u,\ y = \begin{bmatrix} 2 & 3 \end{bmatrix}z$.**
 
-**Inverse of T**
+### The idea
+A new view of the same system: the poles do not change, so **trace** and **determinant** stay. That is enough.
 
-1. $T = \begin{bmatrix} 2 & 1 \\ -1 & 0 \end{bmatrix}$, determinant $= 2 \times 0 - 1 \times (-1) = 1$.
-2. $T^{-1} = \begin{bmatrix} 0 & -1 \\ 1 & 2 \end{bmatrix}$.
+### This question, step by step
+1. Old trace: $1+0 = 1$. Options: −3, 5, **1**, 3. Only **(C)**
+2. Check: determinant 6; $4(-3)+18 = 6$ ✓. $TB = \begin{bmatrix}4\\-1\end{bmatrix}$ ✓.
 
-**New A matrix**
+### Why not the others
+**(A)** has right $B$ and $C$, wrong $A$: the great trap for one who checks only these.
 
-3. $TA = \begin{bmatrix} 2 & 1 \\ -1 & 0 \end{bmatrix}\begin{bmatrix} 1 & 2 \\ -3 & 0 \end{bmatrix} = \begin{bmatrix} 2-3 & 4+0 \\ -1 & -2 \end{bmatrix} = \begin{bmatrix} -1 & 4 \\ -1 & -2 \end{bmatrix}$.
-4. $TAT^{-1} = \begin{bmatrix} -1 & 4 \\ -1 & -2 \end{bmatrix}\begin{bmatrix} 0 & -1 \\ 1 & 2 \end{bmatrix} = \begin{bmatrix} 4 & 1+8 \\ -2 & 1-4 \end{bmatrix} = \begin{bmatrix} 4 & 9 \\ -2 & -3 \end{bmatrix}$.
-
-**New B and C**
-
-5. $TB = \begin{bmatrix} 2+2 \\ -1 \end{bmatrix} = \begin{bmatrix} 4 \\ -1 \end{bmatrix}$.
-6. $CT^{-1} = \begin{bmatrix} 1 & 2 \end{bmatrix}\begin{bmatrix} 0 & -1 \\ 1 & 2 \end{bmatrix} = \begin{bmatrix} 2 & -1+4 \end{bmatrix} = \begin{bmatrix} 2 & 3 \end{bmatrix}$.
-
-This is option (C).
-
-**Quick way (no matrix products):** a change of state does not change the poles, so trace and determinant stay the same. The old matrix has trace 1 and determinant $0 + 6 = 6$.
-
-| Option | Trace | Determinant |
-|---|---|---|
-| A | −3 | 6 |
-| B | 5 | 6 |
-| C | 1 | $-12 + 18 = 6$ |
-| D | 3 | 6 |
-
-Only (C) has trace 1.
-
-**Trap:** (A) stops at $TA$ and forgets $T^{-1}$.
-
-**Answer: (C).**
+```remember
+**New matrices: $TAT^{-1},\ TB,\ CT^{-1}$.** But first compare the traces.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2026-q53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A system is represented in state-space form as follows: ($u$: input, $\mathbf{x}$: state vector, $y$: output) $$\dot{\mathbf{x}} = \begin{bmatrix} 1 & 2 \\...'), stem_md = 'A system is represented in state-space form as follows: ($u$: input, $\mathbf{x}$: state vector, $y$: output)
@@ -105836,39 +107372,21 @@ $$\dot{\mathbf{x}} = \begin{bmatrix} 1 & 2 \\ -3 & 0 \end{bmatrix}\mathbf{x} + \
 Consider the new state vector $\mathbf{z} = \begin{bmatrix} 2 & 1 \\ -1 & 0 \end{bmatrix}\mathbf{x}$
 
 What is the state-space representation of the system in terms of the new state vector $\mathbf{z}$?
-', solution_md = '**Idea used:** if $\mathbf{z} = T\mathbf{x}$, then $\mathbf{x} = T^{-1}\mathbf{z}$. Put this in: the new matrices are $TAT^{-1}$, $TB$ and $CT^{-1}$.
+', solution_md = '**Answer: (C) $\dot z = \begin{bmatrix} 4 & 9 \\ -2 & -3 \end{bmatrix}z + \begin{bmatrix} 4 \\ -1 \end{bmatrix}u,\ y = \begin{bmatrix} 2 & 3 \end{bmatrix}z$.**
 
-**Inverse of T**
+### The idea
+A new view of the same system: the poles do not change, so **trace** and **determinant** stay. That is enough.
 
-1. $T = \begin{bmatrix} 2 & 1 \\ -1 & 0 \end{bmatrix}$, determinant $= 2 \times 0 - 1 \times (-1) = 1$.
-2. $T^{-1} = \begin{bmatrix} 0 & -1 \\ 1 & 2 \end{bmatrix}$.
+### This question, step by step
+1. Old trace: $1+0 = 1$. Options: −3, 5, **1**, 3. Only **(C)**
+2. Check: determinant 6; $4(-3)+18 = 6$ ✓. $TB = \begin{bmatrix}4\\-1\end{bmatrix}$ ✓.
 
-**New A matrix**
+### Why not the others
+**(A)** has right $B$ and $C$, wrong $A$: the great trap for one who checks only these.
 
-3. $TA = \begin{bmatrix} 2 & 1 \\ -1 & 0 \end{bmatrix}\begin{bmatrix} 1 & 2 \\ -3 & 0 \end{bmatrix} = \begin{bmatrix} 2-3 & 4+0 \\ -1 & -2 \end{bmatrix} = \begin{bmatrix} -1 & 4 \\ -1 & -2 \end{bmatrix}$.
-4. $TAT^{-1} = \begin{bmatrix} -1 & 4 \\ -1 & -2 \end{bmatrix}\begin{bmatrix} 0 & -1 \\ 1 & 2 \end{bmatrix} = \begin{bmatrix} 4 & 1+8 \\ -2 & 1-4 \end{bmatrix} = \begin{bmatrix} 4 & 9 \\ -2 & -3 \end{bmatrix}$.
-
-**New B and C**
-
-5. $TB = \begin{bmatrix} 2+2 \\ -1 \end{bmatrix} = \begin{bmatrix} 4 \\ -1 \end{bmatrix}$.
-6. $CT^{-1} = \begin{bmatrix} 1 & 2 \end{bmatrix}\begin{bmatrix} 0 & -1 \\ 1 & 2 \end{bmatrix} = \begin{bmatrix} 2 & -1+4 \end{bmatrix} = \begin{bmatrix} 2 & 3 \end{bmatrix}$.
-
-This is option (C).
-
-**Quick way (no matrix products):** a change of state does not change the poles, so trace and determinant stay the same. The old matrix has trace 1 and determinant $0 + 6 = 6$.
-
-| Option | Trace | Determinant |
-|---|---|---|
-| A | −3 | 6 |
-| B | 5 | 6 |
-| C | 1 | $-12 + 18 = 6$ |
-| D | 3 | 6 |
-
-Only (C) has trace 1.
-
-**Trap:** (A) stops at $TA$ and forgets $T^{-1}$.
-
-**Answer: (C).**
+```remember
+**New matrices: $TAT^{-1},\ TB,\ CT^{-1}$.** But first compare the traces.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2026-q53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '53', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;

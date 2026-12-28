@@ -20627,43 +20627,39 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The magnetic susceptibility of aluminium is $2.1 \times 10^{-5}$. The permeability and relative permeability are, respectively', 'The magnetic susceptibility of aluminium is $2.1 \times 10^{-5}$. The permeability and relative permeability are, respectively
-', '**Idea used:** $\mu_r = 1 + \chi$ and $\mu = \mu_0 \mu_r$ (see *Magnetic field, flux and permeability → Kinds of magnetic materials*).
+', '**Answer: (C) $12.6 \times 10^{-7}$ and 1.000021.**
 
-```example Working
-:::given $\chi = \given{2.1 \times 10^{-5}}$, $\mu_0 = 4\pi \times 10^{-7}$ H/m
-:::find $\mu_r$ and $\mu$
-:::step Relative permeability. $\fx{\mu_r = 1 + \chi}$
-$2.1 \times 10^{-5} = 0.000021$
-$\mu_r = 1 + 0.000021 = 1.000021$
-:::step Permeability. $\fx{\mu = \mu_0 \mu_r}$
-$\mu_0 = 4\pi \times 10^{-7} = 12.566 \times 10^{-7}$
-$\mu = 12.566 \times 10^{-7} \times 1.000021 \approx 12.57 \times 10^{-7}$ H/m
-:::answer $\ans{\mu \approx 12.6 \times 10^{-7}\ \text{H/m},\ \mu_r = 1.000021}$
+### The idea
+Susceptibility = how much *more* than empty space. So $\mu_r = 1+\chi$. For aluminium that is nearly nothing.
+
+### This question
+$1+0.000021 = 1.000021$; $\mu = \mu_r\cdot4\pi\times10^{-7} = 12.6\times10^{-7}$. Option **(C)**.
+
+### Why not the others
+- **(A)** two zeros lost: 1.0021. The great trap.
+- **(B)**, **(D)** $1.26\times10^{-7}$: ten times too small.
+
+```remember
+**Paramagnetic: a hair above 1. Diamagnetic (copper): a hair below. Iron: thousands.**
 ```
-
-**Option elimination:** $\mu$ can never be smaller than $\mu_0 = 12.6 \times 10^{-7}$ for a paramagnetic material, so B and D are out. $10^{-5}$ is 0.00001, so $\mu_r = 1.000021$, not 1.0021.
-
-**Answer: (C).** *(Our solution; check with the UPSC key when available.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2018-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The magnetic susceptibility of aluminium is $2.1 \times 10^{-5}$. The permeability and relative permeability are, respectively'), stem_md = 'The magnetic susceptibility of aluminium is $2.1 \times 10^{-5}$. The permeability and relative permeability are, respectively
-', solution_md = '**Idea used:** $\mu_r = 1 + \chi$ and $\mu = \mu_0 \mu_r$ (see *Magnetic field, flux and permeability → Kinds of magnetic materials*).
+', solution_md = '**Answer: (C) $12.6 \times 10^{-7}$ and 1.000021.**
 
-```example Working
-:::given $\chi = \given{2.1 \times 10^{-5}}$, $\mu_0 = 4\pi \times 10^{-7}$ H/m
-:::find $\mu_r$ and $\mu$
-:::step Relative permeability. $\fx{\mu_r = 1 + \chi}$
-$2.1 \times 10^{-5} = 0.000021$
-$\mu_r = 1 + 0.000021 = 1.000021$
-:::step Permeability. $\fx{\mu = \mu_0 \mu_r}$
-$\mu_0 = 4\pi \times 10^{-7} = 12.566 \times 10^{-7}$
-$\mu = 12.566 \times 10^{-7} \times 1.000021 \approx 12.57 \times 10^{-7}$ H/m
-:::answer $\ans{\mu \approx 12.6 \times 10^{-7}\ \text{H/m},\ \mu_r = 1.000021}$
+### The idea
+Susceptibility = how much *more* than empty space. So $\mu_r = 1+\chi$. For aluminium that is nearly nothing.
+
+### This question
+$1+0.000021 = 1.000021$; $\mu = \mu_r\cdot4\pi\times10^{-7} = 12.6\times10^{-7}$. Option **(C)**.
+
+### Why not the others
+- **(A)** two zeros lost: 1.0021. The great trap.
+- **(B)**, **(D)** $1.26\times10^{-7}$: ten times too small.
+
+```remember
+**Paramagnetic: a hair above 1. Diamagnetic (copper): a hair below. Iron: thousands.**
 ```
-
-**Option elimination:** $\mu$ can never be smaller than $\mu_0 = 12.6 \times 10^{-7}$ for a paramagnetic material, so B and D are out. $10^{-5}$ is 0.00001, so $\mu_r = 1.000021$, not 1.0021.
-
-**Answer: (C).** *(Our solution; check with the UPSC key when available.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2018-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2018'), '13', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20691,29 +20687,41 @@ $\mu = 12.566 \times 10^{-7} \times 1.000021 \approx 12.57 \times 10^{-7}$ H/m
     VALUES (subj, tid, 'THEORY', 'Statement (I): Ferromagnetic properties are confined almost entirely to iron, nickel and cobalt and their alloys. Statement (II): By substituting the basic...', '**Statement (I):** Ferromagnetic properties are confined almost entirely to iron, nickel and cobalt and their alloys.
 
 **Statement (II):** By substituting the basic ferrite of magnetite with other divalent oxides, a wide range of ferrimagnetic compounds with useful properties can be produced, which have high electrical resistivity to minimize eddy currents at high frequencies.
-', '**Idea used:** kinds of magnetic materials and ferrites (see *Magnetic field, flux and permeability → Kinds of magnetic materials* and *B-H curve, saturation and hysteresis → Ferrites*).
+', '**Answer: (B) Both true, but (II) does not explain (I).**
 
-**Statement (I):** true. Strong (ferro-)magnetism is found almost only in iron, nickel, cobalt and their alloys.
+### The idea
+I speaks of iron, nickel, cobalt: **metals** that become strongly magnetic. II speaks of **ferrites**: magnetic ceramics. Two different families.
 
-**Statement (II):** true. Ferrites are iron-oxide ceramics mixed with other metal oxides (manganese, zinc, nickel...). They are ferrimagnetic and have very high resistivity, so they are used as cores at high frequency.
+### This question
+I ✓. II ✓: ferrites hardly conduct, so few eddy currents, good for high frequency. But II gives no reason for I. Option **(B)**.
 
-**Is (II) the reason for (I)?** No. (II) is about ferrites (ferrimagnetic ceramics), not about why ferromagnetism is limited to Fe, Ni and Co.
+### Why not the others
+- **(A)** the great trap: both speak of magnets, so one thinks they belong together.
+- **(C)**, **(D)** no.
 
-**Answer: (B).** *(Our solution; check with the UPSC key when available.)*
+```remember
+**Test: put *because* between them.** Ferrite cores: mobile chargers, radio aerials.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2021-145', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Statement (I): Ferromagnetic properties are confined almost entirely to iron, nickel and cobalt and their alloys. Statement (II): By substituting the basic...'), stem_md = '**Statement (I):** Ferromagnetic properties are confined almost entirely to iron, nickel and cobalt and their alloys.
 
 **Statement (II):** By substituting the basic ferrite of magnetite with other divalent oxides, a wide range of ferrimagnetic compounds with useful properties can be produced, which have high electrical resistivity to minimize eddy currents at high frequencies.
-', solution_md = '**Idea used:** kinds of magnetic materials and ferrites (see *Magnetic field, flux and permeability → Kinds of magnetic materials* and *B-H curve, saturation and hysteresis → Ferrites*).
+', solution_md = '**Answer: (B) Both true, but (II) does not explain (I).**
 
-**Statement (I):** true. Strong (ferro-)magnetism is found almost only in iron, nickel, cobalt and their alloys.
+### The idea
+I speaks of iron, nickel, cobalt: **metals** that become strongly magnetic. II speaks of **ferrites**: magnetic ceramics. Two different families.
 
-**Statement (II):** true. Ferrites are iron-oxide ceramics mixed with other metal oxides (manganese, zinc, nickel...). They are ferrimagnetic and have very high resistivity, so they are used as cores at high frequency.
+### This question
+I ✓. II ✓: ferrites hardly conduct, so few eddy currents, good for high frequency. But II gives no reason for I. Option **(B)**.
 
-**Is (II) the reason for (I)?** No. (II) is about ferrites (ferrimagnetic ceramics), not about why ferromagnetism is limited to Fe, Ni and Co.
+### Why not the others
+- **(A)** the great trap: both speak of magnets, so one thinks they belong together.
+- **(C)**, **(D)** no.
 
-**Answer: (B).** *(Our solution; check with the UPSC key when available.)*
+```remember
+**Test: put *because* between them.** Ferrite cores: mobile chargers, radio aerials.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2021-145', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2021'), '145', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20739,27 +20747,39 @@ $\mu = 12.566 \times 10^{-7} \times 1.000021 \approx 12.57 \times 10^{-7}$ H/m
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choke coils are made of iron core, because', 'Choke coils are made of iron core, because
-', '**Idea used:** iron has a very high permeability (see *Magnetic field, flux and permeability → Why machine cores are made of iron*).
+', '**Answer: (B) large-valued flux densities can be produced in iron cores.**
 
-A choke coil must have a large inductance. $L = \mu_0\mu_r N^2 A/l$, so an iron core ($\mu_r$ in the thousands) gives a large flux, a large flux density and so a large inductance in a small size.
+### The idea
+A choke shall hinder changes of current: it needs much inductance, that means much flux per ampere. Iron makes thousands of times more flux than air.
 
-- (A) is wrong: an iron core adds core loss; an air core has none.
-- (C) is not an engineering reason.
-- (D) laminations reduce eddy loss, but they are not why iron is used in the first place.
+### This question
+Option **(B)**.
 
-**Answer: (B).** *(Our solution; check with the UPSC key when available.)*
+### Why not the others
+- **(A)** iron **brings** losses; air has none. The great trap.
+- **(D)** lamination only repairs that. **(C)** no technical reason.
+
+```remember
+$L = \dfrac{\mu N^2A}{l}$. **At high frequency one takes ferrite or air, for iron would heat.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2022-47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choke coils are made of iron core, because'), stem_md = 'Choke coils are made of iron core, because
-', solution_md = '**Idea used:** iron has a very high permeability (see *Magnetic field, flux and permeability → Why machine cores are made of iron*).
+', solution_md = '**Answer: (B) large-valued flux densities can be produced in iron cores.**
 
-A choke coil must have a large inductance. $L = \mu_0\mu_r N^2 A/l$, so an iron core ($\mu_r$ in the thousands) gives a large flux, a large flux density and so a large inductance in a small size.
+### The idea
+A choke shall hinder changes of current: it needs much inductance, that means much flux per ampere. Iron makes thousands of times more flux than air.
 
-- (A) is wrong: an iron core adds core loss; an air core has none.
-- (C) is not an engineering reason.
-- (D) laminations reduce eddy loss, but they are not why iron is used in the first place.
+### This question
+Option **(B)**.
 
-**Answer: (B).** *(Our solution; check with the UPSC key when available.)*
+### Why not the others
+- **(A)** iron **brings** losses; air has none. The great trap.
+- **(D)** lamination only repairs that. **(C)** no technical reason.
+
+```remember
+$L = \dfrac{\mu N^2A}{l}$. **At high frequency one takes ferrite or air, for iron would heat.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2022-47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2022'), '47', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20863,57 +20883,43 @@ $$S = \frac{l}{\mu_0\mu_rA}\qquad\text{like } R = \frac{l}{\sigma A}$$
     VALUES (subj, tid, 'NUMERICAL', 'Statement for Linked Answer Questions 76 & 77: An inductor designed with 400 turns coil wound on an iron core of 16 cm² cross sectional area and with a cut...', '**Statement for Linked Answer Questions 76 & 77:** An inductor designed with 400 turns coil wound on an iron core of 16 cm² cross sectional area and with a cut of an air gap length of 1 mm. The coil is connected to a 230 V, 50 Hz ac supply. Neglect coil resistance, core loss, iron reluctance and leakage inductance. ($\mu_0 = 4\pi \times 10^{-7}$ H/m)
 
 The current in the inductor is
-', '**Idea used:** with the iron reluctance neglected, only the air gap counts: $L = \dfrac{N^2}{S_g} = \dfrac{\mu_0 N^2 A}{l_g}$ (see *The magnetic circuit and reluctance → The air gap needs most of the MMF* and *Induced EMF and inductance → Inductance from the magnetic circuit*). Then $I = V / (\omega L)$.
+', '**Answer: (D) 2.28 A.**
 
-```example Working
-:::given $N = \given{400}$, $A = \given{16\ \text{cm}^2}$, $l_g = \given{1\ \text{mm}}$, $V = \given{230\ \text{V}}$, $f = \given{50\ \text{Hz}}$
-:::find current $I$
-:::step SI units.
-$A = 16 \times 10^{-4}\ \text{m}^2$, $l_g = 10^{-3}\ \text{m}$
-:::step Inductance. $\fx{L = \mu_0 N^2 A / l_g}$
-$N^2 = 400^2 = 160\,000 = 1.6 \times 10^{5}$
-$\mu_0 N^2 A = 4\pi \times 10^{-7} \times 1.6 \times 10^{5} \times 16 \times 10^{-4}$
-$1.6 \times 16 = 25.6$, and $10^{-7} \times 10^{5} \times 10^{-4} = 10^{-6}$
-$\mu_0 N^2 A = 4\pi \times 25.6 \times 10^{-6} = 321.7 \times 10^{-6}$
-$L = 321.7 \times 10^{-6} \div 10^{-3} = 0.3217\ \text{H}$
-:::step Reactance. $\fx{X = 2\pi f L}$
-$X = 314.16 \times 0.3217 = 101.1\ \Omega$
-:::step Current. $\fx{I = V / X}$
-$I = 230 \div 101.1 = 2.28\ \text{A}$
-:::answer $\ans{I \approx 2.28\ \text{A}}$
+### The idea
+Iron is neglected: all the reluctance is in the 1 mm of air. Then $L$, then $X$, then Ohm.
+
+### This question, step by step
+1. $L = \dfrac{\mu_0N^2A}{l_g} = \dfrac{4\pi\times10^{-7}\cdot160000\cdot16\times10^{-4}}{10^{-3}} = 0.32$ H
+2. $X = 314\cdot0.32 = 101\ \Omega$
+3. $\dfrac{230}{101} = 2.28$ A. Option **(D)**.
+
+### Why not the others
+**(C)** double, **(B)** four, **(A)** eight times: a factor 2 lost somewhere. The trap: cm² to m² and N².
+
+```remember
+**1 mm of air weighs more than half a metre of iron.**
 ```
-
-**Without a calculator:** $X = 2\pi f \times 4\pi \times 25.6 \times 10^{-3} = 8\pi^2 \times 50 \times 25.6 \times 10^{-3} \approx 79 \times 1.28 \approx 101\ \Omega$. Then $230/101 \approx 2.3$ A. The other options are 2, 4 and 8 times bigger (slips with the gap or with $2\pi$).
-
-**Answer: (D).** *(Our solution.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-76', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 76 & 77: An inductor designed with 400 turns coil wound on an iron core of 16 cm² cross sectional area and with a cut...'), stem_md = '**Statement for Linked Answer Questions 76 & 77:** An inductor designed with 400 turns coil wound on an iron core of 16 cm² cross sectional area and with a cut of an air gap length of 1 mm. The coil is connected to a 230 V, 50 Hz ac supply. Neglect coil resistance, core loss, iron reluctance and leakage inductance. ($\mu_0 = 4\pi \times 10^{-7}$ H/m)
 
 The current in the inductor is
-', solution_md = '**Idea used:** with the iron reluctance neglected, only the air gap counts: $L = \dfrac{N^2}{S_g} = \dfrac{\mu_0 N^2 A}{l_g}$ (see *The magnetic circuit and reluctance → The air gap needs most of the MMF* and *Induced EMF and inductance → Inductance from the magnetic circuit*). Then $I = V / (\omega L)$.
+', solution_md = '**Answer: (D) 2.28 A.**
 
-```example Working
-:::given $N = \given{400}$, $A = \given{16\ \text{cm}^2}$, $l_g = \given{1\ \text{mm}}$, $V = \given{230\ \text{V}}$, $f = \given{50\ \text{Hz}}$
-:::find current $I$
-:::step SI units.
-$A = 16 \times 10^{-4}\ \text{m}^2$, $l_g = 10^{-3}\ \text{m}$
-:::step Inductance. $\fx{L = \mu_0 N^2 A / l_g}$
-$N^2 = 400^2 = 160\,000 = 1.6 \times 10^{5}$
-$\mu_0 N^2 A = 4\pi \times 10^{-7} \times 1.6 \times 10^{5} \times 16 \times 10^{-4}$
-$1.6 \times 16 = 25.6$, and $10^{-7} \times 10^{5} \times 10^{-4} = 10^{-6}$
-$\mu_0 N^2 A = 4\pi \times 25.6 \times 10^{-6} = 321.7 \times 10^{-6}$
-$L = 321.7 \times 10^{-6} \div 10^{-3} = 0.3217\ \text{H}$
-:::step Reactance. $\fx{X = 2\pi f L}$
-$X = 314.16 \times 0.3217 = 101.1\ \Omega$
-:::step Current. $\fx{I = V / X}$
-$I = 230 \div 101.1 = 2.28\ \text{A}$
-:::answer $\ans{I \approx 2.28\ \text{A}}$
+### The idea
+Iron is neglected: all the reluctance is in the 1 mm of air. Then $L$, then $X$, then Ohm.
+
+### This question, step by step
+1. $L = \dfrac{\mu_0N^2A}{l_g} = \dfrac{4\pi\times10^{-7}\cdot160000\cdot16\times10^{-4}}{10^{-3}} = 0.32$ H
+2. $X = 314\cdot0.32 = 101\ \Omega$
+3. $\dfrac{230}{101} = 2.28$ A. Option **(D)**.
+
+### Why not the others
+**(C)** double, **(B)** four, **(A)** eight times: a factor 2 lost somewhere. The trap: cm² to m² and N².
+
+```remember
+**1 mm of air weighs more than half a metre of iron.**
 ```
-
-**Without a calculator:** $X = 2\pi f \times 4\pi \times 25.6 \times 10^{-3} = 8\pi^2 \times 50 \times 25.6 \times 10^{-3} \approx 79 \times 1.28 \approx 101\ \Omega$. Then $230/101 \approx 2.3$ A. The other options are 2, 4 and 8 times bigger (slips with the gap or with $2\pi$).
-
-**Answer: (D).** *(Our solution.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-76', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '76', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20941,31 +20947,41 @@ $I = 230 \div 101.1 = 2.28\ \text{A}$
     VALUES (subj, tid, 'THEORY', 'The single phase, 50 Hz, iron core transformer in the circuit has both the vertical arms of cross sectional area 20 cm² and both the horizontal arms of...', 'The single phase, 50 Hz, iron core transformer in the circuit has both the vertical arms of cross sectional area 20 cm² and both the horizontal arms of cross sectional area 10 cm². If the two windings shown were wound instead on opposite horizontal arms, the mutual inductance will
 
 ![A single-window iron core; one winding on each of the two vertical arms](fig:q-gate2009-q14)
-', '**Idea used:** for two coils on one closed core (no leakage), $M = \dfrac{N_1 N_2}{S}$, where $S$ is the reluctance of the **whole** flux path (see *Induced EMF and inductance → Mutual inductance*).
+', '**Answer: (B) remain same.**
 
-1. The core has one window, so the flux has only one path: round all four arms in series.
-2. The total reluctance $S = S_{vertical} + S_{vertical} + S_{horizontal} + S_{horizontal}$ is the same wherever the coils sit on that path.
-3. Moving both coils to the horizontal arms changes neither $N_1$, $N_2$ nor $S$.
-4. So $M$ stays the same.
+### The idea
+Only one window: the flux has only **one** road, once round. Whether the coils sit at the sides or on top and bottom, the road is the same.
 
-**Trap:** the smaller area of the horizontal arms tempts you to say "halved", but the flux passes through both kinds of arm in either case.
+### This question
+$M = \dfrac{N_1N_2}{S}$, S = the whole road: unchanged. Option **(B)**.
 
-**Answer: (B).** *(Our solution.)*
+### Why not the others
+**(C)** thinks the smaller area under the coil halves the flux. The great trap: the flux must go through the narrow arms in any case.
+**(A)**, **(D)** no.
+
+```remember
+**In series the narrowest place counts wherever the coil is.** With three limbs it would be different.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The single phase, 50 Hz, iron core transformer in the circuit has both the vertical arms of cross sectional area 20 cm² and both the horizontal arms of...'), stem_md = 'The single phase, 50 Hz, iron core transformer in the circuit has both the vertical arms of cross sectional area 20 cm² and both the horizontal arms of cross sectional area 10 cm². If the two windings shown were wound instead on opposite horizontal arms, the mutual inductance will
 
 ![A single-window iron core; one winding on each of the two vertical arms](fig:q-gate2009-q14)
-', solution_md = '**Idea used:** for two coils on one closed core (no leakage), $M = \dfrac{N_1 N_2}{S}$, where $S$ is the reluctance of the **whole** flux path (see *Induced EMF and inductance → Mutual inductance*).
+', solution_md = '**Answer: (B) remain same.**
 
-1. The core has one window, so the flux has only one path: round all four arms in series.
-2. The total reluctance $S = S_{vertical} + S_{vertical} + S_{horizontal} + S_{horizontal}$ is the same wherever the coils sit on that path.
-3. Moving both coils to the horizontal arms changes neither $N_1$, $N_2$ nor $S$.
-4. So $M$ stays the same.
+### The idea
+Only one window: the flux has only **one** road, once round. Whether the coils sit at the sides or on top and bottom, the road is the same.
 
-**Trap:** the smaller area of the horizontal arms tempts you to say "halved", but the flux passes through both kinds of arm in either case.
+### This question
+$M = \dfrac{N_1N_2}{S}$, S = the whole road: unchanged. Option **(B)**.
 
-**Answer: (B).** *(Our solution.)*
+### Why not the others
+**(C)** thinks the smaller area under the coil halves the flux. The great trap: the flux must go through the narrow arms in any case.
+**(A)**, **(D)** no.
+
+```remember
+**In series the narrowest place counts wherever the coil is.** With three limbs it would be different.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21004,49 +21020,43 @@ $I = 230 \div 101.1 = 2.28\ \text{A}$
     VALUES (subj, tid, 'NUMERICAL', 'The magnetic circuit shown below has uniform cross-sectional area and air gap of 0.2 cm. The mean path length of the core is 40 cm. Assume that leakage and...', 'The magnetic circuit shown below has uniform cross-sectional area and air gap of 0.2 cm. The mean path length of the core is 40 cm. Assume that leakage and fringing fluxes are negligible. When the core relative permeability is assumed to be infinite, the magnetic flux density computed in the air gap is 1 tesla. With same Ampere-turns, if the core relative permeability is assumed to be 1000 (linear), the flux density in tesla (round off to three decimal places) calculated in the air gap is ______.
 
 ![A square core 10 cm by 10 cm (mean path 40 cm) with a coil carrying I on the left limb and an air gap of 0.2 cm in the right limb](fig:q-gate2019-q44)
-', '**Idea used:** same MMF, so $B$ falls in the ratio of the total "air length" $l_g + l_i/\mu_r$ (see *The magnetic circuit and reluctance → Worked example 4*).
+', '**Answer: (A) 0.833.**
 
-```example Working
-:::given $l_g = \given{0.2\ \text{cm}}$, $l_i = \given{40\ \text{cm}}$, $B_{\infty} = \given{1\ \text{T}}$, $\mu_r = \given{1000}$
-:::find new gap flux density $B$
-:::step Iron''s equivalent air length. $\fx{l_i / \mu_r}$
-$40 \div 1000 = 0.04\ \text{cm}$
-:::step Total air length with real iron.
-$0.2 + 0.04 = 0.24\ \text{cm}$
-:::step Same MMF, so $B$ is inversely proportional to the air length.
-$B = 1 \times 0.2 \div 0.24$
-$= 20 \div 24 = 5 \div 6$
-$= 0.833\ \text{T}$
-:::answer $\ans{B \approx 0.833\ \text{T}}$
+### The idea
+Turn the iron into air: 40 cm with $\mu_r = 1000$ count like 0.04 cm of air. The same ampere-turns must now also pass this piece.
+
+### This question, step by step
+1. Before: 0.2 cm. Now: 0.24 cm
+2. $\dfrac{0.2}{0.24} = 0.833$ T. Option **(A)**.
+
+### Why not the others
+- **(C) 0.995** and **(B)** think iron does not matter. The trap.
+- **(D) 0.167** the lost part.
+
+```remember
+**Iron length ÷ μ_r = equal air length.** Then only a ratio.
 ```
-
-(Taking the iron path as 40 − 0.2 = 39.8 cm gives 0.8340 T; both round to about 0.833 to 0.834.) Option C comes from adding the iron as $l_i/\mu_r$ in metres but the gap in cm; D is $1 - 0.833$.
-
-**Answer: 0.833 T.** *(Our solution.)*
 ', 'READY', 'NAT', 0.83, 0.84, 2, 'UNVERIFIED', 'gate-2019-44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The magnetic circuit shown below has uniform cross-sectional area and air gap of 0.2 cm. The mean path length of the core is 40 cm. Assume that leakage and...'), stem_md = 'The magnetic circuit shown below has uniform cross-sectional area and air gap of 0.2 cm. The mean path length of the core is 40 cm. Assume that leakage and fringing fluxes are negligible. When the core relative permeability is assumed to be infinite, the magnetic flux density computed in the air gap is 1 tesla. With same Ampere-turns, if the core relative permeability is assumed to be 1000 (linear), the flux density in tesla (round off to three decimal places) calculated in the air gap is ______.
 
 ![A square core 10 cm by 10 cm (mean path 40 cm) with a coil carrying I on the left limb and an air gap of 0.2 cm in the right limb](fig:q-gate2019-q44)
-', solution_md = '**Idea used:** same MMF, so $B$ falls in the ratio of the total "air length" $l_g + l_i/\mu_r$ (see *The magnetic circuit and reluctance → Worked example 4*).
+', solution_md = '**Answer: (A) 0.833.**
 
-```example Working
-:::given $l_g = \given{0.2\ \text{cm}}$, $l_i = \given{40\ \text{cm}}$, $B_{\infty} = \given{1\ \text{T}}$, $\mu_r = \given{1000}$
-:::find new gap flux density $B$
-:::step Iron''s equivalent air length. $\fx{l_i / \mu_r}$
-$40 \div 1000 = 0.04\ \text{cm}$
-:::step Total air length with real iron.
-$0.2 + 0.04 = 0.24\ \text{cm}$
-:::step Same MMF, so $B$ is inversely proportional to the air length.
-$B = 1 \times 0.2 \div 0.24$
-$= 20 \div 24 = 5 \div 6$
-$= 0.833\ \text{T}$
-:::answer $\ans{B \approx 0.833\ \text{T}}$
+### The idea
+Turn the iron into air: 40 cm with $\mu_r = 1000$ count like 0.04 cm of air. The same ampere-turns must now also pass this piece.
+
+### This question, step by step
+1. Before: 0.2 cm. Now: 0.24 cm
+2. $\dfrac{0.2}{0.24} = 0.833$ T. Option **(A)**.
+
+### Why not the others
+- **(C) 0.995** and **(B)** think iron does not matter. The trap.
+- **(D) 0.167** the lost part.
+
+```remember
+**Iron length ÷ μ_r = equal air length.** Then only a ratio.
 ```
-
-(Taking the iron path as 40 − 0.2 = 39.8 cm gives 0.8340 T; both round to about 0.833 to 0.834.) Option C comes from adding the iron as $l_i/\mu_r$ in metres but the gap in cm; D is $1 - 0.833$.
-
-**Answer: 0.833 T.** *(Our solution.)*
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.83, nat_max = 0.84, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2019-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '44', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21088,19 +21098,39 @@ $= 0.833\ \text{T}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Soft magnetic materials should have', 'Soft magnetic materials should have
-', '**Idea used:** soft materials are for cores (see *B-H curve, saturation and hysteresis → Soft and hard magnetic materials*).
+', '**Answer: (A) Large saturation magnetization and large permeability.**
 
-A core must carry a lot of flux (large saturation flux density, i.e. large saturation magnetisation) from a small current (large permeability), with a narrow loop (low loss).
+### The idea
+A core shall carry **much** flux (saturate late) and get it with **little** current (high permeability). And let go of it easily.
 
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(C)** low permeability: would need much current; that is hard material. The trap.
+- **(B)**, **(D)** saturate early: the core would be huge.
+
+```remember
+**Soft: narrow loop, small coercive force, cores. Hard: broad loop, permanent magnets.** Soft has nothing to do with touch.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2017-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Soft magnetic materials should have'), stem_md = 'Soft magnetic materials should have
-', solution_md = '**Idea used:** soft materials are for cores (see *B-H curve, saturation and hysteresis → Soft and hard magnetic materials*).
+', solution_md = '**Answer: (A) Large saturation magnetization and large permeability.**
 
-A core must carry a lot of flux (large saturation flux density, i.e. large saturation magnetisation) from a small current (large permeability), with a narrow loop (low loss).
+### The idea
+A core shall carry **much** flux (saturate late) and get it with **little** current (high permeability). And let go of it easily.
 
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(C)** low permeability: would need much current; that is hard material. The trap.
+- **(B)**, **(D)** saturate early: the core would be huge.
+
+```remember
+**Soft: narrow loop, small coercive force, cores. Hard: broad loop, permanent magnets.** Soft has nothing to do with touch.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2017-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2017'), '15', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21128,29 +21158,41 @@ A core must carry a lot of flux (large saturation flux density, i.e. large satur
     VALUES (subj, tid, 'THEORY', 'Statement (I): Soft magnetic materials, both metallic and ceramic are used for making transformers core, whereas, hard magnetic materials both metallic and...', '**Statement (I):** Soft magnetic materials, both metallic and ceramic are used for making transformers core, whereas, hard magnetic materials both metallic and ceramic are used for making permanent magnets.
 
 **Statement (II):** Magnetic materials, both metallic and ceramic are classified as soft or hard according to the magnetic hysteresis loop being narrow or broad.
-', '**Idea used:** the shape of the hysteresis loop decides the use (see *B-H curve, saturation and hysteresis → Soft and hard magnetic materials*).
+', '**Answer: (A) Both true, and (II) explains (I).**
 
-**Statement (I):** true. Soft materials (silicon steel, soft ferrites) make cores; hard ones (alnico, hard ferrites) make permanent magnets.
+### The idea
+Narrow loop = little loss at each turning over: good for a core that is turned 50 times a second. Broad loop = holds on to its magnetism: good for a magnet.
 
-**Statement (II):** true. Narrow loop = soft, broad loop = hard.
+### This question
+I ✓, II ✓, and II is just the **reason**: option **(A)**.
 
-**Is (II) the reason for (I)?** Yes. A narrow loop means low hysteresis loss and easy magnetising/demagnetising: right for a core that is magnetised 50 times a second. A broad loop means high retentivity and coercivity: right for a magnet that must keep its magnetism.
+### Why not the others
+**(B)** the trap: test with *because*: *soft ones are used for cores, because their loop is narrow*. Fits.
+**(C)**, **(D)** no.
 
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+```remember
+**Loop area = heat per cycle.** Soft ceramic: ferrite. Hard ceramic: loudspeaker magnet.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2019-150', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Statement (I): Soft magnetic materials, both metallic and ceramic are used for making transformers core, whereas, hard magnetic materials both metallic and...'), stem_md = '**Statement (I):** Soft magnetic materials, both metallic and ceramic are used for making transformers core, whereas, hard magnetic materials both metallic and ceramic are used for making permanent magnets.
 
 **Statement (II):** Magnetic materials, both metallic and ceramic are classified as soft or hard according to the magnetic hysteresis loop being narrow or broad.
-', solution_md = '**Idea used:** the shape of the hysteresis loop decides the use (see *B-H curve, saturation and hysteresis → Soft and hard magnetic materials*).
+', solution_md = '**Answer: (A) Both true, and (II) explains (I).**
 
-**Statement (I):** true. Soft materials (silicon steel, soft ferrites) make cores; hard ones (alnico, hard ferrites) make permanent magnets.
+### The idea
+Narrow loop = little loss at each turning over: good for a core that is turned 50 times a second. Broad loop = holds on to its magnetism: good for a magnet.
 
-**Statement (II):** true. Narrow loop = soft, broad loop = hard.
+### This question
+I ✓, II ✓, and II is just the **reason**: option **(A)**.
 
-**Is (II) the reason for (I)?** Yes. A narrow loop means low hysteresis loss and easy magnetising/demagnetising: right for a core that is magnetised 50 times a second. A broad loop means high retentivity and coercivity: right for a magnet that must keep its magnetism.
+### Why not the others
+**(B)** the trap: test with *because*: *soft ones are used for cores, because their loop is narrow*. Fits.
+**(C)**, **(D)** no.
 
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+```remember
+**Loop area = heat per cycle.** Soft ceramic: ferrite. Hard ceramic: loudspeaker magnet.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2019-150', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2019'), '150', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21176,19 +21218,39 @@ A core must carry a lot of flux (large saturation flux density, i.e. large satur
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'What are the important characteristics that must be satisfied for the materials used to build permanent magnets?', 'What are the important characteristics that must be satisfied for the materials used to build permanent magnets?
-', '**Idea used:** hard magnetic materials (see *B-H curve, saturation and hysteresis → Soft and hard magnetic materials* and *Curie temperature*).
+', '**Answer: (A) Low permeability, high coercive force and high Curie temperature.**
 
-A permanent magnet must resist being demagnetised (**high coercive force**) and must keep its magnetism when warm (**high Curie temperature**). Hard materials have a broad loop and **low** permeability.
+### The idea
+A permanent magnet must be **stubborn**: not let itself be turned round (high coercive force), not even in heat (high Curie temperature). A stubborn material is also hard to magnetise: low permeability.
 
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(C)** high permeability: sounds good, but means *easily changed*. The great trap.
+- **(B)** would forget in the warmth. **(D)** a core material.
+
+```remember
+**Curie temperature: above it all magnetism is gone** (iron 770 °C). Alnico, ferrite, neodymium.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2024-31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'What are the important characteristics that must be satisfied for the materials used to build permanent magnets?'), stem_md = 'What are the important characteristics that must be satisfied for the materials used to build permanent magnets?
-', solution_md = '**Idea used:** hard magnetic materials (see *B-H curve, saturation and hysteresis → Soft and hard magnetic materials* and *Curie temperature*).
+', solution_md = '**Answer: (A) Low permeability, high coercive force and high Curie temperature.**
 
-A permanent magnet must resist being demagnetised (**high coercive force**) and must keep its magnetism when warm (**high Curie temperature**). Hard materials have a broad loop and **low** permeability.
+### The idea
+A permanent magnet must be **stubborn**: not let itself be turned round (high coercive force), not even in heat (high Curie temperature). A stubborn material is also hard to magnetise: low permeability.
 
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(C)** high permeability: sounds good, but means *easily changed*. The great trap.
+- **(B)** would forget in the warmth. **(D)** a core material.
+
+```remember
+**Curie temperature: above it all magnetism is gone** (iron 770 °C). Alnico, ferrite, neodymium.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2024-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2024'), '31', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21214,19 +21276,39 @@ A permanent magnet must resist being demagnetised (**high coercive force**) and 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'What are the important characteristics that must be satisfied for the materials used to build core of the transformer?', 'What are the important characteristics that must be satisfied for the materials used to build core of the transformer?
-', '**Idea used:** what a transformer core material needs (see *B-H curve, saturation and hysteresis → Soft and hard magnetic materials*).
+', '**Answer: (B) High permeability, low hysteresis and eddy current losses.**
 
-High permeability (small magnetising current) and **low** core losses (both hysteresis and eddy current). Any option with a "high" loss is wrong.
+### The idea
+The core shall guide much flux with little current and not get hot: so high, low, low.
 
-**Answer: (B).** *(Our solution; check with the UPSC key when available.)*
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A)** *high eddy current losses* at the end. The great trap: read to the last word.
+- **(C)** both high. **(D)** low permeability.
+
+```remember
+**Silicon steel, cold rolled, grain oriented, in thin sheets.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2024-32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'What are the important characteristics that must be satisfied for the materials used to build core of the transformer?'), stem_md = 'What are the important characteristics that must be satisfied for the materials used to build core of the transformer?
-', solution_md = '**Idea used:** what a transformer core material needs (see *B-H curve, saturation and hysteresis → Soft and hard magnetic materials*).
+', solution_md = '**Answer: (B) High permeability, low hysteresis and eddy current losses.**
 
-High permeability (small magnetising current) and **low** core losses (both hysteresis and eddy current). Any option with a "high" loss is wrong.
+### The idea
+The core shall guide much flux with little current and not get hot: so high, low, low.
 
-**Answer: (B).** *(Our solution; check with the UPSC key when available.)*
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A)** *high eddy current losses* at the end. The great trap: read to the last word.
+- **(C)** both high. **(D)** low permeability.
+
+```remember
+**Silicon steel, cold rolled, grain oriented, in thin sheets.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2024-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2024'), '32', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21252,19 +21334,39 @@ High permeability (small magnetising current) and **low** core losses (both hyst
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The phenomenon of magnetostriction occurs when a ferromagnetic substance is magnetized resulting in', 'The phenomenon of magnetostriction occurs when a ferromagnetic substance is magnetized resulting in
-', '**Idea used:** definition of magnetostriction (see *B-H curve, saturation and hysteresis → Magnetostriction*).
+', '**Answer: (B) Small changes in its dimensions.**
 
-Magnetostriction is the small change in the dimensions (length) of a ferromagnetic material when it is magnetised. It is the cause of transformer hum.
+### The idea
+In iron there are tiny magnets. When they turn round, the piece gets a little longer or shorter, about a hundredth of a millimetre per metre.
 
-**Answer: (B).** *(Our solution; check with the UPSC key when available.)*
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A)** heat comes from hysteresis and eddy currents.
+- **(C)** the crystal stays. **(D)** too vague. The trap.
+
+```remember
+**Twice in each period: so a transformer hums at 100 Hz.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2017-32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The phenomenon of magnetostriction occurs when a ferromagnetic substance is magnetized resulting in'), stem_md = 'The phenomenon of magnetostriction occurs when a ferromagnetic substance is magnetized resulting in
-', solution_md = '**Idea used:** definition of magnetostriction (see *B-H curve, saturation and hysteresis → Magnetostriction*).
+', solution_md = '**Answer: (B) Small changes in its dimensions.**
 
-Magnetostriction is the small change in the dimensions (length) of a ferromagnetic material when it is magnetised. It is the cause of transformer hum.
+### The idea
+In iron there are tiny magnets. When they turn round, the piece gets a little longer or shorter, about a hundredth of a millimetre per metre.
 
-**Answer: (B).** *(Our solution; check with the UPSC key when available.)*
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A)** heat comes from hysteresis and eddy currents.
+- **(C)** the crystal stays. **(D)** too vague. The trap.
+
+```remember
+**Twice in each period: so a transformer hums at 100 Hz.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2017-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2017'), '32', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21290,15 +21392,41 @@ Magnetostriction is the small change in the dimensions (length) of a ferromagnet
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'When a ferromagnetic substance is magnetized, there are small changes in its dimensions. The phenomenon is known as', 'When a ferromagnetic substance is magnetized, there are small changes in its dimensions. The phenomenon is known as
-', '**Idea used:** see *B-H curve, saturation and hysteresis → Magnetostriction*. "Magneto" (magnetic) + "striction" (squeezing): change of size on magnetising.
+', '**Answer: (C) magnetostriction.**
 
-**Answer: (C).** *(Our solution; check with the UPSC key when available.)*
+### The idea
+*Magneto* + *striction* (drawing together): change of size by magnetising.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(D) magnetization** the cause, not the change of size. The trap.
+- **(B) polarization** happens in insulators in an electric field.
+- **(A) deformation** by force.
+
+```remember
+**Its electric sister: electrostriction, piezo effect.** Use: ultrasonic transmitters.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2025-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'When a ferromagnetic substance is magnetized, there are small changes in its dimensions. The phenomenon is known as'), stem_md = 'When a ferromagnetic substance is magnetized, there are small changes in its dimensions. The phenomenon is known as
-', solution_md = '**Idea used:** see *B-H curve, saturation and hysteresis → Magnetostriction*. "Magneto" (magnetic) + "striction" (squeezing): change of size on magnetising.
+', solution_md = '**Answer: (C) magnetostriction.**
 
-**Answer: (C).** *(Our solution; check with the UPSC key when available.)*
+### The idea
+*Magneto* + *striction* (drawing together): change of size by magnetising.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(D) magnetization** the cause, not the change of size. The trap.
+- **(B) polarization** happens in insulators in an electric field.
+- **(A) deformation** by force.
+
+```remember
+**Its electric sister: electrostriction, piezo effect.** Use: ultrasonic transmitters.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2025-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2025'), '19', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21324,25 +21452,39 @@ Magnetostriction is the small change in the dimensions (length) of a ferromagnet
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The degree of humming level of the noise caused in the transformers may be reduced by', 'The degree of humming level of the noise caused in the transformers may be reduced by
-', '**Idea used:** hum comes from magnetostriction; reduce it by lower flux density and tight clamping (see *B-H curve, saturation and hysteresis → Magnetostriction: why transformers hum*).
+', '**Answer: (C) Tightening of core by clamps.**
 
-- (A) magnetostriction is the **cause** of hum, not the cure.
-- (B) a higher flux density makes the hum **louder**.
-- (D) oil quality does not affect the vibration of the core.
-- (C) tight clamps stop the laminations from vibrating and rattling.
+### The idea
+The sheets stretch and shrink 100 times a second and rattle. Hold them tight and they rattle less.
 
-**Answer: (C).** *(Our solution; check with the UPSC key when available.)*
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A)** magnetostriction is the **cause**. The great trap.
+- **(B)** more flux, more noise. **(D)** oil cools and insulates.
+
+```remember
+**Less hum: tight clamps, lower flux density, rubber feet, better steel.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2020-109', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The degree of humming level of the noise caused in the transformers may be reduced by'), stem_md = 'The degree of humming level of the noise caused in the transformers may be reduced by
-', solution_md = '**Idea used:** hum comes from magnetostriction; reduce it by lower flux density and tight clamping (see *B-H curve, saturation and hysteresis → Magnetostriction: why transformers hum*).
+', solution_md = '**Answer: (C) Tightening of core by clamps.**
 
-- (A) magnetostriction is the **cause** of hum, not the cure.
-- (B) a higher flux density makes the hum **louder**.
-- (D) oil quality does not affect the vibration of the core.
-- (C) tight clamps stop the laminations from vibrating and rattling.
+### The idea
+The sheets stretch and shrink 100 times a second and rattle. Hold them tight and they rattle less.
 
-**Answer: (C).** *(Our solution; check with the UPSC key when available.)*
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A)** magnetostriction is the **cause**. The great trap.
+- **(B)** more flux, more noise. **(D)** oil cools and insulates.
+
+```remember
+**Less hum: tight clamps, lower flux density, rubber feet, better steel.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2020-109', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2020'), '109', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21368,19 +21510,41 @@ Magnetostriction is the small change in the dimensions (length) of a ferromagnet
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The objectionable audible humming sound in the core of the transformer due to magnetostriction is minimized by', 'The objectionable audible humming sound in the core of the transformer due to magnetostriction is minimized by
-', '**Idea used:** magnetostriction grows with the flux density (see *B-H curve, saturation and hysteresis → Magnetostriction: why transformers hum*).
+', '**Answer: (A) decreasing flux density.**
 
-Working the core at a lower flux density means less stretching and shrinking in each cycle, so less hum. Stacked laminations and silicon steel are there to cut core loss, not hum.
+### The idea
+The more the tiny magnets are turned, the more the sheets stretch. Less flux density, less stretching, less noise.
 
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B)** the opposite.
+- **(C)** laminations are against **eddy currents**. The great trap.
+- **(D)** silicon steel is against losses in the first place.
+
+```remember
+**Name the illness, then the cure: hum → lower B, tight clamps. Eddy → laminations. Hysteresis → silicon steel.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2023-87', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The objectionable audible humming sound in the core of the transformer due to magnetostriction is minimized by'), stem_md = 'The objectionable audible humming sound in the core of the transformer due to magnetostriction is minimized by
-', solution_md = '**Idea used:** magnetostriction grows with the flux density (see *B-H curve, saturation and hysteresis → Magnetostriction: why transformers hum*).
+', solution_md = '**Answer: (A) decreasing flux density.**
 
-Working the core at a lower flux density means less stretching and shrinking in each cycle, so less hum. Stacked laminations and silicon steel are there to cut core loss, not hum.
+### The idea
+The more the tiny magnets are turned, the more the sheets stretch. Less flux density, less stretching, less noise.
 
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B)** the opposite.
+- **(C)** laminations are against **eddy currents**. The great trap.
+- **(D)** silicon steel is against losses in the first place.
+
+```remember
+**Name the illness, then the cure: hum → lower B, tight clamps. Eddy → laminations. Hysteresis → silicon steel.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2023-87', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2023'), '87', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21623,53 +21787,45 @@ $L\propto N^2$. mm → m first, and use the **radius or $d^2/4$**. In a paper or
     VALUES (subj, tid, 'NUMERICAL', 'A circular turn of radius 1 m revolves at 60 rpm about its diameter aligned with the x-axis as shown in the figure. The value of $\mu0$ is $4\pi \times...', 'A circular turn of radius 1 m revolves at 60 rpm about its diameter aligned with the x-axis as shown in the figure. The value of $\mu_0$ is $4\pi \times 10^{-7}$ in SI unit. If a uniform magnetic field intensity $\vec{H} = 10^{7}\,\hat{z}$ A/m is applied, then the peak value of the induced voltage, $V_{turn}$ (in Volts), is ______.
 
 ![A circular turn of radius 1 m turning about the x-axis (its diameter); uniform field H along z; output V_turn at the ends of the turn](fig:q-gate2015-s2-q20)
-', '**Idea used:** a coil turning in a uniform field: $E_m = NBA\omega$ (see *Induced EMF and inductance → A coil turning in a uniform field gives a sine wave*, Worked example 4).
+', '**Answer: (A) 248.**
 
-```example Working
-:::given $N = 1$, $r = \given{1\ \text{m}}$, speed $= \given{60\ \text{rpm}}$, $H = \given{10^{7}\ \text{A/m}}$
-:::find peak voltage $V_{turn}$
-:::step Field is given as H, in air: change to B. $\fx{B = \mu_0 H}$
-$B = 4\pi \times 10^{-7} \times 10^{7} = 4\pi\ \text{T}$
-:::step Area of the turn. $\fx{A = \pi r^2}$
-$A = \pi \times 1^2 = \pi\ \text{m}^2$
-:::step Angular speed.
-$60\ \text{rpm} = 1\ \text{rev/s}$, so $\omega = 2\pi\ \text{rad/s}$
-:::step Peak EMF. $\fx{E_m = NBA\omega}$
-$E_m = 1 \times 4\pi \times \pi \times 2\pi = 8\pi^3$
-$\pi^3 = 31.0$
-$E_m = 8 \times 31.0 = 248\ \text{V}$
-:::answer $\ans{V_{turn} \approx 248\ \text{V}}$
+### The idea
+A turning ring in a field: $E = BA\omega$. But $H$ is given, not $B$: first turn it over.
+
+### This question, step by step
+1. $B = 4\pi\times10^{-7}\cdot10^7 = 4\pi = 12.57$ T
+2. $A = \pi$ m², $\omega = 2\pi$ (one turn per second)
+3. $4\pi\cdot\pi\cdot2\pi = 8\pi^3 = 248$ V. Option **(A)**.
+
+### Why not the others
+- **(B) 39.5** $= 4\pi^2$: forgets ω. The great trap.
+- **(D)** doubled. **(C)** a zero.
+
+```remember
+**60 rpm = 1 turn per second = 2π rad/s.** π³ ≈ 31: 8 × 31 = 248.
 ```
-
-Option B forgets $\omega$ (divides by $2\pi$); D uses the diameter-swept area twice.
-
-**Answer: 248 V.**
 ', 'READY', 'NAT', 246, 250, 2, 'OFFICIAL_KEY', 'gate-2015-s2-q20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A circular turn of radius 1 m revolves at 60 rpm about its diameter aligned with the x-axis as shown in the figure. The value of $\mu0$ is $4\pi \times...'), stem_md = 'A circular turn of radius 1 m revolves at 60 rpm about its diameter aligned with the x-axis as shown in the figure. The value of $\mu_0$ is $4\pi \times 10^{-7}$ in SI unit. If a uniform magnetic field intensity $\vec{H} = 10^{7}\,\hat{z}$ A/m is applied, then the peak value of the induced voltage, $V_{turn}$ (in Volts), is ______.
 
 ![A circular turn of radius 1 m turning about the x-axis (its diameter); uniform field H along z; output V_turn at the ends of the turn](fig:q-gate2015-s2-q20)
-', solution_md = '**Idea used:** a coil turning in a uniform field: $E_m = NBA\omega$ (see *Induced EMF and inductance → A coil turning in a uniform field gives a sine wave*, Worked example 4).
+', solution_md = '**Answer: (A) 248.**
 
-```example Working
-:::given $N = 1$, $r = \given{1\ \text{m}}$, speed $= \given{60\ \text{rpm}}$, $H = \given{10^{7}\ \text{A/m}}$
-:::find peak voltage $V_{turn}$
-:::step Field is given as H, in air: change to B. $\fx{B = \mu_0 H}$
-$B = 4\pi \times 10^{-7} \times 10^{7} = 4\pi\ \text{T}$
-:::step Area of the turn. $\fx{A = \pi r^2}$
-$A = \pi \times 1^2 = \pi\ \text{m}^2$
-:::step Angular speed.
-$60\ \text{rpm} = 1\ \text{rev/s}$, so $\omega = 2\pi\ \text{rad/s}$
-:::step Peak EMF. $\fx{E_m = NBA\omega}$
-$E_m = 1 \times 4\pi \times \pi \times 2\pi = 8\pi^3$
-$\pi^3 = 31.0$
-$E_m = 8 \times 31.0 = 248\ \text{V}$
-:::answer $\ans{V_{turn} \approx 248\ \text{V}}$
+### The idea
+A turning ring in a field: $E = BA\omega$. But $H$ is given, not $B$: first turn it over.
+
+### This question, step by step
+1. $B = 4\pi\times10^{-7}\cdot10^7 = 4\pi = 12.57$ T
+2. $A = \pi$ m², $\omega = 2\pi$ (one turn per second)
+3. $4\pi\cdot\pi\cdot2\pi = 8\pi^3 = 248$ V. Option **(A)**.
+
+### Why not the others
+- **(B) 39.5** $= 4\pi^2$: forgets ω. The great trap.
+- **(D)** doubled. **(C)** a zero.
+
+```remember
+**60 rpm = 1 turn per second = 2π rad/s.** π³ ≈ 31: 8 × 31 = 248.
 ```
-
-Option B forgets $\omega$ (divides by $2\pi$); D uses the diameter-swept area twice.
-
-**Answer: 248 V.**
 ', status = 'READY', answer_type = 'NAT', nat_min = 246, nat_max = 250, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-q20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21715,51 +21871,43 @@ Option B forgets $\omega$ (divides by $2\pi$); D uses the diameter-swept area tw
     VALUES (subj, tid, 'NUMERICAL', 'A transformer with toroidal core of permeability $\mu$ is shown in the figure. Assuming uniform flux density across the circular core cross-section of...', 'A transformer with toroidal core of permeability $\mu$ is shown in the figure. Assuming uniform flux density across the circular core cross-section of radius $r \ll R$, and neglecting any leakage flux, the best estimate for the mean radius $R$ is
 
 ![Toroidal core of mean radius R and cross-section radius r; primary of N_P turns fed by v_P = V cos ωt draws i_P = I sin ωt; secondary of N_S turns is open (i_S = 0)](fig:q-gate2018-q26)
-', '**Idea used:** with the secondary open, the primary is just an inductor: $L = \dfrac{\mu N_P^2 A}{l}$, and the current amplitude is $I = V/(\omega L)$ (see *Induced EMF and inductance → Inductance from the magnetic circuit*).
+', '**Answer: (D) $\dfrac{\mu I r^2 N_P^2\,\omega}{2V}$.**
 
-```example Working
-:::given toroid: mean path $l = 2\pi R$, area $A = \pi r^2$; $v_P = V\cos\omega t$, $i_P = I\sin\omega t$
-:::find mean radius $R$
-:::step Inductance of the primary. $\fx{L = \mu N_P^2 A / l}$
-$L = \mu N_P^2 \pi r^2 \div (2\pi R) = \dfrac{\mu N_P^2 r^2}{2R}$
-:::step For an inductor, $v = L\,di/dt$. With $i = I\sin\omega t$:
-$v = L I \omega \cos\omega t$, so $V = \omega L I$
-$L = \dfrac{V}{\omega I}$
-:::step Equate the two expressions for $L$.
-$\dfrac{\mu N_P^2 r^2}{2R} = \dfrac{V}{\omega I}$
-:::step Solve for $R$.
-$R = \dfrac{\mu N_P^2 r^2 \omega I}{2V}$
-:::answer $\ans{R = \dfrac{\mu I r^2 N_P^2 \omega}{2V}}$
+### The idea
+Secondary open: just an inductor. $L$ from the ring, and $V = \omega LI$. Solve for $R$.
+
+### This question, step by step
+1. $L = \dfrac{\mu N_P^2\cdot\pi r^2}{2\pi R} = \dfrac{\mu N_P^2r^2}{2R}$
+2. $V = \omega LI\Rightarrow R = \dfrac{\mu N_P^2r^2\omega I}{2V}$. Option **(D)**.
+
+### Why not the others
+- **(C)** V and I exchanged. The great trap: a larger ring gives less L and so more current; I must stand above.
+- **(A)**, **(B)** forget the 2 or take $N_S$.
+
+```remember
+**Longer way (R) → less L → more current.** So R grows with I.
 ```
-
-**Check by units / limits:** a bigger current for the same voltage means a smaller inductance, i.e. a longer path (bigger $R$): $R \propto I/V$. Only B and D have $I$ on top, and B has $N_S$, which cannot matter with the secondary open.
-
-**Answer: (D).**
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate-2018-26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A transformer with toroidal core of permeability $\mu$ is shown in the figure. Assuming uniform flux density across the circular core cross-section of...'), stem_md = 'A transformer with toroidal core of permeability $\mu$ is shown in the figure. Assuming uniform flux density across the circular core cross-section of radius $r \ll R$, and neglecting any leakage flux, the best estimate for the mean radius $R$ is
 
 ![Toroidal core of mean radius R and cross-section radius r; primary of N_P turns fed by v_P = V cos ωt draws i_P = I sin ωt; secondary of N_S turns is open (i_S = 0)](fig:q-gate2018-q26)
-', solution_md = '**Idea used:** with the secondary open, the primary is just an inductor: $L = \dfrac{\mu N_P^2 A}{l}$, and the current amplitude is $I = V/(\omega L)$ (see *Induced EMF and inductance → Inductance from the magnetic circuit*).
+', solution_md = '**Answer: (D) $\dfrac{\mu I r^2 N_P^2\,\omega}{2V}$.**
 
-```example Working
-:::given toroid: mean path $l = 2\pi R$, area $A = \pi r^2$; $v_P = V\cos\omega t$, $i_P = I\sin\omega t$
-:::find mean radius $R$
-:::step Inductance of the primary. $\fx{L = \mu N_P^2 A / l}$
-$L = \mu N_P^2 \pi r^2 \div (2\pi R) = \dfrac{\mu N_P^2 r^2}{2R}$
-:::step For an inductor, $v = L\,di/dt$. With $i = I\sin\omega t$:
-$v = L I \omega \cos\omega t$, so $V = \omega L I$
-$L = \dfrac{V}{\omega I}$
-:::step Equate the two expressions for $L$.
-$\dfrac{\mu N_P^2 r^2}{2R} = \dfrac{V}{\omega I}$
-:::step Solve for $R$.
-$R = \dfrac{\mu N_P^2 r^2 \omega I}{2V}$
-:::answer $\ans{R = \dfrac{\mu I r^2 N_P^2 \omega}{2V}}$
+### The idea
+Secondary open: just an inductor. $L$ from the ring, and $V = \omega LI$. Solve for $R$.
+
+### This question, step by step
+1. $L = \dfrac{\mu N_P^2\cdot\pi r^2}{2\pi R} = \dfrac{\mu N_P^2r^2}{2R}$
+2. $V = \omega LI\Rightarrow R = \dfrac{\mu N_P^2r^2\omega I}{2V}$. Option **(D)**.
+
+### Why not the others
+- **(C)** V and I exchanged. The great trap: a larger ring gives less L and so more current; I must stand above.
+- **(A)**, **(B)** forget the 2 or take $N_S$.
+
+```remember
+**Longer way (R) → less L → more current.** So R grows with I.
 ```
-
-**Check by units / limits:** a bigger current for the same voltage means a smaller inductance, i.e. a longer path (bigger $R$): $R \propto I/V$. Only B and D have $I$ on top, and B has $N_S$, which cannot matter with the secondary open.
-
-**Answer: (D).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '26', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21824,59 +21972,47 @@ $R = \dfrac{\mu N_P^2 r^2 \omega I}{2V}$
     VALUES (subj, tid, 'NUMERICAL', 'When the winding c-d of the single-phase, 50 Hz, two winding transformer is supplied from an AC current source of frequency 50 Hz, the rated voltage of 200...', 'When the winding c-d of the single-phase, 50 Hz, two winding transformer is supplied from an AC current source of frequency 50 Hz, the rated voltage of 200 V (rms), 50 Hz is obtained at the open-circuited terminals a-b. The cross sectional area of the core is 5000 mm² and the average core length traversed by the mutual flux is 500 mm. The maximum allowable flux density in the core is $B_{max} = 1$ Wb/m² and the relative permeability of the core material is 5000. The leakage impedance of the winding a-b and winding c-d at 50 Hz are $(5 + j100\pi \times 0.16)\ \Omega$ and $(11.25 + j100\pi \times 0.36)\ \Omega$, respectively. Considering the magnetizing characteristics to be linear and neglecting core loss, the self-inductance of the winding a-b in millihenry is ______ (Round off to 1 decimal place).
 
 ![Two-winding transformer: winding a-b on the left limb, open, giving 200 V at 50 Hz; winding c-d on the right limb fed by a 50 Hz AC current source](fig:q-gate2023-q53)
-', '**Idea used:** self-inductance of a winding = its share of the mutual (core) flux, $N^2/S$, **plus** its own leakage inductance (see *Induced EMF and inductance → Inductance from the magnetic circuit* and *EMF equation of a transformer*).
+', '**Answer: (A) 2199.8.**
 
-```example Working
-:::given $V_{ab} = \given{200\ \text{V}}$ at $\given{50\ \text{Hz}}$, $A = \given{5000\ \text{mm}^2}$, $l = \given{500\ \text{mm}}$, $B_{max} = \given{1\ \text{T}}$, $\mu_r = \given{5000}$, leakage of a-b $= 0.16$ H
-:::find self-inductance of winding a-b
-:::step Rated voltage at the rated (maximum) flux density gives the turns. $\fx{E = 4.44 f N B_m A}$
-$A = 5000 \times 10^{-6} = 5 \times 10^{-3}\ \text{m}^2$
-$\Phi_m = 1 \times 5 \times 10^{-3} = 5 \times 10^{-3}\ \text{Wb}$
-$4.44 \times 50 \times 5 \times 10^{-3} = 1.11\ \text{V per turn}$
-$N_{ab} = 200 \div 1.11 = 180.2$
-:::step Reluctance of the core. $\fx{S = l / (\mu_0 \mu_r A)}$
-$\mu_0 \mu_r A = 4\pi \times 10^{-7} \times 5000 \times 5 \times 10^{-3} = \pi \times 10^{-5} = 3.1416 \times 10^{-5}$
-$S = 0.5 \div (3.1416 \times 10^{-5}) = 15\,915\ \text{AT/Wb}$
-:::step Magnetising (mutual-flux) inductance seen from a-b. $\fx{L_m = N^2 / S}$
-$N_{ab}^2 = 180.2^2 = 32\,465$
-$L_m = 32\,465 \div 15\,915 = 2.0399\ \text{H}$
-:::step Add the leakage inductance of a-b ($j100\pi \times 0.16$ means $\omega L_{leak}$ with $L_{leak} = 0.16$ H).
-$L_{ab} = 2.0399 + 0.16 = 2.1999\ \text{H}$
-:::answer $\ans{L_{ab} \approx 2199.9\ \text{mH}}$ (about 2200 mH)
+### The idea
+Self-inductance = what goes round the core + what leaks. Both belong to the winding.
+
+### This question, step by step
+1. Turns: $200 = 4.44\cdot50\cdot N\cdot1\cdot0.005\Rightarrow N = 180.2$
+2. $S = \dfrac{0.5}{\mu_0\cdot5000\cdot0.005} = 15\,915$
+3. $\dfrac{N^2}{S} = 2039.8$ mH
+4. Plus leakage 160 mH: 2199.8. Option **(A)**.
+
+### Why not the others
+- **(B)** forgets the leakage. The great trap.
+- **(C)** adds it twice. **(D)** only leakage.
+
+```remember
+$j100\pi\times0.16$: **the 0.16 is just the henry.** Winding c-d is not needed.
 ```
-
-Option B leaves out the leakage inductance; C adds the leakage of the **other** winding; D is the leakage alone. The current source on c-d and its leakage do not change the self-inductance of a-b.
-
-**Answer: about 2200 mH.** *(Our solution; the official range is not in our dump.)*
 ', 'READY', 'NAT', 2195, 2205, 3, 'UNVERIFIED', 'gate-2023-53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'When the winding c-d of the single-phase, 50 Hz, two winding transformer is supplied from an AC current source of frequency 50 Hz, the rated voltage of 200...'), stem_md = 'When the winding c-d of the single-phase, 50 Hz, two winding transformer is supplied from an AC current source of frequency 50 Hz, the rated voltage of 200 V (rms), 50 Hz is obtained at the open-circuited terminals a-b. The cross sectional area of the core is 5000 mm² and the average core length traversed by the mutual flux is 500 mm. The maximum allowable flux density in the core is $B_{max} = 1$ Wb/m² and the relative permeability of the core material is 5000. The leakage impedance of the winding a-b and winding c-d at 50 Hz are $(5 + j100\pi \times 0.16)\ \Omega$ and $(11.25 + j100\pi \times 0.36)\ \Omega$, respectively. Considering the magnetizing characteristics to be linear and neglecting core loss, the self-inductance of the winding a-b in millihenry is ______ (Round off to 1 decimal place).
 
 ![Two-winding transformer: winding a-b on the left limb, open, giving 200 V at 50 Hz; winding c-d on the right limb fed by a 50 Hz AC current source](fig:q-gate2023-q53)
-', solution_md = '**Idea used:** self-inductance of a winding = its share of the mutual (core) flux, $N^2/S$, **plus** its own leakage inductance (see *Induced EMF and inductance → Inductance from the magnetic circuit* and *EMF equation of a transformer*).
+', solution_md = '**Answer: (A) 2199.8.**
 
-```example Working
-:::given $V_{ab} = \given{200\ \text{V}}$ at $\given{50\ \text{Hz}}$, $A = \given{5000\ \text{mm}^2}$, $l = \given{500\ \text{mm}}$, $B_{max} = \given{1\ \text{T}}$, $\mu_r = \given{5000}$, leakage of a-b $= 0.16$ H
-:::find self-inductance of winding a-b
-:::step Rated voltage at the rated (maximum) flux density gives the turns. $\fx{E = 4.44 f N B_m A}$
-$A = 5000 \times 10^{-6} = 5 \times 10^{-3}\ \text{m}^2$
-$\Phi_m = 1 \times 5 \times 10^{-3} = 5 \times 10^{-3}\ \text{Wb}$
-$4.44 \times 50 \times 5 \times 10^{-3} = 1.11\ \text{V per turn}$
-$N_{ab} = 200 \div 1.11 = 180.2$
-:::step Reluctance of the core. $\fx{S = l / (\mu_0 \mu_r A)}$
-$\mu_0 \mu_r A = 4\pi \times 10^{-7} \times 5000 \times 5 \times 10^{-3} = \pi \times 10^{-5} = 3.1416 \times 10^{-5}$
-$S = 0.5 \div (3.1416 \times 10^{-5}) = 15\,915\ \text{AT/Wb}$
-:::step Magnetising (mutual-flux) inductance seen from a-b. $\fx{L_m = N^2 / S}$
-$N_{ab}^2 = 180.2^2 = 32\,465$
-$L_m = 32\,465 \div 15\,915 = 2.0399\ \text{H}$
-:::step Add the leakage inductance of a-b ($j100\pi \times 0.16$ means $\omega L_{leak}$ with $L_{leak} = 0.16$ H).
-$L_{ab} = 2.0399 + 0.16 = 2.1999\ \text{H}$
-:::answer $\ans{L_{ab} \approx 2199.9\ \text{mH}}$ (about 2200 mH)
+### The idea
+Self-inductance = what goes round the core + what leaks. Both belong to the winding.
+
+### This question, step by step
+1. Turns: $200 = 4.44\cdot50\cdot N\cdot1\cdot0.005\Rightarrow N = 180.2$
+2. $S = \dfrac{0.5}{\mu_0\cdot5000\cdot0.005} = 15\,915$
+3. $\dfrac{N^2}{S} = 2039.8$ mH
+4. Plus leakage 160 mH: 2199.8. Option **(A)**.
+
+### Why not the others
+- **(B)** forgets the leakage. The great trap.
+- **(C)** adds it twice. **(D)** only leakage.
+
+```remember
+$j100\pi\times0.16$: **the 0.16 is just the henry.** Winding c-d is not needed.
 ```
-
-Option B leaves out the leakage inductance; C adds the leakage of the **other** winding; D is the leakage alone. The current source on c-d and its leakage do not change the self-inductance of a-b.
-
-**Answer: about 2200 mH.** *(Our solution; the official range is not in our dump.)*
 ', status = 'READY', answer_type = 'NAT', nat_min = 2195, nat_max = 2205, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2023-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '53', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21929,24 +22065,22 @@ Option B leaves out the leakage inductance; C adds the leakage of the **other** 
 ![i(t): a triangular wave rising from 0 at t = 0 to +10 A at 5 ms, falling to −10 A at 15 ms, rising to +10 A at 25 ms](fig:q-gate2009-q53b)
 
 The peak voltage across A and B, with S open is
-', '**Idea used:** with S open the secondary carries no current, so all of $i(t)$ flows in the magnetising inductance: $v = L_m\,\dfrac{di}{dt}$; a 1:1 ratio puts the same voltage across A-B (see *Induced EMF and inductance → Self-inductance*).
+', '**Answer: (D) $800/\pi$ V.**
 
-```example Working
-:::given $L_m = \given{400/\pi\ \text{mH}}$; $i$ changes by 10 A every 5 ms; ratio 1 : 1
-:::find peak voltage across A-B
-:::step Slope of the current (it is a straight line, so $di/dt$ is constant on each side).
-$di/dt = 10\ \text{A} \div 5\ \text{ms} = 10 \div 0.005 = 2000\ \text{A/s}$
-:::step Voltage across the magnetising inductance. $\fx{v = L\,di/dt}$
-$L_m = 400/\pi \times 10^{-3} = 0.4/\pi\ \text{H}$
-$v = (0.4/\pi) \times 2000 = 800/\pi\ \text{V}$
-:::step 1 : 1 transformer: same voltage on the secondary.
-$v_{AB} = 800/\pi\ \text{V}$ (a square wave of $\pm 800/\pi$ V)
-:::answer $\ans{v_{AB,peak} = 800/\pi\ \text{V}}$
+### The idea
+S open: all the current magnetises. $v = L\dfrac{di}{dt}$: only the **slope** of the current counts, and it is the same everywhere.
+
+### This question, step by step
+1. Slope: $\dfrac{10}{5\text{ ms}} = 2000$ A/s
+2. $\dfrac{400}{\pi}\times10^{-3}\cdot2000 = \dfrac{800}{\pi}$ V. Option **(D)**.
+
+### Why not the others
+- **(A)** 1000 A/s: takes 10 ms. The great trap: from 0 to the peak are 5 ms.
+- **(B)** forgets the π. **(C)** no.
+
+```remember
+**Triangle current → square voltage.** 1:1, so the same on the other side.
 ```
-
-**Trap:** the peak of the **current** (10 A) does not decide the voltage; the **slope** does.
-
-**Answer: (D).** *(Our solution.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Common Data for Questions 53 and 54: The circuit diagram shows a two-winding, lossless transformer with no leakage flux, excited from a current source,...'), stem_md = '**Common Data for Questions 53 and 54:** The circuit diagram shows a two-winding, lossless transformer with no leakage flux, excited from a current source, $i(t)$, whose waveform is also shown. The transformer has a magnetizing inductance of $400/\pi$ mH.
@@ -21956,24 +22090,22 @@ $v_{AB} = 800/\pi\ \text{V}$ (a square wave of $\pm 800/\pi$ V)
 ![i(t): a triangular wave rising from 0 at t = 0 to +10 A at 5 ms, falling to −10 A at 15 ms, rising to +10 A at 25 ms](fig:q-gate2009-q53b)
 
 The peak voltage across A and B, with S open is
-', solution_md = '**Idea used:** with S open the secondary carries no current, so all of $i(t)$ flows in the magnetising inductance: $v = L_m\,\dfrac{di}{dt}$; a 1:1 ratio puts the same voltage across A-B (see *Induced EMF and inductance → Self-inductance*).
+', solution_md = '**Answer: (D) $800/\pi$ V.**
 
-```example Working
-:::given $L_m = \given{400/\pi\ \text{mH}}$; $i$ changes by 10 A every 5 ms; ratio 1 : 1
-:::find peak voltage across A-B
-:::step Slope of the current (it is a straight line, so $di/dt$ is constant on each side).
-$di/dt = 10\ \text{A} \div 5\ \text{ms} = 10 \div 0.005 = 2000\ \text{A/s}$
-:::step Voltage across the magnetising inductance. $\fx{v = L\,di/dt}$
-$L_m = 400/\pi \times 10^{-3} = 0.4/\pi\ \text{H}$
-$v = (0.4/\pi) \times 2000 = 800/\pi\ \text{V}$
-:::step 1 : 1 transformer: same voltage on the secondary.
-$v_{AB} = 800/\pi\ \text{V}$ (a square wave of $\pm 800/\pi$ V)
-:::answer $\ans{v_{AB,peak} = 800/\pi\ \text{V}}$
+### The idea
+S open: all the current magnetises. $v = L\dfrac{di}{dt}$: only the **slope** of the current counts, and it is the same everywhere.
+
+### This question, step by step
+1. Slope: $\dfrac{10}{5\text{ ms}} = 2000$ A/s
+2. $\dfrac{400}{\pi}\times10^{-3}\cdot2000 = \dfrac{800}{\pi}$ V. Option **(D)**.
+
+### Why not the others
+- **(A)** 1000 A/s: takes 10 ms. The great trap: from 0 to the peak are 5 ms.
+- **(B)** forgets the π. **(C)** no.
+
+```remember
+**Triangle current → square voltage.** 1:1, so the same on the other side.
 ```
-
-**Trap:** the peak of the **current** (10 A) does not decide the voltage; the **slope** does.
-
-**Answer: (D).** *(Our solution.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '53', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22251,19 +22383,39 @@ $F = 4.194 \times 10^{-3} \div (5.027 \times 10^{-6}) = 834\ \text{N}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If the magnetic core has a constant permeability by making air as media for a coil current and the resultant flux linkage, then', 'If the magnetic core has a constant permeability by making air as media for a coil current and the resultant flux linkage, then
-', '**Idea used:** constant permeability means a straight-line λ-i graph (see *Force, torque and stored energy → Energy and co-energy*).
+', '**Answer: (A) the energy and coenergy are equal.**
 
-For a straight line through the origin, the area to the λ-axis (energy) and the area to the i-axis (co-energy) are two equal triangles: both are $\tfrac12 \lambda i = \tfrac12 L i^2$.
+### The idea
+Draw flux against current. Area to the left of the line: energy. Area below it: co-energy. In air the line is **straight**: it cuts the rectangle into two equal halves.
 
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(C)** true for iron with saturation: the curve bends, co-energy is larger. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Both ½Li² when linear.** Co-energy is only a help for reckoning forces.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2022-98', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If the magnetic core has a constant permeability by making air as media for a coil current and the resultant flux linkage, then'), stem_md = 'If the magnetic core has a constant permeability by making air as media for a coil current and the resultant flux linkage, then
-', solution_md = '**Idea used:** constant permeability means a straight-line λ-i graph (see *Force, torque and stored energy → Energy and co-energy*).
+', solution_md = '**Answer: (A) the energy and coenergy are equal.**
 
-For a straight line through the origin, the area to the λ-axis (energy) and the area to the i-axis (co-energy) are two equal triangles: both are $\tfrac12 \lambda i = \tfrac12 L i^2$.
+### The idea
+Draw flux against current. Area to the left of the line: energy. Area below it: co-energy. In air the line is **straight**: it cuts the rectangle into two equal halves.
 
-**Answer: (A).** *(Our solution; check with the UPSC key when available.)*
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(C)** true for iron with saturation: the curve bends, co-energy is larger. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Both ½Li² when linear.** Co-energy is only a help for reckoning forces.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2022-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2022'), '98', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22451,16 +22603,23 @@ figure below. Conductor is parallel to and at 1 m distance from the z-axis. The 
 voltage of 1 V across it, should be __________.
 
 ![A radial magnetic field of 1 T pointing outward from the z-axis, and a 1 m long conductor parallel to the z-axis at 1 m from it](fig:q-gate2016-s2-q55)
-', '**Idea used:** $e = Blv$. The conductor moves round the z-axis, so its speed is $v = \omega r$, which is at right angles to both
-the radial $B$ and the vertical conductor.
+', '**Answer: (A) 9.55.**
 
-1. $e = B l \omega r$: $1 = 1 \times 1 \times \omega \times 1$, so $\omega = 1$ rad/s.
-2. rpm $= \dfrac{60\omega}{2\pi} = \dfrac{60}{2\pi} \approx 9.55$.
+### The idea
+$e = Blv$. All three stand upright to each other here. So find the speed, then the turns.
 
-**Without a calculator:** $60/6.28 \approx 9.55$. Slips: 1 is the answer in rad/s, not rpm; 0.159 is revolutions per second;
-60 forgets the $2\pi$.
+### This question, step by step
+1. $1 = 1\cdot1\cdot v$: 1 m/s
+2. Radius 1 m: 1 rad/s
+3. $\dfrac{60}{2\pi} = 9.55$ rpm. Option **(A)**.
 
-**Answer: about 9.55 rpm.**
+### Why not the others
+- **(B) 1** rad/s. The great trap.
+- **(D) 0.159** turns per second. **(C) 60** forgets 2π.
+
+```remember
+**1 rad/s = 9.55 rpm.** Keep this number. A homopolar machine: gives DC.
+```
 ', 'READY', 'NAT', 9.4, 9.7, 2, 'OFFICIAL_KEY', 'gate2016-s2-q55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A rotating conductor of 1 m length is placed in a radially outward (about the z-axis) magnetic flux density (B) of 1 Tesla as shown in figure below....'), stem_md = 'A rotating conductor of 1 m length is placed in a radially outward (about the z-axis) magnetic flux density (B) of 1 Tesla as shown in
@@ -22468,16 +22627,23 @@ figure below. Conductor is parallel to and at 1 m distance from the z-axis. The 
 voltage of 1 V across it, should be __________.
 
 ![A radial magnetic field of 1 T pointing outward from the z-axis, and a 1 m long conductor parallel to the z-axis at 1 m from it](fig:q-gate2016-s2-q55)
-', solution_md = '**Idea used:** $e = Blv$. The conductor moves round the z-axis, so its speed is $v = \omega r$, which is at right angles to both
-the radial $B$ and the vertical conductor.
+', solution_md = '**Answer: (A) 9.55.**
 
-1. $e = B l \omega r$: $1 = 1 \times 1 \times \omega \times 1$, so $\omega = 1$ rad/s.
-2. rpm $= \dfrac{60\omega}{2\pi} = \dfrac{60}{2\pi} \approx 9.55$.
+### The idea
+$e = Blv$. All three stand upright to each other here. So find the speed, then the turns.
 
-**Without a calculator:** $60/6.28 \approx 9.55$. Slips: 1 is the answer in rad/s, not rpm; 0.159 is revolutions per second;
-60 forgets the $2\pi$.
+### This question, step by step
+1. $1 = 1\cdot1\cdot v$: 1 m/s
+2. Radius 1 m: 1 rad/s
+3. $\dfrac{60}{2\pi} = 9.55$ rpm. Option **(A)**.
 
-**Answer: about 9.55 rpm.**
+### Why not the others
+- **(B) 1** rad/s. The great trap.
+- **(D) 0.159** turns per second. **(C) 60** forgets 2π.
+
+```remember
+**1 rad/s = 9.55 rpm.** Keep this number. A homopolar machine: gives DC.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 9.4, nat_max = 9.7, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q55', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
