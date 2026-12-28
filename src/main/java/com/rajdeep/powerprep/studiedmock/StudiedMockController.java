@@ -35,6 +35,14 @@ public class StudiedMockController {
         return mocks.startWrongSprint(user.requireId(), r.length(), r.mode(), r.style());
     }
 
+    public record LevelRequest(int level, String subject, Long attemptId, Integer length, String mode, String style) {}
+
+    /** One level of the mistakes that can be solved today, as a set; of one subject or one finished test when given. */
+    @PostMapping("/level")
+    public StartedTest level(@RequestBody LevelRequest r, CurrentUser user) {
+        return mocks.startLevel(user.requireId(), r.level(), r.subject(), r.attemptId(), r.length(), r.mode(), r.style());
+    }
+
     /** {@code size}: FULL (the default: about 100 questions) or HALF (about 50). */
     public record ApgclMockRequest(String size, String mode, String style) {
         boolean half() {

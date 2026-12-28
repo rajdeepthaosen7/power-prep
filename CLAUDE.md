@@ -90,9 +90,16 @@ included (lessons `gs-*`; numbered `GA1`-`GA10` where the paper numbers them apa
 
 ## Portal features (Nov 2026)
 - Today (`/today`, home): next chapter per track, revisions due, open mistakes, mixed mocks below 85 %. API `/api/today`.
-- Mistake log (`/mistakes`, shown as the retest list): built from the attempt table. A question is on it after a wrong answer, or a
-  right one marked GUESSED / DONT_KNOW, until it is right and sure on two different days (RetestRule, view `retest_state`); one-tap reason in
+- Mistake log (`/mistakes`): two levels, worked out from the answers, no job and no list to keep (owner, 27 Dec 2026: "2 buckets ... clear
+  level 1, it stays in level 2, then cleared"). Wrong, marked GUESSED / DONT_KNOW, or left blank in a timed test handed in with an answer =
+  Level 1; right and sure = Level 2, open from the next day (India); right and sure again = cleared; a bad answer = Level 1 again
+  (RetestRule, view `mistake_state` V27; `retest_state` is the old one, not used). A blank in a set made of mistakes (fix, wrong, level) changes
+  nothing. Order: last two electrical mocks, then APSC papers. The mock picker does not use this view. One-tap reason in
   `mistake_note` (asked only for wrong answers). Re-attempts use mode REVISION; our practice questions can be re-attempted once the user has seen them in a mock.
+- Going over a finished mock (`/tests/result/:id`, owner 27 and 28 Dec 2026): "Revisited" tick = tries after the mock (table `attempt`) plus "marked as
+  read" (`test_revisit`); the Reattempt switch saves a REVISION try outside the test (`POST /api/test-attempts/{id}/reattempts`), so the
+  score, the mock report and the log never change; tags "Easy, left out" (blank and difficulty 1, the count used in the mock log) and
+  "Not studied" (his own, `question_not_studied`, per question).
 - Mock report (`/mock-report`, owner 25 Dec 2026: "a dashboard for you, not for me"): every mock and every try of the signed-in user as
   plain lines, for Claude to read when he asks about mocks. API `GET /api/mock-report` (package `mockreport`). The mocks made on
   press (full and half, Paper I and Paper II) are added by hand to the count (`MockReportService.mocks`). Only tries with half the questions answered count (`TryKind`).

@@ -4,6 +4,7 @@ import com.rajdeep.powerprep.question.OptionRow;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 public interface MockTestRepository {
     List<TestList.Chapter> chaptersOf(String subjectSlug);
@@ -42,6 +43,11 @@ public interface MockTestRepository {
 
     /** How often each question of a submitted attempt was gone back to, by question id; one never revisited is left out. */
     Map<Integer, Revisit> revisits(long attemptId);
+    /** Where the questions of a test stand in the user's mistakes now, by question id; one that never went wrong is left out. */
+    Map<Integer, MistakeLevel> levels(long userId, int testId);
+    /** The user's tag "Not studied" on questions of this test, and putting it on or off. */
+    Set<Integer> notStudied(long userId, int testId);
+    void setNotStudied(long userId, int questionId, boolean on);
     /** The user has read this question's solution: one more. */
     void addRead(long attemptId, int questionId);
     /** Takes the tick off: reads and tries so far no longer count. */

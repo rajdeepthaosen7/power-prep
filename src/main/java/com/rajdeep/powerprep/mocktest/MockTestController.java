@@ -68,6 +68,12 @@ public class MockTestController {
         return tests.markRevisit(user.requireId(), id, questionId, req.on());
     }
 
+    /** Result page: the tag "Not studied" on or off. */
+    @PostMapping("/test-attempts/{id}/not-studied/{questionId}")
+    public void notStudied(@PathVariable long id, @PathVariable int questionId, @RequestBody RevisitRequest req, CurrentUser user) {
+        tests.tagNotStudied(user.requireId(), id, questionId, req.on());
+    }
+
     @GetMapping("/test-attempts/{id}")
     public TestResult result(@PathVariable long id, CurrentUser user) {
         return tests.result(user.requireId(), id);

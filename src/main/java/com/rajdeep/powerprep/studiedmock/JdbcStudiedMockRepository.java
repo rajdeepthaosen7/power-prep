@@ -1,6 +1,7 @@
 package com.rajdeep.powerprep.studiedmock;
 
 import com.rajdeep.powerprep.common.jdbc.Rows;
+import com.rajdeep.powerprep.mistakes.RetestRule;
 import java.util.Collection;
 import java.util.List;
 import org.springframework.jdbc.core.simple.JdbcClient;
@@ -101,25 +102,33 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
             .query(Integer.class).list();
     }
 
-    /** The retest list (view retest_state, RetestRule: not yet right and sure on two days) for Paper I. */
-    private static final String WRONG = """
-            WITH w AS (
-              SELECT q.id, (SELECT a.is_correct FROM attempt a WHERE a.question_id = q.id AND a.user_id = :uid
-                            ORDER BY a.attempted_at DESC, a.id DESC LIMIT 1) AS last_correct
-              FROM retest_state rs JOIN question q ON q.id = rs.question_id JOIN subject sb ON sb.id = q.subject_id
-              WHERE rs.user_id = :uid AND rs.sure_days < 2 AND q.status = 'READY' AND q.stem_md IS NOT NULL
-                AND sb.slug NOT IN ('engineering-maths', 'general-studies'))
-            """;
+    /** What can be solved today of the retest list (view mistake_state, RetestRule): Level 1, and Level 2 from the day after. */
+    private static final String DUE = """
+            FROM mistake_state ms JOIN question q ON q.id = ms.question_id JOIN subject sb ON sb.id = q.subject_id
+            WHERE ms.user_id = :uid AND q.status = 'READY' AND q.stem_md IS NOT NULL AND\s""" + RetestRule.DUE_SQL;
+    private static final String PAPER_ONE_ONLY = " AND sb.slug NOT IN ('engineering-maths', 'general-studies')";
+    /** The last two electrical mocks and APSC papers first, then the latest. */
+    private static final String ORDER = " ORDER BY ms.sure_days, ms.priority, ms.last_bad_at DESC, random() LIMIT :length";
 
     @Override
     public List<Integer> pickWrong(long userId, int length) {
-        return jdbc.sql(WRONG + "SELECT id FROM w ORDER BY last_correct NULLS FIRST, random() LIMIT :length")
+        return jdbc.sql("SELECT q.id " + DUE + PAPER_ONE_ONLY + ORDER)
             .param("uid", userId).param("length", length).query(Integer.class).list();
     }
 
     @Override
     public long wrongOpen(long userId) {
-        return jdbc.sql(WRONG + "SELECT count(*) FROM w").param("uid", userId).query(Long.class).single();
+        return jdbc.sql("SELECT count(*) " + DUE + PAPER_ONE_ONLY).param("uid", userId).query(Long.class).single();
+    }
+
+    @Override
+    public List<Integer> pickLevel(long userId, int level, String subject, Long attemptId, int length) {
+        return jdbc.sql("SELECT q.id " + DUE + """
+                 AND ms.sure_days = :days AND (CAST(:subject AS text) IS NULL OR sb.slug = :subject)
+                  AND (CAST(:attempt AS bigint) IS NULL OR EXISTS (SELECT 1 FROM test_attempt ta JOIN test_question tq ON tq.test_id = ta.test_id
+                       WHERE ta.id = :attempt AND ta.user_id = :uid AND tq.question_id = q.id))""" + ORDER)
+            .param("uid", userId).param("days", level - 1).param("subject", subject).param("attempt", attemptId).param("length", length)
+            .query(Integer.class).list();
     }
 
     @Override

@@ -1,12 +1,14 @@
 package com.rajdeep.powerprep.mocktest;
 
 import com.rajdeep.powerprep.common.jdbc.Rows;
+import com.rajdeep.powerprep.mistakes.RetestRule;
 import com.rajdeep.powerprep.question.OptionRow;
 import java.math.BigDecimal;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.stream.Collectors;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
@@ -217,6 +219,33 @@ class JdbcMockTestRepository implements MockTestRepository {
             .param("aid", attemptId).query(Rows.of(Row.class)).list()
             .forEach(r -> out.put(r.questionId(), new Revisit(r.solved(), r.read())));
         return out;
+    }
+
+    @Override
+    public Map<Integer, MistakeLevel> levels(long userId, int testId) {
+        record Row(int questionId, long sureDays, boolean due) {}
+        Map<Integer, MistakeLevel> out = new LinkedHashMap<>();
+        jdbc.sql("SELECT ms.question_id, ms.sure_days, " + RetestRule.DUE_SQL + """
+                 AS due FROM mistake_state ms WHERE ms.user_id = :uid
+                  AND ms.question_id IN (SELECT question_id FROM test_question WHERE test_id = :tid)""")
+            .param("uid", userId).param("tid", testId).query(Rows.of(Row.class)).list()
+            .forEach(r -> out.put(r.questionId(), MistakeLevel.of(r.sureDays(), r.due())));
+        return out;
+    }
+
+    @Override
+    public Set<Integer> notStudied(long userId, int testId) {
+        return Set.copyOf(jdbc.sql("""
+                SELECT n.question_id FROM question_not_studied n JOIN test_question tq ON tq.question_id = n.question_id
+                WHERE n.user_id = :uid AND tq.test_id = :tid""")
+            .param("uid", userId).param("tid", testId).query(Integer.class).list());
+    }
+
+    @Override
+    public void setNotStudied(long userId, int questionId, boolean on) {
+        jdbc.sql(on ? "INSERT INTO question_not_studied(user_id, question_id) VALUES (:uid, :qid) ON CONFLICT DO NOTHING"
+                : "DELETE FROM question_not_studied WHERE user_id = :uid AND question_id = :qid")
+            .param("uid", userId).param("qid", questionId).update();
     }
 
     @Override

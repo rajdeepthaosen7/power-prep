@@ -9,3 +9,13 @@ CREATE TABLE test_revisit (
     off_at          TIMESTAMPTZ,
     PRIMARY KEY (test_attempt_id, question_id)
 );
+
+-- "Not studied" on a question (owner, 28 Dec 2026: "I left because I never studied. You can have tags in the analysis/solution
+-- page. So i never miss those"). Put on and taken off by hand on a mock's result page; it belongs to the question, so it shows
+-- in every mock that asks it.
+CREATE TABLE question_not_studied (
+    user_id     BIGINT NOT NULL REFERENCES app_user(id) ON DELETE CASCADE,
+    question_id INT    NOT NULL REFERENCES question(id) ON DELETE CASCADE,
+    tagged_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (user_id, question_id)
+);

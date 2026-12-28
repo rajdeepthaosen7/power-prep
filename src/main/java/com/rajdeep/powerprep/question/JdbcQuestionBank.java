@@ -31,7 +31,10 @@ class JdbcQuestionBank implements QuestionBank {
         return jdbc.sql("""
                 SELECT answer_type, nat_min, nat_max FROM question q WHERE q.id = :id AND q.status = 'READY'
                   AND (q.origin = 'PYQ' OR EXISTS (SELECT 1 FROM attempt a WHERE a.question_id = q.id AND a.user_id = :uid)
-                       OR q.subject_id = (SELECT id FROM subject WHERE slug = 'general-studies'))""")
+                       OR q.subject_id = (SELECT id FROM subject WHERE slug = 'general-studies')
+                       -- left blank in a finished test: it is on the retest list, so it can be solved there
+                       OR EXISTS (SELECT 1 FROM test_question tq JOIN test_attempt ta ON ta.test_id = tq.test_id
+                                  WHERE tq.question_id = q.id AND ta.user_id = :uid AND ta.status = 'SUBMITTED'))""")
             .param("id", questionId).param("uid", userId)
             .query(Rows.of(KeyRow.class)).optional()
             .map(k -> {

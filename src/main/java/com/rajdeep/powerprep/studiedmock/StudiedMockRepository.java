@@ -14,10 +14,12 @@ interface StudiedMockRepository {
      */
     List<Integer> pick(long userId, Collection<Integer> chapterIds, boolean pyqOnly, int length);
 
-    /** Paper I questions on the retest list (wrong, or right but unsure, not yet cleared): latest-wrong first, then at random. */
+    /** Paper I questions on the retest list that can be solved today: Level 1, then what is open of Level 2; the last two electrical mocks and APSC papers first. */
     List<Integer> pickWrong(long userId, int length);
 
     long wrongOpen(long userId);
+    /** Questions of one level (1 or 2) that can be solved today, of one subject or one test when given: last two electrical mocks and APSC papers first. */
+    List<Integer> pickLevel(long userId, int level, String subject, Long attemptId, int length);
 
     /** Every Paper I past question the APGCL-pattern mock may ask (GATE and state papers, no MSQ), with the user's latest answer. */
     List<MockCandidate> apgclCandidates(long userId);
