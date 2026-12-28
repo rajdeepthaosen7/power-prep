@@ -17593,19 +17593,31 @@ Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A line delivers a fixed power at a fixed power factor. If the transmission voltage is doubled, the line loss becomes', 'A line delivers a fixed power at a fixed power factor. If the transmission voltage is doubled, the line loss becomes
-', '**Idea used:** for the same power, $I\propto 1/V$ and loss $=I^2R\propto 1/V^2$ — see *The power system and the grid → Why do we transmit at high voltage?*
+', '**Answer: (C) One quarter.**
 
-Double $V$ → half the current → $(1/2)^2 = 1/4$ of the loss.
+### The idea
+Twice the voltage: half the current for the same power. The wire''s heat goes with the current **squared**.
 
-**Answer: (C) One quarter.**
+### This question
+$\tfrac14$. The great trap is (B): square forgotten.
+
+```remember
+**Loss ∝ 1/V².** So power travels at high voltage.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A line delivers a fixed power at a fixed power factor. If the transmission voltage is doubled, the line loss becomes'), stem_md = 'A line delivers a fixed power at a fixed power factor. If the transmission voltage is doubled, the line loss becomes
-', solution_md = '**Idea used:** for the same power, $I\propto 1/V$ and loss $=I^2R\propto 1/V^2$ — see *The power system and the grid → Why do we transmit at high voltage?*
+', solution_md = '**Answer: (C) One quarter.**
 
-Double $V$ → half the current → $(1/2)^2 = 1/4$ of the loss.
+### The idea
+Twice the voltage: half the current for the same power. The wire''s heat goes with the current **squared**.
 
-**Answer: (C) One quarter.**
+### This question
+$\tfrac14$. The great trap is (B): square forgotten.
+
+```remember
+**Loss ∝ 1/V².** So power travels at high voltage.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -17631,19 +17643,31 @@ Double $V$ → half the current → $(1/2)^2 = 1/4$ of the loss.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'For the same power, power factor, distance and line loss, the volume of conductor material needed when the voltage is raised from 110 kV to 220 kV becomes', 'For the same power, power factor, distance and line loss, the volume of conductor material needed when the voltage is raised from 110 kV to 220 kV becomes
-', '**Idea used:** conductor volume needed for the same loss is $\propto 1/V^2$ — see *The power system and the grid → Why do we transmit at high voltage?*
+', '**Answer: (C) One quarter.**
 
-Voltage ×2 → volume × $1/4$.
+### The idea
+Half the current may flow through four times the resistance for the same loss. So a quarter of the metal is enough.
 
-**Answer: (C) One quarter.**
+### This question
+$\tfrac14$. The great trap is (B).
+
+```remember
+**Copper ∝ 1/V².**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the same power, power factor, distance and line loss, the volume of conductor material needed when the voltage is raised from 110 kV to 220 kV becomes'), stem_md = 'For the same power, power factor, distance and line loss, the volume of conductor material needed when the voltage is raised from 110 kV to 220 kV becomes
-', solution_md = '**Idea used:** conductor volume needed for the same loss is $\propto 1/V^2$ — see *The power system and the grid → Why do we transmit at high voltage?*
+', solution_md = '**Answer: (C) One quarter.**
 
-Voltage ×2 → volume × $1/4$.
+### The idea
+Half the current may flow through four times the resistance for the same loss. So a quarter of the metal is enough.
 
-**Answer: (C) One quarter.**
+### This question
+$\tfrac14$. The great trap is (B).
+
+```remember
+**Copper ∝ 1/V².**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -17669,19 +17693,31 @@ Voltage ×2 → volume × $1/4$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In India, the standard three-phase secondary distribution voltage (line to line) is', 'In India, the standard three-phase secondary distribution voltage (line to line) is
-', '**Idea used:** voltage levels in India — see *The power system and the grid → Voltage levels used in India*.
+', '**Answer: (B) 415 V.**
 
-Three-phase secondary distribution is 415 V line to line (230 V line to neutral for single-phase loads); 11 kV is primary distribution.
+### The idea
+One phase at home: 230 V. Between two phases: √3 times.
 
-**Answer: (B) 415 V.**
+### This question
+$230\cdot1.73\approx 400$ to 415. The great trap is (A): line to neutral.
+
+```remember
+**415 between lines, 230 to neutral.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In India, the standard three-phase secondary distribution voltage (line to line) is'), stem_md = 'In India, the standard three-phase secondary distribution voltage (line to line) is
-', solution_md = '**Idea used:** voltage levels in India — see *The power system and the grid → Voltage levels used in India*.
+', solution_md = '**Answer: (B) 415 V.**
 
-Three-phase secondary distribution is 415 V line to line (230 V line to neutral for single-phase loads); 11 kV is primary distribution.
+### The idea
+One phase at home: 230 V. Between two phases: √3 times.
 
-**Answer: (B) 415 V.**
+### This question
+$230\cdot1.73\approx 400$ to 415. The great trap is (A): line to neutral.
+
+```remember
+**415 between lines, 230 to neutral.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -17707,19 +17743,31 @@ Three-phase secondary distribution is 415 V line to line (230 V line to neutral 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following is a usual voltage at the terminals of a large alternator in a power station?', 'Which one of the following is a usual voltage at the terminals of a large alternator in a power station?
-', '**Idea used:** generation voltage is 11 kV to about 25 kV — see *The power system and the grid → Voltage levels used in India*.
+', '**Answer: (C) 21 kV.**
 
-Alternators cannot be insulated economically for transmission voltages; a step-up transformer raises 11–25 kV to 220/400/765 kV.
+### The idea
+Hundreds of kilovolts would not fit into the narrow slots of a machine. So it makes a moderate voltage, and a transformer lifts it.
 
-**Answer: (C) 21 kV.**
+### This question
+21 kV. The great trap is (A): the line behind the transformer.
+
+```remember
+**Alternators: 11 to 25 kV.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following is a usual voltage at the terminals of a large alternator in a power station?'), stem_md = 'Which one of the following is a usual voltage at the terminals of a large alternator in a power station?
-', solution_md = '**Idea used:** generation voltage is 11 kV to about 25 kV — see *The power system and the grid → Voltage levels used in India*.
+', solution_md = '**Answer: (C) 21 kV.**
 
-Alternators cannot be insulated economically for transmission voltages; a step-up transformer raises 11–25 kV to 220/400/765 kV.
+### The idea
+Hundreds of kilovolts would not fit into the narrow slots of a machine. So it makes a moderate voltage, and a transformer lifts it.
 
-**Answer: (C) 21 kV.**
+### This question
+21 kV. The great trap is (A): the line behind the transformer.
+
+```remember
+**Alternators: 11 to 25 kV.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -17745,19 +17793,31 @@ Alternators cannot be insulated economically for transmission voltages; a step-u
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Interconnecting several power stations into a grid makes it possible to', 'Interconnecting several power stations into a grid makes it possible to
-', '**Idea used:** advantages of the grid — see *The power system and the grid → The grid: why we interconnect*.
+', '**Answer: (B) Reduce the total reserve capacity needed.**
 
-Stations in a grid share their spare capacity, so the total reserve needed is smaller.
+### The idea
+Neighbours share one spare gas cylinder; not each needs its own.
 
-**Answer: (B) Reduce the total reserve capacity needed.**
+### This question
+Option (B). The great trap is (C): true that the fault level rises, but "only" is wrong.
+
+```remember
+**Grid: shared reserve, higher fault level.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Interconnecting several power stations into a grid makes it possible to'), stem_md = 'Interconnecting several power stations into a grid makes it possible to
-', solution_md = '**Idea used:** advantages of the grid — see *The power system and the grid → The grid: why we interconnect*.
+', solution_md = '**Answer: (B) Reduce the total reserve capacity needed.**
 
-Stations in a grid share their spare capacity, so the total reserve needed is smaller.
+### The idea
+Neighbours share one spare gas cylinder; not each needs its own.
 
-**Answer: (B) Reduce the total reserve capacity needed.**
+### This question
+Option (B). The great trap is (C): true that the fault level rises, but "only" is wrong.
+
+```remember
+**Grid: shared reserve, higher fault level.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -17783,19 +17843,31 @@ Stations in a grid share their spare capacity, so the total reserve needed is sm
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A disadvantage of a large interconnected grid is that', 'A disadvantage of a large interconnected grid is that
-', '**Idea used:** disadvantages of the grid — see *The power system and the grid → The grid: why we interconnect*.
+', '**Answer: (C) The fault levels (short-circuit currents) increase.**
 
-Every generator in the grid feeds current into a fault, so fault currents (fault MVA) rise and breakers must be stronger. The other three are actually advantages turned around.
+### The idea
+In a fault every machine in the grid feeds it.
 
-**Answer: (C) The fault levels (short-circuit currents) increase.**
+### This question
+Option (C). The great trap is (A): the frequency gets steadier.
+
+```remember
+**The price of the grid: bigger breakers.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A disadvantage of a large interconnected grid is that'), stem_md = 'A disadvantage of a large interconnected grid is that
-', solution_md = '**Idea used:** disadvantages of the grid — see *The power system and the grid → The grid: why we interconnect*.
+', solution_md = '**Answer: (C) The fault levels (short-circuit currents) increase.**
 
-Every generator in the grid feeds current into a fault, so fault currents (fault MVA) rise and breakers must be stronger. The other three are actually advantages turned around.
+### The idea
+In a fault every machine in the grid feeds it.
 
-**Answer: (C) The fault levels (short-circuit currents) increase.**
+### This question
+Option (C). The great trap is (A): the frequency gets steadier.
+
+```remember
+**The price of the grid: bigger breakers.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -17821,19 +17893,31 @@ Every generator in the grid feeds current into a fault, so fault currents (fault
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Harmonics, voltage flicker and frequency deviation are problems of power system', 'Harmonics, voltage flicker and frequency deviation are problems of power system
-', '**Idea used:** reliability vs quality — see *The power system and the grid → Reliability, reserve and quality*.
+', '**Answer: (B) Quality.**
 
-Quality is about the shape and steadiness of the supply at each instant (voltage, frequency, waveform). Reliability is about supplying without failure over long periods.
+### The idea
+Reliability: is it there? Quality: is it clean and steady?
 
-**Answer: (B) Quality.**
+### This question
+Quality. The great trap is (A).
+
+```remember
+**Outage: reliability. Flicker, harmonics: quality.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Harmonics, voltage flicker and frequency deviation are problems of power system'), stem_md = 'Harmonics, voltage flicker and frequency deviation are problems of power system
-', solution_md = '**Idea used:** reliability vs quality — see *The power system and the grid → Reliability, reserve and quality*.
+', solution_md = '**Answer: (B) Quality.**
 
-Quality is about the shape and steadiness of the supply at each instant (voltage, frequency, waveform). Reliability is about supplying without failure over long periods.
+### The idea
+Reliability: is it there? Quality: is it clean and steady?
 
-**Answer: (B) Quality.**
+### This question
+Quality. The great trap is (A).
+
+```remember
+**Outage: reliability. Flicker, harmonics: quality.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -17859,19 +17943,39 @@ Quality is about the shape and steadiness of the supply at each instant (voltage
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A house has eight 50 W lamps, four 75 W fans and a 2 kW geyser. Its connected load is', 'A house has eight 50 W lamps, four 75 W fans and a 2 kW geyser. Its connected load is
-', '**Idea used:** connected load = sum of the ratings — see *Load curves and load factors → The words we need*.
+', '**Answer: (C) 3.0 kW.**
 
-$8\times50 + 4\times75 + 2000 = 400 + 300 + 2000 = 2700$ W = 2.7 kW.
+### The idea
+Connected load: read the plates of all appliances and add, whether they are on or not.
 
-**Answer: (C) 3.0 kW.**
+### This question
+Lamps 400 W, fans 300 W, geyser 2000 W: together **2.7 kW**, which is option (B).
+
+```watchout
+**The key stored for this question, (C) 3.0 kW, looks wrong.** The sum is $8\cdot50+4\cdot75+2000 = 2700$ W. Learn 2.7 kW.
+```
+
+```remember
+**Connected load = sum of the plates. Maximum demand = the most used at once, always less.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A house has eight 50 W lamps, four 75 W fans and a 2 kW geyser. Its connected load is'), stem_md = 'A house has eight 50 W lamps, four 75 W fans and a 2 kW geyser. Its connected load is
-', solution_md = '**Idea used:** connected load = sum of the ratings — see *Load curves and load factors → The words we need*.
+', solution_md = '**Answer: (C) 3.0 kW.**
 
-$8\times50 + 4\times75 + 2000 = 400 + 300 + 2000 = 2700$ W = 2.7 kW.
+### The idea
+Connected load: read the plates of all appliances and add, whether they are on or not.
 
-**Answer: (C) 3.0 kW.**
+### This question
+Lamps 400 W, fans 300 W, geyser 2000 W: together **2.7 kW**, which is option (B).
+
+```watchout
+**The key stored for this question, (C) 3.0 kW, looks wrong.** The sum is $8\cdot50+4\cdot75+2000 = 2700$ W. Learn 2.7 kW.
+```
+
+```remember
+**Connected load = sum of the plates. Maximum demand = the most used at once, always less.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -17897,19 +18001,31 @@ $8\times50 + 4\times75 + 2000 = 400 + 300 + 2000 = 2700$ W = 2.7 kW.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A consumer has a connected load of 12 kW and a maximum demand of 9 kW. The demand factor is', 'A consumer has a connected load of 12 kW and a maximum demand of 9 kW. The demand factor is
-', '**Idea used:** demand factor = MD ÷ connected load — see *Load curves and load factors → Demand factor*.
+', '**Answer: (A) 0.75.**
 
-$9/12 = 0.75$. (1.33 is the upside-down ratio; a demand factor cannot exceed 1.)
+### The idea
+How much of what is there is really used at once?
 
-**Answer: (A) 0.75.**
+### This question
+$\dfrac{9}{12}$. The great trap is (B): upside down.
+
+```remember
+**Demand factor: at most 1.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A consumer has a connected load of 12 kW and a maximum demand of 9 kW. The demand factor is'), stem_md = 'A consumer has a connected load of 12 kW and a maximum demand of 9 kW. The demand factor is
-', solution_md = '**Idea used:** demand factor = MD ÷ connected load — see *Load curves and load factors → Demand factor*.
+', solution_md = '**Answer: (A) 0.75.**
 
-$9/12 = 0.75$. (1.33 is the upside-down ratio; a demand factor cannot exceed 1.)
+### The idea
+How much of what is there is really used at once?
 
-**Answer: (A) 0.75.**
+### This question
+$\dfrac{9}{12}$. The great trap is (B): upside down.
+
+```remember
+**Demand factor: at most 1.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -17935,23 +18051,31 @@ $9/12 = 0.75$. (1.33 is the upside-down ratio; a demand factor cannot exceed 1.)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A factory takes 400 kW for 6 hours and 100 kW for the remaining 18 hours of the day. Its daily load factor is', 'A factory takes 400 kW for 6 hours and 100 kW for the remaining 18 hours of the day. Its daily load factor is
-', '**Idea used:** load factor = energy ÷ (MD × hours) — see *Load curves and load factors → Load factor*.
+', '**Answer: (A) 0.4375.**
 
-Energy $= 400\times6 + 100\times18 = 2400 + 1800 = 4200$ kWh. $LF = \dfrac{4200}{400\times24} = \dfrac{4200}{9600} = \dfrac{7}{16} = 0.4375$.
+### The idea
+Average over peak.
 
-**Without a calculator:** divide top and bottom by 600: $7/16$.
+### This question
+$\dfrac{4200}{24} = 175$; $\dfrac{175}{400}$. The great trap is (C): mean of 400 and 100 without the hours.
 
-**Answer: (A) 0.4375.**
+```remember
+**LF = average ÷ maximum.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A factory takes 400 kW for 6 hours and 100 kW for the remaining 18 hours of the day. Its daily load factor is'), stem_md = 'A factory takes 400 kW for 6 hours and 100 kW for the remaining 18 hours of the day. Its daily load factor is
-', solution_md = '**Idea used:** load factor = energy ÷ (MD × hours) — see *Load curves and load factors → Load factor*.
+', solution_md = '**Answer: (A) 0.4375.**
 
-Energy $= 400\times6 + 100\times18 = 2400 + 1800 = 4200$ kWh. $LF = \dfrac{4200}{400\times24} = \dfrac{4200}{9600} = \dfrac{7}{16} = 0.4375$.
+### The idea
+Average over peak.
 
-**Without a calculator:** divide top and bottom by 600: $7/16$.
+### This question
+$\dfrac{4200}{24} = 175$; $\dfrac{175}{400}$. The great trap is (C): mean of 400 and 100 without the hours.
 
-**Answer: (A) 0.4375.**
+```remember
+**LF = average ÷ maximum.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -17977,19 +18101,31 @@ Energy $= 400\times6 + 100\times18 = 2400 + 1800 = 4200$ kWh. $LF = \dfrac{4200}
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Four consumers have maximum demands of 20, 15, 10 and 5 kW. Their combined maximum demand is 25 kW. The diversity factor is', 'Four consumers have maximum demands of 20, 15, 10 and 5 kW. Their combined maximum demand is 25 kW. The diversity factor is
-', '**Idea used:** diversity factor = sum of individual MDs ÷ MD of the group — see *Load curves and load factors → Diversity factor*.
+', '**Answer: (B) 2.**
 
-$(20+15+10+5)/25 = 50/25 = 2$.
+### The idea
+People do not all cook at the same minute. So the sum of the peaks is larger than the common peak.
 
-**Answer: (B) 2.**
+### This question
+$\dfrac{50}{25}$. The great trap is (A): upside down.
+
+```remember
+**Diversity ≥ 1.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Four consumers have maximum demands of 20, 15, 10 and 5 kW. Their combined maximum demand is 25 kW. The diversity factor is'), stem_md = 'Four consumers have maximum demands of 20, 15, 10 and 5 kW. Their combined maximum demand is 25 kW. The diversity factor is
-', solution_md = '**Idea used:** diversity factor = sum of individual MDs ÷ MD of the group — see *Load curves and load factors → Diversity factor*.
+', solution_md = '**Answer: (B) 2.**
 
-$(20+15+10+5)/25 = 50/25 = 2$.
+### The idea
+People do not all cook at the same minute. So the sum of the peaks is larger than the common peak.
 
-**Answer: (B) 2.**
+### This question
+$\dfrac{50}{25}$. The great trap is (A): upside down.
+
+```remember
+**Diversity ≥ 1.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -18015,19 +18151,31 @@ $(20+15+10+5)/25 = 50/25 = 2$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The value of the diversity factor is generally', 'The value of the diversity factor is generally
-', '**Idea used:** individual maximum demands do not all occur together — see *Load curves and load factors → Diversity factor*.
+', '**Answer: (C) Greater than (or equal to) 1.**
 
-The group''s maximum demand is never more than the sum of the individual maximum demands, so the ratio is ≥ 1.
+### The idea
+The common peak can never exceed the sum of the single ones.
 
-**Answer: (C) Greater than (or equal to) 1.**
+### This question
+Option (C). The great trap is (A): as with all the other factors.
+
+```remember
+**The only one of these factors above 1.** The larger, the cheaper the supply.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The value of the diversity factor is generally'), stem_md = 'The value of the diversity factor is generally
-', solution_md = '**Idea used:** individual maximum demands do not all occur together — see *Load curves and load factors → Diversity factor*.
+', solution_md = '**Answer: (C) Greater than (or equal to) 1.**
 
-The group''s maximum demand is never more than the sum of the individual maximum demands, so the ratio is ≥ 1.
+### The idea
+The common peak can never exceed the sum of the single ones.
 
-**Answer: (C) Greater than (or equal to) 1.**
+### This question
+Option (C). The great trap is (A): as with all the other factors.
+
+```remember
+**The only one of these factors above 1.** The larger, the cheaper the supply.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -18053,19 +18201,31 @@ The group''s maximum demand is never more than the sum of the individual maximum
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A station has a maximum demand of 50 MW and generates 219 000 MWh in a year. Its annual load factor is', 'A station has a maximum demand of 50 MW and generates 219 000 MWh in a year. Its annual load factor is
-', '**Idea used:** annual LF = units ÷ (MD × 8760) — see *Load curves and load factors → Load factor* and Example 5.
+', '**Answer: (C) 0.5.**
 
-Average load $= 219\,000/8760 = 25$ MW (because $25\times8760 = 219\,000$). $LF = 25/50 = 0.5$.
+### The idea
+A year has 8760 hours.
 
-**Answer: (C) 0.5.**
+### This question
+$\dfrac{219000}{8760} = 25$; half of 50. The great trap: 365 · 12.
+
+```remember
+**8760: learn it.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A station has a maximum demand of 50 MW and generates 219 000 MWh in a year. Its annual load factor is'), stem_md = 'A station has a maximum demand of 50 MW and generates 219 000 MWh in a year. Its annual load factor is
-', solution_md = '**Idea used:** annual LF = units ÷ (MD × 8760) — see *Load curves and load factors → Load factor* and Example 5.
+', solution_md = '**Answer: (C) 0.5.**
 
-Average load $= 219\,000/8760 = 25$ MW (because $25\times8760 = 219\,000$). $LF = 25/50 = 0.5$.
+### The idea
+A year has 8760 hours.
 
-**Answer: (C) 0.5.**
+### This question
+$\dfrac{219000}{8760} = 25$; half of 50. The great trap: 365 · 12.
+
+```remember
+**8760: learn it.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -18091,19 +18251,31 @@ Average load $= 219\,000/8760 = 25$ MW (because $25\times8760 = 219\,000$). $LF 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A plant of 100 MW capacity supplies an average load of 40 MW. Its plant capacity factor is', 'A plant of 100 MW capacity supplies an average load of 40 MW. Its plant capacity factor is
-', '**Idea used:** capacity factor = average load ÷ rated capacity — see *Load curves and load factors → Plant capacity factor*.
+', '**Answer: (A) 0.4.**
 
-$40/100 = 0.4$. The maximum demand is not needed.
+### The idea
+Average against what the plant **could** give.
 
-**Answer: (A) 0.4.**
+### This question
+$\dfrac{40}{100}$. The great trap is (D): the maximum demand is for the load factor.
+
+```remember
+**Capacity factor: ÷ plant. Load factor: ÷ peak.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A plant of 100 MW capacity supplies an average load of 40 MW. Its plant capacity factor is'), stem_md = 'A plant of 100 MW capacity supplies an average load of 40 MW. Its plant capacity factor is
-', solution_md = '**Idea used:** capacity factor = average load ÷ rated capacity — see *Load curves and load factors → Plant capacity factor*.
+', solution_md = '**Answer: (A) 0.4.**
 
-$40/100 = 0.4$. The maximum demand is not needed.
+### The idea
+Average against what the plant **could** give.
 
-**Answer: (A) 0.4.**
+### This question
+$\dfrac{40}{100}$. The great trap is (D): the maximum demand is for the load factor.
+
+```remember
+**Capacity factor: ÷ plant. Load factor: ÷ peak.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -18129,19 +18301,31 @@ $40/100 = 0.4$. The maximum demand is not needed.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A station works at a load factor of 0.6 and a utilisation factor of 0.75. Its plant capacity factor is', 'A station works at a load factor of 0.6 and a utilisation factor of 0.75. Its plant capacity factor is
-', '**Idea used:** capacity factor = load factor × utilisation factor — see *Load curves and load factors → Utilisation factor*.
+', '**Answer: (B) 0.45.**
 
-$0.6\times0.75 = 0.45$.
+### The idea
+Average/peak times peak/plant: the peak cancels.
 
-**Answer: (B) 0.45.**
+### This question
+$0.6\cdot0.75$. The great trap is (A): divided.
+
+```remember
+**CF = LF × UF.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A station works at a load factor of 0.6 and a utilisation factor of 0.75. Its plant capacity factor is'), stem_md = 'A station works at a load factor of 0.6 and a utilisation factor of 0.75. Its plant capacity factor is
-', solution_md = '**Idea used:** capacity factor = load factor × utilisation factor — see *Load curves and load factors → Utilisation factor*.
+', solution_md = '**Answer: (B) 0.45.**
 
-$0.6\times0.75 = 0.45$.
+### The idea
+Average/peak times peak/plant: the peak cancels.
 
-**Answer: (B) 0.45.**
+### This question
+$0.6\cdot0.75$. The great trap is (A): divided.
+
+```remember
+**CF = LF × UF.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -18167,19 +18351,31 @@ $0.6\times0.75 = 0.45$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A station of installed capacity 80 MW has a maximum demand of 65 MW. Its reserve capacity is', 'A station of installed capacity 80 MW has a maximum demand of 65 MW. Its reserve capacity is
-', '**Idea used:** reserve = capacity − MD — see *Load curves and load factors → Reserve capacity*.
+', '**Answer: (B) 15 MW.**
 
-$80 - 65 = 15$ MW.
+### The idea
+What is left when the need is greatest.
 
-**Answer: (B) 15 MW.**
+### This question
+$80-65$. The great trap is (D): the ratio.
+
+```remember
+**Reserve = plant − peak.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A station of installed capacity 80 MW has a maximum demand of 65 MW. Its reserve capacity is'), stem_md = 'A station of installed capacity 80 MW has a maximum demand of 65 MW. Its reserve capacity is
-', solution_md = '**Idea used:** reserve = capacity − MD — see *Load curves and load factors → Reserve capacity*.
+', solution_md = '**Answer: (B) 15 MW.**
 
-$80 - 65 = 15$ MW.
+### The idea
+What is left when the need is greatest.
 
-**Answer: (B) 15 MW.**
+### This question
+$80-65$. The great trap is (D): the ratio.
+
+```remember
+**Reserve = plant − peak.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -18205,19 +18401,31 @@ $80 - 65 = 15$ MW.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a load duration curve, the area under the curve represents', 'In a load duration curve, the area under the curve represents
-', '**Idea used:** load duration curve — see *Load curves and load factors → The load curve and the load duration curve*.
+', '**Answer: (C) The energy consumed in the period.**
 
-It is the same data as the load curve, only rearranged in decreasing order, so the area (kW × hours) is still the energy.
+### The idea
+Height kW, width hours: kWh.
 
-**Answer: (C) The energy consumed in the period.**
+### This question
+Energy. The great trap is (D).
+
+```remember
+**Same area as the load curve, only sorted.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a load duration curve, the area under the curve represents'), stem_md = 'In a load duration curve, the area under the curve represents
-', solution_md = '**Idea used:** load duration curve — see *Load curves and load factors → The load curve and the load duration curve*.
+', solution_md = '**Answer: (C) The energy consumed in the period.**
 
-It is the same data as the load curve, only rearranged in decreasing order, so the area (kW × hours) is still the energy.
+### The idea
+Height kW, width hours: kWh.
 
-**Answer: (C) The energy consumed in the period.**
+### This question
+Energy. The great trap is (D).
+
+```remember
+**Same area as the load curve, only sorted.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -18243,19 +18451,31 @@ It is the same data as the load curve, only rearranged in decreasing order, so t
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 20 MW plant ran for 4000 hours in a year and produced 60 000 MWh. Its plant use factor is', 'A 20 MW plant ran for 4000 hours in a year and produced 60 000 MWh. Its plant use factor is
-', '**Idea used:** plant use factor = energy ÷ (capacity × hours actually run) — see *Load curves and load factors → Plant use factor*.
+', '**Answer: (C) 0.75.**
 
-$60\,000/(20\times4000) = 60\,000/80\,000 = 0.75$.
+### The idea
+Only the hours in which it **ran** count.
 
-**Answer: (C) 0.75.**
+### This question
+$\dfrac{60000}{80000}$. The great trap is (A): divided by 8760 hours: the capacity factor.
+
+```remember
+**Use factor: hours run. Capacity factor: whole year.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 20 MW plant ran for 4000 hours in a year and produced 60 000 MWh. Its plant use factor is'), stem_md = 'A 20 MW plant ran for 4000 hours in a year and produced 60 000 MWh. Its plant use factor is
-', solution_md = '**Idea used:** plant use factor = energy ÷ (capacity × hours actually run) — see *Load curves and load factors → Plant use factor*.
+', solution_md = '**Answer: (C) 0.75.**
 
-$60\,000/(20\times4000) = 60\,000/80\,000 = 0.75$.
+### The idea
+Only the hours in which it **ran** count.
 
-**Answer: (C) 0.75.**
+### This question
+$\dfrac{60000}{80000}$. The great trap is (A): divided by 8760 hours: the capacity factor.
+
+```remember
+**Use factor: hours run. Capacity factor: whole year.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -18281,19 +18501,31 @@ $60\,000/(20\times4000) = 60\,000/80\,000 = 0.75$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A station supplies three feeders with maximum demands of 12, 10 and 8 MW. The diversity factor among the feeders is 1.2. The maximum demand on the station is', 'A station supplies three feeders with maximum demands of 12, 10 and 8 MW. The diversity factor among the feeders is 1.2. The maximum demand on the station is
-', '**Idea used:** station MD = sum of feeder MDs ÷ diversity factor — see *Load curves and load factors* (Example 6).
+', '**Answer: (C) 25 MW.**
 
-$(12+10+8)/1.2 = 30/1.2 = 25$ MW.
+### The idea
+The peaks do not meet: divide the sum.
 
-**Answer: (C) 25 MW.**
+### This question
+$\dfrac{30}{1.2}$. The great trap is (A): multiplied.
+
+```remember
+**The common peak is smaller than the sum.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A station supplies three feeders with maximum demands of 12, 10 and 8 MW. The diversity factor among the feeders is 1.2. The maximum demand on the station is'), stem_md = 'A station supplies three feeders with maximum demands of 12, 10 and 8 MW. The diversity factor among the feeders is 1.2. The maximum demand on the station is
-', solution_md = '**Idea used:** station MD = sum of feeder MDs ÷ diversity factor — see *Load curves and load factors* (Example 6).
+', solution_md = '**Answer: (C) 25 MW.**
 
-$(12+10+8)/1.2 = 30/1.2 = 25$ MW.
+### The idea
+The peaks do not meet: divide the sum.
 
-**Answer: (C) 25 MW.**
+### This question
+$\dfrac{30}{1.2}$. The great trap is (A): multiplied.
+
+```remember
+**The common peak is smaller than the sum.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -18319,19 +18551,31 @@ $(12+10+8)/1.2 = 30/1.2 = 25$ MW.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The main purpose of a superheater in a steam power plant is to', 'The main purpose of a superheater in a steam power plant is to
-', '**Idea used:** the superheater — see *Steam (thermal) power plants → Superheater*.
+', '**Answer: (B) Raise the temperature of steam above its saturation temperature.**
 
-It makes the steam dry and hotter (superheated) at the same pressure. More work per kg and no water drops eroding the turbine blades.
+### The idea
+Wet steam carries drops that hammer the blades. So it is heated again, without water, until really dry.
 
-**Answer: (B) Raise the temperature of steam above its saturation temperature.**
+### This question
+Hotter, same pressure. The great trap is (A): the pump makes the pressure.
+
+```remember
+**Superheater: hotter. Economiser: water. Preheater: air.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The main purpose of a superheater in a steam power plant is to'), stem_md = 'The main purpose of a superheater in a steam power plant is to
-', solution_md = '**Idea used:** the superheater — see *Steam (thermal) power plants → Superheater*.
+', solution_md = '**Answer: (B) Raise the temperature of steam above its saturation temperature.**
 
-It makes the steam dry and hotter (superheated) at the same pressure. More work per kg and no water drops eroding the turbine blades.
+### The idea
+Wet steam carries drops that hammer the blades. So it is heated again, without water, until really dry.
 
-**Answer: (B) Raise the temperature of steam above its saturation temperature.**
+### This question
+Hotter, same pressure. The great trap is (A): the pump makes the pressure.
+
+```remember
+**Superheater: hotter. Economiser: water. Preheater: air.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -18357,19 +18601,31 @@ It makes the steam dry and hotter (superheated) at the same pressure. More work 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The condenser in a steam power plant mainly helps to', 'The condenser in a steam power plant mainly helps to
-', '**Idea used:** the condenser — see *Steam (thermal) power plants → Condenser and cooling tower*.
+', '**Answer: (B) Maintain a low back pressure (vacuum) at the turbine exhaust.**
 
-A vacuum at the exhaust lets the steam expand further, so the turbine gives more work; the pure water is also recovered.
+### The idea
+Steam turned to water shrinks more than a thousand times: a vacuum that pulls the steam through.
 
-**Answer: (B) Maintain a low back pressure (vacuum) at the turbine exhaust.**
+### This question
+Option (B). The great trap is (D).
+
+```remember
+**Condenser: vacuum, and pure water back.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The condenser in a steam power plant mainly helps to'), stem_md = 'The condenser in a steam power plant mainly helps to
-', solution_md = '**Idea used:** the condenser — see *Steam (thermal) power plants → Condenser and cooling tower*.
+', solution_md = '**Answer: (B) Maintain a low back pressure (vacuum) at the turbine exhaust.**
 
-A vacuum at the exhaust lets the steam expand further, so the turbine gives more work; the pure water is also recovered.
+### The idea
+Steam turned to water shrinks more than a thousand times: a vacuum that pulls the steam through.
 
-**Answer: (B) Maintain a low back pressure (vacuum) at the turbine exhaust.**
+### This question
+Option (B). The great trap is (D).
+
+```remember
+**Condenser: vacuum, and pure water back.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -18395,19 +18651,31 @@ A vacuum at the exhaust lets the steam expand further, so the turbine gives more
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a steam power station, the air preheater heats the combustion air using', 'In a steam power station, the air preheater heats the combustion air using
-', '**Idea used:** path of the flue gas — see *Steam (thermal) power plants → Air preheater*.
+', '**Answer: (C) Flue gases leaving the economiser.**
 
-After the economiser, the flue gases still have heat; the air preheater passes it to the air going into the furnace.
+### The idea
+Nothing is wasted: the gases first heat steam, then water, then air.
 
-**Answer: (C) Flue gases leaving the economiser.**
+### This question
+Option (C). The great trap is (A): steam is too dear.
+
+```remember
+**Superheater → economiser → air preheater → filter → chimney.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a steam power station, the air preheater heats the combustion air using'), stem_md = 'In a steam power station, the air preheater heats the combustion air using
-', solution_md = '**Idea used:** path of the flue gas — see *Steam (thermal) power plants → Air preheater*.
+', solution_md = '**Answer: (C) Flue gases leaving the economiser.**
 
-After the economiser, the flue gases still have heat; the air preheater passes it to the air going into the furnace.
+### The idea
+Nothing is wasted: the gases first heat steam, then water, then air.
 
-**Answer: (C) Flue gases leaving the economiser.**
+### This question
+Option (C). The great trap is (A): steam is too dear.
+
+```remember
+**Superheater → economiser → air preheater → filter → chimney.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -18433,19 +18701,31 @@ After the economiser, the flue gases still have heat; the air preheater passes i
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'One kilowatt-hour of energy is equal to about', 'One kilowatt-hour of energy is equal to about
-', '**Idea used:** $1\ \text{kWh} = 3600\ \text{kJ} = 860\ \text{kcal}$ — see *Steam (thermal) power plants → Efficiency, heat rate and coal consumption*.
+', '**Answer: (A) 860 kcal.**
 
-$3600/4.186 \approx 860$ kcal. (3600 is the value in kJ, not kcal.)
+### The idea
+3600 kJ, and 4.186 kJ make one kcal.
 
-**Answer: (A) 860 kcal.**
+### This question
+860. The great trap is (C): kJ.
+
+```remember
+**1 kWh = 3600 kJ = 860 kcal.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'One kilowatt-hour of energy is equal to about'), stem_md = 'One kilowatt-hour of energy is equal to about
-', solution_md = '**Idea used:** $1\ \text{kWh} = 3600\ \text{kJ} = 860\ \text{kcal}$ — see *Steam (thermal) power plants → Efficiency, heat rate and coal consumption*.
+', solution_md = '**Answer: (A) 860 kcal.**
 
-$3600/4.186 \approx 860$ kcal. (3600 is the value in kJ, not kcal.)
+### The idea
+3600 kJ, and 4.186 kJ make one kcal.
 
-**Answer: (A) 860 kcal.**
+### This question
+860. The great trap is (C): kJ.
+
+```remember
+**1 kWh = 3600 kJ = 860 kcal.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -18471,23 +18751,31 @@ $3600/4.186 \approx 860$ kcal. (3600 is the value in kJ, not kcal.)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 20 MW steam station has an overall efficiency of 20 % and uses coal of calorific value 4300 kcal/kg. The coal burnt per hour at full load is', 'A 20 MW steam station has an overall efficiency of 20 % and uses coal of calorific value 4300 kcal/kg. The coal burnt per hour at full load is
-', '**Idea used:** coal per hour $= P\times860/(\eta\times CV)$ — see *Steam (thermal) power plants* (Example 1).
+', '**Answer: (C) 20 tonnes.**
 
-$\dfrac{20\,000\times860}{0.2\times4300} = \dfrac{17\,200\,000}{860} = 20\,000$ kg = 20 t.
+### The idea
+Electricity in heat units, divided by efficiency and by the heat of a kilogram.
 
-**Without a calculator:** $0.2\times4300 = 860$, which cancels the 860 on top: coal $= 20\,000$ kg.
+### This question
+$\dfrac{20\,000\cdot860}{0.2\cdot4300} = 20\,000$ kg. The great trap is (A): times 0.2.
 
-**Answer: (C) 20 tonnes.**
+```remember
+**About 0.5 to 1 kg of coal per unit.** Here 1 ✓.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 20 MW steam station has an overall efficiency of 20 % and uses coal of calorific value 4300 kcal/kg. The coal burnt per hour at full load is'), stem_md = 'A 20 MW steam station has an overall efficiency of 20 % and uses coal of calorific value 4300 kcal/kg. The coal burnt per hour at full load is
-', solution_md = '**Idea used:** coal per hour $= P\times860/(\eta\times CV)$ — see *Steam (thermal) power plants* (Example 1).
+', solution_md = '**Answer: (C) 20 tonnes.**
 
-$\dfrac{20\,000\times860}{0.2\times4300} = \dfrac{17\,200\,000}{860} = 20\,000$ kg = 20 t.
+### The idea
+Electricity in heat units, divided by efficiency and by the heat of a kilogram.
 
-**Without a calculator:** $0.2\times4300 = 860$, which cancels the 860 on top: coal $= 20\,000$ kg.
+### This question
+$\dfrac{20\,000\cdot860}{0.2\cdot4300} = 20\,000$ kg. The great trap is (A): times 0.2.
 
-**Answer: (C) 20 tonnes.**
+```remember
+**About 0.5 to 1 kg of coal per unit.** Here 1 ✓.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -18513,19 +18801,31 @@ $\dfrac{20\,000\times860}{0.2\times4300} = \dfrac{17\,200\,000}{860} = 20\,000$ 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The thermal efficiency of a station is 35 % and its alternator efficiency is 90 %. The overall efficiency is about', 'The thermal efficiency of a station is 35 % and its alternator efficiency is 90 %. The overall efficiency is about
-', '**Idea used:** overall η = thermal η × generator η — see *Steam (thermal) power plants → Efficiency, heat rate and coal consumption*.
+', '**Answer: (A) 31.5 %.**
 
-$0.35\times0.9 = 0.315$ = 31.5 %.
+### The idea
+One after the other: multiply.
 
-**Answer: (A) 31.5 %.**
+### This question
+$0.35\cdot0.9$. The great trap is (B): divided.
+
+```remember
+**The chain is weaker than its weakest link.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The thermal efficiency of a station is 35 % and its alternator efficiency is 90 %. The overall efficiency is about'), stem_md = 'The thermal efficiency of a station is 35 % and its alternator efficiency is 90 %. The overall efficiency is about
-', solution_md = '**Idea used:** overall η = thermal η × generator η — see *Steam (thermal) power plants → Efficiency, heat rate and coal consumption*.
+', solution_md = '**Answer: (A) 31.5 %.**
 
-$0.35\times0.9 = 0.315$ = 31.5 %.
+### The idea
+One after the other: multiply.
 
-**Answer: (A) 31.5 %.**
+### This question
+$0.35\cdot0.9$. The great trap is (B): divided.
+
+```remember
+**The chain is weaker than its weakest link.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -18551,19 +18851,31 @@ $0.35\times0.9 = 0.315$ = 31.5 %.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A supercritical boiler works above the critical pressure of water, which is about', 'A supercritical boiler works above the critical pressure of water, which is about
-', '**Idea used:** critical point of water ≈ 221 bar, 374 °C — see *Steam (thermal) power plants → Supercritical plants*.
+', '**Answer: (C) 221 bar.**
 
-Above it water turns to steam without boiling, so a once-through boiler with no drum is used.
+### The idea
+Above this pressure there is no more boiling: water glides into steam.
 
-**Answer: (C) 221 bar.**
+### This question
+221 bar at 374 °C. The great trap is (A): MPa (22.1).
+
+```remember
+**22.1 MPa = 221 bar.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A supercritical boiler works above the critical pressure of water, which is about'), stem_md = 'A supercritical boiler works above the critical pressure of water, which is about
-', solution_md = '**Idea used:** critical point of water ≈ 221 bar, 374 °C — see *Steam (thermal) power plants → Supercritical plants*.
+', solution_md = '**Answer: (C) 221 bar.**
 
-Above it water turns to steam without boiling, so a once-through boiler with no drum is used.
+### The idea
+Above this pressure there is no more boiling: water glides into steam.
 
-**Answer: (C) 221 bar.**
+### This question
+221 bar at 374 °C. The great trap is (A): MPa (22.1).
+
+```remember
+**22.1 MPa = 221 bar.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -18589,19 +18901,31 @@ Above it water turns to steam without boiling, so a once-through boiler with no 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The induced draught (ID) fan in a thermal power station', 'The induced draught (ID) fan in a thermal power station
-', '**Idea used:** the draught system — see *Steam (thermal) power plants → Draught system and chimney*.
+', '**Answer: (B) Draws the flue gases out of the furnace and sends them to the chimney.**
 
-The forced draught (FD) fan pushes air in; the induced draught (ID) fan pulls the gases out to the chimney.
+### The idea
+FD pushes air in, ID pulls smoke out.
 
-**Answer: (B) Draws the flue gases out of the furnace and sends them to the chimney.**
+### This question
+Option (B). The great trap is (A): FD.
+
+```remember
+**Forced: in. Induced: out.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The induced draught (ID) fan in a thermal power station'), stem_md = 'The induced draught (ID) fan in a thermal power station
-', solution_md = '**Idea used:** the draught system — see *Steam (thermal) power plants → Draught system and chimney*.
+', solution_md = '**Answer: (B) Draws the flue gases out of the furnace and sends them to the chimney.**
 
-The forced draught (FD) fan pushes air in; the induced draught (ID) fan pulls the gases out to the chimney.
+### The idea
+FD pushes air in, ID pulls smoke out.
 
-**Answer: (B) Draws the flue gases out of the furnace and sends them to the chimney.**
+### This question
+Option (B). The great trap is (A): FD.
+
+```remember
+**Forced: in. Induced: out.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -18627,19 +18951,31 @@ The forced draught (FD) fan pushes air in; the induced draught (ID) fan pulls th
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following is NOT a desirable feature of a boiler?', 'Which one of the following is NOT a desirable feature of a boiler?
-', '**Idea used:** requirements of a good boiler — see *Steam (thermal) power plants → Boiler*.
+', '**Answer: (B) Joints placed in the direct flame for easy welding.**
 
-Joints exposed to flames get overheated and weaken. A good boiler has **no** joints exposed to flames.
+### The idea
+A joint is the weakest place: keep it away from the fire.
 
-**Answer: (B) Joints placed in the direct flame for easy welding.**
+### This question
+Asked is what is **not** wanted. The great trap: missing the NOT.
+
+```remember
+**No joints in the flame.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following is NOT a desirable feature of a boiler?'), stem_md = 'Which one of the following is NOT a desirable feature of a boiler?
-', solution_md = '**Idea used:** requirements of a good boiler — see *Steam (thermal) power plants → Boiler*.
+', solution_md = '**Answer: (B) Joints placed in the direct flame for easy welding.**
 
-Joints exposed to flames get overheated and weaken. A good boiler has **no** joints exposed to flames.
+### The idea
+A joint is the weakest place: keep it away from the fire.
 
-**Answer: (B) Joints placed in the direct flame for easy welding.**
+### This question
+Asked is what is **not** wanted. The great trap: missing the NOT.
+
+```remember
+**No joints in the flame.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -18665,23 +19001,31 @@ Joints exposed to flames get overheated and weaken. A good boiler has **no** joi
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A hydro plant has a discharge of 20 m³/s, a head of 100 m and an overall efficiency of 90 %. Its electrical output is about (take $g = 9.81$ m/s²)', 'A hydro plant has a discharge of 20 m³/s, a head of 100 m and an overall efficiency of 90 %. Its electrical output is about (take $g = 9.81$ m/s²)
-', '**Idea used:** $P = 9.81\,Q\,H\,\eta$ kW — see *Hydroelectric power plants → How much power?*
+', '**Answer: (B) 17.7 MW.**
 
-$9.81\times20\times100\times0.9 = 17\,658$ kW ≈ 17.7 MW.
+### The idea
+Weight of the water per second × height × efficiency.
 
-**Without a calculator:** with $g = 10$: $10\times20\times100\times0.9 = 18\,000$ kW; take off 2 %: about 17 600 kW.
+### This question
+About $10\cdot20\cdot100\cdot0.9 = 18\,000$ kW, a little less. The great trap is (C): efficiency forgotten.
 
-**Answer: (B) 17.7 MW.**
+```remember
+**P (kW) = 9.81 Q H η.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A hydro plant has a discharge of 20 m³/s, a head of 100 m and an overall efficiency of 90 %. Its electrical output is about (take $g = 9.81$ m/s²)'), stem_md = 'A hydro plant has a discharge of 20 m³/s, a head of 100 m and an overall efficiency of 90 %. Its electrical output is about (take $g = 9.81$ m/s²)
-', solution_md = '**Idea used:** $P = 9.81\,Q\,H\,\eta$ kW — see *Hydroelectric power plants → How much power?*
+', solution_md = '**Answer: (B) 17.7 MW.**
 
-$9.81\times20\times100\times0.9 = 17\,658$ kW ≈ 17.7 MW.
+### The idea
+Weight of the water per second × height × efficiency.
 
-**Without a calculator:** with $g = 10$: $10\times20\times100\times0.9 = 18\,000$ kW; take off 2 %: about 17 600 kW.
+### This question
+About $10\cdot20\cdot100\cdot0.9 = 18\,000$ kW, a little less. The great trap is (C): efficiency forgotten.
 
-**Answer: (B) 17.7 MW.**
+```remember
+**P (kW) = 9.81 Q H η.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -18707,19 +19051,31 @@ $9.81\times20\times100\times0.9 = 17\,658$ kW ≈ 17.7 MW.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The surge tank in a hydroelectric plant is provided to', 'The surge tank in a hydroelectric plant is provided to
-', '**Idea used:** surge tank — see *Hydroelectric power plants → The parts of a hydro plant*.
+', '**Answer: (B) Protect the penstock from water hammer.**
 
-When the turbine gates close suddenly, the rising water goes up the surge tank instead of building a huge pressure (water hammer) in the penstock.
+### The idea
+A long column of water cannot stop at once. The surge tank gives it room to rise.
 
-**Answer: (B) Protect the penstock from water hammer.**
+### This question
+Option (B). The great trap is (A): the reservoir.
+
+```remember
+**A tap shut quickly makes the pipe knock: the same.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The surge tank in a hydroelectric plant is provided to'), stem_md = 'The surge tank in a hydroelectric plant is provided to
-', solution_md = '**Idea used:** surge tank — see *Hydroelectric power plants → The parts of a hydro plant*.
+', solution_md = '**Answer: (B) Protect the penstock from water hammer.**
 
-When the turbine gates close suddenly, the rising water goes up the surge tank instead of building a huge pressure (water hammer) in the penstock.
+### The idea
+A long column of water cannot stop at once. The surge tank gives it room to rise.
 
-**Answer: (B) Protect the penstock from water hammer.**
+### This question
+Option (B). The great trap is (A): the reservoir.
+
+```remember
+**A tap shut quickly makes the pipe knock: the same.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -18745,19 +19101,31 @@ When the turbine gates close suddenly, the rising water goes up the surge tank i
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A draft tube is used with', 'A draft tube is used with
-', '**Idea used:** draft tube — see *Hydroelectric power plants → The parts of a hydro plant*.
+', '**Answer: (B) Reaction turbines.**
 
-The draft tube connects the outlet of a reaction turbine (Francis, Kaplan) to the tail race, recovering head and kinetic energy. A Pelton wheel discharges freely into the air, so it has no draft tube.
+### The idea
+A widening pipe behind the wheel sucks the water out and wins some more height. It must be full of water.
 
-**Answer: (B) Reaction turbines.**
+### This question
+Francis, Kaplan. The great trap is (A): Pelton turns in open air.
+
+```remember
+**Pelton: no draft tube.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A draft tube is used with'), stem_md = 'A draft tube is used with
-', solution_md = '**Idea used:** draft tube — see *Hydroelectric power plants → The parts of a hydro plant*.
+', solution_md = '**Answer: (B) Reaction turbines.**
 
-The draft tube connects the outlet of a reaction turbine (Francis, Kaplan) to the tail race, recovering head and kinetic energy. A Pelton wheel discharges freely into the air, so it has no draft tube.
+### The idea
+A widening pipe behind the wheel sucks the water out and wins some more height. It must be full of water.
 
-**Answer: (B) Reaction turbines.**
+### This question
+Francis, Kaplan. The great trap is (A): Pelton turns in open air.
+
+```remember
+**Pelton: no draft tube.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -18783,19 +19151,31 @@ The draft tube connects the outlet of a reaction turbine (Francis, Kaplan) to th
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'For a head of about 500 m, the most suitable turbine is', 'For a head of about 500 m, the most suitable turbine is
-', '**Idea used:** turbine vs head — see *Hydroelectric power plants → By the head*.
+', '**Answer: (D) Pelton.**
 
-High head (above about 300 m), small flow → Pelton (impulse) wheel.
+### The idea
+High head: fast jet, little water: spoons on a wheel.
 
-**Answer: (D) Pelton.**
+### This question
+Pelton. The great trap is (C): 30 to 300 m.
+
+```remember
+**High Pelton, medium Francis, low Kaplan.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-032', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For a head of about 500 m, the most suitable turbine is'), stem_md = 'For a head of about 500 m, the most suitable turbine is
-', solution_md = '**Idea used:** turbine vs head — see *Hydroelectric power plants → By the head*.
+', solution_md = '**Answer: (D) Pelton.**
 
-High head (above about 300 m), small flow → Pelton (impulse) wheel.
+### The idea
+High head: fast jet, little water: spoons on a wheel.
 
-**Answer: (D) Pelton.**
+### This question
+Pelton. The great trap is (C): 30 to 300 m.
+
+```remember
+**High Pelton, medium Francis, low Kaplan.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -18821,19 +19201,31 @@ High head (above about 300 m), small flow → Pelton (impulse) wheel.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Francis turbine is generally used for', 'The Francis turbine is generally used for
-', '**Idea used:** turbine vs head — see *Hydroelectric power plants → Francis turbine*.
+', '**Answer: (B) Medium heads.**
 
-Francis is a mixed-flow reaction turbine for medium heads (about 30–300 m).
+### The idea
+In the middle between the two others.
 
-**Answer: (B) Medium heads.**
+### This question
+Option (B). The great trap is (A).
+
+```remember
+**Francis is also the usual one for pumped storage.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Francis turbine is generally used for'), stem_md = 'The Francis turbine is generally used for
-', solution_md = '**Idea used:** turbine vs head — see *Hydroelectric power plants → Francis turbine*.
+', solution_md = '**Answer: (B) Medium heads.**
 
-Francis is a mixed-flow reaction turbine for medium heads (about 30–300 m).
+### The idea
+In the middle between the two others.
 
-**Answer: (B) Medium heads.**
+### This question
+Option (B). The great trap is (A).
+
+```remember
+**Francis is also the usual one for pumped storage.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -18859,19 +19251,31 @@ Francis is a mixed-flow reaction turbine for medium heads (about 30–300 m).
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Among the following, the turbine with the highest specific speed is', 'Among the following, the turbine with the highest specific speed is
-', '**Idea used:** specific speed ranges — see *Hydroelectric power plants → Specific speed*.
+', '**Answer: (D) Kaplan.**
 
-Low head ↔ high specific speed. Kaplan (about 300–1000) > Francis > Pelton.
+### The idea
+Low head, much water: a ship''s propeller, quick for its head.
 
-**Answer: (D) Kaplan.**
+### This question
+Kaplan. The great trap is (A): there the lowest.
+
+```remember
+**Head down, specific speed up.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Among the following, the turbine with the highest specific speed is'), stem_md = 'Among the following, the turbine with the highest specific speed is
-', solution_md = '**Idea used:** specific speed ranges — see *Hydroelectric power plants → Specific speed*.
+', solution_md = '**Answer: (D) Kaplan.**
 
-Low head ↔ high specific speed. Kaplan (about 300–1000) > Francis > Pelton.
+### The idea
+Low head, much water: a ship''s propeller, quick for its head.
 
-**Answer: (D) Kaplan.**
+### This question
+Kaplan. The great trap is (A): there the lowest.
+
+```remember
+**Head down, specific speed up.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -18897,19 +19301,31 @@ Low head ↔ high specific speed. Kaplan (about 300–1000) > Francis > Pelton.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A pumped storage plant is mainly used as a', 'A pumped storage plant is mainly used as a
-', '**Idea used:** pumped storage — see *Hydroelectric power plants → By the storage of water*.
+', '**Answer: (B) Peak load plant.**
 
-It pumps water up with cheap off-peak power and generates during peak hours.
+### The idea
+A battery of water: at night up, in the evening down.
 
-**Answer: (B) Peak load plant.**
+### This question
+Peak. The great trap is (A).
+
+```remember
+**It loses energy (75% back), but gains at the right hour.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A pumped storage plant is mainly used as a'), stem_md = 'A pumped storage plant is mainly used as a
-', solution_md = '**Idea used:** pumped storage — see *Hydroelectric power plants → By the storage of water*.
+', solution_md = '**Answer: (B) Peak load plant.**
 
-It pumps water up with cheap off-peak power and generates during peak hours.
+### The idea
+A battery of water: at night up, in the evening down.
 
-**Answer: (B) Peak load plant.**
+### This question
+Peak. The great trap is (A).
+
+```remember
+**It loses energy (75% back), but gains at the right hour.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -18935,19 +19351,31 @@ It pumps water up with cheap off-peak power and generates during peak hours.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The pipe that carries water from the reservoir (or forebay) down to the turbine is called the', 'The pipe that carries water from the reservoir (or forebay) down to the turbine is called the
-', '**Idea used:** parts of a hydro plant — see *Hydroelectric power plants → The parts of a hydro plant*.
+', '**Answer: (C) Penstock.**
 
-Penstock: reservoir → turbine. Draft tube: turbine → tail race. Spillway: passes flood water over or around the dam.
+### The idea
+The steep pressure pipe.
 
-**Answer: (C) Penstock.**
+### This question
+Penstock. The great trap is (A): behind the turbine.
+
+```remember
+**Reservoir → penstock → turbine → draft tube → tail race.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The pipe that carries water from the reservoir (or forebay) down to the turbine is called the'), stem_md = 'The pipe that carries water from the reservoir (or forebay) down to the turbine is called the
-', solution_md = '**Idea used:** parts of a hydro plant — see *Hydroelectric power plants → The parts of a hydro plant*.
+', solution_md = '**Answer: (C) Penstock.**
 
-Penstock: reservoir → turbine. Draft tube: turbine → tail race. Spillway: passes flood water over or around the dam.
+### The idea
+The steep pressure pipe.
 
-**Answer: (C) Penstock.**
+### This question
+Penstock. The great trap is (A): behind the turbine.
+
+```remember
+**Reservoir → penstock → turbine → draft tube → tail race.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -18973,19 +19401,31 @@ Penstock: reservoir → turbine. Draft tube: turbine → tail race. Spillway: pa
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In an impulse turbine, the water acts on the runner', 'In an impulse turbine, the water acts on the runner
-', '**Idea used:** impulse vs reaction — see *Hydroelectric power plants → Impulse and reaction turbines*.
+', '**Answer: (B) As a free jet at atmospheric pressure.**
 
-All the head is turned into velocity in the nozzle; the jet strikes the buckets in open air.
+### The idea
+The nozzle turns all pressure into speed; the jet strikes the buckets.
 
-**Answer: (B) As a free jet at atmospheric pressure.**
+### This question
+Option (B). The great trap is (D): reaction turbine.
+
+```remember
+**Impulse: speed. Reaction: pressure too.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-037', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In an impulse turbine, the water acts on the runner'), stem_md = 'In an impulse turbine, the water acts on the runner
-', solution_md = '**Idea used:** impulse vs reaction — see *Hydroelectric power plants → Impulse and reaction turbines*.
+', solution_md = '**Answer: (B) As a free jet at atmospheric pressure.**
 
-All the head is turned into velocity in the nozzle; the jet strikes the buckets in open air.
+### The idea
+The nozzle turns all pressure into speed; the jet strikes the buckets.
 
-**Answer: (B) As a free jet at atmospheric pressure.**
+### This question
+Option (B). The great trap is (D): reaction turbine.
+
+```remember
+**Impulse: speed. Reaction: pressure too.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19011,19 +19451,31 @@ All the head is turned into velocity in the nozzle; the jet strikes the buckets 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The firm capacity of a run-of-river hydro plant without pondage is fixed mainly by', 'The firm capacity of a run-of-river hydro plant without pondage is fixed mainly by
-', '**Idea used:** firm capacity — see *Hydroelectric power plants → By the storage of water*.
+', '**Answer: (B) The minimum flow of the river.**
 
-Firm capacity is the power available at all times, so it is set by the driest (minimum) flow.
+### The idea
+Firm: what one can promise, also in the dry season.
 
-**Answer: (B) The minimum flow of the river.**
+### This question
+Option (B). The great trap is (A).
+
+```remember
+**Firm = the worst day.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-038', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The firm capacity of a run-of-river hydro plant without pondage is fixed mainly by'), stem_md = 'The firm capacity of a run-of-river hydro plant without pondage is fixed mainly by
-', solution_md = '**Idea used:** firm capacity — see *Hydroelectric power plants → By the storage of water*.
+', solution_md = '**Answer: (B) The minimum flow of the river.**
 
-Firm capacity is the power available at all times, so it is set by the driest (minimum) flow.
+### The idea
+Firm: what one can promise, also in the dry season.
 
-**Answer: (B) The minimum flow of the river.**
+### This question
+Option (B). The great trap is (A).
+
+```remember
+**Firm = the worst day.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19049,19 +19501,31 @@ Firm capacity is the power available at all times, so it is set by the driest (m
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The function of a moderator in a nuclear reactor is to', 'The function of a moderator in a nuclear reactor is to
-', '**Idea used:** parts of a reactor — see *Nuclear, gas turbine and diesel plants → Parts of a nuclear reactor*.
+', '**Answer: (B) Slow down fast neutrons.**
 
-Moderator slows neutrons (heavy water, graphite, water). Control rods absorb, coolant carries heat, shielding protects.
+### The idea
+Fast neutrons fly past. Slow ones are caught and split the next atom.
 
-**Answer: (B) Slow down fast neutrons.**
+### This question
+Option (B). The great trap is (A): control rods.
+
+```remember
+**Moderator slows, rods swallow, coolant carries.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-039', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The function of a moderator in a nuclear reactor is to'), stem_md = 'The function of a moderator in a nuclear reactor is to
-', solution_md = '**Idea used:** parts of a reactor — see *Nuclear, gas turbine and diesel plants → Parts of a nuclear reactor*.
+', solution_md = '**Answer: (B) Slow down fast neutrons.**
 
-Moderator slows neutrons (heavy water, graphite, water). Control rods absorb, coolant carries heat, shielding protects.
+### The idea
+Fast neutrons fly past. Slow ones are caught and split the next atom.
 
-**Answer: (B) Slow down fast neutrons.**
+### This question
+Option (B). The great trap is (A): control rods.
+
+```remember
+**Moderator slows, rods swallow, coolant carries.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-039', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19087,19 +19551,31 @@ Moderator slows neutrons (heavy water, graphite, water). Control rods absorb, co
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Most nuclear reactors in India are of the PHWR type, which use', 'Most nuclear reactors in India are of the PHWR type, which use
-', '**Idea used:** reactor types — see *Nuclear, gas turbine and diesel plants → Types of reactors*.
+', '**Answer: (B) Natural uranium with heavy water as moderator and coolant.**
 
-Pressurised heavy water reactor: natural uranium fuel, heavy water as moderator and coolant.
+### The idea
+Heavy water swallows hardly any neutrons, so uranium need not be enriched. Good for India.
 
-**Answer: (B) Natural uranium with heavy water as moderator and coolant.**
+### This question
+Option (B). The great trap is (A): Tarapur''s old BWR.
+
+```remember
+**PHWR: Kaiga, Kakrapar, Narora, Rawatbhata.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-040', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Most nuclear reactors in India are of the PHWR type, which use'), stem_md = 'Most nuclear reactors in India are of the PHWR type, which use
-', solution_md = '**Idea used:** reactor types — see *Nuclear, gas turbine and diesel plants → Types of reactors*.
+', solution_md = '**Answer: (B) Natural uranium with heavy water as moderator and coolant.**
 
-Pressurised heavy water reactor: natural uranium fuel, heavy water as moderator and coolant.
+### The idea
+Heavy water swallows hardly any neutrons, so uranium need not be enriched. Good for India.
 
-**Answer: (B) Natural uranium with heavy water as moderator and coolant.**
+### This question
+Option (B). The great trap is (A): Tarapur''s old BWR.
+
+```remember
+**PHWR: Kaiga, Kakrapar, Narora, Rawatbhata.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-040', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19125,19 +19601,31 @@ Pressurised heavy water reactor: natural uranium fuel, heavy water as moderator 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A fast breeder reactor', 'A fast breeder reactor
-', '**Idea used:** FBR — see *Nuclear, gas turbine and diesel plants → Types of reactors*.
+', '**Answer: (C) Has no moderator and uses liquid sodium as coolant.**
 
-It works with fast neutrons, so no moderator; liquid sodium removes the heat.
+### The idea
+"Fast": the neutrons shall stay fast, so nothing may slow them. Water would.
 
-**Answer: (C) Has no moderator and uses liquid sodium as coolant.**
+### This question
+Option (C). The great trap is (A).
+
+```remember
+**Breeds more fuel than it burns: Kalpakkam.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-041', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A fast breeder reactor'), stem_md = 'A fast breeder reactor
-', solution_md = '**Idea used:** FBR — see *Nuclear, gas turbine and diesel plants → Types of reactors*.
+', solution_md = '**Answer: (C) Has no moderator and uses liquid sodium as coolant.**
 
-It works with fast neutrons, so no moderator; liquid sodium removes the heat.
+### The idea
+"Fast": the neutrons shall stay fast, so nothing may slow them. Water would.
 
-**Answer: (C) Has no moderator and uses liquid sodium as coolant.**
+### This question
+Option (C). The great trap is (A).
+
+```remember
+**Breeds more fuel than it burns: Kalpakkam.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-041', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19163,19 +19651,31 @@ It works with fast neutrons, so no moderator; liquid sodium removes the heat.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A gas turbine power plant works on the', 'A gas turbine power plant works on the
-', '**Idea used:** gas turbine — see *Nuclear, gas turbine and diesel plants → Gas turbine power plants*.
+', '**Answer: (B) Brayton (Joule) cycle.**
 
-Compressor → combustion chamber → turbine: the Brayton cycle. Steam plants use the Rankine cycle.
+### The idea
+Press air, burn, let it expand: as a jet engine does.
 
-**Answer: (B) Brayton (Joule) cycle.**
+### This question
+Brayton. The great trap is (A): steam.
+
+```remember
+**Steam Rankine, gas Brayton, petrol Otto.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-042', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A gas turbine power plant works on the'), stem_md = 'A gas turbine power plant works on the
-', solution_md = '**Idea used:** gas turbine — see *Nuclear, gas turbine and diesel plants → Gas turbine power plants*.
+', solution_md = '**Answer: (B) Brayton (Joule) cycle.**
 
-Compressor → combustion chamber → turbine: the Brayton cycle. Steam plants use the Rankine cycle.
+### The idea
+Press air, burn, let it expand: as a jet engine does.
 
-**Answer: (B) Brayton (Joule) cycle.**
+### This question
+Brayton. The great trap is (A): steam.
+
+```remember
+**Steam Rankine, gas Brayton, petrol Otto.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-042', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19201,19 +19701,31 @@ Compressor → combustion chamber → turbine: the Brayton cycle. Steam plants u
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The overall efficiency of a modern combined cycle (gas + steam) plant is about', 'The overall efficiency of a modern combined cycle (gas + steam) plant is about
-', '**Idea used:** combined cycle — see *Nuclear, gas turbine and diesel plants → Gas turbine power plants*.
+', '**Answer: (C) 50–60 %.**
 
-The gas turbine''s hot exhaust makes steam for a second turbine, lifting the efficiency from about 30 % to 50–60 %.
+### The idea
+The hot exhaust still makes steam: fuel used twice.
 
-**Answer: (C) 50–60 %.**
+### This question
+Option (C). The great trap is (B): one alone.
+
+```remember
+**The best of all fuel plants.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-043', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The overall efficiency of a modern combined cycle (gas + steam) plant is about'), stem_md = 'The overall efficiency of a modern combined cycle (gas + steam) plant is about
-', solution_md = '**Idea used:** combined cycle — see *Nuclear, gas turbine and diesel plants → Gas turbine power plants*.
+', solution_md = '**Answer: (C) 50–60 %.**
 
-The gas turbine''s hot exhaust makes steam for a second turbine, lifting the efficiency from about 30 % to 50–60 %.
+### The idea
+The hot exhaust still makes steam: fuel used twice.
 
-**Answer: (C) 50–60 %.**
+### This question
+Option (C). The great trap is (B): one alone.
+
+```remember
+**The best of all fuel plants.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-043', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19239,19 +19751,31 @@ The gas turbine''s hot exhaust makes steam for a second turbine, lifting the eff
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Diesel power plants are mostly used as', 'Diesel power plants are mostly used as
-', '**Idea used:** diesel plants — see *Nuclear, gas turbine and diesel plants → Diesel power plants*.
+', '**Answer: (B) Standby and emergency supply.**
 
-Quick start but costly fuel and small size: standby/emergency supply, small peaks, isolated places.
+### The idea
+Starts in seconds, but the fuel is dear.
 
-**Answer: (B) Standby and emergency supply.**
+### This question
+Option (B). The great trap is (A).
+
+```remember
+**Hospitals, telecom towers.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-044', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Diesel power plants are mostly used as'), stem_md = 'Diesel power plants are mostly used as
-', solution_md = '**Idea used:** diesel plants — see *Nuclear, gas turbine and diesel plants → Diesel power plants*.
+', solution_md = '**Answer: (B) Standby and emergency supply.**
 
-Quick start but costly fuel and small size: standby/emergency supply, small peaks, isolated places.
+### The idea
+Starts in seconds, but the fuel is dear.
 
-**Answer: (B) Standby and emergency supply.**
+### This question
+Option (B). The great trap is (A).
+
+```remember
+**Hospitals, telecom towers.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-044', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19277,19 +19801,31 @@ Quick start but costly fuel and small size: standby/emergency supply, small peak
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Thorium is used in nuclear power as a', 'Thorium is used in nuclear power as a
-', '**Idea used:** fuel materials — see *Nuclear, gas turbine and diesel plants → Parts of a nuclear reactor*.
+', '**Answer: (C) Fertile material that is converted into fissile U-233.**
 
-Thorium-232 absorbs a neutron and becomes U-233, which is fissile. That is the basis of the third stage of India''s programme.
+### The idea
+Thorium does not burn itself; with a neutron it turns into something that does.
 
-**Answer: (C) Fertile material that is converted into fissile U-233.**
+### This question
+Option (C). The great trap is (A).
+
+```remember
+**Fertile: Th-232, U-238. Fissile: U-233, U-235, Pu-239.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-045', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Thorium is used in nuclear power as a'), stem_md = 'Thorium is used in nuclear power as a
-', solution_md = '**Idea used:** fuel materials — see *Nuclear, gas turbine and diesel plants → Parts of a nuclear reactor*.
+', solution_md = '**Answer: (C) Fertile material that is converted into fissile U-233.**
 
-Thorium-232 absorbs a neutron and becomes U-233, which is fissile. That is the basis of the third stage of India''s programme.
+### The idea
+Thorium does not burn itself; with a neutron it turns into something that does.
 
-**Answer: (C) Fertile material that is converted into fissile U-233.**
+### This question
+Option (C). The great trap is (A).
+
+```remember
+**Fertile: Th-232, U-238. Fissile: U-233, U-235, Pu-239.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-045', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19315,19 +19851,31 @@ Thorium-232 absorbs a neutron and becomes U-233, which is fissile. That is the b
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A peak load plant should preferably have', 'A peak load plant should preferably have
-', '**Idea used:** peak plant needs — see *Base load and peak load plants → What a peak load plant needs*.
+', '**Answer: (B) Low capital cost and quick starting.**
 
-It runs only a few hours, so its capital cost must be low and it must start fast; a high running cost is acceptable.
+### The idea
+Like a taxi for rare trips: better than buying a dear car.
 
-**Answer: (B) Low capital cost and quick starting.**
+### This question
+Option (B). The great trap is (A): base plant.
+
+```remember
+**Base: cheap to run. Peak: cheap to build.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-046', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A peak load plant should preferably have'), stem_md = 'A peak load plant should preferably have
-', solution_md = '**Idea used:** peak plant needs — see *Base load and peak load plants → What a peak load plant needs*.
+', solution_md = '**Answer: (B) Low capital cost and quick starting.**
 
-It runs only a few hours, so its capital cost must be low and it must start fast; a high running cost is acceptable.
+### The idea
+Like a taxi for rare trips: better than buying a dear car.
 
-**Answer: (B) Low capital cost and quick starting.**
+### This question
+Option (B). The great trap is (A): base plant.
+
+```remember
+**Base: cheap to run. Peak: cheap to build.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-046', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19353,19 +19901,31 @@ It runs only a few hours, so its capital cost must be low and it must start fast
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Generating capacity that is already running and synchronised, ready to take extra load at once, is called', 'Generating capacity that is already running and synchronised, ready to take extra load at once, is called
-', '**Idea used:** reserves — see *Base load and peak load plants → Reserves*.
+', '**Answer: (C) Spinning reserve.**
 
-Spinning reserve = running, synchronised, partly loaded units.
+### The idea
+It is turning along already: just open the steam valve.
 
-**Answer: (C) Spinning reserve.**
+### This question
+Spinning. The great trap is (B): boiler warm, but not on the grid.
+
+```remember
+**Cold: off. Hot: boiler warm. Spinning: on the grid.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-047', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Generating capacity that is already running and synchronised, ready to take extra load at once, is called'), stem_md = 'Generating capacity that is already running and synchronised, ready to take extra load at once, is called
-', solution_md = '**Idea used:** reserves — see *Base load and peak load plants → Reserves*.
+', solution_md = '**Answer: (C) Spinning reserve.**
 
-Spinning reserve = running, synchronised, partly loaded units.
+### The idea
+It is turning along already: just open the steam valve.
 
-**Answer: (C) Spinning reserve.**
+### This question
+Spinning. The great trap is (B): boiler warm, but not on the grid.
+
+```remember
+**Cold: off. Hot: boiler warm. Spinning: on the grid.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-047', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19391,19 +19951,31 @@ Spinning reserve = running, synchronised, partly loaded units.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The most important requirement of a base load plant is', 'The most important requirement of a base load plant is
-', '**Idea used:** base plant needs — see *Base load and peak load plants → What a base load plant needs*.
+', '**Answer: (A) Low running (fuel) cost.**
 
-It produces energy all day at a high load factor, so its fuel cost per unit must be low; a high capital cost is spread over many units.
+### The idea
+It runs all day: each paisa per unit counts.
 
-**Answer: (A) Low running (fuel) cost.**
+### This question
+Option (A). The great trap is (C): peak plant.
+
+```remember
+**Many units carry the high building cost easily.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-048', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The most important requirement of a base load plant is'), stem_md = 'The most important requirement of a base load plant is
-', solution_md = '**Idea used:** base plant needs — see *Base load and peak load plants → What a base load plant needs*.
+', solution_md = '**Answer: (A) Low running (fuel) cost.**
 
-It produces energy all day at a high load factor, so its fuel cost per unit must be low; a high capital cost is spread over many units.
+### The idea
+It runs all day: each paisa per unit counts.
 
-**Answer: (A) Low running (fuel) cost.**
+### This question
+Option (A). The great trap is (C): peak plant.
+
+```remember
+**Many units carry the high building cost easily.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-048', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19429,19 +20001,31 @@ It produces energy all day at a high load factor, so its fuel cost per unit must
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If the wind speed is doubled, the power available in the wind becomes', 'If the wind speed is doubled, the power available in the wind becomes
-', '**Idea used:** $P = \tfrac12\rho AV^3$ — see *Solar, wind and other renewables → Power in the wind*.
+', '**Answer: (C) 8 times.**
 
-$2^3 = 8$.
+### The idea
+Twice the speed: twice as much air, and each kilogram with four times the energy.
 
-**Answer: (C) 8 times.**
+### This question
+$2\cdot4 = 8$. The great trap is (B): only the energy.
+
+```remember
+**P ∝ V³.** So the windy place matters most.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-049', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the wind speed is doubled, the power available in the wind becomes'), stem_md = 'If the wind speed is doubled, the power available in the wind becomes
-', solution_md = '**Idea used:** $P = \tfrac12\rho AV^3$ — see *Solar, wind and other renewables → Power in the wind*.
+', solution_md = '**Answer: (C) 8 times.**
 
-$2^3 = 8$.
+### The idea
+Twice the speed: twice as much air, and each kilogram with four times the energy.
 
-**Answer: (C) 8 times.**
+### This question
+$2\cdot4 = 8$. The great trap is (B): only the energy.
+
+```remember
+**P ∝ V³.** So the windy place matters most.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-049', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19467,19 +20051,31 @@ $2^3 = 8$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If the rotor diameter of a wind turbine is doubled (same wind speed), the power available becomes', 'If the rotor diameter of a wind turbine is doubled (same wind speed), the power available becomes
-', '**Idea used:** $P\propto A\propto D^2$ — see *Solar, wind and other renewables → Power in the wind*.
+', '**Answer: (B) 4 times.**
 
-$2^2 = 4$.
+### The idea
+The swept circle grows with D².
 
-**Answer: (B) 4 times.**
+### This question
+4. The great trap is (C): cube of the speed.
+
+```remember
+**D², V³.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-050', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the rotor diameter of a wind turbine is doubled (same wind speed), the power available becomes'), stem_md = 'If the rotor diameter of a wind turbine is doubled (same wind speed), the power available becomes
-', solution_md = '**Idea used:** $P\propto A\propto D^2$ — see *Solar, wind and other renewables → Power in the wind*.
+', solution_md = '**Answer: (B) 4 times.**
 
-$2^2 = 4$.
+### The idea
+The swept circle grows with D².
 
-**Answer: (B) 4 times.**
+### This question
+4. The great trap is (C): cube of the speed.
+
+```remember
+**D², V³.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-050', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19505,15 +20101,31 @@ $2^2 = 4$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The maximum fraction of the wind''s power that any wind turbine can extract (Betz limit) is about', 'The maximum fraction of the wind''s power that any wind turbine can extract (Betz limit) is about
-', '**Idea used:** Betz limit $16/27$ — see *Solar, wind and other renewables → Betz limit*.
+', '**Answer: (C) 59.3 %.**
 
-**Answer: (C) 59.3 %.**
+### The idea
+If all the energy were taken, the air would stand still behind the wheel and block it. So some must blow on.
+
+### This question
+$\tfrac{16}{27}$. The great trap is (B).
+
+```remember
+**Betz: 16/27. Real: 35 to 45%.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-051', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The maximum fraction of the wind''s power that any wind turbine can extract (Betz limit) is about'), stem_md = 'The maximum fraction of the wind''s power that any wind turbine can extract (Betz limit) is about
-', solution_md = '**Idea used:** Betz limit $16/27$ — see *Solar, wind and other renewables → Betz limit*.
+', solution_md = '**Answer: (C) 59.3 %.**
 
-**Answer: (C) 59.3 %.**
+### The idea
+If all the energy were taken, the air would stand still behind the wheel and block it. So some must blow on.
+
+### This question
+$\tfrac{16}{27}$. The great trap is (B).
+
+```remember
+**Betz: 16/27. Real: 35 to 45%.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-051', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19539,19 +20151,31 @@ $2^2 = 4$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Wind at 10 m/s flows through a rotor of swept area 50 m². Taking air density as 1.2 kg/m³, the power in the wind is', 'Wind at 10 m/s flows through a rotor of swept area 50 m². Taking air density as 1.2 kg/m³, the power in the wind is
-', '**Idea used:** $P = \tfrac12\rho AV^3$ — see *Solar, wind and other renewables* (Example 2).
+', '**Answer: (B) 30 kW.**
 
-$0.5\times1.2\times50\times10^3 = 0.6\times50\times1000 = 30\,000$ W = 30 kW.
+### The idea
+½ · density · area · speed cubed.
 
-**Answer: (B) 30 kW.**
+### This question
+$0.6\cdot50\cdot1000$. The great trap is (C): no half.
+
+```remember
+**½ρAV³.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-052', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Wind at 10 m/s flows through a rotor of swept area 50 m². Taking air density as 1.2 kg/m³, the power in the wind is'), stem_md = 'Wind at 10 m/s flows through a rotor of swept area 50 m². Taking air density as 1.2 kg/m³, the power in the wind is
-', solution_md = '**Idea used:** $P = \tfrac12\rho AV^3$ — see *Solar, wind and other renewables* (Example 2).
+', solution_md = '**Answer: (B) 30 kW.**
 
-$0.5\times1.2\times50\times10^3 = 0.6\times50\times1000 = 30\,000$ W = 30 kW.
+### The idea
+½ · density · area · speed cubed.
 
-**Answer: (B) 30 kW.**
+### This question
+$0.6\cdot50\cdot1000$. The great trap is (C): no half.
+
+```remember
+**½ρAV³.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-052', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19577,19 +20201,31 @@ $0.5\times1.2\times50\times10^3 = 0.6\times50\times1000 = 30\,000$ W = 30 kW.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The open-circuit voltage of a single silicon solar cell is about', 'The open-circuit voltage of a single silicon solar cell is about
-', '**Idea used:** key numbers of a cell — see *Solar, wind and other renewables → The I-V curve and the key numbers*.
+', '**Answer: (B) 0.6 V.**
 
-About 0.5–0.6 V per silicon cell; that is why modules put 36–72 cells in series.
+### The idea
+A solar cell is a silicon diode: so about a diode''s voltage.
 
-**Answer: (B) 0.6 V.**
+### This question
+0.6 V. The great trap is (C): a torch cell.
+
+```remember
+**36 cells for a 12 V battery.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-053', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The open-circuit voltage of a single silicon solar cell is about'), stem_md = 'The open-circuit voltage of a single silicon solar cell is about
-', solution_md = '**Idea used:** key numbers of a cell — see *Solar, wind and other renewables → The I-V curve and the key numbers*.
+', solution_md = '**Answer: (B) 0.6 V.**
 
-About 0.5–0.6 V per silicon cell; that is why modules put 36–72 cells in series.
+### The idea
+A solar cell is a silicon diode: so about a diode''s voltage.
 
-**Answer: (B) 0.6 V.**
+### This question
+0.6 V. The great trap is (C): a torch cell.
+
+```remember
+**36 cells for a 12 V battery.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-053', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19615,19 +20251,31 @@ About 0.5–0.6 V per silicon cell; that is why modules put 36–72 cells in ser
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A solar module has 60 cells in series, each with an open-circuit voltage of 0.5 V and a short-circuit current of 8 A. The module''s open-circuit voltage and...', 'A solar module has 60 cells in series, each with an open-circuit voltage of 0.5 V and a short-circuit current of 8 A. The module''s open-circuit voltage and short-circuit current are
-', '**Idea used:** series cells add voltage, carry the same current — see *Solar, wind and other renewables → Cells in series and parallel*.
+', '**Answer: (A) 30 V and 8 A.**
 
-$V_{oc} = 60\times0.5 = 30$ V; $I_{sc} = 8$ A.
+### The idea
+In series: volts add, the current is the same.
 
-**Answer: (A) 30 V and 8 A.**
+### This question
+$60\cdot0.5$; 8. The great trap is (C): both added.
+
+```remember
+**Series V, parallel I.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-054', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A solar module has 60 cells in series, each with an open-circuit voltage of 0.5 V and a short-circuit current of 8 A. The module''s open-circuit voltage and...'), stem_md = 'A solar module has 60 cells in series, each with an open-circuit voltage of 0.5 V and a short-circuit current of 8 A. The module''s open-circuit voltage and short-circuit current are
-', solution_md = '**Idea used:** series cells add voltage, carry the same current — see *Solar, wind and other renewables → Cells in series and parallel*.
+', solution_md = '**Answer: (A) 30 V and 8 A.**
 
-$V_{oc} = 60\times0.5 = 30$ V; $I_{sc} = 8$ A.
+### The idea
+In series: volts add, the current is the same.
 
-**Answer: (A) 30 V and 8 A.**
+### This question
+$60\cdot0.5$; 8. The great trap is (C): both added.
+
+```remember
+**Series V, parallel I.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-054', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19653,19 +20301,31 @@ $V_{oc} = 60\times0.5 = 30$ V; $I_{sc} = 8$ A.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A PV module has $V{oc} = 20$ V and $I{sc} = 5$ A. Its maximum power is 80 W. The fill factor is', 'A PV module has $V_{oc} = 20$ V and $I_{sc} = 5$ A. Its maximum power is 80 W. The fill factor is
-', '**Idea used:** $FF = P_{max}/(V_{oc}I_{sc})$ — see *Solar, wind and other renewables → The I-V curve and the key numbers*.
+', '**Answer: (C) 0.8.**
 
-$80/(20\times5) = 80/100 = 0.8$. (A fill factor can never exceed 1.)
+### The idea
+Real power against the full rectangle.
 
-**Answer: (C) 0.8.**
+### This question
+$\dfrac{80}{100}$. The great trap is (D): upside down.
+
+```remember
+**Good cells: 0.7 to 0.8.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-055', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A PV module has $V{oc} = 20$ V and $I{sc} = 5$ A. Its maximum power is 80 W. The fill factor is'), stem_md = 'A PV module has $V_{oc} = 20$ V and $I_{sc} = 5$ A. Its maximum power is 80 W. The fill factor is
-', solution_md = '**Idea used:** $FF = P_{max}/(V_{oc}I_{sc})$ — see *Solar, wind and other renewables → The I-V curve and the key numbers*.
+', solution_md = '**Answer: (C) 0.8.**
 
-$80/(20\times5) = 80/100 = 0.8$. (A fill factor can never exceed 1.)
+### The idea
+Real power against the full rectangle.
 
-**Answer: (C) 0.8.**
+### This question
+$\dfrac{80}{100}$. The great trap is (D): upside down.
+
+```remember
+**Good cells: 0.7 to 0.8.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-055', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19691,19 +20351,31 @@ $80/(20\times5) = 80/100 = 0.8$. (A fill factor can never exceed 1.)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The purpose of MPPT in a solar PV system is to', 'The purpose of MPPT in a solar PV system is to
-', '**Idea used:** maximum power point — see *Solar, wind and other renewables → The I-V curve and the key numbers*.
+', '**Answer: (B) Keep the panel working at its maximum power point.**
 
-The MPPT controller adjusts the operating voltage so that $V\times I$ stays at its peak as light and temperature change.
+### The idea
+As with the gears of a cycle: find the one that gives most.
 
-**Answer: (B) Keep the panel working at its maximum power point.**
+### This question
+Option (B). The great trap is (A): that turns the panel.
+
+```remember
+**MPPT: electronics. Tracker: motor.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-056', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The purpose of MPPT in a solar PV system is to'), stem_md = 'The purpose of MPPT in a solar PV system is to
-', solution_md = '**Idea used:** maximum power point — see *Solar, wind and other renewables → The I-V curve and the key numbers*.
+', solution_md = '**Answer: (B) Keep the panel working at its maximum power point.**
 
-The MPPT controller adjusts the operating voltage so that $V\times I$ stays at its peak as light and temperature change.
+### The idea
+As with the gears of a cycle: find the one that gives most.
 
-**Answer: (B) Keep the panel working at its maximum power point.**
+### This question
+Option (B). The great trap is (A): that turns the panel.
+
+```remember
+**MPPT: electronics. Tracker: motor.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-056', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19729,19 +20401,31 @@ The MPPT controller adjusts the operating voltage so that $V\times I$ stays at i
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following renewable sources can be predicted exactly, years in advance?', 'Which one of the following renewable sources can be predicted exactly, years in advance?
-', '**Idea used:** reliability of renewable sources — see *Solar, wind and other renewables → Reliability of renewable sources*.
+', '**Answer: (C) Tidal.**
 
-Tides follow the moon''s motion, so tide tables can be made years ahead. Wind and cloud cover cannot.
+### The idea
+The moon keeps its timetable.
 
-**Answer: (C) Tidal.**
+### This question
+Tidal. The great trap is (B): clouds.
+
+```remember
+**Two highs a day.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-057', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following renewable sources can be predicted exactly, years in advance?'), stem_md = 'Which one of the following renewable sources can be predicted exactly, years in advance?
-', solution_md = '**Idea used:** reliability of renewable sources — see *Solar, wind and other renewables → Reliability of renewable sources*.
+', solution_md = '**Answer: (C) Tidal.**
 
-Tides follow the moon''s motion, so tide tables can be made years ahead. Wind and cloud cover cannot.
+### The idea
+The moon keeps its timetable.
 
-**Answer: (C) Tidal.**
+### This question
+Tidal. The great trap is (B): clouds.
+
+```remember
+**Two highs a day.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-057', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19767,19 +20451,31 @@ Tides follow the moon''s motion, so tide tables can be made years ahead. Wind an
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A plant costs ₹60 crore, has a useful life of 30 years and a salvage value of ₹6 crore. The annual depreciation by the straight-line method is', 'A plant costs ₹60 crore, has a useful life of 30 years and a salvage value of ₹6 crore. The annual depreciation by the straight-line method is
-', '**Idea used:** straight-line depreciation — see *Cost of generation and tariffs → Depreciation*.
+', '**Answer: (B) ₹1.8 crore.**
 
-$(60 - 6)/30 = 54/30 = 1.8$ crore per year.
+### The idea
+What it loses in value, spread evenly over its years.
 
-**Answer: (B) ₹1.8 crore.**
+### This question
+$\dfrac{54}{30}$. The great trap is (A): scrap value forgotten.
+
+```remember
+**(Price − scrap) ÷ life.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-058', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A plant costs ₹60 crore, has a useful life of 30 years and a salvage value of ₹6 crore. The annual depreciation by the straight-line method is'), stem_md = 'A plant costs ₹60 crore, has a useful life of 30 years and a salvage value of ₹6 crore. The annual depreciation by the straight-line method is
-', solution_md = '**Idea used:** straight-line depreciation — see *Cost of generation and tariffs → Depreciation*.
+', solution_md = '**Answer: (B) ₹1.8 crore.**
 
-$(60 - 6)/30 = 54/30 = 1.8$ crore per year.
+### The idea
+What it loses in value, spread evenly over its years.
 
-**Answer: (B) ₹1.8 crore.**
+### This question
+$\dfrac{54}{30}$. The great trap is (A): scrap value forgotten.
+
+```remember
+**(Price − scrap) ÷ life.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-058', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19805,19 +20501,31 @@ $(60 - 6)/30 = 54/30 = 1.8$ crore per year.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A consumer is charged ₹300 per kW of maximum demand per month plus ₹4 per kWh. In a month the maximum demand is 20 kW and the energy used is 3000 kWh. The...', 'A consumer is charged ₹300 per kW of maximum demand per month plus ₹4 per kWh. In a month the maximum demand is 20 kW and the energy used is 3000 kWh. The bill is
-', '**Idea used:** two-part tariff — see *Cost of generation and tariffs* (Example 3).
+', '**Answer: (B) ₹18 000.**
 
-$300\times20 + 4\times3000 = 6000 + 12\,000 = ₹18\,000$.
+### The idea
+One part for the size, one for the units.
 
-**Answer: (B) ₹18 000.**
+### This question
+$6000+12\,000$. The great trap is (A): only the units.
+
+```remember
+**a·kW + b·kWh.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-059', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A consumer is charged ₹300 per kW of maximum demand per month plus ₹4 per kWh. In a month the maximum demand is 20 kW and the energy used is 3000 kWh. The...'), stem_md = 'A consumer is charged ₹300 per kW of maximum demand per month plus ₹4 per kWh. In a month the maximum demand is 20 kW and the energy used is 3000 kWh. The bill is
-', solution_md = '**Idea used:** two-part tariff — see *Cost of generation and tariffs* (Example 3).
+', solution_md = '**Answer: (B) ₹18 000.**
 
-$300\times20 + 4\times3000 = 6000 + 12\,000 = ₹18\,000$.
+### The idea
+One part for the size, one for the units.
 
-**Answer: (B) ₹18 000.**
+### This question
+$6000+12\,000$. The great trap is (A): only the units.
+
+```remember
+**a·kW + b·kWh.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-059', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19843,19 +20551,31 @@ $300\times20 + 4\times3000 = 6000 + 12\,000 = ₹18\,000$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A load of 90 kW is charged for maximum demand in kVA. If its power factor is raised from 0.75 to 0.9, its kVA demand falls from', 'A load of 90 kW is charged for maximum demand in kVA. If its power factor is raised from 0.75 to 0.9, its kVA demand falls from
-', '**Idea used:** kVA = kW ÷ pf; power factor tariff — see *Cost of generation and tariffs* (Example 4).
+', '**Answer: (A) 120 kVA to 100 kVA.**
 
-$90/0.75 = 120$ kVA; $90/0.9 = 100$ kVA.
+### The idea
+kVA = kW over power factor.
 
-**Answer: (A) 120 kVA to 100 kVA.**
+### This question
+$\dfrac{90}{0.75}$, $\dfrac{90}{0.9}$. The great trap is (B): multiplied.
+
+```remember
+**kVA is never less than kW.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-060', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A load of 90 kW is charged for maximum demand in kVA. If its power factor is raised from 0.75 to 0.9, its kVA demand falls from'), stem_md = 'A load of 90 kW is charged for maximum demand in kVA. If its power factor is raised from 0.75 to 0.9, its kVA demand falls from
-', solution_md = '**Idea used:** kVA = kW ÷ pf; power factor tariff — see *Cost of generation and tariffs* (Example 4).
+', solution_md = '**Answer: (A) 120 kVA to 100 kVA.**
 
-$90/0.75 = 120$ kVA; $90/0.9 = 100$ kVA.
+### The idea
+kVA = kW over power factor.
 
-**Answer: (A) 120 kVA to 100 kVA.**
+### This question
+$\dfrac{90}{0.75}$, $\dfrac{90}{0.9}$. The great trap is (B): multiplied.
+
+```remember
+**kVA is never less than kW.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-060', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19881,19 +20601,31 @@ $90/0.75 = 120$ kVA; $90/0.9 = 100$ kVA.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The fixed cost per kWh of a station is ₹1.50 when it runs at a load factor of 0.4. If the load factor rises to 0.6 (same maximum demand), the fixed cost per...', 'The fixed cost per kWh of a station is ₹1.50 when it runs at a load factor of 0.4. If the load factor rises to 0.6 (same maximum demand), the fixed cost per kWh becomes
-', '**Idea used:** fixed cost per unit $\propto 1/LF$ — see *Cost of generation and tariffs → Cost per unit and the load factor*.
+', '**Answer: (C) ₹1.00.**
 
-$1.50\times\dfrac{0.4}{0.6} = 1.50\times\dfrac23 = ₹1.00$.
+### The idea
+The same fixed cost shared by more units.
 
-**Answer: (C) ₹1.00.**
+### This question
+$1.5\cdot\dfrac{0.4}{0.6}$. The great trap is (A): turned round.
+
+```remember
+**Load factor up, unit price down.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-061', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The fixed cost per kWh of a station is ₹1.50 when it runs at a load factor of 0.4. If the load factor rises to 0.6 (same maximum demand), the fixed cost per...'), stem_md = 'The fixed cost per kWh of a station is ₹1.50 when it runs at a load factor of 0.4. If the load factor rises to 0.6 (same maximum demand), the fixed cost per kWh becomes
-', solution_md = '**Idea used:** fixed cost per unit $\propto 1/LF$ — see *Cost of generation and tariffs → Cost per unit and the load factor*.
+', solution_md = '**Answer: (C) ₹1.00.**
 
-$1.50\times\dfrac{0.4}{0.6} = 1.50\times\dfrac23 = ₹1.00$.
+### The idea
+The same fixed cost shared by more units.
 
-**Answer: (C) ₹1.00.**
+### This question
+$1.5\cdot\dfrac{0.4}{0.6}$. The great trap is (A): turned round.
+
+```remember
+**Load factor up, unit price down.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-061', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19919,19 +20651,31 @@ $1.50\times\dfrac{0.4}{0.6} = 1.50\times\dfrac23 = ₹1.00$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following is a running (operating) cost of a power station?', 'Which one of the following is a running (operating) cost of a power station?
-', '**Idea used:** fixed vs running costs — see *Cost of generation and tariffs → The costs of a power station*.
+', '**Answer: (C) Cost of fuel.**
 
-Fuel cost depends on the energy generated. Interest, depreciation and insurance are fixed costs.
+### The idea
+What stops when the plant stops?
 
-**Answer: (C) Cost of fuel.**
+### This question
+Fuel. The great traps: the others run on even at standstill.
+
+```remember
+**Fixed: interest, depreciation, insurance, salaries.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-062', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following is a running (operating) cost of a power station?'), stem_md = 'Which one of the following is a running (operating) cost of a power station?
-', solution_md = '**Idea used:** fixed vs running costs — see *Cost of generation and tariffs → The costs of a power station*.
+', solution_md = '**Answer: (C) Cost of fuel.**
 
-Fuel cost depends on the energy generated. Interest, depreciation and insurance are fixed costs.
+### The idea
+What stops when the plant stops?
 
-**Answer: (C) Cost of fuel.**
+### This question
+Fuel. The great traps: the others run on even at standstill.
+
+```remember
+**Fixed: interest, depreciation, insurance, salaries.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-062', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19957,19 +20701,31 @@ Fuel cost depends on the energy generated. Interest, depreciation and insurance 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A time-of-day (ToD) tariff mainly aims to', 'A time-of-day (ToD) tariff mainly aims to
-', '**Idea used:** tariffs — see *Cost of generation and tariffs → Types of tariff*.
+', '**Answer: (B) Shift consumption away from peak hours and improve the load factor.**
 
-Higher rates in peak hours and lower rates off-peak move flexible loads to off-peak hours.
+### The idea
+Cheap at night, dear in the evening: people wash at night.
 
-**Answer: (B) Shift consumption away from peak hours and improve the load factor.**
+### This question
+Option (B). The great trap is (C): kVA tariff.
+
+```remember
+**ToD flattens the curve.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-063', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A time-of-day (ToD) tariff mainly aims to'), stem_md = 'A time-of-day (ToD) tariff mainly aims to
-', solution_md = '**Idea used:** tariffs — see *Cost of generation and tariffs → Types of tariff*.
+', solution_md = '**Answer: (B) Shift consumption away from peak hours and improve the load factor.**
 
-Higher rates in peak hours and lower rates off-peak move flexible loads to off-peak hours.
+### The idea
+Cheap at night, dear in the evening: people wash at night.
 
-**Answer: (B) Shift consumption away from peak hours and improve the load factor.**
+### This question
+Option (B). The great trap is (C): kVA tariff.
+
+```remember
+**ToD flattens the curve.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-063', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19995,15 +20751,31 @@ Higher rates in peak hours and lower rates off-peak move flexible loads to off-p
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A tariff in which the first fixed number of units is charged at one rate and the next units at a different rate is a', 'A tariff in which the first fixed number of units is charged at one rate and the next units at a different rate is a
-', '**Idea used:** tariff types — see *Cost of generation and tariffs → Types of tariff*.
+', '**Answer: (B) Block-rate tariff.**
 
-**Answer: (B) Block-rate tariff.**
+### The idea
+Units in blocks, each with its price: like the usual home bill.
+
+### This question
+Block. The great trap is (C): fixed + units.
+
+```remember
+**First 100 units, next 100 …**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-064', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A tariff in which the first fixed number of units is charged at one rate and the next units at a different rate is a'), stem_md = 'A tariff in which the first fixed number of units is charged at one rate and the next units at a different rate is a
-', solution_md = '**Idea used:** tariff types — see *Cost of generation and tariffs → Types of tariff*.
+', solution_md = '**Answer: (B) Block-rate tariff.**
 
-**Answer: (B) Block-rate tariff.**
+### The idea
+Units in blocks, each with its price: like the usual home bill.
+
+### This question
+Block. The great trap is (C): fixed + units.
+
+```remember
+**First 100 units, next 100 …**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-064', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20029,19 +20801,31 @@ Higher rates in peak hours and lower rates off-peak move flexible loads to off-p
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The voltage of a transmission line is raised from 200 kV to 400 kV while the power, power factor and line are unchanged. The percentage line loss (loss as a...', 'The voltage of a transmission line is raised from 200 kV to 400 kV while the power, power factor and line are unchanged. The percentage line loss (loss as a fraction of power sent)
-', '**Idea used:** loss $\propto 1/V^2$ for the same power — see *The power system and the grid → Why do we transmit at high voltage?*
+', '**Answer: (A) Becomes one quarter.**
 
-The power is the same, so the fraction lost also falls in the ratio $(200/400)^2 = 1/4$.
+### The idea
+Loss falls with V²; the power sent is unchanged. So the percentage falls just as much.
 
-**Answer: (A) Becomes one quarter.**
+### This question
+$\tfrac14$. The great trap is (B).
+
+```remember
+**% loss ∝ P/V².**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The voltage of a transmission line is raised from 200 kV to 400 kV while the power, power factor and line are unchanged. The percentage line loss (loss as a...'), stem_md = 'The voltage of a transmission line is raised from 200 kV to 400 kV while the power, power factor and line are unchanged. The percentage line loss (loss as a fraction of power sent)
-', solution_md = '**Idea used:** loss $\propto 1/V^2$ for the same power — see *The power system and the grid → Why do we transmit at high voltage?*
+', solution_md = '**Answer: (A) Becomes one quarter.**
 
-The power is the same, so the fraction lost also falls in the ratio $(200/400)^2 = 1/4$.
+### The idea
+Loss falls with V²; the power sent is unchanged. So the percentage falls just as much.
 
-**Answer: (A) Becomes one quarter.**
+### This question
+$\tfrac14$. The great trap is (B).
+
+```remember
+**% loss ∝ P/V².**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20067,19 +20851,31 @@ The power is the same, so the fraction lost also falls in the ratio $(200/400)^2
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following is a standard extra-high transmission voltage in India?', 'Which one of the following is a standard extra-high transmission voltage in India?
-', '**Idea used:** voltage levels — see *The power system and the grid → Voltage levels used in India*.
+', '**Answer: (C) 400 kV.**
 
-765, 400 and 220 kV are transmission voltages; 33 kV is sub-transmission/distribution; 11 kV and 415 V are distribution.
+### The idea
+India''s ladder: 415 V, 11, 33, 66/132, 220, 400, 765 kV.
 
-**Answer: (C) 400 kV.**
+### This question
+400. The great trap is (A): between the towns.
+
+```remember
+**EHV: 220 and above. UHV: 765 and more.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-q-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following is a standard extra-high transmission voltage in India?'), stem_md = 'Which one of the following is a standard extra-high transmission voltage in India?
-', solution_md = '**Idea used:** voltage levels — see *The power system and the grid → Voltage levels used in India*.
+', solution_md = '**Answer: (C) 400 kV.**
 
-765, 400 and 220 kV are transmission voltages; 33 kV is sub-transmission/distribution; 11 kV and 415 V are distribution.
+### The idea
+India''s ladder: 415 V, 11, 33, 66/132, 220, 400, 765 kV.
 
-**Answer: (C) 400 kV.**
+### This question
+400. The great trap is (A): between the towns.
+
+```remember
+**EHV: 220 and above. UHV: 765 and more.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-q-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20105,19 +20901,31 @@ The power is the same, so the fraction lost also falls in the ratio $(200/400)^2
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a very large interconnected grid, a sudden loss of 100 MW of load in one area causes', 'In a very large interconnected grid, a sudden loss of 100 MW of load in one area causes
-', '**Idea used:** grid advantage: better frequency control — see *The power system and the grid → The grid: why we interconnect*.
+', '**Answer: (B) Only a small frequency change, because many generators share the correction.**
 
-The huge rotating mass of the grid and the governors of many machines share the disturbance, so the frequency moves only a little.
+### The idea
+A small push against a very heavy wheel.
 
-**Answer: (B) Only a small frequency change, because many generators share the correction.**
+### This question
+Option (B). The great trap is (C): very little is not nothing.
+
+```remember
+**Large grid: great inertia.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a very large interconnected grid, a sudden loss of 100 MW of load in one area causes'), stem_md = 'In a very large interconnected grid, a sudden loss of 100 MW of load in one area causes
-', solution_md = '**Idea used:** grid advantage: better frequency control — see *The power system and the grid → The grid: why we interconnect*.
+', solution_md = '**Answer: (B) Only a small frequency change, because many generators share the correction.**
 
-The huge rotating mass of the grid and the governors of many machines share the disturbance, so the frequency moves only a little.
+### The idea
+A small push against a very heavy wheel.
 
-**Answer: (B) Only a small frequency change, because many generators share the correction.**
+### This question
+Option (B). The great trap is (C): very little is not nothing.
+
+```remember
+**Large grid: great inertia.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20143,19 +20951,31 @@ The huge rotating mass of the grid and the governors of many machines share the 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A substation supplies a residential area with a maximum demand of 6 MW, a factory with 10 MW and shops with 4 MW. The maximum demand on the substation is 16...', 'A substation supplies a residential area with a maximum demand of 6 MW, a factory with 10 MW and shops with 4 MW. The maximum demand on the substation is 16 MW. The diversity factor is
-', '**Idea used:** diversity factor — see *Load curves and load factors → Diversity factor*.
+', '**Answer: (B) 1.25.**
 
-$(6+10+4)/16 = 20/16 = 1.25$.
+### The idea
+Sum of the peaks over the common peak.
 
-**Answer: (B) 1.25.**
+### This question
+$\dfrac{20}{16}$. The great trap is (A).
+
+```remember
+**Homes in the evening, factory by day.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A substation supplies a residential area with a maximum demand of 6 MW, a factory with 10 MW and shops with 4 MW. The maximum demand on the substation is 16...'), stem_md = 'A substation supplies a residential area with a maximum demand of 6 MW, a factory with 10 MW and shops with 4 MW. The maximum demand on the substation is 16 MW. The diversity factor is
-', solution_md = '**Idea used:** diversity factor — see *Load curves and load factors → Diversity factor*.
+', solution_md = '**Answer: (B) 1.25.**
 
-$(6+10+4)/16 = 20/16 = 1.25$.
+### The idea
+Sum of the peaks over the common peak.
 
-**Answer: (B) 1.25.**
+### This question
+$\dfrac{20}{16}$. The great trap is (A).
+
+```remember
+**Homes in the evening, factory by day.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20181,19 +21001,31 @@ $(6+10+4)/16 = 20/16 = 1.25$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A station of 50 MW capacity has a maximum demand of 40 MW and an annual load factor of 0.5. Its annual energy output and capacity factor are', 'A station of 50 MW capacity has a maximum demand of 40 MW and an annual load factor of 0.5. Its annual energy output and capacity factor are
-', '**Idea used:** energy = MD × LF × 8760; capacity factor = average load ÷ capacity — see *Load curves and load factors* (Example 5).
+', '**Answer: (A) 175 200 MWh and 0.4.**
 
-Average load $= 0.5\times40 = 20$ MW. Energy $= 20\times8760 = 175\,200$ MWh. Capacity factor $= 20/50 = 0.4$.
+### The idea
+Average 20 MW.
 
-**Answer: (A) 175 200 MWh and 0.4.**
+### This question
+$20\cdot8760$; $\dfrac{20}{50}$. The great trap is (C): load factor given again.
+
+```remember
+**First the average, then all the rest.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A station of 50 MW capacity has a maximum demand of 40 MW and an annual load factor of 0.5. Its annual energy output and capacity factor are'), stem_md = 'A station of 50 MW capacity has a maximum demand of 40 MW and an annual load factor of 0.5. Its annual energy output and capacity factor are
-', solution_md = '**Idea used:** energy = MD × LF × 8760; capacity factor = average load ÷ capacity — see *Load curves and load factors* (Example 5).
+', solution_md = '**Answer: (A) 175 200 MWh and 0.4.**
 
-Average load $= 0.5\times40 = 20$ MW. Energy $= 20\times8760 = 175\,200$ MWh. Capacity factor $= 20/50 = 0.4$.
+### The idea
+Average 20 MW.
 
-**Answer: (A) 175 200 MWh and 0.4.**
+### This question
+$20\cdot8760$; $\dfrac{20}{50}$. The great trap is (C): load factor given again.
+
+```remember
+**First the average, then all the rest.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20219,19 +21051,31 @@ Average load $= 0.5\times40 = 20$ MW. Energy $= 20\times8760 = 175\,200$ MWh. Ca
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A plant of rated capacity 120 MW has a maximum demand of 90 MW. Its utilisation factor is', 'A plant of rated capacity 120 MW has a maximum demand of 90 MW. Its utilisation factor is
-', '**Idea used:** utilisation factor = MD ÷ capacity — see *Load curves and load factors → Utilisation factor*.
+', '**Answer: (A) 0.75.**
 
-$90/120 = 0.75$. (30 MW is the reserve capacity.)
+### The idea
+How much of the plant is needed at the peak.
 
-**Answer: (A) 0.75.**
+### This question
+$\dfrac{90}{120}$. The great trap is (D): the reserve.
+
+```remember
+**UF = peak ÷ plant.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-q-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A plant of rated capacity 120 MW has a maximum demand of 90 MW. Its utilisation factor is'), stem_md = 'A plant of rated capacity 120 MW has a maximum demand of 90 MW. Its utilisation factor is
-', solution_md = '**Idea used:** utilisation factor = MD ÷ capacity — see *Load curves and load factors → Utilisation factor*.
+', solution_md = '**Answer: (A) 0.75.**
 
-$90/120 = 0.75$. (30 MW is the reserve capacity.)
+### The idea
+How much of the plant is needed at the peak.
 
-**Answer: (A) 0.75.**
+### This question
+$\dfrac{90}{120}$. The great trap is (D): the reserve.
+
+```remember
+**UF = peak ÷ plant.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-q-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20257,15 +21101,31 @@ $90/120 = 0.75$. (30 MW is the reserve capacity.)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A load duration curve is obtained from the load curve by', 'A load duration curve is obtained from the load curve by
-', '**Idea used:** load duration curve — see *Load curves and load factors → The load curve and the load duration curve*.
+', '**Answer: (B) Arranging the loads in descending order of magnitude.**
 
-**Answer: (B) Arranging the loads in descending order of magnitude.**
+### The idea
+Sort the hours: the heaviest first. Then one sees for how long each load lasts.
+
+### This question
+Option (B). The great trap is (C): energy curve.
+
+```remember
+**Shows base and peak load at a glance.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A load duration curve is obtained from the load curve by'), stem_md = 'A load duration curve is obtained from the load curve by
-', solution_md = '**Idea used:** load duration curve — see *Load curves and load factors → The load curve and the load duration curve*.
+', solution_md = '**Answer: (B) Arranging the loads in descending order of magnitude.**
 
-**Answer: (B) Arranging the loads in descending order of magnitude.**
+### The idea
+Sort the hours: the heaviest first. Then one sees for how long each load lasts.
+
+### This question
+Option (B). The great trap is (C): energy curve.
+
+```remember
+**Shows base and peak load at a glance.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20291,19 +21151,31 @@ $90/120 = 0.75$. (30 MW is the reserve capacity.)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a steam power plant, a reheater is used to', 'In a steam power plant, a reheater is used to
-', '**Idea used:** superheater and reheater — see *Steam (thermal) power plants → Superheater*.
+', '**Answer: (B) Heat the steam again after it has partly expanded in the turbine.**
 
-Steam leaving the high-pressure turbine goes back to the boiler to be heated again, raising efficiency and keeping the steam dry.
+### The idea
+The tired steam goes back to the boiler for new strength.
 
-**Answer: (B) Heat the steam again after it has partly expanded in the turbine.**
+### This question
+"**Re**": again. The great trap is (A): economiser.
+
+```remember
+**HP turbine → reheater → IP turbine.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a steam power plant, a reheater is used to'), stem_md = 'In a steam power plant, a reheater is used to
-', solution_md = '**Idea used:** superheater and reheater — see *Steam (thermal) power plants → Superheater*.
+', solution_md = '**Answer: (B) Heat the steam again after it has partly expanded in the turbine.**
 
-Steam leaving the high-pressure turbine goes back to the boiler to be heated again, raising efficiency and keeping the steam dry.
+### The idea
+The tired steam goes back to the boiler for new strength.
 
-**Answer: (B) Heat the steam again after it has partly expanded in the turbine.**
+### This question
+"**Re**": again. The great trap is (A): economiser.
+
+```remember
+**HP turbine → reheater → IP turbine.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20329,19 +21201,31 @@ Steam leaving the high-pressure turbine goes back to the boiler to be heated aga
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A steam station has an overall efficiency of 25 %. Its heat rate is', 'A steam station has an overall efficiency of 25 %. Its heat rate is
-', '**Idea used:** heat rate $= 860/\eta$ kcal/kWh — see *Steam (thermal) power plants → Efficiency, heat rate and coal consumption*.
+', '**Answer: (C) 3440 kcal/kWh.**
 
-$860/0.25 = 3440$ kcal/kWh.
+### The idea
+How much heat for one unit? At 100% it would be 860.
 
-**Answer: (C) 3440 kcal/kWh.**
+### This question
+$\dfrac{860}{0.25}$. The great trap is (A).
+
+```remember
+**Heat rate = 860/η. Smaller is better.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A steam station has an overall efficiency of 25 %. Its heat rate is'), stem_md = 'A steam station has an overall efficiency of 25 %. Its heat rate is
-', solution_md = '**Idea used:** heat rate $= 860/\eta$ kcal/kWh — see *Steam (thermal) power plants → Efficiency, heat rate and coal consumption*.
+', solution_md = '**Answer: (C) 3440 kcal/kWh.**
 
-$860/0.25 = 3440$ kcal/kWh.
+### The idea
+How much heat for one unit? At 100% it would be 860.
 
-**Answer: (C) 3440 kcal/kWh.**
+### This question
+$\dfrac{860}{0.25}$. The great trap is (A).
+
+```remember
+**Heat rate = 860/η. Smaller is better.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20367,19 +21251,31 @@ $860/0.25 = 3440$ kcal/kWh.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A supercritical boiler does not need a steam drum because', 'A supercritical boiler does not need a steam drum because
-', '**Idea used:** supercritical plants — see *Steam (thermal) power plants → Supercritical plants*.
+', '**Answer: (B) Above the critical pressure water turns into steam without a separate boiling stage.**
 
-There is no water–steam mixture to separate, so the boiler is once-through.
+### The idea
+The drum separates bubbles from water. Without bubbles, no drum.
 
-**Answer: (B) Above the critical pressure water turns into steam without a separate boiling stage.**
+### This question
+Option (B). The great trap is (A).
+
+```remember
+**Supercritical: once-through boiler.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A supercritical boiler does not need a steam drum because'), stem_md = 'A supercritical boiler does not need a steam drum because
-', solution_md = '**Idea used:** supercritical plants — see *Steam (thermal) power plants → Supercritical plants*.
+', solution_md = '**Answer: (B) Above the critical pressure water turns into steam without a separate boiling stage.**
 
-There is no water–steam mixture to separate, so the boiler is once-through.
+### The idea
+The drum separates bubbles from water. Without bubbles, no drum.
 
-**Answer: (B) Above the critical pressure water turns into steam without a separate boiling stage.**
+### This question
+Option (B). The great trap is (A).
+
+```remember
+**Supercritical: once-through boiler.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20405,15 +21301,31 @@ There is no water–steam mixture to separate, so the boiler is once-through.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a thermal power station, the cooling tower is used to', 'In a thermal power station, the cooling tower is used to
-', '**Idea used:** condenser and cooling tower — see *Steam (thermal) power plants → Condenser and cooling tower*.
+', '**Answer: (B) Cool the water that has taken heat from the condenser.**
 
-**Answer: (B) Cool the water that has taken heat from the condenser.**
+### The idea
+The water must lose its heat before it can be used again.
+
+### This question
+Option (B). The great trap is (A).
+
+```remember
+**The white cloud is water, not smoke.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-q-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a thermal power station, the cooling tower is used to'), stem_md = 'In a thermal power station, the cooling tower is used to
-', solution_md = '**Idea used:** condenser and cooling tower — see *Steam (thermal) power plants → Condenser and cooling tower*.
+', solution_md = '**Answer: (B) Cool the water that has taken heat from the condenser.**
 
-**Answer: (B) Cool the water that has taken heat from the condenser.**
+### The idea
+The water must lose its heat before it can be used again.
+
+### This question
+Option (B). The great trap is (A).
+
+```remember
+**The white cloud is water, not smoke.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-q-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20439,19 +21351,31 @@ There is no water–steam mixture to separate, so the boiler is once-through.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'How much water per second is needed for a 10 MW hydro plant with a head of 50 m and an overall efficiency of 80 %? (take $g = 10$ m/s²)', 'How much water per second is needed for a 10 MW hydro plant with a head of 50 m and an overall efficiency of 80 %? (take $g = 10$ m/s²)
-', '**Idea used:** $P = \rho g Q H\eta$ — see *Hydroelectric power plants* (Example 2).
+', '**Answer: (B) 25 m³/s.**
 
-$Q = \dfrac{10\,000\ \text{kW}}{10\times50\times0.8} = \dfrac{10\,000}{400} = 25$ m³/s.
+### The idea
+Turn P = 10 QHη round.
 
-**Answer: (B) 25 m³/s.**
+### This question
+$\dfrac{10\,000}{400}$. The great trap: the power of ten.
+
+```remember
+**Work in kW with 10 (or 9.81).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'How much water per second is needed for a 10 MW hydro plant with a head of 50 m and an overall efficiency of 80 %? (take $g = 10$ m/s²)'), stem_md = 'How much water per second is needed for a 10 MW hydro plant with a head of 50 m and an overall efficiency of 80 %? (take $g = 10$ m/s²)
-', solution_md = '**Idea used:** $P = \rho g Q H\eta$ — see *Hydroelectric power plants* (Example 2).
+', solution_md = '**Answer: (B) 25 m³/s.**
 
-$Q = \dfrac{10\,000\ \text{kW}}{10\times50\times0.8} = \dfrac{10\,000}{400} = 25$ m³/s.
+### The idea
+Turn P = 10 QHη round.
 
-**Answer: (B) 25 m³/s.**
+### This question
+$\dfrac{10\,000}{400}$. The great trap: the power of ten.
+
+```remember
+**Work in kW with 10 (or 9.81).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20477,19 +21401,31 @@ $Q = \dfrac{10\,000\ \text{kW}}{10\times50\times0.8} = \dfrac{10\,000}{400} = 25
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Water hammer in the penstock of a hydro plant occurs mainly when', 'Water hammer in the penstock of a hydro plant occurs mainly when
-', '**Idea used:** surge tank and water hammer — see *Hydroelectric power plants → The parts of a hydro plant*.
+', '**Answer: (A) The turbine gates are closed suddenly on a sudden fall of load.**
 
-Suddenly stopping a long column of moving water creates a pressure wave; the surge tank absorbs it.
+### The idea
+Moving water stopped at once: a blow.
 
-**Answer: (A) The turbine gates are closed suddenly on a sudden fall of load.**
+### This question
+Option (A). The great trap: slow changes do no harm.
+
+```remember
+**Against it: the surge tank.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Water hammer in the penstock of a hydro plant occurs mainly when'), stem_md = 'Water hammer in the penstock of a hydro plant occurs mainly when
-', solution_md = '**Idea used:** surge tank and water hammer — see *Hydroelectric power plants → The parts of a hydro plant*.
+', solution_md = '**Answer: (A) The turbine gates are closed suddenly on a sudden fall of load.**
 
-Suddenly stopping a long column of moving water creates a pressure wave; the surge tank absorbs it.
+### The idea
+Moving water stopped at once: a blow.
 
-**Answer: (A) The turbine gates are closed suddenly on a sudden fall of load.**
+### This question
+Option (A). The great trap: slow changes do no harm.
+
+```remember
+**Against it: the surge tank.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20515,15 +21451,31 @@ Suddenly stopping a long column of moving water creates a pressure wave; the sur
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A Kaplan turbine is', 'A Kaplan turbine is
-', '**Idea used:** Kaplan turbine — see *Hydroelectric power plants → Kaplan turbine*.
+', '**Answer: (C) An axial-flow reaction turbine with adjustable runner blades for low heads.**
 
-**Answer: (C) An axial-flow reaction turbine with adjustable runner blades for low heads.**
+### The idea
+A propeller whose blades can turn: good also at part load.
+
+### This question
+Option (C). The great trap is (B): Francis.
+
+```remember
+**Fixed blades: propeller. Turning: Kaplan.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A Kaplan turbine is'), stem_md = 'A Kaplan turbine is
-', solution_md = '**Idea used:** Kaplan turbine — see *Hydroelectric power plants → Kaplan turbine*.
+', solution_md = '**Answer: (C) An axial-flow reaction turbine with adjustable runner blades for low heads.**
 
-**Answer: (C) An axial-flow reaction turbine with adjustable runner blades for low heads.**
+### The idea
+A propeller whose blades can turn: good also at part load.
+
+### This question
+Option (C). The great trap is (B): Francis.
+
+```remember
+**Fixed blades: propeller. Turning: Kaplan.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20549,19 +21501,31 @@ Suddenly stopping a long column of moving water creates a pressure wave; the sur
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A run-of-river plant with pondage is able to', 'A run-of-river plant with pondage is able to
-', '**Idea used:** types by storage — see *Hydroelectric power plants → By the storage of water*.
+', '**Answer: (B) Store water for a few hours or days and help meet the daily peak.**
 
-Pondage is short-term storage behind a weir: water saved during low load is used during the peak.
+### The idea
+A small pond: enough from noon till evening.
 
-**Answer: (B) Store water for a few hours or days and help meet the daily peak.**
+### This question
+Option (B). The great trap is (A): reservoir plant.
+
+```remember
+**Pondage: days. Storage: seasons.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-q-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A run-of-river plant with pondage is able to'), stem_md = 'A run-of-river plant with pondage is able to
-', solution_md = '**Idea used:** types by storage — see *Hydroelectric power plants → By the storage of water*.
+', solution_md = '**Answer: (B) Store water for a few hours or days and help meet the daily peak.**
 
-Pondage is short-term storage behind a weir: water saved during low load is used during the peak.
+### The idea
+A small pond: enough from noon till evening.
 
-**Answer: (B) Store water for a few hours or days and help meet the daily peak.**
+### This question
+Option (B). The great trap is (A): reservoir plant.
+
+```remember
+**Pondage: days. Storage: seasons.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-q-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20587,19 +21551,31 @@ Pondage is short-term storage behind a weir: water saved during low load is used
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following is used as a moderator in nuclear reactors?', 'Which one of the following is used as a moderator in nuclear reactors?
-', '**Idea used:** moderator vs control materials — see *Nuclear, gas turbine and diesel plants → Parts of a nuclear reactor*.
+', '**Answer: (C) Graphite.**
 
-Graphite slows neutrons (moderator). Cadmium, boron and hafnium absorb neutrons (control rods).
+### The idea
+Light atoms slow neutrons without swallowing them.
 
-**Answer: (C) Graphite.**
+### This question
+Graphite. The great traps: the other three swallow (control rods).
+
+```remember
+**Moderators: water, heavy water, graphite.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-q-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following is used as a moderator in nuclear reactors?'), stem_md = 'Which one of the following is used as a moderator in nuclear reactors?
-', solution_md = '**Idea used:** moderator vs control materials — see *Nuclear, gas turbine and diesel plants → Parts of a nuclear reactor*.
+', solution_md = '**Answer: (C) Graphite.**
 
-Graphite slows neutrons (moderator). Cadmium, boron and hafnium absorb neutrons (control rods).
+### The idea
+Light atoms slow neutrons without swallowing them.
 
-**Answer: (C) Graphite.**
+### This question
+Graphite. The great traps: the other three swallow (control rods).
+
+```remember
+**Moderators: water, heavy water, graphite.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-q-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20625,15 +21601,31 @@ Graphite slows neutrons (moderator). Cadmium, boron and hafnium absorb neutrons 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The main reason a nuclear power station is run as a base load station is that it has', 'The main reason a nuclear power station is run as a base load station is that it has
-', '**Idea used:** nuclear plants — see *Nuclear, gas turbine and diesel plants → Advantages and disadvantages*.
+', '**Answer: (B) High capital cost and low fuel cost, and cannot change output quickly.**
 
-**Answer: (B) High capital cost and low fuel cost, and cannot change output quickly.**
+### The idea
+Dear to build, cheap to run: let it run all day.
+
+### This question
+Option (B). The great trap is (A): turned round.
+
+```remember
+**Base: nuclear, coal. Peak: hydro, gas.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-q-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The main reason a nuclear power station is run as a base load station is that it has'), stem_md = 'The main reason a nuclear power station is run as a base load station is that it has
-', solution_md = '**Idea used:** nuclear plants — see *Nuclear, gas turbine and diesel plants → Advantages and disadvantages*.
+', solution_md = '**Answer: (B) High capital cost and low fuel cost, and cannot change output quickly.**
 
-**Answer: (B) High capital cost and low fuel cost, and cannot change output quickly.**
+### The idea
+Dear to build, cheap to run: let it run all day.
+
+### This question
+Option (B). The great trap is (A): turned round.
+
+```remember
+**Base: nuclear, coal. Peak: hydro, gas.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-q-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20659,19 +21651,31 @@ Graphite slows neutrons (moderator). Cadmium, boron and hafnium absorb neutrons 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The open-cycle gas turbine plant is well suited for peak loads because it', 'The open-cycle gas turbine plant is well suited for peak loads because it
-', '**Idea used:** gas turbine — see *Nuclear, gas turbine and diesel plants → Gas turbine power plants*.
+', '**Answer: (B) Starts quickly and has a low capital cost.**
 
-Its fuel is costly and its efficiency low, but it starts in minutes and is cheap to build: ideal for a few hours of peak.
+### The idea
+For a few hours a day one does not build something dear.
 
-**Answer: (B) Starts quickly and has a low capital cost.**
+### This question
+Option (B). The great trap is (A): that is the combined cycle.
+
+```remember
+**Peak plant: cheap to build, quick to start.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The open-cycle gas turbine plant is well suited for peak loads because it'), stem_md = 'The open-cycle gas turbine plant is well suited for peak loads because it
-', solution_md = '**Idea used:** gas turbine — see *Nuclear, gas turbine and diesel plants → Gas turbine power plants*.
+', solution_md = '**Answer: (B) Starts quickly and has a low capital cost.**
 
-Its fuel is costly and its efficiency low, but it starts in minutes and is cheap to build: ideal for a few hours of peak.
+### The idea
+For a few hours a day one does not build something dear.
 
-**Answer: (B) Starts quickly and has a low capital cost.**
+### This question
+Option (B). The great trap is (A): that is the combined cycle.
+
+```remember
+**Peak plant: cheap to build, quick to start.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20697,19 +21701,31 @@ Its fuel is costly and its efficiency low, but it starts in minutes and is cheap
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following combinations is correct?', 'Which one of the following combinations is correct?
-', '**Idea used:** base and peak plants — see *Base load and peak load plants → Summary*.
+', '**Answer: (C) Pumped storage — peak load.**
 
-Run-of-river and nuclear are base load; gas turbine and pumped storage are peak load.
+### The idea
+What can be kept for the evening is for peaks.
 
-**Answer: (C) Pumped storage — peak load.**
+### This question
+Option (C). The great trap is (B): gas turbine is a peak plant.
+
+```remember
+**River and atom run all the time: base.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following combinations is correct?'), stem_md = 'Which one of the following combinations is correct?
-', solution_md = '**Idea used:** base and peak plants — see *Base load and peak load plants → Summary*.
+', solution_md = '**Answer: (C) Pumped storage — peak load.**
 
-Run-of-river and nuclear are base load; gas turbine and pumped storage are peak load.
+### The idea
+What can be kept for the evening is for peaks.
 
-**Answer: (C) Pumped storage — peak load.**
+### This question
+Option (C). The great trap is (B): gas turbine is a peak plant.
+
+```remember
+**River and atom run all the time: base.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20735,19 +21751,31 @@ Run-of-river and nuclear are base load; gas turbine and pumped storage are peak 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If the wind speed rises by 10 %, the power available in the wind rises by about', 'If the wind speed rises by 10 %, the power available in the wind rises by about
-', '**Idea used:** $P\propto V^3$ — see *Solar, wind and other renewables* (Example 3).
+', '**Answer: (C) 33 %.**
 
-$1.1^3 = 1.331$: about 33 % more.
+### The idea
+Cube.
 
-**Answer: (C) 33 %.**
+### This question
+$1.1^3 = 1.331$. The great trap is (B): square.
+
+```remember
+**Small rise: three times the percent.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the wind speed rises by 10 %, the power available in the wind rises by about'), stem_md = 'If the wind speed rises by 10 %, the power available in the wind rises by about
-', solution_md = '**Idea used:** $P\propto V^3$ — see *Solar, wind and other renewables* (Example 3).
+', solution_md = '**Answer: (C) 33 %.**
 
-$1.1^3 = 1.331$: about 33 % more.
+### The idea
+Cube.
 
-**Answer: (C) 33 %.**
+### This question
+$1.1^3 = 1.331$. The great trap is (B): square.
+
+```remember
+**Small rise: three times the percent.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20773,15 +21801,31 @@ $1.1^3 = 1.331$: about 33 % more.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The tip speed ratio of a wind turbine is the ratio of', 'The tip speed ratio of a wind turbine is the ratio of
-', '**Idea used:** tip speed ratio $\lambda = \omega R/V$ — see *Solar, wind and other renewables → Tip speed ratio*.
+', '**Answer: (B) Speed of the blade tip to the wind speed.**
 
-**Answer: (B) Speed of the blade tip to the wind speed.**
+### The idea
+How much faster than the wind does the tip run?
+
+### This question
+Option (B). The great trap is (A): rpm has another unit.
+
+```remember
+**ωR/V, about 6 to 8 for three blades.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The tip speed ratio of a wind turbine is the ratio of'), stem_md = 'The tip speed ratio of a wind turbine is the ratio of
-', solution_md = '**Idea used:** tip speed ratio $\lambda = \omega R/V$ — see *Solar, wind and other renewables → Tip speed ratio*.
+', solution_md = '**Answer: (B) Speed of the blade tip to the wind speed.**
 
-**Answer: (B) Speed of the blade tip to the wind speed.**
+### The idea
+How much faster than the wind does the tip run?
+
+### This question
+Option (B). The great trap is (A): rpm has another unit.
+
+```remember
+**ωR/V, about 6 to 8 for three blades.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20807,19 +21851,31 @@ $1.1^3 = 1.331$: about 33 % more.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Each cell of a PV module has $V{oc} = 0.6$ V and $I{sc} = 4$ A. The module has 36 cells in series and its fill factor is 0.75. Its maximum power is about', 'Each cell of a PV module has $V_{oc} = 0.6$ V and $I_{sc} = 4$ A. The module has 36 cells in series and its fill factor is 0.75. Its maximum power is about
-', '**Idea used:** $P_{max} = FF\times V_{oc}\times I_{sc}$; series cells add voltage — see *Solar, wind and other renewables* (Example 1).
+', '**Answer: (A) 64.8 W.**
 
-$V_{oc} = 36\times0.6 = 21.6$ V; $P_{max} = 0.75\times21.6\times4 = 0.75\times86.4 = 64.8$ W.
+### The idea
+Volts of all cells, current of one, times fill factor.
 
-**Answer: (A) 64.8 W.**
+### This question
+$21.6\cdot4\cdot0.75$. The great trap is (B): fill factor forgotten.
+
+```remember
+**P = FF · Voc · Isc.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Each cell of a PV module has $V{oc} = 0.6$ V and $I{sc} = 4$ A. The module has 36 cells in series and its fill factor is 0.75. Its maximum power is about'), stem_md = 'Each cell of a PV module has $V_{oc} = 0.6$ V and $I_{sc} = 4$ A. The module has 36 cells in series and its fill factor is 0.75. Its maximum power is about
-', solution_md = '**Idea used:** $P_{max} = FF\times V_{oc}\times I_{sc}$; series cells add voltage — see *Solar, wind and other renewables* (Example 1).
+', solution_md = '**Answer: (A) 64.8 W.**
 
-$V_{oc} = 36\times0.6 = 21.6$ V; $P_{max} = 0.75\times21.6\times4 = 0.75\times86.4 = 64.8$ W.
+### The idea
+Volts of all cells, current of one, times fill factor.
 
-**Answer: (A) 64.8 W.**
+### This question
+$21.6\cdot4\cdot0.75$. The great trap is (B): fill factor forgotten.
+
+```remember
+**P = FF · Voc · Isc.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20845,15 +21901,31 @@ $V_{oc} = 36\times0.6 = 21.6$ V; $P_{max} = 0.75\times21.6\times4 = 0.75\times86
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Connecting identical solar cells in parallel increases the', 'Connecting identical solar cells in parallel increases the
-', '**Idea used:** cells in series and parallel — see *Solar, wind and other renewables → Cells in series and parallel*.
+', '**Answer: (B) Output current.**
 
-**Answer: (B) Output current.**
+### The idea
+Side by side: the streams join.
+
+### This question
+Current. The great trap is (A): series.
+
+```remember
+**Parallel: amperes.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-q-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Connecting identical solar cells in parallel increases the'), stem_md = 'Connecting identical solar cells in parallel increases the
-', solution_md = '**Idea used:** cells in series and parallel — see *Solar, wind and other renewables → Cells in series and parallel*.
+', solution_md = '**Answer: (B) Output current.**
 
-**Answer: (B) Output current.**
+### The idea
+Side by side: the streams join.
+
+### This question
+Current. The great trap is (A): series.
+
+```remember
+**Parallel: amperes.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-q-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20879,19 +21951,31 @@ $V_{oc} = 36\times0.6 = 21.6$ V; $P_{max} = 0.75\times21.6\times4 = 0.75\times86
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A station''s fixed charges are ₹43.8 crore per year. Its maximum demand is 50 MW and its annual load factor is 0.5. The fixed cost per kWh generated is', 'A station''s fixed charges are ₹43.8 crore per year. Its maximum demand is 50 MW and its annual load factor is 0.5. The fixed cost per kWh generated is
-', '**Idea used:** fixed cost per unit = fixed charges ÷ ($P_m\times LF\times8760$) — see *Cost of generation and tariffs → Cost per unit and the load factor*.
+', '**Answer: (C) ₹2.00.**
 
-Energy $= 50\,000\times0.5\times8760 = 25\,000\times8760 = 21.9\times10^7$ kWh. Cost per unit $= 43.8\times10^7/21.9\times10^7 = ₹2$.
+### The idea
+Fixed cost over all units of the year.
 
-**Answer: (C) ₹2.00.**
+### This question
+25 MW · 8760 h = 21.9 crore units; $\dfrac{43.8}{21.9} = 2$. The great trap is (B): load factor forgotten.
+
+```remember
+**Average × 8760.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A station''s fixed charges are ₹43.8 crore per year. Its maximum demand is 50 MW and its annual load factor is 0.5. The fixed cost per kWh generated is'), stem_md = 'A station''s fixed charges are ₹43.8 crore per year. Its maximum demand is 50 MW and its annual load factor is 0.5. The fixed cost per kWh generated is
-', solution_md = '**Idea used:** fixed cost per unit = fixed charges ÷ ($P_m\times LF\times8760$) — see *Cost of generation and tariffs → Cost per unit and the load factor*.
+', solution_md = '**Answer: (C) ₹2.00.**
 
-Energy $= 50\,000\times0.5\times8760 = 25\,000\times8760 = 21.9\times10^7$ kWh. Cost per unit $= 43.8\times10^7/21.9\times10^7 = ₹2$.
+### The idea
+Fixed cost over all units of the year.
 
-**Answer: (C) ₹2.00.**
+### This question
+25 MW · 8760 h = 21.9 crore units; $\dfrac{43.8}{21.9} = 2$. The great trap is (B): load factor forgotten.
+
+```remember
+**Average × 8760.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20917,19 +22001,31 @@ Energy $= 50\,000\times0.5\times8760 = 25\,000\times8760 = 21.9\times10^7$ kWh. 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A power factor tariff that charges the maximum demand in kVA instead of kW encourages consumers to', 'A power factor tariff that charges the maximum demand in kVA instead of kW encourages consumers to
-', '**Idea used:** power factor tariff — see *Cost of generation and tariffs* (Example 4).
+', '**Answer: (B) Improve their power factor.**
 
-For the same kW, a higher power factor means fewer kVA, so a smaller bill.
+### The idea
+Lower kVA for the same work: a smaller bill.
 
-**Answer: (B) Improve their power factor.**
+### This question
+Option (B). The great trap is (A): the units stay.
+
+```remember
+**So factories buy capacitors.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A power factor tariff that charges the maximum demand in kVA instead of kW encourages consumers to'), stem_md = 'A power factor tariff that charges the maximum demand in kVA instead of kW encourages consumers to
-', solution_md = '**Idea used:** power factor tariff — see *Cost of generation and tariffs* (Example 4).
+', solution_md = '**Answer: (B) Improve their power factor.**
 
-For the same kW, a higher power factor means fewer kVA, so a smaller bill.
+### The idea
+Lower kVA for the same work: a smaller bill.
 
-**Answer: (B) Improve their power factor.**
+### This question
+Option (B). The great trap is (A): the units stay.
+
+```remember
+**So factories buy capacitors.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20955,15 +22051,31 @@ For the same kW, a higher power factor means fewer kVA, so a smaller bill.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Compared with the straight-line method, the sinking fund method of depreciation needs', 'Compared with the straight-line method, the sinking fund method of depreciation needs
-', '**Idea used:** depreciation methods — see *Cost of generation and tariffs → Depreciation*.
+', '**Answer: (B) A smaller yearly amount, because the fund earns compound interest.**
 
-**Answer: (B) A smaller yearly amount, because the fund earns compound interest.**
+### The idea
+The bank helps saving.
+
+### This question
+Option (B). The great trap is (A).
+
+```remember
+**Sinking fund: interest pays a part.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Compared with the straight-line method, the sinking fund method of depreciation needs'), stem_md = 'Compared with the straight-line method, the sinking fund method of depreciation needs
-', solution_md = '**Idea used:** depreciation methods — see *Cost of generation and tariffs → Depreciation*.
+', solution_md = '**Answer: (B) A smaller yearly amount, because the fund earns compound interest.**
 
-**Answer: (B) A smaller yearly amount, because the fund earns compound interest.**
+### The idea
+The bank helps saving.
+
+### This question
+Option (B). The great trap is (A).
+
+```remember
+**Sinking fund: interest pays a part.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23323,19 +24435,35 @@ Lightning → **impulse** 1.2/50 µs. Rain → 50 Hz **wet**. Dry → 50 Hz dry.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following is correct about ACSR conductors?', 'Which of the following is correct about ACSR conductors?
-', '**Idea used:** steel core for strength, aluminium outside to carry the current (see *Line conductors and supports → Conductor materials*).
+', '**Answer: (B) Outer conductors are made up of aluminium.**
+
+### The idea
+ACSR: aluminium outside carries the current, steel inside carries the weight.
+
+### This question
+Option (B). The great trap is (C): turned round.
+
+```remember
+**Current likes the outside anyway (skin effect).**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q31, word for word.
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following is correct about ACSR conductors?'), stem_md = 'Which of the following is correct about ACSR conductors?
-', solution_md = '**Idea used:** steel core for strength, aluminium outside to carry the current (see *Line conductors and supports → Conductor materials*).
+', solution_md = '**Answer: (B) Outer conductors are made up of aluminium.**
+
+### The idea
+ACSR: aluminium outside carries the current, steel inside carries the weight.
+
+### This question
+Option (B). The great trap is (C): turned round.
+
+```remember
+**Current likes the outside anyway (skin effect).**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q31, word for word.
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23361,19 +24489,35 @@ Lightning → **impulse** 1.2/50 µs. Rain → 50 Hz **wet**. Dry → 50 Hz dry.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Corona loss can be reduced by the use of hollow conductor because', 'Corona loss can be reduced by the use of hollow conductor because
-', '**Idea used:** a larger radius lowers the surface voltage gradient (see *Line conductors and supports → Conductor materials*).
+', '**Answer: (C) for a given cross-section, the radius of the conductor is increased.**
+
+### The idea
+A thick smooth conductor has a gentler field at its skin: the air does not break down.
+
+### This question
+Option (C). The great trap is (A): the same metal, the same density.
+
+```remember
+**Thicker or bundled: less corona.**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), AEGCL 2023 Q61, word for word.
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Corona loss can be reduced by the use of hollow conductor because'), stem_md = 'Corona loss can be reduced by the use of hollow conductor because
-', solution_md = '**Idea used:** a larger radius lowers the surface voltage gradient (see *Line conductors and supports → Conductor materials*).
+', solution_md = '**Answer: (C) for a given cross-section, the radius of the conductor is increased.**
+
+### The idea
+A thick smooth conductor has a gentler field at its skin: the air does not break down.
+
+### This question
+Option (C). The great trap is (A): the same metal, the same density.
+
+```remember
+**Thicker or bundled: less corona.**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), AEGCL 2023 Q61, word for word.
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23399,19 +24543,31 @@ Lightning → **impulse** 1.2/50 µs. Rain → 50 Hz **wet**. Dry → 50 Hz dry.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A stranded conductor has 3 layers of wires (the single centre wire counted as the first layer). The total number of strands is', 'A stranded conductor has 3 layers of wires (the single centre wire counted as the first layer). The total number of strands is
-', '**Idea used:** strands $= 3n^2 - 3n + 1$ (see *Line conductors and supports → Conductor materials*).
+', '**Answer: (B) 19.**
 
-$3 \times 9 - 9 + 1 = 19$ (1 + 6 + 12).
+### The idea
+Round one wire fit six, round those twelve, then eighteen.
 
-**Answer: (B).**
+### This question
+$1+6+12$. The great trap is (C): the centre not counted as a layer.
+
+```remember
+**7, 19, 37.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A stranded conductor has 3 layers of wires (the single centre wire counted as the first layer). The total number of strands is'), stem_md = 'A stranded conductor has 3 layers of wires (the single centre wire counted as the first layer). The total number of strands is
-', solution_md = '**Idea used:** strands $= 3n^2 - 3n + 1$ (see *Line conductors and supports → Conductor materials*).
+', solution_md = '**Answer: (B) 19.**
 
-$3 \times 9 - 9 + 1 = 19$ (1 + 6 + 12).
+### The idea
+Round one wire fit six, round those twelve, then eighteen.
 
-**Answer: (B).**
+### This question
+$1+6+12$. The great trap is (C): the centre not counted as a layer.
+
+```remember
+**7, 19, 37.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23437,15 +24593,31 @@ $3 \times 9 - 9 + 1 = 19$ (1 + 6 + 12).
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The supports generally used for 220 kV and 400 kV transmission lines are', 'The supports generally used for 220 kV and 400 kV transmission lines are
-', '**Idea used:** see *Line conductors and supports → Line supports*.
+', '**Answer: (D) steel lattice towers.**
 
-**Answer: (D).**
+### The idea
+High, heavy, long spans: only steel frames.
+
+### This question
+Option (D). The great trap is (B): 11 and 33 kV.
+
+```remember
+**Pole: distribution. Tower: transmission.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The supports generally used for 220 kV and 400 kV transmission lines are'), stem_md = 'The supports generally used for 220 kV and 400 kV transmission lines are
-', solution_md = '**Idea used:** see *Line conductors and supports → Line supports*.
+', solution_md = '**Answer: (D) steel lattice towers.**
 
-**Answer: (D).**
+### The idea
+High, heavy, long spans: only steel frames.
+
+### This question
+Option (D). The great trap is (B): 11 and 33 kV.
+
+```remember
+**Pole: distribution. Tower: transmission.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23471,15 +24643,31 @@ $3 \times 9 - 9 + 1 = 19$ (1 + 6 + 12).
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Stockbridge dampers are fitted on overhead line conductors to', 'Stockbridge dampers are fitted on overhead line conductors to
-', '**Idea used:** see *Line conductors and supports → Line supports*.
+', '**Answer: (B) reduce wind-induced (aeolian) vibration.**
 
-**Answer: (B).**
+### The idea
+A gentle wind makes the wire hum and tires it. Two small weights on a wire swallow the shaking.
+
+### This question
+Option (B). The great trap is (D): guard ring.
+
+```remember
+**The small "dumb-bells" near the tower.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Stockbridge dampers are fitted on overhead line conductors to'), stem_md = 'Stockbridge dampers are fitted on overhead line conductors to
-', solution_md = '**Idea used:** see *Line conductors and supports → Line supports*.
+', solution_md = '**Answer: (B) reduce wind-induced (aeolian) vibration.**
 
-**Answer: (B).**
+### The idea
+A gentle wind makes the wire hum and tires it. Two small weights on a wire swallow the shaking.
+
+### This question
+Option (B). The great trap is (D): guard ring.
+
+```remember
+**The small "dumb-bells" near the tower.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23505,19 +24693,31 @@ $3 \times 9 - 9 + 1 = 19$ (1 + 6 + 12).
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A conductor weighing 0.6 kg/m is strung across a 200 m span between supports at the same level with a tension of 1500 kg. The sag is', 'A conductor weighing 0.6 kg/m is strung across a 200 m span between supports at the same level with a tension of 1500 kg. The sag is
-', '**Idea used:** $S = \dfrac{wl^2}{8T}$ (see *Sag and tension → Supports at the same level*).
+', '**Answer: (B) 2 m.**
 
-$\dfrac{0.6 \times 40\,000}{8 \times 1500} = \dfrac{24\,000}{12\,000} = 2$ m.
+### The idea
+Heavy and long: hangs more. Pulled tight: less.
 
-**Answer: (B).**
+### This question
+$\dfrac{0.6\cdot40000}{12000}$. The great trap is (C): 4 in place of 8.
+
+```remember
+**S = wl²/8T.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A conductor weighing 0.6 kg/m is strung across a 200 m span between supports at the same level with a tension of 1500 kg. The sag is'), stem_md = 'A conductor weighing 0.6 kg/m is strung across a 200 m span between supports at the same level with a tension of 1500 kg. The sag is
-', solution_md = '**Idea used:** $S = \dfrac{wl^2}{8T}$ (see *Sag and tension → Supports at the same level*).
+', solution_md = '**Answer: (B) 2 m.**
 
-$\dfrac{0.6 \times 40\,000}{8 \times 1500} = \dfrac{24\,000}{12\,000} = 2$ m.
+### The idea
+Heavy and long: hangs more. Pulled tight: less.
 
-**Answer: (B).**
+### This question
+$\dfrac{0.6\cdot40000}{12000}$. The great trap is (C): 4 in place of 8.
+
+```remember
+**S = wl²/8T.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23543,19 +24743,35 @@ $\dfrac{0.6 \times 40\,000}{8 \times 1500} = \dfrac{24\,000}{12\,000} = 2$ m.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If the span length is doubled with no change in other factors, the sag of the line will become', 'If the span length is doubled with no change in other factors, the sag of the line will become
-', '**Idea used:** $S \propto l^2$ (see *Sag and tension → Supports at the same level*).
+', '**Answer: (C) 4 times.**
+
+### The idea
+Sag goes with the square of the span.
+
+### This question
+4. The great trap is (B).
+
+```remember
+**l².**
+```
 
 **Asked before (APSC):** APSC Range Forest Officer 2025 Q55, word for word.
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the span length is doubled with no change in other factors, the sag of the line will become'), stem_md = 'If the span length is doubled with no change in other factors, the sag of the line will become
-', solution_md = '**Idea used:** $S \propto l^2$ (see *Sag and tension → Supports at the same level*).
+', solution_md = '**Answer: (C) 4 times.**
+
+### The idea
+Sag goes with the square of the span.
+
+### This question
+4. The great trap is (B).
+
+```remember
+**l².**
+```
 
 **Asked before (APSC):** APSC Range Forest Officer 2025 Q55, word for word.
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23581,23 +24797,35 @@ $\dfrac{0.6 \times 40\,000}{8 \times 1500} = \dfrac{24\,000}{12\,000} = 2$ m.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The knowledge of maximum sag is essential in determining the', 'The knowledge of maximum sag is essential in determining the
-', '**Idea used:** see *Sag and tension → Why a line sags*.
+', '**Answer: (A) ground clearance of the conductor.**
 
-The lowest point must stay a safe height above the ground, so the maximum sag fixes the tower height.
+### The idea
+Where it hangs lowest, a truck must still pass under.
+
+### This question
+Option (A). The great trap is (C): tension, not sag, tells the stress.
+
+```remember
+**Largest sag → tower height.**
+```
 
 **Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q96, word for word.
-
-**Answer: (A).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The knowledge of maximum sag is essential in determining the'), stem_md = 'The knowledge of maximum sag is essential in determining the
-', solution_md = '**Idea used:** see *Sag and tension → Why a line sags*.
+', solution_md = '**Answer: (A) ground clearance of the conductor.**
 
-The lowest point must stay a safe height above the ground, so the maximum sag fixes the tower height.
+### The idea
+Where it hangs lowest, a truck must still pass under.
+
+### This question
+Option (A). The great trap is (C): tension, not sag, tells the stress.
+
+```remember
+**Largest sag → tower height.**
+```
 
 **Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q96, word for word.
-
-**Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23623,15 +24851,31 @@ The lowest point must stay a safe height above the ground, so the maximum sag fi
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The sag of an overhead line conductor', 'The sag of an overhead line conductor
-', '**Idea used:** the conductor expands when hot (see *Sag and tension → Why a line sags*).
+', '**Answer: (A) increases in summer and decreases in winter.**
 
-**Answer: (A).**
+### The idea
+Warm metal gets longer.
+
+### This question
+Option (A). The great trap is (B).
+
+```remember
+**Summer: sag. Winter: tension.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The sag of an overhead line conductor'), stem_md = 'The sag of an overhead line conductor
-', solution_md = '**Idea used:** the conductor expands when hot (see *Sag and tension → Why a line sags*).
+', solution_md = '**Answer: (A) increases in summer and decreases in winter.**
 
-**Answer: (A).**
+### The idea
+Warm metal gets longer.
+
+### This question
+Option (A). The great trap is (B).
+
+```remember
+**Summer: sag. Winter: tension.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23657,19 +24901,31 @@ The lowest point must stay a safe height above the ground, so the maximum sag fi
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A line with a span of 200 m has a sag of 2 m. The length of the conductor in the span is about', 'A line with a span of 200 m has a sag of 2 m. The length of the conductor in the span is about
-', '**Idea used:** $L = l + \dfrac{8S^2}{3l}$ (see *Sag and tension → Supports at the same level*).
+', '**Answer: (A) 200.05 m.**
 
-$\dfrac{8 \times 4}{600} = 0.053$ m, so $L \approx 200.05$ m.
+### The idea
+The curve is only a tiny bit longer than the straight line.
 
-**Answer: (A).**
+### This question
+$\dfrac{8\cdot4}{600} = 0.053$. The great trap is (C): the sag added.
+
+```remember
+**L = l + 8S²/3l.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps2-p-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A line with a span of 200 m has a sag of 2 m. The length of the conductor in the span is about'), stem_md = 'A line with a span of 200 m has a sag of 2 m. The length of the conductor in the span is about
-', solution_md = '**Idea used:** $L = l + \dfrac{8S^2}{3l}$ (see *Sag and tension → Supports at the same level*).
+', solution_md = '**Answer: (A) 200.05 m.**
 
-$\dfrac{8 \times 4}{600} = 0.053$ m, so $L \approx 200.05$ m.
+### The idea
+The curve is only a tiny bit longer than the straight line.
 
-**Answer: (A).**
+### This question
+$\dfrac{8\cdot4}{600} = 0.053$. The great trap is (C): the sag added.
+
+```remember
+**L = l + 8S²/3l.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps2-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23695,19 +24951,31 @@ $\dfrac{8 \times 4}{600} = 0.053$ m, so $L \approx 200.05$ m.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'For a span between supports at unequal levels, the lowest point of the conductor lies', 'For a span between supports at unequal levels, the lowest point of the conductor lies
-', '**Idea used:** $x_1 = \dfrac{l}{2} - \dfrac{Th}{wl}$ from the lower support (see *Sag and tension → Supports at different levels*).
+', '**Answer: (C) nearer the lower support.**
 
-It can even fall outside the span if the height difference is large, but in general it shifts towards the lower support.
+### The idea
+The deepest point moves towards the lower end.
 
-**Answer: (C).**
+### This question
+Option (C). The great trap is (B); (D) says "always".
+
+```remember
+**On a steep hill it may lie outside the span.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For a span between supports at unequal levels, the lowest point of the conductor lies'), stem_md = 'For a span between supports at unequal levels, the lowest point of the conductor lies
-', solution_md = '**Idea used:** $x_1 = \dfrac{l}{2} - \dfrac{Th}{wl}$ from the lower support (see *Sag and tension → Supports at different levels*).
+', solution_md = '**Answer: (C) nearer the lower support.**
 
-It can even fall outside the span if the height difference is large, but in general it shifts towards the lower support.
+### The idea
+The deepest point moves towards the lower end.
 
-**Answer: (C).**
+### This question
+Option (C). The great trap is (B); (D) says "always".
+
+```remember
+**On a steep hill it may lie outside the span.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23733,19 +25001,31 @@ It can even fall outside the span if the height difference is large, but in gene
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Under wind loading, a conductor''s weight is 0.8 kg/m and the wind force is 0.6 kg/m. If the slant sag is 5 m, the vertical sag is', 'Under wind loading, a conductor''s weight is 0.8 kg/m and the wind force is 0.6 kg/m. If the slant sag is 5 m, the vertical sag is
-', '**Idea used:** vertical sag $= S\cos\theta$, $\tan\theta = w_w/w$ (see *Sag and tension → Effect of wind and ice*).
+', '**Answer: (B) 4 m.**
 
-$w_t = \sqrt{0.8^2 + 0.6^2} = 1$, so $\cos\theta = 0.8/1 = 0.8$; vertical sag $= 5 \times 0.8 = 4$ m.
+### The idea
+Wind pushes the wire sideways: it hangs slanting. How deep is it straight down?
 
-**Answer: (B).**
+### This question
+Weight 0.8 of 1: 0.8 · 5. The great trap is (A): the sideways part.
+
+```remember
+**3-4-5 again.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps2-p-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Under wind loading, a conductor''s weight is 0.8 kg/m and the wind force is 0.6 kg/m. If the slant sag is 5 m, the vertical sag is'), stem_md = 'Under wind loading, a conductor''s weight is 0.8 kg/m and the wind force is 0.6 kg/m. If the slant sag is 5 m, the vertical sag is
-', solution_md = '**Idea used:** vertical sag $= S\cos\theta$, $\tan\theta = w_w/w$ (see *Sag and tension → Effect of wind and ice*).
+', solution_md = '**Answer: (B) 4 m.**
 
-$w_t = \sqrt{0.8^2 + 0.6^2} = 1$, so $\cos\theta = 0.8/1 = 0.8$; vertical sag $= 5 \times 0.8 = 4$ m.
+### The idea
+Wind pushes the wire sideways: it hangs slanting. How deep is it straight down?
 
-**Answer: (B).**
+### This question
+Weight 0.8 of 1: 0.8 · 5. The great trap is (A): the sideways part.
+
+```remember
+**3-4-5 again.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps2-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23771,15 +25051,31 @@ $w_t = \sqrt{0.8^2 + 0.6^2} = 1$, so $\cos\theta = 0.8/1 = 0.8$; vertical sag $=
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Pin type insulators are generally not used above', 'Pin type insulators are generally not used above
-', '**Idea used:** above 33 kV pin insulators become too big, heavy and costly (see *Insulator types and materials → Types of insulators*).
+', '**Answer: (C) 33 kV.**
 
-**Answer: (C).**
+### The idea
+Higher voltage: the pin type gets huge and heavy. From there on hang discs in a string.
+
+### This question
+33 kV. The great trap is (B).
+
+```remember
+**Pin to 33, above: string.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Pin type insulators are generally not used above'), stem_md = 'Pin type insulators are generally not used above
-', solution_md = '**Idea used:** above 33 kV pin insulators become too big, heavy and costly (see *Insulator types and materials → Types of insulators*).
+', solution_md = '**Answer: (C) 33 kV.**
 
-**Answer: (C).**
+### The idea
+Higher voltage: the pin type gets huge and heavy. From there on hang discs in a string.
+
+### This question
+33 kV. The great trap is (B).
+
+```remember
+**Pin to 33, above: string.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23805,19 +25101,31 @@ $w_t = \sqrt{0.8^2 + 0.6^2} = 1$, so $\cos\theta = 0.8/1 = 0.8$; vertical sag $=
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If each disc of a suspension insulator is designed for about 11 kV, the approximate number of discs in a string for a 132 kV line (phase voltage about 76 kV) is', 'If each disc of a suspension insulator is designed for about 11 kV, the approximate number of discs in a string for a 132 kV line (phase voltage about 76 kV) is
-', '**Idea used:** discs ≈ phase voltage ÷ 11 kV, plus a margin (see *Insulator types and materials → Types of insulators*).
+', '**Answer: (B) 7 to 9.**
 
-$76/11 \approx 7$; in practice 8 to 9 discs are used for 132 kV. (C) wrongly divides the line voltage.
+### The idea
+A string stands between line and earth: phase voltage.
 
-**Answer: (B).**
+### This question
+$\dfrac{76}{11}\approx 7$ and a few more. The great trap is (C): 132/11.
+
+```remember
+**132: 9, 220: 14, 400: 23.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If each disc of a suspension insulator is designed for about 11 kV, the approximate number of discs in a string for a 132 kV line (phase voltage about 76 kV) is'), stem_md = 'If each disc of a suspension insulator is designed for about 11 kV, the approximate number of discs in a string for a 132 kV line (phase voltage about 76 kV) is
-', solution_md = '**Idea used:** discs ≈ phase voltage ÷ 11 kV, plus a margin (see *Insulator types and materials → Types of insulators*).
+', solution_md = '**Answer: (B) 7 to 9.**
 
-$76/11 \approx 7$; in practice 8 to 9 discs are used for 132 kV. (C) wrongly divides the line voltage.
+### The idea
+A string stands between line and earth: phase voltage.
 
-**Answer: (B).**
+### This question
+$\dfrac{76}{11}\approx 7$ and a few more. The great trap is (C): 132/11.
+
+```remember
+**132: 9, 220: 14, 400: 23.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23843,15 +25151,31 @@ $76/11 \approx 7$; in practice 8 to 9 discs are used for 132 kV. (C) wrongly div
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'For an insulator, the ratio of puncture strength to flashover voltage should be', 'For an insulator, the ratio of puncture strength to flashover voltage should be
-', '**Idea used:** failure should be a flashover through air, not a puncture through the body (see *Insulator types and materials → What an insulator must do*).
+', '**Answer: (C) high (much more than 1).**
 
-**Answer: (C).**
+### The idea
+If it must fail, then outside through the air: nothing broken. A hole through the body means a new insulator.
+
+### This question
+Option (C). The great trap is (B).
+
+```remember
+**Safety factor, about 10 for pin type.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For an insulator, the ratio of puncture strength to flashover voltage should be'), stem_md = 'For an insulator, the ratio of puncture strength to flashover voltage should be
-', solution_md = '**Idea used:** failure should be a flashover through air, not a puncture through the body (see *Insulator types and materials → What an insulator must do*).
+', solution_md = '**Answer: (C) high (much more than 1).**
 
-**Answer: (C).**
+### The idea
+If it must fail, then outside through the air: nothing broken. A hole through the body means a new insulator.
+
+### This question
+Option (C). The great trap is (B).
+
+```remember
+**Safety factor, about 10 for pin type.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23877,19 +25201,35 @@ $76/11 \approx 7$; in practice 8 to 9 discs are used for 132 kV. (C) wrongly div
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Insulator has temperature coefficient of resistance.', 'Insulator has ______ temperature coefficient of resistance.
-', '**Idea used:** the resistance of an insulating material falls as it gets hotter (see *Insulator types and materials → What an insulator must do*).
+', '**Answer: (B) negative.**
+
+### The idea
+Heat shakes a few electrons free: it insulates less.
+
+### This question
+Negative. The great trap is (C): metals.
+
+```remember
+**Metal +, insulator and semiconductor −.**
+```
 
 **Asked before (APSC):** APSC JE (PHE) 2025 Q15.
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Insulator has temperature coefficient of resistance.'), stem_md = 'Insulator has ______ temperature coefficient of resistance.
-', solution_md = '**Idea used:** the resistance of an insulating material falls as it gets hotter (see *Insulator types and materials → What an insulator must do*).
+', solution_md = '**Answer: (B) negative.**
+
+### The idea
+Heat shakes a few electrons free: it insulates less.
+
+### This question
+Negative. The great trap is (C): metals.
+
+```remember
+**Metal +, insulator and semiconductor −.**
+```
 
 **Asked before (APSC):** APSC JE (PHE) 2025 Q15.
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23915,15 +25255,31 @@ $76/11 \approx 7$; in practice 8 to 9 discs are used for 132 kV. (C) wrongly div
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The material most commonly used for overhead line insulators is', 'The material most commonly used for overhead line insulators is
-', '**Idea used:** see *Insulator types and materials → Insulator materials*.
+', '**Answer: (B) porcelain.**
 
-**Answer: (B).**
+### The idea
+Hard, smooth, rain washes it, sun does not harm it.
+
+### This question
+Porcelain. The great trap is (C): for indoor wires.
+
+```remember
+**Also glass (one sees the damage) and polymer.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The material most commonly used for overhead line insulators is'), stem_md = 'The material most commonly used for overhead line insulators is
-', solution_md = '**Idea used:** see *Insulator types and materials → Insulator materials*.
+', solution_md = '**Answer: (B) porcelain.**
 
-**Answer: (B).**
+### The idea
+Hard, smooth, rain washes it, sun does not harm it.
+
+### This question
+Porcelain. The great trap is (C): for indoor wires.
+
+```remember
+**Also glass (one sees the damage) and polymer.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23949,15 +25305,31 @@ $76/11 \approx 7$; in practice 8 to 9 discs are used for 132 kV. (C) wrongly div
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a string of suspension insulators, the maximum voltage appears across the unit', 'In a string of suspension insulators, the maximum voltage appears across the unit
-', '**Idea used:** the disc nearest the line carries the charging current of every shunt capacitance above it (see *Voltage across a string and string efficiency → Why the voltage is not shared equally*).
+', '**Answer: (B) nearest to the line conductor.**
 
-**Answer: (B).**
+### The idea
+It carries the current for itself and for all the stray paths to the tower above it. More current, more voltage.
+
+### This question
+Option (B). The great trap is (D).
+
+```remember
+**Bottom disc works hardest.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a string of suspension insulators, the maximum voltage appears across the unit'), stem_md = 'In a string of suspension insulators, the maximum voltage appears across the unit
-', solution_md = '**Idea used:** the disc nearest the line carries the charging current of every shunt capacitance above it (see *Voltage across a string and string efficiency → Why the voltage is not shared equally*).
+', solution_md = '**Answer: (B) nearest to the line conductor.**
 
-**Answer: (B).**
+### The idea
+It carries the current for itself and for all the stray paths to the tower above it. More current, more voltage.
+
+### This question
+Option (B). The great trap is (D).
+
+```remember
+**Bottom disc works hardest.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23983,19 +25355,31 @@ $76/11 \approx 7$; in practice 8 to 9 discs are used for 132 kV. (C) wrongly div
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A three-disc string has $m = 0.1$ (shunt capacitance ÷ self capacitance). The ratio of the voltage across the disc nearest the line to that across the disc...', 'A three-disc string has $m = 0.1$ (shunt capacitance ÷ self capacitance). The ratio of the voltage across the disc nearest the line to that across the disc nearest the cross-arm is
-', '**Idea used:** $V_3 = V_1(1 + 3m + m^2)$ (see *Voltage across a string and string efficiency → Why the voltage is not shared equally*).
+', '**Answer: (C) 1.31.**
 
-$1 + 0.3 + 0.01 = 1.31$. (B) wrongly uses $(1 + m)^2$.
+### The idea
+Each disc carries the current of the one above plus the stray current.
 
-**Answer: (C).**
+### This question
+$1+3m+m^2$. The great trap is (B): $(1+m)^2$.
+
+```remember
+**1, 1 + m, 1 + 3m + m².**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps2-p-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A three-disc string has $m = 0.1$ (shunt capacitance ÷ self capacitance). The ratio of the voltage across the disc nearest the line to that across the disc...'), stem_md = 'A three-disc string has $m = 0.1$ (shunt capacitance ÷ self capacitance). The ratio of the voltage across the disc nearest the line to that across the disc nearest the cross-arm is
-', solution_md = '**Idea used:** $V_3 = V_1(1 + 3m + m^2)$ (see *Voltage across a string and string efficiency → Why the voltage is not shared equally*).
+', solution_md = '**Answer: (C) 1.31.**
 
-$1 + 0.3 + 0.01 = 1.31$. (B) wrongly uses $(1 + m)^2$.
+### The idea
+Each disc carries the current of the one above plus the stray current.
 
-**Answer: (C).**
+### This question
+$1+3m+m^2$. The great trap is (B): $(1+m)^2$.
+
+```remember
+**1, 1 + m, 1 + 3m + m².**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps2-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24021,39 +25405,31 @@ $1 + 0.3 + 0.01 = 1.31$. (B) wrongly uses $(1 + m)^2$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A string of 3 discs has $m = 0.1$. Its string efficiency is about', 'A string of 3 discs has $m = 0.1$. Its string efficiency is about
-', '**Idea used:** $\eta = \dfrac{V}{nV_n}$ (see *Voltage across a string and string efficiency → Why the voltage is not shared equally*).
+', '**Answer: (B) 87%.**
 
-```example Working
-:::given $\given{n = 3},\ \given{m = 0.1}$
-:::find $\eta$
-:::step Disc voltages.
-$V_1,\ 1.1V_1,\ 1.31V_1$
-:::step Total.
-$V = 3.41V_1$
-:::step Efficiency.
-$\eta = \dfrac{3.41}{3 \times 1.31} = \dfrac{3.41}{3.93}$
-:::answer $\ans{\eta \approx 87\%}$
+### The idea
+What the string bears against what it would if all were equal.
+
+### This question
+$\dfrac{1+1.1+1.31}{3\cdot1.31} = \dfrac{3.41}{3.93}$. The great trap is (D).
+
+```remember
+**Total ÷ (n · largest).**
 ```
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps2-p-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A string of 3 discs has $m = 0.1$. Its string efficiency is about'), stem_md = 'A string of 3 discs has $m = 0.1$. Its string efficiency is about
-', solution_md = '**Idea used:** $\eta = \dfrac{V}{nV_n}$ (see *Voltage across a string and string efficiency → Why the voltage is not shared equally*).
+', solution_md = '**Answer: (B) 87%.**
 
-```example Working
-:::given $\given{n = 3},\ \given{m = 0.1}$
-:::find $\eta$
-:::step Disc voltages.
-$V_1,\ 1.1V_1,\ 1.31V_1$
-:::step Total.
-$V = 3.41V_1$
-:::step Efficiency.
-$\eta = \dfrac{3.41}{3 \times 1.31} = \dfrac{3.41}{3.93}$
-:::answer $\ans{\eta \approx 87\%}$
+### The idea
+What the string bears against what it would if all were equal.
+
+### This question
+$\dfrac{1+1.1+1.31}{3\cdot1.31} = \dfrac{3.41}{3.93}$. The great trap is (D).
+
+```remember
+**Total ÷ (n · largest).**
 ```
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps2-p-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24079,15 +25455,31 @@ $\eta = \dfrac{3.41}{3 \times 1.31} = \dfrac{3.41}{3.93}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A guard ring is used with a string of suspension insulators to', 'A guard ring is used with a string of suspension insulators to
-', '**Idea used:** static shielding (see *Voltage across a string and string efficiency → Improving the string efficiency*).
+', '**Answer: (B) make the voltage distribution across the discs more uniform.**
 
-**Answer: (B).**
+### The idea
+The ring at line voltage feeds the stray currents from the other side.
+
+### This question
+Option (B). The great trap is (C): just what harms.
+
+```remember
+**Also: keeps an arc away from the discs.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A guard ring is used with a string of suspension insulators to'), stem_md = 'A guard ring is used with a string of suspension insulators to
-', solution_md = '**Idea used:** static shielding (see *Voltage across a string and string efficiency → Improving the string efficiency*).
+', solution_md = '**Answer: (B) make the voltage distribution across the discs more uniform.**
 
-**Answer: (B).**
+### The idea
+The ring at line voltage feeds the stray currents from the other side.
+
+### This question
+Option (B). The great trap is (C): just what harms.
+
+```remember
+**Also: keeps an arc away from the discs.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24113,15 +25505,31 @@ $\eta = \dfrac{3.41}{3 \times 1.31} = \dfrac{3.41}{3.93}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In capacitance grading of a suspension string, the disc with the largest capacitance is placed', 'In capacitance grading of a suspension string, the disc with the largest capacitance is placed
-', '**Idea used:** the disc that would get the most voltage gets the largest capacitance, so its share falls (see *Voltage across a string and string efficiency → Improving the string efficiency*).
+', '**Answer: (B) next to the line conductor.**
 
-**Answer: (B).**
+### The idea
+More capacitance: less voltage for the same current. So put it where the current is largest.
+
+### This question
+Option (B). The great trap is (A).
+
+```remember
+**Largest C at the bottom.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In capacitance grading of a suspension string, the disc with the largest capacitance is placed'), stem_md = 'In capacitance grading of a suspension string, the disc with the largest capacitance is placed
-', solution_md = '**Idea used:** the disc that would get the most voltage gets the largest capacitance, so its share falls (see *Voltage across a string and string efficiency → Improving the string efficiency*).
+', solution_md = '**Answer: (B) next to the line conductor.**
 
-**Answer: (B).**
+### The idea
+More capacitance: less voltage for the same current. So put it where the current is largest.
+
+### This question
+Option (B). The great trap is (A).
+
+```remember
+**Largest C at the bottom.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24147,15 +25555,31 @@ $\eta = \dfrac{3.41}{3 \times 1.31} = \dfrac{3.41}{3.93}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Corona on an overhead line is seen as', 'Corona on an overhead line is seen as
-', '**Idea used:** see *Corona → What corona is*.
+', '**Answer: (B) a faint violet glow with a hissing sound and smell of ozone.**
 
-**Answer: (B).**
+### The idea
+The air close to the wire breaks down, but only there.
+
+### This question
+Option (B). The great trap is (C): a flashover.
+
+```remember
+**Violet, hiss, ozone. Worst in rain.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Corona on an overhead line is seen as'), stem_md = 'Corona on an overhead line is seen as
-', solution_md = '**Idea used:** see *Corona → What corona is*.
+', solution_md = '**Answer: (B) a faint violet glow with a hissing sound and smell of ozone.**
 
-**Answer: (B).**
+### The idea
+The air close to the wire breaks down, but only there.
+
+### This question
+Option (B). The great trap is (C): a flashover.
+
+```remember
+**Violet, hiss, ozone. Worst in rain.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24181,19 +25605,31 @@ $\eta = \dfrac{3.41}{3 \times 1.31} = \dfrac{3.41}{3.93}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The breakdown strength of air at normal temperature and pressure (rms value) used in corona calculations is about', 'The breakdown strength of air at normal temperature and pressure (rms value) used in corona calculations is about
-', '**Idea used:** 30 kV/cm peak = 30/√2 ≈ 21.1 kV/cm rms (see *Corona → What corona is*).
+', '**Answer: (B) 21.1 kV/cm.**
 
-(C) is the peak value.
+### The idea
+30 as peak, as rms divided by √2.
 
-**Answer: (B).**
+### This question
+21.1. The great trap is (C): the peak.
+
+```remember
+**30 peak, 21.1 rms.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The breakdown strength of air at normal temperature and pressure (rms value) used in corona calculations is about'), stem_md = 'The breakdown strength of air at normal temperature and pressure (rms value) used in corona calculations is about
-', solution_md = '**Idea used:** 30 kV/cm peak = 30/√2 ≈ 21.1 kV/cm rms (see *Corona → What corona is*).
+', solution_md = '**Answer: (B) 21.1 kV/cm.**
 
-(C) is the peak value.
+### The idea
+30 as peak, as rms divided by √2.
 
-**Answer: (B).**
+### This question
+21.1. The great trap is (C): the peak.
+
+```remember
+**30 peak, 21.1 rms.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24219,23 +25655,35 @@ $\eta = \dfrac{3.41}{3 \times 1.31} = \dfrac{3.41}{3.93}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The corona loss on a particular system at 50 Hz is 1 kW/phase/km. The corona loss on the same system with supply frequency 25 Hz will be', 'The corona loss on a particular system at 50 Hz is 1 kW/phase/km. The corona loss on the same system with supply frequency 25 Hz will be
-', '**Idea used:** Peek: loss $\propto (f + 25)$ (see *Corona → Critical voltages*).
+', '**Answer: (C) 0.667 kW/phase/km.**
 
-$\dfrac{25 + 25}{50 + 25} = \dfrac{50}{75} = 0.667$.
+### The idea
+Peek''s formula has not f, but f + 25.
+
+### This question
+$\dfrac{50}{75}$. The great trap is (B): halved like f.
+
+```remember
+**(f + 25).**
+```
 
 **Asked before (APSC):** APSC JE (PHE) 2025 Q42, word for word.
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps2-p-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The corona loss on a particular system at 50 Hz is 1 kW/phase/km. The corona loss on the same system with supply frequency 25 Hz will be'), stem_md = 'The corona loss on a particular system at 50 Hz is 1 kW/phase/km. The corona loss on the same system with supply frequency 25 Hz will be
-', solution_md = '**Idea used:** Peek: loss $\propto (f + 25)$ (see *Corona → Critical voltages*).
+', solution_md = '**Answer: (C) 0.667 kW/phase/km.**
 
-$\dfrac{25 + 25}{50 + 25} = \dfrac{50}{75} = 0.667$.
+### The idea
+Peek''s formula has not f, but f + 25.
+
+### This question
+$\dfrac{50}{75}$. The great trap is (B): halved like f.
+
+```remember
+**(f + 25).**
+```
 
 **Asked before (APSC):** APSC JE (PHE) 2025 Q42, word for word.
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps2-p-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24261,19 +25709,31 @@ $\dfrac{25 + 25}{50 + 25} = \dfrac{50}{75} = 0.667$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Corona loss in a transmission line increases when', 'Corona loss in a transmission line increases when
-', '**Idea used:** $V_d \propto \delta$; thin air breaks down more easily (see *Corona → Factors that affect corona*).
+', '**Answer: (C) the air density decreases (as in hilly areas).**
 
-(A) and (B) reduce corona; (D) does not affect it.
+### The idea
+In thin air electrons get a longer run-up and break the air more easily.
 
-**Answer: (C).**
+### This question
+Option (C). The great trap is (D): corona asks for the voltage, not the current.
+
+```remember
+**Hills, rain, rough wire: more corona.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Corona loss in a transmission line increases when'), stem_md = 'Corona loss in a transmission line increases when
-', solution_md = '**Idea used:** $V_d \propto \delta$; thin air breaks down more easily (see *Corona → Factors that affect corona*).
+', solution_md = '**Answer: (C) the air density decreases (as in hilly areas).**
 
-(A) and (B) reduce corona; (D) does not affect it.
+### The idea
+In thin air electrons get a longer run-up and break the air more easily.
 
-**Answer: (C).**
+### This question
+Option (C). The great trap is (D): corona asks for the voltage, not the current.
+
+```remember
+**Hills, rain, rough wire: more corona.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24303,13 +25763,19 @@ $\dfrac{25 + 25}{50 + 25} = \dfrac{50}{75} = 0.667$.
 1. Bundle conductors reduce the corona loss.
 2. Bundle conductors increase the inductance and reduce the capacitance.
 3. Corona loss causes radio interference in adjoining telephone lines.
-', '**Idea used:** see *Corona → Ways to reduce corona*.
+', '**Answer: (D) 1 and 3 only.**
 
-Statement 2 is the wrong way round: bundling **reduces** inductance and **increases** capacitance.
+### The idea
+A bundle acts like one very thick conductor: gentle field, less L, more C.
+
+### This question
+Statement 2 has it upside down. The great trap is (B).
+
+```remember
+**Thicker: L down, C up.**
+```
 
 **Asked before (APSC):** APSC JE (PHE) 2025 Q40, word for word.
-
-**Answer: (D).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following is/are correct? 1. Bundle conductors reduce the corona loss. 2. Bundle conductors increase the inductance and reduce the capacitance....'), stem_md = 'Which of the following is/are correct?
@@ -24317,13 +25783,19 @@ Statement 2 is the wrong way round: bundling **reduces** inductance and **increa
 1. Bundle conductors reduce the corona loss.
 2. Bundle conductors increase the inductance and reduce the capacitance.
 3. Corona loss causes radio interference in adjoining telephone lines.
-', solution_md = '**Idea used:** see *Corona → Ways to reduce corona*.
+', solution_md = '**Answer: (D) 1 and 3 only.**
 
-Statement 2 is the wrong way round: bundling **reduces** inductance and **increases** capacitance.
+### The idea
+A bundle acts like one very thick conductor: gentle field, less L, more C.
+
+### This question
+Statement 2 has it upside down. The great trap is (B).
+
+```remember
+**Thicker: L down, C up.**
+```
 
 **Asked before (APSC):** APSC JE (PHE) 2025 Q40, word for word.
-
-**Answer: (D).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24349,19 +25821,31 @@ Statement 2 is the wrong way round: bundling **reduces** inductance and **increa
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'For a smooth conductor of radius 1 cm with spacing 100 cm, $m0 = 1$ and $\delta = 1$ ($\ln 100 = 4.6$), the critical disruptive voltage per phase is about', 'For a smooth conductor of radius 1 cm with spacing 100 cm, $m_0 = 1$ and $\delta = 1$ ($\ln 100 = 4.6$), the critical disruptive voltage per phase is about
-', '**Idea used:** $V_d = m_0g_0\delta r\ln(d/r)$ with $g_0 = 21.1$ kV/cm (see *Corona → Critical voltages*).
+', '**Answer: (B) 97 kV.**
 
-$1 \times 21.1 \times 1 \times 1 \times 4.6 \approx 97$ kV per phase. (C) is the line value.
+### The idea
+Voltage at which the air at the wire gives way: 21.1 · r · ln(d/r).
 
-**Answer: (B).**
+### This question
+$21.1\cdot4.6$. The great trap is (C): times √3, line to line.
+
+```remember
+**V = g₀ · r · ln(d/r), per phase.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps2-p-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For a smooth conductor of radius 1 cm with spacing 100 cm, $m0 = 1$ and $\delta = 1$ ($\ln 100 = 4.6$), the critical disruptive voltage per phase is about'), stem_md = 'For a smooth conductor of radius 1 cm with spacing 100 cm, $m_0 = 1$ and $\delta = 1$ ($\ln 100 = 4.6$), the critical disruptive voltage per phase is about
-', solution_md = '**Idea used:** $V_d = m_0g_0\delta r\ln(d/r)$ with $g_0 = 21.1$ kV/cm (see *Corona → Critical voltages*).
+', solution_md = '**Answer: (B) 97 kV.**
 
-$1 \times 21.1 \times 1 \times 1 \times 4.6 \approx 97$ kV per phase. (C) is the line value.
+### The idea
+Voltage at which the air at the wire gives way: 21.1 · r · ln(d/r).
 
-**Answer: (B).**
+### This question
+$21.1\cdot4.6$. The great trap is (C): times √3, line to line.
+
+```remember
+**V = g₀ · r · ln(d/r), per phase.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps2-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24387,15 +25871,31 @@ $1 \times 21.1 \times 1 \times 1 \times 4.6 \approx 97$ kV per phase. (C) is the
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The earth (ground) wire at the top of a transmission tower is mainly used to', 'The earth (ground) wire at the top of a transmission tower is mainly used to
-', '**Idea used:** see *Line conductors and supports → Main parts of an overhead line*.
+', '**Answer: (B) protect the line conductors from direct lightning strokes.**
 
-**Answer: (B).**
+### The idea
+An umbrella over the lines.
+
+### This question
+Option (B). The great trap is (A).
+
+```remember
+**On top, earthed at each tower.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The earth (ground) wire at the top of a transmission tower is mainly used to'), stem_md = 'The earth (ground) wire at the top of a transmission tower is mainly used to
-', solution_md = '**Idea used:** see *Line conductors and supports → Main parts of an overhead line*.
+', solution_md = '**Answer: (B) protect the line conductors from direct lightning strokes.**
 
-**Answer: (B).**
+### The idea
+An umbrella over the lines.
+
+### This question
+Option (B). The great trap is (A).
+
+```remember
+**On top, earthed at each tower.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24421,19 +25921,31 @@ $1 \times 21.1 \times 1 \times 1 \times 4.6 \approx 97$ kV per phase. (C) is the
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Compared with a copper conductor of the same resistance, an aluminium conductor is', 'Compared with a copper conductor of the same resistance, an aluminium conductor is
-', '**Idea used:** aluminium has about 60% of copper''s conductivity but about 1/3 of its density (see *Line conductors and supports → Conductor materials*).
+', '**Answer: (B) larger in diameter and lighter.**
 
-It needs more cross-section, so it is larger in diameter, yet about half the weight. The larger diameter also reduces corona.
+### The idea
+Aluminium conducts less, so it must be thicker; but it weighs only a third.
 
-**Answer: (B).**
+### This question
+Option (B). The great trap is (D).
+
+```remember
+**1.6 times the area, half the weight.** And thicker helps against corona.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Compared with a copper conductor of the same resistance, an aluminium conductor is'), stem_md = 'Compared with a copper conductor of the same resistance, an aluminium conductor is
-', solution_md = '**Idea used:** aluminium has about 60% of copper''s conductivity but about 1/3 of its density (see *Line conductors and supports → Conductor materials*).
+', solution_md = '**Answer: (B) larger in diameter and lighter.**
 
-It needs more cross-section, so it is larger in diameter, yet about half the weight. The larger diameter also reduces corona.
+### The idea
+Aluminium conducts less, so it must be thicker; but it weighs only a third.
 
-**Answer: (B).**
+### This question
+Option (B). The great trap is (D).
+
+```remember
+**1.6 times the area, half the weight.** And thicker helps against corona.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24459,15 +25971,31 @@ It needs more cross-section, so it is larger in diameter, yet about half the wei
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If the working tension of a line is doubled (everything else the same), the sag becomes', 'If the working tension of a line is doubled (everything else the same), the sag becomes
-', '**Idea used:** $S = \dfrac{wl^2}{8T}$, so $S \propto 1/T$ (see *Sag and tension → Supports at the same level*).
+', '**Answer: (B) half.**
 
-**Answer: (B).**
+### The idea
+Pull twice as hard, hangs half as deep.
+
+### This question
+Half. The great trap is (C).
+
+```remember
+**S ∝ 1/T.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the working tension of a line is doubled (everything else the same), the sag becomes'), stem_md = 'If the working tension of a line is doubled (everything else the same), the sag becomes
-', solution_md = '**Idea used:** $S = \dfrac{wl^2}{8T}$, so $S \propto 1/T$ (see *Sag and tension → Supports at the same level*).
+', solution_md = '**Answer: (B) half.**
 
-**Answer: (B).**
+### The idea
+Pull twice as hard, hangs half as deep.
+
+### This question
+Half. The great trap is (C).
+
+```remember
+**S ∝ 1/T.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24493,19 +26021,31 @@ It needs more cross-section, so it is larger in diameter, yet about half the wei
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Span 300 m, conductor weight 1 kg/m, tension 2250 kg. One support is 6 m higher than the other. The lowest point of the conductor is at a horizontal...', 'Span 300 m, conductor weight 1 kg/m, tension 2250 kg. One support is 6 m higher than the other. The lowest point of the conductor is at a horizontal distance from the lower support of
-', '**Idea used:** $x_1 = \dfrac{l}{2} - \dfrac{Th}{wl}$ (see *Sag and tension → Supports at different levels*).
+', '**Answer: (B) 105 m.**
 
-$\dfrac{2250 \times 6}{300} = 45$; $x_1 = 150 - 45 = 105$ m. (C) is the distance from the higher support.
+### The idea
+From the middle (150) shift towards the lower support by Th/wl.
 
-**Answer: (B).**
+### This question
+$\dfrac{2250\cdot6}{300} = 45$; $150-45$. The great trap is (C): from the higher one.
+
+```remember
+**Lower: minus. Higher: plus.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps2-p-032', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Span 300 m, conductor weight 1 kg/m, tension 2250 kg. One support is 6 m higher than the other. The lowest point of the conductor is at a horizontal...'), stem_md = 'Span 300 m, conductor weight 1 kg/m, tension 2250 kg. One support is 6 m higher than the other. The lowest point of the conductor is at a horizontal distance from the lower support of
-', solution_md = '**Idea used:** $x_1 = \dfrac{l}{2} - \dfrac{Th}{wl}$ (see *Sag and tension → Supports at different levels*).
+', solution_md = '**Answer: (B) 105 m.**
 
-$\dfrac{2250 \times 6}{300} = 45$; $x_1 = 150 - 45 = 105$ m. (C) is the distance from the higher support.
+### The idea
+From the middle (150) shift towards the lower support by Th/wl.
 
-**Answer: (B).**
+### This question
+$\dfrac{2250\cdot6}{300} = 45$; $150-45$. The great trap is (C): from the higher one.
+
+```remember
+**Lower: minus. Higher: plus.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps2-p-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24531,15 +26071,31 @@ $\dfrac{2250 \times 6}{300} = 45$; $x_1 = 150 - 45 = 105$ m. (C) is the distance
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A conductor has a breaking strength of 4000 kg. With a factor of safety of 2, the working tension used in sag calculations is', 'A conductor has a breaking strength of 4000 kg. With a factor of safety of 2, the working tension used in sag calculations is
-', '**Idea used:** $T$ = breaking strength ÷ factor of safety (see *Sag and tension → Why a line sags*).
+', '**Answer: (C) 2000 kg.**
 
-**Answer: (C).**
+### The idea
+Safety 2: use only half of what it could bear.
+
+### This question
+2000. The great trap is (A).
+
+```remember
+**T = strength ÷ safety.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A conductor has a breaking strength of 4000 kg. With a factor of safety of 2, the working tension used in sag calculations is'), stem_md = 'A conductor has a breaking strength of 4000 kg. With a factor of safety of 2, the working tension used in sag calculations is
-', solution_md = '**Idea used:** $T$ = breaking strength ÷ factor of safety (see *Sag and tension → Why a line sags*).
+', solution_md = '**Answer: (C) 2000 kg.**
 
-**Answer: (C).**
+### The idea
+Safety 2: use only half of what it could bear.
+
+### This question
+2000. The great trap is (A).
+
+```remember
+**T = strength ÷ safety.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24565,19 +26121,31 @@ $\dfrac{2250 \times 6}{300} = 45$; $x_1 = 150 - 45 = 105$ m. (C) is the distance
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Shackle insulators are generally used for', 'Shackle insulators are generally used for
-', '**Idea used:** see *Insulator types and materials → Types of insulators*.
+', '**Answer: (B) low-voltage distribution lines.**
 
-River crossings use strain strings; bus bars use post insulators.
+### The idea
+The small spool on the pole in the street.
 
-**Answer: (B).**
+### This question
+Option (B). The great trap is (C): strain strings.
+
+```remember
+**Shackle: LV, at bends and ends.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Shackle insulators are generally used for'), stem_md = 'Shackle insulators are generally used for
-', solution_md = '**Idea used:** see *Insulator types and materials → Types of insulators*.
+', solution_md = '**Answer: (B) low-voltage distribution lines.**
 
-River crossings use strain strings; bus bars use post insulators.
+### The idea
+The small spool on the pole in the street.
 
-**Answer: (B).**
+### This question
+Option (B). The great trap is (C): strain strings.
+
+```remember
+**Shackle: LV, at bends and ends.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24603,19 +26171,31 @@ River crossings use strain strings; bus bars use post insulators.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The sheds (petticoats) on an insulator are provided to', 'The sheds (petticoats) on an insulator are provided to
-', '**Idea used:** see *Insulator types and materials → What an insulator must do*.
+', '**Answer: (B) increase the creepage (leakage) distance along the surface.**
 
-A longer surface path means less leakage and fewer flashovers in rain.
+### The idea
+Up and down along the folds is a long way; and under each fold it stays dry.
 
-**Answer: (B).**
+### This question
+Option (B). The great trap is (C).
+
+```remember
+**Dirty air: longer creepage.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The sheds (petticoats) on an insulator are provided to'), stem_md = 'The sheds (petticoats) on an insulator are provided to
-', solution_md = '**Idea used:** see *Insulator types and materials → What an insulator must do*.
+', solution_md = '**Answer: (B) increase the creepage (leakage) distance along the surface.**
 
-A longer surface path means less leakage and fewer flashovers in rain.
+### The idea
+Up and down along the folds is a long way; and under each fold it stays dry.
 
-**Answer: (B).**
+### This question
+Option (B). The great trap is (C).
+
+```remember
+**Dirty air: longer creepage.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24641,19 +26221,31 @@ A longer surface path means less leakage and fewer flashovers in rain.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A two-disc string has $m = 0.25$. If the voltage across the disc nearest the cross-arm is 8 kV, the voltage of the line conductor to earth is', 'A two-disc string has $m = 0.25$. If the voltage across the disc nearest the cross-arm is 8 kV, the voltage of the line conductor to earth is
-', '**Idea used:** $V_2 = V_1(1 + m)$ (see *Voltage across a string and string efficiency → Why the voltage is not shared equally*).
+', '**Answer: (B) 18 kV.**
 
-$V_2 = 8 \times 1.25 = 10$ kV; $V = 8 + 10 = 18$ kV.
+### The idea
+The lower disc has a quarter more.
 
-**Answer: (B).**
+### This question
+$8+10$. The great trap is (A): equal.
+
+```remember
+**V₂ = V₁(1 + m).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps2-p-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A two-disc string has $m = 0.25$. If the voltage across the disc nearest the cross-arm is 8 kV, the voltage of the line conductor to earth is'), stem_md = 'A two-disc string has $m = 0.25$. If the voltage across the disc nearest the cross-arm is 8 kV, the voltage of the line conductor to earth is
-', solution_md = '**Idea used:** $V_2 = V_1(1 + m)$ (see *Voltage across a string and string efficiency → Why the voltage is not shared equally*).
+', solution_md = '**Answer: (B) 18 kV.**
 
-$V_2 = 8 \times 1.25 = 10$ kV; $V = 8 + 10 = 18$ kV.
+### The idea
+The lower disc has a quarter more.
 
-**Answer: (B).**
+### This question
+$8+10$. The great trap is (A): equal.
+
+```remember
+**V₂ = V₁(1 + m).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps2-p-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24679,15 +26271,31 @@ $V_2 = 8 \times 1.25 = 10$ kV; $V = 8 + 10 = 18$ kV.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The string efficiency of a suspension insulator string', 'The string efficiency of a suspension insulator string
-', '**Idea used:** see *Voltage across a string and string efficiency → Improving the string efficiency*.
+', '**Answer: (B) decreases with the number of discs.**
 
-**Answer: (B).**
+### The idea
+The longer the string, the more stray paths, the more unequal.
+
+### This question
+Option (B). The great trap is (A): the total voltage does rise.
+
+```remember
+**Long string: low efficiency.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-037', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The string efficiency of a suspension insulator string'), stem_md = 'The string efficiency of a suspension insulator string
-', solution_md = '**Idea used:** see *Voltage across a string and string efficiency → Improving the string efficiency*.
+', solution_md = '**Answer: (B) decreases with the number of discs.**
 
-**Answer: (B).**
+### The idea
+The longer the string, the more stray paths, the more unequal.
+
+### This question
+Option (B). The great trap is (A): the total voltage does rise.
+
+```remember
+**Long string: low efficiency.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24713,15 +26321,31 @@ $V_2 = 8 \times 1.25 = 10$ kV; $V = 8 + 10 = 18$ kV.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'String efficiency can be improved by', 'String efficiency can be improved by
-', '**Idea used:** a longer cross-arm moves the string away from the tower, reducing $m$ (see *Voltage across a string and string efficiency → Improving the string efficiency*).
+', '**Answer: (B) using longer cross-arms.**
 
-**Answer: (B).**
+### The idea
+Farther from the tower: fewer stray paths.
+
+### This question
+Option (B). The great trap is (C): at the wrong end.
+
+```remember
+**Longer arm, grading, guard ring.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-038', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'String efficiency can be improved by'), stem_md = 'String efficiency can be improved by
-', solution_md = '**Idea used:** a longer cross-arm moves the string away from the tower, reducing $m$ (see *Voltage across a string and string efficiency → Improving the string efficiency*).
+', solution_md = '**Answer: (B) using longer cross-arms.**
 
-**Answer: (B).**
+### The idea
+Farther from the tower: fewer stray paths.
+
+### This question
+Option (B). The great trap is (C): at the wrong end.
+
+```remember
+**Longer arm, grading, guard ring.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24747,15 +26371,31 @@ $V_2 = 8 \times 1.25 = 10$ kV; $V = 8 + 10 = 18$ kV.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'One advantage of corona is that it', 'One advantage of corona is that it
-', '**Idea used:** see *Corona → Good and bad effects*.
+', '**Answer: (B) reduces the effect of lightning and switching surges.**
 
-**Answer: (B).**
+### The idea
+A surge spends its strength in the glow.
+
+### This question
+Option (B). The great trap is (D): it is itself a loss.
+
+```remember
+**Corona: a natural safety valve.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-039', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'One advantage of corona is that it'), stem_md = 'One advantage of corona is that it
-', solution_md = '**Idea used:** see *Corona → Good and bad effects*.
+', solution_md = '**Answer: (B) reduces the effect of lightning and switching surges.**
 
-**Answer: (B).**
+### The idea
+A surge spends its strength in the glow.
+
+### This question
+Option (B). The great trap is (D): it is itself a loss.
+
+```remember
+**Corona: a natural safety valve.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-039', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24781,19 +26421,31 @@ $V_2 = 8 \times 1.25 = 10$ kV; $V = 8 + 10 = 18$ kV.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The air density factor $\delta$ is', 'The air density factor $\delta$ is
-', '**Idea used:** density rises with pressure $b$ and falls with temperature $t$ (see *Corona → Critical voltages*).
+', '**Answer: (A) $\dfrac{3.92\,b}{273 + t}$.**
 
-At $b = 76$ cm and $t = 25$ °C, $\delta = 1$.
+### The idea
+More pressure: denser. Warmer: thinner. So b on top, T below.
 
-**Answer: (A).**
+### This question
+Option (A). The great trap is (C): exchanged.
+
+```remember
+**76 cm, 25 °C: δ = 1.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-040', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The air density factor $\delta$ is'), stem_md = 'The air density factor $\delta$ is
-', solution_md = '**Idea used:** density rises with pressure $b$ and falls with temperature $t$ (see *Corona → Critical voltages*).
+', solution_md = '**Answer: (A) $\dfrac{3.92\,b}{273 + t}$.**
 
-At $b = 76$ cm and $t = 25$ °C, $\delta = 1$.
+### The idea
+More pressure: denser. Warmer: thinner. So b on top, T below.
 
-**Answer: (A).**
+### This question
+Option (A). The great trap is (C): exchanged.
+
+```remember
+**76 cm, 25 °C: δ = 1.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-040', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24819,15 +26471,31 @@ At $b = 76$ cm and $t = 25$ °C, $\delta = 1$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The visual critical voltage of a line is', 'The visual critical voltage of a line is
-', '**Idea used:** corona starts at $V_d$, but the glow becomes visible only at a somewhat higher voltage (see *Corona → Critical voltages*).
+', '**Answer: (C) higher than the critical disruptive voltage.**
 
-**Answer: (C).**
+### The idea
+First it begins, then one sees it.
+
+### This question
+Option (C). The great trap is (A).
+
+```remember
+**Start, then glow.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-041', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The visual critical voltage of a line is'), stem_md = 'The visual critical voltage of a line is
-', solution_md = '**Idea used:** corona starts at $V_d$, but the glow becomes visible only at a somewhat higher voltage (see *Corona → Critical voltages*).
+', solution_md = '**Answer: (C) higher than the critical disruptive voltage.**
 
-**Answer: (C).**
+### The idea
+First it begins, then one sees it.
+
+### This question
+Option (C). The great trap is (A).
+
+```remember
+**Start, then glow.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-041', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24853,15 +26521,31 @@ At $b = 76$ cm and $t = 25$ °C, $\delta = 1$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'According to Peek''s formula, corona power loss varies as', 'According to Peek''s formula, corona power loss varies as
-', '**Idea used:** see *Corona → Critical voltages*.
+', '**Answer: (B) $(V - V_d)^2$.**
 
-**Answer: (B).**
+### The idea
+Only what is above the limit counts, and squared.
+
+### This question
+Option (B). The great trap is (C).
+
+```remember
+**Below V_d: no loss (in fair weather).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-042', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'According to Peek''s formula, corona power loss varies as'), stem_md = 'According to Peek''s formula, corona power loss varies as
-', solution_md = '**Idea used:** see *Corona → Critical voltages*.
+', solution_md = '**Answer: (B) $(V - V_d)^2$.**
 
-**Answer: (B).**
+### The idea
+Only what is above the limit counts, and squared.
+
+### This question
+Option (B). The great trap is (C).
+
+```remember
+**Below V_d: no loss (in fair weather).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-042', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -26539,19 +28223,35 @@ Insulation resistance: length ×4 → resistance **÷4**. Only the copper adds u
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The extra high-tension cables are usually filled with thin oil under pressure or gas filled because', 'The extra high-tension cables are usually filled with thin oil under pressure or gas filled because
-', '**Idea used:** voids (air pockets) in paper insulation ionise and damage it; pressure stops them forming (see *Cable construction and types → Types of cables*).
+', '**Answer: (A) the pressure of oil or gas will avoid the formation of voids.**
+
+### The idea
+The cable warms and cools, and small bubbles form in the paper. In them the field is strongest and the air weakest: they spark and eat the paper. Pressure keeps them filled.
+
+### This question
+Option (A). The great trap is (C): the result, not the reason.
+
+```remember
+**The enemy in the cable: the bubble.**
+```
 
 **Asked before (APSC):** APSC UTO (Electrical) 2025 Q77, word for word.
-
-**Answer: (A).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The extra high-tension cables are usually filled with thin oil under pressure or gas filled because'), stem_md = 'The extra high-tension cables are usually filled with thin oil under pressure or gas filled because
-', solution_md = '**Idea used:** voids (air pockets) in paper insulation ionise and damage it; pressure stops them forming (see *Cable construction and types → Types of cables*).
+', solution_md = '**Answer: (A) the pressure of oil or gas will avoid the formation of voids.**
+
+### The idea
+The cable warms and cools, and small bubbles form in the paper. In them the field is strongest and the air weakest: they spark and eat the paper. Pressure keeps them filled.
+
+### This question
+Option (A). The great trap is (C): the result, not the reason.
+
+```remember
+**The enemy in the cable: the bubble.**
+```
 
 **Asked before (APSC):** APSC UTO (Electrical) 2025 Q77, word for word.
-
-**Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -26577,19 +28277,31 @@ Insulation resistance: length ×4 → resistance **÷4**. Only the copper adds u
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The main purpose of the lead (metallic) sheath of a cable is to', 'The main purpose of the lead (metallic) sheath of a cable is to
-', '**Idea used:** see *Cable construction and types → Parts of a cable*.
+', '**Answer: (B) keep moisture and gases out of the insulation.**
 
-Mechanical strength comes from the armouring.
+### The idea
+A raincoat for the paper.
 
-**Answer: (B).**
+### This question
+Option (B). The great trap is (A): the steel armour.
+
+```remember
+**Sheath: water. Armour: spade.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The main purpose of the lead (metallic) sheath of a cable is to'), stem_md = 'The main purpose of the lead (metallic) sheath of a cable is to
-', solution_md = '**Idea used:** see *Cable construction and types → Parts of a cable*.
+', solution_md = '**Answer: (B) keep moisture and gases out of the insulation.**
 
-Mechanical strength comes from the armouring.
+### The idea
+A raincoat for the paper.
 
-**Answer: (B).**
+### This question
+Option (B). The great trap is (A): the steel armour.
+
+```remember
+**Sheath: water. Armour: spade.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -26615,15 +28327,31 @@ Mechanical strength comes from the armouring.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Armouring in an underground cable is provided to', 'Armouring in an underground cable is provided to
-', '**Idea used:** see *Cable construction and types → Parts of a cable*.
+', '**Answer: (A) protect the cable from mechanical injury.**
 
-**Answer: (A).**
+### The idea
+Steel wires against stones and spades.
+
+### This question
+Option (A). The great trap is (D): the sheath.
+
+```remember
+**From inside: core, insulation, sheath, bedding, armour, serving.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Armouring in an underground cable is provided to'), stem_md = 'Armouring in an underground cable is provided to
-', solution_md = '**Idea used:** see *Cable construction and types → Parts of a cable*.
+', solution_md = '**Answer: (A) protect the cable from mechanical injury.**
 
-**Answer: (A).**
+### The idea
+Steel wires against stones and spades.
+
+### This question
+Option (A). The great trap is (D): the sheath.
+
+```remember
+**From inside: core, insulation, sheath, bedding, armour, serving.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -26649,15 +28377,31 @@ Mechanical strength comes from the armouring.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Belted cables are generally used for voltages up to', 'Belted cables are generally used for voltages up to
-', '**Idea used:** above about 11 kV the tangential stress in a belted cable causes breakdown (see *Cable construction and types → Types of cables*).
+', '**Answer: (B) 11 kV.**
 
-**Answer: (B).**
+### The idea
+In a belted cable the field also runs **along** the paper layers, where it is weak.
+
+### This question
+11 kV. The great trap is (C): screened ones.
+
+```remember
+**Belted 11, screened 33 to 66, pressure above.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Belted cables are generally used for voltages up to'), stem_md = 'Belted cables are generally used for voltages up to
-', solution_md = '**Idea used:** above about 11 kV the tangential stress in a belted cable causes breakdown (see *Cable construction and types → Types of cables*).
+', solution_md = '**Answer: (B) 11 kV.**
 
-**Answer: (B).**
+### The idea
+In a belted cable the field also runs **along** the paper layers, where it is weak.
+
+### This question
+11 kV. The great trap is (C): screened ones.
+
+```remember
+**Belted 11, screened 33 to 66, pressure above.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -26683,15 +28427,31 @@ Mechanical strength comes from the armouring.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a screened (H-type) cable, the electric field inside the insulation is', 'In a screened (H-type) cable, the electric field inside the insulation is
-', '**Idea used:** each core has an earthed metallised screen, so the field runs straight from the core to its own screen (see *Cable construction and types → Types of cables*).
+', '**Answer: (A) purely radial.**
 
-**Answer: (A).**
+### The idea
+Each core has its own earthed coat: the field goes straight outward.
+
+### This question
+Radial. The great trap is (D): belted.
+
+```remember
+**H for Hochstadter.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a screened (H-type) cable, the electric field inside the insulation is'), stem_md = 'In a screened (H-type) cable, the electric field inside the insulation is
-', solution_md = '**Idea used:** each core has an earthed metallised screen, so the field runs straight from the core to its own screen (see *Cable construction and types → Types of cables*).
+', solution_md = '**Answer: (A) purely radial.**
 
-**Answer: (A).**
+### The idea
+Each core has its own earthed coat: the field goes straight outward.
+
+### This question
+Radial. The great trap is (D): belted.
+
+```remember
+**H for Hochstadter.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -26717,15 +28477,31 @@ Mechanical strength comes from the armouring.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Compared with an overhead line of the same voltage and length, an underground cable has', 'Compared with an overhead line of the same voltage and length, an underground cable has
-', '**Idea used:** conductors very close together with a high-permittivity insulation between them (see *Cable construction and types → Why underground cables*).
+', '**Answer: (B) higher capacitance and lower inductance.**
 
-**Answer: (B).**
+### The idea
+Close together: much capacitance, little loop.
+
+### This question
+Option (B). The great trap is (A): turned round.
+
+```remember
+**So long AC cables drown in charging current.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Compared with an overhead line of the same voltage and length, an underground cable has'), stem_md = 'Compared with an overhead line of the same voltage and length, an underground cable has
-', solution_md = '**Idea used:** conductors very close together with a high-permittivity insulation between them (see *Cable construction and types → Why underground cables*).
+', solution_md = '**Answer: (B) higher capacitance and lower inductance.**
 
-**Answer: (B).**
+### The idea
+Close together: much capacitance, little loop.
+
+### This question
+Option (B). The great trap is (A): turned round.
+
+```remember
+**So long AC cables drown in charging current.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -26751,23 +28527,35 @@ Mechanical strength comes from the armouring.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If the insulation resistance of 2 m long sample of a cable is 10 MΩ, then an 8 m long sample of the same will have an insulation resistance of', 'If the insulation resistance of 2 m long sample of a cable is 10 MΩ, then an 8 m long sample of the same will have an insulation resistance of
-', '**Idea used:** insulation resistance ∝ 1/length (see *Insulation resistance → Insulation resistance of a single-core cable*).
+', '**Answer: (B) 2·5 MΩ.**
 
-Length × 4, so $10 \div 4 = 2.5$ MΩ. (A) treats it like conductor resistance.
+### The idea
+More length: more places to leak, side by side.
+
+### This question
+A quarter. The great trap is (A): as with the conductor.
+
+```remember
+**R_ins ∝ 1/l.**
+```
 
 **Asked before (APSC):** APSC Range Forest Officer 2025 Q54, word for word.
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the insulation resistance of 2 m long sample of a cable is 10 MΩ, then an 8 m long sample of the same will have an insulation resistance of'), stem_md = 'If the insulation resistance of 2 m long sample of a cable is 10 MΩ, then an 8 m long sample of the same will have an insulation resistance of
-', solution_md = '**Idea used:** insulation resistance ∝ 1/length (see *Insulation resistance → Insulation resistance of a single-core cable*).
+', solution_md = '**Answer: (B) 2·5 MΩ.**
 
-Length × 4, so $10 \div 4 = 2.5$ MΩ. (A) treats it like conductor resistance.
+### The idea
+More length: more places to leak, side by side.
+
+### This question
+A quarter. The great trap is (A): as with the conductor.
+
+```remember
+**R_ins ∝ 1/l.**
+```
 
 **Asked before (APSC):** APSC Range Forest Officer 2025 Q54, word for word.
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -26793,43 +28581,35 @@ Length × 4, so $10 \div 4 = 2.5$ MΩ. (A) treats it like conductor resistance.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A single-core cable has a conductor diameter of 1 cm and insulation thickness of 0·4 cm. If the specific resistance of insulation is $5 \times 10^{12}$ Ω-m,...', 'A single-core cable has a conductor diameter of 1 cm and insulation thickness of 0·4 cm. If the specific resistance of insulation is $5 \times 10^{12}$ Ω-m, then the insulation resistance of 2 km cable will be (take $\log_e 1·8 = 0·588$)
-', '**Idea used:** $R_{\text{ins}} = \dfrac{\rho}{2\pi l}\ln\dfrac{R}{r}$ (see *Insulation resistance → Insulation resistance of a single-core cable*).
+', '**Answer: (A) 234 MΩ.**
 
-```example Working
-:::given $\given{r = 0.5\ \text{cm}},\ \given{R = 0.9\ \text{cm}},\ \given{\rho = 5 \times 10^{12}},\ \given{l = 2000\ \text{m}}$
-:::find $R_{\text{ins}}$
-:::step $\dfrac{\rho}{2\pi l}$.
-$\dfrac{5 \times 10^{12}}{12\,566} = 3.98 \times 10^{8}$
-:::step Multiply by $\ln 1.8 = 0.588$.
-$2.34 \times 10^{8}\ \Omega$
-:::answer $\ans{\approx 234\ \text{M}\Omega}$
+### The idea
+The leak goes from the core outward through a ring: that gives a logarithm.
+
+### This question
+r = 0.5, R = 0.9. $\dfrac{5\cdot10^{12}}{2\pi\cdot2000}\cdot0.588 = 234$ M. The great trap: diameter plus thickness (1.4).
+
+```remember
+**R = r + thickness.**
 ```
 
-(B) uses $4\pi$ in place of $2\pi$; (C) uses $\pi$.
-
 **Asked before (APSC):** APSC Junior Manager (Electrical), AEGCL 2023 Q79, word for word.
-
-**Answer: (A).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps3-p-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-core cable has a conductor diameter of 1 cm and insulation thickness of 0·4 cm. If the specific resistance of insulation is $5 \times 10^{12}$ Ω-m,...'), stem_md = 'A single-core cable has a conductor diameter of 1 cm and insulation thickness of 0·4 cm. If the specific resistance of insulation is $5 \times 10^{12}$ Ω-m, then the insulation resistance of 2 km cable will be (take $\log_e 1·8 = 0·588$)
-', solution_md = '**Idea used:** $R_{\text{ins}} = \dfrac{\rho}{2\pi l}\ln\dfrac{R}{r}$ (see *Insulation resistance → Insulation resistance of a single-core cable*).
+', solution_md = '**Answer: (A) 234 MΩ.**
 
-```example Working
-:::given $\given{r = 0.5\ \text{cm}},\ \given{R = 0.9\ \text{cm}},\ \given{\rho = 5 \times 10^{12}},\ \given{l = 2000\ \text{m}}$
-:::find $R_{\text{ins}}$
-:::step $\dfrac{\rho}{2\pi l}$.
-$\dfrac{5 \times 10^{12}}{12\,566} = 3.98 \times 10^{8}$
-:::step Multiply by $\ln 1.8 = 0.588$.
-$2.34 \times 10^{8}\ \Omega$
-:::answer $\ans{\approx 234\ \text{M}\Omega}$
+### The idea
+The leak goes from the core outward through a ring: that gives a logarithm.
+
+### This question
+r = 0.5, R = 0.9. $\dfrac{5\cdot10^{12}}{2\pi\cdot2000}\cdot0.588 = 234$ M. The great trap: diameter plus thickness (1.4).
+
+```remember
+**R = r + thickness.**
 ```
 
-(B) uses $4\pi$ in place of $2\pi$; (C) uses $\pi$.
-
 **Asked before (APSC):** APSC Junior Manager (Electrical), AEGCL 2023 Q79, word for word.
-
-**Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps3-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -26855,15 +28635,31 @@ $2.34 \times 10^{8}\ \Omega$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If the thickness of the insulation of a cable is increased (core size and length the same), its insulation resistance', 'If the thickness of the insulation of a cable is increased (core size and length the same), its insulation resistance
-', '**Idea used:** $R_{\text{ins}} \propto \ln(R/r)$, and $R$ grows with the thickness (see *Insulation resistance → Insulation resistance of a single-core cable*).
+', '**Answer: (A) increases.**
 
-**Answer: (A).**
+### The idea
+A longer way out for the leak.
+
+### This question
+Option (A). The great trap is (B): that is for more **length**.
+
+```remember
+**Thicker up, longer down.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If the thickness of the insulation of a cable is increased (core size and length the same), its insulation resistance'), stem_md = 'If the thickness of the insulation of a cable is increased (core size and length the same), its insulation resistance
-', solution_md = '**Idea used:** $R_{\text{ins}} \propto \ln(R/r)$, and $R$ grows with the thickness (see *Insulation resistance → Insulation resistance of a single-core cable*).
+', solution_md = '**Answer: (A) increases.**
 
-**Answer: (A).**
+### The idea
+A longer way out for the leak.
+
+### This question
+Option (A). The great trap is (B): that is for more **length**.
+
+```remember
+**Thicker up, longer down.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -26889,19 +28685,31 @@ $2.34 \times 10^{8}\ \Omega$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The instrument normally used to measure the insulation resistance of a cable is a', 'The instrument normally used to measure the insulation resistance of a cable is a
-', '**Idea used:** see *Insulation resistance → Measuring insulation resistance*.
+', '**Answer: (B) megger.**
 
-The Kelvin bridge is for very low resistances.
+### The idea
+Megaohms need a high voltage to drive any current at all.
 
-**Answer: (B).**
+### This question
+Megger. The great trap is (C): for very small ohms.
+
+```remember
+**Megger = megohm meter.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The instrument normally used to measure the insulation resistance of a cable is a'), stem_md = 'The instrument normally used to measure the insulation resistance of a cable is a
-', solution_md = '**Idea used:** see *Insulation resistance → Measuring insulation resistance*.
+', solution_md = '**Answer: (B) megger.**
 
-The Kelvin bridge is for very low resistances.
+### The idea
+Megaohms need a high voltage to drive any current at all.
 
-**Answer: (B).**
+### This question
+Megger. The great trap is (C): for very small ohms.
+
+```remember
+**Megger = megohm meter.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -26927,19 +28735,31 @@ The Kelvin bridge is for very low resistances.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If the length of a single-core cable is doubled, its capacitance', 'If the length of a single-core cable is doubled, its capacitance
-', '**Idea used:** $C = \dfrac{2\pi\varepsilon l}{\ln(R/r)} \propto l$ (see *Capacitance and dielectric stress → Capacitance of a single-core cable*).
+', '**Answer: (B) is doubled.**
 
-Capacitance goes with length, insulation resistance goes against it.
+### The idea
+Twice the area of the plates.
 
-**Answer: (B).**
+### This question
+Double. The great trap is (A): insulation resistance.
+
+```remember
+**C ∝ l, R_ins ∝ 1/l.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the length of a single-core cable is doubled, its capacitance'), stem_md = 'If the length of a single-core cable is doubled, its capacitance
-', solution_md = '**Idea used:** $C = \dfrac{2\pi\varepsilon l}{\ln(R/r)} \propto l$ (see *Capacitance and dielectric stress → Capacitance of a single-core cable*).
+', solution_md = '**Answer: (B) is doubled.**
 
-Capacitance goes with length, insulation resistance goes against it.
+### The idea
+Twice the area of the plates.
 
-**Answer: (B).**
+### This question
+Double. The great trap is (A): insulation resistance.
+
+```remember
+**C ∝ l, R_ins ∝ 1/l.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -26965,15 +28785,31 @@ Capacitance goes with length, insulation resistance goes against it.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a single-core cable, the dielectric stress is maximum', 'In a single-core cable, the dielectric stress is maximum
-', '**Idea used:** $g \propto 1/x$ (see *Capacitance and dielectric stress → Dielectric stress*).
+', '**Answer: (A) at the surface of the conductor.**
 
-**Answer: (A).**
+### The idea
+There all the lines are closest together.
+
+### This question
+Option (A). The great trap is (B): the smallest.
+
+```remember
+**g ∝ 1/x.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a single-core cable, the dielectric stress is maximum'), stem_md = 'In a single-core cable, the dielectric stress is maximum
-', solution_md = '**Idea used:** $g \propto 1/x$ (see *Capacitance and dielectric stress → Dielectric stress*).
+', solution_md = '**Answer: (A) at the surface of the conductor.**
 
-**Answer: (A).**
+### The idea
+There all the lines are closest together.
+
+### This question
+Option (A). The great trap is (B): the smallest.
+
+```remember
+**g ∝ 1/x.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -26999,19 +28835,31 @@ Capacitance goes with length, insulation resistance goes against it.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A single-core cable has core radius 1 cm and sheath inner radius 2.718 cm ($= e$ cm). At 33 kV (core to sheath), the maximum stress is', 'A single-core cable has core radius 1 cm and sheath inner radius 2.718 cm ($= e$ cm). At 33 kV (core to sheath), the maximum stress is
-', '**Idea used:** $g_{\max} = \dfrac{V}{r\ln(R/r)}$ (see *Capacitance and dielectric stress → Dielectric stress*).
+', '**Answer: (B) 33 kV/cm.**
 
-$\ln e = 1$, so $g_{\max} = 33/(1 \times 1) = 33$ kV/cm. (A) is $g_{\min} = 33/2.718$.
+### The idea
+V over r · ln(R/r).
 
-**Answer: (B).**
+### This question
+ln e = 1: 33. The great trap is (A): at the sheath.
+
+```remember
+**R = e·r: g = V/r.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-core cable has core radius 1 cm and sheath inner radius 2.718 cm ($= e$ cm). At 33 kV (core to sheath), the maximum stress is'), stem_md = 'A single-core cable has core radius 1 cm and sheath inner radius 2.718 cm ($= e$ cm). At 33 kV (core to sheath), the maximum stress is
-', solution_md = '**Idea used:** $g_{\max} = \dfrac{V}{r\ln(R/r)}$ (see *Capacitance and dielectric stress → Dielectric stress*).
+', solution_md = '**Answer: (B) 33 kV/cm.**
 
-$\ln e = 1$, so $g_{\max} = 33/(1 \times 1) = 33$ kV/cm. (A) is $g_{\min} = 33/2.718$.
+### The idea
+V over r · ln(R/r).
 
-**Answer: (B).**
+### This question
+ln e = 1: 33. The great trap is (A): at the sheath.
+
+```remember
+**R = e·r: g = V/r.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27037,15 +28885,31 @@ $\ln e = 1$, so $g_{\max} = 33/(1 \times 1) = 33$ kV/cm. (A) is $g_{\min} = 33/2
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'For the most economical size of a single-core cable, the ratio of the sheath''s inner radius to the conductor radius is', 'For the most economical size of a single-core cable, the ratio of the sheath''s inner radius to the conductor radius is
-', '**Idea used:** see *Capacitance and dielectric stress → Most economical conductor size*.
+', '**Answer: (C) $e$ (= 2.718).**
 
-**Answer: (C).**
+### The idea
+Thin core: sharp field. Thick core: little insulation left. In between lies the best.
+
+### This question
+e. The great trap is (B).
+
+```remember
+**R/r = e.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For the most economical size of a single-core cable, the ratio of the sheath''s inner radius to the conductor radius is'), stem_md = 'For the most economical size of a single-core cable, the ratio of the sheath''s inner radius to the conductor radius is
-', solution_md = '**Idea used:** see *Capacitance and dielectric stress → Most economical conductor size*.
+', solution_md = '**Answer: (C) $e$ (= 2.718).**
 
-**Answer: (C).**
+### The idea
+Thin core: sharp field. Thick core: little insulation left. In between lies the best.
+
+### This question
+e. The great trap is (B).
+
+```remember
+**R/r = e.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27071,19 +28935,31 @@ $\ln e = 1$, so $g_{\max} = 33/(1 \times 1) = 33$ kV/cm. (A) is $g_{\min} = 33/2
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'In a single-core cable, the sheath''s inner radius is 3 times the conductor radius. If the minimum stress is 10 kV/cm, the maximum stress is', 'In a single-core cable, the sheath''s inner radius is 3 times the conductor radius. If the minimum stress is 10 kV/cm, the maximum stress is
-', '**Idea used:** $g_{\max}/g_{\min} = R/r$ (see *Capacitance and dielectric stress → Dielectric stress*).
+', '**Answer: (C) 30 kV/cm.**
 
-$10 \times 3 = 30$ kV/cm.
+### The idea
+Three times as near, three times as strong.
 
-**Answer: (C).**
+### This question
+30. The great trap is (D): squared.
+
+```remember
+**g_max/g_min = R/r.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a single-core cable, the sheath''s inner radius is 3 times the conductor radius. If the minimum stress is 10 kV/cm, the maximum stress is'), stem_md = 'In a single-core cable, the sheath''s inner radius is 3 times the conductor radius. If the minimum stress is 10 kV/cm, the maximum stress is
-', solution_md = '**Idea used:** $g_{\max}/g_{\min} = R/r$ (see *Capacitance and dielectric stress → Dielectric stress*).
+', solution_md = '**Answer: (C) 30 kV/cm.**
 
-$10 \times 3 = 30$ kV/cm.
+### The idea
+Three times as near, three times as strong.
 
-**Answer: (C).**
+### This question
+30. The great trap is (D): squared.
+
+```remember
+**g_max/g_min = R/r.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27109,15 +28985,31 @@ $10 \times 3 = 30$ kV/cm.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The main purpose of grading a cable is to', 'The main purpose of grading a cable is to
-', '**Idea used:** see *Grading of cables → Why grading is needed*.
+', '**Answer: (B) make the dielectric stress more uniform.**
 
-**Answer: (B).**
+### The idea
+The inner layers slave, the outer ones idle: share the work better.
+
+### This question
+Option (B). The great trap is (D).
+
+```remember
+**Grading: equal work for all layers.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The main purpose of grading a cable is to'), stem_md = 'The main purpose of grading a cable is to
-', solution_md = '**Idea used:** see *Grading of cables → Why grading is needed*.
+', solution_md = '**Answer: (B) make the dielectric stress more uniform.**
 
-**Answer: (B).**
+### The idea
+The inner layers slave, the outer ones idle: share the work better.
+
+### This question
+Option (B). The great trap is (D).
+
+```remember
+**Grading: equal work for all layers.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27143,15 +29035,31 @@ $10 \times 3 = 30$ kV/cm.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In capacitance grading of a cable, the dielectric with the highest permittivity is placed', 'In capacitance grading of a cable, the dielectric with the highest permittivity is placed
-', '**Idea used:** $g = \dfrac{q}{2\pi\varepsilon x}$; the largest $\varepsilon$ where $x$ is smallest cuts the peak stress (see *Grading of cables → Capacitance grading*).
+', '**Answer: (A) next to the conductor.**
 
-**Answer: (A).**
+### The idea
+High ε weakens the field: use it where the field is strongest.
+
+### This question
+Option (A). The great trap is (B).
+
+```remember
+**ε · x equal.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In capacitance grading of a cable, the dielectric with the highest permittivity is placed'), stem_md = 'In capacitance grading of a cable, the dielectric with the highest permittivity is placed
-', solution_md = '**Idea used:** $g = \dfrac{q}{2\pi\varepsilon x}$; the largest $\varepsilon$ where $x$ is smallest cuts the peak stress (see *Grading of cables → Capacitance grading*).
+', solution_md = '**Answer: (A) next to the conductor.**
 
-**Answer: (A).**
+### The idea
+High ε weakens the field: use it where the field is strongest.
+
+### This question
+Option (A). The great trap is (B).
+
+```remember
+**ε · x equal.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27177,19 +29085,31 @@ $10 \times 3 = 30$ kV/cm.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In intersheath grading,', 'In intersheath grading,
-', '**Idea used:** see *Grading of cables → Intersheath grading*.
+', '**Answer: (B) metallic intersheaths held at suitable intermediate potentials are placed in the insulation.**
 
-(A) is capacitance grading.
+### The idea
+Steps in a staircase: each with its fixed voltage.
 
-**Answer: (B).**
+### This question
+Option (B). The great trap is (A): the other kind.
+
+```remember
+**Inter-sheath: metal between.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In intersheath grading,'), stem_md = 'In intersheath grading,
-', solution_md = '**Idea used:** see *Grading of cables → Intersheath grading*.
+', solution_md = '**Answer: (B) metallic intersheaths held at suitable intermediate potentials are placed in the insulation.**
 
-(A) is capacitance grading.
+### The idea
+Steps in a staircase: each with its fixed voltage.
 
-**Answer: (B).**
+### This question
+Option (B). The great trap is (A): the other kind.
+
+```remember
+**Inter-sheath: metal between.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27215,19 +29135,31 @@ $10 \times 3 = 30$ kV/cm.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A cable with core radius 1 cm is graded with two dielectrics: inner $\varepsilonr = 6$, outer $\varepsilonr = 4$. For the same maximum stress in both, the...', 'A cable with core radius 1 cm is graded with two dielectrics: inner $\varepsilon_r = 6$, outer $\varepsilon_r = 4$. For the same maximum stress in both, the outer dielectric must start at a radius of
-', '**Idea used:** equal maximum stress needs $\varepsilon_1 r = \varepsilon_2 r_1$ (see *Grading of cables → Capacitance grading*).
+', '**Answer: (B) 1.5 cm.**
 
-$6 \times 1 = 4 \times r_1 \Rightarrow r_1 = 1.5$ cm.
+### The idea
+ε times radius must be equal for both.
 
-**Answer: (B).**
+### This question
+$\dfrac{6}{4}$. The great trap is (A): upside down.
+
+```remember
+**ε₁r = ε₂r₁.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps3-p-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A cable with core radius 1 cm is graded with two dielectrics: inner $\varepsilonr = 6$, outer $\varepsilonr = 4$. For the same maximum stress in both, the...'), stem_md = 'A cable with core radius 1 cm is graded with two dielectrics: inner $\varepsilon_r = 6$, outer $\varepsilon_r = 4$. For the same maximum stress in both, the outer dielectric must start at a radius of
-', solution_md = '**Idea used:** equal maximum stress needs $\varepsilon_1 r = \varepsilon_2 r_1$ (see *Grading of cables → Capacitance grading*).
+', solution_md = '**Answer: (B) 1.5 cm.**
 
-$6 \times 1 = 4 \times r_1 \Rightarrow r_1 = 1.5$ cm.
+### The idea
+ε times radius must be equal for both.
 
-**Answer: (B).**
+### This question
+$\dfrac{6}{4}$. The great trap is (A): upside down.
+
+```remember
+**ε₁r = ε₂r₁.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps3-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27253,15 +29185,31 @@ $6 \times 1 = 4 \times r_1 \Rightarrow r_1 = 1.5$ cm.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a three-core cable, $Cc$ is the capacitance between two cores and $Cs$ that between a core and the sheath. The effective capacitance per phase (core to...', 'In a three-core cable, $C_c$ is the capacitance between two cores and $C_s$ that between a core and the sheath. The effective capacitance per phase (core to neutral) is
-', '**Idea used:** the delta of $C_c$ becomes a star of $3C_c$ (see *Three-core cables → Capacitances in a three-core cable*).
+', '**Answer: (C) $C_s + 3C_c$.**
 
-**Answer: (C).**
+### The idea
+The three between the cores form a delta; as a star each is worth three times.
+
+### This question
+Option (C). The great trap is (B): that is measured from one core to all others together.
+
+```remember
+**Δ → Y for C: times 3.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a three-core cable, $Cc$ is the capacitance between two cores and $Cs$ that between a core and the sheath. The effective capacitance per phase (core to...'), stem_md = 'In a three-core cable, $C_c$ is the capacitance between two cores and $C_s$ that between a core and the sheath. The effective capacitance per phase (core to neutral) is
-', solution_md = '**Idea used:** the delta of $C_c$ becomes a star of $3C_c$ (see *Three-core cables → Capacitances in a three-core cable*).
+', solution_md = '**Answer: (C) $C_s + 3C_c$.**
 
-**Answer: (C).**
+### The idea
+The three between the cores form a delta; as a star each is worth three times.
+
+### This question
+Option (C). The great trap is (B): that is measured from one core to all others together.
+
+```remember
+**Δ → Y for C: times 3.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27287,19 +29235,31 @@ $6 \times 1 = 4 \times r_1 \Rightarrow r_1 = 1.5$ cm.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'With all three cores of a three-core cable bunched together, the capacitance measured between the cores and the sheath is 1.5 μF. The capacitance between...', 'With all three cores of a three-core cable bunched together, the capacitance measured between the cores and the sheath is 1.5 μF. The capacitance between one core and the sheath is
-', '**Idea used:** bunched cores give $3C_s$ (see *Three-core cables → Measuring Cc and Cs*).
+', '**Answer: (A) 0.5 μF.**
 
-$C_s = 1.5/3 = 0.5\ \mu$F.
+### The idea
+All cores at one voltage: nothing between them. Three equal ones to the sheath, side by side.
 
-**Answer: (A).**
+### This question
+A third. The great trap is (B).
+
+```remember
+**Bunched: 3Cs.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'With all three cores of a three-core cable bunched together, the capacitance measured between the cores and the sheath is 1.5 μF. The capacitance between...'), stem_md = 'With all three cores of a three-core cable bunched together, the capacitance measured between the cores and the sheath is 1.5 μF. The capacitance between one core and the sheath is
-', solution_md = '**Idea used:** bunched cores give $3C_s$ (see *Three-core cables → Measuring Cc and Cs*).
+', solution_md = '**Answer: (A) 0.5 μF.**
 
-$C_s = 1.5/3 = 0.5\ \mu$F.
+### The idea
+All cores at one voltage: nothing between them. Three equal ones to the sheath, side by side.
 
-**Answer: (A).**
+### This question
+A third. The great trap is (B).
+
+```remember
+**Bunched: 3Cs.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27325,43 +29285,31 @@ $C_s = 1.5/3 = 0.5\ \mu$F.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 33 kV, 50 Hz three-core cable has $Cs = 0.3\ \mu$F and $Cc = 0.1\ \mu$F. The charging current per phase is about', 'A 33 kV, 50 Hz three-core cable has $C_s = 0.3\ \mu$F and $C_c = 0.1\ \mu$F. The charging current per phase is about
-', '**Idea used:** $I_c = \omega(C_s + 3C_c)V_{\text{ph}}$ (see *Three-core cables → Capacitances in a three-core cable*).
+', '**Answer: (C) 3.6 A.**
 
-```example Working
-:::given $\given{C_s = 0.3\ \mu\text{F}},\ \given{C_c = 0.1\ \mu\text{F}},\ \given{V_L = 33\ \text{kV}}$
-:::find $I_c$
-:::step $C_N$.
-$0.3 + 0.3 = 0.6\ \mu\text{F}$
-:::step $V_{\text{ph}}$.
-$33\,000/\sqrt3 = 19\,053\ \text{V}$
-:::step $\omega C_N V_{\text{ph}}$.
-$314.16 \times 0.6 \times 10^{-6} \times 19\,053 = 3.59\ \text{A}$
-:::answer $\ans{\approx 3.6\ \text{A}}$
+### The idea
+ω · C per phase · phase voltage.
+
+### This question
+C = 0.6 µF; $314\cdot0.6\,\mu\cdot19050 = 3.6$. The great trap is (D): line voltage.
+
+```remember
+**Phase voltage!**
 ```
-
-(D) uses the line voltage; (A) forgets the 3 in $3C_c$.
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps3-p-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 33 kV, 50 Hz three-core cable has $Cs = 0.3\ \mu$F and $Cc = 0.1\ \mu$F. The charging current per phase is about'), stem_md = 'A 33 kV, 50 Hz three-core cable has $C_s = 0.3\ \mu$F and $C_c = 0.1\ \mu$F. The charging current per phase is about
-', solution_md = '**Idea used:** $I_c = \omega(C_s + 3C_c)V_{\text{ph}}$ (see *Three-core cables → Capacitances in a three-core cable*).
+', solution_md = '**Answer: (C) 3.6 A.**
 
-```example Working
-:::given $\given{C_s = 0.3\ \mu\text{F}},\ \given{C_c = 0.1\ \mu\text{F}},\ \given{V_L = 33\ \text{kV}}$
-:::find $I_c$
-:::step $C_N$.
-$0.3 + 0.3 = 0.6\ \mu\text{F}$
-:::step $V_{\text{ph}}$.
-$33\,000/\sqrt3 = 19\,053\ \text{V}$
-:::step $\omega C_N V_{\text{ph}}$.
-$314.16 \times 0.6 \times 10^{-6} \times 19\,053 = 3.59\ \text{A}$
-:::answer $\ans{\approx 3.6\ \text{A}}$
+### The idea
+ω · C per phase · phase voltage.
+
+### This question
+C = 0.6 µF; $314\cdot0.6\,\mu\cdot19050 = 3.6$. The great trap is (D): line voltage.
+
+```remember
+**Phase voltage!**
 ```
-
-(D) uses the line voltage; (A) forgets the 3 in $3C_c$.
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps3-p-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27387,15 +29335,31 @@ $314.16 \times 0.6 \times 10^{-6} \times 19\,053 = 3.59\ \text{A}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The loss angle δ of a cable insulation is the', 'The loss angle δ of a cable insulation is the
-', '**Idea used:** see *Cable losses and current rating → Dielectric loss and the loss angle*.
+', '**Answer: (B) angle by which the current falls short of leading the voltage by 90°.**
 
-**Answer: (B).**
+### The idea
+A perfect capacitor leads by exactly 90°. What is missing shows the leak.
+
+### This question
+Option (B). The great trap is (A): that is 90° − δ.
+
+```remember
+**δ small: good insulation.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The loss angle δ of a cable insulation is the'), stem_md = 'The loss angle δ of a cable insulation is the
-', solution_md = '**Idea used:** see *Cable losses and current rating → Dielectric loss and the loss angle*.
+', solution_md = '**Answer: (B) angle by which the current falls short of leading the voltage by 90°.**
 
-**Answer: (B).**
+### The idea
+A perfect capacitor leads by exactly 90°. What is missing shows the leak.
+
+### This question
+Option (B). The great trap is (A): that is 90° − δ.
+
+```remember
+**δ small: good insulation.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27421,15 +29385,31 @@ $314.16 \times 0.6 \times 10^{-6} \times 19\,053 = 3.59\ \text{A}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If the working voltage of a cable is doubled, its dielectric loss becomes', 'If the working voltage of a cable is doubled, its dielectric loss becomes
-', '**Idea used:** $P = \omega CV^2\tan\delta \propto V^2$ (see *Cable losses and current rating → Dielectric loss and the loss angle*).
+', '**Answer: (C) four times.**
 
-**Answer: (C).**
+### The idea
+More volts push more current: V².
+
+### This question
+4. The great trap is (B).
+
+```remember
+**ωCV² tan δ.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the working voltage of a cable is doubled, its dielectric loss becomes'), stem_md = 'If the working voltage of a cable is doubled, its dielectric loss becomes
-', solution_md = '**Idea used:** $P = \omega CV^2\tan\delta \propto V^2$ (see *Cable losses and current rating → Dielectric loss and the loss angle*).
+', solution_md = '**Answer: (C) four times.**
 
-**Answer: (C).**
+### The idea
+More volts push more current: V².
+
+### This question
+4. The great trap is (B).
+
+```remember
+**ωCV² tan δ.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27455,19 +29435,31 @@ $314.16 \times 0.6 \times 10^{-6} \times 19\,053 = 3.59\ \text{A}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A cable has a capacitance of 0.5 μF and works at 10 kV (core to sheath), 50 Hz. If $\tan\delta = 0.002$, the dielectric loss is about', 'A cable has a capacitance of 0.5 μF and works at 10 kV (core to sheath), 50 Hz. If $\tan\delta = 0.002$, the dielectric loss is about
-', '**Idea used:** $P = \omega CV^2\tan\delta$ (see *Cable losses and current rating → Dielectric loss and the loss angle*).
+', '**Answer: (B) 31.4 W.**
 
-$314.16 \times 0.5 \times 10^{-6} \times 10^{8} \times 0.002 = 31.4$ W.
+### The idea
+ωCV² is the reactive power; tan δ says which part turns into heat.
 
-**Answer: (B).**
+### This question
+$314\cdot0.5\cdot10^{-6}\cdot10^8 = 15.7$ kvar; times 0.002. The great trap is (D): power of ten.
+
+```remember
+**Even at no load it is lost, day and night.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps3-p-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A cable has a capacitance of 0.5 μF and works at 10 kV (core to sheath), 50 Hz. If $\tan\delta = 0.002$, the dielectric loss is about'), stem_md = 'A cable has a capacitance of 0.5 μF and works at 10 kV (core to sheath), 50 Hz. If $\tan\delta = 0.002$, the dielectric loss is about
-', solution_md = '**Idea used:** $P = \omega CV^2\tan\delta$ (see *Cable losses and current rating → Dielectric loss and the loss angle*).
+', solution_md = '**Answer: (B) 31.4 W.**
 
-$314.16 \times 0.5 \times 10^{-6} \times 10^{8} \times 0.002 = 31.4$ W.
+### The idea
+ωCV² is the reactive power; tan δ says which part turns into heat.
 
-**Answer: (B).**
+### This question
+$314\cdot0.5\cdot10^{-6}\cdot10^8 = 15.7$ kvar; times 0.002. The great trap is (D): power of ten.
+
+```remember
+**Even at no load it is lost, day and night.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps3-p-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27493,19 +29485,31 @@ $314.16 \times 0.5 \times 10^{-6} \times 10^{8} \times 0.002 = 31.4$ W.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Circulating currents in the sheaths of single-core cables are reduced by', 'Circulating currents in the sheaths of single-core cables are reduced by
-', '**Idea used:** see *Cable losses and current rating → Sheath losses and cross-bonding*.
+', '**Answer: (B) cross-bonding of the sheaths.**
 
-Earthing both ends with no cross-bonding is exactly what lets the circulating current flow.
+### The idea
+Change the sheaths over at each third: the three voltages cancel, so no current.
 
-**Answer: (B).**
+### This question
+Option (B). The great trap is (A): that makes the ring for the current.
+
+```remember
+**Cross-bond: like transposing.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Circulating currents in the sheaths of single-core cables are reduced by'), stem_md = 'Circulating currents in the sheaths of single-core cables are reduced by
-', solution_md = '**Idea used:** see *Cable losses and current rating → Sheath losses and cross-bonding*.
+', solution_md = '**Answer: (B) cross-bonding of the sheaths.**
 
-Earthing both ends with no cross-bonding is exactly what lets the circulating current flow.
+### The idea
+Change the sheaths over at each third: the three voltages cancel, so no current.
 
-**Answer: (B).**
+### This question
+Option (B). The great trap is (A): that makes the ring for the current.
+
+```remember
+**Cross-bond: like transposing.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27531,15 +29535,31 @@ Earthing both ends with no cross-bonding is exactly what lets the circulating cu
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The current rating of an underground cable is reduced when', 'The current rating of an underground cable is reduced when
-', '**Idea used:** current rating is a heat limit; grouped cables heat one another (see *Cable losses and current rating → Current rating and voltage drop*).
+', '**Answer: (A) several cables are laid close together in the same trench.**
 
-**Answer: (A).**
+### The idea
+They warm each other like people in a crowded bus.
+
+### This question
+Option (A). The great trap: the other three help cooling.
+
+```remember
+**Heat is the limit.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The current rating of an underground cable is reduced when'), stem_md = 'The current rating of an underground cable is reduced when
-', solution_md = '**Idea used:** current rating is a heat limit; grouped cables heat one another (see *Cable losses and current rating → Current rating and voltage drop*).
+', solution_md = '**Answer: (A) several cables are laid close together in the same trench.**
 
-**Answer: (A).**
+### The idea
+They warm each other like people in a crowded bus.
+
+### This question
+Option (A). The great trap: the other three help cooling.
+
+```remember
+**Heat is the limit.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27565,15 +29585,31 @@ Earthing both ends with no cross-bonding is exactly what lets the circulating cu
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In an underground cable, the bedding lies between', 'In an underground cable, the bedding lies between
-', '**Idea used:** see *Cable construction and types → Parts of a cable*.
+', '**Answer: (C) the metallic sheath and the armouring.**
 
-**Answer: (C).**
+### The idea
+A soft bed, so that the steel does not press into the lead.
+
+### This question
+Option (C). The great trap is (D): outside comes the serving.
+
+```remember
+**Bedding under, serving over the armour.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In an underground cable, the bedding lies between'), stem_md = 'In an underground cable, the bedding lies between
-', solution_md = '**Idea used:** see *Cable construction and types → Parts of a cable*.
+', solution_md = '**Answer: (C) the metallic sheath and the armouring.**
 
-**Answer: (C).**
+### The idea
+A soft bed, so that the steel does not press into the lead.
+
+### This question
+Option (C). The great trap is (D): outside comes the serving.
+
+```remember
+**Bedding under, serving over the armour.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27599,15 +29635,31 @@ Earthing both ends with no cross-bonding is exactly what lets the circulating cu
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Oil-filled and gas-pressure cables are mainly used for voltages', 'Oil-filled and gas-pressure cables are mainly used for voltages
-', '**Idea used:** see *Cable construction and types → Types of cables*.
+', '**Answer: (D) above 66 kV.**
 
-**Answer: (D).**
+### The idea
+There the bubbles become dangerous.
+
+### This question
+Option (D). The great trap is (C).
+
+```remember
+**Pressure cables: 66 kV and up.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Oil-filled and gas-pressure cables are mainly used for voltages'), stem_md = 'Oil-filled and gas-pressure cables are mainly used for voltages
-', solution_md = '**Idea used:** see *Cable construction and types → Types of cables*.
+', solution_md = '**Answer: (D) above 66 kV.**
 
-**Answer: (D).**
+### The idea
+There the bubbles become dangerous.
+
+### This question
+Option (D). The great trap is (C).
+
+```remember
+**Pressure cables: 66 kV and up.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27633,39 +29685,31 @@ Earthing both ends with no cross-bonding is exactly what lets the circulating cu
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 6.6 kV single-core lead-sheathed cable, 4 km long, has conductor diameter 1.5 cm, sheath inner diameter 3 cm and insulation resistivity $1.3 \times...', 'A 6.6 kV single-core lead-sheathed cable, 4 km long, has conductor diameter 1.5 cm, sheath inner diameter 3 cm and insulation resistivity $1.3 \times 10^{12}$ Ω·m. Its insulation resistance is about (take $\ln 2 = 0.693$)
-', '**Idea used:** $R_{\text{ins}} = \dfrac{\rho}{2\pi l}\ln\dfrac{R}{r}$ (see *Insulation resistance → Insulation resistance of a single-core cable*).
+', '**Answer: (B) 35.8 MΩ.**
 
-```example Working
-:::given $\given{\rho = 1.3 \times 10^{12}},\ \given{l = 4000\ \text{m}},\ \given{R/r = 3/1.5 = 2}$
-:::find $R_{\text{ins}}$
-:::step $\dfrac{\rho}{2\pi l}$.
-$\dfrac{1.3 \times 10^{12}}{25\,133} = 5.17 \times 10^{7}$
-:::step Times $\ln 2$.
-$5.17 \times 10^{7} \times 0.693 = 3.58 \times 10^{7}\ \Omega$
-:::answer $\ans{\approx 35.8\ \text{M}\Omega}$
+### The idea
+ρ/2πl times ln(R/r).
+
+### This question
+$\dfrac{1.3\cdot10^{12}}{25133}\cdot0.693 = 35.8$ M. The great trap is (C): 2 lost.
+
+```remember
+**The ratio is the same for diameters.**
 ```
-
-The data are from GATE EE 1999 Q12 (a descriptive question there).
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps3-p-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 6.6 kV single-core lead-sheathed cable, 4 km long, has conductor diameter 1.5 cm, sheath inner diameter 3 cm and insulation resistivity $1.3 \times...'), stem_md = 'A 6.6 kV single-core lead-sheathed cable, 4 km long, has conductor diameter 1.5 cm, sheath inner diameter 3 cm and insulation resistivity $1.3 \times 10^{12}$ Ω·m. Its insulation resistance is about (take $\ln 2 = 0.693$)
-', solution_md = '**Idea used:** $R_{\text{ins}} = \dfrac{\rho}{2\pi l}\ln\dfrac{R}{r}$ (see *Insulation resistance → Insulation resistance of a single-core cable*).
+', solution_md = '**Answer: (B) 35.8 MΩ.**
 
-```example Working
-:::given $\given{\rho = 1.3 \times 10^{12}},\ \given{l = 4000\ \text{m}},\ \given{R/r = 3/1.5 = 2}$
-:::find $R_{\text{ins}}$
-:::step $\dfrac{\rho}{2\pi l}$.
-$\dfrac{1.3 \times 10^{12}}{25\,133} = 5.17 \times 10^{7}$
-:::step Times $\ln 2$.
-$5.17 \times 10^{7} \times 0.693 = 3.58 \times 10^{7}\ \Omega$
-:::answer $\ans{\approx 35.8\ \text{M}\Omega}$
+### The idea
+ρ/2πl times ln(R/r).
+
+### This question
+$\dfrac{1.3\cdot10^{12}}{25133}\cdot0.693 = 35.8$ M. The great trap is (C): 2 lost.
+
+```remember
+**The ratio is the same for diameters.**
 ```
-
-The data are from GATE EE 1999 Q12 (a descriptive question there).
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps3-p-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27691,15 +29735,31 @@ The data are from GATE EE 1999 Q12 (a descriptive question there).
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two identical cables, each of insulation resistance 400 MΩ, are joined end to end. The insulation resistance of the combined length is', 'Two identical cables, each of insulation resistance 400 MΩ, are joined end to end. The insulation resistance of the combined length is
-', '**Idea used:** joined end to end, the insulation resistances are in parallel (see *Insulation resistance → Cables joined together*).
+', '**Answer: (C) 200 MΩ.**
 
-**Answer: (C).**
+### The idea
+End to end for the current, side by side for the leak.
+
+### This question
+Half. The great trap is (A).
+
+```remember
+**Longer cable: parallel leaks.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two identical cables, each of insulation resistance 400 MΩ, are joined end to end. The insulation resistance of the combined length is'), stem_md = 'Two identical cables, each of insulation resistance 400 MΩ, are joined end to end. The insulation resistance of the combined length is
-', solution_md = '**Idea used:** joined end to end, the insulation resistances are in parallel (see *Insulation resistance → Cables joined together*).
+', solution_md = '**Answer: (C) 200 MΩ.**
 
-**Answer: (C).**
+### The idea
+End to end for the current, side by side for the leak.
+
+### This question
+Half. The great trap is (A).
+
+```remember
+**Longer cable: parallel leaks.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27725,19 +29785,31 @@ The data are from GATE EE 1999 Q12 (a descriptive question there).
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'For the 6.6 kV cable with conductor diameter 1.5 cm and sheath inner diameter 3 cm, the maximum stress in the insulation is about (take $\ln 2 = 0.693$)', 'For the 6.6 kV cable with conductor diameter 1.5 cm and sheath inner diameter 3 cm, the maximum stress in the insulation is about (take $\ln 2 = 0.693$)
-', '**Idea used:** $g_{\max} = \dfrac{V}{r\ln(R/r)}$ (see *Capacitance and dielectric stress → Dielectric stress*).
+', '**Answer: (C) 12.7 kV/cm.**
 
-$\dfrac{6.6}{0.75 \times 0.693} = \dfrac{6.6}{0.52} = 12.7$ kV/cm. (A) is the stress at the sheath, $g_{\min} = 12.7/2$.
+### The idea
+Use the **radius**: 0.75 cm.
 
-**Answer: (C).**
+### This question
+$\dfrac{6.6}{0.75\cdot0.693}$. The great trap is (A): stress at the sheath (or the diameter used).
+
+```remember
+**2V/(d·ln(D/d)).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps3-p-032', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the 6.6 kV cable with conductor diameter 1.5 cm and sheath inner diameter 3 cm, the maximum stress in the insulation is about (take $\ln 2 = 0.693$)'), stem_md = 'For the 6.6 kV cable with conductor diameter 1.5 cm and sheath inner diameter 3 cm, the maximum stress in the insulation is about (take $\ln 2 = 0.693$)
-', solution_md = '**Idea used:** $g_{\max} = \dfrac{V}{r\ln(R/r)}$ (see *Capacitance and dielectric stress → Dielectric stress*).
+', solution_md = '**Answer: (C) 12.7 kV/cm.**
 
-$\dfrac{6.6}{0.75 \times 0.693} = \dfrac{6.6}{0.52} = 12.7$ kV/cm. (A) is the stress at the sheath, $g_{\min} = 12.7/2$.
+### The idea
+Use the **radius**: 0.75 cm.
 
-**Answer: (C).**
+### This question
+$\dfrac{6.6}{0.75\cdot0.693}$. The great trap is (A): stress at the sheath (or the diameter used).
+
+```remember
+**2V/(d·ln(D/d)).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps3-p-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27763,19 +29835,31 @@ $\dfrac{6.6}{0.75 \times 0.693} = \dfrac{6.6}{0.52} = 12.7$ kV/cm. (A) is the st
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The most economical conductor diameter of a single-core cable for 60 kV, if the safe maximum stress is 40 kV/cm (same kind of values), is', 'The most economical conductor diameter of a single-core cable for 60 kV, if the safe maximum stress is 40 kV/cm (same kind of values), is
-', '**Idea used:** $d = 2V/g_{\max}$ (see *Capacitance and dielectric stress → Most economical conductor size*).
+', '**Answer: (B) 3 cm.**
 
-$2 \times 60/40 = 3$ cm; the sheath diameter would be $3e \approx 8.2$ cm, option (D).
+### The idea
+At the best size g = V/r.
 
-**Answer: (B).**
+### This question
+$r = \dfrac{60}{40} = 1.5$; diameter 3. The great trap is (A): the radius.
+
+```remember
+**d = 2V/g.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps3-p-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The most economical conductor diameter of a single-core cable for 60 kV, if the safe maximum stress is 40 kV/cm (same kind of values), is'), stem_md = 'The most economical conductor diameter of a single-core cable for 60 kV, if the safe maximum stress is 40 kV/cm (same kind of values), is
-', solution_md = '**Idea used:** $d = 2V/g_{\max}$ (see *Capacitance and dielectric stress → Most economical conductor size*).
+', solution_md = '**Answer: (B) 3 cm.**
 
-$2 \times 60/40 = 3$ cm; the sheath diameter would be $3e \approx 8.2$ cm, option (D).
+### The idea
+At the best size g = V/r.
 
-**Answer: (B).**
+### This question
+$r = \dfrac{60}{40} = 1.5$; diameter 3. The great trap is (A): the radius.
+
+```remember
+**d = 2V/g.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps3-p-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27801,15 +29885,31 @@ $2 \times 60/40 = 3$ cm; the sheath diameter would be $3e \approx 8.2$ cm, optio
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'In a single-core cable the maximum stress is 40 kV/cm and the sheath radius is twice the core radius. The stress at the sheath is', 'In a single-core cable the maximum stress is 40 kV/cm and the sheath radius is twice the core radius. The stress at the sheath is
-', '**Idea used:** $g_{\min} = g_{\max}\,r/R$ (see *Capacitance and dielectric stress → Dielectric stress*).
+', '**Answer: (C) 20 kV/cm.**
 
-**Answer: (C).**
+### The idea
+Twice as far: half.
+
+### This question
+20. The great trap is (D): squared.
+
+```remember
+**1/x, not 1/x².**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a single-core cable the maximum stress is 40 kV/cm and the sheath radius is twice the core radius. The stress at the sheath is'), stem_md = 'In a single-core cable the maximum stress is 40 kV/cm and the sheath radius is twice the core radius. The stress at the sheath is
-', solution_md = '**Idea used:** $g_{\min} = g_{\max}\,r/R$ (see *Capacitance and dielectric stress → Dielectric stress*).
+', solution_md = '**Answer: (C) 20 kV/cm.**
 
-**Answer: (C).**
+### The idea
+Twice as far: half.
+
+### This question
+20. The great trap is (D): squared.
+
+```remember
+**1/x, not 1/x².**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27835,19 +29935,31 @@ $2 \times 60/40 = 3$ cm; the sheath diameter would be $3e \approx 8.2$ cm, optio
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Intersheath grading is rarely used in practice because', 'Intersheath grading is rarely used in practice because
-', '**Idea used:** see *Grading of cables → Intersheath grading*.
+', '**Answer: (B) the intersheaths carry charging currents, can be damaged while laying, and need fixed potentials.**
 
-(C) is the drawback of capacitance grading.
+### The idea
+Good on paper, trouble in the trench.
 
-**Answer: (B).**
+### This question
+Option (B). The great trap is (C): the other kind of grading.
+
+```remember
+**Both gradings are rare in practice.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Intersheath grading is rarely used in practice because'), stem_md = 'Intersheath grading is rarely used in practice because
-', solution_md = '**Idea used:** see *Grading of cables → Intersheath grading*.
+', solution_md = '**Answer: (B) the intersheaths carry charging currents, can be damaged while laying, and need fixed potentials.**
 
-(C) is the drawback of capacitance grading.
+### The idea
+Good on paper, trouble in the trench.
 
-**Answer: (B).**
+### This question
+Option (B). The great trap is (C): the other kind of grading.
+
+```remember
+**Both gradings are rare in practice.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27873,39 +29985,31 @@ $2 \times 60/40 = 3$ cm; the sheath diameter would be $3e \approx 8.2$ cm, optio
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Tests on a three-core cable give: all cores bunched to sheath, 1.2 μF; two cores joined to the sheath, third core to sheath, 0.7 μF. The capacitance per...', 'Tests on a three-core cable give: all cores bunched to sheath, 1.2 μF; two cores joined to the sheath, third core to sheath, 0.7 μF. The capacitance per phase to neutral is
-', '**Idea used:** $C_N = \tfrac{3}{2}C_2 - \tfrac{1}{6}C_1$ (see *Three-core cables → Measuring Cc and Cs*).
+', '**Answer: (C) 0.85 μF.**
 
-```example Working
-:::given $\given{C_1 = 1.2\ \mu\text{F}},\ \given{C_2 = 0.7\ \mu\text{F}}$
-:::find $C_N$
-:::step $C_s = C_1/3$.
-$0.4\ \mu\text{F}$
-:::step $C_c = (C_2 - C_s)/2$.
-$0.15\ \mu\text{F}$
-:::step $C_N = C_s + 3C_c$.
-$0.4 + 0.45 = 0.85\ \mu\text{F}$
-:::answer $\ans{C_N = 0.85\ \mu\text{F}}$
+### The idea
+First Cs, then Cc.
+
+### This question
+$C_s = 0.4$. Second test: $C_s+2C_c = 0.7$, so $C_c = 0.15$. $0.4+0.45 = 0.85$. The great trap is (A): Cc once.
+
+```remember
+**No formula needed: just the two tests.**
 ```
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps3-p-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Tests on a three-core cable give: all cores bunched to sheath, 1.2 μF; two cores joined to the sheath, third core to sheath, 0.7 μF. The capacitance per...'), stem_md = 'Tests on a three-core cable give: all cores bunched to sheath, 1.2 μF; two cores joined to the sheath, third core to sheath, 0.7 μF. The capacitance per phase to neutral is
-', solution_md = '**Idea used:** $C_N = \tfrac{3}{2}C_2 - \tfrac{1}{6}C_1$ (see *Three-core cables → Measuring Cc and Cs*).
+', solution_md = '**Answer: (C) 0.85 μF.**
 
-```example Working
-:::given $\given{C_1 = 1.2\ \mu\text{F}},\ \given{C_2 = 0.7\ \mu\text{F}}$
-:::find $C_N$
-:::step $C_s = C_1/3$.
-$0.4\ \mu\text{F}$
-:::step $C_c = (C_2 - C_s)/2$.
-$0.15\ \mu\text{F}$
-:::step $C_N = C_s + 3C_c$.
-$0.4 + 0.45 = 0.85\ \mu\text{F}$
-:::answer $\ans{C_N = 0.85\ \mu\text{F}}$
+### The idea
+First Cs, then Cc.
+
+### This question
+$C_s = 0.4$. Second test: $C_s+2C_c = 0.7$, so $C_c = 0.15$. $0.4+0.45 = 0.85$. The great trap is (A): Cc once.
+
+```remember
+**No formula needed: just the two tests.**
 ```
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps3-p-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27931,15 +30035,31 @@ $0.4 + 0.45 = 0.85\ \mu\text{F}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A good cable insulation should have', 'A good cable insulation should have
-', '**Idea used:** dielectric loss $\propto \tan\delta$ (see *Cable losses and current rating → Dielectric loss and the loss angle*).
+', '**Answer: (B) a very small $\tan\delta$ (dissipation factor).**
 
-**Answer: (B).**
+### The idea
+Small angle, small heat.
+
+### This question
+Option (B). The great trap is (C).
+
+```remember
+**XLPE: about 0.0005.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-037', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A good cable insulation should have'), stem_md = 'A good cable insulation should have
-', solution_md = '**Idea used:** dielectric loss $\propto \tan\delta$ (see *Cable losses and current rating → Dielectric loss and the loss angle*).
+', solution_md = '**Answer: (B) a very small $\tan\delta$ (dissipation factor).**
 
-**Answer: (B).**
+### The idea
+Small angle, small heat.
+
+### This question
+Option (B). The great trap is (C).
+
+```remember
+**XLPE: about 0.0005.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -27965,19 +30085,31 @@ $0.4 + 0.45 = 0.85\ \mu\text{F}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A wiring cable gives a drop of 1 V every 10 m at 16 A. The drop in a 50 m run carrying 8 A is', 'A wiring cable gives a drop of 1 V every 10 m at 16 A. The drop in a 50 m run carrying 8 A is
-', '**Idea used:** drop ∝ current × length (see *Cable losses and current rating → Current rating and voltage drop*).
+', '**Answer: (B) 2.5 V.**
 
-$\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
+### The idea
+Longer: more. Less current: less.
 
-**Answer: (B).**
+### This question
+$1\cdot5\cdot\tfrac12$. The great trap is (C): the current forgotten.
+
+```remember
+**Drop ∝ I · l.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-038', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A wiring cable gives a drop of 1 V every 10 m at 16 A. The drop in a 50 m run carrying 8 A is'), stem_md = 'A wiring cable gives a drop of 1 V every 10 m at 16 A. The drop in a 50 m run carrying 8 A is
-', solution_md = '**Idea used:** drop ∝ current × length (see *Cable losses and current rating → Current rating and voltage drop*).
+', solution_md = '**Answer: (B) 2.5 V.**
 
-$\dfrac{50}{10} \times \dfrac{8}{16} = 5 \times 0.5 = 2.5$ V.
+### The idea
+Longer: more. Less current: less.
 
-**Answer: (B).**
+### This question
+$1\cdot5\cdot\tfrac12$. The great trap is (C): the current forgotten.
+
+```remember
+**Drop ∝ I · l.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;

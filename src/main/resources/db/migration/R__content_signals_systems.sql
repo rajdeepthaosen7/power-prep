@@ -22420,15 +22420,31 @@ Mean square: square wave → $I_m^2$; sine → $\dfrac{I_m^2}{2}$; triangle or r
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A discrete-time signal is one that is defined', 'A discrete-time signal is one that is defined
-', '**Idea used:** see *Signals and systems: the words → Continuous-time and discrete-time signals*. "Discrete" is about the **time**: values exist only at $n = \dots, -1, 0, 1, \dots$. Having only the values 0 and 1 (C) makes a signal **digital**.
+', '**Answer: (A) only at discrete (separate) instants of time.**
 
-**Answer: (A).**
+### The idea
+Like the temperature noted once a day: in between there is no entry.
+
+### This question
+Discrete is about **time**. The great trap is (C): 0 and 1 is about the values: digital.
+
+```remember
+**Discrete: time. Digital: values.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A discrete-time signal is one that is defined'), stem_md = 'A discrete-time signal is one that is defined
-', solution_md = '**Idea used:** see *Signals and systems: the words → Continuous-time and discrete-time signals*. "Discrete" is about the **time**: values exist only at $n = \dots, -1, 0, 1, \dots$. Having only the values 0 and 1 (C) makes a signal **digital**.
+', solution_md = '**Answer: (A) only at discrete (separate) instants of time.**
 
-**Answer: (A).**
+### The idea
+Like the temperature noted once a day: in between there is no entry.
+
+### This question
+Discrete is about **time**. The great trap is (C): 0 and 1 is about the values: digital.
+
+```remember
+**Discrete: time. Digital: values.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22454,39 +22470,31 @@ Mean square: square wave → $I_m^2$; sine → $\dfrac{I_m^2}{2}$; triangle or r
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The signal $x(t) = 10\sin(100\pi t)$ is sampled every 2.5 ms starting at $t = 0$. The value of the second sample $x[1]$ is', 'The signal $x(t) = 10\sin(100\pi t)$ is sampled every 2.5 ms starting at $t = 0$. The value of the second sample $x[1]$ is
-', '**Idea used:** $x[n] = x(nT_s)$ (see *Signals and systems: the words → Worked example 1*).
+', '**Answer: (C) 7.07.**
 
-```example Working
-:::given $x(t) = 10\sin(100\pi t)$, $T_s = \given{2.5\ \text{ms}}$
-:::find $x[1]$
-:::step Time of sample 1.
-$t = 1 \times 0.0025 = 0.0025$ s
-:::step Angle.
-$100\pi \times 0.0025 = 0.25\pi = \pi/4$ (45°)
-:::step Value.
-$10\sin 45° = 10 \times 0.707 = 7.07$
-:::answer $\ans{x[1] = 7.07}$
+### The idea
+Put the moment into the formula. The first sample is n = 0.
+
+### This question
+$10\sin(0.25\pi) = 7.07$. The great trap is (A): x[0].
+
+```remember
+**x[n] = x(nT).**
 ```
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The signal $x(t) = 10\sin(100\pi t)$ is sampled every 2.5 ms starting at $t = 0$. The value of the second sample $x[1]$ is'), stem_md = 'The signal $x(t) = 10\sin(100\pi t)$ is sampled every 2.5 ms starting at $t = 0$. The value of the second sample $x[1]$ is
-', solution_md = '**Idea used:** $x[n] = x(nT_s)$ (see *Signals and systems: the words → Worked example 1*).
+', solution_md = '**Answer: (C) 7.07.**
 
-```example Working
-:::given $x(t) = 10\sin(100\pi t)$, $T_s = \given{2.5\ \text{ms}}$
-:::find $x[1]$
-:::step Time of sample 1.
-$t = 1 \times 0.0025 = 0.0025$ s
-:::step Angle.
-$100\pi \times 0.0025 = 0.25\pi = \pi/4$ (45°)
-:::step Value.
-$10\sin 45° = 10 \times 0.707 = 7.07$
-:::answer $\ans{x[1] = 7.07}$
+### The idea
+Put the moment into the formula. The first sample is n = 0.
+
+### This question
+$10\sin(0.25\pi) = 7.07$. The great trap is (A): x[0].
+
+```remember
+**x[n] = x(nT).**
 ```
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22512,15 +22520,31 @@ $10\sin 45° = 10 \times 0.707 = 7.07$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A signal $x(t)$ is called an even signal if', 'A signal $x(t)$ is called an even signal if
-', '**Idea used:** see *Kinds of signals: even, odd, periodic, causal → Even and odd signals*. (A) defines odd, (C) periodic, (D) causal.
+', '**Answer: (B) $x(-t) = x(t)$.**
 
-**Answer: (B).**
+### The idea
+Left and right alike, as in a mirror.
+
+### This question
+Option (B). The great trap is (A): odd.
+
+```remember
+**cos even, sin odd.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A signal $x(t)$ is called an even signal if'), stem_md = 'A signal $x(t)$ is called an even signal if
-', solution_md = '**Idea used:** see *Kinds of signals: even, odd, periodic, causal → Even and odd signals*. (A) defines odd, (C) periodic, (D) causal.
+', solution_md = '**Answer: (B) $x(-t) = x(t)$.**
 
-**Answer: (B).**
+### The idea
+Left and right alike, as in a mirror.
+
+### This question
+Option (B). The great trap is (A): odd.
+
+```remember
+**cos even, sin odd.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22546,15 +22570,31 @@ $10\sin 45° = 10 \times 0.707 = 7.07$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following signals is odd?', 'Which of the following signals is odd?
-', '**Idea used:** odd × even = odd (see *Kinds of signals: even, odd, periodic, causal → Products and integrals of even and odd signals*). $t$ is odd and $\cos t$ is even, so $t\cos t$ is odd. Check: at $t = \pi$: $\pi\cos\pi = -\pi$; at $t = -\pi$: $-\pi\cos(-\pi) = +\pi$. ✓ $\cos 5t$ and $t^2$ are even; $u(t)$ is neither.
+', '**Answer: (C) $t\cos t$.**
 
-**Answer: (C).**
+### The idea
+Odd times even is odd.
+
+### This question
+t odd, cos even. The great trap is (D): u(t) is neither.
+
+```remember
+**Test: put −t in.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following signals is odd?'), stem_md = 'Which of the following signals is odd?
-', solution_md = '**Idea used:** odd × even = odd (see *Kinds of signals: even, odd, periodic, causal → Products and integrals of even and odd signals*). $t$ is odd and $\cos t$ is even, so $t\cos t$ is odd. Check: at $t = \pi$: $\pi\cos\pi = -\pi$; at $t = -\pi$: $-\pi\cos(-\pi) = +\pi$. ✓ $\cos 5t$ and $t^2$ are even; $u(t)$ is neither.
+', solution_md = '**Answer: (C) $t\cos t$.**
 
-**Answer: (C).**
+### The idea
+Odd times even is odd.
+
+### This question
+t odd, cos even. The great trap is (D): u(t) is neither.
+
+```remember
+**Test: put −t in.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22580,39 +22620,31 @@ $10\sin 45° = 10 \times 0.707 = 7.07$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The even part of $x(t) = e^{-t}u(t)$ is', 'The even part of $x(t) = e^{-t}u(t)$ is
-', '**Idea used:** $x_e(t) = \dfrac{x(t) + x(-t)}{2}$ (see *Kinds of signals: even, odd, periodic, causal → Every signal = even part + odd part*).
+', '**Answer: (A) $\tfrac12 e^{-|t|}$.**
 
-```example Working
-:::given $x(t) = e^{-t}$ for $t > 0$, 0 for $t < 0$
-:::find $x_e(t)$
-:::step For $t > 0$: $x(-t) = 0$.
-$x_e = \dfrac{e^{-t} + 0}{2} = \tfrac12 e^{-t}$
-:::step For $t < 0$: $x(t) = 0$ and $x(-t) = e^{t}$.
-$x_e = \dfrac{0 + e^{t}}{2} = \tfrac12 e^{t}$
-:::step Both sides together.
-$\tfrac12 e^{-|t|}$
-:::answer $\ans{x_e(t) = \tfrac12 e^{-|t|}}$
+### The idea
+Signal plus its mirror image, halved.
+
+### This question
+Right half, left half, each times ½. The great trap is (B): the half forgotten.
+
+```remember
+**Even part: ½[x(t) + x(−t)].**
 ```
-
-**Answer: (A).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The even part of $x(t) = e^{-t}u(t)$ is'), stem_md = 'The even part of $x(t) = e^{-t}u(t)$ is
-', solution_md = '**Idea used:** $x_e(t) = \dfrac{x(t) + x(-t)}{2}$ (see *Kinds of signals: even, odd, periodic, causal → Every signal = even part + odd part*).
+', solution_md = '**Answer: (A) $\tfrac12 e^{-|t|}$.**
 
-```example Working
-:::given $x(t) = e^{-t}$ for $t > 0$, 0 for $t < 0$
-:::find $x_e(t)$
-:::step For $t > 0$: $x(-t) = 0$.
-$x_e = \dfrac{e^{-t} + 0}{2} = \tfrac12 e^{-t}$
-:::step For $t < 0$: $x(t) = 0$ and $x(-t) = e^{t}$.
-$x_e = \dfrac{0 + e^{t}}{2} = \tfrac12 e^{t}$
-:::step Both sides together.
-$\tfrac12 e^{-|t|}$
-:::answer $\ans{x_e(t) = \tfrac12 e^{-|t|}}$
+### The idea
+Signal plus its mirror image, halved.
+
+### This question
+Right half, left half, each times ½. The great trap is (B): the half forgotten.
+
+```remember
+**Even part: ½[x(t) + x(−t)].**
 ```
-
-**Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22638,15 +22670,31 @@ $\tfrac12 e^{-|t|}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The value of $\displaystyle\int{-2}^{2} (t^3 + 4t)\,dt$ is', 'The value of $\displaystyle\int_{-2}^{2} (t^3 + 4t)\,dt$ is
-', '**Idea used:** the area of an odd signal over a symmetric range is zero (see *Kinds of signals: even, odd, periodic, causal → Products and integrals of even and odd signals*). $t^3$ and $4t$ are both odd, so their sum is odd and the integral from −2 to 2 is 0. No working needed.
+', '**Answer: (A) 0.**
 
-**Answer: (A).**
+### The idea
+Odd: what is above on the right is below on the left.
+
+### This question
+Both terms odd: 0. The great trap is (D): twice the right side: for even ones.
+
+```remember
+**Odd, equal limits: 0. No sums.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The value of $\displaystyle\int{-2}^{2} (t^3 + 4t)\,dt$ is'), stem_md = 'The value of $\displaystyle\int_{-2}^{2} (t^3 + 4t)\,dt$ is
-', solution_md = '**Idea used:** the area of an odd signal over a symmetric range is zero (see *Kinds of signals: even, odd, periodic, causal → Products and integrals of even and odd signals*). $t^3$ and $4t$ are both odd, so their sum is odd and the integral from −2 to 2 is 0. No working needed.
+', solution_md = '**Answer: (A) 0.**
 
-**Answer: (A).**
+### The idea
+Odd: what is above on the right is below on the left.
+
+### This question
+Both terms odd: 0. The great trap is (D): twice the right side: for even ones.
+
+```remember
+**Odd, equal limits: 0. No sums.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22672,19 +22720,31 @@ $\tfrac12 e^{-|t|}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The fundamental period of $x(t) = 4\cos(200\pi t + 30°)$ is', 'The fundamental period of $x(t) = 4\cos(200\pi t + 30°)$ is
-', '**Idea used:** $T_0 = 2\pi/\omega$; amplitude and phase do not matter (see *Kinds of signals: even, odd, periodic, causal → Periods to remember*).
+', '**Answer: (B) 10 ms.**
 
-$T_0 = \dfrac{2\pi}{200\pi} = \dfrac{1}{100}$ s $= 10$ ms (a 100 Hz signal).
+### The idea
+2πf = 200π: 100 swings a second.
 
-**Answer: (B).**
+### This question
+10 ms. The great trap is (C): 50 Hz.
+
+```remember
+**Amplitude and phase do not matter.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The fundamental period of $x(t) = 4\cos(200\pi t + 30°)$ is'), stem_md = 'The fundamental period of $x(t) = 4\cos(200\pi t + 30°)$ is
-', solution_md = '**Idea used:** $T_0 = 2\pi/\omega$; amplitude and phase do not matter (see *Kinds of signals: even, odd, periodic, causal → Periods to remember*).
+', solution_md = '**Answer: (B) 10 ms.**
 
-$T_0 = \dfrac{2\pi}{200\pi} = \dfrac{1}{100}$ s $= 10$ ms (a 100 Hz signal).
+### The idea
+2πf = 200π: 100 swings a second.
 
-**Answer: (B).**
+### This question
+10 ms. The great trap is (C): 50 Hz.
+
+```remember
+**Amplitude and phase do not matter.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22710,43 +22770,31 @@ $T_0 = \dfrac{2\pi}{200\pi} = \dfrac{1}{100}$ s $= 10$ ms (a 100 Hz signal).
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The fundamental period of $x(t) = \sin 4t + \cos 6t$ is', 'The fundamental period of $x(t) = \sin 4t + \cos 6t$ is
-', '**Idea used:** $\omega_0$ = HCF of the frequencies, $T_0 = 2\pi/\omega_0$ (see *Kinds of signals: even, odd, periodic, causal → Worked example 2*).
+', '**Answer: (C) $\pi$ s.**
 
-```example Working
-:::given $\omega_1 = 4$, $\omega_2 = 6$ rad/s
-:::find $T_0$
-:::step Ratio $4/6 = 2/3$: rational, so periodic.
-periodic
-:::step HCF of 4 and 6.
-$\omega_0 = 2$ rad/s
-:::step Period.
-$T_0 = 2\pi/2 = \pi$ s
-:::answer $\ans{T_0 = \pi\ \text{s}}$
+### The idea
+When do both start anew together? The common base frequency is the largest number in both.
+
+### This question
+4 and 6: 2. $\dfrac{2\pi}{2}$. The great trap is (A): only one of them.
+
+```remember
+**HCF of the ω, then 2π over it.**
 ```
-
-**Check:** in $\pi$ s, $\sin 4t$ does 2 cycles and $\cos 6t$ does 3. ✓
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The fundamental period of $x(t) = \sin 4t + \cos 6t$ is'), stem_md = 'The fundamental period of $x(t) = \sin 4t + \cos 6t$ is
-', solution_md = '**Idea used:** $\omega_0$ = HCF of the frequencies, $T_0 = 2\pi/\omega_0$ (see *Kinds of signals: even, odd, periodic, causal → Worked example 2*).
+', solution_md = '**Answer: (C) $\pi$ s.**
 
-```example Working
-:::given $\omega_1 = 4$, $\omega_2 = 6$ rad/s
-:::find $T_0$
-:::step Ratio $4/6 = 2/3$: rational, so periodic.
-periodic
-:::step HCF of 4 and 6.
-$\omega_0 = 2$ rad/s
-:::step Period.
-$T_0 = 2\pi/2 = \pi$ s
-:::answer $\ans{T_0 = \pi\ \text{s}}$
+### The idea
+When do both start anew together? The common base frequency is the largest number in both.
+
+### This question
+4 and 6: 2. $\dfrac{2\pi}{2}$. The great trap is (A): only one of them.
+
+```remember
+**HCF of the ω, then 2π over it.**
 ```
-
-**Check:** in $\pi$ s, $\sin 4t$ does 2 cycles and $\cos 6t$ does 3. ✓
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22772,15 +22820,31 @@ $T_0 = 2\pi/2 = \pi$ s
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following signals is NOT periodic?', 'Which of the following signals is NOT periodic?
-', '**Idea used:** a sum is periodic only if the ratio of the frequencies is rational (see *Kinds of signals: even, odd, periodic, causal → Sum of two periodic signals*). In (B), $\pi/1 = \pi$ is irrational, so the two never come back into step. (A): ratio 2/3; (C): $\tfrac12 + \tfrac12\cos 2t$; (D): period $2\pi/4$.
+', '**Answer: (B) $\cos t + \sin \pi t$.**
 
-**Answer: (B).**
+### The idea
+Two clocks whose ratio is no fraction never meet again.
+
+### This question
+Ratio π. The great trap is (A): 2 : 3 is fine.
+
+```remember
+**One with π, one without: not periodic.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following signals is NOT periodic?'), stem_md = 'Which of the following signals is NOT periodic?
-', solution_md = '**Idea used:** a sum is periodic only if the ratio of the frequencies is rational (see *Kinds of signals: even, odd, periodic, causal → Sum of two periodic signals*). In (B), $\pi/1 = \pi$ is irrational, so the two never come back into step. (A): ratio 2/3; (C): $\tfrac12 + \tfrac12\cos 2t$; (D): period $2\pi/4$.
+', solution_md = '**Answer: (B) $\cos t + \sin \pi t$.**
 
-**Answer: (B).**
+### The idea
+Two clocks whose ratio is no fraction never meet again.
+
+### This question
+Ratio π. The great trap is (A): 2 : 3 is fine.
+
+```remember
+**One with π, one without: not periodic.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22806,19 +22870,31 @@ $T_0 = 2\pi/2 = \pi$ s
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The fundamental period of the discrete-time signal $x[n] = \cos\left(\dfrac{\pi n}{6}\right)$ is', 'The fundamental period of the discrete-time signal $x[n] = \cos\left(\dfrac{\pi n}{6}\right)$ is
-', '**Idea used:** $\Omega_0/2\pi = m/N$ in lowest terms gives $N_0 = N$ (see *Kinds of signals: even, odd, periodic, causal → Worked example 4*).
+', '**Answer: (B) 12.**
 
-$\dfrac{\pi/6}{2\pi} = \dfrac{1}{12}$, so $N_0 = 12$ samples (a DT period is always a whole number, so (C) is impossible).
+### The idea
+How many steps make a full turn of 2π?
 
-**Answer: (B).**
+### This question
+$\dfrac{2\pi}{\pi/6} = 12$. The great trap is (A).
+
+```remember
+**N must be a whole number.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The fundamental period of the discrete-time signal $x[n] = \cos\left(\dfrac{\pi n}{6}\right)$ is'), stem_md = 'The fundamental period of the discrete-time signal $x[n] = \cos\left(\dfrac{\pi n}{6}\right)$ is
-', solution_md = '**Idea used:** $\Omega_0/2\pi = m/N$ in lowest terms gives $N_0 = N$ (see *Kinds of signals: even, odd, periodic, causal → Worked example 4*).
+', solution_md = '**Answer: (B) 12.**
 
-$\dfrac{\pi/6}{2\pi} = \dfrac{1}{12}$, so $N_0 = 12$ samples (a DT period is always a whole number, so (C) is impossible).
+### The idea
+How many steps make a full turn of 2π?
 
-**Answer: (B).**
+### This question
+$\dfrac{2\pi}{\pi/6} = 12$. The great trap is (A).
+
+```remember
+**N must be a whole number.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22844,15 +22920,31 @@ $\dfrac{\pi/6}{2\pi} = \dfrac{1}{12}$, so $N_0 = 12$ samples (a DT period is alw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The discrete-time signal $x[n] = \cos(2n)$ is', 'The discrete-time signal $x[n] = \cos(2n)$ is
-', '**Idea used:** $\cos\Omega_0 n$ is periodic only if $\Omega_0/2\pi$ is rational (see *Kinds of signals: even, odd, periodic, causal → Periodic discrete signals*). Here $2/2\pi = 1/\pi$, irrational. No whole number of samples brings the angle back to a whole number of turns. (The CT signal $\cos 2t$ **is** periodic with period $\pi$; the sampled one is not, because $\pi$ is not a whole number.)
+', '**Answer: (D) not periodic.**
 
-**Answer: (D).**
+### The idea
+Steps of 2 radians never land exactly on a full turn.
+
+### This question
+$\dfrac{2\pi}{2} = \pi$ steps: no whole number. The great trap is (A).
+
+```remember
+**Discrete: needs a π in it.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The discrete-time signal $x[n] = \cos(2n)$ is'), stem_md = 'The discrete-time signal $x[n] = \cos(2n)$ is
-', solution_md = '**Idea used:** $\cos\Omega_0 n$ is periodic only if $\Omega_0/2\pi$ is rational (see *Kinds of signals: even, odd, periodic, causal → Periodic discrete signals*). Here $2/2\pi = 1/\pi$, irrational. No whole number of samples brings the angle back to a whole number of turns. (The CT signal $\cos 2t$ **is** periodic with period $\pi$; the sampled one is not, because $\pi$ is not a whole number.)
+', solution_md = '**Answer: (D) not periodic.**
 
-**Answer: (D).**
+### The idea
+Steps of 2 radians never land exactly on a full turn.
+
+### This question
+$\dfrac{2\pi}{2} = \pi$ steps: no whole number. The great trap is (A).
+
+```remember
+**Discrete: needs a π in it.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22878,15 +22970,31 @@ $\dfrac{\pi/6}{2\pi} = \dfrac{1}{12}$, so $N_0 = 12$ samples (a DT period is alw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A signal that is zero for all negative values of time is called a', 'A signal that is zero for all negative values of time is called a
-', '**Idea used:** see *Kinds of signals: even, odd, periodic, causal → Causal, anti-causal and non-causal signals*. Example: $e^{-2t}u(t)$. Zero for all **positive** time would be anti-causal.
+', '**Answer: (A) causal signal.**
 
-**Answer: (A).**
+### The idea
+Nothing before the start.
+
+### This question
+Causal. The great trap is (B): nothing **after** 0.
+
+```remember
+**… · u(t): causal.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A signal that is zero for all negative values of time is called a'), stem_md = 'A signal that is zero for all negative values of time is called a
-', solution_md = '**Idea used:** see *Kinds of signals: even, odd, periodic, causal → Causal, anti-causal and non-causal signals*. Example: $e^{-2t}u(t)$. Zero for all **positive** time would be anti-causal.
+', solution_md = '**Answer: (A) causal signal.**
 
-**Answer: (A).**
+### The idea
+Nothing before the start.
+
+### This question
+Causal. The great trap is (B): nothing **after** 0.
+
+```remember
+**… · u(t): causal.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22912,15 +23020,31 @@ $\dfrac{\pi/6}{2\pi} = \dfrac{1}{12}$, so $N_0 = 12$ samples (a DT period is alw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The derivative of the unit ramp $r(t)$ is', 'The derivative of the unit ramp $r(t)$ is
-', '**Idea used:** $r(t) = t\,u(t)$ has slope 1 for $t > 0$ and 0 before (see *Basic signals: step, ramp, impulse, exponential → Unit ramp*). Its derivative is 0 then 1: the unit step. The derivative of the step is the impulse; the **integral** of the ramp is $t^2/2$.
+', '**Answer: (B) the unit step $u(t)$.**
 
-**Answer: (B).**
+### The idea
+A slope of 1, starting at 0.
+
+### This question
+Step. The great trap is (A): one further.
+
+```remember
+**ramp → step → impulse: each the slope of the one before.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The derivative of the unit ramp $r(t)$ is'), stem_md = 'The derivative of the unit ramp $r(t)$ is
-', solution_md = '**Idea used:** $r(t) = t\,u(t)$ has slope 1 for $t > 0$ and 0 before (see *Basic signals: step, ramp, impulse, exponential → Unit ramp*). Its derivative is 0 then 1: the unit step. The derivative of the step is the impulse; the **integral** of the ramp is $t^2/2$.
+', solution_md = '**Answer: (B) the unit step $u(t)$.**
 
-**Answer: (B).**
+### The idea
+A slope of 1, starting at 0.
+
+### This question
+Step. The great trap is (A): one further.
+
+```remember
+**ramp → step → impulse: each the slope of the one before.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22946,19 +23070,31 @@ $\dfrac{\pi/6}{2\pi} = \dfrac{1}{12}$, so $N_0 = 12$ samples (a DT period is alw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The value of $\displaystyle\int{-\infty}^{\infty} (t^2 + 2t)\,\delta(t - 3)\,dt$ is', 'The value of $\displaystyle\int_{-\infty}^{\infty} (t^2 + 2t)\,\delta(t - 3)\,dt$ is
-', '**Idea used:** sifting: $\int x(t)\delta(t - t_0)\,dt = x(t_0)$ (see *Basic signals: step, ramp, impulse, exponential → Worked example 1*).
+', '**Answer: (C) 15.**
 
-$x(3) = 3^2 + 2 \times 3 = 9 + 6 = 15$.
+### The idea
+The impulse picks out one value: at t = 3.
 
-**Answer: (C).**
+### This question
+$9+6$. The great trap is (B): half of it.
+
+```remember
+**Just put t₀ in.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The value of $\displaystyle\int{-\infty}^{\infty} (t^2 + 2t)\,\delta(t - 3)\,dt$ is'), stem_md = 'The value of $\displaystyle\int_{-\infty}^{\infty} (t^2 + 2t)\,\delta(t - 3)\,dt$ is
-', solution_md = '**Idea used:** sifting: $\int x(t)\delta(t - t_0)\,dt = x(t_0)$ (see *Basic signals: step, ramp, impulse, exponential → Worked example 1*).
+', solution_md = '**Answer: (C) 15.**
 
-$x(3) = 3^2 + 2 \times 3 = 9 + 6 = 15$.
+### The idea
+The impulse picks out one value: at t = 3.
 
-**Answer: (C).**
+### This question
+$9+6$. The great trap is (B): half of it.
+
+```remember
+**Just put t₀ in.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22984,15 +23120,31 @@ $x(3) = 3^2 + 2 \times 3 = 9 + 6 = 15$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The value of $\displaystyle\int{0}^{5} \cos(\pi t)\,\delta(t + 2)\,dt$ is', 'The value of $\displaystyle\int_{0}^{5} \cos(\pi t)\,\delta(t + 2)\,dt$ is
-', '**Idea used:** an impulse outside the limits contributes nothing (see *Basic signals: step, ramp, impulse, exponential → watch-out box after Worked example 2*). The impulse sits at $t = -2$, but the integral runs only from 0 to 5. Answer 0. (Over all time it would have been $\cos(-2\pi) = 1$, option A, the trap.)
+', '**Answer: (C) 0.**
 
-**Answer: (C).**
+### The idea
+First ask: does the impulse stand between the limits?
+
+### This question
+At −2: outside. The great trap is (A): cos 2π.
+
+```remember
+**Outside the limits: 0.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The value of $\displaystyle\int{0}^{5} \cos(\pi t)\,\delta(t + 2)\,dt$ is'), stem_md = 'The value of $\displaystyle\int_{0}^{5} \cos(\pi t)\,\delta(t + 2)\,dt$ is
-', solution_md = '**Idea used:** an impulse outside the limits contributes nothing (see *Basic signals: step, ramp, impulse, exponential → watch-out box after Worked example 2*). The impulse sits at $t = -2$, but the integral runs only from 0 to 5. Answer 0. (Over all time it would have been $\cos(-2\pi) = 1$, option A, the trap.)
+', solution_md = '**Answer: (C) 0.**
 
-**Answer: (C).**
+### The idea
+First ask: does the impulse stand between the limits?
+
+### This question
+At −2: outside. The great trap is (A): cos 2π.
+
+```remember
+**Outside the limits: 0.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23018,15 +23170,31 @@ $x(3) = 3^2 + 2 \times 3 = 9 + 6 = 15$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '$\delta(4t)$ is equal to', '$\delta(4t)$ is equal to
-', '**Idea used:** $\delta(at) = \delta(t)/|a|$ (see *Basic signals: step, ramp, impulse, exponential → Properties of the impulse*, property 5). Squeezing the narrow pulse four times keeps its height and cuts its area to ¼.
+', '**Answer: (C) $\tfrac14\delta(t)$.**
 
-**Answer: (C).**
+### The idea
+Squeezed to a quarter of the width: a quarter of the area.
+
+### This question
+¼. The great trap is (A).
+
+```remember
+**δ(at) = δ(t)/|a|.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '$\delta(4t)$ is equal to'), stem_md = '$\delta(4t)$ is equal to
-', solution_md = '**Idea used:** $\delta(at) = \delta(t)/|a|$ (see *Basic signals: step, ramp, impulse, exponential → Properties of the impulse*, property 5). Squeezing the narrow pulse four times keeps its height and cuts its area to ¼.
+', solution_md = '**Answer: (C) $\tfrac14\delta(t)$.**
 
-**Answer: (C).**
+### The idea
+Squeezed to a quarter of the width: a quarter of the area.
+
+### This question
+¼. The great trap is (A).
+
+```remember
+**δ(at) = δ(t)/|a|.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23052,15 +23220,31 @@ $x(3) = 3^2 + 2 \times 3 = 9 + 6 = 15$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The signum function $\text{sgn}(t)$ can be written in terms of the unit step as', 'The signum function $\text{sgn}(t)$ can be written in terms of the unit step as
-', '**Idea used:** see *Basic signals: step, ramp, impulse, exponential → Signum and rectangular pulse*. For $t > 0$: $2 \times 1 - 1 = 1$; for $t < 0$: $2 \times 0 - 1 = -1$. ✓ (C) equals 1 for all $t$.
+', '**Answer: (B) $2u(t) - 1$.**
 
-**Answer: (B).**
+### The idea
+Step 0 to 1; stretch to 0 to 2; lower by 1: −1 to +1.
+
+### This question
+Option (B). The great trap is (D): not lowered.
+
+```remember
+**Test one point left, one right.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The signum function $\text{sgn}(t)$ can be written in terms of the unit step as'), stem_md = 'The signum function $\text{sgn}(t)$ can be written in terms of the unit step as
-', solution_md = '**Idea used:** see *Basic signals: step, ramp, impulse, exponential → Signum and rectangular pulse*. For $t > 0$: $2 \times 1 - 1 = 1$; for $t < 0$: $2 \times 0 - 1 = -1$. ✓ (C) equals 1 for all $t$.
+', solution_md = '**Answer: (B) $2u(t) - 1$.**
 
-**Answer: (B).**
+### The idea
+Step 0 to 1; stretch to 0 to 2; lower by 1: −1 to +1.
+
+### This question
+Option (B). The great trap is (D): not lowered.
+
+```remember
+**Test one point left, one right.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23086,15 +23270,31 @@ $x(3) = 3^2 + 2 \times 3 = 9 + 6 = 15$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The discrete unit impulse $\delta[n]$ can be expressed in terms of the unit step $u[n]$ as', 'The discrete unit impulse $\delta[n]$ can be expressed in terms of the unit step $u[n]$ as
-', '**Idea used:** see *Basic signals: step, ramp, impulse, exponential → Discrete impulse and step*. $u[n] - u[n - 1]$ is 1 only at $n = 0$ (where $u[0] = 1$ and $u[-1] = 0$) and 0 elsewhere. (C) gives two samples ($n = -1$ and $0$).
+', '**Answer: (B) $u[n] - u[n - 1]$.**
 
-**Answer: (B).**
+### The idea
+The steps cancel everywhere except in the first place.
+
+### This question
+Option (B). The great trap is (C): two places.
+
+```remember
+**δ: the difference of the step.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The discrete unit impulse $\delta[n]$ can be expressed in terms of the unit step $u[n]$ as'), stem_md = 'The discrete unit impulse $\delta[n]$ can be expressed in terms of the unit step $u[n]$ as
-', solution_md = '**Idea used:** see *Basic signals: step, ramp, impulse, exponential → Discrete impulse and step*. $u[n] - u[n - 1]$ is 1 only at $n = 0$ (where $u[0] = 1$ and $u[-1] = 0$) and 0 elsewhere. (C) gives two samples ($n = -1$ and $0$).
+', solution_md = '**Answer: (B) $u[n] - u[n - 1]$.**
 
-**Answer: (B).**
+### The idea
+The steps cancel everywhere except in the first place.
+
+### This question
+Option (B). The great trap is (C): two places.
+
+```remember
+**δ: the difference of the step.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23120,15 +23320,31 @@ $x(3) = 3^2 + 2 \times 3 = 9 + 6 = 15$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A rectangular pulse of height 3 that starts at $t = 2$ and ends at $t = 5$ is', 'A rectangular pulse of height 3 that starts at $t = 2$ and ends at $t = 5$ is
-', '**Idea used:** pulse = step on minus step off (see *Basic signals: step, ramp, impulse, exponential → Signum and rectangular pulse*). Switch on at 2: $+3u(t - 2)$; switch off at 5: $-3u(t - 5)$. (C) gives a negative pulse; (B) is in the wrong place (−5 to −2).
+', '**Answer: (A) $3[u(t - 2) - u(t - 5)]$.**
 
-**Answer: (A).**
+### The idea
+Switch on at 2, switch off at 5.
+
+### This question
+Option (A). The great trap is (B): at −2.
+
+```remember
+**On minus off.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A rectangular pulse of height 3 that starts at $t = 2$ and ends at $t = 5$ is'), stem_md = 'A rectangular pulse of height 3 that starts at $t = 2$ and ends at $t = 5$ is
-', solution_md = '**Idea used:** pulse = step on minus step off (see *Basic signals: step, ramp, impulse, exponential → Signum and rectangular pulse*). Switch on at 2: $+3u(t - 2)$; switch off at 5: $-3u(t - 5)$. (C) gives a negative pulse; (B) is in the wrong place (−5 to −2).
+', solution_md = '**Answer: (A) $3[u(t - 2) - u(t - 5)]$.**
 
-**Answer: (A).**
+### The idea
+Switch on at 2, switch off at 5.
+
+### This question
+Option (A). The great trap is (B): at −2.
+
+```remember
+**On minus off.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23154,43 +23370,31 @@ $x(3) = 3^2 + 2 \times 3 = 9 + 6 = 15$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A signal is $x(t) = r(t) - 2r(t - 1) + r(t - 2)$, where $r(t)$ is the unit ramp. The value of $x(1.5)$ is', 'A signal is $x(t) = r(t) - 2r(t - 1) + r(t - 2)$, where $r(t)$ is the unit ramp. The value of $x(1.5)$ is
-', '**Idea used:** evaluate each shifted ramp; $r(\tau) = \tau$ for $\tau \ge 0$, else 0 (see *Basic signals: step, ramp, impulse, exponential → Building waveforms from steps and ramps*).
+', '**Answer: (B) 0.5.**
 
-```example Working
-:::given $t = 1.5$
-:::find $x(1.5)$
-:::step Each ramp.
-$r(1.5) = 1.5$
-$r(0.5) = 0.5$, times $-2$: $-1$
-$r(-0.5) = 0$
-:::step Add.
-$1.5 - 1 + 0 = 0.5$
-:::answer $\ans{0.5}$
+### The idea
+Only ramps that have started count.
+
+### This question
+$1.5-2\cdot0.5+0$. The great trap is (D): only the first.
+
+```remember
+**A triangle: up to 1, down to 2.**
 ```
-
-The signal is a triangle rising to 1 at $t = 1$ and back to 0 at $t = 2$; half way down at 1.5. ✓
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A signal is $x(t) = r(t) - 2r(t - 1) + r(t - 2)$, where $r(t)$ is the unit ramp. The value of $x(1.5)$ is'), stem_md = 'A signal is $x(t) = r(t) - 2r(t - 1) + r(t - 2)$, where $r(t)$ is the unit ramp. The value of $x(1.5)$ is
-', solution_md = '**Idea used:** evaluate each shifted ramp; $r(\tau) = \tau$ for $\tau \ge 0$, else 0 (see *Basic signals: step, ramp, impulse, exponential → Building waveforms from steps and ramps*).
+', solution_md = '**Answer: (B) 0.5.**
 
-```example Working
-:::given $t = 1.5$
-:::find $x(1.5)$
-:::step Each ramp.
-$r(1.5) = 1.5$
-$r(0.5) = 0.5$, times $-2$: $-1$
-$r(-0.5) = 0$
-:::step Add.
-$1.5 - 1 + 0 = 0.5$
-:::answer $\ans{0.5}$
+### The idea
+Only ramps that have started count.
+
+### This question
+$1.5-2\cdot0.5+0$. The great trap is (D): only the first.
+
+```remember
+**A triangle: up to 1, down to 2.**
 ```
-
-The signal is a triangle rising to 1 at $t = 1$ and back to 0 at $t = 2$; half way down at 1.5. ✓
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23216,15 +23420,31 @@ The signal is a triangle rising to 1 at $t = 1$ and back to 0 at $t = 2$; half w
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'By Euler''s formula, $\cos\omega t$ is equal to', 'By Euler''s formula, $\cos\omega t$ is equal to
-', '**Idea used:** $e^{\pm j\omega t} = \cos\omega t \pm j\sin\omega t$ (see *Basic signals: step, ramp, impulse, exponential → Exponential and sinusoidal signals*). Adding the two: $2\cos\omega t$; dividing by 2 gives (A). Option (C) is $\sin\omega t$.
+', '**Answer: (A) $\dfrac{e^{j\omega t} + e^{-j\omega t}}{2}$.**
 
-**Answer: (A).**
+### The idea
+Two arrows turning opposite ways: the up-and-down cancels, twice the cosine remains.
+
+### This question
+Option (A). The great trap is (C): the sine.
+
+```remember
+**cos: + and /2. sin: − and /2j.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'By Euler''s formula, $\cos\omega t$ is equal to'), stem_md = 'By Euler''s formula, $\cos\omega t$ is equal to
-', solution_md = '**Idea used:** $e^{\pm j\omega t} = \cos\omega t \pm j\sin\omega t$ (see *Basic signals: step, ramp, impulse, exponential → Exponential and sinusoidal signals*). Adding the two: $2\cos\omega t$; dividing by 2 gives (A). Option (C) is $\sin\omega t$.
+', solution_md = '**Answer: (A) $\dfrac{e^{j\omega t} + e^{-j\omega t}}{2}$.**
 
-**Answer: (A).**
+### The idea
+Two arrows turning opposite ways: the up-and-down cancels, twice the cosine remains.
+
+### This question
+Option (A). The great trap is (C): the sine.
+
+```remember
+**cos: + and /2. sin: − and /2j.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23250,15 +23470,31 @@ The signal is a triangle rising to 1 at $t = 1$ and back to 0 at $t = 2$; half w
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The signal $x(t - 4)$ is obtained from $x(t)$ by', 'The signal $x(t - 4)$ is obtained from $x(t)$ by
-', '**Idea used:** set the bracket to 0: $t - 4 = 0$ gives $t = 4$; what $x$ did at 0, the new signal does at 4 s: a delay, the graph moves right (see *Operations on signals: shift, reversal, scaling → Time shift*).
+', '**Answer: (B) delaying it by 4 s.**
 
-**Answer: (B).**
+### The idea
+What x did at 0 happens now at 4: later.
+
+### This question
+Delay. The great trap is (A).
+
+```remember
+**Minus: later, to the right.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The signal $x(t - 4)$ is obtained from $x(t)$ by'), stem_md = 'The signal $x(t - 4)$ is obtained from $x(t)$ by
-', solution_md = '**Idea used:** set the bracket to 0: $t - 4 = 0$ gives $t = 4$; what $x$ did at 0, the new signal does at 4 s: a delay, the graph moves right (see *Operations on signals: shift, reversal, scaling → Time shift*).
+', solution_md = '**Answer: (B) delaying it by 4 s.**
 
-**Answer: (B).**
+### The idea
+What x did at 0 happens now at 4: later.
+
+### This question
+Delay. The great trap is (A).
+
+```remember
+**Minus: later, to the right.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23284,15 +23520,31 @@ The signal is a triangle rising to 1 at $t = 1$ and back to 0 at $t = 2$; half w
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A signal $x(t)$ is non-zero only for $0 < t < 6$. The signal $x(3t)$ is non-zero only for', 'A signal $x(t)$ is non-zero only for $0 < t < 6$. The signal $x(3t)$ is non-zero only for
-', '**Idea used:** in $x(at)$ a point at $t_x$ moves to $t_x/a$ (see *Operations on signals: shift, reversal, scaling → Time scaling*). Ends: $0/3 = 0$ and $6/3 = 2$. Compression by 3.
+', '**Answer: (A) $0 < t < 2$.**
 
-**Answer: (A).**
+### The idea
+Three times as fast: over in a third of the time.
+
+### This question
+$\dfrac63 = 2$. The great trap is (B).
+
+```remember
+**x(3t): shorter.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A signal $x(t)$ is non-zero only for $0 < t < 6$. The signal $x(3t)$ is non-zero only for'), stem_md = 'A signal $x(t)$ is non-zero only for $0 < t < 6$. The signal $x(3t)$ is non-zero only for
-', solution_md = '**Idea used:** in $x(at)$ a point at $t_x$ moves to $t_x/a$ (see *Operations on signals: shift, reversal, scaling → Time scaling*). Ends: $0/3 = 0$ and $6/3 = 2$. Compression by 3.
+', solution_md = '**Answer: (A) $0 < t < 2$.**
 
-**Answer: (A).**
+### The idea
+Three times as fast: over in a third of the time.
+
+### This question
+$\dfrac63 = 2$. The great trap is (B).
+
+```remember
+**x(3t): shorter.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23318,35 +23570,31 @@ The signal is a triangle rising to 1 at $t = 1$ and back to 0 at $t = 2$; half w
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A signal $x(t)$ is non-zero only for $-1 < t < 2$. The signal $y(t) = x(2 - t)$ is non-zero only for', 'A signal $x(t)$ is non-zero only for $-1 < t < 2$. The signal $y(t) = x(2 - t)$ is non-zero only for
-', '**Idea used:** a point of $x$ at $t_x$ appears where the bracket equals $t_x$ (see *Operations on signals: shift, reversal, scaling → Shift and scale together*).
+', '**Answer: (B) $0 < t < 3$.**
 
-```example Working
-:::given bracket $2 - t$; $x$ non-zero for $-1 < t_x < 2$
-:::find the range of $t$
-:::step Bracket $= -1$.
-$2 - t = -1 \Rightarrow t = 3$
-:::step Bracket $= 2$.
-$2 - t = 2 \Rightarrow t = 0$
-:::answer $\ans{0 < t < 3}$
+### The idea
+The bracket must lie between −1 and 2.
+
+### This question
+$2-t = 2$: 0. $2-t = -1$: 3. The great trap is (C): shift only.
+
+```remember
+**Set the bracket equal to the ends.**
 ```
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A signal $x(t)$ is non-zero only for $-1 < t < 2$. The signal $y(t) = x(2 - t)$ is non-zero only for'), stem_md = 'A signal $x(t)$ is non-zero only for $-1 < t < 2$. The signal $y(t) = x(2 - t)$ is non-zero only for
-', solution_md = '**Idea used:** a point of $x$ at $t_x$ appears where the bracket equals $t_x$ (see *Operations on signals: shift, reversal, scaling → Shift and scale together*).
+', solution_md = '**Answer: (B) $0 < t < 3$.**
 
-```example Working
-:::given bracket $2 - t$; $x$ non-zero for $-1 < t_x < 2$
-:::find the range of $t$
-:::step Bracket $= -1$.
-$2 - t = -1 \Rightarrow t = 3$
-:::step Bracket $= 2$.
-$2 - t = 2 \Rightarrow t = 0$
-:::answer $\ans{0 < t < 3}$
+### The idea
+The bracket must lie between −1 and 2.
+
+### This question
+$2-t = 2$: 0. $2-t = -1$: 3. The great trap is (C): shift only.
+
+```remember
+**Set the bracket equal to the ends.**
 ```
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23372,15 +23620,31 @@ $2 - t = 2 \Rightarrow t = 0$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The operation $y[n] = x[2n]$ on a discrete signal is called', 'The operation $y[n] = x[2n]$ on a discrete signal is called
-', '**Idea used:** see *Operations on signals: shift, reversal, scaling → Operations on discrete signals*. $y[0] = x[0]$, $y[1] = x[2]$, $y[2] = x[4]$: the odd-numbered samples of $x$ never appear. That is down-sampling (decimation) by 2.
+', '**Answer: (B) decimation, and every second sample of $x[n]$ is lost.**
 
-**Answer: (B).**
+### The idea
+Only 0, 2, 4 … are read.
+
+### This question
+Option (B). The great trap is (A): x[n/2].
+
+```remember
+**In continuous time nothing is lost, here it is.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The operation $y[n] = x[2n]$ on a discrete signal is called'), stem_md = 'The operation $y[n] = x[2n]$ on a discrete signal is called
-', solution_md = '**Idea used:** see *Operations on signals: shift, reversal, scaling → Operations on discrete signals*. $y[0] = x[0]$, $y[1] = x[2]$, $y[2] = x[4]$: the odd-numbered samples of $x$ never appear. That is down-sampling (decimation) by 2.
+', solution_md = '**Answer: (B) decimation, and every second sample of $x[n]$ is lost.**
 
-**Answer: (B).**
+### The idea
+Only 0, 2, 4 … are read.
+
+### This question
+Option (B). The great trap is (A): x[n/2].
+
+```remember
+**In continuous time nothing is lost, here it is.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23406,15 +23670,31 @@ $2 - t = 2 \Rightarrow t = 0$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The energy of a rectangular pulse of amplitude 4 V and duration 0.5 s (across 1 Ω) is', 'The energy of a rectangular pulse of amplitude 4 V and duration 0.5 s (across 1 Ω) is
-', '**Idea used:** $E = A^2T$ for a pulse (see *Energy and power signals → Worked example 2*). $4^2 \times 0.5 = 16 \times 0.5 = 8$ J. Option A forgets to square.
+', '**Answer: (C) 8 J.**
 
-**Answer: (C).**
+### The idea
+Height squared times width.
+
+### This question
+$16\cdot0.5$. The great trap is (A): not squared.
+
+```remember
+**E = A²T.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The energy of a rectangular pulse of amplitude 4 V and duration 0.5 s (across 1 Ω) is'), stem_md = 'The energy of a rectangular pulse of amplitude 4 V and duration 0.5 s (across 1 Ω) is
-', solution_md = '**Idea used:** $E = A^2T$ for a pulse (see *Energy and power signals → Worked example 2*). $4^2 \times 0.5 = 16 \times 0.5 = 8$ J. Option A forgets to square.
+', solution_md = '**Answer: (C) 8 J.**
 
-**Answer: (C).**
+### The idea
+Height squared times width.
+
+### This question
+$16\cdot0.5$. The great trap is (A): not squared.
+
+```remember
+**E = A²T.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23440,35 +23720,31 @@ $2 - t = 2 \Rightarrow t = 0$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The energy of the signal $x(t) = 3e^{-t}u(t)$ is', 'The energy of the signal $x(t) = 3e^{-t}u(t)$ is
-', '**Idea used:** $e^{-at}u(t)$ has $E = 1/2a$; amplitude $A$ multiplies by $A^2$ (see *Energy and power signals → Worked example 1*).
+', '**Answer: (C) 4.5.**
 
-```example Working
-:::given $A = 3$, $a = 1$
-:::find $E$
-:::step Energy of $e^{-t}u(t)$. $\fx{1/2a}$
-$1/(2 \times 1) = 0.5$
-:::step Times $A^2$.
-$9 \times 0.5 = 4.5$
-:::answer $\ans{E = 4.5}$
+### The idea
+Squared: 9e⁻²ᵗ; its area is 9/2.
+
+### This question
+4.5. The great trap is (B): area of x itself.
+
+```remember
+**A²/2a.**
 ```
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The energy of the signal $x(t) = 3e^{-t}u(t)$ is'), stem_md = 'The energy of the signal $x(t) = 3e^{-t}u(t)$ is
-', solution_md = '**Idea used:** $e^{-at}u(t)$ has $E = 1/2a$; amplitude $A$ multiplies by $A^2$ (see *Energy and power signals → Worked example 1*).
+', solution_md = '**Answer: (C) 4.5.**
 
-```example Working
-:::given $A = 3$, $a = 1$
-:::find $E$
-:::step Energy of $e^{-t}u(t)$. $\fx{1/2a}$
-$1/(2 \times 1) = 0.5$
-:::step Times $A^2$.
-$9 \times 0.5 = 4.5$
-:::answer $\ans{E = 4.5}$
+### The idea
+Squared: 9e⁻²ᵗ; its area is 9/2.
+
+### This question
+4.5. The great trap is (B): area of x itself.
+
+```remember
+**A²/2a.**
 ```
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23494,15 +23770,31 @@ $9 \times 0.5 = 4.5$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The average power of $x(t) = 10\cos(50t + 20°)$ in a 1 Ω resistor is', 'The average power of $x(t) = 10\cos(50t + 20°)$ in a 1 Ω resistor is
-', '**Idea used:** $A\cos(\cdot)$ has $P = A^2/2$ (see *Energy and power signals → Power of a periodic signal*). $10^2/2 = 50$ W, whatever the frequency and phase.
+', '**Answer: (B) 50 W.**
 
-**Answer: (B).**
+### The idea
+Half the peak squared.
+
+### This question
+$\dfrac{100}{2}$. The great trap is (C).
+
+```remember
+**A²/2.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The average power of $x(t) = 10\cos(50t + 20°)$ in a 1 Ω resistor is'), stem_md = 'The average power of $x(t) = 10\cos(50t + 20°)$ in a 1 Ω resistor is
-', solution_md = '**Idea used:** $A\cos(\cdot)$ has $P = A^2/2$ (see *Energy and power signals → Power of a periodic signal*). $10^2/2 = 50$ W, whatever the frequency and phase.
+', solution_md = '**Answer: (B) 50 W.**
 
-**Answer: (B).**
+### The idea
+Half the peak squared.
+
+### This question
+$\dfrac{100}{2}$. The great trap is (C).
+
+```remember
+**A²/2.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23528,15 +23820,31 @@ $9 \times 0.5 = 4.5$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The unit step signal $u(t)$ is', 'The unit step signal $u(t)$ is
-', '**Idea used:** see *Energy and power signals → Worked example 5*. Its energy is infinite (it never stops), but it is "on" for only half of all time, so $P = \tfrac12$.
+', '**Answer: (B) a power signal with power 0.5.**
 
-**Answer: (B).**
+### The idea
+On for half of all time.
+
+### This question
+½. The great trap is (C).
+
+```remember
+**Never ends: energy ∞, power finite.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The unit step signal $u(t)$ is'), stem_md = 'The unit step signal $u(t)$ is
-', solution_md = '**Idea used:** see *Energy and power signals → Worked example 5*. Its energy is infinite (it never stops), but it is "on" for only half of all time, so $P = \tfrac12$.
+', solution_md = '**Answer: (B) a power signal with power 0.5.**
 
-**Answer: (B).**
+### The idea
+On for half of all time.
+
+### This question
+½. The great trap is (C).
+
+```remember
+**Never ends: energy ∞, power finite.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23562,15 +23870,31 @@ $9 \times 0.5 = 4.5$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The power of an energy signal is', 'The power of an energy signal is
-', '**Idea used:** finite energy averaged over an endless time is zero (see *Energy and power signals → Where the formulas come from*).
+', '**Answer: (B) zero.**
 
-**Answer: (B).**
+### The idea
+A finite heap spread over endless time.
+
+### This question
+0. The great trap is (C).
+
+```remember
+**Energy finite → power 0. Power finite → energy ∞.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The power of an energy signal is'), stem_md = 'The power of an energy signal is
-', solution_md = '**Idea used:** finite energy averaged over an endless time is zero (see *Energy and power signals → Where the formulas come from*).
+', solution_md = '**Answer: (B) zero.**
 
-**Answer: (B).**
+### The idea
+A finite heap spread over endless time.
+
+### This question
+0. The great trap is (C).
+
+```remember
+**Energy finite → power 0. Power finite → energy ∞.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23596,15 +23920,31 @@ $9 \times 0.5 = 4.5$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following is an energy signal?', 'Which one of the following is an energy signal?
-', '**Idea used:** an energy signal must die away on both sides (see *Energy and power signals*). $e^{-3|t|}$ falls fast for both large positive and large negative $t$: $E = 2 \times \tfrac{1}{6} = \tfrac13$. (A) and (D) (which is the constant 1) are power signals; (C) the ramp is neither.
+', '**Answer: (B) $e^{-3|t|}$.**
 
-**Answer: (B).**
+### The idea
+Must die out on both sides.
+
+### This question
+Option (B). The great trap is (D): that is the constant 1.
+
+```remember
+**With |t|: both sides.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following is an energy signal?'), stem_md = 'Which one of the following is an energy signal?
-', solution_md = '**Idea used:** an energy signal must die away on both sides (see *Energy and power signals*). $e^{-3|t|}$ falls fast for both large positive and large negative $t$: $E = 2 \times \tfrac{1}{6} = \tfrac13$. (A) and (D) (which is the constant 1) are power signals; (C) the ramp is neither.
+', solution_md = '**Answer: (B) $e^{-3|t|}$.**
 
-**Answer: (B).**
+### The idea
+Must die out on both sides.
+
+### This question
+Option (B). The great trap is (D): that is the constant 1.
+
+```remember
+**With |t|: both sides.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23630,35 +23970,31 @@ $9 \times 0.5 = 4.5$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A signal $x(t)$ has energy 10 J. The energy of $y(t) = 3x\!\left(\dfrac{t}{2}\right)$ is', 'A signal $x(t)$ has energy 10 J. The energy of $y(t) = 3x\!\left(\dfrac{t}{2}\right)$ is
-', '**Idea used:** energy of $A\,x(at + b)$ is $\dfrac{A^2}{|a|}E$ (see *Energy and power signals → How energy changes*).
+', '**Answer: (D) 180 J.**
 
-```example Working
-:::given $A = 3$, $a = \tfrac12$, $E = 10$ J
-:::find $E_y$
-:::step Stretch by 2 ($a = \tfrac12$): energy doubles.
-$10/(1/2) = 20$ J
-:::step Values × 3: energy × 9.
-$9 \times 20 = 180$ J
-:::answer $\ans{E_y = 180\ \text{J}}$
+### The idea
+Three times as high: 9 times. Twice as long: 2 times.
+
+### This question
+$10\cdot18$. The great trap is (B): half as long.
+
+```remember
+**A²/|a|.**
 ```
-
-**Answer: (D).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-032', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A signal $x(t)$ has energy 10 J. The energy of $y(t) = 3x\!\left(\dfrac{t}{2}\right)$ is'), stem_md = 'A signal $x(t)$ has energy 10 J. The energy of $y(t) = 3x\!\left(\dfrac{t}{2}\right)$ is
-', solution_md = '**Idea used:** energy of $A\,x(at + b)$ is $\dfrac{A^2}{|a|}E$ (see *Energy and power signals → How energy changes*).
+', solution_md = '**Answer: (D) 180 J.**
 
-```example Working
-:::given $A = 3$, $a = \tfrac12$, $E = 10$ J
-:::find $E_y$
-:::step Stretch by 2 ($a = \tfrac12$): energy doubles.
-$10/(1/2) = 20$ J
-:::step Values × 3: energy × 9.
-$9 \times 20 = 180$ J
-:::answer $\ans{E_y = 180\ \text{J}}$
+### The idea
+Three times as high: 9 times. Twice as long: 2 times.
+
+### This question
+$10\cdot18$. The great trap is (B): half as long.
+
+```remember
+**A²/|a|.**
 ```
-
-**Answer: (D).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23684,15 +24020,31 @@ $9 \times 20 = 180$ J
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The energy of the discrete signal $x[n] = \{1, -2, 2, 1\}$ (zero elsewhere) is', 'The energy of the discrete signal $x[n] = \{1, -2, 2, 1\}$ (zero elsewhere) is
-', '**Idea used:** $E = \sum x^2[n]$ (see *Energy and power signals → Where the formulas come from*). $1 + 4 + 4 + 1 = 10$. Option A adds the values without squaring.
+', '**Answer: (C) 10.**
 
-**Answer: (C).**
+### The idea
+Square each, then add.
+
+### This question
+$1+4+4+1$. The great trap is (A): plain sum.
+
+```remember
+**Squares have no minus.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The energy of the discrete signal $x[n] = \{1, -2, 2, 1\}$ (zero elsewhere) is'), stem_md = 'The energy of the discrete signal $x[n] = \{1, -2, 2, 1\}$ (zero elsewhere) is
-', solution_md = '**Idea used:** $E = \sum x^2[n]$ (see *Energy and power signals → Where the formulas come from*). $1 + 4 + 4 + 1 = 10$. Option A adds the values without squaring.
+', solution_md = '**Answer: (C) 10.**
 
-**Answer: (C).**
+### The idea
+Square each, then add.
+
+### This question
+$1+4+4+1$. The great trap is (A): plain sum.
+
+```remember
+**Squares have no minus.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23718,15 +24070,31 @@ $9 \times 20 = 180$ J
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The RMS value of a sinusoidal voltage of peak value 311 V is about', 'The RMS value of a sinusoidal voltage of peak value 311 V is about
-', '**Idea used:** RMS of a sine $= V_m/\sqrt2$ (see *Average and RMS values of waveforms → Standard results*). $311 \times 0.707 \approx 220$ V. (198 V is $2V_m/\pi$, the average of a full-wave rectified sine.)
+', '**Answer: (C) 220 V.**
 
-**Answer: (C).**
+### The idea
+Peak over √2.
+
+### This question
+220: the mains. The great trap is (B): mean of the rectified one.
+
+```remember
+**220 ↔ 311, 230 ↔ 325.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The RMS value of a sinusoidal voltage of peak value 311 V is about'), stem_md = 'The RMS value of a sinusoidal voltage of peak value 311 V is about
-', solution_md = '**Idea used:** RMS of a sine $= V_m/\sqrt2$ (see *Average and RMS values of waveforms → Standard results*). $311 \times 0.707 \approx 220$ V. (198 V is $2V_m/\pi$, the average of a full-wave rectified sine.)
+', solution_md = '**Answer: (C) 220 V.**
 
-**Answer: (C).**
+### The idea
+Peak over √2.
+
+### This question
+220: the mains. The great trap is (B): mean of the rectified one.
+
+```remember
+**220 ↔ 311, 230 ↔ 325.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23752,15 +24120,31 @@ $9 \times 20 = 180$ J
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The average value of a half-wave rectified sine wave of peak value $Vm$ is', 'The average value of a half-wave rectified sine wave of peak value $V_m$ is
-', '**Idea used:** standard results table (see *Average and RMS values of waveforms → Standard results to remember*). Half-wave: average $V_m/\pi$, RMS $V_m/2$ (C is the RMS).
+', '**Answer: (A) $V_m/\pi$.**
 
-**Answer: (A).**
+### The idea
+A hump has the area 2 over a length of 2π.
+
+### This question
+$\dfrac{2}{2\pi}$. The great trap is (B): both humps.
+
+```remember
+**Half: mean 1/π, rms ½.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The average value of a half-wave rectified sine wave of peak value $Vm$ is'), stem_md = 'The average value of a half-wave rectified sine wave of peak value $V_m$ is
-', solution_md = '**Idea used:** standard results table (see *Average and RMS values of waveforms → Standard results to remember*). Half-wave: average $V_m/\pi$, RMS $V_m/2$ (C is the RMS).
+', solution_md = '**Answer: (A) $V_m/\pi$.**
 
-**Answer: (A).**
+### The idea
+A hump has the area 2 over a length of 2π.
+
+### This question
+$\dfrac{2}{2\pi}$. The great trap is (B): both humps.
+
+```remember
+**Half: mean 1/π, rms ½.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23786,15 +24170,31 @@ $9 \times 20 = 180$ J
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The RMS value of a sawtooth waveform that rises linearly from 0 to 9 V in each period is', 'The RMS value of a sawtooth waveform that rises linearly from 0 to 9 V in each period is
-', '**Idea used:** ramp from 0 to $A$: RMS $= A/\sqrt3$ (see *Average and RMS values of waveforms → The piece-by-piece method*). $9/\sqrt3 = 9\sqrt3/3 = 3\sqrt3 \approx 5.2$ V. (4.5 V is the average.)
+', '**Answer: (B) $3\sqrt3$ V.**
 
-**Answer: (B).**
+### The idea
+Sawtooth: peak over √3.
+
+### This question
+$\dfrac{9}{\sqrt3} = 5.2$. The great trap is (A): the mean.
+
+```remember
+**Sine √2, triangle √3, square 1.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The RMS value of a sawtooth waveform that rises linearly from 0 to 9 V in each period is'), stem_md = 'The RMS value of a sawtooth waveform that rises linearly from 0 to 9 V in each period is
-', solution_md = '**Idea used:** ramp from 0 to $A$: RMS $= A/\sqrt3$ (see *Average and RMS values of waveforms → The piece-by-piece method*). $9/\sqrt3 = 9\sqrt3/3 = 3\sqrt3 \approx 5.2$ V. (4.5 V is the average.)
+', solution_md = '**Answer: (B) $3\sqrt3$ V.**
 
-**Answer: (B).**
+### The idea
+Sawtooth: peak over √3.
+
+### This question
+$\dfrac{9}{\sqrt3} = 5.2$. The great trap is (A): the mean.
+
+```remember
+**Sine √2, triangle √3, square 1.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23820,15 +24220,31 @@ $9 \times 20 = 180$ J
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A pulse train has amplitude 20 V and a duty cycle of 1/4. Its RMS value is', 'A pulse train has amplitude 20 V and a duty cycle of 1/4. Its RMS value is
-', '**Idea used:** RMS of a pulse train $= A\sqrt D$ (see *Average and RMS values of waveforms → Worked example 2*). $20\sqrt{1/4} = 20 \times \tfrac12 = 10$ V. (5 V is the average $AD$.)
+', '**Answer: (B) 10 V.**
 
-**Answer: (B).**
+### The idea
+Mean: · D. rms: · √D.
+
+### This question
+$20\cdot\tfrac12$. The great trap is (A): the mean.
+
+```remember
+**A√D.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-037', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A pulse train has amplitude 20 V and a duty cycle of 1/4. Its RMS value is'), stem_md = 'A pulse train has amplitude 20 V and a duty cycle of 1/4. Its RMS value is
-', solution_md = '**Idea used:** RMS of a pulse train $= A\sqrt D$ (see *Average and RMS values of waveforms → Worked example 2*). $20\sqrt{1/4} = 20 \times \tfrac12 = 10$ V. (5 V is the average $AD$.)
+', solution_md = '**Answer: (B) 10 V.**
 
-**Answer: (B).**
+### The idea
+Mean: · D. rms: · √D.
+
+### This question
+$20\cdot\tfrac12$. The great trap is (A): the mean.
+
+```remember
+**A√D.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23854,15 +24270,31 @@ $9 \times 20 = 180$ J
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The RMS value of $v(t) = 6 + 8\sin(100\pi t)$ V is', 'The RMS value of $v(t) = 6 + 8\sin(100\pi t)$ V is
-', '**Idea used:** $V_{\text{rms}}^2 = V_0^2 + V_m^2/2$ (see *Average and RMS values of waveforms → Worked example 3*, same numbers). $36 + 32 = 68$. (A) forgets the ½; (D) adds the DC to the RMS of the AC.
+', '**Answer: (C) $\sqrt{68}$ V.**
 
-**Answer: (C).**
+### The idea
+Squares add, the sine''s halved.
+
+### This question
+$36+32$. The great trap is (A): $\sqrt{36+64}$.
+
+```remember
+**8 is a peak.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-038', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The RMS value of $v(t) = 6 + 8\sin(100\pi t)$ V is'), stem_md = 'The RMS value of $v(t) = 6 + 8\sin(100\pi t)$ V is
-', solution_md = '**Idea used:** $V_{\text{rms}}^2 = V_0^2 + V_m^2/2$ (see *Average and RMS values of waveforms → Worked example 3*, same numbers). $36 + 32 = 68$. (A) forgets the ½; (D) adds the DC to the RMS of the AC.
+', solution_md = '**Answer: (C) $\sqrt{68}$ V.**
 
-**Answer: (C).**
+### The idea
+Squares add, the sine''s halved.
+
+### This question
+$36+32$. The great trap is (A): $\sqrt{36+64}$.
+
+```remember
+**8 is a peak.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23888,39 +24320,31 @@ $9 \times 20 = 180$ J
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A current is +3 A for one-third of each period and −3 A for the remaining two-thirds. Its average and RMS values are respectively', 'A current is +3 A for one-third of each period and −3 A for the remaining two-thirds. Its average and RMS values are respectively
-', '**Idea used:** average = (net area)/T; RMS from the square (see *Average and RMS values of waveforms*).
+', '**Answer: (B) −1 A and 3 A.**
 
-```example Working
-:::given +3 A for $T/3$, −3 A for $2T/3$
-:::find average and RMS
-:::step Average.
-$3 \times \tfrac13 + (-3) \times \tfrac23 = 1 - 2 = -1$ A
-:::step Mean square: the square is 9 all the time.
-$9$
-:::step RMS.
-$\sqrt9 = 3$ A
-:::answer $\ans{-1\ \text{A and } 3\ \text{A}}$
+### The idea
+Mean: with sign. rms: without.
+
+### This question
+$1-2 = -1$; always 9: 3. The great trap is (A): equal times assumed.
+
+```remember
+**±A: rms always A.**
 ```
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-039', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A current is +3 A for one-third of each period and −3 A for the remaining two-thirds. Its average and RMS values are respectively'), stem_md = 'A current is +3 A for one-third of each period and −3 A for the remaining two-thirds. Its average and RMS values are respectively
-', solution_md = '**Idea used:** average = (net area)/T; RMS from the square (see *Average and RMS values of waveforms*).
+', solution_md = '**Answer: (B) −1 A and 3 A.**
 
-```example Working
-:::given +3 A for $T/3$, −3 A for $2T/3$
-:::find average and RMS
-:::step Average.
-$3 \times \tfrac13 + (-3) \times \tfrac23 = 1 - 2 = -1$ A
-:::step Mean square: the square is 9 all the time.
-$9$
-:::step RMS.
-$\sqrt9 = 3$ A
-:::answer $\ans{-1\ \text{A and } 3\ \text{A}}$
+### The idea
+Mean: with sign. rms: without.
+
+### This question
+$1-2 = -1$; always 9: 3. The great trap is (A): equal times assumed.
+
+```remember
+**±A: rms always A.**
 ```
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-039', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23946,15 +24370,31 @@ $\sqrt9 = 3$ A
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The form factor of a sinusoidal wave is', 'The form factor of a sinusoidal wave is
-', '**Idea used:** form factor = RMS/average $= 0.707/0.637 = 1.11$ (see *Average and RMS values of waveforms → Standard results*). 1.414 is the peak (crest) factor.
+', '**Answer: (B) 1.11.**
 
-**Answer: (B).**
+### The idea
+rms over mean.
+
+### This question
+$\dfrac{0.707}{0.637}$. The great trap is (A): peak factor.
+
+```remember
+**Form 1.11, crest 1.414.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-040', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The form factor of a sinusoidal wave is'), stem_md = 'The form factor of a sinusoidal wave is
-', solution_md = '**Idea used:** form factor = RMS/average $= 0.707/0.637 = 1.11$ (see *Average and RMS values of waveforms → Standard results*). 1.414 is the peak (crest) factor.
+', solution_md = '**Answer: (B) 1.11.**
 
-**Answer: (B).**
+### The idea
+rms over mean.
+
+### This question
+$\dfrac{0.707}{0.637}$. The great trap is (A): peak factor.
+
+```remember
+**Form 1.11, crest 1.414.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-040', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -23980,15 +24420,31 @@ $\sqrt9 = 3$ A
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If a periodic signal $x(t)$ has RMS value 5 V, the RMS value of $-2x(t - 3)$ is', 'If a periodic signal $x(t)$ has RMS value 5 V, the RMS value of $-2x(t - 3)$ is
-', '**Idea used:** shift changes nothing; scaling by $k$ multiplies the RMS by $|k|$ (see *Average and RMS values of waveforms → Effect of shifting and scaling*). $|{-2}| \times 5 = 10$ V. RMS is never negative, so (A) is impossible.
+', '**Answer: (B) 10 V.**
 
-**Answer: (B).**
+### The idea
+Later is no smaller; turned over heats just the same.
+
+### This question
+$2\cdot5$. The great trap is (A).
+
+```remember
+**rms is never negative.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-041', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If a periodic signal $x(t)$ has RMS value 5 V, the RMS value of $-2x(t - 3)$ is'), stem_md = 'If a periodic signal $x(t)$ has RMS value 5 V, the RMS value of $-2x(t - 3)$ is
-', solution_md = '**Idea used:** shift changes nothing; scaling by $k$ multiplies the RMS by $|k|$ (see *Average and RMS values of waveforms → Effect of shifting and scaling*). $|{-2}| \times 5 = 10$ V. RMS is never negative, so (A) is impossible.
+', solution_md = '**Answer: (B) 10 V.**
 
-**Answer: (B).**
+### The idea
+Later is no smaller; turned over heats just the same.
+
+### This question
+$2\cdot5$. The great trap is (A).
+
+```remember
+**rms is never negative.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-041', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24014,15 +24470,31 @@ $\sqrt9 = 3$ A
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A system whose output at any time depends only on the present and past values of the input is called', 'A system whose output at any time depends only on the present and past values of the input is called
-', '**Idea used:** definition of causality (see *Properties of systems → 2. Causality*). A memoryless system (D) depends on the **present** only.
+', '**Answer: (B) a causal system.**
 
-**Answer: (B).**
+### The idea
+No crystal ball.
+
+### This question
+Causal. The great trap is (D): present only.
+
+```remember
+**All memoryless systems are causal, not the reverse.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-042', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A system whose output at any time depends only on the present and past values of the input is called'), stem_md = 'A system whose output at any time depends only on the present and past values of the input is called
-', solution_md = '**Idea used:** definition of causality (see *Properties of systems → 2. Causality*). A memoryless system (D) depends on the **present** only.
+', solution_md = '**Answer: (B) a causal system.**
 
-**Answer: (B).**
+### The idea
+No crystal ball.
+
+### This question
+Causal. The great trap is (D): present only.
+
+```remember
+**All memoryless systems are causal, not the reverse.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-042', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24048,15 +24520,31 @@ $\sqrt9 = 3$ A
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following systems is memoryless?', 'Which of the following systems is memoryless?
-', '**Idea used:** memoryless = output uses the input at the same instant only (see *Properties of systems → 1. Memory*). Only (B) does; the others use past values.
+', '**Answer: (B) $y(t) = 3x^2(t)$.**
 
-**Answer: (B).**
+### The idea
+Asks only: what is the input **now**?
+
+### This question
+Option (B). The great trap: squared is non-linear, but no memory.
+
+```remember
+**Resistor: none. C, L: memory.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-043', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following systems is memoryless?'), stem_md = 'Which of the following systems is memoryless?
-', solution_md = '**Idea used:** memoryless = output uses the input at the same instant only (see *Properties of systems → 1. Memory*). Only (B) does; the others use past values.
+', solution_md = '**Answer: (B) $y(t) = 3x^2(t)$.**
 
-**Answer: (B).**
+### The idea
+Asks only: what is the input **now**?
+
+### This question
+Option (B). The great trap: squared is non-linear, but no memory.
+
+```remember
+**Resistor: none. C, L: memory.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-043', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24082,15 +24570,31 @@ $\sqrt9 = 3$ A
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The system $y(t) = 5x(t) + 2$ is', 'The system $y(t) = 5x(t) + 2$ is
-', '**Idea used:** zero in, zero out test (see *Properties of systems → 3. Linearity*). Zero input gives $y = 2$, not 0: **non-linear** (it is "affine", a straight line that does not pass through the origin). Nothing depends on the clock: **time-invariant**.
+', '**Answer: (B) non-linear and time-invariant.**
 
-**Answer: (B).**
+### The idea
+Nothing in must give nothing out.
+
+### This question
+Gives 2. The great trap is (A): straight line, but not through 0.
+
+```remember
+**Offset: non-linear.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-044', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The system $y(t) = 5x(t) + 2$ is'), stem_md = 'The system $y(t) = 5x(t) + 2$ is
-', solution_md = '**Idea used:** zero in, zero out test (see *Properties of systems → 3. Linearity*). Zero input gives $y = 2$, not 0: **non-linear** (it is "affine", a straight line that does not pass through the origin). Nothing depends on the clock: **time-invariant**.
+', solution_md = '**Answer: (B) non-linear and time-invariant.**
 
-**Answer: (B).**
+### The idea
+Nothing in must give nothing out.
+
+### This question
+Gives 2. The great trap is (A): straight line, but not through 0.
+
+```remember
+**Offset: non-linear.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-044', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24116,15 +24620,31 @@ $\sqrt9 = 3$ A
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The system $y(t) = t\,x(t)$ is', 'The system $y(t) = t\,x(t)$ is
-', '**Idea used:** multiplying by a function of time keeps linearity, makes the system time-varying, and $t$ grows without limit (see *Properties of systems*, table). The bounded input $x = 1$ gives $y = t$, unbounded.
+', '**Answer: (B) linear, time-varying and unstable.**
 
-**Answer: (B).**
+### The idea
+Its gain grows with the clock.
+
+### This question
+Twice in, twice out: linear. Changes with t. A steady 1 gives t: endless. The great trap is (D).
+
+```remember
+**t outside x: varying.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-045', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The system $y(t) = t\,x(t)$ is'), stem_md = 'The system $y(t) = t\,x(t)$ is
-', solution_md = '**Idea used:** multiplying by a function of time keeps linearity, makes the system time-varying, and $t$ grows without limit (see *Properties of systems*, table). The bounded input $x = 1$ gives $y = t$, unbounded.
+', solution_md = '**Answer: (B) linear, time-varying and unstable.**
 
-**Answer: (B).**
+### The idea
+Its gain grows with the clock.
+
+### This question
+Twice in, twice out: linear. Changes with t. A steady 1 gives t: endless. The great trap is (D).
+
+```remember
+**t outside x: varying.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-045', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24150,15 +24670,31 @@ $\sqrt9 = 3$ A
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The system $y(t) = x(-t)$ is', 'The system $y(t) = x(-t)$ is
-', '**Idea used:** check the argument of $x$ (see *Properties of systems → 2. Causality* and *4. Time invariance*). At $t = -2$, $y = x(2)$: future input, so **non-causal**. The argument $-t$ is not "$t$ + constant": **time-varying** (delay the input by 1: output $x(-t - 1)$; delayed output $x(-(t - 1)) = x(-t + 1)$; different).
+', '**Answer: (B) non-causal and time-varying.**
 
-**Answer: (B).**
+### The idea
+At t = −2 it wants x(2): the future.
+
+### This question
+Option (B). The great trap is (D): only t > 0 tested.
+
+```remember
+**Always test a negative time too.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-046', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The system $y(t) = x(-t)$ is'), stem_md = 'The system $y(t) = x(-t)$ is
-', solution_md = '**Idea used:** check the argument of $x$ (see *Properties of systems → 2. Causality* and *4. Time invariance*). At $t = -2$, $y = x(2)$: future input, so **non-causal**. The argument $-t$ is not "$t$ + constant": **time-varying** (delay the input by 1: output $x(-t - 1)$; delayed output $x(-(t - 1)) = x(-t + 1)$; different).
+', solution_md = '**Answer: (B) non-causal and time-varying.**
 
-**Answer: (B).**
+### The idea
+At t = −2 it wants x(2): the future.
+
+### This question
+Option (B). The great trap is (D): only t > 0 tested.
+
+```remember
+**Always test a negative time too.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-046', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24184,15 +24720,31 @@ $\sqrt9 = 3$ A
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The system $y[n] = x[n + 2]$ is', 'The system $y[n] = x[n + 2]$ is
-', '**Idea used:** an advance needs future input (see *Properties of systems → 2. Causality*). $y[0] = x[2]$: future. A pure shift is time-invariant (the argument is $n$ + constant).
+', '**Answer: (B) non-causal and time-invariant.**
 
-**Answer: (B).**
+### The idea
+Always looks two steps ahead: always in the same way.
+
+### This question
+Option (B). The great trap is (C).
+
+```remember
+**n + number: invariant.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-047', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The system $y[n] = x[n + 2]$ is'), stem_md = 'The system $y[n] = x[n + 2]$ is
-', solution_md = '**Idea used:** an advance needs future input (see *Properties of systems → 2. Causality*). $y[0] = x[2]$: future. A pure shift is time-invariant (the argument is $n$ + constant).
+', solution_md = '**Answer: (B) non-causal and time-invariant.**
 
-**Answer: (B).**
+### The idea
+Always looks two steps ahead: always in the same way.
+
+### This question
+Option (B). The great trap is (C).
+
+```remember
+**n + number: invariant.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-047', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24218,15 +24770,31 @@ $\sqrt9 = 3$ A
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'An ideal integrator $y(t) = \int{-\infty}^{t} x(\tau)\,d\tau$ is', 'An ideal integrator $y(t) = \int_{-\infty}^{t} x(\tau)\,d\tau$ is
-', '**Idea used:** see *Properties of systems → 5. Stability*. The bounded input $u(t)$ gives the ramp $t\,u(t)$, which grows without limit. The integrator is linear, causal and time-invariant, but unstable.
+', '**Answer: (B) BIBO unstable.**
 
-**Answer: (B).**
+### The idea
+A tap left open: the bucket fills without end.
+
+### This question
+Step in, ramp out. The great trap is (A).
+
+```remember
+**Integrator: pole at 0.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-048', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'An ideal integrator $y(t) = \int{-\infty}^{t} x(\tau)\,d\tau$ is'), stem_md = 'An ideal integrator $y(t) = \int_{-\infty}^{t} x(\tau)\,d\tau$ is
-', solution_md = '**Idea used:** see *Properties of systems → 5. Stability*. The bounded input $u(t)$ gives the ramp $t\,u(t)$, which grows without limit. The integrator is linear, causal and time-invariant, but unstable.
+', solution_md = '**Answer: (B) BIBO unstable.**
 
-**Answer: (B).**
+### The idea
+A tap left open: the bucket fills without end.
+
+### This question
+Step in, ramp out. The great trap is (A).
+
+```remember
+**Integrator: pole at 0.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-048', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24252,15 +24820,31 @@ $\sqrt9 = 3$ A
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following systems is NOT invertible?', 'Which of the following systems is NOT invertible?
-', '**Idea used:** invertible = different inputs give different outputs (see *Properties of systems → 6. Invertibility*). $x = 3$ and $x = -3$ both give $y = 9$, so the sign of the input is lost. The others can be undone ($y/4$, advance by 3, $y - 1$).
+', '**Answer: (C) $y(t) = x^2(t)$.**
 
-**Answer: (C).**
+### The idea
+Can one go back? From 9: was it 3 or −3?
+
+### This question
+Option (C). The great trap is (D): just subtract 1.
+
+```remember
+**Two ways in, one way out: no way back.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-049', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following systems is NOT invertible?'), stem_md = 'Which of the following systems is NOT invertible?
-', solution_md = '**Idea used:** invertible = different inputs give different outputs (see *Properties of systems → 6. Invertibility*). $x = 3$ and $x = -3$ both give $y = 9$, so the sign of the input is lost. The others can be undone ($y/4$, advance by 3, $y - 1$).
+', solution_md = '**Answer: (C) $y(t) = x^2(t)$.**
 
-**Answer: (C).**
+### The idea
+Can one go back? From 9: was it 3 or −3?
+
+### This question
+Option (C). The great trap is (D): just subtract 1.
+
+```remember
+**Two ways in, one way out: no way back.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-049', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24286,15 +24870,31 @@ $\sqrt9 = 3$ A
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The system described by $\dfrac{dy(t)}{dt} + 2y(t) = x(t)$ (initially at rest) is', 'The system described by $\dfrac{dy(t)}{dt} + 2y(t) = x(t)$ (initially at rest) is
-', '**Idea used:** a differential equation with constant coefficients, starting from rest, is LTI (see *Properties of systems → 4. Time invariance*). $y$ and $x$ appear to the first power; the coefficients 1 and 2 do not depend on $t$. (If a coefficient were $t$, as in $t\,\dfrac{dy}{dt}$, it would be time-varying.)
+', '**Answer: (A) linear and time-invariant.**
 
-**Answer: (A).**
+### The idea
+Fixed numbers, first powers, starts at rest.
+
+### This question
+LTI. The great trap is (B): needs a t in the coefficients.
+
+```remember
+**An RC circuit.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-050', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The system described by $\dfrac{dy(t)}{dt} + 2y(t) = x(t)$ (initially at rest) is'), stem_md = 'The system described by $\dfrac{dy(t)}{dt} + 2y(t) = x(t)$ (initially at rest) is
-', solution_md = '**Idea used:** a differential equation with constant coefficients, starting from rest, is LTI (see *Properties of systems → 4. Time invariance*). $y$ and $x$ appear to the first power; the coefficients 1 and 2 do not depend on $t$. (If a coefficient were $t$, as in $t\,\dfrac{dy}{dt}$, it would be time-varying.)
+', solution_md = '**Answer: (A) linear and time-invariant.**
 
-**Answer: (A).**
+### The idea
+Fixed numbers, first powers, starts at rest.
+
+### This question
+LTI. The great trap is (B): needs a t in the coefficients.
+
+```remember
+**An RC circuit.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-050', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24320,15 +24920,31 @@ $\sqrt9 = 3$ A
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The system $y(t) = \sin[x(t)]$ is', 'The system $y(t) = \sin[x(t)]$ is
-', '**Idea used:** a function of $x$ (not of $t$) other than a constant multiple is non-linear; check the size of the output (see *Properties of systems → 3* and *5*). $\sin(2x) \ne 2\sin x$, so non-linear. $|\sin(\text{anything})| \le 1$, so every input gives a bounded output: stable.
+', '**Answer: (B) non-linear and stable.**
 
-**Answer: (B).**
+### The idea
+Never above 1, whatever goes in.
+
+### This question
+Stable; sin 2x is not 2 sin x. The great trap is (D).
+
+```remember
+**Bounded function: stable.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-051', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The system $y(t) = \sin[x(t)]$ is'), stem_md = 'The system $y(t) = \sin[x(t)]$ is
-', solution_md = '**Idea used:** a function of $x$ (not of $t$) other than a constant multiple is non-linear; check the size of the output (see *Properties of systems → 3* and *5*). $\sin(2x) \ne 2\sin x$, so non-linear. $|\sin(\text{anything})| \le 1$, so every input gives a bounded output: stable.
+', solution_md = '**Answer: (B) non-linear and stable.**
 
-**Answer: (B).**
+### The idea
+Never above 1, whatever goes in.
+
+### This question
+Stable; sin 2x is not 2 sin x. The great trap is (D).
+
+```remember
+**Bounded function: stable.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-051', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24354,15 +24970,31 @@ $\sqrt9 = 3$ A
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The output of an analog-to-digital converter (sampled in time and rounded to fixed levels) is a', 'The output of an analog-to-digital converter (sampled in time and rounded to fixed levels) is a
-', '**Idea used:** continuous/discrete is about time; analog/digital is about the values (see *Signals and systems: the words → Analog and digital*). Sampling makes the time discrete; rounding to fixed levels makes the values digital.
+', '**Answer: (C) discrete-time digital signal.**
 
-**Answer: (C).**
+### The idea
+Sampled: time in steps. Rounded: values in steps.
+
+### This question
+Both. The great trap is (D): only sampled.
+
+```remember
+**Sample-and-hold: discrete. After the ADC: digital too.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-052', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The output of an analog-to-digital converter (sampled in time and rounded to fixed levels) is a'), stem_md = 'The output of an analog-to-digital converter (sampled in time and rounded to fixed levels) is a
-', solution_md = '**Idea used:** continuous/discrete is about time; analog/digital is about the values (see *Signals and systems: the words → Analog and digital*). Sampling makes the time discrete; rounding to fixed levels makes the values digital.
+', solution_md = '**Answer: (C) discrete-time digital signal.**
 
-**Answer: (C).**
+### The idea
+Sampled: time in steps. Rounded: values in steps.
+
+### This question
+Both. The great trap is (D): only sampled.
+
+```remember
+**Sample-and-hold: discrete. After the ADC: digital too.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-052', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24388,15 +25020,31 @@ $\sqrt9 = 3$ A
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The product of an even signal and an odd signal is', 'The product of an even signal and an odd signal is
-', '**Idea used:** like multiplying + and − numbers: even × odd = odd (see *Kinds of signals: even, odd, periodic, causal → Products and integrals of even and odd signals*). Example: $\cos t \times \sin t = \tfrac12\sin 2t$, odd.
+', '**Answer: (B) odd.**
 
-**Answer: (B).**
+### The idea
+Like plus times minus.
+
+### This question
+Odd. The great trap is (D): only the **integral** is 0.
+
+```remember
+**odd · odd = even.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-053', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The product of an even signal and an odd signal is'), stem_md = 'The product of an even signal and an odd signal is
-', solution_md = '**Idea used:** like multiplying + and − numbers: even × odd = odd (see *Kinds of signals: even, odd, periodic, causal → Products and integrals of even and odd signals*). Example: $\cos t \times \sin t = \tfrac12\sin 2t$, odd.
+', solution_md = '**Answer: (B) odd.**
 
-**Answer: (B).**
+### The idea
+Like plus times minus.
+
+### This question
+Odd. The great trap is (D): only the **integral** is 0.
+
+```remember
+**odd · odd = even.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-053', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24422,43 +25070,31 @@ $\sqrt9 = 3$ A
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The fundamental period of $x(t) = \cos(10\pi t)\cos(4\pi t)$ is', 'The fundamental period of $x(t) = \cos(10\pi t)\cos(4\pi t)$ is
-', '**Idea used:** turn the product into a sum, then take the HCF of the frequencies (see *Kinds of signals: even, odd, periodic, causal → watch-out after Worked example 3*).
+', '**Answer: (D) 1 s.**
 
-```example Working
-:::given $\cos A\cos B = \tfrac12[\cos(A - B) + \cos(A + B)]$
-:::find $T_0$
-:::step Sum form.
-$x = \tfrac12[\cos 6\pi t + \cos 14\pi t]$
-:::step HCF of $6\pi$ and $14\pi$.
-$\omega_0 = 2\pi$ rad/s
-:::step Period.
-$T_0 = 2\pi/2\pi = 1$ s
-:::answer $\ans{T_0 = 1\ \text{s}}$
+### The idea
+A product of two swings is the sum of two others: difference and sum of the frequencies.
+
+### This question
+6π and 14π: common 2π: 1 s. The great trap is (C): after 0.5 s the second factor is back at its start, but the first has made two and a half swings and is upside down.
+
+```remember
+**cos A cos B = ½[cos(A−B) + cos(A+B)].**
 ```
-
-**Check:** in 1 s, $\cos 6\pi t$ does 3 cycles and $\cos 14\pi t$ does 7. ✓
-
-**Answer: (D).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-054', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The fundamental period of $x(t) = \cos(10\pi t)\cos(4\pi t)$ is'), stem_md = 'The fundamental period of $x(t) = \cos(10\pi t)\cos(4\pi t)$ is
-', solution_md = '**Idea used:** turn the product into a sum, then take the HCF of the frequencies (see *Kinds of signals: even, odd, periodic, causal → watch-out after Worked example 3*).
+', solution_md = '**Answer: (D) 1 s.**
 
-```example Working
-:::given $\cos A\cos B = \tfrac12[\cos(A - B) + \cos(A + B)]$
-:::find $T_0$
-:::step Sum form.
-$x = \tfrac12[\cos 6\pi t + \cos 14\pi t]$
-:::step HCF of $6\pi$ and $14\pi$.
-$\omega_0 = 2\pi$ rad/s
-:::step Period.
-$T_0 = 2\pi/2\pi = 1$ s
-:::answer $\ans{T_0 = 1\ \text{s}}$
+### The idea
+A product of two swings is the sum of two others: difference and sum of the frequencies.
+
+### This question
+6π and 14π: common 2π: 1 s. The great trap is (C): after 0.5 s the second factor is back at its start, but the first has made two and a half swings and is upside down.
+
+```remember
+**cos A cos B = ½[cos(A−B) + cos(A+B)].**
 ```
-
-**Check:** in 1 s, $\cos 6\pi t$ does 3 cycles and $\cos 14\pi t$ does 7. ✓
-
-**Answer: (D).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-054', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24484,15 +25120,31 @@ $T_0 = 2\pi/2\pi = 1$ s
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The value of an odd signal at $t = 0$ is', 'The value of an odd signal at $t = 0$ is
-', '**Idea used:** $x(-0) = -x(0)$ means $x(0) = -x(0)$, so $x(0) = 0$ (see *Kinds of signals: even, odd, periodic, causal → watch-out box under Even and odd signals*).
+', '**Answer: (B) always 0.**
 
-**Answer: (B).**
+### The idea
+It must equal its own minus.
+
+### This question
+Only 0 can. The great trap is (D).
+
+```remember
+**Odd: through the origin.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-055', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The value of an odd signal at $t = 0$ is'), stem_md = 'The value of an odd signal at $t = 0$ is
-', solution_md = '**Idea used:** $x(-0) = -x(0)$ means $x(0) = -x(0)$, so $x(0) = 0$ (see *Kinds of signals: even, odd, periodic, causal → watch-out box under Even and odd signals*).
+', solution_md = '**Answer: (B) always 0.**
 
-**Answer: (B).**
+### The idea
+It must equal its own minus.
+
+### This question
+Only 0 can. The great trap is (D).
+
+```remember
+**Odd: through the origin.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-055', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24518,37 +25170,31 @@ $T_0 = 2\pi/2\pi = 1$ s
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The value of $\displaystyle\int{-\infty}^{\infty} e^{2t}\,\delta(3t + 6)\,dt$ is', 'The value of $\displaystyle\int_{-\infty}^{\infty} e^{2t}\,\delta(3t + 6)\,dt$ is
-', '**Idea used:** scaling, then sifting (see *Basic signals: step, ramp, impulse, exponential → Worked example 2*).
+', '**Answer: (B) $\tfrac13 e^{-4}$.**
 
-```example Working
-:::given $\delta(3t + 6)$
-:::find the integral
-:::step Take out the 3.
-$3t + 6 = 3(t + 2)$
-$\delta(3(t + 2)) = \tfrac13\delta(t + 2)$
-:::step Sift at $t = -2$.
-$\tfrac13 e^{2 \times (-2)} = \tfrac13 e^{-4}$
-:::answer $\ans{\tfrac13 e^{-4}}$
+### The idea
+Where is the bracket 0? And divide by the factor.
+
+### This question
+t = −2: $e^{-4}$; by 3. The great trap is (A): the 3 forgotten.
+
+```remember
+**First place, then ÷|a|.**
 ```
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-056', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The value of $\displaystyle\int{-\infty}^{\infty} e^{2t}\,\delta(3t + 6)\,dt$ is'), stem_md = 'The value of $\displaystyle\int_{-\infty}^{\infty} e^{2t}\,\delta(3t + 6)\,dt$ is
-', solution_md = '**Idea used:** scaling, then sifting (see *Basic signals: step, ramp, impulse, exponential → Worked example 2*).
+', solution_md = '**Answer: (B) $\tfrac13 e^{-4}$.**
 
-```example Working
-:::given $\delta(3t + 6)$
-:::find the integral
-:::step Take out the 3.
-$3t + 6 = 3(t + 2)$
-$\delta(3(t + 2)) = \tfrac13\delta(t + 2)$
-:::step Sift at $t = -2$.
-$\tfrac13 e^{2 \times (-2)} = \tfrac13 e^{-4}$
-:::answer $\ans{\tfrac13 e^{-4}}$
+### The idea
+Where is the bracket 0? And divide by the factor.
+
+### This question
+t = −2: $e^{-4}$; by 3. The great trap is (A): the 3 forgotten.
+
+```remember
+**First place, then ÷|a|.**
 ```
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-056', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24574,15 +25220,31 @@ $\tfrac13 e^{2 \times (-2)} = \tfrac13 e^{-4}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '$x(t)\,\delta(t - 2)$ is equal to', '$x(t)\,\delta(t - 2)$ is equal to
-', '**Idea used:** product (sampling) property (see *Basic signals: step, ramp, impulse, exponential → Properties of the impulse*, property 3). The impulse is zero except at $t = 2$, so only $x(2)$ matters; the result is still an impulse at $t = 2$, now of area $x(2)$. (C) is the value of the **integral** (sifting), not of the product.
+', '**Answer: (B) $x(2)\,\delta(t - 2)$.**
 
-**Answer: (B).**
+### The idea
+Elsewhere the impulse is 0. There x has the value x(2).
+
+### This question
+An impulse of this strength. The great trap is (C): that comes only after integrating.
+
+```remember
+**Product: still an impulse.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-057', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '$x(t)\,\delta(t - 2)$ is equal to'), stem_md = '$x(t)\,\delta(t - 2)$ is equal to
-', solution_md = '**Idea used:** product (sampling) property (see *Basic signals: step, ramp, impulse, exponential → Properties of the impulse*, property 3). The impulse is zero except at $t = 2$, so only $x(2)$ matters; the result is still an impulse at $t = 2$, now of area $x(2)$. (C) is the value of the **integral** (sifting), not of the product.
+', solution_md = '**Answer: (B) $x(2)\,\delta(t - 2)$.**
 
-**Answer: (B).**
+### The idea
+Elsewhere the impulse is 0. There x has the value x(2).
+
+### This question
+An impulse of this strength. The great trap is (C): that comes only after integrating.
+
+```remember
+**Product: still an impulse.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-057', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24608,15 +25270,31 @@ $\tfrac13 e^{2 \times (-2)} = \tfrac13 e^{-4}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The derivative of $x(t) = 5u(t - 1)$ is', 'The derivative of $x(t) = 5u(t - 1)$ is
-', '**Idea used:** $du/dt = \delta$ (see *Basic signals: step, ramp, impulse, exponential → Properties of the impulse*, property 2). A jump of 5 at $t = 1$ has a slope that is an impulse of area 5 at $t = 1$. Everywhere else the signal is flat (slope 0), so (D) misses the jump.
+', '**Answer: (B) $5\delta(t - 1)$.**
 
-**Answer: (B).**
+### The idea
+A jump has an endless slope; its size is the strength.
+
+### This question
+Jump 5 at t = 1. The great trap is (D): forgets the jump.
+
+```remember
+**Jump → impulse.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-058', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The derivative of $x(t) = 5u(t - 1)$ is'), stem_md = 'The derivative of $x(t) = 5u(t - 1)$ is
-', solution_md = '**Idea used:** $du/dt = \delta$ (see *Basic signals: step, ramp, impulse, exponential → Properties of the impulse*, property 2). A jump of 5 at $t = 1$ has a slope that is an impulse of area 5 at $t = 1$. Everywhere else the signal is flat (slope 0), so (D) misses the jump.
+', solution_md = '**Answer: (B) $5\delta(t - 1)$.**
 
-**Answer: (B).**
+### The idea
+A jump has an endless slope; its size is the strength.
+
+### This question
+Jump 5 at t = 1. The great trap is (D): forgets the jump.
+
+```remember
+**Jump → impulse.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-058', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24642,15 +25320,31 @@ $\tfrac13 e^{2 \times (-2)} = \tfrac13 e^{-4}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The signal $e^{-2t}\cos(10t)\,u(t)$ is', 'The signal $e^{-2t}\cos(10t)\,u(t)$ is
-', '**Idea used:** see *Basic signals: step, ramp, impulse, exponential → Exponential and sinusoidal signals*. The factor $e^{-2t}$ shrinks the cosine as time goes on, and $u(t)$ switches it on at $t = 0$. Its size keeps falling, so it does not repeat (not periodic); it is zero for $t < 0$, so it is not odd.
+', '**Answer: (B) a damped (decaying) sinusoid that starts at t = 0.**
 
-**Answer: (B).**
+### The idea
+A swing that dies out.
+
+### This question
+Option (B). The great trap is (C): each swing is smaller, so it never repeats.
+
+```remember
+**Minus in the exponent: dies.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-059', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The signal $e^{-2t}\cos(10t)\,u(t)$ is'), stem_md = 'The signal $e^{-2t}\cos(10t)\,u(t)$ is
-', solution_md = '**Idea used:** see *Basic signals: step, ramp, impulse, exponential → Exponential and sinusoidal signals*. The factor $e^{-2t}$ shrinks the cosine as time goes on, and $u(t)$ switches it on at $t = 0$. Its size keeps falling, so it does not repeat (not periodic); it is zero for $t < 0$, so it is not odd.
+', solution_md = '**Answer: (B) a damped (decaying) sinusoid that starts at t = 0.**
 
-**Answer: (B).**
+### The idea
+A swing that dies out.
+
+### This question
+Option (B). The great trap is (C): each swing is smaller, so it never repeats.
+
+```remember
+**Minus in the exponent: dies.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-059', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24676,39 +25370,31 @@ $\tfrac13 e^{2 \times (-2)} = \tfrac13 e^{-4}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A signal $x(t)$ is non-zero only for $2 < t < 4$. The signal $x(2t + 2)$ is non-zero only for', 'A signal $x(t)$ is non-zero only for $2 < t < 4$. The signal $x(2t + 2)$ is non-zero only for
-', '**Idea used:** a point of $x$ at $t_x$ moves to $t = (t_x - b)/a$ (see *Operations on signals: shift, reversal, scaling → Shift and scale together*).
+', '**Answer: (A) $0 < t < 1$.**
 
-```example Working
-:::given $a = 2$, $b = 2$; $x$ non-zero for $2 < t_x < 4$
-:::find the new range
-:::step Start. $\fx{t = (t_x - b)/a}$
-$(2 - 2)/2 = 0$
-:::step End.
-$(4 - 2)/2 = 1$
-:::answer $\ans{0 < t < 1}$
+### The idea
+Bracket between 2 and 4.
+
+### This question
+$2t+2 = 2$: 0; $= 4$: 1. The great trap is (D): put in the wrong way round.
+
+```remember
+**Solve for t.**
 ```
-
-**Trap:** (B) scales by 2 first and then shifts the wrong way.
-
-**Answer: (A).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-060', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A signal $x(t)$ is non-zero only for $2 < t < 4$. The signal $x(2t + 2)$ is non-zero only for'), stem_md = 'A signal $x(t)$ is non-zero only for $2 < t < 4$. The signal $x(2t + 2)$ is non-zero only for
-', solution_md = '**Idea used:** a point of $x$ at $t_x$ moves to $t = (t_x - b)/a$ (see *Operations on signals: shift, reversal, scaling → Shift and scale together*).
+', solution_md = '**Answer: (A) $0 < t < 1$.**
 
-```example Working
-:::given $a = 2$, $b = 2$; $x$ non-zero for $2 < t_x < 4$
-:::find the new range
-:::step Start. $\fx{t = (t_x - b)/a}$
-$(2 - 2)/2 = 0$
-:::step End.
-$(4 - 2)/2 = 1$
-:::answer $\ans{0 < t < 1}$
+### The idea
+Bracket between 2 and 4.
+
+### This question
+$2t+2 = 2$: 0; $= 4$: 1. The great trap is (D): put in the wrong way round.
+
+```remember
+**Solve for t.**
 ```
-
-**Trap:** (B) scales by 2 first and then shifts the wrong way.
-
-**Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-060', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24734,15 +25420,31 @@ $(4 - 2)/2 = 1$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The signal $x(t/3)$ compared with $x(t)$ is', 'The signal $x(t/3)$ compared with $x(t)$ is
-', '**Idea used:** $x(at)$ with $0 < a < 1$ stretches the signal (see *Operations on signals: shift, reversal, scaling → Time scaling*). What $x$ does at $t = 1$, $x(t/3)$ does at $t = 3$: it happens three times slower.
+', '**Answer: (B) expanded (stretched) by a factor of 3.**
 
-**Answer: (B).**
+### The idea
+Slow motion.
+
+### This question
+Stretched. The great trap is (A).
+
+```remember
+**Inside < 1: longer.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-061', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The signal $x(t/3)$ compared with $x(t)$ is'), stem_md = 'The signal $x(t/3)$ compared with $x(t)$ is
-', solution_md = '**Idea used:** $x(at)$ with $0 < a < 1$ stretches the signal (see *Operations on signals: shift, reversal, scaling → Time scaling*). What $x$ does at $t = 1$, $x(t/3)$ does at $t = 3$: it happens three times slower.
+', solution_md = '**Answer: (B) expanded (stretched) by a factor of 3.**
 
-**Answer: (B).**
+### The idea
+Slow motion.
+
+### This question
+Stretched. The great trap is (A).
+
+```remember
+**Inside < 1: longer.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-061', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24768,15 +25470,31 @@ $(4 - 2)/2 = 1$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The average power of $x(t) = 4 + 6\cos(20t)$ is', 'The average power of $x(t) = 4 + 6\cos(20t)$ is
-', '**Idea used:** DC and a sinusoid: the mean squares add (see *Average and RMS values of waveforms → DC plus sinusoids*; power = mean square). $4^2 + 6^2/2 = 16 + 18 = 34$. (B) forgets the ½; (C) squares the peak sum.
+', '**Answer: (A) 34.**
 
-**Answer: (A).**
+### The idea
+DC squared plus half the peak squared.
+
+### This question
+$16+18$. The great trap is (B): the half forgotten.
+
+```remember
+**A₀² + A²/2.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-062', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The average power of $x(t) = 4 + 6\cos(20t)$ is'), stem_md = 'The average power of $x(t) = 4 + 6\cos(20t)$ is
-', solution_md = '**Idea used:** DC and a sinusoid: the mean squares add (see *Average and RMS values of waveforms → DC plus sinusoids*; power = mean square). $4^2 + 6^2/2 = 16 + 18 = 34$. (B) forgets the ½; (C) squares the peak sum.
+', solution_md = '**Answer: (A) 34.**
 
-**Answer: (A).**
+### The idea
+DC squared plus half the peak squared.
+
+### This question
+$16+18$. The great trap is (B): the half forgotten.
+
+```remember
+**A₀² + A²/2.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-062', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24802,15 +25520,31 @@ $(4 - 2)/2 = 1$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The signal $x(t) = t\,u(t)$ is', 'The signal $x(t) = t\,u(t)$ is
-', '**Idea used:** see *Energy and power signals*. The ramp grows without limit, so both its energy and its power are infinite. (D) is impossible for any signal.
+', '**Answer: (C) neither an energy signal nor a power signal.**
 
-**Answer: (C).**
+### The idea
+It grows without end: even the average is endless.
+
+### This question
+Neither. The great trap is (B).
+
+```remember
+**Step: power. Ramp: neither.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-063', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The signal $x(t) = t\,u(t)$ is'), stem_md = 'The signal $x(t) = t\,u(t)$ is
-', solution_md = '**Idea used:** see *Energy and power signals*. The ramp grows without limit, so both its energy and its power are infinite. (D) is impossible for any signal.
+', solution_md = '**Answer: (C) neither an energy signal nor a power signal.**
 
-**Answer: (C).**
+### The idea
+It grows without end: even the average is endless.
+
+### This question
+Neither. The great trap is (B).
+
+```remember
+**Step: power. Ramp: neither.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-063', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24836,19 +25570,31 @@ $(4 - 2)/2 = 1$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The energy of a triangular pulse that rises linearly from 0 to 3 V in 1 s and falls linearly back to 0 in the next 1 s is', 'The energy of a triangular pulse that rises linearly from 0 to 3 V in 1 s and falls linearly back to 0 in the next 1 s is
-', '**Idea used:** a ramp from 0 to $A$ over $T$ has energy $A^2T/3$ (see *Energy and power signals → Worked example 3*).
+', '**Answer: (B) 6 J.**
 
-Each half: $3^2 \times 1/3 = 3$ J; two halves: 6 J. (D) treats it as a rectangle of height 3 lasting 2 s.
+### The idea
+A slope from 0 to A: a third of A²T.
 
-**Answer: (B).**
+### This question
+$3+3$. The great trap is (D): as a rectangle.
+
+```remember
+**A²T/3.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-064', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The energy of a triangular pulse that rises linearly from 0 to 3 V in 1 s and falls linearly back to 0 in the next 1 s is'), stem_md = 'The energy of a triangular pulse that rises linearly from 0 to 3 V in 1 s and falls linearly back to 0 in the next 1 s is
-', solution_md = '**Idea used:** a ramp from 0 to $A$ over $T$ has energy $A^2T/3$ (see *Energy and power signals → Worked example 3*).
+', solution_md = '**Answer: (B) 6 J.**
 
-Each half: $3^2 \times 1/3 = 3$ J; two halves: 6 J. (D) treats it as a rectangle of height 3 lasting 2 s.
+### The idea
+A slope from 0 to A: a third of A²T.
 
-**Answer: (B).**
+### This question
+$3+3$. The great trap is (D): as a rectangle.
+
+```remember
+**A²T/3.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-064', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24874,39 +25620,31 @@ Each half: $3^2 \times 1/3 = 3$ J; two halves: 6 J. (D) treats it as a rectangle
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The energy of the discrete signal $x[n] = (0.5)^n u[n]$ is', 'The energy of the discrete signal $x[n] = (0.5)^n u[n]$ is
-', '**Idea used:** $E = \sum x^2[n]$ and the geometric series $1 + r + r^2 + \dots = \dfrac{1}{1 - r}$ for $|r| < 1$ (see *Energy and power signals*).
+', '**Answer: (B) 4/3.**
 
-```example Working
-:::given $x[n] = 0.5^n$ for $n \ge 0$
-:::find $E$
-:::step Squares.
-$x^2[n] = 0.25^n$: $1, 0.25, 0.0625, \dots$
-:::step Geometric series with $r = 0.25$. $\fx{1/(1 - r)}$
-$E = \dfrac{1}{1 - 0.25} = \dfrac{1}{0.75} = \dfrac43$
-:::answer $\ans{E = 4/3}$
+### The idea
+Squares: 1, ¼, 1/16 …: ratio ¼.
+
+### This question
+$\dfrac{1}{1-\frac14}$. The great trap is (C): not squared.
+
+```remember
+**1/(1 − r²).**
 ```
-
-(C) sums the values instead of their squares.
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-065', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The energy of the discrete signal $x[n] = (0.5)^n u[n]$ is'), stem_md = 'The energy of the discrete signal $x[n] = (0.5)^n u[n]$ is
-', solution_md = '**Idea used:** $E = \sum x^2[n]$ and the geometric series $1 + r + r^2 + \dots = \dfrac{1}{1 - r}$ for $|r| < 1$ (see *Energy and power signals*).
+', solution_md = '**Answer: (B) 4/3.**
 
-```example Working
-:::given $x[n] = 0.5^n$ for $n \ge 0$
-:::find $E$
-:::step Squares.
-$x^2[n] = 0.25^n$: $1, 0.25, 0.0625, \dots$
-:::step Geometric series with $r = 0.25$. $\fx{1/(1 - r)}$
-$E = \dfrac{1}{1 - 0.25} = \dfrac{1}{0.75} = \dfrac43$
-:::answer $\ans{E = 4/3}$
+### The idea
+Squares: 1, ¼, 1/16 …: ratio ¼.
+
+### This question
+$\dfrac{1}{1-\frac14}$. The great trap is (C): not squared.
+
+```remember
+**1/(1 − r²).**
 ```
-
-(C) sums the values instead of their squares.
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-065', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24932,15 +25670,31 @@ $E = \dfrac{1}{1 - 0.25} = \dfrac{1}{0.75} = \dfrac43$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The average value of a full-wave rectified sine wave of peak 100 V is about', 'The average value of a full-wave rectified sine wave of peak 100 V is about
-', '**Idea used:** full-wave: average $2V_m/\pi$ (see *Average and RMS values of waveforms → Standard results*). $2 \times 100/\pi = 63.7$ V. (A) is the half-wave value; (C) is the RMS.
+', '**Answer: (B) 63.7 V.**
 
-**Answer: (B).**
+### The idea
+2/π of the peak.
+
+### This question
+63.7. The great trap is (A): half wave.
+
+```remember
+**2/π = 0.637.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-066', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The average value of a full-wave rectified sine wave of peak 100 V is about'), stem_md = 'The average value of a full-wave rectified sine wave of peak 100 V is about
-', solution_md = '**Idea used:** full-wave: average $2V_m/\pi$ (see *Average and RMS values of waveforms → Standard results*). $2 \times 100/\pi = 63.7$ V. (A) is the half-wave value; (C) is the RMS.
+', solution_md = '**Answer: (B) 63.7 V.**
 
-**Answer: (B).**
+### The idea
+2/π of the peak.
+
+### This question
+63.7. The great trap is (A): half wave.
+
+```remember
+**2/π = 0.637.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-066', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -24966,19 +25720,31 @@ $E = \dfrac{1}{1 - 0.25} = \dfrac{1}{0.75} = \dfrac43$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A triangular wave varies linearly between −6 V and +6 V. Its RMS value is', 'A triangular wave varies linearly between −6 V and +6 V. Its RMS value is
-', '**Idea used:** a ramp from $a$ to $b$ has mean square $\dfrac{a^2 + ab + b^2}{3}$ (see *Average and RMS values of waveforms → The piece-by-piece method*).
+', '**Answer: (C) $2\sqrt3$ V.**
 
-Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $= \sqrt{12} = 2\sqrt3 \approx 3.46$ V (that is $A/\sqrt3$ with $A = 6$).
+### The idea
+Triangle: peak over √3.
 
-**Answer: (C).**
+### This question
+$\dfrac{6}{\sqrt3} = 3.46$. The great trap is (D): √2.
+
+```remember
+**Up or down, with or without minus: √3.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-067', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A triangular wave varies linearly between −6 V and +6 V. Its RMS value is'), stem_md = 'A triangular wave varies linearly between −6 V and +6 V. Its RMS value is
-', solution_md = '**Idea used:** a ramp from $a$ to $b$ has mean square $\dfrac{a^2 + ab + b^2}{3}$ (see *Average and RMS values of waveforms → The piece-by-piece method*).
+', solution_md = '**Answer: (C) $2\sqrt3$ V.**
 
-Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $= \sqrt{12} = 2\sqrt3 \approx 3.46$ V (that is $A/\sqrt3$ with $A = 6$).
+### The idea
+Triangle: peak over √3.
 
-**Answer: (C).**
+### This question
+$\dfrac{6}{\sqrt3} = 3.46$. The great trap is (D): √2.
+
+```remember
+**Up or down, with or without minus: √3.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-067', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -25004,15 +25770,31 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The RMS value of $i(t) = 3\sin\omega t + 4\sin 3\omega t$ A is', 'The RMS value of $i(t) = 3\sin\omega t + 4\sin 3\omega t$ A is
-', '**Idea used:** different frequencies: add the mean squares (see *Average and RMS values of waveforms → DC plus sinusoids*). $\dfrac{9}{2} + \dfrac{16}{2} = 12.5$; RMS $= \sqrt{12.5} = 5/\sqrt2 \approx 3.54$ A. (D) would be right only if both had the same frequency and phase.
+', '**Answer: (C) $5/\sqrt2$ A.**
 
-**Answer: (C).**
+### The idea
+Unequal frequencies: the squares add.
+
+### This question
+$\sqrt{\dfrac{9+16}{2}}$. The great trap is (A): peaks not turned into rms.
+
+```remember
+**3-4-5, then ÷√2.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-068', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The RMS value of $i(t) = 3\sin\omega t + 4\sin 3\omega t$ A is'), stem_md = 'The RMS value of $i(t) = 3\sin\omega t + 4\sin 3\omega t$ A is
-', solution_md = '**Idea used:** different frequencies: add the mean squares (see *Average and RMS values of waveforms → DC plus sinusoids*). $\dfrac{9}{2} + \dfrac{16}{2} = 12.5$; RMS $= \sqrt{12.5} = 5/\sqrt2 \approx 3.54$ A. (D) would be right only if both had the same frequency and phase.
+', solution_md = '**Answer: (C) $5/\sqrt2$ A.**
 
-**Answer: (C).**
+### The idea
+Unequal frequencies: the squares add.
+
+### This question
+$\sqrt{\dfrac{9+16}{2}}$. The great trap is (A): peaks not turned into rms.
+
+```remember
+**3-4-5, then ÷√2.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-068', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -25038,15 +25820,31 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The RMS value of a periodic current is the value of the direct current that', 'The RMS value of a periodic current is the value of the direct current that
-', '**Idea used:** physical meaning of RMS (see *Average and RMS values of waveforms → Two numbers for a periodic waveform*). Equal charge per cycle (A) defines the **average** value.
+', '**Answer: (B) produces the same heat in a given resistor in the same time.**
 
-**Answer: (B).**
+### The idea
+A heater does not care which way the current runs.
+
+### This question
+Option (B). The great trap is (A): mean.
+
+```remember
+**rms = heat.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-069', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The RMS value of a periodic current is the value of the direct current that'), stem_md = 'The RMS value of a periodic current is the value of the direct current that
-', solution_md = '**Idea used:** physical meaning of RMS (see *Average and RMS values of waveforms → Two numbers for a periodic waveform*). Equal charge per cycle (A) defines the **average** value.
+', solution_md = '**Answer: (B) produces the same heat in a given resistor in the same time.**
 
-**Answer: (B).**
+### The idea
+A heater does not care which way the current runs.
+
+### This question
+Option (B). The great trap is (A): mean.
+
+```remember
+**rms = heat.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-069', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -25072,15 +25870,31 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The system $y(t) = x(t)\,x(t - 1)$ is', 'The system $y(t) = x(t)\,x(t - 1)$ is
-', '**Idea used:** a product of input values is non-linear; no $t$ outside $x$ and the arguments are $t$ + constants, so time-invariant (see *Properties of systems → 3* and *4*). Doubling the input multiplies the output by 4, not 2.
+', '**Answer: (B) non-linear and time-invariant.**
 
-**Answer: (B).**
+### The idea
+x times x: twice in, four times out.
+
+### This question
+Option (B). The great trap is (D): no t outside.
+
+```remember
+**Products of x: non-linear.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-070', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The system $y(t) = x(t)\,x(t - 1)$ is'), stem_md = 'The system $y(t) = x(t)\,x(t - 1)$ is
-', solution_md = '**Idea used:** a product of input values is non-linear; no $t$ outside $x$ and the arguments are $t$ + constants, so time-invariant (see *Properties of systems → 3* and *4*). Doubling the input multiplies the output by 4, not 2.
+', solution_md = '**Answer: (B) non-linear and time-invariant.**
 
-**Answer: (B).**
+### The idea
+x times x: twice in, four times out.
+
+### This question
+Option (B). The great trap is (D): no t outside.
+
+```remember
+**Products of x: non-linear.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-070', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -25106,15 +25920,31 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The system $y(t) = x(t^2)$ is', 'The system $y(t) = x(t^2)$ is
-', '**Idea used:** check the argument (see *Properties of systems → 2. Causality*). At $t = 2$, $y = x(4)$: future input, so non-causal. The argument $t^2$ is not $t$ + constant, so time-varying. It is linear ($x$ appears to the first power), so (C) is false; it uses other instants, so (D) is false.
+', '**Answer: (B) non-causal and time-varying.**
 
-**Answer: (B).**
+### The idea
+At t = 2 it wants x(4).
+
+### This question
+Option (B). The great trap is (C): t is squared, not x.
+
+```remember
+**What is squared? x: non-linear. t: only time-varying.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-071', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The system $y(t) = x(t^2)$ is'), stem_md = 'The system $y(t) = x(t^2)$ is
-', solution_md = '**Idea used:** check the argument (see *Properties of systems → 2. Causality*). At $t = 2$, $y = x(4)$: future input, so non-causal. The argument $t^2$ is not $t$ + constant, so time-varying. It is linear ($x$ appears to the first power), so (C) is false; it uses other instants, so (D) is false.
+', solution_md = '**Answer: (B) non-causal and time-varying.**
 
-**Answer: (B).**
+### The idea
+At t = 2 it wants x(4).
+
+### This question
+Option (B). The great trap is (C): t is squared, not x.
+
+```remember
+**What is squared? x: non-linear. t: only time-varying.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-071', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -25140,15 +25970,31 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The discrete accumulator $y[n] = \sum{k=-\infty}^{n} x[k]$ is', 'The discrete accumulator $y[n] = \sum_{k=-\infty}^{n} x[k]$ is
-', '**Idea used:** the accumulator is the discrete integrator (see *Properties of systems → 5. Stability*). It is linear (a sum), time-invariant (the sum always runs over all past samples up to now), causal (stops at $n$), but the bounded input $u[n]$ gives $y[n] = n + 1$, unbounded.
+', '**Answer: (A) linear, time-invariant, causal and unstable.**
 
-**Answer: (A).**
+### The idea
+A savings box: adds all, forgets nothing.
+
+### This question
+1 each day: endless. The great trap is (B).
+
+```remember
+**Like the integrator.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-072', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The discrete accumulator $y[n] = \sum{k=-\infty}^{n} x[k]$ is'), stem_md = 'The discrete accumulator $y[n] = \sum_{k=-\infty}^{n} x[k]$ is
-', solution_md = '**Idea used:** the accumulator is the discrete integrator (see *Properties of systems → 5. Stability*). It is linear (a sum), time-invariant (the sum always runs over all past samples up to now), causal (stops at $n$), but the bounded input $u[n]$ gives $y[n] = n + 1$, unbounded.
+', solution_md = '**Answer: (A) linear, time-invariant, causal and unstable.**
 
-**Answer: (A).**
+### The idea
+A savings box: adds all, forgets nothing.
+
+### This question
+1 each day: endless. The great trap is (B).
+
+```remember
+**Like the integrator.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-072', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -25174,15 +26020,31 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A system is said to be BIBO stable if', 'A system is said to be BIBO stable if
-', '**Idea used:** definition (see *Properties of systems → 5. Stability*). Note the word **every**: one bounded input that gives an unbounded output makes the system unstable. (C) is too strong (it would demand a bounded output even for an unbounded input); (D) is a linearity test.
+', '**Answer: (A) every bounded input produces a bounded output.**
 
-**Answer: (A).**
+### The idea
+Never explodes, unless one feeds it something endless.
+
+### This question
+"**Every** bounded". The great trap is (C): endless inputs are not asked for.
+
+```remember
+**One bad example is enough for "unstable".**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-073', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A system is said to be BIBO stable if'), stem_md = 'A system is said to be BIBO stable if
-', solution_md = '**Idea used:** definition (see *Properties of systems → 5. Stability*). Note the word **every**: one bounded input that gives an unbounded output makes the system unstable. (C) is too strong (it would demand a bounded output even for an unbounded input); (D) is a linearity test.
+', solution_md = '**Answer: (A) every bounded input produces a bounded output.**
 
-**Answer: (A).**
+### The idea
+Never explodes, unless one feeds it something endless.
+
+### This question
+"**Every** bounded". The great trap is (C): endless inputs are not asked for.
+
+```remember
+**One bad example is enough for "unstable".**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-073', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -25208,15 +26070,31 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The differentiator $y(t) = \dfrac{dx(t)}{dt}$ is', 'The differentiator $y(t) = \dfrac{dx(t)}{dt}$ is
-', '**Idea used:** see *Properties of systems → 6. Invertibility*. $x(t)$ and $x(t) + 5$ have the same derivative, so the input cannot be found back from the output. The differentiator is linear and causal.
+', '**Answer: (B) non-invertible, because a constant added to the input is lost.**
 
-**Answer: (B).**
+### The idea
+The speed does not tell where one started.
+
+### This question
+Option (B). The great trap is (A).
+
+```remember
+**That is why integrals have a +C.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-074', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The differentiator $y(t) = \dfrac{dx(t)}{dt}$ is'), stem_md = 'The differentiator $y(t) = \dfrac{dx(t)}{dt}$ is
-', solution_md = '**Idea used:** see *Properties of systems → 6. Invertibility*. $x(t)$ and $x(t) + 5$ have the same derivative, so the input cannot be found back from the output. The differentiator is linear and causal.
+', solution_md = '**Answer: (B) non-invertible, because a constant added to the input is lost.**
 
-**Answer: (B).**
+### The idea
+The speed does not tell where one started.
+
+### This question
+Option (B). The great trap is (A).
+
+```remember
+**That is why integrals have a +C.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-074', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
