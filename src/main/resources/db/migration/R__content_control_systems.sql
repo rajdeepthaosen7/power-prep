@@ -19335,15 +19335,31 @@ Open loop bottom + open loop top = 0. Sum of roots = − (number before s). Then
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following is an open-loop control system?', 'Which of the following is an open-loop control system?
-', '**Idea used:** open loop = no measurement of the output (see *Control systems: open loop and closed loop*). The toaster does not check the colour of the bread; it switches off after a set time. The others measure the output (temperature, voltage, speed).
+', '**Answer: (C) Electric toaster working on a timer.**
 
-**Answer: (C).**
+### The idea
+Open loop: nobody looks at the result. The toaster stops by the clock, even if the bread is burnt.
+
+### This question
+The others all measure: temperature, voltage, speed. The great trap: "automatic" does not mean closed loop.
+
+```remember
+**Ask: is the output measured and compared?**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following is an open-loop control system?'), stem_md = 'Which of the following is an open-loop control system?
-', solution_md = '**Idea used:** open loop = no measurement of the output (see *Control systems: open loop and closed loop*). The toaster does not check the colour of the bread; it switches off after a set time. The others measure the output (temperature, voltage, speed).
+', solution_md = '**Answer: (C) Electric toaster working on a timer.**
 
-**Answer: (C).**
+### The idea
+Open loop: nobody looks at the result. The toaster stops by the clock, even if the bread is burnt.
+
+### This question
+The others all measure: temperature, voltage, speed. The great trap: "automatic" does not mean closed loop.
+
+```remember
+**Ask: is the output measured and compared?**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19369,15 +19385,31 @@ Open loop bottom + open loop top = 0. Sum of roots = − (number before s). Then
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Compared with an open-loop system, a closed-loop system is', 'Compared with an open-loop system, a closed-loop system is
-', '**Idea used:** the comparison table (see *Control systems: open loop and closed loop → Open-loop and closed-loop systems*). Feedback corrects errors (accurate, less sensitive) but can over-correct and oscillate.
+', '**Answer: (B) more accurate but may become unstable.**
 
-**Answer: (B).**
+### The idea
+Looking and correcting makes it exact. But who corrects too strongly and too late, starts to swing.
+
+### This question
+Option (B). The great trap is (C): feedback can also spoil stability.
+
+```remember
+**Like steering a car: too hasty, and it snakes.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Compared with an open-loop system, a closed-loop system is'), stem_md = 'Compared with an open-loop system, a closed-loop system is
-', solution_md = '**Idea used:** the comparison table (see *Control systems: open loop and closed loop → Open-loop and closed-loop systems*). Feedback corrects errors (accurate, less sensitive) but can over-correct and oscillate.
+', solution_md = '**Answer: (B) more accurate but may become unstable.**
 
-**Answer: (B).**
+### The idea
+Looking and correcting makes it exact. But who corrects too strongly and too late, starts to swing.
+
+### This question
+Option (B). The great trap is (C): feedback can also spoil stability.
+
+```remember
+**Like steering a car: too hasty, and it snakes.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19403,15 +19435,31 @@ Open loop bottom + open loop top = 0. Sum of roots = − (number before s). Then
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A feedback control system whose output is a mechanical position that must follow a changing reference is called a', 'A feedback control system whose output is a mechanical position that must follow a changing reference is called a
-', '**Idea used:** see *Control systems: open loop and closed loop → Servomechanisms and regulators*. A regulator holds a constant output (AVR, governor).
+', '**Answer: (B) servomechanism.**
 
-**Answer: (B).**
+### The idea
+The output is a **position** and it must **follow**: robot arm, radar dish, power steering.
+
+### This question
+Servomechanism. The great trap is the regulator: it holds one fixed value.
+
+```remember
+**Follow: servo. Hold: regulator.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A feedback control system whose output is a mechanical position that must follow a changing reference is called a'), stem_md = 'A feedback control system whose output is a mechanical position that must follow a changing reference is called a
-', solution_md = '**Idea used:** see *Control systems: open loop and closed loop → Servomechanisms and regulators*. A regulator holds a constant output (AVR, governor).
+', solution_md = '**Answer: (B) servomechanism.**
 
-**Answer: (B).**
+### The idea
+The output is a **position** and it must **follow**: robot arm, radar dish, power steering.
+
+### This question
+Servomechanism. The great trap is the regulator: it holds one fixed value.
+
+```remember
+**Follow: servo. Hold: regulator.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19437,15 +19485,31 @@ Open loop bottom + open loop top = 0. Sum of roots = − (number before s). Then
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a closed-loop control system, the signal that actuates the controller is the', 'In a closed-loop control system, the signal that actuates the controller is the
-', '**Idea used:** $e(t) = r(t) - c(t)$ drives the controller (see *Control systems: open loop and closed loop*). That is what makes the system self-correcting.
+', '**Answer: (C) error (difference between reference and fed-back output).**
 
-**Answer: (C).**
+### The idea
+The controller does not ask "what is wanted?" but "how much is missing?"
+
+### This question
+Wanted − is = error. The great trap is (A): the reference alone is open loop.
+
+```remember
+**Error 0: the controller rests.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a closed-loop control system, the signal that actuates the controller is the'), stem_md = 'In a closed-loop control system, the signal that actuates the controller is the
-', solution_md = '**Idea used:** $e(t) = r(t) - c(t)$ drives the controller (see *Control systems: open loop and closed loop*). That is what makes the system self-correcting.
+', solution_md = '**Answer: (C) error (difference between reference and fed-back output).**
 
-**Answer: (C).**
+### The idea
+The controller does not ask "what is wanted?" but "how much is missing?"
+
+### This question
+Wanted − is = error. The great trap is (A): the reference alone is open loop.
+
+```remember
+**Error 0: the controller rests.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19471,15 +19535,31 @@ Open loop bottom + open loop top = 0. Sum of roots = − (number before s). Then
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Laplace transform of the unit ramp $t\,u(t)$ is', 'The Laplace transform of the unit ramp $t\,u(t)$ is
-', '**Idea used:** standard pairs (see *Laplace transform: the toolkit for control → Standard pairs*). $\delta \to 1$, $u \to 1/s$, $t \to 1/s^2$.
+', '**Answer: (B) $\dfrac{1}{s^2}$.**
 
-**Answer: (B).**
+### The idea
+Each integration in time is one division by s. Impulse 1, step 1/s, ramp 1/s².
+
+### This question
+Option (B). The great trap is (A): the step.
+
+```remember
+**1, 1/s, 1/s², 2/s³.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Laplace transform of the unit ramp $t\,u(t)$ is'), stem_md = 'The Laplace transform of the unit ramp $t\,u(t)$ is
-', solution_md = '**Idea used:** standard pairs (see *Laplace transform: the toolkit for control → Standard pairs*). $\delta \to 1$, $u \to 1/s$, $t \to 1/s^2$.
+', solution_md = '**Answer: (B) $\dfrac{1}{s^2}$.**
 
-**Answer: (B).**
+### The idea
+Each integration in time is one division by s. Impulse 1, step 1/s, ramp 1/s².
+
+### This question
+Option (B). The great trap is (A): the step.
+
+```remember
+**1, 1/s, 1/s², 2/s³.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19505,15 +19585,31 @@ Open loop bottom + open loop top = 0. Sum of roots = − (number before s). Then
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Laplace transform of $e^{-3t}$ is', 'The Laplace transform of $e^{-3t}$ is
-', '**Idea used:** $e^{-at} \to \dfrac{1}{s + a}$ (see *Laplace transform: the toolkit for control → Standard pairs*). With $a = 3$: $\frac{1}{s + 3}$.
+', '**Answer: (B) $\dfrac{1}{s + 3}$.**
 
-**Answer: (B).**
+### The idea
+A decay e^(−3t) has its pole at −3. So the bottom is 0 at s = −3.
+
+### This question
+$s+3$. The great trap is (A): that grows.
+
+```remember
+**The sign turns over: e^(−at) → s + a.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Laplace transform of $e^{-3t}$ is'), stem_md = 'The Laplace transform of $e^{-3t}$ is
-', solution_md = '**Idea used:** $e^{-at} \to \dfrac{1}{s + a}$ (see *Laplace transform: the toolkit for control → Standard pairs*). With $a = 3$: $\frac{1}{s + 3}$.
+', solution_md = '**Answer: (B) $\dfrac{1}{s + 3}$.**
 
-**Answer: (B).**
+### The idea
+A decay e^(−3t) has its pole at −3. So the bottom is 0 at s = −3.
+
+### This question
+$s+3$. The great trap is (A): that grows.
+
+```remember
+**The sign turns over: e^(−at) → s + a.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19539,15 +19635,31 @@ Open loop bottom + open loop top = 0. Sum of roots = − (number before s). Then
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The Laplace transform of $\cos 4t$ is', 'The Laplace transform of $\cos 4t$ is
-', '**Idea used:** $\cos\omega t \to \dfrac{s}{s^2 + \omega^2}$ (see *Laplace transform: the toolkit for control → Standard pairs*). $\omega^2 = 16$. (A) is $\sin 4t$.
+', '**Answer: (B) $\dfrac{s}{s^2 + 16}$.**
 
-**Answer: (B).**
+### The idea
+Cosine starts at 1: so s on top. Sine starts at 0: ω on top.
+
+### This question
+$4^2 = 16$. The great trap is (C): 4 not squared.
+
+```remember
+**cos: s on top. sin: ω on top.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The Laplace transform of $\cos 4t$ is'), stem_md = 'The Laplace transform of $\cos 4t$ is
-', solution_md = '**Idea used:** $\cos\omega t \to \dfrac{s}{s^2 + \omega^2}$ (see *Laplace transform: the toolkit for control → Standard pairs*). $\omega^2 = 16$. (A) is $\sin 4t$.
+', solution_md = '**Answer: (B) $\dfrac{s}{s^2 + 16}$.**
 
-**Answer: (B).**
+### The idea
+Cosine starts at 1: so s on top. Sine starts at 0: ω on top.
+
+### This question
+$4^2 = 16$. The great trap is (C): 4 not squared.
+
+```remember
+**cos: s on top. sin: ω on top.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19573,19 +19685,31 @@ Open loop bottom + open loop top = 0. Sum of roots = − (number before s). Then
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If $Y(s) = \dfrac{10}{s(s + 5)}$, the final value of $y(t)$ is', 'If $Y(s) = \dfrac{10}{s(s + 5)}$, the final value of $y(t)$ is
-', '**Idea used:** final value theorem $y(\infty) = \lim_{s \to 0} sY(s)$ (see *Laplace transform: the toolkit for control → Properties we need*).
+', '**Answer: (B) 2.**
 
-$sY(s) = \dfrac{10}{s + 5} \to \dfrac{10}{5} = 2$. (The pole $-5$ is in the left half, so $y$ does settle.)
+### The idea
+What is left after a long time? $sY(s)$ at s = 0.
 
-**Answer: (B).**
+### This question
+$\dfrac{10}{5} = 2$. The great trap is (D): forgetting the 5.
+
+```remember
+**Only if all other poles are on the left. Here −5 ✓.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If $Y(s) = \dfrac{10}{s(s + 5)}$, the final value of $y(t)$ is'), stem_md = 'If $Y(s) = \dfrac{10}{s(s + 5)}$, the final value of $y(t)$ is
-', solution_md = '**Idea used:** final value theorem $y(\infty) = \lim_{s \to 0} sY(s)$ (see *Laplace transform: the toolkit for control → Properties we need*).
+', solution_md = '**Answer: (B) 2.**
 
-$sY(s) = \dfrac{10}{s + 5} \to \dfrac{10}{5} = 2$. (The pole $-5$ is in the left half, so $y$ does settle.)
+### The idea
+What is left after a long time? $sY(s)$ at s = 0.
 
-**Answer: (B).**
+### This question
+$\dfrac{10}{5} = 2$. The great trap is (D): forgetting the 5.
+
+```remember
+**Only if all other poles are on the left. Here −5 ✓.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19611,15 +19735,31 @@ $sY(s) = \dfrac{10}{s + 5} \to \dfrac{10}{5} = 2$. (The pole $-5$ is in the left
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a block diagram, a block with transfer function $\dfrac1s$ represents', 'In a block diagram, a block with transfer function $\dfrac1s$ represents
-', '**Idea used:** integration in time ↔ division by $s$ (see *Laplace transform: the toolkit for control → Properties we need*, item 3). A differentiator is $s$; a delay is $e^{-sT}$.
+', '**Answer: (B) an integrator.**
 
-**Answer: (B).**
+### The idea
+A tap fills a tank: the level is the sum of what flowed in. In the s-world: division by s.
+
+### This question
+Option (B). The great trap is (A): that is s.
+
+```remember
+**1/s sums up, s looks at the change, e^(−sT) waits.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a block diagram, a block with transfer function $\dfrac1s$ represents'), stem_md = 'In a block diagram, a block with transfer function $\dfrac1s$ represents
-', solution_md = '**Idea used:** integration in time ↔ division by $s$ (see *Laplace transform: the toolkit for control → Properties we need*, item 3). A differentiator is $s$; a delay is $e^{-sT}$.
+', solution_md = '**Answer: (B) an integrator.**
 
-**Answer: (B).**
+### The idea
+A tap fills a tank: the level is the sum of what flowed in. In the s-world: division by s.
+
+### This question
+Option (B). The great trap is (A): that is s.
+
+```remember
+**1/s sums up, s looks at the change, e^(−sT) waits.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19645,15 +19785,31 @@ $sY(s) = \dfrac{10}{s + 5} \to \dfrac{10}{5} = 2$. (The pole $-5$ is in the left
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The transfer function of a system is the Laplace transform of its', 'The transfer function of a system is the Laplace transform of its
-', '**Idea used:** for $r = \delta(t)$, $R(s) = 1$, so $C(s) = G(s)$ (see *Transfer function, poles, zeros, order and type → The transfer function*).
+', '**Answer: (C) impulse response.**
 
-**Answer: (C).**
+### The idea
+An impulse has the transform 1: it adds nothing of its own. So what comes out is the system itself.
+
+### This question
+$C = G\cdot1$. The great trap is (A): step gives G/s.
+
+```remember
+**Hit it once and listen: that is its voice.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The transfer function of a system is the Laplace transform of its'), stem_md = 'The transfer function of a system is the Laplace transform of its
-', solution_md = '**Idea used:** for $r = \delta(t)$, $R(s) = 1$, so $C(s) = G(s)$ (see *Transfer function, poles, zeros, order and type → The transfer function*).
+', solution_md = '**Answer: (C) impulse response.**
 
-**Answer: (C).**
+### The idea
+An impulse has the transform 1: it adds nothing of its own. So what comes out is the system itself.
+
+### This question
+$C = G\cdot1$. The great trap is (A): step gives G/s.
+
+```remember
+**Hit it once and listen: that is its voice.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19679,15 +19835,31 @@ $sY(s) = \dfrac{10}{s + 5} \to \dfrac{10}{5} = 2$. (The pole $-5$ is in the left
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The type and order of $G(s)H(s) = \dfrac{5(s + 3)}{s(s + 1)(s + 4)}$ are respectively', 'The type and order of $G(s)H(s) = \dfrac{5(s + 3)}{s(s + 1)(s + 4)}$ are respectively
-', '**Idea used:** type = poles at the origin; order = total poles (see *Transfer function, poles, zeros, order and type → Worked example 3*). One pole at 0 (type 1); three poles in all (order 3).
+', '**Answer: (A) type 1, order 3.**
 
-**Answer: (A).**
+### The idea
+Type: how many poles sit at 0 (pure integrators). Order: how many poles in all.
+
+### This question
+One s alone; three poles. The great trap is (B): swapped.
+
+```remember
+**The type decides the lasting error.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The type and order of $G(s)H(s) = \dfrac{5(s + 3)}{s(s + 1)(s + 4)}$ are respectively'), stem_md = 'The type and order of $G(s)H(s) = \dfrac{5(s + 3)}{s(s + 1)(s + 4)}$ are respectively
-', solution_md = '**Idea used:** type = poles at the origin; order = total poles (see *Transfer function, poles, zeros, order and type → Worked example 3*). One pole at 0 (type 1); three poles in all (order 3).
+', solution_md = '**Answer: (A) type 1, order 3.**
 
-**Answer: (A).**
+### The idea
+Type: how many poles sit at 0 (pure integrators). Order: how many poles in all.
+
+### This question
+One s alone; three poles. The great trap is (B): swapped.
+
+```remember
+**The type decides the lasting error.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19713,15 +19885,31 @@ $sY(s) = \dfrac{10}{s + 5} \to \dfrac{10}{5} = 2$. (The pole $-5$ is in the left
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The transfer function of the system $\dfrac{d^2y}{dt^2} + 5\dfrac{dy}{dt} + 6y = 3x$ (zero initial conditions) is', 'The transfer function of the system $\dfrac{d^2y}{dt^2} + 5\dfrac{dy}{dt} + 6y = 3x$ (zero initial conditions) is
-', '**Idea used:** $d/dt \to s$ (see *Transfer function, poles, zeros, order and type → Worked example 1*). $(s^2 + 5s + 6)Y = 3X$; $s^2 + 5s + 6 = (s + 2)(s + 3)$.
+', '**Answer: (A) $\dfrac{3}{(s + 2)(s + 3)}$.**
 
-**Answer: (A).**
+### The idea
+Each slope becomes an s. Then output ÷ input.
+
+### This question
+$s^2+5s+6 = (s+2)(s+3)$; 3 on top. The great trap is (B): signs of the roots.
+
+```remember
+**Plus signs in the equation: poles on the left.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The transfer function of the system $\dfrac{d^2y}{dt^2} + 5\dfrac{dy}{dt} + 6y = 3x$ (zero initial conditions) is'), stem_md = 'The transfer function of the system $\dfrac{d^2y}{dt^2} + 5\dfrac{dy}{dt} + 6y = 3x$ (zero initial conditions) is
-', solution_md = '**Idea used:** $d/dt \to s$ (see *Transfer function, poles, zeros, order and type → Worked example 1*). $(s^2 + 5s + 6)Y = 3X$; $s^2 + 5s + 6 = (s + 2)(s + 3)$.
+', solution_md = '**Answer: (A) $\dfrac{3}{(s + 2)(s + 3)}$.**
 
-**Answer: (A).**
+### The idea
+Each slope becomes an s. Then output ÷ input.
+
+### This question
+$s^2+5s+6 = (s+2)(s+3)$; 3 on top. The great trap is (B): signs of the roots.
+
+```remember
+**Plus signs in the equation: poles on the left.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19747,39 +19935,31 @@ $sY(s) = \dfrac{10}{s + 5} \to \dfrac{10}{5} = 2$. (The pole $-5$ is in the left
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A system initially at rest gives the output $y(t) = 2(1 - e^{-4t})$ for a unit step input. Its transfer function is', 'A system initially at rest gives the output $y(t) = 2(1 - e^{-4t})$ for a unit step input. Its transfer function is
-', '**Idea used:** $G = s \times Y(s)$ for a unit step (see *Transfer function, poles, zeros, order and type → Worked example 2*).
+', '**Answer: (B) $\dfrac{8}{s + 4}$.**
 
-```example Working
-:::given $y = 2 - 2e^{-4t}$
-:::find $G(s)$
-:::step Transform.
-$Y = \dfrac2s - \dfrac{2}{s + 4} = \dfrac{2(s + 4) - 2s}{s(s + 4)} = \dfrac{8}{s(s + 4)}$
-:::step Multiply by $s$.
-$G = \dfrac{8}{s + 4}$
-:::answer $\ans{G = \dfrac{8}{s + 4}}$
+### The idea
+The step was 1/s. So G = s · Y. Or take the slope of the step answer: the impulse answer.
+
+### This question
+Slope: $8e^{-4t}$: $\dfrac{8}{s+4}$. The great trap is (C): Y itself.
+
+```remember
+**Test: G(0) = 2, the final value ✓.**
 ```
-
-**Check:** DC gain $G(0) = 8/4 = 2$, the final value of the step response. ✓ (C) is $Y(s)$.
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A system initially at rest gives the output $y(t) = 2(1 - e^{-4t})$ for a unit step input. Its transfer function is'), stem_md = 'A system initially at rest gives the output $y(t) = 2(1 - e^{-4t})$ for a unit step input. Its transfer function is
-', solution_md = '**Idea used:** $G = s \times Y(s)$ for a unit step (see *Transfer function, poles, zeros, order and type → Worked example 2*).
+', solution_md = '**Answer: (B) $\dfrac{8}{s + 4}$.**
 
-```example Working
-:::given $y = 2 - 2e^{-4t}$
-:::find $G(s)$
-:::step Transform.
-$Y = \dfrac2s - \dfrac{2}{s + 4} = \dfrac{2(s + 4) - 2s}{s(s + 4)} = \dfrac{8}{s(s + 4)}$
-:::step Multiply by $s$.
-$G = \dfrac{8}{s + 4}$
-:::answer $\ans{G = \dfrac{8}{s + 4}}$
+### The idea
+The step was 1/s. So G = s · Y. Or take the slope of the step answer: the impulse answer.
+
+### This question
+Slope: $8e^{-4t}$: $\dfrac{8}{s+4}$. The great trap is (C): Y itself.
+
+```remember
+**Test: G(0) = 2, the final value ✓.**
 ```
-
-**Check:** DC gain $G(0) = 8/4 = 2$, the final value of the step response. ✓ (C) is $Y(s)$.
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19805,15 +19985,31 @@ $G = \dfrac{8}{s + 4}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The poles and zero of $G(s) = \dfrac{s + 2}{s^2 + 4s + 3}$ are', 'The poles and zero of $G(s) = \dfrac{s + 2}{s^2 + 4s + 3}$ are
-', '**Idea used:** poles = roots of the denominator; zeros = roots of the numerator (see *Transfer function, poles, zeros, order and type → Poles, zeros, order and type*). $s^2 + 4s + 3 = (s + 1)(s + 3)$.
+', '**Answer: (A) poles −1, −3; zero −2.**
 
-**Answer: (A).**
+### The idea
+Zero: top is 0. Poles: bottom is 0.
+
+### This question
+$(s+1)(s+3)$; $s+2$. The great trap is (B): signs.
+
+```remember
+**Pole below, zero above.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The poles and zero of $G(s) = \dfrac{s + 2}{s^2 + 4s + 3}$ are'), stem_md = 'The poles and zero of $G(s) = \dfrac{s + 2}{s^2 + 4s + 3}$ are
-', solution_md = '**Idea used:** poles = roots of the denominator; zeros = roots of the numerator (see *Transfer function, poles, zeros, order and type → Poles, zeros, order and type*). $s^2 + 4s + 3 = (s + 1)(s + 3)$.
+', solution_md = '**Answer: (A) poles −1, −3; zero −2.**
 
-**Answer: (A).**
+### The idea
+Zero: top is 0. Poles: bottom is 0.
+
+### This question
+$(s+1)(s+3)$; $s+2$. The great trap is (B): signs.
+
+```remember
+**Pole below, zero above.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19839,15 +20035,31 @@ $G = \dfrac{8}{s + 4}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A system with characteristic equation $s^3 + 2s^2 + 5 = 0$ is', 'A system with characteristic equation $s^3 + 2s^2 + 5 = 0$ is
-', '**Idea used:** quick test: every power of $s$ must be present with the same sign (see *Transfer function, poles, zeros, order and type → Where the poles lie*). The $s^1$ term is missing, so the system cannot be stable.
+', '**Answer: (B) not stable.**
 
-**Answer: (B).**
+### The idea
+For a stable system all powers must be there, all with the same sign.
+
+### This question
+The s term is missing. The great trap: "all plus, so stable".
+
+```remember
+**A gap or a sign change: not stable. No gap: test further.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A system with characteristic equation $s^3 + 2s^2 + 5 = 0$ is'), stem_md = 'A system with characteristic equation $s^3 + 2s^2 + 5 = 0$ is
-', solution_md = '**Idea used:** quick test: every power of $s$ must be present with the same sign (see *Transfer function, poles, zeros, order and type → Where the poles lie*). The $s^1$ term is missing, so the system cannot be stable.
+', solution_md = '**Answer: (B) not stable.**
 
-**Answer: (B).**
+### The idea
+For a stable system all powers must be there, all with the same sign.
+
+### This question
+The s term is missing. The great trap: "all plus, so stable".
+
+```remember
+**A gap or a sign change: not stable. No gap: test further.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19873,15 +20085,31 @@ $G = \dfrac{8}{s + 4}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The transfer function $\dfrac{s - 3}{(s + 1)(s + 5)}$ represents a system that is', 'The transfer function $\dfrac{s - 3}{(s + 1)(s + 5)}$ represents a system that is
-', '**Idea used:** stability from poles; minimum phase needs no right-half zeros either (see *Transfer function, poles, zeros, order and type → Minimum-phase and non-minimum-phase systems*). Poles $-1$, $-5$: stable. Zero $+3$: non-minimum phase.
+', '**Answer: (C) stable and non-minimum phase.**
 
-**Answer: (C).**
+### The idea
+Poles decide stability. Zeros on the right decide "minimum phase".
+
+### This question
+Poles −1, −5: stable. Zero +3: not minimum phase. The great trap is (D): a zero never makes it unstable.
+
+```remember
+**A right-hand zero: it first starts off in the wrong direction.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The transfer function $\dfrac{s - 3}{(s + 1)(s + 5)}$ represents a system that is'), stem_md = 'The transfer function $\dfrac{s - 3}{(s + 1)(s + 5)}$ represents a system that is
-', solution_md = '**Idea used:** stability from poles; minimum phase needs no right-half zeros either (see *Transfer function, poles, zeros, order and type → Minimum-phase and non-minimum-phase systems*). Poles $-1$, $-5$: stable. Zero $+3$: non-minimum phase.
+', solution_md = '**Answer: (C) stable and non-minimum phase.**
 
-**Answer: (C).**
+### The idea
+Poles decide stability. Zeros on the right decide "minimum phase".
+
+### This question
+Poles −1, −5: stable. Zero +3: not minimum phase. The great trap is (D): a zero never makes it unstable.
+
+```remember
+**A right-hand zero: it first starts off in the wrong direction.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19907,15 +20135,31 @@ $G = \dfrac{8}{s + 4}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The DC gain of $G(s) = \dfrac{12}{(s + 2)(s + 3)}$ is', 'The DC gain of $G(s) = \dfrac{12}{(s + 2)(s + 3)}$ is
-', '**Idea used:** DC gain $= G(0)$ (see *Transfer function, poles, zeros, order and type → DC gain*). $12/(2 \times 3) = 2$.
+', '**Answer: (B) 2.**
 
-**Answer: (B).**
+### The idea
+DC = nothing changes = s = 0.
+
+### This question
+$\dfrac{12}{6} = 2$. The great trap is (D): only the top.
+
+```remember
+**DC gain = G(0).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The DC gain of $G(s) = \dfrac{12}{(s + 2)(s + 3)}$ is'), stem_md = 'The DC gain of $G(s) = \dfrac{12}{(s + 2)(s + 3)}$ is
-', solution_md = '**Idea used:** DC gain $= G(0)$ (see *Transfer function, poles, zeros, order and type → DC gain*). $12/(2 \times 3) = 2$.
+', solution_md = '**Answer: (B) 2.**
 
-**Answer: (B).**
+### The idea
+DC = nothing changes = s = 0.
+
+### This question
+$\dfrac{12}{6} = 2$. The great trap is (D): only the top.
+
+```remember
+**DC gain = G(0).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19941,15 +20185,31 @@ $G = \dfrac{8}{s + 4}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two blocks $G1 = \dfrac{2}{s + 1}$ and $G2 = \dfrac{3}{s}$ are connected in cascade. The overall transfer function is', 'Two blocks $G_1 = \dfrac{2}{s + 1}$ and $G_2 = \dfrac{3}{s}$ are connected in cascade. The overall transfer function is
-', '**Idea used:** series blocks multiply (see *Block diagram reduction → The three basic rules*). $\frac{2}{s + 1} \times \frac3s = \frac{6}{s(s + 1)}$. (B) is the parallel sum.
+', '**Answer: (A) $\dfrac{6}{s(s + 1)}$.**
 
-**Answer: (A).**
+### The idea
+One after the other: gains multiply.
+
+### This question
+$2\cdot3$ over $s(s+1)$. The great trap is (B): that is side by side.
+
+```remember
+**Series ×, parallel +.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two blocks $G1 = \dfrac{2}{s + 1}$ and $G2 = \dfrac{3}{s}$ are connected in cascade. The overall transfer function is'), stem_md = 'Two blocks $G_1 = \dfrac{2}{s + 1}$ and $G_2 = \dfrac{3}{s}$ are connected in cascade. The overall transfer function is
-', solution_md = '**Idea used:** series blocks multiply (see *Block diagram reduction → The three basic rules*). $\frac{2}{s + 1} \times \frac3s = \frac{6}{s(s + 1)}$. (B) is the parallel sum.
+', solution_md = '**Answer: (A) $\dfrac{6}{s(s + 1)}$.**
 
-**Answer: (A).**
+### The idea
+One after the other: gains multiply.
+
+### This question
+$2\cdot3$ over $s(s+1)$. The great trap is (B): that is side by side.
+
+```remember
+**Series ×, parallel +.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19975,19 +20235,31 @@ $G = \dfrac{8}{s + 4}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A unity negative feedback system has forward transfer function $G(s) = \dfrac{4}{s(s + 2)}$. The closed-loop transfer function is', 'A unity negative feedback system has forward transfer function $G(s) = \dfrac{4}{s(s + 2)}$. The closed-loop transfer function is
-', '**Idea used:** $\frac{G}{1 + G}$ for unity feedback (see *Block diagram reduction → The three basic rules*).
+', '**Answer: (A) $\dfrac{4}{s^2 + 2s + 4}$.**
 
-$\dfrac{4/(s(s + 2))}{1 + 4/(s(s + 2))}$; multiply top and bottom by $s(s + 2)$: $\dfrac{4}{s^2 + 2s + 4}$. (C) is positive feedback; (D) is the error $E/R$.
+### The idea
+With unity feedback: top ÷ (bottom + top).
 
-**Answer: (A).**
+### This question
+$s^2+2s+4$. The great traps: (B) open loop, (C) positive feedback.
+
+```remember
+**N/(D + N).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A unity negative feedback system has forward transfer function $G(s) = \dfrac{4}{s(s + 2)}$. The closed-loop transfer function is'), stem_md = 'A unity negative feedback system has forward transfer function $G(s) = \dfrac{4}{s(s + 2)}$. The closed-loop transfer function is
-', solution_md = '**Idea used:** $\frac{G}{1 + G}$ for unity feedback (see *Block diagram reduction → The three basic rules*).
+', solution_md = '**Answer: (A) $\dfrac{4}{s^2 + 2s + 4}$.**
 
-$\dfrac{4/(s(s + 2))}{1 + 4/(s(s + 2))}$; multiply top and bottom by $s(s + 2)$: $\dfrac{4}{s^2 + 2s + 4}$. (C) is positive feedback; (D) is the error $E/R$.
+### The idea
+With unity feedback: top ÷ (bottom + top).
 
-**Answer: (A).**
+### This question
+$s^2+2s+4$. The great traps: (B) open loop, (C) positive feedback.
+
+```remember
+**N/(D + N).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20013,15 +20285,31 @@ $\dfrac{4/(s(s + 2))}{1 + 4/(s(s + 2))}$; multiply top and bottom by $s(s + 2)$:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A summing point is moved from the output side of a block $G$ to its input side. To keep the signals unchanged, the other input of the summing point must be...', 'A summing point is moved from the output side of a block $G$ to its input side. To keep the signals unchanged, the other input of the summing point must be passed through a block of
-', '**Idea used:** the moving rules (see *Block diagram reduction → Moving summing points and take-off points*). After the move, the other input will also pass through $G$, so it must first be divided by $G$.
+', '**Answer: (B) $\dfrac1G$.**
 
-**Answer: (B).**
+### The idea
+Before the move the other signal did not go through G. Now it will. So undo that beforehand.
+
+### This question
+$\dfrac1G\cdot G = 1$. The great trap is (A).
+
+```remember
+**Moves through G: give it 1/G. No longer goes through G: give it G.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A summing point is moved from the output side of a block $G$ to its input side. To keep the signals unchanged, the other input of the summing point must be...'), stem_md = 'A summing point is moved from the output side of a block $G$ to its input side. To keep the signals unchanged, the other input of the summing point must be passed through a block of
-', solution_md = '**Idea used:** the moving rules (see *Block diagram reduction → Moving summing points and take-off points*). After the move, the other input will also pass through $G$, so it must first be divided by $G$.
+', solution_md = '**Answer: (B) $\dfrac1G$.**
 
-**Answer: (B).**
+### The idea
+Before the move the other signal did not go through G. Now it will. So undo that beforehand.
+
+### This question
+$\dfrac1G\cdot G = 1$. The great trap is (A).
+
+```remember
+**Moves through G: give it 1/G. No longer goes through G: give it G.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20047,15 +20335,31 @@ $\dfrac{4/(s(s + 2))}{1 + 4/(s(s + 2))}$; multiply top and bottom by $s(s + 2)$:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'For a negative feedback system with forward path $G$ and feedback path $H$, the ratio of error to input $E(s)/R(s)$ is', 'For a negative feedback system with forward path $G$ and feedback path $H$, the ratio of error to input $E(s)/R(s)$ is
-', '**Idea used:** see *Block diagram reduction → Worked example 1*. $E = R - HGE$, so $E/R = 1/(1 + GH)$.
+', '**Answer: (B) $\dfrac{1}{1 + GH}$.**
 
-**Answer: (B).**
+### The idea
+The error goes round the loop and comes back as GH · E, subtracted.
+
+### This question
+$E = R-GHE$. The great trap is (A): that is the output.
+
+```remember
+**Big loop gain: small error.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For a negative feedback system with forward path $G$ and feedback path $H$, the ratio of error to input $E(s)/R(s)$ is'), stem_md = 'For a negative feedback system with forward path $G$ and feedback path $H$, the ratio of error to input $E(s)/R(s)$ is
-', solution_md = '**Idea used:** see *Block diagram reduction → Worked example 1*. $E = R - HGE$, so $E/R = 1/(1 + GH)$.
+', solution_md = '**Answer: (B) $\dfrac{1}{1 + GH}$.**
 
-**Answer: (B).**
+### The idea
+The error goes round the loop and comes back as GH · E, subtracted.
+
+### This question
+$E = R-GHE$. The great trap is (A): that is the output.
+
+```remember
+**Big loop gain: small error.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20081,15 +20385,31 @@ $\dfrac{4/(s(s + 2))}{1 + 4/(s(s + 2))}$; multiply top and bottom by $s(s + 2)$:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A positive feedback loop has forward gain $G = 5$ and feedback gain $H = 0.1$. The closed-loop gain is', 'A positive feedback loop has forward gain $G = 5$ and feedback gain $H = 0.1$. The closed-loop gain is
-', '**Idea used:** positive feedback: $\frac{G}{1 - GH}$ (see *Block diagram reduction → The three basic rules*). $GH = 0.5$; $\frac{5}{1 - 0.5} = 10$. (A) is negative feedback, $5/1.5$.
+', '**Answer: (B) 10.**
 
-**Answer: (B).**
+### The idea
+Positive feedback pushes: the bottom gets smaller.
+
+### This question
+$\dfrac{5}{1-0.5} = 10$. The great trap is (A): plus instead of minus.
+
+```remember
+**At GH = 1: it runs away.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A positive feedback loop has forward gain $G = 5$ and feedback gain $H = 0.1$. The closed-loop gain is'), stem_md = 'A positive feedback loop has forward gain $G = 5$ and feedback gain $H = 0.1$. The closed-loop gain is
-', solution_md = '**Idea used:** positive feedback: $\frac{G}{1 - GH}$ (see *Block diagram reduction → The three basic rules*). $GH = 0.5$; $\frac{5}{1 - 0.5} = 10$. (A) is negative feedback, $5/1.5$.
+', solution_md = '**Answer: (B) 10.**
 
-**Answer: (B).**
+### The idea
+Positive feedback pushes: the bottom gets smaller.
+
+### This question
+$\dfrac{5}{1-0.5} = 10$. The great trap is (A): plus instead of minus.
+
+```remember
+**At GH = 1: it runs away.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20115,15 +20435,31 @@ $\dfrac{4/(s(s + 2))}{1 + 4/(s(s + 2))}$; multiply top and bottom by $s(s + 2)$:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'In a unity negative feedback loop, the forward path is $G1G2$ and a disturbance $D$ enters between $G1$ and $G2$. The output due to $D$ alone ($R = 0$) is', 'In a unity negative feedback loop, the forward path is $G_1G_2$ and a disturbance $D$ enters between $G_1$ and $G_2$. The output due to $D$ alone ($R = 0$) is
-', '**Idea used:** superposition; the forward path from $D$ to $C$ is only $G_2$; the loop is still $G_1G_2$ (see *Block diagram reduction → Several inputs*). (D) is the no-feedback answer.
+', '**Answer: (B) $\dfrac{G_2}{1 + G_1G_2}D$.**
 
-**Answer: (B).**
+### The idea
+Way from the entry to the output, divided by 1 + whole loop.
+
+### This question
+D passes only $G_2$. The great trap is (A): the way of the reference.
+
+```remember
+**A strong G₁ in front of the disturbance weakens it.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'ct1-p-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a unity negative feedback loop, the forward path is $G1G2$ and a disturbance $D$ enters between $G1$ and $G2$. The output due to $D$ alone ($R = 0$) is'), stem_md = 'In a unity negative feedback loop, the forward path is $G_1G_2$ and a disturbance $D$ enters between $G_1$ and $G_2$. The output due to $D$ alone ($R = 0$) is
-', solution_md = '**Idea used:** superposition; the forward path from $D$ to $C$ is only $G_2$; the loop is still $G_1G_2$ (see *Block diagram reduction → Several inputs*). (D) is the no-feedback answer.
+', solution_md = '**Answer: (B) $\dfrac{G_2}{1 + G_1G_2}D$.**
 
-**Answer: (B).**
+### The idea
+Way from the entry to the output, divided by 1 + whole loop.
+
+### This question
+D passes only $G_2$. The great trap is (A): the way of the reference.
+
+```remember
+**A strong G₁ in front of the disturbance weakens it.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'ct1-p-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20149,15 +20485,31 @@ $\dfrac{4/(s(s + 2))}{1 + 4/(s(s + 2))}$; multiply top and bottom by $s(s + 2)$:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a signal flow graph, the signal at a node is equal to', 'In a signal flow graph, the signal at a node is equal to
-', '**Idea used:** definition of a node (see *Signal flow graphs and Mason''s gain formula → A lighter drawing*). Outgoing branches do not affect a node''s value.
+', '**Answer: (B) the sum of all incoming signals.**
 
-**Answer: (B).**
+### The idea
+A node is a meeting point: all that flows in is added. What goes out takes nothing away.
+
+### This question
+Option (B). The great trap is (C).
+
+```remember
+**Out-branches only pass on a copy.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a signal flow graph, the signal at a node is equal to'), stem_md = 'In a signal flow graph, the signal at a node is equal to
-', solution_md = '**Idea used:** definition of a node (see *Signal flow graphs and Mason''s gain formula → A lighter drawing*). Outgoing branches do not affect a node''s value.
+', solution_md = '**Answer: (B) the sum of all incoming signals.**
 
-**Answer: (B).**
+### The idea
+A node is a meeting point: all that flows in is added. What goes out takes nothing away.
+
+### This question
+Option (B). The great trap is (C).
+
+```remember
+**Out-branches only pass on a copy.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20183,15 +20535,31 @@ $\dfrac{4/(s(s + 2))}{1 + 4/(s(s + 2))}$; multiply top and bottom by $s(s + 2)$:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Two loops of a signal flow graph are called non-touching when they', 'Two loops of a signal flow graph are called non-touching when they
-', '**Idea used:** see *Signal flow graphs and Mason''s gain formula → watch-out box*. Sharing even one node makes two loops touch.
+', '**Answer: (B) have no common node.**
 
-**Answer: (B).**
+### The idea
+To touch, one shared point is enough.
+
+### This question
+Option (B). The great trap is (A): no shared branch, but a shared node: they touch.
+
+```remember
+**Node, not branch.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Two loops of a signal flow graph are called non-touching when they'), stem_md = 'Two loops of a signal flow graph are called non-touching when they
-', solution_md = '**Idea used:** see *Signal flow graphs and Mason''s gain formula → watch-out box*. Sharing even one node makes two loops touch.
+', solution_md = '**Answer: (B) have no common node.**
 
-**Answer: (B).**
+### The idea
+To touch, one shared point is enough.
+
+### This question
+Option (B). The great trap is (A): no shared branch, but a shared node: they touch.
+
+```remember
+**Node, not branch.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20217,15 +20585,31 @@ $\dfrac{4/(s(s + 2))}{1 + 4/(s(s + 2))}$; multiply top and bottom by $s(s + 2)$:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A signal flow graph has one forward path of gain 10 and two loops of gains −2 and −3 that touch each other and the forward path. The transfer function is', 'A signal flow graph has one forward path of gain 10 and two loops of gains −2 and −3 that touch each other and the forward path. The transfer function is
-', '**Idea used:** Mason: $\Delta = 1 - (L_1 + L_2)$ (see *Signal flow graphs and Mason''s gain formula → Mason''s gain formula*). $\Delta = 1 - (-2 - 3) = 6$; $\Delta_1 = 1$; $T = 10/6$. (If the loops were non-touching, $+L_1L_2 = 6$ would be added, giving $10/12$, option C.)
+', '**Answer: (A) 10/6.**
 
-**Answer: (A).**
+### The idea
+Mason: path ÷ (1 − sum of the loops).
+
+### This question
+$1+2+3 = 6$. The great trap is (C) 12: with + 6 for loops that do not touch.
+
+```remember
+**Negative loops add in the bottom.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A signal flow graph has one forward path of gain 10 and two loops of gains −2 and −3 that touch each other and the forward path. The transfer function is'), stem_md = 'A signal flow graph has one forward path of gain 10 and two loops of gains −2 and −3 that touch each other and the forward path. The transfer function is
-', solution_md = '**Idea used:** Mason: $\Delta = 1 - (L_1 + L_2)$ (see *Signal flow graphs and Mason''s gain formula → Mason''s gain formula*). $\Delta = 1 - (-2 - 3) = 6$; $\Delta_1 = 1$; $T = 10/6$. (If the loops were non-touching, $+L_1L_2 = 6$ would be added, giving $10/12$, option C.)
+', solution_md = '**Answer: (A) 10/6.**
 
-**Answer: (A).**
+### The idea
+Mason: path ÷ (1 − sum of the loops).
+
+### This question
+$1+2+3 = 6$. The great trap is (C) 12: with + 6 for loops that do not touch.
+
+```remember
+**Negative loops add in the bottom.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20251,39 +20635,31 @@ $\dfrac{4/(s(s + 2))}{1 + 4/(s(s + 2))}$; multiply top and bottom by $s(s + 2)$:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A signal flow graph has one forward path $P1 = 12$ and two loops $L1 = -1$ and $L2 = -2$ that do not touch each other. Both touch the forward path. The...', 'A signal flow graph has one forward path $P_1 = 12$ and two loops $L_1 = -1$ and $L_2 = -2$ that do not touch each other. Both touch the forward path. The transfer function is
-', '**Idea used:** add the product of non-touching loop pairs (see *Signal flow graphs and Mason''s gain formula → Worked example 3*).
+', '**Answer: (D) 2.**
 
-```example Working
-:::given $L_1 = -1$, $L_2 = -2$, non-touching; $P_1 = 12$
-:::find $T$
-:::step Determinant. $\fx{\Delta = 1 - (L_1 + L_2) + L_1L_2}$
-$1 - (-3) + (-1)(-2) = 1 + 3 + 2 = 6$
-:::step Mason ($\Delta_1 = 1$).
-$T = 12/6 = 2$
-:::answer $\ans{T = 2}$
+### The idea
+Loops that do not touch: also add their product.
+
+### This question
+$1+1+2+1\cdot2 = 6$; $\dfrac{12}{6} = 2$. The great trap: 12/4 = 3, the product left out (not listed).
+
+```remember
+**Same as (1 + 1)(1 + 2) = 6.**
 ```
-
-(A) forgets the $L_1L_2$ term ($12/3$); (B) adds $1$ wrongly ($12/7$).
-
-**Answer: (D).**
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'ct1-p-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A signal flow graph has one forward path $P1 = 12$ and two loops $L1 = -1$ and $L2 = -2$ that do not touch each other. Both touch the forward path. The...'), stem_md = 'A signal flow graph has one forward path $P_1 = 12$ and two loops $L_1 = -1$ and $L_2 = -2$ that do not touch each other. Both touch the forward path. The transfer function is
-', solution_md = '**Idea used:** add the product of non-touching loop pairs (see *Signal flow graphs and Mason''s gain formula → Worked example 3*).
+', solution_md = '**Answer: (D) 2.**
 
-```example Working
-:::given $L_1 = -1$, $L_2 = -2$, non-touching; $P_1 = 12$
-:::find $T$
-:::step Determinant. $\fx{\Delta = 1 - (L_1 + L_2) + L_1L_2}$
-$1 - (-3) + (-1)(-2) = 1 + 3 + 2 = 6$
-:::step Mason ($\Delta_1 = 1$).
-$T = 12/6 = 2$
-:::answer $\ans{T = 2}$
+### The idea
+Loops that do not touch: also add their product.
+
+### This question
+$1+1+2+1\cdot2 = 6$; $\dfrac{12}{6} = 2$. The great trap: 12/4 = 3, the product left out (not listed).
+
+```remember
+**Same as (1 + 1)(1 + 2) = 6.**
 ```
-
-(A) forgets the $L_1L_2$ term ($12/3$); (B) adds $1$ wrongly ($12/7$).
-
-**Answer: (D).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'ct1-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20309,15 +20685,31 @@ $T = 12/6 = 2$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Negative feedback in a control system', 'Negative feedback in a control system
-', '**Idea used:** see *Effects of feedback → What negative feedback buys*. Gain and sensitivity fall; bandwidth rises; stability may change either way.
+', '**Answer: (B) increases the bandwidth.**
 
-**Answer: (B).**
+### The idea
+Feedback trades gain for speed and calm.
+
+### This question
+Gain down, sensitivity down, bandwidth up. The great trap is (D): "always" is wrong.
+
+```remember
+**Gain × bandwidth stays about the same.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Negative feedback in a control system'), stem_md = 'Negative feedback in a control system
-', solution_md = '**Idea used:** see *Effects of feedback → What negative feedback buys*. Gain and sensitivity fall; bandwidth rises; stability may change either way.
+', solution_md = '**Answer: (B) increases the bandwidth.**
 
-**Answer: (B).**
+### The idea
+Feedback trades gain for speed and calm.
+
+### This question
+Gain down, sensitivity down, bandwidth up. The great trap is (D): "always" is wrong.
+
+```remember
+**Gain × bandwidth stays about the same.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20343,15 +20735,31 @@ $T = 12/6 = 2$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'For a closed-loop system with $G = 50$ and $H = 0.18$, the sensitivity of the overall gain to changes in $G$ is', 'For a closed-loop system with $G = 50$ and $H = 0.18$, the sensitivity of the overall gain to changes in $G$ is
-', '**Idea used:** $S_G^T = \frac{1}{1 + GH}$ (see *Effects of feedback → Sensitivity*). $GH = 9$; $S = 1/10 = 0.1$. (1 is the open-loop value.)
+', '**Answer: (B) 0.1.**
 
-**Answer: (B).**
+### The idea
+How much of a change in G reaches the output? One part in 1 + GH.
+
+### This question
+$\dfrac{1}{1+9} = 0.1$. The great trap is (D): GH.
+
+```remember
+**10% change in G: only 1% outside.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For a closed-loop system with $G = 50$ and $H = 0.18$, the sensitivity of the overall gain to changes in $G$ is'), stem_md = 'For a closed-loop system with $G = 50$ and $H = 0.18$, the sensitivity of the overall gain to changes in $G$ is
-', solution_md = '**Idea used:** $S_G^T = \frac{1}{1 + GH}$ (see *Effects of feedback → Sensitivity*). $GH = 9$; $S = 1/10 = 0.1$. (1 is the open-loop value.)
+', solution_md = '**Answer: (B) 0.1.**
 
-**Answer: (B).**
+### The idea
+How much of a change in G reaches the output? One part in 1 + GH.
+
+### This question
+$\dfrac{1}{1+9} = 0.1$. The great trap is (D): GH.
+
+```remember
+**10% change in G: only 1% outside.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20377,15 +20785,31 @@ $T = 12/6 = 2$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a closed-loop system with high loop gain, the overall transfer function is most sensitive to changes in the', 'In a closed-loop system with high loop gain, the overall transfer function is most sensitive to changes in the
-', '**Idea used:** $S_H^T \approx -1$ while $S_G^T = \frac{1}{1 + GH}$ is small (see *Effects of feedback → Sensitivity*). With large $GH$, $T \approx 1/H$: the feedback element sets the gain, so it must be accurate.
+', '**Answer: (B) feedback path elements.**
 
-**Answer: (B).**
+### The idea
+With large GH the gain is just 1/H. So G hardly matters, H fully.
+
+### This question
+Option (B). The great trap is (A).
+
+```remember
+**A cheap amplifier, but good feedback resistors.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a closed-loop system with high loop gain, the overall transfer function is most sensitive to changes in the'), stem_md = 'In a closed-loop system with high loop gain, the overall transfer function is most sensitive to changes in the
-', solution_md = '**Idea used:** $S_H^T \approx -1$ while $S_G^T = \frac{1}{1 + GH}$ is small (see *Effects of feedback → Sensitivity*). With large $GH$, $T \approx 1/H$: the feedback element sets the gain, so it must be accurate.
+', solution_md = '**Answer: (B) feedback path elements.**
 
-**Answer: (B).**
+### The idea
+With large GH the gain is just 1/H. So G hardly matters, H fully.
+
+### This question
+Option (B). The great trap is (A).
+
+```remember
+**A cheap amplifier, but good feedback resistors.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20411,15 +20835,31 @@ $T = 12/6 = 2$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', '$G(s) = \dfrac{20}{s + 2}$ is placed in a unity negative feedback loop. The closed-loop pole is at', '$G(s) = \dfrac{20}{s + 2}$ is placed in a unity negative feedback loop. The closed-loop pole is at
-', '**Idea used:** feedback moves the pole left (faster) (see *Effects of feedback → Worked example 2*). $T = \frac{20}{s + 2 + 20} = \frac{20}{s + 22}$: pole at $-22$.
+', '**Answer: (B) $s = -22$.**
 
-**Answer: (B).**
+### The idea
+Bottom + top.
+
+### This question
+$s+2+20$: −22. The great trap is (A): the open-loop pole. It is 11 times faster now.
+
+```remember
+**Feedback makes it fast.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), '$G(s) = \dfrac{20}{s + 2}$ is placed in a unity negative feedback loop. The closed-loop pole is at'), stem_md = '$G(s) = \dfrac{20}{s + 2}$ is placed in a unity negative feedback loop. The closed-loop pole is at
-', solution_md = '**Idea used:** feedback moves the pole left (faster) (see *Effects of feedback → Worked example 2*). $T = \frac{20}{s + 2 + 20} = \frac{20}{s + 22}$: pole at $-22$.
+', solution_md = '**Answer: (B) $s = -22$.**
 
-**Answer: (B).**
+### The idea
+Bottom + top.
+
+### This question
+$s+2+20$: −22. The great trap is (A): the open-loop pole. It is 11 times faster now.
+
+```remember
+**Feedback makes it fast.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20615,15 +21055,31 @@ $T = 12/6 = 2$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The main disadvantage of a closed-loop system compared with an open-loop system is', 'The main disadvantage of a closed-loop system compared with an open-loop system is
-', '**Idea used:** see *Control systems: open loop and closed loop → Open-loop and closed-loop systems*. Feedback improves accuracy, disturbance rejection and bandwidth, but it can over-correct and oscillate.
+', '**Answer: (B) possibility of instability (oscillation).**
 
-**Answer: (B).**
+### The idea
+Feedback gives accuracy, less disturbance, more bandwidth. The price: it can over-correct.
+
+### This question
+Option (B). The others are weak points of the **open** loop: the great trap.
+
+```remember
+**Good feedback needs the right gain.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-037', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The main disadvantage of a closed-loop system compared with an open-loop system is'), stem_md = 'The main disadvantage of a closed-loop system compared with an open-loop system is
-', solution_md = '**Idea used:** see *Control systems: open loop and closed loop → Open-loop and closed-loop systems*. Feedback improves accuracy, disturbance rejection and bandwidth, but it can over-correct and oscillate.
+', solution_md = '**Answer: (B) possibility of instability (oscillation).**
 
-**Answer: (B).**
+### The idea
+Feedback gives accuracy, less disturbance, more bandwidth. The price: it can over-correct.
+
+### This question
+Option (B). The others are weak points of the **open** loop: the great trap.
+
+```remember
+**Good feedback needs the right gain.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20649,15 +21105,31 @@ $T = 12/6 = 2$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The Laplace transform of $e^{-t}\sin 2t$ is', 'The Laplace transform of $e^{-t}\sin 2t$ is
-', '**Idea used:** $e^{-at}$ shifts $s$ to $s + a$ (see *Laplace transform: the toolkit for control → Standard pairs*). $\sin 2t \to \frac{2}{s^2 + 4}$; with $e^{-t}$: $\frac{2}{(s + 1)^2 + 4}$. (B) is the damped cosine.
+', '**Answer: (A) $\dfrac{2}{(s + 1)^2 + 4}$.**
 
-**Answer: (A).**
+### The idea
+The factor $e^{-t}$ moves everything: write s + 1 instead of s.
+
+### This question
+Sine: $\dfrac{2}{s^2+4}$, moved: option (A). The great traps: (B) is the cosine, (D) grows.
+
+```remember
+**e^(−at) in time: s → s + a.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-038', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The Laplace transform of $e^{-t}\sin 2t$ is'), stem_md = 'The Laplace transform of $e^{-t}\sin 2t$ is
-', solution_md = '**Idea used:** $e^{-at}$ shifts $s$ to $s + a$ (see *Laplace transform: the toolkit for control → Standard pairs*). $\sin 2t \to \frac{2}{s^2 + 4}$; with $e^{-t}$: $\frac{2}{(s + 1)^2 + 4}$. (B) is the damped cosine.
+', solution_md = '**Answer: (A) $\dfrac{2}{(s + 1)^2 + 4}$.**
 
-**Answer: (A).**
+### The idea
+The factor $e^{-t}$ moves everything: write s + 1 instead of s.
+
+### This question
+Sine: $\dfrac{2}{s^2+4}$, moved: option (A). The great traps: (B) is the cosine, (D) grows.
+
+```remember
+**e^(−at) in time: s → s + a.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20683,15 +21155,31 @@ $T = 12/6 = 2$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The initial value $f(0^+)$ of the function whose Laplace transform is $F(s) = \dfrac{4s + 1}{s^2 + 2s + 5}$ is', 'The initial value $f(0^+)$ of the function whose Laplace transform is $F(s) = \dfrac{4s + 1}{s^2 + 2s + 5}$ is
-', '**Idea used:** initial value theorem $f(0^+) = \lim_{s\to\infty} sF(s)$ (see *Laplace transform: the toolkit for control → Properties we need*). $sF(s) = \frac{4s^2 + s}{s^2 + 2s + 5} \to 4$ as $s \to \infty$ (ratio of the leading terms).
+', '**Answer: (C) 4.**
 
-**Answer: (C).**
+### The idea
+The very beginning in time = very large s.
+
+### This question
+$\dfrac{4s^2+s}{s^2+\dots} \to 4$. The great trap is (B) 0.2: s = 0 put into F.
+
+```remember
+**Start: s → ∞. End: s → 0.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-039', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The initial value $f(0^+)$ of the function whose Laplace transform is $F(s) = \dfrac{4s + 1}{s^2 + 2s + 5}$ is'), stem_md = 'The initial value $f(0^+)$ of the function whose Laplace transform is $F(s) = \dfrac{4s + 1}{s^2 + 2s + 5}$ is
-', solution_md = '**Idea used:** initial value theorem $f(0^+) = \lim_{s\to\infty} sF(s)$ (see *Laplace transform: the toolkit for control → Properties we need*). $sF(s) = \frac{4s^2 + s}{s^2 + 2s + 5} \to 4$ as $s \to \infty$ (ratio of the leading terms).
+', solution_md = '**Answer: (C) 4.**
 
-**Answer: (C).**
+### The idea
+The very beginning in time = very large s.
+
+### This question
+$\dfrac{4s^2+s}{s^2+\dots} \to 4$. The great trap is (B) 0.2: s = 0 put into F.
+
+```remember
+**Start: s → ∞. End: s → 0.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-039', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20717,15 +21205,31 @@ $T = 12/6 = 2$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The transfer function of a system is defined only when the system is', 'The transfer function of a system is defined only when the system is
-', '**Idea used:** see *Transfer function, poles, zeros, order and type → The transfer function*. The Laplace method and $C = GR$ need linearity and constant coefficients. Unstable LTI systems also have transfer functions, so (D) is wrong as "only when".
+', '**Answer: (B) linear and time-invariant.**
 
-**Answer: (B).**
+### The idea
+Double input, double output; and tomorrow the same as today. Only then one formula describes it for all inputs.
+
+### This question
+Option (B). The great trap is (D): unstable systems have one, too.
+
+```remember
+**LTI, start values zero.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-040', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The transfer function of a system is defined only when the system is'), stem_md = 'The transfer function of a system is defined only when the system is
-', solution_md = '**Idea used:** see *Transfer function, poles, zeros, order and type → The transfer function*. The Laplace method and $C = GR$ need linearity and constant coefficients. Unstable LTI systems also have transfer functions, so (D) is wrong as "only when".
+', solution_md = '**Answer: (B) linear and time-invariant.**
 
-**Answer: (B).**
+### The idea
+Double input, double output; and tomorrow the same as today. Only then one formula describes it for all inputs.
+
+### This question
+Option (B). The great trap is (D): unstable systems have one, too.
+
+```remember
+**LTI, start values zero.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-040', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20751,15 +21255,31 @@ $T = 12/6 = 2$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The closed-loop poles of a unity negative feedback system with $G(s) = \dfrac{6}{s(s + 5)}$ are', 'The closed-loop poles of a unity negative feedback system with $G(s) = \dfrac{6}{s(s + 5)}$ are
-', '**Idea used:** $1 + G = 0$ (see *Block diagram reduction → The three basic rules*). $s(s + 5) + 6 = s^2 + 5s + 6 = (s + 2)(s + 3)$. (A) are the open-loop poles.
+', '**Answer: (B) $-2$ and $-3$.**
 
-**Answer: (B).**
+### The idea
+Closing the loop moves the poles: $1+G = 0$.
+
+### This question
+$s^2+5s+6 = 0$. The great trap is (A): the open-loop poles.
+
+```remember
+**Bottom + top = 0.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-041', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The closed-loop poles of a unity negative feedback system with $G(s) = \dfrac{6}{s(s + 5)}$ are'), stem_md = 'The closed-loop poles of a unity negative feedback system with $G(s) = \dfrac{6}{s(s + 5)}$ are
-', solution_md = '**Idea used:** $1 + G = 0$ (see *Block diagram reduction → The three basic rules*). $s(s + 5) + 6 = s^2 + 5s + 6 = (s + 2)(s + 3)$. (A) are the open-loop poles.
+', solution_md = '**Answer: (B) $-2$ and $-3$.**
 
-**Answer: (B).**
+### The idea
+Closing the loop moves the poles: $1+G = 0$.
+
+### This question
+$s^2+5s+6 = 0$. The great trap is (A): the open-loop poles.
+
+```remember
+**Bottom + top = 0.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-041', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20785,15 +21305,31 @@ $T = 12/6 = 2$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A system has poles at $s = \pm j3$ and no other poles. Its natural response is', 'A system has poles at $s = \pm j3$ and no other poles. Its natural response is
-', '**Idea used:** poles on the $j\omega$ axis give $\sin 3t$ terms that neither grow nor die (see *Transfer function, poles, zeros, order and type → Worked example 4*). The system is marginally stable.
+', '**Answer: (C) a sustained oscillation at 3 rad/s.**
 
-**Answer: (C).**
+### The idea
+Left: dies. Right: grows. On the axis: goes on for ever.
+
+### This question
+ω = 3. The great trap is (B): that needs a positive real part.
+
+```remember
+**Real part: dying or growing. Imaginary part: how fast it swings.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-042', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A system has poles at $s = \pm j3$ and no other poles. Its natural response is'), stem_md = 'A system has poles at $s = \pm j3$ and no other poles. Its natural response is
-', solution_md = '**Idea used:** poles on the $j\omega$ axis give $\sin 3t$ terms that neither grow nor die (see *Transfer function, poles, zeros, order and type → Worked example 4*). The system is marginally stable.
+', solution_md = '**Answer: (C) a sustained oscillation at 3 rad/s.**
 
-**Answer: (C).**
+### The idea
+Left: dies. Right: grows. On the axis: goes on for ever.
+
+### This question
+ω = 3. The great trap is (B): that needs a positive real part.
+
+```remember
+**Real part: dying or growing. Imaginary part: how fast it swings.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-042', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20819,15 +21355,31 @@ $T = 12/6 = 2$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two blocks $G1 = \dfrac{1}{s + 1}$ and $G2 = \dfrac{1}{s + 2}$ are in parallel, with their outputs added. The equivalent transfer function is', 'Two blocks $G_1 = \dfrac{1}{s + 1}$ and $G_2 = \dfrac{1}{s + 2}$ are in parallel, with their outputs added. The equivalent transfer function is
-', '**Idea used:** parallel blocks add (see *Block diagram reduction → The three basic rules*). $\frac{1}{s + 1} + \frac{1}{s + 2} = \frac{(s + 2) + (s + 1)}{(s + 1)(s + 2)}$. (A) is the series product.
+', '**Answer: (B) $\dfrac{2s + 3}{(s + 1)(s + 2)}$.**
 
-**Answer: (B).**
+### The idea
+Side by side: add.
+
+### This question
+$(s+2)+(s+1) = 2s+3$. The great trap is (A): the product.
+
+```remember
+**Adding brings a zero: here −1.5, between the poles.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-043', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two blocks $G1 = \dfrac{1}{s + 1}$ and $G2 = \dfrac{1}{s + 2}$ are in parallel, with their outputs added. The equivalent transfer function is'), stem_md = 'Two blocks $G_1 = \dfrac{1}{s + 1}$ and $G_2 = \dfrac{1}{s + 2}$ are in parallel, with their outputs added. The equivalent transfer function is
-', solution_md = '**Idea used:** parallel blocks add (see *Block diagram reduction → The three basic rules*). $\frac{1}{s + 1} + \frac{1}{s + 2} = \frac{(s + 2) + (s + 1)}{(s + 1)(s + 2)}$. (A) is the series product.
+', solution_md = '**Answer: (B) $\dfrac{2s + 3}{(s + 1)(s + 2)}$.**
 
-**Answer: (B).**
+### The idea
+Side by side: add.
+
+### This question
+$(s+2)+(s+1) = 2s+3$. The great trap is (A): the product.
+
+```remember
+**Adding brings a zero: here −1.5, between the poles.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-043', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20853,15 +21405,31 @@ $T = 12/6 = 2$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A take-off point is moved from the input side of a block $G$ to its output side. The signal in the taken-off line must now pass through a block of', 'A take-off point is moved from the input side of a block $G$ to its output side. The signal in the taken-off line must now pass through a block of
-', '**Idea used:** the moving rules (see *Block diagram reduction → Moving summing points and take-off points*). After the move the taken-off signal has been multiplied by $G$; divide by $G$ to get the old signal back.
+', '**Answer: (B) $\dfrac1G$.**
 
-**Answer: (B).**
+### The idea
+Behind the block the signal is G times larger. The branch wants the old one.
+
+### This question
+Divide by G. The great trap is (A).
+
+```remember
+**Always ask: what did the branch carry before?**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-044', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A take-off point is moved from the input side of a block $G$ to its output side. The signal in the taken-off line must now pass through a block of'), stem_md = 'A take-off point is moved from the input side of a block $G$ to its output side. The signal in the taken-off line must now pass through a block of
-', solution_md = '**Idea used:** the moving rules (see *Block diagram reduction → Moving summing points and take-off points*). After the move the taken-off signal has been multiplied by $G$; divide by $G$ to get the old signal back.
+', solution_md = '**Answer: (B) $\dfrac1G$.**
 
-**Answer: (B).**
+### The idea
+Behind the block the signal is G times larger. The branch wants the old one.
+
+### This question
+Divide by G. The great trap is (A).
+
+```remember
+**Always ask: what did the branch carry before?**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-044', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20887,39 +21455,31 @@ $T = 12/6 = 2$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'An inner loop with forward gain $\dfrac{1}{s}$ and negative feedback 2 is placed in series with a gain of 4, and the whole is closed with unity negative...', 'An inner loop with forward gain $\dfrac{1}{s}$ and negative feedback 2 is placed in series with a gain of 4, and the whole is closed with unity negative feedback. The overall transfer function is
-', '**Idea used:** close the inner loop first, then the outer one (see *Block diagram reduction → usual order of work*).
+', '**Answer: (A) $\dfrac{4}{s + 6}$.**
 
-```example Working
-:::given inner: $\frac1s$ with feedback 2; then gain 4; outer unity feedback
-:::find $C/R$
-:::step Inner loop. $\fx{\frac{G}{1 + GH}}$
-$\dfrac{1/s}{1 + 2/s} = \dfrac{1}{s + 2}$
-:::step Series with 4.
-$\dfrac{4}{s + 2}$
-:::step Outer unity loop.
-$\dfrac{4/(s + 2)}{1 + 4/(s + 2)} = \dfrac{4}{s + 6}$
-:::answer $\ans{\dfrac{4}{s + 6}}$
+### The idea
+From the inside outwards.
+
+### This question
+Inner: $\dfrac{1}{s+2}$. Times 4, closed: $\dfrac{4}{s+2+4}$. The great trap is (B): the outer loop forgotten.
+
+```remember
+**Each loop moves the pole further left.**
 ```
-
-**Answer: (A).**
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'ct1-p-045', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An inner loop with forward gain $\dfrac{1}{s}$ and negative feedback 2 is placed in series with a gain of 4, and the whole is closed with unity negative...'), stem_md = 'An inner loop with forward gain $\dfrac{1}{s}$ and negative feedback 2 is placed in series with a gain of 4, and the whole is closed with unity negative feedback. The overall transfer function is
-', solution_md = '**Idea used:** close the inner loop first, then the outer one (see *Block diagram reduction → usual order of work*).
+', solution_md = '**Answer: (A) $\dfrac{4}{s + 6}$.**
 
-```example Working
-:::given inner: $\frac1s$ with feedback 2; then gain 4; outer unity feedback
-:::find $C/R$
-:::step Inner loop. $\fx{\frac{G}{1 + GH}}$
-$\dfrac{1/s}{1 + 2/s} = \dfrac{1}{s + 2}$
-:::step Series with 4.
-$\dfrac{4}{s + 2}$
-:::step Outer unity loop.
-$\dfrac{4/(s + 2)}{1 + 4/(s + 2)} = \dfrac{4}{s + 6}$
-:::answer $\ans{\dfrac{4}{s + 6}}$
+### The idea
+From the inside outwards.
+
+### This question
+Inner: $\dfrac{1}{s+2}$. Times 4, closed: $\dfrac{4}{s+2+4}$. The great trap is (B): the outer loop forgotten.
+
+```remember
+**Each loop moves the pole further left.**
 ```
-
-**Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'ct1-p-045', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20945,15 +21505,31 @@ $\dfrac{4/(s + 2)}{1 + 4/(s + 2)} = \dfrac{4}{s + 6}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'In a signal flow graph, two forward paths have gains $P1 = 2$ and $P2 = 3$, and there is a single loop of gain $-4$ that touches both paths. The transfer...', 'In a signal flow graph, two forward paths have gains $P_1 = 2$ and $P_2 = 3$, and there is a single loop of gain $-4$ that touches both paths. The transfer function is
-', '**Idea used:** Mason with two paths (see *Signal flow graphs and Mason''s gain formula*). $\Delta = 1 - (-4) = 5$; $\Delta_1 = \Delta_2 = 1$; $T = \frac{2 + 3}{5} = 1$. (C) puts the loop in with the wrong sign.
+', '**Answer: (A) 1.**
 
-**Answer: (A).**
+### The idea
+Several paths: add them on top.
+
+### This question
+$\dfrac{2+3}{1+4} = 1$. The great trap is (C): the loop with the wrong sign.
+
+```remember
+**Δ = 1 − L.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-046', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a signal flow graph, two forward paths have gains $P1 = 2$ and $P2 = 3$, and there is a single loop of gain $-4$ that touches both paths. The transfer...'), stem_md = 'In a signal flow graph, two forward paths have gains $P_1 = 2$ and $P_2 = 3$, and there is a single loop of gain $-4$ that touches both paths. The transfer function is
-', solution_md = '**Idea used:** Mason with two paths (see *Signal flow graphs and Mason''s gain formula*). $\Delta = 1 - (-4) = 5$; $\Delta_1 = \Delta_2 = 1$; $T = \frac{2 + 3}{5} = 1$. (C) puts the loop in with the wrong sign.
+', solution_md = '**Answer: (A) 1.**
 
-**Answer: (A).**
+### The idea
+Several paths: add them on top.
+
+### This question
+$\dfrac{2+3}{1+4} = 1$. The great trap is (C): the loop with the wrong sign.
+
+```remember
+**Δ = 1 − L.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-046', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20979,15 +21555,31 @@ $\dfrac{4/(s + 2)}{1 + 4/(s + 2)} = \dfrac{4}{s + 6}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In Mason''s gain formula, $\Deltak$ is obtained from $\Delta$ by', 'In Mason''s gain formula, $\Delta_k$ is obtained from $\Delta$ by
-', '**Idea used:** see *Signal flow graphs and Mason''s gain formula → Mason''s gain formula*. $\Delta_k$ is the determinant of the part of the graph that does not touch path $k$; if every loop touches it, $\Delta_k = 1$.
+', '**Answer: (A) removing the loops that touch the k-th forward path.**
 
-**Answer: (A).**
+### The idea
+A loop that touches the path is already "used" by it. Only the others remain.
+
+### This question
+Option (A). The great trap is (B): just the opposite.
+
+```remember
+**All loops touch: Δₖ = 1.** The usual case.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-047', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In Mason''s gain formula, $\Deltak$ is obtained from $\Delta$ by'), stem_md = 'In Mason''s gain formula, $\Delta_k$ is obtained from $\Delta$ by
-', solution_md = '**Idea used:** see *Signal flow graphs and Mason''s gain formula → Mason''s gain formula*. $\Delta_k$ is the determinant of the part of the graph that does not touch path $k$; if every loop touches it, $\Delta_k = 1$.
+', solution_md = '**Answer: (A) removing the loops that touch the k-th forward path.**
 
-**Answer: (A).**
+### The idea
+A loop that touches the path is already "used" by it. Only the others remain.
+
+### This question
+Option (A). The great trap is (B): just the opposite.
+
+```remember
+**All loops touch: Δₖ = 1.** The usual case.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-047', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -21013,15 +21605,31 @@ $\dfrac{4/(s + 2)}{1 + 4/(s + 2)} = \dfrac{4}{s + 6}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'An amplifier of gain 1000 is used with negative feedback $H = 0.009$. If the amplifier gain falls by 20 %, the overall gain falls by about', 'An amplifier of gain 1000 is used with negative feedback $H = 0.009$. If the amplifier gain falls by 20 %, the overall gain falls by about
-', '**Idea used:** sensitivity $\frac{1}{1 + GH}$ (see *Effects of feedback → Sensitivity*). $GH = 9$; $S = 0.1$; $0.1 \times 20\% = 2\%$.
+', '**Answer: (C) 2 %.**
 
-**Answer: (C).**
+### The idea
+Only $\dfrac{1}{1+GH}$ of the change gets through.
+
+### This question
+$\dfrac{20}{10} = 2\%$. The great trap is (A).
+
+```remember
+**This is why amplifiers have feedback.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-048', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An amplifier of gain 1000 is used with negative feedback $H = 0.009$. If the amplifier gain falls by 20 %, the overall gain falls by about'), stem_md = 'An amplifier of gain 1000 is used with negative feedback $H = 0.009$. If the amplifier gain falls by 20 %, the overall gain falls by about
-', solution_md = '**Idea used:** sensitivity $\frac{1}{1 + GH}$ (see *Effects of feedback → Sensitivity*). $GH = 9$; $S = 0.1$; $0.1 \times 20\% = 2\%$.
+', solution_md = '**Answer: (C) 2 %.**
 
-**Answer: (C).**
+### The idea
+Only $\dfrac{1}{1+GH}$ of the change gets through.
+
+### This question
+$\dfrac{20}{10} = 2\%$. The great trap is (A).
+
+```remember
+**This is why amplifiers have feedback.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-048', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -21047,15 +21655,31 @@ $\dfrac{4/(s + 2)}{1 + 4/(s + 2)} = \dfrac{4}{s + 6}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The sensitivity of an open-loop system to changes in its forward transfer function $G$ is', 'The sensitivity of an open-loop system to changes in its forward transfer function $G$ is
-', '**Idea used:** $T = G$, so a $x$ % change in $G$ is a $x$ % change in $T$ (see *Effects of feedback → Sensitivity*).
+', '**Answer: (B) 1.**
 
-**Answer: (B).**
+### The idea
+No feedback: G is the whole system. 5% more in G, 5% more outside.
+
+### This question
+1. The great trap is (C): that is the closed loop.
+
+```remember
+**Sensitivity 1 = full share.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-049', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The sensitivity of an open-loop system to changes in its forward transfer function $G$ is'), stem_md = 'The sensitivity of an open-loop system to changes in its forward transfer function $G$ is
-', solution_md = '**Idea used:** $T = G$, so a $x$ % change in $G$ is a $x$ % change in $T$ (see *Effects of feedback → Sensitivity*).
+', solution_md = '**Answer: (B) 1.**
 
-**Answer: (B).**
+### The idea
+No feedback: G is the whole system. 5% more in G, 5% more outside.
+
+### This question
+1. The great trap is (C): that is the closed loop.
+
+```remember
+**Sensitivity 1 = full share.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-049', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;

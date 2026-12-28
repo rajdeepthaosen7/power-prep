@@ -18703,31 +18703,37 @@ $\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1} = \dfrac{1}{ad-bc}\begin{bmatrix}d&-b
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The value of $\displaystyle\int1^2 \left(\frac{1}{x}\right) dx$ computed using Simpson''s rule with a step size of $h = 0.25$ is', 'The value of $\displaystyle\int_1^2 \left(\frac{1}{x}\right) dx$ computed using Simpson''s rule with a step size of $h = 0.25$ is
-', '**Idea used:** Simpson''s rule: $\displaystyle\int = \dfrac{h}{3}\left[y_0 + 4y_1 + 2y_2 + 4y_3 + y_4\right]$. The weights are 1, 4, 2, 4, 1.
+', '**Answer: (C) 0.69325.**
 
-1. Points: $x = 1,\ 1.25,\ 1.5,\ 1.75,\ 2$.
-2. Values of $\dfrac{1}{x}$: $1,\ 0.8,\ 0.66667,\ 0.57143,\ 0.5$.
-3. $4y_1 = 3.2$, $\ 2y_2 = 1.33333$, $\ 4y_3 = 2.28571$.
-4. Sum: $1 + 3.2 + 1.33333 + 2.28571 + 0.5 = 8.31905$.
-5. Multiply by $\dfrac{h}{3} = \dfrac{0.25}{3} = \dfrac{1}{12}$: $\dfrac{8.31905}{12} = 0.69325$.
+### The idea
+Weights 1, 4, 2, 4, 1.
 
-**Without a calculator:** the exact value is $\ln 2 = 0.69315$. Simpson''s rule is very accurate, so choose the option closest to 0.69315: that is 0.69325.
+### This question
+$\dfrac{0.25}{3}(1+3.2+1.333+2.286+0.5) = 0.69325$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+The true value is ln 2 = 0.69315. **(A)**, **(B)**, **(D)** are too far for Simpson. The great trap: 1, 2, 2, 2, 1 gives 0.697.
+
+```remember
+**The nearest to the true value wins here.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1998-q2.16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The value of $\displaystyle\int1^2 \left(\frac{1}{x}\right) dx$ computed using Simpson''s rule with a step size of $h = 0.25$ is'), stem_md = 'The value of $\displaystyle\int_1^2 \left(\frac{1}{x}\right) dx$ computed using Simpson''s rule with a step size of $h = 0.25$ is
-', solution_md = '**Idea used:** Simpson''s rule: $\displaystyle\int = \dfrac{h}{3}\left[y_0 + 4y_1 + 2y_2 + 4y_3 + y_4\right]$. The weights are 1, 4, 2, 4, 1.
+', solution_md = '**Answer: (C) 0.69325.**
 
-1. Points: $x = 1,\ 1.25,\ 1.5,\ 1.75,\ 2$.
-2. Values of $\dfrac{1}{x}$: $1,\ 0.8,\ 0.66667,\ 0.57143,\ 0.5$.
-3. $4y_1 = 3.2$, $\ 2y_2 = 1.33333$, $\ 4y_3 = 2.28571$.
-4. Sum: $1 + 3.2 + 1.33333 + 2.28571 + 0.5 = 8.31905$.
-5. Multiply by $\dfrac{h}{3} = \dfrac{0.25}{3} = \dfrac{1}{12}$: $\dfrac{8.31905}{12} = 0.69325$.
+### The idea
+Weights 1, 4, 2, 4, 1.
 
-**Without a calculator:** the exact value is $\ln 2 = 0.69315$. Simpson''s rule is very accurate, so choose the option closest to 0.69315: that is 0.69325.
+### This question
+$\dfrac{0.25}{3}(1+3.2+1.333+2.286+0.5) = 0.69325$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+The true value is ln 2 = 0.69315. **(A)**, **(B)**, **(D)** are too far for Simpson. The great trap: 1, 2, 2, 2, 1 gives 0.697.
+
+```remember
+**The nearest to the true value wins here.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1998-q2.16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '2.16', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -45543,29 +45549,39 @@ $1\ \text{mS}\cdot10\ \text{k} = 10$. Option **(D)**.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A fair coin is tossed three times in succession. If the first toss produces a head, then the probability of getting exactly two heads in three tosses is', 'A fair coin is tossed three times in succession. If the first toss produces a head, then the probability of getting exactly two heads in three tosses is
-', '**Idea used:** the first result is already known. So only the last two tosses are uncertain.
+', '**Answer: (B) $\dfrac{1}{2}$.**
 
-1. We have one head. For exactly two heads, the last two tosses must give **exactly one** head.
-2. Possible results of two tosses: HH, HT, TH, TT. Four, all equally likely.
-3. Exactly one head: HT and TH. Two results.
-4. Probability $= \dfrac{2}{4} = \dfrac{1}{2}$.
+### The idea
+The first is known: head. In the other two exactly one more.
 
-**Trap:** $\dfrac{3}{8}$ is the probability of two heads in three tosses when we know nothing about the first toss.
+### This question
+HT or TH: 2 of 4. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(C) 3/8** without the hint. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**The known part is no longer chance.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A fair coin is tossed three times in succession. If the first toss produces a head, then the probability of getting exactly two heads in three tosses is'), stem_md = 'A fair coin is tossed three times in succession. If the first toss produces a head, then the probability of getting exactly two heads in three tosses is
-', solution_md = '**Idea used:** the first result is already known. So only the last two tosses are uncertain.
+', solution_md = '**Answer: (B) $\dfrac{1}{2}$.**
 
-1. We have one head. For exactly two heads, the last two tosses must give **exactly one** head.
-2. Possible results of two tosses: HH, HT, TH, TT. Four, all equally likely.
-3. Exactly one head: HT and TH. Two results.
-4. Probability $= \dfrac{2}{4} = \dfrac{1}{2}$.
+### The idea
+The first is known: head. In the other two exactly one more.
 
-**Trap:** $\dfrac{3}{8}$ is the probability of two heads in three tosses when we know nothing about the first toss.
+### This question
+HT or TH: 2 of 4. Option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(C) 3/8** without the hint. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**The known part is no longer chance.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '43', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -45589,33 +45605,39 @@ $1\ \text{mS}\cdot10\ \text{k} = 10$. Option **(D)**.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'For the function $f(x) = x^2e^{-x}$, the maximum occurs when $x$ is equal to', 'For the function $f(x) = x^2e^{-x}$, the maximum occurs when $x$ is equal to
-', '**Idea used:** at a maximum the first derivative is zero, and it changes from plus to minus.
+', '**Answer: (A) 2.**
 
-1. Product rule: $f''(x) = 2xe^{-x} - x^2e^{-x} = x(2 - x)e^{-x}$.
-2. $e^{-x}$ is never zero, so $f''(x) = 0$ at $x = 0$ and $x = 2$.
-3. Near $x = 0$: $f''$ is negative for $x < 0$ and positive for $x > 0$. So $x = 0$ is a **minimum** ($f = 0$).
-4. Near $x = 2$: $f''$ is positive before 2 and negative after 2. So $x = 2$ is a **maximum**.
+### The idea
+x² pulls up, $e^{-x}$ pulls down.
 
-**Shortcut:** $x^ne^{-ax}$ has its maximum at $x = \dfrac{n}{a}$. Here $\dfrac{2}{1} = 2$.
+### This question
+$x(2-x)e^{-x} = 0$: 0 (valley) or 2 (hill). Option **(A)**.
 
-**Trap:** for negative $x$ the function grows without limit, so $x = 2$ is a local maximum. The question means this one.
+### Why not the others
+- **(B)** that is $xe^{-x}$. **(C)** the valley. The great traps.
+- **(D)** no.
 
-**Answer: (A).**
+```remember
+$x^ne^{-x}$: **top at x = n.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the function $f(x) = x^2e^{-x}$, the maximum occurs when $x$ is equal to'), stem_md = 'For the function $f(x) = x^2e^{-x}$, the maximum occurs when $x$ is equal to
-', solution_md = '**Idea used:** at a maximum the first derivative is zero, and it changes from plus to minus.
+', solution_md = '**Answer: (A) 2.**
 
-1. Product rule: $f''(x) = 2xe^{-x} - x^2e^{-x} = x(2 - x)e^{-x}$.
-2. $e^{-x}$ is never zero, so $f''(x) = 0$ at $x = 0$ and $x = 2$.
-3. Near $x = 0$: $f''$ is negative for $x < 0$ and positive for $x > 0$. So $x = 0$ is a **minimum** ($f = 0$).
-4. Near $x = 2$: $f''$ is positive before 2 and negative after 2. So $x = 2$ is a **maximum**.
+### The idea
+x² pulls up, $e^{-x}$ pulls down.
 
-**Shortcut:** $x^ne^{-ax}$ has its maximum at $x = \dfrac{n}{a}$. Here $\dfrac{2}{1} = 2$.
+### This question
+$x(2-x)e^{-x} = 0$: 0 (valley) or 2 (hill). Option **(A)**.
 
-**Trap:** for negative $x$ the function grows without limit, so $x = 2$ is a local maximum. The question means this one.
+### Why not the others
+- **(B)** that is $xe^{-x}$. **(C)** the valley. The great traps.
+- **(D)** no.
 
-**Answer: (A).**
+```remember
+$x^ne^{-x}$: **top at x = n.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '44', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -45639,27 +45661,39 @@ $1\ \text{mS}\cdot10\ \text{k} = 10$. Option **(D)**.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'For the scalar field $u = \dfrac{x^2}{2} + \dfrac{y^2}{3}$, the magnitude of the gradient at the point (1, 3) is', 'For the scalar field $u = \dfrac{x^2}{2} + \dfrac{y^2}{3}$, the magnitude of the gradient at the point (1, 3) is
-', '**Idea used:** the gradient is the vector of the partial derivatives: $\nabla u = \dfrac{\partial u}{\partial x}\,\hat i + \dfrac{\partial u}{\partial y}\,\hat j$.
+', '**Answer: (C) $\sqrt{5}$.**
 
-1. $\dfrac{\partial u}{\partial x} = \dfrac{2x}{2} = x$. At $x = 1$: $1$.
-2. $\dfrac{\partial u}{\partial y} = \dfrac{2y}{3}$. At $y = 3$: $\dfrac{2 \times 3}{3} = 2$.
-3. $|\nabla u| = \sqrt{1^2 + 2^2} = \sqrt5$.
+### The idea
+Slopes in x and y, then Pythagoras.
 
-**Trap:** do not put the point into $u$ itself. $u(1, 3) = 3.5$ is the value of the field, not its gradient.
+### This question
+$(x, \tfrac{2y}{3}) = (1, 2)$: $\sqrt5$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)** y taken as 1. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Gradient: vector. Its size: a number.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the scalar field $u = \dfrac{x^2}{2} + \dfrac{y^2}{3}$, the magnitude of the gradient at the point (1, 3) is'), stem_md = 'For the scalar field $u = \dfrac{x^2}{2} + \dfrac{y^2}{3}$, the magnitude of the gradient at the point (1, 3) is
-', solution_md = '**Idea used:** the gradient is the vector of the partial derivatives: $\nabla u = \dfrac{\partial u}{\partial x}\,\hat i + \dfrac{\partial u}{\partial y}\,\hat j$.
+', solution_md = '**Answer: (C) $\sqrt{5}$.**
 
-1. $\dfrac{\partial u}{\partial x} = \dfrac{2x}{2} = x$. At $x = 1$: $1$.
-2. $\dfrac{\partial u}{\partial y} = \dfrac{2y}{3}$. At $y = 3$: $\dfrac{2 \times 3}{3} = 2$.
-3. $|\nabla u| = \sqrt{1^2 + 2^2} = \sqrt5$.
+### The idea
+Slopes in x and y, then Pythagoras.
 
-**Trap:** do not put the point into $u$ itself. $u(1, 3) = 3.5$ is the value of the field, not its gradient.
+### This question
+$(x, \tfrac{2y}{3}) = (1, 2)$: $\sqrt5$. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)** y taken as 1. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Gradient: vector. Its size: a number.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '45', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -68978,29 +69012,39 @@ $\omega_m = \sqrt{\text{zero}\times\text{pole}}$. Lead there: $\sin\phi = \dfrac
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A and B are friends. They decide to meet between 1 PM and 2 PM on a given day. There is a condition that whoever arrives first will not wait for the other...', 'A and B are friends. They decide to meet between 1 PM and 2 PM on a given day. There is a condition that whoever arrives first will not wait for the other for more than 15 minutes. The probability that they will meet on that day is
-', '**Idea used:** draw a square: arrival time of A on one side, arrival time of B on the other. Every point of the square is equally likely. They meet when the two times differ by 15 minutes or less.
+', '**Answer: (C) 7/16.**
 
-1. Take 1 hour as 1. Then 15 minutes is $\frac{1}{4}$. They meet if $|x - y| \le \frac{1}{4}$.
-2. They do **not** meet in two corner triangles, each with sides $1 - \frac{1}{4} = \frac{3}{4}$.
-3. Area of the two triangles together: $2 \times \frac{1}{2} \times \left(\frac{3}{4}\right)^2 = \frac{9}{16}$.
-4. Probability of meeting: $1 - \frac{9}{16} = \frac{7}{16}$.
+### The idea
+A square: arrival of A across, of B upwards. They meet near the diagonal.
 
-**Trap:** (D) 9/16 is the probability of **not** meeting.
+### This question
+Two triangles with side ¾ are lost: $1-\dfrac{9}{16} = \dfrac7{16}$. Option **(C)**.
 
-**Answer: (C) 7/16.**
+### Why not the others
+- **(D) 9/16** they miss each other. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**1 − (1 − wait)².**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2012-q61', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A and B are friends. They decide to meet between 1 PM and 2 PM on a given day. There is a condition that whoever arrives first will not wait for the other...'), stem_md = 'A and B are friends. They decide to meet between 1 PM and 2 PM on a given day. There is a condition that whoever arrives first will not wait for the other for more than 15 minutes. The probability that they will meet on that day is
-', solution_md = '**Idea used:** draw a square: arrival time of A on one side, arrival time of B on the other. Every point of the square is equally likely. They meet when the two times differ by 15 minutes or less.
+', solution_md = '**Answer: (C) 7/16.**
 
-1. Take 1 hour as 1. Then 15 minutes is $\frac{1}{4}$. They meet if $|x - y| \le \frac{1}{4}$.
-2. They do **not** meet in two corner triangles, each with sides $1 - \frac{1}{4} = \frac{3}{4}$.
-3. Area of the two triangles together: $2 \times \frac{1}{2} \times \left(\frac{3}{4}\right)^2 = \frac{9}{16}$.
-4. Probability of meeting: $1 - \frac{9}{16} = \frac{7}{16}$.
+### The idea
+A square: arrival of A across, of B upwards. They meet near the diagonal.
 
-**Trap:** (D) 9/16 is the probability of **not** meeting.
+### This question
+Two triangles with side ¾ are lost: $1-\dfrac{9}{16} = \dfrac7{16}$. Option **(C)**.
 
-**Answer: (C) 7/16.**
+### Why not the others
+- **(D) 9/16** they miss each other. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**1 − (1 − wait)².**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '61', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -71031,29 +71075,39 @@ Which one of the following is the best inference from the above statement?
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'What is the chance that a leap year, selected at random, will contain 53 Saturdays?', 'What is the chance that a leap year, selected at random, will contain 53 Saturdays?
-', '**Idea used:** take away the full weeks and look at the days left over.
+', '**Answer: (A) 2/7.**
 
-1. A leap year has 366 days $= 52$ weeks $+ 2$ days.
-2. The 52 weeks hold 52 Saturdays. A 53rd comes only if one of the 2 extra days is a Saturday.
-3. The 2 extra days follow each other. There are 7 possible pairs: Sun-Mon, Mon-Tue, Tue-Wed, Wed-Thu, Thu-Fri, **Fri-Sat**, **Sat-Sun**.
-4. Two of them contain a Saturday: probability $\dfrac{2}{7}$.
+### The idea
+366 days = 52 weeks and **2** days over. One of them must be a Saturday.
 
-**Remember:** for an ordinary year (1 extra day) it is 1/7.
+### This question
+Fri-Sat or Sat-Sun: 2 of 7. Option **(A)**.
 
-**Answer: (A) 2/7.**
+### Why not the others
+- **(C) 1/7** a normal year. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Leap year 2/7, normal year 1/7.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q61', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'What is the chance that a leap year, selected at random, will contain 53 Saturdays?'), stem_md = 'What is the chance that a leap year, selected at random, will contain 53 Saturdays?
-', solution_md = '**Idea used:** take away the full weeks and look at the days left over.
+', solution_md = '**Answer: (A) 2/7.**
 
-1. A leap year has 366 days $= 52$ weeks $+ 2$ days.
-2. The 52 weeks hold 52 Saturdays. A 53rd comes only if one of the 2 extra days is a Saturday.
-3. The 2 extra days follow each other. There are 7 possible pairs: Sun-Mon, Mon-Tue, Tue-Wed, Wed-Thu, Thu-Fri, **Fri-Sat**, **Sat-Sun**.
-4. Two of them contain a Saturday: probability $\dfrac{2}{7}$.
+### The idea
+366 days = 52 weeks and **2** days over. One of them must be a Saturday.
 
-**Remember:** for an ordinary year (1 extra day) it is 1/7.
+### This question
+Fri-Sat or Sat-Sun: 2 of 7. Option **(A)**.
 
-**Answer: (A) 2/7.**
+### Why not the others
+- **(C) 1/7** a normal year. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Leap year 2/7, normal year 1/7.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '61', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -75764,30 +75818,48 @@ At very high $s$ only the first coil is seen: $Z\to s$. (C) and (D) go to zero. 
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The mean thickness and variance of silicon steel laminations are 0.2 mm and 0.02 respectively. The varnish insulation is applied on both the sides of the...', 'The mean thickness and variance of silicon steel laminations are 0.2 mm and 0.02 respectively. The varnish insulation is applied on both the sides of the laminations. The mean thickness of one side insulation and its variance are 0.1 mm and 0.01
 respectively. If the transformer core is made using 100 such varnish coated laminations, the mean thickness and variance of the core respectively are
-', '**Idea used:** when independent parts are put together, their means add and their variances add.
+', '**Answer: (D) 40 mm and 0.24.**
 
-1. One coated lamination has the steel and **two** layers of varnish. Mean: $0.2 + 0.1 + 0.1 = 0.4$ mm.
-2. 100 laminations: $100 \times 0.4 = 40$ mm. So (A) and (B) are out.
-3. Variance of one coated lamination: $0.02 + 0.01 + 0.01 = 0.04$.
-4. Variance of 100 independent laminations: $100 \times 0.04 = 4$.
+### The idea
+Independent parts: means add, variances add. Each sheet has varnish on **both** sides.
 
-**An honest word:** the value 4 is not among the options. The official key is (D), 40 mm and 0.24, but we could not find a standard rule that gives 0.24. Remember the rules (means add, variances add). In the exam the mean alone leaves (C) and (D).
+### This question
+$100(0.2+2\cdot0.1) = 40$ mm. That leaves (C) and (D); the official key is (D).
 
-**Answer: (D), by the official key.**
+### Why not the others
+- **(A)**, **(B)** 30 mm: only one side. The great trap.
+- **(C)** 2.44: not the key.
+
+```watchout
+By the rule the variance would be $100(0.02+0.01+0.01) = 4$. That is no option, and we found no rule that gives 0.24. Take the rule with you, not the number.
+```
+
+```remember
+**Means add. Variances add. Deviations do not.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2014-s3-q27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The mean thickness and variance of silicon steel laminations are 0.2 mm and 0.02 respectively. The varnish insulation is applied on both the sides of the...'), stem_md = 'The mean thickness and variance of silicon steel laminations are 0.2 mm and 0.02 respectively. The varnish insulation is applied on both the sides of the laminations. The mean thickness of one side insulation and its variance are 0.1 mm and 0.01
 respectively. If the transformer core is made using 100 such varnish coated laminations, the mean thickness and variance of the core respectively are
-', solution_md = '**Idea used:** when independent parts are put together, their means add and their variances add.
+', solution_md = '**Answer: (D) 40 mm and 0.24.**
 
-1. One coated lamination has the steel and **two** layers of varnish. Mean: $0.2 + 0.1 + 0.1 = 0.4$ mm.
-2. 100 laminations: $100 \times 0.4 = 40$ mm. So (A) and (B) are out.
-3. Variance of one coated lamination: $0.02 + 0.01 + 0.01 = 0.04$.
-4. Variance of 100 independent laminations: $100 \times 0.04 = 4$.
+### The idea
+Independent parts: means add, variances add. Each sheet has varnish on **both** sides.
 
-**An honest word:** the value 4 is not among the options. The official key is (D), 40 mm and 0.24, but we could not find a standard rule that gives 0.24. Remember the rules (means add, variances add). In the exam the mean alone leaves (C) and (D).
+### This question
+$100(0.2+2\cdot0.1) = 40$ mm. That leaves (C) and (D); the official key is (D).
 
-**Answer: (D), by the official key.**
+### Why not the others
+- **(A)**, **(B)** 30 mm: only one side. The great trap.
+- **(C)** 2.44: not the key.
+
+```watchout
+By the rule the variance would be $100(0.02+0.01+0.01) = 4$. That is no option, and we found no rule that gives 0.24. Take the rule with you, not the number.
+```
+
+```remember
+**Means add. Variances add. Deviations do not.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q27', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -78586,27 +78658,39 @@ Statements:
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Given Set A = {2, 3, 4, 5} and Set B = {11, 12, 13, 14, 15}, two numbers are randomly selected, one from each set. What is the probability that the sum of...', 'Given Set A = {2, 3, 4, 5} and Set B = {11, 12, 13, 14, 15}, two numbers are randomly selected, one from each set. What is the probability that the sum of the two numbers equals 16?
-', '**Idea used:** probability = good pairs ÷ all pairs.
+', '**Answer: (A) 0.20.**
 
-1. All pairs: $4 \times 5 = 20$.
-2. Pairs with sum 16: (2, 14), (3, 13), (4, 12), (5, 11). That is 4.
-3. $\dfrac{4}{20} = 0.20$.
+### The idea
+Good pairs ÷ all pairs.
 
-**Quick way:** whatever number comes from A, exactly one of the five numbers of B fits: $\dfrac{1}{5}$.
+### This question
+2+14, 3+13, 4+12, 5+11: 4 of 20. Option **(A)**.
 
-**Answer: (A) 0.20.**
+### Why not the others
+- **(B) 0.25** the great trap: 1 of 4.
+- **(C)**, **(D)** no.
+
+```remember
+**Every number of A finds one partner among 5: ⅕.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2015-s1-q5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Given Set A = {2, 3, 4, 5} and Set B = {11, 12, 13, 14, 15}, two numbers are randomly selected, one from each set. What is the probability that the sum of...'), stem_md = 'Given Set A = {2, 3, 4, 5} and Set B = {11, 12, 13, 14, 15}, two numbers are randomly selected, one from each set. What is the probability that the sum of the two numbers equals 16?
-', solution_md = '**Idea used:** probability = good pairs ÷ all pairs.
+', solution_md = '**Answer: (A) 0.20.**
 
-1. All pairs: $4 \times 5 = 20$.
-2. Pairs with sum 16: (2, 14), (3, 13), (4, 12), (5, 11). That is 4.
-3. $\dfrac{4}{20} = 0.20$.
+### The idea
+Good pairs ÷ all pairs.
 
-**Quick way:** whatever number comes from A, exactly one of the five numbers of B fits: $\dfrac{1}{5}$.
+### This question
+2+14, 3+13, 4+12, 5+11: 4 of 20. Option **(A)**.
 
-**Answer: (A) 0.20.**
+### Why not the others
+- **(B) 0.25** the great trap: 1 of 4.
+- **(C)**, **(D)** no.
+
+```remember
+**Every number of A finds one partner among 5: ⅕.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q5', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -78806,16 +78890,22 @@ exactly two. Following relations are drawn in m, p, c:
 (II) p + m + c = 13/20
 
 (III) (p) × (m) × (c) = 1/10
-', '**Idea used:** split "at least" into "exactly one", "exactly two" and "all three". The average number of subjects passed is $m + p + c$.
+', '**Answer: (D) Relations I and III are true.**
 
-1. All three: $0.50 - 0.40 = 0.10$. So $mpc = \dfrac{1}{10}$ (taking the subjects as independent). (III) is true.
-2. Exactly two: 0.40.
-3. Exactly one: $0.75 - 0.50 = 0.25$.
-4. $m + p + c = 1 \times 0.25 + 2 \times 0.40 + 3 \times 0.10 = 0.25 + 0.80 + 0.30 = 1.35 = \dfrac{27}{20}$. (I) is true.
+### The idea
+Cut "at least" into "exactly". Then the sum p + m + c is the average number of subjects passed.
 
-**Why step 4 works:** adding $m + p + c$ counts a student who passes in 2 subjects twice, and in 3 subjects three times.
+### This question, step by step
+1. All three: $0.5-0.4 = 0.1$ (III ✓). Exactly one: 0.25
+2. $1\cdot0.25+2\cdot0.4+3\cdot0.1 = 1.35 = \dfrac{27}{20}$ (I ✓). Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(A)** forgets III. The great trap.
+- **(B)**, **(C)** II wrong.
+
+```remember
+**Sum of chances = expected number.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2015-s1-q9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The probabilities that a student passes in Mathematics, Physics and Chemistry are m, p, and c respectively. Of these subjects, the student has 75% chance of...'), stem_md = 'The probabilities that a student passes in Mathematics, Physics and Chemistry are m, p, and c respectively. Of these subjects, the student has 75% chance of passing in at least one, a 50% chance of passing in at least two and a 40% chance of passing in
@@ -78826,16 +78916,22 @@ exactly two. Following relations are drawn in m, p, c:
 (II) p + m + c = 13/20
 
 (III) (p) × (m) × (c) = 1/10
-', solution_md = '**Idea used:** split "at least" into "exactly one", "exactly two" and "all three". The average number of subjects passed is $m + p + c$.
+', solution_md = '**Answer: (D) Relations I and III are true.**
 
-1. All three: $0.50 - 0.40 = 0.10$. So $mpc = \dfrac{1}{10}$ (taking the subjects as independent). (III) is true.
-2. Exactly two: 0.40.
-3. Exactly one: $0.75 - 0.50 = 0.25$.
-4. $m + p + c = 1 \times 0.25 + 2 \times 0.40 + 3 \times 0.10 = 0.25 + 0.80 + 0.30 = 1.35 = \dfrac{27}{20}$. (I) is true.
+### The idea
+Cut "at least" into "exactly". Then the sum p + m + c is the average number of subjects passed.
 
-**Why step 4 works:** adding $m + p + c$ counts a student who passes in 2 subjects twice, and in 3 subjects three times.
+### This question, step by step
+1. All three: $0.5-0.4 = 0.1$ (III ✓). Exactly one: 0.25
+2. $1\cdot0.25+2\cdot0.4+3\cdot0.1 = 1.35 = \dfrac{27}{20}$ (I ✓). Option **(D)**.
 
-**Answer: (D).**
+### Why not the others
+- **(A)** forgets III. The great trap.
+- **(B)**, **(C)** II wrong.
+
+```remember
+**Sum of chances = expected number.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q9', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -81154,25 +81250,39 @@ Statements:
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Consider a function $f(x) = 1 - |x|$ on $-1 \le x \le 1$. The value of $x$ at which the function attains a maximum, and the maximum value of the function are:', 'Consider a function $f(x) = 1 - |x|$ on $-1 \le x \le 1$. The value of $x$ at which the function attains a maximum, and the maximum value of the function are:
-', '**Idea used:** $|x|$ is never negative. So $1 - |x|$ is largest when $|x|$ is smallest.
+', '**Answer: (C) 0, 1.**
 
-1. The smallest $|x|$ is 0, at $x = 0$.
-2. Then $f = 1 - 0 = 1$.
+### The idea
+A roof: highest where least is taken away.
 
-**Remember:** the derivative does not exist at $x = 0$ (a sharp corner), so do not look for the maximum with $f''(x) = 0$ here.
+### This question
+$|x| = 0$: value 1. Option **(C)**.
 
-**Answer: (C) 0, 1.**
+### Why not the others
+- **(B)** place and value swapped. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**At a sharp top there is no slope; think, do not differentiate.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2015-s2-q5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider a function $f(x) = 1 - |x|$ on $-1 \le x \le 1$. The value of $x$ at which the function attains a maximum, and the maximum value of the function are:'), stem_md = 'Consider a function $f(x) = 1 - |x|$ on $-1 \le x \le 1$. The value of $x$ at which the function attains a maximum, and the maximum value of the function are:
-', solution_md = '**Idea used:** $|x|$ is never negative. So $1 - |x|$ is largest when $|x|$ is smallest.
+', solution_md = '**Answer: (C) 0, 1.**
 
-1. The smallest $|x|$ is 0, at $x = 0$.
-2. Then $f = 1 - 0 = 1$.
+### The idea
+A roof: highest where least is taken away.
 
-**Remember:** the derivative does not exist at $x = 0$ (a sharp corner), so do not look for the maximum with $f''(x) = 0$ here.
+### This question
+$|x| = 0$: value 1. Option **(C)**.
 
-**Answer: (C) 0, 1.**
+### Why not the others
+- **(B)** place and value swapped. The great trap.
+- **(A)**, **(D)** no.
+
+```remember
+**At a sharp top there is no slope; think, do not differentiate.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q5', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -83271,16 +83381,21 @@ $$\frac{x_{k+1} - x_k}{h} = y_k$$
 $$\frac{y_{k+1} - y_k}{h} = -x_k$$
 
 For this discrete-time system, which one of the following statements is TRUE?
-', '**Idea used:** a discrete system is stable if all eigenvalues are inside the unit circle ($|\lambda| < 1$).
+', '**Answer: (A) The system is not stable for $h > 0$.**
 
-1. $x_{k+1} = x_k + hy_k$ and $y_{k+1} = -hx_k + y_k$. Matrix: $\begin{bmatrix} 1 & h \\ -h & 1 \end{bmatrix}$.
-2. Eigenvalues: $(1 - \lambda)^2 + h^2 = 0$, so $\lambda = 1 \pm jh$.
-3. $|\lambda| = \sqrt{1 + h^2}$. This is more than 1 for every $h > 0$.
-4. So the result grows at every step. The system is never stable.
+### The idea
+On a circle Euler always steps along the tangent: a little **outwards**. Each step adds to it.
 
-**In simple numbers:** $x_{k+1}^2 + y_{k+1}^2 = (1 + h^2)(x_k^2 + y_k^2)$. The "energy" grows a little at each step. This is the known weakness of the forward Euler method for an oscillator.
+### This question
+$|\lambda| = \sqrt{1+h^2} > 1$ for every h. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C)** small steps help, but do not heal. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Euler and a free swing: grows for every step size.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2015-s2-q62', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The following discrete-time equations result from the numerical integration of the differential equations of an un-damped simple harmonic oscillator with...'), stem_md = 'The following discrete-time equations result from the numerical integration of the differential equations of an un-damped simple harmonic oscillator with state variables $x$ and $y$. The integration time step is $h$.
@@ -83290,16 +83405,21 @@ $$\frac{x_{k+1} - x_k}{h} = y_k$$
 $$\frac{y_{k+1} - y_k}{h} = -x_k$$
 
 For this discrete-time system, which one of the following statements is TRUE?
-', solution_md = '**Idea used:** a discrete system is stable if all eigenvalues are inside the unit circle ($|\lambda| < 1$).
+', solution_md = '**Answer: (A) The system is not stable for $h > 0$.**
 
-1. $x_{k+1} = x_k + hy_k$ and $y_{k+1} = -hx_k + y_k$. Matrix: $\begin{bmatrix} 1 & h \\ -h & 1 \end{bmatrix}$.
-2. Eigenvalues: $(1 - \lambda)^2 + h^2 = 0$, so $\lambda = 1 \pm jh$.
-3. $|\lambda| = \sqrt{1 + h^2}$. This is more than 1 for every $h > 0$.
-4. So the result grows at every step. The system is never stable.
+### The idea
+On a circle Euler always steps along the tangent: a little **outwards**. Each step adds to it.
 
-**In simple numbers:** $x_{k+1}^2 + y_{k+1}^2 = (1 + h^2)(x_k^2 + y_k^2)$. The "energy" grows a little at each step. This is the known weakness of the forward Euler method for an oscillator.
+### This question
+$|\lambda| = \sqrt{1+h^2} > 1$ for every h. Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(C)** small steps help, but do not heal. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Euler and a free swing: grows for every step size.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q62', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -90031,29 +90151,39 @@ Based on the proposal,
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Shaquille O'' Neal is a 60% career free throw shooter, meaning that he successfully makes 60 free throws out of 100 attempts on average. What is the...', 'Shaquille O'' Neal is a 60% career free throw shooter, meaning that he successfully makes 60 free throws out of 100 attempts on average. What is the probability that he will successfully make exactly 6 free throws in 10 attempts?
-', '**Idea used:** binomial distribution: $P(r) = ^nC_r\,p^r(1 - p)^{n - r}$.
+', '**Answer: (A) 0.2508.**
 
-1. $n = 10$, $r = 6$, $p = 0.6$.
-2. $^{10}C_6 = {}^{10}C_4 = \dfrac{10 \times 9 \times 8 \times 7}{24} = 210$.
-3. $0.6^6 = 0.046656$ and $0.4^4 = 0.0256$.
-4. $P = 210 \times 0.046656 \times 0.0256 = 0.2508$.
+### The idea
+Which 6 of the 10: 210 ways, each equally likely.
 
-**Without a calculator:** $0.6^6 \times 0.4^4 = \dfrac{6^6 \times 4^4}{10^{10}} = \dfrac{46656 \times 256}{10^{10}}$. $46656 \times 256 \approx 1.194 \times 10^7$. Times 210: $2.508 \times 10^9$. So 0.2508.
+### This question
+$210\cdot0.6^6\cdot0.4^4 = 0.2508$. Option **(A)**.
 
-**Answer: (A) 0.2508.**
+### Why not the others
+- **(D) 0.6** the great trap: "60%, so 6 of 10 for sure".
+- **(B)**, **(C)** no.
+
+```remember
+**The likeliest number still has just 25%.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2016-s2-qGA9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Shaquille O'' Neal is a 60% career free throw shooter, meaning that he successfully makes 60 free throws out of 100 attempts on average. What is the...'), stem_md = 'Shaquille O'' Neal is a 60% career free throw shooter, meaning that he successfully makes 60 free throws out of 100 attempts on average. What is the probability that he will successfully make exactly 6 free throws in 10 attempts?
-', solution_md = '**Idea used:** binomial distribution: $P(r) = ^nC_r\,p^r(1 - p)^{n - r}$.
+', solution_md = '**Answer: (A) 0.2508.**
 
-1. $n = 10$, $r = 6$, $p = 0.6$.
-2. $^{10}C_6 = {}^{10}C_4 = \dfrac{10 \times 9 \times 8 \times 7}{24} = 210$.
-3. $0.6^6 = 0.046656$ and $0.4^4 = 0.0256$.
-4. $P = 210 \times 0.046656 \times 0.0256 = 0.2508$.
+### The idea
+Which 6 of the 10: 210 ways, each equally likely.
 
-**Without a calculator:** $0.6^6 \times 0.4^4 = \dfrac{6^6 \times 4^4}{10^{10}} = \dfrac{46656 \times 256}{10^{10}}$. $46656 \times 256 \approx 1.194 \times 10^7$. Times 210: $2.508 \times 10^9$. So 0.2508.
+### This question
+$210\cdot0.6^6\cdot0.4^4 = 0.2508$. Option **(A)**.
 
-**Answer: (A) 0.2508.**
+### Why not the others
+- **(D) 0.6** the great trap: "60%, so 6 of 10 for sure".
+- **(B)**, **(C)** no.
+
+```remember
+**The likeliest number still has just 25%.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-qGA9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-QGA9', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -92248,25 +92378,39 @@ All look at the centre. When you sit at a table and look at the centre, your lef
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The probability that a $k$-digit number does NOT contain the digits 0, 5, or 9 is', 'The probability that a $k$-digit number does NOT contain the digits 0, 5, or 9 is
-', '**Idea used:** every digit is chosen independently from 10 digits.
+', '**Answer: (C) $0.7^k$.**
 
-1. Allowed digits: $10 - 3 = 7$. For one digit: $\dfrac{7}{10} = 0.7$.
-2. For $k$ digits: $0.7^k$.
+### The idea
+7 digits allowed out of 10, each time.
 
-(The paper takes every digit, also the first, as any of 0 to 9.)
+### This question
+Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)** the forbidden ones. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Each place by itself: multiply.** (The first digit is treated like the others.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2017-s1-q60', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The probability that a $k$-digit number does NOT contain the digits 0, 5, or 9 is'), stem_md = 'The probability that a $k$-digit number does NOT contain the digits 0, 5, or 9 is
-', solution_md = '**Idea used:** every digit is chosen independently from 10 digits.
+', solution_md = '**Answer: (C) $0.7^k$.**
 
-1. Allowed digits: $10 - 3 = 7$. For one digit: $\dfrac{7}{10} = 0.7$.
-2. For $k$ digits: $0.7^k$.
+### The idea
+7 digits allowed out of 10, each time.
 
-(The paper takes every digit, also the first, as any of 0 to 9.)
+### This question
+Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)** the forbidden ones. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Each place by itself: multiply.** (The first digit is treated like the others.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '60', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -92423,28 +92567,38 @@ table is
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Arun, Gulab, Neel and Shweta must choose one shirt each from a pile of four shirts coloured red, pink, blue and white respectively. Arun dislikes the colour...', 'Arun, Gulab, Neel and Shweta must choose one shirt each from a pile of four shirts coloured red, pink, blue and white respectively. Arun dislikes the colour red and Shweta dislikes the colour white. Gulab and Neel like all the colours. In how many different ways
 can they choose the shirts so that no one has a shirt with a colour he or she dislikes?
-', '**Idea used:** all ways − bad ways. Do not take away the double bad ways twice.
+', '**Answer: (D) 14.**
 
-1. All ways: $4! = 24$.
-2. Arun has red: $3! = 6$. Shweta has white: $3! = 6$.
-3. Both at the same time: $2! = 2$.
-4. Bad ways: $6 + 6 - 2 = 10$.
-5. Good ways: $24 - 10 = 14$.
+### The idea
+All ways minus the bad ones; what was taken away twice, give back once.
 
-**Answer: (D) 14.**
+### This question
+$24-6-6+2 = 14$. Option **(D)**.
+
+### Why not the others
+12 (without the +2) is the great trap, not listed. **(B)** only one taken away. **(A)**, **(C)** no.
+
+```remember
+**Not A and not B: all − A − B + both.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s1-q64', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Arun, Gulab, Neel and Shweta must choose one shirt each from a pile of four shirts coloured red, pink, blue and white respectively. Arun dislikes the colour...'), stem_md = 'Arun, Gulab, Neel and Shweta must choose one shirt each from a pile of four shirts coloured red, pink, blue and white respectively. Arun dislikes the colour red and Shweta dislikes the colour white. Gulab and Neel like all the colours. In how many different ways
 can they choose the shirts so that no one has a shirt with a colour he or she dislikes?
-', solution_md = '**Idea used:** all ways − bad ways. Do not take away the double bad ways twice.
+', solution_md = '**Answer: (D) 14.**
 
-1. All ways: $4! = 24$.
-2. Arun has red: $3! = 6$. Shweta has white: $3! = 6$.
-3. Both at the same time: $2! = 2$.
-4. Bad ways: $6 + 6 - 2 = 10$.
-5. Good ways: $24 - 10 = 14$.
+### The idea
+All ways minus the bad ones; what was taken away twice, give back once.
 
-**Answer: (D) 14.**
+### This question
+$24-6-6+2 = 14$. Option **(D)**.
+
+### Why not the others
+12 (without the +2) is the great trap, not listed. **(B)** only one taken away. **(A)**, **(C)** no.
+
+```remember
+**Not A and not B: all − A − B + both.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '64', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -94630,23 +94784,37 @@ West = left, East = right. **Join the pieces by the letter that is in both.** Fo
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'There are 3 red socks, 4 green socks and 3 blue socks. You choose 2 socks. The probability that they are of the same colour is', 'There are 3 red socks, 4 green socks and 3 blue socks. You choose 2 socks. The probability that they are of the same colour is
-', '**Idea used:** good pairs ÷ all pairs.
+', '**Answer: (D) 4/15.**
 
-1. All pairs: $^{10}C_2 = 45$.
-2. Same colour: $^3C_2 + ^4C_2 + ^3C_2 = 3 + 6 + 3 = 12$.
-3. $\dfrac{12}{45} = \dfrac{4}{15}$.
+### The idea
+Good pairs ÷ all pairs.
 
-**Answer: (D) 4/15.**
+### This question
+$\dfrac{3+6+3}{45} = \dfrac{4}{15}$. Option **(D)**.
+
+### Why not the others
+- **(A)**, **(B)**, **(C)** miscounted; the great trap: ⁴C₂ is 6, not 4.
+
+```remember
+ⁿC₂ = n(n − 1)/2.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2017-s2-q60', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'There are 3 red socks, 4 green socks and 3 blue socks. You choose 2 socks. The probability that they are of the same colour is'), stem_md = 'There are 3 red socks, 4 green socks and 3 blue socks. You choose 2 socks. The probability that they are of the same colour is
-', solution_md = '**Idea used:** good pairs ÷ all pairs.
+', solution_md = '**Answer: (D) 4/15.**
 
-1. All pairs: $^{10}C_2 = 45$.
-2. Same colour: $^3C_2 + ^4C_2 + ^3C_2 = 3 + 6 + 3 = 12$.
-3. $\dfrac{12}{45} = \dfrac{4}{15}$.
+### The idea
+Good pairs ÷ all pairs.
 
-**Answer: (D) 4/15.**
+### This question
+$\dfrac{3+6+3}{45} = \dfrac{4}{15}$. Option **(D)**.
+
+### Why not the others
+- **(A)**, **(B)**, **(C)** miscounted; the great trap: ⁴C₂ is 6, not 4.
+
+```remember
+ⁿC₂ = n(n − 1)/2.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '60', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -95106,32 +95274,40 @@ P over the line gives the angle. With equal voltages both ends feed the same Q i
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The per-unit power output of a salient-pole generator which is connected to an infinite bus, is given by the expression, $P = 1.4\sin\delta +...', 'The per-unit power output of a salient-pole generator which is connected to an infinite bus, is given by the expression, $P = 1.4\sin\delta + 0.15\sin2\delta$, where δ is the load angle. Newton-Raphson method is used to calculate the value of δ for P = 0.8 pu. If
 the initial guess is 30°, then its value (in degree) at the end of the first iteration is
-', '**Idea used:** $\delta_1 = \delta_0 - \dfrac{f(\delta_0)}{f''(\delta_0)}$. The correction comes out in **radian**.
+', '**Answer: (C) 28.74°.**
 
-1. $f(\delta) = 1.4\sin\delta + 0.15\sin2\delta - 0.8$.
-2. At 30°: $0.7 + 0.1299 - 0.8 = 0.0299$.
-3. $f''(\delta) = 1.4\cos\delta + 0.3\cos2\delta$. At 30°: $1.2124 + 0.15 = 1.3624$.
-4. Correction: $\dfrac{0.0299}{1.3624} = 0.02195$ rad $= 1.26^\circ$.
-5. $\delta_1 = 30 - 1.26 = 28.74^\circ$.
+### The idea
+The step comes out in **radians**. Turn it into degrees.
 
-**Trap:** forgetting the 0.15 in $f''$ or the change from radian to degree.
+### This question
+$f = 0.7+0.13-0.8 = 0.0299$; $f'' = 1.212+0.15 = 1.362$; 0.022 rad = 1.26°. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(B)** a slip in the slope (the factor 2 of 2δ or the cosines). The great trap.
+- **(D)** wrong direction. **(A)** no.
+
+```remember
+**Slope of 0.15 sin 2δ: 0.30 cos 2δ.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2018-q30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The per-unit power output of a salient-pole generator which is connected to an infinite bus, is given by the expression, $P = 1.4\sin\delta +...'), stem_md = 'The per-unit power output of a salient-pole generator which is connected to an infinite bus, is given by the expression, $P = 1.4\sin\delta + 0.15\sin2\delta$, where δ is the load angle. Newton-Raphson method is used to calculate the value of δ for P = 0.8 pu. If
 the initial guess is 30°, then its value (in degree) at the end of the first iteration is
-', solution_md = '**Idea used:** $\delta_1 = \delta_0 - \dfrac{f(\delta_0)}{f''(\delta_0)}$. The correction comes out in **radian**.
+', solution_md = '**Answer: (C) 28.74°.**
 
-1. $f(\delta) = 1.4\sin\delta + 0.15\sin2\delta - 0.8$.
-2. At 30°: $0.7 + 0.1299 - 0.8 = 0.0299$.
-3. $f''(\delta) = 1.4\cos\delta + 0.3\cos2\delta$. At 30°: $1.2124 + 0.15 = 1.3624$.
-4. Correction: $\dfrac{0.0299}{1.3624} = 0.02195$ rad $= 1.26^\circ$.
-5. $\delta_1 = 30 - 1.26 = 28.74^\circ$.
+### The idea
+The step comes out in **radians**. Turn it into degrees.
 
-**Trap:** forgetting the 0.15 in $f''$ or the change from radian to degree.
+### This question
+$f = 0.7+0.13-0.8 = 0.0299$; $f'' = 1.212+0.15 = 1.362$; 0.022 rad = 1.26°. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(B)** a slip in the slope (the factor 2 of 2δ or the cosines). The great trap.
+- **(D)** wrong direction. **(A)** no.
+
+```remember
+**Slope of 0.15 sin 2δ: 0.30 cos 2δ.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-q30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '30', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -95359,15 +95535,21 @@ Endless ladder: behind the first step stands the same $Z$ again. So $Z$ = series
 $$\frac{dx_1(t)}{dt} = x_2(t) - x_1(t), \qquad \frac{dx_2(t)}{dt} = x_1(t) - x_2(t)$$
 
 The initial conditions are such that $x_1(0) < x_2(0) < \infty$. Let $x_{1f} = \lim\limits_{t \to \infty}x_1(t)$ and $x_{2f} = \lim\limits_{t \to \infty}x_2(t)$. Which one of the following is true?
-', '**Idea used:** look at the sum and the difference.
+', '**Answer: (C) $x_{1f} = x_{2f} < \infty$.**
 
-1. Add the equations: $\dfrac{d(x_1 + x_2)}{dt} = 0$. The sum is constant, so nothing goes to infinity.
-2. Subtract: $\dfrac{d(x_1 - x_2)}{dt} = -2(x_1 - x_2)$. The difference dies as $e^{-2t}$.
-3. At the end both are equal: $\dfrac{x_1(0) + x_2(0)}{2}$.
+### The idea
+Two water tanks with a pipe between them: they level out. Nothing is lost.
 
-**Picture:** two equal water tanks joined by a pipe. In the end the levels are equal.
+### This question
+Both end at the mean. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)** the start order stays? No. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Sum constant, difference dies as e^(−2t).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2018-q33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider a system governed by the following equations $$\frac{dx1(t)}{dt} = x2(t) - x1(t), \qquad \frac{dx2(t)}{dt} = x1(t) - x2(t)$$ The initial conditions...'), stem_md = 'Consider a system governed by the following equations
@@ -95375,15 +95557,21 @@ The initial conditions are such that $x_1(0) < x_2(0) < \infty$. Let $x_{1f} = \
 $$\frac{dx_1(t)}{dt} = x_2(t) - x_1(t), \qquad \frac{dx_2(t)}{dt} = x_1(t) - x_2(t)$$
 
 The initial conditions are such that $x_1(0) < x_2(0) < \infty$. Let $x_{1f} = \lim\limits_{t \to \infty}x_1(t)$ and $x_{2f} = \lim\limits_{t \to \infty}x_2(t)$. Which one of the following is true?
-', solution_md = '**Idea used:** look at the sum and the difference.
+', solution_md = '**Answer: (C) $x_{1f} = x_{2f} < \infty$.**
 
-1. Add the equations: $\dfrac{d(x_1 + x_2)}{dt} = 0$. The sum is constant, so nothing goes to infinity.
-2. Subtract: $\dfrac{d(x_1 - x_2)}{dt} = -2(x_1 - x_2)$. The difference dies as $e^{-2t}$.
-3. At the end both are equal: $\dfrac{x_1(0) + x_2(0)}{2}$.
+### The idea
+Two water tanks with a pipe between them: they level out. Nothing is lost.
 
-**Picture:** two equal water tanks joined by a pipe. In the end the levels are equal.
+### This question
+Both end at the mean. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)** the start order stays? No. The great trap.
+- **(B)**, **(D)** no.
+
+```remember
+**Sum constant, difference dies as e^(−2t).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-q33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '33', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -96639,27 +96827,39 @@ $F(a, b) = (a - b)^2$ and $G(a, b) = |a - b|$, where $|x|$ represents the absolu
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'An e-mail password must contain three characters. The password has to contain one numeral from 0 to 9, one upper case and one lower case character from the...', 'An e-mail password must contain three characters. The password has to contain one numeral from 0 to 9, one upper case and one lower case character from the English alphabet. How many distinct passwords are possible?
-', '**Idea used:** first choose the characters, then their order.
+', '**Answer: (C) 40,560.**
 
-1. Choice: $10 \times 26 \times 26 = 6760$.
-2. The three different types can stand in $3! = 6$ orders.
-3. $6760 \times 6 = 40560$.
+### The idea
+Choose the three characters, then place them.
 
-**Trap:** (A) forgets the order.
+### This question
+$10\cdot26\cdot26 = 6760$; · 3! = 40560. Option **(C)**.
 
-**Answer: (C) 40,560.**
+### Why not the others
+- **(A)** forgets the order. The great trap.
+- **(B)** only 2 orders. **(D)** no.
+
+```remember
+**In a password the order counts.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2018-qGA6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An e-mail password must contain three characters. The password has to contain one numeral from 0 to 9, one upper case and one lower case character from the...'), stem_md = 'An e-mail password must contain three characters. The password has to contain one numeral from 0 to 9, one upper case and one lower case character from the English alphabet. How many distinct passwords are possible?
-', solution_md = '**Idea used:** first choose the characters, then their order.
+', solution_md = '**Answer: (C) 40,560.**
 
-1. Choice: $10 \times 26 \times 26 = 6760$.
-2. The three different types can stand in $3! = 6$ orders.
-3. $6760 \times 6 = 40560$.
+### The idea
+Choose the three characters, then place them.
 
-**Trap:** (A) forgets the order.
+### This question
+$10\cdot26\cdot26 = 6760$; · 3! = 40560. Option **(C)**.
 
-**Answer: (C) 40,560.**
+### Why not the others
+- **(A)** forgets the order. The great trap.
+- **(B)** only 2 orders. **(D)** no.
+
+```remember
+**In a password the order counts.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-qGA6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), 'GA6', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -98237,23 +98437,37 @@ Cubes: $11^3 = 1331$, $12^3 = 1728$, **$13^3 = 2197$**, $14^3 = 2744$, $15^3 = 3
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'How many integers are there between 100 and 1000 all of whose digits are even?', 'How many integers are there between 100 and 1000 all of whose digits are even?
-', '**Idea used:** fill the three places one by one.
+', '**Answer: (C) 100.**
 
-1. Hundreds: 2, 4, 6, 8. Not 0. So 4 ways.
-2. Tens: 0, 2, 4, 6, 8: 5 ways. Units: 5 ways.
-3. $4 \times 5 \times 5 = 100$.
+### The idea
+Fill place by place. The first may not be 0.
 
-**Answer: (C) 100.**
+### This question
+$4\cdot5\cdot5 = 100$. Option **(C)**.
+
+### Why not the others
+- 125 (with 0 in front) is the great trap, not listed. **(B)** forgets a 0. **(A)**, **(D)** no.
+
+```remember
+**First place first: it has the restriction.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2019-qGA6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'How many integers are there between 100 and 1000 all of whose digits are even?'), stem_md = 'How many integers are there between 100 and 1000 all of whose digits are even?
-', solution_md = '**Idea used:** fill the three places one by one.
+', solution_md = '**Answer: (C) 100.**
 
-1. Hundreds: 2, 4, 6, 8. Not 0. So 4 ways.
-2. Tens: 0, 2, 4, 6, 8: 5 ways. Units: 5 ways.
-3. $4 \times 5 \times 5 = 100$.
+### The idea
+Fill place by place. The first may not be 0.
 
-**Answer: (C) 100.**
+### This question
+$4\cdot5\cdot5 = 100$. Option **(C)**.
+
+### Why not the others
+- 125 (with 0 in front) is the great trap, not listed. **(B)** forgets a 0. **(A)**, **(D)** no.
+
+```remember
+**First place first: it has the restriction.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-qGA6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), 'GA6', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -99877,23 +100091,39 @@ Do : Undo :: Trust : ______
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'If P, Q, R, S are four individuals, how many teams of size exceeding one can be formed, with Q as a member?', 'If P, Q, R, S are four individuals, how many teams of size exceeding one can be formed, with Q as a member?
-', '**Idea used:** Q is in. For each of the other three: in or out.
+', '**Answer: (C) 7.**
 
-1. $2 \times 2 \times 2 = 8$ choices.
-2. One of them is Q alone (size 1). Not allowed.
-3. $8 - 1 = 7$.
+### The idea
+Q is in. Each of the others: in or out.
 
-**Answer: (C) 7.**
+### This question
+$2^3 = 8$, minus Q alone: 7. Option **(C)**.
+
+### Why not the others
+- **(D) 8** counts Q alone. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**In or out: 2 each.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2020-qGA5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'If P, Q, R, S are four individuals, how many teams of size exceeding one can be formed, with Q as a member?'), stem_md = 'If P, Q, R, S are four individuals, how many teams of size exceeding one can be formed, with Q as a member?
-', solution_md = '**Idea used:** Q is in. For each of the other three: in or out.
+', solution_md = '**Answer: (C) 7.**
 
-1. $2 \times 2 \times 2 = 8$ choices.
-2. One of them is Q alone (size 1). Not allowed.
-3. $8 - 1 = 7$.
+### The idea
+Q is in. Each of the others: in or out.
 
-**Answer: (C) 7.**
+### This question
+$2^3 = 8$, minus Q alone: 7. Option **(C)**.
+
+### Why not the others
+- **(D) 8** counts Q alone. The great trap.
+- **(A)**, **(B)** no.
+
+```remember
+**In or out: 2 each.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-qGA5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), 'GA5', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -100039,29 +100269,39 @@ Groups of letters: count **the group size** and **the gap**, each as its own sma
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'In four-digit integer numbers from 1001 to 9999, the digit group "37" (in the same sequence) appears times.', 'In four-digit integer numbers from 1001 to 9999, the digit group "37" (in the same sequence) appears _____ times.
-', '**Idea used:** count for each place where "37" can stand.
+', '**Answer: (C) 280.**
 
-1. 37xx: $10 \times 10 = 100$.
-2. x37x: the first digit 1 to 9, the last 0 to 9: $9 \times 10 = 90$.
-3. xx37: $9 \times 10 = 90$.
-4. Total: $100 + 90 + 90 = 280$.
+### The idea
+Where can "37" stand? Three places.
 
-**Trap:** 3737 has the group **two times**. The question asks how many times the group appears, so both count. (279 would be the number of integers.)
+### This question
+37xx: 100. x37x: 90. xx37: 90. Together 280. Option **(C)**.
 
-**Answer: (C) 280.**
+### Why not the others
+- **(B) 279** takes away 3737. The great trap: there it appears **twice**, and "times" is asked.
+- **(A)**, **(D)** no.
+
+```remember
+**How many times ≠ how many numbers.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2020-qGA8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In four-digit integer numbers from 1001 to 9999, the digit group "37" (in the same sequence) appears times.'), stem_md = 'In four-digit integer numbers from 1001 to 9999, the digit group "37" (in the same sequence) appears _____ times.
-', solution_md = '**Idea used:** count for each place where "37" can stand.
+', solution_md = '**Answer: (C) 280.**
 
-1. 37xx: $10 \times 10 = 100$.
-2. x37x: the first digit 1 to 9, the last 0 to 9: $9 \times 10 = 90$.
-3. xx37: $9 \times 10 = 90$.
-4. Total: $100 + 90 + 90 = 280$.
+### The idea
+Where can "37" stand? Three places.
 
-**Trap:** 3737 has the group **two times**. The question asks how many times the group appears, so both count. (279 would be the number of integers.)
+### This question
+37xx: 100. x37x: 90. xx37: 90. Together 280. Option **(C)**.
 
-**Answer: (C) 280.**
+### Why not the others
+- **(B) 279** takes away 3737. The great trap: there it appears **twice**, and "times" is asked.
+- **(A)**, **(D)** no.
+
+```remember
+**How many times ≠ how many numbers.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-qGA8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), 'GA8', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -102504,21 +102744,39 @@ Which one of the following statements is the CORRECT inference from the above pa
     VALUES (subj, tid, 'Let X be a continuous random variable denoting the temperature measured. The range of temperature is [0, 100] degree Celsius and let the probability density...', 'Let X be a continuous random variable denoting the temperature measured. The range of temperature is [0, 100] degree Celsius and let the probability density function of X be $f(x) = 0.01$ for $0 \le X \le 100$.
 
 The mean of X is ______
-', '**Idea used:** constant density = uniform distribution. The mean is the middle of the range.
+', '**Answer: (D) 50.0.**
 
-1. $\dfrac{0 + 100}{2} = 50$.
+### The idea
+All equally likely: the mean is the middle.
 
-**Answer: (D) 50.0.**
+### This question
+Option **(D)**.
+
+### Why not the others
+**(A)**, **(B)**, **(C)** the great trap is to calculate with 0.01.
+
+```remember
+**Uniform: (a + b)/2.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2021-qGA8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Let X be a continuous random variable denoting the temperature measured. The range of temperature is [0, 100] degree Celsius and let the probability density...'), stem_md = 'Let X be a continuous random variable denoting the temperature measured. The range of temperature is [0, 100] degree Celsius and let the probability density function of X be $f(x) = 0.01$ for $0 \le X \le 100$.
 
 The mean of X is ______
-', solution_md = '**Idea used:** constant density = uniform distribution. The mean is the middle of the range.
+', solution_md = '**Answer: (D) 50.0.**
 
-1. $\dfrac{0 + 100}{2} = 50$.
+### The idea
+All equally likely: the mean is the middle.
 
-**Answer: (D) 50.0.**
+### This question
+Option **(D)**.
+
+### Why not the others
+**(A)**, **(B)**, **(C)** the great trap is to calculate with 0.01.
+
+```remember
+**Uniform: (a + b)/2.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-qGA8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), 'GA8', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -104347,12 +104605,21 @@ Which one of the following is the CORRECT logical inference based on the informa
 The two dice are thrown once independently at random.
 
 What is the probability that the outcomes on the dice were composed only of any combination of the following possible outcomes: Q, U and V?
-', '**Idea used:** each dice must show one of the three letters. The dice are independent: multiply.
+', '**Answer: (A) $\frac{1}{4}$.**
 
-1. One dice: $\dfrac{3}{6} = \dfrac{1}{2}$.
-2. Both: $\dfrac{1}{2} \times \dfrac{1}{2} = \dfrac{1}{4}$.
+### The idea
+Each die shows one of the three letters: half.
 
-**Answer: (A).**
+### This question
+$\tfrac12\cdot\tfrac12$. Option **(A)**.
+
+### Why not the others
+- **(B)** the opposite. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**9 good of 36.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2022-q7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'There are two identical dice with a single letter on each of the faces. The following six letters: Q, R, S, T, U, and V, one on each of the faces. Any of...'), stem_md = 'There are two identical dice with a single letter on each of the faces. The following six letters: Q, R, S, T, U, and V, one on each of the faces. Any of the six outcomes are equally likely.
@@ -104360,12 +104627,21 @@ What is the probability that the outcomes on the dice were composed only of any 
 The two dice are thrown once independently at random.
 
 What is the probability that the outcomes on the dice were composed only of any combination of the following possible outcomes: Q, U and V?
-', solution_md = '**Idea used:** each dice must show one of the three letters. The dice are independent: multiply.
+', solution_md = '**Answer: (A) $\frac{1}{4}$.**
 
-1. One dice: $\dfrac{3}{6} = \dfrac{1}{2}$.
-2. Both: $\dfrac{1}{2} \times \dfrac{1}{2} = \dfrac{1}{4}$.
+### The idea
+Each die shows one of the three letters: half.
 
-**Answer: (A).**
+### This question
+$\tfrac12\cdot\tfrac12$. Option **(A)**.
+
+### Why not the others
+- **(B)** the opposite. The great trap.
+- **(C)**, **(D)** no.
+
+```remember
+**9 good of 36.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '7', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -106719,19 +106995,39 @@ Rafi told Mary that he _______ of watching a film that weekend.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Given a fair six-faced dice where the faces are labelled ''1'', ''2'', ''3'', ''4'', ''5'', and ''6'', what is the probability of getting a ''1'' on the first roll of the...', 'Given a fair six-faced dice where the faces are labelled ''1'', ''2'', ''3'', ''4'', ''5'', and ''6'', what is the probability of getting a ''1'' on the first roll of the dice and a ''4'' on the second roll?
-', '**Idea used:** the two rolls are independent. Multiply.
+', '**Answer: (A) $\frac{1}{36}$.**
 
-1. $\dfrac{1}{6} \times \dfrac{1}{6} = \dfrac{1}{36}$.
+### The idea
+The die has no memory: multiply.
 
-**Answer: (A).**
+### This question
+$\tfrac16\cdot\tfrac16$. Option **(A)**.
+
+### Why not the others
+- **(D) 1/3** added. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**"And": multiply. "Or" (not both): add.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2023-q3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Given a fair six-faced dice where the faces are labelled ''1'', ''2'', ''3'', ''4'', ''5'', and ''6'', what is the probability of getting a ''1'' on the first roll of the...'), stem_md = 'Given a fair six-faced dice where the faces are labelled ''1'', ''2'', ''3'', ''4'', ''5'', and ''6'', what is the probability of getting a ''1'' on the first roll of the dice and a ''4'' on the second roll?
-', solution_md = '**Idea used:** the two rolls are independent. Multiply.
+', solution_md = '**Answer: (A) $\frac{1}{36}$.**
 
-1. $\dfrac{1}{6} \times \dfrac{1}{6} = \dfrac{1}{36}$.
+### The idea
+The die has no memory: multiply.
 
-**Answer: (A).**
+### This question
+$\tfrac16\cdot\tfrac16$. Option **(A)**.
+
+### Why not the others
+- **(D) 1/3** added. The great trap.
+- **(B)**, **(C)** no.
+
+```remember
+**"And": multiply. "Or" (not both): add.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -106920,25 +107216,39 @@ Based only on the information provided above, which one of the following sets of
     VALUES (subj, tid, 'Which one of the following options represents the given graph?', 'Which one of the following options represents the given graph?
 
 ![Curve through the origin: for positive x it rises to a maximum and then falls slowly to 0. For negative x it is the same turned upside down](fig:q-gate2023-q7)
-', '**Idea used:** use the sign and the symmetry of the graph.
+', '**Answer: (B) $f(x) = x2^{-|x|}$.**
 
-1. For negative x the graph is negative. (A) and (C) are never negative: out.
-2. The graph goes to 0 on both sides. For $x \to -\infty$, (D) $x2^{-x}$ goes to $-\infty$: out.
-3. (B) $x2^{-|x|}$ is odd (turned upside down on the left) and goes to 0 on both sides. Fits.
+### The idea
+Look at the left: negative, and it goes back to 0.
 
-**Answer: (B).**
+### This question
+Negative: out with (A), (C). Back to 0: out with (D). Option **(B)**.
+
+### Why not the others
+- **(D)** right half the same; left it runs away. The great trap.
+
+```remember
+**Test the two ends and one point on the left.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2023-q7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Which one of the following options represents the given graph?'), stem_md = 'Which one of the following options represents the given graph?
 
 ![Curve through the origin: for positive x it rises to a maximum and then falls slowly to 0. For negative x it is the same turned upside down](fig:q-gate2023-q7)
-', solution_md = '**Idea used:** use the sign and the symmetry of the graph.
+', solution_md = '**Answer: (B) $f(x) = x2^{-|x|}$.**
 
-1. For negative x the graph is negative. (A) and (C) are never negative: out.
-2. The graph goes to 0 on both sides. For $x \to -\infty$, (D) $x2^{-x}$ goes to $-\infty$: out.
-3. (B) $x2^{-|x|}$ is odd (turned upside down on the left) and goes to 0 on both sides. Fits.
+### The idea
+Look at the left: negative, and it goes back to 0.
 
-**Answer: (B).**
+### This question
+Negative: out with (A), (C). Back to 0: out with (D). Option **(B)**.
+
+### Why not the others
+- **(D)** right half the same; left it runs away. The great trap.
+
+```remember
+**Test the two ends and one point on the left.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '7', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;

@@ -6867,15 +6867,31 @@ $X\oplus0 = X$, $X\oplus1 = \bar X$, $X\oplus X = 0$, $X\oplus\bar X = 1$. With 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The decimal equivalent of the binary number 101101 is', 'The decimal equivalent of the binary number 101101 is
-', '**Idea used:** place values (see *Number systems and codes → Positional number systems*): $32 + 0 + 8 + 4 + 0 + 1 = 45$.
+', '**Answer: (B) 45.**
 
-**Answer: (B).**
+### The idea
+Each place is worth double the one to its right: 32, 16, 8, 4, 2, 1. Add where a 1 stands.
+
+### This question
+$32+8+4+1 = 45$. The great trap: 47 counts one place too many.
+
+```remember
+**Last bit 1: the number is odd.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The decimal equivalent of the binary number 101101 is'), stem_md = 'The decimal equivalent of the binary number 101101 is
-', solution_md = '**Idea used:** place values (see *Number systems and codes → Positional number systems*): $32 + 0 + 8 + 4 + 0 + 1 = 45$.
+', solution_md = '**Answer: (B) 45.**
 
-**Answer: (B).**
+### The idea
+Each place is worth double the one to its right: 32, 16, 8, 4, 2, 1. Add where a 1 stands.
+
+### This question
+$32+8+4+1 = 45$. The great trap: 47 counts one place too many.
+
+```remember
+**Last bit 1: the number is odd.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -6901,43 +6917,35 @@ $X\oplus0 = X$, $X\oplus1 = \bar X$, $X\oplus X = 0$, $X\oplus\bar X = 1$. With 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The 2''s complement of 1010101 is', 'The 2''s complement of 1010101 is
-', '**Idea used:** invert, then add 1 (see *Number systems and codes → Complements and signed numbers*).
+', '**Answer: (D) 0101011.**
 
-```example Working
-:::given $\given{1010101}$
-:::find 2''s complement
-:::step 1''s complement.
-$0101010$
-:::step Add 1.
-$0101011$
-:::answer $\ans{0101011}$
+### The idea
+2''s complement: turn every bit over, then add 1. That gives the minus of the number.
+
+### This question
+0101010, + 1 = 0101011. The great trap is (A): the 1 forgotten.
+
+```remember
+**Quick way: from the right, keep all up to the first 1; turn the rest over.**
 ```
 
-(A) is only the 1''s complement.
-
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q82, word for word.
-
-**Answer: (D).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The 2''s complement of 1010101 is'), stem_md = 'The 2''s complement of 1010101 is
-', solution_md = '**Idea used:** invert, then add 1 (see *Number systems and codes → Complements and signed numbers*).
+', solution_md = '**Answer: (D) 0101011.**
 
-```example Working
-:::given $\given{1010101}$
-:::find 2''s complement
-:::step 1''s complement.
-$0101010$
-:::step Add 1.
-$0101011$
-:::answer $\ans{0101011}$
+### The idea
+2''s complement: turn every bit over, then add 1. That gives the minus of the number.
+
+### This question
+0101010, + 1 = 0101011. The great trap is (A): the 1 forgotten.
+
+```remember
+**Quick way: from the right, keep all up to the first 1; turn the rest over.**
 ```
 
-(A) is only the 1''s complement.
-
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q82, word for word.
-
-**Answer: (D).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -6963,39 +6971,31 @@ $0101011$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The decimal value of the 8-bit 2''s complement number 11111010 is', 'The decimal value of the 8-bit 2''s complement number 11111010 is
-', '**Idea used:** MSB is the sign; take the 2''s complement for the size (see *Number systems and codes → Complements and signed numbers*).
+', '**Answer: (B) −6.**
 
-```example Working
-:::given $\given{11111010}$
-:::find value
-:::step Invert.
-$00000101$
-:::step Add 1.
-$00000110 = 6$
-:::answer $\ans{-6}$
+### The idea
+First bit 1: negative. Turn over and add 1 to see how large.
+
+### This question
+00000101 + 1 = 6: so −6. The great traps: 250 (no sign), −5 (the 1 forgotten).
+
+```remember
+**Or: 250 − 256 = −6.**
 ```
-
-(A) reads it as unsigned; (C) forgets the +1.
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ad1-p-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The decimal value of the 8-bit 2''s complement number 11111010 is'), stem_md = 'The decimal value of the 8-bit 2''s complement number 11111010 is
-', solution_md = '**Idea used:** MSB is the sign; take the 2''s complement for the size (see *Number systems and codes → Complements and signed numbers*).
+', solution_md = '**Answer: (B) −6.**
 
-```example Working
-:::given $\given{11111010}$
-:::find value
-:::step Invert.
-$00000101$
-:::step Add 1.
-$00000110 = 6$
-:::answer $\ans{-6}$
+### The idea
+First bit 1: negative. Turn over and add 1 to see how large.
+
+### This question
+00000101 + 1 = 6: so −6. The great traps: 250 (no sign), −5 (the 1 forgotten).
+
+```remember
+**Or: 250 − 256 = −6.**
 ```
-
-(A) reads it as unsigned; (C) forgets the +1.
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7021,15 +7021,31 @@ $00000110 = 6$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The decimal number 59 in BCD is', 'The decimal number 59 in BCD is
-', '**Idea used:** BCD codes each decimal digit in 4 bits (see *Number systems and codes → Codes*): 5 = 0101, 9 = 1001. (A) is plain binary of 59.
+', '**Answer: (B) 0101 1001.**
 
-**Answer: (B).**
+### The idea
+BCD writes each decimal **digit** by itself in 4 bits. As on a digital clock.
+
+### This question
+5 = 0101, 9 = 1001. The great trap is (A): plain binary of 59.
+
+```remember
+**1010 to 1111 never occur in BCD.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The decimal number 59 in BCD is'), stem_md = 'The decimal number 59 in BCD is
-', solution_md = '**Idea used:** BCD codes each decimal digit in 4 bits (see *Number systems and codes → Codes*): 5 = 0101, 9 = 1001. (A) is plain binary of 59.
+', solution_md = '**Answer: (B) 0101 1001.**
 
-**Answer: (B).**
+### The idea
+BCD writes each decimal **digit** by itself in 4 bits. As on a digital clock.
+
+### This question
+5 = 0101, 9 = 1001. The great trap is (A): plain binary of 59.
+
+```remember
+**1010 to 1111 never occur in BCD.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7055,15 +7071,31 @@ $00000110 = 6$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The hexadecimal equivalent of the decimal number 255 is', 'The hexadecimal equivalent of the decimal number 255 is
-', '**Idea used:** $255 = 15 \times 16 + 15$ (see *Number systems and codes → Conversions*): F F.
+', '**Answer: (C) FF.**
 
-**Answer: (C).**
+### The idea
+Hex: groups of 4 bits. 255 is eight ones.
+
+### This question
+1111 1111 = FF. The great trap: 100 is 256.
+
+```remember
+**FF = 255: the largest byte.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The hexadecimal equivalent of the decimal number 255 is'), stem_md = 'The hexadecimal equivalent of the decimal number 255 is
-', solution_md = '**Idea used:** $255 = 15 \times 16 + 15$ (see *Number systems and codes → Conversions*): F F.
+', solution_md = '**Answer: (C) FF.**
 
-**Answer: (C).**
+### The idea
+Hex: groups of 4 bits. 255 is eight ones.
+
+### This question
+1111 1111 = FF. The great trap: 100 is 256.
+
+```remember
+**FF = 255: the largest byte.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7089,15 +7121,31 @@ $00000110 = 6$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In Gray code, two successive numbers differ in', 'In Gray code, two successive numbers differ in
-', '**Idea used:** see *Number systems and codes → Codes*.
+', '**Answer: (A) one bit only.**
 
-**Answer: (A).**
+### The idea
+In plain binary, 3 → 4 changes three bits (011 → 100). If they do not flip at the same moment, a wrong number shows for an instant. Gray code changes just one.
+
+### This question
+Option (A). The great trap is (D): it can be any bit, not always the first.
+
+```remember
+**Used for position discs and for the columns of a K-map.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In Gray code, two successive numbers differ in'), stem_md = 'In Gray code, two successive numbers differ in
-', solution_md = '**Idea used:** see *Number systems and codes → Codes*.
+', solution_md = '**Answer: (A) one bit only.**
 
-**Answer: (A).**
+### The idea
+In plain binary, 3 → 4 changes three bits (011 → 100). If they do not flip at the same moment, a wrong number shows for an instant. Gray code changes just one.
+
+### This question
+Option (A). The great trap is (D): it can be any bit, not always the first.
+
+```remember
+**Used for position discs and for the columns of a K-map.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7123,15 +7171,31 @@ $00000110 = 6$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The range of numbers that an 8-bit 2''s complement representation can hold is', 'The range of numbers that an 8-bit 2''s complement representation can hold is
-', '**Idea used:** $-2^{n-1}$ to $2^{n-1} - 1$ (see *Number systems and codes → Complements and signed numbers*). (B) is 1''s complement or sign-magnitude.
+', '**Answer: (C) −128 to +127.**
 
-**Answer: (C).**
+### The idea
+256 patterns. Half start with 1: negative. The zero sits among the positive ones, so there is one plus less.
+
+### This question
+−128 to +127. The great trap is (B): 1''s complement, with two zeros.
+
+```remember
+**−2ⁿ⁻¹ to 2ⁿ⁻¹ − 1.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The range of numbers that an 8-bit 2''s complement representation can hold is'), stem_md = 'The range of numbers that an 8-bit 2''s complement representation can hold is
-', solution_md = '**Idea used:** $-2^{n-1}$ to $2^{n-1} - 1$ (see *Number systems and codes → Complements and signed numbers*). (B) is 1''s complement or sign-magnitude.
+', solution_md = '**Answer: (C) −128 to +127.**
 
-**Answer: (C).**
+### The idea
+256 patterns. Half start with 1: negative. The zero sits among the positive ones, so there is one plus less.
+
+### This question
+−128 to +127. The great trap is (B): 1''s complement, with two zeros.
+
+```remember
+**−2ⁿ⁻¹ to 2ⁿ⁻¹ − 1.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7157,19 +7221,35 @@ $00000110 = 6$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The output of a NOR gate is', 'The output of a NOR gate is
-', '**Idea used:** see *Logic gates → The basic gates*.
+', '**Answer: (C) high if all of its inputs are low.**
+
+### The idea
+OR says "at least one". NOR turns it over: "none at all".
+
+### This question
+Only all low gives high. The great trap is (D): one low is not enough.
+
+```remember
+**NOR: 1 only for all 0. NAND: 0 only for all 1.**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q77, word for word.
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The output of a NOR gate is'), stem_md = 'The output of a NOR gate is
-', solution_md = '**Idea used:** see *Logic gates → The basic gates*.
+', solution_md = '**Answer: (C) high if all of its inputs are low.**
+
+### The idea
+OR says "at least one". NOR turns it over: "none at all".
+
+### This question
+Only all low gives high. The great trap is (D): one low is not enough.
+
+```remember
+**NOR: 1 only for all 0. NAND: 0 only for all 1.**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q77, word for word.
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7195,19 +7275,35 @@ $00000110 = 6$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In exclusive OR gate, when output is zero, the inputs are', 'In exclusive OR gate, when output is zero, the inputs are
-', '**Idea used:** XOR is 0 for equal inputs (see *Logic gates → The basic gates*).
+', '**Answer: (C) 1, 1.**
+
+### The idea
+XOR means "different". Output 0: the inputs are equal.
+
+### This question
+Only (C) has equal inputs. The great trap: (D) with X, which may also be 0.
+
+```remember
+**XOR 0: equal. XOR 1: different.**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q80, word for word.
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In exclusive OR gate, when output is zero, the inputs are'), stem_md = 'In exclusive OR gate, when output is zero, the inputs are
-', solution_md = '**Idea used:** XOR is 0 for equal inputs (see *Logic gates → The basic gates*).
+', solution_md = '**Answer: (C) 1, 1.**
+
+### The idea
+XOR means "different". Output 0: the inputs are equal.
+
+### This question
+Only (C) has equal inputs. The great trap: (D) with X, which may also be 0.
+
+```remember
+**XOR 0: equal. XOR 1: different.**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q80, word for word.
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7233,19 +7329,35 @@ $00000110 = 6$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Consider the truth table: inputs 00 → output 0, 10 → 1, 01 → 1, 11 → 0. The logic gate represented by the truth table is', 'Consider the truth table: inputs 00 → output 0, 10 → 1, 01 → 1, 11 → 0. The logic gate represented by the truth table is
-', '**Idea used:** 1 when inputs differ (see *Logic gates → The basic gates*).
+', '**Answer: (D) XOR.**
+
+### The idea
+Look at the last row: 11 gives 0. And 1 whenever the two differ.
+
+### This question
+"Either one, but not both": XOR. The great trap is OR: the same but for the last row.
+
+```remember
+**Compare the row 11 first.**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q83 (truth table given as a figure).
-
-**Answer: (D).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the truth table: inputs 00 → output 0, 10 → 1, 01 → 1, 11 → 0. The logic gate represented by the truth table is'), stem_md = 'Consider the truth table: inputs 00 → output 0, 10 → 1, 01 → 1, 11 → 0. The logic gate represented by the truth table is
-', solution_md = '**Idea used:** 1 when inputs differ (see *Logic gates → The basic gates*).
+', solution_md = '**Answer: (D) XOR.**
+
+### The idea
+Look at the last row: 11 gives 0. And 1 whenever the two differ.
+
+### This question
+"Either one, but not both": XOR. The great trap is OR: the same but for the last row.
+
+```remember
+**Compare the row 11 first.**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q83 (truth table given as a figure).
-
-**Answer: (D).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7271,15 +7383,31 @@ $00000110 = 6$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'To make a NOT gate from a two-input NAND gate,', 'To make a NOT gate from a two-input NAND gate,
-', '**Idea used:** $\overline{AA} = \bar A$ (see *Logic gates → Universal gates*). Tying one input to logic 1 also works; tying it to 0 (B) gives a constant 1.
+', '**Answer: (A) connect both inputs together.**
 
-**Answer: (A).**
+### The idea
+NAND of A with itself: not (A and A) = not A.
+
+### This question
+Option (A). The great trap is (B): one input at 0 holds the output at 1 for ever.
+
+```remember
+**NAND, second input at 1: works as well.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'To make a NOT gate from a two-input NAND gate,'), stem_md = 'To make a NOT gate from a two-input NAND gate,
-', solution_md = '**Idea used:** $\overline{AA} = \bar A$ (see *Logic gates → Universal gates*). Tying one input to logic 1 also works; tying it to 0 (B) gives a constant 1.
+', solution_md = '**Answer: (A) connect both inputs together.**
 
-**Answer: (A).**
+### The idea
+NAND of A with itself: not (A and A) = not A.
+
+### This question
+Option (A). The great trap is (B): one input at 0 holds the output at 1 for ever.
+
+```remember
+**NAND, second input at 1: works as well.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7305,15 +7433,31 @@ $00000110 = 6$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The minimum number of two-input NAND gates needed to make a two-input OR gate is', 'The minimum number of two-input NAND gates needed to make a two-input OR gate is
-', '**Idea used:** invert each input, then NAND: $\overline{\bar A\bar B} = A + B$ (see *Logic gates → Universal gates*). Two NANDs as inverters + one NAND = 3.
+', '**Answer: (C) 3.**
 
-**Answer: (C).**
+### The idea
+De Morgan: A or B = not (not A and not B). So turn both over, then NAND.
+
+### This question
+Two inverters and one NAND: 3. The great trap is 2: that makes an AND.
+
+```remember
+**From NAND: NOT 1, AND 2, OR 3, XOR 4.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ad1-p-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The minimum number of two-input NAND gates needed to make a two-input OR gate is'), stem_md = 'The minimum number of two-input NAND gates needed to make a two-input OR gate is
-', solution_md = '**Idea used:** invert each input, then NAND: $\overline{\bar A\bar B} = A + B$ (see *Logic gates → Universal gates*). Two NANDs as inverters + one NAND = 3.
+', solution_md = '**Answer: (C) 3.**
 
-**Answer: (C).**
+### The idea
+De Morgan: A or B = not (not A and not B). So turn both over, then NAND.
+
+### This question
+Two inverters and one NAND: 3. The great trap is 2: that makes an AND.
+
+```remember
+**From NAND: NOT 1, AND 2, OR 3, XOR 4.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7339,15 +7483,31 @@ $00000110 = 6$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A three-input XOR gate gives an output 1 when', 'A three-input XOR gate gives an output 1 when
-', '**Idea used:** XOR of many inputs = odd parity (see *Logic gates → XOR: parity and special properties*). All three 1 is also odd, so (A) is a special case only.
+', '**Answer: (B) an odd number of inputs are 1.**
 
-**Answer: (B).**
+### The idea
+Each 1 turns the output over once. After an odd number of turns it stands at 1.
+
+### This question
+1 or 3 ones. The great trap is (A): true, but only one of the cases.
+
+```remember
+**XOR chain = parity checker.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A three-input XOR gate gives an output 1 when'), stem_md = 'A three-input XOR gate gives an output 1 when
-', solution_md = '**Idea used:** XOR of many inputs = odd parity (see *Logic gates → XOR: parity and special properties*). All three 1 is also odd, so (A) is a special case only.
+', solution_md = '**Answer: (B) an odd number of inputs are 1.**
 
-**Answer: (B).**
+### The idea
+Each 1 turns the output over once. After an odd number of turns it stands at 1.
+
+### This question
+1 or 3 ones. The great trap is (A): true, but only one of the cases.
+
+```remember
+**XOR chain = parity checker.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7373,19 +7533,35 @@ $00000110 = 6$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'In Boolean algebra, $(A \cdot \bar A) + A = $ ?', 'In Boolean algebra, $(A \cdot \bar A) + A = $ ?
-', '**Idea used:** $A\bar A = 0$, $0 + A = A$ (see *Boolean algebra → Laws of Boolean algebra*).
+', '**Answer: (C) A.**
+
+### The idea
+A and not A at the same time: never. So 0.
+
+### This question
+$0+A = A$. The great trap is (B): that would be $\bar A+A$.
+
+```remember
+**A·Ā = 0, A + Ā = 1.**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q81, word for word.
-
-**Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In Boolean algebra, $(A \cdot \bar A) + A = $ ?'), stem_md = 'In Boolean algebra, $(A \cdot \bar A) + A = $ ?
-', solution_md = '**Idea used:** $A\bar A = 0$, $0 + A = A$ (see *Boolean algebra → Laws of Boolean algebra*).
+', solution_md = '**Answer: (C) A.**
+
+### The idea
+A and not A at the same time: never. So 0.
+
+### This question
+$0+A = A$. The great trap is (B): that would be $\bar A+A$.
+
+```remember
+**A·Ā = 0, A + Ā = 1.**
+```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q81, word for word.
-
-**Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7411,15 +7587,31 @@ $00000110 = 6$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The expression $A + \bar AB$ simplifies to', 'The expression $A + \bar AB$ simplifies to
-', '**Idea used:** redundant literal rule (see *Boolean algebra → Laws of Boolean algebra*). Check $A = 0, B = 1$: $0 + 1 = 1$, and $A + B = 1$. ✓
+', '**Answer: (C) $A + B$.**
 
-**Answer: (C).**
+### The idea
+If A is 1, all is done. If A is 0, then $\bar A$ is 1 anyway and only B matters. So $\bar A$ says nothing new.
+
+### This question
+$A+B$. The great trap is (A): test A = 0, B = 1.
+
+```remember
+$A+\bar AB = A+B$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The expression $A + \bar AB$ simplifies to'), stem_md = 'The expression $A + \bar AB$ simplifies to
-', solution_md = '**Idea used:** redundant literal rule (see *Boolean algebra → Laws of Boolean algebra*). Check $A = 0, B = 1$: $0 + 1 = 1$, and $A + B = 1$. ✓
+', solution_md = '**Answer: (C) $A + B$.**
 
-**Answer: (C).**
+### The idea
+If A is 1, all is done. If A is 0, then $\bar A$ is 1 anyway and only B matters. So $\bar A$ says nothing new.
+
+### This question
+$A+B$. The great trap is (A): test A = 0, B = 1.
+
+```remember
+$A+\bar AB = A+B$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7445,15 +7637,31 @@ $00000110 = 6$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'By De Morgan''s theorem, $\overline{A + B + C}$ equals', 'By De Morgan''s theorem, $\overline{A + B + C}$ equals
-', '**Idea used:** break the bar and change OR to AND (see *Boolean algebra → Laws of Boolean algebra*).
+', '**Answer: (B) $\bar A\,\bar B\,\bar C$.**
 
-**Answer: (B).**
+### The idea
+"Not one of them" = "A not, and B not, and C not".
+
+### This question
+Break the bar, turn + into ·. The great trap is (A): the sign left as it was.
+
+```remember
+**Break the line, change the sign.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'By De Morgan''s theorem, $\overline{A + B + C}$ equals'), stem_md = 'By De Morgan''s theorem, $\overline{A + B + C}$ equals
-', solution_md = '**Idea used:** break the bar and change OR to AND (see *Boolean algebra → Laws of Boolean algebra*).
+', solution_md = '**Answer: (B) $\bar A\,\bar B\,\bar C$.**
 
-**Answer: (B).**
+### The idea
+"Not one of them" = "A not, and B not, and C not".
+
+### This question
+Break the bar, turn + into ·. The great trap is (A): the sign left as it was.
+
+```remember
+**Break the line, change the sign.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7479,15 +7687,31 @@ $00000110 = 6$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The minterm $m6$ of a three-variable function $F(A, B, C)$, with A as MSB, is', 'The minterm $m_6$ of a three-variable function $F(A, B, C)$, with A as MSB, is
-', '**Idea used:** 6 = 110; a 0 bit gets a bar (see *Boolean algebra → Canonical forms: minterms and maxterms*). (C) is the maxterm $M_6$.
+', '**Answer: (A) $AB\bar C$.**
 
-**Answer: (A).**
+### The idea
+A minterm is 1 in just one row. Write the row: 6 = 110.
+
+### This question
+1 → letter, 0 → with bar: $AB\bar C$. The great trap is (C): the maxterm.
+
+```remember
+**Minterm: 0 gets the bar. Maxterm: 1 gets the bar.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ad1-p-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The minterm $m6$ of a three-variable function $F(A, B, C)$, with A as MSB, is'), stem_md = 'The minterm $m_6$ of a three-variable function $F(A, B, C)$, with A as MSB, is
-', solution_md = '**Idea used:** 6 = 110; a 0 bit gets a bar (see *Boolean algebra → Canonical forms: minterms and maxterms*). (C) is the maxterm $M_6$.
+', solution_md = '**Answer: (A) $AB\bar C$.**
 
-**Answer: (A).**
+### The idea
+A minterm is 1 in just one row. Write the row: 6 = 110.
+
+### This question
+1 → letter, 0 → with bar: $AB\bar C$. The great trap is (C): the maxterm.
+
+```remember
+**Minterm: 0 gets the bar. Maxterm: 1 gets the bar.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7513,15 +7737,31 @@ $00000110 = 6$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A three-variable function is $F = \sum m(0, 2, 5, 7)$. The same function as a product of maxterms is', 'A three-variable function is $F = \sum m(0, 2, 5, 7)$. The same function as a product of maxterms is
-', '**Idea used:** maxterms list the rows where F is 0 (see *Boolean algebra → Canonical forms: minterms and maxterms*). Missing from 0–7: 1, 3, 4, 6.
+', '**Answer: (B) $\prod M(1, 3, 4, 6)$.**
 
-**Answer: (B).**
+### The idea
+Σm lists the ones, ΠM the zeros. Together they are all rows.
+
+### This question
+Missing: 1, 3, 4, 6. The great trap is (A): the same list copied.
+
+```remember
+**Same function: the other numbers.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ad1-p-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A three-variable function is $F = \sum m(0, 2, 5, 7)$. The same function as a product of maxterms is'), stem_md = 'A three-variable function is $F = \sum m(0, 2, 5, 7)$. The same function as a product of maxterms is
-', solution_md = '**Idea used:** maxterms list the rows where F is 0 (see *Boolean algebra → Canonical forms: minterms and maxterms*). Missing from 0–7: 1, 3, 4, 6.
+', solution_md = '**Answer: (B) $\prod M(1, 3, 4, 6)$.**
 
-**Answer: (B).**
+### The idea
+Σm lists the ones, ΠM the zeros. Together they are all rows.
+
+### This question
+Missing: 1, 3, 4, 6. The great trap is (A): the same list copied.
+
+```remember
+**Same function: the other numbers.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7547,15 +7787,31 @@ $00000110 = 6$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The columns of a 4-variable Karnaugh map are labelled in the order', 'The columns of a 4-variable Karnaugh map are labelled in the order
-', '**Idea used:** Gray-code order so that neighbours differ in one bit (see *Karnaugh maps → The Karnaugh map*).
+', '**Answer: (B) 00, 01, 11, 10.**
 
-**Answer: (B).**
+### The idea
+Neighbours in the map must differ in only **one** bit. Only then can they be joined.
+
+### This question
+01 → 11 → 10. The great trap is (A): counting on from 01 to 10 changes two.
+
+```remember
+**Gray order. The last is a neighbour of the first, too.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The columns of a 4-variable Karnaugh map are labelled in the order'), stem_md = 'The columns of a 4-variable Karnaugh map are labelled in the order
-', solution_md = '**Idea used:** Gray-code order so that neighbours differ in one bit (see *Karnaugh maps → The Karnaugh map*).
+', solution_md = '**Answer: (B) 00, 01, 11, 10.**
 
-**Answer: (B).**
+### The idea
+Neighbours in the map must differ in only **one** bit. Only then can they be joined.
+
+### This question
+01 → 11 → 10. The great trap is (A): counting on from 01 to 10 changes two.
+
+```remember
+**Gray order. The last is a neighbour of the first, too.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7581,15 +7837,31 @@ $00000110 = 6$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The minimal SOP of $F(A, B, C) = \sum m(1, 3, 5, 7)$ is', 'The minimal SOP of $F(A, B, C) = \sum m(1, 3, 5, 7)$ is
-', '**Idea used:** 1, 3, 5, 7 are all the rows with C = 1: one group of four (see *Karnaugh maps → The Karnaugh map*).
+', '**Answer: (B) C.**
 
-**Answer: (B).**
+### The idea
+1, 3, 5, 7: the odd numbers: the last bit is 1. Nothing else matters.
+
+### This question
+C. The great trap is (A): 4 to 7 would be A.
+
+```remember
+**First bit: weight 4. Last bit: odd or even.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ad1-p-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The minimal SOP of $F(A, B, C) = \sum m(1, 3, 5, 7)$ is'), stem_md = 'The minimal SOP of $F(A, B, C) = \sum m(1, 3, 5, 7)$ is
-', solution_md = '**Idea used:** 1, 3, 5, 7 are all the rows with C = 1: one group of four (see *Karnaugh maps → The Karnaugh map*).
+', solution_md = '**Answer: (B) C.**
 
-**Answer: (B).**
+### The idea
+1, 3, 5, 7: the odd numbers: the last bit is 1. Nothing else matters.
+
+### This question
+C. The great trap is (A): 4 to 7 would be A.
+
+```remember
+**First bit: weight 4. Last bit: odd or even.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7615,31 +7887,31 @@ $00000110 = 6$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'In a 4-variable K-map the four corner cells ($m0, m2, m8, m{10}$) are 1 and all others 0. The function is', 'In a 4-variable K-map the four corner cells ($m_0, m_2, m_8, m_{10}$) are 1 and all others 0. The function is
-', '**Idea used:** the four corners are neighbours and form one group (see *Karnaugh maps → The Karnaugh map*).
+', '**Answer: (A) $\bar B\bar D$.**
 
-```example Working
-:::given corners 0000, 0010, 1000, 1010
-:::find the group''s term
-:::step Bits that stay the same: B = 0 and D = 0.
-$\bar B\bar D$
-:::answer $\ans{F = \bar B\bar D}$
+### The idea
+The map is rolled up: left touches right, top touches bottom. So the four corners meet.
+
+### This question
+0000, 0010, 1000, 1010: B = 0 and D = 0 always. The great trap: leaving them as four single cells.
+
+```remember
+**What stays the same in the group, remains.**
 ```
-
-**Answer: (A).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ad1-p-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a 4-variable K-map the four corner cells ($m0, m2, m8, m{10}$) are 1 and all others 0. The function is'), stem_md = 'In a 4-variable K-map the four corner cells ($m_0, m_2, m_8, m_{10}$) are 1 and all others 0. The function is
-', solution_md = '**Idea used:** the four corners are neighbours and form one group (see *Karnaugh maps → The Karnaugh map*).
+', solution_md = '**Answer: (A) $\bar B\bar D$.**
 
-```example Working
-:::given corners 0000, 0010, 1000, 1010
-:::find the group''s term
-:::step Bits that stay the same: B = 0 and D = 0.
-$\bar B\bar D$
-:::answer $\ans{F = \bar B\bar D}$
+### The idea
+The map is rolled up: left touches right, top touches bottom. So the four corners meet.
+
+### This question
+0000, 0010, 1000, 1010: B = 0 and D = 0 always. The great trap: leaving them as four single cells.
+
+```remember
+**What stays the same in the group, remains.**
 ```
-
-**Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7665,15 +7937,31 @@ $\bar B\bar D$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In K-map simplification, don''t-care cells are', 'In K-map simplification, don''t-care cells are
-', '**Idea used:** see *Karnaugh maps → The Karnaugh map*.
+', '**Answer: (C) taken as 1 only if they help make a larger group.**
 
-**Answer: (C).**
+### The idea
+Such an input never comes. So we may choose: whatever makes the circuit smaller.
+
+### This question
+Option (C). The great trap is (A): always taking them brings extra terms.
+
+```remember
+**Joker cards: use them only when they help.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In K-map simplification, don''t-care cells are'), stem_md = 'In K-map simplification, don''t-care cells are
-', solution_md = '**Idea used:** see *Karnaugh maps → The Karnaugh map*.
+', solution_md = '**Answer: (C) taken as 1 only if they help make a larger group.**
 
-**Answer: (C).**
+### The idea
+Such an input never comes. So we may choose: whatever makes the circuit smaller.
+
+### This question
+Option (C). The great trap is (A): always taking them brings extra terms.
+
+```remember
+**Joker cards: use them only when they help.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7699,15 +7987,31 @@ $\bar B\bar D$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The octal equivalent of the binary number 110101 is', 'The octal equivalent of the binary number 110101 is
-', '**Idea used:** groups of 3 from the right: 110 101 = 6 5 (see *Number systems and codes → Conversions*). (B) is its decimal value.
+', '**Answer: (A) 65.**
 
-**Answer: (A).**
+### The idea
+One octal digit = 3 bits. Group from the right.
+
+### This question
+110 = 6, 101 = 5. The great trap is (B) 53: the decimal value.
+
+```remember
+**3 bits octal, 4 bits hex.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The octal equivalent of the binary number 110101 is'), stem_md = 'The octal equivalent of the binary number 110101 is
-', solution_md = '**Idea used:** groups of 3 from the right: 110 101 = 6 5 (see *Number systems and codes → Conversions*). (B) is its decimal value.
+', solution_md = '**Answer: (A) 65.**
 
-**Answer: (A).**
+### The idea
+One octal digit = 3 bits. Group from the right.
+
+### This question
+110 = 6, 101 = 5. The great trap is (B) 53: the decimal value.
+
+```remember
+**3 bits octal, 4 bits hex.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7733,39 +8037,31 @@ $\bar B\bar D$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The binary equivalent of the decimal fraction 0.625 is', 'The binary equivalent of the decimal fraction 0.625 is
-', '**Idea used:** multiply by 2, take the integer parts top to bottom (see *Number systems and codes → Conversions*).
+', '**Answer: (B) 0.101.**
 
-```example Working
-:::given $\given{0.625}$
-:::find binary
-:::step $0.625 \times 2 = 1.25$.
-bit 1
-:::step $0.25 \times 2 = 0.5$.
-bit 0
-:::step $0.5 \times 2 = 1.0$.
-bit 1
-:::answer $\ans{0.101_2}$
+### The idea
+After the point the places are worth ½, ¼, ⅛.
+
+### This question
+$0.625 = 0.5+0.125$: 1, 0, 1. The great trap is (C): 0.75.
+
+```remember
+**Times 2 again and again: the whole parts are the bits.**
 ```
-
-**Answer: (B).**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ad1-p-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The binary equivalent of the decimal fraction 0.625 is'), stem_md = 'The binary equivalent of the decimal fraction 0.625 is
-', solution_md = '**Idea used:** multiply by 2, take the integer parts top to bottom (see *Number systems and codes → Conversions*).
+', solution_md = '**Answer: (B) 0.101.**
 
-```example Working
-:::given $\given{0.625}$
-:::find binary
-:::step $0.625 \times 2 = 1.25$.
-bit 1
-:::step $0.25 \times 2 = 0.5$.
-bit 0
-:::step $0.5 \times 2 = 1.0$.
-bit 1
-:::answer $\ans{0.101_2}$
+### The idea
+After the point the places are worth ½, ¼, ⅛.
+
+### This question
+$0.625 = 0.5+0.125$: 1, 0, 1. The great trap is (C): 0.75.
+
+```remember
+**Times 2 again and again: the whole parts are the bits.**
 ```
-
-**Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7791,15 +8087,31 @@ bit 1
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A two-level circuit of NOR gates feeding a NOR gate is equivalent to', 'A two-level circuit of NOR gates feeding a NOR gate is equivalent to
-', '**Idea used:** NOR–NOR = OR–AND (see *Logic gates → Universal gates*).
+', '**Answer: (B) OR–AND.**
 
-**Answer: (B).**
+### The idea
+A NOR that is fed by NORs: the bubbles in the middle cancel, and the last gate becomes an AND.
+
+### This question
+First OR, then AND. The great trap is (A): that comes from NAND-NAND.
+
+```remember
+**NAND-NAND = AND-OR (sum of products). NOR-NOR = OR-AND.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A two-level circuit of NOR gates feeding a NOR gate is equivalent to'), stem_md = 'A two-level circuit of NOR gates feeding a NOR gate is equivalent to
-', solution_md = '**Idea used:** NOR–NOR = OR–AND (see *Logic gates → Universal gates*).
+', solution_md = '**Answer: (B) OR–AND.**
 
-**Answer: (B).**
+### The idea
+A NOR that is fed by NORs: the bubbles in the middle cancel, and the last gate becomes an AND.
+
+### This question
+First OR, then AND. The great trap is (A): that comes from NAND-NAND.
+
+```remember
+**NAND-NAND = AND-OR (sum of products). NOR-NOR = OR-AND.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7825,15 +8137,31 @@ bit 1
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '$A \oplus 1$ equals', '$A \oplus 1$ equals
-', '**Idea used:** XOR with 1 inverts (see *Logic gates → XOR: parity and special properties*).
+', '**Answer: (B) $\bar A$.**
 
-**Answer: (B).**
+### The idea
+"Is A different from 1?" Yes if A is 0. So it turns A over.
+
+### This question
+$\bar A$. The great trap is (A): that is A ⊕ 0.
+
+```remember
+**XOR as a switchable inverter: used in adder-subtractors.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '$A \oplus 1$ equals'), stem_md = '$A \oplus 1$ equals
-', solution_md = '**Idea used:** XOR with 1 inverts (see *Logic gates → XOR: parity and special properties*).
+', solution_md = '**Answer: (B) $\bar A$.**
 
-**Answer: (B).**
+### The idea
+"Is A different from 1?" Yes if A is 0. So it turns A over.
+
+### This question
+$\bar A$. The great trap is (A): that is A ⊕ 0.
+
+```remember
+**XOR as a switchable inverter: used in adder-subtractors.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7859,15 +8187,31 @@ bit 1
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The expression $XY + \bar XZ + YZ$ simplifies to', 'The expression $XY + \bar XZ + YZ$ simplifies to
-', '**Idea used:** consensus: YZ is redundant (see *Boolean algebra → Laws of Boolean algebra*).
+', '**Answer: (A) $XY + \bar XZ$.**
 
-**Answer: (A).**
+### The idea
+If Y and Z are both 1: either X is 1 (first term) or 0 (second term). So YZ is always covered.
+
+### This question
+YZ goes. The great trap is (B): dropping the wrong one.
+
+```remember
+**Consensus: the term without the switching letter is not needed.** (But it stops short glitches.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ad1-p-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The expression $XY + \bar XZ + YZ$ simplifies to'), stem_md = 'The expression $XY + \bar XZ + YZ$ simplifies to
-', solution_md = '**Idea used:** consensus: YZ is redundant (see *Boolean algebra → Laws of Boolean algebra*).
+', solution_md = '**Answer: (A) $XY + \bar XZ$.**
 
-**Answer: (A).**
+### The idea
+If Y and Z are both 1: either X is 1 (first term) or 0 (second term). So YZ is always covered.
+
+### This question
+YZ goes. The great trap is (B): dropping the wrong one.
+
+```remember
+**Consensus: the term without the switching letter is not needed.** (But it stops short glitches.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7893,15 +8237,31 @@ bit 1
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The expression $A(A + B)$ simplifies to', 'The expression $A(A + B)$ simplifies to
-', '**Idea used:** absorption (see *Boolean algebra → Laws of Boolean algebra*).
+', '**Answer: (A) A.**
 
-**Answer: (A).**
+### The idea
+A must be 1. Then A + B is 1 anyway.
+
+### This question
+A. The great trap is (C) AB.
+
+```remember
+**A(A + B) = A, A + AB = A: B is swallowed.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The expression $A(A + B)$ simplifies to'), stem_md = 'The expression $A(A + B)$ simplifies to
-', solution_md = '**Idea used:** absorption (see *Boolean algebra → Laws of Boolean algebra*).
+', solution_md = '**Answer: (A) A.**
 
-**Answer: (A).**
+### The idea
+A must be 1. Then A + B is 1 anyway.
+
+### This question
+A. The great trap is (C) AB.
+
+```remember
+**A(A + B) = A, A + AB = A: B is swallowed.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7927,15 +8287,31 @@ bit 1
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The maxterm $M3$ of $F(A, B, C)$, with A as MSB, is', 'The maxterm $M_3$ of $F(A, B, C)$, with A as MSB, is
-', '**Idea used:** 3 = 011; in a maxterm a 1 bit gets a bar (see *Boolean algebra → Canonical forms: minterms and maxterms*). (B) is the minterm $m_3$.
+', '**Answer: (A) $A + \bar B + \bar C$.**
 
-**Answer: (A).**
+### The idea
+A maxterm is **0** in just one row: 3 = 011.
+
+### This question
+0 → letter, 1 → with bar. The great trap is (B): the minterm.
+
+```remember
+**Test: put in 0, 1, 1: 0 + 0 + 0 = 0 ✓.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ad1-p-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The maxterm $M3$ of $F(A, B, C)$, with A as MSB, is'), stem_md = 'The maxterm $M_3$ of $F(A, B, C)$, with A as MSB, is
-', solution_md = '**Idea used:** 3 = 011; in a maxterm a 1 bit gets a bar (see *Boolean algebra → Canonical forms: minterms and maxterms*). (B) is the minterm $m_3$.
+', solution_md = '**Answer: (A) $A + \bar B + \bar C$.**
 
-**Answer: (A).**
+### The idea
+A maxterm is **0** in just one row: 3 = 011.
+
+### This question
+0 → letter, 1 → with bar. The great trap is (B): the minterm.
+
+```remember
+**Test: put in 0, 1, 1: 0 + 0 + 0 = 0 ✓.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7961,15 +8337,31 @@ bit 1
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A group of 4 adjacent 1s in a 4-variable K-map gives a product term with how many literals?', 'A group of 4 adjacent 1s in a 4-variable K-map gives a product term with how many literals?
-', '**Idea used:** a group of $2^k$ cells removes $k$ variables (see *Karnaugh maps → The Karnaugh map*): $4 - 2 = 2$.
+', '**Answer: (B) 2.**
 
-**Answer: (B).**
+### The idea
+Each doubling of the group throws out one letter.
+
+### This question
+4 cells = 2 doublings: $4-2 = 2$. The great trap is (D): the size of the group.
+
+```remember
+**Bigger group, shorter term.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ad1-p-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A group of 4 adjacent 1s in a 4-variable K-map gives a product term with how many literals?'), stem_md = 'A group of 4 adjacent 1s in a 4-variable K-map gives a product term with how many literals?
-', solution_md = '**Idea used:** a group of $2^k$ cells removes $k$ variables (see *Karnaugh maps → The Karnaugh map*): $4 - 2 = 2$.
+', solution_md = '**Answer: (B) 2.**
 
-**Answer: (B).**
+### The idea
+Each doubling of the group throws out one letter.
+
+### This question
+4 cells = 2 doublings: $4-2 = 2$. The great trap is (D): the size of the group.
+
+```remember
+**Bigger group, shorter term.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -7995,15 +8387,31 @@ bit 1
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The minimal POS of $F(A, B, C) = \prod M(0, 1)$ is', 'The minimal POS of $F(A, B, C) = \prod M(0, 1)$ is
-', '**Idea used:** group the zeros 000 and 001: A = 0, B = 0 fixed; in a POS they appear uncomplemented (see *Karnaugh maps → The Karnaugh map*).
+', '**Answer: (A) $A + B$.**
 
-**Answer: (A).**
+### The idea
+Group the zeros: 000 and 001. A = 0, B = 0 stay; C changes.
+
+### This question
+For a product of sums 0 is written straight: $A+B$. The great trap is (B): bars.
+
+```remember
+**Test: the function is 0 just for A = B = 0 ✓.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ad1-p-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The minimal POS of $F(A, B, C) = \prod M(0, 1)$ is'), stem_md = 'The minimal POS of $F(A, B, C) = \prod M(0, 1)$ is
-', solution_md = '**Idea used:** group the zeros 000 and 001: A = 0, B = 0 fixed; in a POS they appear uncomplemented (see *Karnaugh maps → The Karnaugh map*).
+', solution_md = '**Answer: (A) $A + B$.**
 
-**Answer: (A).**
+### The idea
+Group the zeros: 000 and 001. A = 0, B = 0 stay; C changes.
+
+### This question
+For a product of sums 0 is written straight: $A+B$. The great trap is (B): bars.
+
+```remember
+**Test: the function is 0 just for A = B = 0 ✓.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
