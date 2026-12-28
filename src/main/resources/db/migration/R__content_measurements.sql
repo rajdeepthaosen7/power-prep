@@ -3892,14 +3892,22 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 2. Precision is a measure of the reproducibility of the measurement.
 3. Precision of an instrument can be improved upon by calibration.
 4. Accuracy may be specified in terms of limits of errors.
-', '**Idea used:** accuracy is closeness to the true value; precision is closeness of repeated readings; calibration removes a constant error (see *Measurement basics: accuracy, precision, sensitivity → Static characteristics: the words you must know*).
+', '**Answer: (C) 1, 2 and 4 only.**
 
-- Statement 1: the definition of accuracy. Correct.
-- Statement 2: the definition of precision. Correct.
-- Statement 3: calibration corrects a **constant** offset, which improves **accuracy**. The scatter of repeated readings (precision) stays the same. Wrong.
-- Statement 4: makers state accuracy as limits of error (for example ±1 % of full scale). Correct.
+### The idea
+Think of shooting at a target. **Accurate** = near the middle. **Precise** = all shots close together, wherever. A rifle with a bent sight can be precise and still miss.
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+Calibration = setting the sight right. It brings the group to the middle (accuracy). It does not make the group **smaller** (precision).
+
+### This question
+1 ✓, 2 ✓, 3 ✗, 4 ✓. Option **(C)**.
+
+### Why not the others
+All others hold 3. The great trap: calibration sounds as if it cures everything.
+
+```remember
+**Calibration cures constant (systematic) errors. Scatter (random) is lessened by many readings and the average.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2020-37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following statements are correct? 1. Accuracy is the closeness with which an instrument approaches the true value of the quantity being...'), stem_md = 'Which of the following statements are correct?
@@ -3908,14 +3916,22 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 2. Precision is a measure of the reproducibility of the measurement.
 3. Precision of an instrument can be improved upon by calibration.
 4. Accuracy may be specified in terms of limits of errors.
-', solution_md = '**Idea used:** accuracy is closeness to the true value; precision is closeness of repeated readings; calibration removes a constant error (see *Measurement basics: accuracy, precision, sensitivity → Static characteristics: the words you must know*).
+', solution_md = '**Answer: (C) 1, 2 and 4 only.**
 
-- Statement 1: the definition of accuracy. Correct.
-- Statement 2: the definition of precision. Correct.
-- Statement 3: calibration corrects a **constant** offset, which improves **accuracy**. The scatter of repeated readings (precision) stays the same. Wrong.
-- Statement 4: makers state accuracy as limits of error (for example ±1 % of full scale). Correct.
+### The idea
+Think of shooting at a target. **Accurate** = near the middle. **Precise** = all shots close together, wherever. A rifle with a bent sight can be precise and still miss.
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+Calibration = setting the sight right. It brings the group to the middle (accuracy). It does not make the group **smaller** (precision).
+
+### This question
+1 ✓, 2 ✓, 3 ✗, 4 ✓. Option **(C)**.
+
+### Why not the others
+All others hold 3. The great trap: calibration sounds as if it cures everything.
+
+```remember
+**Calibration cures constant (systematic) errors. Scatter (random) is lessened by many readings and the average.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2020-37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2020'), '37', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3941,19 +3957,47 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following standards is used to check and calibrate laboratory instrument for accuracy and performance?', 'Which one of the following standards is used to check and calibrate laboratory instrument for accuracy and performance?
-', '**Idea used:** the chain of standards (see *Measurement basics: accuracy, precision, sensitivity → Standards of measurement*).
+', '**Answer: (C) Working standard.**
 
-International standards define the units, primary standards (national labs) check secondary standards, secondary standards check working standards, and **working standards** are the ones used in the laboratory to check and calibrate ordinary instruments.
+### The idea
+Standards stand on a ladder:
+1. **International**: Paris, defines the unit.
+2. **Primary**: national laboratories (in India: NPL Delhi).
+3. **Secondary**: industry, kept carefully, checks the next.
+4. **Working**: in everyday use, checks the ordinary instruments.
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+### This question
+Laboratory instruments: option **(C)**.
+
+### Why not the others
+- **(D) secondary** is the great trap: it checks the **working standards**, not the instruments themselves.
+- **(A)** far too precious. **(B)** is a kind, not a step.
+
+```remember
+**I, P, S, W: each checks the one below.** The lower, the more it is used.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2025-37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following standards is used to check and calibrate laboratory instrument for accuracy and performance?'), stem_md = 'Which one of the following standards is used to check and calibrate laboratory instrument for accuracy and performance?
-', solution_md = '**Idea used:** the chain of standards (see *Measurement basics: accuracy, precision, sensitivity → Standards of measurement*).
+', solution_md = '**Answer: (C) Working standard.**
 
-International standards define the units, primary standards (national labs) check secondary standards, secondary standards check working standards, and **working standards** are the ones used in the laboratory to check and calibrate ordinary instruments.
+### The idea
+Standards stand on a ladder:
+1. **International**: Paris, defines the unit.
+2. **Primary**: national laboratories (in India: NPL Delhi).
+3. **Secondary**: industry, kept carefully, checks the next.
+4. **Working**: in everyday use, checks the ordinary instruments.
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+### This question
+Laboratory instruments: option **(C)**.
+
+### Why not the others
+- **(D) secondary** is the great trap: it checks the **working standards**, not the instruments themselves.
+- **(A)** far too precious. **(B)** is a kind, not a step.
+
+```remember
+**I, P, S, W: each checks the one below.** The lower, the more it is used.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2025-37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2025'), '37', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3979,15 +4023,37 @@ International standards define the units, primary standards (national labs) chec
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A meter will give a lower indication of the voltage drop that actually existed before the meter was connected. This effect is called', 'A meter will give a lower indication of the voltage drop that actually existed before the meter was connected. This effect is called
-', '**Idea used:** a voltmeter takes current from the circuit and lowers the voltage it is measuring (see *Measurement basics: accuracy, precision, sensitivity → Loading effect*).
+', '**Answer: (C) loading effect of an instrument.**
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+### The idea
+A voltmeter needs a little current to move its needle. It takes it from the circuit. So by measuring we disturb: the voltage sinks a bit. The meter shows rightly what is there **now**, but not what was there before.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+**(B)**, **(D)**, **(A)** are words without this meaning. (A stray capacitance matters only at high frequency.)
+
+```remember
+**Voltmeter: as much resistance as possible. Ammeter: as little.** Good measure: ohm per volt. A digital meter with 10 MΩ loads hardly at all.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2025-39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A meter will give a lower indication of the voltage drop that actually existed before the meter was connected. This effect is called'), stem_md = 'A meter will give a lower indication of the voltage drop that actually existed before the meter was connected. This effect is called
-', solution_md = '**Idea used:** a voltmeter takes current from the circuit and lowers the voltage it is measuring (see *Measurement basics: accuracy, precision, sensitivity → Loading effect*).
+', solution_md = '**Answer: (C) loading effect of an instrument.**
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+### The idea
+A voltmeter needs a little current to move its needle. It takes it from the circuit. So by measuring we disturb: the voltage sinks a bit. The meter shows rightly what is there **now**, but not what was there before.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+**(B)**, **(D)**, **(A)** are words without this meaning. (A stray capacitance matters only at high frequency.)
+
+```remember
+**Voltmeter: as much resistance as possible. Ammeter: as little.** Good measure: ohm per volt. A digital meter with 10 MΩ loads hardly at all.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2025-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2025'), '39', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4022,25 +4088,20 @@ International standards define the units, primary standards (national labs) chec
 | M4 | Moving iron | 1 | ±1.00 |
 
 A current of 1 A is to be measured. To obtain minimum error in the reading, one should select meter
-', '**Idea used:** the error in amperes is (% of full scale) × (full scale), the same at every reading (see *Errors, limiting error and combination of errors → Guaranteed accuracy and limiting error*).
+', '**Answer: (D) M4.**
 
-```example Working
-:::given 1 A to be measured
-:::find the smallest error in amperes
-:::step M1.
-$0.10\% \times 20 = 0.001 \times 20 = 0.02$ A
-:::step M2.
-$0.20\% \times 10 = 0.002 \times 10 = 0.02$ A
-:::step M3.
-$0.50\% \times 5 = 0.005 \times 5 = 0.025$ A
-:::step M4.
-$1.00\% \times 1 = 0.01 \times 1 = 0.01$ A
-:::answer $\ans{\text{M4: } \pm 0.01\ \text{A} = \pm 1\%\ \text{of 1 A}}$
+### The idea
+The percentage is of **full scale**. So a very good meter with a much too large range is worse than a modest one that fits.
+
+### This question, step by step
+In ampere: M1: 0.1% of 20 = 0.02. M2: 0.2% of 10 = 0.02. M3: 0.5% of 5 = 0.025. **M4: 1% of 1 = 0.01**. Option **(D)**.
+
+### Why not the others
+**(A)** has the finest percentage. The great trap.
+
+```remember
+**Percent × range = error in ampere.** Compare these. M4 reads 1 A just at full scale: the best place.
 ```
-
-The "least accurate" meter wins because 1 A is its full scale; the others would read 1 A far down their scales.
-
-**Answer: (D).** *(Our solution; GATE 1995 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-1995-1-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Four ammeters M1, M2, M3 and M4 with the following specifications are available. | Instrument | Type | Full scale value (A) | Accuracy % of FS |...'), stem_md = 'Four ammeters M1, M2, M3 and M4 with the following specifications are available.
@@ -4053,25 +4114,20 @@ The "least accurate" meter wins because 1 A is its full scale; the others would 
 | M4 | Moving iron | 1 | ±1.00 |
 
 A current of 1 A is to be measured. To obtain minimum error in the reading, one should select meter
-', solution_md = '**Idea used:** the error in amperes is (% of full scale) × (full scale), the same at every reading (see *Errors, limiting error and combination of errors → Guaranteed accuracy and limiting error*).
+', solution_md = '**Answer: (D) M4.**
 
-```example Working
-:::given 1 A to be measured
-:::find the smallest error in amperes
-:::step M1.
-$0.10\% \times 20 = 0.001 \times 20 = 0.02$ A
-:::step M2.
-$0.20\% \times 10 = 0.002 \times 10 = 0.02$ A
-:::step M3.
-$0.50\% \times 5 = 0.005 \times 5 = 0.025$ A
-:::step M4.
-$1.00\% \times 1 = 0.01 \times 1 = 0.01$ A
-:::answer $\ans{\text{M4: } \pm 0.01\ \text{A} = \pm 1\%\ \text{of 1 A}}$
+### The idea
+The percentage is of **full scale**. So a very good meter with a much too large range is worse than a modest one that fits.
+
+### This question, step by step
+In ampere: M1: 0.1% of 20 = 0.02. M2: 0.2% of 10 = 0.02. M3: 0.5% of 5 = 0.025. **M4: 1% of 1 = 0.01**. Option **(D)**.
+
+### Why not the others
+**(A)** has the finest percentage. The great trap.
+
+```remember
+**Percent × range = error in ampere.** Compare these. M4 reads 1 A just at full scale: the best place.
 ```
-
-The "least accurate" meter wins because 1 A is its full scale; the others would read 1 A far down their scales.
-
-**Answer: (D).** *(Our solution; GATE 1995 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-1995-1-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '1.18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4340,41 +4396,41 @@ Parallel or series, the extreme total comes from **both at the lowest** and **bo
     VALUES (subj, tid, 'THEORY', 'The measurement system shown in the figure uses three sub-systems in cascade whose gains are specified as $G1$, $G2$ and $1/G3$. The relative small errors...', 'The measurement system shown in the figure uses three sub-systems in cascade whose gains are specified as $G_1$, $G_2$ and $1/G_3$. The relative small errors associated with each respective subsystem $G_1$, $G_2$ and $G_3$ are $\varepsilon_1$, $\varepsilon_2$ and $\varepsilon_3$. The error associated with the output is:
 
 ![Input → G_1 → G_2 → 1/G_3 → output, in a chain.](fig:q-gate2009-2)
-', '**Idea used:** for a product or a quotient, relative (percentage) errors **add** in the worst case (see *Errors, limiting error and combination of errors → How errors combine (limiting errors)*).
+', '**Answer: (D) $\varepsilon_1 + \varepsilon_2 + \varepsilon_3$.**
 
-```example Working
-:::given output $= G_1G_2/G_3 \times$ input; relative errors $\varepsilon_1, \varepsilon_2, \varepsilon_3$
-:::find relative error of the output
-:::step Product of $G_1$ and $G_2$: add.
-$\varepsilon_1 + \varepsilon_2$
-:::step Division by $G_3$: its error adds too in the worst case (the sign of an error is not known, only its size).
-$\varepsilon_1 + \varepsilon_2 + \varepsilon_3$
-:::answer $\ans{\varepsilon_1 + \varepsilon_2 + \varepsilon_3}$
+### The idea
+When one multiplies **or divides**, relative errors add. Why also when dividing? Because we do not know the sign of an error, only its size. In the worst case $G_3$ is a bit too small, and that makes the result larger.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(C)** subtracts the last. The great trap: it would be right if the signs were known.
+- **(A)**, **(B)** nonsense: an error of 0 would give infinity.
+
+```remember
+**× and ÷: add the percentages. + and −: add the units. Power n: n times.**
 ```
-
-Option (C) is what you get if each $\varepsilon$ is a **signed** error with a known direction: then dividing by $G_3$ subtracts it. Error limits are always taken as adding, so (D).
-
-**Answer: (D).** *(Our solution; the GATE 2009 key is not in the dump. Some solution books give (C) by reading the errors as signed values.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The measurement system shown in the figure uses three sub-systems in cascade whose gains are specified as $G1$, $G2$ and $1/G3$. The relative small errors...'), stem_md = 'The measurement system shown in the figure uses three sub-systems in cascade whose gains are specified as $G_1$, $G_2$ and $1/G_3$. The relative small errors associated with each respective subsystem $G_1$, $G_2$ and $G_3$ are $\varepsilon_1$, $\varepsilon_2$ and $\varepsilon_3$. The error associated with the output is:
 
 ![Input → G_1 → G_2 → 1/G_3 → output, in a chain.](fig:q-gate2009-2)
-', solution_md = '**Idea used:** for a product or a quotient, relative (percentage) errors **add** in the worst case (see *Errors, limiting error and combination of errors → How errors combine (limiting errors)*).
+', solution_md = '**Answer: (D) $\varepsilon_1 + \varepsilon_2 + \varepsilon_3$.**
 
-```example Working
-:::given output $= G_1G_2/G_3 \times$ input; relative errors $\varepsilon_1, \varepsilon_2, \varepsilon_3$
-:::find relative error of the output
-:::step Product of $G_1$ and $G_2$: add.
-$\varepsilon_1 + \varepsilon_2$
-:::step Division by $G_3$: its error adds too in the worst case (the sign of an error is not known, only its size).
-$\varepsilon_1 + \varepsilon_2 + \varepsilon_3$
-:::answer $\ans{\varepsilon_1 + \varepsilon_2 + \varepsilon_3}$
+### The idea
+When one multiplies **or divides**, relative errors add. Why also when dividing? Because we do not know the sign of an error, only its size. In the worst case $G_3$ is a bit too small, and that makes the result larger.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(C)** subtracts the last. The great trap: it would be right if the signs were known.
+- **(A)**, **(B)** nonsense: an error of 0 would give infinity.
+
+```remember
+**× and ÷: add the percentages. + and −: add the units. Power n: n times.**
 ```
-
-Option (C) is what you get if each $\varepsilon$ is a **signed** error with a known direction: then dividing by $G_3$ subtracts it. Error limits are always taken as adding, so (D).
-
-**Answer: (D).** *(Our solution; the GATE 2009 key is not in the dump. Some solution books give (C) by reading the errors as signed values.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4415,43 +4471,43 @@ Option (C) is what you get if each $\varepsilon$ is a **signed** error with a kn
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 4½ digit DMM has the error specification as: 0.2 % of reading + 10 counts. If a dc voltage of 100 V is read on its 200 V full scale, the maximum error...', 'A 4½ digit DMM has the error specification as: 0.2 % of reading + 10 counts. If a dc voltage of 100 V is read on its 200 V full scale, the maximum error that can be expected in the reading is
-', '**Idea used:** errors in the same units add; a "count" is the value of the last digit (see *Errors, limiting error and combination of errors → How errors combine (limiting errors)*).
+', '**Answer: (C) ±0.3 %.**
 
-```example Working
-:::given 4½ digits (shows up to 199.99 on the 200 V range); $\given{0.2\%}$ of reading + $\given{10}$ counts; reading $\given{100}$ V
-:::find maximum error in %
-:::step One count = the last digit on the 200 V range.
-$0.01$ V
-:::step Ten counts.
-$10 \times 0.01 = 0.1$ V
-:::step As % of the 100 V reading.
-$0.1/100 \times 100 = 0.1\%$
-:::step Add the "% of reading" part.
-$0.2\% + 0.1\% = 0.3\%$
-:::answer $\ans{\pm 0.3\%}$
+### The idea
+Two parts: a share of the reading, and some *counts*. One count is a step of the **last digit**. What is it worth here?
+
+### This question, step by step
+1. 4½ digits on 200 V: 199.99: one count = 0.01 V, 10 counts = 0.1 V
+2. 0.2% of 100 V = 0.2 V
+3. Together 0.3 V of 100 V: 0.3%. Option **(C)**.
+
+### Why not the others
+- **(B) 0.2%** forgets the counts. The great trap.
+- **(A)** only the counts.
+
+```remember
+**Count = last digit.** At small readings the counts are the greater part: so again use the fitting range.
 ```
-
-**Answer: (C).** *(Our solution; GATE 2011 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2011-43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 4½ digit DMM has the error specification as: 0.2 % of reading + 10 counts. If a dc voltage of 100 V is read on its 200 V full scale, the maximum error...'), stem_md = 'A 4½ digit DMM has the error specification as: 0.2 % of reading + 10 counts. If a dc voltage of 100 V is read on its 200 V full scale, the maximum error that can be expected in the reading is
-', solution_md = '**Idea used:** errors in the same units add; a "count" is the value of the last digit (see *Errors, limiting error and combination of errors → How errors combine (limiting errors)*).
+', solution_md = '**Answer: (C) ±0.3 %.**
 
-```example Working
-:::given 4½ digits (shows up to 199.99 on the 200 V range); $\given{0.2\%}$ of reading + $\given{10}$ counts; reading $\given{100}$ V
-:::find maximum error in %
-:::step One count = the last digit on the 200 V range.
-$0.01$ V
-:::step Ten counts.
-$10 \times 0.01 = 0.1$ V
-:::step As % of the 100 V reading.
-$0.1/100 \times 100 = 0.1\%$
-:::step Add the "% of reading" part.
-$0.2\% + 0.1\% = 0.3\%$
-:::answer $\ans{\pm 0.3\%}$
+### The idea
+Two parts: a share of the reading, and some *counts*. One count is a step of the **last digit**. What is it worth here?
+
+### This question, step by step
+1. 4½ digits on 200 V: 199.99: one count = 0.01 V, 10 counts = 0.1 V
+2. 0.2% of 100 V = 0.2 V
+3. Together 0.3 V of 100 V: 0.3%. Option **(C)**.
+
+### Why not the others
+- **(B) 0.2%** forgets the counts. The great trap.
+- **(A)** only the counts.
+
+```remember
+**Count = last digit.** At small readings the counts are the greater part: so again use the fitting range.
 ```
-
-**Answer: (C).** *(Our solution; GATE 2011 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2011-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '43', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4551,41 +4607,45 @@ Resistors with the **same** % tolerance, in series or in parallel, in any number
     VALUES (subj, tid, 'NUMERICAL', 'When the Wheatstone bridge shown in the figure is used to find the value of resistor $RX$, the galvanometer G indicates zero current when $R1 = 50\ \Omega$,...', 'When the Wheatstone bridge shown in the figure is used to find the value of resistor $R_X$, the galvanometer G indicates zero current when $R_1 = 50\ \Omega$, $R_2 = 65\ \Omega$ and $R_3 = 100\ \Omega$. If $R_3$ is known with ±5% tolerance on its nominal value of 100 Ω, what is the range of $R_X$ in Ohms?
 
 ![Wheatstone bridge: R1 top-left, R2 top-right, R3 bottom-left, Rx bottom-right, galvanometer G between the top and bottom nodes, supply V between the left and right nodes](fig:q-gate2015-s1-q15)
-', '**Idea used:** at balance the arm ratios are equal; a product carries the same percentage error (see *Errors, limiting error and combination of errors → How errors combine (limiting errors)*). The Wheatstone bridge itself is taught in Chapter 2; here only the balance rule is needed: $\dfrac{R_1}{R_3} = \dfrac{R_2}{R_X}$.
+', '**Answer: (A) [123.50, 136.50].**
 
-```example Working
-:::given $\given{R_1 = 50}$, $\given{R_2 = 65}$, $\given{R_3 = 100 \pm 5\%}$
-:::find range of $R_X$
-:::step Balance. $\fx{R_X = R_2R_3/R_1}$
-$\dfrac{65 \times 100}{50} = \dfrac{6500}{50} = 130\ \Omega$
-:::step Only $R_3$ has an error, so $R_X$ has the same 5 %.
-$0.05 \times 130 = 6.5\ \Omega$
-:::step Range.
-$130 - 6.5 = 123.5$ and $130 + 6.5 = 136.5$
-:::answer $\ans{[123.50,\ 136.50]}$
+### The idea
+At balance: $R_X = \dfrac{R_2R_3}{R_1}$. Only $R_3$ is uncertain, by 5%. As it only stands as a factor, the result has the same 5%.
+
+### This question, step by step
+1. $\dfrac{65\times100}{50} = 130\ \Omega$
+2. 5% of 130 = 6.5
+3. 123.5 to 136.5. Option **(A)**.
+
+### Why not the others
+- **(C)** ± 13 is 10%. **(D)** 7.5%. **(B)** 3.2%.
+- The trap: ± 5 Ω taken over from $R_3$: percent goes over, not ohms.
+
+```remember
+**Factor: percent stays the same.**
 ```
-
-**Answer: (A).** *(Official GATE 2015 key.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2015-s1-q15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'When the Wheatstone bridge shown in the figure is used to find the value of resistor $RX$, the galvanometer G indicates zero current when $R1 = 50\ \Omega$,...'), stem_md = 'When the Wheatstone bridge shown in the figure is used to find the value of resistor $R_X$, the galvanometer G indicates zero current when $R_1 = 50\ \Omega$, $R_2 = 65\ \Omega$ and $R_3 = 100\ \Omega$. If $R_3$ is known with ±5% tolerance on its nominal value of 100 Ω, what is the range of $R_X$ in Ohms?
 
 ![Wheatstone bridge: R1 top-left, R2 top-right, R3 bottom-left, Rx bottom-right, galvanometer G between the top and bottom nodes, supply V between the left and right nodes](fig:q-gate2015-s1-q15)
-', solution_md = '**Idea used:** at balance the arm ratios are equal; a product carries the same percentage error (see *Errors, limiting error and combination of errors → How errors combine (limiting errors)*). The Wheatstone bridge itself is taught in Chapter 2; here only the balance rule is needed: $\dfrac{R_1}{R_3} = \dfrac{R_2}{R_X}$.
+', solution_md = '**Answer: (A) [123.50, 136.50].**
 
-```example Working
-:::given $\given{R_1 = 50}$, $\given{R_2 = 65}$, $\given{R_3 = 100 \pm 5\%}$
-:::find range of $R_X$
-:::step Balance. $\fx{R_X = R_2R_3/R_1}$
-$\dfrac{65 \times 100}{50} = \dfrac{6500}{50} = 130\ \Omega$
-:::step Only $R_3$ has an error, so $R_X$ has the same 5 %.
-$0.05 \times 130 = 6.5\ \Omega$
-:::step Range.
-$130 - 6.5 = 123.5$ and $130 + 6.5 = 136.5$
-:::answer $\ans{[123.50,\ 136.50]}$
+### The idea
+At balance: $R_X = \dfrac{R_2R_3}{R_1}$. Only $R_3$ is uncertain, by 5%. As it only stands as a factor, the result has the same 5%.
+
+### This question, step by step
+1. $\dfrac{65\times100}{50} = 130\ \Omega$
+2. 5% of 130 = 6.5
+3. 123.5 to 136.5. Option **(A)**.
+
+### Why not the others
+- **(C)** ± 13 is 10%. **(D)** 7.5%. **(B)** 3.2%.
+- The trap: ± 5 Ω taken over from $R_3$: percent goes over, not ohms.
+
+```remember
+**Factor: percent stays the same.**
 ```
-
-**Answer: (A).** *(Official GATE 2015 key.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-q15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4615,49 +4675,45 @@ $130 - 6.5 = 123.5$ and $130 + 6.5 = 136.5$
     VALUES (subj, tid, 'NUMERICAL', 'A capacitive voltage divider is used to measure the bus voltage $V{bus}$ in a high-voltage 50 Hz AC system as shown in the figure. The measurement...', 'A capacitive voltage divider is used to measure the bus voltage $V_{bus}$ in a high-voltage 50 Hz AC system as shown in the figure. The measurement capacitors $C_1$ and $C_2$ have tolerances of ±10% on their nominal capacitance values. If the bus voltage $V_{bus}$ is 100 kV rms, the maximum rms output voltage $V_{out}$ (in kV), considering the capacitor tolerances, is __________.
 
 ![Capacitive divider: C1 = 1 μF ± 10% from the bus to the output node, C2 = 9 μF ± 10% from the output node to ground; Vout is taken across C2](fig:q-gate2015-s2-q17)
-', '**Idea used:** in a capacitive divider the **smaller** capacitor takes the **larger** share of voltage: $V_{out} = V_{bus}\dfrac{C_1}{C_1 + C_2}$. Push each tolerance the way that raises $V_{out}$ (see *Errors, limiting error and combination of errors → How errors combine (limiting errors)*).
+', '**Answer: (C) 12.0.**
 
-```example Working
-:::given $\given{C_1 = 1\ \mu\text{F}}$, $\given{C_2 = 9\ \mu\text{F}}$, each $\given{\pm 10\%}$; $\given{V_{bus} = 100}$ kV
-:::find maximum $V_{out}$
-:::step Series capacitors share voltage inversely to capacitance. $\fx{V_{out} = V_{bus}\,C_1/(C_1 + C_2)}$
-nominal: $100 \times \dfrac{1}{1 + 9} = 10$ kV
-:::step To raise $V_{out}$: $C_1$ as large as possible, $C_2$ as small as possible.
-$C_1 = 1.1\ \mu\text{F}$, $C_2 = 8.1\ \mu\text{F}$
-:::step Sum.
-$1.1 + 8.1 = 9.2\ \mu\text{F}$
-:::step Ratio.
-$1.1/9.2 \approx 0.1196$
-:::step Times 100 kV.
-$\approx 11.96$ kV
-:::answer $\ans{V_{out,max} \approx 12\ \text{kV}}$
+### The idea
+Two capacitors in series: the **smaller** gets the larger voltage. The output lies on the large one. When is it greatest? When $C_1$ is as large and $C_2$ as small as allowed.
+
+### This question, step by step
+1. $C_1 = 1.1$, $C_2 = 8.1\ \mu$F
+2. $100\times\dfrac{1.1}{1.1+8.1} = \dfrac{110}{9.2} = 11.96$ kV. Option **(C)**.
+
+### Why not the others
+- **(A) 10** without tolerance.
+- **(B) 11** simply 10% more. The great trap: both errors play in.
+- **(D)** too much.
+
+```remember
+**Voltage on $C_2$: $C_1$ stands above!** Just the other way as with resistors.
 ```
-
-**Answer: about 12 kV (key range 11.75 to 12.25).** *(Official GATE 2015 key.)*
 ', 'READY', 'NAT', 11.75, 12.25, 3, 'OFFICIAL_KEY', 'gate-2015-s2-q17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A capacitive voltage divider is used to measure the bus voltage $V{bus}$ in a high-voltage 50 Hz AC system as shown in the figure. The measurement...'), stem_md = 'A capacitive voltage divider is used to measure the bus voltage $V_{bus}$ in a high-voltage 50 Hz AC system as shown in the figure. The measurement capacitors $C_1$ and $C_2$ have tolerances of ±10% on their nominal capacitance values. If the bus voltage $V_{bus}$ is 100 kV rms, the maximum rms output voltage $V_{out}$ (in kV), considering the capacitor tolerances, is __________.
 
 ![Capacitive divider: C1 = 1 μF ± 10% from the bus to the output node, C2 = 9 μF ± 10% from the output node to ground; Vout is taken across C2](fig:q-gate2015-s2-q17)
-', solution_md = '**Idea used:** in a capacitive divider the **smaller** capacitor takes the **larger** share of voltage: $V_{out} = V_{bus}\dfrac{C_1}{C_1 + C_2}$. Push each tolerance the way that raises $V_{out}$ (see *Errors, limiting error and combination of errors → How errors combine (limiting errors)*).
+', solution_md = '**Answer: (C) 12.0.**
 
-```example Working
-:::given $\given{C_1 = 1\ \mu\text{F}}$, $\given{C_2 = 9\ \mu\text{F}}$, each $\given{\pm 10\%}$; $\given{V_{bus} = 100}$ kV
-:::find maximum $V_{out}$
-:::step Series capacitors share voltage inversely to capacitance. $\fx{V_{out} = V_{bus}\,C_1/(C_1 + C_2)}$
-nominal: $100 \times \dfrac{1}{1 + 9} = 10$ kV
-:::step To raise $V_{out}$: $C_1$ as large as possible, $C_2$ as small as possible.
-$C_1 = 1.1\ \mu\text{F}$, $C_2 = 8.1\ \mu\text{F}$
-:::step Sum.
-$1.1 + 8.1 = 9.2\ \mu\text{F}$
-:::step Ratio.
-$1.1/9.2 \approx 0.1196$
-:::step Times 100 kV.
-$\approx 11.96$ kV
-:::answer $\ans{V_{out,max} \approx 12\ \text{kV}}$
+### The idea
+Two capacitors in series: the **smaller** gets the larger voltage. The output lies on the large one. When is it greatest? When $C_1$ is as large and $C_2$ as small as allowed.
+
+### This question, step by step
+1. $C_1 = 1.1$, $C_2 = 8.1\ \mu$F
+2. $100\times\dfrac{1.1}{1.1+8.1} = \dfrac{110}{9.2} = 11.96$ kV. Option **(C)**.
+
+### Why not the others
+- **(A) 10** without tolerance.
+- **(B) 11** simply 10% more. The great trap: both errors play in.
+- **(D)** too much.
+
+```remember
+**Voltage on $C_2$: $C_1$ stands above!** Just the other way as with resistors.
 ```
-
-**Answer: about 12 kV (key range 11.75 to 12.25).** *(Official GATE 2015 key.)*
 ', status = 'READY', answer_type = 'NAT', nat_min = 11.75, nat_max = 12.25, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-q17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4685,35 +4741,39 @@ $\approx 11.96$ kV
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The following measurements are obtained on a single phase load: $V = 220\ \text{V} \pm 1\%$, $I = 5.0\ \text{A} \pm 1\%$ and $W = 555\ \text{W} \pm 2\%$. If...', 'The following measurements are obtained on a single phase load: $V = 220\ \text{V} \pm 1\%$, $I = 5.0\ \text{A} \pm 1\%$ and $W = 555\ \text{W} \pm 2\%$. If the power factor is calculated using these measurements, the worst case error in the calculated power factor in percent is __________. (Give answer up to one decimal place.)
-', '**Idea used:** in a product or quotient the percentage errors add (see *Errors, limiting error and combination of errors → How errors combine (limiting errors)*, Worked example 3, which is this question).
+', '**Answer: (D) 4.0.**
 
-```example Working
-:::given $\cos\phi = \dfrac{W}{VI}$; errors $\given{2\%}$, $\given{1\%}$, $\given{1\%}$
-:::find worst-case % error
-:::step Add all three.
-$2 + 1 + 1 = 4$
-:::answer $\ans{4.0\%}$
+### The idea
+$\cos\phi = \dfrac{W}{VI}$. A quotient: in the worst case all percentages add.
+
+### This question
+$2+1+1 = 4\%$. Option **(D)**.
+
+### Why not the others
+- **(A) 0** $= 2-1-1$: subtracts the bottom. The great trap.
+- **(B)**, **(C)** forget one or two.
+
+```remember
+**Worst case: no minus, ever.** (Root of squares would give 2.4%: that is the *probable* error.) The values 220, 5, 555 are not needed.
 ```
-
-Option (A) is the trap of letting $V$ and $I$ "cancel" $W$''s error.
-
-**Answer: 4.0 %.** *(Our solution; GATE 2017 key not in the dump.)*
 ', 'READY', 'NAT', 3.9, 4.1, 1, 'UNVERIFIED', 'gate-2017_1-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The following measurements are obtained on a single phase load: $V = 220\ \text{V} \pm 1\%$, $I = 5.0\ \text{A} \pm 1\%$ and $W = 555\ \text{W} \pm 2\%$. If...'), stem_md = 'The following measurements are obtained on a single phase load: $V = 220\ \text{V} \pm 1\%$, $I = 5.0\ \text{A} \pm 1\%$ and $W = 555\ \text{W} \pm 2\%$. If the power factor is calculated using these measurements, the worst case error in the calculated power factor in percent is __________. (Give answer up to one decimal place.)
-', solution_md = '**Idea used:** in a product or quotient the percentage errors add (see *Errors, limiting error and combination of errors → How errors combine (limiting errors)*, Worked example 3, which is this question).
+', solution_md = '**Answer: (D) 4.0.**
 
-```example Working
-:::given $\cos\phi = \dfrac{W}{VI}$; errors $\given{2\%}$, $\given{1\%}$, $\given{1\%}$
-:::find worst-case % error
-:::step Add all three.
-$2 + 1 + 1 = 4$
-:::answer $\ans{4.0\%}$
+### The idea
+$\cos\phi = \dfrac{W}{VI}$. A quotient: in the worst case all percentages add.
+
+### This question
+$2+1+1 = 4\%$. Option **(D)**.
+
+### Why not the others
+- **(A) 0** $= 2-1-1$: subtracts the bottom. The great trap.
+- **(B)**, **(C)** forget one or two.
+
+```remember
+**Worst case: no minus, ever.** (Root of squares would give 2.4%: that is the *probable* error.) The values 220, 5, 555 are not needed.
 ```
-
-Option (A) is the trap of letting $V$ and $I$ "cancel" $W$''s error.
-
-**Answer: 4.0 %.** *(Our solution; GATE 2017 key not in the dump.)*
 ', status = 'READY', answer_type = 'NAT', nat_min = 3.9, nat_max = 4.1, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017_1-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4897,39 +4957,39 @@ Opposite arms have **no letter in common**: AB and CD, BC and DA. Errors in a pr
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The maximum percentage error in the equivalent resistance of two parallel-connected resistors of 100 Ω and 900 Ω with each having a maximum 5% error is %...', 'The maximum percentage error in the equivalent resistance of two parallel-connected resistors of 100 Ω and 900 Ω with each having a maximum 5% error is __________ % (round off to nearest integer value).
-', '**Idea used:** equal percentage tolerances in parallel give the same percentage (see *Errors, limiting error and combination of errors → How errors combine (limiting errors)*, Worked example 4, which is this question).
+', '**Answer: (B) 5.**
 
-```example Working
-:::given $\given{100\ \Omega}$ and $\given{900\ \Omega}$, each $\given{\pm 5\%}$
-:::find maximum % error
-:::step Nominal.
-$\dfrac{100 \times 900}{1000} = 90\ \Omega$
-:::step Both 5 % high.
-$\dfrac{105 \times 945}{1050} = 94.5\ \Omega$
-:::step Change in %.
-$\dfrac{94.5 - 90}{90} \times 100 = \dfrac{4.5}{90} \times 100 = 5\%$
-:::answer $\ans{5\%}$
+### The idea
+If both resistors are 5% too large, the whole is 5% too large. As if one had used a longer ruler for all.
+
+### This question
+$90\ \Omega\times1.05$: 5%. Option **(B)**.
+
+### Why not the others
+- **(C) 10** adds the two. The great trap: $\dfrac{R_1R_2}{R_1+R_2}$ looks like products, but the same letters stand above and below.
+- **(D)**, **(A)** weighted wrongly.
+
+```remember
+**Equal percent in, equal percent out**: in series, in parallel, in any net of resistors.
 ```
-
-**Answer: 5 %.** *(Our solution; GATE 2025 key not in the dump.)*
 ', 'READY', 'NAT', 5, 5, 1, 'UNVERIFIED', 'gate-2025-31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The maximum percentage error in the equivalent resistance of two parallel-connected resistors of 100 Ω and 900 Ω with each having a maximum 5% error is %...'), stem_md = 'The maximum percentage error in the equivalent resistance of two parallel-connected resistors of 100 Ω and 900 Ω with each having a maximum 5% error is __________ % (round off to nearest integer value).
-', solution_md = '**Idea used:** equal percentage tolerances in parallel give the same percentage (see *Errors, limiting error and combination of errors → How errors combine (limiting errors)*, Worked example 4, which is this question).
+', solution_md = '**Answer: (B) 5.**
 
-```example Working
-:::given $\given{100\ \Omega}$ and $\given{900\ \Omega}$, each $\given{\pm 5\%}$
-:::find maximum % error
-:::step Nominal.
-$\dfrac{100 \times 900}{1000} = 90\ \Omega$
-:::step Both 5 % high.
-$\dfrac{105 \times 945}{1050} = 94.5\ \Omega$
-:::step Change in %.
-$\dfrac{94.5 - 90}{90} \times 100 = \dfrac{4.5}{90} \times 100 = 5\%$
-:::answer $\ans{5\%}$
+### The idea
+If both resistors are 5% too large, the whole is 5% too large. As if one had used a longer ruler for all.
+
+### This question
+$90\ \Omega\times1.05$: 5%. Option **(B)**.
+
+### Why not the others
+- **(C) 10** adds the two. The great trap: $\dfrac{R_1R_2}{R_1+R_2}$ looks like products, but the same letters stand above and below.
+- **(D)**, **(A)** weighted wrongly.
+
+```remember
+**Equal percent in, equal percent out**: in series, in parallel, in any net of resistors.
 ```
-
-**Answer: 5 %.** *(Our solution; GATE 2025 key not in the dump.)*
 ', status = 'READY', answer_type = 'NAT', nat_min = 5, nat_max = 5, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '31', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4955,35 +5015,39 @@ $\dfrac{94.5 - 90}{90} \times 100 = \dfrac{4.5}{90} \times 100 = 5\%$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 0-150 V voltmeter has a guaranteed accuracy of 1% full scale reading. The voltage measured by this instrument is 83 V. The limiting error will be nearly', 'A 0-150 V voltmeter has a guaranteed accuracy of 1% full scale reading. The voltage measured by this instrument is 83 V. The limiting error will be nearly
-', '**Idea used:** the error in volts is fixed by the full scale (see *Errors, limiting error and combination of errors → Guaranteed accuracy and limiting error*).
+', '**Answer: (B) 1.8%.**
 
-```example Working
-:::given range $\given{150}$ V, $\given{1\%}$ FS, reading $\given{83}$ V
-:::find % limiting error
-:::step Error in volts.
-$0.01 \times 150 = 1.5$ V
-:::step As % of 83 V (no calculator: $1.5/83$ is a little less than $1.5/80 = 1.875\%$).
-$1.5/83 \times 100 \approx 1.81\%$
-:::answer $\ans{\approx 1.8\%}$
+### The idea
+*1% of full scale* is a fixed number of volts, at every reading. So the smaller the reading, the larger its share.
+
+### This question, step by step
+1. $1\%$ of 150 = 1.5 V
+2. $\dfrac{1.5}{83} = 1.8\%$. Option **(B)**.
+
+### Why not the others
+1% is not offered; it would be the trap (true only at full scale). **(A)**, **(C)**, **(D)** wrong divisions.
+
+```remember
+**Quick: accuracy × full scale ÷ reading** $= \dfrac{150}{83}$. So read a meter in the upper third of its scale.
 ```
-
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2019-46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 0-150 V voltmeter has a guaranteed accuracy of 1% full scale reading. The voltage measured by this instrument is 83 V. The limiting error will be nearly'), stem_md = 'A 0-150 V voltmeter has a guaranteed accuracy of 1% full scale reading. The voltage measured by this instrument is 83 V. The limiting error will be nearly
-', solution_md = '**Idea used:** the error in volts is fixed by the full scale (see *Errors, limiting error and combination of errors → Guaranteed accuracy and limiting error*).
+', solution_md = '**Answer: (B) 1.8%.**
 
-```example Working
-:::given range $\given{150}$ V, $\given{1\%}$ FS, reading $\given{83}$ V
-:::find % limiting error
-:::step Error in volts.
-$0.01 \times 150 = 1.5$ V
-:::step As % of 83 V (no calculator: $1.5/83$ is a little less than $1.5/80 = 1.875\%$).
-$1.5/83 \times 100 \approx 1.81\%$
-:::answer $\ans{\approx 1.8\%}$
+### The idea
+*1% of full scale* is a fixed number of volts, at every reading. So the smaller the reading, the larger its share.
+
+### This question, step by step
+1. $1\%$ of 150 = 1.5 V
+2. $\dfrac{1.5}{83} = 1.8\%$. Option **(B)**.
+
+### Why not the others
+1% is not offered; it would be the trap (true only at full scale). **(A)**, **(C)**, **(D)** wrong divisions.
+
+```remember
+**Quick: accuracy × full scale ÷ reading** $= \dfrac{150}{83}$. So read a meter in the upper third of its scale.
 ```
-
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2019-46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2019'), '46', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5009,35 +5073,39 @@ $1.5/83 \times 100 \approx 1.81\%$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 0-150 V voltmeter has a guaranteed accuracy of 1% of full scale reading. The voltage measured by this instrument is 75 V. What is the percentage of...', 'A 0-150 V voltmeter has a guaranteed accuracy of 1% of full scale reading. The voltage measured by this instrument is 75 V. What is the percentage of limiting error?
-', '**Idea used:** see *Errors, limiting error and combination of errors → Guaranteed accuracy and limiting error*, Worked example 1, which is this question.
+', '**Answer: (B) 2%.**
 
-```example Working
-:::given range $\given{150}$ V, $\given{1\%}$ FS, reading $\given{75}$ V
-:::find % limiting error
-:::step Error in volts.
-$0.01 \times 150 = 1.5$ V
-:::step As % of 75 V.
-$1.5/75 \times 100 = 2\%$
-:::answer $\ans{2\%}$
+### The idea
+The error in volts stays the same. At half the scale it is therefore twice the percentage.
+
+### This question
+$1\%$ of 150 = 1.5 V. $\dfrac{1.5}{75} = 2\%$. Option **(B)**.
+
+### Why not the others
+- **(A) 1%** is right only at 150 V. The great trap.
+- **(D) 4%** at a quarter of the scale.
+
+```remember
+**Half scale: double. Quarter: four times.** Choose the smallest range that still holds the value.
 ```
-
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2021-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 0-150 V voltmeter has a guaranteed accuracy of 1% of full scale reading. The voltage measured by this instrument is 75 V. What is the percentage of...'), stem_md = 'A 0-150 V voltmeter has a guaranteed accuracy of 1% of full scale reading. The voltage measured by this instrument is 75 V. What is the percentage of limiting error?
-', solution_md = '**Idea used:** see *Errors, limiting error and combination of errors → Guaranteed accuracy and limiting error*, Worked example 1, which is this question.
+', solution_md = '**Answer: (B) 2%.**
 
-```example Working
-:::given range $\given{150}$ V, $\given{1\%}$ FS, reading $\given{75}$ V
-:::find % limiting error
-:::step Error in volts.
-$0.01 \times 150 = 1.5$ V
-:::step As % of 75 V.
-$1.5/75 \times 100 = 2\%$
-:::answer $\ans{2\%}$
+### The idea
+The error in volts stays the same. At half the scale it is therefore twice the percentage.
+
+### This question
+$1\%$ of 150 = 1.5 V. $\dfrac{1.5}{75} = 2\%$. Option **(B)**.
+
+### Why not the others
+- **(A) 1%** is right only at 150 V. The great trap.
+- **(D) 4%** at a quarter of the scale.
+
+```remember
+**Half scale: double. Quarter: four times.** Choose the smallest range that still holds the value.
 ```
-
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2021-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2021'), '13', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5063,43 +5131,41 @@ $1.5/75 \times 100 = 2\%$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Consider a parallel circuit having three branches—the current in first branch is 50 ± 2 A, in the second branch is 100 ± 3 A and in the third branch is 200...', 'Consider a parallel circuit having three branches—the current in first branch is 50 ± 2 A, in the second branch is 100 ± 3 A and in the third branch is 200 ± 5 A. What is the value of the total current, assuming the errors as standard deviations?
-', '**Idea used:** standard deviations add as squares (see *Errors, limiting error and combination of errors → Statistics of random errors*, Worked example 5, which is this question).
+', '**Answer: (C) 350 ± 6.16 A.**
 
-```example Working
-:::given $\sigma$: $\given{2}$, $\given{3}$, $\given{5}$ A
-:::find total and its standard deviation
-:::step Total.
-$50 + 100 + 200 = 350$ A
-:::step Squares.
-$4 + 9 + 25 = 38$
-:::step Root.
-$\sqrt{38} \approx 6.16$ A
-:::answer $\ans{350 \pm 6.16\ \text{A}}$
+### The idea
+Three independent errors will hardly all go the same way at once. So standard deviations do not add straight, but as sides at a right angle: squares, sum, root.
+
+### This question, step by step
+1. $4+9+25 = 38$
+2. $\sqrt{38} = 6.16$. Option **(C)**.
+
+### Why not the others
+- **(A) ± 10** adds straight: right for **limiting** errors, the worst case. The great trap: read *standard deviations*.
+- **(D)** only the largest. **(B)** $\sqrt{10}$.
+
+```remember
+**Limits: add. Standard deviations: root of squares.** The result must lie between the largest (5) and the sum (10).
 ```
-
-(A) adds the errors directly (worst case, not standard deviations).
-
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2022-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider a parallel circuit having three branches—the current in first branch is 50 ± 2 A, in the second branch is 100 ± 3 A and in the third branch is 200...'), stem_md = 'Consider a parallel circuit having three branches—the current in first branch is 50 ± 2 A, in the second branch is 100 ± 3 A and in the third branch is 200 ± 5 A. What is the value of the total current, assuming the errors as standard deviations?
-', solution_md = '**Idea used:** standard deviations add as squares (see *Errors, limiting error and combination of errors → Statistics of random errors*, Worked example 5, which is this question).
+', solution_md = '**Answer: (C) 350 ± 6.16 A.**
 
-```example Working
-:::given $\sigma$: $\given{2}$, $\given{3}$, $\given{5}$ A
-:::find total and its standard deviation
-:::step Total.
-$50 + 100 + 200 = 350$ A
-:::step Squares.
-$4 + 9 + 25 = 38$
-:::step Root.
-$\sqrt{38} \approx 6.16$ A
-:::answer $\ans{350 \pm 6.16\ \text{A}}$
+### The idea
+Three independent errors will hardly all go the same way at once. So standard deviations do not add straight, but as sides at a right angle: squares, sum, root.
+
+### This question, step by step
+1. $4+9+25 = 38$
+2. $\sqrt{38} = 6.16$. Option **(C)**.
+
+### Why not the others
+- **(A) ± 10** adds straight: right for **limiting** errors, the worst case. The great trap: read *standard deviations*.
+- **(D)** only the largest. **(B)** $\sqrt{10}$.
+
+```remember
+**Limits: add. Standard deviations: root of squares.** The result must lie between the largest (5) and the sum (10).
 ```
-
-(A) adds the errors directly (worst case, not standard deviations).
-
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2022-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2022'), '25', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5125,19 +5191,41 @@ $\sqrt{38} \approx 6.16$ A
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The controlling torque of a gravity-controlled measuring instrument is directly proportional to', 'The controlling torque of a gravity-controlled measuring instrument is directly proportional to
-', '**Idea used:** the control weight''s arm grows as $l\sin\theta$ (see *Indicating instruments: the three torques → Controlling torque: spring control and gravity control*).
+', '**Answer: (D) $\sin\theta$.**
 
-$T_c = mgl\sin\theta$. Spring control would give $\theta$, option (A).
+### The idea
+A small weight hangs on the pointer''s axis. At rest it hangs straight down and pulls nothing round. If the pointer turns, the weight goes aside, and its lever arm grows: like $\sin\theta$.
 
-**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+### This question
+$T_c = mgl\sin\theta$. Option **(D)**.
+
+### Why not the others
+- **(A) θ** is the **spring**. The great trap.
+- **(B)** cos would be largest at rest.
+- **(C)** no.
+
+```remember
+**Gravity: sin θ, crowded scale at the upper end, only upright, no temperature effect. Spring: θ, even scale, any position.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2022-35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The controlling torque of a gravity-controlled measuring instrument is directly proportional to'), stem_md = 'The controlling torque of a gravity-controlled measuring instrument is directly proportional to
-', solution_md = '**Idea used:** the control weight''s arm grows as $l\sin\theta$ (see *Indicating instruments: the three torques → Controlling torque: spring control and gravity control*).
+', solution_md = '**Answer: (D) $\sin\theta$.**
 
-$T_c = mgl\sin\theta$. Spring control would give $\theta$, option (A).
+### The idea
+A small weight hangs on the pointer''s axis. At rest it hangs straight down and pulls nothing round. If the pointer turns, the weight goes aside, and its lever arm grows: like $\sin\theta$.
 
-**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+### This question
+$T_c = mgl\sin\theta$. Option **(D)**.
+
+### Why not the others
+- **(A) θ** is the **spring**. The great trap.
+- **(B)** cos would be largest at rest.
+- **(C)** no.
+
+```remember
+**Gravity: sin θ, crowded scale at the upper end, only upright, no temperature effect. Spring: θ, even scale, any position.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2022-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2022'), '35', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5541,15 +5629,39 @@ Zero does **not** mean safe: there are 230 V on the terminals. And too much AC c
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The basic permanent magnet moving coil (PMMC) mechanism is often called', 'The basic permanent magnet moving coil (PMMC) mechanism is often called
-', '**Idea used:** see *PMMC instrument and rectifier-type meters → The permanent magnet moving coil (PMMC) instrument*.
+', '**Answer: (A) d''Arsonval movement.**
 
-**Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+### The idea
+In 1882 the French physicist **d''Arsonval** hung a coil between the poles of a magnet: the grandfather of all moving coil meters. Weston then made it portable.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B) G Arsonval** is a mis-spelt twin. The trap.
+- **(C)**, **(D)** are properties of a meter, not names.
+
+```remember
+**PMMC = d''Arsonval.** DC only, even scale, very sensitive, reads the **average**. Damping by eddy currents in the aluminium frame.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2025-40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The basic permanent magnet moving coil (PMMC) mechanism is often called'), stem_md = 'The basic permanent magnet moving coil (PMMC) mechanism is often called
-', solution_md = '**Idea used:** see *PMMC instrument and rectifier-type meters → The permanent magnet moving coil (PMMC) instrument*.
+', solution_md = '**Answer: (A) d''Arsonval movement.**
 
-**Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+### The idea
+In 1882 the French physicist **d''Arsonval** hung a coil between the poles of a magnet: the grandfather of all moving coil meters. Weston then made it portable.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B) G Arsonval** is a mis-spelt twin. The trap.
+- **(C)**, **(D)** are properties of a meter, not names.
+
+```remember
+**PMMC = d''Arsonval.** DC only, even scale, very sensitive, reads the **average**. Damping by eddy currents in the aluminium frame.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2025-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2025'), '40', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5575,19 +5687,39 @@ Zero does **not** mean safe: there are 230 V on the terminals. And too much AC c
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following materials is used for the swamping resistance of moving coil instruments?', 'Which one of the following materials is used for the swamping resistance of moving coil instruments?
-', '**Idea used:** the swamping resistor must hardly change with temperature (see *PMMC instrument and rectifier-type meters → Swamping resistance: temperature compensation*).
+', '**Answer: (B) Manganin.**
 
-Manganin (copper–manganese–nickel) has an almost zero temperature coefficient of resistance.
+### The idea
+The coil is copper: it gets warm, its resistance grows, the meter shows too little. Remedy: put a large resistor in series that does **not** change with heat. Then the copper is only a small part of the whole. Manganin (copper, manganese, nickel) hardly changes at all.
 
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(C) silver**, **(D) brass**: metals like copper, they change with heat.
+- **(A) carbon** goes **down** with heat. The near trap.
+
+```remember
+**Manganin: standard resistors, shunts, swamping.** *Swamping* = drowning the copper''s change. Constantan makes a large thermo-voltage with copper, so not here.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2019-38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following materials is used for the swamping resistance of moving coil instruments?'), stem_md = 'Which one of the following materials is used for the swamping resistance of moving coil instruments?
-', solution_md = '**Idea used:** the swamping resistor must hardly change with temperature (see *PMMC instrument and rectifier-type meters → Swamping resistance: temperature compensation*).
+', solution_md = '**Answer: (B) Manganin.**
 
-Manganin (copper–manganese–nickel) has an almost zero temperature coefficient of resistance.
+### The idea
+The coil is copper: it gets warm, its resistance grows, the meter shows too little. Remedy: put a large resistor in series that does **not** change with heat. Then the copper is only a small part of the whole. Manganin (copper, manganese, nickel) hardly changes at all.
 
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(C) silver**, **(D) brass**: metals like copper, they change with heat.
+- **(A) carbon** goes **down** with heat. The near trap.
+
+```remember
+**Manganin: standard resistors, shunts, swamping.** *Swamping* = drowning the copper''s change. Constantan makes a large thermo-voltage with copper, so not here.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2019-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2019'), '38', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5613,23 +5745,43 @@ Manganin (copper–manganese–nickel) has an almost zero temperature coefficien
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a PMMC instrument, the swamping resistor is used to', 'In a PMMC instrument, the swamping resistor is used to
-', '**Idea used:** see *PMMC instrument and rectifier-type meters → Swamping resistance: temperature compensation*.
+', '**Answer: (C) Compensate for temperature variations.**
 
-A manganin resistor several times bigger than the copper coil, in series with it, makes the total resistance nearly independent of temperature.
+### The idea
+Copper coil: 4% more resistance for each 10 °C. With a manganin resistor three times as large in series, only a quarter of the whole changes: 1%. So the reading stays nearly right on hot days.
 
-**Asked before (APSC):** APSC JE (PHE) 2025 Q22, "A small swamping resistance is put in series with operating coil of a moving-coil ammeter in order to compensate for the effect of" (answer: temperature variation).
+### This question
+Option **(C)**.
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+### Why not the others
+- **(B)** reducing the current: a shunt or multiplier. The great trap, for it too lies in series.
+- **(A) damping**: the aluminium frame. **(D)** it even makes the meter a bit less sensitive.
+
+```remember
+**Swamping = temperature.** Price: less sensitivity.
+```
+
+**Asked before (APSC):** APSC JE (PHE) 2025 Q22, "A small swamping resistance is put in series with operating coil", the same purpose.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2019-39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a PMMC instrument, the swamping resistor is used to'), stem_md = 'In a PMMC instrument, the swamping resistor is used to
-', solution_md = '**Idea used:** see *PMMC instrument and rectifier-type meters → Swamping resistance: temperature compensation*.
+', solution_md = '**Answer: (C) Compensate for temperature variations.**
 
-A manganin resistor several times bigger than the copper coil, in series with it, makes the total resistance nearly independent of temperature.
+### The idea
+Copper coil: 4% more resistance for each 10 °C. With a manganin resistor three times as large in series, only a quarter of the whole changes: 1%. So the reading stays nearly right on hot days.
 
-**Asked before (APSC):** APSC JE (PHE) 2025 Q22, "A small swamping resistance is put in series with operating coil of a moving-coil ammeter in order to compensate for the effect of" (answer: temperature variation).
+### This question
+Option **(C)**.
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+### Why not the others
+- **(B)** reducing the current: a shunt or multiplier. The great trap, for it too lies in series.
+- **(A) damping**: the aluminium frame. **(D)** it even makes the meter a bit less sensitive.
+
+```remember
+**Swamping = temperature.** Price: less sensitivity.
+```
+
+**Asked before (APSC):** APSC JE (PHE) 2025 Q22, "A small swamping resistance is put in series with operating coil", the same purpose.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2019-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2019'), '39', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5725,45 +5877,45 @@ Option **(A)**.
     VALUES (subj, tid, 'NUMERICAL', 'A periodic voltage waveform observed on an oscilloscope across a load is shown. A permanent magnet moving coil (PMMC) meter connected across the same load reads', 'A periodic voltage waveform observed on an oscilloscope across a load is shown. A permanent magnet moving coil (PMMC) meter connected across the same load reads
 
 ![A periodic waveform of period 20 ms: a ramp from 0 to 10 V between 0 and 10 ms, then −5 V from 10 to 12 ms, then +5 V from 12 to 20 ms](fig:q-gate2012-q12)
-', '**Idea used:** a PMMC meter reads the average = area of one period ÷ period (see *PMMC instrument and rectifier-type meters → What a PMMC meter reads*, Worked example 2, which is this question).
+', '**Answer: (A) 4 V.**
 
-```example Working
-:::given period $\given{20}$ ms
-:::find average
-:::step Ramp area (triangle).
-$\tfrac12 \times 10 \times 10 = 50$ V ms
-:::step −5 V for 2 ms.
-$-10$ V ms
-:::step +5 V for 8 ms.
-$+40$ V ms
-:::step Total ÷ period.
-$(50 - 10 + 40)/20 = 80/20 = 4$ V
-:::answer $\ans{4\ \text{V}}$
+### The idea
+A PMMC meter shows the average: all the area over one period, below the line counted minus, divided by the period.
+
+### This question, step by step
+1. Triangle: $\tfrac12\times10\times10 = 50$
+2. $-5\times2 = -10$, $+5\times8 = +40$
+3. $\dfrac{80}{20} = 4$ V. Option **(A)**.
+
+### Why not the others
+- **(B) 5** counts the negative piece as plus ($\frac{100}{20}$). The great trap.
+- **(C)** divides by 10 ms. **(D)** the peak.
+
+```remember
+**PMMC: area with sign. Moving iron: r.m.s.** Always first: which meter?
 ```
-
-**Answer: (A).** *(Official GATE 2012 key.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2012-12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A periodic voltage waveform observed on an oscilloscope across a load is shown. A permanent magnet moving coil (PMMC) meter connected across the same load reads'), stem_md = 'A periodic voltage waveform observed on an oscilloscope across a load is shown. A permanent magnet moving coil (PMMC) meter connected across the same load reads
 
 ![A periodic waveform of period 20 ms: a ramp from 0 to 10 V between 0 and 10 ms, then −5 V from 10 to 12 ms, then +5 V from 12 to 20 ms](fig:q-gate2012-q12)
-', solution_md = '**Idea used:** a PMMC meter reads the average = area of one period ÷ period (see *PMMC instrument and rectifier-type meters → What a PMMC meter reads*, Worked example 2, which is this question).
+', solution_md = '**Answer: (A) 4 V.**
 
-```example Working
-:::given period $\given{20}$ ms
-:::find average
-:::step Ramp area (triangle).
-$\tfrac12 \times 10 \times 10 = 50$ V ms
-:::step −5 V for 2 ms.
-$-10$ V ms
-:::step +5 V for 8 ms.
-$+40$ V ms
-:::step Total ÷ period.
-$(50 - 10 + 40)/20 = 80/20 = 4$ V
-:::answer $\ans{4\ \text{V}}$
+### The idea
+A PMMC meter shows the average: all the area over one period, below the line counted minus, divided by the period.
+
+### This question, step by step
+1. Triangle: $\tfrac12\times10\times10 = 50$
+2. $-5\times2 = -10$, $+5\times8 = +40$
+3. $\dfrac{80}{20} = 4$ V. Option **(A)**.
+
+### Why not the others
+- **(B) 5** counts the negative piece as plus ($\frac{100}{20}$). The great trap.
+- **(C)** divides by 10 ms. **(D)** the peak.
+
+```remember
+**PMMC: area with sign. Moving iron: r.m.s.** Always first: which meter?
 ```
-
-**Answer: (A).** *(Official GATE 2012 key.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5817,49 +5969,45 @@ $(50 - 10 + 40)/20 = 80/20 = 4$ V
     VALUES (subj, tid, 'NUMERICAL', 'The input impedance of the permanent magnet moving coil (PMMC) voltmeter is infinite. Assuming that the diode shown in the figure below is ideal, the...', 'The input impedance of the permanent magnet moving coil (PMMC) voltmeter is infinite. Assuming that the diode shown in the figure below is ideal, the reading of the voltmeter in Volts is
 
 ![Source 14.14 sin(314t) V in series with 1 kΩ feeds a node; from that node to ground: an ideal diode (anode at the node, cathode to ground), a 100 kΩ resistor, and the PMMC voltmeter with its − terminal at the node and + terminal at ground](fig:q-gate2013-q14)
-', '**Idea used:** the PMMC voltmeter reads the average of the voltage between its + and − terminals (see *PMMC instrument and rectifier-type meters → What a PMMC meter reads*). Half-wave average $= V_m/\pi$.
+', '**Answer: (A) 4.46.**
 
-```example Working
-:::given source peak $\given{14.14}$ V, $\given{1\ \text{k}\Omega}$ series, $\given{100\ \text{k}\Omega}$ load, ideal diode from the node to ground
-:::find average of $v_{+} - v_{-}$ = $-v_{node}$
-:::step Positive half cycle: the diode conducts and holds the node at 0 V.
-$v_{node} = 0$
-:::step Negative half cycle: the diode is off; the 1 kΩ and 100 kΩ divide the source.
-$v_{node} = 14.14\sin(314t) \times \dfrac{100}{101}$ (negative)
-:::step Peak at the node in that half.
-$14.14 \times 100/101 \approx 14.0$ V
-:::step The meter sees $-v_{node}$: positive half-sine pulses of 14.0 V peak, every other half cycle. Average of half-wave pulses. $\fx{V_m/\pi}$
-$14.0/3.1416 \approx 4.46$ V
-:::answer $\ans{4.46\ \text{V}}$
+### The idea
+The diode shorts one half of the wave. The meter sees only the other half, and reads its average: $\dfrac{V_m}{\pi}$. Then the sign: the meter is connected upside down, so it shows plus.
+
+### This question, step by step
+1. Positive half: diode on, 0 V
+2. Negative half: $14.14\times\dfrac{100}{101} = 14$ V peak
+3. $\dfrac{14}{\pi} = 4.46$ V. Option **(A)**.
+
+### Why not the others
+- **(B) 3.15** $= \dfrac{9.9}{\pi}$: with the r.m.s. The great trap.
+- **(C)** half. **(D) 0**: the average of the full sine, without the diode.
+
+```remember
+**14.14 = 10√2.** Half-wave average: peak ÷ π.
 ```
-
-The meter''s + terminal is at ground, so the negative half cycles give a positive reading: the answer is not 0.
-
-**Answer: (A).** *(Our solution; GATE 2013 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2013-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The input impedance of the permanent magnet moving coil (PMMC) voltmeter is infinite. Assuming that the diode shown in the figure below is ideal, the...'), stem_md = 'The input impedance of the permanent magnet moving coil (PMMC) voltmeter is infinite. Assuming that the diode shown in the figure below is ideal, the reading of the voltmeter in Volts is
 
 ![Source 14.14 sin(314t) V in series with 1 kΩ feeds a node; from that node to ground: an ideal diode (anode at the node, cathode to ground), a 100 kΩ resistor, and the PMMC voltmeter with its − terminal at the node and + terminal at ground](fig:q-gate2013-q14)
-', solution_md = '**Idea used:** the PMMC voltmeter reads the average of the voltage between its + and − terminals (see *PMMC instrument and rectifier-type meters → What a PMMC meter reads*). Half-wave average $= V_m/\pi$.
+', solution_md = '**Answer: (A) 4.46.**
 
-```example Working
-:::given source peak $\given{14.14}$ V, $\given{1\ \text{k}\Omega}$ series, $\given{100\ \text{k}\Omega}$ load, ideal diode from the node to ground
-:::find average of $v_{+} - v_{-}$ = $-v_{node}$
-:::step Positive half cycle: the diode conducts and holds the node at 0 V.
-$v_{node} = 0$
-:::step Negative half cycle: the diode is off; the 1 kΩ and 100 kΩ divide the source.
-$v_{node} = 14.14\sin(314t) \times \dfrac{100}{101}$ (negative)
-:::step Peak at the node in that half.
-$14.14 \times 100/101 \approx 14.0$ V
-:::step The meter sees $-v_{node}$: positive half-sine pulses of 14.0 V peak, every other half cycle. Average of half-wave pulses. $\fx{V_m/\pi}$
-$14.0/3.1416 \approx 4.46$ V
-:::answer $\ans{4.46\ \text{V}}$
+### The idea
+The diode shorts one half of the wave. The meter sees only the other half, and reads its average: $\dfrac{V_m}{\pi}$. Then the sign: the meter is connected upside down, so it shows plus.
+
+### This question, step by step
+1. Positive half: diode on, 0 V
+2. Negative half: $14.14\times\dfrac{100}{101} = 14$ V peak
+3. $\dfrac{14}{\pi} = 4.46$ V. Option **(A)**.
+
+### Why not the others
+- **(B) 3.15** $= \dfrac{9.9}{\pi}$: with the r.m.s. The great trap.
+- **(C)** half. **(D) 0**: the average of the full sine, without the diode.
+
+```remember
+**14.14 = 10√2.** Half-wave average: peak ÷ π.
 ```
-
-The meter''s + terminal is at ground, so the negative half cycles give a positive reading: the answer is not 0.
-
-**Answer: (A).** *(Our solution; GATE 2013 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2013-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5887,43 +6035,41 @@ The meter''s + terminal is at ground, so the negative half cycles give a positiv
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'An average-reading digital multimeter reads 10 V when fed with a triangular wave, symmetric about the time-axis. For the same input an rms-reading meter...', 'An average-reading digital multimeter reads 10 V when fed with a triangular wave, symmetric about the time-axis. For the same input an rms-reading meter will read
-', '**Idea used:** for a triangular wave, average (of the rectified wave) $= V_m/2$ and rms $= V_m/\sqrt3$ (see *PMMC instrument and rectifier-type meters → Rectifier-type meters (PMMC on ac)*, Worked example 4, which is this question).
+', '**Answer: (A) $\dfrac{20}{\sqrt3}$.**
 
-```example Working
-:::given average reading $\given{10}$ V, triangular wave
-:::find rms
-:::step Average $= V_m/2$.
-$V_m/2 = 10$
-:::step Peak.
-$V_m = 20$ V
-:::step rms.
-$20/\sqrt3$ V
-:::answer $\ans{20/\sqrt3 \approx 11.5\ \text{V}}$
+### The idea
+A triangle with the peak $V_m$: its average height (turned up) is **half**, its r.m.s. is $\dfrac{V_m}{\sqrt3}$. So: average → peak → r.m.s.
+
+### This question, step by step
+1. $\dfrac{V_m}{2} = 10\Rightarrow V_m = 20$ V
+2. $\dfrac{20}{\sqrt3} = 11.5$ V. Option **(A)**.
+
+### Why not the others
+- **(B) $\frac{10}{\sqrt3}$** takes 10 as the peak. The great trap: and it is below the average, impossible.
+- **(C)**, **(D)** above the peak.
+
+```remember
+**R.m.s. always lies between average and peak:** between 10 and 20: only (A). Sine √2, triangle √3, square 1.
 ```
-
-The question (and its options) take "average-reading" to show the true average. A real average-reading meter scaled for sine waves would show $1.11 \times 10 = 11.1$ V instead, and the rms would then be $20/(1.11\sqrt3)$, which is not among the options.
-
-**Answer: (A).** *(Our solution; GATE 2009 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An average-reading digital multimeter reads 10 V when fed with a triangular wave, symmetric about the time-axis. For the same input an rms-reading meter...'), stem_md = 'An average-reading digital multimeter reads 10 V when fed with a triangular wave, symmetric about the time-axis. For the same input an rms-reading meter will read
-', solution_md = '**Idea used:** for a triangular wave, average (of the rectified wave) $= V_m/2$ and rms $= V_m/\sqrt3$ (see *PMMC instrument and rectifier-type meters → Rectifier-type meters (PMMC on ac)*, Worked example 4, which is this question).
+', solution_md = '**Answer: (A) $\dfrac{20}{\sqrt3}$.**
 
-```example Working
-:::given average reading $\given{10}$ V, triangular wave
-:::find rms
-:::step Average $= V_m/2$.
-$V_m/2 = 10$
-:::step Peak.
-$V_m = 20$ V
-:::step rms.
-$20/\sqrt3$ V
-:::answer $\ans{20/\sqrt3 \approx 11.5\ \text{V}}$
+### The idea
+A triangle with the peak $V_m$: its average height (turned up) is **half**, its r.m.s. is $\dfrac{V_m}{\sqrt3}$. So: average → peak → r.m.s.
+
+### This question, step by step
+1. $\dfrac{V_m}{2} = 10\Rightarrow V_m = 20$ V
+2. $\dfrac{20}{\sqrt3} = 11.5$ V. Option **(A)**.
+
+### Why not the others
+- **(B) $\frac{10}{\sqrt3}$** takes 10 as the peak. The great trap: and it is below the average, impossible.
+- **(C)**, **(D)** above the peak.
+
+```remember
+**R.m.s. always lies between average and peak:** between 10 and 20: only (A). Sine √2, triangle √3, square 1.
 ```
-
-The question (and its options) take "average-reading" to show the true average. A real average-reading meter scaled for sine waves would show $1.11 \times 10 = 11.1$ V instead, and the rms would then be $20/(1.11\sqrt3)$, which is not among the options.
-
-**Answer: (A).** *(Our solution; GATE 2009 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '49', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5949,39 +6095,47 @@ The question (and its options) take "average-reading" to show the true average. 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A half-wave rectifier type a.c. voltmeter is fed with a 20 V r.m.s. signal. What is the equivalent d.c. output voltage?', 'A half-wave rectifier type a.c. voltmeter is fed with a 20 V r.m.s. signal. What is the equivalent d.c. output voltage?
-', '**Idea used:** half-wave average $= 0.45 \times$ rms (see *PMMC instrument and rectifier-type meters → Rectifier-type meters (PMMC on ac)*, Worked example 3, which is this question).
+', '**Answer: (B) 9 V.**
 
-```example Working
-:::given $\given{V_{rms} = 20}$ V
-:::find average of the half-wave output
-:::step Peak.
-$\sqrt2 \times 20 = 28.28$ V
-:::step Average $V_m/\pi$.
-$28.28/3.1416 = 9.0$ V
-:::answer $\ans{9\ \text{V}}$
+### The idea
+The half-wave rectifier lets only every second hill through. The meter shows the average of what is left.
+
+```formula
+$$V_{dc} = \frac{V_m}{\pi} = 0.45\,V_{rms}$$
 ```
 
-(D) is the full-wave value ($0.9 \times 20$).
+### This question
+$0.45\times20 = 9$ V. Option **(B)**.
 
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+### Why not the others
+- **(D) 18** is **full**-wave (0.9). The great trap.
+- **(A) 6.4** $= \dfrac{20}{\pi}$: 20 V taken as the peak. **(C)** the same twice.
+
+```remember
+**Half-wave 0.45, full-wave 0.9 of the r.m.s.** So a half-wave voltmeter has only 45% of its DC sensitivity.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2022-29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A half-wave rectifier type a.c. voltmeter is fed with a 20 V r.m.s. signal. What is the equivalent d.c. output voltage?'), stem_md = 'A half-wave rectifier type a.c. voltmeter is fed with a 20 V r.m.s. signal. What is the equivalent d.c. output voltage?
-', solution_md = '**Idea used:** half-wave average $= 0.45 \times$ rms (see *PMMC instrument and rectifier-type meters → Rectifier-type meters (PMMC on ac)*, Worked example 3, which is this question).
+', solution_md = '**Answer: (B) 9 V.**
 
-```example Working
-:::given $\given{V_{rms} = 20}$ V
-:::find average of the half-wave output
-:::step Peak.
-$\sqrt2 \times 20 = 28.28$ V
-:::step Average $V_m/\pi$.
-$28.28/3.1416 = 9.0$ V
-:::answer $\ans{9\ \text{V}}$
+### The idea
+The half-wave rectifier lets only every second hill through. The meter shows the average of what is left.
+
+```formula
+$$V_{dc} = \frac{V_m}{\pi} = 0.45\,V_{rms}$$
 ```
 
-(D) is the full-wave value ($0.9 \times 20$).
+### This question
+$0.45\times20 = 9$ V. Option **(B)**.
 
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+### Why not the others
+- **(D) 18** is **full**-wave (0.9). The great trap.
+- **(A) 6.4** $= \dfrac{20}{\pi}$: 20 V taken as the peak. **(C)** the same twice.
+
+```remember
+**Half-wave 0.45, full-wave 0.9 of the r.m.s.** So a half-wave voltmeter has only 45% of its DC sensitivity.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2022-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2022'), '29', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6007,51 +6161,41 @@ $28.28/3.1416 = 9.0$ V
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The coil of a moving-coil voltmeter is 40 mm long and 30 mm wide, and has 100 turns on it. The control spring exerts a torque of $240 \times 10^{-6}$ N-m...', 'The coil of a moving-coil voltmeter is 40 mm long and 30 mm wide, and has 100 turns on it. The control spring exerts a torque of $240 \times 10^{-6}$ N-m when the deflection is 100 divisions on full scale. If the flux density of the magnetic field in the air gap is 1.0 Wb/m², what is the value of the resistance that must be put in series with the coil to give one volt per division by neglecting the resistance of the voltmeter coil?
-', '**Idea used:** at full scale $NBIA$ equals the spring torque; then a multiplier $R = V/I$ (see *PMMC instrument and rectifier-type meters → Deflecting torque* and *Shunts, multipliers, ohms per volt and loading → Voltmeter: the multiplier*).
+', '**Answer: (C) 50 kΩ.**
 
-```example Working
-:::given $\given{N = 100}$, $\given{A = 40 \times 30\ \text{mm}^2}$, $\given{B = 1}$ T, full-scale torque $\given{240 \times 10^{-6}}$ N m, 100 divisions at 1 V each
-:::find series resistance
-:::step Area.
-$40 \times 10^{-3} \times 30 \times 10^{-3} = 1200 \times 10^{-6} = 1.2 \times 10^{-3}\ \text{m}^2$
-:::step $NBA$.
-$100 \times 1 \times 1.2 \times 10^{-3} = 0.12$
-:::step Full-scale current. $\fx{I = T/(NBA)}$
-$240 \times 10^{-6}/0.12 = 2 \times 10^{-3}$ A
-:::step Full-scale voltage.
-$100 \times 1 = 100$ V
-:::step Resistance.
-$100/(2 \times 10^{-3}) = 50\,000\ \Omega$
-:::answer $\ans{50\ \text{k}\Omega}$
+### The idea
+Two steps. How much current turns the coil to full scale? And what resistance lets just this current flow at 100 V?
+
+### This question, step by step
+1. $NBIA = T$: $100\times1\times(0.04\times0.03)\times I = 240\times10^{-6}$
+2. $0.12I = 240\times10^{-6}\Rightarrow I = 2$ mA
+3. 100 divisions at 1 V: 100 V. $\dfrac{100}{0.002} = 50$ kΩ. Option **(C)**.
+
+### Why not the others
+**(A) 5 kΩ** a lost zero in the area. The trap: mm² to m² is $10^{-6}$.
+
+```remember
+**1 V per division means 100 V at the end.** Volts ÷ mA = kΩ.
 ```
-
-ESE 2026 Q117 repeated this question with options $120 \times 10^3$, $50 \times 10^3$, $5 \times 10^3$ and $12 \times 10^3$ Ω (answer $50 \times 10^3$ Ω).
-
-**Answer: (C).** *(Our solution; UPSC keys not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2024-78', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The coil of a moving-coil voltmeter is 40 mm long and 30 mm wide, and has 100 turns on it. The control spring exerts a torque of $240 \times 10^{-6}$ N-m...'), stem_md = 'The coil of a moving-coil voltmeter is 40 mm long and 30 mm wide, and has 100 turns on it. The control spring exerts a torque of $240 \times 10^{-6}$ N-m when the deflection is 100 divisions on full scale. If the flux density of the magnetic field in the air gap is 1.0 Wb/m², what is the value of the resistance that must be put in series with the coil to give one volt per division by neglecting the resistance of the voltmeter coil?
-', solution_md = '**Idea used:** at full scale $NBIA$ equals the spring torque; then a multiplier $R = V/I$ (see *PMMC instrument and rectifier-type meters → Deflecting torque* and *Shunts, multipliers, ohms per volt and loading → Voltmeter: the multiplier*).
+', solution_md = '**Answer: (C) 50 kΩ.**
 
-```example Working
-:::given $\given{N = 100}$, $\given{A = 40 \times 30\ \text{mm}^2}$, $\given{B = 1}$ T, full-scale torque $\given{240 \times 10^{-6}}$ N m, 100 divisions at 1 V each
-:::find series resistance
-:::step Area.
-$40 \times 10^{-3} \times 30 \times 10^{-3} = 1200 \times 10^{-6} = 1.2 \times 10^{-3}\ \text{m}^2$
-:::step $NBA$.
-$100 \times 1 \times 1.2 \times 10^{-3} = 0.12$
-:::step Full-scale current. $\fx{I = T/(NBA)}$
-$240 \times 10^{-6}/0.12 = 2 \times 10^{-3}$ A
-:::step Full-scale voltage.
-$100 \times 1 = 100$ V
-:::step Resistance.
-$100/(2 \times 10^{-3}) = 50\,000\ \Omega$
-:::answer $\ans{50\ \text{k}\Omega}$
+### The idea
+Two steps. How much current turns the coil to full scale? And what resistance lets just this current flow at 100 V?
+
+### This question, step by step
+1. $NBIA = T$: $100\times1\times(0.04\times0.03)\times I = 240\times10^{-6}$
+2. $0.12I = 240\times10^{-6}\Rightarrow I = 2$ mA
+3. 100 divisions at 1 V: 100 V. $\dfrac{100}{0.002} = 50$ kΩ. Option **(C)**.
+
+### Why not the others
+**(A) 5 kΩ** a lost zero in the area. The trap: mm² to m² is $10^{-6}$.
+
+```remember
+**1 V per division means 100 V at the end.** Volts ÷ mA = kΩ.
 ```
-
-ESE 2026 Q117 repeated this question with options $120 \times 10^3$, $50 \times 10^3$, $5 \times 10^3$ and $12 \times 10^3$ Ω (answer $50 \times 10^3$ Ω).
-
-**Answer: (C).** *(Our solution; UPSC keys not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2024-78', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2024'), '78', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6158,13 +6302,20 @@ Mostly used for AC, for it is cheap and strong and reads the true rms. On DC the
 3. Power consumption in these instruments is lower for low voltage range.
 
 Which of the above statements are correct?
-', '**Idea used:** see *Moving-iron instruments → Errors of moving-iron meters*.
+', '**Answer: (A) 1 and 2 only.**
 
-- 1: MI instruments are robust with a large operating torque. Correct.
-- 2: $T_d \propto I^2$, so ac and dc. Correct.
-- 3: an MI meter needs a fixed number of ampere-turns for full scale, so a **low-range voltmeter** draws a large current and its power consumption is **high**, not low. Wrong.
+### The idea
+A piece of iron is drawn in by the coil: strong and simple, works with AC and DC. But it needs a fixed number of **ampere-turns**. A voltmeter for low voltage must take them with few volts: so much current, much heat.
 
-**Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+### This question
+1 ✓, 2 ✓, 3 ✗ (it is **higher** at low range). Option **(A)**.
+
+### Why not the others
+All others hold 3. The trap: *low voltage, so low power*.
+
+```remember
+**Moving iron: AC and DC, r.m.s., rough and cheap, scale crowded at the beginning.** Low-range voltmeters of this kind are hardly made.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2017-72', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements with regard to Moving Iron (MI) instruments: 1. These instruments possess high operating torque. 2. These instruments can...'), stem_md = 'Consider the following statements with regard to Moving Iron (MI) instruments:
@@ -6174,13 +6325,20 @@ Which of the above statements are correct?
 3. Power consumption in these instruments is lower for low voltage range.
 
 Which of the above statements are correct?
-', solution_md = '**Idea used:** see *Moving-iron instruments → Errors of moving-iron meters*.
+', solution_md = '**Answer: (A) 1 and 2 only.**
 
-- 1: MI instruments are robust with a large operating torque. Correct.
-- 2: $T_d \propto I^2$, so ac and dc. Correct.
-- 3: an MI meter needs a fixed number of ampere-turns for full scale, so a **low-range voltmeter** draws a large current and its power consumption is **high**, not low. Wrong.
+### The idea
+A piece of iron is drawn in by the coil: strong and simple, works with AC and DC. But it needs a fixed number of **ampere-turns**. A voltmeter for low voltage must take them with few volts: so much current, much heat.
 
-**Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+### This question
+1 ✓, 2 ✓, 3 ✗ (it is **higher** at low range). Option **(A)**.
+
+### Why not the others
+All others hold 3. The trap: *low voltage, so low power*.
+
+```remember
+**Moving iron: AC and DC, r.m.s., rough and cheap, scale crowded at the beginning.** Low-range voltmeters of this kind are hardly made.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2017-72', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2017'), '72', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6206,47 +6364,43 @@ Which of the above statements are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A current of $(10 + 5\sin\omega t + 3\sin2\omega t)$ is measured using a moving iron instrument. The reading would be', 'A current of $(10 + 5\sin\omega t + 3\sin2\omega t)$ is measured using a moving iron instrument. The reading would be
-', '**Idea used:** an MI meter reads rms: $\sqrt{I_0^2 + \sum I_m^2/2}$ (see *Moving-iron instruments → Reading of an MI meter: rms*).
+', '**Answer: (C) 10.82 A.**
 
-```example Working
-:::given $\given{I_0 = 10}$, peaks $\given{5}$ and $\given{3}$ A
-:::find rms
-:::step dc squared.
-$10^2 = 100$
-:::step Harmonics: (peak)²/2.
-$25/2 + 9/2 = 12.5 + 4.5 = 17$
-:::step Sum.
-$100 + 17 = 117$
-:::step Root ($10.8^2 = 116.64$).
-$\sqrt{117} \approx 10.82$ A
-:::answer $\ans{10.82\ \text{A}}$
+### The idea
+Moving iron reads r.m.s. Each part heats for itself: squares add, then the root. A DC counts in full, a sine with half of its peak squared.
+
+### This question, step by step
+1. $100+\dfrac{25}{2}+\dfrac92 = 117$
+2. $\sqrt{117} = 10.82$ A. Option **(C)**.
+
+### Why not the others
+- **(B) 10.00** is what a **PMMC** would show. The great trap.
+- **(A) 8.82** is below the DC part: not possible.
+- **(D)** forgets the halves somewhere.
+
+```remember
+$\sqrt{I_0^2+\dfrac{I_1^2}2+\dfrac{I_2^2}2}$. Without the halves: $\sqrt{134} = 11.6$.
 ```
-
-(B) is the PMMC reading.
-
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2017-73', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A current of $(10 + 5\sin\omega t + 3\sin2\omega t)$ is measured using a moving iron instrument. The reading would be'), stem_md = 'A current of $(10 + 5\sin\omega t + 3\sin2\omega t)$ is measured using a moving iron instrument. The reading would be
-', solution_md = '**Idea used:** an MI meter reads rms: $\sqrt{I_0^2 + \sum I_m^2/2}$ (see *Moving-iron instruments → Reading of an MI meter: rms*).
+', solution_md = '**Answer: (C) 10.82 A.**
 
-```example Working
-:::given $\given{I_0 = 10}$, peaks $\given{5}$ and $\given{3}$ A
-:::find rms
-:::step dc squared.
-$10^2 = 100$
-:::step Harmonics: (peak)²/2.
-$25/2 + 9/2 = 12.5 + 4.5 = 17$
-:::step Sum.
-$100 + 17 = 117$
-:::step Root ($10.8^2 = 116.64$).
-$\sqrt{117} \approx 10.82$ A
-:::answer $\ans{10.82\ \text{A}}$
+### The idea
+Moving iron reads r.m.s. Each part heats for itself: squares add, then the root. A DC counts in full, a sine with half of its peak squared.
+
+### This question, step by step
+1. $100+\dfrac{25}{2}+\dfrac92 = 117$
+2. $\sqrt{117} = 10.82$ A. Option **(C)**.
+
+### Why not the others
+- **(B) 10.00** is what a **PMMC** would show. The great trap.
+- **(A) 8.82** is below the DC part: not possible.
+- **(D)** forgets the halves somewhere.
+
+```remember
+$\sqrt{I_0^2+\dfrac{I_1^2}2+\dfrac{I_2^2}2}$. Without the halves: $\sqrt{134} = 11.6$.
 ```
-
-(B) is the PMMC reading.
-
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2017-73', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2017'), '73', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6272,43 +6426,41 @@ $\sqrt{117} \approx 10.82$ A
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A moving iron instrument has full scale current of 100 mA. It is converted into a 250 V voltmeter by using a series resistance made of a material having...', 'A moving iron instrument has full scale current of 100 mA. It is converted into a 250 V voltmeter by using a series resistance made of a material having negligible resistance temperature coefficient. The meter has a resistance of 320 Ω at 20 °C. After carrying a steady current of 100 mA for a long time, the resistance of the coil increases to 369 Ω due to self heating. When a voltage of 250 V is applied continuously, the error due to self-heating will be nearly
-', '**Idea used:** the reading follows the current, which falls as the coil heats (see *Moving-iron instruments → Errors of moving-iron meters*, Worked example 5, which is this question).
+', '**Answer: (B) −1.9%.**
 
-```example Working
-:::given $\given{I_{fs} = 0.1}$ A, $\given{250}$ V, coil $\given{320 \to 369\ \Omega}$
-:::find % error
-:::step Total (cold).
-$250/0.1 = 2500\ \Omega$
-:::step Series resistor.
-$2500 - 320 = 2180\ \Omega$
-:::step Total (hot).
-$2180 + 369 = 2549\ \Omega$
-:::step Fractional fall in current.
-$\dfrac{2549 - 2500}{2549} = \dfrac{49}{2549} \approx 0.0192$
-:::answer $\ans{\approx -1.9\%}$
+### The idea
+The coil gets hot, its resistance grows, less current flows, the meter shows less. How much less? As much as the **whole** resistance grew.
+
+### This question, step by step
+1. Whole, cold: $\dfrac{250}{0.1} = 2500\ \Omega$
+2. Grown by $369-320 = 49\ \Omega$: 2549
+3. $\dfrac{2500}{2549}-1 = -1.9\%$. Option **(B)**.
+
+### Why not the others
+15% ($\frac{49}{320}$) would be the great trap: the coil alone. **(A)**, **(C)**, **(D)** slips.
+
+```remember
+**The large series resistor saves it.** Higher range → smaller error. $\dfrac{49}{2500}\approx2\%$ in the head.
 ```
-
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2019-41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A moving iron instrument has full scale current of 100 mA. It is converted into a 250 V voltmeter by using a series resistance made of a material having...'), stem_md = 'A moving iron instrument has full scale current of 100 mA. It is converted into a 250 V voltmeter by using a series resistance made of a material having negligible resistance temperature coefficient. The meter has a resistance of 320 Ω at 20 °C. After carrying a steady current of 100 mA for a long time, the resistance of the coil increases to 369 Ω due to self heating. When a voltage of 250 V is applied continuously, the error due to self-heating will be nearly
-', solution_md = '**Idea used:** the reading follows the current, which falls as the coil heats (see *Moving-iron instruments → Errors of moving-iron meters*, Worked example 5, which is this question).
+', solution_md = '**Answer: (B) −1.9%.**
 
-```example Working
-:::given $\given{I_{fs} = 0.1}$ A, $\given{250}$ V, coil $\given{320 \to 369\ \Omega}$
-:::find % error
-:::step Total (cold).
-$250/0.1 = 2500\ \Omega$
-:::step Series resistor.
-$2500 - 320 = 2180\ \Omega$
-:::step Total (hot).
-$2180 + 369 = 2549\ \Omega$
-:::step Fractional fall in current.
-$\dfrac{2549 - 2500}{2549} = \dfrac{49}{2549} \approx 0.0192$
-:::answer $\ans{\approx -1.9\%}$
+### The idea
+The coil gets hot, its resistance grows, less current flows, the meter shows less. How much less? As much as the **whole** resistance grew.
+
+### This question, step by step
+1. Whole, cold: $\dfrac{250}{0.1} = 2500\ \Omega$
+2. Grown by $369-320 = 49\ \Omega$: 2549
+3. $\dfrac{2500}{2549}-1 = -1.9\%$. Option **(B)**.
+
+### Why not the others
+15% ($\frac{49}{320}$) would be the great trap: the coil alone. **(A)**, **(C)**, **(D)** slips.
+
+```remember
+**The large series resistor saves it.** Higher range → smaller error. $\dfrac{49}{2500}\approx2\%$ in the head.
 ```
-
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2019-41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2019'), '41', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6334,15 +6486,39 @@ $\dfrac{2549 - 2500}{2549} = \dfrac{49}{2549} \approx 0.0192$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following instruments is the most sensitive of the moving iron mechanism and has the most linear scale?', 'Which one of the following instruments is the most sensitive of the moving iron mechanism and has the most linear scale?
-', '**Idea used:** see *Moving-iron instruments → The moving-iron (MI) instrument*. Only (D) is a moving-iron mechanism at all; among MI types the radial-vane repulsion type is the most sensitive and most linear.
+', '**Answer: (D) Radial vane repulsion.**
 
-**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+### The idea
+Moving iron meters come as *attraction* and *repulsion* type. In the repulsion type two irons lie in the coil, one fixed, one movable. They get the same poles and push each other away. If the irons are flat **radial** plates, the force is well spread: most sensitive, most even scale.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(A)**, **(B)**, **(C)** are no moving iron mechanisms at all. So only one can be right.
+- Within the family the rival would be the *concentric vane*: scale more crowded.
+
+```remember
+**Read *of the moving iron mechanism*:** it strikes out three.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2021-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following instruments is the most sensitive of the moving iron mechanism and has the most linear scale?'), stem_md = 'Which one of the following instruments is the most sensitive of the moving iron mechanism and has the most linear scale?
-', solution_md = '**Idea used:** see *Moving-iron instruments → The moving-iron (MI) instrument*. Only (D) is a moving-iron mechanism at all; among MI types the radial-vane repulsion type is the most sensitive and most linear.
+', solution_md = '**Answer: (D) Radial vane repulsion.**
 
-**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+### The idea
+Moving iron meters come as *attraction* and *repulsion* type. In the repulsion type two irons lie in the coil, one fixed, one movable. They get the same poles and push each other away. If the irons are flat **radial** plates, the force is well spread: most sensitive, most even scale.
+
+### This question
+Option **(D)**.
+
+### Why not the others
+- **(A)**, **(B)**, **(C)** are no moving iron mechanisms at all. So only one can be right.
+- Within the family the rival would be the *concentric vane*: scale more crowded.
+
+```remember
+**Read *of the moving iron mechanism*:** it strikes out three.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2021-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2021'), '16', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6368,19 +6544,39 @@ $\dfrac{2549 - 2500}{2549} = \dfrac{49}{2549} \approx 0.0192$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following statements is correct regarding moving-iron instrument when voltages or currents are measured?', 'Which one of the following statements is correct regarding moving-iron instrument when voltages or currents are measured?
-', '**Idea used:** hysteresis in the iron (see *Moving-iron instruments → Errors of moving-iron meters*).
+', '**Answer: (C) It indicates the higher value of the measurement for descending values.**
 
-When the current is coming down, the iron keeps some of the magnetism it had at the higher current, so the force (and the reading) is a little **higher** than for the same current going up.
+### The idea
+Iron has a memory. Coming down from a large current it keeps some of its magnetism (**hysteresis**). So at the same current there is a bit more pull than on the way up. The meter shows a little **more**.
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(B)** has the direction exchanged. The great trap.
+- **(D)** the same, turned. **(A)** only without hysteresis.
+
+```remember
+**Going down: iron still full of the past → reads high.** Cure: small irons of nickel-iron, worked at low flux. Matters with DC.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2024-79', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following statements is correct regarding moving-iron instrument when voltages or currents are measured?'), stem_md = 'Which one of the following statements is correct regarding moving-iron instrument when voltages or currents are measured?
-', solution_md = '**Idea used:** hysteresis in the iron (see *Moving-iron instruments → Errors of moving-iron meters*).
+', solution_md = '**Answer: (C) It indicates the higher value of the measurement for descending values.**
 
-When the current is coming down, the iron keeps some of the magnetism it had at the higher current, so the force (and the reading) is a little **higher** than for the same current going up.
+### The idea
+Iron has a memory. Coming down from a large current it keeps some of its magnetism (**hysteresis**). So at the same current there is a bit more pull than on the way up. The meter shows a little **more**.
 
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(B)** has the direction exchanged. The great trap.
+- **(D)** the same, turned. **(A)** only without hysteresis.
+
+```remember
+**Going down: iron still full of the past → reads high.** Cure: small irons of nickel-iron, worked at low flux. Matters with DC.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2024-79', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2024'), '79', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6412,11 +6608,20 @@ When the current is coming down, the iron keeps some of the magnetism it had at 
 3. Whatever be the polarity of the current in the coil, the deflection of a moving-iron instrument is in the same direction.
 
 Which of the above statements is/are correct?
-', '**Idea used:** $\theta \propto I^2$ (see *Moving-iron instruments → Deflecting torque*).
+', '**Answer: (D) 1 and 3.**
 
-1 is true; 3 follows from 1 (the square is positive for either polarity); 2 is false: the square law makes the scale non-uniform (cramped at the start).
+### The idea
+The torque goes with $I^2$. A square is always positive: turn the current round, and the needle still goes the same way (3 ✓). But a square also makes an **uneven** scale: crowded at the start, wide later (2 ✗).
 
-**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+### This question
+Option **(D)**.
+
+### Why not the others
+All others hold 2, or leave out 3. The trap in 2: even scale belongs to the **PMMC**.
+
+```remember
+**From $I^2$ follow all three:** works on AC, does not mind polarity, uneven scale.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2026-118', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements regarding moving-iron instruments: 1. Moving-iron instruments have their deflection proportional to the square of the...'), stem_md = 'Consider the following statements regarding moving-iron instruments:
@@ -6426,11 +6631,20 @@ Which of the above statements is/are correct?
 3. Whatever be the polarity of the current in the coil, the deflection of a moving-iron instrument is in the same direction.
 
 Which of the above statements is/are correct?
-', solution_md = '**Idea used:** $\theta \propto I^2$ (see *Moving-iron instruments → Deflecting torque*).
+', solution_md = '**Answer: (D) 1 and 3.**
 
-1 is true; 3 follows from 1 (the square is positive for either polarity); 2 is false: the square law makes the scale non-uniform (cramped at the start).
+### The idea
+The torque goes with $I^2$. A square is always positive: turn the current round, and the needle still goes the same way (3 ✓). But a square also makes an **uneven** scale: crowded at the start, wide later (2 ✗).
 
-**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+### This question
+Option **(D)**.
+
+### Why not the others
+All others hold 2, or leave out 3. The trap in 2: even scale belongs to the **PMMC**.
+
+```remember
+**From $I^2$ follow all three:** works on AC, does not mind polarity, uneven scale.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2026-118', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2026'), '118', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6458,41 +6672,41 @@ Which of the above statements is/are correct?
     VALUES (subj, tid, 'NUMERICAL', 'The saw-tooth voltage waveform shown in the figure is fed to a moving iron voltmeter. Its reading would be close to .', 'The saw-tooth voltage waveform shown in the figure is fed to a moving iron voltmeter. Its reading would be close to __________.
 
 ![Saw-tooth voltage: rises linearly from 0 to 100 V in 20 ms, drops to 0, rises again to 100 V at 40 ms](fig:q-gate2014-s2-q19)
-', '**Idea used:** an MI meter reads rms; rms of a saw-tooth (ramp) $= V_m/\sqrt3$ (see *Moving-iron instruments → Reading of an MI meter: rms*, Worked example 4, which is this question).
+', '**Answer: (B) 57.7.**
 
-```example Working
-:::given ramp to $\given{100}$ V
-:::find rms
-:::step Average of $v^2$ for a ramp.
-$100^2/3$
-:::step Root.
-$100/\sqrt3 = 100/1.732 \approx 57.7$ V
-:::answer $\ans{\approx 57.7\ \text{V}}$
+### The idea
+Moving iron reads r.m.s. A ramp from 0 to $V_m$ has the r.m.s. $\dfrac{V_m}{\sqrt3}$ (for the average of $x^2$ from 0 to 1 is ⅓).
+
+### This question
+$\dfrac{100}{1.732} = 57.7$ V. Option **(B)**.
+
+### Why not the others
+- **(A) 50** the average: a PMMC would show it. The great trap.
+- **(C) 70.7** for a sine. **(D)** the peak.
+
+```remember
+**All straight ramps and triangles: ÷ √3.** Square: ÷ 1. Sine: ÷ √2.
 ```
-
-(A) is the average (a PMMC would read it); (C) uses the sine-wave factor.
-
-**Answer: about 57.7 V (key range 56 to 59).** *(Official GATE 2014 key.)*
 ', 'READY', 'NAT', 56, 59, 2, 'OFFICIAL_KEY', 'gate-2014-s2-q19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The saw-tooth voltage waveform shown in the figure is fed to a moving iron voltmeter. Its reading would be close to .'), stem_md = 'The saw-tooth voltage waveform shown in the figure is fed to a moving iron voltmeter. Its reading would be close to __________.
 
 ![Saw-tooth voltage: rises linearly from 0 to 100 V in 20 ms, drops to 0, rises again to 100 V at 40 ms](fig:q-gate2014-s2-q19)
-', solution_md = '**Idea used:** an MI meter reads rms; rms of a saw-tooth (ramp) $= V_m/\sqrt3$ (see *Moving-iron instruments → Reading of an MI meter: rms*, Worked example 4, which is this question).
+', solution_md = '**Answer: (B) 57.7.**
 
-```example Working
-:::given ramp to $\given{100}$ V
-:::find rms
-:::step Average of $v^2$ for a ramp.
-$100^2/3$
-:::step Root.
-$100/\sqrt3 = 100/1.732 \approx 57.7$ V
-:::answer $\ans{\approx 57.7\ \text{V}}$
+### The idea
+Moving iron reads r.m.s. A ramp from 0 to $V_m$ has the r.m.s. $\dfrac{V_m}{\sqrt3}$ (for the average of $x^2$ from 0 to 1 is ⅓).
+
+### This question
+$\dfrac{100}{1.732} = 57.7$ V. Option **(B)**.
+
+### Why not the others
+- **(A) 50** the average: a PMMC would show it. The great trap.
+- **(C) 70.7** for a sine. **(D)** the peak.
+
+```remember
+**All straight ramps and triangles: ÷ √3.** Square: ÷ 1. Sine: ÷ √2.
 ```
-
-(A) is the average (a PMMC would read it); (C) uses the sine-wave factor.
-
-**Answer: about 57.7 V (key range 56 to 59).** *(Official GATE 2014 key.)*
 ', status = 'READY', answer_type = 'NAT', nat_min = 56, nat_max = 59, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-q19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6538,41 +6752,43 @@ $100/\sqrt3 = 100/1.732 \approx 57.7$ V
     VALUES (subj, tid, 'NUMERICAL', 'A periodic waveform observed across a load is represented by $$V(t) = \begin{cases} 1 + \sin\omega t & 0 \le \omega t < 6\pi \\ -1 + \sin\omega t & 6\pi \le...', 'A periodic waveform observed across a load is represented by
 $$V(t) = \begin{cases} 1 + \sin\omega t & 0 \le \omega t < 6\pi \\ -1 + \sin\omega t & 6\pi \le \omega t < 12\pi \end{cases}$$
 The measured value, using moving iron voltmeter connected across the load, is
-', '**Idea used:** rms of dc + sine is $\sqrt{V_0^2 + V_m^2/2}$; the sign of the dc part does not matter once squared (see *Moving-iron instruments → Reading of an MI meter: rms*).
+', '**Answer: (A) $\sqrt{\dfrac32}$.**
 
-```example Working
-:::given first half: $\given{+1 + \sin\omega t}$; second half: $\given{-1 + \sin\omega t}$ (each lasts whole sine cycles)
-:::find rms
-:::step Mean square of $+1 + \sin\omega t$.
-$1^2 + \tfrac12 = 1.5$
-:::step Mean square of $-1 + \sin\omega t$ (the cross term $\mp2\sin\omega t$ averages to zero over whole cycles).
-$(-1)^2 + \tfrac12 = 1.5$
-:::step Both halves have mean square 1.5, so the whole period does too. Root.
-$\sqrt{1.5} = \sqrt{3/2}$
-:::answer $\ans{\sqrt{3/2}\ \text{V}}$
+### The idea
+Half of the time +1 and a sine, half of the time −1 and a sine. For the r.m.s. the sign of the 1 does not matter: it is squared. So both halves heat alike.
+
+### This question
+$\sqrt{1^2+\dfrac{1^2}{2}} = \sqrt{\dfrac32}$. Option **(A)**.
+
+### Why not the others
+- **(C) $\frac32$** forgets the root. The great trap.
+- **(B)**, **(D)** upside down.
+- A PMMC would show 0.
+
+```remember
+**DC² + peak²/2, then the root.** Works in each piece, if it holds whole waves.
 ```
-
-**Answer: (A).** *(Official GATE 2014 key.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2014-s3-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A periodic waveform observed across a load is represented by $$V(t) = \begin{cases} 1 + \sin\omega t & 0 \le \omega t < 6\pi \\ -1 + \sin\omega t & 6\pi \le...'), stem_md = 'A periodic waveform observed across a load is represented by
 $$V(t) = \begin{cases} 1 + \sin\omega t & 0 \le \omega t < 6\pi \\ -1 + \sin\omega t & 6\pi \le \omega t < 12\pi \end{cases}$$
 The measured value, using moving iron voltmeter connected across the load, is
-', solution_md = '**Idea used:** rms of dc + sine is $\sqrt{V_0^2 + V_m^2/2}$; the sign of the dc part does not matter once squared (see *Moving-iron instruments → Reading of an MI meter: rms*).
+', solution_md = '**Answer: (A) $\sqrt{\dfrac32}$.**
 
-```example Working
-:::given first half: $\given{+1 + \sin\omega t}$; second half: $\given{-1 + \sin\omega t}$ (each lasts whole sine cycles)
-:::find rms
-:::step Mean square of $+1 + \sin\omega t$.
-$1^2 + \tfrac12 = 1.5$
-:::step Mean square of $-1 + \sin\omega t$ (the cross term $\mp2\sin\omega t$ averages to zero over whole cycles).
-$(-1)^2 + \tfrac12 = 1.5$
-:::step Both halves have mean square 1.5, so the whole period does too. Root.
-$\sqrt{1.5} = \sqrt{3/2}$
-:::answer $\ans{\sqrt{3/2}\ \text{V}}$
+### The idea
+Half of the time +1 and a sine, half of the time −1 and a sine. For the r.m.s. the sign of the 1 does not matter: it is squared. So both halves heat alike.
+
+### This question
+$\sqrt{1^2+\dfrac{1^2}{2}} = \sqrt{\dfrac32}$. Option **(A)**.
+
+### Why not the others
+- **(C) $\frac32$** forgets the root. The great trap.
+- **(B)**, **(D)** upside down.
+- A PMMC would show 0.
+
+```remember
+**DC² + peak²/2, then the root.** Works in each piece, if it holds whole waves.
 ```
-
-**Answer: (A).** *(Official GATE 2014 key.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s3-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q47', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6598,47 +6814,43 @@ $\sqrt{1.5} = \sqrt{3/2}$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A dc voltage with ripple is given by $v(t) = [100 + 10\sin(\omega t) - 5\sin(3\omega t)]$ volts. Measurements of this voltage $v(t)$, made by moving-coil...', 'A dc voltage with ripple is given by $v(t) = [100 + 10\sin(\omega t) - 5\sin(3\omega t)]$ volts. Measurements of this voltage $v(t)$, made by moving-coil and moving-iron voltmeters, show readings of $V_1$ and $V_2$ respectively. The value of $V_2 - V_1$, in volts, is __________.
-', '**Idea used:** moving coil (PMMC) reads the average; moving iron reads the rms (see *Moving-iron instruments → Reading of an MI meter: rms*).
+', '**Answer: (A) 0.31.**
 
-```example Working
-:::given $\given{V_0 = 100}$, sine peaks $\given{10}$ and $\given{5}$ V
-:::find $V_2 - V_1$
-:::step Moving coil: sines average to zero.
-$V_1 = 100$ V
-:::step Moving iron: mean square.
-$100^2 + \dfrac{10^2}{2} + \dfrac{5^2}{2} = 10\,000 + 50 + 12.5 = 10\,062.5$
-:::step Square root without a calculator: $\sqrt{100^2 + \Delta} \approx 100 + \dfrac{\Delta}{200}$, with $\Delta = 62.5$.
-$V_2 \approx 100 + 62.5/200 = 100.31$ V
-:::step Difference.
-$100.31 - 100 = 0.31$ V
-:::answer $\ans{V_2 - V_1 \approx 0.31\ \text{V}}$
+### The idea
+Moving coil: average = the DC alone, 100 V. Moving iron: r.m.s., a tiny bit more, for the ripple heats too.
+
+### This question, step by step
+1. $V_1 = 100$
+2. $V_2 = \sqrt{10000+50+12.5} = \sqrt{10062.5} = 100.31$
+3. Difference 0.31 V. Option **(A)**.
+
+### Why not the others
+- **(C) 7.9** $= \sqrt{62.5}$: the ripple alone. The great trap: it does not add straight.
+- **(D) 0.62** forgets the half. **(B)** no ripple.
+
+```remember
+**Small addition under the root: half of it.** $\dfrac{62.5}{2\times100} = 0.31$.
 ```
-
-(C) is the rms of the ripple alone ($\sqrt{62.5}$); (D) forgets the ½ in the sine''s mean square.
-
-**Answer: about 0.31 V (key range 0.30 to 0.33).** *(Official GATE 2016 key.)*
 ', 'READY', 'NAT', 0.3, 0.33, 2, 'OFFICIAL_KEY', 'gate2016-s1-q53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A dc voltage with ripple is given by $v(t) = [100 + 10\sin(\omega t) - 5\sin(3\omega t)]$ volts. Measurements of this voltage $v(t)$, made by moving-coil...'), stem_md = 'A dc voltage with ripple is given by $v(t) = [100 + 10\sin(\omega t) - 5\sin(3\omega t)]$ volts. Measurements of this voltage $v(t)$, made by moving-coil and moving-iron voltmeters, show readings of $V_1$ and $V_2$ respectively. The value of $V_2 - V_1$, in volts, is __________.
-', solution_md = '**Idea used:** moving coil (PMMC) reads the average; moving iron reads the rms (see *Moving-iron instruments → Reading of an MI meter: rms*).
+', solution_md = '**Answer: (A) 0.31.**
 
-```example Working
-:::given $\given{V_0 = 100}$, sine peaks $\given{10}$ and $\given{5}$ V
-:::find $V_2 - V_1$
-:::step Moving coil: sines average to zero.
-$V_1 = 100$ V
-:::step Moving iron: mean square.
-$100^2 + \dfrac{10^2}{2} + \dfrac{5^2}{2} = 10\,000 + 50 + 12.5 = 10\,062.5$
-:::step Square root without a calculator: $\sqrt{100^2 + \Delta} \approx 100 + \dfrac{\Delta}{200}$, with $\Delta = 62.5$.
-$V_2 \approx 100 + 62.5/200 = 100.31$ V
-:::step Difference.
-$100.31 - 100 = 0.31$ V
-:::answer $\ans{V_2 - V_1 \approx 0.31\ \text{V}}$
+### The idea
+Moving coil: average = the DC alone, 100 V. Moving iron: r.m.s., a tiny bit more, for the ripple heats too.
+
+### This question, step by step
+1. $V_1 = 100$
+2. $V_2 = \sqrt{10000+50+12.5} = \sqrt{10062.5} = 100.31$
+3. Difference 0.31 V. Option **(A)**.
+
+### Why not the others
+- **(C) 7.9** $= \sqrt{62.5}$: the ripple alone. The great trap: it does not add straight.
+- **(D) 0.62** forgets the half. **(B)** no ripple.
+
+```remember
+**Small addition under the root: half of it.** $\dfrac{62.5}{2\times100} = 0.31$.
 ```
-
-(C) is the rms of the ripple alone ($\sqrt{62.5}$); (D) forgets the ½ in the sine''s mean square.
-
-**Answer: about 0.31 V (key range 0.30 to 0.33).** *(Official GATE 2016 key.)*
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.3, nat_max = 0.33, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q53', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6664,47 +6876,43 @@ $100.31 - 100 = 0.31$ V
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The inductance of a certain moving-iron ammeter is expressed as $L = 10 + 3\theta - \dfrac{\theta^2}{4}\ \mu\text{H}$, where $\theta$ is the deflection in...', 'The inductance of a certain moving-iron ammeter is expressed as $L = 10 + 3\theta - \dfrac{\theta^2}{4}\ \mu\text{H}$, where $\theta$ is the deflection in radian from the zero position. The control spring torque is $25 \times 10^{-6}$ Nm/radian. The deflection of the pointer in radian when the meter carries a current of 5 A, is
-', '**Idea used:** $\tfrac12I^2\,dL/d\theta = k\theta$ (see *Moving-iron instruments → Deflecting torque*, Worked example 2, which is this question).
+', '**Answer: (C) 1.2.**
 
-```example Working
-:::given $\given{dL/d\theta = 3 - \theta/2}$ μH/rad, $\given{k = 25}$ μN m/rad, $\given{I = 5}$ A
-:::find $\theta$
-:::step Balance (micro-units cancel).
-$\tfrac12 \times 25 \times (3 - 0.5\theta) = 25\theta$
-:::step Left side.
-$37.5 - 6.25\theta = 25\theta$
-:::step Collect.
-$37.5 = 31.25\theta$
-:::step Divide.
-$\theta = 1.2$ rad
-:::answer $\ans{1.2\ \text{rad}}$
+### The idea
+The coil''s push: $\tfrac12I^2\dfrac{dL}{d\theta}$: how fast the inductance grows. The spring pulls back with $k\theta$. Where both are equal, the needle stands.
+
+### This question, step by step
+1. $\dfrac{dL}{d\theta} = 3-\dfrac\theta2$ (in µH)
+2. $12.5\left(3-\dfrac\theta2\right) = 25\theta$ (the micros go out)
+3. $37.5 = 31.25\theta\Rightarrow\theta = 1.2$. Option **(C)**.
+
+### Why not the others
+- **(A) 2.4** forgets the ½. The great trap.
+- **(B)**, **(D)** slips in the derivative.
+
+```remember
+**½ I² dL/dθ = kθ.** The 10 µH do not matter: only the change does.
 ```
-
-(B) comes from forgetting the $-\theta/2$ term ($37.5/25 = 1.5$ is not even an option), (A) from dropping the ½.
-
-**Answer: (C).** *(Our solution; GATE 2003 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2003-81', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The inductance of a certain moving-iron ammeter is expressed as $L = 10 + 3\theta - \dfrac{\theta^2}{4}\ \mu\text{H}$, where $\theta$ is the deflection in...'), stem_md = 'The inductance of a certain moving-iron ammeter is expressed as $L = 10 + 3\theta - \dfrac{\theta^2}{4}\ \mu\text{H}$, where $\theta$ is the deflection in radian from the zero position. The control spring torque is $25 \times 10^{-6}$ Nm/radian. The deflection of the pointer in radian when the meter carries a current of 5 A, is
-', solution_md = '**Idea used:** $\tfrac12I^2\,dL/d\theta = k\theta$ (see *Moving-iron instruments → Deflecting torque*, Worked example 2, which is this question).
+', solution_md = '**Answer: (C) 1.2.**
 
-```example Working
-:::given $\given{dL/d\theta = 3 - \theta/2}$ μH/rad, $\given{k = 25}$ μN m/rad, $\given{I = 5}$ A
-:::find $\theta$
-:::step Balance (micro-units cancel).
-$\tfrac12 \times 25 \times (3 - 0.5\theta) = 25\theta$
-:::step Left side.
-$37.5 - 6.25\theta = 25\theta$
-:::step Collect.
-$37.5 = 31.25\theta$
-:::step Divide.
-$\theta = 1.2$ rad
-:::answer $\ans{1.2\ \text{rad}}$
+### The idea
+The coil''s push: $\tfrac12I^2\dfrac{dL}{d\theta}$: how fast the inductance grows. The spring pulls back with $k\theta$. Where both are equal, the needle stands.
+
+### This question, step by step
+1. $\dfrac{dL}{d\theta} = 3-\dfrac\theta2$ (in µH)
+2. $12.5\left(3-\dfrac\theta2\right) = 25\theta$ (the micros go out)
+3. $37.5 = 31.25\theta\Rightarrow\theta = 1.2$. Option **(C)**.
+
+### Why not the others
+- **(A) 2.4** forgets the ½. The great trap.
+- **(B)**, **(D)** slips in the derivative.
+
+```remember
+**½ I² dL/dθ = kθ.** The 10 µH do not matter: only the change does.
 ```
-
-(B) comes from forgetting the $-\theta/2$ term ($37.5/25 = 1.5$ is not even an option), (A) from dropping the ½.
-
-**Answer: (C).** *(Our solution; GATE 2003 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2003-81', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '81', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6996,11 +7204,20 @@ High frequency → use **heat**. Thermocouple meter: small currents, any frequen
 3. Uses the thermocouple for heating.
 
 Which of the above statements are correct?
-', '**Idea used:** a true-rms voltmeter senses heating with a thermocouple (see *Dynamometer, thermocouple and electrostatic instruments → Thermal (thermocouple) instruments*).
+', '**Answer: (D) 1, 2 and 3.**
 
-Heating gives true rms for any waveform (1, 2). The thermocouple (with its heater) is the sensing element (3; the wording "for heating" is loose but this is the intended statement).
+### The idea
+Cheap meters measure the average and multiply by 1.11, which is right only for a sine. A **true r.m.s.** meter goes back to what r.m.s. means: heat. The voltage heats a small wire, a thermocouple feels how warm it gets. Heat does not ask for the shape of the wave.
 
-**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+### This question
+1 ✓, 2 ✓, 3 ✓ (the thermocouple with its heater senses the heating). Option **(D)**.
+
+### Why not the others
+**(A)** doubts 3, because strictly the heater heats and the thermocouple measures. The trap: the wording is loose, but the principle is meant.
+
+```remember
+**Heat = r.m.s. by nature.** Any wave, up to high frequency. Weak point: slow, and easily burnt by overload.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2020-40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'True RMS-reading voltmeter 1. Measures the RMS value of voltage accurately. 2. Eliminates the error due to waveform. 3. Uses the thermocouple for heating....'), stem_md = 'True RMS-reading voltmeter
@@ -7010,11 +7227,20 @@ Heating gives true rms for any waveform (1, 2). The thermocouple (with its heate
 3. Uses the thermocouple for heating.
 
 Which of the above statements are correct?
-', solution_md = '**Idea used:** a true-rms voltmeter senses heating with a thermocouple (see *Dynamometer, thermocouple and electrostatic instruments → Thermal (thermocouple) instruments*).
+', solution_md = '**Answer: (D) 1, 2 and 3.**
 
-Heating gives true rms for any waveform (1, 2). The thermocouple (with its heater) is the sensing element (3; the wording "for heating" is loose but this is the intended statement).
+### The idea
+Cheap meters measure the average and multiply by 1.11, which is right only for a sine. A **true r.m.s.** meter goes back to what r.m.s. means: heat. The voltage heats a small wire, a thermocouple feels how warm it gets. Heat does not ask for the shape of the wave.
 
-**Answer: (D).** *(Our solution; UPSC key not in the dump.)*
+### This question
+1 ✓, 2 ✓, 3 ✓ (the thermocouple with its heater senses the heating). Option **(D)**.
+
+### Why not the others
+**(A)** doubts 3, because strictly the heater heats and the thermocouple measures. The trap: the wording is loose, but the principle is meant.
+
+```remember
+**Heat = r.m.s. by nature.** Any wave, up to high frequency. Weak point: slow, and easily burnt by overload.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2020-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2020'), '40', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7040,19 +7266,37 @@ Heating gives true rms for any waveform (1, 2). The thermocouple (with its heate
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following statements is not correct for electrodynamometer type instrument?', 'Which one of the following statements is not correct for electrodynamometer type instrument?
-', '**Idea used:** see *Dynamometer, thermocouple and electrostatic instruments → Deflecting torque*.
+', '**Answer: (B) The deflecting torque is inversely proportional to the square of the current.**
 
-As an ammeter the torque is **directly** proportional to $I^2$, so (B) is the wrong statement. (A), (C), (D) are true.
+### The idea
+A fixed coil and a moving coil. No iron, no magnet: the current makes its own field. So the current counts twice: once for the field, once for the force on the coil. Torque goes **with** $I^2$.
 
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+### This question
+*Not correct* is asked. *Inversely* would mean: more current, less push. Nonsense: option **(B)**.
+
+### Why not the others
+**(C)**, **(D)** true: a square is positive on AC and DC, so one can calibrate on DC and use it on AC. **(A)** usual ranges.
+
+```remember
+**Dynamometer = transfer instrument:** set with DC, valid for AC. As wattmeter: $I_1I_2\cos\phi$, even scale.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2022-34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following statements is not correct for electrodynamometer type instrument?'), stem_md = 'Which one of the following statements is not correct for electrodynamometer type instrument?
-', solution_md = '**Idea used:** see *Dynamometer, thermocouple and electrostatic instruments → Deflecting torque*.
+', solution_md = '**Answer: (B) The deflecting torque is inversely proportional to the square of the current.**
 
-As an ammeter the torque is **directly** proportional to $I^2$, so (B) is the wrong statement. (A), (C), (D) are true.
+### The idea
+A fixed coil and a moving coil. No iron, no magnet: the current makes its own field. So the current counts twice: once for the field, once for the force on the coil. Torque goes **with** $I^2$.
 
-**Answer: (B).** *(Our solution; UPSC key not in the dump.)*
+### This question
+*Not correct* is asked. *Inversely* would mean: more current, less push. Nonsense: option **(B)**.
+
+### Why not the others
+**(C)**, **(D)** true: a square is positive on AC and DC, so one can calibrate on DC and use it on AC. **(A)** usual ranges.
+
+```remember
+**Dynamometer = transfer instrument:** set with DC, valid for AC. As wattmeter: $I_1I_2\cos\phi$, even scale.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2022-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2022'), '34', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7078,19 +7322,41 @@ As an ammeter the torque is **directly** proportional to $I^2$, so (B) is the wr
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'What is the equation for deflection of the pointer in an electrodynamometer-type instrument when it is operated with AC?', 'What is the equation for deflection of the pointer in an electrodynamometer-type instrument when it is operated with AC?
-', '**Idea used:** on ac the average of $i_1i_2$ is $I_1I_2\cos\phi$ (see *Dynamometer, thermocouple and electrostatic instruments → Deflecting torque*).
+', '**Answer: (A) $\theta = \dfrac{I_1I_2}{k}\cos\phi\dfrac{dM}{d\theta}$.**
 
-(C) is the dc equation. (D) is the special case of one current through both coils (an ammeter), not the general ac equation asked. (B) mixes units.
+### The idea
+Each moment the push is $i_1i_2\dfrac{dM}{d\theta}$. The needle is heavy and shows the average. The average of two sines with angle $\phi$ between them is $I_1I_2\cos\phi$ (r.m.s. values). The spring: $\div k$.
 
-**Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(C)** is the DC formula, no angle. The great trap.
+- **(D)** only for one current in both coils (ammeter).
+- **(B)** $I^2$ twice: units wrong.
+
+```remember
+**The cos φ comes by itself.** That is why this instrument is the natural wattmeter.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2026-119', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'What is the equation for deflection of the pointer in an electrodynamometer-type instrument when it is operated with AC?'), stem_md = 'What is the equation for deflection of the pointer in an electrodynamometer-type instrument when it is operated with AC?
-', solution_md = '**Idea used:** on ac the average of $i_1i_2$ is $I_1I_2\cos\phi$ (see *Dynamometer, thermocouple and electrostatic instruments → Deflecting torque*).
+', solution_md = '**Answer: (A) $\theta = \dfrac{I_1I_2}{k}\cos\phi\dfrac{dM}{d\theta}$.**
 
-(C) is the dc equation. (D) is the special case of one current through both coils (an ammeter), not the general ac equation asked. (B) mixes units.
+### The idea
+Each moment the push is $i_1i_2\dfrac{dM}{d\theta}$. The needle is heavy and shows the average. The average of two sines with angle $\phi$ between them is $I_1I_2\cos\phi$ (r.m.s. values). The spring: $\div k$.
 
-**Answer: (A).** *(Our solution; UPSC key not in the dump.)*
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(C)** is the DC formula, no angle. The great trap.
+- **(D)** only for one current in both coils (ammeter).
+- **(B)** $I^2$ twice: units wrong.
+
+```remember
+**The cos φ comes by itself.** That is why this instrument is the natural wattmeter.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2026-119', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2026'), '119', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7116,43 +7382,43 @@ As an ammeter the torque is **directly** proportional to $I^2$, so (B) is the wr
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The dc current flowing in a circuit is measured by two ammeters, one PMMC and another electrodynamometer type, connected in series. The PMMC meter contains...', 'The dc current flowing in a circuit is measured by two ammeters, one PMMC and another electrodynamometer type, connected in series. The PMMC meter contains 100 turns in the coil, the flux density in the air gap is 0.2 Wb/m², and the area of the coil is 80 mm². The electrodynamometer ammeter has a change in mutual inductance with respect to deflection of 0.5 mH/deg. The spring constants of both the meters are equal. The value of current, at which the deflections of the two meters are same, is __________.
-', '**Idea used:** PMMC torque $NBAI$; dynamometer torque $I^2\,dM/d\theta$; equal springs and equal deflection mean equal torques (see *Dynamometer, thermocouple and electrostatic instruments → Deflecting torque*, Worked example 1, which is this question).
+', '**Answer: (C) 3.2.**
 
-```example Working
-:::given $\given{NBA = 100 \times 0.2 \times 80 \times 10^{-6}}$; $\given{dM/d\theta = 0.5 \times 10^{-3}}$ per degree
-:::find $I$
-:::step PMMC constant.
-$100 \times 0.2 = 20$; $20 \times 80 \times 10^{-6} = 1.6 \times 10^{-3}$
-:::step Equate torques.
-$1.6 \times 10^{-3}\,I = 0.5 \times 10^{-3}\,I^2$
-:::step Divide.
-$I = 1.6/0.5 = 3.2$ A
-:::answer $\ans{3.2\ \text{A}}$
+### The idea
+PMMC: torque $NBAI$, grows with $I$. Dynamometer: torque $I^2\dfrac{dM}{d\theta}$, grows with $I^2$. Equal springs, equal deflection: equal torques. One $I$ cancels.
+
+### This question, step by step
+1. $I = \dfrac{NBA}{dM/d\theta}$
+2. $NBA = 100\times0.2\times80\times10^{-6} = 1.6\times10^{-3}$
+3. $\dfrac{1.6}{0.5} = 3.2$ A. Option **(C)**.
+
+### Why not the others
+- **(B) 1.6** forgets the 0.5. The great trap.
+- **(A)** a lost zero. **(D)** twice.
+
+```remember
+**A line and a parabola meet once (besides zero).** Below 3.2 A the PMMC shows more, above it the dynamometer.
 ```
-
-The key takes both torques "per degree" with the same spring constant, exactly as above.
-
-**Answer: about 3.2 A (key range 3.0 to 3.4).** *(Official GATE 2014 key.)*
 ', 'READY', 'NAT', 3.0, 3.4, 3, 'OFFICIAL_KEY', 'gate-2014-s1-q48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The dc current flowing in a circuit is measured by two ammeters, one PMMC and another electrodynamometer type, connected in series. The PMMC meter contains...'), stem_md = 'The dc current flowing in a circuit is measured by two ammeters, one PMMC and another electrodynamometer type, connected in series. The PMMC meter contains 100 turns in the coil, the flux density in the air gap is 0.2 Wb/m², and the area of the coil is 80 mm². The electrodynamometer ammeter has a change in mutual inductance with respect to deflection of 0.5 mH/deg. The spring constants of both the meters are equal. The value of current, at which the deflections of the two meters are same, is __________.
-', solution_md = '**Idea used:** PMMC torque $NBAI$; dynamometer torque $I^2\,dM/d\theta$; equal springs and equal deflection mean equal torques (see *Dynamometer, thermocouple and electrostatic instruments → Deflecting torque*, Worked example 1, which is this question).
+', solution_md = '**Answer: (C) 3.2.**
 
-```example Working
-:::given $\given{NBA = 100 \times 0.2 \times 80 \times 10^{-6}}$; $\given{dM/d\theta = 0.5 \times 10^{-3}}$ per degree
-:::find $I$
-:::step PMMC constant.
-$100 \times 0.2 = 20$; $20 \times 80 \times 10^{-6} = 1.6 \times 10^{-3}$
-:::step Equate torques.
-$1.6 \times 10^{-3}\,I = 0.5 \times 10^{-3}\,I^2$
-:::step Divide.
-$I = 1.6/0.5 = 3.2$ A
-:::answer $\ans{3.2\ \text{A}}$
+### The idea
+PMMC: torque $NBAI$, grows with $I$. Dynamometer: torque $I^2\dfrac{dM}{d\theta}$, grows with $I^2$. Equal springs, equal deflection: equal torques. One $I$ cancels.
+
+### This question, step by step
+1. $I = \dfrac{NBA}{dM/d\theta}$
+2. $NBA = 100\times0.2\times80\times10^{-6} = 1.6\times10^{-3}$
+3. $\dfrac{1.6}{0.5} = 3.2$ A. Option **(C)**.
+
+### Why not the others
+- **(B) 1.6** forgets the 0.5. The great trap.
+- **(A)** a lost zero. **(D)** twice.
+
+```remember
+**A line and a parabola meet once (besides zero).** Below 3.2 A the PMMC shows more, above it the dynamometer.
 ```
-
-The key takes both torques "per degree" with the same spring constant, exactly as above.
-
-**Answer: about 3.2 A (key range 3.0 to 3.4).** *(Official GATE 2014 key.)*
 ', status = 'READY', answer_type = 'NAT', nat_min = 3.0, nat_max = 3.4, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s1-q48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q48', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7663,55 +7929,41 @@ The voltage outside is the same each time. A larger multiplier lets less current
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two ammeters X and Y have resistances of 1.2 Ω and 1.5 Ω respectively and they give full-scale deflection with 150 mA and 250 mA respectively. The ranges...', 'Two ammeters X and Y have resistances of 1.2 Ω and 1.5 Ω respectively and they give full-scale deflection with 150 mA and 250 mA respectively. The ranges have been extended by connecting shunts so as to give full scale deflection with 15 A. The ammeters along with shunts are connected in parallel and then placed in a circuit in which the total current flowing is 15 A. The current in amperes indicated in ammeter X is __________.
-', '**Idea used:** each ammeter-with-shunt is a resistance equal to (full-scale voltage)/(15 A); in parallel, current divides inversely as resistance (see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*).
+', '**Answer: (C) 10.1.**
 
-```example Working
-:::given X: $\given{1.2\ \Omega}$, $\given{0.15}$ A; Y: $\given{1.5\ \Omega}$, $\given{0.25}$ A; both extended to 15 A
-:::find current in X when 15 A total flows
-:::step Full-scale voltage of X.
-$1.2 \times 0.15 = 0.18$ V
-:::step Resistance of X with its shunt.
-$0.18/15 = 0.012\ \Omega$
-:::step Full-scale voltage of Y.
-$1.5 \times 0.25 = 0.375$ V
-:::step Resistance of Y with its shunt.
-$0.375/15 = 0.025\ \Omega$
-:::step Current divider: X gets the share of the **other** resistance.
-$15 \times \dfrac{0.025}{0.012 + 0.025} = 15 \times \dfrac{0.025}{0.037}$
-:::step Work out ($25/37 \approx 0.676$).
-$15 \times 0.676 \approx 10.1$ A
-:::answer $\ans{\approx 10.1\ \text{A}}$
+### The idea
+Each meter with its shunt is one small resistor: at 15 A it has just the coil''s full-scale voltage. The two are in parallel, so the current divides the opposite way to these resistances.
+
+### This question, step by step
+1. X: $1.2\times0.15 = 0.18$ V at 15 A. Y: $1.5\times0.25 = 0.375$ V at 15 A
+2. $I_X = 15\times\dfrac{0.375}{0.18+0.375} = 15\times0.676 = 10.1$ A. Option **(C)**.
+
+### Why not the others
+- **(B) 7.5** halves: equal range is not equal resistance. The great trap.
+- **(A)** near Y''s share (4.9 A). **(D)** no.
+
+```remember
+**Resistance of an ammeter = its full-scale volts ÷ its range.** The smaller takes more. In the parting **the other one** stands above.
 ```
-
-Each meter reads its own current, because each is scaled to 15 A.
-
-**Answer: about 10.1 A (key range 9.9 to 10.3).** *(Official GATE 2014 key.)*
 ', 'READY', 'NAT', 9.9, 10.3, 3, 'OFFICIAL_KEY', 'gate-2014-s2-q48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two ammeters X and Y have resistances of 1.2 Ω and 1.5 Ω respectively and they give full-scale deflection with 150 mA and 250 mA respectively. The ranges...'), stem_md = 'Two ammeters X and Y have resistances of 1.2 Ω and 1.5 Ω respectively and they give full-scale deflection with 150 mA and 250 mA respectively. The ranges have been extended by connecting shunts so as to give full scale deflection with 15 A. The ammeters along with shunts are connected in parallel and then placed in a circuit in which the total current flowing is 15 A. The current in amperes indicated in ammeter X is __________.
-', solution_md = '**Idea used:** each ammeter-with-shunt is a resistance equal to (full-scale voltage)/(15 A); in parallel, current divides inversely as resistance (see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*).
+', solution_md = '**Answer: (C) 10.1.**
 
-```example Working
-:::given X: $\given{1.2\ \Omega}$, $\given{0.15}$ A; Y: $\given{1.5\ \Omega}$, $\given{0.25}$ A; both extended to 15 A
-:::find current in X when 15 A total flows
-:::step Full-scale voltage of X.
-$1.2 \times 0.15 = 0.18$ V
-:::step Resistance of X with its shunt.
-$0.18/15 = 0.012\ \Omega$
-:::step Full-scale voltage of Y.
-$1.5 \times 0.25 = 0.375$ V
-:::step Resistance of Y with its shunt.
-$0.375/15 = 0.025\ \Omega$
-:::step Current divider: X gets the share of the **other** resistance.
-$15 \times \dfrac{0.025}{0.012 + 0.025} = 15 \times \dfrac{0.025}{0.037}$
-:::step Work out ($25/37 \approx 0.676$).
-$15 \times 0.676 \approx 10.1$ A
-:::answer $\ans{\approx 10.1\ \text{A}}$
+### The idea
+Each meter with its shunt is one small resistor: at 15 A it has just the coil''s full-scale voltage. The two are in parallel, so the current divides the opposite way to these resistances.
+
+### This question, step by step
+1. X: $1.2\times0.15 = 0.18$ V at 15 A. Y: $1.5\times0.25 = 0.375$ V at 15 A
+2. $I_X = 15\times\dfrac{0.375}{0.18+0.375} = 15\times0.676 = 10.1$ A. Option **(C)**.
+
+### Why not the others
+- **(B) 7.5** halves: equal range is not equal resistance. The great trap.
+- **(A)** near Y''s share (4.9 A). **(D)** no.
+
+```remember
+**Resistance of an ammeter = its full-scale volts ÷ its range.** The smaller takes more. In the parting **the other one** stands above.
 ```
-
-Each meter reads its own current, because each is scaled to 15 A.
-
-**Answer: about 10.1 A (key range 9.9 to 10.3).** *(Official GATE 2014 key.)*
 ', status = 'READY', answer_type = 'NAT', nat_min = 9.9, nat_max = 10.3, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-q48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q48', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7737,43 +7989,39 @@ Each meter reads its own current, because each is scaled to 15 A.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A (0–50 A) moving coil ammeter has a voltage drop of 0.1 V across its terminals at full scale deflection. The external shunt resistance (in milliohms)...', 'A (0–50 A) moving coil ammeter has a voltage drop of 0.1 V across its terminals at full scale deflection. The external shunt resistance (in milliohms) needed to extend its range to (0–500 A) is __________.
-', '**Idea used:** see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*, Worked example 2, which is this question.
+', '**Answer: (B) 0.222.**
 
-```example Working
-:::given full scale $\given{50}$ A at $\given{0.1}$ V; new range $\given{500}$ A
-:::find $R_{sh}$ in mΩ
-:::step Shunt current at full scale.
-$500 - 50 = 450$ A
-:::step Same 0.1 V across it.
-$R_{sh} = 0.1/450\ \Omega$
-:::step In mΩ.
-$100/450 = 0.222$ mΩ
-:::answer $\ans{\approx 0.222\ \text{m}\Omega}$
+### The idea
+At full scale the meter has 0.1 V and 50 A. The remaining 450 A must go through the shunt at the same 0.1 V.
+
+### This question
+$\dfrac{0.1}{450} = 0.222$ mΩ. Option **(B)**.
+
+### Why not the others
+- **(A) 0.20** divides by 500. The great trap: 50 A go through the meter.
+- **(C)** by 400. **(D)** the meter''s own resistance.
+
+```remember
+**Shunt = same volts ÷ rest of the current.** Check: $\dfrac{2}{10-1} = 0.222$ ✓.
 ```
-
-(A) divides by 500 instead of 450.
-
-**Answer: about 0.22 mΩ (key range 0.22 to 0.23).** *(Official GATE 2015 key.)*
 ', 'READY', 'NAT', 0.22, 0.23, 1, 'OFFICIAL_KEY', 'gate-2015-s1-q16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A (0–50 A) moving coil ammeter has a voltage drop of 0.1 V across its terminals at full scale deflection. The external shunt resistance (in milliohms)...'), stem_md = 'A (0–50 A) moving coil ammeter has a voltage drop of 0.1 V across its terminals at full scale deflection. The external shunt resistance (in milliohms) needed to extend its range to (0–500 A) is __________.
-', solution_md = '**Idea used:** see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*, Worked example 2, which is this question.
+', solution_md = '**Answer: (B) 0.222.**
 
-```example Working
-:::given full scale $\given{50}$ A at $\given{0.1}$ V; new range $\given{500}$ A
-:::find $R_{sh}$ in mΩ
-:::step Shunt current at full scale.
-$500 - 50 = 450$ A
-:::step Same 0.1 V across it.
-$R_{sh} = 0.1/450\ \Omega$
-:::step In mΩ.
-$100/450 = 0.222$ mΩ
-:::answer $\ans{\approx 0.222\ \text{m}\Omega}$
+### The idea
+At full scale the meter has 0.1 V and 50 A. The remaining 450 A must go through the shunt at the same 0.1 V.
+
+### This question
+$\dfrac{0.1}{450} = 0.222$ mΩ. Option **(B)**.
+
+### Why not the others
+- **(A) 0.20** divides by 500. The great trap: 50 A go through the meter.
+- **(C)** by 400. **(D)** the meter''s own resistance.
+
+```remember
+**Shunt = same volts ÷ rest of the current.** Check: $\dfrac{2}{10-1} = 0.222$ ✓.
 ```
-
-(A) divides by 500 instead of 450.
-
-**Answer: about 0.22 mΩ (key range 0.22 to 0.23).** *(Official GATE 2015 key.)*
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.22, nat_max = 0.23, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-q16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7799,35 +8047,41 @@ $100/450 = 0.222$ mΩ
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 0–1 Ampere moving iron ammeter has an internal resistance of 50 mΩ and inductance of 0.1 mH. A shunt coil is connected to extend its range to 0–10 Ampere...', 'A 0–1 Ampere moving iron ammeter has an internal resistance of 50 mΩ and inductance of 0.1 mH. A shunt coil is connected to extend its range to 0–10 Ampere for all operating frequencies. The time constant in milliseconds and resistance in mΩ of the shunt coil respectively are
-', '**Idea used:** for all frequencies the shunt must have the meter''s time constant (see *Shunts, multipliers, ohms per volt and loading → Shunt for ac (moving-iron ammeters)*, Worked example 4, which is this question).
+', '**Answer: (A) 2, 5.55.**
 
-```example Working
-:::given $\given{R_m = 0.05\ \Omega}$, $\given{L_m = 0.1}$ mH, $\given{m = 10}$
-:::find $L/R$ and $R_{sh}$
-:::step Meter time constant.
-$0.1 \times 10^{-3}/0.05 = 2 \times 10^{-3}$ s $= 2$ ms
-:::step Shunt resistance.
-$50/9 \approx 5.55$ mΩ
-:::answer $\ans{2\ \text{ms},\ 5.55\ \text{m}\Omega}$
+### The idea
+With AC the coil''s inductance matters too. If the frequency changes, the parting between meter and shunt would shift. Unless both have the **same** $\dfrac LR$: then both change in the same way, and the parting stays.
+
+### This question, step by step
+1. $\dfrac{0.1\text{ mH}}{50\text{ m}\Omega} = 2$ ms
+2. Shunt: $\dfrac{50}{10-1} = 5.55$ mΩ. Option **(A)**.
+
+### Why not the others
+- **(B) 1** no division by 9.
+- **(D)** has the numbers exchanged and twisted. The trap when reading fast. **(C)** no.
+
+```remember
+**For all frequencies: equal time constants.** Same thought as in a compensated probe (there: equal $RC$).
 ```
-
-**Answer: (A).** *(Official GATE 2018 key.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2018-27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 0–1 Ampere moving iron ammeter has an internal resistance of 50 mΩ and inductance of 0.1 mH. A shunt coil is connected to extend its range to 0–10 Ampere...'), stem_md = 'A 0–1 Ampere moving iron ammeter has an internal resistance of 50 mΩ and inductance of 0.1 mH. A shunt coil is connected to extend its range to 0–10 Ampere for all operating frequencies. The time constant in milliseconds and resistance in mΩ of the shunt coil respectively are
-', solution_md = '**Idea used:** for all frequencies the shunt must have the meter''s time constant (see *Shunts, multipliers, ohms per volt and loading → Shunt for ac (moving-iron ammeters)*, Worked example 4, which is this question).
+', solution_md = '**Answer: (A) 2, 5.55.**
 
-```example Working
-:::given $\given{R_m = 0.05\ \Omega}$, $\given{L_m = 0.1}$ mH, $\given{m = 10}$
-:::find $L/R$ and $R_{sh}$
-:::step Meter time constant.
-$0.1 \times 10^{-3}/0.05 = 2 \times 10^{-3}$ s $= 2$ ms
-:::step Shunt resistance.
-$50/9 \approx 5.55$ mΩ
-:::answer $\ans{2\ \text{ms},\ 5.55\ \text{m}\Omega}$
+### The idea
+With AC the coil''s inductance matters too. If the frequency changes, the parting between meter and shunt would shift. Unless both have the **same** $\dfrac LR$: then both change in the same way, and the parting stays.
+
+### This question, step by step
+1. $\dfrac{0.1\text{ mH}}{50\text{ m}\Omega} = 2$ ms
+2. Shunt: $\dfrac{50}{10-1} = 5.55$ mΩ. Option **(A)**.
+
+### Why not the others
+- **(B) 1** no division by 9.
+- **(D)** has the numbers exchanged and twisted. The trap when reading fast. **(C)** no.
+
+```remember
+**For all frequencies: equal time constants.** Same thought as in a compensated probe (there: equal $RC$).
 ```
-
-**Answer: (A).** *(Official GATE 2018 key.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '27', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8404,47 +8658,43 @@ Same meter movement, same Ω/V, on every range. Sensitivity = 1 ÷ full-scale cu
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two 100 V full scale PMMC type dc voltmeters having figure of merits (FOM) of 10 kΩ/V and 20 kΩ/V are connected in series. The series combination can be...', 'Two 100 V full scale PMMC type dc voltmeters having figure of merits (FOM) of 10 kΩ/V and 20 kΩ/V are connected in series. The series combination can be used to measure a maximum dc voltage of __________ (in volts).
-', '**Idea used:** in series the voltage divides by resistance; the higher-resistance meter reaches full scale first (see *Shunts, multipliers, ohms per volt and loading → Voltmeters in series*).
+', '**Answer: (B) 150.**
 
-```example Working
-:::given both 100 V range; $\given{10}$ and $\given{20}$ kΩ/V
-:::find largest total voltage
-:::step Resistances.
-$10 \times 100 = 1$ MΩ; $20 \times 100 = 2$ MΩ
-:::step The 2 MΩ meter takes 2/3 of the total. It may take at most 100 V.
-total $\times \tfrac23 = 100$
-:::step Total.
-$100 \times \tfrac32 = 150$ V
-:::step The other meter then reads.
-$150 - 100 = 50$ V (safe)
-:::answer $\ans{150\ \text{V}}$
+### The idea
+Two meters in series carry the same current. *20 kΩ/V* means: full scale at $\dfrac{1}{20\text{k}} = 50\ \mu$A. *10 kΩ/V*: 100 µA. So the finer one is full first, and then it is the end.
+
+### This question, step by step
+1. Resistances: 1 MΩ and 2 MΩ
+2. At 50 µA: 50 V and 100 V
+3. Together 150 V. Option **(B)**.
+
+### Why not the others
+- **(C) 200** adds the two ranges. The great trap: right only with equal meters.
+- **(A)**, **(D)** no.
+
+```remember
+**In series the more sensitive one gives the limit.** kΩ/V is 1 ÷ full-scale current.
 ```
-
-(C) assumes both can reach full scale together; they cannot, because they share by resistance.
-
-**Answer: 150 V.** *(Our solution; GATE 1995 key not in the dump.)*
 ', 'READY', 'NAT', 150, 150, 2, 'UNVERIFIED', 'gate-1995-2-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two 100 V full scale PMMC type dc voltmeters having figure of merits (FOM) of 10 kΩ/V and 20 kΩ/V are connected in series. The series combination can be...'), stem_md = 'Two 100 V full scale PMMC type dc voltmeters having figure of merits (FOM) of 10 kΩ/V and 20 kΩ/V are connected in series. The series combination can be used to measure a maximum dc voltage of __________ (in volts).
-', solution_md = '**Idea used:** in series the voltage divides by resistance; the higher-resistance meter reaches full scale first (see *Shunts, multipliers, ohms per volt and loading → Voltmeters in series*).
+', solution_md = '**Answer: (B) 150.**
 
-```example Working
-:::given both 100 V range; $\given{10}$ and $\given{20}$ kΩ/V
-:::find largest total voltage
-:::step Resistances.
-$10 \times 100 = 1$ MΩ; $20 \times 100 = 2$ MΩ
-:::step The 2 MΩ meter takes 2/3 of the total. It may take at most 100 V.
-total $\times \tfrac23 = 100$
-:::step Total.
-$100 \times \tfrac32 = 150$ V
-:::step The other meter then reads.
-$150 - 100 = 50$ V (safe)
-:::answer $\ans{150\ \text{V}}$
+### The idea
+Two meters in series carry the same current. *20 kΩ/V* means: full scale at $\dfrac{1}{20\text{k}} = 50\ \mu$A. *10 kΩ/V*: 100 µA. So the finer one is full first, and then it is the end.
+
+### This question, step by step
+1. Resistances: 1 MΩ and 2 MΩ
+2. At 50 µA: 50 V and 100 V
+3. Together 150 V. Option **(B)**.
+
+### Why not the others
+- **(C) 200** adds the two ranges. The great trap: right only with equal meters.
+- **(A)**, **(D)** no.
+
+```remember
+**In series the more sensitive one gives the limit.** kΩ/V is 1 ÷ full-scale current.
 ```
-
-(C) assumes both can reach full scale together; they cannot, because they share by resistance.
-
-**Answer: 150 V.** *(Our solution; GATE 1995 key not in the dump.)*
 ', status = 'READY', answer_type = 'NAT', nat_min = 150, nat_max = 150, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-1995-2-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '2.17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8470,31 +8720,37 @@ $150 - 100 = 50$ V (safe)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'What is the value of shunt resistance of an ammeter, if the range is extended from 1 mA to 10 mA and metre has a resistance of 27 Ω?', 'What is the value of shunt resistance of an ammeter, if the range is extended from 1 mA to 10 mA and metre has a resistance of 27 Ω?
-', '**Idea used:** see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*.
+', '**Answer: (A) 3 Ω.**
 
-```example Working
-:::given $\given{R_m = 27\ \Omega}$, $\given{m = 10}$
-:::find shunt
-:::step Formula.
-$27/(10 - 1) = 27/9 = 3\ \Omega$
-:::answer $\ans{3\ \Omega}$
+### The idea
+The meter may carry only 1 mA. The other 9 mA need a way past it: the shunt. Same voltage, nine times the current: a ninth of the resistance.
+
+### This question
+$\dfrac{27}{10-1} = 3\ \Omega$. Option **(A)**.
+
+### Why not the others
+2.7 ($\frac{27}{10}$) is the great trap, and **(C) 2.5** sits near it. **(B)**, **(D)** no.
+
+```remember
+**Shunt: ÷ (m − 1).** The 1 is the meter''s own share. Whole resistance then: $\dfrac{27}{10} = 2.7\ \Omega$.
 ```
-
-**Answer: (A).** *(Our solution; UPSC key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2021-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'What is the value of shunt resistance of an ammeter, if the range is extended from 1 mA to 10 mA and metre has a resistance of 27 Ω?'), stem_md = 'What is the value of shunt resistance of an ammeter, if the range is extended from 1 mA to 10 mA and metre has a resistance of 27 Ω?
-', solution_md = '**Idea used:** see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*.
+', solution_md = '**Answer: (A) 3 Ω.**
 
-```example Working
-:::given $\given{R_m = 27\ \Omega}$, $\given{m = 10}$
-:::find shunt
-:::step Formula.
-$27/(10 - 1) = 27/9 = 3\ \Omega$
-:::answer $\ans{3\ \Omega}$
+### The idea
+The meter may carry only 1 mA. The other 9 mA need a way past it: the shunt. Same voltage, nine times the current: a ninth of the resistance.
+
+### This question
+$\dfrac{27}{10-1} = 3\ \Omega$. Option **(A)**.
+
+### Why not the others
+2.7 ($\frac{27}{10}$) is the great trap, and **(C) 2.5** sits near it. **(B)**, **(D)** no.
+
+```remember
+**Shunt: ÷ (m − 1).** The 1 is the meter''s own share. Whole resistance then: $\dfrac{27}{10} = 2.7\ \Omega$.
 ```
-
-**Answer: (A).** *(Our solution; UPSC key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2021-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2021'), '14', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8520,39 +8776,41 @@ $27/(10 - 1) = 27/9 = 3\ \Omega$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A moving coil instrument gives full-scale deflection with 15 mA and has a resistance of 5 Ω. The value of resistance to be connected in series to enable it...', 'A moving coil instrument gives full-scale deflection with 15 mA and has a resistance of 5 Ω. The value of resistance to be connected in series to enable it to read up to 100 V is
-', '**Idea used:** $R_{se} = V/I_m - R_m$ (see *Shunts, multipliers, ohms per volt and loading → Voltmeter: the multiplier*).
+', '**Answer: (C) 6661.60 Ω.**
 
-```example Working
-:::given $\given{I_m = 0.015}$ A, $\given{R_m = 5\ \Omega}$, $\given{V = 100}$ V
-:::find $R_{se}$
-:::step Total ($100/0.015 = 100\,000/15$).
-$6666.67\ \Omega$
-:::step Minus coil.
-$6666.67 - 5 = 6661.67\ \Omega$
-:::answer $\ans{\approx 6661.67\ \Omega}$
+### The idea
+At 100 V just 15 mA may flow. The whole must be $\dfrac{100}{0.015}$. The coil already gives 5 Ω of it.
+
+### This question, step by step
+1. $\dfrac{100}{0.015} = 6666.6\ \Omega$
+2. $-5$: 6661.6. Option **(C)**.
+
+### Why not the others
+- **(A) 6666.66** forgets to take off the coil. The great trap.
+- **(B)**, **(D)** wrong subtractions.
+
+```remember
+**Multiplier = V ÷ I − coil.** With such numbers the coil hardly matters, but the options live on it.
 ```
-
-The paper''s options are all printed with odd last digits; the exact value 6661.67 Ω is nearest (C). (A) forgets to subtract the coil.
-
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2021-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A moving coil instrument gives full-scale deflection with 15 mA and has a resistance of 5 Ω. The value of resistance to be connected in series to enable it...'), stem_md = 'A moving coil instrument gives full-scale deflection with 15 mA and has a resistance of 5 Ω. The value of resistance to be connected in series to enable it to read up to 100 V is
-', solution_md = '**Idea used:** $R_{se} = V/I_m - R_m$ (see *Shunts, multipliers, ohms per volt and loading → Voltmeter: the multiplier*).
+', solution_md = '**Answer: (C) 6661.60 Ω.**
 
-```example Working
-:::given $\given{I_m = 0.015}$ A, $\given{R_m = 5\ \Omega}$, $\given{V = 100}$ V
-:::find $R_{se}$
-:::step Total ($100/0.015 = 100\,000/15$).
-$6666.67\ \Omega$
-:::step Minus coil.
-$6666.67 - 5 = 6661.67\ \Omega$
-:::answer $\ans{\approx 6661.67\ \Omega}$
+### The idea
+At 100 V just 15 mA may flow. The whole must be $\dfrac{100}{0.015}$. The coil already gives 5 Ω of it.
+
+### This question, step by step
+1. $\dfrac{100}{0.015} = 6666.6\ \Omega$
+2. $-5$: 6661.6. Option **(C)**.
+
+### Why not the others
+- **(A) 6666.66** forgets to take off the coil. The great trap.
+- **(B)**, **(D)** wrong subtractions.
+
+```remember
+**Multiplier = V ÷ I − coil.** With such numbers the coil hardly matters, but the options live on it.
 ```
-
-The paper''s options are all printed with odd last digits; the exact value 6661.67 Ω is nearest (C). (A) forgets to subtract the coil.
-
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2021-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2021'), '19', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8578,39 +8836,39 @@ The paper''s options are all printed with odd last digits; the exact value 6661.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A moving coil meter of 50 Ω resistance reads up to 25 mA. What is the value of series resistance, so that it can be read up to 10 V?', 'A moving coil meter of 50 Ω resistance reads up to 25 mA. What is the value of series resistance, so that it can be read up to 10 V?
-', '**Idea used:** see *Shunts, multipliers, ohms per volt and loading → Voltmeter: the multiplier*.
+', '**Answer: (C) 350 Ω.**
 
-```example Working
-:::given $\given{R_m = 50\ \Omega}$, $\given{I_m = 0.025}$ A, $\given{V = 10}$ V
-:::find $R_{se}$
-:::step Total.
-$10/0.025 = 400\ \Omega$
-:::step Minus coil.
-$400 - 50 = 350\ \Omega$
-:::answer $\ans{350\ \Omega}$
+### The idea
+Whole resistance needed: volts ÷ full-scale current. Then take off what the coil has.
+
+### This question
+$\dfrac{10}{0.025} = 400$, $-50 = 350\ \Omega$. Option **(C)**.
+
+### Why not the others
+- **(D) 400** the whole, coil included. The great trap.
+- **(A)** takes the coil twice. **(B)** no.
+
+```remember
+**25 mA = 1/40 A: volts × 40.** With $m$: coil alone 1.25 V, $m = 8$, $50\times7 = 350$. ✓
 ```
-
-(D) is the total, not the series part.
-
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2021-22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A moving coil meter of 50 Ω resistance reads up to 25 mA. What is the value of series resistance, so that it can be read up to 10 V?'), stem_md = 'A moving coil meter of 50 Ω resistance reads up to 25 mA. What is the value of series resistance, so that it can be read up to 10 V?
-', solution_md = '**Idea used:** see *Shunts, multipliers, ohms per volt and loading → Voltmeter: the multiplier*.
+', solution_md = '**Answer: (C) 350 Ω.**
 
-```example Working
-:::given $\given{R_m = 50\ \Omega}$, $\given{I_m = 0.025}$ A, $\given{V = 10}$ V
-:::find $R_{se}$
-:::step Total.
-$10/0.025 = 400\ \Omega$
-:::step Minus coil.
-$400 - 50 = 350\ \Omega$
-:::answer $\ans{350\ \Omega}$
+### The idea
+Whole resistance needed: volts ÷ full-scale current. Then take off what the coil has.
+
+### This question
+$\dfrac{10}{0.025} = 400$, $-50 = 350\ \Omega$. Option **(C)**.
+
+### Why not the others
+- **(D) 400** the whole, coil included. The great trap.
+- **(A)** takes the coil twice. **(B)** no.
+
+```remember
+**25 mA = 1/40 A: volts × 40.** With $m$: coil alone 1.25 V, $m = 8$, $50\times7 = 350$. ✓
 ```
-
-(D) is the total, not the series part.
-
-**Answer: (C).** *(Our solution; UPSC key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2021-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2021'), '22', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18396,23 +18654,49 @@ Equal readings: $\phi = 0$. **2 : 1 → 30°**, power factor 0.866. One reads ze
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'While measuring power of a three-phase balanced load by the two-wattmeter method, the readings are 100 W and 250 W. The power factor of the load is', 'While measuring power of a three-phase balanced load by the two-wattmeter method, the readings are 100 W and 250 W. The power factor of the load is
-', '**Idea:** $\tan\phi = \sqrt3\,\dfrac{W_1-W_2}{W_1+W_2}$.
+', '**Answer: (C) 0.803.**
 
-**Steps:** $\tan\phi = 1.732\times150/350 = 0.742$, $\phi = 36.6^\circ$, pf $= $ **0.803**.
+### The idea
+Equal readings: power factor 1. The more unequal, the worse. The formula measures this inequality.
 
-**Trap:** Using $W_2/W_1$ directly.
+```formula
+$$\tan\phi = \sqrt3\,\frac{W_1-W_2}{W_1+W_2}$$
+```
 
-**Also remember:** total power $= W_1 + W_2 = 350$ W.
+### This question, step by step
+1. $1.732\times\dfrac{150}{350} = 0.742$
+2. $\cos\phi = \dfrac{1}{\sqrt{1+0.55}} = 0.803$. Option **(C)**.
+
+### Why not the others
+- **(D) 0.866** is at $W_1 = 2W_2$. A good fence: here 2.5 times, so a bit worse. That strikes it out.
+- **(A)**, **(B)** too low (0.5 is at $W_2 = 0$).
+
+```remember
+**Fence posts: equal → 1. Double → 0.866. One zero → 0.5. One negative → below 0.5.**
+```
 ', 'READY', 'NAT', 0.79, 0.81, 1, 'UNVERIFIED', 'gate-2014-s2-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'While measuring power of a three-phase balanced load by the two-wattmeter method, the readings are 100 W and 250 W. The power factor of the load is'), stem_md = 'While measuring power of a three-phase balanced load by the two-wattmeter method, the readings are 100 W and 250 W. The power factor of the load is
-', solution_md = '**Idea:** $\tan\phi = \sqrt3\,\dfrac{W_1-W_2}{W_1+W_2}$.
+', solution_md = '**Answer: (C) 0.803.**
 
-**Steps:** $\tan\phi = 1.732\times150/350 = 0.742$, $\phi = 36.6^\circ$, pf $= $ **0.803**.
+### The idea
+Equal readings: power factor 1. The more unequal, the worse. The formula measures this inequality.
 
-**Trap:** Using $W_2/W_1$ directly.
+```formula
+$$\tan\phi = \sqrt3\,\frac{W_1-W_2}{W_1+W_2}$$
+```
 
-**Also remember:** total power $= W_1 + W_2 = 350$ W.
+### This question, step by step
+1. $1.732\times\dfrac{150}{350} = 0.742$
+2. $\cos\phi = \dfrac{1}{\sqrt{1+0.55}} = 0.803$. Option **(C)**.
+
+### Why not the others
+- **(D) 0.866** is at $W_1 = 2W_2$. A good fence: here 2.5 times, so a bit worse. That strikes it out.
+- **(A)**, **(B)** too low (0.5 is at $W_2 = 0$).
+
+```remember
+**Fence posts: equal → 1. Double → 0.866. One zero → 0.5. One negative → below 0.5.**
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.79, nat_max = 0.81, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s2-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18438,23 +18722,41 @@ Equal readings: $\phi = 0$. **2 : 1 → 30°**, power factor 0.866. One reads ze
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'An LPF wattmeter of power factor 0.2 has three voltage settings 300 V, 150 V and 75 V, and two current settings 5 A and 10 A. The full scale reading is 150....', 'An LPF wattmeter of power factor 0.2 has three voltage settings 300 V, 150 V and 75 V, and two current settings 5 A and 10 A. The full scale reading is 150. If the wattmeter is used with 150 V voltage setting and 10 A current setting, the multiplying factor of the wattmeter is
-', '**Idea:** Full-scale power of an LPF meter $= V\cdot I\cdot \text{pf}$.
+', '**Answer: (B) 2.**
 
-**Steps:** $150\times10\times0.2 = 300$ W on a 150-division scale: factor **2**.
+### The idea
+A wattmeter''s scale has fixed marks (150), but the plugs change the range. The factor tells how many watts one mark is worth. An **LPF** meter is built for low power factor: it reaches full scale already at pf 0.2.
 
-**Trap:** Forgetting the rated pf (0.2) gives 10.
+### This question, step by step
+1. $150\times10\times0.2 = 300$ W at full scale
+2. $\dfrac{300}{150} = 2$. Option **(B)**.
 
-**Also remember:** LPF meters are used for no-load (OC) tests of transformers.
+### Why not the others
+- 10 (without 0.2) is the great trap, not offered.
+- **(A)** at 5 A. **(C)** at 300 V.
+
+```remember
+**Factor = V × I × rated pf ÷ marks on the scale.** LPF meters serve for the open-circuit test of a transformer.
+```
 ', 'READY', 'NAT', 2, 2, 1, 'UNVERIFIED', 'gate-2014-s3-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An LPF wattmeter of power factor 0.2 has three voltage settings 300 V, 150 V and 75 V, and two current settings 5 A and 10 A. The full scale reading is 150....'), stem_md = 'An LPF wattmeter of power factor 0.2 has three voltage settings 300 V, 150 V and 75 V, and two current settings 5 A and 10 A. The full scale reading is 150. If the wattmeter is used with 150 V voltage setting and 10 A current setting, the multiplying factor of the wattmeter is
-', solution_md = '**Idea:** Full-scale power of an LPF meter $= V\cdot I\cdot \text{pf}$.
+', solution_md = '**Answer: (B) 2.**
 
-**Steps:** $150\times10\times0.2 = 300$ W on a 150-division scale: factor **2**.
+### The idea
+A wattmeter''s scale has fixed marks (150), but the plugs change the range. The factor tells how many watts one mark is worth. An **LPF** meter is built for low power factor: it reaches full scale already at pf 0.2.
 
-**Trap:** Forgetting the rated pf (0.2) gives 10.
+### This question, step by step
+1. $150\times10\times0.2 = 300$ W at full scale
+2. $\dfrac{300}{150} = 2$. Option **(B)**.
 
-**Also remember:** LPF meters are used for no-load (OC) tests of transformers.
+### Why not the others
+- 10 (without 0.2) is the great trap, not offered.
+- **(A)** at 5 A. **(C)** at 300 V.
+
+```remember
+**Factor = V × I × rated pf ÷ marks on the scale.** LPF meters serve for the open-circuit test of a transformer.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 2, nat_max = 2, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s3-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20349,23 +20651,41 @@ CT: in **series**, current forced. Open secondary = danger. PT: in **parallel**,
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The total impedance of the secondary winding, leads, and burden of a 5 A CT is 0.01 Ω. If the fault current is 20 times the rated primary current of the CT,...', 'The total impedance of the secondary winding, leads, and burden of a 5 A CT is 0.01 Ω. If the fault current is 20 times the rated primary current of the CT, the VA output of the CT is
-', '**Idea:** VA $= I_s^2Z$.
+', '**Answer: (D) 100.**
 
-**Steps:** Secondary current $= 20\times5 = 100$ A. VA $= 100^2\times0.01 = $ **100 VA**.
+### The idea
+A CT passes on the fault current, 20 times as much. And VA goes with the **square** of the current.
 
-**Trap:** Using 5 A gives 0.25 VA (the normal burden).
+### This question, step by step
+1. $20\times5 = 100$ A
+2. $100^2\times0.01 = 100$ VA. Option **(D)**.
 
-**Also remember:** heavy fault currents can saturate the CT.
+### Why not the others
+- **(B) 5** $= 0.25\times20$: multiplies the VA only by 20, not by 400. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**20 times current, 400 times VA.** Normal: $5^2\times0.01 = 0.25$ VA. So a small burden keeps the core from saturating.
+```
 ', 'READY', 'NAT', 100, 100, 1, 'UNVERIFIED', 'gate-2019-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The total impedance of the secondary winding, leads, and burden of a 5 A CT is 0.01 Ω. If the fault current is 20 times the rated primary current of the CT,...'), stem_md = 'The total impedance of the secondary winding, leads, and burden of a 5 A CT is 0.01 Ω. If the fault current is 20 times the rated primary current of the CT, the VA output of the CT is
-', solution_md = '**Idea:** VA $= I_s^2Z$.
+', solution_md = '**Answer: (D) 100.**
 
-**Steps:** Secondary current $= 20\times5 = 100$ A. VA $= 100^2\times0.01 = $ **100 VA**.
+### The idea
+A CT passes on the fault current, 20 times as much. And VA goes with the **square** of the current.
 
-**Trap:** Using 5 A gives 0.25 VA (the normal burden).
+### This question, step by step
+1. $20\times5 = 100$ A
+2. $100^2\times0.01 = 100$ VA. Option **(D)**.
 
-**Also remember:** heavy fault currents can saturate the CT.
+### Why not the others
+- **(B) 5** $= 0.25\times20$: multiplies the VA only by 20, not by 400. The great trap.
+- **(A)**, **(C)** no.
+
+```remember
+**20 times current, 400 times VA.** Normal: $5^2\times0.01 = 0.25$ VA. So a small burden keeps the core from saturating.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 100, nat_max = 100, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20495,23 +20815,39 @@ Line = meter × (big ÷ small). Never open the secondary of a CT while current f
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Match the instrument transformers X) Current Transformer (CT) and Y) Potential Transformer (PT) with the features P) Primary is connected in parallel to the...', 'Match the instrument transformers X) Current Transformer (CT) and Y) Potential Transformer (PT) with the features P) Primary is connected in parallel to the grid, Q) Open circuited secondary is not desirable, R) Primary current is the line current, S) Secondary burden affects the primary current.
-', '**Idea:** CT in series, PT in parallel.
+', '**Answer: (C) X matches with Q and R; Y matches with P and S.**
 
-**Steps:** CT: primary current is the line current (R); open secondary is dangerous (Q). PT: primary across the grid (P); its primary current changes with burden (S). **X–Q, R; Y–P, S.**
+### The idea
+**CT**: sits in the line like a ring in a pipe. The line current runs through, whatever hangs on its secondary (R). Open the secondary: all of the line current magnetises, high voltage, danger (Q). **PT**: a small transformer across the line (P). More burden, more primary current, like any transformer (S).
 
-**Trap:** A PT secondary must not be **shorted**; a CT secondary must not be **opened**.
+### This question
+Option **(C)**.
 
-**Also remember:** CT secondary rated 5 A or 1 A; PT secondary 110 V.
+### Why not the others
+- **(D)** gives S to the CT. The great trap: in a CT the load **cannot** command the primary.
+- **(A)**, **(B)** put the CT in parallel.
+
+```remember
+**CT never open. PT never short.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2024-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the instrument transformers X) Current Transformer (CT) and Y) Potential Transformer (PT) with the features P) Primary is connected in parallel to the...'), stem_md = 'Match the instrument transformers X) Current Transformer (CT) and Y) Potential Transformer (PT) with the features P) Primary is connected in parallel to the grid, Q) Open circuited secondary is not desirable, R) Primary current is the line current, S) Secondary burden affects the primary current.
-', solution_md = '**Idea:** CT in series, PT in parallel.
+', solution_md = '**Answer: (C) X matches with Q and R; Y matches with P and S.**
 
-**Steps:** CT: primary current is the line current (R); open secondary is dangerous (Q). PT: primary across the grid (P); its primary current changes with burden (S). **X–Q, R; Y–P, S.**
+### The idea
+**CT**: sits in the line like a ring in a pipe. The line current runs through, whatever hangs on its secondary (R). Open the secondary: all of the line current magnetises, high voltage, danger (Q). **PT**: a small transformer across the line (P). More burden, more primary current, like any transformer (S).
 
-**Trap:** A PT secondary must not be **shorted**; a CT secondary must not be **opened**.
+### This question
+Option **(C)**.
 
-**Also remember:** CT secondary rated 5 A or 1 A; PT secondary 110 V.
+### Why not the others
+- **(D)** gives S to the CT. The great trap: in a CT the load **cannot** command the primary.
+- **(A)**, **(B)** put the CT in parallel.
+
+```remember
+**CT never open. PT never short.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21461,17 +21797,23 @@ One change per sweep → control signal at the **sweep frequency**. Option **(C)
 to −1 at $3T/4$. S2 is a square wave of the same period: +1 for $0 < t < T/2$ and −1 for $T/2 < t < T$.)
 
 The waveform displayed on the screen is
-', '**Idea:** Take the two signals point by point over one period: $(X, Y) = (S2, S1)$.
+', '**Answer: (A) A vertical line at X = +1 from Y = 0 to +1, a vertical line at X = −1 from Y = 0 to −1, joined along the X axis.**
 
-**Steps:**
-1. $0 < t < T/2$: $X = +1$ while $Y$ goes $0 \to 1 \to 0$ → a vertical line at $X = +1$ from 0 up to +1.
-2. $T/2 < t < T$: $X = -1$ while $Y$ goes $0 \to -1 \to 0$ → a vertical line at $X = -1$ from 0 down to −1.
-3. The jumps of $X$ happen when $Y = 0$ → a horizontal trace along the X axis.
-4. Right side up, left side down: option **A**.
+### The idea
+Y moves the spot up and down, X left and right. So walk along the time and ask at each moment: where is the spot?
 
-**Trap:** Option D swaps the sides; check the sign of $X$ while $Y$ is positive.
+### This question, step by step
+1. First half: X stands at +1, Y goes 0, 1, 0: a line on the right, upwards
+2. Second half: X at −1, Y goes 0, −1, 0: a line on the left, downwards
+3. X jumps when Y = 0: a line along the axis. Option **(A)**.
 
-**Also remember:** Y plates = vertical (signal), X plates = horizontal (normally the sweep). Two sines on X and Y give Lissajous figures: $f_y/f_x$ = horizontal tangencies / vertical tangencies.
+### Why not the others
+- **(D)** sides exchanged. The great trap: read which signal goes to which plates.
+- **(C)** two triangles shifted by 90°. **(B)** two square waves.
+
+```remember
+**Read first: S1 to Y, S2 to X.** A jump leaves only a faint line.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2014-s3-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The two signals S1 and S2, shown in figure, are applied to Y and X deflection plates of an oscilloscope. (In words: S1 is a triangle wave of peak 1 and...'), stem_md = 'The two signals S1 and S2, shown in figure, are applied to Y and X deflection plates of an oscilloscope.
@@ -21482,17 +21824,23 @@ The waveform displayed on the screen is
 to −1 at $3T/4$. S2 is a square wave of the same period: +1 for $0 < t < T/2$ and −1 for $T/2 < t < T$.)
 
 The waveform displayed on the screen is
-', solution_md = '**Idea:** Take the two signals point by point over one period: $(X, Y) = (S2, S1)$.
+', solution_md = '**Answer: (A) A vertical line at X = +1 from Y = 0 to +1, a vertical line at X = −1 from Y = 0 to −1, joined along the X axis.**
 
-**Steps:**
-1. $0 < t < T/2$: $X = +1$ while $Y$ goes $0 \to 1 \to 0$ → a vertical line at $X = +1$ from 0 up to +1.
-2. $T/2 < t < T$: $X = -1$ while $Y$ goes $0 \to -1 \to 0$ → a vertical line at $X = -1$ from 0 down to −1.
-3. The jumps of $X$ happen when $Y = 0$ → a horizontal trace along the X axis.
-4. Right side up, left side down: option **A**.
+### The idea
+Y moves the spot up and down, X left and right. So walk along the time and ask at each moment: where is the spot?
 
-**Trap:** Option D swaps the sides; check the sign of $X$ while $Y$ is positive.
+### This question, step by step
+1. First half: X stands at +1, Y goes 0, 1, 0: a line on the right, upwards
+2. Second half: X at −1, Y goes 0, −1, 0: a line on the left, downwards
+3. X jumps when Y = 0: a line along the axis. Option **(A)**.
 
-**Also remember:** Y plates = vertical (signal), X plates = horizontal (normally the sweep). Two sines on X and Y give Lissajous figures: $f_y/f_x$ = horizontal tangencies / vertical tangencies.
+### Why not the others
+- **(D)** sides exchanged. The great trap: read which signal goes to which plates.
+- **(C)** two triangles shifted by 90°. **(B)** two square waves.
+
+```remember
+**Read first: S1 to Y, S2 to X.** A jump leaves only a faint line.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s3-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21528,17 +21876,23 @@ Then the "Signal" and "Ground" probes S$_1$, G$_1$ and S$_2$, G$_2$ of Ch$_1$ an
 (In words: $V_{in}$ drives a series circuit A → R → B → L → C, back to the source. On the screen, both traces share one
 ground line GND$_{12}$. Ch$_1$ starts at GND and rises exponentially to a positive level. Ch$_2$ starts well below GND and
 rises exponentially up to GND.)
-', '**Idea:** In a non-isolated scope both ground clips are joined to earth inside the scope, so G$_1$ and G$_2$ **must be the same point** (else part of the circuit is shorted through earth). This leaves B and C. Then match the shapes.
+', '**Answer: (B) A, B, C, B.**
 
-**Steps:**
-1. After the step, the current rises: $i = I(1 - e^{-t/\tau})$.
-2. Resistor voltage $V_{AB} = iR$: from 0 **rising** to a positive level. This is Ch$_1$ → S$_1$ = A, G$_1$ = B.
-3. Inductor voltage $V_{BC} = V e^{-t/\tau}$, so $V_{CB} = -Ve^{-t/\tau}$: from $-V$ **rising** to 0. This is Ch$_2$ → S$_2$ = C, G$_2$ = B.
-4. Order S$_1$, G$_1$, S$_2$, G$_2$ = A, B, C, B: option **B**.
+### The idea
+Inside such an oscilloscope both ground clips are tied together. So both must go to the **same** point, else they short a part of the circuit. Points: A, then R, B, then L, C.
 
-**Trap:** Option C swaps the channels: Ch$_1$ would then show the inductor voltage.
+### This question, step by step
+1. Ch1 grows from 0 to plus: like the current, so the resistor: A against B
+2. Ch2 jumps to minus and climbs to 0: the coil, seen backwards: C against B
+3. Both grounds at B ✓. Option **(B)**.
 
-**Also remember:** to see a current on a scope, look at the voltage across a resistor; ground both probes at the common point.
+### Why not the others
+- **(A)**, **(D)** two different grounds. The great trap.
+- **(C)** the resistor on Ch2 is upside down, and Ch1 falls.
+
+```remember
+**First the grounds, then the shapes.** Coil: all voltage at the start, none at the end. Resistor: the reverse.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2007-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The probes of a non-isolated, two-channel oscilloscope are clipped to points A, B and C in the circuit of the adjacent figure. $V{in}$ is a square wave of a...'), stem_md = 'The probes of a non-isolated, two-channel oscilloscope are clipped to points A, B and C in the circuit of the adjacent
@@ -21550,17 +21904,23 @@ Then the "Signal" and "Ground" probes S$_1$, G$_1$ and S$_2$, G$_2$ of Ch$_1$ an
 (In words: $V_{in}$ drives a series circuit A → R → B → L → C, back to the source. On the screen, both traces share one
 ground line GND$_{12}$. Ch$_1$ starts at GND and rises exponentially to a positive level. Ch$_2$ starts well below GND and
 rises exponentially up to GND.)
-', solution_md = '**Idea:** In a non-isolated scope both ground clips are joined to earth inside the scope, so G$_1$ and G$_2$ **must be the same point** (else part of the circuit is shorted through earth). This leaves B and C. Then match the shapes.
+', solution_md = '**Answer: (B) A, B, C, B.**
 
-**Steps:**
-1. After the step, the current rises: $i = I(1 - e^{-t/\tau})$.
-2. Resistor voltage $V_{AB} = iR$: from 0 **rising** to a positive level. This is Ch$_1$ → S$_1$ = A, G$_1$ = B.
-3. Inductor voltage $V_{BC} = V e^{-t/\tau}$, so $V_{CB} = -Ve^{-t/\tau}$: from $-V$ **rising** to 0. This is Ch$_2$ → S$_2$ = C, G$_2$ = B.
-4. Order S$_1$, G$_1$, S$_2$, G$_2$ = A, B, C, B: option **B**.
+### The idea
+Inside such an oscilloscope both ground clips are tied together. So both must go to the **same** point, else they short a part of the circuit. Points: A, then R, B, then L, C.
 
-**Trap:** Option C swaps the channels: Ch$_1$ would then show the inductor voltage.
+### This question, step by step
+1. Ch1 grows from 0 to plus: like the current, so the resistor: A against B
+2. Ch2 jumps to minus and climbs to 0: the coil, seen backwards: C against B
+3. Both grounds at B ✓. Option **(B)**.
 
-**Also remember:** to see a current on a scope, look at the voltage across a resistor; ground both probes at the common point.
+### Why not the others
+- **(A)**, **(D)** two different grounds. The great trap.
+- **(C)** the resistor on Ch2 is upside down, and Ch1 falls.
+
+```remember
+**First the grounds, then the shapes.** Coil: all voltage at the start, none at the end. Resistor: the reverse.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2007-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
