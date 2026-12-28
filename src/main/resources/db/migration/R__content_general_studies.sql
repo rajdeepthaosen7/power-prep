@@ -80205,15 +80205,49 @@ Atomic bomb: Oppenheimer. Hydrogen bomb: Edward Teller. First reactor: Fermi. Nu
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'On 18th July, 2023, Prime Minister Narendra Modi inaugurated the new terminal of the Veer Savarkar International Airport. Where is it located?', 'On 18th July, 2023, Prime Minister Narendra Modi inaugurated the new terminal of the Veer Savarkar International Airport. Where is it located?
-', '**Idea:** Veer Savarkar International Airport is at **Port Blair** (Sri Vijaya Puram).
+', '**Answer: (C) Port Blair.**
 
-**Also remember:** Port Blair was renamed Sri Vijaya Puram in 2024.
+### The idea, as a story
+The airport carries the name of **V. D. Savarkar**. Why there? In 1911 the British sent him across the *Kala Pani*, the black water, to the **Cellular Jail**, and he sat there for about ten years. The jail stands in **Port Blair**, in the **Andaman and Nicobar Islands**. So the airport of that town has his name. If you know the jail, you know the airport.
+
+The new terminal, opened on 18 July 2023, has a roof in the shape of a **sea shell**.
+
+### This question
+Veer Savarkar → Cellular Jail → **Port Blair**. Option **(C)**.
+
+### Why not the others
+- **(A) Nasik** is the trap. Savarkar was **born** near Nasik (at Bhagur). But the airport is not there.
+- **(D) Pune** is where he studied, at Fergusson College.
+- **(B) Rajkot** also got a new airport in July 2023, at Hirasar. The same month, another town.
+
+```remember
+**Savarkar → Cellular Jail → Port Blair.** The town''s new name since September 2024: **Sri Vijaya Puram**. Guwahati''s airport = Lokapriya Gopinath Bordoloi.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q71.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-71', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'On 18th July, 2023, Prime Minister Narendra Modi inaugurated the new terminal of the Veer Savarkar International Airport. Where is it located?'), stem_md = 'On 18th July, 2023, Prime Minister Narendra Modi inaugurated the new terminal of the Veer Savarkar International Airport. Where is it located?
-', solution_md = '**Idea:** Veer Savarkar International Airport is at **Port Blair** (Sri Vijaya Puram).
+', solution_md = '**Answer: (C) Port Blair.**
 
-**Also remember:** Port Blair was renamed Sri Vijaya Puram in 2024.
+### The idea, as a story
+The airport carries the name of **V. D. Savarkar**. Why there? In 1911 the British sent him across the *Kala Pani*, the black water, to the **Cellular Jail**, and he sat there for about ten years. The jail stands in **Port Blair**, in the **Andaman and Nicobar Islands**. So the airport of that town has his name. If you know the jail, you know the airport.
+
+The new terminal, opened on 18 July 2023, has a roof in the shape of a **sea shell**.
+
+### This question
+Veer Savarkar → Cellular Jail → **Port Blair**. Option **(C)**.
+
+### Why not the others
+- **(A) Nasik** is the trap. Savarkar was **born** near Nasik (at Bhagur). But the airport is not there.
+- **(D) Pune** is where he studied, at Fergusson College.
+- **(B) Rajkot** also got a new airport in July 2023, at Hirasar. The same month, another town.
+
+```remember
+**Savarkar → Cellular Jail → Port Blair.** The town''s new name since September 2024: **Sri Vijaya Puram**. Guwahati''s airport = Lokapriya Gopinath Bordoloi.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q71.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-71', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '71', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -80383,11 +80417,59 @@ Best-selling **book**: Bible. Best-selling **series**: Harry Potter. *The Hobbit
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following movies was India''s official entry to the Academy Awards, 2023?', 'Which of the following movies was India''s official entry to the Academy Awards, 2023?
-', '**Idea:** **Chhello Show** (Gujarati) was India''s official entry; RRR''s ''Naatu Naatu'' and *The Elephant Whisperers* won Oscars in other categories.
+', '**Answer: (C) Chhello Show.**
+
+### The idea, as a story
+Each year every country may send **one** film for the Oscar called *Best International Feature Film*. In India a jury of the **Film Federation of India** chooses it. In 2022 everybody shouted *RRR!* But the jury sent a small Gujarati film, ***Chhello Show*** (*Last Film Show*), by **Pan Nalin**: a boy in a village of Saurashtra falls in love with the light of the cinema projector.
+
+It came into the short list, but did not win. In the same Oscar night (March 2023) **two other Indian works did win**. That is the whole trap.
+
+| Film | What happened |
+|---|---|
+| **Chhello Show** | India''s **official entry**, no prize |
+| **RRR** | song *Naatu Naatu* won **Best Original Song** (entered by its makers) |
+| **The Elephant Whisperers** | won **Best Documentary Short** |
+
+### This question
+It asks for the ***official entry***, not for a winner. **Chhello Show**, option **(C)**.
+
+### Why not the others
+- **(A) RRR** and **(B) The Elephant Whisperers** won. Our memory gives us the winners first.
+- **(D) Sardar Udham** was talked of for the year before, but *Koozhangal* (Tamil) was sent then.
+
+```remember
+**Official entry ≠ winner.** 2023: *Chhello Show* went, *Naatu Naatu* and *The Elephant Whisperers* won.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q89.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-89', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following movies was India''s official entry to the Academy Awards, 2023?'), stem_md = 'Which of the following movies was India''s official entry to the Academy Awards, 2023?
-', solution_md = '**Idea:** **Chhello Show** (Gujarati) was India''s official entry; RRR''s ''Naatu Naatu'' and *The Elephant Whisperers* won Oscars in other categories.
+', solution_md = '**Answer: (C) Chhello Show.**
+
+### The idea, as a story
+Each year every country may send **one** film for the Oscar called *Best International Feature Film*. In India a jury of the **Film Federation of India** chooses it. In 2022 everybody shouted *RRR!* But the jury sent a small Gujarati film, ***Chhello Show*** (*Last Film Show*), by **Pan Nalin**: a boy in a village of Saurashtra falls in love with the light of the cinema projector.
+
+It came into the short list, but did not win. In the same Oscar night (March 2023) **two other Indian works did win**. That is the whole trap.
+
+| Film | What happened |
+|---|---|
+| **Chhello Show** | India''s **official entry**, no prize |
+| **RRR** | song *Naatu Naatu* won **Best Original Song** (entered by its makers) |
+| **The Elephant Whisperers** | won **Best Documentary Short** |
+
+### This question
+It asks for the ***official entry***, not for a winner. **Chhello Show**, option **(C)**.
+
+### Why not the others
+- **(A) RRR** and **(B) The Elephant Whisperers** won. Our memory gives us the winners first.
+- **(D) Sardar Udham** was talked of for the year before, but *Koozhangal* (Tamil) was sent then.
+
+```remember
+**Official entry ≠ winner.** 2023: *Chhello Show* went, *Naatu Naatu* and *The Elephant Whisperers* won.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q89.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-89', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '89', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -80557,19 +80639,63 @@ ChatGPT was made by **OpenAI** and came out on 30 November 2022. G = makes, P = 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Lithium reserves were newly discovered in which of the following places in India? (i) Reasi, Jammu and Kashmir (ii) Chatrapur, Odisha (iii) Domiasiat,...', 'Lithium reserves were newly discovered in which of the following places in India? (i) Reasi, Jammu and Kashmir (ii) Chatrapur, Odisha (iii) Domiasiat, Meghalaya (iv) Degana, Rajasthan
-', '**Idea:** **Reasi (J&K)** and **Degana (Rajasthan)**, 2023 (APSC''s key).
+', '**Answer: (B) (i) and (iv).**
 
-**Watch out:** only Reasi is a confirmed GSI find. GSI called the Degana news "baseless" on 9 May 2023, so a newer paper may count only Reasi.
+### The idea, as a story
+Lithium is the heart of the battery in your phone and in an electric car. India buys nearly all of it. So in **2023** two pieces of news made a noise.
 
-**Also remember:** Domiasiat is known for uranium.
+- **February 2023:** the Geological Survey of India (GSI) reported 5.9 million tonnes at Salal-Haimana, **Reasi**, in Jammu and Kashmir.
+- **May 2023:** newspapers wrote of a still bigger find at **Degana** in Rajasthan.
+
+The paper was set in that year, and it took both.
+
+### This question, step by step
+1. (i) Reasi ✓
+2. (iii) **Domiasiat**, Meghalaya: known for **uranium**. ✗ So (C) goes.
+3. (ii) **Chatrapur**, Odisha: known for **beach sand minerals** (ilmenite, monazite with thorium). ✗ So (A) and (D) go.
+4. Left: **(i) and (iv)**. Option **(B)**.
+
+You can solve it even if you never heard of Degana: throw out thorium and uranium.
+
+```watchout
+Only Reasi is a find that the GSI itself reported. On 9 May 2023 the GSI called the Degana news "baseless". APSC''s key of 2023 counts both. If a newer question asks for the one confirmed place, say **Reasi**.
+```
+
+```remember
+Lithium = **Reasi**. Uranium = **Domiasiat** (Meghalaya), Jaduguda (Jharkhand). Thorium sand = **Chatrapur** (Odisha), Kerala coast. Gold = Kolar.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q93.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-93', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Lithium reserves were newly discovered in which of the following places in India? (i) Reasi, Jammu and Kashmir (ii) Chatrapur, Odisha (iii) Domiasiat,...'), stem_md = 'Lithium reserves were newly discovered in which of the following places in India? (i) Reasi, Jammu and Kashmir (ii) Chatrapur, Odisha (iii) Domiasiat, Meghalaya (iv) Degana, Rajasthan
-', solution_md = '**Idea:** **Reasi (J&K)** and **Degana (Rajasthan)**, 2023 (APSC''s key).
+', solution_md = '**Answer: (B) (i) and (iv).**
 
-**Watch out:** only Reasi is a confirmed GSI find. GSI called the Degana news "baseless" on 9 May 2023, so a newer paper may count only Reasi.
+### The idea, as a story
+Lithium is the heart of the battery in your phone and in an electric car. India buys nearly all of it. So in **2023** two pieces of news made a noise.
 
-**Also remember:** Domiasiat is known for uranium.
+- **February 2023:** the Geological Survey of India (GSI) reported 5.9 million tonnes at Salal-Haimana, **Reasi**, in Jammu and Kashmir.
+- **May 2023:** newspapers wrote of a still bigger find at **Degana** in Rajasthan.
+
+The paper was set in that year, and it took both.
+
+### This question, step by step
+1. (i) Reasi ✓
+2. (iii) **Domiasiat**, Meghalaya: known for **uranium**. ✗ So (C) goes.
+3. (ii) **Chatrapur**, Odisha: known for **beach sand minerals** (ilmenite, monazite with thorium). ✗ So (A) and (D) go.
+4. Left: **(i) and (iv)**. Option **(B)**.
+
+You can solve it even if you never heard of Degana: throw out thorium and uranium.
+
+```watchout
+Only Reasi is a find that the GSI itself reported. On 9 May 2023 the GSI called the Degana news "baseless". APSC''s key of 2023 counts both. If a newer question asks for the one confirmed place, say **Reasi**.
+```
+
+```remember
+Lithium = **Reasi**. Uranium = **Domiasiat** (Meghalaya), Jaduguda (Jharkhand). Thorium sand = **Chatrapur** (Odisha), Kerala coast. Gold = Kolar.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q93.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-93', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '93', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -80595,15 +80721,53 @@ ChatGPT was made by **OpenAI** and came out on 30 November 2022. G = makes, P = 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following statements about ISRO is false? (i) S. Somanath was the Chairman of ISRO (2023). (ii) Chandrayaan-3 was planned for launch between 12...', 'Which of the following statements about ISRO is false? (i) S. Somanath was the Chairman of ISRO (2023). (ii) Chandrayaan-3 was planned for launch between 12 and 19 July 2023. (iii) The launch took place from Sriharikota. (iv) Chandrayaan-3 is a joint collaboration between ISRO and Roscosmos.
-', '**Idea:** Chandrayaan-3 was **ISRO''s own** mission — not with Roscosmos.
+', '**Answer: (D) (iv).**
 
-**Also remember:** V. Narayanan became ISRO chairman in January 2025.
+### The idea, as a story
+Once there **was** a plan with Russia. For **Chandrayaan-2** the Russian agency **Roscosmos** was to give the lander. Russia was late, and at last could not give it. So ISRO said: *we shall make it ourselves*. That lander was lost in 2019. The next one, **Chandrayaan-3**, was again made by ISRO alone, and it stood on the Moon on 23 August 2023.
+
+So statement (iv), *a joint work of ISRO and Roscosmos*, is **false**. The examiner took a half-true old story and put it on the new mission.
+
+### This question, step by step
+The question asks for the **false** one.
+1. (i) S. Somanath was chairman in 2023 ✓ true.
+2. (ii) The launch window was 12 to 19 July 2023 ✓ true (it flew on **14 July**).
+3. (iii) From Sriharikota ✓ true. ISRO''s big rockets go from there.
+4. (iv) With Roscosmos ✗ **false**. Option **(D)**.
+
+### Do not mix
+In the same August 2023 Russia sent its own **Luna-25** to the south pole. It crashed, only days before Vikram landed.
+
+```remember
+**Chandrayaan-3 = ISRO alone**, rocket LVM3. NISAR = ISRO with **NASA**. LUPEX (next, to the south pole) = ISRO with **Japan**. Chairman since January 2025: **V. Narayanan**.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q95.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-95', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following statements about ISRO is false? (i) S. Somanath was the Chairman of ISRO (2023). (ii) Chandrayaan-3 was planned for launch between 12...'), stem_md = 'Which of the following statements about ISRO is false? (i) S. Somanath was the Chairman of ISRO (2023). (ii) Chandrayaan-3 was planned for launch between 12 and 19 July 2023. (iii) The launch took place from Sriharikota. (iv) Chandrayaan-3 is a joint collaboration between ISRO and Roscosmos.
-', solution_md = '**Idea:** Chandrayaan-3 was **ISRO''s own** mission — not with Roscosmos.
+', solution_md = '**Answer: (D) (iv).**
 
-**Also remember:** V. Narayanan became ISRO chairman in January 2025.
+### The idea, as a story
+Once there **was** a plan with Russia. For **Chandrayaan-2** the Russian agency **Roscosmos** was to give the lander. Russia was late, and at last could not give it. So ISRO said: *we shall make it ourselves*. That lander was lost in 2019. The next one, **Chandrayaan-3**, was again made by ISRO alone, and it stood on the Moon on 23 August 2023.
+
+So statement (iv), *a joint work of ISRO and Roscosmos*, is **false**. The examiner took a half-true old story and put it on the new mission.
+
+### This question, step by step
+The question asks for the **false** one.
+1. (i) S. Somanath was chairman in 2023 ✓ true.
+2. (ii) The launch window was 12 to 19 July 2023 ✓ true (it flew on **14 July**).
+3. (iii) From Sriharikota ✓ true. ISRO''s big rockets go from there.
+4. (iv) With Roscosmos ✗ **false**. Option **(D)**.
+
+### Do not mix
+In the same August 2023 Russia sent its own **Luna-25** to the south pole. It crashed, only days before Vikram landed.
+
+```remember
+**Chandrayaan-3 = ISRO alone**, rocket LVM3. NISAR = ISRO with **NASA**. LUPEX (next, to the south pole) = ISRO with **Japan**. Chairman since January 2025: **V. Narayanan**.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q95.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-gs-2023-95', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCLGS-2023'), '95', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -81779,15 +81943,57 @@ Latin names behind symbols: Sn stannum (tin), Pb plumbum (lead), Fe ferrum (iron
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'On the World Bee Day, the Union Minister of Agriculture and Farmers Welfare launched a new product of WAMUL at the College of Agriculture in Waraseoni,...', 'On the World Bee Day, the Union Minister of Agriculture and Farmers Welfare launched a new product of WAMUL at the College of Agriculture in Waraseoni, Balaghat district of Madhya Pradesh. What new product was launched?
-', '**Idea:** **WAMUL** = West Assam Milk Union Ltd (Purabi Dairy, Guwahati). On World Bee Day (20 May 2023) the Union Agriculture Minister launched **Purabi honey**, its new product.
+', '**Answer: (C) Purabi honey.**
 
-**Also remember:** World Bee Day is 20 May (birthday of Anton Janša, Slovenian beekeeping pioneer).
+### The idea
+Open the short name, and the answer falls out.
+
+**WAMUL** = **W**est **A**ssam **M**ilk Producers'' Cooperative **U**nion **L**td. It is the dairy of Guwahati. Its milk comes to our homes under the name **Purabi**. So a new product of WAMUL must be called **Purabi** something. And the day was World **Bee** Day. What do bees give? **Honey.** Together: **Purabi honey**.
+
+### This question, step by step
+1. WAMUL''s brand = Purabi (*purabi* = of the east).
+2. Bee Day → honey.
+3. Option **(C)**.
+
+You did not need to know the news of that day at all.
+
+### Why not the others
+- **(A) Amul honey** is the trap: W-**AMUL** has the word *Amul* inside. But **Amul** is of Anand in **Gujarat**. The two are different unions.
+- **(B) Amul curd** is wrong for both reasons.
+- **(D) None of these** is for the one who has no time to open the short name.
+
+```remember
+**WAMUL → Purabi → Assam.** AMUL → Anand → Gujarat (Verghese Kurien, the White Revolution). **World Bee Day = 20 May**.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q30.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-gs-2023-30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'On the World Bee Day, the Union Minister of Agriculture and Farmers Welfare launched a new product of WAMUL at the College of Agriculture in Waraseoni,...'), stem_md = 'On the World Bee Day, the Union Minister of Agriculture and Farmers Welfare launched a new product of WAMUL at the College of Agriculture in Waraseoni, Balaghat district of Madhya Pradesh. What new product was launched?
-', solution_md = '**Idea:** **WAMUL** = West Assam Milk Union Ltd (Purabi Dairy, Guwahati). On World Bee Day (20 May 2023) the Union Agriculture Minister launched **Purabi honey**, its new product.
+', solution_md = '**Answer: (C) Purabi honey.**
 
-**Also remember:** World Bee Day is 20 May (birthday of Anton Janša, Slovenian beekeeping pioneer).
+### The idea
+Open the short name, and the answer falls out.
+
+**WAMUL** = **W**est **A**ssam **M**ilk Producers'' Cooperative **U**nion **L**td. It is the dairy of Guwahati. Its milk comes to our homes under the name **Purabi**. So a new product of WAMUL must be called **Purabi** something. And the day was World **Bee** Day. What do bees give? **Honey.** Together: **Purabi honey**.
+
+### This question, step by step
+1. WAMUL''s brand = Purabi (*purabi* = of the east).
+2. Bee Day → honey.
+3. Option **(C)**.
+
+You did not need to know the news of that day at all.
+
+### Why not the others
+- **(A) Amul honey** is the trap: W-**AMUL** has the word *Amul* inside. But **Amul** is of Anand in **Gujarat**. The two are different unions.
+- **(B) Amul curd** is wrong for both reasons.
+- **(D) None of these** is for the one who has no time to open the short name.
+
+```remember
+**WAMUL → Purabi → Assam.** AMUL → Anand → Gujarat (Verghese Kurien, the White Revolution). **World Bee Day = 20 May**.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q30.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-gs-2023-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCLGS-2023'), '30', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

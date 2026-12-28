@@ -26,7 +26,7 @@ class ApgclMockPickerTest {
     private static MockCandidate q(int id, String subject, int topic, Integer year, int level) {
         // even topics came in 5 APSC papers and 3 times in APGCL 2023; odd ones in 1 paper
         return new MockCandidate(id, subject, topic, year, false, year == null ? 1 : 0, topic % 2 == 0 ? 5 : 1, topic % 2 == 0 ? 3 : 0,
-            5, level, 120, false, true, true, null, null);
+            5, level, 120, false, true, true, null, null, true);
     }
 
     /** 30 questions of every level for every subject and source, spread over 10 topics a subject. */
@@ -135,6 +135,22 @@ class ApgclMockPickerTest {
     }
 
     @Test
+    void explainedOnesFirstAmongEquals() {
+        // half of every kind has only a short solution: none of them is needed
+        UnaryOperator<MockCandidate> half = c -> c.id() / 3 % 2 == 0 ? c : shortSolution(c);
+        for (boolean halfMock : new boolean[] {false, true}) {
+            assertEquals(halfMock ? 50 : 100, count(pick(pool(half), halfMock, 4), MockCandidate::explained));
+            List<MockCandidate> mock = pick(thirds(5).stream().map(half).toList(), halfMock, 4);
+            assertEquals(halfMock ? 10 : 20, count(mock, c -> !c.unseen() && c.explained()));
+            assertEquals(halfMock ? 40 : 80, count(mock, MockCandidate::unseen));
+        }
+        // a short one still fills a place that no other can
+        assertEquals(100, pick(pool(ApgclMockPickerTest::shortSolution), false, 4).size());
+        // the level and the mark come before it
+        assertEquals(100, count(pick(pool(c -> c.id() % 2 == 0 ? shortSolution(c) : twoMarks(c)), false, 3), MockCandidate::oneMark));
+    }
+
+    @Test
     void newOnesFillInWhenNothingIsADayOld() {
         assertEquals(100, count(pick(pool(c -> c), false, 3), MockCandidate::unseen));
         assertEquals(100, count(pick(thirds(0), false, 3), MockCandidate::unseen));   // all seen today
@@ -170,7 +186,7 @@ class ApgclMockPickerTest {
     @Test
     void keepsTheLimitsOfAnApscPaper() {
         List<MockCandidate> mock = pick(pool(c -> new MockCandidate(c.id(), c.subject(), c.topicId(), c.gateYear(), c.id() % 7 == 0,
-            c.otherApsc(), c.topicPapers(), c.topicApgcl(), 2, c.difficulty(), 120, c.id() % 3 == 0, true, true, null, null)), false, 5);
+            c.otherApsc(), c.topicPapers(), c.topicApgcl(), 2, c.difficulty(), 120, c.id() % 3 == 0, true, true, null, null, true)), false, 5);
         assertTrue(count(mock, MockCandidate::apgcl2023) <= ApgclMockPicker.MAX_FROM_APGCL_2023);
         assertTrue(count(mock, MockCandidate::figure) <= ApgclMockPicker.MAX_WITH_FIGURE);
         assertTrue(mock.stream().collect(Collectors.groupingBy(MockCandidate::topicId, Collectors.counting())).values().stream().allMatch(n -> n <= 2));
@@ -189,16 +205,21 @@ class ApgclMockPickerTest {
 
     private static MockCandidate seen(MockCandidate c, boolean right, Instant at) {
         return new MockCandidate(c.id(), c.subject(), c.topicId(), c.gateYear(), c.apgcl2023(), c.otherApsc(), c.topicPapers(), c.topicApgcl(),
-            c.topicMost(), c.difficulty(), c.stemLength(), c.figure(), c.fourOptions(), c.oneMark(), right, at);
+            c.topicMost(), c.difficulty(), c.stemLength(), c.figure(), c.fourOptions(), c.oneMark(), right, at, c.explained());
+    }
+
+    private static MockCandidate shortSolution(MockCandidate c) {
+        return new MockCandidate(c.id(), c.subject(), c.topicId(), c.gateYear(), c.apgcl2023(), c.otherApsc(), c.topicPapers(), c.topicApgcl(),
+            c.topicMost(), c.difficulty(), c.stemLength(), c.figure(), c.fourOptions(), c.oneMark(), c.lastCorrect(), c.lastAt(), false);
     }
 
     private static MockCandidate twoMarks(MockCandidate c) {
         return new MockCandidate(c.id(), c.subject(), c.topicId(), c.gateYear(), c.apgcl2023(), c.otherApsc(), c.topicPapers(), c.topicApgcl(),
-            c.topicMost(), c.difficulty(), c.stemLength(), c.figure(), c.fourOptions(), false, c.lastCorrect(), c.lastAt());
+            c.topicMost(), c.difficulty(), c.stemLength(), c.figure(), c.fourOptions(), false, c.lastCorrect(), c.lastAt(), c.explained());
     }
 
     private static MockCandidate with(MockCandidate c, int topicPapers, int length, boolean fourOptions, int otherApsc) {
         return new MockCandidate(c.id(), c.subject(), c.topicId(), c.gateYear() == null ? 1998 : c.gateYear(), false, otherApsc, topicPapers, 0,
-            c.topicMost(), c.difficulty(), length, c.figure(), fourOptions, true, c.lastCorrect(), c.lastAt());
+            c.topicMost(), c.difficulty(), length, c.figure(), fourOptions, true, c.lastCorrect(), c.lastAt(), c.explained());
     }
 }

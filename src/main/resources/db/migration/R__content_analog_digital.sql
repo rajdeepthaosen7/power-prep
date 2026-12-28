@@ -13725,13 +13725,32 @@ Q. High input impedance
 R. High linearity
 
 S. High output impedance
-', '**Idea:** An instrumentation amplifier amplifies a tiny differential signal from a sensor.
+', '**Answer: (A) P, Q and R only.**
 
-**Steps:** Needs high CMRR (reject noise), high input impedance (no loading of the sensor), high linearity. Output impedance should be **low**. So **P, Q and R**.
+### The idea
+A strain gauge on a bridge, or a heart sensor on the chest, gives a signal of a few **millivolts**. On top of it sits a **volt** of 50 Hz hum from the house wiring. The hum comes on **both** wires in the same way (*common* mode). The true signal is only the **difference** between the two wires.
 
-**Trap:** S is the opposite of what is wanted.
+The **instrumentation amplifier** is made for this job. So ask what the job needs.
 
-**Also remember:** made with three op-amps; gain set by one resistor.
+- **P. High CMRR.** Make the difference big, and throw away what is common. This is its first duty.
+- **Q. High input impedance.** The sensor is weak. If the amplifier draws current, the sensor''s voltage falls and the reading is false.
+- **R. High linearity.** Double the strain must give double the output. Or else it is not a measuring instrument.
+- **S. High output impedance.** Now think of the next stage, a meter or an ADC. If the output impedance is high, the voltage is lost inside. We want it **low**.
+
+### This question, step by step
+1. P ✓, Q ✓, R ✓.
+2. S ✗: it must be low.
+3. **P, Q and R only**. Option **(A)**.
+
+### Why not the others
+- **(C)** and **(D)** have S. Strike out S, and both go at once.
+- **(B) P and R only** leaves out the input impedance. But that is the very reason why a plain difference amplifier is not good enough and two more op-amps are put in front.
+
+```remember
+A good voltage amplifier: **input impedance high, output impedance low** (listen without disturbing, speak loudly). Instrumentation amplifier = **3 op-amps**, high CMRR, gain set by **one resistor**.
+```
+
+**Asked before (APSC):** APDCL 2023 Q10, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2015-s1-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Of the four characteristics given below, which are the major requirements for an instrumentation amplifier? P. High common mode rejection ratio Q. High...'), stem_md = 'Of the four characteristics given below, which are the major requirements for an instrumentation amplifier?
@@ -13743,13 +13762,32 @@ Q. High input impedance
 R. High linearity
 
 S. High output impedance
-', solution_md = '**Idea:** An instrumentation amplifier amplifies a tiny differential signal from a sensor.
+', solution_md = '**Answer: (A) P, Q and R only.**
 
-**Steps:** Needs high CMRR (reject noise), high input impedance (no loading of the sensor), high linearity. Output impedance should be **low**. So **P, Q and R**.
+### The idea
+A strain gauge on a bridge, or a heart sensor on the chest, gives a signal of a few **millivolts**. On top of it sits a **volt** of 50 Hz hum from the house wiring. The hum comes on **both** wires in the same way (*common* mode). The true signal is only the **difference** between the two wires.
 
-**Trap:** S is the opposite of what is wanted.
+The **instrumentation amplifier** is made for this job. So ask what the job needs.
 
-**Also remember:** made with three op-amps; gain set by one resistor.
+- **P. High CMRR.** Make the difference big, and throw away what is common. This is its first duty.
+- **Q. High input impedance.** The sensor is weak. If the amplifier draws current, the sensor''s voltage falls and the reading is false.
+- **R. High linearity.** Double the strain must give double the output. Or else it is not a measuring instrument.
+- **S. High output impedance.** Now think of the next stage, a meter or an ADC. If the output impedance is high, the voltage is lost inside. We want it **low**.
+
+### This question, step by step
+1. P ✓, Q ✓, R ✓.
+2. S ✗: it must be low.
+3. **P, Q and R only**. Option **(A)**.
+
+### Why not the others
+- **(C)** and **(D)** have S. Strike out S, and both go at once.
+- **(B) P and R only** leaves out the input impedance. But that is the very reason why a plain difference amplifier is not good enough and two more op-amps are put in front.
+
+```remember
+A good voltage amplifier: **input impedance high, output impedance low** (listen without disturbing, speak loudly). Instrumentation amplifier = **3 op-amps**, high CMRR, gain set by **one resistor**.
+```
+
+**Asked before (APSC):** APDCL 2023 Q10, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

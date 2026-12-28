@@ -4477,43 +4477,53 @@ $0.2\% + 0.1\% = 0.3\%$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Suppose that resistors $R1$ and $R2$ are connected in parallel to give an equivalent resistor $R$. If resistors $R1$ and $R2$ have tolerance of 1% each, the...', 'Suppose that resistors $R_1$ and $R_2$ are connected in parallel to give an equivalent resistor $R$. If resistors $R_1$ and $R_2$ have tolerance of 1% each, the equivalent resistor $R$ for resistors $R_1 = 300\ \Omega$ and $R_2 = 200\ \Omega$ will have tolerance of
-', '**Idea used:** equal percentage tolerances in parallel give the same percentage (see *Errors, limiting error and combination of errors → Resistors in parallel: a special case*).
+', '**Answer: (B) 1%.**
 
-```example Working
-:::given $\given{300\ \Omega}$ and $\given{200\ \Omega}$, each $\given{\pm 1\%}$
-:::find tolerance of the parallel value
-:::step Nominal.
-$\dfrac{300 \times 200}{500} = \dfrac{60\,000}{500} = 120\ \Omega$
-:::step Both 1 % high: every resistance is multiplied by 1.01, so the parallel value is too.
-$\dfrac{303 \times 202}{505} = 1.01 \times 120 = 121.2\ \Omega$
-:::step Change.
-$1.2/120 = 1\%$
-:::answer $\ans{\pm 1\%}$
+### The idea
+Think before you calculate. Suppose **both** resistors are 1% too big. Then the whole circuit is simply 1% bigger, like a photo enlarged by 1%. The equivalent must also be 1% bigger. In the same way, if both are 1% too small, it is 1% smaller. So the worst case is **1%**.
+
+```formula
+$$R = \frac{R_1R_2}{R_1+R_2}.\ \text{Both} \times1.01:\quad \frac{1.01R_1\times1.01R_2}{1.01(R_1+R_2)} = 1.01\,R$$
 ```
 
-Option (D) is the "add the percentages" trap: for a parallel pair the exact worst case is found from the extreme values.
+### This question, step by step
+1. Nominal: $\dfrac{300\times200}{500} = 120\ \Omega$.
+2. Both 1% high: $\dfrac{303\times202}{505} = 121.2\ \Omega$.
+3. Change $\dfrac{1.2}{120} = 1\%$. Option **(B)**.
 
-**Answer: (B).** *(Official GATE 2014 key.)*
+### Why not the others
+- **(D) 2%** is the great trap. One uses the rule *in a product the percentages add*: 1% + 1%. But $R_1$ and $R_2$ also stand **below** the line, and there they pull the other way. The rule holds only when each quantity comes **once** in the formula.
+- **(A) 0.5%** halves the error, for *parallel halves the resistance*. The ohms are less, but not the per cent.
+- **(C) 1.2%** takes the 1.2 **ohm** for a per cent.
+
+```remember
+Resistors with the **same** % tolerance, in series or in parallel, in any number: the total has the **same** %. If the tolerances differ, it lies in between.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2014-s2-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Suppose that resistors $R1$ and $R2$ are connected in parallel to give an equivalent resistor $R$. If resistors $R1$ and $R2$ have tolerance of 1% each, the...'), stem_md = 'Suppose that resistors $R_1$ and $R_2$ are connected in parallel to give an equivalent resistor $R$. If resistors $R_1$ and $R_2$ have tolerance of 1% each, the equivalent resistor $R$ for resistors $R_1 = 300\ \Omega$ and $R_2 = 200\ \Omega$ will have tolerance of
-', solution_md = '**Idea used:** equal percentage tolerances in parallel give the same percentage (see *Errors, limiting error and combination of errors → Resistors in parallel: a special case*).
+', solution_md = '**Answer: (B) 1%.**
 
-```example Working
-:::given $\given{300\ \Omega}$ and $\given{200\ \Omega}$, each $\given{\pm 1\%}$
-:::find tolerance of the parallel value
-:::step Nominal.
-$\dfrac{300 \times 200}{500} = \dfrac{60\,000}{500} = 120\ \Omega$
-:::step Both 1 % high: every resistance is multiplied by 1.01, so the parallel value is too.
-$\dfrac{303 \times 202}{505} = 1.01 \times 120 = 121.2\ \Omega$
-:::step Change.
-$1.2/120 = 1\%$
-:::answer $\ans{\pm 1\%}$
+### The idea
+Think before you calculate. Suppose **both** resistors are 1% too big. Then the whole circuit is simply 1% bigger, like a photo enlarged by 1%. The equivalent must also be 1% bigger. In the same way, if both are 1% too small, it is 1% smaller. So the worst case is **1%**.
+
+```formula
+$$R = \frac{R_1R_2}{R_1+R_2}.\ \text{Both} \times1.01:\quad \frac{1.01R_1\times1.01R_2}{1.01(R_1+R_2)} = 1.01\,R$$
 ```
 
-Option (D) is the "add the percentages" trap: for a parallel pair the exact worst case is found from the extreme values.
+### This question, step by step
+1. Nominal: $\dfrac{300\times200}{500} = 120\ \Omega$.
+2. Both 1% high: $\dfrac{303\times202}{505} = 121.2\ \Omega$.
+3. Change $\dfrac{1.2}{120} = 1\%$. Option **(B)**.
 
-**Answer: (B).** *(Official GATE 2014 key.)*
+### Why not the others
+- **(D) 2%** is the great trap. One uses the rule *in a product the percentages add*: 1% + 1%. But $R_1$ and $R_2$ also stand **below** the line, and there they pull the other way. The rule holds only when each quantity comes **once** in the formula.
+- **(A) 0.5%** halves the error, for *parallel halves the resistance*. The ohms are less, but not the per cent.
+- **(C) 1.2%** takes the 1.2 **ohm** for a per cent.
+
+```remember
+Resistors with the **same** % tolerance, in series or in parallel, in any number: the total has the **same** %. If the tolerances differ, it lies in between.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q47', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4729,19 +4739,59 @@ Option (A) is the trap of letting $V$ and $I$ "cancel" $W$''s error.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Two resistors with nominal resistance values $R1$ and $R2$ have additive uncertainties $\Delta R1$ and $\Delta R2$, respectively. When these resistances are...', 'Two resistors with nominal resistance values $R_1$ and $R_2$ have additive uncertainties $\Delta R_1$ and $\Delta R_2$, respectively. When these resistances are connected in parallel, the standard deviation of the error in the equivalent resistance $R$ is
-', '**Idea used:** independent errors combine as the square root of the sum of squares, each multiplied by its own sensitivity $\partial R/\partial R_i$ (see *Errors, limiting error and combination of errors → Statistics of random errors*).
+', '**Answer: (A).**
 
-The change in $R$ caused by $\Delta R_1$ alone is $\dfrac{\partial R}{\partial R_1}\Delta R_1$; by $\Delta R_2$ alone, $\dfrac{\partial R}{\partial R_2}\Delta R_2$. Square each **whole** term, add, take the root: option (A). (B) pairs each uncertainty with the wrong derivative; (C) and (D) square only the derivative, which is not even dimensionally right.
+### The idea
+Two boys carry a load and both shake a little. Do the two shakes always add up? No. Sometimes one goes left while the other goes right. So for **independent** errors we do not add them. We add their **squares** and take the root, as with the two sides of a right triangle.
 
-**Answer: (A).** *(Our solution; GATE 2017 key not in the dump.)*
+But first: how much does an error in $R_1$ move the **result** $R$? Not one to one. It is weakened by the **sensitivity** $\dfrac{\partial R}{\partial R_1}$: how much $R$ moves when $R_1$ moves by a little.
+
+```formula
+Error in $R$ caused by $R_1$ alone: $\;\dfrac{\partial R}{\partial R_1}\Delta R_1$. By $R_2$ alone: $\;\dfrac{\partial R}{\partial R_2}\Delta R_2$.
+$$\Delta R = \pm\sqrt{\left(\frac{\partial R}{\partial R_1}\Delta R_1\right)^2 + \left(\frac{\partial R}{\partial R_2}\Delta R_2\right)^2}$$
+```
+
+### This question, step by step
+1. Each uncertainty goes with **its own** derivative.
+2. The **whole** product is squared.
+3. This is option **(A)**. You need not find the derivatives at all.
+
+### Why not the others
+- **(B)** pairs $\partial R/\partial R_2$ with $\Delta R_1$: the partners are exchanged. The trap.
+- **(D)** squares only the derivative and not $\Delta R$. Look at the units: under the root stands *ohm*, so the result is in $\sqrt{\text{ohm}}$. Not possible.
+- **(C)** has both faults.
+
+```remember
+**Own derivative × own error, square, add, root.** For the *worst case* (limiting error) you add them straight, with no squares. Check the units: the answer must be in ohm.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2017_2-8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Two resistors with nominal resistance values $R1$ and $R2$ have additive uncertainties $\Delta R1$ and $\Delta R2$, respectively. When these resistances are...'), stem_md = 'Two resistors with nominal resistance values $R_1$ and $R_2$ have additive uncertainties $\Delta R_1$ and $\Delta R_2$, respectively. When these resistances are connected in parallel, the standard deviation of the error in the equivalent resistance $R$ is
-', solution_md = '**Idea used:** independent errors combine as the square root of the sum of squares, each multiplied by its own sensitivity $\partial R/\partial R_i$ (see *Errors, limiting error and combination of errors → Statistics of random errors*).
+', solution_md = '**Answer: (A).**
 
-The change in $R$ caused by $\Delta R_1$ alone is $\dfrac{\partial R}{\partial R_1}\Delta R_1$; by $\Delta R_2$ alone, $\dfrac{\partial R}{\partial R_2}\Delta R_2$. Square each **whole** term, add, take the root: option (A). (B) pairs each uncertainty with the wrong derivative; (C) and (D) square only the derivative, which is not even dimensionally right.
+### The idea
+Two boys carry a load and both shake a little. Do the two shakes always add up? No. Sometimes one goes left while the other goes right. So for **independent** errors we do not add them. We add their **squares** and take the root, as with the two sides of a right triangle.
 
-**Answer: (A).** *(Our solution; GATE 2017 key not in the dump.)*
+But first: how much does an error in $R_1$ move the **result** $R$? Not one to one. It is weakened by the **sensitivity** $\dfrac{\partial R}{\partial R_1}$: how much $R$ moves when $R_1$ moves by a little.
+
+```formula
+Error in $R$ caused by $R_1$ alone: $\;\dfrac{\partial R}{\partial R_1}\Delta R_1$. By $R_2$ alone: $\;\dfrac{\partial R}{\partial R_2}\Delta R_2$.
+$$\Delta R = \pm\sqrt{\left(\frac{\partial R}{\partial R_1}\Delta R_1\right)^2 + \left(\frac{\partial R}{\partial R_2}\Delta R_2\right)^2}$$
+```
+
+### This question, step by step
+1. Each uncertainty goes with **its own** derivative.
+2. The **whole** product is squared.
+3. This is option **(A)**. You need not find the derivatives at all.
+
+### Why not the others
+- **(B)** pairs $\partial R/\partial R_2$ with $\Delta R_1$: the partners are exchanged. The trap.
+- **(D)** squares only the derivative and not $\Delta R$. Look at the units: under the root stands *ohm*, so the result is in $\sqrt{\text{ohm}}$. Not possible.
+- **(C)** has both faults.
+
+```remember
+**Own derivative × own error, square, add, root.** For the *worst case* (limiting error) you add them straight, with no squares. Check the units: the answer must be in ohm.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2017_2-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4767,47 +4817,61 @@ The change in $R$ caused by $\Delta R_1$ alone is $\dfrac{\partial R}{\partial R
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A balanced Wheatstone bridge $ABCD$ has the following arm resistances: $R{AB} = 1\ \text{k}\Omega \pm 2.1\%$; $R{BC} = 100\ \Omega \pm 0.5\%$; $R{CD}$ is an...', 'A balanced Wheatstone bridge $ABCD$ has the following arm resistances: $R_{AB} = 1\ \text{k}\Omega \pm 2.1\%$; $R_{BC} = 100\ \Omega \pm 0.5\%$; $R_{CD}$ is an unknown resistance; $R_{DA} = 300\ \Omega \pm 0.4\%$. The value of $R_{CD}$ and its accuracy is
-', '**Idea used:** at balance the products of **opposite** arms are equal; for a product and quotient the percentage errors add (see *Errors, limiting error and combination of errors → How errors combine (limiting errors)*).
+', '**Answer: (B) 30 Ω ± 0.9 Ω.**
 
-```example Working
-:::given $\given{R_{AB} = 1000 \pm 2.1\%}$, $\given{R_{BC} = 100 \pm 0.5\%}$, $\given{R_{DA} = 300 \pm 0.4\%}$
-:::find $R_{CD}$ and its error
-:::step Going round $A \to B \to C \to D$, arm $AB$ is opposite $CD$ and $BC$ is opposite $DA$.
-$R_{AB}R_{CD} = R_{BC}R_{DA}$
-:::step Solve.
-$R_{CD} = \dfrac{100 \times 300}{1000} = \dfrac{30\,000}{1000} = 30\ \Omega$
-:::step Percentage errors add.
-$0.5 + 0.4 + 2.1 = 3\%$
-:::step In ohms.
-$0.03 \times 30 = 0.9\ \Omega$
-:::answer $\ans{30 \pm 0.9\ \Omega}$
+### The idea
+Two questions in one: the value, and how sure we are of it.
+
+**The value.** Go round the bridge: AB, BC, CD, DA. At balance the products of the **opposite** arms are equal. AB is opposite to CD, and BC is opposite to DA.
+
+**The sureness.** The unknown is made by multiplying and dividing. In such a case the **percentage** errors add, in the worst case, also the one that stands below.
+
+```formula
+$$R_{CD} = \frac{R_{BC}\,R_{DA}}{R_{AB}}\qquad \%\text{error} = \%BC + \%DA + \%AB$$
 ```
 
-(C) pairs neighbouring arms instead of opposite ones; (A) writes 3 % as 3 Ω.
+### This question, step by step
+1. $R_{CD} = \dfrac{100\times300}{1000} = 30\ \Omega$.
+2. Percentage: $0.5 + 0.4 + 2.1 = 3.0\%$.
+3. 3% of 30 $= 0.9\ \Omega$.
+4. **30 Ω ± 0.9 Ω**. Option **(B)**.
 
-**Answer: (B).** *(Our solution; agrees with published solutions of GATE 2022.)*
+### Why not the others
+- **(A) 30 ± 3 Ω** is the great trap: it takes 3 **per cent** for 3 **ohm**.
+- **(C)** and **(D) 3000 Ω** come from turning the bridge wrongly: $\dfrac{1000\times300}{100}$. That takes AB and DA as opposite. But they meet at A, so they are neighbours.
+
+```remember
+Opposite arms have **no letter in common**: AB and CD, BC and DA. Errors in a product or a quotient: **add the percentages, never subtract**. Then turn the per cent back into ohm.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'TWO_SOURCES', 'gate-2022-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A balanced Wheatstone bridge $ABCD$ has the following arm resistances: $R{AB} = 1\ \text{k}\Omega \pm 2.1\%$; $R{BC} = 100\ \Omega \pm 0.5\%$; $R{CD}$ is an...'), stem_md = 'A balanced Wheatstone bridge $ABCD$ has the following arm resistances: $R_{AB} = 1\ \text{k}\Omega \pm 2.1\%$; $R_{BC} = 100\ \Omega \pm 0.5\%$; $R_{CD}$ is an unknown resistance; $R_{DA} = 300\ \Omega \pm 0.4\%$. The value of $R_{CD}$ and its accuracy is
-', solution_md = '**Idea used:** at balance the products of **opposite** arms are equal; for a product and quotient the percentage errors add (see *Errors, limiting error and combination of errors → How errors combine (limiting errors)*).
+', solution_md = '**Answer: (B) 30 Ω ± 0.9 Ω.**
 
-```example Working
-:::given $\given{R_{AB} = 1000 \pm 2.1\%}$, $\given{R_{BC} = 100 \pm 0.5\%}$, $\given{R_{DA} = 300 \pm 0.4\%}$
-:::find $R_{CD}$ and its error
-:::step Going round $A \to B \to C \to D$, arm $AB$ is opposite $CD$ and $BC$ is opposite $DA$.
-$R_{AB}R_{CD} = R_{BC}R_{DA}$
-:::step Solve.
-$R_{CD} = \dfrac{100 \times 300}{1000} = \dfrac{30\,000}{1000} = 30\ \Omega$
-:::step Percentage errors add.
-$0.5 + 0.4 + 2.1 = 3\%$
-:::step In ohms.
-$0.03 \times 30 = 0.9\ \Omega$
-:::answer $\ans{30 \pm 0.9\ \Omega}$
+### The idea
+Two questions in one: the value, and how sure we are of it.
+
+**The value.** Go round the bridge: AB, BC, CD, DA. At balance the products of the **opposite** arms are equal. AB is opposite to CD, and BC is opposite to DA.
+
+**The sureness.** The unknown is made by multiplying and dividing. In such a case the **percentage** errors add, in the worst case, also the one that stands below.
+
+```formula
+$$R_{CD} = \frac{R_{BC}\,R_{DA}}{R_{AB}}\qquad \%\text{error} = \%BC + \%DA + \%AB$$
 ```
 
-(C) pairs neighbouring arms instead of opposite ones; (A) writes 3 % as 3 Ω.
+### This question, step by step
+1. $R_{CD} = \dfrac{100\times300}{1000} = 30\ \Omega$.
+2. Percentage: $0.5 + 0.4 + 2.1 = 3.0\%$.
+3. 3% of 30 $= 0.9\ \Omega$.
+4. **30 Ω ± 0.9 Ω**. Option **(B)**.
 
-**Answer: (B).** *(Our solution; agrees with published solutions of GATE 2022.)*
+### Why not the others
+- **(A) 30 ± 3 Ω** is the great trap: it takes 3 **per cent** for 3 **ohm**.
+- **(C)** and **(D) 3000 Ω** come from turning the bridge wrongly: $\dfrac{1000\times300}{100}$. That takes AB and DA as opposite. But they meet at A, so they are neighbours.
+
+```remember
+Opposite arms have **no letter in common**: AB and CD, BC and DA. Errors in a product or a quotient: **add the percentages, never subtract**. Then turn the per cent back into ohm.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'TWO_SOURCES', content_key = 'gate-2022-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7015,14 +7079,27 @@ The key takes both torques "per degree" with the same spring constant, exactly a
 | Q. Moving iron connected through current transformer | 2. AC Only |
 | R. Rectifier | 3. AC and DC |
 | S. Electrodynamometer | |
-', '**Idea used:** see *Dynamometer, thermocouple and electrostatic instruments → Which instrument for what*.
+', '**Answer: (C) P-1, Q-2, R-3, S-3.**
 
-- P: PMMC → dc only (1).
-- Q: a current transformer passes only ac → ac only (2).
-- R: a rectifier instrument is a PMMC with a rectifier: it reads ac, and dc passes through the rectifier too → ac and dc (3).
-- S: dynamometer → ac and dc (3).
+### The idea
+For each meter ask one question: *if the current turns round, does the push on the pointer turn round too?*
 
-**Answer: (C).** *(Official GATE 2015 key.)*
+- **PMMC:** a **fixed** magnet and a coil. Current reversed → push reversed. With AC the pointer is pushed left and right 50 times a second and stays at zero. So **DC only**.
+- **Dynamometer:** **two coils**, and the same current in both. Both turn round together, so the push stays in one direction. **AC and DC**.
+- **Moving iron:** the iron is pulled whatever the direction. By itself it is good for AC and DC. But here it is joined through a **current transformer**. A transformer needs a **changing** flux. DC gives none. So the set is **AC only**.
+- **Rectifier type:** a PMMC with diodes before it. The diodes turn AC into DC. If DC comes, it goes through the diodes too. So **AC and DC**.
+
+### This question, step by step
+P-1, Q-2, R-3, S-3. Option **(C)**.
+
+### Why not the others
+- **(B)** gives Q-3. It sees *moving iron* and does not read *through current transformer*. This is the main trap.
+- **(A)** gives R-1. It thinks: the rectifier makes DC, so DC only. But we ask what one may put **in**, not what comes out.
+- **(D)** gives P-3, wrong at the first letter.
+
+```remember
+PMMC = DC only. Moving iron, dynamometer, electrostatic, thermocouple = both. **Any transformer in the path (CT, PT) = AC only.** Induction meters = AC only.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2015-s2-q15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the following. | Instrument Type | Used for | |---|---| | P. Permanent magnet moving coil | 1. DC Only | | Q. Moving iron connected through current...'), stem_md = 'Match the following.
@@ -7033,14 +7110,27 @@ The key takes both torques "per degree" with the same spring constant, exactly a
 | Q. Moving iron connected through current transformer | 2. AC Only |
 | R. Rectifier | 3. AC and DC |
 | S. Electrodynamometer | |
-', solution_md = '**Idea used:** see *Dynamometer, thermocouple and electrostatic instruments → Which instrument for what*.
+', solution_md = '**Answer: (C) P-1, Q-2, R-3, S-3.**
 
-- P: PMMC → dc only (1).
-- Q: a current transformer passes only ac → ac only (2).
-- R: a rectifier instrument is a PMMC with a rectifier: it reads ac, and dc passes through the rectifier too → ac and dc (3).
-- S: dynamometer → ac and dc (3).
+### The idea
+For each meter ask one question: *if the current turns round, does the push on the pointer turn round too?*
 
-**Answer: (C).** *(Official GATE 2015 key.)*
+- **PMMC:** a **fixed** magnet and a coil. Current reversed → push reversed. With AC the pointer is pushed left and right 50 times a second and stays at zero. So **DC only**.
+- **Dynamometer:** **two coils**, and the same current in both. Both turn round together, so the push stays in one direction. **AC and DC**.
+- **Moving iron:** the iron is pulled whatever the direction. By itself it is good for AC and DC. But here it is joined through a **current transformer**. A transformer needs a **changing** flux. DC gives none. So the set is **AC only**.
+- **Rectifier type:** a PMMC with diodes before it. The diodes turn AC into DC. If DC comes, it goes through the diodes too. So **AC and DC**.
+
+### This question, step by step
+P-1, Q-2, R-3, S-3. Option **(C)**.
+
+### Why not the others
+- **(B)** gives Q-3. It sees *moving iron* and does not read *through current transformer*. This is the main trap.
+- **(A)** gives R-1. It thinks: the rectifier makes DC, so DC only. But we ask what one may put **in**, not what comes out.
+- **(D)** gives P-3, wrong at the first letter.
+
+```remember
+PMMC = DC only. Moving iron, dynamometer, electrostatic, thermocouple = both. **Any transformer in the path (CT, PT) = AC only.** Induction meters = AC only.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-q15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -9314,11 +9404,59 @@ See the word **PMMC** → keep only the DC term. See **moving iron** → square,
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The scale of voltmeter is uniform. Its type is', 'The scale of voltmeter is uniform. Its type is
-', '**Idea:** a PMMC meter''s torque is proportional to $I$ (fixed field), so deflection is linear and the scale uniform **(C)**. Moving-iron and dynamometer meters have torque $\propto I^2$, so their scales are crowded at the start.
+', '**Answer: (C) moving-coil permanent magnet.**
+
+### The idea
+A scale is **uniform** when 1, 2, 3, 4 stand at equal distances. This happens when double the current gives double the turn. So ask: *is the push proportional to $I$, or to $I^2$?*
+
+- In a **PMMC** the field comes from a **fixed magnet**. Only the coil carries the current. So the push goes as $B\times I$, simply $I$.
+- In the other types the current makes **both** the field **and** the second part. So the push goes as $I\times I = I^2$.
+
+```formula
+$$\text{PMMC: } \theta \propto I\ \ (\text{even scale})\qquad \text{Moving iron, dynamometer: } \theta \propto I^2\ \ (\text{crowded at the start})$$
+```
+
+### This question
+Uniform scale → **PMMC**. Option **(C)**.
+
+### Why not the others
+- **(A) moving iron**: $I^2$. The marks near zero are so close that one can hardly read them.
+- **(D) moving-coil dynamometer** is the trap, because it also has the words *moving-coil*. But it has no permanent magnet: as an ammeter or voltmeter it follows the square. (As a **wattmeter** its scale is even.)
+- **(B) induction type**: also a square law, and only for AC.
+
+```remember
+**P**ermanent magnet → **p**roportional → even scale. Everything that makes its own field with the measured current → square law → crowded at the start.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q13 (and again as Q33 of the same paper).
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The scale of voltmeter is uniform. Its type is'), stem_md = 'The scale of voltmeter is uniform. Its type is
-', solution_md = '**Idea:** a PMMC meter''s torque is proportional to $I$ (fixed field), so deflection is linear and the scale uniform **(C)**. Moving-iron and dynamometer meters have torque $\propto I^2$, so their scales are crowded at the start.
+', solution_md = '**Answer: (C) moving-coil permanent magnet.**
+
+### The idea
+A scale is **uniform** when 1, 2, 3, 4 stand at equal distances. This happens when double the current gives double the turn. So ask: *is the push proportional to $I$, or to $I^2$?*
+
+- In a **PMMC** the field comes from a **fixed magnet**. Only the coil carries the current. So the push goes as $B\times I$, simply $I$.
+- In the other types the current makes **both** the field **and** the second part. So the push goes as $I\times I = I^2$.
+
+```formula
+$$\text{PMMC: } \theta \propto I\ \ (\text{even scale})\qquad \text{Moving iron, dynamometer: } \theta \propto I^2\ \ (\text{crowded at the start})$$
+```
+
+### This question
+Uniform scale → **PMMC**. Option **(C)**.
+
+### Why not the others
+- **(A) moving iron**: $I^2$. The marks near zero are so close that one can hardly read them.
+- **(D) moving-coil dynamometer** is the trap, because it also has the words *moving-coil*. But it has no permanent magnet: as an ammeter or voltmeter it follows the square. (As a **wattmeter** its scale is even.)
+- **(B) induction type**: also a square law, and only for AC.
+
+```remember
+**P**ermanent magnet → **p**roportional → even scale. Everything that makes its own field with the measured current → square law → crowded at the start.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q13 (and again as Q33 of the same paper).
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -9829,11 +9967,65 @@ PMMC spring = spring **and** wire. Break it and the coil is dead.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The instrument which has a linear scale is', 'The instrument which has a linear scale is
-', '**Idea:** only the PMMC meter has torque proportional to $I$ (not $I^2$ or $V^2$), so its scale is linear **(C)**.
+', '**Answer: (C) PMMC instrument.**
+
+### The idea
+*Linear scale* = the marks stand at equal distances. For this the pointer''s turn must grow in step with the current: twice the current, twice the turn.
+
+The **PMMC** meter has a **permanent magnet**. Its field is always the same, whatever the current. So the only thing that changes is the current in the coil.
+
+```formula
+$$T_d = B\,I\,N\,A \ \propto\ I,\qquad T_c = K\theta \ \Rightarrow\ \theta = \frac{BNA}{K}\,I$$
+A straight line. In the others the measured quantity comes twice, so $\theta \propto I^2$ or $V^2$.
+```
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A) MI (moving iron)**: the current makes the field, and the field makes the iron a magnet. Current × current = $I^2$.
+- **(B) electrostatic**: two plates with charge. Force ∝ charge × field, both from $V$: $V^2$.
+- **(D) dynamometer**: two coils with the same current: $I^2$. It is linear only when used as a **wattmeter**.
+
+### A square scale in numbers
+At half the current the pointer of a moving-iron meter stands at a **quarter** of the scale. At a tenth, it stands at a hundredth: you cannot read it.
+
+```remember
+Linear: **PMMC** (and the dynamometer **wattmeter**). Square: moving iron, dynamometer ammeter and voltmeter, electrostatic, hot wire.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q33 (and Q13 of the same paper).
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The instrument which has a linear scale is'), stem_md = 'The instrument which has a linear scale is
-', solution_md = '**Idea:** only the PMMC meter has torque proportional to $I$ (not $I^2$ or $V^2$), so its scale is linear **(C)**.
+', solution_md = '**Answer: (C) PMMC instrument.**
+
+### The idea
+*Linear scale* = the marks stand at equal distances. For this the pointer''s turn must grow in step with the current: twice the current, twice the turn.
+
+The **PMMC** meter has a **permanent magnet**. Its field is always the same, whatever the current. So the only thing that changes is the current in the coil.
+
+```formula
+$$T_d = B\,I\,N\,A \ \propto\ I,\qquad T_c = K\theta \ \Rightarrow\ \theta = \frac{BNA}{K}\,I$$
+A straight line. In the others the measured quantity comes twice, so $\theta \propto I^2$ or $V^2$.
+```
+
+### This question
+Option **(C)**.
+
+### Why not the others
+- **(A) MI (moving iron)**: the current makes the field, and the field makes the iron a magnet. Current × current = $I^2$.
+- **(B) electrostatic**: two plates with charge. Force ∝ charge × field, both from $V$: $V^2$.
+- **(D) dynamometer**: two coils with the same current: $I^2$. It is linear only when used as a **wattmeter**.
+
+### A square scale in numbers
+At half the current the pointer of a moving-iron meter stands at a **quarter** of the scale. At a tenth, it stands at a hundredth: you cannot read it.
+
+```remember
+Linear: **PMMC** (and the dynamometer **wattmeter**). Square: moving iron, dynamometer ammeter and voltmeter, electrostatic, hot wire.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q33 (and Q13 of the same paper).
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '33', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -9927,15 +10119,67 @@ PMMC spring = spring **and** wire. Break it and the coil is dead.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A moving-coil instrument having a resistance of 10 Ω, gives a full-scale deflection when the current is 10 mA. What should be the value of the series...', 'A moving-coil instrument having a resistance of 10 Ω, gives a full-scale deflection when the current is 10 mA. What should be the value of the series resistance, so that it can be used as a voltmeter for measuring potential difference up to 100 V?
-', '**Idea:** the multiplier must drop the rest of the voltage at full-scale current: $R_s = \dfrac{V}{I_m} - R_m$.
+', '**Answer: (D) 9990 Ω.**
 
-**Steps:** $\dfrac{100}{0.01} - 10 = 10\,000 - 10 = 9990\ \Omega$ **(D)**.
+### The idea
+The moving coil is a delicate thing. It goes to full scale at only 10 mA. How big a voltage can it bear alone? $0.01\times10 = 0.1$ V. We want to measure 100 V. So we put a big resistor in **series**. It is a bodyguard that takes the rest of the voltage on itself. It is called a **multiplier**.
+
+![At full scale the same 10 mA goes through both. The coil takes 0.1 V, the multiplier takes 99.9 V](fig:sol-forest-2025-14)
+
+```formula
+At full scale the current is $I_m$ through the whole path:
+$$V = I_m(R_m + R_s) \quad\Rightarrow\quad R_s = \frac{V}{I_m} - R_m$$
+```
+
+### This question, step by step
+1. Total resistance needed: $\dfrac{100}{0.01} = 10\,000\ \Omega$.
+2. The coil already gives 10 Ω.
+3. $R_s = 10\,000 - 10 = 9990\ \Omega$. Option **(D)**.
+
+### Why not the others
+- **(C) 990 Ω** is a slip of the decimal point: it gives a total of 1000 Ω, a voltmeter for 10 V only.
+- **(B) 99 Ω** gives a range of about 1 V.
+- **(A) 9 Ω** gives not even 0.2 V.
+
+**A check with the multiplying factor:** $m = \dfrac{100}{0.1} = 1000$, and $R_s = (m-1)R_m = 999\times10 = 9990\ \Omega$ ✓
+
+```remember
+**Voltmeter: big resistance in series**, $R_s = (m-1)R_m$. **Ammeter: small resistance in parallel** (shunt), $R_{sh} = \dfrac{R_m}{m-1}$. Find the total first, then take away the meter''s own resistance.
+```
+
+**Asked before (APSC):** Forest 2025 Q14.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A moving-coil instrument having a resistance of 10 Ω, gives a full-scale deflection when the current is 10 mA. What should be the value of the series...'), stem_md = 'A moving-coil instrument having a resistance of 10 Ω, gives a full-scale deflection when the current is 10 mA. What should be the value of the series resistance, so that it can be used as a voltmeter for measuring potential difference up to 100 V?
-', solution_md = '**Idea:** the multiplier must drop the rest of the voltage at full-scale current: $R_s = \dfrac{V}{I_m} - R_m$.
+', solution_md = '**Answer: (D) 9990 Ω.**
 
-**Steps:** $\dfrac{100}{0.01} - 10 = 10\,000 - 10 = 9990\ \Omega$ **(D)**.
+### The idea
+The moving coil is a delicate thing. It goes to full scale at only 10 mA. How big a voltage can it bear alone? $0.01\times10 = 0.1$ V. We want to measure 100 V. So we put a big resistor in **series**. It is a bodyguard that takes the rest of the voltage on itself. It is called a **multiplier**.
+
+![At full scale the same 10 mA goes through both. The coil takes 0.1 V, the multiplier takes 99.9 V](fig:sol-forest-2025-14)
+
+```formula
+At full scale the current is $I_m$ through the whole path:
+$$V = I_m(R_m + R_s) \quad\Rightarrow\quad R_s = \frac{V}{I_m} - R_m$$
+```
+
+### This question, step by step
+1. Total resistance needed: $\dfrac{100}{0.01} = 10\,000\ \Omega$.
+2. The coil already gives 10 Ω.
+3. $R_s = 10\,000 - 10 = 9990\ \Omega$. Option **(D)**.
+
+### Why not the others
+- **(C) 990 Ω** is a slip of the decimal point: it gives a total of 1000 Ω, a voltmeter for 10 V only.
+- **(B) 99 Ω** gives a range of about 1 V.
+- **(A) 9 Ω** gives not even 0.2 V.
+
+**A check with the multiplying factor:** $m = \dfrac{100}{0.1} = 1000$, and $R_s = (m-1)R_m = 999\times10 = 9990\ \Omega$ ✓
+
+```remember
+**Voltmeter: big resistance in series**, $R_s = (m-1)R_m$. **Ammeter: small resistance in parallel** (shunt), $R_{sh} = \dfrac{R_m}{m-1}$. Find the total first, then take away the meter''s own resistance.
+```
+
+**Asked before (APSC):** Forest 2025 Q14.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -9946,6 +10190,23 @@ PMMC spring = spring **and** wire. Break it and the coil is dead.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '990 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '9990 Ω', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-14', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 140">
+<circle cx="30.0" cy="60.0" r="3.5" fill="currentColor"/>
+<polyline points="30.0,60.0 75.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="100.0" cy="60.0" r="25.0" stroke="#2f6bff" stroke-width="2.2" fill="#2f6bff" fill-opacity="0.12"/>
+<text x="100.0" y="60.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">10 Ω</text>
+<polyline points="125.0,60.0 190.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="190.0,60.0 201.7,66.0 213.3,54.0 225.0,66.0 236.7,54.0 248.3,66.0 260.0,54.0 271.7,66.0 283.3,54.0 295.0,66.0 306.7,54.0 318.3,66.0 330.0,60.0" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="260.0" y="38.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">9990 Ω</text>
+<polyline points="330.0,60.0 400.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="400.0" cy="60.0" r="3.5" fill="currentColor"/>
+<line x1="135.0" y1="42.0" x2="169.0" y2="42.0" stroke="#1f9d55" stroke-width="2.4"/><polygon points="178.0,42.0 169.0,46.0 169.0,38.0" fill="#1f9d55"/>
+<text x="156.0" y="28.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">10 mA</text>
+<text x="100.0" y="104.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">0.1 V</text>
+<text x="260.0" y="104.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">99.9 V</text>
+<text x="215.0" y="128.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">together 100 V</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me1-range-extension');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
@@ -9995,15 +10256,61 @@ PMMC spring = spring **and** wire. Break it and the coil is dead.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A PMMC ammeter of (0-10) A range is used to measure a current of 4 A. While measuring, it is observed that the pointer is fixed at the maximum scale when...', 'A PMMC ammeter of (0-10) A range is used to measure a current of 4 A. While measuring, it is observed that the pointer is fixed at the maximum scale when the meter is connected. The possible reason could be that the
-', '**Idea:** the pointer settles where the deflecting torque is balanced by the controlling (spring) torque.
+', '**Answer: (C) control spring of the instrument is faulty.**
 
-**Steps:** with a broken or weak spring, even a small current swings the pointer to full scale **(C)**. AC (B) or a shorted coil (D) would give almost no deflection.
+### The idea
+What stops the pointer at the right place? Two forces fight. The current turns the coil (**deflecting torque**). A small hair spring pulls it back (**controlling torque**), and it pulls harder the farther the coil goes. The pointer rests where the two are equal.
+
+Now cut the spring. Nobody pulls back. Even a small current pushes the pointer to the **end of the scale**, and it stays there.
+
+```formula
+Rest position: $\;\underbrace{BINA}_{\text{push}} = \underbrace{K\theta}_{\text{spring}}$, so $\theta = \dfrac{BINA}{K}$. If $K \to 0$, $\theta$ runs to the end.
+```
+
+### This question, step by step
+1. 4 A on a 10 A scale should stand at 4.
+2. It stands at 10: the push has won completely.
+3. So the pull back is missing → the **spring**. Option **(C)**.
+
+### Why not the others
+- **(A) high deflecting torque** is the trap, for it sounds like the same thing. But the torque of 4 A is what it always was. It is built into the magnet and the coil, and the scale was marked with it.
+- **(B) AC**: a PMMC pushed right and left 50 times a second stays near **zero**.
+- **(D) shorted coil**: the current goes past the coil, no push, **zero** again.
+
+```remember
+Pointer at the **end** → control spring gone. Pointer at **zero** → coil open or shorted, or AC on a PMMC. Pointer **swings** long → damping gone.
+```
+
+**Asked before (APSC):** Forest 2025 Q16.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A PMMC ammeter of (0-10) A range is used to measure a current of 4 A. While measuring, it is observed that the pointer is fixed at the maximum scale when...'), stem_md = 'A PMMC ammeter of (0-10) A range is used to measure a current of 4 A. While measuring, it is observed that the pointer is fixed at the maximum scale when the meter is connected. The possible reason could be that the
-', solution_md = '**Idea:** the pointer settles where the deflecting torque is balanced by the controlling (spring) torque.
+', solution_md = '**Answer: (C) control spring of the instrument is faulty.**
 
-**Steps:** with a broken or weak spring, even a small current swings the pointer to full scale **(C)**. AC (B) or a shorted coil (D) would give almost no deflection.
+### The idea
+What stops the pointer at the right place? Two forces fight. The current turns the coil (**deflecting torque**). A small hair spring pulls it back (**controlling torque**), and it pulls harder the farther the coil goes. The pointer rests where the two are equal.
+
+Now cut the spring. Nobody pulls back. Even a small current pushes the pointer to the **end of the scale**, and it stays there.
+
+```formula
+Rest position: $\;\underbrace{BINA}_{\text{push}} = \underbrace{K\theta}_{\text{spring}}$, so $\theta = \dfrac{BINA}{K}$. If $K \to 0$, $\theta$ runs to the end.
+```
+
+### This question, step by step
+1. 4 A on a 10 A scale should stand at 4.
+2. It stands at 10: the push has won completely.
+3. So the pull back is missing → the **spring**. Option **(C)**.
+
+### Why not the others
+- **(A) high deflecting torque** is the trap, for it sounds like the same thing. But the torque of 4 A is what it always was. It is built into the magnet and the coil, and the scale was marked with it.
+- **(B) AC**: a PMMC pushed right and left 50 times a second stays near **zero**.
+- **(D) shorted coil**: the current goes past the coil, no push, **zero** again.
+
+```remember
+Pointer at the **end** → control spring gone. Pointer at **zero** → coil open or shorted, or AC on a PMMC. Pointer **swings** long → damping gone.
+```
+
+**Asked before (APSC):** Forest 2025 Q16.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -10514,15 +10821,53 @@ Series voltmeters: voltage divides like resistance. Resistance = Ω/V × **range
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Torque/weight ratio of an instrument indicates', 'Torque/weight ratio of an instrument indicates
-', '**Idea:** a high deflecting torque compared with the weight of the moving parts means friction matters little, so the pointer responds to small changes.
+', '**Answer: (D) sensitivity.**
 
-**Steps:** the torque/weight ratio is a figure of merit for the instrument''s sensitivity **(D)** (and for small frictional error).
+### The idea
+A meter has moving parts: coil, pointer, spindle. They rest on tiny bearings, and there is **friction**. The heavier the moving part, the bigger the friction. The **torque** made by the current must first win against this friction. Only then does the pointer move.
+
+So think of a strong man with a light bag. He reacts at the smallest wish. A weak man with a heavy bag does not even start. **Torque/weight** tells how strong the push is against the load.
+
+- High ratio → a very small change of the current already moves the pointer → the instrument is **sensitive**.
+
+### This question
+Torque/weight → **sensitivity**. Option **(D)**.
+
+### Why not the others
+- **(B) accuracy** = how close the reading is to the true value. It is the trap, because less friction does help accuracy too. But a sensitive meter may still be wrong, for example if its scale is marked badly.
+- **(C) fidelity** = how truly an instrument follows a **changing** quantity, without changing its shape.
+- **(A) selectivity** = how well a radio picks one station from many.
+
+```remember
+**Sensitivity = answers to a small change. Accuracy = tells the truth. Precision = tells the same thing each time.** A good meter has a high torque and light moving parts (aluminium).
+```
+
+**Asked before (APSC):** EI / PED 2024 Q98.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-98', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Torque/weight ratio of an instrument indicates'), stem_md = 'Torque/weight ratio of an instrument indicates
-', solution_md = '**Idea:** a high deflecting torque compared with the weight of the moving parts means friction matters little, so the pointer responds to small changes.
+', solution_md = '**Answer: (D) sensitivity.**
 
-**Steps:** the torque/weight ratio is a figure of merit for the instrument''s sensitivity **(D)** (and for small frictional error).
+### The idea
+A meter has moving parts: coil, pointer, spindle. They rest on tiny bearings, and there is **friction**. The heavier the moving part, the bigger the friction. The **torque** made by the current must first win against this friction. Only then does the pointer move.
+
+So think of a strong man with a light bag. He reacts at the smallest wish. A weak man with a heavy bag does not even start. **Torque/weight** tells how strong the push is against the load.
+
+- High ratio → a very small change of the current already moves the pointer → the instrument is **sensitive**.
+
+### This question
+Torque/weight → **sensitivity**. Option **(D)**.
+
+### Why not the others
+- **(B) accuracy** = how close the reading is to the true value. It is the trap, because less friction does help accuracy too. But a sensitive meter may still be wrong, for example if its scale is marked badly.
+- **(C) fidelity** = how truly an instrument follows a **changing** quantity, without changing its shape.
+- **(A) selectivity** = how well a radio picks one station from many.
+
+```remember
+**Sensitivity = answers to a small change. Accuracy = tells the truth. Precision = tells the same thing each time.** A good meter has a high torque and light moving parts (aluminium).
+```
+
+**Asked before (APSC):** EI / PED 2024 Q98.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '98', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13916,15 +14261,67 @@ $125 - 100 = 25$ V
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The measurement of frequency can be carried out with', 'The measurement of frequency can be carried out with
-', '**Idea:** the Wien bridge balances at only one frequency, $f = \dfrac{1}{2\pi\sqrt{R_1R_2C_1C_2}}$, so it can measure frequency **(B)**.
+', '**Answer: (B) Wien''s Bridge.**
 
-**Why not the others:** Owen and Maxwell bridges measure inductance; Schering measures capacitance and loss angle.
+### The idea
+Most AC bridges are made so that the frequency **drops out** of the balance condition. That is good: small changes of the supply do not disturb. But if we **want** the frequency, we need the opposite: a bridge that balances **only at one frequency**.
+
+The **Wien** bridge is like this. One arm has R and C in **series**, the next has R and C in **parallel**. Only at one frequency do the two arms have the right phase.
+
+```formula
+At balance:
+$$f = \frac{1}{2\pi\sqrt{R_1R_2C_1C_2}}\qquad\text{and with equal parts}\quad f = \frac{1}{2\pi RC}$$
+```
+Turn the two resistors together till the headphone is quiet, and read the frequency from the dial.
+
+### This question
+Frequency → **Wien**. Option **(B)**.
+
+### Why not the others
+- **(A) Owen** measures **inductance**, with the help of a capacitor.
+- **(C) Maxwell** (L-C) measures the inductance of coils with medium Q (1 to 10).
+- **(D) Schering** measures **capacitance** and the loss angle of insulation, for cables and bushings.
+
+### Where you meet it again
+Turn the Wien bridge round and put an amplifier: you get the **Wien bridge oscillator**, with the same $f = 1/2\pi RC$.
+
+```remember
+**W**ien = **w**ave (frequency). **Sch**ering = capacitance. Maxwell, Hay, Owen, Anderson = inductance (Hay for high Q). Kelvin = low resistance.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q69.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-69', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The measurement of frequency can be carried out with'), stem_md = 'The measurement of frequency can be carried out with
-', solution_md = '**Idea:** the Wien bridge balances at only one frequency, $f = \dfrac{1}{2\pi\sqrt{R_1R_2C_1C_2}}$, so it can measure frequency **(B)**.
+', solution_md = '**Answer: (B) Wien''s Bridge.**
 
-**Why not the others:** Owen and Maxwell bridges measure inductance; Schering measures capacitance and loss angle.
+### The idea
+Most AC bridges are made so that the frequency **drops out** of the balance condition. That is good: small changes of the supply do not disturb. But if we **want** the frequency, we need the opposite: a bridge that balances **only at one frequency**.
+
+The **Wien** bridge is like this. One arm has R and C in **series**, the next has R and C in **parallel**. Only at one frequency do the two arms have the right phase.
+
+```formula
+At balance:
+$$f = \frac{1}{2\pi\sqrt{R_1R_2C_1C_2}}\qquad\text{and with equal parts}\quad f = \frac{1}{2\pi RC}$$
+```
+Turn the two resistors together till the headphone is quiet, and read the frequency from the dial.
+
+### This question
+Frequency → **Wien**. Option **(B)**.
+
+### Why not the others
+- **(A) Owen** measures **inductance**, with the help of a capacitor.
+- **(C) Maxwell** (L-C) measures the inductance of coils with medium Q (1 to 10).
+- **(D) Schering** measures **capacitance** and the loss angle of insulation, for cables and bushings.
+
+### Where you meet it again
+Turn the Wien bridge round and put an amplifier: you get the **Wien bridge oscillator**, with the same $f = 1/2\pi RC$.
+
+```remember
+**W**ien = **w**ave (frequency). **Sch**ering = capacitance. Maxwell, Hay, Owen, Anderson = inductance (Hay for high Q). Kelvin = low resistance.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q69.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-69', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '69', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14296,19 +14693,69 @@ Never trust the letters. First find which arms are **opposite**, then multiply o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The method used for precision measurement of resistance is', 'The method used for precision measurement of resistance is
-', '**Idea:** the most accurate way to measure a (low) resistance is to compare the voltage across it with the voltage across a standard resistor carrying the same current. The comparison is done with a potentiometer, a null method.
+', '**Answer: (B) potentiometer method.**
 
-**Steps:** potentiometer method **(B)**. A voltmeter loads the circuit, a megger is for insulation resistance, and a CRO is not a precision resistance instrument.
+### The idea
+Why is a voltmeter not exact? Because it **draws a current**. The act of measuring changes the thing measured, as when a cold thermometer cools the tea.
 
-**Official key:** the provisional key gives (D) CRO method, which no textbook uses for precision resistance measurement. We keep (B).
+A **potentiometer** draws **no** current at the moment of balance. The galvanometer stands at zero. It only *compares*. For a resistance we send the **same current** through the unknown $R$ and through a very exact **standard** resistor $S$, and compare the two voltages.
+
+```formula
+The same current $I$ in both:
+$$\frac{V_R}{V_S} = \frac{IR}{IS}\quad\Rightarrow\quad R = S\,\frac{V_R}{V_S}$$
+$I$ goes out, so we need not even know it.
+```
+
+### This question
+*Precision* measurement → a **null** method with a standard → **potentiometer**. Option **(B)**.
+
+### Why not the others
+- **(A) voltmeter method** (with an ammeter) is quick and easy, but it has the error of two meters and of loading.
+- **(C) Megger** is for very **high** resistance, the insulation, in megohms. It gives a rough reading.
+- **(D) CRO** shows the shape of a wave. You read it by eye from a screen, to about 3%.
+
+```watchout
+APSC''s provisional key gives (D), CRO. No textbook uses a CRO for exact resistance measurement. The working points to (B), so the portal keeps (B).
+```
+
+```remember
+**Null methods are the exact ones** (potentiometer, bridges): the pointer only has to say *zero*. Low R: Kelvin bridge, potentiometer. Medium: Wheatstone. High: Megger, loss of charge.
+```
+
+**Asked before (APSC):** UTO 2025 Q62.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'uto-2025-62', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The method used for precision measurement of resistance is'), stem_md = 'The method used for precision measurement of resistance is
-', solution_md = '**Idea:** the most accurate way to measure a (low) resistance is to compare the voltage across it with the voltage across a standard resistor carrying the same current. The comparison is done with a potentiometer, a null method.
+', solution_md = '**Answer: (B) potentiometer method.**
 
-**Steps:** potentiometer method **(B)**. A voltmeter loads the circuit, a megger is for insulation resistance, and a CRO is not a precision resistance instrument.
+### The idea
+Why is a voltmeter not exact? Because it **draws a current**. The act of measuring changes the thing measured, as when a cold thermometer cools the tea.
 
-**Official key:** the provisional key gives (D) CRO method, which no textbook uses for precision resistance measurement. We keep (B).
+A **potentiometer** draws **no** current at the moment of balance. The galvanometer stands at zero. It only *compares*. For a resistance we send the **same current** through the unknown $R$ and through a very exact **standard** resistor $S$, and compare the two voltages.
+
+```formula
+The same current $I$ in both:
+$$\frac{V_R}{V_S} = \frac{IR}{IS}\quad\Rightarrow\quad R = S\,\frac{V_R}{V_S}$$
+$I$ goes out, so we need not even know it.
+```
+
+### This question
+*Precision* measurement → a **null** method with a standard → **potentiometer**. Option **(B)**.
+
+### Why not the others
+- **(A) voltmeter method** (with an ammeter) is quick and easy, but it has the error of two meters and of loading.
+- **(C) Megger** is for very **high** resistance, the insulation, in megohms. It gives a rough reading.
+- **(D) CRO** shows the shape of a wave. You read it by eye from a screen, to about 3%.
+
+```watchout
+APSC''s provisional key gives (D), CRO. No textbook uses a CRO for exact resistance measurement. The working points to (B), so the portal keeps (B).
+```
+
+```remember
+**Null methods are the exact ones** (potentiometer, bridges): the pointer only has to say *zero*. Low R: Kelvin bridge, potentiometer. Medium: Wheatstone. High: Megger, loss of charge.
+```
+
+**Asked before (APSC):** UTO 2025 Q62.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'uto-2025-62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '62', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17932,23 +18379,65 @@ Turn everything into "per hour" first. Seconds in an hour: 3600. Then divide by 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 230 V single-phase energy meter has a constant load current of 20 A at unity power factor. If the meter disc makes 2300 revolutions during 2 hours, the...', 'A 230 V single-phase energy meter has a constant load current of 20 A at unity power factor. If the meter disc makes 2300 revolutions during 2 hours, the meter constant is
-', '**Idea:** $K = \text{revs}/\text{kWh}$.
+', '**Answer: (D) 250 rev/kWh.**
 
-**Steps:** Energy $= 230\times20\times2 = 9.2$ kWh. $K = 2300/9.2 = $ **250 rev/kWh**.
+### The idea
+The energy meter in our house has a disc that turns. The faster we use energy, the faster it turns. Each unit (1 kWh) takes a fixed number of turns. This number is the **meter constant**. It is printed on the plate.
 
-**Trap:** None; watch kWh.
+So we need only two things: how many turns, and how many units.
 
-**Also remember:** the meter constant is printed on the energy meter nameplate.
+```formula
+$$\text{Energy (kWh)} = \frac{V\,I\cos\phi\times\text{hours}}{1000}\qquad K = \frac{\text{revolutions}}{\text{kWh}}$$
+```
+
+### This question, step by step
+1. Power $= 230\times20\times1 = 4600$ W $= 4.6$ kW.
+2. In 2 hours: $4.6\times2 = 9.2$ kWh.
+3. $K = \dfrac{2300}{9.2} = 250$ rev/kWh. Option **(D)**.
+
+A quick look: $2300 = 230\times10$ and $9.2 = 230\times0.04$. So $\dfrac{10}{0.04} = 250$.
+
+### Why not the others
+- **(B) 230** is the trap: it looks like the 230 V of the question and like the 2300 turns.
+- **(A) 200** and **(C) 240** are near values for one who rounds 9.2 badly.
+- If you forget the 2 hours you get 500. It is not in the options, so you are warned.
+
+```remember
+kWh first: **V × I × pf × hours ÷ 1000**. Then turns ÷ kWh. To find the error of a meter: compare the turns it **made** with the turns it **should** have made.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q28.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 230 V single-phase energy meter has a constant load current of 20 A at unity power factor. If the meter disc makes 2300 revolutions during 2 hours, the...'), stem_md = 'A 230 V single-phase energy meter has a constant load current of 20 A at unity power factor. If the meter disc makes 2300 revolutions during 2 hours, the meter constant is
-', solution_md = '**Idea:** $K = \text{revs}/\text{kWh}$.
+', solution_md = '**Answer: (D) 250 rev/kWh.**
 
-**Steps:** Energy $= 230\times20\times2 = 9.2$ kWh. $K = 2300/9.2 = $ **250 rev/kWh**.
+### The idea
+The energy meter in our house has a disc that turns. The faster we use energy, the faster it turns. Each unit (1 kWh) takes a fixed number of turns. This number is the **meter constant**. It is printed on the plate.
 
-**Trap:** None; watch kWh.
+So we need only two things: how many turns, and how many units.
 
-**Also remember:** the meter constant is printed on the energy meter nameplate.
+```formula
+$$\text{Energy (kWh)} = \frac{V\,I\cos\phi\times\text{hours}}{1000}\qquad K = \frac{\text{revolutions}}{\text{kWh}}$$
+```
+
+### This question, step by step
+1. Power $= 230\times20\times1 = 4600$ W $= 4.6$ kW.
+2. In 2 hours: $4.6\times2 = 9.2$ kWh.
+3. $K = \dfrac{2300}{9.2} = 250$ rev/kWh. Option **(D)**.
+
+A quick look: $2300 = 230\times10$ and $9.2 = 230\times0.04$. So $\dfrac{10}{0.04} = 250$.
+
+### Why not the others
+- **(B) 230** is the trap: it looks like the 230 V of the question and like the 2300 turns.
+- **(A) 200** and **(C) 240** are near values for one who rounds 9.2 badly.
+- If you forget the 2 hours you get 500. It is not in the options, so you are warned.
+
+```remember
+kWh first: **V × I × pf × hours ÷ 1000**. Then turns ÷ kWh. To find the error of a meter: compare the turns it **made** with the turns it **should** have made.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q28.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '28', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -19241,29 +19730,63 @@ rises exponentially up to GND.)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'An LVDT is used for measuring 1 mm displacement. For this purpose, a voltmeter of range 0 to 2 V is connected at the output of the LVDT through an amplifier...', 'An LVDT is used for measuring 1 mm displacement. For this purpose, a voltmeter of range 0 to 2 V is connected at the output of the LVDT through an amplifier having a gain of 500. Determine the sensitivity of the LVDT if the output is 2 mV.
-', '**Idea:** sensitivity = output volts per mm of movement. With the amplifier in the chain, the output seen by the voltmeter is the LVDT output times the gain.
+', '**Answer: (C) 1 V/mm.**
 
-**Steps:**
+### The idea
+An **LVDT** turns movement into voltage: a small iron core moves inside three coils. The voltage is tiny. So it goes to an amplifier, and then to a voltmeter. **Sensitivity** = how many volts for each millimetre.
+
+But sensitivity *of what*? Of the LVDT alone, or of the whole chain? The options tell us.
+
+### This question, step by step
 1. For 1 mm the LVDT gives 2 mV.
-2. After the amplifier: $2\ \text{mV} \times 500 = 1$ V.
-3. So the voltmeter sees 1 V for each mm: sensitivity $= 1$ V/mm **(C)**.
+2. The amplifier makes it 500 times bigger: $2\ \text{mV}\times500 = 1000\ \text{mV} = 1$ V.
+3. So the voltmeter shows 1 V for 1 mm: **1 V/mm**. Option **(C)**.
 
-**Note on the wording:** the LVDT on its own gives 2 mV/mm, which is not among the options. The paper means the sensitivity of the whole set-up (LVDT plus amplifier), and the official key agrees.
+### About the wording
+The LVDT **alone** has 2 mV/mm $= 0.002$ V/mm. This is not in the options. So the paper means the whole set-up, and APSC''s key says the same.
 
-**Also remember:** the 0 to 2 V voltmeter can then show up to 2 mm of movement.
+### Why not the others
+- **(D) 0.5 V/mm** divides by the 2 V range of the voltmeter. The trap: the range only says how far the scale goes. It has nothing to do with sensitivity.
+- **(A)** and **(B)** are slips of the decimal point.
+
+### What the 2 V range is good for
+The meter can show up to 2 mm of movement: $2\ \text{V}\div1\ \text{V/mm}$.
+
+```remember
+**Sensitivity = output ÷ input.** In a chain the gains multiply. LVDT = linear variable **differential** transformer: at the centre the output is zero, and the phase tells the side.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q61.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-61', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An LVDT is used for measuring 1 mm displacement. For this purpose, a voltmeter of range 0 to 2 V is connected at the output of the LVDT through an amplifier...'), stem_md = 'An LVDT is used for measuring 1 mm displacement. For this purpose, a voltmeter of range 0 to 2 V is connected at the output of the LVDT through an amplifier having a gain of 500. Determine the sensitivity of the LVDT if the output is 2 mV.
-', solution_md = '**Idea:** sensitivity = output volts per mm of movement. With the amplifier in the chain, the output seen by the voltmeter is the LVDT output times the gain.
+', solution_md = '**Answer: (C) 1 V/mm.**
 
-**Steps:**
+### The idea
+An **LVDT** turns movement into voltage: a small iron core moves inside three coils. The voltage is tiny. So it goes to an amplifier, and then to a voltmeter. **Sensitivity** = how many volts for each millimetre.
+
+But sensitivity *of what*? Of the LVDT alone, or of the whole chain? The options tell us.
+
+### This question, step by step
 1. For 1 mm the LVDT gives 2 mV.
-2. After the amplifier: $2\ \text{mV} \times 500 = 1$ V.
-3. So the voltmeter sees 1 V for each mm: sensitivity $= 1$ V/mm **(C)**.
+2. The amplifier makes it 500 times bigger: $2\ \text{mV}\times500 = 1000\ \text{mV} = 1$ V.
+3. So the voltmeter shows 1 V for 1 mm: **1 V/mm**. Option **(C)**.
 
-**Note on the wording:** the LVDT on its own gives 2 mV/mm, which is not among the options. The paper means the sensitivity of the whole set-up (LVDT plus amplifier), and the official key agrees.
+### About the wording
+The LVDT **alone** has 2 mV/mm $= 0.002$ V/mm. This is not in the options. So the paper means the whole set-up, and APSC''s key says the same.
 
-**Also remember:** the 0 to 2 V voltmeter can then show up to 2 mm of movement.
+### Why not the others
+- **(D) 0.5 V/mm** divides by the 2 V range of the voltmeter. The trap: the range only says how far the scale goes. It has nothing to do with sensitivity.
+- **(A)** and **(B)** are slips of the decimal point.
+
+### What the 2 V range is good for
+The meter can show up to 2 mm of movement: $2\ \text{V}\div1\ \text{V/mm}$.
+
+```remember
+**Sensitivity = output ÷ input.** In a chain the gains multiply. LVDT = linear variable **differential** transformer: at the centre the output is zero, and the phase tells the side.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q61.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '61', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

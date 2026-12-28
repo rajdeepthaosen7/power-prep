@@ -15015,23 +15015,63 @@ stalling torque to the full load torque when a resistance of 1 Ω is connected i
     VALUES (subj, tid, 'A power station consists of two synchronous generators A and B of ratings 250 MVA and 500 MVA with inertia 1.6 p.u. and 1 p.u. respectively on their own...', 'A power station consists of two synchronous generators A and B of ratings 250 MVA and 500 MVA with inertia 1.6 p.u.
 and 1 p.u. respectively on their own base MVA ratings. The equivalent p.u. inertia constant for the system on a
 100 MVA common base is
-', '**Idea used:** $H$ is stored energy per MVA; machines swinging together add their stored energies.
+', '**Answer: (D) 9.0.**
 
-1. Stored energy: A $= 1.6 \times 250 = 400$ MJ; B $= 1 \times 500 = 500$ MJ; total 900 MJ.
-2. On 100 MVA: $H = 900/100 = $ **9.0**.
+### The idea
+The inertia constant $H$ tells how much energy is stored in the turning rotor **for each MVA** of the machine. *For each MVA* is the key. You cannot add two $H$ values of machines of different size, as you cannot add *5 rupees a kilo* and *8 rupees a kilo*. First find the real thing, the **energy**, and add that.
 
-**Answer: (D) 9.0.**
+```formula
+$$\text{stored energy} = H\times S\ (\text{MJ}),\qquad H_{common} = \frac{H_AS_A + H_BS_B}{S_{common}}$$
+```
+
+### This question, step by step
+1. A: $1.6\times250 = 400$ MJ
+2. B: $1\times500 = 500$ MJ
+3. Together 900 MJ. (They swing together, so their energies add.)
+4. On 100 MVA: $H = \dfrac{900}{100} = 9.0$. Option **(D)**.
+
+### Does it look too big?
+Yes, and that is all right. A big energy is shared by a **small** base of 100 MVA. On a base of 750 MVA it would be $900/750 = 1.2$, a usual number between 1 and 1.6.
+
+### Why not the others
+- **(A) 2.6** is $1.6+1$: the two are added as they are. The great trap.
+- **(B) 0.615** is $\dfrac{1.6\times1}{1.6+1}$, as for two resistors in parallel. This rule is for **reactances**, or for two machines that swing **against** each other.
+- **(C) 1.625** fits nothing.
+
+```remember
+**Energies add, H values do not.** Swing together: $H_1 + H_2$ on the **same** base. Swing against each other: $\dfrac{H_1H_2}{H_1+H_2}$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1998-q2.10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A power station consists of two synchronous generators A and B of ratings 250 MVA and 500 MVA with inertia 1.6 p.u. and 1 p.u. respectively on their own...'), stem_md = 'A power station consists of two synchronous generators A and B of ratings 250 MVA and 500 MVA with inertia 1.6 p.u.
 and 1 p.u. respectively on their own base MVA ratings. The equivalent p.u. inertia constant for the system on a
 100 MVA common base is
-', solution_md = '**Idea used:** $H$ is stored energy per MVA; machines swinging together add their stored energies.
+', solution_md = '**Answer: (D) 9.0.**
 
-1. Stored energy: A $= 1.6 \times 250 = 400$ MJ; B $= 1 \times 500 = 500$ MJ; total 900 MJ.
-2. On 100 MVA: $H = 900/100 = $ **9.0**.
+### The idea
+The inertia constant $H$ tells how much energy is stored in the turning rotor **for each MVA** of the machine. *For each MVA* is the key. You cannot add two $H$ values of machines of different size, as you cannot add *5 rupees a kilo* and *8 rupees a kilo*. First find the real thing, the **energy**, and add that.
 
-**Answer: (D) 9.0.**
+```formula
+$$\text{stored energy} = H\times S\ (\text{MJ}),\qquad H_{common} = \frac{H_AS_A + H_BS_B}{S_{common}}$$
+```
+
+### This question, step by step
+1. A: $1.6\times250 = 400$ MJ
+2. B: $1\times500 = 500$ MJ
+3. Together 900 MJ. (They swing together, so their energies add.)
+4. On 100 MVA: $H = \dfrac{900}{100} = 9.0$. Option **(D)**.
+
+### Does it look too big?
+Yes, and that is all right. A big energy is shared by a **small** base of 100 MVA. On a base of 750 MVA it would be $900/750 = 1.2$, a usual number between 1 and 1.6.
+
+### Why not the others
+- **(A) 2.6** is $1.6+1$: the two are added as they are. The great trap.
+- **(B) 0.615** is $\dfrac{1.6\times1}{1.6+1}$, as for two resistors in parallel. This rule is for **reactances**, or for two machines that swing **against** each other.
+- **(C) 1.625** fits nothing.
+
+```remember
+**Energies add, H values do not.** Swing together: $H_1 + H_2$ on the **same** base. Swing against each other: $\dfrac{H_1H_2}{H_1+H_2}$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1998-q2.10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '2.10', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -22701,23 +22741,61 @@ transformer reactance (in ohms) referred to each phase of the L.V. delta-connect
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A 75 MVA, 10 kV synchronous generator has $Xd = 0.4$ p.u. The $Xd$ value (in p.u.) on a base of 100 MVA, 11 kV is', 'A 75 MVA, 10 kV synchronous generator has $X_d = 0.4$ p.u. The $X_d$ value (in p.u.) on a base of 100 MVA, 11 kV is
-', '**Idea used:** $Z_{new} = Z_{old}\dfrac{S_{new}}{S_{old}}\left(\dfrac{V_{old}}{V_{new}}\right)^2$.
+', '**Answer: (D) 0.44.**
 
-1. $0.4 \times \dfrac{100}{75} \times \left(\dfrac{10}{11}\right)^2 = 0.4 \times 1.333 \times 0.826 = $ **0.44**.
+### The idea
+Per unit is a *part of something*. 0.4 means: 0.4 of the machine''s **own** base impedance. If we change the base, the ohms in the machine stay the same, but the number must change. It is like a man of 180 cm: he is 1.8 on the base of a metre and 5.9 on the base of a foot.
 
-**Trap:** flipping the voltage ratio gives 0.645; forgetting it gives 0.533.
+```formula
+Base impedance $Z_b = \dfrac{V^2}{S}$, so $Z_{pu} = \dfrac{Z}{Z_b} = Z\,\dfrac{S}{V^2}$. The ohms $Z$ are the same, therefore
+$$Z_{new} = Z_{old}\times\frac{S_{new}}{S_{old}}\times\left(\frac{V_{old}}{V_{new}}\right)^2$$
+```
 
-**Answer: (D) 0.44.**
+### This question, step by step
+1. Power part: $\dfrac{100}{75} = 1.333$. Bigger MVA base → bigger number.
+2. Voltage part: $\left(\dfrac{10}{11}\right)^2 = 0.826$. Bigger kV base → smaller number.
+3. $0.4\times1.333\times0.826 = 0.44$. Option **(D)**.
+
+### Why not the others
+- **0.533** (voltage forgotten) and **0.645** (voltage ratio upside down) are the usual slips. They are not here, so you are warned if you get them.
+- **(B) 0.279** is a slip in the powers. Both parts are nearly of one size, so the result must stay near 0.4.
+- **(C) 0.412** and **(A) 0.578** have no clean step behind them.
+
+### A check in ohms
+$0.4\times\dfrac{10^2}{75} = 0.533\ \Omega$. New base: $\dfrac{11^2}{100} = 1.21\ \Omega$. $0.533/1.21 = 0.44$ ✓
+
+```remember
+**MVA: new on top. kV: old on top, and squared.** If in doubt, go through the ohms.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2001-q2.8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 75 MVA, 10 kV synchronous generator has $Xd = 0.4$ p.u. The $Xd$ value (in p.u.) on a base of 100 MVA, 11 kV is'), stem_md = 'A 75 MVA, 10 kV synchronous generator has $X_d = 0.4$ p.u. The $X_d$ value (in p.u.) on a base of 100 MVA, 11 kV is
-', solution_md = '**Idea used:** $Z_{new} = Z_{old}\dfrac{S_{new}}{S_{old}}\left(\dfrac{V_{old}}{V_{new}}\right)^2$.
+', solution_md = '**Answer: (D) 0.44.**
 
-1. $0.4 \times \dfrac{100}{75} \times \left(\dfrac{10}{11}\right)^2 = 0.4 \times 1.333 \times 0.826 = $ **0.44**.
+### The idea
+Per unit is a *part of something*. 0.4 means: 0.4 of the machine''s **own** base impedance. If we change the base, the ohms in the machine stay the same, but the number must change. It is like a man of 180 cm: he is 1.8 on the base of a metre and 5.9 on the base of a foot.
 
-**Trap:** flipping the voltage ratio gives 0.645; forgetting it gives 0.533.
+```formula
+Base impedance $Z_b = \dfrac{V^2}{S}$, so $Z_{pu} = \dfrac{Z}{Z_b} = Z\,\dfrac{S}{V^2}$. The ohms $Z$ are the same, therefore
+$$Z_{new} = Z_{old}\times\frac{S_{new}}{S_{old}}\times\left(\frac{V_{old}}{V_{new}}\right)^2$$
+```
 
-**Answer: (D) 0.44.**
+### This question, step by step
+1. Power part: $\dfrac{100}{75} = 1.333$. Bigger MVA base → bigger number.
+2. Voltage part: $\left(\dfrac{10}{11}\right)^2 = 0.826$. Bigger kV base → smaller number.
+3. $0.4\times1.333\times0.826 = 0.44$. Option **(D)**.
+
+### Why not the others
+- **0.533** (voltage forgotten) and **0.645** (voltage ratio upside down) are the usual slips. They are not here, so you are warned if you get them.
+- **(B) 0.279** is a slip in the powers. Both parts are nearly of one size, so the result must stay near 0.4.
+- **(C) 0.412** and **(A) 0.578** have no clean step behind them.
+
+### A check in ohms
+$0.4\times\dfrac{10^2}{75} = 0.533\ \Omega$. New base: $\dfrac{11^2}{100} = 1.21\ \Omega$. $0.533/1.21 = 0.44$ ✓
+
+```remember
+**MVA: new on top. kV: old on top, and squared.** If in doubt, go through the ohms.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2001-q2.8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '2.8', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -25374,22 +25452,68 @@ Triangular A → eigenvalues on the **diagonal**. Controllable: rank of $[B\;AB]
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'For the system $\dot X = \begin{bmatrix}2 & 0\\0 & 4\end{bmatrix}X + \begin{bmatrix}1\\1\end{bmatrix}u$, $y = [4 \;\; 0]X$, with $u$ a unit impulse and zero...', 'For the system $\dot X = \begin{bmatrix}2 & 0\\0 & 4\end{bmatrix}X + \begin{bmatrix}1\\1\end{bmatrix}u$,
 $y = [4 \;\; 0]X$, with $u$ a unit impulse and zero initial state, the output $y$ becomes
-', '**Idea used:** the states are decoupled; y depends only on $x_1$.
+', '**Answer: (B) $4e^{2t}$.**
 
-1. $\dot x_1 = 2x_1 + u$; an impulse gives $x_1 = e^{2t}$.
-2. $y = 4x_1 = $ **$4e^{2t}$**.
+### The idea
+A state equation looks heavy, but first look at the **matrix**. It is **diagonal**: zeros outside the main line. This means that the two states do not talk to each other. It is not one hard problem. It is two easy ones standing side by side.
 
-**Answer: (B).**
+And the output $y = [4\;\;0]X = 4x_1$ looks only at the **first** state. So the second one can be thrown away.
+
+```formula
+One state with an impulse:
+$$\dot x = ax + b\,\delta(t)$$
+The impulse lifts $x$ at once from 0 to $b$. After that nothing pushes it, and $\dot x = ax$ gives
+$$x(t) = b\,e^{at}$$
+```
+
+### This question, step by step
+1. First row: $\dot x_1 = 2x_1 + u$. Here $a = 2$, $b = 1$.
+2. $u$ is an impulse: $x_1 = e^{2t}$.
+3. Output: $y = 4x_1 + 0\cdot x_2 = 4e^{2t}$. Option **(B)**.
+
+**Check by transfer function:** $C(sI-A)^{-1}B = \dfrac{4}{s-2}$, and its inverse is $4e^{2t}$ ✓
+
+### Why not the others
+- **(D)** $4e^{4t}$ is the trap: it takes the 4 of the second row of $A$ into the exponent. That is the state $x_2$, and $y$ does not see it.
+- **(A)** $2e^{2t}$ puts the 2 of the matrix in front. The number in front comes from $C$ and $B$: $4\times1$.
+- **(C)** $2e^{4t}$ has the two numbers in each other''s place.
+
+```remember
+**The exponent comes from $A$, the number in front from $C\times B$.** Diagonal $A$: do each row alone, and first see which state the output looks at. (Both exponents are positive, so this system is unstable.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2002-q2.20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the system $\dot X = \begin{bmatrix}2 & 0\\0 & 4\end{bmatrix}X + \begin{bmatrix}1\\1\end{bmatrix}u$, $y = [4 \;\; 0]X$, with $u$ a unit impulse and zero...'), stem_md = 'For the system $\dot X = \begin{bmatrix}2 & 0\\0 & 4\end{bmatrix}X + \begin{bmatrix}1\\1\end{bmatrix}u$,
 $y = [4 \;\; 0]X$, with $u$ a unit impulse and zero initial state, the output $y$ becomes
-', solution_md = '**Idea used:** the states are decoupled; y depends only on $x_1$.
+', solution_md = '**Answer: (B) $4e^{2t}$.**
 
-1. $\dot x_1 = 2x_1 + u$; an impulse gives $x_1 = e^{2t}$.
-2. $y = 4x_1 = $ **$4e^{2t}$**.
+### The idea
+A state equation looks heavy, but first look at the **matrix**. It is **diagonal**: zeros outside the main line. This means that the two states do not talk to each other. It is not one hard problem. It is two easy ones standing side by side.
 
-**Answer: (B).**
+And the output $y = [4\;\;0]X = 4x_1$ looks only at the **first** state. So the second one can be thrown away.
+
+```formula
+One state with an impulse:
+$$\dot x = ax + b\,\delta(t)$$
+The impulse lifts $x$ at once from 0 to $b$. After that nothing pushes it, and $\dot x = ax$ gives
+$$x(t) = b\,e^{at}$$
+```
+
+### This question, step by step
+1. First row: $\dot x_1 = 2x_1 + u$. Here $a = 2$, $b = 1$.
+2. $u$ is an impulse: $x_1 = e^{2t}$.
+3. Output: $y = 4x_1 + 0\cdot x_2 = 4e^{2t}$. Option **(B)**.
+
+**Check by transfer function:** $C(sI-A)^{-1}B = \dfrac{4}{s-2}$, and its inverse is $4e^{2t}$ ✓
+
+### Why not the others
+- **(D)** $4e^{4t}$ is the trap: it takes the 4 of the second row of $A$ into the exponent. That is the state $x_2$, and $y$ does not see it.
+- **(A)** $2e^{2t}$ puts the 2 of the matrix in front. The number in front comes from $C$ and $B$: $4\times1$.
+- **(C)** $2e^{4t}$ has the two numbers in each other''s place.
+
+```remember
+**The exponent comes from $A$, the number in front from $C\times B$.** Diagonal $A$: do each row alone, and first see which state the output looks at. (Both exponents are positive, so this system is unstable.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2002-q2.20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '2.20', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -28028,16 +28152,32 @@ economic dispatch of a total demand of 700 MW, the power generated by each unit 
 Relays: (P) Distance relay; (Q) Under frequency relay; (R) Differential relay; (S) Buchholz relay.
 
 Components: (1) Transformers; (2) Turbines; (3) Busbars; (4) Shunt capacitors; (5) Alternators; (6) Transmission lines.
-', '**Idea used:** standard uses.
+', '**Answer: (A) P-6, Q-5, R-3, S-1.**
 
-1. Distance relay: **transmission lines** (6).
-2. Under-frequency relay: **alternators** (5) (and load shedding).
-3. Differential relay: **busbars** (3) here (it also protects transformers and generators).
-4. Buchholz relay: oil-filled **transformers** (1) only.
+### The idea
+Each relay has one way of *feeling* the fault. If you know what it feels, you know whom it guards.
 
-**Without a calculator:** Buchholz → 1 and distance → 6 already leave only (A).
+- **Distance relay** feels $V/I$, the impedance up to the fault. Impedance grows with **length**. What has length? A **transmission line** (6).
+- **Buchholz relay** sits in the oil pipe and feels **gas bubbles**. Who has oil? The **transformer** (1).
+- **Differential relay** compares what goes **in** with what comes **out**. It guards any closed zone: here the **busbar** (3).
+- **Under-frequency relay** feels that the machines are slowing down because the load is too big. This is the danger of the **alternator** (5).
 
-**Answer: (A).**
+### This question, the fast way
+1. Surest one: **Buchholz → transformer**, S-1. This leaves (A) and (B). ((C) says S-6, a transmission line full of oil?)
+2. Next: **distance → line**, P-6. This leaves only **(A)**.
+
+Two looks are enough. The two doubtful ones need not be thought about at all.
+
+### Why not the others
+- **(B)** puts a distance relay on a capacitor. A capacitor has no length.
+- **(D)** gives Buchholz to the busbar.
+
+### Where one could stop and doubt
+A differential relay also protects transformers and alternators. So R could be 1, 3 or 5. In such a question do not begin with the relay that fits everywhere.
+
+```remember
+In a *match* question **begin with the one that has only one home**: Buchholz = oil transformer. Distance = line. Then see what is left.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2003-q58', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Match the relays with the power system components they protect. Relays: (P) Distance relay; (Q) Under frequency relay; (R) Differential relay; (S) Buchholz...'), stem_md = 'Match the relays with the power system components they protect.
@@ -28045,16 +28185,32 @@ Components: (1) Transformers; (2) Turbines; (3) Busbars; (4) Shunt capacitors; (
 Relays: (P) Distance relay; (Q) Under frequency relay; (R) Differential relay; (S) Buchholz relay.
 
 Components: (1) Transformers; (2) Turbines; (3) Busbars; (4) Shunt capacitors; (5) Alternators; (6) Transmission lines.
-', solution_md = '**Idea used:** standard uses.
+', solution_md = '**Answer: (A) P-6, Q-5, R-3, S-1.**
 
-1. Distance relay: **transmission lines** (6).
-2. Under-frequency relay: **alternators** (5) (and load shedding).
-3. Differential relay: **busbars** (3) here (it also protects transformers and generators).
-4. Buchholz relay: oil-filled **transformers** (1) only.
+### The idea
+Each relay has one way of *feeling* the fault. If you know what it feels, you know whom it guards.
 
-**Without a calculator:** Buchholz → 1 and distance → 6 already leave only (A).
+- **Distance relay** feels $V/I$, the impedance up to the fault. Impedance grows with **length**. What has length? A **transmission line** (6).
+- **Buchholz relay** sits in the oil pipe and feels **gas bubbles**. Who has oil? The **transformer** (1).
+- **Differential relay** compares what goes **in** with what comes **out**. It guards any closed zone: here the **busbar** (3).
+- **Under-frequency relay** feels that the machines are slowing down because the load is too big. This is the danger of the **alternator** (5).
 
-**Answer: (A).**
+### This question, the fast way
+1. Surest one: **Buchholz → transformer**, S-1. This leaves (A) and (B). ((C) says S-6, a transmission line full of oil?)
+2. Next: **distance → line**, P-6. This leaves only **(A)**.
+
+Two looks are enough. The two doubtful ones need not be thought about at all.
+
+### Why not the others
+- **(B)** puts a distance relay on a capacitor. A capacitor has no length.
+- **(D)** gives Buchholz to the busbar.
+
+### Where one could stop and doubt
+A differential relay also protects transformers and alternators. So R could be 1, 3 or 5. In such a question do not begin with the relay that fits everywhere.
+
+```remember
+In a *match* question **begin with the one that has only one home**: Buchholz = oil transformer. Distance = line. Then see what is left.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2003-q58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '58', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -30591,33 +30747,61 @@ To build one flip-flop out of another: write the wanted deed for each row, trans
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A memory system has a total of 8 memory chips, each with 12 address lines and 4 data lines. The total size of the memory system is', 'A memory system has a total of 8 memory chips, each with 12 address lines and 4 data lines. The total size of the memory system is
-', '**Idea used:** cells in a chip $= 2^{\text{address lines}}$. Bits in each cell = data lines.
+', '**Answer: (A) 16 kbytes.**
 
-1. Cells in one chip: $2^{12} = 4096 = 4$ K.
-2. Bits in one chip: $4\text{K} \times 4 = 16$ Kbit.
-3. Bits in 8 chips: $16 \times 8 = 128$ Kbit.
-4. In bytes: $\dfrac{128}{8} = 16$ Kbytes.
+### The idea
+A memory chip is a big almirah with drawers.
+- The **address lines** say *which drawer*. With 12 lines, each 0 or 1, there are $2^{12} = 4096 = 4$ K drawers.
+- The **data lines** say *how much is in one drawer*. With 4 lines: **4 bits**, half a byte.
 
-**Shortcut:** each chip has 4 bits (half a byte) per cell. So two chips make 4 Kbytes, and 8 chips make $4 \times 4 = 16$ Kbytes.
+```formula
+$$\text{size of a chip} = 2^{\text{address lines}}\times\text{data lines (bits)}$$
+```
 
-**Trap:** 32 kbytes comes from taking 8 data lines per chip.
+### This question, step by step
+1. One chip: $4\text{K}\times4$ bits $= 16$ Kbit $= 2$ Kbyte (8 bits make a byte).
+2. Eight chips: $8\times2 = 16$ Kbyte. Option **(A)**.
 
-**Answer: (A).**
+### Another way to see it
+Put two chips side by side: 4 bits + 4 bits = a full byte. A pair gives 4 Kbyte. There are four pairs: $4\times4 = 16$ Kbyte ✓
+
+### Why not the others
+- **(B) 32 kbytes** is the trap: it counts each drawer as a full byte. Look at the data lines: 4, not 8.
+- **(D) 64 kbytes** is what an 8085 can reach **at most** ($2^{16}$). We remember this number well, so it calls us. But here the chips decide.
+- **(C) 48** cannot come from doublings.
+
+```remember
+Address lines → **how many places** ($2^{10} = 1$K, $2^{12} = 4$K, $2^{13} = 8$K, $2^{16} = 64$K). Data lines → **bits in each**. At the end divide by 8 for bytes.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2003-q69', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A memory system has a total of 8 memory chips, each with 12 address lines and 4 data lines. The total size of the memory system is'), stem_md = 'A memory system has a total of 8 memory chips, each with 12 address lines and 4 data lines. The total size of the memory system is
-', solution_md = '**Idea used:** cells in a chip $= 2^{\text{address lines}}$. Bits in each cell = data lines.
+', solution_md = '**Answer: (A) 16 kbytes.**
 
-1. Cells in one chip: $2^{12} = 4096 = 4$ K.
-2. Bits in one chip: $4\text{K} \times 4 = 16$ Kbit.
-3. Bits in 8 chips: $16 \times 8 = 128$ Kbit.
-4. In bytes: $\dfrac{128}{8} = 16$ Kbytes.
+### The idea
+A memory chip is a big almirah with drawers.
+- The **address lines** say *which drawer*. With 12 lines, each 0 or 1, there are $2^{12} = 4096 = 4$ K drawers.
+- The **data lines** say *how much is in one drawer*. With 4 lines: **4 bits**, half a byte.
 
-**Shortcut:** each chip has 4 bits (half a byte) per cell. So two chips make 4 Kbytes, and 8 chips make $4 \times 4 = 16$ Kbytes.
+```formula
+$$\text{size of a chip} = 2^{\text{address lines}}\times\text{data lines (bits)}$$
+```
 
-**Trap:** 32 kbytes comes from taking 8 data lines per chip.
+### This question, step by step
+1. One chip: $4\text{K}\times4$ bits $= 16$ Kbit $= 2$ Kbyte (8 bits make a byte).
+2. Eight chips: $8\times2 = 16$ Kbyte. Option **(A)**.
 
-**Answer: (A).**
+### Another way to see it
+Put two chips side by side: 4 bits + 4 bits = a full byte. A pair gives 4 Kbyte. There are four pairs: $4\times4 = 16$ Kbyte ✓
+
+### Why not the others
+- **(B) 32 kbytes** is the trap: it counts each drawer as a full byte. Look at the data lines: 4, not 8.
+- **(D) 64 kbytes** is what an 8085 can reach **at most** ($2^{16}$). We remember this number well, so it calls us. But here the chips decide.
+- **(C) 48** cannot come from doublings.
+
+```remember
+Address lines → **how many places** ($2^{10} = 1$K, $2^{12} = 4$K, $2^{13} = 8$K, $2^{16} = 64$K). Data lines → **bits in each**. At the end divide by 8 for bytes.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2003-q69', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '69', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -58187,33 +58371,69 @@ of the voters went back on their promise to vote for Q and instead voted for P. 
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The sum of $n$ terms of the series $4 + 44 + 444 + \dots$ is', 'The sum of $n$ terms of the series $4 + 44 + 444 + \dots$ is
-', '**Idea used:** with a formula in $n$, put $n = 1$. The sum of one term must be 4, so the bracket must be 81.
+', '**Answer: (C) $\dfrac{4}{81}\left[10^{n+1} - 9n - 10\right]$.**
 
-1. (A): $100 - 9 - 1 = 90$. No.
-2. (B): $1 - 9 - 1 = -9$. No.
-3. (C): $100 - 9 - 10 = 81$. Yes.
-4. (D): $10 - 9 - 10 = -9$. No.
+### The idea
+There are two roads. The examiner wants the long one. You take the short one: the formula must be right for **every** $n$, so also for $n = 1$. The sum of **one** term is 4.
 
-Check with $n = 2$: $\dfrac{4}{81}(1000 - 18 - 10) = \dfrac{4 \times 972}{81} = 4 \times 12 = 48 = 4 + 44$. Correct.
+### The short road
+The outside is $\frac{4}{81}$. To get 4, the bracket must be **81**. Put $n = 1$:
+- (A) $100 - 9 - 1 = 90$ ✗
+- (B) $1 - 9 - 1 = -9$ ✗
+- **(C)** $100 - 9 - 10 = 81$ ✓
+- (D) $10 - 9 - 10 = -9$ ✗
 
-**How it is derived:** $4 + 44 + \dots = \dfrac{4}{9}(9 + 99 + \dots) = \dfrac{4}{9}\left[(10 - 1) + (100 - 1) + \dots\right] = \dfrac{4}{9}\left[\dfrac{10(10^n - 1)}{9} - n\right]$, which is (C).
+Option **(C)**, in twenty seconds.
 
-**Answer: (C).**
+**Check with $n = 2$:** $\frac{4}{81}(1000-18-10) = \frac{4\times972}{81} = 48 = 4 + 44$ ✓
+
+### The long road, to see where it comes from
+
+```formula
+Take 4 out, then make 9s, because 9, 99, 999 are one less than 10, 100, 1000:
+$$4 + 44 + \dots = \tfrac49(9 + 99 + \dots) = \tfrac49\left[(10-1)+(10^2-1)+\dots\right]$$
+$$= \tfrac49\left[\frac{10(10^n-1)}{9} - n\right] = \frac{4}{81}\left[10^{n+1} - 9n - 10\right]$$
+```
+
+### Where the trap is
+**(A)** differs only in the last number, 1 in place of 10. In a hurry the eye does not see it. The test with $n = 1$ does.
+
+```remember
+Options with $n$ → **test with $n = 1$**. For 4 + 44 + 444, or 7 + 77 + 777: take the digit out, multiply and divide by **9**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q61', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The sum of $n$ terms of the series $4 + 44 + 444 + \dots$ is'), stem_md = 'The sum of $n$ terms of the series $4 + 44 + 444 + \dots$ is
-', solution_md = '**Idea used:** with a formula in $n$, put $n = 1$. The sum of one term must be 4, so the bracket must be 81.
+', solution_md = '**Answer: (C) $\dfrac{4}{81}\left[10^{n+1} - 9n - 10\right]$.**
 
-1. (A): $100 - 9 - 1 = 90$. No.
-2. (B): $1 - 9 - 1 = -9$. No.
-3. (C): $100 - 9 - 10 = 81$. Yes.
-4. (D): $10 - 9 - 10 = -9$. No.
+### The idea
+There are two roads. The examiner wants the long one. You take the short one: the formula must be right for **every** $n$, so also for $n = 1$. The sum of **one** term is 4.
 
-Check with $n = 2$: $\dfrac{4}{81}(1000 - 18 - 10) = \dfrac{4 \times 972}{81} = 4 \times 12 = 48 = 4 + 44$. Correct.
+### The short road
+The outside is $\frac{4}{81}$. To get 4, the bracket must be **81**. Put $n = 1$:
+- (A) $100 - 9 - 1 = 90$ ✗
+- (B) $1 - 9 - 1 = -9$ ✗
+- **(C)** $100 - 9 - 10 = 81$ ✓
+- (D) $10 - 9 - 10 = -9$ ✗
 
-**How it is derived:** $4 + 44 + \dots = \dfrac{4}{9}(9 + 99 + \dots) = \dfrac{4}{9}\left[(10 - 1) + (100 - 1) + \dots\right] = \dfrac{4}{9}\left[\dfrac{10(10^n - 1)}{9} - n\right]$, which is (C).
+Option **(C)**, in twenty seconds.
 
-**Answer: (C).**
+**Check with $n = 2$:** $\frac{4}{81}(1000-18-10) = \frac{4\times972}{81} = 48 = 4 + 44$ ✓
+
+### The long road, to see where it comes from
+
+```formula
+Take 4 out, then make 9s, because 9, 99, 999 are one less than 10, 100, 1000:
+$$4 + 44 + \dots = \tfrac49(9 + 99 + \dots) = \tfrac49\left[(10-1)+(10^2-1)+\dots\right]$$
+$$= \tfrac49\left[\frac{10(10^n-1)}{9} - n\right] = \frac{4}{81}\left[10^{n+1} - 9n - 10\right]$$
+```
+
+### Where the trap is
+**(A)** differs only in the last number, 1 in place of 10. In a hurry the eye does not see it. The test with $n = 1$ does.
+
+```remember
+Options with $n$ → **test with $n = 1$**. For 4 + 44 + 444, or 7 + 77 + 777: take the digit out, multiply and divide by **9**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '61', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -62159,27 +62379,67 @@ Equal **times**: plain average of the speeds. Equal **distances**: $\dfrac{2ab}{
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Find the sum to $n$ terms of the series $10 + 84 + 734 + \dots$', 'Find the sum to $n$ terms of the series $10 + 84 + 734 + \dots$
-', '**Idea used:** test the options with small $n$. The sum of 1 term must be 10, and of 2 terms 94.
+', '**Answer: (D) $\dfrac{9(9^n - 1)}{8} + n^2$.**
 
-1. $n = 1$: (A) $\dfrac{9 \times 10}{10} + 1 = 10$. (B), (C), (D): $\dfrac{9 \times 8}{8} + 1 = 10$. All fit, so go on.
-2. $n = 2$: $9^2 = 81$. $\dfrac{9 \times 80}{8} = 90$. (B) 91, (C) 92, (D) $90 + 4 = 94$. (A): $\dfrac{9 \times 82}{10} + 1 = 74.8$.
-3. Only (D) gives 94.
+### The idea
+A strange series often is **two easy series lying on top of each other**. Look for a power near each number. The powers of 9 are 9, 81, 729.
 
-**How it is built:** $10 = 9 + 1$, $84 = 81 + 3$, $734 = 729 + 5$. The powers of 9 add to $\dfrac{9(9^n - 1)}{8}$, and the odd numbers $1 + 3 + 5 + \dots$ add to $n^2$.
+$$10 = 9 + 1,\qquad 84 = 81 + 3,\qquad 734 = 729 + 5$$
 
-**Answer: (D).**
+So one series is 9, 81, 729 ... and the other is 1, 3, 5 ..., the odd numbers. Add each of them alone.
+
+```formula
+Powers of 9 (a geometric series): $\;9 + 9^2 + \dots + 9^n = \dfrac{9(9^n-1)}{9-1} = \dfrac{9(9^n-1)}{8}$
+Odd numbers: $\;1 + 3 + 5 + \dots\ (n\text{ of them}) = n^2$
+```
+
+Why is the second one $n^2$? A 3 × 3 square of tiles is $1 + 3 + 5$: each new border adds the next odd number.
+
+### This question, step by step
+Sum $= \dfrac{9(9^n-1)}{8} + n^2$. Option **(D)**.
+
+### The fast way: test with $n = 2$
+The sum of two terms is $10 + 84 = 94$. The first part gives $\dfrac{9\times80}{8} = 90$. We need **4** more.
+- (B) gives 91, (C) gives 92, **(D) gives $90 + 4 = 94$** ✓
+- (A) gives 74.8.
+
+With $n = 1$ all four give 10, so $n = 1$ alone is of no use. That is the trap.
+
+```remember
+Formula in $n$ in the options? **Put $n = 1$, and then $n = 2$.** You need not derive anything. Sum of the first $n$ odd numbers = $n^2$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Find the sum to $n$ terms of the series $10 + 84 + 734 + \dots$'), stem_md = 'Find the sum to $n$ terms of the series $10 + 84 + 734 + \dots$
-', solution_md = '**Idea used:** test the options with small $n$. The sum of 1 term must be 10, and of 2 terms 94.
+', solution_md = '**Answer: (D) $\dfrac{9(9^n - 1)}{8} + n^2$.**
 
-1. $n = 1$: (A) $\dfrac{9 \times 10}{10} + 1 = 10$. (B), (C), (D): $\dfrac{9 \times 8}{8} + 1 = 10$. All fit, so go on.
-2. $n = 2$: $9^2 = 81$. $\dfrac{9 \times 80}{8} = 90$. (B) 91, (C) 92, (D) $90 + 4 = 94$. (A): $\dfrac{9 \times 82}{10} + 1 = 74.8$.
-3. Only (D) gives 94.
+### The idea
+A strange series often is **two easy series lying on top of each other**. Look for a power near each number. The powers of 9 are 9, 81, 729.
 
-**How it is built:** $10 = 9 + 1$, $84 = 81 + 3$, $734 = 729 + 5$. The powers of 9 add to $\dfrac{9(9^n - 1)}{8}$, and the odd numbers $1 + 3 + 5 + \dots$ add to $n^2$.
+$$10 = 9 + 1,\qquad 84 = 81 + 3,\qquad 734 = 729 + 5$$
 
-**Answer: (D).**
+So one series is 9, 81, 729 ... and the other is 1, 3, 5 ..., the odd numbers. Add each of them alone.
+
+```formula
+Powers of 9 (a geometric series): $\;9 + 9^2 + \dots + 9^n = \dfrac{9(9^n-1)}{9-1} = \dfrac{9(9^n-1)}{8}$
+Odd numbers: $\;1 + 3 + 5 + \dots\ (n\text{ of them}) = n^2$
+```
+
+Why is the second one $n^2$? A 3 × 3 square of tiles is $1 + 3 + 5$: each new border adds the next odd number.
+
+### This question, step by step
+Sum $= \dfrac{9(9^n-1)}{8} + n^2$. Option **(D)**.
+
+### The fast way: test with $n = 2$
+The sum of two terms is $10 + 84 = 94$. The first part gives $\dfrac{9\times80}{8} = 90$. We need **4** more.
+- (B) gives 91, (C) gives 92, **(D) gives $90 + 4 = 94$** ✓
+- (A) gives 74.8.
+
+With $n = 1$ all four give 10, so $n = 1$ alone is of no use. That is the trap.
+
+```remember
+Formula in $n$ in the options? **Put $n = 1$, and then $n = 2$.** You need not derive anything. Sum of the first $n$ odd numbers = $n^2$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '65', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -67894,29 +68154,63 @@ Which one of the above underlined parts of the sentence is **NOT** appropriate?
     VALUES (subj, tid, 'Which number does not belong in the series below? 2, 5, 10, 17, 26, 37, 50, 64', 'Which number does not belong in the series below?
 
 2, 5, 10, 17, 26, 37, 50, 64
-', '**Idea used:** look at the differences.
+', '**Answer: (C) 64.**
 
-1. Differences: 3, 5, 7, 9, 11, 13, 14. They are odd numbers, except the last.
-2. After 50 we expect $50 + 15 = 65$.
-3. The rule is $n^2 + 1$: $1 + 1, 4 + 1, 9 + 1, \dots, 49 + 1, 64 + 1 = 65$.
+### The idea
+In a *which does not belong* series, write the **steps** below. A good series climbs in an even way. The bad number makes one step limp.
 
-So 64 does not belong.
+### This question, step by step
 
-**Answer: (C) 64.**
+| 2 | 5 | 10 | 17 | 26 | 37 | 50 | 64 |
+|---|---|---|---|---|---|---|---|
+| | +3 | +5 | +7 | +9 | +11 | +13 | **+14** |
+
+1. The steps are the odd numbers 3, 5, 7, 9, 11, 13. The next should be **15**.
+2. $50 + 15 = 65$. The series has **64**.
+3. So 64 does not belong. Option **(C)**.
+
+### Why are the steps odd?
+Because the series is $n^2 + 1$: $1+1$, $4+1$, $9+1$ ... and the next is $8^2 + 1 = 65$.
+
+### Where the trap is
+**64 is a beautiful number**: $8^2$. A student sees *square* and thinks that it must be right. But here all the others are a square **plus one**. A plain square is the stranger.
+- **(A) 17** and **(B) 37** are primes, and one may stop there. But 2 and 5 are primes too, so this is not the rule.
+- **(D) 26** $= 25 + 1$ ✓.
+
+```remember
+Steps 3, 5, 7, 9 → squares with something added. **The odd one is where the step breaks**, even if the number itself looks nice.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2014-s3-qGA4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Which number does not belong in the series below? 2, 5, 10, 17, 26, 37, 50, 64'), stem_md = 'Which number does not belong in the series below?
 
 2, 5, 10, 17, 26, 37, 50, 64
-', solution_md = '**Idea used:** look at the differences.
+', solution_md = '**Answer: (C) 64.**
 
-1. Differences: 3, 5, 7, 9, 11, 13, 14. They are odd numbers, except the last.
-2. After 50 we expect $50 + 15 = 65$.
-3. The rule is $n^2 + 1$: $1 + 1, 4 + 1, 9 + 1, \dots, 49 + 1, 64 + 1 = 65$.
+### The idea
+In a *which does not belong* series, write the **steps** below. A good series climbs in an even way. The bad number makes one step limp.
 
-So 64 does not belong.
+### This question, step by step
 
-**Answer: (C) 64.**
+| 2 | 5 | 10 | 17 | 26 | 37 | 50 | 64 |
+|---|---|---|---|---|---|---|---|
+| | +3 | +5 | +7 | +9 | +11 | +13 | **+14** |
+
+1. The steps are the odd numbers 3, 5, 7, 9, 11, 13. The next should be **15**.
+2. $50 + 15 = 65$. The series has **64**.
+3. So 64 does not belong. Option **(C)**.
+
+### Why are the steps odd?
+Because the series is $n^2 + 1$: $1+1$, $4+1$, $9+1$ ... and the next is $8^2 + 1 = 65$.
+
+### Where the trap is
+**64 is a beautiful number**: $8^2$. A student sees *square* and thinks that it must be right. But here all the others are a square **plus one**. A plain square is the stranger.
+- **(A) 17** and **(B) 37** are primes, and one may stop there. But 2 and 5 are primes too, so this is not the rule.
+- **(D) 26** $= 25 + 1$ ✓.
+
+```remember
+Steps 3, 5, 7, 9 → squares with something added. **The odd one is where the step breaks**, even if the number itself looks nice.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-qGA4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-QGA4', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -71145,15 +71439,31 @@ I. 2P, 2R, 2S, 2T, 2U
 II. P−3, R−3, S−3, T−3, U−3
 
 III. P², R², S², T², U²
-', '**Idea used:** try with 1, 2, 3, 4, 5.
+', '**Answer: (B) I and II.**
 
-1. I: 2, 4, 6, 8, 10. The difference is always 2. Yes.
-2. II: −2, −1, 0, 1, 2. The difference is always 1. Yes.
-3. III: 1, 4, 9, 16, 25. Differences 3, 5, 7, 9. No.
+### The idea
+An arithmetic sequence is a staircase with **equal steps**. What may you do to a staircase so that the steps stay equal?
+- Lift the whole staircase, or lower it (**add or take away** a number): the steps do not change.
+- Make everything twice as big (**multiply**): each step becomes twice as big, but they are still **equal**.
+- **Square** the heights: the higher ones grow much more than the lower ones. The steps are no longer equal.
 
-**Remember:** multiplying by a number, or adding a number, keeps an arithmetic sequence. Squaring does not.
+### This question, step by step
+Do not work with letters. Take the easiest staircase: 1, 2, 3, 4, 5.
+1. I. Doubled: 2, 4, 6, 8, 10. Steps 2, 2, 2, 2 ✓
+2. II. Minus 3: −2, −1, 0, 1, 2. Steps 1, 1, 1, 1 ✓
+3. III. Squared: 1, 4, 9, 16, 25. Steps 3, 5, 7, 9 ✗
 
-**Answer: (B) I and II.**
+**I and II**. Option **(B)**.
+
+### Why not the others
+- **(A) I only** is for him who fears the negative numbers in II. Negative numbers are allowed.
+- **(C)** and **(D)** have III in them.
+
+(P, Q, R ... in the question are only names. Do not read them as places in the alphabet.)
+
+```remember
+**Add, subtract, multiply, divide by a fixed number: still arithmetic. Square, root, reciprocal: not.** Test with 1, 2, 3, 4, 5.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2015-s2-q9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'If the list of letters, P, R, S, T, U is an arithmetic sequence, which of the following are also in arithmetic sequence? I. 2P, 2R, 2S, 2T, 2U II. P−3, R−3,...'), stem_md = 'If the list of letters, P, R, S, T, U is an arithmetic sequence, which of the following are also in arithmetic sequence?
@@ -71163,15 +71473,31 @@ I. 2P, 2R, 2S, 2T, 2U
 II. P−3, R−3, S−3, T−3, U−3
 
 III. P², R², S², T², U²
-', solution_md = '**Idea used:** try with 1, 2, 3, 4, 5.
+', solution_md = '**Answer: (B) I and II.**
 
-1. I: 2, 4, 6, 8, 10. The difference is always 2. Yes.
-2. II: −2, −1, 0, 1, 2. The difference is always 1. Yes.
-3. III: 1, 4, 9, 16, 25. Differences 3, 5, 7, 9. No.
+### The idea
+An arithmetic sequence is a staircase with **equal steps**. What may you do to a staircase so that the steps stay equal?
+- Lift the whole staircase, or lower it (**add or take away** a number): the steps do not change.
+- Make everything twice as big (**multiply**): each step becomes twice as big, but they are still **equal**.
+- **Square** the heights: the higher ones grow much more than the lower ones. The steps are no longer equal.
 
-**Remember:** multiplying by a number, or adding a number, keeps an arithmetic sequence. Squaring does not.
+### This question, step by step
+Do not work with letters. Take the easiest staircase: 1, 2, 3, 4, 5.
+1. I. Doubled: 2, 4, 6, 8, 10. Steps 2, 2, 2, 2 ✓
+2. II. Minus 3: −2, −1, 0, 1, 2. Steps 1, 1, 1, 1 ✓
+3. III. Squared: 1, 4, 9, 16, 25. Steps 3, 5, 7, 9 ✗
 
-**Answer: (B) I and II.**
+**I and II**. Option **(B)**.
+
+### Why not the others
+- **(A) I only** is for him who fears the negative numbers in II. Negative numbers are allowed.
+- **(C)** and **(D)** have III in them.
+
+(P, Q, R ... in the question are only names. Do not read them as places in the alphabet.)
+
+```remember
+**Add, subtract, multiply, divide by a fixed number: still arithmetic. Square, root, reciprocal: not.** Test with 1, 2, 3, 4, 5.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q9', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -75727,25 +76053,59 @@ mock, deride, praise, jeer
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Pick the odd one from the following options.', 'Pick the odd one from the following options.
-', '**Idea used:** write the steps between the letters.
+', '**Answer: (D) ONPMQ.**
 
-1. CADBE: C→A −2, A→D +3, D→B −2, B→E +3.
-2. JHKIL: −2, +3, −2, +3. The same.
-3. XVYWZ: −2, +3, −2, +3. The same.
-4. ONPMQ: O→N −1, N→P +2, P→M −3, M→Q +4. Different.
+### The idea
+In each group the letters jump about: back, forward, back, forward. Do not look at the letters. Write down the **jumps**. Three groups will have the same dance, and one will not.
 
-**Answer: (D) ONPMQ.**
+### This question, step by step
+
+| Group | Jumps |
+|---|---|
+| (A) C A D B E | −2, +3, −2, +3 |
+| (B) J H K I L | −2, +3, −2, +3 |
+| (C) X V Y W Z | −2, +3, −2, +3 |
+| **(D) O N P M Q** | **−1, +2, −3, +4** |
+
+The odd one is **(D)**.
+
+### The quick look
+You need not do all the jumps. Look only at the **first** one. C→A, J→H, X→V: each leaves out one letter. O→**N** is the next-door letter. It is already different.
+
+### Another way to see it
+Put each group in order. A B C D E, H I J K L, V W X Y Z, M N O P Q: all are five letters in a row! So this does not help, and it is a trap for time. The difference is only in the **order**.
+
+```remember
+Letters that jump: write **−2, +3 ...** under them. Check the first jump of all four options before you do the rest.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s1-qGA4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Pick the odd one from the following options.'), stem_md = 'Pick the odd one from the following options.
-', solution_md = '**Idea used:** write the steps between the letters.
+', solution_md = '**Answer: (D) ONPMQ.**
 
-1. CADBE: C→A −2, A→D +3, D→B −2, B→E +3.
-2. JHKIL: −2, +3, −2, +3. The same.
-3. XVYWZ: −2, +3, −2, +3. The same.
-4. ONPMQ: O→N −1, N→P +2, P→M −3, M→Q +4. Different.
+### The idea
+In each group the letters jump about: back, forward, back, forward. Do not look at the letters. Write down the **jumps**. Three groups will have the same dance, and one will not.
 
-**Answer: (D) ONPMQ.**
+### This question, step by step
+
+| Group | Jumps |
+|---|---|
+| (A) C A D B E | −2, +3, −2, +3 |
+| (B) J H K I L | −2, +3, −2, +3 |
+| (C) X V Y W Z | −2, +3, −2, +3 |
+| **(D) O N P M Q** | **−1, +2, −3, +4** |
+
+The odd one is **(D)**.
+
+### The quick look
+You need not do all the jumps. Look only at the **first** one. C→A, J→H, X→V: each leaves out one letter. O→**N** is the next-door letter. It is already different.
+
+### Another way to see it
+Put each group in order. A B C D E, H I J K L, V W X Y Z, M N O P Q: all are five letters in a row! So this does not help, and it is a trap for time. The difference is only in the **order**.
+
+```remember
+Letters that jump: write **−2, +3 ...** under them. Check the first jump of all four options before you do the rest.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-qGA4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-QGA4', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -78753,23 +79113,61 @@ in kW, is _____________.
     VALUES (subj, tid, 'Pick the odd one out in the following: 13, 23, 33, 43, 53', 'Pick the odd one out in the following:
 
 13, 23, 33, 43, 53
-', '**Idea used:** all end in 3, so test for prime numbers.
+', '**Answer: (B) 33.**
 
-1. 13, 23, 43 and 53 are prime.
-2. $33 = 3 \times 11$. Not prime.
+### The idea
+All five end in 3, all are odd, and all are 10 apart. So these things cannot separate them. Go down the list of usual questions: odd or even? No. In one table? No. Squares? No. **Primes?** Let us see.
 
-**Answer: (B) 33.**
+A **prime** can be divided only by 1 and by itself.
+
+### This question, step by step
+1. 13: prime ✓
+2. 23: prime ✓
+3. **33 = 3 × 11** ✗ not prime
+4. 43: prime ✓
+5. 53: prime ✓
+
+The odd one is **33**. Option **(B)**.
+
+### How to test a small number fast
+Add the digits: $3 + 3 = 6$, and 6 can be divided by 3. So 33 can be divided by 3. For a number below 100 try only **2, 3, 5 and 7**. If none of them goes, it is prime.
+
+### Where the trap is
+33 stands in the **middle**, and it is the only one with two equal digits. Some choose it for these reasons. The answer is right, but the reason is weak. Next time such a reason will fail.
+
+```remember
+Numbers that look like primes but are not: **33, 39, 51, 57, 87, 91**. $51 = 3\times17$, $57 = 3\times19$, $87 = 3\times29$, $91 = 7\times13$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2016-s2-qGA3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Pick the odd one out in the following: 13, 23, 33, 43, 53'), stem_md = 'Pick the odd one out in the following:
 
 13, 23, 33, 43, 53
-', solution_md = '**Idea used:** all end in 3, so test for prime numbers.
+', solution_md = '**Answer: (B) 33.**
 
-1. 13, 23, 43 and 53 are prime.
-2. $33 = 3 \times 11$. Not prime.
+### The idea
+All five end in 3, all are odd, and all are 10 apart. So these things cannot separate them. Go down the list of usual questions: odd or even? No. In one table? No. Squares? No. **Primes?** Let us see.
 
-**Answer: (B) 33.**
+A **prime** can be divided only by 1 and by itself.
+
+### This question, step by step
+1. 13: prime ✓
+2. 23: prime ✓
+3. **33 = 3 × 11** ✗ not prime
+4. 43: prime ✓
+5. 53: prime ✓
+
+The odd one is **33**. Option **(B)**.
+
+### How to test a small number fast
+Add the digits: $3 + 3 = 6$, and 6 can be divided by 3. So 33 can be divided by 3. For a number below 100 try only **2, 3, 5 and 7**. If none of them goes, it is prime.
+
+### Where the trap is
+33 stands in the **middle**, and it is the only one with two equal digits. Some choose it for these reasons. The answer is right, but the reason is weak. Next time such a reason will fail.
+
+```remember
+Numbers that look like primes but are not: **33, 39, 51, 57, 87, 91**. $51 = 3\times17$, $57 = 3\times19$, $87 = 3\times29$, $91 = 7\times13$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-qGA3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-QGA3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -80904,25 +81302,51 @@ $P_{max}\sin\delta$, the value of $P_{max}$, in pu is ______. (Give the answer u
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Rahul, Murali, Srinivas and Arul are seated around a square table. Rahul is sitting to the left of Murali. Srinivas is sitting to the right of Arul. Which...', 'Rahul, Murali, Srinivas and Arul are seated around a square table. Rahul is sitting to the left of Murali. Srinivas is sitting to the right of Arul. Which of the following pairs are seated opposite each other?
-', '**Idea used:** neighbours cannot be opposite. Then place the four people on the four sides.
+', '**Answer: (C) Srinivas and Murali.**
 
-1. Rahul–Murali are neighbours and Srinivas–Arul are neighbours. So (A) and (B) are out.
-2. Facing the table, the left hand side is the next seat going clockwise. Put Murali at seat 1. Rahul is on his left: seat 2.
-3. Seats 3 and 4 are left. Srinivas is to the right of Arul, so Arul is the next seat clockwise after Srinivas. Srinivas 3, Arul 4.
-4. Opposite: 1–3 (Murali–Srinivas) and 2–4 (Rahul–Arul).
+### The idea
+Four people at a square table, one on each side. Each person has two neighbours and **one** opposite. So whoever is a neighbour cannot be opposite. This already kills some options.
 
-**Answer: (C).**
+All look at the centre. When you sit at a table and look at the centre, your left-hand neighbour is the next one in the **clockwise** direction.
+
+![All four look to the centre. Murali and Srinivas are opposite](fig:sol-gate2017-s1-q58)
+
+### This question, step by step
+1. Rahul is left of Murali: they are neighbours. So **(A)** is out.
+2. Srinivas is right of Arul: neighbours. So **(B)** is out.
+3. Put Murali at the bottom, looking up. His left is the left side of the paper: **Rahul** sits there.
+4. Two seats are free: the top and the right side. Srinivas is on the **right** of Arul.
+   - Try Arul on the right side, looking left. His right hand points up, to the **top**: Srinivas ✓.
+   - Try Arul at the top, looking down. His right hand points to the left side of the paper. But Rahul is there ✗.
+5. So Srinivas is at the top, opposite **Murali**. Option **(C)**.
+
+```remember
+**Neighbours are never opposite**: strike those options first. Then draw, and turn the paper so that you look the way the person looks.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s1-q58', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Rahul, Murali, Srinivas and Arul are seated around a square table. Rahul is sitting to the left of Murali. Srinivas is sitting to the right of Arul. Which...'), stem_md = 'Rahul, Murali, Srinivas and Arul are seated around a square table. Rahul is sitting to the left of Murali. Srinivas is sitting to the right of Arul. Which of the following pairs are seated opposite each other?
-', solution_md = '**Idea used:** neighbours cannot be opposite. Then place the four people on the four sides.
+', solution_md = '**Answer: (C) Srinivas and Murali.**
 
-1. Rahul–Murali are neighbours and Srinivas–Arul are neighbours. So (A) and (B) are out.
-2. Facing the table, the left hand side is the next seat going clockwise. Put Murali at seat 1. Rahul is on his left: seat 2.
-3. Seats 3 and 4 are left. Srinivas is to the right of Arul, so Arul is the next seat clockwise after Srinivas. Srinivas 3, Arul 4.
-4. Opposite: 1–3 (Murali–Srinivas) and 2–4 (Rahul–Arul).
+### The idea
+Four people at a square table, one on each side. Each person has two neighbours and **one** opposite. So whoever is a neighbour cannot be opposite. This already kills some options.
 
-**Answer: (C).**
+All look at the centre. When you sit at a table and look at the centre, your left-hand neighbour is the next one in the **clockwise** direction.
+
+![All four look to the centre. Murali and Srinivas are opposite](fig:sol-gate2017-s1-q58)
+
+### This question, step by step
+1. Rahul is left of Murali: they are neighbours. So **(A)** is out.
+2. Srinivas is right of Arul: neighbours. So **(B)** is out.
+3. Put Murali at the bottom, looking up. His left is the left side of the paper: **Rahul** sits there.
+4. Two seats are free: the top and the right side. Srinivas is on the **right** of Arul.
+   - Try Arul on the right side, looking left. His right hand points up, to the **top**: Srinivas ✓.
+   - Try Arul at the top, looking down. His right hand points to the left side of the paper. But Rahul is there ✗.
+5. So Srinivas is at the top, opposite **Murali**. Option **(C)**.
+
+```remember
+**Neighbours are never opposite**: strike those options first. Then draw, and turn the paper so that you look the way the person looks.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '58', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -80932,6 +81356,20 @@ $P_{max}\sin\delta$, the value of $P_{max}$, in pu is ______. (Give the answer u
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Srinivas and Murali', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Srinivas and Rahul', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate2017-s1-q58', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 200">
+<rect x="160" y="55" width="100" height="90" rx="2" fill="#8a8f98" fill-opacity="0.15" stroke="#8a8f98" stroke-width="1.8"/>
+<text x="210.0" y="100.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">table</text>
+<text x="210.0" y="165.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">Murali</text>
+<text x="210.0" y="36.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">Srinivas</text>
+<text x="120.0" y="100.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">Rahul</text>
+<text x="300.0" y="100.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">Arul</text>
+<line x1="210.0" y1="48.0" x2="210.0" y2="150.0" stroke="#e5484d" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="190.0" y1="178.0" x2="134.5" y2="124.3" stroke="currentColor" stroke-width="1.6"/><polygon points="128.0,118.0 137.3,121.3 131.7,127.2" fill="currentColor"/>
+<text x="112.0" y="158.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">his left</text>
+<line x1="296.0" y1="84.0" x2="251.0" y2="47.7" stroke="currentColor" stroke-width="1.6"/><polygon points="244.0,42.0 253.5,44.5 248.5,50.8" fill="currentColor"/>
+<text x="310.0" y="60.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Arul''s right</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2017-s1-q59';
   IF qid IS NULL THEN
@@ -82996,25 +83434,65 @@ answer up to two decimal places.)
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'There are five buildings called V, W, X, Y and Z in a row (not necessarily in that order). V is to the West of W. Z is to the East of X and the West of V. W...', 'There are five buildings called V, W, X, Y and Z in a row (not necessarily in that order). V is to the West of W. Z is to the East of X and the West of V. W is to the West of Y. Which is the building in the middle?
-', '**Idea used:** write the order from West to East.
+', '**Answer: (A) V.**
 
-1. V before W.
-2. X before Z, and Z before V: X, Z, V, W.
-3. W before Y: X, Z, V, W, Y.
-4. The middle one is V.
+### The idea
+Each sentence gives a small piece of a chain. Draw West at the left and East at the right, and hang the pieces together. *A is to the West of B* = A stands left of B.
 
-**Answer: (A) V.**
+### This question, step by step
+1. V is West of W: **V W**
+2. Z is East of X and West of V: **X Z V**
+3. W is West of Y: **W Y**
+4. The common letters join them: X Z **V**, then **V** W, then W Y:
+
+$$X \;-\; Z \;-\; V \;-\; W \;-\; Y$$
+
+5. Five buildings, so the middle one is the third: **V**. Option **(A)**.
+
+### Why there is no doubt
+The chain has **no gap**: each building is tied to the next one. So only one order is possible.
+
+### A short cut
+The middle one must have two on the left and two on the right. V has X and Z on its West, and W and Y on its East. Found, without writing the full order.
+
+### Why not the others
+- **(C) X** and **(D) Y** are the two ends.
+- **(B) W** comes when one reads *V is to the West of W* in the wrong direction.
+
+```remember
+West = left, East = right. **Join the pieces by the letter that is in both.** For *who is in the middle*, find the one with the same number on both sides.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2017-s2-q58', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'There are five buildings called V, W, X, Y and Z in a row (not necessarily in that order). V is to the West of W. Z is to the East of X and the West of V. W...'), stem_md = 'There are five buildings called V, W, X, Y and Z in a row (not necessarily in that order). V is to the West of W. Z is to the East of X and the West of V. W is to the West of Y. Which is the building in the middle?
-', solution_md = '**Idea used:** write the order from West to East.
+', solution_md = '**Answer: (A) V.**
 
-1. V before W.
-2. X before Z, and Z before V: X, Z, V, W.
-3. W before Y: X, Z, V, W, Y.
-4. The middle one is V.
+### The idea
+Each sentence gives a small piece of a chain. Draw West at the left and East at the right, and hang the pieces together. *A is to the West of B* = A stands left of B.
 
-**Answer: (A) V.**
+### This question, step by step
+1. V is West of W: **V W**
+2. Z is East of X and West of V: **X Z V**
+3. W is West of Y: **W Y**
+4. The common letters join them: X Z **V**, then **V** W, then W Y:
+
+$$X \;-\; Z \;-\; V \;-\; W \;-\; Y$$
+
+5. Five buildings, so the middle one is the third: **V**. Option **(A)**.
+
+### Why there is no doubt
+The chain has **no gap**: each building is tied to the next one. So only one order is possible.
+
+### A short cut
+The middle one must have two on the left and two on the right. V has X and Z on its West, and W and Y on its East. Found, without writing the full order.
+
+### Why not the others
+- **(C) X** and **(D) Y** are the two ends.
+- **(B) W** comes when one reads *V is to the West of W* in the wrong direction.
+
+```remember
+West = left, East = right. **Join the pieces by the letter that is in both.** For *who is in the middle*, find the one with the same number on both sides.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '58', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -83210,29 +83688,51 @@ box would you open to determine the contents of all three boxes?
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'X is a 30 digit number starting with the digit 4 followed by the digit 7. Then the number X³ will have', 'X is a 30 digit number starting with the digit 4 followed by the digit 7. Then the number X³ will have
-', '**Idea used:** write X in powers of ten. $10^n$ has $n + 1$ digits.
+', '**Answer: (A) 90 digits.**
 
-1. $X = 4.7\ldots \times 10^{29}$ (30 digits).
-2. $X^3 = (4.7\ldots)^3 \times 10^{87}$.
-3. $4.7^3 = 103.8$ and $4.8^3 = 110.6$. So $X^3$ is between $1.03 \times 10^{89}$ and $1.11 \times 10^{89}$.
-4. $10^{89}$ has 90 digits.
+### The idea
+How many digits has a big number? Write it with a power of ten. 100 is $10^2$ and has **3** digits. 1000 is $10^3$ and has 4. So $10^n$ has $n+1$ digits.
 
-**Why the digit 7 is given:** $4.6^3 = 97.3$ would give only 89 digits.
+### This question, step by step
+1. X has 30 digits and starts with 47: $X = 4.7\ldots\times10^{29}$.
+2. Cube it: $X^3 = (4.7\ldots)^3\times10^{87}$.
+3. $4.7^3$: $4.7\times4.7 = 22.09$, and $22.09\times4.7 \approx 103.8$. So it is a little **more than 100**.
+4. $X^3 \approx 1.04\times10^2\times10^{87} = 1.04\times10^{89}$.
+5. Digits: $89 + 1 = 90$. Option **(A)**.
 
-**Answer: (A) 90 digits.**
+### Why does the question give the 7?
+Because 4.7 stands just over a border. $4.6^3 = 97.3$ is **below** 100, and that would give only 89 digits. The digit 4 alone is not enough to decide. (The next digits can make X at most $4.8$, and $4.8^3 = 110.6$. That is still far below 1000, so 90 is sure.)
+
+### Why not the others
+**(B) 91, (C) 92, (D) 93** are above the possible. Three numbers of 30 digits multiplied can **never** give more than $3\times30 = 90$ digits. So these three could be thrown out at once!
+
+```remember
+Product of numbers with $a$ and $b$ digits: at most **$a + b$** digits. So a cube of a 30-digit number: at most **90**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s2-q63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'X is a 30 digit number starting with the digit 4 followed by the digit 7. Then the number X³ will have'), stem_md = 'X is a 30 digit number starting with the digit 4 followed by the digit 7. Then the number X³ will have
-', solution_md = '**Idea used:** write X in powers of ten. $10^n$ has $n + 1$ digits.
+', solution_md = '**Answer: (A) 90 digits.**
 
-1. $X = 4.7\ldots \times 10^{29}$ (30 digits).
-2. $X^3 = (4.7\ldots)^3 \times 10^{87}$.
-3. $4.7^3 = 103.8$ and $4.8^3 = 110.6$. So $X^3$ is between $1.03 \times 10^{89}$ and $1.11 \times 10^{89}$.
-4. $10^{89}$ has 90 digits.
+### The idea
+How many digits has a big number? Write it with a power of ten. 100 is $10^2$ and has **3** digits. 1000 is $10^3$ and has 4. So $10^n$ has $n+1$ digits.
 
-**Why the digit 7 is given:** $4.6^3 = 97.3$ would give only 89 digits.
+### This question, step by step
+1. X has 30 digits and starts with 47: $X = 4.7\ldots\times10^{29}$.
+2. Cube it: $X^3 = (4.7\ldots)^3\times10^{87}$.
+3. $4.7^3$: $4.7\times4.7 = 22.09$, and $22.09\times4.7 \approx 103.8$. So it is a little **more than 100**.
+4. $X^3 \approx 1.04\times10^2\times10^{87} = 1.04\times10^{89}$.
+5. Digits: $89 + 1 = 90$. Option **(A)**.
 
-**Answer: (A) 90 digits.**
+### Why does the question give the 7?
+Because 4.7 stands just over a border. $4.6^3 = 97.3$ is **below** 100, and that would give only 89 digits. The digit 4 alone is not enough to decide. (The next digits can make X at most $4.8$, and $4.8^3 = 110.6$. That is still far below 1000, so 90 is sure.)
+
+### Why not the others
+**(B) 91, (C) 92, (D) 93** are above the possible. Three numbers of 30 digits multiplied can **never** give more than $3\times30 = 90$ digits. So these three could be thrown out at once!
+
+```remember
+Product of numbers with $a$ and $b$ digits: at most **$a + b$** digits. So a cube of a 30-digit number: at most **90**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '63', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -84745,27 +85245,55 @@ The word that best fills the blank in the above sentence is
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The three roots of the equation $f(x) = 0$ are $x = \{-2, 0, 3\}$. What are the three values of $x$ for which $f(x - 3) = 0$?', 'The three roots of the equation $f(x) = 0$ are $x = \{-2, 0, 3\}$. What are the three values of $x$ for which $f(x - 3) = 0$?
-', '**Idea used:** the thing inside the bracket must be a root.
+', '**Answer: (D) 1, 3, 6.**
 
-1. $x - 3 = -2$: $x = 1$.
-2. $x - 3 = 0$: $x = 3$.
-3. $x - 3 = 3$: $x = 6$.
+### The idea
+A **root** is a value that makes the machine $f$ give zero. The machine $f$ gives zero when you put in **−2, 0 or 3**. It does not care how the number was made. So in $f(x-3)$ the whole thing in the bracket, $x - 3$, must be −2, 0 or 3.
 
-**Trap:** (A) subtracts 3. $f(x - 3)$ is the graph moved to the **right**.
+### This question, step by step
+1. $x - 3 = -2 \Rightarrow x = 1$
+2. $x - 3 = 0 \Rightarrow x = 3$
+3. $x - 3 = 3 \Rightarrow x = 6$
 
-**Answer: (D) 1, 3, 6.**
+**1, 3, 6**. Option **(D)**.
+
+### Why not the others
+- **(A) −5, −3, 0** is the great trap. One sees *minus 3* and takes 3 away from each root. But look: to get the **same** thing into the machine, $x$ must be **bigger** by 3, so that the −3 can eat it up.
+- **(B)** leaves the roots as they were.
+- **(C)** is of no use.
+
+### You know this already
+In signals, $x(t-3)$ is the signal **delayed** by 3: it moves to the **right**. The minus sign moves the graph to the right. It is the same thing here.
+
+```remember
+$f(x - a)$: everything moves **right**, add $a$. $f(x + a)$: everything moves **left**. Ask: *what must $x$ be so that the bracket is a root?*
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2018-qGA3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The three roots of the equation $f(x) = 0$ are $x = \{-2, 0, 3\}$. What are the three values of $x$ for which $f(x - 3) = 0$?'), stem_md = 'The three roots of the equation $f(x) = 0$ are $x = \{-2, 0, 3\}$. What are the three values of $x$ for which $f(x - 3) = 0$?
-', solution_md = '**Idea used:** the thing inside the bracket must be a root.
+', solution_md = '**Answer: (D) 1, 3, 6.**
 
-1. $x - 3 = -2$: $x = 1$.
-2. $x - 3 = 0$: $x = 3$.
-3. $x - 3 = 3$: $x = 6$.
+### The idea
+A **root** is a value that makes the machine $f$ give zero. The machine $f$ gives zero when you put in **−2, 0 or 3**. It does not care how the number was made. So in $f(x-3)$ the whole thing in the bracket, $x - 3$, must be −2, 0 or 3.
 
-**Trap:** (A) subtracts 3. $f(x - 3)$ is the graph moved to the **right**.
+### This question, step by step
+1. $x - 3 = -2 \Rightarrow x = 1$
+2. $x - 3 = 0 \Rightarrow x = 3$
+3. $x - 3 = 3 \Rightarrow x = 6$
 
-**Answer: (D) 1, 3, 6.**
+**1, 3, 6**. Option **(D)**.
+
+### Why not the others
+- **(A) −5, −3, 0** is the great trap. One sees *minus 3* and takes 3 away from each root. But look: to get the **same** thing into the machine, $x$ must be **bigger** by 3, so that the −3 can eat it up.
+- **(B)** leaves the roots as they were.
+- **(C)** is of no use.
+
+### You know this already
+In signals, $x(t-3)$ is the signal **delayed** by 3: it moves to the **right**. The minus sign moves the graph to the right. It is the same thing here.
+
+```remember
+$f(x - a)$: everything moves **right**, add $a$. $f(x + a)$: everything moves **left**. Ask: *what must $x$ be so that the bracket is a root?*
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-qGA3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), 'GA3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -84921,23 +85449,65 @@ $F(a, b) = (a - b)^2$ and $G(a, b) = |a - b|$, where $|x|$ represents the absolu
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'In a certain code, AMCF is written as EQGJ and NKUF is written as ROYJ. How will DHLP be written in that code?', 'In a certain code, AMCF is written as EQGJ and NKUF is written as ROYJ. How will DHLP be written in that code?
-', '**Idea used:** compare letter by letter.
+', '**Answer: (C) HLPT.**
 
-1. A→E, M→Q, C→G, F→J: every letter moves 4 forward.
-2. Check: N→R, K→O, U→Y, F→J. Also +4.
-3. D→H, H→L, L→P, P→T: HLPT.
+### The idea
+A code is a rule that is the same for every letter. We have two examples to find it. Put word and code one under the other, and count the step.
 
-**Answer: (C) HLPT.**
+### This question, step by step
+
+| A | M | C | F |
+|---|---|---|---|
+| E | Q | G | J |
+
+1. A → E: B, C, D, **E**, that is **+4**. M → Q +4, C → G +4, F → J +4.
+2. Check with the second word: N → R +4 ✓.
+3. DHLP: D → **H**, H → **L**, L → **P**, P → **T**.
+4. **HLPT**. Option **(C)**.
+
+### Something nice
+D, H, L, P are themselves 4 apart. So with +4 each letter just becomes its neighbour: D**HLP** → **HLP**T. You write the last three letters again and add T.
+
+### Why not the others
+- **(B) TLPH** has the same letters in another order. It is the trap for a quick eye.
+- **(A) RSTN** and **(D) XSVR** follow no single step.
+
+To choose, only the **first** letter was needed: D + 4 = H. Only (C) begins with H.
+
+```remember
+Find the step from the first letter, check it on one more, then **test only the first letter of the options**. Often it is enough.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2018-qGA7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In a certain code, AMCF is written as EQGJ and NKUF is written as ROYJ. How will DHLP be written in that code?'), stem_md = 'In a certain code, AMCF is written as EQGJ and NKUF is written as ROYJ. How will DHLP be written in that code?
-', solution_md = '**Idea used:** compare letter by letter.
+', solution_md = '**Answer: (C) HLPT.**
 
-1. A→E, M→Q, C→G, F→J: every letter moves 4 forward.
-2. Check: N→R, K→O, U→Y, F→J. Also +4.
-3. D→H, H→L, L→P, P→T: HLPT.
+### The idea
+A code is a rule that is the same for every letter. We have two examples to find it. Put word and code one under the other, and count the step.
 
-**Answer: (C) HLPT.**
+### This question, step by step
+
+| A | M | C | F |
+|---|---|---|---|
+| E | Q | G | J |
+
+1. A → E: B, C, D, **E**, that is **+4**. M → Q +4, C → G +4, F → J +4.
+2. Check with the second word: N → R +4 ✓.
+3. DHLP: D → **H**, H → **L**, L → **P**, P → **T**.
+4. **HLPT**. Option **(C)**.
+
+### Something nice
+D, H, L, P are themselves 4 apart. So with +4 each letter just becomes its neighbour: D**HLP** → **HLP**T. You write the last three letters again and add T.
+
+### Why not the others
+- **(B) TLPH** has the same letters in another order. It is the trap for a quick eye.
+- **(A) RSTN** and **(D) XSVR** follow no single step.
+
+To choose, only the **first** letter was needed: D + 4 = H. Only (C) begins with H.
+
+```remember
+Find the step from the first letter, check it on one more, then **test only the first letter of the options**. Often it is enough.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-qGA7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), 'GA7', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -86097,23 +86667,55 @@ which will give no transient oscillation is _______.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The missing number in the given sequence 343, 1331, , 4913 is', 'The missing number in the given sequence 343, 1331, ______, 4913 is
-', '**Idea used:** all are cubes.
+', '**Answer: (C) 2197.**
 
+### The idea
+The numbers jump up very fast. When a series climbs so steeply, think of **cubes**. Then look at what is **inside** the cubes. That is the true series.
+
+### This question, step by step
 1. $343 = 7^3$, $1331 = 11^3$, $4913 = 17^3$.
-2. 7, 11, ?, 17 are prime numbers. The missing one is 13.
-3. $13^3 = 2197$.
+2. Inside: 7, 11, **?**, 17.
+3. If the steps were equal, they would be 7, 10.33 ... No. But 7, 11, 13, 17 are **prime numbers** in a row.
+4. $13^3 = 169\times13 = 2197$. Option **(C)**.
 
-**Answer: (C) 2197.**
+### Why not the others
+All the options are cubes. So the examiner knows that you will find the cubes. The real question is *which one*.
+- **(B) 2744** $= 14^3$. This is the trap: 14 is the middle of 11 and 17.
+- **(A) 3375** $= 15^3$.
+- **(D) 4096** $= 16^3$.
+
+### A quick check by the last digit
+A number ending in 3 has a cube ending in **7** ($3^3 = 27$). Only 2197 ends in 7. If you know that 13 is wanted, no multiplying is needed.
+
+```remember
+Cubes: $11^3 = 1331$, $12^3 = 1728$, **$13^3 = 2197$**, $14^3 = 2744$, $15^3 = 3375$. Primes: 2, 3, 5, 7, 11, 13, 17, 19.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2019-qGA3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The missing number in the given sequence 343, 1331, , 4913 is'), stem_md = 'The missing number in the given sequence 343, 1331, ______, 4913 is
-', solution_md = '**Idea used:** all are cubes.
+', solution_md = '**Answer: (C) 2197.**
 
+### The idea
+The numbers jump up very fast. When a series climbs so steeply, think of **cubes**. Then look at what is **inside** the cubes. That is the true series.
+
+### This question, step by step
 1. $343 = 7^3$, $1331 = 11^3$, $4913 = 17^3$.
-2. 7, 11, ?, 17 are prime numbers. The missing one is 13.
-3. $13^3 = 2197$.
+2. Inside: 7, 11, **?**, 17.
+3. If the steps were equal, they would be 7, 10.33 ... No. But 7, 11, 13, 17 are **prime numbers** in a row.
+4. $13^3 = 169\times13 = 2197$. Option **(C)**.
 
-**Answer: (C) 2197.**
+### Why not the others
+All the options are cubes. So the examiner knows that you will find the cubes. The real question is *which one*.
+- **(B) 2744** $= 14^3$. This is the trap: 14 is the middle of 11 and 17.
+- **(A) 3375** $= 15^3$.
+- **(D) 4096** $= 16^3$.
+
+### A quick check by the last digit
+A number ending in 3 has a cube ending in **7** ($3^3 = 27$). Only 2197 ends in 7. If you know that 13 is wanted, no multiplying is needed.
+
+```remember
+Cubes: $11^3 = 1331$, $12^3 = 1728$, **$13^3 = 2197$**, $14^3 = 2744$, $15^3 = 3375$. Primes: 2, 3, 5, 7, 11, 13, 17, 19.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-qGA3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), 'GA3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -87683,23 +88285,57 @@ Based on the above paragraph, the holding period of loans in 2004 after the thir
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Select the next element of the series: Z, WV, RQP,', 'Select the next element of the series: Z, WV, RQP, _____
-', '**Idea used:** the letters go backwards. Count the letters that are left out.
+', '**Answer: (C) KJIH.**
 
-1. After Z: left out Y, X (2). Then WV.
-2. After V: left out U, T, S (3). Then RQP.
-3. After P: leave out O, N, M, L (4). Then four letters: KJIH.
+### The idea
+Two things change in this series, so watch each one alone.
+1. **How many letters** in each group: 1, 2, 3, so next **4**.
+2. **How many letters are left out** between the groups.
 
-**Answer: (C) KJIH.**
+### This question, step by step
+The alphabet is walked **backwards**. Write it down, and put the left-out letters in brackets:
+
+Z (Y X) W V (U T S) R Q P (O N M L) **K J I H**
+
+1. Left out after Z: **2** letters. After V: **3** letters. So after P: **4** letters, O N M L.
+2. The next group has 4 letters, going back: **K J I H**. Option **(C)**.
+
+### Why not the others
+All four options have four letters going backwards. So the length does not help. Only the **starting letter** matters.
+- **(D) NMLK** leaves out only one letter (O).
+- **(A) LKJI** leaves out three. This is the trap: the last gap was 3, and one repeats it.
+- **(B) JIHG** leaves out five.
+
+```remember
+Groups of letters: count **the group size** and **the gap**, each as its own small series. For long walks write the alphabet with brackets. It takes ten seconds and saves the mark.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2020-qGA7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Select the next element of the series: Z, WV, RQP,'), stem_md = 'Select the next element of the series: Z, WV, RQP, _____
-', solution_md = '**Idea used:** the letters go backwards. Count the letters that are left out.
+', solution_md = '**Answer: (C) KJIH.**
 
-1. After Z: left out Y, X (2). Then WV.
-2. After V: left out U, T, S (3). Then RQP.
-3. After P: leave out O, N, M, L (4). Then four letters: KJIH.
+### The idea
+Two things change in this series, so watch each one alone.
+1. **How many letters** in each group: 1, 2, 3, so next **4**.
+2. **How many letters are left out** between the groups.
 
-**Answer: (C) KJIH.**
+### This question, step by step
+The alphabet is walked **backwards**. Write it down, and put the left-out letters in brackets:
+
+Z (Y X) W V (U T S) R Q P (O N M L) **K J I H**
+
+1. Left out after Z: **2** letters. After V: **3** letters. So after P: **4** letters, O N M L.
+2. The next group has 4 letters, going back: **K J I H**. Option **(C)**.
+
+### Why not the others
+All four options have four letters going backwards. So the length does not help. Only the **starting letter** matters.
+- **(D) NMLK** leaves out only one letter (O).
+- **(A) LKJI** leaves out three. This is the trap: the last gap was 3, and one repeats it.
+- **(B) JIHG** leaves out five.
+
+```remember
+Groups of letters: count **the group size** and **the gap**, each as its own small series. For long walks write the alphabet with brackets. It takes ten seconds and saves the mark.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-qGA7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), 'GA7', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -91130,25 +91766,59 @@ impedance of the induction motor and no load current of the autotransformer is n
     VALUES (subj, tid, 'In a 500 m race, P and Q have speeds in the ratio of 3 : 4. Q starts the race when P has already covered 140 m. What is the distance between P and Q (in m)...', 'In a 500 m race, P and Q have speeds in the ratio of 3 : 4. Q starts the race when P has already covered 140 m.
 
 What is the distance between P and Q (in m) when P wins the race?
-', '**Idea used:** in the same time the distances are in the ratio of the speeds.
+', '**Answer: (A) 20.**
 
-1. P still has to run $500 - 140 = 360$ m.
-2. In this time Q runs $360 \times \dfrac{4}{3} = 480$ m.
-3. P is at 500 m, Q at 480 m. Distance: 20 m.
+### The idea
+When two people run **for the same time**, their distances are in the ratio of their speeds. The head start is not a part of this. P ran his first 140 m while Q was still standing. So forget it, and count only from the moment **both** run.
 
-**Answer: (A) 20.**
+![While P runs his last 360 m, Q runs 480 m. He is 20 m short](fig:sol-gate2022-q2)
+
+### This question, step by step
+1. When Q starts, P is at 140 m. P has still $500 - 140 = 360$ m to go.
+2. Speeds P : Q = 3 : 4. So while P runs 360, Q runs $360\times\dfrac43 = 480$ m.
+3. P is at the finish, 500 m. Q is at 480 m.
+4. Distance between them: **20 m**. Option **(A)**.
+
+### Why not the others
+- **(D) 140** is the head start. Q has eaten most of it.
+- **(B) 40** is two times 20. A slip in counting.
+- **(C) 60** comes from no clear step. ($360\div3 = 120$ is one part; $4\times120 = 480$.)
+
+### In the head
+360 is 3 parts, so one part is 120. Q gets 4 parts = 480.
+
+```remember
+Same **time** → distances in the ratio of speeds. Same **distance** → times in the opposite ratio. Head start: begin the clock when **both** are running.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2022-q2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In a 500 m race, P and Q have speeds in the ratio of 3 : 4. Q starts the race when P has already covered 140 m. What is the distance between P and Q (in m)...'), stem_md = 'In a 500 m race, P and Q have speeds in the ratio of 3 : 4. Q starts the race when P has already covered 140 m.
 
 What is the distance between P and Q (in m) when P wins the race?
-', solution_md = '**Idea used:** in the same time the distances are in the ratio of the speeds.
+', solution_md = '**Answer: (A) 20.**
 
-1. P still has to run $500 - 140 = 360$ m.
-2. In this time Q runs $360 \times \dfrac{4}{3} = 480$ m.
-3. P is at 500 m, Q at 480 m. Distance: 20 m.
+### The idea
+When two people run **for the same time**, their distances are in the ratio of their speeds. The head start is not a part of this. P ran his first 140 m while Q was still standing. So forget it, and count only from the moment **both** run.
 
-**Answer: (A) 20.**
+![While P runs his last 360 m, Q runs 480 m. He is 20 m short](fig:sol-gate2022-q2)
+
+### This question, step by step
+1. When Q starts, P is at 140 m. P has still $500 - 140 = 360$ m to go.
+2. Speeds P : Q = 3 : 4. So while P runs 360, Q runs $360\times\dfrac43 = 480$ m.
+3. P is at the finish, 500 m. Q is at 480 m.
+4. Distance between them: **20 m**. Option **(A)**.
+
+### Why not the others
+- **(D) 140** is the head start. Q has eaten most of it.
+- **(B) 40** is two times 20. A slip in counting.
+- **(C) 60** comes from no clear step. ($360\div3 = 120$ is one part; $4\times120 = 480$.)
+
+### In the head
+360 is 3 parts, so one part is 120. Q gets 4 parts = 480.
+
+```remember
+Same **time** → distances in the ratio of speeds. Same **distance** → times in the opposite ratio. Head start: begin the clock when **both** are running.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -91158,6 +91828,22 @@ What is the distance between P and Q (in m) when P wins the race?
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '60', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '140', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate2022-q2', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 150">
+<text x="20.0" y="40.0" font-size="16" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">P</text>
+<line x1="45.0" y1="40.0" x2="395.0" y2="40.0" stroke="#8a8f98" stroke-width="1.2"/>
+<text x="20.0" y="100.0" font-size="16" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">Q</text>
+<line x1="45.0" y1="100.0" x2="395.0" y2="100.0" stroke="#8a8f98" stroke-width="1.2"/>
+<rect x="45" y="31" width="98" height="18" rx="2" fill="#8a8f98" fill-opacity="0.35" stroke="none" stroke-width="1.8"/>
+<text x="94.0" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">140 before</text>
+<rect x="143" y="31" width="252" height="18" rx="2" fill="#2f6bff" fill-opacity="0.4" stroke="none" stroke-width="1.8"/>
+<text x="270.0" y="20.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">360 m</text>
+<rect x="45" y="91" width="336" height="18" rx="2" fill="#e5484d" fill-opacity="0.4" stroke="none" stroke-width="1.8"/>
+<text x="213.0" y="124.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">480 m in the same time</text>
+<line x1="395.0" y1="20.0" x2="395.0" y2="118.0" stroke="currentColor" stroke-width="2.4"/>
+<text x="395.0" y="136.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">500 m</text>
+<text x="368.0" y="76.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">20 m</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2022-q3';
   IF qid IS NULL THEN
@@ -93830,23 +94516,59 @@ Based only on the information provided above, which one of the following sets of
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The digit in the unit''s place of the product $3^{999} \times 7^{1000}$ is .', 'The digit in the unit''s place of the product $3^{999} \times 7^{1000}$ is _______.
-', '**Idea used:** $3 \times 7 = 21$ ends in 1. So pair them.
+', '**Answer: (A) 7.**
 
-1. $3^{999} \times 7^{1000} = (3 \times 7)^{999} \times 7 = 21^{999} \times 7$.
-2. $21^{999}$ ends in 1.
-3. $1 \times 7 = 7$.
+### The idea
+For the last digit, only the last digits matter. The rest of the number can be as big as it likes. And 3 and 7 are good friends: $3\times7 = 21$, which ends in **1**. And 1 multiplied by 1, a thousand times, is still 1.
 
-**Answer: (A) 7.**
+### This question, step by step
+1. Break off one 7: $3^{999}\times7^{1000} = (3\times7)^{999}\times7$.
+2. $21^{999}$ ends in **1**.
+3. $1\times7 = 7$. Option **(A)**.
+
+### The usual road, as a check
+The last digits go in a circle of four:
+- powers of 3: 3, 9, 7, 1
+- powers of 7: 7, 9, 3, 1
+
+$999 = 4\times249 + 3$, so $3^{999}$ ends in the third one, **7**. $1000$ is a multiple of 4, so $7^{1000}$ ends in **1**. $7\times1 = 7$ ✓
+
+### Why not the others
+- **(B) 1** forgets the lonely 7: it is right for $3^{1000}\times7^{1000}$.
+- **(C) 3** comes from breaking off a 3 in place of a 7. But there are **more** sevens.
+- **(D) 9** comes from a wrong place in the circle.
+
+```remember
+Last digit: use the **circle of 4** (divide the power by 4, look at the rest). First see if two bases make a **1** together: 3 × 7, 9 × 9.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2023-q9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The digit in the unit''s place of the product $3^{999} \times 7^{1000}$ is .'), stem_md = 'The digit in the unit''s place of the product $3^{999} \times 7^{1000}$ is _______.
-', solution_md = '**Idea used:** $3 \times 7 = 21$ ends in 1. So pair them.
+', solution_md = '**Answer: (A) 7.**
 
-1. $3^{999} \times 7^{1000} = (3 \times 7)^{999} \times 7 = 21^{999} \times 7$.
-2. $21^{999}$ ends in 1.
-3. $1 \times 7 = 7$.
+### The idea
+For the last digit, only the last digits matter. The rest of the number can be as big as it likes. And 3 and 7 are good friends: $3\times7 = 21$, which ends in **1**. And 1 multiplied by 1, a thousand times, is still 1.
 
-**Answer: (A) 7.**
+### This question, step by step
+1. Break off one 7: $3^{999}\times7^{1000} = (3\times7)^{999}\times7$.
+2. $21^{999}$ ends in **1**.
+3. $1\times7 = 7$. Option **(A)**.
+
+### The usual road, as a check
+The last digits go in a circle of four:
+- powers of 3: 3, 9, 7, 1
+- powers of 7: 7, 9, 3, 1
+
+$999 = 4\times249 + 3$, so $3^{999}$ ends in the third one, **7**. $1000$ is a multiple of 4, so $7^{1000}$ ends in **1**. $7\times1 = 7$ ✓
+
+### Why not the others
+- **(B) 1** forgets the lonely 7: it is right for $3^{1000}\times7^{1000}$.
+- **(C) 3** comes from breaking off a 3 in place of a 7. But there are **more** sevens.
+- **(D) 9** comes from a wrong place in the circle.
+
+```remember
+Last digit: use the **circle of 4** (divide the power by 4, look at the rest). First see if two bases make a **1** together: 3 × 7, 9 × 9.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '9', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -101050,35 +101772,69 @@ So: (i)-(q), (ii)-(p), (iii)-(s), (iv)-(r).
     VALUES (subj, tid, 'Based on the relationship between each polygon and the number inside it, the value of ''X'' is', 'Based on the relationship between each polygon and the number inside it, the value of ''X'' is ______
 
 ![A triangle with 6 inside, a rectangle with 24 inside, a pentagon with 120 inside and a hexagon with X inside](fig:q-gate2026-q8)
-', '**Idea used:** link the number to the number of sides.
+', '**Answer: (A) 720.**
 
-1. Triangle: 3 sides, number 6. $3! = 3 \times 2 \times 1 = 6$.
-2. Rectangle: 4 sides, number 24. $4! = 24$.
-3. Pentagon: 5 sides, number 120. $5! = 120$.
-4. Hexagon: 6 sides, so $X = 6! = 720$.
+### The idea
+A picture with a number: ask *what can I count in the picture?* Here it is the **sides**. Then look for a rule from the count to the number.
 
-**Second way:** look at the steps: $6 \times 4 = 24$, $24 \times 5 = 120$, so next $120 \times 6 = 720$.
+### This question, step by step
 
-**Trap:** (D) 240 comes from doubling 120. The multiplier is not constant: it is 4, then 5, then 6.
+| Figure | Sides | Number |
+|---|---|---|
+| Triangle | 3 | 6 |
+| Rectangle | 4 | 24 |
+| Pentagon | 5 | 120 |
+| Hexagon | 6 | X |
 
-**Answer: (A).**
+1. $6 = 3\times2\times1$. $24 = 4\times3\times2\times1$. $120 = 5\times4\times3\times2\times1$.
+2. So the number is the **factorial** of the sides.
+3. $X = 6! = 6\times120 = 720$. Option **(A)**.
+
+### Another road
+Go from figure to figure: $6\times4 = 24$, $24\times5 = 120$. So multiply by the new number of sides: $120\times6 = 720$ ✓
+
+### Why not the others
+- **(D) 240** doubles 120. The trap: doubling is easy, but 6 → 24 is not doubling.
+- **(C) 24** repeats an old one.
+- **(B) 596** looks like the sort of number nobody can check. It fits no rule.
+
+```remember
+Factorials to know by sight: **1, 2, 6, 24, 120, 720, 5040**. See 6, 24, 120 anywhere → the next is **720**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2026-q8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Based on the relationship between each polygon and the number inside it, the value of ''X'' is'), stem_md = 'Based on the relationship between each polygon and the number inside it, the value of ''X'' is ______
 
 ![A triangle with 6 inside, a rectangle with 24 inside, a pentagon with 120 inside and a hexagon with X inside](fig:q-gate2026-q8)
-', solution_md = '**Idea used:** link the number to the number of sides.
+', solution_md = '**Answer: (A) 720.**
 
-1. Triangle: 3 sides, number 6. $3! = 3 \times 2 \times 1 = 6$.
-2. Rectangle: 4 sides, number 24. $4! = 24$.
-3. Pentagon: 5 sides, number 120. $5! = 120$.
-4. Hexagon: 6 sides, so $X = 6! = 720$.
+### The idea
+A picture with a number: ask *what can I count in the picture?* Here it is the **sides**. Then look for a rule from the count to the number.
 
-**Second way:** look at the steps: $6 \times 4 = 24$, $24 \times 5 = 120$, so next $120 \times 6 = 720$.
+### This question, step by step
 
-**Trap:** (D) 240 comes from doubling 120. The multiplier is not constant: it is 4, then 5, then 6.
+| Figure | Sides | Number |
+|---|---|---|
+| Triangle | 3 | 6 |
+| Rectangle | 4 | 24 |
+| Pentagon | 5 | 120 |
+| Hexagon | 6 | X |
 
-**Answer: (A).**
+1. $6 = 3\times2\times1$. $24 = 4\times3\times2\times1$. $120 = 5\times4\times3\times2\times1$.
+2. So the number is the **factorial** of the sides.
+3. $X = 6! = 6\times120 = 720$. Option **(A)**.
+
+### Another road
+Go from figure to figure: $6\times4 = 24$, $24\times5 = 120$. So multiply by the new number of sides: $120\times6 = 720$ ✓
+
+### Why not the others
+- **(D) 240** doubles 120. The trap: doubling is easy, but 6 → 24 is not doubling.
+- **(C) 24** repeats an old one.
+- **(B) 596** looks like the sort of number nobody can check. It fits no rule.
+
+```remember
+Factorials to know by sight: **1, 2, 6, 24, 120, 720, 5040**. See 6, 24, 120 anywhere → the next is **720**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2026-q8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '8', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;

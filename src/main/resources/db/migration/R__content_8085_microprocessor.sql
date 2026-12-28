@@ -3612,11 +3612,59 @@ Accumulator: **what** is the result. Flags: **what kind** of result. Five flags:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a microprocessor, the address of the next instruction to be executed is stored in', 'In a microprocessor, the address of the next instruction to be executed is stored in
-', '**Idea:** the program counter always points at the next instruction to fetch **(C)**. The stack pointer points at the top of the stack.
+', '**Answer: (C) program counter.**
+
+### The idea
+A program is a long row of instructions in memory, like the numbered lines of a recipe. The cook must keep one **finger** on the page: *which line is next?* In a microprocessor this finger is a register, the **program counter (PC)**. It holds no instruction. It holds only the **address** of the next one.
+
+When the processor fetches a byte, the PC moves on by one by itself. If a jump comes, the new address is put into the PC, and the finger goes to another page.
+
+### This question, step by step
+1. *Address of the **next instruction*** → the finger → **program counter**.
+2. Option **(C)**.
+3. In the 8085 the PC has **16 bits**, because its addresses have 16 bits ($2^{16} = 65\,536$ places). After a reset it is 0000H, so the program begins there.
+
+### Why not the others
+- **(A) stack pointer** is the trap. It also holds an address, of 16 bits. But it points to the **top of the stack**, the place where data is kept for a short time.
+- **(B) address latch** only **holds** the lower half of the address (A0 to A7) for a moment, because in the 8085 the same pins carry data afterwards. It does not know what comes next.
+- **(D) general-purpose register** (B, C, D, E, H, L) is for the data of the programmer.
+
+### Both together in a CALL
+On CALL the address in the PC is **saved on the stack** by the SP, and the PC takes the address of the subroutine. On RET it comes back.
+
+```remember
+**PC = next instruction. SP = top of the stack.** Both are 16 bits in the 8085. Instruction register = the instruction being done **now**.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q100.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-100', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a microprocessor, the address of the next instruction to be executed is stored in'), stem_md = 'In a microprocessor, the address of the next instruction to be executed is stored in
-', solution_md = '**Idea:** the program counter always points at the next instruction to fetch **(C)**. The stack pointer points at the top of the stack.
+', solution_md = '**Answer: (C) program counter.**
+
+### The idea
+A program is a long row of instructions in memory, like the numbered lines of a recipe. The cook must keep one **finger** on the page: *which line is next?* In a microprocessor this finger is a register, the **program counter (PC)**. It holds no instruction. It holds only the **address** of the next one.
+
+When the processor fetches a byte, the PC moves on by one by itself. If a jump comes, the new address is put into the PC, and the finger goes to another page.
+
+### This question, step by step
+1. *Address of the **next instruction*** → the finger → **program counter**.
+2. Option **(C)**.
+3. In the 8085 the PC has **16 bits**, because its addresses have 16 bits ($2^{16} = 65\,536$ places). After a reset it is 0000H, so the program begins there.
+
+### Why not the others
+- **(A) stack pointer** is the trap. It also holds an address, of 16 bits. But it points to the **top of the stack**, the place where data is kept for a short time.
+- **(B) address latch** only **holds** the lower half of the address (A0 to A7) for a moment, because in the 8085 the same pins carry data afterwards. It does not know what comes next.
+- **(D) general-purpose register** (B, C, D, E, H, L) is for the data of the programmer.
+
+### Both together in a CALL
+On CALL the address in the PC is **saved on the stack** by the SP, and the PC takes the address of the subroutine. On RET it comes back.
+
+```remember
+**PC = next instruction. SP = top of the stack.** Both are 16 bits in the 8085. Instruction register = the instruction being done **now**.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q100.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-100', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '100', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

@@ -52,7 +52,7 @@ class SameQuestionsTest {
 
     @Test
     void aGsMockTakesOneOfTheCopiesAndFillsThePlace() {
-        List<GsCandidate> pool = IntStream.rangeClosed(1, 40).mapToObj(i -> new GsCandidate(i, 1, "reasoning", i % 2 == 0, false, 1, 1, null, null)).toList();
+        List<GsCandidate> pool = IntStream.rangeClosed(1, 40).mapToObj(i -> new GsCandidate(i, 1, "reasoning", i % 2 == 0, false, 1, 1, null, null, true)).toList();
         // 1 and 2, 3 and 4, ... are copies
         SameQuestions same = new SameQuestions(IntStream.rangeClosed(1, 40)
             .mapToObj(i -> t(i, i % 2 == 0, "Trains leave " + (i + 1) / 2 + " and " + (100 + (i + 1) / 2) + " minutes after " + (200 + (i + 1) / 2) + ". Which is late?", "p\nq", "p" + (i + 1) / 2)).toList());
@@ -63,8 +63,8 @@ class SameQuestionsTest {
 
     @Test
     void copiesOfAnElectricalQuestionBecomeOneCandidate() {
-        MockCandidate gate = new MockCandidate(664, "power-electronics", 7, 2012, false, 0, 3, 1, 2, 1, 80, false, true, true, false, T0);
-        MockCandidate apsc = new MockCandidate(5536, "power-electronics", 7, null, false, 1, 3, 1, 2, 1, 80, false, true, true, null, null);
+        MockCandidate gate = new MockCandidate(664, "power-electronics", 7, 2012, false, 0, 3, 1, 2, 1, 80, false, true, true, false, T0, true);
+        MockCandidate apsc = new MockCandidate(5536, "power-electronics", 7, null, false, 1, 3, 1, 2, 1, 80, false, true, true, null, null, true);
         SameQuestions same = new SameQuestions(List.of(new Text(664, false, LATCH, "5\n2", "2", false, T0), t(5536, true, LATCH, "2\n5", "2")));
         List<MockCandidate> one = MockCandidate.onePerQuestion(List.of(gate, apsc), same);
         assertEquals(1, one.size());

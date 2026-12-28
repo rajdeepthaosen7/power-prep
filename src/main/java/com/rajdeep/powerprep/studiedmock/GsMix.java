@@ -21,6 +21,7 @@ import java.util.Set;
  * PYQs must be there"). There are fewer past ones than the week needs, so they come back over the days, never twice in one
  * mock. Nothing hard is asked, because no question of the 2023 papers was. Old current affairs that were only news of their
  * year stay out ({@code question.news_over}); those whose fact lasts may come. This year's are practised on their own.
+ * Among equals, a question with a full solution comes first (owner, 27 Dec 2026: every mock question must be explained).
  */
 final class GsMix {
     /** {@code full} / {@code half}: questions of a chapter in a full and in a half mock. */
@@ -43,7 +44,7 @@ final class GsMix {
     static List<Section> pick(List<GsCandidate> all, SameQuestions same, boolean half, Random random) {
         List<GsCandidate> pool = onePerQuestion(all.stream().filter(c -> c.difficulty() < HARD).toList(), same);
         Map<Integer, Double> draw = drawKeys(pool, random);
-        Comparator<GsCandidate> order = Comparator.<GsCandidate>comparingInt(GsMix::rank)
+        Comparator<GsCandidate> order = Comparator.<GsCandidate>comparingInt(GsMix::rank).thenComparing(c -> !c.explained())
             .thenComparing(GsCandidate::lastAt, Comparator.nullsFirst(Comparator.naturalOrder())).thenComparing(c -> draw.get(c.id()));
         Map<String, List<Integer>> sections = new LinkedHashMap<>();
         Map<String, Integer> places = new HashMap<>();
@@ -89,7 +90,7 @@ final class GsMix {
             if (copies.get(0) != c) continue;
             SameQuestions.Text last = same.latest(c.id());
             out.add(new GsCandidate(c.id(), c.topicId(), c.chapter(), c.apsc(), copies.stream().anyMatch(GsCandidate::kept), c.topicAsked(),
-                c.difficulty(), last == null ? null : last.lastCorrect(), last == null ? null : last.lastAt()));
+                c.difficulty(), last == null ? null : last.lastCorrect(), last == null ? null : last.lastAt(), c.explained()));
         }
         return out;
     }

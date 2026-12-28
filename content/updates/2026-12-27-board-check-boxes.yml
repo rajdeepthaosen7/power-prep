@@ -1,0 +1,10 @@
+title: Study board cards can hold to-do lists, tables and bold text
+lines:
+  - The text box of a card or comment now has buttons for bold, italic, lists, check boxes, tables and links. An empty card offers a ready to-do list or table.
+  - Tick a check box right on the card. The board shows how many are done, like 2/5.
+  - In a list, Enter starts the next item. In a table, Tab goes to the next cell. Half-typed text stays after a reload.
+links:
+  - page: /board?new=1
+    label: Make a new card
+prs: [165]
+web_prs: [95]

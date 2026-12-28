@@ -287,6 +287,35 @@ public class BoardService {
         return detail(uid, num);
     }
 
+    // ---- check boxes ----
+
+    /** Ticks or clears one check box. The lock and the one-line change keep two quick ticks from undoing each other. */
+    @Transactional
+    public BoardView.CardDetail tick(long uid, int num, BoardRequests.TaskTick req) {
+        repo.lock(uid);
+        BoardRepository.CardRow row = row(uid, num);
+        String body = ticked(row.bodyMd(), req);
+        if (!body.equals(row.bodyMd())) repo.setBody(row.id(), body);
+        return detail(uid, num);
+    }
+
+    @Transactional
+    public BoardView.CardDetail tickComment(long uid, long commentId, BoardRequests.TaskTick req) {
+        repo.lock(uid);
+        long cardId = repo.commentCard(uid, commentId).orElseThrow(() -> new NotFoundException("comment not found"));
+        String old = repo.commentText(commentId);
+        String body = ticked(old, req);
+        if (!body.equals(old)) repo.setCommentText(commentId, body);
+        return detail(uid, numOf(uid, cardId));
+    }
+
+    private static String ticked(String text, BoardRequests.TaskTick req) {
+        if (req == null || req.line() == null || req.text() == null || req.done() == null)
+            throw new BadRequestException("send the check box's line, its text and whether it is ticked");
+        return TaskList.set(text, req.line(), req.text(), req.done())
+            .orElseThrow(() -> new ConflictException("This text was changed somewhere else, so the tick was not saved. The newest text is shown now; tick it again."));
+    }
+
     /** Saves who mentions whom, and notes "mentioned in #n" on cards that are newly mentioned. */
     private void mentions(long uid, long cardId, int num, Long commentId, String text) {
         List<String> targets = MentionParser.targets(text).stream().filter(t -> !t.equals("#" + num)).toList();
