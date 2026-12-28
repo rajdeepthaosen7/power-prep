@@ -989,4 +989,5 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-28-power-signals-practice', 2, 'pr', 'Content PR #184', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/184'),
   ('2026-12-28-power-systems-electronics-solutions', 1, 'page', 'Practise', '', '/practise'),
   ('2026-12-28-power-systems-electronics-solutions', 2, 'pr', 'Content PR #179', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/179'),
-  ('2026-12-29-growing-mocks-by-chapter', 1, 'page', 'GATE plan', '', '/gate');
+  ('2026-12-29-growing-mocks-by-chapter', 1, 'page', 'GATE plan', '', '/gate'),
+  ('2026-12-29-growing-mocks-by-chapter', 2, 'pr', 'Content PR #188', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/188');
