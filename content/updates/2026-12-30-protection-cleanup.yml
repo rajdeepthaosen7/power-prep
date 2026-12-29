@@ -1,0 +1,10 @@
+title: "Protection and Circuit breakers: each question once, under its own topic"
+lines:
+  - A question that several exams asked now shows once, with every exam and year on it. 13 extra copies are gone from the two chapters, and your answers to a copy count for the one that stays.
+  - Questions stand under the topic that teaches them, and the empty last page of Protection is gone. Its question is now in Distance protection.
+  - "New in the notes: what a distance relay reads in an earth fault, phase comparison, and how much of an alternator winding is protected."
+links:
+  - chapter: power-systems/protection
+  - chapter: power-systems/circuit-breakers
+  - lesson: power-systems/protection/ps15-distance
+prs: [191]

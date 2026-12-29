@@ -14,6 +14,9 @@
     q: '36'
     marks: 1
     primary: false
+  - code: FOREST-2025
+    q: '62'
+    marks: 1
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
@@ -73,72 +76,6 @@
     **Also remember:** $2.55 = 1.8\times\sqrt2$ (doubling effect with some decay).
 
     **Official key:** APSC's provisional key gives (A) RMS value. IS/IEC standards specify the making current as a **peak** value (2.5 × breaking current), so we keep (B).
-- key: aegcl-2023-40
-  topic: ps16-arc
-  sources:
-  - code: AEGCL-2023
-    q: '40'
-    marks: 1.5
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: OFFICIAL_KEY
-  stem: |
-    SF$_6$ gas has excellent heat transfer properties because of
-  options:
-  - label: A
-    md: its higher molecular weight
-  - label: B
-    md: its low gaseous viscosity
-  - label: C
-    md: its higher dielectric strength
-  - label: D
-    md: the combination of (A) and (B)
-    correct: true
-  solution: |
-    **Idea:** Heat transfer by convection is good for a heavy gas that flows easily.
-
-    **Steps:** High molecular weight (146) + low viscosity → **(A) and (B) together**.
-
-    **Trap:** Dielectric strength is about insulation, not heat transfer.
-
-    **Also remember:** SF$_6$ is **electronegative**: it captures free electrons, so the arc gap recovers strength fast.
-
-    **Asked before:** PSPCL JE (Electrical) 2012, the same question.
-- key: jmapgcl-2023-34
-  topic: ps16-types
-  sources:
-  - code: JMAPGCL-2023
-    q: '34'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    Which of the following sequences is correct for operation of circuit breaker, isolator and earthing switch while opening a circuit?
-  options:
-  - label: A
-    md: Open circuit breaker → Open isolator → Close earthing switch
-    correct: true
-  - label: B
-    md: Open isolator → Open circuit breaker → Close earthing switch
-  - label: C
-    md: Open earthing switch → Open isolator → Open circuit breaker
-  - label: D
-    md: Open circuit breaker → Close earthing switch → Open isolator
-  solution: |
-    **Idea:** An isolator must never break current.
-
-    **Steps:** First the **breaker** interrupts the current, then the **isolator** opens (now no current), then the **earthing switch** closes to discharge and earth the line. **(A)**.
-
-    **Trap:** Opening the isolator first would draw an arc across it.
-
-    **Also remember:** closing is the reverse: open earthing switch, close isolator, close breaker.
-
-    **Asked before (APSC):** JE PHE 2025 Q74 and JM APGCL 2023 Q18 (an isolator opens the circuit under no-load)
 - key: gate-2003-15
   topic: ps16-arc
   sources:
@@ -238,7 +175,7 @@
   topic: ps16-types
   sources:
   - code: JMAPGCL-2023
-    q: '68'
+    q: '65'
     marks: 1
     primary: true
   type: MCQ

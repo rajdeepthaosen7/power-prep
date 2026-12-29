@@ -186,7 +186,7 @@ chapters:
     name: Protection and relays
     sort: 15
     description: Zones of protection, relay types, overcurrent, distance and differential protection, CTs and PTs.
-    legacy_topics: [protection-relays-and-zones-69, protection-transformer-differential-ct-currents-282]
+    retire_legacy_topics: [protection-relays-and-zones-69, protection-transformer-differential-ct-currents-282]
 
   - slug: circuit-breakers
     dir: 16-circuit-breakers
@@ -197,7 +197,7 @@ chapters:
     name: Circuit breakers
     sort: 16
     description: Arc interruption, restriking and recovery voltage, breaker types (oil, air blast, SF6, vacuum), ratings.
-    legacy_topics: [circuit-breakers-ratings-sf6-115]
+    retire_legacy_topics: [circuit-breakers-ratings-sf6-115]
 
   - slug: hvdc-facts
     dir: 17-hvdc-facts

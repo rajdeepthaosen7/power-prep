@@ -16867,6 +16867,174 @@ $$C_1 = C_2\frac{R_4}{R_3},\qquad\tan\delta = \omega C_4R_4$$
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me2-ac-bridges');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me2-dc-bridges';
+  SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-q34';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '34')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A Wheatstone bridge has got three resistances taken in clockwise direction as 150 ohm, 200 ohm and 200 ohm. The value of fourth resistance in null balance...', 'A Wheatstone bridge has got three resistances taken in clockwise direction as 150 ohm, 200 ohm and 200 ohm. The value of fourth resistance in null balance would be
+', '**Answer: (B) 150 ohm.**
+
+### The idea
+A Wheatstone bridge is two voltage dividers side by side, fed from the same battery. The galvanometer joins their middle points. When both middle points stand at the same voltage, no current flows in it: **null balance**. That happens when both dividers split the voltage in the same ratio. Written as a product, it reads:
+
+```formula
+At balance, **opposite** arms multiply to the same number:
+$$R_1\times R_3 = R_2\times R_4$$
+($R_1, R_2, R_3, R_4$ counted round the bridge, clockwise.)
+```
+
+### This question, step by step
+1. Go round clockwise: $R_1 = 150$, $R_2 = 200$, $R_3 = 200$, $R_4 = ?$
+2. $R_1$ faces $R_3$: $150\times200 = 30000$.
+3. $R_2$ faces $R_4$: $200\times R_4 = 30000$.
+4. $R_4 = \dfrac{30000}{200} = 150$ Ω. Option **(B)**.
+
+**Without any sum:** the two 200s stand next to each other. So the other two arms must be equal as well: 150 Ω.
+
+### Why not the others
+- **(A) 200** is the main trap: "three nearly the same, so the fourth is 200". Check: $150\times200\neq200\times200$.
+- **(C) 400** and **(D) 700** add resistances. A bridge compares **ratios**, it does not add.
+
+```remember
+**Opposite arms multiply.** The words "in clockwise direction" tell you which arm faces which.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q34.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-q34', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A Wheatstone bridge has got three resistances taken in clockwise direction as 150 ohm, 200 ohm and 200 ohm. The value of fourth resistance in null balance...'), stem_md = 'A Wheatstone bridge has got three resistances taken in clockwise direction as 150 ohm, 200 ohm and 200 ohm. The value of fourth resistance in null balance would be
+', solution_md = '**Answer: (B) 150 ohm.**
+
+### The idea
+A Wheatstone bridge is two voltage dividers side by side, fed from the same battery. The galvanometer joins their middle points. When both middle points stand at the same voltage, no current flows in it: **null balance**. That happens when both dividers split the voltage in the same ratio. Written as a product, it reads:
+
+```formula
+At balance, **opposite** arms multiply to the same number:
+$$R_1\times R_3 = R_2\times R_4$$
+($R_1, R_2, R_3, R_4$ counted round the bridge, clockwise.)
+```
+
+### This question, step by step
+1. Go round clockwise: $R_1 = 150$, $R_2 = 200$, $R_3 = 200$, $R_4 = ?$
+2. $R_1$ faces $R_3$: $150\times200 = 30000$.
+3. $R_2$ faces $R_4$: $200\times R_4 = 30000$.
+4. $R_4 = \dfrac{30000}{200} = 150$ Ω. Option **(B)**.
+
+**Without any sum:** the two 200s stand next to each other. So the other two arms must be equal as well: 150 Ω.
+
+### Why not the others
+- **(A) 200** is the main trap: "three nearly the same, so the fourth is 200". Check: $150\times200\neq200\times200$.
+- **(C) 400** and **(D) 700** add resistances. A bridge compares **ratios**, it does not add.
+
+```remember
+**Opposite arms multiply.** The words "in clockwise direction" tell you which arm faces which.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q34.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-q34', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '34', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('34');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '200 ohm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '150 ohm', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '400 ohm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '700 ohm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me2-dc-bridges');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me2-ac-bridges';
+  SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-q68';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '68')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which of the following AC bridges is preferred for measurement of inductance having high Q-factor?', 'Which of the following AC bridges is preferred for measurement of inductance having high Q-factor?
+', '**Answer: (A) Hay''s Bridge.**
+
+### The idea
+A real coil is an inductance $L$ with a small resistance $R$ in series. Its **Q-factor** says how good a coil it is: $Q = \dfrac{\omega L}{R}$. High Q means very little resistance.
+
+**Maxwell''s bridge** came first. It balances the coil against a capacitor $C_4$ with a resistor $R_4$ **in parallel**. At balance $Q = \omega C_4R_4$. For a high Q, $R_4$ must be very large, often some hundred kilo-ohms. Such a variable resistor is costly and not exact. That is its limit.
+
+**Hay''s change** is small: put $R_4$ **in series** with $C_4$. Now
+
+```formula
+$$Q = \dfrac{1}{\omega C_4R_4}$$
+```
+
+A high Q needs a **small** $R_4$. Easy to make, and exact.
+
+### This question
+High Q: **Hay''s bridge**. Option **(A)**.
+
+### Why not the others
+- **(B) Maxwell** also measures inductance, but for **medium** Q (about 1 to 10). The main trap.
+- **(C) De Sauty** compares two capacitors.
+- **(D) Wien** measures frequency.
+
+```remember
+**H**igh Q → **H**ay. Medium Q → Maxwell.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q68.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-q68', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following AC bridges is preferred for measurement of inductance having high Q-factor?'), stem_md = 'Which of the following AC bridges is preferred for measurement of inductance having high Q-factor?
+', solution_md = '**Answer: (A) Hay''s Bridge.**
+
+### The idea
+A real coil is an inductance $L$ with a small resistance $R$ in series. Its **Q-factor** says how good a coil it is: $Q = \dfrac{\omega L}{R}$. High Q means very little resistance.
+
+**Maxwell''s bridge** came first. It balances the coil against a capacitor $C_4$ with a resistor $R_4$ **in parallel**. At balance $Q = \omega C_4R_4$. For a high Q, $R_4$ must be very large, often some hundred kilo-ohms. Such a variable resistor is costly and not exact. That is its limit.
+
+**Hay''s change** is small: put $R_4$ **in series** with $C_4$. Now
+
+```formula
+$$Q = \dfrac{1}{\omega C_4R_4}$$
+```
+
+A high Q needs a **small** $R_4$. Easy to make, and exact.
+
+### This question
+High Q: **Hay''s bridge**. Option **(A)**.
+
+### Why not the others
+- **(B) Maxwell** also measures inductance, but for **medium** Q (about 1 to 10). The main trap.
+- **(C) De Sauty** compares two capacitors.
+- **(D) Wien** measures frequency.
+
+```remember
+**H**igh Q → **H**ay. Medium Q → Maxwell.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q68.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-q68', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '68', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('68');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Hay''s Bridge', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Maxwell Bridge', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'De Sauty Bridge', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Wien''s Bridge', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me2-ac-bridges');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me2-ac-bridges';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-13';
   IF qid IS NULL THEN

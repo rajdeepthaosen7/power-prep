@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build R__content_zzzz_merged.sql from content/merged.yml (questions that were in the portal twice).
 
-For each pair: if move_history, Study answers (not test answers), revision state (counts added) and mistake note of the dropped copy
+For each pair: if move_history (with `labels` where the copy has its options in another order), Study answers (not test answers), revision state (counts added) and mistake note of the dropped copy
 move to the kept copy; then the dropped copy loses its sources and is set RETIRED. Every statement is safe to run again.
 """
 import glob, os, sys
@@ -28,6 +28,14 @@ def q(key):
     return f"(SELECT id FROM question WHERE content_key = '{key}')"
 
 
+def chosen(labels):
+    """The option pressed, as it is lettered in the kept copy: labels {A: C, D: null} = A is C there, D is not there at all."""
+    if not labels:
+        return ""
+    return ", chosen_labels = CASE chosen_labels " + " ".join(
+        f"WHEN '{a}' THEN " + (f"'{b}'" if b else "NULL") for a, b in labels.items()) + " ELSE chosen_labels END"
+
+
 def main():
     pairs = yaml.safe_load(open(os.path.join(ROOT, "content", "merged.yml"), encoding="utf-8"))["merged"]
     keys = content_keys()
@@ -42,6 +50,9 @@ def main():
             errors.append(f"{d} is still in content; remove it there first")
         if k not in keys:
             errors.append(f"{k} (kept copy of {d}) is not in content")
+        bad = [x for kv in (p.get("labels") or {}).items() for x in kv if x not in (None, "A", "B", "C", "D")]
+        if bad or p.get("labels") and not p.get("move_history"):
+            errors.append(f"labels of {d}: A to D or null, and only with move_history")
         for x in (d, k):
             if "'" in x or "$" in x:
                 errors.append(f"bad key {x}")
@@ -54,7 +65,7 @@ def main():
         out.append(f"-- {p['drop']} -> {p['keep']}")
         if p.get("move_history"):
             both = f"{d} IS NOT NULL AND {k} IS NOT NULL"
-            out.append(f"UPDATE attempt SET question_id = {k} WHERE question_id = {d} AND test_attempt_id IS NULL AND {both};")
+            out.append(f"UPDATE attempt SET question_id = {k}{chosen(p.get('labels'))} WHERE question_id = {d} AND test_attempt_id IS NULL AND {both};")
             out.append("INSERT INTO user_question_state(user_id, question_id, box, next_review_at, last_correct, bookmarked, "
                        "times_seen, times_correct, last_attempt_at) "
                        f"SELECT u.user_id, {k}, u.box, u.next_review_at, u.last_correct, u.bookmarked, u.times_seen, "

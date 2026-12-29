@@ -293,7 +293,7 @@
 
     **Also remember:** resistance grounding limits earth-fault current and arcing grounds.
 - key: gate-2014-s1-15
-  topic: ps14-faults
+  topic: ps15-basics
   sources:
   - code: GATE-2014
     q: S1-Q15

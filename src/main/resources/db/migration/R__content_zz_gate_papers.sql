@@ -1451,8 +1451,8 @@ Option **(A)**.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-1992', '3.3')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps15-basics' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1992-q3.3: unknown topic ps15-basics'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps16-types' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1992-q3.3: unknown topic ps16-types'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1992-q3.3: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -9269,112 +9269,6 @@ $$R_{critical} = \frac12\sqrt{\frac LC}$$
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate1995-q2.15';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-1995', '2.15')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps15-distance' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1995-q2.15: unknown topic ps15-distance'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1995-q2.15: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'The distance relay with inherent directional property is known as relay. (The paper gave no options; these four are ours.)', 'The distance relay with inherent directional property is known as ______ relay. (The paper gave no options; these
-four are ours.)
-', '**Answer: (C) mho (admittance).**
-
-### The idea
-A distance relay measures $Z = V/I$ and draws it as a point on a map (R to the right, X upwards). It stands at the origin itself. Faults on **its own** line lie above and to the right. Faults **behind** it lie below and to the left.
-
-Now each type of relay draws a different fence:
-- **Impedance relay:** a circle **round** the origin. It sees all around, in front and behind.
-- **Mho relay:** a circle that only **touches** the origin and lies wholly in front. Behind it sees nothing.
-
-![The mho circle passes through the origin and looks only forwards](fig:sol-gate1995-q2-15)
-
-### This question
-With an **inherent** (inborn) sense of direction: the **mho** relay. Option **(C)**. *Mho* is *ohm* spelt backwards, the unit of admittance.
-
-(The paper of 1995 left a blank. The four options were made by us.)
-
-### Why not the others
-- **(A) impedance** is the main trap: the best known distance relay. But it needs an extra directional unit as a helper.
-- **(B) reactance**: its fence is a horizontal line. It sees everything below it, also behind, and even a normal load.
-- **(D) over current** measures no distance at all.
-
-### Which one where?
-| Line | Relay | Why |
-|---|---|---|
-| short | reactance | the arc is only resistance, and does not disturb it |
-| medium | impedance | |
-| long | **mho** | small circle, so power swings disturb it least |
-
-```remember
-**Mho = circle through the origin = directional by nature.** Short: reactance. Medium: impedance. Long: mho.
-```
-', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1995-q2.15', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The distance relay with inherent directional property is known as relay. (The paper gave no options; these four are ours.)'), stem_md = 'The distance relay with inherent directional property is known as ______ relay. (The paper gave no options; these
-four are ours.)
-', solution_md = '**Answer: (C) mho (admittance).**
-
-### The idea
-A distance relay measures $Z = V/I$ and draws it as a point on a map (R to the right, X upwards). It stands at the origin itself. Faults on **its own** line lie above and to the right. Faults **behind** it lie below and to the left.
-
-Now each type of relay draws a different fence:
-- **Impedance relay:** a circle **round** the origin. It sees all around, in front and behind.
-- **Mho relay:** a circle that only **touches** the origin and lies wholly in front. Behind it sees nothing.
-
-![The mho circle passes through the origin and looks only forwards](fig:sol-gate1995-q2-15)
-
-### This question
-With an **inherent** (inborn) sense of direction: the **mho** relay. Option **(C)**. *Mho* is *ohm* spelt backwards, the unit of admittance.
-
-(The paper of 1995 left a blank. The four options were made by us.)
-
-### Why not the others
-- **(A) impedance** is the main trap: the best known distance relay. But it needs an extra directional unit as a helper.
-- **(B) reactance**: its fence is a horizontal line. It sees everything below it, also behind, and even a normal load.
-- **(D) over current** measures no distance at all.
-
-### Which one where?
-| Line | Relay | Why |
-|---|---|---|
-| short | reactance | the arc is only resistance, and does not disturb it |
-| medium | impedance | |
-| long | **mho** | small circle, so power swings disturb it least |
-
-```remember
-**Mho = circle through the origin = directional by nature.** Short: reactance. Medium: impedance. Long: mho.
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1995-q2.15', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '2.15', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'impedance', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'reactance', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'mho (admittance)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'over current', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate1995-q2-15', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 290">
-<line x1="50.0" y1="250.0" x2="513.0" y2="250.0" stroke="currentColor" stroke-width="1.2"/><polygon points="520.0,250.0 513.0,253.2 513.0,246.8" fill="currentColor"/>
-<line x1="200.0" y1="280.0" x2="200.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/><polygon points="200.0,15.0 203.2,22.0 196.8,22.0" fill="currentColor"/>
-<text x="525.0" y="250.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
-<text x="208.0" y="18.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">X</text>
-<circle cx="214.2" cy="196.9" r="55.0" stroke="#e5484d" fill="none" stroke-width="1.8"/>
-<text x="350.0" y="185.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">zone 1 (80–90 % of line, instant)</text>
-<circle cx="221.4" cy="170.3" r="82.5" stroke="#d9822b" fill="none" stroke-width="1.8"/>
-<text x="350.0" y="133.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">zone 2 (about 120 %, delayed)</text>
-<circle cx="229.8" cy="138.9" r="115.0" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
-<text x="350.0" y="71.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">zone 3 (backup, longer delay)</text>
-<line x1="200.0" y1="250.0" x2="251.8" y2="56.8" stroke="currentColor" stroke-width="2.4"/>
-<text x="245.8" y="56.8" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">line impedance</text>
-<text x="360.0" y="276.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">mho relay: trips when the measured Z falls inside its circle</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate1995-q2.16';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -12644,108 +12538,6 @@ Walk from the generator to the fault: **$V_1$ goes down, $V_2$ and $V_0$ go up.*
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'the negative sequence voltage is minimum and zero sequence voltage is maximum', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the negative sequence voltage is maximum and zero sequence voltage is minimum', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
-  tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate1996-q1.39';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-1996', '1.39')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps15-basics' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1996-q1.39: unknown topic ps15-basics'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1996-q1.39: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'If the fault current is 2000 A, the relay setting is 50% and CT ratio is 400/5, the plug setting multiplier will be', 'If the fault current is 2000 A, the relay setting is 50% and CT ratio is 400/5, the plug setting multiplier will be
-', '**Answer: (D) 10.**
-
-### The idea
-A relay is a watchman. It must not wake up for normal current, only for a fault. The current at which it wakes up is the **pick-up** current. We set it with a plug.
-
-The relay cannot take 2000 A. A **current transformer** (CT) makes a small copy: 400/5 means that 400 A in the line gives 5 A in the relay.
-
-How strong is the alarm? Compare the relay current with the pick-up current. That ratio is the **plug setting multiplier (PSM)**. A bigger PSM means a faster trip.
-
-![2000 A in the line becomes 25 A in the relay; the pick-up is 2.5 A, so PSM = 10](fig:sol-gate1996-q1-39)
-
-```formula
-$$\text{PSM} = \frac{\text{fault current in the relay}}{\text{pick-up current}} = \frac{I_\text{fault} \div \text{CT ratio}}{\text{setting} \times 5\text{ A}}$$
-```
-
-### This question, step by step
-1. CT ratio: $\dfrac{400}{5} = 80$.
-2. Relay current: $\dfrac{2000}{80} = 25$ A.
-3. Pick-up: 50% of 5 A = 2.5 A.
-4. PSM $= \dfrac{25}{2.5} = 10$. Option **(D)**.
-
-**Shortcut on the line side:** pick-up in the line is 50% of 400 = 200 A. $\dfrac{2000}{200} = 10$ ✓
-
-### Why not the others
-- **(A) 25** is the relay current itself. The pick-up was forgotten. This is the main trap.
-- **(C) 50** is just the setting.
-- **(B) 15** fits nothing.
-
-```remember
-Do it on the line side: setting × CT primary, then fault ÷ that. PSM is a pure number, without unit.
-```
-', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q1.39', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'If the fault current is 2000 A, the relay setting is 50% and CT ratio is 400/5, the plug setting multiplier will be'), stem_md = 'If the fault current is 2000 A, the relay setting is 50% and CT ratio is 400/5, the plug setting multiplier will be
-', solution_md = '**Answer: (D) 10.**
-
-### The idea
-A relay is a watchman. It must not wake up for normal current, only for a fault. The current at which it wakes up is the **pick-up** current. We set it with a plug.
-
-The relay cannot take 2000 A. A **current transformer** (CT) makes a small copy: 400/5 means that 400 A in the line gives 5 A in the relay.
-
-How strong is the alarm? Compare the relay current with the pick-up current. That ratio is the **plug setting multiplier (PSM)**. A bigger PSM means a faster trip.
-
-![2000 A in the line becomes 25 A in the relay; the pick-up is 2.5 A, so PSM = 10](fig:sol-gate1996-q1-39)
-
-```formula
-$$\text{PSM} = \frac{\text{fault current in the relay}}{\text{pick-up current}} = \frac{I_\text{fault} \div \text{CT ratio}}{\text{setting} \times 5\text{ A}}$$
-```
-
-### This question, step by step
-1. CT ratio: $\dfrac{400}{5} = 80$.
-2. Relay current: $\dfrac{2000}{80} = 25$ A.
-3. Pick-up: 50% of 5 A = 2.5 A.
-4. PSM $= \dfrac{25}{2.5} = 10$. Option **(D)**.
-
-**Shortcut on the line side:** pick-up in the line is 50% of 400 = 200 A. $\dfrac{2000}{200} = 10$ ✓
-
-### Why not the others
-- **(A) 25** is the relay current itself. The pick-up was forgotten. This is the main trap.
-- **(C) 50** is just the setting.
-- **(B) 15** fits nothing.
-
-```remember
-Do it on the line side: setting × CT primary, then fault ÷ that. PSM is a pure number, without unit.
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q1.39', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.39', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '25', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '15', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '50', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '10', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate1996-q1-39', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 140">
-<line x1="10.0" y1="60.0" x2="101.0" y2="60.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="110.0,60.0 101.0,64.0 101.0,56.0" fill="#e5484d"/>
-<text x="55.0" y="44.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">2000 A</text>
-<rect x="112.0" y="37.0" width="76.0" height="46.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
-<text x="150.0" y="52.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">CT</text>
-<text x="150.0" y="68.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">400/5</text>
-<line x1="190.0" y1="60.0" x2="261.0" y2="60.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="270.0,60.0 261.0,64.0 261.0,56.0" fill="#e5484d"/>
-<text x="230.0" y="44.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">25 A</text>
-<rect x="274.0" y="37.0" width="92.0" height="46.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
-<text x="320.0" y="52.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">relay</text>
-<text x="320.0" y="67.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">wakes at 2.5 A</text>
-<text x="215.0" y="115.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">25 ÷ 2.5 = 10 times the wake-up current</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate1996-q1.40';
   IF qid IS NULL THEN
@@ -22315,101 +22107,6 @@ DC knows no angle, so no stability limit over distance (i). And it passes on no 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(iii) and (iv)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '(ii) and (iv)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
-  tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate2000-q1.16';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2000', '1.16')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps15-distance' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2000-q1.16: unknown topic ps15-distance'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2000-q1.16: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'In a 3-step distance protection, the reach of the three zones of the relay at the beginning of the first line typically extends up to', 'In a 3-step distance protection, the reach of the three zones of the relay at the beginning of the first line
-typically extends up to
-', '**Answer: (B) 80% of the first line, 50% of the second line and 20% of the third line.**
-
-### The idea, as a story
-Three watchmen for three streets that follow each other. Each looks after his own street, and also a bit of the next one, in case his colleague sleeps. But he must not come too early to another''s street.
-
-- **Zone 1:** acts **at once**. So it must be quite sure that the fault is in its own line. As every measurement has an error of some per cent, it stops at **80%**. Then it never trips for a fault behind the next station.
-- **Zone 2:** waits about 0.3 s. It covers the missing 20% of its own line and goes on to **50%** of the second. If the relay there works, it is faster.
-- **Zone 3:** waits about 0.6 to 1 s. It is only for help in need: the whole second line and about **20%** of the third.
-
-![Zone 1 at once up to 80%, zones 2 and 3 later and further](fig:sol-gate2000-q1-16)
-
-### This question
-80%, 50%, 20%. Option **(B)**.
-
-### Why not the others
-- **(A) 100% of the first line** is the main trap: why should 20% be left out? Because of the errors of CT, PT and relay. With 100% it might trip at once for a fault just behind the station, and two lines would be dead in place of one.
-- **(D) 50% of the first line** would leave half of the own line to the slow zone 2.
-- **(C) 20% of the second line**: too short to be sure that the end of the own line is covered.
-
-```remember
-**80, 50, 20** and the time grows: at once, 0.3 s, about 1 s. "80%" is asked again and again.
-```
-', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2000-q1.16', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In a 3-step distance protection, the reach of the three zones of the relay at the beginning of the first line typically extends up to'), stem_md = 'In a 3-step distance protection, the reach of the three zones of the relay at the beginning of the first line
-typically extends up to
-', solution_md = '**Answer: (B) 80% of the first line, 50% of the second line and 20% of the third line.**
-
-### The idea, as a story
-Three watchmen for three streets that follow each other. Each looks after his own street, and also a bit of the next one, in case his colleague sleeps. But he must not come too early to another''s street.
-
-- **Zone 1:** acts **at once**. So it must be quite sure that the fault is in its own line. As every measurement has an error of some per cent, it stops at **80%**. Then it never trips for a fault behind the next station.
-- **Zone 2:** waits about 0.3 s. It covers the missing 20% of its own line and goes on to **50%** of the second. If the relay there works, it is faster.
-- **Zone 3:** waits about 0.6 to 1 s. It is only for help in need: the whole second line and about **20%** of the third.
-
-![Zone 1 at once up to 80%, zones 2 and 3 later and further](fig:sol-gate2000-q1-16)
-
-### This question
-80%, 50%, 20%. Option **(B)**.
-
-### Why not the others
-- **(A) 100% of the first line** is the main trap: why should 20% be left out? Because of the errors of CT, PT and relay. With 100% it might trip at once for a fault just behind the station, and two lines would be dead in place of one.
-- **(D) 50% of the first line** would leave half of the own line to the slow zone 2.
-- **(C) 20% of the second line**: too short to be sure that the end of the own line is covered.
-
-```remember
-**80, 50, 20** and the time grows: at once, 0.3 s, about 1 s. "80%" is asked again and again.
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2000-q1.16', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '1.16', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '100% of the first line, 50% of the second line and 20% of the third line', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '80% of the first line, 50% of the second line and 20% of the third line', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '80% of the first line, 20% of the second line and 10% of the third line', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '50% of first line, 50% of second line and 20% of the third line', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate2000-q1-16', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 215">
-<circle cx="40.0" cy="100.0" r="20.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
-<text x="40.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">G</text>
-<line x1="60.0" y1="100.0" x2="650.0" y2="100.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
-<rect x="142" y="92" width="16" height="16" stroke="currentColor" fill="white" stroke-width="1.6"/>
-<rect x="322" y="92" width="16" height="16" stroke="currentColor" fill="white" stroke-width="1.6"/>
-<rect x="502" y="92" width="16" height="16" stroke="currentColor" fill="white" stroke-width="1.6"/>
-<circle cx="240.0" cy="100.0" r="14.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
-<circle cx="256.0" cy="100.0" r="14.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
-<text x="248.0" y="70.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">transformer</text>
-<line x1="420.0" y1="70.0" x2="420.0" y2="130.0" stroke="currentColor" stroke-width="5"/>
-<text x="420.0" y="60.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">bus</text>
-<rect x="15" y="48" width="150" height="104" rx="10" stroke="#e5484d" fill="none" stroke-width="1.6" stroke-dasharray="6 4"/>
-<text x="90.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">generator zone</text>
-<rect x="135" y="56" width="210" height="88" rx="10" stroke="#2f6bff" fill="none" stroke-width="1.6" stroke-dasharray="6 4"/>
-<text x="240.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">transformer zone</text>
-<rect x="315" y="48" width="210" height="104" rx="10" stroke="#1f9d55" fill="none" stroke-width="1.6" stroke-dasharray="6 4"/>
-<text x="420.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">bus zone</text>
-<rect x="495" y="56" width="165" height="88" rx="10" stroke="#8e4ec6" fill="none" stroke-width="1.6" stroke-dasharray="6 4"/>
-<text x="577.5" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">line zone</text>
-<text x="340.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">zones overlap at every breaker (small squares), so no part is left unprotected</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2000-q1.20';
   IF qid IS NULL THEN
@@ -55856,6 +55553,8 @@ Unexcited, maximum: option **(D)**.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2008', '14')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps15-distance' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2008-q14: unknown topic ps15-distance'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2008-q14: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,

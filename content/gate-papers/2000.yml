@@ -206,30 +206,6 @@ questions:
       4. (iv) False: dc lines have corona too (smaller, but present).
 
       **Answer: (B) (i) and (iii).**
-  - n: "1.16"
-    marks: 1
-    type: MCQ
-    difficulty: 1
-    topic: ps15-distance
-    status: REVIEWED
-    stem: |
-      In a 3-step distance protection, the reach of the three zones of the relay at the beginning of the first line
-      typically extends up to
-    options:
-      - {label: A, md: '100% of the first line, 50% of the second line and 20% of the third line'}
-      - {label: B, md: '80% of the first line, 50% of the second line and 20% of the third line', correct: true}
-      - {label: C, md: '80% of the first line, 20% of the second line and 10% of the third line'}
-      - {label: D, md: '50% of first line, 50% of second line and 20% of the third line'}
-    solution: |
-      **Idea used:** usual zone settings.
-
-      1. Zone 1 (instant): about **80%** of the first line, kept short of the far bus so it never over-reaches.
-      2. Zone 2 (time delay): the rest of the first line plus about **50%** of the second line.
-      3. Zone 3 (back-up, longer delay): the second line plus about **20–25%** of the third line.
-
-      **Trap:** 100% for zone 1 (option A) would make it trip for faults just beyond the far bus because of measuring errors.
-
-      **Answer: (B).**
   - n: "1.20"
     marks: 1
     type: MCQ

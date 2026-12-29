@@ -596,29 +596,6 @@ questions:
       2. (The positive sequence voltage is the other way round: lowest at the fault.)
 
       **Answer: (B).**
-  - n: "1.39"
-    marks: 1
-    type: MCQ
-    difficulty: 1
-    topic: ps15-basics
-    status: REVIEWED
-    stem: |
-      If the fault current is 2000 A, the relay setting is 50% and CT ratio is 400/5, the plug setting multiplier will be
-    options:
-      - {label: A, md: '25'}
-      - {label: B, md: '15'}
-      - {label: C, md: '50'}
-      - {label: D, md: '10', correct: true}
-    solution: |
-      **Idea used:** PSM $= \dfrac{\text{relay current}}{\text{pick-up current}}$.
-
-      1. Relay current $= 2000 \times \dfrac{5}{400} = 25$ A.
-      2. Pick-up $= 50\%$ of 5 A $= 2.5$ A.
-      3. PSM $= 25/2.5 = 10$.
-
-      **Note:** our copy prints the CT ratio as "400.5" and the options with "A"; the ratio is 400/5 and PSM has no unit.
-
-      **Answer: (D).**
   - n: "1.40"
     marks: 1
     type: MCQ
