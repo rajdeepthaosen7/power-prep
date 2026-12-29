@@ -101,7 +101,8 @@ $$P_{R,max} = \frac{V^2}{|Z|} - \frac{V^2R}{|Z|^2}$$
 Set the slope with $|Z|$ to zero: $-\frac{1}{|Z|^2} + \frac{2R}{|Z|^3} = 0$, so $|Z| = 2R$. The impedance triangle with $|Z| = 2R$ is the 60° one, so $X = \sqrt{(2R)^2 - R^2} = \sqrt3R$.
 
 ```formula
-$$\text{Fixed } R,\ \text{equal voltages: the most power goes over when } |Z| = 2R,\ \text{that is } \fx{X = \sqrt3\,R}$$
+With $R$ fixed and equal voltages at both ends, the most power goes over when
+$$|Z| = 2R, \quad\text{that is}\quad \fx{X = \sqrt3\,R}$$
 ```
 
 Try it with $V = 1$, $R = 1$: $X = 1$ gives 0.207, $X = 1.73$ gives **0.25**, $X = 2$ gives 0.247. Real EHV lines have $X$ about ten times $R$, far above this best value, so for them cutting $X$ always helps. APSC has asked this result three times.
