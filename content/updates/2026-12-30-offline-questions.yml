@@ -1,0 +1,10 @@
+title: Save questions on your phone and solve them without internet
+lines:
+  - "Tap Save for offline once with internet. After that the page opens with no connection: tap an option, see at once if it is right, and read why."
+  - "It holds easy questions you got wrong or left blank, the easy electrical topics you have hardly tried, and General Studies, with the lessons."
+  - "Each phone or iPad keeps its own copy and its own answers. The next save sends those answers to the portal and brings your newest mistakes."
+links:
+  - page: /offline
+    label: Offline questions
+prs: [190]
+web_prs: [108]
