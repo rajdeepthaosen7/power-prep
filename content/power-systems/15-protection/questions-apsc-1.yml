@@ -131,31 +131,6 @@
     **Idea:** a plain earth fault relay is an overcurrent relay fed with the residual (earth) current. On a radial feeder it only needs to sense that this current is too large, not its direction, so it is non-directional **(B)**.
 
     **Note:** on ring mains and parallel feeders, directional earth fault relays are used; that is a special case.
-- key: jmapgcl-2023-60
-  topic: ps15-equipment
-  sources:
-  - code: JMAPGCL-2023
-    q: '60'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    Differential relays are used to protect the equipment against
-  options:
-  - label: A
-    md: internal fault
-    correct: true
-  - label: B
-    md: reverse current
-  - label: C
-    md: overvoltage
-  - label: D
-    md: overcurrent
-  solution: |
-    **Idea:** a differential relay compares the current going **into** the protected equipment with the current coming **out**. They differ only when current leaks out inside it, that is, for an **internal fault** **(A)**. For a through (external) fault the two are equal and the relay stays still.
 - key: jmapgcl-2023-61
   topic: ps15-basics
   sources:
@@ -244,6 +219,9 @@
     q: '79'
     marks: 1
     primary: true
+  - code: GATE-1996
+    q: '1.39'
+    marks: 1
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
@@ -347,32 +325,6 @@
     correct: true
   solution: |
     **Idea:** the Buchholz relay sits in the pipe to the conservator and collects gas. Slow faults (core heating, insulation breaking down) make gas that trips the alarm float; a falling oil level does the same; a heavy fault sends an oil surge that trips the second float. All three **(D)**.
-- key: jephe-2025-80
-  topic: ps15-basics
-  sources:
-  - code: JEPHE-2025
-    q: '80'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: OFFICIAL_KEY
-  stem: |
-    Differential relays are used to protect the equipment against
-  options:
-  - label: A
-    md: overcurrent
-  - label: B
-    md: reverse current
-  - label: C
-    md: internal faults
-    correct: true
-  - label: D
-    md: None of the above
-  solution: |
-    **Idea:** a differential relay compares the current entering and leaving the protected item. Overloads and outside faults pass straight through and balance out; only a fault inside the zone upsets the balance **(C)**.
-
 - key: uto-2025-35
   topic: ps15-distance
   sources:
@@ -380,6 +332,9 @@
     q: '35'
     marks: 1
     primary: true
+  - code: GATE-2000
+    q: '1.16'
+    marks: 1
   type: MCQ
   nature: THEORY
   difficulty: 1
@@ -402,16 +357,22 @@
     **Steps:** zone 1 about 80% of the first line; zone 2 the whole first line plus about 50% of the second; zone 3 also reaches about 20% into the third line **(B)**.
 
 - key: forest-2025-56
-  topic: ps15-basics
+  topic: ps15-equipment
   sources:
   - code: FOREST-2025
     q: '56'
     marks: 1
     primary: true
+  - code: JEPHE-2025
+    q: '80'
+    marks: 1
+  - code: JMAPGCL-2023
+    q: '60'
+    marks: 1
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     Differential relays are used to protect the equipment against
   options:
@@ -428,30 +389,3 @@
     **Idea:** a differential relay compares the currents entering and leaving the protected equipment. They are equal for load and through-faults.
 
     **Steps:** a difference appears only for a fault inside the zone, so it protects against internal faults **(A)**.
-- key: forest-2025-58
-  topic: ps15-equipment
-  sources:
-  - code: FOREST-2025
-    q: '58'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    A negative sequence relay is commonly used to protect
-  options:
-  - label: A
-    md: an alternator
-    correct: true
-  - label: B
-    md: a transformer
-  - label: C
-    md: a transmission line
-  - label: D
-    md: a bus bar
-  solution: |
-    **Idea:** unbalanced load makes negative-sequence current, whose field turns backwards at twice synchronous speed relative to the rotor and induces double-frequency currents in it.
-
-    **Steps:** these overheat the alternator's rotor, so a negative-sequence relay protects an alternator **(A)**.

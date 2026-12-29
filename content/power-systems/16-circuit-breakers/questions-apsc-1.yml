@@ -8,6 +8,9 @@
     q: '8'
     marks: 1
     primary: true
+  - code: UTO-2025
+    q: '46'
+    marks: 1
   type: MCQ
   nature: THEORY
   difficulty: 1
@@ -82,31 +85,6 @@
     **Steps:** breaker opens the current → isolator gives a visible break → earthing switch closes to drain any charge **(A)**.
 
     **Trap:** (D) earths the line while it is still connected through the closed isolator to the live bus side.
-- key: jmapgcl-2023-33
-  topic: ps16-types
-  sources:
-  - code: JMAPGCL-2023
-    q: '33'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    MCB is a device that provides definite protection to the wiring installation and sophisticated equipments against
-  options:
-  - label: A
-    md: overcurrent
-  - label: B
-    md: short circuit
-  - label: C
-    md: theft
-  - label: D
-    md: Both (A) and (B)
-    correct: true
-  solution: |
-    **Idea:** an MCB has a thermal (bimetal) trip for moderate overloads and a magnetic trip for short circuits. So it protects against both **(D)**.
 - key: jmapgcl-2023-54
   topic: ps16-arc
   sources:
@@ -134,34 +112,6 @@
     **Idea:** an arc's resistance rises when it is longer, thinner and cooler, with fewer ions. Splitting the arc into many short arcs (arc splitters) lengthens its total path and cools it, so its resistance rises **(C)**.
 
     **Trap:** (A), (B) and (D) all make the arc conduct **better**.
-- key: jmapgcl-2023-65
-  topic: ps16-types
-  sources:
-  - code: JMAPGCL-2023
-    q: '65'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    Which protective device will **not** operate due to overcurrent?
-  options:
-  - label: A
-    md: Fuse
-  - label: B
-    md: MCB
-  - label: C
-    md: MCCB
-  - label: D
-    md: ELCB
-    correct: true
-  solution: |
-    **Idea:** an ELCB (earth leakage circuit breaker) watches only the **leakage** current to earth, the difference between the current going out and the current coming back. A large overload with no leakage does not trip it **(D)**.
-
-    **Why not the others:** fuse, MCB and MCCB all act on overcurrent.
-
 - key: jmaegcl-2023-q65
   topic: ps16-types
   sources:
@@ -291,33 +241,6 @@
   solution: |
     **Idea:** silver does not oxidise, so its melting current stays the same over the years, and it has low resistivity so a thin element works. It is used in HRC fuses **(A)**. (Tin-lead alloy is the cheap choice for rewirable fuses.)
 
-- key: uto-2025-46
-  topic: ps16-types
-  sources:
-  - code: UTO-2025
-    q: '46'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: OFFICIAL_KEY
-  stem: |
-    The rating of fuse is always expressed in
-  options:
-  - label: A
-    md: volts
-  - label: B
-    md: amperes
-    correct: true
-  - label: C
-    md: ampere-volts
-  - label: D
-    md: ampere-hours
-  solution: |
-    **Idea:** a fuse melts when the current through it is too large, so its rating is the current it can carry continuously without melting.
-
-    **Steps:** amperes **(B)**.
 - key: uto-2025-47
   topic: ps16-types
   sources:
@@ -325,6 +248,9 @@
     q: '47'
     marks: 1
     primary: true
+  - code: JMAPGCL-2023
+    q: '33'
+    marks: 1
   type: MCQ
   nature: THEORY
   difficulty: 1
@@ -407,10 +333,13 @@
     q: '60'
     marks: 1
     primary: true
+  - code: AEGCL-2023
+    q: '40'
+    marks: 1.5
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     SF$_6$ gas has excellent heat transfer properties because of its
   options:
@@ -427,34 +356,6 @@
     **Idea:** heat is carried away by gas that moves easily (low viscosity) and carries much heat per unit volume (heavy molecules).
 
     **Steps:** both together give SF$_6$ its good heat transfer **(D)**. High dielectric strength is why it insulates well, not why it cools well.
-- key: forest-2025-62
-  topic: ps16-ratings
-  sources:
-  - code: FOREST-2025
-    q: '62'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: NUMERICAL
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    A 3-phase, 33 kV oil circuit breaker is rated 1200 A, 2000 MVA, 3 s. The symmetrical breaking current is
-  options:
-  - label: A
-    md: 120 A
-  - label: B
-    md: 3.6 kA
-  - label: C
-    md: 35 kA
-    correct: true
-  - label: D
-    md: 104.8 kA
-  solution: |
-    **Idea:** breaking capacity $= \sqrt3 \times V \times I_{break}$.
-
-    **Steps:** $I = \dfrac{2000 \times 10^6}{\sqrt3 \times 33 \times 10^3} = 35$ kA **(C)**.
-
 - key: eiped-2024-85
   topic: ps16-types
   sources:

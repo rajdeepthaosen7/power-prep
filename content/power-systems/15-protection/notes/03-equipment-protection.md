@@ -91,6 +91,33 @@ $\sqrt3\times1 = 1.732$ A
 :::remember **LL: I_f = √3·I₂.**
 ```
 
+**How much of the winding does an earth fault relay protect?** The voltage in a star winding grows evenly from the neutral (0) to the terminal ($V_{ph}$). So an earth fault close to the **terminal** has the full phase voltage behind it and drives a large current. A fault close to the **neutral** has only a small part of the voltage behind it. When the neutral is earthed through a resistance $R$, that small voltage drives so little current that the relay does not feel it. A piece of winding next to the neutral stays without protection.
+
+```formula
+A fault at a fraction $p$ of the winding, counted from the neutral, drives
+$$I_f = \frac{p\,V_{ph}}{R}$$
+The relay picks up at $I_{min}$ (primary amperes), so the **unprotected** part is $p = \dfrac{I_{min}R}{V_{ph}}$.
+```
+
+```example Unprotected part of an alternator winding
+An alternator of $\given{6.6\ \text{kV}}$ has its neutral earthed through $\given{6\ \Omega}$. The earth fault relay is set to $\given{0.5\ \text{A}}$ on CTs of $\given{1000/5}$. What percentage of the winding is protected?
+:::given 6.6 kV line voltage, $R = 6\ \Omega$, relay 0.5 A, CT 1000/5
+:::find protected percentage
+:::idea Near the neutral there is little voltage, so little current. Find the place where the current is just enough.
+:::step Pick-up on the primary side
+$0.5\times200 = 100$ A
+:::step Voltage needed to drive it through 6 Ω
+$100\times6 = 600$ V
+:::step Phase voltage
+$6600/\sqrt3 = 3810$ V
+:::step Unprotected part
+$600/3810 = 15.7\,\%$
+:::answer $\ans{100 - 15.7 = 84.3\,\%\ \text{protected}}$
+:::remember **Unprotected = I_min·R ÷ V_ph, counted from the neutral.** A larger R leaves more winding unprotected.
+```
+
+Engineers accept this gap because faults near the neutral are rare and weak.
+
 **Loss of excitation:** when the field fails, the internal emf collapses. The machine keeps turning, so it runs as an induction generator and draws large reactive power from the grid instead of supplying it. Drawing reactive power means the current now leads the terminal voltage, so $V/I$ moves into the **negative reactance** region of the R–X plane. An **offset mho relay** (a mho circle shifted down along the −X axis, usually by about $X'_d/2$) waits there. The offset keeps the circle away from the origin, so ordinary faults and swings near the origin do not enter it. This is the most common relay for loss of field.
 
 ![Loss of excitation: the seen impedance slides into the offset mho circle](fig:c-ps15-lof)

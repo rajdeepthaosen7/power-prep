@@ -31,37 +31,6 @@
     **Trap:** PTs give voltage only; they do not mark zone boundaries.
 
     **Also remember:** a fault in the overlap trips breakers of both zones.
-- key: jmapgcl-2023-63
-  topic: ps15-basics
-  sources:
-  - code: JMAPGCL-2023
-    q: '64'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    The torque produced in a shaded-pole structure induction-type relay is
-  options:
-  - label: A
-    md: proportional to the square of the current
-    correct: true
-  - label: B
-    md: proportional to the current
-  - label: C
-    md: inversely proportional to the current
-  - label: D
-    md: inversely proportional to the square of the current
-  solution: |
-    **Idea:** Both interacting fluxes come from the same coil current.
-
-    **Steps:** $T \propto \phi_1\phi_2\sin\alpha$, and each $\phi \propto I$, so **$T \propto I^2$**.
-
-    **Trap:** In an induction relay with separate voltage and current coils, $T \propto VI$.
-
-    **Also remember:** induction-disc relays are used as IDMT overcurrent relays.
 - key: gate-2000-1-14
   topic: ps15-basics
   sources:
@@ -100,6 +69,9 @@
     q: '15'
     marks: 1
     primary: true
+  - code: GATE-1995
+    q: '2.15'
+    marks: 1
   type: MCQ
   nature: THEORY
   difficulty: 1
@@ -199,6 +171,9 @@
     q: '84'
     marks: 1
     primary: false
+  - code: FOREST-2025
+    q: '58'
+    marks: 1
   type: MCQ
   nature: THEORY
   difficulty: 1

@@ -87,11 +87,13 @@ class JdbcStudyRepository implements StudyRepository {
 
     @Override
     public List<QuestionRow> readyExamQuestions(int chapterId) {
+        // easy to hard; the parts of a linked question stay side by side and in order, where its hardest part belongs
         return jdbc.sql("""
                 SELECT q.id, q.num, q.topic_id, q.content_key AS key, q.stem_md, q.answer_type, q.nature, q.difficulty, q.answer_status
-                FROM question q JOIN topic t ON t.id = q.topic_id
+                FROM question q JOIN topic t ON t.id = q.topic_id LEFT JOIN question_linked k ON k.question_id = q.id
                 WHERE t.chapter_id = :id AND q.status = 'READY' AND q.origin = 'PYQ'
-                ORDER BY t.sort_order, q.difficulty NULLS LAST, q.id""")
+                ORDER BY t.sort_order, max(q.difficulty) OVER (PARTITION BY q.topic_id, coalesce(k.set_key, 'q' || q.id)) NULLS LAST,
+                         min(q.id) OVER (PARTITION BY q.topic_id, coalesce(k.set_key, 'q' || q.id)), k.part, q.id""")
             .param("id", chapterId).query(Rows.of(QuestionRow.class)).list();
     }
 

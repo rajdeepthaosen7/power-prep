@@ -382,7 +382,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 1
-    topic: ps15-basics
+    topic: ps16-types
     status: REVIEWED
     stem: |
       Match the following.

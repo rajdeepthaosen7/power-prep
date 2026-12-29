@@ -271,20 +271,16 @@ sections:
     note: APSC 2023 asked hydro, thermal and load factors (5 questions); solar and wind appear only in ESE, so they are low priority.
   - text: AC and DC transmission concepts
     topics:
-    - hvdc-transmission-155
-    - transmission-line-transmission-configuration-228
-    - facts-voltage-source-converter-control-182
+    - ps17-hvdc
   - text: Models and performance of transmission lines and cables
     topics:
-    - transmission-line-inductance-134
-    - transmission-line-capacitance-256
-    - transmission-line-voltage-regulation-149
-    - transmission-line-losses-efficiency-154
-    - transmission-line-ferranti-effect-150
-    - transmission-line-sil-surge-impedance-148
-    - transmission-line-propagation-wavelength-108
-    - transmission-line-distortionless-line-260
-    - travelling-waves-cable-parameters-112
+    - ps5-inductance
+    - ps5-gmd
+    - ps6-line-models
+    - ps6-medium-line
+    - ps6-long-line
+    - ps6-sil-ferranti
+    - ps6-travelling-waves
     - ps3-construction
     - ps3-insulation-resistance
     - ps3-capacitance-stress
@@ -292,12 +288,10 @@ sections:
     - ps3-three-core
     - ps3-losses-rating
     - ps3-chapter-summary
-    - power-flow-between-two-buses-116
-    - power-transfer-capability-113
+    - ps7-power-flow
   - text: Series and shunt compensation
     topics:
-    - reactive-power-compensation-109
-    - voltage-control-shunt-reactor-110
+    - ps7-compensation
   - text: Electric field distribution and insulators
     topics:
     - ps2-conductors-supports
@@ -310,60 +304,52 @@ sections:
       are not named in the APSC text but are asked by ESE and by other APSC papers, so Chapter 2 covers them too.
   - text: Distribution systems
     topics:
-    - distribution-radial-system-losses-214
-    - distribution-fed-from-both-ends-253
-    - distribution-loss-minimization-reconfiguration-356
+    - ps4-systems
+    - ps4-design
   - text: Per-unit quantities
     topics:
-    - per-unit-system-153
+    - ps8-per-unit
   - text: Bus admittance matrix
     topics:
-    - bus-admittance-matrix-ybus-151
-    - bus-impedance-matrix-zbus-244
+    - ps9-ybus
   - text: Gauss-Seidel and Newton-Raphson load flow methods
     topics:
-    - load-flow-newton-raphson-74
-    - load-flow-bus-classification-76
-    - load-flow-dc-load-flow-248
-    - load-flow-bus-angles-183
-    - load-flow-fast-decoupled-273
+    - ps9-nr
   - text: Voltage and Frequency control
     topics:
-    - load-frequency-control-70
-    - voltage-control-shunt-reactor-110
+    - ps11-lfc
   - text: Power factor correction
     topics:
-    - reactive-power-compensation-109
+    - ps7-compensation
   - text: Symmetrical components
     topics:
-    - symmetrical-components-sequence-impedance-107
-    - neutral-grounding-73
+    - ps14-components
+    - ps14-sequence-impedances
+    - ps14-grounding
   - text: Symmetrical and unsymmetrical fault analysis
     topics:
-    - fault-analysis-symmetrical-fault-215
-    - fault-analysis-symmetrical-faults-289
-    - fault-analysis-symmetrical-sc-mva-318
-    - symmetrical-fault-fault-mva-235
-    - fault-analysis-zbus-symmetrical-fault-364
-    - fault-analysis-unsymmetrical-faults-311
-    - fault-analysis-unsymmetrical-slg-216
-    - fault-analysis-fault-location-from-phasors-274
+    - ps13-generator
+    - ps13-fault-mva
+    - ps13-zbus
+    - ps14-faults
   - text: Principles of over-current, differential, directional and distance protection
     topics:
-    - protection-relays-and-zones-69
-    - protection-transformer-differential-ct-currents-282
+    - ps15-basics
+    - ps15-distance
+    - ps15-equipment
   - text: Circuit breakers
     topics:
-    - circuit-breakers-ratings-sf6-115
+    - ps16-arc
+    - ps16-types
+    - ps16-ratings
   - text: System stability concepts, Equal area criterion
     topics:
-    - stability-equal-area-criterion-71
-    - stability-inertia-constant-h-75
-    - stability-transient-stability-111
-    - stability-swing-equation-242
+    - ps12-swing
+    - ps12-equal-area
+    - ps12-improvement
   - text: Economic Load Dispatch (with and without considering transmission losses)
     topics:
-    - economic-load-dispatch-114
+    - ps10-eld
 - code: '6'
   subject: control-systems
   text: Control Systems

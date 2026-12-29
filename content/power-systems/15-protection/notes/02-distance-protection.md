@@ -126,9 +126,47 @@ Zone 1 at the two ends overlap in the middle of the line, so the middle of every
 
 ![Zones of a mho distance relay on the R–X diagram](fig:c-ps15-mho)
 
+## Earth faults: what does the relay really read?
+
+A distance relay knows nothing about the line. It gets one voltage and one current, and it divides them. For a three-phase fault in front of it that gives $xZ_1$, the positive-sequence impedance up to the fault, just as we want.
+
+For an **earth fault** on phase $a$ this is no longer true. The current goes out on the wire and comes back through the **earth** and the tower tops, and that way back has its own, larger impedance. So $V_a$ also holds the drop on the way back. Chapter 14 gives it in sequence parts. With $I_a = I_1 + I_2 + I_0$ and $Z_2 = Z_1$ for a line:
+
+$$V_a = x(I_1Z_1 + I_2Z_1 + I_0Z_0) = xZ_1I_a + x(Z_0 - Z_1)I_0$$
+
+The plain reading $V_a/I_a$ is therefore **more** than $xZ_1$: the fault looks farther away than it is, and the relay **under-reaches**. The cure is to give the relay a little extra current, in proportion to $I_0$, so that the division comes out right:
+
+```formula
+$$\frac{V_a}{I_a + kI_0} = xZ_1, \qquad k = \frac{Z_0 - Z_1}{Z_1}$$
+This is called **residual (zero-sequence) compensation** of a ground distance relay.
+```
+
+```example What an earth fault looks like to the relay
+A line has $\given{Z_1 = j20\ \Omega}$ and $\given{Z_0 = j60\ \Omega}$. A solid earth fault on phase $a$ is at the middle of the line, and only this end feeds it, so $\given{I_1 = I_2 = I_0 = I_a/3}$. What does the relay read (a) plain, (b) with compensation?
+:::given $x = 0.5$, $Z_1 = j20$, $Z_0 = j60$, $I_0 = I_a/3$
+:::find both readings
+:::idea The way back through the earth adds its own drop. The extra current $kI_0$ cancels it.
+:::step True distance: $xZ_1$
+$0.5\times j20 = j10\ \Omega$
+:::step Extra drop per ampere of $I_a$: $x(Z_0 - Z_1)/3$
+$0.5\times j40/3 = j6.67\ \Omega$
+:::step (a) Plain reading $V_a/I_a$
+$j10 + j6.67 = j16.67\ \Omega$: looks like 83 % of the line
+:::step $k = (60 - 20)/20$
+$2$
+:::step (b) Divide by $I_a + 2I_a/3 = 1.667I_a$
+$j16.67/1.667 = j10\ \Omega$
+:::answer $\ans{\text{(a) } j16.67\ \Omega,\ \text{(b) } j10\ \Omega}$. Only the compensated relay finds the middle of the line.
+:::remember **Plain relay: always V/I, whatever that is. To get the distance for an earth fault, add $kI_0$.**
+```
+
 ## Pilot (carrier) protection
 
 For instant tripping over 100 % of the line, the two ends talk to each other via power line carrier, microwave or fibre. Example: **carrier current protection** (directional comparison). Each end decides "is the fault in front of me?". If both ends say yes, the fault must be on this line, and both trip at once. It is used on important EHV lines.
+
+There is a second way to use the same channel. **Phase comparison** sends only the *timing* of the current wave to the other end. If the current goes in at one end and out at the other, the two waves fit together: the line is healthy, or the fault is outside. If both ends feed current **into** the line, the waves are opposite: the fault is inside, trip.
+
+This has one great gift. In a power swing, current still goes in at one end and out at the other, however low the voltage falls. So phase comparison **stays quiet during a swing**, while mho relays, overcurrent relays and directional comparison can all be fooled: they use the voltage or the size of the current.
 
 ## How the exam asks it
 

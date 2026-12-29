@@ -2,8 +2,9 @@
 #   drop = the extra copy, now gone from content; keep = the copy that stays (it now lists both sources).
 # content/tools/build_merged.py turns this into R__content_zzzz_merged.sql, which runs after every other content file:
 #   it removes the dropped copy's sources and sets it RETIRED, so Study, Practice and the mocks show the question once.
-# move_history: true only where both copies have the same options and answer; then the dropped copy's Study answers,
-#   revision state and mistake note move to the kept copy. Test answers stay with the test they were given in.
+# move_history: true where both copies ask the same with the same right answer; then the dropped copy's Study answers,
+#   revision state and mistake note move to the kept copy, so one solved counts for the other. Where the options stand in another
+#   order, labels: {A: C} says what each letter is in the kept copy (null = that option is not there); unnamed letters stay. Test answers stay with the test they were given in.
 merged:
   # GATE paper files that repeated a question already written in a chapter (from an APSC paper or another GATE item)
   - {drop: gate2006-q37, keep: apgcl-2023-35}
@@ -40,3 +41,18 @@ merged:
   # Old rows left in the database after a General Studies question was renumbered (no longer in content)
   - {drop: aegcl-gs-2023-58, keep: aegcl-gs-2023-59, move_history: true}
   - {drop: apgcl-gs-2023-91, keep: apgcl-gs-2023-90}
+  # Power Systems, Protection and Circuit breakers (30 Dec 2026; owner, reading the chapter: "Many questions were repeating")
+  - {drop: jephe-2025-80, keep: forest-2025-56, move_history: true, labels: {A: D, C: A, D: null}}
+  - {drop: jmapgcl-2023-60, keep: forest-2025-56, move_history: true}
+  - {drop: gate1996-q1.39, keep: aephe-2024-79, move_history: true}
+  - {drop: gate2000-q1.16, keep: uto-2025-35, move_history: true, labels: {C: null, D: null}}
+  - {drop: gate1995-q2.15, keep: gate-2004-15, move_history: true, labels: {B: D, C: B, D: null}}
+  - {drop: forest-2025-58, keep: gate-2011-19, move_history: true}
+  - {drop: aegcl-2023-40, keep: forest-2025-60, move_history: true}
+  - {drop: jmapgcl-2023-33, keep: uto-2025-47, move_history: true, labels: {A: null, B: null, D: A}}
+  - {drop: uto-2025-46, keep: jmapgcl-2023-8, move_history: true}
+  - {drop: forest-2025-62, keep: gate-2010-18, move_history: true}
+  # The JM APGCL 2023 paper has these once (Q61, Q32, Q65); the crash course had written them again under the numbers of other questions
+  - {drop: jmapgcl-2023-63, keep: jmapgcl-2023-61, move_history: true}
+  - {drop: jmapgcl-2023-34, keep: jmapgcl-2023-32, move_history: true}
+  - {drop: jmapgcl-2023-65, keep: jmapgcl-2023-68, move_history: true}   # the kept copy was in a mock; it is Q65 of the paper

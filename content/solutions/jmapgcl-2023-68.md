@@ -24,4 +24,4 @@ The **ELCB** (Earth Leakage Circuit Breaker) was made for the second danger only
 Fuse, MCB, MCCB protect the **wire**. ELCB / RCCB protects the **person** (often 30 mA). That is why a house needs **both**: an ELCB alone will let the wires burn.
 ```
 
-**Asked before (APSC):** JM APGCL 2023 Q68.
+**Asked before (APSC):** JM APGCL 2023 Q65.

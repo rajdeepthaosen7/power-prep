@@ -61,6 +61,10 @@ def main():
     for k, slug in extra.items():
         out.append(f"UPDATE question SET topic_id = (SELECT t.id FROM topic t WHERE t.slug = {q(slug)} AND t.subject_id = question.subject_id), "
                    f"updated_at = now() WHERE content_key = {q(k)} AND EXISTS (SELECT 1 FROM topic t WHERE t.slug = {q(slug)} AND t.subject_id = question.subject_id);")
+    # an old topic that lost its last question through a retag above (or in a gate-papers file) leaves its chapter, as in build_sql.py
+    out.append("UPDATE topic t SET chapter_id = NULL, updated_at = now() WHERE t.chapter_id IS NOT NULL "
+               "AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) "
+               "AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id);")
     # runs on every deploy (after the subject and gate-paper files), so the retags are never undone
     out.insert(1, "-- run marker: ${flyway:timestamp}")
     path = os.path.join(ROOT, "src", "main", "resources", "db", "migration", "R__content_zzz_crash.sql")

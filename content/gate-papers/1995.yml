@@ -519,27 +519,6 @@ questions:
       2. $R = 5000$ Ω.
 
       **Answer: 5000 Ω.**
-  - n: "2.15"
-    marks: 1
-    type: MCQ
-    difficulty: 1
-    topic: ps15-distance
-    status: REVIEWED
-    stem: |
-      The distance relay with inherent directional property is known as ______ relay. (The paper gave no options; these
-      four are ours.)
-    options:
-      - {label: A, md: 'impedance'}
-      - {label: B, md: 'reactance'}
-      - {label: C, md: 'mho (admittance)', correct: true}
-      - {label: D, md: 'over current'}
-    solution: |
-      **Idea used:** on the R-X diagram, the mho characteristic is a circle **through the origin**.
-
-      1. So it trips only for faults in the forward direction: it is directional by itself.
-      2. A plain impedance relay (circle centred on the origin) needs a separate directional unit.
-
-      **Answer: (C).**
   - n: "2.16"
     marks: 1
     type: NAT

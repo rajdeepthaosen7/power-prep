@@ -358,3 +358,59 @@
     **Steps:**
     1. $C_1 = 100 \times \dfrac{300}{100} = 300\ \mu$F.
     2. $\tan\delta = 2\pi \times 50 \times 0.5 \times 10^{-6} \times 300 = 0.0471$, so $\delta = 2.7°$ **(C)**.
+
+- key: jmapgcl-2023-q34
+  topic: me2-dc-bridges
+  sources:
+  - code: JMAPGCL-2023
+    q: '34'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A Wheatstone bridge has got three resistances taken in clockwise direction as 150 ohm, 200 ohm and 200 ohm. The value of fourth resistance in null balance would be
+  options:
+  - label: A
+    md: 200 ohm
+  - label: B
+    md: 150 ohm
+    correct: true
+  - label: C
+    md: 400 ohm
+  - label: D
+    md: 700 ohm
+  solution: |
+    **Idea:** at balance the products of **opposite** arms are equal.
+
+    **Steps:** going round the bridge, the 1st arm faces the 3rd and the 2nd faces the 4th. $150\times200 = 200\times R_4$, so $R_4 = 150$ Ω **(B)**.
+
+- key: jmapgcl-2023-q68
+  topic: me2-ac-bridges
+  sources:
+  - code: JMAPGCL-2023
+    q: '68'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following AC bridges is preferred for measurement of inductance having high Q-factor?
+  options:
+  - label: A
+    md: Hay's Bridge
+    correct: true
+  - label: B
+    md: Maxwell Bridge
+  - label: C
+    md: De Sauty Bridge
+  - label: D
+    md: Wien's Bridge
+  solution: |
+    **Idea:** Maxwell's bridge would need a very large resistor for a high-Q coil. Hay put that resistor in series with the capacitor, so a small one is enough.
+
+    **Steps:** high Q → **Hay's bridge (A)**; medium Q → Maxwell; De Sauty compares capacitors; Wien measures frequency.
