@@ -82,6 +82,7 @@ questions:
       **Answer: (A) less than 0.4.**
   - n: "1.10"
     marks: 1
+    also: [{code: EIPED-2024, q: "95", marks: 1}]
     type: MCQ
     difficulty: 1
     topic: ps7-compensation

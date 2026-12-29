@@ -658,7 +658,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
-    topic: ps7-power-flow
+    topic: ps7-compensation
     status: REVIEWED
     stem: |
       A 3-phase, 11 kV generator feeds a constant power unity power factor load of 100 MW through a 3-phase transmission
@@ -682,7 +682,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 3
-    topic: ps9-ybus
+    topic: ps13-zbus
     status: REVIEWED
     stem: |
       The bus impedance matrix of a 4-bus power system has (among others) $Z_{22} = j0.3408$, $Z_{23} = j0.2586$ Ω. A branch

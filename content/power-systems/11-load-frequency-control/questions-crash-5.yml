@@ -7,6 +7,9 @@
     q: '79'
     marks: 1.5
     primary: true
+  - code: EIPED-2024
+    q: '93'
+    marks: 1
   type: MCQ
   nature: THEORY
   difficulty: 1

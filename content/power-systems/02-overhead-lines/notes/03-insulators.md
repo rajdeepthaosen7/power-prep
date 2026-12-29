@@ -25,6 +25,19 @@ So the insulator is shaped so that the air path breaks down long before the soli
 $$\text{Safety factor} = \frac{\text{puncture strength}}{\text{flashover voltage}} \qquad (\approx 10 \text{ for pin insulators})$$
 ```
 
+### Which surge decides the insulation: lightning or switching?
+
+The insulation must stand two kinds of surge, and they grow in different ways.
+
+- A **lightning** surge comes from outside. Its size depends on the current of the stroke and on the earthing of the tower. The cloud does not know whether it hits a 132 kV line or a 765 kV line, so this surge does **not** grow with the line voltage.
+- A **switching** surge is made by the system itself, when a breaker opens or closes a long line. It is about 2.5 to 3 times the peak phase voltage, so it **grows with the line voltage**.
+
+Put numbers on the second one, with 2.5 times: a 132 kV line has a peak phase voltage of 108 kV and a surge of about 270 kV. A 765 kV line has 625 kV and a surge of about 1,560 kV. So up to about 220 kV lightning is the harder test. At **EHV (400 kV and above)** the switching surge takes over.
+
+```remember
+Insulation of an EHV line (400 kV and above) is decided by **switching over-voltages**; at lower voltages by **lightning**.
+```
+
 ```example Safety factor of a pin insulator
 :::given
 A pin insulator flashes over at 80 kV. Its body punctures at 800 kV.

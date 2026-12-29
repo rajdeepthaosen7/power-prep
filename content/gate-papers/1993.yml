@@ -280,7 +280,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 1
-    topic: ps9-nr
+    topic: ps9-ybus
     status: REVIEWED
     stem: |
       In load flow analysis, the load connected at a bus is represented as

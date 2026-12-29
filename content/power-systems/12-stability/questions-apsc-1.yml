@@ -26,33 +26,6 @@
 
     **Also remember:** it applies to one machine against an infinite bus (or two machines), with the resistance and damping ignored.
 
-- key: aephe-2024-82
-  topic: ps12-improvement
-  sources:
-  - code: AEPHE-2024
-    q: '82'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    The transient stability of a power system can be effectively improved by
-  options:
-  - label: A
-    md: excitation improvement
-  - label: B
-    md: phase-shifting transformer
-  - label: C
-    md: single-pole switching of circuit breakers
-    correct: true
-  - label: D
-    md: increasing the turbine valve opening
-  solution: |
-    **Idea:** most faults are single line to ground. Single-pole switching opens only the faulted phase, so the healthy two phases keep carrying power during the dead time. More power gets through, so less accelerating area builds up **(C)**.
-
-    **Trap:** opening the turbine valve wider (D) adds mechanical power and makes the rotor speed up more after a fault; fast valving *closes* it.
 - key: aephe-2024-87
   topic: ps12-swing
   sources:

@@ -64,7 +64,7 @@ chapters:
     name: Distribution systems
     sort: 4
     description: Radial and ring mains, distributors fed at one or both ends, losses in distribution.
-    legacy_topics: [distribution-radial-system-losses-214, distribution-fed-from-both-ends-253, distribution-loss-minimization-reconfiguration-356]
+    retire_legacy_topics: [distribution-radial-system-losses-214, distribution-fed-from-both-ends-253, distribution-loss-minimization-reconfiguration-356]
 
   - slug: line-parameters
     dir: 05-line-parameters
@@ -74,7 +74,7 @@ chapters:
     name: Line parameters (R, L and C)
     sort: 5
     description: Resistance, inductance and capacitance of lines; GMD and GMR; transposition and bundled conductors.
-    legacy_topics: [transmission-line-inductance-134, transmission-line-capacitance-256]
+    retire_legacy_topics: [transmission-line-inductance-134, transmission-line-capacitance-256]
 
   - slug: line-performance
 
@@ -88,7 +88,7 @@ chapters:
     name: Performance of transmission lines
     sort: 6
     description: Short, medium and long lines, ABCD constants, regulation and efficiency, Ferranti effect, SIL, travelling waves.
-    legacy_topics: [transmission-line-voltage-regulation-149, transmission-line-losses-efficiency-154, transmission-line-ferranti-effect-150,
+    retire_legacy_topics: [transmission-line-voltage-regulation-149, transmission-line-losses-efficiency-154, transmission-line-ferranti-effect-150,
                     transmission-line-sil-surge-impedance-148, transmission-line-propagation-wavelength-108,
                     transmission-line-distortionless-line-260, travelling-waves-cable-parameters-112,
                     transmission-line-transmission-configuration-228]
@@ -101,7 +101,7 @@ chapters:
     name: Power flow, compensation and power factor correction
     sort: 7
     description: Power transfer between two buses, maximum power, voltage control, series and shunt compensation, power factor correction.
-    legacy_topics: [power-flow-between-two-buses-116, power-transfer-capability-113, reactive-power-compensation-109, voltage-control-shunt-reactor-110]
+    retire_legacy_topics: [power-flow-between-two-buses-116, power-transfer-capability-113, reactive-power-compensation-109, voltage-control-shunt-reactor-110]
 
   - slug: per-unit
     dir: 08-per-unit
@@ -110,7 +110,7 @@ chapters:
     name: Per-unit system
     sort: 8
     description: Base values, change of base, per-unit impedance of transformers and machines.
-    legacy_topics: [per-unit-system-153]
+    retire_legacy_topics: [per-unit-system-153]
 
   - slug: load-flow
     dir: 09-load-flow
@@ -120,7 +120,7 @@ chapters:
     name: Bus matrices and load flow
     sort: 9
     description: Ybus and Zbus, bus types, Gauss-Seidel, Newton-Raphson, fast decoupled and DC load flow.
-    legacy_topics: [bus-admittance-matrix-ybus-151, bus-impedance-matrix-zbus-244, load-flow-newton-raphson-74, load-flow-bus-classification-76,
+    retire_legacy_topics: [bus-admittance-matrix-ybus-151, bus-impedance-matrix-zbus-244, load-flow-newton-raphson-74, load-flow-bus-classification-76,
                     load-flow-dc-load-flow-248, load-flow-bus-angles-183, load-flow-fast-decoupled-273]
 
   - slug: economic-dispatch
@@ -130,7 +130,7 @@ chapters:
     name: Economic load dispatch
     sort: 10
     description: Incremental cost, equal incremental cost rule, generator limits, transmission losses and penalty factors.
-    legacy_topics: [economic-load-dispatch-114]
+    retire_legacy_topics: [economic-load-dispatch-114]
 
   - slug: load-frequency-control
     dir: 11-load-frequency-control
@@ -139,7 +139,7 @@ chapters:
     name: Load frequency control
     sort: 11
     description: Governor droop, load sharing between generators, single and two area systems.
-    legacy_topics: [load-frequency-control-70]
+    retire_legacy_topics: [load-frequency-control-70]
 
   - slug: stability
     dir: 12-stability
@@ -150,7 +150,7 @@ chapters:
     name: Power system stability
     sort: 12
     description: Inertia constant, swing equation, steady-state and transient stability, equal area criterion.
-    legacy_topics: [stability-equal-area-criterion-71, stability-inertia-constant-h-75, stability-transient-stability-111, stability-swing-equation-242]
+    retire_legacy_topics: [stability-equal-area-criterion-71, stability-inertia-constant-h-75, stability-transient-stability-111, stability-swing-equation-242]
 
   - slug: symmetrical-faults
     dir: 13-symmetrical-faults
@@ -161,7 +161,7 @@ chapters:
     name: Symmetrical faults
     sort: 13
     description: Three-phase faults, fault MVA, current-limiting reactors, Zbus method.
-    legacy_topics: [fault-analysis-symmetrical-sc-mva-318, symmetrical-fault-fault-mva-235, fault-analysis-symmetrical-faults-289,
+    retire_legacy_topics: [fault-analysis-symmetrical-sc-mva-318, symmetrical-fault-fault-mva-235, fault-analysis-symmetrical-faults-289,
                     fault-analysis-symmetrical-fault-215, fault-analysis-zbus-symmetrical-fault-364]
 
   - slug: unsymmetrical-faults
@@ -174,7 +174,7 @@ chapters:
     name: Symmetrical components, unsymmetrical faults and neutral grounding
     sort: 14
     description: Sequence components and impedances, LG, LL and LLG faults; earthing of the neutral.
-    legacy_topics: [neutral-grounding-73, symmetrical-components-sequence-impedance-107, fault-analysis-unsymmetrical-faults-311,
+    retire_legacy_topics: [neutral-grounding-73, symmetrical-components-sequence-impedance-107, fault-analysis-unsymmetrical-faults-311,
                     fault-analysis-unsymmetrical-slg-216, fault-analysis-fault-location-from-phasors-274]
 
   - slug: protection
@@ -206,7 +206,7 @@ chapters:
     name: HVDC and FACTS
     sort: 17
     description: HVDC links and their converters, advantages over AC; FACTS devices.
-    legacy_topics: [hvdc-transmission-155, facts-voltage-source-converter-control-182]
+    retire_legacy_topics: [hvdc-transmission-155, facts-voltage-source-converter-control-182]
 
 # one-off re-tagging of questions not yet written
 fixes:

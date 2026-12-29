@@ -99,40 +99,9 @@
     **Also remember:** feeder → current; distributor → voltage drop.
 
     **Asked before (APSC):** JM APGCL 2023 Q19 (feeder is designed mainly from current-carrying capacity)
-- key: jmapgcl-2023-48
-  topic: ps4-design
-  sources:
-  - code: JMAPGCL-2023
-    q: '48'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    Distribution transformers have core losses
-  options:
-  - label: A
-    md: more than copper losses
-  - label: B
-    md: less than copper losses
-    correct: true
-  - label: C
-    md: equal to copper losses
-  - label: D
-    md: equal to 5 times copper losses
-  solution: |
-    **Idea:** A distribution transformer stays energised 24 h but is fully loaded only for a few hours.
-
-    **Steps:** To keep **all-day efficiency** high, it is designed with small core (iron) loss → core loss **less than** full-load copper loss (maximum efficiency at about half load).
-
-    **Trap:** Power transformers (always heavily loaded) are designed for max efficiency near full load.
-
-    **Also remember:** max efficiency when copper loss = core loss.
 # Task #72 (Dec 2026): figure questions skipped earlier, now written.
 - key: gate-2024-19
-  topic: ps4-systems
+  topic: ps4-design
   sources:
   - code: GATE-2024
     q: '19'

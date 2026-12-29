@@ -1,0 +1,10 @@
+title: "Power Systems: the other 15 chapters cleaned the same way"
+lines:
+  - 13 more extra copies are gone. The question stays once, with every exam and year on it, and your answers to a copy count for it.
+  - 16 questions moved to the topic that teaches them, and the leftover pages without a lesson are gone.
+  - "New in the notes: why X = √3 R carries the most power, which surge decides the insulation of a line, and how Zbus changes when a reactor is joined."
+links:
+  - lesson: power-systems/power-flow-compensation/ps7-power-flow
+  - lesson: power-systems/symmetrical-faults/ps13-zbus
+  - lesson: power-systems/overhead-lines-insulators/ps2-insulators
+prs: [192]

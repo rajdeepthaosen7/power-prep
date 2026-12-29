@@ -212,35 +212,6 @@
     md: nuclear fission
   solution: |
     **Idea:** a solar (PV) cell is a p-n junction; light knocks electrons free and the junction field drives them round the circuit. This is the photovoltaic form of the photoelectric effect **(B)**.
-- key: jmaegcl-2023-74
-  topic: ps1-load-curves-factors
-  sources:
-  - code: JMAEGCL-2023
-    q: '74'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    In order to reduce the cost of generation of electrical energy, the values of diversity factor (DF) and load factor (LF) should be
-  options:
-  - label: A
-    md: both DF and LF high
-    correct: true
-  - label: B
-    md: LF low and DF high
-  - label: C
-    md: LF high and DF low
-  - label: D
-    md: both DF and LF low
-  solution: |
-    **Idea:**
-    - High diversity factor: the consumers peak at different times, so less plant capacity is needed.
-    - High load factor: the plant runs close to its capacity most of the time, so the fixed cost is spread over more units.
-
-    Both high **(A)**.
 - key: jmaegcl-2023-77
   topic: ps1-power-system-structure
   sources:
@@ -616,3 +587,30 @@
     **Idea:** solar cells are made from very pure silicon grown as crystals (single-crystal or multi-crystal wafers). This high-purity crystalline material is what the industry calls solar-grade silicon.
 
     **Steps:** crystalline silicon **(B)**. It makes up most of the solar panels sold today.
+- key: jmapgcl-2023-q44
+  topic: ps1-thermal-plants
+  sources:
+  - code: JMAPGCL-2023
+    q: '44'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Air pollution due to smoke around a thermal power station can be reduced by installing
+  options:
+  - label: A
+    md: induced draft fan
+  - label: B
+    md: superheater
+  - label: C
+    md: economizer
+  - label: D
+    md: electrostatic precipitator
+    correct: true
+  solution: |
+    **Idea:** the smoke carries fine ash. An electrostatic precipitator charges the ash particles and pulls them on to plates.
+
+    **Steps:** it cleans the flue gas before the chimney **(D)**. The superheater and economiser save heat; the induced draft fan only pulls the gas out.

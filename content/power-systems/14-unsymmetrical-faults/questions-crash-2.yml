@@ -170,6 +170,9 @@
     q: '22'
     marks: 1
     primary: true
+  - code: FOREST-2025
+    q: '59'
+    marks: 1
   type: MCQ
   nature: THEORY
   difficulty: 1

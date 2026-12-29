@@ -259,7 +259,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 1
-    topic: load-flow-newton-raphson-74
+    topic: ps9-nr
     stem: |
       In a 100 bus power system, there are 10 generators. In a particular iteration of Newton Raphson load flow technique (in polar
       coordinates), two of the PV buses are converted to PQ type. In this iteration,
@@ -286,7 +286,7 @@ questions:
     type: NAT
     nat: {min: 0.83, max: 0.85}
     difficulty: 2
-    topic: fault-analysis-symmetrical-faults-289
+    topic: ps13-fault-mva
     stem: |
       The magnitude of three-phase fault currents at buses A and B of a power system are 10 pu and 8 pu, respectively. Neglect all
       resistances in the system and consider the pre-fault system to be unloaded. The pre-fault voltage at all buses in the system is
@@ -315,7 +315,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 2
-    topic: reactive-power-compensation-109
+    topic: ps7-compensation
     stem: |
       Consider a system consisting of a synchronous generator working at a lagging power factor, a synchronous motor working at an
       overexcited condition and a directly grid-connected induction generator. Consider capacitive VAr to be a source and inductive VAr
@@ -690,7 +690,7 @@ questions:
     type: NAT
     nat: {min: 47, max: 49}
     difficulty: 3
-    topic: reactive-power-compensation-109
+    topic: ps7-compensation
     stem: |
       A three-phase cable is supplying 800 kW and 600 kVAr to an inductive load. It is intended to supply an additional resistive load of
       100 kW through the same cable without increasing the heat dissipation in the cable, by providing a three-phase bank of capacitors
@@ -728,7 +728,7 @@ questions:
     type: NAT
     nat: {min: 1.05, max: 1.15}
     difficulty: 3
-    topic: symmetrical-components-sequence-impedance-107
+    topic: ps14-grounding
     stem: |
       A 30 MVA, 3-phase, 50 Hz, 13.8 kV, star-connected synchronous generator has positive, negative and zero sequence reactances, 15%,
       15% and 5% respectively. A reactance ($X_n$) is connected between the neutral of the generator and ground. A double line to ground
@@ -914,7 +914,7 @@ questions:
     type: NAT
     nat: {min: 1.41, max: 1.47}
     difficulty: 3
-    topic: transmission-line-inductance-134
+    topic: ps5-inductance
     stem: |
       A single-phase transmission line has two conductors each of 10 mm radius. These are fixed at a center-to-center distance of 1 m in a
       horizontal plane. This is now converted to a three-phase transmission line by introducing a third conductor of the same radius.

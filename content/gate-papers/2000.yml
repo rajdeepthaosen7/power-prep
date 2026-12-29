@@ -578,7 +578,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
-    topic: ps14-faults
+    topic: ps14-grounding
     status: REVIEWED
     stem: |
       The severity of line-to-ground and three phase faults at the terminals of an unloaded synchronous generator is to be

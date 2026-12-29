@@ -137,6 +137,9 @@
     q: '40'
     marks: 1.5
     primary: true
+  - code: AEPHE-2024
+    q: '82'
+    marks: 1
   type: MCQ
   nature: THEORY
   difficulty: 1

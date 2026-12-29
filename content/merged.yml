@@ -56,3 +56,18 @@ merged:
   - {drop: jmapgcl-2023-63, keep: jmapgcl-2023-61, move_history: true}
   - {drop: jmapgcl-2023-34, keep: jmapgcl-2023-32, move_history: true}
   - {drop: jmapgcl-2023-65, keep: jmapgcl-2023-68, move_history: true}   # the kept copy was in a mock; it is Q65 of the paper
+  # Power Systems, all other chapters (30 Dec 2026)
+  - {drop: jmaegcl-2023-74, keep: gate-1995-lf-df, move_history: true, labels: {A: D, D: A}}
+  - {drop: forest-2025-44, keep: gate-2000-2-16, move_history: true, labels: {A: B, B: A, C: D, D: C}}
+  - {drop: apgcl-2023-39, keep: eiped-2024-84, move_history: true}
+  - {drop: eiped-2024-95, keep: gate1998-q1.10, move_history: true}
+  - {drop: forest-2025-50, keep: eiped-2024-61, move_history: true, labels: {B: null}}
+  - {drop: jephe-2025-66, keep: eiped-2024-61, move_history: true}
+  - {drop: gate1992-q2.11, keep: forest-2025-48, move_history: true, labels: {B: null, D: null}}
+  - {drop: eiped-2024-93, keep: apdcl-2023-79, move_history: true}
+  - {drop: aephe-2024-82, keep: apgcl-2023-40, move_history: true}
+  - {drop: forest-2025-59, keep: gate-2012-22, move_history: true, labels: {B: C, C: B}}
+  - {drop: gate2005-q20, keep: uto-2025-38, move_history: true}
+  # The JM APGCL 2023 paper has these once (Q45, Q42); the crash course had written them again under the numbers of other questions
+  - {drop: jmapgcl-2023-48, keep: jmapgcl-2023-45, move_history: true, labels: {A: null, D: null}}
+  - {drop: jmapgcl-2023-44, keep: jmapgcl-2023-42, move_history: true}

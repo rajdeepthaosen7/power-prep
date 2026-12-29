@@ -481,7 +481,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
-    topic: ps8-per-unit
+    topic: ps13-fault-mva
     status: UNVERIFIED
     stem: |
       **Statement for Linked Answer Questions 52 and 53:** Two generator units G1 and G2 are connected by 15 kV line with a bus at the mid-point as shown below.

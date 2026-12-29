@@ -855,7 +855,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 1
-    topic: ps6-line-models
+    topic: ps6-medium-line
     status: REVIEWED
     stem: |
       The A, B, C, D constants of a 220 kV line are: $A = D = 0.94\angle1°$, $B = 130\angle73°$, $C = 0.001\angle90°$. If the

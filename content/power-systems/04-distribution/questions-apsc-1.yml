@@ -190,3 +190,30 @@
     **Idea:** the Indian Electricity Rules (Rule 54) limit how far the supply voltage may move from the declared voltage.
 
     **Steps:** for low voltage the limit is $\pm 6\%$ **(B)**. (High voltage: $+6\%$ to $-9\%$; extra high voltage: $\pm 12.5\%$.)
+- key: jmapgcl-2023-q48
+  topic: ps4-design
+  sources:
+  - code: JMAPGCL-2023
+    q: '48'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The main consideration in designing distributors is
+  options:
+  - label: A
+    md: transmission voltage
+  - label: B
+    md: resistance
+  - label: C
+    md: voltage drop
+    correct: true
+  - label: D
+    md: current carrying capacity
+  solution: |
+    **Idea:** consumers are joined all along a distributor, and nobody can correct the voltage at each house.
+
+    **Steps:** the last house must still get a voltage within about 6 % of the declared one, so **voltage drop** decides the size **(C)**. Current carrying capacity decides a **feeder**.

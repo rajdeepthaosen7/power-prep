@@ -34,6 +34,9 @@
     q: '38'
     marks: 1
     primary: true
+  - code: GATE-2005
+    q: '20'
+    marks: 1
   type: MCQ
   nature: THEORY
   difficulty: 1
