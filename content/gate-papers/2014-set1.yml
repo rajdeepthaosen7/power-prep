@@ -202,7 +202,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
-    topic: ps4-systems
+    topic: ps4-design
     stem: |
       A distribution feeder of 1 km length having resistance, but negligible reactance, is fed from both the ends by 400 V, 50 Hz balanced sources. Both voltage sources $S_1$ and $S_2$ are in phase. The feeder supplies concentrated loads of unity power factor as
       shown in the figure.

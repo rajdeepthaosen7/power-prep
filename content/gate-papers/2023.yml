@@ -6,6 +6,7 @@
 paper: {source: GATE-2023, q_prefix: "", key_prefix: gate2023, title: "GATE EE 2023"}
 questions:
   - n: 33
+    topic: ps7-power-flow
     marks: 1
     type: NAT
     status: UNVERIFIED

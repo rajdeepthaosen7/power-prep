@@ -64,37 +64,6 @@
     **Also remember:** break-even distance ≈ 500–800 km overhead, 30–50 km cable.
 
     **Asked before (APSC):** UTO 2025 Q34 (HVDC is mainly used for bulk power over long distances)
-- key: jmapgcl-2023-44
-  topic: ps17-hvdc
-  sources:
-  - code: JMAPGCL-2023
-    q: '44'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    In an HVDC system
-  options:
-  - label: A
-    md: both generation and distribution are DC
-  - label: B
-    md: generation is AC and distribution is DC
-  - label: C
-    md: generation is DC and distribution is AC
-  - label: D
-    md: both generation and distribution are AC
-    correct: true
-  solution: |
-    **Idea:** Only the **transmission** link is DC.
-
-    **Steps:** AC generation → rectifier → DC line → inverter → AC distribution: **both AC**.
-
-    **Trap:** Thinking HVDC means a DC system end to end.
-
-    **Also remember:** HVDC also connects two AC grids of different frequency (back-to-back link).
 # Task #72 (Dec 2026): figure questions skipped earlier, now written.
 - key: gate-2007-5
   topic: ps17-hvdc

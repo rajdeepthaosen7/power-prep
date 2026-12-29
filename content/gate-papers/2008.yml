@@ -683,7 +683,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
-    topic: ps10-eld
+    topic: ps4-design
     status: UNVERIFIED
     stem: |
       Single line diagram of a 4-bus single source distribution system is shown below. Branches $e_1$, $e_2$, $e_3$ and $e_4$ have equal

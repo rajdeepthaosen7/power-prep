@@ -320,28 +320,6 @@ questions:
       question uses.
 
       **Answer: about 15.28 N m.**
-  - n: "2.11"
-    marks: 1
-    type: MCQ
-    difficulty: 1
-    topic: load-flow-bus-classification-76
-    status: REVIEWED
-    stem: |
-      In load flow studies of a power system, the quantities specified at a voltage-controlled bus are ______ and ______
-      (The paper gave no options; these four are ours.)
-    options:
-      - {label: A, md: 'real power $P$ and reactive power $Q$'}
-      - {label: B, md: 'voltage magnitude $|V|$ and phase angle $\delta$'}
-      - {label: C, md: 'real power $P$ and voltage magnitude $|V|$', correct: true}
-      - {label: D, md: 'reactive power $Q$ and phase angle $\delta$'}
-    solution: |
-      **Idea used:** each bus has four quantities ($P$, $Q$, $|V|$, $\delta$); two are given and two are found.
-
-      1. A voltage-controlled (PV, generator) bus: the turbine sets $P$ and the exciter holds $|V|$. $Q$ and $\delta$ are found.
-      2. A load (PQ) bus has $P$ and $Q$ given (option A).
-      3. The slack bus has $|V|$ and $\delta$ given (option B).
-
-      **Answer: (C).**
   - n: "3.2"
     marks: 1
     type: MCQ

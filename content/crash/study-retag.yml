@@ -19,7 +19,7 @@ gate2016-s1-q33: ct3-routh
 gate2016-s2-q39: ct3-routh
 gate2016-s1-q39: ec5-first-order
 gate2016-s2-q37: ec5-first-order
-gate2016-s1-q41: ps14-faults
+gate2016-s1-q41: ps14-grounding
 gate2016-s2-q53: ps14-faults
 gate2016-s1-q16: em7-speed-control
 gate2016-s2-q43: em7-starting
@@ -48,7 +48,7 @@ gate2016-s1-q51: ps5-inductance
 gate2016-s2-q12: ec8-power
 gate2016-s2-q36: ec11-balanced
 gate2016-s1-q48: em8-regulation
-gate2016-s2-q38: ps7-power-flow
+gate2016-s2-q38: ps12-equal-area
 gate2016-s1-q21: ps7-compensation
 gate2016-s1-q40: ps7-compensation
 gate2016-s2-q41: ps7-compensation

@@ -1283,64 +1283,6 @@ First $K$ from the run at 20 A. The torque then goes simply with the current.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '7.64', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate1992-q2.11';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-1992', '2.11')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'load-flow-bus-classification-76' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1992-q2.11: unknown topic load-flow-bus-classification-76'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1992-q2.11: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'In load flow studies of a power system, the quantities specified at a voltage-controlled bus are and (The paper gave no options; these four are ours.)', 'In load flow studies of a power system, the quantities specified at a voltage-controlled bus are ______ and ______
-(The paper gave no options; these four are ours.)
-', '**Answer: (C) real power $P$ and voltage magnitude $|V|$.**
-
-### The idea
-At a generator the turbine sets P and the exciter holds the voltage. Q and the angle come out by themselves.
-
-### This question
-Option **(C)**.
-
-### Why not the others
-- **(A)** a load bus. **(B)** the slack bus. The traps.
-- **(D)** no such bus.
-
-```remember
-**Every bus: 4 quantities, 2 given, 2 sought.** (The options are ours.)
-```
-', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1992-q2.11', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In load flow studies of a power system, the quantities specified at a voltage-controlled bus are and (The paper gave no options; these four are ours.)'), stem_md = 'In load flow studies of a power system, the quantities specified at a voltage-controlled bus are ______ and ______
-(The paper gave no options; these four are ours.)
-', solution_md = '**Answer: (C) real power $P$ and voltage magnitude $|V|$.**
-
-### The idea
-At a generator the turbine sets P and the exciter holds the voltage. Q and the angle come out by themselves.
-
-### This question
-Option **(C)**.
-
-### Why not the others
-- **(A)** a load bus. **(B)** the slack bus. The traps.
-- **(D)** no such bus.
-
-```remember
-**Every bus: 4 quantities, 2 given, 2 sought.** (The options are ours.)
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1992-q2.11', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1992'), '2.11', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'real power $P$ and reactive power $Q$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'voltage magnitude $|V|$ and phase angle $\delta$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'real power $P$ and voltage magnitude $|V|$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'reactive power $Q$ and phase angle $\delta$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate1992-q3.2';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -3497,8 +3439,8 @@ Fault on the left piece: 2 must open, 3 must stay. Both see the same current: on
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-1993', '6.22')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps9-nr' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1993-q6.22: unknown topic ps9-nr'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps9-ybus' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1993-q6.22: unknown topic ps9-ybus'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1993-q6.22: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -9012,8 +8954,8 @@ A cable always works below SIL, so it always **makes** VAR, day and night. The c
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-1995', '2.12')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'load-flow-bus-classification-76' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1995-q2.12: unknown topic load-flow-bus-classification-76'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps9-ybus' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1995-q2.12: unknown topic ps9-ybus'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1995-q2.12: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -16488,7 +16430,7 @@ Best possible efficiency of an induction motor $= 1 - s$. Slip 4% → at most 96
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-1998', '1.10')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-1998', '1.10'), ('EIPED-2024', '95')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps7-compensation' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1998-q1.10: unknown topic ps7-compensation'; END IF;
@@ -16517,6 +16459,8 @@ Option **(B)**.
 ```remember
 Series C: **more power, better stability, better voltage**. Bad sides: distance relays, subsynchronous resonance.
 ```
+
+**Asked before (APSC):** EI / PED 2024 Q95, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1998-q1.10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Series capacitive compensation in EHV transmission lines is used to'), stem_md = 'Series capacitive compensation in EHV transmission lines is used to
@@ -16540,9 +16484,12 @@ Option **(B)**.
 ```remember
 Series C: **more power, better stability, better voltage**. Bad sides: distance relays, subsynchronous resonance.
 ```
+
+**Asked before (APSC):** EI / PED 2024 Q95, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1998-q1.10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '1.10', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '95', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'reduce the line loading', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'improve the stability of the system', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -23224,8 +23171,8 @@ Middle: sections ½, ½: twice. At 75%: sections ¾ and ¼: $\dfrac{1}{0.75} = 1
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2000', '2.17')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps14-faults' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2000-q2.17: unknown topic ps14-faults'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps14-grounding' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2000-q2.17: unknown topic ps14-grounding'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2000-q2.17: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -31976,8 +31923,8 @@ Current comes from both ends and meets somewhere: there the voltage is lowest. F
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2003', '54')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps7-power-flow' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2003-q54: unknown topic ps7-power-flow'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps7-compensation' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2003-q54: unknown topic ps7-compensation'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2003-q54: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -32040,8 +31987,8 @@ The line itself needs reactive power. With equal voltages both ends give half ea
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2003', '55')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps9-ybus' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2003-q55: unknown topic ps9-ybus'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps13-zbus' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2003-q55: unknown topic ps13-zbus'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2003-q55: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -40735,8 +40682,8 @@ $1 : s : (1 - s)$ is the most used line in induction motors. It also says that t
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2005', '17')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps8-per-unit' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2005-q17: unknown topic ps8-per-unit'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps12-swing' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2005-q17: unknown topic ps12-swing'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2005-q17: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -40923,100 +40870,6 @@ Up to 220 kV: lightning. EHV: switching. To make switching surges smaller, break
 <text x="356.0" y="27.8" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">switching</text>
 <text x="356.0" y="92.8" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b">lightning</text>
 <text x="350.0" y="166.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">line voltage</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate2005-q20';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2005', '20')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps17-hvdc' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2005-q20: unknown topic ps17-hvdc'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2005-q20: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'High Voltage DC (HVDC) transmission is mainly used for', 'High Voltage DC (HVDC) transmission is mainly used for
-', '**Answer: (A) bulk power transmission over very long distances.**
-
-### The idea
-Think of two ways to travel: walking and taking the train. For the train you must first pay a ticket and go to the station. For 500 m nobody does it. For 500 km everybody does.
-
-HVDC is the train. At both ends one needs a **converter station**, and it is expensive. But every kilometre is cheaper:
-- two wires in place of three, smaller towers
-- no skin effect, no charging current
-- no stability limit from the line''s reactance
-
-So for a short line ac is cheaper, for a very long one dc. In between lies the **break-even distance**, for overhead lines about 500 to 800 km, for sea cables only about 50 km.
-
-![DC starts dearer because of its converters, but each kilometre costs less](fig:sol-gate2005-q20)
-
-### This question
-"Mainly used for" → much power, far away. Option **(A)**. In Assam you have it before your eyes: the ±800 kV line from **Biswanath Chariali to Agra**, about 1,700 km.
-
-### Why not the others
-- **(B)** is the main trap. HVDC also joins two systems, but its special strength is joining systems of **different** frequency, or not in step. For the *same* frequency a simple ac line is enough.
-- **(C)** the converters **need** much reactive power, about half of the real power.
-- **(D)** the converters **make** harmonics. That is why filters stand at the stations.
-
-```remember
-HVDC = dear ends, cheap line. Long, much power, under the sea, or two frequencies. It takes in Q and gives out harmonics.
-```
-', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q20', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'High Voltage DC (HVDC) transmission is mainly used for'), stem_md = 'High Voltage DC (HVDC) transmission is mainly used for
-', solution_md = '**Answer: (A) bulk power transmission over very long distances.**
-
-### The idea
-Think of two ways to travel: walking and taking the train. For the train you must first pay a ticket and go to the station. For 500 m nobody does it. For 500 km everybody does.
-
-HVDC is the train. At both ends one needs a **converter station**, and it is expensive. But every kilometre is cheaper:
-- two wires in place of three, smaller towers
-- no skin effect, no charging current
-- no stability limit from the line''s reactance
-
-So for a short line ac is cheaper, for a very long one dc. In between lies the **break-even distance**, for overhead lines about 500 to 800 km, for sea cables only about 50 km.
-
-![DC starts dearer because of its converters, but each kilometre costs less](fig:sol-gate2005-q20)
-
-### This question
-"Mainly used for" → much power, far away. Option **(A)**. In Assam you have it before your eyes: the ±800 kV line from **Biswanath Chariali to Agra**, about 1,700 km.
-
-### Why not the others
-- **(B)** is the main trap. HVDC also joins two systems, but its special strength is joining systems of **different** frequency, or not in step. For the *same* frequency a simple ac line is enough.
-- **(C)** the converters **need** much reactive power, about half of the real power.
-- **(D)** the converters **make** harmonics. That is why filters stand at the stations.
-
-```remember
-HVDC = dear ends, cheap line. Long, much power, under the sea, or two frequencies. It takes in Q and gives out harmonics.
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q20', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '20', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'bulk power transmission over very long distances', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'inter-connecting two systems with the same nominal frequency', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'eliminating reactive power requirement in the operation', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'minimizing harmonics at the converter stations', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate2005-q20', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 200">
-<line x1="50.0" y1="160.0" x2="350.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="352.0,160.0 346.0,157.0 346.0,163.0" fill="currentColor"/>
-<line x1="50.0" y1="160.0" x2="50.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="50.0,10.0 47.0,16.0 53.0,16.0" fill="currentColor"/>
-<text x="56.0" y="12.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">cost</text>
-<polyline points="50.0,139.0 340.0,27.0" fill="none" stroke="#e5484d" stroke-width="2.8" stroke-linejoin="round"/>
-<polyline points="50.0,104.0 340.0,59.2" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
-<circle cx="200.8" cy="80.8" r="4.5" fill="#1f9d55"/>
-<polyline points="200.8,160.0 200.8,80.8" fill="none" stroke="#8a8f98" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4 3"/>
-<text x="346.0" y="27.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">ac</text>
-<text x="346.0" y="59.2" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">dc</text>
-<text x="55.8" y="71.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">starts higher:</text>
-<text x="55.8" y="83.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">two converters</text>
-<line x1="200.8" y1="157.0" x2="200.8" y2="163.0" stroke="currentColor" stroke-width="1.2"/><text x="200.8" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">break-even</text>
-<text x="282.0" y="175.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">distance</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
@@ -45011,8 +44864,8 @@ $\tan\delta = \dfrac{1750}{3810} = 0.46$: 24.6°. Option **(C)**.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2005', '84a')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps13-fault-mva' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2005-q84a: unknown topic ps13-fault-mva'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps14-faults' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2005-q84a: unknown topic ps14-faults'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2005-q84a: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -48521,8 +48374,8 @@ At unity $E^2 = V^2+(XI)^2$. $XI$ is only the small side: a tiny change of $E$ c
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2006', '43')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps6-line-models' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2006-q43: unknown topic ps6-line-models'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps6-medium-line' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2006-q43: unknown topic ps6-medium-line'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2006-q43: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -57672,8 +57525,8 @@ Option **(D)**.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2008', '54')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps10-eld' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2008-q54: unknown topic ps10-eld'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps4-design' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2008-q54: unknown topic ps4-design'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2008-q54: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -66196,8 +66049,8 @@ What comes in − what goes one way = what goes the other way. With arrows, so u
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2011', '52')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps8-per-unit' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2011-q52: unknown topic ps8-per-unit'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps13-fault-mva' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2011-q52: unknown topic ps13-fault-mva'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2011-q52: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -71773,8 +71626,8 @@ A lamp is dark when both its ends have the same voltage. Same sequence: all thre
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S1-Q40')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps4-systems' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2014-s1-q40: unknown topic ps4-systems'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps4-design' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2014-s1-q40: unknown topic ps4-design'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2014-s1-q40: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -84239,8 +84092,8 @@ The dependent source copies the current $I_2$ of the right branch. So to the nod
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S1-Q19')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'load-flow-newton-raphson-74' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q19: unknown topic load-flow-newton-raphson-74'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps9-nr' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q19: unknown topic ps9-nr'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q19: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -84347,8 +84200,8 @@ PV → PQ happens when $Q$ hits its limit. Each such change adds **one** unknown
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S1-Q20')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'fault-analysis-symmetrical-faults-289' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q20: unknown topic fault-analysis-symmetrical-faults-289'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps13-fault-mva' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q20: unknown topic ps13-fault-mva'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q20: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -84411,8 +84264,8 @@ $V_j = 1-Z_{jk}I_f$. **Smaller fault, smaller dip.**
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S1-Q21')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'reactive-power-compensation-109' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q21: unknown topic reactive-power-compensation-109'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps7-compensation' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q21: unknown topic ps7-compensation'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q21: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -85323,8 +85176,8 @@ How fast a coil''s current changes depends on the **voltage** on it at this mome
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S1-Q40')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'reactive-power-compensation-109' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q40: unknown topic reactive-power-compensation-109'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps7-compensation' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q40: unknown topic ps7-compensation'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q40: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -85389,8 +85242,8 @@ Same heat = same current = same kVA. More kW fit in only if kVAR goes down.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S1-Q41')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'symmetrical-components-sequence-impedance-107' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q41: unknown topic symmetrical-components-sequence-impedance-107'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps14-grounding' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q41: unknown topic ps14-grounding'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q41: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -85864,8 +85717,8 @@ Motor: $E$ = voltage **minus** drop. Leading motor: over-excited, so $E$ clearly
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S1-Q51')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'transmission-line-inductance-134' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q51: unknown topic transmission-line-inductance-134'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps5-inductance' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q51: unknown topic ps5-inductance'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q51: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -87130,8 +86983,8 @@ $\dfrac{100\times10}{2}\cos60° = 250$ W. Option **(B)**.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S2-Q13')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'protection-relays-and-zones-69' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q13: unknown topic protection-relays-and-zones-69'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps15-basics' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q13: unknown topic ps15-basics'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q13: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -87226,8 +87079,8 @@ Upper line from bus 1: $R_1$. Line from bus 3: $R_6$. Option **(D)**.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S2-Q15')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'transmission-line-sil-surge-impedance-148' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q15: unknown topic transmission-line-sil-surge-impedance-148'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps6-sil-ferranti' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q15: unknown topic ps6-sil-ferranti'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q15: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -87362,8 +87215,8 @@ $E_B = E_A = 4$ kV/cm. Option **(C)**.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S2-Q17')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'fault-analysis-symmetrical-faults-289' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q17: unknown topic fault-analysis-symmetrical-faults-289'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps13-generator' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q17: unknown topic ps13-generator'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q17: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -88283,8 +88136,8 @@ The charge dies away like the voltage. *Lost between two times* = what was there
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S2-Q38')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'power-transfer-capability-113' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q38: unknown topic power-transfer-capability-113'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps12-equal-area' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q38: unknown topic ps12-equal-area'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q38: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -88468,8 +88321,8 @@ Again the cubic rule; now with letters.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S2-Q40')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'transmission-line-ferranti-effect-150' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q40: unknown topic transmission-line-ferranti-effect-150'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps6-long-line' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q40: unknown topic ps6-long-line'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q40: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -88530,8 +88383,8 @@ Unloaded, the voltage along the line follows a cosine (Ferranti). The wave is 60
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S2-Q41')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'reactive-power-compensation-109' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q41: unknown topic reactive-power-compensation-109'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps7-compensation' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q41: unknown topic ps7-compensation'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q41: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -89359,8 +89212,8 @@ Between two **poles**: breakaway. Between two **zeros** (one of them may be at i
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S2-Q53')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'symmetrical-components-sequence-impedance-107' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q53: unknown topic symmetrical-components-sequence-impedance-107'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps14-faults' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q53: unknown topic ps14-faults'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q53: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -104662,6 +104515,8 @@ Which one of the following is a part of a possible trajectory of the ant during 
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2023', '33')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps7-power-flow' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2023-q33: unknown topic ps7-power-flow'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2023-q33: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,

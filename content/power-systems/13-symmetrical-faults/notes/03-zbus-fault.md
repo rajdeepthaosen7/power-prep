@@ -70,6 +70,36 @@ $\approx 17$ pu
 :::remember **Smallest Z_kk = strongest bus.**
 ```
 
+## When a branch is added from a bus to the reference
+
+Now suppose a new reactor, a generator or a load is joined from bus $k$ to the reference (the earth). Do we have to build the whole matrix again? No. The same superposition gives the new entries in one step.
+
+1. Inject 1 pu into bus $j$. **Without** the new branch, bus $i$ stands at $Z_{ij}$ and bus $k$ at $Z_{kj}$.
+2. The new branch $z_b$ now hangs on bus $k$. It sees a source of $Z_{kj}$ behind the Thevenin impedance $Z_{kk}$, so it draws $I = \dfrac{Z_{kj}}{Z_{kk} + z_b}$ out of bus $k$.
+3. That current pulls bus $i$ down by $Z_{ik}I$. What is left is the new entry.
+
+```formula
+$$\fx{Z_{ij,new} = Z_{ij} - \frac{Z_{ik}Z_{kj}}{Z_{kk} + z_b}}$$
+For the bus itself this is simply $Z_{kk}$ in parallel with $z_b$: $\quad Z_{kk,new} = \dfrac{Z_{kk}\,z_b}{Z_{kk} + z_b}$
+```
+
+A fault through $Z_f$ is the same thing: a branch $Z_f$ joined from bus $k$ to the reference.
+
+```example A reactor is joined to bus 2
+A network has $\given{Z_{22} = j0.30}$ and $\given{Z_{23} = j0.12}$ pu. A reactor of $\given{j0.10\ \text{pu}}$ is joined from bus 2 to the reference. Find the new $Z_{22}$ and $Z_{23}$.
+:::given $Z_{22} = j0.30$, $Z_{23} = j0.12$, $z_b = j0.10$, joined at bus $k = 2$
+:::find $Z_{22,new}$, $Z_{23,new}$
+:::idea A new path to earth makes every bus stronger, so the entries become smaller.
+:::step $Z_{22} + z_b = j0.30 + j0.10$
+$j0.40$
+:::step $Z_{22,new} = j0.30 - \dfrac{(j0.30)^2}{j0.40}$
+$j0.30 - j0.225 = j0.075$
+:::step $Z_{23,new} = j0.12 - \dfrac{j0.30\times j0.12}{j0.40}$
+$j0.12 - j0.09 = j0.03$
+:::answer $\ans{Z_{22,new} = j0.075,\ Z_{23,new} = j0.03\ \text{pu}}$
+:::remember **Check: j0.30 in parallel with j0.10 is j0.075.**
+```
+
 ## How the exam asks it
 
 ```remember

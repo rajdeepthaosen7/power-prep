@@ -20,3 +20,5 @@ $$\text{diversity} = \frac{\text{sum of single maxima}}{\text{common maximum}}\g
 ```remember
 **High + high = cheap power.** Night tariffs try to raise the load factor.
 ```
+
+**Asked before (APSC):** JM AEGCL 2023 Q74, the same question.

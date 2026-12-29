@@ -454,7 +454,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 1
-    topic: load-flow-bus-classification-76
+    topic: ps9-ybus
     status: REVIEWED
     stem: |
       In load-flow analysis, a voltage-controlled bus is treated as a load bus in subsequent iterations when its ______

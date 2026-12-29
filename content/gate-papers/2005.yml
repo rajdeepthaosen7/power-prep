@@ -172,7 +172,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 1
-    topic: ps8-per-unit
+    topic: ps12-swing
     status: REVIEWED
     stem: |
       The p.u. parameters for a 500 MVA machine on its own base are: inertia M = 20 p.u.; reactance X = 2 p.u. The p.u.
@@ -213,27 +213,6 @@ questions:
       **Trap:** corona decides the conductor size, not the insulation level.
 
       **Answer: (B) switching over-voltages.**
-  - n: 20
-    marks: 1
-    type: MCQ
-    difficulty: 1
-    topic: ps17-hvdc
-    status: REVIEWED
-    stem: |
-      High Voltage DC (HVDC) transmission is mainly used for
-    options:
-      - {label: A, md: 'bulk power transmission over very long distances', correct: true}
-      - {label: B, md: 'inter-connecting two systems with the same nominal frequency'}
-      - {label: C, md: 'eliminating reactive power requirement in the operation'}
-      - {label: D, md: 'minimizing harmonics at the converter stations'}
-    solution: |
-      **Idea used:** beyond the break-even distance (about 500–800 km overhead), HVDC is cheaper than HVAC.
-
-      1. Its main use is **bulk power over long distances** (and long cables).
-      2. It is also used to link systems of *different* frequencies or unsynchronised systems (option B says the same frequency, so it is not the main use).
-      3. Converters **need** reactive power and **produce** harmonics, so (C) and (D) are false.
-
-      **Answer: (A).**
   - n: 21
     marks: 1
     type: MCQ
@@ -1386,7 +1365,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
-    topic: ps13-fault-mva
+    topic: ps14-faults
     status: REVIEWED
     stem: |
       At a 220 kV substation of a power system, the three-phase fault level is 4000 MVA and the single-line to ground fault

@@ -176,7 +176,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 2
-    topic: protection-relays-and-zones-69
+    topic: ps15-basics
     stem: |
       A power system with two generators is shown in the figure below. The system (generators, buses and transmission lines) is protected by
       six overcurrent relays $R_1$ to $R_6$. Assuming a mix of directional and nondirectional relays at appropriate locations, the remote
@@ -206,7 +206,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 2
-    topic: transmission-line-sil-surge-impedance-148
+    topic: ps6-sil-ferranti
     stem: |
       The inductance and capacitance of a 400 kV, three-phase, 50 Hz lossless transmission line are 1.6 mH/km/phase and 10 nF/km/phase
       respectively. The sending end voltage is maintained at 400 kV. To maintain a voltage of 400 kV at the receiving end, when the line
@@ -261,7 +261,7 @@ questions:
     type: NAT
     nat: {min: 4.9, max: 5.1}
     difficulty: 1
-    topic: fault-analysis-symmetrical-faults-289
+    topic: ps13-generator
     stem: |
       A 50 MVA, 10 kV, 50 Hz, star-connected, unloaded three-phase alternator has a synchronous reactance of 1 p.u. and a sub-transient
       reactance of 0.2 p.u. If a 3-phase short circuit occurs close to the generator terminals, the ratio of initial and final values of
@@ -631,7 +631,7 @@ questions:
     type: NAT
     nat: {min: 2.20, max: 2.35}
     difficulty: 3
-    topic: power-transfer-capability-113
+    topic: ps12-equal-area
     stem: |
       The single line diagram of a balanced power system is shown in the figure. The voltage magnitude at the generator internal bus is
       constant and 1.0 p.u. The p.u. reactances of different components in the system are also shown in the figure. The infinite bus
@@ -697,7 +697,7 @@ questions:
     type: NAT
     nat: {min: 294, max: 298}
     difficulty: 2
-    topic: transmission-line-ferranti-effect-150
+    topic: ps6-long-line
     stem: |
       At no load condition, a 3-phase, 50 Hz, lossless power transmission line has sending-end and receiving-end voltages of 400 kV and
       420 kV respectively. Assuming the velocity of traveling wave to be the velocity of light, the length of the line, in km, is
@@ -725,7 +725,7 @@ questions:
     type: NAT
     nat: {min: 0.31, max: 0.33}
     difficulty: 1
-    topic: reactive-power-compensation-109
+    topic: ps7-compensation
     stem: |
       The power consumption of an industry is 500 kVA, at 0.8 p.f. lagging. A synchronous motor is added to raise the power factor of the
       industry to unity. If the power intake of the motor is 100 kW, the p.f. of the motor is _____________
@@ -1033,7 +1033,7 @@ questions:
     type: NAT
     nat: {min: 5.5, max: 6.5}
     difficulty: 2
-    topic: symmetrical-components-sequence-impedance-107
+    topic: ps14-faults
     stem: |
       Two identical unloaded generators are connected in parallel as shown in the figure. Both the generators are having positive,
       negative and zero sequence impedances of j0.4 p.u., j0.3 p.u. and j0.15 p.u., respectively. If the pre-fault voltage is 1 p.u., for a

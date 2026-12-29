@@ -618,7 +618,7 @@
     - gate-2014-s2-14
     - gate-2022-12
     - gate-2024-16
-    - apgcl-2023-39
+    - eiped-2024-84
     - uto-2025-32
   - code: crash-r4-m3
     title: 'Round 4: Mock 3'
@@ -726,9 +726,9 @@
     - gate-1995-1-15
     - gate-2014-s3-16
     - apdcl-2023-84
-    - jmapgcl-2023-44
+    - jmapgcl-2023-42
     - gate-2008-9
-    - jmapgcl-2023-48
+    - jmapgcl-2023-45
     - gate-2017-2-25
     - forest-2025-73
     - gate-2017-1-21
@@ -975,7 +975,7 @@
     - gate2000-q1.13
     - gate1999-q1.4
     - gate2001-q1.22
-    - gate2005-q20
+    - uto-2025-38
     - gate2003-q8
     - gate1996-q1.18
     - gate1999-q1.6

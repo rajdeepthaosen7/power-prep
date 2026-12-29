@@ -206,41 +206,6 @@
     **Trap:** Subtracting 2 MVAR instead of adding.
 
     **Also remember:** $\cos\phi = P/\sqrt{P^2 + Q^2}$.
-- key: apgcl-2023-39
-  topic: ps7-compensation
-  sources:
-  - code: APGCL-2023
-    q: '39'
-    marks: 1.5
-    primary: true
-  type: MCQ
-  nature: NUMERICAL
-  difficulty: 1
-  status: REVIEWED
-  stem: |
-    In a 400 kV network, 360 kV is recorded at a 400 kV bus. The reactive power absorbed by a shunt reactor rated for 50 MVAR, 400 kV connected at the bus is
-  options:
-  - label: A
-    md: 61.73 MVAR
-  - label: B
-    md: 55.56 MVAR
-  - label: C
-    md: 45.5 MVAR
-  - label: D
-    md: 40 MVAR
-    correct: true
-  solution: |
-    **Idea:** A reactor absorbs $Q = V^2/X$: proportional to $V^2$.
-
-    **Steps:** $50\times(360/400)^2 = 50\times0.81 = $ **40.5 MVAR**, nearest option **40 MVAR (D)**.
-
-    **Trap:** Taking $Q \propto V$ gives 45 MVAR; $Q \propto 1/V^2$ gives 61.7 MVAR.
-
-    **Also remember:** a shunt capacitor's output also falls as $V^2$ — just when it is needed most.
-
-    **Official key:** APSC's provisional key gives (C) 45.5 MVAR. No standard formula gives 45.5; a reactor's MVAR goes as $V^2$, so we keep (D).
-
-    **Asked before:** GATE EE 1994 (1 mark), the same question.
 - key: uto-2025-32
   topic: ps7-compensation
   sources:

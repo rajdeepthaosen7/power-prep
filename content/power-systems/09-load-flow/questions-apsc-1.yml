@@ -31,7 +31,7 @@
     **Also remember:** if the 0.2 values are reactances (j0.2), every entry simply carries $-j$: $Y_{11} = -j10$, $Y_{12} = +j5$. The paper drops the $j$.
 
 - key: aephe-2024-88
-  topic: ps9-nr
+  topic: ps9-ybus
   sources:
   - code: AEPHE-2024
     q: '88'
@@ -127,10 +127,13 @@
     q: '48'
     marks: 1
     primary: true
+  - code: GATE-1992
+    q: '2.11'
+    marks: 1
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: REVIEWED
   stem: |
     For a load-flow solution, the quantities normally specified at the voltage-controlled bus are
   options:

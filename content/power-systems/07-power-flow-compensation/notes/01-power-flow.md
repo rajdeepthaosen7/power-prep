@@ -94,6 +94,18 @@ $$\fx{P_{max} = \frac{V_SV_R}{X}}\ \text{at}\ \delta = 90^\circ$$
 
 **Where the resistance version comes from.** With $Z = R + jX = |Z|\angle\theta$, the received complex power works out to $S_R = \frac{V_SV_R}{|Z|}\angle(\theta - \delta) - \frac{V_R^2}{|Z|}\angle\theta$. Its real part, $\frac{V_SV_R}{|Z|}\cos(\theta - \delta) - \frac{V_R^2}{|Z|}\cos\theta$, is largest when $\delta = \theta$, giving $\frac{V_SV_R}{|Z|} - \frac{V_R^2}{|Z|}\cdot\frac{R}{|Z|}$. The second term is what the resistance burns, so the limit is lower, and it occurs a little before 90°.
 
+**Is less X always better? Only while R is small.** Take a line with a fixed resistance $R$ and equal voltages $V$ at both ends, and imagine that we can choose $X$. A big $X$ holds the power back. But a very small $X$ does not help either: then a large current flows, and $R$ burns most of what it carries. In between there is a best value. With $V_S = V_R = V$ the limit is
+
+$$P_{R,max} = \frac{V^2}{|Z|} - \frac{V^2R}{|Z|^2}$$
+
+Set the slope with $|Z|$ to zero: $-\frac{1}{|Z|^2} + \frac{2R}{|Z|^3} = 0$, so $|Z| = 2R$. The impedance triangle with $|Z| = 2R$ is the 60° one, so $X = \sqrt{(2R)^2 - R^2} = \sqrt3R$.
+
+```formula
+$$\text{Fixed } R,\ \text{equal voltages: the most power goes over when } |Z| = 2R,\ \text{that is } \fx{X = \sqrt3\,R}$$
+```
+
+Try it with $V = 1$, $R = 1$: $X = 1$ gives 0.207, $X = 1.73$ gives **0.25**, $X = 2$ gives 0.247. Real EHV lines have $X$ about ten times $R$, far above this best value, so for them cutting $X$ always helps. APSC has asked this result three times.
+
 ```example Worked example 3: effect of voltage
 An 800 kV line can transfer at most $\given{P}$. It is run at $\given{400\ \text{kV}}$ with the same reactance. Find the new maximum.
 :::given voltage halved, same $X$

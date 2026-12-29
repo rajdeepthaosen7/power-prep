@@ -193,7 +193,7 @@
 
 - key: gate-2000-2-16
   topic: ps2-corona
-  sources: [{code: GATE-2000, q: "2.16", marks: 2}]
+  sources: [{code: GATE-2000, q: "2.16", marks: 2}, {code: FOREST-2025, q: "44", marks: 1}]
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
