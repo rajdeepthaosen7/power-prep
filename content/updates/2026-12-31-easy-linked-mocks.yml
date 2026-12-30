@@ -1,0 +1,10 @@
+title: "Easy linked mocks for the last three days"
+lines:
+  - "Eight mocks of 25 easy past questions, with no clock. Each tells one story, so a solution helps with the next question. Every mock ends with 5 of Paper II."
+  - "Three more are only Paper II: words and sayings, sums and patterns, Assam and general knowledge. One mock is timed, 25 questions in 30 minutes."
+  - "Each day starts with 20 easy questions that went wrong before. The offline page saves the mocks too, and answers given there go into the same mock."
+links:
+  - page: /plan
+    label: Week plan
+  - page: /offline
+    label: Offline questions

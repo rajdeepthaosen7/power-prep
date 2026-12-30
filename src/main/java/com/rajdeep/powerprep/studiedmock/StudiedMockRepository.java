@@ -22,6 +22,12 @@ interface StudiedMockRepository {
 
     long wrongOpen(long userId);
     /** Questions of one level (1 or 2) that can be solved today, of one subject or one test when given: last two electrical mocks and APSC papers first. */
+    /**
+     * Easy Level 1 mistakes with one right option, the wrong and guessed ones before the blank ones, and what APGCL, AEGCL and APDCL asked most in
+     * 2023 first; at most two of a topic. Returned topic by topic. The questions of the easy linked mocks are left out: they come there.
+     */
+    List<Integer> pickEasyMistakes(long userId, int electrical, int general);
+
     List<Integer> pickLevel(long userId, int level, String subject, Long attemptId, int length);
 
     /** Every Paper I past question the APGCL-pattern mock may ask (GATE and state papers, no MSQ), with the user's latest answer. */

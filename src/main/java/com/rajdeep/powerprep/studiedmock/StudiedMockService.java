@@ -12,9 +12,14 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 import java.util.HexFormat;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
@@ -135,6 +140,27 @@ public class StudiedMockService {
         return startOwn(userId, "level", List.of(new Section(null, ids)), "Level " + level + " mistakes (" + ids.size() + " Q)",
             level == 1 ? "Wrong, guessed or left blank. Right and sure moves a question to Level 2." : "Right once already. Right and sure again clears a question.", mode, style);
     }
+
+    /** The day's easy mistakes: this many electrical ones and this many of Paper II. */
+    static final int EASY_ELECTRICAL = 15, EASY_GENERAL = 5;
+
+    /**
+     * 20 easy questions that went wrong before, to start each of the last days before APGCL with (owner, 30 Dec 2026). One set a day, so
+     * pressing it again carries on with the same questions. A day ends at 4 AM in India, as on the week plan.
+     */
+    @Transactional
+    public StartedTest startEasyMistakes(long userId, String mode, String style) {
+        LocalDate day = planDay(Instant.now());
+        String code = JdbcStudiedMockRepository.CODE_PREFIX + userId + ":easy:" + day;
+        List<Integer> ids = repo.testIdByCode(code) != null ? List.of() : repo.pickEasyMistakes(userId, EASY_ELECTRICAL, EASY_GENERAL);
+        if (ids.isEmpty() && repo.testIdByCode(code) == null) throw new BadRequestException("No easy mistake is left to solve. Well done.");
+        return startCoded(userId, code, List.of(new Section(null, ids)), "Easy mistakes, " + day.format(DAY_NAME) + " (" + ids.size() + " Q)",
+            "Easy questions that went wrong, were guessed or left blank before, topic by topic.", mode, style);
+    }
+
+    private static final DateTimeFormatter DAY_NAME = DateTimeFormatter.ofPattern("d MMMM", Locale.ENGLISH);
+
+    static LocalDate planDay(Instant now) { return now.minus(4, ChronoUnit.HOURS).atZone(ZoneId.of("Asia/Kolkata")).toLocalDate(); }
 
     /**
      * The mistakes of one submitted test again (owner, 25 Dec 2026: "then also solve the mistakes I have done"): what was

@@ -14,6 +14,8 @@ public enum MockGroup {
     ROUND("Mixed electrical rounds", false, "Short sets of all the electrical subjects mixed (the crash course and revision rounds). Not full length."),
     REVISION("Electrical revision sets, APGCL week", false,
         "Past questions of one weak subject at a time, set by the week plan before the electrical mocks. Solved untimed, with the full solution after each answer, so the score is not a mock score."),
+    EASY_LINKED("Easy linked mocks, last three days before APGCL", false,
+        "25 easy past questions, 1 mark each. Eight tell one story each (warm-up 3, the story 12, an extra topic 3, a look back at the mock before 2, Paper II 5), three are Paper II only, and one is timed: 25 questions in 30 minutes. The others have no clock and show the solution after each answer. Linked questions help each other, so a score here is higher than an exam score would be."),
     PAPER_2_TOPIC("Paper II single-topic sets", false, "One part of Paper II at a time. Not full length."),
     CHAPTER("Chapter mocks", false, "One chapter at a time: past questions, fresh questions, or both mixed."),
     GATE_GROWING("Growing GATE mocks, January 2027", false,
@@ -48,7 +50,7 @@ public enum MockGroup {
         return switch (kind) {
             case "CHAPTER", "TOPIC" -> CHAPTER;
             case "PYQ_PAPER" -> PAPER_2_PAST;
-            default -> code.startsWith("gs-model-") ? FULL_PAPER_2 : code.startsWith("crash-gs-") || code.startsWith("crash-week-gs-") ? PAPER_2_TOPIC
+            default -> code.startsWith("gs-model-") ? FULL_PAPER_2 : code.startsWith("crash-week-easy-") ? EASY_LINKED : code.startsWith("crash-gs-") || code.startsWith("crash-week-gs-") ? PAPER_2_TOPIC
                 : code.startsWith("crash-week-") ? REVISION : ROUND;
         };
     }

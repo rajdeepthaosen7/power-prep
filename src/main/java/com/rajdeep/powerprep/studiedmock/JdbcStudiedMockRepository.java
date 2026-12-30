@@ -134,6 +134,29 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
     }
 
     @Override
+    public List<Integer> pickEasyMistakes(long userId, int electrical, int general) {
+        return jdbc.sql("""
+                WITH asked AS (
+                  SELECT t.chapter_id, count(DISTINCT qs.question_id) AS n FROM question_source qs JOIN source s ON s.id = qs.source_id
+                  JOIN question q ON q.id = qs.question_id JOIN topic t ON t.id = q.topic_id
+                  WHERE s.kind = 'STATE' AND s.year = 2023 AND s.code NOT LIKE 'JM%' AND qs.q_no NOT LIKE '~%' GROUP BY t.chapter_id),
+                open AS (
+                  SELECT q.id, sb.slug = 'general-studies' AS gs, sb.sort_order AS subject_sort, c.sort_order AS chapter_sort, t.sort_order AS topic_sort,
+                         ms.last_bad_blank AS blank, coalesce(k.n, 0) AS n, ms.last_bad_at,
+                         row_number() OVER (PARTITION BY q.topic_id ORDER BY ms.last_bad_blank, ms.last_bad_at DESC, q.id) AS of_topic
+                """ + DUE.replace("JOIN subject sb ON sb.id = q.subject_id",
+                    "JOIN subject sb ON sb.id = q.subject_id JOIN topic t ON t.id = q.topic_id JOIN chapter c ON c.id = t.chapter_id LEFT JOIN asked k ON k.chapter_id = c.id") + """
+                    AND ms.sure_days = 0 AND q.difficulty = 1 AND q.answer_type = 'MCQ' AND q.origin = 'PYQ' AND NOT coalesce(q.news_over, FALSE)
+                    AND sb.slug <> 'engineering-maths' AND q.id NOT IN (SELECT question_id FROM question_linked)
+                    AND q.id NOT IN (SELECT tq.question_id FROM test_question tq JOIN test x ON x.id = tq.test_id WHERE x.code LIKE 'crash-week-easy-%')),
+                ranked AS (
+                  SELECT o.*, row_number() OVER (PARTITION BY gs ORDER BY blank, n DESC, last_bad_at DESC, id) AS place FROM open o WHERE of_topic <= 2)
+                SELECT id FROM ranked WHERE place <= CASE WHEN gs THEN :general ELSE :electrical END
+                ORDER BY gs, subject_sort, chapter_sort, topic_sort, id""")
+            .param("uid", userId).param("electrical", electrical).param("general", general).query(Integer.class).list();
+    }
+
+    @Override
     public List<Integer> mistakesOf(long userId, long attemptId) {
         return jdbc.sql("""
                 SELECT tq.question_id FROM test_attempt ta JOIN test_question tq ON tq.test_id = ta.test_id

@@ -8,7 +8,8 @@ import java.util.Map;
 
 /** Questions with their answers and lessons, to keep on a phone and use without internet. {@code figures}: SVG by key. */
 public record OfflinePack(Instant madeAt, List<Set> sets, Map<String, String> figures) {
-    public record Set(String key, String title, String about, List<Question> questions, List<Note> notes) {}
+    /** {@code testId}: the mock on the portal this set is, so that its answers go into it; null for a set made for the pack. */
+    public record Set(Integer testId, String key, String title, String about, List<Question> questions, List<Note> notes) {}
 
     public record Note(String topic, String title, String bodyMd) {}
 
