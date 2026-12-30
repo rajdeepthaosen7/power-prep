@@ -1,0 +1,9 @@
+title: Abort a mock you started by mistake
+lines:
+  - "In a running mock, press Abort this mock: under the question list on a computer, at the top of All questions on a phone."
+  - "An unfinished mock on the Mocks page has Abort beside Not finished: carry on."
+  - "It asks once, then the mock and its answers are gone: no score, and nothing in your mistakes or progress."
+links:
+  - page: /tests
+    label: Mocks
+web_prs: [112]
