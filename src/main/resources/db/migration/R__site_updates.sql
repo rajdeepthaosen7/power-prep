@@ -257,7 +257,7 @@ INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-29-growing-mo
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-29-linked-questions', COALESCE(NULL, now()), 'Linked questions now come together, with their figure')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
-INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-30-mock-two-scores', COALESCE(NULL, now()), 'Mock results: two scores, and tags for wrong answers you thought were right')
+INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-30-mock-two-scores', COALESCE(NULL, now()), 'Mock results: two scores, each with its own filters')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-30-offline-questions', COALESCE(NULL, now()), 'Save questions on your phone and solve them without internet')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
@@ -555,7 +555,7 @@ INSERT INTO site_update_line(update_key, pos, text) VALUES
   ('2026-12-29-linked-questions', 2, 'Every second part now has its full statement and figure, so it also makes sense alone in Mistakes and Study.'),
   ('2026-12-29-linked-questions', 3, 'The words that described a picture under a question are gone. FOREST 2025 Q7 has its figure.'),
   ('2026-12-30-mock-two-scores', 1, 'Every mock result shows two scores: with guesses and without guesses. Press one, and the counts, topics and question list all change to it.'),
-  ('2026-12-30-mock-two-scores', 2, 'New buttons with counts: Sure, but wrong; Half sure, but wrong; Easy, but wrong; Easy, left out. Press one to see only those questions.'),
+  ('2026-12-30-mock-two-scores', 2, 'Each score has its own filters: Wrong, Left blank, Correct, and with guesses also Sure, Half sure, Pure guess. Easy only shows just the easy questions.'),
   ('2026-12-30-mock-two-scores', 3, 'With Experiment on, every answer after it is a guess. In older mocks, a guess is an answer you marked "I guessed".'),
   ('2026-12-30-offline-questions', 1, 'Tap Save for offline once with internet. After that the page opens with no connection: tap an option, see at once if it is right, and read why.'),
   ('2026-12-30-offline-questions', 2, 'It holds easy questions you got wrong or left blank, the easy electrical topics you have hardly tried, and General Studies, with the lessons.'),
@@ -1021,6 +1021,7 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-29-linked-questions', 3, 'pr', 'Content PR #189', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/189'),
   ('2026-12-30-mock-two-scores', 1, 'page', 'Mocks', '', '/tests'),
   ('2026-12-30-mock-two-scores', 2, 'pr', 'Site PR #110', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/110'),
+  ('2026-12-30-mock-two-scores', 3, 'pr', 'Site PR #111', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/111'),
   ('2026-12-30-offline-questions', 1, 'page', 'Offline questions', '', '/offline'),
   ('2026-12-30-offline-questions', 2, 'pr', 'Content PR #190', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/190'),
   ('2026-12-30-offline-questions', 3, 'pr', 'Site PR #108', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/108'),

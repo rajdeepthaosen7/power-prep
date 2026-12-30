@@ -1,9 +1,9 @@
-title: "Mock results: two scores, and tags for wrong answers you thought were right"
+title: "Mock results: two scores, each with its own filters"
 lines:
   - "Every mock result shows two scores: with guesses and without guesses. Press one, and the counts, topics and question list all change to it."
-  - "New buttons with counts: Sure, but wrong; Half sure, but wrong; Easy, but wrong; Easy, left out. Press one to see only those questions."
+  - "Each score has its own filters: Wrong, Left blank, Correct, and with guesses also Sure, Half sure, Pure guess. Easy only shows just the easy questions."
   - "With Experiment on, every answer after it is a guess. In older mocks, a guess is an answer you marked \"I guessed\"."
 links:
   - page: /tests
     label: Mocks
-web_prs: [110]
+web_prs: [110, 111]
