@@ -36,6 +36,15 @@ public class StudiedMockController {
         return mocks.startWrongSprint(user.requireId(), r.length(), r.mode(), r.style());
     }
 
+    public record EasyMistakesRequest(String mode, String style) {}
+
+    /** The day's 20 easy mistakes: made at the first press of the day, the same set after that. */
+    @PostMapping("/easy-mistakes")
+    public StartedTest easyMistakes(@RequestBody(required = false) EasyMistakesRequest request, CurrentUser user) {
+        EasyMistakesRequest r = request == null ? new EasyMistakesRequest(null, null) : request;
+        return mocks.startEasyMistakes(user.requireId(), r.mode(), r.style());
+    }
+
     public record LevelRequest(int level, String subject, Long attemptId, Integer length, String mode, String style) {}
 
     /** One level of the mistakes that can be solved today, as a set; of one subject or one finished test when given. */

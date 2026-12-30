@@ -1865,3 +1865,472 @@
     - gsr-p-058
     - gsa-p-019
     - gsa-p-044
+
+# Easy linked mocks for 31 December to 2 January (owner, 30 Dec 2026: "25-mark mocks, which are easy to score and very likely to come in the exam, with no
+# time constraints"; "please don't randomly place questions in mocks ... There have to be strategies and links"). Each of the first eight is one story:
+# 3 warm-ups, 12 on the story (each solution helps with the next), 3 of an extra topic, 2 that look back at the mock before, 5 of Paper II on one theme.
+# Easy past questions only (difficulty 1; about 13 of the 20 electrical ones are GATE 1-mark), no JE papers, no GATE 2025 or 2026, no part of a linked
+# question. Order: what APSC asks most comes first. Every line was read and placed by hand: keep the order when changing one.
+- round: 61
+  name: Easy linked mocks, last days
+  marks: [1, 0.25]
+  mocks:
+  - code: crash-week-easy-1
+    title: "Easy mock 1: from one switch to a rectifier"
+    description: "An SCR is a switch that waits for a gate pulse. First how it turns on and off, then what a bridge of them does to an AC wave. Then choppers, and distance, speed and time."
+    parts:
+    - name: "Warm-up"
+      questions:
+      - apdcl-2023-97
+      - gate2005-q22
+      - ese-2022-29
+    - name: "The story"
+      questions:
+      - aegcl-2023-74
+      - gate-2003-27
+      - gate-2012-24
+      - gate-1998-1-25
+      - gate-2011-25
+      - gate2002-q1.11
+      - aegcl-2023-73
+      - gate-2010-25
+      - aegcl-2023-76
+      - gate1995-q1.22
+      - gate-2012-23
+      - gate-2004-30
+    - name: "Extra topic"
+      questions:
+      - gate-2010-23
+      - apgcl-2023-90
+      - aephe-2024-38
+    - name: "Look back"
+      questions:
+      - gate2004-q27
+      - gate2001-q1.25
+    - name: "Paper II"
+      questions:
+      - aegcl-gs-2023-3
+      - aegcl-gs-2023-4
+      - aegcl-gs-2023-5
+      - apgcl-gs-2023-26
+      - apgcl-gs-2023-28
+  - code: crash-week-easy-2
+    title: "Easy mock 2: the DC machine, from coil to motor"
+    description: "A coil makes flux, a commutator makes DC, and the back EMF decides the current. One idea leads to the next up to starting and speed control. Then the synchronous motor, and words about right and wrong."
+    parts:
+    - name: "Warm-up"
+      questions:
+      - eiped-2024-98
+      - gate-1998-1-18
+      - uto-2025-98
+    - name: "The story"
+      questions:
+      - uto-2025-93
+      - aephe-2024-69
+      - gate-2000-1-8
+      - aephe-2024-72
+      - eiped-2024-88
+      - eiped-2024-89
+      - eiped-2024-90
+      - forest-2025-29
+      - gate2002-q1.7
+      - forest-2025-41
+      - apgcl-2023-22
+      - gate-2003-29
+    - name: "Extra topic"
+      questions:
+      - gate-2017-2-5
+      - gate1998-q1.6
+      - aegcl-2023-23
+    - name: "Look back"
+      questions:
+      - gate-1997-1-11
+      - gate-2000-1-17
+    - name: "Paper II"
+      questions:
+      - aegcl-gs-2023-79
+      - aegcl-gs-2023-76
+      - apgcl-gs-2023-16
+      - apgcl-gs-2023-19
+      - apgcl-gs-2023-17
+  - code: crash-week-easy-3
+    title: "Easy mock 3: from a charge to a capacitor"
+    description: "A charge makes a field, the field makes a potential, and two plates store the energy. Then the magnetic field of a wire, and number series."
+    parts:
+    - name: "Warm-up"
+      questions:
+      - gate-2012-13
+      - apdcl-2023-4
+      - gate-2004-26
+    - name: "The story"
+      questions:
+      - gate-2017_1-5
+      - ese-2021-1
+      - apdcl-2023-47
+      - gate-1996-1-10
+      - gate-2017_2-2
+      - gate1994-q4.3
+      - ese-2020-30
+      - gate-1997-1-13
+      - gate2016-s1-q13
+      - gate-2014-s1-7
+      - gate2016-s2-q16
+      - apgcl-2023-93
+    - name: "Extra topic"
+      questions:
+      - gate-2000-1-1
+      - gate-1999-1-2
+      - gate-2013-10
+    - name: "Look back"
+      questions:
+      - uto-2025-61
+      - uto-2025-99
+    - name: "Paper II"
+      questions:
+      - apgcl-gs-2023-34
+      - apgcl-gs-2023-33
+      - aegcl-gs-2023-10
+      - aegcl-gs-2023-13
+      - aegcl-gs-2023-9
+  - code: crash-week-easy-4
+    title: "Easy mock 4: from a transformer to a motor that turns"
+    description: "An induction motor is a transformer whose secondary is free to turn. Tests and losses first, then slip, rotor frequency and torque. Then maximum power transfer, and sayings with a picture behind them."
+    parts:
+    - name: "Warm-up"
+      questions:
+      - gate1992-q1.24
+      - gate2001-q1.12
+      - aephe-2024-85
+    - name: "The story"
+      questions:
+      - gate2005-q13
+      - apgcl-2023-27
+      - gate2006-q6
+      - aegcl-2023-14
+      - aegcl-2023-16
+      - gate2004-q5
+      - gate-2017-2-14
+      - aephe-2024-64
+      - gate2005-q16
+      - gate-2024-17
+      - gate1996-q1.27
+      - gate1996-q1.22
+    - name: "Extra topic"
+      questions:
+      - apdcl-2023-44
+      - gate-2014-s3-24
+      - gate-2013-7
+    - name: "Look back"
+      questions:
+      - gate1999-q1.1
+      - apdcl-2023-56
+    - name: "Paper II"
+      questions:
+      - apgcl-gs-2023-21
+      - apgcl-gs-2023-22
+      - aegcl-gs-2023-84
+      - aegcl-gs-2023-85
+      - aegcl-gs-2023-86
+  - code: crash-week-easy-5
+    title: "Easy mock 5: from a diode to an op-amp"
+    description: "One junction makes a diode, two make a transistor, and many transistors make an op-amp. Then logic gates, and one word for a group."
+    parts:
+    - name: "Warm-up"
+      questions:
+      - gate-2001-1-16
+      - aegcl-2023-36
+      - forest-2025-55
+    - name: "The story"
+      questions:
+      - gate1996-q1.44
+      - gate1999-q1.6
+      - gate-2012-18
+      - aephe-2024-54
+      - forest-2025-82
+      - gate-2015-s2-25
+      - gate-2019-16
+      - aegcl-2023-62
+      - gate1992-q1.9
+      - gate2000-q1.3
+      - gate-2010-21
+      - gate-2011-11
+    - name: "Extra topic"
+      questions:
+      - gate-2009-13
+      - gate-2001-1-20
+      - gate-2018-14
+    - name: "Look back"
+      questions:
+      - aegcl-2023-15
+      - aegcl-2023-19
+    - name: "Paper II"
+      questions:
+      - apgcl-gs-2023-24
+      - apgcl-gs-2023-25
+      - aegcl-gs-2023-92
+      - apdcl-gs-2023-87
+      - apdcl-gs-2023-88
+  - code: crash-week-easy-6
+    title: "Easy mock 6: from a signal to a system's response"
+    description: "What a system does to a signal: first its properties, then its impulse response, then the same thing in s. Then slopes and margins, and the right word in the right place."
+    parts:
+    - name: "Warm-up"
+      questions:
+      - gate-2022-13
+      - aephe-2024-98
+      - gate1992-q1.13
+    - name: "The story"
+      questions:
+      - gate-2016-s1-q8
+      - gate-2021-6
+      - gate-2010-4
+      - ese-2025-86
+      - gate-2008-7
+      - apdcl-2023-66
+      - gate-2023-17
+      - gate-2014-s1-4
+      - gate-2019-13
+      - apdcl-2023-90
+      - gate-2010-11
+      - apgcl-2023-54
+    - name: "Extra topic"
+      questions:
+      - aegcl-2023-51
+      - gate-2013-15
+      - gate2004-q21
+    - name: "Look back"
+      questions:
+      - gate2001-q1.22
+      - gate-2013-16
+    - name: "Paper II"
+      questions:
+      - apgcl-gs-2023-1
+      - apgcl-gs-2023-3
+      - apgcl-gs-2023-4
+      - apgcl-gs-2023-13
+      - apgcl-gs-2023-15
+  - code: crash-week-easy-7
+    title: "Easy mock 7: from one volt to three phases"
+    description: "Voltage and elements first, then a balanced bridge, then phasors, power and three phases, up to the two-wattmeter method. Then sampling, and directions."
+    parts:
+    - name: "Warm-up"
+      questions:
+      - ese-2025-39
+      - ese-2021-22
+      - gate-2015-s1-33
+    - name: "The story"
+      questions:
+      - gate1996-q1.11
+      - gate2002-q1.1
+      - ese-2022-41
+      - gate-2018-7
+      - gate-2009-7
+      - aephe-2024-12
+      - gate1999-q1.12
+      - apdcl-2023-38
+      - gate-2012-16
+      - gate2004-q11
+      - gate2004-q4
+      - gate-2018-5
+    - name: "Extra topic"
+      questions:
+      - gate-2013-18
+      - apdcl-2023-64
+      - aegcl-2023-6
+    - name: "Look back"
+      questions:
+      - apdcl-2023-89
+      - uto-2025-18
+    - name: "Paper II"
+      questions:
+      - apgcl-gs-2023-42
+      - apgcl-gs-2023-44
+      - apgcl-gs-2023-45
+      - apgcl-gs-2023-41
+      - aegcl-gs-2023-19
+  - code: crash-week-easy-8
+    title: "Easy mock 8: from the line to a stable grid"
+    description: "The line and its corona and charging current, the per-unit system, load flow, and what keeps machines in step. Then the 8085, and who said what in emotional intelligence."
+    parts:
+    - name: "Warm-up"
+      questions:
+      - gate-1999-1-16
+      - gate2005-q19
+      - gate-2020-8
+    - name: "The story"
+      questions:
+      - gate-2003-11
+      - gate1994-q2.6
+      - aephe-2024-100
+      - gate2000-q1.13
+      - aephe-2024-88
+      - forest-2025-48
+      - gate1995-q2.12
+      - gate-2014-s3-15
+      - gate2001-q1.10
+      - gate1997-q1.23
+      - gate1999-q1.18
+      - apgcl-2023-40
+    - name: "Extra topic"
+      questions:
+      - gate-1997-1-12
+      - gate-1994-1-18
+      - gate-2000-1-4
+    - name: "Look back"
+      questions:
+      - eiped-2024-39
+      - apdcl-2023-45
+    - name: "Paper II"
+      questions:
+      - aegcl-gs-2023-46
+      - aegcl-gs-2023-39
+      - aegcl-gs-2023-41
+      - apgcl-gs-2023-62
+      - apgcl-gs-2023-52
+  - code: crash-week-easy-timed
+    title: "Timed check: 25 easy questions in 30 minutes"
+    description: "All subjects mixed, as in the exam, with the clock on. The only timed one of these mocks."
+    minutes: 30
+    parts:
+    - name: Paper I
+      questions:
+      - gate2005-q28
+      - aephe-2024-50
+      - gate-2012-10
+      - gate-2004-9
+      - uto-2025-75
+      - gate-2007-15
+      - uto-2025-20
+      - gate-2014-s1-21
+      - apdcl-2023-14
+      - gate2001-q1.19
+      - gate-2010-3
+      - apdcl-2023-63
+      - gate1996-q1.3
+      - apdcl-2023-95
+      - aephe-2024-11
+      - forest-2025-23
+      - aegcl-2023-56
+      - gate1992-q1.23
+      - aephe-2024-95
+      - forest-2025-53
+    - name: "Paper II"
+      questions:
+      - apgcl-gs-2023-20
+      - apdcl-gs-2023-11
+      - apgcl-gs-2023-36
+      - apgcl-gs-2023-35
+      - apgcl-gs-2023-92
+  - code: crash-week-easy-p2-1
+    title: "Paper II mock 1: words and sayings"
+    description: "Words in small families, so that one helps you remember the next: friends and enemies, more and less, the mind, collecting and blocking. Sayings at the end."
+    parts:
+    - name: "Friends and enemies"
+      questions:
+      - apdcl-gs-2023-43
+      - apdcl-gs-2023-45
+      - aegcl-gs-2023-82
+      - apgcl-gs-2023-18
+      - gate2023-q2
+    - name: "More and less"
+      questions:
+      - aegcl-gs-2023-80
+      - gate2011-q60
+      - gate2010-q57
+      - aegcl-gs-2023-83
+      - aegcl-gs-2023-78
+    - name: "The mind"
+      questions:
+      - apdcl-gs-2023-42
+      - apdcl-gs-2023-48
+      - gate2012-q59
+      - gate2016-s1-qGA3
+      - gate2020-qGA3
+    - name: "Collecting and blocking"
+      questions:
+      - apdcl-gs-2023-49
+      - apdcl-gs-2023-47
+      - apdcl-gs-2023-46
+      - apdcl-gs-2023-85
+      - aegcl-gs-2023-77
+    - name: "Sayings"
+      questions:
+      - aegcl-gs-2023-87
+      - apdcl-gs-2023-97
+      - apdcl-gs-2023-98
+      - apdcl-gs-2023-99
+      - gate2014-s1-qGA3
+  - code: crash-week-easy-p2-2
+    title: "Paper II mock 2: sums and patterns"
+    description: "Sums first, each with the same few steps, then series and codes, then dice and rows."
+    parts:
+    - name: "Speed and work"
+      questions:
+      - aegcl-gs-2023-1
+      - apgcl-gs-2023-27
+      - apgcl-gs-2023-30
+      - apgcl-gs-2023-29
+      - gate2019-qGA4
+    - name: "Numbers"
+      questions:
+      - eiped-2024-27
+      - gate2014-s2-qGA4
+      - gate2010-q56
+      - gate2017-s2-q59
+      - apgcl-gs-2023-46
+      - gate2021-qGA3
+      - gate2022-q3
+    - name: "Series and codes"
+      questions:
+      - gate2017-s1-q59
+      - gate2019-qGA3
+      - gate2014-s3-qGA4
+      - gate2016-s2-qGA3
+      - aegcl-gs-2023-6
+      - gate2020-qGA7
+      - gate2018-qGA7
+    - name: "Pairs, rows and dice"
+      questions:
+      - apgcl-gs-2023-37
+      - apgcl-gs-2023-38
+      - apgcl-gs-2023-39
+      - gate2017-s2-q58
+      - apgcl-gs-2023-47
+      - apgcl-gs-2023-48
+  - code: crash-week-easy-p2-3
+    title: "Paper II mock 3: Assam and general knowledge"
+    description: "Assam's writers first, then music and awards, places and schemes, then India, and science at the end."
+    parts:
+    - name: "Assam: writers"
+      questions:
+      - aegcl-gs-2023-73
+      - apgcl-gs-2023-88
+      - aegcl-gs-2023-66
+      - apgcl-gs-2023-86
+      - aegcl-gs-2023-74
+    - name: "Assam: people and places"
+      questions:
+      - eiped-2024-10
+      - eiped-2024-9
+      - eiped-2024-7
+      - aegcl-gs-2023-65
+      - apdcl-gs-2023-24
+      - eiped-2024-4
+      - eiped-2024-6
+    - name: "India"
+      questions:
+      - aegcl-gs-2023-61
+      - eiped-2024-16
+      - eiped-2024-17
+      - aegcl-gs-2023-67
+      - eiped-2024-13
+      - eiped-2024-14
+    - name: "Science"
+      questions:
+      - apdcl-gs-2023-36
+      - apdcl-gs-2023-34
+      - apdcl-gs-2023-37
+      - apdcl-gs-2023-39
+      - eiped-2024-26
+      - apdcl-gs-2023-27
+      - apdcl-gs-2023-40

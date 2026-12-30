@@ -29,4 +29,10 @@ class StudiedMockServiceTest {
         assertEquals("Studied-chapters mock (50 Q): A, B, C, D and 2 more",
             StudiedMockService.titleOf(List.of("A", "B", "C", "D", "E", "F"), 50));
     }
+
+    @Test
+    void aDayOfTheEasyMistakesEndsAtFourInIndia() {
+        assertEquals(java.time.LocalDate.of(2026, 12, 31), StudiedMockService.planDay(java.time.Instant.parse("2026-12-31T22:29:00Z")));   // 3:59 AM
+        assertEquals(java.time.LocalDate.of(2027, 1, 1), StudiedMockService.planDay(java.time.Instant.parse("2026-12-31T22:30:00Z")));
+    }
 }

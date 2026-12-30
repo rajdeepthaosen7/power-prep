@@ -8,10 +8,12 @@ import com.rajdeep.powerprep.question.QuestionBank;
 import com.rajdeep.powerprep.question.SourceView;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Service;
 
@@ -30,8 +32,11 @@ public class OfflinePackService {
     record NoteRow(String slug, String topic, String title, String bodyMd) {}
 
     public OfflinePack pack(long userId) {
-        Map<OfflineSet, List<Candidate>> picked = OfflinePicker.pick(OfflineSet.ALL, candidates(userId));
-        List<Integer> ids = picked.values().stream().flatMap(List::stream).map(Candidate::id).toList();
+        List<MockRow> mocks = easyMocks(userId);
+        Map<Integer, List<MockRow>> byMock = mocks.stream().collect(Collectors.groupingBy(MockRow::testId, LinkedHashMap::new, Collectors.toList()));
+        java.util.Set<Integer> inMocks = mocks.stream().map(MockRow::questionId).collect(Collectors.toSet());
+        Map<OfflineSet, List<Candidate>> picked = OfflinePicker.pick(OfflineSet.ALL, candidates(userId).stream().filter(c -> !inMocks.contains(c.id())).toList());
+        List<Integer> ids = Stream.concat(inMocks.stream(), picked.values().stream().flatMap(List::stream).map(Candidate::id)).toList();
         Map<Integer, List<OptionRow>> options = bank.options(ids);
         Map<Integer, List<SourceView>> sources = bank.sources(ids);
         Map<String, String> figures = bank.figuresOfQuestions(ids);
@@ -49,18 +54,36 @@ public class OfflinePackService {
                 WHERE f.svg IS NOT NULL AND t.slug IN (:slugs) AND cs.status = 'PUBLISHED'""")
             .param("slugs", slugs).query(rs -> { figures.put(rs.getString(1), rs.getString(2)); });
 
+        interface Made { OfflinePack.Question of(int id, boolean open, boolean blank); }
+        Made made = (id, open, blank) -> {
+            Row r = rows.get(id);
+            List<OptionRow> opts = options.getOrDefault(id, List.of());
+            return new OfflinePack.Question(r.id(), r.num(), r.stemMd(), opts.stream().map(OptionView::of).toList(), QuestionBank.correctLabels(opts),
+                r.solutionMd(), r.answerStatus(), sources.getOrDefault(id, List.of()), r.topic(), !open ? "NEW" : blank ? "BLANK" : "WRONG");
+        };
         List<OfflinePack.Set> sets = new ArrayList<>();
+        byMock.forEach((testId, list) -> sets.add(new OfflinePack.Set(testId, list.getFirst().code(), list.getFirst().title(), list.getFirst().about(),
+            list.stream().map(m -> made.of(m.questionId(), m.open(), m.blank())).toList(), List.of())));
         picked.forEach((s, list) -> {
             if (list.isEmpty()) return;
-            sets.add(new OfflinePack.Set(s.key(), s.title(), s.about(), list.stream().map(c -> {
-                Row r = rows.get(c.id());
-                List<OptionRow> opts = options.getOrDefault(c.id(), List.of());
-                return new OfflinePack.Question(r.id(), r.num(), r.stemMd(), opts.stream().map(OptionView::of).toList(), QuestionBank.correctLabels(opts),
-                    r.solutionMd(), r.answerStatus(), sources.getOrDefault(c.id(), List.of()), r.topic(), !c.open() ? "NEW" : c.blank() ? "BLANK" : "WRONG");
-            }).toList(), s.notes().stream().flatMap(t -> notes.getOrDefault(t, List.of()).stream())
+            sets.add(new OfflinePack.Set(null, s.key(), s.title(), s.about(), list.stream().map(c -> made.of(c.id(), c.open(), c.blank())).toList(), s.notes().stream().flatMap(t -> notes.getOrDefault(t, List.of()).stream())
                 .map(n -> new OfflinePack.Note(n.topic(), n.title(), n.bodyMd())).toList()));
         });
         return new OfflinePack(Instant.now(), sets, figures);
+    }
+
+    record MockRow(int testId, String code, String title, String about, int questionId, boolean open, boolean blank) {}
+
+    /** The easy linked mocks of the last days that are not handed in yet, in their order (the timed one needs its clock, so it stays online). */
+    private List<MockRow> easyMocks(long userId) {
+        return jdbc.sql("""
+                SELECT x.id AS test_id, x.code, x.title, x.description AS about, tq.question_id, coalesce(ms.sure_days = 0, FALSE) AS open,
+                       coalesce(ms.last_bad_blank, FALSE) AS blank
+                FROM test x JOIN test_question tq ON tq.test_id = x.id JOIN question q ON q.id = tq.question_id
+                LEFT JOIN mistake_state ms ON ms.question_id = q.id AND ms.user_id = :uid
+                WHERE x.code LIKE 'crash-week-easy-%' AND x.code <> 'crash-week-easy-timed' AND x.status = 'PUBLISHED' AND q.answer_type = 'MCQ' AND q.solution_md IS NOT NULL
+                  AND NOT EXISTS (SELECT 1 FROM test_attempt ta WHERE ta.test_id = x.id AND ta.user_id = :uid AND ta.status = 'SUBMITTED')
+                ORDER BY x.sort_order, x.id, tq.position""").param("uid", userId).query(Rows.of(MockRow.class)).list();
     }
 
     /**

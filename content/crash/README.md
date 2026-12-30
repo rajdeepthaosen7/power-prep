@@ -88,3 +88,8 @@ full notes in 4 topics + summary, 28 PYQs: GATE 1992-2023 and APGCL 2023 Q83, Q8
 subject so each has about the same mix; seed 20261231. APGCL Q84 is REVIEWED (APSC's provisional key says D; XRA A sets
 the zero flag, as GATE 1995 Q1.20 also has it). Left out: GATE 2004 Q70 (as printed, no option fits).
 The full 100-question APSC-style revision papers (TODO list) are still to be made; these mocks can feed them.
+
+## Easy linked mocks (31 Dec 2026 to 2 Jan 2027)
+`crash-week-easy-1` to `-8` (one story each), `crash-week-easy-p2-1` to `-3` (Paper II only), `crash-week-easy-timed`: round 61 of `rounds.yml`, where the
+rules are. A mock there may have `parts` (named groups, shown as a tag on each question) in place of `questions`, and `minutes` for a fixed time.
+Shown on the web page `/plan`, saved on `/offline` (`offline/OfflinePackService`). "Easy mistakes" of a day: `POST /api/office/studied-mock/easy-mistakes`.
