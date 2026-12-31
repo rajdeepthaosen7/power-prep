@@ -1,0 +1,7 @@
+title: "Full solutions for 114 more GATE questions"
+lines:
+  - "114 more GATE past questions in the chapters of growing mock 5 (transistors, MOSFETs, inverters, faults and symmetrical components, differential equations and more) now have a full solution with the idea, the steps and why the other options are wrong."
+links:
+  - page: /practise
+    label: Practise
+prs: [221]

@@ -36823,17 +36823,33 @@ $V_1 = 0.9V_{dc}\sin(\text{half the width})$. Whole wave: $V_{dc}\sqrt{\text{wid
 ', '**Answer: (B) 112.8.**
 
 ### The idea
-Pulse in the middle of each half: fundamental = $0.9V\sin(\text{half width})$.
+One pulse in each half period, in the middle, with the width **d** (the rest of the time zero). A narrower pulse means less voltage:
 
-### This question
-$\sin d = \dfrac{0.75}{0.9} = 0.833$: 56.4°; width 112.8°. Option **(B)**.
+```formula
+fundamental, peak: $\dfrac{4V}{\pi}\sin\dfrac d2$, rms: $0.9V\sin\dfrac d2$. The n-th harmonic: $\dfrac{4V}{n\pi}\sin\dfrac{nd}{2}$
+```
+
+Watch what the picture shows: the **whole** width, half of it, or the gap at the sides. For a gap θ on each side: $d = 180^\circ - 2\theta$, and $\sin\dfrac d2 = \cos\theta$.
+
+### This question, step by step
+1. $0.9\sin\dfrac d2 = 0.75$.
+2. $\sin\dfrac d2 = \dfrac{0.75}{0.9003} = 0.833$.
+3. $\dfrac d2 = 56.4^\circ$.
+4. $d = $ **112.8°**, option **(B)** (official range 111 to 115).
 
 ### Why not the others
-- **(A) 56.4** half the width. The great trap.
-- **(C)**, **(D)** no.
+- **(A) 56.4** is only half of the pulse. This is the main trap. Always double at the end.
+- **(C) 120** would give $0.9\sin60^\circ = 78\%$. A bit too much.
+- **(D) 135.4** has no clear base. It would give 83%.
+
+A quick test: with the full width of 180° one has 90%. With 90° width $0.9\times0.707 = 64\%$. For 75% the width must lie between. ✓
+
+"Unipolar" means: in the positive half there are only the values +V and 0, never −V. "One pulse per half cycle" says that this is the single pulse from the formula.
+
+This way of control is simple, but at small voltages the harmonics become large. At 112.8° the third harmonic is $\dfrac13\cdot\dfrac{\sin169^\circ}{\sin56.4^\circ} = 7.5\%$. That is quite good, since 120° (third = 0) is near.
 
 ```remember
-**180° → 0.9. 120° → 0.78. 112.8° → 0.75 ✓.**
+rms = $0.9V\sin\dfrac d2$, then **double** the angle.
 ```
 ', 'READY', 'NAT', 111.0, 115.0, 1, 'OFFICIAL_KEY', 'gate-2019-25', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -36841,17 +36857,33 @@ $\sin d = \dfrac{0.75}{0.9} = 0.833$: 56.4°; width 112.8°. Option **(B)**.
 ', solution_md = '**Answer: (B) 112.8.**
 
 ### The idea
-Pulse in the middle of each half: fundamental = $0.9V\sin(\text{half width})$.
+One pulse in each half period, in the middle, with the width **d** (the rest of the time zero). A narrower pulse means less voltage:
 
-### This question
-$\sin d = \dfrac{0.75}{0.9} = 0.833$: 56.4°; width 112.8°. Option **(B)**.
+```formula
+fundamental, peak: $\dfrac{4V}{\pi}\sin\dfrac d2$, rms: $0.9V\sin\dfrac d2$. The n-th harmonic: $\dfrac{4V}{n\pi}\sin\dfrac{nd}{2}$
+```
+
+Watch what the picture shows: the **whole** width, half of it, or the gap at the sides. For a gap θ on each side: $d = 180^\circ - 2\theta$, and $\sin\dfrac d2 = \cos\theta$.
+
+### This question, step by step
+1. $0.9\sin\dfrac d2 = 0.75$.
+2. $\sin\dfrac d2 = \dfrac{0.75}{0.9003} = 0.833$.
+3. $\dfrac d2 = 56.4^\circ$.
+4. $d = $ **112.8°**, option **(B)** (official range 111 to 115).
 
 ### Why not the others
-- **(A) 56.4** half the width. The great trap.
-- **(C)**, **(D)** no.
+- **(A) 56.4** is only half of the pulse. This is the main trap. Always double at the end.
+- **(C) 120** would give $0.9\sin60^\circ = 78\%$. A bit too much.
+- **(D) 135.4** has no clear base. It would give 83%.
+
+A quick test: with the full width of 180° one has 90%. With 90° width $0.9\times0.707 = 64\%$. For 75% the width must lie between. ✓
+
+"Unipolar" means: in the positive half there are only the values +V and 0, never −V. "One pulse per half cycle" says that this is the single pulse from the formula.
+
+This way of control is simple, but at small voltages the harmonics become large. At 112.8° the third harmonic is $\dfrac13\cdot\dfrac{\sin169^\circ}{\sin56.4^\circ} = 7.5\%$. That is quite good, since 120° (third = 0) is near.
 
 ```remember
-**180° → 0.9. 120° → 0.78. 112.8° → 0.75 ✓.**
+rms = $0.9V\sin\dfrac d2$, then **double** the angle.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 111.0, nat_max = 115.0, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2019-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -36885,17 +36917,34 @@ $\sin d = \dfrac{0.75}{0.9} = 0.833$: 56.4°; width 112.8°. Option **(B)**.
 ', '**Answer: (B) 51.07.**
 
 ### The idea
-θ is the **gap** before the pulse, so a cosine: larger gap, less voltage.
+One pulse in each half period, in the middle, with the width **d** (the rest of the time zero). A narrower pulse means less voltage:
 
-### This question
-$\dfrac4\pi\cos\theta = 0.8$: $\cos\theta = 0.628$, 51.07°. Option **(B)**.
+```formula
+fundamental, peak: $\dfrac{4V}{\pi}\sin\dfrac d2$, rms: $0.9V\sin\dfrac d2$. The n-th harmonic: $\dfrac{4V}{n\pi}\sin\dfrac{nd}{2}$
+```
+
+Watch what the picture shows: the **whole** width, half of it, or the gap at the sides. For a gap θ on each side: $d = 180^\circ - 2\theta$, and $\sin\dfrac d2 = \cos\theta$.
+
+Here θ is the gap at the side. And the modulation index is defined in the question: peak of the fundamental ÷ dc voltage.
+
+### This question, step by step
+1. $\dfrac4\pi\cos\theta = 0.8$.
+2. $\cos\theta = 0.8\times0.7854 = 0.6283$.
+3. $\theta = $ **51.07°**, option **(B)** (official range 50 to 52).
 
 ### Why not the others
-- **(C) 38.93** half the pulse. The great trap.
-- **(A)** $\cos\theta = 0.8$. **(D)** no.
+- **(C) 38.93** is $90^\circ - 51.07^\circ$, half of the pulse. This is the main trap. It comes from $\sin\frac d2 = 0.628$. Look at the picture: θ is measured from zero to the start of the pulse.
+- **(A) 36.87** is $\cos^{-1}0.8$. The factor $\dfrac4\pi$ is forgotten.
+- **(D) 62.83** is the cosine, read as a percentage.
+
+The 325 V are not needed, since the ratio is asked. (325 V is the peak of 230 V mains, after a rectifier.)
+
+Width of the pulse: $180 - 2\times51.07 = 77.9^\circ$. Test: $\dfrac4\pi\sin38.9^\circ = 1.273\times0.628 = 0.8$ ✓.
+
+The largest possible index with this wave is $\dfrac4\pi = 1.27$, at θ = 0.
 
 ```remember
-**Gap: cos. Half pulse: sin. They add to 90°.**
+**Gap** θ: cos θ. **Width** d: sin(d/2).
 ```
 ', 'READY', 'NAT', 50.0, 52.0, 2, 'OFFICIAL_KEY', 'gate-2021-55', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -36907,17 +36956,34 @@ $\dfrac4\pi\cos\theta = 0.8$: $\cos\theta = 0.628$, 51.07°. Option **(B)**.
 ', solution_md = '**Answer: (B) 51.07.**
 
 ### The idea
-θ is the **gap** before the pulse, so a cosine: larger gap, less voltage.
+One pulse in each half period, in the middle, with the width **d** (the rest of the time zero). A narrower pulse means less voltage:
 
-### This question
-$\dfrac4\pi\cos\theta = 0.8$: $\cos\theta = 0.628$, 51.07°. Option **(B)**.
+```formula
+fundamental, peak: $\dfrac{4V}{\pi}\sin\dfrac d2$, rms: $0.9V\sin\dfrac d2$. The n-th harmonic: $\dfrac{4V}{n\pi}\sin\dfrac{nd}{2}$
+```
+
+Watch what the picture shows: the **whole** width, half of it, or the gap at the sides. For a gap θ on each side: $d = 180^\circ - 2\theta$, and $\sin\dfrac d2 = \cos\theta$.
+
+Here θ is the gap at the side. And the modulation index is defined in the question: peak of the fundamental ÷ dc voltage.
+
+### This question, step by step
+1. $\dfrac4\pi\cos\theta = 0.8$.
+2. $\cos\theta = 0.8\times0.7854 = 0.6283$.
+3. $\theta = $ **51.07°**, option **(B)** (official range 50 to 52).
 
 ### Why not the others
-- **(C) 38.93** half the pulse. The great trap.
-- **(A)** $\cos\theta = 0.8$. **(D)** no.
+- **(C) 38.93** is $90^\circ - 51.07^\circ$, half of the pulse. This is the main trap. It comes from $\sin\frac d2 = 0.628$. Look at the picture: θ is measured from zero to the start of the pulse.
+- **(A) 36.87** is $\cos^{-1}0.8$. The factor $\dfrac4\pi$ is forgotten.
+- **(D) 62.83** is the cosine, read as a percentage.
+
+The 325 V are not needed, since the ratio is asked. (325 V is the peak of 230 V mains, after a rectifier.)
+
+Width of the pulse: $180 - 2\times51.07 = 77.9^\circ$. Test: $\dfrac4\pi\sin38.9^\circ = 1.273\times0.628 = 0.8$ ✓.
+
+The largest possible index with this wave is $\dfrac4\pi = 1.27$, at θ = 0.
 
 ```remember
-**Gap: cos. Half pulse: sin. They add to 90°.**
+**Gap** θ: cos θ. **Width** d: sin(d/2).
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 50.0, nat_max = 52.0, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2021-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -37097,17 +37163,33 @@ Keep **four digits** when two near numbers are subtracted.
 ', '**Answer: (C) 20.00.**
 
 ### The idea
-To kill the third harmonic, cut 30° at each end (120° pulse). The fifth stays, as large against the fundamental as before.
+One pulse in each half period, in the middle, with the width **d** (the rest of the time zero). A narrower pulse means less voltage:
 
-### This question
-$\dfrac{\cos150°/5}{\cos30°}$: size $\dfrac15 = 20\%$. Option **(C)**.
+```formula
+fundamental, peak: $\dfrac{4V}{\pi}\sin\dfrac d2$, rms: $0.9V\sin\dfrac d2$. The n-th harmonic: $\dfrac{4V}{n\pi}\sin\dfrac{nd}{2}$
+```
+
+Watch what the picture shows: the **whole** width, half of it, or the gap at the sides. For a gap θ on each side: $d = 180^\circ - 2\theta$, and $\sin\dfrac d2 = \cos\theta$.
+
+### This question, step by step
+1. No third harmonic: $\sin\dfrac{3d}{2} = 0$, so $\dfrac{3d}{2} = 180^\circ$, $d = 120^\circ$ (σ = 30°).
+2. Fifth: $\dfrac15\sin300^\circ = \dfrac15\times(-0.866)$.
+3. Fundamental: $\sin60^\circ = 0.866$.
+4. Ratio: $\dfrac15 = $ **20.00%**, option **(C)** (official range 19.9 to 20.2).
 
 ### Why not the others
-- **(B) 11.55** shifts the numbers. The great trap.
-- **(A)** needs 72° or 144°. **(D)** the third of a square.
+- **(D) 33.33** is the third harmonic of a full square wave. This is a trap for those who only see "a third".
+- **(A) 0** thinks that the fifth goes away together with the third. For this d would have to be 144°.
+- **(B) 11.55** has no clear base.
+
+Is it a surprise that it is exactly 20%, as in the full square wave? With d = 120° all sines have the size 0.866 (60°, 300°, 420° …). So they cancel, and only $\dfrac1n$ is left. Only the harmonics 3, 9, 15 vanish. The others keep their usual ratio.
+
+The same wave is the line voltage of a three-phase bridge in 180° mode. So also there: no third, fifth 20%, seventh 14.3%.
+
+"Magnitude": the minus sign does not count.
 
 ```remember
-**120° pulse: no 3, 9, 15. The others stay at 1/n.**
+d = 120°: **no triples**, all others stay 1/n.
 ```
 ', 'READY', 'NAT', 19.9, 20.2, 2, 'OFFICIAL_KEY', 'gate-2020-22', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -37117,17 +37199,33 @@ $\dfrac{\cos150°/5}{\cos30°}$: size $\dfrac15 = 20\%$. Option **(C)**.
 ', solution_md = '**Answer: (C) 20.00.**
 
 ### The idea
-To kill the third harmonic, cut 30° at each end (120° pulse). The fifth stays, as large against the fundamental as before.
+One pulse in each half period, in the middle, with the width **d** (the rest of the time zero). A narrower pulse means less voltage:
 
-### This question
-$\dfrac{\cos150°/5}{\cos30°}$: size $\dfrac15 = 20\%$. Option **(C)**.
+```formula
+fundamental, peak: $\dfrac{4V}{\pi}\sin\dfrac d2$, rms: $0.9V\sin\dfrac d2$. The n-th harmonic: $\dfrac{4V}{n\pi}\sin\dfrac{nd}{2}$
+```
+
+Watch what the picture shows: the **whole** width, half of it, or the gap at the sides. For a gap θ on each side: $d = 180^\circ - 2\theta$, and $\sin\dfrac d2 = \cos\theta$.
+
+### This question, step by step
+1. No third harmonic: $\sin\dfrac{3d}{2} = 0$, so $\dfrac{3d}{2} = 180^\circ$, $d = 120^\circ$ (σ = 30°).
+2. Fifth: $\dfrac15\sin300^\circ = \dfrac15\times(-0.866)$.
+3. Fundamental: $\sin60^\circ = 0.866$.
+4. Ratio: $\dfrac15 = $ **20.00%**, option **(C)** (official range 19.9 to 20.2).
 
 ### Why not the others
-- **(B) 11.55** shifts the numbers. The great trap.
-- **(A)** needs 72° or 144°. **(D)** the third of a square.
+- **(D) 33.33** is the third harmonic of a full square wave. This is a trap for those who only see "a third".
+- **(A) 0** thinks that the fifth goes away together with the third. For this d would have to be 144°.
+- **(B) 11.55** has no clear base.
+
+Is it a surprise that it is exactly 20%, as in the full square wave? With d = 120° all sines have the size 0.866 (60°, 300°, 420° …). So they cancel, and only $\dfrac1n$ is left. Only the harmonics 3, 9, 15 vanish. The others keep their usual ratio.
+
+The same wave is the line voltage of a three-phase bridge in 180° mode. So also there: no third, fifth 20%, seventh 14.3%.
+
+"Magnitude": the minus sign does not count.
 
 ```remember
-**120° pulse: no 3, 9, 15. The others stay at 1/n.**
+d = 120°: **no triples**, all others stay 1/n.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 19.9, nat_max = 20.2, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2020-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -38622,17 +38720,36 @@ $$R_\text{total} = R + \frac{R}{2} = 1.5R, \qquad P = \frac{V_d^2}{1.5R}$$
 ', '**Answer: (A) 9.**
 
 ### The idea
-In 120° mode only two switches conduct: two phases in series, the third hangs free.
+The two simple ways to run a three-phase bridge:
 
-### This question
-$\dfrac{600^2}{40} = 9000$ W, all the time. Option **(A)**.
+| | 180° mode | 120° mode |
+|---|---|---|
+| switches on at a time | 3 | 2 |
+| phase voltage (star), rms | $\dfrac{\sqrt2}{3}V_{dc} = 0.471V_{dc}$ | $\dfrac{V_{dc}}{\sqrt6} = 0.408V_{dc}$ |
+| line voltage, rms | $\sqrt{\dfrac23}V_{dc} = 0.816V_{dc}$ | $\dfrac{V_{dc}}{\sqrt2} = 0.707V_{dc}$ |
+
+In 120° mode always only **two** switches conduct: one above, one below. So the current flows through two phases in series. The third phase is open. With resistors this is a plain series circuit.
+
+### This question, step by step
+1. $I = \dfrac{600}{20 + 20} = 15$ A.
+2. $P = 600\times15 = 9000$ W $= $ **9 kW**, option **(A)** (official range 8.5 to 9.5).
+
+This holds at each moment, only the pair of phases changes. So the power is constant.
 
 ### Why not the others
-- **(B) 12** the 180° mode. The great trap.
-- **(C)** one phase alone. **(D)** no.
+- **(B) 12** is the value for 180° mode. This is the main trap. There one phase lies in series with two in parallel: $20 + 10 = 30$ Ω, $\dfrac{600^2}{30} = 12$ kW.
+- **(C) 18** would be 600 V at one resistor of 20 Ω.
+- **(D) 27** is three times 9.
+
+### Check
+Phase voltage: $\dfrac{600}{\sqrt6} = 245$ V. $3\times\dfrac{245^2}{20} = 9$ kW ✓.
+
+No table is needed. Draw which switches are on, and calculate the simple dc circuit. This works for each resistive load.
+
+An advantage of the 120° mode: between two switches of one leg there is a pause of 60°. So a short circuit through the leg is hardly possible.
 
 ```remember
-**120°: V²/2R. 180°: V²/1.5R.**
+120°: **two** phases in series. 180°: one in series with two parallel.
 ```
 ', 'READY', 'NAT', 8.5, 9.5, 1, 'OFFICIAL_KEY', 'gate-2017-1-25', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -38642,17 +38759,36 @@ $\dfrac{600^2}{40} = 9000$ W, all the time. Option **(A)**.
 ', solution_md = '**Answer: (A) 9.**
 
 ### The idea
-In 120° mode only two switches conduct: two phases in series, the third hangs free.
+The two simple ways to run a three-phase bridge:
 
-### This question
-$\dfrac{600^2}{40} = 9000$ W, all the time. Option **(A)**.
+| | 180° mode | 120° mode |
+|---|---|---|
+| switches on at a time | 3 | 2 |
+| phase voltage (star), rms | $\dfrac{\sqrt2}{3}V_{dc} = 0.471V_{dc}$ | $\dfrac{V_{dc}}{\sqrt6} = 0.408V_{dc}$ |
+| line voltage, rms | $\sqrt{\dfrac23}V_{dc} = 0.816V_{dc}$ | $\dfrac{V_{dc}}{\sqrt2} = 0.707V_{dc}$ |
+
+In 120° mode always only **two** switches conduct: one above, one below. So the current flows through two phases in series. The third phase is open. With resistors this is a plain series circuit.
+
+### This question, step by step
+1. $I = \dfrac{600}{20 + 20} = 15$ A.
+2. $P = 600\times15 = 9000$ W $= $ **9 kW**, option **(A)** (official range 8.5 to 9.5).
+
+This holds at each moment, only the pair of phases changes. So the power is constant.
 
 ### Why not the others
-- **(B) 12** the 180° mode. The great trap.
-- **(C)** one phase alone. **(D)** no.
+- **(B) 12** is the value for 180° mode. This is the main trap. There one phase lies in series with two in parallel: $20 + 10 = 30$ Ω, $\dfrac{600^2}{30} = 12$ kW.
+- **(C) 18** would be 600 V at one resistor of 20 Ω.
+- **(D) 27** is three times 9.
+
+### Check
+Phase voltage: $\dfrac{600}{\sqrt6} = 245$ V. $3\times\dfrac{245^2}{20} = 9$ kW ✓.
+
+No table is needed. Draw which switches are on, and calculate the simple dc circuit. This works for each resistive load.
+
+An advantage of the 120° mode: between two switches of one leg there is a pause of 60°. So a short circuit through the leg is hardly possible.
 
 ```remember
-**120°: V²/2R. 180°: V²/1.5R.**
+120°: **two** phases in series. 180°: one in series with two parallel.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 8.5, nat_max = 9.5, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017-1-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -38839,17 +38975,35 @@ where $\omega = 2\pi \times 40$ rad/s is the fundamental frequency. The modulati
 ', '**Answer: (A) 169.71.**
 
 ### The idea
-SPWM: phase peak = M × half the DC.
+Sine PWM compares a sine (what we want) with a fast triangle. The output is a fast row of pulses whose average follows the sine.
 
-### This question
-$0.8\cdot300 = 240$; $\div\sqrt2 = 169.7$ V. Option **(A)**.
+```formula
+peak of the fundamental $= m\times$ (the height to which the output swings)
+```
+
+One leg against the middle point swings to $\pm\dfrac{V_{dc}}{2}$. So one phase: $m\,\dfrac{V_{dc}}{2}$. A single-phase full bridge swings to $\pm V_{dc}$.
+
+### This question, step by step
+1. $m = \dfrac{0.8}{1} = 0.8$.
+2. Peak of a phase: $0.8\times\dfrac{600}{2} = 240$ V.
+3. rms: $\dfrac{240}{\sqrt2} = $ **169.71 V**, option **(A)**.
 
 ### Why not the others
-- **(D) 212** without M. **(B)** half the DC. The great traps.
-- **(C)** no.
+- **(D) 212.13** is $\dfrac{300}{\sqrt2}$: the 0.8 is forgotten. This is a good trap for a hasty reader.
+- **(C) 424.26** is $\dfrac{600}{\sqrt2}$.
+- **(B) 300** is half of the dc voltage.
+- 240 V, the peak, would be the usual main trap. It is not offered.
+
+Are the 40 Hz and 10 kHz needed? No. They only say how many triangles fit into one sine: 250. That is a high number, so the motor current is nearly a pure sine.
+
+The line voltage would be $169.7\times\sqrt3 = 294$ V.
+
+A motor for 400 V at 50 Hz needs at 40 Hz 320 V. So this converter with 600 V and m = 0.8 gives a bit less. With m = 1: 367 V. This is the known weakness of plain sine PWM. With an added third harmonic one gets 15% more.
+
+Compare with a six-step inverter: $0.45\times600 = 270$ V per phase.
 
 ```remember
-**Peak, then ÷√2. Line: · √3 = 294 V.**
+Phase rms $= \dfrac{m\,V_{dc}}{2\sqrt2} = 0.354\,m\,V_{dc}$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2025-46', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -38865,17 +39019,35 @@ where $\omega = 2\pi \times 40$ rad/s is the fundamental frequency. The modulati
 ', solution_md = '**Answer: (A) 169.71.**
 
 ### The idea
-SPWM: phase peak = M × half the DC.
+Sine PWM compares a sine (what we want) with a fast triangle. The output is a fast row of pulses whose average follows the sine.
 
-### This question
-$0.8\cdot300 = 240$; $\div\sqrt2 = 169.7$ V. Option **(A)**.
+```formula
+peak of the fundamental $= m\times$ (the height to which the output swings)
+```
+
+One leg against the middle point swings to $\pm\dfrac{V_{dc}}{2}$. So one phase: $m\,\dfrac{V_{dc}}{2}$. A single-phase full bridge swings to $\pm V_{dc}$.
+
+### This question, step by step
+1. $m = \dfrac{0.8}{1} = 0.8$.
+2. Peak of a phase: $0.8\times\dfrac{600}{2} = 240$ V.
+3. rms: $\dfrac{240}{\sqrt2} = $ **169.71 V**, option **(A)**.
 
 ### Why not the others
-- **(D) 212** without M. **(B)** half the DC. The great traps.
-- **(C)** no.
+- **(D) 212.13** is $\dfrac{300}{\sqrt2}$: the 0.8 is forgotten. This is a good trap for a hasty reader.
+- **(C) 424.26** is $\dfrac{600}{\sqrt2}$.
+- **(B) 300** is half of the dc voltage.
+- 240 V, the peak, would be the usual main trap. It is not offered.
+
+Are the 40 Hz and 10 kHz needed? No. They only say how many triangles fit into one sine: 250. That is a high number, so the motor current is nearly a pure sine.
+
+The line voltage would be $169.7\times\sqrt3 = 294$ V.
+
+A motor for 400 V at 50 Hz needs at 40 Hz 320 V. So this converter with 600 V and m = 0.8 gives a bit less. With m = 1: 367 V. This is the known weakness of plain sine PWM. With an added third harmonic one gets 15% more.
+
+Compare with a six-step inverter: $0.45\times600 = 270$ V per phase.
 
 ```remember
-**Peak, then ÷√2. Line: · √3 = 294 V.**
+Phase rms $= \dfrac{m\,V_{dc}}{2\sqrt2} = 0.354\,m\,V_{dc}$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -38905,18 +39077,33 @@ $0.8\cdot300 = 240$; $\div\sqrt2 = 169.7$ V. Option **(A)**.
 ', '**Answer: (B) 0.47.**
 
 ### The idea
-Find the converter''s voltage from its power and current. Then compare its peak with half the DC. The signs only show the direction.
+Sine PWM compares a sine (what we want) with a fast triangle. The output is a fast row of pulses whose average follows the sine.
+
+```formula
+peak of the fundamental $= m\times$ (the height to which the output swings)
+```
+
+One leg against the middle point swings to $\pm\dfrac{V_{dc}}{2}$. So one phase: $m\,\dfrac{V_{dc}}{2}$. A single-phase full bridge swings to $\pm V_{dc}$.
 
 ### This question, step by step
-1. $\dfrac{5000}{3\cdot10} = 166.7$ V; peak 235.7
-2. $\div500 = 0.47$. Option **(B)**.
+1. Apparent power: $\sqrt{4000^2 + 3000^2} = 5000$ VA.
+2. $5000 = 3\times V_{ph}\times10$, so $V_{ph} = 166.7$ V rms.
+3. Peak: $166.7\times\sqrt2 = 235.7$ V.
+4. $m = \dfrac{235.7}{500} = $ **0.47**, option **(B)**.
 
 ### Why not the others
-- **(A) 0.33** rms. **(D) 0.82** the line peak. The great traps.
-- **(C)** no.
+- **(D) 0.82** uses the line voltage: $0.47\times\sqrt3$. This is the main trap.
+- **(A) 0.33** uses the rms value instead of the peak: $\dfrac{166.7}{500}$.
+- **(C) 0.58** is only $\dfrac{1}{\sqrt3}$.
+
+What do the minus signs mean? The converter supplies −4000 W, so it **takes** 4 kW from the grid. It works as a rectifier. For the modulation index only the size of the voltage counts, not the direction of the power.
+
+So three things have to be right: phase, not line. Peak, not rms. Half of the dc voltage, not the whole. Write them down in this order at each PWM question.
+
+Such converters are everywhere today: solar plants, batteries, wind turbines, electric trains that brake into the net.
 
 ```remember
-**3-4-5 gives 5000 VA at once.**
+$m = \dfrac{\text{phase, peak}}{V_{dc}/2}$.
 ```
 ', 'READY', 'NAT', 0.46, 0.48, 2, 'UNVERIFIED', 'gate-2022-60', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -38924,18 +39111,33 @@ Find the converter''s voltage from its power and current. Then compare its peak 
 ', solution_md = '**Answer: (B) 0.47.**
 
 ### The idea
-Find the converter''s voltage from its power and current. Then compare its peak with half the DC. The signs only show the direction.
+Sine PWM compares a sine (what we want) with a fast triangle. The output is a fast row of pulses whose average follows the sine.
+
+```formula
+peak of the fundamental $= m\times$ (the height to which the output swings)
+```
+
+One leg against the middle point swings to $\pm\dfrac{V_{dc}}{2}$. So one phase: $m\,\dfrac{V_{dc}}{2}$. A single-phase full bridge swings to $\pm V_{dc}$.
 
 ### This question, step by step
-1. $\dfrac{5000}{3\cdot10} = 166.7$ V; peak 235.7
-2. $\div500 = 0.47$. Option **(B)**.
+1. Apparent power: $\sqrt{4000^2 + 3000^2} = 5000$ VA.
+2. $5000 = 3\times V_{ph}\times10$, so $V_{ph} = 166.7$ V rms.
+3. Peak: $166.7\times\sqrt2 = 235.7$ V.
+4. $m = \dfrac{235.7}{500} = $ **0.47**, option **(B)**.
 
 ### Why not the others
-- **(A) 0.33** rms. **(D) 0.82** the line peak. The great traps.
-- **(C)** no.
+- **(D) 0.82** uses the line voltage: $0.47\times\sqrt3$. This is the main trap.
+- **(A) 0.33** uses the rms value instead of the peak: $\dfrac{166.7}{500}$.
+- **(C) 0.58** is only $\dfrac{1}{\sqrt3}$.
+
+What do the minus signs mean? The converter supplies −4000 W, so it **takes** 4 kW from the grid. It works as a rectifier. For the modulation index only the size of the voltage counts, not the direction of the power.
+
+So three things have to be right: phase, not line. Peak, not rms. Half of the dc voltage, not the whole. Write them down in this order at each PWM question.
+
+Such converters are everywhere today: solar plants, batteries, wind turbines, electric trains that brake into the net.
 
 ```remember
-**3-4-5 gives 5000 VA at once.**
+$m = \dfrac{\text{phase, peak}}{V_{dc}/2}$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.46, nat_max = 0.48, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2022-60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
