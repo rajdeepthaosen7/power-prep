@@ -1,7 +1,7 @@
 **Answer: (B) Javokhir Sindarov.**
 
 ### The idea, as a story
-Singapore, 12 December **2024**: **D. Gukesh**, 18, beats Ding Liren in the 14th game and becomes the youngest champion ever. A champion must defend his crown against the winner of the **Candidates**. In 2026 this was a boy almost as young: **Javokhir Sindarov** from **Uzbekistan**, born in 2005, who had won the World Cup in **Goa** in November 2025 just before.
+Singapore, 12 December **2024**: **D. Gukesh**, 18, beats Ding Liren in the 14th game and becomes the youngest champion ever. A champion must defend his crown against the winner of the **Candidates**. In 2026 this was a boy almost as young: **Javokhir Sindarov** from **Uzbekistan**, born in 2005, who had won the World Cup in **Goa** in November 2025. In **Geneva**, on 10 December **2026**, he beat Gukesh **7½ to 5½** with one game to spare. The new champion had turned 21 two days before.
 
 ### This question
 → **Javokhir Sindarov**. Option **(B)**.
@@ -12,7 +12,7 @@ Singapore, 12 December **2024**: **D. Gukesh**, 18, beats Ding Liren in the 14th
 - **(D) Fabiano Caruana**: challenger of 2018.
 
 ### Champions in a row
-Kasparov → Kramnik → **Anand** (2007 to 2013) → Carlsen → Ding (2023) → **Gukesh (2024)**
+Kasparov → Kramnik → **Anand** (2007 to 2013) → Carlsen → Ding (2023) → **Gukesh (2024)** → **Sindarov (2026)**
 
 ### Uzbekistan in chess?
 Yes: young, hungry team; gold at the Olympiad of 2022 in Chennai.
@@ -27,5 +27,5 @@ Yes: young, hungry team; gold at the Olympiad of 2022 in Chennai.
 Chess comes from India: *chaturanga*, Gupta time: four parts of an army.
 
 ```remember
-Gukesh beat **Ding**, now defends against **Sindarov** (Uzbekistan).
+Gukesh beat **Ding** (2024) and lost to **Sindarov** of Uzbekistan (**2026**); he stays the **youngest** champion ever.
 ```
