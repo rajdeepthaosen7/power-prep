@@ -16,6 +16,9 @@ interface DashboardRepository {
     /** Study days from {@code from} (inclusive), Indian date, counting only work in the scope. */
     List<Dashboard.Day> days(long userId, LocalDate from, Scope scope);
 
+    /** Every answer of one Indian day, the latest first. */
+    List<Activity.Row> answers(long userId, LocalDate day);
+
     record PaperRow(String source, int year, String setCode, int oneMarkPaper, int oneMarkPortal, int oneMarkSolved,
                     int twoMarkPaper, int twoMarkPortal, int twoMarkSolved, String basis) {}
 

@@ -123,4 +123,21 @@ class JdbcDashboardRepository implements DashboardRepository {
             .param("uid", userId).param("from", from).param("scope", scope.name()).param("gs", Scope.GS_SLUG)
             .query(Rows.of(Dashboard.Day.class)).list();
     }
+
+    @Override
+    public List<Activity.Row> answers(long userId, LocalDate day) {
+        return jdbc.sql("""
+                SELECT a.id, a.attempted_at AS at, q.id AS question_id, q.num, coalesce(c.part, s.name) AS subject, c.name AS chapter,
+                       left(q.stem_md, 600) AS stem, a.is_correct AS correct, a.self_mark, a.mode, a.test_attempt_id AS try_id,
+                       t.title AS try_title, a.time_ms
+                FROM attempt a JOIN question q ON q.id = a.question_id JOIN subject s ON s.id = q.subject_id
+                LEFT JOIN topic tp ON tp.id = q.topic_id LEFT JOIN chapter c ON c.id = tp.chapter_id
+                LEFT JOIN test_attempt ta ON ta.id = a.test_attempt_id LEFT JOIN test t ON t.id = ta.test_id
+                LEFT JOIN test_question tq ON tq.test_id = ta.test_id AND tq.question_id = a.question_id
+                WHERE a.user_id = :uid AND a.attempted_at >= (:day::date::timestamp AT TIME ZONE 'Asia/Kolkata')
+                  AND a.attempted_at < ((:day::date + 1)::timestamp AT TIME ZONE 'Asia/Kolkata')
+                -- a timed test saves all its answers at one moment: there the order of the test
+                ORDER BY a.attempted_at DESC, tq.position, a.id DESC""")
+            .param("uid", userId).param("day", day).query(Rows.of(Activity.Row.class)).list();
+    }
 }

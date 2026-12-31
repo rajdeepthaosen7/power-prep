@@ -23,13 +23,35 @@ class JdbcMockReportRepository implements MockReportRepository {
             .param("uid", userId).query(Rows.of(TestRow.class)).list();
     }
 
+    /**
+     * known_score: the score with every guess taken as left blank, the same rule as guessView.ts on the web (the result page). Where the switch
+     * "Experiment" was used, a guess is every answer given after it, and an answer changed then counts as it was first; in the
+     * other tries it is every answer marked as guessed or not known. Marks as in TestScore.
+     */
     @Override
     public List<TryRow> tries(long userId) {
         return jdbc.sql("""
+                WITH answer AS (
+                  SELECT ta.id AS try_id, a.is_correct AS final,
+                         CASE WHEN e.part IS NOT NULL THEN e.before_correct
+                              WHEN a.self_mark IN ('GUESSED', 'DONT_KNOW') AND NOT EXISTS (SELECT 1 FROM test_experiment x WHERE x.test_attempt_id = ta.id) THEN NULL
+                              ELSE a.is_correct END AS known,
+                         CASE WHEN ta.style = 'GATE' THEN coalesce(tq.marks, 1) ELSE t.marks_correct END AS plus,
+                         CASE WHEN ta.style <> 'GATE' THEN t.marks_wrong WHEN q.answer_type = 'MCQ' THEN round(coalesce(tq.marks, 1) / 3, 3) ELSE 0 END AS minus
+                  FROM test_attempt ta JOIN test t ON t.id = ta.test_id JOIN test_question tq ON tq.test_id = ta.test_id
+                  JOIN question q ON q.id = tq.question_id
+                  LEFT JOIN attempt a ON a.test_attempt_id = ta.id AND a.question_id = tq.question_id
+                  LEFT JOIN test_experiment e ON e.test_attempt_id = ta.id AND e.question_id = tq.question_id
+                  WHERE ta.user_id = :uid AND ta.status = 'SUBMITTED'),
+                guesses AS (
+                  SELECT try_id, sum(CASE WHEN known THEN plus WHEN NOT known THEN -minus ELSE 0 END
+                                   - CASE WHEN final THEN plus WHEN NOT final THEN -minus ELSE 0 END) AS off
+                  FROM answer WHERE known IS DISTINCT FROM final GROUP BY try_id)
                 SELECT ta.id, ta.test_id, ta.status, ta.started_at, ta.submitted_at, ta.score, ta.max_score, ta.n_correct,
                        ta.n_wrong, ta.n_unattempted AS n_blank, ta.time_ms, ta.mode, ta.style,
-                       (SELECT count(*) FROM attempt a WHERE a.test_attempt_id = ta.id)::int AS answers_saved
-                FROM test_attempt ta WHERE ta.user_id = :uid ORDER BY ta.started_at, ta.id""")
+                       (SELECT count(*) FROM attempt a WHERE a.test_attempt_id = ta.id)::int AS answers_saved,
+                       ta.score + coalesce(g.off, 0) AS known_score
+                FROM test_attempt ta LEFT JOIN guesses g ON g.try_id = ta.id WHERE ta.user_id = :uid ORDER BY ta.started_at, ta.id""")
             .param("uid", userId).query(Rows.of(TryRow.class)).list();
     }
 

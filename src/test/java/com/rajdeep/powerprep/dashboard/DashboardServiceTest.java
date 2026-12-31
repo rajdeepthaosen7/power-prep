@@ -3,6 +3,7 @@ package com.rajdeep.powerprep.dashboard;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
+import com.rajdeep.powerprep.question.SourceView;
 import java.time.Clock;
 import java.time.DayOfWeek;
 import java.time.Instant;
@@ -55,12 +56,25 @@ class DashboardServiceTest {
             public List<Dashboard.Subject> subjects(long u, Scope s) { return List.of(); }
             public List<HeatRowData> heat(long u) { return List.of(); }
             public List<Dashboard.Day> days(long u, LocalDate from, Scope s) { askedFrom = from; askedScope = s; return List.of(); }
+            public List<Activity.Row> answers(long u, LocalDate day) { return List.of(); }
         };
-        var d = new DashboardService(repo, clock).dashboard(7, Scope.PAPER1);
+        var d = new DashboardService(repo, null, clock).dashboard(7, Scope.PAPER1);
         assertEquals(LocalDate.of(2026, 12, 12), d.calendar().today());
         assertEquals(DayOfWeek.MONDAY, d.calendar().from().getDayOfWeek());
         assertEquals(d.calendar().from(), repo.askedFrom);
         assertEquals(LocalDate.of(2026, 6, 8), d.calendar().from());
         assertEquals(Scope.PAPER1, repo.askedScope);
+    }
+
+    @Test
+    void anAnswerNamesThePaperThatAskedItFirst() {
+        SourceView apgcl = source("APGCL-2023", false), gate = source("GATE-2005", true);
+        assertEquals(gate, DashboardService.mainSource(List.of(apgcl, gate)));
+        assertEquals(apgcl, DashboardService.mainSource(List.of(apgcl)));
+        assertNull(DashboardService.mainSource(null), "our own question");
+    }
+
+    private static SourceView source(String code, boolean primary) {
+        return new SourceView(code, "GATE", "GATE EE", 2005, null, "1", null, primary, null, null);
     }
 }

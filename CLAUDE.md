@@ -124,6 +124,11 @@ included (lessons `gs-*`; numbered `GA1`-`GA10` where the paper numbers them apa
   API `GET /api/admin/mock-log` (package `mockreport`), table `mock_log`. **This repo is public: never put an entry, a score or a remark of
   his in a file here.** An entry is one row, written straight into the database, so it needs no PR, no release and no What's new entry.
   Its text is `- **Label:** text` lines; writing the same `test_attempt_id` again replaces the entry (`ON CONFLICT (test_attempt_id) DO UPDATE`).
+  The owner reads the same entries on `/mentor`: the lines `Result`, `Showed`, `Suggested` and `To check next time` come first there, and
+  `Suggested` / `To check next time` of the newest entry are cut at each `;` into points at the top. So keep those labels and put one advice between two `;`.
+- Activity and Mentor (owner, 30 and 28 Dec 2026): `/activity` = day squares and every answer of a day (`GET /api/activity`, `/api/activity/{day}`,
+  package `dashboard`; Indian days from midnight); `/mentor` = next step, both scores, chapters, reviews (`GET /api/mentor/chapters`, package `mentor`:
+  first answers of the last 30 days). `knownScore` in the mock report is the score without guesses, the same rule as `guessView.ts` in power-prep-web: change both.
 - Reported questions (`/reports`, owner 25 Dec 2026: "a report button that will collect such questions, with optional comments"): "Report a
   problem" is under every question, also in a running test (it never touches the attempt). When he says questions are broken, read this page
   first: one entry per question with its key, stored text and options, where it was reported from and his comments. After a fix is live, press
