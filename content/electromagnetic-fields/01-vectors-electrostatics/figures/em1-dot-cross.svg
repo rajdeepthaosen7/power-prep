@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 240">
+<line x1="40.0" y1="180.0" x2="262.0" y2="180.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="270.0,180.0 262.0,183.6 262.0,176.4" fill="#2f6bff"/>
+<line x1="40.0" y1="180.0" x2="193.4" y2="74.5" stroke="#e5484d" stroke-width="2.4"/><polygon points="200.0,70.0 195.4,77.5 191.4,71.6" fill="#e5484d"/>
+<line x1="200.0" y1="70.0" x2="200.0" y2="180.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<polyline points="80.0,180.0 80.0,179.4 80.0,178.8 80.0,178.2 79.9,177.6 79.9,177.0 79.8,176.4 79.8,175.8 79.7,175.2 79.6,174.6 79.5,174.0 79.5,173.4 79.3,172.8 79.2,172.2 79.1,171.6 79.0,171.0 78.8,170.5 78.7,169.9 78.5,169.3 78.4,168.7 78.2,168.1 78.0,167.6 77.8,167.0 77.6,166.4 77.4,165.9 77.2,165.3 77.0,164.7 76.7,164.2 76.5,163.6 76.2,163.1 76.0,162.5 75.7,162.0 75.4,161.5 75.2,160.9 74.9,160.4 74.6,159.9 74.3,159.4 74.0,158.9 73.6,158.3 73.3,157.8 73.0,157.3" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="262.0" y="198.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">A</text>
+<text x="210.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">B</text>
+<text x="92.0" y="164.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">θ</text>
+<line x1="40.0" y1="190.0" x2="200.0" y2="190.0" stroke="#1f9d55" stroke-width="4"/>
+<text x="120.0" y="206.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">shadow = B cos θ</text>
+<text x="150.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A · B = A × (shadow of B on A)</text>
+<polygon points="350.0,180.0 520.0,180.0 600.0,80.0 430.0,80.0" stroke="currentColor" fill="#1f9d55" fill-opacity="0.15" stroke-width="0.8" stroke-linejoin="round"/>
+<line x1="350.0" y1="180.0" x2="512.0" y2="180.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="520.0,180.0 512.0,183.6 512.0,176.4" fill="#2f6bff"/>
+<line x1="350.0" y1="180.0" x2="425.0" y2="86.2" stroke="#e5484d" stroke-width="2.4"/><polygon points="430.0,80.0 427.8,88.5 422.2,84.0" fill="#e5484d"/>
+<line x1="430.0" y1="80.0" x2="430.0" y2="180.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<polyline points="384.0,180.0 384.0,179.2 384.0,178.5 383.9,177.7 383.9,177.0 383.8,176.2 383.7,175.5 383.6,174.7 383.5,174.0 383.3,173.2 383.2,172.5 383.0,171.8 382.8,171.0 382.6,170.3 382.4,169.6 382.1,168.9 381.9,168.1 381.6,167.4 381.3,166.7 381.0,166.0 380.7,165.4 380.4,164.7 380.0,164.0 379.6,163.3 379.3,162.7 378.9,162.0 378.5,161.4 378.0,160.8 377.6,160.2 377.2,159.6 376.7,159.0 376.2,158.4 375.7,157.8 375.2,157.2 374.7,156.7 374.2,156.1 373.7,155.6 373.1,155.1 372.6,154.6 372.0,154.1 371.4,153.6" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="394.0" y="164.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">θ</text>
+<text x="515.0" y="198.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">A</text>
+<text x="422.0" y="66.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">B</text>
+<text x="438.0" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">B sin θ</text>
+<text x="480.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">|A × B| = area of the parallelogram</text>
+<text x="530.0" y="110.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">area</text>
+<text x="475.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">direction: square to the page (right-hand rule)</text>
+</svg>

@@ -1,0 +1,7 @@
+title: "Fields Chapter 1 rewritten from the basics, for GATE mock 1"
+lines:
+  - "Vectors, divergence and curl, Coulomb, Gauss and potential are now taught step by step. Every formula is built in front of you, with 23 pictures and 30 worked examples."
+  - "The GATE questions of 2008 to 2026 are used as examples. The APSC, GATE and Full content buttons work here too."
+links:
+  - chapter: electromagnetic-fields/vectors-electrostatics
+prs: []

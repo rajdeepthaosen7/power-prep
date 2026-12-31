@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 230">
+<rect x="220.0" y="80.0" width="130.0" height="90.0" rx="0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2"/>
+<polyline points="220.0,80.0 250.0,50.0 380.0,50.0 350.0,80.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="350.0,80.0 380.0,50.0 380.0,140.0 350.0,170.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/>
+<line x1="110.0" y1="125.0" x2="206.0" y2="125.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="214.0,125.0 206.0,128.6 206.0,121.4" fill="#e5484d"/>
+<line x1="368.0" y1="110.0" x2="502.0" y2="110.0" stroke="#e5484d" stroke-width="3.4"/><polygon points="510.0,110.0 502.0,113.6 502.0,106.4" fill="#e5484d"/>
+<text x="110.0" y="100.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">enters:</text>
+<text x="110.0" y="145.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">Aₓ · Δy Δz</text>
+<text x="480.0" y="86.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">leaves:</text>
+<text x="500.0" y="134.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">(Aₓ + change over Δx) · Δy Δz</text>
+<line x1="285.0" y1="184.0" x2="226.0" y2="184.0" stroke="currentColor" stroke-width="1.2"/><polygon points="220.0,184.0 226.0,181.3 226.0,186.7" fill="currentColor"/><line x1="285.0" y1="184.0" x2="344.0" y2="184.0" stroke="currentColor" stroke-width="1.2"/><polygon points="350.0,184.0 344.0,186.7 344.0,181.3" fill="currentColor"/>
+<text x="285.0" y="198.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Δx</text>
+<text x="208.0" y="158.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Δz</text>
+<text x="372.0" y="172.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Δy</text>
+<text x="300.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">leaves − enters = only the change of Aₓ is left</text>
+</svg>
