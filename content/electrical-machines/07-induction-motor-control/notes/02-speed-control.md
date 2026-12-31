@@ -62,6 +62,22 @@ $400 \div 40 = 10$ V per Hz
 :::step Flux ratio $\fx{= (V/f)_{new} \div (V/f)_{rated}}$
 $10 \div 8 = 1.25$
 :::answer $\ans{\text{flux rises to 1.25 times rated}}$: deep into saturation, with a very large magnetising current. To keep the flux at rated, the drive should give $8 \times 40 = 320$ V at 40 Hz.
+:::more **Longer waves with the same height:** more water moves in each.
+
+**Wrong turns**
+- 0.8.
+- No change: "voltage is the same".
+- 1.25² .
+
+**What does the motor feel?** The iron's knee lies at about 1.1 times rated flux: at 1.25 the magnetising current may be 3 to 5 times: more than full load, even without load: burns in minutes ✓.
+
+**The same mistake in life:** a 60 Hz American motor for 460 V put on 415 V, 50 Hz: 8.3 against 7.67 V/Hz: +8%: just tolerable; a 400 V, 60 Hz machine on 400 V, 50 Hz: +20%: not.
+
+**The other way:** 50 Hz motor on 60 Hz: thinner flux: harmless but weaker ✓ example 3.
+
+**Transformers:** the same rule: over-fluxing relay (V/f) at power stations.
+
+**With 320 V, 40 Hz:** torque as rated, speed 80%, power 80% ✓ constant torque region.
 :::remember **φ ∝ V/f: lower both together.**
 ```
 
@@ -113,6 +129,26 @@ $4200 \div 6 = 700$ rpm
 :::step Same torque, same slip speed: $N = 700 - 30$
 $670$ rpm
 :::answer $\ans{V = 290.5\ \text{V};\ N = 670\ \text{rpm}}$. Sense check: the slip as a fraction went up from $30/1000 = 3\ \%$ to $30/700 = 4.3\ \%$, but the gap in rpm stayed 30 ✓. (In practice the voltage is set a little higher, to make up for the stator resistance drop.)
+:::more **A runner who always stays 30 steps behind,** whether the leader walks or runs.
+
+**Wrong turns**
+- Slip 3% kept: 679 rpm.
+- V unchanged.
+- 970 · 0.7 = 679: the same slip error.
+
+**Why 30 rpm?** Torque = k · φ² · (slip speed)/R₂ ✓: flux and torque equal → slip speed equal.
+
+**Rotor frequency** stays 1.5 Hz ✓ the same statement.
+
+**Rotor copper loss** too: same torque × same slip speed: 3.14 rad/s · T.
+
+**If the load is a fan** (T ~ N²): at 0.7: about half the torque: 15 rpm: 685 rpm.
+
+**Half load at 50 Hz:** 985; at 35 Hz: 685 ✓ parallel lines.
+
+**Lowest useful speed** without feedback: about 5% (50 rpm): slip speed 30 is then most of it: vector control helps.
+
+**Exam trap:** options 679 and 670: always both.
 :::remember **V/f constant → slip speed constant.**
 ```
 
@@ -150,6 +186,24 @@ $0.833 \times 1.2 = 1.0$
 :::step Peak torque $\fx{\propto \phi^2}$
 $0.833 \times 0.833 = 0.694$
 :::answer $\ans{\text{flux and usable torque } 0.83;\ \text{speed } 1.2;\ \text{power } 1.0;\ T_{max}\ 0.69}$. This is the constant power region: faster, but weaker. Sense check: torque fell and speed rose by the same factor, so the power did not change ✓.
+:::more **A lighter hammer swung faster:** the same work per second.
+
+**Wrong turns**
+- Torque same, power 1.2.
+- T_max 0.833.
+- Flux 1.2.
+
+**Peak torque** ∝ (V/f)² ✓ 0.694.
+
+**Slip speed for the same torque** grows: ÷ 0.694: 30 → 43 rpm.
+
+**How far up can one go?** T_max falls with 1/f², needed torque (constant power) with 1/f: they meet at about f = T_max/T_rated × 50: with 2.5: 125 Hz: end of the constant power range ✓ a pretty 2-mark question.
+
+**Compare dc motor:** field weakening: same thing; electric car: up to base speed full torque, then constant power ✓.
+
+**Mechanical limits:** bearings and fan: standard motors up to about 90 Hz.
+
+**Fan load at 60 Hz:** needs 1.44 torque, 1.73 power: overload ✓ dangerous: "it only turns 20% faster".
 :::remember **Field weakening: P constant, T_max ∝ 1/f².**
 ```
 
@@ -179,6 +233,24 @@ $0.72$
 :::step Voltage for rated flux $= 22.4 + 7$
 $29.4$ V
 :::answer $\ans{\text{flux falls to about 0.72 of rated; boost the voltage to about 29.4 V}}$. Sense check: at 50 Hz the 7 V drop was 3 % of the voltage; at 5 Hz it is $7 \div 23.1 = 30\ \%$, so it matters only at low speed ✓.
+:::more **A fixed toll on a small salary:** at 50 Hz 7 of 231 is nothing; at 5 Hz 7 of 23 hurts.
+
+**Wrong turns**
+- 7 V also scaled: 0.7.
+- 16.1/231.
+- Boost 7 V at 50 Hz too: possible, not needed.
+
+**Peak torque at 5 Hz** without boost: roughly half or less: the motor does not start its load ✓.
+
+**Boost curve:** V = 7 + 4.48 f: at 0 Hz 7 V: enough to push the current through R ✓; at 50 Hz 231.
+
+**Too much boost** at no load: current small, drop small: over-fluxed: hot at standstill. So good drives boost with the load ("IR compensation").
+
+**Vector control** knows R₁ and the current and corrects each ms.
+
+**GATE type:** "why is V/f raised at low frequency?" → to make up for the stator resistance drop ✓ one mark.
+
+**For large motors** R₁ is 1% only: less trouble; small ones 5 to 8%.
 :::remember **Low speed needs a voltage boost: E/f must stay.**
 ```
 
@@ -215,6 +287,24 @@ $1440$ rpm
 :::step New speed $1500 \times (1 - 0.0625)$
 $1406$ rpm
 :::answer $\ans{\text{about 1406 rpm}}$, only 34 rpm lower, while the peak torque fell to 64 %. Sense check: the rotor loss rose from 4 % to 6.25 % of the air-gap power: little speed range, more heat ✓.
+:::more **Loosening the reins:** the horse hardly changes pace, but may break away.
+
+**Wrong turns**
+- 0.04/0.8 = 0.05.
+- 1440 · 0.8 = 1152.
+- 1440 · 0.64.
+
+**Current:** rotor current × 1.25; copper loss × 1.56 ✓ hotter with less voltage.
+
+**Will it hold?** T_max was, say, 2.5: 1.6 now: yes. Limit: V = √(1/2.5) = 63%.
+
+**So voltage control is no speed control for cage motors with constant torque.** For fans it works: torque falls with N²: ceiling fan regulators ✓: with a high-resistance rotor.
+
+**Fan on 0.6 V:** intersection far down the curve: stable, since the load line is steep ✓ but efficiency about N/N_s.
+
+**Formula limits:** s ∝ 1/V² only for small slip (linear part).
+
+**Star connection of a lightly loaded delta motor:** voltage 58%: saves iron loss ✓ "energy saver".
 :::remember **s ∝ 1/V²: poor speed control.**
 ```
 
@@ -256,6 +346,26 @@ $0.8\ \Omega$
 :::step Loss share $\fx{= s_2}$
 $0.2$, that is 20 %
 :::answer $\ans{R_{ext} = 0.8\ \Omega\ \text{per phase; 20 \% of the air-gap power is burnt}}$. Sense check: for a 20 % speed cut we waste 20 % of the power: the loss share always equals the slip ✓.
+:::more **Walking in deep sand:** the same effort, less speed, more heat.
+
+**Wrong turns**
+- R_ext = 1.0.
+- Ratio of speeds.
+- 0.2/0.2.
+
+**Rotor circuit:** total rotor power 0.2 P_g: of it 0.8/1.0 in the outer resistor (16% of P_g), 4% inside ✓: so the motor itself stays cool: the good side.
+
+**Efficiency** at most 80%; at half speed 50%.
+
+**With half torque:** slip 0.1: 1350 rpm: speed depends on the load ✓ the weak side: a crane hook drops faster when empty.
+
+**R for standstill with full torque:** s = 1: total 5 Ω.
+
+**R for maximum torque at start** needs X₂: other question!
+
+**Rotor current** the same as before ✓ since R₂/s is equal: also the stator current and pf: the whole circuit sees no difference.
+
+**Better today:** slip-power recovery or inverter: next.
 :::remember **R ∝ s; the share s is burnt.**
 ```
 
@@ -296,6 +406,24 @@ $0.75$
 :::step Recovery: 15 kW returned, net drawn $= 60 - 15$
 $45$ kW, efficiency $45 \div 45 = 1.0$ (ideal)
 :::answer $\ans{P_{slip} = 15\ \text{kW}}$; resistance control 75 %, recovery close to 100 % (less the converter's own small losses). Sense check: the loss share with resistors equals the slip, 25 % ✓.
+:::more **Collecting the rain that runs off the roof** instead of letting it wet the wall.
+
+**Wrong turns**
+- 0.25 · 45 = 11.25.
+- 45 · 1.25.
+- 25% saved: seen from the output 33% less input: 60 → 45.
+
+**Money:** 15 kW, 4000 h, ₹7: 4.2 lakh rupees a year ✓: pays the converter in one or two years.
+
+**Names:** Kramer drive (slip power back to the shaft or line), Scherbius (both directions: also above synchronous speed) ✓ matching question.
+
+**Rating of the converter:** only the slip share: 25% of the machine: this is why wind turbines with DFIG use a converter of 30% ✓.
+
+**dc link voltage:** 1.35 · s · E₂ = 1.35 V cos α (inverter): speed set by the firing angle: s = |cos α| at equal voltages ✓ power electronics link.
+
+**Weakness:** poor pf (inverter takes VARs), rings and brushes.
+
+**Real efficiency** around 90%.
 :::remember **P_slip = s/(1 − s) · P_m.**
 ```
 
@@ -330,6 +458,26 @@ $750$ rpm
 :::step 6 poles: $6000 \div 6$
 $1000$ rpm
 :::answer $\ans{1500,\ 1000\ \text{and}\ 750\ \text{rpm}}$: a three-speed motor. Sense check: the consequent-pole pair 1500 and 750 is in the ratio 2 : 1 ✓.
+:::more **A wardrobe with three jackets:** nothing in between.
+
+**Wrong turns**
+- 4 speeds.
+- 12 poles (4 + 8).
+- 1500 and 3000.
+
+**How does one winding make 4 and 8 poles?** Current in half of the coils reversed: all made poles equal (all N), and the "consequent" S poles appear between them ✓: twice as many.
+
+**Always 2 : 1** for one winding (Dahlander). Newer: PAM winding: 4 and 6 from one.
+
+**Only cage rotors** follow by themselves: a wound rotor would have to be changed as well ✓ MCQ.
+
+**Torque choices:** series-star/parallel-star: constant torque; or constant power: by connection.
+
+**Used in** lifts (fast and slow for stopping), lathes, cooling tower fans.
+
+**Actual speeds** with 4% slip: 1440, 960, 720.
+
+**Compared with an inverter:** cheaper, robust, but steps.
 :::remember **Pole changing: speeds in steps.**
 ```
 
@@ -371,6 +519,24 @@ $3000$ rpm
 :::step Check the cumulative case: $\fx{s_1 = P_2/(P_1 + P_2)}$
 $4 \div 10 = 0.4$; motor 1 gives $1000 \times 0.6 = 600$ rpm
 :::answer $\ans{1000,\ 1500,\ 600,\ 3000\ \text{rpm}}$. Sense check: motor 2's field turns at $120 \times 0.4 \times 50 \div 4 = 600$ rpm, the same as the shaft ✓.
+:::more **Two horses before one cart,** one pulling through the other.
+
+**Wrong turns**
+- 6000/24.
+- Differential 6000/2 = 3000 believed to start by itself: it does not: no starting torque ✓.
+- Slip 0.4 taken for both.
+
+**Power sharing (cumulative):** motor 1 gives (1 − s₁) = 60% directly; 40% goes over its rotor to motor 2 ✓ in the ratio P₁ : P₂ = 6 : 4.
+
+**Rotor frequency of motor 1:** 20 Hz ✓.
+
+**Proof:** shaft: N = 1000(1 − s₁) and N = 120 · 50 s₁/4 = 1500s₁: s₁ = 0.4 ✓.
+
+**History:** Italian three-phase railways around 1900; today only exam. But the thought lives on: brushless doubly fed machines.
+
+**With P₁ = P₂:** cumulative half speed; differential impossible (0) ✓.
+
+**Exam order of answers:** 600, 1000, 1500, 3000.
 :::remember **120f/(P₁ ± P₂).**
 ```
 

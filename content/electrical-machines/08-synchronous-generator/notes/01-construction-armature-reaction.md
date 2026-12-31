@@ -34,6 +34,25 @@ $27279 \times 0.85 = 23187$
 :::step Divide the power by it
 $210\,000\,000 \div 23187 = 9057$ A
 :::answer $\ans{I_L \approx 9060\ \text{A}}$ at 15.75 kV. The field of such a machine needs only a few thousand amperes at a few hundred volts, a tiny share of the output.
+:::more **Move the small thing, not the big one:** turn the lamp, not the house.
+
+**Wrong turns**
+- √3 forgotten: 15.7 kA.
+- pf forgotten: 7.7 kA.
+- pf multiplied instead of divided: 6.5 kA.
+- The phase voltage 9.09 kV used with √3.
+
+**Second way, per phase:** 70 MW ÷ (9093 V × 0.85) = 9057 A ✓.
+
+**In MVA:** 210/0.85 = 247 MVA: the machine is sold by MVA, the turbine by MW ✓.
+
+**What would slip rings mean?** Three rings with 9 kA at 15.75 kV: sparks and insulation in a spinning part. The field: two rings, about 2.6 kA at 310 V: 0.8 MW: 0.4% of the output ✓.
+
+**Further reasons for a fixed armature:** cooling with water or hydrogen in fixed bars; stronger slots; two rings instead of four.
+
+**Change one thing:** at unity pf 7.7 kA; so a bad power factor costs copper in the stator and also more field.
+
+**Same formula** gives bus-bar and transformer currents on the 400 kV side: 247/(1.732 · 400) = 357 A ✓.
 :::remember **So the armature stands still and the field turns.**
 ```
 
@@ -76,6 +95,29 @@ $50$
 :::step Turbo rim speed: $3.46 \times 50$
 $173$ m/s
 :::answer $\ans{78.5\ \text{m/s (hydro)};\ 173\ \text{m/s (turbo)}}$. With one-ninth of the diameter, the turbo rim still moves more than twice as fast, over 600 km/h. Projecting poles would tear off, so the turbo rotor is one solid forged steel drum, kept thin (about 1 m) and made long (several metres) to get enough size without a big diameter.
+:::more **A small fast top and a big slow wheel:** what counts is how fast the edge flies.
+
+**Wrong turns**
+- Radius in place of diameter: half.
+- rpm not divided by 60.
+- Conclusion "10 m is bigger, so faster".
+
+**What the rim feels:** v²/r: hydro 78.5²/5 = 1230 m/s² (125 g); turbo 173²/0.55 = 54,400 m/s² (5500 g) ✓: one kilogram of copper pulls with 5.5 tonnes: so solid forged steel, field in slots with wedges: **cylindrical** rotor.
+
+**Why long and thin?** Diameter is limited at about 1.2 m; so power is won by length: up to 7 m.
+
+**Hydro:** many poles need circumference: fat and short, **salient** poles; must also stand runaway speed (about double) when the load is lost.
+
+**Table for MCQ**
+
+| | turbo | hydro |
+|---|---|---|
+| poles | 2 or 4 | 10 to 60 |
+| rotor | smooth | salient |
+| axis | lying | standing |
+| damper winding | none, solid steel does it | yes |
+
+**60 Hz countries:** 3600 rpm: still thinner.
 :::remember **v = πDN/60.** The rim speed limits the diameter.
 ```
 
@@ -116,6 +158,32 @@ $6000$
 :::step Divide by the speed
 $6000 \div 300 = 20$
 :::answer $\ans{20\ \text{poles}}$ (salient pole, as expected at such a low speed). Sense check: 10 pairs × 5 revolutions per second = 50 cycles per second ✓.
+:::more **Few steps per second, so many legs.**
+
+**Wrong turns**
+- 10: pairs.
+- 6000 · 300.
+- 60 f/N = 10 as poles.
+
+**Check another way:** 5 turns per second, 50 cycles: 10 cycles per turn: 10 pairs ✓.
+
+**A table worth knowing**
+
+| rpm | poles | plant |
+|---|---|---|
+| 3000 | 2 | steam, gas |
+| 1500 | 4 | nuclear |
+| 750 | 8 | diesel |
+| 300 | 20 | high-head hydro |
+| 100 | 60 | river |
+
+**Only whole even numbers are possible:** 280 rpm would give 21.4: not a synchronous speed at 50 Hz ✓ quick check of options.
+
+**Angle:** electrical degrees = 10 × mechanical: with a load angle of 30° the rotor stands only 3° ahead ✓.
+
+**Field:** 20 coils in series, 200 V: 10 V each.
+
+**Wind turbine:** 15 rpm: 400 poles at 50 Hz: so either a gear or a converter.
 :::remember **P = 120f/N. Slow water wheel, many poles.**
 ```
 
@@ -157,6 +225,25 @@ $1110 \times 0.95 = 1054.5$ V
 :::step Star connection: $\fx{E_L = \sqrt3 E_{ph}}$
 $1.732 \times 1054.5 = 1826$ V
 :::answer $\ans{E_{ph} = 1054.5\ \text{V},\ E_L \approx 1826\ \text{V}}$
+:::more **Each turn catches the flux twice per cycle,** not all at the same moment.
+
+**Wrong turns**
+- 1110: winding factor forgotten.
+- 2.22: rms of half.
+- Conductors (200) used as turns.
+- 1826 as phase value.
+
+**Where does 4.44 come from?** Mean 4fφ, form factor 1.11 ✓.
+
+**Second way, peak:** ωφT k = 314.2 · 0.05 · 95 = 1492 V peak; ÷ √2 = 1055 ✓.
+
+**Winding factor 0.95** = distribution 0.96 × pitch 0.99, for example: 5% of the voltage is given, and in return the 5th and 7th harmonics nearly vanish: a good trade ✓.
+
+**Do poles matter?** No: f and flux per pole say everything; poles only fix the speed (1500).
+
+**Slot data instead:** turns per phase = slots · conductors per slot/(2 · 3): the usual longer form of this question.
+
+**Delta:** 1054.5 is then the line voltage; third harmonics would run around in the delta: alternators are always star ✓.
 :::remember **E_ph = 4.44 f φ T k_w; star × √3.**
 ```
 
@@ -290,6 +377,24 @@ $\sqrt{58.53 \times 10^6} = 7650$ V
 :::step Line value: $7650 \times 1.732$
 $13250$ V
 :::answer $\ans{E_{ph} \approx 7650\ \text{V},\ E_L \approx 13.25\ \text{kV}}$. Sense check: the field must make about 20 % more than the terminal voltage to cover the drop at this lagging load.
+:::more **Two suitcases to carry:** the voltage itself and the inner drop: along and across are packed separately.
+
+**Wrong turns**
+- 11 kV used as phase voltage.
+- Plain addition 6351 + 120 + 1800 = 8271.
+- Minus at lagging.
+
+**Finish:** √(27.05 + 31.48) = √58.53 · 10³ = 7650 V; line 13.25 kV ✓.
+
+**Quick estimate:** drop roughly IR cos φ + IX sin φ = 96 + 1080 = 1176: E ≈ 7527 ✓ 1.6% low: enough to choose among options.
+
+**Load angle:** tan⁻¹(5611/5201) = 47.2° less φ = 36.9°: δ = 10.3° ✓.
+
+**Power check:** 3 · 7650 · 6351 · sin δ/6 ≈ 4.35 MW; real: √3 · 11 · 0.3 · 0.8 = 4.57 MW: the difference comes from R_a and the angle's rounding ✓.
+
+**Without R_a:** E = 7569: hardly less: large machines: R_a is dropped.
+
+**Full table of signs:** lag +, unity 0, lead − for V sin φ.
 :::remember **E² = (V cos φ + IR)² + (V sin φ + IX)².** Lagging +.
 ```
 
@@ -320,6 +425,24 @@ $2.56 + 0.64 = 3.2$
 :::step Root
 $\sqrt{3.2} = 1.79$ pu
 :::answer $\ans{E = 1.79\ \text{pu}}$, far above $V$, because the lagging load demagnetises. Check by the formula: $\sqrt{0.8^2 + (0.6 + 1.0)^2} = \sqrt{0.64 + 2.56} = 1.79$ ✓.
+:::more **A tired horse needs a stronger whip:** the lagging current weakens the magnet.
+
+**Wrong turns**
+- 1 + 1 = 2: sizes added.
+- 1.28 = √(0.8² + 1): sin φ forgotten.
+- 0.89: sign of leading.
+
+**Angle:** tan⁻¹(0.8/1.6) = 26.57° = δ ✓.
+
+**Power check:** EV sin δ/X = 1.79 · 0.447 = 0.8 pu ✓ equal to VI cos φ: the best control for each such calculation.
+
+**Reactive check:** (E cos δ − V)V/X = 1.6 − 1 = 0.6 ✓.
+
+**So P is the imaginary part 0.8 and Q the surplus 0.6 of E when X = 1:** a picture: the tip of E stands 0.8 high and 0.6 right of V.
+
+**Half the current:** 1 + 0.3 + j0.4: 1.36.
+
+**When the load is thrown off** the voltage goes to 1.79 (less by saturation, about 1.3): the voltage regulator must bring the field down at once ✓.
 :::remember **Lagging: E well above V.**
 ```
 
@@ -337,6 +460,30 @@ $0.16 + 0.64 = 0.80$
 :::step Root
 $\sqrt{0.80} = 0.89$ pu
 :::answer $\ans{E = 0.89\ \text{pu}}$, less than $V$: the leading load magnetises, so less field current is needed. By the formula: $\sqrt{0.8^2 + (0.6 - 1.0)^2} = \sqrt{0.64 + 0.16} = 0.89$ ✓.
+:::more **A helper pushes from behind:** less field needed.
+
+**Wrong turns**
+- 1.79.
+- √(0.8² + 0.6²) = 1.
+- 0.4 only.
+
+**δ:** tan⁻¹(0.8/0.4) = 63.4° ✓: much larger than with lagging (26.6°): the weakly excited machine hangs on a longer rubber band: nearer to falling out of step.
+
+**Power:** 0.894 · 0.894 = 0.8 ✓ the same power.
+
+**The three cases in one table**
+
+| pf | E | δ |
+|---|---|---|
+| 0.8 lag | 1.79 | 26.6° |
+| 1 | 1.41 | 45° |
+| 0.8 lead | 0.89 | 63.4° |
+
+All have the height 0.8 or 1: tip moves on a line ✓.
+
+**Where does a leading load occur?** At night on a long, lightly loaded line: cable and line capacitance: the voltage rises by itself; generators must run under-excited: "leading pf limit" in the capability curve.
+
+**Self-excitation:** with enough capacitance a voltage builds up without any field current ✓.
 :::remember **Leading: put −IX. E can be smaller than V.**
 ```
 

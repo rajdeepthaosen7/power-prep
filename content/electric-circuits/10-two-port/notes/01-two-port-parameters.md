@@ -101,6 +101,22 @@ $V_1 = 50\times I_2$, so $Z_{12} = 50\ \Omega$
 :::answer
 $\ans{Z_{11} = 60\ \Omega,\ Z_{12} = Z_{21} = 50\ \Omega,\ Z_{22} = 55\ \Omega}$.
 Sense check: $Z_{12} = Z_{21}$, as it must be for a network of plain resistors (see reciprocity below). The common trap is $Z_{12} = 55$: adding the output arm, which carries no current when the output is open.
+:::more **A box with two doors:** knock at one door and listen at both.
+
+**Wrong turns**
+- Z₁₂ = 55 or 60: an arm without current has no drop.
+- Z₁₁ = 10 + 50 ∥ 5 = 14.5: port 2 shorted instead of open.
+- Z₂₂ = 15: 10 and 5 in line.
+
+**At first sight:** T: the shunt arm is Z₁₂; what is left over at each side is the series arm ✓. Backward too: given Z = [60, 50; 50, 55]: T with 10, 50, 5 in three seconds.
+
+**What may be negative?** Z₁₁ − Z₁₂ < 0 is possible in ac or with sources: then no T of plain resistors exists.
+
+**A test by numbers:** I₁ = 1 A, I₂ = 0: V₁ = 60 V, V₂ = 50 V ✓. Both currents 1 A: V₁ = 110, V₂ = 105.
+
+**Change one thing:** shunt arm taken away (∞): Z does not exist: current could not enter at an open port 2. Series arms taken away: all four = 50.
+
+**Names:** Z₁₁ driving point, Z₂₁ transfer. "Open-circuit parameters".
 :::remember **T network: Z₁₁ = left + middle, Z₂₂ = right + middle, Z₁₂ = middle.**
 ```
 
@@ -132,6 +148,20 @@ $\dfrac{20\times15}{35} = \dfrac{300}{35} = 8.57\ \Omega$
 :::answer
 $\ans{Z_{11} = 7.14,\ Z_{12} = Z_{21} = 5.71,\ Z_{22} = 8.57\ \Omega}$.
 Sense check: each of $Z_{11}$ and $Z_{22}$ is smaller than the shunt arm on its own side, as a parallel combination must be.
+:::more **A canal with two ways:** water divides itself, and only what passes the far weir counts there.
+
+**Wrong turns**
+- Z₁₁ = 10 + 5 + 20.
+- Z₂₁ = 7.14 · 20/35: divider wrong: V₂ = V₁ · 20/25 = 5.71 ✓: second way: voltage divider: shorter!
+- Z₁₂ ≠ Z₂₁ after a slip: use reciprocity as the check.
+
+**Symmetrical formulas** (shunts a, b; bridge c; Σ = sum): Z₁₁ = a(b + c)/Σ, Z₂₂ = b(a + c)/Σ, Z₁₂ = ab/Σ ✓: this is delta → star: the T has arms ac/Σ = 1.43, bc/Σ = 2.86 and ab/Σ = 5.71 ✓: 1.43 + 5.71 = 7.14.
+
+**So:** convert to a T and read off: often the quickest for a π.
+
+**Which parameters fit which shape?** T → Z by eye; π → Y by eye ✓; L-sections → ABCD.
+
+**For the exam:** if the picture is a π and Z is asked: Y by eye, then invert (next lesson), or star.
 :::remember **π by Z: Z₁₂ = product of the shunts ÷ sum of all.**
 ```
 
@@ -157,6 +187,20 @@ $2\times\dfrac{2}{3}I_1 = \dfrac{4}{3}I_1$
 $V_2 = 4I_1 + \dfrac43 I_1 = \dfrac{16}{3}I_1$
 :::answer
 $\ans{Z_{21} = 16/3 = 5.33\ \Omega}$. The trap: taking $V_2 = V_N$ (forgetting the drop in the 2 Ω) gives 4 Ω. Lesson 2 gets the same answer a second way, by adding Y matrices.
+:::more **A shortcut over the roof:** part of the current arrives at terminal 2 before it goes down.
+
+**Wrong turns**
+- 4 Ω.
+- Direction in the 2 Ω wrong: 4 − 4/3 = 2.67.
+- Share 3/9 instead of 6/9: the larger current takes the path with **less** resistance ✓.
+
+**Second way, delta → star:** the three resistors 6, 1, 2 form a triangle (1, 2, N): star arms: at 1: 6 · 1/9 = 0.667; at 2: 1 · 2/9 = 0.222; at N: 6 · 2/9 = 1.333. Then Z₂₁ = 1.333 + 4 = 5.33 ✓ in 30 seconds: the best way.
+
+**All values:** Z₁₁ = 0.667 + 5.333 = 6 Ω; Z₂₂ = 5.56 Ω.
+
+**Z₂₁ larger than the shunt arm:** possible because of the bridge.
+
+**Where such networks occur:** bridged-T attenuators and notch filters (with R and C): the bridge can cancel the signal at one frequency: Z₂₁ = 0 ✓.
 :::remember **V₂ is measured at the terminal, not at the inner node.**
 ```
 
@@ -216,6 +260,23 @@ $-0.2$ S
 :::answer
 $\ans{Y_{11} = 0.3,\ Y_{12} = Y_{21} = -0.2,\ Y_{22} = 0.25\ \text{S}}$.
 Notice $Y_{11} = 0.3$ S while $1/Z_{11} = 1/7.14 = 0.14$ S. They are **not** reciprocals of each other, because they are measured with port 2 in different states (shorted for Y, open for Z).
+:::more **With the other door locked by a short:** each branch at the door simply counts.
+
+**Wrong turns**
+- 1/0.1 and so on as resistances.
+- +0.2.
+- Y₁₁ = 0.1 + 0.2 + 0.05.
+- Reciprocals of Z.
+
+**Why minus?** V₁ = 1 V, port 2 shorted: 0.2 A flows through the bridge and **out** at port 2; I₂ is counted inward ✓.
+
+**Like the bus matrix of a power grid:** Y_ii = sum at the bus, Y_ij = −y: the same rule ✓: the π network is the small Ybus.
+
+**The 20 Ω and Y₁₁:** shorted: it does not matter ✓.
+
+**Backward:** Y = [0.3, −0.2; −0.2, 0.25]: bridge 0.2, shunts 0.1 and 0.05: π drawn at once.
+
+**Existence:** the series arm alone (shunts open): Y = 0.2[1, −1; −1, 1]: exists, but its determinant is 0: Z does not exist ✓ a favourite MCQ: "series element: which parameters do not exist?" Z.
 :::remember **π: Y₁₁ = Y_a + Y_c, Y₁₂ = −Y_c.**
 ```
 
@@ -246,6 +307,23 @@ $0.075$ S
 :::answer
 $\ans{Y_{11} = 0.06875,\ Y_{12} = Y_{21} = -0.0625,\ Y_{22} = 0.075\ \text{S}}$.
 Again $Y_{11} \ne 1/Z_{11}$ ($1/60 = 0.0167$). Lesson 2 shows that the whole Y matrix is the matrix inverse of the whole Z matrix.
+:::more **A road that forks behind the first bridge:** 10 of 11 cars take the short way.
+
+**Wrong turns**
+- 1/60.
+- 5/55 instead of 50/55: share turned round.
+- Sign of Y₂₁.
+- 10 + 5 = 15 for the 50 Ω forgotten.
+
+**Test:** V₁ = 14.545 V: I₁ = 1 A, I₂ = −0.909 A ✓.
+
+**In one formula (T: a, b, shunt c; Δ = ab + bc + ca = 800):** Y₁₁ = (b + c)/Δ, Y₂₂ = (a + c)/Δ, Y₁₂ = −c/Δ ✓: 55/800, 60/800, 50/800. Same Δ as in star-delta.
+
+**The equivalent π:** bridge 800/50 = 16 Ω, shunts 160 and 80 ✓ (last example of lesson 2).
+
+**Which test for what?** Open: Z; short: Y; mixed: h; output only: ABCD ✓ one line for the whole topic.
+
+**Reciprocity check:** Y₂₂ way: share of I₂ into the 10 Ω: 50/60 · 0.075 = 0.0625 ✓.
 :::remember **Y₁₁ is not 1/Z₁₁: one is shorted, the other open.**
 ```
 
@@ -288,6 +366,23 @@ $h_{22} = \dfrac{1}{55} = 0.0182$ S
 :::answer
 $\ans{h_{11} = 14.55\ \Omega,\ h_{12} = 0.909,\ h_{21} = -0.909,\ h_{22} = 0.0182\ \text{S}}$.
 Sense check: $h_{12} = -h_{21}$. That is the reciprocity rule for h (proved below).
+:::more **A mixed recipe:** half open test, half short test.
+
+**Wrong turns**
+- h₂₁ positive: current out of port 2.
+- h₁₁ = 60.
+- h₂₂ = 55: it is a conductance.
+- h₁₂ = 55/50.
+
+**The equations:** V₁ = h₁₁I₁ + h₁₂V₂; I₂ = h₂₁I₁ + h₂₂V₂: read from them which quantity is set to zero ✓ no need to learn the tests by heart.
+
+**Why for transistors?** Input: low resistance: best measured with short output; output: high resistance: with open input. h_ie, h_re, h_fe, h_oe: for a common emitter stage 1 kΩ, 10⁻⁴, 100, 20 µS: h_fe = β ✓.
+
+**Here h₂₁ = −0.909,** in a transistor +100: gain: not reciprocal.
+
+**For an ideal transformer:** h₁₁ = 0, h₁₂ = 1/n, h₂₁ = −1/n, h₂₂ = 0: h exists although Z and Y do not ✓ MCQ.
+
+**Inverse:** g parameters.
 :::remember **h₁₁ in Ω, h₂₂ in S, the other two plain numbers.**
 ```
 
@@ -307,6 +402,22 @@ $I_1 - 0.5I_1 = V_X$, so $V_X = 0.5\,I_1$
 $V_1 = 1\times I_1 + 0.5I_1 = 1.5\,I_1$
 :::answer
 $\ans{h_{11} = 1.5\ \Omega}$. Without the source it would be $1 + (2\parallel2) = 2\ \Omega$. The source carries away half of $I_1$ by itself, so the resistors pass less current and the input looks smaller. A dependent source can make an input impedance smaller than the series resistor alone, even zero or negative.
+:::more **A thief at the crossing:** he takes half of the current away before it can press on the resistors.
+
+**Wrong turns**
+- 2 Ω: source ignored.
+- Source set to zero, "as in Thevenin": only independent ones.
+- 0.5I₁ against the arrow: V_X = 1.5I₁: 2.5 Ω.
+
+**With another gain k:** V_X = (1 − k)I₁; h₁₁ = 1 + (1 − k): k = 2: 0; k = 3: −1 Ω: negative: oscillator ✓.
+
+**h₂₁ too:** current out of port 2: V_X/2 + 0.5I₁ = 0.25 + 0.5 = 0.75: h₂₁ = −0.75.
+
+**Method with dependent sources:** feed I₁ = 1 A, call the unknown node X, one KCL ✓. Never use series/parallel formulas across the source.
+
+**Miller's thought:** a source tied to the input current changes the look of the input: that is how feedback makes amplifiers with 0.1 Ω or 10 MΩ input.
+
+**Time:** 1.5 minutes: a typical 2-mark NAT.
 :::remember **Controlled source: keep it in, follow the current.**
 ```
 
@@ -352,6 +463,28 @@ $1.1$
 :::answer
 $\ans{A = 1.2,\ B = 16\ \Omega,\ C = 0.02\ \text{S},\ D = 1.1}$.
 Check: $AD - BC = 1.2\times1.1 - 16\times0.02 = 1.32 - 0.32 = 1$ ✓ (reciprocal). $A \ne D$, so not symmetric, as expected with unequal 10 Ω and 5 Ω arms.
+:::more **What must I send so that one unit arrives?**
+
+**Wrong turns**
+- A = V₂/V₁ = 0.833.
+- B = V₁/I₂ with minus sign: −16.
+- D = A.
+- C in Ω.
+
+**By multiplying:** [1 10; 0 1][1 0; 0.02 1][1 5; 0 1] = [1.2 10; 0.02 1][1 5; 0 1] = [1.2, 16; 0.02, 1.1] ✓ second way: no tests needed.
+
+**Meaning in words**
+
+| | |
+|---|---|
+| A = 1.2 | 20% more voltage must be sent at no load |
+| B = 16 Ω | volts per ampere into a short |
+| C = 0.02 S | amperes needed for 1 V at the open end |
+| D = 1.1 | 10% more current must be sent |
+
+**Transmission lines:** A = D = 0.96∠1°, B = 80∠80° Ω, C = j10⁻³ S: the same box ✓.
+
+**Check AD − BC = 1** finds almost each slip: always do it.
 :::remember **T: AD − BC = 1 is the check.**
 ```
 
@@ -417,6 +550,30 @@ $V_2 = 10I_1 + 2I_2$
 $Z_{11} = 5,\ Z_{12} = 0,\ Z_{21} = 10,\ Z_{22} = 2\ \Omega$
 :::answer
 $\ans{Z_{12} = 0 \ne Z_{21} = 10}$: **not reciprocal.** A signal at port 1 reaches port 2, but nothing at port 2 comes back to port 1. That is exactly what an amplifier is meant to do.
+:::more **A one-way street:** you hear me, I do not hear you.
+
+**Wrong turns**
+- Z₂₁ = 2 · 10.
+- Z₁₂ = 10: exchanged.
+- "Has resistors, so reciprocal": the source spoils it.
+- Z₁₁ = 15.
+
+**Equation first:** V₁ = Z₁₁I₁ + Z₁₂I₂: just write what the picture says and compare ✓.
+
+**With load 8 Ω:** V₂ = 10I₁ · 8/10 = 8I₁; input 5 Ω: voltage gain 8/5 = 1.6 ✓.
+
+**Reciprocity in all sets**
+
+| set | condition |
+|---|---|
+| Z | Z₁₂ = Z₂₁ |
+| Y | Y₁₂ = Y₂₁ |
+| h | h₁₂ = −h₂₁ |
+| ABCD | AD − BC = 1 |
+
+Here ABCD: A = 0.5, B = 1, C = 0.1, D = 0.2: AD − BC = 0 ✓ not 1. (General: AD − BC = Z₁₂/Z₂₁.)
+
+**Which networks are reciprocal?** All of R, L, C, transformers; not: with dependent sources, gyrators, transistors.
 :::remember **Z₁₂ ≠ Z₂₁: a one-way box (amplifier).**
 ```
 
@@ -455,6 +612,20 @@ $1.5$
 $2.25 - 1.25 = 1$
 :::answer
 $\ans{A = D = 1.5,\ B = 10\ \Omega,\ C = 0.125\ \text{S}}$: reciprocal ($AD - BC = 1$) ✓ and symmetric ($A = D$) ✓. In Z: $Z_{11} = Z_{22} = 12\ \Omega$, $Z_{12} = Z_{21} = 8\ \Omega$.
+:::more **A person with equal face from both sides,** and a fair street: two different virtues.
+
+**Wrong turns**
+- "Symmetric, so reciprocal": not by definition; and reciprocal does not mean symmetric (the earlier T).
+- B = 8 (4 + 4): the third part forgotten.
+- C = 8.
+
+**Symmetric in all sets:** Z₁₁ = Z₂₂; Y₁₁ = Y₂₂; A = D; h: Δh = 1 ✓.
+
+**Characteristic impedance:** Z₀ = √(B/C) = √80 = 8.94 Ω: if one hangs 8.94 Ω on the end, the input also shows 8.94 ✓: test: 4 + 8 ∥ 12.94 = 4 + 4.944 = 8.944 ✓. A chain of such T's is an artificial line.
+
+**Only three numbers are free** in a reciprocal box, only two in a symmetric one: so two measurements (open, short) are enough: Z_oc = 12, Z_sc = 6.67: Z₀ = √(12 · 6.67) = 8.94 ✓ this is how lines are measured.
+
+**In each unit of the chain** the voltage falls by the factor A + √(BC) = 1.5 + 1.118 = 2.618.
 :::remember **Symmetric A = D. Reciprocal AD − BC = 1.**
 ```
 

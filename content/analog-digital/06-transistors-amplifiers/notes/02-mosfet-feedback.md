@@ -58,6 +58,24 @@ $5 = \tfrac12\times1000\,x^2$
 :::step Solve.
 $x = 0.1$ V above threshold
 :::answer $\ans{V_{out} = 0.6\ \text{V}}$
+:::more **A self-adjusting tap:** water pressure opens it just enough for the flow that comes.
+
+**Wrong turns**
+- k = 100 µ · 10 without ½: x = 0.07: 0.57 V.
+- 0.1 V alone: threshold forgotten.
+- Units: mA and µA mixed.
+
+**Check:** ½ · 1000 µ · 0.01 = 5 µA ✓.
+
+**Small-signal resistance:** 1/g_m; g_m = 2I/x = 100 µS: 10 kΩ ✓: "diode-connected": acts as a resistor of 10 kΩ on a tiny area.
+
+**20 µA (four times):** x = 0.2: 0.7 V: square law ✓.
+
+**MOS mirror:** the second transistor with the same gate voltage copies 5 µA; with W/L = 20 gives 10.
+
+**Smallest voltage for saturation:** 0.1 V: chips for 1 V supplies live from this.
+
+**BJT cousin:** base tied to collector: 0.7 V and V_T/I.
 :::remember **Gate tied to drain: always saturated.**
 ```
 
@@ -73,6 +91,24 @@ $I = 0.25(8 - 4I)^2$
 :::step Try the options: 1.4.
 $0.25\times2.4^2 = 1.44$ ✓
 :::answer $\ans{I\approx1.4\ \text{mA}}$
+:::more **A thicker straw, a thirstier child:** both adjust.
+
+**Wrong turns**
+- 1 mA: 4 mA/4.
+- 2.84: the other root: gate at −1.4 V: below threshold: impossible ✓ always test roots.
+- K with ½ and later without.
+
+**By the quadratic:** I = 4(2 − I)²: 4I² − 17I + 16 = 0: I = (17 − 5.74)/8 = 1.41 ✓.
+
+**Gate then:** 10 − 5.6 = 4.4 V.
+
+**Try options first:** quicker than the formula ✓ exam skill.
+
+**Load line view:** parabola and straight line meet: the flatter the line, the smaller the current, but the voltage falls only from 6 to 4.4.
+
+**R_D → very large:** current → 8/R: gate → V_TH.
+
+**Also possible:** x = V_G − V_TH as unknown: 0.25x² · 4 = 8 − x: x² + x − 8 = 0: x = 2.37: I = 1.41 ✓ numbers nicer.
 :::remember **Not simply a quarter: with less current the gate voltage rises.**
 ```
 
@@ -86,6 +122,22 @@ $V_{SD} < 4 - 1 = 3$ V
 :::step So the resistor must take more than
 $4 - 3 = 1$ V
 :::answer $\ans{R > 1\ \text{k}\Omega}$
+:::more **A tree with roots at the top:** everything counts from the source downward.
+
+**Wrong turns**
+- R < 1 kΩ: saturation.
+- V_SD < 4.
+- −1 − 4 = −5.
+
+**Picture:** drain voltage V_D = 1 mA · R. Linear if V_D > |V_T| above the gate: V_D > 0 + 1 ✓ quickest: "drain within one threshold of the gate".
+
+**General rule for both types:** NMOS linear when V_D < V_G − V_T; PMOS linear when V_D > V_G + |V_T| ✓.
+
+**But is 1 mA fixed?** The question says so; in reality beyond the border the current sinks a little.
+
+**Use:** PMOS as the upper switch of CMOS logic: when on, it sits deep in the linear region: output almost 4 V ✓.
+
+**Compare with BJT words:** MOSFET "linear" = BJT "saturation" (closed switch); MOSFET "saturation" = BJT "active" (current source): the most confusing pair of the subject ✓.
 :::remember **Large resistor, little left for the transistor: linear.**
 ```
 
@@ -104,6 +156,24 @@ GATE 2003: current at 0, and it vanishes at a positive gate voltage. So: depleti
 :::step As much plus on the gate as minus in the silicon.
 $+Q - Q$
 :::answer $\ans{0}$
+:::more **Money moved from the left pocket to the right:** you are no richer.
+
+**Wrong turns**
+- CV of the gate.
+- −Q: only silicon looked at.
+- "Depends on the doping."
+
+**Gauss:** no field leaves the box: charge inside zero ✓.
+
+**Inside:** +Q on the gate; −Q in the silicon: first holes are pushed away (fixed acceptor ions, depletion), then electrons gather (inversion) ✓: the sum is always −Q.
+
+**If the box contained only the silicon:** minus the gate's charge.
+
+**Number:** oxide 5 nm: C = 0.69 µF/cm²; 3 V: about 2 µC/cm².
+
+**Why do MOSFETs need no gate current?** The oxide is an insulator: only charge at the moment of switching: C dv/dt ✓: heat of processors: C V² f.
+
+**Static danger:** a finger's spark breaks the 5 nm: hence wrist straps.
 :::remember **It is a capacitor. A capacitor as a whole is neutral.**
 ```
 
@@ -134,6 +204,26 @@ $1\ \text{mA}/1\ \text{V} = 1$ mS
 :::step Gain.
 $-1\times10$
 :::answer $\ans{g_m = 1\ \text{mS},\ A_v = -10}$
+:::more **Read the ladder:** each volt one step of one mA.
+
+**Wrong turns**
+- g_m = 4/4 from the origin: here equal by chance.
+- Gain +10.
+- 1 mS · 10 = 10 V.
+
+**Strange transistor:** normally the steps grow (square law: 1, 4, 9); equal steps mean short channel (velocity saturation) ✓.
+
+**With square law instead:** g_m = 2√(K I): depends on the point.
+
+**Supply needed:** I = 2 mA: 20 V over R_D.
+
+**r_ds:** curves flat: endless; else 10 k ∥ r_ds.
+
+**Largest output swing:** ends at V_DD and at V_GS − V_T.
+
+**General method:** two neighbouring curves at the **same** V_DS: ΔI/ΔV_GS ✓; along one curve ΔV_DS/ΔI = r_ds.
+
+**μ = g_m r_ds:** the greatest gain one transistor can give.
 :::remember **mS × kΩ is a plain number.**
 ```
 
@@ -145,6 +235,26 @@ $R_D = 4.7$ kΩ, $g_m = 520$ µA/V. Find the gain.
 :::step Multiply.
 $0.52\times4.7 = 2.44$
 :::answer $\ans{A_v = -2.44}$
+:::more **A calm worker:** does less than the BJT, but asks for nothing at the entrance.
+
+**Wrong turns**
+- 520 · 4.7 = 2444: µA and kΩ: gives mV/V: ÷ 1000 ✓.
+- + sign.
+- R_S or r_ds invented.
+
+**In dB:** 7.7.
+
+**BJT with the same current:** if I_D = 0.1 mA: g_m = 4 mS: gain 19: eight times more ✓.
+
+**Why then MOSFETs?** Input resistance endless, small, cheap in millions.
+
+**With r_ds = 50 kΩ:** 4.3 kΩ: −2.23.
+
+**With an unbypassed R_S = 1 kΩ:** −2.44/(1 + 0.52) = −1.61 ✓ formula g_m R_D/(1 + g_m R_S).
+
+**More gain:** a transistor as load (current mirror) instead of R_D: 20 to 50.
+
+**Sensor amplifier:** 10 MΩ microphone: BJT would short it; MOSFET takes it as it is.
 :::remember **A MOSFET gives much less gain than a BJT at the same current.**
 ```
 
@@ -160,6 +270,24 @@ $i + g_m\,i\,r_{ds}$
 :::step Voltage at the output.
 $v = i\,r_{ds} + (i + g_mi\,r_{ds})r_{ds}$
 :::answer $\ans{R_{out} = 2r_{ds} + g_mr_{ds}^2}$
+:::more **Two guards at one gate:** the upper one corrects at once what the lower one lets through.
+
+**Wrong turns**
+- 2r_ds: g_m forgotten.
+- r_ds/2.
+- g_m r_ds² only: good approximation ✓: look at the options.
+
+**Number:** g_m = 1 mS, r = 100 kΩ: 0.2 MΩ + 10 MΩ: the first part is 2% ✓.
+
+**General pattern:** resistance looking into a drain with R in the source: r + R + g_m r R ✓: put R = r: the answer. One formula for Widlar, cascode, source degeneration.
+
+**Units:** S · Ω² = Ω ✓: throws out wrong options.
+
+**What is it good for?** Gain of one stage: g_m · R_out = (g_m r)²: 10,000 instead of 100.
+
+**Second gain:** the lower drain hardly moves: no Miller effect: fast: radio amplifiers ✓.
+
+**Price:** some tenths of a volt more supply.
 :::remember **M₂ defends itself: the resistance is multiplied by its gain.**
 ```
 

@@ -9786,6 +9786,29 @@ it flows the old way, from the left pole through L and R to the right pole: the 
 in the right leg it must go up into the + rail (through D3), in the left leg it comes up from the − rail (through D4)
 :::answer
 **D3 and D4**. (The voltage and current have opposite signs, so the diodes conduct and energy flows back to the source.)
+:::more **A heavy ship after the order "back":** the engine already pulls backward, the ship still glides forward.
+
+**Wrong turns**
+- Q3 and Q4 named: they have their gate signal, but the current goes the other way.
+- D1, D2: these serve the opposite case (voltage +, current −).
+- "No device, the current stops".
+
+**A small table settles all such questions**
+
+| voltage | current | devices |
+|---|---|---|
+| + | + | Q1, Q2 |
+| − | + | D3, D4 |
+| − | − | Q3, Q4 |
+| + | − | D1, D2 |
+
+✓ same signs: transistors; different signs: diodes.
+
+**Where does the energy go?** Voltage times current is negative: the coil gives back to the dc side: "feedback diodes" ✓: the dc capacitor swallows it.
+
+**With pure R** no diode ever works; with pure L half the time (example 9).
+
+**With a leading load** (R, L, C under-damped) the current turns **before** the voltage: then transistors end first and diodes last: thyristors turn off by themselves: load commutation ✓ next chapters.
 :::remember **v and i of unlike sign → diodes.**
 ```
 
@@ -9801,6 +9824,20 @@ each IGBT gets its gate signal while its own anti-parallel diode is conducting, 
 the IGBT is switched off at the end of its half cycle while carrying the full load current; the current is not zero then
 :::answer
 **ZVS during turn-on.** (Not ZCS at turn-off: the current at that instant is near its peak.)
+:::more **Entering a room through a door that already stands open,** and leaving by slamming it.
+
+**Wrong turns**
+- ZCS at turn-on called the full answer: the current is also about zero there, but the usual word is ZVS because the diode holds the voltage at zero.
+- "Both soft".
+- Leading load mixed in.
+
+**Loss at turn-off:** v and i overlap: ½V I t_off: 300 V, 20 A, 0.3 µs: 0.9 mJ each time; at 50 Hz: nothing; at 20 kHz: 18 W ✓ therefore the topic matters only in PWM.
+
+**A capacitor across the switch** helps here: voltage rises slowly while the current dies; and it is not shorted at turn-on because the diode has emptied it ✓: lossless snubber: the idea of resonant bridges.
+
+**Leading load:** mirror: hard turn-on, soft turn-off (ZCS): good for thyristors.
+
+**Dead time** between the two switches of a leg: the diode fills the gap ✓.
 :::remember **Lagging: ZVS at turn-on. Leading: ZCS at turn-off.**
 ```
 
@@ -9856,6 +9893,23 @@ $\dfrac{4 \times 230}{\pi}$
 $0.9 \times 230 = 207$ V
 :::answer
 **207 V.** (A half bridge would give $0.45 \times 230 = 103.5$ V. The 230 V itself is the rms of the whole square wave, not of its fundamental.)
+:::more **A box filled with a soft ball:** the ball''s top looks out above the box, yet its volume is smaller.
+
+**Wrong turns**
+- 230: rms of the whole wave.
+- 293: peak.
+- 230/√2 = 163.
+- 103.5: half bridge.
+
+**Peak 293 V is higher than 230:** no contradiction: harmonics cut it down ✓.
+
+**Do the harmonics add up?** 207² + 69² + 41.4² + 29.6² + 23² = 42,849 + 4761 + 1714 + 876 + 529 = 50,729; whole: 52,900 ✓ the rest is higher orders.
+
+**To get 230 V fundamental** one needs 255 V dc; from rectified 230 V mains (325 V) by a pulse width of 104° ✓ next lesson.
+
+**Motor on this wave:** torque only from 207 V; the rest only heats.
+
+**0.9 again:** full-wave rectifier mean 0.9V_rms ✓ the same number seen from the other side.
 :::remember **Rms of the fundamental 0.9V, half bridge 0.45V.**
 ```
 
@@ -9871,6 +9925,24 @@ does not change the size: only the levels $\pm 220$ V matter
 $0.9 \times 220 = 198$ V
 :::answer
 **198 V** (the official range is 196 to 200).
+:::more **The drummer beats faster, not harder.**
+
+**Wrong turns**
+- 220 · 8.
+- 280 (peak).
+- 99 (half bridge).
+
+**Why 400 Hz?** Aircraft and ships: transformers and motors there are about a third of the weight, since V = 4.44 f φ N: eight times f: eight times less flux needed ✓.
+
+**With an L in the load** the frequency does matter: current falls: X = ωL.
+
+**First harmonic to be filtered:** 1200 Hz: small filter ✓: another gain.
+
+**Harmonic voltages:** 66 V at 1200 Hz, 39.6 V at 2000 Hz.
+
+**Range 196 to 200:** made for 0.9 and 0.9003 ✓: no worry about rounding.
+
+**Time per question:** 15 seconds; so read "rms or peak", "half or full bridge" for 10 of them.
 :::remember **0.9V_dc.**
 ```
 
@@ -9884,6 +9956,24 @@ The 5th harmonic as a percentage of the fundamental.
 $b_5/b_1 = \dfrac{4V/5\pi}{4V/\pi} = \dfrac15$
 :::answer
 **20 %.** (3rd: 33.3 %, 7th: 14.3 %.)
+:::more **A family photo:** each child exactly as small as its number says.
+
+**Wrong turns**
+- 1/25 = 4%: that is for a triangle wave (or for the current in a pure coil) ✓.
+- 5%.
+- Even harmonics listed.
+
+**In the current of an inductive load** each harmonic is divided once more by n: 4% ✓: so the current looks like a triangle.
+
+**Power in R:** 1/25 of the fundamental''s: 4%.
+
+**Percent of the whole rms:** 18/100 V: 18%: read "of the fundamental".
+
+**Memory row:** 100, 33.3, 20, 14.3, 11.1, 9.1.
+
+**For three-phase line voltage** the same 20% for the 5th, but no 3rd ✓.
+
+**Filter thought:** LC with corner at 100 Hz: the 3rd is weakened by about 8, the 5th by 24 ✓ (n² · ¼ − 1).
 :::remember **V_n = V₁/n, n odd.**
 ```
 
@@ -9901,6 +9991,29 @@ $\sqrt{V^2 - 0.81V^2} = \sqrt{0.19}\,V = 0.436V$
 $0.436V/0.9V = 0.484$
 :::answer
 About **48 %.** (A sine has 0 %. This large distortion is why the next note shapes the wave.)
+:::more **The skin of the fruit:** whole minus flesh, but in squares.
+
+**Wrong turns**
+- 1 − 0.9 = 10%.
+- 0.436 (relative to the whole).
+- Only the 3rd: 33.3%.
+
+**Exact:** √(π²/8 − 1) = 0.4834 ✓ a formula with a nice proof: 1 + 1/9 + 1/25 and so on = π²/8.
+
+**Without the triplens** (three-phase line voltage): 31% ✓: √(π²/9 − 1) = 0.311.
+
+**Table**
+
+| wave | THD |
+|---|---|
+| square | 48.3% |
+| 120° pulse | 31.1% |
+| best single pulse (about 134°) | 29% |
+| three-phase line | 31.1% |
+
+**Distortion factor** (fundamental/whole) = 0.9 ✓ other name, other number.
+
+**Grid rule:** below 5%: so inverters need PWM and a filter.
 :::remember **THD = √(V² − V₁²)/V₁ = 48 %.**
 ```
 
@@ -9935,6 +10048,22 @@ $\Delta i = \dfrac{200 \times 0.01}{0.1} = 20$ A (from $-I_p$ to $+I_p$)
 $I_p = 20/2$
 :::answer
 **10 A.**
+:::more **Filling and emptying a tank with the same pump:** level swings equally above and below the middle.
+
+**Wrong turns**
+- 20 A: whole swing.
+- 5: a quarter.
+- 200/(2π · 50 · 0.1) = 6.4: that is dc voltage over reactance: not a peak of anything.
+
+**Compare the fundamental:** peak 254.6/31.4 = 8.1 A ✓ below 10: triangle peak/(π²/8) = 8.1 ✓.
+
+**rms of the triangle:** 10/√3 = 5.77 A.
+
+**"No dc component" matters:** switching on at zero current: the first half wave climbs to 20 A and the current swings between 0 and 20: with a dc part that R later eats ✓: inrush of transformers.
+
+**Formula also:** I_p = V/(4fL) = 200/20 = 10 ✓ quick.
+
+**The peak lies** at the voltage''s turning moment; zero in the middle ✓.
 :::remember **I_p = V(T/2)/(2L).**
 ```
 
@@ -9948,6 +10077,24 @@ The peak-to-peak load current.
 $\dfrac{V_{dc}}{L}\cdot\dfrac{T}{2} = \dfrac{100}{0.02} \times 0.01$
 :::answer
 **50 A** peak to peak ($\pm 25$ A).
+:::more **The same tank: here the whole difference of the levels is asked.**
+
+**Wrong turns**
+- 25 A.
+- 100/6.28 = 15.9.
+- Full period: 100 A.
+
+**ΔI = V/(2fL)** = 100/2 = 50 ✓.
+
+**Which one is asked?** "peak" ±25; "peak-to-peak" 50; "rms" 14.4; "fundamental rms" 90/6.28 = 14.3 ✓ nearly the same as the whole rms: since the current is almost clean.
+
+**THD of the triangle current:** √(1.0147 − 1) = 12% ✓ against 48% of the voltage: the coil as a filter.
+
+**With 20 kHz switching** the same coil: 0.125 A: PWM.
+
+**Twice the L or f:** half; twice V: double.
+
+**Stored energy at the peak:** ½ · 0.02 · 625 = 6.25 J, swings to the dc capacitor and back twice per cycle ✓.
 :::remember **ΔI = V(T/2)/L.**
 ```
 
@@ -9963,6 +10110,24 @@ in the middle of each half cycle, a quarter period after the switching
 from the switching to that zero: $T/4 = 20/4 = 5$ ms; each diode pair does this once per cycle
 :::answer
 **5 ms** (and each transistor pair also 5 ms).
+:::more **A swing pushed from behind while it still comes back:** for a quarter of the time the push only brakes.
+
+**Wrong turns**
+- 10 ms: a half cycle.
+- 2.5 ms.
+- 0: "diodes only protect".
+
+**Balance:** in 5 ms the coil gives back just what it took in the other 5 ms ✓: mean power zero.
+
+**R-L load:** diode time = φ/ω for a rough estimate with the fundamental: with 45°: 2.5 ms ✓.
+
+**Each diode''s mean current:** for ±25 A: triangle ½ · 25 · 5 ms per 20 ms = 3.1 A; the transistor the same ✓.
+
+**At 60 Hz** 4.17 ms.
+
+**Word check:** "each feedback diode in one cycle": once per cycle, 5 ms. Two pairs together 10 ms.
+
+**Rating rule:** motors with low pf need big diodes; with pf 1 small ones; in regeneration the diodes carry the most ✓.
 :::remember **Diode T/4, transistor T/4.**
 ```
 
@@ -9980,6 +10145,22 @@ $\dfrac{5^2}{3} = \dfrac{25}{3}$ A², over its 10 µs
 $\dfrac{25}{3} \times \dfrac{10}{20} = \dfrac{25}{6}$
 :::answer
 $\sqrt{25/6} = $ **2.04 A**.
+:::more **Half the day on duty, with a load that goes from minus to plus.**
+
+**Wrong turns**
+- 5/√3 = 2.89: whole time.
+- 5/√2 = 3.5: sine rule.
+- Only the positive part counted: 5/√12 = 1.44: this is right for an IGBT with a separate diode ✓: read the device!
+
+**Two answers for two devices:** MOSFET channel 2.04; IGBT 1.44 and its diode 1.44: 1.44² + 1.44² = 2.04² ✓.
+
+**Why does the MOSFET conduct backward?** The channel is only a resistor; with 20 mΩ it drops 0.1 V: the body diode (0.8 V) does not even open: "synchronous rectification" ✓.
+
+**Loss:** 4.17 · 20 mΩ = 83 mW.
+
+**Ramp rule:** mean square = (a² + ab + b²)/3: (25 − 25 + 25)/3 = 25/3 ✓ general formula for any ramp: learn it.
+
+**Mean of S1:** zero.
 :::remember **I_p/√6.**
 ```
 
@@ -10010,6 +10191,26 @@ $|Z_1| = \sqrt{3^2 + 3^2} = 4.24\ \Omega$, lagging by 45°
 $V_1 = 0.9 \times 100 = 90$ V
 :::answer
 $I_1 = 90/4.24 = $ **21.2 A**, lagging the fundamental voltage by 45°. (The 3rd harmonic current is only $30/|3 + j9| = 30/9.49 = 3.2$ A.)
+:::more **Out of the noisy choir only the leading voice is listened to.**
+
+**Wrong turns**
+- 100/4.24 = 23.6.
+- 90/6 = 15: R + X.
+- 30 A peak given as rms.
+
+**Whole current:** √(21.2² + 3.16² + 1.2²) = 21.5 A: only 1% more ✓: in R-L loads the fundamental is enough.
+
+**Power:** 21.2² · 3 = 1350 W; harmonics add about 34 W: 2.5%.
+
+**dc side:** 1384/100 = 13.8 A mean ✓.
+
+**Current THD:** 16%: against 48% of the voltage.
+
+**The 3rd in detail:** Z = 3 + j9: 9.49 Ω; V₃ = 30 ✓.
+
+**9.55 mH = 3/(100π)** ✓: number made to give 3 Ω: recognise: 31.8 mH = 10 Ω, 15.9 mH = 5 Ω, 9.55 mH = 3 Ω at 50 Hz.
+
+**At 25 Hz:** X = 1.5: 26.8 A: current grows: V/f control needed ✓.
 :::remember **I₁ = 0.9V/√(R² + X²).** Harmonics meet n·X.
 ```
 
@@ -10033,6 +10234,24 @@ the current is a pure sine, so the harmonics give no average power
 $P = \dfrac12 \times 1273.2 \times 10 \times \cos60^\circ = \dfrac12 \times 1273.2 \times 10 \times 0.5$
 :::answer
 **3183 W.** (Quick check: $\dfrac{4000}{\pi} \times 2.5 = \dfrac{10000}{\pi}$.)
+:::more **A dancer who only hears one beat:** the other tones pass by.
+
+**Wrong turns**
+- 1000 · 7.07 · 0.5 = 3535: rms of the whole square.
+- 6366: ½ forgotten.
+- cos 60° left out.
+
+**Second way, directly by the integral:** mean of 1000 · 10 sin(θ − 60°) over 0 to π: (10,000/π)[cos 60° + cos 60°] = (10,000/π) · 1 = 3183 ✓ no Fourier needed.
+
+**dc current:** 3183/1000 = 3.18 A ✓.
+
+**Reactive power of the fundamental:** 5513 VAr.
+
+**Power factor:** 3183/(1000 · 7.07) = 0.45 = 0.9 · 0.5 ✓ distortion × displacement: compare the rectifier chapter: the roles of v and i are exchanged.
+
+**When does the shift make zero power?** 90°.
+
+**General rule:** different frequencies never make a mean product: orthogonality ✓ the most useful sentence of Fourier theory.
 :::remember **P = V₁I₁cos φ, both rms.**
 ```
 
@@ -10470,6 +10689,23 @@ $2d = 120°$, so $d = 60°$, $\sin60° = 0.866$
 $0.9 \times 300 \times 0.866 = 270 \times 0.866$
 :::answer
 **234 V.** (The full square wave would give 270 V. As a bonus, $\sin(3 \times 60°) = 0$: a 120° pulse has no 3rd harmonic.)
+:::more **A shorter shout, but one with a purer tone.**
+
+**Wrong turns**
+- sin 120° = 0.866: right by luck! Take 90° as a test: sin 45° ✓ the half width is right.
+- 270.
+- 330.8: peak.
+- 300 · 120/180 = 200: mean, not fundamental.
+
+**Whole rms:** 300√(2/3) = 245 V ✓; so 95.5% of it is fundamental.
+
+**Harmonics:** 5th 20%, 7th 14.3%; 3rd, 9th gone ✓.
+
+**To have 200 V fundamental:** sin d = 0.741: 47.8°: width 95.6°.
+
+**How is it produced?** Two legs, each a square wave, moved 120° against each other: phase shift control: no switch works at higher frequency ✓.
+
+**Compare:** a three-phase inverter''s line voltage is exactly this 120° pulse: 0.78 V_dc ✓ = 0.9 · 0.866.
 :::remember **V₁ = 0.9V sin d, width 2d.** 120°: no 3rd.
 ```
 
@@ -10485,6 +10721,30 @@ $0.9\sin d = 0.75$, so $\sin d = 0.833$
 $d = 56.4°$
 :::answer
 Pulse width $2d = $ **112.8°** (official range 111 to 115). Forgetting to double $d$ gives the trap 56.4°.
+:::more **The key turned the other way:** voltage given, width sought.
+
+**Wrong turns**
+- 56.4.
+- 0.75 · 180 = 135°: straight proportion.
+- 123.6° = 180 − 56.4: the other solution of the sine: 2d = 247° > 180: impossible.
+
+**With √2 · 2/π = 0.9003** the same.
+
+**Fundamental against width**
+
+| 2d | V₁/V_dc |
+|---|---|
+| 60° | 0.45 |
+| 90° | 0.64 |
+| 112.8° | 0.75 |
+| 120° | 0.78 |
+| 180° | 0.90 |
+
+✓ flat at the top: the last 60° bring only 15%, but the whole 3rd harmonic. So 120° is the sweet spot.
+
+**3rd here:** |sin 169.2°|/(3 · 0.833) = 7.5% ✓ small.
+
+**If the battery sags 10%:** sin d = 0.926: 135.6°: control keeps 75% of the old: this is the job of such a regulator.
 :::remember **Do not forget to double d.**
 ```
 
@@ -10500,6 +10760,23 @@ $\dfrac{4}{\pi}\sin\dfrac{120°}{2} = 1.273 \times 0.866 = 1.10$ V
 $1.10/\sqrt2$
 :::answer
 **0.78 V.** (1.10 V is the peak, a trap option.)
+:::more **Read the last word:** peak or rms?
+
+**Wrong turns**
+- 1.10.
+- 0.866.
+- sin 120° in place of sin 60°.
+- 0.816: rms of the whole pulse √(2/3).
+
+**Three numbers near each other:** 1.10 (peak), 0.816 (whole rms), 0.78 (fundamental rms) ✓ all three stand in the options.
+
+**Check:** 0.78/0.816 = 0.955: distortion factor; THD = √(1/0.912 − 1) = 31% ✓.
+
+**"Centred in the half cycle":** then only sine terms; if the pulse began at 0°, the size of the harmonics is the same, only the phase moves ✓.
+
+**Scaling:** 1 V → V_dc: 0.78 V_dc: 230 V output needs 295 V dc.
+
+**Same wave elsewhere:** line current of a three-phase bridge rectifier: 0.78 I_d ✓: one integral, two chapters.
 :::remember **Peak (4V/π) sin(α/2), rms 0.9V sin(α/2).**
 ```
 
@@ -10515,6 +10792,24 @@ $\dfrac{4V}{\pi}\cos\theta$
 $\dfrac4\pi\cos\theta = 0.8$, so $\cos\theta = 0.2\pi = 0.628$
 :::answer
 $\theta = $ **51.07°** (official range 50 to 52). The 325 V does not matter: only the ratio does.
+:::more **Told the size of the hole instead of the size of the cake.**
+
+**Wrong turns**
+- sin θ = 0.628: 38.9°: that is d, not θ.
+- 0.9 cos θ = 0.8: rms used: 27.3°.
+- cos θ = 0.8: 36.9°.
+
+**Pulse width:** 180 − 2 · 51.07 = 77.9° ✓.
+
+**Fundamental:** 260 V peak = 184 V rms.
+
+**Why 325 V?** Rectified 230 V: the examiner''s realistic data, unneeded.
+
+**Biggest index:** 4/π = 1.27 at θ = 0 ✓: above 1: single-pulse reaches more than sine PWM (1.0): "over-modulation" ends here.
+
+**3rd harmonic now:** |cos 153.2°|/(3 · 0.628) = 47%: large! So with small voltage single pulse is bad: use many pulses ✓.
+
+**Rule:** gap θ → cos nθ; half width d → sin nd: with d = 90 − θ equal in size.
 :::remember **cos θ, as d = 90° − θ.**
 ```
 
@@ -10532,6 +10827,23 @@ $V_1 = 0.9V\sin75° = 0.9 \times 0.966 V = 0.870V$, so $V_1^2 = 0.756V^2$
 $\dfrac{\sqrt{0.833 - 0.756}}{0.870} = \dfrac{0.278}{0.870} = 0.319$
 :::answer
 About **32 %**, the option **31.83 %**. (Less than the square wave''s 48 %: the gaps take out some harmonics.)
+:::more **How dirty is the wave?** Only two numbers are needed, no harmonic sum.
+
+**Wrong turns**
+- V_rms = 0.833 V: root forgotten.
+- sin 150°.
+- 48%.
+- Early rounding: 0.756 is delicate: 0.8333 − 0.7565.
+
+**Carefully:** V₁² = (8/π²) sin² 75° = 0.8106 · 0.9330 = 0.7563; ratio 1.1018; THD = √0.1018 = 0.319 ✓ always use this form: √((V/V₁)² − 1): fewer slips.
+
+**Why 31.83 in the option?** Rounded steps of the examiner; or 1/π = 0.3183: chance.
+
+**Smallest THD** of a single pulse: about 134°: 29% ✓ (tan d = 2d).
+
+**Table:** 120°: 31.1; 150°: 31.9; 180°: 48.3; 90°: 48.3 ✓ funny symmetry: 90° and 180° equal.
+
+**What is hidden:** at 150° the 3rd is 24%, the 5th 5%.
 :::remember **V_rms = V√(2d/π).**
 ```
 
@@ -10549,6 +10861,30 @@ The $\alpha$ for which there is no 5th harmonic.
 $\sin\dfrac{5\alpha}{2} = 0$, so $\dfrac{5\alpha}{2} = 180°$
 :::answer
 $\alpha = $ **72°**. (Also $\dfrac{5\alpha}{2} = 360°$, $\alpha = 144°$, works; 120° removes the 3rd instead.)
+:::more **Two waves of the fifth fit into the pulse and cancel.**
+
+**Wrong turns**
+- 36°.
+- 144° alone: also right mathematically: look at the options; 72° is the first.
+- cos in place of sin.
+
+**Which would an engineer take?** 144° ✓: fundamental 0.856 V against 0.529 V at 72°.
+
+**General list**
+
+| remove | widths |
+|---|---|
+| 3rd | 120° |
+| 5th | 72°, 144° |
+| 7th | 51.4°, 102.9°, 154.3° |
+
+✓ 360° k/n.
+
+**Can one remove two at once?** With one pulse no: needs a notch: two angles: selective harmonic elimination: example 11''s wave has such notches ✓.
+
+**What is left at 144°?** 3rd: 20.6% of the fundamental.
+
+**The same trick** in windings: short pitch by 1/5 of the pole pitch kills the 5th ✓ same formula sin(nα/2)!
 :::remember **nα/2 = 180°: α = 360°/n.**
 ```
 
@@ -10566,6 +10902,24 @@ $V_{o3} = \dfrac{4V}{3\pi}|\sin216°| = \dfrac{4V}{\pi} \times \dfrac{0.588}{3}$
 $\dfrac{V_{o3}}{4V/\pi} = \dfrac{0.588}{3} = 0.196$
 :::answer
 **19.6 %.** (Dividing by the fundamental at this width, $\sin72° = 0.951$, gives 20.6 %: read which fundamental the question means.)
+:::more **Percent of what?** Of today''s price or of the list price?
+
+**Wrong turns**
+- 0.196/0.951 = 20.6%: against the present fundamental: the trap option.
+- 33%.
+- sin 72 taken: 0.317.
+
+**Angle care:** 3 · 72 = 216°: sin = −0.588: the minus only means phase: size counts ✓.
+
+**Both numbers side by side:** 19.6% of the largest, 20.6% of the present: read "V_o1max".
+
+**7th:** |sin 504°|/7 = 0.588/7 = 8.4% ✓ of the largest.
+
+**Fundamental lost by the 36° gap:** 5% only.
+
+**Why do books use V_o1max as base?** Then the curves for all widths fit into one chart (harmonic profile) ✓ picture question: 5th curve zero at 72° and 144°.
+
+**THD at 144°:** √(0.8/(0.8106 · 0.9045) − 1) = 30.2%.
 :::remember **V_n = (4V/nπ) sin nd.**
 ```
 
@@ -10583,6 +10937,22 @@ $\cos3\sigma = 0$: $\sigma = 30°$ (a 120° pulse)
 $\dfrac{|\cos150°|/5}{\cos30°} = \dfrac{0.866/5}{0.866} = \dfrac15$
 :::answer
 **20.00 %.** (Same as a square wave''s 5th: with a 120° pulse $\sin5d = \sin300°$ has the same size as $\sin d = \sin60°$.)
+:::more **One guest is sent home; the others keep their manners.**
+
+**Wrong turns**
+- 0: "all odd ones gone".
+- 0.866/5 = 17.3%: against the full wave.
+- σ = 60°.
+
+**General:** with 120° pulses all harmonics that are not multiples of three keep exactly 1/n ✓: 5th 20, 7th 14.3, 11th 9.1.
+
+**This is the line voltage of a three-phase bridge** ✓.
+
+**The 100 V** are not needed; in volts: V₁ = 78 V rms, V₅ = 15.6 V.
+
+**Check by the vector picture:** a 120° pulse is the difference of two square waves shifted by 120°: each harmonic gets factor 2 sin(n · 60°): the same size for 1, 5, 7, 11; zero for 3, 9 ✓.
+
+**Filter:** first enemy at 250 Hz in place of 150: the filter''s LC can be 2.8 times smaller.
 :::remember **|sin 5d| = |sin d| → 1/5 stays.**
 ```
 
@@ -10613,6 +10983,24 @@ $v_{12} = +V_s$ for $\varphi$, 0 for $\pi - \varphi$, $-V_s$ for $\varphi$, 0 fo
 $\dfrac{V_s^2 \times 2\varphi}{2\pi} = V_s^2\dfrac{\varphi}{\pi}$
 :::answer
 $V_{12,rms} = V_s\sqrt{\dfrac{\varphi}{\pi}}$, option **(b)**.
+:::more **Two lamps blinking equally, one a little later:** we see a difference only in the shift.
+
+**Wrong turns**
+- V_s φ/π: mean instead of rms.
+- √(φ/2π): only one pulse.
+- V_s.
+
+**Ends:** φ = 180°: V_s ✓ full square; φ = 0: 0 ✓: test of all options in ten seconds.
+
+**φ = 120°:** 0.816 V_s: three-phase line voltage ✓; φ = 90°: 0.707.
+
+**Fundamental:** (4V_s/π) sin(φ/2) peak ✓ with φ as the pulse width.
+
+**Beauty:** each leg always works with 50% duty: bootstrap drives and soft switching are easy: phase-shifted full bridge in chargers ✓.
+
+**dc component?** None, since both halves are equal.
+
+**Load gets no backward supply power in the zero pieces:** current circles through two upper or two lower switches: freewheel.
 :::remember **Width φ: V_s√(φ/π).** Phase shift control.
 ```
 
@@ -10636,6 +11024,20 @@ it goes up through the diode of S1 to the + rail: $+V_{DC}/2$
 S3 on: $-V_{DC}/2$; then the diode of S1: $+V_{DC}/2$
 :::answer
 $v_{AO}$ is never zero: $-V_{DC}/2$, then $+V_{DC}/2$ from $\theta$ to $\pi - \theta$, $-V_{DC}/2$ to $\pi$, $+V_{DC}/2$ to $\pi + \theta$, $-V_{DC}/2$ to $2\pi - \theta$, $+V_{DC}/2$ to $2\pi$: option **(D)**. (A single leg has no zero level; only a pair of legs can make a zero.)
+:::more **When nobody gives orders, the current itself chooses the door.**
+
+**Wrong turns**
+- 0 V while no gate signal is on: the usual guess.
+- Diode of S1 for i_L > 0.
+- Both legs mixed: v_AB is another wave.
+
+**How to find the diode:** current leaves A: something must feed A: from below: lower diode: −V/2 ✓. A diode can only bring current **into** the node from the lower rail or take it **out** to the upper.
+
+**v_AB in the same time:** 0 to θ: A at −, B at +: −V_DC!: so energy goes back; this wave has the full height with short reversed pieces ✓.
+
+**Fundamental:** the reversed pieces cost: (4/π)(V/2)(2 cos θ − 1) ✓ like example 11''s formula.
+
+**Real life:** just this happens in the **dead time**: a small voltage error with the sign of the current: distorts motor currents near zero; corrected by software.
 :::remember **Current into A → top diode (+); out of A → bottom diode (−).**
 ```
 
@@ -10661,6 +11063,20 @@ $\dfrac{400}{\pi}\left[(1 - \cos\alpha) - (\cos\alpha - 0)\right] = \dfrac{400}{
 $1 - 2\cos\alpha = \dfrac{70.7\pi}{400} = 0.555$, so $\cos\alpha = 0.222$
 :::answer
 $\alpha = $ **77.2°** (official range 76.5 to 78.0).
+:::more **Two steps forward, one step back.**
+
+**Wrong turns**
+- 1 − cos α: the negative piece forgotten.
+- 50 as the peak: cos α = 0.304: 72.3°.
+- α = 60° gives zero: hence the range "60 < α < 90" ✓.
+
+**Check at 90°:** (400/π)(1) = 127.3 peak ✓ full square.
+
+**Rough control:** α = 77.2°: positive piece 77.2, negative 12.8 in the quarter; mostly positive ✓.
+
+**General formula for notches:** 1 − 2 cos α₁ + 2 cos α₂ and so on ✓: with each angle one wish can be met: here α sets the voltage; with a second angle one harmonic could be killed: SHE-PWM.
+
+**3rd harmonic now:** (400/3π)(1 − 2 cos 231.6°) = 42.4 · 2.24 = 95 V peak: larger than the fundamental! ✓ a poor wave; good only as an exercise.
 :::remember **(4V/π)(1 − 2cos α).**
 ```
 
@@ -10722,6 +11138,25 @@ $200\pi t = 2\pi \times 100t$; peak $0.8 \times 250 = 200$ V
 $|12 + j16| = 20\ \Omega$
 :::answer
 $200/20 = $ **10 A**.
+:::more **A loudspeaker amplifier:** the small sine comes out large; the switching noise is left to the coil.
+
+**Wrong turns**
+- 500 · 0.8 = 400: full bridge.
+- 200/28.
+- rms 7.07: "peak" is asked.
+- 100π read: 200πt is 100 Hz ✓.
+
+**Lag:** 53.1°; power ½ · 100 · 12 = 600 W ✓.
+
+**Ripple:** around 5 kHz: L = 16/628 = 25.5 mH: 800 Ω at 5 kHz: 0.4 A or so ✓ clean.
+
+**Frequency ratio 50:** fine; below 21 one needs synchronised, odd ratios.
+
+**Largest linear output:** m = 1: 250 V peak; beyond: over-modulation up to 318 V (square) ✓.
+
+**A weakness of the half bridge:** the capacitors'' midpoint must carry the 100 Hz current: voltages swing.
+
+**DC current from each half:** (600/2)/250 = 1.2 A mean.
 :::remember **V_peak = m·V_dc/2.** Then AC circuit at that f.
 ```
 
@@ -10741,6 +11176,26 @@ $6 \times 50 = 300$ V rms, peak $300\sqrt2$ V
 $300\sqrt2 = 0.6V_{DC}$
 :::answer
 $V_{DC} = 500\sqrt2$ V, option **(C)**. (Taking the swing as $\pm V_{DC}/2$ gives $1000\sqrt2$, the trap.)
+:::more **Reading the drawing is half the answer.**
+
+**Wrong turns**
+- 1000√2.
+- 300 = 0.6 V: rms and peak mixed: 500.
+- |Z| from power: 1440/36 = 40 is R, not Z.
+
+**The chain backward:** P → I (only R eats) → V (all of Z) → peak → ÷ m ✓: each step one line.
+
+**Numbers:** V_DC = 707 V each: 1414 V between the rails ✓: so both answers "are right", for different names.
+
+**pf:** 40/50 = 0.8; S = 1800 VA ✓ 1440/0.8.
+
+**Triangle 3-4-5** again: made for the head.
+
+**With a full bridge from the same 707 V:** the same voltage: pole-to-pole ±V_DC.
+
+**If M is raised to 1:** V × 1.667, P × 2.78 = 4 kW.
+
+**Exam habit:** write "pole swings ±___" beside each inverter picture before any formula.
 :::remember **First ask: how far does the pole swing?**
 ```
 
@@ -10785,6 +11240,24 @@ $4.95 + j(3.0 - 0.495) = 4.95 + j2.505$, size 5.548 Ω
 $70 \times \dfrac{4.975}{5.548}$
 :::answer
 About **62.8 V** (official range 60 to 64). The 50 kHz ripple is removed by the filter; only the 50 Hz part reaches R.
+:::more **A sieve that lets sand through and holds the stones.**
+
+**Wrong turns**
+- 70: filter ignored.
+- 70 · 5/8 = 43.75: R + X added.
+- 70 · 5/5.83 = 60: capacitor ignored: just inside the range ✓ good enough here.
+
+**Corner of the filter:** 1/(2π√(LC)) = 204 Hz: 50 Hz passes, but R loads the coil: Q = 5/√(L/C) = 5/12.2 = 0.41: strongly damped: therefore the fall to 62.8 ✓.
+
+**At 100 kHz** (unipolar: twice the switching frequency) the weakening is about (100,000/204)² = 240,000 ✓: nothing left.
+
+**So the filter is badly chosen for this load:** half the L and double the C would hold 70 V better.
+
+**Angle:** output lags by 5.7 + 26.8 = 32.5°.
+
+**9.55 mH = 3 Ω, 63.66 µF = 50 Ω at 50 Hz** ✓ number friends.
+
+**Unipolar benefit:** ripple at double frequency, half the steps.
 :::remember **Unipolar full bridge: m·V_dc. Then a divider.**
 ```
 
@@ -11032,6 +11505,29 @@ square wave $\pm V_{dc}/2$, fundamental peak $\dfrac4\pi \cdot \dfrac{V_{dc}}{2}
 pole voltage minus $v_{NO}$, which holds only triplens: the fundamental is unchanged
 :::answer
 $\dfrac{2V_{dc}}{\pi}$, option **(B)**. ($4V_{dc}/\pi$ is the full-bridge square wave of $\pm V_{dc}$.)
+:::more **Three people on a raft:** they all rise and sink together with the common wave (the 3rd), only the differences are felt.
+
+**Wrong turns**
+- 4V/π: full bridge.
+- 0.45 V_dc: the rms.
+- √3 · 2V/π = 1.10 V: line voltage peak.
+
+**From the steps directly:** the phase wave has levels ⅓, ⅔, ⅓: Fourier: (4/π)V[⅓ + ⅓ sin 30°] = (4/π) · ½ V = 2V/π ✓.
+
+**A ladder of peak values**
+
+| | peak of the fundamental |
+|---|---|
+| pole or phase, six-step | 0.637 V |
+| sine PWM limit | 0.5 V |
+| space vector limit | 0.577 V |
+| line, six-step | 1.10 V |
+
+✓ asked in turn over the years.
+
+**Harmonics left:** 5, 7, 11, 13 with 1/n.
+
+**For 415 V motors:** V_dc = 587 V (√2 · 415): six-step line rms 0.78 · 587 = 458 V ✓ more than enough.
 :::remember **Phase peak 2V/π, pole peak 2V/π.**
 ```
 
@@ -11047,6 +11543,20 @@ a square wave: it has every odd harmonic, the 3rd included
 the difference of two poles whose 3rd harmonics are in phase ($3 \times 120° = 360°$): they cancel
 :::answer
 **The pole voltage has a 3rd harmonic; the line voltage is free of it**, option (B).
+:::more **Three friends jump at the same moment:** seen from each other nobody has moved.
+
+**Wrong turns**
+- Both have it.
+- Neither.
+- Phase voltage (to the star point) mixed with pole voltage (to the dc middle): the **phase** voltage is free of it too ✓.
+
+**Where does the 3rd go?** It stands between star point and dc middle: v_NO: a square wave of three times the frequency, height V/6 ✓: with a connected neutral a big 3rd current would flow: so the neutral stays open.
+
+**Useful:** one may add a 3rd harmonic on purpose to the reference: 15% more output, nobody notices: 0.577 instead of 0.5 ✓.
+
+**Bearing currents** of motors come from this common-mode voltage.
+
+**The same law** in transformers: 3rd harmonic flux in star without neutral; in a delta it circulates.
 :::remember **Line voltage: no 3, 9, 15.**
 ```
 
@@ -11062,6 +11572,21 @@ every output wave has half-wave symmetry (the second half is the first turned up
 no even harmonics
 :::answer
 **Only odd harmonics** (C). In the line voltage the triplens also cancel, so the lowest harmonic there is the 5th.
+:::more **A mirror makes the second half:** what is up becomes down.
+
+**Wrong turns**
+- "Only triplen": that is what is missing.
+- "Odd and even".
+
+**One-line proof:** f(t + T/2) = −f(t); an even harmonic would repeat itself after T/2 with the **same** sign: contradiction ✓.
+
+**When do even ones appear?** Unequal halves: a faulty switch, dead time unequal, half-controlled converters ✓: even harmonics are a sign of illness.
+
+**Order list for six-step:** 6k ± 1: 5, 7, 11, 13, 17, 19.
+
+**Direction of turning:** 5th backward (negative sequence), 7th forward: in a motor both produce a pulsating torque of the **6th** order ✓ favourite follow-up.
+
+**At low speed** (5 Hz) this is a 30 Hz shaking: cogging: reason for PWM.
 :::remember **Half-wave symmetry → only odd ones.**
 ```
 
@@ -11087,6 +11612,22 @@ $V_{ph} = \dfrac{\sqrt2}{3}V_d$
 $\dfrac{1.414}{3} \times 300 = 0.471 \times 300$
 :::answer
 **141.4 V**, option (B). (R does not matter for the voltage.)
+:::more **A staircase of one and two steps.**
+
+**Wrong turns**
+- 0.816 · 300 = 245: line.
+- 0.45 · 300 = 135: fundamental ✓ both in the options.
+- 300/√3 = 173.
+
+**By hand:** squares over six pieces: (1 + 4 + 1)/9 · 2/6 = 2/9: root 0.471 ✓.
+
+**√2/3 and √(2/3):** 0.471 and 0.816: they look alike: phase = line/√3 ✓.
+
+**Compare with 135:** harmonics: √(141.4² − 135²) = 42 V: 31%.
+
+**Is voltage independent of the load?** For a balanced R star yes; also for R-L in 180° mode (each pole is always tied to a rail) ✓; in 120° mode no: open legs float.
+
+**Question belongs to a pair:** the missing number stands in the partner: look at the common data before giving up.
 :::remember **V_ph = 0.471V, V_L = 0.816V.**
 ```
 
@@ -11102,6 +11643,26 @@ $1.5 \times 20 = 30\ \Omega$
 $\dfrac{300^2}{30} = \dfrac{90\,000}{30}$
 :::answer
 **3.0 kW**, option (D). Check: $3 \times 141.4^2/20 = 3 \times 20\,000/20 = 3000$ W.
+:::more **Two pipes side by side, then one alone:** the total resistance never changes while they swap places.
+
+**Wrong turns**
+- 300²/20 = 4.5 kW.
+- 135² · 3/20 = 2.73 kW: fundamental only.
+- 300²/60.
+
+**dc current:** 10 A, perfectly smooth ✓.
+
+**Each phase:** 10 A for a third of the time, 5 A for two thirds: rms √(100/3 + 50/3) = 7.07 ✓ = 141.4/20.
+
+**Switch:** half of the time: 5 A rms.
+
+**Fundamental share:** 91%.
+
+**In 120° mode:** 300²/40 = 2.25 kW ✓ ¾.
+
+**Delta with 20 Ω each:** three times: 9 kW: star-delta.
+
+**General line:** star 180°: 2V²/(3R); star 120°: V²/(2R); delta 180°: 2V²/R ✓ three formulas for this whole question family.
 :::remember **1.5R across V: P = V²/1.5R.**
 ```
 
@@ -11117,6 +11678,22 @@ $V_L^2 = \dfrac23 \times 600^2 = 240\,000$ V²
 $240\,000/30 = 8000$ W
 :::answer
 Three resistors: **24 kW**. (Same as $2V_{dc}^2/R = 2 \times 360\,000/30$.)
+:::more **Each resistor stands directly between two poles.**
+
+**Wrong turns**
+- 600²/30 · 3 = 36 kW: as if the voltage were there all the time: it is there ⅔ of the time ✓: 36 · ⅔ = 24: the quickest way!
+- 600²/45 = 8 kW: treated as a star.
+- 0.78 used: 21.9 kW.
+
+**Second way:** delta 30 = star 10: 600²/15 = 24 kW ✓.
+
+**dc current:** 40 A.
+
+**Resistor current rms** 16.3 A; line √3 · 16.3 = 28.3 ✓ (three-phase waves without triplens: √3 holds).
+
+**At each moment:** two resistors parallel to the dc, the third shorted (both ends on the same rail) ✓: R/2 = 15 Ω: 24 kW constant. Lovely picture: check it in the interval table.
+
+**From mains:** 40 A dc: 32 A line current of the rectifier.
 :::remember **P = 3·(0.816V)²/R = 2V²/R.**
 ```
 
@@ -11138,6 +11715,24 @@ $X_h = hX_1$
 $I_h = \dfrac{\alpha_hV_1}{hX_1}$
 :::answer
 $\dfrac{\alpha_h}{h}$ times the fundamental current, option **(D)**.
+:::more **A heavy door swings with the slow push, not with the quick knocking.**
+
+**Wrong turns**
+- α_h · h.
+- α_h.
+- α_h/h².
+
+**For the six-step wave** α_h = 1/h: current 1/h²: 5th 4%, 7th 2% ✓.
+
+**THD of current:** about 4.6% against 31% of the voltage.
+
+**Motor as a load:** for harmonics it is nearly a pure (leakage) inductance of about 0.2 pu, while the fundamental sees 1 pu: so the 5th current is 0.2/(5 · 0.2) = 20% of rated ✓: larger than the formula with one L says.
+
+**Capacitive load:** α_h · h: grows: square wave on a capacitor: spikes ✓ mirror question.
+
+**Resistive:** α_h.
+
+**A quick unit check** decides: at h = 1 all are 1.
 :::remember **I_h = α_h/h.**
 ```
 
@@ -11183,6 +11778,29 @@ $2 \times 20 = 40\ \Omega$ across 600 V
 $600/40 = 15$ A; $P = 600 \times 15$
 :::answer
 **9 kW** (official range 8.5 to 9.5), the same at every instant. (180° mode would give $600^2/30 = 12$ kW.)
+:::more **In a team of three, one always rests.**
+
+**Wrong turns**
+- 12 kW.
+- 600²/20 = 18 kW: one resistor alone across the dc.
+- (0.707 · 600)² · 3/20 = 27: line formula wrongly used.
+
+**Phase rms:** ±300 V for ⅔ of the time: 300 · 0.816 = 245 V: 3 · 245²/20 = 9 kW ✓.
+
+**Compare**
+
+| | 180° | 120° |
+|---|---|---|
+| phase rms | 0.471 V | 0.408 V |
+| line rms | 0.816 V | 0.707 V |
+| power, star R | V²/1.5R | V²/2R |
+| safety against shoot-through | dead time needed | 60° pause built in |
+
+✓.
+
+**Phase wave** at 120° is a 120° pulse, the line wave has six steps: exactly exchanged against 180° mode: a pretty MCQ.
+
+**Brushless dc motors** run so: two phases carry, the third is used to sense the position ✓.
 :::remember **P = V²/2R.**
 ```
 
@@ -11210,6 +11828,25 @@ $m_a = 0.8/1 = 0.8$
 $0.8 \times \dfrac{600}{2} = 240$ V
 :::answer
 $240/\sqrt2 = $ **169.71 V**, option (A). (The 40 Hz and 10 kHz do not change the size.)
+:::more **Three amplifiers, each with half of the supply up and half down.**
+
+**Wrong turns**
+- 480/√2 = 339: whole 600.
+- 240: the peak.
+- 294: line rms (√3 · 169.7).
+- 0.8 · 0.45 · 600 = 216.
+
+**Line rms:** 0.612 · m · V_dc = 294 V ✓ formula in books.
+
+**Speed:** 40 Hz, 4 poles: 1200 rpm; V/f: 294/40 = 7.35 V/Hz: a 368 V, 50 Hz machine; at 50 Hz one would want m = 1 ✓.
+
+**How to get 415 V from 600 V:** needs m = 1.13: third harmonic injection.
+
+**What does the motor hear?** 10 kHz whine; current nearly a sine.
+
+**Pulse number:** 10,000/40 = 250 per cycle.
+
+**Trick numbers:** 169.71 = 120√2 ✓.
 :::remember **V_ph,rms = m·V/(2√2).**
 ```
 
@@ -11227,6 +11864,27 @@ $V_{ph} = \dfrac{5000}{3 \times 10} = 166.7$ V rms, peak $166.7\sqrt2 = 235.7$ V
 $m_a = \dfrac{235.7}{1000/2}$
 :::answer
 **0.47.** (The signs of P and Q say which way power flows; they do not change the voltage needed.)
+:::more **From the bill (VA) to the tariff (m).**
+
+**Wrong turns**
+- 5000/(√3 · 10) = 289 V taken as phase.
+- m = 235.7/1000 = 0.24.
+- 4000 W only.
+- rms used: 0.33.
+
+**Signs:** −4000: power goes into the converter (it rectifies: charging); −3000: it takes VARs as well ✓: they do not change |S|.
+
+**Line voltage:** 289 V.
+
+**Where else?** Solar inverter, STATCOM (P = 0): the same four steps.
+
+**Largest S with 10 A at m = 1:** 353.6 V · 3 · 10 = 10.6 kVA.
+
+**Rounding:** 0.4714 → "0.47" ✓ two decimals: exactly √2/3: chance.
+
+**Angle:** tan⁻¹(3/4): inside the third quadrant: 216.9°.
+
+**Two-step rule:** S = 3VI*, then peak = m V_dc/2.
 :::remember **S = 3VI → V → peak → ÷ V_dc/2.**
 ```
 
@@ -11255,6 +11913,24 @@ $X_s = 2\pi \times 50 \times 0.005 = 1.571\ \Omega$; $I_sX_s = 35.7$ V, at 90°
 $\tan\delta = 35.7/220 = 0.162$
 :::answer
 $\delta = $ **9.2°** (official range 9.1 to 9.3). The 400 V and 20 kHz are not needed.
+:::more **A right triangle again:** 220 along, 35.7 upright.
+
+**Wrong turns**
+- sin δ = 0.162: 9.3: still in the range by luck.
+- Peak and rms mixed.
+- 400 V used.
+
+**Converter voltage:** √(220² + 35.7²) = 222.9 V rms, 315 V peak: m = 315/400 = 0.79 ✓ next question of the pair.
+
+**Lag or lead?** Charging: power into the converter: its voltage **lags** the mains ✓.
+
+**Power check:** 220 · 222.9 · sin 9.2°/1.571 = 4990 W ✓.
+
+**Discharging:** the same with δ = −9.2°, current turned: vehicle-to-grid.
+
+**If only the size of the voltage is raised:** VARs are sent: δ for P, size for Q: like a synchronous machine ✓ the best thought of this lesson.
+
+**Smaller L:** smaller angle, more ripple.
 :::remember **tan δ = IX/V.**
 ```
 
@@ -11640,6 +12316,21 @@ switches that block reverse voltage; the body diode would conduct and short it
 a bridge of bare MOSFETs can only work where anti-parallel diodes are wanted: a VSI
 :::answer
 **True, because MOSFETs have inherently anti-parallel diodes**, option (B). (Being voltage driven at the gate has nothing to do with it.)
+:::more **A door that can only be locked from one side** is no use where both sides must be locked.
+
+**Wrong turns**
+- "False, a CSI is possible too": without extra diodes the body diode shorts.
+- Mixed up with gate control.
+
+**CSI switches:** block both directions of voltage, carry current in one ✓; VSI switches: carry both directions, block one ✓: mirror image: learn this pair.
+
+**How to build a CSI with MOSFETs:** a diode in series with each: more loss ✓: "having no other power device" excludes just that.
+
+**Which devices fit a CSI by nature?** Thyristor, symmetrical GTO, reverse-blocking IGBT.
+
+**Dead time ↔ overlap:** VSI: never both on (short of a capacitor); CSI: never both off (open of a coil) ✓ second mirror pair.
+
+**dc side:** VSI capacitor, CSI inductor. Short-circuit safety: the CSI wins: the coil holds the current.
 :::remember **MOSFET bridge → VSI.**
 ```
 
@@ -11670,6 +12361,24 @@ a reverse voltage must be put across it for at least its turn-off time
 a capacitor charged by the link current provides that reverse voltage
 :::answer
 **Capacitors** (A). The diodes only isolate the capacitors from the load; the inductor is the current source.
+:::more **A spring that pushes the bolt back.** It was wound up in the last stroke.
+
+**Wrong turns**
+- Diodes: they only keep the charge from running off through the load ✓.
+- Inductor.
+- Resistor.
+
+**Auto-sequential (ASCSI):** six thyristors, six diodes, six capacitors ✓ number question.
+
+**Turn-off time given to the thyristor:** C V/I: with small load current long, with large current short: at overload the commutation fails.
+
+**Voltage spikes** at each commutation: L_leak · di/dt with motors: so C must be large enough.
+
+**Load commutation:** with a leading load (over-excited synchronous motor) no capacitors are needed ✓: big drives of pumps and fans (LCI), HVDC cousins.
+
+**Modern:** GTO or IGCT with PWM: capacitors only as filters.
+
+**One-mark memory:** VSI: capacitor on the dc side; CSI: capacitor on the ac side.
 :::remember **CSI: capacitors.**
 ```
 
@@ -11687,6 +12396,23 @@ $RC = 10 \times 0.1\times10^{-6} = 1$ µs
 each half cycle must last at least one time constant: $\dfrac T2 \ge RC$, so $f_{max} = \dfrac{1}{2RC}$
 :::answer
 $\dfrac{1}{2 \times 1\ \mu\text{s}} = $ **500 kHz**, option (C). (This is the idealised textbook estimate the question expects; with real thyristor turn-off times and the full capacitor charging, practical CSIs run far below it.)
+:::more **A glass must be emptied and filled** before the next guest.
+
+**Wrong turns**
+- 1/(RC) = 1 MHz: only half a period per τ.
+- 1/(2πRC) = 159 kHz: corner frequency.
+- 1/(4RC) = 250 kHz: if two time constants per half cycle are asked.
+- The current 10 A used.
+
+**What would be honest?** A full swing needs 3 to 5 time constants: 100 to 170 kHz; and a real thyristor needs 10 to 50 µs to recover: below 20 kHz ✓.
+
+**So take it as a formula question:** "theoretical maximum": f = 1/(2RC).
+
+**With 1 µF:** 50 kHz.
+
+**Voltage of the capacitor:** 10 A · 10 Ω = 100 V.
+
+**In an exam:** if your careful value is not among the options, look for the book formula that gives one: 500 kHz ✓.
 :::remember **Here f = 1/(2RC).**
 ```
 
@@ -11713,6 +12439,21 @@ it brings the switch voltage or current to zero at the switching instants (ZVS o
 almost no overlap of $v$ and $i$, so little switching loss
 :::answer
 **To reduce the switching losses** (B).
+:::more **Changing trains at the moment both stand still.**
+
+**Wrong turns**
+- "Convert square into sine": this happens too, but as a means, not the purpose ✓ the tempting option.
+- "Large peaky voltage": a side effect to be avoided.
+
+**Numbers:** 400 V, 10 A, 100 ns overlap, 100 kHz: ½ · 400 · 10 · 10⁻⁷ · 2 · 10⁵ = 40 W hard; soft a few watts ✓.
+
+**What one wins:** higher frequency → small transformer: phone charger, LLC converter in TVs, induction cooker (20 to 80 kHz) ✓.
+
+**ZVS or ZCS?** Above resonance the tank looks inductive: ZVS: good for MOSFETs; below: capacitive: ZCS: good for thyristors and IGBTs ✓.
+
+**Price:** higher peak currents; control by frequency.
+
+**Less noise (EMI)** as well: soft edges.
 :::remember **Resonance → ZVS/ZCS → higher frequency.**
 ```
 
@@ -11746,6 +12487,28 @@ The right option.
 the mains side converter is a rectifier (and charger); the load side converter is an inverter
 :::answer
 **Both inverter and rectifier** (C).
+:::more **A water tower:** a pump fills, a pipe delivers.
+
+**Wrong turns**
+- Only inverter: the output side alone.
+
+**Three kinds**
+
+| | normal way | on failure |
+|---|---|---|
+| offline | mains directly | switches in 4 to 10 ms |
+| line-interactive | mains with voltage steps | 2 to 4 ms |
+| online | rectifier + inverter always | 0 ms |
+
+✓ "static" = no rotating parts (compare motor-generator with flywheel).
+
+**Static bypass switch:** thyristors that connect mains directly if the inverter fails.
+
+**Efficiency:** offline 98%, online 90 to 95%.
+
+**At home** the "inverter" does both with one bridge: rectifier when mains is there, inverter when not ✓: bidirectional.
+
+**Rectifier''s rating:** load plus charging: 1.2 to 1.3 times.
 :::remember **UPS: rectifier + battery + inverter.**
 ```
 
@@ -11759,6 +12522,29 @@ The option of the official key.
 cheap per watt-hour, supplies large currents for minutes, works on float charge for years
 :::answer
 **Lead-acid** (C), as the official UTO 2025 key gives. (Li-ion and Ni-Cd are also used today, so "all of the above" is a tempting trap; the key treats lead-acid as the standard UPS battery.)
+:::more **The old lorry:** heavy, cheap, reliable.
+
+**Wrong turns**
+- "All of the above": true today, but the key says lead-acid ✓.
+
+**Numbers per cell:** lead-acid 2 V, Ni-Cd 1.2 V, Li-ion 3.7 V ✓ asked separately.
+
+**Compare**
+
+| | lead-acid | Li-ion |
+|---|---|---|
+| Wh per kg | 35 | 150 |
+| cycles | 300 to 500 | 2000 and more |
+| price per kWh | low | falling |
+| needs a protection circuit | no | yes |
+
+**Float charge:** 2.25 V per cell: 13.5 V for a 12 V battery ✓ stands so for years: just the UPS duty: rarely emptied.
+
+**Sealed type (VRLA):** no water, may stand in an office.
+
+**Life rule:** every 10 °C more halves it: keep it cool.
+
+**In substations:** 110 V or 220 V lead-acid for relays and breakers ✓.
 :::remember **By the key: lead-acid.**
 ```
 
@@ -11774,6 +12560,21 @@ $12 \times 150 = 1800$ Wh
 $1800/150$
 :::answer
 **12 h** (C), taking the battery and inverter as ideal.
+:::more **A tank and a tap:** litres by litres per hour.
+
+**Wrong turns**
+- 150/150 = 1 h: voltage forgotten.
+- 1800/12.
+
+**Quick:** current 150/12 = 12.5 A; 150/12.5 = 12 h ✓.
+
+**Honest value:** inverter 85%, only 80% of the charge may be used: 12 · 0.68 = 8.2 h ✓; and Ah are given for a 10 h or 20 h discharge: here fine; at 1500 W (125 A) not 1.2 h but about 40 minutes: Peukert effect.
+
+**Backward question:** 300 W for 4 h: 1200 Wh: ideal 100 Ah; real 150 Ah ✓: so sizes in shops.
+
+**Charging:** 15 A (a tenth of the Ah): about 12 h with losses.
+
+**Two batteries:** series: 24 V, 150 Ah; parallel: 12 V, 300 Ah: the same energy ✓.
 :::remember **t = V·Ah/P.**
 ```
 

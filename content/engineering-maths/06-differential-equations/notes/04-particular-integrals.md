@@ -40,6 +40,26 @@ Find the general solution of $y'' + 3y' + 2y = 4$.
 :::idea Own behaviour plus what the input forces.
 :::step Try $y_p = A$: then $2A = 4$, so $A = 2$.
 :::answer $\ans{y = C_1e^{-x} + C_2e^{-2x} + 2}$
+:::more **A pendulum pushed by steady wind:** it swings around a new resting place.
+
+**Wrong turns**
+- A = 4.
+- PI multiplied by the constants.
+- CF roots +1, +2.
+
+**Meaning:** y → 2 whatever the start ✓: final value = input/(coefficient of y): dc gain ½.
+
+**If the y term is missing:** y″ + 3y′ = 4: try Ax: 3A = 4: y_p = 4x/3 ✓: runs on.
+
+**Operator way:** 4/(D² + 3D + 2) with D = 0: 2 ✓.
+
+**CF = natural response, PI = forced response** ✓: transient and steady state of circuits.
+
+**Laplace:** 4/(s(s + 1)(s + 2)): the part 2/s ✓ the same.
+
+**Right side 4 + 6x:** add PI for 6x: 3x − 4.5 ✓: check: 3 · 3 + 2(3x − 4.5) = 6x ✓.
+
+**Two free constants** remain: order 2.
 :::remember **y = CF + PI.** Constant: divide by the y-coefficient.
 ```
 
@@ -50,6 +70,24 @@ Find a particular integral of $y'' - y = e^{2x}$.
 :::idea An exponential comes back as an exponential.
 :::step $f(2) = 4 - 1 = 3$.
 :::answer $\ans{y_p = \tfrac13 e^{2x}}$
+:::more **Shout e^(2x) into the cave: e^(2x) comes back, only weaker by a third.**
+
+**Wrong turns**
+- f(2) = 4 + 1.
+- e^(2x)/(−3).
+- CF with cos: m² − 1 gives e^(±x).
+
+**Check:** (4/3 − 1/3)e^(2x) ✓.
+
+**The same as transfer functions:** H(s) = 1/(s² − 1), at s = 2: ⅓ ✓: e^(st) are the eigenfunctions of linear systems: one thought for the whole of signals.
+
+**Other inputs at once:** 5e^(−3x): 5/8; constant 7: −7 ✓ (a = 0); cosh 2x: ⅓ cosh 2x.
+
+**e^(2x) · x:** needs a shift: e^(2x)/((D + 2)² − 1) x = e^(2x)(x/3 − 4/9) ✓ next step.
+
+**General solution:** C₁e^x + C₂e^(−x) + ⅓e^(2x).
+
+**When f(a) = 0:** next example.
 :::remember **e^(ax)/f(a).**
 ```
 
@@ -60,6 +98,24 @@ Find a particular integral of $y'' - y = e^{x}$.
 :::idea If the input has the system's own rhythm, it builds up.
 :::step $y_p'' = A(2 + x)e^{x}$, so $y_p'' - y_p = 2Ae^{x} = e^{x}$ and $A = \tfrac12$.
 :::answer $\ans{y_p = \tfrac12 x e^{x}}$
+:::more **Pushing a swing exactly in its own rhythm:** it goes higher and higher.
+
+**Wrong turns**
+- 1/0 "no solution".
+- Ax e^x put in without the product rule.
+- ½e^x.
+
+**Rule:** x e^(ax)/f′(a): f′ = 2m: 2: ½ ✓: one line; double root: x²e^(ax)/f″(a).
+
+**Where does it come from?** Like the repeated root: input root + own root equal ✓.
+
+**In Laplace:** 1/((s − 1)²(s + 1)): double pole ✓.
+
+**Alternative PI:** ½x e^x + 5e^x is as good: the difference lies in the CF ✓: so different books give different PIs: options may look different and be right.
+
+**For sine:** y″ + y = sin x: −½x cos x ✓: true resonance: grows without friction: soldiers break step on a bridge.
+
+**Right side e^x + e^(2x):** ½x e^x + ⅓e^(2x) ✓.
 :::remember **f(a) = 0 → put an x in front.**
 ```
 
@@ -70,6 +126,32 @@ Find a particular integral of $y'' + 4y = \sin x$.
 :::idea For a sine put D² = −ω².
 :::step $f(-1) = -1 + 4 = 3$.
 :::answer $\ans{y_p = \tfrac13\sin x}$
+:::more **Shake the box at 1; the box likes 2:** it follows, a little weaker or stronger, in step.
+
+**Wrong turns**
+- D² = +1: 1/5.
+- D = −1.
+- CF forgotten: C₁ cos 2x + C₂ sin 2x.
+
+**Check:** −⅓ sin x + 4/3 sin x = sin x ✓.
+
+**Static answer** would be ¼: now ⅓: nearer to resonance: larger ✓.
+
+**With other frequencies**
+
+| input | PI |
+|---|---|
+| sin 1.9x | 2.56 sin 1.9x |
+| sin 2x | −(x/4) cos 2x |
+| sin 3x | −⅕ sin 3x |
+
+✓ after resonance the sign turns: opposite phase.
+
+**With a D term:** y″ + 2y′ + 4y = sin x: 1/(3 + 2D): multiply by (3 − 2D): (3 sin x − 2 cos x)/13 ✓.
+
+**Circuit view:** H(j1) = 1/(4 − 1) ✓: phasors do the same.
+
+**cos x** likewise ⅓ cos x.
 :::remember **sin ωx/f(−ω²).**
 ```
 
@@ -81,6 +163,28 @@ Solve $y'' + 3y' + 2y = 2$ with $y(0) = 0$ and $y'(0) = 0$.
 :::step $y(0) = C_1 + C_2 + 1 = 0$. $y'(0) = -C_1 - 2C_2 = 0$.
 So $C_1 = -2C_2$, then $-C_2 + 1 = 0$: $C_2 = 1$, $C_1 = -2$.
 :::answer $\ans{y = 1 - 2e^{-x} + e^{-2x}}$
+:::more **First collect all parts of the machine, then adjust the screws.**
+
+**Wrong turns**
+- Constants from the CF alone: C₁ = C₂ = 0: y = 1: wrong start ✓.
+- C₁ = 2.
+- PI = 2.
+
+**Check:** 1 − 2 + 1 = 0 ✓; 2 − 2 = 0 ✓; end 1.
+
+**Nice form:** (1 − e^(−x))² ✓: never negative, no overshoot.
+
+**y(1)** = 0.3996.
+
+**Laplace:** 2/(s(s + 1)(s + 2)) = 1/s − 2/(s + 1) + 1/(s + 2) ✓.
+
+**Start:** y ≈ x²: second order starts flat.
+
+**Two equal RC stages with a buffer** give nearly such a curve; τ = 1 and ½.
+
+**Impulse response:** derivative/2: e^(−x) − e^(−2x) ✓ (for input δ).
+
+**Initial values not zero:** y(0) = 1, y′(0) = 0: then nothing moves: y = 1: already at rest ✓ think before calculating.
 :::remember **Constants last.**
 ```
 
@@ -100,6 +204,22 @@ Find a particular integral of $y'' + y = \sec x$.
 :::step $\int \sin x\sec x\,dx = \int \tan x\,dx = -\ln|\cos x|$.
 $\int \cos x\sec x\,dx = x$.
 :::answer $\ans{y_p = \cos x\,\ln|\cos x| + x\sin x}$
+:::more **The constants learn to walk:** where the table is silent, let C₁ and C₂ change with x.
+
+**Wrong turns**
+- Table: A sec x: no.
+- Signs: y_p = −y₁∫y₂r/W + y₂∫y₁r/W ✓ minus at the first.
+- r taken before dividing by the leading coefficient.
+
+**Check at small x:** y_p ≈ −x²/2 + x² = x²/2: y″ = 1 = sec 0 ✓.
+
+**Which right sides need this method?** sec x, tan x, ln x, 1/x, e^x/x: everything that is not exponential, sine or polynomial ✓.
+
+**For e^(2x)/x with double root 2:** y_p = x e^(2x) ln x (after dropping a CF part) ✓ a frequent question.
+
+**W never zero** as long as y₁ and y₂ are independent: Abel: W = C e^(−∫P dx) ✓: "W(0) = 3, P = 2: W(1) = 3e^(−2)": one-mark question.
+
+**General:** the convolution with sin x gives the same: ∫ sin(x − t) sec t dt ✓.
 :::remember **W = y₁y₂′ − y₂y₁′.**
 ```
 
@@ -125,6 +245,26 @@ $y'' + 3y' + 2y = \delta(t)$ with $y(0^-) = 1$ and $y'(0^-) = 0$. Find $y(0^+)$ 
 :::idea A hammer blow changes the speed at once, but not the place.
 :::step $y'(0^+) - y'(0^-) = 1$. $y$ itself is continuous.
 :::answer $\ans{y(0^+) = 1, \; y'(0^+) = 1}$
+:::more **A billiard ball is hit:** it is still at its place, but already runs.
+
+**Wrong turns**
+- y jumps to 2.
+- y′(0⁺) = 0.
+- Terms 3y′ and 2y also counted: their integrals over zero time vanish ✓.
+
+**After that** free motion: y = 3e^(−t) − 2e^(−2t): y(0) = 1, y′ = −3 + 4 = 1 ✓.
+
+**With 5δ:** jump 5; with 2y″: jump 1/2 ✓: divide by the leading coefficient.
+
+**With δ′ on the right:** y itself jumps by 1 and y′ by −3 ✓: a zero in the transfer function.
+
+**Order one:** y′ + y = δ: y jumps by 1.
+
+**Circuits:** impulse voltage on a coil: current jumps by 1/L; impulse current into C: voltage jumps by 1/C ✓.
+
+**Laplace** with 0⁻ values does all this by itself ✓: hence L⁻ is used.
+
+**Physics:** m Δv = impulse.
 :::remember **y′ jumps by 1, y does not.**
 ```
 

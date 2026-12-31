@@ -71,6 +71,24 @@ $10$ A
 :::step Neutral $= 3I_0$
 $30$ A (all of phase a's current returns by the neutral)
 :::answer $\ans{I_0 = I_1 = I_2 = 10\angle0^\circ\ \text{A}}$
+:::more **One dancer alone can be imagined as three groups** who cancel on the two empty places.
+
+**Wrong turns**
+- 30 for each.
+- Neutral 10 A.
+- I₂ = 0: "nothing turns backward".
+
+**Check on phase b:** I₀ + a²I₁ + aI₂ = 10(1 + a² + a) = 0 ✓.
+
+**Meaning:** a single lamp loads the generator with a backward field of 10 A: heats the rotor at 100 Hz ✓: limits: I₂ of about 5 to 10% in turbo generators.
+
+**Load on two phases (b, c open) with 30 A in a and −30 in b:** I₀ = 0.
+
+**In a delta winding** I₀ would circulate and not reach the line ✓.
+
+**Earth-fault relay (residual connection):** adds the three CTs: sees 3I₀ = 30 A ✓.
+
+**Same pattern as the LG fault:** a phase to ground is a "load" on one phase: three equal currents → networks in series. This small example is the heart of the whole chapter.
 :::remember **One phase only: I₀ = I₁ = I₂ = I/3; neutral 3I₀.**
 ```
 
@@ -88,6 +106,25 @@ $\frac13(1 + 1) = 0.667\angle0^\circ$ pu
 :::step $V_2 = \frac13(1 + a^2\cdot a^2) = \frac13(1 + a)$; and $1 + a = -a^2$
 $\frac13\angle60^\circ$ pu
 :::answer $\ans{V_1 = 0.667,\ V_2 = 0.333\angle60^\circ,\ V_0 = 0.333\angle-60^\circ\ \text{pu}}$
+:::more **One leg of a stool is missing:** it still stands two thirds, but it wobbles.
+
+**Wrong turns**
+- V₁ = 1.
+- Angles lost.
+- ⅓ each.
+
+**Check a:** 0.667 + 0.333(∠60° + ∠−60°) = 0.667 + 0.333 = 1 ✓.
+**Check c:** aV₁ + a²V₂ + V₀ = 0.667∠120° + 0.333∠−60° · 2 = 0 ✓.
+
+**Motor:** backward field ⅓: braking torque and much heat: the slip for it is 2 − s: impedance small: current large ✓: hence single-phasing relays.
+
+**Unbalance factor:** V₂/V₁ = 50%; allowed in a network: 2%.
+
+**Two phases lost:** ⅓ each (like example 1).
+
+**If c is only 10% low:** V₂ = V₀ = 0.033 ✓ proportional: quick estimate: deviation/3.
+
+**Three tools:** a³ = 1; 1 + a + a² = 0; a − a² = j√3 ✓ nothing else is needed.
 :::remember **Lost phase: ⅔ forward, ⅓ backward, ⅓ zero.**
 ```
 
@@ -103,6 +140,25 @@ $V_0 = 0$
 :::step After: still three equal phasors 120° apart (all turned by the same angle)
 $V_0 = 0$
 :::answer $\ans{V_0 = 0}$ both times: only unequal sizes or unequal angle gaps create $V_0$ and $V_2$
+:::more **Turn the whole picture frame:** the painting stays the same.
+
+**Wrong turns**
+- "V₀ = Δθ · V."
+- Difference small but not zero.
+
+**Then what changes?** Only V₁ turns by Δθ ✓.
+
+**If only one phase turned by Δθ:** V₀ = V(e^(jΔθ) − 1)/3 ≈ jVΔθ/3 ✓: this is the different question.
+
+**What about third harmonics?** All three in step: pure zero sequence, though each phase alone looks balanced ✓: link to transformers and inverters.
+
+**Quick tests of three phasors:**
+- close the triangle? then V₀ = 0
+- triangle equilateral? then V₂ = 0 too ✓
+
+**Line voltages** always close: V₀ of line voltages is always zero ✓ one-mark question.
+
+**Statement type:** "zero sequence exists only when there is a path" is for currents: voltages can have it without a path.
 :::remember **Balanced → no zero and no negative part.**
 ```
 

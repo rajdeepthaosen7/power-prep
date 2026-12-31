@@ -66,6 +66,24 @@ $500 \div 200 = 2.5$
 :::step Turns in one minute
 $2.5 \times 60 = 150$ rpm
 :::answer $\ans{N_r = 50\ \text{teeth},\ N = 150\ \text{rpm}}$. Sense check: $f\beta/6 = 500\times1.8\div6 = 150$ ✓.
+:::more **A clock that ticks:** 200 ticks make one round.
+
+**Wrong turns**
+- 360/1.8 = 200 teeth: these are steps.
+- 500 · 1.8 = 900 rpm: degrees per second.
+- 4 phases counted twice.
+
+**From teeth to step:** β = 360/(m · N_r) ✓.
+
+**Half stepping:** 0.9°, 400 per turn: at 500 pulses 75 rpm; **microstepping** 1/16: 3200 ✓ 3D printers.
+
+**A printer example:** belt pulley 40 mm per turn: 0.2 mm per full step ✓ position without a sensor: that is the whole charm: open loop.
+
+**What can go wrong?** Too fast or too heavily loaded: loses steps and nobody notices. "Pull-in" rate: can start at once; "pull-out" rate: can be reached by ramping ✓ definitions asked.
+
+**Reversal:** order of the phases turned round.
+
+**At rest** it holds with current: holding torque; permanent magnet types hold a little even without: detent torque ✓.
 :::remember **1.8° = 200 steps for one turn.** The most common stepper of all.
 ```
 
@@ -81,6 +99,24 @@ $20 \div 4 = 5°$
 :::step Pulses for a quarter turn
 $90 \div 5 = 18$
 :::answer $\ans{\beta = 5°,\ 18\ \text{pulses}}$. The trap is to stop at 20°, which is the whole pitch.
+:::more **Four combs, each shifted a little:** the rotor clicks from one to the next.
+
+**Wrong turns**
+- 20°.
+- 360/(4 + 18).
+- 90/20.
+
+**Whole turn:** 72 pulses ✓; at 300 pulses per second 4.17 turns/s = 250 rpm.
+
+**Single-stack type instead:** stator and rotor with different tooth numbers: β = |N_s − N_r|/(N_s N_r) · 360: e.g. 8 and 6: 15° ✓ second formula of the topic.
+
+**Multi-stack** needs equal teeth on stator and rotor ✓ recognise it by that.
+
+**More stacks:** finer: 5 stacks: 4°.
+
+**Direction:** order of the stacks A-B-C-D or D-C-B-A.
+
+**Compare with a servo:** servo = motor + sensor + controller: never loses its place, quicker, dearer. AC servo: two-phase with thin drag-cup rotor and high resistance (straight torque-speed line) ✓ MCQ: "why high rotor resistance?" → negative slope everywhere, no single phasing.
 :::remember **Pitch first, then divide by the stacks.**
 ```
 

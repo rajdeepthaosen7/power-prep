@@ -7116,6 +7116,22 @@ $0.98/0.02 = 49$
 :::step Second.
 $0.99/0.01 = 99$
 :::answer $\ans{49\ \text{and}\ 99}$
+:::more **A postman who loses 2 letters in 100, and one who loses 1:** hardly different, unless you count the lost ones.
+
+**Wrong turns**
+- 0.98/0.99: difference of 1% believed.
+- 1/0.02 = 50: this is β + 1.
+- α = β/(β − 1).
+
+**Three partners:** I_E : I_C : I_B = 1 : α : (1 − α) = (β + 1) : β : 1 ✓: with β = 49: 50 : 49 : 1.
+
+**Backward:** α = β/(β + 1): β = 200: 0.995.
+
+**What decides the loss?** Thin base, weakly doped: few electrons meet a hole on the way ✓. Emitter strongly doped: the current is made nearly only of electrons.
+
+**Real spread:** a BC547 is sold with β from 110 to 800; and β grows by about 0.7% per °C ✓: so bias by a divider and R_E, where β falls out of the formula.
+
+**I_CEO = (β + 1) I_CBO:** the small leakage is multiplied as well ✓ another use of the same number.
 :::remember **This is why β differs so much from piece to piece.** A good circuit must not depend on it.
 ```
 
@@ -7160,6 +7176,24 @@ $100\times93\ \mu\text{A} = 9.3$ mA
 :::step The circuit can give
 $9.8/2 = 4.9$ mA
 :::answer $\ans{\text{saturated},\ I_C = 4.9\ \text{mA}}$
+:::more **A customer orders 9 loaves, the baker has 5.**
+
+**Wrong turns**
+- 9.3 mA: then R_C would drop 18.6 V of 10: impossible ✓ the alarm bell.
+- 10/2 = 5: V_CE,sat forgotten: small error.
+- R_B current from 10 V without 0.7.
+
+**In saturation:** I_C/I_B = 4.9/0.093 = 53: "forced β" ✓; V_BE about 0.8, V_CE 0.2: both junctions forward.
+
+**Border:** R_B for just active: I_B = 49 µA: 190 kΩ; or R_C at most 1.05 kΩ ✓.
+
+**Overdrive:** 9.3/4.9 = 1.9: for switches one wants 2 to 10: surely closed; but then it opens slowly (stored charge).
+
+**Two uses:** amplifier: active, middle of the load line; switch: jumps between cut-off and saturation ✓.
+
+**Heat:** 4.9 mA · 0.2 V = 1 mW: cool; in the middle (5 V, 2.5 mA) 12.5 mW.
+
+**Fixed bias** like this depends fully on β.
 :::remember **The smaller one wins.**
 ```
 
@@ -7175,6 +7209,23 @@ $30\times3.6 = 108$ mA
 :::step Can give.
 $11.8/2.2 = 5.36$ mA
 :::answer $\ans{I_C = 5.36\ \text{mA (saturated)}}$
+:::more **The order 108, the stock 5.36.**
+
+**Wrong turns**
+- 108 mA.
+- (5 − 0.7)/1 = 4.3: only one drop: the diode counts too.
+- 12/2.2 = 5.45: V_CE,sat forgotten: option next door.
+- 12 V in the base loop.
+
+**Is the Zener alive?** It needs its own current from the series resistor: assumed "5 V" ✓.
+
+**Overdrive:** 108/5.36 = 20: deeply saturated: with β = 30 one would need only 0.18 mA.
+
+**Which R_C would leave it active?** (12 − 0.2)/108 mA = 109 Ω.
+
+**Meaning:** a switch for a 12 V lamp or relay driven by 5 V logic ✓: then a diode across the relay coil must not be missing.
+
+**The way to be safe:** always calculate both numbers, write the smaller. Ten seconds more, one mark saved.
 :::remember **108 mA is the trap: β times without the test.**
 ```
 
@@ -7188,6 +7239,22 @@ $4.3/2 = 2.15$ mA, $215$ mA
 :::step The drop may be at most $5 - 0.2$.
 $R_C = 4.8/0.215$
 :::answer $\ans{R_C = 22.3\ \Omega}$
+:::more **How far may the table be pushed until it touches the wall?**
+
+**Wrong turns**
+- 5/0.215 = 23.3: V_CE,sat neglected: look at the options.
+- (5 − 0.7)/215 = 20 Ω: "V_CB = 0" as the border: used in some books ✓ (V_CE = 0.7): read what is given.
+- 2.15 mA in place of 215.
+
+**R_C = 22.3:** V_CE = 0.2: border; with 10 Ω: V_CE = 2.85 V: active ✓.
+
+**Power then:** 2.85 · 0.215 = 0.61 W: a warm part.
+
+**Smallest R_B for R_C = 1 kΩ:** I_C max 4.8 mA; I_B < 48 µA; R_B > 90 kΩ ✓ the twin question.
+
+**Picture:** load lines through (5 V, 0) with different steepness; the point moves left along the curve I_B = 2.15 mA until the knee ✓.
+
+**At high temperature** β grows: 22.3 Ω is then too much: leave a reserve.
 :::remember **A large R_C drives it into saturation.**
 ```
 
@@ -7205,6 +7272,22 @@ $0.16$ mA, $4.8$ mA
 :::step Can give.
 $11.8/2.2 = 5.4$ mA: more than 4.8
 :::answer $\ans{\text{active}}$
+:::more **A bucket with an inlet and a leak:** only the difference fills the base.
+
+**Wrong turns**
+- 0.287 · 30 = 8.6 mA: "saturated": leak forgotten: the trap.
+- 12/100 = 0.12.
+- 11.3/100: sign of −12 V.
+
+**Collector voltage:** 12 − 4.8 · 2.2 = 1.44 V: above 0.2 ✓ just active.
+
+**What is the −12 V path for?** At V_i = 0 it pulls the base below zero: surely off, and it pulls the stored charge out: faster ✓: old RTL/DTL logic.
+
+**With V_i = 0:** base at −12 · 15/115 = −1.57 V ✓ cut-off.
+
+**Smallest V_i for saturation:** I_B = 5.36/30 = 0.179: input 0.306 mA: 4.59 + 0.7 = 5.3 V ✓: so 5 V is just short.
+
+**By Thevenin:** 5 V and −12 V behind 13.04 kΩ: 2.78 V: (2.78 − 0.7)/13.04 = 0.16 ✓ second way.
 :::remember **Kirchhoff at the base first.**
 ```
 
@@ -7257,6 +7340,22 @@ $I_E = 3.3/(3.3 + 0.33)$
 :::step $I_C$ is almost the same.
 $\approx I_E$
 :::answer $\ans{I_C\approx\dfrac{3.3}{3.63} = 0.91\ \text{mA}}$
+:::more **A strong man holds a rope; at the other end one feels only a hundredth of his arm.**
+
+**Wrong turns**
+- 3.3/36.3 = 0.091: added without ÷ 100.
+- 4/3.63.
+- 99 · 0.1 = 9.9.
+
+**The other view:** from the base R_E looks like 330 kΩ: I_B = 3.3/363 = 9.09 µA; × 99 = 0.90 ✓ the same.
+
+**How good is the bias?** β from 99 to 200: 0.33 → 0.16: I = 0.95 mA: +5% for double β ✓: rule: R_B/(β + 1) ≪ R_E.
+
+**h_FE** = dc current gain β; h_fe for small signals: nearly equal.
+
+**Is it active?** Needs V_CC and R_C: V_E = 3 V: collector must be above 3.2.
+
+**Temperature:** V_BE falls 2 mV per °C: 50 °C: 0.1 V: 3% ✓: so V_E should be 2 to 3 V: just as here.
 :::remember **Base to emitter: divide by β + 1.**
 ```
 
@@ -7274,6 +7373,27 @@ $2.46$ mA
 :::step Voltage left over.
 $12 - 2.46\times2 - 2.48\times1$
 :::answer $\ans{I_C = 2.46\ \text{mA},\ V_{CE} = 4.6\ \text{V}}$
+:::more **A shop window price that falls as soon as you buy:** the divider gives in when the base takes current.
+
+**Wrong turns**
+- 4 − 0.7 = 3.3 V → 3.3 mA: V_CE = 2.1.
+- 150 kΩ as source resistance.
+- V_CE = 12 − 2.46 · 2.
+- 100 in place of 101 for R_E: 24.76: fine.
+
+**The base really stands at** 4 − 0.82 = 3.18 V ✓.
+
+**Rule for a stiff divider:** R_Th < 0.1(β + 1)R_E = 10 kΩ: here 33: weak.
+
+**With 10 and 5 kΩ:** I_B = 3.3/104.3 = 31.6 µA: 3.16 mA ✓ near 3.3.
+
+**β = 200:** 3.3/234.3: 14.1 µA: 2.82 mA: +15%.
+
+**Check of the region:** V_C = 7.08, V_B = 3.18: collector junction reversed ✓.
+
+**dc load line:** 12 V and 4 mA: point 4.6 V, 2.46 mA: a bit left of the middle.
+
+**Gain with C_E:** 2.46/25 · 2000 = 197.
 :::remember **Without Thevenin you get 3.3 mA: wrong.**
 ```
 
@@ -7289,6 +7409,24 @@ $9 - 0.7 = 8.3 = I_BR_B$
 :::step Divide.
 $R_B/R_C = 8.3\times76/6$
 :::answer $\ans{105}$
+:::more **A thermostat made of one resistor.**
+
+**Wrong turns**
+- 75 in place of 76: 103.75.
+- R_B gets 9 V: 114.
+- I_C through R_C only.
+
+**Numbers for feeling:** R_C = 2 kΩ: 3 mA; I_B = 39.5 µA; R_B = 210 kΩ ✓.
+
+**Always active?** Yes: V_C = V_B + something: never saturated ✓ MCQ: "collector feedback cannot saturate".
+
+**β = 150 with the same resistors:** 14.3 = I_B(151 · 2 + 210): 27.9 µA; I_C = 4.2 mA; V_C = 6.6 V: +42% for double β; fixed bias would give +100% ✓.
+
+**For signals** the same resistor lowers gain and input resistance (Miller): 210 kΩ/A_v.
+
+**Remedy:** split R_B and ground the middle with a capacitor: dc feedback stays, ac disappears ✓.
+
+**Formula:** I_B = (V_CC − V_BE)/(R_B + (β + 1)R_C).
 :::remember **R_C carries β + 1 parts here.** It corrects itself too: more $I_C$, lower $V_C$, less $I_B$.
 ```
 
@@ -7306,6 +7444,25 @@ $2.54/4.7 = 0.540$ mA, $+0.015$ mA
 :::step Ohm for $R_2$.
 $9.46/0.555$
 :::answer $\ans{R_2 = 17.06\ \text{k}\Omega}$
+:::more **The same house seen upside down:** the emitter lives in the attic.
+
+**Wrong turns**
+- Base 0.7 V **above** the emitter.
+- Base current subtracted from R₁''s: 0.525.
+- 12 · R₂/(R₁ + R₂) without base current: 17.5: near.
+- I_E = I_C: fine here.
+
+**Finish:** R₂ = 9.46/0.555 = 17.0 kΩ ✓.
+
+**V_EC** = 10.16 − 5 = 5.16 V: active ✓: always check.
+
+**Sign rule for pnp:** arrow into the base; currents: in at E, out at B and C ✓.
+
+**A mirror trick:** turn all voltages: measure from +12 downward: base 2.54, emitter 1.84: then it is an ordinary npn circuit with R₂ as the "upper" resistor ✓.
+
+**Where pnp?** As a high-side switch: car lamps; second half of push-pull.
+
+**Accuracy:** answer range 16.5 to 17.5 or so: 0.7 V and β matter little.
 :::remember **pnp: the same with everything upside down.**
 ```
 
@@ -7325,6 +7482,24 @@ $(5 - 0.7)/1 = 4.3$ mA
 :::step (b) Two junctions.
 $(5 - 1.4)/1 = 3.6$ mA
 :::answer $\ans{4.3\ \text{mA},\ 3.6\ \text{mA}}$
+:::more **Twins:** what one does, the other copies, because they feel the same push.
+
+**Wrong turns**
+- 5 mA: no drop.
+- Right side calculated with its own resistor.
+- In (b) the diode thought to change only the left side: right copies: both 3.6 ✓.
+
+**Why equal?** Same V_BE, same transistor: I = I_S e^(V_BE/V_T) ✓.
+
+**With base currents counted:** I_right = I/(1 + 2/β): β = 100: 4.22 mA: 2% less.
+
+**Where is the limit?** Right collector must stay 0.2 V above −5 V: then it is a current source ✓ with high resistance.
+
+**Different sizes:** double area: double current: how chips make all their currents from one resistor.
+
+**Temperature:** the twins must have the same: on one chip; two loose transistors would run away from each other ✓.
+
+**Next step:** example 11: a resistor under the right one.
 :::remember **The voltage at the right collector does not matter.**
 ```
 
@@ -7338,6 +7513,24 @@ $25\ln1000 = 172.7$ mV
 :::step Ohm with 1 µA.
 $172.7\ \text{mV}/1\ \mu\text{A}$
 :::answer $\ans{R = 172.7\ \text{k}\Omega}$
+:::more **A thousandth of the current for only 173 mV less.**
+
+**Wrong turns**
+- log to base 10: 75 mV: 75 kΩ.
+- ln(1/1000) negative.
+- 1 mA used in Ohm''s law.
+
+**Rule:** factor 10 in current ↔ 57.6 mV (V_T = 25) or 60 mV ✓: 3 decades: 173.
+
+**Without this trick:** 1 µA from 10 V needs 9.3 MΩ: too large for a chip; now a few kΩ for the 1 mA side and 173 kΩ ✓.
+
+**Bonus:** the resistor in the emitter gives feedback: very high output resistance.
+
+**For 10 µA:** 25 ln 100/10 µ = 11.5 kΩ ✓.
+
+**Backward (R given, current sought):** cannot be solved directly: try: guess, put in, repeat.
+
+**Same logarithm:** thermometers: two different currents: ΔV_BE = (kT/q) ln n: proportional to absolute temperature ✓ sensor in every processor.
 :::remember **This is the Widlar source: small currents without giant resistors.**
 ```
 
@@ -7576,6 +7769,26 @@ $2/25 = 0.08$ S
 :::step Times $R_C$.
 $0.08\times3000 = 240$
 :::answer $\ans{A_v = -240}$
+:::more **The more current, the more sensitive the valve.**
+
+**Wrong turns**
+- 0.08 · 3 = 0.24: kΩ.
+- + sign: the output falls when the input rises ✓.
+- V_T = 0.7.
+
+**Shortcut:** 6 V/25 mV = 240 ✓: so with a 12 V supply no more than about 300 to 400 per stage.
+
+**Load of 3 kΩ connected:** 1.5 kΩ: −120: halves.
+
+**R_E of 100 Ω not bypassed:** 3000/(12.5 + 100) = −26.7: tame, but the same for each transistor ✓.
+
+**r_e = V_T/I = 12.5 Ω:** gain = R_C/r_e: the engineer''s way of thinking.
+
+**Largest input:** about 5 mV: more and the exponential curve distorts.
+
+**Temperature:** V_T = kT/q grows: gain −0.3% per °C.
+
+**Input resistance:** β · 12.5 = 1.25 kΩ for β = 100.
 :::remember **It is also: dc drop over R_C divided by V_T** (6 V over 25 mV).
 ```
 
@@ -7589,6 +7802,24 @@ $50/10\ \text{mS} = 5$ kΩ
 :::step Parallel.
 $10\parallel10\parallel5$
 :::answer $\ans{R_{in} = 2.5\ \text{k}\Omega}$
+:::more **Three doors side by side:** the crowd flows through all.
+
+**Wrong turns**
+- 5 kΩ: only r_π.
+- 25 kΩ: sum.
+- One 10 kΩ taken as "up to the supply: does not count": the supply stands still for signals: it is ground ✓.
+
+**r_π = β/g_m** ✓; I_C = g_m V_T = 0.25 mA.
+
+**If R_E = 1 kΩ were not bypassed:** 5 + 51 = 56 kΩ: R_in = 4.6 kΩ: now the bias resistors rule ✓.
+
+**Meaning:** a source with 2.5 kΩ of its own loses half of its voltage: gain halved: matching thought.
+
+**Coupling capacitor for 20 Hz:** C = 1/(2π · 20 · 2.5 k) = 3.2 µF ✓ typical follow-up.
+
+**How to get a large R_in?** Follower in front, or bootstrapping, or MOSFET.
+
+**Output resistance** is R_C, not touched by these three.
 :::remember **Don''t forget the bias resistors.**
 ```
 
@@ -7602,6 +7833,22 @@ $i_b = v_i/10\text{k}$
 :::step Collector current through 10 kΩ.
 $v_o = 100\,i_b\times10\text{k}$
 :::answer $\ans{|A_v| = 100}$
+:::more **The capacitor decides:** one little part changes 10 into 100.
+
+**Wrong turns**
+- 10.
+- g_m R_C: r_π not given: "small" is the hint ✓.
+- 1000 = β · R_C/R_E.
+
+**Without the capacitor:** i_b = v/(10 + 101 · 1) = v/111: gain 100 · 10/111 = 9 ✓ near R_C/R_E = 10.
+
+**Sign:** −100.
+
+**From which frequency on is it bypassed?** The capacitor must be small against what the emitter sees: R_E ∥ (R_S + r_π)/(β + 1) = 1000 ∥ 100 = 91 Ω, not against 1 kΩ ✓: with 100 µF: 17.5 Hz.
+
+**Why have R_E at all?** dc stability: feedback for dc, none for signals: having both.
+
+**Mid-band** = coupling capacitors shorted, tiny transistor capacitances open ✓: three words, one picture: bathtub upside down.
 :::remember **10 would be R_C/R_E: right only without the capacitor.**
 ```
 
@@ -7613,6 +7860,24 @@ A signal comes through 10 kΩ to the base. 100 kΩ go from the collector to the 
 :::step Equal currents.
 $v_i/10 = -v_o/100$
 :::answer $\ans{|A_v|\approx10}$
+:::more **A seesaw with the base as its fixed point.**
+
+**Wrong turns**
+- 100 · 12/10 = 120.
+- 12/10.
+- 100/12.
+
+**How exact?** r_π and bias matter: transistor gain without feedback: about g_m · 12 k ∥ 100 k: some hundreds: error a few percent: about 9 to 10 ✓: "nearest".
+
+**Another way, Miller:** R_F looks at the base like 100 k/(1 + A): with A = 400: 250 Ω: base almost at ground: "virtual ground" ✓.
+
+**Input resistance:** 10 kΩ + 0.2; **output** resistance falls too.
+
+**dc:** the same resistor sets the bias (collector feedback, bjt example 8) ✓ one part, two jobs.
+
+**Type:** shunt-shunt: transresistance: v_o/i = −100 kΩ.
+
+**If R_F = 1 MΩ:** formula says 100: not true any more: A must be much larger than the wanted gain ✓.
 :::remember **You will see the same with the op-amp: R_F/R_S.**
 ```
 
@@ -7642,6 +7907,24 @@ $9.3/2 = 4.65$ V
 :::step Test: collector at $10 - 46.5\ \text{mA}\times50 = 7.7$ V.
 active, right
 :::answer $\ans{V_o = 4.65\ \text{V}}$
+:::more **Two equal partners share the voltage,** though one is called 100 Ω and the other 10,000.
+
+**Wrong turns**
+- 9.3 V: base resistor ignored.
+- 9.3 · 100/10,100 = 0.09: not multiplied.
+- Saturation assumed because of large current.
+
+**Exactly with 101:** 9.3 · 10.1/20.1 = 4.67 ✓ inside the range.
+
+**Current:** 46.5 mA; I_B = 0.465 mA.
+
+**When would it saturate?** Collector 10 − 50 I, emitter 100 I: distance 0.2: I = 65 mA: not reached ✓. With R_B = 1 kΩ: I = 9.3/(110) = 84 mA wanted: saturated: then V_o about 6.5 V.
+
+**A follower is an impedance changer:** gain 1, current × 100.
+
+**Output resistance:** 10 k/101 ∥ 100 = 50 Ω.
+
+**Heat:** (7.7 − 4.65) · 46.5 mA = 0.14 W.
 :::remember **Emitter resistor × β, seen from the base.**
 ```
 
@@ -7655,6 +7938,26 @@ $10000/101 = 99\ \Omega$
 :::step Parallel to 1 kΩ.
 $99\parallel1000$
 :::answer $\ans{R_{Th} = 90.1\ \Omega}$
+:::more **The other end of the telescope:** what was large looks small.
+
+**Wrong turns**
+- 10 k ∥ 1 k = 909 Ω.
+- 101 · 10 k.
+- 1 kΩ: only the visible one.
+
+**Test:** press 1 mA into a: emitter takes 0.91 mA less, base share 9 µA: 10 kΩ · 9 µA = 90 mV ✓.
+
+**"V_BE constant"** means r_e = 0; else add V_T/I: 25 Ω at 1 mA.
+
+**Two rules, always the pair:**
+- from the base: R_E × (β + 1)
+- from the emitter: R_B ÷ (β + 1) ✓
+
+**Darlington:** twice: 10,000 times: follower with 1 Ω from 10 kΩ.
+
+**In a regulated supply** the pass transistor is such a follower: output resistance small, voltage steady ✓.
+
+**Thevenin voltage:** about V_B − 0.7 with the small drop. Asked in the longer version.
 :::remember **This is why a follower has a low output resistance.**
 ```
 
@@ -7682,6 +7985,24 @@ $7 - 0.7 = 6.3$ V
 :::step Same current from 10 V.
 $6.3/10$
 :::answer $\ans{\eta = 63\ \%}$
+:::more **A lift that runs always between the same two floors:** the wasted height is constant.
+
+**Wrong turns**
+- π/4 · 0.63 = 49.5%: sine formula.
+- 70%: drop of 0.7 forgotten.
+- 6.3²/10².
+
+**Powers:** I = 0.63 A; out 3.97 W; in 6.3 W; in the transistors 2.33 W ✓.
+
+**Sine of 7 V peak:** 49.5%.
+
+**Best cases:** class B sine 78.5%, square 100% ✓: from this came class D: a square wave with changing width + filter: over 90%: every phone and Bluetooth box.
+
+**Dead zone:** near zero both are off (±0.7 V): crossover distortion with a sine; with a square hardly visible ✓.
+
+**Class A:** 25% (R load), 50% (transformer) at the most.
+
+**Largest heat in class B (sine)** is not at full output but at 2/π = 64% of it ✓ an MCQ.
 :::remember **Square wave: V_out/V_supply. Sine: times π/4.**
 ```
 
@@ -7722,6 +8043,26 @@ $10^{15/20} = 5.62$
 :::step Times the input.
 $0.8\times5.62$
 :::answer $\ans{4.5\ \text{V}}$
+:::more **An echo scale:** each 20 dB one zero more.
+
+**Wrong turns**
+- 10^(1.5) = 31.6: power formula.
+- 0.8 + 15.
+- 0.8 · 15 = 12.
+
+**By steps:** 15 dB = 20 − 5: ×10 ÷ 1.78 = 5.62; or 6 + 6 + 3 = 2 · 2 · 1.41 = 5.65 ✓ no calculator.
+
+**In dBV:** 0.8 V = −1.94 dBV; +15 = 13.06 dBV ✓.
+
+**Power gain** is also 15 dB if both resistances are equal: factor 31.6 ✓ why there are two formulas: P ~ V².
+
+**Chain:** gains in dB are added: three stages of 15: 45 dB: 178.
+
+**Half-power point:** −3 dB: voltage 0.707.
+
+**Negative dB:** −15: 0.142 V.
+
+**Memory card:** 3 dB = ×2 power, 10 dB = ×10 power, 6 and 20 for voltage.
 :::remember **Voltage: divide by 20.**
 ```
 
@@ -7733,6 +8074,24 @@ Only 5 % of the power reaches the end of a cable. Find the loss in dB.
 :::step Logarithm.
 $10\log20 = 13$
 :::answer $\ans{13\ \text{dB}}$
+:::more **From 100 litres 5 arrive.**
+
+**Wrong turns**
+- 10 log 0.95 = 0.22: the lost part used.
+- 20 log 20 = 26.
+- −13 given as loss: "loss of 13 dB" is positive ✓.
+
+**By steps:** ÷10 (10 dB), ÷2 (3 dB) ✓ no calculator.
+
+**Voltage at the end:** √0.05 = 22%.
+
+**Per length:** cable of 100 m: 0.13 dB/m: after 200 m: 26 dB: 0.25% ✓ dB add, factors multiply.
+
+**An amplifier of +13 dB** brings it back to the same power, but with noise.
+
+**Compare:** fibre 0.2 dB/km: after 65 km the same 13 dB ✓: this is why the world is wired with glass.
+
+**To ask back:** "which part is lost?" 95% = 13 dB; 99% = 20 dB; 50% = 3 dB.
 :::remember **Power: 10 log.**
 ```
 
@@ -7862,6 +8221,24 @@ $5 = \tfrac12\times1000\,x^2$
 :::step Solve.
 $x = 0.1$ V above threshold
 :::answer $\ans{V_{out} = 0.6\ \text{V}}$
+:::more **A self-adjusting tap:** water pressure opens it just enough for the flow that comes.
+
+**Wrong turns**
+- k = 100 µ · 10 without ½: x = 0.07: 0.57 V.
+- 0.1 V alone: threshold forgotten.
+- Units: mA and µA mixed.
+
+**Check:** ½ · 1000 µ · 0.01 = 5 µA ✓.
+
+**Small-signal resistance:** 1/g_m; g_m = 2I/x = 100 µS: 10 kΩ ✓: "diode-connected": acts as a resistor of 10 kΩ on a tiny area.
+
+**20 µA (four times):** x = 0.2: 0.7 V: square law ✓.
+
+**MOS mirror:** the second transistor with the same gate voltage copies 5 µA; with W/L = 20 gives 10.
+
+**Smallest voltage for saturation:** 0.1 V: chips for 1 V supplies live from this.
+
+**BJT cousin:** base tied to collector: 0.7 V and V_T/I.
 :::remember **Gate tied to drain: always saturated.**
 ```
 
@@ -7877,6 +8254,24 @@ $I = 0.25(8 - 4I)^2$
 :::step Try the options: 1.4.
 $0.25\times2.4^2 = 1.44$ ✓
 :::answer $\ans{I\approx1.4\ \text{mA}}$
+:::more **A thicker straw, a thirstier child:** both adjust.
+
+**Wrong turns**
+- 1 mA: 4 mA/4.
+- 2.84: the other root: gate at −1.4 V: below threshold: impossible ✓ always test roots.
+- K with ½ and later without.
+
+**By the quadratic:** I = 4(2 − I)²: 4I² − 17I + 16 = 0: I = (17 − 5.74)/8 = 1.41 ✓.
+
+**Gate then:** 10 − 5.6 = 4.4 V.
+
+**Try options first:** quicker than the formula ✓ exam skill.
+
+**Load line view:** parabola and straight line meet: the flatter the line, the smaller the current, but the voltage falls only from 6 to 4.4.
+
+**R_D → very large:** current → 8/R: gate → V_TH.
+
+**Also possible:** x = V_G − V_TH as unknown: 0.25x² · 4 = 8 − x: x² + x − 8 = 0: x = 2.37: I = 1.41 ✓ numbers nicer.
 :::remember **Not simply a quarter: with less current the gate voltage rises.**
 ```
 
@@ -7890,6 +8285,22 @@ $V_{SD} < 4 - 1 = 3$ V
 :::step So the resistor must take more than
 $4 - 3 = 1$ V
 :::answer $\ans{R > 1\ \text{k}\Omega}$
+:::more **A tree with roots at the top:** everything counts from the source downward.
+
+**Wrong turns**
+- R < 1 kΩ: saturation.
+- V_SD < 4.
+- −1 − 4 = −5.
+
+**Picture:** drain voltage V_D = 1 mA · R. Linear if V_D > |V_T| above the gate: V_D > 0 + 1 ✓ quickest: "drain within one threshold of the gate".
+
+**General rule for both types:** NMOS linear when V_D < V_G − V_T; PMOS linear when V_D > V_G + |V_T| ✓.
+
+**But is 1 mA fixed?** The question says so; in reality beyond the border the current sinks a little.
+
+**Use:** PMOS as the upper switch of CMOS logic: when on, it sits deep in the linear region: output almost 4 V ✓.
+
+**Compare with BJT words:** MOSFET "linear" = BJT "saturation" (closed switch); MOSFET "saturation" = BJT "active" (current source): the most confusing pair of the subject ✓.
 :::remember **Large resistor, little left for the transistor: linear.**
 ```
 
@@ -7908,6 +8319,24 @@ GATE 2003: current at 0, and it vanishes at a positive gate voltage. So: depleti
 :::step As much plus on the gate as minus in the silicon.
 $+Q - Q$
 :::answer $\ans{0}$
+:::more **Money moved from the left pocket to the right:** you are no richer.
+
+**Wrong turns**
+- CV of the gate.
+- −Q: only silicon looked at.
+- "Depends on the doping."
+
+**Gauss:** no field leaves the box: charge inside zero ✓.
+
+**Inside:** +Q on the gate; −Q in the silicon: first holes are pushed away (fixed acceptor ions, depletion), then electrons gather (inversion) ✓: the sum is always −Q.
+
+**If the box contained only the silicon:** minus the gate''s charge.
+
+**Number:** oxide 5 nm: C = 0.69 µF/cm²; 3 V: about 2 µC/cm².
+
+**Why do MOSFETs need no gate current?** The oxide is an insulator: only charge at the moment of switching: C dv/dt ✓: heat of processors: C V² f.
+
+**Static danger:** a finger''s spark breaks the 5 nm: hence wrist straps.
 :::remember **It is a capacitor. A capacitor as a whole is neutral.**
 ```
 
@@ -7938,6 +8367,26 @@ $1\ \text{mA}/1\ \text{V} = 1$ mS
 :::step Gain.
 $-1\times10$
 :::answer $\ans{g_m = 1\ \text{mS},\ A_v = -10}$
+:::more **Read the ladder:** each volt one step of one mA.
+
+**Wrong turns**
+- g_m = 4/4 from the origin: here equal by chance.
+- Gain +10.
+- 1 mS · 10 = 10 V.
+
+**Strange transistor:** normally the steps grow (square law: 1, 4, 9); equal steps mean short channel (velocity saturation) ✓.
+
+**With square law instead:** g_m = 2√(K I): depends on the point.
+
+**Supply needed:** I = 2 mA: 20 V over R_D.
+
+**r_ds:** curves flat: endless; else 10 k ∥ r_ds.
+
+**Largest output swing:** ends at V_DD and at V_GS − V_T.
+
+**General method:** two neighbouring curves at the **same** V_DS: ΔI/ΔV_GS ✓; along one curve ΔV_DS/ΔI = r_ds.
+
+**μ = g_m r_ds:** the greatest gain one transistor can give.
 :::remember **mS × kΩ is a plain number.**
 ```
 
@@ -7949,6 +8398,26 @@ $R_D = 4.7$ kΩ, $g_m = 520$ µA/V. Find the gain.
 :::step Multiply.
 $0.52\times4.7 = 2.44$
 :::answer $\ans{A_v = -2.44}$
+:::more **A calm worker:** does less than the BJT, but asks for nothing at the entrance.
+
+**Wrong turns**
+- 520 · 4.7 = 2444: µA and kΩ: gives mV/V: ÷ 1000 ✓.
+- + sign.
+- R_S or r_ds invented.
+
+**In dB:** 7.7.
+
+**BJT with the same current:** if I_D = 0.1 mA: g_m = 4 mS: gain 19: eight times more ✓.
+
+**Why then MOSFETs?** Input resistance endless, small, cheap in millions.
+
+**With r_ds = 50 kΩ:** 4.3 kΩ: −2.23.
+
+**With an unbypassed R_S = 1 kΩ:** −2.44/(1 + 0.52) = −1.61 ✓ formula g_m R_D/(1 + g_m R_S).
+
+**More gain:** a transistor as load (current mirror) instead of R_D: 20 to 50.
+
+**Sensor amplifier:** 10 MΩ microphone: BJT would short it; MOSFET takes it as it is.
 :::remember **A MOSFET gives much less gain than a BJT at the same current.**
 ```
 
@@ -7964,6 +8433,24 @@ $i + g_m\,i\,r_{ds}$
 :::step Voltage at the output.
 $v = i\,r_{ds} + (i + g_mi\,r_{ds})r_{ds}$
 :::answer $\ans{R_{out} = 2r_{ds} + g_mr_{ds}^2}$
+:::more **Two guards at one gate:** the upper one corrects at once what the lower one lets through.
+
+**Wrong turns**
+- 2r_ds: g_m forgotten.
+- r_ds/2.
+- g_m r_ds² only: good approximation ✓: look at the options.
+
+**Number:** g_m = 1 mS, r = 100 kΩ: 0.2 MΩ + 10 MΩ: the first part is 2% ✓.
+
+**General pattern:** resistance looking into a drain with R in the source: r + R + g_m r R ✓: put R = r: the answer. One formula for Widlar, cascode, source degeneration.
+
+**Units:** S · Ω² = Ω ✓: throws out wrong options.
+
+**What is it good for?** Gain of one stage: g_m · R_out = (g_m r)²: 10,000 instead of 100.
+
+**Second gain:** the lower drain hardly moves: no Miller effect: fast: radio amplifiers ✓.
+
+**Price:** some tenths of a volt more supply.
 :::remember **M₂ defends itself: the resistance is multiplied by its gain.**
 ```
 
@@ -8086,6 +8573,24 @@ $1000/11 = 90.9$
 :::step After.
 $500/6 = 83.3$
 :::answer $\ans{90.9 \to 83.3}$
+:::more **A wild horse with a good rider:** half its strength gone, and the pace hardly changes.
+
+**Wrong turns**
+- A/(1 − Aβ).
+- 100 for both: the ideal 1/β.
+- 50% → 45.
+
+**Rule for small changes:** relative change ÷ (1 + Aβ): 11 ✓; for the large jump of 50% the direct way is needed.
+
+**More loop gain:** A = 100,000: 99.9 → 99.8 ✓: op-amps.
+
+**What is paid?** Gain: 1000 → 91: one more stage. Harold Black drew this on a newspaper on a ferry in 1927: telephone amplifiers had drifted too much.
+
+**All gifts divide or multiply by the same 11:** distortion ÷ 11, bandwidth × 11, resistances × or ÷ 11 ✓.
+
+**What feedback does not cure:** noise that comes in with the signal.
+
+**Danger:** if the phase turns by 180° while Aβ is still 1: oscillator ✓ link to stability.
 :::remember **A fell by 50 %, A_f only by 8 %.**
 ```
 
@@ -8117,6 +8622,26 @@ $1000\times10\ \text{kHz} = 10$ MHz
 :::step Divide by the new gain.
 $10\ \text{MHz}/50$
 :::answer $\ans{200\ \text{kHz}}$
+:::more **A blanket of fixed area:** shorter but wider.
+
+**Wrong turns**
+- 10 kHz/20.
+- 10 · 50 = 500 kHz.
+- 190 kHz: (20 − 1).
+
+**1 + Aβ = 20:** β = 0.019 ✓.
+
+**Why does it hold?** One pole: A = A₀/(1 + jf/f_b): with feedback the pole moves to f_b(1 + A₀β) ✓.
+
+**Rise time:** 0.35/200 kHz = 1.75 µs against 35 µs.
+
+**Two stages of 50 each:** 2500 with 200 · 0.64 = 129 kHz ✓: better than one stage with 2500 (4 kHz): a favourite follow-up.
+
+**Lower cut-off frequency** goes down by 20 too: f_L/20.
+
+**Op-amp 741:** 1 MHz: gain 100: 10 kHz ✓ the same law.
+
+**Not valid** with several poles close together: peaks arise.
 :::remember **20 times less gain, 20 times more bandwidth.**
 ```
 
@@ -8155,6 +8680,33 @@ $1 + 9 = 10$
 :::step Multiply.
 $100\times10$
 :::answer $\ans{1000\ \text{k}\Omega}$
+:::more **A stubborn tap:** delivers its litres whatever the counter-pressure.
+
+**Wrong turns**
+- 10 kΩ: divided.
+- 900 kΩ: × 9.
+- 100 Ω for the input.
+
+**Table of the four families**
+
+| amplifier | R_in | R_out |
+|---|---|---|
+| voltage | × | ÷ |
+| current | ÷ | × |
+| transconductance | × | × |
+| transresistance | ÷ | ÷ |
+
+✓ one thought is enough: feedback always makes it **more ideal**.
+
+**Ideal current amplifier:** input 0, output endless.
+
+**Gain:** ÷ 10.
+
+**Sampling names:** output current sampled "in series", input mixed "in shunt": shunt-series ✓.
+
+**Real circuit:** two transistors with R from the second emitter to the first base.
+
+**Loop gain 9 or 1 + Aβ = 9?** Read: "loop gain" = Aβ ✓.
 :::remember **Good current source: large. R_in falls to 1 Ω.**
 ```
 
@@ -8168,6 +8720,26 @@ $R_{in}$ rises
 :::step Voltage at the output.
 $R_{out}$ falls
 :::answer $\ans{R_{in}\uparrow,\ R_{out}\downarrow}$
+:::more **A better listener and a stronger speaker:** takes nothing from the source, gives freely to the load.
+
+**Wrong turns**
+- Both rise.
+- Reversed.
+- "k small, so nothing changes."
+
+**Why R_in rises:** the feedback voltage stands against the input voltage: less is left over the input: less current ✓.
+
+**Why R_out falls:** if a load pulls the output down, feedback falls, the amplifier pushes more: the droop shrinks ✓.
+
+**Factor:** 1 + kA for both.
+
+**Limits:** k → ∞: gain 1/k; ideal voltage amplifier.
+
+**Example:** op-amp follower: k = 1: R_in 10¹¹, R_out 0.001 Ω ✓.
+
+**Formula version:** R_in(1 + kA), R_out/(1 + kA): the question comes with words, with numbers or with graphs.
+
+**Two keywords suffice:** "series in" → up; "voltage out" → down.
 :::remember **What we want from a voltage amplifier.**
 ```
 
@@ -8188,6 +8760,29 @@ watches the voltage: shunt
 :::step Ends at the base, where the signal comes in.
 shunt
 :::answer $\ans{\text{shunt-shunt (voltage-shunt)}}$
+:::more **Follow the wire:** where does it start, where does it end?
+
+**Wrong turns**
+- Voltage-series: the end is not in the emitter.
+- Current-series: that would be R_E.
+- "Positive": the CE stage turns the sign: negative ✓.
+
+**Test by shorting:** set v_o = 0: feedback gone → voltage sampled ✓; set i_o = 0 and feedback gone → current sampled. For the input: does it land on the same node as the signal? shunt; on another terminal (emitter)? series ✓.
+
+**Four standard pictures**
+
+| circuit | type |
+|---|---|
+| R_F collector to base | voltage-shunt |
+| R_E unbypassed, output at collector | current-series |
+| follower | voltage-series |
+| second emitter to first base | current-shunt |
+
+✓.
+
+**Effect here:** both resistances fall, gain ≈ R_F/R_S.
+
+**Op-amps:** inverting = voltage-shunt, non-inverting = voltage-series ✓.
 :::remember **R_E would be current-series, but it is bypassed.** The emitter follower is voltage-series with β = 1.
 ```
 

@@ -160,6 +160,33 @@ $-20$ dB
 $-\tan^{-1}10 = -84.3^\circ$ (line says $-90^\circ$)
 :::answer
 At the corner the straight line is 3 dB too high; one decade later it is almost exact (error 0.04 dB). The phase line is off by 5.7° at $10a$. **The straight lines are worst right at the corner.**
+:::more **A road sketched with a ruler:** good far away, rough at the bend.
+
+**Wrong turns**
+- 0.707 read as −0.707 dB.
+- 20 log 0.707 = −1.5: that is 10 log.
+- ω = 50 as "ten times, so −10 dB".
+
+**Errors of the line**
+
+| ω/a | true | line | error |
+|---|---|---|---|
+| 0.5 | −0.97 | 0 | 1 |
+| 1 | −3 | 0 | 3 |
+| 2 | −7 | −6 | 1 |
+| 10 | −20.04 | −20 | 0.04 |
+
+✓ symmetrical around the corner: 1, 3, 1.
+
+**Octave:** × 2 = 6 dB; decade 20 dB: same slope ✓.
+
+**Phase line:** from 0.1a to 10a: −45° per decade.
+
+**For a zero:** the same mirrored: +3 dB at the corner.
+
+**A double pole:** −6 dB at the corner.
+
+**GATE** asks either the asymptotic or the exact value: look for the word. A 3 dB slip can move an answer from stable to unstable (example of margins).
 :::remember **At the corner −3 dB and −45°.**
 ```
 
@@ -179,6 +206,25 @@ $\dfrac{1}{0.4} = 2.5$
 $+8$ dB
 :::answer
 **$\omega_n = 10$ rad/s, $\zeta = 0.2$, true value $+8$ dB at 10 rad/s** while the straight lines say 0 dB. Phase there: $-90^\circ$.
+:::more **A bell in the middle of the slope.**
+
+**Wrong turns**
+- 0 dB.
+- 1/(2ζ²).
+- ζ = 4/10 = 0.4: the 2 forgotten: 1/(0.8) = 1.25.
+- 20 log 0.2 = −14.
+
+**The true top:** 1/(2 · 0.2 · 0.98) = 2.55 at 9.6 rad/s: 8.1 dB ✓ nearly the same.
+
+**When may one forget the correction?** ζ between 0.4 and 0.7: error below 3 dB.
+
+**As RLC:** Q = 1/(2ζ) = 2.5 ✓: the same bell as the resonance curve.
+
+**Phase:** falls quickly around 10: from −8° at 3.3 to −171° at 30.
+
+**Slopes:** 0 before, −40 dB/dec after.
+
+**Danger in a loop:** a plant with such a bell above the crossover (a robot arm, a drive shaft): the +8 dB may lift the size over 0 dB again where the phase is −180°: "resonance instability": cured by a notch at 10 ✓.
 :::remember **At ω_n: 1/(2ζ).**
 ```
 
@@ -192,6 +238,26 @@ High-frequency slope.
 $4\times(-20)$
 :::answer
 **−80 dB/decade** (and, if minimum phase, a final phase of $-360^\circ$).
+:::more **Four stones in the rucksack:** each pulls equally.
+
+**Wrong turns**
+- −40: order counted as pairs.
+- −80 dB/octave: −24 per octave ✓.
+- −24 dB/decade.
+
+**With zeros:** slope = −20(n − m) ✓: "all-pole" says m = 0.
+
+**Reading backward:** final slope −60: relative degree 3.
+
+**Starting slope:** −20 × type.
+
+**Both ends together:** start −20, end −60: one integrator, two more poles ✓ GATE gives such pictures and asks for the number of poles.
+
+**Final phase** −90(n − m) for minimum phase ✓; with a zero on the right each such zero makes −90 instead of +90.
+
+**Filter language:** 4th order Butterworth: −80 dB per decade: ten times above the corner a ten-thousandth.
+
+**Noise rule:** the loop should fall quickly after the crossover.
 :::remember **n poles: −20n, −90°n.**
 ```
 
@@ -234,6 +300,21 @@ $72.4 + 17.6 = 90^\circ$
 $-90 - 90 = -180^\circ$
 :::answer
 **40, 20, −20, −80 dB; phase $-140.7^\circ$ at 1 rad/s and exactly $-180^\circ$ at 3.16 rad/s.** (Two angles whose tangents multiply to 1, here $3.16\times0.316 = 1$, always add to $90^\circ$.) This $-180^\circ$ point will matter in lesson 4.
+:::more **Going down a staircase whose steps get steeper.**
+
+**Wrong turns**
+- K = 10 taken as 10 dB.
+- Integrator at 0.1: −20 dB: it is +20.
+- s + 10 form: 100/(s(s + 1)(s + 10)): the same G: normal form first ✓.
+- Phase of 1/s forgotten.
+
+**Exact at ω = 1:** 20 − 3 − 0.04 = 16.9 dB.
+
+**Where is 0 dB?** From 20 dB at 1 with −40: half a decade: 3.16 by the lines; exactly 3.01 ✓ nearly the phase crossover (3.16): marginal: example in lesson 4.
+
+**A pattern:** phase −180° at the geometric mean of the two corners: √(1 · 10) ✓ always for 1/(s(1 + sT₁)(1 + sT₂)): ω_pc = 1/√(T₁T₂): GM = (1/T₁ + 1/T₂)/K = 11/10 ✓ in one line: worth its weight.
+
+**On paper:** mark 0.1, 1, 10, 100; write dB below; walk: 1 minute.
 :::remember **Add phases one by one; tan⁻¹x + tan⁻¹(1/x) = 90°.**
 ```
 
@@ -266,6 +347,25 @@ $\log K = 1.6$
 $39.8$
 :::answer
 **$G(s) = \dfrac{39.8}{s^2}$.** Check: it crosses 0 dB at $\sqrt{39.8} = 6.3$ rad/s, which is between 1 and 10 ✓.
+:::more **Two footprints** and one knows the stride.
+
+**Wrong turns**
+- 32/20 = 1.6 → K = 1.6.
+- 32.
+- 39.8/s: slope −40 means square.
+- 10^(3.2).
+
+**Why "phase always negative"?** To exclude −39.8/s² or zeros on the right: minimum phase.
+
+**Check at 10:** 39.8/100 = 0.398 → −8 dB ✓.
+
+**Crossover for K/s²:** √K; for K/s: K; for K/s³: cube root ✓.
+
+**If the first point were given at ω = 2 with 20 dB:** K/4 = 10: 40 ✓ general: value × ωⁿ.
+
+**Closed loop:** s² + 39.8: swings for ever: PM = 0 ✓.
+
+**Useful dB numbers:** 6 = 2, 10 = 3.16, 14 = 5, 20 = 10, 26 = 20, 32 = 40, 40 = 100 ✓ then no calculator is needed: 32 dB = 26 + 6 = 20 · 2.
 :::remember **At ω = 1: 20 log K.**
 ```
 
@@ -283,6 +383,25 @@ $40 - 20 = 20$ dB, slope becomes −40 dB/dec
 $\omega_{gc} = 10\times10^{0.5} = 31.6$ rad/s
 :::answer
 **40 dB at 1 rad/s; −20 then −40 dB/dec; gain crossover ≈ 31.6 rad/s.** (The starting line alone would cross 0 dB at $\omega = K = 100$; the corner at 10 bends it down earlier.)
+:::more **Reading a map from left to right:** height, slope, next bend.
+
+**Wrong turns**
+- Crossover 100.
+- 10 · 0.5.
+- 20 dB at 1.
+- Slope −40 from the start.
+
+**Exact:** ω√(1 + ω²/100) = 100: ω² = −50 + √(2500 + 10⁶) = 951: 30.8 ✓ near.
+
+**PM:** 180 − 90 − tan⁻¹3.08 = 18°: small: it crosses with −40: rule: cross with −20 to have a good PM ✓ the designer's first law.
+
+**What gain would cross just at the corner?** K = 10: PM 45°.
+
+**K_v = 100** can be read: extend the first line to 0 dB: ω = K_v ✓ steady error from a Bode plot.
+
+**Part of a decade:** 0.5 decade = × 3.16; 0.3 = × 2; 0.7 = × 5 ✓.
+
+**Closed loop roughly:** ω_n = √1000 = 31.6, ζ = 0.158 ✓ PM/100.
 :::remember **Part of a decade = dB/slope.**
 ```
 
@@ -304,6 +423,25 @@ $20\log\dfrac{K}{2} = 20$
 $\dfrac{K}{2} = 10$, $K = 20$
 :::answer
 **$G(s) = \dfrac{20(1 + s/2)}{s(1 + s/20)}$.** Check: the starting line $20/\omega$, if extended, crosses 0 dB at $\omega = K = 20$ ✓.
+:::more **A valley road with a flat piece:** a zero lifts, a pole lowers.
+
+**Wrong turns**
+- K = 10: level read as 20 dB = 10 directly.
+- K = 40.
+- Zero and pole exchanged.
+- (s + 2) form with K not corrected: 20(1 + s/2) = 10(s + 2) ✓; whole: 200(s + 2)/(s(s + 20)).
+
+**Second way for K:** on the flat part G ≈ (K/s)(s/2) = K/2 = 10 ✓.
+
+**End:** (K/2) · 20/s = 200/s: crosses 0 dB at 200 ✓.
+
+**What device is it?** PI controller (K_p = 10, zero at 2) with a filter at 20: typical current controller of a drive ✓.
+
+**Phase:** −90 at both ends, in the middle (6.3) up to −35°.
+
+**Tip:** write a small table: corner, change, factor. Then no factor is forgotten.
+
+**Double bend** (change of 40): double factor or a pair with ζ.
 :::remember **Get K from one point before the first corner.**
 ```
 
@@ -329,6 +467,25 @@ $R = 2000\times10^{-3}/20$
 $2/20 = 0.1\ \Omega$
 :::answer
 **R = 0.10 Ω.** Sense check: $\zeta = \dfrac{1}{2Q} = 0.025$, very light damping, so a tall sharp peak is right ✓.
+:::more **A tall slender tower:** its height says how small the losses are.
+
+**Wrong turns**
+- Q = 26.
+- 10^(2.6) = 400: 10 log used.
+- R = ω₀L · Q = 40 Ω.
+- C-form: 1/(ω₀C) = 2 Ω ✓ the same reactance.
+
+**What is measured?** V_C/V_s at resonance = Q ✓.
+
+**Bandwidth:** 2000/20 = 100 rad/s = R/L ✓: second way to R: 100 · 10⁻³ = 0.1.
+
+**With R doubled:** 20 dB.
+
+**Low-frequency level** 0 dB: capacitor takes the whole voltage; far above −40 dB/dec ✓.
+
+**The coil's own resistance** is contained: a real coil of 1 mH has about 0.1 Ω: so no resistor at all: the worst case for a filter: input filters of converters need damping: else 26 dB = 20 times over-voltage at start ✓.
+
+**Peak a bit below ω₀:** not visible at ζ = 0.025.
 :::remember **26 dB = 20. R = ω₀L/Q.**
 ```
 

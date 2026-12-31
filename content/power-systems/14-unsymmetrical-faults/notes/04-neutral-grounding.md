@@ -22,6 +22,21 @@ $6.35$ kV
 :::step After the fault each healthy phase sits at line voltage
 $\sqrt3\times6.35 = 11$ kV
 :::answer $\ans{11\ \text{kV}}$, so the insulation of every phase must stand full line voltage, not 6.35 kV.
+:::more **A floating raft:** hold one corner down on the ground and the others rise.
+
+**Wrong turns**
+- 6.35: nothing changes: true for solid grounding ✓.
+- 19 kV: √3 once more.
+
+**The line voltages** do not change at all: motors run on: this is the reason for ungrounded systems: no trip at the first fault ✓.
+
+**Fault current:** only the capacitive 3ωCV_ph: a few amperes: hard for relays to find: search by voltage of the open delta: 3V₀.
+
+**Danger:** arcing grounds: arc goes out and comes back, charging the line up to 3 to 5 times ✓; and a second fault on another phase is a full short circuit.
+
+**Lightning arresters:** 100% arrester for ungrounded, 80% for effectively grounded ✓ MCQ: X₀/X₁ < 3 and R₀/X₁ < 1.
+
+**Insulation price:** small at 11 kV, huge at 132 kV: so above 66 kV everything is solidly grounded.
 :::remember **Ungrounded: × √3.**
 ```
 
@@ -74,6 +89,24 @@ $0.2958$
 :::step $L = 1/0.2958$
 $3.38$ H
 :::answer $\ans{L \approx 3.4\ \text{H}}$. Then the fault current is almost zero and the arc puts itself out.
+:::more **A swing in balance:** what the capacitors take, the coil gives.
+
+**Wrong turns**
+- 1/(ω²C) = 10.1 H: the 3 forgotten.
+- C given for the whole line: read "per phase".
+- Farad and µF.
+
+**Numbers for 33 kV:** capacitive fault current: 3 · 314 · 10⁻⁶ · 19,050 = 17.95 A; coil: 19,050/(314 · 3.38) = 17.95 A ✓ equal and opposite: zero at the fault.
+
+**Rating of the coil:** 19.05 kV · 17.95 A = 342 kVA, short time ✓ a frequent second part.
+
+**Why 3C?** Seen from the neutral the three capacitors are parallel.
+
+**Under- or over-compensated?** Lines are switched: C changes: taps on the coil; one stays some percent off resonance.
+
+**Where?** Overhead lines at medium voltage with much lightning: 80% of the faults heal by themselves ✓.
+
+**Names:** arc suppression coil, ground fault neutralizer: the same thing.
 :::remember **ωL = 1/(3ωC).**
 ```
 

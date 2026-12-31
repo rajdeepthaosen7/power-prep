@@ -42,6 +42,26 @@ $0.3\ \Omega$/km
 :::step $X_0 = 0.4 + 2\times0.1$
 $0.6\ \Omega$/km
 :::answer $\ans{X_1 = 0.3,\ X_0 = 0.6\ \Omega/\text{km}}$
+:::more **Neighbours who pull in different directions help each other; if all pull the same way they all get stuck.**
+
+**Wrong turns**
+- X₁ = X_s + X_m.
+- X₀ = X_s − 2X_m.
+- X₂ different: for lines X₂ = X₁ ✓: nothing turns.
+
+**Where from?** V_a = X_s I_a + X_m(I_b + I_c); balanced: I_b + I_c = −I_a: minus; in step: +2I_a ✓ two lines, never to be forgotten.
+
+**Typical:** X₀/X₁ = 2 to 3.5 with earth return.
+
+**100 km:** 30 and 60 Ω; LG at the end from a stiff 132 kV source: 3 · 76.2/(30 + 30 + 60) = 1.9 kA; three-phase 2.54 kA ✓.
+
+**For machines** X₂ ≠ X₁: about X_d″; X₀ very small.
+
+**Capacitances the other way:** C₁ > C₀.
+
+**Earth wire** lowers X₀ ✓.
+
+**Telephone lines** beside: only zero sequence disturbs them: balanced currents cancel far away.
 :::remember **X₁ = X_s − X_m, X₀ = X_s + 2X_m.**
 ```
 
@@ -55,6 +75,24 @@ $11\ \Omega$
 :::step $Z_s = Z_1 + Z_m = 15 + 11$
 $26\ \Omega$
 :::answer $\ans{Z_s = 26\ \Omega,\ Z_m = 11\ \Omega}$
+:::more **Two equations, two unknowns,** solved with one subtraction.
+
+**Wrong turns**
+- Z_m = 33.
+- Z_s = 15 − 11.
+- (48 + 15)/3 = 21.
+
+**Direct:** Z_s = (Z₀ + 2Z₁)/3 = 78/3 = 26 ✓.
+
+**Check:** 26 − 11 = 15; 26 + 22 = 48 ✓.
+
+**What are they good for?** Loop impedance of one phase with earth return: Z_s = 26: the current for a phase-to-earth fault at the end: V/26 ✓ = 3V/(15 + 15 + 48): the same: a lovely proof that symmetrical components bring nothing new: only order.
+
+**Distance relay:** measures 15 Ω only if it is told k = (Z₀ − Z₁)/3Z₁ = 0.73: "residual compensation" ✓: I_a + 0.73 · 3I₀.
+
+**Complex values:** same formulas with R and X separately.
+
+**Matrix view:** eigenvalues of a circulant matrix: Z_s − Z_m twice, Z_s + 2Z_m once ✓ maths link.
 :::remember **Z_m = (Z₀ − Z₁)/3.**
 ```
 

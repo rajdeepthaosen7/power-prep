@@ -20235,6 +20235,22 @@ $1 \div 0.16$
 :::step Work it out
 $6.25$ pu
 :::answer $\ans{I_{st} = 6.25\ \text{pu}}$, about six times full-load current. Sense check: this is inside the usual "5 to 7 times" band ✓.
+:::more **A door that is hardest to open when nobody pushes back from inside:** at rest the motor has no back pressure, so the current rushes in.
+
+**Wrong turns**
+- 0.16 pu: current and impedance mixed.
+- 6.25 times the no-load current.
+- Full-load impedance used: at full load Z is about 1 pu, because R₂/s is large.
+
+**In ampere:** 15 kW, 415 V, full load about 28 A: start 175 A for some seconds.
+
+**Why is it bad?** For the motor itself 5 s are bearable (heat: 39 times the normal copper loss). For the network it is worse: with a line impedance of 0.02 pu the voltage falls to 0.16/0.18 = 89%: lamps go dim.
+
+**At 90% voltage:** 5.6 pu; torque 81%.
+
+**Typical exam link:** the blocked-rotor test gives just this Z: "at 25% voltage full-load current flows: starting current at full voltage?" 1/0.25 = 4 pu ✓ one line.
+
+**Rule in India:** direct starting is usually allowed up to about 5 to 10 HP on the public network.
 :::remember **I_st = 1/Z in pu: 5 to 7 times.**
 ```
 
@@ -20288,6 +20304,30 @@ $5 \times 5 = 25$
 :::step Multiply by $\fx{s_{fl}}$
 $25 \times 0.03 = 0.75$
 :::answer $\ans{T_{st} = 0.75\,T_{fl}}$. A huge current but only three quarters of full-load torque: at standstill most of the current is reactive and makes little torque. Sense check: DOL starting torque of 0.5 to 2 times full load is normal ✓.
+:::more **A shouting crowd that moves little:** loud, but not in step.
+
+**Wrong turns**
+- 5 · 0.03 = 0.15: the square forgotten.
+- 25.
+- 5² · (1/0.03).
+
+**Where from?** T ∝ I₂²R₂/s: ratio (I_st² R₂/1)/(I_fl² R₂/s_fl) ✓.
+
+**At full load** one ampere is worth 33 times (1/s) more torque than at start: this is what "in step" means: pf 0.98 against 0.2.
+
+**Table (I ratio 6)**
+
+| s_fl | T_st/T_fl |
+|---|---|
+| 2% | 0.72 |
+| 3% | 1.08 |
+| 5% | 1.8 |
+
+So a motor with high efficiency (small slip) starts weakly: the designer''s dilemma ✓ solved by double cage and deep bars: they behave like 5% at start and 2% in running.
+
+**The assumption:** the same R₂ at start and running; magnetising current ignored.
+
+**Next step** in each such question: multiply with x² of the starter.
 :::remember **T_st/T_fl = (I_st/I_fl)² · s_fl.**
 ```
 
@@ -20351,6 +20391,24 @@ $210 \div 3 = 70$ A
 :::step Torque falls to $\fx{1/3}$
 $1.5 \div 3 = 0.5$
 :::answer $\ans{70\ \text{A and}\ 0.5\,T_{fl}}$. Sense check: current and torque fall by the same factor, so the torque per line ampere is unchanged ✓. But half of full-load torque cannot start a fully loaded conveyor.
+:::more **Two gears of a bicycle:** begin in the light one, change when it rolls.
+
+**Wrong turns**
+- 210/√3 = 121 A: √3 only once.
+- 1.5/√3.
+- 70 A as phase current of the delta (121 A in direct start).
+
+**Two steps of √3:** winding voltage ÷ √3 → winding current ÷ √3 (121 → 70); and in star line = winding current, while in delta line = √3 × winding (210) ✓: together 3.
+
+**Only for motors** whose windings are made for the full line voltage (400/690 V plate) and with six ends led out ✓ MCQ.
+
+**The moment of change-over:** at about 80% speed; the current jumps for an instant, even above direct start: "open transition".
+
+**Useful for:** fans, pumps, machine tools started empty.
+
+**If the load needs 0.6 T_fl at start:** star-delta fails: autotransformer with 0.8 tap: 0.96 ✓.
+
+**Voltage dip:** a third as well.
 :::remember **Star start: line current ⅓, torque ⅓.**
 ```
 
@@ -20400,6 +20458,24 @@ $x = \sqrt{0.333} = 0.577$ (58 %)
 :::step $\fx{T_{st} = x^2 T_{DOL}}$
 $0.333 \times 1.8 = 0.6$ pu
 :::answer $\ans{58\ \%\ \text{tap; starting torque 0.6 pu}}$ (60 % of full-load torque). Sense check: a 58 % tap is exactly what star–delta does, and here too current and torque both fell to one third ✓.
+:::more **A transformer pays twice:** it lowers the voltage, and what the motor takes is taken from the line reduced once more.
+
+**Wrong turns**
+- x = 2/6 = 0.33: only one x: torque 0.2.
+- T = x · 1.8.
+- Motor current 2 pu: it is 0.577 · 6 = 3.46; the line sees 2 ✓.
+
+**What would a reactor do with 2 pu?** x = 0.33: torque 0.2 pu: three times less: next example but one.
+
+**Standard taps** 50, 65, 80%: with 65%: line 2.54 pu; 50%: 1.5 pu, torque 0.45.
+
+**Magnetising current** of the transformer comes on top: 10 to 20%.
+
+**Closed change-over (Korndorfer):** without a pause: part of the winding stays in as a reactor.
+
+**Modern starters:** thyristor soft starter: like a reactor (current ∝ x), cheap; inverter: full torque with 1.5 pu line current: the true solution ✓.
+
+**Check:** same torque per line ampere as direct: 1.8/6 = 0.6/2 = 0.3 ✓.
 :::remember **Line current x², torque x².**
 ```
 
@@ -20415,6 +20491,22 @@ $0.49 \div 0.333$
 :::step Work it out
 $1.47$
 :::answer $\ans{1.47\ \text{times}}$ the star–delta line current. It also gives 1.47 times the torque (0.49 against 0.333 of DOL). Sense check: a 70 % tap is higher than star–delta''s 58 %, so both current and torque must come out higher ✓.
+:::more **Two staircases with different first steps.**
+
+**Wrong turns**
+- 0.7/0.577 = 1.21: only the voltages.
+- 0.7/0.333 = 2.1: motor current instead of line current.
+- 0.49.
+
+**In direct numbers** (I_DOL = 6 pu): 2.94 and 2.0 pu.
+
+**Which one is better?** Per ampere of the line equal ✓: the autotransformer only allows one to choose. Star-delta costs three contactors, the other also a transformer: 3 to 4 times the price.
+
+**When is the tap equal to star-delta?** x = 1/√3 = 57.7% ✓.
+
+**Tap for full-load torque** with T_DOL = 1.5 T_fl: x² = 0.667: 82%: line 4 pu.
+
+**A common statement question:** "for the same line current an autotransformer gives more torque than a stator resistance" ✓ true; "than star-delta": equal if the tap is 58%.
 :::remember **0.49 against 0.33.**
 ```
 
@@ -20446,6 +20538,30 @@ $0.5\,I_{DOL}$
 :::step Autotransformer: line current $\fx{= x^2 I_{DOL}}$
 $0.25\,I_{DOL}$
 :::answer $\ans{\text{reactor } 0.5\,I_{DOL};\ \text{autotransformer } 0.25\,I_{DOL}}$. For the same torque the reactor starter loads the supply twice as much. Sense check: torque per line ampere for the reactor is $0.25 \div 0.5 = 0.5$ of DOL, which equals $x$ ✓.
+:::more **One pays for the ticket, the other for ticket and guide.**
+
+**Wrong turns**
+- Both 0.25.
+- x = 0.25.
+- Reactor 0.707.
+
+**General table (voltage at the motor = x)**
+
+| starter | motor current | line current | torque |
+|---|---|---|---|
+| resistor, reactor, soft starter | x | x | x² |
+| autotransformer | x | x² | x² |
+| star-delta | 0.577 | ⅓ | ⅓ |
+
+Learn this table: it solves the whole section ✓.
+
+**Same line current allowed (0.25):** reactor gives torque 0.0625, autotransformer 0.25: four times ✓ the same truth from the other side.
+
+**Why is a reactor still used?** Simple, cheap, and during run-up its voltage drop shrinks by itself as the current falls: smooth.
+
+**Resistor:** as the reactor, but wastes heat; better pf.
+
+**For very large motors** (MW): reactor + capacitor bank.
 :::remember **Reactor: I × x, T × x². Auto: both x².**
 ```
 
@@ -20497,6 +20613,26 @@ $177 \times 177 \times 0.4 = 12\,532$
 :::step Ratios: current $177 \div 248$, torque $12\,532 \div 3075$
 current $0.71$, torque $4.1$
 :::answer $\ans{\text{current falls to 0.71; torque rises to 4.1 times}}$. Sense check: with $R = X_2$ this is the largest possible starting torque, equal to the motor''s maximum torque ✓.
+:::more **Fewer words, but to the point.**
+
+**Wrong turns**
+- "More resistance, less torque": true only beyond R = X.
+- Current ratio squared alone: 0.51.
+- 0.35 as the total.
+
+**Finished:** second torque measure: 177² · 0.4 = 12,500: 4.07 times, with 71% of the current ✓.
+
+**Per ampere:** 12.4 against 70.7: nearly 6 times better.
+
+**Best possible:** R = X₂ = 0.4 ✓: just this case: maximum torque at start.
+
+**More: R = 0.8:** I = 112 A, 10,000: 80%: less again ✓.
+
+**During run-up** the resistance is taken out in steps, so that the torque stays between two limits: saw-tooth curve.
+
+**Where still used?** Cranes, cement mills, ball mills: heavy start. Price: rings and brushes.
+
+**For a cage motor** the same effect by skin effect: at 50 Hz the current runs in the upper part of deep bars: R₂ three times larger; at 2 Hz it spreads ✓.
 :::remember **Best start: R₂ + R_ext = X₂.**
 ```
 
@@ -20565,6 +20701,31 @@ $0.4286 \times 0.4286 = 0.1837$
 :::step Times DOL value
 $0.1837 \times 1.715 = 0.315$
 :::answer $\ans{(a)\ 1.72,\ (b)\ 0.57,\ (c)\ 0.62,\ (d)\ 0.32}$. Sense check: the reactor allows 3 times full-load line current (more than star–delta''s $7 \div 3 = 2.33$) yet gives the least torque ✓.
+:::more **One patient, four medicines:** find the base value once.
+
+**Wrong turns**
+- (d) with x² of the voltage only: 3²· 0.035 = 0.315 directly ✓ quicker: line current = motor current.
+- (c) line current 0.6 · 7: it is 0.36 · 7 = 2.52.
+- 0.35 for the slip.
+
+**Finished (d):** 0.1837 · 1.715 = 0.315.
+
+**Compare with currents**
+
+| | line current | torque |
+|---|---|---|
+| DOL | 7 | 1.715 |
+| star-delta | 2.33 | 0.572 |
+| auto 60% | 2.52 | 0.617 |
+| reactor | 3 | 0.315 |
+
+The reactor takes most and gives least ✓.
+
+**Which one can start a load of 0.5 T_fl?** All but the reactor.
+
+**Time to run up** ~ 1/(T_motor − T_load): with 0.572 against 0.5: hardly any surplus: runs up endlessly: choose more.
+
+**Exam speed:** torque from current directly: T/T_fl = (motor current ratio)² · s ✓ for all four.
 :::remember **⅓, x², or (limit/I_sc)².**
 ```
 
@@ -21159,6 +21320,22 @@ $400 \div 40 = 10$ V per Hz
 :::step Flux ratio $\fx{= (V/f)_{new} \div (V/f)_{rated}}$
 $10 \div 8 = 1.25$
 :::answer $\ans{\text{flux rises to 1.25 times rated}}$: deep into saturation, with a very large magnetising current. To keep the flux at rated, the drive should give $8 \times 40 = 320$ V at 40 Hz.
+:::more **Longer waves with the same height:** more water moves in each.
+
+**Wrong turns**
+- 0.8.
+- No change: "voltage is the same".
+- 1.25² .
+
+**What does the motor feel?** The iron''s knee lies at about 1.1 times rated flux: at 1.25 the magnetising current may be 3 to 5 times: more than full load, even without load: burns in minutes ✓.
+
+**The same mistake in life:** a 60 Hz American motor for 460 V put on 415 V, 50 Hz: 8.3 against 7.67 V/Hz: +8%: just tolerable; a 400 V, 60 Hz machine on 400 V, 50 Hz: +20%: not.
+
+**The other way:** 50 Hz motor on 60 Hz: thinner flux: harmless but weaker ✓ example 3.
+
+**Transformers:** the same rule: over-fluxing relay (V/f) at power stations.
+
+**With 320 V, 40 Hz:** torque as rated, speed 80%, power 80% ✓ constant torque region.
 :::remember **φ ∝ V/f: lower both together.**
 ```
 
@@ -21210,6 +21387,26 @@ $4200 \div 6 = 700$ rpm
 :::step Same torque, same slip speed: $N = 700 - 30$
 $670$ rpm
 :::answer $\ans{V = 290.5\ \text{V};\ N = 670\ \text{rpm}}$. Sense check: the slip as a fraction went up from $30/1000 = 3\ \%$ to $30/700 = 4.3\ \%$, but the gap in rpm stayed 30 ✓. (In practice the voltage is set a little higher, to make up for the stator resistance drop.)
+:::more **A runner who always stays 30 steps behind,** whether the leader walks or runs.
+
+**Wrong turns**
+- Slip 3% kept: 679 rpm.
+- V unchanged.
+- 970 · 0.7 = 679: the same slip error.
+
+**Why 30 rpm?** Torque = k · φ² · (slip speed)/R₂ ✓: flux and torque equal → slip speed equal.
+
+**Rotor frequency** stays 1.5 Hz ✓ the same statement.
+
+**Rotor copper loss** too: same torque × same slip speed: 3.14 rad/s · T.
+
+**If the load is a fan** (T ~ N²): at 0.7: about half the torque: 15 rpm: 685 rpm.
+
+**Half load at 50 Hz:** 985; at 35 Hz: 685 ✓ parallel lines.
+
+**Lowest useful speed** without feedback: about 5% (50 rpm): slip speed 30 is then most of it: vector control helps.
+
+**Exam trap:** options 679 and 670: always both.
 :::remember **V/f constant → slip speed constant.**
 ```
 
@@ -21247,6 +21444,24 @@ $0.833 \times 1.2 = 1.0$
 :::step Peak torque $\fx{\propto \phi^2}$
 $0.833 \times 0.833 = 0.694$
 :::answer $\ans{\text{flux and usable torque } 0.83;\ \text{speed } 1.2;\ \text{power } 1.0;\ T_{max}\ 0.69}$. This is the constant power region: faster, but weaker. Sense check: torque fell and speed rose by the same factor, so the power did not change ✓.
+:::more **A lighter hammer swung faster:** the same work per second.
+
+**Wrong turns**
+- Torque same, power 1.2.
+- T_max 0.833.
+- Flux 1.2.
+
+**Peak torque** ∝ (V/f)² ✓ 0.694.
+
+**Slip speed for the same torque** grows: ÷ 0.694: 30 → 43 rpm.
+
+**How far up can one go?** T_max falls with 1/f², needed torque (constant power) with 1/f: they meet at about f = T_max/T_rated × 50: with 2.5: 125 Hz: end of the constant power range ✓ a pretty 2-mark question.
+
+**Compare dc motor:** field weakening: same thing; electric car: up to base speed full torque, then constant power ✓.
+
+**Mechanical limits:** bearings and fan: standard motors up to about 90 Hz.
+
+**Fan load at 60 Hz:** needs 1.44 torque, 1.73 power: overload ✓ dangerous: "it only turns 20% faster".
 :::remember **Field weakening: P constant, T_max ∝ 1/f².**
 ```
 
@@ -21276,6 +21491,24 @@ $0.72$
 :::step Voltage for rated flux $= 22.4 + 7$
 $29.4$ V
 :::answer $\ans{\text{flux falls to about 0.72 of rated; boost the voltage to about 29.4 V}}$. Sense check: at 50 Hz the 7 V drop was 3 % of the voltage; at 5 Hz it is $7 \div 23.1 = 30\ \%$, so it matters only at low speed ✓.
+:::more **A fixed toll on a small salary:** at 50 Hz 7 of 231 is nothing; at 5 Hz 7 of 23 hurts.
+
+**Wrong turns**
+- 7 V also scaled: 0.7.
+- 16.1/231.
+- Boost 7 V at 50 Hz too: possible, not needed.
+
+**Peak torque at 5 Hz** without boost: roughly half or less: the motor does not start its load ✓.
+
+**Boost curve:** V = 7 + 4.48 f: at 0 Hz 7 V: enough to push the current through R ✓; at 50 Hz 231.
+
+**Too much boost** at no load: current small, drop small: over-fluxed: hot at standstill. So good drives boost with the load ("IR compensation").
+
+**Vector control** knows R₁ and the current and corrects each ms.
+
+**GATE type:** "why is V/f raised at low frequency?" → to make up for the stator resistance drop ✓ one mark.
+
+**For large motors** R₁ is 1% only: less trouble; small ones 5 to 8%.
 :::remember **Low speed needs a voltage boost: E/f must stay.**
 ```
 
@@ -21312,6 +21545,24 @@ $1440$ rpm
 :::step New speed $1500 \times (1 - 0.0625)$
 $1406$ rpm
 :::answer $\ans{\text{about 1406 rpm}}$, only 34 rpm lower, while the peak torque fell to 64 %. Sense check: the rotor loss rose from 4 % to 6.25 % of the air-gap power: little speed range, more heat ✓.
+:::more **Loosening the reins:** the horse hardly changes pace, but may break away.
+
+**Wrong turns**
+- 0.04/0.8 = 0.05.
+- 1440 · 0.8 = 1152.
+- 1440 · 0.64.
+
+**Current:** rotor current × 1.25; copper loss × 1.56 ✓ hotter with less voltage.
+
+**Will it hold?** T_max was, say, 2.5: 1.6 now: yes. Limit: V = √(1/2.5) = 63%.
+
+**So voltage control is no speed control for cage motors with constant torque.** For fans it works: torque falls with N²: ceiling fan regulators ✓: with a high-resistance rotor.
+
+**Fan on 0.6 V:** intersection far down the curve: stable, since the load line is steep ✓ but efficiency about N/N_s.
+
+**Formula limits:** s ∝ 1/V² only for small slip (linear part).
+
+**Star connection of a lightly loaded delta motor:** voltage 58%: saves iron loss ✓ "energy saver".
 :::remember **s ∝ 1/V²: poor speed control.**
 ```
 
@@ -21353,6 +21604,26 @@ $0.8\ \Omega$
 :::step Loss share $\fx{= s_2}$
 $0.2$, that is 20 %
 :::answer $\ans{R_{ext} = 0.8\ \Omega\ \text{per phase; 20 \% of the air-gap power is burnt}}$. Sense check: for a 20 % speed cut we waste 20 % of the power: the loss share always equals the slip ✓.
+:::more **Walking in deep sand:** the same effort, less speed, more heat.
+
+**Wrong turns**
+- R_ext = 1.0.
+- Ratio of speeds.
+- 0.2/0.2.
+
+**Rotor circuit:** total rotor power 0.2 P_g: of it 0.8/1.0 in the outer resistor (16% of P_g), 4% inside ✓: so the motor itself stays cool: the good side.
+
+**Efficiency** at most 80%; at half speed 50%.
+
+**With half torque:** slip 0.1: 1350 rpm: speed depends on the load ✓ the weak side: a crane hook drops faster when empty.
+
+**R for standstill with full torque:** s = 1: total 5 Ω.
+
+**R for maximum torque at start** needs X₂: other question!
+
+**Rotor current** the same as before ✓ since R₂/s is equal: also the stator current and pf: the whole circuit sees no difference.
+
+**Better today:** slip-power recovery or inverter: next.
 :::remember **R ∝ s; the share s is burnt.**
 ```
 
@@ -21393,6 +21664,24 @@ $0.75$
 :::step Recovery: 15 kW returned, net drawn $= 60 - 15$
 $45$ kW, efficiency $45 \div 45 = 1.0$ (ideal)
 :::answer $\ans{P_{slip} = 15\ \text{kW}}$; resistance control 75 %, recovery close to 100 % (less the converter''s own small losses). Sense check: the loss share with resistors equals the slip, 25 % ✓.
+:::more **Collecting the rain that runs off the roof** instead of letting it wet the wall.
+
+**Wrong turns**
+- 0.25 · 45 = 11.25.
+- 45 · 1.25.
+- 25% saved: seen from the output 33% less input: 60 → 45.
+
+**Money:** 15 kW, 4000 h, ₹7: 4.2 lakh rupees a year ✓: pays the converter in one or two years.
+
+**Names:** Kramer drive (slip power back to the shaft or line), Scherbius (both directions: also above synchronous speed) ✓ matching question.
+
+**Rating of the converter:** only the slip share: 25% of the machine: this is why wind turbines with DFIG use a converter of 30% ✓.
+
+**dc link voltage:** 1.35 · s · E₂ = 1.35 V cos α (inverter): speed set by the firing angle: s = |cos α| at equal voltages ✓ power electronics link.
+
+**Weakness:** poor pf (inverter takes VARs), rings and brushes.
+
+**Real efficiency** around 90%.
 :::remember **P_slip = s/(1 − s) · P_m.**
 ```
 
@@ -21427,6 +21716,26 @@ $750$ rpm
 :::step 6 poles: $6000 \div 6$
 $1000$ rpm
 :::answer $\ans{1500,\ 1000\ \text{and}\ 750\ \text{rpm}}$: a three-speed motor. Sense check: the consequent-pole pair 1500 and 750 is in the ratio 2 : 1 ✓.
+:::more **A wardrobe with three jackets:** nothing in between.
+
+**Wrong turns**
+- 4 speeds.
+- 12 poles (4 + 8).
+- 1500 and 3000.
+
+**How does one winding make 4 and 8 poles?** Current in half of the coils reversed: all made poles equal (all N), and the "consequent" S poles appear between them ✓: twice as many.
+
+**Always 2 : 1** for one winding (Dahlander). Newer: PAM winding: 4 and 6 from one.
+
+**Only cage rotors** follow by themselves: a wound rotor would have to be changed as well ✓ MCQ.
+
+**Torque choices:** series-star/parallel-star: constant torque; or constant power: by connection.
+
+**Used in** lifts (fast and slow for stopping), lathes, cooling tower fans.
+
+**Actual speeds** with 4% slip: 1440, 960, 720.
+
+**Compared with an inverter:** cheaper, robust, but steps.
 :::remember **Pole changing: speeds in steps.**
 ```
 
@@ -21468,6 +21777,24 @@ $3000$ rpm
 :::step Check the cumulative case: $\fx{s_1 = P_2/(P_1 + P_2)}$
 $4 \div 10 = 0.4$; motor 1 gives $1000 \times 0.6 = 600$ rpm
 :::answer $\ans{1000,\ 1500,\ 600,\ 3000\ \text{rpm}}$. Sense check: motor 2''s field turns at $120 \times 0.4 \times 50 \div 4 = 600$ rpm, the same as the shaft ✓.
+:::more **Two horses before one cart,** one pulling through the other.
+
+**Wrong turns**
+- 6000/24.
+- Differential 6000/2 = 3000 believed to start by itself: it does not: no starting torque ✓.
+- Slip 0.4 taken for both.
+
+**Power sharing (cumulative):** motor 1 gives (1 − s₁) = 60% directly; 40% goes over its rotor to motor 2 ✓ in the ratio P₁ : P₂ = 6 : 4.
+
+**Rotor frequency of motor 1:** 20 Hz ✓.
+
+**Proof:** shaft: N = 1000(1 − s₁) and N = 120 · 50 s₁/4 = 1500s₁: s₁ = 0.4 ✓.
+
+**History:** Italian three-phase railways around 1900; today only exam. But the thought lives on: brushless doubly fed machines.
+
+**With P₁ = P₂:** cumulative half speed; differential impossible (0) ✓.
+
+**Exam order of answers:** 600, 1000, 1500, 3000.
 :::remember **120f/(P₁ ± P₂).**
 ```
 
@@ -21873,6 +22200,24 @@ $500 \div 200 = 2.5$
 :::step Turns in one minute
 $2.5 \times 60 = 150$ rpm
 :::answer $\ans{N_r = 50\ \text{teeth},\ N = 150\ \text{rpm}}$. Sense check: $f\beta/6 = 500\times1.8\div6 = 150$ ✓.
+:::more **A clock that ticks:** 200 ticks make one round.
+
+**Wrong turns**
+- 360/1.8 = 200 teeth: these are steps.
+- 500 · 1.8 = 900 rpm: degrees per second.
+- 4 phases counted twice.
+
+**From teeth to step:** β = 360/(m · N_r) ✓.
+
+**Half stepping:** 0.9°, 400 per turn: at 500 pulses 75 rpm; **microstepping** 1/16: 3200 ✓ 3D printers.
+
+**A printer example:** belt pulley 40 mm per turn: 0.2 mm per full step ✓ position without a sensor: that is the whole charm: open loop.
+
+**What can go wrong?** Too fast or too heavily loaded: loses steps and nobody notices. "Pull-in" rate: can start at once; "pull-out" rate: can be reached by ramping ✓ definitions asked.
+
+**Reversal:** order of the phases turned round.
+
+**At rest** it holds with current: holding torque; permanent magnet types hold a little even without: detent torque ✓.
 :::remember **1.8° = 200 steps for one turn.** The most common stepper of all.
 ```
 
@@ -21888,6 +22233,24 @@ $20 \div 4 = 5°$
 :::step Pulses for a quarter turn
 $90 \div 5 = 18$
 :::answer $\ans{\beta = 5°,\ 18\ \text{pulses}}$. The trap is to stop at 20°, which is the whole pitch.
+:::more **Four combs, each shifted a little:** the rotor clicks from one to the next.
+
+**Wrong turns**
+- 20°.
+- 360/(4 + 18).
+- 90/20.
+
+**Whole turn:** 72 pulses ✓; at 300 pulses per second 4.17 turns/s = 250 rpm.
+
+**Single-stack type instead:** stator and rotor with different tooth numbers: β = |N_s − N_r|/(N_s N_r) · 360: e.g. 8 and 6: 15° ✓ second formula of the topic.
+
+**Multi-stack** needs equal teeth on stator and rotor ✓ recognise it by that.
+
+**More stacks:** finer: 5 stacks: 4°.
+
+**Direction:** order of the stacks A-B-C-D or D-C-B-A.
+
+**Compare with a servo:** servo = motor + sensor + controller: never loses its place, quicker, dearer. AC servo: two-phase with thin drag-cup rotor and high resistance (straight torque-speed line) ✓ MCQ: "why high rotor resistance?" → negative slope everywhere, no single phasing.
 :::remember **Pitch first, then divide by the stacks.**
 ```
 
@@ -22178,6 +22541,25 @@ $27279 \times 0.85 = 23187$
 :::step Divide the power by it
 $210\,000\,000 \div 23187 = 9057$ A
 :::answer $\ans{I_L \approx 9060\ \text{A}}$ at 15.75 kV. The field of such a machine needs only a few thousand amperes at a few hundred volts, a tiny share of the output.
+:::more **Move the small thing, not the big one:** turn the lamp, not the house.
+
+**Wrong turns**
+- √3 forgotten: 15.7 kA.
+- pf forgotten: 7.7 kA.
+- pf multiplied instead of divided: 6.5 kA.
+- The phase voltage 9.09 kV used with √3.
+
+**Second way, per phase:** 70 MW ÷ (9093 V × 0.85) = 9057 A ✓.
+
+**In MVA:** 210/0.85 = 247 MVA: the machine is sold by MVA, the turbine by MW ✓.
+
+**What would slip rings mean?** Three rings with 9 kA at 15.75 kV: sparks and insulation in a spinning part. The field: two rings, about 2.6 kA at 310 V: 0.8 MW: 0.4% of the output ✓.
+
+**Further reasons for a fixed armature:** cooling with water or hydrogen in fixed bars; stronger slots; two rings instead of four.
+
+**Change one thing:** at unity pf 7.7 kA; so a bad power factor costs copper in the stator and also more field.
+
+**Same formula** gives bus-bar and transformer currents on the 400 kV side: 247/(1.732 · 400) = 357 A ✓.
 :::remember **So the armature stands still and the field turns.**
 ```
 
@@ -22220,6 +22602,29 @@ $50$
 :::step Turbo rim speed: $3.46 \times 50$
 $173$ m/s
 :::answer $\ans{78.5\ \text{m/s (hydro)};\ 173\ \text{m/s (turbo)}}$. With one-ninth of the diameter, the turbo rim still moves more than twice as fast, over 600 km/h. Projecting poles would tear off, so the turbo rotor is one solid forged steel drum, kept thin (about 1 m) and made long (several metres) to get enough size without a big diameter.
+:::more **A small fast top and a big slow wheel:** what counts is how fast the edge flies.
+
+**Wrong turns**
+- Radius in place of diameter: half.
+- rpm not divided by 60.
+- Conclusion "10 m is bigger, so faster".
+
+**What the rim feels:** v²/r: hydro 78.5²/5 = 1230 m/s² (125 g); turbo 173²/0.55 = 54,400 m/s² (5500 g) ✓: one kilogram of copper pulls with 5.5 tonnes: so solid forged steel, field in slots with wedges: **cylindrical** rotor.
+
+**Why long and thin?** Diameter is limited at about 1.2 m; so power is won by length: up to 7 m.
+
+**Hydro:** many poles need circumference: fat and short, **salient** poles; must also stand runaway speed (about double) when the load is lost.
+
+**Table for MCQ**
+
+| | turbo | hydro |
+|---|---|---|
+| poles | 2 or 4 | 10 to 60 |
+| rotor | smooth | salient |
+| axis | lying | standing |
+| damper winding | none, solid steel does it | yes |
+
+**60 Hz countries:** 3600 rpm: still thinner.
 :::remember **v = πDN/60.** The rim speed limits the diameter.
 ```
 
@@ -22260,6 +22665,32 @@ $6000$
 :::step Divide by the speed
 $6000 \div 300 = 20$
 :::answer $\ans{20\ \text{poles}}$ (salient pole, as expected at such a low speed). Sense check: 10 pairs × 5 revolutions per second = 50 cycles per second ✓.
+:::more **Few steps per second, so many legs.**
+
+**Wrong turns**
+- 10: pairs.
+- 6000 · 300.
+- 60 f/N = 10 as poles.
+
+**Check another way:** 5 turns per second, 50 cycles: 10 cycles per turn: 10 pairs ✓.
+
+**A table worth knowing**
+
+| rpm | poles | plant |
+|---|---|---|
+| 3000 | 2 | steam, gas |
+| 1500 | 4 | nuclear |
+| 750 | 8 | diesel |
+| 300 | 20 | high-head hydro |
+| 100 | 60 | river |
+
+**Only whole even numbers are possible:** 280 rpm would give 21.4: not a synchronous speed at 50 Hz ✓ quick check of options.
+
+**Angle:** electrical degrees = 10 × mechanical: with a load angle of 30° the rotor stands only 3° ahead ✓.
+
+**Field:** 20 coils in series, 200 V: 10 V each.
+
+**Wind turbine:** 15 rpm: 400 poles at 50 Hz: so either a gear or a converter.
 :::remember **P = 120f/N. Slow water wheel, many poles.**
 ```
 
@@ -22301,6 +22732,25 @@ $1110 \times 0.95 = 1054.5$ V
 :::step Star connection: $\fx{E_L = \sqrt3 E_{ph}}$
 $1.732 \times 1054.5 = 1826$ V
 :::answer $\ans{E_{ph} = 1054.5\ \text{V},\ E_L \approx 1826\ \text{V}}$
+:::more **Each turn catches the flux twice per cycle,** not all at the same moment.
+
+**Wrong turns**
+- 1110: winding factor forgotten.
+- 2.22: rms of half.
+- Conductors (200) used as turns.
+- 1826 as phase value.
+
+**Where does 4.44 come from?** Mean 4fφ, form factor 1.11 ✓.
+
+**Second way, peak:** ωφT k = 314.2 · 0.05 · 95 = 1492 V peak; ÷ √2 = 1055 ✓.
+
+**Winding factor 0.95** = distribution 0.96 × pitch 0.99, for example: 5% of the voltage is given, and in return the 5th and 7th harmonics nearly vanish: a good trade ✓.
+
+**Do poles matter?** No: f and flux per pole say everything; poles only fix the speed (1500).
+
+**Slot data instead:** turns per phase = slots · conductors per slot/(2 · 3): the usual longer form of this question.
+
+**Delta:** 1054.5 is then the line voltage; third harmonics would run around in the delta: alternators are always star ✓.
 :::remember **E_ph = 4.44 f φ T k_w; star × √3.**
 ```
 
@@ -22434,6 +22884,24 @@ $\sqrt{58.53 \times 10^6} = 7650$ V
 :::step Line value: $7650 \times 1.732$
 $13250$ V
 :::answer $\ans{E_{ph} \approx 7650\ \text{V},\ E_L \approx 13.25\ \text{kV}}$. Sense check: the field must make about 20 % more than the terminal voltage to cover the drop at this lagging load.
+:::more **Two suitcases to carry:** the voltage itself and the inner drop: along and across are packed separately.
+
+**Wrong turns**
+- 11 kV used as phase voltage.
+- Plain addition 6351 + 120 + 1800 = 8271.
+- Minus at lagging.
+
+**Finish:** √(27.05 + 31.48) = √58.53 · 10³ = 7650 V; line 13.25 kV ✓.
+
+**Quick estimate:** drop roughly IR cos φ + IX sin φ = 96 + 1080 = 1176: E ≈ 7527 ✓ 1.6% low: enough to choose among options.
+
+**Load angle:** tan⁻¹(5611/5201) = 47.2° less φ = 36.9°: δ = 10.3° ✓.
+
+**Power check:** 3 · 7650 · 6351 · sin δ/6 ≈ 4.35 MW; real: √3 · 11 · 0.3 · 0.8 = 4.57 MW: the difference comes from R_a and the angle''s rounding ✓.
+
+**Without R_a:** E = 7569: hardly less: large machines: R_a is dropped.
+
+**Full table of signs:** lag +, unity 0, lead − for V sin φ.
 :::remember **E² = (V cos φ + IR)² + (V sin φ + IX)².** Lagging +.
 ```
 
@@ -22464,6 +22932,24 @@ $2.56 + 0.64 = 3.2$
 :::step Root
 $\sqrt{3.2} = 1.79$ pu
 :::answer $\ans{E = 1.79\ \text{pu}}$, far above $V$, because the lagging load demagnetises. Check by the formula: $\sqrt{0.8^2 + (0.6 + 1.0)^2} = \sqrt{0.64 + 2.56} = 1.79$ ✓.
+:::more **A tired horse needs a stronger whip:** the lagging current weakens the magnet.
+
+**Wrong turns**
+- 1 + 1 = 2: sizes added.
+- 1.28 = √(0.8² + 1): sin φ forgotten.
+- 0.89: sign of leading.
+
+**Angle:** tan⁻¹(0.8/1.6) = 26.57° = δ ✓.
+
+**Power check:** EV sin δ/X = 1.79 · 0.447 = 0.8 pu ✓ equal to VI cos φ: the best control for each such calculation.
+
+**Reactive check:** (E cos δ − V)V/X = 1.6 − 1 = 0.6 ✓.
+
+**So P is the imaginary part 0.8 and Q the surplus 0.6 of E when X = 1:** a picture: the tip of E stands 0.8 high and 0.6 right of V.
+
+**Half the current:** 1 + 0.3 + j0.4: 1.36.
+
+**When the load is thrown off** the voltage goes to 1.79 (less by saturation, about 1.3): the voltage regulator must bring the field down at once ✓.
 :::remember **Lagging: E well above V.**
 ```
 
@@ -22481,6 +22967,30 @@ $0.16 + 0.64 = 0.80$
 :::step Root
 $\sqrt{0.80} = 0.89$ pu
 :::answer $\ans{E = 0.89\ \text{pu}}$, less than $V$: the leading load magnetises, so less field current is needed. By the formula: $\sqrt{0.8^2 + (0.6 - 1.0)^2} = \sqrt{0.64 + 0.16} = 0.89$ ✓.
+:::more **A helper pushes from behind:** less field needed.
+
+**Wrong turns**
+- 1.79.
+- √(0.8² + 0.6²) = 1.
+- 0.4 only.
+
+**δ:** tan⁻¹(0.8/0.4) = 63.4° ✓: much larger than with lagging (26.6°): the weakly excited machine hangs on a longer rubber band: nearer to falling out of step.
+
+**Power:** 0.894 · 0.894 = 0.8 ✓ the same power.
+
+**The three cases in one table**
+
+| pf | E | δ |
+|---|---|---|
+| 0.8 lag | 1.79 | 26.6° |
+| 1 | 1.41 | 45° |
+| 0.8 lead | 0.89 | 63.4° |
+
+All have the height 0.8 or 1: tip moves on a line ✓.
+
+**Where does a leading load occur?** At night on a long, lightly loaded line: cable and line capacitance: the voltage rises by itself; generators must run under-excited: "leading pf limit" in the capability curve.
+
+**Self-excitation:** with enough capacitance a voltage builds up without any field current ✓.
 :::remember **Leading: put −IX. E can be smaller than V.**
 ```
 
@@ -22851,6 +23361,24 @@ $|E| = \sqrt{1 + 1} = 1.414$ pu → $+41.4\ \%$
 :::step 0.8 leading: $\mathbf E = 0.4 + j0.8$
 $|E| = 0.89$ pu → $(0.89 - 1)/1 = -11\ \%$
 :::answer $\ans{+79\ \%,\ +41\ \%,\ -11\ \%}$. Lagging loads are the worst; a strongly leading load gives **negative** regulation.
+:::more **Take the rucksack off, and see how high the hiker jumps.**
+
+**Wrong turns**
+- Divided by E: 44%.
+- Unity pf thought to be 0%.
+- −11% given as 11%.
+
+**Why is unity not zero?** The drop IX stands at right angles, but it still lengthens the hypotenuse ✓.
+
+**Zero at which pf?** sin θ = IX/2V = 0.5: 30° leading: 0.866 ✓ (example 3''s formula).
+
+**Compare a transformer:** X about 0.05 to 0.1 pu: regulation 3 to 6%. A generator has ten times more X: so it cannot live without a voltage regulator ✓.
+
+**Why build with so large X?** Small X means a large air gap, more field copper, more cost; and larger short-circuit currents.
+
+**Terminal voltage when the field is held fixed** at the no-load value: it falls strongly with lagging load: external characteristic: three curves ✓ picture question.
+
+**Speed regulation** is another word: watch the wording.
 :::remember **Lag: much +. Unity: +. Lead: small or −.**
 ```
 
@@ -22872,6 +23400,22 @@ $-775$ V
 :::step Divide by $V$
 $-775 \div 6351 = -0.122$ → $-12.2\ \%$
 :::answer $\ans{+20.5\ \%\ \text{(lagging)},\ -12.2\ \%\ \text{(leading)}}$. Same current, same machine; only the power factor changed.
+:::more **Two walks with the same steps, one uphill, one downhill.**
+
+**Wrong turns**
+- Line and phase mixed: (7650 − 11000).
+- Leading: 3811 + 1800.
+- IR also with minus: R always loads, whatever the pf.
+
+**Unity:** √(6471² + 1800²) = 6717: +5.8% ✓ between the two.
+
+**Zero regulation:** near sin θ = (1800/2)/6351 = 0.142, slightly more because of R: about 0.98 leading.
+
+**X_s in pu:** base Z = 6351/300 = 21.2: 0.28 pu: small machine with a stiff voltage: therefore only 20%, not 79% ✓ compare example 1.
+
+**Per unit way:** 0.8 + 0.019; 0.6 ± 0.283: E = 1.2045 and 0.878 ✓: shorter numbers, fewer slips.
+
+**Meaning for the operator:** after a trip at 0.8 lagging 11 kV becomes 13.25 kV at the same field: overvoltage relay and quick field reduction.
 :::remember **Reg = (E − V)/V.**
 ```
 
@@ -22910,6 +23454,24 @@ $\sin\theta = 0.1312$
 :::step $\cos\theta = \sqrt{1 - 0.1312^2} = \sqrt{1 - 0.0172}$
 $\sqrt{0.9828} = 0.991$
 :::answer $\ans{\text{pf} \approx 0.991\ \text{leading}}$. Only a slight lead is needed, because $IX_s$ (500 V) is small next to $V$ (1905 V). Any load leading more than this gives negative regulation.
+:::more **An isosceles triangle:** two long legs, one short base.
+
+**Wrong turns**
+- sin θ = IX/V = 0.262: pf 0.965: the factor 2 forgotten.
+- Lagging: never possible.
+- Line voltage 3300 with 2: 0.0758.
+
+**Second way, by squares:** E² = V² + I²X² − 2V·IX sin θ = V²: IX = 2V sin θ ✓.
+
+**Load angle:** the full angle at the top: 2 · 7.54° = 15.1° ✓.
+
+**Check of power:** V²sin δ/X = 1905² · 0.260/5 = 189 kW per phase; VI cos θ = 1905 · 100 · 0.991 = 188.8 ✓.
+
+**With X_s = 1 pu, rated current:** 0.866; with 0.5 pu: 0.968.
+
+**With R_a:** tan θ = R/X shifts a bit: not needed for GATE: R is given as negligible.
+
+**Same formula for transformers:** zero regulation at tan φ = R/X (leading), the approximate one.
 :::remember **sin θ = IX/2V, leading.**
 ```
 
@@ -22974,6 +23536,22 @@ $1800 \div 300 = 6\ \Omega$
 :::step Drop $\fx{= IZ_s}$
 $150 \times 6 = 900$ V
 :::answer $\ans{900\ \text{V}}$. The field current itself does not enter the answer; it only tells us which two readings belong together.
+:::more **One tap setting, two readings:** pressure with the tap shut, flow with it open: their ratio is the pipe''s resistance.
+
+**Wrong turns**
+- 1800/12 = 150: volt per field ampere.
+- 1800 · 150/12.
+- 1800 taken as line voltage: ÷ √3.
+
+**Proportion in one line:** 1800 · 150/300 = 900 ✓.
+
+**What is this drop made of?** Mostly not a real drop but armature reaction: the armature field eats main flux, and we call the missing voltage "IX": real leakage is only 10 to 20% of it ✓ important idea.
+
+**On short circuit** the current lags 90°, fully demagnetising: the iron is nearly empty: therefore the short-circuit line is straight ✓ (next example).
+
+**Terminal voltage at 150 A,** zero lagging pf: 1800 − 900 = 900; at unity: √(1800² − 900²) = 1559 V ✓ follow-up.
+
+**R_a** measured with dc, times 1.2 to 1.5 for skin effect.
 :::remember **Z_s = E_oc/I_sc at the same I_f.**
 ```
 
@@ -22993,6 +23571,22 @@ $239.6 \div 18 = 13.31\ \Omega$
 :::step $\fx{X_s = \sqrt{Z_s^2 - R_a^2}}$: $13.31^2 = 177.2$
 $\sqrt{177.2 - 1.0} = \sqrt{176.2} = 13.27\ \Omega$
 :::answer $\ans{Z_s = 13.31\ \Omega,\ X_s = 13.27\ \Omega\ \text{per phase}}$. The two traps: use the **same field current**, and use the **phase** voltage. $R_a$ barely changes the answer.
+:::more **Compare only photos taken at the same hour.**
+
+**Wrong turns**
+- 239.6/12 = 20 Ω: different field currents: the most common trap.
+- 415/18 = 23: line voltage.
+- 13.31 − 1 = 12.31.
+
+**Second way:** bring the open-circuit down to 2 A? Not allowed: this curve bends (saturation) ✓; the short-circuit line may be scaled. That is why one always goes to the field current of rated voltage: "saturated X_s".
+
+**Unsaturated value:** from the air-gap line: if at 2 A it gave 190 V per phase: 190/12 = 15.8 Ω: larger ✓: X_s unsaturated > saturated.
+
+**Regulation at 12 A, 0.8 lagging:** along: 191.7 + 12 = 203.7; across: 143.8 + 159.2 = 303: E = 365: 52% ✓.
+
+**R share:** 1 of 13.3 changes X only by 0.3%: skip it unless asked.
+
+**Practical:** the short-circuit test may be done at slightly wrong speed: E and X change together: I_sc is independent of the speed ✓ MCQ.
 :::remember **Same I_f, then phase value, then ÷.**
 ```
 
@@ -23030,6 +23624,34 @@ $19.97\ \Omega$
 :::step $Z_s$ in pu $= 13.31 \div 19.97$
 $0.667$ pu ✓
 :::answer $\ans{SCR = 1.5;\ Z_s \approx 0.667\ \text{pu}}$. Both routes agree, which is exactly what the derivation promised.
+:::more **How stubborn is the machine?** A big SCR needs much field and does not care about the load.
+
+**Wrong turns**
+- 2/3 = 0.667 given as the SCR.
+- 12/18.
+- 1.5 as Z.
+
+**From currents:** SCR = short-circuit current at the field of rated voltage/rated current = 18/12 = 1.5 ✓ another definition, the same number.
+
+**Typical values:** turbo 0.5 to 0.6; hydro 1.0 to 1.5 ✓.
+
+**What follows from a large SCR?**
+
+| | large SCR | small SCR |
+|---|---|---|
+| X_s | small | large |
+| regulation | good | bad |
+| stability | high | low |
+| short-circuit current | high | low |
+| air gap, field copper, price | large | small |
+
+✓ this table answers most one-mark questions.
+
+**Saturation:** exact: SCR = 1/X_s(saturated).
+
+**P_max** = EV/X: with E = V = 1: 1.5 pu ✓.
+
+**Trend:** quick voltage regulators allow SCR 0.4: cheaper machines.
 :::remember **SCR = 1/X_s(pu).** Large SCR: stiff, but costly machine.
 ```
 
@@ -23072,6 +23694,22 @@ $1.45 + j0.60$
 :::step $|E| = \sqrt{2.1025 + 0.36}$
 $\sqrt{2.4625} = 1.569$ pu
 :::answer Regulation $= \ans{57\ \%}$. Hold on to this number.
+:::more **A pessimist''s forecast:** everything is counted as bad as on the empty road.
+
+**Wrong turns**
+- Size 0.75 added directly.
+- 1.569 as 156.9%.
+- Z_s from the OCC at rated voltage (60 A): 1.0/1.5 = 0.667: another variant: regulation 51% ✓: books differ: go by the given field current.
+
+**Why too high?** At 40 A the iron is not full; there each ampere of armature reaction costs more voltage. In real loading the iron is full and the same ampere-turns cost less ✓.
+
+**Would the machine really give 1.569?** No: the curve bends: 1.24 to 1.3 at the most.
+
+**Where is it still useful?** As a safe upper estimate and for GATE sums with given X_s: all our per-unit work is EMF method.
+
+**Needed tests:** OCC, SCC, R_a: three small ones, no loading.
+
+**Order to learn:** EMF > ZPF > ASA > MMF ✓: true value near ZPF.
 :::remember **EMF method: too high, pessimistic.**
 ```
 
@@ -23111,6 +23749,24 @@ $89.9$ A
 :::step Read the OCC at 89.9 A (just under the 90 A point)
 $E \approx 1.24$ pu
 :::answer Regulation $\approx \ans{24\ \%}$, far below the EMF method''s 57 %.
+:::more **An optimist''s forecast:** everything is a push of ampere-turns, and at the full iron pushes count little.
+
+**Wrong turns**
+- 60 + 40 = 100.
+- cos φ in place of sin φ: 3600 + 1600 + 3840.
+- 89.9/60 = 1.5 → 50%: the curve must be read.
+
+**Sign:** lagging +, leading −: leading: √(5200 − 2880) = 48.2 A: E ≈ 0.86: −14% ✓.
+
+**Unity:** √5200 = 72 A: about 1.12.
+
+**Exact angle form:** F_o along the voltage, F_ar at (90° + φ): cos rule ✓ the same as above.
+
+**Why too low?** Also the leakage drop is turned into ampere-turns: in the full region of the curve these give little voltage: underestimated.
+
+**Name twins:** "ampere-turn method", "Rothert''s method" ✓; EMF method = "synchronous impedance method".
+
+**Between 24 and 57** lies the truth: next example: about 36 to 40%.
 :::remember **MMF method: too low, optimistic.**
 ```
 
@@ -23171,6 +23827,22 @@ $95.2$ A
 :::step Read the OCC at 95.2 A: between 1.24 (90 A) and 1.29 (100 A); $0.52$ of the way
 $1.24 + 0.52 \times 0.05 = 1.266$ pu
 :::answer Regulation $\approx \ans{27\ \%}$. It sits between the MMF answer (24 %) and the EMF answer (57 %), as theory says. Sense check of the triangle: on short circuit $E_r = 0.15$ pu needs $0.15 \div 0.02 = 7.5$ A, and $7.5 + 32.5 = 40$ A, exactly the SCC field ✓.
+:::more **The careful accountant:** each cost in its own currency.
+
+**Wrong turns**
+- 36.9° instead of 43.2°: the angle must be measured from E_r.
+- F_a added directly.
+- Leakage counted twice.
+
+**Finish:** √9068 = 95.2 A: read the curve there: E ≈ 1.27: regulation about 27%, between 24 and 57 ✓. 95 A lies about half-way between 90 A (1.24) and 100 A (1.29).
+
+**What is measured?** A second curve with full current at zero pf lagging (loaded with an under-excited synchronous motor or chokes). It is the OCC, moved down by IX_l and right by F_a: the **Potier triangle** ✓.
+
+**Reactance found so:** a little larger than the true leakage: "Potier reactance"; for smooth rotors nearly equal.
+
+**Why zero pf?** Then all drops lie in one line: only arithmetic ✓ and little real power is needed: a 200 MW machine can be tested in the works.
+
+**ASA method:** adds a correction for saturation; used also for salient machines.
 :::remember **Potier: in between, nearest the truth.**
 ```
 
@@ -23240,6 +23912,26 @@ $0.341$
 :::step $E = 1.526 + 0.341$
 $1.867$ pu
 :::answer $\ans{E \approx 1.87\ \text{pu},\ \delta \approx 21.5°}$. Treating it as a round rotor with $X_s = X_d = 1.1$ would give $|1 + j1.1(0.8 - j0.6)| = |1.66 + j0.88| = 1.88$ pu, close in size but with the wrong load angle.
+:::more **Two roads of different width:** along the pole flux passes easily, between the poles hard.
+
+**Wrong turns**
+- X_d used for the direction: δ = 27.9°.
+- I_d = I cos ψ.
+- E = 1.526.
+
+**Direct formula:** E = V cos δ + I_d X_d = 0.930 + 0.852 · 1.1 = 1.867 ✓: a quick check.
+
+**Smooth machine with 1.1:** |1 + 0.66 + j0.88| = 1.879 ✓ nearly the same E, but δ 27.9° instead of 21.5°.
+
+**δ in one formula:** tan δ = IX_q cos φ/(V + IX_q sin φ) = 0.56/1.42 ✓ worth learning.
+
+**Power:** EV sin δ/X_d + V²/2(1/X_q − 1/X_d) sin 2δ = 0.622 + 0.260 · 0.682 = 0.799 ✓.
+
+**I_q = I cos ψ** = 0.524; V sin δ = I_q X_q = 0.367 ✓ both agree.
+
+**Leading pf:** ψ = δ − φ: sign care.
+
+**Reluctance part:** 22% of the power without any field.
 :::remember **E = |V + jX_qI| + I_d(X_d − X_q).**
 ```
 
@@ -23272,6 +23964,24 @@ $110 \div 8 = 13.75\ \Omega$
 :::step $\fx{X_q = V_{min}/I_{max}}$
 $105 \div 12 = 8.75\ \Omega$
 :::answer $\ans{X_d = 13.75\ \Omega,\ X_q = 8.75\ \Omega}$. Sense check: $X_q/X_d = 0.64$, in the usual 0.6 to 0.7 range ✓.
+:::more **A slow parade past two windows:** sometimes the pole stands before the coil, sometimes the gap.
+
+**Wrong turns**
+- 110/12 and 105/8: pairs mixed: 9.17 and 13.1.
+- Average.
+- X_q larger.
+
+**Logic instead of memory:** pole in line → good iron path → large X → small current, and the small current makes little drop in the supply → voltage highest ✓: so V_max goes with I_min.
+
+**How is it done?** Field **open**, rotor driven a little beside synchronous speed (slip below 1%), about 25% voltage at the stator ✓.
+
+**Danger:** field winding must not be shorted, and with a high slip a high voltage arises there; also the rotor may pull into step by reluctance torque.
+
+**Voltage in the field at the X_d moment:** zero (flux at its maximum) ✓ clever MCQ.
+
+**Pu check:** X_q/X_d for turbo: about 0.95.
+
+**What are they for?** δ, reluctance power, stability: example 10.
 :::remember **X_d = V_max/I_min, X_q = V_min/I_max.**
 ```
 

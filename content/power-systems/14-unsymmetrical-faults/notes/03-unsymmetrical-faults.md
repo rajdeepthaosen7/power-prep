@@ -42,6 +42,24 @@ $4.656$ kA
 :::step Multiply
 $15.79\times4.656 = 73.5$ kA
 :::answer $\ans{I_f \approx 73.5\ \text{kA}}$
+:::more **Three gates one after the other,** and at the last one an entry fee of three times.
+
+**Wrong turns**
+- X_n once: 0.17: 82.2 kA.
+- 1/0.19: factor 3 forgotten: 24.5 kA.
+- √3 forgotten in the base.
+
+**Compare three-phase:** 1/0.1 = 10 pu = 46.6 kA: the earth fault is larger ✓: because X₀ is small: this is why generator neutrals always get an impedance.
+
+**X_n for equality with three-phase:** 0.1 + 0.05 + 0.01 + 3X_n = 0.3: X_n = 0.047 ✓ typical follow-up.
+
+**In practice:** neutral through a transformer with resistor: 10 A only: stator iron survives.
+
+**Why 3?** Through the neutral flow 3I₀; the drop 3I₀X_n is written in a network where only I₀ flows ✓.
+
+**Healthy phases:** voltage may rise with X₀/X₁.
+
+**Fault through Z_f:** also 3Z_f, in all: Z₁ + Z₂ + Z₀ + 3Z_n + 3Z_f.
 :::remember **LG: I_f = 3E/(X₁ + X₂ + X₀ + 3X_n).**
 ```
 
@@ -96,6 +114,24 @@ $0$ ✓
 :::step Ground current $3I_0$
 $10$ pu
 :::answer $\ans{I_1 = 4.17,\ I_2 = -0.83,\ I_0 = -3.33\ \text{pu};\ I_n = 10\ \text{pu}}$ (each faulted phase carries about 6.6 pu)
+:::more **One river, two arms to the sea:** most water takes the wide arm (X₀ small).
+
+**Wrong turns**
+- Series: 1/0.45.
+- I₀ and I₂ exchanged: current divider: the **other** reactance on top ✓.
+- Ground current 3.33.
+
+**Shared voltage:** V₁ = V₂ = V₀ = 0.167 ✓: healthy phase: 0.5 pu.
+
+**Phase b:** I₀ + a²I₁ + aI₂: real part −3.33 − ½(4.17 − 0.83) = −5; imaginary −0.866(4.17 + 0.83) = −4.33: 6.61 ✓.
+
+**Direct formula for the ground current:** 3E X₂/(X₁X₂ + X₁X₀ + X₂X₀) = 0.6/0.06 = 10 ✓ quick.
+
+**If ungrounded:** X₀ = ∞: I₁ = 1/0.4: becomes a pure LL ✓.
+
+**Ground current by fault type here:** LG 6.67, LLG 10: the relay in the neutral sees more.
+
+**Memory picture:** LG series, LL two parallel, LLG three parallel ✓.
 :::remember **LLG: I₁ = E/(X₁ + X₂∥X₀), ground 3I₀.**
 ```
 
@@ -120,6 +156,33 @@ $j1.5 - j0.5 - j1 = 0$
 :::step All three non-zero
 not LG (unequal), not LL ($I_0 \ne 0$)
 :::answer $\ans{\text{LLG}}$
+:::more **Fingerprints:** each fault leaves its own pattern in three numbers.
+
+**Wrong turns**
+- LL because I₂ is negative.
+- LG because all are there.
+- Signs ignored.
+
+**The complete key**
+
+| pattern | fault |
+|---|---|
+| only I₁ | three-phase |
+| I₁ = I₂ = I₀ | LG |
+| I₁ = −I₂, I₀ = 0 | LL |
+| I₁ + I₂ + I₀ = 0, all there | LLG |
+
+✓.
+
+**Which phase is healthy?** Sum zero = I_a: phase a.
+
+**X₂ : X₀:** 0.5 X₂ = 1 X₀: X₂ = 2X₀ ✓ hidden information.
+
+**Ground current** 3 pu.
+
+**Open conductor in a:** the same sum zero, but currents small: load size.
+
+**When phase b is the faulted one in LG:** sizes equal, angles by 120° apart: then convert: read the reference.
 :::remember **LG: equal. LL: I₁ = −I₂. LLG: sum zero, all there.**
 ```
 
@@ -137,6 +200,25 @@ $3/0.45 = 6.67$ pu
 :::step LL: $\sqrt3/(0.2 + 0.2)$
 $1.732/0.4 = 4.33$ pu
 :::answer $\ans{\text{LG } 6.67 > \text{3-phase } 5 > \text{LL } 4.33\ \text{pu}}$
+:::more **Which storm is worst?** At the generator the one-phase storm, far out on the line the three-phase storm.
+
+**Wrong turns**
+- "Three-phase is always the largest": the usual slip ✓.
+- LL: 1/0.4 = 2.5: √3 forgotten.
+
+**LG larger if** X₀ < X₁ (with X₂ = X₁) ✓.
+
+**LLG here:** phase 6.61, ground 10.
+
+**Far out:** X₀ = 3X₁: LG = 3/(5X₁) = 0.6 of three-phase ✓.
+
+**So breakers near power stations** are checked with LG as well.
+
+**How often?** LG 70 to 80%, LL 15%, LLG 10%, three-phase 5% ✓: most frequent = LG; most severe for stability = three-phase.
+
+**LL/three-phase = 0.866** independent of X₀ ✓: from this relays on delta sides are set.
+
+**Neutral reactor to make LG = 5:** 3X_n = 0.6 − 0.45 = 0.15: 0.05 pu ✓.
 :::remember **LL = 0.866 × 3-phase (X₁ = X₂). LG larger if X₀ < X₁.**
 ```
 

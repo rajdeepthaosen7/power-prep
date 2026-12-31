@@ -116,6 +116,22 @@ $0 - \dfrac{1}{-(s+a)} = \dfrac{1}{s+a}$
 :::answer
 $X_1(s) = \dfrac{1}{s+a}$, ROC: $\sigma > -a$. For $a = 1$: $\dfrac{1}{s+1}$ with ROC $\sigma > -1$.
 Sense check: at $s = -a$ the formula blows up (a **pole**), and the ROC stops exactly there.
+:::more **A brake on a rolling car:** e^(−st) is the brake. If the brake is stronger than the slope, the car stops and the area is finite.
+
+**Wrong turns**
+- ROC σ > a: sign: for a = 1 the pole is at −1, so σ > −1.
+- 1/(s − a).
+- ROC left away: then two different signals have the same formula: next example.
+
+**Test at one point:** a = 1, s = 1: ∫e^(−2t)dt = ½ = 1/(1 + 1) ✓.
+
+**What a growing signal does:** a = −3: e^(3t): 1/(s − 3), ROC σ > 3: Laplace can treat it, Fourier not: this is the reason for the extra σ.
+
+**When does the Fourier transform exist too?** If the axis σ = 0 lies inside the ROC: a > 0: put s = jω ✓.
+
+**Picture for all right-sided signals:** ROC lies to the right of the rightmost pole.
+
+**In circuits** a = 1/RC: pole at −1/τ: the further left, the quicker it dies.
 :::remember **1/(s + a), right side: σ > −a.**
 ```
 
@@ -145,6 +161,27 @@ $0$
 $-\left[\dfrac{1}{-(s+a)} - 0\right] = \dfrac{1}{s+a}$
 :::answer
 $X_2(s) = \dfrac{1}{s+a}$, ROC: $\sigma < -a$. The **same formula** as before, but a different ROC.
+:::more **A person seen from the front and from the back:** same clothes, other person.
+
+**Wrong turns**
+- −1/(s + a).
+- ROC σ > −a.
+- "The minus in front makes it negative": it is cancelled by the limits.
+
+**Why the minus in the signal?** Only so that both formulas come out equal: textbooks love this pair to show that the ROC is part of the answer ✓.
+
+**Test:** a = 1, s = −2: −∫_{−∞}^0 e^(t)dt = −1; formula 1/(−2 + 1) = −1 ✓.
+
+**Table**
+
+| signal | formula | ROC |
+|---|---|---|
+| e^(−at)u(t) | 1/(s + a) | right of −a |
+| −e^(−at)u(−t) | 1/(s + a) | left of −a |
+
+**When are you safe without ROC?** If the text says causal, or "unilateral", or t ≥ 0: always right-sided ✓ all circuit problems.
+
+**GATE question form:** "How many signals have this X(s)?" With two poles: three ROCs → three signals.
 :::remember **Without the ROC the signal is not known.**
 ```
 
@@ -179,6 +216,22 @@ $-1 < \sigma < 2$
 :::answer
 $X(s) = \dfrac{1}{s+1} - \dfrac{1}{s-2}$, ROC: the strip $-1 < \sigma < 2$.
 If instead the left part were $e^{-2t}u(-t)$ (ROC $\sigma < -2$), there would be no overlap with $\sigma > -1$, and the signal would have **no** Laplace transform.
+:::more **A corridor between two walls:** the right part builds the left wall at −1, the left part the right wall at 2.
+
+**Wrong turns**
+- 1/(s + 1) + 1/(s − 2): sign of the left part.
+- ROC σ > 2 or σ < −1.
+- "No transform, since e^(2t) grows": it lives only for t < 0, where it dies ✓.
+
+**One fraction:** ((s − 2) − (s + 1))/((s + 1)(s − 2)) = −3/((s + 1)(s − 2)).
+
+**Test at s = 0:** ∫₀^∞e^(−t) + ∫_{−∞}^0 e^(2t) = 1 + ½ = 1.5; formula 1 + ½ ✓: s = 0 is the plain area.
+
+**No strip:** e^(−t)u(t) + e^(−3t)u(−t): σ > −1 and σ < −3: nothing: no transform at all.
+
+**Fourier?** The jω axis lies inside the strip: yes ✓.
+
+**Even signal e^(−|t|):** strip −1 < σ < 1: 2/(1 − s²): with s = jω: 2/(1 + ω²) ✓ the known pair.
 :::remember **Two-sided → a strip.**
 ```
 
@@ -210,6 +263,26 @@ $\left[\dfrac{e^{-st}}{-s}\right]_0^\infty$
 $0 - \left(-\dfrac1s\right)$
 :::answer
 $\dfrac1s$, ROC: $\sigma > 0$. (The same as $e^{-at}u(t)$ with $a = 0$: a pole at the origin.)
+:::more **A switch that stays on:** its signal never dies, so the pole sits exactly on the border: at 0.
+
+**Wrong turns**
+- s.
+- 1/s + πδ: that is the Fourier version.
+- ROC all s.
+
+**In circuits:** a battery of 12 V switched on at t = 0: 12/s ✓ the first line of nearly each problem.
+
+**u(−t):** −1/s with σ < 0.
+
+**Constant 1 for all time:** no two-sided transform: σ > 0 and σ < 0.
+
+**Division by s = integration** ✓: δ → 1; step → 1/s; ramp → 1/s²: a ladder: each rung one integration.
+
+**Final value check:** s · 1/s = 1 ✓.
+
+**A charged capacitor** is drawn as a source v₀/s in series: the same step.
+
+**Units:** if f is in volts, F is in volt-seconds.
 :::remember **1/s.**
 ```
 
@@ -228,6 +301,25 @@ $0 - \dfrac{e^{-s\tau}}{-s}$
 :::answer
 $\dfrac{e^{-s\tau}}{s}$. The delay shows up as a factor $e^{-s\tau}$ (lesson 2 proves this for any signal).
 Do not confuse it with $e^{-s\tau}$ alone, which is the delayed **impulse** $\delta(t - \tau)$.
+:::more **The same train, one hour later:** all cars are the same, only a note "+τ" hangs on the engine.
+
+**Wrong turns**
+- 1/(s − τ).
+- e^(+sτ)/s.
+- e^(−sτ): impulse.
+- (1/s) − τ.
+
+**Test:** τ large → 0 ✓; τ = 0 → 1/s ✓.
+
+**Real part check:** τ = 1, s = 1: ∫₁^∞e^(−t) = 0.368 = e^(−1)/1 ✓.
+
+**Pulse from it:** u(t) − u(t − τ): (1 − e^(−sτ))/s ✓ next but some.
+
+**In control:** e^(−sτ) is the "dead time": a pipe, a conveyor belt, the computing time of a drive: size 1, angle −ωτ: makes loops unstable.
+
+**In Fourier:** e^(−jωτ) ✓ same.
+
+**Staircase:** steps at 0, 1, 2 with height 1: (1 + e^(−s) + e^(−2s))/s ✓ brick building: see each jump, write e^(−s·time)/s × height.
 :::remember **Delay τ → factor e^(−sτ).**
 ```
 
@@ -251,6 +343,28 @@ $0$
 $\dfrac1s\cdot\dfrac1s$
 :::answer
 $\dfrac{1}{s^2}$, ROC: $\sigma > 0$.
+:::more **A queue that grows by one each minute.**
+
+**Wrong turns**
+- 1/s · t.
+- 2/s².
+- s².
+
+**Second way:** ramp = integral of the step: (1/s)/s ✓ no integration by parts. Third way: −d/ds(1/s) = 1/s² ✓.
+
+**Row:** t → 1/s²; t² → 2/s³; t³ → 6/s⁴; tⁿ → n!/s^(n+1).
+
+**½ as well:** √t → √π/(2s^1.5) ✓ comes in GATE.
+
+**Slope 5:** 5/s². **From 2 s on:** e^(−2s)/s².
+
+**In control:** ramp input: "follow a moving target": type 1 needed.
+
+**In circuits:** a coil at constant voltage: i = Vt/L: I = V/(Ls²) ✓ V/s divided by sL.
+
+**Triangle and saw tooth** are built from ramps: up at 0, −2 at the top, + at the end ✓.
+
+**Double pole at 0:** signal grows like t: one more pole at 0, one more power of t.
 :::remember **1/s². In general n!/s^(n+1).**
 ```
 
@@ -292,6 +406,24 @@ $2s$
 $\dfrac12\cdot\dfrac{2s}{s^2 + \omega^2}$
 :::answer
 $\cos\omega t \leftrightarrow \dfrac{s}{s^2 + \omega^2}$, ROC $\sigma > 0$. Poles at $s = \pm j\omega$, on the $j\omega$ axis: a wave that neither grows nor dies, exactly as the s-plane picture said.
+:::more **A wheel seen from the side:** two arrows, one turning left, one right; together they move only up and down.
+
+**Wrong turns**
+- ω/(s² + ω²): sine.
+- s/(s² − ω²): that is cosh.
+- s² + ω put with 50: ω = 314.
+
+**Test by start value:** s · s/(s² + ω²) → 1 = cos 0 ✓. For the sine: sω/(s² + ω²) → 0 ✓. So one never needs to be unsure.
+
+**With amplitude and angle:** cos(ωt + φ) = cos ωt cos φ − sin ωt sin φ: (s cos φ − ω sin φ)/(s² + ω²) ✓: cos(t + 60°): (0.5s − 0.866)/(s² + 1).
+
+**cos²:** ½ + ½cos 2ωt: 1/(2s) + s/(2(s² + 4ω²)).
+
+**At s = 0:** 0: mean value of a cosine ✓.
+
+**With damping:** (s + a)/((s + a)² + ω²).
+
+**An L-C circuit** with a charged capacitor gives just this voltage.
 :::remember **s/(s² + ω²).** Starts at 1.
 ```
 
@@ -309,6 +441,26 @@ $2j\omega$
 $\dfrac{1}{2j}\cdot\dfrac{2j\omega}{s^2 + \omega^2}$
 :::answer
 $\sin\omega t \leftrightarrow \dfrac{\omega}{s^2 + \omega^2}$. Memory check: the sine starts at 0 and the cosine at 1; the cosine's transform has $s$ on top.
+:::more **A swing pushed from its resting place:** starts at 0 with full speed.
+
+**Wrong turns**
+- s on top.
+- 1/(s² + ω²): the ω forgotten: that is (1/ω) sin ωt ✓ often needed in inverse problems.
+- ω².
+
+**Start slope:** s²F → ω ✓ = derivative of sin ωt at 0.
+
+**From cosine:** integral: ω · (1/s) · s/(s² + ω²) ✓.
+
+**sin 2t with 3 in front:** 6/(s² + 4).
+
+**Inverse training:** 5/(s² + 9) = (5/3) · 3/(s² + 9) → 1.667 sin 3t ✓ always first make ω on top.
+
+**sinh:** ω/(s² − ω²): poles ±ω: grows.
+
+**Half sine pulse** (0 to π/ω): sine + sine delayed by π/ω: ω(1 + e^(−πs/ω))/(s² + ω²) ✓: rectifier.
+
+**The poles lie on the axis:** no final value ✓ lesson 4.
 :::remember **ω/(s² + ω²).** Starts at 0.
 ```
 
@@ -336,6 +488,24 @@ $\dfrac{1 - e^{-sT}}{s}$
 $\dfrac{sT}{s} = T$
 :::answer
 $P(s) = \dfrac{1 - e^{-sT}}{s}$, which is finite ($= T$, the area of the pulse) at $s = 0$. The $s$ underneath is cancelled by the zero of the top: **no pole**. ROC = the whole s-plane, as rule 5 said.
+:::more **A light switched on and off again:** no trace is left.
+
+**Wrong turns**
+- Pole at 0 because of the s below.
+- (1 + e^(−sT))/s.
+- ROC σ > 0.
+
+**As a series:** T − sT²/2 and so on: nothing explodes: T at s = 0 ✓. (l'Hôpital: Te^(−sT)/1 = T.)
+
+**Zeros instead of poles:** 1 − e^(−sT) = 0 at s = j2πk/T, k ≠ 0: the zeros of the sinc ✓.
+
+**With s = jω:** T e^(−jωT/2) · sin(ωT/2)/(ωT/2) ✓ Fourier pair: size and delay T/2.
+
+**Height A:** × A. **From t₁ to t₂:** (e^(−st₁) − e^(−st₂))/s ✓ the general form.
+
+**RC circuit with a pulse:** (1 − e^(−sT)) × step answer: calculate only the step, then subtract it delayed ✓: saves half of the work.
+
+**In D/A converters:** the hold element has just this transform: "zero-order hold".
 :::remember **(1 − e^(−sT))/s; at s = 0 only the area, no pole.**
 ```
 
@@ -385,6 +555,31 @@ $a = -3$
 $e^{-(-3)t} = e^{3t}$
 :::answer
 $f(t) = e^{3t}u(t)$: the pole is at $s = +3$, in the right half, so the signal **grows** (at $t = 1$ s it is already 20). ROC $\sigma > 3$.
+:::more **A bacteria culture:** each second twenty times more.
+
+**Wrong turns**
+- e^(−3t).
+- "Has no transform since it grows": with σ > 3 it has.
+- −e^(3t)u(−t): only if the ROC is σ < 3.
+
+**Growth:** e³ = 20 at 1 s; doubles each 0.23 s.
+
+**Poles and shapes**
+
+| pole | signal |
+|---|---|
+| −3 | dies quickly |
+| 0 | stays |
+| +3 | grows |
+| ±j3 | swings |
+| −1 ± j3 | dying swing |
+| 0 double | ramp |
+
+**Real systems with such a pole:** inverted stick, magnetic levitation, fighter plane: need a controller all the time ✓.
+
+**In circuits of R, L, C only:** never: energy cannot come from nothing; with amplifiers yes.
+
+**DC value by H(0):** −⅓: without meaning ✓ stability first.
 :::remember **Pole at +3 → e^(3t).**
 ```
 
@@ -404,6 +599,24 @@ false
 false
 :::answer
 (B). This is GATE 2020 Q3 in other words.
+:::more **A witness is shaken by one counterexample:** you need no proof, only a clever example.
+
+**Wrong turns**
+- (A) believed: "Laplace works for all".
+- (C): counting poles at infinity one can make it true: but the text says finite.
+- (D): "shifted" gives factors e^(−sT) that have no poles, but the exponentials do.
+
+**Your four test signals:** e^(t) for all t; a pulse; e^(−t)u(t); δ(t) ✓: with them nearly all statements of this kind can be decided.
+
+**(B) in detail:** |∫₀^T f e^(−st)dt| ≤ M · T · e^(|σ|T): always finite ✓.
+
+**What of impulses?** δ(t − 2): e^(−2s): also finite everywhere, though not "bounded".
+
+**Similar true statements**
+- ROC never contains a pole.
+- Right-sided: ROC a right half plane.
+- ROC consists of stripes parallel to the jω axis.
+- Stable ↔ ROC contains the jω axis ✓.
 :::remember **Finite length and bounded → no poles, ROC everywhere.**
 ```
 

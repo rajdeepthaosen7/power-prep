@@ -54,6 +54,20 @@ $100 + 50 = 150$ ns
 $150$ ns in the **Y channel**
 :::answer
 **Insert a 150 ns delay line in the vertical (y) channel.**
+:::more **A photographer who needs a second to lift the camera:** ask the runner to start a second later.
+
+**Wrong turns**
+- 50 ns: difference.
+- In the X channel or in the trigger way: this would make the sweep even later.
+- 100 ns: only one of the two delays.
+
+**What would one see without it?** The first 150 ns of each pulse are missing: just the rising edge, the most interesting part. A pulse of 100 ns would not appear at all.
+
+**How is it built?** A coiled cable or a chain of small L and C: about 5 ns per metre: 150 ns = 30 m of cable. In a digital scope no delay line is needed: it writes into memory all the time and shows also what came **before** the trigger ✓: a favourite comparison question.
+
+**The way through a CRO in order:** attenuator → preamplifier → (trigger is taken here) → delay line → vertical amplifier → plates. The trigger must be taken **before** the delay line, else nothing is won.
+
+**Usual value** in real scopes: 200 to 250 ns.
 :::remember **Delay line in the Y channel.**
 ```
 
@@ -79,6 +93,23 @@ $70/2 = 35$ V
 :::step rms: divide by $\sqrt2$.
 $35 \times 0.707 \approx 24.8$ V
 :::answer $\ans{24.8\ \text{V}}$
+:::more **From the crest to the valley is twice the way from the sea level.**
+
+**Wrong turns**
+- 70/√2 = 49.5: pp taken as peak.
+- 35: peak.
+- 14/2 · 5/1.11.
+- Probe ×10 forgotten, if the text names one: then 248 V.
+
+**All in one factor:** rms = pp/(2√2) = pp · 0.3536: 70 · 0.3536 = 24.75 ✓.
+
+**A meter beside it** (true rms) would show 24.75 V; an average-reading one also, since it is a sine.
+
+**With other shapes on the screen:** triangle: 35/√3 = 20.2; square 35 ✓: the screen gives only pp; the rms needs the shape.
+
+**Reading error:** ±0.1 cm of 14: 0.7%: use a scale at which the picture is large: at 20 V/cm it would be 3.5 cm: 3% error ✓ hence the 1-2-5 steps of the knob.
+
+**dc part:** the picture shifted up by 2 cm: 10 V dc: total rms √(24.75² + 100) = 26.7 V: with the switch at "ac" it disappears from the picture.
 :::remember **pp → ÷2 → ÷√2.**
 ```
 
@@ -95,6 +126,25 @@ $T = 1/50 = 20$ ms
 $50/20 = 2.5$
 :::answer $\ans{2.5\ \text{cycles}}$
 The 45° only moves the starting point.
+:::more **A window 50 ms wide:** how many carriages of 20 ms length fit into it?
+
+**Wrong turns**
+- 100π read as 100 Hz: 5 cycles.
+- 10 ms · 5.
+- 45° = ⅛ cycle added: 2.6.
+- One division only: ¼.
+
+**Second way:** 50 ms · 50 Hz = 2.5 ✓: time × frequency.
+
+**Divisions per cycle:** 4: from this one measures frequency in practice: count the divisions of one period × time/div → T → f.
+
+**Best setting to measure 50 Hz exactly:** 2 ms/div: one period = 10 divisions: whole screen ✓.
+
+**Phase between two traces:** shift in divisions/divisions per period × 360: here one division = 90°.
+
+**Where does the 45° show?** The trace starts at 3.54 V rising, if triggered at t = 0; with normal triggering at zero crossing one would not see it at all ✓.
+
+**Sweep frequency:** 1/50 ms = 20 Hz: signal/sweep = 2.5: no whole number: without trigger the picture would run.
 :::remember **Cycles = screen time/T.**
 ```
 
@@ -126,6 +176,30 @@ Vertical input frequency.
 $3\times1.5$
 :::answer
 **4.5 kHz.**
+:::more **Two dancers, one to and fro, one up and down:** count how often each touches the wall.
+
+**Wrong turns**
+- 2 kHz: ratio turned round.
+- 6 kHz.
+- Points of crossing counted instead of touches.
+
+**Why this way round?** Each touch of the **top** line is one full vertical swing: 3 touches on top, while horizontally there are 2: so vertical is faster ✓. "More touches on the horizontal line = higher vertical frequency".
+
+**If the figure is open** (a line with ends): an end at the edge counts ½.
+
+**Equal frequencies:** ellipse: angle from sin φ = (height at x = 0)/(largest height): e.g. 3 : 6 → 30° ✓ the second type of question.
+
+| φ | figure |
+|---|---|
+| 0° | line up right |
+| 45° | ellipse leaning right |
+| 90° | circle (equal size) |
+| 135° | ellipse leaning left |
+| 180° | line down right |
+
+**Slowly turning figure:** the ratio is not exact: one turn per second = 1 Hz off: an old way to set a generator exactly ✓.
+
+**Range:** useful up to about 10 : 1.
 :::remember **f_y/f_x = horizontal touches/vertical touches.**
 ```
 

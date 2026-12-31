@@ -35,6 +35,31 @@ Name each: (a) $u_t = 4u_{xx}$ (b) $u_{tt} = 9u_{xx}$ (c) $u_{xx} + u_{yy} = 0$ 
 :::idea Count the time derivatives.
 :::step (a) one $t$-derivative: heat. (b) two: wave. (c) no time, zero: Laplace. (d) no time, a source: Poisson.
 :::answer $\ans{\text{heat, wave, Laplace, Poisson}}$
+:::more **Three characters:** the heat forgets, the wave remembers, the soap film is at rest.
+
+**Wrong turns**
+- (a) wave because 4 = c².
+- (d) Laplace.
+- u_t and u_tt misread.
+
+**What do they do?**
+
+| equation | behaviour | example |
+|---|---|---|
+| heat | smooths out | iron bar, skin effect, diffusion |
+| wave | runs with speed c | line, string, light |
+| Laplace | mean value of neighbours | field between plates |
+| Poisson | with charge inside | pn junction |
+
+✓.
+
+**Speeds:** (b) c = 3; (a) diffusion constant 4: unit m²/s.
+
+**Conditions needed:** heat: one start + borders; wave: two starts (place, speed) + borders; Laplace: only borders ✓ MCQ.
+
+**Transmission line:** with R and G: telegraph equation: both u_tt and u_t: mixture.
+
+**Schrödinger** has one t-derivative but an i: waves.
 :::remember **One: heat. Two: wave. None: Laplace; with a source: Poisson.**
 ```
 
@@ -45,6 +70,22 @@ Classify (a) $u_{xx} + 4u_{xy} + 4u_{yy} = 0$ (b) $u_{xx} - u_{yy} = 0$ (c) $u_{
 :::idea The same test as for conic sections.
 :::step (a) $16 - 16 = 0$ (b) $0 + 4 = 4$ (c) $0 - 4 = -4$.
 :::answer $\ans{\text{parabolic, hyperbolic, elliptic}}$
+:::more **Parabola, hyperbola, ellipse:** old friends from school.
+
+**Wrong turns**
+- B = 2 in (a): the coefficient of u_xy is 4: whole B ✓; books that write 2B use B² − AC.
+- (b) −4.
+- Only second derivatives count; u_x, u_y do not matter ✓.
+
+**Link with example 1:** heat (A = c, others 0): 0: parabolic; wave: hyperbolic; Laplace: elliptic ✓.
+
+**Coefficients with x, y:** type changes from place to place: x u_xx + u_yy = 0: −4x: elliptic for x > 0, hyperbolic for x < 0 ✓ the usual harder version (Tricomi; flow around a wing at the speed of sound).
+
+**(a) solved:** (D_x + 2D_y)² u = 0: u = f(y − 2x) + x g(y − 2x).
+
+**(b)** f(x + y) + g(x − y) ✓: d'Alembert.
+
+**Memory:** alphabet: elliptic, parabolic, hyperbolic: −, 0, +.
 :::remember **B² − 4AC: < 0 elliptic, = 0 parabolic, > 0 hyperbolic.**
 ```
 
@@ -54,6 +95,23 @@ Does $u = e^{x}\cos y$ satisfy Laplace's equation?
 :::find $u_{xx} + u_{yy}$
 :::idea Harmonic: the bends in x and y cancel.
 :::answer $\ans{0}$, so yes, $u$ is harmonic.
+:::more **A stretched rubber sheet:** where it bends up in one direction, it bends down in the other.
+
+**Wrong turns**
+- u_yy = +e^x cos y: minus twice? cos → −sin → −cos: once ✓.
+- u_x u_y computed.
+
+**Why did we know it?** e^z = e^x cos y + i e^x sin y: real and imaginary parts of an analytic function are always harmonic ✓: complex variables.
+
+**Conjugate:** v = e^x sin y ✓.
+
+**Others:** x² − y² ✓; xy ✓; x² + y²: 4: no; ln(x² + y²) ✓ except at 0; x³ − 3xy² ✓.
+
+**Find k:** u = e^(kx) cos 3y harmonic: k² = 9: k = ±3 ✓ typical NAT.
+
+**No hills or valleys inside:** highest and lowest values stand on the border ✓: maximum principle: hence no charge can be held still by static fields (Earnshaw).
+
+**Mean value:** in the centre of a circle stands the average of the rim.
 :::remember **u_xx + u_yy = 0.**
 ```
 
@@ -81,6 +139,26 @@ Solve $u_t = u_{xx}$ for $0 < x < \pi$ with $u(0, t) = u(\pi, t) = 0$ and $u(x, 
 :::step $u = 3\sin x\,e^{-t}$.
 At $x = \pi/2$, $t = 1$: $3 \times 1 \times e^{-1}$.
 :::answer $\ans{u(\pi/2, 1) = 3/e \approx 1.10}$
+:::more **A hot middle, cold ends:** the bump sinks but keeps its shape.
+
+**Wrong turns**
+- 3e^(−π²): L = π makes nπ/L = 1 ✓; with L = 1: e^(−π²t).
+- Factor 3 forgotten.
+- sin(π/2) = 0.
+
+**Check:** u_t = −u; u_xx = −u ✓.
+
+**With start 3 sin x + 2 sin 4x:** 3 sin x e^(−t) + 2 sin 4x e^(−16t) ✓: the fine wrinkle is gone 16 times faster.
+
+**Any start:** Fourier sine series, each term with its own decay ✓.
+
+**Time constant** in real life: L²/(π²c²): a rod twice as long cools four times more slowly ✓.
+
+**Half value:** t = ln 2 = 0.69.
+
+**End t → ∞:** 0; with ends at 10° and 30°: a straight line between ✓: steady part first, then the rest as here.
+
+**Method name:** separation of variables: X(x)T(t).
 :::remember **e^(−c²(nπ/L)²t).** Short waves die first.
 ```
 
@@ -90,6 +168,26 @@ Solve $u_{tt} = 4u_{xx}$ for $0 < x < \pi$ with ends fixed, $u(x, 0) = \sin x$ a
 :::find $u(x, t)$
 :::idea A string swings in place.
 :::answer $\ans{u = \sin x\cos 2t}$
+:::more **A guitar string plucked in a sine shape and let go.**
+
+**Wrong turns**
+- cos 4t: c² = 4: c = 2 ✓.
+- e^(−4t): heat.
+- sin 2t: that belongs to a string that is struck (start speed).
+
+**Check:** u_tt = −4u; 4u_xx = −4u ✓.
+
+**As two running waves:** ½[sin(x + 2t) + sin(x − 2t)] ✓: d'Alembert: standing wave = two that meet.
+
+**Period:** π; at t = π/4 the string is flat but fastest.
+
+**With u(x, 0) = 0, u_t = sin x:** ½ sin x sin 2t ✓: divide by nc.
+
+**Overtones:** sin 3x: cos 6t: three times the pitch: all are whole multiples: therefore a string sounds musical and a drum does not ✓.
+
+**Pitch:** f = c/2L, c = √(tension/mass per metre): tighten: higher.
+
+**u(π/2, π/2)** = cos π = −1 ✓ typical number asked.
 :::remember **sin(nπx/L)·cos(cnπt/L).**
 ```
 

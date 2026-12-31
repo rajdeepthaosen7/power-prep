@@ -13642,6 +13642,22 @@ $0 - \dfrac{1}{-(s+a)} = \dfrac{1}{s+a}$
 :::answer
 $X_1(s) = \dfrac{1}{s+a}$, ROC: $\sigma > -a$. For $a = 1$: $\dfrac{1}{s+1}$ with ROC $\sigma > -1$.
 Sense check: at $s = -a$ the formula blows up (a **pole**), and the ROC stops exactly there.
+:::more **A brake on a rolling car:** e^(−st) is the brake. If the brake is stronger than the slope, the car stops and the area is finite.
+
+**Wrong turns**
+- ROC σ > a: sign: for a = 1 the pole is at −1, so σ > −1.
+- 1/(s − a).
+- ROC left away: then two different signals have the same formula: next example.
+
+**Test at one point:** a = 1, s = 1: ∫e^(−2t)dt = ½ = 1/(1 + 1) ✓.
+
+**What a growing signal does:** a = −3: e^(3t): 1/(s − 3), ROC σ > 3: Laplace can treat it, Fourier not: this is the reason for the extra σ.
+
+**When does the Fourier transform exist too?** If the axis σ = 0 lies inside the ROC: a > 0: put s = jω ✓.
+
+**Picture for all right-sided signals:** ROC lies to the right of the rightmost pole.
+
+**In circuits** a = 1/RC: pole at −1/τ: the further left, the quicker it dies.
 :::remember **1/(s + a), right side: σ > −a.**
 ```
 
@@ -13671,6 +13687,27 @@ $0$
 $-\left[\dfrac{1}{-(s+a)} - 0\right] = \dfrac{1}{s+a}$
 :::answer
 $X_2(s) = \dfrac{1}{s+a}$, ROC: $\sigma < -a$. The **same formula** as before, but a different ROC.
+:::more **A person seen from the front and from the back:** same clothes, other person.
+
+**Wrong turns**
+- −1/(s + a).
+- ROC σ > −a.
+- "The minus in front makes it negative": it is cancelled by the limits.
+
+**Why the minus in the signal?** Only so that both formulas come out equal: textbooks love this pair to show that the ROC is part of the answer ✓.
+
+**Test:** a = 1, s = −2: −∫_{−∞}^0 e^(t)dt = −1; formula 1/(−2 + 1) = −1 ✓.
+
+**Table**
+
+| signal | formula | ROC |
+|---|---|---|
+| e^(−at)u(t) | 1/(s + a) | right of −a |
+| −e^(−at)u(−t) | 1/(s + a) | left of −a |
+
+**When are you safe without ROC?** If the text says causal, or "unilateral", or t ≥ 0: always right-sided ✓ all circuit problems.
+
+**GATE question form:** "How many signals have this X(s)?" With two poles: three ROCs → three signals.
 :::remember **Without the ROC the signal is not known.**
 ```
 
@@ -13705,6 +13742,22 @@ $-1 < \sigma < 2$
 :::answer
 $X(s) = \dfrac{1}{s+1} - \dfrac{1}{s-2}$, ROC: the strip $-1 < \sigma < 2$.
 If instead the left part were $e^{-2t}u(-t)$ (ROC $\sigma < -2$), there would be no overlap with $\sigma > -1$, and the signal would have **no** Laplace transform.
+:::more **A corridor between two walls:** the right part builds the left wall at −1, the left part the right wall at 2.
+
+**Wrong turns**
+- 1/(s + 1) + 1/(s − 2): sign of the left part.
+- ROC σ > 2 or σ < −1.
+- "No transform, since e^(2t) grows": it lives only for t < 0, where it dies ✓.
+
+**One fraction:** ((s − 2) − (s + 1))/((s + 1)(s − 2)) = −3/((s + 1)(s − 2)).
+
+**Test at s = 0:** ∫₀^∞e^(−t) + ∫_{−∞}^0 e^(2t) = 1 + ½ = 1.5; formula 1 + ½ ✓: s = 0 is the plain area.
+
+**No strip:** e^(−t)u(t) + e^(−3t)u(−t): σ > −1 and σ < −3: nothing: no transform at all.
+
+**Fourier?** The jω axis lies inside the strip: yes ✓.
+
+**Even signal e^(−|t|):** strip −1 < σ < 1: 2/(1 − s²): with s = jω: 2/(1 + ω²) ✓ the known pair.
 :::remember **Two-sided → a strip.**
 ```
 
@@ -13736,6 +13789,26 @@ $\left[\dfrac{e^{-st}}{-s}\right]_0^\infty$
 $0 - \left(-\dfrac1s\right)$
 :::answer
 $\dfrac1s$, ROC: $\sigma > 0$. (The same as $e^{-at}u(t)$ with $a = 0$: a pole at the origin.)
+:::more **A switch that stays on:** its signal never dies, so the pole sits exactly on the border: at 0.
+
+**Wrong turns**
+- s.
+- 1/s + πδ: that is the Fourier version.
+- ROC all s.
+
+**In circuits:** a battery of 12 V switched on at t = 0: 12/s ✓ the first line of nearly each problem.
+
+**u(−t):** −1/s with σ < 0.
+
+**Constant 1 for all time:** no two-sided transform: σ > 0 and σ < 0.
+
+**Division by s = integration** ✓: δ → 1; step → 1/s; ramp → 1/s²: a ladder: each rung one integration.
+
+**Final value check:** s · 1/s = 1 ✓.
+
+**A charged capacitor** is drawn as a source v₀/s in series: the same step.
+
+**Units:** if f is in volts, F is in volt-seconds.
 :::remember **1/s.**
 ```
 
@@ -13754,6 +13827,25 @@ $0 - \dfrac{e^{-s\tau}}{-s}$
 :::answer
 $\dfrac{e^{-s\tau}}{s}$. The delay shows up as a factor $e^{-s\tau}$ (lesson 2 proves this for any signal).
 Do not confuse it with $e^{-s\tau}$ alone, which is the delayed **impulse** $\delta(t - \tau)$.
+:::more **The same train, one hour later:** all cars are the same, only a note "+τ" hangs on the engine.
+
+**Wrong turns**
+- 1/(s − τ).
+- e^(+sτ)/s.
+- e^(−sτ): impulse.
+- (1/s) − τ.
+
+**Test:** τ large → 0 ✓; τ = 0 → 1/s ✓.
+
+**Real part check:** τ = 1, s = 1: ∫₁^∞e^(−t) = 0.368 = e^(−1)/1 ✓.
+
+**Pulse from it:** u(t) − u(t − τ): (1 − e^(−sτ))/s ✓ next but some.
+
+**In control:** e^(−sτ) is the "dead time": a pipe, a conveyor belt, the computing time of a drive: size 1, angle −ωτ: makes loops unstable.
+
+**In Fourier:** e^(−jωτ) ✓ same.
+
+**Staircase:** steps at 0, 1, 2 with height 1: (1 + e^(−s) + e^(−2s))/s ✓ brick building: see each jump, write e^(−s·time)/s × height.
 :::remember **Delay τ → factor e^(−sτ).**
 ```
 
@@ -13777,6 +13869,28 @@ $0$
 $\dfrac1s\cdot\dfrac1s$
 :::answer
 $\dfrac{1}{s^2}$, ROC: $\sigma > 0$.
+:::more **A queue that grows by one each minute.**
+
+**Wrong turns**
+- 1/s · t.
+- 2/s².
+- s².
+
+**Second way:** ramp = integral of the step: (1/s)/s ✓ no integration by parts. Third way: −d/ds(1/s) = 1/s² ✓.
+
+**Row:** t → 1/s²; t² → 2/s³; t³ → 6/s⁴; tⁿ → n!/s^(n+1).
+
+**½ as well:** √t → √π/(2s^1.5) ✓ comes in GATE.
+
+**Slope 5:** 5/s². **From 2 s on:** e^(−2s)/s².
+
+**In control:** ramp input: "follow a moving target": type 1 needed.
+
+**In circuits:** a coil at constant voltage: i = Vt/L: I = V/(Ls²) ✓ V/s divided by sL.
+
+**Triangle and saw tooth** are built from ramps: up at 0, −2 at the top, + at the end ✓.
+
+**Double pole at 0:** signal grows like t: one more pole at 0, one more power of t.
 :::remember **1/s². In general n!/s^(n+1).**
 ```
 
@@ -13818,6 +13932,24 @@ $2s$
 $\dfrac12\cdot\dfrac{2s}{s^2 + \omega^2}$
 :::answer
 $\cos\omega t \leftrightarrow \dfrac{s}{s^2 + \omega^2}$, ROC $\sigma > 0$. Poles at $s = \pm j\omega$, on the $j\omega$ axis: a wave that neither grows nor dies, exactly as the s-plane picture said.
+:::more **A wheel seen from the side:** two arrows, one turning left, one right; together they move only up and down.
+
+**Wrong turns**
+- ω/(s² + ω²): sine.
+- s/(s² − ω²): that is cosh.
+- s² + ω put with 50: ω = 314.
+
+**Test by start value:** s · s/(s² + ω²) → 1 = cos 0 ✓. For the sine: sω/(s² + ω²) → 0 ✓. So one never needs to be unsure.
+
+**With amplitude and angle:** cos(ωt + φ) = cos ωt cos φ − sin ωt sin φ: (s cos φ − ω sin φ)/(s² + ω²) ✓: cos(t + 60°): (0.5s − 0.866)/(s² + 1).
+
+**cos²:** ½ + ½cos 2ωt: 1/(2s) + s/(2(s² + 4ω²)).
+
+**At s = 0:** 0: mean value of a cosine ✓.
+
+**With damping:** (s + a)/((s + a)² + ω²).
+
+**An L-C circuit** with a charged capacitor gives just this voltage.
 :::remember **s/(s² + ω²).** Starts at 1.
 ```
 
@@ -13835,6 +13967,26 @@ $2j\omega$
 $\dfrac{1}{2j}\cdot\dfrac{2j\omega}{s^2 + \omega^2}$
 :::answer
 $\sin\omega t \leftrightarrow \dfrac{\omega}{s^2 + \omega^2}$. Memory check: the sine starts at 0 and the cosine at 1; the cosine''s transform has $s$ on top.
+:::more **A swing pushed from its resting place:** starts at 0 with full speed.
+
+**Wrong turns**
+- s on top.
+- 1/(s² + ω²): the ω forgotten: that is (1/ω) sin ωt ✓ often needed in inverse problems.
+- ω².
+
+**Start slope:** s²F → ω ✓ = derivative of sin ωt at 0.
+
+**From cosine:** integral: ω · (1/s) · s/(s² + ω²) ✓.
+
+**sin 2t with 3 in front:** 6/(s² + 4).
+
+**Inverse training:** 5/(s² + 9) = (5/3) · 3/(s² + 9) → 1.667 sin 3t ✓ always first make ω on top.
+
+**sinh:** ω/(s² − ω²): poles ±ω: grows.
+
+**Half sine pulse** (0 to π/ω): sine + sine delayed by π/ω: ω(1 + e^(−πs/ω))/(s² + ω²) ✓: rectifier.
+
+**The poles lie on the axis:** no final value ✓ lesson 4.
 :::remember **ω/(s² + ω²).** Starts at 0.
 ```
 
@@ -13862,6 +14014,24 @@ $\dfrac{1 - e^{-sT}}{s}$
 $\dfrac{sT}{s} = T$
 :::answer
 $P(s) = \dfrac{1 - e^{-sT}}{s}$, which is finite ($= T$, the area of the pulse) at $s = 0$. The $s$ underneath is cancelled by the zero of the top: **no pole**. ROC = the whole s-plane, as rule 5 said.
+:::more **A light switched on and off again:** no trace is left.
+
+**Wrong turns**
+- Pole at 0 because of the s below.
+- (1 + e^(−sT))/s.
+- ROC σ > 0.
+
+**As a series:** T − sT²/2 and so on: nothing explodes: T at s = 0 ✓. (l''Hôpital: Te^(−sT)/1 = T.)
+
+**Zeros instead of poles:** 1 − e^(−sT) = 0 at s = j2πk/T, k ≠ 0: the zeros of the sinc ✓.
+
+**With s = jω:** T e^(−jωT/2) · sin(ωT/2)/(ωT/2) ✓ Fourier pair: size and delay T/2.
+
+**Height A:** × A. **From t₁ to t₂:** (e^(−st₁) − e^(−st₂))/s ✓ the general form.
+
+**RC circuit with a pulse:** (1 − e^(−sT)) × step answer: calculate only the step, then subtract it delayed ✓: saves half of the work.
+
+**In D/A converters:** the hold element has just this transform: "zero-order hold".
 :::remember **(1 − e^(−sT))/s; at s = 0 only the area, no pole.**
 ```
 
@@ -13911,6 +14081,31 @@ $a = -3$
 $e^{-(-3)t} = e^{3t}$
 :::answer
 $f(t) = e^{3t}u(t)$: the pole is at $s = +3$, in the right half, so the signal **grows** (at $t = 1$ s it is already 20). ROC $\sigma > 3$.
+:::more **A bacteria culture:** each second twenty times more.
+
+**Wrong turns**
+- e^(−3t).
+- "Has no transform since it grows": with σ > 3 it has.
+- −e^(3t)u(−t): only if the ROC is σ < 3.
+
+**Growth:** e³ = 20 at 1 s; doubles each 0.23 s.
+
+**Poles and shapes**
+
+| pole | signal |
+|---|---|
+| −3 | dies quickly |
+| 0 | stays |
+| +3 | grows |
+| ±j3 | swings |
+| −1 ± j3 | dying swing |
+| 0 double | ramp |
+
+**Real systems with such a pole:** inverted stick, magnetic levitation, fighter plane: need a controller all the time ✓.
+
+**In circuits of R, L, C only:** never: energy cannot come from nothing; with amplifiers yes.
+
+**DC value by H(0):** −⅓: without meaning ✓ stability first.
 :::remember **Pole at +3 → e^(3t).**
 ```
 
@@ -13930,6 +14125,24 @@ false
 false
 :::answer
 (B). This is GATE 2020 Q3 in other words.
+:::more **A witness is shaken by one counterexample:** you need no proof, only a clever example.
+
+**Wrong turns**
+- (A) believed: "Laplace works for all".
+- (C): counting poles at infinity one can make it true: but the text says finite.
+- (D): "shifted" gives factors e^(−sT) that have no poles, but the exponentials do.
+
+**Your four test signals:** e^(t) for all t; a pulse; e^(−t)u(t); δ(t) ✓: with them nearly all statements of this kind can be decided.
+
+**(B) in detail:** |∫₀^T f e^(−st)dt| ≤ M · T · e^(|σ|T): always finite ✓.
+
+**What of impulses?** δ(t − 2): e^(−2s): also finite everywhere, though not "bounded".
+
+**Similar true statements**
+- ROC never contains a pole.
+- Right-sided: ROC a right half plane.
+- ROC consists of stripes parallel to the jω axis.
+- Stable ↔ ROC contains the jω axis ✓.
 :::remember **Finite length and bounded → no poles, ROC everywhere.**
 ```
 
@@ -14224,6 +14437,22 @@ $-\dfrac{2}{s+4}$
 $\dfrac{10}{s^2+4}$
 :::answer
 $F(s) = \dfrac3s - \dfrac{2}{s+4} + \dfrac{10}{s^2+4}$.
+:::more **A shopping bill:** each item by itself, then the sum.
+
+**Wrong turns**
+- 5 · 2/(s² + 4) = 10 ✓, but 5/(s² + 4) is written often.
+- 3 → 3: a constant is a step here, not an impulse.
+- −2/(s − 4).
+
+**Check by the start:** f(0) = 3 − 2 + 0 = 1; sF at ∞: 3 − 2 + 0 = 1 ✓: ten seconds and all signs are tested.
+
+**End:** no final value because of the sine.
+
+**Poles:** 0, −4, ±j2: read back: steady part, dying part, swing ✓.
+
+**What is not linear?** Products: L{f · g} is not F · G. So sin 2t cos 2t first becomes ½ sin 4t: 2/(s² + 16) ✓.
+
+**Typical one-mark question:** "L{(1 + e^(−t))²}" = 1 + 2e^(−t) + e^(−2t): 1/s + 2/(s + 1) + 1/(s + 2) ✓ multiply out first.
 :::remember **Linearity: factors just go along.**
 ```
 
@@ -14255,6 +14484,22 @@ $\dfrac{1}{s^2}$
 $\dfrac{e^{-2s}}{s^2}$
 :::answer
 $\dfrac{e^{-2s}}{s^2}$.
+:::more **The whole hill moved two metres:** its shape is the same.
+
+**Wrong turns**
+- e^(−2s)/s² for t · u(t − 2): next example.
+- 1/(s − 2)².
+- (1/s²) − 2/s: that is t − 2 from t = 0 on: starts at −2.
+
+**Look at the letters:** the same (t − 2) in the function and in the step ✓: only then the simple rule.
+
+**Test at s = 1:** ∫₂^∞(t − 2)e^(−t)dt = e^(−2) ✓.
+
+**More of this kind:** sin(3(t − 1))u(t − 1): 3e^(−s)/(s² + 9); e^(−(t−4))u(t − 4): e^(−4s)/(s + 1) ✓.
+
+**In a circuit:** the ramp generator starts 2 s late: the whole answer is the old one, 2 s later: time invariance ✓.
+
+**Units:** s · T must be a pure number.
 :::remember **f(t − T)u(t − T) → e^(−sT)F(s).**
 ```
 
@@ -14274,6 +14519,20 @@ $\dfrac{2e^{-2s}}{s}$
 $\dfrac{e^{-2s}(1 + 2s)}{s^2}$
 :::answer
 $G(s) = \dfrac{e^{-2s}(1 + 2s)}{s^2}$. Sense check: the extra $\dfrac{2e^{-2s}}{s}$ is exactly the jump of 2 at $t = 2$ that the picture shows.
+:::more **A cake cut at 2:** the left part is thrown away, the rest stays in its place.
+
+**Wrong turns**
+- e^(−2s)/s²: the hill moved: would start at 0, not at 2.
+- 2e^(−2s)/s² .
+- (1/s²) · e^(−2s) · t.
+
+**General recipe:** g(t)u(t − T): write G as L{g(t + T)} · e^(−sT) ✓: here g(t + 2) = t + 2 → 1/s² + 2/s. No thinking about pictures needed.
+
+**More examples:** t²u(t − 1): (t + 1)² = t² + 2t + 1: e^(−s)(2/s³ + 2/s² + 1/s) ✓. sin t · u(t − π): sin(t + π) = −sin t: −e^(−πs)/(s² + 1) ✓. e^(−t)u(t − 3): e^(−3) · e^(−3s)/(s + 1) ✓.
+
+**Test at s = 1:** ∫₂^∞ te^(−t)dt = 3e^(−2) = 0.406; formula e^(−2)(3)/1 ✓.
+
+**In exams** four options: each belongs to one slip: do the test with s = 1: safest.
 :::remember **t = (t − 2) + 2.**
 ```
 
@@ -14301,6 +14560,26 @@ $\dfrac{5}{s^2 + 25}$
 $\dfrac{5}{(s-2)^2 + 25}$
 :::answer
 $\dfrac{5}{(s-2)^2 + 25}$. Poles at $2 \pm j5$, in the right half: a growing wave. (Watch the sign: $e^{+2t}$ → $s - 2$.)
+:::more **A microphone that howls:** louder and louder.
+
+**Wrong turns**
+- (s + 2)² + 25.
+- 5/(s² + 25 − 2).
+- s − 2 only in one place, if s stands also on top (for cos).
+
+**With cosine:** (s − 2)/((s − 2)² + 25) ✓ both places.
+
+**Written out:** 5/(s² − 4s + 29): from this form back: square: (s − 2)² + 25 ✓.
+
+**Sign rule in words:** multiply by e^(−at): **plus** a: poles move left by a: dies; by e^(+2t): poles move right.
+
+**Doubling time:** 0.35 s; in one period (1.26 s) grows 12 times.
+
+**Unstable by a glance:** the coefficient −4: Routh ✓.
+
+**In control:** ζ negative: −2/√29 = −0.37.
+
+**Fourier transform:** does not exist.
 :::remember **e^(+2t): s → s − 2.**
 ```
 
@@ -14316,6 +14595,27 @@ $\dfrac{2!}{s^3} = \dfrac{2}{s^3}$
 $\dfrac{2}{(s+3)^3}$
 :::answer
 $\dfrac{2}{(s+3)^3}$: a triple pole at $-3$.
+:::more **A splash in honey:** rises, hesitates, dies.
+
+**Wrong turns**
+- 2/(s³ + 3).
+- 1/(s + 3)³: factorial.
+- 2/(s + 3)².
+- 2/(s − 3)³.
+
+**Check by area:** F(0) = 2/27 = ∫t²e^(−3t)dt ✓.
+
+**Peak:** t = 2/3 s: value 0.444 · e^(−2) = 0.060.
+
+**Start:** order gap 3: f(0) = 0, f′(0) = 0, f″(0) = 2 ✓: lim s³F.
+
+**Three equal RC stages** (buffered): 1/(s + 3)³ → ½t²e^(−3t) ✓.
+
+**In probability:** waiting time for the third event (Erlang).
+
+**Rule of two steps** (first the power, then the shift) works for all: t sin 2t · e^(−t): first 4s/(s² + 4)², then s + 1 ✓.
+
+**Triple pole:** in partial fractions three terms are needed.
 :::remember **tⁿ → n!/s^(n+1), then s → s + a.**
 ```
 
@@ -14343,6 +14643,26 @@ $\dfrac12\cdot\dfrac{1}{s/2 + 1}$
 $\dfrac12\cdot\dfrac{2}{s + 2}$
 :::answer
 $\dfrac{1}{s+2}$, which agrees with the table ✓.
+:::more **A film run at double speed.**
+
+**Wrong turns**
+- 2/(2s + 1): 1/(s + ½): slow motion instead.
+- ½ forgotten: 2/(s + 2).
+- 1/(2(s + 1)).
+
+**Area:** ∫e^(−2t) = ½ ✓ = F(0).
+
+**Start value stays:** 1 ✓: s/(s + 2) → 1: speed does not change the height.
+
+**Meaning for poles:** all distances from the origin × a: faster signals have poles further out.
+
+**With a circuit:** all C halved (R same): twice as quick: "frequency scaling": filter tables are made for 1 rad/s and then scaled ✓.
+
+**sin 2t from sin t:** ½ · 1/(s²/4 + 1) = 2/(s² + 4) ✓.
+
+**Combined with delay:** f(2t − 6) = f(2(t − 3)): ½F(s/2)e^(−3s) ✓: 3, not 6.
+
+**Negative a:** only two-sided.
 :::remember **(1/a)F(s/a).**
 ```
 
@@ -14385,6 +14705,20 @@ $s\cdot\dfrac{\omega}{s^2+\omega^2} - 0$
 $\dfrac{s}{s^2+\omega^2}$
 :::answer
 $\cos\omega t \leftrightarrow \dfrac{s}{s^2+\omega^2}$, the same as lesson 1 ✓.
+:::more **Speed from position:** derivative costs one multiplication.
+
+**Wrong turns**
+- −f(0) forgotten: harmless here, not in the next step.
+- Sine from cosine: derivative −ω sin: s · s/(s² + ω²) − 1 = −ω²/(s² + ω²) ✓: here the f(0) = 1 is needed.
+- Divided by ω twice.
+
+**Second derivative:** s²F − sf(0) − f′(0) ✓: differential equations.
+
+**Test for sine:** f″ = −ω²f: s²F − ω = −ω²F → F = ω/(s² + ω²) ✓: so the pair can be derived without any integral at all: from its own differential equation: elegant.
+
+**In circuits:** v_L = L di/dt: V = sLI − Li₀; i_C = C dv/dt: I = sCV − Cv₀ ✓ the starting energy comes in just by this term.
+
+**0⁻ or 0⁺?** Take 0⁻: then jumps give impulses by themselves.
 :::remember **f′ → sF − f(0).**
 ```
 
@@ -14402,6 +14736,20 @@ $sF(s) - 0$
 $s\cdot s^{-3/2}$
 :::answer
 $s^{-1/2}$. (GATE 2015.) Trap: differentiating $F$ with respect to $s$ is a different property (number 7).
+:::more **Look for a relative** before you try to break a door open.
+
+**Wrong turns**
+- −dF/ds = 1.5s^(−5/2): rule for t · f.
+- s^(−5/2): divided.
+- √π worked out: not necessary.
+
+**Known by heart for GATE:** 1/√(πt) ↔ 1/√s; 2√(t/π) ↔ s^(−3/2) ✓.
+
+**General:** t^p ↔ Γ(p + 1)/s^(p+1): p = −½: Γ(½) = √π: √π/√s, divided by √π ✓ second way.
+
+**Where does 1/√s live?** Heat flowing into the ground, skin effect, a cable of R and C only: "half-order" systems: voltage at a long RC cable.
+
+**Exam sense:** the given pair is always a hint: first find how the asked function is related: derivative, integral, × t, shift, scaling: five candidates: test which fits ✓.
 :::remember **Then only multiply by s.**
 ```
 
@@ -14429,6 +14777,24 @@ $G(s) = \dfrac{1}{s(s+1)}$
 $1 - e^{-t}$
 :::answer
 $\dfrac{1}{s(s+1)} \leftrightarrow 1 - e^{-t}$. The same chain explains the table: step $\dfrac1s$ → ramp $\dfrac{1}{s^2}$ → $\dfrac{t^2}{2}$ is $\dfrac{1}{s^3}$, each one the area under the one before.
+:::more **A tank with an ever thinner inflow:** fills toward a limit.
+
+**Wrong turns**
+- 1/(s + 1)²: product with itself.
+- s/(s + 1).
+- g = −e^(−t).
+
+**Limit:** 1 = F(0) ✓: the whole area = value of F at 0: always.
+
+**Partial fractions:** 1/s − 1/(s + 1) ✓ second way.
+
+**Circuit:** charge of a capacitor = integral of the current: V = I/(sC) ✓.
+
+**Step answer = integral of the impulse answer** ✓ the same statement in system words: H/s.
+
+**Area twice:** 1/(s²(s + 1)): t − 1 + e^(−t) ✓ next lesson.
+
+**For signals with mean:** ∫ of a sine: 1/(s(s² + 1)) → 1 − cos t: always positive: the inrush flux of a transformer switched on at zero crossing ✓ a lovely link: doubled flux.
 :::remember **∫f → F/s.**
 ```
 
@@ -14458,6 +14824,22 @@ $-\left[-(s^2+s+1)^{-2}(2s+1)\right]$
 $\dfrac{2s+1}{(s^2+s+1)^2}$
 :::answer
 $\dfrac{2s+1}{(s^2+s+1)^2}$. (GATE 2012; forgetting the minus sign gives the wrong option with $-(2s+1)$.)
+:::more **The slope of a hill in the s-world is a factor t in ours.**
+
+**Wrong turns**
+- −(2s + 1) on top: a planted option.
+- Only F squared, without 2s + 1.
+- Minus twice: +.
+
+**Check at s = 0:** ∫tf dt = 1; formula 1/1 ✓. Is it sensible? For small s, F ≈ 1 − s: area 1, first moment 1 ✓.
+
+**Used backward:** 2s/(s² + 1)² → t sin t ✓; ln((s + 3)/(s + 1)): derivative is simple: −d/ds: 1/(s + 1) − 1/(s + 3) → tf = e^(−t) − e^(−3t): f = (e^(−t) − e^(−3t))/t ✓ the way to handle logs.
+
+**t²f:** +d²F/ds².
+
+**Division by t:** ∫ₛ^∞F du.
+
+**Center of gravity in time:** −F′(0)/F(0) = 1 s: "mean delay" of a system: Elmore delay in chips ✓.
 :::remember **tf → −dF/ds.**
 ```
 
@@ -14475,6 +14857,24 @@ $-\dfrac{2\omega s}{(s^2+\omega^2)^2}$
 $\dfrac{2\omega s}{(s^2+\omega^2)^2}$
 :::answer
 $t\sin\omega t \leftrightarrow \dfrac{2\omega s}{(s^2+\omega^2)^2}$: a **double** pair of poles on the $j\omega$ axis gives a wave whose size grows like $t$ (resonance).
+:::more **A child on a swing, pushed at each return:** higher and higher.
+
+**Wrong turns**
+- −2ωs.
+- 2ω/(s² + ω²)²: s lost.
+- One pole pair only.
+
+**Its brother:** t cos ωt ↔ (s² − ω²)/(s² + ω²)² ✓.
+
+**And the clean one:** 2ω³/(s² + ω²)² ↔ sin ωt − ωt cos ωt ✓ used in inverse problems.
+
+**When does it occur?** An L-C circuit fed exactly at its own frequency: output amplitude ~ t: until something breaks or R limits it: V = E·ω₀t/2.
+
+**Double pole on the axis = unstable** though each single pole there is only "marginal" ✓ an important MCQ.
+
+**Test:** small t: tωt = ωt²: → 2ω/s³ ✓ for large s.
+
+**In mechanics:** soldiers do not march in step over a bridge.
 :::remember **2ωs/(s² + ω²)²: double poles, grows.**
 ```
 
@@ -14524,6 +14924,26 @@ $e^{-2t}\left(e^{t} - 1\right)$
 $e^{-t} - e^{-2t}$
 :::answer
 $y(t) = (e^{-t} - e^{-2t})u(t)$ both ways ✓. The $s$ route needed no integral at all.
+:::more **Two filters in a row:** hard with sliding pictures, easy with fractions.
+
+**Wrong turns**
+- e^(−3t): exponents added.
+- (e^(−t) · e^(−2t)).
+- e^(−2t) − e^(−t): negative.
+
+**General:** (e^(−at) − e^(−bt))/(b − a) ✓ worth keeping; a = b: te^(−at).
+
+**Peak:** t = ln 2 = 0.693: value 0.25 ✓.
+
+**Area:** ½ = 1 · ½: product of the areas ✓ quick test: Y(0) = X(0)H(0).
+
+**Start:** 0 with slope 1.
+
+**When is the time way better?** With short pulses and pictures; with exponentials and sines always s.
+
+**Same thing as** an RC with τ = ½ fed by a dying source with τ = 1; or drug level in the blood (absorbed and removed).
+
+**Order does not matter:** x * h = h * x ✓.
 :::remember **x * h → X·H.**
 ```
 
@@ -14559,6 +14979,24 @@ $F = \dfrac{1 - e^{-s}}{s(1 - e^{-s})(1 + e^{-s})}$
 $\dfrac{1}{s(1 + e^{-s})}$
 :::answer
 $F(s) = \dfrac{1}{s\,(1 + e^{-s})}$.
+:::more **A lighthouse:** know one turn and you know the night.
+
+**Wrong turns**
+- 1 − e^(−s) below: period 1.
+- F₁ alone.
+- F₁ · (1 − e^(−2s)).
+
+**Why?** Each repeat brings one more factor e^(−2s): 1 + e^(−2s) + e^(−4s) and so on: a geometric series with the sum 1/(1 − e^(−2s)) ✓.
+
+**Test at small s:** 1/(2s): mean value ½ as a step ✓.
+
+**Square wave ±1:** 2 × this − 1/s = (1/s)(1 − e^(−s))/(1 + e^(−s)) = (1/s) tanh(s/2) ✓ standard result.
+
+**Full-wave rectified sine:** (ω/(s² + ω²)) coth(πs/2ω).
+
+**Poles:** at 0 and at ±jπ, ±j3π: exactly the odd harmonics ✓ Fourier series hidden in it.
+
+**In a circuit:** L-R load of a square wave: one can also match the ends of a period: quicker for the steady state; Laplace gives the start-up too.
 :::remember **F₁/(1 − e^(−sT)).**
 ```
 
@@ -14915,6 +15353,20 @@ $-1$
 $\delta(t) + 2e^{-t} - e^{-2t}$
 :::answer
 $f(t) = \delta(t) + (2e^{-t} - e^{-2t})u(t)$. Equal degrees always mean an impulse at $t = 0$.
+:::more **Seven slices for three children:** two each, and one slice is left to be cut.
+
+**Wrong turns**
+- Cover-up at once: 2e^(−t) − e^(−2t) without δ.
+- Division wrong: rest s + 3: 5 − 2 = 3, 4 − 3 = 1 ✓.
+- δ taken as 1.
+
+**Test at s = 0:** F(0) = 2.5; 1 + 2 − ½ = 2.5 ✓. This test at one easy value finds nearly every slip.
+
+**In circuits:** equal degrees = at high frequency something passes directly: resistor path; δ in the current when a capacitor is hung on an ideal source.
+
+**If the top is of higher degree:** a derivative of δ appears.
+
+**Shortcut:** for equal degrees the cover-up values are right also with the **original** top: at −1: (1 − 4 + 5)/1 = 2 ✓: so only add the leading ratio as δ ✓ saves the division.
 :::remember **Equal degrees → a δ(t).**
 ```
 
@@ -14956,6 +15408,26 @@ $\dfrac{1}{s+1} - \dfrac{1}{s+3}$
 $e^{-t} - e^{-3t}$
 :::answer
 $f(t) = e^{-t} - e^{-3t}$ for $t \ge 0$. Check: $f(0) = 1 - 1 = 0$ ✓ (the denominator is 2 degrees above the numerator, and lesson 4 shows such signals start at 0).
+:::more **Two instruments in one tone:** cover one ear, then the other.
+
+**Wrong turns**
+- Both +1.
+- 2(e^(−t) − e^(−3t)).
+- Put in s = +1.
+
+**Rule for top = number:** the two values are ± k/(p₂ − p₁) = 2/2 ✓.
+
+**Start slope:** s²F → 2 ✓ = −1 + 3.
+
+**Peak:** ln 3/2 = 0.55 s: 0.385.
+
+**Area:** F(0) = ⅔ = 1 − ⅓ ✓.
+
+**Which pole rules later?** −1: the slower: after 1.5 s the other is only 2% ✓ "dominant".
+
+**With s on top:** 2s/((s + 1)(s + 3)): −1, +3: −e^(−t) + 3e^(−3t): starts at 2 ✓.
+
+**Overdamped RLC current** has just this form.
 :::remember **Cover-up: hide (s + p), put s = −p in the rest.**
 ```
 
@@ -14973,6 +15445,24 @@ $B = \dfrac{1}{-1} = -1$
 $\dfrac1s - \dfrac{1}{s+1}$
 :::answer
 $f(t) = 1 - e^{-t}$: it starts at 0 and rises to 1. (The same pair we met as "the area under $e^{-t}$" in lesson 2.)
+:::more **The seat at the origin is for the guest who stays.**
+
+**Wrong turns**
+- 1 + e^(−t).
+- u(t) forgotten.
+- Pole at 0 overlooked.
+
+**Everyday name:** charging capacitor: 63% at 1 s ✓.
+
+**General:** 1/(s(s + a)) → (1 − e^(−at))/a: with a = 5: 0.2(1 − e^(−5t)) ✓ the most used pair of all circuit problems: V/(s(sL + R)) → (V/R)(1 − e^(−Rt/L)).
+
+**Ends:** f(0) = 0 (gap 2), f(∞) = 1 ✓.
+
+**With initial value:** next lesson''s charged system.
+
+**With 1/(s(s + 1)²):** 1 − e^(−t) − te^(−t): critically damped step.
+
+**Recognise backwards:** any curve that rises to a steady value has a pole at 0.
 :::remember **1/s(s + 1) → 1 − e^(−t).**
 ```
 
@@ -14992,6 +15482,22 @@ $C = 1.5$
 $2.5 - 4e^{-t} + 1.5e^{-2t}$
 :::answer
 $f(t) = 2.5 - 4e^{-t} + 1.5e^{-2t}$. Check: $f(0) = 2.5 - 4 + 1.5 = 0$ ✓; as $t \to \infty$, $f \to 2.5$, which is $A$, the term from the pole at the origin.
+:::more **Three witnesses,** each questioned alone.
+
+**Wrong turns**
+- B sign: (−1) · (1): −4 ✓ often +4.
+- C: (−2)(−1) = 2: 3/2.
+- s + 5 forgotten at the later poles.
+
+**Third check, slope:** s²F → 1 ✓: 4 − 3 = 1.
+
+**Sum of residues** = 0 when the gap is ≥ 2 ✓: 2.5 − 4 + 1.5: so C could be found without calculation: third = −(sum of the others). Saves time.
+
+**Overshoot?** f′ = 4e^(−t) − 3e^(−2t) = 0 → e^(−t) = 4/3: never: rises steadily ✓.
+
+**Time to near the end:** the slow term 4e^(−t): 5% of 2.5 at t = 3.5 s.
+
+**As a system:** step answer of (s + 5)/((s + 1)(s + 2)): dc gain 2.5 ✓.
 :::remember **Check with f(0) and f(∞).**
 ```
 
@@ -15027,6 +15533,24 @@ $\dfrac{1}{s+1} + \dfrac{2}{(s+1)^2}$
 $e^{-t} + 2te^{-t}$
 :::answer
 $h(t) = (1 + 2t)e^{-t}$. Check: $h(0) = 1$ = ratio of the leading coefficients ✓ (lesson 4). (GATE 2019; taking the "3" straight from the numerator gives the wrong option $3te^{-t} + e^{-t}$.)
+:::more **Two friends always arriving together:** one of them brings a t.
+
+**Wrong turns**
+- 3te^(−t): the "3".
+- (1 + 3t)e^(−t).
+- Cover-up for both: gives only the te^(−t) part: 2 ✓; the other is the derivative of the top: 1.
+
+**General for a double pole:** F = N/(s + a)²: [N(−a) t + N′(−a)] e^(−at) ✓: N = s + 3: N(−1) = 2, N′ = 1 ✓ a neat formula.
+
+**Peak:** f′ = (1 − 2t)e^(−t): t = ½: 2 · 0.607 = 1.21: rises first from 1.
+
+**Area:** F(0) = 3 = 1 + 2 ✓.
+
+**Critical damping:** no crossing of zero for t > 0 ✓.
+
+**If the top were s − 1:** (s + 1) − 2: (1 − 2t)e^(−t): crosses at ½.
+
+**In RLC:** R = 2√(L/C).
 :::remember **1/(s + a)² → te^(−at).**
 ```
 
@@ -15063,6 +15587,24 @@ $-\dfrac1s + \dfrac{1}{s^2} + \dfrac{1}{s+1}$
 $-1 + t + e^{-t}$
 :::answer
 $f(t) = t - 1 + e^{-t}$. Check: $f(0) = 0 - 1 + 1 = 0$ ✓. For large $t$ the $e^{-t}$ dies and $f$ runs parallel to the ramp $t$, one unit below it.
+:::more **A stubborn guest who takes two seats:** one for the ramp, one for the step.
+
+**Wrong turns**
+- A = +1.
+- A by cover-up of s only: ∞.
+- Only two fractions.
+
+**Without a derivative:** large s: sF → 0 = A + C → A = −1 ✓: sum of residues zero: much quicker.
+
+**Picture:** a system 1/(s + 1) with a ramp: follows one second behind ✓: the steady lag is τ.
+
+**Small t:** t²/2 ✓.
+
+**General:** 1/(s²(s + a)): t/a − 1/a² + e^(−at)/a².
+
+**Second way, integration:** ∫(1 − e^(−t)) = t + e^(−t) − 1 ✓ from the pole-at-origin example.
+
+**A thermometer with τ = 10 s** in a bath that warms 0.1 °C per second shows always 1 °C too little ✓ practical.
 :::remember **A, B, C: cover s² for B, derivative for A.**
 ```
 
@@ -15094,6 +15636,28 @@ $e^{-t}\cos2t$
 $e^{-t}\sin2t$
 :::answer
 $f(t) = e^{-t}(\cos2t + \sin2t)$. Check: $f(0) = 1$ ✓ (leading coefficients 1/1).
+:::more **A bell in air:** swings and dies.
+
+**Wrong turns**
+- (s + 1)² + 5: subtract 1.
+- e^(−t)(cos 2t + 2 sin 2t): the 2 on top is the ω itself.
+- cos √5 t.
+
+**Recipe:** (1) half of the middle: a; (2) rest: ω²; (3) top: write with s + a; (4) rest ÷ ω: factor of the sine ✓.
+
+**With s + 7:** (s + 1) + 6: cos + 3 sin.
+
+**One wave:** √2 cos(2t − 45°) ✓ next example.
+
+**Slope at 0:** −1 + 2 = 1 ✓.
+
+**Area:** F(0) = 0.6.
+
+**Control names:** ω_n = √5 = 2.24, ζ = 0.447.
+
+**When both poles are real** (c < a²): no square, but factors: s² + 2s + ¾.
+
+**Always test the discriminant first** ✓: 4 − 20 < 0.
 :::remember **(s + a)² + ω².**
 ```
 
@@ -15131,6 +15695,24 @@ $\angle K = -45^\circ$
 $1.414 = \sqrt2$
 :::answer
 $f(t) = \sqrt2\,e^{-t}\cos(2t - 45^\circ)$. Check: $\cos(2t - 45^\circ) = 0.707\cos2t + 0.707\sin2t$, and $\sqrt2\times0.707 = 1$, so this is $e^{-t}(\cos2t + \sin2t)$ ✓. This form also shows the envelope $\pm\sqrt2e^{-t}$ in the picture.
+:::more **The same mountain by the other path:** steeper, but you arrive with size and angle in the hand.
+
+**Wrong turns**
+- K for the lower pole and +45°.
+- Factor 2 forgotten.
+- 1/j = j.
+
+**Check:** √2 cos(−45°) = 1 ✓ = f(0).
+
+**When which way?** cos and sin wanted: square; amplitude and angle wanted, or more poles besides: cover-up ✓.
+
+**The conjugate pair** gives always 2|K|e^(−at) cos(ωt + ∠K): K at the **upper** pole.
+
+**In the s-plane:** K = product of arrows from zeros / from poles: arrow from −3 to −1 + j2: 2.83∠45°; from the lower pole: 4∠90°: 0.707∠−45° ✓ graphical residue.
+
+**First peak and so on** are easy in this form.
+
+**For phasor friends:** K is half a phasor.
 :::remember **2|K|e^(−at)cos(ωt + ∠K).**
 ```
 
@@ -15152,6 +15734,22 @@ $-\dfrac{s}{4(s^2+4)}$
 $-\dfrac14\cos2t$
 :::answer
 $f(t) = \dfrac14(1 - \cos2t)$: it swings between 0 and 0.5 for ever. (Lesson 4 uses this signal as a final-value trap.)
+:::more **A tank filled by a pulsing pump that always pumps in:** level up and down, but never below zero.
+
+**Wrong turns**
+- ¼ + ¼cos 2t.
+- ½ sin 2t.
+- Final value ¼.
+
+**Second way, integration:** ½ sin 2t → ∫ = ¼(1 − cos 2t) ✓ shortest.
+
+**= ½ sin² t** ✓ another form of the same: options may use it.
+
+**Physical:** L-C circuit switched to a dc source: capacitor voltage V(1 − cos ω₀t): goes to **double**: 2V: the base of flyback, voltage-doubling, and switching surges ✓.
+
+**With a bit of damping:** settles at ¼: then the formula would be true.
+
+**Check at t = π/2:** ½ ✓.
 :::remember **¼(1 − cos 2t).**
 ```
 
@@ -15173,6 +15771,22 @@ $e^{-t}u(t)$
 $e^{-(t-2)}u(t-2)$
 :::answer
 $f(t) = e^{-(t-2)}u(t-2)$.
+:::more **A letter posted two days later:** same text.
+
+**Wrong turns**
+- e^(−t)u(t − 2): chopped: × e²: bigger needed.
+- e^(−t)e^(−2).
+- e^(−(t+2)).
+
+**Values:** at t = 2: 1; at 3: 0.368 ✓; before 2: 0.
+
+**Relation of both:** e^(−t)u(t − 2) = e^(−2) · e^(−(t−2))u(t − 2) ↔ e^(−2)e^(−2s)/(s + 1) ✓: so a constant e^(−2) in front is the hint.
+
+**Several delays:** (1 + 2e^(−s) + e^(−3s))/(s + 1): each piece alone, then add: three terms.
+
+**Delay below** (1/(1 − e^(−2s))): repeats: periodic.
+
+**Exam trap:** the option with u(t) in place of u(t − 2): looks nearly the same.
 :::remember **t → t − 2 everywhere, also in u.**
 ```
 
@@ -15192,6 +15806,22 @@ $f = t$
 $f = 1$
 :::answer
 $f(t)$ rises as a ramp to 1 at $t = 1$ and then stays flat at 1. (It is the area under a pulse of width 1.)
+:::more **A lift that goes up for one second and then stops.**
+
+**Wrong turns**
+- Falls again: that needs −2.
+- Stays at 0 after 1.
+- t − 1 taken for t > 1: only the second part.
+
+**As an integral:** pulse/s ✓: height = area of the pulse 1.
+
+**Real life:** a "soft start": drives raise the frequency by a ramp and then hold: just this.
+
+**Slope 5 up to 10:** 5(1 − e^(−2s))/s².
+
+**Corner at t = 1:** its second derivative is −δ(t − 1): s²F = 1 − e^(−s) ✓: count the kinks: each kink of slope change k at time T gives k e^(−sT)/s² ✓ the quickest method for all pictures of straight lines.
+
+**Final value:** s · (s)/s² → 1 ✓ (1 − e^(−s) ≈ s).
 :::remember **After the second: flat.**
 ```
 
@@ -15215,6 +15845,28 @@ right part
 left part
 :::answer
 $x(t) = -\dfrac13\left[e^{-t}u(t) + e^{2t}u(-t)\right]$. With ROC $\sigma > 2$ the same formula would instead give $\left(-\dfrac13e^{-t} + \dfrac13e^{2t}\right)u(t)$.
+:::more **Two neighbours on both sides of a fence:** each looks to his own side.
+
+**Wrong turns**
+- Both right-sided.
+- +⅓e^(2t)u(−t): sign of the left-sided one.
+- Left and right exchanged.
+
+**Three ROCs, three signals**
+
+| ROC | signal | stable? | causal? |
+|---|---|---|---|
+| σ > 2 | both right | no | yes |
+| −1 < σ < 2 | two-sided | yes | no |
+| σ < −1 | both left | no | no |
+
+✓ So with a pole on the right a system is never both causal and stable: the core of many GATE questions.
+
+**Test at s = 0:** X(0) = −½; area: −⅓(1 + ½) = −½ ✓.
+
+**The strip contains the jω axis:** Fourier exists ✓.
+
+**Word for it:** "non-causal" is possible for pictures and recorded signals, not for live ones.
 :::remember **Pole left → right-sided; pole right → left-sided with a minus.**
 ```
 
@@ -15498,6 +16150,24 @@ $\dfrac{3 + 5/s}{1 + 10/s + 21/s^2}$
 $\dfrac{3}{1} = 3$
 :::answer
 $x(0^+) = 3$. (GATE 2014.) Trap: $5/21$ is $X(0)$, the value of the transform at $s = 0$, which is not the initial value of anything.
+:::more **The first moment of a race:** only the fastest count: the highest powers.
+
+**Wrong turns**
+- 5/21.
+- 0.
+- ∞.
+
+**Rule by the gap (n below minus m above):** gap 1: ratio of the leading numbers; gap ≥ 2: 0; gap 0: impulse, divide first ✓: no calculation at all.
+
+**By partial fractions:** poles −3, −7: (−9 + 5)/4 = −1; (−21 + 5)/(−4) = 4: sum 3 ✓.
+
+**So x(t)** = −e^(−3t) + 4e^(−7t): final 0.
+
+**Physical use:** initial current when a coil and a capacitor are switched: from I(s) without inverse.
+
+**x′(0⁺):** lim s(sX − 3) = −25: check with x(t): 3 − 28 = −25 ✓.
+
+**In the exam** 10 seconds.
 :::remember **f(0⁺) = lim sF at s → ∞: only the highest powers.**
 ```
 
@@ -15517,6 +16187,24 @@ theorem valid
 $\dfrac{5}{0 + 0 + 2} = \dfrac52$
 :::answer
 $f(0^+) = 0$ and $f(\infty) = 5/2$. (GATE 2004, asked word for word in APSC AE (PHE) 2024 Q34: the answer for the **initial** value is 0; $5/2$ is the trap, being the **final** value.)
+:::more **Start and end of a journey** read from the ticket, without travelling.
+
+**Wrong turns**
+- 5/2 for the start.
+- 5: "leading number".
+- Final 0.
+
+**Whole signal:** 2.5 − 5e^(−t) + 2.5e^(−2t): 0 ✓, 2.5 ✓.
+
+**Slope at 0:** 0 (gap 3); curvature 5 ✓.
+
+**Which question was asked?** Underline "initial" or "final": the APSC options hold both.
+
+**Memory:** beginning = **big** s; end = small s. (Time and s are opposites.)
+
+**Test with 1/s:** both give 1 ✓; with 1/(s + 1): 1 and 0 ✓: a mini-check if you forget which is which.
+
+**Unit of the answer:** that of f.
 :::remember **End: put s = 0 in sF, but only if it settles.**
 ```
 
@@ -15530,6 +16218,22 @@ $x(0^+)$.
 $\to 1$
 :::answer
 $x(0^+) = 1$. The unstable pole does not matter for the initial value. (The value $X(0) = -1$ is **not** an initial value.)
+:::more **On the first step you cannot see that the ladder will break.**
+
+**Wrong turns**
+- −1.
+- "Does not exist, unstable".
+- 2.
+
+**Final value:** no: pole at +0.73: grows ✓.
+
+**Why does the start theorem not need stability?** As s → ∞ one is far to the right of all poles, inside the ROC ✓. For the end one must go to s = 0: there a pole may be in the way.
+
+**The two parts of x(t):** the values at the roots are (r + 2)/(2r + 2): r = 0.732: 0.789; r = −2.732: 0.211: sum 1 ✓.
+
+**e^(3t):** s/(s − 3) → 1 ✓.
+
+**MSQ statement:** "initial value theorem is valid for all rational proper X" true; the final value theorem needs all poles of sF on the left.
 :::remember **Initial value holds for unstable ones too.**
 ```
 
@@ -15547,6 +16251,20 @@ $X = 1 + \dfrac{1}{s+1}$
 $\lim_{s\to\infty}\dfrac{s}{s+1} = 1$
 :::answer
 $x(t) = \delta(t) + e^{-t}$, so $x(0^+) = 1$.
+:::more **First let the bang fade away,** then listen.
+
+**Wrong turns**
+- ∞.
+- 2 (at s = 0).
+- 1 by "ratio of leading numbers": right number by accident: here the ratio is the size of the impulse! With (3s + 5)/(s + 1): impulse 3, x(0⁺) = 2 ✓ shows the difference.
+
+**Circuit:** a voltage step''s derivative on R + C: current with an impulse: e.g. admittance (s + 2)/(s + 1).
+
+**0⁻, 0, 0⁺:** x(0⁻) = 0; at 0 the δ; x(0⁺) = 1 ✓.
+
+**Short way:** remainder of the division over the leading term below: 1/1.
+
+**For s²-types:** (s² + 1)/(s² + 3s + 2): 1 and the rest (−3s − 1)/(s² + 3s + 2): x(0⁺) = −3 ✓ negative though all looks positive.
 :::remember **Divide first.**
 ```
 
@@ -15570,6 +16288,22 @@ $\dfrac{s^2 - s}{(s+1)^2}$
 $1$
 :::answer
 $f''(0^+) = 1$. Check with lesson 3''s answer $f = (1 + 2t)e^{-t}$: $f'' = 2e^{-t} - (1+2t)e^{-t} = (1 - 2t)e^{-t}$, which is 1 at $t = 0$ ✓.
+:::more **How quickly does the car leave the line?**
+
+**Wrong turns**
+- 3.
+- s²F without taking off f(0): ∞.
+- −1: the pole''s slope only.
+
+**Series trick:** F at large s: (s + 3)/(s² + 2s + 1) = 1/s + 1/s² − 3/s³ by long division: the coefficients are f(0), f′(0), f″(0) ✓: 1, 1, −3: all derivatives in one go. Check: f″ = (−3 + 2t)e^(−t): −3 ✓.
+
+**Use:** di/dt at switching: first slope of a current: V/L ✓.
+
+**For gap 2** the slope is lim s²F directly.
+
+**In control:** first movement in the wrong direction (negative slope): zero in the right half plane ✓.
+
+**With derivative rule:** L{f′} = sF − f(0): then the start theorem again ✓ nothing new to learn.
 :::remember **f′(0⁺) = lim s[sF − f(0⁺)].**
 ```
 
@@ -15621,6 +16355,24 @@ left half, theorem valid
 $\dfrac{10}{100\sqrt2}$
 :::answer
 $y(\infty) = \dfrac{1}{10\sqrt2}$. (GATE 2019.)
+:::more **A pendulum with friction will come to rest:** where? put s = 0.
+
+**Wrong turns**
+- 10/100 = 0.1.
+- 0.
+- Roots calculated: unnecessary.
+
+**Size:** 1/14.14 = 0.0707 ✓.
+
+**Test of stability for second order:** all coefficients of the same sign ✓; for third order Routh (ab > c).
+
+**How does it get there?** ζ = 1/(2√141.4) = 0.042: long swinging: 4/0.5 = 8 s; first peak nearly double: 0.133.
+
+**The strange √2** is decoration.
+
+**Pole at s = 0 of Y** is allowed: just one: it is the steady part; sY removes it ✓. Two poles at 0: ramp: ∞.
+
+**Sentence for the paper:** "sY(s) has all poles in the left half plane, so the theorem holds", and then the value.
 :::remember **All poles of sF on the left → put s = 0.**
 ```
 
@@ -15636,6 +16388,25 @@ theorem not valid
 $0$ (a false answer)
 :::answer
 No final value: $f = \sin\omega t$ keeps oscillating. Answer "none of the above" (GATE 1995). Blindly using the formula gives 0, which is wrong.
+:::more **Ask a clock pendulum where it will stop:** it will not.
+
+**Wrong turns**
+- 0.
+- ω.
+- ±1.
+- "Average 0, so 0".
+
+**Rule:** poles **on** the axis (except one at 0) or right of it: no final value ✓.
+
+**The number 0 has a meaning:** it is the mean value. For 1 − cos: 1 ✓.
+
+**With tiny damping:** e^(−0.001t) sin ωt: final value 0: true. So a small change of the pole changes the whole statement: the theorem is strict.
+
+**Initial value:** 0 ✓ valid.
+
+**In an MCQ** the option "0" always stands there, and "cannot be determined / none" is right.
+
+**cos ωt:** s²/(s² + ω²) at 0: 0: same trap.
 :::remember **Poles on the jω axis → no final value.**
 ```
 
@@ -15651,6 +16422,24 @@ theorem not valid
 $y = e^t - 1$
 :::answer
 Unbounded. The formula would wrongly give $-1$. (AEGCL 2023; GATE EC 2007 asked the same.)
+:::more **A bank account at compound interest** has no end value.
+
+**Wrong turns**
+- −1.
+- 1.
+- 0.
+
+**Look for the sign:** s − 1 below: a minus in the denominator → stop ✓ first look.
+
+**The −1** in the formula is the part that is left if one forgets e^t: y = e^t − 1.
+
+**Same with feedback:** 1/(s − 1) with K = 3 in negative feedback: 3/(s + 2): stable, final 1.5 ✓: now allowed.
+
+**Values:** t = 1: 1.72; t = 5: 147.
+
+**Two exams, same question:** so it is worth learning: "unbounded".
+
+**Checklist for final value questions:** (1) write sF and cancel; (2) roots; (3) all left? (4) s = 0. Step 3 is the one that costs marks.
 :::remember **Pole on the right → runs away.**
 ```
 
@@ -15666,6 +16455,28 @@ theorem not valid
 $\dfrac14$
 :::answer
 No final value: $f$ swings between 0 and 0.5 for ever. The formula''s $1/4$ is only the **average** level of the swing, exactly what the weighted-average picture predicts. It is not a final value.
+:::more **A swing''s middle position is not its place of rest.**
+
+**Wrong turns**
+- ¼.
+- ½.
+- 0.
+
+**Still useful:** if you want the dc part of a periodic signal, sF at 0 gives it ✓: mean output of a converter.
+
+**Proof:** a pole at 0 has the residue ¼: this is the constant term; the rest only swings ✓.
+
+**With damping term s:** 1/(s(s² + 0.1s + 4)): final ¼ ✓ real.
+
+**So three cases**
+
+| poles of sF | formula gives |
+|---|---|
+| all left | end value |
+| simple pair on the axis | mean value |
+| right half | nonsense |
+
+**Exam sentence:** "does not exist; oscillates between 0 and 0.5".
 :::remember **Check the poles before the formula.**
 ```
 
@@ -15689,6 +16500,26 @@ valid
 $\dfrac{10}{5} = 2$
 :::answer
 $f(\infty) = 2$. Sense check by inverting: $\dfrac{10}{s(s+5)} = \dfrac2s - \dfrac{2}{s+5}$, so $f = 2 - 2e^{-5t} \to 2$ ✓.
+:::more **A bath tub with a leak:** the level where in and out are equal.
+
+**Wrong turns**
+- 10.
+- 50.
+- 0 ("5 dies").
+
+**DC thinking:** a step into 10/(s + 5): gain at dc 2 ✓: capacitor open, coil closed.
+
+**How fast?** τ = 0.2 s; 98% after 0.8 s ✓.
+
+**Start:** 0, slope 10.
+
+**With input 3u(t):** 6.
+
+**With ramp:** ∞; follows with slope 2.
+
+**Closed loop:** if 10/(s + 5) stands in unity feedback: 10/(s + 15): 0.667: error ⅓ = 1/(1 + 2) ✓ control: K_p = 2.
+
+**This is the easy version** for warming up: in GATE the same step hides behind a block diagram or an RC network: always "put s = 0, check left".
 :::remember **10/5 = 2.**
 ```
 
@@ -15964,6 +16795,26 @@ $\dfrac{2}{s+3}$
 $2e^{-3t}u(t)$
 :::answer
 $h(t) = 2e^{-3t}u(t)$. (GATE 2023.) The option $2e^{-3t}$ without $u(t)$ would exist before $t = 0$ too: not causal. Time constant $= 1/3$ s.
+:::more **The machine''s fingerprint** is taken with one short knock.
+
+**Wrong turns**
+- 2e^(−3t) for all t.
+- 3e^(−2t).
+- 2/(s − 3).
+
+**Without Laplace:** the knock 2δ lifts y at once to 2, then y′ = −3y: 2e^(−3t) ✓.
+
+**DC gain:** ⅔; bandwidth 3 rad/s.
+
+**Step answer:** ⅔(1 − e^(−3t)).
+
+**Why must the system be at rest?** Otherwise the old energy adds its own part (last examples).
+
+**In circuits:** RC with x = source: RC y′ + y = x: h = (1/RC)e^(−t/RC) ✓.
+
+**Causal** because of u(t); **stable** because the area under h is finite: ⅔ ✓.
+
+**Two seconds:** "y′ + a y = b x → b e^(−at)u(t)".
 :::remember **H = Y/X at rest.** h is its inverse, with u(t).
 ```
 
@@ -15994,6 +16845,24 @@ $\dfrac{1}{(s+1)(s+2)}$
 $1$ and $-1$
 :::answer
 $h(t) = (e^{-t} - e^{-2t})u(t)$: two poles, two exponential terms, both dying out.
+:::more **Two pots, one behind the other:** the water comes out later and smoother.
+
+**Wrong turns**
+- e^(−t) + e^(−2t).
+- 1/((s + 1)(s + 2)) not split.
+- x read as step.
+
+**Start:** 0, slope 1 ✓: a second-order system never jumps.
+
+**Step answer:** ½ − e^(−t) + ½e^(−2t).
+
+**Peak of h:** 0.25 at 0.69 s.
+
+**From coefficients:** ω_n = 1.414, ζ = 1.06: overdamped ✓ two real roots.
+
+**If 3 is replaced:** by 2: complex: e^(−t) sin t; by 2.83: critical; by 0: sin √2 t/√2; by −1: grows ✓ one letter, all behaviours.
+
+**As a circuit:** series RLC with L = 1, R = 3, C = ½.
 :::remember **h = sum of one exponential per pole.**
 ```
 
@@ -16009,6 +16878,24 @@ $(s + 2)Y = (s + 3)X$
 $1 + \dfrac{1}{s+2}$
 :::answer
 $h(t) = \delta(t) + e^{-2t}u(t)$. Part of the input passes straight through (the impulse), because the input''s derivative appears on the right.
+:::more **A window with a curtain:** some light goes straight through, some comes slowly.
+
+**Wrong turns**
+- (s + 2)/(s + 3): turned round.
+- e^(−2t) only.
+- δ + 3e^(−2t).
+
+**Check:** H(0) = 1.5 = 1 + ½ ✓; H(∞) = 1 = size of δ ✓.
+
+**Step answer:** starts at 1, goes to 1.5: 1.5 − 0.5e^(−2t).
+
+**Kind of filter:** gain 1.5 at dc and 1 at high frequency: lag network ✓ control.
+
+**Inverse system:** (s + 2)/(s + 3): 1 − 1/(s + 3): δ − e^(−3t): undoes it ✓.
+
+**With numerator of higher degree** (x″): derivative of δ: not physical.
+
+**In exam:** "h contains an impulse ↔ equal degrees" as MSQ.
 :::remember **Divide → δ(t).**
 ```
 
@@ -16040,6 +16927,24 @@ $\dfrac{s}{s(s+4)}$
 $\dfrac{1}{s+4}$
 :::answer
 $h(t) = e^{-4t}u(t)$. (APGCL 2023. The option $\tfrac14(1 - e^{-4t})u(t)$ is the step response itself. APSC''s provisional key gave $-e^{-4t}u(t)$, but $1/(s+4)$ has no minus sign: $e^{-4t}u(t)$ is right.)
+:::more **From the filled tank back to the flow:** take the slope.
+
+**Wrong turns**
+- ¼(1 − e^(−4t)).
+- −e^(−4t).
+- 1/(s² + 4s) seen as H.
+
+**In time:** d/dt[¼(1 − e^(−4t))] = e^(−4t) ✓ second way.
+
+**If the step answer jumps at 0,** its derivative holds an impulse: 2 + 3e^(−t): 5δ − 3e^(−t) ✓ do not forget.
+
+**Ramp answer given:** s²· ✓.
+
+**In practice** one measures the step answer (easy) and calculates h (hard to measure: a true impulse would break the machine) ✓.
+
+**Provisional keys** can be wrong: with a check in time you can object with a reason. This example has taught it.
+
+**H = 1/(s + 4):** dc gain ¼ ✓ = final of the step.
 :::remember **H = s × step response.**
 ```
 
@@ -16053,6 +16958,26 @@ Its dc gain.
 $\dfrac{1}{0 + 2}$
 :::answer
 $0.5$. A steady input of 1 V ends up as 0.5 V at the output.
+:::more **Leave the tap half open and wait:** what level comes?
+
+**Wrong turns**
+- 1.
+- 2.
+- At ∞: 0.
+
+**Frequency view:** s = jω with ω = 0 ✓: H(j0).
+
+**When not?** Pole at 0 (integrator): dc gain ∞; pole on the right: no meaning.
+
+**Area under h:** ∫e^(−2t) = ½ ✓ third meaning.
+
+**In dB:** −6 dB.
+
+**Circuit:** two equal resistors with a capacitor over one: dc gain ½ ✓.
+
+**Also called** K in "K/(1 + sT)": ½/(1 + 0.5s): bring to this form first: then dc gain and τ can be read ✓ typical slip: reading 1 from 1/(s + 2).
+
+**With sine input of 2 rad/s:** 0.354 at −45°.
 :::remember **DC gain = H(0), if stable.**
 ```
 
@@ -16076,6 +17001,26 @@ $54$
 $-54$
 :::answer
 $y(t) = 54\left(e^{-t/6} - e^{-t/3}\right)u(t)$. Check: $y(0) = 0$ ✓ (gap 2).
+:::more **Two clocks tick in the answer:** the system''s and the input''s.
+
+**Wrong turns**
+- H = 3/(s + 6).
+- X = 3/(s − ⅓).
+- 9/(⅙ · ⅓).
+
+**General:** k(e^(−at) − e^(−bt))/(b − a) with k = 9, b − a = 1/6 ✓ 54.
+
+**Peak:** t = ln(b/a)/(b − a) = 6 ln 2 = 4.16: 54 · (0.5 − 0.25) = 13.5 ✓.
+
+**Which one lasts?** e^(−t/6): the system''s own (slower).
+
+**Natural and forced part:** 54e^(−t/6) natural; −54e^(−t/3) forced ✓: names asked.
+
+**Forced part alone:** try y = Ae^(−t/3): −A/3 + A/6 = 9 → A = −54 ✓ the classical method.
+
+**If the input had e^(−t/6):** same pole: 9te^(−t/6): next but one.
+
+**y(0) = 0** gives the other factor.
 :::remember **Y = H·X.** One part from the system, one from the input.
 ```
 
@@ -16132,6 +17077,22 @@ $H = \dfrac{1}{s+5}$
 $\dfrac{2}{(s+3)(s+5)}\times(s+5) = \dfrac{2}{s+3}$
 :::answer
 $x(t) = 2e^{-3t}u(t)$. (GATE 2014; missing the 2 from the subtraction picks $e^{-3t}u(t)$.)
+:::more **A detective:** from the footprints and the shoe back to the walker.
+
+**Wrong turns**
+- x = y/h.
+- e^(−3t).
+- Multiplied: Y · H.
+
+**In time:** x = y′ + 5y: −3e^(−3t) + 5e^(−5t) + 5e^(−3t) − 5e^(−5t) = 2e^(−3t) ✓ neat second way.
+
+**Why does e^(−5t) vanish?** It was the system''s own; the input holds only the foreign exponent ✓: so by looking: input ~ e^(−3t); factor from y: k/(5 − 3) = 1 → k = 2 ✓ ten seconds.
+
+**Name:** deconvolution: sharpening blurred photos, seismology, taking the room''s echo out of a record.
+
+**Danger:** divides by small numbers at high frequency: noise explodes.
+
+**System identification:** the same with H = Y/X.
 :::remember **X = Y/H.**
 ```
 
@@ -16147,6 +17108,24 @@ $Y = \dfrac{1}{(s+2)^2}$, $H = \dfrac{1}{s+2}$
 $\dfrac{1}{s+2}$
 :::answer
 $x = e^{-2t}u(t)$. (GATE 1995.) A first-order system fed its own impulse response gives $t\,h(t)$: the input sits exactly on the system''s pole, making a double pole (resonance).
+:::more **Pushing at the system''s own speed:** the answer lasts longer than either.
+
+**Wrong turns**
+- δ(t).
+- te^(−2t) as input.
+- t.
+
+**Time check:** e^(−2t) * e^(−2t) = ∫₀ᵗe^(−2t)dτ = te^(−2t) ✓.
+
+**Compare with near poles:** 2 and 2.1: (e^(−2t) − e^(−2.1t))/0.1 ≈ te^(−2t) ✓: so nothing dramatic happens when the poles meet: the formula only changes its dress.
+
+**Peak:** t = ½: 0.184.
+
+**With an undamped pole** (integrator fed by a step): t: grows: true resonance ✓; with damping it remains finite.
+
+**General:** exponent equal to a pole of order m → t^m times that exponential.
+
+**Classical method:** trial solution Ate^(−2t) ✓ the well-known rule "multiply by t".
 :::remember **Then a factor t comes in.**
 ```
 
@@ -16173,6 +17152,22 @@ $y = 2 - e^{-2t}$
 :::answer
 $y(t) = 2 - e^{-2t}$ for $t \ge 0$. Checks: $y(0) = 2 - 1 = 1$ ✓ (the stored value); $y(\infty) = 2 = 4\times H(0) = 4\times\dfrac12$ ✓.
 The two parts: from the stored value alone, $\dfrac{1}{s+2} \to e^{-2t}$ (**zero-input response**); from the input alone, $\dfrac{4}{s(s+2)} \to 2 - 2e^{-2t}$ (**zero-state response**). Their sum is the answer.
+:::more **A half-full tank and an open tap.**
+
+**Wrong turns**
+- 1 forgotten: 2 − 2e^(−2t).
+- Sign: s Y + 1.
+- 4u(t) → 4.
+
+**Two parts:** old store alone e^(−2t); tap alone 2(1 − e^(−2t)); sum 2 − e^(−2t) ✓: "zero-input" and "zero-state": names in MCQs.
+
+**One-line way:** y = end + (start − end)e^(−t/τ) = 2 + (1 − 2)e^(−2t) ✓: for each first-order system with a dc source: the transients chapter: fastest of all.
+
+**Start from y(0⁻) = 2:** then y = 2 for ever: no transient: "choose the initial value so that there is no transient" ✓ favourite question.
+
+**Transfer function** describes only the zero-state part ✓.
+
+**y(0) = 3:** falls: 2 + e^(−2t).
 :::remember **y′ → sY − y(0).**
 ```
 
@@ -16200,6 +17195,26 @@ $h(1) = 1$
 triangle
 :::answer
 A triangle from 0 to 2 with peak **1** at $t = 1$. (GATE 2015.) Sense check: the peak equals the full overlap area of the two unit pulses, $1\times1 = 1$.
+:::more **Two sliding windows:** the overlap grows to the full pane, then shrinks.
+
+**Wrong turns**
+- 2.
+- Flat pulse from 0 to 2.
+- ½.
+
+**By areas:** total area 1 · 1 = 1 = ½ · 2 · 1 ✓.
+
+**Height h, width T each:** peak h²T ✓: with h = 2, T = 3: 12.
+
+**Different widths** (1 and 3): trapezoid: top 1, from 1 to 3, end at 4 ✓.
+
+**Three blocks:** smooth bell of parabolas: toward the Gauss curve: central limit ✓ probability.
+
+**Frequency:** (sin(ω/2)/(ω/2))²: zeros at 1 Hz, 2 Hz: a double averaging filter kills 1 Hz better.
+
+**Step answer:** S-shaped, 0 to 1 in 2 s: "soft start" for lifts.
+
+**Causal:** starts at 0 ✓.
 :::remember **Each block multiplies in s.**
 ```
 
@@ -16245,6 +17260,26 @@ $\dfrac{\pi}{2}$ rad
 no extra 180°
 :::answer
 $90^\circ$. (GATE 2015.) The size is multiplied by $\dfrac{\sin(\pi/2)}{\pi/2} = \dfrac{2}{\pi} \approx 0.64$. Trap: the window is $T$ but the delay is only $T/2$.
+:::more **A newspaper with the average of the last week:** it tells about the middle of the week, not about today.
+
+**Wrong turns**
+- 180: delay T.
+- 45.
+- 90 lead.
+
+**H:** (1 − e^(−sT))/(sT): = e^(−jωT/2) · sinc ✓: delay T/2.
+
+**Test with a ramp:** average of t over the last T: t − T/2 ✓ the plainest proof.
+
+**At f = 1/T:** size 0: whole period averaged: 0: used by meters: 20 ms window kills 50 Hz ✓.
+
+**At f = 1.5/T:** size 0.21, sinc negative: extra 180°.
+
+**In power electronics:** current sampling and PWM: total delay 1.5T: a hold gives T/2 ✓: limits the control speed.
+
+**At low frequency** nearly only the delay: size 1.
+
+**Stock charts:** the "20-day line" lags by 10 days.
 :::remember **Lag = ωT/2.**
 ```
 
