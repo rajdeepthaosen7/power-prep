@@ -1059,4 +1059,5 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-31-fields-ch1-full', 1, 'chapter', 'Ch 1. Vectors, Coulomb''s law, Gauss''s law and potential', 'Electromagnetic Fields', '/study/electromagnetic-fields/c/vectors-electrostatics'),
   ('2026-12-31-gate-mock1-cleanup', 1, 'chapter', 'Ch 1. Circuit elements and sources', 'Electric Circuits', '/study/electric-circuits/c/circuit-elements'),
   ('2026-12-31-gate-mock1-cleanup', 2, 'chapter', 'Ch 1. Measurement basics, errors and indicating instruments', 'Measurements', '/study/measurements/c/measurement-basics'),
-  ('2026-12-31-gate-mock1-cleanup', 3, 'lesson', 'Phasors and impedance', 'Electric Circuits', '/study/electric-circuits/c/sinusoidal-steady-state?topic=ec6-phasors');
+  ('2026-12-31-gate-mock1-cleanup', 3, 'lesson', 'Phasors and impedance', 'Electric Circuits', '/study/electric-circuits/c/sinusoidal-steady-state?topic=ec6-phasors'),
+  ('2026-12-31-gate-mock1-cleanup', 4, 'pr', 'Content PR #200', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/200');
