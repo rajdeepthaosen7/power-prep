@@ -39,6 +39,24 @@ $2\pi rh = 2\pi\times2\times5 = 20\pi$ m²
 :::step Multiply.
 $15\times20\pi = 300\pi$
 :::answer $\ans{\psi = 300\pi \approx 942\ \text{C}}$
+:::more **Rain on a wall:** only the part that hits it wets it; what falls along the wall does not.
+
+**Wrong turns**
+- Adding all three parts.
+- Area of the lids: $\pi r^2$.
+- "Total flux of the closed cylinder": then top and bottom count too: $D_z = -3rz$: bottom (z = 0): 0. Top (z = 5): $\int_0^2(-15r)\,2\pi r\,dr = -80\pi$. Total: 220π = 691 C.
+
+**Check with the divergence:** $\dfrac{1}{r}\dfrac{d(15r)}{dr} + 0 - 3r = \dfrac{15}{r} - 3r$; over the volume: $5\times2\pi\int_0^2(15 - 3r^2)\,dr = 10\pi(30 - 8) = 220\pi$ ✓.
+
+**Which area for which direction?**
+
+| face looks along | area piece |
+|---|---|
+| r | $r\,d\phi\,dz$ |
+| φ | $dr\,dz$ |
+| z | $r\,dr\,d\phi$ |
+
+The letter of the direction never appears in its own piece as a "d".
 :::remember **First ask which way the surface faces. Only that part of D counts.**
 ```
 
@@ -78,6 +96,16 @@ $0$
 :::step $\rho_v = \varepsilon_0\varepsilon_r\nabla\cdot\vec E$.
 $2\varepsilon_0\times6 = 12\varepsilon_0$
 :::answer $\ans{\rho_v = 12\varepsilon_0\ \text{C/m}^3}$
+:::more **Why is the radial part 6 and not 3?** The wall of a cylinder also grows with r: more room to fill: so more charge is needed than the slope alone says.
+
+**Wrong turns**
+- $\dfrac{d(3r)}{dr} = 3$: 6ε₀ in the end: the plane formula.
+- $\varepsilon_r$ forgotten: 6ε₀.
+- $\dfrac5r$ differentiated by r: −5/r²: it belongs to φ.
+
+**Total charge in 1 m of a cylinder of radius 2 m:** density × volume: $12\varepsilon_0\times4\pi = 48\pi\varepsilon_0$. By the wall: $D_r = 2\varepsilon_0\times6 = 12\varepsilon_0$; area $4\pi$: the same ✓.
+
+**A hidden point:** the φ part $\dfrac5r$ goes in circles: curl? $\dfrac1r\dfrac{d(r\cdot5/r)}{dr} = 0$ ✓: so the field can be electrostatic except on the axis. With $5r$ it could not.
 :::remember **ρ = div D. Don't forget ε_r.**
 ```
 
@@ -93,6 +121,24 @@ Charges of 10 μC at (1, 1, 0) and 20 μC at (−1, −1, 0). Find the total ele
 :::step Half of each.
 $\psi = \tfrac12(10 + 20)$
 :::answer $\ans{\psi = 15\ \mu\text{C}}$
+:::more **A lamp under an endless ceiling:** half of its light goes up, half down, whether it hangs 1 m or 20 m below.
+
+**Wrong turns**
+- 30 µC: a closed surface.
+- Using 20 or the coordinates in a formula.
+- "Farther away, so less": the light is weaker at each place, but the plane is endless.
+
+**If one charge were above the plane** (say at z = 25): its flux goes through **downwards**: subtract: $\frac12(10 - 20) = -5$.
+
+**Other shares of a charge**
+
+| charge sits | share through |
+|---|---|
+| middle of a cube | one face: 1/6 |
+| corner of a cube | the whole cube: 1/8; each far face 1/24 |
+| middle of a face | the cube: 1/2 |
+
+**Flux of D or of E?** D: in coulomb, as here. E: divide by ε₀.
 :::remember **Endless plane: half the charge. All the coordinates are decoration.**
 ```
 
@@ -145,6 +191,20 @@ $\dfrac{36/8}{0.05^2} = \dfrac{4.5}{0.0025} = 1800$ V/m
 $\dfrac{36}{0.2^2} = \dfrac{36}{0.04} = 900$ V/m
 :::answer $\ans{1800\ \text{V/m inside},\ 900\ \text{V/m outside}}$
 Check with the surface: $36/0.01 = 3600$. Half the radius gives half of it, 1800. Double the radius gives a fourth, 900.
+:::more **Down a shaft into the ball:** with every step the shells above you no longer pull. In the centre: nothing left: field zero.
+
+**Wrong turns**
+- Inside with the full charge: $\dfrac{36}{0.0025} = 14\,400$.
+- Half the radius = half the charge.
+- "Inside E = 0": only for a **metal** ball: its charge sits on the skin.
+
+**The curve:** straight line up to 3600 V/m at the skin, then falling with 1/r²: draw it once: GATE shows four pictures and asks which belongs to the insulating ball, which to the metal one.
+
+**Same value inside and outside:** 900 V/m also at 2.5 cm.
+
+**Potential of the centre:** 1.5 times that of the skin: $1.5\times\dfrac{36}{0.1} = 540$ V.
+
+**For a long cylinder:** inside also ∝ r, outside ∝ 1/r.
 :::remember **Find the surface value first. Then: ×r/a inside, ×(a/r)² outside.**
 ```
 
@@ -160,6 +220,17 @@ $Q_{\text{in}} = \dfrac{4\pi\rho_0}{a}\times\dfrac{r^4}{4} = \dfrac{\pi\rho_0r^4
 :::step Gauss: divide by $\varepsilon_0\times4\pi r^2$.
 $E = \dfrac{\pi\rho_0r^4/a}{4\pi\varepsilon_0r^2}$
 :::answer $\ans{E = \dfrac{\rho_0r^2}{4\varepsilon_0a}}$
+:::more **The fruit with a hard rind:** little charge in the middle, much at the skin: so the field in the middle starts slowly: ∝ r² instead of r.
+
+**Wrong turns**
+- $\rho_v\times\frac43\pi r^3$: density not constant: gives $\dfrac{\rho_0r^2}{3\varepsilon_0a}$: a popular wrong option (3 instead of 4).
+- Integrating to a instead of r.
+
+**Rule for $\rho = Cr^n$:** $E = \dfrac{C\,r^{n+1}}{(n + 3)\varepsilon_0}$: n = 0: $\dfrac{\rho r}{3\varepsilon_0}$; n = 1: the 4 of this example ✓.
+
+**Test by going back:** $\dfrac{1}{r^2}\dfrac{d}{dr}\left(r^2\dfrac{\rho_0r^2}{4a}\right) = \dfrac{\rho_0r}{a}$ ✓.
+
+**Outside:** the whole charge $\pi\rho_0a^3$: $E = \dfrac{\rho_0a^3}{4\varepsilon_0r^2}$. At r = a both give $\dfrac{\rho_0a}{4\varepsilon_0}$ ✓: they must meet at the skin.
 :::remember **Uneven charge: integrate the charge, then use Gauss as usual.**
 ```
 
@@ -200,6 +271,18 @@ $V = \dfrac{Q}{4\pi\varepsilon_0r}$
 :::step Solve for $Q$ with $V = 1$.
 $Q = 4\pi\varepsilon_0r$
 :::answer $\ans{\psi = 4\pi\varepsilon_0r}$ coulomb. $R$ does not appear.
+:::more **Two things in the question look alike:** r (the metal ball) and R (your imagined bag). Only the first makes the charge.
+
+**Wrong turns**
+- $4\pi\varepsilon_0R$: the bag's size.
+- Flux of E instead of D: $4\pi r$ (without ε₀): read which one is asked.
+- Charge zero, "since it is hollow": the charge sits on the outer skin; hollow or solid does not matter.
+
+**Number:** r = 9 cm: $\dfrac{0.09}{9\times10^9} = 10$ pC: a very small charge for one volt.
+
+**The word for $4\pi\varepsilon_0r$:** capacitance of a ball: Q = CV: 9 cm ↔ 10 pF, 1 cm ↔ 1.1 pF, the whole earth ↔ 0.7 mF: astonishingly little.
+
+**With a dielectric around:** times $\varepsilon_r$.
 :::remember **Flux = charge inside. The size of the outer bag never matters.**
 ```
 

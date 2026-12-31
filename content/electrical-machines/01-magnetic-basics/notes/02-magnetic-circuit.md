@@ -70,6 +70,15 @@ $F_A = 500 \times 2 = 1000\ \text{AT}$
 $F_B = 1000 \times 1 = 1000\ \text{AT}$
 :::answer $\ans{\text{Both give}\ 1000\ \text{AT}}$: the iron cannot tell the difference.
 **Sense check:** coil B uses half the current but twice the turns, so the copper loss and the size differ, but the magnetic push is the same. ✓
+:::more **So why not always one turn?** One turn with 1000 A would do the same for the iron. But the source, the switch and the leads would have to carry 1000 A. With 1000 turns 1 A is enough. The number of turns fits the coil to the **voltage** you have.
+
+**Wrong turns**
+- "More turns, more push": only at the same current. On a fixed voltage more turns even give **less** flux.
+- Adding turns and current.
+
+**Which one is hotter?** If both fill the same space with copper: B has twice the turns of half the thickness: four times the resistance, half the current: $I^2R$ the same ✓. So even the heat is equal.
+
+**Where you meet it:** in a transformer: $N_1I_1 = N_2I_2$: 100 turns with 10 A stand against 1000 turns with 1 A.
 :::remember **mmf = N · I.**
 ```
 
@@ -132,6 +141,17 @@ $0.8 \div 2.0106 = 0.3979$ (because $2 \times 0.4 = 0.8$, a little less than 0.4
 $S = 0.398 \times 10^{6}\ \text{AT/Wb}$
 :::answer $\ans{S \approx 3.98 \times 10^{5}\ \text{AT/Wb}}$
 **Without a calculator:** $4\pi \times 1600 \approx 12.57 \times 1600 \approx 20\,000$. So the bottom is about $2 \times 10^{-3} \times 10^{-3} = 2 \times 10^{-6}$, and $0.8 \div (2 \times 10^{-6}) = 4 \times 10^{5}$. Pick the option nearest to $4 \times 10^5$.
+:::more **With the parallel to electricity:** $R = \dfrac{\rho l}{A}$, and $\dfrac{1}{\mu}$ stands in the place of ρ. So everything you know about wires holds: long = more, thick = less.
+
+**Wrong turns**
+- 10 cm² = $10^{-1}$ m² or 0.1: check: 10 000 cm² are one m².
+- Forgetting $\mu_0$.
+
+**What does it tell?** $4\times10^5$ AT per Wb: for 1 mWb one needs 400 AT.
+
+**Change one thing:** the core half as long: half. The area double: half. An air gap of 0.5 mm: $\dfrac{5\times10^{-4}}{4\pi\times10^{-7}\times10^{-3}} = 4\times10^5$: just as much as the whole 80 cm of iron! With gap the total is therefore double: L halves.
+
+**Its opposite** ($1/S$) is called permeance.
 :::remember **S = l/(μ₀μᵣA), like R = ρl/A.**
 ```
 
@@ -164,6 +184,15 @@ $= 2.49\ \text{A}$
 :::answer $\ans{I \approx 2.49\ \text{A}}$
 **Sense check:** 200 turns × 2.49 A = 498 AT, the MMF we needed. ✓
 **Second way (reluctance):** $S = l \div (\mu A) = 0.5 \div (12.566 \times 10^{-4} \times 4 \times 10^{-4}) \approx 9.95 \times 10^{5}$ AT/Wb, so $F = \Phi S = 0.5 \times 10^{-3} \times 9.95 \times 10^{5} \approx 497$ AT. Same answer.
+:::more **Climb down the ladder:** Φ → (÷A) → B → (÷µ) → H → (×l) → NI → (÷N) → I. If the question goes the other way (current given, flux asked), climb up.
+
+**Wrong turns**
+- Mixing the two areas or lengths; write all in SI first.
+- Leaving out the last step: 497.5 is not the answer.
+
+**A rough check:** at $\mu_r = 1000$: 1 T needs 800 A/m. So 1.25 T: 1000 A/m ✓; half a metre: 500 AT ✓; 200 turns: 2.5 A ✓. With this one number (800 per tesla at 1000) you can do such questions in the head.
+
+**Change one thing:** 0.6 mWb instead of 0.5: B = 1.5 T: with constant $\mu_r$: 3 A. In real iron more, for it is beyond the knee.
 :::remember **Φ, B, H, NI, I: always this order.**
 ```
 
@@ -212,6 +241,17 @@ $F = 497.5 + 995$
 $= 1492.5\ \text{AT}$
 :::answer $\ans{F \approx 1490\ \text{AT}}$, three times what the ring needed without the gap.
 **What it shows:** 1 mm of air needs twice the ampere-turns of 500 mm of iron. Reason: 1 mm of air is "worth" $1 \times 1000 = 1000$ mm of this iron, and the iron path is only 500 mm.
+:::more **Turn iron into air first:** 500 mm ÷ 1000 = 0.5 mm of air. Gap: 1 mm. Together 1.5 mm. At 1.25 T: $800\times1.25\times1.5 = 1500$ AT ✓. One line.
+
+**Wrong turns**
+- Taking one H for both: **B** is the same in series, H is not.
+- "1 mm is nothing beside 50 cm": it takes two thirds of the push.
+
+**With current:** 200 turns: 7.5 A instead of 2.5 A.
+
+**Why do we accept gaps then?** In motors something must turn. In chokes the gap keeps the iron from filling up: L becomes smaller, but **constant**.
+
+**Compare with a circuit:** a thick cable (iron) and a small resistor (gap) in series: the resistor takes most of the voltage.
 :::remember **1 mm of air = 1 m of this iron.** Add the two mmfs.
 ```
 
@@ -248,6 +288,15 @@ $0.2 \div 0.24 = 20 \div 24 = 5 \div 6$
 $= 0.833\ \text{T}$
 :::answer $\ans{B \approx 0.83\ \text{T}}$
 **Sense check:** real iron adds a little reluctance, so B must be a bit less than 1 T, but not much less because the gap still dominates. ✓
+:::more **Which data are not needed?** The area, the turns, the current: they cancel, as only the ratio is asked. A question with "missing" data is often a ratio question.
+
+**Wrong turns**
+- $\dfrac{0.2}{40.2}$: iron counted like air, without dividing by 1000.
+- $1\times\dfrac{0.24}{0.2} = 1.2$ T: real iron cannot be better than ideal iron.
+
+**How good is "ideal" as an assumption?** Here 17% error. With $\mu_r = 5000$: 0.008 cm: 4%. So for motors with a normal gap one may forget the iron as long as it is not saturated.
+
+**Change one thing:** double the gap to 0.4: ideal B = 0.5; real: $\dfrac{0.2}{0.44} = 0.4545$: now only 9% less than ideal: the larger the gap, the less the iron matters.
 :::remember **Iron counts as l/μᵣ of air.**
 ```
 
@@ -267,6 +316,17 @@ $NI = 6.366 \times 10^{5} \times 3 \times 10^{-3}$
 $= 19.1 \times 10^{2} = 1910\ \text{AT}$
 :::answer $\ans{NI \approx 1910\ \text{AT}}$
 **Handy number:** in air, every 1 T of flux density needs about $8 \times 10^{5}$ A/m, that is about 800 AT for every millimetre of gap. Here $0.8 \times 800 \times 3 \approx 1920$ ✓.
+:::more **The handy number:** 800 AT per millimetre and tesla. $800\times0.8\times3 = 1920$ ✓. Learn it: it answers most gap questions without powers of ten. (Exactly: 796.)
+
+**Wrong turns**
+- Only one gap: 955 AT.
+- 1.5 mm = $1.5\times10^{-2}$ m.
+
+**With a coil of 1000 turns:** 1.9 A.
+
+**What if both gaps were only 0.75 mm?** Half the ampere-turns: half the current, a quarter of the copper loss. So each tenth of a millimetre is worth money: in induction motors a small gap means a small magnetising current and a good power factor.
+
+**Pull:** at 0.8 T: $\dfrac{0.64}{2\mu_0} = 25$ N per cm² of each face.
 :::remember **800 AT per mm and tesla.**
 ```
 
@@ -312,6 +372,15 @@ $159 + 398 = 557\ \text{AT}$
 $I = 557 \div 400 = 1.39\ \text{A}$
 :::answer $\ans{I \approx 1.39\ \text{A}}$
 **Sense check:** adding both outer paths (giving 955 AT) would be the classic mistake, like adding the voltages of two parallel resistors. ✓
+:::more **Draw the electric twin:** a battery (NI) in series with one resistor (centre limb), then two equal resistors in parallel. Battery = drop in the centre + drop in **one** of the others.
+
+**Wrong turns**
+- 955 AT: both outer limbs counted.
+- Full flux in the outer limbs: B = 2 T: impossible, and a good alarm.
+
+**Clever design:** the outer limbs have half the area, as they carry half the flux: so B is the same everywhere and no iron is wasted. In a drawing of a shell-type transformer the middle limb is always twice as wide: now you know why.
+
+**Change one thing:** if one outer limb were missing: all 0.8 mWb must go through the other: 2 T: the iron would be full.
 :::remember **Parallel limbs: same mmf, count one only.**
 ```
 
@@ -354,6 +423,17 @@ $B = 1.6 \times 10^{-3} \div (17.64 \times 10^{-4})$
 $= 1.6 \div 1.764 = 0.907\ \text{T}$
 :::answer $\ans{(a)\ 1.0\ \text{T};\ (b)\ \text{about}\ 0.91\ \text{T}}$
 **Sense check:** fringing spreads the same flux over about 10 % more area, so B falls by about 10 %. ✓
+:::more **Why does it bulge?** Flux lines side by side push each other apart. In iron they stay in, since the iron is so much easier; in the gap nothing holds them.
+
+**Wrong turns**
+- Adding the gap length only to one side, or adding it to the **area**.
+- 0.2 mm or 2 cm: change 2 mm to **0.2 cm** first.
+
+**What does it change for the ampere-turns?** They fall by 10% too: a wider road is easier. So L becomes a little larger than calculated without fringing.
+
+**When does it matter?** When the gap is not small against the pole: 2 mm at 4 cm: 10%. 0.2 mm: 1%: forget it. 2 cm: the rule itself is no longer good.
+
+**A side effect:** the bulging lines pass across the copper next to the gap and heat it: so windings are kept away from the gap in chokes.
 :::remember **Add the gap length to each side.**
 ```
 

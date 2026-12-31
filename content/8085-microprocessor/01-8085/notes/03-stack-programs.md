@@ -32,6 +32,20 @@ $(1FFFH) = 32H$
 $(1FFEH) = 57H$
 :::answer $\ans{SP = 1FFEH}$, with 32H at 1FFFH and 57H at 1FFEH. B and C keep their values.
 Sense check: one PUSH always takes SP down by 2.
+:::more **Why downwards?** Program and data grow from below, the stack from the top: they share the free room in the middle and meet as late as possible.
+
+**Wrong turns**
+- C first: the order is **high byte first**; so the low byte lies at the lower address.
+- Storing at 2000H: first count down, then store. What was at 2000H stays.
+- SP = 2002H.
+
+**POP goes the other way:** first the low byte from 1FFEH, then the high byte from 1FFFH: SP = 2000H again.
+
+**A favourite trick:** PUSH B, then POP D: DE = 3257H: a copy of a pair in two bytes of program.
+
+**Order matters:** PUSH B, PUSH D, later POP D, POP B: last in, first out. Turned round, the contents change places: sometimes on purpose.
+
+**PSW** = A (high byte) and flags (low).
 :::remember **PUSH: SP − 2. POP: SP + 2.**
 ```
 
@@ -57,6 +71,23 @@ $9FFFH - 2 = 9FFDH$
 $9FFDH$
 :::answer $\ans{SP = 9FFDH}$
 Sense check: two PUSHes, so SP is 4 less than A001H.
+:::more **Counting table**
+
+| instruction | SP |
+|---|---|
+| PUSH, CALL, RST, interrupt | −2 |
+| POP, RET | +2 |
+| INX SP / DCX SP | ±1 |
+| LXI SP, SPHL | new value |
+| XTHL, JMP, PCHL, DAD SP | no change |
+
+**Wrong turns**
+- A001 − 2 = 9999: decimal borrow. In hex: A001 → A000 → 9FFF ✓.
+- XTHL counted as a PUSH: it swaps HL with the two top bytes: one lies down, one is taken up: height the same.
+
+**What does the target FC70H do?** Nothing for SP: put in to mislead.
+
+**A conditional CALL** (CNZ) that is not taken leaves SP alone: check the flag first. And at the end of a subroutine the number of PUSHes and POPs must agree: otherwise RET takes data as an address: the most common real mistake.
 :::remember **Count only what moves SP.**
 ```
 
@@ -98,6 +129,25 @@ $PC = 2700H$
 $SP = 2700H$
 :::answer $\ans{PC = 2700H}$, $\ans{SP = 2700H}$
 Sense check: the memory bytes around 2700H are never read; they are there to mislead.
+:::more **How do you read the stack pointer?** There is no "MOV H, SP". So: HL = 0, add SP: a copy. That is what LXI H, 0; DAD SP is for in real programs.
+
+**Wrong turns**
+- PC = 2102H: PCHL is a jump, although no address is written.
+- PCHL loads the **contents** of memory at HL: no, HL itself.
+- SP = 2702H: DAD only reads SP.
+
+**DAD touches only CY** (from bit 15), no other flag: asked too.
+
+**Why is PCHL useful?** Jump tables: calculate an address from a key number, put it into HL, jump: a "switch" in machine language.
+
+**Similar pairs**
+
+| | does |
+|---|---|
+| SPHL | SP ← HL |
+| PCHL | PC ← HL |
+| XCHG | HL ↔ DE |
+| XTHL | HL ↔ top of the stack |
 :::remember **PCHL = jump to the address in HL.**
 ```
 
@@ -122,6 +172,24 @@ $A0H + 10H = B0H = 1011\,0000$
 $A = 61H$, CY = 1, no jump
 :::answer NOP runs $\ans{3}$ times.
 Sense check: the loop stops at the first pass where bit D7 is 1 before RLC.
+:::more **Make a table, never do it in the head:**
+
+| round | after ADD | after RLC | CY |
+|---|---|---|---|
+| 1 | 20 | 40 | 0 |
+| 2 | 50 | A0 | 0 |
+| 3 | B0 | 61 | 1 |
+
+**Wrong turns**
+- Looking at the CY of ADD: RLC writes CY anew just before JNC.
+- 60H in the last round: with RLC the bit also comes in at the bottom: 61H.
+- Counting jumps (2) instead of rounds (3): the body runs once more than one jumps back.
+
+**RLC = times 2** as long as bit 7 is 0: 20 → 40 ✓. So each round: (A + 10H) × 2.
+
+**With B = 00H:** A = 10 → 20 → 40 → 80 → 01 with CY = 1: 4 rounds.
+
+**How many T-states?** Would need: 4 + 4 + 4 + 10 (or 7 the last time): 22 + 22 + 19 = 63.
 :::remember **JNC: goes back as long as CY = 0.**
 ```
 
@@ -140,6 +208,19 @@ $254 \times 256 = 65024$
 $255 + 65024$
 :::answer DCR L runs $\ans{65279}$ times.
 Sense check: it is not 255 × 255, because L is not reloaded inside the loop.
+:::more **The second lap is one step longer:** L stands at 0 when the next lap begins; the first DCR makes FF: 256 steps to come back to 0.
+
+**Wrong turns**
+- 255 × 255 = 65 025: L loaded anew each time.
+- 256 × 255 = 65 280: just 1 too many: the first lap has 255.
+
+**Test with small numbers:** H = 2, L = 3: first lap 3, then 256: 259. Formula: $L + (H - 1)\times256$ ✓. With H = L = 255: 65 279.
+
+**How to see it in the program:** to which label does the outer JNZ go? To LOOP (after the MVI): not loaded again. If it went to the line "MVI L", the answer would be 255 × 255.
+
+**Starting with 00H** gives the longest lap: 256, not zero: DCR comes before the test.
+
+**Why is DCR allowed here?** It sets Z. DCX does **not** set flags: a loop with DCX B; JNZ would be wrong: use MOV A, B; ORA C.
 :::remember **Not reloaded: 255 once, then 256.**
 ```
 
@@ -156,6 +237,25 @@ $L = 00H$
 $HL = 1F00H$
 :::answer The sum is stored at $\ans{1F00H}$, not at 2000H.
 Sense check: INX H would have given 2000H, because INX works on the whole 16-bit pair.
+:::more **A house with two counters** that do not know of each other: L jumps from FF to 00 and H is not told.
+
+**Wrong turns**
+- 2000H.
+- 1FFFH: only one INR counted.
+- The carry: INR does not even set CY: so nobody notices the overflow (only Z = 1).
+
+**What was added?** The bytes at 1FFEH and 1FFFH; the sum overwrites what stood at 1F00H, 255 places before: in a real program a mean mistake: something quite different is destroyed.
+
+**How is it done right?** INX H: 16 bits in one step, 6 T, no flags.
+
+**INR and INX side by side**
+
+| | bits | flags |
+|---|---|---|
+| INR r | 8 | all except CY |
+| INX rp | 16 | none |
+
+**The same trap with DCR L** at xx00H: gives FF, H unchanged.
 :::remember **INR L: 8 bits. INX H: 16 bits.**
 ```
 

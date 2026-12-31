@@ -86,6 +86,17 @@ $A\cdot B$
 $A\bar C + BC$
 :::answer $\ans{A\bar C + BC}$
 Check with $A = B = 1$, $C = 0$: before $1 + 1 + 0 = 1$, after $1 + 0 = 1$.
+:::more **In words:** "If C, then B decides; if not C, then A decides." If A and B both say yes, the result is yes anyway: so the third term says nothing new.
+
+**That is a multiplexer:** $A\bar C + BC$: select line C. So why would anyone build the third term? Against a needle: with A = B = 1 and C changing, for a moment both terms may be 0. The unneeded AB bridges it: "hazard-free". GATE asks both.
+
+**Wrong turns**
+- Throwing away another term: only the one **without** C may go.
+- Consensus only for two terms: there must be one letter both ways, and just one.
+
+**By algebra:** $AB = AB(C + \bar C) = ABC + AB\bar C$: the first lies in BC, the second in $A\bar C$ ✓.
+
+**Mirror image:** $(A + B)(A + \bar C)(B + C) = (A + \bar C)(B + C)$.
 :::remember **X and X̄ in two terms: the rest joined is not needed.**
 ```
 
@@ -105,6 +116,18 @@ $\bar B\bar CD$
 :::step $\bar ABCD$ lies inside $\bar AD$.
 $\bar AD + \bar B\bar CD$
 :::answer $\ans{Y = \bar AD + \bar B\bar CD}$
+:::more **School algebra with two extra gifts:** $B\bar B = 0$ and $DD = D$.
+
+**Wrong turns**
+- $D\cdot\bar AD = \bar AD^2$: there are no squares: DD = D.
+- Leaving out one of the four products.
+- Joining $\bar AD$ and $\bar B\bar CD$ to something shorter: they have no letter both ways: finished.
+
+**Check by one row:** A = 0, B = 0, C = 0, D = 1: first bracket: 0 + 1 = 1, second: 1 + 1 = 1: Y = 1; answer: 1 ✓. A = 1, B = 1, C = 0, D = 1: 1 × 0 = 0; answer 0 + 0 ✓.
+
+**Taking out D:** $D(\bar A + \bar B\bar C) = D\,\overline{A(B + C)}$: only 2-input gates: OR, NAND, AND: three pieces: when the question asks for the fewest gates, this form counts, not the SOP.
+
+**"Lies inside":** the shorter term covers more boxes of the map.
 :::remember **B·B̄ = 0 kills a term. More letters: lies inside.**
 ```
 
@@ -120,6 +143,22 @@ inside = 1
 :::step The bar over it.
 $\bar1 = 0$
 :::answer $\ans{0}$
+:::more **Read before you work:** a long expression is often a disguise for 0 or 1.
+
+**Wrong turns**
+- De Morgan at once: right in the end, but long: $\bar a\,b\,\bar c\,d\cdot\bar b\,c$: here $b\bar b = 0$ ✓: also zero.
+- Answer 1: the outer bar forgotten.
+
+**Search list, in this order**
+1. Do X and $\bar X$ stand in one OR? → 1.
+2. In an AND? → 0.
+3. Is one term inside another? → drop it.
+4. One letter both ways? → consensus.
+5. Only then break bars or draw a map.
+
+**Change one thing:** without $\bar b$ in the first bracket: $\overline{a + c + \bar d + b + \bar c}$: again c and $\bar c$: 0. With neither: $\overline{a + \bar d + b} = \bar a\,\bar b\,d$.
+
+**In the exam** two of five Boolean questions end in a single letter or constant.
 :::remember **First hunt for A + Ā = 1 and A·Ā = 0.** It can save the whole question.
 ```
 
@@ -141,6 +180,17 @@ $\bar P\bar Q + \bar Q\bar S + \bar PS$
 :::step $\bar Q\bar S$ and $\bar PS$ have $S$ both ways. The go-between is $\bar P\bar Q$. Throw it away.
 $\bar Q\bar S + \bar PS$
 :::answer $\ans{F = \bar PS + \bar Q\bar S}$
+:::more **The same with a map** (rows PQ, columns RS): $\bar P\bar Q$: whole row 00. $\bar PQS$: 0101, 0111. $P\bar Q\bar S$: 1000, 1010. Groups: $\bar PS$ (0001, 0011, 0101, 0111) and $\bar Q\bar S$ (0000, 0010, 1000, 1010) ✓: all eight ones covered with two groups of four.
+
+**Wrong turns**
+- Stopping at three terms: the go-between not seen: a wrong option.
+- $\bar Q + QS = \bar Q + S$, not $S$.
+
+**When algebra, when a map?** Up to 3 letters algebra; from 4 a map; with 5 or more try to take something out first.
+
+**Check with a row:** P = 1, Q = 0, R = 1, S = 0: original: last term 1 ✓; answer: $\bar Q\bar S = 1$ ✓. P = 1, Q = 1: both 0 ✓.
+
+**Read as a multiplexer:** S = 1 → $\bar P$, S = 0 → $\bar Q$: one 2-to-1 multiplexer builds it all.
 :::remember **Pair, shorten with A + ĀB, then look for a consensus.** With 4 letters a K-map (next lesson) is safer.
 ```
 
@@ -183,6 +233,19 @@ $M_4 = \bar A + B + C$
 $M_6 = \bar A + \bar B + C$
 :::answer $\ans{F = (A + \bar B + C)(\bar A + B + C)(\bar A + \bar B + C)}$
 Shorter: rows 2, 4, 6 together are "$C = 0$ but not row 0". So $F = C + \bar A\bar B$.
+:::more **Guest list and absent list:** five are present, three absent: the shorter list tells the same.
+
+**Wrong turns**
+- Bars as in SOP: for row 2 = 010: $\bar A B\bar C$ is a **min**term; as a **max**term each letter is turned: $A + \bar B + C$: it is 0 just in this row ✓.
+- The numbers of the ones used for POS.
+
+**Why turned round?** A factor must be 0 exactly in its row: with A = 0, B = 1, C = 0: $0 + 0 + 0$ ✓.
+
+**Simplest POS from the short form:** $F = C + \bar A\bar B = (C + \bar A)(C + \bar B)$: from three factors of three to two factors of two. So "canonical" (all letters) and "minimal" are two different questions: read which.
+
+**Complement:** $\bar F = \sum m(2, 4, 6)$ = $\prod M(0, 1, 3, 5, 7)$.
+
+**Number of functions** of 3 letters: $2^8 = 256$.
 :::remember **SOP: the ones. POS: the missing numbers, bars the other way.**
 ```
 
@@ -198,6 +261,18 @@ $\bar u + v + \bar w$
 :::step These two differ only in $v$.
 $\bar u + \bar w$
 :::answer $\ans{f = \bar u + \bar w = \overline{uw}}$
+:::more **The mirror:** exchange · and +, 0 and 1: every law has a twin. $Kx + K\bar x = K$ ↔ $(K + x)(K + \bar x) = K$.
+
+**Wrong turns**
+- Multiplying four brackets of four letters: 256 products.
+- Stopping at $(\bar u + \bar v + \bar w)(\bar u + v + \bar w)$: the rule can be used once more, for v.
+- Answer $uw$: the bar forgotten.
+
+**By numbers:** each factor is one zero of the map: uvwx = 1111, 1110, 1011, 1010: common: u = 1, w = 1: a group of four **zeros**: factor $\bar u + \bar w$ ✓. It is the fastest way.
+
+**One gate:** a NAND of u and w: from four 4-input ORs and an AND to a single gate.
+
+**When is f = 0?** Only if u and w are both 1: test: u = w = 1, v = x = 0: fourth factor: $\bar u + v + \bar w + x = 0$ ✓.
 :::remember **(K + x)(K + x̄) = K.**
 ```
 

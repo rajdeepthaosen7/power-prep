@@ -64,6 +64,15 @@ thumb points out of the right-hand end
 N-pole = right-hand end
 :::answer $\ans{\text{The right-hand end is North.}}$
 **Sense check:** look at a N-pole from outside and the current always goes anticlockwise; look at a S-pole and it goes clockwise. ✓
+:::more **A second help:** write the letters N and S on the end of the coil and put arrows on their tips. The arrows of the **N** run anticlockwise, those of the **S** clockwise. So you need not even use your hand.
+
+**Wrong turns**
+- Using the left hand: gives the opposite pole. (The left hand is for motor **force**.)
+- Looking from the other end without turning the direction: anticlockwise from the right **is** clockwise from the left. So the left end is S ✓: both views agree.
+
+**What if you turn round the current?** N and S change places. That is what happens 100 times a second in a coil on AC.
+
+**Where you meet it:** the field poles of a dc machine: neighbouring coils are wound in opposite sense, so that N, S, N, S follow each other. If one coil is joined the wrong way, the machine gives far too little voltage.
 :::remember **Seen from outside: anticlockwise = N, clockwise = S.**
 ```
 
@@ -132,6 +141,15 @@ $= 0.125 \times 10^{1}$
 $= 1.25\ \text{T}$
 :::answer $\ans{B = 1.25\ \text{T}}$
 **Sense check:** 1.25 T is inside the normal working range of transformer iron (1 to 1.7 T). ✓
+:::more **In easy units:** mWb per cm² × 10 = T: $\frac{5}{40} = 0.125$; × 10 = 1.25 ✓. Worth remembering: it saves the powers of ten in each such question.
+
+**Wrong turns**
+- cm² → m² with $10^{-2}$: 0.0125 T: a hundred times too small. **Square** the hundred.
+- Multiplying flux and area.
+
+**Feel the number:** the earth's field: 0.00005 T. A fridge magnet: 0.01 T. Iron in a transformer: 1.2 to 1.7 T. The strongest iron: about 2 T. So if you get 12 T for a machine, look for the mistake.
+
+**Change one thing:** the same flux in a core of 20 cm²: 2.5 T: impossible for iron: it would be full long before. So the area of the core is chosen from the flux: that is the first step of every design.
 :::remember **1 cm² = 10⁻⁴ m². Iron works at 1 to 1.7 T.**
 ```
 
@@ -149,6 +167,15 @@ $\Phi = 1.5 \times 0.012$
 $= 0.018\ \text{Wb}$
 :::answer $\ans{\Phi = 18\ \text{mWb}}$
 **Sense check:** a big power-transformer core (about 10 cm × 12 cm) carries tens of milliwebers; a small 1 kVA core carries 1 to 2 mWb. ✓
+:::more **In easy units:** 1.5 T = 0.15 mWb per cm²; × 120 = 18 mWb ✓.
+
+**Wrong turns**
+- $\Phi = A/B$.
+- Taking the outer size of the core: between the sheets there is varnish: only about 90 to 95% is iron (**stacking factor**). With 0.9: 16.2 mWb. In questions: "gross area" must be multiplied by it, "net area" not.
+
+**What does this flux do?** At 50 Hz it gives $4.44\times50\times0.018 = 4$ V in each turn. So for 11 000 V: 2750 turns. In this way one number leads to the next: B → Φ → volts per turn → turns.
+
+**Change one thing:** at 1.0 T instead of 1.5: the core must be 1.5 times larger for the same flux: more iron, longer turns, more copper. So designers go as near to the knee as they dare.
 :::remember **Φ = B · A.**
 ```
 
@@ -193,6 +220,16 @@ $= 400\ \text{A/m}$
 $H = 200 \div 1 = 200\ \text{A/m}$
 :::answer $\ans{H = 400\ \text{A/m}}$ on the 0.5 m ring, $\ans{200\ \text{A/m}}$ on the 1 m ring.
 **Sense check:** same coil, path twice as long, half the push per metre. ✓
+:::more **Butter on bread:** 200 AT are the butter, the ring is the bread. A longer slice gets a thinner layer.
+
+**Wrong turns**
+- Multiplying by the length: 100: the units help: ampere (turns) **per metre**.
+- Using the inner or outer circumference: take the **mean** one.
+- Including $\mu_r$: H does not ask for the material. Wood or iron: 400 A/m.
+
+**What does the material decide?** Only B: in wood $4\pi\times10^{-7}\times400 = 0.0005$ T, in good iron more than 1 T.
+
+**H and E:** in electricity: 12 V over a wire of 0.5 m: 24 V/m. The same thought: push per metre. And B is like the current density J: the answer of the material. This parallel carries you through the whole chapter: mmf ↔ emf, flux ↔ current, reluctance ↔ resistance.
 :::remember **H = NI/l.**
 ```
 
@@ -255,6 +292,18 @@ $B = 628.3 \times 10^{-3}$
 $= 0.628\ \text{T}$
 :::answer $\ans{H = 250\ \text{A/m}}$ and $\ans{B \approx 0.63\ \text{T}}$
 **Sense check:** with air instead of iron ($\mu_r = 1$) the same coil would give only $0.628 \div 2000 = 0.000314$ T. Iron multiplies the flux 2000 times. That is exactly why every machine has an iron core.
+:::more **Order without thinking:** NI → H → B → Φ. Each step needs only one new thing: length, material, area.
+
+**Wrong turns**
+- 60 cm not changed: H = 2.5.
+- Forgetting $\mu_0$: B = 500 000 T.
+- Taking $\mu_r$ in the calculation of H.
+
+**Without a calculator:** $\mu_0\approx1.257\times10^{-6}$: $1.257\times2000 = 2514$, × 250 = 628 500: → 0.63 T ✓.
+
+**Change one thing:** double the current: H = 500: B = 1.26 T, if $\mu_r$ stays at 2000. Double again: 2.5 T? No: the iron is full at about 1.8 T, $\mu_r$ falls. So the straight-line formula has a limit: the B-H curve in the next lessons.
+
+**Flux:** with 5 cm²: $0.628\times5\times10^{-4} = 0.31$ mWb.
 :::remember **H is the cause, B the effect: B = μ₀μᵣH.**
 ```
 
@@ -274,6 +323,23 @@ $= 0.0001592 \times 10^{7}$
 $= 1592$
 :::answer $\ans{\mu = 2 \times 10^{-3}\ \text{H/m}}$, $\ans{\mu_r \approx 1590}$
 **Sense check:** a relative permeability in the low thousands is just what transformer steel has. ✓
+:::more **In one step:** air would give $4\pi\times10^{-7}\times600 = 0.00075$ T. The steel gives 1.2 T: that is 1590 times as much ✓: this sentence **is** the meaning of $\mu_r$.
+
+**Wrong turns**
+- Giving 0.002 as $\mu_r$: this is µ with a unit (H/m); $\mu_r$ is a plain number.
+- $H/B$.
+
+**Typical values**
+
+| material | $\mu_r$ |
+|---|---|
+| copper, wood, air | 1 |
+| nickel | some hundreds |
+| cast iron | 200 to 600 |
+| transformer steel | 2000 to 8000 |
+| mu-metal | up to 100 000 |
+
+**A warning:** the number holds only at this point of the curve. The same steel at 1.7 T may have only 400. So data books give a **curve**, not a number.
 :::remember **μᵣ = B/(μ₀H).**
 ```
 
@@ -310,6 +376,21 @@ $\mu_r = 1 + 0.000021$
 $= 1.000021$
 :::answer $\ans{\mu_r = 1.000021}$: aluminium is "almost air" magnetically, so it is useless as a core.
 **Sense check:** χ is small and positive, so aluminium is paramagnetic, just as the table says. ✓
+:::more **In words:** aluminium is 0.002% better than air. A coil with an aluminium core gives no more flux than an empty one.
+
+**Wrong turns**
+- Taking χ itself as $\mu_r$: that would be nearly no flux at all.
+- Counting zeros badly: $10^{-5}$ of 2.1: four zeros after the point.
+
+**The three families**
+
+| | χ | $\mu_r$ | example |
+|---|---|---|---|
+| diamagnetic | small, minus | a little below 1 | copper, bismuth, water |
+| paramagnetic | small, plus | a little above 1 | aluminium, air |
+| ferromagnetic | very large | hundreds to thousands | iron, nickel, cobalt |
+
+**Why do we still use aluminium** in rotors of induction motors? Not for the flux, but as conductor: its **resistivity** is low. Two different properties: do not mix them.
 :::remember **μᵣ = 1 + χ.**
 ```
 
@@ -346,6 +427,15 @@ $H l = 7.96 \times 10^{5} \times 0.4 = 3.18 \times 10^{5}\ \text{AT}$
 $I = 3.18 \times 10^{5} \div 500 = 637\ \text{A}$
 :::answer $\ans{(a)\ 0.16\ \text{A}}$; $\ans{(b)\ \text{about}\ 640\ \text{A}}$
 **Sense check:** the ratio $637 \div 0.16 \approx 4000 = \mu_r$. 640 A would melt an ordinary coil: without iron, practical machines are impossible. ✓
+:::more **One sum instead of two:** calculate wood first (all easy numbers), then divide by 4000 for iron.
+
+**Wrong turns**
+- Forgetting the length (0.4 m): 0.4 A.
+- "Wood is an insulator, so there is no field": for flux nothing is an insulator. There is no material that stops it: only better and worse roads.
+
+**What does this mean for machines?** The rotor must turn, so an air gap is needed; one makes it as small as possible: 0.3 mm in small motors, some mm in large ones. Nearly all ampere-turns go there.
+
+**When is air better?** When the core would be **full**, or losses at high frequency are too large: MRI magnets (3 T, superconducting coils), coils in radio circuits. And air never saturates: L stays the same at every current.
 :::remember **NI = Bl/μ.**
 ```
 

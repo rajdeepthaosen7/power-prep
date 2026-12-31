@@ -69,6 +69,17 @@ $X\bar Y$
 :::step Can 2 join 4? 010 and 100 differ in two bits.
 no
 :::answer $\ans{\bar XY \text{ and } X\bar Y}$. Together they are $X\oplus Y$.
+:::more **Prime implicant:** a group that cannot be made larger. **Essential:** it holds a 1 that no other group reaches. Here both are prime and both essential.
+
+**Wrong turns**
+- 3 and 4 as neighbours, since the numbers follow each other: 011 and 100 differ in all three bits.
+- 2 and 4: opposite corners do not count.
+
+**What are neighbours?** Numbers whose difference is a power of 2 **and** with only one bit changed: 2 and 3 ✓, 4 and 5 ✓, 3 and 7 ✓; but 3 and 4 not.
+
+**How many gates?** Two AND, one OR, two NOT: or one XOR: a map does not show an XOR as a big group but as a chessboard or as two blocks placed crosswise: learn to see this pattern.
+
+**Change one thing:** add 6 and 7: then X and Y cover all but 0 and 1: $f = X + Y$.
 :::remember **Pair: 1 letter gone. Four: 2 gone. Eight: 3 gone.**
 ```
 
@@ -86,6 +97,17 @@ Minimise $F(A, B, C, D) = \sum m(0, 1, 3, 7, 11)$.
 :::step All ones covered? 0, 1, 3, 7, 11.
 yes. The pair 1 and 3 is not needed.
 :::answer $\ans{F = \bar A\bar B\bar C + \bar ACD + \bar BCD}$
+:::more **A puzzle:** begin with the piece that fits only in one place.
+
+**Wrong turns**
+- Starting with the pair 1, 3, since it stands in the middle: then three more pairs are needed: four terms instead of three: right, but not minimal.
+- $\bar ACD$ with 3 and 7: which letters stay? 0011 and 0111: A = 0, C = 1, D = 1 ✓; B falls out.
+
+**Words for the exam:** prime implicants: (0,1), (1,3), (3,7), (3,11): four. Essential: three: (0,1) because of 0, (3,7) because of 7, (3,11) because of 11. "Number of essential prime implicants" is a favourite: 3.
+
+**Take out CD:** $\bar A\bar B\bar C + CD(\bar A + \bar B) = \bar A\bar B\bar C + CD\,\overline{AB}$.
+
+**Check with 1 = 0001:** first term 1 ✓. With 15: $\bar ACD = 0$, $\bar BCD = 0$ ✓: 15 is a zero.
 :::remember **Begin with the 1 that has only one way out.**
 ```
 
@@ -106,6 +128,20 @@ a group of 4: $C$
 yes
 :::answer $\ans{F = \bar A + C}$
 Without the joker it would be $\bar A\bar C + AC + \bar AB$, more than twice as many gates.
+:::more **A joker in cards:** you may take it as what you like, but nobody forces you to use it.
+
+**Wrong turns**
+- Joker as 0 out of caution: three terms.
+- Joker as a 1 that must be covered: here it is anyway, but in other maps it leads to an unneeded extra group.
+- Writing "X" in the answer.
+
+**Where do jokers come from?** Input patterns that never occur: 1010 to 1111 in BCD; or outputs nobody looks at. In a seven-segment decoder they save about half of the gates.
+
+**What does our circuit give for m₁?** $\bar A + C = 1$: the joker has been fixed as 1. A different simplification could give 0: both allowed.
+
+**As POS:** zeros at 4 and 6: $\bar A + C$ ✓: the same with a single factor.
+
+**In words:** f is 0 only if A = 1 and C = 0.
 :::remember **A joker may be used twice, or not at all.**
 ```
 
@@ -128,6 +164,16 @@ a group of 4: $(A + C)$
 yes
 :::answer $\ans{f = \bar D(A + C)(\bar A + \bar B)}$
 Check with 8 = 1000: $1\cdot(1)\cdot(0 + 1) = 1$. Good, 8 is a one.
+:::more **Which is shorter?** Ones: 2, 6 (0x10) and 8, 10 (10x0): SOP: $\bar AC\bar D + A\bar B\bar D$: 6 letters. POS: 5 letters. Exam: "simplest POS" says which one is wanted.
+
+**Wrong turns**
+- Letters as with ones: group A = 1, B = 1 gives $(\bar A + \bar B)$, not (A + B).
+- Group of zeros at D = 1: factor $\bar D$, not D.
+- Writing + between the factors: they are multiplied.
+
+**From one to the other:** $\bar D(A + C)(\bar A + \bar B) = \bar D(A\bar B + \bar AC + \bar BC)$; the last is the go-between of A: drops: $\bar D(A\bar B + \bar AC)$ ✓ the SOP.
+
+**Quick test of options:** take a one (2 = 0010): $1\cdot1\cdot1 = 1$ ✓; a zero (12 = 1100): $\bar A + \bar B = 0$ ✓. Two rows usually kill three options.
 :::remember **Zeros: circle, then write each letter the other way round and join with +.**
 ```
 
@@ -145,6 +191,16 @@ a group of 8: $Q$
 :::step Middle rows are $RS = 01$ and $11$. $S = 1$ in both, all columns.
 a group of 8: $S$
 :::answer $\ans{Q + S}$
+:::more **Don't trust the place, trust the label:** the map here is turned by 90° against the usual one: columns PQ, rows RS. The groups are the same, only the letters must be read from the edge.
+
+**Wrong turns**
+- Columns taken as RS: $S + Q$: here the result looks nearly the same by chance; in other maps not.
+- Middle columns as "P": columns 01 and 11: P changes, **Q** stays 1.
+- Many small groups: long expression, right but not simplest.
+
+**From the other side:** zeros only where Q = 0 and S = 0: the four corners: one group of four zeros: factor $Q + S$ ✓: four zeros are quicker to see than twelve ones.
+
+**The corners belong together:** 0000, 0010, 1000, 1010: the map is a tyre: left touches right, top touches bottom. As ones: $\bar Q\bar S$: the most overlooked group.
 :::remember **A group of 8 in a 4-letter map is a single letter.**
 ```
 
@@ -172,6 +228,24 @@ $\overline{D + \overline{A + C} + \overline{\bar A + \bar B}}$
 :::step De Morgan.
 $\bar D(A + C)(\bar A + \bar B)$
 :::answer $\ans{3 \text{ NOR gates}}$
+:::more **Why are NOR or NAND enough for everything?** With one kind one can build NOT (inputs joined), OR and AND: universal gates: a chip factory likes to have only one kind.
+
+**Wrong turns**
+- $\bar D$ into the last NOR: then the result has D: wrong way round.
+- 4 gates: one extra for D: only if D itself is not available (only $\bar D$ given).
+- Counting with 2-input gates only: the last one has 3 inputs: with 2-input NORs one needs more: OR of two = NOR + NOT: 5 in all.
+
+**Small numbers to remember**
+
+| function | NAND | NOR |
+|---|---|---|
+| NOT | 1 | 1 |
+| AND | 2 | 3 |
+| OR | 3 | 2 |
+| XOR | 4 | 5 |
+| XNOR | 5 | 4 |
+
+**With NAND** the same function as SOP: $\bar AC\bar D + A\bar B\bar D$: 3 NANDs too.
 :::remember **NOR only: POS. NAND only: SOP. A single letter goes in turned round.**
 ```
 

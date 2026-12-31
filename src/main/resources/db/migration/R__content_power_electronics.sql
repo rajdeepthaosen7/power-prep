@@ -362,6 +362,17 @@ blocks both
 :::step (iv): the anti-parallel diode conducts on reverse voltage.
 cannot block reverse
 :::answer $\ans{\text{(ii) and (iii)}}$
+:::more **A finger walks backwards:** start at the lower terminal with +, go up. Is there a diode whose arrow points your way? Then the switch lets the reverse voltage through.
+
+**Wrong turns**
+- "(ii) can also carry reverse current": no: it only **blocks** both ways and carries one way. Blocking and carrying are two different questions.
+- A plain IGBT without diode: most types stand only some ten volts backwards: count it as not blocking.
+
+**Where is it needed?**
+- blocks both: current source inverter, ac side of rectifiers, matrix converter
+- blocks one, carries both: voltage source inverter: IGBT + antiparallel diode: the most used switch of all
+
+**The price of (ii):** current passes two devices: two drops, about 3 V instead of 1.7: more loss. So one takes it only if blocking in both directions is really needed.
 :::remember **Series diode or thyristor: blocks both. Antiparallel diode: never.**
 ```
 
@@ -379,6 +390,22 @@ fails
 :::step (d) The extra diode across the pair carries the reverse current. Positive voltage is blocked by the IGBT and series diode, and the extra diode is reverse biased by it.
 works
 :::answer $\ans{\text{(b) and (d)}}$. Any arrangement that gives a path for reverse current and blocks positive voltage will do.
+:::more **Why must an inverter switch carry both ways?** A motor is a coil: when the voltage has already turned round, the current still runs in the old direction for a while. It needs a way back: the diode.
+
+**Wrong turns**
+- Forgetting (d), since it looks strange. In GATE questions of the type "which are correct" check **each** arrangement by itself.
+- (c): it blocks both ways, but there is no way back.
+
+**Table with quadrants**
+
+| switch | voltage blocked | current |
+|---|---|---|
+| diode | − | + |
+| MOSFET, IGBT with diode | + | + and − |
+| thyristor, IGBT + series diode | + and − | + |
+| TRIAC, two IGBTs back to back | + and − | + and − |
+
+Learn this table: nearly every question of the kind "V-I plane of the switch" is one of its rows.
 :::remember **Current both ways = antiparallel diode.**
 ```
 
@@ -418,6 +445,17 @@ $30 \times 2.0 = 60$ °C
 :::step Add the air temperature.
 $40 + 60 = 100$ °C
 :::answer $\ans{T_j = 100\ \text{°C}}$. This is safe for a silicon device rated for 125 °C or more.
+:::more **A chain of three doors:** junction → case → heat sink → air. At each door the temperature falls: 15, 9 and 36 °C. So the sink stands at 76 °C, the case at 85 °C ✓ (40 + 36, + 9).
+
+**Wrong turns**
+- Forgetting the 40 °C of the air: "60 °C".
+- Adding the resistances in parallel.
+
+**What may be the largest loss** at 125 °C? $\dfrac{85}{2.0} = 42$ W. In summer with 50 °C air: 37 W. So devices give less in hot places.
+
+**What helps most?** The largest resistance is the sink to air (1.2): a fan makes 0.4 of it: junction $40 + 30\times1.2 = 76$ °C. The $\theta_{jc}$ cannot be changed: it is built in.
+
+**For short pulses** the heat has no time to spread: then one uses the transient impedance Z(t), which is smaller.
 :::remember **T_j = T_a + P·Σθ.**
 ```
 
@@ -461,6 +499,17 @@ IGBT
 :::step (c) Thousands of volts and amperes at mains frequency: the ratings decide, and speed does not matter.
 thyristor (often light-triggered)
 :::answer $\ans{\text{(a) MOSFET, (b) IGBT, (c) thyristor}}$
+:::more **Two questions decide:** how much voltage and current? How often per second?
+
+**Why not a MOSFET at 600 V dc and 75 kW?** Its on-resistance grows with about $V^{2.5}$: at more than 100 A it would burn hundreds of watts. **Why not an IGBT at 200 kHz?** Its current dies slowly ("tail"): each switching costs energy: 200 000 times a second is too much.
+
+**Wrong turns**
+- Choosing by power alone.
+- Thyristor in a chopper: it cannot be switched off by its gate.
+
+**Newer devices:** SiC MOSFET: 1200 V and fast: electric cars. GaN: up to 650 V, very fast: tiny phone chargers.
+
+**Typical frequencies:** thyristor 50 Hz to 1 kHz, GTO some 100 Hz, IGBT up to 20 kHz (just above what we can hear), MOSFET 50 kHz to 1 MHz.
 :::remember **Small and fast: MOSFET. Middle: IGBT. Huge and slow: thyristor.**
 ```
 
@@ -610,6 +659,19 @@ $I^2r = 225 \times 0.016 = 3.6$ W
 $15 + 3.6 = 18.6$ W
 :::answer $\ans{18.6\ \text{W}}$
 Check: the drop at 15 A is $1 + 15 \times 0.016 = 1.24$ V, and $1.24 \times 15 = 18.6$ W. ✓
+:::more **Why two parts?** The battery part (1 V) takes its share of every ampere: loss ∝ I. The resistor part: loss ∝ I². At small current the first rules, at large current the second.
+
+**Wrong turns**
+- $r = \dfrac{1.8}{50} = 0.036$: this is V/I, not the slope.
+- Loss = $1.8\times15 = 27$ W: 1.8 V belongs to 50 A.
+
+**When are both equal?** $V_0I = I^2r$: I = 1/0.016 = 62.5 A.
+
+**At 50 A:** 50 + 40 = 90 W ✓ ($1.8\times50$).
+
+**How to read a graph in an exam:** lay a line along the steep part, find where it meets the voltage axis ($V_0$), take any second point for the slope. Not the curve''s own start at 0.6 V.
+
+**Reverse loss** at blocking is tiny (mA × V) and is left out, unless the question mentions it.
 :::remember **P = V₀I_avg + I_rms²r.**
 ```
 
@@ -627,6 +689,19 @@ $0.8 \times 10 = 8$ W
 :::step Resistance part.
 $200 \times 0.02 = 4$ W
 :::answer $\ans{P = 12\ \text{W}}$. (Using $I_{avg}^2 = 100$ in the second part would wrongly give 2 W.)
+:::more **One device, two "ammeters":** the battery part behaves like charging a battery: average counts. The resistor like a heater: mean square counts.
+
+**Wrong turns**
+- As shown: 2 W.
+- $I_{rms} = 10$: it is $20/\sqrt2 = 14.1$.
+
+**Quick way for on-off currents:** loss while on: $20\times(0.8 + 0.4) = 24$ W; on for half the time: 12 W ✓. For square blocks this is the shortest way.
+
+**For a half sine of 20 A peak:** average $20/\pi = 6.37$; mean square $400/4 = 100$: loss $5.1 + 2 = 7.1$ W.
+
+**For a MOSFET** only the resistor part; for an IGBT or thyristor both parts, like the diode.
+
+**So keep ready for each waveform:** average and mean square: from the signals chapter: the same table.
 :::remember **Half the time: avg I/2, rms² I²/2.**
 ```
 
@@ -688,6 +763,17 @@ $I_{RR} = 3 \times 30 = 90$ A
 :::step Charge (A × μs = μC).
 $Q_{RR} = \tfrac12 \times 90 \times 3 = 135\ \mu\text{C}$
 :::answer $\ans{I_{RR} = 90\ \text{A},\ Q_{RR} = 135\ \mu\text{C}}$
+:::more **What are these 135 µC?** While a power diode conducts, its middle layer is full of charge, like a sponge full of water. To block, the sponge must first be emptied: for 3 µs the diode conducts **backwards**.
+
+**Wrong turns**
+- $Q = I\,t = 270$: triangle: ½.
+- Adding the forward current.
+
+**Why bad?** In a chopper these 90 A run through the switch that is just turning on, on top of the load current: more heat, more disturbance. With faster turn-on (larger di/dt) $I_{RR}$ grows.
+
+**Cures:** fast-recovery diode ($t_{rr}$ < 1 µs), Schottky (no stored charge, but only up to about 100 V), SiC Schottky (up to 1200 V).
+
+**Soft or snappy?** If the second part of the triangle is steep, the current breaks off and stray inductance makes a voltage peak.
 :::remember **I_RR = t_rr·di/dt, Q = ½I_RR t_rr.**
 ```
 
@@ -703,6 +789,17 @@ $t_{rr} = 2\ \mu\text{s}$
 :::step $I_{RR} = t_{rr}\,di/dt$.
 $2 \times 25 = 50$ A
 :::answer $\ans{t_{rr} = 2\ \mu\text{s},\ I_{RR} = 50\ \text{A}}$. Check: $\tfrac12 \times 50 \times 2 = 50\ \mu$C. ✓
+:::more **One triangle, two sides:** height = slope × base; area = ½ × base × height. So area = ½ × slope × base²: two of the four things given, the other two follow.
+
+**Wrong turns**
+- Root forgotten: 4 µs.
+- µC and A/µs: C ÷ (A/µs): keep µ with µ: result in µs².
+
+**With twice the di/dt** (and the same Q): $t_{rr} = 1.41$ µs, $I_{RR} = 71$ A: time shorter by √2, peak higher by √2. This is the favourite exam form: "how do they change?" In reality Q also grows a little.
+
+**The other formula:** $I_{RR} = \sqrt{2Q\,\dfrac{di}{dt}} = \sqrt{100\times25} = 50$ ✓.
+
+**Assumption:** the whole triangle is counted as falling with di/dt, i.e. snappy recovery (tail part short): most questions do so.
 :::remember **t_rr = √(2Q/(di/dt)).**
 ```
 
@@ -743,6 +840,17 @@ $I_1 - I_2 = 0.2/0.05 = 4$ A
 :::step With $I_1 + I_2 = 100$:
 $I_1 = 52$ A, $I_2 = 48$ A
 :::answer $\ans{52\ \text{A and } 48\ \text{A}}$. Without the resistors, nearly all the current would go to diode 1.
+:::more **Why do equal-looking diodes not share?** Their curves are steep: 0.2 V difference in the drop means a large difference in current. The one that takes more gets hotter, its drop falls, and it takes still more: thermal runaway.
+
+**Wrong turns**
+- 50 A each.
+- $I_1 - I_2$ with the wrong sign: the diode with the **smaller** drop takes more.
+
+**The price:** 52² × 0.05 + 48² × 0.05 = 250 W in the resistors, more than in the diodes! So with large currents one uses coupled coils (current balancing reactors) on ac, or picks diodes with matched curves and mounts them on one sink.
+
+**With 0.01 Ω:** difference 20 A: 60 and 40.
+
+**In series** the problem is the voltage: there **parallel** resistors help. (Parallel devices: series resistors. Series devices: parallel resistors: easy to remember crosswise.)
 :::remember **V₁ + I₁R = V₂ + I₂R.**
 ```
 
@@ -896,6 +1004,17 @@ $35 < 50$: it does **not** latch, and turns off when the gate pulse ends.
 :::step If it were already fully on, compare with the holding current.
 $35 > 20$: it **stays** on.
 :::answer $\ans{\text{Turns off after the pulse; but an SCR already on at 35 mA stays on}}$
+:::more **Lighting a fire:** to get the wood burning you need a large flame (latching current). Once it burns, a small ember is enough to keep it (holding current).
+
+**Wrong turns**
+- Comparing with $I_H$ at turn-on: "35 > 20, so it stays".
+- Thinking that the gate can turn it off later.
+
+**Typical ratio:** $I_L$ = 2 to 3 × $I_H$. Latching belongs to turning **on**, holding to turning **off**: L comes with "start", H with "stop".
+
+**In the laboratory** this really happens: a student tests a big SCR with a small lamp, and it goes out as soon as the gate is released: the lamp takes too little current.
+
+**With an inductive load** the current rises slowly, so a single short pulse may end too early: next examples. The cure in practice: a train of pulses.
 :::remember **Latching > holding. First compare I_L, later I_H.**
 ```
 
@@ -957,6 +1076,17 @@ $C_j = \dfrac{5 \times 10^{-3}}{200 \times 10^6}$
 :::step Divide.
 $C_j = 0.025 \times 10^{-9} = 25 \times 10^{-12}$ F
 :::answer $\ans{C_j = 25\ \text{pF}}$
+:::more **A capacitor nobody wanted:** each blocked junction has two charged sides with an empty layer between: a capacitor. Voltage rising quickly: current $C\,dv/dt$. This current flows through the inner transistors like a gate current.
+
+**Wrong turns**
+- µs not changed: $200\times10^6$ V/s.
+- nF instead of pF.
+
+**The cure:** an R-C **snubber** in parallel: the capacitor outside takes the current and slows the voltage; the resistor limits its discharge when the SCR fires. And a resistor between gate and cathode leads the small current away.
+
+**The pair to remember:** dv/dt: capacitor **parallel** (voltage cannot jump). di/dt: coil in **series** (current cannot jump).
+
+**Change one thing:** with 100 V/µs: 2.5 mA: no firing. So the rating is a limit of steepness, not of height.
 :::remember **i = C·dv/dt. Cure: snubber.**
 ```
 
@@ -991,6 +1121,17 @@ $0.8$
 $0.008$ s $= 8$ ms
 :::answer $\ans{\text{more than } 8\ \text{ms}}$
 A pulse shorter than 8 ms ends before the current reaches 80 mA, and the SCR falls off.
+:::more **A heavy cart** with 10 H: it needs 8 ms until its speed (80 mA) is enough. Till then somebody has to push at the gate.
+
+**Wrong turns**
+- 80 A or 80 instead of 0.08.
+- Taking 80/100 without L.
+
+**Check:** slope $100/10 = 10$ A/s; after 8 ms 0.08 A ✓.
+
+**With resistance** in the load the current grows more slowly than the straight line: then $i = \dfrac VR(1 - e^{-t/\tau})$: the time gets longer. And if V/R is smaller than $I_L$, it will never latch: check this first.
+
+**In practice** 10 H is a big coil (field winding of a machine). One uses a long pulse or a train of pulses, so that the gate does not get hot: that is why pulse transformers with high-frequency trains exist.
 :::remember **t = LI_L/V.**
 ```
 
@@ -1018,6 +1159,17 @@ $0.040 - 0.0235 = 0.0165$ A
 $100/0.0165 \approx 6060\ \Omega$
 :::answer $\ans{R_{max} \approx 6.06\ \text{k}\Omega}$
 A larger R gives less than 16.5 mA, the total stays below 40 mA when the pulse ends, and the SCR does not latch.
+:::more **A shortcut for the coil:** at the beginning the rise is nearly straight: $\dfrac{V}{L}t = 500\times50\times10^{-6} = 25$ mA; exact 23.5: a bit less because of the 500 Ω. With 25 mA the result would be 6.7 kΩ: too large: the SCR would just fail. So here use the exact form.
+
+**Wrong turns**
+- "Smallest R" instead of largest: a larger R brings less help.
+- Time constant with the wrong resistor.
+
+**What does it cost?** $100^2/6060 = 1.65$ W all the time.
+
+**The other cures:** longer pulse: until 40 mA: $1 - e^{-t/\tau} = 0.2$: t = 89 µs.
+
+**Idea behind it:** a resistor reacts at once, a coil slowly. Whenever something must have current "immediately", a parallel resistor is the simple answer.
 :::remember **i_L + V/R ≥ I_L at the end of the pulse.**
 ```
 
@@ -1058,6 +1210,15 @@ $I_g = 0.5$ A
 :::step Gate voltage.
 $V_g \approx 10 \times 0.5 = 5$ V (with the 1 V offset, $V_g = 1 + 5 = 6$ V)
 :::answer $\ans{I_g \approx 0.5\ \text{A},\ V_g \approx 5\ \text{to}\ 6\ \text{V}}$
+:::more **Sprint and marathon:** nobody can sprint for an hour, but for ten seconds. The gate can bear 2.5 W for a fifth of the time.
+
+**Wrong turns**
+- $0.5\times0.2 = 0.1$ W: turned round: short pulses may be **stronger**.
+- Forgetting the 1 V: then exactly: $I_g(1 + 10I_g) = 2.5$: $I_g = 0.45$ A, $V_g = 5.5$ V: between the two rough values ✓.
+
+**Why fire hard at all?** A strong gate pulse turns on a larger area at once: the SCR stands a higher di/dt and turns on faster. So good drivers give a high peak at the start and a small rest afterwards.
+
+**Three limits of the gate:** largest voltage (~10 V), largest current (~2 A), largest average power (~0.5 W): the working point must lie inside the region, but above the least values that fire every SCR of this type.
 :::remember **P_peak = P_avg/duty.**
 ```
 
@@ -1101,6 +1262,19 @@ $\dfrac{400}{50 \times 10^6}$
 :::step Divide.
 $8 \times 10^{-6}$ H
 :::answer $\ans{L_s \ge 8\ \mu\text{H}}$
+:::more **Why so sensitive?** In the first microsecond only a spot next to the gate conducts: like a crowd at a single open door. If the current grows faster than the spot, it melts there: a "hot spot".
+
+**Wrong turns**
+- Dividing the other way.
+- 8 mH.
+
+**In easy units:** V ÷ (A/µs) = µH: 400/50 = 8 ✓.
+
+**On ac:** use the **peak**: 400 V rms: 566 V: 11.3 µH: a common trap.
+
+**Side effect:** the coil makes a voltage step at turn-off: so it goes together with a snubber.
+
+**Often no coil is needed:** wires and transformer have some µH already. A straight wire has about 1 µH per metre: 8 m of wire would do it: so in practice a few turns or a ferrite ring over the cable are enough.
 :::remember **L ≥ V/(di/dt).**
 ```
 
@@ -1130,6 +1304,18 @@ $800 \times (1 - 0.25) = 800 \times 0.75 = 600$ V
 $3000/600 = 5$
 :::answer $\ans{5\ \text{in series}}$
 In parallel: $750 / (175 \times 0.75) = 750/131.25 = 5.7$, so 6 in parallel.
+:::more **Working below the limit:** 25% derating means: of 800 V we use only 600. The rest is reserve, because devices in a row do not share evenly.
+
+**Wrong turns**
+- 3000/800 = 3.75 → 4: derating forgotten.
+- Rounding down 5.7: always **up**: 5 would be overloaded.
+- $800\times0.25 = 200$: 15 devices.
+
+**String efficiency** is the same idea: $\dfrac{3000}{5\times800} = 0.75 = 1 - 0.25$ ✓. If a question gives the efficiency instead of the derating, use: n = V/(η·V_D).
+
+**Total:** 5 × 6 = 30 thyristors.
+
+**How do they share?** In series: equal **resistors in parallel** for the steady state, R-C for fast changes. In parallel: matched drops, equal lengths of wire, one common sink, and firing at the same moment.
 :::remember **n = V/(V_D(1 − DRF)), round up.**
 ```
 
@@ -1165,6 +1351,17 @@ $120 \times 0.05 = 6$ V
 $I_x = 6/0.06 = 100$ A
 :::answer $\ans{I_x = 100\ \text{A}}$
 The larger resistor carries the smaller current.
+:::more **Two roads side by side:** more traffic on the wider one.
+
+**Wrong turns**
+- $120\times\dfrac{0.06}{0.05} = 144$: turned round.
+- Thinking the sum is 120: 120 A is only y; the load takes 220 A.
+
+**How well do they share?** 100 : 120: not bad. If the thyristor drops differ by 0.1 V: $0.1/0.05 = 2$ A more or less only: the resistors dominate.
+
+**Losses:** $100^2\times0.06 = 600$ W and $120^2\times0.05 = 720$ W: 1.3 kW: too dear for daily use: so on ac one takes a small transformer (coupled reactor): each current presses against the other until both are equal, nearly without loss.
+
+**Share of the total:** x: $\dfrac{0.05}{0.11}$: like the current divider with the **other** resistor ✓.
 :::remember **I_xR_x = I_yR_y.**
 ```
 
@@ -1299,6 +1496,17 @@ $t_c = 25 < t_q = 40$
 :::step The stored charge is not gone when the forward voltage returns.
 the SCR turns on again
 :::answer $\ans{\text{No. Increase } t_c \text{ (larger capacitor) or use a faster SCR}}$
+:::more **A tired guard:** when the current has gone, the inside is still full of charge. It needs 40 µs of quiet. If the voltage knocks after 25, the door opens by itself: no gate pulse needed.
+
+**Wrong turns**
+- Comparing the other way.
+- "Current is zero, so it is off."
+
+**Two times, two owners:** $t_q$: property of the **device** (data sheet). $t_c$: given by the **circuit**. The circuit must be the more patient one: $t_c > t_q$, usually 1.5 to 2 times.
+
+**Two classes of thyristors:** converter grade ($t_q$ 50 to 200 µs, for 50 Hz) and inverter grade (5 to 50 µs, dearer).
+
+**In a line-commutated inverter** $t_c$ is the margin angle: $\gamma/\omega$: at 5° and 50 Hz: 278 µs. If it gets too small: commutation failure: a real trouble in HVDC.
 :::remember **t_c > t_q, with margin.**
 ```
 
@@ -1368,6 +1576,17 @@ $\dfrac{100}{\pi} \times 10^{-6}$ s
 $\pi \times \dfrac{100}{\pi} \times 10^{-6} = 100 \times 10^{-6}$ s
 :::answer $\ans{100\ \mu\text{s}}$
 The 10 μs gate pulse and the 15 V do not change the time.
+:::more **A swing:** the time for one swing does not depend on how high you start. So the 15 V are unimportant, only L and C count.
+
+**Wrong turns**
+- $2\pi\sqrt{LC}$ = 200 µs: a full cycle: but the SCR stops at the first zero of the current: half.
+- Working with π numerically: the numbers are chosen so that π cancels.
+
+**What is left?** The capacitor ends at 30 V: twice the source. Then the SCR sees −15 V: it is turned off safely. Peak current: $V\sqrt{C/L} = 15$ A.
+
+**Self-commutation (class A):** the load itself brings the current to zero. Used in series inverters for heating: frequency above 1 kHz.
+
+**Why is the gate pulse not important?** The current passes the latching current after some µs, then the gate is no longer needed.
 :::remember **t = π√(LC).** The voltage does not matter.
 ```
 
@@ -1406,6 +1625,15 @@ $i_T = 5 - 10\sin(10^4t)$
 :::step Zero when $\sin(10^4t) = 0.5$, first at $10^4t = \pi/6$.
 $t = \dfrac{\pi/6}{10^4} = 52.4 \times 10^{-6}$ s
 :::answer $\ans{\approx 52\ \mu\text{s}}$
+:::more **A counter-stream:** 5 A flow down. A wave of up to 10 A comes up. When it reaches 5, nothing is left in the SCR.
+
+**Wrong turns**
+- Waiting for the peak (90°): 157 µs.
+- $\sin^{-1}(0.5) = 30$: degrees and rad/s mixed: use π/6.
+
+**Condition for success:** $I_p > I$: here 10 > 5 ✓. If the load took 12 A, it would never turn off: overload is dangerous for forced commutation: the time when one needs it most.
+
+**Will it rest long enough?** The capacitor has at this moment still $100\cos30° = 86.6$ V: this lies backwards across the SCR and then falls, as the load current discharges it: about $\dfrac{CV}{I} = \dfrac{10^{-5}\times86.6}{5} = 173$ µs ✓ more than enough.
 :::remember **I_p sin ωt = I. I_p = V√(C/L).**
 ```
 
@@ -1426,6 +1654,19 @@ $i_T = 25 + 50\sin(5 \times 10^5t)$
 $t = \dfrac{7\pi/6}{5 \times 10^5} = 7.33 \times 10^{-6}$ s
 :::answer $\ans{7.33\ \mu\text{s}}$
 The resistor does not change the ring: the LC loop closes through T itself.
+:::more **First with the wind, then against it:** half a turn helping: up to 75 A; then the ring turns round and pulls the current down.
+
+**Wrong turns**
+- π/6 at once: 1.05 µs: that is the case of the example before. Always ask first: which plate is +, and which way does the first current run?
+- Letting the load current swing too: it is fixed by 100 V and 4 Ω while T is on.
+
+**Largest current in T:** 75 A: three times the load: the device must be chosen for this.
+
+**Condition:** 50 > 25 ✓.
+
+**Picture:** draw a sine on a pedestal of 25: where does it first touch zero? At 210°: ✓ 7π/6.
+
+**This is class B (resonant pulse):** T turns itself off after a fixed time: a chopper with fixed on-time and variable frequency.
 :::remember **Aids first: 180° + sin⁻¹(I/I_p).**
 ```
 
@@ -1462,6 +1703,17 @@ $RC\ln2 = 20 \times 10^{-6}$
 :::step Solve.
 $C = \dfrac{20 \times 10^{-6}}{10 \times 0.693} = 2.89 \times 10^{-6}$ F
 :::answer $\ans{\approx 2.9\ \mu\text{F}}$ (a larger value in practice, for a margin)
+:::more **Where does ln 2 come from?** The capacitor goes from −V towards +V. It is at zero when half of the way 2V is done: $e^{-t/RC} = \frac12$: t = RC ln 2 ✓. During this time the old SCR has reverse voltage.
+
+**Wrong turns**
+- $C = t/R = 2$ µF: ln 2 forgotten: too small by 30%.
+- Using both resistors: only the one through which C is charged.
+
+**With margin 2:** 5.8 µF: take 6.8.
+
+**Note:** the supply voltage does not appear: so it works at every voltage. But at higher **load current** (smaller R) the time gets shorter: this circuit too suffers from overload.
+
+**Where used?** The oldest SCR flip-flop: turning one on kills the other: static switches and flashers. Class C.
 :::remember **t_c = RC ln 2 = 0.693RC.**
 ```
 
@@ -1579,6 +1831,17 @@ $3/2 = 1.5$
 :::step Forced gain.
 $40/3 \approx 13.3$
 :::answer $\ans{\text{ODF} = 1.5,\ \beta_f \approx 13.3}$
+:::more **Why more than needed?** β falls at high current and in the cold. With exactly 2 A it might leave saturation: then many volts remain across it, and 40 A × some volts burn it at once.
+
+**Wrong turns**
+- ODF = 2/3.
+- Forced gain larger than β: it must be **smaller**: that is the sign of saturation.
+
+**Why not ODF = 10?** The base gets flooded with charge; turning off takes longer (storage time), and the drive loses more heat. 1.5 to 3 is usual.
+
+**Loss of the drive:** about 1.5 V × 3 A = 4.5 W: for a MOSFET nearly nothing: this is why BJTs have nearly died out in power electronics.
+
+**Test for saturation in circuits:** calculate $I_C$ as if saturated and $I_B$; if $I_C < \beta I_B$: saturated ✓.
 :::remember **ODF = I_B/(I_C/β).**
 ```
 
@@ -1631,6 +1894,17 @@ $50/230 \approx 0.22$ A
 $50/10 = 5$ A
 :::answer $\ans{\text{about } 0.22\ \text{A instead of } 5\ \text{A}}$
 Quick check without a calculator: the gain is about $\beta_1\beta_2 = 200$, so the base current is about $50/200 = 0.25$ A.
+:::more **A small key turns a large key:** 0.22 A moves 50 A.
+
+**Where does the sum come from?** $I_{C1} = \beta_1I_B$; $I_{E1} = (\beta_1 + 1)I_B$ goes into the second base: $I_{C2} = \beta_2(\beta_1 + 1)I_B$. Sum: $\beta_1 + \beta_1\beta_2 + \beta_2$ ✓.
+
+**Wrong turns**
+- Adding: 30.
+- Forgetting that both collectors carry the load current.
+
+**What does one pay?** The on-drop is larger: the second transistor cannot saturate fully: $V_{BE2} + V_{CE1,sat}$: about 1.5 to 2 V instead of 0.5. And it turns off slowly, because the charge of the second base can only leave through a resistor.
+
+**Today** the same thought lives in the IGBT: a MOSFET drives a BJT: no base current at all.
 :::remember **β = β₁β₂ + β₁ + β₂.**
 ```
 
@@ -1712,6 +1986,17 @@ $I_{rms}^2 = 100 \times \tfrac12 = 50$
 $50 \times 0.15 = 7.5$ W
 :::answer $\ans{7.5\ \text{W}}$
 Using the average current (5 A) would give $25 \times 0.15 = 3.75$ W: wrong, because loss in a resistor goes with $I_{rms}^2$.
+:::more **Quick way:** while on: $10^2\times0.15 = 15$ W; half the time: 7.5 ✓.
+
+**Wrong turns** are named above. And: $I_{rms} = 5$ or 7.07² forgotten.
+
+**With duty D:** $P = DI^2R$. For a ramp from 0 to 10 A during the on-time: $\frac13$ of it: 2.5 W.
+
+**When hot:** $R_{DS(on)}$ grows by about 0.7% per degree: at 100 °C nearly 1.6 times: 12 W. Good designers calculate with the hot value.
+
+**Its bright side:** because the resistance **rises** with temperature, MOSFETs in parallel share by themselves: the hotter one takes less. Diodes and BJTs do the opposite.
+
+**Compare with an IGBT** (1.5 V fixed) at 10 A: 15 W on, 7.5 W average: the same here. At 5 A the MOSFET wins, at 20 A the IGBT.
 :::remember **P = I_rms²·R; never with the average.**
 ```
 
@@ -1752,6 +2037,19 @@ $0.02 \times 32 = 0.64\ \Omega$
 $100 \times 0.02 = 2$ W; $\ 100 \times 0.64 = 64$ W
 :::answer $\ans{0.64\ \Omega;\ 2\ \text{W against } 64\ \text{W}}$
 So at high voltage the MOSFET''s on-state loss is large, and its power handling is low. This is where the IGBT wins.
+:::more **Why such a high power?** Twice the voltage needs a layer twice as **thick**, and it must be more weakly doped to stand the field: so it also conducts worse. Both together: $2^{2.5} = 5.7$.
+
+**Wrong turns**
+- $4\times0.02$: only in proportion.
+- $4^{2.5}$ by calculator as $4\times2.5$.
+
+**Powers of 4:** $4^{2.5} = 2^5 = 32$ ✓ quick.
+
+**At 800 V:** once more × 5.7: 3.6 Ω: 360 W at 10 A: useless. An IGBT needs about 2 V: 20 W.
+
+**So the border** between MOSFET and IGBT lies at about 300 to 600 V. In silicon carbide the layer can be ten times thinner: the border moves up to 1700 V: that is why electric cars like SiC.
+
+**Super-junction MOSFETs** break this law with stripes of p and n: nearly in proportion to V.
 :::remember **R ∝ V^2.5. High voltage → IGBT.**
 ```
 
@@ -1835,6 +2133,17 @@ $100^2 \times 0.01 = 100$ W
 $70 + 100 = 170$ W
 :::answer $\ans{170\ \text{W}}$
 Using the IGBT''s line would give $1 \times 100 + 100^2 \times 0.02 = 300$ W: the wrong device.
+:::more **One-way street:** the IGBT is one-way. Traffic in the other direction takes the diode road.
+
+**Wrong turns**
+- 300 W, as said.
+- Splitting the current between both.
+
+**With a MOSFET it would be different:** its channel conducts in both directions. If its gate is on, the reverse current flows through the channel with less loss than through its diode: "synchronous rectification": in every good low-voltage supply.
+
+**When does an inverter current flow through the diodes?** When voltage and current have opposite signs: with power factor 0.8 about a fifth of the time, more when the motor brakes. In full regeneration the diodes carry most: so check their heating too.
+
+**Drop:** $0.7 + 1.0 = 1.7$ V × 100 A = 170 ✓.
 :::remember **Look at the direction first.**
 ```
 
@@ -1881,6 +2190,17 @@ $300 \times 100 \times 10^{-6} = 0.030$ J
 :::step Total.
 $0.045 + 0.030 = 0.075$ J
 :::answer $\ans{75\ \text{mJ}}$
+:::more **Two triangles of power:** first rising to $600\times150 = 90$ kW, then from 60 kW down to 0. Area: $\frac12\times90 + \frac12\times60 = 75$ mJ ✓. For a microsecond the small chip stands 90 kilowatts!
+
+**Wrong turns**
+- Using 100 A in the first part: recovery forgotten: 30 mJ instead of 45.
+- $\frac16$: this is for a purely resistive load, where both change at the same time.
+
+**From energy to power:** at 10 kHz: $0.075\times10^4 = 750$ W: more than the conduction loss! At 2 kHz: 150 W.
+
+**So the levers are:** lower frequency, faster switching (but more disturbance), a diode without recovery (SiC): the first part would be 30 mJ: 20% less in total.
+
+**µs × kW = mJ:** a handy unit trick.
 :::remember **E = V × average I × t.**
 ```
 
@@ -1909,6 +2229,17 @@ overshoot $\propto R_f$
 $60 > 40 > 15$
 :::answer $\ans{R_1 > R_3 > R_2}$
 The tallest peak also decays fastest, a second check.
+:::more **The coil pushes on:** its current cannot stop. It flows through $R_f$ and the diode. So the drain stands at $V_{DC} + IR_f$.
+
+**Wrong turns**
+- Middle place wrong: read the numbers of the tests: $R_2$ has the **lowest** peak.
+- Thinking a larger resistor protects better: for the switch it is worse.
+
+**The trade:** time constant $L/R_f$: large R: quick end of the current, high peak. No resistor (only the diode): lowest peak (0.7 V), but the current dies slowly.
+
+**Where does it matter?** Relays and injection valves should close quickly: one accepts a peak: resistor or Zener. For a motor chopper the current should **not** die: only a diode.
+
+**Rating:** 100 V supply, 2 A, 30 Ω: 160 V: the MOSFET must stand this.
 :::remember **Large R_f: high peak, quick decay.**
 ```
 
@@ -2259,6 +2590,15 @@ $\beta_{off} = 0.9/0.25 = 3.6$
 $I_{G(off)} = 900/3.6 = 250$ A
 :::answer $\ans{\beta_{off} = 3.6;\ I_{G(off)} = 250\ \text{A}}$
 A quarter of the anode current must be pulled out of the gate: that is what "small turn-off gain" means.
+:::more **Two men who hold each other up:** in an ordinary SCR they hold so tightly that nobody can part them. In a GTO they hold only just: $\alpha_1 + \alpha_2 = 1.25$, a little above 1. Pull away a quarter, and both fall.
+
+**Wrong turns**
+- Minus 1 forgotten: $\dfrac{0.9}{1.25}$.
+- $\alpha_1$ on top.
+
+**What makes the gain large?** $\alpha_1 + \alpha_2$ near to 1 and $\alpha_2$ near to 1. But then the on-drop is higher, since the device is less flooded: again a trade.
+
+**250 A out of the gate** in some µs: the driver of a GTO is a small power supply of its own. The IGCT goes further: it takes the **whole** anode current out through the gate at once (gain 1), and is therefore fast and even.
 :::remember **β_off = α₂/(α₁ + α₂ − 1).**
 ```
 
@@ -2270,6 +2610,24 @@ A GTO carries 800 A and has a turn-off gain of 4. Find the negative gate current
 :::step $I_{G(off)} = I_A/\beta_{off}$.
 $800/4 = 200$ A
 :::answer $\ans{200\ \text{A (negative)}}$
+:::more **Compare the devices for turning off 800 A**
+
+| device | what the gate must do |
+|---|---|
+| SCR | cannot: the circuit has to |
+| GTO | pull out 200 A for a short time |
+| IGCT | pull out 800 A for 1 µs |
+| IGBT | −10 V, nearly no current |
+
+**Wrong turns**
+- 3200 A.
+- Taking it for a steady current: it is a pulse; its charge counts.
+
+**Turn-on gain** is quite different: some hundreds: one ampere or two are enough.
+
+**After turn-off** a small "tail" current flows for some µs: at high voltage: this makes most of the loss, and limits GTOs to some hundred hertz.
+
+**Snubber:** a GTO always needs one: the voltage must not rise faster than some 100 V/µs.
 :::remember **I_G = I_A/β_off.**
 ```
 
@@ -2353,6 +2711,15 @@ both polarities work
 both polarities work
 :::answer $\ans{\text{either positive or negative}}$
 The sensitivity differs: I+ is best and III+ is worst.
+:::more **Two doors, one key:** the key fits in both directions, but in one of the four combinations it sticks (III+).
+
+**Wrong turns**
+- "Only positive, as with an SCR."
+- "Gate must have the same sign as MT2": best, but not necessary.
+
+**In practice** one uses either I+ and III− (gate from the same ac through a DIAC: both change sign together: every light dimmer), or I− and III− (negative gate all the time from a microprocessor supply). One avoids III+.
+
+**TRIAC or two SCRs?** TRIAC: cheap, one gate, up to about 40 A, resistive loads. Two SCRs: large current, inductive loads: each has a whole half cycle to rest; the TRIAC must block at once after zero current: at an inductive load it may fire again by itself.
 :::remember **I+ and III− are the good ones, III+ the worst.**
 ```
 
@@ -2497,6 +2864,17 @@ $\eta V_{BB} = 0.6 \times 20 = 12$ V
 :::step Add the diode drop.
 $V_P = 12 + 0.7 = 12.7$ V
 :::answer $\ans{V_P = 12.7\ \text{V}}$
+:::more **A tap on a resistor:** the bar is one long resistor; the emitter sits at 60% of its height. As long as the emitter is lower than this point, its diode is blocked. When it gets 0.7 V higher, it opens and the lower part suddenly conducts well: the capacitor empties into the gate of the SCR.
+
+**Wrong turns**
+- $0.6\times20.7$ or $12 - 0.7$.
+- η as 60%: fine, but not 60 V.
+
+**What is η?** $\dfrac{R_{B1}}{R_{B1} + R_{B2}}$: with $R_{BB}$ = 7 kΩ: 4.2 and 2.8 kΩ.
+
+**Why is it so liked for timing?** The time depends on η, R and C, but hardly on the supply voltage: if this falls, peak and charging both fall together.
+
+**After firing** the voltage falls until the valley (about 2 V): negative resistance in between.
 :::remember **V_P = ηV_BB + V_D.**
 ```
 
@@ -2532,6 +2910,17 @@ $\ln(1/0.368) = 1$
 $T = 1 \times 10^{-3}$ s $= 1$ ms
 :::answer $\ans{f = 1\ \text{kHz}}$
 Remember: with $\eta = 0.632$, $T = RC$ exactly; with $\eta = 0.5$, $T = 0.693RC$.
+:::more **Choosing 0.632 on purpose:** in one time constant a capacitor reaches 63.2%: so it fires after exactly RC.
+
+**Wrong turns**
+- $f = \dfrac{1}{2\pi RC} = 159$ Hz: this belongs to sine circuits.
+- $\ln(1 - \eta)$ without the minus.
+
+**Compare:** η = 0.5: 0.69 RC; η = 0.75: 1.39 RC.
+
+**In a 50 Hz converter** the UJT must begin anew in each half cycle: it is fed from the clipped, rectified mains: so it starts at each zero: synchronised. The first pulse fires the SCR: angle $\alpha = \omega RC\ln\dfrac{1}{1 - \eta}$: with 1 ms: 18°. With R from 10 to 90 kΩ: 18° to 162°.
+
+**The 555 timer** works in the same way, between ⅓ and ⅔ of the supply.
 :::remember **T = RC ln(1/(1 − η)).**
 ```
 
@@ -2545,6 +2934,17 @@ $(20 - 14)/(10 \times 10^{-6}) = 6/10^{-5} = 600$ kΩ
 :::step Smallest R (must not hold $I_V$ at $V_V$).
 $(20 - 2)/(6 \times 10^{-3}) = 18/0.006 = 3$ kΩ
 :::answer $\ans{3\ \text{k}\Omega < R < 600\ \text{k}\Omega}$
+:::more **A tap that is neither too tight nor too open:** too tight (600 kΩ and more): what drips in just leaks away at the peak: it never fires. Too open (below 3 kΩ): after firing so much flows in that it can never fall back: it stays on.
+
+**Wrong turns**
+- Both with the same voltage: look at which moment: largest R at the **peak** (14 V), smallest at the **valley** (2 V).
+- µA and mA mixed.
+
+**In practice** 10 kΩ to 200 kΩ: a fixed resistor of 4.7 kΩ in series with the potentiometer protects the lower limit.
+
+**Range of time with 0.1 µF** (η ≈ 0.67): $T = 1.1RC$: from 0.33 ms to 66 ms: enough for a whole half cycle of 10 ms.
+
+**The same thinking** holds for every relaxation oscillator: the resistor must cut the falling part of the curve.
 :::remember **(V_BB − V_V)/I_V < R < (V_BB − V_P)/I_P.**
 ```
 

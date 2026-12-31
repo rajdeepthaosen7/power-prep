@@ -76,6 +76,17 @@ $3/2 = 1.5$
 :::step Forced gain.
 $40/3 \approx 13.3$
 :::answer $\ans{\text{ODF} = 1.5,\ \beta_f \approx 13.3}$
+:::more **Why more than needed?** β falls at high current and in the cold. With exactly 2 A it might leave saturation: then many volts remain across it, and 40 A × some volts burn it at once.
+
+**Wrong turns**
+- ODF = 2/3.
+- Forced gain larger than β: it must be **smaller**: that is the sign of saturation.
+
+**Why not ODF = 10?** The base gets flooded with charge; turning off takes longer (storage time), and the drive loses more heat. 1.5 to 3 is usual.
+
+**Loss of the drive:** about 1.5 V × 3 A = 4.5 W: for a MOSFET nearly nothing: this is why BJTs have nearly died out in power electronics.
+
+**Test for saturation in circuits:** calculate $I_C$ as if saturated and $I_B$; if $I_C < \beta I_B$: saturated ✓.
 :::remember **ODF = I_B/(I_C/β).**
 ```
 
@@ -128,6 +139,17 @@ $50/230 \approx 0.22$ A
 $50/10 = 5$ A
 :::answer $\ans{\text{about } 0.22\ \text{A instead of } 5\ \text{A}}$
 Quick check without a calculator: the gain is about $\beta_1\beta_2 = 200$, so the base current is about $50/200 = 0.25$ A.
+:::more **A small key turns a large key:** 0.22 A moves 50 A.
+
+**Where does the sum come from?** $I_{C1} = \beta_1I_B$; $I_{E1} = (\beta_1 + 1)I_B$ goes into the second base: $I_{C2} = \beta_2(\beta_1 + 1)I_B$. Sum: $\beta_1 + \beta_1\beta_2 + \beta_2$ ✓.
+
+**Wrong turns**
+- Adding: 30.
+- Forgetting that both collectors carry the load current.
+
+**What does one pay?** The on-drop is larger: the second transistor cannot saturate fully: $V_{BE2} + V_{CE1,sat}$: about 1.5 to 2 V instead of 0.5. And it turns off slowly, because the charge of the second base can only leave through a resistor.
+
+**Today** the same thought lives in the IGBT: a MOSFET drives a BJT: no base current at all.
 :::remember **β = β₁β₂ + β₁ + β₂.**
 ```
 
@@ -209,6 +231,17 @@ $I_{rms}^2 = 100 \times \tfrac12 = 50$
 $50 \times 0.15 = 7.5$ W
 :::answer $\ans{7.5\ \text{W}}$
 Using the average current (5 A) would give $25 \times 0.15 = 3.75$ W: wrong, because loss in a resistor goes with $I_{rms}^2$.
+:::more **Quick way:** while on: $10^2\times0.15 = 15$ W; half the time: 7.5 ✓.
+
+**Wrong turns** are named above. And: $I_{rms} = 5$ or 7.07² forgotten.
+
+**With duty D:** $P = DI^2R$. For a ramp from 0 to 10 A during the on-time: $\frac13$ of it: 2.5 W.
+
+**When hot:** $R_{DS(on)}$ grows by about 0.7% per degree: at 100 °C nearly 1.6 times: 12 W. Good designers calculate with the hot value.
+
+**Its bright side:** because the resistance **rises** with temperature, MOSFETs in parallel share by themselves: the hotter one takes less. Diodes and BJTs do the opposite.
+
+**Compare with an IGBT** (1.5 V fixed) at 10 A: 15 W on, 7.5 W average: the same here. At 5 A the MOSFET wins, at 20 A the IGBT.
 :::remember **P = I_rms²·R; never with the average.**
 ```
 
@@ -249,6 +282,19 @@ $0.02 \times 32 = 0.64\ \Omega$
 $100 \times 0.02 = 2$ W; $\ 100 \times 0.64 = 64$ W
 :::answer $\ans{0.64\ \Omega;\ 2\ \text{W against } 64\ \text{W}}$
 So at high voltage the MOSFET's on-state loss is large, and its power handling is low. This is where the IGBT wins.
+:::more **Why such a high power?** Twice the voltage needs a layer twice as **thick**, and it must be more weakly doped to stand the field: so it also conducts worse. Both together: $2^{2.5} = 5.7$.
+
+**Wrong turns**
+- $4\times0.02$: only in proportion.
+- $4^{2.5}$ by calculator as $4\times2.5$.
+
+**Powers of 4:** $4^{2.5} = 2^5 = 32$ ✓ quick.
+
+**At 800 V:** once more × 5.7: 3.6 Ω: 360 W at 10 A: useless. An IGBT needs about 2 V: 20 W.
+
+**So the border** between MOSFET and IGBT lies at about 300 to 600 V. In silicon carbide the layer can be ten times thinner: the border moves up to 1700 V: that is why electric cars like SiC.
+
+**Super-junction MOSFETs** break this law with stripes of p and n: nearly in proportion to V.
 :::remember **R ∝ V^2.5. High voltage → IGBT.**
 ```
 
@@ -332,6 +378,17 @@ $100^2 \times 0.01 = 100$ W
 $70 + 100 = 170$ W
 :::answer $\ans{170\ \text{W}}$
 Using the IGBT's line would give $1 \times 100 + 100^2 \times 0.02 = 300$ W: the wrong device.
+:::more **One-way street:** the IGBT is one-way. Traffic in the other direction takes the diode road.
+
+**Wrong turns**
+- 300 W, as said.
+- Splitting the current between both.
+
+**With a MOSFET it would be different:** its channel conducts in both directions. If its gate is on, the reverse current flows through the channel with less loss than through its diode: "synchronous rectification": in every good low-voltage supply.
+
+**When does an inverter current flow through the diodes?** When voltage and current have opposite signs: with power factor 0.8 about a fifth of the time, more when the motor brakes. In full regeneration the diodes carry most: so check their heating too.
+
+**Drop:** $0.7 + 1.0 = 1.7$ V × 100 A = 170 ✓.
 :::remember **Look at the direction first.**
 ```
 
@@ -378,6 +435,17 @@ $300 \times 100 \times 10^{-6} = 0.030$ J
 :::step Total.
 $0.045 + 0.030 = 0.075$ J
 :::answer $\ans{75\ \text{mJ}}$
+:::more **Two triangles of power:** first rising to $600\times150 = 90$ kW, then from 60 kW down to 0. Area: $\frac12\times90 + \frac12\times60 = 75$ mJ ✓. For a microsecond the small chip stands 90 kilowatts!
+
+**Wrong turns**
+- Using 100 A in the first part: recovery forgotten: 30 mJ instead of 45.
+- $\frac16$: this is for a purely resistive load, where both change at the same time.
+
+**From energy to power:** at 10 kHz: $0.075\times10^4 = 750$ W: more than the conduction loss! At 2 kHz: 150 W.
+
+**So the levers are:** lower frequency, faster switching (but more disturbance), a diode without recovery (SiC): the first part would be 30 mJ: 20% less in total.
+
+**µs × kW = mJ:** a handy unit trick.
 :::remember **E = V × average I × t.**
 ```
 
@@ -406,6 +474,17 @@ overshoot $\propto R_f$
 $60 > 40 > 15$
 :::answer $\ans{R_1 > R_3 > R_2}$
 The tallest peak also decays fastest, a second check.
+:::more **The coil pushes on:** its current cannot stop. It flows through $R_f$ and the diode. So the drain stands at $V_{DC} + IR_f$.
+
+**Wrong turns**
+- Middle place wrong: read the numbers of the tests: $R_2$ has the **lowest** peak.
+- Thinking a larger resistor protects better: for the switch it is worse.
+
+**The trade:** time constant $L/R_f$: large R: quick end of the current, high peak. No resistor (only the diode): lowest peak (0.7 V), but the current dies slowly.
+
+**Where does it matter?** Relays and injection valves should close quickly: one accepts a peak: resistor or Zener. For a motor chopper the current should **not** die: only a diode.
+
+**Rating:** 100 V supply, 2 A, 30 Ω: 160 V: the MOSFET must stand this.
 :::remember **Large R_f: high peak, quick decay.**
 ```
 

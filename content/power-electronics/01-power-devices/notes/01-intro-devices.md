@@ -130,6 +130,17 @@ blocks both
 :::step (iv): the anti-parallel diode conducts on reverse voltage.
 cannot block reverse
 :::answer $\ans{\text{(ii) and (iii)}}$
+:::more **A finger walks backwards:** start at the lower terminal with +, go up. Is there a diode whose arrow points your way? Then the switch lets the reverse voltage through.
+
+**Wrong turns**
+- "(ii) can also carry reverse current": no: it only **blocks** both ways and carries one way. Blocking and carrying are two different questions.
+- A plain IGBT without diode: most types stand only some ten volts backwards: count it as not blocking.
+
+**Where is it needed?**
+- blocks both: current source inverter, ac side of rectifiers, matrix converter
+- blocks one, carries both: voltage source inverter: IGBT + antiparallel diode: the most used switch of all
+
+**The price of (ii):** current passes two devices: two drops, about 3 V instead of 1.7: more loss. So one takes it only if blocking in both directions is really needed.
 :::remember **Series diode or thyristor: blocks both. Antiparallel diode: never.**
 ```
 
@@ -147,6 +158,22 @@ fails
 :::step (d) The extra diode across the pair carries the reverse current. Positive voltage is blocked by the IGBT and series diode, and the extra diode is reverse biased by it.
 works
 :::answer $\ans{\text{(b) and (d)}}$. Any arrangement that gives a path for reverse current and blocks positive voltage will do.
+:::more **Why must an inverter switch carry both ways?** A motor is a coil: when the voltage has already turned round, the current still runs in the old direction for a while. It needs a way back: the diode.
+
+**Wrong turns**
+- Forgetting (d), since it looks strange. In GATE questions of the type "which are correct" check **each** arrangement by itself.
+- (c): it blocks both ways, but there is no way back.
+
+**Table with quadrants**
+
+| switch | voltage blocked | current |
+|---|---|---|
+| diode | − | + |
+| MOSFET, IGBT with diode | + | + and − |
+| thyristor, IGBT + series diode | + and − | + |
+| TRIAC, two IGBTs back to back | + and − | + and − |
+
+Learn this table: nearly every question of the kind "V-I plane of the switch" is one of its rows.
 :::remember **Current both ways = antiparallel diode.**
 ```
 
@@ -186,6 +213,17 @@ $30 \times 2.0 = 60$ °C
 :::step Add the air temperature.
 $40 + 60 = 100$ °C
 :::answer $\ans{T_j = 100\ \text{°C}}$. This is safe for a silicon device rated for 125 °C or more.
+:::more **A chain of three doors:** junction → case → heat sink → air. At each door the temperature falls: 15, 9 and 36 °C. So the sink stands at 76 °C, the case at 85 °C ✓ (40 + 36, + 9).
+
+**Wrong turns**
+- Forgetting the 40 °C of the air: "60 °C".
+- Adding the resistances in parallel.
+
+**What may be the largest loss** at 125 °C? $\dfrac{85}{2.0} = 42$ W. In summer with 50 °C air: 37 W. So devices give less in hot places.
+
+**What helps most?** The largest resistance is the sink to air (1.2): a fan makes 0.4 of it: junction $40 + 30\times1.2 = 76$ °C. The $\theta_{jc}$ cannot be changed: it is built in.
+
+**For short pulses** the heat has no time to spread: then one uses the transient impedance Z(t), which is smaller.
 :::remember **T_j = T_a + P·Σθ.**
 ```
 
@@ -229,6 +267,17 @@ IGBT
 :::step (c) Thousands of volts and amperes at mains frequency: the ratings decide, and speed does not matter.
 thyristor (often light-triggered)
 :::answer $\ans{\text{(a) MOSFET, (b) IGBT, (c) thyristor}}$
+:::more **Two questions decide:** how much voltage and current? How often per second?
+
+**Why not a MOSFET at 600 V dc and 75 kW?** Its on-resistance grows with about $V^{2.5}$: at more than 100 A it would burn hundreds of watts. **Why not an IGBT at 200 kHz?** Its current dies slowly ("tail"): each switching costs energy: 200 000 times a second is too much.
+
+**Wrong turns**
+- Choosing by power alone.
+- Thyristor in a chopper: it cannot be switched off by its gate.
+
+**Newer devices:** SiC MOSFET: 1200 V and fast: electric cars. GaN: up to 650 V, very fast: tiny phone chargers.
+
+**Typical frequencies:** thyristor 50 Hz to 1 kHz, GTO some 100 Hz, IGBT up to 20 kHz (just above what we can hear), MOSFET 50 kHz to 1 MHz.
 :::remember **Small and fast: MOSFET. Middle: IGBT. Huge and slow: thyristor.**
 ```
 

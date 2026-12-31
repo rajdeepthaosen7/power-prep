@@ -65,6 +65,19 @@ Demand factor.
 300 / 400
 :::answer
 Demand factor = **0.75**.
+:::more **At home:** if you switch on all that you have: geyser, iron, fan, lights, fridge: perhaps 6 kW. In reality never more than 3 at the same time: demand factor 0.5.
+
+**Wrong turns**
+- Above 1: turned round.
+- Mixing with the load factor: that has **average** on top.
+
+**Typical values:** house 0.5 to 0.7, hotel 0.3 to 0.5, factory 0.6 to 0.8, cinema nearly 1.
+
+**What is it for?** The feeder and the transformer are chosen for the maximum demand (300 kW), not for the sum of all name plates (400): this saves money.
+
+**In kVA:** at pf 0.8: 375 kVA: the transformer: 400 kVA.
+
+**The order of size:** average ≤ maximum demand ≤ connected load. So load factor and demand factor are both at most 1; only the diversity factor is above.
 :::remember **Demand factor = MD/connected load, below 1.**
 ```
 
@@ -95,6 +108,17 @@ Daily load factor.
 166.7 / 300 = 0.556
 :::answer
 Load factor ≈ **0.56**. Without a calculator: 4000 / (300 × 24) = 4000 / 7200 = 5/9 ≈ 0.56.
+:::more **In fractions of the day:** 8 h = ⅓, 16 h = ⅔. Average = $\frac13\times300 + \frac23\times100 = 166.7$ ✓: no 24 needed.
+
+**Wrong turns**
+- $(300 + 100)/2 = 200$: times are not equal.
+- Dividing by 8 h.
+
+**What would raise it?** Move work into the night: with 166.7 kW all day: factor 1. Same energy, but the station, the lines and the bill (demand charge) are much smaller.
+
+**Compare:** houses 0.1 to 0.3, small shops 0.25, heavy industry 0.8. A country as a whole: about 0.75 to 0.8.
+
+**Why does everybody want a high one?** Machines cost the same whether they run or stand. The fuller the day, the cheaper each unit: that is the whole idea of this chapter.
 :::remember **LF = energy/(MD × hours).**
 ```
 
@@ -108,6 +132,17 @@ Load factor.
 average = (2 + 1) / 2 = 1.5 units; maximum = 2 units
 :::answer
 Load factor = 1.5 / 2 = **0.75**. This shortcut works only when the load stays at each level for **equal** times.
+:::more **When is the shortcut right?** Only if each level lasts equally long. With 2 for 6 h and 1 for 18 h: average 1.25: factor 0.625, not 0.75.
+
+**Wrong turns**
+- $\frac12$: smaller ÷ larger.
+- $\frac{1}{1.5}$: average over minimum.
+
+**With three equal parts** (say 8 h shifts) 60, 40, 20: average 40, factor $\frac23$ ✓.
+
+**For a straight-line rise** from 1 to 2: average also 1.5: 0.75. For any shape: average = area ÷ time.
+
+**Units do not matter:** kW, MW or "per unit": they cancel. So you can count squares of the diagram: with area 36 squares in a box of 48: 0.75: many exam questions give a drawn curve: count squares.
 :::remember **Only for equal times!**
 ```
 
@@ -135,6 +170,17 @@ Diversity factor.
 (50 + 40 + 30) / 80 = 120 / 80
 :::answer
 Diversity factor = **1.5**.
+:::more **Rush hour at different times:** the mill peaks at 11, the houses at 19, the water works at night. The road for all together need not be as wide as the sum.
+
+**Wrong turns**
+- $\frac{80}{120} = 0.67$: that is its inverse, the **coincidence** factor.
+- Dividing by the number of consumers.
+
+**Can it be below 1?** Never: the group peak cannot exceed the sum of the single peaks. Equal to 1: all peak together.
+
+**What does it bring?** 80 kW of plant serve 120 kW of customers: 40 kW saved. Interconnecting regions brings the same: when it is evening in Assam (sunset one hour earlier), Gujarat still has sun: the peaks shift: "One nation, one grid" lives from this.
+
+**Between levels:** consumers in one street about 3, between feeders 1.3 to 1.5.
 :::remember **Diversity factor = ΣMD/MD of the group, above 1.**
 ```
 
@@ -202,6 +248,20 @@ Average load, load factor, capacity factor, utilisation factor and reserve.
 125 − 100 = 25 MW
 :::answer
 Average 50 MW, load factor **0.5**, capacity factor **0.4**, utilisation **0.8**, reserve **25 MW**. Tip: 8760 = 365 × 24 and 438 000 = 50 × 8760. Many exam numbers are built this way, so try dividing by 8760 in your head first.
+:::more **Draw three heights:** capacity 125, highest load 100, average 50. Then every factor is one height over another:
+- LF = 50/100 (average/peak)
+- UF = 100/125 (peak/capacity)
+- CF = 50/125 (average/capacity)
+
+**Wrong turns**
+- Taking the capacity for the load factor.
+- MWh and kWh: 438 000 MWh = 438 million units.
+
+**Reserve in per cent:** 25/125 = 20%.
+
+**Plant use factor** (another word!): energy ÷ (capacity × hours **in operation**): if it ran only 7000 h: $\dfrac{438\,000}{125\times7000} = 0.5$.
+
+**Which is better high?** All. A nuclear station: CF 0.8 to 0.9. Solar: 0.2, as the night cannot be changed. So comparing "1000 MW solar" with "1000 MW coal" without the capacity factor is comparing apples with pears.
 :::remember **CF = LF × UF. A year = 8760 h.**
 ```
 
@@ -217,6 +277,19 @@ The station's maximum demand and its annual energy.
 20 × 0.6 × 8760 = 12 × 8760
 :::answer
 Station MD = **20 MW**; energy = **105 120 MWh** a year.
+:::more **Downwards and upwards:** from the feeders to the station: **divide** by the diversity factor. From the station to the energy: peak → (× LF) → average → (× 8760) → year.
+
+**Wrong turns**
+- × 1.5: 45 MW: the station's peak can never be larger than the sum (30).
+- Load factor applied to 30.
+
+**Head sum:** $12\times8760 = 105\,120$ ✓.
+
+**With losses of 5%** on the feeders: the station must give 21 MW.
+
+**How big should it be built?** With 25% reserve: 25 MW: capacity factor $12/25 = 0.48$.
+
+**Units and money:** 105 million units at 5 rupees: 52 crore a year: so with one factor in your hand you can estimate a power station's income: a nice practice for interviews.
 :::remember **MD = ΣMD/DF; energy = MD × LF × 8760.**
 ```
 

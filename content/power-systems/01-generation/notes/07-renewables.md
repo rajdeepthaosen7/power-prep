@@ -80,6 +80,21 @@ P_max = FF × V_oc × I_sc = 0.75 × 21.6 × 5 = 81 W
 I_mp = P_max / V_mp = FF × I_sc / (V_mp/V_oc) = 0.75 × 5 / 0.8
 :::answer
 $V_{oc} = 21.6$ V, $I_{sc} = 5$ A, $P_{max} =$ **81 W**, $I_{mp} = 4.69$ A. Note that the number of cells cancels out of $I_{mp}$: $0.75/0.8 = 15/16$, and $5 \times 15/16 = 4.69$.
+:::more **Torches in a row:** 36 small cells of 0.6 V: enough to charge a 12 V battery, even when it is hot (each degree takes 0.3 to 0.4%).
+
+**Wrong turns**
+- Current × 36: that is for parallel.
+- Power = 21.6 × 5 = 108 W: both never appear together: fill factor.
+
+**At the working point:** 17.3 V × 4.69 A = 81 ✓.
+
+**One cell in the shade:** the whole string is blocked: like a kink in a hose. Therefore bypass diodes across each group of 18 or 20 cells.
+
+**A house with 3 kW:** 37 such modules (today 6 to 8 large ones of 400 to 500 W).
+
+**Efficiency:** area 0.5 m² in 1000 W/m²: $81/500 = 16\%$.
+
+**Daily energy:** 81 W × about 5 sun hours: 0.4 kWh: one fan for a day.
 :::remember **P_max = FF·V_oc·I_sc.**
 ```
 
@@ -114,6 +129,20 @@ Power in the wind and power from the turbine.
 0.4 × 60 kW
 :::answer
 Power in the wind = 60 kW; turbine output = **24 kW**.
+:::more **Why the cube?** Twice the wind: twice as much air per second, and each kilogram has four times the energy: 8.
+
+**Wrong turns**
+- V² instead of V³.
+- Taking the diameter for the area: A = πD²/4: 100 m² is D = 11.3 m.
+- km/h: 36 km/h = 10 m/s.
+
+**Why at most 59%?** If one took all the energy, the air would stand still behind the wheel and block the way. The best is to slow it down to a third: Betz: 16/27.
+
+**Today's big ones:** D = 150 m, 12 m/s, Cp 0.42: $0.5\times1.2\times17\,670\times1728\times0.42 = 7.7$ MW.
+
+**Tip speed ratio** about 7: the tips fly at 80 m/s.
+
+**In electricity:** the generator is a DFIG or a PM synchronous machine with converter.
 :::remember **P = ½ρAV³·C_p.**
 ```
 
@@ -127,6 +156,16 @@ Change in power.
 1.1³ = 1.331
 :::answer
 Power rises by about **33 %**.
+:::more **Quick rule:** small change × 3: +10% → a bit more than 30 ✓. −10%: $0.729$: 27% less.
+
+**Wrong turns**
+- 10% or 21%.
+
+**What follows from it?** The place decides. A site with 8 m/s gives $\left(\frac86\right)^3 = 2.4$ times as much as one with 6 m/s. That is why one builds high towers: the wind at 100 m is about 25 to 35% faster than at 20 m: twice the energy.
+
+**And the average wind is not enough:** 5 m/s all day gives 125; half the day 10 and half 0: $\frac12\times1000 = 500$: four times as much with the same average! So one needs the distribution of the wind, not only its mean.
+
+**Above the rated wind** (about 12 m/s) the blades are turned away: power stays constant; above 25 m/s: stop.
 :::remember **+10 % wind = +33 % power.**
 ```
 

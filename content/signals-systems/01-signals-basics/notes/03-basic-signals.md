@@ -120,6 +120,16 @@ Find $\displaystyle\int_{-\infty}^{\infty} (t^2 + 3)\,\delta(t - 2)\,dt$.
 $x(2) = 2^2 + 3$
 $= 4 + 3 = 7$
 :::answer $\ans{7}$
+:::more **What is an impulse?** A very short, very strong stroke with area 1. During the stroke $t^2 + 3$ has no time to change: it is 7. So 7 × area 1 = 7.
+
+**Wrong turns**
+- $x(0) = 3$: the impulse stands at 2, not at 0.
+- Limits that do not contain the impulse: $\int_3^5$ gives **0**. Always look first whether it lies inside.
+- Without the integral: $x(t)\delta(t - 2) = 7\delta(t - 2)$: still an impulse, not a number.
+
+**The cousin δ′:** picks out minus the **slope**: $\int(t^2 + 3)\delta'(t - 2)dt = -4$.
+
+**In use:** a hammer blow on a bell, lightning on a line, and mathematically: every signal is a sum of such impulses: that leads to convolution.
 :::remember **∫x(t)δ(t − t₀)dt = x(t₀).**
 ```
 
@@ -137,6 +147,15 @@ $\delta(2(t - 2)) = \tfrac12\,\delta(t - 2)$
 integral $= \tfrac12 \times e^{-2}$
 :::answer $\ans{\dfrac{1}{2e^{2}}}$
 **Trap:** forgetting the $\tfrac12$ gives $e^{-2}$; putting the impulse at $t = 4$ instead of $t = 2$ gives $e^{-4}$.
+:::more **Why ½?** Squeezing the time by 2 makes the stroke half as long at the same height: half the area.
+
+**Wrong turns** are named above; they are the wrong options of most papers. A safe way: put $u = 2t - 4$, $du = 2dt$: $\frac12\int e^{-(u+4)/2}\delta(u)du = \frac12e^{-2}$ ✓: the substitution does all by itself.
+
+**Minus sign:** δ(−2t + 4): the same as δ(2t − 4): the impulse is even: **|a|**, never a negative area.
+
+**Compare with the step:** u(2t − 4) = u(t − 2): no factor: the step does not care for squeezing.
+
+**Two impulses:** $\delta(t^2 - 4)$: zeros at ±2, each with $\dfrac{1}{|2t|} = \frac14$: $\frac14[\delta(t - 2) + \delta(t + 2)]$.
 :::remember **δ(at) = δ(t)/|a|. First take out the factor.**
 ```
 
@@ -162,6 +181,18 @@ $x(-1) = (-1)^2 + 1 = 2$
 integral $= \tfrac13 \times 2$
 :::answer $\ans{2/3}$
 Sense check: without the scaling the answer would be 2; squeezing time by 3 shrinks the impulse's area to one third ✓.
+:::more **Three steps, always the same:** (1) where? bracket = 0. (2) how much? $\dfrac{1}{|a|}$. (3) value of the rest there.
+
+**Wrong turns**
+- t = −3: the 3 inside not divided.
+- $x(-1) = 0$: $(-1)^2 = +1$.
+- Factor 3 instead of ⅓.
+
+**What if the limits were 0 to ∞?** Then −1 is outside: 0. Look at the limits before anything else: the examiner loves this.
+
+**In discrete time there is no such factor:** δ[3n + 3] is simply 1 at n = −1, else 0: a discrete impulse has a height, not an area. So δ[2n] = δ[n].
+
+**A unit:** the impulse δ(t) has the unit 1/s: that is why time scaling changes it.
 :::remember **3t + 3 = 0 → t = −1, factor ⅓.**
 ```
 
@@ -209,6 +240,17 @@ $g[n] = a^n\delta[n]$
 $a^n\delta[n] = a^0\delta[n] = \delta[n]$
 :::answer $\ans{g[n] = \delta[n]}$
 **Check by numbers** ($a = 2$): $x = 1, 2, 4, 8, \dots$; $g[0] = 1 - 0 = 1$, $g[1] = 2 - 2 \times 1 = 0$, $g[2] = 4 - 2 \times 2 = 0$. ✓
+:::more **Every sample is twice the one before** (a = 2). Take away "twice the one before": nothing is left, except for the first, which has none before it.
+
+**Wrong turns**
+- $u[n] - u[n - 1] = 0$: at n = 0 the second one has not begun.
+- Forgetting that $a^0 = 1$, also for a = 0.5.
+
+**With z:** $X = \dfrac{1}{1 - az^{-1}}$; times $(1 - az^{-1})$: 1 → δ[n] ✓. This is the whole trick in one line: the system **undoes** the exponential: an inverse filter.
+
+**In continuous time:** $\left(\dfrac{d}{dt} + a\right)e^{-at}u(t) = \delta(t)$ ✓ the same idea.
+
+**Where used:** in hearing aids and telephones to remove echoes: if the echo is known, one takes it away.
 :::remember **u[n] − u[n − 1] = δ[n].**
 ```
 
@@ -286,6 +328,15 @@ $r(1.5) - r(0.5) - 0 + 0 = 1.5 - 0.5 = 1$ ✓
 $r(2.5) - r(1.5) - r(0.5) + 0 = 2.5 - 1.5 - 0.5 = 0.5$ ✓ (half way down)
 :::answer $\ans{x(t) = r(t - 1) - r(t - 2) - r(t - 3) + r(t - 4)}$
 This is the signal of GATE 2018 Q39 ($(t - 1)u(t - 1) - (t - 2)u(t - 2) - \dots$).
+:::more **Drive along the road:** at each bend note how the slope changes: up by 1, down by 1, down by 1, up by 1. These four numbers **are** the answer.
+
+**Wrong turns**
+- Writing the slope instead of its change: at 2 "0" instead of −1.
+- Forgetting the last ramp: the signal would fall for ever below zero.
+
+**Check at the end:** the sum of all coefficients must be 0 (flat end): $1 - 1 - 1 + 1$ ✓. And $\sum c\,a = 1 - 2 - 3 + 4 = 0$: height zero ✓. Two free tests.
+
+**Differentiate:** u(t−1) − u(t−2) − u(t−3) + u(t−4): two pulses, one up, one down: slope picture ✓. Twice: four impulses. Transform then at once: $\dfrac{e^{-s} - e^{-2s} - e^{-3s} + e^{-4s}}{s^2}$.
 :::remember **Coefficient = new slope − old slope.**
 ```
 
@@ -311,6 +362,15 @@ at $2T$: $-\dfrac{1}{T}(t - 2T)u(t - 2T)$
 $1 - 1 + \dfrac{0.5T}{T} - 0 = 0.5$ ✓
 :::answer $\ans{u(t) - u(t - T) + \dfrac{t - T}{T}u(t - T) - \dfrac{t - 2T}{T}u(t - 2T)}$
 **Trap:** writing $\dfrac{t - T}{T}u(t)$ would start the ramp at $t = 0$ (below zero before $T$). The step that multiplies a ramp must switch on at the **same** time as the ramp's bracket.
+:::more **A list in two columns:** jumps (where, how much), bends (where, by how much). Then write it down without thinking.
+
+**Wrong turns** as named above; and forgetting that at T there are **both**: a jump down and a bend.
+
+**Check at t = 3T:** $1 - 1 + 2 - 1 = 1$: the signal stays at 1 for ever ✓ (slope 0 after 2T at height 1).
+
+**Transform with it:** $\dfrac1s - \dfrac{e^{-sT}}{s} + \dfrac{e^{-sT} - e^{-2sT}}{Ts^2}$: each term has one well-known partner.
+
+**Why do we not write "for 0 < t < T: 1, for …"?** One may; but with steps and ramps the signal is one formula: easy to transform, shift and feed into a system by superposition: the answer to each brick is known (step response, ramp response).
 :::remember **Jumps: u. Bends: r.**
 ```
 
@@ -328,6 +388,19 @@ $2 \times 1.5 - 4 \times 0.5 + 2 \times 0$
 $= 3 - 2 + 0 = 1$
 :::answer $\ans{x(1.5) = 1}$
 This is a triangle: slope +2 from 0 to 1 (up to height 2), then slope $2 - 4 = -2$ back to 0 at $t = 2$. At 1.5 it is half way down, at 1 ✓.
+:::more **Cross out what is still asleep:** at 1.5 the ramp from 2 has not started. Two terms are left.
+
+**Wrong turns**
+- $r(-0.5) = -0.5$: a ramp never goes below zero: this would give 0.
+- r(1.5) with the weight forgotten.
+
+**Other times:** t = 1: 2; t = 2: $4 - 4 = 0$ ✓; t = 5: $10 - 16 + 6 = 0$ ✓: it stays zero.
+
+**See the triangle from the numbers 2, −4, 2:** up with 2, then $2 - 4 = -2$, then 0. The pattern (1, −2, 1) always means a triangle.
+
+**Energy:** two ramps of height 2 and length 1: $2\times\frac43 = \frac83$.
+
+**The triangle is born** from two equal rectangles by convolution: a fact that you will use in Chapter 2.
 :::remember **r(negative) = 0.**
 ```
 

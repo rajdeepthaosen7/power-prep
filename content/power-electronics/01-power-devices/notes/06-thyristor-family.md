@@ -82,6 +82,15 @@ $\beta_{off} = 0.9/0.25 = 3.6$
 $I_{G(off)} = 900/3.6 = 250$ A
 :::answer $\ans{\beta_{off} = 3.6;\ I_{G(off)} = 250\ \text{A}}$
 A quarter of the anode current must be pulled out of the gate: that is what "small turn-off gain" means.
+:::more **Two men who hold each other up:** in an ordinary SCR they hold so tightly that nobody can part them. In a GTO they hold only just: $\alpha_1 + \alpha_2 = 1.25$, a little above 1. Pull away a quarter, and both fall.
+
+**Wrong turns**
+- Minus 1 forgotten: $\dfrac{0.9}{1.25}$.
+- $\alpha_1$ on top.
+
+**What makes the gain large?** $\alpha_1 + \alpha_2$ near to 1 and $\alpha_2$ near to 1. But then the on-drop is higher, since the device is less flooded: again a trade.
+
+**250 A out of the gate** in some µs: the driver of a GTO is a small power supply of its own. The IGCT goes further: it takes the **whole** anode current out through the gate at once (gain 1), and is therefore fast and even.
 :::remember **β_off = α₂/(α₁ + α₂ − 1).**
 ```
 
@@ -93,6 +102,24 @@ A GTO carries 800 A and has a turn-off gain of 4. Find the negative gate current
 :::step $I_{G(off)} = I_A/\beta_{off}$.
 $800/4 = 200$ A
 :::answer $\ans{200\ \text{A (negative)}}$
+:::more **Compare the devices for turning off 800 A**
+
+| device | what the gate must do |
+|---|---|
+| SCR | cannot: the circuit has to |
+| GTO | pull out 200 A for a short time |
+| IGCT | pull out 800 A for 1 µs |
+| IGBT | −10 V, nearly no current |
+
+**Wrong turns**
+- 3200 A.
+- Taking it for a steady current: it is a pulse; its charge counts.
+
+**Turn-on gain** is quite different: some hundreds: one ampere or two are enough.
+
+**After turn-off** a small "tail" current flows for some µs: at high voltage: this makes most of the loss, and limits GTOs to some hundred hertz.
+
+**Snubber:** a GTO always needs one: the voltage must not rise faster than some 100 V/µs.
 :::remember **I_G = I_A/β_off.**
 ```
 
@@ -176,6 +203,15 @@ both polarities work
 both polarities work
 :::answer $\ans{\text{either positive or negative}}$
 The sensitivity differs: I+ is best and III+ is worst.
+:::more **Two doors, one key:** the key fits in both directions, but in one of the four combinations it sticks (III+).
+
+**Wrong turns**
+- "Only positive, as with an SCR."
+- "Gate must have the same sign as MT2": best, but not necessary.
+
+**In practice** one uses either I+ and III− (gate from the same ac through a DIAC: both change sign together: every light dimmer), or I− and III− (negative gate all the time from a microprocessor supply). One avoids III+.
+
+**TRIAC or two SCRs?** TRIAC: cheap, one gate, up to about 40 A, resistive loads. Two SCRs: large current, inductive loads: each has a whole half cycle to rest; the TRIAC must block at once after zero current: at an inductive load it may fire again by itself.
 :::remember **I+ and III− are the good ones, III+ the worst.**
 ```
 
@@ -320,6 +356,17 @@ $\eta V_{BB} = 0.6 \times 20 = 12$ V
 :::step Add the diode drop.
 $V_P = 12 + 0.7 = 12.7$ V
 :::answer $\ans{V_P = 12.7\ \text{V}}$
+:::more **A tap on a resistor:** the bar is one long resistor; the emitter sits at 60% of its height. As long as the emitter is lower than this point, its diode is blocked. When it gets 0.7 V higher, it opens and the lower part suddenly conducts well: the capacitor empties into the gate of the SCR.
+
+**Wrong turns**
+- $0.6\times20.7$ or $12 - 0.7$.
+- η as 60%: fine, but not 60 V.
+
+**What is η?** $\dfrac{R_{B1}}{R_{B1} + R_{B2}}$: with $R_{BB}$ = 7 kΩ: 4.2 and 2.8 kΩ.
+
+**Why is it so liked for timing?** The time depends on η, R and C, but hardly on the supply voltage: if this falls, peak and charging both fall together.
+
+**After firing** the voltage falls until the valley (about 2 V): negative resistance in between.
 :::remember **V_P = ηV_BB + V_D.**
 ```
 
@@ -355,6 +402,17 @@ $\ln(1/0.368) = 1$
 $T = 1 \times 10^{-3}$ s $= 1$ ms
 :::answer $\ans{f = 1\ \text{kHz}}$
 Remember: with $\eta = 0.632$, $T = RC$ exactly; with $\eta = 0.5$, $T = 0.693RC$.
+:::more **Choosing 0.632 on purpose:** in one time constant a capacitor reaches 63.2%: so it fires after exactly RC.
+
+**Wrong turns**
+- $f = \dfrac{1}{2\pi RC} = 159$ Hz: this belongs to sine circuits.
+- $\ln(1 - \eta)$ without the minus.
+
+**Compare:** η = 0.5: 0.69 RC; η = 0.75: 1.39 RC.
+
+**In a 50 Hz converter** the UJT must begin anew in each half cycle: it is fed from the clipped, rectified mains: so it starts at each zero: synchronised. The first pulse fires the SCR: angle $\alpha = \omega RC\ln\dfrac{1}{1 - \eta}$: with 1 ms: 18°. With R from 10 to 90 kΩ: 18° to 162°.
+
+**The 555 timer** works in the same way, between ⅓ and ⅔ of the supply.
 :::remember **T = RC ln(1/(1 − η)).**
 ```
 
@@ -368,6 +426,17 @@ $(20 - 14)/(10 \times 10^{-6}) = 6/10^{-5} = 600$ kΩ
 :::step Smallest R (must not hold $I_V$ at $V_V$).
 $(20 - 2)/(6 \times 10^{-3}) = 18/0.006 = 3$ kΩ
 :::answer $\ans{3\ \text{k}\Omega < R < 600\ \text{k}\Omega}$
+:::more **A tap that is neither too tight nor too open:** too tight (600 kΩ and more): what drips in just leaks away at the peak: it never fires. Too open (below 3 kΩ): after firing so much flows in that it can never fall back: it stays on.
+
+**Wrong turns**
+- Both with the same voltage: look at which moment: largest R at the **peak** (14 V), smallest at the **valley** (2 V).
+- µA and mA mixed.
+
+**In practice** 10 kΩ to 200 kΩ: a fixed resistor of 4.7 kΩ in series with the potentiometer protects the lower limit.
+
+**Range of time with 0.1 µF** (η ≈ 0.67): $T = 1.1RC$: from 0.33 ms to 66 ms: enough for a whole half cycle of 10 ms.
+
+**The same thinking** holds for every relaxation oscillator: the resistor must cut the falling part of the curve.
 :::remember **(V_BB − V_V)/I_V < R < (V_BB − V_P)/I_P.**
 ```
 

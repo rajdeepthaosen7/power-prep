@@ -41,6 +41,26 @@ $3 \times (-4) = -12$
 :::step Add.
 $-4 + 1 - 12 = -15$
 :::answer $\ans{|A| = -15}$
+:::more **What is this number?** The volume of the box spanned by the three rows; minus: it is a mirror image.
+
+**Shorter way:** column 1 has a zero: $2(0 - 2) + 1(1\cdot1 - 3\cdot4) = -4 - 11 = -15$ ✓: only two small ones.
+
+**Wrong turns**
+- Middle sign forgotten: −17.
+- Small determinant turned: bc − ad.
+- Sarrus rule used for 4 × 4: works only for 3 × 3.
+
+**What changes the value?**
+
+| do | value |
+|---|---|
+| exchange two rows | sign turns |
+| row × k | × k |
+| whole matrix × k (3 × 3) | × k³ |
+| add a multiple of another row | nothing |
+| transpose | nothing |
+
+**So** $|2A| = 8\times(-15) = -120$; $|A^{-1}| = -\dfrac{1}{15}$; $|\text{adj}A| = |A|^2 = 225$: three questions from one number: the most frequent traps in this chapter.
 :::remember **Signs + − +.** Take the row with the most zeros.
 ```
 
@@ -74,6 +94,17 @@ Find $\begin{vmatrix} 1 & 0 & 0 & 0 \\ 100 & 1 & 0 & 0 \\ 100 & 200 & 1 & 0 \\ 1
 :::step Triangular: multiply the diagonal. $\fx{|A| = a_{11}a_{22}a_{33}a_{44}}$
 $1 \times 1 \times 1 \times 1$
 :::answer $\ans{|A| = 1}$. The big numbers below the diagonal do not matter.
+:::more **The big numbers are only make-up:** as soon as one looks for a product without a zero, only the diagonal is left.
+
+**Wrong turns**
+- 0: "so many zeros".
+- Calculating with 100 × 200 × 300: the examiner hopes you do.
+
+**This works for** upper triangular, lower triangular and diagonal, any size. And the eigenvalues of such a matrix are also just the diagonal entries: here 1, 1, 1, 1.
+
+**How is it used?** To find any large determinant: make zeros below the diagonal by adding rows (value unchanged), then multiply: this is what a computer does. Example: rows (1, 2), (3, 4): R₂ − 3R₁: (0, −2): 1 × (−2) = −2 ✓.
+
+**Block form:** $\begin{vmatrix} A & 0 \\ C & D \end{vmatrix} = |A||D|$: the same thought with blocks: worth looking for in 4 × 4 questions.
 :::remember **Triangular: only multiply the diagonal.**
 ```
 
@@ -87,6 +118,19 @@ $2 \times 6 - 3x = 0$
 :::step Solve.
 $12 = 3x$, $x = 4$
 :::answer $\ans{x = 4}$. Then row 1 is $\tfrac23$ of row 2.
+:::more **Same road, other scale:** (3, 6) and (2, 4): both say "the second is twice the first".
+
+**Without a determinant:** 6 is 2 × 3, so x = 2 × 2 = 4 ✓.
+
+**Wrong turns**
+- $2\times3 - 6x$: wrong diagonal.
+- x = −4: sign.
+
+**What does singular mean elsewhere?** No inverse; rank below 2; one eigenvalue is zero; $Ax = 0$ has solutions other than 0; $Ax = b$ has none or endless many. Five sentences for the same fact: GATE changes the words.
+
+**With a parameter in the diagonal:** $\begin{vmatrix} 2 - x & 3 \\ 1 & 4 - x \end{vmatrix} = 0$: $x^2 - 6x + 5 = 0$: x = 1, 5: these are just the eigenvalues.
+
+**In networks:** a singular matrix means: one equation was written twice, or a loop of ideal voltage sources.
 :::remember **|A| = 0.**
 ```
 
@@ -128,6 +172,20 @@ $\begin{bmatrix} 6 & -7 \\ -2 & 4 \end{bmatrix}$
 $\begin{bmatrix} 0.6 & -0.7 \\ -0.2 & 0.4 \end{bmatrix}$
 :::answer $\ans{A^{-1} = \begin{bmatrix} 0.6 & -0.7 \\ -0.2 & 0.4 \end{bmatrix}}$
 Check: row 1 of $A$ times column 1 of $A^{-1}$: $4(0.6) + 7(-0.2) = 2.4 - 1.4 = 1$.
+:::more **Undo:** A maps (1, 0) to (4, 2). The inverse must bring (4, 2) back: $0.6\times4 - 0.7\times2 = 1$, $-0.2\times4 + 0.4\times2 = 0$ ✓.
+
+**Wrong turns**
+- Swapping the wrong pair or changing the wrong signs: remember: **diagonal changes places, the others change signs**.
+- Forgetting to divide by 10.
+- Taking 1/4, 1/7 and so on, box by box.
+
+**Check by determinant:** $0.6\times0.4 - 0.7\times0.2 = 0.1 = \dfrac{1}{10}$ ✓.
+
+**Use:** $4x + 7y = 1$, $2x + 6y = 3$: $x = 0.6 - 2.1 = -1.5$, $y = -0.2 + 1.2 = 1$.
+
+**In control and networks** this 2 × 2 rule is needed daily: $(sI - A)^{-1}$, Z from Y parameters: $z_{11} = \dfrac{y_{22}}{\Delta y}$: exactly the exchanged diagonal!
+
+**Rules:** $(AB)^{-1} = B^{-1}A^{-1}$, $(A^T)^{-1} = (A^{-1})^T$.
 :::remember **Swap the diagonal, change the two signs, divide by |A|.**
 ```
 
@@ -150,6 +208,18 @@ $\begin{bmatrix} 1 & 1 & -1 \\ -1 & 1 & -1 \\ 0 & 0 & 2 \end{bmatrix}$
 $\begin{bmatrix} 0.5 & 0.5 & -0.5 \\ -0.5 & 0.5 & -0.5 \\ 0 & 0 & 1 \end{bmatrix}$
 :::answer $\ans{S^{-1} = \tfrac12\begin{bmatrix} 1 & 1 & -1 \\ -1 & 1 & -1 \\ 0 & 0 & 2 \end{bmatrix}}$
 Check row 1 of $S$ times column 3 of $S^{-1}$: $1(-0.5) + (-1)(-0.5) + 0(1) = 0$, as it should be (off-diagonal of $I$).
+:::more **Two shorter ways**
+- **Equations:** $x - y = p$, $x + y + z = q$, $z = r$: so $x + y = q - r$: $x = \frac12(p + q - r)$, $y = \frac12(-p + q - r)$ ✓: rows of the inverse can be read off. With so many zeros this is fastest.
+- **Options:** multiply one row of S with one column of each option: usually one check decides.
+
+**Wrong turns**
+- Transpose forgotten: (1, −1, 0) as first row.
+- Signs of the chessboard: + − + / − + − / + − +.
+- |S| from the wrong row: always the one with most zeros.
+
+**What if only one element is asked?** $(A^{-1})_{ij} = \dfrac{C_{ji}}{|A|}$: for row 1, column 3 one needs only $C_{31} = -1$: −0.5 ✓: one small determinant instead of nine. GATE often asks just this.
+
+**Check by determinant:** $|S^{-1}| = \frac12$ ✓.
 :::remember **A⁻¹ = (cofactors)ᵀ/|A|.** Don't forget the transpose.
 ```
 
@@ -163,6 +233,20 @@ $|A| = 0$, no inverse
 :::step (B): expand along column 1: $1(4 \cdot 4 - 2 \cdot 2) + 1(4 \cdot 2 - 8 \cdot 4)$.
 $12 + (8 - 32) = -12$
 :::answer $\ans{\text{(B) has an inverse}}$ ($|B| = -12 \ne 0$). Look for a row that is a multiple of another before you expand.
+:::more **Twins in the class:** if two rows say the same, the class knows less than it seems.
+
+**Wrong turns**
+- Row 3 of (B) = (1, 2, 4) and row 1 = (1, 4, 8): "half": true for the last two, but not for the first: look at **all** entries.
+- Only looking at rows: columns count too: in (A) and (B) column 3 is not a multiple of column 2: (4, 4, 2) and (8, 2, 4) ✓.
+
+**Signs of singularity to see at a glance**
+- a row or column of zeros
+- one row a multiple of another
+- one row = sum of two others (as in 1 2 3 / 4 5 6 / 7 8 9: middle = mean)
+- each row sums to zero: then $A\,[1, 1, 1]^T = 0$
+- skew-symmetric of odd order
+
+**The last but one** is the case for every nodal matrix before earthing one node: that is why the Y-bus without a reference has no inverse.
 :::remember **|A| ≠ 0 ⇔ inverse exists.**
 ```
 

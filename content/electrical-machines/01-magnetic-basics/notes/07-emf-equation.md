@@ -59,6 +59,17 @@ $222 \times 100 = 22\,200$
 $22\,200 \times 0.02 = 444$
 :::answer $\ans{E = 444\ \text{V}}$
 **Without a calculator:** $4.44 \times 50 \times 100 \times 0.02 = 4.44 \times 100 = 444$ (because $50 \times 0.02 = 1$).
+:::more **Where 4.44 comes from:** in a quarter cycle the flux grows from 0 to $\Phi_m$: average $4f\Phi_m$ per turn. Sine: rms = 1.11 × average: $4\times1.11 = 4.44$. Or: peak $2\pi f\Phi_m$, ÷ √2 = 4.44 ✓.
+
+**Wrong turns**
+- Flux given as rms: multiply by √2 first.
+- Forgetting N or f.
+
+**Volts per turn:** 4.44 V: so a second winding with 27 turns gives 120 V.
+
+**Two families of questions:** (1) Φ given, E asked: this one. (2) E given, Φ asked: the usual case in life: the mains fixes E, and the flux must follow. If the voltage is fixed, more turns mean **less** flux.
+
+**Change one thing:** 400 Hz: 3550 V with the same iron: or for 444 V one eighth of the flux: small transformers in aeroplanes.
 :::remember **E = 4.44 f N Φ_m.**
 ```
 
@@ -81,6 +92,17 @@ $N_1 \approx 330$
 $N_2 = 220 \div 6.66 \approx 33$
 :::answer $\ans{N_1 \approx 330,\ N_2 \approx 33}$
 **Sense check:** $330 \div 33 = 10 = 2200 \div 220$. ✓
+:::more **Three questions, always in this order:** How much flux can the iron carry? What does one turn give? How many turns?
+
+**Wrong turns**
+- 1.2 T × 250 = 300 Wb: cm².
+- Rounding the **secondary** first and then multiplying by 10: 33 → 330 ✓ here; in general one rounds the winding with fewer turns and then takes the other from it, to keep the ratio.
+
+**What if one wants less copper?** Larger core: more volts per turn, fewer turns. More iron, less copper: the designer balances the prices of both.
+
+**Quick check:** at 50 Hz and 1.2 T each cm² gives 0.0266 V per turn: 250 cm²: 6.66 ✓.
+
+**Wire:** for 22 kVA: 10 A and 100 A: with 2.5 A/mm²: 4 and 40 mm².
 :::remember **B·A → volts per turn → N.**
 ```
 
@@ -99,6 +121,15 @@ $A = 30 \times 10^{-4} = 3 \times 10^{-3}\ \text{m}^2$
 $B_m = 3.45 \times 10^{-3} \div (3 \times 10^{-3}) = 1.15\ \text{T}$
 :::answer $\ans{\Phi_m \approx 3.45\ \text{mWb};\ B_m \approx 1.15\ \text{T}}$
 **Sense check:** 1.15 T sits just below the knee of silicon steel, where designers like to work. ✓
+:::more **Does the load change it?** No: from no load to full load the flux stays nearly the same (within 2%). The question often adds "at full load" just to confuse.
+
+**Wrong turns**
+- Turns of the wrong winding: E and N must belong together.
+- $\sqrt2$ once more: 4.44 already contains it.
+
+**In short:** $B_m = \dfrac{E}{4.44fNA}$. Here the four things that a designer can change: more turns, more area, more frequency, less voltage: all make B smaller.
+
+**Change one thing:** put this 230 V winding on 260 V: 1.3 T: possible. On 60 Hz: 0.96 T: safe. On 40 Hz: 1.44 T: just at the knee: the no-load current rises much. So a 60 Hz device on 50 Hz is the dangerous direction.
 :::remember **Φ = E/(4.44 f N).**
 ```
 
@@ -133,6 +164,18 @@ $200 \div 25 = 8\ \text{V/Hz}$, the same as rated
 $B = 1.3\ \text{T}$
 :::answer $\ans{(a)\ 1.43\ \text{T};\ (b)\ 1.3\ \text{T}\ (\text{unchanged})}$
 **Sense check:** 10 % over-voltage pushes the core 10 % harder, past the knee, so the magnetising current will rise much more than 10 %. Halving both V and f leaves the flux alone. ✓
+:::more **V per Hz is the "filling" of the iron.** Think of water in a bucket: the voltage is the flow, half a cycle the time: level = flow × time. Lower frequency: longer time: fuller.
+
+**Wrong turns**
+- (b) half the voltage, so half the flux: 0.65 T: forgot f.
+- (b) half the frequency, so double: 2.6 T: forgot V.
+
+**Three rules from it**
+- drives: keep V/f constant: the motor keeps its flux and its torque
+- "over-fluxing" relay of a generator transformer: measures V/f, trips above about 1.1 to 1.2
+- a 60 Hz transformer on 50 Hz: only up to 83% voltage
+
+**The other direction:** 400 V, 60 Hz: 6.67: 1.08 T: less filling, less core loss: harmless.
 :::remember **B ∝ V/f.**
 ```
 
@@ -165,6 +208,17 @@ $\Delta\phi = 0$, so $e = 0$
 $\Delta\phi \div \Delta t = -0.01 \div 0.002 = -5\ \text{Wb/s}$
 $e = 50 \times (-5) = -250\ \text{V}$
 :::answer $\ans{+250\ \text{V},\ 0,\ -250\ \text{V}}$: rectangular pulses with a gap.
+:::more **Draw slope by slope:** flux: a trapezium. Voltage: a block up, a pause, a block down. If the flux were a triangle (no flat part): a square wave without pause.
+
+**Wrong turns**
+- Voltage follows the flux: a trapezium: wrong.
+- 0 V in the flat part "since there is no flux": there is a lot of it, but it does not change.
+
+**Areas:** +250 V × 2 ms = 0.5 V·s; −0.5: sum zero ✓: over a full cycle the voltage area must vanish, or the flux would not come back.
+
+**Its rms:** 250 V during 4 of 6 ms: $250\sqrt{\frac46} = 204$ V. So 4.44 does **not** hold here: it is only for sines.
+
+**Where you meet it:** full-bridge converters: just this voltage with pauses.
 :::remember **e = N · slope.**
 ```
 
@@ -183,6 +237,17 @@ $4.44 \times 50 \times 200 = 44\,400$
 $\Phi_m = 100 \div 44\,400 = 2.25\ \text{mWb}$
 :::answer $\ans{2.5\ \text{mWb (square)};\ 2.25\ \text{mWb (sine)}}$
 **Why different?** A square wave's rms and average are equal (form factor 1), so its "4.44" becomes 4. Same rms, 11 % more flux. ✓
+:::more **Volt-seconds:** half a cycle: 100 V × 10 ms = 1 V·s; in 200 turns: 5 mWb: from −2.5 to +2.5 ✓.
+
+**Wrong turns**
+- 5 mWb as peak: that is peak to peak.
+- Time 20 ms.
+
+**Compare the average voltages:** what fills the iron is the **average** of the half cycle, not the rms. Square: 100. Sine of 100 V rms: 90. Ratio 1.11 ✓: the form factor.
+
+**What follows:** a transformer behind a cheap square-wave inverter gets 11% more flux than on the mains at the same rms: if it already works near the knee, it hums and gets warm.
+
+**The other extreme:** a peaky voltage with the same rms has a smaller average: less flux: less hysteresis loss.
 :::remember **Φ_m = V/(4fN), against 4.44.**
 ```
 
@@ -232,6 +297,15 @@ $4.6 \div 2 = 2.3$
 $B = 1.4 \times 2.3 = 3.22\ \text{T}$ (if the iron could carry it)
 :::answer $\ans{\text{about}\ 4.6\ \text{mWb},\ \text{i.e.}\ 2.3\ \text{times normal}}$
 **Sense check:** steel saturates near 2 T, so the core cannot reach 3.2 T; the extra flux has to be forced through like air, and the current shoots up to many times its rated value. ✓
+:::more **Why double?** In normal work the flux swings from −1 to +1: a way of 2. At switching on it starts at 0 (not at −1) and still has to go the same way of 2: so up to 2. And if it starts at +0.3: 2.3 ✓.
+
+**Wrong turns**
+- $2 + 0.6 = 2.6$: single instead of double.
+- "Every time": only if one switches at the zero of the voltage; at the **peak** there is no shift at all. It is a matter of luck.
+
+**What does one see?** A current of 5 to 10 times the rated one, only on the primary, with one-sided peaks, dying away in some cycles or seconds.
+
+**The relay's problem:** it looks like a fault inside. But it contains much **second harmonic** (from the one-sided form): the relay looks for this and waits.
 :::remember **Worst: 2Φ_m + Φ_r → saturation, inrush.**
 ```
 

@@ -125,6 +125,19 @@ Overall efficiency of the combined cycle.
 (1 − 0.35) × 0.30 = 0.65 × 0.30 = 0.195
 :::answer
 η = 0.35 + 0.195 = **0.545, about 55 %**. Two modest machines in series beat either one alone, because the second one feeds on what the first threw away.
+:::more **The second wringing of a cloth:** the first gets 35%, what is still in it is wrung once more: 30% of the remaining 65.
+
+**Wrong turns**
+- $35 + 30 = 65\%$: the second one works only with the rest.
+- $0.35\times0.30 = 10.5\%$: that is for a chain in which the **work** passes on; here the **waste** passes on.
+
+**Why does it work?** The gas turbine starts at 1300 °C and throws away at 600 °C: just the temperature at which a steam plant likes to begin.
+
+**The best today:** 62%: 0.40 + 0.60 × 0.37.
+
+**How do the powers divide?** 0.35 : 0.195: about two thirds from gas, one third from steam ✓: typical.
+
+**In Assam:** the gas station at Lakwa and Namrup and the NEEPCO plant at Kathalguri use natural gas from the oil fields. In the exam: "combined cycle = Brayton + Rankine".
 :::remember **η = η₁ + (1 − η₁)η₂.**
 ```
 

@@ -163,6 +163,16 @@ $s \to 0$: $\dfrac{6}{3} = 2$
 :::answer
 $\ans{Y(s) = \dfrac{6}{s(s + 3)}}$, and $y$ settles at 2.
 **Sense check:** in steady state $y$ stops changing, so $y' = 0$, and $3y = 6\times1$ gives $y = 2$ ✓.
+:::more **What is gained?** Instead of guessing a solution with $e^{mt}$, you do one division. The whole time story is then in the poles: $s = 0$ (from the step: the part that stays) and $s = -3$ (from the system: the part that dies): $y = 2 - 2e^{-3t}$.
+
+**Wrong turns**
+- Final value of Y itself instead of $sY$: infinite.
+- Forgetting the 1/s of the step: that would be the impulse response.
+- Starting value not zero: $\mathcal{L}\{y'\} = sY - y(0)$.
+
+**Read off without Laplace:** time constant: bring to the form $\frac13y' + y = 2x$: $\tau = \frac13$ s, final value 2 ✓. For first order this is the quickest way.
+
+**The same as a circuit:** R-L with $L = 1$, $R = 3$, source 6 V: the current goes to $6/3 = 2$ A ✓. So you have already solved this equation many times.
 :::remember **d/dt → s, step → 1/s, end value → s·Y at s = 0.**
 ```
 
@@ -188,6 +198,17 @@ $F(0) = \dfrac{7}{29} \approx 0.241$
 :::answer
 $\ans{F(s) = \dfrac{s + 7}{(s + 2)^2 + 25},\ F(0) \approx 0.24}$
 $F(0) = \int_0^\infty f(t)\,dt$ (the weight is 1 when $s = 0$): the total area under $f$. If $f$ is the **impulse response** of a system, this area is its **DC gain** (topic 3).
+:::more **Why does damping shift?** In the integral stands $e^{-st}\cdot e^{-2t} = e^{-(s+2)t}$: wherever there was s, there is now s + 2. Nothing else happens.
+
+**Wrong turns**
+- For the cosine writing only s on top: it must be **s + 2** too.
+- $(s+2)^2 + 5$: ω must be squared.
+
+**Backwards** (more often asked): given $\dfrac{s + 7}{s^2 + 4s + 29}$: complete the square: $(s+2)^2 + 25$; split the top: $(s + 2) + 5$: cosine and sine ✓.
+
+**Poles:** $-2\pm j5$: real part = damping, imaginary part = speed of the swing. You can see the picture of the signal from the bottom alone.
+
+**Check at the start:** $f(0) = 1$; and $\lim sF = \dfrac{s^2}{s^2} = 1$ ✓.
 :::remember **sin: ω on top. cos: s + a on top.**
 ```
 
@@ -209,6 +230,19 @@ $F(s) = \dfrac{1 - e^{-2s}}{s}$
 :::answer
 $\ans{F(s) = \dfrac{1 - e^{-2s}}{s}}$
 Sense check: at $s \to 0$, $1 - e^{-2s} \approx 2s$, so $F \to 2$: the area of a 1 V, 2 s pulse is 2 ✓.
+:::more **Building with bricks:** steps are bricks. Any stair-shaped signal can be built from them: up, down, up again: each jump one brick, each with its own delay.
+
+**Wrong turns**
+- Only $\dfrac{e^{-2s}}{s}$: that is the brick that takes away.
+- $e^{+2s}$: that would be a signal known two seconds before.
+
+**Two more for practice**
+- height 5 from 1 to 3 s: $\dfrac{5(e^{-s} - e^{-3s})}{s}$
+- up 1 at 0, up again at 1, down to 0 at 2: $\dfrac{1 + e^{-s} - 2e^{-2s}}{s}$
+
+**Repeated for ever** with period T: divide by $1 - e^{-sT}$: that is the rule for periodic signals.
+
+**No pole at 0?** At s = 0 the top is zero too: so F is finite there: a signal that ends has no poles at all.
 :::remember **Delay T → e^(−sT).**
 ```
 
@@ -275,6 +309,17 @@ $\dfrac{4s^2}{s^2} = 4$
 :::answer
 $f(0^+) = 0$, $\ans{f(\infty) = 2}$; $\ans{g(0^+) = 4}$.
 Sense check: $F = \frac{10}{s(s+5)} = \frac2s - \frac{2}{s+5}$, so $f = 2 - 2e^{-5t}$: starts at 0, ends at 2 ✓.
+:::more **For G also ask for the end:** $sG$ at s = 0: 0. Its poles $-1\pm j2$ are on the left ✓: so it dies away.
+
+**Wrong turns**
+- Exchanging the two limits. A help: *start* of time = **large** s: both ends are crossed: small ↔ large.
+- Using F instead of sF.
+
+**Why does it start at 4?** Degree of the bottom one more than the top: starts with a jump to the ratio of the leading numbers: 4. Two more (as in F): starts at 0. So look at the degrees: you know the start without any limit.
+
+**And the slope at the start?** For F: next step: $s\cdot sF = \dfrac{10s}{s + 5} \to 10$: slope 10 ✓ ($2\times5$).
+
+**In questions** these two theorems save the partial fractions: use them always when only the beginning or the end is asked.
 :::remember **Start: s → ∞. End: s → 0. Always of s·F.**
 ```
 
@@ -295,6 +340,21 @@ $f(t) = -2.5 + 2.5e^{2t}$
 :::answer
 $f(t)$ grows without limit; there is **no** final value. The answer "−2.5" is wrong.
 Lesson: check the poles **before** using the final value theorem.
+:::more **A map with one missing sign:** the theorem only calculates; it does not look. It is **your** job to look at the poles.
+
+**When is it allowed?** All poles of $sF$ strictly on the left.
+
+| F(s) | sF has poles | end value |
+|---|---|---|
+| $\frac{5}{s(s+2)}$ | −2 | 2.5 ✓ |
+| $\frac{5}{s(s-2)}$ | +2 | none: runs away |
+| $\frac{5}{s^2+4}$ | ±j2 | none: swings for ever |
+| $\frac{5}{s^2(s+2)}$ | 0 | none: grows as a ramp |
+
+**Wrong turns**
+- Taking 0 for the sine: $s\cdot\frac{5}{s^2 + 4}\to0$: but a sine has no end value.
+
+**In exams** the option "−2.5" stands there on purpose, next to "does not exist". If a question on the final value looks too easy, look at the poles.
 :::remember **Only if all poles of sF lie on the left.**
 ```
 

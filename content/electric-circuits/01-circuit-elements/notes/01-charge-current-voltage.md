@@ -61,6 +61,13 @@ $\dfrac{2}{300} \approx 0.007$, less than 1 % of a wavelength
 :::answer
 $\ans{\lambda = 300\ \text{m}}$, so a 2 m cable is still "small" and can be lumped.
 Sense check: at 50 Hz the wavelength is 6000 km; 1 MHz is 20 000 times higher, so the wavelength is 20 000 times shorter: $6000\ \text{km}\div20\,000 = 0.3$ km $= 300$ m ✓.
+:::more **Why does the size matter at all?** When you close a switch, the far end of a wire does not know it at once. The news travels at nearly the speed of light: about 1 m in 3 nanoseconds. If the voltage changes slowly, both ends have the same value long before anything new happens. If it changes very fast, one end may be at its top while the other is still at zero: then "the voltage of the wire" has no meaning.
+
+**Wrong turns**
+- $\lambda = f/c$: gives 0.0033. The larger the frequency, the **shorter** the wave.
+- Comparing 2 m with 300 and forgetting the rule of thumb "below one tenth".
+
+**Change one thing:** the same cable at 100 MHz (FM radio): $\lambda = 3$ m. Now 2 m is two thirds of a wave: no KCL and KVL any more, but line theory. And at 50 Hz? The wave is 6000 km long, so even a 100 km power line may be treated as lumped (a "short line"); a 500 km line may not. It is the same question as in Power Systems.
 :::remember **Under a tenth of a wavelength: treat it as "small".**
 ```
 
@@ -90,6 +97,15 @@ $\dfrac{1}{1.602} = 0.624$
 $n = 0.624\times10^{19} = 6.24\times10^{18}$
 :::answer
 $\ans{1\ \text{C} \approx 6.24\times10^{18}\ \text{electrons}}$: about six million million million electrons.
+:::more **What does this number tell you?** An electron's charge is so small that we never count electrons. We count in coulombs, as one buys rice in kilograms and not in grains.
+
+**Wrong turns**
+- Multiplying instead of dividing: $1.6\times10^{-19}$: less than one electron in a coulomb: impossible. Many small things in a large one: the number must be huge.
+- Losing the minus sign of the power: $\dfrac{1}{10^{-19}} = 10^{+19}$.
+
+**Turn it round:** how many electrons pass each second in a wire with 1 A? One coulomb per second: again $6.24\times10^{18}$. In a lamp with 0.5 A: half of it.
+
+**A surprise:** in spite of these numbers each electron moves only a fraction of a millimetre per second. The lamp still lights at once, because the wire is already full of electrons: push at one end, and they move at the other, like water in a full pipe.
 :::remember **1 C = 6.24 · 10¹⁸ electrons.**
 ```
 
@@ -148,6 +164,15 @@ $q = 2\times10^{-3}\times30$
 $q = 60\times10^{-3} = 0.06$ C
 :::answer
 $\ans{q = 0.06\ \text{C} = 60\ \text{mC}}$. Unit trick: mA × s gives mC directly, so $2\times30 = 60$ mC ✓.
+:::more **The bucket picture:** current is the flow of a tap, charge is the water in the bucket. A tap with 2 litres a minute, open for 30 minutes: 60 litres. Nobody would divide here.
+
+**Wrong turns**
+- $q = i/t$: the units show it: ampere ÷ second is nothing we know. Ampere × second = coulomb ✓.
+- Forgetting that mA stays in the answer: 60 **m**C, not 60 C. A charge of 60 C would be a thunderstorm.
+
+**Turn it round:** 60 mC passed in 30 s: what was the current? $60/30 = 2$ mA ✓.
+
+**Where you meet it:** the battery. "5000 mAh" is just current × time: 5000 mA for one hour, or 500 mA for ten hours. In coulombs: $5\times3600 = 18\,000$ C. So a mAh is a unit of **charge**, not of energy.
 :::remember **mA · s = mC. Area under the i graph = charge.**
 ```
 
@@ -165,6 +190,15 @@ $9$
 $10^{-9}$
 :::answer
 $\ans{q = 9\times10^{-9}\ \text{C} = 9\ \text{nC}}$. Unit trick: µs × mA gives nC, and $\tfrac12\times3\times6 = 9$ ✓.
+:::more **Why half?** At the start 0, at the end 6 mA, evenly rising: so on average 3 mA. Three milliamperes for 3 µs: $3\times3 = 9$ nC ✓. "Area of a triangle" and "average × time" are the same thought.
+
+**Wrong turns**
+- $6\times3 = 18$ nC: this would be the full current from the first moment on.
+- Taking µ × m = $10^{-3}$: the powers are added: $-6 - 3 = -9$: nano.
+
+**Change one thing:** the current starts at 2 mA instead of 0 and ends at 6: average 4 mA: 12 nC (a trapezium: rectangle $2\times3 = 6$ plus triangle $\frac12\times3\times4 = 6$ ✓).
+
+**Where you meet it:** the switching of a transistor: the charge that must be cleared out at turn-off (reverse recovery) is just such a small triangle under the current curve: $Q = \frac12 I_{RM}t_{rr}$. If you can do this example, you can do that GATE question.
 :::remember **Straight rise from 0: half of base × height.**
 ```
 
@@ -184,6 +218,17 @@ $-2\times3 = -6$ C
 $8 + (-6) = 2$ C
 :::answer
 $\ans{q = +2\ \text{C}}$. 8 C went one way, then 6 C came back, so 2 C is the net transfer.
+:::more **Net or total?** The question asks for the *net* charge: what is left. If it had asked "how much charge moved in all", the answer would be $8 + 6 = 14$ C: here nothing is cancelled. Read this word carefully.
+
+**Wrong turns**
+- Width of the second part taken as 5 s instead of $5 - 2 = 3$ s: gives $8 - 10 = -2$ C.
+- Forgetting the minus: 14 C.
+
+**The bank account:** paid in 4 a day for 2 days: 8. Taken out 2 a day for 3 days: 6. Left: 2 ✓. A graph below the axis means "taken out".
+
+**Change one thing:** when is the net charge just zero? 8 C must flow back at 2 A: 4 s: so at $t = 6$ s.
+
+**Where you meet it:** a capacitor: its voltage is this net charge divided by C. In steady state the areas above and below must be equal, or the voltage would climb for ever: this is the "charge balance" of choppers.
 :::remember **Below the axis: minus.**
 ```
 
@@ -229,6 +274,15 @@ $w = 6\times0.5$
 $w = 3$ J
 :::answer
 $\ans{w = 3\ \text{J}}$. Sense check: half a coulomb gets half of 6 J ✓.
+:::more **Volt in plain words:** 6 V means: "every coulomb that passes brings 6 joules". It is like the price per kilogram. Price × weight = what you pay.
+
+**Wrong turns**
+- $w = q/v$ or $v/q$: check with units: volt × coulomb = joule. A volt **is** a joule per coulomb, so the coulomb must cancel.
+- Adding a ½: this belongs to a capacitor ($\frac12QV$), where the voltage grows while it is filled. A battery keeps its 6 V from the first coulomb to the last: no ½.
+
+**Another way:** if the 0.5 C pass in 1 s, the current is 0.5 A, the power 3 W, and in 1 s: 3 J ✓.
+
+**Change one thing:** 0.5 C from a 230 V socket: 115 J. The same charge, but each coulomb carries much more. That is why high voltage lines need only little current for much power.
 :::remember **1 V = 1 J for each C.**
 ```
 
@@ -259,6 +313,15 @@ $3 - 0 = 3$ V
 $-5$ V
 :::answer
 $\ans{v_{ab} = 5,\ v_{ac} = 2,\ v_{cb} = 3,\ v_{ba} = -5}$ (all in volts). Check: going from $a$ to $c$ and then from $c$ to $b$ adds up: $v_{ac} + v_{cb} = 2 + 3 = 5 = v_{ab}$ ✓.
+:::more **Floors of a house:** a is on floor 5, c on floor 3, b on the ground. $v_{ac}$ asks: how many floors is a above c? Two. $v_{ca}$: minus two: c lies below a.
+
+**Wrong turns**
+- $v_{cb} = v_b - v_c = -3$: letters turned round. The **first** letter comes first in the subtraction.
+- Thinking that $v_{ba} = -5$ V is "less than nothing". It only says that b is 5 V lower than a.
+
+**What if the ground is chosen elsewhere?** Take c as zero: then a = 2, b = −3. All differences stay the same: $v_{ab} = 2 - (-3) = 5$ ✓. So only differences are real; the zero is our free choice, like sea level for mountains.
+
+**The chain rule for letters:** $v_{ab} = v_{ac} + v_{cb}$: the inner letters cancel. In three-phase circuits exactly this gives the line voltage: $V_{RY} = V_{RN} + V_{NY} = V_{RN} - V_{YN}$.
 :::remember **First letter minus second. Swap letters, swap sign.**
 ```
 

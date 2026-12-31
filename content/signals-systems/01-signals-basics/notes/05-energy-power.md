@@ -87,6 +87,18 @@ $P = 8^2/2$
 $= 64/2 = 32$
 :::answer $\ans{P = 32\ \text{W}}$
 Sense check: the peak power is $8^2 = 64$ W (at the crests) and the lowest is 0 (at the zero crossings); the average sits half way ✓.
+:::more **Not needed:** 30 rad/s and 45°. The examiner gives them to see whether you know that.
+
+**Wrong turns**
+- 64: peak power.
+- $\dfrac{8}{\sqrt2} = 5.66$: this is the rms; its square is 32 ✓.
+- "Power = energy ÷ time, and the energy is infinite": right, but the time too: the quotient is finite: a **power signal**.
+
+**In a resistor of 4 Ω** with 8 V peak: $32/4 = 8$ W.
+
+**Complex exponential:** $8e^{j30t}$: size always 8: power 64: twice as much, for it consists of two parts (cos and j sin) with 32 each.
+
+**Sum of two sines** of different frequency: add the powers. Same frequency: first add as phasors, then square.
 :::remember **P = A²/2.** Frequency and phase do not matter.
 ```
 
@@ -111,6 +123,19 @@ at ∞: $e^{-\infty} = 0$; at 0: $e^{0} = 1$
 $E = 0 - \left(\dfrac{1}{-4}\right) = \dfrac14$
 :::answer $\ans{E = \tfrac14\ \text{J}}$ (an energy signal, so $P = 0$)
 **Remember the pattern:** $e^{-at}u(t)$ has $E = \dfrac{1}{2a}$ for $a > 0$. With $a = 2$: $1/4$. ✓
+:::more **Why 2a below?** Squaring doubles the speed of dying: $e^{-2t}$ → $e^{-4t}$; the area of a dying exponential is 1 over its speed: ¼.
+
+**Wrong turns**
+- $\frac12$: forgot to square.
+- $\left(\frac12\right)^2 = \frac14$: right by luck here (a = 2)! With a = 3: $\frac16$, not $\frac19$: so do not trust this way.
+
+**How fast is it there?** After 1 s: $1 - e^{-4} = 98\%$ of the energy has come.
+
+**With height A:** $\dfrac{A^2}{2a}$. Two-sided $e^{-a|t|}$: double: $\dfrac1a$.
+
+**Without u(t)** ($e^{-2t}$ for all time): for negative times it grows without end: neither energy nor power signal: both infinite.
+
+**As a circuit:** a capacitor that discharges through R: energy $\frac12CV^2$ ✓ the same integral.
 :::remember **e^(−at)u(t): E = 1/2a.**
 ```
 
@@ -125,6 +150,20 @@ $x^2 = 3^2 = 9$
 $E = 9 \times 2 = 18$
 :::answer $\ans{E = 18\ \text{J}}$
 **Rule:** a pulse of height $A$ and width $T$ has $E = A^2T$.
+:::more **In units:** 3 V on 1 Ω: 9 W for 2 s: 18 J ✓: nothing else than power × time.
+
+**Wrong turns**
+- $3\times2 = 6$: that is the area.
+- $\frac12$ in front: no capacitor here.
+
+**Change one thing**
+- twice as long: 36
+- twice as high: 72
+- moved, turned round, upside down: still 18
+
+**Is its power zero?** Energy ÷ endless time = 0: an **energy signal**. A pulse that repeats every 5 s has the average power $18/5 = 3.6$ W: then it is a power signal.
+
+**Spectrum:** the same 18 J (times 2π) are in the frequency domain: Parseval: often the only easy way to find $\int\text{sinc}^2$.
 :::remember **E = A²T.**
 ```
 
@@ -149,6 +188,17 @@ $\dfrac13$
 $E = 1 + \dfrac13 + \dfrac13 = \dfrac53$
 :::answer $\ans{E = \tfrac53}$
 **Useful fact:** a ramp from 0 to height $A$ over time $T$ has energy $A^2T/3$ (one third of the rectangle).
+:::more **Three pieces, three small sums.** Each piece may be moved to 0 and turned round, as this does not change energy.
+
+**Wrong turns**
+- Ramp with ½: that is its area. Energy: ⅓.
+- Putting the four ramps in one bracket, squaring and multiplying out: a page of work and many chances for mistakes.
+
+**Compare:** full rectangle of 3 s: 3; trapezium $\frac53$: a little more than half ✓ plausible.
+
+**General ramp from a to b:** $\dfrac{a^2 + ab + b^2}{3}T$. With a = 0: $\dfrac{b^2T}{3}$ ✓. This formula also gives the rms of all straight-line currents in converters: learn it once for both subjects.
+
+**With height 2:** 4 times: $\frac{20}{3}$.
 :::remember **Ramp: A²T/3.**
 ```
 
@@ -163,6 +213,17 @@ $4^2 \times 2/3 = 16 \times 2/3 = 32/3$
 $2 \times 32/3 = 64/3$
 :::answer $\ans{E = 64/3 \approx 21.3\ \text{J}}$
 Sense check: a full rectangle of height 4 and width 4 s would have $16 \times 4 = 64$ J; the triangle has one third of that ✓.
+:::more **The third of the box:** a cone has a third of the volume of the cylinder: the same ∫x².
+
+**Wrong turns**
+- Area: $\frac12\times4\times4 = 8$; squared 64: no.
+- Only one ramp: 32/3.
+
+**Does the place of the top matter?** No: rise in 1 s and fall in 3 s: $\frac{16}{3}(1 + 3) = 21.3$ ✓ the same.
+
+**As a voltage between −4 and +4** (going through zero): also a third of the peak square: so mean square is $\frac{16}{3}$ for every triangle that touches zero or is symmetric to it.
+
+**Rms over the 4 s:** $\sqrt{21.3/4} = 2.31 = \dfrac{4}{\sqrt3}$ ✓.
 :::remember **Triangle: a third of the rectangle.**
 ```
 
@@ -199,6 +260,20 @@ $E/2$
 $4 \times E/2 = 2E$
 :::answer $\ans{E_y = 2E}$, so $c = 2.0$ (GATE 2024 Q53)
 **Check with a pulse:** take $x$ = 1 on $(0, 1)$, $E = 1$. Then $2x(2t - 1)$ = 2 on $(0.5, 1)$: energy $2^2 \times 0.5 = 2$. ✓
+:::more **Three questions, three factors:** moved? (1). Squeezed by a? (÷|a|). Higher by A? (×A²).
+
+**Wrong turns**
+- $2E\times2$: squeezing makes shorter: **less** energy.
+- Height only × 2.
+- Letting the −1 play a role.
+
+**Test with a simple pulse,** as above: always possible, and safer than memory.
+
+**When does the energy stay the same?** If $A^2 = |a|$: √2·x(2t): in wavelets one uses just this.
+
+**For power signals** squeezing changes nothing: cos 2t has the same power as cos t: the average does not ask how fast. So first decide: energy or power?
+
+**Turned round** (a = −2): the same: |a|.
 :::remember **A²E/|a|.**
 ```
 
@@ -213,6 +288,17 @@ $6 \div \tfrac14 = 6 \times 4 = 24$
 $24 \times 4 = 96$
 :::answer $\ans{E_y = 96\ \text{J}}$
 Sense check with a pulse of height 1, width 6 ($E = 6$): $y$ is height 2, width 24, energy $4 \times 24 = 96$ ✓.
+:::more **Careful with ¼:** a = ¼ means **longer**: dividing by a quarter is multiplying by 4.
+
+**Wrong turns**
+- $6\times4\div4 = 6$: treated as squeezed.
+- $6\times2\times4 = 48$: height not squared.
+
+**In a sentence:** "four times as long, twice as high: four times the time, four times the power: sixteen times the energy": $6\times16 = 96$ ✓: no formula.
+
+**Turn it round:** which A keeps 6 J with x(t/4)? $A^2\times4 = 1$: A = ½.
+
+**Practical meaning:** radar: a long weak pulse can carry as much energy as a short strong one: the transmitter need not be so powerful. What counts for the range is the energy.
 :::remember **A²E/|a| with a = ¼.**
 ```
 
@@ -229,6 +315,24 @@ $\int_{-T}^{T} u^2(t)\,dt = \int_0^{T} 1\,dt = T$
 $P = \dfrac{T}{2T} = \dfrac12$
 :::answer $\ans{P = \tfrac12\ \text{W}}$; $u(t)$ is a power signal (its energy is infinite).
 The step is "on" for half of all time, so it has half the power of the constant 1.
+:::more **Half of eternity:** the step was off for all the past, on for all the future.
+
+**Wrong turns**
+- P = 1: only the time from 0 on: the average must go over **all** time.
+- E = ½.
+
+**Compare**
+
+| signal | power |
+|---|---|
+| constant 1 | 1 |
+| u(t) | ½ |
+| sin t | ½ |
+| sin t · u(t) | ¼ |
+
+**And r(t)?** Energy infinite, power infinite: neither nor. $e^{-t}u(t)$: energy ½.
+
+**The three boxes:** ends or dies → energy signal. Goes on with limited size → power signal. Grows without limit → neither. With this sentence you can sort any signal in some seconds.
 :::remember **P = ½; E infinite.**
 ```
 
@@ -251,6 +355,17 @@ $2^2 = 4$, $(-1)^2 = 1$, $3^2 = 9$
 $4 + 1 + 9 = 14$
 :::answer $\ans{E = 14}$
 The negative sample adds energy too; squaring removes its sign.
+:::more **Like adding up small bills:** 4 + 1 + 9.
+
+**Wrong turns**
+- $(2 - 1 + 3)^2 = 16$: first square, then add.
+- $-1$ as −1.
+
+**Moving the list** or reading it backwards: still 14. Putting zeros between the samples: still 14 (while stretching a continuous signal changes its energy!).
+
+**With the sum:** $X(0) = \sum x[n] = 4$ is the DC value of its spectrum; energy is something else.
+
+**Parseval for the DFT:** $\dfrac13\sum|X[k]|^2 = 14$ ✓: $X[0] = 4$, $X[1] = 2 - e^{-j120°} + 3e^{-j240°} = 1 + j3.46$ (size² 13), $X[2]$ the same size: $\dfrac{16 + 13 + 13}{3} = 14$.
 :::remember **E = Σx²[n].**
 ```
 
@@ -273,6 +388,17 @@ $E = 1/(1 - 0.36) = 1/0.64$
 $1/0.64 = 1.5625$
 :::answer $\ans{E = 1.5625}$
 Sense check: the first sample alone gives 1, the next $0.36$, then $0.13$; the total is a little more than $1 + 0.36 + 0.13 = 1.49$ ✓.
+:::more **Each new sample brings 36% of the energy before:** 1 + 0.36 + 0.13 + 0.05 + … = 1.56.
+
+**Wrong turns**
+- $\dfrac{1}{1 - 0.6} = 2.5$: this is the **sum**, not the energy.
+- $\dfrac{1}{2a}$: belongs to continuous time.
+
+**When is it finite?** |a| < 1. For a = 1 it is the step: endless energy, power ½. For a = −0.6: also 1.5625: signs do not matter.
+
+**How many samples have 99%?** $0.36^N = 0.01$: N ≈ 4.5: five samples: so a computer needs to keep only five numbers.
+
+**Starting at n = 2:** $0.36^2\times1.5625 = 0.2025$: the tail alone: a small variation that is often asked.
 :::remember **E = 1/(1 − a²).**
 ```
 
@@ -294,6 +420,15 @@ $0, 0.25, 0.5, 0.75, 1, 0.75, 0.5, 0.25, 0$
 $1 + 2 \times (0.5625 + 0.25 + 0.0625) = 1 + 2 \times 0.875 = 2.75$
 :::answer $\ans{E_1 = 3.75 > E_2 = 2.75}$
 The continuous signals have equal energy ($2/3$ each), but the samples do not: $x_1$ has two samples at the full height 1, $x_2$ only one.
+:::more **Where does the difference come from?** At the edges ±1 the first signal has full height, the second zero; in the middle just reversed. But the middle is **one** sample, the edges are two.
+
+**Wrong turns**
+- "The energies are equal, since the curves have equal energy."
+- Counting 8 samples instead of 9: from −1 to 1 in steps of 0.25: $\dfrac{2}{0.25} + 1 = 9$: fence posts!
+
+**With finer sampling** the difference gets smaller: energy × T: $3.75\times0.25 = 0.94$ and $2.75\times0.25 = 0.69$: both go to 0.667.
+
+**As an integral:** $T\sum x^2\approx\int x^2dt$: the sample sum is a rough integral: with ends counted half it would be the trapezoidal rule: then both give 0.6875 ✓ the same.
 :::remember **Samples need not have the energy ratio of the curves.**
 ```
 

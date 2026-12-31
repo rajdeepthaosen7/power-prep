@@ -53,6 +53,19 @@ $480 \times 10^{-6}$
 $4.8 \times 10^{-6}$ H/rad
 :::answer $\ans{4.8\ \mu\text{H/rad}}$
 The 120° is not needed: the torque already gives it.
+:::more **Look at the size:** 4.8 µH per radian: tiny: the coil has perhaps 100 µH, and it changes only by some µH from zero to full scale.
+
+**Wrong turns**
+- $\dfrac{T}{I^2}$ without the 2.
+- Dividing by 120°.
+
+**Per degree:** 0.084 µH.
+
+**What follows for the scale?** $\theta = \dfrac{I^2}{2k}\dfrac{dL}{d\theta}$: if dL/dθ were constant, the scale would be quadratic: crowded at the beginning. By shaping the iron one makes it nearly even in the upper part.
+
+**Why ac and dc?** I²: the direction does not matter: average torque ∝ average of i²: true rms ✓.
+
+**Errors of this type:** hysteresis (reads differently going up and down on dc), stray fields, frequency (the coil's own inductance in a voltmeter), heating.
 :::remember **T = ½I² dL/dθ.** The angle is only there to confuse.
 ```
 
@@ -72,6 +85,16 @@ $37.5 = 25\theta + 6.25\theta = 31.25\theta$
 :::step Divide.
 $\theta = 37.5/31.25 = 1.2$ rad
 :::answer $\ans{\theta = 1.2\ \text{rad}}$
+:::more **In micro-units everything stays small and whole:** µH/rad × A² = µN·m ✓. So write "all in µ" and forget the powers of ten.
+
+**Wrong turns**
+- Derivative of $\frac14\theta^2$: $\frac12\theta$ ✓, not $\frac14\theta$.
+- Dropping the θ on the left: 37.5/25 = 1.5 rad: the usual wrong option.
+- Degrees: 1.2 rad = 69°.
+
+**Check:** left: $12.5\times(3 - 0.6) = 30$; right: $25\times1.2 = 30$ ✓. Always put the result back: ten seconds.
+
+**At 10 A:** $50(3 - 0.5\theta) = 25\theta$: θ = 3 rad? $150 = 50\theta$ ✓: four times the torque, but only 2.5 times the deflection: the scale is less than quadratic: that is what the −θ²/4 is for.
 :::remember **½I² dL/dθ = kθ.**
 ```
 
@@ -106,6 +129,18 @@ $324 + 50 + 24.5 = 398.5$
 $\sqrt{398.5} \approx 19.96 \approx 20$ A
 :::answer $\ans{\text{PMMC } 18\ \text{A},\ \text{MI } 20\ \text{A}}$
 The MI meter always reads at least as much as the PMMC meter (rms ≥ average).
+:::more **Two eyes:** the PMMC eye sees only the calm level of the sea; the moving-iron eye sees the waves too.
+
+**Wrong turns**
+- $18 + 10 + 7$.
+- $18^2 + 10^2 + 7^2$ without halves: 21.8.
+- rms of the parts first: 18, 7.07, 4.95, then plain sum: 30.
+
+**Other instruments in the same circuit:** hot wire and electrodynamic: 20 A (rms). Rectifier type: average of |i|: since i never gets negative (18 > 17): 18 × 1.11 = 20 (by chance!).
+
+**Without dc:** PMMC zero, MI 8.6 A. A popular trap: "a PMMC in an ac circuit shows zero", though it may burn.
+
+**The ac part alone:** $\sqrt{398.5 - 324} = 8.63$ ✓.
 :::remember **MI: √(I₀² + I₁²/2 + I₂²/2).**
 ```
 
@@ -121,6 +156,24 @@ $\dfrac{100}{\sqrt3}$
 :::step $\sqrt3 \approx 1.732$.
 $100/1.732 \approx 57.7$ V
 :::answer $\ans{\approx 57.7\ \text{V}}$
+:::more **Compare the readings on this voltage**
+
+| instrument | shows |
+|---|---|
+| moving iron | 57.7 |
+| PMMC | 50 |
+| rectifier type (scale for sines) | 55.5 |
+| peak meter | 100 |
+
+**Wrong turns**
+- 70.7: for a sine.
+- Period and frequency (50 Hz) used: not needed.
+
+**Where does the third come from?** $\int_0^1x^2dx = \frac13$. The place where it is needed again and again: ripple of choppers, magnetising current, triangle generator.
+
+**A saw-tooth from −50 to +50:** rms $50/\sqrt3 = 28.9$; PMMC 0.
+
+**A small doubt:** the coil of a real MI voltmeter has inductance: for the sharp edges of a saw-tooth it reads a little too low. In the exam: ideal.
 :::remember **Saw-tooth and triangle: V_m/√3.**
 ```
 
@@ -172,6 +225,19 @@ reading $= 250 \times \dfrac{2500}{2549}$
 :::step Ratio ($2549 - 2500 = 49$, and $49/2549 \approx 0.0192$).
 $\dfrac{2500}{2549} \approx 1 - 0.0192 = 0.981$
 :::answer $\ans{\text{reads about } 1.9\%\ \text{low}\ (\approx -1.9\%)}$
+:::more **The large resistor protects:** the coil alone changes by 15%; but it is only an eighth of the whole: so 2% remain.
+
+**Wrong turns**
+- $\dfrac{49}{320} = 15\%$.
+- Sign: more resistance → less current → reads **low**.
+
+**What is meant by "zero temperature coefficient"?** Manganin: does not change: called swamping resistance. The larger its share, the better: on the 500 V range only 1% error, on 50 V (500 Ω in all) nearly 10%: low ranges suffer most.
+
+**Short time measurement:** cold: no error. So press the button, read, release.
+
+**Quick estimate:** ΔR/R = 49/2500 = 1.96% ✓.
+
+**Is the deflection proportional to the current?** In an MI meter to I², but its scale is marked for this: so the **reading** goes with I ✓.
 :::remember **Error ≈ ΔR/R_total.**
 ```
 

@@ -68,6 +68,15 @@ $I_2 = 800 \div 200 = 4\ \text{A}$
 B rises by $1.6 \div 1.2 = 1.33$ times; the current rises by $4 \div 0.6 = 6.7$ times.
 :::answer $\ans{0.6\ \text{A at 1.2 T};\ 4\ \text{A at 1.6 T}}$
 **Sense check:** one-third more flux for nearly seven times the current: that is what "past the knee" means. ✓
+:::more **Inside the iron:** it is made of tiny regions (domains), each a small magnet. A weak push turns the willing ones: B climbs fast. In the end nearly all point one way; what is left is only what air would give.
+
+**Wrong turns**
+- "B 1.33 times, so current 1.33 times: 0.8 A": this straight-line thinking is wrong beyond the knee.
+- Using $\mu_r$ from point 1 for point 2.
+
+**What follows:** a transformer fed with 10% too much voltage must make 10% more flux, and its no-load current may double. It hums louder and gets hot.
+
+**Good use of saturation:** a dc shunt generator settles at a steady voltage only because its curve bends. With a straight line it would have no fixed point. So the bend is an enemy in transformers and a friend here.
 :::remember **A third more B, seven times the current.**
 ```
 
@@ -94,6 +103,15 @@ $\mu_0 H = 12.566 \times 10^{-7} \times 2000 = 2.513 \times 10^{-3}$
 $\mu_r = 1.6 \div (2.513 \times 10^{-3}) = 0.637 \times 10^{3} = 637$
 :::answer $\ans{(a)\ \mu_r \approx 3200;\ (b)\ \mu_r \approx 640}$
 **Sense check:** the same steel has a five times smaller $\mu_r$ in saturation. A single "μr of iron" is only true in the straight part. ✓
+:::more **Two kinds of permeability:** the one here is "from the origin to the point" (B/H). For small **changes** around a point the slope counts: between the two points: $\dfrac{0.4}{1700}\div\mu_0 = 187$: still much smaller.
+
+**Wrong turns**
+- Forgetting $\mu_0$.
+- "The steel is worse at 1.6 T, so it gives less flux": it gives more flux, but at a very high price.
+
+**What does it mean for a coil?** L goes with $\mu_r$: so the coil has five times less inductance in saturation. On AC the current then has sharp peaks: a **third harmonic**. That is why the no-load current of a transformer is not a sine.
+
+**Highest value:** draw the steepest line from the origin that just touches the curve: near the knee.
 :::remember **μᵣ is largest near the knee.**
 ```
 
@@ -140,6 +158,22 @@ $F = 50\,000 \times 0.3 = 15\,000\ \text{AT}$
 $I = 15\,000 \div 150 = 100\ \text{A}$
 :::answer $\ans{(a)\ 0.08\ \text{A};\ (b)\ 100\ \text{A}}$
 **Sense check:** the steel is wiped clean by a trickle of current; the magnet alloy shrugs off anything less than 100 A. That is exactly why one makes cores and the other makes magnets. ✓
+:::more **Read the names:** *remanence* $B_r$: what **remains** when the push is gone. *Coercive force* $H_c$: how hard one must **force** it back.
+
+**Wrong turns**
+- Thinking that zero current means zero flux.
+- Forgetting the length.
+
+**Which loop for which job?**
+
+| | loop | $H_c$ | use |
+|---|---|---|---|
+| soft | thin | small | transformer, motor, relay |
+| hard | fat | large | loudspeaker, PM motor, compass |
+
+**Another way to wipe it out:** put the thing in a coil on AC and draw it slowly away: the loops become smaller and smaller, down to zero. So one frees CTs from residual flux.
+
+**After (a):** if the current goes back to zero from there, some flux returns: "B = 0" at $-H_c$ does not mean demagnetised.
 :::remember **Reverse push = H_c · l.**
 ```
 
@@ -170,6 +204,15 @@ $300 \times 1.5 \times 10^{-3} = 0.45\ \text{J}$
 $P_h = 0.45 \times 50 = 22.5\ \text{W}$
 :::answer $\ans{P_h = 22.5\ \text{W}}$
 **Sense check:** a 1.5-litre core losing a couple of tens of watts is about what a small distribution transformer does. ✓
+:::more **Why is the area an energy?** $H$ (A/m) × $B$ (V·s/m²) = V·A·s/m³ = J/m³ ✓. The units tell it at once.
+
+**Wrong turns**
+- 1500 cm³ = 1.5 m³ or 0.15: it is 1.5 **litres**.
+- Dividing by f.
+
+**As water in a tea pot:** 22.5 W would warm a cup of tea in about an hour: not much, but it runs day and night: $22.5\times8760 = 197$ kWh a year. Therefore distribution transformers get especially good steel.
+
+**Change one thing:** grain-oriented silicon steel with a loop of 100 J/m³: 7.5 W. At 400 Hz (aircraft) with the same loop: 180 W: eight times. So for high frequency one takes thin sheets, or ferrite.
 :::remember **Area × volume × f.**
 ```
 
@@ -244,6 +287,17 @@ A transformer is used in a country with a $\given{60\ \text{Hz}}$ supply. At wha
 $f_{hum} = 2 \times 60 = 120\ \text{Hz}$
 :::answer $\ans{120\ \text{Hz}}$ (with harmonics at 240 Hz, 360 Hz, and so on)
 **Sense check:** on 50 Hz the same reasoning gives 100 Hz, the well-known transformer hum. ✓
+:::more **A muscle that contracts twice:** once for north, once for south: the iron does not care for the direction. So two contractions in each cycle.
+
+**Wrong turns**
+- 60 Hz: the most common one.
+- Mixing with the hum of loose sheets: also 2f.
+
+**The harmonics:** the stretch is not a clean sine, so 4f, 6f … are also heard: a buzzing sound. If the sound changes, look for a loose clamp or DC in the winding.
+
+**The musical check:** 100 Hz lies near a low G. In India every transformer hums this tone; in America a little higher (120 Hz: near B).
+
+**The same factor two** elsewhere: the power of a single-phase circuit, the pull of an AC magnet, the flicker of a lamp.
 :::remember **Hum = 2f.**
 ```
 

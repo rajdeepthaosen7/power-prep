@@ -76,6 +76,17 @@ $35 < 50$: it does **not** latch, and turns off when the gate pulse ends.
 :::step If it were already fully on, compare with the holding current.
 $35 > 20$: it **stays** on.
 :::answer $\ans{\text{Turns off after the pulse; but an SCR already on at 35 mA stays on}}$
+:::more **Lighting a fire:** to get the wood burning you need a large flame (latching current). Once it burns, a small ember is enough to keep it (holding current).
+
+**Wrong turns**
+- Comparing with $I_H$ at turn-on: "35 > 20, so it stays".
+- Thinking that the gate can turn it off later.
+
+**Typical ratio:** $I_L$ = 2 to 3 × $I_H$. Latching belongs to turning **on**, holding to turning **off**: L comes with "start", H with "stop".
+
+**In the laboratory** this really happens: a student tests a big SCR with a small lamp, and it goes out as soon as the gate is released: the lamp takes too little current.
+
+**With an inductive load** the current rises slowly, so a single short pulse may end too early: next examples. The cure in practice: a train of pulses.
 :::remember **Latching > holding. First compare I_L, later I_H.**
 ```
 
@@ -137,6 +148,17 @@ $C_j = \dfrac{5 \times 10^{-3}}{200 \times 10^6}$
 :::step Divide.
 $C_j = 0.025 \times 10^{-9} = 25 \times 10^{-12}$ F
 :::answer $\ans{C_j = 25\ \text{pF}}$
+:::more **A capacitor nobody wanted:** each blocked junction has two charged sides with an empty layer between: a capacitor. Voltage rising quickly: current $C\,dv/dt$. This current flows through the inner transistors like a gate current.
+
+**Wrong turns**
+- µs not changed: $200\times10^6$ V/s.
+- nF instead of pF.
+
+**The cure:** an R-C **snubber** in parallel: the capacitor outside takes the current and slows the voltage; the resistor limits its discharge when the SCR fires. And a resistor between gate and cathode leads the small current away.
+
+**The pair to remember:** dv/dt: capacitor **parallel** (voltage cannot jump). di/dt: coil in **series** (current cannot jump).
+
+**Change one thing:** with 100 V/µs: 2.5 mA: no firing. So the rating is a limit of steepness, not of height.
 :::remember **i = C·dv/dt. Cure: snubber.**
 ```
 
@@ -171,6 +193,17 @@ $0.8$
 $0.008$ s $= 8$ ms
 :::answer $\ans{\text{more than } 8\ \text{ms}}$
 A pulse shorter than 8 ms ends before the current reaches 80 mA, and the SCR falls off.
+:::more **A heavy cart** with 10 H: it needs 8 ms until its speed (80 mA) is enough. Till then somebody has to push at the gate.
+
+**Wrong turns**
+- 80 A or 80 instead of 0.08.
+- Taking 80/100 without L.
+
+**Check:** slope $100/10 = 10$ A/s; after 8 ms 0.08 A ✓.
+
+**With resistance** in the load the current grows more slowly than the straight line: then $i = \dfrac VR(1 - e^{-t/\tau})$: the time gets longer. And if V/R is smaller than $I_L$, it will never latch: check this first.
+
+**In practice** 10 H is a big coil (field winding of a machine). One uses a long pulse or a train of pulses, so that the gate does not get hot: that is why pulse transformers with high-frequency trains exist.
 :::remember **t = LI_L/V.**
 ```
 
@@ -198,6 +231,17 @@ $0.040 - 0.0235 = 0.0165$ A
 $100/0.0165 \approx 6060\ \Omega$
 :::answer $\ans{R_{max} \approx 6.06\ \text{k}\Omega}$
 A larger R gives less than 16.5 mA, the total stays below 40 mA when the pulse ends, and the SCR does not latch.
+:::more **A shortcut for the coil:** at the beginning the rise is nearly straight: $\dfrac{V}{L}t = 500\times50\times10^{-6} = 25$ mA; exact 23.5: a bit less because of the 500 Ω. With 25 mA the result would be 6.7 kΩ: too large: the SCR would just fail. So here use the exact form.
+
+**Wrong turns**
+- "Smallest R" instead of largest: a larger R brings less help.
+- Time constant with the wrong resistor.
+
+**What does it cost?** $100^2/6060 = 1.65$ W all the time.
+
+**The other cures:** longer pulse: until 40 mA: $1 - e^{-t/\tau} = 0.2$: t = 89 µs.
+
+**Idea behind it:** a resistor reacts at once, a coil slowly. Whenever something must have current "immediately", a parallel resistor is the simple answer.
 :::remember **i_L + V/R ≥ I_L at the end of the pulse.**
 ```
 
@@ -238,6 +282,15 @@ $I_g = 0.5$ A
 :::step Gate voltage.
 $V_g \approx 10 \times 0.5 = 5$ V (with the 1 V offset, $V_g = 1 + 5 = 6$ V)
 :::answer $\ans{I_g \approx 0.5\ \text{A},\ V_g \approx 5\ \text{to}\ 6\ \text{V}}$
+:::more **Sprint and marathon:** nobody can sprint for an hour, but for ten seconds. The gate can bear 2.5 W for a fifth of the time.
+
+**Wrong turns**
+- $0.5\times0.2 = 0.1$ W: turned round: short pulses may be **stronger**.
+- Forgetting the 1 V: then exactly: $I_g(1 + 10I_g) = 2.5$: $I_g = 0.45$ A, $V_g = 5.5$ V: between the two rough values ✓.
+
+**Why fire hard at all?** A strong gate pulse turns on a larger area at once: the SCR stands a higher di/dt and turns on faster. So good drivers give a high peak at the start and a small rest afterwards.
+
+**Three limits of the gate:** largest voltage (~10 V), largest current (~2 A), largest average power (~0.5 W): the working point must lie inside the region, but above the least values that fire every SCR of this type.
 :::remember **P_peak = P_avg/duty.**
 ```
 
@@ -281,6 +334,19 @@ $\dfrac{400}{50 \times 10^6}$
 :::step Divide.
 $8 \times 10^{-6}$ H
 :::answer $\ans{L_s \ge 8\ \mu\text{H}}$
+:::more **Why so sensitive?** In the first microsecond only a spot next to the gate conducts: like a crowd at a single open door. If the current grows faster than the spot, it melts there: a "hot spot".
+
+**Wrong turns**
+- Dividing the other way.
+- 8 mH.
+
+**In easy units:** V ÷ (A/µs) = µH: 400/50 = 8 ✓.
+
+**On ac:** use the **peak**: 400 V rms: 566 V: 11.3 µH: a common trap.
+
+**Side effect:** the coil makes a voltage step at turn-off: so it goes together with a snubber.
+
+**Often no coil is needed:** wires and transformer have some µH already. A straight wire has about 1 µH per metre: 8 m of wire would do it: so in practice a few turns or a ferrite ring over the cable are enough.
 :::remember **L ≥ V/(di/dt).**
 ```
 
@@ -310,6 +376,18 @@ $800 \times (1 - 0.25) = 800 \times 0.75 = 600$ V
 $3000/600 = 5$
 :::answer $\ans{5\ \text{in series}}$
 In parallel: $750 / (175 \times 0.75) = 750/131.25 = 5.7$, so 6 in parallel.
+:::more **Working below the limit:** 25% derating means: of 800 V we use only 600. The rest is reserve, because devices in a row do not share evenly.
+
+**Wrong turns**
+- 3000/800 = 3.75 → 4: derating forgotten.
+- Rounding down 5.7: always **up**: 5 would be overloaded.
+- $800\times0.25 = 200$: 15 devices.
+
+**String efficiency** is the same idea: $\dfrac{3000}{5\times800} = 0.75 = 1 - 0.25$ ✓. If a question gives the efficiency instead of the derating, use: n = V/(η·V_D).
+
+**Total:** 5 × 6 = 30 thyristors.
+
+**How do they share?** In series: equal **resistors in parallel** for the steady state, R-C for fast changes. In parallel: matched drops, equal lengths of wire, one common sink, and firing at the same moment.
 :::remember **n = V/(V_D(1 − DRF)), round up.**
 ```
 
@@ -345,6 +423,17 @@ $120 \times 0.05 = 6$ V
 $I_x = 6/0.06 = 100$ A
 :::answer $\ans{I_x = 100\ \text{A}}$
 The larger resistor carries the smaller current.
+:::more **Two roads side by side:** more traffic on the wider one.
+
+**Wrong turns**
+- $120\times\dfrac{0.06}{0.05} = 144$: turned round.
+- Thinking the sum is 120: 120 A is only y; the load takes 220 A.
+
+**How well do they share?** 100 : 120: not bad. If the thyristor drops differ by 0.1 V: $0.1/0.05 = 2$ A more or less only: the resistors dominate.
+
+**Losses:** $100^2\times0.06 = 600$ W and $120^2\times0.05 = 720$ W: 1.3 kW: too dear for daily use: so on ac one takes a small transformer (coupled reactor): each current presses against the other until both are equal, nearly without loss.
+
+**Share of the total:** x: $\dfrac{0.05}{0.11}$: like the current divider with the **other** resistor ✓.
 :::remember **I_xR_x = I_yR_y.**
 ```
 

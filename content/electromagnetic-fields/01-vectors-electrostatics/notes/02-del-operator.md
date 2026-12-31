@@ -53,6 +53,18 @@ $\sqrt{4^2 + 1^2 + 1^2} = \sqrt{18} = 4.24$
 :::step Slope along $\vec a_x$ = shadow on $\vec a_x$.
 $\nabla V\cdot\vec a_x = 4$
 :::answer $\ans{\nabla V = 4\vec a_x + \vec a_y + \vec a_z}$, steepest slope $\ans{4.24}$; along $\vec a_x$ the slope is 4, less than 4.24 as it must be.
+:::more **On a hillside:** the gradient points straight uphill. Walk along the contour line and you do not climb at all; walk at an angle and you climb a part of it.
+
+**Wrong turns**
+- $\sqrt{4 + 1 + 1}$: the squares of the parts, not the parts.
+- Slope along (1, 1, 0) without making it a unit vector: 5 instead of $\dfrac{5}{\sqrt2} = 3.54$: the classic trap.
+- Putting in the point before differentiating: a number has slope zero.
+
+**Largest and smallest:** +4.24 along ∇V, −4.24 against it, 0 in all directions square to it.
+
+**Second use: the normal.** ∇V is square to the surface V = constant. Here V = 2: the surface $x^2y + z = 2$ has the unit normal $\dfrac{(4, 1, 1)}{\sqrt{18}}$ at this point. GATE asks for this in the maths part too.
+
+**In the field chapter:** $\vec E = -\nabla V$: a charge rolls downhill.
 :::remember **Slope along a direction = ∇V · unit vector.**
 ```
 
@@ -115,6 +127,23 @@ $n = -2$
 :::step It does not depend on $R$ when the power of $R$ is zero.
 $n - 1 = 0$, so $n = 1$ (then it is 3)
 :::answer $\ans{(n + 2)R^{n - 1}}$; zero for $\ans{n = -2}$; constant (not zero) for $\ans{n = 1}$
+:::more **Sprinkler in the middle of a lawn:** the same water passes a ring of 1 m and a ring of 2 m. No water is added on the grass: divergence zero there, although the arrows spread.
+
+**Wrong turns**
+- Differentiating $R^n$ alone: $nR^{n-1}$: gives n = 0, which would be a constant field; but a constant outward field needs new water at every step: $\dfrac2R$.
+- Using the cylinder formula: there it is $(n + 1)r^{n-1}$, zero for n = −1.
+
+**Keep as a pair**
+
+| field without sources | shape |
+|---|---|
+| 1/R² | point charge (ball) |
+| 1/r | line charge (cylinder) |
+| constant | sheet (plane) |
+
+**Test with $\vec A = \vec R$** (n = 1): $x\vec a_x + y\vec a_y + z\vec a_z$: 1 + 1 + 1 = 3 ✓: no formula needed.
+
+**Physically n = 1** is the field inside an evenly charged ball: charge everywhere alike.
 :::remember **1/R² has no divergence away from the centre.**
 ```
 
@@ -142,6 +171,18 @@ $\int (2x + 2y)\,dv = 0$
 :::step The constant 1 adds up to the volume.
 $\int 1\,dv = \pi r^2 h = \pi \times 1 \times 2 = 2\pi$
 :::answer $\ans{\oint \vec v \cdot d\vec S = 2\pi}$
+:::more **Count the taps, not the leaks:** what flows out through the skin was produced inside.
+
+**The long way as a check:** top: v = 2, area π: 2π. Bottom: z = 0: nothing. Round wall: $\oint(\cos^3\phi + \sin^3\phi)\,d\phi = 0$. Sum 2π ✓.
+
+**Wrong turns**
+- Putting x = 1, y = 1 into the divergence: 5 × 2π.
+- Volume $\pi r^2h$ with the surface $2\pi rh$: keep the two apart.
+- Using it for an **open** surface: then the missing lid must be subtracted.
+
+**When do odd terms cancel?** Only if the body lies evenly around zero in that letter. If the cylinder stood at x = 3, 2x would give $2\times3\times$ volume.
+
+**Change one thing:** $z$ replaced by $z^2$: divergence 2z: average of z is 1: result $2\times2\pi = 4\pi$ ✓: value at the middle × volume works for every linear term.
 :::remember **Closed surface? Use ∫ div dv. Odd terms cancel by symmetry.**
 ```
 
@@ -155,6 +196,18 @@ $\oint\vec f\cdot d\vec S$
 :::step On the wall $f = 1/R^2$ everywhere, and the area is $4\pi R^2$.
 $\dfrac{1}{R^2}\times 4\pi R^2 = 4\pi$
 :::answer $\ans{4\pi}$, whatever the radius
+:::more **A hole in the formula:** at r = 0 we would divide by zero. A question which says "divergence is zero, so the integral is zero" sets exactly this trap.
+
+**Wrong turns**
+- 0: the hidden tap overlooked.
+- $4\pi R^2$: divided by nothing.
+- $\frac43\pi R^3\times$ something: there is no spread-out source.
+
+**With a mathematician's word:** $\nabla\cdot\dfrac{\vec a_r}{r^2} = 4\pi\,\delta(\vec r)$: all in one point.
+
+**If the ball does not contain the origin:** the answer is 0: what enters on one side leaves on the other.
+
+**Back to electricity:** $\vec D = \dfrac{Q}{4\pi}\dfrac{\vec a_r}{r^2}$: total $\dfrac{Q}{4\pi}\times4\pi = Q$ ✓: so this example **is** Gauss's law. And the size of the ball does not matter, for the same reason as there.
 :::remember **A point source: divergence zero around it, but 4π in total.** This is exactly the field of a point charge.
 ```
 
@@ -203,6 +256,24 @@ $0,\ 0$
 :::step Divergence: $v_x$ does not change with $x$.
 $\dfrac{\partial(3y)}{\partial x} = 0$
 :::answer $\ans{\nabla\times\vec v = -3\vec a_z}$ (the wheel spins clockwise), $\ans{\nabla\cdot\vec v = 0}$
+:::more **Put a leaf wheel in:** its far blade is pushed harder than the near one: it turns. With the same speed everywhere it would only drift.
+
+**Which way round?** x to the right, y up: the upper blade is pushed to the right: clockwise: −z ✓.
+
+**Wrong turns**
+- "Straight lines have no curl": false, as here. And round lines may have none: $\vec v = \dfrac{1}{r}\vec a_\phi$ (field of a wire) has curl zero outside the wire.
+- Sign: $\dfrac{\partial v_x}{\partial y} - \dfrac{\partial v_y}{\partial x}$ turned round.
+
+**The four kinds**
+
+| | div | curl |
+|---|---|---|
+| charge at rest | not 0 at the charge | 0 |
+| magnetic field of a wire | 0 always | not 0 in the wire |
+| this river | 0 | −3 |
+| even stream | 0 | 0 |
+
+**Always true:** div of a curl = 0, curl of a gradient = 0.
 :::remember **Spin comes from change ACROSS the flow, sources from change ALONG it.**
 ```
 
@@ -251,6 +322,15 @@ $a - 4 = 0$, so $a = 4$
 $b - 2 = 0$, so $b = 2$
 :::answer $\ans{a = 4,\ b = 2}$
 Fast way: pair them up. The number at $y$ in $F_x$ must equal the number at $x$ in $F_y$, and so on for each pair.
+:::more **What does "conservative" promise?** Walk any closed loop and the work is zero: so a potential exists. Let us find it: $\vec F = \nabla\phi$ with a = 4, b = 2: $\phi = 2xy + 4xz + 3yz$. Its slopes: $2y + 4z$, $2x + 3z$, $4x + 3y$ ✓: this is the best proof.
+
+**Wrong turns**
+- Using the divergence: $0 + 0 + 0$: says nothing about it.
+- Pairing wrongly: a (at z in $F_x$) belongs to x in $F_z$.
+
+**Use of the potential:** the work from (0,0,0) to (1,1,1) is $\phi$ at the end: 2 + 4 + 3 = 9, by any road: GATE's next question.
+
+**Memory by a table:** write the numbers as a matrix with rows $F_x, F_y, F_z$ and columns x, y, z: conservative = the matrix is **symmetric**. Here: (0, 2, 4), (2, 0, 3), (4, 3, 0) ✓.
 :::remember **Pair up: y in F_x = x in F_y.**
 ```
 
@@ -264,6 +344,19 @@ $3,\ 2,\ c$
 :::step Their sum is zero.
 $3 + 2 + c = 0$
 :::answer $\ans{c = -5}$
+:::more **Pipes without taps and drains:** what flows in must flow out. Two directions gain 3 and 2, so the third must lose 5.
+
+**Wrong turns**
+- Using the other numbers (y, −z, x): they lie across the flow and belong to the curl.
+- +5.
+
+**With the matrix:** (3, 1, 0), (0, 2, −1), (1, 0, c): **trace** (sum of the diagonal) = 0 → solenoidal; **symmetric** → conservative. Both questions from one small table: the quickest way in the exam.
+
+**Is this field also conservative?** 1 ≠ 0: no.
+
+**Which real field is always solenoidal?** The magnetic one: $\nabla\cdot\vec B = 0$: no single magnetic poles. So the question "which of these can be a magnetic field?" is answered by the trace alone.
+
+**And $\vec D$** is solenoidal where there is no charge.
 :::remember **Conservative: curl 0. Solenoidal: div 0.**
 ```
 

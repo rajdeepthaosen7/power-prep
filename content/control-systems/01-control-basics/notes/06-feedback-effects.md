@@ -50,6 +50,17 @@ $50\,000\times0.01 = 500$
 $T = \dfrac{50\,000}{501} = 99.80$
 :::answer
 $G$ fell by 50 %, but $T$ only moved from 99.90 to 99.80, a 0.1 % change. Both are close to $\frac1H = 100$.
+:::more **From ten thousand to a hundred:** you give away 99.9% of the gain. What for? For a value that depends only on two resistors: exact, steady, cheap.
+
+**Wrong turns**
+- "Gain halves, so output halves."
+- H = 0.01 → gain 0.01: it is 1/H.
+
+**How exact is "100"?** The error is $\dfrac{1}{GH} = 0.1\%$. If you want 0.01%: ten times more loop gain.
+
+**The story:** in 1927 Harold Black sat on a ferry in New York and thought about amplifiers that distorted telephone calls. He wrote the idea on his newspaper: give a part of the output back to the input, in opposite sense. His patent took nine years, for nobody believed that throwing gain away could be useful. Today it is in every op-amp circuit.
+
+**At high frequency** G falls, and so does the exactness.
 :::remember **T ≈ 1/H.**
 ```
 
@@ -105,6 +116,17 @@ $0.1\times20\% = 2\%$
 :::answer
 $\ans{T = 20 \pm 2\%}$
 **Exact check** with $G = 240$: $GH = 10.8$, $T = 240/11.8 = 20.34$, about $+1.7\%$. With $G = 160$: $GH = 7.2$, $T = 160/8.2 = 19.51$, about $-2.4\%$. The sensitivity method gives the middle of these, quickly. Gain fell 10 times, and so did the spread: that is the bargain feedback offers.
+:::more **The bargain:** divide the gain by 10, and the tolerance is divided by 10 as well.
+
+**Wrong turns**
+- 20 ± 20%: the feedback forgotten.
+- $S = \dfrac{1}{GH} = 0.111$: near, but the 1 counts at such small loop gain.
+
+**Why are the exact values not even (+1.7, −2.4)?** The curve T(G) is bent: it flattens for larger G. The sensitivity is the slope at the middle. For small changes both agree; for ±20% there is a little difference.
+
+**Design backwards:** gain 20 wanted with at most 1%: S = 0.05: $1 + GH = 20$: so G must be 400, H = 0.0475. This is a typical exam question: from the tolerance to $1 + GH$, to G, to H.
+
+**What if H itself has 1% tolerance?** Then T has nearly 1% more: feedback does not help there.
 :::remember **S = 1/(1 + GH).**
 ```
 
@@ -132,6 +154,17 @@ $-0.9\times(+1\%) = -0.9\%$
 :::answer
 (a) $\ans{T = 5}$; (b) about $-2\%$; (c) about $-0.9\%$.
 A 20 % fault in $G$ hurts less than a 1 % fault in $H$ hurts per per cent. Spend money on the **sensor**, not on the amplifier.
+:::more **The scale and the hand:** if your kitchen scale is wrong, you will weigh wrong, however careful your hand is. The hand (G) is corrected by looking at the scale (H); the scale by nobody.
+
+**Wrong turns**
+- Sign: H up → T **down**: since more is fed back.
+- $S_H = -1$ exactly: only for very large loop gain; here −0.9.
+
+**Sum rule:** $S_G - S_H = 0.1 + 0.9 = 1$ ✓ always.
+
+**Per per cent:** 1% in G: 0.1%; 1% in H: 0.9%: nine times worse: = GH.
+
+**Where the money goes:** a drive: a cheap motor, but an exact tachometer or encoder. A voltage regulator: an ordinary transistor, but a precise reference diode. Exam papers ask it as: "the output is most sensitive to changes in the parameter of …": the **feedback** element.
 :::remember **S_G = 1/(1 + GH), S_H ≈ −1.** Spend money on the sensor.
 ```
 
@@ -167,6 +200,20 @@ $1 + K \ge 20$
 $K \ge 19$
 :::answer
 $\ans{K \ge 19}$. This is the bottom curve in the figure above.
+:::more **Think in "times weaker":** 5% means 20 times weaker: $1 + K = 20$. One subtraction, finished.
+
+**Wrong turns**
+- K = 20: the 1 forgotten.
+- $\dfrac{K}{1 + K}\le0.05$: that is the way of R.
+- Turning the inequality: larger K is better, so "at least 19".
+
+**Speed too:** pole at $-(1 + K) = -20$: the upset is not only small but also dies 20 times faster.
+
+**What if the plant had DC gain 2?** Without: 2; with: $\dfrac{2}{1 + 2K}$; ratio $\dfrac{1}{1 + 2K}$: K = 9.5.
+
+**To get exactly zero** no finite K is enough: put $\dfrac{K_i}{s}$ in the controller.
+
+**The price:** the controller must be able to give this much, and noise of the sensor is amplified by 19 as well.
 :::remember **1 + K ≥ 20.**
 ```
 
@@ -231,6 +278,19 @@ open loop $G(0) = 10$; closed loop $T(0) = \tfrac{10}{11} = 0.91$
 :::answer
 $\ans{\text{pole } -1 \to -11:\ 11 \text{ times faster; DC gain } 10 \to 0.91}$
 Check gain × bandwidth: $10\times1 = 10$ and $0.91\times11 = 10$ ✓.
+:::more **Two shops, one budget:** gain × bandwidth = 10 stays the same. You may choose: much gain and slow, or little gain and fast.
+
+**Wrong turns**
+- Time constant 11 s: it gets **shorter**.
+- DC gain $\frac{10}{1} = 10$ for the closed loop.
+
+**With the quick rule:** $a + K = 11$ ✓.
+
+**In op-amps** this is the "gain-bandwidth product": 1 MHz: gain 100 → 10 kHz, gain 10 → 100 kHz: the same law.
+
+**Settling:** open loop $4\tau = 4$ s; closed 0.36 s.
+
+**Is feedback the creator of speed?** The plant is not faster. At the start the error is large, so the controller pushes with ten times the final force and then eases off. If the actuator cannot give so much (saturation), the gain in speed is lost. Good to remember in practice.
 :::remember **Gain × bandwidth stays.**
 ```
 
@@ -279,6 +339,17 @@ $s = -2$: left half, stable
 $T(0) = \dfrac{3}{2} = 1.5$
 :::answer
 Pole at $\ans{-2}$; output settles at $\ans{1.5}$. With $K = 0.5$ the pole would be at $+0.5$: still unstable. Enough gain is needed.
+:::more **Balancing a stick on your hand:** left alone, it falls (pole on the right). With eyes and hand quick enough it stands. Too slow or too gentle a hand (small K): it falls all the same.
+
+**Wrong turns**
+- "Unstable plant, so the system is unstable": the closed loop decides.
+- K > −1 or K > 0: from $s = 1 - K < 0$: **K > 1**.
+
+**Here more gain is needed, not less:** usually too much gain makes a system unstable; with an unstable plant too little does. With more poles there is often a **window**: not too little, not too much.
+
+**Final value 1.5, not 1:** type 0 loop; $T(0) = \dfrac{K}{K - 1}$: larger than 1! For large K near to 1.
+
+**Real things:** rockets, magnetic levitation trains, modern fighter aircraft: all unstable by themselves, held only by feedback.
 :::remember **s − 1 + K = 0: K > 1.**
 ```
 

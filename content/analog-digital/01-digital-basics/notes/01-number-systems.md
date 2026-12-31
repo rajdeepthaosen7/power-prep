@@ -47,6 +47,18 @@ $7r + 5 = r^2 + 5$
 :::step Solve.
 $7r = r^2$, so $r = 7$
 :::answer $\ans{r = 7}$. Check: the largest digit is 5, less than 7. In base ten: $29 + 25 = 54$, and $105_7 = 49 + 5 = 54$.
+:::more **How does a different base look from inside?** To someone with seven fingers "105" is quite normal: one bag of 49 and 5 loose ones.
+
+**Wrong turns**
+- $41 + 34 = 75$ compared with 105 as decimal numbers.
+- Solution r = 0 taken along: $r^2 = 7r$ has two: base 0 is no base.
+- Forgetting that all digits must be below r: here r > 5.
+
+**A shortcut:** look at the columns: units: 1 + 4 = 5: no carry. Next: 4 + 3 = 7, but written "10": so 7 is one full bag: r = 7 at once ✓.
+
+**Change one thing:** $\sqrt{41_r} = 5$: $4r + 1 = 25$: r = 6. The same way for "$(121)_r$ is a square": always $(r + 1)^2$.
+
+**In GATE:** quadratic equations whose roots are given in a strange base: write the sum and product of the roots in place values.
 :::remember **Unknown base: write the place values.** Any digit must be smaller than the base.
 ```
 
@@ -86,6 +98,16 @@ Convert 13.375 to binary.
 :::step 0.5 × 2.
 1.0, whole part 1. From the top down: .011
 :::answer $\ans{1101.011_2}$. Check: $8 + 4 + 1 + \tfrac14 + \tfrac18 = 13.375$.
+:::more **Weighing with weights 8, 4, 2, 1, ½, ¼, ⅛:** 13.375: 8 on (rest 5.375), 4 on (1.375), 2 off, 1 on (0.375), ½ off, ¼ on (0.125), ⅛ on ✓: for small numbers quicker than dividing.
+
+**Wrong turns**
+- Remainders read from top to bottom: 1011 = 11.
+- The fraction read from bottom to top: .110 = 0.75.
+- Dropping the first 0 behind the point: .11.
+
+**Not every fraction ends:** 0.1 gives 0.0001100110011 and so on without end: a computer can only store it nearly: that is why 0.1 + 0.2 is not exactly 0.3 in Java. It ends only if the denominator is a power of 2 (0.375 = 3/8 ✓).
+
+**To hex:** 1101.0110 → D.6: groups of four from the point. **To octal:** 1 101.011 → 15.3.
 :::remember **Left: divide, read up. Right: multiply, read down.**
 ```
 
@@ -113,6 +135,18 @@ $010\ 101\ 011 = 2\ 5\ 3$
 :::step Right of the point, groups of 3 going right. Add one 0 at the end.
 $110\ 011\ 010 = 6\ 3\ 2$
 :::answer $\ans{253.632_8}$
+:::more **Packing boxes again:** eggs in boxes of four are put into boxes of three. Nobody goes through single decimal numbers.
+
+**Wrong turns**
+- Cutting from the left end: 101 010 11: always start **at the point**.
+- The zero of the last group put in front: 001 = 1 instead of 010 = 2: 253.631: such an option is always there.
+- Going over decimal: 171.80: long and with rounding.
+
+**Check by value:** $AB_{16} = 171$; $253_8 = 128 + 40 + 3 = 171$ ✓. $0.CD = \dfrac{205}{256}$; $0.632 = \dfrac{410}{512}$ ✓ the same.
+
+**Backwards** (octal → hex): each digit three bits, regroup in fours.
+
+**Numbers of digits:** 8 bits: 2 hex or 3 octal digits. This is why one writes memory addresses in hex: exactly four digits for 16 bits.
 :::remember **Cut from the point outwards. Pad with zeros outside.**
 ```
 
@@ -169,6 +203,26 @@ $-128 + 64 + 32 + 4 + 1$
 $-128 + 101 = -27$
 :::answer $\ans{-27}$
 Second way: flip to 00011010, add 1 to get 00011011 = 27. So it is −27.
+:::more **A debt and some coins:** −128 is a big debt, the other ones pay it back: 101 paid: 27 left.
+
+**Wrong turns**
+- 229: read as unsigned.
+- −101: "sign bit and size": 1 | 1100101: another code (sign-magnitude).
+- −26: only flipped (1's complement).
+
+**The three codes for the same bits 1110 0101**
+
+| code | value |
+|---|---|
+| sign-magnitude | −101 |
+| 1's complement | −26 |
+| 2's complement | −27 |
+
+**Unsigned 229 − 256 = −27** ✓: the quickest way.
+
+**Range with n bits:** $-2^{n-1}$ to $2^{n-1} - 1$: 8 bits: −128 to +127: one more on the minus side, as zero sits with the plus numbers.
+
+**Making it longer:** 16 bits: 1111 1111 1110 0101: repeat the sign: value unchanged: asked often.
 :::remember **First bit counts minus.**
 ```
 
@@ -186,6 +240,18 @@ $01001 + 10011 = 11100$
 :::step Read the result: it begins with 1.
 $-16 + 8 + 4 = -4$
 :::answer $\ans{11100_2 = -4}$
+:::more **Clock again:** 13 hours back on a clock with 32 hours is 19 forward: 9 + 19 = 28 = 11100, and 28 − 32 = −4 ✓.
+
+**Wrong turns**
+- With 4 bits: 13 does not fit (largest +7).
+- A carry out of the last place is simply dropped: for example 13 − 9: 01101 + 10111 = 1 00100: 4 ✓, the carry is no mistake.
+- Reading 11100 as 28.
+
+**When is the result wrong?** Overflow: two plus numbers give a minus, or two minus numbers a plus. Plus and minus together never overflow. Test in hardware: carry into the last place ≠ carry out: XOR.
+
+**Example:** 9 + 13 with 5 bits: 01001 + 01101 = 10110 = −10: wrong: 22 > 15.
+
+**Why do all computers use this?** One adder does both adding and subtracting: just XOR gates at B and a carry-in of 1.
 :::remember **Subtract = add the 2's complement.**
 ```
 
@@ -213,6 +279,20 @@ $1101 + 0110 = 1\ 0011$
 :::step Read it as two digits.
 $0001\ 0011$
 :::answer $\ans{0001\ 0011 = 13}$
+:::more **An egg counter with 16 places which must stop at 10:** the six empty places have to be skipped.
+
+**Wrong turns**
+- Leaving 1101: D is no decimal digit.
+- Adding 6 always: 3 + 4 = 7 must stay.
+- Only looking at "above 9": 9 + 8 = 1 0001: the four bits show 1, but there was a carry: also add 6: 1 0111 = 17 ✓.
+
+**The circuit:** correction if carry or $S_3S_2$ or $S_3S_1$: a GATE question: $K + S_3S_2 + S_3S_1$.
+
+**In the 8085:** DAA does exactly this, with AC for the lower digit.
+
+**With two digits:** 48 + 35: 8 + 5 → 13 → 3, carry 1; 4 + 3 + 1 = 8: 83 ✓.
+
+**Excess-3 code:** each digit 3 more: then the carry comes by itself at 10; afterwards ±3 to correct. And its 9's complement is just the flipped bits.
 :::remember **Above 9, or a carry: add 6.**
 ```
 
@@ -238,6 +318,19 @@ Write 1011 in Gray code, and turn it back.
 :::step Back: keep 1. Then $1\oplus1 = 0$, $1\oplus0 = 1$, $0\oplus1 = 1$.
 1011
 :::answer $\ans{1110}$
+:::more **A turning disc:** a sensor reads its position. In binary 0111 → 1000 four bits change at once; if one is late, for a moment nonsense is read. In Gray only one changes.
+
+**Wrong turns**
+- Back from Gray with the neighbours of the **Gray** number: 1, 0, 0, 1.
+- Adding with carry instead of XOR.
+
+**The first eight Gray numbers:** 000, 001, 011, 010, 110, 111, 101, 100: just the order at the edge of a K-map (00, 01, 11, 10).
+
+**Formula:** $G = B \oplus (B$ shifted right by one$)$: 1011 ⊕ 0101 = 1110 ✓.
+
+**Gates needed for n bits:** n − 1 XOR gates in both directions; but back it takes longer, since each stage waits for the one before.
+
+**Not a weighted code:** no place values: you cannot calculate with it.
 :::remember **To Gray: compare neighbours of the binary. Back: use the last binary bit you wrote.**
 ```
 

@@ -46,6 +46,20 @@ $V_Q = \dfrac{9}{0.02} = 450$ V
 :::step P minus Q.
 $225 - 450 = -225$ V
 :::answer $\ans{V_{PQ} = -225\ \text{V}}$
+:::more **Which one is the hill, which the valley?** Near the plus charge it is high: Q (450 V) lies above P (225 V). From P you look **up** to Q: P minus Q negative.
+
+**Wrong turns**
+- +225: the order turned round.
+- $\dfrac{9}{0.02}$ taken as the field: with 1/r²: 22 500 V/m.
+- Distance PQ = 20 mm used: works only for an even field.
+
+**Angle given in the question?** In GATE 2003 P and Q were not on one line: decoration: all points at 40 mm are at the same height.
+
+**What does it mean for a charge?** +1 µC rolls from Q to P and gains 225 µJ.
+
+**With $-1$ nC:** all signs turn: +225 V.
+
+**General:** $V_{AB} = kQ\left(\dfrac{1}{r_A} - \dfrac{1}{r_B}\right)$; for a long line instead: $\dfrac{\rho_L}{2\pi\varepsilon_0}\ln\dfrac{r_B}{r_A}$: ln, not 1/r.
 :::remember **V_PQ = V_P − V_Q. The angle between P and Q does not matter, only the two distances.**
 ```
 
@@ -62,6 +76,20 @@ $0.09\left(\dfrac13 - \dfrac16\right)$
 $\dfrac13 - \dfrac16 = \dfrac16$
 :::answer $\ans{W = 0.09/6 = 0.015\ \text{J} = 15\ \text{mJ}}$
 Positive: we pushed two like charges closer.
+:::more **Mountain hike:** you may take ten detours: the climb is top minus bottom.
+
+**Wrong turns**
+- Calculating two stretches: the stop (3, 3, 3): $\sqrt{27} = 5.2$ m: $0.09\left(\dfrac{1}{5.2} - \dfrac16\right) = 2.3$ mJ and then 12.7 mJ: sum 15 ✓: right, but twice the work.
+- Straight distance from start to end: 6.7 m: it plays no role.
+- $\dfrac{1}{r^2}$.
+
+**Who does the work?** We, from outside: +15 mJ; the field does −15 mJ. Read the question: "work done **by the field**" turns the sign.
+
+**If the moved charge were −5 µC:** −15 mJ: it falls in by itself.
+
+**Closed walk:** zero. This is what "conservative" means, and also Kirchhoff's voltage law.
+
+**If all ended at 6 m again:** zero, wherever on that ball.
 :::remember **Only start and end. Closer to a like charge costs work.**
 ```
 
@@ -101,6 +129,20 @@ $2.88\times10^5\times\dfrac{1.5}{8} = 0.54\times10^5$ V
 :::step Add.
 $(0.864 + 0.54)\times10^5 = 1.404\times10^5$
 :::answer $\ans{\approx 140\ \text{kV}}$. Multiply by the moved charge to get the work.
+:::more **Two different roads:** outside the slope gets steeper as you come near; inside it gets flatter again, since fewer shells push.
+
+**Wrong turns**
+- $kQ\left(1 - \frac15\right) = 230$ kV: the outer formula used down to 1 m.
+- Treating the ball as metal: only 86.4 kV: inside no further climb.
+- $\sqrt{9 + 16} = 7$.
+
+**Inside formula to remember:** $V = \dfrac{kQ}{2a^3}(3a^2 - r^2)$. At 1 m: $\dfrac{2.88\times10^5}{16}\times11 = 1.98\times10^5$; at 5 m: $0.576\times10^5$; difference $1.404\times10^5$ ✓.
+
+**At the centre:** $\dfrac32\dfrac{kQ}{a} = 216$ kV.
+
+**Why are the numbers so nice?** $\rho = \dfrac3\pi$ was chosen so that π cancels: a sign that one should first find Q.
+
+**For the skin:** both formulas give 144 kV ✓: always test there.
 :::remember **Cross the skin? Split the road there.**
 ```
 
@@ -133,6 +175,18 @@ $-6y + 0 + 0 = -6$
 :::step $\rho_v = \varepsilon_0\nabla\cdot\vec E$.
 $-6\varepsilon_0$
 :::answer $\ans{\vec E = -6\vec a_x - \vec a_y + 2\vec a_z\ \text{V/m}},\ \ans{\rho_v = -6\varepsilon_0\ \text{C/m}^3}$
+:::more **From the map to the wind, from the wind to the source:** V → E → ρ: two derivatives, two different signs.
+
+**Wrong turns**
+- Minus forgotten: (6, 1, −2).
+- Divergence taken from the numbers at the point: numbers have no slope: first differentiate, then put in.
+- 3x² − 2z differentiated by x instead of y.
+
+**In one step (Poisson):** $\nabla^2V = 6y + 0 + 0 = 6$; $\rho = -\varepsilon_0\nabla^2V = -6\varepsilon_0$ ✓.
+
+**When is a potential possible without charge?** $\nabla^2V = 0$ (Laplace): for example $V = x^2 - y^2$ or 2yz. GATE: "which of these satisfies Laplace?": second derivatives, sum zero.
+
+**Size of the field:** $\sqrt{36 + 1 + 4} = 6.4$ V/m, square to the surface V = 1 through this point.
 :::remember **V → E: minus the slopes. E → ρ: ε times the divergence.**
 ```
 
@@ -166,6 +220,19 @@ $x^2 + y^2 + 4x = 12$
 $(x + 2)^2 + y^2 = 16$
 :::answer $\ans{(x + 2)^2 + y^2 = 16}$, a circle of radius 4 round $(-2, 0)$
 Check on the $x$-axis: at $x = 2$, distances 2 and 4. At $x = -6$, distances 6 and 12. Both are 1 : 2.
+:::more **A second look:** the zero places are not one point but a closed curve: around the weaker charge, as its hill is lower and is soon used up.
+
+**Find it with two points only:** on the axis: between: $r_1 = 2$ (2 : 4); on the other side: x = −6 (6 : 12). A circle with these two ends: middle −2, radius 4 ✓: no algebra: in the exam the quickest way.
+
+**Wrong turns**
+- $r_1 = 2r_2$: circle round the wrong charge.
+- $(x-6)^2 + y^2 = 2(\ldots)$: the 2 must be squared as well.
+
+**Is the field zero there?** No: at (2, 0) both push to the right: only the potential is zero.
+
+**Equal and opposite charges:** the circle becomes a straight line: the middle plane.
+
+**This is the image method:** a grounded metal ball of radius 4 would fit exactly on this circle.
 :::remember **V = 0 for unequal charges: distances in the ratio of the charges. It is a circle round the smaller one.**
 ```
 
@@ -192,6 +259,19 @@ $\dfrac{9\times10^9\times10^{-6}\times10^{-6}}{0.1} = 0.09$ J
 :::step Three pairs.
 $3\times0.09 = 0.27$ J
 :::answer $\ans{0.27\ \text{J}}$
+:::more **Bring them one after another:** the first: free. The second against one: 0.09 J. The third against two: 0.18 J. Sum 0.27 ✓.
+
+**Wrong turns**
+- For each charge the potential of the two others × q, added over all three: 0.54: each pair counted twice: so the formula has ½: $W = \frac12\sum QV$.
+- $r^2$: that is the force: 0.9 N each.
+
+**With a fourth charge** (tetrahedron): 6 pairs: 0.54 J. In a square: 4 sides and 2 diagonals: $4\times0.09 + 2\times\dfrac{0.09}{\sqrt2} = 0.487$ J.
+
+**If one is −1 µC:** pairs: +, −, −: −0.09 J: they hold together: energy must be **given** to part them.
+
+**Let go of one:** it flies away and takes its two pairs with it: 0.18 J as motion.
+
+**Where does the energy sit?** In the field: $\frac12\varepsilon E^2$ per m³.
 :::remember **n charges make n(n − 1)/2 pairs.**
 ```
 

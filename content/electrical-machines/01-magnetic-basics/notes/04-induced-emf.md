@@ -35,6 +35,19 @@ $\Phi = 2\ \text{mWb} = 0.002\ \text{Wb}$
 $\lambda = 500 \times 0.002 = 1\ \text{Wb-turn}$
 :::answer $\ans{\lambda = 1\ \text{Wb-turn}}$
 **Sense check:** 500 turns each linking 2 mWb; $500 \times 2 = 1000$ mWb-turn $= 1$ Wb-turn. ✓
+:::more **Why "turns × flux"?** Each turn is a small loop with its own voltage. In series the voltages add. So for the voltage it is as if 500 times the flux went through one loop.
+
+**Wrong turns**
+- Saying "the flux is 1 Wb": the flux is 2 mWb; the **linkage** is 1.
+- Dividing.
+
+**With the inductance:** if this happens at 4 A: $L = \lambda/i = 0.25$ H.
+
+**Voltage at once:** if this linkage dies away in 0.1 s: average 10 V.
+
+**When not all turns catch the whole flux** (leakage), one must add turn by turn. In a transformer the difference between "main flux" and "leakage flux" comes from this.
+
+**Units:** Wb-turn = V·s: "one volt for one second changes the linkage by one": a sentence that helps in converters.
 :::remember **λ = N · Φ.**
 ```
 
@@ -82,6 +95,17 @@ $e = 400 \times 0.1$
 $= 40\ \text{V}$
 :::answer $\ans{e = 40\ \text{V}}$
 **Direction (Lenz):** the flux is falling, so the induced current flows the way that would keep the flux up.
+:::more **The unit is the explanation:** 1 Wb/s in one turn = 1 V. Here 0.1 Wb/s in 400 turns: 40 V.
+
+**Wrong turns**
+- Using 3 or 1 mWb instead of the **difference**.
+- Dividing by 0.02 as if it were 0.2: 4 V.
+
+**In easy units:** mWb ÷ ms = V per turn: $\dfrac{2}{20} = 0.1$ ✓ × 400.
+
+**Lenz in one line:** the coil is conservative: it tries to keep what it has. Flux falling: it helps the flux. Flux rising: it works against it.
+
+**Change one thing:** the same change in 1 ms: 800 V. So how much voltage a coil makes depends on how suddenly you switch: at relays one puts a diode across the coil, to give the current time to die away.
 :::remember **e = N · ΔΦ/Δt.**
 ```
 
@@ -98,6 +122,15 @@ $1.6 \times 10^{-3} \div 0.05 = 0.032\ \text{Wb/s}$
 $e = 250 \times 0.032 = 8\ \text{V}$
 :::answer $\ans{e = 8\ \text{V}}$ (average)
 **Watch out:** a **reversal** changes the flux by **twice** its value. Using 0.8 mWb would give a wrong 4 V. ✓
+:::more **Turn over a coin:** from heads to tails is not "from heads to nothing". First the flux goes to zero, then it builds up in the other direction.
+
+**Wrong turns**
+- 4 V, as said.
+- Average **zero**, since start and end have the same size: the sign counts.
+
+**Where you meet it:** the average EMF of an alternator: in half a cycle the flux of a pole changes from +Φ to −Φ: 2Φ in $\dfrac{1}{2f}$: average $4f\Phi N$. Times the form factor 1.11: **4.44**. So this small example is the root of the EMF equation.
+
+**With a galvanometer:** pull the coil **out** of the field: only Φ. Turn it by 180°: 2Φ. The deflection tells which one it was: how flux was measured in old days.
 :::remember **Reversal: 2Φ.**
 ```
 
@@ -144,6 +177,17 @@ $e = 0.8 \times 0.5 \times 20$
 $0.8 \times 0.5 = 0.4$
 $0.4 \times 20 = 8$
 :::answer $\ans{e = 8\ \text{V}}$
+:::more **A rectangle grows:** in one second the wire sweeps over $0.5\times20 = 10$ m². Each m² holds 0.8 Wb: 8 Wb in a second: 8 V ✓. So $Blv$ is nothing but "flux cut per second".
+
+**Wrong turns**
+- Taking km/h: 72 km/h = 20 m/s: divide by 3.6.
+- Using it when two of the three are parallel: then 0.
+
+**Which end is +?** Right hand: thumb = motion, first finger = field, second finger = EMF.
+
+**A real case:** an aeroplane, wings 60 m, 250 m/s, earth's field $4\times10^{-5}$ T: 0.6 V between the tips. But one cannot use it: a wire to the lamp would fly along and make the same voltage against it.
+
+**With a circuit of 2 Ω:** 4 A, force $0.8\times4\times0.5 = 1.6$ N, power $1.6\times20 = 32$ W $= 8\times4$ ✓.
 :::remember **e = Blv, all at right angles.**
 ```
 
@@ -161,6 +205,15 @@ $0.6 \times 0.4 = 0.24$
 $0.24 \times 7.5 = 1.8\ \text{V}$
 :::answer $\ans{e = 1.8\ \text{V}}$
 **Sense check:** at right angles it would be $0.6 \times 0.4 \times 15 = 3.6$ V; at 30° it is half of that. ✓
+:::more **Cutting grass:** if you move the scythe along the blades, nothing falls. Straight across: most. At a slant: something between.
+
+**Wrong turns**
+- cos 30° = 0.866: 3.1 V: this would be right if the 30° were measured from the direction **across** the field. Always ask: "angle between what and what?"
+- Taking the angle twice.
+
+**A test with the ends:** angle 0 (along the lines): must be 0: sine ✓. Angle 90°: must be the largest: sine ✓. This test tells you in five seconds whether sine or cosine is right.
+
+**In a machine:** the coil turns evenly, the angle grows evenly: so in a uniform field the EMF is a **sine**. That is where our AC gets its shape.
 :::remember **v · sin θ.**
 ```
 
@@ -182,6 +235,16 @@ $0.5 \times 0.5 = 0.25$
 $0.25 \times 6.283 = 1.571$
 :::answer $\ans{e \approx 1.57\ \text{V}}$
 **Turned the other way round:** to get a given EMF, find $v = e/(Bl)$, then $\omega = v/r$, then rpm $= 60\,\omega/(2\pi)$.
+:::more **Quick rule:** at 300 rpm on a radius of 0.2 m: circumference 1.257 m, five times a second: 6.28 m/s ✓. You need not know ω at all.
+
+**Wrong turns**
+- $v = 300\times0.2$: rpm used as rad/s.
+- Diameter instead of radius: twice.
+- Forgetting that the **radial** field always meets the wire at right angles: no sine here.
+
+**A real machine:** B = 1 T, l = 1 m, v = 30 m/s: 30 V per conductor. That is why hundreds of conductors are put in series.
+
+**Check through the flux:** per turn of the shaft the wire cuts the surface $2\pi rl = 0.628$ m² × 0.5 T = 0.314 Wb; five times a second: 1.57 V ✓: this is the dc machine formula $E = \dfrac{\Phi ZN}{60A}\,P$ in its smallest form.
 :::remember **v = ωr. Rev/s, not rpm.**
 ```
 
@@ -226,6 +289,16 @@ $0.157 \times 12.57 = 1.97$
 :::answer $\ans{E_m \approx 1.97\ \text{V}}$
 **Without a calculator:** $E_m = 0.2 \times \pi \times 0.25 \times 4\pi = 0.2\pi^2 \approx 0.2 \times 9.87 \approx 1.97$ V.
 **Watch out:** if the field is given as H (A/m) in air, first find $B = \mu_0 H$.
+:::more **Two moments:** plane of the loop **across** the field: most flux, but no change: 0 V. Plane **along** the field: no flux, but fastest change: peak. So flux and EMF are 90° apart.
+
+**Wrong turns**
+- $\omega = 120$ or 2: rpm → rev/s → × 2π.
+- Asked "rms": divide by √2: 1.39 V.
+- Half the area, because it turns about a diameter: no, the whole area counts, whatever axis in its plane it turns about.
+
+**In general:** $e = NBA\omega\sin\omega t$. More turns, larger area, stronger field, faster: each in proportion.
+
+**Frequency:** two poles: 2 rev/s: 2 Hz. For 50 Hz: 3000 rpm: the peak would then be 49 V. So speed gives **both** more voltage and more frequency: V/f stays the same.
 :::remember **E_m = NBAω.** Turned about its diameter: whole area.
 ```
 
@@ -260,6 +333,17 @@ The current in a $\given{2\ \text{H}}$ coil rises steadily at $\given{5\ \text{A
 $e = 2 \times 5 = 10\ \text{V}$
 :::answer $\ans{e = 10\ \text{V}}$, acting against the rise of current.
 **Sense check:** 1 H gives 1 V for every ampere per second; 2 H at 5 A/s gives 10 V. ✓
+:::more **Why "against"?** The coil behaves like a heavy cart: if you want it to go faster, it pushes back. If the current falls, the voltage turns round and tries to keep it going.
+
+**Wrong turns**
+- $e = L\,i$: no: change per second.
+- With "steady 5 A": then 0 V. Read: 5 **A/s**.
+
+**As a source:** which outer voltage is needed? 10 V (and $Ri$ on top, if there is resistance).
+
+**The dangerous side:** 5 A in this coil cut off in 1 ms: $2\times5000 = 10\,000$ V. A field winding of a generator must therefore never simply be opened: one first puts a resistor across it.
+
+**Meaning of 1 henry:** a large value: a choke for a tube light has about 1 H, a coil in a radio some µH.
 :::remember **1 H: 1 V for each A/s.**
 ```
 
@@ -304,6 +388,17 @@ $= 100\pi \times 10^{-6}$
 $= 314 \times 10^{-6}\ \text{H}$
 :::answer $\ans{L \approx 314\ \mu\text{H}}$
 **Note:** with a non-magnetic core the inductance is the same whatever the current. A question that gives "the magnetising current" for such a coil is giving you an unneeded number.
+:::more **Why N²?** Twice the turns make twice the flux, **and** this flux goes through twice as many turns. Two times two.
+
+**Wrong turns**
+- 400 mm² = 0.4 m² or $4\times10^{-3}$: one m² has a million mm²: $4\times10^{-4}$ ✓.
+- N instead of N²: 500 times too small.
+
+**In the head:** $\mu_0 = 1.257\times10^{-6}$; $N^2A/l = 2.5\times10^5\times10^{-3} = 250$; product 314 µH ✓.
+
+**Change one thing:** an iron core with $\mu_r = 1000$: 0.314 H. But then L is no longer fixed: near saturation it falls.
+
+**What is it good for?** At 50 Hz: $X = 0.1\ \Omega$: nearly nothing. At 1 MHz: 2000 Ω. So air coils belong to high frequency.
 :::remember **L = μN²A/l.**
 ```
 
@@ -321,6 +416,13 @@ $L = 4 \times 0.06 = 0.24\ \text{H}$
 $L = 0.24 \div 2 = 0.12\ \text{H}$
 :::answer $\ans{(a)\ 0.06\ \text{H};\ (b)\ 0.24\ \text{H};\ (c)\ 0.12\ \text{H}}$
 **Why cut a gap at all?** The gap's reluctance does not change with current, so the choke's L stays steady instead of falling as the iron saturates. ✓
+:::more **Two levers:** N works with its square, S simply. Turns ×2: ×4. S ×2: ÷2. Together ×2: from 0.06 to 0.12 ✓.
+
+**Wrong turns**
+- (c) starting again from 0.06: 0.03 H: the changes come one after the other.
+- N×2 → L×2.
+
+**At what current is the core full?** Say at Φ = 0.3 mWb. (a) $\Phi S = 450$ AT: 1.5 A. (c) $900/600 = 1.5$ A. (b) $450/600 = 0.75$ A. So the gap doubled the allowed current. The energy it can hold: (b) $\frac12\times0.24\times0.75^2 = 0.07$ J; (c) $\frac12\times0.12\times1.5^2 = 0.135$ J: **double**. That is the true reason for the gap: it is a store.
 :::remember **L = N²/S.** The gap keeps L steady at large currents.
 ```
 
@@ -356,6 +458,17 @@ $W = 0.5 \times 0.5 \times 16$
 $= 0.25 \times 16 = 4\ \text{J}$
 :::answer $\ans{W = 4\ \text{J}}$
 **Sense check:** doubling the current to 8 A would store four times as much, 16 J, since W goes as $I^2$. ✓
+:::more **What could 4 J do?** Lift a cup of 200 g by 2 m, or make a strong spark. The energy comes out when the circuit is opened.
+
+**Wrong turns**
+- 8 J: ½ forgotten.
+- 1 J: square forgotten.
+
+**With flux:** $\lambda = 0.5\times4 = 2$ Wb-t; $\frac12\lambda i = 4$ ✓.
+
+**How long did the filling take?** On 12 V without resistance: $12 = 0.5\,di/dt$: 24 A/s: 4 A after 0.17 s. Average power $4/0.17 = 24$ W ✓ ($12\times2$ A average).
+
+**Steady current:** once the 4 A flow, the source gives only the heat $I^2R$; the 4 J stay without cost. So a coil is no "consumer"; it is a deposit that you get back.
 :::remember **½LI².**
 ```
 
@@ -411,6 +524,15 @@ $\sqrt{0.04} = 0.2$
 $k = 0.2 \div 0.2 = 1$
 :::answer $\ans{L_1 = 0.1\ \text{H},\ L_2 = 0.4\ \text{H},\ M = 0.2\ \text{H},\ k = 1}$
 **Sense check:** with no leakage $k$ must be 1, so $M = \sqrt{L_1 L_2}$. ✓
+:::more **Everything from one S:** three products of turns, divided by the same S: 200·200, 400·400, 200·400.
+
+**Wrong turns**
+- $M = \dfrac{L_1 + L_2}{2} = 0.25$: average.
+- k without the root: $\dfrac{0.2}{0.04} = 5$: larger than 1: impossible: alarm.
+
+**With leakage of 10%:** k = 0.9: M = 0.18 H; $L_1$ and $L_2$ hardly change.
+
+**In series:** aiding $0.1 + 0.4 + 0.4 = 0.9 = \dfrac{600^2}{S}$ ✓: like one coil of 600 turns. Opposing: $0.5 - 0.4 = 0.1 = \dfrac{200^2}{S}$ ✓: like 200 turns. So simply add or subtract the turns: a beautiful short cut for coils on one core.
 :::remember **M = N₁N₂/S = √(L₁L₂).**
 ```
 
@@ -426,6 +548,15 @@ $di_1/dt = 4 \div 0.02 = 200\ \text{A/s}$
 $e_2 = 0.15 \times 200 = 30\ \text{V}$
 :::answer $\ans{e_2 = 30\ \text{V}}$
 **Sense check:** coil 2 carries no current of its own, yet it gets 30 V; the energy comes through the shared flux. ✓
+:::more **A transformer in a nutshell:** nothing touches, nothing moves; only the flux changes, and voltage appears on the other side.
+
+**Wrong turns**
+- Taking 6 A or 2 A instead of the difference.
+- Minus sign: asked is mostly the size. (Falling current: the voltage has the opposite sense to a rising one.)
+
+**What if coil 2 is closed by 10 Ω?** Then a current of up to 3 A flows, which again acts back on coil 1: the simple formula needs one more term.
+
+**Turn it round:** which change of current in coil **2** gives 30 V in coil 1? The same 200 A/s: M is the same in both directions, even if the coils are very different: an important and surprising fact.
 :::remember **e₂ = M · change of i₁ per second.**
 ```
 

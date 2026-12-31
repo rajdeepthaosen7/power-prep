@@ -40,6 +40,18 @@ Electrical output.
 9.81 × 100 × 50 × 0.8 = 9.81 × 4000
 :::answer
 $P_e = 39\,240$ kW ≈ **39 MW**. Without a calculator: take g ≈ 10 to get 40 000 kW, then take off 2 % (9.81 is about 2 % less than 10): about 39 000 kW.
+:::more **In words:** each second 100 tonnes of water fall 50 m: $100\,000\times9.81\times50 = 49$ million joules: 49 MW; 80% of it: 39 ✓.
+
+**Wrong turns**
+- η forgotten: 49 MW.
+- Units: with Q in m³/s and H in m the formula gives **kW** (since 1 m³ = 1000 kg is already in the 9.81).
+- Dividing by 0.8.
+
+**In horsepower:** $\dfrac{1000\,QH\eta}{75} = 53\,300$ hp: the older form in APSC papers (735.5 W/hp).
+
+**Energy a day:** $39.24\times24 = 942$ MWh, if the river gives 100 m³/s all day.
+
+**The Kopili plant** on the Assam-Meghalaya border works just so: much rain, a good head. The head is worth as much as the water: twice the head = twice the power: so one looks for steep valleys.
 :::remember **P = 9.81·Q·H·η in kW.**
 ```
 
@@ -55,6 +67,19 @@ Q = P / (9.81 H η) = 100 000 / (9.81 × 200 × 0.9)
 9.81 × 180 ≈ 1766
 :::answer
 $Q \approx 100\,000 / 1766 \approx$ **57 m³/s**.
+:::more **A swimming pool every minute:** 57 m³ are 57 tonnes a second: nearly 1.4 Olympic pools a minute.
+
+**Wrong turns**
+- MW not changed to kW: 0.057.
+- × 0.9 instead of ÷: the losses mean **more** water.
+
+**In the head:** $\dfrac{100\,000}{10\times200\times0.9} = 55.6$; plus 2%: 56.7 ✓.
+
+**With 20 m of head:** 570 m³/s: a big river: that is why low-head plants need huge machines and Kaplan turbines, and high-head ones only a pipe and Pelton wheels.
+
+**How long does a lake last?** 10 million m³: $\dfrac{10^7}{57} = 175\,000$ s = 49 hours at full power: = 4.9 GWh.
+
+**In catchment questions:** water per year = area × rain × runoff factor; divide by $3.15\times10^7$ s for the average Q.
 :::remember **Q = P/(9.81·H·η).**
 ```
 
@@ -174,6 +199,24 @@ $16^{5/4} = (16^{1/4})^5 = 2^5 = 32$
 N_s = 300 × √1000 / 32 ≈ 300 × 31.6 / 32 ≈ 296
 :::answer
 $N_s \approx$ **296**: at the top of the Francis range and close to Kaplan. With only 16 m of head, a **Kaplan** (or a fast Francis) suits it.
+:::more **What does the number mean?** The speed of a small model turbine that gives 1 kW (or 1 hp) under 1 m of head. It tells the **shape**, not the size.
+
+**Wrong turns**
+- 16^{5/4} on the calculator as 16 × 5/4 = 20.
+- Mixing metric horsepower and kW: values in hp are 1.17 times larger: look which table is meant.
+
+**Table (kW units)**
+
+| $N_s$ | type | head |
+|---|---|---|
+| 8 to 30 | Pelton, one jet | above 300 m |
+| 40 to 60 | Pelton, more jets | |
+| 60 to 300 | Francis | 30 to 300 m |
+| 300 to 1000 | Kaplan | below 30 m |
+
+**In life one looks first at the head:** 16 m → Kaplan. Its blades can be turned while running: good efficiency also at part load.
+
+**Speed:** must be synchronous: 300 rpm → 20 poles at 50 Hz: salient poles.
 :::remember **N_s = N√P/H^(5/4): Pelton < Francis < Kaplan.**
 ```
 

@@ -57,6 +57,18 @@ $PC = 2002H$
 $PC = 2003H$
 :::answer $\ans{PC = 2003H}$, the address of the **next** instruction.
 Sense check: a 3-byte instruction moves PC by 3, from 2000H to 2003H.
+:::more **A finger in a recipe book:** as soon as you have read a line, the finger is on the next one, before you have even started to cook.
+
+**Wrong turns**
+- 2000H: where it began.
+- 2002H: the last byte read.
+- After the first byte only: 2001H: read whether "opcode fetch" or "whole instruction" is meant.
+
+**Why does this matter?** A CALL is 3 bytes: when it is carried out, PC already shows the instruction after it: exactly this address goes on the stack as the way back. A CALL at 2050H saves 2053H: asked very often.
+
+**With a jump** (JMP 3000H at 2000H): after reading, PC = 2003H for a moment, then 3000H is put in.
+
+**Lengths to know:** register work 1 byte (MOV, ADD, INR); with 8-bit data 2 bytes (MVI, ADI); with a 16-bit address or data 3 bytes (LXI, LDA, STA, JMP, CALL).
 :::remember **PC always shows the next byte.**
 ```
 
@@ -106,6 +118,24 @@ $t = 7 \times 0.333\ \mu\text{s}$
 $t = 2.33\ \mu\text{s}$
 :::answer $\ans{t \approx 2.33\ \mu\text{s}}$
 Sense check: a few T-states of a third of a microsecond each give a couple of microseconds.
+:::more **Where do the 7 come from?** Two walks to the memory: opcode fetch 4 T, reading the byte 32H 3 T. Count the bytes to be moved: each further byte 3 T.
+
+**Wrong turns**
+- Crystal and clock: a crystal of 6 MHz gives a clock of 3 MHz (the 8085 halves it). If "6 MHz crystal" is given: T is still 0.333 µs.
+- $\dfrac37$ or 7 × 3 = 21.
+
+**Useful T-states**
+
+| instruction | T |
+|---|---|
+| MOV A, B; ADD B | 4 |
+| MVI, ADI, MOV A, M | 7 |
+| LXI, JMP, INR M | 10 |
+| LDA, STA | 13 |
+| CALL | 18 |
+| JNZ | 10 jumps, 7 not |
+
+**From time to delay loops:** 1 ms at 3 MHz = 3000 T. A loop DCR C, JNZ takes 14 T: about 214 rounds: that is how one answers "which count gives 1 ms?"
 :::remember **time = T-states/f.**
 ```
 

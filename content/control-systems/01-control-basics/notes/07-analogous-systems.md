@@ -64,6 +64,17 @@ $s = -1 \pm j\sqrt{3}$
 :::answer
 $\ans{x(\infty) = 2\ \text{m}}$; poles $\ans{-1 \pm j1.73}$ (left half-plane: it settles, with some swinging).
 **Sense check:** once the mass stops, only the spring holds back the push: $Kx = F$, so $x = 16/8 = 2$ m. The FVT was allowed because both poles are in the left half.
+:::more **Who decides what?** The spring decides where it ends (2 m). Mass and damper decide how it gets there.
+
+**Wrong turns**
+- 16 N taken without the 1/s of the step.
+- $x = F/M = 8$: that is the first **acceleration** (m/s²): it starts so, since at first neither spring nor damper act.
+
+**The way in between:** $\omega_n = \sqrt{K/M} = 2$, $\zeta = \dfrac{B}{2\sqrt{KM}} = \dfrac{4}{8} = 0.5$: overshoot 16%: up to 2.33 m, then it settles in about 4 s.
+
+**Change one thing:** a stiffer damper (B = 8): ζ = 1: no overshoot. Without a damper: swings between 0 and 4 m for ever: twice the resting value.
+
+**As a circuit:** charge on a capacitor behind R and L at a dc source: the same curve.
 :::remember **x = F/K.** M and B only shape the way.
 ```
 
@@ -119,6 +130,19 @@ $J_{eq} = 0.01 + 0.04 = 0.05$ kg·m²
 :::answer
 $\ans{J_{eq} = 0.05\ \text{kg·m}^2}$.
 **Sense check:** without gears the motor would feel 1.01 kg·m², about 20 times more. Gearing down makes a heavy load feel light, at the cost of turning it slowly.
+:::more **A bicycle in low gear:** the hill feels easier, but you must pedal more often.
+
+**Wrong turns**
+- Ratio 5 instead of 1/5: 25 kg·m²: a load behind a reduction gear can never feel heavier.
+- Not squared: 0.2.
+
+**Why squared?** Once because the gear reduces the torque that is needed (÷5), once because the load is accelerated 5 times less (÷5).
+
+**Which way?** The faster shaft always sees the **smaller** inertia: like the transformer, where the side with less voltage sees the smaller impedance.
+
+**The best ratio:** quickest start when the reflected load equals the motor's own inertia: $n^2J_2 = J_1$: n = 0.1: 1:10. With 1:5 the load still dominates (0.04 against 0.01).
+
+**Friction** of the load goes over with $n^2$ too, load **torque** with n.
 :::remember **J_eq = J₁ + (N₁/N₂)²J₂.**
 ```
 
@@ -195,6 +219,19 @@ $2s^2 + 4s + 8$ ✓
 :::answer
 F–V: $\ans{L = 2\ \text{H},\ R = 4\ \Omega,\ C = 0.125\ \text{F}}$. F–I: $\ans{C = 2\ \text{F},\ R = 0.25\ \Omega,\ L = 0.125\ \text{H}}$.
 **Sense check:** the same equation means the same poles $-1 \pm j1.73$ as in Worked example 1, so both circuits swing and settle exactly like the mass.
+:::more **Two dictionaries for one story.** Force-voltage: what pushes ↔ what pushes; velocity ↔ current. Force-current: force ↔ what flows; velocity ↔ voltage.
+
+**Wrong turns**
+- C = 8 F: the spring gives **1/C**.
+- Mixing rows of both tables.
+
+**Which one is more natural?** In a mechanical drawing parts side by side have the same velocity. In F-I they become parallel elements with the same voltage: the picture keeps its form. In F-V parallel turns into series.
+
+**A help for F-V:** M and L both resist change (inertia), B and R both make heat, K and 1/C both store "elastic" energy.
+
+**Energies:** $\frac12Mv^2\leftrightarrow\frac12Li^2$; $\frac12Kx^2\leftrightarrow\dfrac{q^2}{2C}$ ✓.
+
+**Why does one do this?** Before computers a crane or a bridge was tested as a small circuit: changing a resistor is cheaper than changing a damper.
 :::remember **F–V: M→L, B→R, K→1/C. F–I: M→C, B→1/R, K→1/L.**
 ```
 
@@ -240,6 +277,26 @@ $h = 0.316$ m
 :::answer
 $\ans{\tau = 10\ \text{s},\ h(\infty) = 0.5\ \text{m},\ h(10\ \text{s}) \approx 0.32\ \text{m}}$.
 **Sense check:** at the end the level stops changing, so outflow = inflow: $h/5 = 0.1$, $h = 0.5$ m. A wider tank would take longer but reach the same level.
+:::more **Everyday picture:** a bath with an open drain: the level rises until as much runs out as comes in. Then it stays, although the tap is still open.
+
+**Wrong turns**
+- $h = \dfrac{q}{C}t$ for ever: that is without a drain (integrator).
+- $\tau = R/C$.
+
+**The dictionary**
+
+| tank | circuit |
+|---|---|
+| level h | voltage |
+| flow q | current |
+| floor area | C |
+| valve | R |
+
+A tank with a valve is an R-C parallel circuit with a current source: $v = IR(1 - e^{-t/RC})$ ✓.
+
+**Change one thing:** valve half closed (R = 10): twice the final rise (1 m), twice the time (20 s). Wider tank (4 m²): the same rise, 20 s.
+
+**After 5τ = 50 s** it is practically finished.
 :::remember **τ = RC, h = R·q.**
 ```
 
@@ -283,6 +340,17 @@ $h_2(\infty) = 1\times0.2 = 0.2$ m
 :::answer
 $\ans{H_2/Q = 1/(s^2 + 3s + 1)}$; poles $\ans{-0.38,\ -2.62}$ (both real); $\ans{h_2(\infty) = 0.2\ \text{m}}$.
 **Sense check:** in steady state all inflow leaves through $R_2$, so $h_2 = R_2q = 0.2$ m. Real poles mean the level rises smoothly with no overshoot.
+:::more **Why not simply $\dfrac{1}{(s + 1)^2}$?** This would be right if the second tank did not act back on the first (a waterfall in between). Here they are joined by a pipe: if tank 2 is high, tank 1 empties more slowly. This "loading" is the additional term $R_2C_1$.
+
+**Wrong turns**
+- Middle term 2 instead of 3: the trap of this question.
+- Looking for overshoot: with two real poles never.
+
+**The same with circuits:** two RC stages in a row: $\dfrac{1}{(RCs)^2 + 3RCs + 1}$ ✓. With a buffer (op-amp) in between: $\dfrac{1}{(RCs + 1)^2}$.
+
+**Slow and fast:** time constants $\dfrac{1}{0.38} = 2.6$ s and 0.38 s: the slow one rules: settling about 10 s.
+
+**Two water tanks can never swing**, for there is no inertia in the model: as RC circuits without L.
 :::remember **Middle term also has R₂C₁.** Never swings.
 ```
 

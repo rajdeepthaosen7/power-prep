@@ -49,6 +49,17 @@ $30 \times 0.4 = 12\ \text{N}$
 :::step At 30°, multiply by $\sin 30° = 0.5$.
 $F = 12 \times 0.5 = 6\ \text{N}$
 :::answer $\ans{12\ \text{N}}$ at right angles, $\ans{6\ \text{N}}$ at 30°.
+:::more **Which way?** Left hand: first finger = field, second = current, thumb = force. For a **motor** the left, for a generator the right.
+
+**Wrong turns**
+- cos 30°: 10.4 N. Test: along the field (0°) the force must vanish: sine ✓.
+- Weighing up angle "between the wire and the pole face": ask what the angle is measured from.
+
+**How strong are 12 N?** The weight of 1.2 kg. In a motor hundreds of conductors work together at a radius: 100 conductors × 12 N × 0.1 m = 120 N·m.
+
+**Newton's third law:** the magnet feels the same 12 N the other way: in a motor the frame wants to turn backwards: so it is bolted down.
+
+**Two wires with current** push each other for the same reason: same direction: they attract.
 :::remember **F = BIl sin θ.**
 ```
 
@@ -84,6 +95,17 @@ $10 \times 0.01 = 0.1$
 $0.1 \times 6 \times 10^{-4} = 6 \times 10^{-5}\ \text{N·m}$
 :::answer $\ans{T = 6 \times 10^{-5}\ \text{N·m}}$
 **Sense check:** a tiny torque, which is why meter coils turn on jewelled bearings against a fine hair-spring. ✓
+:::more **Through the forces:** one side, 3 cm long: $F = NBIl = 40\times0.25\times0.01\times0.03 = 3$ mN. Two such sides at 1 cm from the axis: $2\times3\times10^{-3}\times0.01 = 6\times10^{-5}$ ✓.
+
+**Wrong turns**
+- cm² → m² with 100.
+- Multiplying by 2 once more: the formula already contains both sides.
+
+**From torque to a pointer:** spring: $k\theta = NBAI$: with $k = 6\times10^{-7}$ per degree: 100°. The deflection grows in proportion to the current: an **even scale**: the pride of the PMMC instrument.
+
+**On AC** the torque changes sign 100 times a second: the pointer cannot follow and stays at zero. So PMMC: only DC.
+
+**More sensitive?** More turns, stronger magnet, weaker spring.
 :::remember **T = NBIA.**
 ```
 
@@ -152,6 +174,15 @@ $W_g = 5.73 \times 10^{5} \times 10^{-6} = 0.573\ \text{J}$
 $W_i = 286.5 \times 6 \times 10^{-4} = 0.172\ \text{J}$
 :::answer $\ans{W_{iron} \approx 0.17\ \text{J};\ W_{gap} \approx 0.57\ \text{J}}$
 **Sense check:** the gap is 600 times shorter than the iron, yet it holds over three-quarters of the energy. ✓
+:::more **In lengths of air:** iron: $300/2000 = 0.15$ mm; gap 0.5 mm. The energy divides just so: $0.15 : 0.5 = 0.172 : 0.573$ ✓. So no powers of ten are needed for the ratio.
+
+**Wrong turns**
+- "Iron is full of flux, so it holds the energy": at the same B the energy per m³ is smaller where µ is larger.
+- Taking H as the same in both.
+
+**Compare with a spring:** pulling on a steel rod and a rubber band in series: the same force, but the rubber stretches and stores the energy.
+
+**Use:** in the transformer of a flyback charger one wants to store energy: so its core **has** a gap. A normal transformer wants to pass energy on and not store it: no gap.
 :::remember **w = B²/2μ.**
 ```
 
@@ -196,6 +227,15 @@ $1 \div 25 = 0.04$, so $1 \div 25.13 \approx 0.0398$
 $= 0.0398 \times 10^{7} = 3.98 \times 10^{5}\ \text{N/m}^2$
 :::answer $\ans{F/A \approx 3.98 \times 10^{5}\ \text{N/m}^2}$ (about 40 newton per square centimetre).
 **Quick scaling:** force density goes as $B^2$. At 1.6 T it is $1.6^2 = 2.56$ times bigger: $2.56 \times 3.98 \times 10^5 \approx 1.02 \times 10^6$ N/m².
+:::more **Another picture:** pull the faces apart by 1 mm at constant B: new field space of 1 m² × 1 mm must be filled with energy $\dfrac{B^2}{2\mu_0}$ per m³. This energy is your work: force × 1 mm. So force per m² = energy per m³ ✓: the same formula.
+
+**Wrong turns**
+- $2\mu_0$ → $\mu_0$: twice.
+- B not squared.
+
+**A number to keep:** 1 T → 4 bar (40 N/cm² = 4 kg on each cm²). 1.5 T → 9 bar. 2 T → 16 bar.
+
+**Compare:** current-carrying conductors in the same field give a much smaller sideways push per m². So the pull across the gap is always larger than the turning force: a rotor that is not in the middle is drawn to one side ("unbalanced magnetic pull").
 :::remember **40 N per cm² at 1 T, with B².**
 ```
 
@@ -217,6 +257,17 @@ $F = 2 \times 645 = 1290\ \text{N}$
 $m = 1290 \div 9.81 = 131\ \text{kg}$
 :::answer $\ans{F \approx 1290\ \text{N};\ m \approx 130\ \text{kg}}$
 **Sense check:** two faces the size of a matchbox hold about two grown-ups. That is why lifting magnets in scrap yards can lift cars. ✓
+:::more **With the number 40:** 0.81 × 40 = 32 N per cm²; × 20 cm² × 2 = 1290 N ✓.
+
+**Wrong turns**
+- One face only: 65 kg.
+- Dividing by $\mu_0$ instead of $2\mu_0$.
+
+**And with a gap?** 1 mm of rust or paint on both sides: the flux falls sharply, the pull with its square: half the B, a quarter of the load. So lifting magnets need clean faces, and one calculates with a safety factor.
+
+**Power needed to hold?** In principle none: only the copper loss. No work is done while the load hangs still. A permanent magnet holds for years without any energy.
+
+**Safety:** if the current fails, the load falls: so lifting magnets have a battery in reserve.
 :::remember **F = B²A/2μ₀ per face.**
 ```
 
@@ -231,6 +282,15 @@ average pull $= \tfrac12 \times$ (pull at the peak)
 $= \tfrac12 \times 1290 = 645\ \text{N}$
 :::answer $\ans{\text{about}\ 645\ \text{N}}$ on average, pulsing between 0 and 1290 N at 100 Hz.
 **Watch out:** if an AC question gives the **RMS** flux density instead, use $B_{rms}^2 A/(2\mu_0)$ directly, since $B_m^2/2 = B_{rms}^2$.
+:::more **Rattling:** the pull goes to zero 100 times a second. A spring would then pull the armature off for a moment: it hammers and buzzes.
+
+**The cure:** a **shading ring**: a copper ring round a part of the pole. Its current delays the flux in this part. When the main flux passes zero, the delayed one still pulls. So the sum never becomes zero.
+
+**Wrong turns**
+- Average of B is zero, so force zero: B² counts.
+- Taking 0.707 × 1290 = 912 N: the 0.707 belongs to B itself; for B² it is ½.
+
+**Another difference from DC:** on AC the flux is fixed by the voltage: a gap does not weaken the pull much, but the current becomes large. So an AC contactor that cannot close (stuck) burns its coil; a DC one does not.
 :::remember **AC: half, pulsing at 2f.** So AC magnets need a shading ring.
 ```
 
@@ -298,6 +358,16 @@ $= -(0.25 \div 1.6) \times 10^{5}$
 $0.25 \div 1.6 = 0.15625$
 $= -0.15625 \times 10^{5} = -15\,625\ \text{N}$
 :::answer $\ans{|F| \approx 15\,600\ \text{N}}$; the minus sign says the force acts to close the gap.
+:::more **Two steps, two letters:** first sum over **i** (x stands still), then differentiate by **x** (i stands still). Who mixes the letters is lost.
+
+**Wrong turns**
+- Differentiating λ itself by x without integrating.
+- Taking the field energy with i fixed and the plus sign: for a straight-line system both energies are equal, so the size is right; for saturated iron it would be wrong.
+- mm not changed: x = 4.
+
+**Read off L:** $\lambda = L\,i$: $L = \dfrac{0.02}{x}$; $F = \frac12i^2\dfrac{dL}{dx}$: $\frac12\times25\times\left(-\dfrac{0.02}{x^2}\right)$: the same 15 625 ✓: the shorter way.
+
+**How does it grow?** Half the gap: four times the pull. So a relay closes with a bang, and holds with much less current: used in "economy" circuits.
 :::remember **F = ∂W′/∂x at fixed i. Minus: closes the gap.**
 ```
 
@@ -316,6 +386,17 @@ $\tfrac12 i^2 = \tfrac12 \times 4 = 2$
 $F = 2 \times (-150) = -300\ \text{N}$
 :::answer $\ans{|F| = 300\ \text{N}}$, acting to close the gap.
 **Sense check:** L grows as the gap closes, and the force always acts to **increase** L (pull the iron in to make the flux path easier). ✓
+:::more **The rule behind it:** iron always moves so that L grows: into the coil, towards the pole, parallel to the field.
+
+**Wrong turns**
+- ½ forgotten: 600 N.
+- $L = 0.3$ H put into the formula in the place of dL/dx.
+
+**Short cut for L = k/x:** $F = \frac12i^2\dfrac{L}{x}$: L at 2 mm = 0.3 H: $2\times\dfrac{0.3}{0.002} = 300$ ✓.
+
+**Where you meet it:** reluctance motor: L changes with the **angle**: torque $T = \frac12i^2\dfrac{dL}{d\theta}$: the same formula, turning instead of pulling. And the moving-iron instrument: deflection goes with $i^2$: works on AC and DC, but has an uneven scale.
+
+**Energy in it:** $\frac12\times0.3\times4 = 0.6$ J.
 :::remember **F = ½i² · dL/dx.**
 ```
 

@@ -30,6 +30,19 @@ $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$. Write $A^2$ as $\alpha A + \
 :::step $\fx{A^2 = (\text{tr}A)A - |A|I}$
 $A^2 = 5A + 2I$
 :::answer $\ans{A^2 = 5A + 2I}$. Check one element: $(A^2)_{11} = 1 + 6 = 7$ and $5 \cdot 1 + 2 = 7$.
+:::more **A matrix knows its own law:** A² never brings anything new: it is made of A and I. Like $j^2 = -1$: all powers of j fall back to 1 and j.
+
+**Wrong turns**
+- $A^2 = 5A - 2I$: $-|A| = +2$.
+- Writing "+2" without I: a number cannot be added to a matrix.
+
+**Full check:** A² = (7, 10 / 15, 22); 5A + 2I = (7, 10 / 15, 22) ✓.
+
+**Inverse as a gift:** $A^2 - 5A - 2I = 0$ → times $A^{-1}$: $A^{-1} = \frac12(A - 5I)$ = (−2, 1 / 1.5, −0.5) ✓.
+
+**When is it worth it?** For A² itself direct multiplying is as quick. From A³ on, or if only α and β are asked, or if the matrix is not given at all, this is the way.
+
+**For which matrices?** Every square one, also with complex or equal eigenvalues.
 :::remember **A² = (tr)A − |A|I.**
 ```
 
@@ -47,6 +60,17 @@ $A^3 = -5A^2 - 6A$
 :::step Put in $A^2$.
 $A^3 = -5(-5A - 6I) - 6A = 25A + 30I - 6A$
 :::answer $\ans{A^3 = 19A + 30I}$
+:::more **A staircase down:** each A² is changed for A and I; so the powers never grow.
+
+**Wrong turns**
+- $-5\times-6I$ = +30I, not −30.
+- $-6A$ forgotten: 25A.
+
+**Second way as a check** (eigenvalues −2, −3): $\lambda^3 = \alpha\lambda + \beta$: $-8 = -2\alpha + \beta$, $-27 = -3\alpha + \beta$: α = 19, β = 30 ✓: often even quicker.
+
+**A table of steps:** if $A^n = pA + qI$, then $A^{n+1} = (pT + q)A - pD\,I$ with trace T and determinant D: here: (−5, −6) → ((−5)(−5) − 6, 5 × 6) = (19, 30) ✓ → next (−65, −114). Simple to do in the head.
+
+**Check one element:** $A^3_{22}$: 19 × 0 + 30 = 30. Directly: A² = (19, 15 / −10, −6); row 2 of A² times column 2 of A: (−10)(−3) + (−6)(0) = 30 ✓.
 :::remember **Powers fall down to A and I.**
 ```
 
@@ -66,6 +90,19 @@ $-511 = -\alpha$, so $\alpha = 511$
 :::step Back into the first.
 $\beta = -1 + 511 = 510$
 :::answer $\ans{A^9 = 511A + 510I}$. This trick works for any power when the eigenvalues are distinct.
+:::more **Two photos fix a straight line:** $\lambda^9$ is a wild curve, but the matrix looks at it only in two places, −1 and −2. A line through these two points does the same.
+
+**Wrong turns**
+- $(-2)^9 = +512$: odd power: minus.
+- $(-1)^9 = -1$ ✓.
+
+**Test with λ = −2:** $511\times(-2) + 510 = -512$ ✓.
+
+**If both eigenvalues are equal** (say 2, 2): only one point: take also the slope: $n\lambda^{n-1} = \alpha$.
+
+**The same with e:** $e^{At} = \alpha A + \beta I$, with $e^{-t} = -\alpha + \beta$, $e^{-2t} = -2\alpha + \beta$: $\alpha = e^{-t} - e^{-2t}$, $\beta = 2e^{-t} - e^{-2t}$: the state transition matrix in three lines, without Laplace: strongly recommended for control.
+
+**For 3 × 3:** $\alpha A^2 + \beta A + \gamma I$ and three equations.
 :::remember **λⁿ = αλ + β for each λ.**
 ```
 
@@ -81,6 +118,21 @@ $P(P^2 + P + 2I) = -I$
 :::step Multiply both sides by $P^{-1}$ on the left.
 $P^2 + P + 2I = -P^{-1}$
 :::answer $\ans{P^{-1} = -(P^2 + P + 2I)}$
+:::more **Take away one A from each term:** $P^3 \to P^2$, $P \to I$, $I \to P^{-1}$: that is all "multiply by $P^{-1}$" means.
+
+**Wrong turns**
+- Minus lost: $P^2 + P + 2I$: always in the options.
+- $2P \to 2$: without I.
+
+**When does it not work?** If the constant term is 0: then |P| = 0: no inverse ✓ fits.
+
+**Determinant from the equation:** for 3 × 3: constant = −|P|: |P| = −1. And trace = −1, sum of minors 2.
+
+**Test with a number:** for each eigenvalue: $\dfrac1\lambda = -(\lambda^2 + \lambda + 2)$: multiply by λ: the equation itself ✓.
+
+**Higher:** $P^{-2} = -(P + I + 2P^{-1})$: again one step down.
+
+**This saves** the whole calculation of cofactors: in GATE the matrix itself is not even given.
 :::remember **Multiply by P⁻¹.**
 ```
 
@@ -102,6 +154,15 @@ $6A^{-1} = A^2 - 6A + 11I$
 :::step So $c = -6$, $d = 11$.
 $c + d = 5$
 :::answer $\ans{c + d = 5}$
+:::more **Hidden Cayley-Hamilton:** whenever A⁻¹ stands beside A² and A, it is the characteristic equation divided by A.
+
+**Wrong turns**
+- c = +6: moved across with the wrong sign: $A^3 - 6A^2 + 11A = 6I$; times $A^{-1}$: $A^2 - 6A + 11I = 6A^{-1}$ ✓: nothing crosses.
+- Determinant 6 checked with the 6 in the question ✓: a sign that one is on the right way.
+
+**Block look:** first row and column stand alone: eigenvalue 1; the block (4, −2 / 1, 1): trace 5, determinant 6: 2 and 3. So 1, 2, 3: sum 6, pairs 2 + 3 + 6 = 11, product 6 ✓: all three numbers in ten seconds.
+
+**Quickest of all:** put in an eigenvalue: λ = 1: $6 = 1 + c + d$: c + d = 5 at once! The question asks just for this sum.
 :::remember **c = −trace, d = minors.**
 ```
 

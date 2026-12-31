@@ -185,6 +185,15 @@ thumb points out of the right-hand end
 N-pole = right-hand end
 :::answer $\ans{\text{The right-hand end is North.}}$
 **Sense check:** look at a N-pole from outside and the current always goes anticlockwise; look at a S-pole and it goes clockwise. ✓
+:::more **A second help:** write the letters N and S on the end of the coil and put arrows on their tips. The arrows of the **N** run anticlockwise, those of the **S** clockwise. So you need not even use your hand.
+
+**Wrong turns**
+- Using the left hand: gives the opposite pole. (The left hand is for motor **force**.)
+- Looking from the other end without turning the direction: anticlockwise from the right **is** clockwise from the left. So the left end is S ✓: both views agree.
+
+**What if you turn round the current?** N and S change places. That is what happens 100 times a second in a coil on AC.
+
+**Where you meet it:** the field poles of a dc machine: neighbouring coils are wound in opposite sense, so that N, S, N, S follow each other. If one coil is joined the wrong way, the machine gives far too little voltage.
 :::remember **Seen from outside: anticlockwise = N, clockwise = S.**
 ```
 
@@ -253,6 +262,15 @@ $= 0.125 \times 10^{1}$
 $= 1.25\ \text{T}$
 :::answer $\ans{B = 1.25\ \text{T}}$
 **Sense check:** 1.25 T is inside the normal working range of transformer iron (1 to 1.7 T). ✓
+:::more **In easy units:** mWb per cm² × 10 = T: $\frac{5}{40} = 0.125$; × 10 = 1.25 ✓. Worth remembering: it saves the powers of ten in each such question.
+
+**Wrong turns**
+- cm² → m² with $10^{-2}$: 0.0125 T: a hundred times too small. **Square** the hundred.
+- Multiplying flux and area.
+
+**Feel the number:** the earth''s field: 0.00005 T. A fridge magnet: 0.01 T. Iron in a transformer: 1.2 to 1.7 T. The strongest iron: about 2 T. So if you get 12 T for a machine, look for the mistake.
+
+**Change one thing:** the same flux in a core of 20 cm²: 2.5 T: impossible for iron: it would be full long before. So the area of the core is chosen from the flux: that is the first step of every design.
 :::remember **1 cm² = 10⁻⁴ m². Iron works at 1 to 1.7 T.**
 ```
 
@@ -270,6 +288,15 @@ $\Phi = 1.5 \times 0.012$
 $= 0.018\ \text{Wb}$
 :::answer $\ans{\Phi = 18\ \text{mWb}}$
 **Sense check:** a big power-transformer core (about 10 cm × 12 cm) carries tens of milliwebers; a small 1 kVA core carries 1 to 2 mWb. ✓
+:::more **In easy units:** 1.5 T = 0.15 mWb per cm²; × 120 = 18 mWb ✓.
+
+**Wrong turns**
+- $\Phi = A/B$.
+- Taking the outer size of the core: between the sheets there is varnish: only about 90 to 95% is iron (**stacking factor**). With 0.9: 16.2 mWb. In questions: "gross area" must be multiplied by it, "net area" not.
+
+**What does this flux do?** At 50 Hz it gives $4.44\times50\times0.018 = 4$ V in each turn. So for 11 000 V: 2750 turns. In this way one number leads to the next: B → Φ → volts per turn → turns.
+
+**Change one thing:** at 1.0 T instead of 1.5: the core must be 1.5 times larger for the same flux: more iron, longer turns, more copper. So designers go as near to the knee as they dare.
 :::remember **Φ = B · A.**
 ```
 
@@ -314,6 +341,16 @@ $= 400\ \text{A/m}$
 $H = 200 \div 1 = 200\ \text{A/m}$
 :::answer $\ans{H = 400\ \text{A/m}}$ on the 0.5 m ring, $\ans{200\ \text{A/m}}$ on the 1 m ring.
 **Sense check:** same coil, path twice as long, half the push per metre. ✓
+:::more **Butter on bread:** 200 AT are the butter, the ring is the bread. A longer slice gets a thinner layer.
+
+**Wrong turns**
+- Multiplying by the length: 100: the units help: ampere (turns) **per metre**.
+- Using the inner or outer circumference: take the **mean** one.
+- Including $\mu_r$: H does not ask for the material. Wood or iron: 400 A/m.
+
+**What does the material decide?** Only B: in wood $4\pi\times10^{-7}\times400 = 0.0005$ T, in good iron more than 1 T.
+
+**H and E:** in electricity: 12 V over a wire of 0.5 m: 24 V/m. The same thought: push per metre. And B is like the current density J: the answer of the material. This parallel carries you through the whole chapter: mmf ↔ emf, flux ↔ current, reluctance ↔ resistance.
 :::remember **H = NI/l.**
 ```
 
@@ -376,6 +413,18 @@ $B = 628.3 \times 10^{-3}$
 $= 0.628\ \text{T}$
 :::answer $\ans{H = 250\ \text{A/m}}$ and $\ans{B \approx 0.63\ \text{T}}$
 **Sense check:** with air instead of iron ($\mu_r = 1$) the same coil would give only $0.628 \div 2000 = 0.000314$ T. Iron multiplies the flux 2000 times. That is exactly why every machine has an iron core.
+:::more **Order without thinking:** NI → H → B → Φ. Each step needs only one new thing: length, material, area.
+
+**Wrong turns**
+- 60 cm not changed: H = 2.5.
+- Forgetting $\mu_0$: B = 500 000 T.
+- Taking $\mu_r$ in the calculation of H.
+
+**Without a calculator:** $\mu_0\approx1.257\times10^{-6}$: $1.257\times2000 = 2514$, × 250 = 628 500: → 0.63 T ✓.
+
+**Change one thing:** double the current: H = 500: B = 1.26 T, if $\mu_r$ stays at 2000. Double again: 2.5 T? No: the iron is full at about 1.8 T, $\mu_r$ falls. So the straight-line formula has a limit: the B-H curve in the next lessons.
+
+**Flux:** with 5 cm²: $0.628\times5\times10^{-4} = 0.31$ mWb.
 :::remember **H is the cause, B the effect: B = μ₀μᵣH.**
 ```
 
@@ -395,6 +444,23 @@ $= 0.0001592 \times 10^{7}$
 $= 1592$
 :::answer $\ans{\mu = 2 \times 10^{-3}\ \text{H/m}}$, $\ans{\mu_r \approx 1590}$
 **Sense check:** a relative permeability in the low thousands is just what transformer steel has. ✓
+:::more **In one step:** air would give $4\pi\times10^{-7}\times600 = 0.00075$ T. The steel gives 1.2 T: that is 1590 times as much ✓: this sentence **is** the meaning of $\mu_r$.
+
+**Wrong turns**
+- Giving 0.002 as $\mu_r$: this is µ with a unit (H/m); $\mu_r$ is a plain number.
+- $H/B$.
+
+**Typical values**
+
+| material | $\mu_r$ |
+|---|---|
+| copper, wood, air | 1 |
+| nickel | some hundreds |
+| cast iron | 200 to 600 |
+| transformer steel | 2000 to 8000 |
+| mu-metal | up to 100 000 |
+
+**A warning:** the number holds only at this point of the curve. The same steel at 1.7 T may have only 400. So data books give a **curve**, not a number.
 :::remember **μᵣ = B/(μ₀H).**
 ```
 
@@ -431,6 +497,21 @@ $\mu_r = 1 + 0.000021$
 $= 1.000021$
 :::answer $\ans{\mu_r = 1.000021}$: aluminium is "almost air" magnetically, so it is useless as a core.
 **Sense check:** χ is small and positive, so aluminium is paramagnetic, just as the table says. ✓
+:::more **In words:** aluminium is 0.002% better than air. A coil with an aluminium core gives no more flux than an empty one.
+
+**Wrong turns**
+- Taking χ itself as $\mu_r$: that would be nearly no flux at all.
+- Counting zeros badly: $10^{-5}$ of 2.1: four zeros after the point.
+
+**The three families**
+
+| | χ | $\mu_r$ | example |
+|---|---|---|---|
+| diamagnetic | small, minus | a little below 1 | copper, bismuth, water |
+| paramagnetic | small, plus | a little above 1 | aluminium, air |
+| ferromagnetic | very large | hundreds to thousands | iron, nickel, cobalt |
+
+**Why do we still use aluminium** in rotors of induction motors? Not for the flux, but as conductor: its **resistivity** is low. Two different properties: do not mix them.
 :::remember **μᵣ = 1 + χ.**
 ```
 
@@ -467,6 +548,15 @@ $H l = 7.96 \times 10^{5} \times 0.4 = 3.18 \times 10^{5}\ \text{AT}$
 $I = 3.18 \times 10^{5} \div 500 = 637\ \text{A}$
 :::answer $\ans{(a)\ 0.16\ \text{A}}$; $\ans{(b)\ \text{about}\ 640\ \text{A}}$
 **Sense check:** the ratio $637 \div 0.16 \approx 4000 = \mu_r$. 640 A would melt an ordinary coil: without iron, practical machines are impossible. ✓
+:::more **One sum instead of two:** calculate wood first (all easy numbers), then divide by 4000 for iron.
+
+**Wrong turns**
+- Forgetting the length (0.4 m): 0.4 A.
+- "Wood is an insulator, so there is no field": for flux nothing is an insulator. There is no material that stops it: only better and worse roads.
+
+**What does this mean for machines?** The rotor must turn, so an air gap is needed; one makes it as small as possible: 0.3 mm in small motors, some mm in large ones. Nearly all ampere-turns go there.
+
+**When is air better?** When the core would be **full**, or losses at high frequency are too large: MRI magnets (3 T, superconducting coils), coils in radio circuits. And air never saturates: L stays the same at every current.
 :::remember **NI = Bl/μ.**
 ```
 
@@ -767,6 +857,15 @@ $F_A = 500 \times 2 = 1000\ \text{AT}$
 $F_B = 1000 \times 1 = 1000\ \text{AT}$
 :::answer $\ans{\text{Both give}\ 1000\ \text{AT}}$: the iron cannot tell the difference.
 **Sense check:** coil B uses half the current but twice the turns, so the copper loss and the size differ, but the magnetic push is the same. ✓
+:::more **So why not always one turn?** One turn with 1000 A would do the same for the iron. But the source, the switch and the leads would have to carry 1000 A. With 1000 turns 1 A is enough. The number of turns fits the coil to the **voltage** you have.
+
+**Wrong turns**
+- "More turns, more push": only at the same current. On a fixed voltage more turns even give **less** flux.
+- Adding turns and current.
+
+**Which one is hotter?** If both fill the same space with copper: B has twice the turns of half the thickness: four times the resistance, half the current: $I^2R$ the same ✓. So even the heat is equal.
+
+**Where you meet it:** in a transformer: $N_1I_1 = N_2I_2$: 100 turns with 10 A stand against 1000 turns with 1 A.
 :::remember **mmf = N · I.**
 ```
 
@@ -829,6 +928,17 @@ $0.8 \div 2.0106 = 0.3979$ (because $2 \times 0.4 = 0.8$, a little less than 0.4
 $S = 0.398 \times 10^{6}\ \text{AT/Wb}$
 :::answer $\ans{S \approx 3.98 \times 10^{5}\ \text{AT/Wb}}$
 **Without a calculator:** $4\pi \times 1600 \approx 12.57 \times 1600 \approx 20\,000$. So the bottom is about $2 \times 10^{-3} \times 10^{-3} = 2 \times 10^{-6}$, and $0.8 \div (2 \times 10^{-6}) = 4 \times 10^{5}$. Pick the option nearest to $4 \times 10^5$.
+:::more **With the parallel to electricity:** $R = \dfrac{\rho l}{A}$, and $\dfrac{1}{\mu}$ stands in the place of ρ. So everything you know about wires holds: long = more, thick = less.
+
+**Wrong turns**
+- 10 cm² = $10^{-1}$ m² or 0.1: check: 10 000 cm² are one m².
+- Forgetting $\mu_0$.
+
+**What does it tell?** $4\times10^5$ AT per Wb: for 1 mWb one needs 400 AT.
+
+**Change one thing:** the core half as long: half. The area double: half. An air gap of 0.5 mm: $\dfrac{5\times10^{-4}}{4\pi\times10^{-7}\times10^{-3}} = 4\times10^5$: just as much as the whole 80 cm of iron! With gap the total is therefore double: L halves.
+
+**Its opposite** ($1/S$) is called permeance.
 :::remember **S = l/(μ₀μᵣA), like R = ρl/A.**
 ```
 
@@ -861,6 +971,15 @@ $= 2.49\ \text{A}$
 :::answer $\ans{I \approx 2.49\ \text{A}}$
 **Sense check:** 200 turns × 2.49 A = 498 AT, the MMF we needed. ✓
 **Second way (reluctance):** $S = l \div (\mu A) = 0.5 \div (12.566 \times 10^{-4} \times 4 \times 10^{-4}) \approx 9.95 \times 10^{5}$ AT/Wb, so $F = \Phi S = 0.5 \times 10^{-3} \times 9.95 \times 10^{5} \approx 497$ AT. Same answer.
+:::more **Climb down the ladder:** Φ → (÷A) → B → (÷µ) → H → (×l) → NI → (÷N) → I. If the question goes the other way (current given, flux asked), climb up.
+
+**Wrong turns**
+- Mixing the two areas or lengths; write all in SI first.
+- Leaving out the last step: 497.5 is not the answer.
+
+**A rough check:** at $\mu_r = 1000$: 1 T needs 800 A/m. So 1.25 T: 1000 A/m ✓; half a metre: 500 AT ✓; 200 turns: 2.5 A ✓. With this one number (800 per tesla at 1000) you can do such questions in the head.
+
+**Change one thing:** 0.6 mWb instead of 0.5: B = 1.5 T: with constant $\mu_r$: 3 A. In real iron more, for it is beyond the knee.
 :::remember **Φ, B, H, NI, I: always this order.**
 ```
 
@@ -909,6 +1028,17 @@ $F = 497.5 + 995$
 $= 1492.5\ \text{AT}$
 :::answer $\ans{F \approx 1490\ \text{AT}}$, three times what the ring needed without the gap.
 **What it shows:** 1 mm of air needs twice the ampere-turns of 500 mm of iron. Reason: 1 mm of air is "worth" $1 \times 1000 = 1000$ mm of this iron, and the iron path is only 500 mm.
+:::more **Turn iron into air first:** 500 mm ÷ 1000 = 0.5 mm of air. Gap: 1 mm. Together 1.5 mm. At 1.25 T: $800\times1.25\times1.5 = 1500$ AT ✓. One line.
+
+**Wrong turns**
+- Taking one H for both: **B** is the same in series, H is not.
+- "1 mm is nothing beside 50 cm": it takes two thirds of the push.
+
+**With current:** 200 turns: 7.5 A instead of 2.5 A.
+
+**Why do we accept gaps then?** In motors something must turn. In chokes the gap keeps the iron from filling up: L becomes smaller, but **constant**.
+
+**Compare with a circuit:** a thick cable (iron) and a small resistor (gap) in series: the resistor takes most of the voltage.
 :::remember **1 mm of air = 1 m of this iron.** Add the two mmfs.
 ```
 
@@ -945,6 +1075,15 @@ $0.2 \div 0.24 = 20 \div 24 = 5 \div 6$
 $= 0.833\ \text{T}$
 :::answer $\ans{B \approx 0.83\ \text{T}}$
 **Sense check:** real iron adds a little reluctance, so B must be a bit less than 1 T, but not much less because the gap still dominates. ✓
+:::more **Which data are not needed?** The area, the turns, the current: they cancel, as only the ratio is asked. A question with "missing" data is often a ratio question.
+
+**Wrong turns**
+- $\dfrac{0.2}{40.2}$: iron counted like air, without dividing by 1000.
+- $1\times\dfrac{0.24}{0.2} = 1.2$ T: real iron cannot be better than ideal iron.
+
+**How good is "ideal" as an assumption?** Here 17% error. With $\mu_r = 5000$: 0.008 cm: 4%. So for motors with a normal gap one may forget the iron as long as it is not saturated.
+
+**Change one thing:** double the gap to 0.4: ideal B = 0.5; real: $\dfrac{0.2}{0.44} = 0.4545$: now only 9% less than ideal: the larger the gap, the less the iron matters.
 :::remember **Iron counts as l/μᵣ of air.**
 ```
 
@@ -964,6 +1103,17 @@ $NI = 6.366 \times 10^{5} \times 3 \times 10^{-3}$
 $= 19.1 \times 10^{2} = 1910\ \text{AT}$
 :::answer $\ans{NI \approx 1910\ \text{AT}}$
 **Handy number:** in air, every 1 T of flux density needs about $8 \times 10^{5}$ A/m, that is about 800 AT for every millimetre of gap. Here $0.8 \times 800 \times 3 \approx 1920$ ✓.
+:::more **The handy number:** 800 AT per millimetre and tesla. $800\times0.8\times3 = 1920$ ✓. Learn it: it answers most gap questions without powers of ten. (Exactly: 796.)
+
+**Wrong turns**
+- Only one gap: 955 AT.
+- 1.5 mm = $1.5\times10^{-2}$ m.
+
+**With a coil of 1000 turns:** 1.9 A.
+
+**What if both gaps were only 0.75 mm?** Half the ampere-turns: half the current, a quarter of the copper loss. So each tenth of a millimetre is worth money: in induction motors a small gap means a small magnetising current and a good power factor.
+
+**Pull:** at 0.8 T: $\dfrac{0.64}{2\mu_0} = 25$ N per cm² of each face.
 :::remember **800 AT per mm and tesla.**
 ```
 
@@ -1009,6 +1159,15 @@ $159 + 398 = 557\ \text{AT}$
 $I = 557 \div 400 = 1.39\ \text{A}$
 :::answer $\ans{I \approx 1.39\ \text{A}}$
 **Sense check:** adding both outer paths (giving 955 AT) would be the classic mistake, like adding the voltages of two parallel resistors. ✓
+:::more **Draw the electric twin:** a battery (NI) in series with one resistor (centre limb), then two equal resistors in parallel. Battery = drop in the centre + drop in **one** of the others.
+
+**Wrong turns**
+- 955 AT: both outer limbs counted.
+- Full flux in the outer limbs: B = 2 T: impossible, and a good alarm.
+
+**Clever design:** the outer limbs have half the area, as they carry half the flux: so B is the same everywhere and no iron is wasted. In a drawing of a shell-type transformer the middle limb is always twice as wide: now you know why.
+
+**Change one thing:** if one outer limb were missing: all 0.8 mWb must go through the other: 2 T: the iron would be full.
 :::remember **Parallel limbs: same mmf, count one only.**
 ```
 
@@ -1051,6 +1210,17 @@ $B = 1.6 \times 10^{-3} \div (17.64 \times 10^{-4})$
 $= 1.6 \div 1.764 = 0.907\ \text{T}$
 :::answer $\ans{(a)\ 1.0\ \text{T};\ (b)\ \text{about}\ 0.91\ \text{T}}$
 **Sense check:** fringing spreads the same flux over about 10 % more area, so B falls by about 10 %. ✓
+:::more **Why does it bulge?** Flux lines side by side push each other apart. In iron they stay in, since the iron is so much easier; in the gap nothing holds them.
+
+**Wrong turns**
+- Adding the gap length only to one side, or adding it to the **area**.
+- 0.2 mm or 2 cm: change 2 mm to **0.2 cm** first.
+
+**What does it change for the ampere-turns?** They fall by 10% too: a wider road is easier. So L becomes a little larger than calculated without fringing.
+
+**When does it matter?** When the gap is not small against the pole: 2 mm at 4 cm: 10%. 0.2 mm: 1%: forget it. 2 cm: the rule itself is no longer good.
+
+**A side effect:** the bulging lines pass across the copper next to the gap and heat it: so windings are kept away from the gap in chokes.
 :::remember **Add the gap length to each side.**
 ```
 
@@ -1366,6 +1536,15 @@ $I_2 = 800 \div 200 = 4\ \text{A}$
 B rises by $1.6 \div 1.2 = 1.33$ times; the current rises by $4 \div 0.6 = 6.7$ times.
 :::answer $\ans{0.6\ \text{A at 1.2 T};\ 4\ \text{A at 1.6 T}}$
 **Sense check:** one-third more flux for nearly seven times the current: that is what "past the knee" means. ✓
+:::more **Inside the iron:** it is made of tiny regions (domains), each a small magnet. A weak push turns the willing ones: B climbs fast. In the end nearly all point one way; what is left is only what air would give.
+
+**Wrong turns**
+- "B 1.33 times, so current 1.33 times: 0.8 A": this straight-line thinking is wrong beyond the knee.
+- Using $\mu_r$ from point 1 for point 2.
+
+**What follows:** a transformer fed with 10% too much voltage must make 10% more flux, and its no-load current may double. It hums louder and gets hot.
+
+**Good use of saturation:** a dc shunt generator settles at a steady voltage only because its curve bends. With a straight line it would have no fixed point. So the bend is an enemy in transformers and a friend here.
 :::remember **A third more B, seven times the current.**
 ```
 
@@ -1392,6 +1571,15 @@ $\mu_0 H = 12.566 \times 10^{-7} \times 2000 = 2.513 \times 10^{-3}$
 $\mu_r = 1.6 \div (2.513 \times 10^{-3}) = 0.637 \times 10^{3} = 637$
 :::answer $\ans{(a)\ \mu_r \approx 3200;\ (b)\ \mu_r \approx 640}$
 **Sense check:** the same steel has a five times smaller $\mu_r$ in saturation. A single "μr of iron" is only true in the straight part. ✓
+:::more **Two kinds of permeability:** the one here is "from the origin to the point" (B/H). For small **changes** around a point the slope counts: between the two points: $\dfrac{0.4}{1700}\div\mu_0 = 187$: still much smaller.
+
+**Wrong turns**
+- Forgetting $\mu_0$.
+- "The steel is worse at 1.6 T, so it gives less flux": it gives more flux, but at a very high price.
+
+**What does it mean for a coil?** L goes with $\mu_r$: so the coil has five times less inductance in saturation. On AC the current then has sharp peaks: a **third harmonic**. That is why the no-load current of a transformer is not a sine.
+
+**Highest value:** draw the steepest line from the origin that just touches the curve: near the knee.
 :::remember **μᵣ is largest near the knee.**
 ```
 
@@ -1438,6 +1626,22 @@ $F = 50\,000 \times 0.3 = 15\,000\ \text{AT}$
 $I = 15\,000 \div 150 = 100\ \text{A}$
 :::answer $\ans{(a)\ 0.08\ \text{A};\ (b)\ 100\ \text{A}}$
 **Sense check:** the steel is wiped clean by a trickle of current; the magnet alloy shrugs off anything less than 100 A. That is exactly why one makes cores and the other makes magnets. ✓
+:::more **Read the names:** *remanence* $B_r$: what **remains** when the push is gone. *Coercive force* $H_c$: how hard one must **force** it back.
+
+**Wrong turns**
+- Thinking that zero current means zero flux.
+- Forgetting the length.
+
+**Which loop for which job?**
+
+| | loop | $H_c$ | use |
+|---|---|---|---|
+| soft | thin | small | transformer, motor, relay |
+| hard | fat | large | loudspeaker, PM motor, compass |
+
+**Another way to wipe it out:** put the thing in a coil on AC and draw it slowly away: the loops become smaller and smaller, down to zero. So one frees CTs from residual flux.
+
+**After (a):** if the current goes back to zero from there, some flux returns: "B = 0" at $-H_c$ does not mean demagnetised.
 :::remember **Reverse push = H_c · l.**
 ```
 
@@ -1468,6 +1672,15 @@ $300 \times 1.5 \times 10^{-3} = 0.45\ \text{J}$
 $P_h = 0.45 \times 50 = 22.5\ \text{W}$
 :::answer $\ans{P_h = 22.5\ \text{W}}$
 **Sense check:** a 1.5-litre core losing a couple of tens of watts is about what a small distribution transformer does. ✓
+:::more **Why is the area an energy?** $H$ (A/m) × $B$ (V·s/m²) = V·A·s/m³ = J/m³ ✓. The units tell it at once.
+
+**Wrong turns**
+- 1500 cm³ = 1.5 m³ or 0.15: it is 1.5 **litres**.
+- Dividing by f.
+
+**As water in a tea pot:** 22.5 W would warm a cup of tea in about an hour: not much, but it runs day and night: $22.5\times8760 = 197$ kWh a year. Therefore distribution transformers get especially good steel.
+
+**Change one thing:** grain-oriented silicon steel with a loop of 100 J/m³: 7.5 W. At 400 Hz (aircraft) with the same loop: 180 W: eight times. So for high frequency one takes thin sheets, or ferrite.
 :::remember **Area × volume × f.**
 ```
 
@@ -1542,6 +1755,17 @@ A transformer is used in a country with a $\given{60\ \text{Hz}}$ supply. At wha
 $f_{hum} = 2 \times 60 = 120\ \text{Hz}$
 :::answer $\ans{120\ \text{Hz}}$ (with harmonics at 240 Hz, 360 Hz, and so on)
 **Sense check:** on 50 Hz the same reasoning gives 100 Hz, the well-known transformer hum. ✓
+:::more **A muscle that contracts twice:** once for north, once for south: the iron does not care for the direction. So two contractions in each cycle.
+
+**Wrong turns**
+- 60 Hz: the most common one.
+- Mixing with the hum of loose sheets: also 2f.
+
+**The harmonics:** the stretch is not a clean sine, so 4f, 6f … are also heard: a buzzing sound. If the sound changes, look for a loose clamp or DC in the winding.
+
+**The musical check:** 100 Hz lies near a low G. In India every transformer hums this tone; in America a little higher (120 Hz: near B).
+
+**The same factor two** elsewhere: the power of a single-phase circuit, the pull of an AC magnet, the flicker of a lamp.
 :::remember **Hum = 2f.**
 ```
 
@@ -1840,6 +2064,19 @@ $\Phi = 2\ \text{mWb} = 0.002\ \text{Wb}$
 $\lambda = 500 \times 0.002 = 1\ \text{Wb-turn}$
 :::answer $\ans{\lambda = 1\ \text{Wb-turn}}$
 **Sense check:** 500 turns each linking 2 mWb; $500 \times 2 = 1000$ mWb-turn $= 1$ Wb-turn. ✓
+:::more **Why "turns × flux"?** Each turn is a small loop with its own voltage. In series the voltages add. So for the voltage it is as if 500 times the flux went through one loop.
+
+**Wrong turns**
+- Saying "the flux is 1 Wb": the flux is 2 mWb; the **linkage** is 1.
+- Dividing.
+
+**With the inductance:** if this happens at 4 A: $L = \lambda/i = 0.25$ H.
+
+**Voltage at once:** if this linkage dies away in 0.1 s: average 10 V.
+
+**When not all turns catch the whole flux** (leakage), one must add turn by turn. In a transformer the difference between "main flux" and "leakage flux" comes from this.
+
+**Units:** Wb-turn = V·s: "one volt for one second changes the linkage by one": a sentence that helps in converters.
 :::remember **λ = N · Φ.**
 ```
 
@@ -1887,6 +2124,17 @@ $e = 400 \times 0.1$
 $= 40\ \text{V}$
 :::answer $\ans{e = 40\ \text{V}}$
 **Direction (Lenz):** the flux is falling, so the induced current flows the way that would keep the flux up.
+:::more **The unit is the explanation:** 1 Wb/s in one turn = 1 V. Here 0.1 Wb/s in 400 turns: 40 V.
+
+**Wrong turns**
+- Using 3 or 1 mWb instead of the **difference**.
+- Dividing by 0.02 as if it were 0.2: 4 V.
+
+**In easy units:** mWb ÷ ms = V per turn: $\dfrac{2}{20} = 0.1$ ✓ × 400.
+
+**Lenz in one line:** the coil is conservative: it tries to keep what it has. Flux falling: it helps the flux. Flux rising: it works against it.
+
+**Change one thing:** the same change in 1 ms: 800 V. So how much voltage a coil makes depends on how suddenly you switch: at relays one puts a diode across the coil, to give the current time to die away.
 :::remember **e = N · ΔΦ/Δt.**
 ```
 
@@ -1903,6 +2151,15 @@ $1.6 \times 10^{-3} \div 0.05 = 0.032\ \text{Wb/s}$
 $e = 250 \times 0.032 = 8\ \text{V}$
 :::answer $\ans{e = 8\ \text{V}}$ (average)
 **Watch out:** a **reversal** changes the flux by **twice** its value. Using 0.8 mWb would give a wrong 4 V. ✓
+:::more **Turn over a coin:** from heads to tails is not "from heads to nothing". First the flux goes to zero, then it builds up in the other direction.
+
+**Wrong turns**
+- 4 V, as said.
+- Average **zero**, since start and end have the same size: the sign counts.
+
+**Where you meet it:** the average EMF of an alternator: in half a cycle the flux of a pole changes from +Φ to −Φ: 2Φ in $\dfrac{1}{2f}$: average $4f\Phi N$. Times the form factor 1.11: **4.44**. So this small example is the root of the EMF equation.
+
+**With a galvanometer:** pull the coil **out** of the field: only Φ. Turn it by 180°: 2Φ. The deflection tells which one it was: how flux was measured in old days.
 :::remember **Reversal: 2Φ.**
 ```
 
@@ -1949,6 +2206,17 @@ $e = 0.8 \times 0.5 \times 20$
 $0.8 \times 0.5 = 0.4$
 $0.4 \times 20 = 8$
 :::answer $\ans{e = 8\ \text{V}}$
+:::more **A rectangle grows:** in one second the wire sweeps over $0.5\times20 = 10$ m². Each m² holds 0.8 Wb: 8 Wb in a second: 8 V ✓. So $Blv$ is nothing but "flux cut per second".
+
+**Wrong turns**
+- Taking km/h: 72 km/h = 20 m/s: divide by 3.6.
+- Using it when two of the three are parallel: then 0.
+
+**Which end is +?** Right hand: thumb = motion, first finger = field, second finger = EMF.
+
+**A real case:** an aeroplane, wings 60 m, 250 m/s, earth''s field $4\times10^{-5}$ T: 0.6 V between the tips. But one cannot use it: a wire to the lamp would fly along and make the same voltage against it.
+
+**With a circuit of 2 Ω:** 4 A, force $0.8\times4\times0.5 = 1.6$ N, power $1.6\times20 = 32$ W $= 8\times4$ ✓.
 :::remember **e = Blv, all at right angles.**
 ```
 
@@ -1966,6 +2234,15 @@ $0.6 \times 0.4 = 0.24$
 $0.24 \times 7.5 = 1.8\ \text{V}$
 :::answer $\ans{e = 1.8\ \text{V}}$
 **Sense check:** at right angles it would be $0.6 \times 0.4 \times 15 = 3.6$ V; at 30° it is half of that. ✓
+:::more **Cutting grass:** if you move the scythe along the blades, nothing falls. Straight across: most. At a slant: something between.
+
+**Wrong turns**
+- cos 30° = 0.866: 3.1 V: this would be right if the 30° were measured from the direction **across** the field. Always ask: "angle between what and what?"
+- Taking the angle twice.
+
+**A test with the ends:** angle 0 (along the lines): must be 0: sine ✓. Angle 90°: must be the largest: sine ✓. This test tells you in five seconds whether sine or cosine is right.
+
+**In a machine:** the coil turns evenly, the angle grows evenly: so in a uniform field the EMF is a **sine**. That is where our AC gets its shape.
 :::remember **v · sin θ.**
 ```
 
@@ -1987,6 +2264,16 @@ $0.5 \times 0.5 = 0.25$
 $0.25 \times 6.283 = 1.571$
 :::answer $\ans{e \approx 1.57\ \text{V}}$
 **Turned the other way round:** to get a given EMF, find $v = e/(Bl)$, then $\omega = v/r$, then rpm $= 60\,\omega/(2\pi)$.
+:::more **Quick rule:** at 300 rpm on a radius of 0.2 m: circumference 1.257 m, five times a second: 6.28 m/s ✓. You need not know ω at all.
+
+**Wrong turns**
+- $v = 300\times0.2$: rpm used as rad/s.
+- Diameter instead of radius: twice.
+- Forgetting that the **radial** field always meets the wire at right angles: no sine here.
+
+**A real machine:** B = 1 T, l = 1 m, v = 30 m/s: 30 V per conductor. That is why hundreds of conductors are put in series.
+
+**Check through the flux:** per turn of the shaft the wire cuts the surface $2\pi rl = 0.628$ m² × 0.5 T = 0.314 Wb; five times a second: 1.57 V ✓: this is the dc machine formula $E = \dfrac{\Phi ZN}{60A}\,P$ in its smallest form.
 :::remember **v = ωr. Rev/s, not rpm.**
 ```
 
@@ -2031,6 +2318,16 @@ $0.157 \times 12.57 = 1.97$
 :::answer $\ans{E_m \approx 1.97\ \text{V}}$
 **Without a calculator:** $E_m = 0.2 \times \pi \times 0.25 \times 4\pi = 0.2\pi^2 \approx 0.2 \times 9.87 \approx 1.97$ V.
 **Watch out:** if the field is given as H (A/m) in air, first find $B = \mu_0 H$.
+:::more **Two moments:** plane of the loop **across** the field: most flux, but no change: 0 V. Plane **along** the field: no flux, but fastest change: peak. So flux and EMF are 90° apart.
+
+**Wrong turns**
+- $\omega = 120$ or 2: rpm → rev/s → × 2π.
+- Asked "rms": divide by √2: 1.39 V.
+- Half the area, because it turns about a diameter: no, the whole area counts, whatever axis in its plane it turns about.
+
+**In general:** $e = NBA\omega\sin\omega t$. More turns, larger area, stronger field, faster: each in proportion.
+
+**Frequency:** two poles: 2 rev/s: 2 Hz. For 50 Hz: 3000 rpm: the peak would then be 49 V. So speed gives **both** more voltage and more frequency: V/f stays the same.
 :::remember **E_m = NBAω.** Turned about its diameter: whole area.
 ```
 
@@ -2065,6 +2362,17 @@ The current in a $\given{2\ \text{H}}$ coil rises steadily at $\given{5\ \text{A
 $e = 2 \times 5 = 10\ \text{V}$
 :::answer $\ans{e = 10\ \text{V}}$, acting against the rise of current.
 **Sense check:** 1 H gives 1 V for every ampere per second; 2 H at 5 A/s gives 10 V. ✓
+:::more **Why "against"?** The coil behaves like a heavy cart: if you want it to go faster, it pushes back. If the current falls, the voltage turns round and tries to keep it going.
+
+**Wrong turns**
+- $e = L\,i$: no: change per second.
+- With "steady 5 A": then 0 V. Read: 5 **A/s**.
+
+**As a source:** which outer voltage is needed? 10 V (and $Ri$ on top, if there is resistance).
+
+**The dangerous side:** 5 A in this coil cut off in 1 ms: $2\times5000 = 10\,000$ V. A field winding of a generator must therefore never simply be opened: one first puts a resistor across it.
+
+**Meaning of 1 henry:** a large value: a choke for a tube light has about 1 H, a coil in a radio some µH.
 :::remember **1 H: 1 V for each A/s.**
 ```
 
@@ -2109,6 +2417,17 @@ $= 100\pi \times 10^{-6}$
 $= 314 \times 10^{-6}\ \text{H}$
 :::answer $\ans{L \approx 314\ \mu\text{H}}$
 **Note:** with a non-magnetic core the inductance is the same whatever the current. A question that gives "the magnetising current" for such a coil is giving you an unneeded number.
+:::more **Why N²?** Twice the turns make twice the flux, **and** this flux goes through twice as many turns. Two times two.
+
+**Wrong turns**
+- 400 mm² = 0.4 m² or $4\times10^{-3}$: one m² has a million mm²: $4\times10^{-4}$ ✓.
+- N instead of N²: 500 times too small.
+
+**In the head:** $\mu_0 = 1.257\times10^{-6}$; $N^2A/l = 2.5\times10^5\times10^{-3} = 250$; product 314 µH ✓.
+
+**Change one thing:** an iron core with $\mu_r = 1000$: 0.314 H. But then L is no longer fixed: near saturation it falls.
+
+**What is it good for?** At 50 Hz: $X = 0.1\ \Omega$: nearly nothing. At 1 MHz: 2000 Ω. So air coils belong to high frequency.
 :::remember **L = μN²A/l.**
 ```
 
@@ -2126,6 +2445,13 @@ $L = 4 \times 0.06 = 0.24\ \text{H}$
 $L = 0.24 \div 2 = 0.12\ \text{H}$
 :::answer $\ans{(a)\ 0.06\ \text{H};\ (b)\ 0.24\ \text{H};\ (c)\ 0.12\ \text{H}}$
 **Why cut a gap at all?** The gap''s reluctance does not change with current, so the choke''s L stays steady instead of falling as the iron saturates. ✓
+:::more **Two levers:** N works with its square, S simply. Turns ×2: ×4. S ×2: ÷2. Together ×2: from 0.06 to 0.12 ✓.
+
+**Wrong turns**
+- (c) starting again from 0.06: 0.03 H: the changes come one after the other.
+- N×2 → L×2.
+
+**At what current is the core full?** Say at Φ = 0.3 mWb. (a) $\Phi S = 450$ AT: 1.5 A. (c) $900/600 = 1.5$ A. (b) $450/600 = 0.75$ A. So the gap doubled the allowed current. The energy it can hold: (b) $\frac12\times0.24\times0.75^2 = 0.07$ J; (c) $\frac12\times0.12\times1.5^2 = 0.135$ J: **double**. That is the true reason for the gap: it is a store.
 :::remember **L = N²/S.** The gap keeps L steady at large currents.
 ```
 
@@ -2161,6 +2487,17 @@ $W = 0.5 \times 0.5 \times 16$
 $= 0.25 \times 16 = 4\ \text{J}$
 :::answer $\ans{W = 4\ \text{J}}$
 **Sense check:** doubling the current to 8 A would store four times as much, 16 J, since W goes as $I^2$. ✓
+:::more **What could 4 J do?** Lift a cup of 200 g by 2 m, or make a strong spark. The energy comes out when the circuit is opened.
+
+**Wrong turns**
+- 8 J: ½ forgotten.
+- 1 J: square forgotten.
+
+**With flux:** $\lambda = 0.5\times4 = 2$ Wb-t; $\frac12\lambda i = 4$ ✓.
+
+**How long did the filling take?** On 12 V without resistance: $12 = 0.5\,di/dt$: 24 A/s: 4 A after 0.17 s. Average power $4/0.17 = 24$ W ✓ ($12\times2$ A average).
+
+**Steady current:** once the 4 A flow, the source gives only the heat $I^2R$; the 4 J stay without cost. So a coil is no "consumer"; it is a deposit that you get back.
 :::remember **½LI².**
 ```
 
@@ -2216,6 +2553,15 @@ $\sqrt{0.04} = 0.2$
 $k = 0.2 \div 0.2 = 1$
 :::answer $\ans{L_1 = 0.1\ \text{H},\ L_2 = 0.4\ \text{H},\ M = 0.2\ \text{H},\ k = 1}$
 **Sense check:** with no leakage $k$ must be 1, so $M = \sqrt{L_1 L_2}$. ✓
+:::more **Everything from one S:** three products of turns, divided by the same S: 200·200, 400·400, 200·400.
+
+**Wrong turns**
+- $M = \dfrac{L_1 + L_2}{2} = 0.25$: average.
+- k without the root: $\dfrac{0.2}{0.04} = 5$: larger than 1: impossible: alarm.
+
+**With leakage of 10%:** k = 0.9: M = 0.18 H; $L_1$ and $L_2$ hardly change.
+
+**In series:** aiding $0.1 + 0.4 + 0.4 = 0.9 = \dfrac{600^2}{S}$ ✓: like one coil of 600 turns. Opposing: $0.5 - 0.4 = 0.1 = \dfrac{200^2}{S}$ ✓: like 200 turns. So simply add or subtract the turns: a beautiful short cut for coils on one core.
 :::remember **M = N₁N₂/S = √(L₁L₂).**
 ```
 
@@ -2231,6 +2577,15 @@ $di_1/dt = 4 \div 0.02 = 200\ \text{A/s}$
 $e_2 = 0.15 \times 200 = 30\ \text{V}$
 :::answer $\ans{e_2 = 30\ \text{V}}$
 **Sense check:** coil 2 carries no current of its own, yet it gets 30 V; the energy comes through the shared flux. ✓
+:::more **A transformer in a nutshell:** nothing touches, nothing moves; only the flux changes, and voltage appears on the other side.
+
+**Wrong turns**
+- Taking 6 A or 2 A instead of the difference.
+- Minus sign: asked is mostly the size. (Falling current: the voltage has the opposite sense to a rising one.)
+
+**What if coil 2 is closed by 10 Ω?** Then a current of up to 3 A flows, which again acts back on coil 1: the simple formula needs one more term.
+
+**Turn it round:** which change of current in coil **2** gives 30 V in coil 1? The same 200 A/s: M is the same in both directions, even if the coils are very different: an important and surprising fact.
 :::remember **e₂ = M · change of i₁ per second.**
 ```
 
@@ -2591,6 +2946,17 @@ $30 \times 0.4 = 12\ \text{N}$
 :::step At 30°, multiply by $\sin 30° = 0.5$.
 $F = 12 \times 0.5 = 6\ \text{N}$
 :::answer $\ans{12\ \text{N}}$ at right angles, $\ans{6\ \text{N}}$ at 30°.
+:::more **Which way?** Left hand: first finger = field, second = current, thumb = force. For a **motor** the left, for a generator the right.
+
+**Wrong turns**
+- cos 30°: 10.4 N. Test: along the field (0°) the force must vanish: sine ✓.
+- Weighing up angle "between the wire and the pole face": ask what the angle is measured from.
+
+**How strong are 12 N?** The weight of 1.2 kg. In a motor hundreds of conductors work together at a radius: 100 conductors × 12 N × 0.1 m = 120 N·m.
+
+**Newton''s third law:** the magnet feels the same 12 N the other way: in a motor the frame wants to turn backwards: so it is bolted down.
+
+**Two wires with current** push each other for the same reason: same direction: they attract.
 :::remember **F = BIl sin θ.**
 ```
 
@@ -2626,6 +2992,17 @@ $10 \times 0.01 = 0.1$
 $0.1 \times 6 \times 10^{-4} = 6 \times 10^{-5}\ \text{N·m}$
 :::answer $\ans{T = 6 \times 10^{-5}\ \text{N·m}}$
 **Sense check:** a tiny torque, which is why meter coils turn on jewelled bearings against a fine hair-spring. ✓
+:::more **Through the forces:** one side, 3 cm long: $F = NBIl = 40\times0.25\times0.01\times0.03 = 3$ mN. Two such sides at 1 cm from the axis: $2\times3\times10^{-3}\times0.01 = 6\times10^{-5}$ ✓.
+
+**Wrong turns**
+- cm² → m² with 100.
+- Multiplying by 2 once more: the formula already contains both sides.
+
+**From torque to a pointer:** spring: $k\theta = NBAI$: with $k = 6\times10^{-7}$ per degree: 100°. The deflection grows in proportion to the current: an **even scale**: the pride of the PMMC instrument.
+
+**On AC** the torque changes sign 100 times a second: the pointer cannot follow and stays at zero. So PMMC: only DC.
+
+**More sensitive?** More turns, stronger magnet, weaker spring.
 :::remember **T = NBIA.**
 ```
 
@@ -2694,6 +3071,15 @@ $W_g = 5.73 \times 10^{5} \times 10^{-6} = 0.573\ \text{J}$
 $W_i = 286.5 \times 6 \times 10^{-4} = 0.172\ \text{J}$
 :::answer $\ans{W_{iron} \approx 0.17\ \text{J};\ W_{gap} \approx 0.57\ \text{J}}$
 **Sense check:** the gap is 600 times shorter than the iron, yet it holds over three-quarters of the energy. ✓
+:::more **In lengths of air:** iron: $300/2000 = 0.15$ mm; gap 0.5 mm. The energy divides just so: $0.15 : 0.5 = 0.172 : 0.573$ ✓. So no powers of ten are needed for the ratio.
+
+**Wrong turns**
+- "Iron is full of flux, so it holds the energy": at the same B the energy per m³ is smaller where µ is larger.
+- Taking H as the same in both.
+
+**Compare with a spring:** pulling on a steel rod and a rubber band in series: the same force, but the rubber stretches and stores the energy.
+
+**Use:** in the transformer of a flyback charger one wants to store energy: so its core **has** a gap. A normal transformer wants to pass energy on and not store it: no gap.
 :::remember **w = B²/2μ.**
 ```
 
@@ -2738,6 +3124,15 @@ $1 \div 25 = 0.04$, so $1 \div 25.13 \approx 0.0398$
 $= 0.0398 \times 10^{7} = 3.98 \times 10^{5}\ \text{N/m}^2$
 :::answer $\ans{F/A \approx 3.98 \times 10^{5}\ \text{N/m}^2}$ (about 40 newton per square centimetre).
 **Quick scaling:** force density goes as $B^2$. At 1.6 T it is $1.6^2 = 2.56$ times bigger: $2.56 \times 3.98 \times 10^5 \approx 1.02 \times 10^6$ N/m².
+:::more **Another picture:** pull the faces apart by 1 mm at constant B: new field space of 1 m² × 1 mm must be filled with energy $\dfrac{B^2}{2\mu_0}$ per m³. This energy is your work: force × 1 mm. So force per m² = energy per m³ ✓: the same formula.
+
+**Wrong turns**
+- $2\mu_0$ → $\mu_0$: twice.
+- B not squared.
+
+**A number to keep:** 1 T → 4 bar (40 N/cm² = 4 kg on each cm²). 1.5 T → 9 bar. 2 T → 16 bar.
+
+**Compare:** current-carrying conductors in the same field give a much smaller sideways push per m². So the pull across the gap is always larger than the turning force: a rotor that is not in the middle is drawn to one side ("unbalanced magnetic pull").
 :::remember **40 N per cm² at 1 T, with B².**
 ```
 
@@ -2759,6 +3154,17 @@ $F = 2 \times 645 = 1290\ \text{N}$
 $m = 1290 \div 9.81 = 131\ \text{kg}$
 :::answer $\ans{F \approx 1290\ \text{N};\ m \approx 130\ \text{kg}}$
 **Sense check:** two faces the size of a matchbox hold about two grown-ups. That is why lifting magnets in scrap yards can lift cars. ✓
+:::more **With the number 40:** 0.81 × 40 = 32 N per cm²; × 20 cm² × 2 = 1290 N ✓.
+
+**Wrong turns**
+- One face only: 65 kg.
+- Dividing by $\mu_0$ instead of $2\mu_0$.
+
+**And with a gap?** 1 mm of rust or paint on both sides: the flux falls sharply, the pull with its square: half the B, a quarter of the load. So lifting magnets need clean faces, and one calculates with a safety factor.
+
+**Power needed to hold?** In principle none: only the copper loss. No work is done while the load hangs still. A permanent magnet holds for years without any energy.
+
+**Safety:** if the current fails, the load falls: so lifting magnets have a battery in reserve.
 :::remember **F = B²A/2μ₀ per face.**
 ```
 
@@ -2773,6 +3179,15 @@ average pull $= \tfrac12 \times$ (pull at the peak)
 $= \tfrac12 \times 1290 = 645\ \text{N}$
 :::answer $\ans{\text{about}\ 645\ \text{N}}$ on average, pulsing between 0 and 1290 N at 100 Hz.
 **Watch out:** if an AC question gives the **RMS** flux density instead, use $B_{rms}^2 A/(2\mu_0)$ directly, since $B_m^2/2 = B_{rms}^2$.
+:::more **Rattling:** the pull goes to zero 100 times a second. A spring would then pull the armature off for a moment: it hammers and buzzes.
+
+**The cure:** a **shading ring**: a copper ring round a part of the pole. Its current delays the flux in this part. When the main flux passes zero, the delayed one still pulls. So the sum never becomes zero.
+
+**Wrong turns**
+- Average of B is zero, so force zero: B² counts.
+- Taking 0.707 × 1290 = 912 N: the 0.707 belongs to B itself; for B² it is ½.
+
+**Another difference from DC:** on AC the flux is fixed by the voltage: a gap does not weaken the pull much, but the current becomes large. So an AC contactor that cannot close (stuck) burns its coil; a DC one does not.
 :::remember **AC: half, pulsing at 2f.** So AC magnets need a shading ring.
 ```
 
@@ -2840,6 +3255,16 @@ $= -(0.25 \div 1.6) \times 10^{5}$
 $0.25 \div 1.6 = 0.15625$
 $= -0.15625 \times 10^{5} = -15\,625\ \text{N}$
 :::answer $\ans{|F| \approx 15\,600\ \text{N}}$; the minus sign says the force acts to close the gap.
+:::more **Two steps, two letters:** first sum over **i** (x stands still), then differentiate by **x** (i stands still). Who mixes the letters is lost.
+
+**Wrong turns**
+- Differentiating λ itself by x without integrating.
+- Taking the field energy with i fixed and the plus sign: for a straight-line system both energies are equal, so the size is right; for saturated iron it would be wrong.
+- mm not changed: x = 4.
+
+**Read off L:** $\lambda = L\,i$: $L = \dfrac{0.02}{x}$; $F = \frac12i^2\dfrac{dL}{dx}$: $\frac12\times25\times\left(-\dfrac{0.02}{x^2}\right)$: the same 15 625 ✓: the shorter way.
+
+**How does it grow?** Half the gap: four times the pull. So a relay closes with a bang, and holds with much less current: used in "economy" circuits.
 :::remember **F = ∂W′/∂x at fixed i. Minus: closes the gap.**
 ```
 
@@ -2858,6 +3283,17 @@ $\tfrac12 i^2 = \tfrac12 \times 4 = 2$
 $F = 2 \times (-150) = -300\ \text{N}$
 :::answer $\ans{|F| = 300\ \text{N}}$, acting to close the gap.
 **Sense check:** L grows as the gap closes, and the force always acts to **increase** L (pull the iron in to make the flux path easier). ✓
+:::more **The rule behind it:** iron always moves so that L grows: into the coil, towards the pole, parallel to the field.
+
+**Wrong turns**
+- ½ forgotten: 600 N.
+- $L = 0.3$ H put into the formula in the place of dL/dx.
+
+**Short cut for L = k/x:** $F = \frac12i^2\dfrac{L}{x}$: L at 2 mm = 0.3 H: $2\times\dfrac{0.3}{0.002} = 300$ ✓.
+
+**Where you meet it:** reluctance motor: L changes with the **angle**: torque $T = \frac12i^2\dfrac{dL}{d\theta}$: the same formula, turning instead of pulling. And the moving-iron instrument: deflection goes with $i^2$: works on AC and DC, but has an uneven scale.
+
+**Energy in it:** $\frac12\times0.3\times4 = 0.6$ J.
 :::remember **F = ½i² · dL/dx.**
 ```
 
@@ -3074,6 +3510,17 @@ $379^2 = 1.435 \times 10^{5}$
 $P_{loss} = 1.435 \times 10^{5} \times 2 = 0.287 \times 10^{6}\ \text{W} = 0.287\ \text{MW}$
 :::answer $\ans{(a)\ 4.59\ \text{MW}\ (\text{about}\ 9\ \%);\ (b)\ 0.29\ \text{MW}\ (\text{about}\ 0.6\ \%)}$
 **Sense check:** 4 times the voltage gives one-quarter of the current and $4^2 = 16$ times less loss: $4.59 \div 16 = 0.287$. ✓
+:::more **Money:** the difference of 4.3 MW, day and night: 37 million units a year. That pays for the transformers.
+
+**Wrong turns**
+- $P_{loss} = V^2/R$ with V = 33 kV: that is not the voltage **on the line**, but between the wires. The line itself loses only $IR = 3$ kV.
+- "Higher voltage, more loss."
+
+**The other way to use it:** same loss, same length: at 4 times the voltage the wire may be 16 times thinner. So copper goes with $\dfrac{1}{V^2}$.
+
+**Why not 10 000 kV then?** Insulation, taller towers, corona and larger switches cost more and more. Each distance and power has its best voltage.
+
+**With power factor 0.8:** current ÷ 0.8, loss × 1.56. So a bad power factor costs like a lower voltage.
 :::remember **Loss ∝ 1/V².**
 ```
 
@@ -3123,6 +3570,17 @@ $230 \div 460 = 0.5\ \text{V per turn}$
 $N_2 = 12 \div 0.5 = 24\ \text{turns}$
 :::answer $\ans{N_2 = 24\ \text{turns}}$
 **Sense check:** $230 \div 12 = 19.2$ and $460 \div 24 = 19.2$: the voltage ratio equals the turns ratio. ✓
+:::more **Buying by the turn:** each turn "costs" half a volt. 12 V need 24 turns.
+
+**Wrong turns**
+- $460\times\dfrac{230}{12}$: 8817: a step-**down** needs fewer turns.
+- Rounding 24.4 to 24 in small transformers is allowed; with few turns the error grows: 2.4 turns are not possible: then one changes the primary.
+
+**In practice** one winds a few turns more on the secondary (about 5%), to make up for the drop under load.
+
+**Which wire is thicker?** The secondary: 19 times more current. So one can tell by looking which winding is the low-voltage one.
+
+**Turn per volt of large machines:** 100 V per turn and more; a mobile charger at 100 kHz: some volts with a tiny core: frequency replaces iron.
 :::remember **Turns = V ÷ volts per turn.**
 ```
 
@@ -3147,6 +3605,17 @@ $I = 230 \div 0.4 = 575\ \text{A}$
 $575 \div 0.5 = 1150$ times larger
 :::answer $\ans{I = 575\ \text{A}}$: the winding burns out in seconds (or the fuse blows).
 **Sense check:** the heating $I^2R = 575^2 \times 0.4 \approx 132$ kW in a winding meant for a few watts. ✓
+:::more **Two brakes:** on AC the coil itself pushes back with nearly 230 V; only a small rest drives 0.5 A. On DC this brake is missing.
+
+**Wrong turns**
+- "0 A, because a transformer does not work on DC": it does not **transform**, but the winding is still a wire.
+- Using the reactance at DC: zero.
+
+**How large is the brake?** $230/0.5 = 460\ \Omega$ impedance on AC against 0.4 Ω.
+
+**And the secondary?** A short kick at switching on, then nothing.
+
+**A related danger:** a little DC on top of AC (from solar inverters or railways) pushes the flux to one side: the core saturates in every second half cycle: noise and heat. So even a few volts of DC harm.
 :::remember **Never DC on a transformer: I = V/R.**
 ```
 
@@ -3236,6 +3705,24 @@ $\pi \times 0.1795 = 0.564\ \text{m}$
 $0.564 \div 0.628 = 0.898$, so each turn is about $10\ \%$ shorter
 :::answer $\ans{(a)\ d = 0.2\ \text{m},\ 0.628\ \text{m per turn};\ (b)\ d \approx 0.18\ \text{m},\ 0.564\ \text{m per turn}}$
 **Sense check:** 10 % less copper for the same turns also means 10 % less winding resistance and copper loss. More steps save more, but each step adds cost to cut and stack. ✓
+:::more **Pizza in a box, turned round:** here the square (iron) sits in a round box (coil). The corners touch, the four sides leave empty space. With steps one fills this space.
+
+**How good can it be?**
+
+| steps | iron in the circle |
+|---|---|
+| 1 (square) | 64% |
+| 2 (cruciform) | 79% |
+| 3 | 84% |
+| 4 | 88% |
+
+Each step brings less than the one before: so one stops somewhere.
+
+**Wrong turns**
+- Saving of 10% in the diameter = 10% in the **area** of the circle: that is nearly 20%.
+- Mixing gross and net area.
+
+**Why round coils at all?** In a short circuit huge forces push the winding outwards: a ring stands this best; a square coil would be bent round.
 :::remember **More steps, less copper.**
 ```
 
@@ -3647,6 +4134,17 @@ $222 \times 100 = 22\,200$
 $22\,200 \times 0.02 = 444$
 :::answer $\ans{E = 444\ \text{V}}$
 **Without a calculator:** $4.44 \times 50 \times 100 \times 0.02 = 4.44 \times 100 = 444$ (because $50 \times 0.02 = 1$).
+:::more **Where 4.44 comes from:** in a quarter cycle the flux grows from 0 to $\Phi_m$: average $4f\Phi_m$ per turn. Sine: rms = 1.11 × average: $4\times1.11 = 4.44$. Or: peak $2\pi f\Phi_m$, ÷ √2 = 4.44 ✓.
+
+**Wrong turns**
+- Flux given as rms: multiply by √2 first.
+- Forgetting N or f.
+
+**Volts per turn:** 4.44 V: so a second winding with 27 turns gives 120 V.
+
+**Two families of questions:** (1) Φ given, E asked: this one. (2) E given, Φ asked: the usual case in life: the mains fixes E, and the flux must follow. If the voltage is fixed, more turns mean **less** flux.
+
+**Change one thing:** 400 Hz: 3550 V with the same iron: or for 444 V one eighth of the flux: small transformers in aeroplanes.
 :::remember **E = 4.44 f N Φ_m.**
 ```
 
@@ -3669,6 +4167,17 @@ $N_1 \approx 330$
 $N_2 = 220 \div 6.66 \approx 33$
 :::answer $\ans{N_1 \approx 330,\ N_2 \approx 33}$
 **Sense check:** $330 \div 33 = 10 = 2200 \div 220$. ✓
+:::more **Three questions, always in this order:** How much flux can the iron carry? What does one turn give? How many turns?
+
+**Wrong turns**
+- 1.2 T × 250 = 300 Wb: cm².
+- Rounding the **secondary** first and then multiplying by 10: 33 → 330 ✓ here; in general one rounds the winding with fewer turns and then takes the other from it, to keep the ratio.
+
+**What if one wants less copper?** Larger core: more volts per turn, fewer turns. More iron, less copper: the designer balances the prices of both.
+
+**Quick check:** at 50 Hz and 1.2 T each cm² gives 0.0266 V per turn: 250 cm²: 6.66 ✓.
+
+**Wire:** for 22 kVA: 10 A and 100 A: with 2.5 A/mm²: 4 and 40 mm².
 :::remember **B·A → volts per turn → N.**
 ```
 
@@ -3687,6 +4196,15 @@ $A = 30 \times 10^{-4} = 3 \times 10^{-3}\ \text{m}^2$
 $B_m = 3.45 \times 10^{-3} \div (3 \times 10^{-3}) = 1.15\ \text{T}$
 :::answer $\ans{\Phi_m \approx 3.45\ \text{mWb};\ B_m \approx 1.15\ \text{T}}$
 **Sense check:** 1.15 T sits just below the knee of silicon steel, where designers like to work. ✓
+:::more **Does the load change it?** No: from no load to full load the flux stays nearly the same (within 2%). The question often adds "at full load" just to confuse.
+
+**Wrong turns**
+- Turns of the wrong winding: E and N must belong together.
+- $\sqrt2$ once more: 4.44 already contains it.
+
+**In short:** $B_m = \dfrac{E}{4.44fNA}$. Here the four things that a designer can change: more turns, more area, more frequency, less voltage: all make B smaller.
+
+**Change one thing:** put this 230 V winding on 260 V: 1.3 T: possible. On 60 Hz: 0.96 T: safe. On 40 Hz: 1.44 T: just at the knee: the no-load current rises much. So a 60 Hz device on 50 Hz is the dangerous direction.
 :::remember **Φ = E/(4.44 f N).**
 ```
 
@@ -3721,6 +4239,18 @@ $200 \div 25 = 8\ \text{V/Hz}$, the same as rated
 $B = 1.3\ \text{T}$
 :::answer $\ans{(a)\ 1.43\ \text{T};\ (b)\ 1.3\ \text{T}\ (\text{unchanged})}$
 **Sense check:** 10 % over-voltage pushes the core 10 % harder, past the knee, so the magnetising current will rise much more than 10 %. Halving both V and f leaves the flux alone. ✓
+:::more **V per Hz is the "filling" of the iron.** Think of water in a bucket: the voltage is the flow, half a cycle the time: level = flow × time. Lower frequency: longer time: fuller.
+
+**Wrong turns**
+- (b) half the voltage, so half the flux: 0.65 T: forgot f.
+- (b) half the frequency, so double: 2.6 T: forgot V.
+
+**Three rules from it**
+- drives: keep V/f constant: the motor keeps its flux and its torque
+- "over-fluxing" relay of a generator transformer: measures V/f, trips above about 1.1 to 1.2
+- a 60 Hz transformer on 50 Hz: only up to 83% voltage
+
+**The other direction:** 400 V, 60 Hz: 6.67: 1.08 T: less filling, less core loss: harmless.
 :::remember **B ∝ V/f.**
 ```
 
@@ -3753,6 +4283,17 @@ $\Delta\phi = 0$, so $e = 0$
 $\Delta\phi \div \Delta t = -0.01 \div 0.002 = -5\ \text{Wb/s}$
 $e = 50 \times (-5) = -250\ \text{V}$
 :::answer $\ans{+250\ \text{V},\ 0,\ -250\ \text{V}}$: rectangular pulses with a gap.
+:::more **Draw slope by slope:** flux: a trapezium. Voltage: a block up, a pause, a block down. If the flux were a triangle (no flat part): a square wave without pause.
+
+**Wrong turns**
+- Voltage follows the flux: a trapezium: wrong.
+- 0 V in the flat part "since there is no flux": there is a lot of it, but it does not change.
+
+**Areas:** +250 V × 2 ms = 0.5 V·s; −0.5: sum zero ✓: over a full cycle the voltage area must vanish, or the flux would not come back.
+
+**Its rms:** 250 V during 4 of 6 ms: $250\sqrt{\frac46} = 204$ V. So 4.44 does **not** hold here: it is only for sines.
+
+**Where you meet it:** full-bridge converters: just this voltage with pauses.
 :::remember **e = N · slope.**
 ```
 
@@ -3771,6 +4312,17 @@ $4.44 \times 50 \times 200 = 44\,400$
 $\Phi_m = 100 \div 44\,400 = 2.25\ \text{mWb}$
 :::answer $\ans{2.5\ \text{mWb (square)};\ 2.25\ \text{mWb (sine)}}$
 **Why different?** A square wave''s rms and average are equal (form factor 1), so its "4.44" becomes 4. Same rms, 11 % more flux. ✓
+:::more **Volt-seconds:** half a cycle: 100 V × 10 ms = 1 V·s; in 200 turns: 5 mWb: from −2.5 to +2.5 ✓.
+
+**Wrong turns**
+- 5 mWb as peak: that is peak to peak.
+- Time 20 ms.
+
+**Compare the average voltages:** what fills the iron is the **average** of the half cycle, not the rms. Square: 100. Sine of 100 V rms: 90. Ratio 1.11 ✓: the form factor.
+
+**What follows:** a transformer behind a cheap square-wave inverter gets 11% more flux than on the mains at the same rms: if it already works near the knee, it hums and gets warm.
+
+**The other extreme:** a peaky voltage with the same rms has a smaller average: less flux: less hysteresis loss.
 :::remember **Φ_m = V/(4fN), against 4.44.**
 ```
 
@@ -3820,6 +4372,15 @@ $4.6 \div 2 = 2.3$
 $B = 1.4 \times 2.3 = 3.22\ \text{T}$ (if the iron could carry it)
 :::answer $\ans{\text{about}\ 4.6\ \text{mWb},\ \text{i.e.}\ 2.3\ \text{times normal}}$
 **Sense check:** steel saturates near 2 T, so the core cannot reach 3.2 T; the extra flux has to be forced through like air, and the current shoots up to many times its rated value. ✓
+:::more **Why double?** In normal work the flux swings from −1 to +1: a way of 2. At switching on it starts at 0 (not at −1) and still has to go the same way of 2: so up to 2. And if it starts at +0.3: 2.3 ✓.
+
+**Wrong turns**
+- $2 + 0.6 = 2.6$: single instead of double.
+- "Every time": only if one switches at the zero of the voltage; at the **peak** there is no shift at all. It is a matter of luck.
+
+**What does one see?** A current of 5 to 10 times the rated one, only on the primary, with one-sided peaks, dying away in some cycles or seconds.
+
+**The relay''s problem:** it looks like a fault inside. But it contains much **second harmonic** (from the one-sided form): the relay looks for this and waits.
 :::remember **Worst: 2Φ_m + Φ_r → saturation, inrush.**
 ```
 
@@ -4010,6 +4571,17 @@ $200 \times 0.005 = 1\ \text{J per cycle}$
 :::step Power: cycles per second × energy per cycle.
 $P_h = 1 \times 50 = 50\ \text{W}$
 :::answer $\ans{P_h = 50\ \text{W}}$
+:::more **As on a map:** 1 cm² on the paper is so many km² in nature: first find this value, then count the squares.
+
+**Wrong turns**
+- Volume forgotten: 10 000 W.
+- Multiplying the 40 by 0.1 or by 50 only.
+
+**Units tell the way:** T × A/m = J/m³ → × m³ → J → × 1/s → W. If a unit is left over, a factor is missing.
+
+**Change one thing:** the same steel at 25 Hz with the same B: 25 W: per cycle the same, half as many cycles. At higher B: a larger **area** as well.
+
+**How is the area measured?** Counting squares, a planimeter, or today by an oscilloscope: H from the current, B from the integrated voltage.
 :::remember **B-H loop: J per m³ and cycle.**
 ```
 
@@ -4026,6 +4598,17 @@ $4 \times 0.1 = 0.4\ \text{J per cycle}$
 :::step Power.
 $P_h = 0.4 \times 50 = 20\ \text{W}$
 :::answer $\ans{P_h = 20\ \text{W}}$
+:::more **How do you see which case you have?** Look at the axes: A/m and T: per m³. AT and Wb: whole core. The words "volume" or "mass" in the question are then missing (or a trap!).
+
+**Wrong turns**
+- Looking for the volume or asking for it.
+- 20 mWb read as 20 Wb: 20 000 W.
+
+**Why does the volume disappear?** AT = H × length, Wb = B × area: length × area = volume: already inside ✓.
+
+**Compare:** 20 W for a small core. With 0.4 J each cycle, 50 times a second.
+
+**A third kind of graph:** flux **linkage** against current (Wb-turn and A): also joules directly: the turns are only moved from one axis to the other. This is what the oscilloscope shows.
 :::remember **Φ-mmf loop: J per cycle for the whole core. No volume.**
 ```
 
@@ -4044,6 +4627,16 @@ $50 \times 3600 = 180\,000\ \text{cycles}$
 :::step Energy per hour.
 $2.4 \times 180\,000 = 432\,000\ \text{J}$
 :::answer $\ans{4.32 \times 10^{5}\ \text{J}}$ per hour (that is 120 W).
+:::more **In kWh:** 120 W for an hour: 0.12 kWh = $0.12\times3.6\times10^6 = 4.32\times10^5$ J ✓. A quick check from the other side.
+
+**Wrong turns**
+- Volume = 60 × 7500.
+- Hour = 60 s, or minutes taken for hours.
+- Giving 120 W, though the energy is asked: "energy in one hour": joules.
+
+**Per kilogram:** $120/60 = 2$ W/kg. Good modern steel: about 1 W/kg at 1.5 T (hysteresis and eddy together). Steel makers give this number: then loss = mass × W/kg, and no loop is needed.
+
+**Change one thing:** density 7500 is typical for silicon steel (pure iron 7870): silicon makes it lighter, and a worse conductor: less eddy loss.
 :::remember **50 Hz: 180 000 cycles in an hour.**
 ```
 
@@ -4078,6 +4671,15 @@ $1.1667^{1.6} = 1.280$
 $P_h = 120.5 \times 1.28 = 154\ \text{W}$
 :::answer $\ans{P_h \approx 120\ \text{W at 1.2 T};\ \approx 154\ \text{W at 1.4 T}}$
 **Sense check:** 17 % more flux density gives 28 % more hysteresis loss: more than in proportion, less than the square. ✓
+:::more **Without a calculator:** $1.2^{1.6}$: between 1.2 and 1.44, nearer to the second: about 1.34 ✓. For small changes: 1% more B gives 1.6% more loss: 17% more: roughly 27% ✓.
+
+**Wrong turns**
+- $1.2\times1.6$ instead of the power.
+- $B^2$: that is for eddy loss.
+
+**The exponent** is no law of nature: Charles Steinmetz found it by measuring in 1892. For modern steel near saturation it is rather 2 or more. If a question gives another exponent, use that one.
+
+**Three letters, three rules:** V × 2: loss × 2. f × 2: × 2. B × 2: × 3.03. So for the same power one rather takes more iron at lower B if the machine is on all day.
 :::remember **P_h = ηB^1.6 f V.**
 ```
 
@@ -4149,6 +4751,15 @@ $(0.5 \div 0.35)^2 = 1.4286^2 = 2.04$
 $1451 \times 2.04 = 2961\ \text{W/m}^3$
 :::answer $\ans{\text{about}\ 1450\ \text{W/m}^3\ \text{at 0.35 mm};\ \text{about}\ 2960\ \text{W/m}^3\ \text{at 0.5 mm}}$
 **Sense check:** steel has a density of about 7650 kg/m³, so 1450 W/m³ is about 0.19 W/kg, a fraction of the total loss figure (around 1 W/kg) quoted for transformer steel. Real cores also lose more than this simple theory gives. ✓
+:::more **Why the square of the thickness?** A thicker sheet has more voltage round its small loop and a longer way: so twice the thickness gives four times the loss per m³, half the thickness a quarter.
+
+**Wrong turns**
+- $\rho$ in the numerator: a better conductor has **more** eddy loss.
+- mm² → m²: $10^{-6}$ ✓.
+
+**So why not 0.05 mm?** Every sheet has a thin layer of varnish: then one buys more varnish than iron; and cutting becomes dear. 0.23 to 0.5 mm is the usual range at 50 Hz, 0.1 mm for 400 Hz; at 50 kHz: ferrite, a kind of ceramic with a million times more resistivity.
+
+**Direction:** the sheets must lie **along** the flux. If they were cut across it, they would not stop anything.
 :::remember **P_e ∝ B²f²t²/ρ.**
 ```
 
@@ -4204,6 +4815,17 @@ $1.25^2 = 1.5625$
 :::step Multiply the old loss.
 $P_{e2} = 80 \times 1.5625 = 125\ \text{W}$
 :::answer $\ans{P_{e2} = 125\ \text{W}}$
+:::more **Squares in the head:** $\left(\frac54\right)^2 = \frac{25}{16}$; $80\times\frac{25}{16} = 125$ ✓.
+
+**Wrong turns**
+- 100 W: in proportion only.
+- Correcting for the frequency: it is unchanged.
+
+**Does V² hold when f changes too?** Yes: eddy loss goes with $(B f)^2$, and $Bf\propto V$: so it depends **only** on the voltage. At 200 V and 60 Hz: still 80 W. This is worth more than many formulas.
+
+**And hysteresis?** At 250 V: $1.25^{1.6} = 1.43$ times. So the total core loss lies between 1.43 and 1.56 times.
+
+**In a test:** the open-circuit test must be done at rated **voltage**: a test at 90% would show only about 81% of the eddy loss.
 :::remember **P_e ∝ V².**
 ```
 
@@ -4219,6 +4841,20 @@ $P_h$ becomes $1.2$ times: a rise of 20 %
 :::step Eddy loss at fixed $B_m$ goes as $f^2$.
 $1.2^2 = 1.44$: a rise of 44 %
 :::answer $\ans{P_h\ \text{up}\ 20\,\%,\ P_e\ \text{up}\ 44\,\%}$
+:::more **Two questions before you calculate:** does B change? (Look at V/f.) How do the losses go with f?
+
+| | B fixed (V/f const.) | V fixed |
+|---|---|---|
+| hysteresis | ∝ f | ∝ f to the −0.6 |
+| eddy | ∝ f² | constant |
+
+This small table solves all such questions.
+
+**Wrong turns**
+- 44% for both, or 20% for both.
+- $1.2^{1.6}$ for hysteresis: that needs a change of B.
+
+**Total:** if both were 100 W before: $120 + 144 = 264$: +32%. The output may also rise by 20% (more voltage, same current), so the efficiency stays nearly the same: machines at 60 Hz are a little smaller than at 50 Hz for the same power.
 :::remember **Fixed B: hysteresis f, eddy f².**
 ```
 
@@ -4237,6 +4873,15 @@ $P_h = 200 \times 1.143 = 228.7\ \text{W}$
 $228.7 + 100 = 328.7\ \text{W}$
 :::answer $\ans{P_h \approx 229\ \text{W},\ P_e = 100\ \text{W},\ P_i \approx 329\ \text{W}}$
 **Sense check:** lower frequency at full voltage means more flux density (25 % more), so the loss goes up, and the core runs closer to saturation. ✓
+:::more **Is it allowed at all?** B rises by 25%: from, say, 1.4 to 1.75 T: hardly possible: the magnetising current would explode. So in practice one lowers the voltage too, to 320 V. The calculation is only for the losses.
+
+**Wrong turns**
+- Hysteresis falls with f: $200\times0.8 = 160$: forgot that B rises: $1.25^{1.6}\times0.8 = 1.143$ ✓.
+- Eddy: × 0.64: only for fixed B.
+
+**Estimate without a calculator:** exponent −0.6, change −20%: about +12 to +14% ✓.
+
+**Compare the two ways of slowing down:** at 320 V, 40 Hz (V/f fixed): hysteresis 160, eddy 64: 224 W: less than before. That is why drives always lower both together.
 :::remember **Fixed V: eddy constant, hysteresis f^−0.6.**
 ```
 
@@ -4271,6 +4916,17 @@ $P_h = A f = 8 \times 50 = 400\ \text{W}$
 $P_e = B f^2 = 0.24 \times 2500 = 600\ \text{W}$
 :::answer $\ans{P_h = 400\ \text{W},\ P_e = 600\ \text{W}}$ at 50 Hz.
 **Sense check:** $400 + 600 = 1000$ W ✓. At 25 Hz: $8 \times 25 + 0.24 \times 625 = 200 + 150 = 350$ W ✓.
+:::more **As two unknown prices:** each cycle costs A (hysteresis) and something that grows with speed (eddy). With two bills one finds both.
+
+**Wrong turns**
+- Dividing by f forgotten.
+- Mixing A and B: A belongs to **hysteresis** (∝ f), B to eddy (∝ f²).
+
+**Quick solution for half frequency:** at 25 Hz: h/2 + e/4 = 350; at 50: h + e = 1000. Four times the first: 2h + e = 1400: subtract: h = 400 ✓.
+
+**Condition:** V/f constant in both tests, or this way is not allowed. If the question gives 220 V, 50 Hz and 110 V, 25 Hz: V/f = 4.4 both ✓.
+
+**At 60 Hz?** $480 + 864 = 1344$ W.
 :::remember **P/f = A + Bf.**
 ```
 
@@ -4546,6 +5202,17 @@ $V_2 I_2 = 920 \times 2 = 1840\ \text{VA}$
 $P = 1840 \times 0.8 = 1472\ \text{W}$
 :::answer $\ans{V_2 = 920\ \text{V},\ I_1 = 8\ \text{A},\ P = 1472\ \text{W}}$
 **Sense check:** $V_1 I_1 = 230 \times 8 = 1840$ VA $= V_2 I_2$ ✓. Step-up in voltage, step-down in current.
+:::more **A gear box:** more speed, less torque, the same power. Here: more voltage, less current.
+
+**Wrong turns**
+- $I_1 = 2/4 = 0.5$ A: both down? Then power would be lost. Check always with VA: must be the same on both sides.
+- Power factor different on the two sides: the ideal transformer does not change the angle.
+
+**Ampere-turns:** $200\times8 = 1600$, $800\times2 = 1600$ ✓: the two windings hold each other in balance; the net push is zero (ideal core).
+
+**What does the source see?** $Z = 230/8 = 28.75\ \Omega$; the load is $920/2 = 460$: ÷ 16 ✓.
+
+**Real transformer:** a small no-load current is added, and the voltage at the load falls by a few per cent.
 :::remember **V with turns, I against turns.**
 ```
 
@@ -4570,6 +5237,17 @@ $I_2 = 25\,000 \div 240 = 104.2\ \text{A}$
 $I_1 = 25\,000 \div 2400 = 10.42\ \text{A}$
 :::answer $\ans{Z = 2.304\ \Omega;\ I_2 \approx 104\ \text{A};\ I_1 \approx 10.4\ \text{A}}$
 **Sense check:** $240 \div 2.304 = 104.2$ A, the rated current. ✓
+:::more **This number has a name:** $\dfrac{V^2}{S}$ is the **base impedance** of per unit: 2.304 Ω on the low side, 230.4 Ω on the high side (× 100 ✓). Once you know it, you can say "0.04 per unit" instead of 0.092 Ω or 9.2 Ω: the same on both sides.
+
+**Wrong turns**
+- 2400 V used with the secondary current.
+- kVA not changed: Z = 2304.
+
+**What if the load has only 1.15 Ω?** Twice the current: overloaded.
+
+**Fuses:** for this transformer about 16 A on the high side, 125 A on the low side: this is how the numbers are used in practice.
+
+**Does the power factor matter?** Not for Z''s size and the current: the kVA sets the heat; the kW may be less.
 :::remember **Z = V²/S. I = S/V on each side.**
 ```
 
@@ -4627,6 +5305,16 @@ $Z'' = \sqrt{192^2 + 256^2} = \sqrt{36\,864 + 65\,536} = \sqrt{102\,400} = 320\ 
 $I_1 = 2000 \div 320 = 6.25\ \text{A}$
 :::answer $\ans{R'' = 192\ \Omega,\ X'' = 256\ \Omega,\ I_1 = 6.25\ \text{A}}$
 **Sense check (other side):** $Z_2 = 5\ \Omega$, so $I_2 = 250 \div 5 = 50$ A, and $I_1 = 50 \div 8 = 6.25$ A. ✓ The power factor is $3/5 = 0.6$ on both sides.
+:::more **Carry the load over the bridge:** crossing from low to high voltage it grows by $a^2$. Which way does it grow? The high side has little current, so it must look like a **large** impedance. Never learn "multiply" or "divide": think of this.
+
+**Wrong turns**
+- × 8 instead of 64.
+- Only R referred, not X.
+- ÷ 64: 0.078 Ω: then 25 600 A would flow.
+
+**Power check:** $6.25^2\times192 = 7500$ W; secondary: $50^2\times3 = 7500$ ✓.
+
+**What may be carried over:** series impedance × $a^2$, voltage × a, current ÷ a, admittance ÷ $a^2$. The power stays as it is.
 :::remember **Z′ = a²Z.** 3-4-5 again.
 ```
 
@@ -4641,6 +5329,15 @@ $a^2 = (1/5)^2 = 1/25$
 $C'' = 40 \div (1/25) = 40 \times 25 = 1000\ \mu\text{F}$
 :::answer $\ans{C'' = 1000\ \mu\text{F}}$
 **Sense check:** seen from the low-voltage side, the load looks like a smaller impedance, and a smaller capacitive impedance means a **bigger** capacitor. ✓
+:::more **Read the letters carefully:** C stands **below** the line in $\dfrac{1}{\omega C}$: so all is turned round for C. R and L: × $a^2$. C: ÷ $a^2$.
+
+**Wrong turns**
+- $40/25 = 1.6\ \mu$F.
+- × 5 only.
+
+**By energy:** the capacitor at five times the voltage holds $\frac12\times40\times25V^2 = \frac12\times1000V^2$ ✓: seen from the low side it must be 1000 µF to hold the same.
+
+**What is it good for?** For power factor capacitors: at low voltage one needs many µF, at high voltage few: 25 times fewer at 5 times the voltage. So for 11 kV one buys small capacitors with thick insulation. The kVAr is the same.
 :::remember **Capacitor: C goes the other way.**
 ```
 
@@ -4656,6 +5353,17 @@ $a^2 = 800 \div 8 = 100$
 :::step Take the square root.
 $a = \sqrt{100} = 10$
 :::answer $\ans{N_1 : N_2 = 10 : 1}$
+:::more **Why does it matter?** Directly: $\left(\dfrac{V}{808}\right)^2\times8$: about 1% of the voltage reaches the speaker. With the transformer: half of the voltage goes to the "800 Ω": the most that is possible: 25 times more power.
+
+**Wrong turns**
+- a = 100: the root forgotten.
+- 1 : 10: which side has more turns? The one with the larger resistance.
+
+**No magic:** the transformer makes no power. It only lets the source work under the best condition.
+
+**Efficiency:** 50%, since half stays in the source. For sound or radio signals that is fine; for power supply not.
+
+**Today** amplifiers with transistors have a tiny inner resistance, so no transformer is needed; but in antennas and radio circuits this trick lives on.
 :::remember **a = √(R_s/R_L).**
 ```
 
@@ -4672,6 +5380,17 @@ $(N_2/N_1)^2 = 3^2 = 9$
 $R_{th} = 5 \times 9 = 45\ \Omega$
 :::answer $\ans{V_{th} = 30\ \text{V},\ R_{th} = 45\ \Omega}$
 **Sense check:** short-circuit current at the secondary $= 30 \div 45 = 0.667$ A. On the primary that is $0.667 \times 3 = 2$ A, which is exactly $10\ \text{V} \div 5\ \Omega$ with the primary shorted. ✓
+:::more **The bridge crossed from the other side:** now the **source** is carried over to the secondary: voltage × 3, resistance × 9, current ÷ 3.
+
+**Wrong turns**
+- $R_{th} = 5/9$: in the direction to higher voltage impedances grow.
+- $R_{th} = 15$: × 3.
+
+**Best load at the secondary:** 45 Ω; power $\dfrac{30^2}{4\times45} = 5$ W. On the primary: $\dfrac{10^2}{4\times5} = 5$ W ✓: the transformer neither adds nor takes.
+
+**With a load of 90 Ω:** $V = 30\times\dfrac{90}{135} = 20$ V.
+
+**Where you meet it:** GATE likes circuits with an ideal transformer in the middle. The first move is always: carry one side over, then the transformer has disappeared.
 :::remember **V × n, R × n².**
 ```
 
@@ -4703,6 +5422,15 @@ $230 + 110 = 340\ \text{V}$ (additive)
 $230 - 110 = 120\ \text{V}$ (subtractive)
 :::answer $\ans{340\ \text{V (additive)};\ 120\ \text{V (subtractive)}}$
 **Sense check:** this is the polarity test done on real transformers: a reading of $V_1 + V_2$ or $V_1 - V_2$ tells you which ends match. ✓
+:::more **Like two batteries:** nose to tail: they add. Nose to nose: they fight. The dots are the noses.
+
+**Wrong turns**
+- $\sqrt{230^2 + 110^2} = 255$: this would be for a shift of 90°: here both are in phase.
+- Trying on full voltage: 340 V may be more than the voltmeter bears: in the laboratory one tests with **low** voltage.
+
+**An old friend:** this connection **is** an autotransformer: 340 V output from a 230 V winding with 110 V on top. Its power is much larger than that of the two-winding transformer: for 1 kVA: $\dfrac{340}{110}\times1 = 3.1$ kVA.
+
+**In a three-phase bank** one coil joined the wrong way gives in an open delta twice the voltage instead of zero: test before closing!
 :::remember **Polarity test: additive or subtractive.**
 ```
 
@@ -4983,6 +5711,18 @@ $4\mu_0 = 50.27 \times 10^{-7}$
 $F = 1.0 \times 25 \times 10^{-4} \div (50.27 \times 10^{-7}) = 497\ \text{N}$
 :::answer $\ans{N \approx 414,\ I \approx 1.09\ \text{A},\ L \approx 0.67\ \text{H},\ F \approx 500\ \text{N}}$
 **Sense check:** the reactance is $2\pi \times 50 \times 0.673 \approx 211\ \Omega$, and $230 \div 211 \approx 1.09$ A, the same current found from the ampere-turns. ✓
+:::more **What decides what?**
+- voltage, frequency and area → turns
+- gap and B → ampere-turns → current
+- so a **larger gap** gives more current, not less flux
+
+**Wrong turns**
+- Thinking that a larger gap weakens the flux: that is so on DC (current fixed). On AC the voltage fixes the flux, and the current follows.
+- Leaving out √2 between peak and rms.
+
+**Short check through energy:** peak energy in the gap: $\dfrac{B^2}{2\mu_0}\times$ volume $= 3.98\times10^5\times2\times10^{-6} = 0.80$ J; $\frac12LI_m^2 = \frac12\times0.673\times1.54^2 = 0.80$ ✓. Both ways of thinking agree.
+
+**Change one thing:** 0.4 mm gap: half the current, twice the inductance, the same flux and the same pull. So with the gap one tunes a choke: tube-light makers did it with a strip of paper.
 :::remember **Voltage fixes the flux; the gap fixes the current.**
 ```
 

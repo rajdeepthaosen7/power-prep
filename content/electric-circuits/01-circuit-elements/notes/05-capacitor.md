@@ -59,6 +59,15 @@ $i = 0.025$ A $= 25$ mA
 $i = 0$
 :::answer
 $\ans{25\ \text{mA (constant) during the rise, 0 after}}$. Unit trick: µF × (V/ms) = mA, and $5\times(20/4) = 25$ ✓.
+:::more **Why no current at 20 V?** The tank is full to the level of the source: no reason for more water to flow. A capacitor on steady DC is like a cut wire.
+
+**Wrong turns**
+- $i = C\times v = 5\,\mu\times20$: that is the **charge** (100 µC), not the current.
+- 4 ms put in as 4: 1000 times too small.
+
+**Check by charge:** 25 mA for 4 ms: $25\times4 = 100\ \mu$C, and $q = Cv = 5\times20 = 100\ \mu$C ✓. The two views fit.
+
+**Change one thing:** the voltage falls back to 0 in 2 ms: slope −10 V/ms: $i = -50$ mA: twice as large, and backwards. The faster, the more current: that is why a sudden jump of the voltage would need an endless current, and why a capacitor's voltage cannot jump.
 :::remember **µF · V/ms = mA.**
 ```
 
@@ -89,6 +98,15 @@ $0.06 + 0.04 = 0.1$ C
 $v = 0.1\div0.02 = 5$ V
 :::answer
 $\ans{v = 5\ \text{V}}$.
+:::more **In small units:** 3 mA × 20 s = 60 mC; 1 mA × 40 s = 40 mC; together 100 mC = 0.1 C ✓.
+
+**Wrong turns**
+- Average current $(3 + 1)/2 = 2$ mA × 60 s = 120 mC: wrong, since the times are not equal. The true average is $100/60 = 1.67$ mA.
+- $v = q\times C$: the larger the tank, the **lower** the level for the same water: so divide.
+
+**Step by step:** after 20 s: $0.06/0.02 = 3$ V. In the next 40 s: $+2$ V: 5 V ✓. The graph of v: two straight lines, the first three times as steep.
+
+**Change one thing:** if it had started with 1 V: 6 V. Always ask first: "was it empty?"
 :::remember **v = q/C, plus what was there before.**
 ```
 
@@ -106,6 +124,21 @@ $1\times10^{-4}$ C
 $v = 10^{-4}\div(2\times10^{-3}) = 0.05$ V
 :::answer
 $\ans{v = 50\ \text{mV}}$. Unit trick: mA × ms = µC, so the area is $\tfrac12\times50\times4 = 100$ µC; µC ÷ mF = mV, so $100\div2 = 50$ mV ✓.
+:::more **The shape of v:** the current rises evenly, so the voltage rises slowly at first and then faster and faster: a parabola, $v \propto t^2$. After half the time (2 ms) it has only a quarter: 12.5 mV.
+
+**Wrong turns**
+- Full rectangle: 100 mV: forgot the ½.
+- 2 mF read as 2 µF: 50 V: a factor 1000. Small letters matter: **m** = $10^{-3}$, **µ** = $10^{-6}$.
+
+**The unit trick again:**
+
+| current × time | gives |
+|---|---|
+| A × s | C |
+| mA × ms | µC |
+| mA × s | mC |
+
+**What happens after 4 ms** if the current stops? The voltage stays at 50 mV: nothing leaks out of an ideal capacitor. Many students let it fall back to zero: wrong.
 :::remember **mA · ms = µC.**
 ```
 
@@ -143,6 +176,15 @@ $+5$ V/s
 $0.2\times5 = +1$ A
 :::answer
 $\ans{\text{a square wave: } -1\ \text{A for 0–2 s, } +1\ \text{A for 2–4 s, and so on}}$. Notice the **sign**: falling voltage ⇒ negative current.
+:::more **Draw it:** triangle above, square below. Where the triangle has a sharp corner, the current jumps. The **current** of a capacitor may jump, its voltage not.
+
+**Wrong turns**
+- Slope $5/2 = 2.5$: from +5 to −5 it is a way of **10** V.
+- Current in phase with the voltage: at t = 1 s the voltage is 0, but the current is −1 A.
+
+**Back again:** a square current into a capacitor gives a triangular voltage: integration. That is how a function generator makes triangles: a constant current into a capacitor, turned round again and again.
+
+**The other element:** the same triangle as a **current** in a coil gives a square voltage. Capacitor and coil are mirror pictures: change v and i, C and L.
 :::remember **Triangle voltage → square current.**
 ```
 
@@ -160,6 +202,15 @@ $20\times10^{-6}\times1000\cos100t$
 $i = 0.02\cos100t$ A
 :::answer
 $\ans{i = 20\cos100t\ \text{mA}}$: a cosine, so it leads the sine voltage by 90°. Its peak is $\omega CV_m = 100\times20\times10^{-6}\times10 = 0.02$ A ✓.
+:::more **Read it as reactance:** $X_C = \dfrac{1}{\omega C} = \dfrac{1}{100\times20\times10^{-6}} = 500\ \Omega$. Peak current: $10/500 = 20$ mA ✓. This is the way you will use later, with phasors.
+
+**Wrong turns**
+- $i = 20\sin100t$ mA: size right, 90° forgotten.
+- Forgetting the 100 from the derivative: 0.2 mA.
+
+**Why does the current come first?** To raise the level, water must flow first. So in a capacitor current comes before voltage. (I before V in C: the word "**ICE**": in C: I then E.)
+
+**Change one thing:** 1000 rad/s: ten times the current for the same voltage. For high frequency a capacitor is nearly a short; for DC an open gap.
 :::remember **In C the current leads: ωCV_m.**
 ```
 
@@ -218,6 +269,17 @@ $100\times10^{-6}\times40\,000 = 4$
 $w = 2$ J
 :::answer
 $\ans{w = 2\ \text{J}}$.
+:::more **Where does the ½ come from?** The charge is $Q = CV = 0.02$ C. If all of it had moved through the full 200 V, the work would be 4 J. But the first charge moved through 0 V, the last through 200, on average 100: so 2 J.
+
+**Wrong turns**
+- 4 J: forgot the ½.
+- Forgot the square: $\frac12\times10^{-4}\times200 = 0.01$ J.
+
+**Three forms:** $\frac12CV^2 = \frac12QV = \dfrac{Q^2}{2C}$. Take the one whose letters you have.
+
+**Change one thing:** double voltage: **four** times the energy: 8 J.
+
+**Is 2 J dangerous?** Yes: at 200 V it gives a strong shock, although the energy would lift a kilogram only by 20 cm. So big capacitors get a discharge resistor.
 :::remember **½CV².**
 ```
 
@@ -250,6 +312,15 @@ $0.05$ J
 $0.1 - 0.05 = 0.05$ J
 :::answer
 $\ans{0.1\ \text{J given, 0.05 J stored, 0.05 J lost as heat}}$.
+:::more **Why is it always half?** The battery gives $QV$. The capacitor keeps $\frac12QV$. The rest must have become heat: with a small R much current for a short time, with a large R little current for a long time: the product is the same.
+
+**Wrong turns**
+- "With R = 0 nothing is lost": then the current would be endless; the energy goes away in the spark, the wires, as radiation.
+- Taking $\frac12CV^2$ as the energy **from** the battery.
+
+**Can one do better?** Charge in steps: first from 50 V, then from 100 V: the loss halves. Or through a coil: nearly no loss: that is what switch-mode chargers do.
+
+**Efficiency:** 50%: so a capacitor on DC through a resistor is a poor way to store energy, but simple.
 :::remember **Charging from DC: half is lost, whatever R is.**
 ```
 
@@ -293,6 +364,15 @@ $\tfrac12\times5\times1600 = 4000\ \mu\text{J} = 4$ mJ
 $5 - 4 = 1$ mJ
 :::answer
 $\ans{V_f = 40\ \text{V, 1 mJ lost}}$. Check with the formula: $\dfrac{4\times1}{2\times5}\times50^2 = 0.4\times2500 = 1000\ \mu\text{J} = 1$ mJ ✓.
+:::more **Where did 1 mJ go?** When the two are joined, a large current rushes over: heat in the wire, a spark at the switch. With charge there is no loss: charge has nowhere to go; energy has.
+
+**Wrong turns**
+- Setting the energies equal: $\frac12\times4\times2500 = \frac12\times5V^2$: 44.7 V: the most common mistake in this chapter.
+- Average voltage 25 V.
+
+**In your head:** the charge of 4 µF spreads over 5 µF: the voltage falls to $\frac45$: 40 V. The energy also falls to $\frac45$: 4 of 5 mJ ✓.
+
+**Change one thing:** opposite poles joined, the second one charged to 50 V too: $200 - 50 = 150\ \mu$C on 5 µF: 30 V: here much more is lost. Always ask: + to +, or + to −?
 :::remember **Charge stays, energy falls.**
 ```
 
@@ -329,6 +409,19 @@ $180\div3 = 60$ V
 $180\div6 = 30$ V
 :::answer
 $\ans{C_{eq} = 2\ \mu\text{F},\ Q = 180\ \mu\text{C},\ 60\ \text{V and } 30\ \text{V}}$. Check: $60 + 30 = 90$ V ✓; the smaller capacitor has the larger voltage ✓.
+:::more **Why does the small one get more?** The same charge flows into both. In a narrow glass the same water stands higher than in a wide bowl.
+
+**The divider rule for capacitors** takes the **other** one: $V_{3} = 90\times\dfrac{6}{3 + 6} = 60$ V. For resistors one takes the own one.
+
+**Wrong turns**
+- Adding: 9 µF: that is parallel.
+- Using the resistor rule: 30 V on 3 µF.
+
+**Check of size:** in series the result is smaller than the smallest (2 < 3) ✓.
+
+**Energy:** $\frac12\times2\times90^2 = 8.1$ mJ; single: $\frac12\times3\times60^2 = 5.4$ and $\frac12\times6\times30^2 = 2.7$ ✓ together 8.1.
+
+**Where you meet it:** a string insulator: the unit with the largest voltage is the one through which most charge passes.
 :::remember **Small C, large voltage.**
 ```
 
@@ -356,6 +449,15 @@ $30\div2 = 15$ V
 $7.5 + 15 = 22.5$ V
 :::answer
 $\ans{22.5\ \text{V}}$, not $20 + 15 = 35$ V! At 35 V the 2 µF capacitor would get $35\times\tfrac{4}{6} = 23.3$ V and break down.
+:::more **A chain breaks at its weakest link.** Here the "strength" is the charge it can hold: 80 and 30 µC. The string has the same charge everywhere: so stop at 30.
+
+**Wrong turns**
+- 35 V: adding the ratings. It would only be right if both reached their limit together, that is with equal $CV$.
+- "The one with the smaller voltage rating is the weak one": not always: take 4 µF/20 V and 10 µF/15 V: 80 and 150: now the **20 V** one decides.
+
+**How to repair it:** put 5.33 µF in the place of the 2 µF ($5.33\times15 = 80$): then 35 V is allowed. That is **grading**, as in cables: make all layers work equally hard.
+
+**In parallel?** Both have the same voltage: the smaller rating rules: 15 V.
 :::remember **Smallest Q = CV rules the string.**
 ```
 
@@ -381,6 +483,17 @@ $\dfrac{0.01}{0.5\times10^{-6}} = 20\,000$ V/s
 $v = 3 + 20\,000\,t$ V
 :::answer
 $\ans{v(t) = 3 + 20\,000\,t\ \text{V}}$: for example 23 V after 1 ms. It keeps rising for as long as the ideal source pushes.
+:::more **In handy units:** mA ÷ µF = V/ms: $10/0.5 = 20$ V per ms ✓. After 1 ms: $3 + 20 = 23$ V.
+
+**Wrong turns**
+- Forgetting the 3 V at the start.
+- Thinking that the voltage settles at some value: this happens only with a **resistor** in the way. An ideal current source never stops.
+
+**Where you meet it:** the ramp of a timer: charge a capacitor with constant current: the voltage is a clock hand. Dual-slope voltmeter, saw-tooth of an oscilloscope, the slew rate of an op-amp: $\dfrac{I}{C}$: always the same formula.
+
+**When does it reach 12 V?** $9/20 = 0.45$ ms.
+
+**Change one thing:** the source current leaves the + terminal: then $v = 3 - 20\,000t$: zero after 0.15 ms and negative afterwards.
 :::remember **v = v₀ + (I/C)t.**
 ```
 
@@ -409,6 +522,15 @@ $2 + (-1) = 1$ A
 $+1$ A; total $= 2 + 1 = 3$ A
 :::answer
 $\ans{i \text{ rises in a straight line from } 1\ \text{A to } 3\ \text{A}}$ during the rise: a square-wave level (2 A) with a sloping top added by the resistor.
+:::more **See it as two workers:** the capacitor worker is paid for speed: always 2 A during the rise. The resistor worker is paid for height: from −1 to +1 A. The source pays both: from 1 A to 3 A.
+
+**On the way down** the slope is −2 V/s: capacitor −2 A; resistor from +1 to −1: total from −1 to −3 A. So at the top corner the current jumps from +3 to −1: by 4 A, just the jump of the capacitor.
+
+**Wrong turns**
+- Joining both elements as if in series: adding voltages.
+- Slope $2/2 = 1$: the way is from −2 to +2: 4 V.
+
+**When is the source current zero?** On the way up never (1 to 3). In sine circuits the same sum is done with phasors: $I_R$ in phase, $I_C$ 90° ahead.
 :::remember **Parallel: same v, add currents.**
 ```
 

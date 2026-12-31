@@ -60,6 +60,15 @@ $l = \dfrac{20\times0.1963\times10^{-6}}{10^{-6}}$
 $l = 20\times0.1963 = 3.93$ m
 :::answer
 $\ans{l \approx 3.9\ \text{m}}$. Sense check: nichrome has about 60 times the resistivity of copper, which is why a few metres of thin wire already give 20 Ω.
+:::more **Work with mm² instead:** nichrome: $\rho = 1\ \Omega\,\text{mm}^2/\text{m}$: a wire of 1 mm² has 1 Ω per metre. Ours has $0.196$ mm², so $1/0.196 = 5.1\ \Omega$ per metre. For 20 Ω: $20/5.1 = 3.9$ m ✓. No powers of ten at all. ($10^{-6}\ \Omega$m and $1\ \Omega\,$mm²/m are the same number.)
+
+**Wrong turns**
+- Diameter used as radius: area four times too large: 15.7 m.
+- $d$ not changed to metres.
+
+**Change one thing:** twice the diameter: four times the area: the wire must be 4 times as long for the same 20 Ω.
+
+**Why a coil in the heater?** 3.9 m of wire do not fit into a small stove, so they are wound up. And on 230 V: $230^2/20 = 2645$ W: a strong heater.
 :::remember **R = ρl/A. Diameter in metres first.**
 ```
 
@@ -94,6 +103,15 @@ $300 + 600 = 900$
 $R_{ins} = 180\,000\div900 = 200$ MΩ
 :::answer
 $\ans{R_c = 1.0\ \Omega,\ R_{ins} = 200\ \text{M}\Omega}$. Sense check: the joined cable is longer, so its conductor resistance is more than either, and its insulation resistance is **less** than either ✓.
+:::more **Why opposite?** Follow the two paths. The useful current goes **along** the copper: first through cable 1, then through cable 2: one after the other. The leak goes from the copper **outwards** through the insulation to the sheath: it can do so in cable 1 **or** in cable 2: side by side. Twice the length: twice as many places to leak: less resistance.
+
+**Wrong turns**
+- Adding the insulation: 900 MΩ. The main trap of this chapter in APSC-type papers.
+- Conductor in parallel: 0.24 Ω.
+
+**Per kilometre:** 1 km of cable has 400 MΩ insulation; what have 4 km? $400/4 = 100$ MΩ, not 1600. The unit is therefore "MΩ·km", not "MΩ per km".
+
+**A quick check of size:** the parallel value must lie below the smaller one (300) ✓ and above half of it (150) ✓.
 :::remember **Longer cable: conductor R up, insulation R down.**
 ```
 
@@ -200,6 +218,16 @@ $T - 20 = 11\times200 = 2200$
 $T = 2220$ °C
 :::answer
 $\ans{T \approx 2220\ ^\circ\text{C}}$. Sense check: the resistance became 12 times, i.e. it **rose by 11 times** $R_{20}$. Each °C adds 0.5 % $= 1/200$ of $R_{20}$, so we need $11\times200 = 2200$ °C of rise ✓.
+:::more **What happens when you switch on?** The cold lamp has 80 Ω: $240/80 = 3$ A. When hot only $240/960 = 0.25$ A. So for a few milliseconds the current is 12 times as large. That is why old lamps mostly die at the moment of switching on.
+
+**Wrong turns**
+- Taking 80 Ω for the rating: $240^2/80 = 720$ W: no.
+- $T = 2200$ °C: that is the **rise**; add the 20 °C of the room.
+- Using $\alpha$ with 0 °C: this one is given for 20 °C, so count from 20.
+
+**In one line:** ratio 12, minus 1 = 11, divided by $\alpha$: $11/0.005 = 2200$, plus 20.
+
+**Is it reasonable?** Tungsten melts at about 3400 °C ✓, glows white at 2200 to 2700 ✓. Copper would have melted long ago (1085 °C).
 :::remember **Rated values are hot values.** That is why a lamp takes a rush of current when switched on.
 ```
 
@@ -227,6 +255,13 @@ $287.5 + 25 = 312.5$ ✓
 $\ans{\alpha_{25} = 0.0032\ /^\circ\text{C},\ \alpha_0 = 1/287.5 \approx 0.00348\ /^\circ\text{C}}$.
 Why they differ: both use the same 0.16 Ω per °C, but (a) divides by 50 Ω and (b) by 46 Ω. A smaller resistance underneath gives a bigger $\alpha$, so $\alpha_0 > \alpha_{25}$.
 Second check: $R_{70} = 46[1 + 70/287.5] = 46 + 46\times70/287.5 = 46 + 11.2 = 57.2\ \Omega$ ✓.
+:::more **A straight line, two starting points.** Think of a plant that grows 2 cm a day. If it is 50 cm high, that is 4% a day; when it was 40 cm, it was 5% a day. The growth is the same; the **percentage** depends on the base. So it is with α.
+
+**Wrong turns**
+- $\alpha_0 = \dfrac{57.2 - 50}{57.2\times45}$: divided by the wrong end.
+- Thinking that α is a fixed number of the material: the temperature must be told: α₀ or α₂₀.
+
+**The fast way with ratios:** let the line run down until R = 0: that happens at $-287.5$ °C here. Then R is proportional to $(T + 287.5)$: $\dfrac{R_{70}}{R_{25}} = \dfrac{357.5}{312.5} = 1.144$ ✓ (57.2/50). For copper this number is **234.5**: used for the temperature rise of transformer windings.
 :::remember **Same ohms per degree, different base.**
 ```
 
@@ -277,6 +312,17 @@ $2\div10 = 0.2\ \Omega$
 $20\times10^{-8}\div10^{-6} = 0.2\ \Omega$ ✓
 :::answer
 $\ans{E = 0.5\ \text{V/m},\ J = 10^7\ \text{A/m}^2,\ \sigma = 2\times10^7\ \text{S/m},\ \rho = 5\times10^{-8}\ \Omega\text{m}}$.
+:::more **Why two forms of one law?** $V = IR$ speaks of a certain piece of wire. $J = \sigma E$ speaks of one **point** in the material. The physicist likes the second, the electrician the first; $R = \rho l/A$ is the bridge between them.
+
+**Wrong turns**
+- 1 mm² = $10^{-3}$ m²: no: $10^{-3}\times10^{-3} = 10^{-6}$.
+- $\sigma = E/J$: that is ρ.
+
+**Is it copper?** Copper: $1.7\times10^{-8}$. Ours $5\times10^{-8}$: about three times: more like tungsten or brass.
+
+**Is 10 A/mm² much?** House wires carry about 5 A/mm² or less; 10 A/mm² gets warm. A transformer winding: 2 to 3.
+
+**Change one thing:** twice the length at the same voltage: E halves, J halves, I halves; σ and ρ do not move: they belong to the material.
 :::remember **J = σE is Ohm's law without length and area.**
 ```
 
@@ -340,6 +386,15 @@ $16$ W
 $4$ W
 :::answer
 $\ans{P_{25\text{ W lamp}} = 16\ \text{W},\ P_{100\text{ W lamp}} = 4\ \text{W}}$: the **25 W lamp glows brighter**. Total $= 20$ W, less than either rating ✓.
+:::more **A story to keep:** two porters carry on the same path (series = same current). The one with the narrower door (larger R) has more trouble: more heat. So the "weak" 25 W lamp shines, the "strong" 100 W lamp hardly glows.
+
+**The fast way:** in series the powers go like the resistances, and those go like 1/rating: $P_{25} : P_{100} = 100 : 25 = 4 : 1$. Total: $\dfrac{25\times100}{25 + 100} = 20$ W. So 16 and 4 ✓: ten seconds, no 230² at all.
+
+**Wrong turns**
+- "100 W is brighter, of course": true only in parallel.
+- Adding: 125 W.
+
+**A warning:** the 25 W lamp gets 184 V here, less than 230: fine. On a 400 V supply it would get 320 V and burn out. So lamps of different power in series on a higher voltage are dangerous for the small one.
 :::remember **Series: the weaker lamp is brighter. Parallel (at home): the stronger.**
 ```
 
@@ -357,6 +412,15 @@ $480\ \Omega$
 $n = 1440\div480 = 3$
 :::answer
 $\ans{n = 3}$. Sense check: three in series share 240 V, 80 V each; each then takes $(1/3)^2 = 1/9$ of 120 W $= 13.3$ W; three of them $= 40$ W ✓.
+:::more **With powers alone:** n equal heaters in series take $\dfrac1n$ of the power of one: each additional one makes the current smaller. $\dfrac{120}{n} = 40$: n = 3 ✓. No resistance needed.
+
+**Wrong turns**
+- "More heaters, more heat": true in parallel (n × 120 W), wrong in series.
+- $n = 40/120$: a third of a heater.
+
+**Why only 1/9 for each?** Each gets a third of the voltage, and power goes with the **square**: $\frac19\times120 = 13.3$ W. Three of them: 40 ✓.
+
+**Switches of a room heater:** with two equal elements one gets three steps: series (½ P), one alone (P), both parallel (2P): ratio 1 : 2 : 4. Exactly this is behind the "low, medium, high" switch, and a favourite exam question.
 :::remember **At fixed V, P ∝ 1/R.**
 ```
 
@@ -393,6 +457,15 @@ $p = 12\times3\sin^2 100t = 36\sin^2100t$ W
 $P_{avg} = 36\times\tfrac12 = 18$ W
 :::answer
 $\ans{v = 12\sin100t\ \text{V},\ p = 36\sin^2 100t\ \text{W},\ P_{avg} = 18\ \text{W}}$. The power repeats at $200$ rad/s, twice the current's 100 rad/s.
+:::more **Why twice the frequency?** $\sin^2x = \dfrac{1 - \cos2x}{2}$. In one full cycle the current has two humps: one forward, one backward. Both heat. So the power comes in 2 waves per cycle: $p = 18 - 18\cos200t$: around the average 18.
+
+**With RMS:** $I = \dfrac{3}{\sqrt2}$, so $I^2R = \dfrac92\times4 = 18$ W ✓.
+
+**Wrong turns**
+- $9\times4 = 36$ W: used the peak value as if it were DC: that is the **largest** power, not the average.
+- Average of the current is zero, so "no power": the heat does not ask for the direction.
+
+**A lamp at 50 Hz** flickers 100 times a second: too fast for the eye; but a turning fan may seem to stand still under a tube light: the stroboscopic effect.
 :::remember **Average of sin² is ½.**
 ```
 
@@ -447,6 +520,23 @@ $2\times2.25 = 4.5$ V
 $4.5\times1.5 = 6.75$ W
 :::answer
 $\ans{I = 1.5\ \text{A},\ V = 4.5\ \text{V},\ P = 6.75\ \text{W}}$. Check on the load line: $6 - 1.5 = 4.5$ ✓.
+:::more **Without the quadratic:** try values in both rules.
+
+| I | source: 6 − I | element: 2I² |
+|---|---|---|
+| 1 | 5 | 2 |
+| 2 | 4 | 8 |
+| 1.5 | **4.5** | **4.5** |
+
+With four options in an exam this is the quickest way.
+
+**Wrong turns**
+- Forgetting the inner 1 Ω: $2I^2 = 6$: 1.73 A.
+- Taking −2 A because "it also solves the equation". It would mean that the resistor pushes energy out: impossible.
+
+**Resistance at this point:** static $4.5/1.5 = 3\ \Omega$; dynamic $dV/dI = 4I = 6\ \Omega$: twice as much, as always for a square law.
+
+**Energy check:** source: $6\times1.5 = 9$ W; inside $1.5^2\times1 = 2.25$; element 6.75: sum 9 ✓.
 :::remember **Two roots? Keep the one where the passive part takes power.**
 ```
 
@@ -468,6 +558,15 @@ $I = 2$ A or $I = -12$ A
 $I = 2$ A
 :::answer
 $\ans{I = 2\ \text{A}}$. Check: $R = 12\ \Omega$, and $2\times12 = 24$ V ✓.
+:::more **Guess and check:** 24 = I × (10 + I). Try 2: $2\times12 = 24$ ✓. Finished in five seconds; always try small whole numbers before the formula.
+
+**What sort of resistor is it?** One whose resistance grows with the current: like a lamp filament, which gets hot.
+
+**Wrong turns**
+- $I = 24/10 = 2.4$ A: this treats R as fixed at 10 Ω.
+- Then "correcting" once: $24/12.4 = 1.94$, again: $24/11.94 = 2.01$ …: this comes nearer and nearer to 2. It is no mistake at all but a good method if no formula is at hand: calculate, correct, repeat (**iteration**). Load flow studies in power systems do nothing else, with thousands of unknowns.
+
+**Power:** $24\times2 = 48$ W.
 :::remember **A negative resistance: throw it away.**
 ```
 

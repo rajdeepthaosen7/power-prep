@@ -43,6 +43,17 @@ $\vec F_Q + 2\vec F + 3\vec F = 0$
 :::step Solve.
 $\vec F_Q = -5\vec F$
 :::answer $\ans{\vec F_Q = -5\vec F}$. The sizes of the charges were not needed.
+:::more **Three people on ice pulling at each other:** as a group they go nowhere. Pull in = pull out, pair by pair (Newton's third law).
+
+**Wrong turns**
+- $-\vec F$: "force in the ratio of the charge": then Q would have $\vec F$; the sum would be $6\vec F$, not zero.
+- Starting with Coulomb's law and unknown distances: impossible and not needed.
+
+**Is it always so?** Yes, for forces **between** the three, for any number of bodies: also gravity, also magnets at rest. If an outer field acts, the sum equals its push on the whole charge.
+
+**The same thought elsewhere:** currents into a node sum to zero; torques inside a machine cancel. In GATE such questions look long and are solved in one line: ask first "is there anything from outside?"
+
+**Check:** $-5 + 2 + 3 = 0$ ✓.
 :::remember **Inner forces add to zero.**
 ```
 
@@ -58,6 +69,17 @@ $F_e = F_p$
 :::step Acceleration = force ÷ mass.
 $\dfrac{a_e}{a_p} = \dfrac{m_p}{m_e} = 1836$
 :::answer $\ans{\text{The electron reaches the neutron first}}$; the proton has hardly moved.
+:::more **A feather and a stone on one rope:** the rope pulls both alike; the feather flies.
+
+**Numbers:** when they meet, the proton has moved 1/1837 of the way. With 1 m between them: about 0.5 mm: so the electron reaches the neutron (at 0.5 m) long before.
+
+**Wrong turns**
+- "The proton is heavier, so it is pulled more": that is gravity, not Coulomb. Gravity between them is $10^{39}$ times weaker.
+- "They meet in the middle": only if the masses were equal (electron and positron).
+
+**Where do they meet?** At the common centre of mass, which stays at rest: again since no outer force acts.
+
+**The same in a field:** force $qE$ is equal in size for both; the electron gets 1836 times the acceleration: that is why currents in gases and tubes are carried mostly by electrons.
 :::remember **Equal forces, but a = F/m.**
 ```
 
@@ -102,6 +124,20 @@ $9\times10^9\times10^{-6} = 9000$
 $\dfrac{9000}{11.18}(2\vec a_x - \vec a_z) = 805(2\vec a_x - \vec a_z)$
 :::answer $\ans{\vec E = 1610\,\vec a_x - 805\,\vec a_z\ \text{V/m}}$
 Check the size: $kQ/R^2 = 9000/5 = 1800$, and $805\sqrt5 = 1800$.
+:::more **One formula, all three parts at once:** no angles, no drawing.
+
+**Wrong turns**
+- $|\vec R|^2$ with the full vector $\vec R$: 1800(2, −1): 2.2 times too large. Either $\dfrac{kQ}{R^2}\times$ unit vector **or** $\dfrac{kQ}{R^3}\times\vec R$.
+- Charge minus point: field towards a positive charge.
+- y-part: both have y = 1: zero ✓.
+
+**Direction check:** the point is to the right (+x) of the charge and below it (−z): so the field goes right and down ✓.
+
+**In a dielectric with $\varepsilon_r = 5$:** divide all by 5: (322, −161).
+
+**Several charges:** calculate one vector for each and add part by part: never add sizes.
+
+**A force on −2 µC there:** $\vec F = q\vec E = (-3.2, +1.6)$ mN: against the field.
 :::remember **E = kQ·R/|R|³. The cube, as R is not yet a unit vector.**
 ```
 
@@ -121,6 +157,21 @@ $\dfrac{x + 0.5}{x} = \sqrt{2.5} = 1.581$
 :::step Solve.
 $1 + \dfrac{0.5}{x} = 1.581$, so $x = \dfrac{0.5}{0.581} = 0.86$ m
 :::answer $\ans{\text{0.86 m beyond the } +2Q \text{ charge}}$
+:::more **Look before you calculate:** draw the two arrows in each of the three regions:
+
+| region | arrows | sizes |
+|---|---|---|
+| beside −5Q | against each other | strong charge is also nearer: never equal |
+| between | same direction | no |
+| beside +2Q | against each other | possible ✓ |
+
+**Wrong turns**
+- Solving the quadratic and taking the other root $x = -0.19$: it lies between the charges, where both help each other: the squared equation does not know directions.
+- $\sqrt{2.5}$ forgotten: ratio 2.5: 0.33 m.
+
+**Check:** $\dfrac{2}{0.86^2} = 2.70$; $\dfrac{5}{1.36^2} = 2.70$ ✓.
+
+**Zero field is not zero potential:** V = 0 lies at other places: where $\dfrac{5}{r_1} = \dfrac{2}{r_2}$: for example 0.143 m from +2Q **between** them: a question that often follows.
 :::remember **Unlike: outside, beside the weaker. Like: between, nearer the weaker.**
 ```
 
@@ -140,6 +191,18 @@ $\dfrac{k\alpha Q}{1.5^2} = 0.444\,\alpha\,kQ$ upwards
 :::step The sum is zero.
 $0.716 + 0.444\alpha = 0$
 :::answer $\ans{\alpha = -1.61}$. Negative, as it must pull the test charge down.
+:::more **Half the work by looking:** the picture is the same on the left and on the right: so the field can only be up or down.
+
+**Wrong turns**
+- Taking the full field of each Q: $2\times\dfrac{1}{1.25} = 1.6$: only the upward share (0.447) counts.
+- Distance of αQ: 0.5 or 1 instead of 1.5.
+- $\alpha = +1.61$: then all three push up.
+
+**Exact:** $\alpha = -\dfrac{2\times0.5\times2.25}{1.25^{1.5}} = -\dfrac{2.25}{1.3975} = -1.61$ ✓.
+
+**Shortest form:** each charge gives $\dfrac{kq\,y}{R^3}$ upwards (y = height of the point above the charge): $2\times\dfrac{0.5}{1.25^{1.5}} + \alpha\dfrac{1.5}{1.5^3} = 0$: no angles at all.
+
+**A quick test:** at (0, 0, 0) the two Q cancel completely: there α would have to be 0.
 :::remember **Use symmetry first. Then only one direction is left.**
 ```
 
@@ -175,6 +238,19 @@ $a^2 + h^2 = 3h^2$
 :::step Solve.
 $h^2 = \dfrac{a^2}{2}$
 :::answer $\ans{h = a/\sqrt2 \approx 0.71a}$
+:::more **A walk along the axis:** in the centre all pieces pull equally in all directions: zero. A little way out they begin to push together. Very far away all is weak. So somewhere there is a top.
+
+**Wrong turns**
+- h = a: value 0.354 compared with 0.385 at the top (in units of $kQ/a^2$): near, but not the top.
+- h = 0: that is the top of the **potential**, not of the field.
+
+**The largest value:** $\dfrac{2}{3\sqrt3}\dfrac{kQ}{a^2} = 0.385\dfrac{kQ}{a^2}$.
+
+**A trick instead of the fraction rule:** make $\dfrac{h^2}{(a^2 + h^2)^3}$ largest: with $u = h^2$: $a^2 + u = 3u$ ✓ in one line.
+
+**Compare with a magnetic loop:** its field is largest **in** the centre, as there the parts along the axis add. Same ring, different answer: GATE uses both.
+
+**Near the centre** the field grows like h: a negative charge would swing to and fro.
 :::remember **Zero in the centre, top at a/√2, then like a point.**
 ```
 
@@ -240,6 +316,20 @@ along $-x$
 :::step Add.
 $180 - 56.5 = 123.5$
 :::answer $\ans{\vec E = 123.5\,\vec a_x\ \text{V/m}}$
+:::more **How do the three standard bodies thin out?** Point: 1/r², line: 1/r, sheet: not at all.
+
+**Wrong turns**
+- Adding: 236.5: directions not looked at.
+- Using 3 m for the sheet.
+- $\dfrac{\rho_s}{\varepsilon_0} = 113$: that is for a **metal** surface or between two sheets.
+
+**Beyond the sheet** (at x = 7): line: 51.4 V/m to the right, sheet 56.5 also to the right: 107.9.
+
+**Where is the field zero?** $\dfrac{360}{x} = 56.5$: x = 6.4 m: but there the sheet pushes right: no. For negative x: the line pushes left and the sheet also left. So here nowhere: with the signs one sees it before calculating.
+
+**Handy number:** $\dfrac{1}{2\varepsilon_0} = 56.5\times10^9$, $\dfrac{1}{2\pi\varepsilon_0} = 18\times10^9$.
+
+**In real life** "endless" means: the distance is small against the size.
 :::remember **Write each direction in words before you add.** The 3 m to the sheet was a trap: not needed.
 ```
 

@@ -50,6 +50,22 @@ $i = 0.04\times0.2 = 0.008$ A $= 8$ mA
 $i = 100\times3 = 300$ mA
 :::answer
 $\ans{10\ \text{V},\ 6\ \text{V},\ 8\ \text{mA},\ 300\ \text{mA}}$. Units check: kΩ × mA = V, and S × V = A.
+:::more **How to read the names:** the first pair tells **what comes out**, the last pair **what controls**: V-C-**V**-S: a voltage, controlled by a voltage. C-C-**V**-S: current controlled **voltage** source. Read it from the end: "voltage source, current controlled".
+
+**Wrong turns**
+- 2 kΩ × 3 mA = 6000: both prefixes must be used, or none: k × m = 1.
+- Reading β = 100 as 100 A.
+
+**Real things behind them**
+
+| type | example |
+|---|---|
+| VCVS | op-amp, voltage amplifier |
+| CCVS | dc generator (field current gives voltage) |
+| VCCS | MOSFET ($g_m$) |
+| CCCS | transistor (β) |
+
+**In drawings** they are diamonds, independent sources circles. When you set sources to zero (Thevenin, superposition), the circles go, the diamonds **stay**.
 :::remember **μ, β: plain numbers. r in Ω, g in S.**
 ```
 
@@ -75,6 +91,17 @@ $v_L = 10\times\dfrac{90}{10 + 90}$
 $v_L = 9$ V
 :::answer
 $\ans{v_L = 9\ \text{V}}$, an overall voltage gain of $9/0.05 = 180$. A small control voltage produced a large output, with the energy coming from the supply.
+:::more **A strong voice through a narrow door:** the amplifier makes 10 V, but a tenth stays at its own door (10 of 100 Ω).
+
+**Wrong turns**
+- 10 V: loss forgotten.
+- $10\times\dfrac{10}{100} = 1$ V: that is the part that is lost.
+
+**What makes a good voltage amplifier?** Large input resistance (it does not load the source) and small output resistance (it loses nothing at the door). An op-amp comes near to both.
+
+**Change one thing:** load 10 Ω instead of 90: 5 V: half. With 9990 Ω: 9.99 V.
+
+**Power:** out: $9^2/90 = 0.9$ W. In: nearly nothing. The energy comes from the supply, which is not drawn. That is meant when one says: an amplifier is **active**.
 :::remember **Gain first, then the loss at the output.**
 ```
 
@@ -104,6 +131,17 @@ $k = 1$
 $-k\times5 = 5 \Rightarrow k = -1$
 :::answer
 $\ans{(a)\ k = 1;\ (b)\ k = -1}$. Any other $k$ makes two parallel voltage sources disagree, and the circuit is impossible.
+:::more **Two bosses, one table:** both want to fix the same voltage. If they say the same, fine; if not, war: endless current in the ideal picture, a fire in the real one.
+
+**Wrong turns**
+- In (b) also k = 1: the sign of the drawing forgotten.
+- "Any k is allowed, as it depends on $V_s$": $V_s$ is fixed at 5 V.
+
+**What current does each give, if k = 1?** It cannot be said: any division fits: the circuit is allowed, but the answer is not unique.
+
+**Two real batteries in parallel** (12 V and 11 V): their inner resistances take up the difference: a balancing current flows: $\dfrac{1}{r_1 + r_2}$. So never put an old and a new battery side by side.
+
+**The partner rule:** current sources in **series** must be equal.
 :::remember **V sources in parallel: equal, with sign.**
 ```
 
@@ -121,6 +159,17 @@ $\beta I_s = -I_s \Rightarrow \beta = -1$
 $\beta I_s = I_s \Rightarrow \beta = +1$
 :::answer
 $\ans{(a)\ \beta = -1;\ (b)\ \beta = +1}$. Always trace the loop before comparing arrows.
+:::more **Walk round once.** Two elements in a ring, one left, one right. The current goes up on the left and must come **down** on the right. So if both arrows point up, one of them is against the walk.
+
+**Wrong turns**
+- "Both point up, so they agree: β = +1": this is the trap. Up on both sides is not the same direction in a ring: like two people in a round dance who both look north.
+- Forgetting that 2 A is fixed.
+
+**Check (a):** β = −1: the CCCS gives −2 A up = 2 A down ✓: closes the ring.
+
+**The same with voltages in parallel:** there no walk is needed: top to top.
+
+**What about the voltage across them?** Not fixed: any value is possible: put a resistor across and it decides.
 :::remember **Trace the loop first, arrows afterwards.**
 ```
 
@@ -136,6 +185,24 @@ The VCCS has no voltage of its own to argue about
 KCL gives the voltage source's current: it absorbs the difference
 :::answer
 $\ans{\text{any } g}$. A voltage source and a current source in parallel never clash. The same holds for a current source with a dependent voltage source across it.
+:::more **No quarrel:** one says "5 V", the other says "3 A": they speak about different things.
+
+**The four pairings**
+
+| | in series | in parallel |
+|---|---|---|
+| V and V | fine | must be equal |
+| I and I | must be equal | fine |
+| V and I | fine | fine |
+
+So only two boxes have a condition. Learn these two.
+
+**Wrong turns**
+- Thinking that a dependent source always gives a condition: only in the two boxes.
+
+**What does the pair look like from outside?** V beside I: only V counts (the current source is swallowed). V in series with I: only I counts. So such a pair can be simplified before anything else.
+
+**Current of the voltage source here:** with nothing else connected: exactly $gV_D$, for any g.
 :::remember **V beside I: always allowed.**
 ```
 
@@ -168,6 +235,15 @@ $p = 8\times2 = 16$ W absorbed
 $12\times2 = 24$ W delivered
 :::answer
 $\ans{i_x = 2\ \text{A}}$; $24 = 8 + 16$ ✓. Here the CCVS absorbs power, just like a $4\ \Omega$ resistor would: a CCVS controlled by its **own** current acts as a resistance $r$.
+:::more **Why like a resistor?** For the loop it does not matter **what** makes the voltage $4i$. A 4 Ω resistor also has $v = 4i$. The two cannot be told apart from outside.
+
+**Wrong turns**
+- $12 = 2i - 4i$: gives −6 A: the mark of the CCVS read wrongly. The current enters its **+**: a drop.
+- If it really were the other way round (leaving at +): the CCVS acts as **−4 Ω**: $12 = -2i$: −6 A: it drives. So the sign of the mark decides between load and source.
+
+**Change one thing:** controlled by another current (not its own): then the trick does not work: write the equation in full.
+
+**For Thevenin:** in such a circuit $R_{th}$ is found with a test source, not by "killing" the CCVS.
 :::remember **CCVS with its own current = a resistor of r ohms.**
 ```
 
@@ -187,6 +263,15 @@ $p_R = 4^2/5 = 3.2$ W absorbed
 $p = 4\times1.2 = 4.8$ W absorbed
 :::answer
 $\ans{v = 4\ \text{V}}$; source delivers $2\times4 = 8$ W $= 3.2 + 4.8$ ✓. A VCCS controlled by its **own** voltage acts as a conductance $g$, here $1/0.3 \approx 3.33\ \Omega$.
+:::more **The conductance view:** 5 Ω = 0.2 S; VCCS = 0.3 S; together 0.5 S: $v = 2/0.5 = 4$ V ✓.
+
+**Wrong turns**
+- Killing the VCCS: $2\times5 = 10$ V.
+- Arrow up instead of down: $2 + 0.3v = 0.2v$: v = −20 V: then it feeds the node: a strange result, but correct for that drawing. With 0.2 it would even have no solution.
+
+**The transistor in disguise:** a MOSFET with gate joined to drain is just this: a current $g_mv$ through its own voltage: it acts as a resistor $\dfrac{1}{g_m}$. In amplifiers this "$1/g_m$" appears again and again: at the source of a common-gate stage, in the current mirror.
+
+**Units:** $\text{A} = \text{S}\times\text{V}$ ✓.
 :::remember **VCCS with its own voltage = a conductance g.**
 ```
 
@@ -208,6 +293,15 @@ the source is delivering
 $p = 6\times2 = 12$ W
 :::answer
 $\ans{\text{delivers } 12\ \text{W}}$ (absorbed power $= -12$ W).
+:::more **Two questions, one after the other:** (1) how large? The controller says: 0.25 × 8 = 2 A. (2) giving or taking? Look only at the source itself: arrow and its own + mark.
+
+**Wrong turns**
+- $6\times8 = 48$ W: used the controlling current.
+- "Dependent sources take power, since they are not real sources": they can do both. Here it gives.
+
+**Change one thing:** if $i_x$ turns round (−8 A): the source gives −2 A upward = 2 A downward: it goes in at +: takes 12 W. So the controller decides on the direction too.
+
+**In power balance** every dependent source must be counted, with its sign. If a sum of powers does not close, look first whether you left out a diamond.
 :::remember **Out at +: gives. The controller's current is not its own.**
 ```
 

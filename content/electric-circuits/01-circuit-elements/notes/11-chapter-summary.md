@@ -94,6 +94,17 @@ $p = 6\times3 = 18$ W
 $w = \tfrac12\times4\times9 = 18$ J
 :::answer
 $\ans{6\ \text{V},\ 18\ \text{W},\ 18\ \text{J}}$. Check by area: power rises in a straight line from 0 to 18 W over 2 s, so the area is $\tfrac12\times2\times18 = 18$ J ✓.
+:::more **Everything from one line:** slope $\frac32 = 1.5$ A/s.
+
+**Wrong turns**
+- $18\times2 = 36$ J: power taken as constant.
+- Power at the end with the average current.
+
+**See the pattern:** energy = ½ × final power × time, for every straight rise from zero.
+
+**Change one thing:** the same 3 A reached in 1 s: 12 V, 36 W at the end, but still **18 J**. The stored energy does not remember how fast it was filled: it depends only on L and i. The voltage and the power do.
+
+**And if it were a capacitor?** Say 4 F, voltage from 0 to 3 V in 2 s: current 6 A, power 18 W, energy 18 J: the same numbers with v and i exchanged. Learn one of the two and you have both.
 :::remember **v = L · slope, w = ½Li².**
 ```
 
@@ -111,6 +122,15 @@ $I = 24/(3 + 3) = 4$ A
 $P = 4^2\times3 = 48$ W
 :::answer
 $\ans{4\ \text{A},\ 48\ \text{W}}$. Here $R_L = r$, so this is the maximum: $E^2/4r = 576/12 = 48$ W ✓.
+:::more **The middle of the line:** at $R_L = r$ the current is half of the short current (4 of 8) and the voltage half of the open one (12 of 24): $12\times4 = 48$ ✓: no formula needed.
+
+**Wrong turns**
+- $24\times8 = 192$ W: open voltage and short current never appear together. The true maximum is a **quarter** of it: 48.
+- $I = 24/3 = 8$: inner resistance forgotten.
+
+**Efficiency:** 50%: half of the energy stays inside. In communication one accepts this to get the most signal; in power supply never: there $R_L \gg r$.
+
+**Change one thing:** $R_L = 9\ \Omega$: 2 A, 36 W, efficiency 75%. Less power, but better used.
 :::remember **r = V_oc/I_sc. Load equal to r: most power.**
 ```
 
@@ -126,6 +146,17 @@ $v = 5\ \text{mA}\times2\ \text{k}\Omega = 10$ V
 $w = \tfrac12\times10\times10^{-6}\times100$
 :::answer
 $\ans{10\ \text{V},\ 0.5\ \text{mJ}}$. Units trick: mA × kΩ = V.
+:::more **Why does the capacitor take nothing?** Its voltage no longer changes. A flat voltage means no current: $i = C\,dv/dt = 0$.
+
+**Wrong turns**
+- Dividing the 5 mA between both.
+- Energy: $\frac12\times10\times10 = 50$: square forgotten; or µ forgotten: 500 J.
+
+**Unit trick:** µF × V² = µJ: $\frac12\times10\times100 = 500\ \mu$J = 0.5 mJ ✓.
+
+**How long is "long"?** $\tau = RC = 2000\times10^{-5} = 20$ ms: after five of them (0.1 s) it is over.
+
+**At the very first moment** it is the other way round: the empty capacitor takes all 5 mA, the resistor none. In between the current moves over from one to the other.
 :::remember **mA · kΩ = V.**
 ```
 
@@ -153,6 +184,13 @@ $V = 3 - 2 = 1$
 $V = 1^2 = 1$ ✓
 :::answer
 $\ans{I = 1\ \text{A}}$, found without solving the quadratic.
+:::more **When may one test options?** Always when the options are numbers and the test is short. Start with the easy ones (1, then 2).
+
+**What do the others give?** 0.5: source 2, element 0.25 ✗. 1.5: source 0, element 2.25 ✗. 3: source −3 ✗.
+
+**The full way:** $I^2 + 2I - 3 = 0$: $(I + 3)(I - 1) = 0$: 1 or −3. The −3 A solves the equation too: $V = 9$ both times! But the element with $V = I^2$ would then have V plus and I minus: it would give power. So a passive one: only 1 A.
+
+**Good to know:** the option 3 A is there for those who lose the sign. Options are often made from typical slips: knowing them helps you to find your own.
 :::remember **Two curves, one common point: test the options.**
 ```
 

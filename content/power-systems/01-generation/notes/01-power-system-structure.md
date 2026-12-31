@@ -73,6 +73,17 @@ The new loss.
 loss ∝ 1/V², so new loss = 4 × (220/440)² = 4 × (1/2)²
 :::answer
 New loss = 4 × 1/4 = **1 MW**.
+:::more **In amperes** (three-phase, pf 1): 262 A at 220 kV, 131 A at 440 kV. Half the current, a quarter of the heat ✓.
+
+**Wrong turns**
+- "Twice the voltage, half the loss": 2 MW: the square is forgotten.
+- "$P = V^2/R$, so the loss grows": V in this formula would be the drop **along** the line, not the voltage of the line.
+
+**In per cent:** from 4% to 1% of the power sent.
+
+**The same thing as a gift:** with the old loss of 4 MW one could now send twice the power: 200 MW. And for stability the limit $\dfrac{EV}{X}$ is even four times as high. So higher voltage helps in three ways: loss, conductor, stability.
+
+**And the price?** Towers, insulators, transformers, corona. For each distance there is a best voltage: about 1 kV per km is an old rule of thumb.
 :::remember **Loss ∝ 1/V².**
 ```
 
@@ -86,6 +97,17 @@ By how much does the loss fall?
 new loss / old loss = 1 / 1.1² = 1 / 1.21 ≈ 0.83
 :::answer
 The loss falls to about 0.83 of its old value, about **17 % less**. A small rise in voltage gives a bigger fall in loss, because of the square.
+:::more **Quick for small changes:** +1% voltage: −2% loss. +10%: about −20%, exactly −17%: for larger steps calculate exactly.
+
+**Wrong turns**
+- 21% less: $1.21$ taken as the saving. The new loss is 1/1.21.
+- 10% less.
+
+**The other direction:** voltage 10% lower: $\dfrac{1}{0.81} = 1.23$: 23% more loss. So a badly kept line voltage costs money every hour: one reason for tap changers and capacitors.
+
+**Only for loads of constant power** (motors, most electronics). A heater or an old lamp takes **more** power at higher voltage: there the current rises too.
+
+**In India** the losses in distribution are above 15% (technical and theft): raising 415 V lines to 11 kV near to the houses ("HVDS") uses exactly this square.
 :::remember **1/1.21 = 0.83: 17 % less.**
 ```
 
@@ -99,6 +121,22 @@ The conductor area needed, as a fraction of the old one.
 new area / old area = (1/2)² = 1/4
 :::answer
 **One quarter** of the old area (and of the old weight of metal).
+:::more **Step by step:** half the current: with the same wire a quarter of the loss. But the old loss is allowed: so R may be four times as large: a quarter of the area ✓.
+
+**Wrong turns**
+- Half: thinking of the current density: that would be with equal A/mm². Read what is kept the same: here the **loss**.
+- 1/16.
+
+**Both cases side by side**
+
+| kept the same | area at double V |
+|---|---|
+| loss (efficiency) | ¼ |
+| current density | ½ |
+
+**With other systems** (same highest voltage to earth): dc needs less copper than ac, as its peak is not √2 higher: a favourite table in APSC-type papers.
+
+**Weight too:** the towers get lighter, but must be higher and with longer insulators.
 :::remember **Area ∝ 1/V².**
 ```
 
@@ -161,6 +199,24 @@ The correct word.
 That is the definition of reliability, not reserve (a tool) and not quality (how clean the supply is).
 :::answer
 **Reliability.**
+:::more **Four words that are mixed up**
+
+| word | question |
+|---|---|
+| adequacy | is there enough capacity? |
+| security | does it survive a sudden fault? |
+| reliability | does it work without break over the years? |
+| quality | is voltage and frequency clean? |
+
+**Wrong turns**
+- "Reserve": a means to reach it, not the ability itself.
+- "Stability": staying in step after a disturbance.
+
+**How is it measured?** SAIFI: how often is a customer without supply per year. SAIDI: how many minutes. LOLP: probability that load cannot be met.
+
+**What makes a system reliable?** Two lines instead of one (n − 1 rule), rings, spinning reserve, interconnection with neighbours, good protection.
+
+**In questions of definition** underline the key words; they are nearly always taken word for word from a textbook.
 :::remember **Security = survives a sudden fault. Reliability = over the years.**
 ```
 
