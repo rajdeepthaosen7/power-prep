@@ -2,12 +2,9 @@
 # status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
 # key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
 - key: jmapgcl-2023-73
-  topic: pe1-transistors
+  topic: pe1-thyristor-family
   sources:
-  - code: JMAPGCL-2023
-    q: '73'
-    marks: 1
-    primary: true
+    - {code: JMAPGCL-2023, q: "73", marks: 1, primary: true}
   type: MCQ
   nature: THEORY
   difficulty: 1

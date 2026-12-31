@@ -118,27 +118,6 @@
 
     **Answer: (C).** *(Our solution; UPSC key not in the dump.)*
 
-- key: gate-2003-24
-  topic: me1-pmmc
-  sources: [{code: GATE-2003, q: "24", marks: 1}]
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    A Manganin swamp resistance is connected in series with a moving coil ammeter consisting of a milli-ammeter and a suitable shunt in order to
-  options:
-    - {label: A, md: "minimize the effect of temperature variation", correct: true}
-    - {label: B, md: "obtain large deflecting torque"}
-    - {label: C, md: "reduce the size of the meter"}
-    - {label: D, md: "minimize the effect of stray magnetic fields"}
-  solution: |
-    **Idea used:** see *PMMC instrument and rectifier-type meters → Swamping resistance: temperature compensation*.
-
-    In an ammeter the copper coil and the manganin shunt would share current differently as the coil warms up. The manganin swamp resistance in series with the coil keeps the coil branch's resistance (and so the sharing) nearly constant.
-
-    **Answer: (A).** *(Our solution; GATE 2003 key not in the dump.)*
-
 - key: gate-2012-12
   topic: me1-pmmc
   sources: [{code: GATE-2012, q: "12", marks: 1}]
@@ -1062,7 +1041,9 @@
 
 - key: gate-2019-32
   topic: me1-range-extension
-  sources: [{code: GATE-2019, q: "32", marks: 2}]
+  sources:
+    - {code: GATE-2019, q: "32", marks: 2, primary: true}
+    - {code: FOREST-2025, q: "14", marks: 1}
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

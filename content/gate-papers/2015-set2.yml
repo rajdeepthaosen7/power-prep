@@ -636,7 +636,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
-    topic: ec3-nodal
+    topic: ec6-phasors
     stem: |
       In the given network $V_1 = 100\angle0^\circ$ V, $V_2 = 100\angle-120^\circ$ V, $V_3 = 100\angle+120^\circ$ V. The phasor current $i$ (in Ampere) is
 

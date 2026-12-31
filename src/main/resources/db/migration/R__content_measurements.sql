@@ -5910,74 +5910,6 @@ Option **(C)**.
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me1-pmmc');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me1-pmmc';
-  SELECT id INTO qid FROM question WHERE content_key = 'gate-2003-24';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2003', '24')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'A Manganin swamp resistance is connected in series with a moving coil ammeter consisting of a milli-ammeter and a suitable shunt in order to', 'A Manganin swamp resistance is connected in series with a moving coil ammeter consisting of a milli-ammeter and a suitable shunt in order to
-', '**Answer: (A) minimize the effect of temperature variation.**
-
-### The idea
-The coil of the meter is of **copper**. Copper''s resistance grows by 0.4% for every degree. The shunt beside it is of **manganin**, which does not change. On a hot day the coil''s resistance rises, less current goes into the coil, and the meter reads low.
-
-Cure: put a big **manganin** resistor in series with the coil. Now copper is only a small part of that branch. If the copper changes, the branch as a whole hardly changes. The change is *swamped*, drowned.
-
-**In numbers:** coil 1 Ω alone: +10°C gives +4%. Coil 1 Ω + swamp 19 Ω: $0.04/20 = 0.2\%$.
-
-### This question
-Option **(A)**.
-
-### Why not the others
-- **(B) large torque**: the opposite. The swamp takes voltage, so for the same drop the coil gets less current.
-- **(C) size** has nothing to do with it.
-- **(D) stray fields** are kept out by an iron shield.
-
-```remember
-**Swamp = manganin (or 20 to 30 times the coil), in series with the coil, against temperature.** A voltmeter needs it less, for its big multiplier is already of manganin.
-```
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2003-24', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A Manganin swamp resistance is connected in series with a moving coil ammeter consisting of a milli-ammeter and a suitable shunt in order to'), stem_md = 'A Manganin swamp resistance is connected in series with a moving coil ammeter consisting of a milli-ammeter and a suitable shunt in order to
-', solution_md = '**Answer: (A) minimize the effect of temperature variation.**
-
-### The idea
-The coil of the meter is of **copper**. Copper''s resistance grows by 0.4% for every degree. The shunt beside it is of **manganin**, which does not change. On a hot day the coil''s resistance rises, less current goes into the coil, and the meter reads low.
-
-Cure: put a big **manganin** resistor in series with the coil. Now copper is only a small part of that branch. If the copper changes, the branch as a whole hardly changes. The change is *swamped*, drowned.
-
-**In numbers:** coil 1 Ω alone: +10°C gives +4%. Coil 1 Ω + swamp 19 Ω: $0.04/20 = 0.2\%$.
-
-### This question
-Option **(A)**.
-
-### Why not the others
-- **(B) large torque**: the opposite. The swamp takes voltage, so for the same drop the coil gets less current.
-- **(C) size** has nothing to do with it.
-- **(D) stray fields** are kept out by an iron shield.
-
-```remember
-**Swamp = manganin (or 20 to 30 times the coil), in series with the coil, against temperature.** A voltmeter needs it less, for its big multiplier is already of manganin.
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2003-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('24');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'minimize the effect of temperature variation', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'obtain large deflecting torque', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'reduce the size of the meter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'minimize the effect of stray magnetic fields', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me1-pmmc');
-  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me1-pmmc';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-12';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -8214,7 +8146,7 @@ With AC the coil''s inductance matters too. If the frequency changes, the partin
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2019', '32')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2019', '32'), ('FOREST-2025', '14')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -8291,7 +8223,8 @@ Volt → **series, large**. Ampere → **parallel, small**. Here 100 Ω per volt
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '32', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('32');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '14', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('32', '14');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '9 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '99 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -10324,84 +10257,6 @@ See the word **PMMC** → keep only the DC term. See **moving iron** → square,
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me1-pmmc');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me1-pmmc';
-  SELECT id INTO qid FROM question WHERE content_key = 'jephe-2025-13';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('JEPHE-2025', '13')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'The scale of voltmeter is uniform. Its type is', 'The scale of voltmeter is uniform. Its type is
-', '**Answer: (C) moving-coil permanent magnet.**
-
-### The idea
-A scale is **uniform** when 1, 2, 3, 4 stand at equal distances. This happens when double the current gives double the turn. So ask: *is the push proportional to $I$, or to $I^2$?*
-
-- In a **PMMC** the field comes from a **fixed magnet**. Only the coil carries the current. So the push goes as $B\times I$, simply $I$.
-- In the other types the current makes **both** the field **and** the second part. So the push goes as $I\times I = I^2$.
-
-```formula
-$$\text{PMMC: } \theta \propto I\ \ (\text{even scale})\qquad \text{Moving iron, dynamometer: } \theta \propto I^2\ \ (\text{crowded at the start})$$
-```
-
-### This question
-Uniform scale → **PMMC**. Option **(C)**.
-
-### Why not the others
-- **(A) moving iron**: $I^2$. The marks near zero are so close that one can hardly read them.
-- **(D) moving-coil dynamometer** is the trap, because it also has the words *moving-coil*. But it has no permanent magnet: as an ammeter or voltmeter it follows the square. (As a **wattmeter** its scale is even.)
-- **(B) induction type**: also a square law, and only for AC.
-
-```remember
-**P**ermanent magnet → **p**roportional → even scale. Everything that makes its own field with the measured current → square law → crowded at the start.
-```
-
-**Asked before (APSC):** JE PHE 2025 Q13 (and again as Q33 of the same paper).
-', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-13', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The scale of voltmeter is uniform. Its type is'), stem_md = 'The scale of voltmeter is uniform. Its type is
-', solution_md = '**Answer: (C) moving-coil permanent magnet.**
-
-### The idea
-A scale is **uniform** when 1, 2, 3, 4 stand at equal distances. This happens when double the current gives double the turn. So ask: *is the push proportional to $I$, or to $I^2$?*
-
-- In a **PMMC** the field comes from a **fixed magnet**. Only the coil carries the current. So the push goes as $B\times I$, simply $I$.
-- In the other types the current makes **both** the field **and** the second part. So the push goes as $I\times I = I^2$.
-
-```formula
-$$\text{PMMC: } \theta \propto I\ \ (\text{even scale})\qquad \text{Moving iron, dynamometer: } \theta \propto I^2\ \ (\text{crowded at the start})$$
-```
-
-### This question
-Uniform scale → **PMMC**. Option **(C)**.
-
-### Why not the others
-- **(A) moving iron**: $I^2$. The marks near zero are so close that one can hardly read them.
-- **(D) moving-coil dynamometer** is the trap, because it also has the words *moving-coil*. But it has no permanent magnet: as an ammeter or voltmeter it follows the square. (As a **wattmeter** its scale is even.)
-- **(B) induction type**: also a square law, and only for AC.
-
-```remember
-**P**ermanent magnet → **p**roportional → even scale. Everything that makes its own field with the measured current → square law → crowded at the start.
-```
-
-**Asked before (APSC):** JE PHE 2025 Q13 (and again as Q33 of the same paper).
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('13');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'moving iron', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'induction-type instrument', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'moving-coil permanent magnet', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'moving-coil dynamometer', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me1-pmmc');
-  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me1-range-extension';
   SELECT id INTO qid FROM question WHERE content_key = 'jephe-2025-14';
   IF qid IS NULL THEN
@@ -10479,7 +10334,7 @@ Option **(B)**.
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('JEPHE-2025', '22')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('JEPHE-2025', '22'), ('GATE-2003', '24')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -10568,7 +10423,8 @@ Swamping resistance: **manganin, in series with the coil, against temperature**.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('22');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '24', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('22', '24');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'temperature variation', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'external magnetic fields', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -11127,76 +10983,6 @@ Linear: **PMMC** (and the dynamometer **wattmeter**). Square: moving iron, dynam
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me1-pmmc');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me1-pmmc';
-  SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-39';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('UTO-2025', '39')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'The scale of a voltmeter is uniform. Its type is', 'The scale of a voltmeter is uniform. Its type is
-', '**Answer: (B) moving-coil permanent magnet.**
-
-### The idea
-Uniform scale: the needle''s angle grows evenly with the voltage. This happens only if the measured quantity enters **once**. In the PMMC the field is given by the magnet, and only the coil''s current is measured.
-
-```formula
-$$BINA = K\theta\ \Rightarrow\ \theta\propto I\propto V$$
-```
-
-### This question
-Option **(B)**.
-
-### Why not the others
-- **(A) dynamometer**: the current makes the field too. As a voltmeter $\theta\propto V^2$. The trap: *moving coil* stands there as well.
-- **(C)**, **(D)**: also the square.
-
-```remember
-**Even scale = permanent magnet.** Crowded at the start = square law. A square-law meter should be used in the upper half of the scale.
-```
-
-**Asked before (APSC):** UTO 2025 Q39. JE PHE 2025 asks it twice.
-', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-39', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The scale of a voltmeter is uniform. Its type is'), stem_md = 'The scale of a voltmeter is uniform. Its type is
-', solution_md = '**Answer: (B) moving-coil permanent magnet.**
-
-### The idea
-Uniform scale: the needle''s angle grows evenly with the voltage. This happens only if the measured quantity enters **once**. In the PMMC the field is given by the magnet, and only the coil''s current is measured.
-
-```formula
-$$BINA = K\theta\ \Rightarrow\ \theta\propto I\propto V$$
-```
-
-### This question
-Option **(B)**.
-
-### Why not the others
-- **(A) dynamometer**: the current makes the field too. As a voltmeter $\theta\propto V^2$. The trap: *moving coil* stands there as well.
-- **(C)**, **(D)**: also the square.
-
-```remember
-**Even scale = permanent magnet.** Crowded at the start = square law. A square-law meter should be used in the upper half of the scale.
-```
-
-**Asked before (APSC):** UTO 2025 Q39. JE PHE 2025 asks it twice.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '39', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('39');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'moving-coil dynamometer', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'moving-coil permanent magnet', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'induction', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'moving-iron', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me1-pmmc');
-  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me1-moving-iron';
   SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-66';
   IF qid IS NULL THEN
@@ -11268,109 +11054,6 @@ $C\approx0.41\dfrac{L}{R^2}$ is the compensating capacitor. For still higher fre
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me1-moving-iron');
-  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me1-range-extension';
-  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-14';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '14')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'A moving-coil instrument having a resistance of 10 Ω, gives a full-scale deflection when the current is 10 mA. What should be the value of the series...', 'A moving-coil instrument having a resistance of 10 Ω, gives a full-scale deflection when the current is 10 mA. What should be the value of the series resistance, so that it can be used as a voltmeter for measuring potential difference up to 100 V?
-', '**Answer: (D) 9990 Ω.**
-
-### The idea
-The moving coil is a delicate thing. It goes to full scale at only 10 mA. How big a voltage can it bear alone? $0.01\times10 = 0.1$ V. We want to measure 100 V. So we put a big resistor in **series**. It is a bodyguard that takes the rest of the voltage on itself. It is called a **multiplier**.
-
-![At full scale the same 10 mA goes through both. The coil takes 0.1 V, the multiplier takes 99.9 V](fig:sol-forest-2025-14)
-
-```formula
-At full scale the current is $I_m$ through the whole path:
-$$V = I_m(R_m + R_s) \quad\Rightarrow\quad R_s = \frac{V}{I_m} - R_m$$
-```
-
-### This question, step by step
-1. Total resistance needed: $\dfrac{100}{0.01} = 10\,000\ \Omega$.
-2. The coil already gives 10 Ω.
-3. $R_s = 10\,000 - 10 = 9990\ \Omega$. Option **(D)**.
-
-### Why not the others
-- **(C) 990 Ω** is a slip of the decimal point: it gives a total of 1000 Ω, a voltmeter for 10 V only.
-- **(B) 99 Ω** gives a range of about 1 V.
-- **(A) 9 Ω** gives not even 0.2 V.
-
-**A check with the multiplying factor:** $m = \dfrac{100}{0.1} = 1000$, and $R_s = (m-1)R_m = 999\times10 = 9990\ \Omega$ ✓
-
-```remember
-**Voltmeter: big resistance in series**, $R_s = (m-1)R_m$. **Ammeter: small resistance in parallel** (shunt), $R_{sh} = \dfrac{R_m}{m-1}$. Find the total first, then take away the meter''s own resistance.
-```
-
-**Asked before (APSC):** Forest 2025 Q14.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-14', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A moving-coil instrument having a resistance of 10 Ω, gives a full-scale deflection when the current is 10 mA. What should be the value of the series...'), stem_md = 'A moving-coil instrument having a resistance of 10 Ω, gives a full-scale deflection when the current is 10 mA. What should be the value of the series resistance, so that it can be used as a voltmeter for measuring potential difference up to 100 V?
-', solution_md = '**Answer: (D) 9990 Ω.**
-
-### The idea
-The moving coil is a delicate thing. It goes to full scale at only 10 mA. How big a voltage can it bear alone? $0.01\times10 = 0.1$ V. We want to measure 100 V. So we put a big resistor in **series**. It is a bodyguard that takes the rest of the voltage on itself. It is called a **multiplier**.
-
-![At full scale the same 10 mA goes through both. The coil takes 0.1 V, the multiplier takes 99.9 V](fig:sol-forest-2025-14)
-
-```formula
-At full scale the current is $I_m$ through the whole path:
-$$V = I_m(R_m + R_s) \quad\Rightarrow\quad R_s = \frac{V}{I_m} - R_m$$
-```
-
-### This question, step by step
-1. Total resistance needed: $\dfrac{100}{0.01} = 10\,000\ \Omega$.
-2. The coil already gives 10 Ω.
-3. $R_s = 10\,000 - 10 = 9990\ \Omega$. Option **(D)**.
-
-### Why not the others
-- **(C) 990 Ω** is a slip of the decimal point: it gives a total of 1000 Ω, a voltmeter for 10 V only.
-- **(B) 99 Ω** gives a range of about 1 V.
-- **(A) 9 Ω** gives not even 0.2 V.
-
-**A check with the multiplying factor:** $m = \dfrac{100}{0.1} = 1000$, and $R_s = (m-1)R_m = 999\times10 = 9990\ \Omega$ ✓
-
-```remember
-**Voltmeter: big resistance in series**, $R_s = (m-1)R_m$. **Ammeter: small resistance in parallel** (shunt), $R_{sh} = \dfrac{R_m}{m-1}$. Find the total first, then take away the meter''s own resistance.
-```
-
-**Asked before (APSC):** Forest 2025 Q14.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('14');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '9 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '99 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '990 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '9990 Ω', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-14', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 140">
-<circle cx="30.0" cy="60.0" r="3.5" fill="currentColor"/>
-<polyline points="30.0,60.0 75.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<circle cx="100.0" cy="60.0" r="25.0" stroke="#2f6bff" stroke-width="2.2" fill="#2f6bff" fill-opacity="0.12"/>
-<text x="100.0" y="60.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">10 Ω</text>
-<polyline points="125.0,60.0 190.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="190.0,60.0 201.7,66.0 213.3,54.0 225.0,66.0 236.7,54.0 248.3,66.0 260.0,54.0 271.7,66.0 283.3,54.0 295.0,66.0 306.7,54.0 318.3,66.0 330.0,60.0" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/>
-<text x="260.0" y="38.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">9990 Ω</text>
-<polyline points="330.0,60.0 400.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<circle cx="400.0" cy="60.0" r="3.5" fill="currentColor"/>
-<line x1="135.0" y1="42.0" x2="169.0" y2="42.0" stroke="#1f9d55" stroke-width="2.4"/><polygon points="178.0,42.0 169.0,46.0 169.0,38.0" fill="#1f9d55"/>
-<text x="156.0" y="28.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">10 mA</text>
-<text x="100.0" y="104.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">0.1 V</text>
-<text x="260.0" y="104.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">99.9 V</text>
-<text x="215.0" y="128.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">together 100 V</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me1-range-extension');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me1-range-extension';
   SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-15';
@@ -23007,7 +22690,7 @@ Centre: equal, output **zero** (null). To one side: output grows evenly, and its
 -- mock tests
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('me-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 122, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'measurement-basics'), 'PYQ', 'All Chapter 1 exam questions (GATE EE 1994-2025, ESE 2017-2026, APSC 2023), asked the APSC way (NAT as single-answer MCQ).', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'me-ch1-mock-pyq');
-INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'me-ch1-mock-pyq'), v.pos, qq.id, NULL FROM (VALUES (1, 'ese-2020-37'), (2, 'ese-2025-37'), (3, 'ese-2025-39'), (4, 'gate-1995-1-18'), (5, 'aegcl-2023-55'), (6, 'gate-2001-2-18'), (7, 'gate-2009-2'), (8, 'gate-2011-43'), (9, 'gate-2014-s2-q47'), (10, 'gate-2015-s1-q15'), (11, 'gate-2015-s2-q17'), (12, 'gate-2017_1-23'), (13, 'gate-2017_2-8'), (14, 'gate-2022-18'), (15, 'gate-2025-31'), (16, 'ese-2019-46'), (17, 'ese-2021-13'), (18, 'ese-2022-25'), (19, 'ese-2022-35'), (20, 'gate-1994-1-14'), (21, 'gate-2004-79'), (22, 'aegcl-2023-57'), (23, 'ese-2025-40'), (24, 'ese-2019-38'), (25, 'ese-2019-39'), (26, 'gate-2003-24'), (27, 'gate-2012-12'), (28, 'gate-2013-14'), (29, 'gate-2009-49'), (30, 'ese-2022-29'), (31, 'ese-2024-78'), (32, 'apdcl-2023-97'), (33, 'ese-2017-72'), (34, 'ese-2017-73'), (35, 'ese-2019-41'), (36, 'ese-2021-16'), (37, 'ese-2024-79'), (38, 'ese-2026-118'), (39, 'gate-2014-s2-q19'), (40, 'gate-2014-s3-q47'), (41, 'gate2016-s1-q53'), (42, 'gate-2003-81'), (43, 'gate-2004-81'), (44, 'apdcl-2023-99'), (45, 'ese-2020-40'), (46, 'ese-2022-34'), (47, 'ese-2026-119'), (48, 'gate-2014-s1-q48'), (49, 'gate-2015-s2-q15'), (50, 'gate-1999-2-21'), (51, 'gate-2010-9'), (52, 'gate-2005-65'), (53, 'gate-2012-45'), (54, 'gate-2014-s2-q48'), (55, 'gate-2015-s1-q16'), (56, 'gate-2018-27'), (57, 'gate-2019-32'), (58, 'gate-2001-2-17'), (59, 'gate-2004-26'), (60, 'gate-1998-1-18'), (61, 'gate-1998-1-19'), (62, 'gate-1999-2-23'), (63, 'gate-1995-2-17'), (64, 'ese-2021-14'), (65, 'ese-2021-19'), (66, 'ese-2021-22')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
+INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'me-ch1-mock-pyq'), v.pos, qq.id, NULL FROM (VALUES (1, 'ese-2020-37'), (2, 'ese-2025-37'), (3, 'ese-2025-39'), (4, 'gate-1995-1-18'), (5, 'aegcl-2023-55'), (6, 'gate-2001-2-18'), (7, 'gate-2009-2'), (8, 'gate-2011-43'), (9, 'gate-2014-s2-q47'), (10, 'gate-2015-s1-q15'), (11, 'gate-2015-s2-q17'), (12, 'gate-2017_1-23'), (13, 'gate-2017_2-8'), (14, 'gate-2022-18'), (15, 'gate-2025-31'), (16, 'ese-2019-46'), (17, 'ese-2021-13'), (18, 'ese-2022-25'), (19, 'ese-2022-35'), (20, 'gate-1994-1-14'), (21, 'gate-2004-79'), (22, 'aegcl-2023-57'), (23, 'ese-2025-40'), (24, 'ese-2019-38'), (25, 'ese-2019-39'), (26, 'jephe-2025-22'), (27, 'gate-2012-12'), (28, 'gate-2013-14'), (29, 'gate-2009-49'), (30, 'ese-2022-29'), (31, 'ese-2024-78'), (32, 'apdcl-2023-97'), (33, 'ese-2017-72'), (34, 'ese-2017-73'), (35, 'ese-2019-41'), (36, 'ese-2021-16'), (37, 'ese-2024-79'), (38, 'ese-2026-118'), (39, 'gate-2014-s2-q19'), (40, 'gate-2014-s3-q47'), (41, 'gate2016-s1-q53'), (42, 'gate-2003-81'), (43, 'gate-2004-81'), (44, 'apdcl-2023-99'), (45, 'ese-2020-40'), (46, 'ese-2022-34'), (47, 'ese-2026-119'), (48, 'gate-2014-s1-q48'), (49, 'gate-2015-s2-q15'), (50, 'gate-1999-2-21'), (51, 'gate-2010-9'), (52, 'gate-2005-65'), (53, 'gate-2012-45'), (54, 'gate-2014-s2-q48'), (55, 'gate-2015-s1-q16'), (56, 'gate-2018-27'), (57, 'gate-2019-32'), (58, 'gate-2001-2-17'), (59, 'gate-2004-26'), (60, 'gate-1998-1-18'), (61, 'gate-1998-1-19'), (62, 'gate-1999-2-23'), (63, 'gate-1995-2-17'), (64, 'ese-2021-14'), (65, 'ese-2021-19'), (66, 'ese-2021-22')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('me-ch1-mock-fresh', 'Chapter 1 mock: fresh questions', 'CHAPTER', 47, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'measurement-basics'), 'FRESH', 'New APSC-style questions (one-line facts and hand-worked numericals, many from other APSC papers), at least one for every concept of the chapter.', 2) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'me-ch1-mock-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'me-ch1-mock-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'me1-p-001'), (2, 'me1-p-002'), (3, 'me1-p-003'), (4, 'me1-p-004'), (5, 'me1-p-005'), (6, 'me1-p-006'), (7, 'me1-p-007'), (8, 'me1-p-008'), (9, 'me1-p-009'), (10, 'me1-p-010'), (11, 'me1-p-011'), (12, 'me1-p-012'), (13, 'me1-p-013'), (14, 'me1-p-014'), (15, 'me1-p-015'), (16, 'me1-p-016'), (17, 'me1-p-017'), (18, 'me1-p-018'), (19, 'me1-p-019'), (20, 'me1-p-020'), (21, 'me1-p-021'), (22, 'me1-p-022'), (23, 'me1-p-023'), (24, 'me1-p-024'), (25, 'me1-p-025'), (26, 'me1-p-026'), (27, 'me1-p-027'), (28, 'me1-p-028'), (29, 'me1-p-029'), (30, 'me1-p-030'), (31, 'me1-p-031'), (32, 'me1-p-032'), (33, 'me1-p-033'), (34, 'me1-p-034'), (35, 'me1-p-035'), (36, 'me1-p-036'), (37, 'me1-p-037'), (38, 'me1-p-038'), (39, 'me1-p-039'), (40, 'me1-p-040'), (41, 'me1-p-041'), (42, 'me1-p-042'), (43, 'me1-p-043'), (44, 'me1-p-044'), (45, 'me1-p-045'), (46, 'me1-p-046'), (47, 'me1-p-047'), (48, 'me1-p-048'), (49, 'me1-p-049'), (50, 'me1-p-050')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;

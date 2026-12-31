@@ -4,10 +4,8 @@
 - key: jmapgcl-2023-85
   topic: pe3-three-phase
   sources:
-  - code: JMAPGCL-2023
-    q: '85'
-    marks: 1
-    primary: true
+    - {code: JMAPGCL-2023, q: "85", marks: 1, primary: true}
+    - {code: AEPHE-2024, q: "33", marks: 1}
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

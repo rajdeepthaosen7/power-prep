@@ -20,3 +20,5 @@ $i = \dfrac11\displaystyle\int_0^t12t^2\,dt = \frac{12t^3}{3} = 4t^3$ A. Option 
 ```remember
 Inductor: $i$ = **integral** of $v$. Capacitor: $i$ = **derivative** of $v$ (times C). With each integration the power of $t$ goes up by one.
 ```
+
+**Asked before (APSC):** UTO 2025 Q21, the same question. The paper printed option (D) as $4t^2$, a misprint for $4t^3$; the official key is (D).

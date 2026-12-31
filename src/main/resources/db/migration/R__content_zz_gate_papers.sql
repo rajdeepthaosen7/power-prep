@@ -4625,97 +4625,6 @@ Collector at full supply = transistor is **off** (no current). Collector near 0 
 </svg>
 ', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate1994-q1.19';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-1994', '1.19')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'pe1-transistors' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q1.19: unknown topic pe1-transistors'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q1.19: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'A switched mode power supply operating at 20 kHz to 100 kHz range uses as the main switching element', 'A switched mode power supply operating at 20 kHz to 100 kHz range uses as the main switching element
-', '**Answer: (B) MOSFET.**
-
-### The idea
-A switch-mode power supply opens and closes its switch 20 000 to 100 000 times in a second. At 100 kHz a whole cycle lasts only 10 microseconds. A switch for this must be able to
-1. go **on and off** very fast, and
-2. be switched **off** by its gate, not only on.
-
-![How fast the switches are used in practice](fig:sol-gate1994-q1-19)
-
-### This question
-The **MOSFET** switches in some tens of **nano**seconds, and the gate commands both on and off. Option **(B)**.
-
-Why is it so fast? In it only one kind of carriers moves. In a BJT or a thyristor charge is stored in the silicon and must first be cleared away. That takes time (*storage time*).
-
-### Why not the others
-- **(A) thyristor** is the main trap: the best known switch of power electronics. But it needs 10 to 100 μs only to recover, and the gate cannot switch it off.
-- **(C) triac**: two thyristors back to back. Good for 50 Hz: light dimmer, fan regulator.
-- **(D) UJT**: is no power switch at all. It gives firing pulses to a thyristor.
-
-### Why does one want such a high frequency?
-The higher the frequency, the **smaller** the transformer and the filter. That is why your phone charger today weighs 50 grams, and the old one was as heavy as a brick.
-
-```remember
-Fast and small: **MOSFET**. Fast and large: IGBT. Huge power, 50 Hz: thyristor. SMPS → MOSFET.
-```
-', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q1.19', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A switched mode power supply operating at 20 kHz to 100 kHz range uses as the main switching element'), stem_md = 'A switched mode power supply operating at 20 kHz to 100 kHz range uses as the main switching element
-', solution_md = '**Answer: (B) MOSFET.**
-
-### The idea
-A switch-mode power supply opens and closes its switch 20 000 to 100 000 times in a second. At 100 kHz a whole cycle lasts only 10 microseconds. A switch for this must be able to
-1. go **on and off** very fast, and
-2. be switched **off** by its gate, not only on.
-
-![How fast the switches are used in practice](fig:sol-gate1994-q1-19)
-
-### This question
-The **MOSFET** switches in some tens of **nano**seconds, and the gate commands both on and off. Option **(B)**.
-
-Why is it so fast? In it only one kind of carriers moves. In a BJT or a thyristor charge is stored in the silicon and must first be cleared away. That takes time (*storage time*).
-
-### Why not the others
-- **(A) thyristor** is the main trap: the best known switch of power electronics. But it needs 10 to 100 μs only to recover, and the gate cannot switch it off.
-- **(C) triac**: two thyristors back to back. Good for 50 Hz: light dimmer, fan regulator.
-- **(D) UJT**: is no power switch at all. It gives firing pulses to a thyristor.
-
-### Why does one want such a high frequency?
-The higher the frequency, the **smaller** the transformer and the filter. That is why your phone charger today weighs 50 grams, and the old one was as heavy as a brick.
-
-```remember
-Fast and small: **MOSFET**. Fast and large: IGBT. Huge power, 50 Hz: thyristor. SMPS → MOSFET.
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q1.19', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '1.19', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Thyristor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'MOSFET', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Triac', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'UJT', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate1994-q1-19', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 150">
-<text x="120.0" y="25.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">thyristor</text>
-<rect x="130" y="14" width="35" height="22" rx="2" fill="#e5484d" fill-opacity="0.35" stroke="#e5484d" stroke-width="1.8"/>
-<text x="173.0" y="25.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">below 1 kHz</text>
-<text x="120.0" y="59.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#d9822b" font-weight="bold">BJT</text>
-<rect x="130" y="48" width="80" height="22" rx="2" fill="#d9822b" fill-opacity="0.35" stroke="#d9822b" stroke-width="1.8"/>
-<text x="218.0" y="59.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b">about 10 kHz</text>
-<text x="120.0" y="93.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">IGBT</text>
-<rect x="130" y="82" width="110" height="22" rx="2" fill="#2f6bff" fill-opacity="0.35" stroke="#2f6bff" stroke-width="1.8"/>
-<text x="248.0" y="93.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">about 20 kHz</text>
-<text x="120.0" y="127.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">MOSFET</text>
-<rect x="130" y="116" width="185" height="22" rx="2" fill="#1f9d55" fill-opacity="0.35" stroke="#1f9d55" stroke-width="1.8"/>
-<text x="323.0" y="127.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">100 kHz, more</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate1994-q3.2';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -12611,7 +12520,7 @@ Own current makes both sides → **square law**, crowded scale at the start. Ind
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-1996', '1.43')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-1996', '1.43'), ('JEPHE-2025', '13'), ('UTO-2025', '39')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'me1-pmmc' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1996-q1.43: unknown topic me1-pmmc'; END IF;
@@ -12620,54 +12529,64 @@ Own current makes both sides → **square law**, crowded scale at the start. Ind
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The scale of a voltmeter is uniform. Its type is', 'The scale of a voltmeter is uniform. Its type is
-', '**Answer: (C) moving coil permanent magnet.**
+', '**Answer: (C) moving-coil permanent magnet.**
 
 ### The idea
-On an even scale the marks for 10, 20, 30 V stand at equal distances. So the needle''s turn must grow exactly in step with the voltage. This needs a push that goes with $I$, not with $I^2$. Only a **fixed magnet** gives that: the field is always there, and the current comes in only once.
+A scale is **uniform** when 1, 2, 3, 4 stand at equal distances. This happens when double the current gives double the turn. So ask: *is the push proportional to $I$, or to $I^2$?*
+
+- In a **PMMC** the field comes from a **fixed magnet**. Only the coil carries the current. So the push goes as $B\times I$, simply $I$.
+- In the other types the current makes **both** the field **and** the second part. So the push goes as $I\times I = I^2$.
 
 ```formula
-PMMC: $\;\theta\propto I$ (even). Others: $\;\theta\propto I^2$ (marks crowded near zero).
+$$\text{PMMC: } \theta \propto I\ \ (\text{even scale})\qquad \text{Moving iron, dynamometer: } \theta \propto I^2\ \ (\text{crowded at the start})$$
 ```
 
 ### This question
-Option **(C)**.
+Uniform scale → **PMMC**. Option **(C)**.
 
 ### Why not the others
-- **(A) moving iron** and **(B) induction**: the current makes both sides of the push, so the square.
-- **(D) moving coil dynamometer** is the trap because of the words *moving coil*. Its field comes from another coil with the same current: the square again.
+- **(A) moving iron**: $I^2$. The marks near zero are so close that one can hardly read them.
+- **(D) moving-coil dynamometer** is the trap, because it also has the words *moving-coil*. But it has no permanent magnet: as an ammeter or voltmeter it follows the square. (As a **wattmeter** its scale is even.)
+- **(B) induction type**: also a square law, and only for AC.
 
 ```remember
-**Permanent magnet = even scale.** A dynamometer is even only as a wattmeter.
+**P**ermanent magnet → **p**roportional → even scale. Everything that makes its own field with the measured current → square law → crowded at the start.
 ```
 
-**Asked before (APSC):** JE PHE 2025 Q13 and Q33 ask the same.
+**Asked before (APSC):** JE PHE 2025 Q13 (and again as Q33 of the same paper).
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q1.43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The scale of a voltmeter is uniform. Its type is'), stem_md = 'The scale of a voltmeter is uniform. Its type is
-', solution_md = '**Answer: (C) moving coil permanent magnet.**
+', solution_md = '**Answer: (C) moving-coil permanent magnet.**
 
 ### The idea
-On an even scale the marks for 10, 20, 30 V stand at equal distances. So the needle''s turn must grow exactly in step with the voltage. This needs a push that goes with $I$, not with $I^2$. Only a **fixed magnet** gives that: the field is always there, and the current comes in only once.
+A scale is **uniform** when 1, 2, 3, 4 stand at equal distances. This happens when double the current gives double the turn. So ask: *is the push proportional to $I$, or to $I^2$?*
+
+- In a **PMMC** the field comes from a **fixed magnet**. Only the coil carries the current. So the push goes as $B\times I$, simply $I$.
+- In the other types the current makes **both** the field **and** the second part. So the push goes as $I\times I = I^2$.
 
 ```formula
-PMMC: $\;\theta\propto I$ (even). Others: $\;\theta\propto I^2$ (marks crowded near zero).
+$$\text{PMMC: } \theta \propto I\ \ (\text{even scale})\qquad \text{Moving iron, dynamometer: } \theta \propto I^2\ \ (\text{crowded at the start})$$
 ```
 
 ### This question
-Option **(C)**.
+Uniform scale → **PMMC**. Option **(C)**.
 
 ### Why not the others
-- **(A) moving iron** and **(B) induction**: the current makes both sides of the push, so the square.
-- **(D) moving coil dynamometer** is the trap because of the words *moving coil*. Its field comes from another coil with the same current: the square again.
+- **(A) moving iron**: $I^2$. The marks near zero are so close that one can hardly read them.
+- **(D) moving-coil dynamometer** is the trap, because it also has the words *moving-coil*. But it has no permanent magnet: as an ammeter or voltmeter it follows the square. (As a **wattmeter** its scale is even.)
+- **(B) induction type**: also a square law, and only for AC.
 
 ```remember
-**Permanent magnet = even scale.** A dynamometer is even only as a wattmeter.
+**P**ermanent magnet → **p**roportional → even scale. Everything that makes its own field with the measured current → square law → crowded at the start.
 ```
 
-**Asked before (APSC):** JE PHE 2025 Q13 and Q33 ask the same.
+**Asked before (APSC):** JE PHE 2025 Q13 (and again as Q33 of the same paper).
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q1.43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.43', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '13', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '39', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'moving iron', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'induction', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -47887,8 +47806,8 @@ Unity power factor: $Q_C = S\sin\phi$. Learn the pair 0.8 and 0.6: if one is the
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2006', '35')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'sg1-average-rms' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2006-q35: unknown topic sg1-average-rms'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'me3-energy-meter' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2006-q35: unknown topic me3-energy-meter'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2006-q35: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -82175,8 +82094,8 @@ Size: same power on both sides, so half the voltage means double the current. An
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S2-Q54')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec3-nodal' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2015-s2-q54: unknown topic ec3-nodal'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec6-phasors' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2015-s2-q54: unknown topic ec6-phasors'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2015-s2-q54: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -99233,8 +99152,8 @@ Before the fault a current flowed. The voltage behind the subtransient reactance
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2020', '52')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'me1-errors' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2020-q52: unknown topic me1-errors'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ad5-diode-circuits' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2020-q52: unknown topic ad5-diode-circuits'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2020-q52: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,

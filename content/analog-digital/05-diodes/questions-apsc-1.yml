@@ -190,3 +190,22 @@
     **Idea:** a clipper cuts off the part of a waveform beyond a level. A half-wave rectifier passes one half-cycle and removes the other: it clips at zero **(B)**.
 
     **Trap:** a full-wave circuit flips the negative half rather than removing it, and a smoothing capacitor turns the output into near-DC.
+
+- key: jmapgcl-2023-q88
+  topic: ad5-diode-circuits
+  sources: [{code: JMAPGCL-2023, q: "88", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The current in reverse bias in a p-n junction diode may be
+  options:
+    - {label: A, md: 'between 2 A and 5 A'}
+    - {label: B, md: 'few micro or nano amperes', correct: true}
+    - {label: C, md: 'few milliamperes'}
+    - {label: D, md: 'between 0.2 A and 2 A'}
+  solution: |
+    **Idea:** in reverse bias only the few minority carriers cross the junction, so only a tiny leakage current flows.
+
+    It is some nanoamperes in silicon and some microamperes in germanium **(B)**.

@@ -21822,12 +21822,12 @@ Write the rule for $v$ and the rule for $i$ of the whole pair, then see which el
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec1-kinds-of-elements');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec1-resistor';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec1-power-energy';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2009-10';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2009', '10'), ('AEGCL-2023', '81')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2009', '10'), ('AEGCL-2023', '81'), ('FOREST-2025', '3')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -21891,7 +21891,8 @@ $n$ equal lamps in series: $\dfrac{P}{n}$ together, $\dfrac{P}{n^2}$ each.
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '81', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('10', '81');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '3', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('10', '81', '3');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'not possible', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -21899,14 +21900,14 @@ $n$ equal lamps in series: $\dfrac{P}{n}$ together, $\dfrac{P}{n^2}$ each.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec1-resistor');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec1-power-energy');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec1-resistor';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec1-power-energy';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2001-bulbs';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2001', '1.2'), ('AEPHE-2024', '7')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2001', '1.2'), ('AEPHE-2024', '7'), ('JMAPGCL-2023', '15')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -21968,9 +21969,10 @@ Series: same $I$, $P = I^2R$, and $R\propto\dfrac{1}{P_{rated}}$
 **Asked before (APSC):** AE PHE 2024 Q7.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'TWO_SOURCES', content_key = 'gate-2001-bulbs', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '1.2', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '1.2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '7', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.2', '7');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '15', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.2', '7', '15');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'the bulbs together consume 100 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the bulbs together consume 50 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -21978,7 +21980,7 @@ Series: same $I$, $P = I^2R$, and $R\propto\dfrac{1}{P_{rated}}$
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the 40 W bulb glows brighter', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec1-resistor');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec1-power-energy');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec1-resistor';
   SELECT id INTO qid FROM question WHERE content_key = 'ese-2021-8';
@@ -24088,7 +24090,7 @@ A coil collects voltage as a tank collects water. While the 10 V are there, the 
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2000', '1.2')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2000', '1.2'), ('UTO-2025', '21')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -24117,6 +24119,8 @@ $i = \dfrac11\displaystyle\int_0^t12t^2\,dt = \frac{12t^3}{3} = 4t^3$ A. Option 
 ```remember
 Inductor: $i$ = **integral** of $v$. Capacitor: $i$ = **derivative** of $v$ (times C). With each integration the power of $t$ goes up by one.
 ```
+
+**Asked before (APSC):** UTO 2025 Q21, the same question. The paper printed option (D) as $4t^2$, a misprint for $4t^3$; the official key is (D).
 ', 'READY', 'MCQ', NULL, NULL, 1, 'TWO_SOURCES', 'gate-2000-inductor-current', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A voltage waveform $v(t) = 12t^2$ is applied across a 1 H inductor for $t \ge 0$, with initial current through it being zero. The current through the...'), stem_md = 'A voltage waveform $v(t) = 12t^2$ is applied across a 1 H inductor for $t \ge 0$, with initial current through it being zero. The current through the inductor for $t \ge 0$ is given by
@@ -24142,10 +24146,13 @@ $i = \dfrac11\displaystyle\int_0^t12t^2\,dt = \frac{12t^3}{3} = 4t^3$ A. Option 
 ```remember
 Inductor: $i$ = **integral** of $v$. Capacitor: $i$ = **derivative** of $v$ (times C). With each integration the power of $t$ goes up by one.
 ```
+
+**Asked before (APSC):** UTO 2025 Q21, the same question. The paper printed option (D) as $4t^2$, a misprint for $4t^3$; the official key is (D).
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'TWO_SOURCES', content_key = 'gate-2000-inductor-current', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '1.2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.2');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '21', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.2', '21');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$12t$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$24t$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -27065,72 +27072,6 @@ Two charges below: one from the volt, one from the ampere. With ampere as base u
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec1-resistor');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec1-power-energy';
-  SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-15';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '15')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'Two lamps of wattage 40 W, 60 W are connected in series with voltage of 230 V. Which out of the two lamps will glow brighter?', 'Two lamps of wattage 40 W, 60 W are connected in series with voltage of 230 V. Which out of the two lamps will glow brighter?
-', '**Answer: (A) 40 W.**
-
-### The idea
-In series the **current** is the same for both. Then the bigger resistance gets more power ($I^2R$). Which lamp has the bigger resistance? The one with fewer watts, for $R = \dfrac{V^2}{P}$.
-
-### This question, step by step
-1. $\dfrac{R_{40}}{R_{60}} = \dfrac{60}{40} = 1.5$
-2. So the 40 W lamp gets 1.5 times the power of the other: 14.4 W against 9.6 W. Option **(A)**.
-
-### Why not the others
-- **(B) 60 W** is right in **parallel**. The trap.
-- **(D) both dimly** is true in a way: both are far below their rating. But the question asks *which is brighter*.
-- **(C)** no.
-
-```remember
-**Series: small watt wins. Parallel: big watt wins.** Together in series: $\dfrac{40\times60}{100} = 24$ W.
-```
-
-**Asked before (APSC):** JM APGCL 2023 Q15. AE PHE 2024 Q7 asks the same.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-15', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two lamps of wattage 40 W, 60 W are connected in series with voltage of 230 V. Which out of the two lamps will glow brighter?'), stem_md = 'Two lamps of wattage 40 W, 60 W are connected in series with voltage of 230 V. Which out of the two lamps will glow brighter?
-', solution_md = '**Answer: (A) 40 W.**
-
-### The idea
-In series the **current** is the same for both. Then the bigger resistance gets more power ($I^2R$). Which lamp has the bigger resistance? The one with fewer watts, for $R = \dfrac{V^2}{P}$.
-
-### This question, step by step
-1. $\dfrac{R_{40}}{R_{60}} = \dfrac{60}{40} = 1.5$
-2. So the 40 W lamp gets 1.5 times the power of the other: 14.4 W against 9.6 W. Option **(A)**.
-
-### Why not the others
-- **(B) 60 W** is right in **parallel**. The trap.
-- **(D) both dimly** is true in a way: both are far below their rating. But the question asks *which is brighter*.
-- **(C)** no.
-
-```remember
-**Series: small watt wins. Parallel: big watt wins.** Together in series: $\dfrac{40\times60}{100} = 24$ W.
-```
-
-**Asked before (APSC):** JM APGCL 2023 Q15. AE PHE 2024 Q7 asks the same.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('15');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '40 W', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '60 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Both brightly', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Both dimly', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec1-power-energy');
-  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec1-charge-current-voltage';
   SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-16';
   IF qid IS NULL THEN
@@ -28006,7 +27947,7 @@ Option **(B)**.
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('JEPHE-2025', '49')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('JEPHE-2025', '49'), ('FOREST-2025', '1')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -28055,7 +27996,8 @@ Test yourself with the load: voltage source: $V$ stays, so nothing may drop **in
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '49', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('49');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '1', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('49', '1');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'zero', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'infinite', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -28457,90 +28399,6 @@ $$V = \frac QC\quad\Rightarrow\quad V_1:V_2:V_3 = \frac{1}{60}:\frac{1}{20}:\fra
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec1-capacitor');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec1-inductor';
-  SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-21';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('UTO-2025', '21')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'A voltage waveform $v(t) = 12t^2$ V is applied across a 1 H inductor for $t \ge 0$ with initial current through it being zero. The current through the...', 'A voltage waveform $v(t) = 12t^2$ V is applied across a 1 H inductor for $t \ge 0$ with initial current through it being zero. The current through the inductor for $t \ge 0$ is given by
-', '**Answer: (D) $4t^2$ (a misprint for $4t^3$).**
-
-### The idea
-For an inductor the voltage tells how fast the current grows. To get the current itself, add up: integrate.
-
-```formula
-$$i = \frac1L\int_0^tv\,dt$$
-```
-
-### This question, step by step
-$i = \displaystyle\int_0^t12t^2\,dt = 4t^3$ A.
-
-```watchout
-The paper prints option (D) as $4t^2$. It is a misprint of $4t^3$: in GATE 2000 the same question has $4t^3$. The key gives (D), so mark (D).
-```
-
-### Why not the others
-- **(B) $24t$** is the derivative. That is the way for a capacitor. The trap.
-- **(C) $12t^3$** forgets to divide by 3.
-- **(A)** only lowers the power.
-
-If an option looks nearly right, find what the setter meant: the 4 stands only in (D).
-
-```remember
-**Coil: current = integral of voltage ÷ L.** Check backwards: slope of $4t^3$ is $12t^2$ ✓
-```
-
-**Asked before (APSC):** UTO 2025 Q21.
-', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-21', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A voltage waveform $v(t) = 12t^2$ V is applied across a 1 H inductor for $t \ge 0$ with initial current through it being zero. The current through the...'), stem_md = 'A voltage waveform $v(t) = 12t^2$ V is applied across a 1 H inductor for $t \ge 0$ with initial current through it being zero. The current through the inductor for $t \ge 0$ is given by
-', solution_md = '**Answer: (D) $4t^2$ (a misprint for $4t^3$).**
-
-### The idea
-For an inductor the voltage tells how fast the current grows. To get the current itself, add up: integrate.
-
-```formula
-$$i = \frac1L\int_0^tv\,dt$$
-```
-
-### This question, step by step
-$i = \displaystyle\int_0^t12t^2\,dt = 4t^3$ A.
-
-```watchout
-The paper prints option (D) as $4t^2$. It is a misprint of $4t^3$: in GATE 2000 the same question has $4t^3$. The key gives (D), so mark (D).
-```
-
-### Why not the others
-- **(B) $24t$** is the derivative. That is the way for a capacitor. The trap.
-- **(C) $12t^3$** forgets to divide by 3.
-- **(A)** only lowers the power.
-
-If an option looks nearly right, find what the setter meant: the 4 stands only in (D).
-
-```remember
-**Coil: current = integral of voltage ÷ L.** Check backwards: slope of $4t^3$ is $12t^2$ ✓
-```
-
-**Asked before (APSC):** UTO 2025 Q21.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('21');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$12t$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$24t$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$12t^3$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$4t^2$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec1-inductor');
-  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec1-capacitor';
   SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-90';
   IF qid IS NULL THEN
@@ -28746,142 +28604,6 @@ Why is one resistor as small as a rice grain and another as big as a pencil? Bot
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec1-resistor');
-  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec1-independent-sources';
-  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-1';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '1')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'An ideal current source has source resistance.', 'An ideal current source has ____ source resistance.
-', '**Answer: (C) infinite.**
-
-### The idea
-The inner resistance of a current source lies **beside** it, in parallel. The current has two ways: to the load, or back through this inner resistance. *Ideal* means: nothing is lost on the way back. So the inner way must be closed completely: resistance infinite.
-
-### This question
-Option **(C)**.
-
-### Why not the others
-- **(A) zero** is the ideal **voltage** source, whose resistance lies in series. The great trap. With zero in parallel all the current would run back at home.
-- **(B) small** would be a bad current source.
-
-```remember
-**Voltage source: 0, in series. Current source: ∞, in parallel.** To switch off: voltage → short, current → open. That is just the same pair again.
-```
-
-**Asked before (APSC):** Forest 2025 Q1. JE PHE 2025 Q49 is the same.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-1', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'An ideal current source has source resistance.'), stem_md = 'An ideal current source has ____ source resistance.
-', solution_md = '**Answer: (C) infinite.**
-
-### The idea
-The inner resistance of a current source lies **beside** it, in parallel. The current has two ways: to the load, or back through this inner resistance. *Ideal* means: nothing is lost on the way back. So the inner way must be closed completely: resistance infinite.
-
-### This question
-Option **(C)**.
-
-### Why not the others
-- **(A) zero** is the ideal **voltage** source, whose resistance lies in series. The great trap. With zero in parallel all the current would run back at home.
-- **(B) small** would be a bad current source.
-
-```remember
-**Voltage source: 0, in series. Current source: ∞, in parallel.** To switch off: voltage → short, current → open. That is just the same pair again.
-```
-
-**Asked before (APSC):** Forest 2025 Q1. JE PHE 2025 Q49 is the same.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'zero', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'small', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'infinite', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec1-independent-sources');
-  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec1-power-energy';
-  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-3';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '3')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'How many 200 W, 230 V incandescent lamps connected in series would consume the same total power as a single 100 W, 230 V incandescent lamp?', 'How many 200 W, 230 V incandescent lamps connected in series would consume the same total power as a single 100 W, 230 V incandescent lamp?
-', '**Answer: (A) 2.**
-
-### The idea
-Equal lamps in series share the voltage. All together take $\dfrac Pn$: two take half, three a third.
-
-```formula
-$$P_{total} = \frac{V^2}{nR} = \frac{P}{n}$$
-```
-
-### This question, step by step
-$\dfrac{200}{n} = 100\Rightarrow n = 2$. Option **(A)**.
-
-**By resistance:** 200 W lamp: $\dfrac{230^2}{200} = 264.5\ \Omega$. 100 W lamp: 529 Ω $= 2\times264.5$ ✓
-
-### Why not the others
-- **(C) 4** squares the ratio. True for the power of **one** lamp in the row, not for all together. The trap.
-- **(B) 3** gives 67 W.
-
-```remember
-Series: total $\frac Pn$, each $\frac{P}{n^2}$. Parallel: total $nP$. The voltage 220 or 230 does not matter.
-```
-
-**Asked before (APSC):** Forest 2025 Q3. AEGCL 2023 Q81 and GATE 2009 ask the same.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-3', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'How many 200 W, 230 V incandescent lamps connected in series would consume the same total power as a single 100 W, 230 V incandescent lamp?'), stem_md = 'How many 200 W, 230 V incandescent lamps connected in series would consume the same total power as a single 100 W, 230 V incandescent lamp?
-', solution_md = '**Answer: (A) 2.**
-
-### The idea
-Equal lamps in series share the voltage. All together take $\dfrac Pn$: two take half, three a third.
-
-```formula
-$$P_{total} = \frac{V^2}{nR} = \frac{P}{n}$$
-```
-
-### This question, step by step
-$\dfrac{200}{n} = 100\Rightarrow n = 2$. Option **(A)**.
-
-**By resistance:** 200 W lamp: $\dfrac{230^2}{200} = 264.5\ \Omega$. 100 W lamp: 529 Ω $= 2\times264.5$ ✓
-
-### Why not the others
-- **(C) 4** squares the ratio. True for the power of **one** lamp in the row, not for all together. The trap.
-- **(B) 3** gives 67 W.
-
-```remember
-Series: total $\frac Pn$, each $\frac{P}{n^2}$. Parallel: total $nP$. The voltage 220 or 230 does not matter.
-```
-
-**Asked before (APSC):** Forest 2025 Q3. AEGCL 2023 Q81 and GATE 2009 ask the same.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('3');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '2', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec1-power-energy');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec1-charge-current-voltage';
   SELECT id INTO qid FROM question WHERE content_key = 'ec1-p-001';
@@ -44032,6 +43754,90 @@ Option **(B)**.
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec6-phasors');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec6-phasors';
+  SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-q12';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '12')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Form factor × Peak factor = ?', 'Form factor × Peak factor = ?
+', '**Answer: (D) maximum value ÷ average value.**
+
+### The idea
+A wave has three sizes: its top (**maximum**), its heating value (**RMS**) and its plain mean (**average**, taken over half a cycle for a sine). Two factors compare them, one step at a time:
+
+```formula
+$$\text{Form factor} = \frac{\text{RMS}}{\text{Average}},\qquad \text{Peak factor} = \frac{\text{Maximum}}{\text{RMS}}$$
+```
+
+Think of a staircase: the form factor climbs from the average up to the RMS, the peak factor from the RMS up to the top. Both together climb from the average to the top.
+
+### This question, step by step
+1. Write the product: $\dfrac{\text{RMS}}{\text{Average}} \times \dfrac{\text{Maximum}}{\text{RMS}}$
+2. RMS stands once above and once below. It cancels.
+3. Left: $\dfrac{\text{Maximum}}{\text{Average}}$. Option **(D)**.
+
+**Check with a sine:** $1.11 \times 1.414 = 1.57$, and $\dfrac{V_m}{2V_m/\pi} = \dfrac{\pi}{2} = 1.57$ ✓
+
+### Why not the others
+- **(A)** is the peak factor alone.
+- **(B)** is the form factor alone.
+- **(C)** is the answer upside down: 0.637 for a sine. A quick look settles it, because both factors are 1 or more, so the product cannot be less than 1.
+
+```remember
+**Form** = RMS / average (sine 1.11). **Peak** = maximum / RMS (sine 1.414). Product = maximum / average (sine 1.57).
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q12.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-q12', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Form factor × Peak factor = ?'), stem_md = 'Form factor × Peak factor = ?
+', solution_md = '**Answer: (D) maximum value ÷ average value.**
+
+### The idea
+A wave has three sizes: its top (**maximum**), its heating value (**RMS**) and its plain mean (**average**, taken over half a cycle for a sine). Two factors compare them, one step at a time:
+
+```formula
+$$\text{Form factor} = \frac{\text{RMS}}{\text{Average}},\qquad \text{Peak factor} = \frac{\text{Maximum}}{\text{RMS}}$$
+```
+
+Think of a staircase: the form factor climbs from the average up to the RMS, the peak factor from the RMS up to the top. Both together climb from the average to the top.
+
+### This question, step by step
+1. Write the product: $\dfrac{\text{RMS}}{\text{Average}} \times \dfrac{\text{Maximum}}{\text{RMS}}$
+2. RMS stands once above and once below. It cancels.
+3. Left: $\dfrac{\text{Maximum}}{\text{Average}}$. Option **(D)**.
+
+**Check with a sine:** $1.11 \times 1.414 = 1.57$, and $\dfrac{V_m}{2V_m/\pi} = \dfrac{\pi}{2} = 1.57$ ✓
+
+### Why not the others
+- **(A)** is the peak factor alone.
+- **(B)** is the form factor alone.
+- **(C)** is the answer upside down: 0.637 for a sine. A quick look settles it, because both factors are 1 or more, so the product cannot be less than 1.
+
+```remember
+**Form** = RMS / average (sine 1.11). **Peak** = maximum / RMS (sine 1.414). Product = maximum / average (sine 1.57).
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q12.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-q12', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('12');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{\text{Maximum value}}{\text{RMS value}}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{\text{RMS value}}{\text{Average value}}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{\text{Average value}}{\text{Maximum value}}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{\text{Maximum value}}{\text{Average value}}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec6-phasors');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec6-phasors';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2011-15';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -44463,74 +44269,6 @@ Active and reactive power stand at a right angle to each other, like 6 steps eas
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '4 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '5 A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '7 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec6-power');
-  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec6-power';
-  SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-11';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '12')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'For a sinusoidal waveform, the ratio of average (over a half cycle) to r.m.s. value is', 'For a sinusoidal waveform, the ratio of average (over a half cycle) to r.m.s. value is
-', '**Answer: (A) $\dfrac{2\sqrt2}{\pi}$.**
-
-### The idea
-Take a sine with the peak 1. Average over half a cycle $\dfrac2\pi = 0.637$. R.m.s. $\dfrac{1}{\sqrt2} = 0.707$. Divide the first by the second.
-
-### This question
-$\dfrac{0.637}{0.707} = 0.9 = \dfrac{2\sqrt2}{\pi}$. Option **(A)**.
-
-### Why not the others
-- **(B) $\dfrac{\pi}{2\sqrt2} = 1.11$**: r.m.s. over average, the **form factor**. The great trap.
-- **(C) $\dfrac2\pi$**: average over **peak**.
-- **(D) $\dfrac{1}{\sqrt2}$**: r.m.s. over **peak**.
-
-So each wrong option is a true ratio of something else.
-
-```remember
-**Average ÷ r.m.s. = 0.9, below 1. R.m.s. ÷ average = 1.11, above 1.** Know which is larger, and the choice is made. Over a **full** cycle the average would be 0.
-```
-
-**Asked before (APSC):** JM APGCL 2023 Q12, and nearly the same Q9 of the same paper.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-11', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For a sinusoidal waveform, the ratio of average (over a half cycle) to r.m.s. value is'), stem_md = 'For a sinusoidal waveform, the ratio of average (over a half cycle) to r.m.s. value is
-', solution_md = '**Answer: (A) $\dfrac{2\sqrt2}{\pi}$.**
-
-### The idea
-Take a sine with the peak 1. Average over half a cycle $\dfrac2\pi = 0.637$. R.m.s. $\dfrac{1}{\sqrt2} = 0.707$. Divide the first by the second.
-
-### This question
-$\dfrac{0.637}{0.707} = 0.9 = \dfrac{2\sqrt2}{\pi}$. Option **(A)**.
-
-### Why not the others
-- **(B) $\dfrac{\pi}{2\sqrt2} = 1.11$**: r.m.s. over average, the **form factor**. The great trap.
-- **(C) $\dfrac2\pi$**: average over **peak**.
-- **(D) $\dfrac{1}{\sqrt2}$**: r.m.s. over **peak**.
-
-So each wrong option is a true ratio of something else.
-
-```remember
-**Average ÷ r.m.s. = 0.9, below 1. R.m.s. ÷ average = 1.11, above 1.** Know which is larger, and the choice is made. Over a **full** cycle the average would be 0.
-```
-
-**Asked before (APSC):** JM APGCL 2023 Q12, and nearly the same Q9 of the same paper.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('12');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{2\sqrt2}{\pi}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{\pi}{2\sqrt2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{2}{\pi}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{1}{\sqrt2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec6-power');

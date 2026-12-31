@@ -189,34 +189,3 @@
     **Trap:** $(600 + 800)/200 = 7$ A adds P and Q directly.
 
     **Also remember:** power triangle: $P = S\cos\phi$, $Q = S\sin\phi$.
-- key: jmapgcl-2023-11
-  topic: ec6-power
-  sources:
-  - code: JMAPGCL-2023
-    q: '12'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    For a sinusoidal waveform, the ratio of average (over a half cycle) to r.m.s. value is
-  options:
-  - label: A
-    md: $\dfrac{2\sqrt2}{\pi}$
-    correct: true
-  - label: B
-    md: $\dfrac{\pi}{2\sqrt2}$
-  - label: C
-    md: $\dfrac{2}{\pi}$
-  - label: D
-    md: $\dfrac{1}{\sqrt2}$
-  solution: |
-    **Idea:** $V_{avg} = \dfrac{2V_m}{\pi}$, $V_{rms} = \dfrac{V_m}{\sqrt2}$.
-
-    **Steps:** $\dfrac{2V_m/\pi}{V_m/\sqrt2} = $ **$\dfrac{2\sqrt2}{\pi} = 0.9$**.
-
-    **Trap:** (B) is the form factor (rms/average = 1.11).
-
-    **Also remember:** crest (peak) factor $= \sqrt2 = 1.414$.

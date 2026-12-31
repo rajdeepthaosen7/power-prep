@@ -637,6 +637,7 @@ questions:
       **Answer: (A).**
   - n: "1.43"
     marks: 1
+    also: [{code: JEPHE-2025, q: "13", marks: 1}, {code: UTO-2025, q: "39", marks: 1}]
     type: MCQ
     difficulty: 1
     topic: me1-pmmc

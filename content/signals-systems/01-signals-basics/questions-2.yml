@@ -38,7 +38,10 @@
 
 - key: apgcl-2023-6
   topic: sg1-average-rms
-  sources: [{code: APGCL-2023, q: "6", primary: true}, {code: GATE-1999, q: "1.10", marks: 1, primary: false}]
+  sources:
+    - {code: APGCL-2023, q: "6", primary: true}
+    - {code: GATE-1999, q: "1.10", marks: 1}
+    - {code: AEPHE-2024, q: "76", marks: 1}
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

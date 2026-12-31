@@ -85,7 +85,9 @@
 
 - key: gate-2002-2-19
   topic: ct1-transfer-function
-  sources: [{code: GATE-2002, q: "2.19", marks: 2}]
+  sources:
+    - {code: GATE-2002, q: "2.19", marks: 2, primary: true}
+    - {code: EIPED-2024, q: "51", marks: 1}
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

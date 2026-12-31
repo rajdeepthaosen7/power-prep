@@ -16349,62 +16349,81 @@ Impulse response → $G(s)$ directly. **Step response → multiply by $s$.** Ram
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2002', '2.19')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2002', '2.19'), ('EIPED-2024', '51')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The transfer function of the system described by $\dfrac{d^2y}{dt^2} + \dfrac{dy}{dt} = \dfrac{du}{dt} + 2u$ with $u$ as input and $y$ as output is', 'The transfer function of the system described by $\dfrac{d^2y}{dt^2} + \dfrac{dy}{dt} = \dfrac{du}{dt} + 2u$ with $u$ as input and $y$ as output is
-', '**Answer: (A) $\dfrac{(s + 2)}{(s^2 + s)}$.**
+', '**Answer: (A) $\dfrac{s + 2}{s^2 + s}$.**
 
 ### The idea
-With nothing stored at the start, each $\dfrac{d}{dt}$ becomes an $s$. Then the equation is plain algebra, and the transfer function is output over input.
+The Laplace transform changes calculus into school algebra. If nothing was stored at the start, then
+
+$$\frac{d}{dt} \to s,\qquad \frac{d^2}{dt^2} \to s^2$$
+
+So read the equation aloud and write $s$ wherever you say *derivative*. The transfer function is **output ÷ input**, here $\dfrac{Y}{U}$.
 
 ### This question, step by step
-1. Left: $(s^2+s)Y$. Right: $(s+2)U$.
-2. $\dfrac{Y}{U} = \dfrac{s+2}{s^2+s}$. Option **(A)**.
+1. Left side: $\dfrac{d^2y}{dt^2} + \dfrac{dy}{dt} \to (s^2 + s)\,Y$
+2. Right side: $\dfrac{du}{dt} + 2u \to (s + 2)\,U$
+3. $\dfrac{Y}{U} = \dfrac{s+2}{s^2+s}$. Option **(A)**.
 
-Short way: numbers beside the **output** go below, numbers beside the **input** go on top.
+### The shortest way
+The numbers beside **$y$** go **below**, the numbers beside **$u$** go **on top**. All the options have $s^2 + s$ below. So you need only the top: $1\cdot s + 2$.
 
 ### Why not the others
-- **(B)** writes $s+1$: it takes the $2u$ for $u$.
-- **(C)** forgets $\dfrac{du}{dt}$.
-- **(D)** multiplies $s$ and 2, where they are added.
+- **(B)** $s + 1$: the 2 is forgotten.
+- **(C)** $2$ leaves out the term $\dfrac{du}{dt}$.
+- **(D)** $2s$ multiplies the two in place of adding.
+
+### What this system does
+$s^2 + s = s(s+1)$: there is a pole at $s = 0$, an **integrator**. If you give a steady input, the output goes on climbing.
 
 ```remember
-$\dfrac{d}{dt}\to s$, $\dfrac{d^2}{dt^2}\to s^2$, zero initial conditions. **Output side below, input side above.**
+**Output''s side below, input''s side above.** Each derivative is one $s$. A transfer function is defined with **zero initial conditions**.
 ```
 
-**Asked before (APSC):** EI / PED 2024 Q51, the same question.
+**Asked before (APSC):** EI / PED 2024 Q51.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2002-2-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The transfer function of the system described by $\dfrac{d^2y}{dt^2} + \dfrac{dy}{dt} = \dfrac{du}{dt} + 2u$ with $u$ as input and $y$ as output is'), stem_md = 'The transfer function of the system described by $\dfrac{d^2y}{dt^2} + \dfrac{dy}{dt} = \dfrac{du}{dt} + 2u$ with $u$ as input and $y$ as output is
-', solution_md = '**Answer: (A) $\dfrac{(s + 2)}{(s^2 + s)}$.**
+', solution_md = '**Answer: (A) $\dfrac{s + 2}{s^2 + s}$.**
 
 ### The idea
-With nothing stored at the start, each $\dfrac{d}{dt}$ becomes an $s$. Then the equation is plain algebra, and the transfer function is output over input.
+The Laplace transform changes calculus into school algebra. If nothing was stored at the start, then
+
+$$\frac{d}{dt} \to s,\qquad \frac{d^2}{dt^2} \to s^2$$
+
+So read the equation aloud and write $s$ wherever you say *derivative*. The transfer function is **output ÷ input**, here $\dfrac{Y}{U}$.
 
 ### This question, step by step
-1. Left: $(s^2+s)Y$. Right: $(s+2)U$.
-2. $\dfrac{Y}{U} = \dfrac{s+2}{s^2+s}$. Option **(A)**.
+1. Left side: $\dfrac{d^2y}{dt^2} + \dfrac{dy}{dt} \to (s^2 + s)\,Y$
+2. Right side: $\dfrac{du}{dt} + 2u \to (s + 2)\,U$
+3. $\dfrac{Y}{U} = \dfrac{s+2}{s^2+s}$. Option **(A)**.
 
-Short way: numbers beside the **output** go below, numbers beside the **input** go on top.
+### The shortest way
+The numbers beside **$y$** go **below**, the numbers beside **$u$** go **on top**. All the options have $s^2 + s$ below. So you need only the top: $1\cdot s + 2$.
 
 ### Why not the others
-- **(B)** writes $s+1$: it takes the $2u$ for $u$.
-- **(C)** forgets $\dfrac{du}{dt}$.
-- **(D)** multiplies $s$ and 2, where they are added.
+- **(B)** $s + 1$: the 2 is forgotten.
+- **(C)** $2$ leaves out the term $\dfrac{du}{dt}$.
+- **(D)** $2s$ multiplies the two in place of adding.
+
+### What this system does
+$s^2 + s = s(s+1)$: there is a pole at $s = 0$, an **integrator**. If you give a steady input, the output goes on climbing.
 
 ```remember
-$\dfrac{d}{dt}\to s$, $\dfrac{d^2}{dt^2}\to s^2$, zero initial conditions. **Output side below, input side above.**
+**Output''s side below, input''s side above.** Each derivative is one $s$. A transfer function is defined with **zero initial conditions**.
 ```
 
-**Asked before (APSC):** EI / PED 2024 Q51, the same question.
+**Asked before (APSC):** EI / PED 2024 Q51.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2002-2-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '2.19', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('2.19');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '51', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('2.19', '51');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{(s + 2)}{(s^2 + s)}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{(s + 1)}{(s^2 + s)}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -17940,7 +17959,7 @@ Series (1), parallel (3), inner loops (2), move (4): option **(B)**.
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-1993', '6.6')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-1993', '6.6'), ('FOREST-2025', '63'), ('AEPHE-2024', '36')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -17991,7 +18010,9 @@ Block diagram and signal flow graph do the same work. In the graph there is no s
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1992-6-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1993'), '6.6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('6.6');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '63', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '36', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('6.6', '63', '36');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'stability of a system', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'transfer function of a system', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -19016,92 +19037,6 @@ Tank 1 (A, to ground), pipe (B, in the line), tank 2 (C, to ground), outlet (D).
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct1-analogous-systems');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct1-signal-flow-graphs';
-  SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-36';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '36')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'Signal flow graph is used to obtain', 'Signal flow graph is used to obtain
-', '**Answer: (D) the transfer function of a system.**
-
-### The idea
-First engineers drew a system as **blocks**, and made it small step by step: join these two, move that point. In a big system with many loops this takes a page, and one slip spoils all.
-
-So **S. J. Mason** gave a shorter picture, the **signal flow graph**. Only points and arrows. A point is a signal, an arrow is a gain. And he gave **one formula** that reads the answer straight from the picture, with no redrawing.
-
-```formula
-$$\frac{C}{R} = \frac{\sum P_k\,\Delta_k}{\Delta},\qquad \Delta = 1 - (\text{sum of loop gains}) + (\text{products of two loops that do not touch}) - \dots$$
-$P_k$ = gain of the forward path number $k$. $\Delta_k$ = $\Delta$ with the loops that touch this path taken out.
-```
-
-The left side is output ÷ input. This is just what we call the **transfer function**.
-
-### This question
-Signal flow graph → Mason''s formula → **transfer function**. Option **(D)**.
-
-**A small test:** one path $G$, one loop $-GH$: $\dfrac{G}{1-(-GH)} = \dfrac{G}{1+GH}$, the well-known closed loop ✓
-
-### Why not the others
-- **(A) stability** is the trap. $\Delta = 0$ is in fact the characteristic equation, so the graph helps on the way. But to judge stability you still need another tool: **Routh**, root locus, Bode or Nyquist.
-- **(B) controllability** comes from the rank of the matrix $[B\;\;AB\;\;A^2B\dots]$, in state space.
-- **(C)** falls with both of them.
-
-```remember
-Block diagram and signal flow graph: two pictures, one aim, the **transfer function**. Routh, Nyquist, Bode, root locus → stability. Kalman''s rank test → controllability.
-```
-
-**Asked before (APSC):** AE PHE 2024 Q36.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-36', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Signal flow graph is used to obtain'), stem_md = 'Signal flow graph is used to obtain
-', solution_md = '**Answer: (D) the transfer function of a system.**
-
-### The idea
-First engineers drew a system as **blocks**, and made it small step by step: join these two, move that point. In a big system with many loops this takes a page, and one slip spoils all.
-
-So **S. J. Mason** gave a shorter picture, the **signal flow graph**. Only points and arrows. A point is a signal, an arrow is a gain. And he gave **one formula** that reads the answer straight from the picture, with no redrawing.
-
-```formula
-$$\frac{C}{R} = \frac{\sum P_k\,\Delta_k}{\Delta},\qquad \Delta = 1 - (\text{sum of loop gains}) + (\text{products of two loops that do not touch}) - \dots$$
-$P_k$ = gain of the forward path number $k$. $\Delta_k$ = $\Delta$ with the loops that touch this path taken out.
-```
-
-The left side is output ÷ input. This is just what we call the **transfer function**.
-
-### This question
-Signal flow graph → Mason''s formula → **transfer function**. Option **(D)**.
-
-**A small test:** one path $G$, one loop $-GH$: $\dfrac{G}{1-(-GH)} = \dfrac{G}{1+GH}$, the well-known closed loop ✓
-
-### Why not the others
-- **(A) stability** is the trap. $\Delta = 0$ is in fact the characteristic equation, so the graph helps on the way. But to judge stability you still need another tool: **Routh**, root locus, Bode or Nyquist.
-- **(B) controllability** comes from the rank of the matrix $[B\;\;AB\;\;A^2B\dots]$, in state space.
-- **(C)** falls with both of them.
-
-```remember
-Block diagram and signal flow graph: two pictures, one aim, the **transfer function**. Routh, Nyquist, Bode, root locus → stability. Kalman''s rank test → controllability.
-```
-
-**Asked before (APSC):** AE PHE 2024 Q36.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '36', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('36');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'the stability of a system', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the controllability of a system', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'both stability and controllability of a system', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the transfer function of a system', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct1-signal-flow-graphs');
-  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct1-signal-flow-graphs';
   SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-40';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -19333,76 +19268,6 @@ Negative feedback loops make **plus** signs below the line. First find the loops
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct1-signal-flow-graphs');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct1-signal-flow-graphs';
-  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-63';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '63')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'Signal-flow graph is used to obtain the', 'Signal-flow graph is used to obtain the
-', '**Answer: (B) transfer function of a system.**
-
-### The idea
-The graph shows how the signals run: points and arrows with gains. With **Mason''s gain formula** you read from it, in one step, how much of the input arrives at the output. Output ÷ input = transfer function.
-
-```formula
-$$T = \frac{\sum P_k\Delta_k}{\Delta}$$
-```
-
-### This question
-Option **(B)**.
-
-### Why not the others
-- **(A) stability** comes later, by Routh or Nyquist, from the transfer function. The trap: $\Delta = 0$ is indeed the characteristic equation.
-- **(C)**, **(D)**: Kalman''s tests with $A$, $B$, $C$.
-
-```remember
-**Graph + Mason = transfer function.** Same job as block diagram reduction, but without redrawing.
-```
-
-**Asked before (APSC):** Forest 2025 Q63. GATE 1993 has the same question.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-63', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Signal-flow graph is used to obtain the'), stem_md = 'Signal-flow graph is used to obtain the
-', solution_md = '**Answer: (B) transfer function of a system.**
-
-### The idea
-The graph shows how the signals run: points and arrows with gains. With **Mason''s gain formula** you read from it, in one step, how much of the input arrives at the output. Output ÷ input = transfer function.
-
-```formula
-$$T = \frac{\sum P_k\Delta_k}{\Delta}$$
-```
-
-### This question
-Option **(B)**.
-
-### Why not the others
-- **(A) stability** comes later, by Routh or Nyquist, from the transfer function. The trap: $\Delta = 0$ is indeed the characteristic equation.
-- **(C)**, **(D)**: Kalman''s tests with $A$, $B$, $C$.
-
-```remember
-**Graph + Mason = transfer function.** Same job as block diagram reduction, but without redrawing.
-```
-
-**Asked before (APSC):** Forest 2025 Q63. GATE 1993 has the same question.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '63', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('63');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'stability of a system', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'transfer function of a system', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'controllability of a system', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'observability of a system', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct1-signal-flow-graphs');
-  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct1-transfer-function';
   SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-69';
   IF qid IS NULL THEN
@@ -19491,94 +19356,6 @@ Why the bottom and not the top? The bottom, set to zero, is the characteristic e
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct1-transfer-function');
-  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct1-transfer-function';
-  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-51';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '51')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'The transfer function of the system described by $\dfrac{d^2y}{dt^2} + \dfrac{dy}{dt} = \dfrac{du}{dt} + 2u$, with $u$ as input and $y$ as output is', 'The transfer function of the system described by $\dfrac{d^2y}{dt^2} + \dfrac{dy}{dt} = \dfrac{du}{dt} + 2u$, with $u$ as input and $y$ as output is
-', '**Answer: (A) $\dfrac{s + 2}{s^2 + s}$.**
-
-### The idea
-The Laplace transform changes calculus into school algebra. If nothing was stored at the start, then
-
-$$\frac{d}{dt} \to s,\qquad \frac{d^2}{dt^2} \to s^2$$
-
-So read the equation aloud and write $s$ wherever you say *derivative*. The transfer function is **output ÷ input**, here $\dfrac{Y}{U}$.
-
-### This question, step by step
-1. Left side: $\dfrac{d^2y}{dt^2} + \dfrac{dy}{dt} \to (s^2 + s)\,Y$
-2. Right side: $\dfrac{du}{dt} + 2u \to (s + 2)\,U$
-3. $\dfrac{Y}{U} = \dfrac{s+2}{s^2+s}$. Option **(A)**.
-
-### The shortest way
-The numbers beside **$y$** go **below**, the numbers beside **$u$** go **on top**. All the options have $s^2 + s$ below. So you need only the top: $1\cdot s + 2$.
-
-### Why not the others
-- **(B)** $s + 1$: the 2 is forgotten.
-- **(C)** $2$ leaves out the term $\dfrac{du}{dt}$.
-- **(D)** $2s$ multiplies the two in place of adding.
-
-### What this system does
-$s^2 + s = s(s+1)$: there is a pole at $s = 0$, an **integrator**. If you give a steady input, the output goes on climbing.
-
-```remember
-**Output''s side below, input''s side above.** Each derivative is one $s$. A transfer function is defined with **zero initial conditions**.
-```
-
-**Asked before (APSC):** EI / PED 2024 Q51.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-51', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The transfer function of the system described by $\dfrac{d^2y}{dt^2} + \dfrac{dy}{dt} = \dfrac{du}{dt} + 2u$, with $u$ as input and $y$ as output is'), stem_md = 'The transfer function of the system described by $\dfrac{d^2y}{dt^2} + \dfrac{dy}{dt} = \dfrac{du}{dt} + 2u$, with $u$ as input and $y$ as output is
-', solution_md = '**Answer: (A) $\dfrac{s + 2}{s^2 + s}$.**
-
-### The idea
-The Laplace transform changes calculus into school algebra. If nothing was stored at the start, then
-
-$$\frac{d}{dt} \to s,\qquad \frac{d^2}{dt^2} \to s^2$$
-
-So read the equation aloud and write $s$ wherever you say *derivative*. The transfer function is **output ÷ input**, here $\dfrac{Y}{U}$.
-
-### This question, step by step
-1. Left side: $\dfrac{d^2y}{dt^2} + \dfrac{dy}{dt} \to (s^2 + s)\,Y$
-2. Right side: $\dfrac{du}{dt} + 2u \to (s + 2)\,U$
-3. $\dfrac{Y}{U} = \dfrac{s+2}{s^2+s}$. Option **(A)**.
-
-### The shortest way
-The numbers beside **$y$** go **below**, the numbers beside **$u$** go **on top**. All the options have $s^2 + s$ below. So you need only the top: $1\cdot s + 2$.
-
-### Why not the others
-- **(B)** $s + 1$: the 2 is forgotten.
-- **(C)** $2$ leaves out the term $\dfrac{du}{dt}$.
-- **(D)** $2s$ multiplies the two in place of adding.
-
-### What this system does
-$s^2 + s = s(s+1)$: there is a pole at $s = 0$, an **integrator**. If you give a steady input, the output goes on climbing.
-
-```remember
-**Output''s side below, input''s side above.** Each derivative is one $s$. A transfer function is defined with **zero initial conditions**.
-```
-
-**Asked before (APSC):** EI / PED 2024 Q51.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '51', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('51');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{s + 2}{s^2 + s}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{s + 1}{s^2 + s}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{2}{s^2 + s}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{2s}{s^2 + s}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct1-transfer-function');

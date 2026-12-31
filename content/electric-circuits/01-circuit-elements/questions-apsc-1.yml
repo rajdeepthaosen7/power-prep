@@ -91,37 +91,6 @@
     3. $R = \dfrac{V}{I} = \dfrac{ML^2T^{-2}}{Q} \times \dfrac{T}{Q} = \dfrac{ML^2}{Q^2T}$ **(A)**.
 
     **Note:** the paper prints the powers as subscripts ($L_2$, $Q_2$); they are squares.
-- key: jmapgcl-2023-15
-  topic: ec1-power-energy
-  sources:
-  - code: JMAPGCL-2023
-    q: '15'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: NUMERICAL
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    Two lamps of wattage 40 W, 60 W are connected in series with voltage of 230 V. Which out of the two lamps will glow brighter?
-  options:
-  - label: A
-    md: 40 W
-    correct: true
-  - label: B
-    md: 60 W
-  - label: C
-    md: Both brightly
-  - label: D
-    md: Both dimly
-  solution: |
-    **Idea:** a lamp's rating sets its resistance, $R = V^2/P$. In series the same current flows, so the lamp with the larger $R$ takes more power ($I^2R$).
-
-    **Steps:**
-    1. $R_{40} = 230^2/40$ is larger than $R_{60} = 230^2/60$ (1.5 times larger).
-    2. Same current, so the 40 W lamp gets 1.5 times the power of the 60 W lamp: it glows brighter **(A)**.
-
-    **Trap:** in parallel (normal use) the 60 W lamp is brighter; in series it is the other way round.
 - key: jmapgcl-2023-16
   topic: ec1-charge-current-voltage
   sources:
@@ -460,10 +429,8 @@
 - key: jephe-2025-49
   topic: ec1-independent-sources
   sources:
-  - code: JEPHE-2025
-    q: '49'
-    marks: 1
-    primary: true
+    - {code: JEPHE-2025, q: "49", marks: 1, primary: true}
+    - {code: FOREST-2025, q: "1", marks: 1}
   type: MCQ
   nature: THEORY
   difficulty: 1
@@ -638,35 +605,6 @@
     1. $\dfrac{1}{C} = \dfrac{1}{60} + \dfrac{1}{20} + \dfrac{1}{30} = \dfrac{1 + 3 + 2}{60}$, so $C = 10\ \mu$F.
     2. $Q = 10\ \mu\text{F} \times 150 = 1500\ \mu$C.
     3. $V_1 = 1500/60 = 25$ V, $V_2 = 1500/20 = 75$ V, $V_3 = 1500/30 = 50$ V **(B)**. Check: $25 + 75 + 50 = 150$ V.
-- key: uto-2025-21
-  topic: ec1-inductor
-  sources:
-  - code: UTO-2025
-    q: '21'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: NUMERICAL
-  difficulty: 1
-  status: OFFICIAL_KEY
-  stem: |
-    A voltage waveform $v(t) = 12t^2$ V is applied across a 1 H inductor for $t \ge 0$ with initial current through it being zero. The current through the inductor for $t \ge 0$ is given by
-  options:
-  - label: A
-    md: $12t$
-  - label: B
-    md: $24t$
-  - label: C
-    md: $12t^3$
-  - label: D
-    md: $4t^2$
-    correct: true
-  solution: |
-    **Idea:** $i(t) = \dfrac{1}{L}\displaystyle\int_0^t v\,dt + i(0)$.
-
-    **Steps:** $i(t) = \displaystyle\int_0^t 12t^2\,dt = 4t^3$ A.
-
-    **Note:** the paper prints option (D) as $4t^2$; it is a misprint of $4t^3$ (the same question in GATE 2000 has $4t^3$). The key gives (D), so mark **(D)**.
 - key: uto-2025-90
   topic: ec1-capacitor
   sources:
@@ -748,60 +686,3 @@
     **Idea:** the physical size of a resistor depends on its power rating, not on its resistance: it must have enough surface to get rid of its heat.
 
     **Steps:** the 54 W resistor has by far the largest power rating, so it is the biggest **(A)**.
-
-- key: forest-2025-1
-  topic: ec1-independent-sources
-  sources:
-  - code: FOREST-2025
-    q: '1'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    An ideal current source has ____ source resistance.
-  options:
-  - label: A
-    md: zero
-  - label: B
-    md: small
-  - label: C
-    md: infinite
-    correct: true
-  - label: D
-    md: None of the above
-  solution: |
-    **Idea:** an ideal current source gives the same current whatever load is connected. Its internal resistance sits in parallel with it, so none of the current may leak through it.
-
-    **Steps:** that needs an infinite parallel (source) resistance **(C)**. An ideal voltage source is the opposite: zero series resistance.
-- key: forest-2025-3
-  topic: ec1-power-energy
-  sources:
-  - code: FOREST-2025
-    q: '3'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: NUMERICAL
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    How many 200 W, 230 V incandescent lamps connected in series would consume the same total power as a single 100 W, 230 V incandescent lamp?
-  options:
-  - label: A
-    md: '2'
-    correct: true
-  - label: B
-    md: '3'
-  - label: C
-    md: '4'
-  - label: D
-    md: None of the above
-  solution: |
-    **Idea:** treat each lamp as a fixed resistance $R = V^2/P$. At the same 230 V supply, equal power means equal total resistance.
-
-    **Steps:**
-    1. 200 W lamp: $R = 230^2/200 = 264.5\ \Omega$. 100 W lamp: $R = 230^2/100 = 529\ \Omega$.
-    2. $n \times 264.5 = 529$, so $n = 2$ **(A)**.

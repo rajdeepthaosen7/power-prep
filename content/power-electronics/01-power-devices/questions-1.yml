@@ -816,7 +816,9 @@
 
 - key: forest-2025-85
   topic: pe1-transistors
-  sources: [{code: FOREST-2025, q: "85", marks: 1, primary: true}]
+  sources:
+    - {code: FOREST-2025, q: "85", marks: 1, primary: true}
+    - {code: GATE-1994, q: "1.19", marks: 1}
   type: MCQ
   nature: THEORY
   difficulty: 1

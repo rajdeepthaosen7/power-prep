@@ -5631,76 +5631,6 @@ $A\bar A = 0$, $A+\bar A = 1$. $A+0 = A$, $A\cdot1 = A$. With one letter there a
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-boolean-algebra');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad1-number-systems';
-  SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-82';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '82')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'The 2''s complement of 1010101 is', 'The 2''s complement of 1010101 is
-', '**Answer: (D) 0101011.**
-
-### The idea
-2''s complement = turn all bits round, then add 1.
-
-### This question, step by step
-1. 1010101 → 0101010
-2. + 1 → **0101011**. Option **(D)**.
-
-**In one look:** start at the right. Copy up to and with the first 1. Here the very first bit from the right is a 1: keep it. Turn round all the rest: 101010 → 010101. Together 0101011 ✓
-
-### Why not the others
-- **(A)** stops after the first step (1''s complement). The trap.
-- **(C)** ends in 0. But the number ends in 1, and its 2''s complement must end in 1 too.
-- **(B)** follows no rule.
-
-```remember
-**Number + its 2''s complement = 0** (the carry drops off). So subtraction becomes addition: that is why computers love it.
-```
-
-**Asked before (APSC):** JM APGCL 2023 Q82 and Forest 2025 Q72.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-82', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The 2''s complement of 1010101 is'), stem_md = 'The 2''s complement of 1010101 is
-', solution_md = '**Answer: (D) 0101011.**
-
-### The idea
-2''s complement = turn all bits round, then add 1.
-
-### This question, step by step
-1. 1010101 → 0101010
-2. + 1 → **0101011**. Option **(D)**.
-
-**In one look:** start at the right. Copy up to and with the first 1. Here the very first bit from the right is a 1: keep it. Turn round all the rest: 101010 → 010101. Together 0101011 ✓
-
-### Why not the others
-- **(A)** stops after the first step (1''s complement). The trap.
-- **(C)** ends in 0. But the number ends in 1, and its 2''s complement must end in 1 too.
-- **(B)** follows no rule.
-
-```remember
-**Number + its 2''s complement = 0** (the carry drops off). So subtraction becomes addition: that is why computers love it.
-```
-
-**Asked before (APSC):** JM APGCL 2023 Q82 and Forest 2025 Q72.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-82', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '82', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('82');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0101010', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1110011', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1101010', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0101011', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-number-systems');
-  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad1-logic-gates';
   SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-83';
   IF qid IS NULL THEN
@@ -6806,7 +6736,7 @@ APSC''s provisional key gives (A) 13.622. That cannot be. Three binary places ca
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '72')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '72'), ('JMAPGCL-2023', '82')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -6863,7 +6793,8 @@ A computer cannot write a minus sign. So it writes −85 as *what must be added 
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-72', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '72', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('72');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '82', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('72', '82');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0101010', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1110011', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -12000,6 +11931,78 @@ Option **(B)**.
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad5-diode-circuits');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad5-diode-circuits';
+  SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-q88';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '88')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The current in reverse bias in a p-n junction diode may be', 'The current in reverse bias in a p-n junction diode may be
+', '**Answer: (B) few micro or nano amperes.**
+
+### The idea
+A p-n junction is a door that opens one way. Reverse bias (p side negative) pulls the holes and the free electrons **away** from the junction. The empty zone in the middle, the depletion layer, grows wider, and the crowd of carriers cannot cross.
+
+But the door is not perfectly tight. Heat always makes a few electron-hole pairs in the crystal. These **minority carriers** are pushed across by the same reverse voltage. They are very few, so the current is very small. It is called the **reverse saturation** or **leakage current**.
+
+- Silicon: some **nano**amperes ($10^{-9}$ A)
+- Germanium: some **micro**amperes ($10^{-6}$ A)
+
+### This question
+"Few micro or nano amperes" covers both. Option **(B)**.
+
+### Why not the others
+- **(C) few milliamperes** is the trap. That is the size of the **forward** current of a small signal diode, a thousand to a million times more.
+- **(A)** and **(D):** amperes flow only in the forward direction, or in breakdown, when the reverse voltage is too high.
+
+```remember
+Reverse current hardly depends on the **voltage** but strongly on the **temperature**: it doubles for about every 10 °C.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q88.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-q88', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The current in reverse bias in a p-n junction diode may be'), stem_md = 'The current in reverse bias in a p-n junction diode may be
+', solution_md = '**Answer: (B) few micro or nano amperes.**
+
+### The idea
+A p-n junction is a door that opens one way. Reverse bias (p side negative) pulls the holes and the free electrons **away** from the junction. The empty zone in the middle, the depletion layer, grows wider, and the crowd of carriers cannot cross.
+
+But the door is not perfectly tight. Heat always makes a few electron-hole pairs in the crystal. These **minority carriers** are pushed across by the same reverse voltage. They are very few, so the current is very small. It is called the **reverse saturation** or **leakage current**.
+
+- Silicon: some **nano**amperes ($10^{-9}$ A)
+- Germanium: some **micro**amperes ($10^{-6}$ A)
+
+### This question
+"Few micro or nano amperes" covers both. Option **(B)**.
+
+### Why not the others
+- **(C) few milliamperes** is the trap. That is the size of the **forward** current of a small signal diode, a thousand to a million times more.
+- **(A)** and **(D):** amperes flow only in the forward direction, or in breakdown, when the reverse voltage is too high.
+
+```remember
+Reverse current hardly depends on the **voltage** but strongly on the **temperature**: it doubles for about every 10 °C.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q88.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-q88', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '88', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('88');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'between 2 A and 5 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'few micro or nano amperes', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'few milliamperes', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'between 0.2 A and 2 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad5-diode-circuits');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad5-diode-circuits';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-18';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -14246,6 +14249,90 @@ Cure: put an **emitter follower** (high input resistance) between the stages. In
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'loading effect of the next stage', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'the use of many transistors', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the use of many capacitors', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad6-bjt');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad6-bjt';
+  SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-q76';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '76')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The common emitter transistor circuit has', 'The common emitter transistor circuit has
+', '**Answer: (A) high gain.**
+
+### The idea
+A transistor has three legs, so one of them must be shared by the input and the output. The shared leg gives the circuit its name, and each choice has its own character.
+
+In the **common emitter** circuit the signal goes in at the **base** and comes out at the **collector**.
+- **Current:** the base takes only a small current. The collector passes $\beta$ times as much, often 100 times.
+- **Voltage:** this large collector current flows through $R_C$ and makes a large voltage there.
+
+So the circuit is strong in current **and** in voltage. The other two are strong in only one of them.
+
+```formula
+$$A_i = \beta,\qquad A_v = -\frac{\beta R_C}{r_\pi}$$
+$r_\pi$ = input resistance of the base. The minus sign means that the output is upside down (180°).
+```
+
+### This question
+High gain in current and voltage, so the highest power gain of the three. Option **(A)**.
+
+### Why not the others
+- **(B) low gain** is the trap for those who think of the **common base** (current gain just below 1) or the **common collector** (voltage gain just below 1).
+- **(C) negligible** and **(D) no gain:** then it would not be used as an amplifier, and this is the most used amplifier circuit of all.
+
+```remember
+**CE:** current and voltage gain both high, output turned by 180°. **CB:** no current gain. **CC (emitter follower):** no voltage gain.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q76.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-q76', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The common emitter transistor circuit has'), stem_md = 'The common emitter transistor circuit has
+', solution_md = '**Answer: (A) high gain.**
+
+### The idea
+A transistor has three legs, so one of them must be shared by the input and the output. The shared leg gives the circuit its name, and each choice has its own character.
+
+In the **common emitter** circuit the signal goes in at the **base** and comes out at the **collector**.
+- **Current:** the base takes only a small current. The collector passes $\beta$ times as much, often 100 times.
+- **Voltage:** this large collector current flows through $R_C$ and makes a large voltage there.
+
+So the circuit is strong in current **and** in voltage. The other two are strong in only one of them.
+
+```formula
+$$A_i = \beta,\qquad A_v = -\frac{\beta R_C}{r_\pi}$$
+$r_\pi$ = input resistance of the base. The minus sign means that the output is upside down (180°).
+```
+
+### This question
+High gain in current and voltage, so the highest power gain of the three. Option **(A)**.
+
+### Why not the others
+- **(B) low gain** is the trap for those who think of the **common base** (current gain just below 1) or the **common collector** (voltage gain just below 1).
+- **(C) negligible** and **(D) no gain:** then it would not be used as an amplifier, and this is the most used amplifier circuit of all.
+
+```remember
+**CE:** current and voltage gain both high, output turned by 180°. **CB:** no current gain. **CC (emitter follower):** no voltage gain.
+```
+
+**Asked before (APSC):** JM APGCL 2023 Q76.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-q76', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '76', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('76');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'high gain', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'low gain', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'negligible gain', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'no gain', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad6-bjt');

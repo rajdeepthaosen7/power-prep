@@ -1,33 +1,6 @@
 # APSC papers: questions of this chapter that no GATE question here already holds.
 # status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
 # key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
-- key: aephe-2024-36
-  topic: ct1-signal-flow-graphs
-  sources:
-  - code: AEPHE-2024
-    q: '36'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    Signal flow graph is used to obtain
-  options:
-  - label: A
-    md: the stability of a system
-  - label: B
-    md: the controllability of a system
-  - label: C
-    md: both stability and controllability of a system
-  - label: D
-    md: the transfer function of a system
-    correct: true
-  solution: |
-    **Idea:** a signal flow graph is a picture of the system's equations; Mason's gain formula turns it into the **transfer function (D)**. Stability and controllability need other tests (Routh, rank of a matrix).
-
-    **Note:** GATE 1993 Q6.6 asked the same thing with other options.
 - key: aephe-2024-40
   topic: ct1-signal-flow-graphs
   sources:
@@ -63,33 +36,6 @@
 
     **Trap:** (C) forgets that the minus signs are part of the loop gains.
 
-- key: forest-2025-63
-  topic: ct1-signal-flow-graphs
-  sources:
-  - code: FOREST-2025
-    q: '63'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    Signal-flow graph is used to obtain the
-  options:
-  - label: A
-    md: stability of a system
-  - label: B
-    md: transfer function of a system
-    correct: true
-  - label: C
-    md: controllability of a system
-  - label: D
-    md: observability of a system
-  solution: |
-    **Idea:** a signal-flow graph with Mason's gain formula gives the ratio of output to input directly.
-
-    **Steps:** transfer function **(B)**.
 - key: forest-2025-69
   topic: ct1-transfer-function
   sources:
@@ -118,33 +64,6 @@
 
     **Steps:** $s^2$, so order 2 **(B)**.
 
-- key: eiped-2024-51
-  topic: ct1-transfer-function
-  sources:
-  - code: EIPED-2024
-    q: '51'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: NUMERICAL
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    The transfer function of the system described by $\dfrac{d^2y}{dt^2} + \dfrac{dy}{dt} = \dfrac{du}{dt} + 2u$, with $u$ as input and $y$ as output is
-  options:
-  - label: A
-    md: $\dfrac{s + 2}{s^2 + s}$
-    correct: true
-  - label: B
-    md: $\dfrac{s + 1}{s^2 + s}$
-  - label: C
-    md: $\dfrac{2}{s^2 + s}$
-  - label: D
-    md: $\dfrac{2s}{s^2 + s}$
-  solution: |
-    **Idea:** take Laplace transforms with zero initial conditions.
-
-    **Steps:** $(s^2 + s)Y = (s + 2)U$, so $\dfrac{Y}{U} = \dfrac{s + 2}{s^2 + s}$ **(A)**.
 - key: eiped-2024-54
   topic: ct1-block-diagrams
   sources:

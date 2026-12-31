@@ -19736,7 +19736,7 @@ Different frequencies (dc counts as 0 Hz): squares add. $\sqrt{100 + 200} = 10\s
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '6'), ('GATE-1999', '1.10')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '6'), ('GATE-1999', '1.10'), ('AEPHE-2024', '76')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -19826,7 +19826,8 @@ Full square wave: r.m.s. = peak (2 A). Cut half the time away and the heat is ha
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '6', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '1.10', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('6', '1.10');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '76', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('6', '1.10', '76');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\sqrt2$ A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -22101,282 +22102,6 @@ Average of "DC + sine" = the DC part alone. A PMMC meter would read this 5 A. A 
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg1-average-rms');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg1-average-rms';
-  SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-76';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '76')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'The r.m.s. value of a half-wave rectified symmetrical square-wave voltage of 2 V is', 'The r.m.s. value of a half-wave rectified symmetrical square-wave voltage of 2 V is
-', '**Answer: (A) $\sqrt2$ V.**
-
-### The idea
-A **symmetrical square wave** of 2 V jumps between +2 V and −2 V, half of the time each. A **half-wave rectifier** is a one-way door: it lets the positive half pass and blocks the negative half. So the output is 2 V for half the time and 0 for the other half.
-
-![After the rectifier: 2 V for half of the period, zero for the other half](fig:sol-aephe-2024-76)
-
-R.m.s. = the steady voltage with the same heating. Square, mean, root.
-
-```formula
-$$V_\text{rms} = V\sqrt{D}, \qquad V_\text{avg} = V \times D$$
-$D$ = the part of the time in which the pulse is on.
-```
-
-### This question, step by step
-1. Square: $2^2 = 4$ for half of the time, 0 for the rest.
-2. Mean: $\dfrac{4 + 0}{2} = 2$.
-3. Root: $\sqrt2 = 1.414$ V. Option **(A)**.
-
-### Why not the others
-- **(B) 1 V** is the **average**: half of 2 V. This is the main trap. Always read "r.m.s." or "average".
-- **(C) $\dfrac{1}{\sqrt2}$ V** is smaller than the average (1 V). An r.m.s. value can never be smaller than the average. Out at once.
-- **(D) $\sqrt3$ V** fits nothing here.
-
-**Compare:** before the rectifier the r.m.s. was 2 V, because the square is 4 all the time. Cutting away half of the heat divides the r.m.s. by $\sqrt2$, not by 2.
-
-```remember
-Half of the time cut off: average ÷ 2, r.m.s. ÷ $\sqrt2$. Always: average ≤ r.m.s. ≤ peak. Here 1 ≤ 1.41 ≤ 2 ✓
-```
-
-**Asked before (APSC):** AE PHE 2024 Q76.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-76', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The r.m.s. value of a half-wave rectified symmetrical square-wave voltage of 2 V is'), stem_md = 'The r.m.s. value of a half-wave rectified symmetrical square-wave voltage of 2 V is
-', solution_md = '**Answer: (A) $\sqrt2$ V.**
-
-### The idea
-A **symmetrical square wave** of 2 V jumps between +2 V and −2 V, half of the time each. A **half-wave rectifier** is a one-way door: it lets the positive half pass and blocks the negative half. So the output is 2 V for half the time and 0 for the other half.
-
-![After the rectifier: 2 V for half of the period, zero for the other half](fig:sol-aephe-2024-76)
-
-R.m.s. = the steady voltage with the same heating. Square, mean, root.
-
-```formula
-$$V_\text{rms} = V\sqrt{D}, \qquad V_\text{avg} = V \times D$$
-$D$ = the part of the time in which the pulse is on.
-```
-
-### This question, step by step
-1. Square: $2^2 = 4$ for half of the time, 0 for the rest.
-2. Mean: $\dfrac{4 + 0}{2} = 2$.
-3. Root: $\sqrt2 = 1.414$ V. Option **(A)**.
-
-### Why not the others
-- **(B) 1 V** is the **average**: half of 2 V. This is the main trap. Always read "r.m.s." or "average".
-- **(C) $\dfrac{1}{\sqrt2}$ V** is smaller than the average (1 V). An r.m.s. value can never be smaller than the average. Out at once.
-- **(D) $\sqrt3$ V** fits nothing here.
-
-**Compare:** before the rectifier the r.m.s. was 2 V, because the square is 4 all the time. Cutting away half of the heat divides the r.m.s. by $\sqrt2$, not by 2.
-
-```remember
-Half of the time cut off: average ÷ 2, r.m.s. ÷ $\sqrt2$. Always: average ≤ r.m.s. ≤ peak. Here 1 ≤ 1.41 ≤ 2 ✓
-```
-
-**Asked before (APSC):** AE PHE 2024 Q76.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-76', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '76', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('76');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\sqrt2$ V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{1}{\sqrt2}$ V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\sqrt3$ V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aephe-2024-76', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 185">
-<line x1="45.0" y1="130.0" x2="355.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="357.0,130.0 351.0,127.0 351.0,133.0" fill="currentColor"/>
-<line x1="45.0" y1="130.0" x2="45.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="45.0,15.0 42.0,21.0 48.0,21.0" fill="currentColor"/>
-<text x="51.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">v (V)</text>
-<polygon points="45.0,130.0 45.0,42.5 116.4,42.5 116.4,130.0" stroke="none" stroke-width="0" fill="#2f6bff" fill-opacity="0.16"/>
-<polygon points="187.9,130.0 187.9,42.5 259.3,42.5 259.3,130.0" stroke="none" stroke-width="0" fill="#2f6bff" fill-opacity="0.16"/>
-<polyline points="45.0,42.5 116.4,42.5 116.4,130.0 187.9,130.0 187.9,42.5 259.3,42.5 259.3,130.0 337.9,130.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
-<polyline points="45.0,68.1 337.9,68.1" fill="none" stroke="#1f9d55" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6 4"/>
-<polyline points="45.0,86.2 337.9,86.2" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="3 3"/>
-<text x="341.4" y="68.1" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">r.m.s. 1.41</text>
-<text x="341.4" y="86.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">average 1</text>
-<text x="39.0" y="42.5" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">2</text>
-<line x1="116.4" y1="127.0" x2="116.4" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="116.4" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T/2</text>
-<line x1="187.9" y1="127.0" x2="187.9" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="187.9" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T</text>
-<line x1="259.3" y1="127.0" x2="259.3" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="259.3" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3T/2</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg1-average-rms');
-  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg1-average-rms';
-  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-8';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '8')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'The current waveform in the pure resistor of 10 Ω is shown in the figure below. The power dissipated in the resistor is', 'The current waveform in the pure resistor of 10 Ω is shown in the figure below. The power dissipated in the resistor is
-
-![Sawtooth current: 0 to 9 A in 3 s, then back to 0, repeating](fig:q-forest2025-8)
-', '**Answer: (D) 270 W.**
-
-### The idea
-A current that changes with time gives changing heat. The average heat per second in a resistor is
-
-```formula
-$$P = I_{rms}^2\,R$$
-
-$I_{rms}^2$ is the average of $i^2$ over one period.
-```
-
-So the only job is to find the average of $i^2$ for this sawtooth.
-
-### Where the $\sqrt3$ comes from
-In each period the current rises in a straight line from 0 to the peak $I_m$, in time $T$. So $i = I_m\dfrac tT$.
-
-1. Square it: $i^2 = I_m^2\dfrac{t^2}{T^2}$.
-2. Average it over the period: $\dfrac1T\displaystyle\int_0^T I_m^2\frac{t^2}{T^2}\,dt = \dfrac{I_m^2}{T^3} \times \dfrac{T^3}{3}$.
-3. So the average of $i^2$ is $\dfrac{I_m^2}{3}$, and $I_{rms} = \dfrac{I_m}{\sqrt3}$.
-
-The 3 comes from $\int t^2dt = t^3/3$. It does not depend on how long $T$ is.
-
-![Any straight ramp has r.m.s. value equal to peak divided by root 3](fig:sol-forest-2025-8)
-
-### This question, step by step
-1. Peak current $I_m = 9$ A.
-2. $I_{rms}^2 = \dfrac{9^2}{3} = \dfrac{81}{3} = 27$ A².
-3. $P = 27 \times 10 = 270$ W. Option **(D)**.
-
-You never need $I_{rms} = 5.196$ A itself, because the formula wants its square.
-
-### Why not the others
-- **Using the average current:** $I_{avg} = 9/2 = 4.5$ A gives $4.5^2 \times 10 = 202.5$ W. Wrong, because heat depends on $i^2$, and it is not even an option.
-- **(C) 135 W** is exactly half of the right answer. It comes from putting an extra factor of 2, as in a sine wave.
-- **(A) and (B)** come from other wrong mixtures of 9, 3 and 10.
-
-```remember
-R.m.s. values: square wave = peak, sine = peak$/\sqrt2$, triangle or sawtooth = peak$/\sqrt3$. The 3 s period was not needed.
-```
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-8', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = 'The current waveform in the pure resistor of 10 Ω is shown in the figure below. The power dissipated in the resistor is', stem_md = 'The current waveform in the pure resistor of 10 Ω is shown in the figure below. The power dissipated in the resistor is
-
-![Sawtooth current: 0 to 9 A in 3 s, then back to 0, repeating](fig:q-forest2025-8)
-', solution_md = '**Answer: (D) 270 W.**
-
-### The idea
-A current that changes with time gives changing heat. The average heat per second in a resistor is
-
-```formula
-$$P = I_{rms}^2\,R$$
-
-$I_{rms}^2$ is the average of $i^2$ over one period.
-```
-
-So the only job is to find the average of $i^2$ for this sawtooth.
-
-### Where the $\sqrt3$ comes from
-In each period the current rises in a straight line from 0 to the peak $I_m$, in time $T$. So $i = I_m\dfrac tT$.
-
-1. Square it: $i^2 = I_m^2\dfrac{t^2}{T^2}$.
-2. Average it over the period: $\dfrac1T\displaystyle\int_0^T I_m^2\frac{t^2}{T^2}\,dt = \dfrac{I_m^2}{T^3} \times \dfrac{T^3}{3}$.
-3. So the average of $i^2$ is $\dfrac{I_m^2}{3}$, and $I_{rms} = \dfrac{I_m}{\sqrt3}$.
-
-The 3 comes from $\int t^2dt = t^3/3$. It does not depend on how long $T$ is.
-
-![Any straight ramp has r.m.s. value equal to peak divided by root 3](fig:sol-forest-2025-8)
-
-### This question, step by step
-1. Peak current $I_m = 9$ A.
-2. $I_{rms}^2 = \dfrac{9^2}{3} = \dfrac{81}{3} = 27$ A².
-3. $P = 27 \times 10 = 270$ W. Option **(D)**.
-
-You never need $I_{rms} = 5.196$ A itself, because the formula wants its square.
-
-### Why not the others
-- **Using the average current:** $I_{avg} = 9/2 = 4.5$ A gives $4.5^2 \times 10 = 202.5$ W. Wrong, because heat depends on $i^2$, and it is not even an option.
-- **(C) 135 W** is exactly half of the right answer. It comes from putting an extra factor of 2, as in a sine wave.
-- **(A) and (B)** come from other wrong mixtures of 9, 3 and 10.
-
-```remember
-R.m.s. values: square wave = peak, sine = peak$/\sqrt2$, triangle or sawtooth = peak$/\sqrt3$. The 3 s period was not needed.
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('8');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '7.29 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '52.4 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '135 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '270 W', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-forest2025-8', '<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 165">
-<line x1="40.0" y1="119.8" x2="330.5" y2="119.8" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="332.5,119.8 326.5,116.8 326.5,122.8" fill="currentColor"/>
-<line x1="40.0" y1="133.0" x2="40.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="40.0,6.0 37.0,12.0 43.0,12.0" fill="currentColor"/>
-<text x="338.5" y="119.8" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t (s)</text>
-<text x="46.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">i (A)</text>
-<text x="33.0" y="130.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
-<line x1="103.8" y1="116.8" x2="103.8" y2="122.8" stroke="currentColor" stroke-width="1.2"/>
-<text x="103.8" y="132.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
-<line x1="167.6" y1="116.8" x2="167.6" y2="122.8" stroke="currentColor" stroke-width="1.2"/>
-<text x="167.6" y="132.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6</text>
-<line x1="231.4" y1="116.8" x2="231.4" y2="122.8" stroke="currentColor" stroke-width="1.2"/>
-<text x="231.4" y="132.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">9</text>
-<line x1="295.2" y1="116.8" x2="295.2" y2="122.8" stroke="currentColor" stroke-width="1.2"/>
-<text x="295.2" y="132.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">12</text>
-<line x1="37.0" y1="36.5" x2="43.0" y2="36.5" stroke="currentColor" stroke-width="1.2"/>
-<text x="34.0" y="36.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">9</text>
-<line x1="40.0" y1="36.5" x2="295.2" y2="36.5" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
-<polyline points="40.0,119.8 103.8,36.5 103.8,119.8 167.6,36.5 167.6,119.8 231.4,36.5 231.4,119.8 295.2,36.5 295.2,119.8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-8', '<svg xmlns="http://www.w3.org/2000/svg" width="790" viewBox="0 0 790 215">
-<line x1="50.0" y1="100.0" x2="360.0" y2="100.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="362.0,100.0 356.0,97.0 356.0,103.0" fill="currentColor"/>
-<line x1="50.0" y1="170.0" x2="50.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="50.0,20.0 47.0,26.0 53.0,26.0" fill="currentColor"/>
-<text x="56.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">sawtooth 0 to A</text>
-<text x="366.0" y="100.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
-<text x="43.0" y="111.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
-<polyline points="50.0,100.0 146.8,44.0 146.8,100.0" fill="none" stroke="#2f6bff" stroke-width="2.0" stroke-linejoin="round"/>
-<polyline points="146.8,100.0 243.5,44.0 243.5,100.0" fill="none" stroke="#2f6bff" stroke-width="2.0" stroke-linejoin="round"/>
-<polyline points="243.5,100.0 340.3,44.0 340.3,100.0" fill="none" stroke="#2f6bff" stroke-width="2.0" stroke-linejoin="round"/>
-<line x1="50.0" y1="67.7" x2="350.0" y2="67.7" stroke="#e5484d" stroke-width="1" stroke-dasharray="4 3"/>
-<line x1="47.0" y1="44.0" x2="53.0" y2="44.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="44.0" y="44.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">A</text>
-<line x1="47.0" y1="67.7" x2="53.0" y2="67.7" stroke="currentColor" stroke-width="1.2"/>
-<text x="44.0" y="67.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">A/√3</text>
-<line x1="440.0" y1="100.0" x2="750.0" y2="100.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="752.0,100.0 746.0,97.0 746.0,103.0" fill="currentColor"/>
-<line x1="440.0" y1="170.0" x2="440.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="440.0,20.0 437.0,26.0 443.0,26.0" fill="currentColor"/>
-<text x="446.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">triangle −A to A</text>
-<text x="756.0" y="100.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
-<text x="433.0" y="111.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
-<polyline points="440.0,156.0 488.4,44.0 536.8,156.0 585.2,44.0 633.5,156.0 681.9,44.0 730.3,156.0" fill="none" stroke="#d9822b" stroke-width="2.0" stroke-linejoin="round"/>
-<line x1="440.0" y1="67.7" x2="740.0" y2="67.7" stroke="#e5484d" stroke-width="1" stroke-dasharray="4 3"/>
-<line x1="437.0" y1="44.0" x2="443.0" y2="44.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="434.0" y="44.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">A</text>
-<line x1="437.0" y1="156.0" x2="443.0" y2="156.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="434.0" y="156.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">−A</text>
-<line x1="437.0" y1="67.7" x2="443.0" y2="67.7" stroke="currentColor" stroke-width="1.2"/>
-<text x="434.0" y="67.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">A/√3</text>
-<text x="200.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">average A/2, RMS A/√3</text>
-<text x="590.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">average 0, RMS still A/√3 (every piece is a straight ramp)</text>
-</svg>
-', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg1-average-rms');
-  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg1-system-properties';
   SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-76';
   IF qid IS NULL THEN
@@ -22770,7 +22495,7 @@ Shift in time: linear and dynamic. $x(n + 2)$ non-causal, $x(n - 2)$ causal. $x(
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '35')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '35'), ('FOREST-2025', '8')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -22851,7 +22576,8 @@ Mean square: square wave → $I_m^2$; sine → $\dfrac{I_m^2}{2}$; triangle or r
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '35', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('35');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '8', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('35', '8');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '270 W', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '135 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
