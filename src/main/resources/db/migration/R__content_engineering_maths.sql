@@ -11769,17 +11769,31 @@ Zero when $12x = 48$, so $x = 4$. Option **(A)**.
 ', '**Answer: (B) $f(x)$ is differentiable at $x = 1$ for the unique values of $a$ and $b$.**
 
 ### The idea
-A smooth joint needs two things: same height, same slope.
+A function made of two pieces is like two rails that meet at a joint.
 
-### This question
-$a+b = e$; $1+2a+b = e$. So $a = -1$, $b = e+1$: just one pair. Option **(B)**.
+- **Continuous**: the ends meet at the same height. The train does not fall.
+- **Differentiable**: they also meet with the same **slope**. There is no corner.
+
+So check first the values, then the slopes.
+
+There are two unknown numbers, $a$ and $b$, and two conditions, value and slope. Two equations for two unknowns: normally just one solution.
+
+### This question, step by step
+1. Values at $x = 1$: left $e^1 = e$. Right $\ln1 + a + b = a + b$. So $a + b = e$.
+2. Slopes: left $e^x \to e$. Right $\dfrac1x + 2ax + b \to 1 + 2a + b$. So $2a + b = e - 1$.
+3. Subtract: $a = -1$. Then $b = e + 1$.
+4. One pair only: option **(B)**.
+
+### Check
+$2a + b + 1 = -2 + e + 1 + 1 = e$ ✓.
 
 ### Why not the others
-- **(C)** only the height. The great trap.
-- **(A)**, **(D)** no.
+- **(C)** "all $a$, $b$ with $a + b = e$" is the main trap. This is only the first condition. It makes the function continuous, but there may still be a corner.
+- **(D)** "for all values": with $a = b = 0$ there is even a jump from $e$ to 0.
+- **(A)** "for no values": we have found one pair.
 
 ```remember
-**Two conditions, two unknowns: one answer.**
+Joint: **value** and **slope**. Two conditions fix two unknowns.
 ```
 
 *Official key: B.*
@@ -11789,17 +11803,31 @@ $a+b = e$; $1+2a+b = e$. So $a = -1$, $b = e+1$: just one pair. Option **(B)**.
 ', solution_md = '**Answer: (B) $f(x)$ is differentiable at $x = 1$ for the unique values of $a$ and $b$.**
 
 ### The idea
-A smooth joint needs two things: same height, same slope.
+A function made of two pieces is like two rails that meet at a joint.
 
-### This question
-$a+b = e$; $1+2a+b = e$. So $a = -1$, $b = e+1$: just one pair. Option **(B)**.
+- **Continuous**: the ends meet at the same height. The train does not fall.
+- **Differentiable**: they also meet with the same **slope**. There is no corner.
+
+So check first the values, then the slopes.
+
+There are two unknown numbers, $a$ and $b$, and two conditions, value and slope. Two equations for two unknowns: normally just one solution.
+
+### This question, step by step
+1. Values at $x = 1$: left $e^1 = e$. Right $\ln1 + a + b = a + b$. So $a + b = e$.
+2. Slopes: left $e^x \to e$. Right $\dfrac1x + 2ax + b \to 1 + 2a + b$. So $2a + b = e - 1$.
+3. Subtract: $a = -1$. Then $b = e + 1$.
+4. One pair only: option **(B)**.
+
+### Check
+$2a + b + 1 = -2 + e + 1 + 1 = e$ ✓.
 
 ### Why not the others
-- **(C)** only the height. The great trap.
-- **(A)**, **(D)** no.
+- **(C)** "all $a$, $b$ with $a + b = e$" is the main trap. This is only the first condition. It makes the function continuous, but there may still be a corner.
+- **(D)** "for all values": with $a = b = 0$ there is even a jump from $e$ to 0.
+- **(A)** "for no values": we have found one pair.
 
 ```remember
-**Two conditions, two unknowns: one answer.**
+Joint: **value** and **slope**. Two conditions fix two unknowns.
 ```
 
 *Official key: B.*
@@ -11833,17 +11861,26 @@ Consider the composition of $f$ and $g$, i.e. $(f \circ g)(x) = f(g(x))$. The nu
 ', '**Answer: (A) 0.**
 
 ### The idea
-Only $x < 0$ is asked. There $g(x) = -x$ is positive: so f is always used as x².
+$f(g(x))$ is a chain of two machines: first $g$ works on $x$, then $f$ works on the result. Where can such a chain break?
 
-### This question
-$f(g(x)) = x^2$: smooth. 0 breaks. Option **(A)**.
+- where $g$ itself has a break,
+- or where $g(x)$ arrives at a break of $f$.
+
+So for $x < 0$, look first at what $g$ gives.
+
+### This question, step by step
+1. For $x < 0$ (so $x \le 1$): $g(x) = -x$. No break there.
+2. $-x$ is **positive** for negative $x$. So $f$ gets a positive number.
+3. For positive inputs $f$ uses its second piece, the square: $f(g(x)) = (-x)^2 = x^2$.
+4. This is smooth everywhere. Number of breaks: **0**, option **(A)**.
 
 ### Why not the others
-- **(B)** the joint of f at 0. The great trap: g never gets there for x < 0.
-- **(C)**, **(D)** no.
+- **(B) 1** is the main trap: $f$ has a break at 0, from 1 down to 0. But $g$ gives 0 only for $x = 0$, and this point does not belong to $(-\infty, 0)$. The round bracket means "without the end".
+- **(C) 2** counts the breaks of both functions, without looking at the interval. The break of $g$ is at $x = 1$.
+- **(D)** has no base.
 
 ```remember
-**First the inner function, in the asked interval only.**
+Chain of functions: first ask which values the **inner** one gives in this interval.
 ```
 
 *Official key: A.*
@@ -11855,17 +11892,26 @@ Consider the composition of $f$ and $g$, i.e. $(f \circ g)(x) = f(g(x))$. The nu
 ', solution_md = '**Answer: (A) 0.**
 
 ### The idea
-Only $x < 0$ is asked. There $g(x) = -x$ is positive: so f is always used as x².
+$f(g(x))$ is a chain of two machines: first $g$ works on $x$, then $f$ works on the result. Where can such a chain break?
 
-### This question
-$f(g(x)) = x^2$: smooth. 0 breaks. Option **(A)**.
+- where $g$ itself has a break,
+- or where $g(x)$ arrives at a break of $f$.
+
+So for $x < 0$, look first at what $g$ gives.
+
+### This question, step by step
+1. For $x < 0$ (so $x \le 1$): $g(x) = -x$. No break there.
+2. $-x$ is **positive** for negative $x$. So $f$ gets a positive number.
+3. For positive inputs $f$ uses its second piece, the square: $f(g(x)) = (-x)^2 = x^2$.
+4. This is smooth everywhere. Number of breaks: **0**, option **(A)**.
 
 ### Why not the others
-- **(B)** the joint of f at 0. The great trap: g never gets there for x < 0.
-- **(C)**, **(D)** no.
+- **(B) 1** is the main trap: $f$ has a break at 0, from 1 down to 0. But $g$ gives 0 only for $x = 0$, and this point does not belong to $(-\infty, 0)$. The round bracket means "without the end".
+- **(C) 2** counts the breaks of both functions, without looking at the interval. The break of $g$ is at $x = 1$.
+- **(D)** has no base.
 
 ```remember
-**First the inner function, in the asked interval only.**
+Chain of functions: first ask which values the **inner** one gives in this interval.
 ```
 
 *Official key: A.*
@@ -11897,17 +11943,31 @@ $f(g(x)) = x^2$: smooth. 0 breaks. Option **(A)**.
 ', '**Answer: (D) $f(x)$ is differentiable but its first derivative is not differentiable at $x = 0$.**
 
 ### The idea
-f is $x|x|$. Slope: $2|x|$. That has a corner at 0.
+A function made of two pieces is like two rails that meet at a joint.
 
-### This question
-Slope exists and is continuous, but has a corner. Option **(D)**.
+- **Continuous**: the ends meet at the same height. The train does not fall.
+- **Differentiable**: they also meet with the same **slope**. There is no corner.
+
+So check first the values, then the slopes.
+
+Here the question goes one step further: it asks the same about the **derivative**. So we do the check twice: once for $f$, once for $f''$.
+
+### This question, step by step
+1. $f$: both pieces give 0 at $x = 0$. Continuous ✓.
+2. Slopes: right $2x \to 0$, left $-2x \to 0$. Equal, so $f$ is **differentiable** ✓.
+3. $f''(x) = 2x$ on the right and $-2x$ on the left. Together: $2|x|$. This is a V.
+4. The V is continuous, but it has a **corner** at 0: slope −2 on the left, +2 on the right.
+5. So $f''$ is not differentiable. Option **(D)**.
 
 ### Why not the others
-- **(C)** a corner is continuous. The great trap.
-- **(B)**, **(A)** no.
+- **(B)** "continuous but not differentiable" is the main trap. One sees two pieces and thinks of a corner. The corner is there, but one floor lower, in $f''$.
+- **(C)** says that $f''$ has a jump. A V has no jump.
+- **(A)** both pieces meet at 0.
+
+The function can be written as $x|x|$. With $|x|$, the corner comes at once. With $x|x|$, it comes one derivative later. With $x^2|x|$, two later.
 
 ```remember
-**Corner: continuous, not differentiable.**
+Squares meet **smoothly** at zero. The corner shows only in the derivative.
 ```
 
 *Official key: D.*
@@ -11917,17 +11977,31 @@ Slope exists and is continuous, but has a corner. Option **(D)**.
 ', solution_md = '**Answer: (D) $f(x)$ is differentiable but its first derivative is not differentiable at $x = 0$.**
 
 ### The idea
-f is $x|x|$. Slope: $2|x|$. That has a corner at 0.
+A function made of two pieces is like two rails that meet at a joint.
 
-### This question
-Slope exists and is continuous, but has a corner. Option **(D)**.
+- **Continuous**: the ends meet at the same height. The train does not fall.
+- **Differentiable**: they also meet with the same **slope**. There is no corner.
+
+So check first the values, then the slopes.
+
+Here the question goes one step further: it asks the same about the **derivative**. So we do the check twice: once for $f$, once for $f''$.
+
+### This question, step by step
+1. $f$: both pieces give 0 at $x = 0$. Continuous ✓.
+2. Slopes: right $2x \to 0$, left $-2x \to 0$. Equal, so $f$ is **differentiable** ✓.
+3. $f''(x) = 2x$ on the right and $-2x$ on the left. Together: $2|x|$. This is a V.
+4. The V is continuous, but it has a **corner** at 0: slope −2 on the left, +2 on the right.
+5. So $f''$ is not differentiable. Option **(D)**.
 
 ### Why not the others
-- **(C)** a corner is continuous. The great trap.
-- **(B)**, **(A)** no.
+- **(B)** "continuous but not differentiable" is the main trap. One sees two pieces and thinks of a corner. The corner is there, but one floor lower, in $f''$.
+- **(C)** says that $f''$ has a jump. A V has no jump.
+- **(A)** both pieces meet at 0.
+
+The function can be written as $x|x|$. With $|x|$, the corner comes at once. With $x|x|$, it comes one derivative later. With $x^2|x|$, two later.
 
 ```remember
-**Corner: continuous, not differentiable.**
+Squares meet **smoothly** at zero. The corner shows only in the derivative.
 ```
 
 *Official key: D.*
@@ -11959,17 +12033,33 @@ Slope exists and is continuous, but has a corner. Option **(D)**.
 ', '**Answer: (B) $f(t)$ is differentiable and its derivative is continuous.**
 
 ### The idea
-Flat until 0, then a parabola: it leaves softly. The slope: 0, then 2t: a bend.
+A function made of two pieces is like two rails that meet at a joint.
 
-### This question
-Slope continuous ✓; bent at 0. Option **(B)**.
+- **Continuous**: the ends meet at the same height. The train does not fall.
+- **Differentiable**: they also meet with the same **slope**. There is no corner.
+
+So check first the values, then the slopes.
+
+First write the function in pieces. $\max(0, t)$ means: take the larger of 0 and $t$. For negative $t$ that is 0, for positive $t$ it is $t$. So $f$ is flat on the left and a parabola on the right.
+
+### This question, step by step
+1. $f(t) = 0$ for $t < 0$, and $t^2$ for $t \ge 0$. Values at 0: both 0 ✓.
+2. Slopes at 0: left 0, right $2t = 0$ ✓. So $f$ is differentiable.
+3. $f''(t) = 0$ on the left, $2t$ on the right. Both are 0 at the joint: $f''$ is **continuous**. So (B) is true.
+4. The slope of $f''$: left 0, right 2. A corner. So $f''$ is not differentiable, and (D) is false.
+5. Only **(B)**.
 
 ### Why not the others
-- **(D)** the slope itself has a corner. The great trap.
-- **(A)**, **(C)** no.
+- **(A)** is the opposite of step 2.
+- **(C)** is the opposite of step 3.
+- **(D)** is the main trap. "$f$ and its derivative are differentiable" sounds natural after (B). But the second derivative jumps from 0 to 2.
+
+This was a question with "is/are": several may be right. Test each statement by itself.
+
+In our field: $\max(0, t)$ is the unit **ramp**. Its square is the parabola $t^2u(t)$.
 
 ```remember
-**Squaring takes away one corner.**
+Go down step by step: $f$, then $f''$, then $f''''$. Where does the first **jump** come?
 ```
 ', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2024-44', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -11977,17 +12067,33 @@ Slope continuous ✓; bent at 0. Option **(B)**.
 ', solution_md = '**Answer: (B) $f(t)$ is differentiable and its derivative is continuous.**
 
 ### The idea
-Flat until 0, then a parabola: it leaves softly. The slope: 0, then 2t: a bend.
+A function made of two pieces is like two rails that meet at a joint.
 
-### This question
-Slope continuous ✓; bent at 0. Option **(B)**.
+- **Continuous**: the ends meet at the same height. The train does not fall.
+- **Differentiable**: they also meet with the same **slope**. There is no corner.
+
+So check first the values, then the slopes.
+
+First write the function in pieces. $\max(0, t)$ means: take the larger of 0 and $t$. For negative $t$ that is 0, for positive $t$ it is $t$. So $f$ is flat on the left and a parabola on the right.
+
+### This question, step by step
+1. $f(t) = 0$ for $t < 0$, and $t^2$ for $t \ge 0$. Values at 0: both 0 ✓.
+2. Slopes at 0: left 0, right $2t = 0$ ✓. So $f$ is differentiable.
+3. $f''(t) = 0$ on the left, $2t$ on the right. Both are 0 at the joint: $f''$ is **continuous**. So (B) is true.
+4. The slope of $f''$: left 0, right 2. A corner. So $f''$ is not differentiable, and (D) is false.
+5. Only **(B)**.
 
 ### Why not the others
-- **(D)** the slope itself has a corner. The great trap.
-- **(A)**, **(C)** no.
+- **(A)** is the opposite of step 2.
+- **(C)** is the opposite of step 3.
+- **(D)** is the main trap. "$f$ and its derivative are differentiable" sounds natural after (B). But the second derivative jumps from 0 to 2.
+
+This was a question with "is/are": several may be right. Test each statement by itself.
+
+In our field: $\max(0, t)$ is the unit **ramp**. Its square is the parabola $t^2u(t)$.
 
 ```remember
-**Squaring takes away one corner.**
+Go down step by step: $f$, then $f''$, then $f''''$. Where does the first **jump** come?
 ```
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -12021,17 +12127,28 @@ Slope continuous ✓; bent at 0. Option **(B)**.
 ', '**Answer: (B) 25.**
 
 ### The idea
-Who drives 25 km in one hour, had exactly 25 km/h on the clock at some moment.
+You drive 25 km in one hour. Then at some moment your speedometer showed exactly 25 km/h. It cannot have been always below or always above. This is the **mean value theorem**: somewhere in between, the slope equals the average slope.
 
-### This question
-$\dfrac{40-15}{1} = 25$. Option **(B)**.
+```formula
+$$f''(c) = \frac{f(b) - f(a)}{b - a}$$
+```
+
+### This question, step by step
+1. $y(1) = 5 + 10 = 15$.
+2. $y(2) = 20 + 20 = 40$.
+3. Average slope: $\dfrac{40 - 15}{2 - 1} = $ **25**, option **(B)**.
+
+### Check
+Where? $y'' = 10x + 10 = 25$ at $x = 1.5$. That is inside (1, 2) ✓. For a parabola it is always just the middle.
 
 ### Why not the others
-- **(A) 20**, **(C) 30** slopes at the ends: the interval is open. The great trap.
-- **(D)** no.
+- **(A) 20** is the slope at $x = 1$, and **(C) 30** the slope at $x = 2$. This is the main trap. The interval is **open**, so its ends do not belong to it. Inside, the slope runs from 20 to 30 without touching them.
+- **(D) 35** is never reached.
+
+So the word "open" decides: only values strictly between 20 and 30 are possible.
 
 ```remember
-**For a parabola it is exactly the middle: x = 1.5 ✓.**
+Average slope = slope **somewhere inside**. Parabola: in the middle.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-46', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -12039,17 +12156,28 @@ $\dfrac{40-15}{1} = 25$. Option **(B)**.
 ', solution_md = '**Answer: (B) 25.**
 
 ### The idea
-Who drives 25 km in one hour, had exactly 25 km/h on the clock at some moment.
+You drive 25 km in one hour. Then at some moment your speedometer showed exactly 25 km/h. It cannot have been always below or always above. This is the **mean value theorem**: somewhere in between, the slope equals the average slope.
 
-### This question
-$\dfrac{40-15}{1} = 25$. Option **(B)**.
+```formula
+$$f''(c) = \frac{f(b) - f(a)}{b - a}$$
+```
+
+### This question, step by step
+1. $y(1) = 5 + 10 = 15$.
+2. $y(2) = 20 + 20 = 40$.
+3. Average slope: $\dfrac{40 - 15}{2 - 1} = $ **25**, option **(B)**.
+
+### Check
+Where? $y'' = 10x + 10 = 25$ at $x = 1.5$. That is inside (1, 2) ✓. For a parabola it is always just the middle.
 
 ### Why not the others
-- **(A) 20**, **(C) 30** slopes at the ends: the interval is open. The great trap.
-- **(D)** no.
+- **(A) 20** is the slope at $x = 1$, and **(C) 30** the slope at $x = 2$. This is the main trap. The interval is **open**, so its ends do not belong to it. Inside, the slope runs from 20 to 30 without touching them.
+- **(D) 35** is never reached.
+
+So the word "open" decides: only values strictly between 20 and 30 are possible.
 
 ```remember
-**For a parabola it is exactly the middle: x = 1.5 ✓.**
+Average slope = slope **somewhere inside**. Parabola: in the middle.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -12079,17 +12207,28 @@ $\dfrac{40-15}{1} = 25$. Option **(B)**.
 ', '**Answer: (B) only two minima.**
 
 ### The idea
-A square is never below 0. It is 0 at x = ±2: two valleys. Between them a hill.
+At a top or a bottom of a smooth curve the slope is zero. So solve $f''(x) = 0$. Then look at the sign of the slope: from plus to minus it is a **maximum** (up, then down), from minus to plus a **minimum**. The second derivative tells the same: negative = top, positive = valley.
 
-### This question
-Two minima, one maximum. Option **(B)**.
+A square is never negative. So $(x^2 - 4)^2$ has its lowest possible value, 0, wherever the bracket is zero. That already shows the minima.
+
+### This question, step by step
+1. $f''(x) = 2(x^2 - 4)\times2x = 4x(x - 2)(x + 2)$.
+2. Zero at $x = -2, 0, 2$.
+3. $f(-2) = 0$ and $f(2) = 0$: these are the lowest values possible. **Two minima.**
+4. $f(0) = 16$. Between two valleys there must be a hill: a local maximum.
+5. Option **(B)**.
+
+The curve looks like a W.
 
 ### Why not the others
-- **(C)** three turning points, but the middle is a hill. The great trap.
-- **(A)**, **(D)** no.
+- **(C) three minima** counts all points with slope zero. This is the main trap. Zero slope can also mean a top.
+- **(A)** sees only $x = 2$ and forgets that $x^2 = 4$ has **two** solutions.
+- **(D)** three maxima: the curve goes to infinity on both sides, so it cannot end with tops.
+
+Tops and valleys always take turns: valley, top, valley.
 
 ```remember
-**A W. Between two valleys there is always a hill.**
+W shape: two valleys, one hill. $x^2 = 4$ has **±2**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-34', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -12097,17 +12236,28 @@ Two minima, one maximum. Option **(B)**.
 ', solution_md = '**Answer: (B) only two minima.**
 
 ### The idea
-A square is never below 0. It is 0 at x = ±2: two valleys. Between them a hill.
+At a top or a bottom of a smooth curve the slope is zero. So solve $f''(x) = 0$. Then look at the sign of the slope: from plus to minus it is a **maximum** (up, then down), from minus to plus a **minimum**. The second derivative tells the same: negative = top, positive = valley.
 
-### This question
-Two minima, one maximum. Option **(B)**.
+A square is never negative. So $(x^2 - 4)^2$ has its lowest possible value, 0, wherever the bracket is zero. That already shows the minima.
+
+### This question, step by step
+1. $f''(x) = 2(x^2 - 4)\times2x = 4x(x - 2)(x + 2)$.
+2. Zero at $x = -2, 0, 2$.
+3. $f(-2) = 0$ and $f(2) = 0$: these are the lowest values possible. **Two minima.**
+4. $f(0) = 16$. Between two valleys there must be a hill: a local maximum.
+5. Option **(B)**.
+
+The curve looks like a W.
 
 ### Why not the others
-- **(C)** three turning points, but the middle is a hill. The great trap.
-- **(A)**, **(D)** no.
+- **(C) three minima** counts all points with slope zero. This is the main trap. Zero slope can also mean a top.
+- **(A)** sees only $x = 2$ and forgets that $x^2 = 4$ has **two** solutions.
+- **(D)** three maxima: the curve goes to infinity on both sides, so it cannot end with tops.
+
+Tops and valleys always take turns: valley, top, valley.
 
 ```remember
-**A W. Between two valleys there is always a hill.**
+W shape: two valleys, one hill. $x^2 = 4$ has **±2**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -12137,17 +12287,26 @@ Two minima, one maximum. Option **(B)**.
 ', '**Answer: (C) cannot have more than two extrema and more than three zero crossings.**
 
 ### The idea
-Its slope is a quadratic: at most 2 zeros. Itself: at most 3, at least 1.
+**Extrema** are the tops and valleys. **Zero crossings** are the places where the curve cuts the x axis. How many of each can a cubic have?
 
-### This question
-Option **(C)**.
+- Tops and valleys: there $p''(x) = 0$. The derivative of a cubic is a quadratic. It has at most **2** roots.
+- Crossings: a cubic has at most **3** roots. And at least one: on one side it comes from $-\infty$, on the other it goes to $+\infty$. In between it must cross zero.
+
+### This question, step by step
+Test each statement:
+
+1. **(A)** "no crossing" is impossible for a cubic. False.
+2. **(B)** "up to three extrema" is too many. False.
+3. **(C)** not more than two extrema, not more than three crossings. **True.**
+4. **(D)** "always equal": $x^3$ has no extremum, but one crossing. False.
 
 ### Why not the others
-- **(A)** no extrema: possible ($x^3$), but it always crosses 0 once. The great trap.
-- **(B)**, **(D)** no.
+**(B)** is the main trap: the two numbers, 3 and 2, are exchanged. Remember that the derivative has one degree less, so the extrema are the **smaller** number.
+
+This has a use in control: a third-order system always has at least one **real** pole.
 
 ```remember
-**Degree n: at most n zeros, n − 1 turns.**
+Degree $n$: at most **n** crossings and **n − 1** extrema. Odd degree: at least one crossing.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-38', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -12155,17 +12314,26 @@ Option **(C)**.
 ', solution_md = '**Answer: (C) cannot have more than two extrema and more than three zero crossings.**
 
 ### The idea
-Its slope is a quadratic: at most 2 zeros. Itself: at most 3, at least 1.
+**Extrema** are the tops and valleys. **Zero crossings** are the places where the curve cuts the x axis. How many of each can a cubic have?
 
-### This question
-Option **(C)**.
+- Tops and valleys: there $p''(x) = 0$. The derivative of a cubic is a quadratic. It has at most **2** roots.
+- Crossings: a cubic has at most **3** roots. And at least one: on one side it comes from $-\infty$, on the other it goes to $+\infty$. In between it must cross zero.
+
+### This question, step by step
+Test each statement:
+
+1. **(A)** "no crossing" is impossible for a cubic. False.
+2. **(B)** "up to three extrema" is too many. False.
+3. **(C)** not more than two extrema, not more than three crossings. **True.**
+4. **(D)** "always equal": $x^3$ has no extremum, but one crossing. False.
 
 ### Why not the others
-- **(A)** no extrema: possible ($x^3$), but it always crosses 0 once. The great trap.
-- **(B)**, **(D)** no.
+**(B)** is the main trap: the two numbers, 3 and 2, are exchanged. Remember that the derivative has one degree less, so the extrema are the **smaller** number.
+
+This has a use in control: a third-order system always has at least one **real** pole.
 
 ```remember
-**Degree n: at most n zeros, n − 1 turns.**
+Degree $n$: at most **n** crossings and **n − 1** extrema. Odd degree: at least one crossing.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -12195,17 +12363,29 @@ Option **(C)**.
 ', '**Answer: (D) a maximum.**
 
 ### The idea
-sin t is smaller than t. So the quotient is below 1, and only at 0 it reaches 1.
+At $t = 0$ the formula gives $\dfrac00$. That says nothing. So look at what happens **near** zero. For a small angle the sine is nearly the angle itself, only a tiny bit smaller:
 
-### This question
-Highest at 0. Option **(D)**.
+```formula
+$$\sin t \approx t - \frac{t^3}{6} \quad\Rightarrow\quad \frac{\sin t}{t} \approx 1 - \frac{t^2}{6}$$
+```
+
+### This question, step by step
+1. At $t = 0$ the value (as a limit) is 1.
+2. On both sides something is subtracted: $\dfrac{t^2}{6}$ is positive for plus and minus.
+3. So 1 is the highest value: a **maximum**, option **(D)**.
+
+### Check
+$t = 0.5$: $\dfrac{0.4794}{0.5} = 0.959$, less than 1 ✓. The same at $t = -0.5$.
 
 ### Why not the others
-- **(B)** 0/0: the great trap: the gap is filled by the limit 1.
-- **(A)**, **(C)** no.
+- **(B) discontinuity** is the main trap. Strictly the formula is not defined at 0. But the hole can be filled with 1, and then the curve is quite smooth. The question means this function, and the published keys say (D).
+- **(C)** a point of inflection would need different curvature on both sides. Here both sides fall.
+- **(A)** is upside down.
+
+You know this curve: it is the **sinc**, the spectrum of a rectangular pulse. Its peak sits in the middle.
 
 ```remember
-**The sinc function: hill in the middle, small waves outside.**
+$\sin t < t$: so $\sin t/t$ is highest at **t = 0**, with the value 1.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2010-26', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -12213,17 +12393,29 @@ Highest at 0. Option **(D)**.
 ', solution_md = '**Answer: (D) a maximum.**
 
 ### The idea
-sin t is smaller than t. So the quotient is below 1, and only at 0 it reaches 1.
+At $t = 0$ the formula gives $\dfrac00$. That says nothing. So look at what happens **near** zero. For a small angle the sine is nearly the angle itself, only a tiny bit smaller:
 
-### This question
-Highest at 0. Option **(D)**.
+```formula
+$$\sin t \approx t - \frac{t^3}{6} \quad\Rightarrow\quad \frac{\sin t}{t} \approx 1 - \frac{t^2}{6}$$
+```
+
+### This question, step by step
+1. At $t = 0$ the value (as a limit) is 1.
+2. On both sides something is subtracted: $\dfrac{t^2}{6}$ is positive for plus and minus.
+3. So 1 is the highest value: a **maximum**, option **(D)**.
+
+### Check
+$t = 0.5$: $\dfrac{0.4794}{0.5} = 0.959$, less than 1 ✓. The same at $t = -0.5$.
 
 ### Why not the others
-- **(B)** 0/0: the great trap: the gap is filled by the limit 1.
-- **(A)**, **(C)** no.
+- **(B) discontinuity** is the main trap. Strictly the formula is not defined at 0. But the hole can be filled with 1, and then the curve is quite smooth. The question means this function, and the published keys say (D).
+- **(C)** a point of inflection would need different curvature on both sides. Here both sides fall.
+- **(A)** is upside down.
+
+You know this curve: it is the **sinc**, the spectrum of a rectangular pulse. Its peak sits in the middle.
 
 ```remember
-**The sinc function: hill in the middle, small waves outside.**
+$\sin t < t$: so $\sin t/t$ is highest at **t = 0**, with the value 1.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2010-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -12253,17 +12445,25 @@ Highest at 0. Option **(D)**.
 ', '**Answer: (C) only a *maxima* at $x = 1$.**
 
 ### The idea
-Minus before x²: a hill. One hill, no valley.
+At a top or a bottom of a smooth curve the slope is zero. So solve $f''(x) = 0$. Then look at the sign of the slope: from plus to minus it is a **maximum** (up, then down), from minus to plus a **minimum**. The second derivative tells the same: negative = top, positive = valley.
 
-### This question
-$2-2x = 0$: x = 1. Option **(C)**.
+Look at the sign of $x^2$ first: it is **minus**. So this is a parabola that opens downwards, like a thrown ball. It has one top and no bottom.
+
+### This question, step by step
+1. $f''(x) = 2 - 2x = 0$ at $x = 1$.
+2. $f''''(x) = -2$, negative: a top.
+3. There is no other point with slope zero. So only a maximum at $x = 1$. Option **(C)**.
+
+The value there: $2 - 1 + 3 = 4$.
 
 ### Why not the others
-- **(A)**, **(B)** a parabola never has two turns. The great trap.
-- **(D)** upside down.
+- **(D)** calls it a minimum. This is the main trap for those who stop after step 1 and do not look at the sign.
+- **(A)** and **(B)** add a second point, 5 or −5. A parabola has only one turning point, since its derivative is a straight line and has only one zero.
+
+Without calculus: $f(x) = 4 - (x - 1)^2$. The most that this can be is 4, when the square is zero ✓.
 
 ```remember
-**−x²: frown. +x²: smile.**
+$-x^2$: **one top**. $+x^2$: one bottom. A quadratic never has both.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-27', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -12271,17 +12471,25 @@ $2-2x = 0$: x = 1. Option **(C)**.
 ', solution_md = '**Answer: (C) only a *maxima* at $x = 1$.**
 
 ### The idea
-Minus before x²: a hill. One hill, no valley.
+At a top or a bottom of a smooth curve the slope is zero. So solve $f''(x) = 0$. Then look at the sign of the slope: from plus to minus it is a **maximum** (up, then down), from minus to plus a **minimum**. The second derivative tells the same: negative = top, positive = valley.
 
-### This question
-$2-2x = 0$: x = 1. Option **(C)**.
+Look at the sign of $x^2$ first: it is **minus**. So this is a parabola that opens downwards, like a thrown ball. It has one top and no bottom.
+
+### This question, step by step
+1. $f''(x) = 2 - 2x = 0$ at $x = 1$.
+2. $f''''(x) = -2$, negative: a top.
+3. There is no other point with slope zero. So only a maximum at $x = 1$. Option **(C)**.
+
+The value there: $2 - 1 + 3 = 4$.
 
 ### Why not the others
-- **(A)**, **(B)** a parabola never has two turns. The great trap.
-- **(D)** upside down.
+- **(D)** calls it a minimum. This is the main trap for those who stop after step 1 and do not look at the sign.
+- **(A)** and **(B)** add a second point, 5 or −5. A parabola has only one turning point, since its derivative is a straight line and has only one zero.
+
+Without calculus: $f(x) = 4 - (x - 1)^2$. The most that this can be is 4, when the square is zero ✓.
 
 ```remember
-**−x²: frown. +x²: smile.**
+$-x^2$: **one top**. $+x^2$: one bottom. A quadratic never has both.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -12311,17 +12519,28 @@ $2-2x = 0$: x = 1. Option **(C)**.
 ', '**Answer: (C) 41.**
 
 ### The idea
-In a closed interval also look at the **ends**.
+On a **closed interval** the largest value may also sit at an **end**. Think of a hilly road between two villages: the highest point may be one of the villages. So make a short list: both ends and every turning point inside. Then compare the values.
 
-### This question
-Turns at 2 and 4: 25 and 21. Ends: 21 and $216-324+144+5 = 41$. Option **(C)**.
+### This question, step by step
+1. $f''(x) = 3x^2 - 18x + 24 = 3(x - 2)(x - 4)$. Turning points: 2 and 4, both inside.
+2. The list:
+
+| x | f(x) |
+|---|---|
+| 1 (end) | $1 - 9 + 24 + 5 = 21$ |
+| 2 | $8 - 36 + 48 + 5 = 25$ |
+| 4 | $64 - 144 + 96 + 5 = 21$ |
+| 6 (end) | $216 - 324 + 144 + 5 = 41$ |
+
+3. The largest is **41**, at the end $x = 6$. Option **(C)**.
 
 ### Why not the others
-- **(B) 25** the hill inside. The great trap.
-- **(A)**, **(D)** no.
+- **(B) 25** is the local maximum at $x = 2$. This is the main trap. It is only the top of a small hill. Behind $x = 4$ the curve climbs higher.
+- **(A) 21** is the smallest value in the list.
+- **(D) 46** is a slip in the arithmetic: 5 was added twice.
 
 ```remember
-**A list: ends and turns. Take the largest.**
+"In the interval [a, b]": always calculate the **two ends**, too.
 ```
 
 *Official key: C.*
@@ -12331,17 +12550,28 @@ Turns at 2 and 4: 25 and 21. Ends: 21 and $216-324+144+5 = 41$. Option **(C)**.
 ', solution_md = '**Answer: (C) 41.**
 
 ### The idea
-In a closed interval also look at the **ends**.
+On a **closed interval** the largest value may also sit at an **end**. Think of a hilly road between two villages: the highest point may be one of the villages. So make a short list: both ends and every turning point inside. Then compare the values.
 
-### This question
-Turns at 2 and 4: 25 and 21. Ends: 21 and $216-324+144+5 = 41$. Option **(C)**.
+### This question, step by step
+1. $f''(x) = 3x^2 - 18x + 24 = 3(x - 2)(x - 4)$. Turning points: 2 and 4, both inside.
+2. The list:
+
+| x | f(x) |
+|---|---|
+| 1 (end) | $1 - 9 + 24 + 5 = 21$ |
+| 2 | $8 - 36 + 48 + 5 = 25$ |
+| 4 | $64 - 144 + 96 + 5 = 21$ |
+| 6 (end) | $216 - 324 + 144 + 5 = 41$ |
+
+3. The largest is **41**, at the end $x = 6$. Option **(C)**.
 
 ### Why not the others
-- **(B) 25** the hill inside. The great trap.
-- **(A)**, **(D)** no.
+- **(B) 25** is the local maximum at $x = 2$. This is the main trap. It is only the top of a small hill. Behind $x = 4$ the curve climbs higher.
+- **(A) 21** is the smallest value in the list.
+- **(D) 46** is a slip in the arithmetic: 5 was added twice.
 
 ```remember
-**A list: ends and turns. Take the largest.**
+"In the interval [a, b]": always calculate the **two ends**, too.
 ```
 
 *Official key: C.*
@@ -12373,17 +12603,25 @@ Turns at 2 and 4: 25 and 21. Ends: 21 and $216-324+144+5 = 41$. Option **(C)**.
 ', '**Answer: (A) $e^{-1}$.**
 
 ### The idea
-x pulls up, $e^{-x}$ pulls down. At the top they are in balance.
+At a top or a bottom of a smooth curve the slope is zero. So solve $f''(x) = 0$. Then look at the sign of the slope: from plus to minus it is a **maximum** (up, then down), from minus to plus a **minimum**. The second derivative tells the same: negative = top, positive = valley.
 
-### This question
-$e^{-x}(1-x) = 0$: x = 1: $e^{-1}$. Option **(A)**.
+Here two things fight: $x$ grows, $e^{-x}$ falls. At first the growth wins, later the fall. In between there is a top.
+
+### This question, step by step
+1. Product rule: $f''(x) = e^{-x} - xe^{-x} = e^{-x}(1 - x)$.
+2. $e^{-x}$ is never zero. So $x = 1$.
+3. Before 1 the slope is positive, after it negative: a maximum ✓.
+4. The value: $f(1) = 1\times e^{-1} = e^{-1} = 0.368$. Option **(A)**.
 
 ### Why not the others
-- **(B)** the sign. The great trap.
-- **(C)**, **(D)** no.
+- **(B) $e$** forgets the minus sign in the exponent. This is the main trap. At $x = 1$ the factor is $1/e$.
+- **(C)** $1 - e^{-1} = 0.632$ is known from charging a capacitor. It has nothing to do with this.
+- **(D)** $1 + e^{-1}$ is larger than 1. But $xe^{-x}$ never gets there: at $x = 1$ it is $0.37$, at $x = 2$ only $0.27$.
+
+This curve is the impulse response of a **critically damped** system, $te^{-t}$. So its peak comes just at one time constant.
 
 ```remember
-**The step answer of a critically damped circuit has this hump.**
+$x\,e^{-ax}$: top at $x = \dfrac1a$. The question asks for the **value**, not the place.
 ```
 
 *Official key: A.*
@@ -12393,17 +12631,25 @@ $e^{-x}(1-x) = 0$: x = 1: $e^{-1}$. Option **(A)**.
 ', solution_md = '**Answer: (A) $e^{-1}$.**
 
 ### The idea
-x pulls up, $e^{-x}$ pulls down. At the top they are in balance.
+At a top or a bottom of a smooth curve the slope is zero. So solve $f''(x) = 0$. Then look at the sign of the slope: from plus to minus it is a **maximum** (up, then down), from minus to plus a **minimum**. The second derivative tells the same: negative = top, positive = valley.
 
-### This question
-$e^{-x}(1-x) = 0$: x = 1: $e^{-1}$. Option **(A)**.
+Here two things fight: $x$ grows, $e^{-x}$ falls. At first the growth wins, later the fall. In between there is a top.
+
+### This question, step by step
+1. Product rule: $f''(x) = e^{-x} - xe^{-x} = e^{-x}(1 - x)$.
+2. $e^{-x}$ is never zero. So $x = 1$.
+3. Before 1 the slope is positive, after it negative: a maximum ✓.
+4. The value: $f(1) = 1\times e^{-1} = e^{-1} = 0.368$. Option **(A)**.
 
 ### Why not the others
-- **(B)** the sign. The great trap.
-- **(C)**, **(D)** no.
+- **(B) $e$** forgets the minus sign in the exponent. This is the main trap. At $x = 1$ the factor is $1/e$.
+- **(C)** $1 - e^{-1} = 0.632$ is known from charging a capacitor. It has nothing to do with this.
+- **(D)** $1 + e^{-1}$ is larger than 1. But $xe^{-x}$ never gets there: at $x = 1$ it is $0.37$, at $x = 2$ only $0.27$.
+
+This curve is the impulse response of a **critically damped** system, $te^{-t}$. So its peak comes just at one time constant.
 
 ```remember
-**The step answer of a critically damped circuit has this hump.**
+$x\,e^{-ax}$: top at $x = \dfrac1a$. The question asks for the **value**, not the place.
 ```
 
 *Official key: A.*
@@ -12435,17 +12681,27 @@ $e^{-x}(1-x) = 0$: x = 1: $e^{-1}$. Option **(A)**.
 ', '**Answer: (C) 1.**
 
 ### The idea
-Something squared, then a cube root: never below 0. It is 0 at x = 1.
+The exponent $\frac23$ means: first square, then take the cube root. A square is never negative. So the function can never be below zero. Where is it zero?
 
-### This question
-Option **(C)**.
+### This question, step by step
+1. $f(x) = \sqrt[3]{(x - 1)^2} \ge 0$.
+2. It is 0 only for $x - 1 = 0$, so at $x = 1$.
+3. Zero is the lowest value possible: the minimum is at **x = 1**, option **(C)**.
+
+### Check
+$f(0) = \sqrt[3]{1} = 1$ and $f(2) = 1$: both higher ✓.
 
 ### Why not the others
-- **(A)** the great trap: setting the slope to 0 finds nothing; at 1 there is a sharp point without a slope.
-- **(B)**, **(D)** no.
+The usual way, $f'' = 0$, leads into a trap here:
+
+- $f''(x) = \dfrac{2}{3\sqrt[3]{x - 1}}$ is **never** zero. So one may think that there is no minimum, or look for it at infinity. That gives **(A)** and **(D)**.
+- But at $x = 1$ the derivative does not exist: the curve has a sharp point there, like a beak. Such points can also be minima.
+- **(B) 0** forgets the shift by 1. It would be right for $x^{2/3}$.
+
+So candidates for extrema are: slope zero **or** slope not existing (or an end of the interval).
 
 ```remember
-**Extrema can also sit where the slope does not exist.**
+Even power on top: never negative. The minimum lies where the **bracket is zero**.
 ```
 
 *Official key: C.*
@@ -12455,17 +12711,27 @@ Option **(C)**.
 ', solution_md = '**Answer: (C) 1.**
 
 ### The idea
-Something squared, then a cube root: never below 0. It is 0 at x = 1.
+The exponent $\frac23$ means: first square, then take the cube root. A square is never negative. So the function can never be below zero. Where is it zero?
 
-### This question
-Option **(C)**.
+### This question, step by step
+1. $f(x) = \sqrt[3]{(x - 1)^2} \ge 0$.
+2. It is 0 only for $x - 1 = 0$, so at $x = 1$.
+3. Zero is the lowest value possible: the minimum is at **x = 1**, option **(C)**.
+
+### Check
+$f(0) = \sqrt[3]{1} = 1$ and $f(2) = 1$: both higher ✓.
 
 ### Why not the others
-- **(A)** the great trap: setting the slope to 0 finds nothing; at 1 there is a sharp point without a slope.
-- **(B)**, **(D)** no.
+The usual way, $f'' = 0$, leads into a trap here:
+
+- $f''(x) = \dfrac{2}{3\sqrt[3]{x - 1}}$ is **never** zero. So one may think that there is no minimum, or look for it at infinity. That gives **(A)** and **(D)**.
+- But at $x = 1$ the derivative does not exist: the curve has a sharp point there, like a beak. Such points can also be minima.
+- **(B) 0** forgets the shift by 1. It would be right for $x^{2/3}$.
+
+So candidates for extrema are: slope zero **or** slope not existing (or an end of the interval).
 
 ```remember
-**Extrema can also sit where the slope does not exist.**
+Even power on top: never negative. The minimum lies where the **bracket is zero**.
 ```
 
 *Official key: C.*
@@ -12497,17 +12763,29 @@ Option **(C)**.
 ', '**Answer: (B) 28.**
 
 ### The idea
-Turns: $3(x-4)(x+2)$: only −2 is inside. Then the ends.
+On a **closed interval** the largest value may also sit at an **end**. Think of a hilly road between two villages: the highest point may be one of the villages. So make a short list: both ends and every turning point inside. Then compare the values.
 
-### This question
-$f(-2) = 128$; $f(-3) = 118$; $f(3) = 28$. Option **(B)**.
+### This question, step by step
+1. $f''(x) = 3x^2 - 6x - 24 = 3(x - 4)(x + 2)$. Turning points: $x = 4$ and $x = -2$.
+2. Is each one inside $[-3, 3]$? $-2$ yes. **4 no.** Throw it out.
+3. The list:
+
+| x | f(x) |
+|---|---|
+| −3 (end) | $-27 - 27 + 72 + 100 = 118$ |
+| −2 | $-8 - 12 + 48 + 100 = 128$ |
+| 3 (end) | $27 - 27 - 72 + 100 = 28$ |
+
+4. The smallest is **28**, at $x = 3$. Option **(B)**.
 
 ### Why not the others
-- **(A) 20** at x = 4: outside. The great trap.
-- **(C)**, **(D)** no.
+- **(A) 20** is $f(4)$, the true bottom of the valley. This is the main trap. But the interval ends at 3, before the bottom is reached.
+- **(C) 16** and **(D) 32** are not values at any of these points.
+
+So the curve is still falling at the end of the interval. The lowest allowed point is then the end itself.
 
 ```remember
-**First throw out turns outside the interval.**
+Turning point found: first ask whether it lies **inside** the interval.
 ```
 
 *Official key: B.*
@@ -12517,17 +12795,29 @@ $f(-2) = 128$; $f(-3) = 118$; $f(3) = 28$. Option **(B)**.
 ', solution_md = '**Answer: (B) 28.**
 
 ### The idea
-Turns: $3(x-4)(x+2)$: only −2 is inside. Then the ends.
+On a **closed interval** the largest value may also sit at an **end**. Think of a hilly road between two villages: the highest point may be one of the villages. So make a short list: both ends and every turning point inside. Then compare the values.
 
-### This question
-$f(-2) = 128$; $f(-3) = 118$; $f(3) = 28$. Option **(B)**.
+### This question, step by step
+1. $f''(x) = 3x^2 - 6x - 24 = 3(x - 4)(x + 2)$. Turning points: $x = 4$ and $x = -2$.
+2. Is each one inside $[-3, 3]$? $-2$ yes. **4 no.** Throw it out.
+3. The list:
+
+| x | f(x) |
+|---|---|
+| −3 (end) | $-27 - 27 + 72 + 100 = 118$ |
+| −2 | $-8 - 12 + 48 + 100 = 128$ |
+| 3 (end) | $27 - 27 - 72 + 100 = 28$ |
+
+4. The smallest is **28**, at $x = 3$. Option **(B)**.
 
 ### Why not the others
-- **(A) 20** at x = 4: outside. The great trap.
-- **(C)**, **(D)** no.
+- **(A) 20** is $f(4)$, the true bottom of the valley. This is the main trap. But the interval ends at 3, before the bottom is reached.
+- **(C) 16** and **(D) 32** are not values at any of these points.
+
+So the curve is still falling at the end of the interval. The lowest allowed point is then the end itself.
 
 ```remember
-**First throw out turns outside the interval.**
+Turning point found: first ask whether it lies **inside** the interval.
 ```
 
 *Official key: B.*
@@ -12559,17 +12849,25 @@ $f(-2) = 128$; $f(-3) = 118$; $f(3) = 28$. Option **(B)**.
 ', '**Answer: (A) $0$.**
 
 ### The idea
-Between 1 and 2 the signs are +, +, −: below zero. At the ends it is 0.
+On a closed interval compare the ends and the turning points **inside**. But here a look at the signs is even faster.
 
-### This question
-The largest is 0. Option **(A)**.
+### This question, step by step
+1. Ends: $f(1) = 1\times0\times(-1) = 0$ and $f(2) = 2\times1\times0 = 0$.
+2. In between: $x$ is plus, $(x - 1)$ is plus, $(x - 2)$ is **minus**. The product is negative.
+3. So nothing inside is higher than zero. The maximum is **0**, option **(A)**.
+
+### Check
+$f(1.5) = 1.5\times0.5\times(-0.5) = -0.375$ ✓, below zero.
 
 ### Why not the others
-- **(B) 0.385** the hill at x = 0.42: outside. The great trap.
-- **(C)** the lowest. **(D)** no.
+- **(B) 0.385** is the local maximum of the whole curve. This is the main trap. $f'' = 3x^2 - 6x + 2 = 0$ gives $x = 1 \pm 0.577$, so 0.42 and 1.58. The top is at 0.42. That lies **outside** [1, 2].
+- **(C) −0.385** is the lowest value in the interval, at 1.58.
+- **(D) 1** is not reached here at all.
+
+The examiner chose the interval so that the known maximum lies just outside. It is typical for GATE.
 
 ```remember
-**Look at the signs first.**
+First look at the **interval**, then at the turning points. Only those inside count.
 ```
 
 *Official key: 0.*
@@ -12579,17 +12877,25 @@ The largest is 0. Option **(A)**.
 ', solution_md = '**Answer: (A) $0$.**
 
 ### The idea
-Between 1 and 2 the signs are +, +, −: below zero. At the ends it is 0.
+On a closed interval compare the ends and the turning points **inside**. But here a look at the signs is even faster.
 
-### This question
-The largest is 0. Option **(A)**.
+### This question, step by step
+1. Ends: $f(1) = 1\times0\times(-1) = 0$ and $f(2) = 2\times1\times0 = 0$.
+2. In between: $x$ is plus, $(x - 1)$ is plus, $(x - 2)$ is **minus**. The product is negative.
+3. So nothing inside is higher than zero. The maximum is **0**, option **(A)**.
+
+### Check
+$f(1.5) = 1.5\times0.5\times(-0.5) = -0.375$ ✓, below zero.
 
 ### Why not the others
-- **(B) 0.385** the hill at x = 0.42: outside. The great trap.
-- **(C)** the lowest. **(D)** no.
+- **(B) 0.385** is the local maximum of the whole curve. This is the main trap. $f'' = 3x^2 - 6x + 2 = 0$ gives $x = 1 \pm 0.577$, so 0.42 and 1.58. The top is at 0.42. That lies **outside** [1, 2].
+- **(C) −0.385** is the lowest value in the interval, at 1.58.
+- **(D) 1** is not reached here at all.
+
+The examiner chose the interval so that the known maximum lies just outside. It is typical for GATE.
 
 ```remember
-**Look at the signs first.**
+First look at the **interval**, then at the turning points. Only those inside count.
 ```
 
 *Official key: 0.*
@@ -12621,17 +12927,30 @@ The largest is 0. Option **(A)**.
 ', '**Answer: (C) 12.0.**
 
 ### The idea
-Turns and ends.
+On a **closed interval** the largest value may also sit at an **end**. Think of a hilly road between two villages: the highest point may be one of the villages. So make a short list: both ends and every turning point inside. Then compare the values.
 
-### This question
-Turns: 5/9 (7.1) and 1 (7). Ends: 6 and $24-28+10+6 = 12$. Option **(C)**.
+### This question, step by step
+1. $f''(x) = 9x^2 - 14x + 5 = (9x - 5)(x - 1)$. Turning points: $\frac59$ and 1, both inside.
+2. The list:
+
+| x | f(x) |
+|---|---|
+| 0 (end) | 6 |
+| 5/9 | 7.13 |
+| 1 | $3 - 7 + 5 + 6 = 7$ |
+| 2 (end) | $24 - 28 + 10 + 6 = 12$ |
+
+3. The largest is **12.0**, at $x = 2$. Option **(C)** (official range 11.5 to 12.5).
 
 ### Why not the others
-- **(A) 7.1** the hill. The great trap.
-- **(B)**, **(D)** no.
+- **(A) 7.1** is the local maximum at $\frac59$. This is the main trap.
+- **(B) 6.0** is the value at the other end.
+- **(D) 16.0** is a slip in the arithmetic at $x = 2$.
+
+Save time: $f(5/9)$ is awkward to calculate. But at $x = 1$, close by, the value is 7, and the hill in between is flat. So it can never come near to 12. In the examination skip it.
 
 ```remember
-**The end won again.**
+A cubic with $+x^3$ climbs at the end. So test the **right end** first.
 ```
 
 *Official key: 11.5 to 12.5.*
@@ -12641,17 +12960,30 @@ Turns: 5/9 (7.1) and 1 (7). Ends: 6 and $24-28+10+6 = 12$. Option **(C)**.
 ', solution_md = '**Answer: (C) 12.0.**
 
 ### The idea
-Turns and ends.
+On a **closed interval** the largest value may also sit at an **end**. Think of a hilly road between two villages: the highest point may be one of the villages. So make a short list: both ends and every turning point inside. Then compare the values.
 
-### This question
-Turns: 5/9 (7.1) and 1 (7). Ends: 6 and $24-28+10+6 = 12$. Option **(C)**.
+### This question, step by step
+1. $f''(x) = 9x^2 - 14x + 5 = (9x - 5)(x - 1)$. Turning points: $\frac59$ and 1, both inside.
+2. The list:
+
+| x | f(x) |
+|---|---|
+| 0 (end) | 6 |
+| 5/9 | 7.13 |
+| 1 | $3 - 7 + 5 + 6 = 7$ |
+| 2 (end) | $24 - 28 + 10 + 6 = 12$ |
+
+3. The largest is **12.0**, at $x = 2$. Option **(C)** (official range 11.5 to 12.5).
 
 ### Why not the others
-- **(A) 7.1** the hill. The great trap.
-- **(B)**, **(D)** no.
+- **(A) 7.1** is the local maximum at $\frac59$. This is the main trap.
+- **(B) 6.0** is the value at the other end.
+- **(D) 16.0** is a slip in the arithmetic at $x = 2$.
+
+Save time: $f(5/9)$ is awkward to calculate. But at $x = 1$, close by, the value is 7, and the hill in between is flat. So it can never come near to 12. In the examination skip it.
 
 ```remember
-**The end won again.**
+A cubic with $+x^3$ climbs at the end. So test the **right end** first.
 ```
 
 *Official key: 11.5 to 12.5.*
@@ -12683,17 +13015,25 @@ Turns: 5/9 (7.1) and 1 (7). Ends: 6 and $24-28+10+6 = 12$. Option **(C)**.
 ', '**Answer: (A) 7 and 1/4.**
 
 ### The idea
-A smile: lowest at its bottom, highest at the end farther away.
+On a **closed interval** the largest value may also sit at an **end**. Think of a hilly road between two villages: the highest point may be one of the villages. So make a short list: both ends and every turning point inside. Then compare the values.
 
-### This question
-Bottom at −½: $\tfrac34-\tfrac32+1 = \tfrac14$. At −2: 7. Option **(A)**.
+This one is a parabola that opens **upwards** ($+3x^2$). So the bottom is at the turning point, if it lies inside. The top must be at one of the ends.
+
+### This question, step by step
+1. $y'' = 6x + 3 = 0$ at $x = -\frac12$. It lies inside $[-2, 0]$ ✓.
+2. $y(-\frac12) = 3\times\frac14 - \frac32 + 1 = \frac14$: the minimum.
+3. Ends: $y(-2) = 12 - 6 + 1 = 7$. $y(0) = 1$.
+4. Maximum **7**, minimum **1/4**. Option **(A)**.
 
 ### Why not the others
-- **(B)** only the two ends. The great trap.
-- **(C)** the x values. **(D)** no.
+- **(B) 7 and 1** compares only the two ends. This is the main trap, the opposite of the usual one: here the turning point was forgotten.
+- **(D) 1 and 1/4** forgets the left end.
+- **(C)** −2 and −1/2 are the **places** x, not the values y. Read what is asked.
+
+A quick check: the left end is farther away from $-\frac12$ (1.5) than the right one (0.5). So it lies higher ✓.
 
 ```remember
-**Bottom at −b/2a.**
+Upward parabola: bottom at $-\dfrac{b}{2a}$, top at the **farther** end.
 ```
 
 *Official key: A.*
@@ -12703,17 +13043,25 @@ Bottom at −½: $\tfrac34-\tfrac32+1 = \tfrac14$. At −2: 7. Option **(A)**.
 ', solution_md = '**Answer: (A) 7 and 1/4.**
 
 ### The idea
-A smile: lowest at its bottom, highest at the end farther away.
+On a **closed interval** the largest value may also sit at an **end**. Think of a hilly road between two villages: the highest point may be one of the villages. So make a short list: both ends and every turning point inside. Then compare the values.
 
-### This question
-Bottom at −½: $\tfrac34-\tfrac32+1 = \tfrac14$. At −2: 7. Option **(A)**.
+This one is a parabola that opens **upwards** ($+3x^2$). So the bottom is at the turning point, if it lies inside. The top must be at one of the ends.
+
+### This question, step by step
+1. $y'' = 6x + 3 = 0$ at $x = -\frac12$. It lies inside $[-2, 0]$ ✓.
+2. $y(-\frac12) = 3\times\frac14 - \frac32 + 1 = \frac14$: the minimum.
+3. Ends: $y(-2) = 12 - 6 + 1 = 7$. $y(0) = 1$.
+4. Maximum **7**, minimum **1/4**. Option **(A)**.
 
 ### Why not the others
-- **(B)** only the two ends. The great trap.
-- **(C)** the x values. **(D)** no.
+- **(B) 7 and 1** compares only the two ends. This is the main trap, the opposite of the usual one: here the turning point was forgotten.
+- **(D) 1 and 1/4** forgets the left end.
+- **(C)** −2 and −1/2 are the **places** x, not the values y. Read what is asked.
+
+A quick check: the left end is farther away from $-\frac12$ (1.5) than the right one (0.5). So it lies higher ✓.
 
 ```remember
-**Bottom at −b/2a.**
+Upward parabola: bottom at $-\dfrac{b}{2a}$, top at the **farther** end.
 ```
 
 *Official key: A.*
@@ -12745,17 +13093,24 @@ Bottom at −½: $\tfrac34-\tfrac32+1 = \tfrac14$. At −2: 7. Option **(A)**.
 ', '**Answer: (C) exactly one local minimum in $(0, 1)$.**
 
 ### The idea
-f″ > 0: the curve bends upwards all the way, like a bowl. A bowl has one bottom.
+$f''''$ is the slope of the slope. If $f'''' > 0$ everywhere, the slope only **grows**: the curve always bends upwards, like a bowl. How often can a growing quantity be zero? Only **once**.
 
-### This question
-Option **(C)**.
+### This question, step by step
+1. $f''(x_0) = 0$ for one point.
+2. $f''$ is growing. So before $x_0$ it is negative: the curve falls. After it, positive: the curve rises.
+3. Falling, then rising: a **minimum** at $x_0$.
+4. $f''$ can never become zero again. So there is exactly one, option **(C)**.
+
+### Check
+Example: $f(x) = (x - \frac12)^2$. $f'''' = 2 > 0$, one minimum at $\frac12$ ✓.
 
 ### Why not the others
-- **(D)** between two bottoms it would have to bend down. The great trap.
-- **(A)**, **(B)** no.
+- **(D)** two minima: between two valleys there would have to be a hill. At a hill the curve bends downwards, $f'''' < 0$. That is excluded. This is the main trap.
+- **(B)** a maximum also needs $f'''' \le 0$.
+- **(A)** would be possible without the first condition. For example $e^x$ bends upwards, but has no bottom. But here $f''(x_0) = 0$ is given.
 
 ```remember
-**f″ > 0: bowl. f″ < 0: hill.**
+Bends upwards everywhere: **at most one** valley. Slope zero given: exactly one.
 ```
 
 *Official key: C.*
@@ -12765,17 +13120,24 @@ Option **(C)**.
 ', solution_md = '**Answer: (C) exactly one local minimum in $(0, 1)$.**
 
 ### The idea
-f″ > 0: the curve bends upwards all the way, like a bowl. A bowl has one bottom.
+$f''''$ is the slope of the slope. If $f'''' > 0$ everywhere, the slope only **grows**: the curve always bends upwards, like a bowl. How often can a growing quantity be zero? Only **once**.
 
-### This question
-Option **(C)**.
+### This question, step by step
+1. $f''(x_0) = 0$ for one point.
+2. $f''$ is growing. So before $x_0$ it is negative: the curve falls. After it, positive: the curve rises.
+3. Falling, then rising: a **minimum** at $x_0$.
+4. $f''$ can never become zero again. So there is exactly one, option **(C)**.
+
+### Check
+Example: $f(x) = (x - \frac12)^2$. $f'''' = 2 > 0$, one minimum at $\frac12$ ✓.
 
 ### Why not the others
-- **(D)** between two bottoms it would have to bend down. The great trap.
-- **(A)**, **(B)** no.
+- **(D)** two minima: between two valleys there would have to be a hill. At a hill the curve bends downwards, $f'''' < 0$. That is excluded. This is the main trap.
+- **(B)** a maximum also needs $f'''' \le 0$.
+- **(A)** would be possible without the first condition. For example $e^x$ bends upwards, but has no bottom. But here $f''(x_0) = 0$ is given.
 
 ```remember
-**f″ > 0: bowl. f″ < 0: hill.**
+Bends upwards everywhere: **at most one** valley. Slope zero given: exactly one.
 ```
 
 *Official key: C.*
@@ -12807,17 +13169,31 @@ Option **(C)**.
 ', '**Answer: (A) $x \in (1, 2)$.**
 
 ### The idea
-The slope of an integral is what stands inside. It falls where that is negative.
+Must we solve the integral? No. "Decreases" asks for the sign of the **derivative**. And the derivative of an integral with the upper limit $x$ is simply the function inside, taken at $x$:
 
-### This question
-$e^x$ is always positive; $(x-1)(x-2)$ is negative between 1 and 2. Option **(A)**.
+```formula
+$$\frac{d}{dx}\int_0^x g(t)\,dt = g(x)$$
+```
+
+Think of a tank: $f$ is the water level, $g$ is the flow. The level falls when the flow is negative.
+
+### This question, step by step
+1. $f''(x) = e^x(x - 1)(x - 2)$.
+2. $e^x$ is always positive. So only the brackets decide.
+3. Between 1 and 2: $(x - 1)$ is positive, $(x - 2)$ negative. Product negative: $f$ **decreases**.
+4. Outside, both have the same sign: $f$ increases.
+5. Option **(A)**: $(1, 2)$.
+
+### Check
+$x = 1.5$: $0.5\times(-0.5) = -0.25$ ✓ negative.
 
 ### Why not the others
-- **(C)** both brackets minus: plus. The great trap.
-- **(B)**, **(D)** positive too.
+- **(C)** $(0, 1)$ and **(D)** $(0.5, 1)$: both brackets are negative, the product is positive.
+- **(B)** $(2, 3)$: both positive.
+- The main trap is to look where the integral itself is negative, or to begin solving it. That costs five minutes.
 
 ```remember
-**d/dx of ∫₀ˣ g = g(x).**
+$\dfrac{d}{dx}$ of an integral up to $x$: **take away the sign ∫**, put $x$ for $t$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2022-41', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -12825,17 +13201,31 @@ $e^x$ is always positive; $(x-1)(x-2)$ is negative between 1 and 2. Option **(A)
 ', solution_md = '**Answer: (A) $x \in (1, 2)$.**
 
 ### The idea
-The slope of an integral is what stands inside. It falls where that is negative.
+Must we solve the integral? No. "Decreases" asks for the sign of the **derivative**. And the derivative of an integral with the upper limit $x$ is simply the function inside, taken at $x$:
 
-### This question
-$e^x$ is always positive; $(x-1)(x-2)$ is negative between 1 and 2. Option **(A)**.
+```formula
+$$\frac{d}{dx}\int_0^x g(t)\,dt = g(x)$$
+```
+
+Think of a tank: $f$ is the water level, $g$ is the flow. The level falls when the flow is negative.
+
+### This question, step by step
+1. $f''(x) = e^x(x - 1)(x - 2)$.
+2. $e^x$ is always positive. So only the brackets decide.
+3. Between 1 and 2: $(x - 1)$ is positive, $(x - 2)$ negative. Product negative: $f$ **decreases**.
+4. Outside, both have the same sign: $f$ increases.
+5. Option **(A)**: $(1, 2)$.
+
+### Check
+$x = 1.5$: $0.5\times(-0.5) = -0.25$ ✓ negative.
 
 ### Why not the others
-- **(C)** both brackets minus: plus. The great trap.
-- **(B)**, **(D)** positive too.
+- **(C)** $(0, 1)$ and **(D)** $(0.5, 1)$: both brackets are negative, the product is positive.
+- **(B)** $(2, 3)$: both positive.
+- The main trap is to look where the integral itself is negative, or to begin solving it. That costs five minutes.
 
 ```remember
-**d/dx of ∫₀ˣ g = g(x).**
+$\dfrac{d}{dx}$ of an integral up to $x$: **take away the sign ∫**, put $x$ for $t$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2022-41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -12865,17 +13255,25 @@ $e^x$ is always positive; $(x-1)(x-2)$ is negative between 1 and 2. Option **(A)
 ', '**Answer: (B) $f(t)$ cannot have two distinct local minima.**
 
 ### The idea
-Bent upwards everywhere: a bowl. But the bowl may be endlessly tilted.
+$f'''' > 0$ everywhere means: the slope only grows. The curve is bent upwards, like a hanging rope. How often can such a curve have slope zero? At most **once**. But it may also be never.
 
-### This question
-Two bottoms are impossible. Option **(B)**.
+### This question, step by step
+Test each statement, best with an example:
+
+1. **(A)** "at least one minimum": take $e^t$. It bends upwards everywhere, but falls for ever towards the left. No minimum. **False.**
+2. **(B)** "not two minima": two valleys need a hill between them, and there $f'''' \le 0$. Not allowed. **True.**
+3. **(C)** "at least one maximum": a top needs $f'''' \le 0$. **False.**
+4. **(D)** "the minimum value is not negative": take $t^2 - 5$. Its minimum is −5. **False.**
+5. Only **(B)**.
 
 ### Why not the others
-- **(A)** $e^t$ is bent upwards and has no minimum. The great trap.
-- **(C)** never. **(D)** $t^2-5$.
+- **(A)** is the main trap. In our mind such a curve looks like a U. But half of a U, like $e^t$, is allowed as well.
+- **(D)** mixes up two things: $f''''$ positive says how the curve **bends**, not how high it lies.
+
+In a question with "always true", one single counterexample throws a statement out. So collect a few simple functions: $t^2$, $e^t$, $t^2 - 5$.
 
 ```remember
-**"Always true": look for one counterexample.**
+$f'''' > 0$: **at most** one minimum, never a maximum.
 ```
 ', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2024-43', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -12883,17 +13281,25 @@ Two bottoms are impossible. Option **(B)**.
 ', solution_md = '**Answer: (B) $f(t)$ cannot have two distinct local minima.**
 
 ### The idea
-Bent upwards everywhere: a bowl. But the bowl may be endlessly tilted.
+$f'''' > 0$ everywhere means: the slope only grows. The curve is bent upwards, like a hanging rope. How often can such a curve have slope zero? At most **once**. But it may also be never.
 
-### This question
-Two bottoms are impossible. Option **(B)**.
+### This question, step by step
+Test each statement, best with an example:
+
+1. **(A)** "at least one minimum": take $e^t$. It bends upwards everywhere, but falls for ever towards the left. No minimum. **False.**
+2. **(B)** "not two minima": two valleys need a hill between them, and there $f'''' \le 0$. Not allowed. **True.**
+3. **(C)** "at least one maximum": a top needs $f'''' \le 0$. **False.**
+4. **(D)** "the minimum value is not negative": take $t^2 - 5$. Its minimum is −5. **False.**
+5. Only **(B)**.
 
 ### Why not the others
-- **(A)** $e^t$ is bent upwards and has no minimum. The great trap.
-- **(C)** never. **(D)** $t^2-5$.
+- **(A)** is the main trap. In our mind such a curve looks like a U. But half of a U, like $e^t$, is allowed as well.
+- **(D)** mixes up two things: $f''''$ positive says how the curve **bends**, not how high it lies.
+
+In a question with "always true", one single counterexample throws a statement out. So collect a few simple functions: $t^2$, $e^t$, $t^2 - 5$.
 
 ```remember
-**"Always true": look for one counterexample.**
+$f'''' > 0$: **at most** one minimum, never a maximum.
 ```
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -12927,17 +13333,30 @@ Two bottoms are impossible. Option **(B)**.
 ', '**Answer: (B) 1.**
 
 ### The idea
-By parts: $xe^x-e^x$.
+A product of two different kinds of functions, $x$ and $e^x$: use **integration by parts**. It is the product rule read backwards.
 
-### This question
-Top: 0. Bottom: −1. So 1. Option **(B)**.
+```formula
+$$\int u\,dv = u\,v - \int v\,du$$
+```
+
+Choose as $u$ the part that gets simpler when you differentiate it. $x$ becomes 1. $e^x$ stays as it is.
+
+### This question, step by step
+1. $u = x$, $dv = e^xdx$. So $du = dx$, $v = e^x$.
+2. $\displaystyle\int xe^xdx = xe^x - e^x$.
+3. At 1: $e - e = 0$. At 0: $0 - 1 = -1$.
+4. $P = 0 - (-1) = $ **1**, option **(B)**.
+
+### Check
+Rough estimate: the curve goes from 0 to $e = 2.72$, bent upwards. The triangle under it would have the area 1.36. Because of the bend it is less ✓.
 
 ### Why not the others
-- **(A)** forgets the lower end. The great trap.
-- **(C)** too large: x e^x averages less. **(D)** no.
+- **(A) 0** forgets the lower limit: at 0 the term $-e^0$ is not zero. This is the main trap.
+- **(C) $e$** is only $xe^x$ at 1. The second part is missing.
+- **(D) $1/e$** is a slip in the sign of the exponent.
 
 ```remember
-$\int xe^x = e^x(x-1)$.
+Always put in the **lower** limit, too: $e^0 = 1$, not 0.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-1', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -12945,17 +13364,30 @@ $\int xe^x = e^x(x-1)$.
 ', solution_md = '**Answer: (B) 1.**
 
 ### The idea
-By parts: $xe^x-e^x$.
+A product of two different kinds of functions, $x$ and $e^x$: use **integration by parts**. It is the product rule read backwards.
 
-### This question
-Top: 0. Bottom: −1. So 1. Option **(B)**.
+```formula
+$$\int u\,dv = u\,v - \int v\,du$$
+```
+
+Choose as $u$ the part that gets simpler when you differentiate it. $x$ becomes 1. $e^x$ stays as it is.
+
+### This question, step by step
+1. $u = x$, $dv = e^xdx$. So $du = dx$, $v = e^x$.
+2. $\displaystyle\int xe^xdx = xe^x - e^x$.
+3. At 1: $e - e = 0$. At 0: $0 - 1 = -1$.
+4. $P = 0 - (-1) = $ **1**, option **(B)**.
+
+### Check
+Rough estimate: the curve goes from 0 to $e = 2.72$, bent upwards. The triangle under it would have the area 1.36. Because of the bend it is less ✓.
 
 ### Why not the others
-- **(A)** forgets the lower end. The great trap.
-- **(C)** too large: x e^x averages less. **(D)** no.
+- **(A) 0** forgets the lower limit: at 0 the term $-e^0$ is not zero. This is the main trap.
+- **(C) $e$** is only $xe^x$ at 1. The second part is missing.
+- **(D) $1/e$** is a slip in the sign of the exponent.
 
 ```remember
-$\int xe^x = e^x(x-1)$.
+Always put in the **lower** limit, too: $e^0 = 1$, not 0.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -12985,17 +13417,27 @@ $\int xe^x = e^x(x-1)$.
 ', '**Answer: (D) $(1/2)\sin t$.**
 
 ### The idea
-Product into a sum. The part that still swings with τ gives 0 over a full round.
+A product of sine and cosine is hard to see through. But it can be split into a **sum** of two sines:
 
-### This question
-$\sin(t-\tau)\cos\tau = \tfrac12[\sin t+\sin(t-2\tau)]$. Option **(D)**.
+```formula
+$$\sin A\cos B = \tfrac12\left[\sin(A + B) + \sin(A - B)\right]$$
+```
+
+And the average of a sine over full periods is zero: as much above as below.
+
+### This question, step by step
+1. $A = t - \tau$, $B = \tau$. So $A + B = t$ and $A - B = t - 2\tau$.
+2. The product is $\frac12\left[\sin t + \sin(t - 2\tau)\right]$.
+3. We integrate over **τ**. For τ the first part, $\sin t$, is a constant. The second swings through two full periods: its average is 0.
+4. The expression $\dfrac{1}{2\pi}\displaystyle\int_0^{2\pi}$ is just an average. Left: $\frac12\sin t$, option **(D)**.
 
 ### Why not the others
-- **(B)** as if all of it swung. The great trap.
-- **(C)** shifted. **(A)** no.
+- **(B) 0** is the main trap: "sine times cosine over a period is zero". That is true only when both have the same argument. Here they are shifted against each other by $t$.
+- **(A)** takes $\tau = t$ somewhere: no integral has that effect.
+- **(C)** has cosine instead of sine. Test $t = 0$: then the integrand is $-\sin\tau\cos\tau$, average 0. $\frac12\sin0 = 0$ ✓, but $\frac12\cos0 = \frac12$ ✗.
 
 ```remember
-**Test t = 0: 0. t = 90°: mean of cos² = ½ ✓.**
+Test with **t = 0**. The product-to-sum rule also gives the power in ac circuits.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-52', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -13003,17 +13445,27 @@ $\sin(t-\tau)\cos\tau = \tfrac12[\sin t+\sin(t-2\tau)]$. Option **(D)**.
 ', solution_md = '**Answer: (D) $(1/2)\sin t$.**
 
 ### The idea
-Product into a sum. The part that still swings with τ gives 0 over a full round.
+A product of sine and cosine is hard to see through. But it can be split into a **sum** of two sines:
 
-### This question
-$\sin(t-\tau)\cos\tau = \tfrac12[\sin t+\sin(t-2\tau)]$. Option **(D)**.
+```formula
+$$\sin A\cos B = \tfrac12\left[\sin(A + B) + \sin(A - B)\right]$$
+```
+
+And the average of a sine over full periods is zero: as much above as below.
+
+### This question, step by step
+1. $A = t - \tau$, $B = \tau$. So $A + B = t$ and $A - B = t - 2\tau$.
+2. The product is $\frac12\left[\sin t + \sin(t - 2\tau)\right]$.
+3. We integrate over **τ**. For τ the first part, $\sin t$, is a constant. The second swings through two full periods: its average is 0.
+4. The expression $\dfrac{1}{2\pi}\displaystyle\int_0^{2\pi}$ is just an average. Left: $\frac12\sin t$, option **(D)**.
 
 ### Why not the others
-- **(B)** as if all of it swung. The great trap.
-- **(C)** shifted. **(A)** no.
+- **(B) 0** is the main trap: "sine times cosine over a period is zero". That is true only when both have the same argument. Here they are shifted against each other by $t$.
+- **(A)** takes $\tau = t$ somewhere: no integral has that effect.
+- **(C)** has cosine instead of sine. Test $t = 0$: then the integrand is $-\sin\tau\cos\tau$, average 0. $\frac12\sin0 = 0$ ✓, but $\frac12\cos0 = \frac12$ ✗.
 
 ```remember
-**Test t = 0: 0. t = 90°: mean of cos² = ½ ✓.**
+Test with **t = 0**. The product-to-sum rule also gives the power in ac circuits.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -13043,17 +13495,30 @@ $\sin(t-\tau)\cos\tau = \tfrac12[\sin t+\sin(t-2\tau)]$. Option **(D)**.
 ', '**Answer: (C) 2.**
 
 ### The idea
-Displacement: how far from home. Distance: how much walked. He walks forth and back.
+**Displacement** is how far you are from home at the end. **Distance** is what your shoes have walked. If you turn round on the way, the two are different.
 
-### This question
-Position $\sin\dfrac{\pi t}{2}$: 0 → 1 → 0 → −1. Walked 3, away 1. Option **(C)**.
+```formula
+displacement $= \displaystyle\int v\,dt$ · distance $= \displaystyle\int|v|\,dt$
+```
+
+So the important question is: when does the particle turn round? When $v = 0$.
+
+### This question, step by step
+1. Position: $x(t) = \displaystyle\int_0^tv\,dt = \sin\left(\frac{\pi}{2}t\right)$.
+2. $v = 0$ at $t = 1$ s. There it turns.
+3. Way: from 0 to +1 (1 m), then from +1 to −1 (2 m, until $t = 3$ s). Distance: 3 m.
+4. At the end it is at −1. Displacement: 1 m.
+5. Difference: $3 - 1 = $ **2**, option **(C)**.
 
 ### Why not the others
-- **(D) 3** the distance. **(B)** the displacement. The great traps.
-- **(A)** no.
+- **(D) 3** is the distance alone. This is the main trap.
+- **(B) 1** is the displacement alone.
+- **(A) 0** would be right if it never turned.
+
+Write a small table of positions: $t = 0, 1, 2, 3$ gives $x = 0, 1, 0, -1$. From this one can read everything, without a single integral of $|v|$.
 
 ```remember
-**∫v: displacement. ∫|v|: distance.**
+Find the **turning points** ($v = 0$), then add the pieces of the way.
 ```
 
 *Official key: 2.*
@@ -13063,17 +13528,30 @@ Position $\sin\dfrac{\pi t}{2}$: 0 → 1 → 0 → −1. Walked 3, away 1. Optio
 ', solution_md = '**Answer: (C) 2.**
 
 ### The idea
-Displacement: how far from home. Distance: how much walked. He walks forth and back.
+**Displacement** is how far you are from home at the end. **Distance** is what your shoes have walked. If you turn round on the way, the two are different.
 
-### This question
-Position $\sin\dfrac{\pi t}{2}$: 0 → 1 → 0 → −1. Walked 3, away 1. Option **(C)**.
+```formula
+displacement $= \displaystyle\int v\,dt$ · distance $= \displaystyle\int|v|\,dt$
+```
+
+So the important question is: when does the particle turn round? When $v = 0$.
+
+### This question, step by step
+1. Position: $x(t) = \displaystyle\int_0^tv\,dt = \sin\left(\frac{\pi}{2}t\right)$.
+2. $v = 0$ at $t = 1$ s. There it turns.
+3. Way: from 0 to +1 (1 m), then from +1 to −1 (2 m, until $t = 3$ s). Distance: 3 m.
+4. At the end it is at −1. Displacement: 1 m.
+5. Difference: $3 - 1 = $ **2**, option **(C)**.
 
 ### Why not the others
-- **(D) 3** the distance. **(B)** the displacement. The great traps.
-- **(A)** no.
+- **(D) 3** is the distance alone. This is the main trap.
+- **(B) 1** is the displacement alone.
+- **(A) 0** would be right if it never turned.
+
+Write a small table of positions: $t = 0, 1, 2, 3$ gives $x = 0, 1, 0, -1$. From this one can read everything, without a single integral of $|v|$.
 
 ```remember
-**∫v: displacement. ∫|v|: distance.**
+Find the **turning points** ($v = 0$), then add the pieces of the way.
 ```
 
 *Official key: 2.*
@@ -13105,17 +13583,28 @@ Position $\sin\dfrac{\pi t}{2}$: 0 → 1 → 0 → −1. Walked 3, away 1. Optio
 ', '**Answer: (D) 2.**
 
 ### The idea
-The area under $\dfrac{\sin at}{t}$ is π for any a.
+The function $\dfrac{\sin at}{t}$ cannot be integrated with ordinary means. But there is a well-known result, worth learning:
 
-### This question
-$2\cdot\dfrac1\pi\cdot\pi = 2$. Option **(D)**.
+```formula
+$$\int_{-\infty}^{\infty}\frac{\sin at}{t}\,dt = \pi \qquad\text{for every } a > 0$$
+```
+
+It does not depend on $a$. Why? A larger $a$ makes the curve higher, but also narrower. The area stays.
+
+### This question, step by step
+1. Take the π below in front: $\dfrac1\pi\displaystyle\int\dfrac{\sin2\pi t}{t}dt = \dfrac1\pi\times\pi = 1$.
+2. With the factor 2: **2**, option **(D)**.
+
+### Check
+By Fourier: $\dfrac{\sin Wt}{\pi t}$ is the pulse of an ideal low-pass filter, whose gain is 1. The area under a signal is its spectrum at frequency zero: 1 ✓. Then times 2.
 
 ### Why not the others
-- **(C) 1** forgets the 2 in front. The great trap.
-- **(B)** the 2π counted. **(A)** no.
+- **(C) 1** forgets the 2 in front. This is the main trap.
+- **(B) 0.5** divides by it.
+- **(A) 0** thinks of the plain sine, which has the average zero. But here the hump in the middle is the largest and wins.
 
 ```remember
-**Faster, but lower: same area.**
+$\sin(at)/t$: area **π**, whatever $a$. Then only the factors outside count.
 ```
 
 *Official key: D.*
@@ -13125,17 +13614,28 @@ $2\cdot\dfrac1\pi\cdot\pi = 2$. Option **(D)**.
 ', solution_md = '**Answer: (D) 2.**
 
 ### The idea
-The area under $\dfrac{\sin at}{t}$ is π for any a.
+The function $\dfrac{\sin at}{t}$ cannot be integrated with ordinary means. But there is a well-known result, worth learning:
 
-### This question
-$2\cdot\dfrac1\pi\cdot\pi = 2$. Option **(D)**.
+```formula
+$$\int_{-\infty}^{\infty}\frac{\sin at}{t}\,dt = \pi \qquad\text{for every } a > 0$$
+```
+
+It does not depend on $a$. Why? A larger $a$ makes the curve higher, but also narrower. The area stays.
+
+### This question, step by step
+1. Take the π below in front: $\dfrac1\pi\displaystyle\int\dfrac{\sin2\pi t}{t}dt = \dfrac1\pi\times\pi = 1$.
+2. With the factor 2: **2**, option **(D)**.
+
+### Check
+By Fourier: $\dfrac{\sin Wt}{\pi t}$ is the pulse of an ideal low-pass filter, whose gain is 1. The area under a signal is its spectrum at frequency zero: 1 ✓. Then times 2.
 
 ### Why not the others
-- **(C) 1** forgets the 2 in front. The great trap.
-- **(B)** the 2π counted. **(A)** no.
+- **(C) 1** forgets the 2 in front. This is the main trap.
+- **(B) 0.5** divides by it.
+- **(A) 0** thinks of the plain sine, which has the average zero. But here the hump in the middle is the largest and wins.
 
 ```remember
-**Faster, but lower: same area.**
+$\sin(at)/t$: area **π**, whatever $a$. Then only the factors outside count.
 ```
 
 *Official key: D.*
@@ -13167,17 +13667,26 @@ $2\cdot\dfrac1\pi\cdot\pi = 2$. Option **(D)**.
 ', '**Answer: (B) 0.50.**
 
 ### The idea
-A saw, period 1. Over any full tooth the area is ½.
+$[x]$ is the whole number below $x$. So $x - [x]$ is what stands **after the decimal point**: for 1.25 it is 0.25. The graph is a **sawtooth**: it climbs from 0 to 1, drops to 0, climbs again. Its period is 1.
 
-### This question
-From 0.25 to 1.25: one full period. Option **(B)**.
+A definite integral is an **area** under a curve, with a sign: above the axis it counts plus, below it counts minus. Often a small sketch is quicker than the calculation.
+
+### This question, step by step
+1. The interval from 0.25 to 1.25 is exactly **one** period long.
+2. Over one full period the area is always the same, no matter where you begin.
+3. One tooth is a triangle: base 1, height 1. Area $\frac12$.
+4. So the integral is **0.50**, option **(B)** (official range 0.49 to 0.51).
+
+### Check
+In pieces: from 0.25 to 1: $\frac{1 - 0.0625}{2} = 0.469$. From 1 to 1.25: $\frac{0.0625}{2} = 0.031$. Together 0.500 ✓.
 
 ### Why not the others
-- **(C) 0.75** integrates x and forgets the jump at 1. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 0.75** is what one gets with $\displaystyle\int x\,dx$: $\frac{1.5625 - 0.0625}{2} = 0.75$. The brackets were forgotten. This is the main trap.
+- **(A) 0.25** is the value of the function at the start.
+- **(D) 1.00** is the height of the tooth.
 
 ```remember
-**Over a full period it does not matter where you start.**
+Periodic function over **one period**: the starting point does not matter.
 ```
 
 *Official key: 0.49 to 0.51.*
@@ -13187,17 +13696,26 @@ From 0.25 to 1.25: one full period. Option **(B)**.
 ', solution_md = '**Answer: (B) 0.50.**
 
 ### The idea
-A saw, period 1. Over any full tooth the area is ½.
+$[x]$ is the whole number below $x$. So $x - [x]$ is what stands **after the decimal point**: for 1.25 it is 0.25. The graph is a **sawtooth**: it climbs from 0 to 1, drops to 0, climbs again. Its period is 1.
 
-### This question
-From 0.25 to 1.25: one full period. Option **(B)**.
+A definite integral is an **area** under a curve, with a sign: above the axis it counts plus, below it counts minus. Often a small sketch is quicker than the calculation.
+
+### This question, step by step
+1. The interval from 0.25 to 1.25 is exactly **one** period long.
+2. Over one full period the area is always the same, no matter where you begin.
+3. One tooth is a triangle: base 1, height 1. Area $\frac12$.
+4. So the integral is **0.50**, option **(B)** (official range 0.49 to 0.51).
+
+### Check
+In pieces: from 0.25 to 1: $\frac{1 - 0.0625}{2} = 0.469$. From 1 to 1.25: $\frac{0.0625}{2} = 0.031$. Together 0.500 ✓.
 
 ### Why not the others
-- **(C) 0.75** integrates x and forgets the jump at 1. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 0.75** is what one gets with $\displaystyle\int x\,dx$: $\frac{1.5625 - 0.0625}{2} = 0.75$. The brackets were forgotten. This is the main trap.
+- **(A) 0.25** is the value of the function at the start.
+- **(D) 1.00** is the height of the tooth.
 
 ```remember
-**Over a full period it does not matter where you start.**
+Periodic function over **one period**: the starting point does not matter.
 ```
 
 *Official key: 0.49 to 0.51.*
@@ -13226,40 +13744,56 @@ From 0.25 to 1.25: one full period. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following is true for all possible non-zero choices of integers $m, n$; $m \ne n$, or all possible non-zero choices of real numbers $p, q$; $p...', 'Which of the following is true for all possible non-zero choices of integers $m, n$; $m \ne n$, or all possible non-zero choices of real numbers $p, q$; $p \ne q$, as applicable?
-', '**Answer: (C) $\dfrac{1}{2\pi}\int_{-\pi}^{\pi} \sin p\theta \cos q\theta\, d\theta = 0$.**
+', '**Answer: (C) $\dfrac{1}{2\pi}\displaystyle\int_{-\pi}^{\pi} \sin p\theta \cos q\theta\, d\theta = 0$.**
 
 ### The idea
-Odd times even = odd. Over equal parts left and right: 0. For **every** p and q.
+- **Even** function: the same on both sides, like $\cos$, $x^2$.
+- **Odd** function: turned upside down on the other side, like $\sin$, $x$.
 
-### This question
-Option **(C)**.
+even × even = even, odd × odd = even, odd × even = **odd**. The area of an odd function from $-a$ to $a$ is always **zero**: the left side cancels the right.
+
+The question says "for **all** possible choices". So one single counterexample is enough to throw an option out. A clever choice is $n = -m$. It is allowed: not zero, and not equal.
+
+### This question, step by step
+1. **(C)**: sine is odd, cosine is even. The product is odd. From −π to π the area is **0**, for any real $p$ and $q$. True. Option **(C)**.
 
 ### Why not the others
-- **(A)** m = −n: not zero. The great trap: "non-zero integers" may be negative.
-- **(D)** p = −q as well. **(B)** no.
+- **(A)** is the main trap. Everybody knows that sines of different frequency are orthogonal. But take $n = -m$: $\sin m\theta\sin(-m\theta) = -\sin^2m\theta$. This is negative everywhere, and the result is $-\frac12$.
+- **(D)** falls in the same way: $q = -p$ gives $-\sin^2$, average $-\frac12$.
+- **(B)** the interval is only half as long, and $p, q$ may be any real numbers. For $p = 1$, $q = 2$ it gives $\dfrac{1}{2\pi}\times\dfrac43$, not 0.
+
+So the examiner did not ask for the well-known rule, but for its **conditions**. For positive whole numbers (A) would be true.
 
 ```remember
-**Odd function, equal limits: 0, without calculating.**
+"All possible": think of **negative** numbers. Odd × even is zero without any condition.
 ```
 
 *Official key: C.*
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate-2020-2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following is true for all possible non-zero choices of integers $m, n$; $m \ne n$, or all possible non-zero choices of real numbers $p, q$; $p...'), stem_md = 'Which of the following is true for all possible non-zero choices of integers $m, n$; $m \ne n$, or all possible non-zero choices of real numbers $p, q$; $p \ne q$, as applicable?
-', solution_md = '**Answer: (C) $\dfrac{1}{2\pi}\int_{-\pi}^{\pi} \sin p\theta \cos q\theta\, d\theta = 0$.**
+', solution_md = '**Answer: (C) $\dfrac{1}{2\pi}\displaystyle\int_{-\pi}^{\pi} \sin p\theta \cos q\theta\, d\theta = 0$.**
 
 ### The idea
-Odd times even = odd. Over equal parts left and right: 0. For **every** p and q.
+- **Even** function: the same on both sides, like $\cos$, $x^2$.
+- **Odd** function: turned upside down on the other side, like $\sin$, $x$.
 
-### This question
-Option **(C)**.
+even × even = even, odd × odd = even, odd × even = **odd**. The area of an odd function from $-a$ to $a$ is always **zero**: the left side cancels the right.
+
+The question says "for **all** possible choices". So one single counterexample is enough to throw an option out. A clever choice is $n = -m$. It is allowed: not zero, and not equal.
+
+### This question, step by step
+1. **(C)**: sine is odd, cosine is even. The product is odd. From −π to π the area is **0**, for any real $p$ and $q$. True. Option **(C)**.
 
 ### Why not the others
-- **(A)** m = −n: not zero. The great trap: "non-zero integers" may be negative.
-- **(D)** p = −q as well. **(B)** no.
+- **(A)** is the main trap. Everybody knows that sines of different frequency are orthogonal. But take $n = -m$: $\sin m\theta\sin(-m\theta) = -\sin^2m\theta$. This is negative everywhere, and the result is $-\frac12$.
+- **(D)** falls in the same way: $q = -p$ gives $-\sin^2$, average $-\frac12$.
+- **(B)** the interval is only half as long, and $p, q$ may be any real numbers. For $p = 1$, $q = 2$ it gives $\dfrac{1}{2\pi}\times\dfrac43$, not 0.
+
+So the examiner did not ask for the well-known rule, but for its **conditions**. For positive whole numbers (A) would be true.
 
 ```remember
-**Odd function, equal limits: 0, without calculating.**
+"All possible": think of **negative** numbers. Odd × even is zero without any condition.
 ```
 
 *Official key: C.*
@@ -13291,17 +13825,29 @@ Option **(C)**.
 ', '**Answer: (A) 0.25.**
 
 ### The idea
-Put $x = \dfrac1u$: the integral turns into its partner, with a 1 above instead of $x^{2026}$. Both together: $\int\dfrac{dx}{1+x^2} = \dfrac\pi2$.
+The power 2026 looks terrible. No one can integrate that directly. So there must be a trick. For integrals from 0 to ∞ try $x = \dfrac1u$: it turns small into large and back, and the limits stay 0 and ∞.
 
-### This question
-Each half of it: $\dfrac\pi4$; ÷ π = 0.25. Option **(A)**.
+### This question, step by step
+1. Call the integral $I$. Its **partner** is $J = \displaystyle\int_0^\infty\frac{dx}{(1 + x^{2026})(1 + x^2)}$, with 1 on top.
+2. Put $x = 1/u$ into $J$. After tidying up, $J$ becomes just $I$. So $I = J$.
+3. Add them: on top stands $x^{2026} + 1$. It cancels:
+
+```formula
+$$I + J = \int_0^\infty\frac{dx}{1 + x^2} = \frac\pi2$$
+```
+
+4. So $I = \dfrac\pi4$. With the factor $\dfrac1\pi$: **0.25**, option **(A)**.
+
+### Check
+A rough look: $x^{2026}$ is nearly 0 for $x < 1$ and huge for $x > 1$. So the fraction is like a switch: 0 below 1, and 1 above. Then $I \approx \displaystyle\int_1^\infty\frac{dx}{1 + x^2} = \frac\pi2 - \frac\pi4 = \frac\pi4$ ✓. This is even quicker!
 
 ### Why not the others
-- **(B) 0.50** both together. The great trap.
-- **(D)** "huge power, so 0". **(C)** no.
+- **(B) 0.50** is $I + J$ over π. This is the main trap, the half was forgotten.
+- **(D) 0.00** thinks that the large power kills everything.
+- **(C) 0.32** is $1/\pi$.
 
 ```remember
-**The power 2026 does not matter: only the symmetry.** (Below x = 1 the first fraction is about 0, above it about 1.)
+Huge power: treat it as a **switch** at $x = 1$.
 ```
 ', 'READY', 'NAT', 0.24, 0.26, 3, 'UNVERIFIED', 'gate-2026-65', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -13309,17 +13855,29 @@ Each half of it: $\dfrac\pi4$; ÷ π = 0.25. Option **(A)**.
 ', solution_md = '**Answer: (A) 0.25.**
 
 ### The idea
-Put $x = \dfrac1u$: the integral turns into its partner, with a 1 above instead of $x^{2026}$. Both together: $\int\dfrac{dx}{1+x^2} = \dfrac\pi2$.
+The power 2026 looks terrible. No one can integrate that directly. So there must be a trick. For integrals from 0 to ∞ try $x = \dfrac1u$: it turns small into large and back, and the limits stay 0 and ∞.
 
-### This question
-Each half of it: $\dfrac\pi4$; ÷ π = 0.25. Option **(A)**.
+### This question, step by step
+1. Call the integral $I$. Its **partner** is $J = \displaystyle\int_0^\infty\frac{dx}{(1 + x^{2026})(1 + x^2)}$, with 1 on top.
+2. Put $x = 1/u$ into $J$. After tidying up, $J$ becomes just $I$. So $I = J$.
+3. Add them: on top stands $x^{2026} + 1$. It cancels:
+
+```formula
+$$I + J = \int_0^\infty\frac{dx}{1 + x^2} = \frac\pi2$$
+```
+
+4. So $I = \dfrac\pi4$. With the factor $\dfrac1\pi$: **0.25**, option **(A)**.
+
+### Check
+A rough look: $x^{2026}$ is nearly 0 for $x < 1$ and huge for $x > 1$. So the fraction is like a switch: 0 below 1, and 1 above. Then $I \approx \displaystyle\int_1^\infty\frac{dx}{1 + x^2} = \frac\pi2 - \frac\pi4 = \frac\pi4$ ✓. This is even quicker!
 
 ### Why not the others
-- **(B) 0.50** both together. The great trap.
-- **(D)** "huge power, so 0". **(C)** no.
+- **(B) 0.50** is $I + J$ over π. This is the main trap, the half was forgotten.
+- **(D) 0.00** thinks that the large power kills everything.
+- **(C) 0.32** is $1/\pi$.
 
 ```remember
-**The power 2026 does not matter: only the symmetry.** (Below x = 1 the first fraction is about 0, above it about 1.)
+Huge power: treat it as a **switch** at $x = 1$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.24, nat_max = 0.26, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2026-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -13350,19 +13908,31 @@ Each half of it: $\dfrac\pi4$; ÷ π = 0.25. Option **(A)**.
 $$|x_1|^p + |x_2|^p = 1 \text{ for } p > 0$$
 
 Which of the following statement(s) is/are true.
-', '**Answer: (A, B, D) all but the third.**
+', '**Answer: (A), (B), (D).**
 
 ### The idea
-Draw it: p = 1 a square on its corner, 2 a circle, very large a full square. Small p: a thin star.
+For every $p$ the curve goes through the four points $(\pm1, 0)$ and $(0, \pm1)$. Only the way between them changes. Imagine a rubber band held by four nails:
 
-### This question
-π ✓, 4 ✓, 2 ✓. Options **(A)**, **(B)**, **(D)**.
+- small $p$: it is pulled inwards, like a star,
+- $p = 1$: straight lines, a **diamond**,
+- $p = 2$: a **circle**,
+- large $p$: it swells out to a **square**.
+
+### This question, step by step
+1. $p = 2$: $x_1^2 + x_2^2 = 1$, a circle with radius 1. Area **π**. (A) true.
+2. $p \to \infty$: a square from −1 to 1 in both directions. Side 2, area **4**. (B) true.
+3. $p = 1$: a diamond with both diagonals 2. Area $\frac12\times2\times2 = $ **2**. (D) true.
+4. $p \to 0$: the star gets thinner and thinner, until only the cross of the axes is left. Area **0**, not 1. (C) false.
+5. Answer: **(A), (B), (D)**.
+
+### Check
+The areas in order: 0, 2, 3.14, 4. They grow with $p$ ✓.
 
 ### Why not the others
-- **(C)** p → 0: the star gets thinner and thinner: area → 0, not 1. The great trap.
+**(C)** is the trap: one guesses that $p \to 0$ is "half of the diamond". Test it: for $p = 0.1$ and $x_1 = 0.5$: $0.5^{0.1} = 0.933$, so $x_2 = 0.067^{10}$, practically zero.
 
 ```remember
-**The larger p, the fuller the shape.**
+Diamond **2**, circle **π**, square **4**. Several answers may be right: test each.
 ```
 ', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2023-42', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -13371,19 +13941,31 @@ Draw it: p = 1 a square on its corner, 2 a circle, very large a full square. Sma
 $$|x_1|^p + |x_2|^p = 1 \text{ for } p > 0$$
 
 Which of the following statement(s) is/are true.
-', solution_md = '**Answer: (A, B, D) all but the third.**
+', solution_md = '**Answer: (A), (B), (D).**
 
 ### The idea
-Draw it: p = 1 a square on its corner, 2 a circle, very large a full square. Small p: a thin star.
+For every $p$ the curve goes through the four points $(\pm1, 0)$ and $(0, \pm1)$. Only the way between them changes. Imagine a rubber band held by four nails:
 
-### This question
-π ✓, 4 ✓, 2 ✓. Options **(A)**, **(B)**, **(D)**.
+- small $p$: it is pulled inwards, like a star,
+- $p = 1$: straight lines, a **diamond**,
+- $p = 2$: a **circle**,
+- large $p$: it swells out to a **square**.
+
+### This question, step by step
+1. $p = 2$: $x_1^2 + x_2^2 = 1$, a circle with radius 1. Area **π**. (A) true.
+2. $p \to \infty$: a square from −1 to 1 in both directions. Side 2, area **4**. (B) true.
+3. $p = 1$: a diamond with both diagonals 2. Area $\frac12\times2\times2 = $ **2**. (D) true.
+4. $p \to 0$: the star gets thinner and thinner, until only the cross of the axes is left. Area **0**, not 1. (C) false.
+5. Answer: **(A), (B), (D)**.
+
+### Check
+The areas in order: 0, 2, 3.14, 4. They grow with $p$ ✓.
 
 ### Why not the others
-- **(C)** p → 0: the star gets thinner and thinner: area → 0, not 1. The great trap.
+**(C)** is the trap: one guesses that $p \to 0$ is "half of the diamond". Test it: for $p = 0.1$ and $x_1 = 0.5$: $0.5^{0.1} = 0.933$, so $x_2 = 0.067^{10}$, practically zero.
 
 ```remember
-**The larger p, the fuller the shape.**
+Diamond **2**, circle **π**, square **4**. Several answers may be right: test each.
 ```
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -13423,17 +14005,29 @@ The magnitude of the line integral of the vector field $F = -y\hat{i} + x\hat{j}
 ', '**Answer: (B) 9.42.**
 
 ### The idea
-This line integral is twice the area inside (Green). So find the area of the heart.
+The field $-y\,\hat i + x\,\hat j$ runs in circles around the origin, like water stirred with a spoon. **Green''s theorem** turns the walk along the curve into an area:
 
-### This question
-Area $\tfrac12\int(1+\cos\theta)^2 = \tfrac12\cdot3\pi$; twice: $3\pi = 9.42$. Option **(B)**.
+```formula
+$$\oint(-y\,dx + x\,dy) = 2\times\text{area inside}$$
+```
+
+Why 2? The curl of this field is $1 + 1 = 2$ everywhere. And the area in polar form is $\frac12\displaystyle\int r^2d\theta$, because a thin slice is a triangle.
+
+### This question, step by step
+1. $r^2 = 1 + 2\cos\theta + \cos^2\theta$.
+2. Over a full turn: $2\pi + 0 + \pi = 3\pi$. ($\cos^2$ has the average ½.)
+3. Area: $\frac12\times3\pi = \frac{3\pi}{2} = 4.71$.
+4. Line integral: $2\times\frac{3\pi}{2} = 3\pi = $ **9.42**, option **(B)**.
 
 ### Why not the others
-- **(A) 4.71** the area. The great trap.
-- **(C)**, **(D)** a circle.
+- **(A) 4.71** is the area. This is the main trap, the factor 2 is missing.
+- **(C) 6.28** forgets the $\cos^2$: a circle with radius 1.
+- **(D) 3.14** is the area of that circle.
+
+Such a curve, a heart, is the pattern of a **cardioid** microphone: it hears in front, not behind.
 
 ```remember
-**Curl of (−y, x) = 2.**
+Field $(-y, x)$: **twice the area**. Polar area: ½∫r²dθ.
 ```
 ', 'READY', 'NAT', 9.4, 9.44, 3, 'UNVERIFIED', 'gate-2023-62', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -13447,17 +14041,29 @@ The magnitude of the line integral of the vector field $F = -y\hat{i} + x\hat{j}
 ', solution_md = '**Answer: (B) 9.42.**
 
 ### The idea
-This line integral is twice the area inside (Green). So find the area of the heart.
+The field $-y\,\hat i + x\,\hat j$ runs in circles around the origin, like water stirred with a spoon. **Green''s theorem** turns the walk along the curve into an area:
 
-### This question
-Area $\tfrac12\int(1+\cos\theta)^2 = \tfrac12\cdot3\pi$; twice: $3\pi = 9.42$. Option **(B)**.
+```formula
+$$\oint(-y\,dx + x\,dy) = 2\times\text{area inside}$$
+```
+
+Why 2? The curl of this field is $1 + 1 = 2$ everywhere. And the area in polar form is $\frac12\displaystyle\int r^2d\theta$, because a thin slice is a triangle.
+
+### This question, step by step
+1. $r^2 = 1 + 2\cos\theta + \cos^2\theta$.
+2. Over a full turn: $2\pi + 0 + \pi = 3\pi$. ($\cos^2$ has the average ½.)
+3. Area: $\frac12\times3\pi = \frac{3\pi}{2} = 4.71$.
+4. Line integral: $2\times\frac{3\pi}{2} = 3\pi = $ **9.42**, option **(B)**.
 
 ### Why not the others
-- **(A) 4.71** the area. The great trap.
-- **(C)**, **(D)** a circle.
+- **(A) 4.71** is the area. This is the main trap, the factor 2 is missing.
+- **(C) 6.28** forgets the $\cos^2$: a circle with radius 1.
+- **(D) 3.14** is the area of that circle.
+
+Such a curve, a heart, is the pattern of a **cardioid** microphone: it hears in front, not behind.
 
 ```remember
-**Curl of (−y, x) = 2.**
+Field $(-y, x)$: **twice the area**. Polar area: ½∫r²dθ.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 9.4, nat_max = 9.44, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2023-62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -13494,17 +14100,29 @@ Area $\tfrac12\int(1+\cos\theta)^2 = \tfrac12\cdot3\pi$; twice: $3\pi = 9.42$. O
 ', '**Answer: (C) $\tfrac{1}{2}$.**
 
 ### The idea
-Raise the power by one, divide by it. At infinity nothing is left.
+A definite integral is an **area** under a curve, with a sign: above the axis it counts plus, below it counts minus. Often a small sketch is quicker than the calculation.
 
-### This question
-$\left[-\dfrac{1}{2x^2}\right]_1^\infty = \dfrac12$. Option **(C)**.
+Can an area that goes on to infinity be finite? Yes, if the curve falls fast enough. $x^{-3}$ does. We calculate up to a limit $b$ and then let $b$ grow.
+
+```formula
+$$\int x^n\,dx = \frac{x^{n+1}}{n + 1}$$
+```
+
+### This question, step by step
+1. $n = -3$, so $n + 1 = -2$: $\displaystyle\int x^{-3}dx = -\dfrac{1}{2x^2}$.
+2. From 1 to $b$: $-\dfrac{1}{2b^2} + \dfrac12$.
+3. For $b \to \infty$ the first part becomes zero.
+4. $S = $ **1/2**, option **(C)**.
 
 ### Why not the others
-- **(A)** divides by −3; and an area above the axis is never negative. The great trap.
-- **(B)**, **(D)** no.
+- **(A) −1/3** divides by $n = -3$ instead of $n + 1 = -2$. This is the main trap. But one can see at once that it is wrong: the curve lies above the axis, so the area cannot be negative.
+- **(B) 1/4** has divided by 2 twice.
+- **(D) 1** is the area under $x^{-2}$.
+
+When is such an area finite? For $x^{-p}$ if $p > 1$. For $\dfrac1x$ it is infinite.
 
 ```remember
-$\int_1^\infty x^{-n} = \dfrac{1}{n-1}$ for n > 1.
+From 1 to ∞: $\displaystyle\int x^{-p}dx = \dfrac{1}{p - 1}$. Here $\dfrac{1}{3 - 1}$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2005-11', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -13512,17 +14130,29 @@ $\int_1^\infty x^{-n} = \dfrac{1}{n-1}$ for n > 1.
 ', solution_md = '**Answer: (C) $\tfrac{1}{2}$.**
 
 ### The idea
-Raise the power by one, divide by it. At infinity nothing is left.
+A definite integral is an **area** under a curve, with a sign: above the axis it counts plus, below it counts minus. Often a small sketch is quicker than the calculation.
 
-### This question
-$\left[-\dfrac{1}{2x^2}\right]_1^\infty = \dfrac12$. Option **(C)**.
+Can an area that goes on to infinity be finite? Yes, if the curve falls fast enough. $x^{-3}$ does. We calculate up to a limit $b$ and then let $b$ grow.
+
+```formula
+$$\int x^n\,dx = \frac{x^{n+1}}{n + 1}$$
+```
+
+### This question, step by step
+1. $n = -3$, so $n + 1 = -2$: $\displaystyle\int x^{-3}dx = -\dfrac{1}{2x^2}$.
+2. From 1 to $b$: $-\dfrac{1}{2b^2} + \dfrac12$.
+3. For $b \to \infty$ the first part becomes zero.
+4. $S = $ **1/2**, option **(C)**.
 
 ### Why not the others
-- **(A)** divides by −3; and an area above the axis is never negative. The great trap.
-- **(B)**, **(D)** no.
+- **(A) −1/3** divides by $n = -3$ instead of $n + 1 = -2$. This is the main trap. But one can see at once that it is wrong: the curve lies above the axis, so the area cannot be negative.
+- **(B) 1/4** has divided by 2 twice.
+- **(D) 1** is the area under $x^{-2}$.
+
+When is such an area finite? For $x^{-p}$ if $p > 1$. For $\dfrac1x$ it is infinite.
 
 ```remember
-$\int_1^\infty x^{-n} = \dfrac{1}{n-1}$ for n > 1.
+From 1 to ∞: $\displaystyle\int x^{-p}dx = \dfrac{1}{p - 1}$. Here $\dfrac{1}{3 - 1}$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2005-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -13552,17 +14182,23 @@ $\int_1^\infty x^{-n} = \dfrac{1}{n-1}$ for n > 1.
 ', '**Answer: (A) 40.**
 
 ### The idea
-Only x moves; all else stands still like a number.
+A **partial** derivative asks: how does $f$ change if only **one** variable moves and the others stand still? So treat all other letters as fixed numbers.
 
-### This question
-$2x(y^2+z^2) = 4\cdot10 = 40$. Option **(A)**.
+### This question, step by step
+1. Only the first bracket contains $x$. The second, $(y^2 + z^2)$, is just a constant factor.
+2. In the first bracket only $x^2$ matters. Its derivative is $2x$.
+3. $\dfrac{\partial f}{\partial x} = 2x\,(y^2 + z^2)$.
+4. At (2, 1, 3): $2\times2\times(1 + 9) = $ **40**, option **(A)**.
 
 ### Why not the others
-- **(C) 4** only 2x. The great trap: the second bracket stays as a factor.
-- **(D)** the value of f. **(B)** no.
+- **(D) −130** is the value of the function itself: $(4 + 1 - 18)\times10 = -130$. This is the main trap for those who read too fast. The question asks for the slope, not for the height.
+- **(C) 4** is only $2x$. The second bracket was forgotten: "it has no $x$, so it is gone". But a constant **factor** stays. Only a constant that is **added** disappears.
+- **(B) 20** has $x$ instead of $2x$.
+
+Do not multiply out the brackets first. That is long and brings mistakes.
 
 ```remember
-**Partial: freeze the others.**
+Other variables = numbers. Constant **factor**: stays. Constant **term**: goes.
 ```
 
 *Official key: 40.*
@@ -13572,17 +14208,23 @@ $2x(y^2+z^2) = 4\cdot10 = 40$. Option **(A)**.
 ', solution_md = '**Answer: (A) 40.**
 
 ### The idea
-Only x moves; all else stands still like a number.
+A **partial** derivative asks: how does $f$ change if only **one** variable moves and the others stand still? So treat all other letters as fixed numbers.
 
-### This question
-$2x(y^2+z^2) = 4\cdot10 = 40$. Option **(A)**.
+### This question, step by step
+1. Only the first bracket contains $x$. The second, $(y^2 + z^2)$, is just a constant factor.
+2. In the first bracket only $x^2$ matters. Its derivative is $2x$.
+3. $\dfrac{\partial f}{\partial x} = 2x\,(y^2 + z^2)$.
+4. At (2, 1, 3): $2\times2\times(1 + 9) = $ **40**, option **(A)**.
 
 ### Why not the others
-- **(C) 4** only 2x. The great trap: the second bracket stays as a factor.
-- **(D)** the value of f. **(B)** no.
+- **(D) −130** is the value of the function itself: $(4 + 1 - 18)\times10 = -130$. This is the main trap for those who read too fast. The question asks for the slope, not for the height.
+- **(C) 4** is only $2x$. The second bracket was forgotten: "it has no $x$, so it is gone". But a constant **factor** stays. Only a constant that is **added** disappears.
+- **(B) 20** has $x$ instead of $2x$.
+
+Do not multiply out the brackets first. That is long and brings mistakes.
 
 ```remember
-**Partial: freeze the others.**
+Other variables = numbers. Constant **factor**: stays. Constant **term**: goes.
 ```
 
 *Official key: 40.*
@@ -13618,17 +14260,26 @@ Which of the following statements is true about the set $S$?
 ', '**Answer: (B) The number of elements in the set $S$ is infinite.**
 
 ### The idea
-Only the sum x + y counts. The best sum is ½. Many pairs have it.
+There are two variables, but look: $x$ and $y$ appear only **together**, as $x + y$. So the function does not notice the difference between (1, 0) and (0, 1). Call the sum $u$. Then one variable is left.
 
-### This question
-All points on the line $x+y = \tfrac12$. Option **(B)**.
+### This question, step by step
+1. $g(u) = (u - 1)^2 + u^2$.
+2. $g''(u) = 2(u - 1) + 2u = 0$, so $u = \frac12$. It is a minimum, because $g'''' = 4 > 0$.
+3. So every point with $x + y = \frac12$ is a minimum.
+4. This is a whole **line** in the plane: infinitely many points. Option **(B)**.
+
+### Check
+$(0.5, 0)$: $0.25 + 0.25 = 0.5$. $(3, -2.5)$: $0.25 + 0.25 = 0.5$ ✓, the same.
 
 ### Why not the others
-- **(D)** one best **sum**, not one point. The great trap.
-- **(A)**, **(C)** no.
+- **(D) exactly one** is the main trap. In one variable a parabola has one lowest point. In two variables it can be a **valley** like a rain gutter: the whole bottom line is equally low.
+- **(C) empty** would need a function that goes down for ever.
+- **(A)** has no base.
+
+Another warning sign: the two conditions $f_x = 0$ and $f_y = 0$ give the **same** equation. So one unknown stays free.
 
 ```remember
-**A valley, not a hollow.**
+Only $x + y$ appears: put **u = x + y**. The minimum is a line.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2025-11', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -13640,17 +14291,26 @@ Which of the following statements is true about the set $S$?
 ', solution_md = '**Answer: (B) The number of elements in the set $S$ is infinite.**
 
 ### The idea
-Only the sum x + y counts. The best sum is ½. Many pairs have it.
+There are two variables, but look: $x$ and $y$ appear only **together**, as $x + y$. So the function does not notice the difference between (1, 0) and (0, 1). Call the sum $u$. Then one variable is left.
 
-### This question
-All points on the line $x+y = \tfrac12$. Option **(B)**.
+### This question, step by step
+1. $g(u) = (u - 1)^2 + u^2$.
+2. $g''(u) = 2(u - 1) + 2u = 0$, so $u = \frac12$. It is a minimum, because $g'''' = 4 > 0$.
+3. So every point with $x + y = \frac12$ is a minimum.
+4. This is a whole **line** in the plane: infinitely many points. Option **(B)**.
+
+### Check
+$(0.5, 0)$: $0.25 + 0.25 = 0.5$. $(3, -2.5)$: $0.25 + 0.25 = 0.5$ ✓, the same.
 
 ### Why not the others
-- **(D)** one best **sum**, not one point. The great trap.
-- **(A)**, **(C)** no.
+- **(D) exactly one** is the main trap. In one variable a parabola has one lowest point. In two variables it can be a **valley** like a rain gutter: the whole bottom line is equally low.
+- **(C) empty** would need a function that goes down for ever.
+- **(A)** has no base.
+
+Another warning sign: the two conditions $f_x = 0$ and $f_y = 0$ give the **same** equation. So one unknown stays free.
 
 ```remember
-**A valley, not a hollow.**
+Only $x + y$ appears: put **u = x + y**. The minimum is a line.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -13677,38 +14337,56 @@ All points on the line $x+y = \tfrac12$. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '$f(x, y)$ is a continuous function defined over $(x, y) \in [0, 1] \times [0, 1]$. Given the two constraints, $x y^2$ and $y x^2$, the volume under $f(x, y)$ is', '$f(x, y)$ is a continuous function defined over $(x, y) \in [0, 1] \times [0, 1]$. Given the two constraints, $x > y^2$ and $y > x^2$, the volume under $f(x, y)$ is
-', '**Answer: (A) $\int_{y=0}^{1}\int_{x=y^2}^{\sqrt{y}} f\,dx\,dy$.**
+', '**Answer: (A) $\displaystyle\int_{y=0}^{y=1}\int_{x=y^2}^{x=\sqrt{y}} f(x, y)\,dx\,dy$.**
 
 ### The idea
-Inside may stand curves, outside only **numbers**.
+A **double integral** adds up a quantity over a surface. Go in two steps: first along one thin strip (inner integral), then over all strips (outer integral). The outer limits must be plain **numbers**. The inner ones may depend on the outer variable.
 
-### This question
-For each y: x from $y^2$ to $\sqrt y$. Option **(A)**.
+First draw the region. $y > x^2$ is the inside of an upright parabola. $x > y^2$ is the inside of a lying one. Both together: a **leaf** between (0, 0) and (1, 1).
+
+### This question, step by step
+1. The options have $dx$ inside. So fix a $y$ and go from left to right.
+2. Left border: $x = y^2$.
+3. Right border: from $y = x^2$ comes $x = \sqrt y$.
+4. $y$ goes from 0 to 1.
+5. This is $\displaystyle\int_0^1\int_{y^2}^{\sqrt y}f\,dx\,dy$, option **(A)**.
+
+### Check
+Take $y = 0.25$: $x$ from 0.0625 to 0.5. The left number is smaller ✓.
 
 ### Why not the others
-- **(B)**, **(D)** a variable at the outer integral. The great trap.
-- **(C)** the whole square.
+- **(B)** and **(D)** have variables in the **outer** limits. Then the result would still contain $x$. But a volume is a number. So both fall without any drawing. This is the trap: they look very "correct", because they use the constraints directly.
+- **(C)** is the whole square. It ignores the constraints.
 
 ```remember
-**Quick: outer limits with letters → out.**
+Outer limits: **numbers only**. This rule alone often leaves one option.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '$f(x, y)$ is a continuous function defined over $(x, y) \in [0, 1] \times [0, 1]$. Given the two constraints, $x y^2$ and $y x^2$, the volume under $f(x, y)$ is'), stem_md = '$f(x, y)$ is a continuous function defined over $(x, y) \in [0, 1] \times [0, 1]$. Given the two constraints, $x > y^2$ and $y > x^2$, the volume under $f(x, y)$ is
-', solution_md = '**Answer: (A) $\int_{y=0}^{1}\int_{x=y^2}^{\sqrt{y}} f\,dx\,dy$.**
+', solution_md = '**Answer: (A) $\displaystyle\int_{y=0}^{y=1}\int_{x=y^2}^{x=\sqrt{y}} f(x, y)\,dx\,dy$.**
 
 ### The idea
-Inside may stand curves, outside only **numbers**.
+A **double integral** adds up a quantity over a surface. Go in two steps: first along one thin strip (inner integral), then over all strips (outer integral). The outer limits must be plain **numbers**. The inner ones may depend on the outer variable.
 
-### This question
-For each y: x from $y^2$ to $\sqrt y$. Option **(A)**.
+First draw the region. $y > x^2$ is the inside of an upright parabola. $x > y^2$ is the inside of a lying one. Both together: a **leaf** between (0, 0) and (1, 1).
+
+### This question, step by step
+1. The options have $dx$ inside. So fix a $y$ and go from left to right.
+2. Left border: $x = y^2$.
+3. Right border: from $y = x^2$ comes $x = \sqrt y$.
+4. $y$ goes from 0 to 1.
+5. This is $\displaystyle\int_0^1\int_{y^2}^{\sqrt y}f\,dx\,dy$, option **(A)**.
+
+### Check
+Take $y = 0.25$: $x$ from 0.0625 to 0.5. The left number is smaller ✓.
 
 ### Why not the others
-- **(B)**, **(D)** a variable at the outer integral. The great trap.
-- **(C)** the whole square.
+- **(B)** and **(D)** have variables in the **outer** limits. Then the result would still contain $x$. But a volume is a number. So both fall without any drawing. This is the trap: they look very "correct", because they use the constraints directly.
+- **(C)** is the whole square. It ignores the constraints.
 
 ```remember
-**Quick: outer limits with letters → out.**
+Outer limits: **numbers only**. This rule alone often leaves one option.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -13735,42 +14413,62 @@ For each y: x from $y^2$ to $\sqrt y$. Option **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'To evaluate the double integral $\displaystyle\int0^8\left(\int{y/2}^{(y/2)+1}\left(\frac{2x - y}{2}\right)dx\right)dy$, we make the substitution $u =...', 'To evaluate the double integral $\displaystyle\int_0^8\left(\int_{y/2}^{(y/2)+1}\left(\frac{2x - y}{2}\right)dx\right)dy$, we make the substitution $u = \left(\dfrac{2x - y}{2}\right)$ and $v = \dfrac{y}{2}$. The integral will reduce to
-', '**Answer: (B) $\int_0^4\left(\int_0^1 2u\,du\right)dv$.**
+', '**Answer: (B) $\displaystyle\int_0^4\left(\int_0^1 2u\,du\right)dv$.**
 
 ### The idea
-New variables: new limits **and** a factor for the changed size of the little area.
+With new variables an area is measured with a new **unit tile**. If $u$ and $v$ grow by a little, how large is the tile in $x$ and $y$? The **Jacobian** tells the factor:
+
+```formula
+$$dx\,dy = |J|\,du\,dv \qquad J = \begin{vmatrix}x_u & x_v\\ y_u & y_v\end{vmatrix}$$
+```
 
 ### This question, step by step
-1. $x = u+v$, $y = 2v$: factor 2
-2. x = y/2 → u = 0; y/2 + 1 → u = 1; v: 0 to 4. Option **(B)**.
+1. Solve for the old ones: $y = 2v$, and $u = x - \dfrac y2$, so $x = u + v$.
+2. $J = \begin{vmatrix}1 & 1\\ 0 & 2\end{vmatrix} = 2$.
+3. Limits: at $x = \dfrac y2$: $u = 0$. At $x = \dfrac y2 + 1$: $u = 1$.
+4. $y$ from 0 to 8: $v$ from 0 to 4.
+5. The function inside is $u$. So: $\displaystyle\int_0^4\left(\int_0^1 2u\,du\right)dv$, option **(B)**.
+
+### Check
+Value: $4\times1 = 4$. Directly: inside, $\displaystyle\int(x - \frac y2)dx = \frac12$, times 8 is 4 ✓.
 
 ### Why not the others
-- **(C)** forgets the factor. The great trap.
-- **(A)**, **(D)** wrong limits.
+- **(C)** has no factor 2: the Jacobian was forgotten. This is the main trap.
+- **(A)** and **(D)** have the upper limit 2. One has multiplied the limit instead of the function.
 
 ```remember
-**Jacobian: how much one little square grows.**
+New variables: change **three** things: function, limits, and the tile $|J|$.
 ```
 
 *Official key: B.*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2014-s2-q26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'To evaluate the double integral $\displaystyle\int0^8\left(\int{y/2}^{(y/2)+1}\left(\frac{2x - y}{2}\right)dx\right)dy$, we make the substitution $u =...'), stem_md = 'To evaluate the double integral $\displaystyle\int_0^8\left(\int_{y/2}^{(y/2)+1}\left(\frac{2x - y}{2}\right)dx\right)dy$, we make the substitution $u = \left(\dfrac{2x - y}{2}\right)$ and $v = \dfrac{y}{2}$. The integral will reduce to
-', solution_md = '**Answer: (B) $\int_0^4\left(\int_0^1 2u\,du\right)dv$.**
+', solution_md = '**Answer: (B) $\displaystyle\int_0^4\left(\int_0^1 2u\,du\right)dv$.**
 
 ### The idea
-New variables: new limits **and** a factor for the changed size of the little area.
+With new variables an area is measured with a new **unit tile**. If $u$ and $v$ grow by a little, how large is the tile in $x$ and $y$? The **Jacobian** tells the factor:
+
+```formula
+$$dx\,dy = |J|\,du\,dv \qquad J = \begin{vmatrix}x_u & x_v\\ y_u & y_v\end{vmatrix}$$
+```
 
 ### This question, step by step
-1. $x = u+v$, $y = 2v$: factor 2
-2. x = y/2 → u = 0; y/2 + 1 → u = 1; v: 0 to 4. Option **(B)**.
+1. Solve for the old ones: $y = 2v$, and $u = x - \dfrac y2$, so $x = u + v$.
+2. $J = \begin{vmatrix}1 & 1\\ 0 & 2\end{vmatrix} = 2$.
+3. Limits: at $x = \dfrac y2$: $u = 0$. At $x = \dfrac y2 + 1$: $u = 1$.
+4. $y$ from 0 to 8: $v$ from 0 to 4.
+5. The function inside is $u$. So: $\displaystyle\int_0^4\left(\int_0^1 2u\,du\right)dv$, option **(B)**.
+
+### Check
+Value: $4\times1 = 4$. Directly: inside, $\displaystyle\int(x - \frac y2)dx = \frac12$, times 8 is 4 ✓.
 
 ### Why not the others
-- **(C)** forgets the factor. The great trap.
-- **(A)**, **(D)** wrong limits.
+- **(C)** has no factor 2: the Jacobian was forgotten. This is the main trap.
+- **(A)** and **(D)** have the upper limit 2. One has multiplied the limit instead of the function.
 
 ```remember
-**Jacobian: how much one little square grows.**
+New variables: change **three** things: function, limits, and the tile $|J|$.
 ```
 
 *Official key: B.*
@@ -13802,17 +14500,26 @@ New variables: new limits **and** a factor for the changed size of the little ar
 ', '**Answer: (A) 0.72.**
 
 ### The idea
-For each y, x runs from 0 to y. Choose the order that is easy.
+A **double integral** adds up a quantity over a surface. Go in two steps: first along one thin strip (inner integral), then over all strips (outer integral). The outer limits must be plain **numbers**. The inner ones may depend on the outer variable.
 
-### This question
-$\int_0^1(e^y-1)dy = e-2 = 0.72$. Option **(A)**.
+Draw the triangle: the lines $x = 0$ (left), $y = 1$ (top) and $y = x$ (slanting). The corners are (0,0), (0,1), (1,1). It is the **upper left** half of a square.
+
+### This question, step by step
+1. Fix a $y$. Then $x$ goes from 0 to the slanting line, $x = y$.
+2. Inner: $\displaystyle\int_0^ye^xdx = e^y - 1$.
+3. Outer: $\displaystyle\int_0^1(e^y - 1)\,dy = (e - 1) - 1 = e - 2$.
+4. $2.718 - 2 = $ **0.72**, option **(A)** (official range 0.70 to 0.76).
+
+### Check
+The area of the triangle is ½. The height $e^x$ lies between 1 and 2.72. So the volume lies between 0.5 and 1.36 ✓. This throws out (B) and (D) at once.
 
 ### Why not the others
-- **(B) 1.72** = e − 1: the last −1 forgotten. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 1.72** is $e - 1$, the volume over the whole **square**. This is the main trap.
+- **(C) 1.00** is the volume over the **other** half, below the line. The two halves together give 1.72 ✓.
+- **(D) 2.72** is $e$.
 
 ```remember
-**Base ½, height between 1 and e: so 0.5 to 1.36 ✓.**
+Draw the region. Check with **area × height** (lowest and highest).
 ```
 
 *Official key: 0.70 to 0.76.*
@@ -13822,17 +14529,26 @@ $\int_0^1(e^y-1)dy = e-2 = 0.72$. Option **(A)**.
 ', solution_md = '**Answer: (A) 0.72.**
 
 ### The idea
-For each y, x runs from 0 to y. Choose the order that is easy.
+A **double integral** adds up a quantity over a surface. Go in two steps: first along one thin strip (inner integral), then over all strips (outer integral). The outer limits must be plain **numbers**. The inner ones may depend on the outer variable.
 
-### This question
-$\int_0^1(e^y-1)dy = e-2 = 0.72$. Option **(A)**.
+Draw the triangle: the lines $x = 0$ (left), $y = 1$ (top) and $y = x$ (slanting). The corners are (0,0), (0,1), (1,1). It is the **upper left** half of a square.
+
+### This question, step by step
+1. Fix a $y$. Then $x$ goes from 0 to the slanting line, $x = y$.
+2. Inner: $\displaystyle\int_0^ye^xdx = e^y - 1$.
+3. Outer: $\displaystyle\int_0^1(e^y - 1)\,dy = (e - 1) - 1 = e - 2$.
+4. $2.718 - 2 = $ **0.72**, option **(A)** (official range 0.70 to 0.76).
+
+### Check
+The area of the triangle is ½. The height $e^x$ lies between 1 and 2.72. So the volume lies between 0.5 and 1.36 ✓. This throws out (B) and (D) at once.
 
 ### Why not the others
-- **(B) 1.72** = e − 1: the last −1 forgotten. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 1.72** is $e - 1$, the volume over the whole **square**. This is the main trap.
+- **(C) 1.00** is the volume over the **other** half, below the line. The two halves together give 1.72 ✓.
+- **(D) 2.72** is $e$.
 
 ```remember
-**Base ½, height between 1 and e: so 0.5 to 1.36 ✓.**
+Draw the region. Check with **area × height** (lowest and highest).
 ```
 
 *Official key: 0.70 to 0.76.*
@@ -13866,16 +14582,23 @@ $\int_0^1(e^y-1)dy = e-2 = 0.72$. Option **(A)**.
 ', '**Answer: (A) 1.00.**
 
 ### The idea
-Strips upwards: y from 0 to 2x; then x from 1 to 5.
+A **double integral** adds up a quantity over a surface. Go in two steps: first along one thin strip (inner integral), then over all strips (outer integral). The outer limits must be plain **numbers**. The inner ones may depend on the outer variable.
 
-### This question
-$\int\dfrac{8x^4}{3} = \dfrac{8\cdot3124}{15} = 1666$; · $6\cdot10^{-4}$ = 1.00. Option **(A)**.
+The region lies between $x = 1$ and $x = 5$, above the axis and below the line $y = 2x$. So for each $x$ the strip goes upwards from 0 to $2x$. Take $y$ inside, $x$ outside.
+
+### This question, step by step
+1. Inner, $x$ is fixed: $\displaystyle\int_0^{2x}xy^2dy = x\times\dfrac{(2x)^3}{3} = \dfrac{8x^4}{3}$.
+2. Outer: $\displaystyle\int_1^5\dfrac{8x^4}{3}dx = \dfrac83\times\dfrac{5^5 - 1}{5} = \dfrac83\times624.8 = 1666$.
+3. $I = 6\times10^{-4}\times1666 = $ **1.00**, option **(A)** (official range 0.99 to 1.01).
 
 ### Why not the others
-- **(B)**, **(C)**, **(D)** factors; the great trap: forgetting the x in front of y².
+- **(C) 2.00** and **(B) 0.50** are off by a factor 2. A usual slip: $(2x)^3 = 8x^3$ is written as $2x^3$ or $4x^3$. This is the main trap. The whole bracket is cubed, the 2 as well.
+- **(D) 0.33** has divided by 3 once more.
+
+Without a calculator: $5^5 = 3125$. $\dfrac{8\times3124}{15} = 1666$. And $6\times1666 = 9996$, so 0.9996 ✓. The constant was chosen to give a smooth 1.
 
 ```remember
-**Inner integral: carry x along as a number.**
+Strip upwards: inner limits **0 to the line**. $(2x)^3 = 8x^3$.
 ```
 
 *Official key: 0.99 to 1.01.*
@@ -13887,16 +14610,23 @@ $\int\dfrac{8x^4}{3} = \dfrac{8\cdot3124}{15} = 1666$; · $6\cdot10^{-4}$ = 1.00
 ', solution_md = '**Answer: (A) 1.00.**
 
 ### The idea
-Strips upwards: y from 0 to 2x; then x from 1 to 5.
+A **double integral** adds up a quantity over a surface. Go in two steps: first along one thin strip (inner integral), then over all strips (outer integral). The outer limits must be plain **numbers**. The inner ones may depend on the outer variable.
 
-### This question
-$\int\dfrac{8x^4}{3} = \dfrac{8\cdot3124}{15} = 1666$; · $6\cdot10^{-4}$ = 1.00. Option **(A)**.
+The region lies between $x = 1$ and $x = 5$, above the axis and below the line $y = 2x$. So for each $x$ the strip goes upwards from 0 to $2x$. Take $y$ inside, $x$ outside.
+
+### This question, step by step
+1. Inner, $x$ is fixed: $\displaystyle\int_0^{2x}xy^2dy = x\times\dfrac{(2x)^3}{3} = \dfrac{8x^4}{3}$.
+2. Outer: $\displaystyle\int_1^5\dfrac{8x^4}{3}dx = \dfrac83\times\dfrac{5^5 - 1}{5} = \dfrac83\times624.8 = 1666$.
+3. $I = 6\times10^{-4}\times1666 = $ **1.00**, option **(A)** (official range 0.99 to 1.01).
 
 ### Why not the others
-- **(B)**, **(C)**, **(D)** factors; the great trap: forgetting the x in front of y².
+- **(C) 2.00** and **(B) 0.50** are off by a factor 2. A usual slip: $(2x)^3 = 8x^3$ is written as $2x^3$ or $4x^3$. This is the main trap. The whole bracket is cubed, the 2 as well.
+- **(D) 0.33** has divided by 3 once more.
+
+Without a calculator: $5^5 = 3125$. $\dfrac{8\times3124}{15} = 1666$. And $6\times1666 = 9996$, so 0.9996 ✓. The constant was chosen to give a smooth 1.
 
 ```remember
-**Inner integral: carry x along as a number.**
+Strip upwards: inner limits **0 to the line**. $(2x)^3 = 8x^3$.
 ```
 
 *Official key: 0.99 to 1.01.*
@@ -13940,17 +14670,28 @@ $\int\dfrac{8x^4}{3} = \dfrac{8\cdot3124}{15} = 1666$; · $6\cdot10^{-4}$ = 1.00
 ', '**Answer: (A) 0.29.**
 
 ### The idea
-$\sum n\alpha^n = \dfrac{\alpha}{(1-\alpha)^2}$.
+You know the simple geometric series: $\sum\alpha^n = \dfrac{1}{1 - \alpha}$. Here each term is also multiplied by $n$. A factor $n$ comes from **differentiating**: the derivative of $\alpha^n$ is $n\alpha^{n-1}$. So differentiate both sides, and multiply by α to repair the power:
 
-### This question
-$(1-\alpha)^2 = \tfrac12$: $1-\alpha = 0.707$; $\alpha = 0.29$. Option **(A)**.
+```formula
+$$\sum_{n=0}^{\infty}n\,\alpha^n = \frac{\alpha}{(1 - \alpha)^2}$$
+```
+
+### This question, step by step
+1. $\dfrac{\alpha}{(1 - \alpha)^2} = 2\alpha$.
+2. α is not zero, so divide by it: $(1 - \alpha)^2 = \dfrac12$.
+3. $1 - \alpha = 0.707$. (The minus root would give α = 1.707, not allowed.)
+4. $\alpha = $ **0.29**, option **(A)** (official range 0.28 to 0.31).
+
+### Check
+First terms: $0.29 + 2\times0.084 + 3\times0.024 + 4\times0.007 + \dots \approx 0.58$. And $2\alpha = 0.58$ ✓.
 
 ### Why not the others
-- **(C) 0.71** is 1 − α. The great trap.
-- **(D)**, **(B)** no.
+- **(C) 0.71** is $1 - \alpha$. This is the main trap: the last step is missing.
+- **(B) 0.50** forgets the square: $1 - \alpha = \frac12$.
+- **(D) 0.41** is $\sqrt2 - 1$.
 
 ```remember
-**From the sum 1/(1 − α): differentiate, times α.**
+Sum with $n$: $\dfrac{\alpha}{(1 - \alpha)^2}$. It is also the z-transform of $n\,a^n$.
 ```
 
 *Official key: 0.28 to 0.31.*
@@ -13960,17 +14701,28 @@ $(1-\alpha)^2 = \tfrac12$: $1-\alpha = 0.707$; $\alpha = 0.29$. Option **(A)**.
 ', solution_md = '**Answer: (A) 0.29.**
 
 ### The idea
-$\sum n\alpha^n = \dfrac{\alpha}{(1-\alpha)^2}$.
+You know the simple geometric series: $\sum\alpha^n = \dfrac{1}{1 - \alpha}$. Here each term is also multiplied by $n$. A factor $n$ comes from **differentiating**: the derivative of $\alpha^n$ is $n\alpha^{n-1}$. So differentiate both sides, and multiply by α to repair the power:
 
-### This question
-$(1-\alpha)^2 = \tfrac12$: $1-\alpha = 0.707$; $\alpha = 0.29$. Option **(A)**.
+```formula
+$$\sum_{n=0}^{\infty}n\,\alpha^n = \frac{\alpha}{(1 - \alpha)^2}$$
+```
+
+### This question, step by step
+1. $\dfrac{\alpha}{(1 - \alpha)^2} = 2\alpha$.
+2. α is not zero, so divide by it: $(1 - \alpha)^2 = \dfrac12$.
+3. $1 - \alpha = 0.707$. (The minus root would give α = 1.707, not allowed.)
+4. $\alpha = $ **0.29**, option **(A)** (official range 0.28 to 0.31).
+
+### Check
+First terms: $0.29 + 2\times0.084 + 3\times0.024 + 4\times0.007 + \dots \approx 0.58$. And $2\alpha = 0.58$ ✓.
 
 ### Why not the others
-- **(C) 0.71** is 1 − α. The great trap.
-- **(D)**, **(B)** no.
+- **(C) 0.71** is $1 - \alpha$. This is the main trap: the last step is missing.
+- **(B) 0.50** forgets the square: $1 - \alpha = \frac12$.
+- **(D) 0.41** is $\sqrt2 - 1$.
 
 ```remember
-**From the sum 1/(1 − α): differentiate, times α.**
+Sum with $n$: $\dfrac{\alpha}{(1 - \alpha)^2}$. It is also the z-transform of $n\,a^n$.
 ```
 
 *Official key: 0.28 to 0.31.*
@@ -14002,17 +14754,26 @@ $(1-\alpha)^2 = \tfrac12$: $1-\alpha = 0.707$; $\alpha = 0.29$. Option **(A)**.
 ', '**Answer: (A) 0.0.**
 
 ### The idea
-Both parts are even functions: only even powers.
+A Taylor series writes a function as a sum of powers. Must we write out both series? No. Look at the **symmetry**:
 
-### This question
-$z^5$: none. Option **(A)**.
+- An even function ($f(-z) = f(z)$) has only **even** powers.
+- An odd function has only odd powers.
+
+### This question, step by step
+1. $\cos z$ is even: $1 - \dfrac{z^2}{2} + \dfrac{z^4}{24} - \dots$
+2. $e^{z^2}$ contains only $z^2$. It is even, too: $1 + z^2 + \dfrac{z^4}{2} + \dots$
+3. The sum is even. There is no $z^5$ in it.
+4. The coefficient is **0.0**, option **(A)**.
 
 ### Why not the others
-- **(C)** the coefficient of $z^4$ ($\tfrac1{24}+\tfrac12$, about ½). The great trap.
-- **(B)**, **(D)** no.
+- **(C) 0.5** and **(D) −0.5** are coefficients of other powers: $z^4$ in $e^{z^2}$, and $z^2$ in $\cos z$. This is the main trap, one searches and takes something that looks near.
+- **(B) 1.0** is the coefficient of $z^2$ in $e^{z^2}$.
+- Reading $e^{z^2}$ as $e^z$ would give $\dfrac{1}{120}$. Rounded, this is also 0.0, but for the wrong reason.
+
+The question was worth one mark and needs five seconds, if one sees the symmetry.
 
 ```remember
-**Even function: even powers only.**
+Asked for an **odd** power of an **even** function: zero.
 ```
 ', 'READY', 'NAT', 0, 0, 1, 'UNVERIFIED', 'gate-2024-31', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -14020,17 +14781,26 @@ $z^5$: none. Option **(A)**.
 ', solution_md = '**Answer: (A) 0.0.**
 
 ### The idea
-Both parts are even functions: only even powers.
+A Taylor series writes a function as a sum of powers. Must we write out both series? No. Look at the **symmetry**:
 
-### This question
-$z^5$: none. Option **(A)**.
+- An even function ($f(-z) = f(z)$) has only **even** powers.
+- An odd function has only odd powers.
+
+### This question, step by step
+1. $\cos z$ is even: $1 - \dfrac{z^2}{2} + \dfrac{z^4}{24} - \dots$
+2. $e^{z^2}$ contains only $z^2$. It is even, too: $1 + z^2 + \dfrac{z^4}{2} + \dots$
+3. The sum is even. There is no $z^5$ in it.
+4. The coefficient is **0.0**, option **(A)**.
 
 ### Why not the others
-- **(C)** the coefficient of $z^4$ ($\tfrac1{24}+\tfrac12$, about ½). The great trap.
-- **(B)**, **(D)** no.
+- **(C) 0.5** and **(D) −0.5** are coefficients of other powers: $z^4$ in $e^{z^2}$, and $z^2$ in $\cos z$. This is the main trap, one searches and takes something that looks near.
+- **(B) 1.0** is the coefficient of $z^2$ in $e^{z^2}$.
+- Reading $e^{z^2}$ as $e^z$ would give $\dfrac{1}{120}$. Rounded, this is also 0.0, but for the wrong reason.
+
+The question was worth one mark and needs five seconds, if one sees the symmetry.
 
 ```remember
-**Even function: even powers only.**
+Asked for an **odd** power of an **even** function: zero.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -14060,17 +14830,27 @@ $z^5$: none. Option **(A)**.
 ', '**Answer: (D) $(-1, +j, -j)$.**
 
 ### The idea
-Take out x + 1.
+Four terms: try to take out in **pairs**. If the same bracket appears twice, it can be taken out, too.
 
-### This question
-$(x+1)(x^2+1) = 0$. Option **(D)**.
+### This question, step by step
+1. $x^3 + x^2 = x^2(x + 1)$, and the rest is $1\times(x + 1)$.
+2. Together: $(x^2 + 1)(x + 1) = 0$.
+3. $x + 1 = 0$ gives $x = -1$.
+4. $x^2 = -1$ gives $x = \pm j$.
+5. $(-1, +j, -j)$: option **(D)**.
+
+### Check
+Two quick tests that need no factoring: the sum of the roots is −(coefficient of $x^2$) $= -1$. Option (D): $-1 + j - j = -1$ ✓. The product is −(last number) $= -1$: $-1\times j\times(-j) = -1$ ✓.
 
 ### Why not the others
-- **(A)** +1 gives 4. The great trap.
-- **(B)**, **(C)** no.
+- **(A)** has +1. This is the main trap. Put in $x = 1$: $1 + 1 + 1 + 1 = 4$, not 0. With only plus signs **no** positive number can be a root.
+- **(B)** also has +1.
+- **(C)** zero gives 1, not 0.
+
+In control this is an important picture: roots on the imaginary axis at $\pm j$ mean that the system swings for ever.
 
 ```remember
-**All plus signs: no positive root.**
+All coefficients positive: **no positive root**. Test with the sum of the roots.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-1', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -14078,17 +14858,27 @@ $(x+1)(x^2+1) = 0$. Option **(D)**.
 ', solution_md = '**Answer: (D) $(-1, +j, -j)$.**
 
 ### The idea
-Take out x + 1.
+Four terms: try to take out in **pairs**. If the same bracket appears twice, it can be taken out, too.
 
-### This question
-$(x+1)(x^2+1) = 0$. Option **(D)**.
+### This question, step by step
+1. $x^3 + x^2 = x^2(x + 1)$, and the rest is $1\times(x + 1)$.
+2. Together: $(x^2 + 1)(x + 1) = 0$.
+3. $x + 1 = 0$ gives $x = -1$.
+4. $x^2 = -1$ gives $x = \pm j$.
+5. $(-1, +j, -j)$: option **(D)**.
+
+### Check
+Two quick tests that need no factoring: the sum of the roots is −(coefficient of $x^2$) $= -1$. Option (D): $-1 + j - j = -1$ ✓. The product is −(last number) $= -1$: $-1\times j\times(-j) = -1$ ✓.
 
 ### Why not the others
-- **(A)** +1 gives 4. The great trap.
-- **(B)**, **(C)** no.
+- **(A)** has +1. This is the main trap. Put in $x = 1$: $1 + 1 + 1 + 1 = 4$, not 0. With only plus signs **no** positive number can be a root.
+- **(B)** also has +1.
+- **(C)** zero gives 1, not 0.
+
+In control this is an important picture: roots on the imaginary axis at $\pm j$ mean that the system swings for ever.
 
 ```remember
-**All plus signs: no positive root.**
+All coefficients positive: **no positive root**. Test with the sum of the roots.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -14186,17 +14976,24 @@ The official key reads "A or D": marks were given for either, as (D) can be read
 ', '**Answer: (D) All the roots cannot be real.**
 
 ### The idea
-The sum of the roots is $-(1+j)$: not real. So not all roots can be.
+"Complex roots come in conjugate pairs": this famous rule has a **condition**. It holds only when all coefficients are **real**. Here two of them are complex, $(1 + j)$ and $(2 + j)$. So the rule does not hold.
 
-### This question
-Option **(D)**.
+What always holds is the sum of the roots: minus the second coefficient.
+
+### This question, step by step
+1. Sum of the roots: $-(1 + j)$.
+2. This is not a real number. So (B) is false.
+3. If all roots were real, their sum would be real. It is not. So **not all roots can be real**. (D) is true.
 
 ### Why not the others
-- **(C)** pairs only for **real** coefficients. The great trap.
-- **(A)** the same. **(B)** no.
+- **(C)** is the main trap: the rule that everybody knows, without its condition. If the roots came in pairs, the sum would be real.
+- **(A)** also needs real coefficients. Test $z = 0$: both sides give 3. That fits by chance. Test $z = 1$: $p(1) = 7 + 2j$. Its conjugate is $7 - 2j$, but $p(\bar1) = p(1) = 7 + 2j$. Not equal.
+- **(B)** contradicts step 1.
+
+In real circuits all coefficients are real, because R, L and C are real. That is why poles there always come in pairs.
 
 ```remember
-**Sum of roots = −(second coefficient).**
+Conjugate pairs: only with **real coefficients**. Sum of the roots: always.
 ```
 
 *Official key: D.*
@@ -14206,17 +15003,24 @@ Option **(D)**.
 ', solution_md = '**Answer: (D) All the roots cannot be real.**
 
 ### The idea
-The sum of the roots is $-(1+j)$: not real. So not all roots can be.
+"Complex roots come in conjugate pairs": this famous rule has a **condition**. It holds only when all coefficients are **real**. Here two of them are complex, $(1 + j)$ and $(2 + j)$. So the rule does not hold.
 
-### This question
-Option **(D)**.
+What always holds is the sum of the roots: minus the second coefficient.
+
+### This question, step by step
+1. Sum of the roots: $-(1 + j)$.
+2. This is not a real number. So (B) is false.
+3. If all roots were real, their sum would be real. It is not. So **not all roots can be real**. (D) is true.
 
 ### Why not the others
-- **(C)** pairs only for **real** coefficients. The great trap.
-- **(A)** the same. **(B)** no.
+- **(C)** is the main trap: the rule that everybody knows, without its condition. If the roots came in pairs, the sum would be real.
+- **(A)** also needs real coefficients. Test $z = 0$: both sides give 3. That fits by chance. Test $z = 1$: $p(1) = 7 + 2j$. Its conjugate is $7 - 2j$, but $p(\bar1) = p(1) = 7 + 2j$. Not equal.
+- **(B)** contradicts step 1.
+
+In real circuits all coefficients are real, because R, L and C are real. That is why poles there always come in pairs.
 
 ```remember
-**Sum of roots = −(second coefficient).**
+Conjugate pairs: only with **real coefficients**. Sum of the roots: always.
 ```
 
 *Official key: D.*
@@ -14248,17 +15052,26 @@ Option **(D)**.
 ', '**Answer: (B) one real root.**
 
 ### The idea
-Sign change: at least one. Always falling: at most one.
+Two simple thoughts are enough:
 
-### This question
-$p(0) = 2$, $p(1) = -1$; slope $4x^2(x-3) < 0$. Option **(B)**.
+- If a curve is above zero at one end and below at the other, it must cross at least **once**. You cannot come from one bank of a river to the other without crossing.
+- If the curve only falls, it can cross **at most** once.
+
+### This question, step by step
+1. $p(0) = 2$: above.
+2. $p(1) = 1 - 4 + 2 = -1$: below. So at least one root.
+3. Slope: $p''(x) = 4x^3 - 12x^2 = 4x^2(x - 3)$. For $x$ between 0 and 1, $(x - 3)$ is negative. So the curve only **falls**. At most one root.
+4. Exactly **one**, option **(B)**.
 
 ### Why not the others
-- **(A)** the great trap: degree 4 has more roots, but not in (0, 1).
-- **(C)**, **(D)** no.
+- **(A)** two roots is the main trap. The whole polynomial does have two real roots, one more at about 3.97. But that is outside of $(0, 1)$.
+- **(C)** three would need the curve to turn twice inside.
+- **(D)** none contradicts the change of sign.
+
+With a change of sign the number of crossings is always **odd**. So (A) and (D) fall already after step 2.
 
 ```remember
-**Sign change + one direction = exactly one.**
+Signs at the ends: different → **odd** number of roots. Slope without change → only one.
 ```
 
 *Official key: B.*
@@ -14268,17 +15081,26 @@ $p(0) = 2$, $p(1) = -1$; slope $4x^2(x-3) < 0$. Option **(B)**.
 ', solution_md = '**Answer: (B) one real root.**
 
 ### The idea
-Sign change: at least one. Always falling: at most one.
+Two simple thoughts are enough:
 
-### This question
-$p(0) = 2$, $p(1) = -1$; slope $4x^2(x-3) < 0$. Option **(B)**.
+- If a curve is above zero at one end and below at the other, it must cross at least **once**. You cannot come from one bank of a river to the other without crossing.
+- If the curve only falls, it can cross **at most** once.
+
+### This question, step by step
+1. $p(0) = 2$: above.
+2. $p(1) = 1 - 4 + 2 = -1$: below. So at least one root.
+3. Slope: $p''(x) = 4x^3 - 12x^2 = 4x^2(x - 3)$. For $x$ between 0 and 1, $(x - 3)$ is negative. So the curve only **falls**. At most one root.
+4. Exactly **one**, option **(B)**.
 
 ### Why not the others
-- **(A)** the great trap: degree 4 has more roots, but not in (0, 1).
-- **(C)**, **(D)** no.
+- **(A)** two roots is the main trap. The whole polynomial does have two real roots, one more at about 3.97. But that is outside of $(0, 1)$.
+- **(C)** three would need the curve to turn twice inside.
+- **(D)** none contradicts the change of sign.
+
+With a change of sign the number of crossings is always **odd**. So (A) and (D) fall already after step 2.
 
 ```remember
-**Sign change + one direction = exactly one.**
+Signs at the ends: different → **odd** number of roots. Slope without change → only one.
 ```
 
 *Official key: B.*
@@ -14315,16 +15137,23 @@ The value of $(x + y)$ is _______.
 ', '**Answer: (A) 7.**
 
 ### The idea
-Whole numbers: try. $2x^2+y^2 = 34$ has few.
+"**Integers**" is the most important word here. It means that one can simply try. $2x^2 + y^2 = 34$ is an ellipse, and only a few whole numbers can lie on it.
 
-### This question
-$y = 4$, $x = 3$: $18+16$ ✓; $3+8 = 11$ ✓. Sum 7. Option **(A)**.
+### This question, step by step
+1. $y^2$ must be even, because $34$ and $2x^2$ are even. So $y$ is even: 0, ±2 or ±4.
+2. $y = 0$: $x^2 = 17$ no. $y = \pm2$: $x^2 = 15$ no. $y = \pm4$: $x^2 = 9$ yes, $x = \pm3$.
+3. Now the second equation, $x + 2y = 11$: only $3 + 8 = 11$ ✓.
+4. $x = 3$, $y = 4$. Sum: **7**, option **(A)**.
+
+### Check
+$2\times9 + 16 = 34$ ✓.
 
 ### Why not the others
-**(B)**, **(C)**, **(D)** the great trap: the second root of the quadratic is no whole number.
+- By calculation one gets $9y^2 - 88y + 208 = 0$ with $y = 4$ or $y = \frac{52}{9}$. The second is not an integer. It would give $x + y = 5.22$. **(B) 5** and **(D) 6** lie near to it. This is the trap for those who do not read "integers".
+- **(C) 8** is $2y$.
 
 ```remember
-**"Integers" is a hint: try.**
+"Integers": **try** small numbers first. Even or odd removes half of them.
 ```
 
 *Official key: 7.*
@@ -14339,16 +15168,23 @@ The value of $(x + y)$ is _______.
 ', solution_md = '**Answer: (A) 7.**
 
 ### The idea
-Whole numbers: try. $2x^2+y^2 = 34$ has few.
+"**Integers**" is the most important word here. It means that one can simply try. $2x^2 + y^2 = 34$ is an ellipse, and only a few whole numbers can lie on it.
 
-### This question
-$y = 4$, $x = 3$: $18+16$ ✓; $3+8 = 11$ ✓. Sum 7. Option **(A)**.
+### This question, step by step
+1. $y^2$ must be even, because $34$ and $2x^2$ are even. So $y$ is even: 0, ±2 or ±4.
+2. $y = 0$: $x^2 = 17$ no. $y = \pm2$: $x^2 = 15$ no. $y = \pm4$: $x^2 = 9$ yes, $x = \pm3$.
+3. Now the second equation, $x + 2y = 11$: only $3 + 8 = 11$ ✓.
+4. $x = 3$, $y = 4$. Sum: **7**, option **(A)**.
+
+### Check
+$2\times9 + 16 = 34$ ✓.
 
 ### Why not the others
-**(B)**, **(C)**, **(D)** the great trap: the second root of the quadratic is no whole number.
+- By calculation one gets $9y^2 - 88y + 208 = 0$ with $y = 4$ or $y = \frac{52}{9}$. The second is not an integer. It would give $x + y = 5.22$. **(B) 5** and **(D) 6** lie near to it. This is the trap for those who do not read "integers".
+- **(C) 8** is $2y$.
 
 ```remember
-**"Integers" is a hint: try.**
+"Integers": **try** small numbers first. Even or odd removes half of them.
 ```
 
 *Official key: 7.*
@@ -14380,17 +15216,27 @@ $y = 4$, $x = 3$: $18+16$ ✓; $3+8 = 11$ ✓. Sum 7. Option **(A)**.
 ', '**Answer: (A) 5.732.**
 
 ### The idea
-The left side is $(y-1)^2$: so $\sqrt x = y-1$.
+Look at the first equation: $y^2 - 2y + 1$ is a perfect **square**, $(y - 1)^2$. The examiner has hidden it. With it the root in the second equation disappears.
 
-### This question
-$2y-1 = 5$: y = 3, x = 4; $4+\sqrt3 = 5.732$. Option **(A)**.
+### This question, step by step
+1. $x = (y - 1)^2$, so $\sqrt x = |y - 1|$.
+2. Put in: $|y - 1| + y = 5$.
+3. If $y \ge 1$: $2y - 1 = 5$, so $y = 3$. If $y < 1$: $1 - y + y = 1$, never 5.
+4. $x = (3 - 1)^2 = 4$.
+5. $x + \sqrt y = 4 + \sqrt3 = $ **5.732**, option **(A)** (official range 5.7 to 5.8).
+
+### Check
+$\sqrt4 + 3 = 5$ ✓.
 
 ### Why not the others
-- **(C) 4.732** x = 3. The great trap.
-- **(B)**, **(D)** no.
+- **(D) 5.000** is $\sqrt x + y$, the given equation again. This is the main trap: the roots stand on different letters. Read carefully: $x + \sqrt y$.
+- **(C) 4.732** is $3 + \sqrt3$: $y$ was taken instead of $x$.
+- **(B) 6.000** has $\sqrt y$ taken as 2.
+
+A root is never negative. That is why the bars $|\ |$ belong there. Here they change nothing, but in other questions they give a second solution.
 
 ```remember
-$\sqrt3 = 1.732$.
+See a trinomial? Look for a **perfect square** first.
 ```
 
 *Official key: 5.7 to 5.8.*
@@ -14400,17 +15246,27 @@ $\sqrt3 = 1.732$.
 ', solution_md = '**Answer: (A) 5.732.**
 
 ### The idea
-The left side is $(y-1)^2$: so $\sqrt x = y-1$.
+Look at the first equation: $y^2 - 2y + 1$ is a perfect **square**, $(y - 1)^2$. The examiner has hidden it. With it the root in the second equation disappears.
 
-### This question
-$2y-1 = 5$: y = 3, x = 4; $4+\sqrt3 = 5.732$. Option **(A)**.
+### This question, step by step
+1. $x = (y - 1)^2$, so $\sqrt x = |y - 1|$.
+2. Put in: $|y - 1| + y = 5$.
+3. If $y \ge 1$: $2y - 1 = 5$, so $y = 3$. If $y < 1$: $1 - y + y = 1$, never 5.
+4. $x = (3 - 1)^2 = 4$.
+5. $x + \sqrt y = 4 + \sqrt3 = $ **5.732**, option **(A)** (official range 5.7 to 5.8).
+
+### Check
+$\sqrt4 + 3 = 5$ ✓.
 
 ### Why not the others
-- **(C) 4.732** x = 3. The great trap.
-- **(B)**, **(D)** no.
+- **(D) 5.000** is $\sqrt x + y$, the given equation again. This is the main trap: the roots stand on different letters. Read carefully: $x + \sqrt y$.
+- **(C) 4.732** is $3 + \sqrt3$: $y$ was taken instead of $x$.
+- **(B) 6.000** has $\sqrt y$ taken as 2.
+
+A root is never negative. That is why the bars $|\ |$ belong there. Here they change nothing, but in other questions they give a second solution.
 
 ```remember
-$\sqrt3 = 1.732$.
+See a trinomial? Look for a **perfect square** first.
 ```
 
 *Official key: 5.7 to 5.8.*
@@ -14442,17 +15298,29 @@ $\sqrt3 = 1.732$.
 ', '**Answer: (A) 1.**
 
 ### The idea
-At right angles: Pythagoras between the centres: $2 = 1+r^2$: r = 1. Then subtract the circles.
+Two circles cut each other **orthogonally** if they cross at a right angle. Then the two radii to the crossing point also stand at a right angle. So the two centres and the crossing point form a right triangle, and Pythagoras holds:
 
-### This question
-$2x+2y-2 = 1-1$: $x+y = 1$. Option **(A)**.
+```formula
+$$d^2 = r_1^2 + r_2^2$$
+```
+
+### This question, step by step
+1. Centres (0, 0) and (1, 1): $d^2 = 1 + 1 = 2$.
+2. $2 = 1 + r^2$, so $r = 1$.
+3. Write out the second circle: $x^2 + y^2 - 2x - 2y + 2 = 1$.
+4. On the crossing point $x^2 + y^2 = 1$. Put in: $1 - 2x - 2y + 2 = 1$, so $x + y = 1$.
+5. $u + v = $ **1**, option **(A)**.
+
+### Check
+The crossing points are (1, 0) and (0, 1). Both have the sum 1 ✓. Draw it: two circles with radius 1, centres at two opposite corners of a unit square. They meet at the two other corners.
 
 ### Why not the others
-- **(D) 1.41** the distance of the centres. The great trap.
-- **(B)**, **(C)** no.
+- **(B) 2** is $d^2$, or the sum for the centre (1, 1).
+- **(D) 1.41** is the distance $d$. This is the main trap, the last step is missing.
+- **(C) 0** would mean a line through the first centre.
 
 ```remember
-**Circle − circle = the line through the meeting points.**
+Right angle: **d² = r₁² + r₂²**. Common line: subtract the two equations.
 ```
 
 *Official key: 1.*
@@ -14462,17 +15330,29 @@ $2x+2y-2 = 1-1$: $x+y = 1$. Option **(A)**.
 ', solution_md = '**Answer: (A) 1.**
 
 ### The idea
-At right angles: Pythagoras between the centres: $2 = 1+r^2$: r = 1. Then subtract the circles.
+Two circles cut each other **orthogonally** if they cross at a right angle. Then the two radii to the crossing point also stand at a right angle. So the two centres and the crossing point form a right triangle, and Pythagoras holds:
 
-### This question
-$2x+2y-2 = 1-1$: $x+y = 1$. Option **(A)**.
+```formula
+$$d^2 = r_1^2 + r_2^2$$
+```
+
+### This question, step by step
+1. Centres (0, 0) and (1, 1): $d^2 = 1 + 1 = 2$.
+2. $2 = 1 + r^2$, so $r = 1$.
+3. Write out the second circle: $x^2 + y^2 - 2x - 2y + 2 = 1$.
+4. On the crossing point $x^2 + y^2 = 1$. Put in: $1 - 2x - 2y + 2 = 1$, so $x + y = 1$.
+5. $u + v = $ **1**, option **(A)**.
+
+### Check
+The crossing points are (1, 0) and (0, 1). Both have the sum 1 ✓. Draw it: two circles with radius 1, centres at two opposite corners of a unit square. They meet at the two other corners.
 
 ### Why not the others
-- **(D) 1.41** the distance of the centres. The great trap.
-- **(B)**, **(C)** no.
+- **(B) 2** is $d^2$, or the sum for the centre (1, 1).
+- **(D) 1.41** is the distance $d$. This is the main trap, the last step is missing.
+- **(C) 0** would mean a line through the first centre.
 
 ```remember
-**Circle − circle = the line through the meeting points.**
+Right angle: **d² = r₁² + r₂²**. Common line: subtract the two equations.
 ```
 
 *Official key: 1.*
@@ -14656,17 +15536,36 @@ $x$ and $y$ are both made of $t$. So put them in at once. Then only one letter i
 ', '**Answer: (C) $\Pr(r = 8 \mid r/4 \text{ is an integer}) = \tfrac{5}{9}$.**
 
 ### The idea
-"Given that" shrinks the world. Count only there.
+Probability is a simple share, as long as all cases are equally likely:
 
-### This question
-Sums 4, 8, 12: 3 + 5 + 1 = 9 ways; 8: 5. Option **(C)**.
+```formula
+$$P = \frac{\text{good cases}}{\text{all cases}}$$
+```
+
+So the whole art is counting: first all cases, then the good ones, both in the **same** way.
+
+Two dice have $6\times6 = 36$ cases. The number of ways to get each sum looks like a mountain:
+
+| Sum | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Ways | 1 | 2 | 3 | 4 | 5 | 6 | 5 | 4 | 3 | 2 | 1 |
+
+The bar "|" means **given that**. Then only the cases behind the bar count as "all".
+
+### This question, step by step
+1. (A) Sum above 6: $6 + 5 + 4 + 3 + 2 + 1 = 21$ of 36. Not $\frac16$.
+2. (B) Sum 3, 6, 9 or 12: $2 + 5 + 4 + 1 = 12$ of 36 $= \frac13$. Not $\frac56$.
+3. (C) Given a sum of 4, 8 or 12: $3 + 5 + 1 = 9$ cases. With the sum 8: 5 of them. $\frac59$ ✓.
+4. (D) Given 5 or 10. A 6 is then impossible: 0.
+5. Option **(C)**.
 
 ### Why not the others
-- **(A)** 21/36. **(B)** 12/36.
-- **(D)** 6 is not divisible by 5: 0. The great trap.
+The main trap in (C) is $\dfrac{5}{36}$: dividing by all 36 cases. But we already know that the sum is 4, 8 or 12.
+
+Without the exact number, (A) falls quickly: more than half of the cases lie above 6. And (D) falls by thinking.
 
 ```remember
-**Ways: 2 → 1, up to 7 → 6, down to 12 → 1.**
+"Given that" makes the **bottom** of the fraction smaller.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2006-27', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -14674,17 +15573,36 @@ Sums 4, 8, 12: 3 + 5 + 1 = 9 ways; 8: 5. Option **(C)**.
 ', solution_md = '**Answer: (C) $\Pr(r = 8 \mid r/4 \text{ is an integer}) = \tfrac{5}{9}$.**
 
 ### The idea
-"Given that" shrinks the world. Count only there.
+Probability is a simple share, as long as all cases are equally likely:
 
-### This question
-Sums 4, 8, 12: 3 + 5 + 1 = 9 ways; 8: 5. Option **(C)**.
+```formula
+$$P = \frac{\text{good cases}}{\text{all cases}}$$
+```
+
+So the whole art is counting: first all cases, then the good ones, both in the **same** way.
+
+Two dice have $6\times6 = 36$ cases. The number of ways to get each sum looks like a mountain:
+
+| Sum | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Ways | 1 | 2 | 3 | 4 | 5 | 6 | 5 | 4 | 3 | 2 | 1 |
+
+The bar "|" means **given that**. Then only the cases behind the bar count as "all".
+
+### This question, step by step
+1. (A) Sum above 6: $6 + 5 + 4 + 3 + 2 + 1 = 21$ of 36. Not $\frac16$.
+2. (B) Sum 3, 6, 9 or 12: $2 + 5 + 4 + 1 = 12$ of 36 $= \frac13$. Not $\frac56$.
+3. (C) Given a sum of 4, 8 or 12: $3 + 5 + 1 = 9$ cases. With the sum 8: 5 of them. $\frac59$ ✓.
+4. (D) Given 5 or 10. A 6 is then impossible: 0.
+5. Option **(C)**.
 
 ### Why not the others
-- **(A)** 21/36. **(B)** 12/36.
-- **(D)** 6 is not divisible by 5: 0. The great trap.
+The main trap in (C) is $\dfrac{5}{36}$: dividing by all 36 cases. But we already know that the sum is 4, 8 or 12.
+
+Without the exact number, (A) falls quickly: more than half of the cases lie above 6. And (D) falls by thinking.
 
 ```remember
-**Ways: 2 → 1, up to 7 → 6, down to 12 → 1.**
+"Given that" makes the **bottom** of the fraction smaller.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2006-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -14720,17 +15638,29 @@ If three identical dice as the above are thrown, the probability of occurrence o
 ', '**Answer: (C) $1/128$.**
 
 ### The idea
-Independent: multiply.
+Two events are **independent** if one knows nothing of the other, like two dice. Then the chance of "both" is the product. One half of the cases, and of these again one half: a quarter.
 
-### This question
-$\tfrac14\cdot\tfrac18\cdot\tfrac14 = \dfrac{1}{128}$. Option **(C)**.
+```formula
+$$P(\text{A and B}) = P(A)\times P(B)$$
+```
+
+The die is loaded: 1 and 6 come more often than the others. So the cases are not equally likely, and we work with the given probabilities.
+
+### This question, step by step
+1. First die 1, second 5, third 6: $\dfrac14\times\dfrac18\times\dfrac14 = \dfrac{1}{128}$.
+2. Option **(C)**.
+3. Test (A): 3, 4, 5 gives $\dfrac{1}{8^3} = \dfrac{1}{512}$. Not the same.
+4. Test (B): 1, 2, 5 gives $\dfrac14\times\dfrac18\times\dfrac18 = \dfrac{1}{256}$. Not the same.
 
 ### Why not the others
-- **(B)** 1, 2, 5: 1/256. **(A)** 1/512.
-- **(D) 5/8** added. The great trap.
+- **(D)** $\dfrac58$ adds: $\dfrac14 + \dfrac18 + \dfrac14$. This is the main trap. Adding is for "or", but all three must happen **together**. The result must become smaller, not larger.
+
+A second thought: if the order does not matter, there are $3! = 6$ ways to spread 1, 5, 6 over the three dice. Then $\dfrac{6}{128} = \dfrac{3}{64}$. This is not offered. So the paper means a fixed order.
+
+In such cases the options tell you how the question is meant.
 
 ```remember
-**Here in the given order. In any order it would be six times that.**
+"And" = **multiply**, "or" = add. Three things together are rarer than one.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-54', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -14744,17 +15674,29 @@ If three identical dice as the above are thrown, the probability of occurrence o
 ', solution_md = '**Answer: (C) $1/128$.**
 
 ### The idea
-Independent: multiply.
+Two events are **independent** if one knows nothing of the other, like two dice. Then the chance of "both" is the product. One half of the cases, and of these again one half: a quarter.
 
-### This question
-$\tfrac14\cdot\tfrac18\cdot\tfrac14 = \dfrac{1}{128}$. Option **(C)**.
+```formula
+$$P(\text{A and B}) = P(A)\times P(B)$$
+```
+
+The die is loaded: 1 and 6 come more often than the others. So the cases are not equally likely, and we work with the given probabilities.
+
+### This question, step by step
+1. First die 1, second 5, third 6: $\dfrac14\times\dfrac18\times\dfrac14 = \dfrac{1}{128}$.
+2. Option **(C)**.
+3. Test (A): 3, 4, 5 gives $\dfrac{1}{8^3} = \dfrac{1}{512}$. Not the same.
+4. Test (B): 1, 2, 5 gives $\dfrac14\times\dfrac18\times\dfrac18 = \dfrac{1}{256}$. Not the same.
 
 ### Why not the others
-- **(B)** 1, 2, 5: 1/256. **(A)** 1/512.
-- **(D) 5/8** added. The great trap.
+- **(D)** $\dfrac58$ adds: $\dfrac14 + \dfrac18 + \dfrac14$. This is the main trap. Adding is for "or", but all three must happen **together**. The result must become smaller, not larger.
+
+A second thought: if the order does not matter, there are $3! = 6$ ways to spread 1, 5, 6 over the three dice. Then $\dfrac{6}{128} = \dfrac{3}{64}$. This is not offered. So the paper means a fixed order.
+
+In such cases the options tell you how the question is meant.
 
 ```remember
-**Here in the given order. In any order it would be six times that.**
+"And" = **multiply**, "or" = add. Three things together are rarer than one.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -14784,17 +15726,28 @@ $\tfrac14\cdot\tfrac18\cdot\tfrac14 = \dfrac{1}{128}$. Option **(C)**.
 ', '**Answer: (B) 7.**
 
 ### The idea
-Count the opposite: all dates different.
+"At least two share a date" has many cases: two, three, two pairs … The opposite is only one case: **all different**. So calculate this one and take it from 1.
 
-### This question
-$\dfrac{29}{30}\cdot\dfrac{28}{30}\cdots$: 6 people 0.59; 7 people 0.47 < ½. Option **(B)**.
+```formula
+$$P(\text{shared}) = 1 - P(\text{all different})$$
+```
+
+### This question, step by step
+The people come in one by one. Each new one must find a free date:
+
+1. All different: $\dfrac{30}{30}\times\dfrac{29}{30}\times\dfrac{28}{30}\times\cdots$
+2. With 6 people (last factor $\frac{25}{30}$): about 0.586. Shared: 0.414. Not enough.
+3. With 7 people: times $\dfrac{24}{30} = 0.8$. $0.586\times0.8 = 0.469$. Shared: **0.531**, above a half.
+4. The smallest N is **7**, option **(B)**.
 
 ### Why not the others
-- **(C) 15**, **(D) 16** half the month. The great trap.
-- **(A)** no.
+- **(C) 15** and **(D) 16** are half of 30. This is the main trap: one feels that half of the days must be taken. But what counts is not the number of people but the number of **pairs**. 7 people make 21 pairs.
+- **(A) 20** is far too many.
+
+The same puzzle with a whole year (365 days) gives only 23 people. Most people guess 183.
 
 ```remember
-**About 1.2·√30 = 6.5.** (Year: 23.)
+"At least one": go over the **opposite**. Birthdays: count pairs.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-34', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -14802,17 +15755,28 @@ $\dfrac{29}{30}\cdot\dfrac{28}{30}\cdots$: 6 people 0.59; 7 people 0.47 < ½. Op
 ', solution_md = '**Answer: (B) 7.**
 
 ### The idea
-Count the opposite: all dates different.
+"At least two share a date" has many cases: two, three, two pairs … The opposite is only one case: **all different**. So calculate this one and take it from 1.
 
-### This question
-$\dfrac{29}{30}\cdot\dfrac{28}{30}\cdots$: 6 people 0.59; 7 people 0.47 < ½. Option **(B)**.
+```formula
+$$P(\text{shared}) = 1 - P(\text{all different})$$
+```
+
+### This question, step by step
+The people come in one by one. Each new one must find a free date:
+
+1. All different: $\dfrac{30}{30}\times\dfrac{29}{30}\times\dfrac{28}{30}\times\cdots$
+2. With 6 people (last factor $\frac{25}{30}$): about 0.586. Shared: 0.414. Not enough.
+3. With 7 people: times $\dfrac{24}{30} = 0.8$. $0.586\times0.8 = 0.469$. Shared: **0.531**, above a half.
+4. The smallest N is **7**, option **(B)**.
 
 ### Why not the others
-- **(C) 15**, **(D) 16** half the month. The great trap.
-- **(A)** no.
+- **(C) 15** and **(D) 16** are half of 30. This is the main trap: one feels that half of the days must be taken. But what counts is not the number of people but the number of **pairs**. 7 people make 21 pairs.
+- **(A) 20** is far too many.
+
+The same puzzle with a whole year (365 days) gives only 23 people. Most people guess 183.
 
 ```remember
-**About 1.2·√30 = 6.5.** (Year: 23.)
+"At least one": go over the **opposite**. Birthdays: count pairs.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -14842,17 +15806,24 @@ $\dfrac{29}{30}\cdot\dfrac{28}{30}\cdots$: 6 people 0.59; 7 people 0.47 < ½. Op
 ', '**Answer: (A) $0.143$.**
 
 ### The idea
-Shares 1 to 6: together 21.
+"Proportional to n" means: the face with 2 dots comes twice as often as that with 1, the face with 3 three times as often. Think of a box with lots: one lot with "1", two with "2", three with "3", and so on.
 
-### This question
-$\dfrac{3}{21} = \dfrac17$. Option **(A)**.
+### This question, step by step
+1. All lots: $1 + 2 + 3 + 4 + 5 + 6 = 21$.
+2. Lots with a 3: three.
+3. $P = \dfrac{3}{21} = \dfrac17 = $ **0.143**, option **(A)** (official range 0.13 to 0.15).
 
 ### Why not the others
-- **(B)** a fair die. The great trap.
-- **(C)** with n². **(D)** no.
+- **(B) 0.167** is $\frac16$, the fair die. This is the main trap.
+- **(C) 0.099** is $\dfrac{9}{91}$: proportional to n². That would be another question.
+- **(D) 0.5** is $\dfrac36$, 3 divided by the number of faces.
+
+With formula: $P(n) = kn$, and all together must be 1: $21k = 1$, so $k = \dfrac{1}{21}$. The rule "everything together is 1" gives the unknown factor. You need it for each such distribution, also with integrals.
+
+The average face, $\frac{3.5}{21} = \frac16$, lies between 3 and 4. So 3 must be a bit rarer than $\frac16$ ✓.
 
 ```remember
-**Share ÷ sum of shares.**
+"Proportional": count the **parts**, then share.
 ```
 
 *Official key: 0.13 to 0.15.*
@@ -14862,17 +15833,24 @@ $\dfrac{3}{21} = \dfrac17$. Option **(A)**.
 ', solution_md = '**Answer: (A) $0.143$.**
 
 ### The idea
-Shares 1 to 6: together 21.
+"Proportional to n" means: the face with 2 dots comes twice as often as that with 1, the face with 3 three times as often. Think of a box with lots: one lot with "1", two with "2", three with "3", and so on.
 
-### This question
-$\dfrac{3}{21} = \dfrac17$. Option **(A)**.
+### This question, step by step
+1. All lots: $1 + 2 + 3 + 4 + 5 + 6 = 21$.
+2. Lots with a 3: three.
+3. $P = \dfrac{3}{21} = \dfrac17 = $ **0.143**, option **(A)** (official range 0.13 to 0.15).
 
 ### Why not the others
-- **(B)** a fair die. The great trap.
-- **(C)** with n². **(D)** no.
+- **(B) 0.167** is $\frac16$, the fair die. This is the main trap.
+- **(C) 0.099** is $\dfrac{9}{91}$: proportional to n². That would be another question.
+- **(D) 0.5** is $\dfrac36$, 3 divided by the number of faces.
+
+With formula: $P(n) = kn$, and all together must be 1: $21k = 1$, so $k = \dfrac{1}{21}$. The rule "everything together is 1" gives the unknown factor. You need it for each such distribution, also with integrals.
+
+The average face, $\frac{3.5}{21} = \frac16$, lies between 3 and 4. So 3 must be a bit rarer than $\frac16$ ✓.
 
 ```remember
-**Share ÷ sum of shares.**
+"Proportional": count the **parts**, then share.
 ```
 
 *Official key: 0.13 to 0.15.*
@@ -14905,21 +15883,28 @@ candidate could bring. The probability that a candidate comes with all 3 pens ha
 ', '**Answer: (B) 0.2.**
 
 ### The idea
-The key counts **sets of colours**, not orders. How many different sets of 3 pens from 4 colours?
+The question does not say how the pens are chosen. The official key counts like this: only the **set of colours** matters, not the order, a colour may repeat, and each set is equally likely.
 
-### This question
-$^{4+3-1}C_3 = 20$ sets; 4 of one colour: 0.2. Option **(B)**.
-
-### Why not the others
-- **(A) 0.0625** if every pen is chosen by itself: $\dfrac{4}{64}$. The great trap.
-- **(C)**, **(D)** no.
+### This question, step by step
+1. All three the same: 4 sets.
+2. Two the same and one different: $4\times3 = 12$ sets.
+3. All different: leave out one of the four colours: 4 sets.
+4. Together 20 sets.
+5. $P = \dfrac{4}{20} = $ **0.2**, option **(B)**.
 
 ```watchout
-Both ways of counting can be defended: the question does not say how the pens are chosen. The official key takes 0.2.
+Both ways of counting can be defended. If each pen gets its colour by chance and independently, there are $4^3 = 64$ cases, and the chance is $\dfrac{4}{64} = 0.0625$, option (A). In real life this second way is more natural. The official key takes 0.2.
 ```
 
+### Why not the others
+- **(A)** is therefore the main trap, or better: the other reading.
+- **(C) 0.25** looks only at one pen.
+- **(D) 0.1** has twice the number of sets.
+
+There is also a formula for sets with repetition: $\dbinom{4 + 3 - 1}{3} = \dbinom63 = 20$ ✓. It counts how to put 3 equal balls into 4 boxes.
+
 ```remember
-**With repetition, order does not matter: ⁿ⁺ʳ⁻¹Cᵣ.**
+Always ask: are the counted cases really **equally likely**? Here only by agreement.
 ```
 ', 'READY', 'NAT', 0.2, 0.2, 2, 'OFFICIAL_KEY', 'gate2016-s1-q26', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -14928,21 +15913,28 @@ candidate could bring. The probability that a candidate comes with all 3 pens ha
 ', solution_md = '**Answer: (B) 0.2.**
 
 ### The idea
-The key counts **sets of colours**, not orders. How many different sets of 3 pens from 4 colours?
+The question does not say how the pens are chosen. The official key counts like this: only the **set of colours** matters, not the order, a colour may repeat, and each set is equally likely.
 
-### This question
-$^{4+3-1}C_3 = 20$ sets; 4 of one colour: 0.2. Option **(B)**.
-
-### Why not the others
-- **(A) 0.0625** if every pen is chosen by itself: $\dfrac{4}{64}$. The great trap.
-- **(C)**, **(D)** no.
+### This question, step by step
+1. All three the same: 4 sets.
+2. Two the same and one different: $4\times3 = 12$ sets.
+3. All different: leave out one of the four colours: 4 sets.
+4. Together 20 sets.
+5. $P = \dfrac{4}{20} = $ **0.2**, option **(B)**.
 
 ```watchout
-Both ways of counting can be defended: the question does not say how the pens are chosen. The official key takes 0.2.
+Both ways of counting can be defended. If each pen gets its colour by chance and independently, there are $4^3 = 64$ cases, and the chance is $\dfrac{4}{64} = 0.0625$, option (A). In real life this second way is more natural. The official key takes 0.2.
 ```
 
+### Why not the others
+- **(A)** is therefore the main trap, or better: the other reading.
+- **(C) 0.25** looks only at one pen.
+- **(D) 0.1** has twice the number of sets.
+
+There is also a formula for sets with repetition: $\dbinom{4 + 3 - 1}{3} = \dbinom63 = 20$ ✓. It counts how to put 3 equal balls into 4 boxes.
+
 ```remember
-**With repetition, order does not matter: ⁿ⁺ʳ⁻¹Cᵣ.**
+Always ask: are the counted cases really **equally likely**? Here only by agreement.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.2, nat_max = 0.2, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -14972,17 +15964,29 @@ Both ways of counting can be defended: the question does not say how the pens ar
 ', '**Answer: (C) $1/2$.**
 
 ### The idea
-A white one is out. Look at what is left.
+"Given that the first ball is white" tells us what has happened already. So do not calculate the first draw any more. Just look into the box **now**.
 
-### This question
-3 white, 3 red: ½. Option **(C)**.
+### This question, step by step
+1. At the beginning: 4 white, 3 red.
+2. One white is out: 3 white, 3 red are left.
+3. The chance of red: $\dfrac36 = $ **1/2**, option **(C)**.
 
 ### Why not the others
-- **(B) 3/7** the old box. The great trap.
-- **(A)**, **(D)** no.
+- **(B) 3/7** is the chance of red in the first draw. This is the main trap. It forgets that one ball has gone.
+- **(D) 4/7** is the chance of white in the first draw.
+- **(A) 1/3** has no base here.
+- $\dfrac47\times\dfrac12 = \dfrac27$ would be the chance of "first white **and** then red". That is another question. It is not offered, but it often is.
+
+So there are three different questions with nearly the same words:
+
+| Question | Answer |
+|---|---|
+| second red, **given** first white | 1/2 |
+| first white **and** second red | 2/7 |
+| second red, nothing known | 3/7 |
 
 ```remember
-**"Given": count again.**
+"Given": look into the box **after** the known event.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-27', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -14990,17 +15994,29 @@ A white one is out. Look at what is left.
 ', solution_md = '**Answer: (C) $1/2$.**
 
 ### The idea
-A white one is out. Look at what is left.
+"Given that the first ball is white" tells us what has happened already. So do not calculate the first draw any more. Just look into the box **now**.
 
-### This question
-3 white, 3 red: ½. Option **(C)**.
+### This question, step by step
+1. At the beginning: 4 white, 3 red.
+2. One white is out: 3 white, 3 red are left.
+3. The chance of red: $\dfrac36 = $ **1/2**, option **(C)**.
 
 ### Why not the others
-- **(B) 3/7** the old box. The great trap.
-- **(A)**, **(D)** no.
+- **(B) 3/7** is the chance of red in the first draw. This is the main trap. It forgets that one ball has gone.
+- **(D) 4/7** is the chance of white in the first draw.
+- **(A) 1/3** has no base here.
+- $\dfrac47\times\dfrac12 = \dfrac27$ would be the chance of "first white **and** then red". That is another question. It is not offered, but it often is.
+
+So there are three different questions with nearly the same words:
+
+| Question | Answer |
+|---|---|
+| second red, **given** first white | 1/2 |
+| first white **and** second red | 2/7 |
+| second red, nothing known | 3/7 |
 
 ```remember
-**"Given": count again.**
+"Given": look into the box **after** the known event.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -15030,17 +16046,25 @@ A white one is out. Look at what is left.
 ', '**Answer: (A) $\dfrac12$.**
 
 ### The idea
-A ball thrown away unseen tells nothing. It might as well have stayed in.
+The first ball was thrown away and nobody looked. So we have learnt **nothing**. For us it is the same as if this ball still lay at the bottom of the urn. The next ball is just any ball of the ten.
 
-### This question
-5 of 10. Option **(A)**.
+### This question, step by step
+1. Any ball: $\dfrac{5}{10} = $ **1/2**, option **(A)**.
+
+### Check
+The long way: first red ($\frac12$), then 4 of 9 are red. First black ($\frac12$), then 5 of 9. Together $\dfrac12\times\dfrac49 + \dfrac12\times\dfrac59 = \dfrac{9}{18} = \dfrac12$ ✓.
 
 ### Why not the others
-- **(B) 4/9**, **(C) 5/9** as if one knew its colour. The great traps.
-- **(D)** no.
+- **(B) 4/9** is right only if we **know** that the first was red.
+- **(C) 5/9** only if we know that it was black. These two are the main traps.
+- **(D) 6/9** has no base.
+
+The same is true for the third, the fifth, the last ball: always $\frac12$, as long as nobody tells you the earlier colours. It is like drawing lots: whether you draw first or last, your chance is the same.
+
+So the chance changes not by what **happened**, but by what we **know**.
 
 ```remember
-**No information → no change.**
+"Without noticing its colour" = nothing changes.
 ```
 
 *Official key: A.*
@@ -15050,17 +16074,25 @@ A ball thrown away unseen tells nothing. It might as well have stayed in.
 ', solution_md = '**Answer: (A) $\dfrac12$.**
 
 ### The idea
-A ball thrown away unseen tells nothing. It might as well have stayed in.
+The first ball was thrown away and nobody looked. So we have learnt **nothing**. For us it is the same as if this ball still lay at the bottom of the urn. The next ball is just any ball of the ten.
 
-### This question
-5 of 10. Option **(A)**.
+### This question, step by step
+1. Any ball: $\dfrac{5}{10} = $ **1/2**, option **(A)**.
+
+### Check
+The long way: first red ($\frac12$), then 4 of 9 are red. First black ($\frac12$), then 5 of 9. Together $\dfrac12\times\dfrac49 + \dfrac12\times\dfrac59 = \dfrac{9}{18} = \dfrac12$ ✓.
 
 ### Why not the others
-- **(B) 4/9**, **(C) 5/9** as if one knew its colour. The great traps.
-- **(D)** no.
+- **(B) 4/9** is right only if we **know** that the first was red.
+- **(C) 5/9** only if we know that it was black. These two are the main traps.
+- **(D) 6/9** has no base.
+
+The same is true for the third, the fifth, the last ball: always $\frac12$, as long as nobody tells you the earlier colours. It is like drawing lots: whether you draw first or last, your chance is the same.
+
+So the chance changes not by what **happened**, but by what we **know**.
 
 ```remember
-**No information → no change.**
+"Without noticing its colour" = nothing changes.
 ```
 
 *Official key: A.*
@@ -15092,17 +16124,26 @@ A ball thrown away unseen tells nothing. It might as well have stayed in.
 ', '**Answer: (D) The coin tosses are dependent.**
 
 ### The idea
-Each coin''s own chance by adding; then test the product.
+The four numbers are the chances for both coins **together**. For one coin alone, add the two cases in which it shows a head.
 
-### This question
-R head 0.58, S head 0.52: $0.58\cdot0.52 = 0.30 \neq 0.28$. Option **(D)**.
+Then test: are the coins independent? If yes, the joint chance must be the product of the single ones.
+
+### This question, step by step
+1. Coin R: head with $0.28 + 0.30 = 0.58$. Not fair.
+2. Coin S: head with $0.28 + 0.24 = 0.52$. Not fair.
+3. Product: $0.58\times0.52 = 0.3016$.
+4. The table says 0.28. Not equal. So the tosses are **dependent**: option **(D)**.
 
 ### Why not the others
-- **(A)** close, but not equal. The great trap.
-- **(B)**, **(C)** neither is fair.
+- **(A)** independent is the main trap. The values lie near each other, 0.28 and 0.30. But with exact given probabilities "near" is not enough.
+- **(B)** and **(C)** fall with the first two steps.
+
+A faster test: for independent coins the products across the table must be equal: $0.28\times0.18 = 0.0504$ and $0.30\times0.24 = 0.072$. Not equal ✓. This saves the sums.
+
+Here the coins tend to be **different** (0.30 + 0.24 = 0.54 against 0.46 for equal).
 
 ```remember
-**Independent: joint = product, exactly.**
+Independent only if **each** joint value = product. One miss is enough for "dependent".
 ```
 
 *Official key: D.*
@@ -15112,17 +16153,26 @@ R head 0.58, S head 0.52: $0.58\cdot0.52 = 0.30 \neq 0.28$. Option **(D)**.
 ', solution_md = '**Answer: (D) The coin tosses are dependent.**
 
 ### The idea
-Each coin''s own chance by adding; then test the product.
+The four numbers are the chances for both coins **together**. For one coin alone, add the two cases in which it shows a head.
 
-### This question
-R head 0.58, S head 0.52: $0.58\cdot0.52 = 0.30 \neq 0.28$. Option **(D)**.
+Then test: are the coins independent? If yes, the joint chance must be the product of the single ones.
+
+### This question, step by step
+1. Coin R: head with $0.28 + 0.30 = 0.58$. Not fair.
+2. Coin S: head with $0.28 + 0.24 = 0.52$. Not fair.
+3. Product: $0.58\times0.52 = 0.3016$.
+4. The table says 0.28. Not equal. So the tosses are **dependent**: option **(D)**.
 
 ### Why not the others
-- **(A)** close, but not equal. The great trap.
-- **(B)**, **(C)** neither is fair.
+- **(A)** independent is the main trap. The values lie near each other, 0.28 and 0.30. But with exact given probabilities "near" is not enough.
+- **(B)** and **(C)** fall with the first two steps.
+
+A faster test: for independent coins the products across the table must be equal: $0.28\times0.18 = 0.0504$ and $0.30\times0.24 = 0.072$. Not equal ✓. This saves the sums.
+
+Here the coins tend to be **different** (0.30 + 0.24 = 0.54 against 0.46 for equal).
 
 ```remember
-**Independent: joint = product, exactly.**
+Independent only if **each** joint value = product. One miss is enough for "dependent".
 ```
 
 *Official key: D.*
@@ -15154,17 +16204,26 @@ R head 0.58, S head 0.52: $0.58\cdot0.52 = 0.30 \neq 0.28$. Option **(D)**.
 ', '**Answer: (D) $6/11$.**
 
 ### The idea
-A''s chance is a bit larger: A throws first. B then stands where A stood, with 5/6.
+A wins in roll 1, or 3, or 5, … But there is a nicer view. Call A''s chance of winning $w$. If A has no six in the first roll, then B is in exactly the same position in which A was at the beginning.
 
-### This question
-$a+\tfrac56a = 1$: $a = \dfrac{6}{11}$. Option **(D)**.
+### This question, step by step
+1. A wins at once with $\dfrac16$.
+2. Otherwise (chance $\frac56$) B is now "the one who starts" and wins with $w$. A then wins with $1 - w$.
+3. $w = \dfrac16 + \dfrac56(1 - w)$.
+4. $\dfrac{11}{6}w = 1$, so $w = $ **6/11**, option **(D)**.
+
+### Check
+As a series: $\dfrac16 + \left(\dfrac56\right)^2\dfrac16 + \cdots = \dfrac{1/6}{1 - 25/36} = \dfrac{6}{11}$ ✓.
 
 ### Why not the others
-- **(A)** is B. The great trap.
-- **(B)**, **(C)** no.
+- **(A) 5/11** is B''s chance. This is the main trap.
+- **(B) 1/2** would be fair, but A begins and so has a small advantage.
+- **(C) 7/13** is also a bit above a half, but has no base.
+
+Short form: in each round A : B = $\dfrac16 : \dfrac56\times\dfrac16 = 6 : 5$. Together 11 parts. The rarer the success, the smaller is the advantage. With a coin it was 2 : 1.
 
 ```remember
-**B = (5/6)·A, and together 1.**
+Taking turns: ratio **1 : (1 − p)** for the first and the second player.
 ```
 
 *Official key: D.*
@@ -15174,17 +16233,26 @@ $a+\tfrac56a = 1$: $a = \dfrac{6}{11}$. Option **(D)**.
 ', solution_md = '**Answer: (D) $6/11$.**
 
 ### The idea
-A''s chance is a bit larger: A throws first. B then stands where A stood, with 5/6.
+A wins in roll 1, or 3, or 5, … But there is a nicer view. Call A''s chance of winning $w$. If A has no six in the first roll, then B is in exactly the same position in which A was at the beginning.
 
-### This question
-$a+\tfrac56a = 1$: $a = \dfrac{6}{11}$. Option **(D)**.
+### This question, step by step
+1. A wins at once with $\dfrac16$.
+2. Otherwise (chance $\frac56$) B is now "the one who starts" and wins with $w$. A then wins with $1 - w$.
+3. $w = \dfrac16 + \dfrac56(1 - w)$.
+4. $\dfrac{11}{6}w = 1$, so $w = $ **6/11**, option **(D)**.
+
+### Check
+As a series: $\dfrac16 + \left(\dfrac56\right)^2\dfrac16 + \cdots = \dfrac{1/6}{1 - 25/36} = \dfrac{6}{11}$ ✓.
 
 ### Why not the others
-- **(A)** is B. The great trap.
-- **(B)**, **(C)** no.
+- **(A) 5/11** is B''s chance. This is the main trap.
+- **(B) 1/2** would be fair, but A begins and so has a small advantage.
+- **(C) 7/13** is also a bit above a half, but has no base.
+
+Short form: in each round A : B = $\dfrac16 : \dfrac56\times\dfrac16 = 6 : 5$. Together 11 parts. The rarer the success, the smaller is the advantage. With a coin it was 2 : 1.
 
 ```remember
-**B = (5/6)·A, and together 1.**
+Taking turns: ratio **1 : (1 − p)** for the first and the second player.
 ```
 
 *Official key: D.*
@@ -15216,17 +16284,24 @@ $a+\tfrac56a = 1$: $a = \dfrac{6}{11}$. Option **(D)**.
 ', '**Answer: (C) $2/3$.**
 
 ### The idea
-Odd: 1st, 3rd, 5th toss. Every pair of tosses the same picture repeats, a quarter as likely.
+The first head comes in toss 1 with the chance $\frac12$, in toss 2 with $\frac14$ (tail, head), in toss 3 with $\frac18$, and so on. Each is half of the one before. Add up those with an odd number.
 
-### This question
-$\dfrac{1/2}{1-1/4} = \dfrac23$. Option **(C)**.
+### This question, step by step
+1. Odd: $\dfrac12 + \dfrac18 + \dfrac{1}{32} + \cdots$ Each term is $\dfrac14$ of the one before.
+2. Sum of such a series: $\dfrac{\text{first}}{1 - \text{ratio}} = \dfrac{1/2}{1 - 1/4} = $ **2/3**, option **(C)**.
+
+### Check
+Without a series: "even" is always half as likely as the odd number just before it. So odd : even = 2 : 1. Together 1, so odd $= \dfrac23$ ✓.
 
 ### Why not the others
-- **(B)** "half of the numbers are odd". The great trap: the first toss is the most likely.
-- **(A)** even. **(D)** no.
+- **(B) 1/2** is the main trap: odd and even seem to be equally frequent. But the first toss is odd, and it alone already has $\frac12$.
+- **(A) 1/3** is the chance for even.
+- **(D) 3/4** counts the first two tosses together.
+
+This is like a game between two players who toss in turns: who gets the first head wins. The one who starts has $\frac23$. So it is an advantage to begin.
 
 ```remember
-**First term ÷ (1 − ratio).**
+Take turns with chance ½: the **first** one wins with 2/3.
 ```
 
 *Official key: C.*
@@ -15236,17 +16311,24 @@ $\dfrac{1/2}{1-1/4} = \dfrac23$. Option **(C)**.
 ', solution_md = '**Answer: (C) $2/3$.**
 
 ### The idea
-Odd: 1st, 3rd, 5th toss. Every pair of tosses the same picture repeats, a quarter as likely.
+The first head comes in toss 1 with the chance $\frac12$, in toss 2 with $\frac14$ (tail, head), in toss 3 with $\frac18$, and so on. Each is half of the one before. Add up those with an odd number.
 
-### This question
-$\dfrac{1/2}{1-1/4} = \dfrac23$. Option **(C)**.
+### This question, step by step
+1. Odd: $\dfrac12 + \dfrac18 + \dfrac{1}{32} + \cdots$ Each term is $\dfrac14$ of the one before.
+2. Sum of such a series: $\dfrac{\text{first}}{1 - \text{ratio}} = \dfrac{1/2}{1 - 1/4} = $ **2/3**, option **(C)**.
+
+### Check
+Without a series: "even" is always half as likely as the odd number just before it. So odd : even = 2 : 1. Together 1, so odd $= \dfrac23$ ✓.
 
 ### Why not the others
-- **(B)** "half of the numbers are odd". The great trap: the first toss is the most likely.
-- **(A)** even. **(D)** no.
+- **(B) 1/2** is the main trap: odd and even seem to be equally frequent. But the first toss is odd, and it alone already has $\frac12$.
+- **(A) 1/3** is the chance for even.
+- **(D) 3/4** counts the first two tosses together.
+
+This is like a game between two players who toss in turns: who gets the first head wins. The one who starts has $\frac23$. So it is an advantage to begin.
 
 ```remember
-**First term ÷ (1 − ratio).**
+Take turns with chance ½: the **first** one wins with 2/3.
 ```
 
 *Official key: C.*
@@ -15278,17 +16360,25 @@ $\dfrac{1/2}{1-1/4} = \dfrac23$. Option **(C)**.
 ', '**Answer: (D) Probability $(P \cap Q) \le$ Probability (P).**
 
 ### The idea
-A part is never more likely than the whole.
+Two words are often mixed up:
 
-### This question
-Option **(D)**.
+- **Mutually exclusive**: they cannot happen together. Rain and no rain. $P(P \cap Q) = 0$.
+- **Independent**: one says nothing about the other. Rain here and a coin that shows heads. $P(P \cap Q) = P(P)\times P(Q)$.
+
+### This question, step by step
+1. (A) Independent means the product, not 0. False.
+2. (B) $P(P \cup Q) = P(P) + P(Q) - P(P \cap Q)$. So it is **at most** the sum. False.
+3. (C) If they exclude each other, then one of them tells very much about the other: it did not happen. So they are **dependent**. False.
+4. (D) "P and Q" is a part of "P". A part is never more likely than the whole. **True**.
+5. Option **(D)**.
 
 ### Why not the others
-- **(C)** if one excludes the other, they depend on each other strongly. The great trap.
-- **(A)** that is "exclusive". **(B)** the sign is turned: ≤.
+**(C)** is the main trap. "Exclusive" sounds like "separate, have nothing to do with each other". But just the opposite is right.
+
+An example for (D): the number of tall people in a class who also wear glasses is never larger than the number of tall people.
 
 ```remember
-**Independent: P·Q. Exclusive: 0.**
+"And" makes it **rarer**, "or" makes it more frequent. Exclusive is not independent.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2005-10', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -15296,17 +16386,25 @@ Option **(D)**.
 ', solution_md = '**Answer: (D) Probability $(P \cap Q) \le$ Probability (P).**
 
 ### The idea
-A part is never more likely than the whole.
+Two words are often mixed up:
 
-### This question
-Option **(D)**.
+- **Mutually exclusive**: they cannot happen together. Rain and no rain. $P(P \cap Q) = 0$.
+- **Independent**: one says nothing about the other. Rain here and a coin that shows heads. $P(P \cap Q) = P(P)\times P(Q)$.
+
+### This question, step by step
+1. (A) Independent means the product, not 0. False.
+2. (B) $P(P \cup Q) = P(P) + P(Q) - P(P \cap Q)$. So it is **at most** the sum. False.
+3. (C) If they exclude each other, then one of them tells very much about the other: it did not happen. So they are **dependent**. False.
+4. (D) "P and Q" is a part of "P". A part is never more likely than the whole. **True**.
+5. Option **(D)**.
 
 ### Why not the others
-- **(C)** if one excludes the other, they depend on each other strongly. The great trap.
-- **(A)** that is "exclusive". **(B)** the sign is turned: ≤.
+**(C)** is the main trap. "Exclusive" sounds like "separate, have nothing to do with each other". But just the opposite is right.
+
+An example for (D): the number of tall people in a class who also wear glasses is never larger than the number of tall people.
 
 ```remember
-**Independent: P·Q. Exclusive: 0.**
+"And" makes it **rarer**, "or" makes it more frequent. Exclusive is not independent.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2005-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -15336,17 +16434,28 @@ Option **(D)**.
 ', '**Answer: (C) $1/4$.**
 
 ### The idea
-Average of x³ over 0 to 1.
+The **expected value** is the average you would get after very many tries. Take each possible value, multiply it by its chance, and add. With a continuous variable the sum becomes an integral over the density $f(x)$.
 
-### This question
-$\int_0^1x^3 = \tfrac14$. Option **(C)**.
+```formula
+$$E[g(X)] = \sum g(x)\,P(x)\quad\text{or}\quad\int g(x)\,f(x)\,dx$$
+```
+
+Uniform between 0 and 1: all values are equally likely, $f(x) = 1$ there.
+
+### This question, step by step
+1. $E[X^3] = \displaystyle\int_0^1 x^3\times1\,dx = \left[\dfrac{x^4}{4}\right]_0^1 = $ **1/4**, option **(C)**.
 
 ### Why not the others
-- **(B) 1/8** the mean ½, cubed. The great trap.
-- **(D)** the mean of X. **(A)** no.
+- **(B) 1/8** is $\left(\frac12\right)^3$: first the average, then the cube. This is the main trap. The order matters.
+- **(D) 1/2** is the average of X itself.
+- **(A) 0** would need values on both sides of zero.
+
+Why is $\frac14$ larger than $\frac18$? Take three values: 0, ½, 1. Their average is ½, and its cube ⅛. But the average of the cubes is $\dfrac{0 + 0.125 + 1}{3} = 0.375$. The large value counts more after the cube. For curves that bend upwards, "average of the cube" is always more than "cube of the average".
+
+General rule for this uniform variable: $E[X^n] = \dfrac{1}{n + 1}$. So ½, ⅓, ¼, …
 
 ```remember
-**Mean of the cube ≠ cube of the mean.** E[Xⁿ] = 1/(n + 1).
+First the **function**, then the average.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-4', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -15354,17 +16463,28 @@ $\int_0^1x^3 = \tfrac14$. Option **(C)**.
 ', solution_md = '**Answer: (C) $1/4$.**
 
 ### The idea
-Average of x³ over 0 to 1.
+The **expected value** is the average you would get after very many tries. Take each possible value, multiply it by its chance, and add. With a continuous variable the sum becomes an integral over the density $f(x)$.
 
-### This question
-$\int_0^1x^3 = \tfrac14$. Option **(C)**.
+```formula
+$$E[g(X)] = \sum g(x)\,P(x)\quad\text{or}\quad\int g(x)\,f(x)\,dx$$
+```
+
+Uniform between 0 and 1: all values are equally likely, $f(x) = 1$ there.
+
+### This question, step by step
+1. $E[X^3] = \displaystyle\int_0^1 x^3\times1\,dx = \left[\dfrac{x^4}{4}\right]_0^1 = $ **1/4**, option **(C)**.
 
 ### Why not the others
-- **(B) 1/8** the mean ½, cubed. The great trap.
-- **(D)** the mean of X. **(A)** no.
+- **(B) 1/8** is $\left(\frac12\right)^3$: first the average, then the cube. This is the main trap. The order matters.
+- **(D) 1/2** is the average of X itself.
+- **(A) 0** would need values on both sides of zero.
+
+Why is $\frac14$ larger than $\frac18$? Take three values: 0, ½, 1. Their average is ½, and its cube ⅛. But the average of the cubes is $\dfrac{0 + 0.125 + 1}{3} = 0.375$. The large value counts more after the cube. For curves that bend upwards, "average of the cube" is always more than "cube of the average".
+
+General rule for this uniform variable: $E[X^n] = \dfrac{1}{n + 1}$. So ½, ⅓, ¼, …
 
 ```remember
-**Mean of the cube ≠ cube of the mean.** E[Xⁿ] = 1/(n + 1).
+First the **function**, then the average.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -15394,17 +16514,28 @@ $\int_0^1x^3 = \tfrac14$. Option **(C)**.
 ', '**Answer: (A) $\dfrac{a}{\sqrt3}$.**
 
 ### The idea
-Mean of the squares, then the root.
+The **expected value** is the average you would get after very many tries. Take each possible value, multiply it by its chance, and add. With a continuous variable the sum becomes an integral over the density $f(x)$.
 
-### This question
-$\dfrac1a\int_0^ax^2 = \dfrac{a^2}{3}$. Option **(A)**.
+```formula
+$$E[g(X)] = \sum g(x)\,P(x)\quad\text{or}\quad\int g(x)\,f(x)\,dx$$
+```
+
+The rms value is what the name says: **root** of the **mean** of the **square**. Uniform between $-a$ and $a$: the density is $\dfrac{1}{2a}$.
+
+### This question, step by step
+1. Mean of the square: $\dfrac{1}{2a}\displaystyle\int_{-a}^{a}x^2\,dx = \dfrac{1}{2a}\times\dfrac{2a^3}{3} = \dfrac{a^2}{3}$.
+2. Root: $\dfrac{a}{\sqrt3}$, option **(A)**.
 
 ### Why not the others
-- **(B)** a sine wave. The great trap.
-- **(C)**, **(D)** larger than the peak: impossible.
+- **(B)** $\dfrac{a}{\sqrt2}$ is the rms value of a **sine**. This is the main trap. A sine stays longer near its peaks, so its rms value is higher (0.707 against 0.577).
+- **(C)** and **(D)** are larger than $a$. The rms value can never be larger than the largest value. Both fall at once.
+
+You know this number already: a **triangular** wave with the peak $a$ also has the rms value $\dfrac{a}{\sqrt3}$. The reason is the same. A straight line runs through all values equally fast, so all are equally frequent.
+
+This is also the noise of an analog-digital converter: the error is uniform between ± half a step.
 
 ```remember
-**Uniform and triangle: ÷√3. Sine: ÷√2. Square: ÷1.**
+Uniform or triangle: **a/√3**. Sine: a/√2. Square wave: a.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-30', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -15412,17 +16543,28 @@ $\dfrac1a\int_0^ax^2 = \dfrac{a^2}{3}$. Option **(A)**.
 ', solution_md = '**Answer: (A) $\dfrac{a}{\sqrt3}$.**
 
 ### The idea
-Mean of the squares, then the root.
+The **expected value** is the average you would get after very many tries. Take each possible value, multiply it by its chance, and add. With a continuous variable the sum becomes an integral over the density $f(x)$.
 
-### This question
-$\dfrac1a\int_0^ax^2 = \dfrac{a^2}{3}$. Option **(A)**.
+```formula
+$$E[g(X)] = \sum g(x)\,P(x)\quad\text{or}\quad\int g(x)\,f(x)\,dx$$
+```
+
+The rms value is what the name says: **root** of the **mean** of the **square**. Uniform between $-a$ and $a$: the density is $\dfrac{1}{2a}$.
+
+### This question, step by step
+1. Mean of the square: $\dfrac{1}{2a}\displaystyle\int_{-a}^{a}x^2\,dx = \dfrac{1}{2a}\times\dfrac{2a^3}{3} = \dfrac{a^2}{3}$.
+2. Root: $\dfrac{a}{\sqrt3}$, option **(A)**.
 
 ### Why not the others
-- **(B)** a sine wave. The great trap.
-- **(C)**, **(D)** larger than the peak: impossible.
+- **(B)** $\dfrac{a}{\sqrt2}$ is the rms value of a **sine**. This is the main trap. A sine stays longer near its peaks, so its rms value is higher (0.707 against 0.577).
+- **(C)** and **(D)** are larger than $a$. The rms value can never be larger than the largest value. Both fall at once.
+
+You know this number already: a **triangular** wave with the peak $a$ also has the rms value $\dfrac{a}{\sqrt3}$. The reason is the same. A straight line runs through all values equally fast, so all are equally frequent.
+
+This is also the noise of an analog-digital converter: the error is uniform between ± half a step.
 
 ```remember
-**Uniform and triangle: ÷√3. Sine: ÷√2. Square: ÷1.**
+Uniform or triangle: **a/√3**. Sine: a/√2. Square wave: a.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -15452,17 +16594,33 @@ $\dfrac1a\int_0^ax^2 = \dfrac{a^2}{3}$. Option **(A)**.
 ', '**Answer: (A) $0.9$.**
 
 ### The idea
-Green: no wait. Red: on average half of 3 minutes.
+The **expected value** is the average you would get after very many tries. Take each possible value, multiply it by its chance, and add. With a continuous variable the sum becomes an integral over the density $f(x)$.
 
-### This question
-$\tfrac35\cdot1.5 = 0.9$. Option **(A)**.
+```formula
+$$E[g(X)] = \sum g(x)\,P(x)\quad\text{or}\quad\int g(x)\,f(x)\,dx$$
+```
+
+A vehicle comes at any moment of the 5 minutes. Two cases:
+
+- It comes at green: no waiting.
+- It comes at red: it waits for the rest of the red time. That is something between 0 and 3 minutes, on average half: 1.5.
+
+### This question, step by step
+1. Chance of green: $\dfrac25$, waiting time 0.
+2. Chance of red: $\dfrac35$, average waiting time 1.5 minutes.
+3. $\dfrac25\times0 + \dfrac35\times1.5 = $ **0.9 minutes**, option **(A)**.
 
 ### Why not the others
-- **(B) 1.5** only for those who meet red. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 1.5** is the average only for those who come at red. This is the main trap. The lucky ones with green count, too.
+- **(C) 2.5** is half of the whole cycle.
+- **(D) 1.2** has no base.
+
+As a picture: the waiting time over the cycle is zero for 2 minutes. Then it jumps to 3 and falls straight to 0. The area of this triangle is $\dfrac{3\times3}{2} = 4.5$. Divided by 5: 0.9 ✓.
+
+If the red time is doubled, the average waiting time grows about four times, because the triangle grows in both directions.
 
 ```remember
-**Mean = share × mean within the share.**
+Average waiting: **red² / (2 × cycle)**.
 ```
 
 *Official key: 0.9.*
@@ -15472,17 +16630,33 @@ $\tfrac35\cdot1.5 = 0.9$. Option **(A)**.
 ', solution_md = '**Answer: (A) $0.9$.**
 
 ### The idea
-Green: no wait. Red: on average half of 3 minutes.
+The **expected value** is the average you would get after very many tries. Take each possible value, multiply it by its chance, and add. With a continuous variable the sum becomes an integral over the density $f(x)$.
 
-### This question
-$\tfrac35\cdot1.5 = 0.9$. Option **(A)**.
+```formula
+$$E[g(X)] = \sum g(x)\,P(x)\quad\text{or}\quad\int g(x)\,f(x)\,dx$$
+```
+
+A vehicle comes at any moment of the 5 minutes. Two cases:
+
+- It comes at green: no waiting.
+- It comes at red: it waits for the rest of the red time. That is something between 0 and 3 minutes, on average half: 1.5.
+
+### This question, step by step
+1. Chance of green: $\dfrac25$, waiting time 0.
+2. Chance of red: $\dfrac35$, average waiting time 1.5 minutes.
+3. $\dfrac25\times0 + \dfrac35\times1.5 = $ **0.9 minutes**, option **(A)**.
 
 ### Why not the others
-- **(B) 1.5** only for those who meet red. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 1.5** is the average only for those who come at red. This is the main trap. The lucky ones with green count, too.
+- **(C) 2.5** is half of the whole cycle.
+- **(D) 1.2** has no base.
+
+As a picture: the waiting time over the cycle is zero for 2 minutes. Then it jumps to 3 and falls straight to 0. The area of this triangle is $\dfrac{3\times3}{2} = 4.5$. Divided by 5: 0.9 ✓.
+
+If the red time is doubled, the average waiting time grows about four times, because the triangle grows in both directions.
 
 ```remember
-**Mean = share × mean within the share.**
+Average waiting: **red² / (2 × cycle)**.
 ```
 
 *Official key: 0.9.*
@@ -15514,17 +16688,29 @@ $\tfrac35\cdot1.5 = 0.9$. Option **(A)**.
 ', '**Answer: (C) $\dfrac{7}{64}$.**
 
 ### The idea
-He stops at the first head: so Y is 1 or 0, never more.
+He stops at the first head. So the number of heads can only be **1** (he got one) or **0** (three tails). Do not think of a usual coin experiment with 0, 1, 2, 3 heads.
 
-### This question
-$P(1) = \tfrac78$: variance $\tfrac78\cdot\tfrac18 = \tfrac7{64}$. Option **(C)**.
+```formula
+$$\text{var} = E[Y^2] - (E[Y])^2$$
+```
+
+### This question, step by step
+1. No head: three tails, $\left(\frac12\right)^3 = \dfrac18$.
+2. One head: $\dfrac78$.
+3. $E[Y] = \dfrac78$. $E[Y^2] = \dfrac78$, too, since $1^2 = 1$.
+4. $\text{var} = \dfrac78 - \dfrac{49}{64} = \dfrac{56 - 49}{64} = $ **7/64**, option **(C)**.
 
 ### Why not the others
-- **(A)** the mean. The great trap.
-- **(B)** its square. **(D)** no.
+- **(A) 7/8** is the mean.
+- **(B) 49/64** is its square. These are values on the way.
+- **(D) 105/64** is $\frac78\times\frac{15}{8}$, the **sum** of both. This is the main trap, a plus instead of a minus.
+
+For a variable that can only be 0 or 1 there is a short form: variance $= p(1 - p) = \dfrac78\times\dfrac18 = \dfrac{7}{64}$ ✓.
+
+It is largest for $p = \frac12$, namely ¼. So a value above ¼ is impossible here, and (A), (B), (D) fall at once.
 
 ```remember
-**0 or 1: variance p(1 − p).**
+Only 0 or 1: variance = **p(1 − p)**, never above ¼.
 ```
 
 *Official key: C.*
@@ -15534,17 +16720,29 @@ $P(1) = \tfrac78$: variance $\tfrac78\cdot\tfrac18 = \tfrac7{64}$. Option **(C)*
 ', solution_md = '**Answer: (C) $\dfrac{7}{64}$.**
 
 ### The idea
-He stops at the first head: so Y is 1 or 0, never more.
+He stops at the first head. So the number of heads can only be **1** (he got one) or **0** (three tails). Do not think of a usual coin experiment with 0, 1, 2, 3 heads.
 
-### This question
-$P(1) = \tfrac78$: variance $\tfrac78\cdot\tfrac18 = \tfrac7{64}$. Option **(C)**.
+```formula
+$$\text{var} = E[Y^2] - (E[Y])^2$$
+```
+
+### This question, step by step
+1. No head: three tails, $\left(\frac12\right)^3 = \dfrac18$.
+2. One head: $\dfrac78$.
+3. $E[Y] = \dfrac78$. $E[Y^2] = \dfrac78$, too, since $1^2 = 1$.
+4. $\text{var} = \dfrac78 - \dfrac{49}{64} = \dfrac{56 - 49}{64} = $ **7/64**, option **(C)**.
 
 ### Why not the others
-- **(A)** the mean. The great trap.
-- **(B)** its square. **(D)** no.
+- **(A) 7/8** is the mean.
+- **(B) 49/64** is its square. These are values on the way.
+- **(D) 105/64** is $\frac78\times\frac{15}{8}$, the **sum** of both. This is the main trap, a plus instead of a minus.
+
+For a variable that can only be 0 or 1 there is a short form: variance $= p(1 - p) = \dfrac78\times\dfrac18 = \dfrac{7}{64}$ ✓.
+
+It is largest for $p = \frac12$, namely ¼. So a value above ¼ is impossible here, and (A), (B), (D) fall at once.
 
 ```remember
-**0 or 1: variance p(1 − p).**
+Only 0 or 1: variance = **p(1 − p)**, never above ¼.
 ```
 
 *Official key: C.*
@@ -15576,17 +16774,27 @@ $P(1) = \tfrac78$: variance $\tfrac78\cdot\tfrac18 = \tfrac7{64}$. Option **(C)*
 ', '**Answer: (B) $\sqrt{\dfrac{kT}{C}}$.**
 
 ### The idea
-Mean zero: mean square = variance. The deviation is its root.
+The physics in the question (Boltzmann, temperature, capacitance) is only decoration. Three words from statistics decide:
 
-### This question
-Option **(B)**.
+- **Mean-square**: average of the squares, $E[X^2]$.
+- **Variance**: mean-square minus the square of the mean.
+- **Standard deviation**: the root of the variance.
+
+### This question, step by step
+1. The mean is zero. So variance = mean-square $= \dfrac{kT}{C}$.
+2. Standard deviation $= \sqrt{\dfrac{kT}{C}}$, option **(B)**.
 
 ### Why not the others
-- **(A)** the variance. The great trap.
-- **(C)**, **(D)** no.
+- **(A)** is the variance. This is the main trap, the root is forgotten.
+- **(D)** takes the root only of the upper part.
+- **(C)** is upside down.
+
+A test with units: $kT$ is an energy, in joules. Joule by farad gives volt². The standard deviation must be in **volts**, so a root over everything is needed. Only (B) fits. This test needs no statistics at all.
+
+What is it? The noise voltage on a capacitor that was charged through a resistor. Interesting: the resistance does not appear. For 1 pF at room temperature it is about 64 µV.
 
 ```remember
-**This is the noise voltage left on a capacitor.**
+Standard deviation has the **same unit** as the signal. Variance has its square.
 ```
 
 *Official key: B.*
@@ -15596,17 +16804,27 @@ Option **(B)**.
 ', solution_md = '**Answer: (B) $\sqrt{\dfrac{kT}{C}}$.**
 
 ### The idea
-Mean zero: mean square = variance. The deviation is its root.
+The physics in the question (Boltzmann, temperature, capacitance) is only decoration. Three words from statistics decide:
 
-### This question
-Option **(B)**.
+- **Mean-square**: average of the squares, $E[X^2]$.
+- **Variance**: mean-square minus the square of the mean.
+- **Standard deviation**: the root of the variance.
+
+### This question, step by step
+1. The mean is zero. So variance = mean-square $= \dfrac{kT}{C}$.
+2. Standard deviation $= \sqrt{\dfrac{kT}{C}}$, option **(B)**.
 
 ### Why not the others
-- **(A)** the variance. The great trap.
-- **(C)**, **(D)** no.
+- **(A)** is the variance. This is the main trap, the root is forgotten.
+- **(D)** takes the root only of the upper part.
+- **(C)** is upside down.
+
+A test with units: $kT$ is an energy, in joules. Joule by farad gives volt². The standard deviation must be in **volts**, so a root over everything is needed. Only (B) fits. This test needs no statistics at all.
+
+What is it? The noise voltage on a capacitor that was charged through a resistor. Interesting: the resistance does not appear. For 1 pF at room temperature it is about 64 µV.
 
 ```remember
-**This is the noise voltage left on a capacitor.**
+Standard deviation has the **same unit** as the signal. Variance has its square.
 ```
 
 *Official key: B.*
@@ -15635,36 +16853,52 @@ Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Let $X$ be a discrete random variable that is uniformly distributed over the set $\{-10, -9, \cdots, 0, \cdots, 9, 10\}$. Which of the following random...', 'Let $X$ be a discrete random variable that is uniformly distributed over the set $\{-10, -9, \cdots, 0, \cdots, 9, 10\}$. Which of the following random variables is/are uniformly distributed?
-', '**Answer: (B, D) $X^3$ and $(X + 10)^2$.**
+', '**Answer: (B), (D).**
 
 ### The idea
-It stays even only if no two values fall together.
+X takes 21 whole numbers, each with the chance $\dfrac{1}{21}$. Now each number is sent to a new number. The new variable is again uniform if **no two** old values land on the same new one. If two meet, this new value is twice as frequent as others.
 
-### This question
-$X^3$: all different ✓. $X+10$ runs from 0 to 20: squares all different ✓. Options **(B)**, **(D)**.
+### This question, step by step
+1. (A) $X^2$: −3 and 3 both give 9. But 0 comes alone. **Not** uniform.
+2. (B) $X^3$: −3 gives −27, 3 gives 27. All different. **Uniform**.
+3. (C) $(X - 5)^2$: $X - 5$ runs from −15 to 5. −5 and 5 meet at 25, but −15 is alone. **Not** uniform.
+4. (D) $(X + 10)^2$: $X + 10$ runs from 0 to 20, nothing negative. All squares are different. **Uniform**.
+5. So **(B) and (D)**.
 
 ### Why not the others
-- **(A)** ±3 both give 9. **(C)** ±5 both give 25. The great trap: 0 (or the lonely ones) then has less.
+The main trap is to reject (D) because of the square. A square only makes values meet if there are values on **both** sides of zero.
+
+Another trap: the new values are not evenly spaced (0, 1, 4, 9, …). For a discrete variable this does not matter. "Uniform" means: each possible value has the same chance.
+
+For a **continuous** variable it would be different: there $X^3$ would not be uniform.
 
 ```remember
-**One to one: stays uniform.**
+Discrete and uniform: only ask, do two values **meet**?
 ```
 ', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2024-29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $X$ be a discrete random variable that is uniformly distributed over the set $\{-10, -9, \cdots, 0, \cdots, 9, 10\}$. Which of the following random...'), stem_md = 'Let $X$ be a discrete random variable that is uniformly distributed over the set $\{-10, -9, \cdots, 0, \cdots, 9, 10\}$. Which of the following random variables is/are uniformly distributed?
-', solution_md = '**Answer: (B, D) $X^3$ and $(X + 10)^2$.**
+', solution_md = '**Answer: (B), (D).**
 
 ### The idea
-It stays even only if no two values fall together.
+X takes 21 whole numbers, each with the chance $\dfrac{1}{21}$. Now each number is sent to a new number. The new variable is again uniform if **no two** old values land on the same new one. If two meet, this new value is twice as frequent as others.
 
-### This question
-$X^3$: all different ✓. $X+10$ runs from 0 to 20: squares all different ✓. Options **(B)**, **(D)**.
+### This question, step by step
+1. (A) $X^2$: −3 and 3 both give 9. But 0 comes alone. **Not** uniform.
+2. (B) $X^3$: −3 gives −27, 3 gives 27. All different. **Uniform**.
+3. (C) $(X - 5)^2$: $X - 5$ runs from −15 to 5. −5 and 5 meet at 25, but −15 is alone. **Not** uniform.
+4. (D) $(X + 10)^2$: $X + 10$ runs from 0 to 20, nothing negative. All squares are different. **Uniform**.
+5. So **(B) and (D)**.
 
 ### Why not the others
-- **(A)** ±3 both give 9. **(C)** ±5 both give 25. The great trap: 0 (or the lonely ones) then has less.
+The main trap is to reject (D) because of the square. A square only makes values meet if there are values on **both** sides of zero.
+
+Another trap: the new values are not evenly spaced (0, 1, 4, 9, …). For a discrete variable this does not matter. "Uniform" means: each possible value has the same chance.
+
+For a **continuous** variable it would be different: there $X^3$ would not be uniform.
 
 ```remember
-**One to one: stays uniform.**
+Discrete and uniform: only ask, do two values **meet**?
 ```
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -15704,17 +16938,30 @@ Given $X = 1$, the expected value of $Y$ is
 ', '**Answer: (B) $\dfrac12$.**
 
 ### The idea
-"Given X = 1": keep only this column and make it full again.
+Write the four chances in a small table. "Given X = 1" means: look only at the row X = 1. The other row is out of the game.
 
-### This question
-⅛ and ⅛: half and half. E[Y] = ½. Option **(B)**.
+| | Y = 0 | Y = 1 |
+|---|---|---|
+| X = 0 | 1/4 | 1/2 |
+| **X = 1** | **1/8** | **1/8** |
+
+### This question, step by step
+1. The row X = 1 has together $\dfrac18 + \dfrac18 = \dfrac14$.
+2. Within this row Y = 1 has the share $\dfrac{1/8}{1/4} = \dfrac12$.
+3. $E[Y] = 0\times\dfrac12 + 1\times\dfrac12 = $ **1/2**, option **(B)**.
+
+### Check
+Even shorter: in this row both values are equally large. So Y is 0 or 1 with equal chance, average ½ ✓.
 
 ### Why not the others
-- **(C) 1/8** not divided by the total. The great trap.
-- **(A)** that total. **(D)** no.
+- **(C) 1/8** takes the number from the table without dividing by the sum of the row. This is the main trap.
+- **(A) 1/4** is the chance of X = 1.
+- **(D) 1/3** has no base.
+
+Without the condition, the average of Y would be $\dfrac12 + \dfrac18 = \dfrac58$. So knowing X changes the expectation. X and Y are not independent.
 
 ```remember
-**Joint ÷ total of the condition.**
+"Given": one row, then divide by the **sum of the row**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2025-15', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -15728,17 +16975,30 @@ Given $X = 1$, the expected value of $Y$ is
 ', solution_md = '**Answer: (B) $\dfrac12$.**
 
 ### The idea
-"Given X = 1": keep only this column and make it full again.
+Write the four chances in a small table. "Given X = 1" means: look only at the row X = 1. The other row is out of the game.
 
-### This question
-⅛ and ⅛: half and half. E[Y] = ½. Option **(B)**.
+| | Y = 0 | Y = 1 |
+|---|---|---|
+| X = 0 | 1/4 | 1/2 |
+| **X = 1** | **1/8** | **1/8** |
+
+### This question, step by step
+1. The row X = 1 has together $\dfrac18 + \dfrac18 = \dfrac14$.
+2. Within this row Y = 1 has the share $\dfrac{1/8}{1/4} = \dfrac12$.
+3. $E[Y] = 0\times\dfrac12 + 1\times\dfrac12 = $ **1/2**, option **(B)**.
+
+### Check
+Even shorter: in this row both values are equally large. So Y is 0 or 1 with equal chance, average ½ ✓.
 
 ### Why not the others
-- **(C) 1/8** not divided by the total. The great trap.
-- **(A)** that total. **(D)** no.
+- **(C) 1/8** takes the number from the table without dividing by the sum of the row. This is the main trap.
+- **(A) 1/4** is the chance of X = 1.
+- **(D) 1/3** has no base.
+
+Without the condition, the average of Y would be $\dfrac12 + \dfrac18 = \dfrac58$. So knowing X changes the expectation. X and Y are not independent.
 
 ```remember
-**Joint ÷ total of the condition.**
+"Given": one row, then divide by the **sum of the row**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -15765,38 +17025,60 @@ Given $X = 1$, the expected value of $Y$ is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Let $X$ and $Y$ be continuous random variables with probability density functions $PX(x)$ and $PY(y)$, respectively. Further, let $Y = X^2$ and $PX(x) =...', 'Let $X$ and $Y$ be continuous random variables with probability density functions $P_X(x)$ and $P_Y(y)$, respectively. Further, let $Y = X^2$ and $P_X(x) = \begin{cases} 1, & x \in (0, 1] \\ 0, & \text{otherwise} \end{cases}$. Which one of the following options is correct?
-', '**Answer: (A) $\dfrac{1}{2\sqrt y}$ for $y \in (0, 1]$.**
+', '**Answer: (A) $P_Y(y) = \dfrac{1}{2\sqrt y}$ for $y \in (0, 1]$, 0 otherwise.**
 
 ### The idea
-Squaring pushes small numbers together near 0: so there it gets dense.
+Think of many points, evenly spread from 0 to 1. Now each is squared. 0.1 becomes 0.01, 0.5 becomes 0.25. All move to the left, and near zero they crowd together. So the new density must be **high near 0** and fall to the right.
 
-### This question
-$P(Y \le y) = \sqrt y$; slope $\dfrac{1}{2\sqrt y}$. Option **(A)**.
+### This question, step by step
+The safe way goes over the chance of "at most y":
+
+1. $P(Y \le y) = P(X^2 \le y) = P(X \le \sqrt y) = \sqrt y$, because X is uniform.
+2. Density = derivative: $\dfrac{d}{dy}\sqrt y = \dfrac{1}{2\sqrt y}$.
+3. Option **(A)**.
+
+### Check
+The area: $\displaystyle\int_0^1\dfrac{dy}{2\sqrt y} = \left[\sqrt y\right]_0^1 = 1$ ✓.
 
 ### Why not the others
-- **(D) 2y** just the other way. The great trap.
-- **(B)** as if nothing changed. **(C)** no.
+- **(B)** would mean: still uniform. But half of the points now lie below 0.25.
+- **(C)** and **(D)** rise from 0. The points would crowd at 1. This is the main trap, the wrong direction: (D) belongs to $Y = \sqrt X$.
+
+All four options have the area 1. So this test alone does not decide. But the picture "high near zero" fits only (A), and no calculation is needed.
+
+That the density goes to infinity at 0 is allowed, as long as the area stays finite.
 
 ```remember
-**First the total up to y, then the slope.**
+First **P(Y ≤ y)**, then derive. And draw the picture.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2025-36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $X$ and $Y$ be continuous random variables with probability density functions $PX(x)$ and $PY(y)$, respectively. Further, let $Y = X^2$ and $PX(x) =...'), stem_md = 'Let $X$ and $Y$ be continuous random variables with probability density functions $P_X(x)$ and $P_Y(y)$, respectively. Further, let $Y = X^2$ and $P_X(x) = \begin{cases} 1, & x \in (0, 1] \\ 0, & \text{otherwise} \end{cases}$. Which one of the following options is correct?
-', solution_md = '**Answer: (A) $\dfrac{1}{2\sqrt y}$ for $y \in (0, 1]$.**
+', solution_md = '**Answer: (A) $P_Y(y) = \dfrac{1}{2\sqrt y}$ for $y \in (0, 1]$, 0 otherwise.**
 
 ### The idea
-Squaring pushes small numbers together near 0: so there it gets dense.
+Think of many points, evenly spread from 0 to 1. Now each is squared. 0.1 becomes 0.01, 0.5 becomes 0.25. All move to the left, and near zero they crowd together. So the new density must be **high near 0** and fall to the right.
 
-### This question
-$P(Y \le y) = \sqrt y$; slope $\dfrac{1}{2\sqrt y}$. Option **(A)**.
+### This question, step by step
+The safe way goes over the chance of "at most y":
+
+1. $P(Y \le y) = P(X^2 \le y) = P(X \le \sqrt y) = \sqrt y$, because X is uniform.
+2. Density = derivative: $\dfrac{d}{dy}\sqrt y = \dfrac{1}{2\sqrt y}$.
+3. Option **(A)**.
+
+### Check
+The area: $\displaystyle\int_0^1\dfrac{dy}{2\sqrt y} = \left[\sqrt y\right]_0^1 = 1$ ✓.
 
 ### Why not the others
-- **(D) 2y** just the other way. The great trap.
-- **(B)** as if nothing changed. **(C)** no.
+- **(B)** would mean: still uniform. But half of the points now lie below 0.25.
+- **(C)** and **(D)** rise from 0. The points would crowd at 1. This is the main trap, the wrong direction: (D) belongs to $Y = \sqrt X$.
+
+All four options have the area 1. So this test alone does not decide. But the picture "high near zero" fits only (A), and no calculation is needed.
+
+That the density goes to infinity at 0 is allowed, as long as the area stays finite.
 
 ```remember
-**First the total up to y, then the slope.**
+First **P(Y ≤ y)**, then derive. And draw the picture.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -15826,17 +17108,29 @@ $P(Y \le y) = \sqrt y$; slope $\dfrac{1}{2\sqrt y}$. Option **(A)**.
 ', '**Answer: (A) $0.1$.**
 
 ### The idea
-A parabola in α: lowest where its slope is 0.
+We want to copy X as well as possible with a multiple of Y. The average squared error depends on α like a parabola. We look for its lowest point.
 
-### This question
-$-2E(XY)+2\alpha E(Y^2) = 0$: $\dfrac{0.9}{9} = 0.1$. Option **(A)**.
+### This question, step by step
+1. Multiply out: $E[(X - \alpha Y)^2] = E[X^2] - 2\alpha E[XY] + \alpha^2E[Y^2]$.
+2. With numbers: $4 - 1.8\alpha + 9\alpha^2$.
+3. Lowest point, derivative zero: $-1.8 + 18\alpha = 0$.
+4. $\alpha = $ **0.1**, option **(A)**.
+
+```formula
+$$\alpha = \frac{E[XY]}{E[Y^2]}$$
+```
 
 ### Why not the others
-- **(B) 0.5** the ratio of the means. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 0.5** is $\dfrac{E[X]}{E[Y]} = \dfrac12$. This is the main trap. The averages are given only to confuse. They are not needed.
+- **(C) 0.2** forgets the 2 in one place: $\dfrac{1.8}{9}$.
+- **(D) 0.4** is about $\dfrac49$, the ratio of the two mean squares.
+
+How good is this copy? The error becomes $4 - 0.09 = 3.91$. Without any copy it would be 4. So Y tells us nearly nothing about X. This fits to the small value of $E[XY]$.
+
+The same formula is behind each "best straight line" and behind many filters.
 
 ```remember
-**Best factor: E(XY) ÷ E(Y²).** The means are bait.
+Best factor: **E[XY] ÷ E[Y²]**, the one that is multiplied stands below.
 ```
 ', 'READY', 'NAT', 0.1, 0.1, 2, 'UNVERIFIED', 'gate-2026-64', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -15844,17 +17138,29 @@ $-2E(XY)+2\alpha E(Y^2) = 0$: $\dfrac{0.9}{9} = 0.1$. Option **(A)**.
 ', solution_md = '**Answer: (A) $0.1$.**
 
 ### The idea
-A parabola in α: lowest where its slope is 0.
+We want to copy X as well as possible with a multiple of Y. The average squared error depends on α like a parabola. We look for its lowest point.
 
-### This question
-$-2E(XY)+2\alpha E(Y^2) = 0$: $\dfrac{0.9}{9} = 0.1$. Option **(A)**.
+### This question, step by step
+1. Multiply out: $E[(X - \alpha Y)^2] = E[X^2] - 2\alpha E[XY] + \alpha^2E[Y^2]$.
+2. With numbers: $4 - 1.8\alpha + 9\alpha^2$.
+3. Lowest point, derivative zero: $-1.8 + 18\alpha = 0$.
+4. $\alpha = $ **0.1**, option **(A)**.
+
+```formula
+$$\alpha = \frac{E[XY]}{E[Y^2]}$$
+```
 
 ### Why not the others
-- **(B) 0.5** the ratio of the means. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 0.5** is $\dfrac{E[X]}{E[Y]} = \dfrac12$. This is the main trap. The averages are given only to confuse. They are not needed.
+- **(C) 0.2** forgets the 2 in one place: $\dfrac{1.8}{9}$.
+- **(D) 0.4** is about $\dfrac49$, the ratio of the two mean squares.
+
+How good is this copy? The error becomes $4 - 0.09 = 3.91$. Without any copy it would be 4. So Y tells us nearly nothing about X. This fits to the small value of $E[XY]$.
+
+The same formula is behind each "best straight line" and behind many filters.
 
 ```remember
-**Best factor: E(XY) ÷ E(Y²).** The means are bait.
+Best factor: **E[XY] ÷ E[Y²]**, the one that is multiplied stands below.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.1, nat_max = 0.1, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -15884,17 +17190,25 @@ $-2E(XY)+2\alpha E(Y^2) = 0$: $\dfrac{0.9}{9} = 0.1$. Option **(A)**.
 ', '**Answer: (B) 0.**
 
 ### The idea
-Heads minus tails is $n-2t$: it goes in steps of 2 from n. So n − 3 never comes.
+Heads and tails together are $n$. Change one tail into a head: the heads grow by one, the tails fall by one, so the difference jumps by **two**. Therefore the difference can only be $n, n - 2, n - 4, \ldots$ It never is $n - 3$.
 
-### This question
-Impossible: 0. Option **(B)**.
+### This question, step by step
+1. $h + t = n$ and $h - t = n - 3$.
+2. Add: $2h = 2n - 3$, so $h = n - 1.5$.
+3. Half a head does not exist. The chance is **0**, option **(B)**.
+
+### Check
+With three tosses: the difference would have to be 0. Possible are 3 and 1. Never 0 ✓. Also the other way round ($t - h = n - 3$) gives $h = 1.5$.
 
 ### Why not the others
-- **(C)** the formula without thinking. The great trap.
-- **(A)**, **(D)** no.
+- **(C)** $\dbinom{n}{n - 3}2^{-n}$ is the chance of exactly $n - 3$ **heads**. This is the main trap: "difference" was read as "number".
+- **(A)** $2^{-n}$ is the chance of one certain series.
+- **(D)** $2^{-n+3}$ has no base.
+
+In the exam take a small $n$, like 3 or 4, and look. This takes ten seconds and shows the point at once.
 
 ```remember
-**Difference and n: both even or both odd.**
+Heads − tails is even if n is even, and odd if n is odd. **Steps of two**.
 ```
 
 *Official key: B.*
@@ -15904,17 +17218,25 @@ Impossible: 0. Option **(B)**.
 ', solution_md = '**Answer: (B) 0.**
 
 ### The idea
-Heads minus tails is $n-2t$: it goes in steps of 2 from n. So n − 3 never comes.
+Heads and tails together are $n$. Change one tail into a head: the heads grow by one, the tails fall by one, so the difference jumps by **two**. Therefore the difference can only be $n, n - 2, n - 4, \ldots$ It never is $n - 3$.
 
-### This question
-Impossible: 0. Option **(B)**.
+### This question, step by step
+1. $h + t = n$ and $h - t = n - 3$.
+2. Add: $2h = 2n - 3$, so $h = n - 1.5$.
+3. Half a head does not exist. The chance is **0**, option **(B)**.
+
+### Check
+With three tosses: the difference would have to be 0. Possible are 3 and 1. Never 0 ✓. Also the other way round ($t - h = n - 3$) gives $h = 1.5$.
 
 ### Why not the others
-- **(C)** the formula without thinking. The great trap.
-- **(A)**, **(D)** no.
+- **(C)** $\dbinom{n}{n - 3}2^{-n}$ is the chance of exactly $n - 3$ **heads**. This is the main trap: "difference" was read as "number".
+- **(A)** $2^{-n}$ is the chance of one certain series.
+- **(D)** $2^{-n+3}$ has no base.
+
+In the exam take a small $n$, like 3 or 4, and look. This takes ten seconds and shows the point at once.
 
 ```remember
-**Difference and n: both even or both odd.**
+Heads − tails is even if n is even, and odd if n is odd. **Steps of two**.
 ```
 
 *Official key: B.*
@@ -15946,17 +17268,29 @@ Impossible: 0. Option **(B)**.
 ', '**Answer: (A) $0.26$.**
 
 ### The idea
-"Two or more" = all except none and one.
+"Two or more" are many cases, from 2 to 50. The opposite is only two cases: none or one. So calculate these and take them from 1.
 
-### This question
-$0.98^{50} = 0.364$; $50\cdot0.02\cdot0.98^{49} = 0.372$; $1-0.736 = 0.26$. Option **(A)**.
+```formula
+$$P(k) = \binom nk p^k(1 - p)^{n-k}$$
+```
+
+### This question, step by step
+1. None: $0.98^{50} = 0.364$.
+2. Exactly one: $50\times0.02\times0.98^{49} = 0.372$.
+3. Two or more: $1 - 0.364 - 0.372 = 0.264 \approx $ **0.26**, option **(A)** (official range 0.25 to 0.27).
+
+### Check
+Many pieces and a small chance: then the **Poisson** formula is a good and easy approximation. Average $\lambda = 50\times0.02 = 1$. None: $e^{-1} = 0.368$. One: also 0.368. Rest: 0.264 ✓.
 
 ### Why not the others
-- **(B) 0.74** at most one. The great trap.
-- **(C)** none. **(D)** exactly two.
+- **(B) 0.74** is "at most one". This is the main trap, the last step is forgotten.
+- **(C) 0.36** is only "none".
+- **(D) 0.18** is exactly two: $\dfrac{e^{-1}}{2}$. The question says "or more".
+
+Interesting: on average there is one bad resistor. Still, in 37% of the circuits there is none.
 
 ```remember
-**Quick: Poisson with 1: 1 − 2/e = 0.264.**
+"k or more": **1 − (the few cases below)**. λ = np = 1: remember 0.37, 0.37, 0.18.
 ```
 
 *Official key: 0.25 to 0.27.*
@@ -15966,17 +17300,29 @@ $0.98^{50} = 0.364$; $50\cdot0.02\cdot0.98^{49} = 0.372$; $1-0.736 = 0.26$. Opti
 ', solution_md = '**Answer: (A) $0.26$.**
 
 ### The idea
-"Two or more" = all except none and one.
+"Two or more" are many cases, from 2 to 50. The opposite is only two cases: none or one. So calculate these and take them from 1.
 
-### This question
-$0.98^{50} = 0.364$; $50\cdot0.02\cdot0.98^{49} = 0.372$; $1-0.736 = 0.26$. Option **(A)**.
+```formula
+$$P(k) = \binom nk p^k(1 - p)^{n-k}$$
+```
+
+### This question, step by step
+1. None: $0.98^{50} = 0.364$.
+2. Exactly one: $50\times0.02\times0.98^{49} = 0.372$.
+3. Two or more: $1 - 0.364 - 0.372 = 0.264 \approx $ **0.26**, option **(A)** (official range 0.25 to 0.27).
+
+### Check
+Many pieces and a small chance: then the **Poisson** formula is a good and easy approximation. Average $\lambda = 50\times0.02 = 1$. None: $e^{-1} = 0.368$. One: also 0.368. Rest: 0.264 ✓.
 
 ### Why not the others
-- **(B) 0.74** at most one. The great trap.
-- **(C)** none. **(D)** exactly two.
+- **(B) 0.74** is "at most one". This is the main trap, the last step is forgotten.
+- **(C) 0.36** is only "none".
+- **(D) 0.18** is exactly two: $\dfrac{e^{-1}}{2}$. The question says "or more".
+
+Interesting: on average there is one bad resistor. Still, in 37% of the circuits there is none.
 
 ```remember
-**Quick: Poisson with 1: 1 − 2/e = 0.264.**
+"k or more": **1 − (the few cases below)**. λ = np = 1: remember 0.37, 0.37, 0.18.
 ```
 
 *Official key: 0.25 to 0.27.*
@@ -16008,17 +17354,31 @@ $0.98^{50} = 0.364$; $50\cdot0.02\cdot0.98^{49} = 0.372$; $1-0.736 = 0.26$. Opti
 ', '**Answer: (C) $1/p$.**
 
 ### The idea
-A chance of 1 in 10 needs 10 tries on average.
+You try again and again until the first success. Before it stand only failures. So the chance for "success at try number k" is: k − 1 failures, then one success.
 
-### This question
-Option **(C)**.
+```formula
+$$P(k) = (1 - p)^{k-1}\,p,\qquad \text{average number of tries} = \frac1p$$
+```
+
+You can see the average without a formula. If a head comes once in 4 tosses on average ($p = \frac14$), then you need 4 tosses on average for one head.
+
+### This question, step by step
+1. Call the average number of tosses E. The first toss is always made: 1.
+2. With the chance $1 - p$ it was a tail, and everything begins again: another E.
+3. $E = 1 + (1 - p)E$, so $pE = 1$ and $E = $ **1/p**, option **(C)**.
+
+### Check
+A fair coin: $\dfrac{1}{0.5} = 2$ tosses. And $p \to 1$: one toss ✓.
 
 ### Why not the others
-- **(B)** counts only the tails before. The great trap.
-- **(A)**, **(D)** no.
+- **(B)** $\dfrac{1 - p}{p}$ counts only the tails **before** the head. This is the main trap. For a fair coin it gives 1. For $p = 1$ it gives 0 tosses, but one must be made.
+- **(A)** $\dfrac{p}{1 - p}$ grows with $p$. But the easier the success, the fewer tosses.
+- **(D)** $\dfrac{1}{p^2}$ gives 4 for a fair coin. That is too many.
+
+With a die: 6 throws on average until the first six.
 
 ```remember
-**Fair coin: 2. Die, till a six: 6.**
+Average number of tries = **1/p**, the successful one included.
 ```
 
 *Official key: C.*
@@ -16028,17 +17388,31 @@ Option **(C)**.
 ', solution_md = '**Answer: (C) $1/p$.**
 
 ### The idea
-A chance of 1 in 10 needs 10 tries on average.
+You try again and again until the first success. Before it stand only failures. So the chance for "success at try number k" is: k − 1 failures, then one success.
 
-### This question
-Option **(C)**.
+```formula
+$$P(k) = (1 - p)^{k-1}\,p,\qquad \text{average number of tries} = \frac1p$$
+```
+
+You can see the average without a formula. If a head comes once in 4 tosses on average ($p = \frac14$), then you need 4 tosses on average for one head.
+
+### This question, step by step
+1. Call the average number of tosses E. The first toss is always made: 1.
+2. With the chance $1 - p$ it was a tail, and everything begins again: another E.
+3. $E = 1 + (1 - p)E$, so $pE = 1$ and $E = $ **1/p**, option **(C)**.
+
+### Check
+A fair coin: $\dfrac{1}{0.5} = 2$ tosses. And $p \to 1$: one toss ✓.
 
 ### Why not the others
-- **(B)** counts only the tails before. The great trap.
-- **(A)**, **(D)** no.
+- **(B)** $\dfrac{1 - p}{p}$ counts only the tails **before** the head. This is the main trap. For a fair coin it gives 1. For $p = 1$ it gives 0 tosses, but one must be made.
+- **(A)** $\dfrac{p}{1 - p}$ grows with $p$. But the easier the success, the fewer tosses.
+- **(D)** $\dfrac{1}{p^2}$ gives 4 for a fair coin. That is too many.
+
+With a die: 6 throws on average until the first six.
 
 ```remember
-**Fair coin: 2. Die, till a six: 6.**
+Average number of tries = **1/p**, the successful one included.
 ```
 
 *Official key: C.*
@@ -16070,17 +17444,28 @@ Option **(C)**.
 ', '**Answer: (A) $0.188$.**
 
 ### The idea
-Mean 4 tries: p = ¼. Second try: first tail, then head.
+You try again and again until the first success. Before it stand only failures. So the chance for "success at try number k" is: k − 1 failures, then one success.
 
-### This question
-$\tfrac34\cdot\tfrac14 = 0.1875$. Option **(A)**.
+```formula
+$$P(k) = (1 - p)^{k-1}\,p,\qquad \text{average number of tries} = \frac1p$$
+```
+
+### This question, step by step
+1. The average is 4: $\dfrac1p = 4$, so $p = \dfrac14$.
+2. First head in the second trial: first a tail, then a head.
+3. $\dfrac34\times\dfrac14 = \dfrac{3}{16} = 0.1875 \approx $ **0.188**, option **(A)**.
 
 ### Why not the others
-- **(B)** at the first try. The great trap.
-- **(C)** at the third. **(D)** no.
+- **(B) 0.250** is the chance of a head in any single trial. This is the main trap. "**First** occurrence in the second" also asks for a tail before it.
+- **(C) 0.141** is for the third trial: $\dfrac34\times\dfrac34\times\dfrac14$.
+- **(D) 0.063** is $\left(\dfrac14\right)^2$: two heads one after the other.
+
+Write the first few chances: 0.25, 0.188, 0.141, 0.105, … Each is ¾ of the one before. So the first trial is always the most likely one, even if the average is 4. How is this possible? A few very long series pull the average up.
+
+The word "biased" says only that the coin is not fair. Here heads come in one of four tosses.
 
 ```remember
-**(1 − p)ⁿ⁻¹ · p.**
+Average n: **p = 1/n**. Then the failures before the success.
 ```
 ', 'READY', 'NAT', 0.187, 0.188, 2, 'UNVERIFIED', 'gate-2023-45', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -16088,17 +17473,28 @@ $\tfrac34\cdot\tfrac14 = 0.1875$. Option **(A)**.
 ', solution_md = '**Answer: (A) $0.188$.**
 
 ### The idea
-Mean 4 tries: p = ¼. Second try: first tail, then head.
+You try again and again until the first success. Before it stand only failures. So the chance for "success at try number k" is: k − 1 failures, then one success.
 
-### This question
-$\tfrac34\cdot\tfrac14 = 0.1875$. Option **(A)**.
+```formula
+$$P(k) = (1 - p)^{k-1}\,p,\qquad \text{average number of tries} = \frac1p$$
+```
+
+### This question, step by step
+1. The average is 4: $\dfrac1p = 4$, so $p = \dfrac14$.
+2. First head in the second trial: first a tail, then a head.
+3. $\dfrac34\times\dfrac14 = \dfrac{3}{16} = 0.1875 \approx $ **0.188**, option **(A)**.
 
 ### Why not the others
-- **(B)** at the first try. The great trap.
-- **(C)** at the third. **(D)** no.
+- **(B) 0.250** is the chance of a head in any single trial. This is the main trap. "**First** occurrence in the second" also asks for a tail before it.
+- **(C) 0.141** is for the third trial: $\dfrac34\times\dfrac34\times\dfrac14$.
+- **(D) 0.063** is $\left(\dfrac14\right)^2$: two heads one after the other.
+
+Write the first few chances: 0.25, 0.188, 0.141, 0.105, … Each is ¾ of the one before. So the first trial is always the most likely one, even if the average is 4. How is this possible? A few very long series pull the average up.
+
+The word "biased" says only that the coin is not fair. Here heads come in one of four tosses.
 
 ```remember
-**(1 − p)ⁿ⁻¹ · p.**
+Average n: **p = 1/n**. Then the failures before the success.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.187, nat_max = 0.188, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -16128,17 +17524,25 @@ $\tfrac34\cdot\tfrac14 = 0.1875$. Option **(A)**.
 ', '**Answer: (B) $9/16$.**
 
 ### The idea
-The larger one is below ½ only if **both** are.
+The larger of two numbers is below ½ only if **both** are below ½. So the word "max" turns into "both".
 
-### This question
-From −1 to ½: 1.5 of 2 = ¾. Squared: 9/16. Option **(B)**.
+### This question, step by step
+1. X is uniform from −1 to 1, a length of 2.
+2. Below ½: from −1 to ½, a length of 1.5. The chance is $\dfrac{1.5}{2} = \dfrac34$.
+3. The same for Y. They are independent: $\dfrac34\times\dfrac34 = $ **9/16**, option **(B)**.
+
+### Check
+As a picture: a square of 2 × 2. The good part is a smaller square of 1.5 × 1.5. $\dfrac{2.25}{4} = \dfrac{9}{16}$ ✓.
 
 ### Why not the others
-- **(A) 3/4** one alone. The great trap.
-- **(C)**, **(D)** no.
+- **(A) 3/4** is the chance for one alone. This is the main trap.
+- **(C) 1/4** is what one gets with an interval from 0 to 1 instead of −1 to 1: $\dfrac12\times\dfrac12$.
+- **(D) 2/3** has no base.
+
+And the **smaller** one, min? It is below ½ if at least one is below: $1 - \dfrac14\times\dfrac14 = \dfrac{15}{16}$. There "min" turns into "at least one".
 
 ```remember
-**max < c: all. min > c: all.**
+max < c: **both** below. min > c: **both** above. Then multiply.
 ```
 
 *Official key: B.*
@@ -16148,17 +17552,25 @@ From −1 to ½: 1.5 of 2 = ¾. Squared: 9/16. Option **(B)**.
 ', solution_md = '**Answer: (B) $9/16$.**
 
 ### The idea
-The larger one is below ½ only if **both** are.
+The larger of two numbers is below ½ only if **both** are below ½. So the word "max" turns into "both".
 
-### This question
-From −1 to ½: 1.5 of 2 = ¾. Squared: 9/16. Option **(B)**.
+### This question, step by step
+1. X is uniform from −1 to 1, a length of 2.
+2. Below ½: from −1 to ½, a length of 1.5. The chance is $\dfrac{1.5}{2} = \dfrac34$.
+3. The same for Y. They are independent: $\dfrac34\times\dfrac34 = $ **9/16**, option **(B)**.
+
+### Check
+As a picture: a square of 2 × 2. The good part is a smaller square of 1.5 × 1.5. $\dfrac{2.25}{4} = \dfrac{9}{16}$ ✓.
 
 ### Why not the others
-- **(A) 3/4** one alone. The great trap.
-- **(C)**, **(D)** no.
+- **(A) 3/4** is the chance for one alone. This is the main trap.
+- **(C) 1/4** is what one gets with an interval from 0 to 1 instead of −1 to 1: $\dfrac12\times\dfrac12$.
+- **(D) 2/3** has no base.
+
+And the **smaller** one, min? It is below ½ if at least one is below: $1 - \dfrac14\times\dfrac14 = \dfrac{15}{16}$. There "min" turns into "at least one".
 
 ```remember
-**max < c: all. min > c: all.**
+max < c: **both** below. min > c: **both** above. Then multiply.
 ```
 
 *Official key: B.*
@@ -16190,17 +17602,31 @@ From −1 to ½: 1.5 of 2 = ¾. Squared: 9/16. Option **(B)**.
 ', '**Answer: (A) 0.368.**
 
 ### The idea
-The tail of an exponential.
+A **density** is like the thickness of a layer of sand. The chance to lie in an interval is the **area** (the amount of sand) above it. All sand together is 1.
 
-### This question
-$e^{-1} = 0.368$. Option **(A)**.
+```formula
+$$P(a < X < b) = \int_a^b f(x)\,dx,\qquad \int_{\text{all}} f(x)\,dx = 1$$
+```
+
+The density $e^{-x}$ is high at 0 and falls. This is the typical curve of a waiting time or of the life of a part.
+
+### This question, step by step
+1. Everything to the right of 1: $\displaystyle\int_1^\infty e^{-x}\,dx = \left[-e^{-x}\right]_1^\infty = e^{-1}$.
+2. $\dfrac{1}{2.718} = $ **0.368**, option **(A)**.
 
 ### Why not the others
-- **(C) 0.632** below 1. The great trap.
-- **(B)**, **(D)** no.
+- **(C) 0.632** is the area to the **left** of 1. This is the main trap. Look at the direction of the sign.
+- **(B) 0.5** would be true at the middle value, at $x = 0.69$.
+- **(D) 1.0** is the whole area.
+
+You know these two numbers from the RC circuit: after one time constant 63.2% are charged and 36.8% are still missing. It is the same function.
+
+Here the average is 1. So only 37% live longer than the average! The few very long lives pull the average up.
+
+In general: $P(X > a) = e^{-\lambda a}$. No integral is needed.
 
 ```remember
-**After one mean: 37% are left. Like an RC.**
+Exponential: "longer than a" = **e^(−λa)**. At the average: 0.368.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-11', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -16208,17 +17634,31 @@ $e^{-1} = 0.368$. Option **(A)**.
 ', solution_md = '**Answer: (A) 0.368.**
 
 ### The idea
-The tail of an exponential.
+A **density** is like the thickness of a layer of sand. The chance to lie in an interval is the **area** (the amount of sand) above it. All sand together is 1.
 
-### This question
-$e^{-1} = 0.368$. Option **(A)**.
+```formula
+$$P(a < X < b) = \int_a^b f(x)\,dx,\qquad \int_{\text{all}} f(x)\,dx = 1$$
+```
+
+The density $e^{-x}$ is high at 0 and falls. This is the typical curve of a waiting time or of the life of a part.
+
+### This question, step by step
+1. Everything to the right of 1: $\displaystyle\int_1^\infty e^{-x}\,dx = \left[-e^{-x}\right]_1^\infty = e^{-1}$.
+2. $\dfrac{1}{2.718} = $ **0.368**, option **(A)**.
 
 ### Why not the others
-- **(C) 0.632** below 1. The great trap.
-- **(B)**, **(D)** no.
+- **(C) 0.632** is the area to the **left** of 1. This is the main trap. Look at the direction of the sign.
+- **(B) 0.5** would be true at the middle value, at $x = 0.69$.
+- **(D) 1.0** is the whole area.
+
+You know these two numbers from the RC circuit: after one time constant 63.2% are charged and 36.8% are still missing. It is the same function.
+
+Here the average is 1. So only 37% live longer than the average! The few very long lives pull the average up.
+
+In general: $P(X > a) = e^{-\lambda a}$. No integral is needed.
 
 ```remember
-**After one mean: 37% are left. Like an RC.**
+Exponential: "longer than a" = **e^(−λa)**. At the average: 0.368.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -16252,17 +17692,36 @@ The probability $P(0.5 < X < 5)$ is __________.
 ', '**Answer: (A) $0.4$.**
 
 ### The idea
-Area in strips; stop where the density stops.
+A **density** is like the thickness of a layer of sand. The chance to lie in an interval is the **area** (the amount of sand) above it. All sand together is 1.
 
-### This question
-$0.5\cdot0.2+3\cdot0.1 = 0.4$. Option **(A)**.
+```formula
+$$P(a < X < b) = \int_a^b f(x)\,dx,\qquad \int_{\text{all}} f(x)\,dx = 1$$
+```
+
+Here the density is built of steps. So the areas are simple rectangles. Only find out where each step ends.
+
+### This question, step by step
+From 0.5 to 5:
+
+1. 0.5 to 1: height 0.2, width 0.5. Area 0.1.
+2. 1 to 4: height 0.1, width 3. Area 0.3.
+3. 4 to 5: height **0**. Nothing.
+4. Together **0.4**, option **(A)** (official range 0.35 to 0.45).
+
+### Check
+The whole area: $0.2\times2 + 0.1\times3 + 0.1\times3 = 0.4 + 0.6 = 1$ ✓.
 
 ### Why not the others
-- **(B) 0.5** runs on to 5. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 0.5** goes on with 0.1 up to 5. This is the main trap. The density ends at 4.
+- **(C) 0.3** forgets the first piece.
+- **(D) 0.45** has no clean base.
+
+What does $1 < |x| \le 4$ mean? The absolute value: both sides, from −4 to −1 and from 1 to 4. On our way from 0.5 to 5 we only meet the right side.
+
+A small sketch with three heights takes ten seconds and avoids both traps.
 
 ```remember
-**First check where f becomes 0.**
+Draw the steps. Area = height × width, and **stop** where the density is zero.
 ```
 
 *Official key: 0.35 to 0.45.*
@@ -16276,17 +17735,36 @@ The probability $P(0.5 < X < 5)$ is __________.
 ', solution_md = '**Answer: (A) $0.4$.**
 
 ### The idea
-Area in strips; stop where the density stops.
+A **density** is like the thickness of a layer of sand. The chance to lie in an interval is the **area** (the amount of sand) above it. All sand together is 1.
 
-### This question
-$0.5\cdot0.2+3\cdot0.1 = 0.4$. Option **(A)**.
+```formula
+$$P(a < X < b) = \int_a^b f(x)\,dx,\qquad \int_{\text{all}} f(x)\,dx = 1$$
+```
+
+Here the density is built of steps. So the areas are simple rectangles. Only find out where each step ends.
+
+### This question, step by step
+From 0.5 to 5:
+
+1. 0.5 to 1: height 0.2, width 0.5. Area 0.1.
+2. 1 to 4: height 0.1, width 3. Area 0.3.
+3. 4 to 5: height **0**. Nothing.
+4. Together **0.4**, option **(A)** (official range 0.35 to 0.45).
+
+### Check
+The whole area: $0.2\times2 + 0.1\times3 + 0.1\times3 = 0.4 + 0.6 = 1$ ✓.
 
 ### Why not the others
-- **(B) 0.5** runs on to 5. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 0.5** goes on with 0.1 up to 5. This is the main trap. The density ends at 4.
+- **(C) 0.3** forgets the first piece.
+- **(D) 0.45** has no clean base.
+
+What does $1 < |x| \le 4$ mean? The absolute value: both sides, from −4 to −1 and from 1 to 4. On our way from 0.5 to 5 we only meet the right side.
+
+A small sketch with three heights takes ten seconds and avoids both traps.
 
 ```remember
-**First check where f becomes 0.**
+Draw the steps. Area = height × width, and **stop** where the density is zero.
 ```
 
 *Official key: 0.35 to 0.45.*
@@ -16318,17 +17796,30 @@ $0.5\cdot0.2+3\cdot0.1 = 0.4$. Option **(A)**.
 ', '**Answer: (A) $0.43$.**
 
 ### The idea
-The whole area is 1, from 1 to 2 years.
+A **density** is like the thickness of a layer of sand. The chance to lie in an interval is the **area** (the amount of sand) above it. All sand together is 1.
 
-### This question
-$k\cdot\dfrac{8-1}{3} = 1$: $\dfrac37$. Option **(A)**.
+```formula
+$$P(a < X < b) = \int_a^b f(x)\,dx,\qquad \int_{\text{all}} f(x)\,dx = 1$$
+```
+
+The unknown $k$ follows from the rule that everything together is 1. The question is only: from where to where? The bulbs live at least 1 and at most 2 years.
+
+### This question, step by step
+1. $\displaystyle\int_1^2 kx^2\,dx = k\,\dfrac{2^3 - 1^3}{3} = \dfrac{7k}{3}$.
+2. This must be 1: $k = \dfrac37 = $ **0.43**, option **(A)** (official range 0.4 to 0.5).
 
 ### Why not the others
-- **(B) 0.375** from 0. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 0.375** is $\dfrac38$: integrated from 0 to 2. This is the main trap. But no bulb fails before one year.
+- **(C) 3** integrates from 0 to 1.
+- **(D) 0.33** has no base; perhaps only $\frac13$ of the integral.
+
+### Check
+A rough look: the density begins at $x = 1$ with 0.43 and ends at $x = 2$ with $4\times0.43 = 1.71$. The average height is about 1, the width is 1. So the area is about 1 ✓.
+
+That the density is above 1 at some place is no mistake. A density is not a probability. Only the **area** must stay below 1.
 
 ```remember
-**Limits: least and greatest value.**
+Limits: from the **smallest** to the **largest** possible value.
 ```
 
 *Official key: 0.4 to 0.5.*
@@ -16338,17 +17829,30 @@ $k\cdot\dfrac{8-1}{3} = 1$: $\dfrac37$. Option **(A)**.
 ', solution_md = '**Answer: (A) $0.43$.**
 
 ### The idea
-The whole area is 1, from 1 to 2 years.
+A **density** is like the thickness of a layer of sand. The chance to lie in an interval is the **area** (the amount of sand) above it. All sand together is 1.
 
-### This question
-$k\cdot\dfrac{8-1}{3} = 1$: $\dfrac37$. Option **(A)**.
+```formula
+$$P(a < X < b) = \int_a^b f(x)\,dx,\qquad \int_{\text{all}} f(x)\,dx = 1$$
+```
+
+The unknown $k$ follows from the rule that everything together is 1. The question is only: from where to where? The bulbs live at least 1 and at most 2 years.
+
+### This question, step by step
+1. $\displaystyle\int_1^2 kx^2\,dx = k\,\dfrac{2^3 - 1^3}{3} = \dfrac{7k}{3}$.
+2. This must be 1: $k = \dfrac37 = $ **0.43**, option **(A)** (official range 0.4 to 0.5).
 
 ### Why not the others
-- **(B) 0.375** from 0. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 0.375** is $\dfrac38$: integrated from 0 to 2. This is the main trap. But no bulb fails before one year.
+- **(C) 3** integrates from 0 to 1.
+- **(D) 0.33** has no base; perhaps only $\frac13$ of the integral.
+
+### Check
+A rough look: the density begins at $x = 1$ with 0.43 and ends at $x = 2$ with $4\times0.43 = 1.71$. The average height is about 1, the width is 1. So the area is about 1 ✓.
+
+That the density is above 1 at some place is no mistake. A density is not a probability. Only the **area** must stay below 1.
 
 ```remember
-**Limits: least and greatest value.**
+Limits: from the **smallest** to the **largest** possible value.
 ```
 
 *Official key: 0.4 to 0.5.*
@@ -16384,17 +17888,30 @@ If the expected value $E[X] = 2/3$, then $\Pr[X < 0.5]$ is __________.
 ', '**Answer: (A) $0.25$.**
 
 ### The idea
-Two facts for two unknowns: area 1 and mean ⅔.
+A **density** is like the thickness of a layer of sand. The chance to lie in an interval is the **area** (the amount of sand) above it. All sand together is 1.
 
-### This question
-$a+\tfrac b2 = 1$, $\tfrac a2+\tfrac b3 = \tfrac23$: a = 0, b = 2. $\int_0^{0.5}2x = 0.25$. Option **(A)**.
+```formula
+$$P(a < X < b) = \int_a^b f(x)\,dx,\qquad \int_{\text{all}} f(x)\,dx = 1$$
+```
+
+Two unknowns, $a$ and $b$. So we need two facts: the whole area is 1, and the average is ⅔.
+
+### This question, step by step
+1. Area: $a + \dfrac b2 = 1$.
+2. Average: $\displaystyle\int_0^1 x(a + bx)\,dx = \dfrac a2 + \dfrac b3 = \dfrac23$.
+3. From the first: $\dfrac a2 = \dfrac12 - \dfrac b4$. In the second: $\dfrac12 + \dfrac{b}{12} = \dfrac23$, so $b = 2$ and $a = 0$.
+4. So $f(x) = 2x$, a triangle.
+5. $P(X < 0.5) = \displaystyle\int_0^{0.5}2x\,dx = 0.5^2 = $ **0.25**, option **(A)**.
 
 ### Why not the others
-- **(B)** half of the way. The great trap.
-- **(C)** the rest. **(D)** no.
+- **(B) 0.5** would be right for a uniform density. This is the main trap. But then the average would be ½, not ⅔.
+- **(C) 0.75** is the area to the right.
+- **(D) 0.375** has no base here.
+
+A fast way: the centre of gravity of a triangle that rises from 0 to 1 lies at ⅔. So the density must be this triangle. The left half of it is a small triangle with half the width and half the height: a quarter of the area ✓.
 
 ```remember
-**Triangle: mean at ⅔.** Seen at once: f = 2x.
+Average **⅔** on 0 to 1: the rising triangle $2x$. Average ½: uniform.
 ```
 
 *Official key: 0.25.*
@@ -16408,17 +17925,30 @@ If the expected value $E[X] = 2/3$, then $\Pr[X < 0.5]$ is __________.
 ', solution_md = '**Answer: (A) $0.25$.**
 
 ### The idea
-Two facts for two unknowns: area 1 and mean ⅔.
+A **density** is like the thickness of a layer of sand. The chance to lie in an interval is the **area** (the amount of sand) above it. All sand together is 1.
 
-### This question
-$a+\tfrac b2 = 1$, $\tfrac a2+\tfrac b3 = \tfrac23$: a = 0, b = 2. $\int_0^{0.5}2x = 0.25$. Option **(A)**.
+```formula
+$$P(a < X < b) = \int_a^b f(x)\,dx,\qquad \int_{\text{all}} f(x)\,dx = 1$$
+```
+
+Two unknowns, $a$ and $b$. So we need two facts: the whole area is 1, and the average is ⅔.
+
+### This question, step by step
+1. Area: $a + \dfrac b2 = 1$.
+2. Average: $\displaystyle\int_0^1 x(a + bx)\,dx = \dfrac a2 + \dfrac b3 = \dfrac23$.
+3. From the first: $\dfrac a2 = \dfrac12 - \dfrac b4$. In the second: $\dfrac12 + \dfrac{b}{12} = \dfrac23$, so $b = 2$ and $a = 0$.
+4. So $f(x) = 2x$, a triangle.
+5. $P(X < 0.5) = \displaystyle\int_0^{0.5}2x\,dx = 0.5^2 = $ **0.25**, option **(A)**.
 
 ### Why not the others
-- **(B)** half of the way. The great trap.
-- **(C)** the rest. **(D)** no.
+- **(B) 0.5** would be right for a uniform density. This is the main trap. But then the average would be ½, not ⅔.
+- **(C) 0.75** is the area to the right.
+- **(D) 0.375** has no base here.
+
+A fast way: the centre of gravity of a triangle that rises from 0 to 1 lies at ⅔. So the density must be this triangle. The left half of it is a small triangle with half the width and half the height: a quarter of the area ✓.
 
 ```remember
-**Triangle: mean at ⅔.** Seen at once: f = 2x.
+Average **⅔** on 0 to 1: the rising triangle $2x$. Average ½: uniform.
 ```
 
 *Official key: 0.25.*
@@ -16454,17 +17984,30 @@ where $u(x)$ is the unit step function. Then the value of $a$ and $\text{Prob}\{
 ', '**Answer: (A) $2,\ \dfrac{1}{2}$.**
 
 ### The idea
-Area right + area left = 1.
+A **density** is like the thickness of a layer of sand. The chance to lie in an interval is the **area** (the amount of sand) above it. All sand together is 1.
 
-### This question
-Right: $\dfrac{3/2}{3} = \tfrac12$. Left: $\dfrac a4 = \tfrac12$: a = 2. Option **(A)**.
+```formula
+$$P(a < X < b) = \int_a^b f(x)\,dx,\qquad \int_{\text{all}} f(x)\,dx = 1$$
+```
+
+The function has two parts: $u(x)$ switches on the right side, $u(-x)$ the left side. Both together must have the area 1.
+
+### This question, step by step
+1. Right side: $\displaystyle\int_0^\infty\dfrac32e^{-3x}dx = \dfrac{3/2}{3} = \dfrac12$.
+2. So the left side must also have $\dfrac12$. This is already the second answer: $P(X \le 0) = $ **1/2**.
+3. Left side: $\displaystyle\int_{-\infty}^0 a\,e^{4x}dx = \dfrac a4 = \dfrac12$, so $a = $ **2**.
+4. Option **(A)**.
 
 ### Why not the others
-- **(B)** a/4 = 1. The great trap.
-- **(C)**, **(D)** no.
+- **(B)** a = 4 sets the left side equal to 1. This is the main trap: the right side is forgotten.
+- **(C)** and **(D)** have the chance ¼. But the right side is ½, so the rest cannot be ¼.
+
+Only one easy integral is needed. It removes two options. Then $a$ decides.
+
+Why is the exponent $+4x$ on the left? There $x$ is negative, so $e^{4x}$ falls to the left. Each part falls away from zero. If it were $e^{-4x}$ on the left side, the area would be infinite.
 
 ```remember
-**Exponential: factor ÷ rate = area.**
+One side known: the other is **1 minus** it.
 ```
 
 *Official key: A.*
@@ -16478,17 +18021,30 @@ where $u(x)$ is the unit step function. Then the value of $a$ and $\text{Prob}\{
 ', solution_md = '**Answer: (A) $2,\ \dfrac{1}{2}$.**
 
 ### The idea
-Area right + area left = 1.
+A **density** is like the thickness of a layer of sand. The chance to lie in an interval is the **area** (the amount of sand) above it. All sand together is 1.
 
-### This question
-Right: $\dfrac{3/2}{3} = \tfrac12$. Left: $\dfrac a4 = \tfrac12$: a = 2. Option **(A)**.
+```formula
+$$P(a < X < b) = \int_a^b f(x)\,dx,\qquad \int_{\text{all}} f(x)\,dx = 1$$
+```
+
+The function has two parts: $u(x)$ switches on the right side, $u(-x)$ the left side. Both together must have the area 1.
+
+### This question, step by step
+1. Right side: $\displaystyle\int_0^\infty\dfrac32e^{-3x}dx = \dfrac{3/2}{3} = \dfrac12$.
+2. So the left side must also have $\dfrac12$. This is already the second answer: $P(X \le 0) = $ **1/2**.
+3. Left side: $\displaystyle\int_{-\infty}^0 a\,e^{4x}dx = \dfrac a4 = \dfrac12$, so $a = $ **2**.
+4. Option **(A)**.
 
 ### Why not the others
-- **(B)** a/4 = 1. The great trap.
-- **(C)**, **(D)** no.
+- **(B)** a = 4 sets the left side equal to 1. This is the main trap: the right side is forgotten.
+- **(C)** and **(D)** have the chance ¼. But the right side is ½, so the rest cannot be ¼.
+
+Only one easy integral is needed. It removes two options. Then $a$ decides.
+
+Why is the exponent $+4x$ on the left? There $x$ is negative, so $e^{4x}$ falls to the left. Each part falls away from zero. If it were $e^{-4x}$ on the left side, the area would be infinite.
 
 ```remember
-**Exponential: factor ÷ rate = area.**
+One side known: the other is **1 minus** it.
 ```
 
 *Official key: A.*
@@ -16524,17 +18080,30 @@ The value of ''$a$'' is __________.
 ', '**Answer: (A) $1$.**
 
 ### The idea
-Two equal halves, left and right.
+A **density** is like the thickness of a layer of sand. The chance to lie in an interval is the **area** (the amount of sand) above it. All sand together is 1.
 
-### This question
-$2a\cdot\tfrac12 = 1$. Option **(A)**.
+```formula
+$$P(a < X < b) = \int_a^b f(x)\,dx,\qquad \int_{\text{all}} f(x)\,dx = 1$$
+```
+
+$|x|$ makes the curve the same on both sides, like a tent. So calculate one side and double it.
+
+### This question, step by step
+1. Right side: $\displaystyle\int_0^\infty a\,e^{-2x}\,dx = \dfrac a2$.
+2. Both sides: $2\times\dfrac a2 = a$.
+3. This must be 1: $a = $ **1**, option **(A)**.
 
 ### Why not the others
-- **(B) 2** only one half. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 2** forgets the left side: $\dfrac a2 = 1$. This is the main trap. It would be right for $x > 0$ only.
+- **(C) 0.5** divides instead: it is right for $e^{-|x|}$.
+- **(D) 4** doubles in the wrong direction.
+
+The rule behind it: for $a\,e^{-c|x|}$ the factor is $a = \dfrac c2$. Here $c = 2$, so 1.
+
+How do you remember $\displaystyle\int_0^\infty e^{-cx}dx = \dfrac1c$? Think of the time constant: the larger $c$, the faster the curve falls, the smaller the area. An exponential has the same area as a rectangle with the height 1 and the width of one time constant, $\frac1c$.
 
 ```remember
-**|x|: twice the right side.**
+$|x|$: **two** sides. Area of one: height ÷ c.
 ```
 ', 'READY', 'NAT', 1, 1, 1, 'UNVERIFIED', 'gate-2022-54', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -16546,17 +18115,30 @@ The value of ''$a$'' is __________.
 ', solution_md = '**Answer: (A) $1$.**
 
 ### The idea
-Two equal halves, left and right.
+A **density** is like the thickness of a layer of sand. The chance to lie in an interval is the **area** (the amount of sand) above it. All sand together is 1.
 
-### This question
-$2a\cdot\tfrac12 = 1$. Option **(A)**.
+```formula
+$$P(a < X < b) = \int_a^b f(x)\,dx,\qquad \int_{\text{all}} f(x)\,dx = 1$$
+```
+
+$|x|$ makes the curve the same on both sides, like a tent. So calculate one side and double it.
+
+### This question, step by step
+1. Right side: $\displaystyle\int_0^\infty a\,e^{-2x}\,dx = \dfrac a2$.
+2. Both sides: $2\times\dfrac a2 = a$.
+3. This must be 1: $a = $ **1**, option **(A)**.
 
 ### Why not the others
-- **(B) 2** only one half. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 2** forgets the left side: $\dfrac a2 = 1$. This is the main trap. It would be right for $x > 0$ only.
+- **(C) 0.5** divides instead: it is right for $e^{-|x|}$.
+- **(D) 4** doubles in the wrong direction.
+
+The rule behind it: for $a\,e^{-c|x|}$ the factor is $a = \dfrac c2$. Here $c = 2$, so 1.
+
+How do you remember $\displaystyle\int_0^\infty e^{-cx}dx = \dfrac1c$? Think of the time constant: the larger $c$, the faster the curve falls, the smaller the area. An exponential has the same area as a rectangle with the height 1 and the width of one time constant, $\frac1c$.
 
 ```remember
-**|x|: twice the right side.**
+$|x|$: **two** sides. Area of one: height ÷ c.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1, nat_max = 1, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -16592,17 +18174,27 @@ Which of the following statements is true?
 ', '**Answer: (C) $E(\hat\sigma_1^2) = \sigma_0^2$.**
 
 ### The idea
-The n − 1 is needed only when the mean is itself taken from the data. Here it is **known**: 0.
+When do we divide by $n$, and when by $n - 1$?
 
-### This question
-So dividing by n is right. Option **(C)**.
+- The mean is **known** beforehand: divide by $n$.
+- The mean is first estimated **from the same numbers**: divide by $n - 1$. Such an estimated mean lies a little too close to the data, so the squares come out a bit too small. The $n - 1$ repairs this.
+
+Here the mean is known: zero.
+
+### This question, step by step
+1. Each square has the average $\sigma_0^2$.
+2. The sum of 10 000 squares has the average $10\,000\,\sigma_0^2$.
+3. Divided by 10 000: exactly $\sigma_0^2$. So $E(\hat\sigma_1^2) = \sigma_0^2$, option **(C)**.
 
 ### Why not the others
-- **(A)** the rule n − 1, used blindly. The great trap.
-- **(B)**, **(D)** the root spoils it.
+- **(A)** is the main trap. One has learnt "n − 1 is the unbiased form". But here it gives $\dfrac{10000}{9999}\sigma_0^2$, a bit too much.
+- **(D)** $\hat\sigma_2$ is always slightly larger than $\hat\sigma_1$. So the averages are not equal.
+- **(B)** is about σ and not σ². The root of an average is not the average of the roots. So it is not exact.
+
+The "one million" and "Gaussian" are not needed.
 
 ```remember
-**Mean known: n. Mean estimated: n − 1.**
+Mean known: **n**. Mean calculated from the data: n − 1.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2023-25', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -16616,17 +18208,27 @@ Which of the following statements is true?
 ', solution_md = '**Answer: (C) $E(\hat\sigma_1^2) = \sigma_0^2$.**
 
 ### The idea
-The n − 1 is needed only when the mean is itself taken from the data. Here it is **known**: 0.
+When do we divide by $n$, and when by $n - 1$?
 
-### This question
-So dividing by n is right. Option **(C)**.
+- The mean is **known** beforehand: divide by $n$.
+- The mean is first estimated **from the same numbers**: divide by $n - 1$. Such an estimated mean lies a little too close to the data, so the squares come out a bit too small. The $n - 1$ repairs this.
+
+Here the mean is known: zero.
+
+### This question, step by step
+1. Each square has the average $\sigma_0^2$.
+2. The sum of 10 000 squares has the average $10\,000\,\sigma_0^2$.
+3. Divided by 10 000: exactly $\sigma_0^2$. So $E(\hat\sigma_1^2) = \sigma_0^2$, option **(C)**.
 
 ### Why not the others
-- **(A)** the rule n − 1, used blindly. The great trap.
-- **(B)**, **(D)** the root spoils it.
+- **(A)** is the main trap. One has learnt "n − 1 is the unbiased form". But here it gives $\dfrac{10000}{9999}\sigma_0^2$, a bit too much.
+- **(D)** $\hat\sigma_2$ is always slightly larger than $\hat\sigma_1$. So the averages are not equal.
+- **(B)** is about σ and not σ². The root of an average is not the average of the roots. So it is not exact.
+
+The "one million" and "Gaussian" are not needed.
 
 ```remember
-**Mean known: n. Mean estimated: n − 1.**
+Mean known: **n**. Mean calculated from the data: n − 1.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;

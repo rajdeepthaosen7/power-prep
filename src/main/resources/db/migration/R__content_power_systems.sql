@@ -33366,17 +33366,31 @@ Option **(C)**.
 ', '**Answer: (B) 406.2.**
 
 ### The idea
-$Z_c = \sqrt{\dfrac ZY}$ with the **whole** shunt. In the π picture it is split in two halves, 3300 Ω each: together 1650.
+A line has a series part $Z$ (the coil) and a shunt part $Y$ (the capacitor). If the load equals the **characteristic impedance**, both just feed each other, and the voltage stays the same along the whole line.
 
-### This question
-$\sqrt{100\cdot1650} = 406$. Option **(B)**.
+```formula
+$$Z_c = \sqrt{\frac ZY} = \sqrt{\frac LC}$$
+```
+
+$Z$ and $Y$ must be the values of the **whole** line. In the nominal-π picture the shunt part is divided into two halves, one at each end. So one branch is only $\dfrac Y2$.
+
+### This question, step by step
+1. One branch: 3300 Ω, so $\dfrac Y2 = \dfrac{1}{3300}$.
+2. The whole: $Y = \dfrac{2}{3300}$. (Two branches in parallel: 1650 Ω.)
+3. $|Z_c| = \sqrt{100\times\dfrac{3300}{2}} = \sqrt{165\,000} = $ **406.2 Ω**, option **(B)**.
+
+### Check
+Overhead lines have about 400 Ω, cables about 50 Ω ✓. This alone would nearly be enough.
 
 ### Why not the others
-- **(C) 574.5** with one half. The great trap.
-- **(D)**, **(A)** factor 2 of these.
+- **(C) 574.5** is $\sqrt{100\times3300}$: one branch was taken as the whole. This is the main trap.
+- **(D) 812.4** is twice the right value: the 2 stands on the wrong side.
+- **(A) 287.2** is $\sqrt{100\times825}$: divided by 2 once more.
+
+The angle of 80° is not needed, only the size is asked.
 
 ```remember
-**Overhead line about 400 Ω, cable about 40.** So 406 looks right.
+π circuit: each leg is **half** of Y. So take **half** of its ohms.
 ```
 ', 'READY', 'NAT', 400, 412, 2, 'UNVERIFIED', 'gate-2017-s2-24', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -33384,17 +33398,31 @@ $\sqrt{100\cdot1650} = 406$. Option **(B)**.
 ', solution_md = '**Answer: (B) 406.2.**
 
 ### The idea
-$Z_c = \sqrt{\dfrac ZY}$ with the **whole** shunt. In the π picture it is split in two halves, 3300 Ω each: together 1650.
+A line has a series part $Z$ (the coil) and a shunt part $Y$ (the capacitor). If the load equals the **characteristic impedance**, both just feed each other, and the voltage stays the same along the whole line.
 
-### This question
-$\sqrt{100\cdot1650} = 406$. Option **(B)**.
+```formula
+$$Z_c = \sqrt{\frac ZY} = \sqrt{\frac LC}$$
+```
+
+$Z$ and $Y$ must be the values of the **whole** line. In the nominal-π picture the shunt part is divided into two halves, one at each end. So one branch is only $\dfrac Y2$.
+
+### This question, step by step
+1. One branch: 3300 Ω, so $\dfrac Y2 = \dfrac{1}{3300}$.
+2. The whole: $Y = \dfrac{2}{3300}$. (Two branches in parallel: 1650 Ω.)
+3. $|Z_c| = \sqrt{100\times\dfrac{3300}{2}} = \sqrt{165\,000} = $ **406.2 Ω**, option **(B)**.
+
+### Check
+Overhead lines have about 400 Ω, cables about 50 Ω ✓. This alone would nearly be enough.
 
 ### Why not the others
-- **(C) 574.5** with one half. The great trap.
-- **(D)**, **(A)** factor 2 of these.
+- **(C) 574.5** is $\sqrt{100\times3300}$: one branch was taken as the whole. This is the main trap.
+- **(D) 812.4** is twice the right value: the 2 stands on the wrong side.
+- **(A) 287.2** is $\sqrt{100\times825}$: divided by 2 once more.
+
+The angle of 80° is not needed, only the size is asked.
 
 ```remember
-**Overhead line about 400 Ω, cable about 40.** So 406 looks right.
+π circuit: each leg is **half** of Y. So take **half** of its ohms.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 400, nat_max = 412, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2017-s2-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -33424,17 +33452,36 @@ $\sqrt{100\cdot1650} = 406$. Option **(B)**.
 ', '**Answer: (D) 0.981.**
 
 ### The idea
-Drop = $I(R\cos\phi+X\sin\phi)$. Largest when the load has the **same angle as the line**.
+A current through a line loses voltage on R and on X. The two parts do not simply add, because they stand at right angles. But for the size of the voltage at the load end, a good approximation is
 
-### This question
-$\tan\phi = \dfrac XR = 0.2$: $\cos\phi = 0.981$. Option **(D)**.
+```formula
+$$\Delta V \approx I\,(R\cos\phi + X\sin\phi)$$
+```
+
+In words: the active current loses voltage on R, the reactive current on X.
+
+For which angle is the drop largest? The bracket is largest when the current points in the same direction as the impedance, so that the drop is exactly in line with the voltage. Then the angle of the load equals the angle of the line:
+
+```formula
+$$\tan\phi = \frac XR$$
+```
+
+### This question, step by step
+1. $\dfrac RX = 5$, so $\tan\phi = \dfrac15 = 0.2$.
+2. $\cos\phi = \dfrac{1}{\sqrt{1 + 0.2^2}} = \dfrac{1}{1.0198} = $ **0.981**, option **(D)**, lagging.
+
+### Check
+Compare: at 0.981 the bracket is $5\times0.981 + 1\times0.196 = 5.10$. At unity power factor it is 5.00, at 0.707 it is 4.24 ✓.
 
 ### Why not the others
-- **(A) 0.196** the sine. The great trap: *low pf, more drop* holds for long lines with much X.
-- **(B)**, **(C)** no.
+- **(A) 0.196** takes $\tan\phi = \dfrac RX = 5$. This is the main trap. It would be right for a line with much X and little R.
+- **(B) 0.707** has $R = X$ in mind.
+- **(C) 0.894** belongs to $\tan\phi = 0.5$.
+
+A distribution feeder has thin wires, so R is large. There the **active** current makes most of the drop.
 
 ```remember
-**Distribution: R rules, so P causes the drop. Transmission: X rules, so Q.**
+Largest drop: load angle = **line angle**, lagging.
 ```
 ', 'READY', 'NAT', 0.98, 0.982, 2, 'UNVERIFIED', 'gate-2025-32', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -33442,17 +33489,36 @@ $\tan\phi = \dfrac XR = 0.2$: $\cos\phi = 0.981$. Option **(D)**.
 ', solution_md = '**Answer: (D) 0.981.**
 
 ### The idea
-Drop = $I(R\cos\phi+X\sin\phi)$. Largest when the load has the **same angle as the line**.
+A current through a line loses voltage on R and on X. The two parts do not simply add, because they stand at right angles. But for the size of the voltage at the load end, a good approximation is
 
-### This question
-$\tan\phi = \dfrac XR = 0.2$: $\cos\phi = 0.981$. Option **(D)**.
+```formula
+$$\Delta V \approx I\,(R\cos\phi + X\sin\phi)$$
+```
+
+In words: the active current loses voltage on R, the reactive current on X.
+
+For which angle is the drop largest? The bracket is largest when the current points in the same direction as the impedance, so that the drop is exactly in line with the voltage. Then the angle of the load equals the angle of the line:
+
+```formula
+$$\tan\phi = \frac XR$$
+```
+
+### This question, step by step
+1. $\dfrac RX = 5$, so $\tan\phi = \dfrac15 = 0.2$.
+2. $\cos\phi = \dfrac{1}{\sqrt{1 + 0.2^2}} = \dfrac{1}{1.0198} = $ **0.981**, option **(D)**, lagging.
+
+### Check
+Compare: at 0.981 the bracket is $5\times0.981 + 1\times0.196 = 5.10$. At unity power factor it is 5.00, at 0.707 it is 4.24 ✓.
 
 ### Why not the others
-- **(A) 0.196** the sine. The great trap: *low pf, more drop* holds for long lines with much X.
-- **(B)**, **(C)** no.
+- **(A) 0.196** takes $\tan\phi = \dfrac RX = 5$. This is the main trap. It would be right for a line with much X and little R.
+- **(B) 0.707** has $R = X$ in mind.
+- **(C) 0.894** belongs to $\tan\phi = 0.5$.
+
+A distribution feeder has thin wires, so R is large. There the **active** current makes most of the drop.
 
 ```remember
-**Distribution: R rules, so P causes the drop. Transmission: X rules, so Q.**
+Largest drop: load angle = **line angle**, lagging.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.98, nat_max = 0.982, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -34841,19 +34907,29 @@ Option **(C) to reduce the voltage drops** is also true: it is the *result* of t
 ', '**Answer: (B) 7.**
 
 ### The idea
-P stays. The capacitor brings what the motor''s Q is too much.
+A motor needs two things: active power for the work and reactive power for its magnetism. The capacitor beside it can deliver the reactive part. Then the supply has less to carry. The active power stays the same.
+
+```formula
+$$Q_C = P\,(\tan\phi_1 - \tan\phi_2)$$
+```
 
 ### This question, step by step
-1. Before: $12\cdot\dfrac{0.8}{0.6} = 16$
-2. After: $12\cdot\dfrac{0.6}{0.8} = 9$
-3. $16-9 = 7$. Option **(B)**.
+1. Before: $\cos\phi_1 = 0.6$, so $\tan\phi_1 = \dfrac{0.8}{0.6} = \dfrac43$. $Q_1 = 12\times\dfrac43 = 16$ MVAr.
+2. After: $\cos\phi_2 = 0.8$, so $\tan\phi_2 = \dfrac34$. $Q_2 = 12\times\dfrac34 = 9$ MVAr.
+3. The capacitor gives the difference: $16 - 9 = $ **7 MVAr**, option **(B)**.
+
+### Check
+Apparent power: before $\dfrac{12}{0.6} = 20$, after $\dfrac{12}{0.8} = 15$ MVA. The supply is relieved by a quarter ✓.
 
 ### Why not the others
-- **(C) 9** what is left. **(D) 16** the whole. The great traps.
-- **(A)** no.
+- **(C) 9** is what the supply must **still** give. This is the main trap.
+- **(D) 16** would be needed to come to unity power factor.
+- **(A) 4** is $16 - 12$: Q and P mixed up.
+
+The two triangles are 3-4-5: 12, 16, 20 and 12, 9, 15. With power factors 0.6 and 0.8 you never need a calculator.
 
 ```remember
-$Q_C = P(\tan\phi_1-\tan\phi_2)$. **0.6 ↔ 0.8: tan 4/3 and 3/4.**
+Capacitor = Q **before − after**. P does not change.
 ```
 ', 'READY', 'NAT', 7, 7, 1, 'UNVERIFIED', 'gate-2014-s2-14', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -34861,19 +34937,29 @@ $Q_C = P(\tan\phi_1-\tan\phi_2)$. **0.6 ↔ 0.8: tan 4/3 and 3/4.**
 ', solution_md = '**Answer: (B) 7.**
 
 ### The idea
-P stays. The capacitor brings what the motor''s Q is too much.
+A motor needs two things: active power for the work and reactive power for its magnetism. The capacitor beside it can deliver the reactive part. Then the supply has less to carry. The active power stays the same.
+
+```formula
+$$Q_C = P\,(\tan\phi_1 - \tan\phi_2)$$
+```
 
 ### This question, step by step
-1. Before: $12\cdot\dfrac{0.8}{0.6} = 16$
-2. After: $12\cdot\dfrac{0.6}{0.8} = 9$
-3. $16-9 = 7$. Option **(B)**.
+1. Before: $\cos\phi_1 = 0.6$, so $\tan\phi_1 = \dfrac{0.8}{0.6} = \dfrac43$. $Q_1 = 12\times\dfrac43 = 16$ MVAr.
+2. After: $\cos\phi_2 = 0.8$, so $\tan\phi_2 = \dfrac34$. $Q_2 = 12\times\dfrac34 = 9$ MVAr.
+3. The capacitor gives the difference: $16 - 9 = $ **7 MVAr**, option **(B)**.
+
+### Check
+Apparent power: before $\dfrac{12}{0.6} = 20$, after $\dfrac{12}{0.8} = 15$ MVA. The supply is relieved by a quarter ✓.
 
 ### Why not the others
-- **(C) 9** what is left. **(D) 16** the whole. The great traps.
-- **(A)** no.
+- **(C) 9** is what the supply must **still** give. This is the main trap.
+- **(D) 16** would be needed to come to unity power factor.
+- **(A) 4** is $16 - 12$: Q and P mixed up.
+
+The two triangles are 3-4-5: 12, 16, 20 and 12, 9, 15. With power factors 0.6 and 0.8 you never need a calculator.
 
 ```remember
-$Q_C = P(\tan\phi_1-\tan\phi_2)$. **0.6 ↔ 0.8: tan 4/3 and 3/4.**
+Capacitor = Q **before − after**. P does not change.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 7, nat_max = 7, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s2-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -35205,17 +35291,29 @@ series $L$ and $R$; all three share the bottom wire. $P_1$, $P_2$, $P_3$ are the
 ', '**Answer: (C) $P_1 < 0,\ P_2 > 0,\ P_3 < 0$.**
 
 ### The idea
-Over a coil, power flows from the voltage that is **ahead** to the one that is behind. Size does not matter, only the angle.
+Two buses are joined by a reactance X. Two simple rules tell where the power flows:
 
-### This question
-Angles 0°, 10°, 5°. Source 2 is ahead of both neighbours: gives to both. Option **(C)**.
+- **Active power** flows from the **leading** angle to the lagging one: $P = \dfrac{V_1V_2}{X}\sin\delta$.
+- **Reactive power** flows from the **higher** voltage to the lower one: $Q_1 = \dfrac{V_1}{X}(V_1 - V_2\cos\delta)$.
+
+All three voltages have the same size, 100. So only the angles count. Power flows downhill, from the largest angle to the smaller ones.
+
+### This question, step by step
+1. Angles: $v_1$: 0°. $v_2$: $\pi/18 = 10^\circ$. $v_3$: $\pi/36 = 5^\circ$.
+2. $v_2$ is on top of the hill. There is a link from 2 to 1 and one from 2 to 3.
+3. Link 2-1: power flows into source 1. It receives: $P_1 < 0$.
+4. Link 2-3: power flows into source 3: $P_3 < 0$.
+5. Source 2 gives to both: $P_2 > 0$. Option **(C)**.
 
 ### Why not the others
-- **(B)** 3 is ahead of 1, so gives: but it is joined only to 2. The great trap.
-- **(A)**, **(D)** no.
+- **(B)** says $P_3 > 0$. This is the main trap: 5° is larger than 0°, so one thinks that 3 also gives. But source 3 has a link only to source 2, not to source 1.
+- **(D)** has all directions reversed.
+- **(A)** thinks that equal voltages mean no flow. That is true for direct current, not for ac.
+
+The condition $R \ll \omega L$ is important. With a large R the sizes would count for the active power, too.
 
 ```remember
-**Angle drives P, size drives Q.**
+Active power goes from **leading to lagging**. Look which sources are really joined.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2018-8', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -35230,17 +35328,29 @@ series $L$ and $R$; all three share the bottom wire. $P_1$, $P_2$, $P_3$ are the
 ', solution_md = '**Answer: (C) $P_1 < 0,\ P_2 > 0,\ P_3 < 0$.**
 
 ### The idea
-Over a coil, power flows from the voltage that is **ahead** to the one that is behind. Size does not matter, only the angle.
+Two buses are joined by a reactance X. Two simple rules tell where the power flows:
 
-### This question
-Angles 0°, 10°, 5°. Source 2 is ahead of both neighbours: gives to both. Option **(C)**.
+- **Active power** flows from the **leading** angle to the lagging one: $P = \dfrac{V_1V_2}{X}\sin\delta$.
+- **Reactive power** flows from the **higher** voltage to the lower one: $Q_1 = \dfrac{V_1}{X}(V_1 - V_2\cos\delta)$.
+
+All three voltages have the same size, 100. So only the angles count. Power flows downhill, from the largest angle to the smaller ones.
+
+### This question, step by step
+1. Angles: $v_1$: 0°. $v_2$: $\pi/18 = 10^\circ$. $v_3$: $\pi/36 = 5^\circ$.
+2. $v_2$ is on top of the hill. There is a link from 2 to 1 and one from 2 to 3.
+3. Link 2-1: power flows into source 1. It receives: $P_1 < 0$.
+4. Link 2-3: power flows into source 3: $P_3 < 0$.
+5. Source 2 gives to both: $P_2 > 0$. Option **(C)**.
 
 ### Why not the others
-- **(B)** 3 is ahead of 1, so gives: but it is joined only to 2. The great trap.
-- **(A)**, **(D)** no.
+- **(B)** says $P_3 > 0$. This is the main trap: 5° is larger than 0°, so one thinks that 3 also gives. But source 3 has a link only to source 2, not to source 1.
+- **(D)** has all directions reversed.
+- **(A)** thinks that equal voltages mean no flow. That is true for direct current, not for ac.
+
+The condition $R \ll \omega L$ is important. With a large R the sizes would count for the active power, too.
 
 ```remember
-**Angle drives P, size drives Q.**
+Active power goes from **leading to lagging**. Look which sources are really joined.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2018-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -35434,17 +35544,29 @@ kVA base ×5 → percentage ×5. Bigger base, bigger per cent.
 ', '**Answer: (B) 118.8.**
 
 ### The idea
-Base voltage from base power and base current. Then 0.9 of it.
+The question gives the base **power** and the base **current**. From these two we find the base voltage. Then 0.9 pu is just 90% of it.
 
-### This question
-$\dfrac{100\cdot10^6}{\sqrt3\cdot437.38} = 132$ kV; $\cdot0.9 = 118.8$. Option **(B)**.
+```formula
+$$S = \sqrt3\,V_{LL}\,I$$
+```
+
+### This question, step by step
+1. $V_{base} = \dfrac{S}{\sqrt3 I} = \dfrac{100\times10^6}{\sqrt3\times437.38} = 132\,000$ V = 132 kV, line to line.
+2. The load has 0.9 pu: $0.9\times132 = $ **118.8 kV**, option **(B)**.
 
 ### Why not the others
-- **(C) 132** the base. The great trap.
-- **(A) 106.9** ·0.9 twice. **(D)** divided.
+- **(C) 132.0** is the base itself. This is the main trap, the last step is forgotten.
+- **(D) 146.7** divides by 0.9 instead of multiplying.
+- **(A) 106.9** is $132\times0.81$: 0.9 was used twice.
+
+The power factor 0.8 is not needed. It says something about the angle of the current, not about the size of the voltage.
+
+And why does nobody ask "phase or line"? Because in per unit both have the same number: 0.9 of the line base is also 0.9 of the phase base. That is one of the comforts of this method.
+
+A quick check of the size: 132 kV is a normal transmission voltage in India. So the base looks right.
 
 ```remember
-**Power factor not needed: voltage is voltage.**
+Two of the four bases (S, V, I, Z) are enough. The other two follow.
 ```
 ', 'READY', 'NAT', 118, 119.5, 1, 'UNVERIFIED', 'gate-2014-s2-15', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -35452,17 +35574,29 @@ $\dfrac{100\cdot10^6}{\sqrt3\cdot437.38} = 132$ kV; $\cdot0.9 = 118.8$. Option *
 ', solution_md = '**Answer: (B) 118.8.**
 
 ### The idea
-Base voltage from base power and base current. Then 0.9 of it.
+The question gives the base **power** and the base **current**. From these two we find the base voltage. Then 0.9 pu is just 90% of it.
 
-### This question
-$\dfrac{100\cdot10^6}{\sqrt3\cdot437.38} = 132$ kV; $\cdot0.9 = 118.8$. Option **(B)**.
+```formula
+$$S = \sqrt3\,V_{LL}\,I$$
+```
+
+### This question, step by step
+1. $V_{base} = \dfrac{S}{\sqrt3 I} = \dfrac{100\times10^6}{\sqrt3\times437.38} = 132\,000$ V = 132 kV, line to line.
+2. The load has 0.9 pu: $0.9\times132 = $ **118.8 kV**, option **(B)**.
 
 ### Why not the others
-- **(C) 132** the base. The great trap.
-- **(A) 106.9** ·0.9 twice. **(D)** divided.
+- **(C) 132.0** is the base itself. This is the main trap, the last step is forgotten.
+- **(D) 146.7** divides by 0.9 instead of multiplying.
+- **(A) 106.9** is $132\times0.81$: 0.9 was used twice.
+
+The power factor 0.8 is not needed. It says something about the angle of the current, not about the size of the voltage.
+
+And why does nobody ask "phase or line"? Because in per unit both have the same number: 0.9 of the line base is also 0.9 of the phase base. That is one of the comforts of this method.
+
+A quick check of the size: 132 kV is a normal transmission voltage in India. So the base looks right.
 
 ```remember
-**Power factor not needed: voltage is voltage.**
+Two of the four bases (S, V, I, Z) are enough. The other two follow.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 118, nat_max = 119.5, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s2-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -36415,17 +36549,37 @@ As many equations as unknowns. What is unknown?
 ', '**Answer: (A) 332.**
 
 ### The idea
-Each unknown needs one equation. **PQ bus:** voltage and angle unknown: 2. **PV bus:** only the angle: 1. **Slack:** nothing: 0.
+In the Newton-Raphson load flow each unknown needs one equation. Look at each kind of bus:
 
-### This question
-$2\cdot150+32 = 332$. Option **(A)**.
+| Bus | Unknown | Equations |
+|---|---|---|
+| slack | nothing (V and δ given) | 0 |
+| PV (holds its voltage) | δ | 1 |
+| PQ (load) | δ and V | 2 |
+
+```formula
+size $= (N - 1) + N_{PQ} = 2N_{PQ} + N_{PV}$
+```
+
+### This question, step by step
+1. The buses: $150 + 32 = 182$. One is missing to 183: the slack bus.
+2. PQ buses: $2\times150 = 300$ equations.
+3. PV buses: $1\times32 = 32$.
+4. Together: **332**, option **(A)**.
+
+### Check
+By the other form: $(183 - 1) + 150 = 332$ ✓.
 
 ### Why not the others
-- **(C) 364** two for the PV buses too. The great trap.
-- **(B)**, **(D)** count the slack.
+- **(C) 364** is $2\times182$: two equations also for the PV buses. This is the main trap.
+- **(B) 333** and **(D) 365** count one for the slack bus.
+
+Why has a PV bus only one? Its voltage is given, the generator holds it. So only the angle is unknown. And its Q is a result: it is calculated at the end, no equation is needed for it.
+
+This is for **polar** coordinates (size and angle). In rectangular coordinates each PV bus would need a second equation, for the size of the voltage. Then it would be 364. So the words "polar coordinates" matter.
 
 ```remember
-**PQ 2, PV 1, slack 0.**
+PQ: **2**, PV: **1**, slack: **0**.
 ```
 ', 'READY', 'NAT', 332, 332, 1, 'UNVERIFIED', 'gate-2014-s3-16', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -36433,17 +36587,37 @@ $2\cdot150+32 = 332$. Option **(A)**.
 ', solution_md = '**Answer: (A) 332.**
 
 ### The idea
-Each unknown needs one equation. **PQ bus:** voltage and angle unknown: 2. **PV bus:** only the angle: 1. **Slack:** nothing: 0.
+In the Newton-Raphson load flow each unknown needs one equation. Look at each kind of bus:
 
-### This question
-$2\cdot150+32 = 332$. Option **(A)**.
+| Bus | Unknown | Equations |
+|---|---|---|
+| slack | nothing (V and δ given) | 0 |
+| PV (holds its voltage) | δ | 1 |
+| PQ (load) | δ and V | 2 |
+
+```formula
+size $= (N - 1) + N_{PQ} = 2N_{PQ} + N_{PV}$
+```
+
+### This question, step by step
+1. The buses: $150 + 32 = 182$. One is missing to 183: the slack bus.
+2. PQ buses: $2\times150 = 300$ equations.
+3. PV buses: $1\times32 = 32$.
+4. Together: **332**, option **(A)**.
+
+### Check
+By the other form: $(183 - 1) + 150 = 332$ ✓.
 
 ### Why not the others
-- **(C) 364** two for the PV buses too. The great trap.
-- **(B)**, **(D)** count the slack.
+- **(C) 364** is $2\times182$: two equations also for the PV buses. This is the main trap.
+- **(B) 333** and **(D) 365** count one for the slack bus.
+
+Why has a PV bus only one? Its voltage is given, the generator holds it. So only the angle is unknown. And its Q is a result: it is calculated at the end, no equation is needed for it.
+
+This is for **polar** coordinates (size and angle). In rectangular coordinates each PV bus would need a second equation, for the size of the voltage. Then it would be 364. So the words "polar coordinates" matter.
 
 ```remember
-**PQ 2, PV 1, slack 0.**
+PQ: **2**, PV: **1**, slack: **0**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 332, nat_max = 332, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s3-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -36587,18 +36761,39 @@ Unknowns: PQ gives 2, PV gives 1, slack gives 0. Never forget to add the slack b
 ', '**Answer: (A) 14.**
 
 ### The idea
-A generator at its Q limit can no longer hold its voltage: it becomes a **PQ** bus. And a load bus with held voltage counts as **PV**.
+In the Newton-Raphson load flow each unknown needs one equation. Look at each kind of bus:
+
+| Bus | Unknown | Equations |
+|---|---|---|
+| slack | nothing (V and δ given) | 0 |
+| PV (holds its voltage) | δ | 1 |
+| PQ (load) | δ and V | 2 |
+
+```formula
+size $= (N - 1) + N_{PQ} = 2N_{PQ} + N_{PV}$
+```
+
+The names "generator bus" and "load bus" do not count here. What counts: does the bus **hold its voltage**?
+
+- L3 and L4 are load buses, but voltage controlled: PV.
+- G2 is at its Q limit: it can no longer hold the voltage. So it is PQ.
 
 ### This question, step by step
-1. PV: G3, G4, L3, L4: 4
-2. PQ: G2, L1, L2, L5, L6: 5
-3. $2\cdot5+4 = 14$. Option **(A)**.
+1. Slack: G1.
+2. PV: G3, G4, L3, L4. That is 4.
+3. PQ: G2, L1, L2, L5, L6. That is 5. (Sum 10 ✓)
+4. Equations: $2\times5 + 4 = $ **14**, option **(A)**.
 
 ### Why not the others
-13 (G2 still PV) would be the great trap. **(C)**, **(D)** without the held loads.
+- **(B) 15** counts one too many, for example an equation for the slack bus. 
+- **(C) 16** takes L3 and L4 as normal load buses: $2\times7 + 2$. This is the main trap.
+- **(D) 18** gives two equations to each of the nine buses.
+- With G2 as PV it would be 13. This is not offered.
+
+How can a load bus hold its voltage? With a synchronous condenser, a static compensator or a transformer with taps.
 
 ```remember
-**Not the name counts, but what is held fast.**
+Sort by **what the bus holds**, not by its name.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017-1-21', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -36606,18 +36801,39 @@ A generator at its Q limit can no longer hold its voltage: it becomes a **PQ** b
 ', solution_md = '**Answer: (A) 14.**
 
 ### The idea
-A generator at its Q limit can no longer hold its voltage: it becomes a **PQ** bus. And a load bus with held voltage counts as **PV**.
+In the Newton-Raphson load flow each unknown needs one equation. Look at each kind of bus:
+
+| Bus | Unknown | Equations |
+|---|---|---|
+| slack | nothing (V and δ given) | 0 |
+| PV (holds its voltage) | δ | 1 |
+| PQ (load) | δ and V | 2 |
+
+```formula
+size $= (N - 1) + N_{PQ} = 2N_{PQ} + N_{PV}$
+```
+
+The names "generator bus" and "load bus" do not count here. What counts: does the bus **hold its voltage**?
+
+- L3 and L4 are load buses, but voltage controlled: PV.
+- G2 is at its Q limit: it can no longer hold the voltage. So it is PQ.
 
 ### This question, step by step
-1. PV: G3, G4, L3, L4: 4
-2. PQ: G2, L1, L2, L5, L6: 5
-3. $2\cdot5+4 = 14$. Option **(A)**.
+1. Slack: G1.
+2. PV: G3, G4, L3, L4. That is 4.
+3. PQ: G2, L1, L2, L5, L6. That is 5. (Sum 10 ✓)
+4. Equations: $2\times5 + 4 = $ **14**, option **(A)**.
 
 ### Why not the others
-13 (G2 still PV) would be the great trap. **(C)**, **(D)** without the held loads.
+- **(B) 15** counts one too many, for example an equation for the slack bus. 
+- **(C) 16** takes L3 and L4 as normal load buses: $2\times7 + 2$. This is the main trap.
+- **(D) 18** gives two equations to each of the nine buses.
+- With G2 as PV it would be 13. This is not offered.
+
+How can a load bus hold its voltage? With a synchronous condenser, a static compensator or a transformer with taps.
 
 ```remember
-**Not the name counts, but what is held fast.**
+Sort by **what the bus holds**, not by its name.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-1-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -36908,17 +37124,34 @@ Every load flow needs exactly one slack bus. When there is only one source, that
 ', '**Answer: (A) 3500.**
 
 ### The idea
-Each bus has one entry on the diagonal. Each branch makes **two** entries (1–2 and 2–1).
+The rules for the bus admittance matrix:
 
-### This question
-$\dfrac{8000-1000}{2} = 3500$. Option **(A)**.
+- **On the diagonal** $Y_{ii}$: the sum of all admittances that hang on bus i, lines and shunts.
+- **Beside it** $Y_{ij}$: the line between i and j, with a **minus** sign.
+
+If you add up a whole **row**, the lines cancel. What is left is the shunt to ground at this bus.
+
+Now count the elements that are not zero:
+
+- One for each bus, on the diagonal.
+- For each branch **two**: $Y_{ij}$ and $Y_{ji}$.
+
+### This question, step by step
+1. Diagonal: 1000 elements.
+2. Left for the branches: $8000 - 1000 = 7000$.
+3. Two for each branch: $\dfrac{7000}{2} = $ **3500**, option **(A)**.
 
 ### Why not the others
-- **(B) 4000** forgets the diagonal. The great trap.
-- **(C)** forgets the two. **(D)** both.
+- **(B) 4000** is $8000/2$, the diagonal is forgotten. This is the main trap.
+- **(C) 7000** forgets the halving.
+- **(D) 8000** forgets both.
+
+Why "minimum"? If two lines run in parallel between the same buses, they share one place in the matrix. Then there are more branches than places. So 3500 is the smallest possible number.
+
+How empty is this matrix? It has 1 000 000 places, and only 8000 are used: less than 1%. Such a matrix is called **sparse**. The programs store only the places that are not zero. Without this, the load flow of a large network would be impossible.
 
 ```remember
-**Of a million places only 8000 filled: sparse. So programs store only those.**
+Non-zero = buses **+ 2 ×** branches.
 ```
 ', 'READY', 'NAT', 3500, 3500, 1, 'UNVERIFIED', 'gate-2018-22', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -36926,17 +37159,34 @@ $\dfrac{8000-1000}{2} = 3500$. Option **(A)**.
 ', solution_md = '**Answer: (A) 3500.**
 
 ### The idea
-Each bus has one entry on the diagonal. Each branch makes **two** entries (1–2 and 2–1).
+The rules for the bus admittance matrix:
 
-### This question
-$\dfrac{8000-1000}{2} = 3500$. Option **(A)**.
+- **On the diagonal** $Y_{ii}$: the sum of all admittances that hang on bus i, lines and shunts.
+- **Beside it** $Y_{ij}$: the line between i and j, with a **minus** sign.
+
+If you add up a whole **row**, the lines cancel. What is left is the shunt to ground at this bus.
+
+Now count the elements that are not zero:
+
+- One for each bus, on the diagonal.
+- For each branch **two**: $Y_{ij}$ and $Y_{ji}$.
+
+### This question, step by step
+1. Diagonal: 1000 elements.
+2. Left for the branches: $8000 - 1000 = 7000$.
+3. Two for each branch: $\dfrac{7000}{2} = $ **3500**, option **(A)**.
 
 ### Why not the others
-- **(B) 4000** forgets the diagonal. The great trap.
-- **(C)** forgets the two. **(D)** both.
+- **(B) 4000** is $8000/2$, the diagonal is forgotten. This is the main trap.
+- **(C) 7000** forgets the halving.
+- **(D) 8000** forgets both.
+
+Why "minimum"? If two lines run in parallel between the same buses, they share one place in the matrix. Then there are more branches than places. So 3500 is the smallest possible number.
+
+How empty is this matrix? It has 1 000 000 places, and only 8000 are used: less than 1%. Such a matrix is called **sparse**. The programs store only the places that are not zero. Without this, the load flow of a large network would be impossible.
 
 ```remember
-**Of a million places only 8000 filled: sparse. So programs store only those.**
+Non-zero = buses **+ 2 ×** branches.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 3500, nat_max = 3500, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2018-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -36966,17 +37216,29 @@ $\dfrac{8000-1000}{2} = 3500$. Option **(A)**.
 ', '**Answer: (B) 0.1.**
 
 ### The idea
-Off the diagonal stands the admittance between the buses, here of **two** lines.
+The rules for the bus admittance matrix:
 
-### This question
-$\dfrac2X = 20$: $X = 0.1$. Option **(B)**.
+- **On the diagonal** $Y_{ii}$: the sum of all admittances that hang on bus i, lines and shunts.
+- **Beside it** $Y_{ij}$: the line between i and j, with a **minus** sign.
+
+If you add up a whole **row**, the lines cancel. What is left is the shunt to ground at this bus.
+
+The element beside the diagonal, $Y_{12}$, contains only the lines between the two buses. The shunts are not in it. So it leads straight to the answer.
+
+### This question, step by step
+1. $Y_{12} = -(\text{admittance of both lines}) = j20$. So both together have $-j20$.
+2. One line: $-j10$.
+3. Its reactance: $\dfrac{1}{10} = $ **0.1 pu**, option **(B)**.
 
 ### Why not the others
-- **(A) 0.05** both together. The great trap: *each*.
-- **(C)**, **(D)** no.
+- **(A) 0.05** takes both lines as one: $\dfrac{1}{20}$. This is the main trap. Two **parallel** lines share the admittance.
+- **(C) 0.2** and **(D) 0.4** go the wrong way.
+- Using the diagonal, 8, leads to nonsense, because the shunts are mixed in it.
+
+How large are the shunts here? Row sum: $-j8 + j20 = +j12$. That is a very large line capacitance, no real line has it. The numbers were made for the exam. But the method is the same.
 
 ```remember
-**The diagonal (8) is not needed:** it only shows the charging.
+Series reactance: always from the element **beside** the diagonal. Parallel lines: admittances add.
 ```
 ', 'READY', 'NAT', 0.1, 0.1, 1, 'UNVERIFIED', 'gate-2019-21', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -36984,17 +37246,29 @@ $\dfrac2X = 20$: $X = 0.1$. Option **(B)**.
 ', solution_md = '**Answer: (B) 0.1.**
 
 ### The idea
-Off the diagonal stands the admittance between the buses, here of **two** lines.
+The rules for the bus admittance matrix:
 
-### This question
-$\dfrac2X = 20$: $X = 0.1$. Option **(B)**.
+- **On the diagonal** $Y_{ii}$: the sum of all admittances that hang on bus i, lines and shunts.
+- **Beside it** $Y_{ij}$: the line between i and j, with a **minus** sign.
+
+If you add up a whole **row**, the lines cancel. What is left is the shunt to ground at this bus.
+
+The element beside the diagonal, $Y_{12}$, contains only the lines between the two buses. The shunts are not in it. So it leads straight to the answer.
+
+### This question, step by step
+1. $Y_{12} = -(\text{admittance of both lines}) = j20$. So both together have $-j20$.
+2. One line: $-j10$.
+3. Its reactance: $\dfrac{1}{10} = $ **0.1 pu**, option **(B)**.
 
 ### Why not the others
-- **(A) 0.05** both together. The great trap: *each*.
-- **(C)**, **(D)** no.
+- **(A) 0.05** takes both lines as one: $\dfrac{1}{20}$. This is the main trap. Two **parallel** lines share the admittance.
+- **(C) 0.2** and **(D) 0.4** go the wrong way.
+- Using the diagonal, 8, leads to nonsense, because the shunts are mixed in it.
+
+How large are the shunts here? Row sum: $-j8 + j20 = +j12$. That is a very large line capacitance, no real line has it. The numbers were made for the exam. But the method is the same.
 
 ```remember
-**The diagonal (8) is not needed:** it only shows the charging.
+Series reactance: always from the element **beside** the diagonal. Parallel lines: admittances add.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.1, nat_max = 0.1, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -37024,17 +37298,38 @@ $\dfrac2X = 20$: $X = 0.1$. Option **(B)**.
 ', '**Answer: (B) $(2N - P - 1)\times(2N - P - 1)$.**
 
 ### The idea
-Angles: $N-1$. Voltages: the load buses, $N-P$. Add.
+In the Newton-Raphson load flow each unknown needs one equation. Look at each kind of bus:
 
-### This question
-$N-1+N-P = 2N-P-1$. Option **(B)**.
+| Bus | Unknown | Equations |
+|---|---|---|
+| slack | nothing (V and δ given) | 0 |
+| PV (holds its voltage) | δ | 1 |
+| PQ (load) | δ and V | 2 |
+
+```formula
+size $= (N - 1) + N_{PQ} = 2N_{PQ} + N_{PV}$
+```
+
+Here the names are a bit unusual: P is the **number** of generator buses, Q the number of load buses. They are not powers.
+
+### This question, step by step
+1. Load buses: $Q = N - P$. Each has 2 equations.
+2. Generator buses without the slack: $P - 1$. Each has 1.
+3. Together: $2(N - P) + (P - 1) = 2N - P - 1$.
+4. So the matrix is $(2N - P - 1)\times(2N - P - 1)$, option **(B)**.
+
+### Check
+A small example: 3 buses, one slack, one PV, one PQ. $N = 3$, $P = 2$: $6 - 2 - 1 = 3$. Direct: $1 + 2 = 3$ ✓. Such a test with small numbers also removes the other options: (A) gives 6, (C) gives 2, (D) gives 2.
 
 ### Why not the others
-- **(D)** forgets the angles at the generators. The great trap.
-- **(A)** counts all. **(C)** only angles.
+- **(D)** $2Q$ forgets the PV buses. This is the main trap.
+- **(C)** $N - 1$ counts only the angles.
+- **(A)** $2N$ gives each bus two equations, also the slack.
+
+"No limit violations" is said so that no PV bus turns into a PQ bus.
 
 ```remember
-**Test with a small one:** N = 3, P = 1: two PQ buses, 4 equations; 6 − 1 − 1 = 4 ✓.
+Letters in the options: test with a **tiny** network.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2026-18', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -37042,17 +37337,38 @@ $N-1+N-P = 2N-P-1$. Option **(B)**.
 ', solution_md = '**Answer: (B) $(2N - P - 1)\times(2N - P - 1)$.**
 
 ### The idea
-Angles: $N-1$. Voltages: the load buses, $N-P$. Add.
+In the Newton-Raphson load flow each unknown needs one equation. Look at each kind of bus:
 
-### This question
-$N-1+N-P = 2N-P-1$. Option **(B)**.
+| Bus | Unknown | Equations |
+|---|---|---|
+| slack | nothing (V and δ given) | 0 |
+| PV (holds its voltage) | δ | 1 |
+| PQ (load) | δ and V | 2 |
+
+```formula
+size $= (N - 1) + N_{PQ} = 2N_{PQ} + N_{PV}$
+```
+
+Here the names are a bit unusual: P is the **number** of generator buses, Q the number of load buses. They are not powers.
+
+### This question, step by step
+1. Load buses: $Q = N - P$. Each has 2 equations.
+2. Generator buses without the slack: $P - 1$. Each has 1.
+3. Together: $2(N - P) + (P - 1) = 2N - P - 1$.
+4. So the matrix is $(2N - P - 1)\times(2N - P - 1)$, option **(B)**.
+
+### Check
+A small example: 3 buses, one slack, one PV, one PQ. $N = 3$, $P = 2$: $6 - 2 - 1 = 3$. Direct: $1 + 2 = 3$ ✓. Such a test with small numbers also removes the other options: (A) gives 6, (C) gives 2, (D) gives 2.
 
 ### Why not the others
-- **(D)** forgets the angles at the generators. The great trap.
-- **(A)** counts all. **(C)** only angles.
+- **(D)** $2Q$ forgets the PV buses. This is the main trap.
+- **(C)** $N - 1$ counts only the angles.
+- **(A)** $2N$ gives each bus two equations, also the slack.
+
+"No limit violations" is said so that no PV bus turns into a PQ bus.
 
 ```remember
-**Test with a small one:** N = 3, P = 1: two PQ buses, 4 equations; 6 − 1 − 1 = 4 ✓.
+Letters in the options: test with a **tiny** network.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2026-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -37085,19 +37401,32 @@ susceptance of the line connecting bus 1 and 2 is
 ', '**Answer: (B) 2.**
 
 ### The idea
-Row sum = what hangs from that bus to earth. Each line gives **half** of its charging to each end.
+The rules for the bus admittance matrix:
+
+- **On the diagonal** $Y_{ii}$: the sum of all admittances that hang on bus i, lines and shunts.
+- **Beside it** $Y_{ij}$: the line between i and j, with a **minus** sign.
+
+If you add up a whole **row**, the lines cancel. What is left is the shunt to ground at this bus.
+
+In the π picture of a line half of its shunt susceptance sits at each end. So a row sum contains **half** of each line that ends there.
 
 ### This question, step by step
-1. All row sums: 2
-2. Each bus has two halves, all alike: one half = 1
-3. The whole line: 2. Option **(B)**.
+1. Row 1: $-13 + 10 + 5 = 2$. Row 2: $10 - 18 + 10 = 2$. Row 3: $5 + 10 - 13 = 2$.
+2. Call the halves $a$ (line 1-2), $b$ (line 1-3), $c$ (line 2-3). Then $a + b = 2$, $a + c = 2$, $b + c = 2$.
+3. All equal: $a = b = c = 1$.
+4. The whole line 1-2: $2\times1 = $ **2**, option **(B)**.
 
 ### Why not the others
-- **(C) 1** only one half. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 1** is only the half at one end. This is the main trap. The question asks for the susceptance of the **line**.
+- **(D) 0** would be right if the row sums were zero.
+- **(A) 4** doubles the row sum.
+
+Why is the sum positive? The lines are inductive, $-j$. The shunts are capacitive, $+j$. They make the diagonal a little smaller than the sum of the lines: 13 instead of 15.
+
+(No official key in our copy; solved by us.)
 
 ```remember
-**Row sum zero → nothing to earth.**
+Row sum = shunt at the bus = **halves** of the lines there.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2012-9', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -37108,19 +37437,32 @@ susceptance of the line connecting bus 1 and 2 is
 ', solution_md = '**Answer: (B) 2.**
 
 ### The idea
-Row sum = what hangs from that bus to earth. Each line gives **half** of its charging to each end.
+The rules for the bus admittance matrix:
+
+- **On the diagonal** $Y_{ii}$: the sum of all admittances that hang on bus i, lines and shunts.
+- **Beside it** $Y_{ij}$: the line between i and j, with a **minus** sign.
+
+If you add up a whole **row**, the lines cancel. What is left is the shunt to ground at this bus.
+
+In the π picture of a line half of its shunt susceptance sits at each end. So a row sum contains **half** of each line that ends there.
 
 ### This question, step by step
-1. All row sums: 2
-2. Each bus has two halves, all alike: one half = 1
-3. The whole line: 2. Option **(B)**.
+1. Row 1: $-13 + 10 + 5 = 2$. Row 2: $10 - 18 + 10 = 2$. Row 3: $5 + 10 - 13 = 2$.
+2. Call the halves $a$ (line 1-2), $b$ (line 1-3), $c$ (line 2-3). Then $a + b = 2$, $a + c = 2$, $b + c = 2$.
+3. All equal: $a = b = c = 1$.
+4. The whole line 1-2: $2\times1 = $ **2**, option **(B)**.
 
 ### Why not the others
-- **(C) 1** only one half. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 1** is only the half at one end. This is the main trap. The question asks for the susceptance of the **line**.
+- **(D) 0** would be right if the row sums were zero.
+- **(A) 4** doubles the row sum.
+
+Why is the sum positive? The lines are inductive, $-j$. The shunts are capacitive, $+j$. They make the diagonal a little smaller than the sum of the lines: 13 instead of 15.
+
+(No official key in our copy; solved by us.)
 
 ```remember
-**Row sum zero → nothing to earth.**
+Row sum = shunt at the bus = **halves** of the lines there.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2012-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -37153,17 +37495,32 @@ If the shunt capacitance of all transmission lines is 50% compensated, the imagi
 ', '**Answer: (B) −j8.5.**
 
 ### The idea
-Row sum of row 3: $-8+4+5 = +1$: the charging at bus 3. Half of it is taken away by reactors.
+The rules for the bus admittance matrix:
 
-### This question
-$-8-0.5 = -8.5$. Option **(B)**.
+- **On the diagonal** $Y_{ii}$: the sum of all admittances that hang on bus i, lines and shunts.
+- **Beside it** $Y_{ij}$: the line between i and j, with a **minus** sign.
+
+If you add up a whole **row**, the lines cancel. What is left is the shunt to ground at this bus.
+
+The shunts here are the capacitances of the lines. "50% compensated" means: reactors (coils) are placed at the buses that cancel half of the capacitance.
+
+### This question, step by step
+1. Row 3: $4 + 5 - 8 = +1$. So bus 3 has a capacitive shunt of $+j1$.
+2. Half of it is cancelled: the reactor brings $-j0.5$.
+3. New diagonal: $-j8 - j0.5 = $ **−j8.5**, option **(B)**.
+
+### Check
+Without any shunt the diagonal would be $-j(4 + 5) = -j9$. With the full capacitance it is $-j8$. With half of it: just between, $-j8.5$ ✓.
 
 ### Why not the others
-- **(C) −7.5** adds. The great trap: a reactor counts **negative**.
-- **(D)** all taken away. **(A)** no.
+- **(C) −j7.5** goes the wrong way, as if capacitance were added. This is the main trap.
+- **(D) −j9.0** is full compensation, 100%.
+- **(A) −j7.0** doubles the capacitance.
+
+Why are reactors used? At night, with little load, the capacitance of long lines raises the voltage (Ferranti effect). Coils to ground pull it down.
 
 ```remember
-**Capacitor +j, reactor −j in the Y matrix.**
+Diagonal **without** shunts = minus the sum of the row''s other elements. Shunt capacitors make it smaller.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2015-s2-27', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -37174,17 +37531,32 @@ If the shunt capacitance of all transmission lines is 50% compensated, the imagi
 ', solution_md = '**Answer: (B) −j8.5.**
 
 ### The idea
-Row sum of row 3: $-8+4+5 = +1$: the charging at bus 3. Half of it is taken away by reactors.
+The rules for the bus admittance matrix:
 
-### This question
-$-8-0.5 = -8.5$. Option **(B)**.
+- **On the diagonal** $Y_{ii}$: the sum of all admittances that hang on bus i, lines and shunts.
+- **Beside it** $Y_{ij}$: the line between i and j, with a **minus** sign.
+
+If you add up a whole **row**, the lines cancel. What is left is the shunt to ground at this bus.
+
+The shunts here are the capacitances of the lines. "50% compensated" means: reactors (coils) are placed at the buses that cancel half of the capacitance.
+
+### This question, step by step
+1. Row 3: $4 + 5 - 8 = +1$. So bus 3 has a capacitive shunt of $+j1$.
+2. Half of it is cancelled: the reactor brings $-j0.5$.
+3. New diagonal: $-j8 - j0.5 = $ **−j8.5**, option **(B)**.
+
+### Check
+Without any shunt the diagonal would be $-j(4 + 5) = -j9$. With the full capacitance it is $-j8$. With half of it: just between, $-j8.5$ ✓.
 
 ### Why not the others
-- **(C) −7.5** adds. The great trap: a reactor counts **negative**.
-- **(D)** all taken away. **(A)** no.
+- **(C) −j7.5** goes the wrong way, as if capacitance were added. This is the main trap.
+- **(D) −j9.0** is full compensation, 100%.
+- **(A) −j7.0** doubles the capacitance.
+
+Why are reactors used? At night, with little load, the capacitance of long lines raises the voltage (Ferranti effect). Coils to ground pull it down.
 
 ```remember
-**Capacitor +j, reactor −j in the Y matrix.**
+Diagonal **without** shunts = minus the sum of the row''s other elements. Shunt capacitors make it smaller.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -37217,19 +37589,31 @@ $Y_{22} = -j15$ pu and $Y_{33} = -j7$ pu. The per unit values of the line reacta
 ', '**Answer: (B) p = 0.2, q = 0.1, r = 0.5.**
 
 ### The idea
-On the diagonal stands the sum of all line admittances at that bus. Three buses, three equations.
+The rules for the bus admittance matrix:
+
+- **On the diagonal** $Y_{ii}$: the sum of all admittances that hang on bus i, lines and shunts.
+- **Beside it** $Y_{ij}$: the line between i and j, with a **minus** sign.
+
+If you add up a whole **row**, the lines cancel. What is left is the shunt to ground at this bus.
+
+There are no shunts here. So each diagonal element is simply the sum of the two lines that end at the bus. A line with the reactance $x$ has the admittance $\dfrac1x$ (as size).
 
 ### This question, step by step
-1. Sum of all three: 34, half: 17
-2. $\dfrac1p = 17-12 = 5$; $\dfrac1q = 10$; $\dfrac1r = 2$
-3. Turn over: 0.2, 0.1, 0.5. Option **(B)**.
+1. Bus 1 (lines q and r): $\dfrac1q + \dfrac1r = 12$.
+2. Bus 2 (q and p): $\dfrac1q + \dfrac1p = 15$.
+3. Bus 3 (p and r): $\dfrac1p + \dfrac1r = 7$.
+4. Add all: each line appears twice. $2\times\text{sum} = 34$, sum = 17.
+5. Subtract each line of equations from 17: $\dfrac1p = 17 - 12 = 5$, $\dfrac1r = 17 - 15 = 2$, $\dfrac1q = 17 - 7 = 10$.
+6. $p = 0.2$, $q = 0.1$, $r = 0.5$: option **(B)**.
 
 ### Why not the others
-- **(D)** the admittances. The great trap.
-- **(A)**, **(C)** negative.
+- **(D)** 5, 10, 2 are the admittances. This is the main trap. The question asks for the **reactances**.
+- **(A)** and **(C)** have a minus sign. The minus in $-j12$ comes from $\dfrac{1}{jx} = -\dfrac jx$. The reactance itself is positive.
+
+In the exam you can also test: (B) at bus 1: $10 + 2 = 12$ ✓.
 
 ```remember
-**Trick: total minus the bus where the line is NOT.**
+Three pair sums: add all, **halve**, then subtract.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2017-1-10', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -37240,19 +37624,31 @@ $Y_{22} = -j15$ pu and $Y_{33} = -j7$ pu. The per unit values of the line reacta
 ', solution_md = '**Answer: (B) p = 0.2, q = 0.1, r = 0.5.**
 
 ### The idea
-On the diagonal stands the sum of all line admittances at that bus. Three buses, three equations.
+The rules for the bus admittance matrix:
+
+- **On the diagonal** $Y_{ii}$: the sum of all admittances that hang on bus i, lines and shunts.
+- **Beside it** $Y_{ij}$: the line between i and j, with a **minus** sign.
+
+If you add up a whole **row**, the lines cancel. What is left is the shunt to ground at this bus.
+
+There are no shunts here. So each diagonal element is simply the sum of the two lines that end at the bus. A line with the reactance $x$ has the admittance $\dfrac1x$ (as size).
 
 ### This question, step by step
-1. Sum of all three: 34, half: 17
-2. $\dfrac1p = 17-12 = 5$; $\dfrac1q = 10$; $\dfrac1r = 2$
-3. Turn over: 0.2, 0.1, 0.5. Option **(B)**.
+1. Bus 1 (lines q and r): $\dfrac1q + \dfrac1r = 12$.
+2. Bus 2 (q and p): $\dfrac1q + \dfrac1p = 15$.
+3. Bus 3 (p and r): $\dfrac1p + \dfrac1r = 7$.
+4. Add all: each line appears twice. $2\times\text{sum} = 34$, sum = 17.
+5. Subtract each line of equations from 17: $\dfrac1p = 17 - 12 = 5$, $\dfrac1r = 17 - 15 = 2$, $\dfrac1q = 17 - 7 = 10$.
+6. $p = 0.2$, $q = 0.1$, $r = 0.5$: option **(B)**.
 
 ### Why not the others
-- **(D)** the admittances. The great trap.
-- **(A)**, **(C)** negative.
+- **(D)** 5, 10, 2 are the admittances. This is the main trap. The question asks for the **reactances**.
+- **(A)** and **(C)** have a minus sign. The minus in $-j12$ comes from $\dfrac{1}{jx} = -\dfrac jx$. The reactance itself is positive.
+
+In the exam you can also test: (B) at bus 1: $10 + 2 = 12$ ✓.
 
 ```remember
-**Trick: total minus the bus where the line is NOT.**
+Three pair sums: add all, **halve**, then subtract.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2017-1-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -37307,17 +37703,26 @@ impedance matrix, respectively, each of size 2 × 2. Which one of the following 
 ', '**Answer: (D) Both $Y_{bus}$ and $Z_{bus}$ are unsymmetric.**
 
 ### The idea
-A phase shifter turns by +30° in one direction and by −30° in the other. So 1→2 is not the same as 2→1.
+An ordinary transformer with a real ratio treats both directions alike. A **phase shifter** does not. From bus 1 to bus 2 it turns the angle forward, from 2 to 1 it turns it back. So the two directions are different, and the matrix cannot be symmetric.
 
-### This question
-$Y_{12} \neq Y_{21}$, and the inverse is then also unsymmetric. Option **(D)**.
+```formula
+$$Y_{12} = -\frac{y}{\alpha^*}\ \text{or}\ -\frac y\alpha,\qquad Y_{21} = \text{the other one}$$
+```
+
+(One comes from the voltage, with α. The other comes from the current, with $\alpha^*$, because the power must be equal on both sides.)
+
+### This question, step by step
+1. α has an imaginary part. So $\alpha \ne \alpha^*$.
+2. Therefore $Y_{12} \ne Y_{21}$: $Y_{bus}$ is **unsymmetric**.
+3. $Z_{bus}$ is the inverse of it. The inverse of a 2 × 2 matrix keeps the elements beside the diagonal in their places, only with a minus and divided by the same number. So they stay different: **unsymmetric**, too.
+4. Option **(D)**.
 
 ### Why not the others
-- **(A)** right for an ordinary tap changer (real α). The great trap.
-- **(B)**, **(C)** one alone: impossible.
+- **(A)** would be right for a real ratio, a normal tap changer. This is the main trap.
+- **(B)** and **(C)** are impossible in general: a matrix and its inverse are always both symmetric or both not.
 
 ```remember
-**Complex ratio → unsymmetric.** Matrix and inverse always go together.
+Only a **phase shifter** breaks the symmetry of the Y matrix.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2017-2-15', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -37329,17 +37734,26 @@ impedance matrix, respectively, each of size 2 × 2. Which one of the following 
 ', solution_md = '**Answer: (D) Both $Y_{bus}$ and $Z_{bus}$ are unsymmetric.**
 
 ### The idea
-A phase shifter turns by +30° in one direction and by −30° in the other. So 1→2 is not the same as 2→1.
+An ordinary transformer with a real ratio treats both directions alike. A **phase shifter** does not. From bus 1 to bus 2 it turns the angle forward, from 2 to 1 it turns it back. So the two directions are different, and the matrix cannot be symmetric.
 
-### This question
-$Y_{12} \neq Y_{21}$, and the inverse is then also unsymmetric. Option **(D)**.
+```formula
+$$Y_{12} = -\frac{y}{\alpha^*}\ \text{or}\ -\frac y\alpha,\qquad Y_{21} = \text{the other one}$$
+```
+
+(One comes from the voltage, with α. The other comes from the current, with $\alpha^*$, because the power must be equal on both sides.)
+
+### This question, step by step
+1. α has an imaginary part. So $\alpha \ne \alpha^*$.
+2. Therefore $Y_{12} \ne Y_{21}$: $Y_{bus}$ is **unsymmetric**.
+3. $Z_{bus}$ is the inverse of it. The inverse of a 2 × 2 matrix keeps the elements beside the diagonal in their places, only with a minus and divided by the same number. So they stay different: **unsymmetric**, too.
+4. Option **(D)**.
 
 ### Why not the others
-- **(A)** right for an ordinary tap changer (real α). The great trap.
-- **(B)**, **(C)** one alone: impossible.
+- **(A)** would be right for a real ratio, a normal tap changer. This is the main trap.
+- **(B)** and **(C)** are impossible in general: a matrix and its inverse are always both symmetric or both not.
 
 ```remember
-**Complex ratio → unsymmetric.** Matrix and inverse always go together.
+Only a **phase shifter** breaks the symmetry of the Y matrix.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2017-2-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -37401,16 +37815,29 @@ $J = \begin{bmatrix} H & S \\ M & R \end{bmatrix}$. The dimension of the sub-mat
 ', '**Answer: (A) $N_L \times (N - 1)$.**
 
 ### The idea
-Rows = equations, columns = unknowns. M connects ΔQ (rows) with Δδ (columns).
+The Jacobian matrix is a table: the **rows** are equations, the **columns** are unknowns. So find for the block M: which equations, which unknowns?
 
-### This question
-Q is given only at PQ buses: $N_L$ rows. The angle is unknown at all but the slack: $N-1$ columns. Option **(A)**.
+M stands below left: the rows of ΔQ, the columns of Δδ.
+
+### This question, step by step
+1. ΔQ equations exist only where Q is given: at the PQ buses. That makes $N_L$ rows.
+2. Δδ is unknown at all buses except the slack: $N - 1$ columns.
+3. So M has the size $N_L\times(N - 1)$: option **(A)**.
+
+| Block | Rows | Columns |
+|---|---|---|
+| H | ΔP: $N - 1$ | Δδ: $N - 1$ |
+| S | ΔP: $N - 1$ | ΔV: $N_L$ |
+| **M** | ΔQ: $N_L$ | Δδ: $N - 1$ |
+| R | ΔQ: $N_L$ | ΔV: $N_L$ |
 
 ### Why not the others
-**(C)** the width of the whole matrix. The great trap. **(B)**, **(D)** rows for P.
+- **(C)** $N_L\times(N - 1 + N_L)$ is the whole lower half, M and R together. This is the main trap.
+- **(D)** is the whole upper half.
+- **(B)** uses the number of PV buses, $N - 1 - N_L$. It belongs to no block.
 
 ```remember
-**ΔP: N − 1. ΔQ: N_L. Δδ: N − 1. ΔV: N_L.**
+Size = **rows (equations) × columns (unknowns)**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2021-9', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -37422,16 +37849,29 @@ $J = \begin{bmatrix} H & S \\ M & R \end{bmatrix}$. The dimension of the sub-mat
 ', solution_md = '**Answer: (A) $N_L \times (N - 1)$.**
 
 ### The idea
-Rows = equations, columns = unknowns. M connects ΔQ (rows) with Δδ (columns).
+The Jacobian matrix is a table: the **rows** are equations, the **columns** are unknowns. So find for the block M: which equations, which unknowns?
 
-### This question
-Q is given only at PQ buses: $N_L$ rows. The angle is unknown at all but the slack: $N-1$ columns. Option **(A)**.
+M stands below left: the rows of ΔQ, the columns of Δδ.
+
+### This question, step by step
+1. ΔQ equations exist only where Q is given: at the PQ buses. That makes $N_L$ rows.
+2. Δδ is unknown at all buses except the slack: $N - 1$ columns.
+3. So M has the size $N_L\times(N - 1)$: option **(A)**.
+
+| Block | Rows | Columns |
+|---|---|---|
+| H | ΔP: $N - 1$ | Δδ: $N - 1$ |
+| S | ΔP: $N - 1$ | ΔV: $N_L$ |
+| **M** | ΔQ: $N_L$ | Δδ: $N - 1$ |
+| R | ΔQ: $N_L$ | ΔV: $N_L$ |
 
 ### Why not the others
-**(C)** the width of the whole matrix. The great trap. **(B)**, **(D)** rows for P.
+- **(C)** $N_L\times(N - 1 + N_L)$ is the whole lower half, M and R together. This is the main trap.
+- **(D)** is the whole upper half.
+- **(B)** uses the number of PV buses, $N - 1 - N_L$. It belongs to no block.
 
 ```remember
-**ΔP: N − 1. ΔQ: N_L. Δδ: N − 1. ΔV: N_L.**
+Size = **rows (equations) × columns (unknowns)**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2021-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -38414,16 +38854,25 @@ maximum and minimum generation limits are also indicated. The optimum generation
 ', '**Answer: (C) Generator A: 450 MW, Generator B: 250 MW.**
 
 ### The idea
-Equal incremental cost holds only as long as both machines are **within** their limits. First compare the ends.
+Two shops sell the same thing. You buy where the **next** piece is cheaper, until that shop is empty. For generators the price of the next megawatt-hour is the **incremental cost**. Normally both are loaded until their incremental costs are equal. But the limits come first.
 
-### This question
-A at full load costs 600, B at its least already 650. So A runs full: 450. B gives the rest: 250. Option **(C)**.
+### This question, step by step
+1. A: from 450 (at 200 MW) to 600 (at 450 MW, its maximum).
+2. B: from 650 (at 150 MW, its minimum) upwards.
+3. So A is always cheaper, even at full load: 600 is below 650.
+4. A runs at its maximum: **450 MW**.
+5. B gives the rest: $700 - 450 = $ **250 MW**. Within its limits of 150 to 400 ✓.
+6. Option **(C)**.
 
 ### Why not the others
-**(B)**, **(A)**, **(D)** leave cheap power of A unused. The trap: searching for equal costs: the lines never meet.
+- Forcing equal incremental costs gives $450 + 0.6(P_A - 200) = 650 + 0.6(P_B - 150)$, so $P_A \approx 542$ MW. That is above the maximum. This is the main trap: one forgets the limits.
+- **(B)** equal sharing has no reason.
+- **(A)** and **(D)** leave cheap power of A unused.
+
+Equal costs are only right for machines that are **free**, between their limits. A machine at its maximum may be cheaper than the others. We would like more of it, but there is no more.
 
 ```remember
-**The cheap one full, the dear one the rest.**
+First compare the **end points** of the cost lines. A cheap machine at its limit: fix it there, the rest shares.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-4', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -38434,16 +38883,25 @@ maximum and minimum generation limits are also indicated. The optimum generation
 ', solution_md = '**Answer: (C) Generator A: 450 MW, Generator B: 250 MW.**
 
 ### The idea
-Equal incremental cost holds only as long as both machines are **within** their limits. First compare the ends.
+Two shops sell the same thing. You buy where the **next** piece is cheaper, until that shop is empty. For generators the price of the next megawatt-hour is the **incremental cost**. Normally both are loaded until their incremental costs are equal. But the limits come first.
 
-### This question
-A at full load costs 600, B at its least already 650. So A runs full: 450. B gives the rest: 250. Option **(C)**.
+### This question, step by step
+1. A: from 450 (at 200 MW) to 600 (at 450 MW, its maximum).
+2. B: from 650 (at 150 MW, its minimum) upwards.
+3. So A is always cheaper, even at full load: 600 is below 650.
+4. A runs at its maximum: **450 MW**.
+5. B gives the rest: $700 - 450 = $ **250 MW**. Within its limits of 150 to 400 ✓.
+6. Option **(C)**.
 
 ### Why not the others
-**(B)**, **(A)**, **(D)** leave cheap power of A unused. The trap: searching for equal costs: the lines never meet.
+- Forcing equal incremental costs gives $450 + 0.6(P_A - 200) = 650 + 0.6(P_B - 150)$, so $P_A \approx 542$ MW. That is above the maximum. This is the main trap: one forgets the limits.
+- **(B)** equal sharing has no reason.
+- **(A)** and **(D)** leave cheap power of A unused.
+
+Equal costs are only right for machines that are **free**, between their limits. A machine at its maximum may be cheaper than the others. We would like more of it, but there is no more.
 
 ```remember
-**The cheap one full, the dear one the rest.**
+First compare the **end points** of the cost lines. A cheap machine at its limit: fix it there, the rest shares.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -38602,17 +39060,31 @@ and the total cost of generation, F (= F1 + F2) in Rs/hour will be as follows
 ', '**Answer: (A) $P_{G1}$ will decrease and F will increase.**
 
 ### The idea
-One shop gets dearer: you buy less there, and altogether you still pay more.
+You buy where the **next** piece is cheapest. For a generator the price of the next megawatt-hour is the **incremental cost**, the slope of its cost curve. If one unit is cheaper for the next MW, shift a little load to it. Go on until both slopes are equal. Then nothing more can be saved.
 
-### This question
-$a$ up: unit 1 dearer: gets less load. The best total can only rise. Option **(A)**.
+```formula
+$$\frac{dC_1}{dP_1} = \frac{dC_2}{dP_2} = \lambda$$
+```
+
+A unit at its limit stays there, and the others share the rest.
+
+Now $a$ becomes larger: each MW of unit 1 is more expensive than before. What does a clever buyer do? He buys less there. But the total bill still grows, because he cannot avoid unit 1 altogether.
+
+### This question, step by step
+1. Before: unit 2 has the slope $0.4\times115 + 30 = 76$. So unit 1 has 76, too.
+2. With the larger $a$, unit 1 at 175 MW has a slope above 76. It is now the dearer one.
+3. So load moves to unit 2: $P_{G1}$ **decreases**.
+4. The cost: for each output the curve of unit 1 lies higher than before. So the cheapest total is higher, too: F **increases**.
+5. Option **(A)**.
 
 ### Why not the others
-- **(D)** less from the dear one, so cheaper? The great trap: the other one costs more too.
-- **(B)**, **(C)** no.
+- **(D)** "both decrease" is the main trap: less load on the dear unit, so the cost falls? No. The shift only makes the **rise** smaller.
+- **(B)** and **(C)** put more load on the unit that has become dearer.
+
+With numbers: $a = \dfrac{36}{35} = 1.03$. Ten percent more gives about $P_{G1} = 166$ MW.
 
 ```remember
-**No calculation needed.** A higher cost curve never gives a lower minimum.
+Something becomes dearer: use **less** of it, but still pay **more**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2023-21', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -38625,17 +39097,31 @@ and the total cost of generation, F (= F1 + F2) in Rs/hour will be as follows
 ', solution_md = '**Answer: (A) $P_{G1}$ will decrease and F will increase.**
 
 ### The idea
-One shop gets dearer: you buy less there, and altogether you still pay more.
+You buy where the **next** piece is cheapest. For a generator the price of the next megawatt-hour is the **incremental cost**, the slope of its cost curve. If one unit is cheaper for the next MW, shift a little load to it. Go on until both slopes are equal. Then nothing more can be saved.
 
-### This question
-$a$ up: unit 1 dearer: gets less load. The best total can only rise. Option **(A)**.
+```formula
+$$\frac{dC_1}{dP_1} = \frac{dC_2}{dP_2} = \lambda$$
+```
+
+A unit at its limit stays there, and the others share the rest.
+
+Now $a$ becomes larger: each MW of unit 1 is more expensive than before. What does a clever buyer do? He buys less there. But the total bill still grows, because he cannot avoid unit 1 altogether.
+
+### This question, step by step
+1. Before: unit 2 has the slope $0.4\times115 + 30 = 76$. So unit 1 has 76, too.
+2. With the larger $a$, unit 1 at 175 MW has a slope above 76. It is now the dearer one.
+3. So load moves to unit 2: $P_{G1}$ **decreases**.
+4. The cost: for each output the curve of unit 1 lies higher than before. So the cheapest total is higher, too: F **increases**.
+5. Option **(A)**.
 
 ### Why not the others
-- **(D)** less from the dear one, so cheaper? The great trap: the other one costs more too.
-- **(B)**, **(C)** no.
+- **(D)** "both decrease" is the main trap: less load on the dear unit, so the cost falls? No. The shift only makes the **rise** smaller.
+- **(B)** and **(C)** put more load on the unit that has become dearer.
+
+With numbers: $a = \dfrac{36}{35} = 1.03$. Ten percent more gives about $P_{G1} = 166$ MW.
 
 ```remember
-**No calculation needed.** A higher cost curve never gives a lower minimum.
+Something becomes dearer: use **less** of it, but still pay **more**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -38669,18 +39155,31 @@ off to the nearest integer).
 ', '**Answer: (A) 35.**
 
 ### The idea
-At the common price each machine runs where its own line reaches that price. One that starts above it stays off.
+You buy where the **next** piece is cheapest. For a generator the price of the next megawatt-hour is the **incremental cost**, the slope of its cost curve. If one unit is cheaper for the next MW, shift a little load to it. Go on until both slopes are equal. Then nothing more can be saved.
+
+```formula
+$$\frac{dC_1}{dP_1} = \frac{dC_2}{dP_2} = \lambda$$
+```
+
+A unit at its limit stays there, and the others share the rest.
+
+Here the common price is given: 7400. Each unit runs at the point where its own line reaches 7400. But a unit whose cheapest MW already costs more is not used at all.
 
 ### This question, step by step
-1. A starts at 8000 > 7400: 0
-2. B: $6000+40P = 7400$: 35 MW. Option **(A)**.
+1. Gen A begins at 8000. That is more than 7400. So $P_A = $ **0**.
+2. Gen B begins at 6000 and rises to 10 000 at 100 MW: 40 for each MW.
+3. $6000 + 40P_B = 7400$, so $P_B = \dfrac{1400}{40} = 35$ MW.
+4. Together $0 + 35 = $ **35 MW**, option **(A)**.
 
 ### Why not the others
-- 5 (A at −30) would be the great trap.
-- **(B)** double. **(C)**, **(D)** no.
+- If the line of Gen A is drawn on below zero: slope 20, $\dfrac{7400 - 8000}{20} = -30$ MW. The sum would then be 5 MW. This is the main trap, a unit cannot give a negative power.
+- **(B) 70** takes twice the value, as if both gave 35.
+- **(C) 50** and **(D) 17** have no clear base; 17 is about half of 35.
+
+Between 6000 and 8000 only Gen B works. Only above 8000 do both share the load. So the total curve of the plant has a bend at 8000.
 
 ```remember
-**Output never below zero.**
+Starting price above λ: this unit gives **zero**.
 ```
 ', 'READY', 'NAT', 35, 35, 2, 'UNVERIFIED', 'gate-2024-34', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -38692,18 +39191,31 @@ off to the nearest integer).
 ', solution_md = '**Answer: (A) 35.**
 
 ### The idea
-At the common price each machine runs where its own line reaches that price. One that starts above it stays off.
+You buy where the **next** piece is cheapest. For a generator the price of the next megawatt-hour is the **incremental cost**, the slope of its cost curve. If one unit is cheaper for the next MW, shift a little load to it. Go on until both slopes are equal. Then nothing more can be saved.
+
+```formula
+$$\frac{dC_1}{dP_1} = \frac{dC_2}{dP_2} = \lambda$$
+```
+
+A unit at its limit stays there, and the others share the rest.
+
+Here the common price is given: 7400. Each unit runs at the point where its own line reaches 7400. But a unit whose cheapest MW already costs more is not used at all.
 
 ### This question, step by step
-1. A starts at 8000 > 7400: 0
-2. B: $6000+40P = 7400$: 35 MW. Option **(A)**.
+1. Gen A begins at 8000. That is more than 7400. So $P_A = $ **0**.
+2. Gen B begins at 6000 and rises to 10 000 at 100 MW: 40 for each MW.
+3. $6000 + 40P_B = 7400$, so $P_B = \dfrac{1400}{40} = 35$ MW.
+4. Together $0 + 35 = $ **35 MW**, option **(A)**.
 
 ### Why not the others
-- 5 (A at −30) would be the great trap.
-- **(B)** double. **(C)**, **(D)** no.
+- If the line of Gen A is drawn on below zero: slope 20, $\dfrac{7400 - 8000}{20} = -30$ MW. The sum would then be 5 MW. This is the main trap, a unit cannot give a negative power.
+- **(B) 70** takes twice the value, as if both gave 35.
+- **(C) 50** and **(D) 17** have no clear base; 17 is about half of 35.
+
+Between 6000 and 8000 only Gen B works. Only above 8000 do both share the load. So the total curve of the plant has a bend at 8000.
 
 ```remember
-**Output never below zero.**
+Starting price above λ: this unit gives **zero**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 35, nat_max = 35, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;

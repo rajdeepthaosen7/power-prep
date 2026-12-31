@@ -23025,17 +23025,28 @@ Steady-state error asks: *what is the input at $t\to\infty$?* **Any pulse that e
 ', '**Answer: (A) 0.**
 
 ### The idea
-Error = wanted − got. In the end one gets $T(0)$. Here $\dfrac44 = 1$: just what was wanted.
+For **unity feedback** the error is simply input minus output. After a long time the output is $T(0)$ times the step. So
 
-### This question
-$1-1 = 0$. Option **(A)**.
+```formula
+$$e_{ss} = 1 - T(0)$$
+```
+
+Be careful: here $T$ is the **closed** loop. The formula $\dfrac{1}{1 + K_p}$ needs the **open** loop $G$.
+
+### This question, step by step
+1. $T(0) = \dfrac44 = 1$.
+2. $e_{ss} = 1 - 1 = $ **0**, option **(A)**.
+
+### Check
+Find the open loop: $G = \dfrac{T}{1 - T} = \dfrac{4}{s^2 + 0.4s} = \dfrac{4}{s(s + 0.4)}$. It has an integrator, so $K_p = \infty$ and the error is 0 ✓.
 
 ### Why not the others
-- **(B) 0.1** is the damping ratio. The great trap.
-- **(C)**, **(D)** no.
+- **(C) 0.5** puts the closed loop into the formula for the open one: $\dfrac{1}{1 + 1}$. This is the main trap.
+- **(B) 0.1** is the damping ratio: $2\zeta\times2 = 0.4$. It tells how long the output swings, not where it stops.
+- **(D) 1** would mean that the output does not move at all.
 
 ```remember
-**Unity feedback: error to a step = 1 − T(0).** Open loop: $\dfrac{4}{s(s+0.4)}$: an integrator, type 1 ✓.
+Closed loop given: $1 - T(0)$. Open loop given: $1/(1 + K_p)$.
 ```
 ', 'READY', 'NAT', 0, 0, 1, 'UNVERIFIED', 'gate-2014-s2-17', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23043,17 +23054,28 @@ $1-1 = 0$. Option **(A)**.
 ', solution_md = '**Answer: (A) 0.**
 
 ### The idea
-Error = wanted − got. In the end one gets $T(0)$. Here $\dfrac44 = 1$: just what was wanted.
+For **unity feedback** the error is simply input minus output. After a long time the output is $T(0)$ times the step. So
 
-### This question
-$1-1 = 0$. Option **(A)**.
+```formula
+$$e_{ss} = 1 - T(0)$$
+```
+
+Be careful: here $T$ is the **closed** loop. The formula $\dfrac{1}{1 + K_p}$ needs the **open** loop $G$.
+
+### This question, step by step
+1. $T(0) = \dfrac44 = 1$.
+2. $e_{ss} = 1 - 1 = $ **0**, option **(A)**.
+
+### Check
+Find the open loop: $G = \dfrac{T}{1 - T} = \dfrac{4}{s^2 + 0.4s} = \dfrac{4}{s(s + 0.4)}$. It has an integrator, so $K_p = \infty$ and the error is 0 ✓.
 
 ### Why not the others
-- **(B) 0.1** is the damping ratio. The great trap.
-- **(C)**, **(D)** no.
+- **(C) 0.5** puts the closed loop into the formula for the open one: $\dfrac{1}{1 + 1}$. This is the main trap.
+- **(B) 0.1** is the damping ratio: $2\zeta\times2 = 0.4$. It tells how long the output swings, not where it stops.
+- **(D) 1** would mean that the output does not move at all.
 
 ```remember
-**Unity feedback: error to a step = 1 − T(0).** Open loop: $\dfrac{4}{s(s+0.4)}$: an integrator, type 1 ✓.
+Closed loop given: $1 - T(0)$. Open loop given: $1/(1 + K_p)$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s2-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
