@@ -19,6 +19,9 @@ public record PaperRef(String key, String sourceCode, String qPrefix, String exa
     /** General Aptitude questions that a paper numbers on their own ("GA1".."GA10") come after its technical ones. */
     private static final int APTITUDE_OFFSET = 100;
 
+    /** The two parts of a GATE paper, named as on the exam's screen. */
+    public static final String APTITUDE = "General Aptitude", TECHNICAL = "Electrical Engineering";
+
     /** The paper a question belongs to: its source plus the set in its question number, if any. */
     public static PaperRef of(String sourceCode, String qNo) {
         Matcher q = SET_Q.matcher(qNo == null ? "" : qNo);
@@ -40,6 +43,16 @@ public record PaperRef(String key, String sourceCode, String qPrefix, String exa
     public String title() {
         String exam = "GATE".equals(this.exam) ? "GATE EE" : "ESE".equals(this.exam) ? "UPSC ESE (Electrical)" : this.exam;
         return exam + " " + year + (set == null ? "" : ", Set " + set);
+    }
+
+    /**
+     * A General Aptitude question of a GATE paper, by its number: "GA3" where the paper numbers them on their own, the last ten
+     * (56 to 65) from 2010 to 2013 and in 2017, else the first ten. GATE EE had no aptitude part before 2010.
+     */
+    public boolean isAptitude(String qNo) {
+        if (!"GATE".equals(exam) || year < 2010) return false;
+        return number(qNo).map(n -> n > APTITUDE_OFFSET || (year <= 2013 || year == 2017 ? n > 55 : (year == 2015 || year >= 2022) && n <= 10))
+            .orElse(false);
     }
 
     /**

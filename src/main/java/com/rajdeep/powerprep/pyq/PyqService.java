@@ -135,8 +135,9 @@ public class PyqService {
         }
         List<PyqRepository.Picked> picked = uniqueInOrder(pyq.pick(sel, paper));
         if (picked.isEmpty()) throw new NotFoundException("no questions are written for this selection yet");
-        String code = "pyq:" + userId + ":" + sel.key() + ":" + hash(picked);
-        int testId = pyq.testIdByCode(code).orElseGet(() -> pyq.createSetTest(code, title, description, userId, picked));
+        List<PyqRepository.Placed> questions = placed(paper, picked);
+        String code = "pyq:" + userId + ":" + sel.key() + ":" + hash(questions);
+        int testId = pyq.testIdByCode(code).orElseGet(() -> pyq.createSetTest(code, title, description, userId, questions));
         return tests.start(userId, testId, mode, style);
     }
 
@@ -154,8 +155,17 @@ public class PyqService {
         return rows.stream().sorted(PAPER_ORDER).filter(p -> seen.add(p.questionId())).toList();
     }
 
-    private static String hash(List<PyqRepository.Picked> picked) {
-        String ids = picked.stream().map(p -> String.valueOf(p.questionId())).collect(Collectors.joining(","));
+    /** A whole GATE paper has its two parts, with General Aptitude first as on the exam's screen. Every other set has no parts. */
+    static List<PyqRepository.Placed> placed(PaperRef paper, List<PyqRepository.Picked> picked) {
+        boolean parts = paper != null && picked.stream().anyMatch(p -> paper.isAptitude(p.qNo()));
+        if (!parts) return picked.stream().map(p -> new PyqRepository.Placed(p, null)).toList();
+        return picked.stream().map(p -> new PyqRepository.Placed(p, paper.isAptitude(p.qNo()) ? PaperRef.APTITUDE : PaperRef.TECHNICAL))
+            .sorted(Comparator.comparing((PyqRepository.Placed p) -> !PaperRef.APTITUDE.equals(p.section()))).toList();
+    }
+
+    private static String hash(List<PyqRepository.Placed> questions) {
+        String ids = questions.stream().map(p -> p.question().questionId() + (p.section() == null ? "" : p.section().substring(0, 1)))
+            .collect(Collectors.joining(","));
         try {
             byte[] d = MessageDigest.getInstance("SHA-256").digest(ids.getBytes(StandardCharsets.UTF_8));
             return HexFormat.of().formatHex(d, 0, 6);

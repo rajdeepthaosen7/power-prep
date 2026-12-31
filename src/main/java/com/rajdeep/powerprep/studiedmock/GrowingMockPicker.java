@@ -1,5 +1,6 @@
 package com.rajdeep.powerprep.studiedmock;
 
+import com.rajdeep.powerprep.pyq.PaperRef;
 import com.rajdeep.powerprep.studiedmock.GrowingMock.Candidate;
 import com.rajdeep.powerprep.studiedmock.GrowingMock.Marked;
 import com.rajdeep.powerprep.studiedmock.GrowingMock.Section;
@@ -35,7 +36,7 @@ import java.util.stream.Collectors;
  * <p>Linked questions (one figure or data for both) are taken together, in their order, or not at all.
  */
 final class GrowingMockPicker {
-    static final String APTITUDE = "General Aptitude", TECHNICAL = "Electrical Engineering";
+    static final String APTITUDE = PaperRef.APTITUDE, TECHNICAL = PaperRef.TECHNICAL;
     private static final String GS = "general-studies";
     /** {@link GrowingMock#QUICK_READ} counts as one small chapter: about 2 questions for all of it. */
     private static final String QUICK = "quick read";

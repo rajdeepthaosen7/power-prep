@@ -124,16 +124,17 @@ class JdbcPyqRepository implements PyqRepository {
     }
 
     @Override
-    public int createSetTest(String code, String title, String description, long ownerId, List<Picked> questions) {
+    public int createSetTest(String code, String title, String description, long ownerId, List<Placed> questions) {
         int id = jdbc.sql("""
                 INSERT INTO test(code, title, kind, status, marks_correct, marks_wrong, description, owner_user_id)
                 VALUES (:code, :title, 'PYQ_SET', 'PUBLISHED', 1, 0.25, :description, :owner) RETURNING id""")
             .param("code", code).param("title", title).param("description", description).param("owner", ownerId)
             .query(Integer.class).single();
         int position = 1;
-        for (Picked p : questions) {
-            jdbc.sql("INSERT INTO test_question(test_id, position, question_id, marks) VALUES (:tid, :pos, :qid, :marks)")
-                .param("tid", id).param("pos", position++).param("qid", p.questionId()).param("marks", p.marks()).update();
+        for (Placed p : questions) {
+            jdbc.sql("INSERT INTO test_question(test_id, position, question_id, section, marks) VALUES (:tid, :pos, :qid, :section, :marks)")
+                .param("tid", id).param("pos", position++).param("qid", p.question().questionId()).param("section", p.section())
+                .param("marks", p.question().marks()).update();
         }
         return id;
     }
