@@ -1,5 +1,17 @@
 The **determinant** of a square matrix is one number worked out from its elements. It tells at once whether the matrix has an inverse, whether a set of equations has a unique answer, and (later) what the product of the eigenvalues is. It is written $|A|$ or $\det A$.
 
+## What the determinant means
+
+A matrix moves the unit square to a parallelogram whose sides are its two columns. **The determinant is the area of that parallelogram**, with a sign. If it is 6, every shape becomes 6 times as large. If it is 0, the square has been squashed flat into a line. If it is negative, the shape has also been turned over, like a glove turned inside out.
+
+![The columns (a, c) and (b, d) span a parallelogram; its area is ad − bc](fig:la-area)
+
+**Where does $ad - bc$ come from?** Put the parallelogram with sides $(a, c)$ and $(b, d)$ into the big rectangle of width $a + b$ and height $c + d$. The rectangle has area $(a + b)(c + d) = ac + ad + bc + bd$. Around the parallelogram there is waste: two triangles of area $\tfrac12ac$ each, two of $\tfrac12bd$ each, and two small rectangles $bc$ each. Take them away:
+
+$$ac + ad + bc + bd - ac - bd - 2bc = ad - bc$$
+
+In three dimensions it is the volume of the slanted box. This one picture explains nearly every property below.
+
 ## Determinant of a 2 × 2 and a 3 × 3 matrix
 
 ```formula
@@ -43,6 +55,17 @@ $-4 + 1 - 12 = -15$
 - Skew-symmetric matrix of **odd** order: $|A| = 0$.
 ```
 
+### Why these are true
+
+- **$|AB| = |A||B|$:** first areas grow $|B|$ times, then $|A|$ times.
+- **$|A^{-1}| = 1/|A|$:** going back must undo the growth.
+- **$|kA| = k^n|A|$:** every one of the $n$ sides grows $k$ times. A square with twice the side has 4 times the area, a cube 8 times the volume.
+- **Equal or proportional rows give 0:** two sides lie on one line, so the shape is flat.
+- **Adding a multiple of one row to another changes nothing:** this pushes a parallelogram over sideways, like a pack of cards. Base and height stay, so the area stays.
+- **Swapping two rows changes the sign:** the shape is turned over.
+- **Triangular: product of the diagonal.** With pushes like these you can clear everything off the diagonal without changing the area. A plain box is left, with the diagonal numbers as sides.
+- **Skew-symmetric of odd order: 0.** $|A| = |A^T| = |-A| = (-1)^n|A|$. For odd $n$ this says $|A| = -|A|$.
+
 ```example Worked example 2: a triangular determinant (GATE 2002 style)
 Find $\begin{vmatrix} 1 & 0 & 0 & 0 \\ 100 & 1 & 0 & 0 \\ 100 & 200 & 1 & 0 \\ 100 & 200 & 300 & 1 \end{vmatrix}$.
 :::given a lower triangular $4 \times 4$ matrix
@@ -81,6 +104,16 @@ $12 = 3x$, $x = 4$
 - Diagonal matrix: invert each diagonal element.
 - $A\,\text{adj}A = |A|I$, $\quad |\text{adj}A| = |A|^{n-1}$.
 ```
+
+### Where the formula comes from
+
+The inverse undoes the matrix. If $|A| = 0$, the square was squashed onto a line. Many points landed on the same spot, and nobody can say where each came from. **So a flat matrix cannot be undone.** That is the whole reason behind "$|A| \ne 0$".
+
+For $2\times2$, just solve the two equations $ax + by = p$ and $cx + dy = q$. Multiply the first by $d$, the second by $b$, and subtract: $(ad - bc)x = dp - bq$. In the same way $(ad - bc)y = -cp + aq$. Read off the numbers in front of $p$ and $q$:
+
+$$\begin{bmatrix} x \\ y \end{bmatrix} = \frac{1}{ad - bc}\begin{bmatrix} d & -b \\ -c & a \end{bmatrix}\begin{bmatrix} p \\ q \end{bmatrix}$$
+
+For larger sizes: a row times **its own** cofactors gives $|A|$ (that is how you expand). A row times the cofactors of **another** row is the expansion of a matrix with two equal rows, so it gives 0. Therefore $A\cdot\text{adj}A = |A|I$, and dividing by $|A|$ gives the inverse. Take determinants on both sides: $|A||\text{adj}A| = |A|^n$, so $|\text{adj}A| = |A|^{n-1}$.
 
 ```example Worked example 4: inverse of a 2 × 2 matrix
 Find the inverse of $A = \begin{bmatrix} 4 & 7 \\ 2 & 6 \end{bmatrix}$.

@@ -1,89 +1,202 @@
+## Why a map, when we have algebra?
+
+The laws of the last lesson work, but they need luck. Which two terms should you pair? Did you miss a consensus? Are you really at the end? In 1953 Maurice Karnaugh gave a better way: **draw the truth table so that terms that can be joined lie side by side**. Then the eye does the work that algebra left to luck.
+
+What lets two terms join? They must differ in **one letter only**: $AB\bar C + ABC = AB(\bar C + C) = AB$. That letter falls out. So all we need is a drawing in which **neighbours differ in one letter only**.
+
 ## The Karnaugh map
 
-A **Karnaugh map** (K-map) is the truth table drawn as a grid so that **neighbouring cells differ in one variable only**. The rows and columns are therefore labelled in **Gray-code order**: 00, 01, **11**, 10. Cells on opposite edges are also neighbours (the map wraps round like a cylinder), and so are the four corners.
+### How it is drawn
 
-```definition
-- 2 variables: 2 × 2 cells; 3 variables: 2 × 4; 4 variables: 4 × 4.
-- Put 1 in each cell where the function is 1 (from the minterm list), 0 elsewhere, and X for a **don't care** (an input that never occurs or whose output does not matter).
-- A **group** (implicant) is a rectangle of $1, 2, 4, 8, \dots$ adjacent cells, all 1 (or X).
-- A **prime implicant** is a group that cannot be made any bigger. An **essential** prime implicant covers some 1 that no other prime implicant covers.
-```
+Take four letters $A, B, C, D$, so 16 rows. Draw a square of 4 × 4 boxes, with $AB$ down the side and $CD$ along the top. In plain counting order the columns would be 00, 01, 10, 11. But from 01 to 10 **two** bits change, so these neighbours could not be joined. Use the Gray order instead:
 
-```formula
-Reading a group: keep the variables that stay **the same** over the whole group (a variable that is 0 appears with a bar); drop those that change.
-- A group of $2^k$ cells in an $n$-variable map gives a term with $n - k$ literals.
-- **SOP**: group the 1s. **POS**: group the 0s; each group gives a sum term, written with the variables **complemented** compared to SOP (a variable that is 1 over the group appears with a bar).
-- Don't cares are used only when they make a group bigger.
-```
+$$00,\quad 01,\quad \mathbf{11},\quad 10$$
 
-```remember
-Rules for the simplest answer:
-1. Make the groups as **large** as possible.
-2. Use as **few** groups as possible.
-3. Every 1 must be in at least one group; groups may overlap.
-4. Start with the 1s that can be grouped in only one way (they give the essential prime implicants).
-```
+Now one bit changes at each step. And from the last (10) back to the first (00) only one bit changes too. So the left and right edges are neighbours, and so are top and bottom. **Think of the map as printed on a ball: it has no edges.** Even its four corners touch.
 
-```example Worked example 1: a 3-variable map
-Minimise $f(X, Y, Z) = \sum m(2, 3, 4, 5)$ and list its prime implicants.
-:::given $\given{\sum m(2, 3, 4, 5)}$, $X$ the MSB
-:::find prime implicants
-:::idea Neighbours differ in one letter only, and that letter falls out.
-:::step Minterms in binary.
-$2 = 010,\ 3 = 011,\ 4 = 100,\ 5 = 101$
-:::step Pair 2 and 3: X = 0, Y = 1 stay fixed, Z changes.
-$\bar XY$
-:::step Pair 4 and 5: X = 1, Y = 0 stay fixed, Z changes.
-$X\bar Y$
-:::step No bigger group is possible (2, 3 and 4, 5 are not neighbours of each other).
-two prime implicants
-:::answer $\ans{f = \bar XY + X\bar Y}$
-:::remember **Pair: 1 letter gone, four: 2, eight: 3.**
-```
+![The 4-variable map with its row numbers; the order 00, 01, 11, 10 makes neighbours differ in one bit, also across the edges](fig:ad1-kmap-numbers)
 
-```example Worked example 2: with a don't care
-$F(A, B, C) = m_0 + m_2 + m_3 + m_5 + m_7$ with a don't care at $m_1$. Simplify.
-:::given ones at 0, 2, 3, 5, 7; X at 1
-:::find simplest SOP
-:::idea A don't care is a joker: use it as 1 where it makes a group larger.
-:::step Rows with A = 0 are 0, 1, 2, 3: all 1 or X.
-group of 4: $\bar A$
-:::step Rows with C = 1 are 1, 3, 5, 7: all 1 or X.
-group of 4: $C$
-:::step Every 1 is covered.
-$\bar A + C$
-:::answer $\ans{F = \bar A + C}$
-Without the don't care, $m_1$ could not be used and the groups would be smaller.
-:::remember **Take jokers only when they help.**
-```
+Learn the box numbers. In each row of the map they run 0, 1, 3, 2 (not 0, 1, 2, 3), and the third and fourth map rows start with 12 and 8.
 
-```example Worked example 3: a POS from the zeros
-Find the minimal POS of $F(A, B, C, D) = \sum m(0, 1, 3, 7, 11)$.
-:::given ones at 0, 1, 3, 7, 11
-:::find minimal POS
-:::idea For POS group the zeros, and write each letter the other way round.
-:::step Zeros.
-$2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 15$
-:::step Group of zeros 4, 5, 12, 13 ($B = 1$, $C = 0$).
-$(\bar B + C)$
-:::step Group 8, 9, 12, 13 ($A = 1$, $C = 0$).
-$(\bar A + C)$
-:::step Group 12, 13, 14, 15 ($A = 1$, $B = 1$).
-$(\bar A + \bar B)$
-:::step Group 2, 6, 10, 14 ($C = 1$, $D = 0$).
-$(\bar C + D)$
-:::answer $\ans{F = (\bar B + C)(\bar A + C)(\bar A + \bar B)(\bar C + D)}$
-Check: $m_7 = 0111$: $(\bar 1 + 1)(1 + 1)(1 + 0)(0 + 1) = 1$. ✓
-:::remember **Zero group B = 1, C = 0 → (B̄ + C).**
-```
+### How a group is read
+
+Circle two neighbours with 1: one letter falls out. Circle four in a square or a row: two letters fall out. Eight: three letters. Why only 1, 2, 4, 8 and never 3 or 6? Because each letter that falls out must appear both ways, with all combinations. $k$ letters give $2^k$ boxes.
+
+To read a group, ask for each letter: is it the **same** in the whole group? If it is always 1, write it. If it is always 0, write it with a bar. If it changes, leave it out.
 
 ![A 4-variable K-map: one square group and one corner group give F = BD + B'D'](fig:ad1-kmap)
 
+In this picture the square has $B = 1$ and $D = 1$ all over, while $A$ and $C$ change: $BD$. The four corners have $B = 0$ and $D = 0$: $\bar B\bar D$.
+
+### Prime and essential
+
+- An **implicant** is any legal group of ones.
+- A **prime implicant** is a group that cannot grow any more.
+- An **essential** prime implicant holds at least one 1 that no other prime implicant can reach. You **must** take it.
+
+![Prime implicants of one map: two are essential, the third only covers ones that are covered already](fig:ad1-prime)
+
+So the recipe is:
+
+1. Find a 1 that can be grouped in only one way. Draw its largest group. It is essential.
+2. Repeat until no such 1 is left.
+3. If some ones are still free, cover them with as few large groups as possible.
+4. Look once more: is there a group whose ones are all covered by others? Take it away.
+
+```definition
+- 2 letters: 2 × 2 boxes. 3 letters: 2 × 4. 4 letters: 4 × 4. Order 00, 01, 11, 10.
+- **Group**: 1, 2, 4, 8 or 16 neighbouring boxes in a rectangle, all with 1 (or X).
+- **Prime implicant**: a group that cannot grow. **Essential**: covers a 1 that no other prime implicant covers.
+```
+
+```formula
+- A group of $2^k$ boxes in a map with $n$ letters gives a term with $n - k$ letters.
+- **SOP**: circle the **ones**. A letter that is 0 gets a bar.
+- **POS**: circle the **zeros**. A letter that is 1 gets a bar. Each group is a sum, and the sums are multiplied.
+```
+
+```example Worked example 1: a 3-variable map (GATE 2012)
+Find the prime implicants of $f(X, Y, Z) = \sum m(2, 3, 4, 5)$.
+:::given $\given{\sum m(2, 3, 4, 5)}$, $X$ the MSB
+:::find the prime implicants
+:::idea Put the ones in and ask how far each group can grow.
+:::step Write the numbers in bits.
+$2 = 010,\ 3 = 011,\ 4 = 100,\ 5 = 101$
+:::step 2 and 3: $X = 0$, $Y = 1$ stay, $Z$ changes.
+$\bar XY$
+:::step 4 and 5: $X = 1$, $Y = 0$ stay, $Z$ changes.
+$X\bar Y$
+:::step Can 2 join 4? 010 and 100 differ in two bits.
+no
+:::answer $\ans{\bar XY \text{ and } X\bar Y}$. Together they are $X\oplus Y$.
+:::remember **Pair: 1 letter gone. Four: 2 gone. Eight: 3 gone.**
+```
+
+```example Worked example 2: a 4-variable map (GATE 2014 numbers)
+Minimise $F(A, B, C, D) = \sum m(0, 1, 3, 7, 11)$.
+:::given ones at $\given{0, 1, 3, 7, 11}$
+:::find the simplest SOP
+:::idea Start with the lonely ones: those with a single neighbour.
+:::step 7 = 0111. Its neighbours are 3, 5, 6, 15. Only 3 is a 1.
+3 and 7: $\bar ACD$
+:::step 11 = 1011. Its neighbours are 3, 9, 10, 15. Only 3 is a 1.
+3 and 11: $\bar BCD$
+:::step 0 = 0000. Its neighbours are 1, 2, 4, 8. Only 1 is a 1.
+0 and 1: $\bar A\bar B\bar C$
+:::step All ones covered? 0, 1, 3, 7, 11.
+yes. The pair 1 and 3 is not needed.
+:::answer $\ans{F = \bar A\bar B\bar C + \bar ACD + \bar BCD}$
+:::remember **Begin with the 1 that has only one way out.**
+```
+
+### Don't care: the joker
+
+Sometimes an input combination never happens. A BCD digit is never 1010 to 1111. Or it happens, but nobody minds what the output is. Mark such a box with **X**. It is a joker: count it as 1 if that makes a group larger, otherwise as 0. You never have to cover it.
+
+```example Worked example 3: with a don't care (GATE 2018)
+$F(A, B, C) = m_0 + m_2 + m_3 + m_5 + m_7$ with a don't care at $m_1$. Simplify.
+:::given ones at $\given{0, 2, 3, 5, 7}$; X at $\given{1}$
+:::find the simplest SOP
+:::idea Would the joker make a big group? Then use it.
+:::step $A = 0$: boxes 0, 1, 2, 3 hold 1, X, 1, 1.
+a group of 4: $\bar A$
+:::step $C = 1$: boxes 1, 3, 5, 7 hold X, 1, 1, 1.
+a group of 4: $C$
+:::step Are 0, 2, 3, 5, 7 all covered?
+yes
+:::answer $\ans{F = \bar A + C}$
+Without the joker it would be $\bar A\bar C + AC + \bar AB$, more than twice as many gates.
+:::remember **A joker may be used twice, or not at all.**
+```
+
+### POS: circle the zeros
+
+If the table has few zeros, or if NOR gates are wanted, work with the zeros. Circle the zeros, and you get the simplest $\bar F$. Put a bar over it, and De Morgan turns it into sums. That is why the bars come out the other way round: a letter that is 1 in the group of zeros gets the bar.
+
+```example Worked example 4: a POS (GATE 2015)
+$f(A, B, C, D) = \prod M(0, 1, 3, 4, 5, 7, 9, 11, 12, 13, 14, 15)$. Find the simplest POS.
+:::given zeros at $\given{0, 1, 3, 4, 5, 7, 9, 11, 12, 13, 14, 15}$
+:::find the simplest POS
+:::idea Twelve zeros and only four ones (2, 6, 8, 10). Circle the zeros in groups as large as possible.
+:::step $D = 1$: boxes 1, 3, 5, 7, 9, 11, 13, 15. All zero.
+a group of 8: the factor $\bar D$
+:::step $A = 1, B = 1$: boxes 12, 13, 14, 15.
+a group of 4: $(\bar A + \bar B)$
+:::step $A = 0, C = 0$: boxes 0, 1, 4, 5.
+a group of 4: $(A + C)$
+:::step All twelve covered? 0, 4 by the last, 12, 14 by the second, the odd ones by the first.
+yes
+:::answer $\ans{f = \bar D(A + C)(\bar A + \bar B)}$
+Check with 8 = 1000: $1\cdot(1)\cdot(0 + 1) = 1$. Good, 8 is a one.
+:::remember **Zeros: circle, then write each letter the other way round and join with +.**
+```
+
+### When the map in the question looks strange
+
+GATE often changes the names: $PQ$ along the top and $RS$ down the side, or $C$ down and $AB$ along the top. Don't force it into your own order. **Read the labels, not the numbers.** A group is read from the labels at its side and top.
+
+```example Worked example 5: a map with labels turned (GATE 2019)
+Columns $PQ$ = 00, 01, 11, 10. Rows $RS$: row 00 is 0 1 1 0, rows 01 and 11 are 1 1 1 1, row 10 is 0 1 1 0. Find the output.
+:::given the map above
+:::find simplest expression
+:::idea Two big blocks jump to the eye: the middle columns, and the middle rows.
+:::step Middle columns are $PQ = 01$ and $11$. $Q = 1$ in both, all rows.
+a group of 8: $Q$
+:::step Middle rows are $RS = 01$ and $11$. $S = 1$ in both, all columns.
+a group of 8: $S$
+:::answer $\ans{Q + S}$
+:::remember **A group of 8 in a 4-letter map is a single letter.**
+```
+
+```watchout
+- The order is 00, 01, **11**, 10. Filling the third column with 10 is the most common mistake of all.
+- Overlapping groups are fine. A group of 3 or 6 is never allowed, an L-shape neither.
+- The simplest answer may not be unique. If yours is not among the options, look for another equally good cover.
+- In POS a letter that is 1 over the zeros gets the bar.
+```
+
+## From the map to the gates
+<!-- exam: gate -->
+
+GATE 2010 and 2014 asked for the **circuit** of a map. An SOP gives AND gates followed by one OR, or NAND gates all through. A POS gives OR gates followed by one AND, or NOR gates all through. So "using NOR gates only" is a hint: circle the zeros.
+
+```example Worked example 6: NOR gates only
+$F = \bar D(A + C)(\bar A + \bar B)$. How many 2-input or 3-input NOR gates are needed if the inverted letters are given?
+:::given a POS with three factors, $\given{\text{one is a single letter}}$
+:::find the NOR circuit
+:::idea NOR-NOR is OR-AND. A single letter skips the first level, so it must be given the other way round.
+:::step First level.
+$\overline{A + C}$ and $\overline{\bar A + \bar B}$: two NOR gates
+:::step The last NOR gets both and $D$ (not $\bar D$).
+$\overline{D + \overline{A + C} + \overline{\bar A + \bar B}}$
+:::step De Morgan.
+$\bar D(A + C)(\bar A + \bar B)$
+:::answer $\ans{3 \text{ NOR gates}}$
+:::remember **NOR only: POS. NAND only: SOP. A single letter goes in turned round.**
+```
+
+## The reason behind each result
+
+- **Gray order:** neighbours must differ in one letter, or they cannot join.
+- **Edges and corners touch:** from 10 back to 00 only one bit changes.
+- **Groups of 1, 2, 4, 8:** each letter that falls out doubles the number of boxes.
+- **Largest groups:** each doubling removes one more letter from the term.
+- **Bars turned in POS:** you circle $\bar F$ and then De Morgan turns it over.
+
 ## How the exam asks it
 
-- Gray-code order 00, 01, 11, 10; edges and corners are neighbours.
-- Biggest groups of 1, 2, 4, 8; fewest groups; don't cares only if they help.
-- SOP from 1s; POS from 0s (complemented literals).
-- Prime implicant: a group that cannot grow; essential: covers a 1 no other covers.
+### What APSC asks
+<!-- exam: apsc -->
+
+- Order of the labels: 00, 01, 11, 10 (Gray code).
+- A group of 8 in a 4-variable map: a term with 1 letter. A group of 4: 2 letters. A pair: 3.
+- What an X means.
+
+### What GATE asks
+<!-- exam: gate -->
+
+- Read a given map (2003, 2010, 2016, 2017, 2019). About one minute each.
+- Don't care (2018), POS from maxterms (2015), prime implicants (2012).
+- Choose the circuit that belongs to the map (2010, 2014).
 
 **Typical GATE-style question:** In a 4-variable K-map, a group of 8 adjacent 1s gives a term with (A) 3 literals (B) 2 literals (C) 1 literal (D) 0 literals. Answer: (C)

@@ -13,6 +13,10 @@ When a square matrix $A$ multiplies a vector $x$, the vector usually turns to a 
 
 Why $|A - \lambda I| = 0$? From $Ax = \lambda x$ we get $(A - \lambda I)x = 0$. This homogeneous system has a non-zero answer $x$ only if $|A - \lambda I| = 0$ (topic 3).
 
+![A matrix turns most arrows, but an eigenvector only gets longer or shorter](fig:la-eigen)
+
+**Where you have met them.** Spin a ball: every point moves, but the points on the axis stay. The axis is an eigenvector with $\lambda = 1$. In a control system $\dot x = Ax$, start along an eigenvector, and the state stays on that line and grows or dies as $e^{\lambda t}$. That is why the eigenvalues are the poles.
+
 ## Steps to find them
 
 1. Write $|A - \lambda I| = 0$ and solve for $\lambda$.
@@ -23,6 +27,16 @@ Why $|A - \lambda I| = 0$? From $Ax = \lambda x$ we get $(A - \lambda I)x = 0$. 
 - $3 \times 3$: $\lambda^3 - (\text{trace})\lambda^2 + (\text{sum of the three diagonal minors})\lambda - |A| = 0$.
 - **Sum of eigenvalues = trace. Product of eigenvalues = determinant.**
 ```
+
+### Why sum = trace and product = determinant
+
+For a $2\times2$ matrix, write out $|A - \lambda I| = (a - \lambda)(d - \lambda) - bc$ and collect:
+
+$$\lambda^2 - (a + d)\lambda + (ad - bc) = 0$$
+
+But if $\lambda_1$ and $\lambda_2$ are the roots, the same equation is $(\lambda - \lambda_1)(\lambda - \lambda_2) = \lambda^2 - (\lambda_1 + \lambda_2)\lambda + \lambda_1\lambda_2$. Compare the two lines. The sum of the roots is $a + d$, the trace. The product is $ad - bc$, the determinant. For larger matrices it works in the same way.
+
+It fits the area picture too: along its eigenvectors the matrix stretches by $\lambda_1$ and by $\lambda_2$, so an area grows $\lambda_1\lambda_2$ times.
 
 ```example Worked example 1: eigenvalues from trace and determinant (GATE 2009 style)
 A $2 \times 2$ matrix has trace $-2$ and determinant $-35$. Find its eigenvalues.
@@ -102,6 +116,22 @@ If $A$ has eigenvalue $\lambda$ with eigenvector $x$:
 - Real $A$: complex eigenvalues come in conjugate pairs $a \pm jb$.
 ```
 
+### Why each line is true
+
+Don't learn the table. Every line starts from $Ax = \lambda x$.
+
+- **$A^2$:** apply $A$ again: $A(Ax) = A(\lambda x) = \lambda(Ax) = \lambda^2x$. On its own direction the matrix acts like a plain number, so any polynomial of $A$ acts like the same polynomial of $\lambda$.
+- **$A^{-1}$:** multiply $Ax = \lambda x$ by $A^{-1}$: $x = \lambda A^{-1}x$, so $A^{-1}x = \tfrac1\lambda x$.
+- **$A + kI$:** $Ax + kx = (\lambda + k)x$.
+- **$A^T$:** $|A^T - \lambda I| = |(A - \lambda I)^T| = |A - \lambda I|$. Same equation, same roots.
+- **Triangular:** $|A - \lambda I|$ is the product of $(a_{ii} - \lambda)$.
+- **Singular:** the product of the eigenvalues is $|A| = 0$, so one of them is 0.
+- **Symmetric, eigenvectors at right angles:** $\lambda_1x_1^Tx_2 = (Ax_1)^Tx_2 = x_1^TA^Tx_2 = x_1^TAx_2 = \lambda_2x_1^Tx_2$. If $\lambda_1 \ne \lambda_2$, this can hold only if $x_1^Tx_2 = 0$.
+- **Symmetric, eigenvalues real:** for $2\times2$ the part under the root is $(a + d)^2 - 4(ad - b^2) = (a - d)^2 + 4b^2$. A sum of squares is never negative.
+- **Orthogonal, $|\lambda| = 1$:** it keeps every length, so it can stretch nothing.
+- **Idempotent:** $\lambda^2 = \lambda$, so 0 or 1. **Nilpotent:** $\lambda^k = 0$, so 0.
+- **All ones, $n\times n$:** each row adds up to $n$, so $[1, 1, \dots, 1]^T$ is stretched $n$ times. The rank is 1, so all other eigenvalues are 0.
+
 ```example Worked example 4: eigenvalues of a polynomial in A (GATE 2016 style)
 $A$ ($2 \times 2$) has eigenvalues $1$ and $-2$ with eigenvectors $x_1$ and $x_2$. Find the eigenvalues and eigenvectors of $B = A^2 - 3A + 4I$.
 :::given $\given{\lambda = 1, -2}$
@@ -173,6 +203,8 @@ $\lambda = -1, -2, -3$
 - Distinct eigenvalues $\Rightarrow$ independent eigenvectors $\Rightarrow$ diagonalisable. Every real symmetric matrix is diagonalisable.
 - A repeated eigenvalue may give fewer eigenvectors. Example: $\begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}$ has $\lambda = 2, 2$ but only one eigenvector $[1, 0]^T$, so it is not diagonalisable.
 ```
+
+**Why $A = PDP^{-1}$.** Put the eigenvectors side by side as the columns of $P$. Then $AP$ has the columns $\lambda_1x_1, \lambda_2x_2, \dots$, and that is $PD$. So $AP = PD$. If the eigenvectors are independent, $P$ can be inverted, and $A = PDP^{-1}$. In words: turn to the eigenvector axes, stretch along each, turn back. This makes powers easy: $A^k = PD^kP^{-1}$, since each $P^{-1}P$ in the middle cancels.
 
 ```remember
 - $\lambda^2 - (\text{tr})\lambda + \det = 0$ for any $2 \times 2$.

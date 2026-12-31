@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 270">
+<line x1="20.0" y1="145.0" x2="362.0" y2="145.0" stroke="currentColor" stroke-width="1"/><polygon points="370.0,145.0 362.0,148.6 362.0,141.4" fill="currentColor"/>
+<line x1="190.0" y1="262.0" x2="190.0" y2="16.0" stroke="currentColor" stroke-width="1"/><polygon points="190.0,8.0 193.6,16.0 186.4,16.0" fill="currentColor"/>
+<circle cx="190.0" cy="145.0" r="36.7" stroke="#8b8b99" fill="none" fill-opacity="1" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="190.0" y1="145.0" x2="262.3" y2="72.7" stroke="#1f9d55" stroke-width="2" stroke-dasharray="5 4"/><polygon points="268.0,67.0 264.9,75.2 259.8,70.1" fill="#1f9d55"/>
+<line x1="190.0" y1="145.0" x2="210.3" y2="124.7" stroke="#1f9d55" stroke-width="3"/><polygon points="216.0,119.0 212.9,127.2 207.8,122.1" fill="#1f9d55"/>
+<line x1="190.0" y1="145.0" x2="210.3" y2="165.3" stroke="#d9822b" stroke-width="2" stroke-dasharray="5 4"/><polygon points="216.0,171.0 207.8,167.9 212.9,162.8" fill="#d9822b"/>
+<line x1="190.0" y1="145.0" x2="210.3" y2="165.3" stroke="#d9822b" stroke-width="3"/><polygon points="216.0,171.0 207.8,167.9 212.9,162.8" fill="#d9822b"/>
+<line x1="190.0" y1="145.0" x2="123.8" y2="178.1" stroke="#e5484d" stroke-width="2" stroke-dasharray="5 4"/><polygon points="116.7,181.7 122.2,174.9 125.4,181.3" fill="#e5484d"/>
+<line x1="190.0" y1="145.0" x2="161.3" y2="145.0" stroke="#e5484d" stroke-width="3"/><polygon points="153.3,145.0 161.3,141.4 161.3,148.6" fill="#e5484d"/>
+<text x="291.4" y="61.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">3 times as long</text>
+<text x="265.4" y="181.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">λ = 1: stays</text>
+<text x="96.4" y="199.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">turned</text>
+<text x="400.0" y="60.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">A = [2 1; 1 2]</text><text x="400.0" y="79.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor"></text><text x="400.0" y="98.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">thick: before</text><text x="400.0" y="117.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">dashed: after A has worked</text>
+<text x="400.0" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">Along [1, 1] and [1, −1] the arrow</text><text x="400.0" y="179.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">keeps its line: eigenvectors.</text><text x="400.0" y="198.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">λ = 3 and λ = 1.</text>
+</svg>

@@ -1,0 +1,7 @@
+title: "Linear algebra: the reason behind every rule"
+lines:
+  - "The Maths book's first chapter now shows why each rule is true: why rows meet columns, why the determinant is an area, why the trace is the sum of the eigenvalues, why Cayley-Hamilton works."
+  - "Six pictures are new. All worked examples and exercises are unchanged."
+links:
+  - chapter: engineering-maths/linear-algebra
+prs: []

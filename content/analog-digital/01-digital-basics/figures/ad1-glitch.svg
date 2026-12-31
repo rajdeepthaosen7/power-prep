@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 220">
+<text x="40.0" y="45.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">X</text>
+<text x="40.0" y="105.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">X̄ (late)</text>
+<text x="40.0" y="170.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">Y = XOR</text>
+<polyline points="80.0,55.0 150.0,55.0 150.0,27.0 330.0,27.0 330.0,55.0 480.0,55.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="80.0,90.0 174.0,90.0 174.0,118.0 354.0,118.0 354.0,90.0 480.0,90.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="80.0,154.0 150.0,154.0 150.0,182.0 174.0,182.0 174.0,154.0 330.0,154.0 330.0,182.0 354.0,182.0 354.0,154.0 480.0,154.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="150.0" y1="18.0" x2="150.0" y2="190.0" stroke="currentColor" stroke-width="0.9" stroke-dasharray="5 4"/>
+<line x1="174.0" y1="18.0" x2="174.0" y2="190.0" stroke="currentColor" stroke-width="0.9" stroke-dasharray="5 4"/>
+<line x1="330.0" y1="18.0" x2="330.0" y2="190.0" stroke="currentColor" stroke-width="0.9" stroke-dasharray="5 4"/>
+<line x1="354.0" y1="18.0" x2="354.0" y2="190.0" stroke="currentColor" stroke-width="0.9" stroke-dasharray="5 4"/>
+<text x="162.0" y="204.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10 ns</text>
+<text x="342.0" y="204.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10 ns</text>
+<text x="254.0" y="72.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">for 10 ns both are 1: Y = 0</text>
+</svg>

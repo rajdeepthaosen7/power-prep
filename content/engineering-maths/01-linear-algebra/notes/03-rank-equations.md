@@ -32,6 +32,19 @@ Most GATE questions on equations come down to one idea: **rank**. Once you can f
 - Row operations (swap rows, multiply a row by a non-zero number, add a multiple of one row to another) do **not** change the rank.
 ```
 
+### What rank means
+
+Three people tell you about an accident. If the third only repeats what the first two said, you have **two** pieces of news, not three. Rank counts the rows that say something new.
+
+In the machine picture, rank is what is left after the matrix has done its work. A $3\times3$ matrix of rank 3 sends space to the whole space. With rank 2 everything lands on a plane, with rank 1 on a line.
+
+**Why the rules hold.**
+
+- **Row operations keep the rank:** you only mix the news, you neither add nor lose any.
+- **$r(AB) \le \min(r(A), r(B))$:** what has been squashed once cannot be unsquashed by the next step.
+- **$r(xx^T) = 1$:** each row is a multiple of the one row $x^T$.
+- **$r(A^TA) = r(A)$:** if $A^TAx = 0$, multiply by $x^T$ from the left: $(Ax)^T(Ax) = 0$. That is a length squared, so $Ax = 0$. So both matrices send exactly the same $x$ to zero.
+
 ```example Worked example 1: rank by row operations
 Find the rank of $A = \begin{bmatrix} 1 & 2 & 3 \\ 2 & 4 & 7 \\ 3 & 6 & 10 \end{bmatrix}$.
 :::given $\given{A}$, $3 \times 3$
@@ -84,6 +97,18 @@ Homogeneous $Ax = 0$ (always consistent):
 - $r(A) = n$ ($|A| \ne 0$ for a square $A$): only the trivial solution.
 - $r(A) < n$ ($|A| = 0$ for a square $A$): infinitely many (non-trivial) solutions.
 ```
+
+### The reason, with two lines
+
+Each equation in $x$ and $y$ is a line. The solution is where the lines meet.
+
+![Two lines that cross give one solution, two parallel lines none, one line drawn twice infinitely many](fig:la-lines)
+
+- **They cross:** two different pieces of news about the direction, one common point. $r(A) = r(A|b) = 2$.
+- **Parallel:** the left sides say the same ($r(A) = 1$), but the right sides disagree. The $b$ column brings in something new: $r(A|b) = 2$. No solution.
+- **The same line twice:** no new news at all, $r(A) = r(A|b) = 1$. Every point of the line is a solution.
+
+So: if $b$ raises the rank, the equations **contradict** each other. If not, $r$ true pieces of news fix $r$ unknowns, and the other $n - r$ stay **free**.
 
 For a square system ($n$ equations, $n$ unknowns) all of these say the same thing: unique solution $\iff |A| \ne 0 \iff$ rows independent $\iff$ $A^{-1}$ exists $\iff$ no eigenvalue is 0 (eigenvalues come in the next topic).
 

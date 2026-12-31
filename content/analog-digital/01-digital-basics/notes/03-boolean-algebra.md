@@ -1,6 +1,61 @@
+## Algebra with only two numbers
+
+You found a circuit with nine gates that does the job. Your friend found one with two gates that does the same job. The friend's circuit is cheaper, faster and fails less often. **Boolean algebra is the way to find the short one.** Every law below is a way to throw gates away.
+
+In this algebra a letter can only be 0 or 1. "+" means *or*, "·" (or nothing) means *and*, a bar means *not*. It looks like school algebra, and most school rules hold. But a few results look wrong at first, like $1 + 1 = 1$. Read it as words: "yes or yes" is yes.
+
+**A safe way to prove anything here:** try all cases. With one letter there are only two. This is something you could never do in school algebra.
+
 ## Laws of Boolean algebra
 
-Variables take only the values 0 and 1. "+" means OR, "·" (or nothing) means AND, a bar means NOT.
+### Laws with one letter
+
+Think of a switch $A$ in a circuit with another part that is always on (1) or always off (0).
+
+- $A + 0 = A$: a dead switch in parallel changes nothing. $A\cdot1 = A$: a closed switch in series changes nothing.
+- $A + 1 = 1$: with a wire in parallel, the lamp is always on. $A\cdot0 = 0$: with a cut in series, always off.
+- $A + A = A$ and $A\cdot A = A$: two switches moved by the same finger are one switch.
+- $A + \bar A = 1$: one of the two is always closed. $A\cdot\bar A = 0$: they are never closed together.
+
+### The law that school algebra does not have
+
+$A(B + C) = AB + AC$ is known from school. But here the other one is true as well:
+
+$$A + BC = (A + B)(A + C)$$
+
+**Proof.** Multiply out the right side: $AA + AC + AB + BC$. Now $AA = A$, and $A + AC + AB = A(1 + C + B) = A\cdot1 = A$. What is left is $A + BC$. In words: "I pass if I have a pass card, or both a ticket and an ID." You can also say: "I need (card or ticket) and (card or ID)."
+
+### Absorption: the small one swallows the big one
+
+$$A + AB = A(1 + B) = A$$
+
+In words: "I come if it is Sunday, or if it is Sunday and sunny." The second part adds nothing. **A term with more letters is a smaller set**, and it lies inside the term with fewer letters.
+
+![Circles for A and B: AB lies inside A, so A + AB = A; and A plus the rest of B is A + B](fig:ad1-venn)
+
+$$A + \bar AB = A + B$$
+
+In words: "I come if I am invited, or if I am not invited but it is my friend's party." If the first part fails, "not invited" is true anyway, so you need not say it. To prove it, use the law above: $(A + \bar A)(A + B) = 1\cdot(A + B)$. This one is used in nearly every exam question.
+
+### De Morgan: break the bar, change the sign
+
+Your mother says: "It is not true that you washed **and** dried the plates." Then you did not wash them, **or** you did not dry them. So
+
+$$\overline{AB} = \bar A + \bar B$$
+
+And "it is not true that A or B came" means that A did not come **and** B did not come:
+
+$$\overline{A + B} = \bar A\,\bar B$$
+
+For a long expression: change every AND into OR, every OR into AND, and put a bar on every letter. Take care to keep the brackets.
+
+### Consensus: the go-between is not needed
+
+$$AB + \bar AC + BC = AB + \bar AC$$
+
+Why may $BC$ go? $BC$ is 1 only when $B = C = 1$. In that case, either $A = 1$, and then $AB$ is already 1; or $A = 0$, and then $\bar AC$ is already 1. So $BC$ never does anything alone.
+
+**How to spot it:** two terms contain a letter and its opposite. Drop that letter and join what is left: this is the term you may throw away.
 
 ```formula
 | Law | AND form | OR form |
@@ -9,86 +64,172 @@ Variables take only the values 0 and 1. "+" means OR, "·" (or nothing) means AN
 | Null | $A \cdot 0 = 0$ | $A + 1 = 1$ |
 | Idempotent | $AA = A$ | $A + A = A$ |
 | Complement | $A\bar A = 0$ | $A + \bar A = 1$ |
-| Involution | $\bar{\bar A} = A$ | |
-| Commutative, associative | $AB = BA$ | $A + B = B + A$ |
 | Distributive | $A(B + C) = AB + AC$ | $A + BC = (A + B)(A + C)$ |
 | Absorption | $A(A + B) = A$ | $A + AB = A$ |
-| Redundant literal | $A(\bar A + B) = AB$ | $A + \bar AB = A + B$ |
+| Short form | $A(\bar A + B) = AB$ | $A + \bar AB = A + B$ |
 | **De Morgan** | $\overline{AB} = \bar A + \bar B$ | $\overline{A + B} = \bar A\bar B$ |
-| **Consensus** | $AB + \bar AC + BC = AB + \bar AC$ | $(A + B)(\bar A + C)(B + C) = (A + B)(\bar A + C)$ |
+| **Consensus** | $(A + B)(\bar A + C)(B + C) = (A + B)(\bar A + C)$ | $AB + \bar AC + BC = AB + \bar AC$ |
 ```
 
-```remember
-- De Morgan in words: break the bar and change the sign (AND ↔ OR).
-- The second distributive law $A + BC = (A + B)(A + C)$ has no counterpart in ordinary algebra: it is often asked.
-- Consensus: in $XY + \bar XZ + YZ$ the term $YZ$ (made from the two others by dropping $X$) is redundant.
-```
+**Duality.** Look at the two columns. Exchange AND with OR and 0 with 1 in any true law, and you get another true law. So you only need to learn half of the table.
 
-```example Worked example 1: consensus
+```example Worked example 1: consensus (GATE 2017)
 Simplify $AB + A\bar C + BC$.
-:::given $AB + A\bar C + BC$
+:::given $\given{AB + A\bar C + BC}$
 :::find simplest form
-:::idea Two terms with C and C̄ already cover the term without C. So it is not needed.
-:::step The terms $A\bar C$ and $BC$ contain $\bar C$ and $C$; their consensus is $A \cdot B$.
-$AB$ is the consensus term
-:::step A consensus term is redundant.
+:::idea Which letter appears both ways? $C$ and $\bar C$. The term without it is the go-between.
+:::step The two terms with $\bar C$ and $C$.
+$A\bar C$ and $BC$
+:::step Drop $C$, join the rest.
+$A\cdot B$
+:::step That is exactly the third term. Throw it away.
 $A\bar C + BC$
-:::answer $\ans{BC + A\bar C}$
-Check $A = 1, B = 1, C = 0$: original $1 + 1 + 0 = 1$; result $0 + 1 = 1$. ✓
-:::remember **Consensus: XY + X̄Z + YZ = XY + X̄Z.**
+:::answer $\ans{A\bar C + BC}$
+Check with $A = B = 1$, $C = 0$: before $1 + 1 + 0 = 1$, after $1 + 0 = 1$.
+:::remember **X and X̄ in two terms: the rest joined is not needed.**
 ```
 
-```example Worked example 2: multiply out and cancel
+```example Worked example 2: multiply out and absorb (GATE 2004)
 Simplify $Y = (\bar ABC + D)(\bar AD + \bar B\bar C)$.
-:::given $(\bar ABC + D)(\bar AD + \bar B\bar C)$
+:::given $\given{(\bar ABC + D)(\bar AD + \bar B\bar C)}$
 :::find simplest form
-:::idea Multiply out like school algebra; then drop zeros (A·Ā) and what lies inside a larger term.
-:::step First × first.
-$\bar ABC \cdot \bar AD = \bar ABCD$
-:::step First × second.
-$\bar ABC \cdot \bar B\bar C = 0$ (contains $B\bar B$)
-:::step Second × first.
-$D \cdot \bar AD = \bar AD$
-:::step Second × second.
-$D\bar B\bar C$
-:::step Add.
-$\bar ABCD + \bar AD + \bar B\bar CD$
-:::step $\bar ABCD$ is absorbed by $\bar AD$.
+:::idea Multiply as in school. Then strike out what is zero, and what lies inside a bigger term.
+:::step $\bar ABC\cdot\bar AD$.
+$\bar ABCD$
+:::step $\bar ABC\cdot\bar B\bar C$ contains $B\bar B$.
+$0$
+:::step $D\cdot\bar AD$.
+$\bar AD$
+:::step $D\cdot\bar B\bar C$.
+$\bar B\bar CD$
+:::step $\bar ABCD$ lies inside $\bar AD$.
 $\bar AD + \bar B\bar CD$
 :::answer $\ans{Y = \bar AD + \bar B\bar CD}$
-:::remember **X + XY = X.**
+:::remember **B·B̄ = 0 kills a term. More letters: lies inside.**
+```
+
+```example Worked example 3: a long bar (GATE 2016)
+Simplify $\overline{(a + \bar b + c + \bar d) + (b + \bar c)}$.
+:::given $\given{\overline{(a + \bar b + c + \bar d) + (b + \bar c)}}$
+:::find simplest form
+:::idea Look inside before you break the bar. Is something always true there?
+:::step Inside we have $\bar b$ and $b$, joined by OR.
+$\bar b + b = 1$
+:::step 1 or anything is 1.
+inside = 1
+:::step The bar over it.
+$\bar1 = 0$
+:::answer $\ans{0}$
+:::remember **First hunt for A + Ā = 1 and A·Ā = 0.** It can save the whole question.
+```
+
+```example Worked example 4: four variables (GATE 2024)
+Simplify $F = \bar P\bar Q + \bar PQS + P\bar Q\bar R\bar S + P\bar QR\bar S$.
+:::given $\given{F}$ with four terms
+:::find simplest form
+:::idea Pair up terms that differ in one letter only. That letter falls out.
+:::step Last two terms: only $R$ differs.
+$P\bar Q\bar S(\bar R + R) = P\bar Q\bar S$
+:::step First two terms: take out $\bar P$.
+$\bar P(\bar Q + QS) = \bar P(\bar Q + S)$
+:::step Write it all.
+$\bar P\bar Q + \bar PS + P\bar Q\bar S$
+:::step $\bar P\bar Q$ and $P\bar Q\bar S$: take out $\bar Q$.
+$\bar Q(\bar P + P\bar S) = \bar Q(\bar P + \bar S)$
+:::step Now.
+$\bar P\bar Q + \bar Q\bar S + \bar PS$
+:::step $\bar Q\bar S$ and $\bar PS$ have $S$ both ways. The go-between is $\bar P\bar Q$. Throw it away.
+$\bar Q\bar S + \bar PS$
+:::answer $\ans{F = \bar PS + \bar Q\bar S}$
+:::remember **Pair, shorten with A + ĀB, then look for a consensus.** With 4 letters a K-map (next lesson) is safer.
 ```
 
 ## Canonical forms: minterms and maxterms
 
+A designer often starts from a table: "for these inputs the output must be 1". How do you get an expression from a table?
+
+**Way 1: say when it is 1.** For each row with a 1, write an AND of all the letters that is true for this row **only**. For the row $ABC = 101$ it is $A\bar BC$: a letter that is 0 gets a bar, so that it counts as 1. Such a product is called a **minterm**. Join them with OR. This is the **sum of products**, SOP.
+
+**Way 2: say when it is 0.** For each row with a 0, write an OR of all the letters that is **false** for this row only. For 101 it is $\bar A + B + \bar C$: put in $1, 0, 1$ and all three parts are 0. So here a letter that is **1** gets the bar. This is a **maxterm**. Join them with AND, so that each one can pull the result down to 0. This is the **product of sums**, POS.
+
+![A truth table: the rows with 1 give minterms, the rows with 0 give maxterms](fig:ad1-minmax)
+
+Each row has a number: read its bits as a binary number. So row 101 is number 5, its minterm is $m_5$ and its maxterm $M_5$.
+
+**How the two hang together.** By De Morgan, $\overline{A\bar BC} = \bar A + B + \bar C$. So $\overline{m_5} = M_5$. And every row holds either a 1 or a 0. So the numbers that are **missing** in the SOP list are exactly the POS list.
+
 ```definition
-- **Minterm** $m_i$: a product (AND) term containing every variable once, true for exactly one input combination. With $A$ as MSB, $m_5$ for $ABC = 101$ is $A\bar BC$ (a 0 bit gets a bar).
-- **Maxterm** $M_i$: a sum (OR) term containing every variable once, **false** for exactly one combination. $M_5$ for 101 is $\bar A + B + \bar C$ (a 1 bit gets a bar).
-- **SOP** (sum of products): $F = \sum m(\dots)$ lists the rows where $F = 1$.
-- **POS** (product of sums): $F = \prod M(\dots)$ lists the rows where $F = 0$.
-- The same function: $\sum m(\text{ones}) = \prod M(\text{zeros})$; the two lists together contain every row once.
-- $\overline{m_i} = M_i$.
+- **Minterm** $m_i$: AND of all letters, 1 for row $i$ only. A letter that is 0 gets a bar.
+- **Maxterm** $M_i$: OR of all letters, 0 for row $i$ only. A letter that is 1 gets a bar.
+- $F = \sum m(\text{rows with }1) = \prod M(\text{rows with }0)$.
+- $\bar F = \sum m(\text{rows with }0)$. $\overline{m_i} = M_i$.
+- "Canonical" means: every term holds every letter.
 ```
 
-```example Worked example 3: SOP to POS
-$F = ABC + \bar A\bar BC + A\bar BC + \bar ABC + \bar A\bar B\bar C$. Write F as a product of maxterms.
-:::given five minterms of A, B, C
+```example Worked example 5: SOP to POS (GATE 2015)
+$F = ABC + \bar A\bar BC + A\bar BC + \bar ABC + \bar A\bar B\bar C$. Write $F$ as a product of sums.
+:::given $\given{\text{five minterms}}$, $A$ the first bit
 :::find POS
-:::idea Where is F zero? These rows make the maxterms, with every sign turned.
-:::step Minterm numbers ($A$ MSB).
+:::idea Turn the terms into row numbers. The missing numbers are the answer.
+:::step Row numbers.
 $ABC = 7,\ \bar A\bar BC = 1,\ A\bar BC = 5,\ \bar ABC = 3,\ \bar A\bar B\bar C = 0$
-:::step Missing rows (where F = 0).
-$2, 4, 6$
-:::step Maxterms: $M_2 = (A + \bar B + C)$, $M_4 = (\bar A + B + C)$, $M_6 = (\bar A + \bar B + C)$.
-$F = (A + \bar B + C)(\bar A + B + C)(\bar A + \bar B + C)$
-:::answer $\ans{F = \prod M(2, 4, 6)}$
-:::remember **SOP: ones. POS: the missing numbers.**
+:::step Which of 0 to 7 are missing?
+2, 4, 6
+:::step Row 2 = 010.
+$M_2 = A + \bar B + C$
+:::step Row 4 = 100.
+$M_4 = \bar A + B + C$
+:::step Row 6 = 110.
+$M_6 = \bar A + \bar B + C$
+:::answer $\ans{F = (A + \bar B + C)(\bar A + B + C)(\bar A + \bar B + C)}$
+Shorter: rows 2, 4, 6 together are "$C = 0$ but not row 0". So $F = C + \bar A\bar B$.
+:::remember **SOP: the ones. POS: the missing numbers, bars the other way.**
 ```
+
+```example Worked example 6: factors that differ in one letter (GATE 2025)
+Simplify $f = (\bar u + \bar v + \bar w + \bar x)(\bar u + \bar v + \bar w + x)(\bar u + v + \bar w + \bar x)(\bar u + v + \bar w + x)$.
+:::given $\given{\text{four factors of a POS}}$
+:::find simplest form
+:::idea In a POS, $(K + x)(K + \bar x) = K$. It is the mirror image of $Kx + K\bar x = K$.
+:::step First two factors: only $x$ differs.
+$\bar u + \bar v + \bar w$
+:::step Last two factors: only $x$ differs.
+$\bar u + v + \bar w$
+:::step These two differ only in $v$.
+$\bar u + \bar w$
+:::answer $\ans{f = \bar u + \bar w = \overline{uw}}$
+:::remember **(K + x)(K + x̄) = K.**
+```
+
+```watchout
+- $\overline{AB}\ne\bar A\,\bar B$. Breaking the bar changes the sign.
+- You may not "subtract" or "divide": from $A + B = A + C$ it does **not** follow that $B = C$.
+- In a minterm the 0 gets the bar, in a maxterm the 1 gets it.
+- The order of the letters fixes the row numbers. Check which letter is the MSB.
+```
+
+## The reason behind each result
+
+- **$A + AB = A$:** more letters means a smaller set, inside the bigger one.
+- **$A + \bar AB = A + B$:** if the first part fails, $\bar A$ is true anyway.
+- **De Morgan:** "not both" means one of them is missing.
+- **Consensus:** whichever value the letter has, one of the two other terms already covers it.
+- **$\sum m = \prod M$ of the missing:** every row is either a 1 or a 0.
 
 ## How the exam asks it
 
-- De Morgan, absorption, $A + \bar AB = A + B$, $A + BC = (A + B)(A + C)$, consensus.
-- Minterm: product true for one row; maxterm: sum false for one row.
-- $\sum m(\text{ones}) = \prod M(\text{zeros})$.
+### What APSC asks
+<!-- exam: apsc -->
+
+- Short simplifications: $A + \bar AB = A + B$, $A + AB = A$, $(A + B)(A + C) = A + BC$.
+- De Morgan's two laws. $A + 1 = 1$, $A + A = A$.
+- Minterm and maxterm of a row.
+
+### What GATE asks
+<!-- exam: gate -->
+
+- "Simplifies to", with three or four letters (2004, 2016, 2017, 2024, 2025). Look for zeros and ones first, then pairs, then consensus.
+- SOP into POS and back (2015).
+- In the exam you can also **test the options**: put in one row where two options differ.
 
 **Typical GATE-style question:** The expression A + A'B simplifies to (A) A (B) B (C) A + B (D) AB. Answer: (C)

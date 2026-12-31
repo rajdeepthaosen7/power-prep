@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 260">
+<rect x="60.0" y="50.0" width="210.0" height="170.0" rx="0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1" stroke-dasharray="5 4"/>
+<polygon points="60.0,220.0 210.0,170.0 270.0,50.0 120.0,100.0" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.25" stroke-width="2" stroke-linejoin="round"/>
+<line x1="60.0" y1="220.0" x2="202.4" y2="172.5" stroke="#2f6bff" stroke-width="2.6"/><polygon points="210.0,170.0 203.5,175.9 201.3,169.1" fill="#2f6bff"/>
+<line x1="60.0" y1="220.0" x2="116.4" y2="107.2" stroke="#e5484d" stroke-width="2.6"/><polygon points="120.0,100.0 119.6,108.8 113.2,105.5" fill="#e5484d"/>
+<line x1="210.0" y1="220.0" x2="210.0" y2="170.0" stroke="currentColor" stroke-width="0.9" stroke-dasharray="5 4"/>
+<line x1="210.0" y1="170.0" x2="270.0" y2="170.0" stroke="currentColor" stroke-width="0.9" stroke-dasharray="5 4"/>
+<line x1="120.0" y1="100.0" x2="120.0" y2="50.0" stroke="currentColor" stroke-width="0.9" stroke-dasharray="5 4"/>
+<line x1="60.0" y1="100.0" x2="120.0" y2="100.0" stroke="currentColor" stroke-width="0.9" stroke-dasharray="5 4"/>
+<text x="178.0" y="162.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">(a, c)</text>
+<text x="146.0" y="106.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">(b, d)</text>
+<text x="165.0" y="132.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">area = ad − bc</text>
+<text x="155.0" y="208.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">½ac</text>
+<text x="240.0" y="196.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">bc</text>
+<text x="252.0" y="148.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">½bd</text>
+<text x="78.0" y="138.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">½bd</text>
+<text x="88.0" y="68.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">bc</text>
+<text x="165.0" y="64.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">½ac</text>
+<text x="320.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Big rectangle: (a + b)(c + d).</text><text x="320.0" y="109.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Take away the six waste pieces.</text><text x="320.0" y="128.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">What stays is ad − bc.</text>
+<text x="320.0" y="172.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">Same direction of both arrows:</text><text x="320.0" y="191.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">flat, area 0, no inverse.</text>
+</svg>

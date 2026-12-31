@@ -33867,18 +33867,31 @@ Letters first, then the sum. And the two slanting lines cross **without** a dot:
 ', '**Answer: (C) 7.5 Ω.**
 
 ### The idea
-The whole circuit takes 8 A from 100 V. So the whole resistance is known. Take away what you know, the rest is $R$.
+The source sees only one thing: the **total** resistance. Voltage and total current are given, so Ohm''s law tells us the total. Then we take away the parts we know, and $R$ is left.
+
+- Two resistors **in series** carry the same current, one after the other: they add.
+- Two resistors **in parallel** share the current. Two equal ones make **half** of one.
+
+```formula
+$$R_{total} = \frac{V}{I}$$
+```
 
 ### This question, step by step
-1. Whole: $\dfrac{100}{8} = 12.5\ \Omega$
-2. $10\parallel10 = 5$
-3. $R = 12.5-5 = 7.5\ \Omega$. Option **(C)**.
+1. Total: $100 \div 8 = 12.5$ Ω.
+2. The two 10 Ω resistors lie in parallel: $10 \div 2 = 5$ Ω.
+3. This 5 Ω is in series with $R$: $R + 5 = 12.5$.
+4. $R = $ **7.5 Ω**, option **(C)**.
+
+### Check
+$7.5\times8 = 60$ V on $R$, and $5\times8 = 40$ V on the pair. Together 100 V ✓. Each 10 Ω resistor carries 4 A.
 
 ### Why not the others
-**(A) 2.5** $= 12.5-10$: only one of the two resistors counted. The trap. **(B) 5** is the pair itself. **(D)** a copy.
+- **(B) 5 Ω** is the parallel pair, not $R$.
+- **(D) 10 Ω** is one of the given resistors.
+- **(A) 2.5 Ω** comes from $12.5 - 10$: only one of the two 10 Ω resistors was seen. This is the main trap.
 
 ```remember
-**Whole minus known = unknown.** Total $\frac VI$ always comes first.
+First the total from $V/I$, then **subtract** what is known.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2005-1', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -33888,18 +33901,31 @@ The whole circuit takes 8 A from 100 V. So the whole resistance is known. Take a
 ', solution_md = '**Answer: (C) 7.5 Ω.**
 
 ### The idea
-The whole circuit takes 8 A from 100 V. So the whole resistance is known. Take away what you know, the rest is $R$.
+The source sees only one thing: the **total** resistance. Voltage and total current are given, so Ohm''s law tells us the total. Then we take away the parts we know, and $R$ is left.
+
+- Two resistors **in series** carry the same current, one after the other: they add.
+- Two resistors **in parallel** share the current. Two equal ones make **half** of one.
+
+```formula
+$$R_{total} = \frac{V}{I}$$
+```
 
 ### This question, step by step
-1. Whole: $\dfrac{100}{8} = 12.5\ \Omega$
-2. $10\parallel10 = 5$
-3. $R = 12.5-5 = 7.5\ \Omega$. Option **(C)**.
+1. Total: $100 \div 8 = 12.5$ Ω.
+2. The two 10 Ω resistors lie in parallel: $10 \div 2 = 5$ Ω.
+3. This 5 Ω is in series with $R$: $R + 5 = 12.5$.
+4. $R = $ **7.5 Ω**, option **(C)**.
+
+### Check
+$7.5\times8 = 60$ V on $R$, and $5\times8 = 40$ V on the pair. Together 100 V ✓. Each 10 Ω resistor carries 4 A.
 
 ### Why not the others
-**(A) 2.5** $= 12.5-10$: only one of the two resistors counted. The trap. **(B) 5** is the pair itself. **(D)** a copy.
+- **(B) 5 Ω** is the parallel pair, not $R$.
+- **(D) 10 Ω** is one of the given resistors.
+- **(A) 2.5 Ω** comes from $12.5 - 10$: only one of the two 10 Ω resistors was seen. This is the main trap.
 
 ```remember
-**Whole minus known = unknown.** Total $\frac VI$ always comes first.
+First the total from $V/I$, then **subtract** what is known.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2005-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -34753,17 +34779,30 @@ From triangle to star: each star arm = the two triangle sides that **touch** thi
 ', '**Answer: (B) $k$.**
 
 ### The idea
-Make all resistors twice as large. Then every resistance that you can measure anywhere is twice as large. How the net is drawn, star or triangle, plays no part.
+A delta (triangle) of resistors can be replaced by a star (Y) without anybody noticing from outside. For each star arm, take the two delta resistors that meet at that corner:
 
-### This question
-In the formula: $\dfrac{kR_b\cdot kR_c}{k(R_a+R_b+R_c)}$: two $k$ above, one below: $k$. Option **(B)**.
+```formula
+$$R_{star} = \frac{\text{product of the two delta neighbours}}{\text{sum of all three}}$$
+```
+
+Now look at the sizes. Ohm × ohm ÷ ohm gives ohm. So if all resistors are made $k$ times larger, the result can only be $k$ times larger.
+
+### This question, step by step
+1. The old value: $R_A = \dfrac{R_bR_c}{R_a + R_b + R_c}$.
+2. Multiply each delta resistor by $k$. The top becomes $k^2R_bR_c$.
+3. The bottom becomes $k(R_a + R_b + R_c)$.
+4. $k^2 \div k = k$. The star arm is **$k$ times** larger, option **(B)**.
+
+### Check
+A delta of three 3 Ω resistors: star $9/9 = 1$ Ω. Double it, 6 Ω each: $36/18 = 2$ Ω ✓, also doubled.
 
 ### Why not the others
-- **(A) $k^2$** looks only at the top. The great trap.
-- **(C)**, **(D)** would be for other sizes: capacitors go with $\frac1k$ if one thinks of impedance.
+- **(A) $k^2$** looks only at the top of the fraction. This is the main trap.
+- **(C) $1/k$** would be right for conductances.
+- **(D) $\sqrt k$** would need a root in the formula.
 
 ```remember
-**Units tell it:** ohm in, ohm out. Ohm² ÷ ohm = ohm.
+Make **all** resistances of a network $k$ times larger: every equivalent resistance grows $k$ times.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-19', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -34773,17 +34812,30 @@ In the formula: $\dfrac{kR_b\cdot kR_c}{k(R_a+R_b+R_c)}$: two $k$ above, one bel
 ', solution_md = '**Answer: (B) $k$.**
 
 ### The idea
-Make all resistors twice as large. Then every resistance that you can measure anywhere is twice as large. How the net is drawn, star or triangle, plays no part.
+A delta (triangle) of resistors can be replaced by a star (Y) without anybody noticing from outside. For each star arm, take the two delta resistors that meet at that corner:
 
-### This question
-In the formula: $\dfrac{kR_b\cdot kR_c}{k(R_a+R_b+R_c)}$: two $k$ above, one below: $k$. Option **(B)**.
+```formula
+$$R_{star} = \frac{\text{product of the two delta neighbours}}{\text{sum of all three}}$$
+```
+
+Now look at the sizes. Ohm × ohm ÷ ohm gives ohm. So if all resistors are made $k$ times larger, the result can only be $k$ times larger.
+
+### This question, step by step
+1. The old value: $R_A = \dfrac{R_bR_c}{R_a + R_b + R_c}$.
+2. Multiply each delta resistor by $k$. The top becomes $k^2R_bR_c$.
+3. The bottom becomes $k(R_a + R_b + R_c)$.
+4. $k^2 \div k = k$. The star arm is **$k$ times** larger, option **(B)**.
+
+### Check
+A delta of three 3 Ω resistors: star $9/9 = 1$ Ω. Double it, 6 Ω each: $36/18 = 2$ Ω ✓, also doubled.
 
 ### Why not the others
-- **(A) $k^2$** looks only at the top. The great trap.
-- **(C)**, **(D)** would be for other sizes: capacitors go with $\frac1k$ if one thinks of impedance.
+- **(A) $k^2$** looks only at the top of the fraction. This is the main trap.
+- **(C) $1/k$** would be right for conductances.
+- **(D) $\sqrt k$** would need a root in the formula.
 
 ```remember
-**Units tell it:** ohm in, ohm out. Ohm² ÷ ohm = ohm.
+Make **all** resistances of a network $k$ times larger: every equivalent resistance grows $k$ times.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -41192,19 +41244,27 @@ Fixed $X$, changing $R$: the tip of $I$ moves on a semicircle of diameter $V/X$.
 ', '**Answer: (A) 56.6∠45°.**
 
 ### The idea
-Source asleep = a wire. Then $Z_1$ and $Z_2$ lie side by side, and $Z_3$ comes behind.
+Thevenin says: any network with sources and impedances, seen from two terminals, looks like **one** source with **one** impedance. To find the impedance, switch off the sources (a voltage source becomes a wire) and look in from the terminals.
+
+```formula
+$$Z_{Th} = Z_3 + \frac{Z_1Z_2}{Z_1 + Z_2}$$
+```
 
 ### This question, step by step
-1. $Z_1+Z_2 = 10\angle-60°+10\angle60° = 10$ (the up and the down cancel)
-2. $Z_1\parallel Z_2 = \dfrac{10\times10\angle0°}{10} = 10\ \Omega$
-3. $Z_3 = 50\angle53.13° = 30+j40$
-4. Sum: $40+j40 = 56.6\angle45°$. Option **(A)**.
+1. With the source replaced by a wire, $Z_1$ and $Z_2$ both go from the node to the return line: parallel.
+2. $Z_1Z_2 = 10\angle{-60^\circ}\times10\angle60^\circ = 100$.
+3. $Z_1 + Z_2 = (5 - j8.66) + (5 + j8.66) = 10$.
+4. Parallel: $100/10 = 10$ Ω, a pure resistance.
+5. $Z_3 = 50\angle53.13^\circ = 30 + j40$ (the 3-4-5 triangle).
+6. Total: $40 + j40 = $ **56.6∠45° Ω**, option **(A)**.
 
 ### Why not the others
-**(B) 60** adds the sizes, $10+50$. The great trap. **(C)**, **(D)** further slips.
+- **(B) 60∠30°** seems to add the sizes: $10 + 50 = 60$. This is the main trap. Phasors with different angles are never added by their lengths.
+- **(C) 70** is larger than the sum of all sizes in the path, 60. So it is impossible.
+- **(D) 34.4** is smaller than $Z_3$ alone. Only a negative resistance or a capacitive part could do that. Here none is left.
 
 ```remember
-**53.13° → 3-4-5.** Add in $a+jb$, never the lengths. Equal parts → 45°.
+Multiply and divide in **polar** form, add in **rectangular** form.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2003-3', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -41212,19 +41272,27 @@ Source asleep = a wire. Then $Z_1$ and $Z_2$ lie side by side, and $Z_3$ comes b
 ', solution_md = '**Answer: (A) 56.6∠45°.**
 
 ### The idea
-Source asleep = a wire. Then $Z_1$ and $Z_2$ lie side by side, and $Z_3$ comes behind.
+Thevenin says: any network with sources and impedances, seen from two terminals, looks like **one** source with **one** impedance. To find the impedance, switch off the sources (a voltage source becomes a wire) and look in from the terminals.
+
+```formula
+$$Z_{Th} = Z_3 + \frac{Z_1Z_2}{Z_1 + Z_2}$$
+```
 
 ### This question, step by step
-1. $Z_1+Z_2 = 10\angle-60°+10\angle60° = 10$ (the up and the down cancel)
-2. $Z_1\parallel Z_2 = \dfrac{10\times10\angle0°}{10} = 10\ \Omega$
-3. $Z_3 = 50\angle53.13° = 30+j40$
-4. Sum: $40+j40 = 56.6\angle45°$. Option **(A)**.
+1. With the source replaced by a wire, $Z_1$ and $Z_2$ both go from the node to the return line: parallel.
+2. $Z_1Z_2 = 10\angle{-60^\circ}\times10\angle60^\circ = 100$.
+3. $Z_1 + Z_2 = (5 - j8.66) + (5 + j8.66) = 10$.
+4. Parallel: $100/10 = 10$ Ω, a pure resistance.
+5. $Z_3 = 50\angle53.13^\circ = 30 + j40$ (the 3-4-5 triangle).
+6. Total: $40 + j40 = $ **56.6∠45° Ω**, option **(A)**.
 
 ### Why not the others
-**(B) 60** adds the sizes, $10+50$. The great trap. **(C)**, **(D)** further slips.
+- **(B) 60∠30°** seems to add the sizes: $10 + 50 = 60$. This is the main trap. Phasors with different angles are never added by their lengths.
+- **(C) 70** is larger than the sum of all sizes in the path, 60. So it is impossible.
+- **(D) 34.4** is smaller than $Z_3$ alone. Only a negative resistance or a capacitive part could do that. Here none is left.
 
 ```remember
-**53.13° → 3-4-5.** Add in $a+jb$, never the lengths. Equal parts → 45°.
+Multiply and divide in **polar** form, add in **rectangular** form.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2003-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -42219,17 +42287,27 @@ Option **(B)**.
 ', '**Answer: (B) 10 V.**
 
 ### The idea
-At the end the capacitor takes no current: out of the picture. Two equal resistors share the 20 V.
+After a long time on dc nothing changes any more. No change means:
 
-### This question
-$20\times\dfrac{10}{20} = 10$ V. Option **(B)**.
+- a **capacitor** takes no current ($i = C\,dv/dt = 0$): it is an **open** circuit.
+- a **coil** has no voltage ($v = L\,di/dt = 0$): it is just a **wire**.
+
+So for the final value we do not need any differential equation. Take the capacitor out of the drawing and solve what is left.
+
+### This question, step by step
+1. The capacitor is open. The 20 V feed two resistors in series, 10 Ω and 10 Ω.
+2. The capacitor lies in parallel with the second one, so it has the same voltage.
+3. Voltage divider: $20\times\dfrac{10}{10 + 10} = $ **10 V**, option **(B)**.
 
 ### Why not the others
-- **(A) 20 V** forgets the resistor beside the capacitor: some current flows for ever, and 10 V stay in the first resistor. The great trap.
-- **(D) 0** is the first moment. **(C)** no.
+- **(A) 20 V** forgets the resistor beside the capacitor. This is the main trap. It would be right if the capacitor stood alone at the end. But here a current goes on flowing through both resistors for ever, and the first one takes half of the voltage.
+- **(D) 0 V** is the value at the **start**. A capacitor cannot jump, so just after closing it is still 0.
+- **(C) 5 V** would need a divider of 1 to 4.
+
+How long does it take? $\tau = C\times(10\parallel10) = 20\ \mu\text{F}\times5 = 100$ µs. After five times that, half a millisecond, it is over.
 
 ```remember
-**The capacitor charges to the voltage of its place, not of the battery.** $\tau = (10\parallel10)\times20\ \mu\text{F} = 0.1$ ms.
+Dc, long time: capacitor **open**, coil **wire**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2005-4', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -42237,17 +42315,27 @@ $20\times\dfrac{10}{20} = 10$ V. Option **(B)**.
 ', solution_md = '**Answer: (B) 10 V.**
 
 ### The idea
-At the end the capacitor takes no current: out of the picture. Two equal resistors share the 20 V.
+After a long time on dc nothing changes any more. No change means:
 
-### This question
-$20\times\dfrac{10}{20} = 10$ V. Option **(B)**.
+- a **capacitor** takes no current ($i = C\,dv/dt = 0$): it is an **open** circuit.
+- a **coil** has no voltage ($v = L\,di/dt = 0$): it is just a **wire**.
+
+So for the final value we do not need any differential equation. Take the capacitor out of the drawing and solve what is left.
+
+### This question, step by step
+1. The capacitor is open. The 20 V feed two resistors in series, 10 Ω and 10 Ω.
+2. The capacitor lies in parallel with the second one, so it has the same voltage.
+3. Voltage divider: $20\times\dfrac{10}{10 + 10} = $ **10 V**, option **(B)**.
 
 ### Why not the others
-- **(A) 20 V** forgets the resistor beside the capacitor: some current flows for ever, and 10 V stay in the first resistor. The great trap.
-- **(D) 0** is the first moment. **(C)** no.
+- **(A) 20 V** forgets the resistor beside the capacitor. This is the main trap. It would be right if the capacitor stood alone at the end. But here a current goes on flowing through both resistors for ever, and the first one takes half of the voltage.
+- **(D) 0 V** is the value at the **start**. A capacitor cannot jump, so just after closing it is still 0.
+- **(C) 5 V** would need a divider of 1 to 4.
+
+How long does it take? $\tau = C\times(10\parallel10) = 20\ \mu\text{F}\times5 = 100$ µs. After five times that, half a millisecond, it is over.
 
 ```remember
-**The capacitor charges to the voltage of its place, not of the battery.** $\tau = (10\parallel10)\times20\ \mu\text{F} = 0.1$ ms.
+Dc, long time: capacitor **open**, coil **wire**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2005-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;

@@ -79,197 +79,916 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'op-amps'), 'Active filters and oscillators', 'ad7-filters-oscillators', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'op-amps'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug IN ('op-amp-basics-ideal-gbw-instrumentation-amp-10', 'op-amp-circuits-221', 'op-amp-active-filters-9', 'op-amp-feedback-topologies-219', 'op-amp-difference-amplifier-cmrr-362', 'op-amp-comparator-schmitt-trigger-181', 'op-amp-circuits-precision-rectifier-301', 'op-amp-circuits-saturation-limiting-335', 'op-amp-circuits-astable-multivibrator-281', 'op-amp-waveform-generator-212', 'schmitt-trigger-oscillator-332', 'oscillators-257', 'oscillators-wien-bridge-250');
 -- notes
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad1-number-systems'), 1, 'Number systems and codes', '## Positional number systems
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad1-number-systems'), 1, 'Number systems and codes', '## Why computers count with two fingers
 
-In a **positional** system each digit is multiplied by a power of the **base** (radix) $r$ according to its position. In decimal ($r = 10$), $347 = 3 \times 100 + 4 \times 10 + 7 \times 1$.
+We count in tens because we have ten fingers. A machine has no fingers. It has switches, and a switch knows only two states: open or closed, high voltage or low.
+
+Could we build a machine with ten voltage levels, 0 V, 0.5 V, 1 V and so on, one for each digit? People tried. A little noise on the wire, and 1.0 V becomes 1.3 V. Is that a 2 or a 3? With only two levels, far apart, noise does no harm: 4.1 V is still clearly "high". So the machine''s number system has only the two digits **0 and 1**. All the rest of this lesson is about living with that choice: how to write numbers with two digits, how to write them shorter, and how to write a minus sign when you have no sign to write.
+
+## Positional number systems
+
+Look at 347. The 3 is worth three hundred, only because of **where** it stands. Each place is worth ten times the place on its right:
+
+$$347 = 3\times10^2 + 4\times10^1 + 7\times10^0$$
+
+Ten is called the **base** (or radix), and we have ten digits, 0 to 9. When a place is full at 9, we put it back to 0 and carry 1 to the left.
+
+Now take the base 2. There are two digits, 0 and 1, and each place is worth **two** times the place on its right:
+
+$$1011_2 = 1\times8 + 0\times4 + 1\times2 + 1\times1 = 11$$
+
+After the point, each place is worth half of the one before it: $\tfrac12, \tfrac14, \tfrac18$. So $0.101_2 = \tfrac12 + \tfrac18 = 0.625$.
+
+![The same quantity, eleven, written with place values in base 10 and in base 2](fig:ad1-places)
+
+The rule is the same for every base $r$: digits 0 to $r - 1$, place values $r^0, r^1, r^2, \dots$ to the left and $r^{-1}, r^{-2}, \dots$ to the right.
+
+Base 16 needs sixteen digits. After 9 we have run out of signs, so we borrow letters: A = 10, B = 11, C = 12, D = 13, E = 14, F = 15.
 
 ```definition
 | System | Base | Digits | Example |
 |---|---|---|---|
-| Binary | 2 | 0, 1 | $1011_2 = 8 + 0 + 2 + 1 = 11$ |
-| Octal | 8 | 0–7 | $17_8 = 8 + 7 = 15$ |
-| Decimal | 10 | 0–9 | |
-| Hexadecimal | 16 | 0–9, A(10), B(11), C(12), D(13), E(14), F(15) | $2F_{16} = 32 + 15 = 47$ |
+| Binary | 2 | 0, 1 | $1011_2 = 8 + 2 + 1 = 11$ |
+| Octal | 8 | 0 to 7 | $17_8 = 8 + 7 = 15$ |
+| Decimal | 10 | 0 to 9 | |
+| Hexadecimal | 16 | 0 to 9, A to F | $2F_{16} = 2\times16 + 15 = 47$ |
 
-- A **bit** is one binary digit; 4 bits make a **nibble**, 8 bits a **byte**.
-- Digits after the point have negative powers: $0.101_2 = \tfrac12 + 0 + \tfrac18 = 0.625$.
+- **Bit**: one binary digit. 4 bits = a **nibble**, 8 bits = a **byte**.
+```
+
+```example Worked example 1: which base is it?
+In some base $r$, $41_r + 34_r = 105_r$. Find $r$.
+:::given $\given{41_r + 34_r = 105_r}$
+:::find $r$
+:::idea Write each number with its place values. Then it is ordinary algebra.
+:::step Write out the three numbers.
+$(4r + 1) + (3r + 4) = r^2 + 0\times r + 5$
+:::step Collect.
+$7r + 5 = r^2 + 5$
+:::step Solve.
+$7r = r^2$, so $r = 7$
+:::answer $\ans{r = 7}$. Check: the largest digit is 5, less than 7. In base ten: $29 + 25 = 54$, and $105_7 = 49 + 5 = 54$.
+:::remember **Unknown base: write the place values.** Any digit must be smaller than the base.
 ```
 
 ## Conversions
 
-```formula
-- **Any base → decimal**: multiply each digit by its place value and add.
-- **Decimal integer → base $r$**: divide by $r$ again and again; the **remainders read from bottom to top** are the digits.
-- **Decimal fraction → base $r$**: multiply the fraction by $r$ again and again; the **integer parts read from top to bottom** are the digits.
-- **Hex ↔ binary**: each hex digit is exactly 4 bits. **Octal ↔ binary**: each octal digit is exactly 3 bits. Group from the point outwards (left for the integer, right for the fraction), padding with zeros.
-- Hex → octal: go through binary.
+### To decimal
+
+Multiply each digit by its place value and add. You did it above.
+
+### From decimal: why we divide again and again
+
+Take 13 and ask for its last binary digit. The other places are worth 2, 4, 8, all even. So the last bit only says whether the number is **odd**. Divide by 2: the remainder (1) is the last bit. The quotient 6 is what the remaining bits are worth, with every place moved one step to the right. Ask the same question again for 6.
+
+So each division gives one bit, and the **last bit comes first**. That is why the remainders are read from the bottom up.
+
+![13 divided by 2 again and again: the remainders, read from the bottom up, are 1101](fig:ad1-divide)
+
+For the part after the point we go the other way. Multiply by 2: the point moves one place to the right, and the first digit after the point jumps in front of it. So the whole-number parts give the digits, and the **first digit comes first**.
+
+```example Worked example 2: 13.375 to binary
+Convert 13.375 to binary.
+:::given $\given{13.375}$
+:::find binary
+:::idea Treat the two sides of the point separately: divide on the left, multiply on the right.
+:::step 13 ÷ 2.
+6, remainder 1
+:::step 6 ÷ 2.
+3, remainder 0
+:::step 3 ÷ 2.
+1, remainder 1
+:::step 1 ÷ 2.
+0, remainder 1. From the bottom up: 1101
+:::step 0.375 × 2.
+0.75, whole part 0
+:::step 0.75 × 2.
+1.5, whole part 1
+:::step 0.5 × 2.
+1.0, whole part 1. From the top down: .011
+:::answer $\ans{1101.011_2}$. Check: $8 + 4 + 1 + \tfrac14 + \tfrac18 = 13.375$.
+:::remember **Left: divide, read up. Right: multiply, read down.**
 ```
 
-```example Worked example 1: hexadecimal to octal
+A warning: a short decimal may have no end in binary. Try 0.1: ×2 gives 0.2, 0.4, 0.8, 1.6, 1.2, 0.4, … and it goes round for ever. This is why computers sometimes show 0.30000000000000004.
+
+### Between hex, octal and binary: no arithmetic at all
+
+$16 = 2^4$. So one hex digit runs from 0 to 15, and four bits run from 0000 to 1111, also 0 to 15. They match exactly. **One hex digit is just a short name for four bits.** In the same way $8 = 2^3$, so one octal digit is a short name for three bits.
+
+So hex and octal are not new number systems for the machine. They are shorthand for people who do not want to write long rows of 0 and 1. To go from hex to octal, write out the bits and cut them again in threes.
+
+Always start cutting **at the point** and work outwards. If the last group is not full, add zeros on the outside, where they change nothing.
+
+```example Worked example 3: hexadecimal to octal (GATE 2007)
 Convert $AB.CD_{16}$ to octal.
 :::given $\given{AB.CD_{16}}$
 :::find octal
-:::idea Hex and octal are only shorthand for bits: four in a pack or three. So go through binary.
+:::idea Hex packs the bits in fours, octal in threes. So unpack and pack again.
 :::step Each hex digit to 4 bits.
 $A = 1010,\ B = 1011,\ C = 1100,\ D = 1101$
-:::step The binary number.
+:::step In a row.
 $10101011.11001101$
-:::step Integer part, groups of 3 from the point leftwards (pad with a 0).
+:::step Left of the point, groups of 3 going left. Add one 0 in front.
 $010\ 101\ 011 = 2\ 5\ 3$
-:::step Fraction part, groups of 3 from the point rightwards (pad with a 0).
+:::step Right of the point, groups of 3 going right. Add one 0 at the end.
 $110\ 011\ 010 = 6\ 3\ 2$
 :::answer $\ans{253.632_8}$
-:::remember **Group from the point outward, pad with zeros.**
+:::remember **Cut from the point outwards. Pad with zeros outside.**
 ```
 
-```example Worked example 2: decimal to binary
-Convert 13 to binary.
-:::given $\given{13}$
-:::find binary
-:::idea Each division by two asks: odd or even? The first remainder is the last bit.
-:::step $13 \div 2$.
-$6$ remainder $1$
-:::step $6 \div 2$.
-$3$ remainder $0$
-:::step $3 \div 2$.
-$1$ remainder $1$
-:::step $1 \div 2$.
-$0$ remainder $1$
-:::answer $\ans{1101_2}$ (remainders from the last to the first)
-Check: $8 + 4 + 0 + 1 = 13$. ✓
-:::remember **Read the remainders from the bottom up.**
+```formula
+- Any base to decimal: digit × place value, and add.
+- Decimal to base $r$: whole part, divide by $r$, remainders from the **bottom up**. Fraction, multiply by $r$, whole parts from the **top down**.
+- Hex digit = 4 bits, octal digit = 3 bits. Group from the point outwards.
 ```
 
 ## Complements and signed numbers
 
-```definition
-- **1''s complement** of a binary number: change every 0 to 1 and every 1 to 0.
-- **2''s complement** = 1''s complement + 1. Shortcut: copy the bits from the right up to and including the first 1, then invert all the rest.
-- In **2''s complement** form, an $n$-bit number has its **MSB as the sign** (0 positive, 1 negative); its value is $-b_{n-1}2^{n-1} + \sum_{i=0}^{n-2} b_i2^i$. Range: $-2^{n-1}$ to $2^{n-1} - 1$ (for 8 bits, −128 to +127).
-- Subtraction $A - B$ = $A$ + (2''s complement of $B$), ignoring the final carry.
-- 9''s and 10''s complements are the decimal versions (10''s = 9''s + 1).
+### The problem: there is no minus sign
+
+A memory cell holds only bits. How do we store −27?
+
+**First idea: use the first bit as a sign.** 0 for plus, 1 for minus. Then $+27 = 00011011$ and $-27 = 10011011$. It is easy to read, but it has two faults. There are two zeros, $+0$ and $-0$. And adding no longer works by itself: to add a plus and a minus number, the machine must first compare the sizes, then subtract. That needs more hardware.
+
+**Better idea: go backwards on the clock.** Think of a car''s distance meter with 3 digits. It shows 000. Drive backwards by 1 km and it shows **999**. So on this meter, 999 behaves like −1. Check it: $999 + 5 = 1004$, but the meter has only 3 digits and shows 004. And $-1 + 5 = 4$. It works, without any special rule for minus!
+
+An 8-bit register is a meter that goes round after $2^8 = 256$. So −1 is $256 - 1 = 255 = 11111111$, and $-27$ is $256 - 27 = 229 = 11100101$. This is **2''s complement**: $-N$ is stored as $2^n - N$.
+
+![A 4-bit register as a clock: going back from 0000 gives 1111, which stands for −1](fig:ad1-clock)
+
+### Why "invert and add 1" gives it
+
+Subtracting from 256 by hand is a nuisance, with many borrows. But subtracting from $255 = 11111111$ is easy: $1 - 0 = 1$ and $1 - 1 = 0$. No borrow ever, **every bit just flips**. That flipped number is the **1''s complement**. And $256 - N = (255 - N) + 1$. So: flip all bits, then add 1.
+
+**A shortcut.** Copy the bits from the right up to and including the first 1. Flip all the rest. (The zeros at the end flip to ones, and the +1 runs through them and turns them back.)
+
+### What the first bit means now
+
+In $n$ bits, the patterns that begin with 0 stand for 0 up to $2^{n-1} - 1$. The patterns that begin with 1 stand for minus numbers. A number that begins with 1 has $2^{n-1}$ in it as its first place, and we then take off $2^n$. Together that is $-2^{n-1}$. So **the first bit has a negative place value**, all others are positive:
+
+$$11100101 = -128 + 64 + 32 + 4 + 1 = -27$$
+
+The range is $-2^{n-1}$ to $2^{n-1} - 1$. For 8 bits: −128 to +127. There is one more minus number than plus numbers, because zero took one of the "plus" patterns.
+
+```formula
+- **1''s complement**: flip every bit $= (2^n - 1) - N$.
+- **2''s complement**: flip and add 1 $= 2^n - N$. This is how $-N$ is stored.
+- Value of an $n$-bit 2''s complement number: first bit × $(-2^{n-1})$, the others as usual.
+- Range: $-2^{n-1}$ to $2^{n-1} - 1$.
+- To subtract, add the 2''s complement: $A - B = A + (2^n - B)$. The carry out of the last place is dropped (that is the $2^n$).
 ```
 
-```example Worked example 3: reading a 2''s complement number
-What decimal number does the 8-bit 2''s complement number 11100101 represent?
-:::given $\given{11100101}$ (MSB 1: negative)
-:::find value
-:::idea A 1 in front means negative: this bit counts −128, all others plus.
-:::step Take the 2''s complement to get the size: invert.
-$00011010$
-:::step Add 1.
-$00011011$
-:::step Convert.
-$16 + 8 + 2 + 1 = 27$
+```example Worked example 4: reading a 2''s complement number
+What decimal number does the 8-bit 2''s complement number 11100101 stand for?
+:::given $\given{11100101}$
+:::find its value
+:::idea It begins with 1, so it is negative. The first place is worth −128, all others are plus.
+:::step Add the places that hold a 1.
+$-128 + 64 + 32 + 4 + 1$
+:::step Work it out.
+$-128 + 101 = -27$
 :::answer $\ans{-27}$
-Check with weights: $-128 + 64 + 32 + 4 + 1 = -27$. ✓
-:::remember **Invert + 1 gives the size.**
+Second way: flip to 00011010, add 1 to get 00011011 = 27. So it is −27.
+:::remember **First bit counts minus.**
 ```
+
+```example Worked example 5: subtraction by adding
+Work out $9 - 13$ with 5-bit 2''s complement numbers.
+:::given $\given{9 = 01001},\ \given{13 = 01101}$
+:::find $9 - 13$
+:::idea Turn "minus 13" into a number, then just add.
+:::step Flip 01101.
+10010
+:::step Add 1. This is −13.
+10011
+:::step Add it to 9.
+$01001 + 10011 = 11100$
+:::step Read the result: it begins with 1.
+$-16 + 8 + 4 = -4$
+:::answer $\ans{11100_2 = -4}$
+:::remember **Subtract = add the 2''s complement.**
+```
+
+### Overflow
+
+Add $+100$ and $+50$ in 8 bits. The answer 150 does not fit, as the largest is 127. The meter has gone past the top of the plus side and shows a minus number (−106). This is **overflow**. It can only happen when both numbers have the **same sign**, and you see it at once: plus and plus gave minus, or minus and minus gave plus. A plus and a minus number can never overflow, as the sum lies between them.
+
+**More bits for the same number.** To write a 4-bit −3 (1101) in 8 bits, repeat the first bit: 11111101. This is called sign extension. It works because $-8 = -128 + 64 + 32 + 16 + 8$.
 
 ## Codes
 
-```remember
-- **BCD (8421)**: each decimal digit as 4 bits, 0000 to 1001. The six codes **1010 to 1111 are invalid**. Example: $59 = 0101\ 1001$ in BCD.
-- **Excess-3**: BCD + 3 (0011); self-complementing.
-- **Gray code**: successive values differ in **one bit only** (used in shaft encoders, K-map ordering). Binary → Gray: MSB same, then each Gray bit = XOR of adjacent binary bits.
-- **ASCII**: 7-bit code for characters.
-- **Parity bit**: added to make the number of 1s even (even parity) or odd (odd parity), to detect single-bit errors.
+Numbers are not the only thing a machine must hold. And sometimes plain binary is a bad choice even for numbers. Each code below was made to solve one problem.
+
+**BCD: when people must read the display.** A calculator shows decimal digits. Changing binary to decimal takes divisions. So keep each decimal digit in its own four bits: $59 \to 0101\ 1001$. Four bits have 16 patterns but only 10 are needed. So **1010 to 1111 never occur**. They are invalid. The price is wasted space: 8 bits hold 0 to 255 in binary, but only 00 to 99 in BCD.
+
+```example Worked example 6: adding in BCD
+Add 8 and 5 in BCD.
+:::given $\given{8 = 1000},\ \given{5 = 0101}$
+:::find the BCD sum
+:::idea Four bits go round after 16, but a decimal digit must go round after 10. The six unused patterns are in the way, so jump over them.
+:::step Add as binary.
+$1000 + 0101 = 1101$ (13, not a valid BCD digit)
+:::step Add 6 to jump over the unused six.
+$1101 + 0110 = 1\ 0011$
+:::step Read it as two digits.
+$0001\ 0011$
+:::answer $\ans{0001\ 0011 = 13}$
+:::remember **Above 9, or a carry: add 6.**
 ```
+
+**Excess-3: BCD with 3 added.** Digit 2 is stored as 0101. Why? Take 9 minus a digit: flip all its bits and you have it. $2 \to 0101$, flipped 1010 = 10, which is $7 + 3$, so 7. Such a code is **self-complementing**. It made subtraction easy in old decimal machines.
+
+**Gray code: when only one bit may change.** A disc with black and white rings tells the angle of a shaft. Between 3 (011) and 4 (100) all three bits change. If one sensor is a hair late, for a moment the disc reads 111 or 000, which is completely wrong. In Gray code, neighbours differ in **one** bit, so the worst error is one step.
+
+To make it: keep the first bit. Each next Gray bit is 1 if the binary bit differs from the one on its left (an XOR). Back again: keep the first bit, then each binary bit = the Gray bit XOR the binary bit you just wrote.
+
+![A shaft disc read in binary changes three bits at once from 3 to 4; in Gray code it changes one](fig:ad1-gray)
+
+```example Worked example 7: binary to Gray and back
+Write 1011 in Gray code, and turn it back.
+:::given $\given{1011}$
+:::find its Gray code
+:::idea Ask at each place: is this bit different from the one on its left?
+:::step First bit stays.
+1
+:::step 1 and 0 differ; 0 and 1 differ; 1 and 1 are equal.
+1, 1, 0
+:::step Gray code.
+1110
+:::step Back: keep 1. Then $1\oplus1 = 0$, $1\oplus0 = 1$, $0\oplus1 = 1$.
+1011
+:::answer $\ans{1110}$
+:::remember **To Gray: compare neighbours of the binary. Back: use the last binary bit you wrote.**
+```
+
+**Parity: when a wire may lie.** Add one more bit so that the number of 1s is always even. If one bit flips on the way, the number becomes odd and the receiver knows something is wrong. It cannot say which bit. If two bits flip, it notices nothing.
+
+**ASCII** gives each letter and sign a 7-bit number, for example A = 65 = 1000001.
+
+```remember
+- **BCD (8421)**: 4 bits for each decimal digit. 1010 to 1111 are invalid.
+- **Excess-3** = BCD + 3, self-complementing.
+- **Gray**: neighbours differ in one bit. Used for shaft encoders and for the edges of a K-map.
+- **Parity bit**: finds one wrong bit, cannot repair it.
+```
+
+```watchout
+- Read remainders from the bottom up, but the digits after the point from the top down.
+- 2''s complement of 0 is 0 again. The number $-2^{n-1}$ (like 1000) is its own 2''s complement.
+- An "n-bit 2''s complement number" is not always negative. Only when its first bit is 1.
+- 12 is 1100 in binary, but 0001 0010 in BCD.
+```
+
+## The reason behind each result
+
+- **Two digits only:** two voltage levels are safe against noise.
+- **Divide by 2, read upwards:** the first remainder tells odd or even, which is the last bit.
+- **Hex = 4 bits:** $16 = 2^4$.
+- **2''s complement:** a register goes round after $2^n$, so $2^n - N$ acts like $-N$.
+- **Flip and add 1:** $2^n - N = (2^n - 1 - N) + 1$, and subtracting from all ones just flips.
+- **Add 6 in BCD:** jump over the six unused patterns.
 
 ## How the exam asks it
 
-- Place values; conversions by repeated division (integers) and multiplication (fractions).
-- Hex = 4 bits, octal = 3 bits per digit.
-- 2''s complement = invert + 1; MSB is the sign; 8 bits: −128 to +127.
-- BCD uses 0000–1001 only; Gray code changes one bit at a time.
+### What APSC asks
+<!-- exam: apsc -->
+
+- Convert between binary, octal, decimal and hex. Hex digit = 4 bits, octal digit = 3 bits.
+- 2''s complement = 1''s complement + 1. Range of 8 bits: −128 to +127.
+- Which code is unweighted or changes one bit: Gray. Invalid BCD codes: 1010 to 1111.
+
+### What GATE asks
+<!-- exam: gate -->
+
+- Hex to octal through binary (2007). An invalid BCD state (2014).
+- A made-up number system with other digits (2024). Write the place values, and it becomes easy.
+- Reading a 2''s complement number, also inside questions on converters and adders.
 
 **Typical GATE-style question:** The 2''s complement of the 8-bit number 0000 0110 (decimal 6) is (A) 1111 1001 (B) 1111 1010 (C) 1000 0110 (D) 0000 0101. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad1-logic-gates'), 1, 'Logic gates', '## The basic gates
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad1-number-systems') AND cs.slug = 'main'), 'ad1-places', '<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 190">
+<text x="20.0" y="24.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="700">base 10</text>
+<text x="300.0" y="24.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="700">base 2</text>
+<text x="88.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text>
+<rect x="60.0" y="64.0" width="56.0" height="46.0" rx="6" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="1.6"/>
+<text x="88.0" y="88.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">1</text>
+<text x="158.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<rect x="130.0" y="64.0" width="56.0" height="46.0" rx="6" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="1.6"/>
+<text x="158.0" y="88.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">1</text>
+<text x="130.0" y="136.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10 + 1 = 11</text>
+<text x="328.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">8</text>
+<rect x="300.0" y="64.0" width="56.0" height="46.0" rx="6" stroke="#e5484d" fill="#e5484d" fill-opacity="0.1" stroke-width="1.6"/>
+<text x="328.0" y="88.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">1</text>
+<text x="394.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<rect x="366.0" y="64.0" width="56.0" height="46.0" rx="6" stroke="#e5484d" fill="#e5484d" fill-opacity="0.1" stroke-width="1.6"/>
+<text x="394.0" y="88.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">0</text>
+<text x="460.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<rect x="432.0" y="64.0" width="56.0" height="46.0" rx="6" stroke="#e5484d" fill="#e5484d" fill-opacity="0.1" stroke-width="1.6"/>
+<text x="460.0" y="88.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">1</text>
+<text x="526.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<rect x="498.0" y="64.0" width="56.0" height="46.0" rx="6" stroke="#e5484d" fill="#e5484d" fill-opacity="0.1" stroke-width="1.6"/>
+<text x="526.0" y="88.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">1</text>
+<text x="430.0" y="136.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">8 + 0 + 2 + 1 = 11</text>
+<text x="20.0" y="52.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">worth</text>
+<text x="300.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the amount is the same, only the way of writing it changes</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad1-number-systems') AND cs.slug = 'main'), 'ad1-divide', '<svg xmlns="http://www.w3.org/2000/svg" width="520" viewBox="0 0 520 220">
+<text x="40.0" y="36.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">13 ÷ 2 =</text>
+<text x="130.0" y="36.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">6</text>
+<text x="165.0" y="36.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">remainder</text>
+<rect x="236.0" y="22.0" width="30.0" height="28.0" rx="5" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/>
+<text x="251.0" y="36.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">1</text>
+<text x="290.0" y="36.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">last bit: odd or even?</text>
+<line x1="124.0" y1="45.0" x2="61.7" y2="64.2" stroke="#2f6bff" stroke-width="1.2"/><polygon points="56.0,66.0 60.9,61.6 62.5,66.8" fill="#2f6bff"/>
+<text x="40.0" y="76.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">6 ÷ 2 =</text>
+<text x="130.0" y="76.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">3</text>
+<text x="165.0" y="76.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">remainder</text>
+<rect x="236.0" y="62.0" width="30.0" height="28.0" rx="5" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/>
+<text x="251.0" y="76.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">0</text>
+<text x="290.0" y="76.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor"></text>
+<line x1="124.0" y1="85.0" x2="61.7" y2="104.2" stroke="#2f6bff" stroke-width="1.2"/><polygon points="56.0,106.0 60.9,101.6 62.5,106.8" fill="#2f6bff"/>
+<text x="40.0" y="116.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">3 ÷ 2 =</text>
+<text x="130.0" y="116.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">1</text>
+<text x="165.0" y="116.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">remainder</text>
+<rect x="236.0" y="102.0" width="30.0" height="28.0" rx="5" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/>
+<text x="251.0" y="116.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">1</text>
+<text x="290.0" y="116.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor"></text>
+<line x1="124.0" y1="125.0" x2="61.7" y2="144.2" stroke="#2f6bff" stroke-width="1.2"/><polygon points="56.0,146.0 60.9,141.6 62.5,146.8" fill="#2f6bff"/>
+<text x="40.0" y="156.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">1 ÷ 2 =</text>
+<text x="130.0" y="156.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">0</text>
+<text x="165.0" y="156.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">remainder</text>
+<rect x="236.0" y="142.0" width="30.0" height="28.0" rx="5" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/>
+<text x="251.0" y="156.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">1</text>
+<text x="290.0" y="156.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">first bit</text>
+<line x1="440.0" y1="160.0" x2="440.0" y2="42.0" stroke="#1f9d55" stroke-width="2.4"/><polygon points="440.0,34.0 443.6,42.0 436.4,42.0" fill="#1f9d55"/>
+<text x="452.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">read up</text>
+<text x="452.0" y="110.0" font-size="16" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="700">1101</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad1-number-systems') AND cs.slug = 'main'), 'ad1-clock', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 330">
+<circle cx="170.0" cy="165.0" r="118.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/>
+<circle cx="170.0" cy="47.0" r="4" fill="#1f9d55"/>
+<text x="170.0" y="21.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0000</text>
+<text x="170.0" y="67.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">0</text>
+<circle cx="215.2" cy="56.0" r="4" fill="#2f6bff"/>
+<text x="225.1" y="32.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0001</text>
+<text x="207.5" y="74.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+1</text>
+<circle cx="253.4" cy="81.6" r="4" fill="#2f6bff"/>
+<text x="271.8" y="63.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0010</text>
+<text x="239.3" y="95.7" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+2</text>
+<circle cx="279.0" cy="119.8" r="4" fill="#2f6bff"/>
+<text x="303.0" y="109.9" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0011</text>
+<text x="260.5" y="127.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+3</text>
+<circle cx="288.0" cy="165.0" r="4" fill="#2f6bff"/>
+<text x="314.0" y="165.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0100</text>
+<text x="268.0" y="165.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+4</text>
+<circle cx="279.0" cy="210.2" r="4" fill="#2f6bff"/>
+<text x="303.0" y="220.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0101</text>
+<text x="260.5" y="202.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+5</text>
+<circle cx="253.4" cy="248.4" r="4" fill="#2f6bff"/>
+<text x="271.8" y="266.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0110</text>
+<text x="239.3" y="234.3" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+6</text>
+<circle cx="215.2" cy="274.0" r="4" fill="#2f6bff"/>
+<text x="225.1" y="298.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0111</text>
+<text x="207.5" y="255.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+7</text>
+<circle cx="170.0" cy="283.0" r="4" fill="#e5484d"/>
+<text x="170.0" y="309.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1000</text>
+<text x="170.0" y="263.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">−8</text>
+<circle cx="124.8" cy="274.0" r="4" fill="#e5484d"/>
+<text x="114.9" y="298.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1001</text>
+<text x="132.5" y="255.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">−7</text>
+<circle cx="86.6" cy="248.4" r="4" fill="#e5484d"/>
+<text x="68.2" y="266.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1010</text>
+<text x="100.7" y="234.3" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">−6</text>
+<circle cx="61.0" cy="210.2" r="4" fill="#e5484d"/>
+<text x="37.0" y="220.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1011</text>
+<text x="79.5" y="202.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">−5</text>
+<circle cx="52.0" cy="165.0" r="4" fill="#e5484d"/>
+<text x="26.0" y="165.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1100</text>
+<text x="72.0" y="165.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">−4</text>
+<circle cx="61.0" cy="119.8" r="4" fill="#e5484d"/>
+<text x="37.0" y="109.9" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1101</text>
+<text x="79.5" y="127.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">−3</text>
+<circle cx="86.6" cy="81.6" r="4" fill="#e5484d"/>
+<text x="68.2" y="63.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1110</text>
+<text x="100.7" y="95.7" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">−2</text>
+<circle cx="124.8" cy="56.0" r="4" fill="#e5484d"/>
+<text x="114.9" y="32.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1111</text>
+<text x="132.5" y="74.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">−1</text>
+<polyline points="172.2,103.0 172.9,103.1 173.7,103.1 174.4,103.2 175.2,103.2 175.9,103.3 176.7,103.4 177.4,103.4 178.2,103.5 179.0,103.6 179.7,103.8 180.4,103.9 181.2,104.0 181.9,104.2 182.7,104.3 183.4,104.5 184.2,104.6 184.9,104.8 185.6,105.0 186.4,105.2 187.1,105.4 187.8,105.6 188.5,105.8 189.3,106.1 190.0,106.3 190.7,106.6 191.4,106.8 192.1,107.1 192.8,107.4 193.5,107.6 194.2,107.9 194.9,108.2 195.6,108.5 196.3,108.9 197.0,109.2 197.7,109.5 198.3,109.9 199.0,110.2 199.7,110.6 200.3,110.9 201.0,111.3" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><polygon points="201.0,111.3 193.4,110.5 196.5,105.1" fill="#2f6bff"/>
+<polyline points="167.8,103.0 167.1,103.1 166.3,103.1 165.6,103.2 164.8,103.2 164.1,103.3 163.3,103.4 162.6,103.4 161.8,103.5 161.0,103.6 160.3,103.8 159.6,103.9 158.8,104.0 158.1,104.2 157.3,104.3 156.6,104.5 155.8,104.6 155.1,104.8 154.4,105.0 153.6,105.2 152.9,105.4 152.2,105.6 151.5,105.8 150.7,106.1 150.0,106.3 149.3,106.6 148.6,106.8 147.9,107.1 147.2,107.4 146.5,107.6 145.8,107.9 145.1,108.2 144.4,108.5 143.7,108.9 143.0,109.2 142.3,109.5 141.7,109.9 141.0,110.2 140.3,110.6 139.7,110.9 139.0,111.3" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><polygon points="139.0,111.3 143.5,105.1 146.6,110.5" fill="#e5484d"/>
+<text x="204.0" y="127.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">+1</text>
+<text x="136.0" y="127.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">−1</text>
+<text x="345.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">One step back from 0000 is 1111.</text>
+<text x="345.0" y="116.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">So 1111 stands for −1.</text>
+<text x="345.0" y="156.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Patterns that begin with 0: 0 to +7.</text><text x="345.0" y="175.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Patterns that begin with 1: −8 to −1.</text>
+<text x="345.0" y="212.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b">Between 0111 and 1000 is the gap:</text><text x="345.0" y="231.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b">crossing it is overflow.</text>
+<line x1="186.4" y1="247.4" x2="200.8" y2="320.0" stroke="#d9822b" stroke-width="2.4"/>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad1-number-systems') AND cs.slug = 'main'), 'ad1-gray', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 320">
+<text x="160.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">binary</text>
+<polygon points="239.2,80.8 245.2,87.3 250.6,94.2 255.5,101.5 259.8,109.2 263.5,117.1 266.5,125.4 268.9,133.9 270.6,142.5 271.7,151.2 272.0,160.0 248.0,160.0 247.7,153.1 246.9,146.2 245.6,139.5 243.7,132.8 241.3,126.3 238.4,120.0 235.0,114.0 231.2,108.3 226.9,102.8 222.2,97.8" stroke="currentColor" fill="currentColor" fill-opacity="0.75" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="239.2,239.2 232.7,245.2 225.8,250.6 218.5,255.5 210.8,259.8 202.9,263.5 194.6,266.5 186.1,268.9 177.5,270.6 168.8,271.7 160.0,272.0 160.0,248.0 166.9,247.7 173.8,246.9 180.5,245.6 187.2,243.7 193.7,241.3 200.0,238.4 206.0,235.0 211.7,231.2 217.2,226.9 222.2,222.2" stroke="currentColor" fill="currentColor" fill-opacity="0.75" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="80.8,239.2 74.8,232.7 69.4,225.8 64.5,218.5 60.2,210.8 56.5,202.9 53.5,194.6 51.1,186.1 49.4,177.5 48.3,168.8 48.0,160.0 72.0,160.0 72.3,166.9 73.1,173.8 74.4,180.5 76.3,187.2 78.7,193.7 81.6,200.0 85.0,206.0 88.8,211.7 93.1,217.2 97.8,222.2" stroke="currentColor" fill="currentColor" fill-opacity="0.75" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="80.8,80.8 87.3,74.8 94.2,69.4 101.5,64.5 109.2,60.2 117.1,56.5 125.4,53.5 133.9,51.1 142.5,49.4 151.2,48.3 160.0,48.0 160.0,72.0 153.1,72.3 146.2,73.1 139.5,74.4 132.8,76.3 126.3,78.7 120.0,81.6 114.0,85.0 108.3,88.8 102.8,93.1 97.8,97.8" stroke="currentColor" fill="currentColor" fill-opacity="0.75" stroke-width="0.5" stroke-linejoin="round"/>
+<circle cx="160.0" cy="160.0" r="88.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="0.8"/>
+<circle cx="160.0" cy="160.0" r="112.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="0.8"/>
+<polygon points="246.0,160.0 245.7,166.7 244.9,173.5 243.6,180.1 241.8,186.6 239.5,192.9 236.6,199.0 233.3,204.9 229.6,210.5 225.4,215.9 220.8,220.8 203.8,203.8 207.1,200.3 210.2,196.4 212.9,192.4 215.2,188.1 217.3,183.7 219.0,179.2 220.3,174.5 221.2,169.7 221.8,164.9 222.0,160.0" stroke="currentColor" fill="currentColor" fill-opacity="0.75" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="220.8,220.8 215.9,225.4 210.5,229.6 204.9,233.3 199.0,236.6 192.9,239.5 186.6,241.8 180.1,243.6 173.5,244.9 166.7,245.7 160.0,246.0 160.0,222.0 164.9,221.8 169.7,221.2 174.5,220.3 179.2,219.0 183.7,217.3 188.1,215.2 192.4,212.9 196.4,210.2 200.3,207.1 203.8,203.8" stroke="currentColor" fill="currentColor" fill-opacity="0.75" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="74.0,160.0 74.3,153.3 75.1,146.5 76.4,139.9 78.2,133.4 80.5,127.1 83.4,121.0 86.7,115.1 90.4,109.5 94.6,104.1 99.2,99.2 116.2,116.2 112.9,119.7 109.8,123.6 107.1,127.6 104.8,131.9 102.7,136.3 101.0,140.8 99.7,145.5 98.8,150.3 98.2,155.1 98.0,160.0" stroke="currentColor" fill="currentColor" fill-opacity="0.75" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="99.2,99.2 104.1,94.6 109.5,90.4 115.1,86.7 121.0,83.4 127.1,80.5 133.4,78.2 139.9,76.4 146.5,75.1 153.3,74.3 160.0,74.0 160.0,98.0 155.1,98.2 150.3,98.8 145.5,99.7 140.8,101.0 136.3,102.7 131.9,104.8 127.6,107.1 123.6,109.8 119.7,112.9 116.2,116.2" stroke="currentColor" fill="currentColor" fill-opacity="0.75" stroke-width="0.5" stroke-linejoin="round"/>
+<circle cx="160.0" cy="160.0" r="62.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="0.8"/>
+<circle cx="160.0" cy="160.0" r="86.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="0.8"/>
+<polygon points="160.0,220.0 155.3,219.8 150.6,219.3 146.0,218.3 141.5,217.1 137.0,215.4 132.8,213.5 128.7,211.2 124.7,208.5 121.0,205.6 117.6,202.4 134.5,185.5 136.6,187.4 138.8,189.1 141.2,190.7 143.7,192.1 146.2,193.3 148.9,194.2 151.6,195.0 154.4,195.6 157.2,195.9 160.0,196.0" stroke="currentColor" fill="currentColor" fill-opacity="0.75" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="117.6,202.4 114.4,199.0 111.5,195.3 108.8,191.3 106.5,187.2 104.6,183.0 102.9,178.5 101.7,174.0 100.7,169.4 100.2,164.7 100.0,160.0 124.0,160.0 124.1,162.8 124.4,165.6 125.0,168.4 125.8,171.1 126.7,173.8 127.9,176.3 129.3,178.8 130.9,181.2 132.6,183.4 134.5,185.5" stroke="currentColor" fill="currentColor" fill-opacity="0.75" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="100.0,160.0 100.2,155.3 100.7,150.6 101.7,146.0 102.9,141.5 104.6,137.0 106.5,132.8 108.8,128.7 111.5,124.7 114.4,121.0 117.6,117.6 134.5,134.5 132.6,136.6 130.9,138.8 129.3,141.2 127.9,143.7 126.7,146.2 125.8,148.9 125.0,151.6 124.4,154.4 124.1,157.2 124.0,160.0" stroke="currentColor" fill="currentColor" fill-opacity="0.75" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="117.6,117.6 121.0,114.4 124.7,111.5 128.7,108.8 132.8,106.5 137.0,104.6 141.5,102.9 146.0,101.7 150.6,100.7 155.3,100.2 160.0,100.0 160.0,124.0 157.2,124.1 154.4,124.4 151.6,125.0 148.9,125.8 146.2,126.7 143.7,127.9 141.2,129.3 138.8,130.9 136.6,132.6 134.5,134.5" stroke="currentColor" fill="currentColor" fill-opacity="0.75" stroke-width="0.5" stroke-linejoin="round"/>
+<circle cx="160.0" cy="160.0" r="36.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="0.8"/>
+<circle cx="160.0" cy="160.0" r="60.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="0.8"/>
+<line x1="160.0" y1="124.0" x2="160.0" y2="48.0" stroke="currentColor" stroke-width="0.6"/>
+<text x="208.2" y="43.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">0</text>
+<line x1="185.5" y1="134.5" x2="239.2" y2="80.8" stroke="currentColor" stroke-width="0.6"/>
+<text x="276.4" y="111.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">1</text>
+<line x1="196.0" y1="160.0" x2="272.0" y2="160.0" stroke="currentColor" stroke-width="0.6"/>
+<text x="276.4" y="208.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">2</text>
+<line x1="185.5" y1="185.5" x2="239.2" y2="239.2" stroke="currentColor" stroke-width="0.6"/>
+<text x="208.2" y="276.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">3</text>
+<line x1="160.0" y1="196.0" x2="160.0" y2="272.0" stroke="currentColor" stroke-width="0.6"/>
+<text x="111.8" y="276.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">4</text>
+<line x1="134.5" y1="185.5" x2="80.8" y2="239.2" stroke="currentColor" stroke-width="0.6"/>
+<text x="43.6" y="208.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">5</text>
+<line x1="124.0" y1="160.0" x2="48.0" y2="160.0" stroke="currentColor" stroke-width="0.6"/>
+<text x="43.6" y="111.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">6</text>
+<line x1="134.5" y1="134.5" x2="80.8" y2="80.8" stroke="currentColor" stroke-width="0.6"/>
+<text x="111.8" y="43.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">7</text>
+<line x1="160.0" y1="194.0" x2="160.0" y2="276.0" stroke="#e5484d" stroke-width="4"/>
+<text x="480.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">Gray code</text>
+<polygon points="559.2,80.8 565.2,87.3 570.6,94.2 575.5,101.5 579.8,109.2 583.5,117.1 586.5,125.4 588.9,133.9 590.6,142.5 591.7,151.2 592.0,160.0 568.0,160.0 567.7,153.1 566.9,146.2 565.6,139.5 563.7,132.8 561.3,126.3 558.4,120.0 555.0,114.0 551.2,108.3 546.9,102.8 542.2,97.8" stroke="currentColor" fill="currentColor" fill-opacity="0.75" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="592.0,160.0 591.7,168.8 590.6,177.5 588.9,186.1 586.5,194.6 583.5,202.9 579.8,210.8 575.5,218.5 570.6,225.8 565.2,232.7 559.2,239.2 542.2,222.2 546.9,217.2 551.2,211.7 555.0,206.0 558.4,200.0 561.3,193.7 563.7,187.2 565.6,180.5 566.9,173.8 567.7,166.9 568.0,160.0" stroke="currentColor" fill="currentColor" fill-opacity="0.75" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="400.8,239.2 394.8,232.7 389.4,225.8 384.5,218.5 380.2,210.8 376.5,202.9 373.5,194.6 371.1,186.1 369.4,177.5 368.3,168.8 368.0,160.0 392.0,160.0 392.3,166.9 393.1,173.8 394.4,180.5 396.3,187.2 398.7,193.7 401.6,200.0 405.0,206.0 408.8,211.7 413.1,217.2 417.8,222.2" stroke="currentColor" fill="currentColor" fill-opacity="0.75" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="368.0,160.0 368.3,151.2 369.4,142.5 371.1,133.9 373.5,125.4 376.5,117.1 380.2,109.2 384.5,101.5 389.4,94.2 394.8,87.3 400.8,80.8 417.8,97.8 413.1,102.8 408.8,108.3 405.0,114.0 401.6,120.0 398.7,126.3 396.3,132.8 394.4,139.5 393.1,146.2 392.3,153.1 392.0,160.0" stroke="currentColor" fill="currentColor" fill-opacity="0.75" stroke-width="0.5" stroke-linejoin="round"/>
+<circle cx="480.0" cy="160.0" r="88.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="0.8"/>
+<circle cx="480.0" cy="160.0" r="112.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="0.8"/>
+<polygon points="566.0,160.0 565.7,166.7 564.9,173.5 563.6,180.1 561.8,186.6 559.5,192.9 556.6,199.0 553.3,204.9 549.6,210.5 545.4,215.9 540.8,220.8 523.8,203.8 527.1,200.3 530.2,196.4 532.9,192.4 535.2,188.1 537.3,183.7 539.0,179.2 540.3,174.5 541.2,169.7 541.8,164.9 542.0,160.0" stroke="currentColor" fill="currentColor" fill-opacity="0.75" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="540.8,220.8 535.9,225.4 530.5,229.6 524.9,233.3 519.0,236.6 512.9,239.5 506.6,241.8 500.1,243.6 493.5,244.9 486.7,245.7 480.0,246.0 480.0,222.0 484.9,221.8 489.7,221.2 494.5,220.3 499.2,219.0 503.7,217.3 508.1,215.2 512.4,212.9 516.4,210.2 520.3,207.1 523.8,203.8" stroke="currentColor" fill="currentColor" fill-opacity="0.75" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="480.0,246.0 473.3,245.7 466.5,244.9 459.9,243.6 453.4,241.8 447.1,239.5 441.0,236.6 435.1,233.3 429.5,229.6 424.1,225.4 419.2,220.8 436.2,203.8 439.7,207.1 443.6,210.2 447.6,212.9 451.9,215.2 456.3,217.3 460.8,219.0 465.5,220.3 470.3,221.2 475.1,221.8 480.0,222.0" stroke="currentColor" fill="currentColor" fill-opacity="0.75" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="419.2,220.8 414.6,215.9 410.4,210.5 406.7,204.9 403.4,199.0 400.5,192.9 398.2,186.6 396.4,180.1 395.1,173.5 394.3,166.7 394.0,160.0 418.0,160.0 418.2,164.9 418.8,169.7 419.7,174.5 421.0,179.2 422.7,183.7 424.8,188.1 427.1,192.4 429.8,196.4 432.9,200.3 436.2,203.8" stroke="currentColor" fill="currentColor" fill-opacity="0.75" stroke-width="0.5" stroke-linejoin="round"/>
+<circle cx="480.0" cy="160.0" r="62.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="0.8"/>
+<circle cx="480.0" cy="160.0" r="86.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="0.8"/>
+<polygon points="480.0,220.0 475.3,219.8 470.6,219.3 466.0,218.3 461.5,217.1 457.0,215.4 452.8,213.5 448.7,211.2 444.7,208.5 441.0,205.6 437.6,202.4 454.5,185.5 456.6,187.4 458.8,189.1 461.2,190.7 463.7,192.1 466.2,193.3 468.9,194.2 471.6,195.0 474.4,195.6 477.2,195.9 480.0,196.0" stroke="currentColor" fill="currentColor" fill-opacity="0.75" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="437.6,202.4 434.4,199.0 431.5,195.3 428.8,191.3 426.5,187.2 424.6,183.0 422.9,178.5 421.7,174.0 420.7,169.4 420.2,164.7 420.0,160.0 444.0,160.0 444.1,162.8 444.4,165.6 445.0,168.4 445.8,171.1 446.7,173.8 447.9,176.3 449.3,178.8 450.9,181.2 452.6,183.4 454.5,185.5" stroke="currentColor" fill="currentColor" fill-opacity="0.75" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="420.0,160.0 420.2,155.3 420.7,150.6 421.7,146.0 422.9,141.5 424.6,137.0 426.5,132.8 428.8,128.7 431.5,124.7 434.4,121.0 437.6,117.6 454.5,134.5 452.6,136.6 450.9,138.8 449.3,141.2 447.9,143.7 446.7,146.2 445.8,148.9 445.0,151.6 444.4,154.4 444.1,157.2 444.0,160.0" stroke="currentColor" fill="currentColor" fill-opacity="0.75" stroke-width="0.5" stroke-linejoin="round"/>
+<polygon points="437.6,117.6 441.0,114.4 444.7,111.5 448.7,108.8 452.8,106.5 457.0,104.6 461.5,102.9 466.0,101.7 470.6,100.7 475.3,100.2 480.0,100.0 480.0,124.0 477.2,124.1 474.4,124.4 471.6,125.0 468.9,125.8 466.2,126.7 463.7,127.9 461.2,129.3 458.8,130.9 456.6,132.6 454.5,134.5" stroke="currentColor" fill="currentColor" fill-opacity="0.75" stroke-width="0.5" stroke-linejoin="round"/>
+<circle cx="480.0" cy="160.0" r="36.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="0.8"/>
+<circle cx="480.0" cy="160.0" r="60.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="0.8"/>
+<line x1="480.0" y1="124.0" x2="480.0" y2="48.0" stroke="currentColor" stroke-width="0.6"/>
+<text x="528.2" y="43.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">0</text>
+<line x1="505.5" y1="134.5" x2="559.2" y2="80.8" stroke="currentColor" stroke-width="0.6"/>
+<text x="596.4" y="111.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">1</text>
+<line x1="516.0" y1="160.0" x2="592.0" y2="160.0" stroke="currentColor" stroke-width="0.6"/>
+<text x="596.4" y="208.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">2</text>
+<line x1="505.5" y1="185.5" x2="559.2" y2="239.2" stroke="currentColor" stroke-width="0.6"/>
+<text x="528.2" y="276.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">3</text>
+<line x1="480.0" y1="196.0" x2="480.0" y2="272.0" stroke="currentColor" stroke-width="0.6"/>
+<text x="431.8" y="276.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">4</text>
+<line x1="454.5" y1="185.5" x2="400.8" y2="239.2" stroke="currentColor" stroke-width="0.6"/>
+<text x="363.6" y="208.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">5</text>
+<line x1="444.0" y1="160.0" x2="368.0" y2="160.0" stroke="currentColor" stroke-width="0.6"/>
+<text x="363.6" y="111.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">6</text>
+<line x1="454.5" y1="134.5" x2="400.8" y2="80.8" stroke="currentColor" stroke-width="0.6"/>
+<text x="431.8" y="43.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">7</text>
+<line x1="480.0" y1="194.0" x2="480.0" y2="276.0" stroke="#e5484d" stroke-width="4"/>
+<text x="160.0" y="300.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">3 → 4: 011 → 100, all three rings change</text>
+<text x="480.0" y="300.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">3 → 4: 010 → 110, one ring changes</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad1-logic-gates'), 1, 'Logic gates', '## A decision made with switches
 
-A **logic gate** gives an output 0 or 1 that depends only on its present inputs. Logic 1 is usually a high voltage (say 5 V) and logic 0 a low one (0 V).
+"The lift moves if the door is closed **and** a button is pressed." "The bell rings if the front **or** the back door is pushed." We use *and*, *or* and *not* all day long. In 1847 George Boole showed that you can calculate with them, like with numbers. Ninety years later Claude Shannon, still a student, saw that a circuit of switches does exactly this calculation. The whole digital world grew from that remark.
+
+- Two switches **in series**: the lamp is on only if the first **and** the second are closed.
+- Two switches **in parallel**: the lamp is on if the first **or** the second is closed.
+- A switch that **short-circuits** the lamp when closed: the lamp is on if the switch is **not** closed.
+
+![AND as switches in series, OR as switches in parallel, NOT as a switch across the lamp](fig:ad1-switches)
+
+A **logic gate** is a small circuit that does one such decision, with voltages in place of fingers: a high voltage (say 5 V) means 1, a low voltage (0 V) means 0. The switches inside are transistors (Chapter 4 opens the box).
+
+## The basic gates
+
+A gate is fully described by its **truth table**: all input combinations, and the output for each. With $n$ inputs there are $2^n$ rows, because each input doubles the number of cases.
+
+![Symbols of the seven gates](fig:ad1-symbols)
+
+- **AND** is strict. One 0 at any input makes the output 0.
+- **OR** is generous. One 1 at any input makes the output 1.
+- **NOT** turns it round. A small circle (bubble) on a symbol always means "turned round".
+- **NAND** is AND turned round: one 0 is enough to make it 1.
+- **NOR** is OR turned round: one 1 is enough to make it 0.
+- **XOR** says "they are **different**".
+- **XNOR** says "they are the **same**".
 
 ```definition
-| Gate | Expression | Output is 1 when | Truth table (A B → Y) |
-|---|---|---|---|
-| NOT | $Y = \bar A$ | input is 0 | 0→1, 1→0 |
-| AND | $Y = AB$ | **all** inputs are 1 | 00→0, 01→0, 10→0, 11→1 |
-| OR | $Y = A + B$ | **any** input is 1 | 00→0, 01→1, 10→1, 11→1 |
-| NAND | $Y = \overline{AB}$ | **any** input is 0 | 00→1, 01→1, 10→1, 11→0 |
-| NOR | $Y = \overline{A + B}$ | **all** inputs are 0 | 00→1, 01→0, 10→0, 11→0 |
-| XOR | $Y = A\bar B + \bar AB = A \oplus B$ | inputs are **different** | 00→0, 01→1, 10→1, 11→0 |
-| XNOR | $Y = AB + \bar A\bar B$ | inputs are **equal** | 00→1, 01→0, 10→0, 11→1 |
+| Gate | Expression | Output is 1 when | 00 | 01 | 10 | 11 |
+|---|---|---|---|---|---|---|
+| AND | $Y = AB$ | **all** inputs are 1 | 0 | 0 | 0 | 1 |
+| OR | $Y = A + B$ | **any** input is 1 | 0 | 1 | 1 | 1 |
+| NAND | $Y = \overline{AB}$ | **any** input is 0 | 1 | 1 | 1 | 0 |
+| NOR | $Y = \overline{A + B}$ | **all** inputs are 0 | 1 | 0 | 0 | 0 |
+| XOR | $Y = A\bar B + \bar AB$ | inputs are **different** | 0 | 1 | 1 | 0 |
+| XNOR | $Y = AB + \bar A\bar B$ | inputs are **equal** | 1 | 0 | 0 | 1 |
+```
+
+**One input as a gatekeeper.** Look at the AND gate with $B$ fixed. If $B = 0$, the output is 0 whatever $A$ does: the gate is shut. If $B = 1$, the output is just $A$: the gate is open. That is where the word "gate" comes from. For the XOR gate, $B = 0$ lets $A$ pass, and $B = 1$ passes it **turned round**. So XOR is an inverter that you can switch on and off. You will meet it again in the adder that can also subtract.
+
+```example Worked example 1: the staircase lamp (GATE 2013)
+A lamp on a staircase has one switch below and one above. Each switch, whatever the other one does, must be able to change the lamp. Which gate is this?
+:::given two switches $\given{A, B}$, lamp $\given{Y}$
+:::find the gate
+:::idea Changing ONE input must always change the output. Test the gates with this rule.
+:::step Begin with 00 and say the lamp is off.
+$Y(00) = 0$
+:::step Change one switch.
+$Y(01) = 1$ and $Y(10) = 1$
+:::step Change the other one too.
+$Y(11) = 0$
+:::step Compare with the table.
+0, 1, 1, 0
+:::answer $\ans{\text{XOR}}$. If the lamp is on for 00, you get XNOR. AND and OR fail: in AND, with $B = 0$, moving $A$ does nothing.
+:::remember **"Either switch changes it" = XOR.**
 ```
 
 ```remember
-- The output is 1 when all inputs are 0 for: **NOT, NAND, NOR, XNOR**.
-- An $n$-input gate has $2^n$ rows in its truth table.
-- A staircase light controlled by two switches (either switch toggles the bulb) is an **XOR** (or XNOR) function.
-- NAND state diagram: the output is 0 only for input 11.
+- Output 1 when **all inputs are 0**: NAND, NOR, XNOR (and NOT).
+- $n$ inputs: $2^n$ rows.
+- 0 shuts an AND gate, 1 shuts an OR gate.
+- XOR with 1 inverts; XOR with 0 lets pass.
 ```
 
 ## Universal gates
 
-**NAND** and **NOR** are **universal**: any Boolean function can be built using only NAND gates (or only NOR gates).
+A factory would like to make **one** kind of gate and build everything from it. Which gate can do that? It must be able to make AND, OR and NOT.
+
+AND alone cannot: from inputs that are all 1 it can only ever make 1, never 0. So it can never make a NOT. OR has the same fault. But **NAND** has the "turning round" built in. Let us see how it makes all three.
+
+![NOT, AND and OR made from NAND gates only](fig:ad1-nand)
+
+1. **NOT.** Tie the two inputs together: $\overline{A\cdot A} = \bar A$, since $A\cdot A = A$. One gate.
+2. **AND.** A NAND followed by this inverter: turned round twice. Two gates.
+3. **OR.** "$A$ or $B$" is the same as "not (both off)". Turn each input round, then NAND: $\overline{\bar A\cdot\bar B} = A + B$. Three gates.
+
+With NOR it works the same way, with AND and OR exchanged: NOT takes one gate, OR two, AND three. So NAND and NOR are called **universal gates**. They are the only two of the seven.
+
+### NAND-NAND is AND-OR
+
+Take two NAND gates that feed a third one:
+
+$$Y = \overline{\overline{AB}\cdot\overline{CD}}$$
+
+Read it slowly. The last NAND gives 1 if **any** of its inputs is 0. The first one is 0 when $A$ and $B$ are both 1. So $Y = 1$ if ($A$ and $B$) or ($C$ and $D$):
+
+$$Y = AB + CD$$
+
+The two inversions in the middle have cancelled. So every "sum of products" can be built with NAND gates alone, by replacing each gate in the AND-OR circuit with a NAND. In the same way NOR-NOR equals OR-AND.
+
+![An AND-OR circuit, two bubbles added on each middle wire, and the same circuit with NAND gates only](fig:ad1-nand-nand)
+
+**The bubble trick.** Two bubbles on one wire cancel each other. And a bubble may be pushed through a gate if you change the gate: an OR with bubbles at its inputs **is** a NAND, an AND with bubbles at its inputs **is** a NOR. Use this to read any circuit without algebra.
 
 ```formula
-With NAND gates:
-- NOT: tie both inputs together, $\overline{AA} = \bar A$.
-- AND: NAND followed by a NAND-inverter.
-- OR: invert each input with a NAND, then NAND them: $\overline{\bar A\bar B} = A + B$.
-- A **two-level NAND–NAND** circuit equals AND–OR: $\overline{\overline{AB}\cdot\overline{CD}} = AB + CD$.
-- A two-level NOR–NOR circuit equals OR–AND.
+- NAND: NOT = 1 gate, AND = 2, OR = 3, XOR = 4.
+- NOR: NOT = 1 gate, OR = 2, AND = 3, XNOR = 4.
+- NAND-NAND = AND-OR: $\overline{\overline{AB}\cdot\overline{CD}} = AB + CD$.
+- NOR-NOR = OR-AND: $\overline{\overline{A + B} + \overline{C + D}} = (A + B)(C + D)$.
+```
+
+```example Worked example 2: reading a NAND circuit (GATE 2017)
+The first NAND gets $P$ and $\bar Q$, the second gets $Q$ and $R$. A 3-input NAND gets both outputs and also $Q$. Find $Z$.
+:::given $\given{n_1 = \overline{P\bar Q}},\ \given{n_2 = \overline{QR}},\ \given{Z = \overline{n_1\cdot Q\cdot n_2}}$
+:::find $Z$
+:::idea Start from the last gate. A NAND gives 1 as soon as ANY of its inputs is 0. So write down when each input is 0, and join them with OR.
+:::step $n_1$ is 0 when.
+$P\bar Q$
+:::step $Q$ is 0 when.
+$\bar Q$
+:::step $n_2$ is 0 when.
+$QR$
+:::step Join them.
+$Z = P\bar Q + \bar Q + QR$
+:::step $P\bar Q$ is already part of $\bar Q$.
+$Z = \bar Q + QR$
+:::step If $Q = 0$ it is 1; if $Q = 1$ it is $R$.
+$Z = \bar Q + R$
+:::answer $\ans{Z = \bar Q + R}$
+:::remember **NAND at the end: "when is each input 0?", joined with OR.**
 ```
 
 ## XOR: parity and special properties
 
+XOR adds two bits and forgets the carry: $0 + 0 = 0$, $0 + 1 = 1$, $1 + 1 = 10$, keep the 0. Everything special about XOR comes from this.
+
+**Many inputs.** In a chain $A \oplus B \oplus C \oplus D$, each 1 changes the result once. Start at 0. After one 1 it is 1, after two it is 0, after three it is 1. So the output says whether the **number of ones is odd**. The order of the inputs does not matter.
+
+**As a parity maker.** Send the bits $A, B, C, D$ together with $Y = A\oplus B\oplus C\oplus D$. If the number of ones was odd, $Y$ is 1 and makes it even. If it was even, $Y$ is 0 and leaves it even. So the total is **always even** (GATE 2007).
+
 ```formula
-- $A \oplus 0 = A$, $A \oplus 1 = \bar A$, $A \oplus A = 0$, $A \oplus \bar A = 1$.
-- XOR is associative: $A \oplus B \oplus C \oplus D$ is **1 when an odd number of inputs are 1** (odd-parity detector).
-- So $A + B + C + D + (A \oplus B \oplus C \oplus D)$, added as numbers, is always even: the XOR output is the **even-parity bit**.
+- $A\oplus0 = A$, $A\oplus1 = \bar A$, $A\oplus A = 0$, $A\oplus\bar A = 1$.
+- $A\oplus B = C$ means also $A\oplus C = B$ and $B\oplus C = A$ (XOR both sides with $A$).
+- $\overline{A\oplus B} = \bar A\oplus B = A\oplus\bar B$: one bar can be moved anywhere. Two bars cancel: $\bar A\oplus\bar B = A\oplus B$.
+- $A\oplus B\oplus C\oplus\dots = 1$ when an **odd** number of inputs are 1.
+- $A + B = A\oplus B$ when $AB = 0$ (never both 1).
 ```
 
-```example Worked example 1: XOR of a signal with its own inverse
-A signal X and its inverse $\bar X$ feed an XOR gate. Find the output.
+```example Worked example 3: XOR of a signal with its own inverse (GATE 2011)
+$X$ goes to one input of an XOR gate directly, and to the other through a NOT gate. Find the output.
 :::given inputs $\given{X}$ and $\given{\bar X}$
 :::find $Y$
-:::idea XOR says 1 when its two inputs differ, and a signal always differs from its opposite.
-:::step The two inputs always differ.
-$X \oplus \bar X$
-:::step XOR of different inputs is 1.
+:::idea XOR says 1 when its inputs differ. A signal always differs from its opposite.
+:::step $X = 0$: inputs 0 and 1.
+$Y = 1$
+:::step $X = 1$: inputs 1 and 0.
 $Y = 1$
 :::answer $\ans{Y = 1 \text{ always}}$
 :::remember **X ⊕ X̄ = 1, X ⊕ X = 0.**
 ```
 
-```example Worked example 2: reading a gate circuit
-In a circuit, the first NAND gets P and $\bar Q$, the second NAND gets Q and R, and a three-input NAND gets the two outputs and Q. Find Z.
-:::given $n_1 = \overline{P\bar Q}$, $n_2 = \overline{QR}$, $Z = \overline{n_1 \cdot Q \cdot n_2}$
-:::find $Z$
-:::idea Start from the last gate and move back. A NAND after NANDs is just an OR of ANDs.
-:::step De Morgan on the last NAND.
-$Z = \bar n_1 + \bar Q + \bar n_2$
-:::step Put in $\bar n_1 = P\bar Q$ and $\bar n_2 = QR$.
-$Z = P\bar Q + \bar Q + QR$
-:::step $P\bar Q + \bar Q = \bar Q$ (absorption).
-$Z = \bar Q + QR$
-:::step $\bar Q + QR = \bar Q + R$.
-$Z = \bar Q + R$
-:::answer $\ans{Z = \bar Q + R}$
-:::remember **De Morgan: break the bar, change the sign.** Q̄ + QR = Q̄ + R.
+### A real gate needs time
+<!-- exam: gate -->
+
+A gate answers a few nanoseconds after its input changes. This is its **propagation delay**. Mostly it is a nuisance. But look at the last example again with a real NOT gate that needs 10 ns. When $X$ jumps from 0 to 1, $\bar X$ is still 1 for 10 ns. For that short time both inputs are 1, and the XOR gives **0**. So a short pulse appears at each change of $X$. Such an unwanted pulse is called a **glitch** or hazard. If you want it, it is an edge detector.
+
+![X, its late inverse, and the XOR output with a short low pulse at each edge of X](fig:ad1-glitch)
+
+```example Worked example 4: pulses from a delay (GATE 2010 idea)
+$X$ and the same $X$ delayed by two inverters (10 ns each) go into an XOR gate with a delay of 10 ns. $X$ rises at $t = 0$ and falls at $t = 100$ ns. When is $Y$ high?
+:::given each gate $\given{10\ \text{ns}}$; edges at $\given{0}$ and $\given{100\ \text{ns}}$
+:::find $Y(t)$
+:::idea Two inverters bring $X$ back unchanged, only late. XOR is 1 while the old and the new value differ.
+:::step Delay of the second input.
+$2\times10 = 20$ ns
+:::step The inputs differ from 0 to 20 ns, and from 100 to 120 ns.
+two windows of 20 ns
+:::step The XOR gate shows them 10 ns later.
+10 to 30 ns, and 110 to 130 ns
+:::answer $\ans{Y \text{ is high from 10 to 30 ns and from 110 to 130 ns}}$
+:::remember **Draw each wire under the other, shifted by its delay. Then compare.**
 ```
+
+### A gate that remembers
+<!-- exam: gate -->
+
+Lead the output of a gate back to its own input, and something new happens: it can **hold** a value. GATE 2005 showed a circuit with $Q = X_1\cdot\overline{X_2\cdot Q}$ and asked about it for $X_1 = X_2 = 1$. Then $Q = \bar Q$. No steady value can satisfy this. So the output cannot rest: it keeps jumping between 0 and 1, once for each trip round the loop. With an even number of inversions in the loop, it would rest and remember. That is a latch, the start of Chapter 3.
+
+```watchout
+- A bubble at an **input** and a bubble at the output are not the same: $\overline{AB}\ne\bar A\bar B$.
+- A 3-input XOR gives 1 for 111 (three ones are odd). "Inputs are different" is only true for two inputs.
+- For two inputs XNOR is the inverse of XOR. For a chain of **three** inputs, $A\odot B\odot C = A\oplus B\oplus C$.
+```
+
+## The reason behind each result
+
+- **NAND is universal:** it can invert, and with De Morgan "or" is "not (both off)".
+- **AND, OR alone are not:** from all ones they can never make a 0.
+- **NAND-NAND = AND-OR:** two bubbles on a wire cancel.
+- **Staircase = XOR:** changing one input must always change the output.
+- **XOR chain = odd parity:** each 1 changes the result once.
 
 ## How the exam asks it
 
-- AND: all 1; OR: any 1; NAND: any 0; NOR: all 0; XOR: different; XNOR: equal.
-- NAND and NOR are universal; NAND–NAND = AND–OR.
-- XOR of many inputs = odd parity; $X \oplus \bar X = 1$.
+### What APSC asks
+<!-- exam: apsc -->
+
+- Which gates are universal: NAND and NOR.
+- Name the gate from its truth table. Output 1 for all inputs 0: NOR (also NAND, XNOR).
+- Two-way switch: XOR. $n$ inputs: $2^n$ rows.
+
+### What GATE asks
+<!-- exam: gate -->
+
+- Find the output of a small gate circuit (2017, 2018, 2019, 2026). Go from the last gate backwards.
+- XOR facts: $X\oplus\bar X$ (2011), parity (2007), the staircase (2013).
+- Delay and glitches (2010). A loop that cannot rest (2005).
 
 **Typical GATE-style question:** Which gate gives output 1 only when its two inputs are different? (A) NAND (B) XNOR (C) XOR (D) NOR. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad1-boolean-algebra'), 1, 'Boolean algebra', '## Laws of Boolean algebra
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad1-logic-gates') AND cs.slug = 'main'), 'ad1-switches', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 210">
+<line x1="20.0" y1="70.0" x2="20.0" y2="110.0" stroke="currentColor" stroke-width="1.6"/><line x1="8.0" y1="110.0" x2="32.0" y2="110.0" stroke="currentColor" stroke-width="2"/><line x1="14.0" y1="120.0" x2="26.0" y2="120.0" stroke="currentColor" stroke-width="3.4"/><line x1="20.0" y1="120.0" x2="20.0" y2="160.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="20.0,70.0 50.0,70.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="50.0" cy="70.0" r="3" fill="currentColor"/><circle cx="84.0" cy="70.0" r="3" fill="currentColor"/><line x1="50.0" y1="70.0" x2="80.0" y2="56.0" stroke="#2f6bff" stroke-width="2.2"/><text x="66.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">A</text>
+<line x1="84.0" y1="70.0" x2="104.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="104.0" cy="70.0" r="3" fill="currentColor"/><circle cx="138.0" cy="70.0" r="3" fill="currentColor"/><line x1="104.0" y1="70.0" x2="134.0" y2="56.0" stroke="#2f6bff" stroke-width="2.2"/><text x="120.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">B</text>
+<polyline points="138.0,70.0 180.0,70.0 180.0,102.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="180.0" cy="115.0" r="13.0" stroke="#d9822b" fill="#d9822b" fill-opacity="0.2" stroke-width="2"/><line x1="171.0" y1="106.0" x2="189.0" y2="124.0" stroke="#d9822b" stroke-width="1.6"/><line x1="171.0" y1="124.0" x2="189.0" y2="106.0" stroke="#d9822b" stroke-width="1.6"/>
+<polyline points="180.0,128.0 180.0,160.0 20.0,160.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="100.0" y="190.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">AND: A and B closed</text>
+<line x1="230.0" y1="70.0" x2="230.0" y2="110.0" stroke="currentColor" stroke-width="1.6"/><line x1="218.0" y1="110.0" x2="242.0" y2="110.0" stroke="currentColor" stroke-width="2"/><line x1="224.0" y1="120.0" x2="236.0" y2="120.0" stroke="currentColor" stroke-width="3.4"/><line x1="230.0" y1="120.0" x2="230.0" y2="160.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="230.0,70.0 280.0,70.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="260.0,70.0 260.0,110.0 280.0,110.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="280.0" cy="70.0" r="3" fill="currentColor"/><circle cx="314.0" cy="70.0" r="3" fill="currentColor"/><line x1="280.0" y1="70.0" x2="310.0" y2="56.0" stroke="#2f6bff" stroke-width="2.2"/><text x="296.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">A</text>
+<circle cx="280.0" cy="110.0" r="3" fill="currentColor"/><circle cx="314.0" cy="110.0" r="3" fill="currentColor"/><line x1="280.0" y1="110.0" x2="310.0" y2="96.0" stroke="#2f6bff" stroke-width="2.2"/><text x="296.0" y="86.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">B</text>
+<polyline points="314.0,70.0 380.0,70.0 380.0,102.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="314.0,110.0 340.0,110.0 340.0,70.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="380.0" cy="115.0" r="13.0" stroke="#d9822b" fill="#d9822b" fill-opacity="0.2" stroke-width="2"/><line x1="371.0" y1="106.0" x2="389.0" y2="124.0" stroke="#d9822b" stroke-width="1.6"/><line x1="371.0" y1="124.0" x2="389.0" y2="106.0" stroke="#d9822b" stroke-width="1.6"/>
+<polyline points="380.0,128.0 380.0,160.0 230.0,160.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="315.0" y="190.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">OR: A or B closed</text>
+<line x1="460.0" y1="70.0" x2="460.0" y2="110.0" stroke="currentColor" stroke-width="1.6"/><line x1="448.0" y1="110.0" x2="472.0" y2="110.0" stroke="currentColor" stroke-width="2"/><line x1="454.0" y1="120.0" x2="466.0" y2="120.0" stroke="currentColor" stroke-width="3.4"/><line x1="460.0" y1="120.0" x2="460.0" y2="160.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="460.0" y1="70.0" x2="482.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="482.0,70.0 487.0,75.0 492.0,65.0 497.0,75.0 502.0,65.0 507.0,75.0 512.0,65.0 517.0,75.0 522.0,70.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="522.0,70.0 625.0,70.0 625.0,102.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="625.0" cy="115.0" r="13.0" stroke="#d9822b" fill="#d9822b" fill-opacity="0.2" stroke-width="2"/><line x1="616.0" y1="106.0" x2="634.0" y2="124.0" stroke="#d9822b" stroke-width="1.6"/><line x1="616.0" y1="124.0" x2="634.0" y2="106.0" stroke="#d9822b" stroke-width="1.6"/>
+<polyline points="625.0,128.0 625.0,160.0 460.0,160.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="555.0" y1="70.0" x2="555.0" y2="98.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="555.0" cy="98.0" r="3" fill="currentColor"/><circle cx="555.0" cy="130.0" r="3" fill="currentColor"/><line x1="555.0" y1="130.0" x2="569.0" y2="102.0" stroke="#2f6bff" stroke-width="2.2"/><text x="579.0" y="114.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">A</text>
+<line x1="555.0" y1="130.0" x2="555.0" y2="160.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="550.0" y="190.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">NOT: A open, lamp on</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad1-logic-gates') AND cs.slug = 'main'), 'ad1-symbols', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 200">
+<path d="M40 32 h22 a18 18 0 0 1 0 36 h-22 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><line x1="24.0" y1="40.0" x2="40.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/><line x1="24.0" y1="60.0" x2="40.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/><line x1="80.0" y1="50.0" x2="96.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="66.0" y="86.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">AND</text>
+<text x="16.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="16.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<text x="104.0" y="50.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y</text>
+<path d="M200 32 q26 0 44 18 q-18 18 -44 18 q10 -18 0 -36 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><line x1="184.0" y1="40.0" x2="204.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/><line x1="184.0" y1="60.0" x2="204.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/><line x1="244.0" y1="50.0" x2="260.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="226.0" y="86.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">OR</text>
+<text x="176.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="176.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<text x="268.0" y="50.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y</text>
+<path d="M360 37 L384 50 L360 63 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="388.0" cy="50.0" r="4.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="344.0" y1="50.0" x2="360.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/><line x1="392.0" y1="50.0" x2="408.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="386.0" y="86.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">NOT</text>
+<text x="336.0" y="50.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="416.0" y="50.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y</text>
+<path d="M520 32 h22 a18 18 0 0 1 0 36 h-22 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="564.0" cy="50.0" r="4.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="504.0" y1="40.0" x2="520.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/><line x1="504.0" y1="60.0" x2="520.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/><line x1="568.0" y1="50.0" x2="584.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="546.0" y="86.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">NAND</text>
+<text x="496.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="496.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<text x="592.0" y="50.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y</text>
+<path d="M40 127 q26 0 44 18 q-18 18 -44 18 q10 -18 0 -36 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="88.0" cy="145.0" r="4.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="24.0" y1="135.0" x2="44.0" y2="135.0" stroke="currentColor" stroke-width="1.6"/><line x1="24.0" y1="155.0" x2="44.0" y2="155.0" stroke="currentColor" stroke-width="1.6"/><line x1="92.0" y1="145.0" x2="108.0" y2="145.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="66.0" y="181.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">NOR</text>
+<text x="16.0" y="135.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="16.0" y="155.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<text x="116.0" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y</text>
+<path d="M200 127 q26 0 44 18 q-18 18 -44 18 q10 -18 0 -36 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><path d="M194 127 q10 18 0 36" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><line x1="184.0" y1="135.0" x2="198.0" y2="135.0" stroke="currentColor" stroke-width="1.6"/><line x1="184.0" y1="155.0" x2="198.0" y2="155.0" stroke="currentColor" stroke-width="1.6"/><line x1="244.0" y1="145.0" x2="260.0" y2="145.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="226.0" y="181.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">XOR</text>
+<text x="176.0" y="135.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="176.0" y="155.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<text x="268.0" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y</text>
+<path d="M360 127 q26 0 44 18 q-18 18 -44 18 q10 -18 0 -36 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><path d="M354 127 q10 18 0 36" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="408.0" cy="145.0" r="4.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="344.0" y1="135.0" x2="358.0" y2="135.0" stroke="currentColor" stroke-width="1.6"/><line x1="344.0" y1="155.0" x2="358.0" y2="155.0" stroke="currentColor" stroke-width="1.6"/><line x1="412.0" y1="145.0" x2="428.0" y2="145.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="386.0" y="181.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">XNOR</text>
+<text x="336.0" y="135.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="336.0" y="155.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<text x="436.0" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad1-logic-gates') AND cs.slug = 'main'), 'ad1-nand', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 200">
+<path d="M60 52 h22 a18 18 0 0 1 0 36 h-22 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="104.0" cy="70.0" r="4.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="44.0" y1="60.0" x2="60.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/><line x1="44.0" y1="80.0" x2="60.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/><line x1="108.0" y1="70.0" x2="124.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="44.0,60.0 32.0,60.0 32.0,80.0 44.0,80.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="14.0,70.0 32.0,70.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="32.0" cy="70.0" r="3" fill="currentColor"/>
+<text x="8.0" y="70.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="134.0" y="70.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Ā</text>
+<text x="70.0" y="140.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">NOT: 1 gate</text>
+<path d="M200 52 h22 a18 18 0 0 1 0 36 h-22 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="244.0" cy="70.0" r="4.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="184.0" y1="60.0" x2="200.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/><line x1="184.0" y1="80.0" x2="200.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/><line x1="248.0" y1="70.0" x2="264.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M290 52 h22 a18 18 0 0 1 0 36 h-22 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="334.0" cy="70.0" r="4.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="274.0" y1="60.0" x2="290.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/><line x1="274.0" y1="80.0" x2="290.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/><line x1="338.0" y1="70.0" x2="354.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="264.0,70.0 266.0,70.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="274.0,60.0 266.0,60.0 266.0,80.0 274.0,80.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="266.0" cy="70.0" r="3" fill="currentColor"/>
+<text x="176.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="176.0" y="80.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<text x="368.0" y="70.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">AB</text>
+<text x="270.0" y="140.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">AND: 2 gates</text>
+<path d="M440 27 h22 a18 18 0 0 1 0 36 h-22 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="484.0" cy="45.0" r="4.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="424.0" y1="35.0" x2="440.0" y2="35.0" stroke="currentColor" stroke-width="1.6"/><line x1="424.0" y1="55.0" x2="440.0" y2="55.0" stroke="currentColor" stroke-width="1.6"/><line x1="488.0" y1="45.0" x2="504.0" y2="45.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M440 107 h22 a18 18 0 0 1 0 36 h-22 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="484.0" cy="125.0" r="4.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="424.0" y1="115.0" x2="440.0" y2="115.0" stroke="currentColor" stroke-width="1.6"/><line x1="424.0" y1="135.0" x2="440.0" y2="135.0" stroke="currentColor" stroke-width="1.6"/><line x1="488.0" y1="125.0" x2="504.0" y2="125.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M550 67 h22 a18 18 0 0 1 0 36 h-22 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="594.0" cy="85.0" r="4.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="534.0" y1="75.0" x2="550.0" y2="75.0" stroke="currentColor" stroke-width="1.6"/><line x1="534.0" y1="95.0" x2="550.0" y2="95.0" stroke="currentColor" stroke-width="1.6"/><line x1="598.0" y1="85.0" x2="614.0" y2="85.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="424.0,35.0 412.0,35.0 412.0,55.0 424.0,55.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="396.0,45.0 412.0,45.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="412.0" cy="45.0" r="3" fill="currentColor"/>
+<text x="388.0" y="45.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<polyline points="424.0,115.0 412.0,115.0 412.0,135.0 424.0,135.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="396.0,125.0 412.0,125.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="412.0" cy="125.0" r="3" fill="currentColor"/>
+<text x="388.0" y="125.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<polyline points="504.0,45.0 520.0,45.0 520.0,75.0 534.0,75.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="504.0,125.0 520.0,125.0 520.0,95.0 534.0,95.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="512.0" y="32.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Ā</text>
+<text x="512.0" y="140.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B̄</text>
+<text x="636.0" y="85.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A+B</text>
+<text x="500.0" y="175.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">OR: 3 gates</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad1-logic-gates') AND cs.slug = 'main'), 'ad1-nand-nand', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 210">
+<path d="M40 32 h22 a18 18 0 0 1 0 36 h-22 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><line x1="24.0" y1="40.0" x2="40.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/><line x1="24.0" y1="60.0" x2="40.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/><line x1="80.0" y1="50.0" x2="96.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M40 112 h22 a18 18 0 0 1 0 36 h-22 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><line x1="24.0" y1="120.0" x2="40.0" y2="120.0" stroke="currentColor" stroke-width="1.6"/><line x1="24.0" y1="140.0" x2="40.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/><line x1="80.0" y1="130.0" x2="96.0" y2="130.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M135 72 q26 0 44 18 q-18 18 -44 18 q10 -18 0 -36 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><line x1="119.0" y1="80.0" x2="139.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/><line x1="119.0" y1="100.0" x2="139.0" y2="100.0" stroke="currentColor" stroke-width="1.6"/><line x1="179.0" y1="90.0" x2="195.0" y2="90.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="96.0,50.0 113.0,50.0 113.0,80.0 119.0,80.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="96.0,130.0 113.0,130.0 113.0,100.0 119.0,100.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="16.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="16.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<text x="16.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C</text>
+<text x="16.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">D</text>
+<text x="202.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y</text>
+<text x="110.0" y="180.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">AND-OR</text>
+<path d="M265 32 h22 a18 18 0 0 1 0 36 h-22 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="309.0" cy="50.0" r="4.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="249.0" y1="40.0" x2="265.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/><line x1="249.0" y1="60.0" x2="265.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/><line x1="313.0" y1="50.0" x2="329.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M265 112 h22 a18 18 0 0 1 0 36 h-22 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="309.0" cy="130.0" r="4.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="249.0" y1="120.0" x2="265.0" y2="120.0" stroke="currentColor" stroke-width="1.6"/><line x1="249.0" y1="140.0" x2="265.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/><line x1="313.0" y1="130.0" x2="329.0" y2="130.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M360 72 q26 0 44 18 q-18 18 -44 18 q10 -18 0 -36 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="360.0" cy="80.0" r="4.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="344.0" y1="80.0" x2="356.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/><circle cx="360.0" cy="100.0" r="4.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="344.0" y1="100.0" x2="356.0" y2="100.0" stroke="currentColor" stroke-width="1.6"/><line x1="404.0" y1="90.0" x2="420.0" y2="90.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="329.0,50.0 338.0,50.0 338.0,80.0 344.0,80.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="329.0,130.0 338.0,130.0 338.0,100.0 344.0,100.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="241.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="241.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<text x="241.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C</text>
+<text x="241.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">D</text>
+<text x="427.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y</text>
+<text x="335.0" y="180.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">two bubbles on each wire: no change</text>
+<path d="M490 32 h22 a18 18 0 0 1 0 36 h-22 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="534.0" cy="50.0" r="4.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="474.0" y1="40.0" x2="490.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/><line x1="474.0" y1="60.0" x2="490.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/><line x1="538.0" y1="50.0" x2="554.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M490 112 h22 a18 18 0 0 1 0 36 h-22 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="534.0" cy="130.0" r="4.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="474.0" y1="120.0" x2="490.0" y2="120.0" stroke="currentColor" stroke-width="1.6"/><line x1="474.0" y1="140.0" x2="490.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/><line x1="538.0" y1="130.0" x2="554.0" y2="130.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M585 72 h22 a18 18 0 0 1 0 36 h-22 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="629.0" cy="90.0" r="4.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="569.0" y1="80.0" x2="585.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/><line x1="569.0" y1="100.0" x2="585.0" y2="100.0" stroke="currentColor" stroke-width="1.6"/><line x1="633.0" y1="90.0" x2="649.0" y2="90.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="554.0,50.0 563.0,50.0 563.0,80.0 569.0,80.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="554.0,130.0 563.0,130.0 563.0,100.0 569.0,100.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="466.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="466.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<text x="466.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C</text>
+<text x="466.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">D</text>
+<text x="656.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y</text>
+<text x="560.0" y="180.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">the same circuit, NAND only</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad1-logic-gates') AND cs.slug = 'main'), 'ad1-glitch', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 220">
+<text x="40.0" y="45.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">X</text>
+<text x="40.0" y="105.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">X̄ (late)</text>
+<text x="40.0" y="170.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">Y = XOR</text>
+<polyline points="80.0,55.0 150.0,55.0 150.0,27.0 330.0,27.0 330.0,55.0 480.0,55.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="80.0,90.0 174.0,90.0 174.0,118.0 354.0,118.0 354.0,90.0 480.0,90.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="80.0,154.0 150.0,154.0 150.0,182.0 174.0,182.0 174.0,154.0 330.0,154.0 330.0,182.0 354.0,182.0 354.0,154.0 480.0,154.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="150.0" y1="18.0" x2="150.0" y2="190.0" stroke="currentColor" stroke-width="0.9" stroke-dasharray="5 4"/>
+<line x1="174.0" y1="18.0" x2="174.0" y2="190.0" stroke="currentColor" stroke-width="0.9" stroke-dasharray="5 4"/>
+<line x1="330.0" y1="18.0" x2="330.0" y2="190.0" stroke="currentColor" stroke-width="0.9" stroke-dasharray="5 4"/>
+<line x1="354.0" y1="18.0" x2="354.0" y2="190.0" stroke="currentColor" stroke-width="0.9" stroke-dasharray="5 4"/>
+<text x="162.0" y="204.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10 ns</text>
+<text x="342.0" y="204.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10 ns</text>
+<text x="254.0" y="72.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">for 10 ns both are 1: Y = 0</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad1-boolean-algebra'), 1, 'Boolean algebra', '## Algebra with only two numbers
 
-Variables take only the values 0 and 1. "+" means OR, "·" (or nothing) means AND, a bar means NOT.
+You found a circuit with nine gates that does the job. Your friend found one with two gates that does the same job. The friend''s circuit is cheaper, faster and fails less often. **Boolean algebra is the way to find the short one.** Every law below is a way to throw gates away.
+
+In this algebra a letter can only be 0 or 1. "+" means *or*, "·" (or nothing) means *and*, a bar means *not*. It looks like school algebra, and most school rules hold. But a few results look wrong at first, like $1 + 1 = 1$. Read it as words: "yes or yes" is yes.
+
+**A safe way to prove anything here:** try all cases. With one letter there are only two. This is something you could never do in school algebra.
+
+## Laws of Boolean algebra
+
+### Laws with one letter
+
+Think of a switch $A$ in a circuit with another part that is always on (1) or always off (0).
+
+- $A + 0 = A$: a dead switch in parallel changes nothing. $A\cdot1 = A$: a closed switch in series changes nothing.
+- $A + 1 = 1$: with a wire in parallel, the lamp is always on. $A\cdot0 = 0$: with a cut in series, always off.
+- $A + A = A$ and $A\cdot A = A$: two switches moved by the same finger are one switch.
+- $A + \bar A = 1$: one of the two is always closed. $A\cdot\bar A = 0$: they are never closed together.
+
+### The law that school algebra does not have
+
+$A(B + C) = AB + AC$ is known from school. But here the other one is true as well:
+
+$$A + BC = (A + B)(A + C)$$
+
+**Proof.** Multiply out the right side: $AA + AC + AB + BC$. Now $AA = A$, and $A + AC + AB = A(1 + C + B) = A\cdot1 = A$. What is left is $A + BC$. In words: "I pass if I have a pass card, or both a ticket and an ID." You can also say: "I need (card or ticket) and (card or ID)."
+
+### Absorption: the small one swallows the big one
+
+$$A + AB = A(1 + B) = A$$
+
+In words: "I come if it is Sunday, or if it is Sunday and sunny." The second part adds nothing. **A term with more letters is a smaller set**, and it lies inside the term with fewer letters.
+
+![Circles for A and B: AB lies inside A, so A + AB = A; and A plus the rest of B is A + B](fig:ad1-venn)
+
+$$A + \bar AB = A + B$$
+
+In words: "I come if I am invited, or if I am not invited but it is my friend''s party." If the first part fails, "not invited" is true anyway, so you need not say it. To prove it, use the law above: $(A + \bar A)(A + B) = 1\cdot(A + B)$. This one is used in nearly every exam question.
+
+### De Morgan: break the bar, change the sign
+
+Your mother says: "It is not true that you washed **and** dried the plates." Then you did not wash them, **or** you did not dry them. So
+
+$$\overline{AB} = \bar A + \bar B$$
+
+And "it is not true that A or B came" means that A did not come **and** B did not come:
+
+$$\overline{A + B} = \bar A\,\bar B$$
+
+For a long expression: change every AND into OR, every OR into AND, and put a bar on every letter. Take care to keep the brackets.
+
+### Consensus: the go-between is not needed
+
+$$AB + \bar AC + BC = AB + \bar AC$$
+
+Why may $BC$ go? $BC$ is 1 only when $B = C = 1$. In that case, either $A = 1$, and then $AB$ is already 1; or $A = 0$, and then $\bar AC$ is already 1. So $BC$ never does anything alone.
+
+**How to spot it:** two terms contain a letter and its opposite. Drop that letter and join what is left: this is the term you may throw away.
 
 ```formula
 | Law | AND form | OR form |
@@ -278,264 +997,535 @@ Variables take only the values 0 and 1. "+" means OR, "·" (or nothing) means AN
 | Null | $A \cdot 0 = 0$ | $A + 1 = 1$ |
 | Idempotent | $AA = A$ | $A + A = A$ |
 | Complement | $A\bar A = 0$ | $A + \bar A = 1$ |
-| Involution | $\bar{\bar A} = A$ | |
-| Commutative, associative | $AB = BA$ | $A + B = B + A$ |
 | Distributive | $A(B + C) = AB + AC$ | $A + BC = (A + B)(A + C)$ |
 | Absorption | $A(A + B) = A$ | $A + AB = A$ |
-| Redundant literal | $A(\bar A + B) = AB$ | $A + \bar AB = A + B$ |
+| Short form | $A(\bar A + B) = AB$ | $A + \bar AB = A + B$ |
 | **De Morgan** | $\overline{AB} = \bar A + \bar B$ | $\overline{A + B} = \bar A\bar B$ |
-| **Consensus** | $AB + \bar AC + BC = AB + \bar AC$ | $(A + B)(\bar A + C)(B + C) = (A + B)(\bar A + C)$ |
+| **Consensus** | $(A + B)(\bar A + C)(B + C) = (A + B)(\bar A + C)$ | $AB + \bar AC + BC = AB + \bar AC$ |
 ```
 
-```remember
-- De Morgan in words: break the bar and change the sign (AND ↔ OR).
-- The second distributive law $A + BC = (A + B)(A + C)$ has no counterpart in ordinary algebra: it is often asked.
-- Consensus: in $XY + \bar XZ + YZ$ the term $YZ$ (made from the two others by dropping $X$) is redundant.
-```
+**Duality.** Look at the two columns. Exchange AND with OR and 0 with 1 in any true law, and you get another true law. So you only need to learn half of the table.
 
-```example Worked example 1: consensus
+```example Worked example 1: consensus (GATE 2017)
 Simplify $AB + A\bar C + BC$.
-:::given $AB + A\bar C + BC$
+:::given $\given{AB + A\bar C + BC}$
 :::find simplest form
-:::idea Two terms with C and C̄ already cover the term without C. So it is not needed.
-:::step The terms $A\bar C$ and $BC$ contain $\bar C$ and $C$; their consensus is $A \cdot B$.
-$AB$ is the consensus term
-:::step A consensus term is redundant.
+:::idea Which letter appears both ways? $C$ and $\bar C$. The term without it is the go-between.
+:::step The two terms with $\bar C$ and $C$.
+$A\bar C$ and $BC$
+:::step Drop $C$, join the rest.
+$A\cdot B$
+:::step That is exactly the third term. Throw it away.
 $A\bar C + BC$
-:::answer $\ans{BC + A\bar C}$
-Check $A = 1, B = 1, C = 0$: original $1 + 1 + 0 = 1$; result $0 + 1 = 1$. ✓
-:::remember **Consensus: XY + X̄Z + YZ = XY + X̄Z.**
+:::answer $\ans{A\bar C + BC}$
+Check with $A = B = 1$, $C = 0$: before $1 + 1 + 0 = 1$, after $1 + 0 = 1$.
+:::remember **X and X̄ in two terms: the rest joined is not needed.**
 ```
 
-```example Worked example 2: multiply out and cancel
+```example Worked example 2: multiply out and absorb (GATE 2004)
 Simplify $Y = (\bar ABC + D)(\bar AD + \bar B\bar C)$.
-:::given $(\bar ABC + D)(\bar AD + \bar B\bar C)$
+:::given $\given{(\bar ABC + D)(\bar AD + \bar B\bar C)}$
 :::find simplest form
-:::idea Multiply out like school algebra; then drop zeros (A·Ā) and what lies inside a larger term.
-:::step First × first.
-$\bar ABC \cdot \bar AD = \bar ABCD$
-:::step First × second.
-$\bar ABC \cdot \bar B\bar C = 0$ (contains $B\bar B$)
-:::step Second × first.
-$D \cdot \bar AD = \bar AD$
-:::step Second × second.
-$D\bar B\bar C$
-:::step Add.
-$\bar ABCD + \bar AD + \bar B\bar CD$
-:::step $\bar ABCD$ is absorbed by $\bar AD$.
+:::idea Multiply as in school. Then strike out what is zero, and what lies inside a bigger term.
+:::step $\bar ABC\cdot\bar AD$.
+$\bar ABCD$
+:::step $\bar ABC\cdot\bar B\bar C$ contains $B\bar B$.
+$0$
+:::step $D\cdot\bar AD$.
+$\bar AD$
+:::step $D\cdot\bar B\bar C$.
+$\bar B\bar CD$
+:::step $\bar ABCD$ lies inside $\bar AD$.
 $\bar AD + \bar B\bar CD$
 :::answer $\ans{Y = \bar AD + \bar B\bar CD}$
-:::remember **X + XY = X.**
+:::remember **B·B̄ = 0 kills a term. More letters: lies inside.**
+```
+
+```example Worked example 3: a long bar (GATE 2016)
+Simplify $\overline{(a + \bar b + c + \bar d) + (b + \bar c)}$.
+:::given $\given{\overline{(a + \bar b + c + \bar d) + (b + \bar c)}}$
+:::find simplest form
+:::idea Look inside before you break the bar. Is something always true there?
+:::step Inside we have $\bar b$ and $b$, joined by OR.
+$\bar b + b = 1$
+:::step 1 or anything is 1.
+inside = 1
+:::step The bar over it.
+$\bar1 = 0$
+:::answer $\ans{0}$
+:::remember **First hunt for A + Ā = 1 and A·Ā = 0.** It can save the whole question.
+```
+
+```example Worked example 4: four variables (GATE 2024)
+Simplify $F = \bar P\bar Q + \bar PQS + P\bar Q\bar R\bar S + P\bar QR\bar S$.
+:::given $\given{F}$ with four terms
+:::find simplest form
+:::idea Pair up terms that differ in one letter only. That letter falls out.
+:::step Last two terms: only $R$ differs.
+$P\bar Q\bar S(\bar R + R) = P\bar Q\bar S$
+:::step First two terms: take out $\bar P$.
+$\bar P(\bar Q + QS) = \bar P(\bar Q + S)$
+:::step Write it all.
+$\bar P\bar Q + \bar PS + P\bar Q\bar S$
+:::step $\bar P\bar Q$ and $P\bar Q\bar S$: take out $\bar Q$.
+$\bar Q(\bar P + P\bar S) = \bar Q(\bar P + \bar S)$
+:::step Now.
+$\bar P\bar Q + \bar Q\bar S + \bar PS$
+:::step $\bar Q\bar S$ and $\bar PS$ have $S$ both ways. The go-between is $\bar P\bar Q$. Throw it away.
+$\bar Q\bar S + \bar PS$
+:::answer $\ans{F = \bar PS + \bar Q\bar S}$
+:::remember **Pair, shorten with A + ĀB, then look for a consensus.** With 4 letters a K-map (next lesson) is safer.
 ```
 
 ## Canonical forms: minterms and maxterms
 
+A designer often starts from a table: "for these inputs the output must be 1". How do you get an expression from a table?
+
+**Way 1: say when it is 1.** For each row with a 1, write an AND of all the letters that is true for this row **only**. For the row $ABC = 101$ it is $A\bar BC$: a letter that is 0 gets a bar, so that it counts as 1. Such a product is called a **minterm**. Join them with OR. This is the **sum of products**, SOP.
+
+**Way 2: say when it is 0.** For each row with a 0, write an OR of all the letters that is **false** for this row only. For 101 it is $\bar A + B + \bar C$: put in $1, 0, 1$ and all three parts are 0. So here a letter that is **1** gets the bar. This is a **maxterm**. Join them with AND, so that each one can pull the result down to 0. This is the **product of sums**, POS.
+
+![A truth table: the rows with 1 give minterms, the rows with 0 give maxterms](fig:ad1-minmax)
+
+Each row has a number: read its bits as a binary number. So row 101 is number 5, its minterm is $m_5$ and its maxterm $M_5$.
+
+**How the two hang together.** By De Morgan, $\overline{A\bar BC} = \bar A + B + \bar C$. So $\overline{m_5} = M_5$. And every row holds either a 1 or a 0. So the numbers that are **missing** in the SOP list are exactly the POS list.
+
 ```definition
-- **Minterm** $m_i$: a product (AND) term containing every variable once, true for exactly one input combination. With $A$ as MSB, $m_5$ for $ABC = 101$ is $A\bar BC$ (a 0 bit gets a bar).
-- **Maxterm** $M_i$: a sum (OR) term containing every variable once, **false** for exactly one combination. $M_5$ for 101 is $\bar A + B + \bar C$ (a 1 bit gets a bar).
-- **SOP** (sum of products): $F = \sum m(\dots)$ lists the rows where $F = 1$.
-- **POS** (product of sums): $F = \prod M(\dots)$ lists the rows where $F = 0$.
-- The same function: $\sum m(\text{ones}) = \prod M(\text{zeros})$; the two lists together contain every row once.
-- $\overline{m_i} = M_i$.
+- **Minterm** $m_i$: AND of all letters, 1 for row $i$ only. A letter that is 0 gets a bar.
+- **Maxterm** $M_i$: OR of all letters, 0 for row $i$ only. A letter that is 1 gets a bar.
+- $F = \sum m(\text{rows with }1) = \prod M(\text{rows with }0)$.
+- $\bar F = \sum m(\text{rows with }0)$. $\overline{m_i} = M_i$.
+- "Canonical" means: every term holds every letter.
 ```
 
-```example Worked example 3: SOP to POS
-$F = ABC + \bar A\bar BC + A\bar BC + \bar ABC + \bar A\bar B\bar C$. Write F as a product of maxterms.
-:::given five minterms of A, B, C
+```example Worked example 5: SOP to POS (GATE 2015)
+$F = ABC + \bar A\bar BC + A\bar BC + \bar ABC + \bar A\bar B\bar C$. Write $F$ as a product of sums.
+:::given $\given{\text{five minterms}}$, $A$ the first bit
 :::find POS
-:::idea Where is F zero? These rows make the maxterms, with every sign turned.
-:::step Minterm numbers ($A$ MSB).
+:::idea Turn the terms into row numbers. The missing numbers are the answer.
+:::step Row numbers.
 $ABC = 7,\ \bar A\bar BC = 1,\ A\bar BC = 5,\ \bar ABC = 3,\ \bar A\bar B\bar C = 0$
-:::step Missing rows (where F = 0).
-$2, 4, 6$
-:::step Maxterms: $M_2 = (A + \bar B + C)$, $M_4 = (\bar A + B + C)$, $M_6 = (\bar A + \bar B + C)$.
-$F = (A + \bar B + C)(\bar A + B + C)(\bar A + \bar B + C)$
-:::answer $\ans{F = \prod M(2, 4, 6)}$
-:::remember **SOP: ones. POS: the missing numbers.**
+:::step Which of 0 to 7 are missing?
+2, 4, 6
+:::step Row 2 = 010.
+$M_2 = A + \bar B + C$
+:::step Row 4 = 100.
+$M_4 = \bar A + B + C$
+:::step Row 6 = 110.
+$M_6 = \bar A + \bar B + C$
+:::answer $\ans{F = (A + \bar B + C)(\bar A + B + C)(\bar A + \bar B + C)}$
+Shorter: rows 2, 4, 6 together are "$C = 0$ but not row 0". So $F = C + \bar A\bar B$.
+:::remember **SOP: the ones. POS: the missing numbers, bars the other way.**
 ```
+
+```example Worked example 6: factors that differ in one letter (GATE 2025)
+Simplify $f = (\bar u + \bar v + \bar w + \bar x)(\bar u + \bar v + \bar w + x)(\bar u + v + \bar w + \bar x)(\bar u + v + \bar w + x)$.
+:::given $\given{\text{four factors of a POS}}$
+:::find simplest form
+:::idea In a POS, $(K + x)(K + \bar x) = K$. It is the mirror image of $Kx + K\bar x = K$.
+:::step First two factors: only $x$ differs.
+$\bar u + \bar v + \bar w$
+:::step Last two factors: only $x$ differs.
+$\bar u + v + \bar w$
+:::step These two differ only in $v$.
+$\bar u + \bar w$
+:::answer $\ans{f = \bar u + \bar w = \overline{uw}}$
+:::remember **(K + x)(K + x̄) = K.**
+```
+
+```watchout
+- $\overline{AB}\ne\bar A\,\bar B$. Breaking the bar changes the sign.
+- You may not "subtract" or "divide": from $A + B = A + C$ it does **not** follow that $B = C$.
+- In a minterm the 0 gets the bar, in a maxterm the 1 gets it.
+- The order of the letters fixes the row numbers. Check which letter is the MSB.
+```
+
+## The reason behind each result
+
+- **$A + AB = A$:** more letters means a smaller set, inside the bigger one.
+- **$A + \bar AB = A + B$:** if the first part fails, $\bar A$ is true anyway.
+- **De Morgan:** "not both" means one of them is missing.
+- **Consensus:** whichever value the letter has, one of the two other terms already covers it.
+- **$\sum m = \prod M$ of the missing:** every row is either a 1 or a 0.
 
 ## How the exam asks it
 
-- De Morgan, absorption, $A + \bar AB = A + B$, $A + BC = (A + B)(A + C)$, consensus.
-- Minterm: product true for one row; maxterm: sum false for one row.
-- $\sum m(\text{ones}) = \prod M(\text{zeros})$.
+### What APSC asks
+<!-- exam: apsc -->
+
+- Short simplifications: $A + \bar AB = A + B$, $A + AB = A$, $(A + B)(A + C) = A + BC$.
+- De Morgan''s two laws. $A + 1 = 1$, $A + A = A$.
+- Minterm and maxterm of a row.
+
+### What GATE asks
+<!-- exam: gate -->
+
+- "Simplifies to", with three or four letters (2004, 2016, 2017, 2024, 2025). Look for zeros and ones first, then pairs, then consensus.
+- SOP into POS and back (2015).
+- In the exam you can also **test the options**: put in one row where two options differ.
 
 **Typical GATE-style question:** The expression A + A''B simplifies to (A) A (B) B (C) A + B (D) AB. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad1-k-maps'), 1, 'Karnaugh maps', '## The Karnaugh map
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad1-boolean-algebra') AND cs.slug = 'main'), 'ad1-venn', '<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 210">
+<rect x="10.0" y="12.0" width="240.0" height="158.0" rx="8" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<circle cx="98.0" cy="90.0" r="60.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.22" stroke-width="2"/>
+<polygon points="130.0,140.8 134.9,137.3 139.5,133.3 143.7,128.9 147.4,124.1 150.5,119.0 153.2,113.5 155.3,107.9 156.8,102.0 157.7,96.0 158.0,90.0 157.7,84.0 156.8,78.0 155.3,72.1 153.2,66.5 150.5,61.0 147.4,55.9 143.7,51.1 139.5,46.7 134.9,42.7 130.0,39.2 130.0,39.2 125.1,42.7 120.5,46.7 116.3,51.1 112.6,55.9 109.5,61.0 106.8,66.5 104.7,72.1 103.2,78.0 102.3,84.0 102.0,90.0 102.3,96.0 103.2,102.0 104.7,107.9 106.8,113.5 109.5,119.0 112.6,124.1 116.3,128.9 120.5,133.3 125.1,137.3 130.0,140.8" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.5" stroke-width="2" stroke-linejoin="round"/>
+<text x="130.0" y="90.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">AB</text>
+<circle cx="162.0" cy="90.0" r="60.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.2"/>
+<text x="60.0" y="90.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">A</text>
+<text x="208.0" y="42.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<text x="130.0" y="192.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">AB lies inside A:  A + AB = A</text>
+<rect x="310.0" y="12.0" width="240.0" height="158.0" rx="8" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<circle cx="398.0" cy="90.0" r="60.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.22" stroke-width="2"/>
+<polygon points="430.0,140.8 435.6,143.9 441.5,146.4 447.6,148.2 453.9,149.4 460.2,150.0 466.6,149.8 473.0,149.0 479.2,147.5 485.2,145.3 491.0,142.5 496.4,139.2 501.4,135.2 506.0,130.8 510.1,125.8 513.7,120.5 516.6,114.8 519.0,108.9 520.6,102.7 521.7,96.4 522.0,90.0 521.7,83.6 520.6,77.3 519.0,71.1 516.6,65.2 513.7,59.5 510.1,54.2 506.0,49.2 501.4,44.8 496.4,40.8 491.0,37.5 485.2,34.7 479.2,32.5 473.0,31.0 466.6,30.2 460.2,30.0 453.9,30.6 447.6,31.8 441.5,33.6 435.6,36.1 430.0,39.2 430.0,39.2 434.9,42.7 439.5,46.7 443.7,51.1 447.4,55.9 450.5,61.0 453.2,66.5 455.3,72.1 456.8,78.0 457.7,84.0 458.0,90.0 457.7,96.0 456.8,102.0 455.3,107.9 453.2,113.5 450.5,119.0 447.4,124.1 443.7,128.9 439.5,133.3 434.9,137.3 430.0,140.8" stroke="#e5484d" fill="#e5484d" fill-opacity="0.3" stroke-width="2" stroke-linejoin="round"/>
+<text x="490.0" y="90.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">ĀB</text>
+<circle cx="462.0" cy="90.0" r="60.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.2"/>
+<text x="360.0" y="90.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">A</text>
+<text x="508.0" y="42.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<text x="430.0" y="192.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A and the rest of B:  A + ĀB = A + B</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad1-boolean-algebra') AND cs.slug = 'main'), 'ad1-minmax', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 270">
+<text x="40.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">row</text>
+<text x="110.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">A B C</text>
+<text x="180.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">F</text>
+<rect x="22.0" y="36.0" width="180.0" height="24.0" rx="0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.1" stroke-width="0.6"/>
+<text x="40.0" y="48.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="110.0" y="48.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0 0 0</text>
+<text x="180.0" y="48.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">0</text>
+<line x1="206.0" y1="48.0" x2="240.0" y2="48.0" stroke="#e5484d" stroke-width="1.2"/><polygon points="246.0,48.0 240.0,50.7 240.0,45.3" fill="#e5484d"/>
+<text x="256.0" y="48.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">maxterm  A+B+C</text>
+<rect x="22.0" y="61.0" width="180.0" height="24.0" rx="0" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.1" stroke-width="0.6"/>
+<text x="40.0" y="73.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="110.0" y="73.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0 0 1</text>
+<text x="180.0" y="73.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">1</text>
+<line x1="206.0" y1="73.0" x2="240.0" y2="73.0" stroke="#1f9d55" stroke-width="1.2"/><polygon points="246.0,73.0 240.0,75.7 240.0,70.3" fill="#1f9d55"/>
+<text x="256.0" y="73.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">minterm  ĀB̄C</text>
+<rect x="22.0" y="86.0" width="180.0" height="24.0" rx="0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.1" stroke-width="0.6"/>
+<text x="40.0" y="98.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="110.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0 1 0</text>
+<text x="180.0" y="98.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">0</text>
+<line x1="206.0" y1="98.0" x2="240.0" y2="98.0" stroke="#e5484d" stroke-width="1.2"/><polygon points="246.0,98.0 240.0,100.7 240.0,95.3" fill="#e5484d"/>
+<text x="256.0" y="98.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">maxterm  A+B̄+C</text>
+<rect x="22.0" y="111.0" width="180.0" height="24.0" rx="0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.1" stroke-width="0.6"/>
+<text x="40.0" y="123.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<text x="110.0" y="123.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0 1 1</text>
+<text x="180.0" y="123.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">0</text>
+<line x1="206.0" y1="123.0" x2="240.0" y2="123.0" stroke="#e5484d" stroke-width="1.2"/><polygon points="246.0,123.0 240.0,125.7 240.0,120.3" fill="#e5484d"/>
+<text x="256.0" y="123.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">maxterm  A+B̄+C̄</text>
+<rect x="22.0" y="136.0" width="180.0" height="24.0" rx="0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.1" stroke-width="0.6"/>
+<text x="40.0" y="148.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<text x="110.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 0 0</text>
+<text x="180.0" y="148.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">0</text>
+<line x1="206.0" y1="148.0" x2="240.0" y2="148.0" stroke="#e5484d" stroke-width="1.2"/><polygon points="246.0,148.0 240.0,150.7 240.0,145.3" fill="#e5484d"/>
+<text x="256.0" y="148.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">maxterm  Ā+B+C</text>
+<rect x="22.0" y="161.0" width="180.0" height="24.0" rx="0" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.1" stroke-width="0.6"/>
+<text x="40.0" y="173.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<text x="110.0" y="173.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 0 1</text>
+<text x="180.0" y="173.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">1</text>
+<line x1="206.0" y1="173.0" x2="240.0" y2="173.0" stroke="#1f9d55" stroke-width="1.2"/><polygon points="246.0,173.0 240.0,175.7 240.0,170.3" fill="#1f9d55"/>
+<text x="256.0" y="173.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">minterm  AB̄C</text>
+<rect x="22.0" y="186.0" width="180.0" height="24.0" rx="0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.1" stroke-width="0.6"/>
+<text x="40.0" y="198.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6</text>
+<text x="110.0" y="198.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 1 0</text>
+<text x="180.0" y="198.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">0</text>
+<line x1="206.0" y1="198.0" x2="240.0" y2="198.0" stroke="#e5484d" stroke-width="1.2"/><polygon points="246.0,198.0 240.0,200.7 240.0,195.3" fill="#e5484d"/>
+<text x="256.0" y="198.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">maxterm  Ā+B̄+C</text>
+<rect x="22.0" y="211.0" width="180.0" height="24.0" rx="0" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.1" stroke-width="0.6"/>
+<text x="40.0" y="223.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">7</text>
+<text x="110.0" y="223.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 1 1</text>
+<text x="180.0" y="223.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">1</text>
+<line x1="206.0" y1="223.0" x2="240.0" y2="223.0" stroke="#1f9d55" stroke-width="1.2"/><polygon points="246.0,223.0 240.0,225.7 240.0,220.3" fill="#1f9d55"/>
+<text x="256.0" y="223.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">minterm  ABC</text>
+<text x="440.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">SOP: OR of the green ones.</text><text x="440.0" y="109.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">Each is 1 in its own row only.</text>
+<text x="440.0" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">POS: AND of the red ones.</text><text x="440.0" y="179.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">Each is 0 in its own row only.</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad1-k-maps'), 1, 'Karnaugh maps', '## Why a map, when we have algebra?
 
-A **Karnaugh map** (K-map) is the truth table drawn as a grid so that **neighbouring cells differ in one variable only**. The rows and columns are therefore labelled in **Gray-code order**: 00, 01, **11**, 10. Cells on opposite edges are also neighbours (the map wraps round like a cylinder), and so are the four corners.
+The laws of the last lesson work, but they need luck. Which two terms should you pair? Did you miss a consensus? Are you really at the end? In 1953 Maurice Karnaugh gave a better way: **draw the truth table so that terms that can be joined lie side by side**. Then the eye does the work that algebra left to luck.
 
-```definition
-- 2 variables: 2 × 2 cells; 3 variables: 2 × 4; 4 variables: 4 × 4.
-- Put 1 in each cell where the function is 1 (from the minterm list), 0 elsewhere, and X for a **don''t care** (an input that never occurs or whose output does not matter).
-- A **group** (implicant) is a rectangle of $1, 2, 4, 8, \dots$ adjacent cells, all 1 (or X).
-- A **prime implicant** is a group that cannot be made any bigger. An **essential** prime implicant covers some 1 that no other prime implicant covers.
-```
+What lets two terms join? They must differ in **one letter only**: $AB\bar C + ABC = AB(\bar C + C) = AB$. That letter falls out. So all we need is a drawing in which **neighbours differ in one letter only**.
 
-```formula
-Reading a group: keep the variables that stay **the same** over the whole group (a variable that is 0 appears with a bar); drop those that change.
-- A group of $2^k$ cells in an $n$-variable map gives a term with $n - k$ literals.
-- **SOP**: group the 1s. **POS**: group the 0s; each group gives a sum term, written with the variables **complemented** compared to SOP (a variable that is 1 over the group appears with a bar).
-- Don''t cares are used only when they make a group bigger.
-```
+## The Karnaugh map
 
-```remember
-Rules for the simplest answer:
-1. Make the groups as **large** as possible.
-2. Use as **few** groups as possible.
-3. Every 1 must be in at least one group; groups may overlap.
-4. Start with the 1s that can be grouped in only one way (they give the essential prime implicants).
-```
+### How it is drawn
 
-```example Worked example 1: a 3-variable map
-Minimise $f(X, Y, Z) = \sum m(2, 3, 4, 5)$ and list its prime implicants.
-:::given $\given{\sum m(2, 3, 4, 5)}$, $X$ the MSB
-:::find prime implicants
-:::idea Neighbours differ in one letter only, and that letter falls out.
-:::step Minterms in binary.
-$2 = 010,\ 3 = 011,\ 4 = 100,\ 5 = 101$
-:::step Pair 2 and 3: X = 0, Y = 1 stay fixed, Z changes.
-$\bar XY$
-:::step Pair 4 and 5: X = 1, Y = 0 stay fixed, Z changes.
-$X\bar Y$
-:::step No bigger group is possible (2, 3 and 4, 5 are not neighbours of each other).
-two prime implicants
-:::answer $\ans{f = \bar XY + X\bar Y}$
-:::remember **Pair: 1 letter gone, four: 2, eight: 3.**
-```
+Take four letters $A, B, C, D$, so 16 rows. Draw a square of 4 × 4 boxes, with $AB$ down the side and $CD$ along the top. In plain counting order the columns would be 00, 01, 10, 11. But from 01 to 10 **two** bits change, so these neighbours could not be joined. Use the Gray order instead:
 
-```example Worked example 2: with a don''t care
-$F(A, B, C) = m_0 + m_2 + m_3 + m_5 + m_7$ with a don''t care at $m_1$. Simplify.
-:::given ones at 0, 2, 3, 5, 7; X at 1
-:::find simplest SOP
-:::idea A don''t care is a joker: use it as 1 where it makes a group larger.
-:::step Rows with A = 0 are 0, 1, 2, 3: all 1 or X.
-group of 4: $\bar A$
-:::step Rows with C = 1 are 1, 3, 5, 7: all 1 or X.
-group of 4: $C$
-:::step Every 1 is covered.
-$\bar A + C$
-:::answer $\ans{F = \bar A + C}$
-Without the don''t care, $m_1$ could not be used and the groups would be smaller.
-:::remember **Take jokers only when they help.**
-```
+$$00,\quad 01,\quad \mathbf{11},\quad 10$$
 
-```example Worked example 3: a POS from the zeros
-Find the minimal POS of $F(A, B, C, D) = \sum m(0, 1, 3, 7, 11)$.
-:::given ones at 0, 1, 3, 7, 11
-:::find minimal POS
-:::idea For POS group the zeros, and write each letter the other way round.
-:::step Zeros.
-$2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 15$
-:::step Group of zeros 4, 5, 12, 13 ($B = 1$, $C = 0$).
-$(\bar B + C)$
-:::step Group 8, 9, 12, 13 ($A = 1$, $C = 0$).
-$(\bar A + C)$
-:::step Group 12, 13, 14, 15 ($A = 1$, $B = 1$).
-$(\bar A + \bar B)$
-:::step Group 2, 6, 10, 14 ($C = 1$, $D = 0$).
-$(\bar C + D)$
-:::answer $\ans{F = (\bar B + C)(\bar A + C)(\bar A + \bar B)(\bar C + D)}$
-Check: $m_7 = 0111$: $(\bar 1 + 1)(1 + 1)(1 + 0)(0 + 1) = 1$. ✓
-:::remember **Zero group B = 1, C = 0 → (B̄ + C).**
-```
+Now one bit changes at each step. And from the last (10) back to the first (00) only one bit changes too. So the left and right edges are neighbours, and so are top and bottom. **Think of the map as printed on a ball: it has no edges.** Even its four corners touch.
+
+![The 4-variable map with its row numbers; the order 00, 01, 11, 10 makes neighbours differ in one bit, also across the edges](fig:ad1-kmap-numbers)
+
+Learn the box numbers. In each row of the map they run 0, 1, 3, 2 (not 0, 1, 2, 3), and the third and fourth map rows start with 12 and 8.
+
+### How a group is read
+
+Circle two neighbours with 1: one letter falls out. Circle four in a square or a row: two letters fall out. Eight: three letters. Why only 1, 2, 4, 8 and never 3 or 6? Because each letter that falls out must appear both ways, with all combinations. $k$ letters give $2^k$ boxes.
+
+To read a group, ask for each letter: is it the **same** in the whole group? If it is always 1, write it. If it is always 0, write it with a bar. If it changes, leave it out.
 
 ![A 4-variable K-map: one square group and one corner group give F = BD + B''D''](fig:ad1-kmap)
 
+In this picture the square has $B = 1$ and $D = 1$ all over, while $A$ and $C$ change: $BD$. The four corners have $B = 0$ and $D = 0$: $\bar B\bar D$.
+
+### Prime and essential
+
+- An **implicant** is any legal group of ones.
+- A **prime implicant** is a group that cannot grow any more.
+- An **essential** prime implicant holds at least one 1 that no other prime implicant can reach. You **must** take it.
+
+![Prime implicants of one map: two are essential, the third only covers ones that are covered already](fig:ad1-prime)
+
+So the recipe is:
+
+1. Find a 1 that can be grouped in only one way. Draw its largest group. It is essential.
+2. Repeat until no such 1 is left.
+3. If some ones are still free, cover them with as few large groups as possible.
+4. Look once more: is there a group whose ones are all covered by others? Take it away.
+
+```definition
+- 2 letters: 2 × 2 boxes. 3 letters: 2 × 4. 4 letters: 4 × 4. Order 00, 01, 11, 10.
+- **Group**: 1, 2, 4, 8 or 16 neighbouring boxes in a rectangle, all with 1 (or X).
+- **Prime implicant**: a group that cannot grow. **Essential**: covers a 1 that no other prime implicant covers.
+```
+
+```formula
+- A group of $2^k$ boxes in a map with $n$ letters gives a term with $n - k$ letters.
+- **SOP**: circle the **ones**. A letter that is 0 gets a bar.
+- **POS**: circle the **zeros**. A letter that is 1 gets a bar. Each group is a sum, and the sums are multiplied.
+```
+
+```example Worked example 1: a 3-variable map (GATE 2012)
+Find the prime implicants of $f(X, Y, Z) = \sum m(2, 3, 4, 5)$.
+:::given $\given{\sum m(2, 3, 4, 5)}$, $X$ the MSB
+:::find the prime implicants
+:::idea Put the ones in and ask how far each group can grow.
+:::step Write the numbers in bits.
+$2 = 010,\ 3 = 011,\ 4 = 100,\ 5 = 101$
+:::step 2 and 3: $X = 0$, $Y = 1$ stay, $Z$ changes.
+$\bar XY$
+:::step 4 and 5: $X = 1$, $Y = 0$ stay, $Z$ changes.
+$X\bar Y$
+:::step Can 2 join 4? 010 and 100 differ in two bits.
+no
+:::answer $\ans{\bar XY \text{ and } X\bar Y}$. Together they are $X\oplus Y$.
+:::remember **Pair: 1 letter gone. Four: 2 gone. Eight: 3 gone.**
+```
+
+```example Worked example 2: a 4-variable map (GATE 2014 numbers)
+Minimise $F(A, B, C, D) = \sum m(0, 1, 3, 7, 11)$.
+:::given ones at $\given{0, 1, 3, 7, 11}$
+:::find the simplest SOP
+:::idea Start with the lonely ones: those with a single neighbour.
+:::step 7 = 0111. Its neighbours are 3, 5, 6, 15. Only 3 is a 1.
+3 and 7: $\bar ACD$
+:::step 11 = 1011. Its neighbours are 3, 9, 10, 15. Only 3 is a 1.
+3 and 11: $\bar BCD$
+:::step 0 = 0000. Its neighbours are 1, 2, 4, 8. Only 1 is a 1.
+0 and 1: $\bar A\bar B\bar C$
+:::step All ones covered? 0, 1, 3, 7, 11.
+yes. The pair 1 and 3 is not needed.
+:::answer $\ans{F = \bar A\bar B\bar C + \bar ACD + \bar BCD}$
+:::remember **Begin with the 1 that has only one way out.**
+```
+
+### Don''t care: the joker
+
+Sometimes an input combination never happens. A BCD digit is never 1010 to 1111. Or it happens, but nobody minds what the output is. Mark such a box with **X**. It is a joker: count it as 1 if that makes a group larger, otherwise as 0. You never have to cover it.
+
+```example Worked example 3: with a don''t care (GATE 2018)
+$F(A, B, C) = m_0 + m_2 + m_3 + m_5 + m_7$ with a don''t care at $m_1$. Simplify.
+:::given ones at $\given{0, 2, 3, 5, 7}$; X at $\given{1}$
+:::find the simplest SOP
+:::idea Would the joker make a big group? Then use it.
+:::step $A = 0$: boxes 0, 1, 2, 3 hold 1, X, 1, 1.
+a group of 4: $\bar A$
+:::step $C = 1$: boxes 1, 3, 5, 7 hold X, 1, 1, 1.
+a group of 4: $C$
+:::step Are 0, 2, 3, 5, 7 all covered?
+yes
+:::answer $\ans{F = \bar A + C}$
+Without the joker it would be $\bar A\bar C + AC + \bar AB$, more than twice as many gates.
+:::remember **A joker may be used twice, or not at all.**
+```
+
+### POS: circle the zeros
+
+If the table has few zeros, or if NOR gates are wanted, work with the zeros. Circle the zeros, and you get the simplest $\bar F$. Put a bar over it, and De Morgan turns it into sums. That is why the bars come out the other way round: a letter that is 1 in the group of zeros gets the bar.
+
+```example Worked example 4: a POS (GATE 2015)
+$f(A, B, C, D) = \prod M(0, 1, 3, 4, 5, 7, 9, 11, 12, 13, 14, 15)$. Find the simplest POS.
+:::given zeros at $\given{0, 1, 3, 4, 5, 7, 9, 11, 12, 13, 14, 15}$
+:::find the simplest POS
+:::idea Twelve zeros and only four ones (2, 6, 8, 10). Circle the zeros in groups as large as possible.
+:::step $D = 1$: boxes 1, 3, 5, 7, 9, 11, 13, 15. All zero.
+a group of 8: the factor $\bar D$
+:::step $A = 1, B = 1$: boxes 12, 13, 14, 15.
+a group of 4: $(\bar A + \bar B)$
+:::step $A = 0, C = 0$: boxes 0, 1, 4, 5.
+a group of 4: $(A + C)$
+:::step All twelve covered? 0, 4 by the last, 12, 14 by the second, the odd ones by the first.
+yes
+:::answer $\ans{f = \bar D(A + C)(\bar A + \bar B)}$
+Check with 8 = 1000: $1\cdot(1)\cdot(0 + 1) = 1$. Good, 8 is a one.
+:::remember **Zeros: circle, then write each letter the other way round and join with +.**
+```
+
+### When the map in the question looks strange
+
+GATE often changes the names: $PQ$ along the top and $RS$ down the side, or $C$ down and $AB$ along the top. Don''t force it into your own order. **Read the labels, not the numbers.** A group is read from the labels at its side and top.
+
+```example Worked example 5: a map with labels turned (GATE 2019)
+Columns $PQ$ = 00, 01, 11, 10. Rows $RS$: row 00 is 0 1 1 0, rows 01 and 11 are 1 1 1 1, row 10 is 0 1 1 0. Find the output.
+:::given the map above
+:::find simplest expression
+:::idea Two big blocks jump to the eye: the middle columns, and the middle rows.
+:::step Middle columns are $PQ = 01$ and $11$. $Q = 1$ in both, all rows.
+a group of 8: $Q$
+:::step Middle rows are $RS = 01$ and $11$. $S = 1$ in both, all columns.
+a group of 8: $S$
+:::answer $\ans{Q + S}$
+:::remember **A group of 8 in a 4-letter map is a single letter.**
+```
+
+```watchout
+- The order is 00, 01, **11**, 10. Filling the third column with 10 is the most common mistake of all.
+- Overlapping groups are fine. A group of 3 or 6 is never allowed, an L-shape neither.
+- The simplest answer may not be unique. If yours is not among the options, look for another equally good cover.
+- In POS a letter that is 1 over the zeros gets the bar.
+```
+
+## From the map to the gates
+<!-- exam: gate -->
+
+GATE 2010 and 2014 asked for the **circuit** of a map. An SOP gives AND gates followed by one OR, or NAND gates all through. A POS gives OR gates followed by one AND, or NOR gates all through. So "using NOR gates only" is a hint: circle the zeros.
+
+```example Worked example 6: NOR gates only
+$F = \bar D(A + C)(\bar A + \bar B)$. How many 2-input or 3-input NOR gates are needed if the inverted letters are given?
+:::given a POS with three factors, $\given{\text{one is a single letter}}$
+:::find the NOR circuit
+:::idea NOR-NOR is OR-AND. A single letter skips the first level, so it must be given the other way round.
+:::step First level.
+$\overline{A + C}$ and $\overline{\bar A + \bar B}$: two NOR gates
+:::step The last NOR gets both and $D$ (not $\bar D$).
+$\overline{D + \overline{A + C} + \overline{\bar A + \bar B}}$
+:::step De Morgan.
+$\bar D(A + C)(\bar A + \bar B)$
+:::answer $\ans{3 \text{ NOR gates}}$
+:::remember **NOR only: POS. NAND only: SOP. A single letter goes in turned round.**
+```
+
+## The reason behind each result
+
+- **Gray order:** neighbours must differ in one letter, or they cannot join.
+- **Edges and corners touch:** from 10 back to 00 only one bit changes.
+- **Groups of 1, 2, 4, 8:** each letter that falls out doubles the number of boxes.
+- **Largest groups:** each doubling removes one more letter from the term.
+- **Bars turned in POS:** you circle $\bar F$ and then De Morgan turns it over.
+
 ## How the exam asks it
 
-- Gray-code order 00, 01, 11, 10; edges and corners are neighbours.
-- Biggest groups of 1, 2, 4, 8; fewest groups; don''t cares only if they help.
-- SOP from 1s; POS from 0s (complemented literals).
-- Prime implicant: a group that cannot grow; essential: covers a 1 no other covers.
+### What APSC asks
+<!-- exam: apsc -->
+
+- Order of the labels: 00, 01, 11, 10 (Gray code).
+- A group of 8 in a 4-variable map: a term with 1 letter. A group of 4: 2 letters. A pair: 3.
+- What an X means.
+
+### What GATE asks
+<!-- exam: gate -->
+
+- Read a given map (2003, 2010, 2016, 2017, 2019). About one minute each.
+- Don''t care (2018), POS from maxterms (2015), prime implicants (2012).
+- Choose the circuit that belongs to the map (2010, 2014).
 
 **Typical GATE-style question:** In a 4-variable K-map, a group of 8 adjacent 1s gives a term with (A) 3 literals (B) 2 literals (C) 1 literal (D) 0 literals. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad1-k-maps') AND cs.slug = 'main'), 'ad1-kmap', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 330">
-<line x1="170.0" y1="70.0" x2="394.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
-<line x1="170.0" y1="70.0" x2="170.0" y2="294.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
-<line x1="170.0" y1="126.0" x2="394.0" y2="126.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
-<line x1="226.0" y1="70.0" x2="226.0" y2="294.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
-<line x1="170.0" y1="182.0" x2="394.0" y2="182.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
-<line x1="282.0" y1="70.0" x2="282.0" y2="294.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
-<line x1="170.0" y1="238.0" x2="394.0" y2="238.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
-<line x1="338.0" y1="70.0" x2="338.0" y2="294.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
-<line x1="170.0" y1="294.0" x2="394.0" y2="294.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
-<line x1="394.0" y1="70.0" x2="394.0" y2="294.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
-<text x="198.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">00</text>
-<text x="152.0" y="102.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">00</text>
-<text x="254.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">01</text>
-<text x="152.0" y="158.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">01</text>
-<text x="310.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">11</text>
-<text x="152.0" y="214.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">11</text>
-<text x="366.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text>
-<text x="152.0" y="270.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text>
-<text x="140.0" y="48.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">AB \ CD</text>
-<text x="198.0" y="103.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
-<text x="254.0" y="103.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#999">0</text>
-<text x="310.0" y="103.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#999">0</text>
-<text x="366.0" y="103.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
-<text x="198.0" y="159.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#999">0</text>
-<text x="254.0" y="159.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
-<text x="310.0" y="159.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
-<text x="366.0" y="159.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#999">0</text>
-<text x="198.0" y="215.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#999">0</text>
-<text x="254.0" y="215.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
-<text x="310.0" y="215.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
-<text x="366.0" y="215.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#999">0</text>
-<text x="198.0" y="271.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
-<text x="254.0" y="271.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#999">0</text>
-<text x="310.0" y="271.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#999">0</text>
-<text x="366.0" y="271.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
-<rect x="232" y="132" width="100" height="100" rx="14" stroke="#1f9d55" fill="none" stroke-width="2.4"/>
-<rect x="178" y="78" width="40" height="40" rx="12" stroke="#2f6bff" fill="none" stroke-width="2.4"/>
-<rect x="346" y="78" width="40" height="40" rx="12" stroke="#2f6bff" fill="none" stroke-width="2.4"/>
-<rect x="178" y="246" width="40" height="40" rx="12" stroke="#2f6bff" fill="none" stroke-width="2.4"/>
-<rect x="346" y="246" width="40" height="40" rx="12" stroke="#2f6bff" fill="none" stroke-width="2.4"/>
-<text x="430.0" y="140.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">green square: B = 1 and D = 1 → BD</text>
-<text x="430.0" y="166.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">blue corners wrap round the edges:</text>
-<text x="430.0" y="184.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">B = 0 and D = 0 → B''D''</text>
-<text x="430.0" y="220.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">F = BD + B''D''</text>
-<text x="330.0" y="315.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">rows and columns go 00, 01, 11, 10 (Gray code), so neighbours differ in one bit</text>
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad1-k-maps') AND cs.slug = 'main'), 'ad1-kmap-numbers', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 270">
+<line x1="90.0" y1="62.0" x2="274.0" y2="62.0" stroke="currentColor" stroke-width="1.3"/><line x1="90.0" y1="108.0" x2="274.0" y2="108.0" stroke="currentColor" stroke-width="1.3"/><line x1="90.0" y1="154.0" x2="274.0" y2="154.0" stroke="currentColor" stroke-width="1.3"/><line x1="90.0" y1="200.0" x2="274.0" y2="200.0" stroke="currentColor" stroke-width="1.3"/><line x1="90.0" y1="246.0" x2="274.0" y2="246.0" stroke="currentColor" stroke-width="1.3"/><line x1="90.0" y1="62.0" x2="90.0" y2="246.0" stroke="currentColor" stroke-width="1.3"/><line x1="136.0" y1="62.0" x2="136.0" y2="246.0" stroke="currentColor" stroke-width="1.3"/><line x1="182.0" y1="62.0" x2="182.0" y2="246.0" stroke="currentColor" stroke-width="1.3"/><line x1="228.0" y1="62.0" x2="228.0" y2="246.0" stroke="currentColor" stroke-width="1.3"/><line x1="274.0" y1="62.0" x2="274.0" y2="246.0" stroke="currentColor" stroke-width="1.3"/><text x="113.0" y="51.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">00</text><text x="159.0" y="51.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">01</text><text x="205.0" y="51.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">11</text><text x="251.0" y="51.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text><text x="74.0" y="85.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">00</text><text x="74.0" y="131.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">01</text><text x="74.0" y="177.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">11</text><text x="74.0" y="223.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text><text x="70.0" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">AB \ CD</text><text x="113.0" y="85.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor"> 0</text><text x="159.0" y="85.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor"> 1</text><text x="205.0" y="85.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor"> 3</text><text x="251.0" y="85.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor"> 2</text><text x="113.0" y="131.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor"> 4</text><text x="159.0" y="131.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor"> 5</text><text x="205.0" y="131.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor"> 7</text><text x="251.0" y="131.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor"> 6</text><text x="113.0" y="177.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor"> 12</text><text x="159.0" y="177.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor"> 13</text><text x="205.0" y="177.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor"> 15</text><text x="251.0" y="177.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor"> 14</text><text x="113.0" y="223.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor"> 8</text><text x="159.0" y="223.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor"> 9</text><text x="205.0" y="223.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor"> 11</text><text x="251.0" y="223.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor"> 10</text>
+<rect x="182.0" y="40.0" width="46.0" height="206.0" rx="0" stroke="#d9822b" fill="none" fill-opacity="1" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="205.0" y="260.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">11 comes third</text>
+<line x1="278.0" y1="85.0" x2="300.0" y2="85.0" stroke="#2f6bff" stroke-width="2"/><polygon points="308.0,85.0 300.0,88.6 300.0,81.4" fill="#2f6bff"/>
+<text x="340.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Next to each other: one bit differs.</text><text x="340.0" y="99.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">So two neighbours lose one letter.</text>
+<text x="340.0" y="134.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">Leave on the right, come back on the left:</text><text x="340.0" y="153.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">2 (0010) and 0 (0000) are neighbours.</text>
+<text x="340.0" y="188.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">The same from bottom to top:</text><text x="340.0" y="207.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">8 (1000) and 0 (0000).</text>
+<line x1="113.0" y1="250.0" x2="113.0" y2="258.0" stroke="#1f9d55" stroke-width="2"/><polygon points="113.0,266.0 109.4,258.0 116.6,258.0" fill="#1f9d55"/>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad1-k-maps') AND cs.slug = 'main'), 'ad1-kmap', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 300">
+<line x1="110.0" y1="60.0" x2="310.0" y2="60.0" stroke="currentColor" stroke-width="1.3"/><line x1="110.0" y1="110.0" x2="310.0" y2="110.0" stroke="currentColor" stroke-width="1.3"/><line x1="110.0" y1="160.0" x2="310.0" y2="160.0" stroke="currentColor" stroke-width="1.3"/><line x1="110.0" y1="210.0" x2="310.0" y2="210.0" stroke="currentColor" stroke-width="1.3"/><line x1="110.0" y1="260.0" x2="310.0" y2="260.0" stroke="currentColor" stroke-width="1.3"/><line x1="110.0" y1="60.0" x2="110.0" y2="260.0" stroke="currentColor" stroke-width="1.3"/><line x1="160.0" y1="60.0" x2="160.0" y2="260.0" stroke="currentColor" stroke-width="1.3"/><line x1="210.0" y1="60.0" x2="210.0" y2="260.0" stroke="currentColor" stroke-width="1.3"/><line x1="260.0" y1="60.0" x2="260.0" y2="260.0" stroke="currentColor" stroke-width="1.3"/><line x1="310.0" y1="60.0" x2="310.0" y2="260.0" stroke="currentColor" stroke-width="1.3"/><text x="135.0" y="49.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">00</text><text x="185.0" y="49.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">01</text><text x="235.0" y="49.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">11</text><text x="285.0" y="49.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text><text x="94.0" y="85.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">00</text><text x="94.0" y="135.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">01</text><text x="94.0" y="185.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">11</text><text x="94.0" y="235.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text><text x="90.0" y="34.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">AB \ CD</text><text x="135.0" y="85.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">1</text><text x="185.0" y="85.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#8b8b99">0</text><text x="235.0" y="85.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#8b8b99">0</text><text x="285.0" y="85.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">1</text><text x="135.0" y="135.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#8b8b99">0</text><text x="185.0" y="135.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">1</text><text x="235.0" y="135.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">1</text><text x="285.0" y="135.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#8b8b99">0</text><text x="135.0" y="185.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#8b8b99">0</text><text x="185.0" y="185.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">1</text><text x="235.0" y="185.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">1</text><text x="285.0" y="185.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#8b8b99">0</text><text x="135.0" y="235.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">1</text><text x="185.0" y="235.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#8b8b99">0</text><text x="235.0" y="235.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#8b8b99">0</text><text x="285.0" y="235.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">1</text>
+<rect x="165.0" y="115.0" width="90.0" height="90.0" rx="12" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="2.4"/>
+<rect x="117.0" y="67.0" width="36.0" height="36.0" rx="12" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.4"/>
+<rect x="267.0" y="67.0" width="36.0" height="36.0" rx="12" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.4"/>
+<rect x="117.0" y="217.0" width="36.0" height="36.0" rx="12" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.4"/>
+<rect x="267.0" y="217.0" width="36.0" height="36.0" rx="12" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.4"/>
+<text x="360.0" y="100.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">green square: B = 1 and D = 1 all over,</text><text x="360.0" y="119.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">A and C change: BD</text>
+<text x="360.0" y="156.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">blue corners touch across the edges:</text><text x="360.0" y="175.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">B = 0 and D = 0: B̄D̄</text>
+<text x="360.0" y="214.0" font-size="16" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="700">F = BD + B̄D̄</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad1-k-maps') AND cs.slug = 'main'), 'ad1-prime', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 210">
+<line x1="90.0" y1="66.0" x2="282.0" y2="66.0" stroke="currentColor" stroke-width="1.3"/><line x1="90.0" y1="114.0" x2="282.0" y2="114.0" stroke="currentColor" stroke-width="1.3"/><line x1="90.0" y1="162.0" x2="282.0" y2="162.0" stroke="currentColor" stroke-width="1.3"/><line x1="90.0" y1="66.0" x2="90.0" y2="162.0" stroke="currentColor" stroke-width="1.3"/><line x1="138.0" y1="66.0" x2="138.0" y2="162.0" stroke="currentColor" stroke-width="1.3"/><line x1="186.0" y1="66.0" x2="186.0" y2="162.0" stroke="currentColor" stroke-width="1.3"/><line x1="234.0" y1="66.0" x2="234.0" y2="162.0" stroke="currentColor" stroke-width="1.3"/><line x1="282.0" y1="66.0" x2="282.0" y2="162.0" stroke="currentColor" stroke-width="1.3"/><text x="114.0" y="55.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">00</text><text x="162.0" y="55.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">01</text><text x="210.0" y="55.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">11</text><text x="258.0" y="55.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text><text x="74.0" y="90.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text><text x="74.0" y="138.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text><text x="70.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A \ BC</text><text x="114.0" y="90.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#8b8b99">0</text><text x="162.0" y="90.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">1</text><text x="210.0" y="90.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">1</text><text x="258.0" y="90.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#8b8b99">0</text><text x="114.0" y="138.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#8b8b99">0</text><text x="162.0" y="138.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#8b8b99">0</text><text x="210.0" y="138.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">1</text><text x="258.0" y="138.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">1</text>
+<rect x="143.0" y="71.0" width="86.0" height="38.0" rx="12" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="2.4"/>
+<rect x="191.0" y="119.0" width="86.0" height="38.0" rx="12" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.4"/>
+<rect x="195.0" y="75.0" width="30.0" height="78.0" rx="12" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="2.4"/>
+<text x="320.0" y="60.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">ĀC: essential. Only it reaches the 1 at 001.</text>
+<text x="320.0" y="92.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">AB: essential. Only it reaches the 1 at 110.</text>
+<text x="320.0" y="124.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">BC: prime, but both its ones</text><text x="320.0" y="143.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">are covered already. Leave it out.</text>
+<text x="320.0" y="180.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="700">F = ĀC + AB</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad1-chapter-summary'), 1, 'Chapter 1 at a glance', '## The whole chapter on one page
+
+### The chain of ideas
+
+1. Noise makes two levels the safe choice, so machines count in **base 2**. Hex and octal are only short names for groups of 4 and 3 bits.
+2. A register goes round after $2^n$, so $2^n - N$ acts like $-N$. That is **2''s complement**.
+3. Decisions are made by **gates**. NAND alone (or NOR alone) can make all of them.
+4. **Boolean algebra** throws gates away. A **K-map** does the same with the eye.
 
 ### Formulas and rules
 
 ```formula
 - Hex digit = 4 bits; octal digit = 3 bits; group from the point outwards.
-- 2''s complement = 1''s complement + 1; $n$-bit range $-2^{n-1}$ to $2^{n-1} - 1$.
+- Whole part: divide, read upwards. Fraction: multiply, read downwards.
+- 2''s complement = flip + 1 = $2^n - N$; range $-2^{n-1}$ to $2^{n-1} - 1$; first bit is worth $-2^{n-1}$.
 - $A + \bar AB = A + B$; $A + BC = (A + B)(A + C)$; $A + AB = A$; $A(A + B) = A$.
 - De Morgan: $\overline{AB} = \bar A + \bar B$, $\overline{A + B} = \bar A\bar B$.
 - Consensus: $AB + \bar AC + BC = AB + \bar AC$.
-- $\sum m(\text{ones}) = \prod M(\text{zeros})$; minterm: 0 bit → barred; maxterm: 1 bit → barred.
+- $\sum m(\text{ones}) = \prod M(\text{zeros})$; minterm: 0 gets the bar; maxterm: 1 gets the bar.
 - XOR: $A \oplus B = A\bar B + \bar AB$; $X \oplus X = 0$, $X \oplus \bar X = 1$, $X \oplus 1 = \bar X$.
-- NAND–NAND = AND–OR; NOR–NOR = OR–AND.
+- NAND-NAND = AND-OR (SOP); NOR-NOR = OR-AND (POS).
+- K-map: a group of $2^k$ boxes in an $n$-letter map leaves $n - k$ letters.
 ```
 
-### One-line facts that are asked again and again
+### Facts that are asked again and again
 
 ```remember
 - Universal gates: NAND and NOR only.
-- Output 1 when all inputs are 0: NOR (and NAND, NOT, XNOR). "NOR or EX-NOR" is the usual answer pair.
+- Output 1 when all inputs are 0: NOR (and NAND, NOT, XNOR).
 - Two-way staircase switch: XOR.
-- XOR of many bits: 1 for an odd number of 1s (parity).
-- BCD codes 1010–1111 are invalid (e.g. 1100).
+- XOR of many bits: 1 for an odd number of ones (parity).
+- BCD codes 1010 to 1111 are invalid (for example 1100).
 - Gray code: one bit changes at a time; K-map labels follow it.
 - 4FAD (hex) = 0100 1111 1010 1101.
 - $(A + B)(A + C) = A + BC$.
 - 8-bit 2''s complement range: −128 to +127.
+- Overflow: two numbers of the same sign give a result of the other sign.
 ```
 
 ### Traps
 
 ```watchout
-- K-map order is 00, 01, **11**, 10, not 00, 01, 10, 11.
-- In a POS from a K-map, a variable that is 1 over a group of zeros appears **barred**.
+- K-map order is 00, 01, **11**, 10.
+- In a POS from a K-map, a letter that is 1 over a group of zeros appears **barred**.
 - Don''t cares are optional: use them only to make groups bigger.
-- A number of the form $1xxx$ in 2''s complement is negative.
+- An $n$-bit 2''s complement number is negative only if its first bit is 1.
+- Breaking a bar changes AND into OR.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad2-adders'), 1, 'Adders and subtractors', '## Combinational vs sequential
@@ -2349,19 +3339,25 @@ About 1.6 kHz; gain 3 ($R_3/R_4 = 2$).
 ', '**Answer: (B) 253.632.**
 
 ### The idea
-One octal digit = 3 bits, one hex digit = 4 bits. So go through binary, and group from the **point** outwards.
+Hexadecimal and octal are two short ways to write binary. One hex digit stands for **4** bits, one octal digit for **3** bits ($2^4 = 16$, $2^3 = 8$). So we go through binary: write out the bits, and group them anew.
+
+The important rule: start grouping at the **point** and go outwards, to the left and to the right. Fill up with zeros at the outer ends.
 
 ### This question, step by step
-1. 1010 1011 . 1100 1101
-2. 10 101 011 . 110 011 01**0**
-3. 253.632. Option **(B)**.
+1. Hex to bits: A = 1010, B = 1011, C = 1100, D = 1101. So $1010\,1011\,.\,1100\,1101$.
+2. Left of the point, in threes from the point: $10\ 101\ 011$, filled up to $010\ 101\ 011$ = **2 5 3**.
+3. Right of the point: $110\ 011\ 01$, filled up to $110\ 011\ 010$ = **6 3 2**.
+4. Result: **253.632**, option **(B)**.
 
 ### Why not the others
-- **(A) 253.314** groups the fraction from the right end. The great trap.
-- **(C)**, **(D)** whole part grouped from the left.
+- **(A) 253.314** groups the fraction from its right end, with the missing zero in front. This is the main trap. After the point a missing zero belongs at the **end**, because $.01$ is $.010$, not $.001$.
+- **(C)** and **(D)** begin with 526: the whole part was grouped from the left.
+
+### Check
+$AB_{16} = 10\times16 + 11 = 171$ and $253_8 = 128 + 40 + 3 = 171$ ✓.
 
 ```remember
-**From the point: whole part leftwards, fraction rightwards. Fill with zeros at the ends.**
+Always group **from the point outwards**. Hex 4 bits, octal 3 bits.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-33', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -2369,19 +3365,25 @@ One octal digit = 3 bits, one hex digit = 4 bits. So go through binary, and grou
 ', solution_md = '**Answer: (B) 253.632.**
 
 ### The idea
-One octal digit = 3 bits, one hex digit = 4 bits. So go through binary, and group from the **point** outwards.
+Hexadecimal and octal are two short ways to write binary. One hex digit stands for **4** bits, one octal digit for **3** bits ($2^4 = 16$, $2^3 = 8$). So we go through binary: write out the bits, and group them anew.
+
+The important rule: start grouping at the **point** and go outwards, to the left and to the right. Fill up with zeros at the outer ends.
 
 ### This question, step by step
-1. 1010 1011 . 1100 1101
-2. 10 101 011 . 110 011 01**0**
-3. 253.632. Option **(B)**.
+1. Hex to bits: A = 1010, B = 1011, C = 1100, D = 1101. So $1010\,1011\,.\,1100\,1101$.
+2. Left of the point, in threes from the point: $10\ 101\ 011$, filled up to $010\ 101\ 011$ = **2 5 3**.
+3. Right of the point: $110\ 011\ 01$, filled up to $110\ 011\ 010$ = **6 3 2**.
+4. Result: **253.632**, option **(B)**.
 
 ### Why not the others
-- **(A) 253.314** groups the fraction from the right end. The great trap.
-- **(C)**, **(D)** whole part grouped from the left.
+- **(A) 253.314** groups the fraction from its right end, with the missing zero in front. This is the main trap. After the point a missing zero belongs at the **end**, because $.01$ is $.010$, not $.001$.
+- **(C)** and **(D)** begin with 526: the whole part was grouped from the left.
+
+### Check
+$AB_{16} = 10\times16 + 11 = 171$ and $253_8 = 128 + 40 + 3 = 171$ ✓.
 
 ```remember
-**From the point: whole part leftwards, fraction rightwards. Fill with zeros at the ends.**
+Always group **from the point outwards**. Hex 4 bits, octal 3 bits.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -2936,17 +3938,25 @@ The logic gate represented by the state diagram is
 ', '**Answer: (D) NAND.**
 
 ### The idea
-Look only where each input leads: 0X and 10 → 1; 11 → 0.
+A **state diagram** shows circles for the states and arrows for the changes. At each arrow stand the inputs that cause it. The "delay" in the question only means that the output changes a little later. It does not change the logic.
 
-### This question
-0 only for 11: NAND. Option **(D)**.
+So read it as a truth table: which inputs lead to $Q = 1$, and which to $Q = 0$? The X means "any value": 0X stands for 00 and 01.
+
+### This question, step by step
+1. Inputs 0X, so 00 and 01: the arrow leads to $Q = 1$.
+2. Input 10: also $Q = 1$.
+3. Input 11: $Q = 0$.
+4. The table: 00 → 1, 01 → 1, 10 → 1, 11 → 0. Only when **both** are 1 is the output 0. That is **NAND**, option **(D)**.
 
 ### Why not the others
-- **(C) AND** the other way round. The great trap.
-- **(A)**, **(B)** 00 gives 1 here.
+- **(C) AND** is exactly the opposite: 1 only for 11. This is the main trap, when the two states are read the wrong way round.
+- **(A) XOR** would give 0 for 00.
+- **(B) OR** would give 0 for 00 and 1 for 11.
+
+The old state does not matter here: the same inputs always lead to the same state. So it is a gate, not a flip-flop.
 
 ```remember
-**"0X" = 00 and 01 together.**
+Look for the input that gives the **single different** output. Only 11 → 0: NAND. Only 00 → 1: NOR.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2014-s3-q21', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -2958,17 +3968,25 @@ The logic gate represented by the state diagram is
 ', solution_md = '**Answer: (D) NAND.**
 
 ### The idea
-Look only where each input leads: 0X and 10 → 1; 11 → 0.
+A **state diagram** shows circles for the states and arrows for the changes. At each arrow stand the inputs that cause it. The "delay" in the question only means that the output changes a little later. It does not change the logic.
 
-### This question
-0 only for 11: NAND. Option **(D)**.
+So read it as a truth table: which inputs lead to $Q = 1$, and which to $Q = 0$? The X means "any value": 0X stands for 00 and 01.
+
+### This question, step by step
+1. Inputs 0X, so 00 and 01: the arrow leads to $Q = 1$.
+2. Input 10: also $Q = 1$.
+3. Input 11: $Q = 0$.
+4. The table: 00 → 1, 01 → 1, 10 → 1, 11 → 0. Only when **both** are 1 is the output 0. That is **NAND**, option **(D)**.
 
 ### Why not the others
-- **(C) AND** the other way round. The great trap.
-- **(A)**, **(B)** 00 gives 1 here.
+- **(C) AND** is exactly the opposite: 1 only for 11. This is the main trap, when the two states are read the wrong way round.
+- **(A) XOR** would give 0 for 00.
+- **(B) OR** would give 0 for 00 and 1 for 11.
+
+The old state does not matter here: the same inputs always lead to the same state. So it is a gate, not a flip-flop.
 
 ```remember
-**"0X" = 00 and 01 together.**
+Look for the input that gives the **single different** output. Only 11 → 0: NAND. Only 00 → 1: NOR.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s3-q21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -3145,17 +4163,24 @@ Four facts about EX-OR: with itself → 0, with its opposite → 1, with 0 → p
 ', '**Answer: (B) S is always either zero or even.**
 
 ### The idea
-Y is a **parity bit**: it is 1 just when the inputs have an odd number of ones. So it makes the total even.
+An **XOR** gate gives 1 when its two inputs are **different**. For several inputs in a chain, think of counting: the output is 1 when the number of 1s is **odd**. Each 1 flips the output once, like a light with several switches in a staircase.
 
-### This question
-Odd + 1 = even; even + 0 = even. Option **(B)**.
+So $Y$ tells whether the number of 1s among A, B, C, D is odd. This is used when data are sent: the extra bit $Y$ is sent along as a **parity bit**. If one bit is damaged on the way, the count no longer fits, and the receiver notices it.
+
+### This question, step by step
+1. Suppose A + B + C + D is **odd** (1 or 3). Then $Y = 1$. The sum $S$ = odd + 1 = **even**.
+2. Suppose it is **even** (0, 2 or 4). Then $Y = 0$. $S$ = even + 0 = **even**, or zero when all are 0.
+3. In every case $S$ is zero or even, option **(B)**.
+
+### Check
+$A = 1$, the others 0: $Y = 1$ and $S = 2$ ✓. All four 1: $Y = 0$ and $S = 4$ ✓.
 
 ### Why not the others
-- **(A)** Y alone tells odd; the sum with Y is even. The great trap.
-- **(C)**, **(D)** S is a count, never 1.
+- **(A)** says odd. This is the main trap: one thinks of $Y$ alone, which belongs to odd counts. But together with $Y$ the count becomes even.
+- **(C)** and **(D)** speak of $S = 1$. That never happens, since 1 is odd.
 
 ```remember
-**That is how a wrong bit on a line is noticed: the sum becomes odd.**
+XOR chain = **odd-ones detector**. Adding its output makes the number of 1s even.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-22', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -3165,17 +4190,24 @@ Odd + 1 = even; even + 0 = even. Option **(B)**.
 ', solution_md = '**Answer: (B) S is always either zero or even.**
 
 ### The idea
-Y is a **parity bit**: it is 1 just when the inputs have an odd number of ones. So it makes the total even.
+An **XOR** gate gives 1 when its two inputs are **different**. For several inputs in a chain, think of counting: the output is 1 when the number of 1s is **odd**. Each 1 flips the output once, like a light with several switches in a staircase.
 
-### This question
-Odd + 1 = even; even + 0 = even. Option **(B)**.
+So $Y$ tells whether the number of 1s among A, B, C, D is odd. This is used when data are sent: the extra bit $Y$ is sent along as a **parity bit**. If one bit is damaged on the way, the count no longer fits, and the receiver notices it.
+
+### This question, step by step
+1. Suppose A + B + C + D is **odd** (1 or 3). Then $Y = 1$. The sum $S$ = odd + 1 = **even**.
+2. Suppose it is **even** (0, 2 or 4). Then $Y = 0$. $S$ = even + 0 = **even**, or zero when all are 0.
+3. In every case $S$ is zero or even, option **(B)**.
+
+### Check
+$A = 1$, the others 0: $Y = 1$ and $S = 2$ ✓. All four 1: $Y = 0$ and $S = 4$ ✓.
 
 ### Why not the others
-- **(A)** Y alone tells odd; the sum with Y is even. The great trap.
-- **(C)**, **(D)** S is a count, never 1.
+- **(A)** says odd. This is the main trap: one thinks of $Y$ alone, which belongs to odd counts. But together with $Y$ the count becomes even.
+- **(C)** and **(D)** speak of $S = 1$. That never happens, since 1 is odd.
 
 ```remember
-**That is how a wrong bit on a line is noticed: the sum becomes odd.**
+XOR chain = **odd-ones detector**. Adding its output makes the number of 1s even.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -3229,17 +4261,29 @@ Odd + 1 = even; even + 0 = even. Option **(B)**.
 ', '**Answer: (C) XOR gate.**
 
 ### The idea
-One is on, the other is off: either this way or that way.
+Read a circuit from left to right and write the expression at each gate. A small circle or a NOT gate puts a bar on the letter. An AND gate multiplies, an OR gate adds.
 
-### This question
-$\bar XY+X\bar Y$: different. Option **(C)**.
+### This question, step by step
+1. Upper AND gate: $\bar X$ and $Y$ give $\bar XY$.
+2. Lower AND gate: $X$ and $\bar Y$ give $X\bar Y$.
+3. The OR gate adds them: $Z = \bar XY + X\bar Y$.
+4. In words: "Y without X, or X without Y". So Z is 1 when the inputs are **different**. This is **XOR**, option **(C)**.
+
+### Check
+| X | Y | Z |
+|---|---|---|
+| 0 | 0 | 0 |
+| 0 | 1 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 0 |
 
 ### Why not the others
-- **(D) XNOR** is $XY+\bar X\bar Y$. The great trap.
-- **(A)**, **(B)** no.
+- **(D) XNOR** is the opposite: 1 when the inputs are **equal**, $\bar X\bar Y + XY$. This is the main trap.
+- **(A) NAND** would give 1 for 00.
+- **(B) NOR** would give 1 **only** for 00.
 
 ```remember
-**XOR = "different". Two-way staircase switch.**
+One bar in each term: **XOR**. No bar in one term and two bars in the other: XNOR. A staircase light with two switches is an XOR.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-36', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -3249,17 +4293,29 @@ $\bar XY+X\bar Y$: different. Option **(C)**.
 ', solution_md = '**Answer: (C) XOR gate.**
 
 ### The idea
-One is on, the other is off: either this way or that way.
+Read a circuit from left to right and write the expression at each gate. A small circle or a NOT gate puts a bar on the letter. An AND gate multiplies, an OR gate adds.
 
-### This question
-$\bar XY+X\bar Y$: different. Option **(C)**.
+### This question, step by step
+1. Upper AND gate: $\bar X$ and $Y$ give $\bar XY$.
+2. Lower AND gate: $X$ and $\bar Y$ give $X\bar Y$.
+3. The OR gate adds them: $Z = \bar XY + X\bar Y$.
+4. In words: "Y without X, or X without Y". So Z is 1 when the inputs are **different**. This is **XOR**, option **(C)**.
+
+### Check
+| X | Y | Z |
+|---|---|---|
+| 0 | 0 | 0 |
+| 0 | 1 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 0 |
 
 ### Why not the others
-- **(D) XNOR** is $XY+\bar X\bar Y$. The great trap.
-- **(A)**, **(B)** no.
+- **(D) XNOR** is the opposite: 1 when the inputs are **equal**, $\bar X\bar Y + XY$. This is the main trap.
+- **(A) NAND** would give 1 for 00.
+- **(B) NOR** would give 1 **only** for 00.
 
 ```remember
-**XOR = "different". Two-way staircase switch.**
+One bar in each term: **XOR**. No bar in one term and two bars in the other: XNOR. A staircase light with two switches is an XOR.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -3594,16 +4650,23 @@ The simplified logical expression for the output (OUT) is:
 ', '**Answer: (B) 0.**
 
 ### The idea
-An AND needs both inputs at 1. The NOR is 1 only when x, y, z are all 0. But then the other branch has nothing.
+An AND gate is strict: its output is 1 only when **every** input is 1. So when a circuit ends in an AND gate, first ask: can its two inputs ever be 1 together? If not, the output is 0 for ever, and no algebra is needed.
 
-### This question
-$\bar x\bar y\bar z\cdot\bar y(x+z) = 0$ always. Option **(B)**.
+### This question, step by step
+1. First input: the NOR of x, y, z. A NOR is 1 only when **all** are 0: $\bar x\bar y\bar z$.
+2. Second input: the OR branch, $x\bar y + \bar yz$. For it to be 1, x or z must be **1**.
+3. The first wants x = 0 and z = 0. The second wants one of them to be 1. Both together are impossible.
+4. So OUT = **0** always, option **(B)**.
+
+### Check
+By algebra: $\bar x\bar y\bar z\cdot x\bar y$ contains $x\bar x = 0$, and $\bar x\bar y\bar z\cdot\bar yz$ contains $z\bar z = 0$ ✓.
 
 ### Why not the others
-**(C)** drops y. **(A)**, **(D)** no.
+- **(D) 1** would need the last gate always open.
+- **(A)** and **(C)** look like real expressions, and that is the trap: one expects a "nice" result. Test (C) with $x = 0, y = 0, z = 1$: it says 1. But the NOR gives 0, so OUT = 0.
 
 ```remember
-**Test the one case where the NOR is 1.** That is all it takes.
+The last gate is an AND: look for a **contradiction** between its inputs first.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2026-45', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -3615,16 +4678,23 @@ The simplified logical expression for the output (OUT) is:
 ', solution_md = '**Answer: (B) 0.**
 
 ### The idea
-An AND needs both inputs at 1. The NOR is 1 only when x, y, z are all 0. But then the other branch has nothing.
+An AND gate is strict: its output is 1 only when **every** input is 1. So when a circuit ends in an AND gate, first ask: can its two inputs ever be 1 together? If not, the output is 0 for ever, and no algebra is needed.
 
-### This question
-$\bar x\bar y\bar z\cdot\bar y(x+z) = 0$ always. Option **(B)**.
+### This question, step by step
+1. First input: the NOR of x, y, z. A NOR is 1 only when **all** are 0: $\bar x\bar y\bar z$.
+2. Second input: the OR branch, $x\bar y + \bar yz$. For it to be 1, x or z must be **1**.
+3. The first wants x = 0 and z = 0. The second wants one of them to be 1. Both together are impossible.
+4. So OUT = **0** always, option **(B)**.
+
+### Check
+By algebra: $\bar x\bar y\bar z\cdot x\bar y$ contains $x\bar x = 0$, and $\bar x\bar y\bar z\cdot\bar yz$ contains $z\bar z = 0$ ✓.
 
 ### Why not the others
-**(C)** drops y. **(A)**, **(D)** no.
+- **(D) 1** would need the last gate always open.
+- **(A)** and **(C)** look like real expressions, and that is the trap: one expects a "nice" result. Test (C) with $x = 0, y = 0, z = 1$: it says 1. But the NOR gives 0, so OUT = 0.
 
 ```remember
-**Test the one case where the NOR is 1.** That is all it takes.
+The last gate is an AND: look for a **contradiction** between its inputs first.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -3789,17 +4859,26 @@ Find the letter that appears both plain and with a bar (here $C$). Its two partn
 ', '**Answer: (D) 0.**
 
 ### The idea
-Look for a pair of opposites: b and $\bar b$ are both in the sum. So the sum is 1.
+Before you use De Morgan on a long expression, look at it from far away. In an OR (a sum) **one** single 1 makes the whole sum 1. And a letter together with its own bar is always 1, because one of the two must be true:
 
-### This question
-$\overline1 = 0$. Option **(D)**.
+```formula
+$$x + \bar x = 1 \qquad 1 + \text{anything} = 1$$
+```
+
+### This question, step by step
+1. Under the bar there are only plus signs. So the brackets do not matter. Write all letters in a row: $a + \bar b + c + \bar d + b + \bar c$.
+2. $b$ and $\bar b$ are both there: together 1. (So are $c$ and $\bar c$.)
+3. The whole sum is 1.
+4. With the bar on top: $\bar 1 = $ **0**, option **(D)**.
 
 ### Why not the others
-- **(A) 1** forgets the bar on top. The great trap.
-- **(B)**, **(C)** no.
+- **(A) 1** forgets the long bar. This is the main trap. One is happy to find $b + \bar b = 1$ and stops too early.
+- **(B)** and **(C)** keep a and b, as if something were left over. But after a 1 in an OR, nothing else counts.
+
+In the same way, in an AND a letter with its own bar gives 0: $x\bar x = 0$.
 
 ```remember
-**x + x̄ = 1, and 1 + anything = 1.**
+Sum with $x + \bar x$: **1**. Product with $x\bar x$: **0**. Then look at the bar on top.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2016-s2-q26', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -3807,17 +4886,26 @@ $\overline1 = 0$. Option **(D)**.
 ', solution_md = '**Answer: (D) 0.**
 
 ### The idea
-Look for a pair of opposites: b and $\bar b$ are both in the sum. So the sum is 1.
+Before you use De Morgan on a long expression, look at it from far away. In an OR (a sum) **one** single 1 makes the whole sum 1. And a letter together with its own bar is always 1, because one of the two must be true:
 
-### This question
-$\overline1 = 0$. Option **(D)**.
+```formula
+$$x + \bar x = 1 \qquad 1 + \text{anything} = 1$$
+```
+
+### This question, step by step
+1. Under the bar there are only plus signs. So the brackets do not matter. Write all letters in a row: $a + \bar b + c + \bar d + b + \bar c$.
+2. $b$ and $\bar b$ are both there: together 1. (So are $c$ and $\bar c$.)
+3. The whole sum is 1.
+4. With the bar on top: $\bar 1 = $ **0**, option **(D)**.
 
 ### Why not the others
-- **(A) 1** forgets the bar on top. The great trap.
-- **(B)**, **(C)** no.
+- **(A) 1** forgets the long bar. This is the main trap. One is happy to find $b + \bar b = 1$ and stops too early.
+- **(B)** and **(C)** keep a and b, as if something were left over. But after a 1 in an OR, nothing else counts.
+
+In the same way, in an AND a letter with its own bar gives 0: $x\bar x = 0$.
 
 ```remember
-**x + x̄ = 1, and 1 + anything = 1.**
+Sum with $x + \bar x$: **1**. Product with $x\bar x$: **0**. Then look at the bar on top.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -4245,40 +5333,68 @@ Test with $x = 1, y = 0$: $f = 0$.
     VALUES (subj, tid, 'NUMERICAL', 'A Boolean function is given as $$f = (\bar u + \bar v + \bar w + \bar x)\cdot(\bar u + \bar v + \bar w + x)\cdot(\bar u + v + \bar w + \bar x)\cdot(\bar u +...', 'A Boolean function is given as
 $$f = (\bar u + \bar v + \bar w + \bar x)\cdot(\bar u + \bar v + \bar w + x)\cdot(\bar u + v + \bar w + \bar x)\cdot(\bar u + v + \bar w + x)$$
 The simplified form of this function is represented by
-', '**Answer: (A) OR gate with $\bar u$ and $\bar w$.**
+', '**Answer: (A).**
 
 ### The idea
-All four brackets hold $\bar u+\bar w$. v and x appear in every combination: so they do not matter.
+Boolean algebra has one trick that does nearly all the work: if two terms are equal except for one letter, which is plain in one and barred in the other, that letter drops out.
 
-### This question
-$f = \bar u+\bar w$: option **(A)**.
+```formula
+$$A\,x + A\,\bar x = A \qquad (A + x)(A + \bar x) = A$$
+```
+
+The second form is used here, because the function is a **product of sums**. Why is it true? If x is 1, the second bracket is just A. If x is 0, the first one is. In both cases the product is A.
+
+### This question, step by step
+1. Brackets 1 and 2 differ only in x: together $(\bar u + \bar v + \bar w)$.
+2. Brackets 3 and 4 differ only in x: together $(\bar u + v + \bar w)$.
+3. These two differ only in v: together $(\bar u + \bar w)$.
+4. $f = \bar u + \bar w$: an OR gate whose inputs u and w go through NOT gates. Option **(A)**.
+
+Faster: look for the letters that stand **the same** in all four brackets. Only $\bar u$ and $\bar w$ do.
+
+### Check
+$u = w = 1$: every bracket can be made 0 by some choice of v and x, and all four choices are there. So $f = 0$ ✓. $\bar u + \bar w$ is also 0.
 
 ### Why not the others
-- **(B)** without the bars. The great trap.
-- **(C)**, **(D)** keep what cancels.
+- **(B)** $u + w$ forgets the bars. This is the main trap.
+- **(C)** and **(D)** keep v and x, just the two letters that drop out.
 
 ```remember
-$(P+x)(P+\bar x) = P$.
+Four brackets with all combinations of two letters: both letters vanish. **The common part stays.**
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2025-37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A Boolean function is given as $$f = (\bar u + \bar v + \bar w + \bar x)\cdot(\bar u + \bar v + \bar w + x)\cdot(\bar u + v + \bar w + \bar x)\cdot(\bar u +...'), stem_md = 'A Boolean function is given as
 $$f = (\bar u + \bar v + \bar w + \bar x)\cdot(\bar u + \bar v + \bar w + x)\cdot(\bar u + v + \bar w + \bar x)\cdot(\bar u + v + \bar w + x)$$
 The simplified form of this function is represented by
-', solution_md = '**Answer: (A) OR gate with $\bar u$ and $\bar w$.**
+', solution_md = '**Answer: (A).**
 
 ### The idea
-All four brackets hold $\bar u+\bar w$. v and x appear in every combination: so they do not matter.
+Boolean algebra has one trick that does nearly all the work: if two terms are equal except for one letter, which is plain in one and barred in the other, that letter drops out.
 
-### This question
-$f = \bar u+\bar w$: option **(A)**.
+```formula
+$$A\,x + A\,\bar x = A \qquad (A + x)(A + \bar x) = A$$
+```
+
+The second form is used here, because the function is a **product of sums**. Why is it true? If x is 1, the second bracket is just A. If x is 0, the first one is. In both cases the product is A.
+
+### This question, step by step
+1. Brackets 1 and 2 differ only in x: together $(\bar u + \bar v + \bar w)$.
+2. Brackets 3 and 4 differ only in x: together $(\bar u + v + \bar w)$.
+3. These two differ only in v: together $(\bar u + \bar w)$.
+4. $f = \bar u + \bar w$: an OR gate whose inputs u and w go through NOT gates. Option **(A)**.
+
+Faster: look for the letters that stand **the same** in all four brackets. Only $\bar u$ and $\bar w$ do.
+
+### Check
+$u = w = 1$: every bracket can be made 0 by some choice of v and x, and all four choices are there. So $f = 0$ ✓. $\bar u + \bar w$ is also 0.
 
 ### Why not the others
-- **(B)** without the bars. The great trap.
-- **(C)**, **(D)** keep what cancels.
+- **(B)** $u + w$ forgets the bars. This is the main trap.
+- **(C)** and **(D)** keep v and x, just the two letters that drop out.
 
 ```remember
-$(P+x)(P+\bar x) = P$.
+Four brackets with all combinations of two letters: both letters vanish. **The common part stays.**
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -4436,19 +5552,31 @@ is
 ', '**Answer: (A) $\bar PS + \bar Q\bar S$.**
 
 ### The idea
-Simplify step by step, or put it in a map.
+Boolean algebra has one trick that does nearly all the work: if two terms are equal except for one letter, which is plain in one and barred in the other, that letter drops out.
+
+```formula
+$$A\,x + A\,\bar x = A \qquad (A + x)(A + \bar x) = A$$
+```
+
+The second trick is **consensus**: in $\bar PS + \bar Q\bar S$ the letter S appears once plain and once barred. The product of the rest, $\bar P\bar Q$, is then already covered and may be left out. Why? If P and Q are both 0, either S = 1 (first term is 1) or S = 0 (second term is 1).
 
 ### This question, step by step
-1. Last two: $P\bar Q\bar S$
-2. First two: $\bar P(\bar Q+S)$
-3. $\bar Q\bar S$ joins from both sides; $\bar P\bar Q$ is then covered. Option **(A)**.
+1. The last two terms differ only in R: $P\bar Q\bar R\bar S + P\bar QR\bar S = P\bar Q\bar S$.
+2. With part of $\bar P\bar Q$: $P\bar Q\bar S + \bar P\bar Q\bar S = \bar Q\bar S$.
+3. $\bar PQS$ together with $\bar P\bar QS$ from the first term: $\bar PS$.
+4. Now $\bar P\bar Q$ is covered by these two. It falls away.
+5. $F = \bar PS + \bar Q\bar S$, option **(A)**.
+
+### Check
+$P = 0, Q = 1, S = 1$: the original has $\bar PQS = 1$. (A) gives 1 ✓.
 
 ### Why not the others
-- **(B)** loses $\bar PQS$. The great trap.
-- **(C)**, **(D)** no.
+- **(B)** $\bar P\bar Q + \bar Q\bar S$ gives 0 in that same row. This is the main trap: it loses the term with Q.
+- **(C)** gives 1 for $P = 0, Q = 1, S = 0$, where the original is 0.
+- **(D)** gives 1 for $P = Q = 1, S = 0$, where the original is 0.
 
 ```remember
-**Test: P=0, Q=1, S=1 must give 1.** Out goes (B).
+Merge neighbours first, then throw out the term that the others **already cover**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2024-24', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -4458,19 +5586,31 @@ is
 ', solution_md = '**Answer: (A) $\bar PS + \bar Q\bar S$.**
 
 ### The idea
-Simplify step by step, or put it in a map.
+Boolean algebra has one trick that does nearly all the work: if two terms are equal except for one letter, which is plain in one and barred in the other, that letter drops out.
+
+```formula
+$$A\,x + A\,\bar x = A \qquad (A + x)(A + \bar x) = A$$
+```
+
+The second trick is **consensus**: in $\bar PS + \bar Q\bar S$ the letter S appears once plain and once barred. The product of the rest, $\bar P\bar Q$, is then already covered and may be left out. Why? If P and Q are both 0, either S = 1 (first term is 1) or S = 0 (second term is 1).
 
 ### This question, step by step
-1. Last two: $P\bar Q\bar S$
-2. First two: $\bar P(\bar Q+S)$
-3. $\bar Q\bar S$ joins from both sides; $\bar P\bar Q$ is then covered. Option **(A)**.
+1. The last two terms differ only in R: $P\bar Q\bar R\bar S + P\bar QR\bar S = P\bar Q\bar S$.
+2. With part of $\bar P\bar Q$: $P\bar Q\bar S + \bar P\bar Q\bar S = \bar Q\bar S$.
+3. $\bar PQS$ together with $\bar P\bar QS$ from the first term: $\bar PS$.
+4. Now $\bar P\bar Q$ is covered by these two. It falls away.
+5. $F = \bar PS + \bar Q\bar S$, option **(A)**.
+
+### Check
+$P = 0, Q = 1, S = 1$: the original has $\bar PQS = 1$. (A) gives 1 ✓.
 
 ### Why not the others
-- **(B)** loses $\bar PQS$. The great trap.
-- **(C)**, **(D)** no.
+- **(B)** $\bar P\bar Q + \bar Q\bar S$ gives 0 in that same row. This is the main trap: it loses the term with Q.
+- **(C)** gives 1 for $P = 0, Q = 1, S = 0$, where the original is 0.
+- **(D)** gives 1 for $P = Q = 1, S = 0$, where the original is 0.
 
 ```remember
-**Test: P=0, Q=1, S=1 must give 1.** Out goes (B).
+Merge neighbours first, then throw out the term that the others **already cover**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -4662,17 +5802,25 @@ A minimized form of the function F is
 ', '**Answer: (B) $F = \bar X\bar Y + YZ$.**
 
 ### The idea
-Neighbouring ones in twos; what stays the same in the pair, remains.
+A **Karnaugh map** is a truth table folded into a square, so that neighbours differ in **only one** letter. If two neighbours are both 1, that letter does not matter and drops out: $AB + A\bar B = A$. So we circle the 1s in groups of 2, 4 or 8, as large as possible. A larger group gives a shorter term.
 
-### This question
-Top row 00, 01: $\bar X\bar Y$. Column 11: $YZ$. Option **(B)**.
+Mind the order of the columns: 00, 01, **11, 10**. It is not normal counting. It is chosen so that only one letter changes at each step.
+
+### This question, step by step
+1. Row X = 0, columns 00 and 01. Z changes, so it drops out. $X = 0$ and $Y = 0$ stay: $\bar X\bar Y$.
+2. One 1 is left in the row X = 1, column 11. Its neighbour above is also 1. X changes and drops out: $YZ$.
+3. All four 1s are covered. $F = \bar X\bar Y + YZ$, option **(B)**.
+
+### Check
+The cell $X = 0, YZ = 10$ is 0 in the map. (B): $\bar X\bar Y = 1\cdot0 = 0$ and $YZ = 1\cdot0 = 0$ ✓.
 
 ### Why not the others
-- **(A)** Y without the bar. The great trap.
-- **(C)**, **(D)** no.
+- **(A)** $\bar XY + YZ$ gives 0 in the first cell (000), where the map has a 1.
+- **(C)** $\bar X\bar Y + Y\bar Z$ gives 1 in the column 10, where the map has 0. This is the trap of reading the columns as 00, 01, 10, 11.
+- **(D)** $\bar X\bar Y + \bar YZ$ gives 1 at $X = 1, YZ = 01$, where the map has 0.
 
 ```remember
-**Column order 00, 01, 11, 10.** Only one bit changes at a time.
+Columns run **00, 01, 11, 10**. The letter that **changes** inside a group goes away.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-52', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -4687,17 +5835,25 @@ A minimized form of the function F is
 ', solution_md = '**Answer: (B) $F = \bar X\bar Y + YZ$.**
 
 ### The idea
-Neighbouring ones in twos; what stays the same in the pair, remains.
+A **Karnaugh map** is a truth table folded into a square, so that neighbours differ in **only one** letter. If two neighbours are both 1, that letter does not matter and drops out: $AB + A\bar B = A$. So we circle the 1s in groups of 2, 4 or 8, as large as possible. A larger group gives a shorter term.
 
-### This question
-Top row 00, 01: $\bar X\bar Y$. Column 11: $YZ$. Option **(B)**.
+Mind the order of the columns: 00, 01, **11, 10**. It is not normal counting. It is chosen so that only one letter changes at each step.
+
+### This question, step by step
+1. Row X = 0, columns 00 and 01. Z changes, so it drops out. $X = 0$ and $Y = 0$ stay: $\bar X\bar Y$.
+2. One 1 is left in the row X = 1, column 11. Its neighbour above is also 1. X changes and drops out: $YZ$.
+3. All four 1s are covered. $F = \bar X\bar Y + YZ$, option **(B)**.
+
+### Check
+The cell $X = 0, YZ = 10$ is 0 in the map. (B): $\bar X\bar Y = 1\cdot0 = 0$ and $YZ = 1\cdot0 = 0$ ✓.
 
 ### Why not the others
-- **(A)** Y without the bar. The great trap.
-- **(C)**, **(D)** no.
+- **(A)** $\bar XY + YZ$ gives 0 in the first cell (000), where the map has a 1.
+- **(C)** $\bar X\bar Y + Y\bar Z$ gives 1 in the column 10, where the map has 0. This is the trap of reading the columns as 00, 01, 10, 11.
+- **(D)** $\bar X\bar Y + \bar YZ$ gives 1 at $X = 1, YZ = 01$, where the map has 0.
 
 ```remember
-**Column order 00, 01, 11, 10.** Only one bit changes at a time.
+Columns run **00, 01, 11, 10**. The letter that **changes** inside a group goes away.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -4805,18 +5961,25 @@ The four options differ in few brackets.
 ', '**Answer: (D) $B\bar D + ABC$.**
 
 ### The idea
-The left and right edge of the map are neighbours. So the four ones in the outer columns make one group.
+A **Karnaugh map** is a truth table folded into a square, so that neighbours differ in **only one** letter. If two neighbours are both 1, that letter does not matter and drops out: $AB + A\bar B = A$. So we circle the 1s in groups of 2, 4 or 8, as large as possible. A larger group gives a shorter term.
+
+One more thing: the map is like a sheet rolled into a tube. The first column (00) and the last column (10) are **neighbours**, because CD = 00 and 10 differ only in C.
 
 ### This question, step by step
-1. Rows 01, 11, columns 00, 10: $B\bar D$
-2. 1111 left: pair with its neighbour 1110: $ABC$. Option **(D)**.
+1. Rows 01 and 11, columns 00 and 10: four 1s, one group. A changes, C changes. $B = 1$ and $D = 0$ stay: $B\bar D$.
+2. One 1 is left: row 11, column 11 (ABCD = 1111). Its neighbour on the right, 1110, is also 1. D changes: $ABC$.
+3. $B\bar D + ABC$, option **(D)**.
+
+### Check
+The cell 0111 is 0 in the map. (D): $B\bar D = 0$ and $ABC = 0$ ✓.
 
 ### Why not the others
-- **(A)** $BCD$: 0111 is 0. The great trap.
-- **(B)**, **(C)** no.
+- **(A)** $B\bar D + BCD$ gives 1 at 0111, but the map has 0. This is the main trap: one would like to join the last 1 upwards.
+- **(B)** $B\bar D + AB$ gives 1 at 1101, but the map has 0.
+- **(C)** $\bar BD + ABC$ has the bar on the wrong letter.
 
 ```remember
-**Overlap is allowed: take the largest group for the leftover one.**
+The **edges** of the map touch each other. Check the answer at a **0** next to the groups.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2017_1-36', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -4831,18 +5994,25 @@ The left and right edge of the map are neighbours. So the four ones in the outer
 ', solution_md = '**Answer: (D) $B\bar D + ABC$.**
 
 ### The idea
-The left and right edge of the map are neighbours. So the four ones in the outer columns make one group.
+A **Karnaugh map** is a truth table folded into a square, so that neighbours differ in **only one** letter. If two neighbours are both 1, that letter does not matter and drops out: $AB + A\bar B = A$. So we circle the 1s in groups of 2, 4 or 8, as large as possible. A larger group gives a shorter term.
+
+One more thing: the map is like a sheet rolled into a tube. The first column (00) and the last column (10) are **neighbours**, because CD = 00 and 10 differ only in C.
 
 ### This question, step by step
-1. Rows 01, 11, columns 00, 10: $B\bar D$
-2. 1111 left: pair with its neighbour 1110: $ABC$. Option **(D)**.
+1. Rows 01 and 11, columns 00 and 10: four 1s, one group. A changes, C changes. $B = 1$ and $D = 0$ stay: $B\bar D$.
+2. One 1 is left: row 11, column 11 (ABCD = 1111). Its neighbour on the right, 1110, is also 1. D changes: $ABC$.
+3. $B\bar D + ABC$, option **(D)**.
+
+### Check
+The cell 0111 is 0 in the map. (D): $B\bar D = 0$ and $ABC = 0$ ✓.
 
 ### Why not the others
-- **(A)** $BCD$: 0111 is 0. The great trap.
-- **(B)**, **(C)** no.
+- **(A)** $B\bar D + BCD$ gives 1 at 0111, but the map has 0. This is the main trap: one would like to join the last 1 upwards.
+- **(B)** $B\bar D + AB$ gives 1 at 1101, but the map has 0.
+- **(C)** $\bar BD + ABC$ has the bar on the wrong letter.
 
 ```remember
-**Overlap is allowed: take the largest group for the leftover one.**
+The **edges** of the map touch each other. Check the answer at a **0** next to the groups.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2017_1-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -4874,18 +6044,28 @@ The left and right edge of the map are neighbours. So the four ones in the outer
 ', '**Answer: (C) $\bar Q + R$.**
 
 ### The idea
-A NAND turned over is an OR of the inverted inputs.
+De Morgan''s rule tells what a NAND does: break the bar and turn each "times" into a "plus". So a NAND gate is an OR gate with a bar on every input.
+
+```formula
+$$\overline{a\,b\,c} = \bar a + \bar b + \bar c$$
+```
+
+If an input is itself the output of a NAND, the two bars cancel each other. That makes such circuits easy.
 
 ### This question, step by step
-1. $Z = P\bar Q+QR+\bar Q$
-2. $\bar Q$ swallows $P\bar Q$; $\bar Q+QR = \bar Q+R$. Option **(C)**.
+1. First NAND: $\overline{P\bar Q}$. Second NAND: $\overline{QR}$. The third input is $Q$ itself.
+2. Last NAND: $Z = \overline{\overline{P\bar Q}\cdot\overline{QR}\cdot Q} = P\bar Q + QR + \bar Q$.
+3. $P\bar Q$ is already inside $\bar Q$. It falls away.
+4. $\bar Q + QR$: if Q is 0, it is 1. If Q is 1, only R decides. So it is $\bar Q + R$.
+5. $Z = \bar Q + R$, option **(C)**.
 
 ### Why not the others
-- **(D)** keeps P. The great trap.
-- **(A)**, **(B)** no.
+- **(D)** $P + \bar Q + R$ keeps P. This is the main trap. Test $P = 1, Q = 1, R = 0$: the circuit gives $0 + 0 + 0 = 0$, but (D) gives 1.
+- **(A)** $Q + \bar R$ has the bars reversed.
+- **(B)** forgets that $\bar Q$ alone is enough.
 
 ```remember
-$\bar Q+QR = \bar Q+R$.
+NAND into NAND: the bars cancel, and it is **AND into OR**. A plain letter comes out **barred**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2017_2-10', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -4895,18 +6075,28 @@ $\bar Q+QR = \bar Q+R$.
 ', solution_md = '**Answer: (C) $\bar Q + R$.**
 
 ### The idea
-A NAND turned over is an OR of the inverted inputs.
+De Morgan''s rule tells what a NAND does: break the bar and turn each "times" into a "plus". So a NAND gate is an OR gate with a bar on every input.
+
+```formula
+$$\overline{a\,b\,c} = \bar a + \bar b + \bar c$$
+```
+
+If an input is itself the output of a NAND, the two bars cancel each other. That makes such circuits easy.
 
 ### This question, step by step
-1. $Z = P\bar Q+QR+\bar Q$
-2. $\bar Q$ swallows $P\bar Q$; $\bar Q+QR = \bar Q+R$. Option **(C)**.
+1. First NAND: $\overline{P\bar Q}$. Second NAND: $\overline{QR}$. The third input is $Q$ itself.
+2. Last NAND: $Z = \overline{\overline{P\bar Q}\cdot\overline{QR}\cdot Q} = P\bar Q + QR + \bar Q$.
+3. $P\bar Q$ is already inside $\bar Q$. It falls away.
+4. $\bar Q + QR$: if Q is 0, it is 1. If Q is 1, only R decides. So it is $\bar Q + R$.
+5. $Z = \bar Q + R$, option **(C)**.
 
 ### Why not the others
-- **(D)** keeps P. The great trap.
-- **(A)**, **(B)** no.
+- **(D)** $P + \bar Q + R$ keeps P. This is the main trap. Test $P = 1, Q = 1, R = 0$: the circuit gives $0 + 0 + 0 = 0$, but (D) gives 1.
+- **(A)** $Q + \bar R$ has the bars reversed.
+- **(B)** forgets that $\bar Q$ alone is enough.
 
 ```remember
-$\bar Q+QR = \bar Q+R$.
+NAND into NAND: the bars cancel, and it is **AND into OR**. A plain letter comes out **barred**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2017_2-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -4968,17 +6158,27 @@ $\bar Q+QR = \bar Q+R$.
 ', '**Answer: (B) $\bar A + C$.**
 
 ### The idea
-A don''t care may be 1 when it helps. With $m_1$ there are two groups of four.
+A **Karnaugh map** is a truth table folded into a square, so that neighbours differ in **only one** letter. If two neighbours are both 1, that letter does not matter and drops out: $AB + A\bar B = A$. So we circle the 1s in groups of 2, 4 or 8, as large as possible. A larger group gives a shorter term.
 
-### This question
-0, 1, 2, 3: $\bar A$. 1, 3, 5, 7: $C$. Option **(B)**.
+A **don''t care** is an input that never comes, or whose result is of no interest. We may take it as 1 or as 0, just as it helps us. It is like a joker in cards: use it when it makes a group **larger**, otherwise leave it.
+
+### This question, step by step
+1. The 1s are at 0, 2, 3, 5, 7. The joker is at 1.
+2. In binary (ABC): 000, 010, 011, 101, 111, and the joker 001.
+3. With the joker, 0, 1, 2, 3 make a group of four: all have $A = 0$. Term: $\bar A$.
+4. 1, 3, 5, 7 make another four: all odd numbers, $C = 1$. Term: $C$.
+5. $F = \bar A + C$, option **(B)**.
+
+### Check
+4 (100) and 6 (110) must be 0. $\bar A + C = 0 + 0 = 0$ ✓.
 
 ### Why not the others
-- **(A)** without the don''t care. The great trap.
-- **(C)**, **(D)** no.
+- **(A)** is right without the joker, but longer. This is the main trap, because the question asks for the **simplified** form with the don''t care.
+- **(C)** $\bar C + A$ gives 1 at 4, which must be 0.
+- **(D)** gives 0 at number 0, which must be 1.
 
 ```remember
-**Don''t care: take it only if a group grows.**
+Don''t care = joker: take it only if the group **grows**. Odd numbers: last letter = 1.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2018-37', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -4986,17 +6186,27 @@ A don''t care may be 1 when it helps. With $m_1$ there are two groups of four.
 ', solution_md = '**Answer: (B) $\bar A + C$.**
 
 ### The idea
-A don''t care may be 1 when it helps. With $m_1$ there are two groups of four.
+A **Karnaugh map** is a truth table folded into a square, so that neighbours differ in **only one** letter. If two neighbours are both 1, that letter does not matter and drops out: $AB + A\bar B = A$. So we circle the 1s in groups of 2, 4 or 8, as large as possible. A larger group gives a shorter term.
 
-### This question
-0, 1, 2, 3: $\bar A$. 1, 3, 5, 7: $C$. Option **(B)**.
+A **don''t care** is an input that never comes, or whose result is of no interest. We may take it as 1 or as 0, just as it helps us. It is like a joker in cards: use it when it makes a group **larger**, otherwise leave it.
+
+### This question, step by step
+1. The 1s are at 0, 2, 3, 5, 7. The joker is at 1.
+2. In binary (ABC): 000, 010, 011, 101, 111, and the joker 001.
+3. With the joker, 0, 1, 2, 3 make a group of four: all have $A = 0$. Term: $\bar A$.
+4. 1, 3, 5, 7 make another four: all odd numbers, $C = 1$. Term: $C$.
+5. $F = \bar A + C$, option **(B)**.
+
+### Check
+4 (100) and 6 (110) must be 0. $\bar A + C = 0 + 0 = 0$ ✓.
 
 ### Why not the others
-- **(A)** without the don''t care. The great trap.
-- **(C)**, **(D)** no.
+- **(A)** is right without the joker, but longer. This is the main trap, because the question asks for the **simplified** form with the don''t care.
+- **(C)** $\bar C + A$ gives 1 at 4, which must be 0.
+- **(D)** gives 0 at number 0, which must be 1.
 
 ```remember
-**Don''t care: take it only if a group grows.**
+Don''t care = joker: take it only if the group **grows**. Odd numbers: last letter = 1.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -5033,17 +6243,27 @@ A don''t care may be 1 when it helps. With $m_1$ there are two groups of four.
 ', '**Answer: (A) $Q\bar R + S$.**
 
 ### The idea
-First the biggest block: both middle rows are full: S. Then the two ones left above.
+A **Karnaugh map** is a truth table folded into a square, so that neighbours differ in **only one** letter. If two neighbours are both 1, that letter does not matter and drops out: $AB + A\bar B = A$. So we circle the 1s in groups of 2, 4 or 8, as large as possible. A larger group gives a shorter term.
 
-### This question
-P Q = 01, 11 in rows 00 and 01: $Q\bar R$. Option **(A)**.
+Look for the largest group first. A group of 8 in a map of 16 leaves only **one** letter.
+
+### This question, step by step
+1. The rows RS = 01 and 11 are full of 1s: a group of 8. R changes, P and Q change. Only $S = 1$ stays: $S$.
+2. Two 1s are left in the row 00, at PQ = 01 and 11. Join them with the two below them in the row 01: a group of 4.
+3. In this group P changes and S changes. $Q = 1$ and $R = 0$ stay: $Q\bar R$.
+4. $Q\bar R + S$, option **(A)**.
+
+### Check
+The row RS = 10 has only zeros. (A): $R = 1$ makes $Q\bar R = 0$, and $S = 0$ ✓.
 
 ### Why not the others
-- **(C)** R without the bar. The great trap: the top rows are R = 0.
-- **(B)**, **(D)** $\bar S$.
+- **(C)** $QR + S$ gives 1 in the row 10 at Q = 1, where the map has 0. This is the main trap: a bar read wrongly.
+- **(B)** and **(D)** contain $\bar S$. Then the row 10 would be full of 1s.
+
+Watch the names at the edge: here **PQ** stands on top and **RS** at the side. In other questions it is the other way round.
 
 ```remember
-**Check the axes: here RS runs downwards.**
+Biggest group first. The 1s that are left may **borrow** cells already used, to make their group larger.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2019-35', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -5058,17 +6278,27 @@ P Q = 01, 11 in rows 00 and 01: $Q\bar R$. Option **(A)**.
 ', solution_md = '**Answer: (A) $Q\bar R + S$.**
 
 ### The idea
-First the biggest block: both middle rows are full: S. Then the two ones left above.
+A **Karnaugh map** is a truth table folded into a square, so that neighbours differ in **only one** letter. If two neighbours are both 1, that letter does not matter and drops out: $AB + A\bar B = A$. So we circle the 1s in groups of 2, 4 or 8, as large as possible. A larger group gives a shorter term.
 
-### This question
-P Q = 01, 11 in rows 00 and 01: $Q\bar R$. Option **(A)**.
+Look for the largest group first. A group of 8 in a map of 16 leaves only **one** letter.
+
+### This question, step by step
+1. The rows RS = 01 and 11 are full of 1s: a group of 8. R changes, P and Q change. Only $S = 1$ stays: $S$.
+2. Two 1s are left in the row 00, at PQ = 01 and 11. Join them with the two below them in the row 01: a group of 4.
+3. In this group P changes and S changes. $Q = 1$ and $R = 0$ stay: $Q\bar R$.
+4. $Q\bar R + S$, option **(A)**.
+
+### Check
+The row RS = 10 has only zeros. (A): $R = 1$ makes $Q\bar R = 0$, and $S = 0$ ✓.
 
 ### Why not the others
-- **(C)** R without the bar. The great trap: the top rows are R = 0.
-- **(B)**, **(D)** $\bar S$.
+- **(C)** $QR + S$ gives 1 in the row 10 at Q = 1, where the map has 0. This is the main trap: a bar read wrongly.
+- **(B)** and **(D)** contain $\bar S$. Then the row 10 would be full of 1s.
+
+Watch the names at the edge: here **PQ** stands on top and **RS** at the side. In other questions it is the other way round.
 
 ```remember
-**Check the axes: here RS runs downwards.**
+Biggest group first. The 1s that are left may **borrow** cells already used, to make their group larger.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2019-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -5229,16 +6459,26 @@ Which of the following circuits is a realization of the above function $F$?
 ', '**Answer: (D) Circuit (D).**
 
 ### The idea
-First the shortest form from the map: $\bar X\bar Y+YZ$. That needs two ANDs and one OR.
+A **Karnaugh map** is a truth table folded into a square, so that neighbours differ in **only one** letter. If two neighbours are both 1, that letter does not matter and drops out: $AB + A\bar B = A$. So we circle the 1s in groups of 2, 4 or 8, as large as possible. A larger group gives a shorter term.
 
-### This question
-Only (B) and (D) end with OR; (B) has X instead of $\bar X\bar Y$. Option **(D)**.
+Here we read the function from the map and then look for the circuit that makes it.
+
+A NAND gate with both inputs tied together is an **inverter**: with $a = b$ we get $\overline{a\cdot a} = \bar a$. Examiners like to hide a NOT gate this way.
+
+### This question, step by step
+1. Row X = 0, columns 00 and 01: Z changes and drops out. $X = 0$ and $Y = 0$ stay: $\bar X\bar Y$.
+2. Column 11, both rows: X changes and drops out: $YZ$.
+3. $F = \bar X\bar Y + YZ$. Two AND gates into an **OR** gate.
+4. Circuit (D): two tied NANDs make $\bar X$ and $\bar Y$, an AND gives $\bar X\bar Y$, the other AND gives $YZ$, and the OR adds them ✓. Option **(D)**.
 
 ### Why not the others
-**(A)**, **(C)** end with AND. **(B)** gives $X+YZ$: the great trap.
+A single test is enough: put $X = Y = Z = 0$. The map says $F = 1$.
+
+- **(A)** and **(C)** feed X together with $\bar X$ into an AND: always 0. This is the hidden joke in the figure.
+- **(B)** gives $X + YZ = 0$. It is the main trap, as it also ends in an OR gate. But X should be barred and joined with $\bar Y$.
 
 ```remember
-**Test one cell: X = Y = Z = 0 must give 1.** (B) and (A) fail at once.
+When circuits are the options: test **one** row of the table, best all zeros.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q53', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -5255,16 +6495,26 @@ Which of the following circuits is a realization of the above function $F$?
 ', solution_md = '**Answer: (D) Circuit (D).**
 
 ### The idea
-First the shortest form from the map: $\bar X\bar Y+YZ$. That needs two ANDs and one OR.
+A **Karnaugh map** is a truth table folded into a square, so that neighbours differ in **only one** letter. If two neighbours are both 1, that letter does not matter and drops out: $AB + A\bar B = A$. So we circle the 1s in groups of 2, 4 or 8, as large as possible. A larger group gives a shorter term.
 
-### This question
-Only (B) and (D) end with OR; (B) has X instead of $\bar X\bar Y$. Option **(D)**.
+Here we read the function from the map and then look for the circuit that makes it.
+
+A NAND gate with both inputs tied together is an **inverter**: with $a = b$ we get $\overline{a\cdot a} = \bar a$. Examiners like to hide a NOT gate this way.
+
+### This question, step by step
+1. Row X = 0, columns 00 and 01: Z changes and drops out. $X = 0$ and $Y = 0$ stay: $\bar X\bar Y$.
+2. Column 11, both rows: X changes and drops out: $YZ$.
+3. $F = \bar X\bar Y + YZ$. Two AND gates into an **OR** gate.
+4. Circuit (D): two tied NANDs make $\bar X$ and $\bar Y$, an AND gives $\bar X\bar Y$, the other AND gives $YZ$, and the OR adds them ✓. Option **(D)**.
 
 ### Why not the others
-**(A)**, **(C)** end with AND. **(B)** gives $X+YZ$: the great trap.
+A single test is enough: put $X = Y = Z = 0$. The map says $F = 1$.
+
+- **(A)** and **(C)** feed X together with $\bar X$ into an AND: always 0. This is the hidden joke in the figure.
+- **(B)** gives $X + YZ = 0$. It is the main trap, as it also ends in an OR gate. But X should be barred and joined with $\bar Y$.
 
 ```remember
-**Test one cell: X = Y = Z = 0 must give 1.** (B) and (A) fail at once.
+When circuits are the options: test **one** row of the table, best all zeros.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;

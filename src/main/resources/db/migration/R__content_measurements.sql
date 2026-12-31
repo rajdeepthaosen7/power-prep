@@ -4724,19 +4724,40 @@ Resistors with the **same** % tolerance, in series or in parallel, in any number
 ', '**Answer: (A) [123.50, 136.50].**
 
 ### The idea
-At balance: $R_X = \dfrac{R_2R_3}{R_1}$. Only $R_3$ is uncertain, by 5%. As it only stands as a factor, the result has the same 5%.
+In a Wheatstone bridge the galvanometer shows zero when both its ends have the same voltage. Then the two sides divide the supply in the same ratio, and the unknown follows from three known resistors:
+
+```formula
+$$R_X = \frac{R_2R_3}{R_1}$$
+```
+
+No meter is perfect. A resistor marked 100 Ω ± 5% may be anything from 95 to 105 Ω. We do not know on which side it is, so for safety we look at the **worst case**.
+
+What happens when such values are multiplied or divided? Take $x = 100$ (+1%) and $y = 200$ (+2%). Exactly, $x\,y = 20000$. With the errors it is $101\times204 = 20604$, about 3% more. The percentages have simply **added**.
+
+```formula
+Multiply or divide: **percentage** errors add.
+
+Add or subtract: errors in **units** (Ω, V) add.
+```
+
+When dividing they add as well, because in the worst case the top is too large while the bottom is too small.
 
 ### This question, step by step
-1. $\dfrac{65\times100}{50} = 130\ \Omega$
-2. 5% of 130 = 6.5
-3. 123.5 to 136.5. Option **(A)**.
+1. The nominal value: $R_X = \dfrac{65\times100}{50} = 130$ Ω.
+2. Only $R_3$ is uncertain, by 5%. $R_X$ is proportional to it, so it is uncertain by 5% as well.
+3. 5% of 130 is $6.5$ Ω.
+4. The range: $130 - 6.5 = 123.5$ Ω up to $130 + 6.5 = 136.5$ Ω, option **(A)**.
+
+### Check
+With $R_3 = 105$: $65\times105/50 = 136.5$ ✓.
 
 ### Why not the others
-- **(C)** ± 13 is 10%. **(D)** 7.5%. **(B)** 3.2%.
-- The trap: ± 5 Ω taken over from $R_3$: percent goes over, not ohms.
+- **(C) 117 to 143** is ±10%, as if two resistors had an error of 5%. This is the main trap: the question gives a tolerance only for $R_3$.
+- **(D) 120.25 to 139.75** is ±7.5%.
+- **(B)** is about ±3.2%. It fits no simple rule.
 
 ```remember
-**Factor: percent stays the same.**
+$R_X$ takes over the **percentage** of the arm that is uncertain. More uncertain arms: add their percentages.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2015-s1-q15', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -4746,19 +4767,40 @@ At balance: $R_X = \dfrac{R_2R_3}{R_1}$. Only $R_3$ is uncertain, by 5%. As it o
 ', solution_md = '**Answer: (A) [123.50, 136.50].**
 
 ### The idea
-At balance: $R_X = \dfrac{R_2R_3}{R_1}$. Only $R_3$ is uncertain, by 5%. As it only stands as a factor, the result has the same 5%.
+In a Wheatstone bridge the galvanometer shows zero when both its ends have the same voltage. Then the two sides divide the supply in the same ratio, and the unknown follows from three known resistors:
+
+```formula
+$$R_X = \frac{R_2R_3}{R_1}$$
+```
+
+No meter is perfect. A resistor marked 100 Ω ± 5% may be anything from 95 to 105 Ω. We do not know on which side it is, so for safety we look at the **worst case**.
+
+What happens when such values are multiplied or divided? Take $x = 100$ (+1%) and $y = 200$ (+2%). Exactly, $x\,y = 20000$. With the errors it is $101\times204 = 20604$, about 3% more. The percentages have simply **added**.
+
+```formula
+Multiply or divide: **percentage** errors add.
+
+Add or subtract: errors in **units** (Ω, V) add.
+```
+
+When dividing they add as well, because in the worst case the top is too large while the bottom is too small.
 
 ### This question, step by step
-1. $\dfrac{65\times100}{50} = 130\ \Omega$
-2. 5% of 130 = 6.5
-3. 123.5 to 136.5. Option **(A)**.
+1. The nominal value: $R_X = \dfrac{65\times100}{50} = 130$ Ω.
+2. Only $R_3$ is uncertain, by 5%. $R_X$ is proportional to it, so it is uncertain by 5% as well.
+3. 5% of 130 is $6.5$ Ω.
+4. The range: $130 - 6.5 = 123.5$ Ω up to $130 + 6.5 = 136.5$ Ω, option **(A)**.
+
+### Check
+With $R_3 = 105$: $65\times105/50 = 136.5$ ✓.
 
 ### Why not the others
-- **(C)** ± 13 is 10%. **(D)** 7.5%. **(B)** 3.2%.
-- The trap: ± 5 Ω taken over from $R_3$: percent goes over, not ohms.
+- **(C) 117 to 143** is ±10%, as if two resistors had an error of 5%. This is the main trap: the question gives a tolerance only for $R_3$.
+- **(D) 120.25 to 139.75** is ±7.5%.
+- **(B)** is about ±3.2%. It fits no simple rule.
 
 ```remember
-**Factor: percent stays the same.**
+$R_X$ takes over the **percentage** of the arm that is uncertain. More uncertain arms: add their percentages.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-q15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -4858,17 +4900,41 @@ Two capacitors in series: the **smaller** gets the larger voltage. The output li
 ', '**Answer: (D) 4.0.**
 
 ### The idea
-$\cos\phi = \dfrac{W}{VI}$. A quotient: in the worst case all percentages add.
+The power factor is calculated from three readings:
 
-### This question
-$2+1+1 = 4\%$. Option **(D)**.
+```formula
+$$\cos\phi = \frac{W}{V\,I}$$
+```
+
+No meter is perfect. A resistor marked 100 Ω ± 5% may be anything from 95 to 105 Ω. We do not know on which side it is, so for safety we look at the **worst case**.
+
+What happens when such values are multiplied or divided? Take $x = 100$ (+1%) and $y = 200$ (+2%). Exactly, $x\,y = 20000$. With the errors it is $101\times204 = 20604$, about 3% more. The percentages have simply **added**.
+
+```formula
+Multiply or divide: **percentage** errors add.
+
+Add or subtract: errors in **units** (Ω, V) add.
+```
+
+When dividing they add as well, because in the worst case the top is too large while the bottom is too small.
+
+### This question, step by step
+1. The error of $W$ is 2%, of $V$ 1%, of $I$ 1%.
+2. Worst case: the wattmeter reads too high, while the voltmeter and ammeter read too low. Then the fraction is too large in every way.
+3. Add: $2 + 1 + 1 = $ **4%**, option **(D)**.
+
+### Check
+$\dfrac{1.02}{0.99\times0.99} = \dfrac{1.02}{0.9801} = 1.041$. About 4% too high ✓.
 
 ### Why not the others
-- **(A) 0** $= 2-1-1$: subtracts the bottom. The great trap.
-- **(B)**, **(C)** forget one or two.
+- **(A) 0** is the main trap: "2% on top and 2% below, so they cancel". They cancel only if all are wrong in the **same** direction. Nobody can promise that.
+- **(B) 2%** counts only the wattmeter.
+- **(C) 3%** forgets one of the two meters below.
+
+The values 220 V, 5 A and 555 W are not needed for the error at all.
 
 ```remember
-**Worst case: no minus, ever.** (Root of squares would give 2.4%: that is the *probable* error.) The values 220, 5, 555 are not needed.
+Worst case: **always add**, never subtract, also in a fraction.
 ```
 ', 'READY', 'NAT', 3.9, 4.1, 1, 'UNVERIFIED', 'gate-2017_1-23', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -4876,17 +4942,41 @@ $2+1+1 = 4\%$. Option **(D)**.
 ', solution_md = '**Answer: (D) 4.0.**
 
 ### The idea
-$\cos\phi = \dfrac{W}{VI}$. A quotient: in the worst case all percentages add.
+The power factor is calculated from three readings:
 
-### This question
-$2+1+1 = 4\%$. Option **(D)**.
+```formula
+$$\cos\phi = \frac{W}{V\,I}$$
+```
+
+No meter is perfect. A resistor marked 100 Ω ± 5% may be anything from 95 to 105 Ω. We do not know on which side it is, so for safety we look at the **worst case**.
+
+What happens when such values are multiplied or divided? Take $x = 100$ (+1%) and $y = 200$ (+2%). Exactly, $x\,y = 20000$. With the errors it is $101\times204 = 20604$, about 3% more. The percentages have simply **added**.
+
+```formula
+Multiply or divide: **percentage** errors add.
+
+Add or subtract: errors in **units** (Ω, V) add.
+```
+
+When dividing they add as well, because in the worst case the top is too large while the bottom is too small.
+
+### This question, step by step
+1. The error of $W$ is 2%, of $V$ 1%, of $I$ 1%.
+2. Worst case: the wattmeter reads too high, while the voltmeter and ammeter read too low. Then the fraction is too large in every way.
+3. Add: $2 + 1 + 1 = $ **4%**, option **(D)**.
+
+### Check
+$\dfrac{1.02}{0.99\times0.99} = \dfrac{1.02}{0.9801} = 1.041$. About 4% too high ✓.
 
 ### Why not the others
-- **(A) 0** $= 2-1-1$: subtracts the bottom. The great trap.
-- **(B)**, **(C)** forget one or two.
+- **(A) 0** is the main trap: "2% on top and 2% below, so they cancel". They cancel only if all are wrong in the **same** direction. Nobody can promise that.
+- **(B) 2%** counts only the wattmeter.
+- **(C) 3%** forgets one of the two meters below.
+
+The values 220 V, 5 A and 555 W are not needed for the error at all.
 
 ```remember
-**Worst case: no minus, ever.** (Root of squares would give 2.4%: that is the *probable* error.) The values 220, 5, 555 are not needed.
+Worst case: **always add**, never subtract, also in a fraction.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 3.9, nat_max = 4.1, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017_1-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -5074,17 +5164,35 @@ Opposite arms have **no letter in common**: AB and CD, BC and DA. Errors in a pr
 ', '**Answer: (B) 5.**
 
 ### The idea
-If both resistors are 5% too large, the whole is 5% too large. As if one had used a longer ruler for all.
+No meter is perfect. A resistor marked 100 Ω ± 5% may be anything from 95 to 105 Ω. We do not know on which side it is, so for safety we look at the **worst case**.
 
-### This question
-$90\ \Omega\times1.05$: 5%. Option **(B)**.
+What happens when such values are multiplied or divided? Take $x = 100$ (+1%) and $y = 200$ (+2%). Exactly, $x\,y = 20000$. With the errors it is $101\times204 = 20604$, about 3% more. The percentages have simply **added**.
+
+```formula
+Multiply or divide: **percentage** errors add.
+
+Add or subtract: errors in **units** (Ω, V) add.
+```
+
+When dividing they add as well, because in the worst case the top is too large while the bottom is too small.
+
+For two resistors in parallel, $R = \dfrac{R_1R_2}{R_1 + R_2}$, the two rules seem to give a big error. Careful! The **same** $R_1$ stands on top and below. If it is too large, it is too large in both places, and part of the error cancels. So here it is better to calculate the worst case directly.
+
+### This question, step by step
+1. Nominal: $\dfrac{100\times900}{1000} = 90$ Ω.
+2. Both 5% too high: 105 Ω and 945 Ω. $\dfrac{105\times945}{1050} = 94.5$ Ω.
+3. The change: $94.5 - 90 = 4.5$ Ω.
+4. In percent: $\dfrac{4.5}{90} = 0.05$, that is **5%**, option **(B)**.
+
+Why exactly 5%? If every resistor grows by the factor 1.05, the whole combination grows by 1.05.
 
 ### Why not the others
-- **(C) 10** adds the two. The great trap: $\dfrac{R_1R_2}{R_1+R_2}$ looks like products, but the same letters stand above and below.
-- **(D)**, **(A)** weighted wrongly.
+- **(C) 10%** adds 5 + 5 as in a plain product. It forgets the sum below. This is the main trap. (Adding all three would even give 15%.)
+- **(D) 4.5** is the error in **ohms**, not in percent.
+- **(A) 1** fits nothing.
 
 ```remember
-**Equal percent in, equal percent out**: in series, in parallel, in any net of resistors.
+All resistors with the **same** percentage: series, parallel or mixed, the result has that same percentage.
 ```
 ', 'READY', 'NAT', 5, 5, 1, 'UNVERIFIED', 'gate-2025-31', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -5092,17 +5200,35 @@ $90\ \Omega\times1.05$: 5%. Option **(B)**.
 ', solution_md = '**Answer: (B) 5.**
 
 ### The idea
-If both resistors are 5% too large, the whole is 5% too large. As if one had used a longer ruler for all.
+No meter is perfect. A resistor marked 100 Ω ± 5% may be anything from 95 to 105 Ω. We do not know on which side it is, so for safety we look at the **worst case**.
 
-### This question
-$90\ \Omega\times1.05$: 5%. Option **(B)**.
+What happens when such values are multiplied or divided? Take $x = 100$ (+1%) and $y = 200$ (+2%). Exactly, $x\,y = 20000$. With the errors it is $101\times204 = 20604$, about 3% more. The percentages have simply **added**.
+
+```formula
+Multiply or divide: **percentage** errors add.
+
+Add or subtract: errors in **units** (Ω, V) add.
+```
+
+When dividing they add as well, because in the worst case the top is too large while the bottom is too small.
+
+For two resistors in parallel, $R = \dfrac{R_1R_2}{R_1 + R_2}$, the two rules seem to give a big error. Careful! The **same** $R_1$ stands on top and below. If it is too large, it is too large in both places, and part of the error cancels. So here it is better to calculate the worst case directly.
+
+### This question, step by step
+1. Nominal: $\dfrac{100\times900}{1000} = 90$ Ω.
+2. Both 5% too high: 105 Ω and 945 Ω. $\dfrac{105\times945}{1050} = 94.5$ Ω.
+3. The change: $94.5 - 90 = 4.5$ Ω.
+4. In percent: $\dfrac{4.5}{90} = 0.05$, that is **5%**, option **(B)**.
+
+Why exactly 5%? If every resistor grows by the factor 1.05, the whole combination grows by 1.05.
 
 ### Why not the others
-- **(C) 10** adds the two. The great trap: $\dfrac{R_1R_2}{R_1+R_2}$ looks like products, but the same letters stand above and below.
-- **(D)**, **(A)** weighted wrongly.
+- **(C) 10%** adds 5 + 5 as in a plain product. It forgets the sum below. This is the main trap. (Adding all three would even give 15%.)
+- **(D) 4.5** is the error in **ohms**, not in percent.
+- **(A) 1** fits nothing.
 
 ```remember
-**Equal percent in, equal percent out**: in series, in parallel, in any net of resistors.
+All resistors with the **same** percentage: series, parallel or mixed, the result has that same percentage.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 5, nat_max = 5, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -5926,19 +6052,34 @@ Option **(C)**.
 ', '**Answer: (A) 4 V.**
 
 ### The idea
-A PMMC meter shows the average: all the area over one period, below the line counted minus, divided by the period.
+Two meters look at the same waveform in different ways.
+
+- **Moving coil (PMMC)**: a permanent magnet pulls the coil forward for a positive current and backward for a negative one. The needle is too slow to follow, so it settles at the **average**.
+- **Moving iron (MI)**: the coil magnetises two pieces of iron alike, and they push each other away, whichever way the current flows. The force follows the **square** of the current. So the meter reads the root of the average square, the **rms** value.
+
+So this PMMC meter shows the average:
+
+```formula
+$$V_{av} = \frac{\text{area under one period}}{\text{length of the period}}$$
+```
+Area below the zero line counts as negative.
 
 ### This question, step by step
-1. Triangle: $\tfrac12\times10\times10 = 50$
-2. $-5\times2 = -10$, $+5\times8 = +40$
-3. $\dfrac{80}{20} = 4$ V. Option **(A)**.
+One period is 20 ms. Cut the picture into three pieces:
+
+1. The ramp from 0 to 10 V in 10 ms is a triangle: $\frac12\times10\times10 = 50$ V·ms.
+2. −5 V for 2 ms: $-10$ V·ms.
+3. +5 V for 8 ms: $+40$ V·ms.
+4. Sum: $50 - 10 + 40 = 80$ V·ms.
+5. Divide by the period: $80 \div 20 = $ **4 V**, option **(A)**.
 
 ### Why not the others
-- **(B) 5** counts the negative piece as plus ($\frac{100}{20}$). The great trap.
-- **(C)** divides by 10 ms. **(D)** the peak.
+- **(B) 5 V** takes the piece from 10 to 12 ms as positive: $(50 + 10 + 40)/20 = 5$. This is the main trap. The PMMC does feel the sign.
+- **(C) 8 V** divides by 10 ms instead of the whole 20 ms.
+- **(D) 10 V** is the peak.
 
 ```remember
-**PMMC: area with sign. Moving iron: r.m.s.** Always first: which meter?
+PMMC: area of one period with its **signs**, divided by the **whole** period.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2012-12', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -5948,19 +6089,34 @@ A PMMC meter shows the average: all the area over one period, below the line cou
 ', solution_md = '**Answer: (A) 4 V.**
 
 ### The idea
-A PMMC meter shows the average: all the area over one period, below the line counted minus, divided by the period.
+Two meters look at the same waveform in different ways.
+
+- **Moving coil (PMMC)**: a permanent magnet pulls the coil forward for a positive current and backward for a negative one. The needle is too slow to follow, so it settles at the **average**.
+- **Moving iron (MI)**: the coil magnetises two pieces of iron alike, and they push each other away, whichever way the current flows. The force follows the **square** of the current. So the meter reads the root of the average square, the **rms** value.
+
+So this PMMC meter shows the average:
+
+```formula
+$$V_{av} = \frac{\text{area under one period}}{\text{length of the period}}$$
+```
+Area below the zero line counts as negative.
 
 ### This question, step by step
-1. Triangle: $\tfrac12\times10\times10 = 50$
-2. $-5\times2 = -10$, $+5\times8 = +40$
-3. $\dfrac{80}{20} = 4$ V. Option **(A)**.
+One period is 20 ms. Cut the picture into three pieces:
+
+1. The ramp from 0 to 10 V in 10 ms is a triangle: $\frac12\times10\times10 = 50$ V·ms.
+2. −5 V for 2 ms: $-10$ V·ms.
+3. +5 V for 8 ms: $+40$ V·ms.
+4. Sum: $50 - 10 + 40 = 80$ V·ms.
+5. Divide by the period: $80 \div 20 = $ **4 V**, option **(A)**.
 
 ### Why not the others
-- **(B) 5** counts the negative piece as plus ($\frac{100}{20}$). The great trap.
-- **(C)** divides by 10 ms. **(D)** the peak.
+- **(B) 5 V** takes the piece from 10 to 12 ms as positive: $(50 + 10 + 40)/20 = 5$. This is the main trap. The PMMC does feel the sign.
+- **(C) 8 V** divides by 10 ms instead of the whole 20 ms.
+- **(D) 10 V** is the peak.
 
 ```remember
-**PMMC: area with sign. Moving iron: r.m.s.** Always first: which meter?
+PMMC: area of one period with its **signs**, divided by the **whole** period.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -6721,17 +6877,29 @@ All others hold 2, or leave out 3. The trap in 2: even scale belongs to the **PM
 ', '**Answer: (B) 57.7.**
 
 ### The idea
-Moving iron reads r.m.s. A ramp from 0 to $V_m$ has the r.m.s. $\dfrac{V_m}{\sqrt3}$ (for the average of $x^2$ from 0 to 1 is ⅓).
+Two meters look at the same waveform in different ways.
 
-### This question
-$\dfrac{100}{1.732} = 57.7$ V. Option **(B)**.
+- **Moving coil (PMMC)**: a permanent magnet pulls the coil forward for a positive current and backward for a negative one. The needle is too slow to follow, so it settles at the **average**.
+- **Moving iron (MI)**: the coil magnetises two pieces of iron alike, and they push each other away, whichever way the current flows. The force follows the **square** of the current. So the meter reads the root of the average square, the **rms** value.
+
+So we need the rms value of a saw-tooth. The voltage climbs evenly from 0 to $V_m$. Its square climbs slowly at first and then fast, like $x^2$. The average height of the curve $x^2$ between 0 and 1 is $\frac13$ (the integral of $x^2$ is $x^3/3$).
+
+```formula
+$$V_{rms} = \sqrt{\frac{V_m^2}{3}} = \frac{V_m}{\sqrt3}\qquad\text{(ramp, saw-tooth or triangle)}$$
+```
+
+### This question, step by step
+1. The peak is $V_m = 100$ V.
+2. The mean square: $100^2/3 = 3333$.
+3. The root: $100/1.732 = $ **57.7 V**, option **(B)**.
 
 ### Why not the others
-- **(A) 50** the average: a PMMC would show it. The great trap.
-- **(C) 70.7** for a sine. **(D)** the peak.
+- **(A) 50** is the **average** of the ramp. A moving-coil meter would show it. This is the main trap: read carefully which meter is meant.
+- **(C) 70.7** is $V_m/\sqrt2$, which belongs to a **sine**.
+- **(D) 100** is the peak. Only a square wave has rms = peak.
 
 ```remember
-**All straight ramps and triangles: ÷ √3.** Square: ÷ 1. Sine: ÷ √2.
+rms: square wave $V_m$, sine $V_m/\sqrt2$, triangle or saw-tooth $V_m/\sqrt3$.
 ```
 ', 'READY', 'NAT', 56, 59, 2, 'OFFICIAL_KEY', 'gate-2014-s2-q19', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -6741,17 +6909,29 @@ $\dfrac{100}{1.732} = 57.7$ V. Option **(B)**.
 ', solution_md = '**Answer: (B) 57.7.**
 
 ### The idea
-Moving iron reads r.m.s. A ramp from 0 to $V_m$ has the r.m.s. $\dfrac{V_m}{\sqrt3}$ (for the average of $x^2$ from 0 to 1 is ⅓).
+Two meters look at the same waveform in different ways.
 
-### This question
-$\dfrac{100}{1.732} = 57.7$ V. Option **(B)**.
+- **Moving coil (PMMC)**: a permanent magnet pulls the coil forward for a positive current and backward for a negative one. The needle is too slow to follow, so it settles at the **average**.
+- **Moving iron (MI)**: the coil magnetises two pieces of iron alike, and they push each other away, whichever way the current flows. The force follows the **square** of the current. So the meter reads the root of the average square, the **rms** value.
+
+So we need the rms value of a saw-tooth. The voltage climbs evenly from 0 to $V_m$. Its square climbs slowly at first and then fast, like $x^2$. The average height of the curve $x^2$ between 0 and 1 is $\frac13$ (the integral of $x^2$ is $x^3/3$).
+
+```formula
+$$V_{rms} = \sqrt{\frac{V_m^2}{3}} = \frac{V_m}{\sqrt3}\qquad\text{(ramp, saw-tooth or triangle)}$$
+```
+
+### This question, step by step
+1. The peak is $V_m = 100$ V.
+2. The mean square: $100^2/3 = 3333$.
+3. The root: $100/1.732 = $ **57.7 V**, option **(B)**.
 
 ### Why not the others
-- **(A) 50** the average: a PMMC would show it. The great trap.
-- **(C) 70.7** for a sine. **(D)** the peak.
+- **(A) 50** is the **average** of the ramp. A moving-coil meter would show it. This is the main trap: read carefully which meter is meant.
+- **(C) 70.7** is $V_m/\sqrt2$, which belongs to a **sine**.
+- **(D) 100** is the peak. Only a square wave has rms = peak.
 
 ```remember
-**All straight ramps and triangles: ÷ √3.** Square: ÷ 1. Sine: ÷ √2.
+rms: square wave $V_m$, sine $V_m/\sqrt2$, triangle or saw-tooth $V_m/\sqrt3$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 56, nat_max = 59, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-q19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -6801,18 +6981,35 @@ The measured value, using moving iron voltmeter connected across the load, is
 ', '**Answer: (A) $\sqrt{\dfrac32}$.**
 
 ### The idea
-Half of the time +1 and a sine, half of the time −1 and a sine. For the r.m.s. the sign of the 1 does not matter: it is squared. So both halves heat alike.
+Two meters look at the same waveform in different ways.
 
-### This question
-$\sqrt{1^2+\dfrac{1^2}{2}} = \sqrt{\dfrac32}$. Option **(A)**.
+- **Moving coil (PMMC)**: a permanent magnet pulls the coil forward for a positive current and backward for a negative one. The needle is too slow to follow, so it settles at the **average**.
+- **Moving iron (MI)**: the coil magnetises two pieces of iron alike, and they push each other away, whichever way the current flows. The force follows the **square** of the current. So the meter reads the root of the average square, the **rms** value.
+
+For a dc part plus sine parts of different frequencies, the squares simply add, because the mixed products average to zero:
+
+```formula
+$$V_{rms} = \sqrt{V_0^2 + \frac{V_{m1}^2}{2} + \frac{V_{m3}^2}{2} + \dots}$$
+```
+Each sine with peak $V_m$ has the mean square $V_m^2/2$.
+
+### This question, step by step
+The waveform is a sine that rides on +1 V for three full cycles, and then on −1 V for three full cycles.
+
+1. First half: dc part 1, sine peak 1. Mean square: $1^2 + \frac{1^2}{2} = 1.5$.
+2. Second half: dc part −1. Mean square: $(-1)^2 + \frac12 = 1.5$. The minus disappears when squared.
+3. Both halves have the same mean square, so the whole period has it too: 1.5.
+4. The reading: $\sqrt{1.5} = \sqrt{\dfrac32}$ V, option **(A)**.
 
 ### Why not the others
-- **(C) $\frac32$** forgets the root. The great trap.
-- **(B)**, **(D)** upside down.
-- A PMMC would show 0.
+- **(C) $\frac32$** forgets the root at the end. This is the main trap.
+- **(B)** and **(D)** have the fraction upside down.
+- A **moving-coil** meter would show 0 here, since the +1 and the −1 halves cancel in the average.
+
+Why does the mixed product $2\times1\times\sin\omega t$ give nothing? Over **whole** cycles a sine is as long above zero as below. The limits $6\pi$ and $12\pi$ were chosen for this.
 
 ```remember
-**DC² + peak²/2, then the root.** Works in each piece, if it holds whole waves.
+Square, average, root. A sign never matters for rms.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2014-s3-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -6822,18 +7019,35 @@ The measured value, using moving iron voltmeter connected across the load, is
 ', solution_md = '**Answer: (A) $\sqrt{\dfrac32}$.**
 
 ### The idea
-Half of the time +1 and a sine, half of the time −1 and a sine. For the r.m.s. the sign of the 1 does not matter: it is squared. So both halves heat alike.
+Two meters look at the same waveform in different ways.
 
-### This question
-$\sqrt{1^2+\dfrac{1^2}{2}} = \sqrt{\dfrac32}$. Option **(A)**.
+- **Moving coil (PMMC)**: a permanent magnet pulls the coil forward for a positive current and backward for a negative one. The needle is too slow to follow, so it settles at the **average**.
+- **Moving iron (MI)**: the coil magnetises two pieces of iron alike, and they push each other away, whichever way the current flows. The force follows the **square** of the current. So the meter reads the root of the average square, the **rms** value.
+
+For a dc part plus sine parts of different frequencies, the squares simply add, because the mixed products average to zero:
+
+```formula
+$$V_{rms} = \sqrt{V_0^2 + \frac{V_{m1}^2}{2} + \frac{V_{m3}^2}{2} + \dots}$$
+```
+Each sine with peak $V_m$ has the mean square $V_m^2/2$.
+
+### This question, step by step
+The waveform is a sine that rides on +1 V for three full cycles, and then on −1 V for three full cycles.
+
+1. First half: dc part 1, sine peak 1. Mean square: $1^2 + \frac{1^2}{2} = 1.5$.
+2. Second half: dc part −1. Mean square: $(-1)^2 + \frac12 = 1.5$. The minus disappears when squared.
+3. Both halves have the same mean square, so the whole period has it too: 1.5.
+4. The reading: $\sqrt{1.5} = \sqrt{\dfrac32}$ V, option **(A)**.
 
 ### Why not the others
-- **(C) $\frac32$** forgets the root. The great trap.
-- **(B)**, **(D)** upside down.
-- A PMMC would show 0.
+- **(C) $\frac32$** forgets the root at the end. This is the main trap.
+- **(B)** and **(D)** have the fraction upside down.
+- A **moving-coil** meter would show 0 here, since the +1 and the −1 halves cancel in the average.
+
+Why does the mixed product $2\times1\times\sin\omega t$ give nothing? Over **whole** cycles a sine is as long above zero as below. The limits $6\pi$ and $12\pi$ were chosen for this.
 
 ```remember
-**DC² + peak²/2, then the root.** Works in each piece, if it holds whole waves.
+Square, average, root. A sign never matters for rms.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s3-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -6863,19 +7077,34 @@ $\sqrt{1^2+\dfrac{1^2}{2}} = \sqrt{\dfrac32}$. Option **(A)**.
 ', '**Answer: (A) 0.31.**
 
 ### The idea
-Moving coil: average = the DC alone, 100 V. Moving iron: r.m.s., a tiny bit more, for the ripple heats too.
+Two meters look at the same waveform in different ways.
+
+- **Moving coil (PMMC)**: a permanent magnet pulls the coil forward for a positive current and backward for a negative one. The needle is too slow to follow, so it settles at the **average**.
+- **Moving iron (MI)**: the coil magnetises two pieces of iron alike, and they push each other away, whichever way the current flows. The force follows the **square** of the current. So the meter reads the root of the average square, the **rms** value.
+
+For a dc part plus sine parts of different frequencies, the squares simply add, because the mixed products average to zero:
+
+```formula
+$$V_{rms} = \sqrt{V_0^2 + \frac{V_{m1}^2}{2} + \frac{V_{m3}^2}{2} + \dots}$$
+```
+Each sine with peak $V_m$ has the mean square $V_m^2/2$.
 
 ### This question, step by step
-1. $V_1 = 100$
-2. $V_2 = \sqrt{10000+50+12.5} = \sqrt{10062.5} = 100.31$
-3. Difference 0.31 V. Option **(A)**.
+1. Moving coil: the sines average to zero. $V_1 = 100$ V.
+2. Moving iron, mean square: $100^2 + \dfrac{10^2}{2} + \dfrac{5^2}{2} = 10000 + 50 + 12.5 = 10062.5$.
+3. The root without a calculator: for a small addition $\Delta$, $\sqrt{100^2 + \Delta} \approx 100 + \dfrac{\Delta}{2\times100}$. Here $62.5/200 = 0.31$.
+4. $V_2 \approx 100.31$ V.
+5. $V_2 - V_1 = $ **0.31 V**, option **(A)**.
 
 ### Why not the others
-- **(C) 7.9** $= \sqrt{62.5}$: the ripple alone. The great trap: it does not add straight.
-- **(D) 0.62** forgets the half. **(B)** no ripple.
+- **(D) 0.62** forgets the $\frac12$ for a sine: $(100 + 25)/200 = 0.625$. This is the main trap.
+- **(C) 7.9** is the rms of the ripple alone, $\sqrt{62.5}$. You cannot simply add it to 100. The **squares** add.
+- **(B) 0** would be right if there were no ripple.
+
+You see that a ripple of 10% changes the rms value by only 0.3%. A small ac part hides behind a large dc part.
 
 ```remember
-**Small addition under the root: half of it.** $\dfrac{62.5}{2\times100} = 0.31$.
+Large dc, small ripple: rms $\approx V_0 + \dfrac{\text{(ripple rms)}^2}{2V_0}$.
 ```
 ', 'READY', 'NAT', 0.3, 0.33, 2, 'OFFICIAL_KEY', 'gate2016-s1-q53', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -6883,19 +7112,34 @@ Moving coil: average = the DC alone, 100 V. Moving iron: r.m.s., a tiny bit more
 ', solution_md = '**Answer: (A) 0.31.**
 
 ### The idea
-Moving coil: average = the DC alone, 100 V. Moving iron: r.m.s., a tiny bit more, for the ripple heats too.
+Two meters look at the same waveform in different ways.
+
+- **Moving coil (PMMC)**: a permanent magnet pulls the coil forward for a positive current and backward for a negative one. The needle is too slow to follow, so it settles at the **average**.
+- **Moving iron (MI)**: the coil magnetises two pieces of iron alike, and they push each other away, whichever way the current flows. The force follows the **square** of the current. So the meter reads the root of the average square, the **rms** value.
+
+For a dc part plus sine parts of different frequencies, the squares simply add, because the mixed products average to zero:
+
+```formula
+$$V_{rms} = \sqrt{V_0^2 + \frac{V_{m1}^2}{2} + \frac{V_{m3}^2}{2} + \dots}$$
+```
+Each sine with peak $V_m$ has the mean square $V_m^2/2$.
 
 ### This question, step by step
-1. $V_1 = 100$
-2. $V_2 = \sqrt{10000+50+12.5} = \sqrt{10062.5} = 100.31$
-3. Difference 0.31 V. Option **(A)**.
+1. Moving coil: the sines average to zero. $V_1 = 100$ V.
+2. Moving iron, mean square: $100^2 + \dfrac{10^2}{2} + \dfrac{5^2}{2} = 10000 + 50 + 12.5 = 10062.5$.
+3. The root without a calculator: for a small addition $\Delta$, $\sqrt{100^2 + \Delta} \approx 100 + \dfrac{\Delta}{2\times100}$. Here $62.5/200 = 0.31$.
+4. $V_2 \approx 100.31$ V.
+5. $V_2 - V_1 = $ **0.31 V**, option **(A)**.
 
 ### Why not the others
-- **(C) 7.9** $= \sqrt{62.5}$: the ripple alone. The great trap: it does not add straight.
-- **(D) 0.62** forgets the half. **(B)** no ripple.
+- **(D) 0.62** forgets the $\frac12$ for a sine: $(100 + 25)/200 = 0.625$. This is the main trap.
+- **(C) 7.9** is the rms of the ripple alone, $\sqrt{62.5}$. You cannot simply add it to 100. The **squares** add.
+- **(B) 0** would be right if there were no ripple.
+
+You see that a ripple of 10% changes the rms value by only 0.3%. A small ac part hides behind a large dc part.
 
 ```remember
-**Small addition under the root: half of it.** $\dfrac{62.5}{2\times100} = 0.31$.
+Large dc, small ripple: rms $\approx V_0 + \dfrac{\text{(ripple rms)}^2}{2V_0}$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.3, nat_max = 0.33, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -6925,19 +7169,27 @@ Moving coil: average = the DC alone, 100 V. Moving iron: r.m.s., a tiny bit more
 ', '**Answer: (C) 1.2.**
 
 ### The idea
-The coil''s push: $\tfrac12I^2\dfrac{dL}{d\theta}$: how fast the inductance grows. The spring pulls back with $k\theta$. Where both are equal, the needle stands.
+In a moving-iron meter the current pulls the iron so that the inductance grows. The push is larger when the inductance changes faster with the angle. A spring pulls back, the harder the more it is turned. The needle stops where both are equal:
+
+```formula
+$$\frac12I^2\frac{dL}{d\theta} = K\theta$$
+```
+$K$ is the spring constant. On the left stands the turning force of the current, on the right that of the spring.
 
 ### This question, step by step
-1. $\dfrac{dL}{d\theta} = 3-\dfrac\theta2$ (in µH)
-2. $12.5\left(3-\dfrac\theta2\right) = 25\theta$ (the micros go out)
-3. $37.5 = 31.25\theta\Rightarrow\theta = 1.2$. Option **(C)**.
+1. Differentiate: $L = 10 + 3\theta - \frac{\theta^2}{4}$ gives $\dfrac{dL}{d\theta} = 3 - \dfrac{\theta}{2}$ (in µH per radian).
+2. Put in $I = 5$, so $I^2 = 25$. Both sides have the factor $10^{-6}$, so leave it out: $\frac12\times25\times\left(3 - \frac{\theta}{2}\right) = 25\,\theta$.
+3. Divide by 25: $\frac12\left(3 - \frac{\theta}{2}\right) = \theta$.
+4. Multiply by 4: $6 - \theta = 4\theta$.
+5. $5\theta = 6$, so $\theta = $ **1.2 rad**, option **(C)**.
 
 ### Why not the others
-- **(A) 2.4** forgets the ½. The great trap.
-- **(B)**, **(D)** slips in the derivative.
+- **(B) 2.0** forgets the $\frac12$ in front: $3 - \frac{\theta}{2} = \theta$. This is the main trap.
+- **(A) 2.4** is twice the right answer.
+- **(D) 1.0** is a guess for round numbers.
 
 ```remember
-**½ I² dL/dθ = kθ.** The 10 µH do not matter: only the change does.
+Moving iron: $\frac12I^2\frac{dL}{d\theta}$. The **square** of the current makes it work on ac, and makes the scale crowded at the beginning.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2003-81', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -6945,19 +7197,27 @@ The coil''s push: $\tfrac12I^2\dfrac{dL}{d\theta}$: how fast the inductance grow
 ', solution_md = '**Answer: (C) 1.2.**
 
 ### The idea
-The coil''s push: $\tfrac12I^2\dfrac{dL}{d\theta}$: how fast the inductance grows. The spring pulls back with $k\theta$. Where both are equal, the needle stands.
+In a moving-iron meter the current pulls the iron so that the inductance grows. The push is larger when the inductance changes faster with the angle. A spring pulls back, the harder the more it is turned. The needle stops where both are equal:
+
+```formula
+$$\frac12I^2\frac{dL}{d\theta} = K\theta$$
+```
+$K$ is the spring constant. On the left stands the turning force of the current, on the right that of the spring.
 
 ### This question, step by step
-1. $\dfrac{dL}{d\theta} = 3-\dfrac\theta2$ (in µH)
-2. $12.5\left(3-\dfrac\theta2\right) = 25\theta$ (the micros go out)
-3. $37.5 = 31.25\theta\Rightarrow\theta = 1.2$. Option **(C)**.
+1. Differentiate: $L = 10 + 3\theta - \frac{\theta^2}{4}$ gives $\dfrac{dL}{d\theta} = 3 - \dfrac{\theta}{2}$ (in µH per radian).
+2. Put in $I = 5$, so $I^2 = 25$. Both sides have the factor $10^{-6}$, so leave it out: $\frac12\times25\times\left(3 - \frac{\theta}{2}\right) = 25\,\theta$.
+3. Divide by 25: $\frac12\left(3 - \frac{\theta}{2}\right) = \theta$.
+4. Multiply by 4: $6 - \theta = 4\theta$.
+5. $5\theta = 6$, so $\theta = $ **1.2 rad**, option **(C)**.
 
 ### Why not the others
-- **(A) 2.4** forgets the ½. The great trap.
-- **(B)**, **(D)** slips in the derivative.
+- **(B) 2.0** forgets the $\frac12$ in front: $3 - \frac{\theta}{2} = \theta$. This is the main trap.
+- **(A) 2.4** is twice the right answer.
+- **(D) 1.0** is a guess for round numbers.
 
 ```remember
-**½ I² dL/dθ = kθ.** The 10 µH do not matter: only the change does.
+Moving iron: $\frac12I^2\frac{dL}{d\theta}$. The **square** of the current makes it work on ac, and makes the scale crowded at the beginning.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2003-81', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -7431,19 +7691,30 @@ Option **(A)**.
 ', '**Answer: (C) 3.2.**
 
 ### The idea
-PMMC: torque $NBAI$, grows with $I$. Dynamometer: torque $I^2\dfrac{dM}{d\theta}$, grows with $I^2$. Equal springs, equal deflection: equal torques. One $I$ cancels.
+In both meters a current turns a coil, and a spring holds it back. The needle stops when the two turning forces (torques) are equal. But the currents work differently:
+
+- **PMMC**: the magnet has a fixed field $B$. The torque grows in proportion to $I$.
+- **Electrodynamometer**: the same current makes the field **and** flows in the moving coil. So the torque grows with $I^2$.
+
+```formula
+$$T_{PMMC} = NBA\,I \qquad T_{dyn} = I^2\frac{dM}{d\theta}$$
+```
+$N$ = turns, $A$ = area of the coil, $M$ = mutual inductance of the two coils.
 
 ### This question, step by step
-1. $I = \dfrac{NBA}{dM/d\theta}$
-2. $NBA = 100\times0.2\times80\times10^{-6} = 1.6\times10^{-3}$
-3. $\dfrac{1.6}{0.5} = 3.2$ A. Option **(C)**.
+1. Both springs are equal, and both deflections shall be equal. So the torques must be equal.
+2. $NBA = 100\times0.2\times80\times10^{-6} = 1.6\times10^{-3}$.
+3. $1.6\times10^{-3}\,I = 0.5\times10^{-3}\,I^2$.
+4. Divide by $I$: $1.6 = 0.5\,I$.
+5. $I = $ **3.2 A**, option **(C)**.
 
 ### Why not the others
-- **(B) 1.6** forgets the 0.5. The great trap.
-- **(A)** a lost zero. **(D)** twice.
+- **(B) 1.6** is the constant of step 2, before dividing by 0.5.
+- **(D) 6.4** puts an extra $\frac12$ with the $I^2$. That $\frac12$ belongs to the **moving-iron** meter, $\frac12I^2\frac{dL}{d\theta}$. This is the main trap.
+- **(A) 0.32** is a slip of the decimal point (80 mm² is $80\times10^{-6}$ m²).
 
 ```remember
-**A line and a parabola meet once (besides zero).** Below 3.2 A the PMMC shows more, above it the dynamometer.
+Dynamometer: $I^2\frac{dM}{d\theta}$, **no** half. Moving iron: with a half.
 ```
 ', 'READY', 'NAT', 3.0, 3.4, 3, 'OFFICIAL_KEY', 'gate-2014-s1-q48', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -7451,19 +7722,30 @@ PMMC: torque $NBAI$, grows with $I$. Dynamometer: torque $I^2\dfrac{dM}{d\theta}
 ', solution_md = '**Answer: (C) 3.2.**
 
 ### The idea
-PMMC: torque $NBAI$, grows with $I$. Dynamometer: torque $I^2\dfrac{dM}{d\theta}$, grows with $I^2$. Equal springs, equal deflection: equal torques. One $I$ cancels.
+In both meters a current turns a coil, and a spring holds it back. The needle stops when the two turning forces (torques) are equal. But the currents work differently:
+
+- **PMMC**: the magnet has a fixed field $B$. The torque grows in proportion to $I$.
+- **Electrodynamometer**: the same current makes the field **and** flows in the moving coil. So the torque grows with $I^2$.
+
+```formula
+$$T_{PMMC} = NBA\,I \qquad T_{dyn} = I^2\frac{dM}{d\theta}$$
+```
+$N$ = turns, $A$ = area of the coil, $M$ = mutual inductance of the two coils.
 
 ### This question, step by step
-1. $I = \dfrac{NBA}{dM/d\theta}$
-2. $NBA = 100\times0.2\times80\times10^{-6} = 1.6\times10^{-3}$
-3. $\dfrac{1.6}{0.5} = 3.2$ A. Option **(C)**.
+1. Both springs are equal, and both deflections shall be equal. So the torques must be equal.
+2. $NBA = 100\times0.2\times80\times10^{-6} = 1.6\times10^{-3}$.
+3. $1.6\times10^{-3}\,I = 0.5\times10^{-3}\,I^2$.
+4. Divide by $I$: $1.6 = 0.5\,I$.
+5. $I = $ **3.2 A**, option **(C)**.
 
 ### Why not the others
-- **(B) 1.6** forgets the 0.5. The great trap.
-- **(A)** a lost zero. **(D)** twice.
+- **(B) 1.6** is the constant of step 2, before dividing by 0.5.
+- **(D) 6.4** puts an extra $\frac12$ with the $I^2$. That $\frac12$ belongs to the **moving-iron** meter, $\frac12I^2\frac{dL}{d\theta}$. This is the main trap.
+- **(A) 0.32** is a slip of the decimal point (80 mm² is $80\times10^{-6}$ m²).
 
 ```remember
-**A line and a parabola meet once (besides zero).** Below 3.2 A the PMMC shows more, above it the dynamometer.
+Dynamometer: $I^2\frac{dM}{d\theta}$, **no** half. Moving iron: with a half.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 3.0, nat_max = 3.4, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s1-q48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -8038,17 +8320,30 @@ Each meter with its shunt is one small resistor: at 15 A it has just the coil''s
 ', '**Answer: (B) 0.222.**
 
 ### The idea
-At full scale the meter has 0.1 V and 50 A. The remaining 450 A must go through the shunt at the same 0.1 V.
+A delicate meter may carry only 50 A. To measure 500 A with it, we lead the rest **past** the meter through a small resistor beside it, the **shunt**. It is like a side road that takes the heavy traffic.
 
-### This question
-$\dfrac{0.1}{450} = 0.222$ mΩ. Option **(B)**.
+Meter and shunt lie in parallel, so they have the **same voltage**. That is all we need.
+
+```formula
+$$R_{sh} = \frac{V_{full\ scale}}{I_{new} - I_{meter}}$$
+```
+
+### This question, step by step
+1. At full scale the meter has 0.1 V and carries 50 A.
+2. The shunt must take the rest: $500 - 50 = 450$ A.
+3. It has the same 0.1 V: $R_{sh} = \dfrac{0.1}{450}$ Ω.
+4. In milliohms: $\dfrac{100}{450} = $ **0.222 mΩ**, option **(B)**.
+
+### Check
+The meter''s own resistance is $0.1/50 = 2$ mΩ. The range grows $m = 10$ times. $R_{sh} = \dfrac{2}{m - 1} = \dfrac29 = 0.222$ mΩ ✓.
 
 ### Why not the others
-- **(A) 0.20** divides by 500. The great trap: 50 A go through the meter.
-- **(C)** by 400. **(D)** the meter''s own resistance.
+- **(A) 0.20** divides by the full 500 A. But 50 A of them go through the meter. This is the main trap.
+- **(D) 2.0** is the resistance of the meter itself.
+- **(C) 0.25** comes from 400 A.
 
 ```remember
-**Shunt = same volts ÷ rest of the current.** Check: $\dfrac{2}{10-1} = 0.222$ ✓.
+Shunt: $R_m/(m - 1)$, in **parallel**. Multiplier for a voltmeter: $R_m(m - 1)$, in **series**.
 ```
 ', 'READY', 'NAT', 0.22, 0.23, 1, 'OFFICIAL_KEY', 'gate-2015-s1-q16', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -8056,17 +8351,30 @@ $\dfrac{0.1}{450} = 0.222$ mΩ. Option **(B)**.
 ', solution_md = '**Answer: (B) 0.222.**
 
 ### The idea
-At full scale the meter has 0.1 V and 50 A. The remaining 450 A must go through the shunt at the same 0.1 V.
+A delicate meter may carry only 50 A. To measure 500 A with it, we lead the rest **past** the meter through a small resistor beside it, the **shunt**. It is like a side road that takes the heavy traffic.
 
-### This question
-$\dfrac{0.1}{450} = 0.222$ mΩ. Option **(B)**.
+Meter and shunt lie in parallel, so they have the **same voltage**. That is all we need.
+
+```formula
+$$R_{sh} = \frac{V_{full\ scale}}{I_{new} - I_{meter}}$$
+```
+
+### This question, step by step
+1. At full scale the meter has 0.1 V and carries 50 A.
+2. The shunt must take the rest: $500 - 50 = 450$ A.
+3. It has the same 0.1 V: $R_{sh} = \dfrac{0.1}{450}$ Ω.
+4. In milliohms: $\dfrac{100}{450} = $ **0.222 mΩ**, option **(B)**.
+
+### Check
+The meter''s own resistance is $0.1/50 = 2$ mΩ. The range grows $m = 10$ times. $R_{sh} = \dfrac{2}{m - 1} = \dfrac29 = 0.222$ mΩ ✓.
 
 ### Why not the others
-- **(A) 0.20** divides by 500. The great trap: 50 A go through the meter.
-- **(C)** by 400. **(D)** the meter''s own resistance.
+- **(A) 0.20** divides by the full 500 A. But 50 A of them go through the meter. This is the main trap.
+- **(D) 2.0** is the resistance of the meter itself.
+- **(C) 0.25** comes from 400 A.
 
 ```remember
-**Shunt = same volts ÷ rest of the current.** Check: $\dfrac{2}{10-1} = 0.222$ ✓.
+Shunt: $R_m/(m - 1)$, in **parallel**. Multiplier for a voltmeter: $R_m(m - 1)$, in **series**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.22, nat_max = 0.23, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-q16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
