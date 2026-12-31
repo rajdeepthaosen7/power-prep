@@ -74,7 +74,7 @@ chapters:
     name: Assam GK
     sort: 6
     part: GK
-    description: Full notes on Assam's history from ancient Kamarupa to today (Ahoms, Burmese invasions, British rule, freedom struggle, after 1947); Assamese literature, Jnanpith winners, sobriquets; Sankardeva, satras and culture; state schemes; rivers, national parks and sanctuaries; Assam current affairs January-November 2026.
+    description: Full notes on Assam's history from ancient Kamarupa to today (Ahoms, Burmese invasions, British rule, freedom struggle, after 1947); Assamese literature, Jnanpith winners, sobriquets; Sankardeva, satras and culture; state schemes; rivers, bridges and floods, national parks, the economy and the budget; Assam current affairs January-November 2026.
     dir: 06-assam-gk
     topics:
       - {slug: gs-as-anc-sources, name: "Ancient Assam: sources, names, legends and the three dynasties", note: h01-ancient-sources-dynasties.md}
@@ -92,7 +92,10 @@ chapters:
       - {slug: gs-as-literature, name: "Assamese literature: from the Charyapadas to the Jnanpith", note: c01-assamese-literature.md}
       - {slug: gs-as-sankardeva, name: "Sankardeva, the Satras and the living culture of Assam", note: c02-sankardeva-satras-culture.md}
       - {slug: gs-as-culture, name: "Literature and culture: one-page revision", note: 02-literature-culture.md}
-      - {slug: gs-as-geography, name: "Geography and wildlife", note: 03-geography-wildlife.md}
+      - {slug: gs-as-land, name: "Land, rivers, bridges and floods: one boat trip", note: g01-land-rivers.md}
+      - {slug: gs-as-geography, name: "National parks, sanctuaries and wildlife", note: 03-geography-wildlife.md}
+      - {slug: gs-as-economy, name: "Assam's economy: tea, oil, silk and power", note: e01-economy.md}
+      - {slug: gs-as-budget, name: "Assam's budget and the money words", note: e02-budget.md}
       - {slug: gs-as-schemes, name: "Assam's flagship schemes: Orunodoi, Nijut Moina, MMUA and more", note: s01-flagship-schemes.md}
       - {slug: gs-as-ca-polity, name: "Current affairs 2026: polity, government and schemes", note: 04-ca-polity-schemes.md}
       - {slug: gs-as-ca-economy, name: "Current affairs 2026: economy, infrastructure and energy", note: 05-ca-economy-infrastructure.md}
