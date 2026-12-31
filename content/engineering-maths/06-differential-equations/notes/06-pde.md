@@ -28,7 +28,7 @@ Name each: (a) $u_t = 4u_{xx}$ (b) $u_{tt} = 9u_{xx}$ (c) $u_{xx} + u_{yy} = 0$ 
 :::remember **One: heat. Two: wave. None: Laplace; with a source: Poisson.**
 ```
 
-```example Worked example 2: classify by $B^2 - 4AC$
+```example Worked example 2: classify by B² − 4AC
 Classify (a) $u_{xx} + 4u_{xy} + 4u_{yy} = 0$ (b) $u_{xx} - u_{yy} = 0$ (c) $u_{xx} + u_{yy} = 0$.
 :::given (a) $A = 1, B = 4, C = 4$ (b) $A = 1, B = 0, C = -1$ (c) $A = 1, B = 0, C = 1$
 :::find $B^2 - 4AC$ for each

@@ -1,0 +1,7 @@
+title: "Probability: the reason behind every rule, for GATE mock 3"
+lines:
+  - "Every formula now has its story: Bayes with 1000 bulbs, the mean as a balance point, variance as the power of the AC part, and why we divide by n - 1. 7 new pictures."
+  - "The meeting problem of GATE 2012 is solved with one square."
+links:
+  - chapter: engineering-maths/probability-statistics
+prs: []

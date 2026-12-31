@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" viewBox="0 0 360 190">
+<rect x="10.0" y="10.0" width="340.0" height="170.0" rx="0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.4"/>
+<circle cx="140.0" cy="90.0" r="62.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.18" stroke-width="2"/>
+<circle cx="215.0" cy="90.0" r="62.0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.18" stroke-width="2"/>
+<text x="110.0" y="90.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">A</text>
+<text x="246.0" y="90.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">B</text>
+<text x="178.0" y="84.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">both</text>
+<text x="178.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">2 ×</text>
+<text x="330.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">S</text>
+<text x="180.0" y="168.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">A + B − both</text>
+</svg>

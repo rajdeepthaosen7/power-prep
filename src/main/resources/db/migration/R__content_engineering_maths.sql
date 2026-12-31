@@ -2536,6 +2536,12 @@ Calculus carries about 2 to 3 marks in a GATE EE paper. Maxima and minima comes 
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-counting-basics'), 1, 'Counting and basic probability', 'Probability is a number between 0 and 1 that says how likely something is. In GATE EE this chapter gives about 2 marks a paper, and most questions are short: dice, coins, balls in a box, or a random signal. This first lesson covers the words, the counting tools and the basic rules. Almost every later question uses them.
 
+## What does "probability one half" mean?
+
+Toss a coin once. Nobody can say what comes. Toss it 10 000 times, and everybody can say: about 5000 heads. That is the whole subject. **One result is a riddle, but many results together follow a rule.** Probability is the share that you would find in a very long row of tries.
+
+So when a question frightens you, imagine that the experiment is done 1000 times, and simply count. "A machine makes 2 % bad parts" means: of 1000 parts, about 20 are bad. With such numbers even Bayes'' theorem becomes easy.
+
 ## Words we use
 
 ```definition
@@ -2554,6 +2560,16 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - **Not equally likely:** $P(A)$ = sum of the probabilities of the outcomes in $A$. All outcome probabilities add up to 1.
 ```
 
+### Why these rules are true
+
+**Addition rule.** Draw $A$ and $B$ as two circles. If you add their areas, the part in the middle is counted **twice**. So take it away once.
+
+![Adding both circles counts the middle twice](fig:pr-venn)
+
+**Complement.** Either $A$ happens or it does not. The two shares make the whole, which is 1.
+
+**Why "at least one" goes by the complement.** "At least one six in 4 rolls" means one or two or three or four: many cases. Its opposite is only one case: no six at all. So find the easy one and take it from 1.
+
 ## Counting tools
 
 ```formula
@@ -2564,6 +2580,14 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - **Repetition allowed, order does not matter** ($r$ items from $n$ kinds): $\dbinom{n + r - 1}{r}$.
 - $n$ coin tosses: $2^n$ outcomes. Number with exactly $k$ heads: $\dbinom{n}{k}$.
 ```
+
+### Where $^nP_r$ and $^nC_r$ come from
+
+Five people, three chairs. For the first chair you have 5 choices, for the second only 4 are left, for the third 3. So $5\times4\times3 = 60$ ways. That is $^5P_3$. The formula $\frac{n!}{(n-r)!}$ only cuts off the tail: $\frac{5\cdot4\cdot3\cdot2\cdot1}{2\cdot1}$.
+
+Now you only want a **team** of three, no chairs. The same three people were counted in every order: A B C, A C B, and so on, $3! = 6$ times. So divide: $60/6 = 10$. **A combination is a permutation in which we forgive the order.** That is the $r!$ in $^nC_r = \frac{n!}{r!(n-r)!}$.
+
+**With repetition, order not important** (for example 3 pens from 4 colours): lay the pens in a row and put walls between the colours. With 4 colours you need 3 walls. So you have $3 + 3 = 6$ places, and you choose which of them are walls: $\binom63 = 20$. In general $\binom{n + r - 1}{r}$. (GATE 2016 asked this.)
 
 ```example Worked example 1: one die
 A fair die is rolled. Find the probability of getting a number greater than 4.
@@ -2660,6 +2684,18 @@ $P(\text{all different}) = \dfrac{840}{2401} \approx 0.35$
 
 **Answers:** 1. $\tfrac12$ 2. $\tfrac16$ 3. $\tfrac38$ 4. $\tfrac{4}{13}$ 5. $\tfrac13$ 6. 120 7. $\tfrac{36}{91}$ 8. $0.72$ 9. $\tfrac{31}{32}$ 10. $0.7$, $0.3$
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-counting-basics') AND cs.slug = 'main'), 'pr-venn', '<svg xmlns="http://www.w3.org/2000/svg" width="360" viewBox="0 0 360 190">
+<rect x="10.0" y="10.0" width="340.0" height="170.0" rx="0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.4"/>
+<circle cx="140.0" cy="90.0" r="62.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.18" stroke-width="2"/>
+<circle cx="215.0" cy="90.0" r="62.0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.18" stroke-width="2"/>
+<text x="110.0" y="90.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">A</text>
+<text x="246.0" y="90.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">B</text>
+<text x="178.0" y="84.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">both</text>
+<text x="178.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">2 ×</text>
+<text x="330.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">S</text>
+<text x="180.0" y="168.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">A + B − both</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-conditional-bayes'), 1, 'Conditional probability, independence and Bayes', 'Often we already know something about the result, for example "the first ball drawn was white". Then the chances of the rest change. This is conditional probability. With it come three tools that GATE uses again and again: the multiplication rule, independence and Bayes'' theorem.
 
 ## Conditional probability and independence
@@ -2676,6 +2712,14 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - **Independence test:** $A$, $B$ independent $\iff P(A \cap B) = P(A)\,P(B)$.
 - For independent events: $P(A \cap B \cap C) = P(A)P(B)P(C)$ and $P(\text{none}) = (1 - P(A))(1 - P(B))\cdots$
 ```
+
+### Why we divide by $P(B)$
+
+Somebody tells you: "it is raining outside". From this moment all dry days are out. Your world has become smaller: only the rainy days are left. So ask: **of the rainy days, how many are also windy?** That is the share of $A\cap B$ in $B$, and that is exactly $\frac{P(A\cap B)}{P(B)}$. Conditional probability is not a new thing. It is the old counting in a smaller world.
+
+Multiply both sides by $P(B)$ and you have the multiplication rule: first $B$ must happen, and then, in the new world, $A$.
+
+**Independent** means that the news about $B$ does not help you with $A$. The share of windy days is the same among rainy days and among all days.
 
 ```example Worked example 1: drawing without putting back
 A bag has 5 red and 3 green balls. Two balls are drawn one after the other without putting back. Find the probability that both are red.
@@ -2734,6 +2778,16 @@ $\dfrac{1/2}{1 - 1/4} = \dfrac23$
 - Use total probability for "what is the chance of $A$?". Use Bayes for "$A$ happened; which cause was it?".
 ```
 
+### Total probability and Bayes with plain numbers
+
+Two machines make bulbs. Machine 1 makes 60 % of them, 2 % of its bulbs are bad. Machine 2 makes 40 %, and 5 % are bad. A bulb is bad. Which machine made it?
+
+Imagine 1000 bulbs. Machine 1 made 600, and 12 of them are bad. Machine 2 made 400, and 20 of them are bad. So there are 32 bad bulbs in all. That was **total probability**: walk along each branch and add. Of these 32 bad ones, 20 come from machine 2. So the chance is $\frac{20}{32} = 0.625$. That was **Bayes**: the share of one branch in the total.
+
+![Follow each branch, multiply along it, add at the end](fig:pr-tree)
+
+You see why Bayes'' formula looks as it does: the branch you ask for on top, the sum of all branches below. And you see what surprises people: machine 2 makes fewer bulbs, but it is the more likely culprit.
+
 ```example Worked example 5: a ball removed without looking
 A box has 4 white and 6 black balls. One ball is taken out and thrown away without looking. Find the chance that the next ball is white.
 :::given the first ball is white with $\tfrac4{10}$, black with $\tfrac6{10}$
@@ -2786,6 +2840,36 @@ $P(M_2 \mid F) = \dfrac{0.020}{0.032}$
 
 **Answers:** 1. $0.4$; yes 2. $\tfrac{1}{221}$ 3. $\tfrac13$ 4. $\tfrac18$ 5. $0.99$ 6. $\tfrac{6}{11}$ 7. $\tfrac35$ 8. $\tfrac23$ 9. $0.16$ 10. yes
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-conditional-bayes') AND cs.slug = 'main'), 'pr-tree', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 240">
+<circle cx="30.0" cy="120.0" r="5" fill="currentColor"/>
+<text x="30.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">1000</text>
+<line x1="36.0" y1="118.0" x2="135.0" y2="63.8" stroke="#2f6bff" stroke-width="1.8"/><polygon points="142.0,60.0 136.7,67.0 133.3,60.7" fill="#2f6bff"/>
+<text x="80.0" y="78.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">60 %</text>
+<rect x="144.0" y="44.0" width="72.0" height="32.0" rx="6" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/>
+<text x="180.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">600</text>
+<text x="180.0" y="32.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">machine 1</text>
+<line x1="217.0" y1="60.0" x2="302.3" y2="38.0" stroke="currentColor" stroke-width="1.8"/><polygon points="310.0,36.0 303.2,41.5 301.4,34.5" fill="currentColor"/>
+<line x1="217.0" y1="60.0" x2="302.3" y2="82.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="310.0,84.0 301.4,85.5 303.2,78.5" fill="#e5484d"/>
+<text x="345.0" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">588 good</text>
+<text x="345.0" y="84.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">12 bad</text>
+<text x="262.0" y="88.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">2 %</text>
+<line x1="36.0" y1="122.0" x2="135.0" y2="176.2" stroke="#1f9d55" stroke-width="1.8"/><polygon points="142.0,180.0 133.3,179.3 136.7,173.0" fill="#1f9d55"/>
+<text x="80.0" y="164.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">40 %</text>
+<rect x="144.0" y="164.0" width="72.0" height="32.0" rx="6" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/>
+<text x="180.0" y="180.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">400</text>
+<text x="180.0" y="208.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">machine 2</text>
+<line x1="217.0" y1="180.0" x2="302.3" y2="158.0" stroke="currentColor" stroke-width="1.8"/><polygon points="310.0,156.0 303.2,161.5 301.4,154.5" fill="currentColor"/>
+<line x1="217.0" y1="180.0" x2="302.3" y2="202.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="310.0,204.0 301.4,205.5 303.2,198.5" fill="#e5484d"/>
+<text x="345.0" y="156.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">380 good</text>
+<text x="345.0" y="204.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">20 bad</text>
+<text x="262.0" y="208.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">5 %</text>
+<line x1="396.0" y1="76.0" x2="412.0" y2="76.0" stroke="#e5484d" stroke-width="1.6"/>
+<line x1="396.0" y1="212.0" x2="412.0" y2="212.0" stroke="#e5484d" stroke-width="1.6"/>
+<line x1="412.0" y1="76.0" x2="412.0" y2="212.0" stroke="#e5484d" stroke-width="1.6"/>
+<text x="420.0" y="134.0" font-size="16" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="700">32</text>
+<text x="420.0" y="152.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">bad</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-random-variables'), 1, 'Random variables, mean and variance', 'A random variable turns each outcome into a number: the number of heads, the life of a bulb, the noise voltage at an instant. Once we have numbers we can talk about the average (mean) and the spread (variance). These two ideas are behind most GATE probability questions, and in EE they appear as the mean square and the rms value of a random signal.
 
 ## Discrete and continuous random variables
@@ -2803,6 +2887,14 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - To find an unknown constant in a pdf: set the total area equal to 1.
 ```
 
+### Why a density, and not a probability?
+
+What is the chance that a man is **exactly** 170.000000... cm tall? Zero. With endlessly many possible values, no single one can have a share. But "between 170 and 171 cm" has a good chance. So for continuous values we do not give a probability to a point but to a **piece**, and the density says how thickly the probability lies there. It is like the mass of a rod: a single point weighs nothing, but each centimetre does.
+
+![The probability is the area under the density; the CDF is the area so far](fig:pr-pdf)
+
+So: probability = density × width = **area**. And $F(x)$ is the area up to $x$. That is why $F'' = f$, exactly as in the fundamental theorem of calculus.
+
 ## Mean, variance and rms
 
 ```formula
@@ -2813,6 +2905,20 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - $E[aX + b] = aE[X] + b$, $\quad \operatorname{Var}(aX + b) = a^2 \operatorname{Var}(X)$.
 - $E[X + Y] = E[X] + E[Y]$ always. $\operatorname{Var}(X + Y) = \operatorname{Var}(X) + \operatorname{Var}(Y)$ when $X$, $Y$ are independent.
 ```
+
+### What mean and variance really are
+
+**The mean is a balance point.** Put weights $p_i$ at the places $x_i$ on a light rod. The point where the rod balances is $\sum x_ip_i$. It is also the average of a very long row of tries.
+
+![The mean is where the rod balances](fig:pr-balance)
+
+**The variance says how far the values lie from it.** Why do we square? If you simply average the distances $X - \mu$, the plus and the minus cancel, and you always get 0. The square makes all of them positive, and it punishes the far ones more. At the end the root brings the unit back.
+
+**The short formula.** $E[(X - \mu)^2] = E[X^2] - 2\mu E[X] + \mu^2 = E[X^2] - 2\mu^2 + \mu^2 = E[X^2] - \mu^2$.
+
+In electrical words: $E[X]$ is the DC part, $E[X^2]$ is the total power in 1 Ω, and the variance is the power of the **AC part**. "Total = DC + AC".
+
+**Why $a^2$ in $\operatorname{Var}(aX + b)$?** Moving everything by $b$ does not change the spread. Stretching by $a$ makes every distance $a$ times as large, and the square $a^2$ times.
 
 ```example Worked example 1: mean and variance of a die
 $X$ is the score on one fair die. Find $E[X]$ and $\operatorname{Var}(X)$.
@@ -2872,7 +2978,9 @@ $E = \dfrac{0 + 10}{2}$
 - Short form: $f_Y(y) = f_X(x)\left|\dfrac{dx}{dy}\right|$ with $x = g^{-1}(y)$.
 ```
 
-```example Worked example 5: the pdf of $Y = \sqrt{X}$
+**Where the factor $\left|\frac{dx}{dy}\right|$ comes from.** The probability in a small piece does not change when you rename the values: $f_Y(y)\,dy = f_X(x)\,dx$. If the piece gets wider, the same probability lies thinner. It is like butter on a larger bread.
+
+```example Worked example 5: the pdf of Y = √X
 $X$ is uniform on $(0, 1)$ and $Y = \sqrt{X}$. Find the pdf of $Y$.
 :::given $F_X(x) = x$ on $(0, 1)$
 :::find $f_Y(y)$
@@ -2907,6 +3015,8 @@ $P(Y = 1 \mid X = 1) = \dfrac{0.4}{0.6} = \dfrac23$
 :::answer $\ans{E[Y \mid X = 1] = 0 \cdot \tfrac13 + 1 \cdot \tfrac23 = \tfrac23}$
 :::remember **Divide by the row''s sum.**
 ```
+
+**Where $\alpha = \frac{E[XY]}{E[Y^2]}$ comes from.** $E[(X - \alpha Y)^2] = E[X^2] - 2\alpha E[XY] + \alpha^2E[Y^2]$. This is an upward parabola in $\alpha$. Its lowest point is where the slope is 0: $-2E[XY] + 2\alpha E[Y^2] = 0$. (GATE 2026: $E[XY] = 0.9$ and $E[Y^2] = 9$ give $\alpha = 0.1$. The other numbers in the question are not needed.)
 
 ```example Worked example 7: minimising a mean square
 $E[X^2] = 5$, $E[Y^2] = 4$, $E[XY] = 2$. Find $\alpha$ that makes $E[(X - \alpha Y)^2]$ smallest.
@@ -2947,6 +3057,36 @@ $-4 + 8\alpha = 0$
 
 **Answers:** 1. $1.1$, $0.49$ 2. $\tfrac19$ 3. $\tfrac{19}{27}$ 4. $\tfrac{16}{3}$ 5. 3 mV 6. 7, 27 7. $\tfrac12$ on $(1, 3)$ 8. No: $P(0) = 0.2$, $P(1) = 0.4$, $P(4) = 0.4$ 9. $0.75$ 10. $0.25$
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-random-variables') AND cs.slug = 'main'), 'pr-pdf', '<svg xmlns="http://www.w3.org/2000/svg" width="480" viewBox="0 0 480 210">
+<line x1="20.0" y1="170.0" x2="208.0" y2="170.0" stroke="currentColor" stroke-width="1.3"/><polygon points="215.0,170.0 208.0,173.2 208.0,166.8" fill="currentColor"/><line x1="20.0" y1="170.0" x2="20.0" y2="27.0" stroke="currentColor" stroke-width="1.3"/><polygon points="20.0,20.0 23.1,27.0 16.9,27.0" fill="currentColor"/><text x="221.0" y="170.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text><text x="28.0" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">f(x)</text>
+<polygon points="100.0,66.8 102.0,65.1 104.0,63.7 106.0,62.5 108.0,61.5 110.0,60.8 112.0,60.3 114.0,60.0 116.0,60.0 118.0,60.3 120.0,60.8 122.0,61.5 124.0,62.5 126.0,63.7 128.0,65.1 130.0,66.8 132.0,68.7 134.0,70.7 136.0,72.9 138.0,75.3 140.0,77.9 142.0,80.5 144.0,83.3 146.0,86.2 148.0,89.2 150.0,92.3 150.0,170.0 100.0,170.0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.25" stroke-width="0" stroke-linejoin="round"/>
+<polyline points="20.0,161.5 22.4,160.3 24.8,159.1 27.1,157.7 29.5,156.1 31.9,154.5 34.2,152.7 36.6,150.7 39.0,148.6 41.4,146.3 43.8,143.9 46.1,141.3 48.5,138.6 50.9,135.7 53.2,132.7 55.6,129.5 58.0,126.2 60.4,122.8 62.8,119.3 65.1,115.7 67.5,112.0 69.9,108.2 72.2,104.5 74.6,100.7 77.0,96.9 79.4,93.2 81.8,89.6 84.1,86.0 86.5,82.6 88.9,79.3 91.2,76.3 93.6,73.4 96.0,70.7 98.4,68.3 100.8,66.2 103.1,64.3 105.5,62.8 107.9,61.6 110.2,60.7 112.6,60.2 115.0,60.0 117.4,60.2 119.8,60.7 122.1,61.6 124.5,62.8 126.9,64.3 129.2,66.2 131.6,68.3 134.0,70.7 136.4,73.4 138.8,76.3 141.1,79.3 143.5,82.6 145.9,86.0 148.2,89.6 150.6,93.2 153.0,96.9 155.4,100.7 157.8,104.5 160.1,108.2 162.5,112.0 164.9,115.7 167.2,119.3 169.6,122.8 172.0,126.2 174.4,129.5 176.8,132.7 179.1,135.7 181.5,138.6 183.9,141.3 186.2,143.9 188.6,146.3 191.0,148.6 193.4,150.7 195.8,152.7 198.1,154.5 200.5,156.1 202.9,157.7 205.2,159.1 207.6,160.3 210.0,161.5" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="100.0" y="186.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">a</text>
+<text x="150.0" y="186.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">b</text>
+<text x="124.0" y="140.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">P</text>
+<text x="110.0" y="203.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">area = probability</text>
+<line x1="255.0" y1="170.0" x2="443.0" y2="170.0" stroke="currentColor" stroke-width="1.3"/><polygon points="450.0,170.0 443.0,173.2 443.0,166.8" fill="currentColor"/><line x1="255.0" y1="170.0" x2="255.0" y2="27.0" stroke="currentColor" stroke-width="1.3"/><polygon points="255.0,20.0 258.1,27.0 251.8,27.0" fill="currentColor"/><text x="456.0" y="170.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text><text x="263.0" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">F(x)</text>
+<polyline points="255.0,169.8 257.0,169.6 259.0,169.4 261.0,169.2 263.0,169.0 265.0,168.7 267.0,168.4 269.0,168.1 271.0,167.7 273.0,167.3 275.0,166.9 277.0,166.4 279.0,165.9 281.0,165.3 283.0,164.7 285.0,164.1 287.0,163.4 289.0,162.6 291.0,161.8 293.0,161.0 295.0,160.1 297.0,159.1 299.0,158.1 301.0,157.0 303.0,155.9 305.0,154.6 307.0,153.4 309.0,152.1 311.0,150.7 313.0,149.2 315.0,147.7 317.0,146.1 319.0,144.5 321.0,142.8 323.0,141.1 325.0,139.3 327.0,137.4 329.0,135.5 331.0,133.6 333.0,131.6 335.0,129.6 337.0,127.6 339.0,125.5 341.0,123.4 343.0,121.3 345.0,119.2 347.0,117.1 349.0,114.9 351.0,112.8 353.0,110.6 355.0,108.5 357.0,106.4 359.0,104.3 361.0,102.2 363.0,100.2 365.0,98.2 367.0,96.2 369.0,94.3 371.0,92.4 373.0,90.6 375.0,88.8 377.0,87.0 379.0,85.3 381.0,83.7 383.0,82.1 385.0,80.6 387.0,79.2 389.0,77.8 391.0,76.5 393.0,75.2 395.0,74.0 397.0,72.8 399.0,71.8 401.0,70.7 403.0,69.8 405.0,68.9 407.0,68.0 409.0,67.2 411.0,66.5 413.0,65.8 415.0,65.1 417.0,64.5 419.0,64.0 421.0,63.5 423.0,63.0 425.0,62.5 427.0,62.1 429.0,61.8 431.0,61.4 433.0,61.1 435.0,60.9 437.0,60.6 439.0,60.4 441.0,60.2 443.0,60.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="255.0" y1="60.0" x2="445.0" y2="60.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="244.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="350.0" y="203.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">area so far, from 0 to 1</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-random-variables') AND cs.slug = 'main'), 'pr-balance', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 160">
+<line x1="40.0" y1="90.0" x2="380.0" y2="90.0" stroke="currentColor" stroke-width="4"/>
+<circle cx="70.0" cy="66.0" r="22.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.2" stroke-width="1.8"/>
+<text x="70.0" y="66.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">0.5</text>
+<circle cx="190.0" cy="71.0" r="17.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.2" stroke-width="1.8"/>
+<text x="190.0" y="71.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">0.3</text>
+<circle cx="340.0" cy="74.0" r="14.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.2" stroke-width="1.8"/>
+<text x="340.0" y="74.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">0.2</text>
+<polygon points="160.0,93.0 146.0,120.0 174.0,120.0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.3" stroke-width="2" stroke-linejoin="round"/>
+<text x="160.0" y="136.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">mean</text>
+<text x="70.0" y="106.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x<tspan dy="4" font-size="78%">1</tspan></text>
+<text x="200.0" y="106.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x<tspan dy="4" font-size="78%">2</tspan></text>
+<text x="340.0" y="106.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x<tspan dy="4" font-size="78%">3</tspan></text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-discrete-distributions'), 1, 'Binomial, geometric and Poisson', 'Some random variables come up so often that they have names. This lesson covers three counting ones: the **binomial** (how many successes in $n$ tries), the **geometric** (how many tries until the first success) and the **Poisson** (how many rare events). For each one, learn the formula, the mean and the variance. GATE often asks only for the mean.
 
 ## Binomial distribution
@@ -2963,7 +3103,17 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - With $n$ tosses of a fair coin, heads $-$ tails $= 2(\text{heads}) - n$, so the difference always has the **same parity** (odd or even) as $n$.
 ```
 
-```example Worked example 1: exactly $k$ successes
+### Where the binomial formula comes from
+
+Toss 5 times. What is the chance of exactly 2 successes? Take **one** such row, for example S S F F F. Its chance is $p\,p\,q\,q\,q = p^2q^3$. But S F S F F also has 2 successes, and the same chance. How many such rows are there? As many as ways to choose the 2 places out of 5: $\binom52 = 10$. So
+
+$$P = \underbrace{\binom nk}_{\text{how many rows}}\times\underbrace{p^kq^{n-k}}_{\text{chance of each}}$$
+
+**Mean.** Each try gives on average $p$ successes. $n$ tries give $np$. No sum is needed.
+
+**Variance.** One try is 1 or 0. Then $X^2 = X$, so $E[X^2] = p$ and the variance is $p - p^2 = pq$. Independent tries: the variances add, $npq$. It is largest for $p = \frac12$, where we know the least.
+
+```example Worked example 1: exactly k successes
 A fair die is rolled 4 times. Find the probability of exactly two sixes.
 :::given $n = 4$, $p = \tfrac16$, $q = \tfrac56$
 :::find $P(X = 2)$
@@ -3009,6 +3159,12 @@ heads $= 4.5$, not a whole number
 - Fair coin, first head on an odd toss: $\dfrac{1/2}{1 - 1/4} = \dfrac23$.
 ```
 
+### Why the mean of the geometric is $\frac1p$
+
+A die shows a six in one of six rolls. So you wait 6 rolls on average. That is $\frac1p$, and it is what common sense says.
+
+The proof is short. Let the mean be $m$. You must make one try in any case. With chance $q$ it fails, and you stand where you were at the beginning, with again $m$ tries before you. So $m = 1 + qm$, and $m = \frac{1}{1 - q} = \frac1p$.
+
 ```example Worked example 4: expected number of tries
 A switch works on each try with probability 0.2. On average, how many tries are needed until it first works?
 :::given $p = 0.2$
@@ -3041,6 +3197,15 @@ $q^2p = 0.64 \times 0.2$
 - Mean $= \lambda$, $\quad$ Variance $= \lambda$ (mean and variance are equal).
 - $P(X \ge 1) = 1 - e^{-\lambda}$, $\quad P(X \ge 2) = 1 - e^{-\lambda}(1 + \lambda)$.
 ```
+
+### Where the Poisson formula comes from
+
+A telephone rings on average $\lambda = 3$ times an hour. Cut the hour into $n$ tiny pieces. In each piece it rings with the small chance $p = \frac\lambda n$, or not. That is a binomial. Now let $n$ grow without end.
+
+- No call: $\left(1 - \frac\lambda n\right)^n \to e^{-\lambda}$. (This limit is from the calculus chapter.)
+- $k$ calls: $\binom nk$ becomes $\frac{n^k}{k!}$ for large $n$, and $p^k = \frac{\lambda^k}{n^k}$. The $n^k$ cancels, and $\frac{\lambda^k}{k!}$ is left.
+
+Together: $\frac{e^{-\lambda}\lambda^k}{k!}$. So **the Poisson is a binomial with very many tries and a very small chance**. The variance $npq$ becomes $\lambda$, since $q \to 1$.
 
 ```example Worked example 6: Poisson in place of binomial
 1% of resistors are faulty. Find the chance of at least one faulty resistor in a box of 200 (use Poisson).
@@ -3082,6 +3247,14 @@ $P(0) = e^{-2} \approx 0.135$
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-continuous-distributions'), 1, 'Uniform, exponential and normal', 'For continuous random variables, GATE EE keeps coming back to three shapes: the flat **uniform**, the falling **exponential** (and its two-sided form), and the bell-shaped **normal** (Gaussian). Most questions are "find the constant" or "find a probability", and both come down to finding an area.
 
+## Three shapes, three stories
+
+![Flat: no place is better. Falling: waiting. Bell: many small effects added](fig:pr-shapes)
+
+- **Uniform:** nothing is known but the limits. A bus comes every 20 minutes and you arrive at any moment.
+- **Exponential:** the waiting time for something that can come at any moment with the same chance. The time to the next call.
+- **Normal:** the sum of many small independent effects. The length of a bolt, the noise in a resistor. This is why the bell is seen everywhere.
+
 ## Uniform distribution
 
 ```formula
@@ -3090,6 +3263,10 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - Mean $= \dfrac{a + b}{2}$, $\quad$ Variance $= \dfrac{(b - a)^2}{12}$, $\quad E[X^n] = \dfrac{1}{b - a}\displaystyle\int_a^b x^n dx$.
 - **Two independent uniforms:** $P(\max(X, Y) < t) = P(X < t)\,P(Y < t)$ and $P(\min(X, Y) > t) = P(X > t)\,P(Y > t)$.
 ```
+
+**Where $\frac{(b-a)^2}{12}$ comes from.** Move the interval so that it lies from $-\frac L2$ to $\frac L2$; the spread does not change. The mean is 0. Then the variance is $\frac1L\int_{-L/2}^{L/2}x^2dx = \frac1L\cdot\frac{2}{3}\left(\frac L2\right)^3 = \frac{L^2}{12}$. (This same 12 returns as the quantisation noise of an ADC.)
+
+**Max and min.** The larger of two is below $t$ only if **both** are below $t$. The smaller one is above $t$ only if both are above $t$. "Both" means multiply.
 
 ```example Worked example 1: a uniform probability
 $X$ is uniform on $(-2, 6)$. Find $P(X > 1)$ and $E[X]$.
@@ -3112,6 +3289,23 @@ $0.75 \times 0.75$
 :::answer $\ans{P = 0.5625 = \tfrac{9}{16}}$
 :::remember **Multiply.**
 ```
+
+```example Worked example: will they meet? (GATE 2012)
+Two friends each come at a random moment between 1 and 2 o''clock. Each waits 15 minutes and then goes. What is the chance that they meet?
+:::given two independent uniform times in 60 minutes, waiting time $\given{15}$ minutes
+:::find $P(\text{meet})$
+:::idea Two random times are one random **point** in a square of $60\times60$. They meet if the point lies near the diagonal. So the chance is an area.
+:::step They miss each other if the times differ by more than 15. These are two corner triangles with the sides 45.
+$2\times\tfrac12\times45^2 = 2025$
+:::step Share of the square.
+$2025/3600 = \tfrac{9}{16}$
+:::step The rest is "meet".
+$1 - \tfrac{9}{16}$
+:::answer $\ans{\tfrac{7}{16}}$
+:::remember **Two uniform numbers = one point in a square. Draw it.**
+```
+
+![They meet if the point falls into the band](fig:pr-meet)
 
 ```example Worked example 3: a pdf built from pieces
 $f(x) = 0.3$ for $0 < x < 2$ and $0.1$ for $2 < x < 6$ (0 elsewhere). Check it is a pdf and find $P(1 < X < 4)$.
@@ -3136,6 +3330,12 @@ $0.3 \times 1 + 0.1 \times 2 = 0.3 + 0.2$
 - **Useful integral:** $\displaystyle\int_0^\infty e^{-cx}dx = \dfrac1c$, $\quad \displaystyle\int_0^\infty x^n e^{-cx}dx = \dfrac{n!}{c^{n + 1}}$.
 - **Two-sided (Laplace) form:** $f(x) = a e^{-c|x|}$ has total area $\dfrac{2a}{c}$, so $a = \dfrac{c}{2}$.
 ```
+
+### Why the exponential looks like this
+
+If something breaks at the same small rate $\lambda$ at every moment, then of all pieces that still live, the share $\lambda\,dt$ breaks in the next $dt$. So the number $N$ of living pieces obeys $\frac{dN}{dt} = -\lambda N$. That is a capacitor that empties: $N = N_0e^{-\lambda t}$. So the chance to be still alive after $t$ is $e^{-\lambda t}$. The density is minus its slope: $\lambda e^{-\lambda t}$. And the mean $\frac1\lambda$ is just the time constant.
+
+**No memory.** A lamp of this kind that has lived 1000 hours is as good as new. That sounds odd, but it follows from "the same rate at every moment". (Real lamps do wear out. So this fits electronic parts better than bearings.)
 
 ```example Worked example 4: life of a component
 The life (in years) of a fan motor is exponential with mean 4 years. Find the chance that it lasts more than 2 years.
@@ -3169,6 +3369,10 @@ $\displaystyle\int_1^\infty \tfrac32 e^{-3x}dx = \tfrac12 e^{-3}$
 - $P(X < \mu) = P(X > \mu) = 0.5$.
 - Sum of independent normals is normal: means add, variances add.
 ```
+
+### Why we standardise
+
+There are endlessly many bells, wide and narrow, left and right. Nobody can make a table for each. But they all have **the same shape**. So measure every value in its own unit: "how many sigmas is it from the mean?" That number is $Z = \frac{X - \mu}{\sigma}$. Then one table is enough for all.
 
 ```example Worked example 6: using the 68 - 95 rule
 Resistor values are normal with mean 100 $\Omega$ and standard deviation 2 $\Omega$. About what fraction lies between 96 and 104 $\Omega$?
@@ -3208,6 +3412,43 @@ $z = \pm 2$
 
 **Answers:** 1. $0.4$, $\tfrac{25}{12}$ 2. $\tfrac15$ 3. $0.36$ 4. $0.16$ 5. $0.135$, $0.233$ 6. $0.632$ 7. $\tfrac12$, $\tfrac12$ 8. $\tfrac14$ 9. about $2.5\%$ 10. $0.5$
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-continuous-distributions') AND cs.slug = 'main'), 'pr-shapes', '<svg xmlns="http://www.w3.org/2000/svg" width="470" viewBox="0 0 470 170">
+<line x1="15.0" y1="120.0" x2="142.0" y2="120.0" stroke="currentColor" stroke-width="1.2"/><polygon points="150.0,120.0 142.0,123.6 142.0,116.4" fill="currentColor"/>
+<text x="80.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">uniform</text>
+<line x1="170.0" y1="120.0" x2="297.0" y2="120.0" stroke="currentColor" stroke-width="1.2"/><polygon points="305.0,120.0 297.0,123.6 297.0,116.4" fill="currentColor"/>
+<text x="235.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">exponential</text>
+<line x1="325.0" y1="120.0" x2="452.0" y2="120.0" stroke="currentColor" stroke-width="1.2"/><polygon points="460.0,120.0 452.0,123.6 452.0,116.4" fill="currentColor"/>
+<text x="390.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">normal</text>
+<polyline points="15.0,120.0 40.0,120.0 40.0,70.0 120.0,70.0 120.0,120.0 140.0,120.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="40.0" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a</text>
+<text x="120.0" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b</text>
+<text x="80.0" y="58.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">1/(b − a)</text>
+<line x1="180.0" y1="120.0" x2="180.0" y2="30.0" stroke="#e5484d" stroke-width="2.4"/>
+<polyline points="180.0,30.0 181.5,34.1 182.9,37.9 184.4,41.6 185.9,45.2 187.4,48.5 188.8,51.7 190.3,54.8 191.8,57.8 193.3,60.6 194.8,63.2 196.2,65.8 197.7,68.2 199.2,70.6 200.7,72.8 202.1,74.9 203.6,77.0 205.1,78.9 206.6,80.7 208.0,82.5 209.5,84.2 211.0,85.8 212.4,87.4 213.9,88.8 215.4,90.2 216.9,91.6 218.3,92.9 219.8,94.1 221.3,95.2 222.8,96.4 224.2,97.4 225.7,98.4 227.2,99.4 228.7,100.3 230.2,101.2 231.6,102.1 233.1,102.9 234.6,103.6 236.1,104.4 237.5,105.1 239.0,105.8 240.5,106.4 241.9,107.0 243.4,107.6 244.9,108.2 246.4,108.7 247.8,109.2 249.3,109.7 250.8,110.2 252.3,110.6 253.8,111.0 255.2,111.4 256.7,111.8 258.2,112.2 259.6,112.5 261.1,112.9 262.6,113.2 264.1,113.5 265.6,113.8 267.0,114.1 268.5,114.3 270.0,114.6 271.4,114.8 272.9,115.1 274.4,115.3 275.9,115.5 277.4,115.7 278.8,115.9 280.3,116.1 281.8,116.3 283.2,116.4 284.7,116.6 286.2,116.7 287.7,116.9 289.1,117.0 290.6,117.2 292.1,117.3 293.6,117.4 295.1,117.5 296.5,117.6 298.0,117.7" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="222.0" y="40.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">λ e^(−λx)</text>
+<line x1="212.0" y1="120.0" x2="212.0" y2="87.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="212.0" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1/λ</text>
+<polyline points="328.0,118.3 329.6,117.9 331.1,117.5 332.6,117.0 334.2,116.4 335.8,115.7 337.3,114.9 338.9,114.0 340.4,112.9 341.9,111.7 343.5,110.4 345.1,108.8 346.6,107.1 348.1,105.3 349.7,103.2 351.2,100.9 352.8,98.5 354.4,95.8 355.9,92.9 357.4,89.9 359.0,86.7 360.6,83.3 362.1,79.7 363.6,76.1 365.2,72.3 366.8,68.5 368.3,64.7 369.9,60.8 371.4,57.0 372.9,53.3 374.5,49.8 376.1,46.4 377.6,43.2 379.1,40.3 380.7,37.7 382.2,35.4 383.8,33.5 385.4,32.0 386.9,30.9 388.4,30.2 390.0,30.0 391.6,30.2 393.1,30.9 394.6,32.0 396.2,33.5 397.8,35.4 399.3,37.7 400.9,40.3 402.4,43.2 403.9,46.4 405.5,49.8 407.1,53.3 408.6,57.0 410.1,60.8 411.7,64.7 413.2,68.5 414.8,72.3 416.4,76.1 417.9,79.7 419.4,83.3 421.0,86.7 422.6,89.9 424.1,92.9 425.6,95.8 427.2,98.5 428.8,100.9 430.3,103.2 431.9,105.3 433.4,107.1 434.9,108.8 436.5,110.4 438.1,111.7 439.6,112.9 441.1,114.0 442.7,114.9 444.2,115.7 445.8,116.4 447.4,117.0 448.9,117.5 450.4,117.9 452.0,118.3" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="390.0" y1="120.0" x2="390.0" y2="30.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="390.0" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">μ</text>
+<line x1="401.0" y1="66.0" x2="396.0" y2="66.0" stroke="#1f9d55" stroke-width="1.2"/><polygon points="390.0,66.0 396.0,63.3 396.0,68.7" fill="#1f9d55"/><line x1="401.0" y1="66.0" x2="406.0" y2="66.0" stroke="#1f9d55" stroke-width="1.2"/><polygon points="412.0,66.0 406.0,68.7 406.0,63.3" fill="#1f9d55"/>
+<text x="420.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">σ</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-continuous-distributions') AND cs.slug = 'main'), 'pr-meet', '<svg xmlns="http://www.w3.org/2000/svg" width="300" viewBox="0 0 300 260">
+<polygon points="50.0,215.0 95.0,215.0 230.0,80.0 230.0,35.0 185.0,35.0 50.0,170.0" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.25" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="50.0" y="35.0" width="180.0" height="180.0" rx="0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="2"/>
+<line x1="50.0" y1="215.0" x2="230.0" y2="35.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="140.0" y="125.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">meet</text>
+<text x="185.0" y="175.4" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">miss</text>
+<text x="89.6" y="74.6" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">miss</text>
+<text x="140.0" y="246.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">time of A (60 min)</text>
+<text x="71.6" y="227.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">15</text>
+<line x1="164.3" y1="227.6" x2="104.6" y2="227.6" stroke="currentColor" stroke-width="1.2"/><polygon points="98.6,227.6 104.6,224.9 104.6,230.3" fill="currentColor"/><line x1="164.3" y1="227.6" x2="224.0" y2="227.6" stroke="currentColor" stroke-width="1.2"/><polygon points="230.0,227.6 224.0,230.3 224.0,224.9" fill="currentColor"/>
+<text x="26.0" y="193.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">15</text>
+<text x="26.0" y="105.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">B</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-statistics'), 1, 'Statistics: averages, spread and estimates', 'Statistics works the other way round from probability: we have data and want to describe it or guess the true values behind it. The GATE EE syllabus lists mean, median, mode, standard deviation, and correlation and regression. Questions are few but quick, so these are easy marks.
 
 ## Mean, median and mode of data
@@ -3263,6 +3504,8 @@ mean $= 100$ mm, $\quad$ variance $= 50 \times 0.01 = 0.5$
 :::remember **σ_total = σ√n.**
 ```
 
+**Why independent variances add and copies give $n^2$.** Stack 10 different plates. One is a bit thick, the next a bit thin, so the errors partly cancel: the variance grows only 10 times, sigma only $\sqrt{10}$ times. But take **one** plate 10 times. If it is 1 mm too thick, the stack is 10 mm too thick; nothing cancels. So sigma grows 10 times and the variance 100 times.
+
 ## Estimating from a sample
 
 ```definition
@@ -3277,6 +3520,12 @@ mean $= 100$ mm, $\quad$ variance $= 50 \times 0.01 = 0.5$
 - **True mean not known** (we use $\bar x$): $s^2 = \dfrac{1}{n - 1}\sum (x_i - \bar x)^2$ is unbiased. Dividing by $n$ here gives a value slightly too small on average.
 - An unbiased estimate of $\sigma^2$ does **not** make its square root an unbiased estimate of $\sigma$.
 ```
+
+### Why $n - 1$?
+
+We want to know how far the values lie from the **true** mean. But we do not know it. So we use $\bar x$, the mean of the sample itself. Now $\bar x$ was made from these same values, so it always lies in their middle, nearer to them than the true mean does. Therefore the squares come out a little **too small**. Dividing by $n - 1$ and not by $n$ makes up for it exactly.
+
+Look at the smallest case: one single value. Then $\bar x$ is that value and the spread comes out as 0. But one value tells us nothing about the spread. $\frac00$ says this honestly, $\frac01$ does not. If the true mean is **known**, there is no such effect, and we divide by $n$. (GATE 2023 was about this: known mean zero.)
 
 ```example Worked example 4: which divisor?
 Noise samples have true mean 0 and variance $\sigma^2$. From 100 samples we compute $A = \dfrac{1}{100}\sum x_i^2$ and $B = \dfrac{1}{99}\sum x_i^2$. Which is unbiased?
@@ -3299,7 +3548,15 @@ $E\left[\sum x_i^2\right] = 100\sigma^2$
 - $r^2 = b_{yx}\,b_{xy}$, and $r$ has the same sign as both slopes. Both lines pass through $(\bar x, \bar y)$.
 ```
 
-```example Worked example 5: from the two slopes to $r$
+### What $r$ measures
+
+Cut the picture into four parts at the point $(\bar x, \bar y)$. For a point at the upper right, both $x - \bar x$ and $y - \bar y$ are positive, and the product is positive. At the lower left both are negative, and the product is positive again. In the other two parts it is negative. So the sum of the products tells whether the cloud of points **rises** or **falls**. Dividing by both sigmas only takes the units away, so that $r$ lies between $-1$ and 1.
+
+![Upper right and lower left count plus, the other two minus](fig:pr-corr)
+
+**Why are there two regression lines?** One is made to guess $y$ from $x$, and makes the vertical errors small. The other guesses $x$ from $y$, and makes the horizontal errors small. They are the same line only if all points lie exactly on it, $r = \pm1$. Multiply the two slopes: $r\frac{\sigma_y}{\sigma_x}\times r\frac{\sigma_x}{\sigma_y} = r^2$.
+
+```example Worked example 5: from the two slopes to r
 The regression slopes are $b_{yx} = 0.8$ and $b_{xy} = 0.45$. Find $r$.
 :::given both slopes are positive
 :::find $r$
@@ -3338,6 +3595,31 @@ $r^2 = 0.36$
 
 **Answers:** 1. 4, 3 2. 5 3. 5 4. it is multiplied by 3 5. $20\ \Omega$, $0.4\ \Omega^2$ 6. 6 7. yes 8. $-0.4$ 9. 23 10. 46
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-statistics') AND cs.slug = 'main'), 'pr-corr', '<svg xmlns="http://www.w3.org/2000/svg" width="330" viewBox="0 0 330 230">
+<rect x="30.0" y="20.0" width="270.0" height="180.0" rx="0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.2"/>
+<line x1="165.0" y1="20.0" x2="165.0" y2="200.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="30.0" y1="110.0" x2="300.0" y2="110.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="60.0" cy="170.0" r="4" fill="#2f6bff"/>
+<circle cx="80.0" cy="150.0" r="4" fill="#2f6bff"/>
+<circle cx="100.0" cy="160.0" r="4" fill="#2f6bff"/>
+<circle cx="120.0" cy="128.0" r="4" fill="#2f6bff"/>
+<circle cx="140.0" cy="136.0" r="4" fill="#2f6bff"/>
+<circle cx="150.0" cy="100.0" r="4" fill="#2f6bff"/>
+<circle cx="175.0" cy="118.0" r="4" fill="#2f6bff"/>
+<circle cx="190.0" cy="88.0" r="4" fill="#2f6bff"/>
+<circle cx="210.0" cy="96.0" r="4" fill="#2f6bff"/>
+<circle cx="230.0" cy="66.0" r="4" fill="#2f6bff"/>
+<circle cx="250.0" cy="78.0" r="4" fill="#2f6bff"/>
+<circle cx="275.0" cy="44.0" r="4" fill="#2f6bff"/>
+<circle cx="120.0" cy="90.0" r="4" fill="#2f6bff"/>
+<circle cx="205.0" cy="130.0" r="4" fill="#2f6bff"/>
+<text x="282.0" y="34.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">+</text>
+<text x="46.0" y="188.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">+</text>
+<text x="46.0" y="36.0" font-size="24" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">−</text>
+<text x="284.0" y="188.0" font-size="24" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">−</text>
+<text x="165.0" y="214.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">mean of x</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-chapter-summary'), 1, 'Probability and statistics at a glance', '## The whole chapter on one page
 
 ### Formulas
@@ -3738,7 +4020,7 @@ $f(2, 1, 3) = 4 + 3 = 7$, $\quad f(1, 0, 0) = 1$
 :::remember **∇f → f(B) − f(A).**
 ```
 
-```example Worked example 7: a curve given in $t$
+```example Worked example 7: a curve given in t
 Find $\int_C \mathbf F\cdot d\mathbf r$ for $\mathbf F = yz\,\mathbf i$ along $\mathbf r(t) = (t, t^2, t^3)$, $0 \le t \le 1$.
 :::given $x = t$, $y = t^2$, $z = t^3$, $dx = dt$
 :::find $\int yz\,dx$
@@ -4080,7 +4362,7 @@ $r = \sqrt{1 + 3} = 2$, $\quad \tan\theta = \sqrt3$ with $x, y > 0$, so $\theta 
 :::remember **r = √(x² + y²), θ = tan⁻¹(y/x) (mind the quadrant).**
 ```
 
-```example Worked example 2: where does $1/z$ go?
+```example Worked example 2: where does 1/z go?
 $z = 3 + 4i$. Find $1/z$ and say where it lies.
 :::given $|z| = 5$, $z$ in the first quadrant
 :::find $1/z$
@@ -4095,7 +4377,7 @@ $\dfrac{1}{3 + 4i} = \dfrac{3 - 4i}{25} = 0.12 - 0.16i$
 A point **inside** the unit circle ($r < 1$) goes **outside** under $1/z$ ($1/r > 1$), and the reverse. A point in the first quadrant goes to the fourth, because the angle changes sign.
 ```
 
-```example Worked example 3: $z\bar z$ on a circle
+```example Worked example 3: zz̄ on a circle
 What does $f(z) = z\bar z$ do to the points of the circle $|z| = 2$?
 :::given $z\bar z = |z|^2$
 :::find $f(z)$ on the circle
@@ -4116,7 +4398,7 @@ $f(z) = |z|^2 = 4$
 - **General power:** $a^b = e^{b\ln a}$. It can have many values, one for each $k$.
 ```
 
-```example Worked example 4: square roots of $i$
+```example Worked example 4: square roots of i
 Find both square roots of $i$.
 :::given $i = e^{i\pi/2}$, so $R = 1$, $\phi = \pi/2$
 :::find $z_0$ and $z_1$
@@ -4127,7 +4409,7 @@ $z_0 = e^{i\pi/4}$, $\quad z_1 = e^{i(\pi/4 + \pi)} = e^{i5\pi/4}$
 :::remember **√i = ±(1 + i)/√2.**
 ```
 
-```example Worked example 5: cube roots of $-8$
+```example Worked example 5: cube roots of −8
 Find the cube roots of $-8$.
 :::given $-8 = 8e^{i\pi}$
 :::find $z_k = 2e^{i(\pi + 2k\pi)/3}$, $k = 0, 1, 2$
@@ -4138,7 +4420,7 @@ $\pi/3$, $\pi$, $5\pi/3$
 :::remember **R^(1/3), angles (φ + 2kπ)/3.**
 ```
 
-```example Worked example 6: the value of $i^i$
+```example Worked example 6: i to the power i
 Find all values of $i^i$.
 :::given $i^i = e^{i\ln i}$ and $\ln i = i\left(\tfrac\pi2 + 2k\pi\right)$ (because $|i| = 1$, so $\ln 1 = 0$)
 :::find $e^{i\ln i}$
@@ -4205,7 +4487,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - **Harmonic:** the real and imaginary parts of an analytic function satisfy Laplace''s equation, $u_{xx} + u_{yy} = 0$ and $v_{xx} + v_{yy} = 0$. Then $v$ is called a **harmonic conjugate** of $u$.
 ```
 
-```example Worked example 1: $z^2$ passes the test
+```example Worked example 1: z² passes the test
 Check the CR equations for $f(z) = z^2$.
 :::given $z^2 = (x + iy)^2 = x^2 - y^2 + i\,2xy$, so $u = x^2 - y^2$, $v = 2xy$
 :::find $u_x, v_y, u_y, v_x$
@@ -4216,7 +4498,7 @@ $u_x = 2x = v_y$, $\quad u_y = -2y = -v_x$
 :::remember **u_x = v_y, u_y = −v_x.**
 ```
 
-```example Worked example 2: $\bar z$ fails
+```example Worked example 2: z̄ fails
 Is $f(z) = \bar z$ analytic?
 :::given $\bar z = x - iy$, so $u = x$, $v = -y$
 :::find $u_x$ and $v_y$
@@ -4326,7 +4608,7 @@ $\displaystyle\int_0^1 2t\,dt$
 :::remember **z = z(t), dz = z′dt.**
 ```
 
-```example Worked example 2: $x$ and $y$ in the integrand
+```example Worked example 2: x and y in the integrand
 Find $\displaystyle\int_C (x + iy^2)\,dz$ along the straight line from $0$ to $1 + i$.
 :::given on the line $y = x$, so $z = x(1 + i)$, $dz = (1 + i)\,dx$, $0 \le x \le 1$
 :::find the integral in $x$
@@ -4376,7 +4658,7 @@ Find $\displaystyle\oint_C \frac{dz}{z - 2}$ counter-clockwise round (a) $|z| = 
 :::remember **∮dz/(z − a) = 2πi inside, 0 outside.**
 ```
 
-```example Worked example 6: $\bar z$ round the unit circle
+```example Worked example 6: z̄ round the unit circle
 Find $\displaystyle\oint_{|z| = 1} \bar z\,dz$ counter-clockwise.
 :::given on $|z| = 1$, $z\bar z = 1$, so $\bar z = \dfrac1z$
 :::find $\oint \dfrac{dz}{z}$
@@ -4575,7 +4857,7 @@ Find the residues of $f(z) = \dfrac{2z + 1}{z(z - 1)}$.
 :::remember **Simple pole: cover-up.**
 ```
 
-```example Worked example 3: the $p/q''$ rule
+```example Worked example 3: the p/q'' rule
 Find the residue of $\dfrac{1}{z^2 + 4}$ at $z = 2i$.
 :::given $p = 1$, $q = z^2 + 4$, $q'' = 2z$
 :::find $\dfrac{p(2i)}{q''(2i)}$
@@ -5343,7 +5625,7 @@ Name each: (a) $u_t = 4u_{xx}$ (b) $u_{tt} = 9u_{xx}$ (c) $u_{xx} + u_{yy} = 0$ 
 :::remember **One: heat. Two: wave. None: Laplace; with a source: Poisson.**
 ```
 
-```example Worked example 2: classify by $B^2 - 4AC$
+```example Worked example 2: classify by B² − 4AC
 Classify (a) $u_{xx} + 4u_{xy} + 4u_{yy} = 0$ (b) $u_{xx} - u_{yy} = 0$ (c) $u_{xx} + u_{yy} = 0$.
 :::given (a) $A = 1, B = 4, C = 4$ (b) $A = 1, B = 0, C = -1$ (c) $A = 1, B = 0, C = 1$
 :::find $B^2 - 4AC$ for each

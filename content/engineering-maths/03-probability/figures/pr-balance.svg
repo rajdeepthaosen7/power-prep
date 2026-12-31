@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 160">
+<line x1="40.0" y1="90.0" x2="380.0" y2="90.0" stroke="currentColor" stroke-width="4"/>
+<circle cx="70.0" cy="66.0" r="22.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.2" stroke-width="1.8"/>
+<text x="70.0" y="66.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">0.5</text>
+<circle cx="190.0" cy="71.0" r="17.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.2" stroke-width="1.8"/>
+<text x="190.0" y="71.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">0.3</text>
+<circle cx="340.0" cy="74.0" r="14.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.2" stroke-width="1.8"/>
+<text x="340.0" y="74.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">0.2</text>
+<polygon points="160.0,93.0 146.0,120.0 174.0,120.0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.3" stroke-width="2" stroke-linejoin="round"/>
+<text x="160.0" y="136.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">mean</text>
+<text x="70.0" y="106.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x<tspan dy="4" font-size="78%">1</tspan></text>
+<text x="200.0" y="106.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x<tspan dy="4" font-size="78%">2</tspan></text>
+<text x="340.0" y="106.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x<tspan dy="4" font-size="78%">3</tspan></text>
+</svg>

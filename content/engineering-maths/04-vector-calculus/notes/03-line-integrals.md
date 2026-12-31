@@ -92,7 +92,7 @@ $f(2, 1, 3) = 4 + 3 = 7$, $\quad f(1, 0, 0) = 1$
 :::remember **∇f → f(B) − f(A).**
 ```
 
-```example Worked example 7: a curve given in $t$
+```example Worked example 7: a curve given in t
 Find $\int_C \mathbf F\cdot d\mathbf r$ for $\mathbf F = yz\,\mathbf i$ along $\mathbf r(t) = (t, t^2, t^3)$, $0 \le t \le 1$.
 :::given $x = t$, $y = t^2$, $z = t^3$, $dx = dt$
 :::find $\int yz\,dx$

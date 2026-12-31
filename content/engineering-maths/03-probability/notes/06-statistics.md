@@ -53,6 +53,8 @@ mean $= 100$ mm, $\quad$ variance $= 50 \times 0.01 = 0.5$
 :::remember **σ_total = σ√n.**
 ```
 
+**Why independent variances add and copies give $n^2$.** Stack 10 different plates. One is a bit thick, the next a bit thin, so the errors partly cancel: the variance grows only 10 times, sigma only $\sqrt{10}$ times. But take **one** plate 10 times. If it is 1 mm too thick, the stack is 10 mm too thick; nothing cancels. So sigma grows 10 times and the variance 100 times.
+
 ## Estimating from a sample
 
 ```definition
@@ -67,6 +69,12 @@ mean $= 100$ mm, $\quad$ variance $= 50 \times 0.01 = 0.5$
 - **True mean not known** (we use $\bar x$): $s^2 = \dfrac{1}{n - 1}\sum (x_i - \bar x)^2$ is unbiased. Dividing by $n$ here gives a value slightly too small on average.
 - An unbiased estimate of $\sigma^2$ does **not** make its square root an unbiased estimate of $\sigma$.
 ```
+
+### Why $n - 1$?
+
+We want to know how far the values lie from the **true** mean. But we do not know it. So we use $\bar x$, the mean of the sample itself. Now $\bar x$ was made from these same values, so it always lies in their middle, nearer to them than the true mean does. Therefore the squares come out a little **too small**. Dividing by $n - 1$ and not by $n$ makes up for it exactly.
+
+Look at the smallest case: one single value. Then $\bar x$ is that value and the spread comes out as 0. But one value tells us nothing about the spread. $\frac00$ says this honestly, $\frac01$ does not. If the true mean is **known**, there is no such effect, and we divide by $n$. (GATE 2023 was about this: known mean zero.)
 
 ```example Worked example 4: which divisor?
 Noise samples have true mean 0 and variance $\sigma^2$. From 100 samples we compute $A = \dfrac{1}{100}\sum x_i^2$ and $B = \dfrac{1}{99}\sum x_i^2$. Which is unbiased?
@@ -89,7 +97,15 @@ $E\left[\sum x_i^2\right] = 100\sigma^2$
 - $r^2 = b_{yx}\,b_{xy}$, and $r$ has the same sign as both slopes. Both lines pass through $(\bar x, \bar y)$.
 ```
 
-```example Worked example 5: from the two slopes to $r$
+### What $r$ measures
+
+Cut the picture into four parts at the point $(\bar x, \bar y)$. For a point at the upper right, both $x - \bar x$ and $y - \bar y$ are positive, and the product is positive. At the lower left both are negative, and the product is positive again. In the other two parts it is negative. So the sum of the products tells whether the cloud of points **rises** or **falls**. Dividing by both sigmas only takes the units away, so that $r$ lies between $-1$ and 1.
+
+![Upper right and lower left count plus, the other two minus](fig:pr-corr)
+
+**Why are there two regression lines?** One is made to guess $y$ from $x$, and makes the vertical errors small. The other guesses $x$ from $y$, and makes the horizontal errors small. They are the same line only if all points lie exactly on it, $r = \pm1$. Multiply the two slopes: $r\frac{\sigma_y}{\sigma_x}\times r\frac{\sigma_x}{\sigma_y} = r^2$.
+
+```example Worked example 5: from the two slopes to r
 The regression slopes are $b_{yx} = 0.8$ and $b_{xy} = 0.45$. Find $r$.
 :::given both slopes are positive
 :::find $r$

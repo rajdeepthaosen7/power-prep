@@ -30,7 +30,7 @@ $r = \sqrt{1 + 3} = 2$, $\quad \tan\theta = \sqrt3$ with $x, y > 0$, so $\theta 
 :::remember **r = √(x² + y²), θ = tan⁻¹(y/x) (mind the quadrant).**
 ```
 
-```example Worked example 2: where does $1/z$ go?
+```example Worked example 2: where does 1/z go?
 $z = 3 + 4i$. Find $1/z$ and say where it lies.
 :::given $|z| = 5$, $z$ in the first quadrant
 :::find $1/z$
@@ -45,7 +45,7 @@ $\dfrac{1}{3 + 4i} = \dfrac{3 - 4i}{25} = 0.12 - 0.16i$
 A point **inside** the unit circle ($r < 1$) goes **outside** under $1/z$ ($1/r > 1$), and the reverse. A point in the first quadrant goes to the fourth, because the angle changes sign.
 ```
 
-```example Worked example 3: $z\bar z$ on a circle
+```example Worked example 3: zz̄ on a circle
 What does $f(z) = z\bar z$ do to the points of the circle $|z| = 2$?
 :::given $z\bar z = |z|^2$
 :::find $f(z)$ on the circle
@@ -66,7 +66,7 @@ $f(z) = |z|^2 = 4$
 - **General power:** $a^b = e^{b\ln a}$. It can have many values, one for each $k$.
 ```
 
-```example Worked example 4: square roots of $i$
+```example Worked example 4: square roots of i
 Find both square roots of $i$.
 :::given $i = e^{i\pi/2}$, so $R = 1$, $\phi = \pi/2$
 :::find $z_0$ and $z_1$
@@ -77,7 +77,7 @@ $z_0 = e^{i\pi/4}$, $\quad z_1 = e^{i(\pi/4 + \pi)} = e^{i5\pi/4}$
 :::remember **√i = ±(1 + i)/√2.**
 ```
 
-```example Worked example 5: cube roots of $-8$
+```example Worked example 5: cube roots of −8
 Find the cube roots of $-8$.
 :::given $-8 = 8e^{i\pi}$
 :::find $z_k = 2e^{i(\pi + 2k\pi)/3}$, $k = 0, 1, 2$
@@ -88,7 +88,7 @@ $\pi/3$, $\pi$, $5\pi/3$
 :::remember **R^(1/3), angles (φ + 2kπ)/3.**
 ```
 
-```example Worked example 6: the value of $i^i$
+```example Worked example 6: i to the power i
 Find all values of $i^i$.
 :::given $i^i = e^{i\ln i}$ and $\ln i = i\left(\tfrac\pi2 + 2k\pi\right)$ (because $|i| = 1$, so $\ln 1 = 0$)
 :::find $e^{i\ln i}$

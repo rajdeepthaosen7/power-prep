@@ -17,7 +17,7 @@ A function of $z$ is **analytic** when it has a derivative at every point of a r
 - **Harmonic:** the real and imaginary parts of an analytic function satisfy Laplace's equation, $u_{xx} + u_{yy} = 0$ and $v_{xx} + v_{yy} = 0$. Then $v$ is called a **harmonic conjugate** of $u$.
 ```
 
-```example Worked example 1: $z^2$ passes the test
+```example Worked example 1: z² passes the test
 Check the CR equations for $f(z) = z^2$.
 :::given $z^2 = (x + iy)^2 = x^2 - y^2 + i\,2xy$, so $u = x^2 - y^2$, $v = 2xy$
 :::find $u_x, v_y, u_y, v_x$
@@ -28,7 +28,7 @@ $u_x = 2x = v_y$, $\quad u_y = -2y = -v_x$
 :::remember **u_x = v_y, u_y = −v_x.**
 ```
 
-```example Worked example 2: $\bar z$ fails
+```example Worked example 2: z̄ fails
 Is $f(z) = \bar z$ analytic?
 :::given $\bar z = x - iy$, so $u = x$, $v = -y$
 :::find $u_x$ and $v_y$

@@ -50,7 +50,7 @@ Find the residues of $f(z) = \dfrac{2z + 1}{z(z - 1)}$.
 :::remember **Simple pole: cover-up.**
 ```
 
-```example Worked example 3: the $p/q'$ rule
+```example Worked example 3: the p/q' rule
 Find the residue of $\dfrac{1}{z^2 + 4}$ at $z = 2i$.
 :::given $p = 1$, $q = z^2 + 4$, $q' = 2z$
 :::find $\dfrac{p(2i)}{q'(2i)}$
