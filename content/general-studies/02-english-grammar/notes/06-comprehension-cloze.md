@@ -1,218 +1,184 @@
-## Why this lesson
+Up to now we looked at one sentence at a time. This lesson is about **reading**: a passage, a set of steps, a pair of statements. The APSC syllabus calls it *comprehension, instructions, verbal deduction, word groups*. APDCL 2023 gave eight marks to one passage with blanks.
 
-The APSC syllabus for Paper II English ends with: *word groups, instructions, reasoning and verbal deduction, comprehension*. These are **reading** skills rather than grammar rules, and APDCL 2023 gave eight marks (Q77–84) to a single passage with blanks. This lesson gives a method for each: reading comprehension, passage completion (cloze), following instructions, verbal deduction (statements and conclusions), and word groups.
+One idea holds the whole lesson together. Think of an honest witness in court. The judge asks him, "Did the man steal the bag?" He says: "I saw him **pick it up**. More I do not know."
 
-## Part 1: Reading comprehension
+**Answer only from what is there. Not from what is likely, not from what you know from outside.** Almost every wrong option in these questions says a little more than the witness saw.
 
-### What the questions test
+## Part 1: Comprehension
 
-A comprehension passage is followed by questions of a few fixed kinds. Knowing the kind tells you where to look.
+### The first way, and why it fails
 
-| Question kind | What it asks | Where the answer is |
-|---|---|---|
-| **Fact (detail)** | "According to the passage, what…" | stated in one or two lines; find the key word and read around it |
-| **Main idea / title** | "The passage is mainly about…", "A suitable title is…" | the whole passage; usually the first and last sentences |
-| **Inference** | "It can be inferred that…", "The author suggests…" | not stated directly but **must** be true from what is stated |
-| **Vocabulary in context** | "The word *X* as used in the passage means…" | the sentence around the word |
-| **Tone / attitude** | "The author's tone is…" (critical, neutral, admiring, ironic) | the choice of words: praise words, blame words, or neither |
+Most of us read the passage slowly, try to keep all of it in the head, then read the questions, forget, and read again. The time is gone.
 
-### The method
+**The better way:** go to the market with a shopping list.
 
-1. **Read the questions first** (not the options), so you know what to look for.
-2. **Read the passage once at normal speed**, asking "what is this about, and what is the writer's point?" Note the topic of each paragraph in two or three words.
-3. For each question, **go back to the passage** and find the line. Do not answer from memory or from your own knowledge.
-4. **Eliminate** options. Wrong options are usually one of these four:
-   - **Too wide:** says more than the passage (*all, always, never, only* when the passage said *some* or *often*).
-   - **Too narrow:** true, but only a small detail when the question asks for the main idea.
-   - **Twisted:** uses the passage's words but changes the meaning (reverses cause and effect, or who did what).
-   - **Outside:** may be true in real life, but the passage does not say it.
-5. For an **inference**, choose the option that **must** follow from the passage, not one that only **might**.
+1. Read the **questions** first (not the options). That is your list.
+2. Read the passage **once**, at normal speed. After each paragraph say in two or three words what it was about.
+3. For each question go **back to the line**. Do not trust your memory.
+4. Now compare the options with that line, like the judge.
 
-```watchout
-For "the word X as used in the passage means", the dictionary meaning you know best is often the **trap**. A word can have several meanings; the sentence decides. Replace the word with each option in the sentence and keep the one that keeps the sentence's meaning.
+### Four ways in which a witness lies
+
+> *Since the new bridge opened, the ferry, which once carried two thousand people a day, has fewer than two hundred passengers.*
+
+| Wrong option | What is wrong with it |
+|---|---|
+| *Nobody uses the ferry now.* | **too wide**: two hundred still do. Watch *all, never, only, always* |
+| *The ferry carried two thousand people a day* (when asked for the main idea) | **too narrow**: true, but only a detail |
+| *The bridge closed because of the ferry.* | **twisted**: same words, cause and effect turned round |
+| *Bridges are safer than ferries.* | **from outside**: perhaps true, but the passage does not say so |
+
+### When the answer is not written
+
+Sometimes they ask, "What can be **inferred**?" You must take one small step from the line, but only a step that **must** be true.
+
+```example One safe step
+From the passage about the ferry, what can be inferred? (A) The ferry will close soon. (B) Most of the former ferry passengers now use the bridge. (C) The bridge is unsafe. (D) The ferry was always unpopular.
+:::given 2000 passengers before, under 200 after the bridge opened
+:::find what must follow
+:::idea Ask of each option: could the passage be true and this be false?
+:::step (A) The owner may keep it running at a loss.
+can be false
+:::step (C) is never spoken of; (D) fights with "once carried two thousand".
+out
+:::step (B) The people still have to cross. The change came with the bridge.
+follows
+:::answer **(B)**
+:::remember **"May be" is not an inference. "Must be" is.**
 ```
 
-```example Inference, not a guess
-Passage line: "Since the new bridge opened, the ferry, which once carried two thousand people a day, has fewer than two hundred passengers."
-Which can be inferred? (A) The ferry will close soon. (B) Most former ferry passengers now use the bridge. (C) The bridge is unsafe. (D) The ferry was always unpopular.
-:::given
-Passengers fell from 2000 to under 200 after the bridge opened.
-:::find
-What must follow from this.
-:::step (A) might happen but is not stated or forced; (C) is outside; (D) contradicts "once carried two thousand"
-eliminate A, C, D
-:::step The people did not stop travelling; the most direct reading is that they moved to the bridge
-B
-:::answer
-**(B).** An inference stays as close to the text as possible.
-```
+Two more kinds of question:
 
-## Part 2: Passage completion (cloze)
+- **A word in the passage.** Many words have several meanings, and the one you know best is the trap. Put each option **into the sentence** and listen. *The bank was steep*: no money there.
+- **The writer's tone.** Collect his colour words. *Brave, wise*: admiring. *So-called, sadly*: critical. No colour at all: neutral.
 
-A cloze test is a passage with numbered blanks; each blank has four options. APDCL 2023 Q77–84 was one.
+**Title or main idea:** it must cover the whole passage like a lid, not too big, not too small. The first and last sentences help.
 
-### Why it is easier than it looks
+## Part 2: The passage with holes (cloze)
 
-Each blank is tested by **two** things at once: the **grammar** of its own sentence, and the **meaning** of the whole passage. An option has to pass both. Most wrong options fail one of them clearly.
+A whole passage with eight holes looks harder than eight single blanks. In truth it is **easier**. Around a single blank you have one sentence. Here you have the whole passage helping you, and the **next** sentence often says the missing word aloud.
 
-### The method
+1. Read it all once **with the holes**. What is it about?
+2. At each hole look at the **seat**: does it need a thing, an act, a describing word?
+3. Look **after** the hole, not only before it.
+4. Choose the word that is an old friend of its neighbours.
 
-1. **Read the whole passage first**, without filling anything. Find the topic and the direction of the writer's argument.
-2. For each blank, decide the **part of speech** it needs (noun after *the*, verb after a subject, adjective before a noun).
-3. Use the words **after** the blank too: they often repeat or explain the answer.
-4. Prefer the word that forms a **natural pair** with its neighbours (collocation): *rumours **circulate***, *literary **genres***, *cultural **performance***.
-5. Read the finished sentence once to check.
+Here is the APDCL 2023 passage (Q77 to Q84), told step by step. It is about songs, riddles and stories that people pass on by mouth.
 
-```example Using the next sentence (APDCL 2023 Q77)
-"Anyone studying the culture of India needs to study India's oral traditions of which **(77)** ___ is an important part. Folklore pervades **(78)** ___ and families…"
-Options for 77: folk literature / folk belief / folklore / folktale.
-:::given
-The very next sentence begins "Folklore pervades…".
-:::find
-The part of the oral traditions that the passage is about.
-:::step The passage keeps talking about folklore, and the next sentence picks the word up
-folklore
-:::step "folktale" is only one kind of folklore; "folk literature" suggests writing, but this is oral
-reject the others
-:::answer
-**folklore.**
-```
+> *Anyone studying the culture of India needs to study India's oral traditions of which (77) ___ is an important part. **Folklore** pervades (78) ___ and families …*
 
-The rest of that passage, with the reason for each answer:
+- **(77) folklore.** The next sentence begins with the word itself. *Folktale* is only one piece of it.
+- **(78) childhood.** *childhood and families*: two parts of a life. *Playgrounds* and *nurseries* are places, *infancy* is only the first months.
+- **(79)** *the language of the ___ parts of the people*: **non-literate**. Who keeps songs in the mouth? Those who do not write. *Primitive* would be an insult, and the writer respects them.
+- **(80)** *Wherever people live, folklore ___*: **grows**. The next lines say that new jokes and songs keep coming.
+- **(81)** *New jokes, proverbs … ___ in the oral tradition*: **circulate**. They go round from mouth to mouth, like coins from hand to hand.
+- **(82)** *specific ___ such as proverbs, riddles*: **genres**, which means kinds.
+- **(83)** *non-verbal modes ___ dances, games*: **include**. A list follows.
+- **(84)** *Every kind of Indian cultural ___*: **performance**. Dance, song and play are all performed.
 
-| Blank | Answer | Why |
-|---|---|---|
-| (78) Folklore pervades ___ and families | **childhood** | *childhood and families*: two parts of everyday life; *infancy* is too narrow, *playgrounds / nurseries* are places |
-| (79) the symbolic language of the ___ parts of the people | **non-literate** | oral tradition belongs to people who do not read and write; *primitive* is an insulting judgement the passage does not make |
-| (80) Wherever people live, folklore ___ | **grows** | the next clause says new jokes and songs keep appearing: it grows |
-| (81) new jokes, proverbs… ___ in the oral tradition | **circulate** | stories and jokes *circulate* (pass from person to person) |
-| (82) Verbal folklore has specific ___ such as proverbs, riddles… | **genres** | proverbs and riddles are *kinds* (genres) of folklore |
-| (83) non-verbal modes ___ dances, games… | **include** | a list of examples follows: *include* |
-| (84) Every kind of Indian cultural ___ is indebted to oral traditions | **performance** | dances, songs, plays are *performances* |
+See how seldom you needed a dictionary. You needed the neighbours.
 
-## Part 3: Following instructions
+## Part 3: Instructions
 
-The syllabus word **instructions** refers to questions that test whether you can read and follow written directions exactly. Two common forms:
+*"In the word POWERFUL, interchange the first and last letters, then remove every vowel."*
 
-1. **Direction-following puzzles:** "Write the word ELECTRIC. Remove the third and fifth letters. Replace the last letter by the first. What word do you get?"
-2. **Instruction passages:** a short set of steps (a notice, a recipe, an application procedure), then questions like "What should a candidate do first?" or "Which step is not mentioned?"
+Everybody can do this. Marks are lost only because we do two steps at once in the head. So work as you follow a switching order in a substation: **one step, write down the new state, next step.**
 
-### The method
-
-- Do the steps **in the given order**, one at a time, writing each result down. Most mistakes come from doing two steps in your head at once.
-- After each step, **recount positions** from the new word, unless the instruction says "of the original word".
-- Watch for **condition words**: *only if, unless, except, before, after, at least, not more than*. They change which steps apply.
-
-```example Step by step
-"In the word POWERFUL, interchange the first and last letters, then remove every vowel. How many letters remain?"
-:::given
-POWERFUL.
-:::find
-Letters left.
-:::step Interchange first (P) and last (L)
+```example One step at a time
+In POWERFUL, interchange the first and last letters, then remove every vowel. How many letters remain?
+:::given POWERFUL
+:::find the number of letters at the end
+:::idea After each step the word is a new word. Write it.
+:::step Interchange P and L.
 LOWERFUP
-:::step Remove vowels O, E, U
+:::step Take out O, E, U.
 LWRFP
-:::answer
-**5 letters.**
+:::answer **5 letters**
+:::remember **New step, new word on paper.**
 ```
 
-## Part 4: Reasoning and verbal deduction
+Two warnings. "The third letter" means the third of the **new** word, unless they say *of the original word*. And watch the condition words: *only if, unless, except, before, at least, not more than*.
 
-**Verbal deduction** means drawing only those conclusions that **must** follow from given statements, whether or not they are true in real life. The exam treats the statements as true, even if they are odd (*All cats are trees*).
+## Part 4: What must follow? (verbal deduction)
 
-### Statements and conclusions
+The honest witness again. The statement is taken as true, even a mad one like *All cats are trees*. A conclusion **follows** only if it cannot be false.
 
-A conclusion **follows** only if it is **definitely** true from the statement. If it only **might** be true, or needs outside knowledge, it does **not** follow.
+*Statement: The government has made helmets compulsory for two-wheeler riders.*
 
-```example Does it follow?
-Statement: "The government has made helmets compulsory for two-wheeler riders."
-Conclusion I: Riding without a helmet is not allowed. Conclusion II: Accidents will stop.
-:::given
-Helmets are now compulsory.
-:::find
-Which conclusion must follow.
-:::step Compulsory means riding without one is not allowed
-I follows
-:::step Helmets reduce injury, but the statement says nothing about accidents stopping
-II does not follow
-:::answer
-**Only I follows.**
-```
+- *Riding without a helmet is not allowed.* That is what *compulsory* means. **Follows.**
+- *Accidents will stop.* We all hope so. The statement never promised it. **Does not follow.**
 
-```watchout
-**Strong words weaken a conclusion.** A conclusion with *all, only, always, never, definitely, will surely* usually goes beyond the statement and does not follow, unless the statement itself uses equally strong words.
-```
+Big words, *all, always, never, only, surely*, are usually a promise that nobody made.
 
-### Syllogisms (All, Some, No)
+### All, some, no: draw circles
 
-A syllogism gives two statements with *all, some* or *no*, and asks which conclusions follow. The safest way is to **draw circles** (Venn diagrams), in the **least overlapping** way that still obeys the statements, and check whether each conclusion is forced.
+Long ago people argued about such sentences in words and got lost. In the 1880s John Venn drew **circles**, and the argument was over in seconds.
 
-```formula
-**Rules you can check quickly**
-- All A are B + All B are C ⇒ All A are C.
-- All A are B + No B is C ⇒ No A is C.
-- Some A are B + All B are C ⇒ Some A are C.
-- Some A are B + Some B are C ⇒ **no** definite conclusion about A and C.
-- All A are B does **not** give All B are A; it gives only **Some B are A**.
-- "Some A are not B" never turns around: it does not give "Some B are not A".
-- Two "some" statements, or two negative statements, give no definite conclusion.
-```
+- *All A are B*: the A circle sits **inside** B.
+- *Some A are B*: the circles **overlap**.
+- *No A is B*: they stand **apart**.
 
-```example Two "some" statements
-Statements: Some pens are books. Some books are bags.
-Conclusions: I. Some pens are bags. II. No pen is a bag.
-:::given
-Two "some" statements.
-:::find
-Which follows.
-:::step Draw pens overlapping books, books overlapping bags, pens and bags apart: I is not forced
-I does not follow
-:::step Now draw pens and bags overlapping: II is not forced either
-II does not follow
-:::step But I and II together cover every case (some pens are bags, or none is), and exactly one must be true
+![All, some, no: three pictures](fig:gs2-venn)
+
+Now the famous traps can be seen:
+
+- *All A are B* does **not** give *All B are A*. The big circle is not inside the small one. You only get *Some B are A*.
+- *All A are B, all B are C*: a box in a box in a box. So *All A are C*.
+- *All A are B, no B is C*: A sits in B, and B is far from C. So *No A is C*.
+- *Some A are B, all B are C*: the part of A inside B is also inside C. So *Some A are C*.
+- *Some A are B, some B are C*: A touches B on the left, C touches B on the right. A and C may meet or not. **Nothing definite.**
+
+```example Two times "some"
+Statements: Some pens are books. Some books are bags. Conclusions: I. Some pens are bags. II. No pen is a bag.
+:::given two overlaps with *books* in the middle
+:::find what follows
+:::idea Draw it twice, in two different ways. What holds in both drawings follows.
+:::step Drawing 1: pens and bags apart.
+I is false
+:::step Drawing 2: pens and bags overlap.
+II is false
+:::step But in every drawing one of the two is true. There is no third way.
 either I or II
-:::answer
-**Either I or II follows.** This "either-or" pair appears when two conclusions are about the same two items, one says *some are*, the other *no … is*, and neither follows alone.
+:::answer **Either I or II follows.**
+:::remember ***Some are* and *none is*, about the same two things: when neither follows alone, one of the two must be true.**
 ```
 
-### Other verbal reasoning forms you may meet
+Three relatives of this question:
 
-- **Assumption:** something the writer must take for granted for the statement to make sense. *"Use our toothpaste for whiter teeth"* assumes people want whiter teeth.
-- **Cause and effect:** decide which event caused the other, or whether both come from a third cause.
-- **Course of action:** choose the practical, reasonable step that solves the stated problem; reject extreme ones (*ban, close down, dismiss everyone*).
+- **Assumption:** what the speaker silently takes for granted. *"Use our toothpaste for whiter teeth"* takes for granted that you want white teeth.
+- **Cause and effect:** which came first, and did it bring the other? Or do both come from a third thing?
+- **Course of action:** the sensible step that treats the problem. Not the wild one: *close all schools, dismiss everyone*.
+
+The reasoning chapter has more of these.
 
 ## Part 5: Word groups
 
-**Word groups** appears in the syllabus between "fill in the blanks" and "instructions". In APSC-style papers it usually takes one of these forms:
+*Happy, joyful, cheerful, gloomy.* Which one is the stranger at the family dinner? Look for what **three** of them share. Then the fourth stands up by himself: *gloomy*.
 
-1. **Odd one out:** find the word that does not belong with the others. *Happy, Joyful, Cheerful, Gloomy* → **Gloomy** (the others are synonyms).
-2. **Words of one family:** *Which word does not belong to the group of musical instruments?* Or group by part of speech: *Quick, Quickly, Fast, Rapid* → **Quickly** (the only adverb-only word; the others can be adjectives).
-3. **Collective nouns:** *a **flock** of sheep, a **swarm** of bees, a **bunch** of keys, a **pride** of lions, a **galaxy** of stars*. These are in the English vocabulary chapter, lesson "Idioms, one-word substitution, collective nouns, spellings".
-4. **Word formation:** noun, verb, adjective and adverb forms of one word: *decide, decision, decisive, decisively*.
+The thing they share may be the meaning, the kind of thing (three instruments and a book), or the job in a sentence: *quick, fast, rapid* describe nouns, *quickly* describes a verb.
 
-### The method for odd one out
+A family can also be built from **one** word. This helps in fill-in questions, because the seat decides which member may sit:
 
-Look for the **strongest common link** among three of the four: same meaning, opposite meaning, same category, same part of speech, same root. If two different links seem possible, the one that leaves exactly one word out is the answer.
-
-| Word | Noun | Adjective | Adverb |
+| Act | Thing | Describes a thing | Describes an act |
 |---|---|---|---|
 | decide | decision | decisive | decisively |
 | succeed | success | successful | successfully |
-| apply | application | applicable | – |
 | differ | difference | different | differently |
 | strengthen | strength | strong | strongly |
 | beautify | beauty | beautiful | beautifully |
 
-## How the exam asks it
+Names for groups (*a flock of sheep, a pride of lions*) are in the vocabulary chapter.
+
+## Short summary for the exam
 
 ```remember
-- **Comprehension:** read questions first, find the line, reject options that are too wide, too narrow, twisted or outside the passage. An inference must follow, not just might follow.
-- **Cloze:** read the whole passage first; each blank must fit the grammar and the passage; the sentence after the blank often holds the answer; prefer natural word pairs.
-- **Instructions:** one step at a time, recount after each step, watch *only if / except / before*.
-- **Statements and conclusions:** follows only if definitely true from the statement; strong words usually fail.
-- **Syllogisms:** draw circles; two "some" or two negatives give no definite conclusion; "All A are B" gives only "Some B are A"; look for the either-or pair.
-- **Word groups:** odd one out by meaning, category or part of speech; collective nouns are in the vocabulary chapter.
+- Be the honest witness: only what is written, or what **must** be true from it.
+- Questions first, then the passage once, then back to the line.
+- Throw out: too wide, too narrow, twisted, from outside.
+- Holes: read all once; look **after** the hole; look at the seat; old friends together.
+- Instructions: one step, write the new state.
+- *All A are B* gives only *some B are A*. Two times *some*: nothing definite. *Some are / none is*: either-or.
+- Odd one out: what do three share?
 ```
 
-**Probable question:** "Statements: All engineers are graduates. Some graduates are teachers. Conclusions: I. Some engineers are teachers. II. All graduates are engineers." Answer: **neither follows**; the "some" link through graduates does not reach engineers, and "All engineers are graduates" does not turn around.
+**Typical question:** "All engineers are graduates. Some graduates are teachers. I. Some engineers are teachers. II. All graduates are engineers." Answer: **neither follows**. The teachers may touch the graduates' circle on the far side, away from the engineers.
