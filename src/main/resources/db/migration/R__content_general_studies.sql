@@ -12476,7 +12476,7 @@ That is this lesson: 800 years, ten things. (The long lessons have every king an
 
 ## Things 1 and 2: A pair of boots and a boat
 
-**The boots.** In **1228** a prince with tired feet comes down from the Patkai hills. His name is **Sukaphaa**. He left his home, **Mong Mao**, 13 years ago with about 9,000 people. He doesn''t burn the villages that he finds. He eats with them, marries among them and asks how rice is grown here. So his small group becomes a kingdom, the **Ahoms**, which will last 600 years. The day he came, **2 December**, is **Asom Divas**.
+**The boots.** In **1228** a prince with tired feet comes down from the Patkai hills. His name is **Sukaphaa**. He left his home, **Mong Mao**, 13 years ago with about 9,000 people. He doesn''t burn the villages that he finds. He eats with them, marries among them and asks how rice is grown here. So his small group becomes a kingdom, the **Ahoms**, which will last 600 years. The day he came, **2 December**, is **Asom Divas**, also called Sukaphaa Divas.
 
 **A rich valley has a rich neighbour.** The Mughals wanted it and came again and again. In 1663 the Ahoms had to sign a shameful peace.
 
