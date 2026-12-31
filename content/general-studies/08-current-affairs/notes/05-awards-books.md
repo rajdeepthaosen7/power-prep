@@ -46,6 +46,7 @@ From Assam, five got the **Padma Shri**. They are in the Assam lesson.
 ## Part 3: Books, and one small word
 
 > "Booker, International Booker, what is the difference?" asks a student.
+>
 > "Did somebody have to **translate** it?" says baideo. "Then it is the International one."
 
 - **Booker 2026**, written in English: **M. John Harrison**, *The End of Everything*.

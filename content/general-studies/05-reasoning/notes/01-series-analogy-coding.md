@@ -3,6 +3,7 @@ A series question is a small detective story. Somebody made the numbers with a r
 ## Part 1: The first question, "how big is each step?"
 
 > Dutta writes: 2, 6, 12, 20, 30, ?
+>
 > "Don't look at the numbers," he says. "Look at the **gaps**."
 
 The gaps are 4, 6, 8, 10. Now it is easy: the next gap is 12, so 42.
@@ -29,7 +30,9 @@ APGCL 2023 gave a falling one: **17, 13, 11, 7, 5, ?** The gaps are 4, 2, 4, 2, 
 ## Part 2: The gaps run too fast
 
 > Next: 4, 9, 19, 39, ?
+>
 > Ila takes the gaps: 5, 10, 20. "They double!"
+>
 > "Then the numbers themselves are being doubled by somebody," says Dutta. "Check."
 
 4 × 2 + 1 = 9. 9 × 2 + 1 = 19. 19 × 2 + 1 = 39. So the next is **79** (APGCL 2023).
@@ -56,6 +59,7 @@ rule: ×2 + 8
 ## Part 3: The numbers that talk to their neighbours
 
 > 5, 3, 8, 11, ?, 30.
+>
 > The gaps are −2, 5, 3. Nothing. Doubling? No.
 
 Third question: **is each number made from the two before it?** 5 + 3 = 8. 3 + 8 = 11. So 8 + 11 = **19**, and 11 + 19 = 30 ✓ (AEGCL 2023).
@@ -74,6 +78,7 @@ Sometimes the numbers belong to a family, and you either recognise the family or
 And one that surprised everyone in 2023:
 
 > 17, 44, 62, 53, ?
+>
 > No order at all! Up, up, down.
 
 When numbers have **no order**, the secret is *inside* each number. 1 + 7 = 8. 4 + 4 = 8. 6 + 2 = 8. 5 + 3 = 8. So the next is the one whose digits add to 8: **26**.
@@ -85,6 +90,7 @@ When numbers have **no order**, the secret is *inside* each number. 1 + 7 = 8. 4
 A is 1, B is 2, up to Z, 26. You can't count from A each time, so keep five pegs in the wall: **E J O T Y = 5, 10, 15, 20, 25.** R? It is two before T, so 18.
 
 > "And after Z?" 
+>
 > "It is a round track, like a clock. After Z comes A again."
 
 ```example Two letters jump together (AEGCL 2023)

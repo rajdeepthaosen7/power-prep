@@ -5,6 +5,7 @@ All the questions in this lesson have one enemy: **your own head**. The head can
 Draw a small plus sign. Up is **North**, right is **East**, down is **South**, left is **West**.
 
 > Kabir's little brother asks, "If I face south, which way is my right hand?"
+>
 > Kabir does not think. He stands up, turns his back to the north wall, and lifts his right hand. It points **west**.
 
 Facing north, your right is east. Facing south, everything is reversed. That one thing, *facing south, right is west*, is behind half of the wrong answers. On paper, **turn the paper** so that the arrow you walk along points up. Then left and right are your own.

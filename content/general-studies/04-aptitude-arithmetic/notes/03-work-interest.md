@@ -3,6 +3,7 @@ Work, pipes and interest look like three topics. The first two are one: **a job 
 ## Part 1: Why days cannot be added
 
 > Ananta can plaster a wall in 10 days. Biren needs 15. The owner asks, "If both work together, 25 days?"
+>
 > Everybody laughs. But why is it wrong?
 
 Because "10 days" does not tell how *much* Ananta does. It tells how *slow* he is. If you add two slownesses you get something slower. What we can add is **work done in one day**.
