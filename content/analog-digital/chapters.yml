@@ -39,6 +39,9 @@ chapters:
     topics:
       - {slug: ad3-flip-flops, name: "Latches and flip-flops", note: 01-latches-flip-flops.md}
       - {slug: ad3-counters, name: "Counters, registers and sequence detectors", note: 02-counters-registers.md}
+      - {slug: ad3-state-machines, name: "State machines: designing a counter or a detector", note: 03-state-machines.md}
+      - {slug: ad3-timers, name: "Multivibrators and the 555 timer", note: 04-timers.md}
+      - {slug: ad3-chapter-summary, name: "Chapter 3 at a glance", note: 05-chapter-summary.md}
     name: Flip-flops, counters and timers
     sort: 3
     description: Latches and flip-flops, registers, counters and state diagrams, multivibrators and the 555 timer.

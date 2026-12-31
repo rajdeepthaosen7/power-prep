@@ -1,127 +1,215 @@
+## The idea: a row of memories
+
+One flip-flop keeps one bit. Put several in a row and you can keep a whole number. That is a **register**. Now join them so that at every clock pulse the number becomes the next one. That is a **counter**. A digital watch, the display of an energy meter, the program of a processor: all of them count.
+
 ## Counters
 
-A counter is a group of flip-flops that steps through a fixed sequence of states, one step per clock pulse.
-
 ```definition
-**Modulus (MOD):** the number of different states a counter goes through before repeating. $n$ flip-flops give at most $2^n$ states.
-A MOD-$N$ counter divides the clock frequency by $N$: $f_{out} = f_{clk}/N$.
+- **Modulus (MOD):** how many states the counter goes through before it starts again. With $n$ flip-flops there are at most $2^n$.
+- A MOD-$N$ counter **divides the frequency** by $N$, because its last output makes one full wave for $N$ clocks.
 ```
+
+A clock on the wall is a good picture. The second hand is MOD-60. The minute hand moves on once for each round of the second hand. So for one round of both, $60\times60$ seconds pass. **Counters one after the other: the moduli multiply.**
 
 ```remember
-- **Cascading** counters **multiplies** their moduli: MOD-2 followed by MOD-5 = MOD-10 (decade counter, e.g. IC 7490).
-- Flip-flops needed for MOD-$N$: smallest $n$ with $2^n \ge N$.
-```
-
-```example Cascaded counters
-:::given
-Three identical MOD-5 counters in cascade.
-:::find
-Overall modulus.
-:::idea The second counter moves once for each full round of the first.
-:::step Moduli multiply
-$5\times5\times5$
-:::answer
-**MOD-125.**
-:::remember **Cascade: moduli multiply.**
+- Cascade: moduli **multiply**. MOD-2 and MOD-5 give MOD-10 (GATE 2022, the IC 7490). Three MOD-5: 125.
+- Flip-flops for MOD-$N$: the smallest $n$ with $2^n \ge N$. MOD-10 needs 4, MOD-60 needs 6.
 ```
 
 ## Asynchronous (ripple) counter
 
-Only the first flip-flop gets the clock; each later flip-flop is clocked by the output of the previous one. The change "ripples" through.
+Write the binary numbers one below the other: 000, 001, 010, 011, 100. Look at the columns. The last bit changes every time. The next one changes only when the last bit goes **from 1 to 0**. The third changes only when the second goes from 1 to 0. In general, **a bit turns over when its right neighbour falls.**
 
-```formula
-Worst-case settling time $= n\,t_{pd}$ ($n$ stages).
-$$f_{max} = \frac{1}{n\,t_{pd}}$$
-```
-
-```example Maximum clock of a ripple counter
-:::given
-4-stage ripple counter; each flip-flop delay 20 ns.
-:::find
-Maximum clock frequency.
-:::idea The carry runs from stage to stage, like falling dominoes. The next clock must wait.
-:::step Total delay $= 4\times20$
-$80$ ns
-:::step $f_{max} = 1/80$ ns
-$12.5$ MHz
-:::answer
-**12.5 MHz.**
-:::remember **f_max = 1/(n·t).** Synchronous: only one delay.
-```
+So take flip-flops that toggle ($J = K = 1$) and react to the **falling** edge. Give the clock to the first one only. Connect each output to the clock input of the next. Done. No gates are needed.
 
 ![A 3-bit ripple counter counting 0 to 7](fig:ad3-ripple)
 
+If the flip-flops react to the **rising** edge, the same circuit counts **down** (each toggles when its neighbour rises). To count up with rising-edge types, take $\bar Q$ as the clock of the next.
+
+**Its limitation.** From 0111 to 1000 all four bits change, one after the other, like falling dominoes. The last one is ready after $n$ delays. In between, false numbers appear for a moment. The next clock must wait until the last domino has fallen:
+
+```formula
+$$f_{max} = \frac{1}{n\,t_{pd}}$$
+```
+
+```example Worked example 1: how fast? (GATE 2022)
+A 4-stage ripple counter has flip-flops with 20 ns delay. Find the largest clock frequency.
+:::given $\given{n = 4},\ \given{t_{pd} = 20\ \text{ns}}$
+:::find $f_{max}$
+:::idea In the worst case the change runs through all four.
+:::step Total delay.
+$4\times20 = 80$ ns
+:::step One over it.
+$1/(80\times10^{-9})$
+:::answer $\ans{12.5\ \text{MHz}}$
+:::remember **1/ns gives GHz: $1/80 = 0.0125$ GHz.**
+```
+
+### Counting to a number that is not a power of 2
+
+We want 0 to 9 and then 0 again. The simple way: let it run, and when the number 10 (1010) appears, throw it back to 0 at once with the **clear** input. 1010 is the first number with both $Q_3$ and $Q_1$ at 1, so a NAND of these two drives the active-low clear. State 10 lives only for a few nanoseconds, so the counter is MOD-10.
+
+```example Worked example 2: read the reset gate
+A 4-bit up counter has $Q_3$ and $Q_2$ on a NAND gate, which drives an asynchronous active-low clear. Find the modulus.
+:::given $\given{\text{NAND of } Q_3, Q_2},\ \given{\text{asynchronous clear}}$
+:::find MOD
+:::idea Which is the first number with both bits at 1?
+:::step $Q_3 = 8$ and $Q_2 = 4$.
+$1100 = 12$
+:::step It is wiped out at once, so the counter shows 0 to 11.
+12 states
+:::answer $\ans{\text{MOD-12}}$
+:::remember **Asynchronous clear at $N$: MOD-$N$. Synchronous clear at $N$ (it waits for the next clock): MOD-$(N + 1)$.**
+```
+
 ## Synchronous counter
 
-All flip-flops share the same clock, so they switch together. Faster ($f_{max}$ set by one flip-flop delay plus the gate delay), but needs more logic. Designed with excitation tables.
+The cure for the dominoes: give the **same clock to all**. Then all change together. But now each flip-flop must know **beforehand** whether to toggle at the next edge. Look at the columns again, from the other side: a bit toggles at the next step when **all bits to its right are 1** (as 0111 to 1000, or 199 to 200 in decimal). So
+
+$$T_0 = 1, \quad T_1 = Q_0, \quad T_2 = Q_1Q_0, \quad T_3 = Q_2Q_1Q_0$$
+
+The price is some AND gates. The gain is speed: the delay is one flip-flop and the gates, whatever the length.
 
 ## Reading counter outputs
 
-```example 16-bit counter with ORed MSBs
-:::given
-16-bit synchronous up-counter; the two MSBs are ORed to give Y; Y is high for 24 ms in each period.
-:::find
-Clock frequency.
-:::idea The two highest bits are both 0 only in the first quarter of the count.
-:::step Y = 0 only when both MSBs are 0: first quarter of the count. Y high for
-$\tfrac34\times2^{16} = 49\,152$ clock periods
-:::step $49152\,T = 24$ ms → $f = 49152/0.024$
-$2.048\times10^6$ Hz
-:::answer
-**$f_{CLK} \approx 2.05$ MHz.**
-:::remember **Y high: ¾ of 2¹⁶ clocks.**
+```example Worked example 3: the two highest bits (GATE 2021)
+A 16-bit synchronous up counter. The two highest bits go to an OR gate with output $Y$. $Y$ is high for 24 ms in each period. Find the clock frequency.
+:::given $\given{16\ \text{bits}},\ \given{Y = Q_{15} + Q_{14}},\ \given{24\ \text{ms high}}$
+:::find $f_{CLK}$
+:::idea The two highest bits show in which quarter of the count we are: 00, 01, 10, 11. OR is 0 only in the first quarter.
+:::step $Y$ is high for three quarters of the count.
+$\tfrac34\times65536 = 49152$ clocks
+:::step These last 24 ms.
+$f = 49152/0.024$
+:::answer $\ans{f_{CLK} = 2.05\ \text{MHz}}$
+:::remember **Top bit: halves. Top two bits: quarters.**
+```
+
+```example Worked example 4: a mixed counter (GATE 2015)
+FF0 toggles at each clock. Its output $Q_0$ is the clock (falling edge) of FF1 and FF2, with $J_1 = \bar Q_2$, $K_1 = 1$, $J_2 = Q_1$, $K_2 = 1$. After how many clocks does 000 come again?
+:::given $\given{J_1 = \bar Q_2,\ K_1 = 1},\ \given{J_2 = Q_1,\ K_2 = 1}$
+:::find the modulus
+:::idea FF0 alone divides by 2. The pair FF2, FF1 has its own clock $Q_0$. Find its modulus and multiply.
+:::step With $K = 1$ the next state is $J\bar Q$: $Q_1^+ = \bar Q_2\bar Q_1$, $Q_2^+ = Q_1\bar Q_2$. Start at $Q_2Q_1 = 00$.
+$00 \to 01 \to 10 \to 00$
+:::step Three states. Multiply with the 2 of FF0.
+$2\times3$
+:::answer $\ans{6\ \text{clocks}}$
+:::remember **Cut the circuit where the clock changes, and multiply.**
+```
+
+```example Worked example 5: after 333 clocks (GATE 2015)
+Two JK flip-flops on one clock: $J_1 = Q_0$, $K_1 = \bar Q_0$, $J_0 = \bar Q_1$, $K_0 = Q_1$. Start $Q_1Q_0 = 00$. Find the state after 333 clocks.
+:::given $\given{J_1 = Q_0,\ K_1 = \bar Q_0,\ J_0 = \bar Q_1,\ K_0 = Q_1}$
+:::find state after 333 clocks
+:::idea Nobody counts to 333. Find the round, then the rest.
+:::step $K$ is always the opposite of $J$. Then a JK is simply a D with $D = J$.
+$Q_1^+ = Q_0$, $Q_0^+ = \bar Q_1$
+:::step Run it.
+$00 \to 01 \to 11 \to 10 \to 00$: round of 4
+:::step $333 = 4\times83 + 1$. So only one step counts.
+$01$
+:::answer $\ans{Q_1Q_0 = 01}$
+:::remember **J = x, K = x̄ is a D flip-flop. Large number: use the rest after division.**
 ```
 
 ## Shift registers
 
-A chain of D flip-flops, each passing its bit to the next on every clock.
+Put D flip-flops in a row, each output to the next $D$. At every clock each one takes what its left neighbour had. The whole word moves one place to the right, like people in a queue who all step forward together. (This works only because all use the **old** values.)
 
-| Type | In | Out |
-|---|---|---|
-| SISO | serial | serial (delay line) |
-| SIPO | serial | parallel (serial-to-parallel) |
-| PISO | parallel | serial |
-| PIPO | parallel | parallel (storage) |
+![Shift register: every clock moves the word by one place](fig:ad3-shift)
 
-An $n$-bit SISO register delays data by $n$ clock periods.
+| Type | In | Out | Use |
+|---|---|---|---|
+| SISO | serial | serial | delay by $n$ clocks |
+| SIPO | serial | parallel | receive over one wire |
+| PISO | parallel | serial | send over one wire |
+| PIPO | parallel | parallel | store |
+
+A shift to the left is multiplication by 2, a shift to the right is division by 2, just as adding or dropping a zero does with 10 in decimal.
 
 ```definition
-**Shift-register counters:**
-- **Ring counter:** last output fed back to the first input; one 1 circulates. $n$ flip-flops → **MOD-$n$**.
-- **Johnson (twisted ring) counter:** **inverted** last output fed back. $n$ flip-flops → **MOD-$2n$**.
+- **Ring counter:** the last output goes back to the first input. Start with a single 1, and it runs round. $n$ flip-flops: **MOD-$n$**.
+- **Johnson (twisted ring) counter:** the **inverted** last output goes back. $n$ flip-flops: **MOD-$2n$**.
+```
+
+**Why $2n$?** With 3 flip-flops from 000: the inverted 0 pushes in ones: 100, 110, 111. Now the last is 1, so zeros are pushed in: 011, 001, 000. It needs $n$ clocks to fill and $n$ clocks to empty.
+
+![Ring: one 1 runs round. Johnson: fill with ones, then with zeros](fig:ad3-ring)
+
+```example Worked example 6: ring against Johnson (GATE 2017)
+A 3-bit ring counter and a 3-bit Johnson counter start together at 100. After how many clocks are they equal again for the first time?
+:::given $\given{\text{both start at } 100}$
+:::find number of clocks
+:::idea Write both lists side by side.
+:::step Ring: round of 3.
+$100, 010, 001, 100, 010, 001, 100$
+:::step Johnson: round of 6.
+$100, 110, 111, 011, 001, 000, 100$
+:::step Compare place by place. They agree first after 6 steps.
+6
+:::answer $\ans{6}$
+:::remember **3 and 6 meet at 6, unless they agree earlier by chance. So look at the list.**
+```
+
+```example Worked example 7: a divider with a NAND (GATE 2018)
+Three D flip-flops in a row on one clock. $D_1 = \overline{Q_2Q_3}$. By how much is the frequency divided at $Q_3$?
+:::given $\given{D_1 = \overline{Q_2Q_3}},\ D_2 = Q_1,\ D_3 = Q_2$
+:::find the modulus
+:::idea Start anywhere and walk until a state comes again.
+:::step From $Q_1Q_2Q_3 = 100$.
+$100 \to 110 \to 111 \to 011 \to 001 \to 100$
+:::step Count the states.
+5
+:::answer $\ans{\text{divides by 5}}$
+:::remember **Few states: write them out. It is quicker and safer than thinking.**
 ```
 
 ## Sequence detectors (state machines)
 
-A sequence detector watches a serial input and outputs 1 when a given pattern appears. With **overlapping** allowed, the end of one match can be the start of the next.
+A lock opens only for the right code. A circuit that watches a stream of bits and says "now!" when a pattern comes is a **sequence detector**. It must remember how much of the pattern has already come. **These "how much so far" are its states.** How to build one is the next lesson.
 
-```example Detecting 101 with overlap
-:::given
-Input bits 1,1,0,1,0,0,1,1,0,1,0,1,1,0; output after each group of 3 bits (12 outputs).
-:::find
-Output sequence.
-:::idea Slide a window of three bits over the stream. A 1 can end one hit and begin the next.
-:::step 3-bit windows
+```example Worked example 8: the pattern 101 with overlap (GATE 2020)
+The input is 1,1,0,1,0,0,1,1,0,1,0,1,1,0. The detector gives 1 whenever the last three bits are 101. Overlap is allowed. Find the output, beginning with the third bit.
+:::given $\given{\text{pattern } 101},\ \given{\text{overlap allowed}}$
+:::find the 12 outputs
+:::idea Slide a window of three over the stream. The last 1 of one hit may be the first 1 of the next.
+:::step The windows.
 110, 101, 010, 100, 001, 011, 110, 101, 010, 101, 011, 110
-:::step Output 1 for each 101
+:::step Write 1 for each 101.
 0,1,0,0,0,0,0,1,0,1,0,0
-:::answer
-**0,1,0,0,0,0,0,1,0,1,0,0** (three detections; the last two overlap).
+:::answer $\ans{0,1,0,0,0,0,0,1,0,1,0,0}$: three hits, the last two share a bit
 :::remember **Overlap: do not start afresh after a hit.**
 ```
 
+## The reason behind each result
+
 ```remember
-- **Moore machine:** output depends only on the present state.
-- **Mealy machine:** output depends on state **and** input (usually needs fewer states).
+- **Ripple counter:** a bit turns when its right neighbour falls.
+- **$n\,t_{pd}$:** the change must run through all stages.
+- **Synchronous: $T_k$ = AND of all lower bits:** a bit turns when all bits to its right are 1.
+- **Cascade multiplies:** the second moves once for a full round of the first.
+- **Johnson $2n$:** $n$ clocks to fill, $n$ to empty.
 ```
 
 ## How the exam asks it
 
+### What APSC asks
+
 ```remember
-- An n-bit counter has up to $2^n$ states; a mod-N counter needs $\lceil\log_2 N\rceil$ flip-flops.
-- Each ripple stage divides the frequency by 2.
-- Ripple counter delay = n × one flip-flop delay; a synchronous counter's delay is one flip-flop delay.
-- Ring counter with n flip-flops: n states; Johnson (twisted-ring) counter: 2n states.
+- $n$ flip-flops: up to $2^n$ states. MOD-$N$ divides the frequency by $N$.
+- Cascade: moduli multiply.
+- Ripple: $f_{max} = 1/(n\,t_{pd})$. Synchronous is faster.
+- Ring $n$, Johnson $2n$.
+```
+
+### What GATE asks
+
+```remember
+- The modulus of a circuit with given $J$, $K$, $D$: write the next-state equations and walk.
+- State after many clocks: use the rest after division by the round.
+- Outputs of counters with gates: quarters and halves of the count.
+- Shift register with XOR feedback: write out the list.
 ```
 
 **Typical GATE-style question:** A 4-bit Johnson counter has (A) 4 states (B) 8 states (C) 16 states (D) 15 states. Answer: (B)
