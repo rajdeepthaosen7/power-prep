@@ -2658,6 +2658,21 @@ $A_\text{Al} = 1.6 \times 100 = 160$ mm²
 $1.6 \times 2.7 / 8.9 = 1.6 \times 0.303 = 0.49$
 :::answer
 Aluminium needs **160 mm²** but weighs only **about half** as much as the copper conductor.
+:::more **A thick straw of light wood against a thin stick of iron:** same strength of flow, half the weight to carry.
+
+**Wrong turns**
+- Weight 0.303: the area ratio forgotten.
+- 1.6/0.303 = 5.3: the densities turned round: aluminium is the light one (2.7).
+
+**Diameter:** $\sqrt{1.6} = 1.26$ times thicker. This helps against corona: a second gift.
+
+**So why was copper ever used?** Smaller diameter: less wind and ice load, stronger, better joints. Aluminium alone is weak, therefore a steel core: ACSR: aluminium carries the current, steel carries the pull.
+
+**Prices:** a kilogram of aluminium costs about a third of copper, and one needs half the kilograms: roughly a sixth of the price for the same resistance.
+
+**In cables** weight matters less and space more: there copper is still found.
+
+**Exam lines:** "for equal resistance, Al has 1.6 times the area, 1.26 times the diameter, half the weight."
 :::remember **Al: 1.6 × area, half the weight.**
 ```
 
@@ -2705,6 +2720,25 @@ $N = 3(3)^2 - 3(3) + 1 = 27 - 9 + 1 = 19$
 $D = (2 \times 3 - 1) \times 3 = 15$ mm
 :::answer
 **19 strands**, overall diameter **15 mm**.
+:::more **Coins on a table:** put one coin down: just six fit round it, then twelve round these. Try it once and you never forget the 6.
+
+**Wrong turns**
+- 1 + 6 + 6 = 13: the second ring has twice six.
+- D = 3 × 3 = 9 mm: the centre counts one width, each further layer **two** (left and right).
+- n counted without the centre: some books say "2 layers over the centre": then N = 3n(n + 1) + 1: n = 2: 19 ✓. Read which one is meant.
+
+**Table**
+
+| layers | strands | D |
+|---|---|---|
+| 2 | 7 | 3d |
+| 3 | 19 | 5d |
+| 4 | 37 | 7d |
+| 5 | 61 | 9d |
+
+**ACSR "30/7":** 30 aluminium + 7 steel = 37 ✓.
+
+**Why strands at all?** A solid thick rod would break when the wind shakes it. The strands are twisted, each layer in the other direction, so they are 1 to 2% longer than the line: the resistance is that much higher.
 :::remember **N = 3n² − 3n + 1: 1, 7, 19, 37. D = (2n − 1)d.**
 ```
 
@@ -2868,6 +2902,20 @@ $S = \dfrac{wl^2}{8T}$
 :::step Put in the values. $l^2 = 40\,000$.
 $S = \dfrac{0.6 \times 40\,000}{8 \times 1500} = \dfrac{24\,000}{12\,000}$
 :::answer $\ans{S = 2\ \text{m}}$
+:::more **In the hills** you see it from the road: long spans hang deep.
+
+**Where does the 8 come from?** Half the span weighs $\dfrac{wl}{2}$ and pulls with the lever $\dfrac l4$; the tension holds it with the lever S: $TS = \dfrac{wl}{2}\cdot\dfrac l4$ ✓.
+
+**Wrong turns**
+- Breaking strength instead of working tension: $T = \dfrac{\text{ultimate strength}}{\text{safety factor}}$: most exam questions give these two.
+- l = 100 with the 8: for the half span the formula is $\dfrac{wx^2}{2T}$.
+- N and kg mixed: w and T must be in the same kind of unit.
+
+**Scaling:** span × 2: sag × 4: 8 m. Tension × 2: 1 m. Same sag with double span needs four times the tension.
+
+**Tower height:** ground clearance (6.1 m at 132 kV) + 2 m + string.
+
+**Too little sag?** In winter the wire shrinks and could tear or pull down a tower. So the line workers use a sag table for the day''s temperature.
 :::remember **S = wl²/8T.**
 ```
 
@@ -2897,6 +2945,17 @@ $S^2 = \dfrac{3 \times 200 \times 0.090}{8} = 6.75$
 $S = 2.6$ m
 :::answer
 Only 3.7 cm more wire than the morning''s 200.053 m, yet the sag grows from 2 m to about **2.6 m**.
+:::more **Pull a string tight between two hands** and let it go slack by just a centimetre: it hangs down by a hand''s width.
+
+**Wrong turns**
+- Adding the lengths: 2 + 0.037 m.
+- 0.090 taken as the growth since morning: the morning already had $\dfrac{8\times4}{600} = 0.053$ m.
+
+**Why so strong?** The formula has a square: $S \propto \sqrt{\Delta L}$: near a straight line a small change of length makes a large change of depth.
+
+**How warm was it?** Aluminium with steel: about $19\times10^{-6}$ per degree: 0.037 m on 200 m: ΔT ≈ 10 °C, if no stretch is counted. In truth the tension falls and the wire gets shorter again, so a real line needs more degrees for this.
+
+**Practical side:** at full load in summer the conductor is at 75 °C: this decides the ground clearance. Hence "hot" days with much load limit a line more than the generator does. New conductors with a carbon core (HTLS) hardly stretch: more current on old towers.
 :::remember **L = l + 8S²/3l.** Small ΔL, large ΔS.
 ```
 
@@ -2934,6 +2993,20 @@ $x_1 = 150 - 45 = 105\ \text{m}$
 :::step Sag from the lower support.
 $S_1 = \dfrac{1 \times 105^2}{2 \times 2250} = \dfrac{11\,025}{4500} = 2.45\ \text{m}$
 :::answer $\ans{S_1 = 2.45\ \text{m}}$ (check: $x_2 = 195$ m, $S_2 = 8.45$ m, and $S_2 - S_1 = 6$ m ✓)
+:::more **A washing line from a balcony to a lower post:** the deepest point lies near the lower end.
+
+**Wrong turns**
+- $x_1 = 195$: plus instead of minus.
+- S with $8T$: for the distance to the lowest point the formula has 2T.
+- 5 m: the formula for equal supports.
+
+**Check:** $S_2 - S_1 = 6$ ✓: always do this: it finds every slip.
+
+**When is there no lowest point between the towers?** If $\dfrac{Th}{wl} > \dfrac l2$: $x_1$ negative: the lowest point lies outside: on steep hills. Then the wire pulls the lower tower **upwards**: uplift: the string would swing up: extra weights are hung on it. An interview question.
+
+**Height above ground at mid-span:** measured from O: 45 m away: $\dfrac{45^2}{4500} = 0.45$ m above O.
+
+**Shortcut from equal supports:** S = 5 m; $S_1 = S\left(1 - \dfrac{h}{4S}\right)^2 = 5\times0.49 = 2.45$ ✓.
 :::remember **x₁ = l/2 − Th/wl, S₁ = wx₁²/2T.**
 ```
 
@@ -2974,6 +3047,20 @@ $S = \dfrac{1.25 \times 40\,000}{8 \times 1500} = 4.17\ \text{m}$
 :::step Vertical part.
 $\cos\theta = \dfrac{1.0}{1.25} = 0.8$, so $S\cos\theta = 3.33\ \text{m}$
 :::answer $\ans{S = 4.17\ \text{m}}$ along the tilt, $\ans{3.33\ \text{m}}$ vertically, against 2 m on a calm, ice-free day. This worst case is what sets the tower height.
+:::more **A flag line in a storm:** it does not hang straight down but swings out to the side.
+
+**Wrong turns**
+- 1.0 + 0.75 = 1.75: weight and wind are square to each other: Pythagoras.
+- 3-4-5 not seen: 0.75, 1, 1.25 ✓: examiners like it.
+- Slant sag used for the ground clearance: the **vertical** one counts.
+
+**How are the loads found?** Ice of thickness t round a wire of diameter d: volume per metre $\pi t(d + t)$ × 915 kg/m³. Wind: pressure × (d + 2t) × 1 m: the ice also makes the target larger.
+
+**A nice fact:** vertical sag = $\dfrac{(w + w_i)l^2}{8T}$ = 3.33 ✓: the wind falls out: it only swings the wire, if T is the same.
+
+**Swing angle:** $\tan\theta = 0.75$: 37°: this decides how far the arms must keep the wires from the tower.
+
+**In Assam** no ice: wind only: 0.6 and 0.75: 0.96 kg/m.
 :::remember **w = √((w + w_i)² + w_w²). Vertical = S·cos θ.**
 ```
 
@@ -3146,6 +3233,25 @@ Safety factor.
 800 / 80
 :::answer
 Safety factor = **10**. A surge would have to be ten times above the flashover level before it damaged the insulator itself.
+:::more **A dam with an overflow:** at high water it should run over the top, not break through the wall. A flashover is over in a moment, and the insulator is as good as before. A puncture is a hole for ever.
+
+**Wrong turns**
+- 0.1: turned round.
+- Safety factor against the **working** voltage: another number: flashover ÷ working voltage (80/19 ≈ 4 for a 33 kV line).
+
+**Which insulator where?**
+
+| type | used |
+|---|---|
+| pin | up to 33 kV |
+| suspension | above 33 kV: discs of 11 kV |
+| strain | dead ends, corners, river crossings |
+| shackle | low voltage |
+| stay | in the guy wire |
+
+**Why the skirts?** They keep dry places in the rain and make the creepage path long: about 25 mm for each kV in dirty air. The wet flashover voltage is lower than the dry one.
+
+**Glass or porcelain?** A broken glass disc falls to pieces and is seen from the ground.
 :::remember **Safety factor = puncture/flashover.**
 ```
 
@@ -3216,6 +3322,19 @@ $132 / \sqrt{3} = 76.2$ kV
 7 + 2 = 9
 :::answer
 About **9 discs**, which is what 132 kV strings in India commonly use. The same reasoning gives 13 to 14 discs at 220 kV and 23 to 24 at 400 kV.
+:::more **A rope ladder with rungs:** each rung takes about 11 kV.
+
+**Wrong turns**
+- 132/11 = 12: line voltage: the string hangs from the earthed tower.
+- 7 without a reserve.
+
+**A fast rule:** line voltage ÷ 11 ÷ 1.73 + 1 to 3. For 220 kV: 11.5 + 2 = 13 to 14 ✓; 400 kV: 21 + 2 = 23 ✓.
+
+**From the road:** count the discs of a line and you know its voltage: 3 = 33 kV, 5 to 6 = 66 kV, 9 = 132, 14 = 220, 23 = 400. Try it on your next journey: an easy way to impress an interviewer.
+
+**What really decides?** Not the normal voltage but surges by lightning and switching, and dirt with fog near the sea.
+
+**Strain strings** have one or two discs more than hanging ones, since they carry the whole pull and are changed with more trouble.
 :::remember **132 kV: 76 kV/11 ≈ 7, + 2 = 9.**
 ```
 
@@ -3347,6 +3466,22 @@ $V = V_1 + 2V_1 = 3V_1$
 :::step Efficiency.
 $\eta = \dfrac{3V_1}{2 \times 2V_1} = \dfrac{3}{4}$
 :::answer $\ans{\eta = 75\%}$
+:::more **Porters in a row handing up buckets, each spilling some:** the lowest one, next to the line, handles the most water.
+
+**Wrong turns**
+- 50%: V₁/V₂.
+- 100%: discs are the same, so equal shares: the leak to the tower is forgotten.
+- n·V₁ in the denominator: 150%: the largest voltage must stand there.
+
+**What does 75% mean?** Two discs of 11 kV do not hold 22 but only 16.5 kV: the lower one reaches its 11 first.
+
+**m = 1 is not real** (0.1 to 0.2 is): chosen for easy numbers.
+
+**Formula for two discs:** $\eta = \dfrac{2 + m}{2(1 + m)}$: m = 0.2: 91.7%.
+
+**How is it improved?** Longer arms (m smaller), guard ring round the lowest discs, grading. And: more discs: **lower** efficiency, though more total strength. That last sentence is a favourite trap.
+
+**With dc:** no capacitive leak: 100% (only the resistances count).
 :::remember **Lowest disc: most. η = V/(n·V_lowest).**
 ```
 
@@ -3364,6 +3499,20 @@ $V_1 = 19.05/3.41 = 5.59\ \text{kV}$, $V_2 = 6.15\ \text{kV}$, $V_3 = 7.32\ \tex
 :::step Efficiency.
 $\eta = \dfrac{19.05}{3 \times 7.32} = 0.867$
 :::answer $\ans{\eta \approx 86.7\%}$
+:::more **Start with 1 for the top disc** and go down: 1, 1.1, 1.31: sum 3.41. The real kV come only at the end.
+
+**Wrong turns**
+- V = 33 kV: line voltage: all results too large by 1.73 (the efficiency would still be right!).
+- $V_3 = V_1(1 + m)^2 = 1.21$: the leak at link 2 depends on V₁ + V₂.
+- $1 + 3m$ without $m^2$.
+
+**Where does the 3m come from?** $I_3 = I_2 + mC\omega(V_1 + V_2)$: $V_3 = 1.1 + 0.1\times2.1 = 1.31$ ✓: with numbers it is easier than with letters, and it works for any number of discs: $V_4 = 1.31 + 0.1\times3.41 = 1.651$.
+
+**Four discs:** sum 5.061: η = 5.061/(4 × 1.651) = 76.6%: lower ✓.
+
+**In shares:** 29%, 32%, 38%.
+
+**GATE''s reverse form:** disc voltages given, find m: $\dfrac{V_2}{V_1} - 1 = 0.1$.
 :::remember **V₂ = (1 + m)V₁, V₃ = (1 + 3m + m²)V₁.** Phase voltage!
 ```
 
@@ -3397,6 +3546,20 @@ $C_2 = C + 0.1C \times 1 = 1.1C$
 $C_3 = 1.1C + 0.1C \times 2 = 1.3C$
 :::answer
 $C_2 = $ **1.1 C**, $C_3 = $ **1.3 C**. Then every disc takes exactly one third of the voltage: 100% efficiency.
+:::more **Thicker porters below:** whoever has to carry more gets broader shoulders.
+
+**Wrong turns**
+- 1.1 and 1.2: the leak at link 2 is twice as large (2V).
+- 1.21, 1.31: these are voltages of the ungraded string.
+- m related to $C_2$: it always means the first C.
+
+**Pattern:** $C_n = C\left[1 + m\dfrac{n(n - 1)}{2}\right]$: 1; 1.1; 1.3; 1.6; 2.0.
+
+**Why does nobody build it so?** Every disc would be different: a store with five kinds, and a wrong one in the wrong place spoils all. So only for very high voltages: standard discs, with larger ones near the line. The usual cure is the **guard ring**: a metal ring at the line end gives each joint the current it loses to the tower.
+
+**Condition for the ring:** disc p of n: $C_x = \dfrac{p\,C_e}{n - p}$: sometimes asked in State exams.
+
+**All equal:** at 19.05 kV: 6.35 kV each instead of 7.32.
 :::remember **Each step: + m·C × number of discs above.**
 ```
 
@@ -3583,6 +3746,21 @@ $\dfrac{P_{60}}{P_{50}} = \dfrac{60 + 25}{50 + 25} = \dfrac{85}{75}$
 :::step Multiply.
 $P_{60} = 1 \times 1.133$
 :::answer $\ans{P_{60} \approx 1.13\ \text{kW/km per phase}}$
+:::more **Why +25 and not only f?** Even at f = 0 (dc) there is a loss: 25/75 = a third. So dc lines have much less corona loss: exam sentence.
+
+**Wrong turns**
+- 1.2: loss ∝ f.
+- 1.44: ∝ f² (that is eddy current loss in iron).
+
+**The whole formula:** $P = 242.2\,\dfrac{f + 25}{\delta}\sqrt{\dfrac rd}\,(V_{ph} - V_d)^2\times10^{-5}$ kW/km per phase. What to take from it: the loss grows with the square of the voltage **above** $V_d$: below it there is none.
+
+**Change one thing:** $V_{ph} = 1.1V_d$ → $1.2V_d$: (0.2/0.1)²: four times.
+
+**For three phases:** × 3; line of 100 km: 300 kW → 340 kW.
+
+**In rain** the loss may be ten times higher: you hear the line hum and crackle.
+
+**Good side of corona:** it dampens lightning surges, since a surge loses its energy in the glow.
 :::remember **P ∝ (f + 25).**
 ```
 
@@ -3596,6 +3774,19 @@ $V_d = 0.9 \times 21.1 \times 1 \times 1 \times \ln 100 = 18.99 \times 4.6 \appr
 :::step Line value $= \sqrt3 \times$ phase value.
 $\sqrt3 \times 87.4 \approx 151\ \text{kV}$
 :::answer $\ans{V_{d,\text{line}} \approx 151\ \text{kV}}$
+:::more **Why ln(d/r)?** The field at the skin is $\dfrac{V}{r\ln(d/r)}$. Set it equal to 21.1 kV/cm (rms; 30 is the peak) and solve for V ✓.
+
+**Wrong turns**
+- 30 instead of 21.1: gives the peak: ÷ √2.
+- Line and phase mixed: Peek''s formula gives the phase value.
+- log₁₀ instead of ln: 2.3 times too small.
+- d and r in different units: only the ratio matters in the ln, but the r in front must be in cm.
+
+**Does this line suit 132 kV?** 151 > 132: yes, with 14% reserve. For 220 kV: no: thicker wires or bundles.
+
+**Visual corona** (the glow you can see) starts later: $V_v = V_d\left(1 + \dfrac{0.3}{\sqrt{\delta r}}\right)$ = 1.3 times (with its own surface factor).
+
+**$m_0$:** smooth 1, stranded 0.8 to 0.9, dirty or weathered less. New lines often hum in the first months, until grease and burrs are gone.
 :::remember **V_d = 21.1·m₀δ·r·ln(d/r), phase rms, r in cm.**
 ```
 
@@ -3609,6 +3800,18 @@ $\delta = \dfrac{3.92 \times 65}{273 + 15} = \dfrac{254.8}{288} = 0.885$
 :::step $V_d$ is proportional to $\delta$.
 $151 \times 0.885 \approx 134\ \text{kV}$
 :::answer $\ans{\delta \approx 0.885}$, so corona now starts at about $\ans{134\ \text{kV}}$ instead of 151 kV. Thin air is why hill lines need fatter conductors.
+:::more **Mountain air:** in thin air electrons fly farther before they hit something: they collect more energy and break the air sooner.
+
+**Wrong turns**
+- 1/δ: 171 kV: "less air, less trouble".
+- Temperature in °C alone in the denominator.
+- 76 cm and 25 °C: $\delta = \dfrac{3.92\times76}{298} = 1.0$ ✓: this is the reference.
+
+**How high is 65 cm?** About 1300 m above the sea. A town at 700 m has about 70 cm: δ ≈ 0.93.
+
+**What does it mean for a 132 kV line?** 134 kV: just on the edge: on a hot day (35 °C: δ = 0.827: 125 kV) it would glow. So thicker conductors there, about r = 1.2 cm.
+
+**In practice** all insulation in air suffers in the same way: switchgear for more than 1000 m above the sea needs longer distances: "altitude correction". The same with motors: thin air cools less: derating.
 :::remember **δ = 3.92b/(273 + t); V_d ∝ δ.**
 ```
 
@@ -3636,6 +3839,17 @@ $1 \times 4.61 = 4.61$
 4.61 / 2.65 = 1.74
 :::answer
 Doubling the radius raises the corona starting voltage by about **74%**. This is why EHV lines use thick ACSR, hollow conductors and bundles.
+:::more **A needle and a football:** from a needle the charge jumps off easily, from a ball not.
+
+**Wrong turns**
+- Twice: r forgotten in the ln.
+- 13% less: only the ln looked at: 4.61/5.30.
+
+**Spacing instead?** From 100 to 200 cm with r = 0.5: ln 400 = 5.99 instead of 5.30: +13% only. So more distance helps little, more radius much: compare 74% with 13%: an exam question on "best way to reduce corona".
+
+**Why not a solid thick wire?** Radius × 2 = 4 times the metal: too dear. So: ACSR (steel core and filler make it thick), hollow conductors, and best **bundles**: two to four wires at 30 to 45 cm act like one of 5 to 15 cm radius. A bundle also lowers the reactance and raises the load limit: three gains at once.
+
+**In India:** 220 kV single, 400 kV twin or quad, 765 kV four to six.
 :::remember **V_d ∝ r ln(d/r). So bundles.**
 ```
 
@@ -3891,6 +4105,21 @@ $314 \times 0.3 \times 10^{-6} \times 76\,200 = 7.2$ A per km
 700 / 7.2 = 97 km
 :::answer
 After about **100 km** the cable is full of its own charging current and can carry no load at all. Long submarine links therefore use **d.c.** (chapter 17), where there is no steady charging current.
+:::more **A long garden hose that drinks:** before the first drop comes out at the end, the hose itself has to be filled, a hundred times a second.
+
+**Wrong turns**
+- 132 kV: line voltage: 56 km.
+- $\dfrac{V}{\omega C}$.
+
+**How much of the rating is lost at half the length?** 48 km: 350 A charging current, at right angles to the load current: $\sqrt{700^2 - 350^2} = 606$ A remain for load: only 13% less. So the trouble grows slowly at first and then suddenly.
+
+**Compare with a line in the air:** 0.01 µF/km: 0.24 A/km: 30 times less: there 100 km is nothing.
+
+**Helps:** reactors at both ends take half of the charging current each: twice the length is possible.
+
+**Real life:** wind farms far out at sea: up to about 80 km ac, beyond that dc.
+
+**Reactive power:** 97 km × 7.2 A: $\sqrt3\times132\times0.7 = 160$ MVAr: a cable network in a city raises the voltage at night.
 :::remember **I_c = ωCV per km. Long: use DC.**
 ```
 
@@ -4128,6 +4357,18 @@ $= \dfrac{5 \times 10^{12}}{12\,566} = 3.98 \times 10^{8}\ \Omega$
 :::step Multiply.
 $3.98 \times 10^{8} \times 0.588 = 2.34 \times 10^{8}\ \Omega$
 :::answer $\ans{R_{\text{ins}} \approx 234\ \text{M}\Omega}$
+:::more **A long hose with tiny pores:** twice the length, twice the pores: twice the leak: half the resistance.
+
+**Wrong turns**
+- R = 0.5 + 0.4 with 1 cm as the **radius**: 1.4/1: read diameter and radius carefully.
+- $R \propto l$: 936 MΩ for 4 km: conductor thinking. Right: 117 MΩ.
+- log₁₀.
+
+**Where does ln come from?** Thin tubes one round the other: $dR = \dfrac{\rho\,dx}{2\pi xl}$: the inner tubes are narrow and count most.
+
+**Ratio questions** (very common): "20 km has 50 MΩ, how much has 5 km?" 200 MΩ. "Conductor diameter and thickness changed": compare the ln.
+
+**Test in the field:** a megger with 1 or 5 kV; good: some hundred MΩ per km. Wet insulation: a few MΩ. It also falls strongly with temperature: about half for each 10 °C: so note the temperature with each reading.
 :::remember **R = ρ/(2πl)·ln(R/r). Longer: less.**
 ```
 
@@ -4154,6 +4395,21 @@ $R_i = \dfrac{600 \times 900}{600 + 900} = 360\ \text{M}\Omega$
 :::step Ratio.
 $\dfrac{360 \times 10^6}{1.2}$
 :::answer $\ans{3 \times 10^{8}\ (= 300 \times 10^{6})}$
+:::more **Two hoses joined end to end:** the water has one long way, but the pores of both leak.
+
+**Wrong turns**
+- 1500/1.2: both added.
+- 750 MΩ: the mean.
+
+**In conductance:** $\frac{1}{600} + \frac{1}{900} = \frac{5}{1800}$ → 360 ✓.
+
+**What if the cables lie in parallel** (both ends joined)? Conductors: 0.7 ∥ 0.5 = 0.292 Ω; insulation: also parallel: 360 MΩ. So the insulation is **always** in parallel.
+
+**What can one read from the cables?** Same type: R_c·R_i would be the same for each: 420 and 450: nearly.
+
+**Capacitances** of joined cables: add as well (parallel to the sheath): the same thinking.
+
+**Exam habit:** ask for each quantity "in which direction does the current flow?" Along the cable: series. Outwards: parallel. Then no formula has to be remembered.
 :::remember **Conductor adds, insulation in parallel.**
 ```
 
@@ -4177,6 +4433,18 @@ $4\ \text{M} \parallel 50\ \text{k} = \dfrac{4000 \times 50}{4050}\ \text{k} = 4
 :::step The circuit is: positive core → (49.4 kΩ) → earth → (6 MΩ) → negative core. Divider:
 $V_V = 1000 \times \dfrac{49.4}{49.4 + 6000}$
 :::answer $\ans{V_V \approx 8.2\ \text{V}}$
+:::more **An honest person between two giants:** the small meter pulls the core down to nearly earth potential.
+
+**Wrong turns**
+- 400 V: the divider 4 : 6 without the meter: this is the true voltage **before** it is connected.
+- 1000 V.
+- The 6 MΩ in parallel as well: the far side is −.
+
+**So the reading is not wrong,** it is the new state: the meter has changed the system.
+
+**What is it good for?** From two readings (+ to earth, − to earth) one finds both insulation resistances: a classic test for dc supplies in substations (220 V battery): nobody has to switch off. Formulas: $R_+ = R_V\dfrac{V - V_1 - V_2}{V_2}$, $R_- = R_V\dfrac{V - V_1 - V_2}{V_1}$.
+
+**Check:** $V_1 = 8.2$ (at +), $V_2 = 1000\times\dfrac{49.6}{49.6 + 4000} = 12.2$: $R_+ = 50\,\text k\times\dfrac{979.6}{12.2} = 4.0$ MΩ ✓.
 :::remember **It is a simple divider: 49 kΩ against 6 MΩ.**
 ```
 
@@ -4284,6 +4552,19 @@ $C = 1.12 \times 10^{-6}\ \text{F} = 1.12\ \mu\text{F}$
 :::step Charging current.
 $I_c = 2\pi \times 50 \times 1.12 \times 10^{-6} \times 6600 = 2.33\ \text{A}$
 :::answer $\ans{C \approx 1.12\ \mu\text{F},\ I_c \approx 2.3\ \text{A}}$
+:::more **In easy numbers:** $C = \dfrac{0.0556\,\varepsilon_r}{\ln(R/r)}$ µF/km: $0.0556\times3.5/0.693 = 0.281$ µF/km × 4 = 1.12 ✓. Keep this form: no powers of ten.
+
+**Wrong turns**
+- Diameter and radius: the **ratio** is the same: no danger here. (In the stress formula there is!)
+- √3: here 6.6 kV is already core to sheath. If "3-phase, 6.6 kV" is given: 3.81 kV.
+
+**Reactive power:** 6.6 kV × 2.33 A = 15.4 kVAr.
+
+**Compare with an overhead line:** ln(280) instead of ln 2, and air instead of $\varepsilon_r = 3.5$: 0.0099 against 0.28 µF/km: 28 times.
+
+**Change one thing:** ε_r = 2.3 (XLPE): 0.74 µF, 1.5 A: one reason why XLPE took the place of paper.
+
+**With dc:** the charging current flows only at switching on; but the cable stays charged after switching off: earth it before you touch it.
 :::remember **C = 2πεl/ln(R/r), I = ωCV_ph.**
 ```
 
@@ -4312,6 +4593,20 @@ $g_{\max} = \dfrac{66}{1 \times 0.916} = 72.1\ \text{kV/cm}$
 :::step At the sheath ($R/r = 2.5$ times smaller).
 $g_{\min} = \dfrac{72.1}{2.5} = 28.8\ \text{kV/cm}$
 :::answer $\ans{g_{\max} \approx 72\ \text{kV/cm},\ g_{\min} \approx 29\ \text{kV/cm}}$
+:::more **A crowd leaving a tower through a round door:** near the door they press each other, outside there is room.
+
+**Wrong turns**
+- Diameter 2 cm put in for r: 36 kV/cm: half.
+- $\dfrac{66}{1.5} = 44$: mean stress: thickness 1.5 cm: lies between 28.8 and 72.1 ✓, but is not the answer.
+- Peak or rms? With 66 kV rms the results are rms: peak × 1.414 = 102.
+
+**With diameters:** $g_{max} = \dfrac{2V}{d\ln(D/d)}$: the same.
+
+**Bad economy:** near the sheath the material is loaded only to 40%. That is why one thinks of grading.
+
+**Is this cable of the best size?** R/r = 2.5, near to e = 2.718 ✓: with R fixed at 2.5 cm the best core has 0.92 cm: 71.8: practically the same: the minimum is flat.
+
+**Formula for ratio questions:** $\dfrac{g_{max}}{g_{min}} = \dfrac Rr$.
 :::remember **g_max = V/(r ln(R/r)) at the core; ÷ R/r at the sheath.**
 ```
 
@@ -4349,6 +4644,20 @@ $d = \dfrac{2 \times 50}{40} = 2.5\ \text{cm}$
 :::step Sheath diameter.
 $D = e \times 2.5 = 6.8\ \text{cm}$
 :::answer $\ans{d = 2.5\ \text{cm},\ D = 2.5e \approx 6.8\ \text{cm}}$
+:::more **Two bad ends:** very thin core: the field crowds. Very thick core: no room left for insulation. Where between? At $\ln(R/r) = 1$.
+
+**Wrong turns**
+- $d = V/g_{max} = 1.25$: that is the radius.
+- e taken as 2.5.
+- 50 kV as line voltage and 40 as peak: then first change both: read the question.
+
+**Derivation in one line:** with R fixed make $r\ln\dfrac Rr$ largest: $\ln\dfrac Rr - 1 = 0$ ✓.
+
+**Insulation thickness:** (6.8 − 2.5)/2 = 2.15 cm.
+
+**A practical problem:** the core for this diameter would have 490 mm² of copper: more than the current needs. So one takes aluminium, or strands round a hemp or lead centre: thick but not so much copper.
+
+**Table to remember:** $r = \dfrac{V}{g}$, $R = 2.718\,r$: and $g_{min} = \dfrac ge$: 14.7 kV/cm at the sheath.
 :::remember **R/r = e, r = V/g_max.**
 ```
 
@@ -4461,6 +4770,18 @@ $V_2 = 60 \times 1.25 \times \ln 2 = 52.0$ kV
 $13.4 + 52.0 = 65.4$ kV
 :::answer
 Grading raises the safe voltage from **55 kV** to about **65 kV**, nearly 19% more, from the same size of cable.
+:::more **A relay team:** when the first runner gets tired, a fresh one takes over at the right place.
+
+**Wrong turns**
+- ln(2.5/1) in the second layer: it begins at 1.25: ln 2 ✓.
+- ε put into V = g·r·ln: not needed once the peak stress is given for each layer.
+- 65.4 as rms: 60 was a peak: rms 46 kV.
+
+**Why does it work?** After 1.25 cm the stress in the first material has fallen to 48. The new material with smaller ε lets it jump up to 60 again: a saw-tooth instead of a falling curve. The area under the curve (= voltage) grows.
+
+**With three layers:** still more area: an infinite number of layers would give constant stress: $V = g(R - r) = 90$ kV: the upper limit. Two layers reached 65.
+
+**Why is it rare?** Few materials with different ε, equal strength and long life; the layers slide with heat. In XLPE cables one uses a single, very clean material.
 :::remember **V = Σ g·r·ln: each layer from its own inner radius.**
 ```
 
@@ -4488,6 +4809,19 @@ $V_a = 66 \times \dfrac{0.405}{0.405 + 0.766} = 22.8$ kV, $V_b = 43.2$ kV
 $22.8 / 0.405 = 56.3$ kV/cm
 :::answer
 The intersheath is held at **43.2 kV** (66 − 22.8). The peak stress falls from **72 kV/cm** (ungraded, lesson 3 example 2) to about **56 kV/cm**.
+:::more **A stair landing:** instead of one steep flight two easier ones.
+
+**Wrong turns**
+- 33/33: equal **voltages**: then the peaks are 81 and 43 kV/cm: worse than without: the inner layer is the narrow one and must get less.
+- ln(2.5) in the outer layer.
+
+**Where should the landing be?** The best place gives a still lower peak: $V = g(r\ln\frac{r_1}{r} + r_1\ln\frac{R}{r_1})$: here 1.171 g. At $r_1 = 1.6$: 0.470 + 0.714 = 1.184: 55.7: hardly better: the place is not critical.
+
+**How is it held at 43.2 kV?** By a tap on the transformer. It carries charging current: a thin tube may get hot or be damaged: therefore rarely built. In exams it lives on.
+
+**Compare:** capacitance grading: different materials, no extra supply. Intersheath: one material, extra supply. This table is a two-mark question.
+
+**Check:** outer peak: 43.2/0.766 = 56.4 ✓.
 :::remember **V_a/(r ln) = V_b/(r₁ ln), V_a + V_b = V.**
 ```
 
@@ -4506,6 +4840,19 @@ A cable has a core of radius 1 cm and two insulation layers: inner $\varepsilon_
 :::step Equal maximum stress: $\varepsilon_1 r = \varepsilon_2 r_1$.
 $5 \times 1 = 4 \times r_1$
 :::answer $\ans{r_1 = 1.25\ \text{cm}}$
+:::more **Where does $\varepsilon r$ come from?** At the border the flux density is the same: $D = \dfrac{\lambda}{2\pi r}$; stress = D/ε: so $g = \dfrac{\lambda}{2\pi\varepsilon r}$: equal peaks: εr equal ✓.
+
+**Wrong turns**
+- $4\times1 = 5r_1$: 0.8 cm: inside the core: impossible: a good warning sign.
+- The better insulator (small ε) inside: just wrong: there the stress would be highest.
+
+**If the safe stresses differ:** $\varepsilon_1g_1r = \varepsilon_2g_2r_1$: usual next form in State papers: put the product εg largest **inside**.
+
+**Three layers with ε = 5, 4, 3:** $r_1 = 1.25$, $r_2 = \dfrac53 = 1.67$ cm: always relative to the first product 5.
+
+**Voltage then?** Example 1 ✓.
+
+**With dc** the resistivity decides the stress, not ε: capacitance grading does nothing. And as ρ changes with temperature, a warm core moves the peak stress outwards to the sheath: a known oddity of HVDC cables.
 :::remember **ε₁r = ε₂r₁ (same safe stress).**
 ```
 
@@ -4610,6 +4957,20 @@ $V_{\text{ph}} = 11\,000/\sqrt3 = 6351\ \text{V}$
 :::step $I_c = \omega C_N V_{\text{ph}}$.
 $314.16 \times 1.25 \times 10^{-6} \times 6351 = 2.49\ \text{A}$
 :::answer $\ans{I_c \approx 2.5\ \text{A per phase}}$
+:::more **A star and a triangle of springs:** change the triangle into a star and simply add.
+
+**Wrong turns**
+- $C_s + C_c = 0.75$ or $C_s + C_c/3$: for **capacitors** delta to star is × 3 (their impedance ÷ 3).
+- 11 kV instead of 6.35: 4.3 A.
+- Total of the three phases: "per phase" is asked.
+
+**MVAr:** $3\times6.351\times2.49 = 47.5$ kVAr = $\omega C_NV_L^2$ ✓ (314 × 1.25 µ × 121 × 10⁶).
+
+**Where does the 3 come from?** The current of core 1 through $C_c$ to core 2 and core 3: $\omega C_c(V_{12} + V_{13}) = 3\omega C_cV_1$, since $V_2 + V_3 = -V_1$: $2V_1 - (V_2 + V_3) = 3V_1$ ✓.
+
+**With three separate screened cores (H-type, SL-type)** $C_c = 0$: each core has its own earth: the field is purely radial: better for high voltages: above 33 kV always.
+
+**In a ring main** the no-load cable current is a common reason for a leading power factor at night.
 :::remember **C_N = C_s + 3C_c. Phase voltage.**
 ```
 
@@ -4642,6 +5003,20 @@ $C_c = (1.0 - 0.6)/2 = 0.2\ \mu\text{F}$
 :::step Capacitance to neutral.
 $C_N = 0.6 + 3 \times 0.2 = 1.2\ \mu\text{F}$ (check: $1.5 \times 1.0 - 1.8/6 = 1.2$ ✓)
 :::answer $\ans{C_s = 0.6,\ C_c = 0.2,\ C_N = 1.2\ \mu\text{F}}$
+:::more **Two weighings to find two unknown weights.**
+
+**Wrong turns**
+- $C_s = 1.8$: three in parallel.
+- Second test: $C_s + C_c$: the core sees **both** neighbours: 2.
+- $C_N = C_s + C_c$.
+
+**Draw it:** test 2: core 3 against (1, 2, sheath) joined: from 3 go $C_s$, $C_c$, $C_c$: all to the same point ✓. Between 1, 2 and the sheath nothing has voltage.
+
+**The third possible test:** between two cores, third left free: $C_{12} = \dfrac{C_s + 3C_c}{2} = \dfrac{C_N}{2}$: 0.6 µF: so $C_N$ = twice this reading: only **one** measurement needed: the favourite of GATE: "capacitance between any two cores is 0.6: find the capacitance to neutral": 1.2.
+
+**The formula of the check:** $C_N = \frac32C_2 - \frac16C_1$ ✓: no need to learn it if you can draw.
+
+**Another case** (say the third core joined to the sheath): do not search for a formula: draw the six capacitors and see which ones share both ends.
 :::remember **C₁ = 3C_s, C₂ = C_s + 2C_c.**
 ```
 
@@ -4814,6 +5189,20 @@ $= 1.452 \times 10^{9}$
 :::step Multiply with $\tan\delta$.
 $6.28 \times 10^{-5} \times 1.452 \times 10^{9} \times 0.003 = 274\ \text{W}$
 :::answer $\ans{P \approx 274\ \text{W/km per cable}}$
+:::more **A sponge pressed a hundred times a second** gets warm.
+
+**Wrong turns**
+- V = 66 kV: 822 W: just three times: this is the loss of **all three** cables: with line voltage the formula gives the total. Read which is asked.
+- tan δ in %: 0.3% = 0.003 ✓.
+- cos δ.
+
+**What is δ?** The missing piece to 90°: current leads by 89.83°. The power factor of the insulation is sin δ ≈ tan δ = 0.003.
+
+**Equivalent resistor:** $R = \dfrac{V^2}{P} = 5.3$ MΩ per km in parallel.
+
+**Grows with V²:** at 400 kV: 37 times: 10 kW per km: day and night: then the material decides: paper-oil 0.003, XLPE 0.0005.
+
+**Danger of runaway:** tan δ rises with heat, heat rises with tan δ. Therefore the loss angle is measured regularly (Schering bridge): a growing value announces the end of the insulation.
 :::remember **P = V²ωC tan δ per phase.**
 ```
 
@@ -4860,6 +5249,22 @@ $I = \sqrt{\dfrac{60}{6 \times 10^{-5} \times 1.2}} = \sqrt{833\,000} = 913$ A
 $I = \sqrt{\dfrac{60}{6 \times 10^{-5} \times 1.8}} = \sqrt{556\,000} = 745$ A
 :::answer
 About **913 A** alone and **745 A** when grouped: the same cable loses nearly a fifth of its rating just from sitting next to its neighbours.
+:::more **A blanket over a warm body:** the more neighbours in the bed, the less heat gets out.
+
+**Wrong turns**
+- $I = \dfrac{60}{R\,S}$ without the root.
+- 90 °C as the temperature room: 1118 A: the ground is already at 30.
+- Rating ∝ 1/S: 609: root: $\sqrt{1.2/1.8} = 0.816$ ✓.
+
+**"Ohm''s law of heat":** temperature difference = heat × thermal resistance: 50 W per metre × 1.2 = 60 ✓ ($913^2\times6\times10^{-5} = 50$).
+
+**Summer or winter?** Soil 20 °C: $\sqrt{70/60}$: +8%.
+
+**Dry soil** may have twice the thermal resistance: near the cable the ground dries out: therefore special sand round it.
+
+**Old and new:** paper: limit 65 to 70 °C, XLPE 90 °C: $\sqrt{60/40} = 1.22$: 22% more current from the same copper: the main reason for XLPE.
+
+**Three-core or three single cores?** Heat of three in one: the factor n = 3 stands in front of the outer resistances.
 :::remember **I = √(Δθ/(R·S)).** Wire Ω law: heat instead of current.
 ```
 
@@ -4879,6 +5284,19 @@ $100/12 = 8.33\ \text{V at } 20\ \text{A}$
 :::step Drop is proportional to current.
 $8.33 \times 10/20$
 :::answer $\ans{\approx 4.2\ \text{V}}$
+:::more **A recipe for 4 people, needed for 6:** scale each quantity by itself.
+
+**Wrong turns**
+- 100/12 × 20/10: 16.7: the current turned round.
+- 1 V taken per 20 A for any length.
+
+**Per ampere and metre:** 1/(12 × 20) = 4.17 mV: × 100 m × 10 A = 4.17 V ✓: this is how cable tables are written: "4.2 mV/A/m".
+
+**Is it allowed?** Limit for house wiring in India: 3% for lighting (6.9 V of 230 V), 5% for motors: 4.2 V = 1.8% ✓.
+
+**Which wire is it?** 4.17 mV per A and m (go and return): 2.08 mΩ per metre each: copper: $\dfrac{0.0172}{0.00208} = 8.3$ mm²: near to 10 mm² when warm.
+
+**If the drop is too large:** next thicker size, or three-phase: with the same wire the drop at the same power is only a sixth.
 :::remember **mV per ampere and metre: just scale.**
 ```
 
@@ -5092,6 +5510,18 @@ $100000 \div (1.732 \times 11000) = 5.25$ A
 :::step Loss goes as current squared, so the ratio is $(144.3 / 5.25)^2 = (11000/400)^2$
 $27.5^2 \approx 756$
 :::answer $\ans{144\ \text{A against}\ 5.25\ \text{A; the loss at 400 V is about 756 times larger}}$
+:::more **One big lorry against 27 small carts:** each cart wears the road.
+
+**Wrong turns**
+- 27.5 times: the current ratio, not squared.
+- $P/V$ without √3: 250 A: single-phase. The ratio of losses is still right.
+- "Resistance is $V^2/P$, so the loss grows with V".
+
+**What is the loss really?** With 1 km of 50 mm² aluminium (0.6 Ω per phase): at 400 V: $3\times144.3^2\times0.6 = 37.5$ kW: more than a third of the power; the drop would be 150 V of 400: impossible. At 11 kV: 50 W.
+
+**So how long may a 400 V line be?** About 300 to 500 m. Therefore a small transformer stands at every corner: high-voltage distribution (HVDS): the shorter the 400 V part, the less loss and theft.
+
+**Where are India''s losses?** About 4% in transmission, 11 to 15% in distribution (AT&C): the low-voltage end is the weak one: just what this example shows.
 :::remember **Loss ∝ 1/V². So bring 11 kV close to the houses.**
 ```
 
@@ -5164,6 +5594,22 @@ $12 + 5 = 17$ kWh
 :::step $\fx{\eta = \text{out} / (\text{out} + \text{losses})}$
 $1100 \div (1100 + 24 + 17) = 1100 \div 1141$
 :::answer $\ans{\eta_{\text{all-day}} \approx 96.4\ \%}$
+:::more **A shop with rent and wages:** the rent (iron) runs day and night, the wages (copper) only for working hours.
+
+**Wrong turns**
+- Core loss only for 16 hours.
+- Copper loss at half load: ½ instead of ¼: 22 kWh: 96.0%.
+- Mean of the efficiencies at each load.
+
+**Ordinary efficiency at full load:** 100/103 = 97.1%; at half load 50/51.5 = 97.1%: the same: because the best point lies between: $x = \sqrt{1/2} = 0.71$.
+
+**All-day is always lower** than the ordinary one: hours without load give only loss.
+
+**Design:** a distribution transformer is lightly loaded most of the time: so small **iron** loss: best efficiency at about 50 to 60% load. A power transformer in a station runs near full load: best at 80 to 100%.
+
+**With power factor 0.8:** output × 0.8, losses the same (load in kVA): $\dfrac{880}{921} = 95.5\%$: usual next question.
+
+**In money:** 41 kWh a day: about 1 lakh rupees a year for each such transformer.
 :::remember **Copper: x² × hours.**
 ```
 
@@ -5315,6 +5761,22 @@ $30 \times 0.1 = 3$ V
 :::step $\fx{\text{drop} = \sum IR}$
 $8 + 3 = 11$ V
 :::answer $\ans{11\ \text{V}}$
+:::more **A postman with letters for two houses:** on the first stretch he carries both bundles.
+
+**Wrong turns**
+- 50 × 0.1 + 30 × 0.1 = 8 V: each section with its own load only.
+- 80 × 0.2 = 16 V.
+- Loop resistance doubled again: "loop" already means go and return.
+
+**Second way, by moments:** each load × its whole distance: $50\times0.1 + 30\times0.2 = 11$ ✓. For many loads this is quicker: "ampere-metres": 5000 + 6000 = 11 000 A·m × 0.001 Ω/m.
+
+**Loss:** $80^2\times0.1 + 30^2\times0.1 = 730$ W.
+
+**Supply end at 230 V:** far end 219 V: −4.8%: allowed ±6%.
+
+**Fed from both ends** it gets better: next examples.
+
+**With ac:** add the drops as $I(R\cos\phi + X\sin\phi)$ for each section: the same walk.
 :::remember **Σ (current in the piece × its R).**
 ```
 
@@ -5370,6 +5832,19 @@ $200 \times 0.25 \div 2 = 25$ V
 :::step Both ends: a quarter of that
 $25 \div 4 = 6.25$ V
 :::answer $\ans{(a)\ 25\ \text{V},\ (b)\ 6.25\ \text{V}}$
+:::more **Watering a long bed with a hose full of holes:** at the beginning much water flows, at the end nothing.
+
+**Why IR/2?** The mean current is half. Written out: $\int_0^l i(l - x)r\,dx = \dfrac{irl^2}{2} = \dfrac{IR}{2}$ ✓.
+
+**Why an eighth from both ends?** The middle gets no current. Each half: half the load, half the way: ¼ of 25 V ✓ = $\dfrac{IR}{8}$.
+
+**Wrong turns**
+- 50 V: IR.
+- 12.5 V for both ends: only one of the two halves seen.
+
+**At a point x from the feeding end:** $ir\left(lx - \dfrac{x^2}{2}\right)$: at the middle (250 m) already 18.75 V: three quarters of the whole drop: the first part of the way is the expensive one: so thicker wire there (tapering).
+
+**Loss:** one end: $\dfrac{I^2R}{3} = 3333$ W; both ends: $\dfrac{I^2R}{12} = 833$ W: again a quarter: these fractions ⅓ and 1/12 are asked too.
 :::remember **One end IR/2, both ends IR/8.**
 ```
 
@@ -5399,6 +5874,22 @@ $224.67 - 13.33 \times 0.1 = 223.33$ V
 :::step Check from the B side: section DB carries 46.67 A from B
 $228 - 46.67 \times 0.1 = 223.33$ V, the same
 :::answer $\ans{I_A = 53.33\ \text{A},\ I_B = 46.67\ \text{A, lowest voltage 223.33 V at D}}$
+:::more **Two villages feed a road from both sides:** the traffic meets somewhere: there is the lowest point.
+
+**Wrong turns**
+- 50 A each.
+- Lowest voltage in the middle of the line: it is always **at a load**.
+- $I_A - 100$ taken as positive: it is −46.67: the current flows the other way ✓.
+
+**Split the thinking:** (1) both ends at 230 V: $I_A = \dfrac{40\times0.2 + 60\times0.1}{0.3} = 46.67$ A (moments about B). (2) The 2 V drive an extra current of 2/0.3 = 6.67 A from A to B. Sum 53.33 ✓: superposition: a fast way.
+
+**What if $V_B = 223$ V?** Extra 23.3 A: $I_A = 70$, $I_B = 30$.
+
+**The circulating current** loads the wires without use: keep both ends equal.
+
+**Where do the streams meet?** Go along until the section current changes its sign: CD +13.3, DB −46.7: at D ✓.
+
+**This is a load flow in small.**
 :::remember **Lowest voltage: where the two streams meet.**
 ```
 
@@ -5430,6 +5921,19 @@ $360 + 320 = 680$ W
 :::step Open AB: AC carries 100 A, CB carries 60 A
 $2000 + 360 = 2360$ W
 :::answer $\ans{\text{AB 65 A, BC 5 A, AC 35 A; opening BC (least current) costs only 10 W extra}}$
+:::more **A round trip through the hills:** whoever comes home has climbed as much as he went down.
+
+**Shorter:** cut the ring at A: a line A - B - C - A'' fed at both ends with equal voltage: moments about A'': $x = \dfrac{60\times0.3 + 40\times0.2}{0.4} = 65$ ✓: one line.
+
+**Wrong turns**
+- Loads taken as resistances.
+- Opening the branch with the largest resistance: here AC: then AB carries 100, BC 40: 1000 + 160 = 1160 W.
+
+**Why is the closed ring always best?** Current shares itself so that the loss is least: nature''s rule (for resistances). Any opened branch means more loss: 680, 1160, 2360 ✓.
+
+**Why open it then?** Short-circuit currents and protection: a radial line needs only simple relays. So rings are **built** closed and **run** open; after a fault one closes the gap: supply returns in minutes.
+
+**Voltages:** B: −6.5 V, C: −7 V: the lowest point is C ✓.
 :::remember **Open the ring where least current flows.**
 ```
 
@@ -5475,6 +5979,19 @@ $a = 200$ mm²
 :::step Check: both costs are equal there
 $40 \times 200 = 8000$ ₹ and $1.6 \times 10^6 \div 200 = 8000$ ₹
 :::answer $\ans{a = 200\ \text{mm}^2,\ \text{each yearly cost}\ ₹\ 8000}$
+:::more **A pair of shoes:** cheap ones wear out soon, very good ones cost too much: somewhere is the best.
+
+**Why equal?** $y = Pa + \dfrac Qa$: slope: $P - \dfrac{Q}{a^2} = 0$: $Pa = \dfrac Qa$ ✓. True for every sum of this form: also for the economic lot size in a store.
+
+**Wrong turns**
+- $a = \dfrac QP = 40\,000$: root forgotten.
+- Fixed yearly costs (poles) added: they do not depend on a: leave them out.
+
+**How flat is the best point?** a = 150: 6000 + 10 667 = 16 667: only 4% more than 16 000. a = 300: 12 000 + 5333 = 17 333: 8% more. So take the next size in the catalogue without fear.
+
+**Economic current density:** I/a: independent of the voltage and length: with dearer energy thicker wires pay.
+
+**Limits of Kelvin''s law:** says nothing about voltage drop, heating, strength and corona: these may ask for a larger size. State exams like this sentence.
 :::remember **Kelvin: a = √(Q/P).**
 ```
 
@@ -5667,6 +6184,22 @@ $\sqrt{5.6\times10^{-8} \div 3.948\times10^{-4}} = \sqrt{1.418\times10^{-4}}$
 :::step Work it out
 $0.0119$ m
 :::answer $\ans{\delta \approx 12\ \text{mm}}$ (copper, with its lower resistivity, gives about 9.3 mm)
+:::more **A crowd that runs along the walls:** the middle of the hall is empty.
+
+**Why?** The middle of the wire is surrounded by more flux: larger back voltage there: so the current goes to the skin.
+
+**Wrong turns**
+- $\omega = 50$.
+- √2 or the 2 forgotten: 8.4 mm.
+- "Skin depth = all current within it": 63% within one δ.
+
+**Scaling:** $\delta \propto \dfrac{1}{\sqrt f}$: at 5 kHz: 1.2 mm; at 1 MHz 0.08 mm.
+
+**For our lines:** strands of a 15 mm radius conductor: ac resistance a few per cent higher than dc: table value. A solid bar of 40 mm radius would waste its middle: so large bus bars are tubes.
+
+**In ACSR:** the steel core has a high µ and carries nearly nothing: no loss, since the current stays outside anyway.
+
+**Shielding:** a sheet thicker than some δ keeps fields out: aluminium of 12 mm at 50 Hz: expensive; steel with µr = 1000 needs only about 1 mm.
 :::remember **δ = √(2ρ/ωμ): about 9 mm in copper, 12 mm in aluminium.**
 ```
 
@@ -5751,6 +6284,24 @@ $4\times10^{-7} \times 5.955 = 2.38\times10^{-6}$ H/m
 :::step Multiply by the length
 $2.38\times10^{-6} \times 10^4 = 0.0238$ H
 :::answer $\ans{23.8\ \text{mH}}$
+:::more **Where does 0.7788 come from?** $e^{-1/4}$: the flux **inside** the wire gives $\dfrac{\mu_0}{8\pi}$: written as a smaller radius.
+
+**Wrong turns**
+- 1 cm as the radius: diameter given!
+- $2\times10^{-7}$: that is for one wire: 11.9 mH.
+- 1.5 m and 0.389 cm not in the same unit.
+
+**The other way to write it:** $4\times10^{-7}\left(\ln\dfrac Dr + \dfrac14\right) = 4\times10^{-7}(5.704 + 0.25)$ ✓.
+
+**Reactance:** 7.48 Ω for 10 km.
+
+**What if D is doubled?** + ln 2 = 0.693: +12%: slow. Therefore the distance is chosen by insulation, not by inductance.
+
+**Hollow tube with a thin wall:** no inner flux: r itself.
+
+**Stranded:** GMR from the table instead of r′: 7 strands: 0.726 × outer radius.
+
+**For telephone wires** beside the line one uses the same ln with the distances: mutual inductance: a GATE favourite.
 :::remember **Loop: 4·10⁻⁷ ln(D/r′), r′ = 0.7788r.**
 ```
 
@@ -5804,6 +6355,20 @@ $2\times10^{-7} \times 5.893 \times 1000 = 1.18\times10^{-3}$ H
 :::step $X = \omega L$
 $314.16 \times 1.18\times10^{-3} = 0.37$ Ω
 :::answer $\ans{L = 1.18\ \text{mH/km},\ X = 0.37\ \Omega\text{/km per phase}}$, the typical figures for an overhead line
+:::more **Three friends who change places on a long walk,** so that each has walked beside each for the same time.
+
+**Wrong turns**
+- Arithmetic mean: 3 m: L = 1.19: nearly the same: but the options may differ in the third digit.
+- $4\times10^{-7}$.
+- r instead of r′: 1.13 mH/km: 4% less.
+
+**Quick estimate:** every overhead line has 0.35 to 0.45 Ω/km (single conductor), 0.3 (bundle). If your result is 3.7 or 0.037, search for a unit mistake.
+
+**Flat arrangement** D, D, 2D: $D_{eq} = 1.26D$: the most common in GATE.
+
+**Why transposition?** Without it the middle phase has less inductance: unequal drops: unbalanced voltages, negative sequence in motors, noise in telephone lines. In India it is done at switching stations, about every 100 km.
+
+**Double circuit:** each phase then has two conductors: use GMR and GMD of the group: next topic.
 :::remember **D_eq = ³√(D₁D₂D₃), L = 2·10⁻⁷ ln(D_eq/r′).**
 ```
 
@@ -5983,6 +6548,20 @@ $(8.81)^{1/4}\,r$
 :::step Work it out
 $1.723r$
 :::answer $\ans{D_s = 1.723r}$
+:::more **Average distance in a family,** where one also counts "the distance to oneself": r′.
+
+**Wrong turns**
+- Diagonal as 4r: this is the way along the sides.
+- Wrong root: there are 16 distances, so the 16th root; since all rows are equal: the 4th root of one row ✓.
+- r instead of r′ for itself: $\sqrt[4]{11.31} = 1.834r$: this is the value for **capacitance**.
+
+**Compare with a solid wire of the same area:** radius 2r: r′ = 1.558r: the group has 1.723r: a loose group acts like a thicker wire: this is the reason for bundles.
+
+**Bundle of four** at distance s: $\sqrt[4]{r''\cdot s\cdot s\cdot\sqrt2s} = 1.09\sqrt[4]{r''s^3}$ ✓: the formula in your sheet is just this example.
+
+**For 2:** $\sqrt{r''s}$, for 3: $\sqrt[3]{r''s^2}$.
+
+**Seven strands:** the centre and the outer ones have different rows: multiply all: 2.177r: a longer GATE question, same idea.
 :::remember **Itself r′, others the distances; root of the product.**
 ```
 
@@ -6027,6 +6606,20 @@ single $\sqrt{1.43\times10^{-3} \div 8.05\times10^{-9}} = 422$ Ω; bundle 307 Ω
 :::step $\text{SIL} = V^2 / Z_c$
 single $400^2 \div 422 = 379$ MW; bundle $400^2 \div 307 = 521$ MW
 :::answer $\ans{\text{L falls 27 \%, C rises 36 \%, SIL rises from about 380 MW to 520 MW}}$
+:::more **One wire split in two gives three gains:** less voltage drop, more transmissible power, less corona.
+
+**Wrong turns**
+- r′ for C or r for L.
+- $\sqrt{0.7788\times0.4}$: cm and m mixed.
+- SIL with phase voltage: a third.
+
+**Why does $Z_c$ fall so much?** L falls and C rises: L/C falls by 47%: root: 27%. And $\dfrac{1}{\sqrt{LC}}$ stays: the wave still runs at nearly the speed of light: check: $1.04\times10^{-3}\times10.99\times10^{-9}$: root: $3.38\times10^{-6}$ s/km: 296 000 km/s ✓. This is a very good test for all line constants: L·C ≈ $\dfrac{1}{c^2}$.
+
+**Quad bundle:** about 0.8 mH/km: SIL about 650 MW.
+
+**Costs:** spacers every 60 m, more wind load; the two wires attract each other: at a short circuit they clash.
+
+**Reactive power** of the line grows too: more reactors needed at light load.
 :::remember **L: √(r′d). C: √(rd).**
 ```
 
@@ -6087,6 +6680,27 @@ $55.6\times10^{-12} \div 5.643 = 9.86\times10^{-12}$ F/m
 :::step Per km
 $9.86\times10^{-9}$ F
 :::answer $\ans{C_n \approx 0.0099\ \mu\text{F/km}}$
+:::more **Why not r′?** Inside a metal there is no electric field: no charge inside. For L there is current inside and with it flux. This single difference is asked every second year.
+
+**Wrong turns**
+- $\ln362.5$: 9.43 nF.
+- Line to line value: half: 4.9 nF; to neutral: twice the value between two wires.
+
+**Test with L from before:** $1.18\times10^{-3}\times9.86\times10^{-9} = 1.16\times10^{-11}$: root $3.41\times10^{-6}$: 293 000 km/s ✓.
+
+**Susceptance:** $314\times9.86\times10^{-9} = 3.1$ µS/km.
+
+**Effect of the earth:** image conductors: C rises by some per cent: usually neglected.
+
+**Typical values to keep in mind**
+
+| | overhead line | cable |
+|---|---|---|
+| X | 0.4 Ω/km | 0.1 Ω/km |
+| C | 0.009 to 0.012 µF/km | 0.2 to 0.4 µF/km |
+| Z_c | 300 to 400 Ω | 30 to 60 Ω |
+
+**For estimates:** 1 km of 400 kV line gives about 0.55 MVAr.
 :::remember **C_n = 2πε₀/ln(D_eq/r). Not r′.**
 ```
 
@@ -6127,6 +6741,22 @@ $76200 \times 314.16 \times 10^{-6}$
 :::step Work it out
 $23.9$ A
 :::answer $\ans{\approx 24\ \text{A per phase}}$
+:::more **A long narrow lake along the road:** it wants to be filled at every half wave.
+
+**Wrong turns**
+- 132 kV: 41.5 A.
+- C in µF/km not multiplied by 100.
+- Divided by ωC.
+
+**Reactive power:** $\sqrt3\times132\times0.0239 = 5.5$ MVAr = $\omega CV_L^2$ ✓.
+
+**What does this current do?** It leads by 90° and flows through the line''s own X: at no load the far end stands **higher**: Ferranti: with X = 40 Ω: half of the current on the average: $\frac12\times23.9\times40 = 478$ V: +0.6% of 76.2 kV. At 400 km: 16 times: 10%.
+
+**Rough rule:** rise in % ≈ $\left(\dfrac{l\text{ in km}}{100}\right)^2\times0.6$.
+
+**How strong is it at 400 kV?** About 0.7 A/km: 300 km: 210 A: 145 MVAr: therefore shunt reactors.
+
+**Compare with cable:** the same 24 A are reached after 3 km of 132 kV cable.
 :::remember **I_c = ωCV_ph.**
 ```
 

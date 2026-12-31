@@ -55,6 +55,17 @@ $B = 5 + 1 = 6$ branches
 :::answer
 $\ans{N = 4}$ nodes, all 4 of them junctions, and $\ans{B = 6}$ branches.
 Sense check: sum of degrees $= 3\times4 = 12 = 2\times6$ ✓. If the drawing had a plain corner in a wire (only two elements meeting), it would be a node but **not** a junction. That is the usual trap in "count the junctions" questions.
+:::more **Handshakes:** six handshakes use twelve hands. Each branch has two ends, so the degrees add up to 2B.
+
+**Wrong turns**
+- 5 branches: the voltage source forgotten. Some questions say "source with its series resistor is one branch": then count accordingly and say so.
+- More nodes: corners counted.
+
+**Two languages:** a **simple** node joins two elements, a **junction** (principal node) three or more. Nodal analysis needs only the junctions: at a simple node the same current just goes on.
+
+**Change one thing:** put a resistor in series with the source: a new simple node: N = 5, B = 7; junctions still 4. Meshes: 7 − 5 + 1 = 3, as before ✓. So such additions do not make the circuit harder.
+
+**In a graph** only the skeleton counts: resistor, coil or source: each is a line. An ideal voltage source is sometimes shorted and a current source opened before drawing the graph: then the numbers become smaller. Read the definition in the question.
 :::remember **Check: the degrees add up to twice the branches.**
 ```
 
@@ -150,6 +161,20 @@ $B = 12$
 :::answer
 $\ans{B = 12}$ branches.
 Check: twigs $= N - 1 = 7$, links $= 5$, total $7 + 5 = 12$ ✓. The usual wrong answer, 13, comes from $B = L + N$, forgetting the "−1".
+:::more **Roads between villages:** 8 villages need 7 roads to be connected. Each further road closes a round trip: 5 round trips: 12 roads.
+
+**Wrong turns**
+- 13: −1 forgotten.
+- 11: −2.
+- 40: multiplied.
+
+**Test the formula on something small:** a triangle: N = 3, B = 3: L = 1 ✓. If you ever doubt the +1 or −1, draw a triangle.
+
+**Turned round:** how many nodes has a graph with 12 branches and 5 loops? $N = B - L + 1 = 8$ ✓.
+
+**If the network is in two separate pieces** (joined only by a transformer's magnetic field): L = B − N + 2: one more for each piece.
+
+**Where you meet it:** in GATE as a one-mark number question; in programs that count unknowns; in chemistry the same formula counts rings in a molecule. It is Euler's formula for flat drawings: N − B + windows = 1.
 :::remember **L = B − N + 1.**
 ```
 
@@ -166,6 +191,17 @@ $B - N + 1 = 6 - 4 + 1 = 3$
 :::answer
 3 twigs and $\ans{3}$ links; 3 independent KCL equations and 3 independent KVL equations.
 Here both counts happen to be 3. Do not mix up the two formulas: with $B = 7$ the links would be 4 while the twigs stay 3.
+:::more **The skeleton and the extra bones:** three twigs hold all four nodes together; the three links could be cut without any node falling off.
+
+**Wrong turns**
+- Twigs 4, as there are 4 nodes.
+- Links = number of windows of a drawing with crossings: only right for flat drawings.
+
+**Why KCL goes with twigs:** cutting **one** twig (with the links that cross) separates the graph into two parts: one cut-set, one KCL. **Why KVL goes with links:** adding one link to the tree closes exactly one loop: one tie-set, one KVL.
+
+**So the least number of unknowns:** either 3 twig voltages (all other voltages follow) or 3 link currents (all other currents follow).
+
+**Change one thing:** the source is an ideal voltage source: one twig voltage is known: only 2 node equations are left. That is the reason for the counting rule at the end of this chapter.
 :::remember **Twigs N − 1, links B − N + 1.**
 ```
 
@@ -266,6 +302,17 @@ $N - 1 = 3$, so $Q$ is $3\times7$
 :::answer
 $A$: $\ans{3\times7}$; tie-set: $\ans{4\times7}$; cut-set: $\ans{3\times7}$.
 Check: $3 + 4 = 7$ = number of branches, as it must be (twigs + links = branches).
+:::more **Reading the names:** incidence = "which branch touches which node"; tie-set = "which branch lies in which loop"; cut-set = "which branch crosses which cut".
+
+**Wrong turns**
+- 4 × 7 for A: that is the **complete** incidence matrix; the reduced one has one row less, because the rows add up to zero.
+- Tie-set and cut-set exchanged.
+
+**Rank:** A: 3, tie-set: 4, cut-set: 3: all full. Complete incidence matrix: also only 3 = N − 1: a favourite one-mark question.
+
+**What stands inside?** Only +1, −1, 0. In A each column has at most two entries: +1 where the branch leaves, −1 where it arrives.
+
+**What can one do with it?** $A\,i = 0$ is KCL; $B\,v = 0$ is KVL; and $A\,B^T = 0$ (with the same order of branches): asked in GATE as an orthogonality statement. The node matrix is $Y = A\,Y_b\,A^T$: exactly how load-flow programs build the Y-bus.
 :::remember **A and cut-set: N − 1 rows. Tie-set: links.**
 ```
 
@@ -301,6 +348,18 @@ $2$, so the off-diagonal entry is $-2$
 $3\times3 - (-2)\times(-2) = 9 - 4 = 5$
 :::answer
 $\ans{5}$ trees, by both methods ✓.
+:::more **Three villages, two of them with two roads between them:** keep just two roads so that all are connected. Five ways.
+
+**List:** ac, ad, bc, bd, cd ✓ (ab is the bad one).
+
+**Wrong turns**
+- 6: the loop pair not taken out.
+- 3: as for a simple triangle: the doubled side counted once.
+- Off-diagonal −1 instead of −2: 9 − 1 = 8.
+
+**A second counting way:** trees of the triangle, each with its number of choices: side 1-2 (2 ways) with c, with d: 4; c with d: 1: together 5 ✓. This works whenever only some sides are doubled.
+
+**Why does the determinant count trees?** With all branches of 1 S the node matrix is $AA^T$. Its determinant is the sum over all trees of the product of their conductances: with 1 S each tree gives 1. So with real conductances the same sum is the Δ in Cramer's rule: here $G_aG_c + G_aG_d + G_bG_c + G_bG_d + G_cG_d$.
 :::remember **Number of trees = det(AAᵀ).**
 ```
 
@@ -320,6 +379,23 @@ $3\times8 - 4 - 4$
 $24 - 8 = 16$
 :::answer
 $\ans{16}$ trees. The two trees drawn in this lesson, the "star" round node 2 and the "path" $1 - 0 - 2 - 3$, are two of these 16.
+:::more **Four villages, each joined to each:** $4^2$: 16 ways to keep only three roads.
+
+**Sorted:** 4 stars (one node joined to all others) and 12 paths (4 × 3 × 2 × 1 ÷ 2): 16 ✓. A nice way to remember that nothing is missing.
+
+**Wrong turns**
+- $\binom63 = 20$: all choices of 3 branches: 4 of them are triangles that leave one node out: 20 − 4 = 16 ✓: a third way!
+- $N^N$ or $2^N$ = 16: the second is right by chance.
+
+**Table**
+
+| complete graph | branches | trees |
+|---|---|---|
+| 3 nodes | 3 | 3 |
+| 4 nodes | 6 | 16 |
+| 5 nodes | 10 | 125 |
+
+**When the graph is not complete:** the formula is not allowed: use $\det(AA^T)$ or count choices minus loops. One branch taken from the 4-node graph: 8 trees (by symmetry each branch lies in half of the 16: $16\times\frac36 = 8$ use it).
 :::remember **Complete graph: N^(N−2). Four nodes: 16.**
 ```
 

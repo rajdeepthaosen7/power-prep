@@ -42,6 +42,20 @@ $3$ meshes
 :::answer
 **2 nodes**, 4 branches, 3 meshes. The eight corners do not matter: a corner is not a node.
 Sense check: all four elements have the same two ends, so they are all in parallel. That is only possible if there are just two nodes ✓.
+:::more **Like bus stops on one road:** a long road with eight bends is still one road. Only when you must pass through an element do you reach a new point.
+
+**Wrong turns**
+- 8 nodes: every corner counted.
+- 4 nodes: each element's two ends counted once more.
+- 4 meshes: the outer edge counted as a window too. It is a loop, not a mesh.
+
+**Check with the formula:** meshes = b − n + 1 = 4 − 2 + 1 = 3 ✓. If your count does not fit, look again.
+
+**How many loops are there in all?** Any two of the four elements make a loop: 6. Only 3 of them are independent.
+
+**Change one thing:** put a small resistor into the top wire between R1 and R2. The top wire is now two nodes: n = 3, b = 5, meshes still 3 ✓.
+
+**Practical habit:** before any circuit question write one letter on each node, the same letter everywhere along a wire. Half of all "tricky" drawings turn into plain series and parallel after this.
 :::remember **Corners are not nodes.**
 ```
 
@@ -93,6 +107,18 @@ $i_4 = -2 - 3 = \ans{-5\text{ A}}$
 :::answer
 $i_4 = -5$ A. The real current in branch 4 is **5 A into** the node.
 Sense check with real directions: really in: 2 A (branch 1) + 5 A (branch 4) = 7 A. Really out: 3 A (branch 2) + 4 A (branch 3) = 7 A ✓.
+:::more **A bank account:** "deposit −4" is just a withdrawal of 4. The form (the arrow) stays, the sign does the work.
+
+**Wrong turns**
+- Turning the arrow of $i_3$ outwards **and** keeping the minus: $2 = 3 - 4 + i_4$, so +3 A. Turn the arrow or keep the minus, never half of each.
+- Ignoring the minus: also +3 A. This is the usual wrong option.
+- Answer "5 A out": the minus of the result forgotten.
+
+**Second way: all arrows out.** Out: $-2 + 3 - (-4) + i_4 = 0$, so $5 + i_4 = 0$ ✓. Write "sum leaving = 0" always in the same way and you never think about directions.
+
+**Change one thing:** $i_3 = +4$ A in: $i_4 = 6 - 3 = 3$ A out.
+
+**Where you meet it:** in node equations you never know the true directions at the start. You assume, calculate, and let the signs tell you. A minus in the answer is information, not a mistake.
 :::remember **Arrows stay, numbers carry the sign.**
 ```
 
@@ -125,6 +151,19 @@ $i_3 = \ans{-2\text{ A}}$
 :::answer
 $i_3 = -2$ A from left to right, that is, **2 A from right to left**.
 Sense check: whatever goes into network 2 must come back out of it, so the three wires must add to zero ✓.
+:::more **A fenced garden with three gates:** if nobody stays inside, those who enter must leave. What happens in the garden is of no interest.
+
+**Wrong turns**
+- 2 A from left to right: 3 − 1 = 2 taken as the answer. It must be **brought back**, so −2.
+- "One cannot say without knowing the networks": KCL holds for a whole region, not only for a point.
+
+**Two special cases that GATE likes**
+- Only **one** wire joins two networks: its current is zero, always. A single ground wire is the usual picture.
+- Only **two** wires: equal and opposite. This is a port.
+
+**In daily life:** the earth-leakage breaker (RCCB) uses exactly this. Phase and neutral pass through one ring. If their sum is not zero, some current goes back another way, perhaps through a person, and it trips at 30 mA.
+
+**In three-phase:** three wires without a neutral: $i_a + i_b + i_c = 0$ at every moment, balanced or not.
 :::remember **What goes in must come out.**
 ```
 
@@ -150,6 +189,18 @@ $V_C - V_D = \ans{-5\text{ V}}$
 :::answer
 $V_C - V_D = -5$ V. Nothing else inside either network (its sources and resistors) mattered.
 Sense check: net current across the cut: 3 A out at the top; at the bottom 5 A in through the 1 Ω and 2 A out through the source, net 3 A in ✓.
+:::more **Two bridges over a river:** 3 people a minute go east over the north bridge. So 3 a minute must come back west over the south bridge. On the south bridge a conveyor belt carries 2 east, so 5 must walk west.
+
+**Wrong turns**
+- $V_C - V_D = +5$: current from D to C means **D** is higher.
+- 1 V or −1 V: $3 - 2$ instead of $3 + 2$: the source works against the needed direction, so the resistor must carry more.
+- −6 V: "both paths have the same voltage": A, C are different points.
+
+**Formula version:** current from C to D: $\dfrac{V_C - V_D}{1} + 2 = -3$, so $V_C - V_D = -5$ ✓ in one line.
+
+**Change one thing:** without the 2 A source: −3 V. With the source turned round: $x - 2 = -3$: −1 V.
+
+**The lesson:** as soon as two networks hang on two wires or paths, cut there. The unknown insides cannot disturb you.
 :::remember **Cut the picture between the halves and use KCL.**
 ```
 
@@ -210,6 +261,19 @@ $48$ W
 :::answer
 The third drop is **8 V**. Power check: 48 W supplied = 48 W used ✓.
 The power check is the energy form of KVL: multiply "24 = 10 + 6 + 8" by the common current 2 A and you get "48 = 20 + 12 + 16".
+:::more **A walk in the hills:** up 24 m, down 10, down 6: how far down is it still to the start? 8 m.
+
+**Wrong turns**
+- 24 + 16 = 40 V: the drops added to the rise.
+- Dividing 24 V by three: the drops are equal only for equal resistors.
+
+**More from the same numbers:** the resistors are 5, 3 and 4 Ω, together 12 Ω, and 24/12 = 2 A ✓. So one circuit gives three independent checks: KVL, Ohm's law, power.
+
+**Change one thing:** add a 6 V battery that opposes: rises 24, drops 10 + 6 + V₃ + 6: V₃ = 2 V. This battery takes 12 W: it is being charged.
+
+**Which check is best in an exam?** The power balance: it uses every number of the circuit once. If given power = used power, nearly every sign and value is right.
+
+**General name:** Tellegen's theorem: the sum of $v\,i$ over all branches is zero, for any circuit.
 :::remember **KVL times the current = power balance.**
 ```
 
@@ -232,6 +296,19 @@ $12 - (-3)$
 $12 + 3 = \ans{15\text{ V}}$
 :::answer
 $V_{ac} = 15$ V: a is 15 V higher than c. Like heights: 12 m above sea level is 15 m above a point 3 m below sea level ✓.
+:::more **Stairs in a house:** third floor and cellar: from +12 to −3 you climb 15 steps, not 9.
+
+**Wrong turns**
+- 9 V: 12 − 3: the minus of −3 lost.
+- −15 V: this is $V_{ca}$, the order turned round.
+
+**Read the letters as an order:** $V_{ac}$ = red lead on a, black lead on c. Swap the leads and the meter shows −15 V.
+
+**Chains:** $V_{ac} = V_{ab} + V_{bc}$: the middle letter falls out like in a chain. With b at 5 V: 7 + 8 = 15 ✓. This is KVL written with letters.
+
+**Change one thing:** move the ground: put it on c. Then $V_c = 0$, $V_a = 15$ V. All node voltages change by 3 V, but every **difference** stays. So you may put the ground where it is most convenient: usually at the bottom wire or at the − end of a source.
+
+**In electronics:** a supply of ±15 V has 30 V between its two ends for just this reason.
 :::remember **V_ac = V_a − V_c.**
 ```
 
@@ -250,6 +327,18 @@ $+1\times2 = +2$ V
 $5 + 2 = \ans{7\text{ V}}$
 :::answer
 $V_A - V_B = 7$ V. Sense check: current flows from A to B through the resistor, so A must be the higher point ✓.
+:::more **Rule for walking:** a source: look only at its signs, not at the current. A resistor: look only at the current, not at any signs of sources.
+
+**Wrong turns**
+- 3 V: the resistor taken as a drop (+5 − 2). You walk **against** the current, so you climb.
+- −7 V: that is $V_B - V_A$.
+- Judging the source by the current direction: a battery keeps its + end whether it gives or takes current.
+
+**Short formula:** $V_A = V_B + 5 + 2\times1$: start with the known end and add each step until you arrive.
+
+**Change one thing:** current 1 A from B to A instead: 5 − 2 = 3 V. With 2.5 A in this direction: 0 V: A and B at the same height although a battery stands between them.
+
+**Which one is it in life?** The current enters the battery at its + end, so the 5 V battery is being **charged**: terminal voltage 7 V = E + Ir. In the other case it delivers: E − Ir = 3 V. The two battery formulas are nothing but this walk.
 :::remember **Against the current: +IR. With it: −IR.**
 ```
 
@@ -289,6 +378,18 @@ $6 - 4 + 1 = \ans{3}$
 $12 = 2\times6$ ✓
 :::answer
 3 KCL and 3 KVL equations. The total, 12, matches the 12 unknowns (6 currents and 6 voltages).
+:::more **Why n − 1 and not n?** Write KCL at all four nodes and add them: every current appears once as out and once as in, so the sum is 0 = 0. The fourth equation says nothing new.
+
+**Wrong turns**
+- 4 KCL equations.
+- KVL = number of loops in the drawing (there may be 7): only the independent ones count.
+- KVL = b − n = 2: the +1 forgotten.
+
+**Draw one:** a triangle with a point in its middle, joined to all corners: 4 nodes, 6 branches, 3 windows ✓. It is the bridge circuit.
+
+**In a flat drawing** the independent loops are just the windows. So for exams: count windows.
+
+**What do the methods save?** Not 12 equations but 3: nodal analysis solves the KCL ones, mesh analysis the KVL ones. If there were 5 nodes and 6 branches: nodal 4, mesh 2: then mesh is quicker. This count is the first step of the next chapter.
 :::remember **KCL n − 1, KVL b − n + 1.**
 ```
 
@@ -327,6 +428,18 @@ $V_o = 6\times(-4) = \ans{-24\text{ V}}$
 :::answer
 $i = -4$ A: the current is really **4 A anticlockwise**. A negative answer is not an error; it just means the current flows against the chosen arrow.
 Check with KVL as rises = drops: rises $12 + 2V_o = 12 - 48 = -36$; drops $4i + 4 + 6i = -16 + 4 - 24 = -36$ ✓.
+:::more **A microphone in front of its own loudspeaker:** the dependent source hears $V_o$ and helps the current that makes $V_o$. Here it helps so strongly (12i against 10i of drops) that the total resistance becomes $10 - 12 = -2$ Ω: so the current runs backwards.
+
+**In one line:** net independent push 12 − 4 = 8 V, resistance −2 Ω: $i = -4$ A ✓.
+
+**Wrong turns**
+- Dependent source set to zero or left out: $i = 0.8$ A.
+- $V_o = -6i$: look at the +: the current enters there, so +6i.
+- Dependent source as a drop: $8 - 22i = 0$: 0.36 A.
+
+**Power check:** 12 V source: −48 W given, so it takes 48 W. Dependent source: $-48\times(-4) = 192$ W given. The 4 V source: current leaves its + end now: gives 16 W. Resistors: $16\times10 = 160$ W. $192 + 16 = 208 = 160 + 48$ ✓.
+
+**What to learn:** a dependent source can deliver power: a transistor does it from its battery.
 :::remember **Dependent source: replace the controller first.** A minus: it runs the other way.
 ```
 

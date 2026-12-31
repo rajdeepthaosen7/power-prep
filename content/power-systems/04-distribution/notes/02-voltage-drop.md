@@ -27,6 +27,22 @@ $30 \times 0.1 = 3$ V
 :::step $\fx{\text{drop} = \sum IR}$
 $8 + 3 = 11$ V
 :::answer $\ans{11\ \text{V}}$
+:::more **A postman with letters for two houses:** on the first stretch he carries both bundles.
+
+**Wrong turns**
+- 50 × 0.1 + 30 × 0.1 = 8 V: each section with its own load only.
+- 80 × 0.2 = 16 V.
+- Loop resistance doubled again: "loop" already means go and return.
+
+**Second way, by moments:** each load × its whole distance: $50\times0.1 + 30\times0.2 = 11$ ✓. For many loads this is quicker: "ampere-metres": 5000 + 6000 = 11 000 A·m × 0.001 Ω/m.
+
+**Loss:** $80^2\times0.1 + 30^2\times0.1 = 730$ W.
+
+**Supply end at 230 V:** far end 219 V: −4.8%: allowed ±6%.
+
+**Fed from both ends** it gets better: next examples.
+
+**With ac:** add the drops as $I(R\cos\phi + X\sin\phi)$ for each section: the same walk.
 :::remember **Σ (current in the piece × its R).**
 ```
 
@@ -82,6 +98,19 @@ $200 \times 0.25 \div 2 = 25$ V
 :::step Both ends: a quarter of that
 $25 \div 4 = 6.25$ V
 :::answer $\ans{(a)\ 25\ \text{V},\ (b)\ 6.25\ \text{V}}$
+:::more **Watering a long bed with a hose full of holes:** at the beginning much water flows, at the end nothing.
+
+**Why IR/2?** The mean current is half. Written out: $\int_0^l i(l - x)r\,dx = \dfrac{irl^2}{2} = \dfrac{IR}{2}$ ✓.
+
+**Why an eighth from both ends?** The middle gets no current. Each half: half the load, half the way: ¼ of 25 V ✓ = $\dfrac{IR}{8}$.
+
+**Wrong turns**
+- 50 V: IR.
+- 12.5 V for both ends: only one of the two halves seen.
+
+**At a point x from the feeding end:** $ir\left(lx - \dfrac{x^2}{2}\right)$: at the middle (250 m) already 18.75 V: three quarters of the whole drop: the first part of the way is the expensive one: so thicker wire there (tapering).
+
+**Loss:** one end: $\dfrac{I^2R}{3} = 3333$ W; both ends: $\dfrac{I^2R}{12} = 833$ W: again a quarter: these fractions ⅓ and 1/12 are asked too.
 :::remember **One end IR/2, both ends IR/8.**
 ```
 
@@ -111,6 +140,22 @@ $224.67 - 13.33 \times 0.1 = 223.33$ V
 :::step Check from the B side: section DB carries 46.67 A from B
 $228 - 46.67 \times 0.1 = 223.33$ V, the same
 :::answer $\ans{I_A = 53.33\ \text{A},\ I_B = 46.67\ \text{A, lowest voltage 223.33 V at D}}$
+:::more **Two villages feed a road from both sides:** the traffic meets somewhere: there is the lowest point.
+
+**Wrong turns**
+- 50 A each.
+- Lowest voltage in the middle of the line: it is always **at a load**.
+- $I_A - 100$ taken as positive: it is −46.67: the current flows the other way ✓.
+
+**Split the thinking:** (1) both ends at 230 V: $I_A = \dfrac{40\times0.2 + 60\times0.1}{0.3} = 46.67$ A (moments about B). (2) The 2 V drive an extra current of 2/0.3 = 6.67 A from A to B. Sum 53.33 ✓: superposition: a fast way.
+
+**What if $V_B = 223$ V?** Extra 23.3 A: $I_A = 70$, $I_B = 30$.
+
+**The circulating current** loads the wires without use: keep both ends equal.
+
+**Where do the streams meet?** Go along until the section current changes its sign: CD +13.3, DB −46.7: at D ✓.
+
+**This is a load flow in small.**
 :::remember **Lowest voltage: where the two streams meet.**
 ```
 
@@ -142,6 +187,19 @@ $360 + 320 = 680$ W
 :::step Open AB: AC carries 100 A, CB carries 60 A
 $2000 + 360 = 2360$ W
 :::answer $\ans{\text{AB 65 A, BC 5 A, AC 35 A; opening BC (least current) costs only 10 W extra}}$
+:::more **A round trip through the hills:** whoever comes home has climbed as much as he went down.
+
+**Shorter:** cut the ring at A: a line A - B - C - A' fed at both ends with equal voltage: moments about A': $x = \dfrac{60\times0.3 + 40\times0.2}{0.4} = 65$ ✓: one line.
+
+**Wrong turns**
+- Loads taken as resistances.
+- Opening the branch with the largest resistance: here AC: then AB carries 100, BC 40: 1000 + 160 = 1160 W.
+
+**Why is the closed ring always best?** Current shares itself so that the loss is least: nature's rule (for resistances). Any opened branch means more loss: 680, 1160, 2360 ✓.
+
+**Why open it then?** Short-circuit currents and protection: a radial line needs only simple relays. So rings are **built** closed and **run** open; after a fault one closes the gap: supply returns in minutes.
+
+**Voltages:** B: −6.5 V, C: −7 V: the lowest point is C ✓.
 :::remember **Open the ring where least current flows.**
 ```
 
@@ -187,6 +245,19 @@ $a = 200$ mm²
 :::step Check: both costs are equal there
 $40 \times 200 = 8000$ ₹ and $1.6 \times 10^6 \div 200 = 8000$ ₹
 :::answer $\ans{a = 200\ \text{mm}^2,\ \text{each yearly cost}\ ₹\ 8000}$
+:::more **A pair of shoes:** cheap ones wear out soon, very good ones cost too much: somewhere is the best.
+
+**Why equal?** $y = Pa + \dfrac Qa$: slope: $P - \dfrac{Q}{a^2} = 0$: $Pa = \dfrac Qa$ ✓. True for every sum of this form: also for the economic lot size in a store.
+
+**Wrong turns**
+- $a = \dfrac QP = 40\,000$: root forgotten.
+- Fixed yearly costs (poles) added: they do not depend on a: leave them out.
+
+**How flat is the best point?** a = 150: 6000 + 10 667 = 16 667: only 4% more than 16 000. a = 300: 12 000 + 5333 = 17 333: 8% more. So take the next size in the catalogue without fear.
+
+**Economic current density:** I/a: independent of the voltage and length: with dearer energy thicker wires pay.
+
+**Limits of Kelvin's law:** says nothing about voltage drop, heating, strength and corona: these may ask for a larger size. State exams like this sentence.
 :::remember **Kelvin: a = √(Q/P).**
 ```
 

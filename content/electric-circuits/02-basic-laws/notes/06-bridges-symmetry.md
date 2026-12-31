@@ -46,6 +46,19 @@ $4S = 48$
 $S = \ans{12\ \Omega}$
 :::answer
 12 Ω. Ratio check: $P/Q = 4/8 = 0.5$ and $R/S = 6/12 = 0.5$ ✓.
+:::more **Two ladders side by side:** if the rungs stand at the same height, a plank between them is level and nothing rolls.
+
+**Wrong turns**
+- S = 3 Ω: from $\dfrac{PR}{Q}$: pair the **opposite** arms: P with S, Q with R.
+- Thinking that the battery voltage or the galvanometer resistance matters: neither appears.
+
+**With heights:** at 12 V: C is at $12\times\dfrac{8}{12} = 8$ V, D at $12\times\dfrac{12}{18} = 8$ V ✓.
+
+**Change one thing:** S = 6 Ω: D at 6 V: C is higher: current from C to D. So the direction tells whether S is too small or too large: this is how the measuring person turns the knob.
+
+**Exchange battery and galvanometer:** the balance stays: PS = QR is symmetric: a known exam sentence.
+
+**With ac arms:** the same with impedances: then two conditions (size and angle): Maxwell, Hay, Schering.
 :::remember **P/Q = R/S.**
 ```
 
@@ -62,6 +75,21 @@ $47\times\dfrac{1000}{100}$
 $47\times10 = \ans{470\ \Omega}$
 :::answer
 470 Ω. This is how a Wheatstone bridge measures resistance: the ratio arms $P/Q$ multiply the known $S$.
+:::more **A balance with unequal arms:** on the long side a small weight holds a big one: 10 : 1.
+
+**Wrong turns**
+- 4.7 Ω: ratio turned round.
+- Reading "47 Ω, so R = 47".
+
+**Why is this better than an ohmmeter?** At balance the instrument shows **zero**: it need not be exact, only sensitive. Battery voltage and ageing play no role. The accuracy is that of the three known resistors.
+
+**Accuracy:** each with ±0.1%: R within ±0.3% (limiting errors add in products).
+
+**Range:** about 1 Ω to 100 kΩ. Below 1 Ω the wires and contacts disturb: Kelvin's double bridge. Above 1 MΩ: leakage: megger or loss-of-charge method. This table is asked nearly every year in State exams.
+
+**Highest sensitivity** when all four arms are of similar size.
+
+**In use today:** strain gauges and Pt-100 sensors: a small change of R gives a small voltage in the middle.
 :::remember **Unknown = known × ratio.**
 ```
 
@@ -91,6 +119,17 @@ $20\ \Omega$
 $\ans{10\ \Omega}$
 :::answer
 10 Ω. Check by shorting the middle: $(10 \parallel 10) + (10 \parallel 10) = 5 + 5 = 10$ Ω ✓.
+:::more **Five twins:** the middle one has nothing to do.
+
+**Wrong turns**
+- 50 Ω or 2 Ω: all in series or parallel.
+- 8 Ω or 12 Ω: middle one counted in somehow.
+
+**The result is R itself:** remember: bridge of five equal: R. With the middle changed to 1 Ω or 1 MΩ: still R.
+
+**Between other corners it is different:** between C and D (the ends of the middle one): 10 ∥ 20 ∥ 20 = 5 Ω. Between A and C: 10 ∥ (rest): the rest: from A by D (10) to the pair D-C 10 and D-B-C 20: 10 + 6.67 = 16.67: 10 ∥ 16.67 = 6.25 Ω. So always ask first: which two terminals?
+
+**Total check by Foster:** the sum of "resistance across each resistor ÷ its R" over all five = nodes − 1 = 3: 4 × 0.625 + 0.5 = 3 ✓: a beautiful check.
 :::remember **Balanced: cut or short the middle, same answer.**
 ```
 
@@ -109,6 +148,19 @@ $0$ V
 $\ans{0\text{ mA}}$
 :::answer
 0 mA. The 2 kΩ value and the 6 V supply are both distractors.
+:::more **Two equal seesaws:** the plank between them stays level.
+
+**Wrong turns**
+- 6 V/2 kΩ = 3 mA.
+- Star-delta with 2 kΩ: gives the same zero after five minutes of work.
+
+**The other currents:** each path 2 kΩ: 3 mA; source 6 mA; the bridge seen from the source: 1 kΩ.
+
+**Change one thing:** one arm becomes 2 kΩ (C-B): open voltage: C at 4 V, D at 3 V: 1 V; Thevenin resistance (1 ∥ 2) + (1 ∥ 1) = 1.167 kΩ; current $\dfrac{1}{1.167 + 2} = 0.316$ mA. This is the general way for a bridge out of balance: Thevenin at the middle branch.
+
+**How to notice it in a drawing that does not look like a bridge?** Name the nodes; look for a branch whose ends are each joined to both source terminals. Then compare the two ratios.
+
+GATE likes to draw the bridge as a square, a triangle or a cube corner.
 :::remember **First test the balance; the rest may be a trap.**
 ```
 
@@ -129,6 +181,19 @@ $\ans{3.6\ \Omega}$
 $1.2 + 2.4 = 3.6\ \Omega$ ✓
 :::answer
 3.6 Ω either way; the 5 Ω does not enter.
+:::more **Two staircases of different step height:** 2 : 4 and 3 : 6: after a third of the way both stand at the same level.
+
+**Wrong turns**
+- "Arms not equal, so not balanced": then five minutes of star-delta for nothing.
+- Adjacent products: 2 × 3 and 4 × 6.
+
+**Which check is quicker?** The ratio on each path: 2/4 = 3/6. Say: "upper to lower".
+
+**Voltages with 18 V:** path currents 3 A and 2 A; C and D both at 12 V ✓.
+
+**Why does opening and shorting give the same?** If two points have the same voltage, a wire between them carries nothing. With or without: no difference. This is true for **every** network, not only for bridges: it is the key for cubes and grids.
+
+**Change one thing:** S = 5 instead of 6: open: 6 ∥ 8 = 3.43; shorted: 1.2 + 2.22 = 3.42: nearly the same: near balance the middle resistor hardly matters: an estimate is enough.
 :::remember **The ratio counts, not equal values.**
 ```
 
@@ -151,6 +216,18 @@ $V_B = 5.71$ V
 $V_{AB} = 6.67 - 5.71 \approx \ans{0.95\text{ V}}$
 :::answer
 About 0.95 V. Without a calculator: $\tfrac23 - \tfrac47 = \tfrac{14 - 12}{21} = \tfrac{2}{21}$, and $10\times\tfrac{2}{21} \approx 0.95$.
+:::more **Two lifts in two towers:** each stops at its own height; ask for the difference.
+
+**Wrong turns**
+- Upper resistors taken: 3.33 − 4.29 = −0.95: right size, wrong sign: from the + end one measures **downwards**.
+- One divider with all four resistors.
+- 20 and 40 compared directly.
+
+**With something between A and B:** Thevenin: 0.95 V behind $(10 \parallel 20) + (30 \parallel 40) = 6.67 + 17.14 = 23.8$ Ω. A galvanometer of 76.2 Ω would carry 9.5 mA. This is the usual next question.
+
+**When is $V_{AB} = 0$?** 10/20 = 30/x: x = 60 Ω.
+
+**Without a calculator:** the fraction 2/21 is about 0.095: ten times: 0.95 ✓. In ESE and State exams such fractions are the normal case: practise: 1/7 = 0.143, 1/9 = 0.111, 1/11 = 0.091, 1/21 = 0.048.
 :::remember **V_AB = V_A − V_B, both from the − end.**
 ```
 
@@ -193,6 +270,18 @@ $0$ V
 $\ans{0}$
 :::answer
 $i = 0$. Both right corners are at 2.5 V, so the 2 Ω has nothing to drive a current, and connecting it changes nothing.
+:::more **A hidden bridge:** draw it anew: 5 V on top, 0 V below, in between two paths of 1 Ω + 1 Ω, and the 2 Ω as the plank. Balanced ✓.
+
+**Wrong turns**
+- Seeing a joint where the diagonals cross: no dot, no joint.
+- Mesh equations with crossing wires: such a drawing has no clean windows; redraw first.
+- 5/2 = 2.5 A.
+
+**How to redraw:** write down the list "which node to which node, how much": TR-TL 1, TR-BL 1, BR-BL 1, BR-TL 1, TR-BR 2. From the list the bridge is obvious. The list is a sure tool for every confusing drawing.
+
+**Current from the source:** 5/2 + 5/2 = 5 A; $R_{in} = 1$ Ω.
+
+**Change one thing:** one diagonal 2 Ω (BR-TL): BR at 5 × 1/3 = 1.67 V, TR at 2.5 V: 0.83 V; $R_{th} = 0.5 + 0.667$; i = 0.83/3.17 = 0.26 A.
 :::remember **Take out the asked branch and compare its two ends.**
 ```
 
@@ -217,6 +306,19 @@ $R \parallel R = \ans{R/2}$
 $\ans{2\ \Omega}$
 :::answer
 $R_{AB} = R/2$, which is 2 Ω for 4 Ω resistors. C and D both sit at $V/2$, half-way between A and B.
+:::more **Four friends who all know each other:** for A and B the two others are quite equal: nothing passes between them.
+
+**Wrong turns**
+- Treating it as a square with a centre joint: then the diagonals would be four halves.
+- $R_{AC}$ (diagonal corners) different? Every corner is joined to every other: all six pairs look the same: R/2 for any pair ✓.
+
+**General rule:** complete graph with n nodes: $R_{AB} = \dfrac{2R}{n}$: n = 4: R/2 ✓; n = 3 (triangle): 2R/3 ✓. Good to know for the exam.
+
+**Without the diagonals** (plain square): adjacent: R ∥ 3R = 0.75R; opposite: R.
+
+**With one diagonal only** (A-C): between A and C: R ∥ 2R ∥ 2R = R/2; between B and D: the balanced bridge: R.
+
+**Method for symmetry:** ask "can I swap these points without changing the drawing, while A and B stay where they are?" If yes: same voltage.
 :::remember **Symmetry: equal points, no current between them.**
 ```
 
@@ -256,6 +358,27 @@ $2\ \Omega$
 $\ans{5\ \Omega}$
 :::answer
 5 Ω, which is $\tfrac56\times6$ ✓.
+:::more **Rain on a roof:** the water goes down three ways, then six, then three.
+
+**By a voltage walk:** current I enters: I/3 in the first edge, I/6 in the second, I/3 in the third: $V = IR\left(\frac13 + \frac16 + \frac13\right) = \frac56IR$ ✓: the shortest proof: one path is enough.
+
+**Wrong turns**
+- Three edges in series: 18 Ω: one path only.
+- 12 resistors in parallel: 0.5 Ω.
+
+**The three questions about the cube**
+
+| between | R |
+|---|---|
+| ends of one edge | 7/12 R = 0.583 R |
+| across one face | 3/4 R |
+| across the body | 5/6 R |
+
+The farther, the larger ✓. For 6 Ω: 3.5, 4.5 and 5 Ω.
+
+**Check with Foster:** 12 edges × 7/12 = 7 = nodes − 1 ✓.
+
+**With capacitors:** the body diagonal gives $\frac65C$: turned round.
 :::remember **Cube, far corners: R(⅓ + ⅙ + ⅓) = ⅚R.**
 ```
 

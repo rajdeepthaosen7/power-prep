@@ -6496,6 +6496,20 @@ $3$ meshes
 :::answer
 **2 nodes**, 4 branches, 3 meshes. The eight corners do not matter: a corner is not a node.
 Sense check: all four elements have the same two ends, so they are all in parallel. That is only possible if there are just two nodes ✓.
+:::more **Like bus stops on one road:** a long road with eight bends is still one road. Only when you must pass through an element do you reach a new point.
+
+**Wrong turns**
+- 8 nodes: every corner counted.
+- 4 nodes: each element''s two ends counted once more.
+- 4 meshes: the outer edge counted as a window too. It is a loop, not a mesh.
+
+**Check with the formula:** meshes = b − n + 1 = 4 − 2 + 1 = 3 ✓. If your count does not fit, look again.
+
+**How many loops are there in all?** Any two of the four elements make a loop: 6. Only 3 of them are independent.
+
+**Change one thing:** put a small resistor into the top wire between R1 and R2. The top wire is now two nodes: n = 3, b = 5, meshes still 3 ✓.
+
+**Practical habit:** before any circuit question write one letter on each node, the same letter everywhere along a wire. Half of all "tricky" drawings turn into plain series and parallel after this.
 :::remember **Corners are not nodes.**
 ```
 
@@ -6547,6 +6561,18 @@ $i_4 = -2 - 3 = \ans{-5\text{ A}}$
 :::answer
 $i_4 = -5$ A. The real current in branch 4 is **5 A into** the node.
 Sense check with real directions: really in: 2 A (branch 1) + 5 A (branch 4) = 7 A. Really out: 3 A (branch 2) + 4 A (branch 3) = 7 A ✓.
+:::more **A bank account:** "deposit −4" is just a withdrawal of 4. The form (the arrow) stays, the sign does the work.
+
+**Wrong turns**
+- Turning the arrow of $i_3$ outwards **and** keeping the minus: $2 = 3 - 4 + i_4$, so +3 A. Turn the arrow or keep the minus, never half of each.
+- Ignoring the minus: also +3 A. This is the usual wrong option.
+- Answer "5 A out": the minus of the result forgotten.
+
+**Second way: all arrows out.** Out: $-2 + 3 - (-4) + i_4 = 0$, so $5 + i_4 = 0$ ✓. Write "sum leaving = 0" always in the same way and you never think about directions.
+
+**Change one thing:** $i_3 = +4$ A in: $i_4 = 6 - 3 = 3$ A out.
+
+**Where you meet it:** in node equations you never know the true directions at the start. You assume, calculate, and let the signs tell you. A minus in the answer is information, not a mistake.
 :::remember **Arrows stay, numbers carry the sign.**
 ```
 
@@ -6579,6 +6605,19 @@ $i_3 = \ans{-2\text{ A}}$
 :::answer
 $i_3 = -2$ A from left to right, that is, **2 A from right to left**.
 Sense check: whatever goes into network 2 must come back out of it, so the three wires must add to zero ✓.
+:::more **A fenced garden with three gates:** if nobody stays inside, those who enter must leave. What happens in the garden is of no interest.
+
+**Wrong turns**
+- 2 A from left to right: 3 − 1 = 2 taken as the answer. It must be **brought back**, so −2.
+- "One cannot say without knowing the networks": KCL holds for a whole region, not only for a point.
+
+**Two special cases that GATE likes**
+- Only **one** wire joins two networks: its current is zero, always. A single ground wire is the usual picture.
+- Only **two** wires: equal and opposite. This is a port.
+
+**In daily life:** the earth-leakage breaker (RCCB) uses exactly this. Phase and neutral pass through one ring. If their sum is not zero, some current goes back another way, perhaps through a person, and it trips at 30 mA.
+
+**In three-phase:** three wires without a neutral: $i_a + i_b + i_c = 0$ at every moment, balanced or not.
 :::remember **What goes in must come out.**
 ```
 
@@ -6604,6 +6643,18 @@ $V_C - V_D = \ans{-5\text{ V}}$
 :::answer
 $V_C - V_D = -5$ V. Nothing else inside either network (its sources and resistors) mattered.
 Sense check: net current across the cut: 3 A out at the top; at the bottom 5 A in through the 1 Ω and 2 A out through the source, net 3 A in ✓.
+:::more **Two bridges over a river:** 3 people a minute go east over the north bridge. So 3 a minute must come back west over the south bridge. On the south bridge a conveyor belt carries 2 east, so 5 must walk west.
+
+**Wrong turns**
+- $V_C - V_D = +5$: current from D to C means **D** is higher.
+- 1 V or −1 V: $3 - 2$ instead of $3 + 2$: the source works against the needed direction, so the resistor must carry more.
+- −6 V: "both paths have the same voltage": A, C are different points.
+
+**Formula version:** current from C to D: $\dfrac{V_C - V_D}{1} + 2 = -3$, so $V_C - V_D = -5$ ✓ in one line.
+
+**Change one thing:** without the 2 A source: −3 V. With the source turned round: $x - 2 = -3$: −1 V.
+
+**The lesson:** as soon as two networks hang on two wires or paths, cut there. The unknown insides cannot disturb you.
 :::remember **Cut the picture between the halves and use KCL.**
 ```
 
@@ -6664,6 +6715,19 @@ $48$ W
 :::answer
 The third drop is **8 V**. Power check: 48 W supplied = 48 W used ✓.
 The power check is the energy form of KVL: multiply "24 = 10 + 6 + 8" by the common current 2 A and you get "48 = 20 + 12 + 16".
+:::more **A walk in the hills:** up 24 m, down 10, down 6: how far down is it still to the start? 8 m.
+
+**Wrong turns**
+- 24 + 16 = 40 V: the drops added to the rise.
+- Dividing 24 V by three: the drops are equal only for equal resistors.
+
+**More from the same numbers:** the resistors are 5, 3 and 4 Ω, together 12 Ω, and 24/12 = 2 A ✓. So one circuit gives three independent checks: KVL, Ohm''s law, power.
+
+**Change one thing:** add a 6 V battery that opposes: rises 24, drops 10 + 6 + V₃ + 6: V₃ = 2 V. This battery takes 12 W: it is being charged.
+
+**Which check is best in an exam?** The power balance: it uses every number of the circuit once. If given power = used power, nearly every sign and value is right.
+
+**General name:** Tellegen''s theorem: the sum of $v\,i$ over all branches is zero, for any circuit.
 :::remember **KVL times the current = power balance.**
 ```
 
@@ -6686,6 +6750,19 @@ $12 - (-3)$
 $12 + 3 = \ans{15\text{ V}}$
 :::answer
 $V_{ac} = 15$ V: a is 15 V higher than c. Like heights: 12 m above sea level is 15 m above a point 3 m below sea level ✓.
+:::more **Stairs in a house:** third floor and cellar: from +12 to −3 you climb 15 steps, not 9.
+
+**Wrong turns**
+- 9 V: 12 − 3: the minus of −3 lost.
+- −15 V: this is $V_{ca}$, the order turned round.
+
+**Read the letters as an order:** $V_{ac}$ = red lead on a, black lead on c. Swap the leads and the meter shows −15 V.
+
+**Chains:** $V_{ac} = V_{ab} + V_{bc}$: the middle letter falls out like in a chain. With b at 5 V: 7 + 8 = 15 ✓. This is KVL written with letters.
+
+**Change one thing:** move the ground: put it on c. Then $V_c = 0$, $V_a = 15$ V. All node voltages change by 3 V, but every **difference** stays. So you may put the ground where it is most convenient: usually at the bottom wire or at the − end of a source.
+
+**In electronics:** a supply of ±15 V has 30 V between its two ends for just this reason.
 :::remember **V_ac = V_a − V_c.**
 ```
 
@@ -6704,6 +6781,18 @@ $+1\times2 = +2$ V
 $5 + 2 = \ans{7\text{ V}}$
 :::answer
 $V_A - V_B = 7$ V. Sense check: current flows from A to B through the resistor, so A must be the higher point ✓.
+:::more **Rule for walking:** a source: look only at its signs, not at the current. A resistor: look only at the current, not at any signs of sources.
+
+**Wrong turns**
+- 3 V: the resistor taken as a drop (+5 − 2). You walk **against** the current, so you climb.
+- −7 V: that is $V_B - V_A$.
+- Judging the source by the current direction: a battery keeps its + end whether it gives or takes current.
+
+**Short formula:** $V_A = V_B + 5 + 2\times1$: start with the known end and add each step until you arrive.
+
+**Change one thing:** current 1 A from B to A instead: 5 − 2 = 3 V. With 2.5 A in this direction: 0 V: A and B at the same height although a battery stands between them.
+
+**Which one is it in life?** The current enters the battery at its + end, so the 5 V battery is being **charged**: terminal voltage 7 V = E + Ir. In the other case it delivers: E − Ir = 3 V. The two battery formulas are nothing but this walk.
 :::remember **Against the current: +IR. With it: −IR.**
 ```
 
@@ -6743,6 +6832,18 @@ $6 - 4 + 1 = \ans{3}$
 $12 = 2\times6$ ✓
 :::answer
 3 KCL and 3 KVL equations. The total, 12, matches the 12 unknowns (6 currents and 6 voltages).
+:::more **Why n − 1 and not n?** Write KCL at all four nodes and add them: every current appears once as out and once as in, so the sum is 0 = 0. The fourth equation says nothing new.
+
+**Wrong turns**
+- 4 KCL equations.
+- KVL = number of loops in the drawing (there may be 7): only the independent ones count.
+- KVL = b − n = 2: the +1 forgotten.
+
+**Draw one:** a triangle with a point in its middle, joined to all corners: 4 nodes, 6 branches, 3 windows ✓. It is the bridge circuit.
+
+**In a flat drawing** the independent loops are just the windows. So for exams: count windows.
+
+**What do the methods save?** Not 12 equations but 3: nodal analysis solves the KCL ones, mesh analysis the KVL ones. If there were 5 nodes and 6 branches: nodal 4, mesh 2: then mesh is quicker. This count is the first step of the next chapter.
 :::remember **KCL n − 1, KVL b − n + 1.**
 ```
 
@@ -6781,6 +6882,18 @@ $V_o = 6\times(-4) = \ans{-24\text{ V}}$
 :::answer
 $i = -4$ A: the current is really **4 A anticlockwise**. A negative answer is not an error; it just means the current flows against the chosen arrow.
 Check with KVL as rises = drops: rises $12 + 2V_o = 12 - 48 = -36$; drops $4i + 4 + 6i = -16 + 4 - 24 = -36$ ✓.
+:::more **A microphone in front of its own loudspeaker:** the dependent source hears $V_o$ and helps the current that makes $V_o$. Here it helps so strongly (12i against 10i of drops) that the total resistance becomes $10 - 12 = -2$ Ω: so the current runs backwards.
+
+**In one line:** net independent push 12 − 4 = 8 V, resistance −2 Ω: $i = -4$ A ✓.
+
+**Wrong turns**
+- Dependent source set to zero or left out: $i = 0.8$ A.
+- $V_o = -6i$: look at the +: the current enters there, so +6i.
+- Dependent source as a drop: $8 - 22i = 0$: 0.36 A.
+
+**Power check:** 12 V source: −48 W given, so it takes 48 W. Dependent source: $-48\times(-4) = 192$ W given. The 4 V source: current leaves its + end now: gives 16 W. Resistors: $16\times10 = 160$ W. $192 + 16 = 208 = 160 + 48$ ✓.
+
+**What to learn:** a dependent source can deliver power: a transistor does it from its battery.
 :::remember **Dependent source: replace the controller first.** A minus: it runs the other way.
 ```
 
@@ -6958,6 +7071,19 @@ $20$ V ✓
 $8$ W, $12$ W, $20$ W
 :::answer
 $R_{eq} = 10$ Ω, $I = 2$ A, voltages 4, 6, 10 V, powers 8, 12, 20 W. The 5 Ω takes the biggest voltage and the biggest power, as "power in proportion to $R$" says.
+:::more **One narrow road with three speed breakers:** every car passes all three. The highest one costs the most time.
+
+**Wrong turns**
+- Different currents: 20/2, 20/3, 20/5: each resistor was given the full 20 V. That is parallel.
+- Power: $V^2/R$ with 20 V.
+
+**Shortest way:** shares 2 : 3 : 5 of 10 parts: 20 V gives 4, 6, 10 at once. The current is not even needed.
+
+**Total power:** 20 × 2 = 40 = 8 + 12 + 20 ✓.
+
+**Change one thing:** in parallel across 20 V: currents 10, 6.67 and 4 A, powers 200, 133 and 80 W: now the **smallest** resistor is the hottest. A classic question: a 60 W and a 100 W bulb: in parallel the 100 W is brighter, in series the 60 W, because it has the larger resistance.
+
+**Why are houses wired in parallel?** Each device gets the full 230 V and can be switched alone.
 :::remember **Series: V and P both go with R.**
 ```
 
@@ -7018,6 +7144,18 @@ $\tfrac66 = 1$ S
 $\ans{1\ \Omega}$
 :::answer
 $R_{eq} = 1$ Ω, which is smaller than the smallest (2 Ω) ✓.
+:::more **Three doors in a hall:** each extra door lets more people out per minute, even a small one. So one more path can only lower the resistance.
+
+**Wrong turns**
+- $\dfrac{2\cdot3\cdot6}{2 + 3 + 6} = 3.27$: product over sum works for **two** only.
+- 11 Ω: series.
+- Answer 1 S written as ohms by luck: do not forget the last step 1/G. With 2 S it would be 0.5 Ω.
+
+**In two steps:** 3 ∥ 6 = 2, then 2 ∥ 2 = 1 ✓. Look for friendly pairs: 3 and 6 → 2; 4 and 12 → 3; 10 and 15 → 6; 20 and 30 → 12.
+
+**Estimate:** with n equal resistors R/n. Here the smallest is 2; the others together are also 2: so 1.
+
+**Current shares:** 3 : 2 : 1 for 2, 3 and 6 Ω: just the tops of the fractions. With 12 A: 6, 4 and 2 A. So the step with the common denominator already gave the current divider.
 :::remember **Parallel: less than the smallest.**
 ```
 
@@ -7036,6 +7174,20 @@ $6/5 = 1.2$
 $300\times1.2 = \ans{360\ \Omega}$
 :::answer
 360 Ω. A common factor comes out of a parallel combination just as it does out of a series one, because every resistance in the network is scaled by the same number.
+:::more **Counting in packets of 300:** two packets and three packets in parallel make 1.2 packets.
+
+**Wrong turns**
+- 1500 Ω: added.
+- 1.2 Ω: forgotten to multiply back.
+- $300^2\times1.2$: product over sum scales with 300, not with its square, because one 300 cancels.
+
+**Estimate first:** less than 600; equal ones (600 ∥ 600) would give 300, and the other is larger: so between 300 and 600 ✓.
+
+**Handy forms with ratio n:** $R \parallel nR = \dfrac{n}{n + 1}R$: ratio 1.5: 0.6 × 600 = 360 ✓. For n = 2: ⅔; n = 3: ¾; n = 9: 0.9.
+
+**For large ratios:** 600 ∥ 60 000 = 594: the large one hardly matters: within 1%. This is used in transistor circuits all the time: "neglect what is 100 times larger in parallel, and 100 times smaller in series."
+
+**The same trick** works for whole networks: take 300 out of every resistor, solve with small numbers, multiply at the end.
 :::remember **Take out the common factor.**
 ```
 
@@ -7052,6 +7204,18 @@ $R_1R_2 = 18$
 $3 + 6 = 9$ ✓
 :::answer
 $\ans{3\ \Omega}$ and $\ans{6\ \Omega}$. Check: $3 \parallel 6 = 18/9 = 2$ Ω ✓.
+:::more **A riddle from school:** sum 9, product 18. The two numbers solve $x^2 - 9x + 18 = 0$: $x = \dfrac{9 \pm \sqrt{81 - 72}}{2} = \dfrac{9\pm3}{2}$: 6 and 3 ✓. Use this when the numbers are not friendly.
+
+**Wrong turns**
+- 9 × 2 taken as the sum.
+- (2, 9): product 18, but sum 11.
+- (4, 5): sum 9, but parallel 2.22.
+
+**Is there always a solution?** Only if series ≥ 4 × parallel: 9 ≥ 8 ✓. Two equal resistors give exactly 4 times. A question with series 7 and parallel 2 would be impossible.
+
+**A practical use:** you have two resistors in a sealed box with three leads and measure ends in series and in parallel: now you know both without opening.
+
+**The same riddle returns:** two capacitors (series and parallel exchanged), the poles of a second-order circuit (sum and product known), eigenvalues of a 2 × 2 matrix from trace and determinant.
 :::remember **Sum 9, product 18: 3 and 6.**
 ```
 
@@ -7068,6 +7232,19 @@ $18\times\dfrac13$
 $\ans{6\text{ W}}$
 :::answer
 6 W. Second way: $V^2 = 18\times2 = 36$, so $V = 6$ V, and $P_6 = 36/6 = 6$ W ✓.
+:::more **Two taps on one water tank:** the pressure is the same; the wider tap gives more. So less resistance, more power.
+
+**Wrong turns**
+- 54 W: 18 × 3: that is the rule for **series**.
+- 2 W: ratio squared: $V^2$ is common, so only one R counts.
+
+**Which formula?** Look for what is shared: same V → use $V^2/R$. Same I → use $I^2R$. With this one question you never mix the two rules.
+
+**Everything else:** V = 6 V; currents 3 A and 1 A; total 4 A; total power 24 W = 6 × 4 ✓; $R_{eq} = 1.5$ Ω: $36/1.5 = 24$ ✓.
+
+**Change one thing:** the same two in series with 18 W in the 2 Ω: $I = 3$ A, the 6 Ω gets 54 W and the source must give 24 V.
+
+**At home:** the lamp marked with more watts has the lower resistance: 100 W at 230 V: 529 Ω; 1000 W iron: 53 Ω.
 :::remember **Parallel: P ∝ 1/R.**
 ```
 
@@ -7100,6 +7277,17 @@ M = B
 $\ans{4\ \Omega}$
 :::answer
 $R_{AB} = 4$ Ω. Same result by the rule $R \parallel 0 = 0$: $6 \parallel 3 \parallel 0 = 0$, so $R_{AB} = 4 + 0$ ✓.
+:::more **A shortcut across the garden:** once there is a free path, nobody walks through the bushes. And a path that ends at a wall is not used either.
+
+**Wrong turns**
+- 6 ∥ 3 = 2, so 4 + 2 = 6 Ω: the plain wire overlooked. This is the main trap.
+- Adding the 5 Ω: no current can flow in it, since it cannot get out at the free end.
+
+**What is still true at the loose end?** The free end has the voltage of M: no current, no drop. So a voltmeter there would show $V_M$. That is a frequent second question.
+
+**Change one thing:** cut the plain wire: 4 + 2 = 6 Ω; join the free end of the 5 Ω to B: 4 + (6 ∥ 3 ∥ 5) = 4 + 1.43 = 5.43 Ω.
+
+**A quick search list before each reduction:** (1) plain wire across an element: delete the element; (2) loose end: delete; (3) both ends on the same node: delete; (4) equal potentials: join or cut.
 :::remember **Look for shorts and loose ends before any calculation.**
 ```
 
@@ -7126,6 +7314,18 @@ $1.2\ \Omega$ (panel c)
 $\ans{3\ \Omega}$ (panel d)
 :::answer
 $R_{AB} = 3$ Ω. Sense check: it must be more than the series parts alone ($1 + 0.8 = 1.8$ Ω) and less than if the P–S part were open, so it is reasonable ✓.
+:::more **Folding a paper from the far edge:** you cannot fold the front first, because the rest hangs on it.
+
+**Wrong turns**
+- Starting at A: 1 + 3: the 1 Ω is in series with **everything** behind P, not with one resistor.
+- Taking 2 Ω and the three paths as parallel: the 2 Ω stands before Q, so it is in series with the whole group.
+- Forgetting the 0.8 Ω at the end.
+
+**When are two resistors in series?** Only if the node between them has nothing else attached. **In parallel?** Only if both ends are the same two nodes. Say these two sentences at each step.
+
+**Now walk forward for currents:** with 30 V: 10 A enters; P to S has 12 V: the 3 Ω takes 4 A, the 6 Ω 2 A, the path through Q 4 A. There 4 A × 1 Ω = 4 V is left at Q-S; the 1 + 1 path gets 2 A ✓ (4 + 2 + 4 = 10).
+
+So the redrawn pictures are not waste: you read them backwards for the currents.
 :::remember **From the end towards the terminals.**
 ```
 
@@ -7165,6 +7365,25 @@ $25/10$
 $\ans{2.5\ \mu\text{F}}$
 :::answer
 2.5 µF. Sense check: in series the result is smaller than either part (smaller than 5 µF) ✓.
+:::more **Why turned round?** Two plates side by side are one bigger plate: more room for charge. One behind the other, the gaps add up: a thicker gap holds less.
+
+**Wrong turns**
+- Resistor rules used: 2 ∥ 3 = 1.2, + 5 = 6.2 µF.
+- 10 µF: all added.
+
+**Follow the charge with 10 V:** total $Q = 2.5\times10 = 25$ µC. The 5 µF has 25/5 = 5 V, the pair also 5 V. In the pair: 2 × 5 = 10 µC and 3 × 5 = 15 µC: together 25 ✓.
+
+**Who gets the most voltage in series?** The **smallest** capacitor: this decides which one breaks down first.
+
+**The three side by side**
+
+| | series | parallel |
+|---|---|---|
+| R | add | product/sum |
+| L (not coupled) | add | product/sum |
+| C | product/sum | add |
+
+So only C is the odd one: remember just this.
 :::remember **C is the reverse of R.**
 ```
 
@@ -7197,6 +7416,18 @@ $2.5\ \Omega$
 $-5\times2.5 = \ans{-12.5\text{ V}}$
 :::answer
 $V = -12.5$ V: the top node is 12.5 V **below** the bottom one. The resistors carry 5 A **up** (bottom to top), which is what the sources take out of the node.
+:::more **A water tank with taps and pumps:** one pump brings 2.5, two pumps take away 7.5: 5 per second are missing. They must flow in through the two pipes from the lake below: so the tank stands lower than the lake.
+
+**Wrong turns**
+- +12.5 V: the sign of the net current forgotten.
+- 10 A: all three sources added without looking at the arrows.
+- 5 + 5 = 10 Ω: the resistors have the same two ends: parallel.
+
+**With KCL:** $\dfrac V5 + \dfrac V5 + 2.5 + 5 - 2.5 = 0$: $0.4V = -5$ ✓.
+
+**Change one thing:** if a 10 V battery were put directly across the two nodes, V would be 10 V, whatever the current sources do.
+
+**Power:** resistors: $2\times\dfrac{12.5^2}{5} = 62.5$ W. The drawing sources give: $12.5\times7.5 = 93.75$; the feeding source **takes** $12.5\times2.5 = 31.25$: difference 62.5 ✓. So a current source may also be a load: look at voltage and arrow together.
 :::remember **Add the current sources to one, then V = I · R.**
 ```
 
@@ -7215,6 +7446,17 @@ $\ans{4\text{ A}}$
 $4 + 2.4 = 6.4$ A
 :::answer
 The load current stays 4 A. Only the source''s own current rises (to 6.4 A).
+:::more **A very big shop:** another customer at the next counter does not slow yours down. An ideal source has endless counters.
+
+**Wrong turns**
+- "The current divides, so the 3 Ω gets less": the total current is not fixed; it grows.
+- 12/(3 ∥ 5) = 6.4 A given as the load current.
+
+**The mirror image:** a resistor in **series** with an ideal **current** source also has no influence on the rest. Both kinds can be crossed out when only the load is asked. They still change the source''s own power: here from 48 to 76.8 W.
+
+**What if the source is real?** With 1 Ω inside: before: 12/4 = 3 A. After: 3 ∥ 5 = 1.875: total 2.875: 4.17 A, terminal voltage 7.83 V, load 2.61 A: now the neighbour **is** felt. At home: the light dims for a moment when the pump starts.
+
+**In Thevenin questions:** such a parallel resistor vanishes: the source is shorted, and with it the resistor.
 :::remember **Parallel on an ideal V source: no influence.**
 ```
 
@@ -7298,6 +7540,23 @@ $\ans{20\text{ V}}$
 $\ans{5\text{ V}}$
 :::answer
 20 V and 5 V. Ratio check: $80 : 20 = 4 : 1$, and $20 : 5 = 4 : 1$ ✓.
+:::more **Sharing a bill by size:** whoever has 80 of 100 shares pays 80%.
+
+**Wrong turns**
+- 5 V for the 80 Ω: the **other** resistor on top: this is the rule for current, not for voltage.
+- 25 × 80 / 20: divided by the other instead of by the sum.
+
+**Without the formula:** current 25/100 = 0.25 A; 0.25 × 80 = 20 V ✓. The divider is only Ohm''s law done twice.
+
+**With three resistors** the same rule holds: my ohms over all ohms.
+
+**Where you meet it**
+- a potentiometer: the slider divides one resistor in two parts
+- the bias of a transistor: 12 V, 47 kΩ and 10 kΩ: 2.1 V
+- multimeters: series resistor and coil
+- in ac with impedances: the same formula with complex numbers
+
+**When is it not allowed?** If something draws current from the middle point. Then put that load in parallel with the lower resistor first: example 4.
 :::remember **My ohms ÷ all ohms.**
 ```
 
@@ -7314,6 +7573,19 @@ $V/n$
 $V/n$ (the $R/2$ cancels)
 :::answer
 Still $\ans{V/n}$. The share depends only on the **ratio** of the resistances, and halving all of them keeps every ratio. Only the current changes (it doubles).
+:::more **Everybody''s height halved in a photo:** nobody becomes taller compared with the others.
+
+**Wrong turns**
+- V/2n: "half the resistance, half the voltage": true only if the **current** stayed the same. It doubles.
+- 2V/n.
+
+**Proof without any formula:** n equal resistors must share V equally, whatever their value. So V/n before and after.
+
+**What does change?** Current: $\dfrac{V}{nR} \to \dfrac{2V}{nR}$. Power of each: doubles: $\dfrac{(V/n)^2}{R/2}$.
+
+**Change one thing:** only **one** of them is halved: its share is $\dfrac{0.5}{n - 0.5}V$, less than V/n, and all others get a little more: $\dfrac{1}{n - 0.5}V$.
+
+**Use in exams:** if the question asks for a ratio, a voltage share or a transfer function without load, you may scale all resistors to easy numbers: 47 kΩ and 94 kΩ become 1 and 2.
 :::remember **A share depends on ratios only.**
 ```
 
@@ -7348,6 +7620,19 @@ $\ans{60\text{ V}}$
 $20$ V
 :::answer
 60 V across the 2 µF, 20 V across the 6 µF. Check the charges: $2\times60 = 120$ µC and $6\times20 = 120$ µC, equal as series capacitors must be ✓.
+:::more **Two glasses, one narrow, one wide, the same amount of water:** it stands higher in the narrow one. Charge is the water, voltage the height.
+
+**Wrong turns**
+- 20 V: own C on top: the resistor rule.
+- Equal voltages, "because in series": equal **charge**.
+
+**Way through the charge:** $C_{eq} = \dfrac{2\times6}{8} = 1.5$ µF; $Q = 1.5\times80 = 120$ µC; $V_1 = 120/2 = 60$ V ✓.
+
+**The condition:** both uncharged at the start. If one had a voltage before, the charges are not equal: then use KVL with the start values.
+
+**Energy:** $\frac12\times2\times60^2 = 3600$ µJ and $\frac12\times6\times20^2 = 1200$ µJ: the small one stores more.
+
+**In practice:** insulator strings are such dividers: the disc next to the line gets the most voltage. A capacitive voltage transformer (CVT) uses a small C on top and a large C below to bring 220 kV down to some kV.
 :::remember **C divider: the other C ÷ sum.**
 ```
 
@@ -7379,6 +7664,17 @@ $15$ kΩ
 $\ans{4\text{ V}}$
 :::answer
 The output falls from 6 V to 4 V when the load is connected.
+:::more **Two people carry a sack, and a third one leans on one of them:** the lower part becomes "weaker" and gives way.
+
+**Wrong turns**
+- 6 V: "the divider gives half": only without load.
+- Adding the load in series: 30 kΩ: also 4 V here by chance! ($12\times10/30$.) With other numbers it is wrong: load 5 kΩ: right is 3 V, this way gives 2.4 V.
+
+**Thevenin way:** open voltage 6 V, inner resistance 10 ∥ 10 = 5 kΩ: with 10 kΩ load: $6\times\dfrac{10}{15} = 4$ V ✓. For several loads this is much quicker: 1 kΩ: 1 V; 100 kΩ: 5.71 V.
+
+**Rule of design:** the divider''s own current should be about ten times the load''s current. Then the voltage falls by less than 10%.
+
+**Why not always small resistors, then?** They waste power: 100 Ω + 100 Ω on 12 V: 0.72 W all the time. So real supplies use a regulator chip instead of a divider.
 :::remember **Loading a divider lowers its output.**
 ```
 
@@ -7399,6 +7695,19 @@ $75\ \Omega$
 $\ans{33.3\text{ V}}$
 :::answer
 The meter reads about 33.3 V instead of the true 50 V. A meter whose resistance is not much larger than the circuit''s resistances changes what it measures.
+:::more **A thick thermometer in a small cup of tea** cools the tea while measuring it.
+
+**Wrong turns**
+- 50 V: an ideal meter.
+- $100\times\dfrac{50}{150}$: 33.3: right by luck (load in series): the same coincidence as before with three equal resistors.
+
+**By Thevenin:** 50 V behind 25 Ω; meter 50 Ω: $50\times\dfrac{50}{75} = 33.3$ ✓. Error: −33%.
+
+**How good must a meter be?** Error ≈ $\dfrac{R_{th}}{R_{th} + R_m}$: for 1%: $R_m$ about 100 times $R_{th}$: here 2.5 kΩ. A digital meter with 10 MΩ is good up to circuits of 100 kΩ.
+
+**Two meters in turn:** first across the upper, then across the lower: 33.3 + 33.3 = 66.7 V, not 100: a well-known puzzle: "why do the readings not add up?" Because each reading changed the circuit.
+
+**The ammeter is the opposite:** it must be very small.
 :::remember **Meter resistance: at least 100 times larger.**
 ```
 
@@ -7444,6 +7753,19 @@ $\ans{4\text{ A}}$
 $\ans{8\text{ A}}$
 :::answer
 4 A in the 4 Ω, 8 A in the 2 Ω. Check: both have the same voltage, $4\times4 = 16$ V and $8\times2 = 16$ V ✓.
+:::more **Two counters in a shop:** the clerk at one is twice as fast, so he serves twice as many people.
+
+**Wrong turns**
+- 8 A in the 4 Ω: own resistance on top: the voltage rule used for currents.
+- 6 A each.
+
+**By voltage:** 4 ∥ 2 = 1.333 Ω; × 12 = 16 V; 16/4 = 4 A ✓. If you are unsure of the formula, take this way: it cannot go wrong.
+
+**By ratio:** 1 : 2 of 12 A: 4 and 8 ✓. For two branches this is the fastest.
+
+**Limits:** if one branch is 0 Ω, it takes everything: $12\times\dfrac{2}{0 + 2} = 12$ ✓ for the 0 Ω branch. Such a test tells at once whether you put the right resistor on top.
+
+**In ac:** the same with impedances, and the two currents can each be **larger** than the total when L and C are in parallel: resonance.
 :::remember **I divider: the other R ÷ sum.**
 ```
 
@@ -7464,6 +7786,19 @@ $\tfrac17$
 $\dfrac{9.75}{7} = \dfrac{39}{28} \approx \ans{1.39\text{ A}}$
 :::answer
 About 1.39 A. The 8 Ω, the largest resistor, takes the smallest share ✓.
+:::more **Three roads:** each takes a share by its width. "The other one" makes no sense with two others.
+
+**Wrong turns**
+- $9.75\times\dfrac{4 + 2}{14}$: the sum of the others on top: a made-up formula.
+- Pair by pair wrongly: allowed is: 4 ∥ 2 = 1.333; then the two-branch rule: $9.75\times\dfrac{1.333}{9.333} = 1.39$ ✓.
+
+**All three:** 2, 4, 1 parts of 7: 2.79, 5.57 and 1.39 A: sum 9.75 ✓.
+
+**Voltage:** 1.39 × 8 = 11.1 V.
+
+**How to do it in the head:** take the least common multiple of the resistors (8), divide it by each resistor: 2, 4, 1. These are the shares. For 3, 4, 6: LCM 12: 4, 3, 2.
+
+**Where it comes back:** in the next lesson the same circuit appears after a source transformation. And in power systems parallel transformers share the load by their admittances.
 :::remember **G of the branch ÷ total G.**
 ```
 
@@ -7489,6 +7824,17 @@ $3$
 $\ans{24\text{ W}}$
 :::answer
 24 W. Check: $I^2 = 8/4 = 2$, so $P_{12} = 2\times12 = 24$ W ✓.
+:::more **One rope, two knots:** the same pull goes through both. The rougher knot gets hotter.
+
+**Wrong turns**
+- 2.67 W: 8/3: the parallel rule.
+- 72 W: ratio squared: the current is common, so R appears once.
+
+**Everything from one number:** $I^2 = 2$, I = 1.414 A; voltages 5.66 V and 17 V; total 32 W = 2 × 16 ✓. For the power ratio you never needed the ugly root.
+
+**Change one thing:** the 12 Ω replaced by 4 Ω at the same supply voltage (22.6 V): current rises to 2.83 A: each gets 32 W: so the 4 Ω heats up four times. Changing one resistor changes the others too!
+
+**In a house:** a bad contact in series with a heater: 0.5 Ω at 10 A: 50 W in one tiny screw: it glows. Series heat goes where the resistance is: that is how fires begin.
 :::remember **Series: P ∝ R.**
 ```
 
@@ -7509,6 +7855,19 @@ $0.4$
 $\ans{2\text{ cal/s}}$
 :::answer
 2 calories per second. Sense check: the 6 Ω gets $5 - 2 = 3$ cal/s, and $2 : 3 = 4 : 6$ ✓.
+:::more **Two rooms, then two people in one room:** first share between the rooms, then inside.
+
+**Wrong turns**
+- 8 cal/s: 10 × 4/5: the 4 Ω compared directly with the 5 Ω: neither the same voltage nor the same current.
+- 12.5: 10 × 5/4.
+
+**In currents:** the 5 Ω branch has twice the current of the 10 Ω branch. 5 Ω: $4x\cdot5 = 20x = 10$; 4 Ω: $x\cdot4 = 2$ ✓ (x = square of the smaller current).
+
+**One formula:** $\dfrac{P_4}{P_5} = \left(\dfrac{I_1}{I_2}\right)^2\dfrac45 = \dfrac14\times\dfrac45 = \dfrac15$ ✓.
+
+**Units:** calories or watts: a ratio does not care. In watts: 10 cal/s = 42 W.
+
+**General method for mixed groups:** go down the tree: at each fork ask "same V or same I?" Write the shares on the drawing: total 15 : 10 to the 5 Ω, 5 to the branch, of which 2 and 3.
 :::remember **Between branches 1/R, inside a branch R.**
 ```
 
@@ -7542,6 +7901,17 @@ $R = 14/2 = \ans{7\ \Omega}$
 :::answer
 $R = 7$ Ω.
 Faster: **test the options.** With $R = 7$: pair voltage $4\times7 = 28$ V; current in 14 Ω is $28/14 = 2$ A; total 6 A; drop in 12 Ω is $6\times12 = 72$ V; $72 + 28 = 100$ ✓.
+:::more **Follow the known footprint:** the 4 A is the only known current. From it one can say everything with R.
+
+**Second way, by balance:** the source current is $\dfrac{100 - V}{12}$, where V = 4R is the pair''s voltage: $\dfrac{100 - V}{12} = \dfrac{V}{14} + 4$. Multiply by 84: $700 - 7V = 6V + 336$: V = 28 V, R = 7 ✓. With the node voltage as unknown, no product appears: shorter.
+
+**Wrong turns**
+- $R = \dfrac{100 - 12\times4}{4} = 13$: the current of the 14 Ω forgotten.
+- 14 Ω in series.
+
+**Is there more than one answer?** With a given **power** instead of a current there often is: a quadratic. With a current only one.
+
+**Testing options in 20 seconds:** 7 Ω: 28 V, 2 A, 6 A, 72 V: sum 100 ✓. Start with a middle option: if the sum comes out too large, R must be smaller. In GATE questions of the number type you need the algebra.
 :::remember **From the known current outward: V, I, total I, total V.**
 ```
 
@@ -7681,6 +8051,20 @@ $\ans{3.75\text{ A}}$
 $4\ \Omega$
 :::answer
 3.75 A in parallel with 4 Ω, arrow towards the old + terminal. Check: a short across either form draws 3.75 A; either form on open circuit shows $3.75\times4 = 15$ V ✓.
+:::more **Two shops with the same goods and the same prices:** for the customer there is no difference, whatever happens in the store room.
+
+**Wrong turns**
+- 60 A: 15 × 4.
+- Resistor left in series with the current source: it must move **beside** it.
+- Arrow away from the old +: current must leave where the + was.
+
+**Test with any load, say 6 Ω:** voltage form: 15/10 = 1.5 A. Current form: $3.75\times\dfrac{4}{10} = 1.5$ ✓.
+
+**When is it impossible?** An ideal voltage source without resistor (R = 0) has no current form: 15/0. An ideal current source without a parallel resistor has no voltage form.
+
+**What is it good for?** Many branches meet at one node: turn all into current form and add. A long chain: turn into voltage form and add. Which way depends on what stands next to the source.
+
+**For dependent sources too,** but never swallow the element that controls them.
 :::remember **E in series with R → E/R beside R.**
 ```
 
@@ -7695,6 +8079,19 @@ The equivalent $\find{E}$ in series with $R$.
 $\ans{30\text{ V}}$
 :::answer
 30 V in series with 5 Ω, with + at the terminal the arrow pointed to.
+:::more **The open box:** 6 A run round inside and make 30 V at the terminals. That is all the outside can see.
+
+**Wrong turns**
+- 1.2 V: 6/5.
+- 5 Ω left in parallel: then the voltage source would fix 30 V and the 5 Ω would do nothing.
+
+**Test:** short circuit: 30/5 = 6 A ✓.
+
+**Change one thing:** a second resistor of 20 Ω in parallel with the source: first put 5 ∥ 20 = 4 Ω together, then transform: 24 V with 4 Ω. Always collect parallel resistors **before** changing the form.
+
+**A chain in GATE style:** 6 A ∥ 5 Ω, then 5 Ω in series, then a 10 Ω load: 30 V with 10 Ω in all; load current 30/20 = 1.5 A: three steps in the head.
+
+**Real life:** a solar cell is nearly a current source with a large parallel resistance; a battery is nearly a voltage source with a small series one. Both can be written both ways, but one form is always the natural one.
 :::remember **I beside R → I·R in series with R.**
 ```
 
@@ -7717,6 +8114,19 @@ $3$ A
 $18$ W
 :::answer
 The load gets 2 A (12 W) from both forms, but the internal losses are **8 W** and **18 W**. Equivalent outside, not inside.
+:::more **The same salary, different expenses:** from outside both families look alike.
+
+**How different can it be?** With an open terminal: voltage form: no loss at all. Current form: $5^2\times2 = 50$ W burn all the time. With a short: 50 W and 0 W. Just the opposite.
+
+**Wrong turns**
+- "Equivalent, so equal loss."
+- Efficiency calculated from the transformed circuit: 12/20 = 60% for the voltage form, 12/30 = 40% for the current form.
+
+**Rule:** after a transformation, everything **outside** the box is right: load current, load voltage, load power. For questions about the original resistor or source go back to the original drawing.
+
+**How to find the original current afterwards:** take the terminal voltage (6 V), put it on the old circuit: $(10 - 6)/2 = 2$ A: ✓.
+
+**The same warning holds for Thevenin and Norton:** their resistor is not a real thing you could touch.
 :::remember **Transform for the load, never for the loss inside.**
 ```
 
@@ -7749,6 +8159,18 @@ $7$ eighths
 $\dfrac{39}{28} \approx \ans{1.39\text{ A}}$
 :::answer
 About 1.39 A through the 5 Ω (it is in series with the 3 Ω, so the 8 Ω path''s current is the 5 Ω''s current). This is the same divider as in lesson 3.
+:::more **Four streams into one lake:** as currents they simply add; then the lake drains through all pipes.
+
+**By nodal analysis as a check:** $\dfrac{V - 15}{4} + \dfrac V2 + \dfrac V8 = 6$; × 8: $2V - 30 + 4V + V = 48$: V = 78/7 = 11.14 V; /8 = 1.39 A ✓. The same work: transformation is nodal analysis in pictures.
+
+**Wrong turns**
+- 15 V added to 6 A.
+- The 4 Ω forgotten after the transformation: it now stands beside the others and takes current: shares 4 : 1 of 5 instead of 1 of 7.
+- 3 + 5 treated as two branches.
+
+**Current in the original 4 Ω:** go back: $(15 - 11.14)/4 = 0.96$ A, not the 2.79 A of the transformed picture.
+
+**Hint for choosing:** current sources already there and branches side by side: current form. That is the case here.
 :::remember **Many branches on one node: make them all current sources.**
 ```
 
@@ -7771,6 +8193,20 @@ $15\ \Omega$
 $\ans{2.67\text{ A}}$
 :::answer
 About 2.67 A through the 5 Ω, flowing from the 10 A (stronger) side towards the 5 A side.
+:::more **Two pumps facing each other through one pipe:** the stronger one wins, only the difference moves water.
+
+**Wrong turns**
+- 80 V: sources added: both + ends are up, so round the loop one is walked from − to +, the other from + to −.
+- 15 A − 5 A and divider: no, the resistors 4 and 6 Ω take part of the currents.
+- 4 and 6 Ω in parallel: they are in different ends.
+
+**Node voltages:** left 20 + 2.67 × 4 = 30.7 V, right 60 − 2.67 × 6 = 44 V: difference 13.3 = 2.67 × 5 ✓.
+
+**Back in the original:** 4 Ω carries 30.7/4 = 7.67 A = 5 + 2.67 ✓: a nice check.
+
+**Change one thing:** the right source turned round: 20 + 60 = 80 V: 5.33 A.
+
+**No current in the middle** if both ends have the same open voltage: 5 × 4 = 10 × R: R = 2 Ω: like a balanced bridge.
 :::remember **In a chain: make them all voltage sources.**
 ```
 
@@ -7823,6 +8259,22 @@ $\approx \ans{86.5\text{ V}}$
 $\approx \ans{4.32\text{ A}}$
 :::answer
 About 86.5 V on the bus and 4.32 A in the 20 Ω load. (Not a weighted average of the batteries here, because the plain 20 Ω branch pulls the voltage down.)
+:::more **A committee:** each member wants his own voltage and has as many votes as siemens. The plain resistor votes for 0 V.
+
+**Without the plain resistor:** 16/0.135 = 118.5 V: a true weighted mean between 80 and 200 ✓. With it: 86.5.
+
+**Wrong turns**
+- Plain 20 Ω left out below.
+- The mean of the four voltages: 135 V.
+- Signs: a battery with its + at the bottom comes in with a minus on top.
+
+**Single battery currents:** $\dfrac{200 - 86.5}{50} = 2.27$; 1.84; 0.54; $\dfrac{80 - 86.5}{20} = -0.32$ A: the 80 V battery is being **charged**. Sum 4.32 ✓ = load current.
+
+**So mixing old and new batteries in parallel is bad:** the weaker one eats from the others.
+
+**Dual form:** current sources in series, each with a parallel resistor: $I = \dfrac{\sum IR}{\sum R}$.
+
+**In three-phase:** the shift of the star point without a neutral is just this formula with complex numbers.
 :::remember **Millman: sum of E/R ÷ sum of 1/R.** A plain resistor counts only below.
 ```
 
@@ -7845,6 +8297,19 @@ $22/8 = \ans{2.75\text{ V}}$
 $\approx \ans{0.34\text{ A}}$ from M to N
 :::answer
 $V_M = 2.75$ V; about 0.34 A flows down the middle 8 Ω.
+:::more **The bus asks three neighbours:** 8 V with a weak voice, 2 V with a stronger one, and 0 V with the same: the result lies at 2.75 V: above 2, far below 8.
+
+**Wrong turns**
+- $\dfrac{8 + 2}{2} = 5$ V.
+- Middle resistor forgotten: 22/5 = 4.4 V.
+
+**Battery currents:** $(8 - 2.75)/12 = 0.4375$ A out of the first; $(2 - 2.75)/8 = -0.094$ A: the second is being charged. Sum 0.344 = middle ✓.
+
+**With mesh analysis** two equations; Millman: one fraction. Whenever a circuit has only **two** principal nodes, Millman is the fastest tool.
+
+**The trick with 24ths:** multiply top and bottom by the least common multiple of the resistors: top 2 × 8 + 3 × 2 = 22; bottom 2 + 3 + 3 = 8. Written in one line.
+
+**Change one thing:** second battery turned round: (16 − 6)/8 = 1.25 V.
 :::remember **Work in 24ths: top 22, bottom 8.**
 ```
 
@@ -7863,6 +8328,19 @@ $\tfrac46 = \tfrac23$ S
 $\ans{7.5\text{ V}}$
 :::answer
 7.5 V. Sense check: it lies below the larger source (12 V), and the plain resistor pulls it down, as it should ✓.
+:::more **One line in the exam:** multiply all by 6: top: 2 × 12 + 1 × 6 = 30; bottom: 2 + 1 + 1 = 4: 7.5 ✓.
+
+**Wrong turns**
+- 10 V: plain resistor left out (30/3).
+- 9 V: mean of 12 and 6.
+
+**Is the sense check strict?** The value must lie between the lowest (0 V of the plain branch) and the highest (12 V). An answer outside is surely wrong. Closer to the one with the smallest resistance.
+
+**Currents:** $(12 - 7.5)/3 = 1.5$ A, $(6 - 7.5)/6 = -0.25$ A, $7.5/6 = 1.25$ A: 1.5 = 0.25 + 1.25 ✓.
+
+**A current source as an extra branch** (say 2 A into the node): simply add 2 to the top: 7/0.667 = 10.5 V; a resistor in series with it would not count below.
+
+**With a capacitor branch in dc steady state:** infinite resistance: neither above nor below.
 :::remember **The plain resistor pulls the voltage down.**
 ```
 
@@ -7993,6 +8471,20 @@ $R_3 = 200/40 = \ans{5\ \Omega}$
 :::answer
 2.5 Ω, 5 Ω, 5 Ω. Check pair a–b: star $2.5 + 5 = 7.5$; delta $10 \parallel (20 + 10) = 300/40 = 7.5$ ✓.
 Without a calculator: node a touches the two 10 Ω sides, so its arm is the smallest; b and c each touch the 20 Ω side and are equal.
+:::more **A ring road replaced by a roundabout:** seen from the three towns the travel times must stay the same.
+
+**Wrong turns**
+- Dividing by the wrong thing: by 20 or by 3.
+- Multiplying the side **opposite** the corner: the arm at a would get 20.
+- Star arms larger than the delta sides: impossible: each arm is smaller than both sides at its corner.
+
+**Memory picture:** draw the star inside the delta: each arm lies between two sides: these two are multiplied.
+
+**Quick check with all three pairs:** b-c: star 5 + 5 = 10; delta 20 ∥ 20 = 10 ✓.
+
+**When does one use it?** If in a network no two resistors are in series or parallel: bridge not balanced, square with a diagonal. Then one conversion opens the lock.
+
+**In ac** the same with impedances. For three equal ones: one third. A capacitor bank in delta gives three times the kVAr of the same bank in star: just this factor.
 :::remember **Δ → Y: neighbours multiplied ÷ sum.**
 ```
 
@@ -8049,6 +8541,18 @@ $R_{ca} = 10\ \Omega$
 :::answer
 $R_{ab} = 5$ Ω, $R_{bc} = R_{ca} = 10$ Ω.
 Check by going back to a star: sum $5 + 10 + 10 = 25$; arm at a $= R_{ab}R_{ca}/25 = 50/25 = 2$ Ω ✓.
+:::more **A picture for the way back:** the side has no contact with the arm opposite it: this one goes below.
+
+**Wrong turns**
+- Dividing by the sum (8): the other formula.
+- Dividing by an arm that touches the side: gives 10 for a-b.
+- Delta sides smaller than the arms: they must be larger.
+
+**In conductances it looks like the other formula:** $G_{ab} = \dfrac{G_1G_2}{G_1 + G_2 + G_3} = \dfrac{0.5\times0.5}{1.25} = 0.2$ S: 5 Ω ✓. So one formula is enough: Δ → Y with R, Y → Δ with G: "neighbours multiplied over the sum".
+
+**Note:** the star point disappears. This is really node elimination: the same step a computer does when it reduces a network (Kron reduction in power systems).
+
+**A star with n arms** can be changed into a polygon with this G formula too; the way back is only possible for n = 3.
 :::remember **Y → Δ: sum of products ÷ opposite arm.**
 ```
 
@@ -8077,6 +8581,17 @@ $R_Y = \ans{3\ \Omega}$
 $R_\Delta = \ans{12\ \Omega}$
 :::answer
 3 Ω and 12 Ω. Check the first with the formula: $9\times9/27 = 81/27 = 3$ ✓.
+:::more **Why three?** Between two corners: delta: $R \parallel 2R = \frac23R$. Star: $2R_Y$. So $R_Y = \frac13R$ ✓. Ten seconds to derive: never guess.
+
+**Wrong turns**
+- 27 and 1.33: turned round. Star is the **small** one.
+- Factor √3: this belongs to voltages and currents, not to resistances.
+
+**Typical use:** three 9 Ω in delta and three 3 Ω in star on the same three wires: change the delta: 3 Ω star: now two equal stars in parallel: 1.5 Ω per phase. In balanced three-phase questions this is the standard step.
+
+**Power:** the same three resistors in delta take three times the power as in star at the same line voltage. That is why a motor is started in star: a third of the current from the line, a third of the torque.
+
+**With 1 Ω all over the place** (many GATE networks): delta of 1 → star of ⅓.
 :::remember **Star small, delta large: 1 : 3.**
 ```
 
@@ -8095,6 +8610,19 @@ $k(R_a + R_b + R_c)$
 $\ans{k}$ times the old arm
 :::answer
 Every star arm is multiplied by $k$. Resistive networks scale linearly.
+:::more **A map with another scale:** all distances ×k: the shortest way also ×k.
+
+**Wrong turns**
+- $k^2$: only the top looked at.
+- $\sqrt k$ or 1/k: these are in the options.
+
+**By units:** ohm × ohm ÷ ohm = ohm. Every formula for a resistance must have "one ohm more on top than below": so it scales with k. If your result scales with k², it is wrong. This test needs no calculation at all.
+
+**For other quantities at a fixed voltage:** currents and powers ÷ k; voltages unchanged. At a fixed current: voltages and powers × k.
+
+**With inductors and capacitors** in ac: all **impedances** × k: L → kL, C → C/k. This is impedance scaling in filter design.
+
+**Test with numbers:** 3, 3, 3 → 1; 6, 6, 6 → 2 ✓ k = 2.
 :::remember **Ohm in, ohm out: scales with k.**
 ```
 
@@ -8131,6 +8659,16 @@ $812.5/57.5 \approx 14.13\ \Omega$
 $R_{AB} \approx \ans{19.1\ \Omega}$
 :::answer
 $R_{AB} \approx 19.1$ Ω. Sense check: it lies between the "middle open" value $(10 + 30) \parallel (20 + 20) = 40 \parallel 40 = 20$ Ω and the "middle shorted" value $(10 \parallel 20) + (30 \parallel 20) = 6.67 + 12 = 18.67$ Ω, as a real middle resistor must ✓.
+:::more **The middle resistor makes trouble:** it is in series with nobody and in parallel with nobody. So either star-delta, or node equations.
+
+**Wrong turns**
+- Leaving the 10 Ω out although the bridge is not balanced: 20 Ω: the difference is only 5%, and the wrong option is there.
+- After the conversion, still using the old three resistors as well.
+- O-C-B: 2.5 + 10.
+
+**Check with 1 A by node voltages:** B = 0: put A = 1 V: C: $\dfrac{1 - C}{10} = \dfrac{C - D}{10} + \dfrac{C}{30}$; D: $\dfrac{1 - D}{20} + \dfrac{C - D}{10} = \dfrac{D}{20}$. From these: 7C − 3D = 3 and 4D − 2C = 1: C = 0.682, D = 0.591. Current: 0.0318 + 0.0205 = 0.0523 A: R = 19.1 ✓.
+
+**The two limits** (middle open, middle shorted) are a very quick estimate: 18.67 to 20: if the options are far apart, you are finished without any conversion.
 :::remember **Bridge not balanced: one delta → star.**
 ```
 
@@ -8163,6 +8701,18 @@ $26.33\ \Omega$
 $R_{AB} \approx \ans{19.1\ \Omega}$
 :::answer
 The same 19.1 Ω, as it must be: both conversions describe the same network.
+:::more **Which door is better?** Δ → Y: one sum, three fractions, then one parallel. Y → Δ: one sum, three fractions, then three parallels. So the first is shorter here.
+
+**When is Y → Δ better?** If the star point has equal arms (just × 3), or if the new sides fall exactly beside existing resistors with friendly numbers.
+
+**Wrong turns**
+- Forgetting the direct A-B side of 70 Ω.
+- Leaving the node C in the drawing: it is gone.
+- Opposite arm mixed up: side A-B: the arm to **D** is not touched ✓.
+
+**Rounding:** keep two decimals more on the way: 10.77 and 15.56; the result to one decimal agrees: 19.13 both times.
+
+**In the exam:** the second way serves as a check only if time is left. Better check: the two limits 18.67 and 20.
 :::remember **Take the way with the easier numbers.** Δ → Y is usually shorter.
 ```
 
@@ -8247,6 +8797,19 @@ $4S = 48$
 $S = \ans{12\ \Omega}$
 :::answer
 12 Ω. Ratio check: $P/Q = 4/8 = 0.5$ and $R/S = 6/12 = 0.5$ ✓.
+:::more **Two ladders side by side:** if the rungs stand at the same height, a plank between them is level and nothing rolls.
+
+**Wrong turns**
+- S = 3 Ω: from $\dfrac{PR}{Q}$: pair the **opposite** arms: P with S, Q with R.
+- Thinking that the battery voltage or the galvanometer resistance matters: neither appears.
+
+**With heights:** at 12 V: C is at $12\times\dfrac{8}{12} = 8$ V, D at $12\times\dfrac{12}{18} = 8$ V ✓.
+
+**Change one thing:** S = 6 Ω: D at 6 V: C is higher: current from C to D. So the direction tells whether S is too small or too large: this is how the measuring person turns the knob.
+
+**Exchange battery and galvanometer:** the balance stays: PS = QR is symmetric: a known exam sentence.
+
+**With ac arms:** the same with impedances: then two conditions (size and angle): Maxwell, Hay, Schering.
 :::remember **P/Q = R/S.**
 ```
 
@@ -8263,6 +8826,21 @@ $47\times\dfrac{1000}{100}$
 $47\times10 = \ans{470\ \Omega}$
 :::answer
 470 Ω. This is how a Wheatstone bridge measures resistance: the ratio arms $P/Q$ multiply the known $S$.
+:::more **A balance with unequal arms:** on the long side a small weight holds a big one: 10 : 1.
+
+**Wrong turns**
+- 4.7 Ω: ratio turned round.
+- Reading "47 Ω, so R = 47".
+
+**Why is this better than an ohmmeter?** At balance the instrument shows **zero**: it need not be exact, only sensitive. Battery voltage and ageing play no role. The accuracy is that of the three known resistors.
+
+**Accuracy:** each with ±0.1%: R within ±0.3% (limiting errors add in products).
+
+**Range:** about 1 Ω to 100 kΩ. Below 1 Ω the wires and contacts disturb: Kelvin''s double bridge. Above 1 MΩ: leakage: megger or loss-of-charge method. This table is asked nearly every year in State exams.
+
+**Highest sensitivity** when all four arms are of similar size.
+
+**In use today:** strain gauges and Pt-100 sensors: a small change of R gives a small voltage in the middle.
 :::remember **Unknown = known × ratio.**
 ```
 
@@ -8292,6 +8870,17 @@ $20\ \Omega$
 $\ans{10\ \Omega}$
 :::answer
 10 Ω. Check by shorting the middle: $(10 \parallel 10) + (10 \parallel 10) = 5 + 5 = 10$ Ω ✓.
+:::more **Five twins:** the middle one has nothing to do.
+
+**Wrong turns**
+- 50 Ω or 2 Ω: all in series or parallel.
+- 8 Ω or 12 Ω: middle one counted in somehow.
+
+**The result is R itself:** remember: bridge of five equal: R. With the middle changed to 1 Ω or 1 MΩ: still R.
+
+**Between other corners it is different:** between C and D (the ends of the middle one): 10 ∥ 20 ∥ 20 = 5 Ω. Between A and C: 10 ∥ (rest): the rest: from A by D (10) to the pair D-C 10 and D-B-C 20: 10 + 6.67 = 16.67: 10 ∥ 16.67 = 6.25 Ω. So always ask first: which two terminals?
+
+**Total check by Foster:** the sum of "resistance across each resistor ÷ its R" over all five = nodes − 1 = 3: 4 × 0.625 + 0.5 = 3 ✓: a beautiful check.
 :::remember **Balanced: cut or short the middle, same answer.**
 ```
 
@@ -8310,6 +8899,19 @@ $0$ V
 $\ans{0\text{ mA}}$
 :::answer
 0 mA. The 2 kΩ value and the 6 V supply are both distractors.
+:::more **Two equal seesaws:** the plank between them stays level.
+
+**Wrong turns**
+- 6 V/2 kΩ = 3 mA.
+- Star-delta with 2 kΩ: gives the same zero after five minutes of work.
+
+**The other currents:** each path 2 kΩ: 3 mA; source 6 mA; the bridge seen from the source: 1 kΩ.
+
+**Change one thing:** one arm becomes 2 kΩ (C-B): open voltage: C at 4 V, D at 3 V: 1 V; Thevenin resistance (1 ∥ 2) + (1 ∥ 1) = 1.167 kΩ; current $\dfrac{1}{1.167 + 2} = 0.316$ mA. This is the general way for a bridge out of balance: Thevenin at the middle branch.
+
+**How to notice it in a drawing that does not look like a bridge?** Name the nodes; look for a branch whose ends are each joined to both source terminals. Then compare the two ratios.
+
+GATE likes to draw the bridge as a square, a triangle or a cube corner.
 :::remember **First test the balance; the rest may be a trap.**
 ```
 
@@ -8330,6 +8932,19 @@ $\ans{3.6\ \Omega}$
 $1.2 + 2.4 = 3.6\ \Omega$ ✓
 :::answer
 3.6 Ω either way; the 5 Ω does not enter.
+:::more **Two staircases of different step height:** 2 : 4 and 3 : 6: after a third of the way both stand at the same level.
+
+**Wrong turns**
+- "Arms not equal, so not balanced": then five minutes of star-delta for nothing.
+- Adjacent products: 2 × 3 and 4 × 6.
+
+**Which check is quicker?** The ratio on each path: 2/4 = 3/6. Say: "upper to lower".
+
+**Voltages with 18 V:** path currents 3 A and 2 A; C and D both at 12 V ✓.
+
+**Why does opening and shorting give the same?** If two points have the same voltage, a wire between them carries nothing. With or without: no difference. This is true for **every** network, not only for bridges: it is the key for cubes and grids.
+
+**Change one thing:** S = 5 instead of 6: open: 6 ∥ 8 = 3.43; shorted: 1.2 + 2.22 = 3.42: nearly the same: near balance the middle resistor hardly matters: an estimate is enough.
 :::remember **The ratio counts, not equal values.**
 ```
 
@@ -8352,6 +8967,18 @@ $V_B = 5.71$ V
 $V_{AB} = 6.67 - 5.71 \approx \ans{0.95\text{ V}}$
 :::answer
 About 0.95 V. Without a calculator: $\tfrac23 - \tfrac47 = \tfrac{14 - 12}{21} = \tfrac{2}{21}$, and $10\times\tfrac{2}{21} \approx 0.95$.
+:::more **Two lifts in two towers:** each stops at its own height; ask for the difference.
+
+**Wrong turns**
+- Upper resistors taken: 3.33 − 4.29 = −0.95: right size, wrong sign: from the + end one measures **downwards**.
+- One divider with all four resistors.
+- 20 and 40 compared directly.
+
+**With something between A and B:** Thevenin: 0.95 V behind $(10 \parallel 20) + (30 \parallel 40) = 6.67 + 17.14 = 23.8$ Ω. A galvanometer of 76.2 Ω would carry 9.5 mA. This is the usual next question.
+
+**When is $V_{AB} = 0$?** 10/20 = 30/x: x = 60 Ω.
+
+**Without a calculator:** the fraction 2/21 is about 0.095: ten times: 0.95 ✓. In ESE and State exams such fractions are the normal case: practise: 1/7 = 0.143, 1/9 = 0.111, 1/11 = 0.091, 1/21 = 0.048.
 :::remember **V_AB = V_A − V_B, both from the − end.**
 ```
 
@@ -8394,6 +9021,18 @@ $0$ V
 $\ans{0}$
 :::answer
 $i = 0$. Both right corners are at 2.5 V, so the 2 Ω has nothing to drive a current, and connecting it changes nothing.
+:::more **A hidden bridge:** draw it anew: 5 V on top, 0 V below, in between two paths of 1 Ω + 1 Ω, and the 2 Ω as the plank. Balanced ✓.
+
+**Wrong turns**
+- Seeing a joint where the diagonals cross: no dot, no joint.
+- Mesh equations with crossing wires: such a drawing has no clean windows; redraw first.
+- 5/2 = 2.5 A.
+
+**How to redraw:** write down the list "which node to which node, how much": TR-TL 1, TR-BL 1, BR-BL 1, BR-TL 1, TR-BR 2. From the list the bridge is obvious. The list is a sure tool for every confusing drawing.
+
+**Current from the source:** 5/2 + 5/2 = 5 A; $R_{in} = 1$ Ω.
+
+**Change one thing:** one diagonal 2 Ω (BR-TL): BR at 5 × 1/3 = 1.67 V, TR at 2.5 V: 0.83 V; $R_{th} = 0.5 + 0.667$; i = 0.83/3.17 = 0.26 A.
 :::remember **Take out the asked branch and compare its two ends.**
 ```
 
@@ -8418,6 +9057,19 @@ $R \parallel R = \ans{R/2}$
 $\ans{2\ \Omega}$
 :::answer
 $R_{AB} = R/2$, which is 2 Ω for 4 Ω resistors. C and D both sit at $V/2$, half-way between A and B.
+:::more **Four friends who all know each other:** for A and B the two others are quite equal: nothing passes between them.
+
+**Wrong turns**
+- Treating it as a square with a centre joint: then the diagonals would be four halves.
+- $R_{AC}$ (diagonal corners) different? Every corner is joined to every other: all six pairs look the same: R/2 for any pair ✓.
+
+**General rule:** complete graph with n nodes: $R_{AB} = \dfrac{2R}{n}$: n = 4: R/2 ✓; n = 3 (triangle): 2R/3 ✓. Good to know for the exam.
+
+**Without the diagonals** (plain square): adjacent: R ∥ 3R = 0.75R; opposite: R.
+
+**With one diagonal only** (A-C): between A and C: R ∥ 2R ∥ 2R = R/2; between B and D: the balanced bridge: R.
+
+**Method for symmetry:** ask "can I swap these points without changing the drawing, while A and B stay where they are?" If yes: same voltage.
 :::remember **Symmetry: equal points, no current between them.**
 ```
 
@@ -8457,6 +9109,27 @@ $2\ \Omega$
 $\ans{5\ \Omega}$
 :::answer
 5 Ω, which is $\tfrac56\times6$ ✓.
+:::more **Rain on a roof:** the water goes down three ways, then six, then three.
+
+**By a voltage walk:** current I enters: I/3 in the first edge, I/6 in the second, I/3 in the third: $V = IR\left(\frac13 + \frac16 + \frac13\right) = \frac56IR$ ✓: the shortest proof: one path is enough.
+
+**Wrong turns**
+- Three edges in series: 18 Ω: one path only.
+- 12 resistors in parallel: 0.5 Ω.
+
+**The three questions about the cube**
+
+| between | R |
+|---|---|
+| ends of one edge | 7/12 R = 0.583 R |
+| across one face | 3/4 R |
+| across the body | 5/6 R |
+
+The farther, the larger ✓. For 6 Ω: 3.5, 4.5 and 5 Ω.
+
+**Check with Foster:** 12 edges × 7/12 = 7 = nodes − 1 ✓.
+
+**With capacitors:** the body diagonal gives $\frac65C$: turned round.
 :::remember **Cube, far corners: R(⅓ + ⅙ + ⅓) = ⅚R.**
 ```
 
@@ -8589,6 +9262,18 @@ $21/10 = 2.1\ \Omega$ (panel c)
 $R_{in} = \ans{4.1\ \Omega}$ (panel d)
 :::answer
 $R_{in} = 4.1$ Ω. Bounds check: more than the first series resistor (2 Ω), less than 2 Ω + 3 Ω = 5 Ω (the most the rest could add, since the rest is in parallel with 3 Ω) ✓.
+:::more **A chain of dependents:** the last one hangs only on the one before him. So you begin with him.
+
+**Wrong turns**
+- 2 + 3 + 1 + 6 = 12.
+- From the front: 2 + 3 = 5: the 2 Ω and 3 Ω are not in series: at their joint the 1 Ω also leaves.
+- 1 Ω and 6 Ω in parallel with 3 Ω separately.
+
+**One line, read from inside out:** $2 + \dfrac{1}{\frac13 + \dfrac{1}{1 + 6}}$: a continued fraction. On the calculator: 6 + 1 = 7 → 1/x → + 1/3 → 1/x → + 2 = 4.1 ✓. This is the quickest way for long ladders.
+
+**Forward for currents:** 41 V: 10 A; at the node 21 V: 7 A in the 3 Ω, 3 A in the rest; at the end 18 V.
+
+**Where are ladders real?** A feeder with houses along the street: series = wire, shunt = house. A long line: series impedance, shunt capacitance. R-2R converters in electronics.
 :::remember **Fold from the far end.**
 ```
 
@@ -8607,6 +9292,17 @@ $4\ \Omega$
 $R_{in} = \ans{9\ \Omega}$
 :::answer
 9 Ω. The ratio shortcut $R \parallel 2R = \tfrac23R$ (lesson 2) saved the product over sum.
+:::more **Look for doubles and equals:** 6 and 12 → 4; 6 and 6 → 3; 6 and 3 → 2. With these three you can fold most exam ladders in the head.
+
+**Wrong turns**
+- 5 + 12 + 2 + 4 = 23.
+- 12 ∥ 4 = 3, + 2 + 5 = 10: the 2 Ω skipped.
+
+**Output with 18 V:** current 2 A; node: 18 − 10 = 8 V; the far path: 8/6 = 1.333 A; last 4 Ω: 5.33 V. Power check: $4\times5 + \dfrac{64}{12} + \dfrac{64}{6} = 20 + 5.33 + 10.67 = 36 = 18\times2$ ✓.
+
+**Change one thing:** last shunt open: 5 + 12 = 17 Ω (the 2 Ω hangs loose). Last shunt shorted: 5 + (12 ∥ 2) = 6.71 Ω. The true 9 lies between ✓: open and short give limits for any unknown load at the end.
+
+These two values are also the start of two-port parameters: open- and short-circuit tests.
 :::remember **R ∥ 2R = ⅔R.**
 ```
 
@@ -8648,6 +9344,18 @@ $k = 2.6$
 $V_{out} = \ans{2.6\text{ V}}$
 :::answer
 2.6 V. Check by the forward way: $R_{in} = 1 + 1 \parallel (1 + 1) = 1 + \tfrac23 = \tfrac53$ Ω; input current $13\div\tfrac53 = 7.8$ A; middle node $13 - 7.8 = 5.2$ V; last shunt gets half of that, $2.6$ V ✓.
+:::more **Climbing backwards from the summit:** at the top there is only one path. Every step down gives exactly one number.
+
+**Pattern:** 1, 1, 2, 3, 5: the Fibonacci numbers! Voltage and current take turns. For three sections: 8, 13: ratio 13 : 1. So with 13 V a three-section ladder gives 1 V. GATE has used this.
+
+**Wrong turns**
+- 13/4 = 3.25 V: equal sharing.
+- 13 × ½ × ½: each section taken as a divider by two: the second section loads the first.
+- Reading the scale the wrong way: 5 V in gives 1 V out: so 13 → 2.6.
+
+**Why is assuming allowed?** The circuit is linear: double the input, double everything. With a diode inside it would be forbidden.
+
+**All other answers too:** source current 3 × 2.6 = 7.8 A ✓ from the same table: one table, every question.
 :::remember **Assume 1, walk back, scale.**
 ```
 
@@ -8678,6 +9386,24 @@ $k = 3$
 $V_{out} = \ans{3\text{ V}}$
 :::answer
 3 V. Notice the ratio input : output is 5 : 1 for **any** ladder of four equal resistors of this shape, whatever their value, because scaling every resistor changes no ratio (lesson 3).
+:::more **Same shape, same shares:** if all are doubled, only the currents are halved.
+
+**Wrong turns**
+- 1.5 V: "resistors doubled, so half the voltage".
+- Source current 1.5 A: that belongs to the assumed 5 V; real: 1.5 × 3 = 4.5 A.
+
+**$R_{in}$ as a check:** 2 + 2 ∥ 4 = 3.333 Ω: 15/3.333 = 4.5 A ✓.
+
+**Table for equal ladders**
+
+| sections | V_in : V_out | R_in |
+|---|---|---|
+| 1 | 2 : 1 | 2 R |
+| 2 | 5 : 1 | 1.667 R |
+| 3 | 13 : 1 | 1.625 R |
+| endless | falls by 2.618 per section | 1.618 R |
+
+So $R_{in}$ settles very quickly: from the third section on nobody at the input notices what stands behind. That is the idea of the endless ladder in the next examples, and also of a long transmission line: its input shows the characteristic impedance.
 :::remember **Equal resistors: always 5 : 1 for two sections.**
 ```
 
@@ -8724,6 +9450,20 @@ $R = 1 + \sqrt3$
 $R \approx \ans{2.73\ \Omega}$
 :::answer
 $1 + \sqrt3 \approx 2.73$ Ω. Bounds check: between $R_s = 2$ and $R_s + R_p = 3$ ✓.
+:::more **A hotel with endless rooms:** take one away, still endless.
+
+**Wrong turns**
+- $1 - \sqrt3$: negative: thrown away: a resistance of passive parts cannot be negative.
+- $R = R_s + R_p = 3$: one section only.
+- $R = R_s \parallel (R_p + R)$: a ladder that begins with a shunt.
+
+**Test:** 2 + (1 ∥ 2.732) = 2 + 0.732 = 2.732 ✓. Always test: ten seconds.
+
+**By walking:** one section: 3; two: 2 + (1 ∥ 3) = 2.75; three: 2 + (1 ∥ 2.75) = 2.733: with a calculator: press the same keys three times and you have the answer without any quadratic.
+
+**How much of the voltage reaches the next section?** $\dfrac{0.732}{2.732} = 0.268$ per section.
+
+**The formula to keep:** $R = \dfrac{R_s + \sqrt{R_s^2 + 4R_sR_p}}{2}$. If a return wire also has a resistor in each section, add it to $R_s$.
 :::remember **R = R_s + (R_p ∥ R).**
 ```
 
@@ -8742,6 +9482,18 @@ $R_B = \dfrac{1\times R_A}{1 + R_A} = \dfrac{R_A}{1 + R_A}$
 $R_B \approx \ans{0.73\ \Omega}$
 :::answer
 $R_B = \dfrac{R_A}{1 + R_A} \approx 0.73$ Ω, so $R_B < R_A$. A shunt at the input can only lower the resistance (parallel is smaller than the smallest).
+:::more **A new door in front of a known house:** the house itself is not calculated again.
+
+**Wrong turns**
+- $R_B = R_A$: "both endless, so equal": the first element decides.
+- $R_B = R_A + 1$.
+- Calculating a new quadratic: possible: $R_B = 1 \parallel (2 + R_B)$: $R_B^2 + 2R_B - 2 = 0$: $-1 + \sqrt3 = 0.732$ ✓: the same, a good check.
+
+**A nice relation:** $R_A = 2 + R_B$ ✓ (2.732 = 2 + 0.732): because ladder A is 2 Ω followed by ladder B. This gives the answer without a fraction: $R_B = R_A - 2$.
+
+**How the options are written:** "R_B in terms of R_A": $\dfrac{R_A}{1 + R_A}$ is one of them; if none fits, try the other form.
+
+**Half elements:** if the first series resistor is $R_s/2$ (T-section): $R = R_A - R_s/2 = \sqrt3$: this is the characteristic resistance of the ladder.
 :::remember **Use what you already have.**
 ```
 
@@ -8760,6 +9512,20 @@ $x = \dfrac{1 + \sqrt{1 + 4}}{2} = \dfrac{1 + \sqrt5}{2}$
 $x \approx 1.618$
 :::answer
 $R_{in} = \dfrac{1 + \sqrt5}{2}R \approx 1.618R$, the golden ratio. For 1 Ω resistors, $R_{in} \approx 1.618$ Ω.
+:::more **Why the golden ratio?** $R_{in} = R + (R \parallel R_{in})$: $x = 1 + \dfrac{x}{1 + x}$, and this is the same as $x^2 = x + 1$: the equation of the golden ratio.
+
+**Wrong turns**
+- $\dfrac{\sqrt5 - 1}{2} = 0.618$: this is the ladder that begins with a **shunt**.
+- 2R or 1.5R: a few sections only.
+- The minus root: −0.618.
+
+**Convergence:** 2, 1.667, 1.625, 1.619: Fibonacci numbers divided: 2/1, 5/3, 13/8, 34/21.
+
+**With capacitors all C** (series first): $C_{in} = 0.618\,C$: since capacitors behave like 1/R.
+
+**With inductors:** 1.618 L.
+
+**Memorise the pair:** series first 1.618, shunt first 0.618. They differ by exactly 1 ✓ (R in front). For GATE this saves two minutes; the question comes back every few years in new clothes.
 :::remember **Golden ratio: 1.618 R.**
 ```
 
@@ -8776,6 +9542,17 @@ between 1 and 3: (A), (C) out
 $1 + 1 = 2$ ✓
 :::answer
 $R_{in} = \ans{2\ \Omega}$, option (B). The quadratic agrees: $R^2 - R - 2 = 0$ factors as $(R - 2)(R + 1) = 0$.
+:::more **Try before you calculate:** the equation $R = R_s + (R_p \parallel R)$ is a lock; the options are four keys.
+
+**Try the others to see the difference:** 1.5: right side 1 + (2 ∥ 1.5) = 1.857: larger than 1.5: so the true R is higher. 3: 1 + 1.2 = 2.2: lower. So the answer is between: 2 ✓. Even without an exact key you know in which direction to look.
+
+**Wrong turns**
+- Option 1.5 taken as "the middle between 1 and 2".
+- $R_s$ and $R_p$ exchanged: that gives 2.73.
+
+**Friendly numbers:** $R_s = 1, R_p = 2$ → 2; $R_s = 1, R_p = 6$ → 3; $R_s = 2, R_p = 4$ → 4; $R_s = 3, R_p = 6$ → 6. Pattern: 1 : 2 gives $R_p$ itself. Examiners choose these so that the root is whole.
+
+**For number-type questions** without options use the three-times-calculator way.
 :::remember **Between R_s and R_s + R_p.**
 ```
 
@@ -9014,6 +9791,17 @@ $B = 5 + 1 = 6$ branches
 :::answer
 $\ans{N = 4}$ nodes, all 4 of them junctions, and $\ans{B = 6}$ branches.
 Sense check: sum of degrees $= 3\times4 = 12 = 2\times6$ ✓. If the drawing had a plain corner in a wire (only two elements meeting), it would be a node but **not** a junction. That is the usual trap in "count the junctions" questions.
+:::more **Handshakes:** six handshakes use twelve hands. Each branch has two ends, so the degrees add up to 2B.
+
+**Wrong turns**
+- 5 branches: the voltage source forgotten. Some questions say "source with its series resistor is one branch": then count accordingly and say so.
+- More nodes: corners counted.
+
+**Two languages:** a **simple** node joins two elements, a **junction** (principal node) three or more. Nodal analysis needs only the junctions: at a simple node the same current just goes on.
+
+**Change one thing:** put a resistor in series with the source: a new simple node: N = 5, B = 7; junctions still 4. Meshes: 7 − 5 + 1 = 3, as before ✓. So such additions do not make the circuit harder.
+
+**In a graph** only the skeleton counts: resistor, coil or source: each is a line. An ideal voltage source is sometimes shorted and a current source opened before drawing the graph: then the numbers become smaller. Read the definition in the question.
 :::remember **Check: the degrees add up to twice the branches.**
 ```
 
@@ -9109,6 +9897,20 @@ $B = 12$
 :::answer
 $\ans{B = 12}$ branches.
 Check: twigs $= N - 1 = 7$, links $= 5$, total $7 + 5 = 12$ ✓. The usual wrong answer, 13, comes from $B = L + N$, forgetting the "−1".
+:::more **Roads between villages:** 8 villages need 7 roads to be connected. Each further road closes a round trip: 5 round trips: 12 roads.
+
+**Wrong turns**
+- 13: −1 forgotten.
+- 11: −2.
+- 40: multiplied.
+
+**Test the formula on something small:** a triangle: N = 3, B = 3: L = 1 ✓. If you ever doubt the +1 or −1, draw a triangle.
+
+**Turned round:** how many nodes has a graph with 12 branches and 5 loops? $N = B - L + 1 = 8$ ✓.
+
+**If the network is in two separate pieces** (joined only by a transformer''s magnetic field): L = B − N + 2: one more for each piece.
+
+**Where you meet it:** in GATE as a one-mark number question; in programs that count unknowns; in chemistry the same formula counts rings in a molecule. It is Euler''s formula for flat drawings: N − B + windows = 1.
 :::remember **L = B − N + 1.**
 ```
 
@@ -9125,6 +9927,17 @@ $B - N + 1 = 6 - 4 + 1 = 3$
 :::answer
 3 twigs and $\ans{3}$ links; 3 independent KCL equations and 3 independent KVL equations.
 Here both counts happen to be 3. Do not mix up the two formulas: with $B = 7$ the links would be 4 while the twigs stay 3.
+:::more **The skeleton and the extra bones:** three twigs hold all four nodes together; the three links could be cut without any node falling off.
+
+**Wrong turns**
+- Twigs 4, as there are 4 nodes.
+- Links = number of windows of a drawing with crossings: only right for flat drawings.
+
+**Why KCL goes with twigs:** cutting **one** twig (with the links that cross) separates the graph into two parts: one cut-set, one KCL. **Why KVL goes with links:** adding one link to the tree closes exactly one loop: one tie-set, one KVL.
+
+**So the least number of unknowns:** either 3 twig voltages (all other voltages follow) or 3 link currents (all other currents follow).
+
+**Change one thing:** the source is an ideal voltage source: one twig voltage is known: only 2 node equations are left. That is the reason for the counting rule at the end of this chapter.
 :::remember **Twigs N − 1, links B − N + 1.**
 ```
 
@@ -9225,6 +10038,17 @@ $N - 1 = 3$, so $Q$ is $3\times7$
 :::answer
 $A$: $\ans{3\times7}$; tie-set: $\ans{4\times7}$; cut-set: $\ans{3\times7}$.
 Check: $3 + 4 = 7$ = number of branches, as it must be (twigs + links = branches).
+:::more **Reading the names:** incidence = "which branch touches which node"; tie-set = "which branch lies in which loop"; cut-set = "which branch crosses which cut".
+
+**Wrong turns**
+- 4 × 7 for A: that is the **complete** incidence matrix; the reduced one has one row less, because the rows add up to zero.
+- Tie-set and cut-set exchanged.
+
+**Rank:** A: 3, tie-set: 4, cut-set: 3: all full. Complete incidence matrix: also only 3 = N − 1: a favourite one-mark question.
+
+**What stands inside?** Only +1, −1, 0. In A each column has at most two entries: +1 where the branch leaves, −1 where it arrives.
+
+**What can one do with it?** $A\,i = 0$ is KCL; $B\,v = 0$ is KVL; and $A\,B^T = 0$ (with the same order of branches): asked in GATE as an orthogonality statement. The node matrix is $Y = A\,Y_b\,A^T$: exactly how load-flow programs build the Y-bus.
 :::remember **A and cut-set: N − 1 rows. Tie-set: links.**
 ```
 
@@ -9260,6 +10084,18 @@ $2$, so the off-diagonal entry is $-2$
 $3\times3 - (-2)\times(-2) = 9 - 4 = 5$
 :::answer
 $\ans{5}$ trees, by both methods ✓.
+:::more **Three villages, two of them with two roads between them:** keep just two roads so that all are connected. Five ways.
+
+**List:** ac, ad, bc, bd, cd ✓ (ab is the bad one).
+
+**Wrong turns**
+- 6: the loop pair not taken out.
+- 3: as for a simple triangle: the doubled side counted once.
+- Off-diagonal −1 instead of −2: 9 − 1 = 8.
+
+**A second counting way:** trees of the triangle, each with its number of choices: side 1-2 (2 ways) with c, with d: 4; c with d: 1: together 5 ✓. This works whenever only some sides are doubled.
+
+**Why does the determinant count trees?** With all branches of 1 S the node matrix is $AA^T$. Its determinant is the sum over all trees of the product of their conductances: with 1 S each tree gives 1. So with real conductances the same sum is the Δ in Cramer''s rule: here $G_aG_c + G_aG_d + G_bG_c + G_bG_d + G_cG_d$.
 :::remember **Number of trees = det(AAᵀ).**
 ```
 
@@ -9279,6 +10115,23 @@ $3\times8 - 4 - 4$
 $24 - 8 = 16$
 :::answer
 $\ans{16}$ trees. The two trees drawn in this lesson, the "star" round node 2 and the "path" $1 - 0 - 2 - 3$, are two of these 16.
+:::more **Four villages, each joined to each:** $4^2$: 16 ways to keep only three roads.
+
+**Sorted:** 4 stars (one node joined to all others) and 12 paths (4 × 3 × 2 × 1 ÷ 2): 16 ✓. A nice way to remember that nothing is missing.
+
+**Wrong turns**
+- $\binom63 = 20$: all choices of 3 branches: 4 of them are triangles that leave one node out: 20 − 4 = 16 ✓: a third way!
+- $N^N$ or $2^N$ = 16: the second is right by chance.
+
+**Table**
+
+| complete graph | branches | trees |
+|---|---|---|
+| 3 nodes | 3 | 3 |
+| 4 nodes | 6 | 16 |
+| 5 nodes | 10 | 125 |
+
+**When the graph is not complete:** the formula is not allowed: use $\det(AA^T)$ or count choices minus loops. One branch taken from the 4-node graph: 8 trees (by symmetry each branch lies in half of the 16: $16\times\frac36 = 8$ use it).
 :::remember **Complete graph: N^(N−2). Four nodes: 16.**
 ```
 
@@ -9842,6 +10695,16 @@ $V_1 = 48/7 = 6.86$ V
 $\ans{V_1 = 6.86\ \text{V}}$, $\ans{V_2 = 7.43\ \text{V}}$.
 Check node 2: 2 A enters; leaving: $(7.43 - 6.86)/4 + 7.43/4 = 0.14 + 1.86 = 2$ A ✓.
 Sense check: $V_2$ is higher than $V_1$ because the 2 A source pumps current into node 2, so the middle 4 Ω carries a small current from node 2 to node 1.
+:::more **Two water tanks:** one is fed from a high tank (10 V) through a pipe, the other by a pump (2 A). We look for the two water levels.
+
+**Power check:** source 10 V: current $(10 - 6.857)/2 = 1.571$ A: 15.7 W; 2 A source: 7.43 × 2 = 14.9 W: total 30.6 W. Resistors: 1.571² × 2 = 4.94; 6.857²/4 = 11.76; 0.571²/4 = 0.08; 7.43²/4 = 13.8: total 30.6 ✓.
+
+**Wrong turns**
+- 2 A with the wrong sign: enters, so it stands on the other side or with a minus.
+- $\dfrac{V_1 - V_2}{4}$ in both equations: at node 2 it is $\dfrac{V_2 - V_1}{4}$. "My own voltage first" is the safe rule.
+- Forgetting to multiply the right side by 4.
+
+**Superposition as a check:** only 10 V: the 2 Ω sees 4 ∥ 8 = 2.667: V₁ = 5.71; only 2 A: $\left(4 \parallel (4 + 4 \parallel 2)\right) = 2.286$ Ω: V₂ = 4.57 V. And so on: longer: so nodal is the better tool here.
 :::remember **Assume all currents leave; the signs do the rest.**
 ```
 
@@ -9894,6 +10757,21 @@ $(1\times2 + 0.25\times5)/0.4375 = 3.25\times16/7 = 52/7 = 7.43$ V
 :::answer
 Same answers, $\ans{6.86\ \text{V}}$ and $\ans{7.43\ \text{V}}$, with no algebra: the matrix was written just by looking at the circuit.
 Multiply the first row by 4: $4V_1 - V_2 = 20$, exactly equation (i) of the first method ✓.
+:::more **Filling in a form:** no thinking about directions any more: that is why computers work this way.
+
+**Wrong turns**
+- +0.25 beside the diagonal.
+- Voltage 10 V written on the right side: it must be a **current**: 10/2.
+- A current source **leaving** a node: minus on the right.
+- A resistor in series with a current source counted in G: it does not count at all.
+
+**When is inspection allowed?** Only resistors and independent current sources (voltage sources with series resistor changed first). With dependent sources: see example 7.
+
+**Test of the matrix:** symmetric ✓; each diagonal at least as large as the sum of the others in its row ✓: 1 ≥ 0.25. The difference is what goes to ground or to a source: 0.75 = 0.5 + 0.25 ✓.
+
+**From the matrix back to the circuit:** GATE turns it round: "given Y, find the resistor between node 1 and 2": $-\dfrac{1}{G_{12}} = 4$ Ω; to ground: 1/(row sum).
+
+**The Y-bus** of a power system is this matrix with complex numbers.
 :::remember **G matrix: own ones plus, shared ones minus.**
 ```
 
@@ -9928,6 +10806,18 @@ $V_1 = 21/3 = 7$ V, $\quad V_3 = 15/3 = 5$ V
 :::answer
 $\ans{V_1 = 7\ \text{V},\ V_2 = 3\ \text{V},\ V_3 = 5\ \text{V}}$.
 Check node 2: in from node 1: $(7 - 3)/2 = 2$ A; in from node 3: $(5 - 3)/2 = 1$ A; out to ground: $3/1 = 3$ A; $2 + 1 = 3$ ✓.
+:::more **Three houses on a slope,** only neighbours are joined. The middle house gets no water of its own; it is fed from both sides.
+
+**A shorter way:** from node 2 look left: 9 A ∥ 1 Ω + 2 Ω → 9 V with 3 Ω; right: 6 V with 3 Ω; own: 1 Ω. Millman: $V_2 = \dfrac{9/3 + 6/3}{\frac13 + \frac13 + 1} = \dfrac{5}{1.667} = 3$ V ✓: one line! Source transformation plus Millman beats three equations when the nodes form a chain.
+
+**Wrong turns**
+- $G_{13} = -0.5$: no resistor joins them.
+- $G_{22} = 1.5$: the middle node has three resistors.
+- Right side for node 2: 0, not 15.
+
+**Balance of the whole:** 9 + 6 = 15 A in; to ground 7 + 3 + 5 = 15 ✓. This check needs three additions and finds nearly every mistake.
+
+**For a chain** the matrix has numbers only on three diagonals: very quick to solve, also for 1000 nodes.
 :::remember **No resistor between two nodes: 0.**
 ```
 
@@ -9955,6 +10845,19 @@ $2V_2 - 24 + V_2 + V_2 = 0$
 $4V_2 = 24$
 :::answer
 $\ans{V_2 = 6\ \text{V}}$, from **one** equation. Sense check: the two 4 Ω in parallel make 2 Ω, equal to the series 2 Ω, so the 12 V divides equally ✓.
+:::more **A lake whose level is held by a dam:** nobody asks how much water flows in: its height is given.
+
+**Wrong turns**
+- KCL at node 1: the source''s current is unknown: one equation with a new unknown: useless until the end.
+- Three equations for three nodes.
+
+**In the head:** 4 ∥ 4 = 2; divider 2 : 2: 6 V ✓. Always look for this before writing equations.
+
+**The source current afterwards:** (12 − 6)/2 = 3 A; if more resistors hang on node 1, add their currents.
+
+**Change one thing:** a 3 A source into node 2: $\dfrac{V - 12}{2} + \dfrac V2 = 3$: V = 9 V.
+
+**Choice of ground:** put it at one end of the largest number of voltage sources: each of them then gives a node voltage for free. With two sources that share a point: ground **there**: both ends known. This one decision often halves the work. In op-amp circuits the output is such a known (or held) node too: never write KCL there.
 :::remember **V source to ground: that node is known.**
 ```
 
@@ -10006,6 +10909,20 @@ $i = 6 - 8/2 = 6 - 4 = 2$ A (from node 1 to node 2)
 :::answer
 $\ans{V_1 = 8\ \text{V},\ V_2 = 4\ \text{V},\ i = 2\ \text{A}}$.
 Check node 2: 2 A arrives through the source, $V_2/2 = 2$ A leaves through its resistor ✓.
+:::more **Two rooms joined by an escalator of fixed height:** nobody counts the people on it. But all who enter the two rooms together must leave them together.
+
+**Wrong turns**
+- $\dfrac{V_1 - V_2}{0}$: a source has no resistance: division by zero: the sign that a supernode is needed.
+- $V_2 = V_1 + 4$: + end is at node 1.
+- Writing KCL for each node **and** the supernode: one too many: the third follows from the others.
+
+**By source transformation:** 6 A ∥ 2 Ω = 12 V with 2 Ω; loop: (12 − 4)/(2 + 2) = 2 A = i ✓: in one line.
+
+**Power of the 4 V source:** current 2 A enters at +: it **takes** 8 W. The 6 A source gives 48 W; resistors 32 + 8 = 40 ✓.
+
+**Change one thing:** source turned round: $V_2 = V_1 + 4$: $V_1 = 4$, $V_2 = 8$: i = 6 − 2 = 4 A.
+
+**A resistor in parallel with the 4 V source** changes only i, not V₁ and V₂.
 :::remember **Supernode: one KCL + V₁ − V₂ = E.**
 ```
 
@@ -10048,6 +10965,18 @@ $I = 1$ A, $\ V_X = 12 - 2\times1 = 10$ V
 :::answer
 $\ans{I = 1\ \text{A}}$, $V_X = 10$ V.
 Check: the 3 Ω carries $(10 - 4)/3 = 2$ A out of X, and $1 + 1 = 2$ A comes in ✓. Forgetting the 1 A source is the usual slip; it gives a wrong $I$.
+:::more **A thermostat:** the heater (4I) follows a thermometer (I). First read the thermometer in terms of the unknown, then write the balance.
+
+**With $V_X$ as the unknown:** $I = 6 - 0.5V_X$; $4I = 24 - 2V_X$; KCL: $6 - 0.5V_X + 1 = \dfrac{V_X - 24 + 2V_X}{3} = V_X - 8$: $15 = 1.5V_X$: 10 V ✓: also short.
+
+**Wrong turns**
+- Dependent source treated as 4 V: this happens to be right here, since I = 1: dangerous luck!
+- 4I taken as a current: it is a voltage source (look at the diamond: + and − or an arrow).
+- Switching it off in superposition: never.
+
+**Power:** dependent source takes 2 A at its + end: 4 V × 2 A = 8 W absorbed. 12 V gives 12 W, 1 A source 10 W: 22 = 8 + 2 + 12 ✓.
+
+**Without the 1 A source:** 9I = 12: I = 1.33 A: the wrong option.
 :::remember **Controller first in terms of node voltages.**
 ```
 
@@ -10079,6 +11008,19 @@ $\begin{bmatrix}1 & -0.5\\ -0.375 & 0.75\end{bmatrix}\begin{bmatrix}V_1\\V_2\end
 $\ans{V_1 = 8\ \text{V},\ V_2 = 4\ \text{V}}$.
 The off-diagonal entries are $-0.5$ and $-0.375$: **not equal**. The $0.125V_1$ term moved into row 2 only. So with dependent sources, write plain KCL (or write the matrix for the resistors and then add the dependent terms by hand).
 Check node 2: in from node 1: $(8 - 4)/2 = 2$ A; out: $4/4 = 1$ A plus the dependent source''s $0.125\times8 = 1$ A ✓.
+:::more **A one-way influence:** node 1 speaks to node 2 through the dependent source, but node 2 does not answer the same way. So the table is no longer a mirror.
+
+**Wrong turns**
+- $0.125V_1$ put on the right side as a known current.
+- Added to the diagonal: it belongs to column 1 (since $V_1$ controls) and row 2 (since it acts there).
+
+**Where does it go? "Row = where the current flows, column = who controls."** Here: row 2, column 1: −0.5 + 0.125 = −0.375 ✓.
+
+**Meaning:** a circuit whose matrix is not symmetric is not **reciprocal**: source and ammeter may not be exchanged. Transistors and op-amps are of this kind: $g_mv$ is just such a term.
+
+**Check by power:** 6 A × 8 V = 48 W; resistors: 32 + 8 + 4 = 44; dependent source: 1 A × 4 V = 4 W taken ✓.
+
+**Change one thing:** 0.5V₁ instead: −0.5 + 0.5 = 0: node 2 gets nothing: V₂ = 0.
 :::remember **Dependent source: matrix not symmetric.**
 ```
 
@@ -10105,6 +11047,19 @@ $\dfrac{-4\beta}{4} = 3$, so $-\beta = 3$
 :::answer
 $\ans{\beta = -3}$.
 Sense check: to pull 3 A **out** of a node at 0 V, the far end of the 4 Ω must sit **below** zero: $\beta V_x = -12$ V ✓. A sign slip gives $+3$, the usual wrong option.
+:::more **A detective:** he knows the end (V_y = 0) and walks back to the culprit.
+
+**Wrong turns**
+- Setting up both equations with β and solving in letters: right, but three times as long.
+- +3: direction of the current in the 4 Ω.
+- "V_y = 0, so no current in the 2 Ω": there is: it has 4 V across it.
+- Joining V_y to ground: equal potential is not a wire: KCL at V_y still holds.
+
+**Check all currents:** 8 V source: 4 A; down the first 2 Ω: 2 A; to V_y: 2 A; + 1 A = 3 A; through 4 Ω: 12 V down to −12 V ✓.
+
+**Change one thing:** without the 1 A source: 2 A × 4 = 8 V: β = −2.
+
+**The pattern in GATE:** "find R (or k, or β) so that this current is zero": always put the zero in **first**. The zero cuts the circuit into small independent pieces. The same idea solves balanced bridges and op-amp circuits with virtual ground.
 :::remember **Start from what is given, not from the source.**
 ```
 
@@ -10210,6 +11165,20 @@ $I_1 = 3\times0.833 = 2.5$ A
 :::answer
 $\ans{I_1 = 2.5\ \text{A}}$, $\ans{I_2 = 0.833\ \text{A}}$. The 3 Ω carries $I_1 - I_2 = 1.667$ A downwards.
 Check by reduction: the source sees $2 + (3\parallel6) = 2 + 2 = 4$ Ω, so $10/4 = 2.5$ A ✓. Also $3\times1.667 = 5$ V $= 6\times0.833$ ✓ (the 3 Ω and 6 Ω are in parallel).
+:::more **Two roundabouts that share one street:** on the shared street cars of both go in opposite directions: only the difference counts.
+
+**Wrong turns**
+- $3(I_1 + I_2)$: only if one mesh current is drawn anticlockwise.
+- −3(I₁ − I₂) in the second mesh and + in the first with the same sign: "my own current first" in each mesh.
+- Giving $I_1 = 2.5$ as the current of the 3 Ω.
+
+**By inspection:** $\begin{bmatrix}5 & -3 \\ -3 & 9\end{bmatrix}$, right side (10, 0): Δ = 45 − 9 = 36: $I_1 = 90/36 = 2.5$, $I_2 = 30/36 = 0.833$ ✓.
+
+**Are mesh currents real?** Only on the outer branches: there an ammeter shows them. Inside, the meter shows differences.
+
+**Power:** 10 × 2.5 = 25 W; $2.5^2\times2 + 1.667^2\times3 + 0.833^2\times6 = 12.5 + 8.33 + 4.17$ ✓.
+
+**Change one thing:** 3 Ω → 0: mesh 2 gets nothing: I₂ = 0, I₁ = 5 A ✓ from the same equations.
 :::remember **Own R · I minus shared R · neighbour''s I.**
 ```
 
@@ -10270,6 +11239,18 @@ $I_1 = 8/2 = 4$ A, $\quad I_3 = 3/3 = 1$ A
 $\ans{I_1 = 4\ \text{A},\ I_2 = 2\ \text{A},\ I_3 = 1\ \text{A}}$.
 Check mesh 1 by walking: drops $2\times4 = 8$ V and $2\times(4 - 2) = 4$ V; $8 + 4 = 12$ V = the source ✓.
 Check mesh 3: shared 2 Ω carries $I_3 - I_2 = -1$ A, a drop of $-2$ V; 4 Ω drops $4$ V; total $2$ V = the source rise ✓.
+:::more **Three neighbours in a row:** the outer two do not touch: a zero in the corner of the table.
+
+**Wrong turns**
+- Sign of the 2 V source: −2: then other numbers. Rule: walking clockwise, **leaving** through + means a rise: plus on the right side.
+- $R_{22} = 3$: only the two shared ones counted, or the 1 Ω forgotten: 5.
+- All sources plus.
+
+**A shorter way for a chain:** from the right: mesh 3: $I_3 = \dfrac{1 + I_2}{3}$; put into mesh 2, then into mesh 1: always one unknown less: like folding a ladder.
+
+**Power check:** 12 × 4 + 2 × 1 = 50 W; resistors: 2·16 + 2·(4 − 2)² + 1·4 + 2·(2 − 1)² + 4·1 = 32 + 8 + 4 + 2 + 4 = 50 ✓.
+
+**For ac** just write Z instead of R: the same table. **With mutual inductance** extra terms ±jωM come beside the diagonal: then inspection needs care with the dots.
 :::remember **R matrix: like the G matrix, with ohms.**
 ```
 
@@ -10295,6 +11276,19 @@ $10 = 5I_1 - 3$
 $5I_1 = 13$, so $I_1 = 2.6$ A
 :::answer
 $\ans{I_1 = 2.6\ \text{A}}$, from **one** equation. The shared 3 Ω carries $2.6 - 1 = 1.6$ A.
+:::more **A conveyor belt on the outer edge:** it moves 1 A, whatever happens: so the roundabout on this side is fixed.
+
+**Wrong turns**
+- KVL round mesh 2: the voltage of the current source is unknown: do not write it.
+- $I_2 = -1$: if the source pointed up: then $10 = 2I_1 + 3(I_1 + 1)$: 1.4 A.
+
+**By nodal:** $\dfrac{V - 10}{2} + \dfrac V3 + 1 = 0$: 5V = 24: V = 4.8 V; $I_1 = 5.2/2 = 2.6$ ✓: also one equation.
+
+**Voltage across the source afterwards:** 4.8 V, the same as over the 3 Ω. Power: 1 A flows from + to − through it: it **takes** 4.8 W. So a current source may be a load, like a battery being charged.
+
+**A resistor in series with the current source** (say 6 Ω kept): $I_1$ does not change; only the voltage of the source: 4.8 − 6 = −1.2 V: now it gives 1.2 W.
+
+**Counting rule:** every current source saves the mesh method one equation.
 :::remember **I source on the edge: mesh current known.**
 ```
 
@@ -10344,6 +11338,18 @@ $v = (3 + 1)\times4 = 16$ V
 :::answer
 $\ans{I_1 = 2\ \text{A},\ I_2 = 4\ \text{A}}$, $v = 16$ V.
 Check from the left-hand path: $20 - 2\times2 = 16$ V ✓ (both paths from the bottom wire to the top of the source must give the same voltage).
+:::more **Two gardens with a common fence of unknown height:** walk round both together: the fence does not come into it.
+
+**Wrong turns**
+- A term "2 × something" for the current source in KVL.
+- $I_1 - I_2 = 2$: the arrow points **up**: against $I_1$: gives $20 = 6I_2 + 4$: 2.67 and 4.67 A.
+- Only the outer KVL without the source''s rule: two unknowns, one equation.
+
+**By nodal in one line:** top middle node v: $\dfrac{v - 20}{2} + \dfrac v4 = 2$: 3v = 48: v = 16 ✓. A supermesh always means: nodal is probably shorter.
+
+**Power:** 20 V × 2 A = 40 W; source 2 A × 16 V = 32 W: total 72. Resistors: 8 + 16 × 4 = 72 ✓.
+
+**The mirror image:** supermesh ↔ supernode; current source between meshes ↔ voltage source between nodes; $I_2 - I_1 = 2$ ↔ $V_1 - V_2 = E$. If you know one, you know both: this is called duality.
 :::remember **Supermesh: one KVL outside + the source''s own rule.**
 ```
 
@@ -10387,6 +11393,18 @@ $I_x = 5 - 4 = 1$ A, so the dependent source is $2$ V
 $\ans{I_1 = 5\ \text{A},\ I_2 = 4\ \text{A},\ I_x = 1\ \text{A}}$.
 Check mesh 2: drops $1\times4 + 2\times(4 - 5) = 4 - 2 = 2$ V = rise of the 2 V dependent source ✓.
 In matrix form the rows are $4I_1 - 2I_2 = 12$ and $-4I_1 + 5I_2 = 0$: the off-diagonal entries $-2$ and $-4$ are **not equal**, because the dependent source added $-2I_1$ and $+2I_2$ to row 2 only.
+:::more **The boss sits in the shared street:** so what he reports is a difference: $I_1 - I_2$.
+
+**Wrong turns**
+- Dependent source with + at the top: then a drop: $3I_2 - 2I_1 = -2I_1 + 2I_2$: $I_2 = 0$: quite another answer. So read the drawing twice.
+- $I_x = I_1 + I_2$.
+- $2I_x$ taken as 2 A.
+
+**By nodal:** middle top node V: $I_x = V/2$; $\dfrac{V - 12}{2} + \dfrac V2 + \dfrac{V + 2I_x}{1} = 0$: with $2I_x = V$: $V - 6 + 2V = 0$: V = 2 V ✓: $I_x = 1$: one equation instead of two.
+
+**Power:** 12 × 5 = 60 W given; dependent source: 4 A × 2 V = 8 W given; resistors: 50 + 2 + 16 = 68 ✓.
+
+**Rule for dependent sources in both methods:** first sentence of your solution: the controller in terms of the unknowns. After it, they behave like ordinary sources.
 :::remember **Controller first in terms of mesh currents.**
 ```
 
@@ -10422,6 +11440,17 @@ $6V = 30$, so $V = 5$ V
 $I_1 = \dfrac{10 - 5}{2} = 2.5$ A, $\quad I_2 = \dfrac{5}{6} = 0.833$ A
 :::answer
 The same $\ans{2.5\ \text{A}}$ and $\ans{0.833\ \text{A}}$, with one equation instead of two. Counting first saved half the work.
+:::more **The same mountain, two paths:** look at the map before you start.
+
+**When is nodal shorter?** Many parallel branches, few nodes; current sources; one end grounded; op-amps and transistors. **When is mesh shorter?** Long chains of series elements, voltage sources with series resistors, two or three windows.
+
+**Wrong turns**
+- Counting all three nodes: the source top is known (10 V), the bottom is zero.
+- Mesh for a drawing with crossing wires: not planar: mesh is not allowed; nodal always is.
+
+**No equation at all is better still:** 3 ∥ 6 = 2: divider: 5 V ✓. So the true order is: (1) reduce, (2) transform, (3) count, (4) nodal or mesh.
+
+**From node voltages to everything else** is only Ohm''s law; from mesh currents too. So after solving, any other question on the circuit takes seconds: read both parts of a linked question before you choose the method.
 :::remember **Count before you start.**
 ```
 
@@ -10437,6 +11466,18 @@ $(6 - 1) - 2 = 5 - 2 = 3$
 $(10 - 6 + 1) - 1 = 5 - 1 = 4$
 :::answer
 Nodal needs $\ans{3}$, mesh needs $\ans{4}$: choose **nodal**.
+:::more **Two queues at the counter:** count the people before you join one.
+
+**Wrong turns**
+- Nodal: 6 − 1 = 5: sources not subtracted.
+- Mesh: subtracting the voltage sources: each method profits from its **own** kind: nodal ← voltage sources, mesh ← current sources.
+- B − N = 4 without +1: 3 after subtraction: a tie that does not exist.
+
+**Does a dependent source save an equation?** Yes, a dependent voltage source also fixes a voltage relation (supernode): the count is the same; but its controller must be written as one extra small relation.
+
+**A voltage source with a series resistor:** if you treat the pair as one branch, there is one node and one branch less: 5 nodes, 9 branches: then N is already smaller, and this source must not be subtracted once more.
+
+**For large networks** (load flow with thousands of buses) nodal always wins: few neighbours per bus, matrix full of zeros. That is why power engineers speak of Y-bus and seldom of loops.
 :::remember **Nodal: N − 1 − V sources. Mesh: B − N + 1 − I sources.**
 ```
 

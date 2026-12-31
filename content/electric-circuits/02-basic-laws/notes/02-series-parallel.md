@@ -52,6 +52,19 @@ $20$ V ✓
 $8$ W, $12$ W, $20$ W
 :::answer
 $R_{eq} = 10$ Ω, $I = 2$ A, voltages 4, 6, 10 V, powers 8, 12, 20 W. The 5 Ω takes the biggest voltage and the biggest power, as "power in proportion to $R$" says.
+:::more **One narrow road with three speed breakers:** every car passes all three. The highest one costs the most time.
+
+**Wrong turns**
+- Different currents: 20/2, 20/3, 20/5: each resistor was given the full 20 V. That is parallel.
+- Power: $V^2/R$ with 20 V.
+
+**Shortest way:** shares 2 : 3 : 5 of 10 parts: 20 V gives 4, 6, 10 at once. The current is not even needed.
+
+**Total power:** 20 × 2 = 40 = 8 + 12 + 20 ✓.
+
+**Change one thing:** in parallel across 20 V: currents 10, 6.67 and 4 A, powers 200, 133 and 80 W: now the **smallest** resistor is the hottest. A classic question: a 60 W and a 100 W bulb: in parallel the 100 W is brighter, in series the 60 W, because it has the larger resistance.
+
+**Why are houses wired in parallel?** Each device gets the full 230 V and can be switched alone.
 :::remember **Series: V and P both go with R.**
 ```
 
@@ -112,6 +125,18 @@ $\tfrac66 = 1$ S
 $\ans{1\ \Omega}$
 :::answer
 $R_{eq} = 1$ Ω, which is smaller than the smallest (2 Ω) ✓.
+:::more **Three doors in a hall:** each extra door lets more people out per minute, even a small one. So one more path can only lower the resistance.
+
+**Wrong turns**
+- $\dfrac{2\cdot3\cdot6}{2 + 3 + 6} = 3.27$: product over sum works for **two** only.
+- 11 Ω: series.
+- Answer 1 S written as ohms by luck: do not forget the last step 1/G. With 2 S it would be 0.5 Ω.
+
+**In two steps:** 3 ∥ 6 = 2, then 2 ∥ 2 = 1 ✓. Look for friendly pairs: 3 and 6 → 2; 4 and 12 → 3; 10 and 15 → 6; 20 and 30 → 12.
+
+**Estimate:** with n equal resistors R/n. Here the smallest is 2; the others together are also 2: so 1.
+
+**Current shares:** 3 : 2 : 1 for 2, 3 and 6 Ω: just the tops of the fractions. With 12 A: 6, 4 and 2 A. So the step with the common denominator already gave the current divider.
 :::remember **Parallel: less than the smallest.**
 ```
 
@@ -130,6 +155,20 @@ $6/5 = 1.2$
 $300\times1.2 = \ans{360\ \Omega}$
 :::answer
 360 Ω. A common factor comes out of a parallel combination just as it does out of a series one, because every resistance in the network is scaled by the same number.
+:::more **Counting in packets of 300:** two packets and three packets in parallel make 1.2 packets.
+
+**Wrong turns**
+- 1500 Ω: added.
+- 1.2 Ω: forgotten to multiply back.
+- $300^2\times1.2$: product over sum scales with 300, not with its square, because one 300 cancels.
+
+**Estimate first:** less than 600; equal ones (600 ∥ 600) would give 300, and the other is larger: so between 300 and 600 ✓.
+
+**Handy forms with ratio n:** $R \parallel nR = \dfrac{n}{n + 1}R$: ratio 1.5: 0.6 × 600 = 360 ✓. For n = 2: ⅔; n = 3: ¾; n = 9: 0.9.
+
+**For large ratios:** 600 ∥ 60 000 = 594: the large one hardly matters: within 1%. This is used in transistor circuits all the time: "neglect what is 100 times larger in parallel, and 100 times smaller in series."
+
+**The same trick** works for whole networks: take 300 out of every resistor, solve with small numbers, multiply at the end.
 :::remember **Take out the common factor.**
 ```
 
@@ -146,6 +185,18 @@ $R_1R_2 = 18$
 $3 + 6 = 9$ ✓
 :::answer
 $\ans{3\ \Omega}$ and $\ans{6\ \Omega}$. Check: $3 \parallel 6 = 18/9 = 2$ Ω ✓.
+:::more **A riddle from school:** sum 9, product 18. The two numbers solve $x^2 - 9x + 18 = 0$: $x = \dfrac{9 \pm \sqrt{81 - 72}}{2} = \dfrac{9\pm3}{2}$: 6 and 3 ✓. Use this when the numbers are not friendly.
+
+**Wrong turns**
+- 9 × 2 taken as the sum.
+- (2, 9): product 18, but sum 11.
+- (4, 5): sum 9, but parallel 2.22.
+
+**Is there always a solution?** Only if series ≥ 4 × parallel: 9 ≥ 8 ✓. Two equal resistors give exactly 4 times. A question with series 7 and parallel 2 would be impossible.
+
+**A practical use:** you have two resistors in a sealed box with three leads and measure ends in series and in parallel: now you know both without opening.
+
+**The same riddle returns:** two capacitors (series and parallel exchanged), the poles of a second-order circuit (sum and product known), eigenvalues of a 2 × 2 matrix from trace and determinant.
 :::remember **Sum 9, product 18: 3 and 6.**
 ```
 
@@ -162,6 +213,19 @@ $18\times\dfrac13$
 $\ans{6\text{ W}}$
 :::answer
 6 W. Second way: $V^2 = 18\times2 = 36$, so $V = 6$ V, and $P_6 = 36/6 = 6$ W ✓.
+:::more **Two taps on one water tank:** the pressure is the same; the wider tap gives more. So less resistance, more power.
+
+**Wrong turns**
+- 54 W: 18 × 3: that is the rule for **series**.
+- 2 W: ratio squared: $V^2$ is common, so only one R counts.
+
+**Which formula?** Look for what is shared: same V → use $V^2/R$. Same I → use $I^2R$. With this one question you never mix the two rules.
+
+**Everything else:** V = 6 V; currents 3 A and 1 A; total 4 A; total power 24 W = 6 × 4 ✓; $R_{eq} = 1.5$ Ω: $36/1.5 = 24$ ✓.
+
+**Change one thing:** the same two in series with 18 W in the 2 Ω: $I = 3$ A, the 6 Ω gets 54 W and the source must give 24 V.
+
+**At home:** the lamp marked with more watts has the lower resistance: 100 W at 230 V: 529 Ω; 1000 W iron: 53 Ω.
 :::remember **Parallel: P ∝ 1/R.**
 ```
 
@@ -194,6 +258,17 @@ M = B
 $\ans{4\ \Omega}$
 :::answer
 $R_{AB} = 4$ Ω. Same result by the rule $R \parallel 0 = 0$: $6 \parallel 3 \parallel 0 = 0$, so $R_{AB} = 4 + 0$ ✓.
+:::more **A shortcut across the garden:** once there is a free path, nobody walks through the bushes. And a path that ends at a wall is not used either.
+
+**Wrong turns**
+- 6 ∥ 3 = 2, so 4 + 2 = 6 Ω: the plain wire overlooked. This is the main trap.
+- Adding the 5 Ω: no current can flow in it, since it cannot get out at the free end.
+
+**What is still true at the loose end?** The free end has the voltage of M: no current, no drop. So a voltmeter there would show $V_M$. That is a frequent second question.
+
+**Change one thing:** cut the plain wire: 4 + 2 = 6 Ω; join the free end of the 5 Ω to B: 4 + (6 ∥ 3 ∥ 5) = 4 + 1.43 = 5.43 Ω.
+
+**A quick search list before each reduction:** (1) plain wire across an element: delete the element; (2) loose end: delete; (3) both ends on the same node: delete; (4) equal potentials: join or cut.
 :::remember **Look for shorts and loose ends before any calculation.**
 ```
 
@@ -220,6 +295,18 @@ $1.2\ \Omega$ (panel c)
 $\ans{3\ \Omega}$ (panel d)
 :::answer
 $R_{AB} = 3$ Ω. Sense check: it must be more than the series parts alone ($1 + 0.8 = 1.8$ Ω) and less than if the P–S part were open, so it is reasonable ✓.
+:::more **Folding a paper from the far edge:** you cannot fold the front first, because the rest hangs on it.
+
+**Wrong turns**
+- Starting at A: 1 + 3: the 1 Ω is in series with **everything** behind P, not with one resistor.
+- Taking 2 Ω and the three paths as parallel: the 2 Ω stands before Q, so it is in series with the whole group.
+- Forgetting the 0.8 Ω at the end.
+
+**When are two resistors in series?** Only if the node between them has nothing else attached. **In parallel?** Only if both ends are the same two nodes. Say these two sentences at each step.
+
+**Now walk forward for currents:** with 30 V: 10 A enters; P to S has 12 V: the 3 Ω takes 4 A, the 6 Ω 2 A, the path through Q 4 A. There 4 A × 1 Ω = 4 V is left at Q-S; the 1 + 1 path gets 2 A ✓ (4 + 2 + 4 = 10).
+
+So the redrawn pictures are not waste: you read them backwards for the currents.
 :::remember **From the end towards the terminals.**
 ```
 
@@ -259,6 +346,25 @@ $25/10$
 $\ans{2.5\ \mu\text{F}}$
 :::answer
 2.5 µF. Sense check: in series the result is smaller than either part (smaller than 5 µF) ✓.
+:::more **Why turned round?** Two plates side by side are one bigger plate: more room for charge. One behind the other, the gaps add up: a thicker gap holds less.
+
+**Wrong turns**
+- Resistor rules used: 2 ∥ 3 = 1.2, + 5 = 6.2 µF.
+- 10 µF: all added.
+
+**Follow the charge with 10 V:** total $Q = 2.5\times10 = 25$ µC. The 5 µF has 25/5 = 5 V, the pair also 5 V. In the pair: 2 × 5 = 10 µC and 3 × 5 = 15 µC: together 25 ✓.
+
+**Who gets the most voltage in series?** The **smallest** capacitor: this decides which one breaks down first.
+
+**The three side by side**
+
+| | series | parallel |
+|---|---|---|
+| R | add | product/sum |
+| L (not coupled) | add | product/sum |
+| C | product/sum | add |
+
+So only C is the odd one: remember just this.
 :::remember **C is the reverse of R.**
 ```
 
@@ -291,6 +397,18 @@ $2.5\ \Omega$
 $-5\times2.5 = \ans{-12.5\text{ V}}$
 :::answer
 $V = -12.5$ V: the top node is 12.5 V **below** the bottom one. The resistors carry 5 A **up** (bottom to top), which is what the sources take out of the node.
+:::more **A water tank with taps and pumps:** one pump brings 2.5, two pumps take away 7.5: 5 per second are missing. They must flow in through the two pipes from the lake below: so the tank stands lower than the lake.
+
+**Wrong turns**
+- +12.5 V: the sign of the net current forgotten.
+- 10 A: all three sources added without looking at the arrows.
+- 5 + 5 = 10 Ω: the resistors have the same two ends: parallel.
+
+**With KCL:** $\dfrac V5 + \dfrac V5 + 2.5 + 5 - 2.5 = 0$: $0.4V = -5$ ✓.
+
+**Change one thing:** if a 10 V battery were put directly across the two nodes, V would be 10 V, whatever the current sources do.
+
+**Power:** resistors: $2\times\dfrac{12.5^2}{5} = 62.5$ W. The drawing sources give: $12.5\times7.5 = 93.75$; the feeding source **takes** $12.5\times2.5 = 31.25$: difference 62.5 ✓. So a current source may also be a load: look at voltage and arrow together.
 :::remember **Add the current sources to one, then V = I · R.**
 ```
 
@@ -309,6 +427,17 @@ $\ans{4\text{ A}}$
 $4 + 2.4 = 6.4$ A
 :::answer
 The load current stays 4 A. Only the source's own current rises (to 6.4 A).
+:::more **A very big shop:** another customer at the next counter does not slow yours down. An ideal source has endless counters.
+
+**Wrong turns**
+- "The current divides, so the 3 Ω gets less": the total current is not fixed; it grows.
+- 12/(3 ∥ 5) = 6.4 A given as the load current.
+
+**The mirror image:** a resistor in **series** with an ideal **current** source also has no influence on the rest. Both kinds can be crossed out when only the load is asked. They still change the source's own power: here from 48 to 76.8 W.
+
+**What if the source is real?** With 1 Ω inside: before: 12/4 = 3 A. After: 3 ∥ 5 = 1.875: total 2.875: 4.17 A, terminal voltage 7.83 V, load 2.61 A: now the neighbour **is** felt. At home: the light dims for a moment when the pump starts.
+
+**In Thevenin questions:** such a parallel resistor vanishes: the source is shorted, and with it the resistor.
 :::remember **Parallel on an ideal V source: no influence.**
 ```
 

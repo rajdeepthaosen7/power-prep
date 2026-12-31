@@ -34,6 +34,18 @@ $= \dfrac{5 \times 10^{12}}{12\,566} = 3.98 \times 10^{8}\ \Omega$
 :::step Multiply.
 $3.98 \times 10^{8} \times 0.588 = 2.34 \times 10^{8}\ \Omega$
 :::answer $\ans{R_{\text{ins}} \approx 234\ \text{M}\Omega}$
+:::more **A long hose with tiny pores:** twice the length, twice the pores: twice the leak: half the resistance.
+
+**Wrong turns**
+- R = 0.5 + 0.4 with 1 cm as the **radius**: 1.4/1: read diameter and radius carefully.
+- $R \propto l$: 936 MΩ for 4 km: conductor thinking. Right: 117 MΩ.
+- log₁₀.
+
+**Where does ln come from?** Thin tubes one round the other: $dR = \dfrac{\rho\,dx}{2\pi xl}$: the inner tubes are narrow and count most.
+
+**Ratio questions** (very common): "20 km has 50 MΩ, how much has 5 km?" 200 MΩ. "Conductor diameter and thickness changed": compare the ln.
+
+**Test in the field:** a megger with 1 or 5 kV; good: some hundred MΩ per km. Wet insulation: a few MΩ. It also falls strongly with temperature: about half for each 10 °C: so note the temperature with each reading.
 :::remember **R = ρ/(2πl)·ln(R/r). Longer: less.**
 ```
 
@@ -60,6 +72,21 @@ $R_i = \dfrac{600 \times 900}{600 + 900} = 360\ \text{M}\Omega$
 :::step Ratio.
 $\dfrac{360 \times 10^6}{1.2}$
 :::answer $\ans{3 \times 10^{8}\ (= 300 \times 10^{6})}$
+:::more **Two hoses joined end to end:** the water has one long way, but the pores of both leak.
+
+**Wrong turns**
+- 1500/1.2: both added.
+- 750 MΩ: the mean.
+
+**In conductance:** $\frac{1}{600} + \frac{1}{900} = \frac{5}{1800}$ → 360 ✓.
+
+**What if the cables lie in parallel** (both ends joined)? Conductors: 0.7 ∥ 0.5 = 0.292 Ω; insulation: also parallel: 360 MΩ. So the insulation is **always** in parallel.
+
+**What can one read from the cables?** Same type: R_c·R_i would be the same for each: 420 and 450: nearly.
+
+**Capacitances** of joined cables: add as well (parallel to the sheath): the same thinking.
+
+**Exam habit:** ask for each quantity "in which direction does the current flow?" Along the cable: series. Outwards: parallel. Then no formula has to be remembered.
 :::remember **Conductor adds, insulation in parallel.**
 ```
 
@@ -83,6 +110,18 @@ $4\ \text{M} \parallel 50\ \text{k} = \dfrac{4000 \times 50}{4050}\ \text{k} = 4
 :::step The circuit is: positive core → (49.4 kΩ) → earth → (6 MΩ) → negative core. Divider:
 $V_V = 1000 \times \dfrac{49.4}{49.4 + 6000}$
 :::answer $\ans{V_V \approx 8.2\ \text{V}}$
+:::more **An honest person between two giants:** the small meter pulls the core down to nearly earth potential.
+
+**Wrong turns**
+- 400 V: the divider 4 : 6 without the meter: this is the true voltage **before** it is connected.
+- 1000 V.
+- The 6 MΩ in parallel as well: the far side is −.
+
+**So the reading is not wrong,** it is the new state: the meter has changed the system.
+
+**What is it good for?** From two readings (+ to earth, − to earth) one finds both insulation resistances: a classic test for dc supplies in substations (220 V battery): nobody has to switch off. Formulas: $R_+ = R_V\dfrac{V - V_1 - V_2}{V_2}$, $R_- = R_V\dfrac{V - V_1 - V_2}{V_1}$.
+
+**Check:** $V_1 = 8.2$ (at +), $V_2 = 1000\times\dfrac{49.6}{49.6 + 4000} = 12.2$: $R_+ = 50\,\text k\times\dfrac{979.6}{12.2} = 4.0$ MΩ ✓.
 :::remember **It is a simple divider: 49 kΩ against 6 MΩ.**
 ```
 

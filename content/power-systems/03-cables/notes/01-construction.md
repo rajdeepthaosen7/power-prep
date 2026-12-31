@@ -42,6 +42,21 @@ $314 \times 0.3 \times 10^{-6} \times 76\,200 = 7.2$ A per km
 700 / 7.2 = 97 km
 :::answer
 After about **100 km** the cable is full of its own charging current and can carry no load at all. Long submarine links therefore use **d.c.** (chapter 17), where there is no steady charging current.
+:::more **A long garden hose that drinks:** before the first drop comes out at the end, the hose itself has to be filled, a hundred times a second.
+
+**Wrong turns**
+- 132 kV: line voltage: 56 km.
+- $\dfrac{V}{\omega C}$.
+
+**How much of the rating is lost at half the length?** 48 km: 350 A charging current, at right angles to the load current: $\sqrt{700^2 - 350^2} = 606$ A remain for load: only 13% less. So the trouble grows slowly at first and then suddenly.
+
+**Compare with a line in the air:** 0.01 µF/km: 0.24 A/km: 30 times less: there 100 km is nothing.
+
+**Helps:** reactors at both ends take half of the charging current each: twice the length is possible.
+
+**Real life:** wind farms far out at sea: up to about 80 km ac, beyond that dc.
+
+**Reactive power:** 97 km × 7.2 A: $\sqrt3\times132\times0.7 = 160$ MVAr: a cable network in a city raises the voltage at night.
 :::remember **I_c = ωCV per km. Long: use DC.**
 ```
 

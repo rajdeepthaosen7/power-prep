@@ -36,6 +36,20 @@ $V_{\text{ph}} = 11\,000/\sqrt3 = 6351\ \text{V}$
 :::step $I_c = \omega C_N V_{\text{ph}}$.
 $314.16 \times 1.25 \times 10^{-6} \times 6351 = 2.49\ \text{A}$
 :::answer $\ans{I_c \approx 2.5\ \text{A per phase}}$
+:::more **A star and a triangle of springs:** change the triangle into a star and simply add.
+
+**Wrong turns**
+- $C_s + C_c = 0.75$ or $C_s + C_c/3$: for **capacitors** delta to star is × 3 (their impedance ÷ 3).
+- 11 kV instead of 6.35: 4.3 A.
+- Total of the three phases: "per phase" is asked.
+
+**MVAr:** $3\times6.351\times2.49 = 47.5$ kVAr = $\omega C_NV_L^2$ ✓ (314 × 1.25 µ × 121 × 10⁶).
+
+**Where does the 3 come from?** The current of core 1 through $C_c$ to core 2 and core 3: $\omega C_c(V_{12} + V_{13}) = 3\omega C_cV_1$, since $V_2 + V_3 = -V_1$: $2V_1 - (V_2 + V_3) = 3V_1$ ✓.
+
+**With three separate screened cores (H-type, SL-type)** $C_c = 0$: each core has its own earth: the field is purely radial: better for high voltages: above 33 kV always.
+
+**In a ring main** the no-load cable current is a common reason for a leading power factor at night.
 :::remember **C_N = C_s + 3C_c. Phase voltage.**
 ```
 
@@ -68,6 +82,20 @@ $C_c = (1.0 - 0.6)/2 = 0.2\ \mu\text{F}$
 :::step Capacitance to neutral.
 $C_N = 0.6 + 3 \times 0.2 = 1.2\ \mu\text{F}$ (check: $1.5 \times 1.0 - 1.8/6 = 1.2$ ✓)
 :::answer $\ans{C_s = 0.6,\ C_c = 0.2,\ C_N = 1.2\ \mu\text{F}}$
+:::more **Two weighings to find two unknown weights.**
+
+**Wrong turns**
+- $C_s = 1.8$: three in parallel.
+- Second test: $C_s + C_c$: the core sees **both** neighbours: 2.
+- $C_N = C_s + C_c$.
+
+**Draw it:** test 2: core 3 against (1, 2, sheath) joined: from 3 go $C_s$, $C_c$, $C_c$: all to the same point ✓. Between 1, 2 and the sheath nothing has voltage.
+
+**The third possible test:** between two cores, third left free: $C_{12} = \dfrac{C_s + 3C_c}{2} = \dfrac{C_N}{2}$: 0.6 µF: so $C_N$ = twice this reading: only **one** measurement needed: the favourite of GATE: "capacitance between any two cores is 0.6: find the capacitance to neutral": 1.2.
+
+**The formula of the check:** $C_N = \frac32C_2 - \frac16C_1$ ✓: no need to learn it if you can draw.
+
+**Another case** (say the third core joined to the sheath): do not search for a formula: draw the six capacitors and see which ones share both ends.
 :::remember **C₁ = 3C_s, C₂ = C_s + 2C_c.**
 ```
 

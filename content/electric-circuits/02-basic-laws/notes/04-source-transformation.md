@@ -52,6 +52,20 @@ $\ans{3.75\text{ A}}$
 $4\ \Omega$
 :::answer
 3.75 A in parallel with 4 Ω, arrow towards the old + terminal. Check: a short across either form draws 3.75 A; either form on open circuit shows $3.75\times4 = 15$ V ✓.
+:::more **Two shops with the same goods and the same prices:** for the customer there is no difference, whatever happens in the store room.
+
+**Wrong turns**
+- 60 A: 15 × 4.
+- Resistor left in series with the current source: it must move **beside** it.
+- Arrow away from the old +: current must leave where the + was.
+
+**Test with any load, say 6 Ω:** voltage form: 15/10 = 1.5 A. Current form: $3.75\times\dfrac{4}{10} = 1.5$ ✓.
+
+**When is it impossible?** An ideal voltage source without resistor (R = 0) has no current form: 15/0. An ideal current source without a parallel resistor has no voltage form.
+
+**What is it good for?** Many branches meet at one node: turn all into current form and add. A long chain: turn into voltage form and add. Which way depends on what stands next to the source.
+
+**For dependent sources too,** but never swallow the element that controls them.
 :::remember **E in series with R → E/R beside R.**
 ```
 
@@ -66,6 +80,19 @@ The equivalent $\find{E}$ in series with $R$.
 $\ans{30\text{ V}}$
 :::answer
 30 V in series with 5 Ω, with + at the terminal the arrow pointed to.
+:::more **The open box:** 6 A run round inside and make 30 V at the terminals. That is all the outside can see.
+
+**Wrong turns**
+- 1.2 V: 6/5.
+- 5 Ω left in parallel: then the voltage source would fix 30 V and the 5 Ω would do nothing.
+
+**Test:** short circuit: 30/5 = 6 A ✓.
+
+**Change one thing:** a second resistor of 20 Ω in parallel with the source: first put 5 ∥ 20 = 4 Ω together, then transform: 24 V with 4 Ω. Always collect parallel resistors **before** changing the form.
+
+**A chain in GATE style:** 6 A ∥ 5 Ω, then 5 Ω in series, then a 10 Ω load: 30 V with 10 Ω in all; load current 30/20 = 1.5 A: three steps in the head.
+
+**Real life:** a solar cell is nearly a current source with a large parallel resistance; a battery is nearly a voltage source with a small series one. Both can be written both ways, but one form is always the natural one.
 :::remember **I beside R → I·R in series with R.**
 ```
 
@@ -88,6 +115,19 @@ $3$ A
 $18$ W
 :::answer
 The load gets 2 A (12 W) from both forms, but the internal losses are **8 W** and **18 W**. Equivalent outside, not inside.
+:::more **The same salary, different expenses:** from outside both families look alike.
+
+**How different can it be?** With an open terminal: voltage form: no loss at all. Current form: $5^2\times2 = 50$ W burn all the time. With a short: 50 W and 0 W. Just the opposite.
+
+**Wrong turns**
+- "Equivalent, so equal loss."
+- Efficiency calculated from the transformed circuit: 12/20 = 60% for the voltage form, 12/30 = 40% for the current form.
+
+**Rule:** after a transformation, everything **outside** the box is right: load current, load voltage, load power. For questions about the original resistor or source go back to the original drawing.
+
+**How to find the original current afterwards:** take the terminal voltage (6 V), put it on the old circuit: $(10 - 6)/2 = 2$ A: ✓.
+
+**The same warning holds for Thevenin and Norton:** their resistor is not a real thing you could touch.
 :::remember **Transform for the load, never for the loss inside.**
 ```
 
@@ -120,6 +160,18 @@ $7$ eighths
 $\dfrac{39}{28} \approx \ans{1.39\text{ A}}$
 :::answer
 About 1.39 A through the 5 Ω (it is in series with the 3 Ω, so the 8 Ω path's current is the 5 Ω's current). This is the same divider as in lesson 3.
+:::more **Four streams into one lake:** as currents they simply add; then the lake drains through all pipes.
+
+**By nodal analysis as a check:** $\dfrac{V - 15}{4} + \dfrac V2 + \dfrac V8 = 6$; × 8: $2V - 30 + 4V + V = 48$: V = 78/7 = 11.14 V; /8 = 1.39 A ✓. The same work: transformation is nodal analysis in pictures.
+
+**Wrong turns**
+- 15 V added to 6 A.
+- The 4 Ω forgotten after the transformation: it now stands beside the others and takes current: shares 4 : 1 of 5 instead of 1 of 7.
+- 3 + 5 treated as two branches.
+
+**Current in the original 4 Ω:** go back: $(15 - 11.14)/4 = 0.96$ A, not the 2.79 A of the transformed picture.
+
+**Hint for choosing:** current sources already there and branches side by side: current form. That is the case here.
 :::remember **Many branches on one node: make them all current sources.**
 ```
 
@@ -142,6 +194,20 @@ $15\ \Omega$
 $\ans{2.67\text{ A}}$
 :::answer
 About 2.67 A through the 5 Ω, flowing from the 10 A (stronger) side towards the 5 A side.
+:::more **Two pumps facing each other through one pipe:** the stronger one wins, only the difference moves water.
+
+**Wrong turns**
+- 80 V: sources added: both + ends are up, so round the loop one is walked from − to +, the other from + to −.
+- 15 A − 5 A and divider: no, the resistors 4 and 6 Ω take part of the currents.
+- 4 and 6 Ω in parallel: they are in different ends.
+
+**Node voltages:** left 20 + 2.67 × 4 = 30.7 V, right 60 − 2.67 × 6 = 44 V: difference 13.3 = 2.67 × 5 ✓.
+
+**Back in the original:** 4 Ω carries 30.7/4 = 7.67 A = 5 + 2.67 ✓: a nice check.
+
+**Change one thing:** the right source turned round: 20 + 60 = 80 V: 5.33 A.
+
+**No current in the middle** if both ends have the same open voltage: 5 × 4 = 10 × R: R = 2 Ω: like a balanced bridge.
 :::remember **In a chain: make them all voltage sources.**
 ```
 
@@ -194,6 +260,22 @@ $\approx \ans{86.5\text{ V}}$
 $\approx \ans{4.32\text{ A}}$
 :::answer
 About 86.5 V on the bus and 4.32 A in the 20 Ω load. (Not a weighted average of the batteries here, because the plain 20 Ω branch pulls the voltage down.)
+:::more **A committee:** each member wants his own voltage and has as many votes as siemens. The plain resistor votes for 0 V.
+
+**Without the plain resistor:** 16/0.135 = 118.5 V: a true weighted mean between 80 and 200 ✓. With it: 86.5.
+
+**Wrong turns**
+- Plain 20 Ω left out below.
+- The mean of the four voltages: 135 V.
+- Signs: a battery with its + at the bottom comes in with a minus on top.
+
+**Single battery currents:** $\dfrac{200 - 86.5}{50} = 2.27$; 1.84; 0.54; $\dfrac{80 - 86.5}{20} = -0.32$ A: the 80 V battery is being **charged**. Sum 4.32 ✓ = load current.
+
+**So mixing old and new batteries in parallel is bad:** the weaker one eats from the others.
+
+**Dual form:** current sources in series, each with a parallel resistor: $I = \dfrac{\sum IR}{\sum R}$.
+
+**In three-phase:** the shift of the star point without a neutral is just this formula with complex numbers.
 :::remember **Millman: sum of E/R ÷ sum of 1/R.** A plain resistor counts only below.
 ```
 
@@ -216,6 +298,19 @@ $22/8 = \ans{2.75\text{ V}}$
 $\approx \ans{0.34\text{ A}}$ from M to N
 :::answer
 $V_M = 2.75$ V; about 0.34 A flows down the middle 8 Ω.
+:::more **The bus asks three neighbours:** 8 V with a weak voice, 2 V with a stronger one, and 0 V with the same: the result lies at 2.75 V: above 2, far below 8.
+
+**Wrong turns**
+- $\dfrac{8 + 2}{2} = 5$ V.
+- Middle resistor forgotten: 22/5 = 4.4 V.
+
+**Battery currents:** $(8 - 2.75)/12 = 0.4375$ A out of the first; $(2 - 2.75)/8 = -0.094$ A: the second is being charged. Sum 0.344 = middle ✓.
+
+**With mesh analysis** two equations; Millman: one fraction. Whenever a circuit has only **two** principal nodes, Millman is the fastest tool.
+
+**The trick with 24ths:** multiply top and bottom by the least common multiple of the resistors: top 2 × 8 + 3 × 2 = 22; bottom 2 + 3 + 3 = 8. Written in one line.
+
+**Change one thing:** second battery turned round: (16 − 6)/8 = 1.25 V.
 :::remember **Work in 24ths: top 22, bottom 8.**
 ```
 
@@ -234,6 +329,19 @@ $\tfrac46 = \tfrac23$ S
 $\ans{7.5\text{ V}}$
 :::answer
 7.5 V. Sense check: it lies below the larger source (12 V), and the plain resistor pulls it down, as it should ✓.
+:::more **One line in the exam:** multiply all by 6: top: 2 × 12 + 1 × 6 = 30; bottom: 2 + 1 + 1 = 4: 7.5 ✓.
+
+**Wrong turns**
+- 10 V: plain resistor left out (30/3).
+- 9 V: mean of 12 and 6.
+
+**Is the sense check strict?** The value must lie between the lowest (0 V of the plain branch) and the highest (12 V). An answer outside is surely wrong. Closer to the one with the smallest resistance.
+
+**Currents:** $(12 - 7.5)/3 = 1.5$ A, $(6 - 7.5)/6 = -0.25$ A, $7.5/6 = 1.25$ A: 1.5 = 0.25 + 1.25 ✓.
+
+**A current source as an extra branch** (say 2 A into the node): simply add 2 to the top: 7/0.667 = 10.5 V; a resistor in series with it would not count below.
+
+**With a capacitor branch in dc steady state:** infinite resistance: neither above nor below.
 :::remember **The plain resistor pulls the voltage down.**
 ```
 

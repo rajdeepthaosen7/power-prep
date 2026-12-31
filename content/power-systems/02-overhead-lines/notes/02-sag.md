@@ -57,6 +57,20 @@ $S = \dfrac{wl^2}{8T}$
 :::step Put in the values. $l^2 = 40\,000$.
 $S = \dfrac{0.6 \times 40\,000}{8 \times 1500} = \dfrac{24\,000}{12\,000}$
 :::answer $\ans{S = 2\ \text{m}}$
+:::more **In the hills** you see it from the road: long spans hang deep.
+
+**Where does the 8 come from?** Half the span weighs $\dfrac{wl}{2}$ and pulls with the lever $\dfrac l4$; the tension holds it with the lever S: $TS = \dfrac{wl}{2}\cdot\dfrac l4$ ✓.
+
+**Wrong turns**
+- Breaking strength instead of working tension: $T = \dfrac{\text{ultimate strength}}{\text{safety factor}}$: most exam questions give these two.
+- l = 100 with the 8: for the half span the formula is $\dfrac{wx^2}{2T}$.
+- N and kg mixed: w and T must be in the same kind of unit.
+
+**Scaling:** span × 2: sag × 4: 8 m. Tension × 2: 1 m. Same sag with double span needs four times the tension.
+
+**Tower height:** ground clearance (6.1 m at 132 kV) + 2 m + string.
+
+**Too little sag?** In winter the wire shrinks and could tear or pull down a tower. So the line workers use a sag table for the day's temperature.
 :::remember **S = wl²/8T.**
 ```
 
@@ -86,6 +100,17 @@ $S^2 = \dfrac{3 \times 200 \times 0.090}{8} = 6.75$
 $S = 2.6$ m
 :::answer
 Only 3.7 cm more wire than the morning's 200.053 m, yet the sag grows from 2 m to about **2.6 m**.
+:::more **Pull a string tight between two hands** and let it go slack by just a centimetre: it hangs down by a hand's width.
+
+**Wrong turns**
+- Adding the lengths: 2 + 0.037 m.
+- 0.090 taken as the growth since morning: the morning already had $\dfrac{8\times4}{600} = 0.053$ m.
+
+**Why so strong?** The formula has a square: $S \propto \sqrt{\Delta L}$: near a straight line a small change of length makes a large change of depth.
+
+**How warm was it?** Aluminium with steel: about $19\times10^{-6}$ per degree: 0.037 m on 200 m: ΔT ≈ 10 °C, if no stretch is counted. In truth the tension falls and the wire gets shorter again, so a real line needs more degrees for this.
+
+**Practical side:** at full load in summer the conductor is at 75 °C: this decides the ground clearance. Hence "hot" days with much load limit a line more than the generator does. New conductors with a carbon core (HTLS) hardly stretch: more current on old towers.
 :::remember **L = l + 8S²/3l.** Small ΔL, large ΔS.
 ```
 
@@ -123,6 +148,20 @@ $x_1 = 150 - 45 = 105\ \text{m}$
 :::step Sag from the lower support.
 $S_1 = \dfrac{1 \times 105^2}{2 \times 2250} = \dfrac{11\,025}{4500} = 2.45\ \text{m}$
 :::answer $\ans{S_1 = 2.45\ \text{m}}$ (check: $x_2 = 195$ m, $S_2 = 8.45$ m, and $S_2 - S_1 = 6$ m ✓)
+:::more **A washing line from a balcony to a lower post:** the deepest point lies near the lower end.
+
+**Wrong turns**
+- $x_1 = 195$: plus instead of minus.
+- S with $8T$: for the distance to the lowest point the formula has 2T.
+- 5 m: the formula for equal supports.
+
+**Check:** $S_2 - S_1 = 6$ ✓: always do this: it finds every slip.
+
+**When is there no lowest point between the towers?** If $\dfrac{Th}{wl} > \dfrac l2$: $x_1$ negative: the lowest point lies outside: on steep hills. Then the wire pulls the lower tower **upwards**: uplift: the string would swing up: extra weights are hung on it. An interview question.
+
+**Height above ground at mid-span:** measured from O: 45 m away: $\dfrac{45^2}{4500} = 0.45$ m above O.
+
+**Shortcut from equal supports:** S = 5 m; $S_1 = S\left(1 - \dfrac{h}{4S}\right)^2 = 5\times0.49 = 2.45$ ✓.
 :::remember **x₁ = l/2 − Th/wl, S₁ = wx₁²/2T.**
 ```
 
@@ -163,6 +202,20 @@ $S = \dfrac{1.25 \times 40\,000}{8 \times 1500} = 4.17\ \text{m}$
 :::step Vertical part.
 $\cos\theta = \dfrac{1.0}{1.25} = 0.8$, so $S\cos\theta = 3.33\ \text{m}$
 :::answer $\ans{S = 4.17\ \text{m}}$ along the tilt, $\ans{3.33\ \text{m}}$ vertically, against 2 m on a calm, ice-free day. This worst case is what sets the tower height.
+:::more **A flag line in a storm:** it does not hang straight down but swings out to the side.
+
+**Wrong turns**
+- 1.0 + 0.75 = 1.75: weight and wind are square to each other: Pythagoras.
+- 3-4-5 not seen: 0.75, 1, 1.25 ✓: examiners like it.
+- Slant sag used for the ground clearance: the **vertical** one counts.
+
+**How are the loads found?** Ice of thickness t round a wire of diameter d: volume per metre $\pi t(d + t)$ × 915 kg/m³. Wind: pressure × (d + 2t) × 1 m: the ice also makes the target larger.
+
+**A nice fact:** vertical sag = $\dfrac{(w + w_i)l^2}{8T}$ = 3.33 ✓: the wind falls out: it only swings the wire, if T is the same.
+
+**Swing angle:** $\tan\theta = 0.75$: 37°: this decides how far the arms must keep the wires from the tower.
+
+**In Assam** no ice: wind only: 0.6 and 0.75: 0.96 kg/m.
 :::remember **w = √((w + w_i)² + w_w²). Vertical = S·cos θ.**
 ```
 

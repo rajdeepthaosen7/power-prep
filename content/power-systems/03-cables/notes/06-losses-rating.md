@@ -40,6 +40,20 @@ $= 1.452 \times 10^{9}$
 :::step Multiply with $\tan\delta$.
 $6.28 \times 10^{-5} \times 1.452 \times 10^{9} \times 0.003 = 274\ \text{W}$
 :::answer $\ans{P \approx 274\ \text{W/km per cable}}$
+:::more **A sponge pressed a hundred times a second** gets warm.
+
+**Wrong turns**
+- V = 66 kV: 822 W: just three times: this is the loss of **all three** cables: with line voltage the formula gives the total. Read which is asked.
+- tan δ in %: 0.3% = 0.003 ✓.
+- cos δ.
+
+**What is δ?** The missing piece to 90°: current leads by 89.83°. The power factor of the insulation is sin δ ≈ tan δ = 0.003.
+
+**Equivalent resistor:** $R = \dfrac{V^2}{P} = 5.3$ MΩ per km in parallel.
+
+**Grows with V²:** at 400 kV: 37 times: 10 kW per km: day and night: then the material decides: paper-oil 0.003, XLPE 0.0005.
+
+**Danger of runaway:** tan δ rises with heat, heat rises with tan δ. Therefore the loss angle is measured regularly (Schering bridge): a growing value announces the end of the insulation.
 :::remember **P = V²ωC tan δ per phase.**
 ```
 
@@ -86,6 +100,22 @@ $I = \sqrt{\dfrac{60}{6 \times 10^{-5} \times 1.2}} = \sqrt{833\,000} = 913$ A
 $I = \sqrt{\dfrac{60}{6 \times 10^{-5} \times 1.8}} = \sqrt{556\,000} = 745$ A
 :::answer
 About **913 A** alone and **745 A** when grouped: the same cable loses nearly a fifth of its rating just from sitting next to its neighbours.
+:::more **A blanket over a warm body:** the more neighbours in the bed, the less heat gets out.
+
+**Wrong turns**
+- $I = \dfrac{60}{R\,S}$ without the root.
+- 90 °C as the temperature room: 1118 A: the ground is already at 30.
+- Rating ∝ 1/S: 609: root: $\sqrt{1.2/1.8} = 0.816$ ✓.
+
+**"Ohm's law of heat":** temperature difference = heat × thermal resistance: 50 W per metre × 1.2 = 60 ✓ ($913^2\times6\times10^{-5} = 50$).
+
+**Summer or winter?** Soil 20 °C: $\sqrt{70/60}$: +8%.
+
+**Dry soil** may have twice the thermal resistance: near the cable the ground dries out: therefore special sand round it.
+
+**Old and new:** paper: limit 65 to 70 °C, XLPE 90 °C: $\sqrt{60/40} = 1.22$: 22% more current from the same copper: the main reason for XLPE.
+
+**Three-core or three single cores?** Heat of three in one: the factor n = 3 stands in front of the outer resistances.
 :::remember **I = √(Δθ/(R·S)).** Wire Ω law: heat instead of current.
 ```
 
@@ -105,6 +135,19 @@ $100/12 = 8.33\ \text{V at } 20\ \text{A}$
 :::step Drop is proportional to current.
 $8.33 \times 10/20$
 :::answer $\ans{\approx 4.2\ \text{V}}$
+:::more **A recipe for 4 people, needed for 6:** scale each quantity by itself.
+
+**Wrong turns**
+- 100/12 × 20/10: 16.7: the current turned round.
+- 1 V taken per 20 A for any length.
+
+**Per ampere and metre:** 1/(12 × 20) = 4.17 mV: × 100 m × 10 A = 4.17 V ✓: this is how cable tables are written: "4.2 mV/A/m".
+
+**Is it allowed?** Limit for house wiring in India: 3% for lighting (6.9 V of 230 V), 5% for motors: 4.2 V = 1.8% ✓.
+
+**Which wire is it?** 4.17 mV per A and m (go and return): 2.08 mΩ per metre each: copper: $\dfrac{0.0172}{0.00208} = 8.3$ mm²: near to 10 mm² when warm.
+
+**If the drop is too large:** next thicker size, or three-phase: with the same wire the drop at the same power is only a sixth.
 :::remember **mV per ampere and metre: just scale.**
 ```
 

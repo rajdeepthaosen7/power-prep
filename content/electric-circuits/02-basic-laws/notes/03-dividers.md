@@ -43,6 +43,23 @@ $\ans{20\text{ V}}$
 $\ans{5\text{ V}}$
 :::answer
 20 V and 5 V. Ratio check: $80 : 20 = 4 : 1$, and $20 : 5 = 4 : 1$ ✓.
+:::more **Sharing a bill by size:** whoever has 80 of 100 shares pays 80%.
+
+**Wrong turns**
+- 5 V for the 80 Ω: the **other** resistor on top: this is the rule for current, not for voltage.
+- 25 × 80 / 20: divided by the other instead of by the sum.
+
+**Without the formula:** current 25/100 = 0.25 A; 0.25 × 80 = 20 V ✓. The divider is only Ohm's law done twice.
+
+**With three resistors** the same rule holds: my ohms over all ohms.
+
+**Where you meet it**
+- a potentiometer: the slider divides one resistor in two parts
+- the bias of a transistor: 12 V, 47 kΩ and 10 kΩ: 2.1 V
+- multimeters: series resistor and coil
+- in ac with impedances: the same formula with complex numbers
+
+**When is it not allowed?** If something draws current from the middle point. Then put that load in parallel with the lower resistor first: example 4.
 :::remember **My ohms ÷ all ohms.**
 ```
 
@@ -59,6 +76,19 @@ $V/n$
 $V/n$ (the $R/2$ cancels)
 :::answer
 Still $\ans{V/n}$. The share depends only on the **ratio** of the resistances, and halving all of them keeps every ratio. Only the current changes (it doubles).
+:::more **Everybody's height halved in a photo:** nobody becomes taller compared with the others.
+
+**Wrong turns**
+- V/2n: "half the resistance, half the voltage": true only if the **current** stayed the same. It doubles.
+- 2V/n.
+
+**Proof without any formula:** n equal resistors must share V equally, whatever their value. So V/n before and after.
+
+**What does change?** Current: $\dfrac{V}{nR} \to \dfrac{2V}{nR}$. Power of each: doubles: $\dfrac{(V/n)^2}{R/2}$.
+
+**Change one thing:** only **one** of them is halved: its share is $\dfrac{0.5}{n - 0.5}V$, less than V/n, and all others get a little more: $\dfrac{1}{n - 0.5}V$.
+
+**Use in exams:** if the question asks for a ratio, a voltage share or a transfer function without load, you may scale all resistors to easy numbers: 47 kΩ and 94 kΩ become 1 and 2.
 :::remember **A share depends on ratios only.**
 ```
 
@@ -93,6 +123,19 @@ $\ans{60\text{ V}}$
 $20$ V
 :::answer
 60 V across the 2 µF, 20 V across the 6 µF. Check the charges: $2\times60 = 120$ µC and $6\times20 = 120$ µC, equal as series capacitors must be ✓.
+:::more **Two glasses, one narrow, one wide, the same amount of water:** it stands higher in the narrow one. Charge is the water, voltage the height.
+
+**Wrong turns**
+- 20 V: own C on top: the resistor rule.
+- Equal voltages, "because in series": equal **charge**.
+
+**Way through the charge:** $C_{eq} = \dfrac{2\times6}{8} = 1.5$ µF; $Q = 1.5\times80 = 120$ µC; $V_1 = 120/2 = 60$ V ✓.
+
+**The condition:** both uncharged at the start. If one had a voltage before, the charges are not equal: then use KVL with the start values.
+
+**Energy:** $\frac12\times2\times60^2 = 3600$ µJ and $\frac12\times6\times20^2 = 1200$ µJ: the small one stores more.
+
+**In practice:** insulator strings are such dividers: the disc next to the line gets the most voltage. A capacitive voltage transformer (CVT) uses a small C on top and a large C below to bring 220 kV down to some kV.
 :::remember **C divider: the other C ÷ sum.**
 ```
 
@@ -124,6 +167,17 @@ $15$ kΩ
 $\ans{4\text{ V}}$
 :::answer
 The output falls from 6 V to 4 V when the load is connected.
+:::more **Two people carry a sack, and a third one leans on one of them:** the lower part becomes "weaker" and gives way.
+
+**Wrong turns**
+- 6 V: "the divider gives half": only without load.
+- Adding the load in series: 30 kΩ: also 4 V here by chance! ($12\times10/30$.) With other numbers it is wrong: load 5 kΩ: right is 3 V, this way gives 2.4 V.
+
+**Thevenin way:** open voltage 6 V, inner resistance 10 ∥ 10 = 5 kΩ: with 10 kΩ load: $6\times\dfrac{10}{15} = 4$ V ✓. For several loads this is much quicker: 1 kΩ: 1 V; 100 kΩ: 5.71 V.
+
+**Rule of design:** the divider's own current should be about ten times the load's current. Then the voltage falls by less than 10%.
+
+**Why not always small resistors, then?** They waste power: 100 Ω + 100 Ω on 12 V: 0.72 W all the time. So real supplies use a regulator chip instead of a divider.
 :::remember **Loading a divider lowers its output.**
 ```
 
@@ -144,6 +198,19 @@ $75\ \Omega$
 $\ans{33.3\text{ V}}$
 :::answer
 The meter reads about 33.3 V instead of the true 50 V. A meter whose resistance is not much larger than the circuit's resistances changes what it measures.
+:::more **A thick thermometer in a small cup of tea** cools the tea while measuring it.
+
+**Wrong turns**
+- 50 V: an ideal meter.
+- $100\times\dfrac{50}{150}$: 33.3: right by luck (load in series): the same coincidence as before with three equal resistors.
+
+**By Thevenin:** 50 V behind 25 Ω; meter 50 Ω: $50\times\dfrac{50}{75} = 33.3$ ✓. Error: −33%.
+
+**How good must a meter be?** Error ≈ $\dfrac{R_{th}}{R_{th} + R_m}$: for 1%: $R_m$ about 100 times $R_{th}$: here 2.5 kΩ. A digital meter with 10 MΩ is good up to circuits of 100 kΩ.
+
+**Two meters in turn:** first across the upper, then across the lower: 33.3 + 33.3 = 66.7 V, not 100: a well-known puzzle: "why do the readings not add up?" Because each reading changed the circuit.
+
+**The ammeter is the opposite:** it must be very small.
 :::remember **Meter resistance: at least 100 times larger.**
 ```
 
@@ -189,6 +256,19 @@ $\ans{4\text{ A}}$
 $\ans{8\text{ A}}$
 :::answer
 4 A in the 4 Ω, 8 A in the 2 Ω. Check: both have the same voltage, $4\times4 = 16$ V and $8\times2 = 16$ V ✓.
+:::more **Two counters in a shop:** the clerk at one is twice as fast, so he serves twice as many people.
+
+**Wrong turns**
+- 8 A in the 4 Ω: own resistance on top: the voltage rule used for currents.
+- 6 A each.
+
+**By voltage:** 4 ∥ 2 = 1.333 Ω; × 12 = 16 V; 16/4 = 4 A ✓. If you are unsure of the formula, take this way: it cannot go wrong.
+
+**By ratio:** 1 : 2 of 12 A: 4 and 8 ✓. For two branches this is the fastest.
+
+**Limits:** if one branch is 0 Ω, it takes everything: $12\times\dfrac{2}{0 + 2} = 12$ ✓ for the 0 Ω branch. Such a test tells at once whether you put the right resistor on top.
+
+**In ac:** the same with impedances, and the two currents can each be **larger** than the total when L and C are in parallel: resonance.
 :::remember **I divider: the other R ÷ sum.**
 ```
 
@@ -209,6 +289,19 @@ $\tfrac17$
 $\dfrac{9.75}{7} = \dfrac{39}{28} \approx \ans{1.39\text{ A}}$
 :::answer
 About 1.39 A. The 8 Ω, the largest resistor, takes the smallest share ✓.
+:::more **Three roads:** each takes a share by its width. "The other one" makes no sense with two others.
+
+**Wrong turns**
+- $9.75\times\dfrac{4 + 2}{14}$: the sum of the others on top: a made-up formula.
+- Pair by pair wrongly: allowed is: 4 ∥ 2 = 1.333; then the two-branch rule: $9.75\times\dfrac{1.333}{9.333} = 1.39$ ✓.
+
+**All three:** 2, 4, 1 parts of 7: 2.79, 5.57 and 1.39 A: sum 9.75 ✓.
+
+**Voltage:** 1.39 × 8 = 11.1 V.
+
+**How to do it in the head:** take the least common multiple of the resistors (8), divide it by each resistor: 2, 4, 1. These are the shares. For 3, 4, 6: LCM 12: 4, 3, 2.
+
+**Where it comes back:** in the next lesson the same circuit appears after a source transformation. And in power systems parallel transformers share the load by their admittances.
 :::remember **G of the branch ÷ total G.**
 ```
 
@@ -234,6 +327,17 @@ $3$
 $\ans{24\text{ W}}$
 :::answer
 24 W. Check: $I^2 = 8/4 = 2$, so $P_{12} = 2\times12 = 24$ W ✓.
+:::more **One rope, two knots:** the same pull goes through both. The rougher knot gets hotter.
+
+**Wrong turns**
+- 2.67 W: 8/3: the parallel rule.
+- 72 W: ratio squared: the current is common, so R appears once.
+
+**Everything from one number:** $I^2 = 2$, I = 1.414 A; voltages 5.66 V and 17 V; total 32 W = 2 × 16 ✓. For the power ratio you never needed the ugly root.
+
+**Change one thing:** the 12 Ω replaced by 4 Ω at the same supply voltage (22.6 V): current rises to 2.83 A: each gets 32 W: so the 4 Ω heats up four times. Changing one resistor changes the others too!
+
+**In a house:** a bad contact in series with a heater: 0.5 Ω at 10 A: 50 W in one tiny screw: it glows. Series heat goes where the resistance is: that is how fires begin.
 :::remember **Series: P ∝ R.**
 ```
 
@@ -254,6 +358,19 @@ $0.4$
 $\ans{2\text{ cal/s}}$
 :::answer
 2 calories per second. Sense check: the 6 Ω gets $5 - 2 = 3$ cal/s, and $2 : 3 = 4 : 6$ ✓.
+:::more **Two rooms, then two people in one room:** first share between the rooms, then inside.
+
+**Wrong turns**
+- 8 cal/s: 10 × 4/5: the 4 Ω compared directly with the 5 Ω: neither the same voltage nor the same current.
+- 12.5: 10 × 5/4.
+
+**In currents:** the 5 Ω branch has twice the current of the 10 Ω branch. 5 Ω: $4x\cdot5 = 20x = 10$; 4 Ω: $x\cdot4 = 2$ ✓ (x = square of the smaller current).
+
+**One formula:** $\dfrac{P_4}{P_5} = \left(\dfrac{I_1}{I_2}\right)^2\dfrac45 = \dfrac14\times\dfrac45 = \dfrac15$ ✓.
+
+**Units:** calories or watts: a ratio does not care. In watts: 10 cal/s = 42 W.
+
+**General method for mixed groups:** go down the tree: at each fork ask "same V or same I?" Write the shares on the drawing: total 15 : 10 to the 5 Ω, 5 to the branch, of which 2 and 3.
 :::remember **Between branches 1/R, inside a branch R.**
 ```
 
@@ -287,6 +404,17 @@ $R = 14/2 = \ans{7\ \Omega}$
 :::answer
 $R = 7$ Ω.
 Faster: **test the options.** With $R = 7$: pair voltage $4\times7 = 28$ V; current in 14 Ω is $28/14 = 2$ A; total 6 A; drop in 12 Ω is $6\times12 = 72$ V; $72 + 28 = 100$ ✓.
+:::more **Follow the known footprint:** the 4 A is the only known current. From it one can say everything with R.
+
+**Second way, by balance:** the source current is $\dfrac{100 - V}{12}$, where V = 4R is the pair's voltage: $\dfrac{100 - V}{12} = \dfrac{V}{14} + 4$. Multiply by 84: $700 - 7V = 6V + 336$: V = 28 V, R = 7 ✓. With the node voltage as unknown, no product appears: shorter.
+
+**Wrong turns**
+- $R = \dfrac{100 - 12\times4}{4} = 13$: the current of the 14 Ω forgotten.
+- 14 Ω in series.
+
+**Is there more than one answer?** With a given **power** instead of a current there often is: a quadratic. With a current only one.
+
+**Testing options in 20 seconds:** 7 Ω: 28 V, 2 A, 6 A, 72 V: sum 100 ✓. Start with a middle option: if the sum comes out too large, R must be smaller. In GATE questions of the number type you need the algebra.
 :::remember **From the known current outward: V, I, total I, total V.**
 ```
 

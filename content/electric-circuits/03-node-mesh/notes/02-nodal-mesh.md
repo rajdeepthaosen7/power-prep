@@ -77,6 +77,16 @@ $V_1 = 48/7 = 6.86$ V
 $\ans{V_1 = 6.86\ \text{V}}$, $\ans{V_2 = 7.43\ \text{V}}$.
 Check node 2: 2 A enters; leaving: $(7.43 - 6.86)/4 + 7.43/4 = 0.14 + 1.86 = 2$ A ✓.
 Sense check: $V_2$ is higher than $V_1$ because the 2 A source pumps current into node 2, so the middle 4 Ω carries a small current from node 2 to node 1.
+:::more **Two water tanks:** one is fed from a high tank (10 V) through a pipe, the other by a pump (2 A). We look for the two water levels.
+
+**Power check:** source 10 V: current $(10 - 6.857)/2 = 1.571$ A: 15.7 W; 2 A source: 7.43 × 2 = 14.9 W: total 30.6 W. Resistors: 1.571² × 2 = 4.94; 6.857²/4 = 11.76; 0.571²/4 = 0.08; 7.43²/4 = 13.8: total 30.6 ✓.
+
+**Wrong turns**
+- 2 A with the wrong sign: enters, so it stands on the other side or with a minus.
+- $\dfrac{V_1 - V_2}{4}$ in both equations: at node 2 it is $\dfrac{V_2 - V_1}{4}$. "My own voltage first" is the safe rule.
+- Forgetting to multiply the right side by 4.
+
+**Superposition as a check:** only 10 V: the 2 Ω sees 4 ∥ 8 = 2.667: V₁ = 5.71; only 2 A: $\left(4 \parallel (4 + 4 \parallel 2)\right) = 2.286$ Ω: V₂ = 4.57 V. And so on: longer: so nodal is the better tool here.
 :::remember **Assume all currents leave; the signs do the rest.**
 ```
 
@@ -129,6 +139,21 @@ $(1\times2 + 0.25\times5)/0.4375 = 3.25\times16/7 = 52/7 = 7.43$ V
 :::answer
 Same answers, $\ans{6.86\ \text{V}}$ and $\ans{7.43\ \text{V}}$, with no algebra: the matrix was written just by looking at the circuit.
 Multiply the first row by 4: $4V_1 - V_2 = 20$, exactly equation (i) of the first method ✓.
+:::more **Filling in a form:** no thinking about directions any more: that is why computers work this way.
+
+**Wrong turns**
+- +0.25 beside the diagonal.
+- Voltage 10 V written on the right side: it must be a **current**: 10/2.
+- A current source **leaving** a node: minus on the right.
+- A resistor in series with a current source counted in G: it does not count at all.
+
+**When is inspection allowed?** Only resistors and independent current sources (voltage sources with series resistor changed first). With dependent sources: see example 7.
+
+**Test of the matrix:** symmetric ✓; each diagonal at least as large as the sum of the others in its row ✓: 1 ≥ 0.25. The difference is what goes to ground or to a source: 0.75 = 0.5 + 0.25 ✓.
+
+**From the matrix back to the circuit:** GATE turns it round: "given Y, find the resistor between node 1 and 2": $-\dfrac{1}{G_{12}} = 4$ Ω; to ground: 1/(row sum).
+
+**The Y-bus** of a power system is this matrix with complex numbers.
 :::remember **G matrix: own ones plus, shared ones minus.**
 ```
 
@@ -163,6 +188,18 @@ $V_1 = 21/3 = 7$ V, $\quad V_3 = 15/3 = 5$ V
 :::answer
 $\ans{V_1 = 7\ \text{V},\ V_2 = 3\ \text{V},\ V_3 = 5\ \text{V}}$.
 Check node 2: in from node 1: $(7 - 3)/2 = 2$ A; in from node 3: $(5 - 3)/2 = 1$ A; out to ground: $3/1 = 3$ A; $2 + 1 = 3$ ✓.
+:::more **Three houses on a slope,** only neighbours are joined. The middle house gets no water of its own; it is fed from both sides.
+
+**A shorter way:** from node 2 look left: 9 A ∥ 1 Ω + 2 Ω → 9 V with 3 Ω; right: 6 V with 3 Ω; own: 1 Ω. Millman: $V_2 = \dfrac{9/3 + 6/3}{\frac13 + \frac13 + 1} = \dfrac{5}{1.667} = 3$ V ✓: one line! Source transformation plus Millman beats three equations when the nodes form a chain.
+
+**Wrong turns**
+- $G_{13} = -0.5$: no resistor joins them.
+- $G_{22} = 1.5$: the middle node has three resistors.
+- Right side for node 2: 0, not 15.
+
+**Balance of the whole:** 9 + 6 = 15 A in; to ground 7 + 3 + 5 = 15 ✓. This check needs three additions and finds nearly every mistake.
+
+**For a chain** the matrix has numbers only on three diagonals: very quick to solve, also for 1000 nodes.
 :::remember **No resistor between two nodes: 0.**
 ```
 
@@ -190,6 +227,19 @@ $2V_2 - 24 + V_2 + V_2 = 0$
 $4V_2 = 24$
 :::answer
 $\ans{V_2 = 6\ \text{V}}$, from **one** equation. Sense check: the two 4 Ω in parallel make 2 Ω, equal to the series 2 Ω, so the 12 V divides equally ✓.
+:::more **A lake whose level is held by a dam:** nobody asks how much water flows in: its height is given.
+
+**Wrong turns**
+- KCL at node 1: the source's current is unknown: one equation with a new unknown: useless until the end.
+- Three equations for three nodes.
+
+**In the head:** 4 ∥ 4 = 2; divider 2 : 2: 6 V ✓. Always look for this before writing equations.
+
+**The source current afterwards:** (12 − 6)/2 = 3 A; if more resistors hang on node 1, add their currents.
+
+**Change one thing:** a 3 A source into node 2: $\dfrac{V - 12}{2} + \dfrac V2 = 3$: V = 9 V.
+
+**Choice of ground:** put it at one end of the largest number of voltage sources: each of them then gives a node voltage for free. With two sources that share a point: ground **there**: both ends known. This one decision often halves the work. In op-amp circuits the output is such a known (or held) node too: never write KCL there.
 :::remember **V source to ground: that node is known.**
 ```
 
@@ -241,6 +291,20 @@ $i = 6 - 8/2 = 6 - 4 = 2$ A (from node 1 to node 2)
 :::answer
 $\ans{V_1 = 8\ \text{V},\ V_2 = 4\ \text{V},\ i = 2\ \text{A}}$.
 Check node 2: 2 A arrives through the source, $V_2/2 = 2$ A leaves through its resistor ✓.
+:::more **Two rooms joined by an escalator of fixed height:** nobody counts the people on it. But all who enter the two rooms together must leave them together.
+
+**Wrong turns**
+- $\dfrac{V_1 - V_2}{0}$: a source has no resistance: division by zero: the sign that a supernode is needed.
+- $V_2 = V_1 + 4$: + end is at node 1.
+- Writing KCL for each node **and** the supernode: one too many: the third follows from the others.
+
+**By source transformation:** 6 A ∥ 2 Ω = 12 V with 2 Ω; loop: (12 − 4)/(2 + 2) = 2 A = i ✓: in one line.
+
+**Power of the 4 V source:** current 2 A enters at +: it **takes** 8 W. The 6 A source gives 48 W; resistors 32 + 8 = 40 ✓.
+
+**Change one thing:** source turned round: $V_2 = V_1 + 4$: $V_1 = 4$, $V_2 = 8$: i = 6 − 2 = 4 A.
+
+**A resistor in parallel with the 4 V source** changes only i, not V₁ and V₂.
 :::remember **Supernode: one KCL + V₁ − V₂ = E.**
 ```
 
@@ -283,6 +347,18 @@ $I = 1$ A, $\ V_X = 12 - 2\times1 = 10$ V
 :::answer
 $\ans{I = 1\ \text{A}}$, $V_X = 10$ V.
 Check: the 3 Ω carries $(10 - 4)/3 = 2$ A out of X, and $1 + 1 = 2$ A comes in ✓. Forgetting the 1 A source is the usual slip; it gives a wrong $I$.
+:::more **A thermostat:** the heater (4I) follows a thermometer (I). First read the thermometer in terms of the unknown, then write the balance.
+
+**With $V_X$ as the unknown:** $I = 6 - 0.5V_X$; $4I = 24 - 2V_X$; KCL: $6 - 0.5V_X + 1 = \dfrac{V_X - 24 + 2V_X}{3} = V_X - 8$: $15 = 1.5V_X$: 10 V ✓: also short.
+
+**Wrong turns**
+- Dependent source treated as 4 V: this happens to be right here, since I = 1: dangerous luck!
+- 4I taken as a current: it is a voltage source (look at the diamond: + and − or an arrow).
+- Switching it off in superposition: never.
+
+**Power:** dependent source takes 2 A at its + end: 4 V × 2 A = 8 W absorbed. 12 V gives 12 W, 1 A source 10 W: 22 = 8 + 2 + 12 ✓.
+
+**Without the 1 A source:** 9I = 12: I = 1.33 A: the wrong option.
 :::remember **Controller first in terms of node voltages.**
 ```
 
@@ -314,6 +390,19 @@ $\begin{bmatrix}1 & -0.5\\ -0.375 & 0.75\end{bmatrix}\begin{bmatrix}V_1\\V_2\end
 $\ans{V_1 = 8\ \text{V},\ V_2 = 4\ \text{V}}$.
 The off-diagonal entries are $-0.5$ and $-0.375$: **not equal**. The $0.125V_1$ term moved into row 2 only. So with dependent sources, write plain KCL (or write the matrix for the resistors and then add the dependent terms by hand).
 Check node 2: in from node 1: $(8 - 4)/2 = 2$ A; out: $4/4 = 1$ A plus the dependent source's $0.125\times8 = 1$ A ✓.
+:::more **A one-way influence:** node 1 speaks to node 2 through the dependent source, but node 2 does not answer the same way. So the table is no longer a mirror.
+
+**Wrong turns**
+- $0.125V_1$ put on the right side as a known current.
+- Added to the diagonal: it belongs to column 1 (since $V_1$ controls) and row 2 (since it acts there).
+
+**Where does it go? "Row = where the current flows, column = who controls."** Here: row 2, column 1: −0.5 + 0.125 = −0.375 ✓.
+
+**Meaning:** a circuit whose matrix is not symmetric is not **reciprocal**: source and ammeter may not be exchanged. Transistors and op-amps are of this kind: $g_mv$ is just such a term.
+
+**Check by power:** 6 A × 8 V = 48 W; resistors: 32 + 8 + 4 = 44; dependent source: 1 A × 4 V = 4 W taken ✓.
+
+**Change one thing:** 0.5V₁ instead: −0.5 + 0.5 = 0: node 2 gets nothing: V₂ = 0.
 :::remember **Dependent source: matrix not symmetric.**
 ```
 
@@ -340,6 +429,19 @@ $\dfrac{-4\beta}{4} = 3$, so $-\beta = 3$
 :::answer
 $\ans{\beta = -3}$.
 Sense check: to pull 3 A **out** of a node at 0 V, the far end of the 4 Ω must sit **below** zero: $\beta V_x = -12$ V ✓. A sign slip gives $+3$, the usual wrong option.
+:::more **A detective:** he knows the end (V_y = 0) and walks back to the culprit.
+
+**Wrong turns**
+- Setting up both equations with β and solving in letters: right, but three times as long.
+- +3: direction of the current in the 4 Ω.
+- "V_y = 0, so no current in the 2 Ω": there is: it has 4 V across it.
+- Joining V_y to ground: equal potential is not a wire: KCL at V_y still holds.
+
+**Check all currents:** 8 V source: 4 A; down the first 2 Ω: 2 A; to V_y: 2 A; + 1 A = 3 A; through 4 Ω: 12 V down to −12 V ✓.
+
+**Change one thing:** without the 1 A source: 2 A × 4 = 8 V: β = −2.
+
+**The pattern in GATE:** "find R (or k, or β) so that this current is zero": always put the zero in **first**. The zero cuts the circuit into small independent pieces. The same idea solves balanced bridges and op-amp circuits with virtual ground.
 :::remember **Start from what is given, not from the source.**
 ```
 
