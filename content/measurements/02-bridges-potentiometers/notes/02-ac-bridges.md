@@ -60,6 +60,20 @@ Now the coil is nearly pure, so its opposite arm must be nearly a pure capacitor
 Hay: $Q = \dfrac{1}{\omega C_4R_4}$, and for $Q > 10$: $L_1 \approx R_2R_3C_4$. (Exact: divide by $1 + 1/Q^2$, so the balance depends a little on frequency.)
 ```
 
+### Where Hay's formula comes from
+<!-- exam: gate -->
+
+Now $Z_4 = R_4 + \dfrac{1}{j\omega C_4}$, in series. Balance is $(R_1 + j\omega L_1)\left(R_4 + \dfrac{1}{j\omega C_4}\right) = R_2R_3$.
+
+- Plain part: $R_1R_4 + \dfrac{L_1}{C_4} = R_2R_3$.
+- $j$ part: $\omega L_1R_4 = \dfrac{R_1}{\omega C_4}$, so $Q = \dfrac{\omega L_1}{R_1} = \dfrac{1}{\omega C_4R_4}$.
+
+From the second, $R_1R_4 = \omega^2L_1C_4R_4^2 = \dfrac{L_1}{C_4}\cdot\dfrac{1}{Q^2}$. Put it into the first:
+
+$$L_1 = \frac{R_2R_3C_4}{1 + 1/Q^2}$$
+
+For $Q = 10$ the bottom is $1.01$. So above $Q = 10$ we may forget it, and with it the frequency.
+
 A coil with a high $Q$ is also a coil with a large **time constant** $L/R$. The exam uses both names.
 
 **Anderson's bridge** is a Maxwell bridge with one more resistor. It needs only a **fixed** capacitor, and it gives a precise result over a wide range of $Q$, low values too. **Owen's bridge** is used for the incremental inductance of iron-cored coils. For **mutual inductance** between two coils, the bridge is **Heaviside–Campbell**.
@@ -83,6 +97,15 @@ The two capacitors have a very high impedance, so almost all the high voltage fa
 ```formula
 $$C_1 = C_2\,\frac{R_4}{R_3}, \qquad \tan\delta = \omega C_4R_4$$
 ```
+
+### Where the two formulas come from
+<!-- exam: gate -->
+
+Draw the bad capacitor as a perfect $C_1$ in series with a small resistance $r_1$. Arm 2 is the perfect $C_2$, arm 3 is $R_3$, and arm 4 is $R_4$ parallel to $C_4$. Balance: $Z_1 = Z_2Z_3\times\dfrac{1}{Z_4}$.
+
+$$r_1 + \frac{1}{j\omega C_1} = \frac{R_3}{j\omega C_2}\left(\frac{1}{R_4} + j\omega C_4\right) = \frac{R_3C_4}{C_2} + \frac{1}{j\omega}\cdot\frac{R_3}{C_2R_4}$$
+
+Match the plain parts: $r_1 = R_3C_4/C_2$. Match the $1/j\omega$ parts: $C_1 = C_2R_4/R_3$. For a series $r_1$ and $C_1$ we know $\tan\delta = \omega C_1r_1$. Multiply the two results: $R_3$ and $C_2$ cancel, and $\tan\delta = \omega C_4R_4$. So the dial of $C_4$ can be marked directly in $\tan\delta$.
 
 ```example Schering bridge readings
 At balance $C_2 = 100$ µF, $R_3 = 100$ Ω, $R_4 = 300$ Ω, $C_4 = 0.5$ µF and $f = 50$ Hz. Find $C_1$ and $\delta$.
@@ -113,7 +136,51 @@ One arm has $R_1$ and $C_1$ in series, the next has $R_2$ and $C_2$ in parallel.
 $$\omega = \frac{1}{\sqrt{R_1R_2C_1C_2}}, \qquad\text{equal parts: } f = \frac{1}{2\pi RC}$$
 ```
 
+### Where the frequency comes from
+<!-- exam: gate -->
+
+The series arm is $R_1 + \dfrac{1}{j\omega C_1}$, the parallel arm has $\dfrac{1}{Z_2} = \dfrac{1}{R_2} + j\omega C_2$. The other two arms are resistors $R_3$ and $R_4$, so $Z_1\times\dfrac{1}{Z_2}$ must be a plain number, $\dfrac{R_3}{R_4}$. Multiply out:
+
+$$\left(R_1 + \frac{1}{j\omega C_1}\right)\left(\frac{1}{R_2} + j\omega C_2\right) = \underbrace{\frac{R_1}{R_2} + \frac{C_2}{C_1}}_{\text{plain}} + j\underbrace{\left(\omega C_2R_1 - \frac{1}{\omega C_1R_2}\right)}_{\text{must be zero}}$$
+
+The $j$ part is zero only when $\omega^2 = \dfrac{1}{R_1R_2C_1C_2}$. The plain part gives the second condition: $\dfrac{R_3}{R_4} = \dfrac{R_1}{R_2} + \dfrac{C_2}{C_1}$. With equal parts it is $1 + 1 = 2$. (In the op-amp chapter the same 2 returns: a Wien oscillator needs a gain of $1 + 2 = 3$.)
+
 Turn the knobs until it balances and read the frequency. If the frequency is already known, the same bridge gives a **capacitance**. Because it picks out one frequency, it is also used inside audio **oscillators** and harmonic distortion analysers.
+
+## Any bridge by the general rule: the GATE problems
+<!-- exam: gate -->
+
+GATE often draws a bridge that has no name. Don't search for a name. Find which arms are **opposite** (they do not touch each other), and multiply.
+
+```example Worked example 3: a bridge without a name (GATE 2008)
+Arm AB is 500 Ω. BC is 0.398 µF in series with 300 Ω. AD is 15.91 mH in series with 300 Ω. DC is the unknown $Z$. The bridge balances at 2 kHz. Find $Z$.
+:::given $\given{AB = 500},\ \given{BC = 300 - j/\omega C},\ \given{AD = 300 + j\omega L},\ \given{f = 2\ \text{kHz}}$
+:::find $Z$
+:::idea AB touches B and A. DC touches D and C. They have no corner in common, so they are opposite. BC and AD are the other pair.
+:::step The two reactances.
+$\omega L = 12566\times0.01591 = 200\ \Omega$ and $1/\omega C = 1/(12566\times0.398\times10^{-6}) = 200\ \Omega$
+:::step Opposite arms.
+$500\times Z = (300 - j200)(300 + j200)$
+:::step The product of a number and its mirror image is a plain number.
+$300^2 + 200^2 = 130000$
+:::step Divide.
+$Z = 130000/500$
+:::answer $\ans{Z = 260\ \Omega}$, a pure resistance
+:::remember **$(a - jb)(a + jb) = a^2 + b^2$.** When you see it, half of the work is gone.
+```
+
+```example Worked example 4: resistors and capacitors (GATE 2014)
+The left side has 35 kΩ on top and 105 kΩ below. The right side has $C_1$ on top and 0.1 µF below. The bridge is balanced. Find $C_1$.
+:::given $\given{35\ \text{k}\Omega,\ 105\ \text{k}\Omega},\ \given{C_2 = 0.1\ \mu\text{F}}$
+:::find $C_1$
+:::idea Both sides must divide the voltage alike. Remember that a capacitor has **more** ohms when it is **smaller**.
+:::step The top part is one third of the lower part.
+$X_{C1}/X_{C2} = 35/105 = 1/3$
+:::step One third of the ohms means three times the capacitance.
+$C_1 = 3\times0.1$
+:::answer $\ans{C_1 = 0.3\ \mu\text{F}}$
+:::remember **For capacitors the ratio turns over.**
+```
 
 ## Which bridge measures what
 
