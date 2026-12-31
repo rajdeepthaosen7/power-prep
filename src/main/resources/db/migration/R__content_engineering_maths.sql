@@ -146,6 +146,22 @@ $AB$ is defined only when the **number of columns of $A$ = number of rows of $B$
 - $AB \ne BA$ in general. $A(BC) = (AB)C$. $A(B + C) = AB + AC$. $AI = IA = A$.
 ```
 
+### Why rows meet columns
+
+Rows times columns looks like a strange rule. It comes from two simple uses.
+
+**A bill.** You buy 2 pens and 3 books. In shop 1 a pen costs ₹10 and a book ₹50. In shop 2 the prices are ₹12 and ₹45. The bill in shop 1 is $2\times10 + 3\times50$: (your row) meets (the shop''s column), multiply in pairs and add. With several buyers (rows) and several shops (columns), you get a whole table of bills. That table is the product.
+
+**A machine.** A matrix takes a point $x$ and moves it to $Ax$. Feed in the unit arrow $[1, 0]^T$, and out comes the **first column** of $A$. Feed in $[0, 1]^T$ and you get the second column. So the columns tell where the two unit arrows land, and everything else follows, because every point is made of these two.
+
+![A matrix moves the unit square: its columns are the places where the two unit arrows land](fig:la-machine)
+
+Now let $B$ work first and then $A$. The result is $A(Bx)$, and $AB$ is the one matrix that does both jobs in one go. This explains three things at once:
+
+- **$AB\ne BA$.** Putting on socks and then shoes is not the same as shoes and then socks.
+- **The inside numbers must match.** What comes out of $B$ must fit into $A$.
+- **$(AB)^T = B^TA^T$ and later $(AB)^{-1} = B^{-1}A^{-1}$ turn the order round.** To undo socks and shoes, the shoes come off first.
+
 ```example Worked example 2: multiplying two 2 × 2 matrices
 Find $AB$ for $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ and $B = \begin{bmatrix} 2 & 0 \\ 1 & 5 \end{bmatrix}$.
 :::given $\given{A}$ and $\given{B}$, both $2 \times 2$
@@ -189,6 +205,8 @@ This kind of matrix ($xx^T$) has **rank 1**: you will meet it again in the rank 
 - $(A^T)^T = A$, $\quad (A + B)^T = A^T + B^T$, $\quad (kA)^T = kA^T$, $\quad (AB)^T = B^TA^T$ (order reverses).
 - $\text{tr}(A + B) = \text{tr}A + \text{tr}B$, $\quad \text{tr}(kA) = k\,\text{tr}A$, $\quad \text{tr}(AB) = \text{tr}(BA)$.
 ```
+
+**Why is $\text{tr}(AB) = \text{tr}(BA)$?** The trace of $AB$ adds up all products $a_{ij}b_{ji}$ (row $i$ of $A$ with column $i$ of $B$, for every $i$). The trace of $BA$ adds up all $b_{ji}a_{ij}$. These are the same products, only collected in another order.
 
 ## Symmetric and skew-symmetric matrices
 
@@ -266,7 +284,55 @@ For a square matrix, $A^2 = AA$, $A^3 = AAA$, and so on. Some special names:
 
 **Answers:** 1. $\begin{bmatrix} 1 & 0 & -1 \\ 3 & 2 & 1 \end{bmatrix}$ 2. $AB = \begin{bmatrix} 0 & 10 \\ 6 & -6 \end{bmatrix}$, $BA = \begin{bmatrix} 2 & 11 \\ 4 & -8 \end{bmatrix}$ 3. $3 \times 2$; $BA$ is not defined ($2 \ne 3$) 4. 5 5. $\begin{bmatrix} 3 & 3 \\ 3 & 2 \end{bmatrix} + \begin{bmatrix} 0 & 2 \\ -2 & 0 \end{bmatrix}$ 6. $A^2 = \begin{bmatrix} 2 & -2 \\ 1 & -1 \end{bmatrix} = A$ 7. $u^Tu = 5$, $uu^T = \begin{bmatrix} 4 & -2 \\ -2 & 1 \end{bmatrix}$ 8. 0 ($A$ is skew-symmetric) 9. $A^2 = \begin{bmatrix} 0 & 0 & 6 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix}$, $A^3 = O$; nilpotent 10. $k = 3$
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-matrix-basics') AND cs.slug = 'main'), 'la-machine', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 230">
+<line x1="40.0" y1="190.0" x2="40.0" y2="46.0" stroke="#9aa0b0" stroke-width="0.5"/>
+<line x1="76.0" y1="190.0" x2="76.0" y2="46.0" stroke="#9aa0b0" stroke-width="0.5"/>
+<line x1="112.0" y1="190.0" x2="112.0" y2="46.0" stroke="#9aa0b0" stroke-width="0.5"/>
+<line x1="148.0" y1="190.0" x2="148.0" y2="46.0" stroke="#9aa0b0" stroke-width="0.5"/>
+<line x1="184.0" y1="190.0" x2="184.0" y2="46.0" stroke="#9aa0b0" stroke-width="0.5"/>
+<line x1="40.0" y1="190.0" x2="184.0" y2="190.0" stroke="#9aa0b0" stroke-width="0.5"/>
+<line x1="40.0" y1="154.0" x2="184.0" y2="154.0" stroke="#9aa0b0" stroke-width="0.5"/>
+<line x1="40.0" y1="118.0" x2="184.0" y2="118.0" stroke="#9aa0b0" stroke-width="0.5"/>
+<line x1="40.0" y1="82.0" x2="184.0" y2="82.0" stroke="#9aa0b0" stroke-width="0.5"/>
+<line x1="40.0" y1="46.0" x2="184.0" y2="46.0" stroke="#9aa0b0" stroke-width="0.5"/>
+<polygon points="40.0,190.0 76.0,190.0 76.0,154.0 40.0,154.0" stroke="currentColor" fill="#d9822b" fill-opacity="0.25" stroke-width="0.8" stroke-linejoin="round"/>
+<line x1="40.0" y1="190.0" x2="68.0" y2="190.0" stroke="#2f6bff" stroke-width="3"/><polygon points="76.0,190.0 68.0,193.6 68.0,186.4" fill="#2f6bff"/>
+<line x1="40.0" y1="190.0" x2="40.0" y2="162.0" stroke="#e5484d" stroke-width="3"/><polygon points="40.0,154.0 43.6,162.0 36.4,162.0" fill="#e5484d"/>
+<text x="76.0" y="206.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">[1, 0]</text>
+<text x="16.0" y="154.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">[0, 1]</text>
+<rect x="225.0" y="90.0" width="110.0" height="52.0" rx="7" stroke="#8e4ec6" fill="#8e4ec6" fill-opacity="0.12" stroke-width="1.6"/><text x="280.0" y="107.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A = 2  1</text><text x="280.0" y="124.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">      1  2</text>
+<line x1="192.0" y1="116.0" x2="214.0" y2="116.0" stroke="currentColor" stroke-width="1.8"/><polygon points="222.0,116.0 214.0,119.6 214.0,112.4" fill="currentColor"/>
+<line x1="338.0" y1="116.0" x2="360.0" y2="116.0" stroke="currentColor" stroke-width="1.8"/><polygon points="368.0,116.0 360.0,119.6 360.0,112.4" fill="currentColor"/>
+<line x1="400.0" y1="190.0" x2="400.0" y2="46.0" stroke="#9aa0b0" stroke-width="0.5"/>
+<line x1="436.0" y1="190.0" x2="436.0" y2="46.0" stroke="#9aa0b0" stroke-width="0.5"/>
+<line x1="472.0" y1="190.0" x2="472.0" y2="46.0" stroke="#9aa0b0" stroke-width="0.5"/>
+<line x1="508.0" y1="190.0" x2="508.0" y2="46.0" stroke="#9aa0b0" stroke-width="0.5"/>
+<line x1="544.0" y1="190.0" x2="544.0" y2="46.0" stroke="#9aa0b0" stroke-width="0.5"/>
+<line x1="400.0" y1="190.0" x2="544.0" y2="190.0" stroke="#9aa0b0" stroke-width="0.5"/>
+<line x1="400.0" y1="154.0" x2="544.0" y2="154.0" stroke="#9aa0b0" stroke-width="0.5"/>
+<line x1="400.0" y1="118.0" x2="544.0" y2="118.0" stroke="#9aa0b0" stroke-width="0.5"/>
+<line x1="400.0" y1="82.0" x2="544.0" y2="82.0" stroke="#9aa0b0" stroke-width="0.5"/>
+<line x1="400.0" y1="46.0" x2="544.0" y2="46.0" stroke="#9aa0b0" stroke-width="0.5"/>
+<polygon points="400.0,190.0 472.0,154.0 508.0,82.0 436.0,118.0" stroke="currentColor" fill="#d9822b" fill-opacity="0.25" stroke-width="0.8" stroke-linejoin="round"/>
+<line x1="400.0" y1="190.0" x2="464.8" y2="157.6" stroke="#2f6bff" stroke-width="3"/><polygon points="472.0,154.0 466.5,160.8 463.2,154.4" fill="#2f6bff"/>
+<line x1="400.0" y1="190.0" x2="432.4" y2="125.2" stroke="#e5484d" stroke-width="3"/><polygon points="436.0,118.0 435.6,126.8 429.2,123.5" fill="#e5484d"/>
+<text x="506.0" y="162.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">column 1</text>
+<text x="402.0" y="106.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">column 2</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-determinants-inverse'), 1, 'Determinants and the inverse', 'The **determinant** of a square matrix is one number worked out from its elements. It tells at once whether the matrix has an inverse, whether a set of equations has a unique answer, and (later) what the product of the eigenvalues is. It is written $|A|$ or $\det A$.
+
+## What the determinant means
+
+A matrix moves the unit square to a parallelogram whose sides are its two columns. **The determinant is the area of that parallelogram**, with a sign. If it is 6, every shape becomes 6 times as large. If it is 0, the square has been squashed flat into a line. If it is negative, the shape has also been turned over, like a glove turned inside out.
+
+![The columns (a, c) and (b, d) span a parallelogram; its area is ad − bc](fig:la-area)
+
+**Where does $ad - bc$ come from?** Put the parallelogram with sides $(a, c)$ and $(b, d)$ into the big rectangle of width $a + b$ and height $c + d$. The rectangle has area $(a + b)(c + d) = ac + ad + bc + bd$. Around the parallelogram there is waste: two triangles of area $\tfrac12ac$ each, two of $\tfrac12bd$ each, and two small rectangles $bc$ each. Take them away:
+
+$$ac + ad + bc + bd - ac - bd - 2bc = ad - bc$$
+
+In three dimensions it is the volume of the slanted box. This one picture explains nearly every property below.
 
 ## Determinant of a 2 × 2 and a 3 × 3 matrix
 
@@ -311,6 +377,17 @@ $-4 + 1 - 12 = -15$
 - Skew-symmetric matrix of **odd** order: $|A| = 0$.
 ```
 
+### Why these are true
+
+- **$|AB| = |A||B|$:** first areas grow $|B|$ times, then $|A|$ times.
+- **$|A^{-1}| = 1/|A|$:** going back must undo the growth.
+- **$|kA| = k^n|A|$:** every one of the $n$ sides grows $k$ times. A square with twice the side has 4 times the area, a cube 8 times the volume.
+- **Equal or proportional rows give 0:** two sides lie on one line, so the shape is flat.
+- **Adding a multiple of one row to another changes nothing:** this pushes a parallelogram over sideways, like a pack of cards. Base and height stay, so the area stays.
+- **Swapping two rows changes the sign:** the shape is turned over.
+- **Triangular: product of the diagonal.** With pushes like these you can clear everything off the diagonal without changing the area. A plain box is left, with the diagonal numbers as sides.
+- **Skew-symmetric of odd order: 0.** $|A| = |A^T| = |-A| = (-1)^n|A|$. For odd $n$ this says $|A| = -|A|$.
+
 ```example Worked example 2: a triangular determinant (GATE 2002 style)
 Find $\begin{vmatrix} 1 & 0 & 0 & 0 \\ 100 & 1 & 0 & 0 \\ 100 & 200 & 1 & 0 \\ 100 & 200 & 300 & 1 \end{vmatrix}$.
 :::given a lower triangular $4 \times 4$ matrix
@@ -349,6 +426,16 @@ $12 = 3x$, $x = 4$
 - Diagonal matrix: invert each diagonal element.
 - $A\,\text{adj}A = |A|I$, $\quad |\text{adj}A| = |A|^{n-1}$.
 ```
+
+### Where the formula comes from
+
+The inverse undoes the matrix. If $|A| = 0$, the square was squashed onto a line. Many points landed on the same spot, and nobody can say where each came from. **So a flat matrix cannot be undone.** That is the whole reason behind "$|A| \ne 0$".
+
+For $2\times2$, just solve the two equations $ax + by = p$ and $cx + dy = q$. Multiply the first by $d$, the second by $b$, and subtract: $(ad - bc)x = dp - bq$. In the same way $(ad - bc)y = -cp + aq$. Read off the numbers in front of $p$ and $q$:
+
+$$\begin{bmatrix} x \\ y \end{bmatrix} = \frac{1}{ad - bc}\begin{bmatrix} d & -b \\ -c & a \end{bmatrix}\begin{bmatrix} p \\ q \end{bmatrix}$$
+
+For larger sizes: a row times **its own** cofactors gives $|A|$ (that is how you expand). A row times the cofactors of **another** row is the expansion of a matrix with two equal rows, so it gives 0. Therefore $A\cdot\text{adj}A = |A|I$, and dividing by $|A|$ gives the inverse. Take determinants on both sides: $|A||\text{adj}A| = |A|^n$, so $|\text{adj}A| = |A|^{n-1}$.
 
 ```example Worked example 4: inverse of a 2 × 2 matrix
 Find the inverse of $A = \begin{bmatrix} 4 & 7 \\ 2 & 6 \end{bmatrix}$.
@@ -428,6 +515,28 @@ $12 + (8 - 32) = -12$
 
 **Answers:** 1. 22 2. 9 3. $40$, $5$, $\tfrac15$, $125$ 4. $x = 3$ or $x = -4$ 5. $\begin{bmatrix} 2 & -1 \\ -5 & 3 \end{bmatrix}$ 6. $\text{diag}(\tfrac12, -\tfrac14, \tfrac15)$ 7. $-8$ 8. $\begin{bmatrix} 1 & -2 & 5 \\ 0 & 1 & -4 \\ 0 & 0 & 1 \end{bmatrix}$ 9. 0 10. $-\tfrac23$; $27$
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-determinants-inverse') AND cs.slug = 'main'), 'la-area', '<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 260">
+<rect x="60.0" y="50.0" width="210.0" height="170.0" rx="0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1" stroke-dasharray="5 4"/>
+<polygon points="60.0,220.0 210.0,170.0 270.0,50.0 120.0,100.0" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.25" stroke-width="2" stroke-linejoin="round"/>
+<line x1="60.0" y1="220.0" x2="202.4" y2="172.5" stroke="#2f6bff" stroke-width="2.6"/><polygon points="210.0,170.0 203.5,175.9 201.3,169.1" fill="#2f6bff"/>
+<line x1="60.0" y1="220.0" x2="116.4" y2="107.2" stroke="#e5484d" stroke-width="2.6"/><polygon points="120.0,100.0 119.6,108.8 113.2,105.5" fill="#e5484d"/>
+<line x1="210.0" y1="220.0" x2="210.0" y2="170.0" stroke="currentColor" stroke-width="0.9" stroke-dasharray="5 4"/>
+<line x1="210.0" y1="170.0" x2="270.0" y2="170.0" stroke="currentColor" stroke-width="0.9" stroke-dasharray="5 4"/>
+<line x1="120.0" y1="100.0" x2="120.0" y2="50.0" stroke="currentColor" stroke-width="0.9" stroke-dasharray="5 4"/>
+<line x1="60.0" y1="100.0" x2="120.0" y2="100.0" stroke="currentColor" stroke-width="0.9" stroke-dasharray="5 4"/>
+<text x="178.0" y="162.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">(a, c)</text>
+<text x="146.0" y="106.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">(b, d)</text>
+<text x="165.0" y="132.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">area = ad − bc</text>
+<text x="155.0" y="208.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">½ac</text>
+<text x="240.0" y="196.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">bc</text>
+<text x="252.0" y="148.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">½bd</text>
+<text x="78.0" y="138.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">½bd</text>
+<text x="88.0" y="68.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">bc</text>
+<text x="165.0" y="64.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">½ac</text>
+<text x="320.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Big rectangle: (a + b)(c + d).</text><text x="320.0" y="109.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Take away the six waste pieces.</text><text x="320.0" y="128.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">What stays is ad − bc.</text>
+<text x="320.0" y="172.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">Same direction of both arrows:</text><text x="320.0" y="191.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">flat, area 0, no inverse.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-rank-equations'), 1, 'Rank, linear independence and systems of equations', 'Most GATE questions on equations come down to one idea: **rank**. Once you can find the rank of a matrix, you can say at once whether a set of equations has no solution, exactly one, or infinitely many.
 
 ## Linear independence
@@ -461,6 +570,19 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - For a non-zero column $x$: $r(xx^T) = 1$.
 - Row operations (swap rows, multiply a row by a non-zero number, add a multiple of one row to another) do **not** change the rank.
 ```
+
+### What rank means
+
+Three people tell you about an accident. If the third only repeats what the first two said, you have **two** pieces of news, not three. Rank counts the rows that say something new.
+
+In the machine picture, rank is what is left after the matrix has done its work. A $3\times3$ matrix of rank 3 sends space to the whole space. With rank 2 everything lands on a plane, with rank 1 on a line.
+
+**Why the rules hold.**
+
+- **Row operations keep the rank:** you only mix the news, you neither add nor lose any.
+- **$r(AB) \le \min(r(A), r(B))$:** what has been squashed once cannot be unsquashed by the next step.
+- **$r(xx^T) = 1$:** each row is a multiple of the one row $x^T$.
+- **$r(A^TA) = r(A)$:** if $A^TAx = 0$, multiply by $x^T$ from the left: $(Ax)^T(Ax) = 0$. That is a length squared, so $Ax = 0$. So both matrices send exactly the same $x$ to zero.
 
 ```example Worked example 1: rank by row operations
 Find the rank of $A = \begin{bmatrix} 1 & 2 & 3 \\ 2 & 4 & 7 \\ 3 & 6 & 10 \end{bmatrix}$.
@@ -514,6 +636,18 @@ Homogeneous $Ax = 0$ (always consistent):
 - $r(A) = n$ ($|A| \ne 0$ for a square $A$): only the trivial solution.
 - $r(A) < n$ ($|A| = 0$ for a square $A$): infinitely many (non-trivial) solutions.
 ```
+
+### The reason, with two lines
+
+Each equation in $x$ and $y$ is a line. The solution is where the lines meet.
+
+![Two lines that cross give one solution, two parallel lines none, one line drawn twice infinitely many](fig:la-lines)
+
+- **They cross:** two different pieces of news about the direction, one common point. $r(A) = r(A|b) = 2$.
+- **Parallel:** the left sides say the same ($r(A) = 1$), but the right sides disagree. The $b$ column brings in something new: $r(A|b) = 2$. No solution.
+- **The same line twice:** no new news at all, $r(A) = r(A|b) = 1$. Every point of the line is a solution.
+
+So: if $b$ raises the rank, the equations **contradict** each other. If not, $r$ true pieces of news fix $r$ unknowns, and the other $n - r$ stay **free**.
 
 For a square system ($n$ equations, $n$ unknowns) all of these say the same thing: unique solution $\iff |A| \ne 0 \iff$ rows independent $\iff$ $A^{-1}$ exists $\iff$ no eigenvalue is 0 (eigenvalues come in the next topic).
 
@@ -596,6 +730,28 @@ $r(A) = 1$, $r(A|b) = 2$
 
 **Answers:** 1. 1 2. 2 3. 1 4. No ($[2,5,7] = [1,2,3] + [1,3,4]$) 5. $k = 2$ or $k = -2$ 6. $x = 2$, $y = 1$ 7. $k = 6$; no solution when $k \ne 6$ 8. $\lambda = 6$ 9. 3; yes ($A^TA$ is $3 \times 3$ with rank 3) 10. 2
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-rank-equations') AND cs.slug = 'main'), 'la-lines', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 220">
+<line x1="30.0" y1="150.0" x2="182.0" y2="150.0" stroke="currentColor" stroke-width="1"/><polygon points="190.0,150.0 182.0,153.6 182.0,146.4" fill="currentColor"/>
+<line x1="45.0" y1="165.0" x2="45.0" y2="23.0" stroke="currentColor" stroke-width="1"/><polygon points="45.0,15.0 48.6,23.0 41.4,23.0" fill="currentColor"/>
+<line x1="40.0" y1="60.0" x2="170.0" y2="140.0" stroke="#2f6bff" stroke-width="2.6"/>
+<line x1="55.0" y1="135.0" x2="165.0" y2="40.0" stroke="#e5484d" stroke-width="2.6"/>
+<circle cx="104.0" cy="99.5" r="6" fill="#1f9d55"/>
+<text x="110.0" y="184.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">cross: one solution</text>
+<text x="110.0" y="204.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">r(A) = 2, r(A|b) = 2</text>
+<line x1="240.0" y1="150.0" x2="392.0" y2="150.0" stroke="currentColor" stroke-width="1"/><polygon points="400.0,150.0 392.0,153.6 392.0,146.4" fill="currentColor"/>
+<line x1="255.0" y1="165.0" x2="255.0" y2="23.0" stroke="currentColor" stroke-width="1"/><polygon points="255.0,15.0 258.6,23.0 251.4,23.0" fill="currentColor"/>
+<line x1="250.0" y1="60.0" x2="380.0" y2="140.0" stroke="#2f6bff" stroke-width="2.6"/>
+<line x1="280.0" y1="40.0" x2="393.0" y2="110.0" stroke="#e5484d" stroke-width="2.6"/>
+<text x="320.0" y="184.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">parallel: none</text>
+<text x="320.0" y="204.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">r(A) = 1, r(A|b) = 2</text>
+<line x1="450.0" y1="150.0" x2="602.0" y2="150.0" stroke="currentColor" stroke-width="1"/><polygon points="610.0,150.0 602.0,153.6 602.0,146.4" fill="currentColor"/>
+<line x1="465.0" y1="165.0" x2="465.0" y2="23.0" stroke="currentColor" stroke-width="1"/><polygon points="465.0,15.0 468.6,23.0 461.4,23.0" fill="currentColor"/>
+<line x1="460.0" y1="60.0" x2="590.0" y2="140.0" stroke="#2f6bff" stroke-width="2.6"/>
+<line x1="460.0" y1="60.0" x2="590.0" y2="140.0" stroke="#e5484d" stroke-width="2.6" stroke-dasharray="10 8"/>
+<text x="530.0" y="184.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">same line: endless</text>
+<text x="530.0" y="204.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">r(A) = 1, r(A|b) = 1</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-eigenvalues'), 1, 'Eigenvalues and eigenvectors', 'Eigenvalues are the most asked part of GATE EE maths: some question on them comes in nearly every paper. In control systems the eigenvalues of the $A$ matrix are the poles, so they decide stability. This topic is long; go slowly and do every example.
 
 ## What eigenvalues and eigenvectors are
@@ -611,6 +767,10 @@ When a square matrix $A$ multiplies a vector $x$, the vector usually turns to a 
 
 Why $|A - \lambda I| = 0$? From $Ax = \lambda x$ we get $(A - \lambda I)x = 0$. This homogeneous system has a non-zero answer $x$ only if $|A - \lambda I| = 0$ (topic 3).
 
+![A matrix turns most arrows, but an eigenvector only gets longer or shorter](fig:la-eigen)
+
+**Where you have met them.** Spin a ball: every point moves, but the points on the axis stay. The axis is an eigenvector with $\lambda = 1$. In a control system $\dot x = Ax$, start along an eigenvector, and the state stays on that line and grows or dies as $e^{\lambda t}$. That is why the eigenvalues are the poles.
+
 ## Steps to find them
 
 1. Write $|A - \lambda I| = 0$ and solve for $\lambda$.
@@ -621,6 +781,16 @@ Why $|A - \lambda I| = 0$? From $Ax = \lambda x$ we get $(A - \lambda I)x = 0$. 
 - $3 \times 3$: $\lambda^3 - (\text{trace})\lambda^2 + (\text{sum of the three diagonal minors})\lambda - |A| = 0$.
 - **Sum of eigenvalues = trace. Product of eigenvalues = determinant.**
 ```
+
+### Why sum = trace and product = determinant
+
+For a $2\times2$ matrix, write out $|A - \lambda I| = (a - \lambda)(d - \lambda) - bc$ and collect:
+
+$$\lambda^2 - (a + d)\lambda + (ad - bc) = 0$$
+
+But if $\lambda_1$ and $\lambda_2$ are the roots, the same equation is $(\lambda - \lambda_1)(\lambda - \lambda_2) = \lambda^2 - (\lambda_1 + \lambda_2)\lambda + \lambda_1\lambda_2$. Compare the two lines. The sum of the roots is $a + d$, the trace. The product is $ad - bc$, the determinant. For larger matrices it works in the same way.
+
+It fits the area picture too: along its eigenvectors the matrix stretches by $\lambda_1$ and by $\lambda_2$, so an area grows $\lambda_1\lambda_2$ times.
 
 ```example Worked example 1: eigenvalues from trace and determinant (GATE 2009 style)
 A $2 \times 2$ matrix has trace $-2$ and determinant $-35$. Find its eigenvalues.
@@ -700,6 +870,22 @@ If $A$ has eigenvalue $\lambda$ with eigenvector $x$:
 - Real $A$: complex eigenvalues come in conjugate pairs $a \pm jb$.
 ```
 
+### Why each line is true
+
+Don''t learn the table. Every line starts from $Ax = \lambda x$.
+
+- **$A^2$:** apply $A$ again: $A(Ax) = A(\lambda x) = \lambda(Ax) = \lambda^2x$. On its own direction the matrix acts like a plain number, so any polynomial of $A$ acts like the same polynomial of $\lambda$.
+- **$A^{-1}$:** multiply $Ax = \lambda x$ by $A^{-1}$: $x = \lambda A^{-1}x$, so $A^{-1}x = \tfrac1\lambda x$.
+- **$A + kI$:** $Ax + kx = (\lambda + k)x$.
+- **$A^T$:** $|A^T - \lambda I| = |(A - \lambda I)^T| = |A - \lambda I|$. Same equation, same roots.
+- **Triangular:** $|A - \lambda I|$ is the product of $(a_{ii} - \lambda)$.
+- **Singular:** the product of the eigenvalues is $|A| = 0$, so one of them is 0.
+- **Symmetric, eigenvectors at right angles:** $\lambda_1x_1^Tx_2 = (Ax_1)^Tx_2 = x_1^TA^Tx_2 = x_1^TAx_2 = \lambda_2x_1^Tx_2$. If $\lambda_1 \ne \lambda_2$, this can hold only if $x_1^Tx_2 = 0$.
+- **Symmetric, eigenvalues real:** for $2\times2$ the part under the root is $(a + d)^2 - 4(ad - b^2) = (a - d)^2 + 4b^2$. A sum of squares is never negative.
+- **Orthogonal, $|\lambda| = 1$:** it keeps every length, so it can stretch nothing.
+- **Idempotent:** $\lambda^2 = \lambda$, so 0 or 1. **Nilpotent:** $\lambda^k = 0$, so 0.
+- **All ones, $n\times n$:** each row adds up to $n$, so $[1, 1, \dots, 1]^T$ is stretched $n$ times. The rank is 1, so all other eigenvalues are 0.
+
 ```example Worked example 4: eigenvalues of a polynomial in A (GATE 2016 style)
 $A$ ($2 \times 2$) has eigenvalues $1$ and $-2$ with eigenvectors $x_1$ and $x_2$. Find the eigenvalues and eigenvectors of $B = A^2 - 3A + 4I$.
 :::given $\given{\lambda = 1, -2}$
@@ -772,6 +958,8 @@ $\lambda = -1, -2, -3$
 - A repeated eigenvalue may give fewer eigenvectors. Example: $\begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}$ has $\lambda = 2, 2$ but only one eigenvector $[1, 0]^T$, so it is not diagonalisable.
 ```
 
+**Why $A = PDP^{-1}$.** Put the eigenvectors side by side as the columns of $P$. Then $AP$ has the columns $\lambda_1x_1, \lambda_2x_2, \dots$, and that is $PD$. So $AP = PD$. If the eigenvectors are independent, $P$ can be inverted, and $A = PDP^{-1}$. In words: turn to the eigenvector axes, stretch along each, turn back. This makes powers easy: $A^k = PD^kP^{-1}$, since each $P^{-1}P$ in the middle cancels.
+
 ```remember
 - $\lambda^2 - (\text{tr})\lambda + \det = 0$ for any $2 \times 2$.
 - Sum = trace, product = determinant: use these to check every answer.
@@ -802,6 +990,23 @@ $\lambda = -1, -2, -3$
 
 **Answers:** 1. 1, 6 2. $\lambda = 2: [1, 0]^T$; $\lambda = -1: [1, -1]^T$ 3. trace 7, determinant 8; $A^{-1}$: $1, \tfrac12, \tfrac14$; $A^2$: 1, 4, 16; $A + 3I$: 4, 5, 7 4. 3, $-2$, 6 5. Yes, $\lambda = 4$ 6. 4, 1, 1 7. $\pm 2j$ 8. 0 and 0; determinant 0 9. 8 10. 8, 0, 0, 0
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-eigenvalues') AND cs.slug = 'main'), 'la-eigen', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 270">
+<line x1="20.0" y1="145.0" x2="362.0" y2="145.0" stroke="currentColor" stroke-width="1"/><polygon points="370.0,145.0 362.0,148.6 362.0,141.4" fill="currentColor"/>
+<line x1="190.0" y1="262.0" x2="190.0" y2="16.0" stroke="currentColor" stroke-width="1"/><polygon points="190.0,8.0 193.6,16.0 186.4,16.0" fill="currentColor"/>
+<circle cx="190.0" cy="145.0" r="36.7" stroke="#8b8b99" fill="none" fill-opacity="1" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="190.0" y1="145.0" x2="262.3" y2="72.7" stroke="#1f9d55" stroke-width="2" stroke-dasharray="5 4"/><polygon points="268.0,67.0 264.9,75.2 259.8,70.1" fill="#1f9d55"/>
+<line x1="190.0" y1="145.0" x2="210.3" y2="124.7" stroke="#1f9d55" stroke-width="3"/><polygon points="216.0,119.0 212.9,127.2 207.8,122.1" fill="#1f9d55"/>
+<line x1="190.0" y1="145.0" x2="210.3" y2="165.3" stroke="#d9822b" stroke-width="2" stroke-dasharray="5 4"/><polygon points="216.0,171.0 207.8,167.9 212.9,162.8" fill="#d9822b"/>
+<line x1="190.0" y1="145.0" x2="210.3" y2="165.3" stroke="#d9822b" stroke-width="3"/><polygon points="216.0,171.0 207.8,167.9 212.9,162.8" fill="#d9822b"/>
+<line x1="190.0" y1="145.0" x2="123.8" y2="178.1" stroke="#e5484d" stroke-width="2" stroke-dasharray="5 4"/><polygon points="116.7,181.7 122.2,174.9 125.4,181.3" fill="#e5484d"/>
+<line x1="190.0" y1="145.0" x2="161.3" y2="145.0" stroke="#e5484d" stroke-width="3"/><polygon points="153.3,145.0 161.3,141.4 161.3,148.6" fill="#e5484d"/>
+<text x="291.4" y="61.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">3 times as long</text>
+<text x="265.4" y="181.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">λ = 1: stays</text>
+<text x="96.4" y="199.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">turned</text>
+<text x="400.0" y="60.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">A = [2 1; 1 2]</text><text x="400.0" y="79.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor"></text><text x="400.0" y="98.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">thick: before</text><text x="400.0" y="117.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">dashed: after A has worked</text>
+<text x="400.0" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">Along [1, 1] and [1, −1] the arrow</text><text x="400.0" y="179.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">keeps its line: eigenvectors.</text><text x="400.0" y="198.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">λ = 3 and λ = 1.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-cayley-hamilton'), 1, 'The Cayley-Hamilton theorem', 'The Cayley-Hamilton theorem turns a hard job (finding $A^9$ or $A^{-1}$) into simple algebra. GATE asks it every few years, usually as "$A^n$ equals which of these?" or "$A^{-1}$ equals which of these?".
 
 ```definition
@@ -817,6 +1022,14 @@ Here $O$ is the zero matrix and the number $c_n$ becomes $c_nI$.
 $$A^{-1} = -\frac{1}{c_n}\left(A^{n-1} + c_1A^{n-2} + \dots + c_{n-1}I\right) \quad (c_n \ne 0).$$
 - If $\lambda$ is an eigenvalue, the same relation holds with $A$ replaced by $\lambda$. So for $A^m = \alpha A + \beta I$: $\lambda^m = \alpha\lambda + \beta$ for **each** eigenvalue.
 ```
+
+### Why it is true
+
+Try it on an eigenvector. Let $p(\lambda) = 0$ be the characteristic equation. On $x_1$ the matrix acts like the number $\lambda_1$, so $p(A)x_1 = p(\lambda_1)x_1 = 0$. The same holds for every other eigenvector. If the eigenvectors fill the whole space, $p(A)$ sends **everything** to zero. The only matrix that does this is $O$.
+
+(If some eigenvalues repeat there may be too few eigenvectors. The theorem still holds: change the matrix by a hair so that all eigenvalues differ, use the argument, and let the change go to zero.)
+
+**What it is good for.** It says that $A^2$ is not new: it is made of $A$ and $I$. So is $A^3$, and every higher power. Dividing $\lambda^9$ by the characteristic polynomial leaves a remainder $\alpha\lambda + \beta$. At the eigenvalues the divided part is zero, so $\lambda^9 = \alpha\lambda + \beta$ there. That is the trick of example 3.
 
 ```example Worked example 1: A² from the theorem
 $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$. Write $A^2$ as $\alpha A + \beta I$.
@@ -943,6 +1156,8 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - Cross product as a matrix: $b \times x = \begin{bmatrix} 0 & -b_3 & b_2 \\ b_3 & 0 & -b_1 \\ -b_2 & b_1 & 0 \end{bmatrix}x$, a skew-symmetric matrix.
 ```
 
+**Why is $w$ normal to the plane $w^Tx = c$?** Take two points of the plane, $x$ and $y$. Then $w^Tx = c$ and $w^Ty = c$, so $w^T(x - y) = 0$. But $x - y$ is an arrow lying in the plane. So $w$ is square to every arrow in the plane.
+
 ```example Worked example 1: orthogonal or not?
 Are $u = [1, 1, 1]$ and $v = [1, a, a^2]$ orthogonal, where $a = -\tfrac12 + j\tfrac{\sqrt3}{2}$?
 :::given $\given{a}$ is a cube root of unity: $a^3 = 1$ and $1 + a + a^2 = 0$
@@ -986,6 +1201,16 @@ same direction
 - Rotation by angle $\theta$ in the plane: $R = \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}$ ($|R| = +1$). Rotation **clockwise** by $\theta$: $\begin{bmatrix} \cos\theta & \sin\theta \\ -\sin\theta & \cos\theta \end{bmatrix}$.
 ```
 
+### Why these are true
+
+- **$Q^TQ = I$ means orthonormal columns:** the element in row $i$, column $j$ of $Q^TQ$ is (column $i$) · (column $j$). It must be 1 for $i = j$ and 0 otherwise.
+- **Lengths are kept:** $\|Qx\|^2 = (Qx)^T(Qx) = x^TQ^TQx = x^Tx$.
+- **$|Q| = \pm1$:** $|Q^TQ| = |Q|^2 = |I| = 1$.
+
+**The rotation matrix need not be learnt.** The columns are the places where the unit arrows land. Turn $[1, 0]^T$ by $\theta$ and it lands at $[\cos\theta, \sin\theta]^T$. Turn $[0, 1]^T$ and it lands at $[-\sin\theta, \cos\theta]^T$. Write these two side by side.
+
+![Turning the two unit arrows by θ gives the two columns of the rotation matrix](fig:la-rotation)
+
 ```example Worked example 3: a rotation that maps one vector to another (GATE 2023 style)
 $u = [4, 3]^T$ and $v = [5, 0]^T$ have the same length 5. Find the rotation $A$ with $Au = v$.
 :::given $\given{u}$ makes angle $\theta$ with the x-axis: $\cos\theta = \tfrac45$, $\sin\theta = \tfrac35$
@@ -1004,6 +1229,8 @@ $[5, 0]^T$
 ## A matrix as a transformation: circles and ellipses
 
 A matrix $P$ moves each point $x$ to $Px$. A symmetric $P$ stretches the plane along its eigenvectors by its eigenvalues.
+
+![A symmetric matrix turns a circle into an ellipse along its eigenvectors; the points that land on the circle form the opposite ellipse](fig:la-ellipse)
 
 ```example Worked example 4: which points map onto the unit circle? (GATE 2016 style)
 $P = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}$. Describe the set of points $x$ for which $Px$ lies on the circle of radius 1.
@@ -1027,6 +1254,8 @@ semi-axes $\tfrac14$ and $\tfrac12$
 - Doolittle form: $L$ has 1s on its diagonal. Crout form: $U$ has 1s on its diagonal.
 ```
 
+**How to find it.** Do the usual row clearing and write down what you subtract. For $\begin{bmatrix} 2 & 3 \\ 6 & 5 \end{bmatrix}$: row 2 minus **3** times row 1 gives $[0, -4]$. So $U = \begin{bmatrix} 2 & 3 \\ 0 & -4 \end{bmatrix}$, and the 3 goes into $L = \begin{bmatrix} 1 & 0 \\ 3 & 1 \end{bmatrix}$. It must work, because $L$ says: row 2 of $A$ = 3 × (row 1 of $U$) + 1 × (row 2 of $U$).
+
 ```example Worked example 5: checking an LU option (GATE 2011 style)
 Is $L = \begin{bmatrix} 2 & 0 \\ 4 & -3 \end{bmatrix}$, $U = \begin{bmatrix} 1 & 0.5 \\ 0 & 1 \end{bmatrix}$ a correct decomposition of $A = \begin{bmatrix} 2 & 1 \\ 4 & -1 \end{bmatrix}$?
 :::given $\given{L}$ and $\given{U}$
@@ -1045,6 +1274,8 @@ $[4, \; -1]$
 ```definition
 For an $m \times n$ matrix $A$ with $m > n$ and full column rank, the (left) **pseudo-inverse** is $A^+ = (A^TA)^{-1}A^T$. It gives the least-squares answer to $Ax = b$.
 ```
+
+**Where it comes from.** With more equations than unknowns, $Ax = b$ usually has no solution. We look for the $x$ that comes nearest. The error $b - Ax$ is shortest when it stands square to everything that $A$ can reach, as the shortest way from a point to a floor is straight down. Square to all columns of $A$ means $A^T(b - Ax) = 0$. So $A^TAx = A^Tb$ and $x = (A^TA)^{-1}A^Tb$.
 
 ```formula
 - $A^+A = I$ ($n \times n$), $\quad AA^+A = A$, $\quad (AA^+)^2 = AA^+$.
@@ -1076,6 +1307,44 @@ For an $m \times n$ matrix $A$ with $m > n$ and full column rank, the (left) **p
 
 **Answers:** 1. $60°$ ($\cos\theta = \tfrac12$) 2. $k = 10$ 3. $Q^TQ = I$; $Q^{-1} = Q^T = Q$ (it is symmetric) 4. $\begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$; $\pm j$ 5. $[2, -1, 5]^T$ 6. $L = \begin{bmatrix} 1 & 0 \\ 3 & 1 \end{bmatrix}$, $U = \begin{bmatrix} 2 & 3 \\ 0 & -4 \end{bmatrix}$ 7. 3
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-orthogonal-vectors') AND cs.slug = 'main'), 'la-rotation', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 230">
+<line x1="40.0" y1="185.0" x2="302.0" y2="185.0" stroke="currentColor" stroke-width="1"/><polygon points="310.0,185.0 302.0,188.6 302.0,181.4" fill="currentColor"/>
+<line x1="150.0" y1="210.0" x2="150.0" y2="28.0" stroke="currentColor" stroke-width="1"/><polygon points="150.0,20.0 153.6,28.0 146.4,28.0" fill="currentColor"/>
+<line x1="150.0" y1="185.0" x2="272.0" y2="185.0" stroke="#2f6bff" stroke-width="1.6" stroke-dasharray="5 4"/><polygon points="280.0,185.0 272.0,188.6 272.0,181.4" fill="#2f6bff"/>
+<line x1="150.0" y1="185.0" x2="150.0" y2="63.0" stroke="#e5484d" stroke-width="1.6" stroke-dasharray="5 4"/><polygon points="150.0,55.0 153.6,63.0 146.4,63.0" fill="#e5484d"/>
+<line x1="150.0" y1="185.0" x2="255.7" y2="124.0" stroke="#2f6bff" stroke-width="3"/><polygon points="262.6,120.0 257.5,127.1 253.9,120.9" fill="#2f6bff"/>
+<line x1="150.0" y1="185.0" x2="89.0" y2="79.3" stroke="#e5484d" stroke-width="3"/><polygon points="85.0,72.4 92.1,77.5 85.9,81.1" fill="#e5484d"/>
+<polyline points="198.0,185.0 198.0,184.4 198.0,183.7 198.0,183.1 197.9,182.5 197.9,181.9 197.9,181.2 197.8,180.6 197.7,180.0 197.7,179.4 197.6,178.7 197.5,178.1 197.4,177.5 197.3,176.9 197.2,176.3 197.1,175.6 197.0,175.0 196.8,174.4 196.7,173.8 196.5,173.2 196.4,172.6 196.2,172.0 196.0,171.4 195.8,170.8 195.7,170.2 195.5,169.6 195.2,169.0 195.0,168.4 194.8,167.8 194.6,167.2 194.3,166.6 194.1,166.1 193.9,165.5 193.6,164.9 193.3,164.3 193.0,163.8 192.8,163.2 192.5,162.7 192.2,162.1 191.9,161.5 191.6,161.0" stroke="#d9822b" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/><polygon points="191.6,161.0 197.8,165.5 192.3,168.6" fill="#d9822b"/>
+<polyline points="150.0,137.0 149.4,137.0 148.7,137.0 148.1,137.0 147.5,137.1 146.9,137.1 146.2,137.1 145.6,137.2 145.0,137.3 144.4,137.3 143.7,137.4 143.1,137.5 142.5,137.6 141.9,137.7 141.3,137.8 140.6,137.9 140.0,138.0 139.4,138.2 138.8,138.3 138.2,138.5 137.6,138.6 137.0,138.8 136.4,139.0 135.8,139.2 135.2,139.3 134.6,139.5 134.0,139.8 133.4,140.0 132.8,140.2 132.2,140.4 131.6,140.7 131.1,140.9 130.5,141.1 129.9,141.4 129.3,141.7 128.8,142.0 128.2,142.2 127.7,142.5 127.1,142.8 126.5,143.1 126.0,143.4" stroke="#d9822b" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/><polygon points="126.0,143.4 130.5,137.2 133.6,142.7" fill="#d9822b"/>
+<text x="212.0" y="170.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">θ</text>
+<text x="134.0" y="123.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">θ</text>
+<text x="270.6" y="108.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">[cos θ, sin θ]</text>
+<text x="91.0" y="58.4" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">[−sin θ, cos θ]</text>
+<text x="350.0" y="150.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Side by side:</text><text x="350.0" y="169.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">R = [ cos θ   −sin θ ]</text><text x="350.0" y="188.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">      [ sin θ     cos θ ]</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-orthogonal-vectors') AND cs.slug = 'main'), 'la-ellipse', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 230">
+<line x1="10.0" y1="115.0" x2="212.0" y2="115.0" stroke="currentColor" stroke-width="1"/><polygon points="220.0,115.0 212.0,118.6 212.0,111.4" fill="currentColor"/>
+<line x1="110.0" y1="215.0" x2="110.0" y2="20.0" stroke="currentColor" stroke-width="1"/><polygon points="110.0,12.0 113.6,20.0 106.4,20.0" fill="currentColor"/>
+<polyline points="141.8,83.2 147.2,88.8 152.4,94.7 157.2,100.7 161.7,106.9 165.7,113.1 169.4,119.3 172.6,125.4 175.3,131.5 177.5,137.5 179.2,143.3 180.4,148.9 181.0,154.2 181.1,159.2 180.7,163.9 179.7,168.2 178.2,172.1 176.2,175.6 173.6,178.6 170.6,181.2 167.1,183.2 163.2,184.7 158.9,185.7 154.2,186.1 149.2,186.0 143.9,185.4 138.3,184.2 132.5,182.5 126.5,180.3 120.4,177.6 114.3,174.4 108.1,170.7 101.9,166.7 95.7,162.2 89.7,157.4 83.8,152.2 78.2,146.8 72.8,141.2 67.6,135.3 62.8,129.3 58.3,123.1 54.3,116.9 50.6,110.7 47.4,104.6 44.7,98.5 42.5,92.5 40.8,86.7 39.6,81.1 39.0,75.8 38.9,70.8 39.3,66.1 40.3,61.8 41.8,57.9 43.8,54.4 46.4,51.4 49.4,48.8 52.9,46.8 56.8,45.3 61.1,44.3 65.8,43.9 70.8,44.0 76.1,44.6 81.7,45.8 87.5,47.5 93.5,49.7 99.6,52.4 105.7,55.6 111.9,59.3 118.1,63.3 124.3,67.8 130.3,72.6 136.2,77.8 141.8,83.2" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="110.0" y1="115.0" x2="136.2" y2="88.8" stroke="#1f9d55" stroke-width="2.6"/><polygon points="141.8,83.2 138.7,91.4 133.6,86.3" fill="#1f9d55"/>
+<line x1="110.0" y1="115.0" x2="168.0" y2="173.0" stroke="#d9822b" stroke-width="2.6"/><polygon points="173.6,178.6 165.4,175.5 170.5,170.4" fill="#d9822b"/>
+<text x="110.0" y="224.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x with |Px| = 1</text>
+<line x1="300.0" y1="115.0" x2="502.0" y2="115.0" stroke="currentColor" stroke-width="1"/><polygon points="510.0,115.0 502.0,118.6 502.0,111.4" fill="currentColor"/>
+<line x1="400.0" y1="215.0" x2="400.0" y2="20.0" stroke="currentColor" stroke-width="1"/><polygon points="400.0,12.0 403.6,20.0 396.4,20.0" fill="currentColor"/>
+<polyline points="463.6,51.4 468.9,57.1 473.7,63.4 477.9,70.0 481.6,77.0 484.6,84.2 486.9,91.7 488.6,99.4 489.7,107.2 490.0,115.0 489.7,122.8 488.6,130.6 486.9,138.3 484.6,145.8 481.6,153.0 477.9,160.0 473.7,166.6 468.9,172.9 463.6,178.6 457.9,183.9 451.6,188.7 445.0,192.9 438.0,196.6 430.8,199.6 423.3,201.9 415.6,203.6 407.8,204.7 400.0,205.0 392.2,204.7 384.4,203.6 376.7,201.9 369.2,199.6 362.0,196.6 355.0,192.9 348.4,188.7 342.1,183.9 336.4,178.6 331.1,172.9 326.3,166.6 322.1,160.0 318.4,153.0 315.4,145.8 313.1,138.3 311.4,130.6 310.3,122.8 310.0,115.0 310.3,107.2 311.4,99.4 313.1,91.7 315.4,84.2 318.4,77.0 322.1,70.0 326.3,63.4 331.1,57.1 336.4,51.4 342.1,46.1 348.4,41.3 355.0,37.1 362.0,33.4 369.2,30.4 376.7,28.1 384.4,26.4 392.2,25.3 400.0,25.0 407.8,25.3 415.6,26.4 423.3,28.1 430.8,30.4 438.0,33.4 445.0,37.1 451.6,41.3 457.9,46.1 463.6,51.4" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="400.0" y1="115.0" x2="458.0" y2="57.0" stroke="#1f9d55" stroke-width="2.6"/><polygon points="463.6,51.4 460.5,59.6 455.4,54.5" fill="#1f9d55"/>
+<line x1="400.0" y1="115.0" x2="458.0" y2="173.0" stroke="#d9822b" stroke-width="2.6"/><polygon points="463.6,178.6 455.4,175.5 460.5,170.4" fill="#d9822b"/>
+<text x="400.0" y="224.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Px</text>
+<line x1="228.0" y1="100.0" x2="272.0" y2="100.0" stroke="currentColor" stroke-width="1.8"/><polygon points="280.0,100.0 272.0,103.6 272.0,96.4" fill="currentColor"/>
+<text x="254.0" y="84.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">P</text>
+<text x="156.0" y="70.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">¼</text>
+<text x="184.0" y="166.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">½</text>
+<text x="478.0" y="50.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">×4</text>
+<text x="478.0" y="182.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">×2</text>
+<text x="520.0" y="100.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">stretched to</text><text x="520.0" y="119.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">length 1</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-chapter-summary'), 1, 'Linear algebra at a glance', '## The whole chapter on one page
 
 ### Formulas

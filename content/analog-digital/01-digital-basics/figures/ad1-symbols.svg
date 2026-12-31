@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 200">
+<path d="M40 32 h22 a18 18 0 0 1 0 36 h-22 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><line x1="24.0" y1="40.0" x2="40.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/><line x1="24.0" y1="60.0" x2="40.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/><line x1="80.0" y1="50.0" x2="96.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="66.0" y="86.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">AND</text>
+<text x="16.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="16.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<text x="104.0" y="50.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y</text>
+<path d="M200 32 q26 0 44 18 q-18 18 -44 18 q10 -18 0 -36 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><line x1="184.0" y1="40.0" x2="204.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/><line x1="184.0" y1="60.0" x2="204.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/><line x1="244.0" y1="50.0" x2="260.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="226.0" y="86.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">OR</text>
+<text x="176.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="176.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<text x="268.0" y="50.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y</text>
+<path d="M360 37 L384 50 L360 63 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="388.0" cy="50.0" r="4.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="344.0" y1="50.0" x2="360.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/><line x1="392.0" y1="50.0" x2="408.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="386.0" y="86.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">NOT</text>
+<text x="336.0" y="50.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="416.0" y="50.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y</text>
+<path d="M520 32 h22 a18 18 0 0 1 0 36 h-22 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="564.0" cy="50.0" r="4.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="504.0" y1="40.0" x2="520.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/><line x1="504.0" y1="60.0" x2="520.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/><line x1="568.0" y1="50.0" x2="584.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="546.0" y="86.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">NAND</text>
+<text x="496.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="496.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<text x="592.0" y="50.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y</text>
+<path d="M40 127 q26 0 44 18 q-18 18 -44 18 q10 -18 0 -36 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="88.0" cy="145.0" r="4.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="24.0" y1="135.0" x2="44.0" y2="135.0" stroke="currentColor" stroke-width="1.6"/><line x1="24.0" y1="155.0" x2="44.0" y2="155.0" stroke="currentColor" stroke-width="1.6"/><line x1="92.0" y1="145.0" x2="108.0" y2="145.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="66.0" y="181.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">NOR</text>
+<text x="16.0" y="135.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="16.0" y="155.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<text x="116.0" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y</text>
+<path d="M200 127 q26 0 44 18 q-18 18 -44 18 q10 -18 0 -36 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><path d="M194 127 q10 18 0 36" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><line x1="184.0" y1="135.0" x2="198.0" y2="135.0" stroke="currentColor" stroke-width="1.6"/><line x1="184.0" y1="155.0" x2="198.0" y2="155.0" stroke="currentColor" stroke-width="1.6"/><line x1="244.0" y1="145.0" x2="260.0" y2="145.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="226.0" y="181.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">XOR</text>
+<text x="176.0" y="135.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="176.0" y="155.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<text x="268.0" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y</text>
+<path d="M360 127 q26 0 44 18 q-18 18 -44 18 q10 -18 0 -36 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><path d="M354 127 q10 18 0 36" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="408.0" cy="145.0" r="4.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="344.0" y1="135.0" x2="358.0" y2="135.0" stroke="currentColor" stroke-width="1.6"/><line x1="344.0" y1="155.0" x2="358.0" y2="155.0" stroke="currentColor" stroke-width="1.6"/><line x1="412.0" y1="145.0" x2="428.0" y2="145.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="386.0" y="181.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">XNOR</text>
+<text x="336.0" y="135.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="336.0" y="155.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<text x="436.0" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 270">
+<text x="40.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">row</text>
+<text x="110.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">A B C</text>
+<text x="180.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">F</text>
+<rect x="22.0" y="36.0" width="180.0" height="24.0" rx="0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.1" stroke-width="0.6"/>
+<text x="40.0" y="48.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="110.0" y="48.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0 0 0</text>
+<text x="180.0" y="48.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">0</text>
+<line x1="206.0" y1="48.0" x2="240.0" y2="48.0" stroke="#e5484d" stroke-width="1.2"/><polygon points="246.0,48.0 240.0,50.7 240.0,45.3" fill="#e5484d"/>
+<text x="256.0" y="48.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">maxterm  A+B+C</text>
+<rect x="22.0" y="61.0" width="180.0" height="24.0" rx="0" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.1" stroke-width="0.6"/>
+<text x="40.0" y="73.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="110.0" y="73.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0 0 1</text>
+<text x="180.0" y="73.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">1</text>
+<line x1="206.0" y1="73.0" x2="240.0" y2="73.0" stroke="#1f9d55" stroke-width="1.2"/><polygon points="246.0,73.0 240.0,75.7 240.0,70.3" fill="#1f9d55"/>
+<text x="256.0" y="73.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">minterm  ĀB̄C</text>
+<rect x="22.0" y="86.0" width="180.0" height="24.0" rx="0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.1" stroke-width="0.6"/>
+<text x="40.0" y="98.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="110.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0 1 0</text>
+<text x="180.0" y="98.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">0</text>
+<line x1="206.0" y1="98.0" x2="240.0" y2="98.0" stroke="#e5484d" stroke-width="1.2"/><polygon points="246.0,98.0 240.0,100.7 240.0,95.3" fill="#e5484d"/>
+<text x="256.0" y="98.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">maxterm  A+B̄+C</text>
+<rect x="22.0" y="111.0" width="180.0" height="24.0" rx="0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.1" stroke-width="0.6"/>
+<text x="40.0" y="123.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<text x="110.0" y="123.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0 1 1</text>
+<text x="180.0" y="123.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">0</text>
+<line x1="206.0" y1="123.0" x2="240.0" y2="123.0" stroke="#e5484d" stroke-width="1.2"/><polygon points="246.0,123.0 240.0,125.7 240.0,120.3" fill="#e5484d"/>
+<text x="256.0" y="123.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">maxterm  A+B̄+C̄</text>
+<rect x="22.0" y="136.0" width="180.0" height="24.0" rx="0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.1" stroke-width="0.6"/>
+<text x="40.0" y="148.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<text x="110.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 0 0</text>
+<text x="180.0" y="148.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">0</text>
+<line x1="206.0" y1="148.0" x2="240.0" y2="148.0" stroke="#e5484d" stroke-width="1.2"/><polygon points="246.0,148.0 240.0,150.7 240.0,145.3" fill="#e5484d"/>
+<text x="256.0" y="148.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">maxterm  Ā+B+C</text>
+<rect x="22.0" y="161.0" width="180.0" height="24.0" rx="0" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.1" stroke-width="0.6"/>
+<text x="40.0" y="173.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<text x="110.0" y="173.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 0 1</text>
+<text x="180.0" y="173.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">1</text>
+<line x1="206.0" y1="173.0" x2="240.0" y2="173.0" stroke="#1f9d55" stroke-width="1.2"/><polygon points="246.0,173.0 240.0,175.7 240.0,170.3" fill="#1f9d55"/>
+<text x="256.0" y="173.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">minterm  AB̄C</text>
+<rect x="22.0" y="186.0" width="180.0" height="24.0" rx="0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.1" stroke-width="0.6"/>
+<text x="40.0" y="198.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6</text>
+<text x="110.0" y="198.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 1 0</text>
+<text x="180.0" y="198.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">0</text>
+<line x1="206.0" y1="198.0" x2="240.0" y2="198.0" stroke="#e5484d" stroke-width="1.2"/><polygon points="246.0,198.0 240.0,200.7 240.0,195.3" fill="#e5484d"/>
+<text x="256.0" y="198.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">maxterm  Ā+B̄+C</text>
+<rect x="22.0" y="211.0" width="180.0" height="24.0" rx="0" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.1" stroke-width="0.6"/>
+<text x="40.0" y="223.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">7</text>
+<text x="110.0" y="223.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 1 1</text>
+<text x="180.0" y="223.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">1</text>
+<line x1="206.0" y1="223.0" x2="240.0" y2="223.0" stroke="#1f9d55" stroke-width="1.2"/><polygon points="246.0,223.0 240.0,225.7 240.0,220.3" fill="#1f9d55"/>
+<text x="256.0" y="223.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">minterm  ABC</text>
+<text x="440.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">SOP: OR of the green ones.</text><text x="440.0" y="109.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">Each is 1 in its own row only.</text>
+<text x="440.0" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">POS: AND of the red ones.</text><text x="440.0" y="179.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">Each is 0 in its own row only.</text>
+</svg>
