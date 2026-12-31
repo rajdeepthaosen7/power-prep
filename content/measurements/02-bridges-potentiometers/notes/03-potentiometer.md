@@ -38,6 +38,21 @@ $1.967$ mV/mm
 $1.337$ V
 :::answer
 About 1.34 V. (The slide-wire length and 2 V range do not enter.)
+:::more **Measuring a man against a door frame** that was marked with another man of known height.
+
+**Wrong turns**
+- $1.18\times\dfrac{600}{680} = 1.04$: the longer length belongs to the larger emf.
+- 2 V/1000 mm used: the working battery is unknown: just for this reason one standardises with the standard cell.
+
+**Why is it so exact?** At balance no current flows through the cell: one reads its true emf, without the inner drop. A voltmeter always takes some current and reads a little less.
+
+**With the inner resistance:** put 5 Ω across the test cell: balance at 640 mm: $r = 5\left(\dfrac{680}{640} - 1\right) = 0.31$ Ω: the standard next question.
+
+**No balance point found?** (1) The working battery is smaller than the cell; (2) polarity turned round: the needle always goes to one side.
+
+**Measuring current:** let it flow through a standard resistor and measure the drop: 0.1 Ω, 425 mm: $0.836/0.1 = 8.4$ A.
+
+**Longer wire:** fewer mV per mm: finer reading.
 :::remember **E₂/E₁ = l₂/l₁.** At balance no current is drawn.
 ```
 

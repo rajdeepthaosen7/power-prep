@@ -53,6 +53,21 @@ $10\,000\times125$ V
 $1250$ kV
 :::answer
 1250 kV, travelling both ways, each wave carrying 5 kA. Check: $5\ \text{kA}\times250\ \Omega = 1250$ kV ✓. Even a modest stroke gives a voltage far above the line's normal voltage, which is why lines need earth wires and arresters.
+:::more **A stone falls into the middle of a canal:** waves run both ways, each with half the water.
+
+**Wrong turns**
+- 10 kA × 250 = 2500 kV: one direction only.
+- At the **end** of the line or at a tower top other sums hold.
+
+**Is 1250 kV dangerous?** A 220 kV line stands about 950 kV: flashover; a 400 kV line 1425: survives this small stroke; typical strokes are 20 to 50 kA: therefore the earth wire must catch them.
+
+**Stroke into the earth wire or tower:** V = I × footing resistance (10 Ω: 100 kV) + tower inductance: good earthing decides: bad earth → "back flashover".
+
+**Speed:** 300 m per µs: 30 km in 0.1 ms.
+
+**On the way** the wave gets flatter by corona: an advantage.
+
+**Energy:** V × I × time: 1250 kV × 10 kA × 50 µs = 0.6 MJ: small energy, huge power.
 :::remember **V = I·Z_c/2.**
 ```
 
@@ -136,6 +151,20 @@ $\Gamma = +1$
 $1 + 1 = 2$ pu
 :::answer
 2 pu (then it decays towards zero with time constant $L/Z_1$).
+:::more **A heavy closed door:** at the first push it does not move, then it slowly gives way.
+
+**Wrong turns**
+- 0: this is for the capacitor.
+- 1 pu.
+- "Final value 2": in the end the coil is a short circuit: 0.
+
+**Time function:** $v = 2e^{-tZ_1/L}$; for a capacitor $v = 2(1 - e^{-t/Z_1C})$: 0 → 2.
+
+**From Thevenin:** each line end is seen as a source of 2V behind Z₁: then ordinary circuit theory: this is the best tool: load R: 2V·R/(R + Z₁) ✓ = τV.
+
+**What does it mean for equipment?** A transformer winding is first an open end: doubled voltage: so an arrester must stand close before it. A capacitor (or a piece of cable) in front flattens the steep wave: surge absorber.
+
+**L with 10 mH, Z₁ 400:** τ = 25 µs.
 :::remember **Coil: first open (2V). Capacitor: first short (0).**
 ```
 
@@ -149,6 +178,19 @@ Reflection coefficient.
 $0$
 :::answer
 0: the wave is fully absorbed, nothing comes back.
+:::more **A tunnel that opens into another tunnel of the same width:** no echo.
+
+**Wrong turns**
+- "All reflected, as it ends".
+- 300 Ω of **coil** reactance: that is no matching: a resistor is needed.
+
+**Voltage and current at the end:** 1 pu and 1/300: like in the middle of an endless line.
+
+**Neighbouring values:** 600 Ω: +1/3; 150 Ω: −1/3; open +1; short −1: sign tells: larger than Z_c: plus.
+
+**Where is it used?** Aerial cables (75 Ω), Ethernet (100 Ω), CAN bus (120 Ω at both ends): without them bits get echoes. In power lines nobody puts such a resistor (it would eat SIL), but a **load** of SIL acts so ✓: the link between this lesson and the last.
+
+**Current coefficient:** always −Γ.
 :::remember **R = Z_c: no reflection.**
 ```
 
@@ -168,6 +210,22 @@ $-300/500 = -0.6$
 $-0.6\times50 = -30$ kV
 :::answer
 20 kV goes into the cable; −30 kV comes back. Check: $50 + (-30) = 20$ ✓ (same voltage both sides).
+:::more **A wide road meets a road that is easy to enter:** the cable takes much current at little voltage.
+
+**Wrong turns**
+- τ = Z₂/(Z₁ + Z₂) = 0.2: factor 2.
+- Γ = +0.6.
+- Reflected power forgotten: energy check.
+
+**Energy:** in: 50²/400 = 6.25 MW; into the cable 20²/100 = 4; back 30²/400 = 2.25 ✓ sum.
+
+**Currents:** in 125 A; reflected −(−30)/400 = +75; transmitted 200 A ✓.
+
+**From cable to line** (turned round): τ = 1.6: 20 kV → 32 kV: the voltage rises: at the far end of a short cable the wave goes back and forth and climbs step by step to 50 kV: so the protection by a cable lasts only for its travel time.
+
+**At an open transformer** behind the cable: 20 → 40 kV first.
+
+**With a junction of three lines:** Z₂ = parallel value.
 :::remember **τ = 2Z₂/(Z₁ + Z₂), Γ = τ − 1.**
 ```
 
@@ -197,6 +255,20 @@ $100 + 50 = 150$ kV
 $150 - 25 = 125$ kV
 :::answer
 200, 100, 150, 125, … The swings shrink by half each round trip, and the voltage settles at **133.3 kV**, which is the source EMF $E$, as it must be: in the end no current flows into an open line, so the source's internal resistance drops nothing. For a 300 km overhead line, $T = 300/(3\times10^5)$ s $= 1$ ms, so all this is over in about 10 ms.
+:::more **A ball between a hard wall and a soft wall:** each time it comes back with half the height and upside down.
+
+**Wrong turns**
+- Final value 200.
+- Γ_S = +0.5: R_s is **smaller** than Z_c: minus.
+- Arrival times 2T, 4T: at the open end odd multiples of T.
+
+**Sum as a series:** 200(1 − 0.5 + 0.25 and so on) = 200/1.5 = 133.3 ✓.
+
+**A lattice diagram** (Bewley): zigzag lines between two vertical ones, with the factor at each turn: draw it: no mistakes.
+
+**If R_s = Z_c:** launched E/2, doubled to E at the open end, and quiet for ever after T: matched source: used in pulse technique.
+
+**If R_s = 0:** launched E; 2E, 0, 2E, 0: endless square wave: real lines damp it: closing an empty line gives up to 2 pu: therefore closing resistors of 400 Ω in EHV breakers ✓ this example in practice.
 :::remember **Open end doubles each arriving wave. End value: plain divider.**
 ```
 

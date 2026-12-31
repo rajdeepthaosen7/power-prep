@@ -150,6 +150,21 @@ $YZ + \dfrac{Y^2Z^2}{4}$
 $1$
 :::answer
 $AD - BC = 1$ ✓. For the short line: $1\times1 - Z\times0 = 1$ ✓.
+:::more **A bookkeeper's cross-check:** if it is not 1, there is an error somewhere.
+
+**Wrong turns**
+- C = Y: this is the nominal T's C; B then is Z(1 + YZ/4): π and T exchange their roles.
+- AC − BD.
+
+**When is it not 1?** Never for passive two-way networks (R, L, C, transformer, line). For amplifiers it is.
+
+**Two uses in exams:** (1) one of four values missing: C = (AD − 1)/B; (2) test of a given option.
+
+**A = D** means symmetrical: the same from both ends.
+
+**Example with numbers:** A = D = 0.95, B = j100: C = (0.9025 − 1)/j100 = j9.75 × 10⁻⁴ S ✓ positive capacitive: another sense check: C of a line must be nearly +j.
+
+**Units:** A, D none; B ohm; C siemens: a formula with wrong units falls out at once.
 :::remember **AD − BC = 1: a check for every line.** Here also A = D.
 ```
 
@@ -186,6 +201,20 @@ $0$
 $1$
 :::answer
 A short line of impedance $Z_1 + Z_2$, exactly as common sense says for two impedances in series ✓.
+:::more **Two hoses joined:** one longer hose.
+
+**Wrong turns**
+- Matrices added.
+- Multiplied element by element: B = Z₁Z₂.
+- Order changed: here without effect, in general it matters: the sending side stands on the left.
+
+**A less simple case:** line Z followed by a capacitor Y at the end: $\begin{bmatrix}1&Z\\0&1\end{bmatrix}\begin{bmatrix}1&0\\Y&1\end{bmatrix} = \begin{bmatrix}1 + YZ&Z\\Y&1\end{bmatrix}$; the other way round (capacitor first): D = 1 + YZ, A = 1. Compare ✓ order matters.
+
+**From these two bricks** (series Z, shunt Y) everything is built: π = Y/2, Z, Y/2: multiply three: example 1's A ✓.
+
+**Two equal lines in parallel:** A and D the same, B half, C double: also asked: check: AD − BC ✓.
+
+**Two long lines in a row:** A = A₁A₂ + B₁C₂: not simply a product.
 :::remember **Cascade: multiply ABCD.**
 ```
 
@@ -217,6 +246,22 @@ $412.5$ kV
 :::answer
 About 412 kV: **higher** than the sending voltage.
 A second way, by plain circuit sense: at no load the circuit is just $j100$ in series with $-j3300$ (the receiving capacitor). By the potential divider, $V_R = 400\times\dfrac{3300}{3300 - 100} = 400\times1.03125 = 412.5$ kV ✓. The capacitor's voltage is bigger than the source's because the inductor and the capacitor partly cancel, leaving a smaller total impedance.
+:::more **A swing pushed at the right moment** goes higher than the hand that pushes.
+
+**Wrong turns**
+- 400 × 0.9697 = 388.
+- C taken as +j3300.
+- Both capacitors in the divider: the sending one lies directly at the source and does not matter.
+
+**Current at the sending end:** through Z: 400/√3 kV ÷ 3200 = 72 A, plus the first capacitor 70 A: together 142 A leading.
+
+**What helps?** A shunt reactor at the far end with 3300 Ω: cancels the capacitor: V_R = 400 kV exactly: rating 400²/3300 = 48.5 MVAr.
+
+**Why dangerous?** After a load rejection the voltage rises within milliseconds: arresters, transformers saturate.
+
+**Rule without calculation:** rise ≈ X/(2X_C whole) in form ω²LC/2: 3%: grows with length squared.
+
+**With frequency 52 Hz** after load rejection: 8% more rise.
 :::remember **V_R0 = V_S/|A|; |A| below 1 → rise.**
 ```
 
@@ -234,6 +279,24 @@ $143.75 - 132 = 11.75$ kV
 $11.75/132 = 0.089$
 :::answer
 About 8.9 %. Notice: using $(V_S - V_R)/V_R = 6/132 = 4.5\ \%$ would be wrong here, because at no load the receiving voltage is not $V_S$ but $V_S/A$.
+:::more **When the last guest leaves, the room gets bigger than it was at the start.**
+
+**Wrong turns**
+- 4.5%.
+- 138 × 0.96 = 132.5: then regulation 0.4%.
+- Divide by 138 or 143.75.
+
+**In words:** two effects: 6 kV drop from the load disappears, and 5.75 kV Ferranti rise appears.
+
+**For a short line** A = 1: both formulas agree: that is where the wrong habit comes from.
+
+**In GATE** often with |A| and angle: only the size counts for the regulation.
+
+**Can it be negative?** With leading load: V_R at full load higher than V_S/A.
+
+**What are the allowed limits?** In the grid 400 kV may be between 380 and 420: ±5%; at 132 kV +10% −10%: 143.75 kV is just inside 145.
+
+**Tap changers and reactors** keep the real change smaller than this number.
 :::remember **(V_S/|A| − V_R)/V_R.**
 ```
 
@@ -261,6 +324,22 @@ $23.9$ A
 $5.5$ MVAr
 :::answer
 About 24 A per phase, and the line makes about 5.5 MVAr all by itself, even at no load. It grows with **voltage** (both $V$ and $I_C$ rise) and with **length**. Topic 4 builds on this VAR.
+:::more **A line is a very long, thin capacitor:** wire above earth.
+
+**Wrong turns**
+- 132 kV in I_C: 41 A.
+- Q = V_ph²/X_C for all three phases: one third: 1.8.
+- MVAr = V_L²/X_C = 132²/3183 = 5.47 ✓ already three-phase.
+
+**Compared with the load:** SIL of 132 kV about 44 MW: the charging power is 12% of it.
+
+**Per km:** 0.055 MVAr; 220 kV: 0.15; 400 kV: 0.5 to 0.6; 765 kV: 2.3: with V².
+
+**At full load** the line's coils take 3I²X: with 200 A and 40 Ω: 4.8 MVAr: nearly equal: near SIL ✓.
+
+**Who feels it?** At night the generators must take up these VArs (under-excited): near their stability limit: so reactors.
+
+**Switching off an empty line:** the breaker must cut 24 A capacitive: small but dangerous (restrikes): a special test for breakers.
 :::remember **Q = V²ωC (V line, C per phase).**
 ```
 

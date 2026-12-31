@@ -152,6 +152,22 @@ $s^2$ → two poles at $s = 0$
 :::step The zero at $-2$ is in the numerator
 it does not count for order or type
 :::answer $\ans{\text{order } 4,\ \text{type } 2}$. Sense check: the picture above shows four crosses, two of them at the origin ✓.
+:::more **Two questions, two answers:** "How many memories has the system?" → order. "How many pure integrators?" → type.
+
+**Wrong turns**
+- Order 3: s² counted once.
+- Type 1 since "one factor s²".
+- Order 5: zero added.
+
+**What does each tell you?** Order: how many e-functions in the answer, how complicated. Type: which inputs are followed without error: type 2: step and ramp without, parabola with a constant error.
+
+**The parabola error here:** $K_a = \lim s^2G = \dfrac{10\times2}{5\times10} = 0.4$; error 1/0.4 = 2.5. This is the usual next question.
+
+**If a zero at the origin cancels:** $\dfrac{s(s + 2)}{s^2(s + 5)}$: type 1: cancel first.
+
+**In real things:** motor with position output: type 1 (speed is integrated to angle); water tank level: type 1; a satellite turned by gas jets: type 2; an oven: type 0.
+
+**Is this system stable when closed?** Not asked, but the error question makes sense only then: Routh.
 :::remember **Zeros do not count.**
 ```
 
@@ -166,6 +182,21 @@ $T(s) = \dfrac{4}{s(s+2) + 4} = \dfrac{4}{s^2 + 2s + 4}$
 :::step Put $s = 0$ in the denominator of $T$
 $0 + 0 + 4 = 4 \ne 0$, so no closed-loop pole at the origin
 :::answer $\ans{\text{type } 1}$, although $T(s)$ has no pole at $s = 0$. That is exactly why type is read from $G(s)H(s)$, never from $T(s)$.
+:::more **The integrator hides in the loop:** closed, it becomes part of a swing, but it still does its work.
+
+**Wrong turns**
+- "T has no s below, so type 0": the classic trap.
+- Type 2 since the order is 2.
+
+**How to see the type in T, if only T is given** (unity feedback): $G = \dfrac{T}{1 - T} = \dfrac{4}{s^2 + 2s}$ ✓. Or quickly: last coefficients of numerator and denominator equal → type at least 1; last **two** equal → type at least 2. Here: 4 = 4 ✓, but 0 ≠ 2: type 1.
+
+**With H ≠ 1:** type from GH for the loop's own error; for the true error use the equivalent unity system.
+
+**Final value:** T(0) = 1: step followed exactly ✓ type 1.
+
+**Closed loop:** ω_n = 2, ζ = 0.5: 16% overshoot.
+
+**Exam wording:** "type and order of the system": type from open loop, order from both (the same number of poles).
 :::remember **Read the type from GH.**
 ```
 
@@ -184,6 +215,20 @@ $0 + 0 + 5x = 12$
 :::step Divide by 5
 $x = 12/5 = 2.4$
 :::answer $\ans{x(\infty) = 2.4}$. Check that a steady state exists: the roots of $s^2 + 6s + 5 = 0$ are $-1$ and $-5$, both in the left half, so the transient does die ✓.
+:::more **A spring with a constant weight:** in the end it stands still at weight ÷ stiffness.
+
+**Wrong turns**
+- 12: divided by 1.
+- $\dfrac{12}{1 + 6 + 5} = 1$: s = 1 put in by mistake.
+- Solving the whole equation for two minutes: the end value needs none of it.
+
+**By Laplace:** $X = \dfrac{12\cdot2}{s(s + 2)(s + 1)(s + 5)}$: sX at 0: 24/10 = 2.4 ✓.
+
+**When is this shortcut forbidden?** If a root lies on the right or on the axis: $\ddot x - 6\dot x + 5x = 12$: the formula still says 2.4, but x runs away. And with a sine on the right there is no end value at all. So always first the roots.
+
+**With $\ddot x + 6\dot x = 12$:** no x term: then $\dot x = 2$: x grows for ever: a ramp.
+
+**In practice:** "steady state" of any circuit: L → wire, C → gap: is just this rule: derivatives = 0.
 :::remember **5x = 12.** But check that it settles.
 ```
 
@@ -219,6 +264,20 @@ $\dfrac{2(-2-1)}{(-2)(-2+1)} = \dfrac{-6}{2} = -3$
 :::step Each term $\dfrac{k}{s+a}$ becomes $k\,e^{-at}$
 $c(t) = -1 + 4e^{-t} - 3e^{-2t}$
 :::answer $\ans{c(t) = -3e^{-2t} + 4e^{-t} - 1}$. Checks: $c(0) = -3 + 4 - 1 = 0$ ✓ (starts at rest); $c(\infty) = -1$ and $T(0) = \dfrac{2(-1)}{2\times1} = -1$ ✓.
+:::more **Like a car that first rolls the wrong way:** look at the slope at the start: $c'(0) = -4 + 6 = +2$: up; but the end is −1: it starts in the **wrong** direction: this is what a zero in the right half does.
+
+**Wrong turns**
+- 1/s forgotten: this would be the impulse response.
+- Sign in $k_3$: (−2)(−1) = 2.
+- "RHP zero, so unstable": only poles decide.
+
+**The highest point on the wrong side:** $-4e^{-t} + 6e^{-2t} = 0$: $e^{-t} = \frac23$: t = 0.405: c = −1 + 2.667 − 1.333 = 0.333: first a third upwards, then down to −1.
+
+**Initial slope by theorem:** $\lim s\cdot sC = \lim\dfrac{2s(s - 1)}{(s + 1)(s + 2)} = 2$ ✓.
+
+**Where in real life?** Water level in a boiler drum when more steam is drawn (first rises, "swell"); a hydro turbine: gate opened: power first falls; the boost converter. Such systems must be controlled slowly.
+
+**Name:** non-minimum phase.
 :::remember **Cover up, put in the pole. Check at t = 0 and ∞.**
 ```
 

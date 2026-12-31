@@ -29,6 +29,22 @@ $I_c = 90 \div 6 = 15$ A
 $6 \times 750 = 4500$
 $4500 \div 120 = 37.5$ Hz
 :::answer $\ans{I_c = 15\ \text{A}}$, reversing $\ans{37.5}$ times a second. So each conductor only needs to be thick enough for 15 A, not 90 A.
+:::more **Six counters in a shop:** 90 customers, 15 at each.
+
+**Wrong turns**
+- A = 2 for lap: the opposite.
+- 90 A in each.
+- Shunt field current forgotten if only the load current is given: I_a = I_L + I_sh first.
+
+**In wave:** 45 A per bar at three times the voltage.
+
+**Memory help:** **L**ap: **l**ow voltage, **l**arge current. Wave: 2 always, whatever P.
+
+**Multiplex windings:** duplex lap: A = 2P = 12; triplex: 18; duplex wave: A = 4: "simplex" is meant if nothing is said. This small word is a GATE trap.
+
+**Brushes:** lap needs as many as poles; wave needs only 2, but often has P of them, to share the current.
+
+**For the designer:** a slot with 6 bars carries 6 × 15 = 90 A in total: heat per slot: "electric loading".
 :::remember **Lap: A = P. Wave: A = 2.**
 ```
 
@@ -115,6 +131,18 @@ $(21 - 1) \div 2 = 10$
 :::step (b) Try both.
 $(20 + 1) \div 2 = 10.5$; $(20 - 1) \div 2 = 9.5$
 :::answer (a) $\ans{y_c = 11 \text{ or } 10}$: fine. (b) no whole number: a 20-coil armature cannot be wave-wound with all its coils. Designers then leave one coil unconnected, a **dummy coil**, kept only for mechanical balance, and wind the other 19.
+:::more **A round walk that must end one house beside the start,** so that the next round visits new houses.
+
+**Wrong turns**
+- Choosing (20)/2 = 10: then it closes on itself after 2 coils: useless.
+- P instead of P/2.
+- "+1 always": both signs are allowed: progressive and retrogressive.
+
+**Which numbers of coils suit 4 poles?** All odd ones. For 6 poles: C ± 1 divisible by 3: 20, 22, 23, 25, but not 21, 24. For lap any number is fine: a small advantage of lap.
+
+**Why not always lap, then?** Lap in small machines needs many thin wires in series paths, and needs **equaliser rings**, as the parallel paths under different poles never have quite the same emf (gap not even). Wave does not need them: each path runs under **all** poles: an elegant property often asked.
+
+**Resultant pitch:** in wave y = y_b + y_f, nearly two pole pitches.
 :::remember **y_c = (C ± 1)/(P/2) must be whole.**
 ```
 
@@ -197,6 +225,21 @@ $2880 \times 1250 = 3{,}600{,}000$
 :::step Divide.
 $36{,}000 \div 3{,}600{,}000 = 0.01$ Wb
 :::answer $\ans{\phi = 0.01\ \text{Wb} = 10\ \text{mWb}}$. Check with the SI form: $K = PZ/(2\pi A) = 2880/12.57 = 229.2$; $\omega = 2\pi \times 1250/60 = 130.9$ rad/s; $E = 229.2 \times 0.01 \times 130.9 = 300$ V ✓.
+:::more **From the total to the single:** 300 V stand on 360 bars in series: 0.833 V each, on average.
+
+**Wrong turns**
+- A = P = 4: 0.02 Wb: "lap" read.
+- Z = 45: slots.
+- "Conductors" and "turns" exchanged: 2 bars = 1 turn. If "16 coil sides with 2 turns" is given: 32 bars.
+- Coils and segments: C = Z/(2 × turns per coil).
+
+**By one bar:** in one round it cuts P·φ = 0.04 Wb; 20.83 rounds a second: 0.833 V ✓ × 360 = 300 V: with this thought nobody needs the formula by heart.
+
+**Is 10 mWb plausible?** Pole area at 0.8 T: 125 cm²: a pole face of 11 × 11 cm: a machine of a few kilowatts ✓.
+
+**Change one thing:** the same with 1500 rpm: 360 V. With flux 12 mWb: 360 V too.
+
+**Coil count** at one turn per coil: 360: for wave with 4 poles it must be odd: a real designer would take 359.
 :::remember **E = φZN/60 · P/A.**
 ```
 
@@ -216,6 +259,20 @@ $0.12 \times 600 = 72$
 :::step Divide.
 $86{,}400 \div 72 = 1200$
 :::answer $\ans{Z = 1200\ \text{conductors}}$ (600 turns). Notice that for a lap winding $A = P$, so $P$ and $A$ cancel: $E = \phi ZN/60$. Check: $0.02 \times 1200 \times 600 / 60 = 240$ V ✓.
+:::more **Each team pulls alone:** in lap each path has Z/P bars and lies under one pole pair: the number of poles drops out.
+
+**Wrong turns**
+- Z = 400: A = 2 (wave): the other answer.
+- Turns instead of conductors: 600.
+- Rounding down: always up: a little more voltage can be reduced by the field, a little less not.
+
+**Per path:** 1200/6 = 200 bars in series: 1.2 V each. Check: 6 × 0.02 × 10 rounds = 1.2 ✓.
+
+**Slots:** say 60 slots with 20 bars each; 600 turns, with 5 turns per coil: 120 coils = 120 segments: voltage between neighbours: 240 V over 120/6 = 20 segments: 12 V: allowed up to about 15 to 20 V: beyond this there is danger of a flash round the commutator.
+
+**In wave** the same Z would give 720 V over 120/2 = 60 segments: again 12 V: the segments per path are three times as many: it fits.
+
+**P = 6 is still needed** for the frequency: 30 Hz.
 :::remember **Lap: E = φZN/60.**
 ```
 
@@ -231,6 +288,22 @@ $2 \div 4 = 0.5$
 :::step New emf.
 $200 \times 0.5 = 100$ V
 :::answer $\ans{100\ \text{V}}$. More paths means fewer conductors per path, so less voltage; but twice as many paths can carry twice the current, so the **power stays the same**. The copper is the same, so the power must be too.
+:::more **The same people in 2 long or 4 short queues.**
+
+**Wrong turns**
+- 400 V.
+- "Z changes": the bars stay.
+- Power doubled.
+
+**Resistance goes with it:** one path half as long, twice as many: R_a becomes ¼. Armature drop at doubled current: ½: again the same 1 or 2% ✓. And copper loss: (2I)² · R/4 = the same ✓.
+
+**For P poles:** ratio 2/P: with 6 poles 200 V → 66.7 V.
+
+**Typical question:** "A 6-pole lap machine gives 120 V. Re-connected as wave?" 360 V, with a third of the current.
+
+**When which?** Up to about 400 A and high voltage: wave. Welding generators, plating, large machines: lap.
+
+**Compare batteries:** 4 cells in series or 2 × 2: volts and amperes change, energy does not: the winding is only an arrangement of cells.
 :::remember **Wave: volts. Lap: amperes. Power equal.**
 ```
 
@@ -247,6 +320,19 @@ $0.9$
 $220 \times 1.2 = 264$
 $264 \times 0.9 = 237.6$ V
 :::answer $\ans{E_2 = 237.6\ \text{V}}$. Sense check: speed up 20 %, flux down 10 %, so a net rise of about 8 % ($1.2 \times 0.9 = 1.08$) ✓.
+:::more **A dynamo on a bicycle:** faster pedalling: brighter lamp; weaker magnet: darker.
+
+**Wrong turns**
+- 220 × (1 + 0.2 − 0.1) = 242: percentages may not be added.
+- 220 × 1.2/0.9: flux on the wrong side: that would be the **speed** needed.
+
+**Which speed would give 220 V with 90% flux?** 1000/0.9 = 1111 rpm.
+
+**Self-excited?** Careful: in a shunt generator the flux itself depends on V: raise the speed by 20% and V rises by **more** than 20% (as long as the iron is not full). The simple proportion only holds if the flux is given or separately excited.
+
+**With load:** first E = V + I_aR_a, then the ratios, then back to V. Never scale V directly.
+
+**The same for motors:** N ∝ E_b/φ: one law, two readings: half of all dc-machine questions are this law plus a drop.
 :::remember **E ∝ φN.**
 ```
 

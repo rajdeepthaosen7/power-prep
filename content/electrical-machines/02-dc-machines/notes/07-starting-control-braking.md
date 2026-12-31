@@ -20,6 +20,20 @@ $250 \div 75 = 3.33\ \Omega$
 :::step Subtract what is already there.
 $3.33 - 0.25 = 3.08\ \Omega$
 :::answer $\ans{1000\ \text{A direct; add about } 3.08\ \Omega}$. Direct switching would draw 20 times the rated current.
+:::more **Holding the door while someone inside still pushes with full strength:** at start nobody pushes back.
+
+**Wrong turns**
+- 3.33 Ω as the answer: R_a is already there.
+- 1.5 × 1000.
+- Field also with a resistance: no: full field at start, so that there is much torque and quickly much back emf.
+
+**As it speeds up:** at 50% speed (E_b ≈ 125): 37.5 A: torque only half of the start: so one cuts out resistance in steps: next example.
+
+**Heat in the starter:** about as much as the kinetic energy that the rotor gets: ½Jω²: the starter is built for short time only: a stuck handle burns it.
+
+**Without a starter?** A chopper or controlled rectifier raises the voltage slowly: V = I·R_a = 18.75 V is enough at the beginning: no heat: today's way (soft start).
+
+**Three-point starter:** no-volt coil, overload release: know both names and what they do.
 :::remember **R_total = V/I_allowed, then minus R_a.**
 ```
 
@@ -87,6 +101,23 @@ $4 - 2 = 2$; $2 - 1 = 1$; $1 - 0.5 = 0.5$; $0.5 - 0.25 = 0.25\ \Omega$
 :::step Lower current limit. $\fx{I_2 = kI_1}$
 $0.5 \times 60 = 30$ A
 :::answer Sections $\ans{2,\ 1,\ 0.5,\ 0.25\ \Omega}$ (starter total 3.75 Ω); current swings between $\ans{60\ \text{A and } 30\ \text{A}}$. Check: on the last step, $E_b$ when the current falls to 30 A on the 0.5 Ω total is $240 - 30 \times 0.5 = 225$ V; with only $R_a$ the current becomes $(240 - 225)/0.25 = 60$ A ✓.
+:::more **Stairs with equal ratio, not equal height:** each step halves what is left.
+
+**Wrong turns**
+- Equal sections of 0.94 Ω: the current peaks would be different.
+- n = 5: totals are one more than sections.
+- k = I₂/I₁ > 1.
+- $k^n = \dfrac{R_a}{R_1}$ with n = number of studs.
+
+**Why a ratio?** At the moment of switching E_b is the same: I₂R₁ = I₁R₂ (same V − E_b): R₂/R₁ = I₂/I₁ = k ✓ for each step.
+
+**Speeds at the switching:** E_b = 240 − 30 × 4 = 120 V (50%), then 75%, 87.5%, 93.75%, end 96.9% at 30 A: each step halves the rest ✓.
+
+**If I₂ is given and n asked:** $n = \dfrac{\ln(I_1R_a/V)}{\ln(I_2/I_1)}$.
+
+**Average current** 45 A must give more torque than the load, or it hangs on one stud.
+
+**For series motors** the flux changes with the current too: another formula: rarely asked.
 :::remember **kⁿ = I₁R_a/V. Each total = k × the last.**
 ```
 
@@ -162,6 +193,20 @@ $1000 \div 0.8 = 1250$ rpm
 :::step Torque goes as $\phi$ at the same current.
 $T_2/T_1 = 0.8$
 :::answer $\ans{N_2 = 1250\ \text{rpm}}$; torque at rated current $\ans{80\ \%}$ of before. Weakening the field **raises** speed; $1.25 \times 0.8 = 1$, so the power is unchanged ✓.
+:::more **A thinner headwind: he runs faster, but his hands have less grip.**
+
+**Wrong turns**
+- 800 rpm: "less flux, less speed".
+- 1200: +20%.
+- Load torque constant: then the current must rise: 1/0.8 = 1.25 times: with R_a this lowers the speed a little: read which one is constant.
+
+**With numbers and constant torque:** 220 V, R_a = 0.5, 40 A: E_b = 200; then 50 A: 195 V: N = 1000 × 0.975/0.8 = 1219 rpm.
+
+**Range:** up to 2 times (with interpoles 3 to 6): limited by commutation, armature reaction and mechanical strength.
+
+**Whole picture of speed control:** below base speed: by voltage: constant torque (full flux, full current); above: by field: constant power. The same picture returns in induction-motor drives (V/f and field weakening) and in electric cars.
+
+**Is there a case where weakening lowers the speed?** Yes: if E_b < V/2 (very heavy load): rare, but asked.
 :::remember **Weak field: speed up, torque down, power equal.**
 ```
 
@@ -218,6 +263,24 @@ $1200 \times 0.526 = 632$ rpm
 $30^2 = 900$
 $900 \times 3.6 = 3240$ W
 :::answer $\ans{N_2 \approx 632\ \text{rpm}}$; $\ans{3.24\ \text{kW}}$ wasted. The armature input is $240 \times 30 = 7.2$ kW and $E_b/V = 120/240 = 50\ \%$: half the power is burnt, at about half the no-load speed ✓.
+:::more **Driving with the foot on the brake and on the gas:** it is slow, and it burns.
+
+**Wrong turns**
+- Speed ∝ R_a/(R_a + R_ext).
+- 600: E_b ratio with 240.
+- Current falls: load torque is the same, so not.
+
+**Speed depends on the load:** at 10 A: E_b = 200: 1053 rpm: with a light load hardly slower: bad regulation: second weakness besides heat.
+
+**Compare: the same speed with lower voltage** (Ward-Leonard or chopper): needed V = 120 + 12 = 132 V: heat only 360 W: input 3.96 kW instead of 7.2.
+
+**Cost:** 3.24 kW × 4000 h × 7 rupees = 90,000 rupees a year: one chopper pays itself in months.
+
+**Rule of thumb:** efficiency of the armature circuit = E_b/V ≈ speed/no-load speed.
+
+**Where still used?** Cranes for short times, starting.
+
+**The no-load speed stays the same** with resistance: lines through one point: with voltage control they are parallel.
 :::remember **Below base speed, but wasteful.**
 ```
 
@@ -269,6 +332,24 @@ $230 \div 100 = 2.3\ \Omega$
 :::step Subtract $R_a$.
 $2.3 - 0.25 = 2.05\ \Omega$
 :::answer $\ans{R_b \approx 2.05\ \Omega}$
+:::more **A bicycle dynamo as a brake:** the lamp gets the energy of the ride.
+
+**Wrong turns**
+- 240 V in the sum.
+- 2.3 as the answer.
+- "Holds the load at standstill": no emf, no torque: it cannot hold.
+
+**Braking torque** ∝ I ∝ speed: dies out e-shaped: speed $\omega_0e^{-t/\tau}$ with $\tau = \dfrac{JR}{(K\phi)^2}$.
+
+**Energy:** ½Jω² goes into the resistor (and R_a in the ratio 2.05 : 0.25).
+
+**In stages:** at half speed the current is 50 A: cut out part of the resistor: 0.9 Ω: again 100 A: quicker stop.
+
+**A field is needed:** separately excited: stays; series motor: reverse the field, or it will not build up; shunt: field stays at the supply.
+
+**Three electrical brakes compared:** regenerative: energy back, only above no-load speed; dynamic: energy as heat, down to near zero; plugging: strongest, energy even taken from the mains.
+
+**In lifts and cranes** plus a mechanical brake: always.
 :::remember **R = E_b/I − R_a.** The brake fades with speed.
 ```
 
@@ -286,6 +367,24 @@ $4.7 - 0.25 = 4.45\ \Omega$
 :::step At zero speed $E_b = 0$; only the supply drives the current.
 $240 \div 4.7 = 51$ A
 :::answer $\ans{R_{ext} \approx 4.45\ \Omega}$. Without it the current would be $470 \div 0.25 = 1880$ A. At zero speed about 51 A still flows, so the motor would start turning backwards unless it is switched off.
+:::more **Throwing the engine into reverse while the ship still runs forward.**
+
+**Wrong turns**
+- 240 − 230 = 10 V.
+- Resistance of example 5 kept.
+- "Current zero at zero speed": this is dynamic braking.
+
+**Energy:** at the start the mains give 240 × 100 = 24 kW **and** the rotor gives 23 kW: 47 kW go into the resistor: from full speed to zero about three times the kinetic energy is burnt (for small load).
+
+**Torque hardly falls:** from 100 to 51 A: strong until the end: shortest braking time. That is why it is used in rolling mills and presses in spite of the loss.
+
+**Zero-speed switch** opens the contactor.
+
+**Going on in reverse** without switching off is the usual reversing drive.
+
+**Induction motor:** two phases exchanged: slip = 2 − s: the same idea and the same words: next chapter.
+
+**A fourth type:** a crane load pulls the motor backward against its own torque: "plugging by overhauling load".
 :::remember **Plugging: (V + E_b)/I.** Switch off at zero, or it runs backward.
 ```
 

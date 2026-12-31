@@ -92,6 +92,22 @@ $\dfrac{2\times3}{2+3} = \dfrac{6}{5} = 1.2\ \Omega$
 $7\times1.2 = 8.4$ V in series with 1.2 Ω
 :::answer
 8.4 V in series with 1.2 Ω. Sense check: the answer lies between 6 V and 10 V, closer to 10 V because the 10 V branch has the smaller resistance ✓.
+:::more **Two taps, one bucket:** as currents they add without thinking.
+
+**Wrong turns**
+- 16 V with 5 Ω: series.
+- 8 V: the simple mean.
+- Weights turned round: $\dfrac{10\times2 + 6\times3}{5} = 7.6$: the **smaller** resistance has the greater weight.
+
+**Weighted mean:** $\dfrac{10\times3 + 6\times2}{5} = 8.4$ ✓.
+
+**Inside current at no load:** (10 − 6)/5 = 0.8 A flows round between the two batteries: they are never quite at rest: 3.2 W wasted: do not leave unequal batteries joined.
+
+**Which load gets the most power?** 1.2 Ω: $\dfrac{8.4^2}{4.8} = 14.7$ W.
+
+**Change one thing:** 6 V turned round: 5 − 2 = 3 A: 3.6 V with 1.2 Ω.
+
+**In series instead:** two current sources with parallel resistors one after another: first turn each into a voltage form, then add. Rule: parallel → current, series → voltage.
 :::remember **Parallel: as I sources. Series: as V sources.**
 ```
 
@@ -115,6 +131,20 @@ $8\ \Omega$
 $16/8 = 2$ A
 :::answer
 2 A. Check by nodal analysis at A, with the load path $2 + 4 = 6\ \Omega$: $\dfrac{V_A - 18}{3} + \dfrac{V_A}{6} + \dfrac{V_A}{6} = 2$; multiply by 6: $2V_A - 36 + V_A + V_A = 12$, so $V_A = 12$ V and the load current $= 12/6 = 2$ A ✓.
+:::more **Rolling up a carpet towards the load.**
+
+**Wrong turns**
+- Rolling up the load too: then its current is lost.
+- 2 A added to 18 V.
+- After the step "16 V with 2 Ω" the old 3 and 6 Ω still kept.
+
+**Same thing by Thevenin:** open at A: $V = \dfrac{6 + 2}{\frac13 + \frac16} = 16$ V, R = 2 Ω ✓: transformation is Thevenin in small steps.
+
+**Voltage at the load:** 8 V; at A: 12 V. Source current: (18 − 12)/3 = 2 A; 6 Ω: 2 A; from the current source 2 A: 2 + 2 = 2 + 2 ✓.
+
+**What load gets the most power?** Seen from B: 4 Ω: so it is already the best one: 16 W.
+
+**How many steps are sensible?** Up to three or four. For a circuit with branches beyond the load on both sides, roll up from both sides. If a **dependent** source is in the way, change to nodal analysis: the controlling branch must not be rolled up.
 :::remember **Change the form at each step towards the load.**
 ```
 
@@ -170,6 +200,21 @@ $4 + 2 = 6$ A
 $4$ A
 :::answer
 Load current 4 A in both cases: the 10 Ω makes no difference outside. Only the source works harder (6 A instead of 4 A) and gives 40 W more.
+:::more **A neighbour at the big river:** he takes his water, you do not notice.
+
+**Wrong turns**
+- Current divider with the source current as if it were fixed.
+- 10 ∥ 5 used for the load.
+
+**The twin:** resistor in series with an ideal current source: the current is fixed by the source: the resistor only changes the source's voltage.
+
+**When is it NOT redundant?** If the question asks for the source's current, the source's power or this resistor's own power: here 6 A, 120 W, 40 W. So cross it out only for the rest of the circuit.
+
+**In Thevenin:** source shorted → the resistor is shorted as well: vanishes from $R_{Th}$.
+
+**What if the source is dependent but ideal?** The same holds.
+
+**In real life:** the socket at home is nearly ideal: 0.2 Ω inside. A 2 kW heater (8.7 A) lowers it by 1.7 V: hardly seen.
 :::remember **Beside a V source or in series with an I source: redundant.**
 ```
 
@@ -189,6 +234,20 @@ $5\times2 = 10$ V
 $V_N = 4 + 10 = 14$ V
 :::answer
 $V_{TH} = 14$ V. Sense check: the current source pushes current "uphill" into N, so N must sit above the 4 V terminal ✓.
+:::more **Two decorations and one real step:** examiners hang resistors where they do nothing.
+
+**Wrong turns**
+- 5 A through the output 3 Ω as well: it has its own way only through the 2 Ω, and then through the ideal source.
+- 4 − 10 = −6 V: direction.
+- Voltage divider of 4 V between 2 and 3 Ω.
+
+**$R_{Th}$:** source shorted, current source open: from a: 3 Ω + 2 Ω = 5 Ω (the other 3 Ω is shorted). Norton: 14/5 = 2.8 A.
+
+**With superposition:** 4 V alone: 4 V at N (no current); 5 A alone: 10 V ✓.
+
+**Power of the 4 V source:** 5 A enter at its +; its own 3 Ω takes 1.33 A: so the source takes 3.67 A: 14.7 W: it is charged.
+
+**Reading habit for GATE:** before writing any equation, mark: (1) resistor across V source, (2) resistor in series with I source, (3) open or shorted parts. Often half of the picture is gone.
 :::remember **Open output: no current, no drop.**
 ```
 
@@ -214,6 +273,18 @@ $120 - 20 = 100$ V
 Y and Z are shorted together → $R_{TH} = 0$
 :::answer
 $V_{TH} = 100$ V, $R_{TH} = 0$. The resistors all sit across ideal sources, so they play no part (rule 1).
+:::more **Heights on a map:** W is the sea, X 100 m, Y 120 m, Z 20 m.
+
+**Wrong turns**
+- Adding: 140 V: signs of the way: from Z to W one goes **down** 20.
+- Searching for $R_{Th}$ with the drawn resistors: all are shorted by the ideal sources.
+- "R = 0, so infinite current": only if one really shorts Y and Z: then ideal sources fight: not a sensible circuit.
+
+**What does $R_{Th} = 0$ mean?** Any load gets the full 100 V: 10 Ω: 10 A, 1 Ω: 100 A.
+
+**Which source delivers what with a 10 Ω load?** The 10 A flow Z → W → X → Y: 100 V: 1000 W; 20 V (X-Y): 200 W; 20 V (W-Z): current goes from + to −: takes 200 W: total 1000 = $100^2/10$ ✓.
+
+**No Norton form exists,** since the short-circuit current is infinite: an exam sentence: "a network with $R_{Th} = 0$ has no Norton equivalent".
 :::remember **Only ideal V sources between: R_Th = 0.**
 ```
 

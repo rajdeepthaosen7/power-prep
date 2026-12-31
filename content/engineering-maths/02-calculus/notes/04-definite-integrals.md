@@ -29,6 +29,22 @@ $\left[x\dfrac{e^{2x}}{2}\right]_0^1 - \displaystyle\int_0^1 \dfrac{e^{2x}}{2}dx
 :::step First part: $\dfrac{e^2}{2}$. Second part: $\left[\dfrac{e^{2x}}{4}\right]_0^1 = \dfrac{e^2 - 1}{4}$.
 $\dfrac{e^2}{2} - \dfrac{e^2 - 1}{4}$
 :::answer $\ans{\dfrac{e^2 + 1}{4} \approx 2.10}$
+:::more **Share the work:** one is allowed to get simpler, the other must stay handy.
+
+**Wrong turns**
+- u = e^(2x): gets worse: x²/2 appears.
+- ∫e^(2x) = 2e^(2x): divide, not multiply.
+- Second sign: − and then the lower limit: −(e² − 1)/4.
+
+**Order for u:** **LIATE**: logarithm, inverse, algebraic, trigonometric, exponential: the first one in the list becomes u.
+
+**Check by estimate:** at x = 1 the curve is 7.39, at 0.5: 1.36, at 0: 0: Simpson: (0 + 5.44 + 7.39)/6 = 2.14 ✓ near 2.10.
+
+**Table way** for powers: derivatives of x in one column, integrals of e^(2x) in the other, signs + − +: for x³e^(2x) far quicker.
+
+**With limits 0 to ∞ and e^(−2x):** 1/4: from Laplace of t: 1/s² at s = 2 ✓: often the shortest way.
+
+**∫ln x dx** = x ln x − x: with u = ln x, v = 1: the same rule: know it.
 :::remember **∫uv = u∫v − ∫(u′∫v).**
 ```
 
@@ -61,6 +77,22 @@ Find $\displaystyle\int_{-\pi}^{\pi} x^2\sin x\,dx$.
 :::step Even $\times$ odd is odd, and the limits are symmetric.
 the area left of 0 cancels the area right of 0
 :::answer $\ans{0}$, without integrating.
+:::more **Scales with the same weights left and right, one pushing up, one down.**
+
+**Wrong turns**
+- 2 × integral from 0 to π: that is for **even** functions.
+- Three lines of integration by parts: right, but wasted.
+- Limits not symmetric: −π to 2π: then the trick only helps for a part.
+
+**Rules:** even × even = even; odd × odd = even; even × odd = odd: like + and −.
+
+**Which are odd?** x, x³, sin, tan, sinh; even: x², cos, |x|, cosh, constants.
+
+**Parts:** an arbitrary f split into even and odd: only the even part counts: ∫₋₁¹(x³ + x² + 5x + 1)dx = 2(1/3 + 1) = 8/3 ✓ in one line.
+
+**In signals:** Fourier series: even signal: no sine terms; odd: no cosine: the same thought saves half of all coefficients.
+
+**Trap:** 1/x from −1 to 1: "odd, so 0": the integral does not exist (pole): only its principal value is 0.
 :::remember **Odd function, symmetric limits: 0.**
 ```
 
@@ -74,6 +106,20 @@ $I = \displaystyle\int_0^{\pi/2} \dfrac{\cos x}{\cos x + \sin x}dx$
 :::step Add the two forms of $I$.
 $2I = \displaystyle\int_0^{\pi/2} 1\,dx = \dfrac\pi2$
 :::answer $\ans{I = \dfrac\pi4}$
+:::more **Two people count the same stairs, one from below, one from above:** each step has the same sum.
+
+**Wrong turns**
+- Dividing by cos: tan x/(1 + tan x): possible, but long.
+- π/2: half forgotten.
+- Trick used without the limits matching: a + b − x must turn the function into its partner.
+
+**General:** $\int_a^b\dfrac{f(x)}{f(x) + f(a + b - x)}dx = \dfrac{b - a}{2}$ for every f. So also with √sin, sin⁵, (tan)^√2: all π/4. If a question looks impossible and has such a form: the answer is half the length.
+
+**Test:** middle x = 45°: ½; ends 0 and 1: mean ½ × 1.571 ✓.
+
+**Other uses:** ∫₀^π x sin x dx: replace x by π − x: 2I = π∫sin x = 2π: I = π ✓: the factor x disappears.
+
+**∫₀^(π/2) ln(tan x)dx** = 0: by the same mirror.
 :::remember **x → a + b − x. Result (b − a)/2.**
 ```
 
@@ -87,6 +133,20 @@ $I = \displaystyle\int_0^\infty\dfrac{1}{(1 + u^{2026})(1 + u^2)}du$
 :::step Add the two forms. The tops add up to $1 + x^{2026}$, which cancels.
 $2I = \displaystyle\int_0^\infty\dfrac{dx}{1 + x^2} = \dfrac\pi2$
 :::answer $\ans{I = \dfrac\pi4}$. GATE asked for $I/\pi = 0.25$.
+:::more **A giant number that is only decoration:** any power gives the same answer.
+
+**Wrong turns**
+- Fear: numerical attempts: overflow in the calculator.
+- "For x < 1 the fraction is 0, for x > 1 it is 1": then ∫₁^∞ 1/(1 + x²) = π/4 ✓: this rough thought gives the right answer too! For very large powers it is even exact in the limit.
+- The mirror a + b − x: with ∞ it is useless; x → 1/x is the mirror of 0 to ∞.
+
+**Why does it work?** dx/(1 + x²) is the step of the angle: x = tan θ: then it is ∫₀^(π/2) tanⁿθ/(1 + tanⁿθ)dθ: example 3 again ✓: the same trick in another coat.
+
+**Test with a small power:** n = 0: ½ × π/2 = π/4 ✓.
+
+**Lesson:** strange numbers (year numbers) in GATE say: look for a symmetry, not for a calculation.
+
+**Its relatives:** ∫₀^∞ ln x/(1 + x²)dx = 0 by the same mirror.
 :::remember **Limits a to b: try $a + b - x$. Limits 0 to ∞: try $1/x$.**
 ```
 
@@ -100,6 +160,22 @@ $\tfrac12[\sin t + \sin(t - 2\tau)]$
 :::step Over a full period of $\tau$, $\sin(t - 2\tau)$ averages to 0; $\sin t$ is a constant.
 $\dfrac{1}{2\pi} \cdot \tfrac12 \cdot 2\pi\sin t$
 :::answer $\ans{\tfrac12\sin t}$
+:::more **A lamp that swings evenly around a fixed point:** over a whole turn only the fixed part is left.
+
+**Wrong turns**
+- 0: "sine times cosine averages to zero": only if both have the **same** phase.
+- t treated as variable of the integration.
+- ½ cos t.
+
+**Other way:** sin(t − τ) = sin t cos τ − cos t sin τ: times cos τ: averages: sin t · ½ − cos t · 0 ✓.
+
+**What is it?** The convolution of sin and cos over one period: again a sine: LTI thought.
+
+**In power engineering:** average of v·i with phase φ: ½V̂Î cos φ: the same formula: product of two waves = constant part + double-frequency part.
+
+**In communication:** a mixer: product with the carrier, then low-pass: only the constant part remains: demodulation.
+
+**Exam hint:** first look at which letter is integrated; everything else goes in front of the integral.
 :::remember **Average of any sine over a full period: 0.**
 ```
 
@@ -113,6 +189,22 @@ area $\tfrac12$ each
 :::step Two such intervals.
 $2 \times \tfrac12$
 :::answer $\ans{1}$. Any interval of length 1 gives $\tfrac12$, wherever it starts.
+:::more **Saw teeth:** each tooth has the same area, no matter how many.
+
+**Wrong turns**
+- ∫x dx = 2, [x] forgotten.
+- [x] at negative x: [−0.5] = −1, not 0: x − [x] stays between 0 and 1 also there ✓.
+- 0: "sawtooth, average zero": it lies wholly above the axis.
+
+**Via the staircase:** ∫₀²x = 2; ∫₀²[x] = 0 + 1 = 1; difference 1 ✓.
+
+**∫₀ⁿ[x]dx** = 0 + 1 + 2 and so on up to n − 1 = n(n − 1)/2: asked: n = 5: 10.
+
+**Jumps do not matter** for the integral: single points have no width.
+
+**With x·[x] or [x²]:** cut at each jump: for [x²] on 0 to 2: jumps at 1, √2, √3: sum 5 − √2 − √3 = 1.854: a nice harder exercise.
+
+**In electronics:** time base of an oscilloscope: mean ½ of the peak, rms 1/√3: with offset: sawtooth from 0 to 1.
 :::remember **½ for each unit.**
 ```
 
@@ -126,6 +218,22 @@ $\int_0^{\pi}\cos t\,dt = [\sin t]_0^\pi = 0$
 :::step Distance: $v > 0$ up to $\tfrac\pi2$, then $v < 0$. Split.
 $\int_0^{\pi/2}\cos t\,dt + \int_{\pi/2}^{\pi}(-\cos t)\,dt = 1 + 1$
 :::answer $\ans{\text{displacement } 0 \text{ m, distance } 2 \text{ m}}$. The particle went 1 m out and came back.
+:::more **A walk to the shop and home:** the step counter says 2, the map says 0.
+
+**Wrong turns**
+- Distance 0.
+- |∫v dt| instead of ∫|v|dt: the bars stand inside.
+- Forgetting to find where v = 0.
+
+**In general:** find the zeros of v, cut there, make each part positive.
+
+**Up to t = 2π:** distance 4, displacement 0. Average speed 4/2π = 0.637 = 2/π ✓: the average of a rectified sine: known from rectifiers.
+
+**By position:** s = sin t: 0 → 1 → 0: way 1 + 1 ✓: without any integral: look at the turning points of s.
+
+**With v = t² − 3t + 2,** 0 to 3: zeros 1 and 2: 5/6 + 1/6 + 5/6 = 11/6; displacement 1.5: the usual exam case.
+
+**In energy:** a battery that charges and discharges: net Ah (displacement) against throughput (distance): ageing goes with the second.
 :::remember **Distance = ∫|v|. Split where v = 0.**
 ```
 
@@ -151,6 +259,22 @@ $x = 0, \; x = 1$
 :::step Between them $x > x^2$ (try $x = 0.5$: $0.5 > 0.25$).
 $\int_0^1 (x - x^2)\,dx = \tfrac12 - \tfrac13$
 :::answer $\ans{\tfrac16}$
+:::more **A leaf between two lines:** cut it into thin vertical strips.
+
+**Wrong turns**
+- x² − x: negative area −1/6: order.
+- Limits 0 to 2.
+- Areas added: ½ + ⅓.
+
+**Short formula:** parabola and line: |a|(x₂ − x₁)³/6 = 1/6 ✓: works for each pair of a parabola with a line, or of two parabolas with a = difference of leading coefficients.
+
+**With horizontal strips:** y from 0 to 1: √y − y: ⅔ − ½ = 1/6 ✓: right curve minus left.
+
+**If the curves cross in between:** cut there: x³ and x on [−1, 1]: ½ in all, though the plain integral gives 0.
+
+**Check by picture:** triangle under y = x: ½; a third of it lies between: 1/6 ✓ (parabola takes ⅓ of the square).
+
+**In thermodynamics and magnetics:** area of a loop = work or loss per cycle: hysteresis loop: the same "upper minus lower".
 :::remember **∫(upper − lower)dx.**
 ```
 
@@ -164,6 +288,25 @@ $1 + 2\cos\theta + \cos^2\theta$
 :::step Over $0$ to $2\pi$: $\int 1 = 2\pi$, $\int\cos\theta = 0$, $\int\cos^2\theta = \pi$.
 $2\pi + 0 + \pi = 3\pi$
 :::answer $\ans{A = \tfrac12 \times 3\pi = \tfrac{3\pi}{2} \approx 4.71}$
+:::more **A heart drawn by a rolling coin around another coin.**
+
+**Wrong turns**
+- ½ forgotten: 3π.
+- ∫r dθ: this is no area.
+- Limits 0 to π without doubling.
+- (1 + cos θ)² = 1 + cos²θ.
+
+**Why ½r²?** Each slice is a thin triangle: base r dθ, height r ✓.
+
+**Average trick:** r² averaged over the turn: 1 + 0 + ½ = 1.5; area = ½ · 2π · 1.5 ✓: mean of cos² is ½: no integration.
+
+**Family:** r = a(1 + cos θ): 3πa²/2; circle r = 2a cos θ: πa² (θ from −90° to 90°!); rose r = a cos 2θ: πa²/2.
+
+**Between two curves:** ½∫(r₂² − r₁²)dθ: never (r₂ − r₁)².
+
+**Length of the cardioid:** 8a: from √(r² + r′²).
+
+**In practice:** the cardioid is the pickup pattern of a microphone and of some aerials: full from the front, nothing from behind.
 :::remember **½∫r²dθ.**
 ```
 

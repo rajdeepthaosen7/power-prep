@@ -57,6 +57,20 @@ $V_m = 48 + 0.7 = 48.7$ V
 PIV $= V_m = 48.7$ V
 :::answer
 **48.7 V.**
+:::more **A gate that must hold back the highest flood:** its height is chosen for the peak, not for the average.
+
+**Wrong turns**
+- 48 V: diode drop forgotten.
+- 97.4 V: factor 2 belongs to the centre tap **or** to a capacitor filter.
+- Load resistor in the reverse half: no current, no drop: all on the diode.
+
+**With a capacitor across the load** the output stays near +V_m while the supply goes to −V_m: PIV = 2V_m = 96 V: the most frequent trap in this question.
+
+**Choosing the diode:** 48.7 V × 1.5 to 2 as reserve for mains peaks: 100 V type.
+
+**Other numbers of this circuit:** dc current 40/π = 12.7 mA; supply rms 34.4 V.
+
+**With a bridge:** drop of two diodes: V_m = 49.4 V, PIV = V_m − 0.7 = 48.7 V: interesting: the other conducting diode takes 0.7 V off.
 :::remember **Half wave and bridge: V_m. Centre tap: 2V_m.**
 ```
 
@@ -74,6 +88,27 @@ Frequency of the ac ripple at the output.
 ripple frequency $= f$
 :::answer
 **60 Hz.** (A full-wave rectifier would give 120 Hz.)
+:::more **Count the hills between two church bells:** one per period.
+
+**Wrong turns**
+- 120: full wave.
+- 50: Indian mains taken by habit.
+
+**Table for 50 Hz**
+
+| rectifier | pulses | ripple |
+|---|---|---|
+| half wave | 1 | 50 Hz |
+| bridge, centre tap | 2 | 100 Hz |
+| three-phase, 3 diodes | 3 | 150 Hz |
+| three-phase bridge | 6 | 300 Hz |
+| 12-pulse | 12 | 600 Hz |
+
+**Why does it matter?** The higher, the smaller and quicker the hills: smaller coil and capacitor: L and C needed fall with the frequency.
+
+**A fault finder's trick:** if the hum of an amplifier changes from 100 to 50 Hz, one diode of the bridge is broken: half wave only: heard or seen on the oscilloscope.
+
+**On the ac side** the harmonics are p·k ± 1: bridge: 3, 5, 7; three-phase bridge: 5, 7, 11, 13.
 :::remember **Half wave f, full wave 2f, three-phase bridge 6f.**
 ```
 
@@ -105,6 +140,21 @@ $I_s = 100/(2\times10) = 5$ A; $S = (100/\sqrt2)\times5 = 353.6$ VA
 $250/353.6 = 0.707$
 :::answer
 **0.71.**
+:::more **A shop with full rent but open only half the day.**
+
+**Wrong turns**
+- pf = 1: "resistor".
+- 0.5.
+- rms of the half wave: 10/√2: this is the full sine; half wave: V_m/2R.
+- $P = \dfrac{V_{dc}^2}{R}$ = 101 W.
+
+**Split into two reasons:** the fundamental of the current is in phase: displacement factor 1. Distortion factor = I₁/I = 3.54/5 = 0.707 ✓: the whole loss comes from the shape. THD = √(1/0.707² − 1) = 100%.
+
+**Short proof for all R:** P = I²R, S = V_rms·I: pf = IR/V_rms = V_o,rms/V_rms = (V_m/2)/(V_m/√2) ✓: for a resistor load always pf = output rms ÷ input rms: valid for ac choppers and phase control too: a strong shortcut.
+
+**Bridge with R:** 1. With constant current: 0.9.
+
+**DC in the mains current:** 3.18 A: saturates the transformer: the reason why half wave is used only for small things.
 :::remember **Half wave: 1/√2.**
 ```
 
@@ -148,6 +198,24 @@ Average output voltage.
 $2\times322/\pi = 205$ V
 :::answer
 **205 V.** (230 V is the rms value of the supply, not the dc output.)
+:::more **Level the hills into the valleys:** what height remains?
+
+**Wrong turns**
+- 230 V: rms.
+- 102.5: half wave.
+- 322/√2 × 2/π.
+
+**Two versions:** 2V_m/π = 0.637V_m = 0.9V_rms: 0.9 × 228 = 205 ✓.
+
+**With diode drops:** two in series: 205 − 1.4 = 203.6 V. For a 5 V supply these 1.4 V matter much, here not.
+
+**With a large capacitor:** near V_m = 322 V (minus ripple): the average depends on the filter: "capacitor-filtered bridge on 230 V: 325 V": inside every phone charger.
+
+**With a large coil:** 205 V, the same as with R: the coil takes no average voltage.
+
+**Ripple factor** without filter: √((π²/8) − 1) = 0.483. Half wave: 1.21.
+
+**Form factor:** 1.11: well known from moving-coil meters: such a meter reads the average, but its scale shows 1.11 times.
 :::remember **2V_m/π = 0.9V_rms. Half wave: half of it.**
 ```
 
@@ -163,6 +231,22 @@ $V_{rms} = 200$ V
 $200^2/50 = 800$ W
 :::answer
 **800 W.** (Using $V_{dc} = 180$ V gives 648 W, which is only the dc part of the power.)
+:::more **An iron gets equally hot, whether the current runs to and fro or always one way.**
+
+**Wrong turns**
+- 648 W.
+- 200²/(2 × 50): that is half wave: 400 W.
+- V_m²/R = 1600.
+
+**When is V_dc·I_dc right?** With a battery as load, or constant current through a big coil: then the power is average voltage × that current: 180 × I. Look at the load first.
+
+**The rest 152 W** come from the ripple: rms of the ripple 87 V: 87²/50 = 152 ✓: 180² + 87² = 200².
+
+**Rectification efficiency** = 648/800 = 81%: this is what is meant by "rectifier efficiency 81.2%" (half wave 40.6%): not a loss in the diodes!
+
+**With the pf rule of example 3:** output rms = input rms: pf = 1 ✓.
+
+**With 0.7 V diodes:** about 2 × 0.7 × average current 3.6 A = 5 W heat in the bridge: needs a small heat sink.
 :::remember **Resistor: use the rms, V²/R.**
 ```
 
@@ -178,6 +262,29 @@ $50\sqrt2$ V
 $2\times50\sqrt2 = 100\sqrt2$ V
 :::answer
 **$100\sqrt2 = 141$ V.**
+:::more **A man between two giants on a seesaw:** one end up, the other down: he feels both.
+
+**Wrong turns**
+- 70.7: one half only.
+- 230√2.
+- 100: rms.
+
+**By steps:** diode 1 conducts: the output = +V_m; the other end = −V_m; so across diode 2: 2V_m ✓.
+
+**Compare for the same dc voltage** (45 V here):
+
+| | centre tap | bridge |
+|---|---|---|
+| diodes | 2 | 4 |
+| PIV | 141 V | 70.7 V |
+| drops in series | 1 | 2 |
+| transformer | larger, with tap | normal |
+
+**So:** low voltage and high current (5 V, 100 A): centre tap, as only one drop; high voltage: bridge.
+
+**Transformer rating:** each half carries current only half the time: utilisation factor 0.693 mean against 0.812 for the bridge.
+
+**With thyristors** the same: 2V_m also in the forward direction.
 :::remember **Centre tap: 2V_m.**
 ```
 
@@ -215,6 +322,21 @@ $10$ A
 $R = 23$ Ω
 :::answer
 **23 Ω.**
+:::more **Two shops with the same truck traffic but different goods:** the lines get equally hot.
+
+**Wrong turns**
+- 230√2/10 or 0.9 × 230/10 = 20.7: that gives the same **power**: another question!
+- Peak compared with rms.
+
+**The same power:** bridge: 207 × 10 = 2070 W; resistor 23 Ω: 2300 W: so for the same line current the rectifier brings 10% less: pf = 0.9 ✓.
+
+**Square wave in numbers:** rms 10, fundamental $\dfrac{4\times10}{\pi\sqrt2} = 9$ A, THD = √(100 − 81)/9 = 48.4%; third harmonic 3 A, fifth 1.8 A.
+
+**What does the neighbour feel?** The harmonics make extra drops in the line and heat in transformers; the third ones add up in the neutral.
+
+**Diode currents:** average 5 A, rms 7.07 A.
+
+**Where does "constant current" come from?** A large L: ωL at 100 Hz much greater than R.
 :::remember **Square: rms = I.**
 ```
 
@@ -246,6 +368,22 @@ $1 - 2\times3.1416\times14/311.13 = 0.7173$, so $\mu = 44.17°$
 $224.17°$
 :::answer
 **About 224.17°.**
+:::more **A relay race with a hand-over zone:** for some metres both hold the stick.
+
+**Wrong turns**
+- 180.
+- $\dfrac{\omega L_sI}{V_m}$ without 2: that belongs to the half-wave or three-pulse type; in the bridge the source current goes from −I to +I: change 2I.
+- 180° − μ.
+
+**Loss of dc voltage:** during μ the output is zero: $V_{dc} = \dfrac{2V_m}{\pi} - \dfrac{2\omega L_sI}{\pi} = 198.1 - 28 = 170$ V. No heat: only volts are missing: like a resistance of 2ωL_s/π = 2 Ω (written also as 4fL_s).
+
+**Longest hand-over:** bigger I: larger μ.
+
+**Good side:** the edges of the source current become softer: less harmonics; bad: later current: displacement factor ≈ cos(μ/2) = 0.927.
+
+**With thyristors:** cos α − cos(α + μ) = the same right side: with α = 0 this example ✓.
+
+**μ in ms:** 44.17/18 = 2.45 ms.
 :::remember **cos μ = 1 − 2ωL_sI/V_m; conducts 180° + μ.**
 ```
 

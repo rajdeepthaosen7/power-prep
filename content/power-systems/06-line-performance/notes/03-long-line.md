@@ -127,6 +127,23 @@ $1.6\times10^{5}$
 $\sqrt{16\times10^4} = 4\times10^2$
 :::answer
 $Z_c = 400\ \Omega$. (Notice how $1.6\times10^5 = 16\times10^4$ makes the root easy without a calculator.)
+:::more **A rope's "stiffness" for a wave:** it does not matter how long the rope is.
+
+**Wrong turns**
+- l/c without the root: 160,000.
+- "Double length, double Z_c".
+- √(lc): this gives 1/v.
+- mH and nF not converted.
+
+**Typical values:** overhead 250 to 400 Ω (bundled conductors lower), cable 30 to 60 Ω: small L, large C.
+
+**What does it mean?** If the line ends in 400 Ω, the voltage is the same everywhere and nothing comes back: "flat line".
+
+**Speed here:** 1/√(1.6e-3 × 10e-9) = 2.5 × 10⁵ km/s: a bit below light.
+
+**Change one thing:** bundle conductors: l −25%, c +33%: Z_c × 0.75 = 300: SIL + 33%: why 400 kV lines have twin or quad bundles.
+
+**A dc resistance measurement** can never show Z_c: a meter sees only the wire: it is a property for waves.
 :::remember **Z_c = √(l/c): length does not matter.** About 400 Ω.
 ```
 
@@ -148,6 +165,21 @@ $100\times3300/2 = 165000$
 $\sqrt{165000} \approx 406$
 :::answer
 $|Z_c| \approx 406\ \Omega$. Sense check: close to the usual 400 Ω of an overhead line.
+:::more **The two half capacitors at the ends together are the whole one.**
+
+**Wrong turns**
+- √(100 × 3300) = 574: only one branch.
+- √(100/3300).
+
+**By open and short circuit:** Z_c = √(Z_oc·Z_sc): measured from one end: open: −j3300 ∥ (j100 − j3300) = −j1625; short: j100 ∥ −j3300 = j103: √(1625 × 103) = 409 ✓: this is a well-known exam formula, true for any line.
+
+**Angle:** Z 80°, Y 90°: Z_c = 406∠−5°: slightly capacitive, as losses are in the wire.
+
+**SIL at 400 kV:** 394 MW.
+
+**Length guess:** X = 100 Ω at 0.33 Ω/km: 300 km.
+
+**Nominal π against exact:** for 300 km the error is below 1%; at 600 km several per cent: then sinh and tanh corrections ("equivalent π").
 :::remember **Z_c = √(Z/Y), Y = 2 × one branch.**
 ```
 
@@ -198,6 +230,20 @@ $6000$ km
 $300\ \Omega$
 :::answer
 $v = 3\times10^5$ km/s, $\beta \approx 1.05\times10^{-3}$ rad/km, $\lambda = 6000$ km, $Z_c = 300\ \Omega$.
+:::more **One wave is as long as the way from Assam to Europe:** our lines are only small pieces of it.
+
+**Wrong turns**
+- β in rad per metre.
+- λ = 2π/β ✓ also 6000: use it as a check.
+- 60 Hz: 5000 km.
+
+**Why always the speed of light?** L and C of bare wires come from the same geometry: one up, the other down: lc is always 1/c²: so with Z_c known, both l and c are known: l = Z_c/v, c = 1/(Z_c·v): 300/3e5 = 1 mH/km ✓.
+
+**In a cable:** insulation with ε_r = 4: half the speed.
+
+**Special lengths:** λ/4 = 1500 km: open end: infinite voltage in theory (cos 90° = 0); λ/2 = 3000 km: V_R = −V_S: "half-wavelength line": seriously studied in China and Brazil.
+
+**0.06° per km**: 300 km: 18°: from this one number many tasks can be done in the head.
 :::remember **v = 1/√(lc), λ = v/f = 6000 km.**
 ```
 
@@ -221,6 +267,29 @@ $0.951$
 $420.6$ kV
 :::answer
 About 421 kV, a rise of about 5 %. Topic 4 explains where this rise comes from.
+:::more **The free end of a whip moves the most.**
+
+**Wrong turns**
+- 400 × cos 18° = 380.
+- Calculator in degrees with 0.314: cos = 0.99998.
+- 1/cos of 0.314°.
+
+**At the middle** (150 km from the end): 420.6 × cos 9° = 415.4 kV: most of the rise is already reached in the first half.
+
+**Table**
+
+| km | angle | V_R/V_S |
+|---|---|---|
+| 100 | 6° | 1.0055 |
+| 300 | 18° | 1.051 |
+| 500 | 30° | 1.155 |
+| 1000 | 60° | 2.0 |
+
+**So** long lines are cut into pieces by substations with reactors every 300 to 400 km.
+
+**With loss** the peak is slightly smaller.
+
+**With a reactor at the end** of the right size the voltage is 400 at both ends and has a small bump in the middle: 400/cos 9° = 405 kV.
 :::remember **V_R = V_S/cos βl. 0.06° per km.**
 ```
 

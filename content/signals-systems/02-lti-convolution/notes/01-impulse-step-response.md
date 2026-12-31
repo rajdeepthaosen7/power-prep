@@ -55,6 +55,20 @@ output at $n = 2$: $h[2] = 1$
 output at $n = 3, 4, \dots$: $0$
 :::answer
 The system repeats each kick for three samples and then forgets it: a short echo of length 3. We will see shortly that this means it **adds up the last three inputs**.
+:::more **Tap a bell once:** the sound that follows tells you all about the bell. Any music played on it is only many such taps.
+
+**Wrong turns**
+- "The output is 1": it is three ones, one after another.
+- "h is the input": h is the **answer** to the shortest possible input.
+
+**What can be read from h without calculating?**
+- begins at n = 0, not before: causal
+- ends: finite memory (FIR): always stable
+- sum = 3: a steady input of 1 gives in the end 3 (dc gain)
+
+**Change one thing:** a kick of size 5 at n = 2: 5, 5, 5 at n = 2, 3, 4: scaled and shifted. These two sentences, "scaled" and "shifted", are the whole meaning of **L** and **TI** in LTI.
+
+**If the system were not LTI** (for example y = x²), the answer to one kick would tell nothing about other inputs. So every h question begins with the silent assumption: LTI.
 :::remember **h[n] = answer to δ[n].**
 ```
 
@@ -107,6 +121,17 @@ $y[n] = 1\cdot x[n] + 1\cdot x[n - 1] + 1\cdot x[n - 2]$
 :::answer
 $\ans{y[n] = x[n] + x[n - 1] + x[n - 2]}$: a 3-point **moving sum**. (Divide by 3 and it is a 3-point moving average.)
 Sense check: put in $x[n] = \delta[n]$. Only one term is non-zero at each $n$, and we get 1, 1, 1 at $n = 0, 1, 2$ ✓.
+:::more **A sliding window:** at each moment you see three samples and add them.
+
+**Wrong turns**
+- $x[n + 1]$ instead of $x[n - 1]$: that would be tomorrow's value: not causal.
+- Dividing by 3 always: only if "average" is asked.
+
+**What does it do to signals?** Constant 1 → 3. Quick changes +1, −1, +1 → ±1: a third of what one would get for a constant: it **smooths**: a simple low-pass filter. Which signal is wiped out completely? One with period 3: 1, −½, −½: sum always 0.
+
+**From equation to h and back:** the coefficients of the equation **are** h: $y[n] = 2x[n] - x[n - 3]$ → h = 2, 0, 0, −1. Only true without y-terms on the right; with $y[n - 1]$ there (feedback) h becomes endless.
+
+**In daily life:** the 7-day average of cases or temperatures in the newspaper is just this with seven ones.
 :::remember **y[n] = Σh[m]x[n − m].**
 ```
 
@@ -126,6 +151,27 @@ $y[1] = 1 + 4 = 5$
 $y[2] = 2$
 :::answer
 $\ans{y = 2,\ 5,\ 2}$ for $n = 0, 1, 2$. Sense check with the weights: $y[1] = h[0]x[1] + h[1]x[0] = 4 + 0.5\times2 = 5$ ✓.
+:::more **Two people drop stones into a pond one after the other:** the waves add where they meet.
+
+**Table method** (always safe):
+
+| n | 0 | 1 | 2 |
+|---|---|---|---|
+| 2·h | 2 | 1 | |
+| 4·h shifted | | 4 | 2 |
+| sum | 2 | 5 | 2 |
+
+**Wrong turns**
+- Multiplying sample by sample: 2, 2: this is a product, not a convolution.
+- Second row not shifted: 6, 3.
+
+**Check by sums:** (2 + 4)(1 + 0.5) = 9 = 2 + 5 + 2 ✓: five seconds, finds nearly all mistakes.
+
+**As polynomials:** $(2 + 4z)(1 + 0.5z) = 2 + 5z + 2z^2$ ✓: convolution is the multiplication of polynomials: if you like that better, do it so.
+
+**Length:** 2 + 2 − 1 = 3 ✓.
+
+**GATE** gives x and y and asks for h: divide the polynomials, or find h[0], h[1] one after another: y[0]/x[0] = 1, then 5 = 4·1 + 2·h[1].
 :::remember **Scale, shift, add.**
 ```
 
@@ -209,6 +255,19 @@ $s(t) = u(t - 1) + u(t - 3)$
 $s(2) = 1 + 0$
 :::answer
 $\ans{s(2) = 1}$. Only the impulse at $t = 1$ has been "collected" by time 2; the one at $t = 3$ has not arrived yet.
+:::more **A machine that sends each letter twice:** once after 1 s, once after 3 s. A steady stream of letters: after 1 s the first copy flows, after 3 s both.
+
+**Wrong turns**
+- 2: the second has not come yet.
+- h(2) = 0 taken as the answer: the step response is the **sum so far**, not the value at this moment.
+
+**The staircase:** 0 until 1, then 1 until 3, then 2. End value = area of h = 2 ✓.
+
+**Way without h:** $y(t) = x(t - 1) + x(t - 3)$ with x = u ✓: a sum of delayed impulses as h means just "delayed copies": no integral needed.
+
+**Change one thing:** $h = \delta(t - 1) - \delta(t - 3)$: step response a box from 1 to 3: a "zero-order hold": used in digital-to-analog converters.
+
+**Reminder:** the area of δ is 1, whatever stands in front: 3δ(t − 1) makes a step of 3.
 :::remember **s(t) = area of h up to t.**
 ```
 
@@ -231,6 +290,18 @@ $(1 - e^{0}) - 0 = 0$, so no jump and no impulse
 :::answer
 $\ans{h(t) = 2e^{-2t}\,u(t)}$.
 Sense check: total area of $h$ $= 2\times\dfrac12 = 1$, which is the final value of $s$ ✓.
+:::more **From the filled bucket back to the tap:** how fast did the level rise at each moment?
+
+**Wrong turns**
+- $h = 1 - e^{-2t}$ divided by something.
+- An impulse added at 0 although s starts at 0: only a **jump** gives an impulse.
+- u(t) forgotten.
+
+**A case with a jump:** $s = (2 + e^{-t})u(t)$: jump 3 at t = 0: $h = 3\delta(t) - e^{-t}u(t)$: this is the version in which marks are lost. Check by area: 3 − 1 = 2 = end value ✓.
+
+**In s:** $S = \dfrac{2}{s(s + 2)}$, $H = sS = \dfrac{2}{s + 2}$ ✓: multiply by s = differentiate.
+
+**In the laboratory** no one can make an impulse; a step is a switch. So one measures s and calculates h: this example is what engineers really do. The same with a thermometer put into hot water, or a motor switched on.
 :::remember **h = ds/dt; a jump in s gives an impulse.**
 ```
 
@@ -246,6 +317,19 @@ $h(t) = u(t)$
 $\displaystyle\int_0^t 1\,d\tau = t$ for $t > 0$
 :::answer
 $\ans{y(t) = t\,u(t)}$, the unit ramp. Integrate a switch-on and you get a steadily growing ramp.
+:::more **A water meter:** constant flow, evenly growing reading.
+
+**Wrong turns**
+- u(t): the output taken as the impulse response.
+- "Bounded input, so bounded output": here a bounded 1 gives an endless ramp: the integrator is **not** stable (BIBO).
+
+**The chain:** δ → integrate → u → integrate → t → integrate → t²/2. And backwards with differentiation. Each step multiplies by 1/s: $1, \dfrac1s, \dfrac{1}{s^2}, \dfrac{1}{s^3}$ ✓.
+
+**With an input that has mean zero** (sine): $1 - \cos t$: bounded, but lifted: the start value matters: compare the coil switched at voltage zero.
+
+**Real integrators:** capacitor with constant current, a tank, the angle of a turning shaft (speed in, angle out), the op-amp integrator. That is why a motor in position control always has one 1/s: "type 1".
+
+**Discrete twin:** $y[n] = y[n - 1] + x[n]$: accumulator.
 :::remember **1/s: integrate.**
 ```
 
@@ -265,6 +349,21 @@ $1.5 + 0.25 = 1.75$
 $2$
 :::answer
 $\ans{s = 1,\ 1.5,\ 1.75,\ \dots \to 2}$. Check the way back: $h[2] = s[2] - s[1] = 1.75 - 1.5 = 0.25$ ✓.
+:::more **Half of the rest each time:** 1, then half, then a quarter: you come nearer and nearer to 2 but never beyond.
+
+**Wrong turns**
+- End value infinite: "endlessly many terms".
+- s[2] = 0.25: h and s mixed.
+
+**Closed form:** $s[n] = \dfrac{1 - 0.5^{n + 1}}{1 - 0.5} = 2 - 0.5^n$: n = 2: 1.75 ✓.
+
+**From the equation:** h belongs to $y[n] = 0.5y[n - 1] + x[n]$. At rest in the end: y = 0.5y + 1: y = 2 ✓: the quickest way to an end value.
+
+**With other a:** 0.9: end 10, but slow; −0.5: 1, 0.5, 0.75, 0.625: swinging to 0.667; 1.1: runs away; 1: grows for ever: accumulator.
+
+**Compare with continuous:** a = 0.5 per sample ↔ $e^{-t/\tau}$ with one sample = 0.69 τ.
+
+**In money:** a bank balance, a loan paid back: the same equation: with a > 1 as the interest.
 :::remember **s[n] = Σh, h[n] = s[n] − s[n − 1].** End: 1/(1 − a).
 ```
 
@@ -305,6 +404,20 @@ $y = e^{-t}$ for $t > 0$
 $y = 0$ for $t < 0$
 :::answer
 $\ans{y(t) = e^{-t}\,u(t)}$. The $u(t)$ is essential: $e^{-t}$ alone would be non-zero (and huge) for negative $t$, before anything happened.
+:::more **A hammer blow on a cart with a brake:** it jumps to a speed at once, then the friction slows it.
+
+**Wrong turns**
+- $e^{t}$: sign.
+- y(0⁺) = 0: "zero initial condition": this is the state at 0⁻; the impulse changes it at once.
+- Output δ(t) as well: only if x itself passes through (same order on both sides).
+
+**Why a jump of just 1?** Integrate the equation over the tiny moment: jump of y + (almost 0) = area of δ = 1 ✓.
+
+**Test:** $y' = \delta(t) - e^{-t}u$; plus y: δ ✓.
+
+**Electric model:** RC with RC = 1 s and an impulse of 1 V·s: the capacitor jumps to 1 V.
+
+**Second order:** $y'' + 3y' + 2y = \delta$: here **y′** jumps by 1, y starts at 0: $e^{-t} - e^{-2t}$. General: the highest derivative takes the impulse, the one below jumps.
 :::remember **y′ + ay = x → h = e^(−at)u(t).**
 ```
 
@@ -323,6 +436,20 @@ $\dfrac23$
 :::answer
 $\ans{h(t) = 2e^{-3t}u(t)}$, and the step response settles at $\ans{2/3}$.
 Sense check from the equation: when the output has settled, $y' = 0$, so $3y = 2\times1$ and $y = 2/3$ ✓.
+:::more **A harder blow (2) and a stronger brake (3).**
+
+**Wrong turns**
+- $2e^{-3t}$ with end value 2.
+- $\frac13$: factor 2 forgotten.
+- $e^{-3t/2}$.
+
+**In s:** $H = \dfrac{2}{s + 3}$: H(0) = ⅔ ✓: "put s = 0" gives the end of the step response at once: the exam way. τ = ⅓ s.
+
+**Whole step response:** $\frac23(1 - e^{-3t})u(t)$; starting slope 2 = h(0⁺) ✓.
+
+**Change one thing:** $y' + 3y = 2x' $: $H = \dfrac{2s}{s + 3} = 2 - \dfrac{6}{s + 3}$: $h = 2\delta(t) - 6e^{-3t}u$: now an impulse passes through, and the end value is 0: a high-pass.
+
+**Rule:** numerator order = denominator order → an impulse in h.
 :::remember **h = be^(−at)u, end of the step b/a.**
 ```
 

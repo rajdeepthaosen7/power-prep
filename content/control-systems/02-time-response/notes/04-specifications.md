@@ -157,6 +157,25 @@ $0.61$ s
 :::step $t_d \approx (1 + 0.7\times0.6)/11 = 1.42/11$
 $0.129$ s
 :::answer $\ans{\omega_d = 8.8\ \text{rad/s},\ t_r = 0.25\ \text{s},\ t_p = 0.36\ \text{s},\ M_p = 9.5\ \%,\ t_s \approx 0.6\ \text{s},\ t_d \approx 0.13\ \text{s}}$. Order check: $t_d < t_r < t_p < t_s$ ✓, as on the picture.
+:::more **Two gears drive all the clocks:** σ = 6.6 (dying) and ω_d = 8.8 (swinging).
+
+**Wrong turns**
+- $t_p = \dfrac{\pi}{\omega_n}$ = 0.286.
+- θ in degrees in $t_r$.
+- 0.6 in per cent of overshoot: 60%.
+- $t_s = 4\zeta\omega_n$.
+
+**Overshoot depends only on ζ,** all times on both. So making ω_n double: all times half, the same overshoot: the same curve on a compressed time axis.
+
+**Further peaks:** undershoot at 2t_p = 0.71 s: 0.095² = 0.9% below; so practically one peak only.
+
+**Number of swings until calm:** $\dfrac{t_s}{2\pi/\omega_d} = 0.85$.
+
+**5% band:** 3/6.6 = 0.45 s.
+
+**Head arithmetic for ζ = 0.6:** exponent π · ¾ = 2.36; e⁻²·³⁰ = 0.1: a bit less ✓. For ζ = 0.5: 1.81: 16%; ζ = 0.707: π: 4.3%.
+
+**A 6-in-1 example:** if you can do this one without looking, all GATE time-response questions are yours.
 :::remember **t_p = π/ω_d, t_s = 4/σ, t_r = (π − θ)/ω_d.**
 ```
 
@@ -175,6 +194,22 @@ $1\times0.342 = 0.34$
 :::step $t_s = 4/(\zeta\omega_n)$
 $t_{s1} = 4/1.5 = 2.7$ s; $t_{s2} = 4/0.34 = 11.7$ s
 :::answer $\ans{\text{System 2 has the longer settling time}}$: its poles are closer to the $j\omega$ axis. (System 2 also overshoots more: $70^\circ$ is a larger angle, so a smaller $\zeta = 0.34$.)
+:::more **Who stops first: the one with the better brake, not the one with the better manners.**
+
+**Wrong turns**
+- "Larger angle: more swinging, so system 1 with larger ω_n settles slower".
+- ω_n alone, or ζ alone: only the **product** counts.
+- θ measured from the vertical axis.
+
+**In a picture:** draw both poles: the one nearer to the imaginary axis is the slow one: no formula.
+
+**What if a system had ω_n = 4 and θ = 82°?** 0.56: slower than system 1, though the largest ω_n.
+
+**Peak times:** 1: $\dfrac{\pi}{3\sin60°} = 1.21$ s; 2: $\dfrac{\pi}{\sin70°} = 3.34$ s: here also system 2 slower; but that need not go together.
+
+**For ties:** the same real part → the same settling time, whatever the swinging: poles −2 ± j1 and −2 ± j20: both 2 s.
+
+**Remember:** real part ↔ $t_s$, imaginary part ↔ $t_p$.
 :::remember **t_s = 4/(ω_n cos θ).**
 ```
 
@@ -191,6 +226,20 @@ $\zeta\omega_n = 4/2 = 2$
 :::step $\omega_n = 2/0.5$
 $4$ rad/s
 :::answer $\ans{\zeta = 0.5,\ \omega_n = 4\ \text{rad/s}}$ → $T(s) = \dfrac{16}{s^2 + 4s + 16}$ ($2\zeta\omega_n = 4$, $\omega_n^2 = 16$).
+:::more **The customer says how much and how long; the engineer turns it into two numbers.**
+
+**Wrong turns**
+- $\omega_n = 4/0.5 = 8$: 2 s forgotten.
+- 5% rule: 3 instead of 4.
+- ζ = 0.16.
+
+**Which open loop?** $G = \dfrac{T}{1 - T} = \dfrac{16}{s(s + 4)}$: so: motor with pole −4 and gain 16. Ramp error: 4/16 = 0.25.
+
+**What if both are limits ("at most")?** ζ ≥ 0.5 and σ ≥ 2: any pole left of −2 inside the 60° wedge will do: −2 ± j3.46 is just the corner.
+
+**Peak time** follows: π/3.46 = 0.91 s: a third wish (say 0.5 s) could not be chosen freely: with two parameters only two wishes can be met.
+
+**Table by heart:** 0.4 → 25%, 0.5 → 16.3%, 0.6 → 9.5%, 0.7 → 4.6%, 0.8 → 1.5%. With it nobody needs the logarithm in the exam.
 :::remember **M_p: 0.5 → 16 %, 0.6 → 9.5 %, 0.7 → 4.6 %.**
 ```
 
@@ -213,6 +262,20 @@ $0.807$
 :::step $\omega_n = \omega_d/0.807 = 3.142/0.807$
 $3.89$ rad/s
 :::answer $\ans{\zeta \approx 0.59,\ \omega_n \approx 3.9\ \text{rad/s}}$. Sense check: 10 % sits between 9.5 % ($\zeta = 0.6$) and 16.3 % ($\zeta = 0.5$), close to 0.6 ✓.
+:::more **From the photo of the first swing one knows the whole pendulum.**
+
+**Wrong turns**
+- log₁₀: 1 instead of 2.303: ζ = 0.30.
+- $\omega_n = \pi$.
+- 10 put in instead of 0.1.
+
+**Where does the formula come from?** $\ln\dfrac1{M_p} = \dfrac{\pi\zeta}{\sqrt{1 - \zeta^2}}$: square and solve ✓: if forgotten, derive it: one minute.
+
+**The transfer function:** σ = 2.30, ω_d = 3.14: $(s + 2.3)^2 + 3.14^2 = s^2 + 4.6s + 15.2$. Shortcut: $\sigma = \dfrac{\ln(1/M_p)}{t_p} = 2.303$ ✓ directly: then no ζ is needed for the poles!
+
+**If the step was 5 V and the curve goes to 8 V with peak 9.2:** overshoot = 1.2/8 = 15%, gain 8/5 = 1.6: always relative to the **end value**.
+
+**From two later peaks** (logarithmic decrement): ratio of peaks one period apart: $\delta = \dfrac{2\pi\zeta}{\sqrt{1 - \zeta^2}}$: used for machines and bridges.
 :::remember **ζ = L/√(π² + L²), L = ln(1/M_p). ω_n from t_p.**
 ```
 
@@ -254,6 +317,19 @@ $t_p = 1.57$ s; $t_s = 4$ s
 :::step Ratio of real parts: $p = 10$ gives $10/1 = 10$; $p = 2$ gives $2/1 = 2$
 first case passes the 5–10 rule; second fails
 :::answer With $p = 10$ the exact response has $M_p = 20.2\ \%$ and $t_p = 1.68$ s: very close to $\ans{20.8\ \%,\ 1.57\ \text{s}}$. With $p = 2$ the exact values are 9.3 % and 2.18 s: the approximation is badly wrong. (With $p = 5$, exact 18.4 %, 1.80 s: fair.)
+:::more **A slow third man behind two dancers:** if he is ten steps away, no one sees him; at two steps he spoils the figure.
+
+**Wrong turns**
+- $\dfrac{5p}{s^2 + 2s + 5}$: end value p.
+- Distance measured from the origin with imaginary parts: only **real parts** are compared.
+
+**Which way does the third pole change things?** It damps: less overshoot, slower. An additional **zero** does the opposite: more overshoot, faster start. So the approximation without the pole is on the "worse" side for overshoot: safe for design.
+
+**Why does p = 2 matter so much?** Its part $e^{-2t}$ has at the peak (1.57 s) still 4%, and its share is large; with p = 10: $e^{-15.7}$: nothing.
+
+**Quick estimate:** the extra pole delays by about 1/p: 0.1 s: 1.57 + 0.1 = 1.67 ✓ (exact 1.68).
+
+**In GATE:** "find the second-order approximation of $\dfrac{1000}{(s^2 + 2s + 5)(s + 100)}$": $\dfrac{10}{s^2 + 2s + 5}$.
 :::remember **Third pole at least 5 times farther left.** Keep the DC gain.
 ```
 

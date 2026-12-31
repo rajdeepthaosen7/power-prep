@@ -54,6 +54,22 @@ $12 \div 0.4 = 30$ A
 :::step At start the armature is still, so $E_b = 0$.
 $230 \div 0.4 = 575$ A
 :::answer $\ans{30\ \text{A running; 575 A at start}}$, about nineteen times the running current.
+:::more **Swimming against a stream that you make yourself:** the faster you swim, the stronger it is.
+
+**Wrong turns**
+- 230/0.4 while running.
+- (230 + 218)/0.4 = 1120: that is plugging.
+- R_a of the field.
+
+**The motor regulates itself:** more load → slower → E_b smaller → more current → more torque: until it balances. A fall in speed by 5% (E_b 207 V) nearly doubles the current: 57.5 A. That is why the shunt motor holds its speed.
+
+**Power:** input 6.9 kW; developed 218 × 30 = 6.54 kW; heat 360 W: E_b/V = 94.8% = the electrical efficiency of the armature.
+
+**At start** 575 A for some seconds: brushes burn, fuse blows, shaft gets a blow of 19 times the torque.
+
+**Small motors** (toys, fans in a PC) have so much resistance and so little inertia that they are switched on directly.
+
+**Backwards:** I = 0 if E_b = V: ideal no load.
 :::remember **I_a = (V − E_b)/R_a.** That is why a starter is needed.
 ```
 
@@ -127,6 +143,20 @@ $240 \div 1 = 240$ A
 :::step Power. $\fx{P_m = E_bI_a}$
 $120 \times 240 = 28{,}800$ W
 :::answer $\ans{I_a = 240\ \text{A},\ P_{m,max} = 28.8\ \text{kW}}$. Check: $V^2/(4R_a) = 57{,}600/2 = 28{,}800$ W ✓. Input is $240 \times 240 = 57.6$ kW, so half is wasted.
+:::more **A hill with its peak just in the middle:** more current gives more push but less speed.
+
+**Wrong turns**
+- "Best efficiency there": it is only 50%.
+- I = V/R_a = 480: stand-still: power 0.
+- P = V²/R.
+
+**Derivation:** P_m = VI − I²R: slope V − 2IR = 0 ✓ E_b = V/2.
+
+**Is it ever used?** Rated current of such a motor is perhaps 30 A: 240 A would burn it: electrical machines live far to the left of the peak. In electronics (aerial, loudspeaker) the same law is really used: maximum power transfer: load = source resistance.
+
+**Torque there:** half of the standstill torque; speed: half the no-load speed. For small permanent-magnet motors in models and robots data sheets show exactly this parabola.
+
+**At a wanted power** below the peak there are two solutions: for P = 10 kW: I = 46 A or 434 A: one takes the small one: a quadratic with two answers: choose with sense.
 :::remember **E_b = V/2 for the most power, 50 % efficiency.**
 ```
 
@@ -181,6 +211,22 @@ $220 \div 157.08 = 1.4006$ V·s/rad
 :::step Torque. $\fx{T = K\phi I_a}$
 $1.4006 \times 10 = 14.0$ N·m
 :::answer $\ans{T \approx 14.0\ \text{N·m}}$. Check by power: $220 \times 10 \div 157.08 = 14.0$ ✓
+:::more **One gear ratio, two uses:** how many volts per turn and how many newton-metres per ampere: the same number.
+
+**Wrong turns**
+- K = 220/1500 = 0.147: V per rpm: torque then needs the factor 9.55: T = 9.55 × 0.147 × 10 = 14.0 ✓: also allowed, if one knows it.
+- 1500 as rad/s.
+- Losses subtracted without being given.
+
+**Why are both constants equal?** E·I = T·ω: energy: volts × amperes in = torque × speed out ✓.
+
+**Change one thing:** field weakened to 80%: K = 1.12: torque 11.2 N·m, no-load speed 1875 rpm.
+
+**For the whole machine:** $K\phi = \dfrac{PZ\phi}{2\pi A}$: another way to the same number.
+
+**Head arithmetic:** 1500 rpm = 157 rad/s, 1000 = 104.7, 3000 = 314, 750 = 78.5: know these.
+
+**Motor data sheets** give k_T in N·m/A and k_E in V·s/rad: compare: always the same number.
 :::remember **E = Kφω, T = KφI.** Speed in rad/s.
 ```
 
@@ -196,6 +242,22 @@ $400 \div 500 = 0.8$
 :::step At no load $E_b \approx V$. $\fx{\omega = E_b/K\phi}$
 $200 \div 0.8 = 250$ rad/s
 :::answer $\ans{\omega_0 = 250\ \text{rad/s}}$ (about 2390 rpm). The torque test at standstill and the no-load speed share the same $K\phi$.
+:::more **First weigh him standing, then let him run:** the same muscle.
+
+**Wrong turns**
+- E_b not zero at standstill.
+- ω = 50/0.8.
+- Taking off a drop at no load: there I ≈ 0.
+
+**Any load at 200 V:** T = 0.8 × (200 − 0.8ω)/0.1: at 400 N·m: I = 500 A again, E_b = 150 V: 187.5 rad/s. The same torque needs the same current ✓.
+
+**At 200 V standing** the torque would be 1600 N·m at 2000 A: so the test is done with reduced voltage: like the short-circuit test of a transformer.
+
+**Straight line:** torque against speed: from T_stall at zero down to 0 at ω₀: two points: whole characteristic.
+
+**In GATE** this example comes with a chopper: "at duty 0.25": V = 50 V.
+
+**With constant power load** instead: ω and I from E_b I = P: a quadratic: other type: read the load line: constant torque, fan (∝ ω²) or constant power.
 :::remember **Standstill gives Kφ, Kφ gives ω₀.**
 ```
 
@@ -249,6 +311,18 @@ $157.08 - 3.57 = 153.5$ rad/s
 :::step In rpm. $\fx{N = 60\omega/2\pi}$
 $153.5 \times 9.549 = 1466$ rpm
 :::answer $\ans{N \approx 1466\ \text{rpm}}$. Check another way: $I_a = 10$ A, $E_b = 220 - 5 = 215$ V, $\omega = 215/1.4006 = 153.5$ ✓. The speed fell only about 2 %.
+:::more **A strong walker with a small rucksack:** hardly slower.
+
+**Wrong turns**
+- $\dfrac{R_aT}{K\phi}$: not squared: 5: the drop in volts, not in rad/s.
+- rpm and rad/s mixed.
+- 14 N·m as shaft torque with friction ignored: fine if nothing is said.
+
+**Steps without the formula** (safer): I = T/K = 10 A → drop 5 V → E_b = 215 V → ω = 215/1.4 ✓.
+
+**How stiff is the line?** 0.255 rad/s per N·m. With extra resistance 2 Ω: 1.27: five times softer: 1322 rpm at 14 N·m.
+
+**With lower voltage** the line moves down **parallel**: 110 V: ω₀ = 78.5; minus 3.57 = 75: the fall is the same in rad/s: at low speed 5%. With a weaker field: higher **and** steeper. These three pictures (voltage, resistance, field) are asked as graphs: learn them as movements of one line.
 :::remember **ω = V/Kφ − R_aT/(Kφ)².**
 ```
 
@@ -276,6 +350,18 @@ $200 - 10 = 190$ V
 $1200 \times 190 = 228{,}000$
 $228{,}000 \div 240 = 950$ rpm
 :::answer $\ans{N_2 = 950\ \text{rpm}}$. The trap answer 960 rpm scales speed with $V$ ($1200 \times 200/250$); it forgets that the 10 V drop does not shrink.
+:::more **The rucksack stays equally heavy, only the road gets steeper.**
+
+**Wrong turns**
+- 960: ratio of supply voltages.
+- Current rises to keep the power: only for constant-power loads.
+- 1200 × 240/190.
+
+**In a shunt motor** (field on the same 200 V) it is different: flux falls to 80% (unsaturated): current must rise to 25 A for the same torque: E_b = 187.5; N = 1200 × (187.5/240)/0.8 = 1172 rpm: nearly unchanged! This is the version GATE likes: is the field separately fed?
+
+**With fan load** (T ∝ N²) also the current falls: solve: E_b = 200 − 0.5I, I = 20(N/1200)²: N ≈ 967 rpm. A bit higher than 950 ✓.
+
+**Moment of the dip:** speed cannot jump: E_b = 240 > 200: for a moment current flows **backward**: −80 A: the motor feeds the mains until it has slowed down: protection engineers know this well.
 :::remember **N ∝ E_b at fixed flux.**
 ```
 

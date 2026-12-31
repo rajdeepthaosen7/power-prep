@@ -65,6 +65,21 @@ $y(t) = \dfrac13 e^{t}$
 :::answer
 $\ans{y(t) = \tfrac13 e^{t}}$: the same exponential, one third as big.
 Check in the equation: $y' + 2y = \tfrac13e^{t} + \tfrac23e^{t} = e^{t} = x$ ✓.
+:::more **A coloured glass:** red light stays red, only weaker. Exponentials are the "pure colours" of LTI systems.
+
+**In one line:** $H(s) = \dfrac{1}{s + 2}$, s = 1: ⅓ ✓.
+
+**Wrong turns**
+- A term with $e^{-2t}$ in the answer: that comes only if the input starts at t = 0: then $\frac13(e^t - e^{-2t})u(t)$.
+- H(−1).
+
+**When is it not allowed?** For $x = e^{-3t}$: H(−3) = −1, but the integral does not converge: the input was endlessly large in the past. The rule holds only for s in the region of convergence: here Re s > −2.
+
+**For $e^{-2t}$:** H infinite: resonance: the input is the system's own movement: answer $te^{-2t}$ (if started at 0).
+
+**Sum of exponentials:** each with its own H: $e^t + 5$: $\frac13e^t + 2.5$ (H(0) = ½).
+
+**This is why** we decompose signals into $e^{j\omega t}$: Fourier.
 :::remember **e^(st) → H(s)e^(st).**
 ```
 
@@ -115,6 +130,29 @@ $\angle H = -\tan^{-1}\dfrac{\omega}{a}$
 $|H| = \dfrac{1}{\sqrt{2}\,a} = \dfrac{0.707}{a}$, $\angle H = -\tan^{-1}1 = -45^\circ$
 :::answer
 $\ans{H(j\omega) = \dfrac{1}{a + j\omega}}$. At $\omega = a$ the gain has fallen to 0.707 of its zero-frequency value $1/a$, and the output lags by $45^\circ$.
+:::more **A swing pushed slowly follows; pushed quickly it hardly moves and is late.**
+
+**Numbers to keep** (a = 1)
+
+| ω | gain | phase |
+|---|---|---|
+| 0 | 1 | 0° |
+| 0.1 | 0.995 | −5.7° |
+| 1 | 0.707 | −45° |
+| 10 | 0.0995 | −84.3° |
+
+**Wrong turns**
+- $\dfrac{1}{a + \omega}$: sizes added.
+- +45°.
+- "0.5 at ω = a": power is ½, amplitude 0.707.
+
+**In dB:** 0.707 = −3 dB: corner frequency; beyond it −20 dB per decade.
+
+**RC low-pass:** a = 1/RC, H = $\dfrac{a}{a + j\omega}$.
+
+**Which h gives which picture?** Short h (large a) ↔ wide pass band; long h ↔ narrow: time and frequency are reciprocal.
+
+**Phase is time:** −45° at ω = 1 rad/s: 0.785 s late.
 :::remember **1/(a + jω): at ω = a 0.707 and −45°.**
 ```
 
@@ -166,6 +204,22 @@ $1.414$
 :::answer
 $\ans{y(t) = 1.414\cos(t - 45^\circ)}$.
 Check in the equation: $1.414\cos(t - 45^\circ) = 1.414(0.707\cos t + 0.707\sin t) = \cos t + \sin t$. Then $y' = -\sin t + \cos t$, and $y' + y = 2\cos t$ ✓.
+:::more **Same tune, softer and a bit late.**
+
+**Wrong turns**
+- $2\cos t\times\dfrac{1}{1 + j}$ left as it is.
+- cos(t + 45°).
+- Angle in degrees added to t in radians in the calculator.
+
+**Why steady state only?** If switched on at t = 0, a term $-e^{-t}$ is added at the beginning (y(0) must be 0: 1.414 cos 45° = 1): after 5 s it is gone.
+
+**With sin instead of cos:** the same gain and shift: 1.414 sin(t − 45°).
+
+**With phasors:** $\dfrac{2\angle0}{1.414\angle45°}$: just the ac calculation of an RL circuit: R = 1, L = 1: nothing new, only a new name.
+
+**Power:** 2²/2 = 2 in; out 1: half: that is the "half-power frequency".
+
+**If two frequencies come in:** each one separately: example 5.
 :::remember **Same frequency always.**
 ```
 
@@ -222,6 +276,22 @@ $\dfrac{2}{1 + \omega^2}$, a real number
 $H(j2) = \dfrac{2}{1 + 4} = 0.4$
 :::answer
 $\cos 2t \to 0.4\cos2t$ and $\sin 2t \to 0.4\sin 2t$. $\ans{\text{Both are eigen-signals, with the same eigenvalue 0.4.}}$ (The system is non-causal, as an even $h$ must be, but it is LTI and stable, which is all the eigen-signal rule needs.)
+:::more **A mirror-symmetric glass bends no light to the side:** it only dims.
+
+**Wrong turns**
+- A phase of −tan⁻¹ω by habit.
+- $\dfrac{1}{1 + \omega^2}$: 2 on top: both halves.
+- "sine becomes cosine".
+
+**Check at ω = 0:** area of h: 2 ✓.
+
+**And if h is real and odd?** H purely imaginary: sin becomes cos and back: ±90°: not eigen-signals (as a differentiator does).
+
+**For an ordinary real h** cos ωt is **not** an eigen-signal, since it is shifted; only $e^{j\omega t}$ is. That is the point of this GATE question.
+
+**Causal version:** delay it by many seconds: $h(t - T)$: then only a pure delay is added: linear phase: no distortion of the shape. That is how such filters are really built: FIR filters with symmetric coefficients: a big theme of digital signal processing.
+
+**0.4:** weaker than 1/√5 = 0.447.
 :::remember **h real and even → H real.** Both keep their form.
 ```
 
@@ -269,6 +339,22 @@ $-84.3^\circ$
 $y = 1 + 0.707\cos(t - 45^\circ) + 0.0995\cos(10t - 84.3^\circ)$
 :::answer
 $\ans{y(t) = 1 + 0.707\cos(t - 45^\circ) + 0.0995\cos(10t - 84.3^\circ)}$. The fast wiggle at 10 rad/s is cut to a tenth; the DC passes untouched. A low-pass system **smooths**.
+:::more **A slow hand cannot follow quick shaking:** the drawing gets smooth.
+
+**Wrong turns**
+- One H for all: gain at ω = 1 used for 10 as well.
+- Phase of one tone given to all.
+- DC forgotten or with 0.707.
+
+**How much cleaner?** Before: disturbance 1 against signal 1; after: 0.0995 against 0.707: 14%: seven times better. A second equal stage: 2%.
+
+**The price:** the wanted tone is also weakened and delayed. Choice of the corner: between signal and noise.
+
+**Where is this met?** Ripple after a rectifier: dc passes, 100 Hz is reduced. Speed measuring with a tacho. Anti-aliasing filter before sampling.
+
+**A high-pass would do** $1 - H$: dc gone, slow tone 0.707∠+45°, fast tone 0.995.
+
+**rms of the output:** $\sqrt{1 + 0.25 + 0.005} = 1.12$; of the input: $\sqrt{1 + 0.5 + 0.5} = 1.41$.
 :::remember **DC: H(0). Then add.**
 ```
 
@@ -288,6 +374,20 @@ only 19 Hz
 $0.5\cos(2\pi19t)$
 :::answer
 $\ans{y(t) = 0.5\cos(2\pi\,19\,t)}$. (In Chapter 4 you will see that an impulse response of the form "sinc pulse × $\cos(2\pi f_c t)$" has exactly such a rectangular band-pass $H$, centred on $f_c$. Exam questions give $h(t)$ in that form; the work is to find the band and then keep only the tones inside it.)
+:::more **A doorman with a list:** 18 to 22, all others stay outside.
+
+**Wrong turns**
+- Hz and rad/s: cos(19t) has only 3 Hz.
+- 24 let in, as "near".
+- Gain forgotten.
+
+**Edges:** band from 18 to 22: centre 20, width 4 Hz: $h(t) = 0.5\times8\,\text{sinc}(4t)\cos(2\pi20t)$ (with sinc x = sin πx/πx): 2 × gain × width: compare such a form with the question.
+
+**Products first into sums:** cos(2π·5t)·cos(2π·14t) contains 9 and 19 Hz: half each: then 19 passes with 0.25: GATE likes to hide tones so. The same with sin²: half and double frequency.
+
+**Radio:** the tuner is just this: one station through, others stopped.
+
+**An ideal filter is not causal** (sinc begins at −∞): real ones have slopes: 24 Hz would still leak through a little.
 :::remember **Compare each f with the pass band.**
 ```
 
@@ -305,6 +405,20 @@ $-4 + 4 = 0$
 output $= 3\times0 = 0$
 :::answer
 $\ans{y_{ss}(t) = 0}$. A zero sitting on the $j\omega$ axis at $\pm j2$ **blocks** the frequency 2 rad/s completely: this is a **notch** filter.
+:::more **A child on a swing pushed at just the moment when nothing moves:** the zero swallows this one frequency.
+
+**Wrong turns**
+- $s = 2$: 8: put s = **j**2.
+- "Zero in the numerator means the output is always 0": only for 2 rad/s.
+- Transient forgotten: at the beginning there is something: $e^{-t}$ and $e^{-2t}$ terms: they die out.
+
+**Other frequencies:** ω = 0: H = 2: dc passes doubled. ω = 1: $\dfrac{3}{(1 + j)(2 + j)}$: size 3/3.16 = 0.95. ω → ∞: 1.
+
+**Practical use:** remove the 50 Hz hum from an ECG: zeros at ±j314 with poles close beside, so that only a narrow notch is cut.
+
+**In circuits:** a series LC to earth at resonance: a short circuit for this frequency: filter for the 5th harmonic.
+
+**Turned round:** a **pole** at ±j2 would let this tone grow without end: resonance.
 :::remember **s² + 4: 2 rad/s gone.**
 ```
 
@@ -331,6 +445,19 @@ $-45^\circ$
 :::answer
 (a) $\ans{1}$; (b) $\ans{0}$; (c) $\ans{0.707\cos(\pi n/2 - 45^\circ)}$.
 Check (b) directly: $\tfrac12\big((-1)^n + (-1)^{n-1}\big) = 0$, since neighbouring samples are equal and opposite ✓. Check (c) at $n = 0$: $\tfrac12(\cos0 + \cos(-\pi/2)) = \tfrac12(1 + 0) = 0.5$, and $0.707\cos(-45^\circ) = 0.5$ ✓.
+:::more **Two people who always say the opposite:** their mean is silence.
+
+**General formula:** $H = \cos\dfrac\Omega2\;e^{-j\Omega/2}$: gain cos(Ω/2): 1, 0.707, 0 ✓; delay always half a sample: linear phase ✓ (symmetric h, as in example 4).
+
+**Wrong turns**
+- Ω = π taken as slow: it is the fastest: +, −, +, −. Beyond π the frequencies come back: 1.5π looks like 0.5π.
+- $\cos\pi n$ taken as a constant.
+
+**The difference instead of the sum:** $\frac12(x[n] - x[n - 1])$: dc 0, fastest 1: high-pass. Sum and difference split a signal into two halves: the basic idea of picture compression (wavelets).
+
+**In real frequency:** with 1000 samples per second Ω = π is 500 Hz: half the sampling rate.
+
+**In statistics:** averaging two neighbours removes an error that changes its sign each time: reading a meter up and down the scale and taking the mean: backlash gone.
 :::remember **Ω = π is the fastest discrete signal.**
 ```
 

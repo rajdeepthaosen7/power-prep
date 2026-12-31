@@ -46,6 +46,21 @@ $200 \times 2.25 = 450$ W
 :::step Add.
 $450 + 450 = 900$ W
 :::answer $\ans{900\ \text{W}}$, up from 500 W. A 50 % rise in speed almost doubles the iron loss, because the eddy part grows with the square.
+:::more **Rubbing and stirring:** rubbing costs the same per stroke, stirring costs more the faster one stirs.
+
+**Wrong turns**
+- 500 × 1.5 or 500 × 2.25.
+- Flux also changed: at constant **voltage** a higher speed means less flux: then: hysteresis B^1.6·f, eddy B²f²: other result.
+
+**Backwards (the usual exam form):** iron loss 500 W at 1000 rpm, 900 at 1500: find the parts: W/N = a + bN: 0.5 = a + 1000b; 0.6 = a + 1500b: b = 0.0002, a = 0.3: 300 and 200 ✓. Draw W/f against f: a straight line: intercept = hysteresis.
+
+**With thinner sheets** (half): eddy loss ¼, hysteresis unchanged.
+
+**With silicon steel:** both fall.
+
+**Where is it?** Mostly in the armature teeth: highest B, full frequency.
+
+**Friction and wind:** friction ∝ N, wind ∝ N³: a fan on the shaft takes 3.4 times as much at 1.5 × speed: often forgotten in design.
 :::remember **Hysteresis ∝ N, eddy ∝ N².**
 ```
 
@@ -92,6 +107,22 @@ $520.2 + 440 + 800 = 1760.2$ W
 $22{,}000 + 1760.2 = 23{,}760.2$
 $22{,}000 \div 23{,}760.2 = 0.926$
 :::answer $\ans{\eta \approx 92.6\ \%}$
+:::more **A shop's yearly account:** sales, costs, what is left.
+
+**Wrong turns**
+- Armature loss with 100 A: 500.
+- η = (out − losses)/out: 92.0: for a motor with input below.
+- Field loss forgotten: it is a real loss.
+
+**Input at the shaft:** 23.76 kW: driving torque at 1000 rpm: 227 N·m.
+
+**At half load** (50 A): output 11 kW; I_a = 52: 135 W; + 440 + 800 = 1375: 88.9%: constant part weighs more.
+
+**Where is the peak?** Constant losses 1240 W = I_a² · 0.05: 157 A: above rated load: the armature is generously built, or it is meant for overload.
+
+**Three efficiencies:** mechanical = E·I_a/shaft; electrical = VI/E·I_a; total = product. E = 225.1 V: developed 22.96 kW: mechanical 96.6%, electrical 95.8%: product 92.6 ✓.
+
+**Brush loss:** 2 V × 102 A = 204 W, if given.
 :::remember **η = out/(out + losses).** The armature carries I_L + I_sh.
 ```
 
@@ -149,6 +180,22 @@ $2 \times 640 = 1280$ W
 $17{,}600 + 1280 = 18{,}880$
 $17{,}600 \div 18{,}880 = 0.932$
 :::answer $\ans{I_a = 80\ \text{A},\ \eta_{max} \approx 93.2\ \%}$
+:::more **Rent and material costs:** the cost per piece is lowest where both are equal.
+
+**Wrong turns**
+- I = 6400.
+- Constant loss only once in the efficiency.
+- 640/0.1/220.
+
+**Why equal?** Losses per ampere: W_c/I + I·R: the sum of x and c/x is smallest when both are equal ✓. The same mathematics for a transformer (iron = copper), a cable cross-section (Kelvin's law), order quantities in a store.
+
+**Flat top:** at 40 A: 8.8 kW, losses 800: 91.7%; at 120 A: 26.4, losses 2080: 92.7%: hardly less than 93.2%: so it need not be hit exactly.
+
+**With brush drop** (∝ I): it has no influence on the place of the maximum: only on the height.
+
+**Load as a fraction of full load:** $x = \sqrt{\dfrac{W_c}{W_{cu,FL}}}$: with full-load current 100 A: 0.8.
+
+**Designers** put the maximum where the machine runs most of the day.
 :::remember **I_a²R_a = constant losses.**
 ```
 
@@ -210,6 +257,20 @@ $41^2 = 1681$; $1681 \times 0.5 = 840.5$ W
 $995.5 + 840.5 = 1836$ W
 $10{,}000 \div (10{,}000 + 1836) = 10{,}000 \div 11{,}836 = 0.845$
 :::answer Motor $\ans{\eta \approx 82.4\ \%}$; generator $\ans{\eta \approx 84.5\ \%}$. The same machine at the same line current is a little more efficient as a generator here, because its losses are counted against a fixed output instead of a fixed input.
+:::more **Weigh the empty cart, then calculate the full one.**
+
+**Wrong turns**
+- Input 1000 W as constant loss without the 4.5 W (small mistake) or field loss added again: the 250 W of the field are already **in** W_c!
+- Generator: 10,000 as input.
+- Armature current 40 in both.
+
+**Good and bad of the test:** little power, one machine, any load can be calculated. But: heating and commutation at full load are not seen, stray load losses and field distortion left out: the result is a bit too good. Not possible for a series motor (no load: it runs away): **Field's test** there.
+
+**Correct names:** Swinburne = no-load test; Hopkinson = back to back; brake test = directly, only small machines; retardation = running down.
+
+**At which load is it best?** I_a = √(995.5/0.5) = 44.6 A: near 40 ✓.
+
+**If warm:** R_a rises by some 20%: use the warm value: 0.5 is meant warm here.
 :::remember **Swinburne: no loading needed.** Motor I − I_sh, generator I + I_sh.
 ```
 
@@ -251,6 +312,20 @@ $60 \div 72 = 0.8333$
 :::step Square root.
 $\sqrt{0.8333} = 0.9129$
 :::answer $\ans{\eta \approx 91.3\ \%}$ each. The supply gave only $230 \times 12 = 2.76$ kW, while the machines were running at about $230 \times 72 = 16.6$ kW: a full-load test for the cost of the losses.
+:::more **Two people on a seesaw push each other:** only the friction has to be paid from outside.
+
+**Wrong turns**
+- 12/60 = 20% loss: per **pair**: about 8.7% each.
+- √ forgotten: 83.3%: the efficiency of both together.
+- $\dfrac{60}{72}$ with currents exchanged.
+
+**What does the root assume?** Both efficiencies equal. In truth the motor carries more current (72 A), the generator more flux: so better: subtract copper losses from 2.76 kW and share the rest equally: with R_a = 0.1: 518 + 360 = 878 W; rest 1882: 941 each: motor: (16,560 − 518 − 941)/16,560 = 91.2%; generator 13,800/(13,800 + 360 + 941) = 91.4%: nearly the same ✓.
+
+**Which one has the stronger field?** The generator: its emf must be above the bus: turning the field knob decides who drives whom.
+
+**Advantage:** full load, full heating for hours, at 17% of the power.
+
+**Same idea:** Sumpner's test with two transformers.
 :::remember **η = √(I₂/(I₁ + I₂)).**
 ```
 

@@ -59,6 +59,20 @@ $i_x = 4\times\dfrac{4}{6} = 2.67$ A
 $3.33 + 2.67 = 6$ A ✗
 :::answer
 $i_x = 4.5$ A. Keeping the dependent source in each sub-circuit gives the right answer; removing it gives 6 A, which is simply wrong.
+:::more **A shadow:** if you send the person home, the shadow goes too; you cannot send the shadow home alone.
+
+**Shorter equation:** the dependent source takes $0.5i_x = 0.25V_A$: like a resistor of 4 Ω. So the 2 Ω and the "4 Ω" and the real 4 Ω: total 1 S: $V_A = 5 + 4 = 9$ V ✓. A dependent source that depends on its **own** voltage may always be replaced by a resistor.
+
+**Wrong turns**
+- 6 A, as shown.
+- 0.5i_x taken as 0.5 A.
+- 20/4 forgotten on the right side.
+
+**Shares per source:** 2.5 A from the 20 V, 2 A from the 4 A: $i_x = 0.125V + 0.5I$: ready for any other values.
+
+**In exams nodal is faster** than superposition here (one equation against two). Superposition with dependent sources is asked mostly as a concept: "which sources are switched off?" → only the independent ones.
+
+**In amplifiers** the same: for the small-signal picture the battery is shorted, but $\beta i_b$ stays.
 :::remember **Switch off only independent sources.**
 ```
 
@@ -107,6 +121,19 @@ $V = 15I$
 $R_{Th} = V/I = 15\ \Omega$
 :::answer
 50 V in series with 15 Ω. If you wrongly switch off the dependent source you get only $2 + 10 = 12\ \Omega$.
+:::more **A door with a spring that pushes back the harder you press:** it feels stiffer than it is: the servant adds 3 Ω.
+
+**Seen at once:** a dependent voltage source $3i_x$ carrying just $i_x$ in the direction of the drop **is** a 3 Ω resistor: 2 + 3 + 10 = 15 ✓. If it helped instead: 2 − 3 + 10 = 9 Ω.
+
+**Wrong turns**
+- 12 Ω.
+- $V_{Th} = 50 + 3i_x$ with $i_x = 5$: the 5 A do not flow in the terminal branch.
+
+**Short-circuit check:** joined a-b: $i_x = -I_{sc}$; $I_{sc} = \dfrac{50}{15} = 3.33$ A: through 2 Ω, the source and against 10 Ω: P at 5 × 3.33 = 16.7 V: 50 − 10 × 3.33 = 16.7 ✓.
+
+**Why is one volt or one ampere a good test?** With I = 1 A the voltage is the resistance itself.
+
+**Most power:** $\dfrac{50^2}{60} = 41.7$ W at 15 Ω.
 :::remember **R_Th = V_test/I_test.**
 ```
 
@@ -146,6 +173,18 @@ $i_1 = 4/8 = 0.5$ A, so $I_{sc} = 7\times0.5 = 3.5$ A
 $28/3.5 = 8\ \Omega$ ✓
 :::answer
 28 V in series with 8 Ω, found two ways. Killing the dependent source would give $5 + 1 = 6\ \Omega$ and 20 V: both wrong.
+:::more **A servant whose master sits in another room:** he works even if nobody stands at the door (open output).
+
+**Wrong turns**
+- $V_{Th} = 20$: servant killed.
+- Test current: $i_1 = I$ ✓ only since the 4 A source is open; if another resistor stood beside the 5 Ω, only a share.
+- Sign of $2i_1$: + away from P: adds.
+
+**Compare the last two examples:** there the control was the terminal current: zero at open output, no share in $V_{Th}$. Here the control flows inside: share in both. Ask this question first: "is the control zero when the output is open?"
+
+**A useful trick:** 5 Ω and $2i_1$ together act like 7 Ω for the output voltage: $V_{Th} = 4\times7 = 28$ ✓, $R_{Th} = 7 + 1$ ✓.
+
+**In transistor circuits** just this: emitter resistor and $\beta i_b$: resistances look (1 + β) times larger or smaller. Next example.
 :::remember **Check: V_oc/I_sc must give the same R.**
 ```
 
@@ -180,6 +219,18 @@ $I = \dfrac{V}{100} + \dfrac{V}{200} = \dfrac{3V}{200}$
 $\dfrac{200}{3} = 66.7\ \Omega$
 :::answer
 66.7 Ω. The 5 kΩ path looks like $5000/50 = 100\ \Omega$, and 100 Ω in parallel with 200 Ω is 66.7 Ω ✓. Ignoring the source would give about 192 Ω.
+:::more **One worker calls 49 friends:** seen from outside, 50 people carry: the load per call is 50 times smaller.
+
+**Wrong turns**
+- 5000/49 = 102 Ω: the own current forgotten: 1 + 49.
+- 5000 × 50: that is seen from the **base** side.
+- 200 ∥ 5000 = 192.
+
+**The two-way rule:** resistances in the base branch look (1 + β) times **smaller** from the emitter; resistances in the emitter branch look (1 + β) times **larger** from the base. The whole transistor chapter lives from it: input resistance of an amplifier, output resistance of the emitter follower: $\dfrac{r_\pi + R_s}{1 + \beta}$.
+
+**Direction matters:** if the dependent source pushed the other way: (1 − 49): $-\dfrac{5000}{48} = -104$ Ω: negative: the circuit would be unstable. So always check that both currents go the same way.
+
+**Number check:** V = 1 V: 10 mA + 5 mA = 15 mA: 66.7 ✓.
 :::remember **R divided by (1 + β).**
 ```
 
@@ -205,6 +256,21 @@ $I = 0.2V - 0.3V = -0.1V$
 $\dfrac{V}{-0.1V} = -10\ \Omega$
 :::answer
 $-10\ \Omega$. The dependent source pushes in more current than the resistor can take, so the network sends current back out.
+:::more **A generous neighbour:** you ask for 2, he brings 3: you even have one left to give away.
+
+**Wrong turns**
+- +10: direction of the source.
+- $5 \parallel\dfrac{1}{0.3} = 2$ Ω: as if the source **took** current: then $I = 0.5V$.
+
+**As a resistor:** the source is $-3.33$ Ω; in parallel with 5: $\dfrac{5\times(-3.33)}{5 - 3.33} = -10$ ✓.
+
+**Is that possible in reality?** Yes: tunnel diode, op-amp circuits, an arc lamp: voltage falls while current rises. They feed oscillators: the negative resistance replaces the loss of the coil. Energy comes from a battery hidden behind the "dependent source".
+
+**Limits:** with 0.2v: exactly infinite resistance: an ideal current source of 0 A.
+
+**With a capacitor across it:** τ = −10C: a growing exponential: unstable: a two-mark idea.
+
+**In maximum power questions** with negative $R_{Th}$ the formula $V^2/4R$ is not valid.
 :::remember **Negative R: the source gives energy.**
 ```
 
@@ -237,6 +303,19 @@ $I = \dfrac{V_+}{r}$
 $I_{load} = \dfrac{R_2}{R_1 + R_2}\cdot\dfrac{V}{r}$
 :::answer
 The load current does not depend on the load: the circuit is a **current source** of $\dfrac{R_2V}{(R_1+R_2)r}$ (Norton form with $R_N = \infty$). It is also called a voltage-to-current converter.
+:::more **A water pump with a governor:** it opens the valve until exactly the wanted flow runs, whatever hose is attached.
+
+**Wrong turns**
+- Voltage follower or amplifier: the output **voltage** depends on the load here, the current not.
+- Load current through $R_1$, $R_2$: they are at the other input.
+
+**Numbers:** V = 10 V, $R_1 = R_2$, r = 1 kΩ: 5 mA. With a load of 1 kΩ: output 10 V; with 2 kΩ: 15 V: at a supply of 12 V the op-amp would stick at 12: the current source has a limit (compliance): a practical question.
+
+**How to recognise it:** ask what is held fixed: here the voltage on r. All that hangs in the feedback path gets the same current. If the load hung at the output to ground, a voltage source.
+
+**Where used:** 4 to 20 mA signals in power stations; LED drivers; the constant charging current of a capacitor for a straight saw-tooth.
+
+**$R_N = \infty$** is the sign of a current source, $R_{Th} = 0$ that of a voltage source.
 :::remember **Load in the feedback path: current source.**
 ```
 

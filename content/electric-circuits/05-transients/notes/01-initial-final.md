@@ -144,6 +144,20 @@ $v_C(\infty) = 0$, all currents $= 0$
 :::answer
 $\ans{v_C(0^+) = 9\text{ V}}$, $\ans{i_C(0^+) = -1.5\text{ A}}$ (it jumped from 0), and everything ends at 0.
 Sense check: the capacitor **voltage** stayed at 9 V across the switching instant; its **current** jumped from 0 to −1.5 A. That is exactly the rule.
+:::more **A tank with a pipe:** the water level cannot jump, but the flow out of the pipe starts at once when you open the tap.
+
+**Wrong turns**
+- $v_C(0^+) = 12$ V: the capacitor sits beside the 6 Ω, so it only has the divider's share.
+- $i_C(0^+) = 0$, "since nothing may jump": only the **voltage** of C (and the current of L) may not jump.
+- +1.5 A: sign: the capacitor now gives.
+
+**The rest of the story:** τ = 6 × 50 µ = 300 µs: $v_C = 9e^{-t/300\mu s}$; slope at the start: −9/300 µs = −30 000 V/s ✓.
+
+**Energy:** $\frac12\times50\mu\times81 = 2$ mJ, all burnt in the 6 Ω.
+
+**Was "by chance" really chance?** The 6 Ω keeps the voltage of the capacitor, so its current cannot jump either. Everything directly beside a capacitor keeps its voltage; everything in series with a coil keeps its current.
+
+**If the switch closes again later:** end 9 V, τ with 2 ∥ 6 = 1.5 Ω: 75 µs: quicker than the discharge.
 :::remember **C: voltage carries over. Its current may jump.**
 ```
 
@@ -177,6 +191,22 @@ $-12$ A/s
 :::answer
 $\ans{i_L(0^+) = 4\text{ A}}$, $\ans{v_L(0^+) = -24\text{ V}}$, $\ans{di_L/dt = -12\text{ A/s}}$ (the current starts to fall).
 Look at what happened: $v_L$ jumped from 0 to −24 V, **twice the supply voltage**. The current in the 6 Ω jumped from 0 to 4 A.
+:::more **A heavy flywheel suddenly braked:** it breaks whatever stands in its way.
+
+**Wrong turns**
+- +24 V: the current goes **up** through the 6 Ω: the bottom is +.
+- 12 V: "supply voltage".
+- $i_L(0^-) = \dfrac{12}{3 + 6}$: the coil is a wire and shorts the 6 Ω.
+
+**With 600 Ω instead of 6:** 2400 V! With nothing at all: thousands of volts: a spark at the switch. That is how a car's spark plug works, and why a coil must never be opened carelessly.
+
+**The cure:** a diode beside the coil: then only 0.7 V. The price: the current needs longer to die.
+
+**Energy:** $\frac12\times2\times16 = 16$ J: ends as heat in the 6 Ω.
+
+**Voltage across the switch:** 12 + 24 = 36 V: the switch must stand this: a frequent second question.
+
+**General:** peak = $I_0R$; the larger the resistor, the higher the kick, the faster the end.
 :::remember **L: current carries over. Its voltage may jump: the spark.**
 ```
 
@@ -203,6 +233,26 @@ $i(\infty) = 1/R$
 $1$ V and $0$ V
 :::answer
 $\ans{v_R(0^+) = 0}$. Three more facts: the current **cannot oscillate** (oscillation needs both L and C, topic 3); it does **not** fall back to zero (it settles at $1/R$); and the inductor ends up storing $\tfrac12L(1/R)^2$, which is not zero.
+:::more **A heavy door:** you push with full force, at first it does not move; later it goes evenly.
+
+**Wrong turns**
+- $v_R(0^+) = 1$: that would be a capacitor in the place of the coil.
+- $i(\infty) = 0$: coil taken as a gap at the end.
+
+**Both parts exchange roles:**
+
+| | at 0⁺ | at the end |
+|---|---|---|
+| L (empty) | gap | wire |
+| C (empty) | wire | gap |
+
+The whole first lesson in one small table.
+
+**Curves:** $v_R = 1 - e^{-t/\tau}$, $v_L = e^{-t/\tau}$: at every moment their sum is 1 ✓. Output over R: low-pass: smooth. Output over L: high-pass: only the edge passes: a differentiator.
+
+**If the step is a short pulse** (shorter than τ): the current never gets far: this is the principle of a chopper.
+
+**Statement questions** like this one are frequent: go through "start, end, swing, energy" and cross out.
 :::remember **L: first a gap, at last a wire.**
 ```
 
@@ -223,6 +273,19 @@ $v_C = 20\times\dfrac{10}{10 + 10}$
 $20\times0.5 = 10$ V
 :::answer
 $\ans{i(0^+) = 2\text{ A}}$, $\ans{v_C(\infty) = 10\text{ V}}$. Trap: 20 V forgets the parallel resistor; 0 V is the value at $0^+$, not at $\infty$. (Topic 2 finds how fast it gets there: the time constant is 100 µs.)
+:::more **An empty bucket with a hole:** first it swallows all water, later it is just as full as inflow and hole allow.
+
+**Wrong turns**
+- 20 V, 0 V as shown.
+- 1 A at the start: 20/20: the capacitor shorts the lower 10 Ω.
+
+**Source current at the end:** 1 A: so it falls from 2 to 1 A: also a good question: $i = 1 + e^{-t/\tau}$.
+
+**Drawing three pictures** (before, just after, long after) costs one minute and gives start and end of **every** quantity in the circuit; with τ all formulas follow. So do not begin with a differential equation.
+
+**With an initial voltage** of 4 V on C: at 0⁺ it is a battery of 4 V: source current (20 − 4)/10 = 1.6 A; lower resistor 0.4 A; into C 1.2 A.
+
+**For a coil in the same place:** at 0⁺ gap: 1 A from the source, $v_L$ = 10 V; at the end a wire: 2 A, all through the coil. Just turned round.
 :::remember **Empty C: first a wire, at last a gap.**
 ```
 
@@ -247,6 +310,20 @@ $28$ V
 $28 - 24 = 4$ V
 :::answer
 $\ans{v_L(0^+) = 4\text{ V}}$. Trap: "an inductor is a short in DC, so $v_L = 0$". That was true only **before** switching. At $0^+$ the inductor is a current source, and its voltage can be anything.
+:::more **A photo of two memories:** 8 A and 24 V are carried over; everything else is calculated new.
+
+**Wrong turns**
+- 12 A all through the coil at once.
+- A drop in the 1 Ω before switching: no current there, no drop.
+- Forgetting $R_2$: node 24 V: $v_L = 0$: just the drop of 4 V over 1 Ω makes the answer.
+
+**How does it go on?** End: 12 A through the coil, node 36 V, $v_C = 36$. Series: R = 4 Ω, L and C in one loop: second order.
+
+**First slopes:** $\dfrac{di_L}{dt} = \dfrac4L$, $\dfrac{dv_C}{dt} = \dfrac4C$: from the same picture: GATE's next step.
+
+**A check by power** at 0⁺: source 12 × 28 = 336 W; R₁: 192, R₂: 16, coil 8 × 4 = 32 (storing), capacitor 4 × 24 = 96 (storing): 336 ✓. Here even at 0⁺ the power balance must hold: a perfect test.
+
+**Order of work:** (1) $0^-$: only $i_L$ and $v_C$. (2) replace: L → current source, C → voltage source. (3) solve a plain dc circuit.
 :::remember **Before: i_L and v_C. After: everything else.**
 ```
 
@@ -274,6 +351,20 @@ $4t^3$
 $4t^3$
 :::answer
 $\ans{i(t) = 4t^3\text{ A}}$. Check by differentiating back: $L\,di/dt = 1\times12t^2$ ✓.
+:::more **Filling a bucket from a tap that you open more and more:** the level is the area under the flow curve.
+
+**Wrong turns**
+- $24t$: differentiated: that would be the **voltage** if the current were given.
+- $12t^3$.
+- L in the numerator: for L = 1 H one does not notice: with 2 H: $2t^3$.
+
+**Which way?** For L: v → i: integrate. i → v: differentiate. For C: i → v: integrate. v → i: differentiate. Coil and capacitor are twins with v and i exchanged.
+
+**Energy at t = 1 s:** $\frac12\times1\times4^2 = 8$ J; by $\int vi\,dt = \int48t^5dt = 8$ ✓.
+
+**With a start current** of 3 A: $4t^3 + 3$.
+
+**For pictures instead of formulas:** a rectangle of 5 V for 2 s on 1 H: 10 A; then 0 V: it **stays** 10 A (no resistance); then −5 V for 2 s: back to 0. In converters this "volt-second" area is the main tool: in steady state plus and minus areas are equal.
 :::remember **i = i₀ + area/L.**
 ```
 
@@ -304,6 +395,20 @@ $10$ V
 $20$ A/s
 :::answer
 $\ans{20\text{ A/s}}$. In symbols this is $V/L$: at the first instant R plays no part, because no current flows through it yet.
+:::more **The first second on the motorway:** air resistance only comes with speed. So at the start only the mass counts.
+
+**Wrong turns**
+- $\dfrac{10}{2}$: end value.
+- $\dfrac{V - IR}{L}$ with I = 5.
+- Using $\dfrac{di}{dt} = \dfrac{V}{L}$ later: at t = τ it is only 37% of it.
+
+**A picture to keep:** draw the starting slope as a straight line: it reaches the end value 5 A after exactly τ = 0.25 s: 20 × 0.25 = 5 ✓. So: slope = end value ÷ τ, in every first-order circuit.
+
+**With a start current of 2 A:** (10 − 4)/0.5 = 12 A/s: = (5 − 2)/0.25 ✓.
+
+**In protection:** the first rise of a fault current is V/L: that is why reactors are put in: they give the breaker time.
+
+**In choppers** the ripple is $\dfrac{V_L}{L}\times t$: the same formula.
 :::remember **Starting slope: V/L.**
 ```
 
@@ -320,6 +425,22 @@ $5\times10^{-3}$ A
 $500$ V/s
 :::answer
 $\ans{500\text{ V/s}}$, which is $V/(RC)$ in symbols.
+:::more **The same line, other names:** end value 5 V, τ = 10 ms: 5/0.01 = 500 V/s ✓.
+
+**Wrong turns**
+- C in µF not changed.
+- $\dfrac{V}{C}$.
+- 5 mA kept for all times: then it would be a straight ramp: only with a **current source**.
+
+**With a constant current** of 5 mA: 500 V/s for ever: 5 V after 10 ms: the saw-tooth generator.
+
+**Where does the slope matter?** dv/dt can fire a thyristor by mistake; a snubber of R and C keeps it low: $\dfrac{V}{RC}$ is just its formula.
+
+**Twin of the last example:** exchange L ↔ C, R ↔ 1/R, v ↔ i: 10/0.5 ↔ 5 mA/10 µF. If you know one of them, you know both.
+
+**With 2 V at the start:** (5 − 2)/0.01 = 300 V/s.
+
+**Second derivative:** $-\dfrac{500}{\tau} = -50\,000$ V/s²: next example's pattern.
 :::remember **Starting slope: V/RC.**
 ```
 
@@ -348,6 +469,20 @@ $-80$ A/s²
 $-20/0.25 = -80$ A/s² ✓
 :::answer
 $\ans{-80\text{ A/s}^2}$.
+:::more **A runner who starts fast and tires:** speed grows, but less and less.
+
+**Where does it come from?** Differentiate the loop equation once: $L\,i'' + R\,i' = 0$ (V is constant) ✓: no need to know the solution.
+
+**Wrong turns**
+- 0: "since i′ is a number at 0⁺": a number has no slope: one must differentiate **before** putting in t = 0.
+- +80.
+- $\dfrac{V}{L^2}$.
+
+**By the solution:** $i = 5(1 - e^{-4t})$: $i' = 20e^{-4t}$, $i'' = -80e^{-4t}$ ✓.
+
+**For series RLC:** $L\,i'' + R\,i' + \dfrac{i}{C} = 0$: at 0⁺ with i(0) = 0: the same −R/L·i′: the capacitor does not matter yet. With i(0) ≠ 0 it does.
+
+**Method for all such questions:** (1) picture at 0⁺; (2) write KVL or KCL as an equation in time; (3) differentiate it; (4) put in the values at 0⁺. It looks frightening in the exam but is four small steps.
 :::remember **i″ = −(R/L)·i′.**
 ```
 

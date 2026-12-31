@@ -65,6 +65,20 @@ $217$ A
 Line A: about 2 A, while its load current is a few hundred amperes. Ignoring it changes nothing.
 Line B: about 220 A, the same size as a real load current. Ignoring it would be a big mistake.
 The reason: line B has 10 times the length **and** 12 times the voltage, so about 120 times the charging current.
+:::more **A garden hose and a city main:** both must first be filled, but only for the second does the filling matter.
+
+**Wrong turns**
+- Line voltage in I_C: 3.1 A and 375 A.
+- "Low voltage, so more current": charging current **grows** with voltage.
+- Capacitance per phase and between lines mixed.
+
+**Borders to remember:** short up to 80 km (or below 66 kV), medium 80 to 250, long above 250 km.
+
+**A cable is another matter:** about 0.2 to 0.3 µF/km: 25 times more: a 33 kV cable of 30 km takes about 45 A: there even 30 km is not "short". A 400 kV cable of 40 km is full with its own charging current: that is why long sea cables are dc.
+
+**In numbers of power:** line B: √3 × 400 × 217 = 150 MVAr made by the line itself: needs shunt reactors at light load.
+
+**Quick rule:** 400 kV overhead: about 0.5 MVAr per km.
 :::remember **Short: below 80 km, C left out.**
 ```
 
@@ -153,6 +167,28 @@ $100\times(3.2 - 1.8) = 140$ V
 $140^2/(2\times6480) = 19600/12960 \approx 1.5$ V
 :::answer
 $V_S \approx 6480$ V. The exact answer is 6481.5 V: the sideways 140 V added only 1.5 V, just like the 5 m step in the walk.
+:::more **Walking 480 steps forward and 140 aside:** you end nearly as far as if you had only gone forward.
+
+**Wrong turns**
+- 6000 + 100 × 5 = 6500: |Z| added as a number.
+- X cos φ and R sin φ exchanged.
+- Line value with phase value: here all per phase: V_S(line) = 11.2 kV.
+
+**Regulation:** 480/6000 = 8%.
+
+**At other power factors**
+
+| pf | drop | regulation |
+|---|---|---|
+| 1 | 300 V | 5% |
+| 0.8 lag | 480 | 8% |
+| 0.8 lead | 0 | about 0.2% |
+
+Here R = 3, X = 4: with 0.8 leading: 2.4 − 2.4 = 0: the zero-regulation power factor: tan φ = R/X leading.
+
+**Loss:** 3 × 100² × 3 = 90 kW; delivered 1440 kW: 94.1%.
+
+**If P, Q are given:** ΔV = (RP + XQ)/V: the same formula in other clothes: chapter 7.
 :::remember **V_S ≈ V_R + I(R cos φ + X sin φ).**
 ```
 
@@ -231,6 +267,20 @@ $1/\sqrt{1.04}$
 $\cos\phi \approx 1/1.02 = 0.98$
 :::answer
 pf ≈ 0.98 lagging. Sense check: a feeder that is mostly resistance has the angle of its $Z$ close to 0°, so its worst load is one close to unity pf ✓.
+:::more **Pushing a cart just along its rails:** the push counts fully only in the direction of the rails.
+
+**Wrong turns**
+- tan φ = R/X = 5: that is for **zero** regulation (leading).
+- 0.2 as the pf.
+- 1: near, but not the maximum.
+
+**Proof in one line:** R cos φ + X sin φ = Z cos(θ − φ): greatest when φ = θ, the angle of the line ✓. The greatest drop is then I·|Z|.
+
+**For a transmission line** with X/R = 5: tan φ = 5: pf 0.196: any ordinary load is far away; there Q makes the drop.
+
+**What does it teach?** In low-voltage networks (much R) capacitors help the voltage little; there it is **active** power that moves the voltage: solar roofs at noon push it up. In high-voltage lines (much X) it is Q.
+
+**And minimum?** Zero at 90° − θ leading: the two special power factors belong together: learn them as a pair.
 :::remember **tan φ = X/R lagging.**
 ```
 
@@ -272,6 +322,20 @@ $(0.7333)^2 = 0.5378$
 $8.07\ \Omega$
 :::answer
 About 8 Ω. Sense check: $I = 150\text{ M}/(1.732\times110\text{ k}) = 787$ A, and $3\times787^2\times8.07 \approx 15$ MW ✓.
+:::more **From the lost flour one finds the size of the hole in the sack.**
+
+**Wrong turns**
+- 15/787²: factor 3 forgotten: 24 Ω.
+- 3 also in the formula with V_L: it has cancelled: S = √3VI.
+- Phase voltage in it.
+
+**Loss in per cent:** 10%: much for a line: 110 kV is too low for 150 MVA: at 220 kV the loss falls to a quarter: 3.75 MW.
+
+**In per unit:** base 150 MVA, 110 kV: Z_base = 80.7 Ω; loss 0.1 pu at I = 1 pu: R = 0.1 pu = 8.07 Ω ✓: the shortest way of all: R in pu = loss in pu at full current.
+
+**pf does not appear:** S was given, not P. If "150 MW at 0.8": S = 187.5: R would come out smaller.
+
+**How long is this line?** At 0.08 Ω/km: 100 km.
 :::remember **R = Loss·V²/S², in kV and MVA.**
 ```
 
@@ -291,6 +355,20 @@ $30 + 1.2 = 31.2$ MW
 $30/31.2 = 0.9615$
 :::answer
 96.2 %. Hand trick: $1.2/31.2 \approx 0.04$, so about 4 % is lost and 96 % arrives.
+:::more **Milk spilled on the way from the dairy to the town.**
+
+**Wrong turns**
+- 1.2/30 = 4% as loss, 96.0 as efficiency: near; divide by what was sent.
+- One phase only: 0.4 MW: 98.7%.
+- R of the whole line for go and return: in three-phase no return.
+
+**Where does the voltage enter?** 30 MW at 200 A: √3V·pf = 150 kV: about 96 kV at 0.9: it was not needed.
+
+**At half the load:** loss a quarter: 0.3/15.3: 98%: a line is best at **small** load, as it has (nearly) no constant loss: different from a transformer.
+
+**Economy:** 1.2 MW × 8760 h × 3 rupees = 3.2 crore a year at full load: so conductor size is chosen by Kelvin's law: cost of wire = cost of losses.
+
+**With corona and leakage:** a small constant part is added.
 :::remember **Loss = 3I²R.**
 ```
 

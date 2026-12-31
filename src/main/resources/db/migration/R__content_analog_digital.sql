@@ -1923,6 +1923,20 @@ $S = 1$
 :::step It is two or more.
 $C_{out} = 1$
 :::answer $\ans{C_{out}S = 11}$, which is 3 in binary. Correct: $1 + 1 + 1 = 3$.
+:::more **Count coins:** three coins of 1: write 1, carry 1 (= 2).
+
+**Wrong turns**
+- S = 0: "1 + 1 = 0" and the third 1 forgotten.
+- C = 0 since A⊕B = 0: the first half adder already gives a carry.
+- Reading S first: 11 looks the same; with 1, 0 the order matters: C is the left digit.
+
+**All cases in one line:** number of ones 0, 1, 2, 3 → CS = 00, 01, 10, 11: so a full adder is a **counter of ones**: three inputs of equal rights: they can be exchanged freely.
+
+**Use:** seven bits'' ones counted by four full adders: 3 + 3 + 1: a "3 to 2 compressor": the heart of fast multipliers.
+
+**From half adders:** two half adders + one OR ✓: also XOR would do instead of the OR, as both carries never come together: asked in GATE.
+
+**Number of NAND gates:** full adder 9, half adder 5.
 :::remember **S = odd. C = at least two. Together $C_{out}S$ is just the count of ones.**
 ```
 
@@ -1936,6 +1950,19 @@ $S = \Sigma(1, 2, 4, 7)$
 :::step Two or more ones: 011, 101, 110, 111.
 $C_{out} = \Sigma(3, 5, 6, 7)$
 :::answer $\ans{S = \Sigma(1,2,4,7),\quad C_{out} = \Sigma(3,5,6,7)}$
+:::more **Two lists that together show 1 to 7,** with only 7 in both.
+
+**Wrong turns**
+- S = Σ(1, 2, 4): 7 forgotten.
+- C with 3 = 011 ✓, 5 = 101 ✓, 6 = 110 ✓: do not mix with 4 = 100.
+
+**In simplest form:** C = AB + BC + CA; S cannot be simplified: a chessboard in the K-map: XOR never joins.
+
+**Self-dual:** invert all inputs: both outputs invert: S: 1, 2, 4, 7 ↔ 6, 5, 3, 0 ✓. A nice test, and useful: an adder made for active-high signals works for active-low too.
+
+**With a decoder:** OR of the outputs 1, 2, 4, 7 and OR of 3, 5, 6, 7: a full adder with one 3-to-8 decoder and two ORs.
+
+**Subtractor:** difference: the **same** list as S; borrow (A − B − C): Σ(1, 2, 3, 7): compare: only the carry differs: it is Ā instead of A: majority of Ā, B, C.
 :::remember **These two lists come again and again: with decoders, with multiplexers, with K-maps.**
 ```
 
@@ -1967,6 +1994,22 @@ $36 + 15 = 51$ ns
 :::step One addition every 51 ns.
 $1/(51\times10^{-9}) = 19.6\times10^6$
 :::answer $\ans{\approx 19.6\times10^6\ \text{additions per second}}$
+:::more **A bucket chain:** the last one can pour only when the bucket has come through all hands.
+
+**Wrong turns**
+- 4 × 15 = 60: sums do not wait for each other.
+- 4 × 12 = 48: last sum forgotten.
+- 1/51 ns = 19.6 k: units.
+
+**Critical path:** draw it in red from A₀ to S₃.
+
+**For 32 bits:** 31 × 12 + 15 = 387 ns: 2.6 million per second: too slow: therefore **carry look-ahead**: carries from generate G = AB and propagate P = A⊕B: C₁ = G₀ + P₀C₀, C₂ = G₁ + P₁G₀ + P₁P₀C₀: two gate levels for every carry, at the cost of wide gates.
+
+**The first stage** without carry-in can be a half adder: then a different time is given.
+
+**Worst input:** 1111 + 0001: the carry runs through all; 0101 + 1010: none runs: the delay depends on the numbers, but the clock must wait for the worst.
+
+**Pipelining:** a result every 15 ns, though each one still takes 51.
 :::remember **$(n-1)$ carries, then the larger of $t_s$ and $t_c$.**
 ```
 
@@ -2021,6 +2064,20 @@ $0110 + 0110 + 1 = 1101$, no carry out
 :::step Read it as 2''s complement.
 $1101 = -8 + 5 = -3$
 :::answer $\ans{1101 = -3}$
+:::more **Owing three rupees:** the account shows −3, written in the special way of 2''s complement.
+
+**Wrong turns**
+- 1101 = 13: read as unsigned.
+- +1 forgotten: 1100 = −4 (that is 1''s complement of 3).
+- A inverted instead of B.
+
+**How does M do it?** XOR gates at B: M = 1 inverts, M = 0 lets pass; and M goes to the first carry-in: +1 ✓: one wire, two jobs.
+
+**Overflow?** 6 − 9 with signed 4-bit numbers: B = 1001 is not +9 but −7! Then 6 − (−7) = 13: does not fit: 1101 = −3: overflow: V = C₄⊕C₃ = 0⊕1 = 1 ✓. So the same bits: unsigned: −3 correct with borrow; signed: overflow. A deep point which GATE likes.
+
+**To see the size** when there is no carry out: take the 2''s complement again: 0011 = 3.
+
+**Comparison by subtraction:** carry 1: A ≥ B; all sum bits 0: A = B: each processor compares so.
 :::remember **In subtraction, carry out = 1 means "no borrow" ($A \ge B$). Carry out = 0 means $A < B$.**
 ```
 
@@ -2263,6 +2320,19 @@ $F = 0, 1, 1, 0$, so $I_0 = 0$, $I_1 = 1$, $I_2 = 1$, $I_3 = 0$
 :::step Write them in the order that is asked, $I_3$ first.
 $0110$
 :::answer $\ans{I_3I_2I_1I_0 = 0110}$
+:::more **A ticket machine with four slips prepared:** the address says which one comes out.
+
+**Wrong turns**
+- 0110 here is the same forwards and backwards: with other functions the order decides.
+- Select lines exchanged: rows 1 and 2 change places: here no harm, as XOR is symmetrical.
+
+**Any function of two variables** needs only four constants: 16 functions, 16 settings: written with I₃ first: AND 1000, OR 1110, NAND 0111, NOR 0001: always say which end comes first.
+
+**The same with a 2:1 MUX:** select A: I₀ = B, I₁ = B̄: one inverter more, one MUX smaller.
+
+**An FPGA** consists of such tables: a "look-up table" with 4 or 6 select inputs: the program writes the constants. So this example is modern hardware in small.
+
+**Formula:** F = S̄₁S̄₀I₀ + S̄₁S₀I₁ + S₁S̄₀I₂ + S₁S₀I₃.
 :::remember **$I_k$ = value of F in row k. Watch the order of writing.**
 ```
 
@@ -2276,6 +2346,21 @@ $P = 1$, $Q = 1$
 :::step $X = 1$: $F = \bar Y$.
 $Y = 0$ gives $R = 1$; $Y = 1$ gives $S = 0$
 :::answer $\ans{PQRS = 1110}$. The function is NAND.
+:::more **"Not both":** only when X and Y are both 1 the answer is no.
+
+**Wrong turns**
+- XȲ + X̄ thought to be only XȲ''s rows: 10.
+- PQRS read from the bottom: 0111.
+
+**Simplify first:** X̄ + XȲ = X̄ + Ȳ = NAND(X, Y) ✓: rule A + ĀB = A + B: then the table is clear at once: 1, 1, 1, 0.
+
+**Check with one row:** X = 1, Y = 1: X̄ = 0, XȲ = 0: 0 ✓.
+
+**If the select lines were exchanged** (S₁ = Y): rows 01 and 10 change: both 1: the same: NAND is symmetrical. With F = XȲ it would not be.
+
+**Backwards:** a MUX with P, Q, R, S = 1, 0, 0, 1: XNOR; 0, 0, 0, 1: AND; 1, 0, 0, 0: NOR.
+
+**Why does GATE ask it?** One mark for reading the row order: the danger lies in haste, not in knowledge.
 :::remember **P is row 00, S is row 11.**
 ```
 
@@ -2304,6 +2389,19 @@ $I_0 = I_3 = C_{in}$
 :::step $PQ = 01$ or $10$: $P\oplus Q = 1$, and $1\oplus C_{in} = \bar C_{in}$.
 $I_1 = I_2 = \bar C_{in}$
 :::answer $\ans{I_0 = C_{in},\ I_1 = \bar C_{in},\ I_2 = \bar C_{in},\ I_3 = C_{in}}$
+:::more **Fix two of the three switches:** the third then rules alone, straight or crossed.
+
+**Wrong turns**
+- I₃ = C̄: "1 and 1 make 1".
+- Constants 0 and 1: these come only if C has no influence.
+
+**The carry with the same MUX:** PQ = 00: 0; 01: C; 10: C; 11: 1. So two 4:1 MUX and one inverter make a full adder: a classical question.
+
+**General idea:** n + 1 variables with n select lines: the last variable goes to the data inputs: each is 0, 1, C or C̄: no more possibilities. So a 4:1 MUX (and one inverter) can do **every** function of three variables; an 8:1 of four.
+
+**Which variables on the select lines?** Free to choose: a clever choice saves the inverter or gates.
+
+**From minterms:** Σ(1, 2, 4, 7): pairs (0,1): only odd: C; (2,3): only even: C̄; (4,5): C̄; (6,7): C ✓: the quick way: next examples use it.
 :::remember **Fix the select variables, and simplify what is left.**
 ```
 
@@ -2319,6 +2417,29 @@ $001 = 1$
 :::step $I_2$: $BC = 10$, always 1.
 $010 = 2$ and $110 = 6$
 :::answer $\ans{F = \Sigma(1, 2, 4, 6)}$
+:::more **A lock with a turned label:** the digits stand in another order than on the door.
+
+**Wrong turns**
+- A, B on the select lines by habit: a wrong list, but it stands in the options.
+- I₁ = Ā: row 001 ✓ not 101.
+- MSB forgotten.
+
+**Table with A outside**
+
+| BC | input | A = 0 | A = 1 |
+|---|---|---|---|
+| 00 | A | 0 | 4 ✓ |
+| 01 | Ā | 1 ✓ | 5 |
+| 10 | 1 | 2 ✓ | 6 ✓ |
+| 11 | 0 | 3 | 7 |
+
+Tick and read off ✓.
+
+**As algebra:** F = A·B̄C̄ + Ā·B̄C + BC̄. Simplify: AB̄C̄ + BC̄ = C̄(A + B): F = AC̄ + BC̄ + ĀB̄C.
+
+**Number pattern:** column distance 4, as A has the weight 4. If B were the free variable, the distance would be 2; for C: 1: neighbours.
+
+**Test:** A = 1, B = 1, C = 0: I₂ = 1 ✓ minterm 6.
 :::remember **The select lines here are B and C, not A and B. Always look which variables sit there.**
 ```
 
@@ -2334,6 +2455,19 @@ $I_6 = D$
 :::step Row 15 is the $D = 1$ row of $I_7$.
 $I_7 = \bar D$
 :::answer $\ans{I_0\ldots I_7 = \bar D, 1, \bar D, 1, 1, 1, D, \bar D}$
+:::more **Sixteen seats in eight double benches:** look only at the benches with an empty seat.
+
+**Wrong turns**
+- Π read as Σ: everything inverted: D, 0, D, 0, 0, 0, D̄, D.
+- I₆: row 12 = 1100: D = 0 is zero: so F = D ✓; easily exchanged with I₇.
+
+**Quick table:** bench k: rows 2k, 2k + 1: values (even, odd): (1,1) → 1; (0,0) → 0; (0,1) → D; (1,0) → D̄.
+
+**Check I₇:** row 14: 1, row 15: 0: D̄ ✓.
+
+**With a 16:1 MUX** no thinking is needed: just the 16 values. With a 4:1 MUX (AB on select) the data inputs are functions of C and D: AB = 00: zero only at 01: C + D̄; 01: the same: C + D̄; 10: 1; 11: zeros at 00 and 11: C⊕D: so a 4:1 MUX with a few gates does it as well.
+
+**From Π to Σ:** the other twelve numbers: Σ(0, 2, 3, 4, 6, 7, 8, 9, 10, 11, 13, 14).
 :::remember **Rows $2k$ and $2k + 1$ belong to $I_k$. With Π you are given the zeros.**
 ```
 
@@ -2385,6 +2519,27 @@ factor $(A + C)$
 :::step Join 000 with 100: $B = 0$, $C = 0$ stay.
 factor $(B + C)$
 :::answer $\ans{F = (A + C)(B + C)}$, the same as $AB + C$
+:::more **A row of lamps that are all on; the chosen one goes out.** AND asks "are all three still on?"
+
+**Wrong turns**
+- Σ(0, 2, 4): treated as active high with OR.
+- F = (A + C̄)(B + C̄): in a sum a variable appears plain if it is **0** in the zero row.
+- Other outputs (1, 3, 5, 6, 7) forgotten: there all three lines are 1: F = 1 ✓.
+
+**Four combinations**
+
+| outputs | gate | the listed rows are |
+|---|---|---|
+| active high | OR | ones |
+| active high | NOR | zeros |
+| active low | NAND | ones |
+| active low | AND | zeros |
+
+**Check AB + C:** row 6 (110): 1 ✓; row 4 (100): 0 ✓; row 1: 1 ✓.
+
+**Address decoding** in the 8085 uses such chips (74138): the selected output goes low and switches on one memory chip: chapter on memory: the same reading "which address makes this line 0?".
+
+**Enable not active:** all outputs 1: F = 1 always.
 :::remember **Active low + NAND: ones. Active low + AND: zeros.**
 ```
 
@@ -2660,6 +2815,23 @@ $4\times4 = 16$
 :::step Take away the equal ones and halve.
 $(16 - 4)/2 = 6$
 :::answer $\ans{6}$
+:::more **A chess table 4 × 4:** on the diagonal draws, above A wins, below B.
+
+**Wrong turns**
+- 8: half of 16: draws forgotten.
+- 10: A ≥ B.
+
+**Counting directly:** A = 1: 1 case; 2: 2; 3: 3: sum 6 ✓: 1 + 2 + 3 as a triangle number: n(n − 1)/2 with n = 4.
+
+**The logic:** A > B: A₁B̄₁ + (A₁ ⊙ B₁)A₀B̄₀: first the higher digit decides; only in a draw the next. In minimised form: A₁B̄₁ + A₀B̄₁B̄₀ + A₁A₀B̄₀.
+
+**In minterms** (A₁A₀B₁B₀): 0100 = 4, 1000 = 8, 1001 = 9, 1100 = 12, 1101 = 13, 1110 = 14: six ✓: as K-map question.
+
+**Three outputs are too many:** L = NOR(G, E): two are enough.
+
+**Signed numbers:** the sign bit is judged the other way round: exchange A₁ and B₁: a trap for good students.
+
+**Probability** for random 2-bit numbers: 6/16.
 :::remember **$n$ bits: $\dfrac{4^n - 2^n}{2}$.** For 3 bits: $(64 - 8)/2 = 28$.
 ```
 
@@ -2673,6 +2845,21 @@ all four XNOR outputs are 1
 :::step So all four pairs are equal.
 $A = B$, for example $1010$ and $1010$
 :::answer $\ans{Y = 0 \text{ only when } A = B}$
+:::more **Four pairs of twins must all match:** one wrong pair rings the bell.
+
+**Wrong turns**
+- Y = 1 for equality: NAND inverts.
+- "A and B complementary": that would be XOR gates.
+
+**The other way round:** Y = 1: "different in at least one digit". With XOR gates + OR: the same Y ✓ (De Morgan): both circuits stand in books.
+
+**How many of the 256 inputs give Y = 0?** 16.
+
+**Used for:** a key lock, address comparison in a cache memory ("tag hit"), an interlock which checks that the wanted and the actual switch positions agree.
+
+**Only one gate type?** XNOR = 5 NAND or 4 NOR: 4 × 4 NOR.
+
+**With "greater" too:** the 74LS85: 4-bit comparator with cascade inputs: for 8 bits two in a row: the lower chip''s answer counts only if the higher four are equal: the same idea as in example 1.
 :::remember **XNOR gates into an AND: equality test.**
 ```
 
@@ -2720,6 +2907,22 @@ $P = 0$
 :::step Ones received: 1001010 has 3, plus $P = 0$.
 3 is odd, so XOR gives 1
 :::answer $\ans{P = 0;\ \text{the checker gives 1: error}}$
+:::more **An even number of people for the dance:** if one is missing, someone stands alone.
+
+**Wrong turns**
+- P = 1 "since even parity means put a 1".
+- Odd parity: P = 1 here.
+- Error position asked: one parity bit cannot tell it.
+
+**What if two bits flip?** 1011010 → 0111010: still four ones: "all fine": undetected. So: parity finds all odd numbers of errors, no even ones.
+
+**To repair:** Hamming code: several parity bits, each over other places: their pattern **is** the number of the wrong place: 4 data + 3 parity bits.
+
+**Circuit:** 7 bits: 6 XOR gates in a tree (delay 3 levels) or a chain (6 levels). Checker: one more.
+
+**Order does not matter** for XOR: a tree is just as right as a chain.
+
+**In daily life:** last digit of the ISBN, of a bank card, of Aadhaar: check digits: the same thought, stronger methods.
 :::remember **XOR of everything = 1 means an odd number of ones.**
 ```
 
@@ -2745,6 +2948,20 @@ $1, 1, 1, 0$
 :::step Back: $1;\ 1\oplus1;\ 0\oplus1;\ 1\oplus0$.
 $1, 0, 1, 1$
 :::answer $\ans{1011 \to 1110 \to 1011}$
+:::more **A staircase where each step changes only one shoe:** no moment in which two things have to change at once.
+
+**Wrong turns**
+- Going back with the Gray bits themselves instead of the new binary bits: 1, 0, 0, 1: the classical mistake.
+- Starting from the right.
+- MSB changed: it always stays.
+
+**Why does going back need the chain?** Bₖ = Gₖ ⊕ Gₖ₊₁ and so on up to the top: every bit is the parity of all Gray bits to its left: 1; 1⊕1 = 0; 1⊕1⊕1 = 1; 1⊕1⊕1⊕0 = 1 ✓.
+
+**Neighbours:** 7 → 8: binary 0111 → 1000: four bits change; Gray 0100 → 1100: one ✓.
+
+**Use:** shaft-angle discs: at the border between two sectors a binary disc could show any nonsense, a Gray disc is at most one step wrong. Also the headings of K-maps: 00, 01, 11, 10: now you know why neighbours can be joined.
+
+**Gates:** n − 1 XOR in both directions.
 :::remember **Going back, each bit needs the one before it, so the delay ripples. Going to Gray, all bits are ready at once.**
 ```
 

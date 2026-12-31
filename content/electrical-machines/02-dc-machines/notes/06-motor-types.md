@@ -60,6 +60,20 @@ $1200 \times 0.95 = 1140$ rpm
 $1200 - 1140 = 60$
 $60 \div 1140 = 0.0526$
 :::answer $\ans{N_{FL} = 1140\ \text{rpm; regulation} \approx 5.3\ \%}$. A typical shunt motor: only a 5 % drop in speed from no load to full load.
+:::more **A calm worker:** give him more, he hardly slows down.
+
+**Wrong turns**
+- Regulation /N₀: 5%: the definition divides by full-load speed.
+- Line current instead of armature current: subtract I_sh first.
+- N ∝ V.
+
+**With armature reaction** (flux −2%): N = 1140/0.98 = 1163 rpm: the drop becomes smaller: sometimes the speed even rises with load: this leads to instability: a small series winding ("stabilising") cures it.
+
+**The field opens by accident:** flux → remanence: the motor runs away at light load, or draws a giant current at full load: therefore no fuse in the field circuit and a "no-field release" in the starter.
+
+**Where used?** Lathes, fans, pumps, conveyor belts: constant speed.
+
+**Overload:** 60 A: E_b = 216: 1080 rpm: torque double, speed only −5% more. So power nearly doubles: the shunt motor "does not notice" an overload; a series motor would slow down and protect itself.
 :::remember **Shunt: nearly constant speed.**
 ```
 
@@ -111,6 +125,22 @@ $2^2 = 4$
 :::step New torque.
 $4 \times 50 = 200$ N·m
 :::answer $\ans{T_2 = 200\ \text{N·m}}$. (A shunt motor would give only 100 N·m for the same rise in current.)
+:::more **Current pushes twice:** once as current, once as magnet.
+
+**Wrong turns**
+- 100 N·m.
+- Squared although saturated: from there T ∝ I: beyond the knee 40 A might give only 130.
+- Speed left the same: it falls.
+
+**Speed at the same time** (R neglected): half. So power T·ω: 4 × ½ = 2: only doubled ✓ as the input current doubled: a series motor asks little of the supply for much torque: that is why trains used it for 100 years.
+
+**Start:** with 2 × rated current: 4 × torque; the shunt motor only 2 ×.
+
+**Works on ac too:** field and current reverse together: torque stays forward: universal motor in mixers and drills.
+
+**Trap:** "torque at 40 A is 4 times, so also efficiency"? No: heat I²R is 4 times as well.
+
+**For mixed statement:** T ∝ φI is always right; φ ∝ I only before saturation: write this line first.
 :::remember **T ∝ I² until the iron is full.** Good for trains and hoists.
 ```
 
@@ -133,6 +163,20 @@ $220 \div 210 = 1.0476$
 $800 \times 1.0476 = 838.1$
 $838.1 \times 2 = 1676$ rpm
 :::answer $\ans{N_2 \approx 1676\ \text{rpm}}$. Half the current, more than double the speed.
+:::more **Take the load from a sledge dog:** he runs off.
+
+**Wrong turns**
+- 838: flux forgotten.
+- 1600: drop forgotten: near.
+- 419: flux ratio upside down.
+
+**Torque now:** a quarter. Power: 220 × 20 = 4.4 kW against 210 × 40 = 8.4.
+
+**At 5 A:** E_b = 227.5: 800 × 1.083 × 8 = 6933 rpm: the rotor would burst: therefore never with a belt (it could slip off), always geared or directly coupled.
+
+**Speed control of series motors:** field diverter (faster), armature resistance (slower), series-parallel connection of two motors: at trams: in series each gets half the voltage: half speed (R neglected) at the same current; torque for the same **total** current: series 4 times the parallel: a classical question.
+
+**If the load torque changes instead of the current being given:** first I from T ∝ I²: torque a quarter → current half ✓ this is the same example backwards.
 :::remember **Series: N ∝ E_b/I.** Never without load.
 ```
 
@@ -148,6 +192,22 @@ $1.5^2 = 2.25$
 :::step New torque.
 $60 \times 2.25 = 135$ N·m
 :::answer $\ans{T_2 = 135\ \text{N·m}}$. The current rose by 1.5 times (current goes as $1/N$), and torque goes as current squared ✓.
+:::more **A man pulling a rope:** heavy bucket: slowly; light bucket: quickly.
+
+**Wrong turns**
+- T·N constant: that would be constant power: 90.
+- 60 × (600/900)².
+- Used for shunt motors.
+
+**Why?** R neglected: E_b = V constant: N ∝ 1/φ ∝ 1/I; T ∝ I² ✓.
+
+**Power:** 60 × 900 against 135 × 600: 1.5 times: input current 1.5 times ✓.
+
+**With another voltage:** N ∝ V/I: at half the voltage and the same torque: half the speed.
+
+**With resistance** (say drop 10% at the first point): E_b falls from 0.9 to 0.85 V: N = 900 × (0.85/0.9)/1.5 = 567 rpm: so 600 is the ideal.
+
+**Load line:** for hoists T is constant by the weight: then N is fixed; for a fan T ∝ N²: T·N² = const with T = cN²: N⁴: a series motor with a fan is very steady. Combining motor law and load law is the way in all such questions.
 :::remember **Series, R neglected: T·N² constant.**
 ```
 

@@ -4445,6 +4445,22 @@ $s^2$ → two poles at $s = 0$
 :::step The zero at $-2$ is in the numerator
 it does not count for order or type
 :::answer $\ans{\text{order } 4,\ \text{type } 2}$. Sense check: the picture above shows four crosses, two of them at the origin ✓.
+:::more **Two questions, two answers:** "How many memories has the system?" → order. "How many pure integrators?" → type.
+
+**Wrong turns**
+- Order 3: s² counted once.
+- Type 1 since "one factor s²".
+- Order 5: zero added.
+
+**What does each tell you?** Order: how many e-functions in the answer, how complicated. Type: which inputs are followed without error: type 2: step and ramp without, parabola with a constant error.
+
+**The parabola error here:** $K_a = \lim s^2G = \dfrac{10\times2}{5\times10} = 0.4$; error 1/0.4 = 2.5. This is the usual next question.
+
+**If a zero at the origin cancels:** $\dfrac{s(s + 2)}{s^2(s + 5)}$: type 1: cancel first.
+
+**In real things:** motor with position output: type 1 (speed is integrated to angle); water tank level: type 1; a satellite turned by gas jets: type 2; an oven: type 0.
+
+**Is this system stable when closed?** Not asked, but the error question makes sense only then: Routh.
 :::remember **Zeros do not count.**
 ```
 
@@ -4459,6 +4475,21 @@ $T(s) = \dfrac{4}{s(s+2) + 4} = \dfrac{4}{s^2 + 2s + 4}$
 :::step Put $s = 0$ in the denominator of $T$
 $0 + 0 + 4 = 4 \ne 0$, so no closed-loop pole at the origin
 :::answer $\ans{\text{type } 1}$, although $T(s)$ has no pole at $s = 0$. That is exactly why type is read from $G(s)H(s)$, never from $T(s)$.
+:::more **The integrator hides in the loop:** closed, it becomes part of a swing, but it still does its work.
+
+**Wrong turns**
+- "T has no s below, so type 0": the classic trap.
+- Type 2 since the order is 2.
+
+**How to see the type in T, if only T is given** (unity feedback): $G = \dfrac{T}{1 - T} = \dfrac{4}{s^2 + 2s}$ ✓. Or quickly: last coefficients of numerator and denominator equal → type at least 1; last **two** equal → type at least 2. Here: 4 = 4 ✓, but 0 ≠ 2: type 1.
+
+**With H ≠ 1:** type from GH for the loop''s own error; for the true error use the equivalent unity system.
+
+**Final value:** T(0) = 1: step followed exactly ✓ type 1.
+
+**Closed loop:** ω_n = 2, ζ = 0.5: 16% overshoot.
+
+**Exam wording:** "type and order of the system": type from open loop, order from both (the same number of poles).
 :::remember **Read the type from GH.**
 ```
 
@@ -4477,6 +4508,20 @@ $0 + 0 + 5x = 12$
 :::step Divide by 5
 $x = 12/5 = 2.4$
 :::answer $\ans{x(\infty) = 2.4}$. Check that a steady state exists: the roots of $s^2 + 6s + 5 = 0$ are $-1$ and $-5$, both in the left half, so the transient does die ✓.
+:::more **A spring with a constant weight:** in the end it stands still at weight ÷ stiffness.
+
+**Wrong turns**
+- 12: divided by 1.
+- $\dfrac{12}{1 + 6 + 5} = 1$: s = 1 put in by mistake.
+- Solving the whole equation for two minutes: the end value needs none of it.
+
+**By Laplace:** $X = \dfrac{12\cdot2}{s(s + 2)(s + 1)(s + 5)}$: sX at 0: 24/10 = 2.4 ✓.
+
+**When is this shortcut forbidden?** If a root lies on the right or on the axis: $\ddot x - 6\dot x + 5x = 12$: the formula still says 2.4, but x runs away. And with a sine on the right there is no end value at all. So always first the roots.
+
+**With $\ddot x + 6\dot x = 12$:** no x term: then $\dot x = 2$: x grows for ever: a ramp.
+
+**In practice:** "steady state" of any circuit: L → wire, C → gap: is just this rule: derivatives = 0.
 :::remember **5x = 12.** But check that it settles.
 ```
 
@@ -4512,6 +4557,20 @@ $\dfrac{2(-2-1)}{(-2)(-2+1)} = \dfrac{-6}{2} = -3$
 :::step Each term $\dfrac{k}{s+a}$ becomes $k\,e^{-at}$
 $c(t) = -1 + 4e^{-t} - 3e^{-2t}$
 :::answer $\ans{c(t) = -3e^{-2t} + 4e^{-t} - 1}$. Checks: $c(0) = -3 + 4 - 1 = 0$ ✓ (starts at rest); $c(\infty) = -1$ and $T(0) = \dfrac{2(-1)}{2\times1} = -1$ ✓.
+:::more **Like a car that first rolls the wrong way:** look at the slope at the start: $c''(0) = -4 + 6 = +2$: up; but the end is −1: it starts in the **wrong** direction: this is what a zero in the right half does.
+
+**Wrong turns**
+- 1/s forgotten: this would be the impulse response.
+- Sign in $k_3$: (−2)(−1) = 2.
+- "RHP zero, so unstable": only poles decide.
+
+**The highest point on the wrong side:** $-4e^{-t} + 6e^{-2t} = 0$: $e^{-t} = \frac23$: t = 0.405: c = −1 + 2.667 − 1.333 = 0.333: first a third upwards, then down to −1.
+
+**Initial slope by theorem:** $\lim s\cdot sC = \lim\dfrac{2s(s - 1)}{(s + 1)(s + 2)} = 2$ ✓.
+
+**Where in real life?** Water level in a boiler drum when more steam is drawn (first rises, "swell"); a hydro turbine: gate opened: power first falls; the boost converter. Such systems must be controlled slowly.
+
+**Name:** non-minimum phase.
 :::remember **Cover up, put in the pole. Check at t = 0 and ∞.**
 ```
 
@@ -4904,6 +4963,32 @@ $\dfrac{1/\tau}{-1/\tau} = -1$
 :::step So $C(s) = \dfrac1s - \dfrac{1}{s + 1/\tau}$; inverse transform term by term
 $c(t) = 1 - e^{-t/\tau}$
 :::answer $\ans{c(t) = 1 - e^{-t/\tau}}$; with gain $K$: $c(t) = K(1 - e^{-t/\tau})$. Checks: $c(0) = 1 - 1 = 0$ ✓; $c(\infty) = 1 = T(0)$ ✓.
+:::more **Chasing a goal with a speed that is always the remaining distance ÷ τ:** you never quite arrive.
+
+**Wrong turns**
+- $e^{-t\tau}$.
+- $1 + e^{-t/\tau}$: $k_2$ is −1.
+- $\dfrac{1}{\tau}$ forgotten: check c(∞).
+
+**From the same line everything else:**
+
+| t | c |
+|---|---|
+| τ | 0.632 |
+| 2τ | 0.865 |
+| 3τ | 0.950 |
+| 4τ | 0.982 |
+| 5τ | 0.993 |
+
+**Start slope:** 1/τ: with this speed kept, the goal would be reached at τ.
+
+**Never an overshoot, never a swing:** a single pole on the real axis cannot do it. So if a measured curve has an overshoot, the system is not first order.
+
+**Examples:** RC, RL, thermometer, motor speed, tank with outlet.
+
+**With a dead time:** the curve only begins later: $e^{-sL}$: common in process control.
+
+**From a measured curve:** draw log(1 − c) against t: a straight line with slope −1/τ: the best way of fitting.
 :::remember **1 − e^(−t/τ): 63 % after one τ.**
 ```
 
@@ -4978,6 +5063,22 @@ $t = 4\tau$
 :::step Multiply
 $4\times1 = 4$ s
 :::answer $\ans{4\ \text{s}}$. The 2 in the numerator only makes the final value 2; it does not change the timing.
+:::more **Twice as high a mountain with twice as fast a climber:** the same time.
+
+**Wrong turns**
+- 8 s: 2 × 4.
+- 3 s: that is the 5% band.
+- 2 s, or 0.98 × 2.
+
+**Exactly:** $e^{-t} = 0.02$: t = 3.91: "4τ" is rounded.
+
+**Always bring it to the form** $\dfrac{K}{\tau s + 1}$: $\dfrac{2}{s + 1}$: K = 2, τ = 1. For $\dfrac{2}{s + 4}$: K = 0.5, τ = 0.25: 1 s.
+
+**A trap in words:** "98% of the final value" is not "0.98": it is 1.96 here.
+
+**With a zero** $\dfrac{2(0.5s + 1)}{s + 1}$: the output jumps to 1 at once and then goes on to 2: gap 1 instead of 2: to 0.04: ln 25 = 3.2 s: a zero makes it quicker.
+
+**5%: 3τ, 2%: 4τ, 1%: 4.6τ:** three numbers for life.
 :::remember **2 % band: 4τ.**
 ```
 
@@ -4992,6 +5093,20 @@ $2.2\times0.01 = 0.022$ s
 :::step Settling time $4\tau$
 $4\times0.01 = 0.04$ s
 :::answer $\ans{t_r = 0.022\ \text{s},\ t_s = 0.04\ \text{s},\ \tau = 0.01\ \text{s}}$. Sense check: $t_s/t_r = 4/2.2 \approx 1.8$, true for every first-order system ✓.
+:::more **One number rules all clocks:** if τ is halved, all times are halved.
+
+**Wrong turns**
+- System taken as second order because of s(s + 100): one s belongs to the step.
+- 100 as the gain: $\dfrac{100}{s + 100}$: K = 1.
+- Rise time 0 to 100%: infinite for first order: therefore 10 to 90.
+
+**Where does 2.2 come from?** 10%: 0.105τ, 90%: 2.303τ: difference 2.197τ ✓ = τ ln 9.
+
+**Bandwidth:** ω = 1/τ = 100 rad/s = 15.9 Hz; $t_r\cdot f = 0.022\times15.9 = 0.35$: the well-known rule $t_r = \dfrac{0.35}{f}$: an oscilloscope with 100 MHz has a rise time of 3.5 ns ✓: the same formula in electronics exams.
+
+**Closed with unity feedback again:** pole at −200 (K = 1): all times half.
+
+**In numbers for a motor drive:** current loop 1 ms, speed loop 10 ms, position 100 ms: each about ten times slower than the inner one.
 :::remember **t_r = 2.2τ, t_s = 4τ.**
 ```
 
@@ -5014,6 +5129,19 @@ $3\times0.551 = 1.65$ ✓ (measured 1.65)
 :::step Test at 0.6 s: $e^{-0.3} = 0.741$; $3\times(1 - 0.741)$
 $3\times0.259 = 0.78$ ✓ (measured 0.78)
 :::answer $\ans{\tau = 2\ \text{s}}$, so $T(s) = \dfrac{3}{2s + 1}$. Two points agree, so the fit is right.
+:::more **A detective with four photos of a runner:** where was he after which time?
+
+**Wrong turns**
+- 0.632 of 2.98 or of 1.
+- Straight line between 1.6 and 2.6: 1.90 at 2.07 s: near, but bent: test it.
+
+**From two points without the end value?** With equal time steps: values 0.78, 1.65 (Δ 1 s), 2.18: gaps shrink by $e^{-1/\tau}$: (2.18 − 1.65)/(1.65 − 0.78) = 0.61 = $e^{-0.5}$ ✓ τ = 2. End value: 0.78 + 0.87/(1 − 0.61) = 3.0 ✓. A nice trick when a test was stopped too early.
+
+**Test for "is it really first order?"** All points must give the same τ: here 0.6 s: $\ln\dfrac{3}{2.22} = 0.30$: τ = 2.0 ✓; 1.6 s: ln(3/1.35) = 0.8: 2.0 ✓.
+
+**If the curve begins flat** (slope zero at t = 0): second order at least or dead time.
+
+**In GATE:** usually one point on the graph is marked at 63%, or the tangent at the origin is drawn: it meets the end value at τ.
 :::remember **τ = time to 63.2 %.**
 ```
 
@@ -5038,6 +5166,20 @@ $\tau = 1/11 = 0.091$ s
 :::step Final value $T(0)$
 $10/11 = 0.909$
 :::answer $\ans{\tau:\ 1\ \text{s} \to 0.091\ \text{s}}$, 11 times faster. The price: the output settles at 0.909, not 1, a steady-state error of 0.091 (topic 5 explains it).
+:::more **A strict foreman:** as long as something is missing he pushes ten times: so the work goes 11 times faster.
+
+**Wrong turns**
+- Final value 10: that is the open loop.
+- τ = 0.1: the +1 forgotten.
+- "Closed loop always faster": for first order yes; for higher orders too much gain makes swings.
+
+**What is 11?** 1 + K = 1 + G(0): one factor for all: time ÷ 11, error ÷ 11, influence of parameter changes ÷ 11, bandwidth × 11: gain × bandwidth stays: 10 × 1 = 0.909 × 11 ✓.
+
+**Error for K = 99:** 1%; but the amplifier must deliver 99 times the error at the start: motor and valve have limits: so in reality it will not be 100 times faster.
+
+**How does one kill the error wholly?** An integrator: PI controller: topic 5.
+
+**Op-amp:** open-loop gain 10⁵, corner 10 Hz; as a follower: 1 MHz: the same example with larger numbers.
 :::remember **τ ÷ (1 + K).**
 ```
 
@@ -5062,6 +5204,20 @@ $c(t) = t - \tau + \tau e^{-t/\tau}$
 :::step Error $= t - c(t)$
 $e(t) = \tau - \tau e^{-t/\tau} = \tau(1 - e^{-t/\tau})$
 :::answer $\ans{c(t) = t - \tau + \tau e^{-t/\tau}}$; the error grows from 0 to $\ans{e_{ss} = \tau}$ and stays there.
+:::more **A friend who walks at your speed but always τ seconds behind:** the distance = speed × τ.
+
+**Wrong turns**
+- $e_{ss} = \dfrac1\tau$.
+- For a ramp of slope 5: τ again: no: 5τ.
+- "τ is a time, so the error is a time": it is both: he is τ late, and by slope × τ short.
+
+**Another way:** the ramp is the area under the step: so integrate $1 - e^{-t/\tau}$: $t - \tau(1 - e^{-t/\tau})$ ✓: no partial fractions needed!
+
+**By $K_v$:** unity feedback: $G = \dfrac{1}{\tau s}$: $K_v = 1/\tau$: e = τ ✓.
+
+**Real life:** a thermometer with τ = 20 s in an oven that warms by 6 °C a minute: it shows 2 °C too little: always. Any tracking by a first-order instrument has this lag.
+
+**With gain K ≠ 1:** the error grows without end: $t - Kt$: slopes differ: check T(0) = 1 first.
 :::remember **e = τ.**
 ```
 
@@ -5084,6 +5240,21 @@ $g(t) = \dfrac1\tau e^{-t/\tau}$
 :::step Check: derivative of the step response $1 - e^{-t/\tau}$
 $\dfrac{d}{dt}(1 - e^{-t/\tau}) = \dfrac1\tau e^{-t/\tau}$ ✓
 :::answer $\ans{g(t) = \dfrac{1}{\tau}e^{-t/\tau}}$: it jumps to $1/\tau$ at once and then decays with the same time constant.
+:::more **Three relatives:** ramp answer → differentiate → step answer → differentiate → impulse answer: $1 - e^{-t/\tau}$ → $\frac1\tau e^{-t/\tau}$ ✓.
+
+**Wrong turns**
+- $e^{-t/\tau}$: factor lost: check: area must be T(0) = 1: $\frac1\tau\cdot\tau$ ✓.
+- $1 - e^{-t/\tau}$.
+
+**Small τ:** high and short; large τ: low and long; the area is always 1.
+
+**After an impulse there is no error to speak of:** output goes to 0: "steady-state value 0".
+
+**What is the time constant in the picture?** Value falls to 37% of the start after τ; the tangent at the start meets zero at τ.
+
+**Why is this answer so valued?** Because it is the system itself: $\mathcal L\{g\} = T(s)$: next example uses it backwards.
+
+**With K:** $\dfrac K\tau e^{-t/\tau}$: start height K/τ, area K.
 :::remember **(1/τ)e^(−t/τ).**
 ```
 
@@ -5102,6 +5273,22 @@ $T(s) = \dfrac{2.5}{0.5s + 1}$, so $K = 2.5$, $\tau = 0.5$ s
 :::step Step response $K(1 - e^{-t/\tau})$
 $c(t) = 2.5(1 - e^{-2t})$
 :::answer $\ans{K = 2.5,\ \tau = 0.5\ \text{s},\ c(t) = 2.5(1 - e^{-2t})}$. Check: the step response''s slope at 0 is $2.5\times2 = 5 = g(0)$ ✓.
+:::more **From the fingerprint to the person.**
+
+**Wrong turns**
+- K = 5: the start height; the gain is the **area**: 5/2.
+- τ = 2.
+- Step response $5(1 - e^{-2t})$.
+
+**If instead "the step response is 5(1 − e^{-2t})":** then $T = s\cdot\left(\dfrac5s - \dfrac{5}{s + 2}\right) = \dfrac{10}{s + 2}$: a factor of 2: read which response is given: this pair is the most common trap here.
+
+**Ramp response end error** for unity gain does not apply: K = 2.5: output runs ahead.
+
+**More terms:** $g = 5e^{-2t} - 5e^{-3t}$: $\dfrac{5}{(s + 2)(s + 3)}$: K = 5/6.
+
+**With initial conditions?** T(s) is defined for zero start. If a question gives a start value, treat it as an impulse at the input.
+
+**Practice:** give a blow with a hammer to a machine foundation and record: resonance test: the same mathematics.
 :::remember **ke^(−at) → k/(s + a); K = k/a, τ = 1/a.**
 ```
 
@@ -5125,6 +5312,19 @@ $40/20 = 2$
 :::step Keep that factor as a plain number
 $\dfrac{1}{s+1}\times2$
 :::answer $\ans{\dfrac{2}{s+1}}$. Check: DC gain of the original $= 1\times\dfrac{40}{20} = 2$ ✓. Simply deleting the factor would give $\dfrac{1}{s+1}$, with half the correct final value.
+:::more **A quick assistant and a slow boss:** the visitor notices only the boss. But if the assistant doubles all numbers, this must be kept.
+
+**Wrong turns**
+- $\dfrac{1}{s + 1}$: end value half.
+- $\dfrac{40}{s + 1}$ or $\dfrac{1}{20(s + 1)}$.
+
+**Safe way:** write each factor as (1 + s/a): $\dfrac{1}{1 + s}\cdot\dfrac{40(1 + s/40)}{20(1 + s/20)}$: then the small terms s/40 and s/20 may simply be dropped ✓: 2 stays by itself.
+
+**How good is it?** Exact: $2 - 2.05e^{-t} + 0.05e^{-20t}$; approximation: $2 - 2e^{-t}$: hardly to be told apart after 0.2 s.
+
+**When not?** A pole at −2 beside −1: then keep it. And a far pole **on the right** may never be dropped: unstable!
+
+**A pole and a zero close together** (dipole) nearly cancel, even if they are near the origin: also a permitted simplification, but it leaves a small, long tail.
 :::remember **Drop far poles (5 to 10 times), keep the DC gain.**
 ```
 
@@ -5360,6 +5560,20 @@ $5\times0.1 = 0.5$
 :::step For $\zeta = 1$: $R = 2\sqrt{L/C} = 2\sqrt{100}$
 $2\times10 = 20\ \Omega$
 :::answer $\ans{\omega_n = 10\ \text{rad/s},\ \zeta = 0.5}$; $\ans{R = 20\ \Omega}$ for critical damping. So $\zeta$ = (actual $R$) ÷ (the $R$ needed for critical damping) $= 10/20$ ✓.
+:::more **Coil and capacitor play ball, the resistor takes a little at each throw.**
+
+**Wrong turns**
+- $\zeta = \dfrac R2\sqrt{\dfrac LC} = 50$.
+- ω_n = 100: root forgotten.
+- Parallel formula $\dfrac{1}{2R}\sqrt{\dfrac LC}$ = 0.5: the same number here by chance! With R = 5: series 0.25, parallel 1. Be careful.
+
+**From the equation:** $s^2 + \dfrac RLs + \dfrac{1}{LC}$ = s² + 10s + 100: 2ζω_n = 10 ✓: write this always first: no formula for ζ is needed.
+
+**Mechanical twin:** mass ↔ L, damper ↔ R, spring ↔ 1/C.
+
+**What the capacitor voltage does on a 10 V step:** peak 11.6 V at $\dfrac{\pi}{8.66} = 0.36$ s.
+
+**Change one thing:** C four times larger: ω_n = 5, ζ = 1: critical. L four times larger: ω_n = 5, ζ = 0.25. So C and L act differently on the damping.
 :::remember **ω_n = 1/√(LC), ζ = (R/2)√(C/L).**
 ```
 
@@ -5402,6 +5616,20 @@ $13.2/2 = 6.6$
 :::step $\zeta = 6.6/11$
 $0.6$
 :::answer $\ans{\omega_n = 11\ \text{rad/s},\ \zeta = 0.6}$.
+:::more **Two numbers are the whole character:** how fast (11), how calm (0.6).
+
+**Wrong turns**
+- ω_n = 121.
+- ζ = 13.2/11 = 1.2: "2" forgotten.
+- Reading the numerator: it only gives the end value: 121/121 = 1.
+
+**If the first coefficient is not 1:** $4s^2 + 12s + 100$: divide by 4: s² + 3s + 25: ω_n = 5, ζ = 0.3.
+
+**If the numerator is different:** $\dfrac{60}{s^2 + 13.2s + 121}$: the same ζ and ω_n; end value 0.5. With an s in the numerator: a zero: more overshoot than the formula says.
+
+**From here** all times: next lesson: σ = 6.6, ω_d = 8.8.
+
+**Friendly pairs:** ζ = 0.6 ↔ √(1 − ζ²) = 0.8; ζ = 0.8 ↔ 0.6; ζ = 0.5 ↔ 0.866; ζ = 0.707 ↔ 0.707; 0.28 ↔ 0.96. Examiners take nearly only these: if yours is 0.6 or 0.8, you are on the right way.
 :::remember **ω_n = √c, ζ = b/2ω_n.**
 ```
 
@@ -5458,6 +5686,21 @@ equal → critically damped
 :::step R: $b^2 = 18\times18 = 324$, $4c = 4\times35 = 140$
 $324 > 140$ → overdamped
 :::answer $\ans{\text{P underdamped, Q critically damped, R overdamped}}$. Check Q: $s^2 + 10s + 25 = (s + 5)^2$, a double pole ✓.
+:::more **School knowledge:** b² − 4c under the root: minus: swings; zero: edge; plus: two real numbers.
+
+**Wrong turns**
+- ζ calculated with decimals for each: right, but longer: P: 5/(2√15) = 0.645; Q: 1; R: 18/(2√35) = 1.52 ✓.
+- Large middle term = "strong swing".
+
+**Poles:** P: −2.5 ± j2.96; Q: −5, −5; R: −2.26, −15.7.
+
+**Which one is the fastest?** Slowest pole decides: P −2.5, Q −5, R −2.26: Q ✓ critical.
+
+**Two special cases:** b = 0: undamped: swings for ever; b < 0: growing swings: unstable.
+
+**With gain K as last term:** $s^2 + 10s + K$: K < 25 over-, 25 critical, > 25 underdamped: so more gain → less damping: the first root-locus idea.
+
+**No calculation of roots needed** when only the kind is asked: b² against 4c: five seconds each.
 :::remember **b² against 4c: less → swings, equal → critical, more → slow.**
 ```
 
@@ -5470,6 +5713,19 @@ $7$ rad/s
 :::step $\zeta = \dfrac{16}{2\times7}$
 $16/14 = 1.14$
 :::answer $\ans{\zeta > 1}$: overdamped, **no overshoot**, no oscillation. Never use the overshoot formula (topic 4) before checking that $\zeta < 1$.
+:::more **A door so stiff that it never swings through:** asking for its overshoot is a trick question.
+
+**Wrong turns**
+- 1.14 put into the formula: root of a negative number: the calculator shows an error: a warning.
+- "0.14 overshoot".
+
+**Real poles:** $-8\pm\sqrt{15}$ = −4.13 and −11.87. Settling by the slow one: 4/4.13 = 0.97 s.
+
+**Careful:** no overshoot only if there is **no zero**. $\dfrac{49(1 + s)}{s^2 + 16s + 49}$: zero at −1, nearer than the poles: it does overshoot although ζ > 1! In GATE: "poles real, so never an overshoot" is false in general.
+
+**When would this system be critical?** 2√49 = 14 instead of 16.
+
+**Order of questions for each second-order system:** (1) form s² + bs + c, (2) ω_n, (3) ζ, (4) kind, (5) only then formulas.
 :::remember **ζ ≥ 1: no overshoot.**
 ```
 
@@ -5536,6 +5792,23 @@ $53.1^\circ = 0.927$ rad
 :::step Put into the formula; $1/0.8 = 1.25$
 $c(t) = 1 - 1.25\,e^{-3t}\sin(4t + 53.1^\circ)$
 :::answer $\ans{c(t) = 1 - 1.25e^{-3t}\sin(4t + 53.1^\circ)}$. Check at $t = 0$: $1 - 1.25\sin53.1^\circ = 1 - 1.25\times0.8 = 0$ ✓. The poles are $-3 \pm j4$: real part 3 = decay rate, imaginary part 4 = ringing frequency, just as topic 1 said.
+:::more **A ball in a bowl with syrup:** it swings 4 rad per second and loses its height with $e^{-3t}$.
+
+**Wrong turns**
+- ω_n = 5 in the sine.
+- 53.1° in the calculator in radian mode together with 4t: use 0.927.
+- $e^{-0.6t}$: ζ alone: it is ζω_n.
+- 1.25 taken as 1/ζ: it is 1/0.8.
+
+**In another form:** $1 - e^{-3t}(\cos4t + 0.75\sin4t)$: the same: 0.75 = σ/ω_d ✓. At t = 0: 1 − 1 = 0 ✓.
+
+**First peak:** t = π/4 = 0.785 s: $1 + e^{-2.356} = 1.095$ ✓.
+
+**The impulse response:** differentiate: $6.25e^{-3t}\sin4t$: (25/4): simpler than the step response: a good way to check.
+
+**Values where it crosses 1:** sin = 0: 4t + 0.927 = π: t = 0.554 s: rise time ✓ (first passage).
+
+**Read a pole pair as a sentence:** "−3: how fast it dies; 4: how fast it swings".
 :::remember **σ = ζω_n in the e-function, ω_d = ω_n√(1 − ζ²) in the sine.** 3-4-5.
 ```
 
@@ -5577,6 +5850,20 @@ $p_1 = 1$, $p_2 = 2$, $p_2 - p_1 = 1$
 :::step $\dfrac{p_2}{p_2 - p_1}$ and $\dfrac{p_1}{p_2 - p_1}$
 $2$ and $1$
 :::answer $\ans{c(t) = 1 - 2e^{-t} + e^{-2t}}$. Check: $c(0) = 1 - 2 + 1 = 0$ ✓; $c(\infty) = 1$ ✓.
+:::more **Two runners in a relay:** the slow one (−1) sets the time.
+
+**Wrong turns**
+- $1 - e^{-t} - e^{-2t}$: starts at −1.
+- $1 - 2e^{-2t} + e^{-t}$: exchanged: ends right, starts right (0), but the slope: $4 - 1 = 3$: must be 0: so test the **slope** as well.
+- ζ = 1.06, "nearly 1, so $te^{-t}$".
+
+**Start is flat:** $2e^{-t} - 2e^{-2t} = 0$ ✓: every system with two more poles than zeros starts flat.
+
+**Square:** $1 - 2e^{-t} + e^{-2t} = (1 - e^{-t})^2$: so 63% of 63%: 0.4 at t = 1 s; 50% at 1.23 s. A pretty special case (poles 1 : 2).
+
+**98% time:** $1 - e^{-t} = 0.99$: 4.6 s: a bit more than 4τ of the slow pole.
+
+**First-order approximation:** $\dfrac{1}{s + 1}$: 50% at 0.69 s: the ratio 2 is too small: poor.
 :::remember **Two real poles: factor and cover up.**
 ```
 
@@ -5613,6 +5900,29 @@ $53.1^\circ$
 :::step Denominator: $s^2 + 2\zeta\omega_ns + \omega_n^2$, with $2\times0.6\times5 = 6$ and $5^2 = 25$
 $s^2 + 6s + 25$
 :::answer $\ans{\omega_n = 5\ \text{rad/s},\ \zeta = 0.6,\ \theta = 53.1^\circ}$, $T(s) = \dfrac{25}{s^2 + 6s + 25}$: the same system as the earlier example ✓.
+:::more **A map of the left half:** distance from the origin = speed, angle = calmness.
+
+**Wrong turns**
+- ζ = 4/5: sine.
+- ω_n = 7 or 4.
+- s² − 6s + 25: sign.
+
+**Read-off table**
+
+| move the poles along | what stays |
+|---|---|
+| a vertical line | settling time |
+| a horizontal line | peak time, ringing frequency |
+| a ray from the origin | overshoot, ζ |
+| a circle | ω_n |
+
+A favourite question: "poles move so that the overshoot stays: which path?" ✓ ray.
+
+**Angles:** 60° ↔ 0.5, 45° ↔ 0.707, 53.1° ↔ 0.6, 36.9° ↔ 0.8.
+
+**Specifications as regions:** overshoot below 9.5%: inside the 53.1° wedge; settling below 1 s: left of −4. Together: a cut-off wedge: the place where the designer must bring the poles.
+
+**Quick denominator:** (s + 3)² + 4² ✓.
 :::remember **ζ = cos θ = real part/distance.**
 ```
 
@@ -6013,6 +6323,25 @@ $0.61$ s
 :::step $t_d \approx (1 + 0.7\times0.6)/11 = 1.42/11$
 $0.129$ s
 :::answer $\ans{\omega_d = 8.8\ \text{rad/s},\ t_r = 0.25\ \text{s},\ t_p = 0.36\ \text{s},\ M_p = 9.5\ \%,\ t_s \approx 0.6\ \text{s},\ t_d \approx 0.13\ \text{s}}$. Order check: $t_d < t_r < t_p < t_s$ ✓, as on the picture.
+:::more **Two gears drive all the clocks:** σ = 6.6 (dying) and ω_d = 8.8 (swinging).
+
+**Wrong turns**
+- $t_p = \dfrac{\pi}{\omega_n}$ = 0.286.
+- θ in degrees in $t_r$.
+- 0.6 in per cent of overshoot: 60%.
+- $t_s = 4\zeta\omega_n$.
+
+**Overshoot depends only on ζ,** all times on both. So making ω_n double: all times half, the same overshoot: the same curve on a compressed time axis.
+
+**Further peaks:** undershoot at 2t_p = 0.71 s: 0.095² = 0.9% below; so practically one peak only.
+
+**Number of swings until calm:** $\dfrac{t_s}{2\pi/\omega_d} = 0.85$.
+
+**5% band:** 3/6.6 = 0.45 s.
+
+**Head arithmetic for ζ = 0.6:** exponent π · ¾ = 2.36; e⁻²·³⁰ = 0.1: a bit less ✓. For ζ = 0.5: 1.81: 16%; ζ = 0.707: π: 4.3%.
+
+**A 6-in-1 example:** if you can do this one without looking, all GATE time-response questions are yours.
 :::remember **t_p = π/ω_d, t_s = 4/σ, t_r = (π − θ)/ω_d.**
 ```
 
@@ -6031,6 +6360,22 @@ $1\times0.342 = 0.34$
 :::step $t_s = 4/(\zeta\omega_n)$
 $t_{s1} = 4/1.5 = 2.7$ s; $t_{s2} = 4/0.34 = 11.7$ s
 :::answer $\ans{\text{System 2 has the longer settling time}}$: its poles are closer to the $j\omega$ axis. (System 2 also overshoots more: $70^\circ$ is a larger angle, so a smaller $\zeta = 0.34$.)
+:::more **Who stops first: the one with the better brake, not the one with the better manners.**
+
+**Wrong turns**
+- "Larger angle: more swinging, so system 1 with larger ω_n settles slower".
+- ω_n alone, or ζ alone: only the **product** counts.
+- θ measured from the vertical axis.
+
+**In a picture:** draw both poles: the one nearer to the imaginary axis is the slow one: no formula.
+
+**What if a system had ω_n = 4 and θ = 82°?** 0.56: slower than system 1, though the largest ω_n.
+
+**Peak times:** 1: $\dfrac{\pi}{3\sin60°} = 1.21$ s; 2: $\dfrac{\pi}{\sin70°} = 3.34$ s: here also system 2 slower; but that need not go together.
+
+**For ties:** the same real part → the same settling time, whatever the swinging: poles −2 ± j1 and −2 ± j20: both 2 s.
+
+**Remember:** real part ↔ $t_s$, imaginary part ↔ $t_p$.
 :::remember **t_s = 4/(ω_n cos θ).**
 ```
 
@@ -6047,6 +6392,20 @@ $\zeta\omega_n = 4/2 = 2$
 :::step $\omega_n = 2/0.5$
 $4$ rad/s
 :::answer $\ans{\zeta = 0.5,\ \omega_n = 4\ \text{rad/s}}$ → $T(s) = \dfrac{16}{s^2 + 4s + 16}$ ($2\zeta\omega_n = 4$, $\omega_n^2 = 16$).
+:::more **The customer says how much and how long; the engineer turns it into two numbers.**
+
+**Wrong turns**
+- $\omega_n = 4/0.5 = 8$: 2 s forgotten.
+- 5% rule: 3 instead of 4.
+- ζ = 0.16.
+
+**Which open loop?** $G = \dfrac{T}{1 - T} = \dfrac{16}{s(s + 4)}$: so: motor with pole −4 and gain 16. Ramp error: 4/16 = 0.25.
+
+**What if both are limits ("at most")?** ζ ≥ 0.5 and σ ≥ 2: any pole left of −2 inside the 60° wedge will do: −2 ± j3.46 is just the corner.
+
+**Peak time** follows: π/3.46 = 0.91 s: a third wish (say 0.5 s) could not be chosen freely: with two parameters only two wishes can be met.
+
+**Table by heart:** 0.4 → 25%, 0.5 → 16.3%, 0.6 → 9.5%, 0.7 → 4.6%, 0.8 → 1.5%. With it nobody needs the logarithm in the exam.
 :::remember **M_p: 0.5 → 16 %, 0.6 → 9.5 %, 0.7 → 4.6 %.**
 ```
 
@@ -6069,6 +6428,20 @@ $0.807$
 :::step $\omega_n = \omega_d/0.807 = 3.142/0.807$
 $3.89$ rad/s
 :::answer $\ans{\zeta \approx 0.59,\ \omega_n \approx 3.9\ \text{rad/s}}$. Sense check: 10 % sits between 9.5 % ($\zeta = 0.6$) and 16.3 % ($\zeta = 0.5$), close to 0.6 ✓.
+:::more **From the photo of the first swing one knows the whole pendulum.**
+
+**Wrong turns**
+- log₁₀: 1 instead of 2.303: ζ = 0.30.
+- $\omega_n = \pi$.
+- 10 put in instead of 0.1.
+
+**Where does the formula come from?** $\ln\dfrac1{M_p} = \dfrac{\pi\zeta}{\sqrt{1 - \zeta^2}}$: square and solve ✓: if forgotten, derive it: one minute.
+
+**The transfer function:** σ = 2.30, ω_d = 3.14: $(s + 2.3)^2 + 3.14^2 = s^2 + 4.6s + 15.2$. Shortcut: $\sigma = \dfrac{\ln(1/M_p)}{t_p} = 2.303$ ✓ directly: then no ζ is needed for the poles!
+
+**If the step was 5 V and the curve goes to 8 V with peak 9.2:** overshoot = 1.2/8 = 15%, gain 8/5 = 1.6: always relative to the **end value**.
+
+**From two later peaks** (logarithmic decrement): ratio of peaks one period apart: $\delta = \dfrac{2\pi\zeta}{\sqrt{1 - \zeta^2}}$: used for machines and bridges.
 :::remember **ζ = L/√(π² + L²), L = ln(1/M_p). ω_n from t_p.**
 ```
 
@@ -6110,6 +6483,19 @@ $t_p = 1.57$ s; $t_s = 4$ s
 :::step Ratio of real parts: $p = 10$ gives $10/1 = 10$; $p = 2$ gives $2/1 = 2$
 first case passes the 5–10 rule; second fails
 :::answer With $p = 10$ the exact response has $M_p = 20.2\ \%$ and $t_p = 1.68$ s: very close to $\ans{20.8\ \%,\ 1.57\ \text{s}}$. With $p = 2$ the exact values are 9.3 % and 2.18 s: the approximation is badly wrong. (With $p = 5$, exact 18.4 %, 1.80 s: fair.)
+:::more **A slow third man behind two dancers:** if he is ten steps away, no one sees him; at two steps he spoils the figure.
+
+**Wrong turns**
+- $\dfrac{5p}{s^2 + 2s + 5}$: end value p.
+- Distance measured from the origin with imaginary parts: only **real parts** are compared.
+
+**Which way does the third pole change things?** It damps: less overshoot, slower. An additional **zero** does the opposite: more overshoot, faster start. So the approximation without the pole is on the "worse" side for overshoot: safe for design.
+
+**Why does p = 2 matter so much?** Its part $e^{-2t}$ has at the peak (1.57 s) still 4%, and its share is large; with p = 10: $e^{-15.7}$: nothing.
+
+**Quick estimate:** the extra pole delays by about 1/p: 0.1 s: 1.57 + 0.1 = 1.67 ✓ (exact 1.68).
+
+**In GATE:** "find the second-order approximation of $\dfrac{1000}{(s^2 + 2s + 5)(s + 100)}$": $\dfrac{10}{s^2 + 2s + 5}$.
 :::remember **Third pole at least 5 times farther left.** Keep the DC gain.
 ```
 
@@ -6492,6 +6878,28 @@ $0.5$
 :::step $e_{ss} = \dfrac{1}{1 + 0.5}$
 $\dfrac{1}{1.5} = 0.667$
 :::answer $\ans{e_{ss} = 0.67}$. Check: $T(0) = \dfrac{0.5}{1.5} = \dfrac13$, so the output settles at $1/3$ and the error is $1 - 1/3 = 2/3$ ✓.
+:::more **A spring balance:** it must stretch to show anything: without error no force.
+
+**Wrong turns**
+- $\dfrac{1}{K_p} = 2$.
+- 0.5.
+- Error in per cent of the output.
+
+**With more gain:** K = 18 in front: K_p = 9: 10%. K = 198: 1%. But then ζ = $\dfrac{3}{2\sqrt{200}} = 0.11$: it swings wildly: accuracy against calmness: the main conflict of the whole subject.
+
+**How to get zero:** an integrator (PI): type 1. Not by gain.
+
+**For a step of 5:** 5 × 0.667 = 3.33: output 1.67.
+
+**The table to know**
+
+| type | step | ramp | parabola |
+|---|---|---|---|
+| 0 | 1/(1 + K_p) | ∞ | ∞ |
+| 1 | 0 | 1/K_v | ∞ |
+| 2 | 0 | 0 | 1/K_a |
+
+Only one finite number in each row: on the diagonal.
 :::remember **Type 0, step: 1/(1 + K_p).**
 ```
 
@@ -6506,6 +6914,20 @@ $K_v = 20/4 = 5$
 :::step $e_{ss} = 1/K_v$
 $1/5 = 0.2$
 :::answer $\ans{e_{ss} = 0.2}$. A ramp of slope 3 would give $3\times0.2 = 0.6$.
+:::more **A dog on a leash behind a cyclist:** the same speed, always the same distance.
+
+**Wrong turns**
+- $\dfrac{1}{1 + K_v}$: this belongs to the step.
+- $K_v = 20$: the 4 below forgotten.
+- 0: "type 1".
+
+**In time:** by $\dfrac{2\zeta}{\omega_n}$: ω_n = √20, 2ζω_n = 4: $\dfrac{4}{20} = 0.2$ ✓: general for $\dfrac{\omega_n^2}{s(s + 2\zeta\omega_n)}$.
+
+**Unit:** the output is 0.2 s late: at a slope of 10 rad/s: 2 rad.
+
+**Halve the error:** gain 40: ζ falls from 0.447 to 0.316. With a lag compensator instead: gain only at low frequencies: chapter 6.
+
+**Check of stability** is not only for form: with $\dfrac{20}{s(s + 4)(s + 1)}$ the formula still gives a number (0.2), but s³ + 5s² + 4s + 20 has 5·4 = 20: just on the edge: no steady state at all: this is how GATE hides a trap.
 :::remember **Type 1, ramp: slope/K_v.** Check stability first.
 ```
 
@@ -6518,6 +6940,19 @@ $K_v = \infty$
 :::step $e_{ss} = 1/K_v$
 $1/\infty = 0$
 :::answer $\ans{\text{zero}}$. Two integrators: one to hold position, one to hold speed.
+:::more **A cyclist who can hold the speed by himself:** no leash needed.
+
+**Wrong turns**
+- $\dfrac1K$.
+- "Constant error as in type 1".
+
+**What does it follow with a constant error?** The parabola $\dfrac{t^2}{2}$: 1/K_a: constant acceleration.
+
+**Why not always type 2 or 3, then?** Each integrator brings −90°: two of them −180°: the loop stands at the edge of instability from the start: it needs a zero (PI or lead) to live. So: as few integrators as the task allows.
+
+**Rule:** the loop must contain a model of the input: step 1/s, ramp 1/s², sine ω: poles ±jω ("internal model principle"): for a sine without error one puts a resonant controller into inverters: PR control.
+
+**Where?** Radar that follows a plane, a machine tool, the PLL in every grid inverter: the grid''s angle is a ramp: type 2 gives zero angle error ✓.
 :::remember **Error zero if the type is above the input''s order.**
 ```
 
@@ -6534,6 +6969,23 @@ $3/5 = 0.6$
 :::step Add
 $0 + 0.6 = 0.6$
 :::answer $\ans{e_{ss} = 0.6}$. If the input had a $t^2$ part too, the error would be infinite (type 1 cannot follow a parabola).
+:::more **A letter with two pages:** answer each page, then put both in one envelope.
+
+**Wrong turns**
+- $\dfrac{2}{1 + K_p}$ with K_p = 5.
+- $\dfrac{3}{1 + 5}$.
+- 2 + 0.6.
+- Slope 3 taken as K.
+
+**With + t² in the input:** t² = 2 · (t²/2): error 2/K_a: K_a = 0 in type 1: infinite.
+
+**With a sine part:** no constant error; amplitude $\left|\dfrac{1}{1 + G(j\omega)}\right|$ times: never by the final value theorem: it is not allowed there: GATE''s trap: "r(t) = sin t: e_ss by the theorem = 0" is wrong.
+
+**Stability:** s² + 2s + 10 ✓.
+
+**What would K have to be for an error of 0.1?** $K_v = 30$: gain 60: ζ = 1/√60 = 0.13: too lively: tacho needed: examples 9 and 10.
+
+**Disturbance** is also just one more input: its error is added in the same way.
 :::remember **Step in type 1: 0. Ramp: slope/K_v.**
 ```
 
@@ -6555,6 +7007,19 @@ $1$
 :::step $e_{ss} = 1 - 1$
 $0$
 :::answer $\ans{\text{zero}}$. Its $G(s) = \dfrac{T}{1 - T} = \dfrac{4}{s^2 + 0.4s} = \dfrac{4}{s(s + 0.4)}$ is type 1 ✓.
+:::more **The end tells the story:** output 1, wanted 1: nothing missing.
+
+**Wrong turns**
+- G and T mixed: $K_p = T(0) = 1$: error 0.5: a very common mistake. T is already closed!
+- 0.1 = 0.4/4: that is the ramp error ✓ (2ζ/ω_n).
+
+**When is $e = 1 - T(0)$ allowed?** Unity feedback and stable. Here ζ = 0.1: stable, but swings long: 73% overshoot: the end value alone says nothing about the way there.
+
+**For a ramp from T:** $\lim\dfrac{1 - T}{s} = \dfrac{0.4}{4} = 0.1$ ✓.
+
+**Quick rule from coefficients:** last ones equal → step error 0; last two equal → ramp error 0; last three → parabola 0. So $\dfrac{0.4s + 4}{s^2 + 0.4s + 4}$ follows a ramp exactly.
+
+**If T(0) = 0.9:** error 10%: G is type 0 with K_p = 9.
 :::remember **e = 1 − T(0).**
 ```
 
@@ -6569,6 +7034,20 @@ $\dfrac{s + a - K}{s^2 + as + b}$
 :::step Let $s \to 0$
 $\dfrac{a - K}{b}$
 :::answer $\ans{e_{ss} = \dfrac{a - K}{b}}$. If $K = a$ it becomes zero: the zero in $T(s)$ makes the loop type 2.
+:::more **Compare top and bottom from behind:** b and b: step fine; K and a: if equal, also the ramp.
+
+**Wrong turns**
+- $\dfrac ab$: numerator zero overlooked.
+- $\dfrac{K - a}{b}$: sign: with K > a the output runs **ahead** of the ramp: negative error: possible!
+- 0: "since T(0) = 1".
+
+**By G:** $G = \dfrac{Ks + b}{s(s + a - K)}$: $K_v = \dfrac{b}{a - K}$ ✓.
+
+**Numbers:** a = 6, b = 25, K = 2: 0.16; K = 6: zero.
+
+**The price of the zero:** more overshoot: with K = 6: $\dfrac{6s + 25}{s^2 + 6s + 25}$: step overshoot about 25% instead of 9.5%. A type-2 loop **always** overshoots on a step: since the area of the error must be zero: what is missing at first must be too much later: a beautiful argument, asked in words.
+
+**Where does such a zero come from?** PI or PD controller in the forward path.
 :::remember **e = lim (1 − T)/s.** K = a: zero.
 ```
 
@@ -6602,6 +7081,20 @@ $1 - 2 = -1$
 :::step Check with $G_{eq} = \dfrac{5}{s(s+2) + 2.5 - 5} = \dfrac{5}{s^2 + 2s - 2.5}$: $K_p = G_{eq}(0)$
 $5/(-2.5) = -2$, so $e_{ss} = \dfrac{1}{1 + (-2)} = -1$ ✓
 :::answer Actuating error $\ans{0}$, true error $\ans{-1}$ (the output settles at 2, not 1). The sensor reads only half the output, so the loop happily drives "what it sees" to 1, which makes the real output 2. The lesson: the sensor''s DC gain must be 1 (or allowed for).
+:::more **A scale that shows half the weight:** the shopkeeper puts on goods until it shows 1 kg: you get 2 kg.
+
+**Wrong turns**
+- Error 0: "type 1".
+- 0.5.
+- Stability forgotten.
+
+**Two errors, two meanings:** actuating error = r − H·c (what the loop sees): 0. True error = r − c (what you want to know): −1. In questions with H ≠ 1 look which one is defined.
+
+**Repair:** multiply the reference by H (= 0.5), or correct the sensor.
+
+**If H = 1 at dc but slow** ($\dfrac{1}{0.1s + 1}$): the end value is right, only the way there changes.
+
+**Practical moral:** more gain or an integrator cannot repair a wrong **sensor**: "the loop is only as good as its measurement". Errors in G are pressed down by (1 + GH), errors in H pass fully: sensitivity $S_H^T \approx -1$, $S_G^T \approx 0$: from chapter 1 ✓.
 :::remember **Output = 1/H.** Actuating error ≠ true error.
 ```
 
@@ -6630,6 +7123,20 @@ $e_{ss,D} = -\dfrac{1}{0 + 10} = -0.1$
 :::step Loop B: $1/G_2 = s + 2 \to 2$, $G_1 = 10/s \to \infty$
 $e_{ss,D} = -\dfrac{1}{2 + \infty} = 0$
 :::answer Loop A: $\ans{-0.1}$; Loop B: $\ans{0}$. Physical reason: a constant load torque must be cancelled by a constant motor torque. In A that torque comes from $10\times e$, so the error cannot be zero. In B the integrator can hold a constant output with zero input, so it supplies the torque while the error is zero. **To reject a disturbance, the integrator must be before the point where it enters.**
+:::more **A shop assistant who remembers:** if a customer presses all day, only someone with memory learns to push back without being told each time.
+
+**Wrong turns**
+- "Type 1, so all errors are zero": type counts for the **reference**; for the disturbance only integrators **before** its entry count.
+- Sign ignored: −: the output is pushed up by a positive D.
+- −10.
+
+**Formula:** output due to D: $\dfrac{G_2}{1 + G_1G_2}$ → A: $\dfrac{1}{G_1(0)} = 0.1$ ✓.
+
+**More gain in A:** G₁ = 100: 0.01, but swings.
+
+**PI controller** $G_1 = 10 + \dfrac{5}{s}$: both: quick **and** without error: that is why nearly every speed controller of a motor is a PI: load torque is just such a disturbance: speed returns to its value.
+
+**Load frequency control:** the governor alone leaves a frequency error (droop); the integral of the area error brings 50 Hz back: the same example at the size of a country.
 :::remember **Then the disturbance is wiped out.**
 ```
 
@@ -6682,6 +7189,22 @@ $2 + 2 = 4$, so $\zeta'' = 4/(2\times4) = 0.5$ ✓, $M_p = 16.3\ \%$
 :::step New $K_v'' = \dfrac{16}{4}$, ramp error $1/4$
 $0.25$
 :::answer Overshoot falls from $\ans{44\ \%}$ to $\ans{16.3\ \%}$ and settling time halves ($4/1 = 4$ s to $4/2 = 2$ s), but the ramp error doubles from $\ans{0.125}$ to $\ans{0.25}$.
+:::more **A brake that works only while moving:** it does not disturb the rest position, but slows the way.
+
+**Wrong turns**
+- $K_t$ = 0.25.
+- Tacho reduces ω_n: no: only the middle term changes.
+- Error halves.
+
+**Where does the ramp error come from?** At constant speed the tacho gives a constant signal which has to be paid by an error: $\dfrac{2 + 2}{16} = 0.25$ ✓.
+
+**PD in the forward path instead:** $G_c = 1 + T_ds$: the same damping, and the ramp error **stays** 0.125 (K_v unchanged), but it adds a zero (more overshoot than 16%) and amplifies noise. This comparison is a favourite: "derivative feedback or derivative of the error".
+
+**In a motor drive** the tacho is the inner speed loop: position control with inner speed control.
+
+**Overshoot 44 → 16%:** from the table ζ = 0.25 → 44%.
+
+**With K_t = 0.375:** ζ = 1: no overshoot, ramp error 0.5.
 :::remember **ζ up, K_v down.**
 ```
 
@@ -6698,6 +7221,21 @@ $\sqrt K = 8$, $K = 64$
 :::step $2 + 64K_t = 8$
 $64K_t = 6$, $K_t = 0.094$
 :::answer $\ans{K = 64,\ K_t = 0.094}$: $\zeta = 0.5$ (16.3 % overshoot), ramp error 0.125, and faster too ($\omega_n = 8$, $t_s = 4/4 = 1$ s). Neither the gain alone nor the tacho alone could do this.
+:::more **Two taps, hot and cold:** with one tap you can choose either amount or warmth, with two both.
+
+**Wrong turns**
+- Changing one after the other as if independent: K changes the damping as well, K_t the ramp error: both equations must hold **together**.
+- $K_t$ from the old K.
+
+**Check:** s² + (2 + 64 × 0.09375)s + 64 = s² + 8s + 64: ω_n = 8, ζ = 0.5 ✓; K_v = 64/8 = 8 ✓.
+
+**The price:** gain four times higher: the amplifier must deliver 64 times the error: with a step of 1 rad perhaps 64 V: does the motor stand it? And noise is amplified too. Nothing is free in control.
+
+**In general with this structure:** $K_v = \dfrac{\omega_n}{2\zeta}$: for given ζ a small ramp error always means a fast loop.
+
+**If the speed is also given** (three wishes): a further element is needed: lead-lag, or an integrator: chapter 6.
+
+**A good last exercise:** do it for ζ = 0.7 and ramp error 0.1: ω_n = 14, K = 196, K_t = 0.09.
 :::remember **K sets the ramp error, K_t the damping.**
 ```
 

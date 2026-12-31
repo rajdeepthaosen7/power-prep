@@ -6964,6 +6964,20 @@ $217$ A
 Line A: about 2 A, while its load current is a few hundred amperes. Ignoring it changes nothing.
 Line B: about 220 A, the same size as a real load current. Ignoring it would be a big mistake.
 The reason: line B has 10 times the length **and** 12 times the voltage, so about 120 times the charging current.
+:::more **A garden hose and a city main:** both must first be filled, but only for the second does the filling matter.
+
+**Wrong turns**
+- Line voltage in I_C: 3.1 A and 375 A.
+- "Low voltage, so more current": charging current **grows** with voltage.
+- Capacitance per phase and between lines mixed.
+
+**Borders to remember:** short up to 80 km (or below 66 kV), medium 80 to 250, long above 250 km.
+
+**A cable is another matter:** about 0.2 to 0.3 µF/km: 25 times more: a 33 kV cable of 30 km takes about 45 A: there even 30 km is not "short". A 400 kV cable of 40 km is full with its own charging current: that is why long sea cables are dc.
+
+**In numbers of power:** line B: √3 × 400 × 217 = 150 MVAr made by the line itself: needs shunt reactors at light load.
+
+**Quick rule:** 400 kV overhead: about 0.5 MVAr per km.
 :::remember **Short: below 80 km, C left out.**
 ```
 
@@ -7052,6 +7066,28 @@ $100\times(3.2 - 1.8) = 140$ V
 $140^2/(2\times6480) = 19600/12960 \approx 1.5$ V
 :::answer
 $V_S \approx 6480$ V. The exact answer is 6481.5 V: the sideways 140 V added only 1.5 V, just like the 5 m step in the walk.
+:::more **Walking 480 steps forward and 140 aside:** you end nearly as far as if you had only gone forward.
+
+**Wrong turns**
+- 6000 + 100 × 5 = 6500: |Z| added as a number.
+- X cos φ and R sin φ exchanged.
+- Line value with phase value: here all per phase: V_S(line) = 11.2 kV.
+
+**Regulation:** 480/6000 = 8%.
+
+**At other power factors**
+
+| pf | drop | regulation |
+|---|---|---|
+| 1 | 300 V | 5% |
+| 0.8 lag | 480 | 8% |
+| 0.8 lead | 0 | about 0.2% |
+
+Here R = 3, X = 4: with 0.8 leading: 2.4 − 2.4 = 0: the zero-regulation power factor: tan φ = R/X leading.
+
+**Loss:** 3 × 100² × 3 = 90 kW; delivered 1440 kW: 94.1%.
+
+**If P, Q are given:** ΔV = (RP + XQ)/V: the same formula in other clothes: chapter 7.
 :::remember **V_S ≈ V_R + I(R cos φ + X sin φ).**
 ```
 
@@ -7130,6 +7166,20 @@ $1/\sqrt{1.04}$
 $\cos\phi \approx 1/1.02 = 0.98$
 :::answer
 pf ≈ 0.98 lagging. Sense check: a feeder that is mostly resistance has the angle of its $Z$ close to 0°, so its worst load is one close to unity pf ✓.
+:::more **Pushing a cart just along its rails:** the push counts fully only in the direction of the rails.
+
+**Wrong turns**
+- tan φ = R/X = 5: that is for **zero** regulation (leading).
+- 0.2 as the pf.
+- 1: near, but not the maximum.
+
+**Proof in one line:** R cos φ + X sin φ = Z cos(θ − φ): greatest when φ = θ, the angle of the line ✓. The greatest drop is then I·|Z|.
+
+**For a transmission line** with X/R = 5: tan φ = 5: pf 0.196: any ordinary load is far away; there Q makes the drop.
+
+**What does it teach?** In low-voltage networks (much R) capacitors help the voltage little; there it is **active** power that moves the voltage: solar roofs at noon push it up. In high-voltage lines (much X) it is Q.
+
+**And minimum?** Zero at 90° − θ leading: the two special power factors belong together: learn them as a pair.
 :::remember **tan φ = X/R lagging.**
 ```
 
@@ -7171,6 +7221,20 @@ $(0.7333)^2 = 0.5378$
 $8.07\ \Omega$
 :::answer
 About 8 Ω. Sense check: $I = 150\text{ M}/(1.732\times110\text{ k}) = 787$ A, and $3\times787^2\times8.07 \approx 15$ MW ✓.
+:::more **From the lost flour one finds the size of the hole in the sack.**
+
+**Wrong turns**
+- 15/787²: factor 3 forgotten: 24 Ω.
+- 3 also in the formula with V_L: it has cancelled: S = √3VI.
+- Phase voltage in it.
+
+**Loss in per cent:** 10%: much for a line: 110 kV is too low for 150 MVA: at 220 kV the loss falls to a quarter: 3.75 MW.
+
+**In per unit:** base 150 MVA, 110 kV: Z_base = 80.7 Ω; loss 0.1 pu at I = 1 pu: R = 0.1 pu = 8.07 Ω ✓: the shortest way of all: R in pu = loss in pu at full current.
+
+**pf does not appear:** S was given, not P. If "150 MW at 0.8": S = 187.5: R would come out smaller.
+
+**How long is this line?** At 0.08 Ω/km: 100 km.
 :::remember **R = Loss·V²/S², in kV and MVA.**
 ```
 
@@ -7190,6 +7254,20 @@ $30 + 1.2 = 31.2$ MW
 $30/31.2 = 0.9615$
 :::answer
 96.2 %. Hand trick: $1.2/31.2 \approx 0.04$, so about 4 % is lost and 96 % arrives.
+:::more **Milk spilled on the way from the dairy to the town.**
+
+**Wrong turns**
+- 1.2/30 = 4% as loss, 96.0 as efficiency: near; divide by what was sent.
+- One phase only: 0.4 MW: 98.7%.
+- R of the whole line for go and return: in three-phase no return.
+
+**Where does the voltage enter?** 30 MW at 200 A: √3V·pf = 150 kV: about 96 kV at 0.9: it was not needed.
+
+**At half the load:** loss a quarter: 0.3/15.3: 98%: a line is best at **small** load, as it has (nearly) no constant loss: different from a transformer.
+
+**Economy:** 1.2 MW × 8760 h × 3 rupees = 3.2 crore a year at full load: so conductor size is chosen by Kelvin''s law: cost of wire = cost of losses.
+
+**With corona and leakage:** a small constant part is added.
 :::remember **Loss = 3I²R.**
 ```
 
@@ -7494,6 +7572,21 @@ $YZ + \dfrac{Y^2Z^2}{4}$
 $1$
 :::answer
 $AD - BC = 1$ ✓. For the short line: $1\times1 - Z\times0 = 1$ ✓.
+:::more **A bookkeeper''s cross-check:** if it is not 1, there is an error somewhere.
+
+**Wrong turns**
+- C = Y: this is the nominal T''s C; B then is Z(1 + YZ/4): π and T exchange their roles.
+- AC − BD.
+
+**When is it not 1?** Never for passive two-way networks (R, L, C, transformer, line). For amplifiers it is.
+
+**Two uses in exams:** (1) one of four values missing: C = (AD − 1)/B; (2) test of a given option.
+
+**A = D** means symmetrical: the same from both ends.
+
+**Example with numbers:** A = D = 0.95, B = j100: C = (0.9025 − 1)/j100 = j9.75 × 10⁻⁴ S ✓ positive capacitive: another sense check: C of a line must be nearly +j.
+
+**Units:** A, D none; B ohm; C siemens: a formula with wrong units falls out at once.
 :::remember **AD − BC = 1: a check for every line.** Here also A = D.
 ```
 
@@ -7530,6 +7623,20 @@ $0$
 $1$
 :::answer
 A short line of impedance $Z_1 + Z_2$, exactly as common sense says for two impedances in series ✓.
+:::more **Two hoses joined:** one longer hose.
+
+**Wrong turns**
+- Matrices added.
+- Multiplied element by element: B = Z₁Z₂.
+- Order changed: here without effect, in general it matters: the sending side stands on the left.
+
+**A less simple case:** line Z followed by a capacitor Y at the end: $\begin{bmatrix}1&Z\\0&1\end{bmatrix}\begin{bmatrix}1&0\\Y&1\end{bmatrix} = \begin{bmatrix}1 + YZ&Z\\Y&1\end{bmatrix}$; the other way round (capacitor first): D = 1 + YZ, A = 1. Compare ✓ order matters.
+
+**From these two bricks** (series Z, shunt Y) everything is built: π = Y/2, Z, Y/2: multiply three: example 1''s A ✓.
+
+**Two equal lines in parallel:** A and D the same, B half, C double: also asked: check: AD − BC ✓.
+
+**Two long lines in a row:** A = A₁A₂ + B₁C₂: not simply a product.
 :::remember **Cascade: multiply ABCD.**
 ```
 
@@ -7561,6 +7668,22 @@ $412.5$ kV
 :::answer
 About 412 kV: **higher** than the sending voltage.
 A second way, by plain circuit sense: at no load the circuit is just $j100$ in series with $-j3300$ (the receiving capacitor). By the potential divider, $V_R = 400\times\dfrac{3300}{3300 - 100} = 400\times1.03125 = 412.5$ kV ✓. The capacitor''s voltage is bigger than the source''s because the inductor and the capacitor partly cancel, leaving a smaller total impedance.
+:::more **A swing pushed at the right moment** goes higher than the hand that pushes.
+
+**Wrong turns**
+- 400 × 0.9697 = 388.
+- C taken as +j3300.
+- Both capacitors in the divider: the sending one lies directly at the source and does not matter.
+
+**Current at the sending end:** through Z: 400/√3 kV ÷ 3200 = 72 A, plus the first capacitor 70 A: together 142 A leading.
+
+**What helps?** A shunt reactor at the far end with 3300 Ω: cancels the capacitor: V_R = 400 kV exactly: rating 400²/3300 = 48.5 MVAr.
+
+**Why dangerous?** After a load rejection the voltage rises within milliseconds: arresters, transformers saturate.
+
+**Rule without calculation:** rise ≈ X/(2X_C whole) in form ω²LC/2: 3%: grows with length squared.
+
+**With frequency 52 Hz** after load rejection: 8% more rise.
 :::remember **V_R0 = V_S/|A|; |A| below 1 → rise.**
 ```
 
@@ -7578,6 +7701,24 @@ $143.75 - 132 = 11.75$ kV
 $11.75/132 = 0.089$
 :::answer
 About 8.9 %. Notice: using $(V_S - V_R)/V_R = 6/132 = 4.5\ \%$ would be wrong here, because at no load the receiving voltage is not $V_S$ but $V_S/A$.
+:::more **When the last guest leaves, the room gets bigger than it was at the start.**
+
+**Wrong turns**
+- 4.5%.
+- 138 × 0.96 = 132.5: then regulation 0.4%.
+- Divide by 138 or 143.75.
+
+**In words:** two effects: 6 kV drop from the load disappears, and 5.75 kV Ferranti rise appears.
+
+**For a short line** A = 1: both formulas agree: that is where the wrong habit comes from.
+
+**In GATE** often with |A| and angle: only the size counts for the regulation.
+
+**Can it be negative?** With leading load: V_R at full load higher than V_S/A.
+
+**What are the allowed limits?** In the grid 400 kV may be between 380 and 420: ±5%; at 132 kV +10% −10%: 143.75 kV is just inside 145.
+
+**Tap changers and reactors** keep the real change smaller than this number.
 :::remember **(V_S/|A| − V_R)/V_R.**
 ```
 
@@ -7605,6 +7746,22 @@ $23.9$ A
 $5.5$ MVAr
 :::answer
 About 24 A per phase, and the line makes about 5.5 MVAr all by itself, even at no load. It grows with **voltage** (both $V$ and $I_C$ rise) and with **length**. Topic 4 builds on this VAR.
+:::more **A line is a very long, thin capacitor:** wire above earth.
+
+**Wrong turns**
+- 132 kV in I_C: 41 A.
+- Q = V_ph²/X_C for all three phases: one third: 1.8.
+- MVAr = V_L²/X_C = 132²/3183 = 5.47 ✓ already three-phase.
+
+**Compared with the load:** SIL of 132 kV about 44 MW: the charging power is 12% of it.
+
+**Per km:** 0.055 MVAr; 220 kV: 0.15; 400 kV: 0.5 to 0.6; 765 kV: 2.3: with V².
+
+**At full load** the line''s coils take 3I²X: with 200 A and 40 Ω: 4.8 MVAr: nearly equal: near SIL ✓.
+
+**Who feels it?** At night the generators must take up these VArs (under-excited): near their stability limit: so reactors.
+
+**Switching off an empty line:** the breaker must cut 24 A capacitive: small but dangerous (restrikes): a special test for breakers.
 :::remember **Q = V²ωC (V line, C per phase).**
 ```
 
@@ -7944,6 +8101,23 @@ $1.6\times10^{5}$
 $\sqrt{16\times10^4} = 4\times10^2$
 :::answer
 $Z_c = 400\ \Omega$. (Notice how $1.6\times10^5 = 16\times10^4$ makes the root easy without a calculator.)
+:::more **A rope''s "stiffness" for a wave:** it does not matter how long the rope is.
+
+**Wrong turns**
+- l/c without the root: 160,000.
+- "Double length, double Z_c".
+- √(lc): this gives 1/v.
+- mH and nF not converted.
+
+**Typical values:** overhead 250 to 400 Ω (bundled conductors lower), cable 30 to 60 Ω: small L, large C.
+
+**What does it mean?** If the line ends in 400 Ω, the voltage is the same everywhere and nothing comes back: "flat line".
+
+**Speed here:** 1/√(1.6e-3 × 10e-9) = 2.5 × 10⁵ km/s: a bit below light.
+
+**Change one thing:** bundle conductors: l −25%, c +33%: Z_c × 0.75 = 300: SIL + 33%: why 400 kV lines have twin or quad bundles.
+
+**A dc resistance measurement** can never show Z_c: a meter sees only the wire: it is a property for waves.
 :::remember **Z_c = √(l/c): length does not matter.** About 400 Ω.
 ```
 
@@ -7965,6 +8139,21 @@ $100\times3300/2 = 165000$
 $\sqrt{165000} \approx 406$
 :::answer
 $|Z_c| \approx 406\ \Omega$. Sense check: close to the usual 400 Ω of an overhead line.
+:::more **The two half capacitors at the ends together are the whole one.**
+
+**Wrong turns**
+- √(100 × 3300) = 574: only one branch.
+- √(100/3300).
+
+**By open and short circuit:** Z_c = √(Z_oc·Z_sc): measured from one end: open: −j3300 ∥ (j100 − j3300) = −j1625; short: j100 ∥ −j3300 = j103: √(1625 × 103) = 409 ✓: this is a well-known exam formula, true for any line.
+
+**Angle:** Z 80°, Y 90°: Z_c = 406∠−5°: slightly capacitive, as losses are in the wire.
+
+**SIL at 400 kV:** 394 MW.
+
+**Length guess:** X = 100 Ω at 0.33 Ω/km: 300 km.
+
+**Nominal π against exact:** for 300 km the error is below 1%; at 600 km several per cent: then sinh and tanh corrections ("equivalent π").
 :::remember **Z_c = √(Z/Y), Y = 2 × one branch.**
 ```
 
@@ -8015,6 +8204,20 @@ $6000$ km
 $300\ \Omega$
 :::answer
 $v = 3\times10^5$ km/s, $\beta \approx 1.05\times10^{-3}$ rad/km, $\lambda = 6000$ km, $Z_c = 300\ \Omega$.
+:::more **One wave is as long as the way from Assam to Europe:** our lines are only small pieces of it.
+
+**Wrong turns**
+- β in rad per metre.
+- λ = 2π/β ✓ also 6000: use it as a check.
+- 60 Hz: 5000 km.
+
+**Why always the speed of light?** L and C of bare wires come from the same geometry: one up, the other down: lc is always 1/c²: so with Z_c known, both l and c are known: l = Z_c/v, c = 1/(Z_c·v): 300/3e5 = 1 mH/km ✓.
+
+**In a cable:** insulation with ε_r = 4: half the speed.
+
+**Special lengths:** λ/4 = 1500 km: open end: infinite voltage in theory (cos 90° = 0); λ/2 = 3000 km: V_R = −V_S: "half-wavelength line": seriously studied in China and Brazil.
+
+**0.06° per km**: 300 km: 18°: from this one number many tasks can be done in the head.
 :::remember **v = 1/√(lc), λ = v/f = 6000 km.**
 ```
 
@@ -8038,6 +8241,29 @@ $0.951$
 $420.6$ kV
 :::answer
 About 421 kV, a rise of about 5 %. Topic 4 explains where this rise comes from.
+:::more **The free end of a whip moves the most.**
+
+**Wrong turns**
+- 400 × cos 18° = 380.
+- Calculator in degrees with 0.314: cos = 0.99998.
+- 1/cos of 0.314°.
+
+**At the middle** (150 km from the end): 420.6 × cos 9° = 415.4 kV: most of the rise is already reached in the first half.
+
+**Table**
+
+| km | angle | V_R/V_S |
+|---|---|---|
+| 100 | 6° | 1.0055 |
+| 300 | 18° | 1.051 |
+| 500 | 30° | 1.155 |
+| 1000 | 60° | 2.0 |
+
+**So** long lines are cut into pieces by substations with reactors every 300 to 400 km.
+
+**With loss** the peak is slightly smaller.
+
+**With a reactor at the end** of the right size the voltage is 400 at both ends and has a small bump in the middle: 400/cos 9° = 405 kV.
 :::remember **V_R = V_S/cos βl. 0.06° per km.**
 ```
 
@@ -8286,6 +8512,22 @@ $400\times400 = 160000$
 $160000/400 = 400$
 :::answer
 SIL = 400 MW.
+:::more **A cyclist''s natural speed:** at it he neither pushes nor brakes.
+
+**Wrong turns**
+- V in volts with the answer in MW.
+- Phase voltage: V_ph²/Z_c = 133 MW: one phase.
+- "SIL = maximum power": no: only the balance point.
+
+**Below SIL:** the line makes VAr: voltage rises; above: it eats VAr: voltage falls.
+
+**Values:** 132 kV: 44 MW; 220: 121 to 132; 400: 400 to 600 (bundled 300 Ω: 533); 765: about 2300 with Z_c 254.
+
+**Real loading:** short lines up to 3 SIL (limit: heat), 300 km: 1.3 (limit: voltage), 600 km and more: below 1 (limit: stability): St. Clair curve: three limits in this order: a good theory question.
+
+**How is SIL raised?** Higher V (square!), bundling, compact towers, series capacitors (virtual Z_c smaller).
+
+**Current at SIL:** 577 A, in phase with the voltage all along.
 :::remember **SIL = V²/Z_c.**
 ```
 
@@ -8360,6 +8602,21 @@ $P_{max} \propto V^2$
 $(1/2)^2 = 1/4$
 :::answer
 $P/4$.
+:::more **Two people pull a rope at each end; both with half strength.**
+
+**Wrong turns**
+- P/2.
+- X in per unit "unchanged" but with other base: in ohms it is meant.
+
+**If only one end is halved:** P/2 ✓: a frequent variant.
+
+**The other way:** 220 → 400 kV on the same towers'' route: 3.3 times; at the same power the current is 0.55 and the loss 0.30.
+
+**With the same current** (heat limit) instead: only half: P = √3VI: short lines feel this one. So "effect of voltage" depends on which limit rules.
+
+**History:** 800 kV lines are often charged at 400 kV in the first years, till the load has grown: this question describes a real practice in India.
+
+**Transient stability** gets worse at the lower voltage: the angle for the same P rises: sin δ four times.
 :::remember **P_max ∝ V².**
 ```
 
@@ -8388,6 +8645,22 @@ not reliable enough
 each carries 250 MW normally; if one trips, the other can carry the full 500 MW
 :::answer
 A **400 kV double-circuit** line. A 220 kV line (SIL about 121 MW) would need many circuits; 765 kV (SIL about 1460 MW) would be far bigger than needed for 500 MW.
+:::more **Two bridges into a town are better than one wide one:** repairs, floods.
+
+**Wrong turns**
+- One 765 kV circuit "since it has enough".
+- Thermal limit only: twin conductors at 400 kV carry over 800 MW: heat is not the point at 300 km.
+- 220 kV double: 2 × 160.
+
+**What is the rule called?** N − 1: the network must survive the loss of any one part.
+
+**After the trip:** 500 MW on one circuit: 1.25 SIL: just within the curve, voltage help needed.
+
+**Costs:** double circuit on one tower: about 1.6 times a single one; but one tower fall takes both: for very important stations two separate routes.
+
+**Alternatives today:** series compensation 40%, HVDC (worthwhile from about 600 to 800 km).
+
+**Exam use:** first SIL by V²/Z_c, then factor from the curve, then N − 1: three steps for each "choose the voltage" question.
 :::remember **A big station needs two circuits.**
 ```
 
@@ -8445,6 +8718,24 @@ $0.314$ rad
 $0.314^2/2 = 0.0987/2 = 0.049$
 :::answer
 About 5 % rise (it agrees with 400 → 420.6 kV in topic 3). At 600 km it would be about four times larger (about 20 %).
+:::more **A small angle, but squared:** double the way, four times the rise.
+
+**Wrong turns**
+- 18²/2 = 162: radians!
+- (βl)² without ½: 10%.
+- Linear: 10% at 600 km.
+
+**Exactly at 600 km:** 1/cos 36° = 1.236: 23.6%: the approximation says 19.7: for larger angles use the cosine.
+
+**Another form:** ω²l²LC/2, with v = 1/√(LC): $\dfrac{\omega^2\ell^2}{2v^2}$: with ω = 314, l = 300, v = 3e5: 0.0493 ✓: this form is in many Indian books: "rise = ω²l²/18 × 10⁻¹⁰ × V" with l in km: the same.
+
+**At 60 Hz:** 1.44 times.
+
+**Which lines show it?** Lightly loaded EHV lines and cables.
+
+**Load needed to make it vanish:** SIL. A resistor of Z_c at the end: flat.
+
+**Shunt reactor sizes** in India: 50, 63, 80 MVAr at each end.
 :::remember **Rise ≈ (βl)²/2: 5 % at 300 km, 20 % at 600 km.**
 ```
 
@@ -8669,6 +8960,21 @@ $10\,000\times125$ V
 $1250$ kV
 :::answer
 1250 kV, travelling both ways, each wave carrying 5 kA. Check: $5\ \text{kA}\times250\ \Omega = 1250$ kV ✓. Even a modest stroke gives a voltage far above the line''s normal voltage, which is why lines need earth wires and arresters.
+:::more **A stone falls into the middle of a canal:** waves run both ways, each with half the water.
+
+**Wrong turns**
+- 10 kA × 250 = 2500 kV: one direction only.
+- At the **end** of the line or at a tower top other sums hold.
+
+**Is 1250 kV dangerous?** A 220 kV line stands about 950 kV: flashover; a 400 kV line 1425: survives this small stroke; typical strokes are 20 to 50 kA: therefore the earth wire must catch them.
+
+**Stroke into the earth wire or tower:** V = I × footing resistance (10 Ω: 100 kV) + tower inductance: good earthing decides: bad earth → "back flashover".
+
+**Speed:** 300 m per µs: 30 km in 0.1 ms.
+
+**On the way** the wave gets flatter by corona: an advantage.
+
+**Energy:** V × I × time: 1250 kV × 10 kA × 50 µs = 0.6 MJ: small energy, huge power.
 :::remember **V = I·Z_c/2.**
 ```
 
@@ -8752,6 +9058,20 @@ $\Gamma = +1$
 $1 + 1 = 2$ pu
 :::answer
 2 pu (then it decays towards zero with time constant $L/Z_1$).
+:::more **A heavy closed door:** at the first push it does not move, then it slowly gives way.
+
+**Wrong turns**
+- 0: this is for the capacitor.
+- 1 pu.
+- "Final value 2": in the end the coil is a short circuit: 0.
+
+**Time function:** $v = 2e^{-tZ_1/L}$; for a capacitor $v = 2(1 - e^{-t/Z_1C})$: 0 → 2.
+
+**From Thevenin:** each line end is seen as a source of 2V behind Z₁: then ordinary circuit theory: this is the best tool: load R: 2V·R/(R + Z₁) ✓ = τV.
+
+**What does it mean for equipment?** A transformer winding is first an open end: doubled voltage: so an arrester must stand close before it. A capacitor (or a piece of cable) in front flattens the steep wave: surge absorber.
+
+**L with 10 mH, Z₁ 400:** τ = 25 µs.
 :::remember **Coil: first open (2V). Capacitor: first short (0).**
 ```
 
@@ -8765,6 +9085,19 @@ Reflection coefficient.
 $0$
 :::answer
 0: the wave is fully absorbed, nothing comes back.
+:::more **A tunnel that opens into another tunnel of the same width:** no echo.
+
+**Wrong turns**
+- "All reflected, as it ends".
+- 300 Ω of **coil** reactance: that is no matching: a resistor is needed.
+
+**Voltage and current at the end:** 1 pu and 1/300: like in the middle of an endless line.
+
+**Neighbouring values:** 600 Ω: +1/3; 150 Ω: −1/3; open +1; short −1: sign tells: larger than Z_c: plus.
+
+**Where is it used?** Aerial cables (75 Ω), Ethernet (100 Ω), CAN bus (120 Ω at both ends): without them bits get echoes. In power lines nobody puts such a resistor (it would eat SIL), but a **load** of SIL acts so ✓: the link between this lesson and the last.
+
+**Current coefficient:** always −Γ.
 :::remember **R = Z_c: no reflection.**
 ```
 
@@ -8784,6 +9117,22 @@ $-300/500 = -0.6$
 $-0.6\times50 = -30$ kV
 :::answer
 20 kV goes into the cable; −30 kV comes back. Check: $50 + (-30) = 20$ ✓ (same voltage both sides).
+:::more **A wide road meets a road that is easy to enter:** the cable takes much current at little voltage.
+
+**Wrong turns**
+- τ = Z₂/(Z₁ + Z₂) = 0.2: factor 2.
+- Γ = +0.6.
+- Reflected power forgotten: energy check.
+
+**Energy:** in: 50²/400 = 6.25 MW; into the cable 20²/100 = 4; back 30²/400 = 2.25 ✓ sum.
+
+**Currents:** in 125 A; reflected −(−30)/400 = +75; transmitted 200 A ✓.
+
+**From cable to line** (turned round): τ = 1.6: 20 kV → 32 kV: the voltage rises: at the far end of a short cable the wave goes back and forth and climbs step by step to 50 kV: so the protection by a cable lasts only for its travel time.
+
+**At an open transformer** behind the cable: 20 → 40 kV first.
+
+**With a junction of three lines:** Z₂ = parallel value.
 :::remember **τ = 2Z₂/(Z₁ + Z₂), Γ = τ − 1.**
 ```
 
@@ -8813,6 +9162,20 @@ $100 + 50 = 150$ kV
 $150 - 25 = 125$ kV
 :::answer
 200, 100, 150, 125, … The swings shrink by half each round trip, and the voltage settles at **133.3 kV**, which is the source EMF $E$, as it must be: in the end no current flows into an open line, so the source''s internal resistance drops nothing. For a 300 km overhead line, $T = 300/(3\times10^5)$ s $= 1$ ms, so all this is over in about 10 ms.
+:::more **A ball between a hard wall and a soft wall:** each time it comes back with half the height and upside down.
+
+**Wrong turns**
+- Final value 200.
+- Γ_S = +0.5: R_s is **smaller** than Z_c: minus.
+- Arrival times 2T, 4T: at the open end odd multiples of T.
+
+**Sum as a series:** 200(1 − 0.5 + 0.25 and so on) = 200/1.5 = 133.3 ✓.
+
+**A lattice diagram** (Bewley): zigzag lines between two vertical ones, with the factor at each turn: draw it: no mistakes.
+
+**If R_s = Z_c:** launched E/2, doubled to E at the open end, and quiet for ever after T: matched source: used in pulse technique.
+
+**If R_s = 0:** launched E; 2E, 0, 2E, 0: endless square wave: real lines damp it: closing an empty line gives up to 2 pu: therefore closing resistors of 400 Ω in EHV breakers ✓ this example in practice.
 :::remember **Open end doubles each arriving wave. End value: plain divider.**
 ```
 
@@ -9065,6 +9428,19 @@ $P = 0$
 :::step (b) $Q_R = (1.05 - 1) \div 0.5$
 $0.10$ pu
 :::answer $\ans{(a)\ P = 0.35,\ Q\ \text{only}\ 0.03;\ (b)\ P = 0,\ Q = 0.10\ \text{pu}}$
+:::more **Two water towers and a pipe:** here the angle is the slope for P, the size the slope for Q.
+
+**Wrong turns**
+- δ in the calculator in radians.
+- "Power flows from higher voltage to lower": active power goes from the **leading** angle, even against the voltage height.
+
+**What if both?** 1.05 and 10°: P = 0.365; Q_R = (1.05 × 0.985 − 1)/0.5 = 0.068: about the sum of the two cases ✓: nearly independent: this is why load-flow programs separate both ("fast decoupled").
+
+**When does it fail?** Lines with much R (low voltage): then the roles mix or even exchange.
+
+**In the control room:** P: valve of the turbine (δ); Q: excitation and tap changers (V). "One hand on steam, one on the field."
+
+**Sign of −0.03:** the receiving end must **give** 0.03 pu: the line''s coil needs VAr from both sides.
 :::remember **P ~ δ, Q ~ ΔV.**
 ```
 
@@ -9088,6 +9464,24 @@ $2000 \times 0.5 = 1000$ W
 :::step $Q_1 = (V_1^2 - V_1V_2\cos\delta)/X$
 $(10000 - 8660) \div 5 = 268$ VAr
 :::answer $\ans{1000\ \text{W and}\ 268\ \text{VAr (sent by bus 1)}}$
+:::more **The leader pays, the follower receives;** but both pay for the coil in between.
+
+**Wrong turns**
+- 2000 as the answer: sin forgotten.
+- Q₁ with sin instead of cos.
+- Phase or line? single phase here.
+
+**Bus 2:** by symmetry it also gives 268 VAr; coil takes 536: check: I = |V₁ − V₂|/X = 51.76/5 = 10.35 A; I²X = 536 ✓.
+
+**P at both ends the same:** the coil takes no P.
+
+**With R** things change: P₁ − P₂ = I²R.
+
+**With V₁ = 110:** P = 1100; Q₁ = (12100 − 9526)/5 = 515; Q₂ received = (9526 − 10000)/5 = −95: bus 2 still gives a bit.
+
+**At δ = 90°:** P_max = 2000 W; Q₁ = 2000 as well: at the limit of stability the line eats as much Q as it carries P: voltage help needed.
+
+**GATE asks** exactly this example with a pure inductance: two minutes, 2 marks.
 :::remember **P = V₁V₂ sin δ/X, Q₁ = (V₁² − V₁V₂ cos δ)/X.**
 ```
 
@@ -9130,6 +9524,22 @@ An 800 kV line can transfer at most $\given{P}$. It is run at $\given{400\ \text
 :::step $P_{max} \propto V^2$: ratio $(400/800)^2$
 $0.25$
 :::answer $\ans{0.25P}$
+:::more **Two factors, each halved.**
+
+**Wrong turns**
+- 0.5.
+- 0.0625: fourth power.
+- "X changes with voltage": not in ohms.
+
+**In per unit:** on the 800 kV base V = 0.5 at both ends: 0.25 ✓.
+
+**At the same power as before** (say P/8): sin δ was 0.125, is now 0.5: 7.2° → 30°: the reserve to 90° shrinks.
+
+**How to get the lost power back?** Series compensation of 75%: X/4: too much: resonance danger; so only partly.
+
+**The same idea elsewhere:** torque of an induction motor ∝ V²: at 80% voltage 64%; heat of a heater ∝ V²; reactive power of capacitors ∝ V²: "square with voltage" appears in half of electrical engineering: only the current-limited things go straight.
+
+**With both 5% low:** 0.9025: a heavily loaded grid loses 10% of its limit just when it needs it.
 :::remember **¼.**
 ```
 
@@ -9151,6 +9561,22 @@ $P_{max} = 400^2 \div 60 = 2667$ MW
 :::step New angle
 $\sin\delta = 800 \div 2667 = 0.3$, $\delta = 17.5^\circ$
 :::answer $\ans{P_{max}\ 1600 \to 2667\ \text{MW};\ \delta\ 30^\circ \to 17.5^\circ}$
+:::more **Cutting a corner of a long road:** the same car now needs less of a slope.
+
+**Wrong turns**
+- 1600 × 1.4 = 2240: divide by 0.6.
+- X = 140.
+- δ falls in proportion: 18°: nearly, but it is sin.
+
+**Reserve before instability:** (P_max − P)/P_max: 50% → 70%. Or in margin: 800 → 1867 MW.
+
+**Why not 100%?** P_max infinite on paper, but the line would react wildly, resonance with the generator shaft (sub-synchronous resonance broke a shaft at Mohave in 1970), high voltage on the capacitor at faults. Usual 25 to 70%.
+
+**Thyristor-controlled (TCSC):** changes X within milliseconds: damps swings: Raipur-Rourkela, Kanpur-Ballabhgarh in India.
+
+**Or a second line in parallel:** X = 50: 3200 MW: more, but dear.
+
+**Reactive balance:** the capacitor makes Q ∝ I²: helps itself: more load, more help: unlike the shunt capacitor.
 :::remember **P_max = V²/(X_L − X_C).**
 ```
 
@@ -9326,6 +9752,22 @@ $(1 \times 3 + 2 \times 2) \div 11 = 0.636$ kV, that is 5.8 %
 :::step With the capacitor the feeder carries only $2 - 1.5 = 0.5$ MVAr
 $(3 + 2 \times 0.5) \div 11 = 0.364$ kV, that is 3.3 %
 :::answer $\ans{\text{drop falls from 5.8 \% to 3.3 \%}}$
+:::more **Growing vegetables in your own garden** instead of carrying them from the city: the road stays free.
+
+**Wrong turns**
+- Result as volts: MW·Ω/kV = kV.
+- Phase voltage below.
+- 3 + 0.5 only: X forgotten.
+
+**Other gains:** current from 189 to 160 A; loss from 107 to 76 kW: −29%.
+
+**Full compensation:** Q = 0: 0.273 kV: 2.5%: the rest comes from R·P: capacitors cannot remove it.
+
+**Too much of it:** at night, P = 0.5, Q = 0.3 − 1.5 = −1.2: (0.5 − 2.4)/11 = −0.17 kV: the voltage **rises** above the sending end: so capacitors are switched in steps.
+
+**Where to put it?** For evenly spread load: two thirds of the length, two thirds of the Q: a famous rule.
+
+**What is needed for zero drop?** RP + XQ = 0: Q = −1.5 MVAr: capacitor 3.5: seldom worthwhile.
 :::remember **ΔV ≈ (RP + XQ)/V.**
 ```
 
@@ -9356,6 +9798,22 @@ $0.81$
 :::step $50\times0.81$
 $40.5$ MVAR
 :::answer $\ans{40.5\ \text{MVAR}}$
+:::more **A sponge that sucks less, the lower the water stands.**
+
+**Wrong turns**
+- 45: linear.
+- 50/0.81 = 61.7.
+- Line and phase: the ratio is the same.
+
+**Good or bad?** Voltage low: the reactor takes less: helps a little by itself; a **capacitor** at low voltage gives less just when it is needed: 81%: bad: the reason for SVC and STATCOM (the last gives constant **current**: 90%).
+
+**At 420 kV:** 55.1 MVAr: takes more when needed ✓.
+
+**Reactance:** 400²/50 = 3200 Ω: 360²/3200 = 40.5 ✓ second way.
+
+**Which reactor may be switched off at 360 kV?** All: they pull down the voltage further: first duty of the operator: open shunt reactors, then switch on capacitors.
+
+**Two of them in parallel:** 81.
 :::remember **Q = Q_r·(V/V_r)².**
 ```
 
@@ -9369,6 +9827,24 @@ $0.9604/0.96 = 1.0004$
 :::step $100\times1.0004$
 $100.04$ MVAR
 :::answer $\ans{100.04\ \text{MVAR}}$
+:::more **A lazy pendulum gets easier to pull at slow rhythm.**
+
+**Wrong turns**
+- V²·f: capacitor: 92.2.
+- 98 or 96.
+- 0.98/0.96.
+
+**Quick by small changes:** −2% twice = −4%, and +4% from f: 0 ✓: mental answer 100.
+
+**Same for a capacitor:** −4% − 4% = −8%.
+
+**Magnetic flux** goes as V/f: 0.98/0.96 = 1.02: 2% more: near saturation: overfluxing: for transformers there is a V/f relay ✓.
+
+**When would the grid have 48 Hz?** In great emergencies; India''s band is 49.90 to 50.05 Hz: today such a question is theory, but the exam likes it.
+
+**Induction motor load** at lower f: P falls (fan ∝ f³), Q rises: grid voltage falls too: a dangerous combination.
+
+**In general:** write Q = V²/(2πfL), take the ratio of the changed quantities: never memorise special cases.
 :::remember **Reactor: V²/f. Capacitor: V²·f.**
 ```
 
@@ -9404,6 +9880,22 @@ $16 - 9 = 7$ MVAR
 :::step Loss goes as $1/\text{pf}^2$: $(0.6/0.8)^2$
 $0.5625$
 :::answer $\ans{7\ \text{MVAR; the line loss falls to about 56 \% of what it was}}$
+:::more **A beer with much foam:** the glass is full, but little to drink: the capacitor skims the foam.
+
+**Wrong turns**
+- P(cos φ₂ − cos φ₁).
+- Q_C = 12 × (0.8 − 0.6).
+- "Motor current falls": only the **line** current falls; the motor''s own stays.
+
+**In apparent power:** 20 → 15 MVA: 5 MVA of the transformer free: can feed 4 MW more at 0.8.
+
+**Until where?** To 1.0 needs 16 MVAr in all: the first 7 save 44% of the loss, the other 9 only 20% more: diminishing gain: 0.95 is usual.
+
+**Capacitor size** at 11 kV, delta: C = Q/(3ωV²) = 61 µF per phase; star: 3 times as much capacitance.
+
+**Not directly at a motor in star-delta or with too much C:** self-excitation after switching off.
+
+**Table:** tan φ: 0.6 → 1.333; 0.8 → 0.75; 0.9 → 0.484; 0.95 → 0.329.
 :::remember **Q_C = P(tan φ₁ − tan φ₂). Loss ∝ 1/pf².**
 ```
 
@@ -9419,6 +9911,22 @@ $3$ MVAR
 :::step $\cos\phi = 4/\sqrt{16 + 9}$
 $0.80$
 :::answer $\ans{0.80\ \text{lagging}}$
+:::more **The curtain falls: now one sees the mess behind it.**
+
+**Wrong turns**
+- 1 − 2 = −1: leading.
+- 0.97 lowered by a guess.
+- MVA 4/0.97 mixed with MW.
+
+**What happens in the feeder?** Current from 4.12 to 5 MVA: +21%; loss +47%; voltage falls (X·ΔQ): then motors slow and take still more current.
+
+**How does one protect?** Several steps instead of one large bank: if one of four fails, pf = 0.936.
+
+**Turned round** (usual form): "4 MW at 0.8, 2 MVAr added: new pf": 4/√(16 + 1) = 0.97 ✓ the same picture.
+
+**Penalty:** many electricity boards charge extra below 0.9 or 0.85: a tripped bank shows itself in the bill at the end of the month.
+
+**3-4-5:** 4 MW, 3 MVAr, 5 MVA: examiners use this triangle: recognise it and the answer is 0.8 without a calculator.
 :::remember **Q_load = Q_net + Q_C.**
 ```
 

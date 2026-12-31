@@ -95,6 +95,28 @@ $0.5$
 :::step $e_{ss} = \dfrac{1}{1 + 0.5}$
 $\dfrac{1}{1.5} = 0.667$
 :::answer $\ans{e_{ss} = 0.67}$. Check: $T(0) = \dfrac{0.5}{1.5} = \dfrac13$, so the output settles at $1/3$ and the error is $1 - 1/3 = 2/3$ ✓.
+:::more **A spring balance:** it must stretch to show anything: without error no force.
+
+**Wrong turns**
+- $\dfrac{1}{K_p} = 2$.
+- 0.5.
+- Error in per cent of the output.
+
+**With more gain:** K = 18 in front: K_p = 9: 10%. K = 198: 1%. But then ζ = $\dfrac{3}{2\sqrt{200}} = 0.11$: it swings wildly: accuracy against calmness: the main conflict of the whole subject.
+
+**How to get zero:** an integrator (PI): type 1. Not by gain.
+
+**For a step of 5:** 5 × 0.667 = 3.33: output 1.67.
+
+**The table to know**
+
+| type | step | ramp | parabola |
+|---|---|---|---|
+| 0 | 1/(1 + K_p) | ∞ | ∞ |
+| 1 | 0 | 1/K_v | ∞ |
+| 2 | 0 | 0 | 1/K_a |
+
+Only one finite number in each row: on the diagonal.
 :::remember **Type 0, step: 1/(1 + K_p).**
 ```
 
@@ -109,6 +131,20 @@ $K_v = 20/4 = 5$
 :::step $e_{ss} = 1/K_v$
 $1/5 = 0.2$
 :::answer $\ans{e_{ss} = 0.2}$. A ramp of slope 3 would give $3\times0.2 = 0.6$.
+:::more **A dog on a leash behind a cyclist:** the same speed, always the same distance.
+
+**Wrong turns**
+- $\dfrac{1}{1 + K_v}$: this belongs to the step.
+- $K_v = 20$: the 4 below forgotten.
+- 0: "type 1".
+
+**In time:** by $\dfrac{2\zeta}{\omega_n}$: ω_n = √20, 2ζω_n = 4: $\dfrac{4}{20} = 0.2$ ✓: general for $\dfrac{\omega_n^2}{s(s + 2\zeta\omega_n)}$.
+
+**Unit:** the output is 0.2 s late: at a slope of 10 rad/s: 2 rad.
+
+**Halve the error:** gain 40: ζ falls from 0.447 to 0.316. With a lag compensator instead: gain only at low frequencies: chapter 6.
+
+**Check of stability** is not only for form: with $\dfrac{20}{s(s + 4)(s + 1)}$ the formula still gives a number (0.2), but s³ + 5s² + 4s + 20 has 5·4 = 20: just on the edge: no steady state at all: this is how GATE hides a trap.
 :::remember **Type 1, ramp: slope/K_v.** Check stability first.
 ```
 
@@ -121,6 +157,19 @@ $K_v = \infty$
 :::step $e_{ss} = 1/K_v$
 $1/\infty = 0$
 :::answer $\ans{\text{zero}}$. Two integrators: one to hold position, one to hold speed.
+:::more **A cyclist who can hold the speed by himself:** no leash needed.
+
+**Wrong turns**
+- $\dfrac1K$.
+- "Constant error as in type 1".
+
+**What does it follow with a constant error?** The parabola $\dfrac{t^2}{2}$: 1/K_a: constant acceleration.
+
+**Why not always type 2 or 3, then?** Each integrator brings −90°: two of them −180°: the loop stands at the edge of instability from the start: it needs a zero (PI or lead) to live. So: as few integrators as the task allows.
+
+**Rule:** the loop must contain a model of the input: step 1/s, ramp 1/s², sine ω: poles ±jω ("internal model principle"): for a sine without error one puts a resonant controller into inverters: PR control.
+
+**Where?** Radar that follows a plane, a machine tool, the PLL in every grid inverter: the grid's angle is a ramp: type 2 gives zero angle error ✓.
 :::remember **Error zero if the type is above the input's order.**
 ```
 
@@ -137,6 +186,23 @@ $3/5 = 0.6$
 :::step Add
 $0 + 0.6 = 0.6$
 :::answer $\ans{e_{ss} = 0.6}$. If the input had a $t^2$ part too, the error would be infinite (type 1 cannot follow a parabola).
+:::more **A letter with two pages:** answer each page, then put both in one envelope.
+
+**Wrong turns**
+- $\dfrac{2}{1 + K_p}$ with K_p = 5.
+- $\dfrac{3}{1 + 5}$.
+- 2 + 0.6.
+- Slope 3 taken as K.
+
+**With + t² in the input:** t² = 2 · (t²/2): error 2/K_a: K_a = 0 in type 1: infinite.
+
+**With a sine part:** no constant error; amplitude $\left|\dfrac{1}{1 + G(j\omega)}\right|$ times: never by the final value theorem: it is not allowed there: GATE's trap: "r(t) = sin t: e_ss by the theorem = 0" is wrong.
+
+**Stability:** s² + 2s + 10 ✓.
+
+**What would K have to be for an error of 0.1?** $K_v = 30$: gain 60: ζ = 1/√60 = 0.13: too lively: tacho needed: examples 9 and 10.
+
+**Disturbance** is also just one more input: its error is added in the same way.
 :::remember **Step in type 1: 0. Ramp: slope/K_v.**
 ```
 
@@ -158,6 +224,19 @@ $1$
 :::step $e_{ss} = 1 - 1$
 $0$
 :::answer $\ans{\text{zero}}$. Its $G(s) = \dfrac{T}{1 - T} = \dfrac{4}{s^2 + 0.4s} = \dfrac{4}{s(s + 0.4)}$ is type 1 ✓.
+:::more **The end tells the story:** output 1, wanted 1: nothing missing.
+
+**Wrong turns**
+- G and T mixed: $K_p = T(0) = 1$: error 0.5: a very common mistake. T is already closed!
+- 0.1 = 0.4/4: that is the ramp error ✓ (2ζ/ω_n).
+
+**When is $e = 1 - T(0)$ allowed?** Unity feedback and stable. Here ζ = 0.1: stable, but swings long: 73% overshoot: the end value alone says nothing about the way there.
+
+**For a ramp from T:** $\lim\dfrac{1 - T}{s} = \dfrac{0.4}{4} = 0.1$ ✓.
+
+**Quick rule from coefficients:** last ones equal → step error 0; last two equal → ramp error 0; last three → parabola 0. So $\dfrac{0.4s + 4}{s^2 + 0.4s + 4}$ follows a ramp exactly.
+
+**If T(0) = 0.9:** error 10%: G is type 0 with K_p = 9.
 :::remember **e = 1 − T(0).**
 ```
 
@@ -172,6 +251,20 @@ $\dfrac{s + a - K}{s^2 + as + b}$
 :::step Let $s \to 0$
 $\dfrac{a - K}{b}$
 :::answer $\ans{e_{ss} = \dfrac{a - K}{b}}$. If $K = a$ it becomes zero: the zero in $T(s)$ makes the loop type 2.
+:::more **Compare top and bottom from behind:** b and b: step fine; K and a: if equal, also the ramp.
+
+**Wrong turns**
+- $\dfrac ab$: numerator zero overlooked.
+- $\dfrac{K - a}{b}$: sign: with K > a the output runs **ahead** of the ramp: negative error: possible!
+- 0: "since T(0) = 1".
+
+**By G:** $G = \dfrac{Ks + b}{s(s + a - K)}$: $K_v = \dfrac{b}{a - K}$ ✓.
+
+**Numbers:** a = 6, b = 25, K = 2: 0.16; K = 6: zero.
+
+**The price of the zero:** more overshoot: with K = 6: $\dfrac{6s + 25}{s^2 + 6s + 25}$: step overshoot about 25% instead of 9.5%. A type-2 loop **always** overshoots on a step: since the area of the error must be zero: what is missing at first must be too much later: a beautiful argument, asked in words.
+
+**Where does such a zero come from?** PI or PD controller in the forward path.
 :::remember **e = lim (1 − T)/s.** K = a: zero.
 ```
 
@@ -205,6 +298,20 @@ $1 - 2 = -1$
 :::step Check with $G_{eq} = \dfrac{5}{s(s+2) + 2.5 - 5} = \dfrac{5}{s^2 + 2s - 2.5}$: $K_p = G_{eq}(0)$
 $5/(-2.5) = -2$, so $e_{ss} = \dfrac{1}{1 + (-2)} = -1$ ✓
 :::answer Actuating error $\ans{0}$, true error $\ans{-1}$ (the output settles at 2, not 1). The sensor reads only half the output, so the loop happily drives "what it sees" to 1, which makes the real output 2. The lesson: the sensor's DC gain must be 1 (or allowed for).
+:::more **A scale that shows half the weight:** the shopkeeper puts on goods until it shows 1 kg: you get 2 kg.
+
+**Wrong turns**
+- Error 0: "type 1".
+- 0.5.
+- Stability forgotten.
+
+**Two errors, two meanings:** actuating error = r − H·c (what the loop sees): 0. True error = r − c (what you want to know): −1. In questions with H ≠ 1 look which one is defined.
+
+**Repair:** multiply the reference by H (= 0.5), or correct the sensor.
+
+**If H = 1 at dc but slow** ($\dfrac{1}{0.1s + 1}$): the end value is right, only the way there changes.
+
+**Practical moral:** more gain or an integrator cannot repair a wrong **sensor**: "the loop is only as good as its measurement". Errors in G are pressed down by (1 + GH), errors in H pass fully: sensitivity $S_H^T \approx -1$, $S_G^T \approx 0$: from chapter 1 ✓.
 :::remember **Output = 1/H.** Actuating error ≠ true error.
 ```
 
@@ -233,6 +340,20 @@ $e_{ss,D} = -\dfrac{1}{0 + 10} = -0.1$
 :::step Loop B: $1/G_2 = s + 2 \to 2$, $G_1 = 10/s \to \infty$
 $e_{ss,D} = -\dfrac{1}{2 + \infty} = 0$
 :::answer Loop A: $\ans{-0.1}$; Loop B: $\ans{0}$. Physical reason: a constant load torque must be cancelled by a constant motor torque. In A that torque comes from $10\times e$, so the error cannot be zero. In B the integrator can hold a constant output with zero input, so it supplies the torque while the error is zero. **To reject a disturbance, the integrator must be before the point where it enters.**
+:::more **A shop assistant who remembers:** if a customer presses all day, only someone with memory learns to push back without being told each time.
+
+**Wrong turns**
+- "Type 1, so all errors are zero": type counts for the **reference**; for the disturbance only integrators **before** its entry count.
+- Sign ignored: −: the output is pushed up by a positive D.
+- −10.
+
+**Formula:** output due to D: $\dfrac{G_2}{1 + G_1G_2}$ → A: $\dfrac{1}{G_1(0)} = 0.1$ ✓.
+
+**More gain in A:** G₁ = 100: 0.01, but swings.
+
+**PI controller** $G_1 = 10 + \dfrac{5}{s}$: both: quick **and** without error: that is why nearly every speed controller of a motor is a PI: load torque is just such a disturbance: speed returns to its value.
+
+**Load frequency control:** the governor alone leaves a frequency error (droop); the integral of the area error brings 50 Hz back: the same example at the size of a country.
 :::remember **Then the disturbance is wiped out.**
 ```
 
@@ -285,6 +406,22 @@ $2 + 2 = 4$, so $\zeta' = 4/(2\times4) = 0.5$ ✓, $M_p = 16.3\ \%$
 :::step New $K_v' = \dfrac{16}{4}$, ramp error $1/4$
 $0.25$
 :::answer Overshoot falls from $\ans{44\ \%}$ to $\ans{16.3\ \%}$ and settling time halves ($4/1 = 4$ s to $4/2 = 2$ s), but the ramp error doubles from $\ans{0.125}$ to $\ans{0.25}$.
+:::more **A brake that works only while moving:** it does not disturb the rest position, but slows the way.
+
+**Wrong turns**
+- $K_t$ = 0.25.
+- Tacho reduces ω_n: no: only the middle term changes.
+- Error halves.
+
+**Where does the ramp error come from?** At constant speed the tacho gives a constant signal which has to be paid by an error: $\dfrac{2 + 2}{16} = 0.25$ ✓.
+
+**PD in the forward path instead:** $G_c = 1 + T_ds$: the same damping, and the ramp error **stays** 0.125 (K_v unchanged), but it adds a zero (more overshoot than 16%) and amplifies noise. This comparison is a favourite: "derivative feedback or derivative of the error".
+
+**In a motor drive** the tacho is the inner speed loop: position control with inner speed control.
+
+**Overshoot 44 → 16%:** from the table ζ = 0.25 → 44%.
+
+**With K_t = 0.375:** ζ = 1: no overshoot, ramp error 0.5.
 :::remember **ζ up, K_v down.**
 ```
 
@@ -301,6 +438,21 @@ $\sqrt K = 8$, $K = 64$
 :::step $2 + 64K_t = 8$
 $64K_t = 6$, $K_t = 0.094$
 :::answer $\ans{K = 64,\ K_t = 0.094}$: $\zeta = 0.5$ (16.3 % overshoot), ramp error 0.125, and faster too ($\omega_n = 8$, $t_s = 4/4 = 1$ s). Neither the gain alone nor the tacho alone could do this.
+:::more **Two taps, hot and cold:** with one tap you can choose either amount or warmth, with two both.
+
+**Wrong turns**
+- Changing one after the other as if independent: K changes the damping as well, K_t the ramp error: both equations must hold **together**.
+- $K_t$ from the old K.
+
+**Check:** s² + (2 + 64 × 0.09375)s + 64 = s² + 8s + 64: ω_n = 8, ζ = 0.5 ✓; K_v = 64/8 = 8 ✓.
+
+**The price:** gain four times higher: the amplifier must deliver 64 times the error: with a step of 1 rad perhaps 64 V: does the motor stand it? And noise is amplified too. Nothing is free in control.
+
+**In general with this structure:** $K_v = \dfrac{\omega_n}{2\zeta}$: for given ζ a small ramp error always means a fast loop.
+
+**If the speed is also given** (three wishes): a further element is needed: lead-lag, or an integrator: chapter 6.
+
+**A good last exercise:** do it for ζ = 0.7 and ramp error 0.1: ω_n = 14, K = 196, K_t = 0.09.
 :::remember **K sets the ramp error, K_t the damping.**
 ```
 

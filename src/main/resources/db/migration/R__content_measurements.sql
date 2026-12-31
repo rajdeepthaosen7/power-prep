@@ -1858,6 +1858,19 @@ $0.1$
 $425\ \Omega$
 :::answer
 425 Ω.
+:::more **A pair of scales with unequal arms:** the short side carries ten times the weight of the long one.
+
+**Wrong turns**
+- 42 500 Ω: ratio turned round. Ask: P is the small ratio arm and stands beside R: so R is the smaller one too.
+- P and S as neighbours: draw the square: R is joined to P, S to Q (or the way the book draws it): the products of **opposite** arms are equal: P·S = Q·R: 425 000 both ✓.
+
+**How finely can one read?** S in steps of 1 Ω: R in steps of 0.1 Ω: that is why one takes the ratio 0.1.
+
+**With a ratio of 1:** S = 425: only three digits. With 0.01: S = 42 500: a better resolution, but less sensitivity: the arms are too unequal.
+
+**Error:** P, Q ±0.05%, S ±0.1%: R ±0.2%: 0.85 Ω.
+
+**What does not matter:** battery voltage, galvanometer scale and resistance. What does: contact resistances (below 1 Ω: Kelvin double bridge) and thermal voltages: therefore measure with the battery reversed too and take the mean.
 :::remember **R = S·P/Q.**
 ```
 
@@ -1883,6 +1896,27 @@ $0.25$ V
 $25$ mV/Ω
 :::answer
 About 0.25 V; sensitivity 25 mV/Ω.
+:::more **Four children on a cross-shaped seesaw:** one gets a bit heavier: the seesaw tips by a quarter of it.
+
+**Wrong turns**
+- 1 V: $E\,\dfrac{\Delta R}{R}$: the 4 forgotten.
+- 50 mV/Ω: half.
+
+**Exact value:** $100\left(\dfrac{1010}{2010} - \dfrac12\right) = 0.2488$ V: 0.5% less than 0.25: the bridge is slightly curved: error about $\dfrac12\dfrac{\Delta R}{R}$.
+
+**More active arms:**
+
+| arms that change | output |
+|---|---|
+| 1 (quarter bridge) | E/4 · x |
+| 2 (half bridge) | E/2 · x |
+| 4 (full bridge) | E · x |
+
+In a load cell two gauges are stretched and two pressed: full bridge: four times the signal, exactly linear, and temperature cancels itself. GATE likes this comparison.
+
+**Heat:** 50 V on 1 kΩ: 2.5 W: too much for real resistors: in practice 5 to 10 V.
+
+**With a galvanometer:** Thevenin: 0.25 V behind 1 kΩ.
 :::remember **ΔV = (E/4)·ΔR/R.**
 ```
 
@@ -1907,6 +1941,18 @@ $12\times303/603 = 6.02985$ V
 :::step Subtract.
 $29.85$ mV
 :::answer $\ans{V_0 = 29.85\ \text{mV}}$
+:::more **The gauge is a thin foil:** with too much current it heats itself and shows a stretch that does not exist. So the current limit comes first.
+
+**Wrong turns**
+- 0.02 × 300 = 6 V as the supply: it is the voltage of one arm.
+- 0.02 × 1200.
+- The current of the gauge taken as 20 mA **after** the change: tiny difference: ignore.
+
+**How large is the stretch?** Gauge factor 2: $\dfrac{\Delta R}{R} = 2\varepsilon$: ε = 0.005 = 5000 microstrain: very much: steel works at below 1500. So real outputs are some millivolts: an amplifier with high common-mode rejection is needed: both points stand at 6 V, and only 30 mV of difference count.
+
+**CMRR question from it:** 6 V common, 30 mV signal: for 1% error: $\dfrac{6}{0.0003} = 20\,000$: 86 dB.
+
+**Temperature:** a second gauge that is not stretched, in the neighbouring arm: "dummy": both warm alike: the ratio stays.
 :::remember **The quick formula $\frac E4\cdot\frac{\Delta R}{R}$ gives 30 mV.** Use it to check, and use the exact way when the options are close.
 ```
 
@@ -1922,6 +1968,18 @@ $\dfrac{dV}{dR} = \dfrac{ES}{(R + S)^2}$
 :::step Numbers.
 $10\times5000/5050^2 = 1.96\times10^{-3}$
 :::answer $\ans{1.96\ \text{mV}/\Omega}$
+:::more **Two unequal partners:** when 1% of the voltage stands on R, its changes are hardly heard.
+
+**Wrong turns**
+- $\dfrac{E}{4R} = 50$ mV/Ω: only for equal arms.
+- $\dfrac{E}{R + S} = 1.98$: as if the current stayed constant: near, but the option is there too.
+- Wrong element: change in S: $\dfrac{ER}{(R + S)^2} = 0.0196$ mV/Ω.
+
+**A quick feeling:** current 10/5050 = 1.98 mA: 1 Ω more: about 1.98 mV; a bit less, as the current falls ✓.
+
+**Best S for given R and E:** differentiate: S = R: 50 mV/Ω. But then R carries 100 mA: 0.5 W: with a Pt-100 one accepts the dull bridge to keep the sensor cool: a real design choice: so the "bad" values of the question have a reason.
+
+**Exact for +1 Ω:** $10\times\left(\dfrac{51}{5051} - \dfrac{50}{5050}\right) = 0.10097 - 0.09901 = 1.96$ mV ✓.
 :::remember **Sensitivity $= \dfrac{ES}{(R + S)^2}$.** With $R = S$ it is $\dfrac{E}{4R}$, the largest possible. Here the arms are 1 to 100, so the bridge is dull.
 ```
 
@@ -1937,6 +1995,17 @@ $\dfrac{(p + 1)(p + 1 + x)}{p} = p + (2 + x) + \dfrac{1 + x}{p}$
 :::step A sum $p + \dfrac{k}{p}$ is smallest when both parts are equal.
 $p^2 = 1 + x$
 :::answer $\ans{p = \sqrt{1 + x}}$
+:::more **Where the seesaw is most lively:** with equal arms.
+
+**Wrong turns**
+- p as large as possible: "more ratio, more output": the output falls again: 0.25x at p = 1, but only 0.083x at p = 10.
+- $p = 1 + x$: root forgotten.
+
+**Test:** x = 0.21: p = 1.1: $\dfrac{1.1\times0.21}{2.1\times2.31} = 0.04762$; p = 1: $\dfrac{0.21}{2\times2.21} = 0.04751$: nearly the same: the top is flat ✓.
+
+**The trick "turn it over"** saves the fraction rule: for $\dfrac{p}{(p + a)(p + b)}$ the best is always $p = \sqrt{ab}$: here a = 1, b = 1 + x ✓. The same form appears in: best load of a source ($R_L = \sqrt{R_s\cdot R_s}$), best gear, maximum of $\dfrac{x}{(x + 1)(x + 4)}$ at 2. Learn it once.
+
+**In practice** the ratio is chosen as 1 for small changes; larger ratios are used when linearity is more important than output: with p = 10 the bridge is ten times more linear.
 :::remember **For small $x$, $p \approx 1$: equal arms are the most sensitive, as we said.**
 ```
 
@@ -2166,6 +2235,27 @@ $0.25$ H
 $500\ \Omega$
 :::answer
 $L_1 = 0.25$ H, $R_1 = 500\ \Omega$.
+:::more **Two knobs that do not disturb each other:** one for L, one for R: the dream of everyone at a bench.
+
+**Wrong turns**
+- $L_1 = \dfrac{R_2R_3}{C_4}$.
+- Frequency searched: it cancels.
+- Q used from the wrong pair: $Q = \dfrac{\omega L_1}{R_1} = \omega C_4R_4$: at 1 kHz: 3.14 ✓ both ways.
+
+**Which bridge when?**
+
+| bridge | for |
+|---|---|
+| Maxwell | medium Q: 1 to 10 |
+| Hay | Q above 10 |
+| Anderson | small L, exact |
+| Owen | L over C |
+| Schering | C and loss |
+| Wien | frequency |
+
+**Why not Maxwell at Q = 100?** $R_4 = \dfrac{Q}{\omega C_4}$ would be huge: 32 kΩ and more: not in the box. At Q < 1 the two balances begin to disturb each other ("sliding balance").
+
+**One line to derive:** $Z_1 = \dfrac{Z_2Z_3}{Z_4} = R_2R_3\left(\dfrac{1}{R_4} + j\omega C_4\right)$ ✓: real and imaginary part give both formulas: no learning by heart.
 :::remember **L₁ = R₂R₃C₄, R₁ = R₂R₃/R₄.**
 ```
 
@@ -2244,6 +2334,22 @@ $314 \times 0.5\times10^{-6} \times 300 = 0.0471$
 :::step For a small angle, radians to degrees: multiply by 57.3.
 $0.0471 \times 57.3 \approx 2.7°$
 :::answer $\ans{300\ \mu\text{F},\ 2.7°}$
+:::more **Weighing a leaking bucket against a tight one.**
+
+**Wrong turns**
+- $C_1 = 100\times\dfrac{100}{300} = 33$ µF.
+- tan δ in degrees read as 0.047°.
+- $\dfrac{1}{\omega C_4R_4}$ = 21: that is the angle of the current (87.3°).
+
+**Series resistance of $C_1$:** $r_1 = \dfrac{R_3C_4}{C_2} = 0.5$ Ω: check: $\omega C_1r_1 = 314\times300\mu\times0.5 = 0.0471$ ✓.
+
+**What does the number tell?** 0.047 is bad: good cable insulation has 0.0005 to 0.003. The insulation is old or wet.
+
+**Why is it built for high voltage?** $C_1$ and $C_2$ take nearly all volts; $R_3$, $R_4$, $C_4$ stand near earth: the operator turns the knobs safely at 100 kV: exam sentence.
+
+**Loss power:** $V^2\omega C\tan\delta$: from the cable chapter.
+
+**On the instrument:** $R_4$ is fixed at $\dfrac{1000}{\pi} = 318.3$ Ω: then tan δ = $C_4$ in µF ÷ 10: read directly.
 :::remember **C₁ = C₂R₄/R₃, tan δ = ωC₄R₄.** Radians × 57.3 = degrees.
 ```
 
@@ -2289,6 +2395,18 @@ $300^2 + 200^2 = 130000$
 :::step Divide.
 $Z = 130000/500$
 :::answer $\ans{Z = 260\ \Omega}$, a pure resistance
+:::more **Two mirror images meet and become plain:** one arm leads by 33.7°, the other lags by the same.
+
+**Wrong turns**
+- AB opposite to BC: they share B: neighbours.
+- 300 × 300 / 500 = 180.
+- (300 − j200)/(300 + j200): that is for other pairing.
+
+**By angles:** opposite arms must have equal **sums of angles**: 0 + θ = −33.7 + 33.7 = 0 ✓: so Z is a resistor: this can be said before calculating. This angle rule rejects impossible bridges: a question type: "which of these can be balanced?" Two coils opposite each other and two pure resistors: never.
+
+**Size:** 360.6²/500 = 260 ✓.
+
+**At another frequency** (1 kHz: 100 and 400 Ω): (300 − j400)(300 + j100) = 130 000 − j90 000: Z = 260 − j180: so the balance here **does** depend on the frequency: only when $\omega^2LC = 1$ (resonance) the imaginary part vanishes ✓.
 :::remember **$(a - jb)(a + jb) = a^2 + b^2$.** When you see it, half of the work is gone.
 ```
 
@@ -2302,6 +2420,23 @@ $X_{C1}/X_{C2} = 35/105 = 1/3$
 :::step One third of the ohms means three times the capacitance.
 $C_1 = 3\times0.1$
 :::answer $\ans{C_1 = 0.3\ \mu\text{F}}$
+:::more **Two ladders with the same rung heights:** 25% and 75% on both sides.
+
+**Wrong turns**
+- 0.033 µF: ratio as for resistors.
+- Frequency needed: no: it cancels.
+
+**By the rule for opposite arms:** $35\times X_2 = 105\times X_1$ ✓.
+
+**Alternatively by capacitor divider:** top voltage share = $\dfrac{C_2}{C_1 + C_2} = 0.25$: $C_1 = 3C_2$ ✓.
+
+**De Sauty''s bridge** is its name: the simplest for capacitors; only for loss-free ones (air). With loss: Schering or modified de Sauty.
+
+**Question behind it:** "does the balance hold for dc?" With dc, the capacitors charge and the middle point is left to their leakage: no.
+
+**Sensitivity** is highest when all four impedances are about equal: at 50 Hz: X₂ = 31.8 kΩ, X₁ = 10.6 kΩ: near to 35 and 105 ✓: so somebody thought about the values.
+
+**Change one thing:** 35 kΩ → 105: $C_1 = 0.1$ µF: equal arms.
 :::remember **For capacitors the ratio turns over.**
 ```
 
@@ -2523,6 +2658,21 @@ $1.967$ mV/mm
 $1.337$ V
 :::answer
 About 1.34 V. (The slide-wire length and 2 V range do not enter.)
+:::more **Measuring a man against a door frame** that was marked with another man of known height.
+
+**Wrong turns**
+- $1.18\times\dfrac{600}{680} = 1.04$: the longer length belongs to the larger emf.
+- 2 V/1000 mm used: the working battery is unknown: just for this reason one standardises with the standard cell.
+
+**Why is it so exact?** At balance no current flows through the cell: one reads its true emf, without the inner drop. A voltmeter always takes some current and reads a little less.
+
+**With the inner resistance:** put 5 Ω across the test cell: balance at 640 mm: $r = 5\left(\dfrac{680}{640} - 1\right) = 0.31$ Ω: the standard next question.
+
+**No balance point found?** (1) The working battery is smaller than the cell; (2) polarity turned round: the needle always goes to one side.
+
+**Measuring current:** let it flow through a standard resistor and measure the drop: 0.1 Ω, 425 mm: $0.836/0.1 = 8.4$ A.
+
+**Longer wire:** fewer mV per mm: finer reading.
 :::remember **E₂/E₁ = l₂/l₁.** At balance no current is drawn.
 ```
 

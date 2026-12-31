@@ -91,6 +91,24 @@ $6.32$ V
 $9.93$ V
 :::answer
 $\ans{\tau = 10\text{ ms}}$, $\ans{i(0) = 5\text{ mA}}$, $\ans{6.32\text{ V}}$ and $\ans{9.93\text{ V}}$. Sense check: after 5τ it is "practically full" ✓.
+:::more **Tea that cools down:** fast at first, then slower and slower: the same curve everywhere in nature.
+
+**Numbers to keep:** after 1, 2, 3, 4, 5 τ: 63, 86, 95, 98, 99.3%.
+
+**Wrong turns**
+- τ = R/C or V in it: τ does not depend on the voltage.
+- 10 × 0.368: that is what is **missing**.
+- kΩ × µF = ms ✓: 2 × 5 = 10 ms: a unit trick that saves all powers of ten.
+
+**Current at 10 ms:** 5 × 0.368 = 1.84 mA; resistor voltage 3.68: 6.32 + 3.68 = 10 ✓.
+
+**In between:** the time from 10% to 90% is 2.2τ = 22 ms: "rise time": used in electronics and control.
+
+**Discharge** with the same R: 10 → 3.68 V after 10 ms.
+
+**Half of it:** 0.69τ: 6.9 ms.
+
+**Where does it matter?** A 50 Hz half wave lasts 10 ms: with τ = 10 ms the capacitor smooths only a little: a filter should have τ five times larger.
 :::remember **τ = RC. 1τ: 63%, 3τ: 95%, 5τ: 99%.**
 ```
 
@@ -150,6 +168,22 @@ $2.59$ A
 $1.62$ V
 :::answer
 $\ans{\tau = 0.5\text{ s}}$, $\ans{i(1\text{ s}) = 2.59\text{ A}}$, $\ans{v_L = 1.62\text{ V}}$. KVL check: $4\times2.59 + 1.62 = 10.36 + 1.62 = 11.98 \approx 12$ V ✓.
+:::more **The cart again:** the heavier (L), the longer; the more friction (R), the sooner it reaches its (lower) end speed.
+
+**Wrong turns**
+- τ = LR = 8 s.
+- $3\times0.135$: this is what is missing.
+- Exponent $-\tau t$.
+
+**Time for 1.5 A:** half: 0.69 × 0.5 = 0.35 s.
+
+**Energy at 1 s:** $\frac12\times2\times2.59^2 = 6.7$ J; at the end 9 J.
+
+**Why "large R is quicker"?** The end value is smaller while the starting slope V/L is the same: so it is reached sooner. In practice: to make a relay or a stepper motor quick, one adds a resistor **and** raises the voltage: the same end current, smaller τ.
+
+**Two coils in series, not coupled:** L adds, τ larger.
+
+**Compare:** RC: large R slow. RL: large R fast. Units help: Ω·F = s, H/Ω = s.
 :::remember **τ = L/R: large R is quicker.**
 ```
 
@@ -208,6 +242,20 @@ $4e^{-3t}$ A
 $-24e^{-3t}$ V
 :::answer
 $\ans{i_L = 4e^{-3t}\text{ A}}$, $\ans{v_L = -24e^{-3t}\text{ V}}$. Check: $L\,di_L/dt = 2\times(-12e^{-3t}) = -24e^{-3t}$ ✓. And $v_L$ started from its $0^+$ value −24 V, **not** from its $0^-$ value 0.
+:::more **One heartbeat for the whole body:** all currents and voltages of a first-order circuit fade with the same τ. Only start and end differ.
+
+**Wrong turns**
+- R = 3 + 6 or 3 ∥ 6 = 2: the switch has cut off the 3 Ω.
+- Start value of $v_L$ from before switching: 0.
+- $e^{-t/3}$: τ turned round.
+
+**Resistor current:** $4e^{-3t}$ upwards; its power $96e^{-6t}$: note: **power** fades with τ/2. Total: 96/6 = 16 J ✓ = energy of the coil.
+
+**After what time is it practically over?** 5/3 = 1.7 s.
+
+**The universal formula** $x = x_\infty + (x_0 - x_\infty)e^{-t/\tau}$ is all you need for this whole lesson: ask for every quantity three numbers: start (at 0⁺!), end, τ.
+
+**If a switch closes again at t = 1/3 s:** new start 4/e = 1.47 A, new end, new τ: just apply it again piece by piece.
 :::remember **Only start, end and τ are needed.**
 ```
 
@@ -236,6 +284,21 @@ $100\times10^{-6}$ s $= 100\ \mu$s
 $10\left(1 - e^{-t/100\,\mu\text{s}}\right)$ V
 :::answer
 $\ans{\tau = 100\ \mu\text{s}}$, $\ans{v_C(t) = 10(1 - e^{-t/100\,\mu s})\text{ V}}$. Trap: taking only the series 10 Ω gives 200 µs. The parallel 10 Ω also drains the capacitor, so it counts.
+:::more **Two holes in the bucket's wall:** through both of them water moves, so the level settles sooner.
+
+**Wrong turns**
+- 200 µs, or 20 Ω (series): 400 µs.
+- End value 20 V.
+
+**Thevenin says it all:** 10 V behind 5 Ω ✓: replace everything except the capacitor: then it is example 1 again.
+
+**Source current:** starts at 2, ends at 1: $1 + e^{-t/100\mu s}$.
+
+**When does it reach 5 V?** Half: 69 µs.
+
+**Discharge if the switch opens later:** the source is cut off: only the lower 10 Ω: τ = 200 µs: so charging and discharging have **different** time constants in the same circuit: a popular trap.
+
+**Which resistors count?** Stand on the capacitor, switch off the sources, look in: all resistors through which its charge could flow.
 :::remember **R in τ: seen from C, sources off.**
 ```
 
@@ -254,6 +317,20 @@ $R_{th} = 1.5\ \Omega$
 $0.67$ s
 :::answer
 $\ans{\tau = 2/3\text{ s}}$.
+:::more **Look with the coil's eyes,** not with the source's.
+
+**Wrong turns**
+- 3 Ω: all in series: 0.33 s.
+- From the source's side one would see other combinations.
+- $R_{Th}/L$: 1.5: that is 1/τ: the pole at −1.5.
+
+**With numbers:** a source of 3 V in one of the parallel branches: $V_{Th} = 1.5$ V; end current 1.5/1.5 = 1 A: $i = 1 - e^{-1.5t}$.
+
+**Dependent source in the circuit:** $R_{Th}$ by a test source; if it becomes negative, the exponent grows: unstable: GATE has asked this.
+
+**Several coils or capacitors:** if they can be joined to **one**, the circuit is first order. Two capacitors with a resistor between them: second order. Test: how many independent start values can I choose?
+
+**For C:** τ = $R_{Th}C$; for L: τ = $L/R_{Th}$: with the same $R_{Th}$, seen from its terminals.
 :::remember **τ = L/R_Th.**
 ```
 
@@ -276,6 +353,21 @@ $3\ \Omega$
 $1$ s
 :::answer
 $\ans{\tau = 1\text{ s}}$. Trap: adding the two parallel inductors as $2 + 2 = 4$ H gives 6/3 = 2 s.
+:::more **One train with several wagons:** all move with the same speed: so one mass, one friction.
+
+**Wrong turns**
+- 4 H as shown; or 1.5 H (all parallel).
+- Leaving the current source in as a wire.
+
+**Is it allowed to join the two 2 H coils?** Yes, if both start with fitting currents. If their start currents differ, a circulating dc current may stay between them for ever (no resistance in this small loop): a finer point.
+
+**With mutual inductance** between the two 1 H coils (M = 0.5, aiding): 1 + 1 + 2 × 0.5 = 3 H, total 4 H: τ = 1.33 s; opposing: 1 H, total 2 H: 0.67 s.
+
+**End value:** all currents zero, since the source is gone.
+
+**Capacitors the other way:** in series $\dfrac{C_1C_2}{C_1 + C_2}$, parallel sum.
+
+**Quick look for the order of a circuit:** count L and C after joining: here 1.
 :::remember **Coils join like resistors.**
 ```
 
@@ -302,6 +394,20 @@ $v_C = V_2 + (V_1 - V_2)e^{-t/2RC}$
 $v_C = (V_2 - V_1)\left(1 - e^{-t/2RC}\right) + V_1$
 :::answer
 $\ans{v_C(t) = (V_2 - V_1)(1 - e^{-t/2RC}) + V_1}$. Check both ends: $t = 0$ gives $V_1$ ✓, $t = \infty$ gives $V_2$ ✓. If only one R were in the path, τ would be $RC$.
+:::more **A thermometer moved from a glass of water into tea:** it starts at the old temperature and creeps to the new one.
+
+**Wrong turns**
+- Start 0 V: the past is forgotten.
+- τ = RC: the second source has its own R.
+- $V_1e^{-t/\tau} + V_2$: test at t = 0: gives $V_1 + V_2$: wrong. The two-end test finds each such mistake in seconds.
+
+**With numbers:** $V_1 = 5$, $V_2 = 15$, 2RC = 1 s: $15 - 10e^{-t}$; zero crossing if $V_2 = -15$: $-15 + 20e^{-t} = 0$: t = ln(4/3) = 0.29 s.
+
+**Current at 0⁺:** $\dfrac{V_2 - V_1}{2R}$: it jumps.
+
+**Two separate parts:** $V_1e^{-t/\tau}$ (zero-input: the past) + $V_2(1 - e^{-t/\tau})$ (zero-state: the source) ✓: the same sum: words often used in signals and GATE.
+
+**Periodic switching** between two sources: after some cycles the start of one part is the end of the other: that is the ripple of a chopper.
 :::remember **v = end + (start − end)e^(−t/τ).**
 ```
 
@@ -335,6 +441,22 @@ $10$
 $23$ ms
 :::answer
 $\ans{t \approx 23\text{ ms}}$ (about 2.3τ). Sense check: between τ (63 %) and 3τ (95 %) ✓.
+:::more **Ten per cent left, one per cent left:** each factor of ten costs 2.3τ: 90%: 2.3, 99%: 4.6, 99.9%: 6.9.
+
+**Wrong turns**
+- $9 = 10e^{-t/\tau}$: that is the time to **fall** to 9 V: 1.05 ms.
+- log₁₀ without 2.303.
+- 0.9 × 5τ.
+
+**Useful logarithms:** ln 2 = 0.693, ln 3 = 1.1, ln 5 = 1.61, ln 10 = 2.3.
+
+**From one value to another:** from 4 to 8 V: gaps 6 and 2: ln 3 = 1.1τ = 11 ms ✓: one never needs t = 0.
+
+**The 555 timer** works between ⅓ and ⅔: charging: gaps ⅔ and ⅓: 0.693 RC; that is where its formula comes from.
+
+**Turned round:** "the voltage goes from 4 to 8 V in 11 ms: find C": τ = 11/1.1 = 10 ms.
+
+**UJT, thyristor firing, relay delay:** the same line with other gaps.
 :::remember **t = τ ln(gap at start ÷ gap now). To 90%: 2.3τ.**
 ```
 
@@ -369,6 +491,19 @@ $0.05$ J
 $0.05$ J
 :::answer
 $\ans{0.1\text{ J}}$ given, $\ans{0.05\text{ J}}$ stored, $\ans{0.05\text{ J}}$ lost as heat.
+:::more **A shop with a fixed price:** the battery takes 100 V for each coulomb; the capacitor, when still empty, could have been filled with nearly nothing. The difference is burnt.
+
+**Wrong turns**
+- "Smaller R, less loss": current larger, time shorter: the same loss.
+- 0.1 J stored.
+
+**Proof:** $\int\left(\dfrac VRe^{-t/\tau}\right)^2R\,dt = \dfrac{V^2}{R}\cdot\dfrac\tau2 = \frac12CV^2$ ✓: R cancels.
+
+**How can one save?** In two steps: first 50 V, then 100 V: loss 0.025 J: half. In many small steps: nearly nothing. Or by a **coil**: resonance charging: no loss at all: used in converters.
+
+**Charged from 50 to 100 V:** loss $\frac12C(\Delta V)^2$ = 0.0125 J: always with the **difference**.
+
+**Two capacitors joined:** loss $\frac12\dfrac{C_1C_2}{C_1 + C_2}(V_1 - V_2)^2$: the same rule: a favourite GATE question.
 :::remember **Half stored, half lost, for any R.**
 ```
 

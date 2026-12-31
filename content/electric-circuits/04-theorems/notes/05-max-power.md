@@ -25,6 +25,19 @@ $P = 2^2\times3 = 4\times3 = 12$ W
 $P = 1^2\times9 = 9$ W
 :::answer
 The most power (12 W $= 12^2/(4\times3)$ ✓) comes at $R_L = R_s = 3\ \Omega$. A smaller or a larger load both get less.
+:::more **Cycling:** in a very low gear you pedal fast without force, in a very high one hard without speed. In between lies the best power.
+
+**Did you see?** 1 Ω and 9 Ω give the same: since 1 × 9 = 3²: two loads with product $R_s^2$ get equal power. GATE: "a source gives equal power to 1 Ω and 9 Ω: inner resistance?" 3 Ω ✓ in one second.
+
+**Wrong turns**
+- Largest power at the largest current (0 Ω: 4 A, but 0 W).
+- Largest at the largest voltage (open).
+
+**Proof without calculus:** $P = \dfrac{V^2}{R_L + 2R_s + R_s^2/R_L}$: the sum $R_L + \dfrac{R_s^2}{R_L}$ is smallest when both parts are equal ✓: the same thought as in Kelvin's law.
+
+**How flat is the top?** At $R_L = 2R_s$: 10.67 W: still 89%. So a mismatch of two does little harm.
+
+**Load voltage at the match:** half of V.
 :::remember **R_L = R_s: P = V²/4R_s.**
 ```
 
@@ -88,6 +101,15 @@ $30$ W lost inside
 $30 + 30 = 60$ W
 :::answer
 60 W (efficiency $30/60 = 50\%$).
+:::more **Half for the guest, half for the kitchen.**
+
+**Wrong turns**
+- 30 W, or 120.
+- "50% always inside the source": with a Thevenin circuit that stands for a larger network, the **real** losses are higher: the half is only true for the equivalent: if the original has parallel branches, the source gives more than 60 W. Read "single source with series resistance".
+
+**So why does no power station work at the match?** Half of all coal would heat the generators. There one wants efficiency: load resistance much larger than the inner one: 95% and more. Matching is for weak signals: antenna, loudspeaker, solar panel (its own MPPT), radio: where the power is small and precious.
+
+**Efficiency in general:** $\eta = \dfrac{R_L}{R_L + R_s}$: 3 : 1 gives 75% with ¾ of the largest power: a good compromise.
 :::remember **Match: 50% efficiency.**
 ```
 
@@ -111,6 +133,20 @@ $R_L = 3\ \Omega$
 $\dfrac{9^2}{4\times3} = \dfrac{81}{12} = 6.75$ W
 :::answer
 $R_L = 3\ \Omega$, 6.75 W. Note: the best load is **not** 4 Ω (the resistor next to the source) and not 12 Ω. It is what the load "sees" looking back.
+:::more **Ask what the load sees when it looks back.**
+
+**Wrong turns**
+- 4 Ω → load gets: $\dfrac{9^2\times4}{49} = 6.61$ W: nearly as much: so the options are close: calculate exactly.
+- $\dfrac{12^2}{4\times4} = 9$ W: source voltage used.
+- 12 ∥ load forgotten.
+
+**What does the source really give?** Load 4.5 V, 1.5 A; the 12 Ω: 0.375 A; source 1.875 A × 12 = 22.5 W: efficiency 30%, not 50% ✓ (see the note before).
+
+**Typical chain in GATE:** network → $V_{Th}$ → $R_{Th}$ → P: three small steps; the marks are lost in $R_{Th}$, mostly with a dependent source.
+
+**If the 12 Ω itself is the thing asked** ("which R across a-b"), then it is not part of the network: $R_{Th} = 4$. So first underline what is the load.
+
+**With two sources** find $V_{Th}$ by superposition or Millman, then the same.
 :::remember **Match to R_Th, not to the nearest resistor.**
 ```
 
@@ -154,6 +190,20 @@ $16.67^2\times3 = 277.8\times3 = 833$ W
 $\dfrac{100^2}{4\times3} = \dfrac{10000}{12} = 833$ W ✓
 :::answer
 $Z_L = 3 - j4\ \Omega$ (a resistor with a capacitor), 833 W.
+:::more **A swing set right:** coil and capacitor pass their energy to and fro between them and do not trouble the source any more.
+
+**Wrong turns**
+- $Z_L = Z_s$: $\dfrac{100}{10} = 10$ A: 300 W only.
+- $|Z_s| = 5$ Ω: 100²·5/(8² + 4²) = 625 W: right only for a pure resistor.
+- Peak instead of rms: with 100 V peak: 417 W.
+
+**This is resonance:** the loop has only resistance. Load voltage: $16.67\times5 = 83$ V, inner voltage the same.
+
+**Element:** at 50 Hz: $C = \dfrac{1}{314\times4} = 796$ µF.
+
+**If only the load's X can be changed:** X = −4. If only R: next example. If R and X are both given limits, take the nearest.
+
+**In radio** exactly this is the "antenna matching". In power: a capacitor bank at the load compensates the line's reactance only partly: for voltage, not for match.
 :::remember **Z_L = Z_s* (sign of j turned).**
 ```
 
@@ -197,6 +247,26 @@ $64 + 9 = 73$, so $P = 4V^2/73 = 0.0548\,V^2$
 $0.0625\,V^2$
 :::answer
 $R_L = 5\ \Omega$ = the magnitude of $Z_s$. It beats 4 Ω (the real part). The conjugate $4 - j3$ would give more, but it is not resistive, so it is not allowed here.
+:::more **A key that is too simple for the lock:** the best simple key is as long as the lock is deep.
+
+**Wrong turns**
+- 4 Ω: the real part.
+- 7 Ω: 4 + 3.
+- Power by $\dfrac{V^2}{4R}$: no: the formula belongs to the conjugate match.
+
+**Formula for this case:** $P = \dfrac{V^2}{2(R_s + |Z_s|)} = \dfrac{V^2}{18}$ ✓ 0.0556.
+
+**Three cases side by side** (V = 100):
+
+| load | P |
+|---|---|
+| conjugate 4 − j3 | 625 W |
+| best resistor 5 Ω | 556 W |
+| 4 Ω | 548 W |
+
+**If the load has a fixed X and a variable R:** $R_L = |Z_s + jX_L|$ = $\sqrt{R_s^2 + (X_s + X_L)^2}$: the general rule: all that cannot be changed counts as part of the source. With it every variation can be solved: for a fixed $X_L$, add it first.
+
+**With a transformer:** only the size of the load can be changed ($n^2$): again equal sizes: $n^2Z_L = |Z_s|$.
 :::remember **Only R allowed: R_L = |Z_s|.**
 ```
 
@@ -224,6 +294,17 @@ $10$ V
 $10^2/3 = 100/3 = 33.3$ W
 :::answer
 $R = 0$. (Using "$R_L = R_s$" here, to make the source side 3 Ω, would give only $10^2\times3/36 = 8.3$ W, which is wrong.)
+:::more **Who is being changed, the guest or the road?** If the guest is fixed, make the road as short as possible.
+
+**Wrong turns**
+- R = 6 Ω: 3 Ω in series: "matched".
+- R = ∞: 10²·3/81 = 3.7 W: the least.
+
+**Test at the ends:** for variable things on the source side the best is always at an end of the range: 0 or ∞. So try both ends: ten seconds.
+
+**A trap in the other direction:** a fixed resistor in series **with the variable load**: "find $R_L$ for most power **in $R_L$**": then the fixed one belongs to the source. And "for most power in both together": add both: other answer.
+
+**Example:** source 10 V, 2 Ω inside; load = 3 Ω fixed + R variable: most power in R: R = 5; most in the 3 Ω: R = 0; most in the pair: 3 + R = 2: impossible: R = 0. Three questions, three answers: read whose power is meant.
 :::remember **Matching only when the LOAD varies.**
 ```
 

@@ -76,6 +76,20 @@ $S = 1$
 :::step It is two or more.
 $C_{out} = 1$
 :::answer $\ans{C_{out}S = 11}$, which is 3 in binary. Correct: $1 + 1 + 1 = 3$.
+:::more **Count coins:** three coins of 1: write 1, carry 1 (= 2).
+
+**Wrong turns**
+- S = 0: "1 + 1 = 0" and the third 1 forgotten.
+- C = 0 since A⊕B = 0: the first half adder already gives a carry.
+- Reading S first: 11 looks the same; with 1, 0 the order matters: C is the left digit.
+
+**All cases in one line:** number of ones 0, 1, 2, 3 → CS = 00, 01, 10, 11: so a full adder is a **counter of ones**: three inputs of equal rights: they can be exchanged freely.
+
+**Use:** seven bits' ones counted by four full adders: 3 + 3 + 1: a "3 to 2 compressor": the heart of fast multipliers.
+
+**From half adders:** two half adders + one OR ✓: also XOR would do instead of the OR, as both carries never come together: asked in GATE.
+
+**Number of NAND gates:** full adder 9, half adder 5.
 :::remember **S = odd. C = at least two. Together $C_{out}S$ is just the count of ones.**
 ```
 
@@ -89,6 +103,19 @@ $S = \Sigma(1, 2, 4, 7)$
 :::step Two or more ones: 011, 101, 110, 111.
 $C_{out} = \Sigma(3, 5, 6, 7)$
 :::answer $\ans{S = \Sigma(1,2,4,7),\quad C_{out} = \Sigma(3,5,6,7)}$
+:::more **Two lists that together show 1 to 7,** with only 7 in both.
+
+**Wrong turns**
+- S = Σ(1, 2, 4): 7 forgotten.
+- C with 3 = 011 ✓, 5 = 101 ✓, 6 = 110 ✓: do not mix with 4 = 100.
+
+**In simplest form:** C = AB + BC + CA; S cannot be simplified: a chessboard in the K-map: XOR never joins.
+
+**Self-dual:** invert all inputs: both outputs invert: S: 1, 2, 4, 7 ↔ 6, 5, 3, 0 ✓. A nice test, and useful: an adder made for active-high signals works for active-low too.
+
+**With a decoder:** OR of the outputs 1, 2, 4, 7 and OR of 3, 5, 6, 7: a full adder with one 3-to-8 decoder and two ORs.
+
+**Subtractor:** difference: the **same** list as S; borrow (A − B − C): Σ(1, 2, 3, 7): compare: only the carry differs: it is Ā instead of A: majority of Ā, B, C.
 :::remember **These two lists come again and again: with decoders, with multiplexers, with K-maps.**
 ```
 
@@ -120,6 +147,22 @@ $36 + 15 = 51$ ns
 :::step One addition every 51 ns.
 $1/(51\times10^{-9}) = 19.6\times10^6$
 :::answer $\ans{\approx 19.6\times10^6\ \text{additions per second}}$
+:::more **A bucket chain:** the last one can pour only when the bucket has come through all hands.
+
+**Wrong turns**
+- 4 × 15 = 60: sums do not wait for each other.
+- 4 × 12 = 48: last sum forgotten.
+- 1/51 ns = 19.6 k: units.
+
+**Critical path:** draw it in red from A₀ to S₃.
+
+**For 32 bits:** 31 × 12 + 15 = 387 ns: 2.6 million per second: too slow: therefore **carry look-ahead**: carries from generate G = AB and propagate P = A⊕B: C₁ = G₀ + P₀C₀, C₂ = G₁ + P₁G₀ + P₁P₀C₀: two gate levels for every carry, at the cost of wide gates.
+
+**The first stage** without carry-in can be a half adder: then a different time is given.
+
+**Worst input:** 1111 + 0001: the carry runs through all; 0101 + 1010: none runs: the delay depends on the numbers, but the clock must wait for the worst.
+
+**Pipelining:** a result every 15 ns, though each one still takes 51.
 :::remember **$(n-1)$ carries, then the larger of $t_s$ and $t_c$.**
 ```
 
@@ -174,6 +217,20 @@ $0110 + 0110 + 1 = 1101$, no carry out
 :::step Read it as 2's complement.
 $1101 = -8 + 5 = -3$
 :::answer $\ans{1101 = -3}$
+:::more **Owing three rupees:** the account shows −3, written in the special way of 2's complement.
+
+**Wrong turns**
+- 1101 = 13: read as unsigned.
+- +1 forgotten: 1100 = −4 (that is 1's complement of 3).
+- A inverted instead of B.
+
+**How does M do it?** XOR gates at B: M = 1 inverts, M = 0 lets pass; and M goes to the first carry-in: +1 ✓: one wire, two jobs.
+
+**Overflow?** 6 − 9 with signed 4-bit numbers: B = 1001 is not +9 but −7! Then 6 − (−7) = 13: does not fit: 1101 = −3: overflow: V = C₄⊕C₃ = 0⊕1 = 1 ✓. So the same bits: unsigned: −3 correct with borrow; signed: overflow. A deep point which GATE likes.
+
+**To see the size** when there is no carry out: take the 2's complement again: 0011 = 3.
+
+**Comparison by subtraction:** carry 1: A ≥ B; all sum bits 0: A = B: each processor compares so.
 :::remember **In subtraction, carry out = 1 means "no borrow" ($A \ge B$). Carry out = 0 means $A < B$.**
 ```
 

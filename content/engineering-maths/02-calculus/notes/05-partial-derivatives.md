@@ -33,6 +33,22 @@ $f_y = 2x^3y + 4x$
 :::step Differentiate $f_x$ with respect to $y$.
 $f_{xy} = 6x^2y + 4$
 :::answer $\ans{f_x = 3x^2y^2 + 4y, \; f_y = 2x^3y + 4x, \; f_{xy} = 6x^2y + 4}$ (and $f_{yx}$ from $f_y$ is the same).
+:::more **On a hillside:** how steep is it toward the east? How steep toward the north? Two different answers at the same place.
+
+**Wrong turns**
+- 4xy → f_x = 4: y is a number that stays: 4y.
+- f_x with both letters differentiated.
+- f_xx in place of f_xy: 6xy².
+
+**Test at (1, 1):** f = 5; f_x = 7, f_y = 6: a step of 0.01 to the east: 5.07 (true 5.0703) ✓.
+
+**Total change:** df = 7dx + 6dy: with both 0.01: 0.13: error calculation in measurements uses just this formula.
+
+**Along a path** x(t), y(t): df/dt = f_x·x′ + f_y·y′: chain rule for two letters.
+
+**Gradient** (7, 6): direction of steepest rise, size √85 = 9.2: next chapter.
+
+**f_xy = f_yx** is a free check of your own work: do both once: 2 · 3x²y + 4 = 6x²y + 4 ✓.
 :::remember **f_xy = f_yx.**
 ```
 
@@ -46,6 +62,20 @@ $f_x = 2x(y + z^2)$
 :::step Put in the point.
 $2(1)(2 + 1) = 6$
 :::answer $\ans{6}$. Expanding the product first only wastes time.
+:::more **A picture frame that does not move:** only what is inside depends on x.
+
+**Wrong turns**
+- Numbers put in first: then nothing is left to differentiate.
+- 3y differentiated to 3.
+- Product rule for a factor without x.
+
+**Order:** differentiate, then insert.
+
+**Others at the same point:** f_y = 3(y + z²) + (x² + 3y) = 9 + 7 = 16; f_z = 2z(x² + 3y) = 14: for y the product rule **is** needed, since y sits in both brackets: a good comparison.
+
+**Quick numerical test:** f(1.001, 2, 1) = (1.002001 + 6)·3 = 21.006003; f = 21: slope 6.003 ✓: with the GATE calculator every partial derivative can be checked in 20 seconds.
+
+**Meaning:** if x grows by 1%, i.e. 0.01: f by 0.06, which is 0.29%: sensitivity = x·f_x/f = 0.286: the control chapter's word for the same.
 :::remember **Don't multiply out.**
 ```
 
@@ -59,6 +89,20 @@ $x(2x + 3y) + y(3x + 2y)$
 :::step Expand.
 $2x^2 + 6xy + 2y^2 = 2f$
 :::answer $\ans{xf_x + yf_y = 2f}$
+:::more **A recipe for 4 people cooked for 8:** if everything doubles, the cost of degree 1 doubles, an area of degree 2 becomes four times.
+
+**Wrong turns**
+- n = 3 because of three terms.
+- 3xy has degree 1 + 1 = 2 ✓.
+- Applied to x² + x: mixed degrees: not homogeneous.
+
+**Fractions:** (x³ + y³)/(x + y): degree 2; x/y: degree 0: then x f_x + y f_y = 0.
+
+**The exam's favourite:** u = tan⁻¹((x³ + y³)/(x − y)): tan u has degree 2: x u_x + y u_y = 2 tan u/sec² u = sin 2u: first find the homogeneous one, then the chain rule.
+
+**Second order:** x²f_xx + 2xy f_xy + y²f_yy = n(n − 1)f: here 2f: check: 2x² + 6xy + 2y² ✓.
+
+**In economy and physics:** gas laws, production functions; in electricity: P = V²/R has degree 2 − 1 = 1 in V and R: double both: double power ✓.
 :::remember **x f_x + y f_y = n f.**
 ```
 
@@ -93,6 +137,22 @@ minimum
 :::step Value: $4 + 9 - 8 - 18 + 15$.
 $2$
 :::answer $\ans{\text{min } 2 \text{ at } (2, -3)}$. Check by completing squares: $(x - 2)^2 + (y + 3)^2 + 2$.
+:::more **The lowest point of a bowl:** a marble rests there.
+
+**Wrong turns**
+- Value −(4 + 9) + 15 = 2 ✓, but −13 without +15.
+- (−2, 3): signs.
+- rt − s² > 0 taken alone as "minimum": look at r also.
+
+**By completing squares** no calculus is needed: the constant that remains is the minimum: 15 − 4 − 9 ✓: for every quadratic without xy the quickest way.
+
+**Level lines:** circles around (2, −3): f = 6: radius 2.
+
+**With a condition** (on x + y = 1): Lagrange: here: distance from (2, −3) to the line: (x, y) = (3, −2): value 1 + 1 + 2 = 4: the condition makes it higher ✓.
+
+**With xy-term:** x² + xy + y²: rt − s² = 4 − 1 = 3 > 0 ✓ min; x² + 3xy + y²: 4 − 9 < 0: saddle: although both squares are positive!
+
+**Least squares, economic load dispatch:** always "bottom of a bowl".
 :::remember **rt − s² > 0: r > 0 minimum, r < 0 maximum.**
 ```
 
@@ -106,6 +166,20 @@ $(0, 0)$
 :::step $r = 0$, $s = 1$, $t = 0$: $rt - s^2 = -1 < 0$.
 saddle point
 :::answer $\ans{\text{saddle point at } (0, 0)}$: $f$ is positive in two quarters and negative in the other two.
+:::more **A mountain pass:** the highest point of the road, the lowest point between two peaks.
+
+**Wrong turns**
+- "f = 0 there, so minimum".
+- r = 0: "test fails": no: the test is silent only if rt − s² = 0.
+- s²: (−1)² mistakes.
+
+**Walk along y = x:** f = x²: up; along y = −x: −x²: down ✓: turned by 45° it is u² − v²: the standard saddle.
+
+**By eigenvalues** of the matrix [[0, 1], [1, 0]]: +1 and −1: different signs: saddle. Both plus: minimum; both minus: maximum: the same test in matrix language: rt − s² is the determinant.
+
+**x² − y², x³ − 3xy + y³:** at (0, 0) saddle, at (1, 1) minimum (−1): the usual full question: find all points, test each.
+
+**Stability:** power-system swing: the unstable equilibrium is just such a saddle in the energy: transient energy function.
 :::remember **rt − s² < 0 → saddle.**
 ```
 
@@ -119,6 +193,22 @@ $u = 1$
 :::step Every point with $x - y = 1$ gives the same smallest value $g(1) = 2$.
 a straight line
 :::answer $\ans{\text{infinitely many minimizers: the line } x - y = 1}$. Here $rt - s^2 = 4 \cdot 4 - (-4)^2 = 0$, so the test would have failed.
+:::more **A river valley:** the whole river bed is equally low.
+
+**Wrong turns**
+- "No minimum, since the test gives 0".
+- One point (1, 0) named as the only one.
+- u = 0 or 2: only one of the two squares is zero there: value 4.
+
+**Why u = 1?** Two wishes: u = 0 and u = 2: the best compromise is the middle: sum of squares 1 + 1 = 2 ✓: the mean minimises squares.
+
+**With numbers:** (5, 4): 1 + 1 = 2 ✓; (1, 0): 2 ✓.
+
+**What says the matrix?** [[4, −4], [−4, 4]]: eigenvalues 8 and 0: zero = direction along the valley (1, 1).
+
+**In fitting data:** if two inputs always move together, the best coefficients are not unique: only their difference is fixed: exactly this valley: machine learning calls it "collinear", and adds a small term λ(x² + y²): then one single point (½, −½) is chosen.
+
+**Exam words:** "unique", "infinitely many", "none": three options: picture first.
 :::remember **u = x − y; a whole line of answers.**
 ```
 

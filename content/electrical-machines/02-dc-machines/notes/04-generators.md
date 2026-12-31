@@ -60,6 +60,21 @@ $52 \times 0.1 = 5.2$ V
 :::step Generated emf. $\fx{E = V + I_aR_a}$
 $230 + 5.2 = 235.2$ V
 :::answer $\ans{E = 235.2\ \text{V}}$. Sense check: the emf is only about 2 % above the terminal voltage, as expected for a small $R_a$.
+:::more **A baker who eats from his own bread:** he bakes 52, sells 50.
+
+**Wrong turns**
+- I_a = 50 − 2: that is the motor.
+- I_sh = 235/115.
+- E = V − I_aR_a.
+- Brush drop per brush or in total? "1 V per brush": 2 V; "2 V total".
+
+**Power list:** produced 235.2 × 52 = 12.23 kW; armature heat 270 W; field 460 W; load 11.5 kW ✓ sum 12.23.
+
+**What if the load is removed?** I_a = 2 A: drop falls, V rises to about 235 V, thus the field gets stronger, V rises a little more: 240 to 245.
+
+**The drooping curve has three causes:** armature drop, armature reaction, and lower field current because V fell. A separately excited generator has only the first two: a favourite comparison.
+
+**At a short circuit** V = 0, field 0: only the remanence drives the current: the shunt generator protects itself.
 :::remember **I_a = I_L + I_sh. E = V + I_aR_a.**
 ```
 
@@ -77,6 +92,20 @@ $40 \times 0.25 = 10$ V
 :::step Add all drops to $V$. $\fx{E = V + I_a(R_a + R_{se}) + V_{brush}}$
 $250 + 10 + 2 = 262$ V
 :::answer $\ans{E = 262\ \text{V}}$
+:::more **One pipe, three narrow places:** all losses in a row.
+
+**Wrong turns**
+- I_sh looked for: there is none.
+- 2 V × 40.
+- R_se in parallel.
+
+**At no load** E ≈ 0 (only remanence): no current, no field. So the voltage **rises** with the load at first: that is why it was used as a booster at the end of long dc lines, never for lamps.
+
+**Power:** produced 262 × 40 = 10.48 kW; given 10 kW; heat 400 W; brushes 80 W ✓.
+
+**Two series generators in parallel** are unstable: the one that takes more gets a stronger field and takes still more: repair: an **equaliser bar** between the series fields, or crossed fields. The same for compound machines: asked often.
+
+**As a brake:** a series motor of a tram becomes such a generator; but only if the field is turned over first, otherwise it kills its own remanence.
 :::remember **Series: one current. The brush drop is counted once.**
 ```
 
@@ -96,6 +125,19 @@ $62 \times 0.15 = 9.3$ V
 :::step Emf. $\fx{E = V + I_a(R_a + R_{se})}$
 $250 + 9.3 = 259.3$ V
 :::answer $\ans{E = 259.3\ \text{V}}$
+:::more **The question behind it:** before or behind the series field: where is the shunt field tapped?
+
+**Wrong turns**
+- Shunt field with 259.3 V.
+- Series field with 60 A: this would be short shunt.
+
+**As short shunt with the same numbers:** voltage across the shunt field: 250 + 60 × 0.05 = 253 V; I_sh = 2.02 A; I_a = 62.02; E = 253 + 6.2 = 259.2 V: only 0.1 V difference: in practice unimportant, in exams it counts.
+
+**What is the series field for?** It adds flux with load: lifts the voltage: flat-compound: full-load = no-load voltage; over-compound for long lines; under-compound; **differential**: the series field works against: strongly drooping: welding generator.
+
+**If the field is too strong,** a low resistance (diverter) is put in parallel to the series field.
+
+**Turned into a motor** a cumulative compound generator becomes differential, as only the series current changes its direction: a well-known trap.
 :::remember **Long: I_se = I_a. Short: I_se = I_L.**
 ```
 
@@ -124,6 +166,22 @@ $240 + 20 = 260$ V
 :::step Motor: $E$ is below $V$. $\fx{E = V - I_aR_a}$
 $240 - 20 = 220$ V
 :::answer $\ans{260\ \text{V as generator; 220 V as motor}}$. Since $E$ is proportional to speed, the generator must run $260/220 = 1.18$ times faster than the motor, with the same field.
+:::more **Two people at a door:** the stronger decides where it moves.
+
+**Wrong turns**
+- Drop always added.
+- 260/240.
+- 220 V and 260 V exchanged.
+
+**What if E = 240 V exactly?** No current: "floating".
+
+**By which handle does it change over?** Field up → E up → it delivers. Field down → it takes: so in a battery system one hand wheel decides. And the shaft: the generator needs a driver; without one it slows, E falls below V, and it goes on as a motor in the **same** direction: a separately excited or shunt machine changes over gently.
+
+**Power flow:** generator: mains get 240 × 80 = 19.2 kW, shaft gives 20.8 kW + losses. Motor: takes 19.2 kW, develops 17.6 kW.
+
+**Regenerative braking** is this: a lowering crane drives the motor above its no-load speed: E > V: energy back into the mains.
+
+**The 18% speed difference** is asked as "ratio of speeds": E ratio (over flux ratio).
 :::remember **Generator: E above V. Motor: E below V.** The same drop, other sign.
 ```
 
@@ -205,6 +263,18 @@ $150 \div 200 = 0.75$
 :::step Critical speed. $\fx{N_c = N \times R_f/R_c}$
 $1000 \times 0.75 = 750$ rpm
 :::answer $R_c = \ans{200\ \Omega}$, $N_c = \ans{750\ \text{rpm}}$. Run it slower than 750 rpm, or raise the field resistance above 200 Ω at 1000 rpm, and it will not build up.
+:::more **A rumour that grows only if each listener tells it to more than one other:** below that it dies out.
+
+**Wrong turns**
+- $N_c = 1000\times\dfrac{200}{150}$: 1333: upside down. Ask: does it build up at 1000? Yes (150 < 200). So the critical speed must be lower ✓.
+- Critical resistance at another speed the same: no: R_c ∝ N: at 750 rpm: 150 Ω.
+- R_f only the winding: the field rheostat counts too.
+
+**Five conditions for build-up:** remanence; right polarity of the field to the rotation; R_f < R_c; N > N_c; (for shunt) load not too heavy: a short circuit at the terminals prevents it; for **series** just the opposite: the load must be connected.
+
+**Repairs:** no remanence: "flash" the field with a battery. Wrong polarity: exchange the field leads, or turn the other way.
+
+**Picture:** field line = slope R_f; the curve scaled down with the speed until it just lies on the line.
 :::remember **R_c = slope of the straight part. N_c = N·R_f/R_c.**
 ```
 
@@ -225,6 +295,19 @@ $1.5 + 0.136 = 1.64$ A
 :::step Voltage there.
 $1.64 \times 150 = 245.5$ V
 :::answer About $\ans{245\ \text{V}}$. Sense check: it lies between 240 V and 260 V on the bent (saturated) part of the curve, as it should.
+:::more **A ball rolls up the hill between two walls until there is no room:** the gap between the curves drives the growth.
+
+**Wrong turns**
+- Last point of the table taken: 260 V.
+- E/I = 150 looked up without the interpolation.
+
+**Exactly with a straight line between the two points:** E = 240 + 40(I − 1.5); 150I = 180 + 40I: I = 1.636 A, V = 245.5 ✓ the same.
+
+**Change R_f:** 130 Ω: at 2 A: 260 V: just there: V = 260 V. With 190 Ω: line meets at 1 A: 190 V. With 200 Ω or more: collapse. So small changes near R_c change V a lot: no good regulation there: the working point must lie on the bend.
+
+**At another speed** first scale all E values: 900 rpm: 90, 171, 216, 234: crossing at 150 Ω: at 1.5 A: 216 < 225: below: about 1.35 A, 203 V. Speed −10%, voltage −17%: the self-excited machine exaggerates.
+
+**GATE:** often a straight-line OCC such as E = 40 + 60I with a given R_f: just solve.
 :::remember **Build-up ends at OCC = I_f R_f.** Saturation sets the point.
 ```
 
@@ -303,6 +386,21 @@ $240 - 220 = 20$ V
 :::step Divide by the full-load voltage. $\fx{(V_{NL} - V_{FL})/V_{FL}}$
 $20 \div 220 = 0.0909$
 :::answer $\ans{9.1\ \%}$. Watch the bottom line: it is the **full-load** voltage, not the no-load one ($20/240$ would give 8.3 %).
+:::more **How much does the shop price jump when the customers leave?** Always compared with the working price.
+
+**Wrong turns**
+- 8.3%: no-load value below the line.
+- Negative: for a drooping generator it is positive.
+
+**Better or worse?** Small is good: ideal 0. Shunt 5 to 15%; separately excited 3 to 8%; flat-compound 0; over-compound **negative**.
+
+**Motor side:** speed regulation = (N₀ − N_FL)/N_FL: the same form, with full-load value below.
+
+**Transformer:** in the Indian books often (V_NL − V_FL)/V_NL ("down") or /V_FL ("up"): there the definitions differ; for generators and alternators it is full load below: E − V over V.
+
+**Backwards:** "regulation 9%, full-load 220 V": no load 239.8 V.
+
+**Only from R_a?** 220 V machine with a drop of 10 V would give 4.5%; here 9.1%: the rest is armature reaction and the weaker field: a hint that the machine is shunt.
 :::remember **Regulation = (V_NL − V_FL)/V_FL.**
 ```
 

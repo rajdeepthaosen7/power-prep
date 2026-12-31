@@ -106,6 +106,20 @@ $6 \div 360 = 1/60$
 :::step Multiply by the fraction. $\fx{AT_d = Z I_c \theta_m/360}$
 $30{,}000 \div 60 = 500$
 :::answer $\ans{500\ \text{AT per pole}}$. (Using 100 A instead of the conductor current 50 A would give 1000, twice too big.)
+:::more **People pushing a cart:** most push sideways, a few push straight back: these few are counted here.
+
+**Where does the formula come from?** Bars within 2θ on each pole (θ on both sides), there are P such zones: bars Z · 2θ/360 per pole; two bars = one turn: Z · θ/360 turns ✓.
+
+**Wrong turns**
+- Electrical instead of mechanical degrees: if 18° electrical is given, first divide by P/2.
+- I_a: 1000.
+- 2θ used **and** not halved for turns.
+
+**How is it paid?** The field winding gets extra ampere-turns: 500 per pole; with 1000 turns: 0.5 A more field current.
+
+**If the shift is given in segments:** 4 segments of 240: 4/240 = 6° ✓: a frequent form.
+
+**Which way is the shift?** Generator: forward in direction of rotation; motor: backward: this makes the part **de**magnetising in both. A wrong shift would magnetise, but the sparks would be terrible.
 :::remember **AT_d = Z·I_c·θ/360, with the conductor current.**
 ```
 
@@ -121,6 +135,20 @@ $2500 - 500 = 2000$
 :::step Electrical angle. $\fx{\theta_e = (P/2)\,\theta_m}$
 $3 \times 6 = 18°$
 :::answer Cross AT $\ans{= 2000\ \text{per pole}}$; shift $\ans{18°}$ electrical. Check with the bracket form: $30{,}000 \times (1/12 - 1/60) = 30{,}000 \times 0.0667 = 2000$ ✓.
+:::more **The rest of the crowd pushes sideways:** the field is pushed to one pole tip.
+
+**Wrong turns**
+- 18° in the formula with 360 mechanical.
+- Demagnetising + cross = something else than the total: always 2500.
+- $\dfrac{ZI_c}{P}$ = 5000: conductors, not turns.
+
+**What does the cross part do?** No loss at first sight: one tip stronger, one weaker. But iron saturates: the strong tip gains less than the weak loses: so the total flux falls by 1 to 5%. That is why even with brushes on the axis there is a small "demagnetising by saturation".
+
+**And it moves the neutral line:** by $\tan^{-1}\dfrac{AT_c}{AT_f}$: with field 6000 AT: 18.4° electrical: just our shift ✓: a plausible example.
+
+**Which tip gets stronger?** Generator: the trailing tip; motor: the leading tip.
+
+**Remedies:** interpoles, compensating winding, larger gap under the tips, special pole shoes.
 :::remember **Electrical angle = pole pairs × mechanical.**
 ```
 
@@ -163,6 +191,23 @@ $2 \times 50 = 100$ A
 $100 \div 0.001 = 100{,}000$ A/s
 $0.0001 \times 100{,}000 = 10$ V
 :::answer $T_c = \ans{1\ \text{ms}}$, reactance voltage $\ans{= 10\ \text{V}}$. That sounds small, but it acts in a coil that is short-circuited through a brush contact of a few milliohms, so it can drive a large unwanted current and a spark.
+:::more **A train must stop and drive off backward at full speed within one millisecond:** the coil resists.
+
+**Wrong turns**
+- Change of 50 A only: from +50 to −50 are 100.
+- I_a instead of I_c.
+- Brush width in mm.
+- Mica thickness, if given: subtract it.
+
+**What does 10 V do?** More than the few volts that a carbon brush contact can help with (about 1 V per side): so sparks at the leaving edge.
+
+**Three helps:** carbon brushes (high contact resistance), interpoles (give a counter-emf in just this coil: in series with the armature, so that it grows with the load), fewer turns per coil.
+
+**Polarity of interpoles:** generator: like the **next** main pole ahead; motor: like the pole behind. Asked nearly every year somewhere.
+
+**With sinusoidal commutation** the factor is 1.11 larger: 11.1 V.
+
+**If speed doubles:** T_c half: 20 V: fast machines spark more.
 :::remember **Reactance voltage = L · 2I_c/T_c: the cause of sparking.**
 ```
 
@@ -223,6 +268,18 @@ $30{,}000 \div 12 = 2500$
 :::step Keep only the part under the pole face.
 $2500 \times 0.7 = 1750$
 :::answer $\ans{1750\ \text{AT per pole}}$. The remaining 750 AT act in the gap between poles, where the interpoles deal with them.
+:::more **A mirror winding:** opposite to each current in the armature stands an equal current in the pole face: the two fields cancel.
+
+**Wrong turns**
+- 2500: also in the gaps.
+- 1750 **turns**: AT! Turns = 1750/I_a = 17.5 at 100 A: bars per pole: 35.
+- Connected in parallel: no: in series with the armature, so that it always fits.
+
+**Why is it built, if it is dear?** In rolling mills and big cranes the load jumps: the changing cross flux makes high voltages between neighbouring segments: a flash all round the commutator. The compensating winding stops this; interpoles alone cannot, as they work only in the gap between the poles.
+
+**Interpoles need** more than 750: also the AT for their own air gap: for 0.3 T in 5 mm about 1200 AT more.
+
+**Typical exam list:** compensating winding: under the poles; interpoles: between; both in series with I_a.
 :::remember **AT_c = total AT per pole × pole arc/pitch.**
 ```
 
