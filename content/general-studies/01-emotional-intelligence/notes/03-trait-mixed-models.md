@@ -1,169 +1,133 @@
-## Why two more models?
+Arjun knew the right answer and shouted all the same. So the ability model had left something out. What was it? Two groups of people gave two answers.
 
-Lesson 2 gave the ability model: EI as a pure mental ability with right and wrong answers. Many researchers found this too narrow. In real life, what matters is not only whether you **know** the best way to handle anger, but whether you **usually do it**, and whether you **believe** you can. Two other families grew from this:
+- *"You forgot what he **believes about himself**."* This became the trait model.
+- *"You forgot **the rest of the person**: his drive, his hope, his nerves."* This became the mixed models.
 
-- the **trait model**: EI is how you **see yourself** emotionally, a part of your personality;
-- the **mixed models**: EI is a broad **mix** of abilities, personality traits, motivation and social skills that together predict success, especially at work.
+## The trait model: the picture in the mirror
 
-The syllabus names the trait model, the mixed model, the Bar-On model and the Genos model. All are below.
+> "I am just like that," says Arjun. "I have a short temper. My father had it too."
 
-## The trait model (K. V. Petrides)
+Listen to that sentence. He believes that he **cannot** calm down. Because he believes it, he does not try. So the belief works in his life like a fact.
 
-### The idea
+**K. V. Petrides** in London (about 2001) said: feelings are private. No panel of experts can tell Arjun whether his fear is "correct". What we *can* find out is **how he sees himself**: his **emotional self-perceptions**. Such a picture of oneself is steady for years, so it belongs to **personality**. He also called it *emotional self-efficacy*, the belief "I can do this". (**P** for Petrides, **P** for **p**ersonality and self-**p**erception.)
 
-**Konstantinos Vasily Petrides** (University College London, around 2000-2001) said: emotional experiences are **personal and private**. How intense your fear feels, or how well you think you calm down, cannot be scored "right" or "wrong" by a panel, the way a maths answer can. So, he argued, EI should not be tested like IQ at all.
+How do you measure a picture in the mirror? You must ask the man who looks into it. So the test is a **self-report**: the **TEIQue** (Trait EI Questionnaire). 153 sentences such as "I can usually calm myself down: agree or not?" They give 15 small traits in four groups: **well-being, self-control, emotionality, sociability**.
 
-Instead, **trait EI** is "a constellation of **emotional self-perceptions** located at the **lower levels of personality**". In plain words: trait EI is **your own picture of your emotional abilities**, and it sits inside your personality, next to traits like extraversion.
+| | Ability model | Trait model |
+|---|---|---|
+| Asks | *Can* you do it? | *Do you think* you can? |
+| Like | a driving test | a form about your driving |
+| EI is near to | IQ | personality |
 
-Petrides also called it **trait emotional self-efficacy**. *Self-efficacy* (a word from Albert Bandura) means your **belief that you can do something**. A person who believes "I can usually calm myself down" acts differently from one who believes "I always lose control", whatever their real ability.
+## The mixed models: the whole person
 
-### The TEIQue
+> When the storm came, Dipankar was calm. But he was also **hopeful**, he wanted the work to be good **for its own sake**, and he did not break under pressure. Are these "abilities with emotions"? Not really. Did they help? Very much.
 
-Because trait EI is a self-perception, it is measured with **self-report**: the person rates statements about themselves. Petrides's test is the **Trait Emotional Intelligence Questionnaire (TEIQue)**: **153 items** (short form 30 items; a child form exists). It scores **15 facets**, grouped into **4 factors**:
+So others said: do not split hairs. Put **mental abilities and personality traits** into one basket (APGCL 2023: mixed models combine mental capacity with **personality traits**). Companies loved it, for it describes the colleague that everybody wants.
 
-| Factor | Facets in it (examples) |
-|---|---|
-| **Well-being** | self-esteem, trait happiness, trait optimism |
-| **Self-control** | emotion regulation, impulsiveness (low), stress management |
-| **Emotionality** | emotion perception, emotion expression, relationships, trait empathy |
-| **Sociability** | emotion management (of others), assertiveness, social awareness |
+Two people built the famous baskets. Each had his own question, and if you know the question, you know the basket.
 
-Two more facets, **adaptability** and **self-motivation**, feed the total score but no single factor.
+### Goleman asks: who performs well at work?
 
-```remember
-Trait model: **Petrides**; EI = **emotional self-perceptions** in **personality**; also called **trait emotional self-efficacy**; measured by **self-report**: the **TEIQue** (15 facets, 4 factors: well-being, self-control, emotionality, sociability). Studies of twins suggest trait EI is partly **inherited** (genetic), like other personality traits.
-```
+Goleman, the **goal** man, looks at the match and the score. So his is the **performance model**. Follow the order in which Arjun would have to learn it.
 
-```watchout
-Trait model and **mixed** model are different families. APGCL 2023 Q67 asked which two models make up the mixed model: the answer is **Bar-On's model and Goleman's performance model**. Options that put "trait model" inside the mixed family are wrong.
-```
-
-## Mixed models: the logic
-
-A mixed model says: success with people depends on **many things at once**: emotional abilities, but also optimism, motivation, self-confidence, stress tolerance. So it puts **mental abilities together with personality traits** (APGCL 2023 Q52: mixed models combine mental capacity with **personality traits**). These models are popular in companies because they describe a whole "emotionally competent" employee. They are usually measured with **self-report** and **360-degree ratings** (lesson 8).
-
-The two classic mixed models are **Goleman's** and **Bar-On's**.
-
-## Goleman's performance model
-
-**Daniel Goleman** built his model to explain **performance at work and in leadership**, which is why it is often called the **performance model** or **competency model**.
-
-### Five components (1995, 1998)
+1. He must notice, "I am getting hot." → **Self-awareness**
+2. He must hold back the shout. → **Self-regulation**
+3. He must have a reason to go on trying, even without praise. → **Motivation**
+4. He must see that Meera is worried too. → **Empathy**
+5. He must talk with her and win the team. → **Social skills**
 
 ![Goleman's five components of emotional intelligence](fig:gs1-goleman)
 
-| Component | Meaning | Signs at work |
-|---|---|---|
-| **1. Self-awareness** | knowing your own emotions, strengths, weak points and values, and how they affect others | honest self-assessment, self-confidence |
-| **2. Self-regulation** | managing your emotions and impulses: thinking before acting | calm under pressure, trustworthiness, comfort with change |
-| **3. Motivation** | a drive to achieve for its own sake, beyond money or status | optimism even after failure, commitment |
-| **4. Empathy** | sensing and understanding others' feelings and viewpoints | reading the room, serving customers, valuing people from other backgrounds |
-| **5. Social skills** | managing relationships and building networks | persuading, leading teams, handling conflict |
+Three inside himself, then two towards others. It could not be the other way round: if a fire is burning in your own head, you do not see your neighbour's face.
 
-The first three are about **yourself** (personal competence). The last two are about **others** (social competence). Why this order? You cannot regulate a feeling you have not noticed, and you cannot read others well while your own emotions are out of control, so the inner skills come first.
+Later he made the list shorter, in four boxes: **self-awareness, self-management, social awareness, relationship management**. First notice, then handle; first yourself, then others. His test is the **ESCI**, in which the people **around** you rate you.
 
-### Four domains (2002, with Boyatzis and McKee)
+### Bar-On asks: who copes with life and stays well?
 
-Later Goleman folded motivation into the others and grouped EI into **four domains** in a 2 × 2 grid:
+**Reuven Bar-On** was not looking at the office. He looked at the whole day: health, family, money, bad news. Who gets through and is still content? He called it **emotional-social intelligence**.
 
-| | **Recognition** (noticing) | **Regulation** (handling) |
-|---|---|---|
-| **Self** | **Self-awareness** | **Self-management** |
-| **Others** | **Social awareness** | **Relationship management** |
+Go through one bad day with him. Five things must hold:
 
-Goleman and **Richard Boyatzis** measure this with the **Emotional and Social Competency Inventory (ESCI)**, a **360-degree** tool with **12 competencies** (for example, emotional self-awareness, emotional self-control, adaptability, achievement orientation, positive outlook, empathy, organisational awareness, influence, coach and mentor, conflict management, teamwork, inspirational leadership).
+1. I am at peace **with myself** → **intrapersonal**
+2. I get on **with others** → **interpersonal**
+3. I bear the **pressure** → **stress management**
+4. When things **change**, I bend → **adaptability**
+5. And I can still smile → **general mood**
 
-## The Bar-On model
+(Five signal **bars on** your phone: me, you, pressure, change, mood.) His test, the **EQ-i** (1997), was the first published EI test: 133 sentences about yourself.
 
-### The idea
+Inside each of the five are smaller parts. *Intrapersonal*, for example, holds self-regard, emotional self-awareness, assertiveness, independence and self-actualization.
 
-**Reuven Bar-On**, an Israeli psychologist, coined the term **EQ** (1988) and built his model to explain **well-being** and coping with daily demands. His name for it is **emotional-social intelligence (ESI)**: "a cross-section of interrelated emotional and social competencies, skills and facilitators that determine how effectively we understand and express ourselves, understand others and relate with them, and **cope with daily demands**".
-
-He held that EQ is **learnable** and **improves with age** into middle life, and that EQ, with IQ, gives a better picture of a person's general intelligence.
-
-### The EQ-i
-
-Bar-On's test is the **Emotional Quotient Inventory (EQ-i, 1997)**: the first published test of EI, **133 items** on a **5-point scale**, self-report. It gives a total **EQ** score and scores on **5 composite scales** and **15 subscales**:
-
-| Composite scale (domain) | Subscales |
-|---|---|
-| **Intrapersonal** | self-regard, emotional self-awareness, assertiveness, independence, self-actualization |
-| **Interpersonal** | empathy, social responsibility, interpersonal relationship |
-| **Stress management** | stress tolerance, impulse control |
-| **Adaptability** | reality testing, flexibility, problem solving |
-| **General mood** | optimism, happiness |
-
-A revised version, the **EQ-i 2.0** (2011), regroups the same ideas as self-perception, self-expression, interpersonal, decision making and stress management. The exam uses the original five.
-
-```example Bar-On's domains (APGCL 2023 Q55)
-The options were: (A) self-awareness, assertiveness, independence, self-regard, self-actualization (B) stress tolerance, impulse control, optimism, happiness (C) stress management, intra-personal, inter-personal, adaptability, general mood (D) intra-personal, stress tolerance, assertiveness, optimism, empathy. Which are the **domains** of the Bar-On model?
-:::given
-The question asks for **domains** (the big headings), not subscales.
-:::find
-The option that lists the five composite scales.
-:::step Check option A
-These are all subscales of one domain, intrapersonal. They are not the model's domains.
-:::step Check options B and D
-Both mix subscales from different domains (stress tolerance, optimism, empathy are subscales).
-:::step Check option C
-Exactly the five composite scales of the EQ-i.
-:::answer
-**(C).** APSC's provisional key gave (A), but (A) lists only the subscales of the intrapersonal domain, so the portal keeps (C).
+```example The five domains (APGCL 2023)
+The Bar-On model comprises which domains? (A) self-awareness, assertiveness, independence, self-regard, self-actualization (B) stress tolerance, impulse control, optimism, happiness (C) stress management, intra-personal, inter-personal, adaptability, general mood (D) intra-personal, stress tolerance, assertiveness, optimism, empathy
+:::given four lists; we need the five big **domains**
+:::find the list with only big headings
+:::idea Count the phone bars: me, you, pressure, change, mood. Each must be there once.
+:::step (A): self, self, self …
+only the *me* bar, cut into pieces
+:::step (B), (D)
+pieces from different bars
+:::step (C)
+me ✓ you ✓ pressure ✓ change ✓ mood ✓
+:::answer **(C)**
+APSC's provisional key gave (A). But (A) is only what lies inside *intrapersonal*, so the portal keeps (C). Know both.
+:::remember **Me, you, pressure, change, mood.**
 ```
 
-## The Genos model
+And so: *the mixed model comprises two models*: **Bar-On's and Goleman's performance model** (APGCL 2023). The trait model is **not** in this basket. It is a family of its own.
 
-### The idea
+### Palmer and Stough ask: what does it look like on Monday at ten?
 
-The **Genos model** was developed by **Ben Palmer and Con Stough** at **Swinburne University** in Australia (around 2001-2002). They studied many EI tests, kept what mattered **at work**, and built a model **specifically for the workplace** (APGCL 2023 Q53). It measures how **often** a person shows emotionally intelligent **behaviour at work**, not abstract ability or personality. The test is the **Genos EI inventory**: **70 items**, available as self-rating, **multi-rater** (360-degree) and recruitment versions.
+A company does not need to know whether you are content on Sunday. It needs to know what you **do at work**. In Australia, at Swinburne University, **Ben Palmer and Con Stough** took the many tests, kept what counts in an office, and built the **Genos model**: the one made **for the workplace** (APGCL 2023). (**Palm**er shakes palms with the **st**aff.)
 
-### The competencies
+Watch a good manager for ten minutes:
 
-The present Genos model has **six competencies**:
+- She notices her own temper (**emotional self-awareness**) and a tired face at the table (**awareness of others**).
+- She says honestly, "This delay worries me" (**authenticity**).
+- She counts the fear of the team as one of the facts (**emotional reasoning**).
+- She does not let her bad morning out on them (**self-management**).
+- And when she leaves the room, people feel better than before (**positive influence**; in the version for leaders it is called *inspiring performance*).
 
-1. **Emotional self-awareness:** noticing your own emotions at work.
-2. **Awareness of others:** noticing others' emotions.
-3. **Authenticity:** expressing your feelings openly and honestly, at the right time and place.
-4. **Emotional reasoning:** using emotional information when making decisions.
-5. **Self-management:** managing your own emotions and moods.
-6. **Positive influence:** creating a positive emotional climate in others. In the leadership version this one is called **inspiring performance**.
+AEGCL 2023 took three of the six: **positive influence, authenticity, self-management**. Wrong options had *optimism, hope, time management, wisdom*: fine things, but you cannot watch them in this list.
 
-The original version had **seven** factors (it also had emotional self-control, and used older names). Teaching material often explains each competency as a move **from an unproductive state to a productive one**, for example: reactiveness to self-control, disconnection to presence (self-awareness), insensitivity to empathy (awareness of others), guardedness to authenticity, limitation to expansiveness (reasoning), temperamentality to resilience (self-management), indifference to empowerment (influencing others).
+## Three more names on the shelf
+
+**Cooper and Sawaf** wrote for the **executive** (*Executive EQ*, 1997). They describe how a boss grows. First he learns to **read** his feelings, like letters: **literacy**. Then he trains, so that he does not break: **fitness**. Then he goes down to what he really stands for: **depth**. And at last he turns ordinary metal into gold: **alchemy**. Read, gym, dive, gold. (AEGCL 2023; *hardiness* and *flexibility* were the false ones.)
+
+**Bradberry and Greaves** (2009) asked what makes a **whole** person. **IQ** is one piece, **EQ** is one. What is the third? The way you are, calm or lively, shy or open: **personality** (AEGCL 2023). (**Greaves grieves** for the missing piece.) IQ and personality hardly move. EQ is the piece you can still shape.
+
+**Glossop and Mitchell** you know: it can be polished.
+
+## All of them at one table
+
+> Meera must decide whether Arjun can lead a shift.
+>
+> **Mayer and Salovey** say, "Give him a problem and see whether he solves it."
+> **Petrides** says, "Ask him how he sees himself."
+> **Goleman** says, "Ask his team how he performs."
+> **Bar-On** says, "Ask whether he copes and is well."
+> **Palmer and Stough** say, "Watch him on Monday at ten."
 
 ```remember
-Genos: **Palmer and Stough**, **Swinburne University** (Australia); built **for the workplace**; competencies include **authenticity, self-management, positive influence** (AEGCL 2023 Q35), with emotional self-awareness, awareness of others and emotional reasoning. Options like "optimism, resilience", "time management, hope" or "listening, wisdom" are not Genos competencies.
+| | EI is | Test | Who answers |
+|---|---|---|---|
+| **Ability**: Mayer, Salovey, Caruso | mental ability | MSCEIT | right or wrong |
+| **Trait**: Petrides | self-perception in personality | TEIQue | you |
+| **Mixed**: Goleman | performance | ESCI | people around you |
+| **Mixed**: Bar-On | coping, well-being | EQ-i | you |
+| **Genos**: Palmer, Stough | behaviour at work | Genos EI | you, or people around you |
 ```
 
-## Other EI writers the exam names
-
-| Writer | Book | Idea to remember |
-|---|---|---|
-| **Robert Cooper and Ayman Sawaf** | *Executive EQ* (1997) | **four cornerstones** of EI for executives: **emotional literacy** (knowing your feelings), **emotional fitness** (trust, resilience), **emotional depth** (commitment, integrity), **emotional alchemy** (using emotions creatively to find opportunities) |
-| **Travis Bradberry and Jean Greaves** | *Emotional Intelligence 2.0* (2009) | a complete person = **IQ + EQ + personality**; IQ and personality are fairly fixed, but EQ can be improved; their four skills match Goleman's four domains |
-| **Glossop and Mitchell** | EI study material | "EI is learned... EQ can be developed and enhanced" (APSC key for AEGCL 2023 Q41) |
-| **Howard Gardner** | *Frames of Mind* (1983) | interpersonal and intrapersonal intelligence, the roots of EI |
-
-```watchout
-Cooper and Sawaf's cornerstones are **literacy, fitness, depth, alchemy**. "Hardiness" and "flexibility" are distractors (AEGCL 2023 Q49).
-```
-
-## All models side by side
-
-| | Ability | Trait | Goleman | Bar-On | Genos |
-|---|---|---|---|---|---|
-| Family | ability | trait | mixed | mixed | mixed (workplace) |
-| EI is | mental ability | self-perception, personality | competencies for performance | emotional-social intelligence for well-being | workplace behaviour |
-| Parts | 4 branches | 15 facets, 4 factors | 5 components or 4 domains | 5 composites, 15 subscales | 6 (originally 7) competencies |
-| Test | MSCEIT | TEIQue | ESCI (360) | EQ-i | Genos EI (70 items) |
-| Scored by | right and wrong answers | self-report | others' ratings | self-report | self and multi-rater |
-
-## How the exam asks it
+## Short summary for the exam
 
 ```remember
-- Trait model: Petrides, self-perceptions, TEIQue, self-report.
-- Mixed models combine abilities with **personality traits**; the two classic ones: **Bar-On's** and **Goleman's performance** model.
-- Goleman: self-awareness, self-regulation, motivation, empathy, social skills; later 4 domains; ESCI (360).
-- Bar-On: coined EQ; EQ-i, 133 items; domains **intrapersonal, interpersonal, stress management, adaptability, general mood**.
-- Genos: Palmer and Stough; **workplace**; authenticity, self-management, positive influence, and more.
-- Cooper and Sawaf: literacy, fitness, depth, alchemy. Bradberry and Greaves: IQ + EQ + **personality**.
+- Mixed models = mental capacity + **personality traits**. They are **Bar-On's** and **Goleman's performance** model.
+- Goleman: self-awareness, self-regulation, motivation, empathy, social skills.
+- Bar-On: intrapersonal, interpersonal, stress management, adaptability, general mood.
+- **Genos** = workplace: positive influence, authenticity, self-management (+ self-awareness, awareness of others, emotional reasoning).
+- Cooper and Sawaf: **literacy, fitness, depth, alchemy**. Bradberry and Greaves: IQ + EQ + **personality**.
+- Petrides: trait, self-report, TEIQue.
 ```
+
+**Typical APSC question:** Which EI model was made specially for the workplace? (A) Gregor (B) Jensen (C) Genos (D) Graham. Answer: (C).

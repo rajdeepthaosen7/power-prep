@@ -1,150 +1,84 @@
-## Why criticise EI at all?
+> The company's HR officer has read a book on EQ. She is full of plans. "From next month everybody takes an EQ test," she says. "Who scores low will not be promoted."
+>
+> Old Bhaskar-da, who has checked meters for thirty years, puts down his tea. "Madam," he says, "before I believe a meter, I check the meter. Who has checked this one?"
 
-By 2000, EI was everywhere: in company training, school programmes and job interviews. Some books promised that EQ "matters more than IQ". Scientists then asked hard questions: Is EI really a new thing? Can we measure it properly? Does it predict anything that IQ and personality do not already predict? The syllabus item **"Criticism of the theoretical foundation and measures of assessment of EI"** is about these questions.
+That is the whole lesson. By the year 2000 EI was in every office. Then came the careful people with Bhaskar-da's question. They checked two things: **the meters** (the tests), and **the thing itself** (the theory).
 
-To follow the criticism, you first need the two words every test is judged by: **reliability** and **validity**.
+## How do you check a meter?
 
-## How a test is judged: reliability and validity
+Bhaskar-da asks a meter two questions.
 
-### Reliability: does the test give the same result again?
+**"Do you say the same thing every time?"** He measures the same battery five times. 12.1, 12.1, 12.1. Good. That is **reliability**: the test is **consistent**.
 
-```definition
-**Reliability:** the **consistency** of a test. A reliable test gives nearly the same score each time it measures the same thing.
-```
+**"Do you measure what you say you measure?"** A meter marked *volts* must show volts and not the temperature of the room. That is **validity**.
 
-A bathroom scale that shows 62 kg, then 70 kg, then 55 kg within a minute is **unreliable**: you cannot trust any of its readings. Kinds of reliability:
-
-| Kind | Checks | Example |
-|---|---|---|
-| **Test-retest** | same score when the same person takes it again later | EQ-i taken in March and in May |
-| **Internal consistency** | items meant to measure one thing agree with each other | all "stress tolerance" items rise and fall together |
-| **Inter-rater** | different judges give the same score | two psychologists scoring the same interview |
-
-### Validity: does the test measure what it claims?
-
-```definition
-**Validity:** whether a test measures **what it claims to measure**, and whether its scores can be used for the purpose intended.
-```
-
-| Kind | Question it asks |
-|---|---|
-| **Content validity** | do the items cover the whole idea? |
-| **Construct validity** | does the test really measure EI, and not something else such as personality or verbal IQ? |
-| **Predictive validity** | do today's scores predict future results, such as job performance? |
-| **Incremental validity** | does the test predict **anything extra**, beyond what IQ and personality tests already predict? |
-
-### Reliable but not valid
-
-Now the classic exam point (APGCL 2023 Q71). Picture a clock that is always **10 minutes fast**. Every day it shows the same wrong time: it is perfectly **consistent** (reliable), but it does not show the **true** time (not valid).
+The second does not follow from the first. Think of a clock that is always ten minutes fast. It is wonderfully steady, every day ten minutes. And every day it is wrong. **Reliable, but not valid.**
 
 ![Reliability and validity as shots at a target: grouped shots are reliable; only shots grouped on the centre are both reliable and valid](fig:gs1-reliable-valid)
 
-So:
+Can it be the other way, valid but not reliable? A clock that jumps about like a frog cannot show the true time either. So reliability is **needed**, but it is **not enough**.
 
-- A test **can be reliable but not valid**: it measures *something* consistently, but the wrong thing. Statement "A standardized test may be reliable but may not be valid" is **correct**.
-- A test **cannot be valid without being reliable**: if the scores jump around randomly, they cannot be measuring the true thing. Reliability is **necessary but not sufficient** for validity.
-
-```example Reliable or valid? (APGCL 2023 Q71)
-"A standardized test may be reliable but may not be valid." Is this correct, incorrect, partly correct, or dependent on the variable?
-:::given
-Reliability = consistency. Validity = measuring the right thing.
-:::find
-Whether consistency can exist without accuracy.
-:::step Think of the fast clock
-Same reading every day (reliable), always wrong (not valid).
-:::step So the statement
-describes a real and common case.
-:::answer
-**Correct (A).** APSC's provisional key said "incorrect", but in testing this is a standard fact, so the portal keeps (A).
+```example The fast clock (APGCL 2023)
+"A standardized test may be reliable but may not be valid." Correct, incorrect, partially correct, or dependent on the variable?
+:::given reliable = the same each time; valid = measures the right thing
+:::find whether the first can exist without the second
+:::idea You need only one example in real life. Is there a thing that is steady and wrong?
+:::step The fast clock.
+steady ✓, right ✗
+:::step So such a test can exist.
+the statement holds
+:::answer **Correct**
+APSC's provisional key said *incorrect*. Every book on testing says the opposite, so the portal keeps *correct*. Know both.
+:::remember **Steady is not the same as true.**
 ```
 
-## How EI is measured
+If they ask for kinds: *test-retest* (same person, some weeks later), *inter-rater* (two judges agree); *construct validity* (is it really EI?), *predictive validity* (does it foretell how you will work?), *incremental validity* (does it tell anything **more** than IQ and personality already do?).
 
-There are three ways, and each has its own weak points.
+## The three kinds of EI meters, and where each one lies
 
-| Method | Used by | How it works | Main weakness |
-|---|---|---|---|
-| **Ability (performance) test** | MSCEIT | solve emotion problems scored against consensus or experts | measures **knowledge**, not daily behaviour |
-| **Self-report** | EQ-i, TEIQue, Genos self-form | you rate yourself on statements | **faking** and poor **self-knowledge** |
-| **360-degree (multi-rater)** | ESCI, Genos multi-rater | boss, peers, juniors rate you | raters see only part of you; office politics |
+**1. The self-report** (EQ-i, TEIQue). *"I stay calm under pressure: agree?"* Arjun wants the promotion. Of course he agrees; we all like to look good (**social desirability bias**). So it can be **faked**. And even an honest man may be wrong: whoever does not notice his own temper will write, "I never lose my temper." To fill in the form well, you already need the thing that it measures.
 
-```watchout
-EI is **not** measured with **projective tests** (Rorschach inkblots, Thematic Apperception Test). Projective tests show ambiguous pictures to bring out hidden motives, and are a tool of personality and clinical assessment. The statement "personality of children is assessed through self-report, emotional intelligence uses projective techniques" is **incorrect** (AEGCL 2023 Q36).
-```
+**2. The ability test** (MSCEIT). It cannot be faked so easily. But you saw it: Arjun got full marks and shouted the same evening. It measures what you **know**, not what you **do**. And if the right answer is what most people say, then it rewards **going with the crowd**. The one sensitive person who sees more than the others is marked wrong.
 
-## Criticism of the measures
+**3. All around you** (360 degrees). Others rate you. Better, but the others see only a part of you, and an office has its friends and its enemies.
 
-### 1. Self-report can be faked
+And the worst: put the same man on two of these meters, and they hardly agree. If two voltmeters did that, Bhaskar-da would say that at least one of them does not measure volts.
 
-Ask a job applicant "I stay calm under pressure: agree or disagree?" and almost everyone agrees. This is **social desirability bias**: people answer in the way that looks good. Self-report EI scores rise sharply when people are told the test is for a job.
+### The one that is not on the list
 
-### 2. Self-report needs self-knowledge, which is the very thing being measured
+There is another famous kind of test. You see an inkblot, or a picture that could mean anything, and you tell a story. Your hidden feelings are **projected** on it like a film on a wall: the **Rorschach** inkblots, the **TAT**. These **projective** tests are used for **personality**. **EI does not use them.**
 
-A person with **low** self-awareness may honestly believe they are very empathic. So self-report EI is partly a measure of **self-confidence** or **self-image**, not of real skill. This is a circular problem: to rate your EI correctly, you already need good EI.
+So look at AEGCL 2023: *"While personality of children is assessed through self-report measures, emotional intelligence uses projective techniques."* The second half is false. **Incorrect.**
 
-### 3. Ability tests measure knowledge, not behaviour
+## Is there such a thing at all?
 
-The MSCEIT asks what the **best** way to handle a situation would be. Knowing the answer is not the same as **doing** it when you are tired, angry or hurt. A person can score well and still lose their temper at work.
+Now they checked the thing itself.
 
-### 4. Consensus scoring rewards conformity
+- **"Is it an intelligence?"** **Edwin Locke** (2005) said no. To handle feelings is a **skill**, like riding a bicycle. We do not speak of a bicycle intelligence.
+- **"Is it new?"** People with high EQ scores are mostly calm, friendly, careful and outgoing. But these are the old, well-known traits of **personality**. Perhaps it is old rice in a new bag.
+- **"Does it tell us more?"** When you already know a man's IQ and his personality, does EQ foretell his work any better? A **little**, mostly in jobs with many people. The famous claim that EQ decides 80 percent of success was never shown.
+- **"Is there anything that is not in the basket?"** The mixed models have hope, drive, problem solving, happiness. A box in which everything fits explains nothing.
 
-If the "right" answer is what most people say, then the test rewards thinking **like the majority**. A very sensitive person who sees something most people miss may be marked "wrong". Expert scoring has a similar problem: whose experts, from which culture?
+## Who is treated unfairly?
 
-### 5. The different tests hardly agree
+> Among the operators is Rupam. He is honest, exact, the best with drawings. He does not look people in the eye, and jokes pass by him. The EQ test gives him a very low score.
 
-The MSCEIT and the EQ-i, both called "EI tests", correlate only weakly with each other. If two thermometers disagreed this much, we would say they are not measuring the same temperature. This shows the word "EI" is being used for **different things**.
+Is Rupam cold? No. He is autistic, and he reads faces in another way. The test measured his **condition**, not his heart. The same may happen with a person in a **bipolar** episode, or with **schizophrenia**; and with **alexithymia**, "no words for feelings", in which a person feels but cannot name it. So a score is never a judgement on a human being.
 
-## Criticism of the theory
+## What Bhaskar-da would say at the end
 
-### 1. Is it really an intelligence?
+"The thing exists. I have seen it in Dipankar. It helps. But your meters are rough, so use them to **teach** people, not to **throw them out**."
 
-**Edwin Locke** (2005) argued that EI is "an invalid concept": an intelligence is the ability to grasp abstractions, and handling emotions is a **skill** applied in one area of life, not a separate intelligence. Calling everything an "intelligence" (emotional, social, spiritual) makes the word lose its meaning.
+That is also what most scientists say today: emotional skills are real and useful; the ability test is the most scientific, the mixed tests the most popular and the least exact; and EI does **not** replace IQ or personality.
 
-### 2. Is it just personality under a new name?
-
-Trait EI and mixed-model scores overlap strongly with the **Big Five** personality traits (lesson 5), especially **low neuroticism** (emotional stability), **extraversion**, **agreeableness** and **conscientiousness**. Critics say much of "EQ" is old personality psychology with a new label. This is a problem of **construct validity**.
-
-### 3. Does it predict anything extra?
-
-Early popular books claimed EQ explained up to 80 % of success in life, or "matters more than IQ". Research found much smaller effects. Once IQ and personality are taken into account, EI adds only a **little** extra prediction of job performance (weak **incremental validity**). It helps more in jobs that need a lot of emotional work, such as customer service and caring jobs.
-
-```watchout
-"EI is the best predictor of success in life" is a **popular claim**, not a scientific finding.
-```
-
-### 4. Mixed models include almost everything
-
-Bar-On's and Goleman's lists include optimism, motivation, problem solving, reality testing. Critics (for example, Hans Eysenck about Goleman's book) said that a concept which includes nearly every good quality explains nothing in particular.
-
-### 5. Misuse in companies
-
-Because EI sounds scientific and useful, some companies use weak EI tests to **hire, reject or promote** people. With fakeable self-reports and weak validity, this can be unfair. EI tests are better used for **development** (training, coaching) than for selection.
-
-## People for whom EI tests can be unfair
-
-Some health conditions change how a person perceives and shows emotion. An EI test score may then reflect the **condition**, not the person's effort or character.
-
-- **Bipolar disorder** (swings between depression and mania) and **schizophrenia** (a psychotic disorder) can distort how emotions are perceived and reported. A person tested during an episode may score very differently from their usual self.
-- **Autistic people** may read faces and tone differently, or find social conventions hard, though they may feel emotions deeply. Tests built on "typical" emotional reading can mark them low unfairly. Lesson 6 explains autism and the personality disorders in detail.
-- **Alexithymia** (Greek: "no words for emotion") is a trait in which a person finds it hard to **identify and describe** their own feelings. It lowers self-report EI almost by definition.
-
-So an EI test should never be used as a judgement of a person's worth, and results must be read with care.
-
-## The fair conclusion
-
-Most researchers now agree on a middle view:
-
-- emotional skills are **real** and they **matter**, especially in jobs and relationships with a lot of emotional demand;
-- the **ability** model is the most scientific, the **trait** model is the most reliable to measure, and the **mixed** models are the most popular but the least precise;
-- EI adds something, but it does **not** replace IQ or personality, and the big popular claims were exaggerated.
-
-## How the exam asks it
+## Short summary for the exam
 
 ```remember
-- Reliability = consistency (test-retest, internal consistency, inter-rater). Validity = measures what it claims (content, construct, predictive, incremental).
-- **Reliable but not valid is possible** (fast clock); valid but not reliable is not.
-- EI is measured by **ability tests, self-report, 360-degree ratings**; **not** projective tests.
-- Criticisms: self-report faking and poor self-knowledge; ability tests show knowledge not behaviour; consensus scoring rewards conformity; tests disagree; overlap with Big Five; weak extra prediction; misuse in hiring.
-- Locke (2005): EI is a skill, not an intelligence.
-- Bipolar disorder, schizophrenia, autism and alexithymia can make EI test results misleading.
+- **Reliable** = the same each time. **Valid** = measures what it claims. Reliable but not valid: **possible** (the fast clock).
+- EI is measured by ability test, self-report, 360-degree rating. **Not** by projective tests (Rorschach, TAT).
+- Self-report: can be faked, needs self-knowledge. Ability test: knowledge, not behaviour; rewards the crowd.
+- Critics: Locke, a skill and not an intelligence; overlaps with personality; adds little; mixed models hold everything.
+- Autism, bipolar disorder, schizophrenia, alexithymia can make a score misleading.
 ```
+
+**Typical APSC question:** A weighing scale shows 5 kg too much every single time. It is (A) valid but not reliable (B) reliable but not valid (C) both (D) neither. Answer: (B).

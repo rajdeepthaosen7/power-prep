@@ -1,132 +1,101 @@
-## Why EQ decides how relationships go
+> Arjun comes home at nine. His wife Rima says, "You forgot the electricity bill. **Again.**"
+>
+> "I work the whole day!" he shouts. "And you? Can you not pay one bill?" Rima says nothing. She goes into the other room and shuts the door.
 
-Most quarrels between friends, couples, parents and children are not about the topic they seem to be about. A fight over who forgot to pay the electricity bill is really about feeling **unheard** or **taken for granted**. People with good EQ can see the feeling under the words, say their own feeling without attacking, and calm things down. That is why the syllabus has an item **"EQ and personal relationships"**.
+An engineer in the electricity company, and his own light may be cut. It is almost funny. But look: was this quarrel about a **bill**?
 
-## Start with yourself: intrapersonal EQ
+Hardly ever is a quarrel about what it seems to be about. Rima's sentence meant, *"I feel alone with everything."* Arjun heard, *"You are a bad husband."* And his shout meant, *"I am so tired."* Three feelings were in the room, and nobody said one of them aloud.
 
-Your first relationship is with **yourself**. Gardner called this **intrapersonal intelligence**; Bar-On made **intrapersonal** his first composite scale (self-regard, emotional self-awareness, assertiveness, independence, self-actualization).
+## The first person you must understand is yourself
 
-Why does it come first? Because:
+Why did Arjun not say, "I am tired"? He did not know it. He only felt the heat. So the road to others begins **inside**: *intrapersonal*, as Gardner and Bar-On called it. If you do not notice that you are hurt, you will show anger, and the other person answers the anger.
 
-- if you do not notice that you are hurt, you may show it as anger, and your partner reacts to the anger, not the hurt;
-- if you have low self-regard, you may cling to people (fear of losing them) or push them away (fear of being found out);
-- if you cannot calm yourself, every small conflict grows.
+### What the others see and you do not
 
-So **self-awareness and self-regulation** are the base of every relationship skill, exactly as in Goleman's order.
+Everybody in the house knows that Arjun is hungry when he shouts. Only Arjun does not. **Joe Luft and Harry Ingham** drew this as a window with four panes, the **Johari window** (**Jo** + **Hari**):
 
-## The Johari window: what others see
-
-**Joseph Luft and Harrington Ingham** (1955) drew the **Johari window** (from their first names, Joe + Harry) to show how self-knowledge and trust grow in a relationship:
-
-| | Known to self | Not known to self |
+| | I know it | I do not know it |
 |---|---|---|
-| **Known to others** | **Open** area (both see it) | **Blind** area (others see, you do not) |
-| **Not known to others** | **Hidden** area (you keep it private) | **Unknown** area (nobody sees it yet) |
+| **Others know it** | **open** | **blind** |
+| **Others do not know it** | **hidden** | **unknown** |
 
-Good relationships make the **open** area bigger in two ways: **self-disclosure** (sharing feelings shrinks the hidden area) and **feedback** (listening to how others see you shrinks the blind area). An EI-poor person has a large blind area: "I am not angry!", said loudly.
+"I am NOT angry!", he shouts. That is the blind pane. Between two people who trust each other, the **open** pane grows. From one side I **tell** something of myself. From the other side I **listen** when you tell me how I am.
 
-## Listening: empathy, sympathy and the traps
+## Listening without a shield
+
+When Rima speaks, Arjun already prepares his answer. He listens like a man in court: *where is the charge, where is my defence?* So he does not hear her.
+
+To listen **without defending yourself** is called **non-defensive listening**. And what makes it strong? Praise? Encouragement? They are good, but they are still *my* words. The strongest is to leave my chair for a moment and sit in yours: **empathy** (AEGCL 2023). If I really see it from your side, I have nothing left to defend.
 
 ```definition
-**Empathy:** understanding and sharing another person's feelings **from their point of view**: feeling **with** them.
-**Sympathy:** feeling **for** someone, such as pity or concern, from **your own** position.
+**Empathy:** feeling **with** you, from your side. **Sympathy:** feeling sorry **for** you, from my side.
 ```
 
-Psychologists speak of three kinds of empathy: **cognitive** (I understand what you feel), **emotional** (I feel some of it with you) and **compassionate** (I am moved to help).
+What usually comes instead sounds kind:
 
-**Non-defensive listening** means listening without preparing a counter-attack or a defence. Goleman calls **empathy** its most powerful form (AEGCL 2023 Q30): when you truly try to see the other person's view, you stop defending yourself, and they feel heard. Appreciation and encouragement are good, but they come from your side, not from entering theirs.
+- *"Oh, I know, with me it was even worse …"*: now we speak about **me**.
+- *"Just make a list!"*: a **repair**, before the hurt was heard.
+- *"It is not so bad."*: your feeling is **wrong**.
+- *"You should have …"*: a **judge**.
 
-Common listening traps that **feel** kind but are **not** empathy:
-
-| Trap | Sounds like | Why it fails |
-|---|---|---|
-| **Comparing** | "I know exactly how you feel; the same happened to me..." | turns the talk to **yourself** |
-| **Fixing** | "Just do this and it'll be fine." | skips the feeling and rushes to advice |
-| **Minimising** | "It's not a big deal." | tells them their feeling is wrong |
-| **Judging** | "You shouldn't feel that way." | makes them defend themselves |
-
-Empathic listening sounds like: "That sounds really unfair. You were counting on that transfer." It **names the feeling** and the reason, and lets them continue.
-
-```example Which reply is empathy?
-Your friend says: "I failed the interview again. I'm useless." Choose the most empathic reply: (A) "Don't worry, you'll get the next one." (B) "I failed three interviews before I got my job." (C) "You sound really discouraged after working so hard for this." (D) "You should have prepared more."
-:::given
-Four replies: reassurance, comparison, naming the feeling, judgement.
-:::find
-The reply that understands the feeling from his point of view.
-:::step Remove the traps
-(A) minimises, (B) compares, (D) judges.
-:::step Check (C)
-It names his feeling (discouraged) and its reason (hard work). He feels understood.
-:::answer
-**(C).** Reassurance can come later, once he feels heard.
+```example Which answer is empathy?
+A friend says, "I failed the interview again. I am useless." (A) "Don't worry, next time!" (B) "I failed three before I got mine." (C) "You worked so hard for this. You must be really down." (D) "You should have prepared more."
+:::given four kind or useful answers
+:::find the one that sits in his chair
+:::idea Ask of each sentence: about whom is it? And does it name what **he** feels?
+:::step (A) hurries past the feeling. (B) speaks about me. (D) judges.
+three doors shut
+:::step (C) names his feeling and its reason.
+the door is open
+:::answer **(C)**
+Comfort may come later, when he has been heard.
+:::remember **Name the feeling first. Advice can wait.**
 ```
 
-## Saying what you feel: assertiveness
+## Saying it so that it can be heard
 
-There are three ways to express a need:
+There are three ways to say what you need.
 
-| Style | Looks like | Result |
-|---|---|---|
-| **Passive** | stay quiet, give in, hint | resentment builds inside |
-| **Aggressive** | blame, shout, demand | the other person defends or attacks back |
-| **Assertive** | say your feeling and need **clearly and respectfully** | problem gets solved, respect stays |
+- **Passive:** Rima says nothing and shuts the door. The hurt stays inside and grows.
+- **Aggressive:** Arjun shouts. The other shouts back.
+- **Assertive:** clear **and** respectful.
 
-A simple assertive tool is the **"I" statement**: "**I feel** worried **when** you drive home late without calling, **because** I don't know if you're safe. **Could you** text me?" Compare "**You** never think about anyone!" The "you" sentence attacks the person; the "I" sentence describes your feeling and asks for an action.
+A small tool helps: begin with **I**, not with **you**. *"**You** never think of anything!"* is a stone. *"**I** feel alone when the bills are left to me. Could you take the electricity one?"* is a door.
 
-**Assertiveness** is a Bar-On subscale (intrapersonal). It is not aggression.
+Assertive is not half aggressive. It is a different road.
 
-## What destroys relationships: Gottman's Four Horsemen
+## Four riders that end a marriage
 
-**John Gottman**, after studying thousands of couples in his "love lab", could predict divorce with high accuracy from four ways of fighting. He called them the **Four Horsemen**:
+**John Gottman** invited thousands of couples to a small flat with cameras and let them quarrel. After some years he looked: who is still together? He could tell it from four things, and called them the **Four Horsemen**, after the riders who bring the end of the world. They mostly come in this order:
 
-| Horseman | Means | Antidote |
-|---|---|---|
-| **Criticism** | attacking the person's character ("You are so lazy") instead of the behaviour | complain gently with an "I" statement about the behaviour |
-| **Contempt** | mocking, eye-rolling, sneering: acting superior. Gottman's **strongest predictor** of divorce | build a culture of appreciation and respect |
-| **Defensiveness** | making excuses, counter-blaming | accept responsibility for your part |
-| **Stonewalling** | shutting down, going silent, walking away | take a break to calm down (about 20 minutes), then come back |
+1. **Criticism.** Not "the bill was forgotten" but "**you are** careless".
+2. **Contempt.** The rolling eyes, the mocking smile. *I stand above you.* This is **the worst** of the four.
+3. **Defensiveness.** "And you? What about you?"
+4. **Stonewalling.** The shut door. Nobody answers any more.
 
-Notice that each antidote is an EI skill: self-regulation, empathy, honest self-awareness.
+Each has a cure, and you know them already: speak of the thing, not of the person; respect; "yes, that was my fault"; and for the stone wall, twenty minutes of quiet, **then come back**.
 
-Gottman also found that stable couples have about **five positive interactions for every negative one** during conflict (the **5:1 ratio**), and that they respond to each other's small **"bids"** for attention ("Look at that bird!") instead of ignoring them.
+Good couples also quarrel. But for each bad moment they have about **five good ones**.
 
-## Compatibility and EQ
+## A sharp knife
 
-Two people can be compatible in different EQ areas:
+One more visitor comes to the house, a cousin. He is charming. He sees at once what everybody feels, and by evening he has borrowed money from three people.
 
-- **Self-awareness:** both can say what they feel and why.
-- **Self-management:** both can cool down before reacting.
-- **Social awareness:** both notice the other's mood.
-- **Relationship management:** both can repair after a fight ("I'm sorry I shouted; can we try again?").
+He has a high EQ! So EQ is like a **knife**. It cuts bread, and it can cut a hand. When someone uses this skill to **manipulate**, to make you doubt your own memory (**gaslighting**), it is not love. So do not only ask, "How well does he understand me?" Ask also, "**What for?**"
 
-When one partner is high in an area and the other low, friction appears there: the high-awareness partner feels lonely ("you never notice when I'm upset"). EQ can be developed, so such gaps can be worked on (lesson 9).
+## What happens at Arjun's house
 
-## Charm, charisma and the ethics of EQ
+After twenty minutes he knocks. "I forgot it. That was my fault," he says. "And I think you are tired of carrying this alone." There is a long silence. Then Rima says, "Did you eat something?"
 
-**Charm** (making people feel liked and at ease) and **charisma** (drawing and inspiring people) are partly **EQ skills**: reading what others feel and responding warmly. But EQ itself is **neutral**, like a knife. The same skill can be used to comfort or to **manipulate**.
-
-People high in the **Dark Triad** (narcissism, Machiavellianism, psychopathy; lesson 8) may read emotions well and use this to exploit others: flattery to get favours, guilt-tripping, **gaslighting** (making someone doubt their own memory). So in relationships we must ask not only "How well does this person read me?" but also "**Why** do they use that skill?" Good EQ in a relationship goes with **honest motives**, respect and **consent**.
-
-## When patterns make relationships hard
-
-Some personality patterns (lesson 6) show clearly in relationships:
-
-- **Borderline** pattern: intense fear of abandonment, idealising a partner then suddenly devaluing them, rapid mood swings: an example of **limited self-regulation**.
-- **Histrionic** pattern: constant need for attention, dramatic but shallow emotion, treating relationships as closer than they are.
-- **Dependent** pattern: clinging, cannot make decisions without the partner.
-- **Avoidant** pattern: wants closeness but avoids it for fear of rejection.
-
-Attachment research (**John Bowlby**, then Mary Ainsworth) adds that early bonds with caregivers shape our adult style: **secure**, **anxious**, **avoidant**. Secure attachment goes with higher EQ in relationships.
-
-## How the exam asks it
+## Short summary for the exam
 
 ```remember
-- Intrapersonal EQ (self-awareness, self-regard, self-regulation) is the base of relationships.
-- Johari window (Luft and Ingham): open, blind, hidden, unknown; grow the open area by disclosure and feedback.
-- Empathy = feeling **with**; sympathy = feeling **for**. Empathy is the most powerful form of **non-defensive listening**.
-- Comparing, fixing, minimising and judging are not empathy.
-- Assertive (clear and respectful) is not aggressive; use "I" statements.
-- Gottman's Four Horsemen: criticism, **contempt** (worst), defensiveness, stonewalling; 5:1 positive to negative.
-- EQ is neutral: charm can serve manipulation (Dark Triad, gaslighting).
-- Borderline and histrionic patterns show limited self-regulation in relationships.
+- **Empathy** = the most powerful non-defensive listening. Feeling **with**; sympathy = feeling **for**.
+- Intrapersonal first: know your own feeling.
+- **Johari window** (Luft, Ingham): open, blind, hidden, unknown.
+- Assertive = clear and respectful; "I" sentences.
+- Gottman's four: criticism, **contempt** (worst), defensiveness, stonewalling. Five good moments for each bad one.
+- EQ is a skill; it can also serve manipulation.
 ```
+
+**Typical APSC question:** The most powerful form of non-defensive listening is (A) empathy (B) appreciation (C) encouragement (D) none. Answer: (A).
