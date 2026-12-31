@@ -1574,6 +1574,58 @@ About 0.25 V; sensitivity 25 mV/Ω.
 
 The factor $\frac14$ is the best you can get. If the two arms of a chain are very different, the middle point moves less for the same change. So a bridge is most **sensitive when its arms are about equal**. This same circuit, with a strain gauge as one arm, will measure tiny changes in chapter 6.
 
+## When the bridge is not balanced: the GATE problems
+<!-- exam: gate -->
+
+GATE likes to ask about a bridge that is **out of** balance, because that is how sensors work. There is only one method, and it always works: **two dividers, and subtract.**
+
+```example Worked example 3: a strain gauge at its largest current (GATE 2013)
+All four arms are 300 Ω. One of them is a strain gauge that may carry at most 20 mA. The bridge gets the largest voltage allowed, and the gauge then rises by 1 %. Find the output.
+:::given $\given{R = 300\ \Omega}\ \text{(four arms)},\ \given{I_{\max} = 20\ \text{mA}},\ \given{\Delta R/R = 0.01}$
+:::find $V_0$
+:::idea First find the supply from the current limit. Each side of the bridge is just two resistors in series.
+:::step Supply: the gauge and its partner in series.
+$E = 0.02\times600 = 12$ V
+:::step The side that does not change.
+$12\times\tfrac12 = 6$ V
+:::step The side with the gauge at 303 Ω.
+$12\times303/603 = 6.02985$ V
+:::step Subtract.
+$29.85$ mV
+:::answer $\ans{V_0 = 29.85\ \text{mV}}$
+:::remember **The quick formula $\frac E4\cdot\frac{\Delta R}{R}$ gives 30 mV.** Use it to check, and use the exact way when the options are close.
+```
+
+```example Worked example 4: sensitivity with unequal arms (GATE 2025)
+10 V feeds a bridge. One side is $R = 50\ \Omega$ in series with $S = 5\ \text{k}\Omega$. The other side is fixed. How many mV does the output change for 1 Ω of change in $R$?
+:::given $\given{E = 10\ \text{V}},\ \given{R = 50\ \Omega},\ \given{S = 5000\ \Omega}$
+:::find $dV/dR$
+:::idea Only one divider contains $R$. The other point stands still. So look only at this one.
+:::step Voltage across $R$.
+$V = \dfrac{ER}{R + S}$
+:::step Slope.
+$\dfrac{dV}{dR} = \dfrac{ES}{(R + S)^2}$
+:::step Numbers.
+$10\times5000/5050^2 = 1.96\times10^{-3}$
+:::answer $\ans{1.96\ \text{mV}/\Omega}$
+:::remember **Sensitivity $= \dfrac{ES}{(R + S)^2}$.** With $R = S$ it is $\dfrac{E}{4R}$, the largest possible. Here the arms are 1 to 100, so the bridge is dull.
+```
+
+```example Worked example 5: the best ratio (GATE 2015)
+On one side of the bridge the arms are $pR$ and $R(1 + x)$, on the other $pR$ and $R$. For which $p$ is the output largest?
+:::given $\given{pR,\ R(1 + x)}$ and $\given{pR,\ R}$
+:::find $p$
+:::idea Write the two dividers, subtract, and find where the result is largest.
+:::step Subtract the two dividers.
+$\dfrac{V_0}{E} = \dfrac{p}{p + 1} - \dfrac{p}{p + 1 + x} = \dfrac{px}{(p + 1)(p + 1 + x)}$
+:::step Turn it over and look for the smallest value of
+$\dfrac{(p + 1)(p + 1 + x)}{p} = p + (2 + x) + \dfrac{1 + x}{p}$
+:::step A sum $p + \dfrac{k}{p}$ is smallest when both parts are equal.
+$p^2 = 1 + x$
+:::answer $\ans{p = \sqrt{1 + x}}$
+:::remember **For small $x$, $p \approx 1$: equal arms are the most sensitive, as we said.**
+```
+
 ## Low and high resistances
 
 The Wheatstone bridge works well from about 1 Ω to 100 kΩ. Below and above that, two different enemies appear, and each one called for a new instrument.
@@ -1593,6 +1645,21 @@ Second, one bad piece is left: the link $r$ that joins the unknown to the standa
 ```remember
 **Kelvin double bridge**: for **low** resistance (below 1 Ω, even milliohms): windings, cables, ammeter shunts, contacts. The second pair of ratio arms removes the effect of **lead and contact resistance**. Still $R = S\,P/Q$.
 ```
+
+### Why the second pair removes the link
+<!-- exam: gate -->
+
+You need not believe this, you can see it in four lines. A heavy current $I$ flows through $R$, then the link, then $S$. Let the voltage across the link be $e$. The second pair $p$, $q$ divides it: the part $\dfrac{p}{p + q}e$ lies on the side of $R$.
+
+At balance, G sees the same voltage from both sides. The outer pair takes the share $\dfrac{P}{P + Q}$ of the whole drop:
+
+$$\frac{P}{P + Q}(IR + e + IS) = IR + \frac{p}{p + q}e$$
+
+Now make $\dfrac pq = \dfrac PQ$. Then the two terms with $e$ are equal, and they cancel. What is left is $\dfrac{P}{P+Q}(R + S) = R$, that is
+
+$$\frac RS = \frac PQ$$
+
+The link has gone, whatever its resistance is. So in a real bridge the two pairs are turned by **one common knob**, to keep $p/q = P/Q$ always true.
 
 ### Too high: the current creeps over the surface
 
@@ -1802,6 +1869,20 @@ Now the coil is nearly pure, so its opposite arm must be nearly a pure capacitor
 Hay: $Q = \dfrac{1}{\omega C_4R_4}$, and for $Q > 10$: $L_1 \approx R_2R_3C_4$. (Exact: divide by $1 + 1/Q^2$, so the balance depends a little on frequency.)
 ```
 
+### Where Hay''s formula comes from
+<!-- exam: gate -->
+
+Now $Z_4 = R_4 + \dfrac{1}{j\omega C_4}$, in series. Balance is $(R_1 + j\omega L_1)\left(R_4 + \dfrac{1}{j\omega C_4}\right) = R_2R_3$.
+
+- Plain part: $R_1R_4 + \dfrac{L_1}{C_4} = R_2R_3$.
+- $j$ part: $\omega L_1R_4 = \dfrac{R_1}{\omega C_4}$, so $Q = \dfrac{\omega L_1}{R_1} = \dfrac{1}{\omega C_4R_4}$.
+
+From the second, $R_1R_4 = \omega^2L_1C_4R_4^2 = \dfrac{L_1}{C_4}\cdot\dfrac{1}{Q^2}$. Put it into the first:
+
+$$L_1 = \frac{R_2R_3C_4}{1 + 1/Q^2}$$
+
+For $Q = 10$ the bottom is $1.01$. So above $Q = 10$ we may forget it, and with it the frequency.
+
 A coil with a high $Q$ is also a coil with a large **time constant** $L/R$. The exam uses both names.
 
 **Anderson''s bridge** is a Maxwell bridge with one more resistor. It needs only a **fixed** capacitor, and it gives a precise result over a wide range of $Q$, low values too. **Owen''s bridge** is used for the incremental inductance of iron-cored coils. For **mutual inductance** between two coils, the bridge is **Heaviside–Campbell**.
@@ -1825,6 +1906,15 @@ The two capacitors have a very high impedance, so almost all the high voltage fa
 ```formula
 $$C_1 = C_2\,\frac{R_4}{R_3}, \qquad \tan\delta = \omega C_4R_4$$
 ```
+
+### Where the two formulas come from
+<!-- exam: gate -->
+
+Draw the bad capacitor as a perfect $C_1$ in series with a small resistance $r_1$. Arm 2 is the perfect $C_2$, arm 3 is $R_3$, and arm 4 is $R_4$ parallel to $C_4$. Balance: $Z_1 = Z_2Z_3\times\dfrac{1}{Z_4}$.
+
+$$r_1 + \frac{1}{j\omega C_1} = \frac{R_3}{j\omega C_2}\left(\frac{1}{R_4} + j\omega C_4\right) = \frac{R_3C_4}{C_2} + \frac{1}{j\omega}\cdot\frac{R_3}{C_2R_4}$$
+
+Match the plain parts: $r_1 = R_3C_4/C_2$. Match the $1/j\omega$ parts: $C_1 = C_2R_4/R_3$. For a series $r_1$ and $C_1$ we know $\tan\delta = \omega C_1r_1$. Multiply the two results: $R_3$ and $C_2$ cancel, and $\tan\delta = \omega C_4R_4$. So the dial of $C_4$ can be marked directly in $\tan\delta$.
 
 ```example Schering bridge readings
 At balance $C_2 = 100$ µF, $R_3 = 100$ Ω, $R_4 = 300$ Ω, $C_4 = 0.5$ µF and $f = 50$ Hz. Find $C_1$ and $\delta$.
@@ -1855,7 +1945,51 @@ One arm has $R_1$ and $C_1$ in series, the next has $R_2$ and $C_2$ in parallel.
 $$\omega = \frac{1}{\sqrt{R_1R_2C_1C_2}}, \qquad\text{equal parts: } f = \frac{1}{2\pi RC}$$
 ```
 
+### Where the frequency comes from
+<!-- exam: gate -->
+
+The series arm is $R_1 + \dfrac{1}{j\omega C_1}$, the parallel arm has $\dfrac{1}{Z_2} = \dfrac{1}{R_2} + j\omega C_2$. The other two arms are resistors $R_3$ and $R_4$, so $Z_1\times\dfrac{1}{Z_2}$ must be a plain number, $\dfrac{R_3}{R_4}$. Multiply out:
+
+$$\left(R_1 + \frac{1}{j\omega C_1}\right)\left(\frac{1}{R_2} + j\omega C_2\right) = \underbrace{\frac{R_1}{R_2} + \frac{C_2}{C_1}}_{\text{plain}} + j\underbrace{\left(\omega C_2R_1 - \frac{1}{\omega C_1R_2}\right)}_{\text{must be zero}}$$
+
+The $j$ part is zero only when $\omega^2 = \dfrac{1}{R_1R_2C_1C_2}$. The plain part gives the second condition: $\dfrac{R_3}{R_4} = \dfrac{R_1}{R_2} + \dfrac{C_2}{C_1}$. With equal parts it is $1 + 1 = 2$. (In the op-amp chapter the same 2 returns: a Wien oscillator needs a gain of $1 + 2 = 3$.)
+
 Turn the knobs until it balances and read the frequency. If the frequency is already known, the same bridge gives a **capacitance**. Because it picks out one frequency, it is also used inside audio **oscillators** and harmonic distortion analysers.
+
+## Any bridge by the general rule: the GATE problems
+<!-- exam: gate -->
+
+GATE often draws a bridge that has no name. Don''t search for a name. Find which arms are **opposite** (they do not touch each other), and multiply.
+
+```example Worked example 3: a bridge without a name (GATE 2008)
+Arm AB is 500 Ω. BC is 0.398 µF in series with 300 Ω. AD is 15.91 mH in series with 300 Ω. DC is the unknown $Z$. The bridge balances at 2 kHz. Find $Z$.
+:::given $\given{AB = 500},\ \given{BC = 300 - j/\omega C},\ \given{AD = 300 + j\omega L},\ \given{f = 2\ \text{kHz}}$
+:::find $Z$
+:::idea AB touches B and A. DC touches D and C. They have no corner in common, so they are opposite. BC and AD are the other pair.
+:::step The two reactances.
+$\omega L = 12566\times0.01591 = 200\ \Omega$ and $1/\omega C = 1/(12566\times0.398\times10^{-6}) = 200\ \Omega$
+:::step Opposite arms.
+$500\times Z = (300 - j200)(300 + j200)$
+:::step The product of a number and its mirror image is a plain number.
+$300^2 + 200^2 = 130000$
+:::step Divide.
+$Z = 130000/500$
+:::answer $\ans{Z = 260\ \Omega}$, a pure resistance
+:::remember **$(a - jb)(a + jb) = a^2 + b^2$.** When you see it, half of the work is gone.
+```
+
+```example Worked example 4: resistors and capacitors (GATE 2014)
+The left side has 35 kΩ on top and 105 kΩ below. The right side has $C_1$ on top and 0.1 µF below. The bridge is balanced. Find $C_1$.
+:::given $\given{35\ \text{k}\Omega,\ 105\ \text{k}\Omega},\ \given{C_2 = 0.1\ \mu\text{F}}$
+:::find $C_1$
+:::idea Both sides must divide the voltage alike. Remember that a capacitor has **more** ohms when it is **smaller**.
+:::step The top part is one third of the lower part.
+$X_{C1}/X_{C2} = 35/105 = 1/3$
+:::step One third of the ohms means three times the capacitance.
+$C_1 = 3\times0.1$
+:::answer $\ans{C_1 = 0.3\ \mu\text{F}}$
+:::remember **For capacitors the ratio turns over.**
+```
 
 ## Which bridge measures what
 

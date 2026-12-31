@@ -69,6 +69,58 @@ About 0.25 V; sensitivity 25 mV/Ω.
 
 The factor $\frac14$ is the best you can get. If the two arms of a chain are very different, the middle point moves less for the same change. So a bridge is most **sensitive when its arms are about equal**. This same circuit, with a strain gauge as one arm, will measure tiny changes in chapter 6.
 
+## When the bridge is not balanced: the GATE problems
+<!-- exam: gate -->
+
+GATE likes to ask about a bridge that is **out of** balance, because that is how sensors work. There is only one method, and it always works: **two dividers, and subtract.**
+
+```example Worked example 3: a strain gauge at its largest current (GATE 2013)
+All four arms are 300 Ω. One of them is a strain gauge that may carry at most 20 mA. The bridge gets the largest voltage allowed, and the gauge then rises by 1 %. Find the output.
+:::given $\given{R = 300\ \Omega}\ \text{(four arms)},\ \given{I_{\max} = 20\ \text{mA}},\ \given{\Delta R/R = 0.01}$
+:::find $V_0$
+:::idea First find the supply from the current limit. Each side of the bridge is just two resistors in series.
+:::step Supply: the gauge and its partner in series.
+$E = 0.02\times600 = 12$ V
+:::step The side that does not change.
+$12\times\tfrac12 = 6$ V
+:::step The side with the gauge at 303 Ω.
+$12\times303/603 = 6.02985$ V
+:::step Subtract.
+$29.85$ mV
+:::answer $\ans{V_0 = 29.85\ \text{mV}}$
+:::remember **The quick formula $\frac E4\cdot\frac{\Delta R}{R}$ gives 30 mV.** Use it to check, and use the exact way when the options are close.
+```
+
+```example Worked example 4: sensitivity with unequal arms (GATE 2025)
+10 V feeds a bridge. One side is $R = 50\ \Omega$ in series with $S = 5\ \text{k}\Omega$. The other side is fixed. How many mV does the output change for 1 Ω of change in $R$?
+:::given $\given{E = 10\ \text{V}},\ \given{R = 50\ \Omega},\ \given{S = 5000\ \Omega}$
+:::find $dV/dR$
+:::idea Only one divider contains $R$. The other point stands still. So look only at this one.
+:::step Voltage across $R$.
+$V = \dfrac{ER}{R + S}$
+:::step Slope.
+$\dfrac{dV}{dR} = \dfrac{ES}{(R + S)^2}$
+:::step Numbers.
+$10\times5000/5050^2 = 1.96\times10^{-3}$
+:::answer $\ans{1.96\ \text{mV}/\Omega}$
+:::remember **Sensitivity $= \dfrac{ES}{(R + S)^2}$.** With $R = S$ it is $\dfrac{E}{4R}$, the largest possible. Here the arms are 1 to 100, so the bridge is dull.
+```
+
+```example Worked example 5: the best ratio (GATE 2015)
+On one side of the bridge the arms are $pR$ and $R(1 + x)$, on the other $pR$ and $R$. For which $p$ is the output largest?
+:::given $\given{pR,\ R(1 + x)}$ and $\given{pR,\ R}$
+:::find $p$
+:::idea Write the two dividers, subtract, and find where the result is largest.
+:::step Subtract the two dividers.
+$\dfrac{V_0}{E} = \dfrac{p}{p + 1} - \dfrac{p}{p + 1 + x} = \dfrac{px}{(p + 1)(p + 1 + x)}$
+:::step Turn it over and look for the smallest value of
+$\dfrac{(p + 1)(p + 1 + x)}{p} = p + (2 + x) + \dfrac{1 + x}{p}$
+:::step A sum $p + \dfrac{k}{p}$ is smallest when both parts are equal.
+$p^2 = 1 + x$
+:::answer $\ans{p = \sqrt{1 + x}}$
+:::remember **For small $x$, $p \approx 1$: equal arms are the most sensitive, as we said.**
+```
+
 ## Low and high resistances
 
 The Wheatstone bridge works well from about 1 Ω to 100 kΩ. Below and above that, two different enemies appear, and each one called for a new instrument.
@@ -88,6 +140,21 @@ Second, one bad piece is left: the link $r$ that joins the unknown to the standa
 ```remember
 **Kelvin double bridge**: for **low** resistance (below 1 Ω, even milliohms): windings, cables, ammeter shunts, contacts. The second pair of ratio arms removes the effect of **lead and contact resistance**. Still $R = S\,P/Q$.
 ```
+
+### Why the second pair removes the link
+<!-- exam: gate -->
+
+You need not believe this, you can see it in four lines. A heavy current $I$ flows through $R$, then the link, then $S$. Let the voltage across the link be $e$. The second pair $p$, $q$ divides it: the part $\dfrac{p}{p + q}e$ lies on the side of $R$.
+
+At balance, G sees the same voltage from both sides. The outer pair takes the share $\dfrac{P}{P + Q}$ of the whole drop:
+
+$$\frac{P}{P + Q}(IR + e + IS) = IR + \frac{p}{p + q}e$$
+
+Now make $\dfrac pq = \dfrac PQ$. Then the two terms with $e$ are equal, and they cancel. What is left is $\dfrac{P}{P+Q}(R + S) = R$, that is
+
+$$\frac RS = \frac PQ$$
+
+The link has gone, whatever its resistance is. So in a real bridge the two pairs are turned by **one common knob**, to keep $p/q = P/Q$ always true.
 
 ### Too high: the current creeps over the surface
 
