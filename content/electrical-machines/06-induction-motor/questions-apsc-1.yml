@@ -323,33 +323,6 @@
   solution: |
     **Idea:** driven above synchronous speed, the rotor runs faster than the field, slip turns negative and power flows back to the supply: generator, $S < 0$ **(C)**. $1 < S < 2$ is plugging (braking).
 
-- key: uto-2025-27
-  topic: em6-rotating-field
-  sources:
-  - code: UTO-2025
-    q: '27'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: OFFICIAL_KEY
-  stem: |
-    The direction of rotation of a 3-phase induction motor is clockwise when it is supplied with 3-phase sinusoidal voltage having phase sequence $A$-$B$-$C$. For counterclockwise rotation of the motor, the phase sequence of the power supply should be
-  options:
-  - label: A
-    md: $B$-$C$-$A$
-  - label: B
-    md: $C$-$A$-$B$
-  - label: C
-    md: $A$-$C$-$B$
-    correct: true
-  - label: D
-    md: $A$-$B$-$C$
-  solution: |
-    **Idea:** the rotating field turns in the direction of the phase sequence. Interchanging any two supply lines reverses the sequence and so the rotation.
-
-    **Steps:** $B$-$C$-$A$ and $C$-$A$-$B$ are the same cyclic order as $A$-$B$-$C$. Only $A$-$C$-$B$ is reversed **(C)**.
 - key: uto-2025-59
   topic: em6-single-phase
   sources:

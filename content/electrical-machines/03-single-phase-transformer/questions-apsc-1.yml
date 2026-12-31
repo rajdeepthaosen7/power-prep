@@ -260,33 +260,6 @@
     **Idea:** a sinusoidal voltage forces a sinusoidal flux. Because the B-H curve of iron bends (saturation and hysteresis), the current needed for that flux is peaky.
 
     **Steps:** the current is non-sinusoidal (mainly a third harmonic is added) but still repeats at $f$ **(D)**. The same thing happens in a transformer's magnetising current.
-- key: forest-2025-28
-  topic: em3-efficiency
-  sources:
-    - {code: FOREST-2025, q: "28", marks: 1, primary: true}
-    - {code: UTO-2025, q: "24", marks: 1}
-  type: MCQ
-  nature: NUMERICAL
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    A 500 kVA, 3-phase transformer has an iron loss of 300 W and full-load copper losses of 600 W. The percentage load at which the transformer is expected to have maximum efficiency is
-  options:
-  - label: A
-    md: 50.0%
-  - label: B
-    md: 70.7%
-    correct: true
-  - label: C
-    md: 141.1%
-  - label: D
-    md: 200.0%
-  solution: |
-    **Idea:** maximum efficiency occurs when copper loss ($x^2 \times$ full-load copper loss) equals iron loss.
-
-    **Steps:** $x = \sqrt{300/600} = 0.707$, that is 70.7% load **(B)**.
-
-    **Trap:** (C) inverts the ratio.
 - key: forest-2025-31
   topic: em3-tests
   sources:

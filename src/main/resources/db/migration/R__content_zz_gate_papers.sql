@@ -8284,10 +8284,10 @@ Same signal on x and y, whatever its shape → **straight line at 45°**. Here i
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-1995', '1.22')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-1995', '1.22'), ('AEPHE-2024', '16')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'pe3-single-phase' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1995-q1.22: unknown topic pe3-single-phase'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'pe2-single-phase' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1995-q1.22: unknown topic pe2-single-phase'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1995-q1.22: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -8323,6 +8323,8 @@ A wave with flat tops that jumps between plus and minus is a **square wave**. Op
 ```remember
 Flat load current + bridge = square supply current. Its fundamental is 0.9 of it, and that 0.9 comes back in every power factor question on converters.
 ```
+
+**Asked before (APSC):** AE PHE 2024 Q16.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1995-q1.22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A single phase diode bridge rectifier supplies a highly inductive load. The load current can be assumed to be ripple free. The ac supply side current...'), stem_md = 'A single phase diode bridge rectifier supplies a highly inductive load. The load current can be assumed to be ripple
@@ -8356,9 +8358,12 @@ A wave with flat tops that jumps between plus and minus is a **square wave**. Op
 ```remember
 Flat load current + bridge = square supply current. Its fundamental is 0.9 of it, and that 0.9 comes back in every power factor question on converters.
 ```
+
+**Asked before (APSC):** AE PHE 2024 Q16.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1995-q1.22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '1.22', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '16', qid, NULL, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'sinusoidal', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'constant dc', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -11025,7 +11030,7 @@ $\zeta = 0.5$ → **16.3%**, $\zeta = 0.6$ → 9.5%, $\zeta = 0.7$ → 4.6%. And
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-1996', '1.3')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-1996', '1.3'), ('FOREST-2025', '64')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ct2-steady-state-error' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1996-q1.3: unknown topic ct2-steady-state-error'; END IF;
@@ -11068,6 +11073,8 @@ $$e_{ss}(\text{ramp}) = \frac{1}{K_v}, \qquad K_v = \lim_{s \to 0} s\,G(s)$$
 ```remember
 Count: step needs 1 integrator for zero error, ramp needs 2, parabola needs 3. One less gives a constant error, still less gives infinite.
 ```
+
+**Asked before (APSC):** Forest 2025 Q64.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q1.3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For a feedback control system of type 2, the steady state error for a ramp input is'), stem_md = 'For a feedback control system of type 2, the steady state error for a ramp input is
@@ -11105,9 +11112,12 @@ $$e_{ss}(\text{ramp}) = \frac{1}{K_v}, \qquad K_v = \lim_{s \to 0} s\,G(s)$$
 ```remember
 Count: step needs 1 integrator for zero error, ramp needs 2, parabola needs 3. One less gives a constant error, still less gives infinite.
 ```
+
+**Asked before (APSC):** Forest 2025 Q64.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q1.3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '64', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'infinite', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'constant', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -39419,7 +39429,7 @@ Balanced three-phase: power **constant** at each moment.
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2004', '5'), ('JMAEGCL-2023', '41')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-2004', '5'), ('JMAEGCL-2023', '41'), ('FOREST-2025', '28'), ('UTO-2025', '24')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em3-efficiency' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2004-q5: unknown topic em3-efficiency'; END IF;
@@ -39464,7 +39474,7 @@ Check: copper loss there $= 0.5 \times 600 = 300$ W = iron loss ✓
 Iron on top, copper below, take the root. If the full-load copper loss is bigger than the iron loss, the best load is **below** 100%. Distribution transformers are made like this.
 ```
 
-**Asked before (APSC):** JM AEGCL 2023 Q41, with 95% in place of 200% in option (D). The same question came in GATE 2004.
+**Asked before (APSC):** JM AEGCL 2023 Q41 (with 95% in place of 200% in option D), UTO 2025 Q24, Forest 2025 Q28. The same question came in GATE 2004.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 500 kVA, 3-phase transformer has iron losses of 300 W and full load copper losses of 600 W. The percentage load at which the transformer is expected to...'), stem_md = 'A 500 kVA, 3-phase transformer has iron losses of 300 W and full load copper losses of 600 W. The percentage load at
@@ -39504,11 +39514,13 @@ Check: copper loss there $= 0.5 \times 600 = 300$ W = iron loss ✓
 Iron on top, copper below, take the root. If the full-load copper loss is bigger than the iron loss, the best load is **below** 100%. Distribution transformers are made like this.
 ```
 
-**Asked before (APSC):** JM AEGCL 2023 Q41, with 95% in place of 200% in option (D). The same question came in GATE 2004.
+**Asked before (APSC):** JM AEGCL 2023 Q41 (with 95% in place of 200% in option D), UTO 2025 Q24, Forest 2025 Q28. The same question came in GATE 2004.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '5', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '41', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '28', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '24', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '50.0%', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '70.7%', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -51535,66 +51547,6 @@ Option **(B)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'The direction of rotation can be changed by reversing the main winding terminals', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'The direction of rotation cannot be changed', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'The direction of rotation can be changed by interchanging the supply terminals', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate2006-q8';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2006', '8')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em2-armature-reaction' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2006-q8: unknown topic em2-armature-reaction'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2006-q8: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'In a DC machine, which of the following statements is true?', 'In a DC machine, which of the following statements is true?
-', '**Answer: (B) Compensating winding is used for neutralizing armature reaction while interpole winding is used for improving commutation.**
-
-### The idea
-The armature current makes its own flux, and it disturbs in two places.
-- **Under the main poles** it bends the flux. The **compensating winding**, in the pole face, cancels it there.
-- **Between the poles**, where the brushes stand, a coil must turn its current round in about a thousandth of a second. Its own inductance resists. The **interpole** gives a small voltage that helps the turning. No sparks.
-
-### This question
-Option **(B)**.
-
-### Why not the others
-- **(C)** exchanges the two. The trap.
-- **(A)** and **(D)** speak of *residual flux*. That is the little magnetism left in the iron, it needs no winding.
-
-```remember
-**Comp = under the pole. Inter = in between.** Both carry the armature current, so they help more just when more is needed.
-```
-', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2006-q8', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In a DC machine, which of the following statements is true?'), stem_md = 'In a DC machine, which of the following statements is true?
-', solution_md = '**Answer: (B) Compensating winding is used for neutralizing armature reaction while interpole winding is used for improving commutation.**
-
-### The idea
-The armature current makes its own flux, and it disturbs in two places.
-- **Under the main poles** it bends the flux. The **compensating winding**, in the pole face, cancels it there.
-- **Between the poles**, where the brushes stand, a coil must turn its current round in about a thousandth of a second. Its own inductance resists. The **interpole** gives a small voltage that helps the turning. No sparks.
-
-### This question
-Option **(B)**.
-
-### Why not the others
-- **(C)** exchanges the two. The trap.
-- **(A)** and **(D)** speak of *residual flux*. That is the little magnetism left in the iron, it needs no winding.
-
-```remember
-**Comp = under the pole. Inter = in between.** Both carry the armature current, so they help more just when more is needed.
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2006-q8', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '8', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Compensating winding is used for neutralizing armature reaction while interpole winding is used for producing residual flux', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Compensating winding is used for neutralizing armature reaction while interpole winding is used for improving commutation', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Compensating winding is used for improving commutation while interpole winding is used for neutralizing armature reaction', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Compensating winding is used for improving commutation while interpole winding is used for producing residual flux', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2006-q9';

@@ -111,7 +111,7 @@ merged:
   - {drop: jephe-2025-60, keep: aegcl-2023-10, move_history: true, labels: {A: D, C: null, D: C}}
   - {drop: jmapgcl-2023-92, keep: aegcl-2023-10, move_history: true, labels: {A: D, B: null, D: B}}
   - {drop: jephe-2025-59, keep: apdcl-2023-74, move_history: true, labels: {A: D, C: null, D: null}}
-  - {drop: uto-2025-24, keep: forest-2025-28, move_history: true, labels: {C: null, D: C}}
+  - {drop: uto-2025-24, keep: gate2004-q5, move_history: true, labels: {C: null, D: C}}
   - {drop: gate2016-s2-q22, keep: forest-2025-27, move_history: true}
   - {drop: uto-2025-26, keep: gate1994-q1.6, move_history: true}
   - {drop: gate1994-q4.18, keep: aephe-2024-45, move_history: true, labels: {A: null, B: null, C: D, D: null}}
@@ -121,3 +121,22 @@ merged:
   - {drop: eiped-2024-67, keep: gate1994-q1.17, move_history: true}
   - {drop: apgcl-2023-1, keep: gate2005-q32, move_history: true}
   - {drop: forest-2025-q73, keep: forest-2025-73, move_history: true, labels: {A: D, B: C, C: A, D: null}}
+  # Copies of questions in the easy mocks of 31 Dec to 2 Jan: the one in the mock stays, word for word (31 Dec 2026)
+  - {drop: forest-2025-93, keep: gate-2012-24, move_history: true, labels: {B: D, C: B, D: C}}
+  - {drop: eiped-2024-81, keep: gate-2001-1-20, move_history: true, labels: {C: null}}
+  - {drop: forest-2025-12, keep: gate-2013-7, move_history: true}
+  - {drop: aephe-2024-q31, keep: gate-2012-13, move_history: true}
+  - {drop: apdcl-2023-3, keep: forest-2025-23, move_history: true, labels: {A: C, B: D, C: B, D: A}}
+  - {drop: eiped-2024-57, keep: apgcl-2023-54, move_history: true}
+  - {drop: forest-2025-64, keep: gate1996-q1.3, move_history: true, labels: {A: B, B: null, D: A}}
+  - {drop: gate2006-q8, keep: aephe-2024-72, move_history: true}
+  - {drop: aegcl-2023-9, keep: eiped-2024-89, move_history: true}
+  - {drop: forest-2025-28, keep: gate2004-q5, move_history: true}
+  - {drop: uto-2025-27, keep: gate-2004-9, move_history: true, labels: {D: null}}
+  - {drop: jmaegcl-2023-49, keep: uto-2025-75, move_history: true, labels: {A: B, B: A, D: null}}
+  - {drop: aephe-2024-16, keep: gate1995-q1.22, move_history: true}
+  - {drop: jmapgcl-2023-75, keep: forest-2025-82, move_history: true, labels: {B: C, C: B}}
+  - {drop: jephe-2025-100, keep: gate-1997-1-12, move_history: true}
+  - {drop: forest-2025-94, keep: gate-1997-1-12, move_history: true}
+  - {drop: forest-2025-100, keep: gate-1994-1-18, move_history: true}
+  - {drop: forest-2025-99, keep: gate-2000-1-4, move_history: true}

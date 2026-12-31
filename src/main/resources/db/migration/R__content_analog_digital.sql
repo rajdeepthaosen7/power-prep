@@ -12184,7 +12184,7 @@ NAND-NAND = AND-OR (sum of products). NOR-NOR = OR-AND (product of sums).
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2001', '1.20'), ('JEPHE-2025', '90')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2001', '1.20'), ('JEPHE-2025', '90'), ('EIPED-2024', '81')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -12230,7 +12230,7 @@ Three gates give 1: NAND, NOR, EX-NOR. We need an option in which **both** gates
 All inputs 0: every gate with **N** in its name gives 1. All inputs 1: AND, OR and EX-NOR give 1 (for two inputs).
 ```
 
-**Asked before (APSC):** JE PHE 2025 Q90. The same question came in GATE 2001.
+**Asked before (APSC):** Electrical Inspector 2024 Q81, JE PHE 2025 Q90. The same question came in GATE 2001.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2001-1-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The output of a logic gate is "1" when all its inputs are at logic "0". The gate is either'), stem_md = 'The output of a logic gate is "1" when all its inputs are at logic "0". The gate is either
@@ -12273,12 +12273,13 @@ Three gates give 1: NAND, NOR, EX-NOR. We need an option in which **both** gates
 All inputs 0: every gate with **N** in its name gives 1. All inputs 1: AND, OR and EX-NOR give 1 (for two inputs).
 ```
 
-**Asked before (APSC):** JE PHE 2025 Q90. The same question came in GATE 2001.
+**Asked before (APSC):** Electrical Inspector 2024 Q81, JE PHE 2025 Q90. The same question came in GATE 2001.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2001-1-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '1.20', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '1.20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '90', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.20', '90');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '81', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.20', '90', '81');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'a NAND or an EX-OR gate', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'a NOR or an EX-OR gate', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -15910,88 +15911,6 @@ From NOR gates: NOT needs 1, OR needs 2, AND needs 3, **NAND needs 4**. NOR alon
 <text x="220.0" y="182.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">NOT, NOT, then AND, then NOT = NAND</text>
 </svg>
 ', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-logic-gates');
-  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad1-logic-gates';
-  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-81';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '81')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'The output of a logic gate is 1 when all its inputs are at logic 0. The gate is either', 'The output of a logic gate is 1 when all its inputs are at logic 0. The gate is either
-', '**Answer: (D) a NOR or an EX-NOR gate.**
-
-### The idea
-Just feed zeros to each gate and look.
-
-| Gate | says 1 when | with 0, 0 |
-|---|---|---|
-| AND | all are 1 | 0 |
-| OR | any is 1 | 0 |
-| NAND | not all are 1 | **1** |
-| NOR | none is 1 | **1** |
-| EX-OR | they differ | 0 |
-| EX-NOR | they are alike | **1** |
-
-### This question
-Both names of the pair must give 1: NOR and EX-NOR. Option **(D)**.
-
-### Why not the others
-- **(A)** NAND is right, but EX-OR gives 0. The trap: one checks only the first name.
-- **(B)** NOR is right, EX-OR again is not.
-- **(C)** both wrong.
-
-```remember
-All zeros in: the **three with N** give 1 (NAND, NOR, XNOR), the three without give 0.
-```
-
-**Asked before (APSC):** EI / PED 2024 Q81.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-81', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The output of a logic gate is 1 when all its inputs are at logic 0. The gate is either'), stem_md = 'The output of a logic gate is 1 when all its inputs are at logic 0. The gate is either
-', solution_md = '**Answer: (D) a NOR or an EX-NOR gate.**
-
-### The idea
-Just feed zeros to each gate and look.
-
-| Gate | says 1 when | with 0, 0 |
-|---|---|---|
-| AND | all are 1 | 0 |
-| OR | any is 1 | 0 |
-| NAND | not all are 1 | **1** |
-| NOR | none is 1 | **1** |
-| EX-OR | they differ | 0 |
-| EX-NOR | they are alike | **1** |
-
-### This question
-Both names of the pair must give 1: NOR and EX-NOR. Option **(D)**.
-
-### Why not the others
-- **(A)** NAND is right, but EX-OR gives 0. The trap: one checks only the first name.
-- **(B)** NOR is right, EX-OR again is not.
-- **(C)** both wrong.
-
-```remember
-All zeros in: the **three with N** give 1 (NAND, NOR, XNOR), the three without give 0.
-```
-
-**Asked before (APSC):** EI / PED 2024 Q81.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-81', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '81', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('81');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'a NAND or an EX-OR gate', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'a NOR or an EX-OR gate', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'an AND or an EX-OR gate', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'a NOR or an EX-NOR gate', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-logic-gates');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -24255,121 +24174,6 @@ The provisional key gives (B), with the slow part amplified in full. That overlo
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad6-bjt');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad6-bjt';
-  SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-75';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '75')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'A transistor has a current gain of 0.99 in common base mode. Its current gain in common emitter mode is', 'A transistor has a current gain of 0.99 in common base mode. Its current gain in common emitter mode is
-', '**Answer: (C) 99.**
-
-### The idea
-A **transistor** has three legs: emitter, base, collector. The emitter sends out electrons. The base is very thin, so almost all of them fly through to the collector. Only a few are lost in the base.
-
-Say 100 electrons start from the emitter. 99 reach the collector, 1 is lost in the base.
-
-![Out of 100, one goes to the base](fig:sol-jmapgcl-2023-75)
-
-Now we can compare in two ways:
-
-- Collector against **emitter**: $\alpha = \dfrac{99}{100} = 0.99$. This is the current gain in **common base** mode, where the emitter is the input.
-- Collector against **base**: $\beta = \dfrac{99}{1} = 99$. This is the current gain in **common emitter** mode, where the base is the input.
-
-It is the same transistor. Only the way we look at it changes. In common emitter a tiny base current controls a current 99 times larger. That is why this mode is used in most amplifiers.
-
-### Where the formula comes from
-1. Kirchhoff: $I_E = I_C + I_B$.
-2. $I_C = \alpha I_E$, so what is left for the base is $I_B = I_E - \alpha I_E = (1 - \alpha)I_E$.
-3. $\beta = \dfrac{I_C}{I_B} = \dfrac{\alpha I_E}{(1 - \alpha)I_E}$.
-
-```formula
-$$\beta = \frac{\alpha}{1 - \alpha} \qquad \alpha = \frac{\beta}{1 + \beta}$$
-```
-
-### This question
-$\beta = \dfrac{0.99}{1 - 0.99} = \dfrac{0.99}{0.01} = 99$. Option **(C)**.
-
-### Why not the others
-- **(D) 100** is $\dfrac{1}{1 - \alpha}$, the emitter current against the base current. It is the gain of the **common collector** mode, $\beta + 1$. This is the trap.
-- **(A) 0.99** is $\alpha$ itself.
-- **(B) 10.1** has no meaning here.
-
-```remember
-Think of 100 electrons: $\alpha = 0.99$ → 99 against 1. $\alpha = 0.98$ → 98 against 2 → $\beta = 49$.
-```
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-75', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A transistor has a current gain of 0.99 in common base mode. Its current gain in common emitter mode is'), stem_md = 'A transistor has a current gain of 0.99 in common base mode. Its current gain in common emitter mode is
-', solution_md = '**Answer: (C) 99.**
-
-### The idea
-A **transistor** has three legs: emitter, base, collector. The emitter sends out electrons. The base is very thin, so almost all of them fly through to the collector. Only a few are lost in the base.
-
-Say 100 electrons start from the emitter. 99 reach the collector, 1 is lost in the base.
-
-![Out of 100, one goes to the base](fig:sol-jmapgcl-2023-75)
-
-Now we can compare in two ways:
-
-- Collector against **emitter**: $\alpha = \dfrac{99}{100} = 0.99$. This is the current gain in **common base** mode, where the emitter is the input.
-- Collector against **base**: $\beta = \dfrac{99}{1} = 99$. This is the current gain in **common emitter** mode, where the base is the input.
-
-It is the same transistor. Only the way we look at it changes. In common emitter a tiny base current controls a current 99 times larger. That is why this mode is used in most amplifiers.
-
-### Where the formula comes from
-1. Kirchhoff: $I_E = I_C + I_B$.
-2. $I_C = \alpha I_E$, so what is left for the base is $I_B = I_E - \alpha I_E = (1 - \alpha)I_E$.
-3. $\beta = \dfrac{I_C}{I_B} = \dfrac{\alpha I_E}{(1 - \alpha)I_E}$.
-
-```formula
-$$\beta = \frac{\alpha}{1 - \alpha} \qquad \alpha = \frac{\beta}{1 + \beta}$$
-```
-
-### This question
-$\beta = \dfrac{0.99}{1 - 0.99} = \dfrac{0.99}{0.01} = 99$. Option **(C)**.
-
-### Why not the others
-- **(D) 100** is $\dfrac{1}{1 - \alpha}$, the emitter current against the base current. It is the gain of the **common collector** mode, $\beta + 1$. This is the trap.
-- **(A) 0.99** is $\alpha$ itself.
-- **(B) 10.1** has no meaning here.
-
-```remember
-Think of 100 electrons: $\alpha = 0.99$ → 99 against 1. $\alpha = 0.98$ → 98 against 2 → $\beta = 49$.
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-75', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '75', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('75');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.99', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '10.1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '99', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '100', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmapgcl-2023-75', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 175">
-<text x="52.0" y="75.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">emitter</text>
-<text x="52.0" y="94.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">100</text>
-<polygon points="95.0,60.0 225.0,60.0 225.0,110.0 95.0,110.0" stroke="none" stroke-width="0" fill="#2f6bff" fill-opacity="0.3"/>
-<rect x="225.0" y="45.0" width="20.0" height="80.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.4"/>
-<polygon points="245.0,60.0 345.0,60.0 345.0,109.0 245.0,109.0" stroke="none" stroke-width="0" fill="#1f9d55" fill-opacity="0.3"/>
-<line x1="110.0" y1="85.0" x2="321.0" y2="85.0" stroke="currentColor" stroke-width="2.4"/><polygon points="330.0,85.0 321.0,89.0 321.0,81.0" fill="currentColor"/>
-<text x="392.0" y="75.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">collector</text>
-<text x="392.0" y="94.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">99</text>
-<line x1="235.0" y1="125.0" x2="235.0" y2="143.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="235.0,152.0 230.9,143.0 239.1,143.0" fill="#e5484d"/>
-<text x="250.0" y="148.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">base: 1</text>
-<text x="150.0" y="158.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">β = 99 ÷ 1 = 99</text>
-<text x="150.0" y="30.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">α = 99 ÷ 100 = 0.99</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad6-bjt');
-  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad6-bjt';
   SELECT id INTO qid FROM question WHERE content_key = 'jmaegcl-2023-89';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -24452,7 +24256,7 @@ Test with α = 0.99, β = 99:
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '82')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '82'), ('JMAPGCL-2023', '75')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -24462,60 +24266,108 @@ Test with α = 0.99, β = 99:
 ', '**Answer: (B) 99.**
 
 ### The idea
-Of 100 electrons that leave the emitter, 99 reach the collector: $\alpha = 0.99$. One gets lost in the base. So **one** in the base goes with **99** in the collector: $\beta = 99$.
+A **transistor** has three legs: emitter, base, collector. The emitter sends out electrons. The base is very thin, so almost all of them fly through to the collector. Only a few are lost in the base.
+
+Say 100 electrons start from the emitter. 99 reach the collector, 1 is lost in the base.
+
+![Out of 100, one goes to the base](fig:sol-forest-2025-82)
+
+Now we can compare in two ways:
+
+- Collector against **emitter**: $\alpha = \dfrac{99}{100} = 0.99$. This is the current gain in **common base** mode, where the emitter is the input.
+- Collector against **base**: $\beta = \dfrac{99}{1} = 99$. This is the current gain in **common emitter** mode, where the base is the input.
+
+It is the same transistor. Only the way we look at it changes. In common emitter a tiny base current controls a current 99 times larger. That is why this mode is used in most amplifiers.
+
+### Where the formula comes from
+1. Kirchhoff: $I_E = I_C + I_B$.
+2. $I_C = \alpha I_E$, so what is left for the base is $I_B = I_E - \alpha I_E = (1 - \alpha)I_E$.
+3. $\beta = \dfrac{I_C}{I_B} = \dfrac{\alpha I_E}{(1 - \alpha)I_E}$.
 
 ```formula
-$$\beta = \frac{\alpha}{1-\alpha} = \frac{0.99}{0.01} = 99$$
+$$\beta = \frac{\alpha}{1 - \alpha} \qquad \alpha = \frac{\beta}{1 + \beta}$$
 ```
 
 ### This question
-Option **(B)**.
+$\beta = \dfrac{0.99}{1 - 0.99} = \dfrac{0.99}{0.01} = 99$. Option **(B)**.
 
 ### Why not the others
-- **(D) 100** $= \dfrac{1}{1-\alpha} = \beta+1$: this is the gain of the common **collector**. The great trap.
-- **(A) 0.99** is α itself.
-- **(C)** no.
+- **(D) 100** is $\dfrac{1}{1 - \alpha}$, the emitter current against the base current. It is the gain of the **common collector** mode, $\beta + 1$. This is the trap.
+- **(A) 0.99** is $\alpha$ itself.
+- **(C) 10.1** has no meaning here.
 
 ```remember
-Do the sum with 100 electrons, no formula needed. **α = 0.98 → 49. α = 0.95 → 19. α = 0.995 → 199.** A tiny change in α makes a great one in β.
+Think of 100 electrons: $\alpha = 0.99$ → 99 against 1. $\alpha = 0.98$ → 98 against 2 → $\beta = 49$.
 ```
 
-**Asked before (APSC):** Forest 2025 Q82.
+**Asked before (APSC):** Forest 2025 Q82, JM APGCL 2023 Q75.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-82', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A transistor has a current gain of 0.99 in common base mode. Its current gain in common emitter mode is'), stem_md = 'A transistor has a current gain of 0.99 in common base mode. Its current gain in common emitter mode is
 ', solution_md = '**Answer: (B) 99.**
 
 ### The idea
-Of 100 electrons that leave the emitter, 99 reach the collector: $\alpha = 0.99$. One gets lost in the base. So **one** in the base goes with **99** in the collector: $\beta = 99$.
+A **transistor** has three legs: emitter, base, collector. The emitter sends out electrons. The base is very thin, so almost all of them fly through to the collector. Only a few are lost in the base.
+
+Say 100 electrons start from the emitter. 99 reach the collector, 1 is lost in the base.
+
+![Out of 100, one goes to the base](fig:sol-forest-2025-82)
+
+Now we can compare in two ways:
+
+- Collector against **emitter**: $\alpha = \dfrac{99}{100} = 0.99$. This is the current gain in **common base** mode, where the emitter is the input.
+- Collector against **base**: $\beta = \dfrac{99}{1} = 99$. This is the current gain in **common emitter** mode, where the base is the input.
+
+It is the same transistor. Only the way we look at it changes. In common emitter a tiny base current controls a current 99 times larger. That is why this mode is used in most amplifiers.
+
+### Where the formula comes from
+1. Kirchhoff: $I_E = I_C + I_B$.
+2. $I_C = \alpha I_E$, so what is left for the base is $I_B = I_E - \alpha I_E = (1 - \alpha)I_E$.
+3. $\beta = \dfrac{I_C}{I_B} = \dfrac{\alpha I_E}{(1 - \alpha)I_E}$.
 
 ```formula
-$$\beta = \frac{\alpha}{1-\alpha} = \frac{0.99}{0.01} = 99$$
+$$\beta = \frac{\alpha}{1 - \alpha} \qquad \alpha = \frac{\beta}{1 + \beta}$$
 ```
 
 ### This question
-Option **(B)**.
+$\beta = \dfrac{0.99}{1 - 0.99} = \dfrac{0.99}{0.01} = 99$. Option **(B)**.
 
 ### Why not the others
-- **(D) 100** $= \dfrac{1}{1-\alpha} = \beta+1$: this is the gain of the common **collector**. The great trap.
-- **(A) 0.99** is α itself.
-- **(C)** no.
+- **(D) 100** is $\dfrac{1}{1 - \alpha}$, the emitter current against the base current. It is the gain of the **common collector** mode, $\beta + 1$. This is the trap.
+- **(A) 0.99** is $\alpha$ itself.
+- **(C) 10.1** has no meaning here.
 
 ```remember
-Do the sum with 100 electrons, no formula needed. **α = 0.98 → 49. α = 0.95 → 19. α = 0.995 → 199.** A tiny change in α makes a great one in β.
+Think of 100 electrons: $\alpha = 0.99$ → 99 against 1. $\alpha = 0.98$ → 98 against 2 → $\beta = 49$.
 ```
 
-**Asked before (APSC):** Forest 2025 Q82.
+**Asked before (APSC):** Forest 2025 Q82, JM APGCL 2023 Q75.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-82', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '82', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('82');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '75', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('82', '75');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.99', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '99', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '10.1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '100', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-82', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 175">
+<text x="52.0" y="75.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">emitter</text>
+<text x="52.0" y="94.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">100</text>
+<polygon points="95.0,60.0 225.0,60.0 225.0,110.0 95.0,110.0" stroke="none" stroke-width="0" fill="#2f6bff" fill-opacity="0.3"/>
+<rect x="225.0" y="45.0" width="20.0" height="80.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.4"/>
+<polygon points="245.0,60.0 345.0,60.0 345.0,109.0 245.0,109.0" stroke="none" stroke-width="0" fill="#1f9d55" fill-opacity="0.3"/>
+<line x1="110.0" y1="85.0" x2="321.0" y2="85.0" stroke="currentColor" stroke-width="2.4"/><polygon points="330.0,85.0 321.0,89.0 321.0,81.0" fill="currentColor"/>
+<text x="392.0" y="75.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">collector</text>
+<text x="392.0" y="94.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">99</text>
+<line x1="235.0" y1="125.0" x2="235.0" y2="143.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="235.0,152.0 230.9,143.0 239.1,143.0" fill="#e5484d"/>
+<text x="250.0" y="148.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">base: 1</text>
+<text x="150.0" y="158.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">β = 99 ÷ 1 = 99</text>
+<text x="150.0" y="30.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">α = 99 ÷ 100 = 0.99</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad6-bjt');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';

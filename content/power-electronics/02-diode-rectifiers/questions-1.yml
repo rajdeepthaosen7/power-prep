@@ -145,25 +145,6 @@
 
     **Answer: 800.** *(Our solution.)*
 
-- key: aephe-2024-16
-  topic: pe2-single-phase
-  sources: [{code: AEPHE-2024, q: "16"}]
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    A single-phase diode bridge rectifier supplies a highly inductive load. The load current can be assumed to be ripple free. The a.c. supply side current waveform will be
-  options:
-    - {label: A, md: "sinusoidal"}
-    - {label: B, md: "constant d.c."}
-    - {label: C, md: "square", correct: true}
-    - {label: D, md: "triangular"}
-  solution: |
-    **Idea used:** see *Single-phase diode rectifiers → Highly inductive load (constant current)*. The bridge steers a constant current $I_d$ out of the source one way in the positive half and the other way in the negative half: $\pm I_d$, a square wave.
-
-    **Answer: (C) square.** *(Our solution.)*
-
 - key: gate-2020-11
   topic: pe2-single-phase
   sources: [{code: GATE-2020, q: "11", marks: 1}]
