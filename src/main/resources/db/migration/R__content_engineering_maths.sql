@@ -3599,7 +3599,9 @@ $$\frac{\partial F_1}{\partial x}\Delta x\times(\Delta y\,\Delta z)$$
 
 The parts $F_2, F_3$ only slide along these faces and don''t pass through. That is why $F_1$ is differentiated **only** by $x$. The other two pairs of faces give $\dfrac{\partial F_2}{\partial y}$ and $\dfrac{\partial F_3}{\partial z}$ in the same way. Add the three and divide by the volume:
 
-$$\nabla\cdot\mathbf F = \frac{\partial F_1}{\partial x} + \frac{\partial F_2}{\partial y} + \frac{\partial F_3}{\partial z} = \frac{\text{surplus that flows out}}{\text{volume}}$$
+$$\nabla\cdot\mathbf F = \frac{\partial F_1}{\partial x} + \frac{\partial F_2}{\partial y} + \frac{\partial F_3}{\partial z}$$
+
+This is the surplus that flows out **for each unit of volume**.
 
 So a positive divergence means: there is a tap inside. And for the magnetic field it is always 0, because its lines have no beginning and no end.
 
