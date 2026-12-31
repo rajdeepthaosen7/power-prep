@@ -21523,18 +21523,27 @@ CT: in **series**, current forced. Open secondary = danger. PT: in **parallel**,
 ', '**Answer: (D) 100.**
 
 ### The idea
-A CT passes on the fault current, 20 times as much. And VA goes with the **square** of the current.
+A current transformer is a forced current source. Whatever flows in the primary, its image flows in the secondary, in the same proportion. The rated values belong together: rated primary current gives 5 A.
+
+```formula
+VA output $= I_s^2Z$
+```
 
 ### This question, step by step
-1. $20\times5 = 100$ A
-2. $100^2\times0.01 = 100$ VA. Option **(D)**.
+1. The fault current is 20 times the rated one. So the secondary has $20\times5 = 100$ A.
+2. $\text{VA} = 100^2\times0.01 = 10\,000\times0.01 = $ **100**, option **(D)**.
 
 ### Why not the others
-- **(B) 5** $= 0.25\times20$: multiplies the VA only by 20, not by 400. The great trap.
-- **(A)**, **(C)** no.
+- With the normal 5 A: $25\times0.01 = 0.25$ VA. This is the main trap. It is not offered, so you would notice it.
+- **(C) 20** multiplies only by 20 instead of using the square.
+- **(B) 5** and **(A) 1** (100 A × 0.01 Ω = 1 **volt**): (A) forgets one factor of the current.
+
+With the square a factor of 20 becomes 400: $0.25\times400 = 100$ ✓.
+
+Why is this important? The core of the CT must bring the voltage for this large current. If it cannot, it saturates, and the relay sees too little just when it is needed. So protection CTs are built for 20 times the current ("5P20").
 
 ```remember
-**20 times current, 400 times VA.** Normal: $5^2\times0.01 = 0.25$ VA. So a small burden keeps the core from saturating.
+Fault: secondary current × n, burden VA × **n²**.
 ```
 ', 'READY', 'NAT', 100, 100, 1, 'UNVERIFIED', 'gate-2019-23', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -21542,18 +21551,27 @@ A CT passes on the fault current, 20 times as much. And VA goes with the **squar
 ', solution_md = '**Answer: (D) 100.**
 
 ### The idea
-A CT passes on the fault current, 20 times as much. And VA goes with the **square** of the current.
+A current transformer is a forced current source. Whatever flows in the primary, its image flows in the secondary, in the same proportion. The rated values belong together: rated primary current gives 5 A.
+
+```formula
+VA output $= I_s^2Z$
+```
 
 ### This question, step by step
-1. $20\times5 = 100$ A
-2. $100^2\times0.01 = 100$ VA. Option **(D)**.
+1. The fault current is 20 times the rated one. So the secondary has $20\times5 = 100$ A.
+2. $\text{VA} = 100^2\times0.01 = 10\,000\times0.01 = $ **100**, option **(D)**.
 
 ### Why not the others
-- **(B) 5** $= 0.25\times20$: multiplies the VA only by 20, not by 400. The great trap.
-- **(A)**, **(C)** no.
+- With the normal 5 A: $25\times0.01 = 0.25$ VA. This is the main trap. It is not offered, so you would notice it.
+- **(C) 20** multiplies only by 20 instead of using the square.
+- **(B) 5** and **(A) 1** (100 A × 0.01 Ω = 1 **volt**): (A) forgets one factor of the current.
+
+With the square a factor of 20 becomes 400: $0.25\times400 = 100$ ✓.
+
+Why is this important? The core of the CT must bring the voltage for this large current. If it cannot, it saturates, and the relay sees too little just when it is needed. So protection CTs are built for 20 times the current ("5P20").
 
 ```remember
-**20 times current, 400 times VA.** Normal: $5^2\times0.01 = 0.25$ VA. So a small burden keeps the core from saturating.
+Fault: secondary current × n, burden VA × **n²**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 100, nat_max = 100, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
