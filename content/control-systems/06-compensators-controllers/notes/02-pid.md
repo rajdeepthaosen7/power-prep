@@ -56,6 +56,24 @@ $1 - 0.2 = 0.8$
 $1/10 = 0.1$
 :::answer
 $\ans{0.2 \text{ and } 0.1}$. Sense check: with $K_p = 4$ the effort is $4\times0.2 = 0.8$, and the plant turns 0.8 of effort into $0.8\times G(0) = 0.8$ of speed ✓. More gain halves the error but cannot remove it.
+:::more **A child who only pulls as long as something is wrong:** with no error there is no pull, and the car would slow down.
+
+**Wrong turns**
+- 1/4.
+- "With more gain it will become zero."
+- 0.8 as the error.
+
+**Remedies:** I part; or feedforward: give the known effort 1 at once ✓; or a larger reference (1.25): only fits one plant.
+
+**Uphill:** load disturbance d: error d/(1 + K_p) more ✓.
+
+**Speed gain:** pole at −(1 + K_p) = −5: time constant 0.2 s instead of 1 ✓: P makes quick.
+
+**Why not K_p = 1000?** The motor can't give it: it runs at its limit; and hidden delays make it swing ✓.
+
+**In life:** a tank valve with float: level stands a bit lower when much water is taken: "droop" ✓; droop of generators: 4%: used on purpose for sharing: power systems.
+
+**Type 0** loops all behave so.
 :::remember **1/(1 + K_pG(0)).**
 ```
 
@@ -99,6 +117,24 @@ $K_i$
 $36 - K_i > 0$ and $K_i > 0$
 :::answer
 $\ans{0 < K_i < 36}$. With $K_i = 8$ the loop is stable but overshoots 29% (P alone: 22%). Too much memory makes the loop "overdo" its corrections.
+:::more **A grudge that grows with time:** useful in small doses.
+
+**Wrong turns**
+- 6: 3 · 2: K_p forgotten.
+- 36 included.
+- K_i < 12.
+
+**At K_i = 36:** swing with ω = √12 = 3.46 ✓.
+
+**General rule:** K_i < 3(2 + K_p): more P allows more I ✓: they belong together.
+
+**Without P (pure I):** K_i < 6 ✓.
+
+**In time constants:** T_i = K_p/K_i = 10/8 = 1.25 s: good start: T_i = largest time constant of the plant (1 s): cancels the pole ✓: K_i = 10: then the loop is 10/(s(s + 2)): ζ = 0.32.
+
+**Closed poles at K_i = 8:** −0.78 and −1.11 ± j3.0 ✓: the slow one makes the last creeping.
+
+**Wind-up:** motor at its limit, the integral goes on growing: big overshoot: anti-windup: stop adding ✓ practice knowledge that is asked.
 :::remember **Routh: 3 × 12 > K_i.**
 ```
 
@@ -118,6 +154,26 @@ $y = -u$
 $u(\infty) = -1$
 :::answer
 $\ans{\text{plant output } 1,\ \text{controller output } -1}$. Sense check: the error is zero, so the P part is zero; the whole $-1$ is held by the integrator's memory, exactly as in the car picture.
+:::more **A broom balanced on a hand:** when it stands, the hand is still, yet it holds a place.
+
+**Wrong turns**
+- u = +1.
+- u = 0: "no error, no effort": the integrator remembers ✓.
+- "Unstable plant: no final value."
+
+**Check in the plant:** ẏ = y + u = 1 − 1 = 0 ✓: rest.
+
+**The integrator's content:** −1.
+
+**Only P = 3:** closed pole −2: stable, but y = 3/(3 − 1) = 1.5 ✓: error −0.5: strange but true: G(0) is negative.
+
+**Smallest K_p:** s² + (K_p − 1)s + K_i: K_p > 1, K_i > 0 ✓.
+
+**Step answer has a zero** at −⅓: overshoot although ζ = 1 ✓: (3s + 1)/(s + 1)²: top 1.45 at t = 1.5.
+
+**Examples:** magnetic levitation, a rocket on its jet, a reactor with heat.
+
+**General rule:** u(∞) = r/G(0) for every loop with I ✓.
 :::remember **u = y/G(0).**
 ```
 
@@ -135,6 +191,32 @@ $4\ \text{s}^{-1}$
 $1/4 = 0.25$
 :::answer
 $\ans{0.25}$. Sense check: without the integrator ($K_i = 0$) the type would be 0 and the ramp error would grow without limit; PI makes it finite.
+:::more **A dog on a moving leash:** steady distance.
+
+**Wrong turns**
+- 1/8: G(0) forgotten.
+- 0: that is for a step ✓.
+- K_p used.
+
+**K_p does not matter at all** ✓: MCQ: "which gain must be changed to halve the ramp error?" Only K_i.
+
+**Is it stable?** With K_p = 0: K_i < 6: 8 would be unstable! So K_p > ⅔ is needed ✓ (8 < 3(2 + K_p)): always check before using the formula.
+
+**Table for PI on a type 0 plant**
+
+| input | error |
+|---|---|
+| step | 0 |
+| ramp | 1/(K_i G(0)) |
+| parabola | ∞ |
+
+✓.
+
+**With a plant that has its own integrator:** type 2: ramp error 0.
+
+**Disturbance step at the plant input:** 0 as well: the reason why industry loves PI ✓: 90% of all loops.
+
+**Unit:** 0.25 s behind.
 :::remember **K_v = K_i·G(0).**
 ```
 
@@ -184,6 +266,22 @@ $8$ s
 $2.7$ s
 :::answer
 $\ans{\zeta: 0.25 \to 0.75}$ with $\omega_n$ unchanged; settling time falls from about 8 s to 2.7 s. Sense check with the formula: $0.25 + 0.5\times\sqrt4/2 = 0.25 + 0.5 = 0.75$ ✓. (The PD zero at $-2$ adds a little extra overshoot, 8% instead of the 3% a plain $\zeta = 0.75$ would give.)
+:::more **A good driver brakes before the crossing,** not on it: D looks at the speed of approach.
+
+**Wrong turns**
+- ω_n changed.
+- ζ = 0.25 + 0.5 = 0.75: right by chance: general: ζ + K_dω_n/2: 0.25 + 0.5 ✓ true rule!
+- Zero forgotten.
+
+**Overshoot by the formula:** 44% → 3%; with the zero at −2 in the forward path a bit more: about 8% ✓: if D acts only on the output (rate feedback), the 3% are true.
+
+**Ramp error unchanged:** 1/4 ✓: K_v = 4 both times.
+
+**Price:** noise: D of a 1 mV ripple with 1 kHz is 6.3 V/s: so a filter pole follows ✓: 1 + 0.5s/(1 + 0.05s).
+
+**Rate feedback** (tacho): the same denominator, no zero, but K_v falls to 4/3 ✓: classical comparison question.
+
+**Speed-up:** 8 → 2.7 s.
 :::remember **D raises ζ, not ω_n.**
 ```
 
@@ -207,6 +305,24 @@ $\dfrac{4s}{s^2 + 7s + 2}$ (stable)
 $0/2 = 0$
 :::answer
 $\ans{0}$: the output rises to about 0.5 and dies away completely. A controller that only watches the slope forgets the target itself.
+:::more **A guard who only wakes when something moves:** once all is quiet he sleeps, even if the thief is inside.
+
+**Wrong turns**
+- 4/(4 + 2).
+- 1.
+- 0.5: the peak.
+
+**Where does it peak?** Poles −0.30 and −6.70: output 4(e^(−0.3t) − e^(−6.7t))/6.4: about 0.52 at 0.5 s ✓; then creeps to zero with 3.4 s.
+
+**The zero at the origin** cuts dc: K_p = 0 for the error ✓.
+
+**P + D:** 4s + 8: final 8/(8 + 2) = 0.8 ✓.
+
+**Where is D alone right?** Damping only: car shock absorbers, power system stabilisers: "wash-out" filter: acts only during swings, silent at rest ✓: beautiful use of just this weakness.
+
+**One-liner table:** P: present, I: past, D: future ✓.
+
+**D cannot start from standstill:** constant error gives nothing.
 :::remember **Never D alone.**
 ```
 
@@ -298,6 +414,26 @@ $12$ min, so $60/12 = 5$ cycles per hour
 $2 + 4 = 6$ min, so 10 cycles per hour
 :::answer
 $\ans{\text{4 min on, 8 min off, 5 cycles/h; halving the band doubles it to 10 cycles/h}}$. Sense check: halving the band halves both times, so the switching rate doubles ✓.
+:::more **Between two marks on the wall** the temperature wanders like a ball between two rackets.
+
+**Wrong turns**
+- Swing 1 °C.
+- 2 · 0.5 = 1 min.
+- Cooling during heating subtracted once more: "warms 0.5" is already net ✓.
+
+**Duty:** 4/12 = 33% ✓: the same for the narrow band: average power decided by the weather, not by the band.
+
+**Mean temperature** 22.
+
+**With a dead time of 1 min** (radiator still hot): goes to 23.5 and 20.75 ✓: real swing larger than the band.
+
+**What wears out?** The relay: 10 starts per hour: compressors allow 6 to 10 ✓: so the band is a compromise.
+
+**Colder outside:** warms 0.25, cools 0.5: 8 on, 4 off ✓.
+
+**Hysteresis** = Schmitt trigger ✓: without it: chatter.
+
+**Next step:** PWM of the heater with P or PI: steady.
 :::remember **Time = swing/rate. Half the band, twice as often.**
 ```
 

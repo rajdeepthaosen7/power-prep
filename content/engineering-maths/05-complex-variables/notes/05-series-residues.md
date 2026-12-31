@@ -28,6 +28,26 @@ Find the residue of $\dfrac{e^z}{z^2}$ at $z = 0$.
 :::step Divide each term by $z^2$.
 $\dfrac{e^z}{z^2} = \dfrac{1}{z^2} + \dfrac{1}{z} + \dfrac12 + \cdots$
 :::answer $\ans{1}$. The point $0$ is a pole of order 2.
+:::more **In a long row of houses only number −1 has a parcel for us.**
+
+**Wrong turns**
+- ½: constant term.
+- 1 from 1/z² ✓: same number here, wrong place: test with e^(2z)/z²: residue 2.
+- 0: "e^z has no poles".
+
+**For e^(2z)/z²:** 2 ✓.
+
+**e^z/z³:** ½; e^z/zⁿ: 1/(n − 1)! ✓.
+
+**e^(1/z):** 1 + 1/z + 1/(2z²) and so on: residue 1: **essential** point ✓: only the series helps.
+
+**sin z/z²:** 1; cos z/z²: 0 ✓ (even functions have residue 0 at 0: a gift).
+
+**z²e^(1/z):** 1/6 ✓ often asked.
+
+**Kinds of points:** no negative powers: removable; finitely many: pole; endlessly many: essential ✓.
+
+**∮|z|=1** then 2πi.
 :::remember **Write out the series and look.**
 ```
 
@@ -61,6 +81,26 @@ Find the residues of $f(z) = \dfrac{2z + 1}{z(z - 1)}$.
 :::idea Cover the factor and put in the number.
 :::step At $0$: $\dfrac{2(0) + 1}{0 - 1} = -1$. At $1$: $\dfrac{2(1) + 1}{1} = 3$.
 :::answer $\ans{\text{Res at } 0 = -1, \quad \text{Res at } 1 = 3}$
+:::more **Cover the hole with a finger and read what is left.**
+
+**Wrong turns**
+- At 0: +1: sign of (0 − 1).
+- At 1: 3/(−1).
+- Sum 4.
+
+**Check from far away:** 2z/z² = 2/z: sum must be 2 = −1 + 3 ✓: control for any such pair.
+
+**Partial fractions:** −1/z + 3/(z − 1) ✓: residues **are** the coefficients: the same work as in Laplace.
+
+**Integrals:** |z| = ½: −2πi; |z| = 2: 4πi ✓.
+
+**With (2z − 1) in the bottom:** ½ in front: 1/(2z − 1): residue ½ ✓ trap.
+
+**Cancelling:** (z² − 1)/(z(z − 1)) = (z + 1)/z: no pole at 1.
+
+**Time functions:** −1 + 3e^t ✓.
+
+**Three poles:** same finger three times.
 :::remember **Simple pole: cover-up.**
 ```
 
@@ -70,6 +110,26 @@ Find the residue of $\dfrac{1}{z^2 + 4}$ at $z = 2i$.
 :::find $\dfrac{p(2i)}{q'(2i)}$
 :::idea With a bottom that is hard to factor: top over slope of the bottom.
 :::answer $\ans{\dfrac{1}{4i} = -\dfrac{i}{4}}$
+:::more **Slope of the bottom instead of factoring it.**
+
+**Wrong turns**
+- 4i: turned over.
+- +i/4: 1/i = −i ✓.
+- q′(0).
+
+**By factors:** 1/(2i + 2i) ✓.
+
+**Where it shines:** 1/(z⁴ + 1): 1/(4z³) at e^(iπ/4) = −e^(iπ/4)/4 ✓; tan z at π/2: sin/(−sin) = −1; 1/sin z at nπ: (−1)ⁿ ✓; 1/(e^z − 1) at 0: 1 ✓.
+
+**Only for simple poles** ✓: q′ ≠ 0: q = z²: fails.
+
+**Real integral:** ∫dx/(x² + 4) = 2πi · 1/(4i) = π/2 ✓.
+
+**At −2i:** +i/4: conjugate: sum 0.
+
+**Same as Heaviside's formula** in Laplace: Σ p/q′ e^(at) ✓: ½ sin 2t.
+
+**Quick for** z/(z² + 4): ½ each.
 :::remember **p(a)/q′(a).**
 ```
 
@@ -81,6 +141,24 @@ Find the residue of $\dfrac{1}{z^2(z - 3)}$ at $z = 0$.
 :::step $z^2 f(z) = \dfrac{1}{z - 3}$, and $\dfrac{d}{dz}\dfrac{1}{z - 3} = -\dfrac{1}{(z - 3)^2}$.
 At $z = 0$: $-\dfrac19$
 :::answer $\ans{-\tfrac19}$
+:::more **A door with two locks: open one, then turn once.**
+
+**Wrong turns**
+- −⅓: value instead of derivative ✓.
+- +1/9: sign: d/dz (z − 3)^(−1) = −(z − 3)^(−2).
+- Two derivatives.
+
+**By series:** 1/(z − 3) = −⅓(1 + z/3 + z²/9 and so on): ÷ z²: 1/z has −1/9 ✓.
+
+**By the sum rule:** residue at 3: 1/9; bottom degree 3: sum 0: so −1/9 ✓: the quickest: calculate the easy one, get the hard one free.
+
+**Order m:** m − 1 derivatives, ÷ (m − 1)! ✓.
+
+**Partial fractions:** −1/(3z²) − 1/(9z) + 1/(9(z − 3)) ✓.
+
+**|z| = 1:** −2πi/9; |z| = 4: 0.
+
+**In time:** −t/3 − 1/9 + e^(3t)/9.
 :::remember **d/dz[(z − a)²f] at a.**
 ```
 
@@ -91,6 +169,26 @@ Find $\displaystyle\oint_{|z| = 2} \frac{z + 2}{z(z - 1)}\,dz$.
 :::idea Add the residues that are inside.
 :::step At $0$: $\dfrac{2}{-1} = -2$. At $1$: $\dfrac{3}{1} = 3$. Sum $= 1$.
 :::answer $\ans{2\pi i}$
+:::more **A census: only the people inside the fence are counted.**
+
+**Wrong turns**
+- 2πi · 3.
+- −2 + 3 = 1 → "1": 2πi forgotten ✓.
+- Zero at −2 as a pole.
+
+**From far away:** z/z² = 1/z: 1 ✓: whole answer in one look.
+
+**Other fences:** |z| = ½: −4πi; |z − 1| = ½: 6πi ✓.
+
+**General principle of argument:** ∮f′/f = 2πi(Z − P) ✓: for this f: Z = 1 (−2 is on |z| = 2: not allowed); |z| = 3: 1 − 2 = −1.
+
+**With factor 1/(2πi):** 1.
+
+**Poles on the path:** not allowed.
+
+**Three steps for each problem:** list, in or out, residues ✓: write them under one another: no mistakes.
+
+**2 marks, one minute.**
 :::remember **∮ = 2πi Σ residues.**
 ```
 
@@ -101,6 +199,24 @@ Find $\displaystyle\oint_{|z| = 2} \frac{dz}{(z - 1)(z - 4)}$.
 :::idea Only count what lies within the circle.
 :::step $\dfrac{1}{1 - 4} = -\dfrac13$.
 :::answer $\ans{-\dfrac{2\pi i}{3}}$
+:::more **Two houses, one fence:** the far one does not concern us.
+
+**Wrong turns**
+- 0: both: true for |z| = 5 ✓ (degree 2 against 0).
+- +2πi/3: 1 − 4 = −3.
+- ⅓ of both.
+
+**As Cauchy formula:** f = 1/(z − 4), a = 1 ✓ the same.
+
+**|z − 4| = 1:** +2πi/3.
+
+**|z| = 2 twice round:** −4πi/3.
+
+**Laurent series question from the same function:** in the ring 1 < |z| < 4: ⅓[1/(z − 4) − 1/(z − 1)]: first in powers of z, second in powers of 1/z ✓: coefficient of 1/z: −⅓: again the residue: beautiful agreement.
+
+**Three regions, three series** ✓ like ROC in the z-transform: poles 1 and 4.
+
+**z-transform view:** inverse at n = 1.
 :::remember **Poles outside do not count.**
 ```
 
@@ -118,6 +234,26 @@ Find $\displaystyle\oint_{|z| = 5} \frac{z}{(z - 1)^2(z + 2)}\,dz$.
 :::step $3 \ge 1 + 2$, so the residues add to 0.
 Check: Res at $-2$ $= \dfrac{-2}{9}$; Res at $1$ $= \dfrac{d}{dz}\dfrac{z}{z + 2}\Big|_{z=1} = \dfrac{2}{(z + 2)^2}\Big|_{z=1} = \dfrac29$.
 :::answer $\ans{0}$
+:::more **Everybody is at home, and the accounts add to zero.**
+
+**Wrong turns**
+- Calculating both and making a slip in the derivative ✓.
+- Rule used though a pole is outside.
+- Degree difference 1: then not zero.
+
+**Check:** −2/9 + 2/9 = 0 ✓.
+
+**The rule complete:** all poles inside: degree bottom − top ≥ 2: 0; = 1: 2πi · ratio of the leading coefficients ✓.
+
+**Why?** Blow up the circle: length 2πR, function ~ 1/R²: goes to 0 ✓.
+
+**With z² on top:** 2πi: check: at −2: 4/9; at 1: d/dz z²/(z + 2) = (z² + 4z)/(z + 2)² = 5/9 ✓ sum 1.
+
+**|z| = 1.5:** only the double one: 4πi/9 ✓.
+
+**Use in reverse:** a hard residue = −(sum of the easy ones).
+
+**Look for "|z| = 5", "|z| = 10":** big circles invite this rule ✓.
 :::remember **Degree at least 2 more below → sum 0.**
 ```
 

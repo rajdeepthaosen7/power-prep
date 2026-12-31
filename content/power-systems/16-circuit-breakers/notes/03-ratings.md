@@ -31,6 +31,26 @@ At contact separation the AC component is $\given{20\ \text{kA}}$ rms and the DC
 :::step $\sqrt{20^2 + 15^2} = \sqrt{625}$
 $25$ kA
 :::answer $\ans{I_{asym} = 25\ \text{kA}}$, which is 1.25 times the symmetrical value
+:::more **A wave riding on a sinking platform:** heat of both adds up.
+
+**Wrong turns**
+- 35: simple sum.
+- 15√2 for dc: dc's rms is itself ✓.
+- 13.2: minus.
+
+**3-4-5** ✓.
+
+**dc share in percent:** 15/(20√2) = 53% ✓: that is how standards name it: "percent dc at contact separation": from e^(−t/45 ms): 53% after 29 ms.
+
+**Slower breakers** see less dc: easier for them ✓; quick ones (2 cycles) must bear more.
+
+**Largest peak at that time:** 20√2 + 15 = 43.3 kA.
+
+**Near generators:** dc can exceed the ac peak: no current zero for some cycles ✓: generator breakers are special.
+
+**In MVA:** rating is always by the symmetrical part.
+
+**In one phase only:** others have other dc parts.
 :::remember **√(I_ac² + I_dc²).**
 ```
 
@@ -75,6 +95,24 @@ $2.55\times35 = 89.3$ kA (peak)
 :::step Short-time rating
 $35$ kA for $3$ s
 :::answer $\ans{\text{normal } 1200\ \text{A};\ \text{breaking } 35\ \text{kA rms};\ \text{making } 89.3\ \text{kA peak};\ 35\ \text{kA for } 3\ \text{s}}$
+:::more **A passport with one main number:** the others are calculated.
+
+**Wrong turns**
+- 2000/33 = 60.6: √3.
+- Making 35 kA; or as rms ✓: peak.
+- Normal current from MVA.
+
+**Check:** √3 · 33 · 35 = 2000 ✓.
+
+**Why 2.55?** √2 · 1.8 ✓.
+
+**Modern nameplates** give kA, not MVA ✓: "36 kV, 31.5 kA, 80 kA peak, 3 s": because the breaking current is limited, not the product: at 11 kV this breaker would not manage 105 kA.
+
+**Short-time:** 35² · 3 = 3675 kA²s: heat; for 1 s: 60.6 kA allowed thermally ✓.
+
+**Operating sequence:** O, 0.3 s, CO, 3 min, CO.
+
+**Normal current 1200 A:** 68.6 MVA: 3.4% of the fault rating ✓: a feeling for the size of faults.
 :::remember **I = MVA/(√3V), making 2.55 ×.**
 ```
 
@@ -104,6 +142,24 @@ $35$ kA
 :::step Making current needed $= 2.55\times35$
 $89.3$ kA peak
 :::answer $\ans{\text{at least } 2000\ \text{MVA } (35\ \text{kA})}$, which the nameplate breaker above just meets
+:::more **First ask how strong the storm can be, then choose the door.**
+
+**Wrong turns**
+- 100 · 0.05 = 5.
+- 5 pu.
+- √3 forgotten: 60.6 kA.
+
+**Reserve:** a breaker exactly at the limit is a bad choice: networks grow ✓: next size 2500 MVA or 40 kA.
+
+**A second transformer comes:** X_th 0.03: 3333 MVA: breaker too weak: reactor of 0.02 pu brings it back ✓ (0.02 · 10.89 = 0.218 Ω): previous chapter's example 4.
+
+**X″ for making, X′ for breaking** by some rules ✓.
+
+**Motor contribution:** for the first cycle add 3 to 5 times motor current.
+
+**X/R above 15:** dc part larger: choose stronger.
+
+**One line for each:** MVA = S/X; kA = MVA/(√3 kV); peak = 2.55 kA ✓: three keys, all in 30 seconds.
 :::remember **MVA = S_B/X_th.**
 ```
 

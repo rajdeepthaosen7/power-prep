@@ -34,6 +34,28 @@ $K_v = 20$, ramp error $= 1/20 = 0.05$ (good)
 $\zeta = 0.16$, overshoot about 60% (very poor)
 :::answer
 **No single $K$ meets both wishes.** Sense check: on the root locus of this plant the branches run straight up and down the line $\sigma = -1$, so raising $K$ only makes the poles more oscillatory.
+:::more **A single tap for hot and strong:** turn it up, and it gets both.
+
+**Wrong turns**
+- "K = 20 as a compromise": ζ = 0.22, error 0.1: neither.
+- K_v = K: the 2 forgotten.
+- Overshoot read as better with large K.
+
+**Where does ζ = 1/√K come from?** s² + 2s + K: ω_n = √K, 2ζω_n = 2 ✓.
+
+**What stays the same for all K > 1?** Real part −1: settling time 4 s ✓: gain changes only the swinging, not the calming.
+
+**Table**
+
+| K | ζ | overshoot | ramp error |
+|---|---|---|---|
+| 4 | 0.5 | 16% | 0.5 |
+| 10 | 0.32 | 35% | 0.2 |
+| 40 | 0.16 | 60% | 0.05 |
+
+✓.
+
+**Two ways out:** change the poles (lead) or change only the low-frequency gain (lag): the next examples do both for this same antenna. Remember this table: it is the reason for the whole chapter.
 :::remember **So a compensator is needed.**
 ```
 
@@ -90,6 +112,29 @@ zero at $-2$, pole at $-1$
 pole nearer the origin: **lag**
 :::answer
 $\ans{C_1 \text{ lead};\ C_2 \text{ and } C_3 \text{ lag}}$. Sense check for $C_3$: in time-constant form the bigger time constant (1 s) is in the denominator, so it is a lag ✓.
+:::more **Who stands nearer to the door (the origin) gives the name.**
+
+**Wrong turns**
+- C₂ called lead because 10 is larger.
+- C₃: 0.5 and 1 read as corner frequencies: they are times: corners 2 and 1 ✓: the trap.
+- Factor 10 in front matters: no: only size.
+
+**Three quick signs of a lead**
+- zero nearer to the origin
+- larger time constant on top
+- gain grows with frequency ✓
+
+**C₁ = 1/C₂:** each the mirror of the other.
+
+**Maximum angles:** C₁: a = 10: 54.9°; C₃: a = 2: −19.5° ✓.
+
+**As filters:** lead = high-pass kind (sees changes), lag = low-pass kind (sees the long term) ✓.
+
+**As controllers:** lead ≈ PD, lag ≈ PI ✓ MCQ.
+
+**(s + 2)/(s + 2):** neither. **(s − 1)/(s + 1):** all-pass, not a compensator.
+
+**Time per option:** 5 seconds.
 :::remember **Zero nearer: lead. Pole nearer: lag.**
 ```
 
@@ -166,6 +211,24 @@ $0.667$, so $\phi_m = 41.8^\circ$
 $\omega_m = 22.4$ rad/s
 :::answer
 $\ans{\tfrac15(1 + 0.1s)/(1 + 0.02s),\ 41.8^\circ \text{ at } 22.4 \text{ rad/s}}$. Sense check: 22.4 lies between the corners 10 and 50 ✓; an amplifier of gain 5 is needed to make up the $1/5$ loss.
+:::more **A narrow gate with a side door for people in a hurry:** quick signals slip through the capacitor.
+
+**Wrong turns**
+- a = 100/25 = 4.
+- T = 0.1.
+- dc gain 1: it is ⅕ ✓: divider.
+
+**Ends:** dc: 25/125 = 0.2; high frequency: C short: 1 ✓: so a = 5 is also "high gain/low gain".
+
+**The loss of 14 dB** must be made up by an amplifier with gain 5 ✓ typical statement.
+
+**The angle at 22.4:** tan⁻¹2.24 − tan⁻¹0.447 = 65.9 − 24.1 = 41.8 ✓.
+
+**Passive lag:** R₁ in series, R₂ + C to ground: (1 + R₂Cs)/(1 + (R₁ + R₂)Cs) ✓ dc gain 1.
+
+**How large may a be?** More than 15: angle hardly grows (61° at 15), but noise is amplified ✓; for more than 60°: two in a row.
+
+**The same circuit** in an oscilloscope probe: with C₂ too: R₁C₁ = R₂C₂: flat ✓.
 :::remember **a = (R₁ + R₂)/R₂, ω_m = √(corner · corner).**
 ```
 
@@ -273,6 +336,32 @@ $2$
 $5$ rad/s
 :::answer
 $\ans{36.9^\circ \text{ at } 5 \text{ rad/s}}$. Sense check: the corners are 2.5 and 10 rad/s, and $\sqrt{2.5\times10} = 5$ ✓. The gain added there is $10\log4 = 6$ dB.
+:::more **A shoulder lift works best in the middle of the climb.**
+
+**Wrong turns**
+- (0.4 − 0.1)/(0.4 + 0.1) = 0.6 ✓ the same: no trap here, but with a swapped you get a minus: lag.
+- ω_m = 6.25: arithmetic mean: it is the geometric ✓.
+- tan φ = 0.6.
+
+**Direct:** φ = tan⁻¹2 − tan⁻¹0.5 = 63.4 − 26.6 = 36.9 ✓.
+
+**tan form:** tan φ_m = (a − 1)/(2√a) = 3/4 ✓.
+
+**Table to know**
+
+| a | φ_m | dB at ω_m |
+|---|---|---|
+| 3 | 30° | 4.8 |
+| 4 | 36.9° | 6 |
+| 5.8 | 45° | 7.7 |
+| 10 | 54.9° | 10 |
+| 14 | 60° | 11.4 |
+
+✓.
+
+**Backward:** φ_m = 30° wanted: a = (1 + 0.5)/(1 − 0.5) = 3 ✓.
+
+**Polar plot** of the lead: a half circle: the tangent from the origin gives sin φ_m ✓ a neat proof: radius (a − 1)/2, centre (a + 1)/2.
 :::remember **sin φ_m = (a − 1)/(a + 1).**
 ```
 
@@ -339,6 +428,24 @@ $aT = 0.226$ s
 $-130.4^\circ$, so $\text{PM} \approx 49.6^\circ$
 :::answer
 $\ans{G_c(s) = \dfrac{1 + 0.226s}{1 + 0.0566s}}$ (zero at $-4.42$, pole at $-17.7$) with $K = 40$. PM rises from 18° to about 50° ✓, and the crossover rises from 6.2 to 8.8 rad/s (faster). Notice the plant itself lost 5° of margin (18° down to 12.8°) when the crossover moved: that is what the safety margin was for.
+:::more **A tailor adds seam allowance,** because the cloth shrinks in washing.
+
+**Wrong turns**
+- Old crossover kept as ω_m: then the real one has moved to where less lead is ✓.
+- 27° without reserve: ends at 40°.
+- K changed by the compensator: dc gain 1: no.
+
+**Overshoot:** from about 60% to 20%; speed: crossover 6.2 → 8.8.
+
+**Order of work in five words:** error, crossover, missing, place, check ✓.
+
+**What does it cost?** High-frequency gain × 4: noise and motor effort: the motor gets a kick four times as strong at a step.
+
+**When does lead fail?** If the plant's phase falls steeply near the crossover (delay, resonance): the crossover runs away faster than the lead helps ✓: then lag.
+
+**On the root locus:** the lead pulls the branches to the left: from −1 to about −3.6 ✓.
+
+**In GATE** only parts of it are asked: K from K_v, a from φ, ω_m, or "which compensator gives this".
 :::remember **Take a few degrees more, as the crossover moves up.**
 ```
 
@@ -391,6 +498,24 @@ $117.5^\circ - 119.8^\circ = -2.3^\circ$
 $2\times10 = 20$
 :::answer
 Only $-2.3^\circ$: the poles barely move ($\zeta$ stays near 0.49), yet $\ans{K_v = 20}$ ✓. The price is a third closed-loop pole near the dipole (at about $-0.1$), which gives a small, slow creep at the end of the step response.
+:::more **Two hands on the same spot of the wheel:** one turns left, one right: nothing moves; but on the weighing scale both count.
+
+**Wrong turns**
+- K_v = 2 + 10.
+- Ratio upside down: 0.2.
+- −2.3° called useless: it is wished ✓.
+
+**Why so near to the origin?** Seen from s₁ (2 away) the pair looks like one point ✓: 0.09 apart.
+
+**Slow creep:** closed-loop pole at about −0.1: time constant 10 s; its share is small: a few percent ✓: the price.
+
+**With −1 and −0.1 instead:** same ratio, but angle −27°: damages the poles ✓.
+
+**Compare in the Bode plot:** lag corner a decade below the crossover: −5.7° at most: the same rule in other words.
+
+**PI is the extreme case:** pole at 0: ratio endless: error zero ✓.
+
+**Exam number:** "by what factor does the lag improve the ramp error?" z/p = 10.
 :::remember **K_v × z/p, the poles stay.**
 ```
 
@@ -423,6 +548,31 @@ $1/T \approx 0.17$ rad/s, $T \approx 6$ s
 $54$ s (pole corner $1/54 = 0.0185$ rad/s)
 :::answer
 $\ans{G_c(s) = \dfrac{1 + 6s}{1 + 54s}}$. PM comes out about 45° ✓, $K_v$ stays 20. Compare with the lead design: the lead **raised** the crossover to 8.8 rad/s; the lag **lowered** it to 1.7 rad/s. Same specs met, but the lag system is about five times slower.
+:::more **Turn the volume down for the high notes only:** the deep notes (error) stay loud.
+
+**Wrong turns**
+- Using the lag's phase to help: it only hurts; one uses its **weakening** ✓: the main misunderstanding.
+- Zero at the crossover itself.
+- b = 19.2.
+
+**Check:** crossover 1.70; PM = 90 − 40.4 − 5.0 = 44.6° ✓.
+
+**Side by side**
+
+| | lead | lag |
+|---|---|---|
+| crossover | 8.8 | 1.7 |
+| speed | quick | slow |
+| noise | more | less |
+| parts | amplifier needed | large C |
+
+✓ MCQ table.
+
+**T = 6 s with RC:** 1 MΩ and 6 µF: big: today a digital program does it.
+
+**Both together** (lag-lead): next example: quick and exact.
+
+**Choice rule:** need speed or phase: lead; need only accuracy: lag.
 :::remember **Calmer, but slower.** Zero a decade below.
 ```
 
@@ -458,6 +608,26 @@ lead section; largest lead near $\sqrt{2\times20} = 6.3$ rad/s
 $5/5 = 1$
 :::answer
 $\ans{\text{lag between 0.01 and 0.1, lead between 2 and 20}}$. Sense check: gain 1 at both ends, as for a lag-lead with $a = b = 10$ ✓.
+:::more **A long and a short lever in one tool.**
+
+**Wrong turns**
+- 10 and 0.5 taken as corner frequencies.
+- Sum of leads.
+- Final gain 100.
+
+**Largest angles:** both parts have ratio 10: ±54.9° ✓; between them (0.45 rad/s) about zero.
+
+**Size plot:** falls 20 dB from 0.01 to 0.1, flat at −20 dB, rises from 2 to 20 back to 0 ✓: a bath tub: so mid frequencies are weakened: crossover lies there.
+
+**This tub is a PID** in disguise: lag = I, lead = D ✓; ideal PID: pole at 0 and no upper pole.
+
+**Passive circuit:** possible with only two R and two C, if both ratios are equal (10 and 10) ✓.
+
+**Crossover should be** near 6.3 to use the lead.
+
+**Phase starts and ends at 0** since equal number of poles and zeros ✓.
+
+**Quick check of a drawing:** first pole then zero: down; first zero then pole: up.
 :::remember **Pole first: lag part. Zero first: lead part.**
 ```
 

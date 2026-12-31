@@ -83,6 +83,24 @@ $A = \begin{bmatrix}0 & 2\\ -1 & -3\end{bmatrix}$, $B = \begin{bmatrix}0\\1\end{
 $C = [1\ \ 0]$, $D = 0$
 :::answer
 $\ans{\dot x = \begin{bmatrix}0 & 2\\ -1 & -3\end{bmatrix}x + \begin{bmatrix}0\\1\end{bmatrix}u,\ \ y = [1\ \ 0]\,x}$. Sense check of units: $2x_2$ is ampere ÷ farad = volt per second, the right unit for $\dot v_C$ ✓.
+:::more **Two bank accounts** tell everything about tomorrow: the charge and the current. The rest can be calculated.
+
+**Wrong turns**
+- 0.5 in place of 2: C dv/dt = i ✓.
+- Sign of −x₁: Kirchhoff: u = Ri + L di/dt + v.
+- Resistor voltage as a state: it stores nothing.
+
+**Number of states** = number of independent L and C ✓: a loop of only capacitors or a node with only coils takes one away: MCQ.
+
+**Characteristic equation:** s² + 3s + 2 ✓: = s² + (R/L)s + 1/LC.
+
+**Other output, the coil's voltage:** y = −x₁ − 3x₂ + u: C = [−1 −3], D = 1 ✓: D appears when the input reaches the output at once.
+
+**Parallel RLC:** same states, other coefficients.
+
+**Method for each circuit:** for each C write a node equation, for each L a loop equation; throw out all other unknowns ✓.
+
+**Rest:** ẋ = 0: x₂ = 0, x₁ = u.
 :::remember **One equation for each slope.**
 ```
 
@@ -120,6 +138,24 @@ $A = \begin{bmatrix}0 & 1\\ -2 & -3\end{bmatrix}$, $B = \begin{bmatrix}0\\1\end{
 $s^2 + 3s + 2 = (s + 1)(s + 2)$
 :::answer
 **Phase-variable (companion) form;** eigenvalues $\ans{-1,\ -2}$, the same as the roots of $s^2 + 3s + 2$ ✓.
+:::more **Place and speed:** whoever knows both, knows the rest of the journey.
+
+**Wrong turns**
+- Last row +2, +3.
+- −3, −2: order turned: first the coefficient of y ✓.
+- B = [1; 0].
+
+**Direct reading:** G = 1/(s² + 3s + 2): denominator from behind, with minus ✓: no thinking needed.
+
+**With numerator:** (s + 5)/(s² + 3s + 2): C = [5 1] ✓ same A and B: numerator also from behind.
+
+**Not the only model:** diagonal: A = diag(−1, −2), B = [1; 1], C = [1 −1] ✓: partial fractions.
+
+**Observable form:** A turned over the diagonal, B and C exchanged ✓: three standard forms, asked as "which of these models has the transfer function".
+
+**Always controllable** in this form ✓ (name: controllable canonical).
+
+**Meaning in the block diagram:** two integrators in a row; feedback from both.
 :::remember **First row 0 1, last row the coefficients with minus, turned round.**
 ```
 
@@ -151,6 +187,26 @@ $0$, so $(s + 1)$ is a factor
 $(s + 1)(s^2 + 5s + 6) = (s + 1)(s + 2)(s + 3)$
 :::answer
 Eigenvalues $\ans{-1,\ -2,\ -3}$. Sense check: their sum $-6$ equals the trace $0 + 0 - 6$ ✓ (the reason comes below).
+:::more **A staircase of ones and a ground floor with all secrets.**
+
+**Wrong turns**
+- Signs +.
+- −6, −11, −6 read from the wrong side: here symmetrical by luck at the ends: −6, −11, −6 ✓.
+- 6 of the input put into C as well: once only.
+
+**Quick checks:** trace −6 = sum of roots; determinant = −6 = product (−1)(−2)(−3) ✓.
+
+**Final value for a unit step:** 6/6 = 1.
+
+**Diagonal form:** the change of coordinates uses the **Vandermonde matrix**: columns [1, λ, λ²] ✓: eigenvectors of every companion matrix.
+
+**Root search:** with positive coefficients only negative roots; try factors of 6.
+
+**Stable without roots:** Routh: 6 · 11 > 6 ✓.
+
+**With right side 6u + 2u̇:** C = [6 2 0], B = [0 0 1] ✓.
+
+**Number of integrators** = order = 3.
 :::remember **Sum of eigenvalues = trace.**
 ```
 
@@ -192,6 +248,24 @@ $(sI - A)^{-1}B = \dfrac{1}{s^2 + 3s + 2}\begin{bmatrix}2\\ s\end{bmatrix}$
 $G(s) = \dfrac{2}{s^2 + 3s + 2}$
 :::answer
 $\ans{G(s) = \dfrac{2}{(s + 1)(s + 2)}}$. Sense check with circuit theory: $\dfrac{1/LC}{s^2 + (R/L)s + 1/LC} = \dfrac{2}{s^2 + 3s + 2}$ ✓.
+:::more **A detour with matrices** to a result that the voltage divider gives in one line.
+
+**Wrong turns**
+- Off-diagonals swapped: they keep their place, only the sign turns ✓.
+- (C B)/det.
+- The 2 on top lost.
+
+**Finish:** 2/(s² + 3s + 2) ✓. Divider: (2/s)/(s + 3 + 2/s) ✓ the same.
+
+**dc gain:** −CA⁻¹B = 1 ✓: quick formula without s: often asked.
+
+**For the current as output (C = [0 1]):** s/(s² + 3s + 2): zero at 0: no dc current ✓.
+
+**Only one entry is needed:** with B = [0; 1], C = [1 0]: entry (1, 2) of the inverse: −(minor)/det ✓: saves half the work.
+
+**Poles of G ⊆ eigenvalues of A** ✓: equal if nothing cancels.
+
+**First coefficients at high frequency:** CB = 0, CAB = 2: 2/s² ✓: relative degree 2.
 :::remember **G = C(sI − A)⁻¹B + D. 2×2: swap the diagonal, turn the other signs.**
 ```
 
@@ -240,6 +314,27 @@ $\begin{bmatrix}0 & 1\\ -2 & -3\end{bmatrix}$
 $\begin{bmatrix}0\\2\end{bmatrix}$
 :::answer
 $\ans{\bar A = \begin{bmatrix}0 & 1\\ -2 & -3\end{bmatrix}}$: the phase-variable form of $\ddot y + 3\dot y + 2y = 2u$. A different matrix, but the same eigenvalues −1 and −2 ✓.
+:::more **The same room measured in metres or feet:** numbers change, the room does not.
+
+**Wrong turns**
+- P⁻¹AP: only for x = Pz; here z = Px ✓: read the definition.
+- B unchanged.
+- "Eigenvalues change": never ✓.
+
+**What stays:** eigenvalues, trace −3, determinant 2, transfer function, controllability, observability ✓.
+**What changes:** eigenvectors, A, B, C, Q_c.
+
+**C̄ = CP⁻¹** = [1 0] ✓: G = 2/(s² + 3s + 2).
+
+**It is the phase-variable form** of ÿ + 3ẏ + 2y = 2u ✓.
+
+**Test by eye if two models can be the same:** compare trace and determinant first ✓: 5 seconds.
+
+**Endlessly many models** for one G; but one G for each model ✓ MCQ.
+
+**Best P:** eigenvectors: diagonal: decoupled.
+
+**Physical states** can be measured, others are only easy to calculate with.
 :::remember **Eigenvalues and G stay.**
 ```
 
@@ -276,6 +371,33 @@ $-2$ and $-3$
 $-3$ and $-2$
 :::answer
 (a) $\ans{-2,\ -3}$; (b) $\ans{-3,\ -2}$ (the 7 above the diagonal does not matter).
+:::more **Two numbers are known by their sum and product.**
+
+**Wrong turns**
+- (a) +2, +3: s² − (trace)s + det = s² + 5s + 6 ✓.
+- (b) 7 included.
+- det = −6.
+
+**For any 2×2:** λ = t/2 ± √(t²/4 − d) ✓.
+
+**Stability at a glance:** t < 0 and d > 0 ✓ the whole test for 2×2.
+
+**Kinds of rest points**
+
+| | |
+|---|---|
+| d < 0 | saddle |
+| t² > 4d | node |
+| t² < 4d | spiral |
+| t = 0, d > 0 | centre: swings |
+
+✓.
+
+**Block-triangular** matrices: eigenvalues of the blocks: 4×4 problems shrink ✓: GATE's trick.
+
+**det A = 0:** one eigenvalue 0: an integrator.
+
+**Link to maths:** same chapter, other name: characteristic polynomial.
 :::remember **Trace = sum, determinant = product. Triangular: read the diagonal.**
 ```
 
@@ -329,6 +451,26 @@ $\begin{bmatrix}-1\\0\end{bmatrix}$
 $0$ → rank 1
 :::answer
 **Not controllable**: $B$ and $AB$ both lie along $x_1$; the input never reaches $x_2$ (diagonal form, second row of $B$ is zero ✓).
+:::more **A tap over the first of two separate tubs:** the second never gets water.
+
+**Wrong turns**
+- "Stable, so controllable": different things ✓.
+- AB = [−1; −2].
+- Rank 1 = controllable.
+
+**With coupling a₂₁ = 1:** AB = [−1; 1]: det = 1: controllable by a detour ✓.
+
+**Two equal eigenvalues on the diagonal with one input:** never controllable: both react the same way: cannot be separated ✓ MCQ.
+
+**Here at least "stabilisable":** the unreachable state dies by itself (−2) ✓.
+
+**In G(s)** the hidden mode does not appear: 1/(s + 1).
+
+**What does controllable give?** State feedback may put the poles **anywhere** ✓.
+
+**Three states:** [B AB A²B]: 3×3 determinant.
+
+**Practice:** a satellite with a nozzle only on one axis.
 :::remember **det[B AB] ≠ 0.** A zero in B on the diagonal form: not reachable.
 ```
 
@@ -348,6 +490,22 @@ $[2\times0 + 1\times(-2)\ \ \ \ 2\times1 + 1\times(-3)] = [-2\ \ -1]$
 $2\times(-1) - 1\times(-2) = 0$ → not observable
 :::answer
 $\ans{\text{controllable, but not observable}}$. The next section shows what is hiding.
+:::more **A machine that obeys, but hides something from the dial.**
+
+**Wrong turns**
+- Order of rows and determinant sign: only ≠ 0 counts ✓.
+- "Companion form is always both": only controllable ✓.
+- C = [2 1] read as numerator 2s + 1: it is s + 2 ✓.
+
+**Transfer function:** (s + 2)/((s + 1)(s + 2)) = 1/(s + 1): the cancelled −2 is the hidden mode ✓: this is the quick way: a cancelled factor always means a loss.
+
+**Which one is lost?** In controllable form: observability; in observable form: controllability ✓.
+
+**If the hidden mode were +2:** output calm, inside something grows till it breaks: "internal instability" ✓: never cancel an unstable pole.
+
+**Which start value stays unseen?** x(0) = [1; −2]: y = 0 for ever ✓: eigenvector of −2.
+
+**Duality:** (A, C) observable ⇔ (Aᵀ, Cᵀ) controllable.
 :::remember **det[C; CA] = 0: a pole is cancelled in G.**
 ```
 

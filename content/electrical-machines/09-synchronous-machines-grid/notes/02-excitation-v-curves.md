@@ -62,6 +62,30 @@ $1 \times (1.386 - 1) = +0.386$ pu (sent out)
 :::step $I = \sqrt{0.64 + 0.149}$
 $\sqrt{0.789} = 0.888$ pu, pf $= 0.8 \div 0.888 = 0.90$ lagging
 :::answer $\ans{\delta: 53° \to 39° \to 30°;\ I: 0.89 \to 0.80 \to 0.89;\ \text{pf: leading} \to 1 \to \text{lagging}}$. The power stayed 0.8 pu all the time. Raising the field from the unity-pf point makes the current **rise**, the pf **lagging** and $\delta$ **smaller**.
+:::more **The steam decides the height, the field decides the length of the pole.**
+
+**Wrong turns**
+- More field = more power: no: only Q and δ ✓: the most asked truth of the chapter.
+- E = V means pf 1: no: here pf 0.894 leading.
+- Current falls always with more field.
+
+**Results side by side**
+
+| E | δ | Q | I | pf |
+|---|---|---|---|---|
+| 1.0 | 53.1° | −0.4 | 0.894 | 0.894 leading |
+| 1.28 | 38.7° | 0 | 0.8 | 1 |
+| 1.6 | 30° | +0.39 | 0.89 | 0.90 lagging |
+
+✓.
+
+**Lowest E possible:** 0.8: δ = 90° ✓.
+
+**Alone on an island** it is different: there the field sets the voltage and the load sets the pf ✓: always read "infinite bus" or "isolated".
+
+**To move P:** open the steam valve.
+
+**Generator over-excited:** gives VARs, looks lagging; under-excited: leading ✓; for a motor: the words reversed.
 :::remember **Field → Q. Turbine → P.**
 ```
 
@@ -106,6 +130,26 @@ $I = 120 \div 1 = 120$ A
 :::step At 0.6 leading
 $I = 120 \div 0.6 = 200$ A
 :::answer $\ans{120\ \text{A, then}\ 200\ \text{A}}$. The current first falls (to its least value at unity pf) and then rises again: the shape of a **V**.
+:::more **A man carries 120 kg of goods in any case;** the rest is the packaging.
+
+**Wrong turns**
+- 150 · 0.8/0.6 without the way via 120: = 200 ✓ the same: fine.
+- Current always falling.
+- 90 A at 0.6.
+
+**Reactive parts:** 90 lagging → 0 → 160 leading ✓: change of 250 A.
+
+**V-curve:** on the left branch 150, at the bottom 120, right 200 ✓.
+
+**What does the network gain?** At 0.6 leading the motor gives 160/120 = 1.33 kVAr per kW: compensates its neighbours ✓.
+
+**What does the motor pay?** Rotor heat (field) and stator heat: 200²/150² = 1.78 times.
+
+**Limit:** designed for 0.8 leading usually.
+
+**With more load** the V moves upward and right ✓: bottom points form the "unity pf compounding curve".
+
+**In a GATE question** often: "field increased from lagging: how does the current change?" It first falls, then rises ✓.
 :::remember **I cos φ constant. Least current at unity.**
 ```
 
@@ -139,6 +183,26 @@ $\sqrt{2.0} = 1.414$, reactive part $+0.414$ (leading)
 :::step $I = \sqrt{0.25 + 0.171}$
 $\sqrt{0.421} = 0.649$, pf $= 0.5 \div 0.649 = 0.77$ leading
 :::answer $\ans{I = 0.71,\ 0.50,\ 0.65\ \text{pu}}$: down, then up. A V, with its lowest point at unity pf.
+:::more **A valley between two slopes:** left thirsty, right generous.
+
+**Wrong turns**
+- E = 0.7: "E < 1, sin δ = 0.5": sin δ = 0.5/0.7 = 0.714 ✓.
+- 1.118 seen as over-excited: it is just normal: E cos δ = 1.
+- pf signs for generator taken.
+
+**Finish:** 0.714 at 0.70 lagging; 0.5 at 1; 0.649 at 0.77 leading ✓.
+
+**Angles:** 45.6°, 26.6°, 19.5°: more field, smaller angle, safer ✓.
+
+**Left end of the curve:** E = 0.5: δ = 90°: falls out of step: V-curves end on the left with the stability limit ✓ picture question.
+
+**The inverted V:** pf over field: top where the current is lowest ✓.
+
+**No-load V:** touches zero current at E = V.
+
+**Practical:** operator turns the field until the ammeter is lowest: pf = 1 ✓: no pf meter needed.
+
+**Loss hint:** at 0.7: I²: double.
 :::remember **V-curve: bottom at pf 1.**
 ```
 
@@ -192,6 +256,33 @@ $800 \times 0.329 = 263$ kVAr
 :::step Condenser supplies the difference
 $600 - 263 = 337$ kVAr
 :::answer $\ans{\approx 337\ \text{kVAr}}$ leading. Sense check: the kVA drawn falls from $800 \div 0.8 = 1000$ to $800 \div 0.95 = 842$, so the line current falls by about 16 %.
+:::more **A neighbour with a well:** the factory needs 600 buckets, may take only 263 from the town: 337 come from next door.
+
+**Wrong turns**
+- 800(0.95 − 0.8).
+- kVA difference: 1000 − 842 = 158.
+- sin φ₂ = 0.05.
+
+**Line current** falls to 84% ✓; loss to 71%.
+
+**To unity:** 600: the last 263 bring only 5% less current: not worth it ✓: economy: best pf about 0.95.
+
+**Condenser against capacitor bank**
+
+| | synchronous condenser | capacitors |
+|---|---|---|
+| control | smooth, both signs | steps |
+| in a dip | holds up | falls with V² |
+| loss | 3% | 0.3% |
+| short-circuit help | yes | no |
+
+✓.
+
+**Its own loss** of 10 kW: real sums add it to P.
+
+**Today** they come back: wind and solar parks need inertia ✓.
+
+**Capacitor for 337 kVAr at 11 kV:** 8.9 µF per phase in star ✓.
 :::remember **Q_c = P(tan φ₁ − tan φ₂).**
 ```
 
@@ -213,6 +304,26 @@ $\sqrt{40000 + 70756} = \sqrt{110756} = 333$ kVA
 :::step Motor pf
 $200 \div 333 = 0.60$ leading
 :::answer $\ans{266\ \text{kVAr},\ \text{pf} \approx 0.6\ \text{leading}}$. One machine does useful work and corrects the pf at the same time; it must be rated for 333 kVA, not 200.
+:::more **A new worker who also cleans up after the others.**
+
+**Wrong turns**
+- 600 kW at 0.95 taken: 197.
+- 529 − 263.
+- pf of the motor lagging.
+
+**Finish:** allowed 800 · 0.329 = 263; supplies 529 − 263 = 266 kVAr; pf = 200/333 = 0.6 leading ✓.
+
+**What if an induction motor (0.85 lagging) were added?** Q = 529 + 124 = 653: pf 0.77: network pays ✓: the comparison sells the synchronous motor.
+
+**Total S:** 842 kVA, before 800: 200 kW more load with only 5% more current! ✓ beautiful.
+
+**Size of the motor:** 333 kVA: 1.67 times as for unity.
+
+**Where?** Compressors, big fans, ball mills: run for days without starting.
+
+**Quick test:** Q balance: +529 − 266 = 263 ✓; 263/800 = tan 18.2°.
+
+**Same path** as example 4, but P changes: the only new thought.
 :::remember **An overexcited motor works and corrects.**
 ```
 
@@ -241,6 +352,22 @@ $2 \times 6351 \times 0.0872 = 1107.6$ V
 :::step Current $\fx{= \text{difference}/X}$
 $1107.6 \div 2 = 553.8$ A
 :::answer $\ans{\approx 554\ \text{A}}$ in each phase, at the instant of closing, from a mistake of only 10°. Sense check: 10° is small, so the difference is only about 17 % of $V$, yet across a small reactance it still drives hundreds of amperes.
+:::more **Two gears brought together with the teeth not quite matching:** a crunch.
+
+**Wrong turns**
+- 6351 · 10/360.
+- X_s in place of X″: too small current ✓: first instant: sub-transient.
+- 11,000 V.
+
+**Finish:** 1107.6/2 = 554 A ✓; for a 20 MVA machine (1050 A) half the rated current: bearable. At 60°: gap = full voltage: 3176 A; at 180°: double the short circuit: shaft breaks ✓.
+
+**What kind of current?** Nearly along V: active: a torque shock that pulls into step ✓; with a voltage difference: reactive: harmless for the shaft.
+
+**Allowed:** 5 to 10°, 0.1 Hz, 5% voltage ✓.
+
+**Four conditions:** voltage, frequency, phase order, phase position ✓: only the order must never be wrong.
+
+**Best moment:** slightly fast: machine takes load at once, no reverse power trip ✓.
 :::remember **2V sin(θ/2)/X. Close at 0°.**
 ```
 
@@ -267,6 +394,26 @@ $50.25 - 50.0 = 0.25$ turns per second
 :::step One dark moment per turn, so time between dark moments
 $1 \div 0.25 = 4$ s
 :::answer $\ans{\text{once every 4 seconds}}$. Slow enough to close by hand. A difference of 2 Hz would give 2 dark moments every second: far too fast to catch.
+:::more **Two runners on a round track:** the faster one passes at regular times.
+
+**Wrong turns**
+- 0.25 s.
+- 2 s: "two dark per round".
+- 4 per second.
+
+**Rule:** lamp frequency = difference ✓.
+
+**Two connections:** all dark: close in the dark; two bright, one dark: light runs around: tells who is faster ✓: MCQ.
+
+**Lamp voltage:** up to 2V_ph: two lamps in series.
+
+**Speed:** 4 poles: 1507.5 rpm: 7.5 rpm too fast.
+
+**Synchroscope:** one turn in 4 s in the direction "fast": close just before 12 o'clock ✓, since the breaker needs 0.1 s: at 90° per second: 9° early.
+
+**After closing:** the machine is locked to 50.0; its surplus steam gives a little power ✓.
+
+**Beat** as in music: two almost equal tones: 0.25 Hz.
 :::remember **1/Δf seconds.**
 ```
 
@@ -315,6 +462,26 @@ $0.004 \div 0.05 = 0.08$
 :::step Times its rating
 $0.08 \times 200 = 16$ MW
 :::answer $\ans{10\ \text{MW and}\ 16\ \text{MW}}$, 26 MW in all. Per MW of rating, the 4 % machine responds more (10 % against 8 %).
+:::more **Two porters with different muscles:** at the same call each lifts his share.
+
+**Wrong turns**
+- 0.2/4%.
+- 5% machine more eager: the smaller droop is stiffer ✓.
+- Rating forgotten: 0.1 and 0.08.
+
+**As stiffness:** 100/(0.04 · 50) = 50 MW/Hz; 200/2.5 = 80 MW/Hz: together 130 MW/Hz: · 0.2 = 26 ✓: this way is quicker.
+
+**Backward:** load rises by 39 MW: Δf = 39/130 = 0.3 Hz ✓: the more frequent question.
+
+**Fair sharing** in proportion to rating: equal droops ✓.
+
+**Zero droop** on two machines: they fight ✓: not allowed.
+
+**Who brings 50 Hz back?** Secondary control: moves the lines up: some minutes later ✓: load frequency chapter.
+
+**On an infinite bus:** frequency fixed: moving the line up = more MW.
+
+**Generator already at full load** cannot help: spinning reserve.
 :::remember **ΔP = (Δf/f)/droop × rating.**
 ```
 

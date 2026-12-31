@@ -45,6 +45,30 @@ $2000/1592 = 1.256$
 :::step Gain.
 $1/\sqrt{1 + 1.256^2} = 0.623$
 :::answer $\ans{|V_o| = 1.25\ \text{V}}$
+:::more **A door that gets heavy above 1.6 kHz.**
+
+**Wrong turns**
+- 2 V.
+- 2/(1 + 1.256) = 0.89: added without squares ✓.
+- 1.41: at the corner.
+
+**Finish:** 2 · 0.623 = 1.25 V ✓.
+
+**Phase:** −180° − 51.5° = 128.5° ✓: inverting plus lag.
+
+**By impedance:** X_C = 796 Ω; 1000 ∥ −j796 = 623 Ω ✓ same number.
+
+**At 20 kHz:** 0.16 V; at 100 Hz 2 V.
+
+**For half the voltage:** f = √3 · 1592 = 2757 Hz ✓.
+
+**R_f = 10 kΩ:** gain 10, corner 159 Hz: gain × corner stays ✓.
+
+**Second order (Sallen-Key):** −40 dB per decade: for sharper needs.
+
+**Why active at all?** Gain, no loading, no coils ✓.
+
+**Corner in rad/s** 10⁴ ✓: numbers chosen for that.
 :::remember **At the corner 0.707. A bit above it, a bit less.**
 ```
 
@@ -58,6 +82,33 @@ The input goes through $C$ and $R_1$ in series to −. $R_2$ is the feedback. Wh
 :::step $f = \infty$: wire.
 $-R_2/R_1$
 :::answer $\ans{\text{high-pass with corner } 1/(R_1C)}$
+:::more **A river with a dam that only waves can pass.**
+
+**Wrong turns**
+- Low-pass: capacitor "always low-pass".
+- Corner 1/(R₂C) ✓: R₂ only sets the gain.
+- Band-pass: needs a second C.
+
+**Transfer:** −sR₂C/(1 + sR₁C) ✓.
+
+**With C across R₂ too:** band-pass between 1/(R₁C₁) and 1/(R₂C₂) ✓: the natural next question.
+
+**As R₁ → 0:** differentiator.
+
+**Audio:** removes dc offset: C = 1 µF, R₁ = 10 kΩ: 16 Hz ✓.
+
+**dc bias current** still flows through R₂.
+
+**Two-ends test**
+
+| f = 0 | f = ∞ | type |
+|---|---|---|
+| 0 | const | high-pass |
+| const | 0 | low-pass |
+| 0 | 0 | band-pass |
+| const | const | band-stop or all-pass |
+
+✓ solves each such question.
 :::remember **C in series with the input: high-pass. C across the feedback: low-pass.**
 ```
 
@@ -71,6 +122,22 @@ $v_i$ goes through $R_A$ to − and through $R_A$ to +. $R_B$ from + to ground. 
 :::step $f = \infty$: $C$ is a wire, a follower of +.
 $\dfrac{R_B}{R_A + R_B}$
 :::answer $\ans{\text{high-pass}}$
+:::more **A trick mask:** the capacitor sits where low-pass filters have it, but the circuit is another.
+
+**Wrong turns**
+- Low-pass ✓ the trap.
+- All-pass: needs other resistor ratio.
+- Gain −R_B/R_A at 0.
+
+**Transfer:** v₊ = v_i R_B/(R_A + R_B); output = K · sCR_B/(1 + sCR_B) · v_i with K = R_B/(R_A + R_B) ✓: corner 1/(R_BC).
+
+**Check f = 0:** bridge condition: difference of equal signals: 0 ✓.
+
+**What if the lower R_B were missing (+ directly at v_i)?** f = 0: −R_B/R_A + 1 + R_B/R_A = 1; f = ∞: 1: always 1: wire ✓ fun.
+
+**First-order all-pass:** R-C divider at +, equal resistors at −: size 1, phase turns ✓: worth knowing.
+
+**Habit:** never name a filter by its look: calculate the two ends.
 :::remember **"C in the feedback, so low-pass" is the trap.**
 ```
 
@@ -121,6 +188,30 @@ $R = 10$ kΩ, $C = 10$ nF. Find the frequency and the gain needed.
 :::step Frequency.
 $1/(2\pi\times10^{-4}) = 1592$ Hz
 :::answer $\ans{1.6\ \text{kHz},\ \text{gain } 3\ (R_3 = 2R_4)}$
+:::more **A swing that needs a push of just the right size:** 3: less and it dies, more and it hits the ceiling.
+
+**Wrong turns**
+- 1/(2πRC√6): the phase shift type (gain 29) ✓.
+- Gain 2: R₃/R₄ = 2, gain = 3.
+- 10 kHz.
+
+**Why ⅓?** At f₀ series Z = R(1 − j), parallel Z = R(1 − j)/2: ratio ½ : 1½ ✓; phase 0.
+
+**Table**
+
+| oscillator | f₀ | gain |
+|---|---|---|
+| Wien | 1/2πRC | 3 |
+| RC phase shift | 1/(2π√6 RC) | 29 |
+| Colpitts | 1/2π√(LC_s) | C₂/C₁ |
+
+✓.
+
+**How is the amplitude held?** Lamp or thermistor or diodes in the gain branch: hotter → less gain ✓.
+
+**Unequal parts:** gain 1 + R₁/R₂ + C₂/C₁.
+
+**Barkhausen:** loop gain 1, loop phase 0 ✓.
 :::remember **1/2πRC and 3.**
 ```
 

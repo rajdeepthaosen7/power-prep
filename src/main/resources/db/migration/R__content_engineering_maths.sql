@@ -7622,6 +7622,24 @@ Write $z = 1 + i\sqrt3$ in polar form.
 :::step Modulus and angle.
 $r = \sqrt{1 + 3} = 2$, $\quad \tan\theta = \sqrt3$ with $x, y > 0$, so $\theta = \pi/3$
 :::answer $\ans{z = 2e^{i\pi/3} = 2\left(\cos\tfrac\pi3 + i\sin\tfrac\pi3\right)}$
+:::more **A treasure map in two languages:** "1 east, √3 north" or "2 steps in the direction 60°".
+
+**Wrong turns**
+- θ = 30°: y/x turned over.
+- r = 1 + √3.
+- Degrees in the exponent: use π/3 ✓.
+
+**Quadrants decide:** −1 − i√3 has the same tangent, but θ = −120° ✓: tan⁻¹ of the calculator says 60: the standard trap: draw the point first.
+
+**What is the polar form good for?** Multiply: sizes times, angles plus; power: z⁶ = 64e^(i2π) = 64 ✓ in the head; in the first form five multiplications.
+
+**The engineer''s language:** 1 + j√3 = 2∠60° ✓: impedance of 1 Ω and 1.73 Ω.
+
+**Friends:** 1 + i = √2∠45°; √3 + i = 2∠30°; 3 + 4i = 5∠53.1° ✓.
+
+**Principal angle:** −π < θ ≤ π.
+
+**Conjugate:** 2∠−60°.
 :::remember **r = √(x² + y²), θ = tan⁻¹(y/x) (mind the quadrant).**
 ```
 
@@ -7633,6 +7651,26 @@ $z = 3 + 4i$. Find $1/z$ and say where it lies.
 :::step Multiply top and bottom by $\bar z$.
 $\dfrac{1}{3 + 4i} = \dfrac{3 - 4i}{25} = 0.12 - 0.16i$
 :::answer $\ans{0.12 - 0.16i}$. Its modulus is $1/5$ and its angle is minus the angle of $z$, so it lies in the **fourth** quadrant, closer to the origin.
+:::more **A mirror that also shrinks:** far points come near, upper ones go below.
+
+**Wrong turns**
+- 1/3 + 1/(4i).
+- Second quadrant: −z̄.
+- ÷ 5 instead of 25 ✓.
+
+**Polar:** 5∠53.1° → 0.2∠−53.1° ✓ quickest.
+
+**Y from Z:** 3 + j4 Ω → 0.12 − j0.16 S ✓: same calculation in circuits.
+
+**What becomes of |z| < 1?** Goes outside; the unit circle onto itself, turned over ✓.
+
+**Circles and lines** go to circles and lines ✓: why the current of an R-L circuit moves on a circle when X changes (locus diagram).
+
+**Fixed points:** z = 1/z: ±1.
+
+**1/z̄** stays in the same direction: 0.12 + 0.16i ✓: "mirror at the circle": MCQ: difference between 1/z and 1/z̄.
+
+**Exam form:** "z in the first quadrant outside the circle: where is 1/z?" fourth, inside ✓.
 :::remember **1/z = z̄/|z|².**
 ```
 
@@ -7648,6 +7686,26 @@ What does $f(z) = z\bar z$ do to the points of the circle $|z| = 2$?
 :::step Every point has $|z| = 2$.
 $f(z) = |z|^2 = 4$
 :::answer $\ans{\text{the whole circle goes to the single point } 4 \text{ (that is, } (4, 0))}$
+:::more **All places equally far from the tower** get the same number.
+
+**Wrong turns**
+- 2.
+- z² taken: goes round a circle of radius 4 **twice** ✓: the difference is the point.
+- 4i.
+
+**In parts:** (x + iy)(x − iy) = x² + y² ✓.
+
+**Not analytic:** a function that is always real and not constant can''t be ✓ (next lesson).
+
+**Use:** |z₁ + z₂|² = (z₁ + z₂)(z̄₁ + z̄₂) ✓ proofs; dividing complex numbers; power S = V I*: |I|²Z ✓.
+
+**On |z| = 1:** z̄ = 1/z ✓: turns integrals with z̄ into ordinary ones: lesson 3.
+
+**On |z| = 2:** z̄ = 4/z.
+
+**Image of the ring 1 < |z| < 2:** the piece 1 to 4 of the real axis ✓.
+
+**Which points give 9?** Circle of radius 3.
 :::remember **z z̄ = |z|², always real.**
 ```
 
@@ -7677,6 +7735,26 @@ Find both square roots of $i$.
 :::step Halve the angle, then add $\pi$ for the second root.
 $z_0 = e^{i\pi/4}$, $\quad z_1 = e^{i(\pi/4 + \pi)} = e^{i5\pi/4}$
 :::answer $\ans{\pm\tfrac{1}{\sqrt2}(1 + i)}$. Check: $\left(\tfrac{1 + i}{\sqrt2}\right)^2 = \tfrac{1 + 2i - 1}{2} = i$.
+:::more **Half way round:** whoever turns twice by 45° has turned 90°.
+
+**Wrong turns**
+- Only one root.
+- i/2.
+- ±(1 + i): the √2 forgotten: square is 2i ✓.
+
+**Without angles:** (a + ib)² = i: a² = b², 2ab = 1: a = b = ±0.707 ✓.
+
+**√(−i)** = ±(1 − i)/√2.
+
+**Always opposite:** two square roots differ by 180° ✓.
+
+**√(3 + 4i)** = ±(2 + i) ✓: |z| = 5: a² = (5 + 3)/2 = 4, b² = (5 − 3)/2 = 1: useful formula.
+
+**Where is it met?** Characteristic impedance of a lossy line, skin effect: √(jωμσ) = (1 + j)/δ ✓: that is why there wave and damping are equal: 45°.
+
+**i to other powers:** i^(1/3): 30°, 150°, 270° ✓.
+
+**Test by squaring:** always 5 seconds.
 :::remember **√i = ±(1 + i)/√2.**
 ```
 
@@ -7688,6 +7766,28 @@ Find the cube roots of $-8$.
 :::step The three angles.
 $\pi/3$, $\pi$, $5\pi/3$
 :::answer $\ans{1 + i\sqrt3, \;\; -2, \;\; 1 - i\sqrt3}$
+:::more **A pizza cut into three equal pieces:** one cut goes through −2.
+
+**Wrong turns**
+- Only −2.
+- Angles 0, 120, 240: these are the roots of +8 ✓.
+- Radius 8/3.
+
+**Second way:** z³ + 8 = (z + 2)(z² − 2z + 4) = 0: 1 ± i√3 ✓.
+
+**Sum of the roots:** 0 ✓; product: −8 ✓: checks.
+
+**General:** roots of real numbers come in conjugate pairs ✓.
+
+**Butterworth filter:** poles stand just so on a circle ✓: third order: −1, −½ ± j0.866.
+
+**Three-phase system:** roots of 1: 1, a, a² ✓.
+
+**n-th roots:** regular n-corner; neighbours 360°/n apart.
+
+**Area of the triangle:** (3√3/4) · 4 = 5.2: a small extra asked once in a while.
+
+**First root:** always φ/n: then add.
 :::remember **R^(1/3), angles (φ + 2kπ)/3.**
 ```
 
@@ -7699,6 +7799,28 @@ Find all values of $i^i$.
 :::step Multiply: $i \times i\left(\tfrac\pi2 + 2k\pi\right) = -\left(\tfrac\pi2 + 2k\pi\right)$.
 $i^i = e^{-\pi/2 - 2k\pi}$
 :::answer $\ans{\text{principal value } e^{-\pi/2} \approx 0.208}$. Every value is a **real, positive** number. In the same way $1^i = e^{i \cdot i2k\pi} = e^{-2k\pi}$: also all real and positive.
+:::more **A strange journey that ends on solid ground:** imaginary to the imaginary is real.
+
+**Wrong turns**
+- −1: like i².
+- 1.
+- "Imaginary, of course."
+
+**Principal value** e^(−1.571) = 0.2079 ✓.
+
+**Others:** k = −1: 111.3; k = 1: 0.000388 ✓: all real, all positive.
+
+**The rule behind:** a^b = e^(b ln a), and ln z = ln|z| + i(θ + 2kπ) ✓: many-valued.
+
+**ln(−1)** = iπ ✓; ln(i) = iπ/2; ln(1 + i) = 0.347 + iπ/4.
+
+**i^(2i)** = e^(−π) = 0.0432; (−1)^i = e^(−π) ✓ the same.
+
+**(1 + i)^i:** e^(−π/4)(cos 0.347 + i sin 0.347) ✓: complex in general.
+
+**Branch cut:** the negative axis: there ln jumps by 2πi.
+
+**e^z itself** never is 0 and repeats every 2πi ✓: MCQ pair.
 :::remember **iⁱ = e^(−π/2), a real number.**
 ```
 
@@ -7710,6 +7832,26 @@ Find $\displaystyle\lim_{z \to 2i} \frac{z^2 + 4}{z^2 - 2iz}$.
 :::step Factor and cancel $(z - 2i)$.
 $\dfrac{(z - 2i)(z + 2i)}{z(z - 2i)} = \dfrac{z + 2i}{z}$
 :::answer $\ans{\dfrac{4i}{2i} = 2}$
+:::more **Two locks with the same key stuck in both:** take it out, then look.
+
+**Wrong turns**
+- 0/0 = 1 or "does not exist".
+- Bottom factored as z(z + 2i).
+- 2i + 2i = 4i, ÷ 2: 2i ✓ careful.
+
+**L''Hôpital works also here:** 2z/(2z − 2i) = 4i/2i = 2 ✓ (both analytic).
+
+**Direction does not matter:** for analytic quotients; test for those that are not: z̄/z at 0: along x: 1, along y: −1: no limit ✓: the favourite counter-example.
+
+**Name:** z = 2i is a **removable** singular point ✓.
+
+**What is left:** (z + 2i)/z: pole at 0.
+
+**Residue at 2i:** 0.
+
+**Similar:** (z³ − 8)/(z − 2) at 2: 12; sin z/z at 0: 1 ✓.
+
+**In real life:** pole-zero cancelling in control ✓: same algebra.
 :::remember **Factor, cancel, put in.**
 ```
 
@@ -7812,6 +7954,24 @@ Check the CR equations for $f(z) = z^2$.
 :::step Partial derivatives.
 $u_x = 2x = v_y$, $\quad u_y = -2y = -v_x$
 :::answer $\ans{\text{CR holds everywhere, so } z^2 \text{ is analytic (entire)}}$, and $f''(z) = u_x + iv_x = 2x + 2iy = 2z$.
+:::more **A map without distortion:** small squares stay squares, only turned and enlarged.
+
+**Wrong turns**
+- (x + iy)² = x² + y².
+- u_y = v_x: the minus is missing ✓.
+- v = 2ixy: v is without i.
+
+**Why these two conditions?** Going a step in x and a step in y must give the same slope ✓: f′ = u_x + iv_x = v_y − iu_y.
+
+**At which place are angles not kept?** f′ = 0: z = 0: angles double ✓ ("conformal except at critical points").
+
+**Polar CR:** u_r = v_θ/r, v_r = −u_θ/r ✓: for zⁿ and ln z easier.
+
+**Entire functions:** polynomials, e^z, sin z, cos z ✓; not: 1/z, tan z, ln z.
+
+**u = const and v = const** cross at right angles ✓: field lines and equipotentials.
+
+**Quick test for formulas:** if only z occurs (no z̄, |z|, Re), it is analytic.
 :::remember **u_x = v_y, u_y = −v_x.**
 ```
 
@@ -7823,6 +7983,23 @@ Is $f(z) = \bar z$ analytic?
 :::step First CR equation.
 $u_x = 1$ but $v_y = -1$
 :::answer $\ans{\text{not analytic anywhere}}$, even though $\bar z$ is continuous everywhere.
+:::more **A mirror turns left into right:** no turning and stretching can do this.
+
+**Wrong turns**
+- "Smooth, so analytic": real smoothness is not enough ✓.
+- Second condition holds (0 = 0): both are needed.
+
+**From two directions:** Δz̄/Δz: along x: +1; along y: −1 ✓: no slope.
+
+**The one-line rule:** ∂f/∂z̄ = 0 ✓: f written with z and z̄: any z̄ kills.
+
+**Test by it:** x = (z + z̄)/2: not; |z|² = z z̄: only at z = 0 differentiable, analytic nowhere ✓: subtle MCQ: "differentiable at a point" is not "analytic".
+
+**e^(z̄), z̄², Re z, Im z, |z|, arg z:** nowhere ✓.
+
+**conj(f(z̄))** is analytic again: two mirrors ✓.
+
+**Consequence:** ∮z̄ dz ≠ 0: = 2i · area ✓: planimeter: next lesson.
 :::remember **z̄: 1 ≠ −1, nowhere analytic.**
 ```
 
@@ -7834,6 +8011,25 @@ Is $f(z) = z + \bar z$ analytic? Is it continuous?
 :::step $u_x = 2$, $v_y = 0$.
 They are never equal.
 :::answer $\ans{\text{continuous everywhere, analytic nowhere}}$
+:::more **A lift that only moves along one line** cannot turn: but analytic means turning is allowed everywhere.
+
+**Wrong turns**
+- "2x is linear, so fine" ✓: x alone is no function of z.
+- Second CR fine: 0 = 0.
+
+**General theorem:** real-valued + analytic → constant ✓; also |f| constant → constant; Re f constant → constant.
+
+**z − z̄** = 2iy: the same: nowhere.
+
+**z + 1/z:** analytic but at 0 ✓: do not mix up: on the unit circle it equals 2 cos θ.
+
+**Continuity is cheap:** u and v continuous.
+
+**In MCQs:** "analytic nowhere, continuous everywhere" fits: z̄, Re z, |z|, |z|² ✓.
+
+**Direction test:** Δf/Δz along y: 0; along x: 2.
+
+**By z̄ rule:** ∂f/∂z̄ = 1 ≠ 0 ✓ 3 seconds.
 :::remember **v = 0 → u must be constant.**
 ```
 
@@ -7852,6 +8048,23 @@ Which of these is analytic in the region $|z| \le 1$: $\;\dfrac{1}{z}$, $\;\dfra
 :::step The singular points are $0$, $0.5i$ and $3$, with moduli $0$, $0.5$ and $3$.
 Only $3$ lies outside $|z| \le 1$.
 :::answer $\ans{\dfrac{z}{z - 3}}$
+:::more **Is there a hole in the plate on which you want to stand?**
+
+**Wrong turns**
+- 1/z "analytic except at a point, that''s enough" ✓: no: the whole region counts.
+- z/(z − 3) bad because of 3: outside.
+
+**What would fit for |z| ≤ 4?** None.
+
+**A few more to sort for |z| ≤ 1:** tan z: first pole π/2 = 1.57: outside ✓ good; 1/(z² + 4): ±2i: good; 1/sin z: 0: bad; e^(1/z): bad; ln(z + 2): cut from −2: good ✓.
+
+**What does it give?** ∮ over |z| = 1 is 0 ✓; Taylor series about 0 with radius = distance to the nearest bad point: 3 ✓: MCQ.
+
+**On the edge?** Pole at |z| = 1: not analytic in the closed disc.
+
+**ROC of signals** is the same thought ✓.
+
+**Only denominators, logs and roots** make trouble.
 :::remember **Are they outside the region?**
 ```
 
@@ -7863,6 +8076,26 @@ Show that $u = x^2 - y^2 + 2x$ is harmonic, and find $v$ and $f(z)$.
 :::step $v_y = 2x + 2$, so $v = 2xy + 2y + g(x)$. Then $v_x = 2y + g''(x)$ must equal $-u_y = 2y$, so $g$ is a constant.
 $v = 2xy + 2y$
 :::answer $\ans{f(z) = z^2 + 2z}$ (plus an imaginary constant)
+:::more **Find the partner for the dance:** u is given, v must match every step.
+
+**Wrong turns**
+- v_x = +u_y.
+- g(x) forgotten or left with y.
+- v = 2xy.
+
+**The quick way (Milne-Thomson):** f′(z) = u_x − iu_y with x = z, y = 0: 2z + 2: f = z² + 2z ✓: two lines: always use it.
+
+**Check:** z² + 2z: imaginary part 2xy + 2y ✓.
+
+**Not every u has a partner:** first u_xx + u_yy = 0: e.g. x² + y² fails ✓.
+
+**Physics:** u potential, v flow lines ✓: field between plates, water flow.
+
+**The constant:** given by a point: f(0) = 3i: + 3i.
+
+**v given, u wanted:** f′ = v_y + iv_x ✓.
+
+**Practice:** u = e^x cos y → e^z; u = ln r → ln z; u = x³ − 3xy² → z³ ✓.
 :::remember **Integrate v_y = u_x, then fix g(x) with v_x.**
 ```
 
@@ -7873,6 +8106,22 @@ Find $a$ and $b$ so that $f(z) = (x^2 + a y^2) + i\,b\,xy$ is analytic.
 :::idea Put it into both conditions and compare.
 :::step $u_x = 2x$, $v_y = bx$, so $b = 2$. $u_y = 2ay$, $-v_x = -by = -2y$, so $a = -1$.
 :::answer $\ans{a = -1, \; b = 2}$, and then $f(z) = z^2$.
+:::more **Two screws to turn till the machine runs smoothly.**
+
+**Wrong turns**
+- a = 1.
+- b = −2.
+- b without i: here ibxy: v = bxy ✓.
+
+**Shortcut:** put y = 0: f(x) = x²: so f(z) must be z² ✓: then compare: x² − y² + 2ixy: no derivatives at all: works whenever f is analytic.
+
+**By harmonic test:** u: 2 + 2a = 0: a = −1 ✓.
+
+**A longer one:** (x² + axy + by²) + i(cx² + dxy + y²): y = 0: (1 + ic)z²; compare: a = −2c, b = −1, d = 2, and y²: −c = 1: c = −1, a = 2 ✓: result (1 − i)z²: typical GATE shape.
+
+**Unknown numbers = CR equations** compared power by power.
+
+**Then questions like f′(1 + i):** 2(1 + i) ✓.
 :::remember **x² − y² + 2ixy = z².**
 ```
 
@@ -7935,6 +8184,26 @@ Find $\displaystyle\int_C \bar z\,dz$ along the straight line from $0$ to $1 + i
 :::step $(1 - i)(1 + i) = 2$.
 $\displaystyle\int_0^1 2t\,dt$
 :::answer $\ans{1}$. Because $\bar z$ is not analytic, the answer would change on another path.
+:::more **A walk in wind that changes with the place:** the effort depends on the way.
+
+**Wrong turns**
+- F = z̄²/2.
+- dz = dt.
+- 0.
+
+**Other way, first right then up:** ∫₀¹x dx + ∫₀¹(1 − iy)i dy = ½ + i + ½ = 1 + i ✓: different from 1: proof.
+
+**Difference:** i = 2i · area of the triangle (½) ✓: Green.
+
+**Physics:** ∫z̄ dz = work + i · flux of the field (x, y).
+
+**When does one have to walk?** If z̄, x, y, |z| stand in it ✓.
+
+**Method:** 1 write z(t); 2 dz = z′dt; 3 put in; 4 ordinary integral ✓.
+
+**For circles:** z = re^(iθ), dz = iz dθ.
+
+**|z| along the same line:** √2t(1 + i): (1 + i)/√2 ✓.
 :::remember **z = z(t), dz = z′dt.**
 ```
 
@@ -7946,6 +8215,24 @@ Find $\displaystyle\int_C (x + iy^2)\,dz$ along the straight line from $0$ to $1
 :::step Put $y = x$.
 $\displaystyle\int_0^1 (x + ix^2)(1 + i)\,dx = (1 + i)\left(\tfrac12 + \tfrac{i}{3}\right)$
 :::answer $\ans{\tfrac12 + \tfrac i3 + \tfrac i2 - \tfrac13 = \tfrac16 + \tfrac{5i}{6}}$
+:::more **A path along the diagonal: x and y walk hand in hand.**
+
+**Wrong turns**
+- y² = x: y = x ✓.
+- dz = dx.
+- i² sign: i/3 · i = −⅓ ✓.
+
+**Finish:** 1/6 + 5i/6 ✓.
+
+**First right then up:** ½ + ∫(1 + iy²)i dy = ½ + i − ⅓ = 1/6 + i ✓: differs.
+
+**Along the parabola y = x²:** dz = (1 + 2ix)dx: ∫(x + ix⁴)(1 + 2ix) = ½ + 2i/3 + i/5 − ⅓ = 1/6 + 13i/15 ✓ third value.
+
+**Real part the same in all three:** by chance of ∫x dx and −∫y²dy: both depend only on the ends ✓ nice eye.
+
+**So before calculating:** is the integrand analytic? If yes: only ends.
+
+**Exam says the path clearly:** "along y = x²" is a signal for a non-analytic one ✓.
 :::remember **Put in both z and dz.**
 ```
 
@@ -7956,6 +8243,26 @@ Find $\displaystyle\int_0^{1 + i} z^2\,dz$.
 :::idea Analytic: only the ends count, as with a hill.
 :::step $(1 + i)^2 = 2i$, so $(1 + i)^3 = 2i(1 + i) = -2 + 2i$.
 :::answer $\ans{\dfrac{-2 + 2i}{3}}$, the same on every path from $0$ to $1 + i$.
+:::more **A mountain hike:** gain in height depends only on start and end.
+
+**Wrong turns**
+- (1 + i)³ = 1 + i³.
+- 2z.
+- Walking the path: right but long.
+
+**Polar:** (√2)³∠135° = 2.83∠135° = −2 + 2i ✓.
+
+**Size:** 0.943.
+
+**To the point i:** i³/3 = −i/3 ✓.
+
+**Closed way:** 0.
+
+**With 1/z:** F = ln z: allowed as long as one does not go round 0 ✓: from 1 to i: iπ/2 (short way), −3πi/2 the other way round ✓: the difference is 2πi: that is the seed of residues.
+
+**e^z from 0 to πi:** −1 − 1 = −2 ✓ well liked.
+
+**cos z from 0 to π/2 · i:** sin = i sinh 1.571 = 2.30i.
 :::remember **F(end) − F(start).**
 ```
 
@@ -7998,6 +8305,24 @@ Find $\displaystyle\oint_{|z| = 2} (e^z + z^3)\,dz$.
 :::find by Cauchy''s theorem
 :::idea No bad point anywhere: round trip gives nothing.
 :::answer $\ans{0}$
+:::more **A round trip in a land without holes:** you come home as you left.
+
+**Wrong turns**
+- 2πi times something.
+- e² − e⁻²: end points of a diameter.
+- "It depends on the radius": no ✓.
+
+**Why?** e^z + z⁴/4 is a stem function: end = start ✓.
+
+**Holds for every closed path:** square, ellipse, figure of eight.
+
+**Is the reverse true?** If all closed integrals vanish: analytic (Morera) ✓. But one zero alone proves nothing: ∮dz/z² = 0 though there is a pole ✓: MCQ trap.
+
+**Look for the poles first, always:** if none inside: write 0 and go on: 5 seconds ✓.
+
+**Disguised:** ∮ (z² − 1)/(z − 1) dz: cancels: 0; ∮ sin z/z: removable: 0 ✓.
+
+**Physics:** field without charge or current inside: Ampere''s law with nothing enclosed ✓.
 :::remember **∮ = 0.**
 ```
 
@@ -8008,6 +8333,26 @@ Find $\displaystyle\oint_C \frac{dz}{z - 2}$ counter-clockwise round (a) $|z| = 
 :::idea Is the bad point fenced in or not?
 :::step (a) $2 > 1$: outside. (b) $2 < 3$: inside.
 :::answer $\ans{(a)\ 0 \qquad (b)\ 2\pi i}$
+:::more **A lamp post and a rope:** laid around it, the rope catches; laid beside, it slips off.
+
+**Wrong turns**
+- (a) 2πi "since there is a pole".
+- 1/(2 − 2).
+- Radius in the answer: 6πi ✓: does not matter.
+
+**Why 2πi?** z − 2 = re^(iθ): dz/(z − 2) = i dθ: once round: 2πi ✓: the radius cancels: the most important line of the chapter.
+
+**All other powers:** (z − 2)ⁿ, n ≠ −1: 0 ✓: also (z − 2)^(−2).
+
+**Twice round:** 4πi.
+
+**On the path itself (|z| = 2):** principal value πi ✓ seldom.
+
+**Ellipse with half axes 3 and 1:** 2 inside: 2πi: check: 4/9 < 1 ✓.
+
+**Square with corners ±1 ± i:** outside.
+
+**Ampere:** ∮H dl = I ✓: same law, other clothes.
 :::remember **∮dz/(z − a) = 2πi inside, 0 outside.**
 ```
 
@@ -8017,6 +8362,25 @@ Find $\displaystyle\oint_{|z| = 1} \bar z\,dz$ counter-clockwise.
 :::find $\oint \dfrac{dz}{z}$
 :::idea On the unit circle z̄ is 1/z.
 :::answer $\ans{2\pi i}$. This is not 0, because $\bar z$ is not analytic. The trick $\bar z = 1/z$ works only on the unit circle.
+:::more **A costume that fits only at one place:** on the circle of radius 1, z̄ looks like 1/z.
+
+**Wrong turns**
+- 0 by Cauchy ✓: not analytic.
+- π.
+
+**For radius R:** z̄ = R²/z: 2πiR² ✓ = 2i · area: for every closed curve.
+
+**For a square of side 2 around 0:** 2i · 4 = 8i ✓.
+
+**Directly:** e^(−iθ) · ie^(iθ)dθ = i dθ ✓.
+
+**Others on |z| = 1:** ∮|z| dz = ∮dz = 0; ∮Re z dz = ∮½(z + 1/z) dz = πi ✓; ∮z̄² dz = ∮z⁻² = 0.
+
+**|dz|** instead of dz: length 2π ✓: read.
+
+**Real integrals from it:** cos θ = ½(z + 1/z), dθ = dz/(iz) ✓: how ∫dθ/(2 + cos θ) = 2π/√3 is found.
+
+**Two marks for one thought.**
 :::remember **2πi.** Only there!
 ```
 
@@ -8027,6 +8391,25 @@ Find $\displaystyle\oint_C \frac{dz}{z}$ with $C$ the circle $|z| = 1$ taken **c
 :::idea The other way round only changes the sign.
 :::step Counter-clockwise these are $2\pi i$ and $0$.
 :::answer $\ans{-2\pi i \text{ and } 0}$. Minus zero is still zero.
+:::more **A clock hand instead of the mathematician''s turning.**
+
+**Wrong turns**
+- 2πi: direction overlooked ✓: read "clockwise".
+- 5 · 2πi.
+
+**Which way is positive?** The inside lies at your left hand ✓.
+
+**Ring region between two circles:** outer counter-clockwise, inner clockwise: sum 0 if no pole between ✓: one can shrink paths onto the poles.
+
+**In Nyquist** the path runs clockwise: N = Z − P with its sign ✓: same chapter in control.
+
+**Figure of eight** round two poles: +2πi R₁ − 2πi R₂ ✓ GATE liked it.
+
+**Inverse Laplace:** closing to the left: counter-clockwise: +; to the right: − ✓.
+
+**Notation:** arrows in the picture count more than words.
+
+**Double turn clockwise:** −4πi.
 :::remember **Clockwise → minus.**
 ```
 
@@ -8106,6 +8489,26 @@ Find $\displaystyle\oint_{|z| = 2} \frac{e^z}{z - 1}\,dz$.
 :::find $2\pi i\,f(1)$
 :::idea The value at the fenced-in point is all that counts.
 :::answer $\ans{2\pi i e}$
+:::more **The rim knows the centre:** from values on the circle one learns the value inside.
+
+**Wrong turns**
+- 2πi: f forgotten.
+- 2πi e².
+- e.
+
+**Value:** 17.08i ✓.
+
+**If |z| = ½:** 0 ✓ always first: inside?
+
+**e^z/z:** 2πi; e^(z)/(z + 1): 2πi/e ✓.
+
+**e^(2z)/(2z − 1):** first pull out: ½e^(2z)/(z − ½): πi e ✓: factor of z must be 1: common slip.
+
+**Why is it so?** Near a, f(z) is nearly f(a): comes out: the rest is 2πi ✓.
+
+**Consequence:** the mean over a circle = value in the centre: potentials ✓: (1/2π)∫f(a + re^(iθ))dθ = f(a): numeric solution of Laplace: mean of the neighbours.
+
+**15 seconds** each.
 :::remember **∮f/(z − a)dz = 2πi f(a).**
 ```
 
@@ -8116,6 +8519,28 @@ Find $\displaystyle\oint_{|z| = 3} \frac{z^2 + 1}{z - 2}\,dz$.
 :::idea The same: put a into the top.
 :::step $f(2) = 4 + 1 = 5$.
 :::answer $\ans{10\pi i}$
+:::more **A coat hook:** all hangs on the value at 2.
+
+**Wrong turns**
+- 2πi · 2.
+- z² + 1 = 0: ±i taken as poles: they are zeros ✓.
+- |z| = 1: 0.
+
+**Second way:** divide: z + 2 + 5/(z − 2) ✓: first part gives 0, rest 5 · 2πi.
+
+**Value** 31.4i.
+
+**|z − 2| = 0.01:** the same ✓: size does not matter.
+
+**With (z² + 1)/(z − 2)²:** 2πi · f′(2) = 8πi ✓.
+
+**With 1/(2πi) in front:** 5: many GATE questions ask so ✓: read the factor.
+
+**(z² − 4)/(z − 2):** f(2) = 0: 0: removable.
+
+**Ellipse, triangle:** only "is 2 inside" ✓.
+
+**Rational functions:** the remainder theorem of school is the same: remainder f(2) = 5.
 :::remember **f(2) = 5 → 10πi.**
 ```
 
@@ -8125,6 +8550,26 @@ Find $\displaystyle\oint_{|z| = 1} \frac{\cos z}{z - \pi}\,dz$.
 :::find by Cauchy''s theorem
 :::idea First look: is the point inside at all?
 :::answer $\ans{0}$
+:::more **The fence is too small:** the dog sits outside.
+
+**Wrong turns**
+- 2πi cos π = −2πi ✓: this stands among the options.
+- cos z = 0 at π/2 thought to be a pole.
+- 180° against 1.
+
+**For |z| = 4:** −2πi.
+
+**Numbers to compare:** π = 3.14, π/2 = 1.57, e = 2.72 ✓: circles |z| = 1, 2, 3 are chosen to fool.
+
+**cos z/(z − π/2) with |z| = 2:** f = cos(π/2) = 0: 0 also inside ✓.
+
+**cos z/z:** 2πi.
+
+**tan z round |z| = 2:** poles ±1.57 inside: each −1: −4πi ✓ harder cousin.
+
+**Order of work:** 1 poles, 2 distance from the centre of the circle, 3 only then calculate ✓: saves half of all mistakes in this chapter.
+
+**Centre not at 0:** |π − centre|.
 :::remember **Outside → 0.**
 ```
 
@@ -8136,6 +8581,28 @@ Find $\displaystyle\oint_C \frac{dz}{z^2 + 1}$ where $C$ is $|z - i| = 1$, count
 :::step $f(i) = \dfrac{1}{2i}$.
 $2\pi i \times \dfrac{1}{2i}$
 :::answer $\ans{\pi}$
+:::more **Two trees, a rope around one.**
+
+**Wrong turns**
+- 0: both residues added ✓: valid only for both inside.
+- 2πi · 1/(2i) = π: real: no error ✓.
+- 1/(−2i).
+
+**Round −i:** −π; round both: 0 ✓.
+
+**The real sister:** ∫₋∞^∞ dx/(x² + 1) = π ✓: exactly this residue: upper half plane: check with tan⁻¹.
+
+**1/(z² + 4) round |z − 2i| = 1:** π/2.
+
+**|z − i| = 1 touches 0:** harmless.
+
+**Distances:** |−i − i| = 2 > 1 ✓: always centre to pole.
+
+**With p/q′:** 1/(2z) at i = 1/(2i) ✓ even shorter.
+
+**e^z/(z² + 1):** πe^i = 1.70 + 2.64i.
+
+**GATE''s options:** π, 2πi, 0, −π: each belongs to a slip.
 :::remember **Factor first; distance from the centre.**
 ```
 
@@ -8147,6 +8614,25 @@ Find $\displaystyle\oint_{|z| = 2} \frac{z}{z^2 - 1}\,dz$.
 :::step $\dfrac{z}{(z - 1)(z + 1)} = \dfrac{1/2}{z - 1} + \dfrac{1/2}{z + 1}$.
 Each piece gives $2\pi i \times \tfrac12 = \pi i$.
 :::answer $\ans{2\pi i}$
+:::more **Two guests share the bill equally.**
+
+**Wrong turns**
+- 0: "opposite poles cancel": for 1/(z² − 1) yes, with z on top no ✓.
+- πi: only one.
+
+**p/q′:** z/(2z) = ½ at both ✓: no fractions needed.
+
+**Large circle view:** z/z² = 1/z for large z: 2πi ✓: all poles inside → look only from far away: the coefficient of 1/z: quickest.
+
+**So:** (3z + 5)/(z² − 1): 6πi ✓; (5)/(z² − 1): 0.
+
+**Round only +1 (|z − 1| = 1):** πi.
+
+**cosh link:** z/(z² − 1) ↔ inverse Laplace cosh t = ½(e^t + e^(−t)) ✓ the two halves.
+
+**Three poles:** same.
+
+**Numerator degree ≥ denominator:** divide first, the polynomial part gives 0 ✓.
 :::remember **2πi × sum.**
 ```
 
@@ -8158,6 +8644,33 @@ Find $\displaystyle\oint_{|z| = 2} \frac{e^{2z}}{(z - 1)^3}\,dz$.
 :::step $f''''(z) = 4e^{2z}$, so $f''''(1) = 4e^2$.
 $\dfrac{2\pi i}{2} \times 4e^2$
 :::answer $\ans{4\pi i e^2}$
+:::more **A knot tied three times:** one must pull twice (two derivatives) to open it.
+
+**Wrong turns**
+- f″/3!.
+- Third derivative.
+- 2e², e²: chain rule 2² = 4 ✓.
+
+**By series:** z = 1 + w: e² e^(2w)/w³: w² term: e² · 4/2 = 2e²: · 2πi = 4πi e² ✓ second way, no formula.
+
+**Value** 92.9i.
+
+**Table**
+
+| bottom | answer |
+|---|---|
+| (z − a) | 2πi f |
+| (z − a)² | 2πi f′ |
+| (z − a)³ | πi f″ |
+| (z − a)⁴ | (πi/3) f‴ |
+
+✓ worth a card.
+
+**sin z/z⁴:** (πi/3)(−cos 0) = −πi/3 ✓.
+
+**Polynomials of low degree on top:** z/(z − 1)³: f″ = 0: 0.
+
+**What it says:** an analytic function has all derivatives ✓: no such luxury in real calculus.
 :::remember **2πi f⁽ⁿ⁾(a)/n!, power n + 1.**
 ```
 
@@ -8218,6 +8731,26 @@ Find the residue of $\dfrac{e^z}{z^2}$ at $z = 0$.
 :::step Divide each term by $z^2$.
 $\dfrac{e^z}{z^2} = \dfrac{1}{z^2} + \dfrac{1}{z} + \dfrac12 + \cdots$
 :::answer $\ans{1}$. The point $0$ is a pole of order 2.
+:::more **In a long row of houses only number −1 has a parcel for us.**
+
+**Wrong turns**
+- ½: constant term.
+- 1 from 1/z² ✓: same number here, wrong place: test with e^(2z)/z²: residue 2.
+- 0: "e^z has no poles".
+
+**For e^(2z)/z²:** 2 ✓.
+
+**e^z/z³:** ½; e^z/zⁿ: 1/(n − 1)! ✓.
+
+**e^(1/z):** 1 + 1/z + 1/(2z²) and so on: residue 1: **essential** point ✓: only the series helps.
+
+**sin z/z²:** 1; cos z/z²: 0 ✓ (even functions have residue 0 at 0: a gift).
+
+**z²e^(1/z):** 1/6 ✓ often asked.
+
+**Kinds of points:** no negative powers: removable; finitely many: pole; endlessly many: essential ✓.
+
+**∮|z|=1** then 2πi.
 :::remember **Write out the series and look.**
 ```
 
@@ -8251,6 +8784,26 @@ Find the residues of $f(z) = \dfrac{2z + 1}{z(z - 1)}$.
 :::idea Cover the factor and put in the number.
 :::step At $0$: $\dfrac{2(0) + 1}{0 - 1} = -1$. At $1$: $\dfrac{2(1) + 1}{1} = 3$.
 :::answer $\ans{\text{Res at } 0 = -1, \quad \text{Res at } 1 = 3}$
+:::more **Cover the hole with a finger and read what is left.**
+
+**Wrong turns**
+- At 0: +1: sign of (0 − 1).
+- At 1: 3/(−1).
+- Sum 4.
+
+**Check from far away:** 2z/z² = 2/z: sum must be 2 = −1 + 3 ✓: control for any such pair.
+
+**Partial fractions:** −1/z + 3/(z − 1) ✓: residues **are** the coefficients: the same work as in Laplace.
+
+**Integrals:** |z| = ½: −2πi; |z| = 2: 4πi ✓.
+
+**With (2z − 1) in the bottom:** ½ in front: 1/(2z − 1): residue ½ ✓ trap.
+
+**Cancelling:** (z² − 1)/(z(z − 1)) = (z + 1)/z: no pole at 1.
+
+**Time functions:** −1 + 3e^t ✓.
+
+**Three poles:** same finger three times.
 :::remember **Simple pole: cover-up.**
 ```
 
@@ -8260,6 +8813,26 @@ Find the residue of $\dfrac{1}{z^2 + 4}$ at $z = 2i$.
 :::find $\dfrac{p(2i)}{q''(2i)}$
 :::idea With a bottom that is hard to factor: top over slope of the bottom.
 :::answer $\ans{\dfrac{1}{4i} = -\dfrac{i}{4}}$
+:::more **Slope of the bottom instead of factoring it.**
+
+**Wrong turns**
+- 4i: turned over.
+- +i/4: 1/i = −i ✓.
+- q′(0).
+
+**By factors:** 1/(2i + 2i) ✓.
+
+**Where it shines:** 1/(z⁴ + 1): 1/(4z³) at e^(iπ/4) = −e^(iπ/4)/4 ✓; tan z at π/2: sin/(−sin) = −1; 1/sin z at nπ: (−1)ⁿ ✓; 1/(e^z − 1) at 0: 1 ✓.
+
+**Only for simple poles** ✓: q′ ≠ 0: q = z²: fails.
+
+**Real integral:** ∫dx/(x² + 4) = 2πi · 1/(4i) = π/2 ✓.
+
+**At −2i:** +i/4: conjugate: sum 0.
+
+**Same as Heaviside''s formula** in Laplace: Σ p/q′ e^(at) ✓: ½ sin 2t.
+
+**Quick for** z/(z² + 4): ½ each.
 :::remember **p(a)/q′(a).**
 ```
 
@@ -8271,6 +8844,24 @@ Find the residue of $\dfrac{1}{z^2(z - 3)}$ at $z = 0$.
 :::step $z^2 f(z) = \dfrac{1}{z - 3}$, and $\dfrac{d}{dz}\dfrac{1}{z - 3} = -\dfrac{1}{(z - 3)^2}$.
 At $z = 0$: $-\dfrac19$
 :::answer $\ans{-\tfrac19}$
+:::more **A door with two locks: open one, then turn once.**
+
+**Wrong turns**
+- −⅓: value instead of derivative ✓.
+- +1/9: sign: d/dz (z − 3)^(−1) = −(z − 3)^(−2).
+- Two derivatives.
+
+**By series:** 1/(z − 3) = −⅓(1 + z/3 + z²/9 and so on): ÷ z²: 1/z has −1/9 ✓.
+
+**By the sum rule:** residue at 3: 1/9; bottom degree 3: sum 0: so −1/9 ✓: the quickest: calculate the easy one, get the hard one free.
+
+**Order m:** m − 1 derivatives, ÷ (m − 1)! ✓.
+
+**Partial fractions:** −1/(3z²) − 1/(9z) + 1/(9(z − 3)) ✓.
+
+**|z| = 1:** −2πi/9; |z| = 4: 0.
+
+**In time:** −t/3 − 1/9 + e^(3t)/9.
 :::remember **d/dz[(z − a)²f] at a.**
 ```
 
@@ -8281,6 +8872,26 @@ Find $\displaystyle\oint_{|z| = 2} \frac{z + 2}{z(z - 1)}\,dz$.
 :::idea Add the residues that are inside.
 :::step At $0$: $\dfrac{2}{-1} = -2$. At $1$: $\dfrac{3}{1} = 3$. Sum $= 1$.
 :::answer $\ans{2\pi i}$
+:::more **A census: only the people inside the fence are counted.**
+
+**Wrong turns**
+- 2πi · 3.
+- −2 + 3 = 1 → "1": 2πi forgotten ✓.
+- Zero at −2 as a pole.
+
+**From far away:** z/z² = 1/z: 1 ✓: whole answer in one look.
+
+**Other fences:** |z| = ½: −4πi; |z − 1| = ½: 6πi ✓.
+
+**General principle of argument:** ∮f′/f = 2πi(Z − P) ✓: for this f: Z = 1 (−2 is on |z| = 2: not allowed); |z| = 3: 1 − 2 = −1.
+
+**With factor 1/(2πi):** 1.
+
+**Poles on the path:** not allowed.
+
+**Three steps for each problem:** list, in or out, residues ✓: write them under one another: no mistakes.
+
+**2 marks, one minute.**
 :::remember **∮ = 2πi Σ residues.**
 ```
 
@@ -8291,6 +8902,24 @@ Find $\displaystyle\oint_{|z| = 2} \frac{dz}{(z - 1)(z - 4)}$.
 :::idea Only count what lies within the circle.
 :::step $\dfrac{1}{1 - 4} = -\dfrac13$.
 :::answer $\ans{-\dfrac{2\pi i}{3}}$
+:::more **Two houses, one fence:** the far one does not concern us.
+
+**Wrong turns**
+- 0: both: true for |z| = 5 ✓ (degree 2 against 0).
+- +2πi/3: 1 − 4 = −3.
+- ⅓ of both.
+
+**As Cauchy formula:** f = 1/(z − 4), a = 1 ✓ the same.
+
+**|z − 4| = 1:** +2πi/3.
+
+**|z| = 2 twice round:** −4πi/3.
+
+**Laurent series question from the same function:** in the ring 1 < |z| < 4: ⅓[1/(z − 4) − 1/(z − 1)]: first in powers of z, second in powers of 1/z ✓: coefficient of 1/z: −⅓: again the residue: beautiful agreement.
+
+**Three regions, three series** ✓ like ROC in the z-transform: poles 1 and 4.
+
+**z-transform view:** inverse at n = 1.
 :::remember **Poles outside do not count.**
 ```
 
@@ -8308,6 +8937,26 @@ Find $\displaystyle\oint_{|z| = 5} \frac{z}{(z - 1)^2(z + 2)}\,dz$.
 :::step $3 \ge 1 + 2$, so the residues add to 0.
 Check: Res at $-2$ $= \dfrac{-2}{9}$; Res at $1$ $= \dfrac{d}{dz}\dfrac{z}{z + 2}\Big|_{z=1} = \dfrac{2}{(z + 2)^2}\Big|_{z=1} = \dfrac29$.
 :::answer $\ans{0}$
+:::more **Everybody is at home, and the accounts add to zero.**
+
+**Wrong turns**
+- Calculating both and making a slip in the derivative ✓.
+- Rule used though a pole is outside.
+- Degree difference 1: then not zero.
+
+**Check:** −2/9 + 2/9 = 0 ✓.
+
+**The rule complete:** all poles inside: degree bottom − top ≥ 2: 0; = 1: 2πi · ratio of the leading coefficients ✓.
+
+**Why?** Blow up the circle: length 2πR, function ~ 1/R²: goes to 0 ✓.
+
+**With z² on top:** 2πi: check: at −2: 4/9; at 1: d/dz z²/(z + 2) = (z² + 4z)/(z + 2)² = 5/9 ✓ sum 1.
+
+**|z| = 1.5:** only the double one: 4πi/9 ✓.
+
+**Use in reverse:** a hard residue = −(sum of the easy ones).
+
+**Look for "|z| = 5", "|z| = 10":** big circles invite this rule ✓.
 :::remember **Degree at least 2 more below → sum 0.**
 ```
 

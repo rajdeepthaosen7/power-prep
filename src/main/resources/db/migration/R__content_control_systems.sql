@@ -14625,6 +14625,28 @@ $K_v = 20$, ramp error $= 1/20 = 0.05$ (good)
 $\zeta = 0.16$, overshoot about 60% (very poor)
 :::answer
 **No single $K$ meets both wishes.** Sense check: on the root locus of this plant the branches run straight up and down the line $\sigma = -1$, so raising $K$ only makes the poles more oscillatory.
+:::more **A single tap for hot and strong:** turn it up, and it gets both.
+
+**Wrong turns**
+- "K = 20 as a compromise": ζ = 0.22, error 0.1: neither.
+- K_v = K: the 2 forgotten.
+- Overshoot read as better with large K.
+
+**Where does ζ = 1/√K come from?** s² + 2s + K: ω_n = √K, 2ζω_n = 2 ✓.
+
+**What stays the same for all K > 1?** Real part −1: settling time 4 s ✓: gain changes only the swinging, not the calming.
+
+**Table**
+
+| K | ζ | overshoot | ramp error |
+|---|---|---|---|
+| 4 | 0.5 | 16% | 0.5 |
+| 10 | 0.32 | 35% | 0.2 |
+| 40 | 0.16 | 60% | 0.05 |
+
+✓.
+
+**Two ways out:** change the poles (lead) or change only the low-frequency gain (lag): the next examples do both for this same antenna. Remember this table: it is the reason for the whole chapter.
 :::remember **So a compensator is needed.**
 ```
 
@@ -14681,6 +14703,29 @@ zero at $-2$, pole at $-1$
 pole nearer the origin: **lag**
 :::answer
 $\ans{C_1 \text{ lead};\ C_2 \text{ and } C_3 \text{ lag}}$. Sense check for $C_3$: in time-constant form the bigger time constant (1 s) is in the denominator, so it is a lag ✓.
+:::more **Who stands nearer to the door (the origin) gives the name.**
+
+**Wrong turns**
+- C₂ called lead because 10 is larger.
+- C₃: 0.5 and 1 read as corner frequencies: they are times: corners 2 and 1 ✓: the trap.
+- Factor 10 in front matters: no: only size.
+
+**Three quick signs of a lead**
+- zero nearer to the origin
+- larger time constant on top
+- gain grows with frequency ✓
+
+**C₁ = 1/C₂:** each the mirror of the other.
+
+**Maximum angles:** C₁: a = 10: 54.9°; C₃: a = 2: −19.5° ✓.
+
+**As filters:** lead = high-pass kind (sees changes), lag = low-pass kind (sees the long term) ✓.
+
+**As controllers:** lead ≈ PD, lag ≈ PI ✓ MCQ.
+
+**(s + 2)/(s + 2):** neither. **(s − 1)/(s + 1):** all-pass, not a compensator.
+
+**Time per option:** 5 seconds.
 :::remember **Zero nearer: lead. Pole nearer: lag.**
 ```
 
@@ -14757,6 +14802,24 @@ $0.667$, so $\phi_m = 41.8^\circ$
 $\omega_m = 22.4$ rad/s
 :::answer
 $\ans{\tfrac15(1 + 0.1s)/(1 + 0.02s),\ 41.8^\circ \text{ at } 22.4 \text{ rad/s}}$. Sense check: 22.4 lies between the corners 10 and 50 ✓; an amplifier of gain 5 is needed to make up the $1/5$ loss.
+:::more **A narrow gate with a side door for people in a hurry:** quick signals slip through the capacitor.
+
+**Wrong turns**
+- a = 100/25 = 4.
+- T = 0.1.
+- dc gain 1: it is ⅕ ✓: divider.
+
+**Ends:** dc: 25/125 = 0.2; high frequency: C short: 1 ✓: so a = 5 is also "high gain/low gain".
+
+**The loss of 14 dB** must be made up by an amplifier with gain 5 ✓ typical statement.
+
+**The angle at 22.4:** tan⁻¹2.24 − tan⁻¹0.447 = 65.9 − 24.1 = 41.8 ✓.
+
+**Passive lag:** R₁ in series, R₂ + C to ground: (1 + R₂Cs)/(1 + (R₁ + R₂)Cs) ✓ dc gain 1.
+
+**How large may a be?** More than 15: angle hardly grows (61° at 15), but noise is amplified ✓; for more than 60°: two in a row.
+
+**The same circuit** in an oscilloscope probe: with C₂ too: R₁C₁ = R₂C₂: flat ✓.
 :::remember **a = (R₁ + R₂)/R₂, ω_m = √(corner · corner).**
 ```
 
@@ -14864,6 +14927,32 @@ $2$
 $5$ rad/s
 :::answer
 $\ans{36.9^\circ \text{ at } 5 \text{ rad/s}}$. Sense check: the corners are 2.5 and 10 rad/s, and $\sqrt{2.5\times10} = 5$ ✓. The gain added there is $10\log4 = 6$ dB.
+:::more **A shoulder lift works best in the middle of the climb.**
+
+**Wrong turns**
+- (0.4 − 0.1)/(0.4 + 0.1) = 0.6 ✓ the same: no trap here, but with a swapped you get a minus: lag.
+- ω_m = 6.25: arithmetic mean: it is the geometric ✓.
+- tan φ = 0.6.
+
+**Direct:** φ = tan⁻¹2 − tan⁻¹0.5 = 63.4 − 26.6 = 36.9 ✓.
+
+**tan form:** tan φ_m = (a − 1)/(2√a) = 3/4 ✓.
+
+**Table to know**
+
+| a | φ_m | dB at ω_m |
+|---|---|---|
+| 3 | 30° | 4.8 |
+| 4 | 36.9° | 6 |
+| 5.8 | 45° | 7.7 |
+| 10 | 54.9° | 10 |
+| 14 | 60° | 11.4 |
+
+✓.
+
+**Backward:** φ_m = 30° wanted: a = (1 + 0.5)/(1 − 0.5) = 3 ✓.
+
+**Polar plot** of the lead: a half circle: the tangent from the origin gives sin φ_m ✓ a neat proof: radius (a − 1)/2, centre (a + 1)/2.
 :::remember **sin φ_m = (a − 1)/(a + 1).**
 ```
 
@@ -14930,6 +15019,24 @@ $aT = 0.226$ s
 $-130.4^\circ$, so $\text{PM} \approx 49.6^\circ$
 :::answer
 $\ans{G_c(s) = \dfrac{1 + 0.226s}{1 + 0.0566s}}$ (zero at $-4.42$, pole at $-17.7$) with $K = 40$. PM rises from 18° to about 50° ✓, and the crossover rises from 6.2 to 8.8 rad/s (faster). Notice the plant itself lost 5° of margin (18° down to 12.8°) when the crossover moved: that is what the safety margin was for.
+:::more **A tailor adds seam allowance,** because the cloth shrinks in washing.
+
+**Wrong turns**
+- Old crossover kept as ω_m: then the real one has moved to where less lead is ✓.
+- 27° without reserve: ends at 40°.
+- K changed by the compensator: dc gain 1: no.
+
+**Overshoot:** from about 60% to 20%; speed: crossover 6.2 → 8.8.
+
+**Order of work in five words:** error, crossover, missing, place, check ✓.
+
+**What does it cost?** High-frequency gain × 4: noise and motor effort: the motor gets a kick four times as strong at a step.
+
+**When does lead fail?** If the plant''s phase falls steeply near the crossover (delay, resonance): the crossover runs away faster than the lead helps ✓: then lag.
+
+**On the root locus:** the lead pulls the branches to the left: from −1 to about −3.6 ✓.
+
+**In GATE** only parts of it are asked: K from K_v, a from φ, ω_m, or "which compensator gives this".
 :::remember **Take a few degrees more, as the crossover moves up.**
 ```
 
@@ -14982,6 +15089,24 @@ $117.5^\circ - 119.8^\circ = -2.3^\circ$
 $2\times10 = 20$
 :::answer
 Only $-2.3^\circ$: the poles barely move ($\zeta$ stays near 0.49), yet $\ans{K_v = 20}$ ✓. The price is a third closed-loop pole near the dipole (at about $-0.1$), which gives a small, slow creep at the end of the step response.
+:::more **Two hands on the same spot of the wheel:** one turns left, one right: nothing moves; but on the weighing scale both count.
+
+**Wrong turns**
+- K_v = 2 + 10.
+- Ratio upside down: 0.2.
+- −2.3° called useless: it is wished ✓.
+
+**Why so near to the origin?** Seen from s₁ (2 away) the pair looks like one point ✓: 0.09 apart.
+
+**Slow creep:** closed-loop pole at about −0.1: time constant 10 s; its share is small: a few percent ✓: the price.
+
+**With −1 and −0.1 instead:** same ratio, but angle −27°: damages the poles ✓.
+
+**Compare in the Bode plot:** lag corner a decade below the crossover: −5.7° at most: the same rule in other words.
+
+**PI is the extreme case:** pole at 0: ratio endless: error zero ✓.
+
+**Exam number:** "by what factor does the lag improve the ramp error?" z/p = 10.
 :::remember **K_v × z/p, the poles stay.**
 ```
 
@@ -15014,6 +15139,31 @@ $1/T \approx 0.17$ rad/s, $T \approx 6$ s
 $54$ s (pole corner $1/54 = 0.0185$ rad/s)
 :::answer
 $\ans{G_c(s) = \dfrac{1 + 6s}{1 + 54s}}$. PM comes out about 45° ✓, $K_v$ stays 20. Compare with the lead design: the lead **raised** the crossover to 8.8 rad/s; the lag **lowered** it to 1.7 rad/s. Same specs met, but the lag system is about five times slower.
+:::more **Turn the volume down for the high notes only:** the deep notes (error) stay loud.
+
+**Wrong turns**
+- Using the lag''s phase to help: it only hurts; one uses its **weakening** ✓: the main misunderstanding.
+- Zero at the crossover itself.
+- b = 19.2.
+
+**Check:** crossover 1.70; PM = 90 − 40.4 − 5.0 = 44.6° ✓.
+
+**Side by side**
+
+| | lead | lag |
+|---|---|---|
+| crossover | 8.8 | 1.7 |
+| speed | quick | slow |
+| noise | more | less |
+| parts | amplifier needed | large C |
+
+✓ MCQ table.
+
+**T = 6 s with RC:** 1 MΩ and 6 µF: big: today a digital program does it.
+
+**Both together** (lag-lead): next example: quick and exact.
+
+**Choice rule:** need speed or phase: lead; need only accuracy: lag.
 :::remember **Calmer, but slower.** Zero a decade below.
 ```
 
@@ -15049,6 +15199,26 @@ lead section; largest lead near $\sqrt{2\times20} = 6.3$ rad/s
 $5/5 = 1$
 :::answer
 $\ans{\text{lag between 0.01 and 0.1, lead between 2 and 20}}$. Sense check: gain 1 at both ends, as for a lag-lead with $a = b = 10$ ✓.
+:::more **A long and a short lever in one tool.**
+
+**Wrong turns**
+- 10 and 0.5 taken as corner frequencies.
+- Sum of leads.
+- Final gain 100.
+
+**Largest angles:** both parts have ratio 10: ±54.9° ✓; between them (0.45 rad/s) about zero.
+
+**Size plot:** falls 20 dB from 0.01 to 0.1, flat at −20 dB, rises from 2 to 20 back to 0 ✓: a bath tub: so mid frequencies are weakened: crossover lies there.
+
+**This tub is a PID** in disguise: lag = I, lead = D ✓; ideal PID: pole at 0 and no upper pole.
+
+**Passive circuit:** possible with only two R and two C, if both ratios are equal (10 and 10) ✓.
+
+**Crossover should be** near 6.3 to use the lead.
+
+**Phase starts and ends at 0** since equal number of poles and zeros ✓.
+
+**Quick check of a drawing:** first pole then zero: down; first zero then pole: up.
 :::remember **Pole first: lag part. Zero first: lead part.**
 ```
 
@@ -15653,6 +15823,24 @@ $1 - 0.2 = 0.8$
 $1/10 = 0.1$
 :::answer
 $\ans{0.2 \text{ and } 0.1}$. Sense check: with $K_p = 4$ the effort is $4\times0.2 = 0.8$, and the plant turns 0.8 of effort into $0.8\times G(0) = 0.8$ of speed ✓. More gain halves the error but cannot remove it.
+:::more **A child who only pulls as long as something is wrong:** with no error there is no pull, and the car would slow down.
+
+**Wrong turns**
+- 1/4.
+- "With more gain it will become zero."
+- 0.8 as the error.
+
+**Remedies:** I part; or feedforward: give the known effort 1 at once ✓; or a larger reference (1.25): only fits one plant.
+
+**Uphill:** load disturbance d: error d/(1 + K_p) more ✓.
+
+**Speed gain:** pole at −(1 + K_p) = −5: time constant 0.2 s instead of 1 ✓: P makes quick.
+
+**Why not K_p = 1000?** The motor can''t give it: it runs at its limit; and hidden delays make it swing ✓.
+
+**In life:** a tank valve with float: level stands a bit lower when much water is taken: "droop" ✓; droop of generators: 4%: used on purpose for sharing: power systems.
+
+**Type 0** loops all behave so.
 :::remember **1/(1 + K_pG(0)).**
 ```
 
@@ -15696,6 +15884,24 @@ $K_i$
 $36 - K_i > 0$ and $K_i > 0$
 :::answer
 $\ans{0 < K_i < 36}$. With $K_i = 8$ the loop is stable but overshoots 29% (P alone: 22%). Too much memory makes the loop "overdo" its corrections.
+:::more **A grudge that grows with time:** useful in small doses.
+
+**Wrong turns**
+- 6: 3 · 2: K_p forgotten.
+- 36 included.
+- K_i < 12.
+
+**At K_i = 36:** swing with ω = √12 = 3.46 ✓.
+
+**General rule:** K_i < 3(2 + K_p): more P allows more I ✓: they belong together.
+
+**Without P (pure I):** K_i < 6 ✓.
+
+**In time constants:** T_i = K_p/K_i = 10/8 = 1.25 s: good start: T_i = largest time constant of the plant (1 s): cancels the pole ✓: K_i = 10: then the loop is 10/(s(s + 2)): ζ = 0.32.
+
+**Closed poles at K_i = 8:** −0.78 and −1.11 ± j3.0 ✓: the slow one makes the last creeping.
+
+**Wind-up:** motor at its limit, the integral goes on growing: big overshoot: anti-windup: stop adding ✓ practice knowledge that is asked.
 :::remember **Routh: 3 × 12 > K_i.**
 ```
 
@@ -15715,6 +15921,26 @@ $y = -u$
 $u(\infty) = -1$
 :::answer
 $\ans{\text{plant output } 1,\ \text{controller output } -1}$. Sense check: the error is zero, so the P part is zero; the whole $-1$ is held by the integrator''s memory, exactly as in the car picture.
+:::more **A broom balanced on a hand:** when it stands, the hand is still, yet it holds a place.
+
+**Wrong turns**
+- u = +1.
+- u = 0: "no error, no effort": the integrator remembers ✓.
+- "Unstable plant: no final value."
+
+**Check in the plant:** ẏ = y + u = 1 − 1 = 0 ✓: rest.
+
+**The integrator''s content:** −1.
+
+**Only P = 3:** closed pole −2: stable, but y = 3/(3 − 1) = 1.5 ✓: error −0.5: strange but true: G(0) is negative.
+
+**Smallest K_p:** s² + (K_p − 1)s + K_i: K_p > 1, K_i > 0 ✓.
+
+**Step answer has a zero** at −⅓: overshoot although ζ = 1 ✓: (3s + 1)/(s + 1)²: top 1.45 at t = 1.5.
+
+**Examples:** magnetic levitation, a rocket on its jet, a reactor with heat.
+
+**General rule:** u(∞) = r/G(0) for every loop with I ✓.
 :::remember **u = y/G(0).**
 ```
 
@@ -15732,6 +15958,32 @@ $4\ \text{s}^{-1}$
 $1/4 = 0.25$
 :::answer
 $\ans{0.25}$. Sense check: without the integrator ($K_i = 0$) the type would be 0 and the ramp error would grow without limit; PI makes it finite.
+:::more **A dog on a moving leash:** steady distance.
+
+**Wrong turns**
+- 1/8: G(0) forgotten.
+- 0: that is for a step ✓.
+- K_p used.
+
+**K_p does not matter at all** ✓: MCQ: "which gain must be changed to halve the ramp error?" Only K_i.
+
+**Is it stable?** With K_p = 0: K_i < 6: 8 would be unstable! So K_p > ⅔ is needed ✓ (8 < 3(2 + K_p)): always check before using the formula.
+
+**Table for PI on a type 0 plant**
+
+| input | error |
+|---|---|
+| step | 0 |
+| ramp | 1/(K_i G(0)) |
+| parabola | ∞ |
+
+✓.
+
+**With a plant that has its own integrator:** type 2: ramp error 0.
+
+**Disturbance step at the plant input:** 0 as well: the reason why industry loves PI ✓: 90% of all loops.
+
+**Unit:** 0.25 s behind.
 :::remember **K_v = K_i·G(0).**
 ```
 
@@ -15781,6 +16033,22 @@ $8$ s
 $2.7$ s
 :::answer
 $\ans{\zeta: 0.25 \to 0.75}$ with $\omega_n$ unchanged; settling time falls from about 8 s to 2.7 s. Sense check with the formula: $0.25 + 0.5\times\sqrt4/2 = 0.25 + 0.5 = 0.75$ ✓. (The PD zero at $-2$ adds a little extra overshoot, 8% instead of the 3% a plain $\zeta = 0.75$ would give.)
+:::more **A good driver brakes before the crossing,** not on it: D looks at the speed of approach.
+
+**Wrong turns**
+- ω_n changed.
+- ζ = 0.25 + 0.5 = 0.75: right by chance: general: ζ + K_dω_n/2: 0.25 + 0.5 ✓ true rule!
+- Zero forgotten.
+
+**Overshoot by the formula:** 44% → 3%; with the zero at −2 in the forward path a bit more: about 8% ✓: if D acts only on the output (rate feedback), the 3% are true.
+
+**Ramp error unchanged:** 1/4 ✓: K_v = 4 both times.
+
+**Price:** noise: D of a 1 mV ripple with 1 kHz is 6.3 V/s: so a filter pole follows ✓: 1 + 0.5s/(1 + 0.05s).
+
+**Rate feedback** (tacho): the same denominator, no zero, but K_v falls to 4/3 ✓: classical comparison question.
+
+**Speed-up:** 8 → 2.7 s.
 :::remember **D raises ζ, not ω_n.**
 ```
 
@@ -15804,6 +16072,24 @@ $\dfrac{4s}{s^2 + 7s + 2}$ (stable)
 $0/2 = 0$
 :::answer
 $\ans{0}$: the output rises to about 0.5 and dies away completely. A controller that only watches the slope forgets the target itself.
+:::more **A guard who only wakes when something moves:** once all is quiet he sleeps, even if the thief is inside.
+
+**Wrong turns**
+- 4/(4 + 2).
+- 1.
+- 0.5: the peak.
+
+**Where does it peak?** Poles −0.30 and −6.70: output 4(e^(−0.3t) − e^(−6.7t))/6.4: about 0.52 at 0.5 s ✓; then creeps to zero with 3.4 s.
+
+**The zero at the origin** cuts dc: K_p = 0 for the error ✓.
+
+**P + D:** 4s + 8: final 8/(8 + 2) = 0.8 ✓.
+
+**Where is D alone right?** Damping only: car shock absorbers, power system stabilisers: "wash-out" filter: acts only during swings, silent at rest ✓: beautiful use of just this weakness.
+
+**One-liner table:** P: present, I: past, D: future ✓.
+
+**D cannot start from standstill:** constant error gives nothing.
 :::remember **Never D alone.**
 ```
 
@@ -15895,6 +16181,26 @@ $12$ min, so $60/12 = 5$ cycles per hour
 $2 + 4 = 6$ min, so 10 cycles per hour
 :::answer
 $\ans{\text{4 min on, 8 min off, 5 cycles/h; halving the band doubles it to 10 cycles/h}}$. Sense check: halving the band halves both times, so the switching rate doubles ✓.
+:::more **Between two marks on the wall** the temperature wanders like a ball between two rackets.
+
+**Wrong turns**
+- Swing 1 °C.
+- 2 · 0.5 = 1 min.
+- Cooling during heating subtracted once more: "warms 0.5" is already net ✓.
+
+**Duty:** 4/12 = 33% ✓: the same for the narrow band: average power decided by the weather, not by the band.
+
+**Mean temperature** 22.
+
+**With a dead time of 1 min** (radiator still hot): goes to 23.5 and 20.75 ✓: real swing larger than the band.
+
+**What wears out?** The relay: 10 starts per hour: compressors allow 6 to 10 ✓: so the band is a compromise.
+
+**Colder outside:** warms 0.25, cools 0.5: 8 on, 4 off ✓.
+
+**Hysteresis** = Schmitt trigger ✓: without it: chatter.
+
+**Next step:** PWM of the heater with P or PI: steady.
 :::remember **Time = swing/rate. Half the band, twice as often.**
 ```
 
@@ -16437,6 +16743,24 @@ $A = \begin{bmatrix}0 & 2\\ -1 & -3\end{bmatrix}$, $B = \begin{bmatrix}0\\1\end{
 $C = [1\ \ 0]$, $D = 0$
 :::answer
 $\ans{\dot x = \begin{bmatrix}0 & 2\\ -1 & -3\end{bmatrix}x + \begin{bmatrix}0\\1\end{bmatrix}u,\ \ y = [1\ \ 0]\,x}$. Sense check of units: $2x_2$ is ampere ÷ farad = volt per second, the right unit for $\dot v_C$ ✓.
+:::more **Two bank accounts** tell everything about tomorrow: the charge and the current. The rest can be calculated.
+
+**Wrong turns**
+- 0.5 in place of 2: C dv/dt = i ✓.
+- Sign of −x₁: Kirchhoff: u = Ri + L di/dt + v.
+- Resistor voltage as a state: it stores nothing.
+
+**Number of states** = number of independent L and C ✓: a loop of only capacitors or a node with only coils takes one away: MCQ.
+
+**Characteristic equation:** s² + 3s + 2 ✓: = s² + (R/L)s + 1/LC.
+
+**Other output, the coil''s voltage:** y = −x₁ − 3x₂ + u: C = [−1 −3], D = 1 ✓: D appears when the input reaches the output at once.
+
+**Parallel RLC:** same states, other coefficients.
+
+**Method for each circuit:** for each C write a node equation, for each L a loop equation; throw out all other unknowns ✓.
+
+**Rest:** ẋ = 0: x₂ = 0, x₁ = u.
 :::remember **One equation for each slope.**
 ```
 
@@ -16474,6 +16798,24 @@ $A = \begin{bmatrix}0 & 1\\ -2 & -3\end{bmatrix}$, $B = \begin{bmatrix}0\\1\end{
 $s^2 + 3s + 2 = (s + 1)(s + 2)$
 :::answer
 **Phase-variable (companion) form;** eigenvalues $\ans{-1,\ -2}$, the same as the roots of $s^2 + 3s + 2$ ✓.
+:::more **Place and speed:** whoever knows both, knows the rest of the journey.
+
+**Wrong turns**
+- Last row +2, +3.
+- −3, −2: order turned: first the coefficient of y ✓.
+- B = [1; 0].
+
+**Direct reading:** G = 1/(s² + 3s + 2): denominator from behind, with minus ✓: no thinking needed.
+
+**With numerator:** (s + 5)/(s² + 3s + 2): C = [5 1] ✓ same A and B: numerator also from behind.
+
+**Not the only model:** diagonal: A = diag(−1, −2), B = [1; 1], C = [1 −1] ✓: partial fractions.
+
+**Observable form:** A turned over the diagonal, B and C exchanged ✓: three standard forms, asked as "which of these models has the transfer function".
+
+**Always controllable** in this form ✓ (name: controllable canonical).
+
+**Meaning in the block diagram:** two integrators in a row; feedback from both.
 :::remember **First row 0 1, last row the coefficients with minus, turned round.**
 ```
 
@@ -16505,6 +16847,26 @@ $0$, so $(s + 1)$ is a factor
 $(s + 1)(s^2 + 5s + 6) = (s + 1)(s + 2)(s + 3)$
 :::answer
 Eigenvalues $\ans{-1,\ -2,\ -3}$. Sense check: their sum $-6$ equals the trace $0 + 0 - 6$ ✓ (the reason comes below).
+:::more **A staircase of ones and a ground floor with all secrets.**
+
+**Wrong turns**
+- Signs +.
+- −6, −11, −6 read from the wrong side: here symmetrical by luck at the ends: −6, −11, −6 ✓.
+- 6 of the input put into C as well: once only.
+
+**Quick checks:** trace −6 = sum of roots; determinant = −6 = product (−1)(−2)(−3) ✓.
+
+**Final value for a unit step:** 6/6 = 1.
+
+**Diagonal form:** the change of coordinates uses the **Vandermonde matrix**: columns [1, λ, λ²] ✓: eigenvectors of every companion matrix.
+
+**Root search:** with positive coefficients only negative roots; try factors of 6.
+
+**Stable without roots:** Routh: 6 · 11 > 6 ✓.
+
+**With right side 6u + 2u̇:** C = [6 2 0], B = [0 0 1] ✓.
+
+**Number of integrators** = order = 3.
 :::remember **Sum of eigenvalues = trace.**
 ```
 
@@ -16546,6 +16908,24 @@ $(sI - A)^{-1}B = \dfrac{1}{s^2 + 3s + 2}\begin{bmatrix}2\\ s\end{bmatrix}$
 $G(s) = \dfrac{2}{s^2 + 3s + 2}$
 :::answer
 $\ans{G(s) = \dfrac{2}{(s + 1)(s + 2)}}$. Sense check with circuit theory: $\dfrac{1/LC}{s^2 + (R/L)s + 1/LC} = \dfrac{2}{s^2 + 3s + 2}$ ✓.
+:::more **A detour with matrices** to a result that the voltage divider gives in one line.
+
+**Wrong turns**
+- Off-diagonals swapped: they keep their place, only the sign turns ✓.
+- (C B)/det.
+- The 2 on top lost.
+
+**Finish:** 2/(s² + 3s + 2) ✓. Divider: (2/s)/(s + 3 + 2/s) ✓ the same.
+
+**dc gain:** −CA⁻¹B = 1 ✓: quick formula without s: often asked.
+
+**For the current as output (C = [0 1]):** s/(s² + 3s + 2): zero at 0: no dc current ✓.
+
+**Only one entry is needed:** with B = [0; 1], C = [1 0]: entry (1, 2) of the inverse: −(minor)/det ✓: saves half the work.
+
+**Poles of G ⊆ eigenvalues of A** ✓: equal if nothing cancels.
+
+**First coefficients at high frequency:** CB = 0, CAB = 2: 2/s² ✓: relative degree 2.
 :::remember **G = C(sI − A)⁻¹B + D. 2×2: swap the diagonal, turn the other signs.**
 ```
 
@@ -16594,6 +16974,27 @@ $\begin{bmatrix}0 & 1\\ -2 & -3\end{bmatrix}$
 $\begin{bmatrix}0\\2\end{bmatrix}$
 :::answer
 $\ans{\bar A = \begin{bmatrix}0 & 1\\ -2 & -3\end{bmatrix}}$: the phase-variable form of $\ddot y + 3\dot y + 2y = 2u$. A different matrix, but the same eigenvalues −1 and −2 ✓.
+:::more **The same room measured in metres or feet:** numbers change, the room does not.
+
+**Wrong turns**
+- P⁻¹AP: only for x = Pz; here z = Px ✓: read the definition.
+- B unchanged.
+- "Eigenvalues change": never ✓.
+
+**What stays:** eigenvalues, trace −3, determinant 2, transfer function, controllability, observability ✓.
+**What changes:** eigenvectors, A, B, C, Q_c.
+
+**C̄ = CP⁻¹** = [1 0] ✓: G = 2/(s² + 3s + 2).
+
+**It is the phase-variable form** of ÿ + 3ẏ + 2y = 2u ✓.
+
+**Test by eye if two models can be the same:** compare trace and determinant first ✓: 5 seconds.
+
+**Endlessly many models** for one G; but one G for each model ✓ MCQ.
+
+**Best P:** eigenvectors: diagonal: decoupled.
+
+**Physical states** can be measured, others are only easy to calculate with.
 :::remember **Eigenvalues and G stay.**
 ```
 
@@ -16630,6 +17031,33 @@ $-2$ and $-3$
 $-3$ and $-2$
 :::answer
 (a) $\ans{-2,\ -3}$; (b) $\ans{-3,\ -2}$ (the 7 above the diagonal does not matter).
+:::more **Two numbers are known by their sum and product.**
+
+**Wrong turns**
+- (a) +2, +3: s² − (trace)s + det = s² + 5s + 6 ✓.
+- (b) 7 included.
+- det = −6.
+
+**For any 2×2:** λ = t/2 ± √(t²/4 − d) ✓.
+
+**Stability at a glance:** t < 0 and d > 0 ✓ the whole test for 2×2.
+
+**Kinds of rest points**
+
+| | |
+|---|---|
+| d < 0 | saddle |
+| t² > 4d | node |
+| t² < 4d | spiral |
+| t = 0, d > 0 | centre: swings |
+
+✓.
+
+**Block-triangular** matrices: eigenvalues of the blocks: 4×4 problems shrink ✓: GATE''s trick.
+
+**det A = 0:** one eigenvalue 0: an integrator.
+
+**Link to maths:** same chapter, other name: characteristic polynomial.
 :::remember **Trace = sum, determinant = product. Triangular: read the diagonal.**
 ```
 
@@ -16683,6 +17111,26 @@ $\begin{bmatrix}-1\\0\end{bmatrix}$
 $0$ → rank 1
 :::answer
 **Not controllable**: $B$ and $AB$ both lie along $x_1$; the input never reaches $x_2$ (diagonal form, second row of $B$ is zero ✓).
+:::more **A tap over the first of two separate tubs:** the second never gets water.
+
+**Wrong turns**
+- "Stable, so controllable": different things ✓.
+- AB = [−1; −2].
+- Rank 1 = controllable.
+
+**With coupling a₂₁ = 1:** AB = [−1; 1]: det = 1: controllable by a detour ✓.
+
+**Two equal eigenvalues on the diagonal with one input:** never controllable: both react the same way: cannot be separated ✓ MCQ.
+
+**Here at least "stabilisable":** the unreachable state dies by itself (−2) ✓.
+
+**In G(s)** the hidden mode does not appear: 1/(s + 1).
+
+**What does controllable give?** State feedback may put the poles **anywhere** ✓.
+
+**Three states:** [B AB A²B]: 3×3 determinant.
+
+**Practice:** a satellite with a nozzle only on one axis.
 :::remember **det[B AB] ≠ 0.** A zero in B on the diagonal form: not reachable.
 ```
 
@@ -16702,6 +17150,22 @@ $[2\times0 + 1\times(-2)\ \ \ \ 2\times1 + 1\times(-3)] = [-2\ \ -1]$
 $2\times(-1) - 1\times(-2) = 0$ → not observable
 :::answer
 $\ans{\text{controllable, but not observable}}$. The next section shows what is hiding.
+:::more **A machine that obeys, but hides something from the dial.**
+
+**Wrong turns**
+- Order of rows and determinant sign: only ≠ 0 counts ✓.
+- "Companion form is always both": only controllable ✓.
+- C = [2 1] read as numerator 2s + 1: it is s + 2 ✓.
+
+**Transfer function:** (s + 2)/((s + 1)(s + 2)) = 1/(s + 1): the cancelled −2 is the hidden mode ✓: this is the quick way: a cancelled factor always means a loss.
+
+**Which one is lost?** In controllable form: observability; in observable form: controllability ✓.
+
+**If the hidden mode were +2:** output calm, inside something grows till it breaks: "internal instability" ✓: never cancel an unstable pole.
+
+**Which start value stays unseen?** x(0) = [1; −2]: y = 0 for ever ✓: eigenvector of −2.
+
+**Duality:** (A, C) observable ⇔ (Aᵀ, Cᵀ) controllable.
 :::remember **det[C; CA] = 0: a pole is cancelled in G.**
 ```
 
@@ -17023,6 +17487,26 @@ $0.368$
 $1.84$
 :::answer
 $\ans{x(0.5) \approx 1.84}$ °C above the room. Sense check: 0.5 s is exactly one time constant ($1/2$ s), so 37 % of 5 is left ✓.
+:::more **Tea in a cold room:** in each half second it loses 63% of its extra warmth.
+
+**Wrong turns**
+- 5 − 2 · 0.5 = 4: straight line.
+- e^(+1).
+- 0.368.
+
+**Time to 1 °C:** ln 5/2 = 0.80 s ✓.
+
+**e^(at) is the scalar Φ:** all that follows is only this with matrices ✓: Φ(0) = 1, Φ(t₁ + t₂) = Φ(t₁)Φ(t₂), Φ⁻¹(t) = Φ(−t).
+
+**With a = +2:** 13.6 after 0.5 s: unstable.
+
+**After a second step of 0.5 s:** 1.84 · 0.368 = 0.68 ✓: product rule: digital: x[k + 1] = 0.368x[k].
+
+**From two measurements to a:** a = ln(x₂/x₁)/Δt ✓.
+
+**Units:** a in 1/s.
+
+**Same equation:** discharge of a coil, decay of an isotope, money with negative interest.
 :::remember **x = e^(at)x(0).**
 ```
 
@@ -17069,6 +17553,26 @@ $\begin{bmatrix}1 & t\\ 0 & 1\end{bmatrix}$
 $x_1(t) = x_1(0) + t\,x_2(0)$, $x_2(t) = x_2(0)$
 :::answer
 $\ans{\Phi(t) = \begin{bmatrix}1 & t\\ 0 & 1\end{bmatrix}}$: "new position = old position + speed × time, speed unchanged". Physics ✓.
+:::more **A shopping cart let go on ice.**
+
+**Wrong turns**
+- e^t in the places of the ones.
+- t in the lower corner.
+- "A² = 0, so Φ = 0".
+
+**Nilpotent:** powers end: 3×3 with two ones above: I + At + A²t²/2: t²/2 in the corner ✓.
+
+**By Laplace:** (sI − A)⁻¹ = [1/s 1/s²; 0 1/s] ✓.
+
+**Force as input:** B = [0; 1]: x₁ = t²/2, x₂ = t ✓ school physics.
+
+**Properties to test an option:** Φ(0) = I ✓; Φ′(0) = A ✓: with these two one finds the right matrix among four in 15 seconds: the most valuable trick of the lesson.
+
+**Stable?** Double eigenvalue 0 with chain: grows with t: unstable ✓.
+
+**Φ(−t):** 1, −t: running backward.
+
+**Discrete form:** Δt = T: used in GPS filters (Kalman).
 :::remember **Φ = I + At + A²t²/2 + …** Φ(0) = I.
 ```
 
@@ -17101,6 +17605,28 @@ $\begin{bmatrix}\frac1{s-1} & 0\\ \frac1{(s-1)^2} & \frac1{s-1}\end{bmatrix}$
 $\begin{bmatrix}e^t & 0\\ te^t & e^t\end{bmatrix}$
 :::answer
 **$\Phi(t) = \begin{bmatrix}e^t & 0\\ te^t & e^t\end{bmatrix}$** (check: $\Phi(0) = I$ ✓). The repeated eigenvalue 1 brings the $te^t$ term.
+:::more **A teacher and a pupil:** the first grows alone, the second also gets from the first.
+
+**Wrong turns**
+- te^t in the upper corner: transposed ✓.
+- e^t everywhere.
+- 1 + t.
+
+**Quick for triangular with equal diagonal:** A = I + N, N = [0 0; 1 0]: e^(At) = e^t(I + Nt) ✓ one line.
+
+**Check Φ′(0):** (2,1): (1 + t)e^t → 1 ✓.
+
+**If diagonal were a, b:** corner (e^(at) − e^(bt))/(a − b) ✓; for b → a: te^(at).
+
+**Number:** x(0) = [1; 0], t = 1: [2.72; 2.72].
+
+**Unstable:** +1.
+
+**With −1:** te^(−t): first rises to 0.37, then falls ✓.
+
+**Not diagonalisable:** only one eigenvector [0; 1] ✓: Jordan case: sign: te^(λt).
+
+**determinant** e^(2t) = e^(trace · t) ✓.
 :::remember **1/(s − 1)² → te^t.**
 ```
 
@@ -17124,6 +17650,22 @@ $-2e^{-t} + 2e^{-2t}$
 $-\dfrac{1}{s + 1} + \dfrac{2}{s + 2} \leftrightarrow -e^{-t} + 2e^{-2t}$
 :::answer
 $\ans{\Phi(t) = \begin{bmatrix}2e^{-t} - e^{-2t} & e^{-t} - e^{-2t}\\ -2e^{-t} + 2e^{-2t} & -e^{-t} + 2e^{-2t}\end{bmatrix}}$. Check at $t = 0$: $\begin{bmatrix}1 & 0\\ 0 & 1\end{bmatrix}$ ✓. Every entry is built from $e^{-t}$ and $e^{-2t}$: one exponential per eigenvalue.
+:::more **Four small partial fractions** for four corners.
+
+**Wrong turns**
+- −2 and 1 in the wrong corners: inverse: signs turn, places stay ✓.
+- s/((s + 1)(s + 2)): −1 and +2 ✓: exchanged often.
+- Φ(0) not tested.
+
+**Finish:** first row: 2e^(−t) − e^(−2t), e^(−t) − e^(−2t); second: −2e^(−t) + 2e^(−2t), −e^(−t) + 2e^(−2t) ✓.
+
+**For companion matrices the second row is the derivative of the first** ✓: since x₂ = ẋ₁: half of the work saved.
+
+**By Cayley-Hamilton:** e^(At) = α₀I + α₁A: e^(−t) = α₀ − α₁, e^(−2t) = α₀ − 2α₁: α₁ = e^(−t) − e^(−2t), α₀ = 2e^(−t) − e^(−2t) ✓: quickest of all; no inverse.
+
+**Tests:** Φ(0) = I; det = e^(−3t).
+
+**Every entry** is a mixture of only e^(−t) and e^(−2t): kills wrong options.
 :::remember **Test: t = 0 must give I.**
 ```
 
@@ -17165,6 +17707,24 @@ $2e^{-t} - 4e^{-2t} \to 2 - 4 = -2$
 $e^{-t} - 4e^{-2t} \to 1 - 4 = -3$
 :::answer
 $\ans{A = \begin{bmatrix}0 & 1\\ -2 & -3\end{bmatrix}}$, the matrix we started from ✓. Also $\det\Phi = e^{-3t}$ = $e^{(\text{trace})t}$ with trace −3 ✓.
+:::more **The first step tells the direction of the whole walk.**
+
+**Wrong turns**
+- Φ(0) = I given as A.
+- Chain rule: −2 forgotten.
+- A = ln of the entries.
+
+**Second way, without derivative:** eigenvalues −1, −2 seen in the exponents ✓ trace −3, determinant 2: options thinned out.
+
+**When is a matrix a Φ at all?** Φ(0) = I and Φ(2t) = Φ(t)² ✓: question type "which of these can be a state transition matrix".
+
+**A⁻¹ from Φ?** ∫Φ dt = A⁻¹(Φ − I).
+
+**If Φ(1) is only known as numbers:** then eigenvalues by ln: digital → continuous.
+
+**Find Φ⁻¹:** put −t ✓: no inverse needed: 2e^t − e^(2t) and so on.
+
+**Diagonal case:** Φ = diag(e^(−2t), e^(−t)): A = diag(−2, −1) in the head.
 :::remember **A = Φ′(0).**
 ```
 
@@ -17211,6 +17771,26 @@ $2(1 - e^{-2t})$
 $3e^{-2t} + 2 - 2e^{-2t} = 2 + e^{-2t}$
 :::answer
 $\ans{x(t) = 2 + e^{-2t}}$. Sense check: at $t = 0$, $x = 3$ ✓; finally $\dot x = 0$ needs $-2x + 4 = 0$, so $x = 2$ ✓.
+:::more **The old tenant moves out while the new one moves in.**
+
+**Wrong turns**
+- 4 as the final value: 4/2 ✓.
+- Zero-state: 4(1 − e^(−2t)).
+- Start value added at the end once more.
+
+**Quick:** end + (start − end)e^(−2t) = 2 + (3 − 2)e^(−2t) ✓.
+
+**Names:** zero-input 3e^(−2t), zero-state 2 − 2e^(−2t); **or** transient e^(−2t), steady 2 ✓: two different cuts of the same answer: MCQ trap.
+
+**Linearity:** double u: zero-state part doubles, not the whole ✓: 4 + (3 − 4)e^(−2t) = 4 − e^(−2t).
+
+**For which x(0) is there no movement?** 2.
+
+**Impulse 4δ:** jump by 4: 7e^(−2t).
+
+**Ramp input:** 2t − 1 plus a dying part: lag ½.
+
+**Transfer function:** 4/(s + 2).
 :::remember **x = e^(at)x₀ + (b/−a)(1 − e^(at)).**
 ```
 
@@ -17236,6 +17816,26 @@ $\begin{bmatrix}1/s^2\\ 0\end{bmatrix} \leftrightarrow \begin{bmatrix}t\\ 0\end{
 $x_1 = t - e^{-3t}$, $x_2 = 3e^{-3t}$
 :::answer
 $\ans{x(t) = \begin{bmatrix}t - e^{-3t}\\ 3e^{-3t}\end{bmatrix}}$. Check the first row of the equation: $\dot x_1 = 1 + 3e^{-3t}$ and $x_2 + u = 3e^{-3t} + 1$ ✓.
+:::more **A tank with an inflow and a neighbour who pours his rest in.**
+
+**Wrong turns**
+- Input counted for x₂ as well: B = [1; 0] ✓.
+- Φ₂₁ ≠ 0.
+- −1 + 3t.
+
+**Finish:** zero-input: −1 + ⅓ · 3(1 − e^(−3t)) = −e^(−3t); 3e^(−3t); input: [t; 0]: x = [t − e^(−3t); 3e^(−3t)] ✓.
+
+**Check:** ẋ₁ = 1 + 3e^(−3t) = x₂ + u ✓; x(0) = [−1; 3] ✓.
+
+**Eigenvalue 0** → the step is integrated: t: grows without end: not BIBO stable ✓.
+
+**Quicker without Φ:** from below: x₂ first, then x₁ by integrating ✓: for triangular systems always.
+
+**Controllable?** AB = [0; 0]: no: x₂ goes its own way ✓.
+
+**x₁ = 0 when?** t = e^(−3t): t = 0.35.
+
+**Good practice:** do it both ways once.
 :::remember **Check with ẋ at the end.**
 ```
 
@@ -17276,6 +17876,24 @@ $x(t) = 20e^{-3t}\begin{bmatrix}1\\0\end{bmatrix} - 10e^{-2t}\begin{bmatrix}1\\1
 $x(\infty) = [0\ \ 0]^T$
 :::answer
 $\ans{x_1 = 20e^{-3t} - 10e^{-2t},\ x_2 = -10e^{-2t};\ x(\infty) = [0\ \ 0]^T}$. The starting value does not matter for $x(\infty)$ in a stable free system.
+:::more **A crowd leaving by two doors:** each door has its own speed.
+
+**Wrong turns**
+- [10e^(−3t); −10e^(−2t)]: coupling forgotten ✓.
+- x(∞) = 10.
+- c₁ = 10.
+
+**Finish:** x₁ = 20e^(−3t) − 10e^(−2t), x₂ = −10e^(−2t); both → 0 ✓. Check at 0: 10, −10 ✓.
+
+**Funny:** x₁ turns negative at e^t = 2: t = 0.69 ✓: crosses zero and returns: although no swinging poles.
+
+**In the long run** only the slow mode: along [1; 1] ✓: all paths enter the origin in this direction.
+
+**Start values on an eigenvector** move on a straight line: [1; 1] → e^(−2t)[1; 1] ✓: question type.
+
+**ẋ₁(0)** = −30 − 10 = −40 ✓ from the equation at once.
+
+**Integral of x₁:** 20/3 − 5 = 1.67.
 :::remember **Split the start into eigenvectors.**
 ```
 
@@ -17299,6 +17917,26 @@ $4$
 $6$
 :::answer
 $\ans{y = 6}$. The usual slips: $2 + 1 = 3$ (forgetting the 2 in $e^{2t}$) or $2\times2 = 4$.
+:::more **Two savings accounts** with different interest, both started with 1.
+
+**Wrong turns**
+- 3 and 4.
+- e^(3 ln 2) = 8: exponents added.
+- ln 2 = 0.693 rounded: 2.0 and 4.0 all the same.
+
+**Rule:** e^(k ln 2) = 2^k ✓: examiner''s gift.
+
+**Unstable:** both +.
+
+**y from a differential equation:** ÿ − 3ẏ + 2y = 0: y(0) = 2, ẏ(0) = 3 ✓ same answer.
+
+**Observable?** C = [1 1], different eigenvalues, no zero: yes ✓.
+
+**Start [1; −1]:** y = e^t − e^(2t): −2.
+
+**With t = ln 3:** 3 + 9 = 12.
+
+**Growth over time:** the faster one takes over: after 5 s: 148 against 22,026 ✓: only the largest eigenvalue counts in the end.
 :::remember **e^(ln 2) = 2, e^(2 ln 2) = 4.**
 ```
 
@@ -17314,6 +17952,26 @@ $2\times0.135 = 0.271$
 $3\times0.368 = 1.104$
 :::answer
 $\ans{x(1) = [0.271\ \ 1.10]^T}$. Trap: forgetting to multiply by the starting values gives $[0.135\ \ 0.368]$.
+:::more **Price list × quantity:** Φ is the list, x(0) the basket.
+
+**Wrong turns**
+- [0.135; 0.368].
+- 2 and 3 exchanged.
+- e^(−2 · 2).
+
+**Which A?** diag(−2, −1) ✓.
+
+**From t = 1 to t = 2:** multiply once more with the same Φ(1): [0.037; 0.406] ✓.
+
+**If x(1) is given and x(0) wanted:** Φ(−1): [e²x₁; e x₂] ✓.
+
+**If the start is given at t = 3 and wanted at 4:** only the difference 1 counts: time-invariant ✓.
+
+**Sum of energies** or norms are not kept.
+
+**With full Φ (example 4) and x(0) = [1; 0]:** first column alone ✓: columns of Φ = answers to unit starts: also the way to **measure** Φ in a lab: start each state alone.
+
+**Time:** 20 seconds.
 :::remember **x(t) = Φ(t)x(0).**
 ```
 
@@ -17345,6 +18003,24 @@ $s^2 - 4$
 $s = +2,\ -2$
 :::answer
 $\ans{\pm2}$: one eigenvalue is positive, so the system is **unstable** (a saddle, last panel of the picture). Trap: $\pm j2$ would come from $\begin{bmatrix}0 & 2\\ -2 & 0\end{bmatrix}$, which gives $s^2 + 4$.
+:::more **Two people who praise each other:** each grows by the other''s growth.
+
+**Wrong turns**
+- "Zeros on the diagonal: no own motion: stable."
+- ±j2.
+- ±4.
+
+**Trace 0, determinant −4** ✓: negative determinant = saddle, at once.
+
+**Two directions:** [1; 1] grows with e^(2t); [1; −1] dies with e^(−2t) ✓: only exactly on the second line does it return to 0: like a pencil on its tip.
+
+**With one sign changed:** [0 2; −2 0]: circles: marginal ✓.
+
+**Symmetrical matrix:** always real eigenvalues ✓.
+
+**Saved by feedback:** u = −Kx with B = [0; 1]: s² + k₂s + 2(k₁ − 2) : k₁ > 2, k₂ > 0 ✓.
+
+**One look is enough:** time 10 seconds.
 :::remember **Zeros on the diagonal do not mean stable.**
 ```
 
@@ -17630,6 +18306,22 @@ $0.88 - 0.3 = 0.58$
 $0.638 - 0.24 = 0.398$
 :::answer
 $\ans{\text{stable}}$: roots 0.5 and 0.6, both inside $|r| < 1$, and the values 1, 1, 0.8, 0.58, 0.398 are indeed shrinking ✓.
+:::more **Money that shrinks each year** to a share of the year before.
+
+**Wrong turns**
+- Roots must be negative: that is continuous time ✓: the main mix-up.
+- −0.5, −0.6.
+- "1, 1: does not shrink: unstable": the start is not the end.
+
+**Formula:** A + B = 1 and 0.6A + 0.5B = 1 give A = 5, B = −4: y[k] = 5(0.6)^k − 4(0.5)^k ✓: 1, 1, 0.8.
+
+**Jury:** 0.3 < 1; 1 − 1.1 + 0.3 = 0.2 > 0; 2.4 > 0 ✓.
+
+**What patterns do roots give?** positive: smooth; negative: flips; complex: swings.
+
+**r = 1:** stays; **r = 1.1:** grows 10% per step.
+
+**Computer programs** for Euler''s method are such sequences: stability of the method = |1 + hλ| < 1 ✓ link.
 :::remember **Discrete: stable inside the unit circle.**
 ```
 
@@ -17686,6 +18378,26 @@ $H(z) = \dfrac{z}{z - a}$: one pole at $z = a$
 $|a| \ge 1$
 :::answer
 $\ans{|a| \ge 1}$. Always cancel common factors first; here the double pole and the single pole give the same condition, but in general they need not.
+:::more **Two locks on the door, one key already turned.**
+
+**Wrong turns**
+- |a| < 1.
+- a > 1: negative a forgotten ✓.
+- |a| > 1 only: at |a| = 1 not BIBO stable: also "unstable" in this sense ✓.
+
+**Check by impulse:** h[k] = aᵏ ✓: 1, 2a − a = a, 2a² − a² = a² ✓.
+
+**What is hidden?** The second pole at a: same place, so no difference for the verdict; if they were different, the hidden one would matter inside ✓.
+
+**Why is one written so complicated?** To see if one cancels.
+
+**Final word for causal systems:** all poles strictly inside.
+
+**If a = 0.5:** sum of h = 2: stable.
+
+**a = 1:** the running sum: u = step → ramp ✓: bounded in, unbounded out.
+
+**Same trick** in continuous time: (s + 1)/(s + 1)².
 :::remember **Pole at a: unstable if |a| ≥ 1.**
 ```
 
@@ -17738,6 +18450,34 @@ $0.5$
 $1.65$, outside the circle
 :::answer
 (a) $\ans{z = 0.368}$, stable; (b) $\ans{z = 1.65}$, unstable. The verdicts agree with the $s$-plane, as they must.
+:::more **A globe rolled up:** west (stable) comes inside the circle.
+
+**Wrong turns**
+- 1 + sT = 0: Euler: differs strongly here ✓.
+- z = −1 for sT = −1.
+- Sign: e^(−0.5).
+
+**Table (T = 0.1)**
+
+| s | z |
+|---|---|
+| −1 | 0.905 |
+| −10 | 0.368 |
+| −50 | 0.0067 |
+| 0 | 1 |
+| +5 | 1.65 |
+
+✓.
+
+**Sampling choice:** pole −10: τ = 0.1 s = T: rather coarse: better T = τ/10 → z = 0.905 ✓: good digital poles lie between 0.8 and 0.95.
+
+**Per sample** (b) grows 65%.
+
+**Backward:** z = 0.5, T = 0.1: s = ln 0.5/0.1 = −6.93 ✓.
+
+**z on the negative axis:** no real s gives it: only s = σ ± jπ/T.
+
+**Zero-order hold:** G = 10/(s + 10): 0.632/(z − 0.368) ✓ same pole.
 :::remember **z = e^(sT).**
 ```
 
@@ -17755,6 +18495,26 @@ $1.571$ rad $= 90^\circ$
 $z = \pm j0.5$
 :::answer
 $\ans{z = \pm j0.5}$: inside the circle (stable), and the response turns by a quarter turn per sample (a decaying oscillation that repeats every 4 samples).
+:::more **A spiral staircase:** each step a quarter turn and half the height.
+
+**Wrong turns**
+- Angle 7.854 rad.
+- e^(−3.466) = 0.031.
+- 1.571 as degrees.
+
+**Values:** 1, 0, −0.25, 0, 0.0625 ✓ (cos type).
+
+**Where do the numbers come from?** ln 2/0.2 = 3.466; (π/2)/0.2 = 7.854 ✓: made backward from z = ±j0.5.
+
+**Damping:** ω_n = 8.58; ζ = 0.40 ✓: in continuous time a clear swing; with only 4 samples per turn hardly to be recognised.
+
+**Another s with the same z:** −3.466 ± j(31.4 − 7.854) = ±j23.56 ✓: aliasing: so from z one never knows s for sure.
+
+**Difference equation:** y[k + 2] + 0.25y[k] = 0 ✓.
+
+**For 10 samples per turn:** T = 0.08: z = 0.758∠36°.
+
+**Lines of equal ζ** are spirals in the z-plane.
 :::remember **|z| = e^(σT), ∠z = ωT.**
 ```
 
@@ -17799,6 +18559,24 @@ $(z - 0.2)(z^2 - 0.25)$
 $z = 0.2,\ +0.5,\ -0.5$
 :::answer
 $\ans{\text{stable}}$: all three roots have size below 1.
+:::more **Look for the hidden pair before you call the heavy machine.**
+
+**Wrong turns**
+- Roots tested for the left half plane ✓: +0.5 is fine here.
+- Only the constant 0.05 looked at.
+- Sign: −0.25(z − 0.2) ✓.
+
+**Jury''s first tests:** F(1) = 0.6 > 0; −F(−1) = −(−1 − 0.2 + 0.25 + 0.05) = 0.9 > 0; |0.05| < 1 ✓; for third order one more row: |a₀² − 1| > |a₀a₂ − a₁|: 0.9975 > 0.24 ✓.
+
+**Signs for odd order:** F(−1) must be negative ✓: trap.
+
+**Slowest part:** ±0.5: together 0.5ᵏ.
+
+**Product of the roots** = −0.05 ✓.
+
+**Numbers for grouping:** ratio of first two (0.2) = ratio of last two (0.05/0.25 = 0.2) ✓: this tells at once whether it works.
+
+**In the s-plane** the same trick: s³ + 2s² + 9s + 18 = (s + 2)(s² + 9).
 :::remember **All |z| < 1.**
 ```
 
@@ -17841,6 +18619,26 @@ $0.5 > 0$ ✓
 $2.5 > 0$ ✓
 :::answer
 $\ans{\text{stable}}$. Check: the roots are $0.5 \pm j0.5$, of size $\sqrt{0.25 + 0.25} = 0.707 < 1$ ✓.
+:::more **Three quick questions at the gate:** all three must be answered with yes.
+
+**Wrong turns**
+- Continuous rule: a₁ = −1 negative: "unstable" ✓.
+- det with signs.
+- Only |a₀| tested.
+
+**Meaning of the three:** |a₀| < 1: product of the roots (for a complex pair: size²); F(1) > 0: none beyond +1; F(−1) > 0: none beyond −1 ✓.
+
+**Size** √0.5 = 0.707; **angle** 45°: 8 samples per turn ✓.
+
+**For complex roots** the first test alone decides ✓.
+
+**Values from [1; 0]:** 1, 0, −0.5, −0.5, −0.25, 0 ✓ shrinking.
+
+**Trace 1, determinant 0.5** ✓: F(z) = z² − (trace)z + det.
+
+**Triangle:** corners (−2, 1), (2, 1), (0, −1) in the (a₁, a₀) plane ✓: point (−1, 0.5) inside.
+
+**Settling:** 0.707ᵏ = 0.02: 11 steps.
 :::remember **|a₀| < 1, F(1) > 0, F(−1) > 0.**
 ```
 
@@ -17856,6 +18654,26 @@ $|1| = 1$, not less than 1 ✗
 $-0.5 < 0$ ✗
 :::answer
 $\ans{\text{unstable}}$. $F(1) < 0$ says a root has passed $+1$. Indeed $F(z) = (z - 2)(z - 0.5)$: one root at 2.
+:::more **A chain is as weak as its weakest link.**
+
+**Wrong turns**
+- 0.5 is inside, so stable.
+- Discriminant.
+- |a₀| = 1 accepted.
+
+**a₀ = 1 with real roots:** roots p and 1/p: one always outside ✓; with complex roots: both on the circle: marginal.
+
+**Example of the second:** z² − z + 1: roots at ±60°: swings for ever.
+
+**What does the sequence do?** 2ᵏ: 1000 times after 10 steps.
+
+**Save it by feedback?** Yes, if controllable.
+
+**Quick for sum/product:** 2.5 and 1: 2 and 0.5 ✓.
+
+**Order of testing:** F(1) first: just the sum of the coefficients ✓: 3 seconds; then F(−1); then a₀.
+
+**Reciprocal polynomial** (1, −2.5, 1 reads the same backward): always p and 1/p ✓: appears in digital filter design.
 :::remember **F(1) < 0: a root beyond +1.**
 ```
 
@@ -17873,6 +18691,24 @@ $K > -1.5$
 $K < 1.5$
 :::answer
 $\ans{-1.5 < K < 1.5}$. In the triangle picture: $a_0 = 0.5$ is a horizontal line, and it crosses the two sloping sides at $a_1 = \pm1.5$ ✓.
+:::more **A corridor between two walls.**
+
+**Wrong turns**
+- K < 1.5 only.
+- |K| < 2: limit for a₀ = 1 ✓.
+- Edges included.
+
+**What happens at the walls?** K = 1.5: roots −1 and −0.5: flips for ever; K = −1.5: +1 and 0.5: stays ✓.
+
+**When complex?** K² < 2: |K| < 1.41: then size always 0.707 ✓: only beyond do they become real and one runs to the wall.
+
+**General:** |a₁| < 1 + a₀ and |a₀| < 1 ✓: the whole Jury for second order in one line.
+
+**a₀ unknown, a₁ = −1:** 0 < a₀ < 1.
+
+**Fastest settling:** smallest largest root: at the double root |K| = 1.41 or anywhere in between: 0.707 ✓ all equal.
+
+**Continuous relative:** s² + Ks + 0.5: K > 0, no upper wall: digital loops always have one ✓.
 :::remember **−(1 + a₀) < K < 1 + a₀.**
 ```
 
@@ -17919,6 +18755,24 @@ $w$
 $0.5$
 :::answer
 $\ans{2.5w^2 + w + 0.5}$: all coefficients positive, so both roots in the left half of $w$, so both inside the unit circle: **stable**. It agrees with the Jury example ✓.
+:::more **Unroll the circle into a straight fence,** then use the old dog Routh.
+
+**Wrong turns**
+- (1 − w)(1 + w) = 1 − w² ✓ sign.
+- z = (w − 1)/(w + 1): other half plane.
+- Multiplying by (1 − w)² forgotten for the constant.
+
+**Meaning of the three coefficients:** w²: F(−1) = 2.5; constant: F(1) = 0.5; w: 2(1 − a₀) = 1 ✓: exactly the three Jury tests: the same thing in other clothes!
+
+**So for second order** never calculate this by hand: write F(1), 2(1 − a₀), F(−1).
+
+**For third and higher** it pays: Routh''s table is familiar.
+
+**Roots in w:** −0.2 ± j0.4 ✓: back: z = 0.5 ± j0.5.
+
+**With T:** s ≈ 2w/T: Tustin: digital filters ✓; frequency bends: ω_a = (2/T)tan(ωT/2): "pre-warping".
+
+**The mapping** is one-to-one: no aliasing.
 :::remember **z = (1 + w)/(1 − w).**
 ```
 
@@ -17950,6 +18804,26 @@ $F(-1) = 2.736 - 0.104K > 0$, so $K < 26.3$
 $0 < K < 2.39$
 :::answer
 $\ans{0 < K < 2.39}$. At $K = 2.39$, $a_0 = 1$: a complex pair sits on the circle and the loop oscillates steadily.
+:::more **A child who sees only photos of his swing:** pushes too late and must push gently.
+
+**Wrong turns**
+- 26.3.
+- "Second order: always stable": true in continuous time ✓: G = K/(s(s + 1)): never unstable there!
+- K < 1.
+
+**Why the difference?** Sampling (T = 1 s) and holding are a delay of about T/2 ✓: eats phase.
+
+**At K = 2.39:** z = 0.244 ± j0.97: angle 75.9°: about 4.7 samples per turn ✓.
+
+**K = 1:** z² − z + 0.632: size 0.795, angle 51°: overshoot about 40%.
+
+**With T = 0.1:** limit about 20 ✓: rule: ten times quicker, ten times more gain.
+
+**Steady ramp error:** 1/K, not depending on T.
+
+**Origin of the numbers:** e^(−1) = 0.368, 1 − 2e^(−1) = 0.264 ✓.
+
+**First test decides** because the roots are complex.
 :::remember **Sampling makes even a second-order loop unstable at large K.**
 ```
 

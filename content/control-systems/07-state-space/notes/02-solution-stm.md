@@ -33,6 +33,26 @@ $0.368$
 $1.84$
 :::answer
 $\ans{x(0.5) \approx 1.84}$ °C above the room. Sense check: 0.5 s is exactly one time constant ($1/2$ s), so 37 % of 5 is left ✓.
+:::more **Tea in a cold room:** in each half second it loses 63% of its extra warmth.
+
+**Wrong turns**
+- 5 − 2 · 0.5 = 4: straight line.
+- e^(+1).
+- 0.368.
+
+**Time to 1 °C:** ln 5/2 = 0.80 s ✓.
+
+**e^(at) is the scalar Φ:** all that follows is only this with matrices ✓: Φ(0) = 1, Φ(t₁ + t₂) = Φ(t₁)Φ(t₂), Φ⁻¹(t) = Φ(−t).
+
+**With a = +2:** 13.6 after 0.5 s: unstable.
+
+**After a second step of 0.5 s:** 1.84 · 0.368 = 0.68 ✓: product rule: digital: x[k + 1] = 0.368x[k].
+
+**From two measurements to a:** a = ln(x₂/x₁)/Δt ✓.
+
+**Units:** a in 1/s.
+
+**Same equation:** discharge of a coil, decay of an isotope, money with negative interest.
 :::remember **x = e^(at)x(0).**
 ```
 
@@ -79,6 +99,26 @@ $\begin{bmatrix}1 & t\\ 0 & 1\end{bmatrix}$
 $x_1(t) = x_1(0) + t\,x_2(0)$, $x_2(t) = x_2(0)$
 :::answer
 $\ans{\Phi(t) = \begin{bmatrix}1 & t\\ 0 & 1\end{bmatrix}}$: "new position = old position + speed × time, speed unchanged". Physics ✓.
+:::more **A shopping cart let go on ice.**
+
+**Wrong turns**
+- e^t in the places of the ones.
+- t in the lower corner.
+- "A² = 0, so Φ = 0".
+
+**Nilpotent:** powers end: 3×3 with two ones above: I + At + A²t²/2: t²/2 in the corner ✓.
+
+**By Laplace:** (sI − A)⁻¹ = [1/s 1/s²; 0 1/s] ✓.
+
+**Force as input:** B = [0; 1]: x₁ = t²/2, x₂ = t ✓ school physics.
+
+**Properties to test an option:** Φ(0) = I ✓; Φ′(0) = A ✓: with these two one finds the right matrix among four in 15 seconds: the most valuable trick of the lesson.
+
+**Stable?** Double eigenvalue 0 with chain: grows with t: unstable ✓.
+
+**Φ(−t):** 1, −t: running backward.
+
+**Discrete form:** Δt = T: used in GPS filters (Kalman).
 :::remember **Φ = I + At + A²t²/2 + …** Φ(0) = I.
 ```
 
@@ -111,6 +151,28 @@ $\begin{bmatrix}\frac1{s-1} & 0\\ \frac1{(s-1)^2} & \frac1{s-1}\end{bmatrix}$
 $\begin{bmatrix}e^t & 0\\ te^t & e^t\end{bmatrix}$
 :::answer
 **$\Phi(t) = \begin{bmatrix}e^t & 0\\ te^t & e^t\end{bmatrix}$** (check: $\Phi(0) = I$ ✓). The repeated eigenvalue 1 brings the $te^t$ term.
+:::more **A teacher and a pupil:** the first grows alone, the second also gets from the first.
+
+**Wrong turns**
+- te^t in the upper corner: transposed ✓.
+- e^t everywhere.
+- 1 + t.
+
+**Quick for triangular with equal diagonal:** A = I + N, N = [0 0; 1 0]: e^(At) = e^t(I + Nt) ✓ one line.
+
+**Check Φ′(0):** (2,1): (1 + t)e^t → 1 ✓.
+
+**If diagonal were a, b:** corner (e^(at) − e^(bt))/(a − b) ✓; for b → a: te^(at).
+
+**Number:** x(0) = [1; 0], t = 1: [2.72; 2.72].
+
+**Unstable:** +1.
+
+**With −1:** te^(−t): first rises to 0.37, then falls ✓.
+
+**Not diagonalisable:** only one eigenvector [0; 1] ✓: Jordan case: sign: te^(λt).
+
+**determinant** e^(2t) = e^(trace · t) ✓.
 :::remember **1/(s − 1)² → te^t.**
 ```
 
@@ -134,6 +196,22 @@ $-2e^{-t} + 2e^{-2t}$
 $-\dfrac{1}{s + 1} + \dfrac{2}{s + 2} \leftrightarrow -e^{-t} + 2e^{-2t}$
 :::answer
 $\ans{\Phi(t) = \begin{bmatrix}2e^{-t} - e^{-2t} & e^{-t} - e^{-2t}\\ -2e^{-t} + 2e^{-2t} & -e^{-t} + 2e^{-2t}\end{bmatrix}}$. Check at $t = 0$: $\begin{bmatrix}1 & 0\\ 0 & 1\end{bmatrix}$ ✓. Every entry is built from $e^{-t}$ and $e^{-2t}$: one exponential per eigenvalue.
+:::more **Four small partial fractions** for four corners.
+
+**Wrong turns**
+- −2 and 1 in the wrong corners: inverse: signs turn, places stay ✓.
+- s/((s + 1)(s + 2)): −1 and +2 ✓: exchanged often.
+- Φ(0) not tested.
+
+**Finish:** first row: 2e^(−t) − e^(−2t), e^(−t) − e^(−2t); second: −2e^(−t) + 2e^(−2t), −e^(−t) + 2e^(−2t) ✓.
+
+**For companion matrices the second row is the derivative of the first** ✓: since x₂ = ẋ₁: half of the work saved.
+
+**By Cayley-Hamilton:** e^(At) = α₀I + α₁A: e^(−t) = α₀ − α₁, e^(−2t) = α₀ − 2α₁: α₁ = e^(−t) − e^(−2t), α₀ = 2e^(−t) − e^(−2t) ✓: quickest of all; no inverse.
+
+**Tests:** Φ(0) = I; det = e^(−3t).
+
+**Every entry** is a mixture of only e^(−t) and e^(−2t): kills wrong options.
 :::remember **Test: t = 0 must give I.**
 ```
 
@@ -175,6 +253,24 @@ $2e^{-t} - 4e^{-2t} \to 2 - 4 = -2$
 $e^{-t} - 4e^{-2t} \to 1 - 4 = -3$
 :::answer
 $\ans{A = \begin{bmatrix}0 & 1\\ -2 & -3\end{bmatrix}}$, the matrix we started from ✓. Also $\det\Phi = e^{-3t}$ = $e^{(\text{trace})t}$ with trace −3 ✓.
+:::more **The first step tells the direction of the whole walk.**
+
+**Wrong turns**
+- Φ(0) = I given as A.
+- Chain rule: −2 forgotten.
+- A = ln of the entries.
+
+**Second way, without derivative:** eigenvalues −1, −2 seen in the exponents ✓ trace −3, determinant 2: options thinned out.
+
+**When is a matrix a Φ at all?** Φ(0) = I and Φ(2t) = Φ(t)² ✓: question type "which of these can be a state transition matrix".
+
+**A⁻¹ from Φ?** ∫Φ dt = A⁻¹(Φ − I).
+
+**If Φ(1) is only known as numbers:** then eigenvalues by ln: digital → continuous.
+
+**Find Φ⁻¹:** put −t ✓: no inverse needed: 2e^t − e^(2t) and so on.
+
+**Diagonal case:** Φ = diag(e^(−2t), e^(−t)): A = diag(−2, −1) in the head.
 :::remember **A = Φ′(0).**
 ```
 
@@ -221,6 +317,26 @@ $2(1 - e^{-2t})$
 $3e^{-2t} + 2 - 2e^{-2t} = 2 + e^{-2t}$
 :::answer
 $\ans{x(t) = 2 + e^{-2t}}$. Sense check: at $t = 0$, $x = 3$ ✓; finally $\dot x = 0$ needs $-2x + 4 = 0$, so $x = 2$ ✓.
+:::more **The old tenant moves out while the new one moves in.**
+
+**Wrong turns**
+- 4 as the final value: 4/2 ✓.
+- Zero-state: 4(1 − e^(−2t)).
+- Start value added at the end once more.
+
+**Quick:** end + (start − end)e^(−2t) = 2 + (3 − 2)e^(−2t) ✓.
+
+**Names:** zero-input 3e^(−2t), zero-state 2 − 2e^(−2t); **or** transient e^(−2t), steady 2 ✓: two different cuts of the same answer: MCQ trap.
+
+**Linearity:** double u: zero-state part doubles, not the whole ✓: 4 + (3 − 4)e^(−2t) = 4 − e^(−2t).
+
+**For which x(0) is there no movement?** 2.
+
+**Impulse 4δ:** jump by 4: 7e^(−2t).
+
+**Ramp input:** 2t − 1 plus a dying part: lag ½.
+
+**Transfer function:** 4/(s + 2).
 :::remember **x = e^(at)x₀ + (b/−a)(1 − e^(at)).**
 ```
 
@@ -246,6 +362,26 @@ $\begin{bmatrix}1/s^2\\ 0\end{bmatrix} \leftrightarrow \begin{bmatrix}t\\ 0\end{
 $x_1 = t - e^{-3t}$, $x_2 = 3e^{-3t}$
 :::answer
 $\ans{x(t) = \begin{bmatrix}t - e^{-3t}\\ 3e^{-3t}\end{bmatrix}}$. Check the first row of the equation: $\dot x_1 = 1 + 3e^{-3t}$ and $x_2 + u = 3e^{-3t} + 1$ ✓.
+:::more **A tank with an inflow and a neighbour who pours his rest in.**
+
+**Wrong turns**
+- Input counted for x₂ as well: B = [1; 0] ✓.
+- Φ₂₁ ≠ 0.
+- −1 + 3t.
+
+**Finish:** zero-input: −1 + ⅓ · 3(1 − e^(−3t)) = −e^(−3t); 3e^(−3t); input: [t; 0]: x = [t − e^(−3t); 3e^(−3t)] ✓.
+
+**Check:** ẋ₁ = 1 + 3e^(−3t) = x₂ + u ✓; x(0) = [−1; 3] ✓.
+
+**Eigenvalue 0** → the step is integrated: t: grows without end: not BIBO stable ✓.
+
+**Quicker without Φ:** from below: x₂ first, then x₁ by integrating ✓: for triangular systems always.
+
+**Controllable?** AB = [0; 0]: no: x₂ goes its own way ✓.
+
+**x₁ = 0 when?** t = e^(−3t): t = 0.35.
+
+**Good practice:** do it both ways once.
 :::remember **Check with ẋ at the end.**
 ```
 
@@ -286,6 +422,24 @@ $x(t) = 20e^{-3t}\begin{bmatrix}1\\0\end{bmatrix} - 10e^{-2t}\begin{bmatrix}1\\1
 $x(\infty) = [0\ \ 0]^T$
 :::answer
 $\ans{x_1 = 20e^{-3t} - 10e^{-2t},\ x_2 = -10e^{-2t};\ x(\infty) = [0\ \ 0]^T}$. The starting value does not matter for $x(\infty)$ in a stable free system.
+:::more **A crowd leaving by two doors:** each door has its own speed.
+
+**Wrong turns**
+- [10e^(−3t); −10e^(−2t)]: coupling forgotten ✓.
+- x(∞) = 10.
+- c₁ = 10.
+
+**Finish:** x₁ = 20e^(−3t) − 10e^(−2t), x₂ = −10e^(−2t); both → 0 ✓. Check at 0: 10, −10 ✓.
+
+**Funny:** x₁ turns negative at e^t = 2: t = 0.69 ✓: crosses zero and returns: although no swinging poles.
+
+**In the long run** only the slow mode: along [1; 1] ✓: all paths enter the origin in this direction.
+
+**Start values on an eigenvector** move on a straight line: [1; 1] → e^(−2t)[1; 1] ✓: question type.
+
+**ẋ₁(0)** = −30 − 10 = −40 ✓ from the equation at once.
+
+**Integral of x₁:** 20/3 − 5 = 1.67.
 :::remember **Split the start into eigenvectors.**
 ```
 
@@ -309,6 +463,26 @@ $4$
 $6$
 :::answer
 $\ans{y = 6}$. The usual slips: $2 + 1 = 3$ (forgetting the 2 in $e^{2t}$) or $2\times2 = 4$.
+:::more **Two savings accounts** with different interest, both started with 1.
+
+**Wrong turns**
+- 3 and 4.
+- e^(3 ln 2) = 8: exponents added.
+- ln 2 = 0.693 rounded: 2.0 and 4.0 all the same.
+
+**Rule:** e^(k ln 2) = 2^k ✓: examiner's gift.
+
+**Unstable:** both +.
+
+**y from a differential equation:** ÿ − 3ẏ + 2y = 0: y(0) = 2, ẏ(0) = 3 ✓ same answer.
+
+**Observable?** C = [1 1], different eigenvalues, no zero: yes ✓.
+
+**Start [1; −1]:** y = e^t − e^(2t): −2.
+
+**With t = ln 3:** 3 + 9 = 12.
+
+**Growth over time:** the faster one takes over: after 5 s: 148 against 22,026 ✓: only the largest eigenvalue counts in the end.
 :::remember **e^(ln 2) = 2, e^(2 ln 2) = 4.**
 ```
 
@@ -324,6 +498,26 @@ $2\times0.135 = 0.271$
 $3\times0.368 = 1.104$
 :::answer
 $\ans{x(1) = [0.271\ \ 1.10]^T}$. Trap: forgetting to multiply by the starting values gives $[0.135\ \ 0.368]$.
+:::more **Price list × quantity:** Φ is the list, x(0) the basket.
+
+**Wrong turns**
+- [0.135; 0.368].
+- 2 and 3 exchanged.
+- e^(−2 · 2).
+
+**Which A?** diag(−2, −1) ✓.
+
+**From t = 1 to t = 2:** multiply once more with the same Φ(1): [0.037; 0.406] ✓.
+
+**If x(1) is given and x(0) wanted:** Φ(−1): [e²x₁; e x₂] ✓.
+
+**If the start is given at t = 3 and wanted at 4:** only the difference 1 counts: time-invariant ✓.
+
+**Sum of energies** or norms are not kept.
+
+**With full Φ (example 4) and x(0) = [1; 0]:** first column alone ✓: columns of Φ = answers to unit starts: also the way to **measure** Φ in a lab: start each state alone.
+
+**Time:** 20 seconds.
 :::remember **x(t) = Φ(t)x(0).**
 ```
 
@@ -355,6 +549,24 @@ $s^2 - 4$
 $s = +2,\ -2$
 :::answer
 $\ans{\pm2}$: one eigenvalue is positive, so the system is **unstable** (a saddle, last panel of the picture). Trap: $\pm j2$ would come from $\begin{bmatrix}0 & 2\\ -2 & 0\end{bmatrix}$, which gives $s^2 + 4$.
+:::more **Two people who praise each other:** each grows by the other's growth.
+
+**Wrong turns**
+- "Zeros on the diagonal: no own motion: stable."
+- ±j2.
+- ±4.
+
+**Trace 0, determinant −4** ✓: negative determinant = saddle, at once.
+
+**Two directions:** [1; 1] grows with e^(2t); [1; −1] dies with e^(−2t) ✓: only exactly on the second line does it return to 0: like a pencil on its tip.
+
+**With one sign changed:** [0 2; −2 0]: circles: marginal ✓.
+
+**Symmetrical matrix:** always real eigenvalues ✓.
+
+**Saved by feedback:** u = −Kx with B = [0; 1]: s² + k₂s + 2(k₁ − 2) : k₁ > 2, k₂ > 0 ✓.
+
+**One look is enough:** time 10 seconds.
 :::remember **Zeros on the diagonal do not mean stable.**
 ```
 

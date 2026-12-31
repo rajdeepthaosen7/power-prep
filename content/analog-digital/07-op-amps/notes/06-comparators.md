@@ -29,6 +29,24 @@ limit $+2$ V
 :::step Output at −3.
 limit $-1$ V
 :::answer $\ans{\text{falls to } -3\ \text{V when the input rises past } 2\ \text{V},\ \text{returns to } 6\ \text{V below } -1\ \text{V}}$
+:::more **A door with a heavy spring latch:** opens at a stronger push than it closes with.
+
+**Wrong turns**
+- ±2 V: equal supplies assumed ✓.
+- Upper limit used for both.
+- Non-inverting picture.
+
+**Times on the 3 V sine:** falls at sin = ⅔: 41.8°; returns at sin = −⅓: 199.5° ✓: so −3 V for 157.7°, +6 V for 202.3°: average output 2.06 V ✓ nice extension.
+
+**Hysteresis** 3 V: noise below 3 V does no harm.
+
+**Input of 1.5 V peak:** never reaches +2: output stays at +6 ✓.
+
+**With a reference V_R under the divider:** both limits move by V_R · R₁/(R₁ + R₂) ✓.
+
+**Loop direction:** draw arrows for the inverting type: right on top, down, left below, up ✓.
+
+**Thermostat, light switch at dusk, debouncing** ✓.
 :::remember **The upper limit counts on the way up, the lower one on the way down.**
 ```
 
@@ -59,6 +77,28 @@ $V_{sat} = \pm10$ V, $R = 1$ kΩ, $C = 0.25$ µF, divider of two 2 kΩ. Describe
 :::step Half period: distance 15, then 5.
 $0.25\ln3 = 0.275$ ms
 :::answer $\ans{\text{square wave } \pm10\ \text{V},\ T = 0.55\ \text{ms}}$
+:::more **A ball between two walls that gets slower toward each wall.**
+
+**Wrong turns**
+- T = 0.275.
+- 2RC ln 2.
+- ±5 as rails.
+
+**Formula:** T = 2RC ln((1 + β)/(1 − β)) = 0.5 ln 3 = 0.549 ms ✓: f = 1.82 kHz.
+
+**Rails do not matter** (if equal) ✓: MCQ: frequency independent of the supply: distances scale together.
+
+**Capacitor wave:** ±5 V, curved triangle.
+
+**β = 0.462:** ln = 1: T = 2RC ✓ handy.
+
+**Unequal charging resistors** (with diodes): duty changes.
+
+**Small β:** nearly a straight triangle: T ≈ 4βRC.
+
+**Top frequency** limited by slew rate: 20 V at 0.5 V/µs = 40 µs: so up to some kHz ✓.
+
+**Name:** astable multivibrator, relaxation oscillator.
 :::remember **15 over 5: ln 3.**
 ```
 
@@ -74,6 +114,26 @@ $\ln(2.4/1.6) = 0.405$
 :::step Period.
 $0.47\times0.674 = 0.317$ ms
 :::answer $\ans{f = 3158\ \text{Hz}}$
+:::more **Filling is quick, emptying slow:** because the goals lie at different distances.
+
+**Wrong turns**
+- Goal 2.4 in the logarithm.
+- 2 · one half.
+- log₁₀.
+
+**Finish:** 0.47 · (0.268 + 0.405) = 0.3166 ms: 3158 Hz ✓.
+
+**Duty (output high = charging):** 0.268/0.673 = 39.8% ✓: likely second part.
+
+**One formula:** τ ln[(V_DD − V_L)V_H/((V_DD − V_H)V_L)] ✓.
+
+**For 50% duty** the limits must lie evenly around 2.5 V: e.g. 1.6 and 3.4.
+
+**R changed to 1 kΩ:** ten times faster.
+
+**Why no input current?** CMOS; with TTL it flows and spoils it ✓ (next example ignores it).
+
+**General law:** t = τ ln(distance at start/distance at end) to the **goal** ✓: this sentence solves all eight examples of the lesson.
 :::remember **Up and down are not equal when the limits are not in the middle.**
 ```
 
@@ -85,6 +145,22 @@ A TTL Schmitt inverter has limits 0.9 and 1.7 V, 10 kΩ and 0.1 µF. For how lon
 :::step Logarithm.
 $\ln(1.7/0.9)$
 :::answer $\ans{0.64\ \text{ms}}$
+:::more **Only the way down is asked.**
+
+**Wrong turns**
+- High time: ln((V_OH − 0.9)/(V_OH − 1.7)): other goal.
+- Whole period.
+- ln(0.9/1.7) negative.
+
+**Finish:** 1 ms · ln 1.889 = 0.636 ms ✓.
+
+**High time with 5 V:** ln(4.1/3.3) = 0.217 ms: period 0.85: f = 1.17 kHz ✓; duty 25%.
+
+**Why was only the low time asked?** TTL's high level is uncertain (3.4 to 5 V); the low way depends only on the limits ✓.
+
+**Reading the inverter:** input high (above 1.7) → output low → capacitor empties → at 0.9 output high ✓: tell yourself this story each time.
+
+**R too large for TTL:** input current lifts the input: may never fall below 0.9: in practice R < 500 Ω ✓: real life differs from the exam.
 :::remember **Output low = input falling.**
 ```
 
@@ -100,6 +176,26 @@ $6.25/2.5 = 2.5$
 :::step Divide.
 $2/2.5$
 :::answer $\ans{0.8}$
+:::more **A road with different speed limits for going and coming back.**
+
+**Wrong turns**
+- Same limits.
+- Diodes with 0.7: ideal here.
+- Difference of times before forming ratios ✓: e^(a − b) = e^a/e^b.
+
+**Finish:** negative: from 1.25 to −2.5, goal −5: 6.25/2.5 = 2.5; ratio 2/2.5 = 0.8 ✓.
+
+**Times:** 0.693 and 0.916 RC: T = 1.609 RC = RC ln 5 ✓: product 2 · 2.5 = 5.
+
+**Duty:** 43%.
+
+**Limits:** + side ¼ of 5, − side ½ of −5 ✓: smaller resistor → larger share.
+
+**Why ask in this strange form?** So that no logarithm is needed: an exact number ✓: recognise: "e to the power" = just divide the distances.
+
+**If both were 1 kΩ:** ratio 1.
+
+**Capacitor's mean** is negative.
 :::remember **No logarithm needed.**
 ```
 
@@ -138,6 +234,26 @@ $R_B = 3.6$ kΩ
 :::step High time is three times as long.
 $R_A + R_B = 3R_B$
 :::answer $\ans{R_B = 3.6\ \text{k}\Omega,\ R_A = 7.2\ \text{k}\Omega}$
+:::more **An hourglass with two necks:** sand comes in through A and B, goes out through B alone.
+
+**Wrong turns**
+- D = R_B/(R_A + 2R_B).
+- R_A = 3.6.
+- 1.1 RC: one-shot formula ✓.
+
+**Finish:** 0.693 · R_B · 10 n = 25 µs: 3.6 kΩ; R_A = 7.2 ✓.
+
+**Check:** f = 1.44/((7.2 + 7.2) k · 10 n) = 10 kHz ✓.
+
+**D always above 50%** in the standard circuit ✓: with a diode across R_B: any value: MCQ.
+
+**D = ⅔:** R_A = R_B.
+
+**Where does ln 2 come from?** Between ⅓ and ⅔: distances 2 : 1 ✓: independent of the supply: 5 to 15 V.
+
+**Inside:** three resistors of 5 kΩ (hence the name, so they say), two comparators, a flip-flop, a transistor ✓.
+
+**R_A not below 1 kΩ:** the transistor's current.
 :::remember **D = 0.75: R_A = 2R_B.**
 ```
 
@@ -153,6 +269,26 @@ $20$ and $5.45$
 :::step Time.
 $10\ln(20/5.45)$
 :::answer $\ans{t = 13\ \mu\text{s},\ \text{from } +5\ \text{to } -5\ \text{V}}$
+:::more **A race with a known start, a known goal and a flag on the way.**
+
+**Wrong turns**
+- Limit −4.55 ✓: output +5 at first since − is at −10.
+- 5 V: divider forgotten: 13.9 µs.
+- Start 0.
+
+**Finish:** 20/5.45 = 3.67; ln = 1.299: 13 µs ✓.
+
+**100/110:** the larger share: the 10 kΩ lies at the output side ✓: read which resistor is where.
+
+**After the switch** the limit is −4.55: hysteresis: no way back until discharged ✓: a one-time delay.
+
+**Reaches zero volts at:** 6.93 µs.
+
+**Zeners back to back:** 4.3 + 0.7 = 5 ✓: exact levels, independent of the supply.
+
+**Use:** power-on reset, delay timer.
+
+**Change:** τ doubled: 26 µs; goal 15 V: ln(25/10.45) = 0.87 ✓.
 :::remember **Time = τ ln(start distance / end distance).**
 ```
 
@@ -174,6 +310,26 @@ down to $-10$ V
 :::step Input negative: only the Zener carries the current. It holds 5 V.
 $+5$ V
 :::answer $\ans{+5\ \text{V and}\ -10\ \text{V}}$
+:::more **A crossroad with one-way streets:** the sign of the current chooses the street.
+
+**Wrong turns**
+- ±10.
+- ±5.
+- 5.7: ideal diodes.
+
+**Finish:** from −10 V to +5 V ✓.
+
+**Negative input in detail:** −1 V: current 1 mA: Zener at once 5 V: output +5 as soon as v_i < 0 ✓: a jump at zero: square on top, sine below.
+
+**Average output:** ½ · 5 − 10/π = 2.5 − 3.18 = −0.68 V ✓: possible second part.
+
+**Other relatives:** precision rectifier: diode in the loop: 0.7 V divided by A ✓: rectifies millivolts; clamp; log amplifier.
+
+**Without any path for one sign:** output runs to the rail ✓: look for this.
+
+**Zener current:** up to 10 mA: 50 mW.
+
+**Method:** for each sign draw the circuit anew with only the open way ✓.
 :::remember **Treat each sign as a circuit of its own.**
 ```
 

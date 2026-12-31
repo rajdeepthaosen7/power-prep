@@ -91,6 +91,29 @@ $x[2] = 2$
 :::step Where can the sum fail? $z^{-1} = 1/z$ and $z^{-2} = 1/z^2$ blow up only at $z = 0$
 fails only at $z = 0$
 :::answer $\ans{x[n] = \{3, 1, 2\}}$ at $n = 0, 1, 2$; it converges for every $z$ except $z = 0$. A list with a finite number of samples is a finite sum, so it can only fail where a single term blows up.
+:::more **Numbered pigeonholes:** z⁻² only says "hole number 2".
+
+**Wrong turns**
+- x[−1] = 1: sign of the exponent.
+- "Converges everywhere": not at 0 ✓.
+- 2z⁻² read as (2z)⁻².
+
+**Values at special places:** z = 1: 6 = sum of the samples; z = −1: 3 − 1 + 2 = 4: sum with changing signs ✓.
+
+**If the list began at n = −1:** z(3 + z⁻¹ + 2z⁻²) = 3z + 1 + 2/z: fails at 0 **and** at ∞ ✓: ROC 0 < |z| < ∞: MCQ on finite sequences:
+
+| samples at | not at |
+|---|---|
+| only n ≥ 0 | z = 0 |
+| only n ≤ 0 | z = ∞ |
+| both sides | 0 and ∞ |
+| only n = 0 | converges everywhere |
+
+✓.
+
+**As a filter:** FIR with coefficients 3, 1, 2: always stable: poles only at 0.
+
+**In products** the holes are added: z⁻¹ · z⁻² = z⁻³ ✓: convolution.
 :::remember **The factor at z⁻ⁿ is x[n].**
 ```
 
@@ -154,6 +177,26 @@ $X(z) = \dfrac{z}{z - 3}$
 :::step ROC: $|z| > |a|$
 $|z| > 3$
 :::answer $\ans{X(z) = \dfrac{z}{z-3},\ |z| > 3}$. The unit circle ($|z| = 1$) is **not** in the ROC, so this signal has no DTFT; that fits, since $3^n$ grows without limit. Trap: $|z| < 3$ belongs to the left-sided signal $-3^n u[-n-1]$ (Pair 4 below).
+:::more **A brake must be stronger than the hill is steep.**
+
+**Wrong turns**
+- |z| < 3.
+- 1/(z − 3): this is 3^(n−1)u[n − 1] ✓: one step later: a frequent slip.
+- "No transform, because it grows."
+
+**From the sum:** Σ(3/z)ⁿ = 1/(1 − 3/z), if |3/z| < 1 ✓: school series.
+
+**Test with the first samples:** z/(z − 3) = 1 + 3/z + 9/z² ✓.
+
+**A bank account** with 200% interest: y[n] = 3y[n − 1], start 1: the same pole 3.
+
+**Pole outside the circle + causal = unstable** ✓.
+
+**With −3ⁿu[−n − 1]:** same formula, |z| < 3: this one has a DTFT ✓: the signal dies toward the left.
+
+**Which signals have no transform at all?** Those that grow faster than any aⁿ: 2^(n²) ✓.
+
+**Link:** z = e^(sT): a = 3, T = 1: s = ln 3 = 1.1: right half plane.
 :::remember **aⁿu[n] → z/(z − a), |z| > |a|.**
 ```
 
@@ -168,6 +211,31 @@ $\dfrac{z}{z - (-0.5)} = \dfrac{z}{z + 0.5}$
 :::step ROC: $|z| > |-0.5|$
 $|z| > 0.5$
 :::answer $\ans{\dfrac{z}{z + 0.5},\ |z| > 0.5}$. A pole on the **negative** real axis means a sign that flips every sample. Trap: $\dfrac{z}{z + 1}$ is $(-1)^n u[n]$, not the step.
+:::more **A ball thrown to and fro, weaker each time.**
+
+**Wrong turns**
+- z/(z − 0.5).
+- |z| > −0.5: a radius is positive ✓.
+- (−0.5)ⁿ and −(0.5)ⁿ mixed: the second is all negative ✓.
+
+**Sum of the samples:** z = 1: 1/1.5 = 0.667 ✓.
+
+**Where on the plane?**
+
+| pole | sample pattern |
+|---|---|
+| +0.5 | quiet decay |
+| −0.5 | flipping decay |
+| ±j0.5 | period of 4, decaying |
+| 0 | gone after one step |
+
+✓ picture question.
+
+**Frequency view:** large at ω = π: 1/(1 − 0.5) = 2; at 0: 0.667: high-pass ✓.
+
+**Continuous systems** know no such pole on the negative axis: a sampled system can swing with half the sampling rate: "ringing" in digital control ✓.
+
+**First order recursion:** y[n] = −0.5y[n − 1] + x[n].
 :::remember **z − (−0.5) = z + 0.5.**
 ```
 
@@ -247,6 +315,24 @@ $\dfrac{1}{1 + z^{-2}}$
 :::step Geometric series with $q = -z^{-2}$
 $1 - z^{-2} + z^{-4} - z^{-6} + \dots$
 :::answer $\ans{X(z) = \dfrac{z^2}{z^2 + 1}}$, ROC $|z| > 1$. Reading the labels: $x[0] = 1$, $x[2] = -1$, $x[4] = 1$, odd samples 0. Exactly $1, 0, -1, 0, 1$ ✓.
+:::more **A clock hand moving by quarters:** right, up, left, down: only the shadow on the floor is seen: 1, 0, −1, 0.
+
+**Wrong turns**
+- z/(z² + 1): this is the **sine**: 0, 1, 0, −1 ✓.
+- ROC |z| > 0.
+- Poles ±1.
+
+**Poles at ±j:** on the unit circle at ±90° ✓: angle of the pole = digital frequency.
+
+**General:** cos: z(z − cos ω₀)/(z² − 2z cos ω₀ + 1); sine: z sin ω₀ over the same ✓: test both at n = 0: cos gives 1, sine 0.
+
+**With ω₀ = 0:** z(z − 1)/(z − 1)² = z/(z − 1): the step ✓; ω₀ = π: z/(z + 1).
+
+**Damped by rⁿ:** z² − 2rz cos ω₀ + r² ✓.
+
+**As a machine:** y[n] = −y[n − 2]: started once, it swings for ever: digital oscillator: two memory cells ✓.
+
+**Final value theorem** may not be used: poles on the circle.
 :::remember **cos: z(z − cos ω₀)/(z² − 2z cos ω₀ + 1).**
 ```
 
@@ -302,6 +388,26 @@ $y = \{1, 2, 1\}$ at $n = 4, 5, 6$
 :::step There is no $z^{-3}$ term
 $y[3] = 0$
 :::answer $\ans{y[3] = 0}$. Sense check: a system that only delays by 4 has nothing to show before $n = 4$. Trap: delaying by 3 instead of 4.
+:::more **A letter that needs four days:** on day 3 the box is still empty.
+
+**Wrong turns**
+- 1 or 2: list read without delay.
+- z⁺⁴.
+- y[3] = x[3] = 0: right number, wrong reason ✓.
+
+**y[5] = 2** ✓ the likely sister question.
+
+**General:** y[n] = x[n − 4].
+
+**Two systems in a row:** z⁻³ · z⁻¹ = z⁻⁴ ✓.
+
+**With h = {1, 0, 0, 0, 0.5}:** echo: y = {1, 2, 1, 0, 0.5, 1, 0.5} ✓: sound engineers make echo so.
+
+**Delay in hertz:** 4 samples at 8 kHz = 0.5 ms.
+
+**Size** |z⁻⁴| = 1 on the circle; phase −4ω: linear ✓.
+
+**Poles of z⁻⁴:** four at the origin: harmless for stability, but delay eats phase in a control loop: a digital controller with one step delay has a pole at 0 and less margin ✓.
 :::remember **First output at n = 4.**
 ```
 
@@ -316,6 +422,30 @@ $\dfrac{z^{-k}}{1 - \frac14 z^{-1}}$
 :::step $z^{-k}$ only adds trouble at $z = 0$, which is already outside $|z| > \tfrac14$
 ROC unchanged
 :::answer $\ans{|z| > 1/4}$. The delayed signal still runs forward in time, so its ROC is still outside the pole at $\tfrac14$. Trap: $|z| > 4$ uses $1/(1/4)$; the pole is at $\tfrac14$, not 4. (An **advance**, $k < 0$, would instead remove $z = \infty$ from the ROC, because $z^{|k|}$ blows up there.)
+:::more **A late train is as fast as a punctual one.**
+
+**Wrong turns**
+- |z| > 4.
+- |z| > ¼ + k.
+- Empty.
+
+**Exception:** z = 0 or ∞ may join or leave ✓: advance (k < 0): z^|k| makes ∞ bad; if the ROC contained z = 0 (left-sided), a delay takes it out.
+
+**Compare with other operations**
+
+| operation | ROC |
+|---|---|
+| delay | same |
+| aⁿx[n] | × \|a\| |
+| x[−n] | 1/radius |
+| n x[n] | same |
+| sum | at least the overlap |
+
+✓: "ROC of x[−n]": |z| < 4: here the 4 has its place!
+
+**Overlap may grow** by cancelling: u[n] − u[n − 1] = δ[n]: whole plane ✓: statement question.
+
+**In continuous time** the same: e^(−st₀) never changes the strip.
 :::remember **ROC stays, only z = 0 may be lost.**
 ```
 
@@ -336,6 +466,26 @@ $\dfrac{z}{z - 0.5}$
 :::step ROC: $|2z| > 1$
 $|z| > 0.5$
 :::answer $\ans{\dfrac{z}{z - 0.5},\ |z| > 0.5}$: the same as Pair 3 ✓. In the same way, $r^n\cos(\omega_0 n)u[n]$ (a dying wave) has its poles pulled in from the unit circle to radius $r$.
+:::more **Same tune, record played with the volume turned down step by step.**
+
+**Wrong turns**
+- z/0.5 written as 0.5z.
+- X(0.5z).
+- ROC |z| > 2.
+
+**Check with samples:** 1, 0.5, 0.25 ✓.
+
+**Why z/a?** Σ aⁿx[n]z⁻ⁿ = Σ x[n](z/a)⁻ⁿ ✓: one line proof.
+
+**Poles move:** p → a p ✓: 1 → 0.5.
+
+**With a = e^(jω₀):** poles turn instead of shrinking: modulation ✓. With a = −1: z → −z: low-pass becomes high-pass.
+
+**Damped cosine:** 0.9ⁿcos(πn/2)u[n]: z²/(z² + 0.81) ✓ from example 4 in one step.
+
+**Continuous counterpart:** e^(−at)x(t) ↔ X(s + a): shift there, stretch here ✓: because z = e^s.
+
+**Use:** testing stability with reserve: "all poles within 0.9": put z → 0.9z and test the unit circle ✓.
 :::remember **aⁿx[n] → X(z/a).**
 ```
 
@@ -384,6 +534,31 @@ $z^{-1} + 2z^{-2}$
 :::step Add
 $Y = 1 + 3z^{-1} + 2z^{-2}$
 :::answer $\ans{y = \{1, 3, 2\}}$. Check by direct convolution: $y[1] = x[0]h[1] + x[1]h[0] = 2 + 1 = 3$ ✓. Convolving short sequences is just multiplying polynomials in $z^{-1}$.
+:::more **Multiplying 11 by 12 on paper:** 132 ✓ the same digits!
+
+**Wrong turns**
+- {1, 2}: term by term.
+- Length 2: it is 2 + 2 − 1 = 3 ✓.
+- Carries: with larger numbers do not carry over.
+
+**Table method**
+
+| | 1 | 2 |
+|---|---|---|
+| 1 | 1 | 2 |
+| 1 | 1 | 2 |
+
+add along the slanted lines: 1, 3, 2 ✓.
+
+**Sum check:** 2 · 3 = 6 = 1 + 3 + 2 ✓; changing signs: 0 · (−1) = 0 = 1 − 3 + 2 ✓.
+
+**Backward (deconvolution):** Y/X: divide polynomials: h found from y and x ✓: GATE: "x = {1, 1}, y = {1, 3, 2}: find h".
+
+**Start points add:** if x starts at −1 and h at 2: y at 1.
+
+**Order does not matter:** commutative.
+
+**ROC:** all but 0.
 :::remember **Collect equal powers.**
 ```
 
@@ -444,6 +619,31 @@ $\dfrac{1}{1 - 0.5} = \dfrac{1}{0.5}$
 :::step Divide
 $2$
 :::answer $\ans{x[0] = 0,\ x[\infty] = 2}$. The picture above shows this very signal: it starts at 0 and climbs to 2 ✓.
+:::more **Look at the first page and the last page of the book** without reading the rest.
+
+**Wrong turns**
+- x[0] = 1: tops cancelled carelessly.
+- (z − 1) forgotten: ∞.
+- Used with a pole at 2: gives a number, but the signal grows ✓: the trap.
+
+**x[1]:** z · X(z) at ∞ = 1 ✓ (if x[0] = 0).
+
+**Final value in words:** 2 = height of the step part: residue at z = 1 of X/z · 1 ✓.
+
+**Table: when is the final value allowed?**
+
+| poles | allowed |
+|---|---|
+| inside | yes: 0 |
+| one at z = 1, rest inside | yes |
+| z = −1 or on the circle elsewhere | no: swings |
+| outside | no |
+
+✓.
+
+**Steady error of digital control loops** is calculated just so.
+
+**Continuous cousin:** lim s X(s), s → 0: here (z − 1)X, z → 1.
 :::remember **End: (z − 1)X at z = 1, only if the rest is inside the circle.**
 ```
 
@@ -494,6 +694,22 @@ $X(z) = \dfrac{2z}{z - 1} - \dfrac{2z}{z - 0.5}$
 :::step Causal, so both terms are right-sided: use Pairs 2 and 3
 $x[n] = 2u[n] - 2(0.5)^n u[n]$
 :::answer $\ans{x[n] = 2(1 - 0.5^n)u[n]}$ (rises to 2). Checks: $x[0] = 2(1 - 1) = 0$ ✓ (initial value theorem); $x[\infty] = 2$ ✓ (final value theorem).
+:::more **Bake a small cake for the table:** the table knows only pieces with a z on top.
+
+**Wrong turns**
+- Not divided by z: 1/(z − 1) pieces: gives u[n − 1]: also right, but harder ✓.
+- B = +2.
+- Left-sided.
+
+**Checks:** x[0] = 0, x[1] = 1, x[2] = 1.5, x[3] = 1.75 ✓ against long division (example 13).
+
+**As a system:** y[n] = 0.5y[n − 1] + step delayed by one: fills up to 2 ✓: digital RC circuit.
+
+**Shortcut for two simple poles:** z/((z − a)(z − b)) ↔ (aⁿ − bⁿ)/(a − b) ✓: (1 − 0.5ⁿ)/0.5: in one line: learn it.
+
+**If top is z²:** ↔ (a^(n+1) − b^(n+1))/(a − b) ✓: one step earlier.
+
+**Fibonacci:** a, b = 1.618, −0.618: just this formula ✓: rabbits by z-transform.
 :::remember **X/z, cover-up, times z.**
 ```
 
@@ -518,6 +734,22 @@ $B = 1$
 :::step Multiply back by $z$ and read the table
 $x[n] = 2(0.5)^n u[n] + (0.25)^n u[n]$
 :::answer $\ans{x[n] = [2(0.5)^n + (0.25)^n]u[n]}$. Check: $x[0] = 2 + 1 = 3$, and $\lim_{z\to\infty}X(z) = 3z^2/z^2 = 3$ ✓.
+:::more **Two leaking buckets with different holes.**
+
+**Wrong turns**
+- Top 3z² − z divided wrongly: 3z − 1 ✓.
+- Signs of B.
+- A + B not tested: must be 3 = x[0] ✓.
+
+**Check x[1]:** 2 · 0.5 + 0.25 = 1.25; by division: 3z² − z over z² − 0.75z + 0.125: 3, then −1 + 2.25 = 1.25 ✓.
+
+**Final value** 0.
+
+**Sum of all samples:** X(1) = 2/(0.5 · 0.75) = 5.33 = 4 + 1.333 ✓.
+
+**Slow term** 0.5ⁿ rules after a few steps: n = 5: 0.0625 against 0.001.
+
+**With z⁻¹ given:** (3 − z⁻¹)/((1 − 0.5z⁻¹)(1 − 0.25z⁻¹)): cover-up with z⁻¹ = 2: (3 − 2)/(1 − 0.5) = 2 ✓; z⁻¹ = 4: (3 − 4)/(1 − 2) = 1 ✓: many find this way quicker: no dividing by z.
 :::remember **Check: x[0] = X at z → ∞.**
 ```
 
@@ -530,6 +762,24 @@ $\dfrac{z}{(z-0.5)^2} = 2\times\dfrac{0.5z}{(z - 0.5)^2}$
 :::step Read Pair 5
 $x[n] = 2n(0.5)^n u[n]$
 :::answer $\ans{x[n] = 2n(0.5)^n u[n]}$: 0, 1, 1, 0.75, 0.5, … Check by the initial value theorem: $X \approx z/z^2 \to 0$, so $x[0] = 0$ ✓.
+:::more **Two pushes at the same rhythm:** first it rises, then the decay wins.
+
+**Wrong turns**
+- n(0.5)ⁿ: factor 1/a forgotten ✓.
+- (n + 1)(0.5)ⁿ: this belongs to z²/(z − 0.5)² ✓.
+- 2(0.5)ⁿ.
+
+**Another way to write:** n(0.5)^(n−1) ✓: easier to remember: derivative of aⁿ with respect to a: exactly how the pair arises.
+
+**Greatest value:** n = 1 and 2: both 1 ✓.
+
+**Sum:** z = 1: 1/0.25 = 4.
+
+**By convolution:** (0.5)ⁿu * (0.5)ⁿu = (n + 1)(0.5)ⁿ; one step later: n(0.5)^(n−1) ✓.
+
+**Double pole at 1:** n u[n]: the ramp: z/(z − 1)² ✓; on the circle twice → unstable.
+
+**Triple:** n(n − 1)/2 · a^(n−2) ↔ z/(z − a)³ ✓ pattern of Pascal.
 :::remember **naⁿ ↔ az/(z − a)².**
 ```
 
@@ -560,6 +810,22 @@ $1.75z^{-3}$
 :::step Quotient so far
 $X(z) = 0 + z^{-1} + 1.5z^{-2} + 1.75z^{-3} + \dots$
 :::answer $\ans{x[0] = 0,\ x[1] = 1,\ x[2] = 1.5,\ x[3] = 1.75}$. Check with the partial-fraction answer $2(1 - 0.5^n)$: $n = 3$ gives $2(1 - 0.125) = 1.75$ ✓.
+:::more **Paying out coins one by one:** each step gives one sample.
+
+**Wrong turns**
+- First sample taken as x[0] = 1: the first term is z⁻¹: x[0] = 0 ✓.
+- Divided in rising powers: gives the left-sided signal ✓: order of the division = choice of the ROC.
+- Signs when subtracting.
+
+**Quicker: recursion:** X(z² − 1.5z + 0.5) = z: x[n] = 1.5x[n − 1] − 0.5x[n − 2] with x[1] = 1: 0, 1, 1.5, 1.75, 1.875 ✓: ten seconds: use this always.
+
+**What is it good for?** If only x[3] is asked, or roots are ugly.
+
+**Differences:** 1, 0.5, 0.25: halving: the end is 2 ✓.
+
+**A computer** does just that: a filter program is a long division that never ends.
+
+**Limit:** gives no formula for x[n].
 :::remember **Good when only the first few are asked.**
 ```
 

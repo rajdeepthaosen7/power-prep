@@ -49,6 +49,24 @@ $60^\circ$
 :::answer
 $I_A = 10$ A, $I_B = 5$ A, $I_C = 10$ A, and $\ans{I_N = 5\angle60^\circ\ \text{A}}$.
 Sense check: if phase B also took 10 A, the load would be balanced and $I_N = 0$. Phase B is "short" by 5 A, and the neutral carries exactly 5 A, pointing opposite to the missing 5 A ($-5\angle-120^\circ = 5\angle60^\circ$) ✓. Adding plain numbers ($10 + 5 + 10 = 25$ A) is the classic mistake.
+:::more **Three families with a common waste pipe:** what they do not balance among themselves runs back there.
+
+**Wrong turns**
+- 10 + 5 + 10 = 25: sizes added.
+- 10 − 5 by simple difference: right by luck here ✓ (two equal, one smaller by 5: difference 5).
+- Sign: I_N back to the source = sum.
+
+**Shortcut for R loads:** subtract the balanced part: 5 A in all cancels; left 5∠0° and 5∠120°: sum 5∠60° ✓: in the head.
+
+**Formula:** √(a² + b² + c² − ab − bc − ca) = √(225 − 200) = 5 ✓ for equal pf.
+
+**Only one phase loaded:** neutral = that current.
+
+**With third harmonics** (computers, LED): they add: neutral up to 1.7 times the phase current ✓: modern danger: neutral must not be thinner.
+
+**Different pf** can make a neutral current even with equal amperes ✓: MCQ.
+
+**Neutral broken:** next examples: then voltages go wild.
 :::remember **I_N = sum as arrows.**
 ```
 
@@ -118,6 +136,24 @@ $\sqrt{13125} = 114.6$ V
 :::answer
 $\ans{V_{N'N} = 25\ \text{V}}$; the heavy phase A gets $\ans{75\ \text{V}}$, phases B and C get $\ans{114.6\ \text{V}}$ each (C by the same working with $+j86.6$).
 Sense check by KCL: $I_A = 75/10 = 7.5$ A; $I_B = (-75 - j86.6)/20 = -3.75 - j4.33$; $I_C = -3.75 + j4.33$. Sum: $7.5 - 3.75 - 3.75 = 0$ and $-4.33 + 4.33 = 0$ ✓.
+:::more **A tug of war with a loose knot:** the strongest pulls the knot to its side and has less rope tension left.
+
+**Wrong turns**
+- Average of voltages.
+- Series thinking.
+- V_N′N subtracted in the wrong direction: A would get 125.
+
+**Finish:** V_BN′ = √(75² + 86.6²) = 114.6 V, V_CN′ too ✓.
+
+**Currents:** 7.5; 5.73; 5.73 A; A: the two light ones together give just 7.5 against A ✓.
+
+**Meaning at home (230 V):** heavy phase 172 V, light ones 263 V: lamps and TVs die: broken neutral: the most common cause of burnt devices in a street ✓.
+
+**Extremes:** Z_A = 0: V_A = 0, others 173 (line voltage); Z_A = ∞: 150 V at the gap, others 86.6 ✓ next example.
+
+**Millman** = weighted mean of the three corner voltages, weights 1/Z ✓: picture: centre of mass of the triangle.
+
+**With neutral of 0 Ω:** no shift.
 :::remember **Broken neutral: light phases burn out.**
 ```
 
@@ -148,6 +184,24 @@ $\sqrt{22500} = 150$ V
 :::answer
 $\ans{86.6\ \text{V}}$ across $Z_A$ (not 100 V: the star point has shifted to the middle of line AB). The open gap sees $\ans{150\ \text{V}}$, which is $1.5$ times the phase voltage.
 With a neutral, $Z_A$ would still get its full 100 V.
+:::more **Two swimmers share the pool that was made for three.**
+
+**Wrong turns**
+- 100 V each.
+- 57.7.
+- Gap 100.
+
+**Gap:** √(75² + 129.9²) = 150 V ✓ = 1.5 V_ph: height of the equilateral triangle: learn the picture: star point lies in the middle of side AB; C is at the far tip.
+
+**Power:** before 3 kW (3 · 100²/10); now 2 · 750 = 1.5 kW: half ✓ (example 5 of the last lesson).
+
+**A running motor with one phase lost:** keeps turning, current up by √3 or more, burns in minutes: single-phasing relay ✓.
+
+**With neutral:** A and B stay at 100 V: 2 kW.
+
+**Unequal Z_A = 10, Z_B = 20:** 57.7 and 115.5 V: series rule.
+
+**Fuse blown indicator:** the voltage across the blown fuse is up to line size: a glow lamp across it lights ✓.
 :::remember **Each gets half of V_L: 86.6%.**
 ```
 
@@ -182,6 +236,23 @@ $40\angle-60^\circ\ \Omega$
 :::answer
 $\ans{Z_C = 40\angle-60^\circ\ \Omega}$ (a capacitive load).
 Trap: guessing $Z_C = Z_B$. Equal $Z_B$ and $Z_C$ with a different $Z_A$ always shifts the neutral.
+:::more **Which third friend keeps the table level?**
+
+**Wrong turns**
+- Z_C = 40∠60°: conjugate forgotten.
+- Equal impedances only: "balance needs equal Z": no: zero shift needs only that the currents close ✓.
+
+**Finish:** Z_C = 1/0.025∠60° = 40∠−60° Ω ✓: B inductive, C capacitive, mirror images.
+
+**Check:** I_A = 0.05V; I_B = 0.025V∠180°; I_C = 0.025V∠(120° + 60°) = 0.025V∠180° ✓ sum 0.
+
+**In parts:** Z_B = 20 + j34.6, Z_C = 20 − j34.6.
+
+**Technical use:** a single-phase load (R on one line pair) can be made to look balanced by an L and a C on the other two: **Steinmetz circuit**: induction furnaces, railways ✓: X = √3 R.
+
+**Total power:** 0.05V² + 2 · V² · 20/1600 = 0.075V²: A gives two thirds.
+
+**If sequence is reversed** it all fails ✓: these circuits know the order.
 :::remember **Choose Y_C so that ΣVY = 0.** The size alone is not enough, the angle too.
 ```
 
@@ -217,6 +288,26 @@ $5 + j8.66$; size 10 A
 :::answer
 $\ans{I_A = 10\ \text{A}}$, $\ans{I_B = 17.3\ \text{A}}$, $\ans{I_C = 10\ \text{A}}$. Line B feeds both loads, so it carries the most.
 Sense check: $10 + (-15 - j8.66) + (5 + j8.66) = 0$ ✓ (KCL).
+:::more **Two bridges meet at town B:** all traffic of both goes through it.
+
+**Wrong turns**
+- 10, 10, 10.
+- I_B = 20 or 10: sum or difference of sizes.
+- I_C = 0 because CA is open.
+
+**Check:** 10 + (−15 − j8.66) + (5 + j8.66) = 0 ✓.
+
+**By geometry:** two equal currents 120° apart, subtracted: √3 ✓.
+
+**Power:** 2 · 10² · 10 = 2 kW: ⅔ of the full delta ✓.
+
+**Do not mix up** with the open-delta **transformer** (source side): there 57.7% ✓.
+
+**Angles between line currents:** A 0°, B −150°, C 60°: not 120°: unbalanced; negative sequence: ⅓ of 10√3 = 5.8 A.
+
+**No neutral, so no zero sequence** ✓.
+
+**Two wattmeters** still measure right: common line B: W_A = V_AB I_A = 1000, W_C = 100 · 10 = 1000 ✓ 2 kW.
 :::remember **Line at the common corner: √3 times.**
 ```
 
@@ -265,6 +356,26 @@ $\sqrt{1608} = 40.1$ V
 :::answer
 Lamp on B: $\ans{149.6\ \text{V}}$ (bright). Lamp on C: $\ans{40.1\ \text{V}}$ (dim). Ratio about 3.7 : 1, easy to see.
 **Rule:** with the capacitor on A, the **bright lamp is on the phase that comes next after A**. If B is bright, the sequence is ABC; if C is bright, it is ACB.
+:::more **A crooked table tells which leg is short.**
+
+**Wrong turns**
+- 100 V each.
+- "Bright lamp = phase C": the capacitor phase is A, then **B**right is **B**: memory: capacitor, bright, dark ✓.
+- With a coil in place of C: order turned round.
+
+**Sum of lamp voltages** 190: not equal to anything: phasors.
+
+**Millman:** Y_A = j/R, others 1/R: (j − 1)/(2 + j) · 100 = 100(−0.2 + j0.6) ✓.
+
+**Power of the lamps:** 14 : 1.
+
+**At 230 V:** 344 and 92 V: so use two lamps in series per branch, or the bright one burns ✓ practical.
+
+**Rotating type:** a small induction motor with a disc: shows direction.
+
+**Why does it matter?** Pumps run backward, lifts go down instead of up, two generators in parallel with a wrong order: short circuit ✓.
+
+**Phone app?** No: a cheap tester with three LEDs does it.
 :::remember **Capacitor on A: bright lamp is B.**
 ```
 
@@ -295,6 +406,34 @@ $60^\circ$
 $200\times0.5 = 100$ V
 :::answer
 $\ans{V_L = 100\ \text{V}}$, the same as the phase voltage. Sense check: neighbouring tips and the centre form an equilateral triangle (60° at the centre, two equal sides), so all three sides are equal ✓.
+:::more **A cake cut into six pieces:** the edge of a piece is as long as its side.
+
+**Wrong turns**
+- √3 · 100: only for three.
+- 200 · sin 60°.
+- Line opposite: 200 V.
+
+**General table**
+
+| phases | V_L (neighbours)/V_ph |
+|---|---|
+| 2 (180°) | 2 |
+| 3 | 1.732 |
+| 4 | 1.414 |
+| 6 | 1 |
+| 12 | 0.518 |
+
+✓.
+
+**All voltages in the six-phase star:** 100 (neighbour), 173 (next but one), 200 (opposite) ✓ typical MCQ.
+
+**What for?** Rectifiers: more pulses, smoother dc; six-phase lines carry 1.73 times more over the same corridor.
+
+**Mesh connection:** I_L = 2I_ph sin(180°/n): six: equal ✓ dual.
+
+**From three to six phases:** transformer with centre-tapped secondaries.
+
+**Two-phase (90°)** is not in this table: it is half of a four-phase system: 1.414 ✓.
 :::remember **V_L = 2V sin(180°/n).**
 ```
 
@@ -330,6 +469,26 @@ $400$ W
 :::answer
 $\ans{p = 400\ \text{W}}$, **constant**. Each phase alone pulses between 0 and 400 W; together they never move.
 Trap: looking at one phase only ($400\sin^2\omega t$) and calling that the answer.
+:::more **One breathes in while the other breathes out.**
+
+**Wrong turns**
+- 400 sin²: one phase.
+- 200: average of one.
+- 800.
+
+**rms view:** each 70.7 V · 2.83 A = 200 W: two: 400 ✓.
+
+**If φ ≠ 0:** 400 cos φ: also constant ✓.
+
+**So constant power needs:** balanced and at least two phases at 90° ✓; single phase never.
+
+**Two-phase motors:** servo motors, old ceiling fans with capacitor: the capacitor makes the second phase: the torque becomes smoother.
+
+**Tesla's first system** was two-phase; three-phase won: three wires instead of four, or three with one thicker ✓ (example 10).
+
+**Link:** Scott connection: from three phases to two: for furnaces and railways.
+
+**αβ transformation:** every balanced three-phase system can be calculated as such a two-phase one: base of modern drives ✓.
 :::remember **Two phases at 90°: constant power too.**
 ```
 
@@ -350,6 +509,24 @@ $\phi_2 = 20^\circ$
 :::answer
 $\ans{\phi_2 = 20^\circ}$, the same angle as in $i_1$. In general $I_m\sin(\omega t - \phi_1)$ and $I_m\cos(\omega t - \phi_2)$ are balanced when $\phi_1 = \phi_2$.
 Trap: thinking "balanced" means 120° apart. That is for three-phase.
+:::more **Two runners, one starts as a sine, the other as a cosine:** put them on the same clock first.
+
+**Wrong turns**
+- 70° or 110°: sine and cosine mixed.
+- −20°.
+- "Zero sum": true for three phases, not for two ✓: at 90° the sum is √2 I_m.
+
+**Test numbers:** ωt = 20°: i₁ = 0, i₂ = I_m ✓: at the zero of one the other is at its top.
+
+**The other possible balance:** gap −90°: φ₂ = 200°: reversed sequence: the field turns the other way ✓: strictly also balanced.
+
+**Equal sizes** are needed as well.
+
+**Rotating field:** only then a circle; otherwise an ellipse: two unequal circles: torque pulses.
+
+**Conversion card:** cos θ = sin(θ + 90°); −sin θ = sin(θ + 180°); −cos θ = sin(θ − 90°) ✓.
+
+**In phasors:** I₁ = ∠−110° (cosine base), I₂ = ∠−φ₂.
 :::remember **Compare only like with like.**
 ```
 
@@ -365,6 +542,24 @@ $\sqrt{200}$
 $14.14$ A
 :::answer
 $\ans{14.1\ \text{A}}$ ($\sqrt2$ times a phase current), so the common wire must be thicker than the other two.
+:::more **Two streets meet at a right angle:** the diagonal is the load of the crossing.
+
+**Wrong turns**
+- 20 A.
+- 0: as in three-phase.
+- 10.
+
+**Copper:** common wire √2 times the section: total 1 + 1 + 1.414 = 3.41 units against 4 with four wires: 85% ✓.
+
+**Voltage between the outer wires:** √2 V ✓ the same diagonal.
+
+**Loss** with three equal wires: 2 · 100 + 200 = 400R: the common one gives half of all heat.
+
+**Three-phase at the same power:** no common wire: this is why it won ✓.
+
+**Single-phase three-wire (120/240 V, USA):** 180° apart: common wire carries only the difference: zero at balance ✓: do not confuse: "two hot wires" but one phase.
+
+**Angle of the common current:** 45° between both.
 :::remember **Common wire: √2 · I.**
 ```
 
@@ -396,6 +591,30 @@ $n = 4$
 $4 - 1 = 3$
 :::answer
 $\ans{3}$ wattmeters. Two are not enough here: with a neutral, $i_A + i_B + i_C$ is not zero (it equals $i_N$), so the $i_C$ term no longer drops out.
+:::more **A hallway with four doors and three watchmen:** the last door needs no man, all others report it.
+
+**Wrong turns**
+- 4.
+- 2: only for three wires.
+- 1: only balanced, with neutral.
+
+**Table**
+
+| system | meters |
+|---|---|
+| 1-phase, 2 wires | 1 |
+| 3-phase, 3 wires | 2 |
+| 3-phase, 4 wires | 3 |
+| balanced star with neutral at hand | 1 (× 3) |
+| 2-phase, 3 wires | 2 |
+
+✓.
+
+**Proof idea:** p = Σ v_k i_k; the common point of the pressure coils may lie anywhere, because Σ i = 0; put it on one wire: this meter reads zero: leave it out ✓.
+
+**Balanced load on 4 wires:** two would do, since i_N = 0; but nobody guarantees balance.
+
+**Your energy meter at a factory:** "3 element" for four wires, "2 element" for high voltage three wires ✓.
 :::remember **Blondel: wires − 1.**
 ```
 

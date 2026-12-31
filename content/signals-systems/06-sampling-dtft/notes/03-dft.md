@@ -105,6 +105,24 @@ $1\cdot1 + 2\cdot j + 3\cdot(-1) + 4\cdot(-j)$
 :::step Collect
 $(1 - 3) + j(2 - 4) = -2 - 2j$
 :::answer $\ans{X[k] = \{10,\ -2 + 2j,\ -2,\ -2 - 2j\}}$. Checks: $X[0]$ is the sum of the samples ✓; $X[2]$ is the alternating sum ✓; $X[3]$ is the conjugate of $X[1]$, as it must be for a real input (below) ✓.
+:::more **A prism for four colours:** how much of each is in the light?
+
+**Wrong turns**
+- +j and −j exchanged: X[1] and X[3] swapped ✓: the forward way turns with −j.
+- Division by 4: belongs to the way back.
+- X[2] = 10.
+
+**Checks:** X[0] = sum; X[3] = X[1]*; sum of all X = 10 − 4 − 2 = 4 = 4 · x[0] ✓; Parseval: (100 + 8 + 4 + 8)/4 = 30 = 1 + 4 + 9 + 16 ✓.
+
+**By FFT:** even (1, 3): 4, −2; odd (2, 4): 6, −2: X[0] = 10, X[2] = −2, X[1] = −2 − j(−2) = −2 + 2j ✓ 2 lines.
+
+**Twist factors for N = 4:** 1, −j, −1, j: no calculator ✓: therefore GATE likes N = 4.
+
+**Shifted {4, 1, 2, 3}:** X[k] · (−j)^k: sizes stay.
+
+**Constant {1,1,1,1}:** {4, 0, 0, 0}; one impulse: {1,1,1,1} ✓ duals.
+
+**What does X[1] mean?** The tone with one turn in four samples: f_s/4.
 :::remember **N = 4: turn by −j each step.** X[0] = sum.
 ```
 
@@ -121,6 +139,24 @@ $0$
 :::step $X[3]$: $1\cdot1 + 1\cdot j$
 $1 + j$
 :::answer $\ans{X[k] = \{2,\ 1 - j,\ 0,\ 1 + j\}}$. Sense check: this is the two-point averager of lesson 2, $2|\cos(\omega/2)|$, sampled at $\omega = 0, \pi/2, \pi, 3\pi/2$: sizes $2,\ 1.41,\ 0,\ 1.41$, and $|1 - j| = \sqrt2 = 1.41$ ✓.
+:::more **Only two people speak, the others are silent:** quickly summed.
+
+**Wrong turns**
+- X[1] = 1 + j.
+- "Zeros can be left out": then N = 2: {2, 0}: another list ✓: zero filling gives more points on the same curve.
+- X[2] = 2.
+
+**Zero padding:** the DTFT 1 + e^(−jω) is looked at in 4 places instead of 2: finer picture, no new information ✓.
+
+**With N = 8:** 8 points: sizes 2, 1.85, 1.41, 0.77, 0.
+
+**Check:** sum X = 4 = 4x[0] ✓; Parseval 8/4 = 2 ✓.
+
+**Inverse problem:** X[k] real? Only for x[n] = x[−n mod N] ✓: {1, 1, 0, 1}: 3, 1, −1, 1.
+
+**{1, 0, 1, 0}:** {2, 0, 2, 0}; **{1, −1, 1, −1}:** {0, 0, 4, 0} ✓ typical quick ones.
+
+**Phase of X[1]:** −45°: half a sample delay · 90° ✓.
 :::remember **Real signal: X[3] = X[1]*.**
 ```
 
@@ -139,6 +175,22 @@ $8$
 :::step Divide by 4
 $2$
 :::answer $\ans{x[1] = 2}$, the second sample of $\{1, 2, 3, 4\}$ ✓.
+:::more **The film backward, and the light turned down to a quarter.**
+
+**Wrong turns**
+- 8: ¼ forgotten.
+- −j used: x[3] = 4 comes out ✓: reversed order: a hint for the trick below.
+- Signs in j · j = −1.
+
+**x[0] without effort:** mean of X: 4/4 = 1 ✓. **x[2]:** signs + − + −: (10 − (−2 + 2j) + (−2) − (−2 − 2j))/4 = 12/4 = 3 ✓.
+
+**Trick:** do the forward DFT of X and read backward, ÷ N: one program for both ✓.
+
+**DFT twice:** N · x[−n]: {4, 16, 12, 8} ✓ MCQ.
+
+**Symmetry helps:** X[1] and X[3] are conjugate: together 2 Re(X[1] · j) = 2 · (−2) = −4: 10 + 2 − 4 = 8 ✓ shorter.
+
+**If X is changed:** put X[2] = 0: x changes by ¼ · 2 · (−1)ⁿ: {1.5, 1.5, 3.5, 3.5} ✓ filter in the frequency range.
 :::remember **Inverse: +j, and 1/N.**
 ```
 
@@ -205,6 +257,28 @@ $\{1, 3, 5, 7, 4\}$
 :::step The 5th term (4) has no room in 4 points; it wraps onto the first: $1 + 4$
 $\{5, 3, 5, 7\}$ ✓ same as above
 :::answer $\ans{x_1 \circledast x_2 = \{5, 3, 5, 7\}}$, linear $= \{1, 3, 5, 7, 4\}$. Check through the DFT: $Y[k] = X_1[k]X_2[k] = \{10\times2,\ (-2 + 2j)(1 - j),\ (-2)\times0,\ (-2 - 2j)(1 + j)\} = \{20, 4j, 0, -4j\}$, and $y[0] = \frac14(20 + 4j + 0 - 4j) = 5$ ✓.
+:::more **A round table with four seats and five guests:** the fifth sits on the first one's lap.
+
+**Wrong turns**
+- {1, 3, 5, 7}: tail thrown away.
+- 5 values given.
+- x₁[(n + 1)].
+
+**Fold method:** linear 1, 3, 5, 7, 4 → 4 added to the first: 5, 3, 5, 7 ✓: always the quickest.
+
+**By DFT:** {10, −2 + 2j, −2, −2 − 2j} · {2, 1 − j, 0, 1 + j} = {20, 4j, 0, −4j}: x[0] = 20/4 = 5 ✓.
+
+**Sum check:** 10 · 2 = 20 = 5 + 3 + 5 + 7 ✓.
+
+**When equal to linear?** N ≥ L + M − 1 = 5 ✓: fill with zeros.
+
+**Why does the DFT do it round?** It thinks of every list as periodic.
+
+**Long recordings:** cut in pieces, each padded: overlap-add ✓ used in audio.
+
+**N = 5:** right; N = 6: one zero more.
+
+**N = 3 with x₁ cut?** Both lists must fit in N.
 :::remember **Circular = linear, with the end wrapped round.**
 ```
 
@@ -246,6 +320,24 @@ $50/5 = 10$
 :::step Its mirror (negative frequency) bin $N - k$
 $200 - 10 = 190$
 :::answer $\ans{\Delta f = 5\ \text{Hz},\ T_0 = 0.2\ \text{s},\ k = 10 \text{ (and } 190)}$. To see 1 Hz detail instead, we would need $T_0 = 1$ s of data, i.e. $N = 1000$ at the same $f_s$.
+:::more **The longer one listens to two almost equal notes, the surer one hears that they are two.**
+
+**Wrong turns**
+- 1000/2/200 = 2.5.
+- k = 50.
+- More samples by a higher f_s: Δf = 1/T₀ does not change ✓: the most important sentence.
+
+**Highest bin with sense:** 100 = 500 Hz.
+
+**A 52 Hz tone:** 10.4: between two bins: spills over into many: **leakage** ✓; remedy: window (Hann) or whole number of periods.
+
+**Power network:** 200 ms = 10 periods of 50 Hz: standard for harmonic meters: 5 Hz steps: harmonics exactly on bins 10, 20, 30 ✓: this very example.
+
+**Zero padding to 1000:** bins every 1 Hz, but two tones 2 Hz apart still melt ✓.
+
+**Amplitude:** cos with height A: |X[10]| = A N/2 = 100A.
+
+**Bin 190** = −50 Hz.
 :::remember **Δf = f_s/N = 1/T₀; bin = f/Δf.**
 ```
 
@@ -312,6 +404,34 @@ $1024$
 :::step Ratio $65\,536/1024$
 $64$
 :::answer $\ans{65\,536 \text{ direct},\ 1024 \text{ FFT}}$, 64 times fewer. Sense check: the ratio is $N^2\big/\big(\tfrac N2\log_2N\big) = 2N/\log_2N = 512/8 = 64$ ✓.
+:::more **Sorting cards by halves** instead of comparing each with each.
+
+**Wrong turns**
+- 256 · 8 = 2048: these are the additions ✓.
+- 32,768.
+- log₁₀.
+
+**Additions:** direct N(N − 1) = 65,280; FFT N log₂N = 2048 ✓: asked separately.
+
+**Growth**
+
+| N | direct | FFT | times |
+|---|---|---|---|
+| 8 | 64 | 12 | 5 |
+| 64 | 4096 | 192 | 21 |
+| 1024 | 1.05 M | 5120 | 205 |
+
+✓.
+
+**Number of stages** 8, butterflies per stage 128 ✓.
+
+**Time:** 1 µs per multiplication: 66 ms against 1 ms: only so is live sound possible.
+
+**Order of the inputs:** bit reversal: 1 = 00000001 → 128 ✓ MCQ.
+
+**N = 200:** fill to 256.
+
+**History:** Cooley and Tukey 1965; Gauss had it in 1805 for the paths of asteroids.
 :::remember **N² against (N/2)log₂N.**
 ```
 

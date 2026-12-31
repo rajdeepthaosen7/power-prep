@@ -41,6 +41,22 @@ $A = 2\times10^5$ and the output can reach ±13 V. Which input difference drives
 :::step Divide.
 $13/(2\times10^5) = 65\ \mu\text{V}$
 :::answer $\ans{65\ \mu\text{V}}$
+:::more **A lever 200 kilometres long:** a fly on one end throws the other to the ceiling.
+
+**Wrong turns**
+- 13 · 2 · 10⁵.
+- 65 mV: powers of ten ✓.
+- "So an op-amp can't be used": with feedback it holds itself inside these 65 µV.
+
+**This is the "virtual short":** in normal work v₊ − v₋ is some µV: practically 0 ✓: not because a wire is there, but because A is huge.
+
+**Offset voltage** of a real op-amp: 1 to 5 mV: bigger than 65 µV: so without feedback the output lies at one rail even with both inputs grounded ✓: MCQ.
+
+**With feedback and output 5 V:** difference 25 µV.
+
+**Two golden rules (only with negative feedback and output inside the rails):** v₊ = v₋; no input current ✓.
+
+**A falls with frequency:** 741: at 10 kHz only 100: then 5 V needs 50 mV: the rule gets weak.
 :::remember **Without feedback the output is always at one end: a comparator.**
 ```
 
@@ -54,6 +70,24 @@ output at $-V_{sat}$
 :::step Input below 0.
 output at $+V_{sat}$
 :::answer $\ans{\text{a square wave, upside down against the input}}$
+:::more **A referee with only two flags:** no "a little".
+
+**Wrong turns**
+- An amplified sine.
+- In phase: − input turns over ✓.
+- 0 V output at times: only for an instant.
+
+**Duty:** 50%; with a reference of half the peak at +: the output is high as long as the sine is below: 240° = 66.7% ✓ frequent follow-up.
+
+**How fast does it flip?** Slew rate: 26 V at 0.5 V/µs: 52 µs: slow: real comparators (LM311) 0.2 µs ✓.
+
+**Noise at the crossing** makes many flips: cure: Schmitt trigger ✓ last lesson.
+
+**Use:** zero crossing detector for thyristor firing, sine to square for counters ✓.
+
+**Output levels:** ±13 V with ±15 supply; Zeners limit to 5 V for logic.
+
+**How to know "no feedback":** search a way from output to an input: none.
 :::remember **A comparator only asks: which one is higher?**
 ```
 
@@ -92,6 +126,26 @@ $v_o = -\dfrac{V}{RC}\,t$
 :::step It cannot go below the rail.
 stops at $-V_{EE}$
 :::answer $\ans{-V_{EE}}$
+:::more **A bath with a small steady inflow** always ends at the brim.
+
+**Wrong turns**
+- 0: "capacitor blocks dc": the input current still flows into it ✓.
+- −V: gain −1.
+- +V_CC: sign.
+
+**Time:** 1 V, RC = 1 ms, rail 13 V: 13 ms ✓.
+
+**Even without input:** offset 2 mV: 2 V per second: rail in some seconds ✓: therefore a real integrator has a large R_F parallel to C: gain limited to −R_F/R at dc: "lossy integrator" ✓.
+
+**With R_F = 10R:** final value −10V.
+
+**After saturation** the virtual short is dead: v₋ rises to the input ✓.
+
+**Removing the input:** output stays (ideal): memory ✓: sample and hold.
+
+**In control:** exactly the wind-up of the I part ✓.
+
+**A sine input** without dc: fine: 1/(ωRC).
 :::remember **Even the small offset of the op-amp does this. So real integrators have a large resistor across the capacitor.**
 ```
 
@@ -115,6 +169,26 @@ $100/10^4 = 0.01$
 :::step Outputs.
 $0.5$ V and $0.01$ V
 :::answer $\ans{0.5\ \text{V signal},\ 10\ \text{mV hum}}$
+:::more **A good ear in a noisy hall:** hears the difference, not the common noise.
+
+**Wrong turns**
+- 80 dB as factor 100: 20 log ✓: 10⁴.
+- Hum · 100.
+- CMRR = A_c/A_d.
+
+**Finish:** 0.5 V against 0.01 V: 34 dB apart ✓.
+
+**Where does common hum come from?** Mains couples equally into both wires: ECG on a human body: 1 mV of heart, 1 V of hum ✓: CMRR 100 dB needed: instrumentation amplifier; right-leg drive.
+
+**As an input error:** 1 V/10⁴ = 0.1 mV: 2% of 5 mV ✓: easy way of comparing.
+
+**With 60 dB:** 0.1 V hum: 20%.
+
+**CMRR falls with frequency** and with badly matched resistors (linear circuits, example 6) ✓.
+
+**Definitions:** v_d = v₁ − v₂; v_c = (v₁ + v₂)/2 ✓.
+
+**Ideal:** infinite: A_c = 0.
 :::remember **The hum was 200 times larger. Now it is 50 times smaller.**
 ```
 
@@ -138,6 +212,22 @@ $-100/5 = -20$
 :::step Correction.
 $1 + 21/105 = 1.2$
 :::answer $\ans{-16.67}$
+:::more **A weak horse in good harness:** pulls a bit less than promised.
+
+**Wrong turns**
+- −20: "ideal".
+- 1 + 20/105 = 1.19: −16.8: noise gain is 21 ✓: the trap: 1/β = 1 + R_f/R₁ also for the inverting circuit.
+- −20 · 105/106.
+
+**Direct derivation:** v₋ = −v_o/105; (v_i − v₋)/5 = (v₋ − v_o)/100 ✓ gives −16.67.
+
+**Input resistance:** 5 + 100/106 = 5.94 kΩ ✓ instead of 5: v₋ is not quite ground.
+
+**General:** A_f = ideal/(1 + 1/(Aβ)) ✓: loop gain 5: error 17%; loop gain 1000: 0.1%.
+
+**When does this matter in life?** At high frequency: an op-amp of 1 MHz at 10 kHz has A = 100: exactly this case ✓ (then with phase).
+
+**Non-inverting with the same resistors:** 21/1.2 = 17.5.
 :::remember **With A = 200 000 the correction would be 0.01 %.**
 ```
 
@@ -163,6 +253,32 @@ SR = 0.5 V/µs, output 10 V peak. Find the highest frequency without distortion.
 :::step Put in.
 $\dfrac{0.5\times10^6}{62.8}$
 :::answer $\ans{f_{max} = 8\ \text{kHz}}$
+:::more **A runner has a top speed;** the steepest part of the sine must not ask more.
+
+**Wrong turns**
+- V_pp used: 4 kHz.
+- µs forgotten.
+- 2π left out: 50 kHz.
+
+**Where from?** Slope of V_p sin ωt at zero: ωV_p ✓.
+
+**Table for 0.5 V/µs**
+
+| output peak | f_max |
+|---|---|
+| 1 V | 80 kHz |
+| 5 V | 16 kHz |
+| 10 V | 8 kHz |
+
+✓: small signals may be faster.
+
+**Second limit:** gain-bandwidth 1 MHz/gain: with gain 10: 100 kHz: the smaller limit counts ✓: 2-mark question: check both.
+
+**What does one see?** The sine becomes a triangle with slope 0.5 V/µs; peak shrinks.
+
+**Why is there a limit at all?** An inner capacitor (30 pF) is charged by a constant current (15 µA): 0.5 V/µs ✓.
+
+**Square wave 0 to 10 V:** edge 20 µs.
 :::remember **Too fast: the sine becomes a triangle.**
 ```
 

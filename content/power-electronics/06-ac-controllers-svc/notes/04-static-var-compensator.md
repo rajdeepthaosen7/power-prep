@@ -28,6 +28,26 @@ $X$ does not change, so $Q \propto V^2$
 $\left(\dfrac{30}{33}\right)^2 = 0.909^2 = 0.826$
 :::answer
 $Q = 0.826 \times 10 = $ **8.26 Mvar.** (Every passive shunt element follows $V^2$: this matters when the voltage dips.)
+:::more **A brake that weakens just when the wheel turns slower.**
+
+**Wrong turns**
+- 9.09: linear.
+- 12.1: upside down.
+- 10: "rating is rating".
+
+**X** = 33²/10 = 108.9 Ω; 30²/108.9 = 8.26 ✓.
+
+**For a reactor** it is welcome: at low voltage it takes less. For a **capacitor** it is bad: gives less help when help is needed ✓: example 9.
+
+**Voltage 5% high:** 11.0: helps against overvoltage ✓: self-regulating.
+
+**Frequency:** reactor Q ~ 1/f, capacitor ~ f ✓.
+
+**Three-phase or per phase?** With line voltage and total Q the formula V²/X is for all three ✓.
+
+**Where do shunt reactors stand?** At the ends of long 400 kV lines at night: against the Ferranti effect ✓.
+
+**Sum of both:** 10 MVAr C and 10 L: zero at each voltage.
 :::remember **Q ∝ V².**
 ```
 
@@ -82,6 +102,26 @@ $i = 0$ again when $\cos\omega t = \cos\alpha$, at $\omega t = 2\pi - \alpha$
 the same shape, negative, half a cycle later: $i = -\dfrac{V_s}{\omega L}(\cos\alpha + \cos\omega t)$ for $\pi + \alpha \le \omega t \le 3\pi - \alpha$
 :::answer
 $i = \dfrac{V_s}{\omega L}(\cos\alpha - \cos\omega t)$ for $\alpha \le \omega t \le 2\pi - \alpha$, zero until $\pi + \alpha$, then the mirror pulse. **Peak $\dfrac{V_s}{\omega L}(1 + \cos\alpha)$ at $\omega t = \pi$.**
+:::more **A stone thrown up at 90° flies highest; later throws lower and shorter.**
+
+**Wrong turns**
+- Starting value of −cos ωt forgotten: current would jump ✓.
+- End at π.
+- sin instead of cos.
+
+**For α = 90°:** −(V/ωL)cos ωt: the plain coil ✓: test.
+
+**Average of a pulse:** (2V/ωL)[(π − α)cos α + sin α]/(2π) ✓ per thyristor.
+
+**No resistance:** dc offsets would live for ever: symmetrical firing needed.
+
+**Mirror:** both pulses equal: only odd harmonics.
+
+**Voltage on L:** supply voltage while conducting, zero else ✓: on the thyristors the rest.
+
+**Sketch it once:** voltage sine, below cosine hill lowered by cos α: then all formulas are plain ✓.
+
+**In the exam** the four options differ at one point: test ωt = α (must be 0) and ωt = π.
 :::remember **i = (V_m/ωL)(cos α − cos ωt), until 2π − α.**
 ```
 
@@ -103,6 +143,35 @@ $\dfrac{2(\pi - 2\pi/3) + \sin240°}{\pi} = \dfrac{2.094 - 0.866}{3.1416} = \dfr
 full $Q = \dfrac{230^2}{10} = 5290$ var; at 120°: $0.391 \times 5290 = 2068$ var
 :::answer
 **16.3 A peak, 120° conduction, about 2.07 kvar** (39 % of full).
+:::more **A tap that closes from both sides:** shorter and lower at once.
+
+**Wrong turns**
+- 50% of the VAr because the peak is half: 39% ✓: also the time is shorter.
+- 32.5(1 − 0.5): same by luck.
+- 60°.
+
+**Fundamental current:** 23 · 0.391 = 9.0 A rms ✓.
+
+**Table of shares**
+
+| α | share |
+|---|---|
+| 90° | 100% |
+| 100° | 78% |
+| 110° | 57% |
+| 120° | 39% |
+| 130° | 24% |
+| 150° | 6% |
+
+✓.
+
+**3rd harmonic** at just 120°: its largest: 13.8% of 23 = 3.2 A ✓.
+
+**Seen by the network:** a coil of 10/0.391 = 25.6 Ω: "variable reactance" ✓: that is the idea of FACTS.
+
+**Response:** within one half cycle: 10 ms.
+
+**True rms** is a bit higher than 9.0.
 :::remember **B/B_L = [2(π − α) + sin 2α]/π.**
 ```
 
@@ -122,6 +191,24 @@ $\dfrac{2(1.222) + \sin220°}{\pi} = \dfrac{2.443 - 0.643}{3.1416} = 0.573$: too
 about $114°$ gives 0.50
 :::answer
 **About 114°**, not 135° (the midpoint of 90° and 180°): the susceptance is not a straight line in $\alpha$.
+:::more **The first steps of the knob do the most.**
+
+**Wrong turns**
+- 135°: only 18%: too little ✓.
+- 45°.
+- cos α = −0.5: 120: from the peak formula.
+
+**How to solve without a computer:** two trials and a straight line: 110: 0.573; 120: 0.391: (0.573 − 0.5)/0.182 · 10 = 4: 114 ✓.
+
+**Control engineers** put a table between controller and firing: so that the loop feels straight ✓ "linearising function".
+
+**With σ = 2(π − α):** share = (σ − sin σ)/π ✓: shorter to type: σ = 132° = 2.304: (2.304 − 0.743)/π = 0.497.
+
+**Quarter:** about 129°; three quarters: 101°.
+
+**Losses** at half: about half the current's square.
+
+**Combining** a TSC step brings it back to a good place.
 :::remember **Half: about 114°.** By trial.
 ```
 
@@ -149,6 +236,24 @@ The largest 3rd, 5th and 7th harmonic currents in a branch, and which reach the 
 the three branches' 3rd harmonics are in phase, so they circulate inside the delta
 :::answer
 **About 13.8 A of 3rd, 5 A of 5th and 2.6 A of 7th in each branch; only the 5th and 7th (and higher non-triplen) reach the lines**, which is why the 5th and 7th filters are fitted.
+:::more **Guests who only dance in a ring of three never leave the hall.**
+
+**Wrong turns**
+- Line 3rd = √3 · 13.8.
+- All stay inside.
+- 5th = 20: a square wave's rule ✓: here smoother.
+
+**Lines:** 5th √3 · 5.05 = 8.7 A, 7th 4.5 A; fundamental 173 A ✓: same percent as the branch: 5% and 2.6%.
+
+**The maxima come at different angles:** 3rd at 120°, 5th at 108°, 7th at 103° ✓: so never all at once.
+
+**If unbalanced firing** (used to balance a load): the 3rd does get out: a 3rd filter then.
+
+**12-pulse TCR:** two deltas, 30° apart: 5th and 7th cancel; 11th and 13th are left ✓.
+
+**The filter** looks like a capacitor at 50 Hz: gives part of the fixed C ✓: two jobs.
+
+**TSC** makes no harmonics.
 :::remember **3rd: 13.8 %, 5th: 5 %, 7th: 2.6 % at most.**
 ```
 
@@ -180,6 +285,26 @@ $Q = \dfrac{V^2}{X_C} = \dfrac{400^2}{31.8} = \dfrac{160000}{31.8} = 5027$ var (
 the thyristor stops at a current zero, which is a voltage peak: $400\sqrt2 = 566$ V
 :::answer
 **About 5.0 kvar per step; the capacitor stays charged to 566 V**, ready for a transient-free switch-on at the next peak of the same polarity.
+:::more **Parking a pendulum at its highest point** and letting it go again from there.
+
+**Wrong turns**
+- V_C = 400 after switching off: peak 566 V ✓.
+- V² with 566.
+- Q in watts.
+
+**Why at the peak?** Current through C is zero when the voltage is at its top: thyristors stop at current zero ✓: so C stays charged to 566 V.
+
+**Thyristor must stand** 2 · 566 = 1131 V half a cycle later ✓ important MCQ.
+
+**Best moment to switch on:** supply voltage = capacitor voltage, at the peak: no jump ✓; small series coil limits the rest and avoids resonance.
+
+**If discharged:** at zero crossing.
+
+**Control only on/off:** 1 cycle delay; steps.
+
+**Steps in ratio 1 : 2 : 4** give 7 levels with 3 units ✓.
+
+**I** = 12.6 A.
 :::remember **Q = V²ωC.**
 ```
 
@@ -218,6 +343,26 @@ $Q_{net} = 50 - 60 = -10$ Mvar, i.e. 10 Mvar inductive
 the TCR must absorb 50 Mvar: share $50/60 = 0.833$ of full, which needs $\alpha \approx 97.5°$
 :::answer
 **From 50 Mvar capacitive to 10 Mvar inductive; zero output at α ≈ 97.5°**, where the TCR carries 83 % of its full current just to cancel the capacitor: that is the FC-TCR's loss problem.
+:::more **A fixed gift and an adjustable tax.**
+
+**Wrong turns**
+- 0 to 110.
+- −60 to 50.
+- α = 90 at zero.
+
+**Current loss:** at zero output still 83% of the coil current: heat for nothing ✓: contrary: TSC-TCR has small losses at zero.
+
+**Loss curves (MCQ):** FC-TCR: losses fall with capacitive output; TSC-TCR: rise in steps ✓.
+
+**Output of 20 capacitive:** TCR 30: share 0.5: α = 114° ✓ uses example 4.
+
+**V-I curve:** slope between two ends; beyond: like a plain C or L ✓: V² law.
+
+**Why is the TCR larger than the capacitor?** To have some inductive range for light load at night.
+
+**At 0.9 pu voltage:** 40.5 to −8.1 Mvar ✓.
+
+**Purpose:** holds the bus voltage within 1 to 2% within 2 to 3 cycles.
 :::remember **Q = Q_C − Q_TCR.** Zero: TCR takes 50 of 60.
 ```
 
@@ -235,6 +380,29 @@ capacitive steps, fast, no harmonics, no transient
 coarse capacitive steps from several TSCs, fine smooth trimming from TCRs, inductive range from the TCRs, low losses
 :::answer
 **TCR banks and TSC banks (TSC-TCR).**
+:::more **Coins and a purse of small change:** pay each sum exactly.
+
+**Wrong turns**
+- TCR + FC: always the full tax paid: losses.
+- One TCR and many C: good, but if this TCR fails, all fine control is gone ✓.
+
+**How do they work together?** Need 73 of 100: three TSC of 25 on + TCR 2 ✓: small TCR (25) is enough: small harmonics.
+
+**Several TCR banks:** each at an own angle: harmonics cancel in part.
+
+**Overview**
+
+| | range | harmonics | loss at zero |
+|---|---|---|---|
+| TCR | inductive | yes | small |
+| TSC | capacitive steps | no | small |
+| FC-TCR | both | yes | large |
+| TSC-TCR | both | little | small |
+| STATCOM | both | with PWM little | small |
+
+✓ this table answers most FACTS questions.
+
+**Price:** in the reverse order.
 :::remember **TSC + TCR: both sides, few losses.**
 ```
 
@@ -278,6 +446,24 @@ a fixed capacitor: $Q \propto V^2$, so $100 \times 0.5^2 = 25$ Mvar
 rated current at any voltage: $Q = VI \propto V$, so $100 \times 0.5 = 50$ Mvar
 :::answer
 **SVC 25 Mvar, STATCOM 50 Mvar.** The STATCOM gives twice as much exactly when the voltage needs the most support.
+:::more **A spring and a muscle:** the spring slackens with the load, the muscle holds its force.
+
+**Wrong turns**
+- Both 25.
+- Both 100.
+- STATCOM 25: V² for a source ✗.
+
+**At 0.8 pu:** 64 and 80 ✓.
+
+**More reasons for the STATCOM:** smaller (no big coils and capacitors), quicker (half a cycle), short overload 120% ✓; with battery also active power.
+
+**What is it?** A VSI behind a reactance: Q = V(E − V)/X: like a synchronous condenser without rotor ✓: E > V: gives; E < V: takes.
+
+**Synchronous condenser:** in the dip even more than rated for a second: plus inertia.
+
+**Why does it matter?** After a fault motors want to speed up and draw VARs: if they don't get them: voltage collapse ✓.
+
+**Memory:** SVC: impedance, square; STATCOM: source, straight line.
 :::remember **SVC V², STATCOM V.**
 ```
 

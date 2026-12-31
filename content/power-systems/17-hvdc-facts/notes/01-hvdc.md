@@ -22,6 +22,24 @@ $314.16 \times 0.3\times10^{-6} \times 76\,200 = 7.18$ A/km
 :::step For 100 km
 $7.18 \times 100 = 718$ A
 :::answer $\ans{I_c \approx 718\ \text{A}}$ for 100 km. A cable of this size may be rated for about this much, so a 100 km AC cable is full of charging current before it delivers anything. As DC, the same cable carries no charging current at all.
+:::more **A long rubber hose** that must be blown up and emptied 100 times a second: at some length all breath is used for this.
+
+**Wrong turns**
+- 132 kV used: 1244 A.
+- Line-to-line C.
+- 0.3 µF for the whole length.
+
+**MVAr:** √3 · 132 · 718 = 164 MVAr ✓: 1.64 per km.
+
+**Critical length:** where charging current = rating: 718 A: 100 km ✓; for 220 to 400 kV: 40 to 60 km.
+
+**Help:** reactors at both ends: doubles the length ✓; under the sea in the middle impossible: hence DC.
+
+**At a partial load:** P-current and charging at right angles: at 60 km: 431 A charging: left √(718² − 431²) = 574 A = 80% ✓.
+
+**Overhead lines:** C thirty times smaller: 300 to 800 km.
+
+**Other reasons for DC under water:** two cables instead of three, no skin effect.
 :::remember **Long cable → DC.**
 ```
 
@@ -77,6 +95,24 @@ $200 + 1.0d = 600 + 0.5d$
 :::step Solve
 $0.5d = 400 \Rightarrow d = 800$ km
 :::answer $\ans{d = 800\ \text{km}}$. Below it AC is cheaper, above it DC is cheaper.
+:::more **Taxi or own car?** One has a price per ride, the other a price per kilometre.
+
+**Wrong turns**
+- 800/1.5 = 533: slopes added.
+- 400.
+- Losses forgotten: they move it to shorter ✓.
+
+**At 800 km:** both 1000 crore ✓.
+
+**1200 km:** 1400 against 1200: DC saves 200.
+
+**Real values:** overhead 600 to 800 km; cable 50 km ✓ MCQ.
+
+**What costs at the ends?** Converter stations: valves, filters, transformers: 400 crore more here. **What is saved per km?** Two conductors instead of three, slimmer towers, narrower path ✓.
+
+**Where DC is used at 0 km:** back-to-back: joins two grids of different frequency or rhythm ✓: India: Vindhyachal, Bhadrawati.
+
+**In India long ones:** Rihand-Dadri, Talcher-Kolar, Biswanath Chariali (Assam)-Agra ±800 kV multi-terminal ✓: worth knowing for APSC.
 :::remember **Set both costs equal.**
 ```
 
@@ -144,6 +180,26 @@ $143.4 - 9.55 = 133.9$ kV
 :::step DC power
 $133.9 \times 2 = 267.8$ MW
 :::answer $\ans{V_d \approx 133.9\ \text{kV}, \; P_d \approx 268\ \text{MW}}$
+:::more **A gate opened a little late, and a crowd that needs time to change sides.**
+
+**Wrong turns**
+- 2.7 · 110 = 297 with line voltage: 1.35 for line, 2.34 for phase ✓.
+- Overlap drop 5 · 2 = 10 with other factor: 3/π = 0.955 ✓.
+- cos 15 forgotten.
+
+**Overlap angle:** cos(α + μ) = cos α − 2X I/(√2 V_L) = 0.9659 − 0.1286 = 0.837: α + μ = 33.1°: μ = 18° ✓ next part.
+
+**pf** ≈ ½(cos α + cos(α + μ)) = 0.90 ✓: Q about 128 MVAr: half of P: filters and capacitors deliver.
+
+**The drop is no loss** ✓: "commutating resistance" makes no heat.
+
+**12-pulse:** two in series: 268 kV.
+
+**Inverter side:** V_d = 1.35V cos γ − drop, γ at least 15° ✓.
+
+**Line R = 4 Ω:** other end 8 kV lower.
+
+**Control:** rectifier holds the current, inverter the voltage.
 :::remember **V_d = 1.35V_L cos α − 3X_cI_d/π.**
 ```
 
@@ -236,6 +292,34 @@ $X' = 0.5 \times (1 - 0.4) = 0.3$ pu
 :::step After
 $\frac{1}{0.3} \times 0.5 = 1.67$ pu
 :::answer $\ans{P: 1.0 \to 1.67\ \text{pu}}$ at the same angle, so the line carries two-thirds more power with the same stability margin.
+:::more **A road made shorter by a tunnel:** same steps, sooner there.
+
+**Wrong turns**
+- 1.4: + 40%.
+- 0.2 pu: 40% left ✓.
+- sin 30 changed.
+
+**For the same 1.0 pu:** sin δ = 0.3: 17.5° ✓: other use: more stability instead of more power.
+
+**P_max:** 2 → 3.33.
+
+**Series against shunt**
+
+| | does | best place |
+|---|---|---|
+| series C | cuts X: power, stability | long lines |
+| shunt C | lifts voltage | load centre |
+| shunt L | lowers voltage at night | line ends |
+
+✓.
+
+**Danger:** resonance below 50 Hz: f = 50√0.4 = 31.6 Hz ✓: with the turbine shaft: SSR: Mohave 1970: broken shaft. TCSC damps it ✓.
+
+**In a fault:** bypass gap or varistor protects the capacitor.
+
+**Usual degree** 30 to 70%; 100% never.
+
+**UPFC:** changes V, X and δ all at once ✓.
 :::remember **P ∝ 1/X: ÷ 0.6.**
 ```
 

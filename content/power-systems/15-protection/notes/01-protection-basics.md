@@ -80,6 +80,24 @@ $4000\times\dfrac{5}{400} = 50$ A
 :::step PSM
 $\dfrac{50}{6.25} = 8$
 :::answer $\ans{\text{PSM} = 8}$. Read the time at PSM 8 from the relay curve and multiply by the TSM.
+:::more **How many times louder than its hearing threshold does the relay hear the fault?**
+
+**Wrong turns**
+- 50/5 = 10: plug setting forgotten.
+- 4000/400 = 10: the same slip.
+- 6.25/50.
+
+**Primary view:** setting 125% of 400 = 500 A; 4000/500 = 8 ✓: quicker: no 5 A needed.
+
+**What does 125% mean?** The relay starts to turn only above 500 A primary: overload of 25% allowed ✓.
+
+**Why not set lower?** Rule: setting above the largest load, PSM at the smallest fault at least 1.5 ✓.
+
+**CT saturation:** at 20 times rated current the CT gives less: PSM too small: relay slower: choose the ratio so that the fault stays below 20 × rated ✓.
+
+**Earth fault element:** 20 to 80% setting: since no load current flows there ✓: finer.
+
+**Two dials:** plug (current), time multiplier (time): next example.
 :::remember **PSM = I_f × CT/(setting).**
 ```
 
@@ -103,6 +121,32 @@ $3.30$ s
 :::step Multiply by TMS
 $0.2\times3.30 = 0.66$ s
 :::answer $\ans{t \approx 0.66\ \text{s}}$
+:::more **The more it burns, the quicker one runs,** but nobody runs faster than his legs.
+
+**Wrong turns**
+- 0.02 taken as 2.
+- 3.30: TMS forgotten.
+- ln and log mixed: for the power it does not matter if done right ✓.
+
+**From the curve:** at PSM 10, TMS 1: 3 s ✓: the number to remember for the standard inverse curve.
+
+**Table (TMS 1)**
+
+| PSM | t |
+|---|---|
+| 2 | 10.0 s |
+| 5 | 4.3 |
+| 8 | 3.3 |
+| 10 | 3.0 |
+| 20 | 2.3 |
+
+✓: from 10 on nearly flat: "definite minimum time": hence IDMT.
+
+**Backward:** wanted 0.5 s at PSM 8: TMS = 0.15 ✓ common twin.
+
+**Very inverse:** 13.5/(PSM − 1); **extremely inverse:** 80/(PSM² − 1): goes well with fuses ✓.
+
+**Old exam version:** time read from a printed table × TMS.
 :::remember **t = TMS·0.14/(PSM^0.02 − 1).**
 ```
 
@@ -173,6 +217,22 @@ $0.6 + 0.4 = 1.0$ s
 :::step If C's breaker fails
 R2 trips at 0.6 s, losing only section B–C as well
 :::answer $\ans{R2 = 0.6\ \text{s},\ R1 = 1.0\ \text{s}}$. Each relay is the back-up of the one below it.
+:::more **A queue at the fire exit:** the one nearest the fire goes first; the others wait for a count of 0.4.
+
+**Wrong turns**
+- R1 quickest because the current is largest there ✓.
+- Margin subtracted.
+- 0.8 for R1.
+
+**What is inside 0.4 s?** Breaker 0.1 s, overshoot of the disc 0.05 s, errors of relays and CTs 0.15 s, reserve 0.1 s ✓: with digital relays 0.25 to 0.3.
+
+**The weak side:** near the source the largest currents last the longest ✓: remedies: inverse curves; instantaneous element for near faults; differential or distance protection.
+
+**Ring or parallel lines:** directional relays needed ✓: grading goes round both ways.
+
+**Five stages:** 1.8 s at the source: too long: limits the length of such chains.
+
+**TMS from it:** R2 at its PSM 6 (3.8 s): 0.6/3.8 = 0.16 ✓ 2-mark form.
 :::remember **Add 0.4 s per step toward the source.** Drawback: slowest where the current is largest.
 ```
 

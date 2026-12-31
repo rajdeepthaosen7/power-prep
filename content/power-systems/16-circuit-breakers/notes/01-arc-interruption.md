@@ -79,6 +79,24 @@ $7.75\times10^{-6}$ s
 :::step $f_n = 1/(2\pi\sqrt{LC})$
 $\dfrac{1}{2\pi\times7.75\times10^{-6}} = 20.5$ kHz
 :::answer $\ans{f_n \approx 20.5\ \text{kHz}}$
+:::more **A spring suddenly let go:** small mass (C), stiff spring: very quick trembling.
+
+**Wrong turns**
+- 1/√(LC) = 129,000 as hertz: rad/s ✓.
+- µ forgotten.
+- 50 Hz thought to matter.
+
+**Half a swing:** 24.3 µs ✓ time to the peak (next example).
+
+**What makes it slower (good)?** More C: a capacitor across the breaker ✓: 0.04 µF: half the frequency.
+
+**Where is it high?** Short-line fault: some km of line: sawtooth with 100 kHz ✓: hardest duty for gas breakers.
+
+**Damping by a resistor across the contacts:** R = ½√(L/C) = 387 Ω: no overshoot at all ✓: "critical value for resistance switching": the usual third part of this question.
+
+**Typical:** 132 kV: some kHz; low voltage: 100 kHz.
+
+**Meaning:** race between voltage and insulation regrowth ✓ (Slepian).
 :::remember **f = 1/(2π√(LC)).**
 ```
 
@@ -98,6 +116,24 @@ $8.87$ kV/µs
 :::step Maximum RRRV $= V_m/\sqrt{LC} = 107.8/7.75$
 $13.9$ kV/µs
 :::answer $\ans{215.6\ \text{kV in } 24.3\ \mu\text{s};\ \text{RRRV } 8.9\ \text{(average)},\ 13.9\ \text{kV}/\mu\text{s (max)}}$
+:::more **The gap must heal faster than the pressure returns.**
+
+**Wrong turns**
+- 132√2 = 187: line voltage ✓.
+- 2 · 76.2: rms.
+- Average and maximum exchanged.
+
+**Formula:** v = V_m(1 − cos ωt) ✓: steepest at a quarter swing: 12.2 µs.
+
+**First pole to clear:** factor 1.5 (unearthed fault) ✓: 323 kV: "in which phase is the stress highest?": the first.
+
+**Modifiers in exam sums:** × 1.5 for first pole; × sin φ for pf of the fault: e.g. pf 0.4: sin φ = 0.917; × 0.9 armature reaction ✓: all multiplied.
+
+**With these:** 107.8 · 1.5 · 0.917 · 0.9 = 133 kV active recovery voltage.
+
+**Can a breaker stand it?** SF₆ regains at tens of kV/µs; oil 2 to 5; air blast high with resistor ✓.
+
+**Halve RRRV:** C four times.
 :::remember **TRV = 2V_m, after π√(LC).** Phase peak!
 ```
 
@@ -130,6 +166,26 @@ $31\,623\ \Omega$
 :::step $V = 2\times31\,623$
 $63.2$ kV
 :::answer $\ans{V \approx 63\ \text{kV}}$ from just 2 A
+:::more **A door slammed on running water:** hammer in the pipe.
+
+**Wrong turns**
+- L di/dt: unknown di/dt.
+- C/L.
+- 2 · √10⁹ in volts right, but kV forgotten.
+
+**Energy:** ½ · 10 · 4 = 20 J: tiny, but in 10 nF ✓.
+
+**Which breakers chop?** Vacuum and air blast: they blow equally hard at small currents ✓; oil and SF₆ less, since their blast comes from the arc itself.
+
+**Which loads?** Unloaded transformers, reactors, motors at start ✓.
+
+**Real value is lower:** arc restrikes at some kV, several times: series of needles: hard for winding insulation.
+
+**Cures:** opening resistor, surge arrester, RC snubber ✓; vacuum contacts of Cu-Cr: chop only 3 to 5 A.
+
+**Voltage ~ i:** 4 A: 126 kV.
+
+**Capacitive switching** is the brother: restrikes give 3, 5 times V_m ✓: other mechanism.
 :::remember **½Li² = ½CV² → V = i√(L/C).** Cure: opening resistor.
 ```
 
