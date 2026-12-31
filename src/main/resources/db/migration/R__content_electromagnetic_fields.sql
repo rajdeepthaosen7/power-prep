@@ -4347,7 +4347,8 @@ Put $E_y = E_0\cos(\omega t - \beta x)$ into the first short law and find $H_z$.
 - their ratio is fixed:
 
 ```formula
-$$\eta = \frac EH = \sqrt{\frac\mu\varepsilon}, \qquad \eta_0 = \sqrt{\frac{\mu_0}{\varepsilon_0}} = 120\pi \approx 377\ \Omega$$
+$$\eta = \frac EH = \sqrt{\frac\mu\varepsilon}$$
+$$\eta_0 = \sqrt{\frac{\mu_0}{\varepsilon_0}} = 120\pi \approx 377\ \Omega$$
 $$\beta = \frac{2\pi}{\lambda} = \omega\sqrt{\mu\varepsilon}, \qquad v = f\lambda$$
 ```
 
@@ -4517,7 +4518,7 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="167.0" y="220.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">λ</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef4-waves') AND cs.slug = 'main'), 'em4-skin', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 200">
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef4-waves') AND cs.slug = 'main'), 'em4-skin', '<svg xmlns="http://www.w3.org/2000/svg" width="470" viewBox="0 0 470 200">
 <circle cx="100.0" cy="95.0" r="72.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="2"/>
 <circle cx="100.0" cy="95.0" r="68.0" stroke="#e5484d" fill="none" fill-opacity="0" stroke-width="8" stroke-opacity="0.5"/>
 <circle cx="100.0" cy="95.0" r="60.0" stroke="#e5484d" fill="none" fill-opacity="0" stroke-width="8" stroke-opacity="0.35"/>
@@ -4534,20 +4535,20 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="232.0" y="45.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">100 %</text>
 </svg>
 ', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef4-waves') AND cs.slug = 'main'), 'em4-wall', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 210">
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef4-waves') AND cs.slug = 'main'), 'em4-wall', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 210">
 <line x1="20.0" y1="180.0" x2="380.0" y2="180.0" stroke="currentColor" stroke-width="4"/>
 <line x1="200.0" y1="180.0" x2="200.0" y2="40.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
 <text x="212.0" y="44.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">normal</text>
-<line x1="110.0" y1="180.0" x2="56.4" y2="135.0" stroke="#2f6bff" stroke-width="2"/>
-<line x1="200.0" y1="180.0" x2="100.4" y2="96.4" stroke="#2f6bff" stroke-width="2"/>
-<line x1="290.0" y1="180.0" x2="190.4" y2="96.4" stroke="#2f6bff" stroke-width="2"/>
+<line x1="110.0" y1="180.0" x2="201.9" y2="102.9" stroke="#2f6bff" stroke-width="2"/>
+<line x1="200.0" y1="180.0" x2="291.9" y2="102.9" stroke="#2f6bff" stroke-width="2"/>
+<line x1="290.0" y1="180.0" x2="381.9" y2="102.9" stroke="#2f6bff" stroke-width="2"/>
 <line x1="119.7" y1="84.2" x2="192.9" y2="171.9" stroke="#e5484d" stroke-width="2.6"/><polygon points="198.0,178.0 190.1,174.2 195.6,169.6" fill="#e5484d"/>
 <polyline points="200.0,130.0 199.1,130.0 198.3,130.0 197.4,130.1 196.5,130.1 195.6,130.2 194.8,130.3 193.9,130.4 193.0,130.5 192.2,130.6 191.3,130.8 190.5,130.9 189.6,131.1 188.8,131.3 187.9,131.5 187.1,131.7 186.2,131.9 185.4,132.2 184.5,132.4 183.7,132.7 182.9,133.0 182.1,133.3 181.3,133.6 180.5,134.0 179.7,134.3 178.9,134.7 178.1,135.1 177.3,135.4 176.5,135.9 175.8,136.3 175.0,136.7 174.2,137.1 173.5,137.6 172.8,138.1 172.0,138.5 171.3,139.0 170.6,139.5 169.9,140.1 169.2,140.6 168.5,141.1 167.9,141.7" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/>
 <text x="184.0" y="118.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">θ</text>
 <line x1="245.0" y1="194.0" x2="206.0" y2="194.0" stroke="currentColor" stroke-width="1.2"/><polygon points="200.0,194.0 206.0,191.3 206.0,196.7" fill="currentColor"/><line x1="245.0" y1="194.0" x2="284.0" y2="194.0" stroke="currentColor" stroke-width="1.2"/><polygon points="290.0,194.0 284.0,196.7 284.0,191.3" fill="currentColor"/>
 <text x="300.0" y="196.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">λ / sin θ, longer</text>
-<line x1="223.9" y1="118.0" x2="238.6" y2="135.6" stroke="#1f9d55" stroke-width="1.2"/><polygon points="242.5,140.1 236.6,137.3 240.7,133.8" fill="#1f9d55"/><line x1="223.9" y1="118.0" x2="209.2" y2="100.4" stroke="#1f9d55" stroke-width="1.2"/><polygon points="205.3,95.8 211.2,98.7 207.1,102.2" fill="#1f9d55"/>
-<text x="256.0" y="98.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">λ</text>
+<line x1="302.0" y1="132.1" x2="316.8" y2="149.7" stroke="#1f9d55" stroke-width="1.2"/><polygon points="320.6,154.3 314.7,151.4 318.9,148.0" fill="#1f9d55"/><line x1="302.0" y1="132.1" x2="287.3" y2="114.6" stroke="#1f9d55" stroke-width="1.2"/><polygon points="283.5,110.0 289.4,112.8 285.2,116.3" fill="#1f9d55"/>
+<text x="318.0" y="122.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">λ</text>
 </svg>
 ', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef4-chapter-summary'), 1, 'Chapter 4 at a glance', '## The whole chapter on one page

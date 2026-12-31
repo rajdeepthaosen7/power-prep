@@ -30,7 +30,8 @@ Put $E_y = E_0\cos(\omega t - \beta x)$ into the first short law and find $H_z$.
 - their ratio is fixed:
 
 ```formula
-$$\eta = \frac EH = \sqrt{\frac\mu\varepsilon}, \qquad \eta_0 = \sqrt{\frac{\mu_0}{\varepsilon_0}} = 120\pi \approx 377\ \Omega$$
+$$\eta = \frac EH = \sqrt{\frac\mu\varepsilon}$$
+$$\eta_0 = \sqrt{\frac{\mu_0}{\varepsilon_0}} = 120\pi \approx 377\ \Omega$$
 $$\beta = \frac{2\pi}{\lambda} = \omega\sqrt{\mu\varepsilon}, \qquad v = f\lambda$$
 ```
 
