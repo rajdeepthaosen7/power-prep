@@ -1264,7 +1264,7 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-31-gs-assam-story', 2, 'lesson', 'National parks, sanctuaries and wildlife', 'Paper II: General Studies', '/study/general-studies/c/assam-gk?topic=gs-as-geography'),
   ('2026-12-31-gs-assam-story', 3, 'lesson', 'Assam''s economy: tea, oil, silk and power', 'Paper II: General Studies', '/study/general-studies/c/assam-gk?topic=gs-as-economy'),
   ('2026-12-31-gs-assam-story', 4, 'lesson', 'Assam''s budget and the money words', 'Paper II: General Studies', '/study/general-studies/c/assam-gk?topic=gs-as-budget'),
-  ('2026-12-31-gs-assam-story', 5, 'pr', 'Content PR #999', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/999'),
+  ('2026-12-31-gs-assam-story', 5, 'pr', 'Content PR #239', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/239'),
   ('2026-12-31-gs-ei-story', 1, 'lesson', 'Emotions and the emotional brain', 'Paper II: General Studies', '/study/general-studies/c/emotional-intelligence?topic=gs-ei-brain'),
   ('2026-12-31-gs-ei-story', 2, 'lesson', 'What EI is, and the ability model', 'Paper II: General Studies', '/study/general-studies/c/emotional-intelligence?topic=gs-ei-models'),
   ('2026-12-31-gs-ei-story', 3, 'lesson', 'Trait and mixed models: Goleman, Bar-On, Genos', 'Paper II: General Studies', '/study/general-studies/c/emotional-intelligence?topic=gs-ei-trait-mixed'),
