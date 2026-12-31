@@ -1,127 +1,157 @@
+## The idea: a line without an end
+
+Break a bar magnet in two. You hope to get one piece with only a north pole and one with only a south pole. You get two smaller magnets, each with both. Break again: four magnets. You can go down to a single atom and never find a pole alone.
+
+Why? Because a magnet is not made of poles at all. It is made of **tiny current loops** in its atoms, and the field of a current loop goes in on one side and out on the other. There is nothing at which a line could begin.
+
+![Cut a magnet: every piece has both poles, and every line is a closed loop](fig:em3-divb)
+
 ## Magnetic flux
 
 ```definition
-**Magnetic flux** through a surface is the total $\mathbf B$ passing through it:
-$$\Phi = \int\mathbf B\cdot d\mathbf S \quad\text{(weber, Wb)}$$
+**Magnetic flux** through a surface is the total $\vec B$ passing through it:
+$$\Phi = \int\vec B\cdot d\vec S\quad\text{in weber (Wb)}$$
 ```
 
 ## No magnetic charges: $\nabla\cdot\mathbf B = 0$
 
-Electric field lines start on positive charges and end on negative charges. **Magnetic field lines have no start or end**: they always form **closed loops**. Cut a bar magnet in half and you get two smaller magnets, never a lone N or S pole. There are no **magnetic monopoles**.
-
-So whatever flux goes into any closed surface also comes out of it:
+Put a closed bag anywhere in a magnetic field. Every line that goes in must also come out, since it has no end inside. So the total is always 0:
 
 ```formula
-$$\oint\mathbf B\cdot d\mathbf S = 0 \quad\Longleftrightarrow\quad \nabla\cdot\mathbf B = 0$$
-This is **Gauss's law for magnetism** (one of Maxwell's equations). A field with zero divergence everywhere is called **solenoidal**.
+$$\oint\vec B\cdot d\vec S = 0 \quad\Longleftrightarrow\quad \nabla\cdot\vec B = 0$$
+$$\nabla\cdot\vec B = \frac{\partial B_x}{\partial x} + \frac{\partial B_y}{\partial y} + \frac{\partial B_z}{\partial z}$$
 ```
 
-In Cartesian coordinates:
+This is **Gauss's law for magnetism**, one of the four Maxwell equations. A field without divergence is called **solenoidal**.
 
-```formula
-$$\nabla\cdot\mathbf B = \frac{\partial B_x}{\partial x} + \frac{\partial B_y}{\partial y} + \frac{\partial B_z}{\partial z}$$
-```
-
-```example Find the unknown constant
-:::given
-$\mathbf B = 4x\,\mathbf a_x + 2ky\,\mathbf a_y + 8\,\mathbf a_z$ Wb/m².
-:::find
-$k$.
-:::idea There is no single north pole, so magnetic lines never begin or end. The divergence is zero everywhere.
-:::step $\partial(4x)/\partial x$
-$4$
-:::step $\partial(2ky)/\partial y$
-$2k$
-:::step $\partial(8)/\partial z$
-$0$
-:::step Divergence must be zero
+```example Worked example 1: find the unknown (GATE 2013)
+$\vec B = 4x\,\vec a_x + 2ky\,\vec a_y + 8\,\vec a_z$ Wb/m². Find $k$.
+:::given $\given{\vec B = 4x\,\vec a_x + 2ky\,\vec a_y + 8\,\vec a_z}$
+:::find $k$
+:::idea Every real $\vec B$ has zero divergence. That gives one equation for one unknown.
+:::step The three slopes, each with its own letter.
+$4$, $2k$, $0$
+:::step Their sum must be 0.
 $4 + 2k = 0$
-:::answer
-$k = -2$.
+:::answer $\ans{k = -2}$
 :::remember **div B = 0 gives the unknown.**
 ```
 
-```example Which one can be a magnetic field?
-:::given
-A: $10x\hat x + 20y\hat y - 30z\hat z$; B: $10y\hat x + 20x\hat y - 10z\hat z$; C: $10z\hat x + 20y\hat y - 30x\hat z$; D: $10x\hat x - 30z\hat y + 20y\hat z$.
-:::find
-The valid $\mathbf B$.
-:::idea Test each one: the three slopes must add up to zero.
-:::step A: $10 + 20 - 30$
-$0$ ✓
-:::step B: $0 + 0 - 10$
-$-10$
-:::step C: $0 + 20 + 0$
-$20$
-:::step D: $10 + 0 + 0$
-$10$
-:::answer
-Only **A** has zero divergence.
-:::remember **Only slopes of its own letter count: ∂B_x/∂x, …**
+```example Worked example 2: which one can be a magnetic field? (GATE 2021)
+A: $10x\vec a_x + 20y\vec a_y - 30z\vec a_z$. B: $10y\vec a_x + 20x\vec a_y - 10z\vec a_z$. C: $10z\vec a_x + 20y\vec a_y - 30x\vec a_z$. D: $10x\vec a_x - 30z\vec a_y + 20y\vec a_z$.
+:::given four fields
+:::find the possible $\vec B$
+:::idea Test the divergence of each. Only the slope of a part **along its own letter** counts.
+:::step A: $10 + 20 - 30$.
+$0$, possible
+:::step B, C and D.
+$-10$, $20$ and $10$, not possible
+:::answer $\ans{\text{only A}}$
+:::remember **Magnetic field: divergence 0. Static electric field: curl 0.**
 ```
 
-```remember
-- To test "can this be a magnetic field?" → check **divergence = 0**.
-- To test "can this be a static electric field?" → check **curl = 0**.
+```example Worked example 3: in spherical form (GATE 2024)
+In free space $\vec H = \dfrac{1}{r^3}(P\cos\theta\,\vec a_r + \sin\theta\,\vec a_\theta)$. Find $P$.
+:::given $\given{H_r = P\cos\theta/r^3},\ \given{H_\theta = \sin\theta/r^3}$
+:::find $P$
+:::idea In free space $\vec B = \mu_0\vec H$, so $\vec H$ also has zero divergence. Use the spherical form.
+:::step The $r$ part: $\dfrac{1}{r^2}\dfrac{\partial}{\partial r}(r^2H_r)$ with $r^2H_r = P\cos\theta/r$.
+$-P\cos\theta/r^4$
+:::step The $\theta$ part: $\dfrac{1}{r\sin\theta}\dfrac{\partial}{\partial\theta}(\sin\theta H_\theta)$ with $\sin^2\theta/r^3$.
+$2\cos\theta/r^4$
+:::step The sum must be 0.
+$-P + 2 = 0$
+:::answer $\ans{P = 2}$
+:::remember **This is the field of a small current loop (a magnetic dipole): $2\cos\theta$ along $r$, $\sin\theta$ along θ.** The field of a small electric dipole has the same shape.
 ```
 
 ## Boundary conditions
 
-At the surface between two magnetic materials (permeabilities $\mu_1$ and $\mu_2$), split each field into a **normal** part (across the surface) and a **tangential** part (along the surface).
+A field line passes from air into iron. What happens to it? We ask the same two small tests as with dielectrics. Only the letters change.
 
-1. **Normal $B$ is continuous.** Take a very flat closed box across the surface: $\oint\mathbf B\cdot d\mathbf S = 0$ leaves only the top and bottom faces, so $B_{1n} = B_{2n}$. (This comes from $\nabla\cdot\mathbf B = 0$.)
-2. **Tangential $H$ is continuous** (when no surface current flows). Take a very thin rectangle across the surface: $\oint\mathbf H\cdot d\mathbf l = 0$ leaves only the two long sides, so $H_{1t} = H_{2t}$.
+1. **A very flat box across the border.** $\oint\vec B\cdot d\vec S = 0$. Only the two lids count, so the part of $\vec B$ **across** the border is the same: $B_{1n} = B_{2n}$. There is no magnetic charge, so this is always true.
+2. **A very thin loop across the border.** $\oint\vec H\cdot d\vec l = I_{\text{enc}}$. Only the two long sides count. If no current runs in the border itself, the part of $\vec H$ **along** the border is the same: $H_{1t} = H_{2t}$. If a surface current $K$ runs there, the difference is $K$.
 
 ```formula
-| Component | Rule | Consequence |
+| Part | Rule | So |
 |---|---|---|
-| Normal | $B_{1n} = B_{2n}$ | $\mu_1H_{1n} = \mu_2H_{2n}$ |
-| Tangential | $H_{1t} = H_{2t}$ | $\dfrac{B_{1t}}{\mu_1} = \dfrac{B_{2t}}{\mu_2}$ |
-| Refraction | $\dfrac{\tan\theta_1}{\tan\theta_2} = \dfrac{\mu_1}{\mu_2}$ | angles from the normal |
+| Across | $B_{1n} = B_{2n}$ | $\mu_1H_{1n} = \mu_2H_{2n}$ |
+| Along | $H_{1t} = H_{2t}$ | $\dfrac{B_{1t}}{\mu_1} = \dfrac{B_{2t}}{\mu_2}$ |
+| Bending | $\dfrac{\tan\theta_1}{\tan\theta_2} = \dfrac{\mu_1}{\mu_2}$ | angles from the normal |
 ```
 
-```example Iron cylinder along a field
-:::given
-A long solid iron cylinder is placed with its axis **parallel** to a uniform field $H_0$ in air.
-:::find
-The field inside.
-:::idea The field runs along the iron's side, and along a border H stays the same.
-:::step On the side surface the field is tangential
-$H_{inside} = H_0$
-:::step $B$ inside
-$\mu_0\mu_rH_0$, uniform
-:::answer
-The lines stay **straight and uniform** inside (same $H$, $B$ is $\mu_r$ times larger). Bending would happen only where lines cross a surface at an angle.
-This is for a very long cylinder. A real one has ends, and there the lines from the air bend **in towards the axis** to enter the iron. GATE 2017 (Set 1, Q4) asked for this and took "bend closer to the cylinder axis" as the answer.
-:::remember **Parallel: H same, B μᵣ times.**
+![Lines leave iron almost square to its surface](fig:em3-boundary)
+
+**What this means for iron.** Let $\mu_r = 1000$ and let a line meet the surface inside the iron at 80° from the normal. Then in air $\tan\theta = \tan80^\circ/1000 = 0.0057$, that is 0.3°. So **lines leave iron practically square to its surface**, whatever they do inside. This is the magnetic twin of "$\vec E$ leaves a conductor square to its surface". Machine designers use it: shape the iron, and you have shaped the field in the air gap.
+
+```example Worked example 4: toroid round a wire (GATE 2016)
+A ring of soft iron ($\mu_r = 100$) lies round a long wire with current $I$. Compare $B$ just inside and just outside the surface of the ring.
+:::given $\given{\mu_r = 100}$
+:::find $B_{\text{in}}/B_{\text{out}}$
+:::idea The field of the wire runs in circles, and so does the surface of the ring. So the field is **along** the border.
+:::step Along the border $H$ is the same.
+$H_{\text{in}} = H_{\text{out}}$
+:::step $B = \mu H$.
+$B_{\text{in}}/B_{\text{out}} = \mu_r$
+:::answer $\ans{100}$
+:::remember **First ask: along or across? Along: H same. Across: B same.**
 ```
 
-```example Toroid round a wire
-:::given
-A soft-iron toroid ($\mu_r = 100$) is concentric with a long straight wire carrying $I$.
-:::find
-Ratio of $B$ just inside and just outside the toroid surface.
-:::idea The wire's field runs along the ring's surface. So H is the same on both sides and only B jumps.
-:::step The wire's $H = I/2\pi\rho$ circles the wire, i.e. along the toroid surface (tangential)
-$H_{in} = H_{out}$
-:::step $B = \mu H$
-$\dfrac{B_{in}}{B_{out}} = \dfrac{\mu_0\mu_rH}{\mu_0H}$
-:::answer
-100.
-:::remember **H_t same → B ratio = μᵣ.**
+```example Worked example 5: an iron cylinder along the field (GATE 2017)
+A solid iron cylinder stands with its axis along a uniform field in air. What do the lines do?
+:::given axis parallel to the field, $\mu_r$ large
+:::find the shape of the lines inside
+:::idea Iron offers an easy road for flux. Lines from the air around like to go through it.
+:::step At the long side the field runs along the surface, so $H$ is the same and $B$ is $\mu_r$ times larger. Many more lines must be inside than would fit in the same air.
+extra lines come in
+:::step They can only come in through the ends. So near the ends the lines of the surrounding air bend in towards the iron.
+they bend towards the axis
+:::answer $\ans{\text{the lines bend closer to the cylinder axis}}$ (the answer GATE took)
+:::remember **Iron gathers flux.** For an endless cylinder the lines inside would be straight.
+```
+
+```example Worked example 6: numbers across a border
+The plane $z = 0$ separates iron ($\mu_r = 5$, $z < 0$) from air ($z > 0$). In the iron $\vec B_1 = 10\vec a_x + 2\vec a_z$ mT. No current runs on the border. Find $\vec B_2$ in the air.
+:::given $\given{\mu_{r1} = 5},\ \given{\vec B_1 = 10\vec a_x + 2\vec a_z}$
+:::find $\vec B_2$
+:::idea Across is $z$: $B$ stays. Along is $x$: $H$ stays, so $B/\mu$ stays.
+:::step Across.
+$B_{2z} = 2$ mT
+:::step Along.
+$B_{2x} = 10/5 = 2$ mT
+:::answer $\ans{\vec B_2 = 2\vec a_x + 2\vec a_z\ \text{mT}}$. In the iron the line leaned 79° from the normal, in the air 45°.
+:::remember **In dielectrics E stays along and D across. Here H stays along and B across.**
+```
+
+## The reason behind each result
+
+```remember
+- **$\nabla\cdot\vec B = 0$:** magnets are made of current loops, so lines have no ends.
+- **$B_n$ same:** a flat box, nothing begins inside.
+- **$H_t$ same:** a thin loop, no current inside.
+- **Lines leave iron square to its surface:** $\mu_r$ is very large.
 ```
 
 ## How the exam asks it
 
+### What APSC asks
+
 ```remember
-- $\Phi = \int\mathbf B\cdot d\mathbf S$; $\oint\mathbf B\cdot d\mathbf S = 0$; $\nabla\cdot\mathbf B = 0$ (no monopoles, solenoidal).
-- Normal $B$ continuous; tangential $H$ continuous.
-- A field along a surface: same $H$ both sides, $B$ ratio $= \mu$ ratio.
+- $\oint\mathbf B\cdot d\mathbf S = 0$, $\nabla\cdot\mathbf B = 0$: no single poles, solenoidal field.
+- Normal $B$ is continuous, tangential $H$ is continuous.
+```
+
+### What GATE asks
+
+```remember
+- An unknown constant from $\nabla\cdot\vec B = 0$, also in cylindrical or spherical form.
+- Which field can be a magnetic field.
+- $B$ on both sides of an iron surface.
 ```
 
 ```watchout
 - Normal **B** is continuous, not normal **H**.
-- "Divergence zero" tests a magnetic field; "curl zero" tests an electrostatic field.
+- $\nabla\cdot\vec H = 0$ only where $\mu$ is the same everywhere.
 ```
 
 **Typical GATE-style question:** ∇ · B = 0 means (A) B is conservative (B) magnetic monopoles do not exist (C) B is zero everywhere (D) current is zero. Answer: (B)

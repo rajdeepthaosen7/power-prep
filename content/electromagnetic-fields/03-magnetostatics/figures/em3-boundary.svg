@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 220">
+<rect x="10.0" y="110.0" width="380.0" height="100.0" rx="0" stroke="currentColor" fill="currentColor" fill-opacity="0.1" stroke-width="0"/>
+<line x1="10.0" y1="110.0" x2="390.0" y2="110.0" stroke="currentColor" stroke-width="2"/>
+<line x1="40.0" y1="176.0" x2="113.8" y2="116.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="120.0,111.0 116.1,118.8 111.5,113.3" fill="#e5484d"/>
+<line x1="120.0" y1="109.0" x2="122.7" y2="42.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="123.0,34.0 126.3,42.1 119.1,41.8" fill="#e5484d"/>
+<line x1="130.0" y1="176.0" x2="203.8" y2="116.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="210.0,111.0 206.1,118.8 201.5,113.3" fill="#e5484d"/>
+<line x1="210.0" y1="109.0" x2="212.7" y2="42.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="213.0,34.0 216.3,42.1 209.1,41.8" fill="#e5484d"/>
+<line x1="220.0" y1="176.0" x2="293.8" y2="116.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="300.0,111.0 296.1,118.8 291.5,113.3" fill="#e5484d"/>
+<line x1="300.0" y1="109.0" x2="302.7" y2="42.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="303.0,34.0 306.3,42.1 299.1,41.8" fill="#e5484d"/>
+<text x="20.0" y="30.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">air</text>
+<text x="20.0" y="196.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">iron, μ<tspan dy="4" font-size="78%">r</tspan><tspan dy="-4"> large</tspan></text>
+<line x1="300.0" y1="110.0" x2="300.0" y2="186.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<polyline points="273.6,131.4 274.1,132.0 274.6,132.6 275.1,133.1 275.6,133.7 276.1,134.2 276.7,134.7 277.2,135.2 277.8,135.7 278.4,136.2 279.0,136.7 279.6,137.2 280.2,137.6 280.8,138.0 281.4,138.5 282.0,138.9 282.7,139.3 283.3,139.6 284.0,140.0 284.7,140.4 285.4,140.7 286.0,141.0 286.7,141.3 287.4,141.6 288.1,141.9 288.9,142.1 289.6,142.4 290.3,142.6 291.0,142.8 291.8,143.0 292.5,143.2 293.2,143.3 294.0,143.5 294.7,143.6 295.5,143.7 296.2,143.8 297.0,143.9 297.7,143.9 298.5,144.0 299.2,144.0 300.0,144.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="284.0" y="156.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">θ<tspan dy="4" font-size="78%">1</tspan></text>
+<text x="330.0" y="60.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">square to</text>
+<text x="330.0" y="76.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">the surface</text>
+</svg>

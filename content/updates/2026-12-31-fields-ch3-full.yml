@@ -1,0 +1,7 @@
+title: "Magnetic fields rewritten from the basics, for GATE mock 3"
+lines:
+  - "Fields Chapter 3 now begins with Oersted's compass and builds Biot-Savart, Ampere, the border rules and the sideways force step by step. 15 pictures and 23 worked examples."
+  - "New lesson: inductance, energy and the vector potential, with the loop beside a wire (GATE 2020)."
+links:
+  - chapter: electromagnetic-fields/magnetostatics
+prs: []

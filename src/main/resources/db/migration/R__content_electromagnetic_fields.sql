@@ -70,6 +70,8 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'magnetostatics'), 'Ampere''s circuital law', 'ef3-biot-ampere', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'magnetostatics'), 'Magnetic flux, div B and boundary conditions', 'ef3-b-field-boundaries', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'magnetostatics'), 'Magnetic force and the Lorentz force', 'ef3-lorentz', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'magnetostatics'), 'Inductance, energy and the vector potential', 'ef3-inductance', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'magnetostatics'), 'Chapter 3 at a glance', 'ef3-chapter-summary', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'magnetostatics'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug IN ('biot-savart-ampere-s-law-49', 'curl-ampere-s-law-current-density-170', 'divergence-of-b-solenoidal-field-133', 'magnetic-vector-potential-44', 'magnetic-boundary-conditions-288', 'lorentz-force-charge-in-e-and-b-fields-351', 'lorentz-force-on-moving-charge-331', 'mutual-inductance-loop-and-wire-328');
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'time-varying-fields'), 'Faraday''s law and induced emf', 'ef4-faraday', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'time-varying-fields'), 'Displacement current and Maxwell''s equations', 'ef4-maxwell', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
@@ -3418,476 +3420,1251 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <line x1="355.0" y1="217.0" x2="287.4" y2="244.9" stroke="currentColor" stroke-width="1.8"/><polygon points="280.0,248.0 286.0,241.6 288.8,248.3" fill="currentColor"/>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-biot-savart'), 1, 'Magnetic field of currents: Biot-Savart law', '## Currents make magnetic fields
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-biot-savart'), 1, 'Magnetic field of currents: Biot-Savart law', '## The idea: a needle that turned
 
-In Chapter 1 we studied **static charges** and their electric field. Now the charges move steadily: a **steady (DC) current**. A steady current produces a **magnetic field** that does not change with time. The study of such fields is **magnetostatics**.
+For centuries electricity and magnetism were two different things. Rubbed amber pulled bits of paper. A lodestone pulled iron. Nobody saw a link.
+
+In 1820 Oersted was giving a lecture. A compass lay by chance near a wire. When he switched on the current, **the needle turned**. And it did something strange: it did not point to the wire or away from it. It stood **across** the wire. When he moved the compass round the wire, the needle showed a **circle**.
+
+So the first lesson of this chapter is in this one experiment: **a current makes a magnetic field, and the field runs in circles round the current.** A charge at rest makes no such field. Only a **moving** charge does.
+
+![Compass needles round a wire show circles](fig:em3-oersted)
+
+## Currents make magnetic fields
+
+Now the current is steady (DC), so its field does not change with time. The study of such fields is **magnetostatics**. Again we need two arrows, just as we needed $\vec E$ and $\vec D$:
 
 ```definition
-- $\mathbf H$ = **magnetic field intensity**. Unit: ampere per metre (A/m). It depends only on the currents that make it.
-- $\mathbf B$ = **magnetic flux density**. Unit: tesla (T) = weber per square metre (Wb/m²). It is what exerts force on moving charges.
-- In a material: $\mathbf B = \mu\mathbf H = \mu_0\mu_r\mathbf H$, with $\mu_0 = 4\pi\times10^{-7}$ H/m (free space) and $\mu_r$ the **relative permeability** (1 for air, hundreds or thousands for iron).
-- **Current density** $\mathbf J$ (A/m²): current per unit cross-section area; $I = \int\mathbf J\cdot d\mathbf S$.
+- $\vec H$, the **magnetic field intensity**, in A/m. It tells what the current **does**: it depends only on the currents.
+- $\vec B$, the **magnetic flux density**, in tesla (Wb/m²). It tells what comes **out** in the material, and it is $\vec B$ that pushes on moving charges.
+- $\vec B = \mu\vec H = \mu_0\mu_r\vec H$, with $\mu_0 = 4\pi\times10^{-7}$ H/m. $\mu_r$ is 1 for air and thousands for iron.
+- **Current density** $\vec J$ in A/m²: $I = \int\vec J\cdot d\vec S$.
 ```
 
-Compare with electrostatics: $\mathbf E$ (from charges) ↔ $\mathbf H$ (from currents); $\mathbf D = \varepsilon\mathbf E$ ↔ $\mathbf B = \mu\mathbf H$.
+**Why does iron give more $B$ for the same $H$?** Every atom of iron is a tiny magnet, because electrons spin and circle in it. Without a field these little magnets point in all directions and cancel. The field $H$ of our current turns them into line, and then they all add their own field.
 
-## The Biot–Savart law
+| Electric | Magnetic |
+|---|---|
+| charge makes $\vec D$ | current makes $\vec H$ |
+| $\vec D = \varepsilon\vec E$ | $\vec B = \mu\vec H$ |
+| $\vec E$ pushes charges | $\vec B$ pushes **moving** charges |
+| lines begin and end on charges | lines are closed loops |
 
-The Biot–Savart law gives the field of a **small piece** of current; the field of a whole wire is the sum (integral) of all pieces.
+## The Biot-Savart law
+
+We want the field of a wire of any shape. We do as with charges: cut it into small pieces $I\,d\vec l$, find the field of one piece, and add. Biot and Savart measured carefully and found three things for one piece:
+
+1. It falls with the square of the distance: $1/R^2$. The influence spreads over a ball, as with Coulomb.
+2. It depends on the angle. A point **beside** the piece gets the most. A point straight **ahead**, in line with the current, gets nothing. So there is a factor $\sin\theta$.
+3. It points **across**: square to the current and square to the line to the point.
+
+"Size with $\sin\theta$, direction square to both": that is exactly a **cross product**. So all three facts fit into one line:
 
 ```formula
-$$d\mathbf H = \frac{I\,d\mathbf l\times\hat{\mathbf a}_R}{4\pi R^2}$$
-$I\,d\mathbf l$ = a small current element; $R$ = distance from it to the point; $\hat{\mathbf a}_R$ = unit vector from the element to the point.
+$$d\vec H = \frac{I\,d\vec l\times\vec a_R}{4\pi R^2}$$
+$\vec a_R$ is the unit vector **from the piece to the point**, $R$ the distance.
 ```
 
-What it says in words:
-- the field falls as $1/R^2$ (like Coulomb''s law);
-- it is **perpendicular** to both the current and the line to the point (the cross product), so the field lines **circle** round the current;
-- a point straight along the line of the current ($d\mathbf l$ parallel to $\hat{\mathbf a}_R$) gets **no** field from that element.
+![A small piece of current gives a field square to the piece and to the line R](fig:em3-biot)
 
 ```remember
-**Right-hand rule:** hold the wire with the right thumb along the current; the curled fingers show the direction of $\mathbf H$ (and $\mathbf B$).
+**Right-hand rule:** hold the wire with the thumb along the current. The curled fingers show the direction of $\vec H$.
 ```
 
 ## Standard results
 
+### A straight wire
+
+A point is at the distance $\rho$ from a straight wire. Take a piece $dz$ of the wire. Let $\alpha$ be the angle between $\rho$ and the line to the piece. Then $R = \rho/\cos\alpha$ and $z = \rho\tan\alpha$, so $dz = \rho\,d\alpha/\cos^2\alpha$. The factor $\sin\theta$ is $\cos\alpha$. Put all in:
+
+$$dH = \frac{I\,dz\cos\alpha}{4\pi R^2} = \frac{I}{4\pi\rho}\cos\alpha\,d\alpha$$
+
+All the squares have cancelled. Add from the lower end $\alpha_1$ to the upper end $\alpha_2$:
+
+$$H = \frac{I}{4\pi\rho}(\sin\alpha_2 - \sin\alpha_1)$$
+
+![The angles are measured from the shortest line to the wire](fig:em3-finite)
+
+**An endless wire:** from $-90^\circ$ to $+90^\circ$ gives $1 - (-1) = 2$, so $H = \dfrac{I}{2\pi\rho}$.
+
+Notice the $1/\rho$ and not $1/\rho^2$: if you go away, each piece gets weaker, but you also see more of the wire "from the side". It is the same story as the line charge.
+
+### A round loop
+
+At the **centre**, every piece is at the same distance $a$ and stands square to the radius, so $\sin\theta = 1$. All pieces push the same way. Adding them only means adding the length: $H = \dfrac{I\times2\pi a}{4\pi a^2} = \dfrac{I}{2a}$.
+
+**On the axis**, at height $h$: the distance is $\sqrt{a^2 + h^2}$. Each piece gives a slanted arrow. The slanted parts cancel in pairs, and only the part along the axis stays, with the factor $\dfrac{a}{\sqrt{a^2 + h^2}}$. So
+
+$$H = \frac{I\,2\pi a}{4\pi(a^2 + h^2)}\cdot\frac{a}{\sqrt{a^2 + h^2}} = \frac{Ia^2}{2(a^2 + h^2)^{3/2}}$$
+
+Put $h = 0$ and you are back at $I/2a$. Good.
+
 ```formula
-| Current | $H$ at the point |
+| Current | $H$ |
 |---|---|
-| Infinite straight wire, distance $\rho$ | $\dfrac{I}{2\pi\rho}$ (circles round the wire) |
-| Finite straight wire, end angles $\alpha_1$, $\alpha_2$ | $\dfrac{I}{4\pi\rho}(\sin\alpha_2 - \sin\alpha_1)$ |
-| Centre of a circular loop, radius $a$ | $\dfrac{I}{2a}$ (along the axis) |
-| On the axis of a loop, height $h$ | $\dfrac{Ia^2}{2(a^2 + h^2)^{3/2}}$ |
-| Long solenoid, $n$ turns per metre | $nI$ inside (uniform), ≈ 0 outside |
-| Infinite current sheet, $K$ A/m | $\dfrac K2$ on each side, parallel to the sheet |
+| Endless straight wire, distance $\rho$ | $\dfrac{I}{2\pi\rho}$ |
+| Straight piece, end angles $\alpha_1, \alpha_2$ | $\dfrac{I}{4\pi\rho}(\sin\alpha_2 - \sin\alpha_1)$ |
+| Centre of a round loop, radius $a$ | $\dfrac{I}{2a}$ |
+| On its axis, height $h$ | $\dfrac{Ia^2}{2(a^2 + h^2)^{3/2}}$ |
+| Long solenoid, $n$ turns per metre | $nI$ inside |
+| Endless sheet, $K$ A/m | $\dfrac K2$ on each side |
 ```
 
-The infinite-wire result follows from the finite-wire formula: an infinite wire has $\alpha_2 = 90^\circ$, $\alpha_1 = -90^\circ$, so $\sin\alpha_2 - \sin\alpha_1 = 2$ and $H = \dfrac{2I}{4\pi\rho} = \dfrac{I}{2\pi\rho}$.
+(The last two come in one line from Ampère''s law, in the next lesson.)
 
-```example Field near a long wire
-:::given
-Long straight wire, 10 A; point 5 cm away; air.
-:::find
-$H$ and $B$.
-:::idea The field runs in circles round the wire and gets weaker as the circle grows.
-:::step $2\pi\rho = 2\times3.1416\times0.05$
-$0.314$ m
-:::step $H = 10/0.314$
-$31.8$ A/m
-:::step $B = \mu_0H = 4\pi\times10^{-7}\times31.8$
-$4\times10^{-5}$ T $= 40\ \mu$T
-:::answer
-$H = 31.8$ A/m, $B = 40\ \mu$T (comparable to the Earth''s field). Shortcut: $B = \dfrac{\mu_0I}{2\pi\rho} = \dfrac{2\times10^{-7}I}{\rho}$.
-:::remember **H = I/2πρ; B in air: 2·10⁻⁷·I/ρ.**
+```example Worked example 1: near a long wire
+A long wire carries 10 A. Find $H$ and $B$ at 5 cm in air.
+:::given $\given{I = 10\ \text{A}},\ \given{\rho = 0.05\ \text{m}}$
+:::find $H$, $B$
+:::idea The current is spread over the circle round the wire. The bigger the circle, the weaker the field.
+:::step Length of the circle.
+$2\pi\times0.05 = 0.314$ m
+:::step Current divided by circle.
+$H = 10/0.314 = 31.8$ A/m
+:::step In air multiply by $\mu_0$.
+$B = 4\pi\times10^{-7}\times31.8 = 4\times10^{-5}$ T
+:::answer $\ans{H = 31.8\ \text{A/m},\quad B = 40\ \mu\text{T}}$, about as strong as the field of the earth
+:::remember **In air: $B = \dfrac{2\times10^{-7}I}{\rho}$.** No π and no calculator needed.
+```
+
+```example Worked example 2: centre of a hexagon (GATE 2017)
+A wire is bent into a regular hexagon of side 1 m and carries 1 A. Find $B$ at the centre, in µT.
+:::given $\given{\text{side} = 1\ \text{m}},\ \given{I = 1\ \text{A}}$
+:::find $B$
+:::idea Six equal straight pieces, and all push the same way. Find one and multiply by 6.
+:::step Distance from the centre to a side. The triangle is equilateral.
+$\rho = \sqrt3/2 = 0.866$ m
+:::step The ends of a side are seen at $\pm30^\circ$.
+$\sin30^\circ - \sin(-30^\circ) = 1$
+:::step One side, in air: $B = \dfrac{\mu_0I}{4\pi\rho}\times1$.
+$10^{-7}/0.866 = 1.155\times10^{-7}$ T
+:::step Six sides.
+$6\times1.155\times10^{-7} = 6.93\times10^{-7}$
+:::answer $\ans{B = 0.69\ \mu\text{T}}$
+:::remember **For any regular polygon: $n$ sides, half angle $180^\circ/n$, $B = n\cdot\dfrac{\mu_0I}{4\pi\rho}\cdot2\sin\dfrac{180^\circ}{n}$.** For a square the half angle is 45°.
 ```
 
 ## Two parallel wires
 
-Each wire''s field circles round it. Midway between two wires:
+Use the right-hand rule on each wire, and look at the point between them.
+
+![Same direction: the fields cancel in the middle. Opposite: they add](fig:em3-two-wires)
+
+- **Same direction:** between them one field points up and the other down. In the middle they **cancel**. Outside they add.
+- **Opposite directions** (go and return): between them both point the same way. They **add**. This is why the space between the two wires of a line is full of flux.
+
+**Do they pull or push?** Wire 1 makes $B = \dfrac{\mu_0I_1}{2\pi d}$ at wire 2, and wire 2 feels the force $BI_2l$. With currents in the same direction the force is towards wire 1. A nice way to keep it: field lines behave like rubber bands. Same direction: the lines go round **both** wires and pull them together. Opposite: the lines are crowded **between** the wires and push them apart.
 
 ```remember
-- **Same direction** currents: the two fields point **opposite** ways at the midpoint and **cancel** → $H = 0$ all along the midline. The wires **attract**.
-- **Opposite** currents: the fields **add** at the midpoint → $H = 2\times\dfrac{I}{2\pi(d/2)} = \dfrac{2I}{\pi d}$. The wires **repel**.
-- Force per metre between them: $\dfrac{F}{l} = \dfrac{\mu_0I_1I_2}{2\pi d}$ (this defines the ampere: 1 A in each, 1 m apart → $2\times10^{-7}$ N/m).
+- **Same direction:** cancel in the middle, wires **attract**.
+- **Opposite:** add in the middle, $H = \dfrac{2I}{\pi d}$ (at $d/2$ from each), wires **repel**.
+- Force per metre: $\dfrac Fl = \dfrac{\mu_0I_1I_2}{2\pi d} = \dfrac{2\times10^{-7}I_1I_2}{d}$.
 ```
 
-```example Midway between opposite currents
-:::given
-Two long wires 10 cm apart, 5 A in opposite directions.
-:::find
-$H$ midway.
-:::idea Right hand on both wires: between opposite currents both fields point the same way.
-:::step Distance from each wire
-$0.05$ m
-:::step One wire: $5/(2\pi\times0.05)$
-$15.9$ A/m
-:::step Both add
+In electricity equal charges repel. Here equal currents **attract**. Don''t mix them.
+
+```example Worked example 3: midway between go and return
+Two long wires are 10 cm apart and carry 5 A in opposite directions. Find $H$ in the middle.
+:::given $\given{I = 5\ \text{A}},\ \given{d = 0.1\ \text{m}}$
+:::find $H$
+:::idea Opposite currents: both fields point the same way in the middle. So twice one wire.
+:::step One wire at 0.05 m.
+$5/(2\pi\times0.05) = 15.9$ A/m
+:::step Double it.
 $31.8$ A/m
-:::answer
-31.8 A/m. (Same direction → 0.)
+:::answer $\ans{H = 31.8\ \text{A/m}}$. With the same direction it would be 0.
 :::remember **Opposite: add in the middle. Same way: cancel.**
+```
+
+```example Worked example 4: outside both wires (GATE 2015)
+Two long wires at $y = \pm L/2$ in the plane $z = 0$ both carry $I$ in the $-x$ direction. Find $\vec B$ at $(0, L, 0)$.
+:::given $\given{y = \pm L/2},\ \given{I\ \text{along}\ -x}$
+:::find $\vec B$ at $y = L$
+:::idea The point lies on the same side of both wires, so both fields point the same way. First the direction, then the sizes.
+:::step Direction: current × direction to the point.
+$(-\vec a_x)\times\vec a_y = -\vec a_z$
+:::step The two distances.
+$L - \tfrac L2 = \tfrac L2$ and $L + \tfrac L2 = \tfrac{3L}{2}$
+:::step Add the sizes.
+$\dfrac{\mu_0I}{2\pi}\left(\dfrac2L + \dfrac{2}{3L}\right) = \dfrac{\mu_0I}{2\pi}\cdot\dfrac{8}{3L}$
+:::answer $\ans{\vec B = -\dfrac{4\mu_0I}{3\pi L}\,\vec a_z}$
+:::remember **Direction by $\vec a_{\text{current}}\times\vec a_{\text{to point}}$. It is quicker and safer than turning your hand.**
+```
+
+```example Worked example 5: two crossed wires (GATE 2014)
+A long wire on the $x$ axis carries 4 A along $+x$. Another on the $y$ axis carries 2 A along $+y$. Find $B$ at $(2, 1, 0)$ m.
+:::given $\given{4\ \text{A along}\ x},\ \given{2\ \text{A along}\ y},\ \given{(2, 1, 0)}$
+:::find $B$
+:::idea For the wire on the $x$ axis the distance is $y$. For the wire on the $y$ axis it is $x$.
+:::step Wire 1: distance 1 m, direction $\vec a_x\times\vec a_y = +\vec a_z$.
+$2\times10^{-7}\times4/1 = 8\times10^{-7}$, upwards
+:::step Wire 2: distance 2 m, direction $\vec a_y\times\vec a_x = -\vec a_z$.
+$2\times10^{-7}\times2/2 = 2\times10^{-7}$, downwards
+:::step Subtract.
+$6\times10^{-7}$ T
+:::answer $\ans{B = 0.6\ \mu\text{T along}\ +z}$
+:::remember **The distance to the $x$ axis is $y$, not $x$.** The most common slip.
+```
+
+## The reason behind each result
+
+```remember
+- **Circles:** the cross product makes the field square to the current and to $R$.
+- **$1/\rho$ for a long wire:** each piece falls as $1/R^2$, but more pieces help.
+- **$I/2a$ at the loop centre:** all pieces at the same distance, all in the same direction, so only the length counts.
+- **Equal currents attract:** wire 2 lies in the field of wire 1.
+- **Iron multiplies $B$:** its small magnets turn into line.
 ```
 
 ## How the exam asks it
 
+### What APSC asks
+
 ```remember
-- $\mathbf B = \mu\mathbf H$; $\mu_0 = 4\pi\times10^{-7}$ H/m.
-- Biot–Savart: $d\mathbf H = I\,d\mathbf l\times\hat{\mathbf a}_R/4\pi R^2$; right-hand rule.
-- Long wire $I/2\pi\rho$; loop centre $I/2a$; solenoid $nI$; sheet $K/2$.
-- Parallel same-direction currents: zero field midway, attract.
+- $\mathbf B = \mu\mathbf H$; $\mu_0 = 4\pi\times10^{-7}$ H/m. Units: $H$ in A/m, $B$ in tesla.
+- Long wire $I/2\pi\rho$; loop centre $I/2a$; solenoid $nI$.
+- Parallel wires, same direction: attract.
+```
+
+### What GATE asks
+
+```remember
+- $B$ at a point near two or more wires, with direction.
+- Centre of a square, hexagon or half circle.
+- Field between and outside go and return conductors.
 ```
 
 ```watchout
-- $I/2\pi\rho$ is only for an **infinite** wire.
-- Loop centre is $I/2a$ (radius $a$), not $I/2\pi a$.
+- $I/2\pi\rho$ is only for an **endless** wire.
+- Loop centre is $I/2a$, without π. A half circle gives $I/4a$.
 ```
 
-**Typical GATE-style question:** The magnetic field at the centre of a circular loop of radius a carrying current I is (A) I/(2a) (B) I/(2πa) (C) μ₀I/(2a) (D) μ₀I/(4πa). Answer: (C)
+**Typical GATE-style question:** The magnetic flux density at the centre of a circular loop of radius a carrying current I is (A) I/(2a) (B) I/(2πa) (C) μ₀I/(2a) (D) μ₀I/(4πa). Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-biot-ampere'), 1, 'Ampere''s circuital law', '## Ampère''s circuital law
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-biot-savart') AND cs.slug = 'main'), 'em3-oersted', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 240">
+<circle cx="130.0" cy="120.0" r="45.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1" stroke-dasharray="5 4"/>
+<circle cx="130.0" cy="120.0" r="85.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1" stroke-dasharray="5 4"/>
+<circle cx="130.0" cy="120.0" r="11.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><circle cx="130.0" cy="120.0" r="3" fill="currentColor"/>
+<text x="132.0" y="144.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">I</text>
+<polygon points="215.0,105.0 220.0,120.0 210.0,120.0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.8" stroke-width="1" stroke-linejoin="round"/><polygon points="215.0,135.0 220.0,120.0 210.0,120.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.4" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="179.5,49.3 193.6,56.4 186.6,63.4" stroke="#e5484d" fill="#e5484d" fill-opacity="0.8" stroke-width="1" stroke-linejoin="round"/><polygon points="200.7,70.5 193.6,56.4 186.6,63.4" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.4" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="115.0,35.0 130.0,30.0 130.0,40.0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.8" stroke-width="1" stroke-linejoin="round"/><polygon points="145.0,35.0 130.0,30.0 130.0,40.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.4" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="59.3,70.5 66.4,56.4 73.4,63.4" stroke="#e5484d" fill="#e5484d" fill-opacity="0.8" stroke-width="1" stroke-linejoin="round"/><polygon points="80.5,49.3 66.4,56.4 73.4,63.4" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.4" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="45.0,135.0 40.0,120.0 50.0,120.0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.8" stroke-width="1" stroke-linejoin="round"/><polygon points="45.0,105.0 40.0,120.0 50.0,120.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.4" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="80.5,190.7 66.4,183.6 73.4,176.6" stroke="#e5484d" fill="#e5484d" fill-opacity="0.8" stroke-width="1" stroke-linejoin="round"/><polygon points="59.3,169.5 66.4,183.6 73.4,176.6" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.4" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="145.0,205.0 130.0,210.0 130.0,200.0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.8" stroke-width="1" stroke-linejoin="round"/><polygon points="115.0,205.0 130.0,210.0 130.0,200.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.4" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="200.7,169.5 193.6,183.6 186.6,176.6" stroke="#e5484d" fill="#e5484d" fill-opacity="0.8" stroke-width="1" stroke-linejoin="round"/><polygon points="179.5,190.7 193.6,183.6 186.6,176.6" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.4" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="175.0,109.0 180.0,120.0 170.0,120.0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.8" stroke-width="1" stroke-linejoin="round"/><polygon points="175.0,131.0 180.0,120.0 170.0,120.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.4" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="119.0,75.0 130.0,70.0 130.0,80.0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.8" stroke-width="1" stroke-linejoin="round"/><polygon points="141.0,75.0 130.0,70.0 130.0,80.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.4" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="85.0,131.0 80.0,120.0 90.0,120.0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.8" stroke-width="1" stroke-linejoin="round"/><polygon points="85.0,109.0 80.0,120.0 90.0,120.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.4" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="141.0,165.0 130.0,170.0 130.0,160.0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.8" stroke-width="1" stroke-linejoin="round"/><polygon points="119.0,165.0 130.0,170.0 130.0,160.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.4" stroke-width="1" stroke-linejoin="round"/>
+<text x="250.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">The current comes towards you.</text><text x="250.0" y="99.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Every needle stands across the</text><text x="250.0" y="118.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">line to the wire.</text><text x="250.0" y="137.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Together they show circles.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-biot-savart') AND cs.slug = 'main'), 'em3-biot', '<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 220">
+<path d="M40 200 Q 60 120 110 100 Q 170 76 180 20" stroke="currentColor" stroke-width="3" fill="none" fill-opacity="1" stroke-linejoin="round"/>
+<line x1="98.0" y1="106.0" x2="124.0" y2="94.0" stroke="#e5484d" stroke-width="6"/>
+<line x1="98.0" y1="106.0" x2="134.7" y2="89.3" stroke="#e5484d" stroke-width="2.6"/><polygon points="142.0,86.0 136.2,92.6 133.2,86.0" fill="#e5484d"/>
+<text x="118.0" y="128.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">I dl</text>
+<line x1="112.0" y1="100.0" x2="282.3" y2="147.8" stroke="#2f6bff" stroke-width="1.8"/><polygon points="290.0,150.0 281.3,151.3 283.3,144.4" fill="#2f6bff"/>
+<text x="206.0" y="116.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">R</text>
+<circle cx="296.0" cy="152.0" r="3.5" fill="currentColor"/>
+<text x="310.0" y="170.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">point P</text>
+<polyline points="144.7,109.4 144.8,108.8 145.0,108.2 145.1,107.6 145.3,107.1 145.4,106.5 145.5,105.9 145.6,105.3 145.7,104.7 145.7,104.1 145.8,103.6 145.9,103.0 145.9,102.4 146.0,101.8 146.0,101.2 146.0,100.6 146.0,100.0 146.0,99.4 146.0,98.8 146.0,98.2 145.9,97.6 145.9,97.0 145.8,96.4 145.7,95.9 145.7,95.3 145.6,94.7 145.5,94.1 145.4,93.5 145.3,92.9 145.1,92.4 145.0,91.8 144.8,91.2 144.7,90.6 144.5,90.1 144.3,89.5 144.1,88.9 143.9,88.4 143.7,87.8 143.5,87.3 143.3,86.7 143.1,86.2" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="158.0" y="96.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">θ</text>
+<circle cx="296.0" cy="126.0" r="9.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="290.1" y1="120.2" x2="301.9" y2="131.8" stroke="#1f9d55" stroke-width="1.6"/><line x1="290.1" y1="131.8" x2="301.9" y2="120.2" stroke="#1f9d55" stroke-width="1.6"/>
+<text x="296.0" y="104.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">dH into page</text>
+<polygon points="177.0,40.0 179.4,49.6 171.4,48.2" fill="currentColor"/>
+<text x="194.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-biot-savart') AND cs.slug = 'main'), 'em3-finite', '<svg xmlns="http://www.w3.org/2000/svg" width="360" viewBox="0 0 360 240">
+<line x1="80.0" y1="20.0" x2="80.0" y2="220.0" stroke="currentColor" stroke-width="5"/>
+<line x1="80.0" y1="60.0" x2="80.0" y2="42.0" stroke="#e5484d" stroke-width="2"/><polygon points="80.0,34.0 83.6,42.0 76.4,42.0" fill="#e5484d"/>
+<text x="64.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">I</text>
+<circle cx="250.0" cy="140.0" r="3.5" fill="currentColor"/>
+<text x="264.0" y="140.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">P</text>
+<line x1="80.0" y1="140.0" x2="250.0" y2="140.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="170.0" y="154.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ρ</text>
+<line x1="250.0" y1="140.0" x2="80.0" y2="20.0" stroke="#2f6bff" stroke-width="1.6"/>
+<line x1="250.0" y1="140.0" x2="80.0" y2="220.0" stroke="#2f6bff" stroke-width="1.6"/>
+<polyline points="209.1,111.2 208.7,111.8 208.3,112.4 207.9,113.1 207.5,113.7 207.1,114.4 206.7,115.1 206.3,115.7 205.9,116.4 205.6,117.1 205.2,117.8 204.9,118.5 204.6,119.2 204.2,119.9 203.9,120.6 203.6,121.3 203.4,122.0 203.1,122.7 202.8,123.4 202.6,124.2 202.3,124.9 202.1,125.6 201.9,126.4 201.7,127.1 201.5,127.8 201.3,128.6 201.2,129.3 201.0,130.1 200.8,130.8 200.7,131.6 200.6,132.4 200.5,133.1 200.4,133.9 200.3,134.6 200.2,135.4 200.1,136.2 200.1,136.9 200.1,137.7 200.0,138.5 200.0,139.2 200.0,140.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="188.0,140.0 188.0,140.7 188.0,141.4 188.0,142.0 188.1,142.7 188.1,143.4 188.1,144.1 188.2,144.8 188.2,145.4 188.3,146.1 188.4,146.8 188.5,147.5 188.5,148.2 188.6,148.8 188.7,149.5 188.8,150.2 189.0,150.9 189.1,151.5 189.2,152.2 189.3,152.9 189.5,153.5 189.6,154.2 189.8,154.9 190.0,155.5 190.1,156.2 190.3,156.8 190.5,157.5 190.7,158.1 190.9,158.8 191.1,159.4 191.3,160.1 191.6,160.7 191.8,161.4 192.0,162.0 192.3,162.6 192.5,163.3 192.8,163.9 193.1,164.5 193.3,165.2 193.6,165.8 193.9,166.4" stroke="#8e4ec6" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="184.0" y="118.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">α<tspan dy="4" font-size="78%">2</tspan><tspan dy="-4"> (+)</tspan></text>
+<text x="196.0" y="182.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">α<tspan dy="4" font-size="78%">1</tspan><tspan dy="-4"> (−)</tspan></text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-biot-savart') AND cs.slug = 'main'), 'em3-two-wires', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 210">
+<circle cx="55.0" cy="90.0" r="38.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><polygon points="55.0,52.0 64.0,48.0 64.0,56.0" fill="#1f9d55"/><polygon points="55.0,128.0 46.0,132.1 46.0,124.0" fill="#1f9d55"/>
+<circle cx="165.0" cy="90.0" r="38.0" stroke="#8e4ec6" fill="none" fill-opacity="1" stroke-width="1.6"/><polygon points="165.0,52.0 174.0,48.0 174.0,56.0" fill="#8e4ec6"/><polygon points="165.0,128.0 156.0,132.1 156.0,124.0" fill="#8e4ec6"/>
+<circle cx="55.0" cy="90.0" r="9.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><circle cx="55.0" cy="90.0" r="3" fill="currentColor"/>
+<circle cx="165.0" cy="90.0" r="9.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><circle cx="165.0" cy="90.0" r="3" fill="currentColor"/>
+<line x1="104.0" y1="100.0" x2="104.0" y2="74.0" stroke="#1f9d55" stroke-width="2.4"/><polygon points="104.0,66.0 107.6,74.0 100.4,74.0" fill="#1f9d55"/>
+<line x1="117.0" y1="66.0" x2="117.0" y2="92.0" stroke="#8e4ec6" stroke-width="2.4"/><polygon points="117.0,100.0 113.4,92.0 120.6,92.0" fill="#8e4ec6"/>
+<text x="110.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">same direction</text>
+<text x="110.0" y="168.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">middle: cancel</text>
+<text x="110.0" y="186.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">wires attract</text>
+<line x1="55.0" y1="20.0" x2="75.0" y2="20.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="83.0,20.0 75.0,23.6 75.0,16.4" fill="#e5484d"/>
+<line x1="165.0" y1="20.0" x2="145.0" y2="20.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="137.0,20.0 145.0,16.4 145.0,23.6" fill="#e5484d"/>
+<circle cx="295.0" cy="90.0" r="38.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><polygon points="295.0,52.0 304.0,48.0 304.0,56.0" fill="#1f9d55"/><polygon points="295.0,128.0 286.0,132.1 286.0,124.0" fill="#1f9d55"/>
+<circle cx="405.0" cy="90.0" r="38.0" stroke="#8e4ec6" fill="none" fill-opacity="1" stroke-width="1.6"/><polygon points="405.0,52.0 396.0,56.0 396.0,48.0" fill="#8e4ec6"/><polygon points="405.0,128.0 414.0,124.0 414.0,132.1" fill="#8e4ec6"/>
+<circle cx="295.0" cy="90.0" r="9.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><circle cx="295.0" cy="90.0" r="3" fill="currentColor"/>
+<circle cx="405.0" cy="90.0" r="9.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="399.1" y1="84.2" x2="410.9" y2="95.8" stroke="currentColor" stroke-width="1.6"/><line x1="399.1" y1="95.8" x2="410.9" y2="84.2" stroke="currentColor" stroke-width="1.6"/>
+<line x1="344.0" y1="100.0" x2="344.0" y2="74.0" stroke="#1f9d55" stroke-width="2.4"/><polygon points="344.0,66.0 347.6,74.0 340.4,74.0" fill="#1f9d55"/>
+<line x1="357.0" y1="100.0" x2="357.0" y2="74.0" stroke="#8e4ec6" stroke-width="2.4"/><polygon points="357.0,66.0 360.6,74.0 353.4,74.0" fill="#8e4ec6"/>
+<text x="350.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">opposite</text>
+<text x="350.0" y="168.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">middle: add</text>
+<text x="350.0" y="186.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">wires repel</text>
+<line x1="309.0" y1="20.0" x2="289.0" y2="20.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="281.0,20.0 289.0,16.4 289.0,23.6" fill="#e5484d"/>
+<line x1="391.0" y1="20.0" x2="411.0" y2="20.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="419.0,20.0 411.0,23.6 411.0,16.4" fill="#e5484d"/>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-biot-ampere'), 1, 'Ampere''s circuital law', '## The idea: walk round the current
 
-Biot–Savart always works but needs integration. When the current has **symmetry** (a long wire, a cylinder, a coaxial cable, a solenoid, a toroid) there is a much quicker law, just as Gauss''s law was quicker than Coulomb''s law in electrostatics.
+Biot and Savart always works, but it needs an integral each time. With charges we had the same trouble, and Gauss saved us: count the lines through a closed **bag**. For magnetic fields a bag does not help, because the lines are closed loops and simply pass through.
+
+But look at the endless wire again: $H = \dfrac{I}{2\pi\rho}$. Multiply by the length of the circle, $2\pi\rho$. The result is $I$, **for every circle, small or large**. Ampère saw what this means: *walk once round a current, add up the field along your way, and you always get the current itself.*
+
+## Ampère''s circuital law
 
 ```definition
-**Ampère''s circuital law:** the line integral of $\mathbf H$ around any **closed path** equals the **current enclosed** by that path:
-$$\oint\mathbf H\cdot d\mathbf l = I_{enc}$$
+$$\oint\vec H\cdot d\vec l = I_{\text{enclosed}}$$
+Add up the part of $\vec H$ along a **closed path**. You get the current that passes **through** the path.
 ```
 
-The closed path is called an **Amperian path**. We choose it so that $\mathbf H$ is **constant** in size and **along** the path everywhere on it. Then the integral is just $H\times(\text{length of path})$.
+**Is it true for any path, not only a circle?** Take a crooked path round the wire. The field points along the circle, so only the part of each step along the circle counts. A step that covers the angle $d\phi$ at the distance $\rho$ has the part $\rho\,d\phi$. So it gives $\dfrac{I}{2\pi\rho}\times\rho\,d\phi = \dfrac{I}{2\pi}d\phi$. The distance is gone. Once round is $2\pi$, so you always get $I$. If the wire is **outside** the path, the angle goes forward and then back, in total 0, and you get nothing.
+
+![A path round the wire turns by 360°, a path beside it turns forward and back](fig:em3-ampere)
+
+**How to use it.** The law is always true, but it is only **useful** if you can take $H$ out of the integral. So choose a path on which $H$ has the same size everywhere and runs along the path (or stands square to it, and then gives 0). This needs symmetry: a long wire, a cylinder, a sheet, a solenoid, a ring.
 
 ### Point form
 
-Applying Stokes'' theorem to Ampère''s law gives its form at a single point:
+Take a very small loop. The circulation for each unit of area is the **curl**. The current for each unit of area is $\vec J$. So
 
 ```formula
-$$\nabla\times\mathbf H = \mathbf J$$
-The **curl** of $\mathbf H$ at a point equals the current density there. Where there is no current, $\nabla\times\mathbf H = 0$.
+$$\nabla\times\vec H = \vec J$$
+Where current flows, the field has a curl. Where there is no current, $\nabla\times\vec H = 0$.
+```
+
+Compare: $\nabla\cdot\vec D = \rho_v$ says "lines begin where there is charge". $\nabla\times\vec H = \vec J$ says "lines circle where there is current".
+
+```example Worked example 1: current density from H (GATE 2022 idea)
+$\vec H = x^2\vec a_x + x^2y^2\vec a_y + x^2y^2z^2\vec a_z$ A/m. Find $|\vec J|$ at $(1, 2, 1)$.
+:::given $\given{H_x = x^2,\ H_y = x^2y^2,\ H_z = x^2y^2z^2}$
+:::find $|\vec J|$
+:::idea $\vec J$ is the curl. Each part is a difference of two cross slopes.
+:::step $J_x = \partial H_z/\partial y - \partial H_y/\partial z$.
+$2x^2yz^2 - 0 = 4$
+:::step $J_y = \partial H_x/\partial z - \partial H_z/\partial x$.
+$0 - 2xy^2z^2 = -8$
+:::step $J_z = \partial H_y/\partial x - \partial H_x/\partial y$.
+$2xy^2 - 0 = 8$
+:::step The length of the arrow.
+$\sqrt{16 + 64 + 64} = \sqrt{144}$
+:::answer $\ans{|\vec J| = 12\ \text{A/m}^2}$
+:::remember **J = curl H. First differentiate, then put in the numbers.**
 ```
 
 ## Field of a long straight wire again
 
-```example Ampère for a wire
-:::given
-Long straight wire, current $I$.
-:::find
-$H$ at distance $\rho$.
-:::idea Walk once round the wire. Field times path is just the current you walked round.
-:::step By symmetry $H$ circles the wire and is the same all round a circle of radius $\rho$
-choose that circle as the path
-:::step $\oint H\,dl = H\times2\pi\rho$
-$H\cdot2\pi\rho$
-:::step Enclosed current
-$I$
-:::answer
-$H = \dfrac{I}{2\pi\rho}$, the same result as Biot–Savart in one line.
-:::remember **∮H·dl = I enclosed.** Choose a path where H is equal.
-```
+By symmetry $H$ runs in circles and has the same size all round a circle. So $H\times2\pi\rho = I$, and $H = \dfrac{I}{2\pi\rho}$. One line instead of an integral.
 
 ## Inside a conductor
 
-Now the path is inside the conductor, so it encloses **only part** of the current.
+What if we go **into** the wire? Then our circle holds only a part of the current.
 
-```example Uniform current inside a wire
-:::given
-Long wire of radius $a$, current $I$ spread uniformly.
-:::find
-$H$ at $\rho < a$.
-:::idea Inside the wire your circle holds only part of the current, as much as its share of the area.
-:::step Enclosed fraction = area ratio
-$I_{enc} = I\dfrac{\pi\rho^2}{\pi a^2} = I\dfrac{\rho^2}{a^2}$
-:::step $H\cdot2\pi\rho = I\rho^2/a^2$
-$H = \dfrac{I\rho}{2\pi a^2}$
-:::answer
-$H$ grows **linearly** from 0 at the centre to $I/2\pi a$ at the surface, then falls as $1/\rho$ outside.
-:::remember **Inside: grows with ρ. Outside: 1/ρ.**
+**Uniform current.** The part is the share of the area: $\dfrac{\pi\rho^2}{\pi a^2}$. So $H\times2\pi\rho = I\dfrac{\rho^2}{a^2}$ and
+
+$$H = \frac{I\rho}{2\pi a^2}$$
+
+It grows in a straight line from 0 at the centre to $\dfrac{I}{2\pi a}$ at the skin, and then falls as $1/\rho$ outside. (Compare the charged insulating ball: also straight up inside, then down.)
+
+![Inside the wire H grows with ρ, outside it falls as 1/ρ](fig:em3-wire)
+
+```example Worked example 2: uneven current (GATE 2022)
+A long cylinder of radius $b$ has $\vec J = J_ar^3\,\vec a_z$. Find $\vec H$ for $r < b$.
+:::given $\given{J = J_ar^3}$
+:::find $\vec H$ inside
+:::idea The current is not even, so "share of the area" is wrong. Add it ring by ring. Then Ampère as always.
+:::step Current in a ring of radius $r''$ and width $dr''$.
+$J_ar''^3\times2\pi r''dr'' = 2\pi J_ar''^4dr''$
+:::step Add from 0 to $r$.
+$I_{\text{enc}} = 2\pi J_ar^5/5$
+:::step Ampère.
+$H\times2\pi r = 2\pi J_ar^5/5$
+:::answer $\ans{\vec H = \dfrac{J_ar^4}{5}\,\vec a_\phi}$
+:::remember **Uneven J: $I = \int J\,2\pi r\,dr$.** Check with the curl: $\dfrac1r\dfrac{d(rH)}{dr} = J_ar^3$. Good.
 ```
-
-```example Non-uniform current density
-:::given
-Long cylinder of radius $b$ along $z$; $\mathbf J = J_ar^3\,\hat z$ for $r < b$.
-:::find
-$H$ at $r < b$.
-:::idea The current is not even, so add it up ring by ring. Then Ampère as always.
-:::step Current in a thin ring of radius $r''$, width $dr''$: $J\times$ ring area
-$J_ar''^3\times2\pi r''\,dr''$
-:::step Add up from 0 to $r$
-$I_{enc} = 2\pi J_a\int_0^r r''^4\,dr'' = 2\pi J_a\dfrac{r^5}{5}$
-:::step Ampère: $H\cdot2\pi r = I_{enc}$
-$H = \dfrac{2\pi J_ar^5/5}{2\pi r}$
-:::step Simplify
-$H = \dfrac{J_ar^4}{5}$
-:::answer
-$\mathbf H = \dfrac{J_a}{5}r^4\,\hat\phi$. Check: 0 at the centre ✓; check by curl: $\dfrac1r\dfrac{d}{dr}(rH) = \dfrac1r\cdot\dfrac{5J_ar^4}{5} = J_ar^3$ ✓.
-:::remember **I_enc = ∫J·2πr dr.**
-```
-
-![Magnetic field of a long round wire, inside and outside](fig:em3-wire)
 
 ## Coaxial cable, solenoid and toroid
 
+**Coaxial cable.** Between the conductors a circle holds the inner current: $H = \dfrac{I}{2\pi\rho}$. Outside, it holds $+I$ and $-I$, together 0. So **outside there is no field**. This is why a coaxial cable does not disturb its neighbours.
+
+**Sheet.** A wide flat sheet carries $K$ amperes for each metre of width. By symmetry $H$ runs along the sheet, one way above and the other way below. Walk round a rectangle of width $w$ through the sheet: $Hw + Hw = Kw$, so $H = K/2$. The distance does not matter, just as with a charged sheet.
+
+![Rectangle round a current sheet: two sides count](fig:em3-sheet)
+
+**Solenoid.** Wind a wire into a long coil with $n$ turns for each metre. Inside, all turns push the same way; outside, near and far sides cancel. Take a rectangle with one long side $l$ inside and the other outside. Only the inner side counts: $Hl = nl\,I$, so $H = nI$. It is the same everywhere inside.
+
+![Solenoid: only the side inside counts, and it encloses n·l turns](fig:em3-solenoid)
+
+**Toroid.** Bend the solenoid into a ring. A circle inside the core passes $N$ turns: $H\times2\pi\rho = NI$. Outside it holds nothing or $+NI - NI$, so $H = 0$.
+
 ```formula
-| Shape | Path | $H$ |
-|---|---|---|
-| Coaxial cable, between conductors | circle of radius $\rho$ | $\dfrac{I}{2\pi\rho}$; outside the outer conductor: 0 (net current 0) |
-| Long solenoid, $n$ turns/m | rectangle, one side inside | $nI$ inside, 0 outside |
-| Toroid, $N$ turns, radius $\rho$ inside the core | circle inside the core | $\dfrac{NI}{2\pi\rho}$ inside, 0 outside |
+| Shape | $H$ |
+|---|---|
+| Coaxial cable, between | $\dfrac{I}{2\pi\rho}$; outside 0 |
+| Sheet with $K$ A/m | $\dfrac K2$ on each side |
+| Solenoid, $n$ turns/m | $nI$ inside, 0 outside |
+| Toroid, $N$ turns | $\dfrac{NI}{2\pi\rho}$ in the core, 0 outside |
+```
+
+```example Worked example 3: a sheet (GATE 2023)
+A sheet on the $x$-$y$ plane carries $\vec K = 5\vec a_x$ A/m. Find $H$ at $(1, 1, 1)$.
+:::given $\given{K = 5\ \text{A/m}}$
+:::find $|H|$
+:::idea An endless sheet gives the same field at every distance. So the point does not matter.
+:::step Half on each side.
+$H = 5/2$
+:::step Direction above the sheet: $\vec a_{\text{current}}\times\vec a_{\text{to point}} = \vec a_x\times\vec a_z$.
+$-\vec a_y$
+:::answer $\ans{H = 2.5\ \text{A/m, along}\ -y}$
+:::remember **Sheet: K/2, no distance in it.**
 ```
 
 ## Parallel strips: inductance per metre
 
-Two wide strips of width $w$, a distance $d$ apart, carrying $+I$ and $-I$ (a parallel-plate line). Each strip is a current sheet with $K = I/w$. Between them the two fields add ($H = K$); outside they cancel ($H \approx 0$).
+Two wide strips of width $w$ lie at the distance $d$ and carry $+I$ and $-I$. Each is a sheet with $K = I/w$. Between them the two halves add: $H = K$. Outside they cancel.
+
+The flux between them, for each metre of length, is $B\times d = \mu_0\dfrac{I}{w}d$. Inductance is flux for each ampere:
 
 ```formula
-$$H = \frac{I}{w}\ \text{(between)}, \qquad \text{flux per metre} = \mu_0\frac{I}{w}d, \qquad L = \frac{\mu_0d}{w}\ \text{H/m}$$
+$$H = \frac Iw\ \text{(between)}, \qquad L = \frac{\mu_0d}{w}\ \text{H/m}$$
 ```
 
+```example Worked example 4: strips moved closer (GATE 2003)
+Two wide strips with go and return current have the inductance $L$ per metre. Their distance is halved. What is the new inductance?
+:::given $\given{d \to d/2}$
+:::find new $L$
+:::idea The field between them does not change, but there is only half the room for flux.
+:::step $L = \mu_0d/w$, so it goes with $d$.
+half
+:::answer $\ans{L/2}$
+:::remember **Closer conductors: less inductance, more capacitance.** For any such line $LC = \mu\varepsilon$.
+```
+
+## The reason behind each result
+
 ```remember
-- Inductance per metre $\propto$ separation $d$: halve the separation → **$L/2$**.
-- Capacitance per metre $= \varepsilon w/d$ goes the other way (doubles). Always $LC = \mu\varepsilon$.
+- **Ampère:** the field falls as $1/\rho$ just as the way round grows as $\rho$.
+- **Outside currents give 0:** the angle goes forward and back.
+- **Inside a wire $H \propto \rho$:** current grows with $\rho^2$, the circle with $\rho$.
+- **Outside a coaxial cable 0:** the two currents cancel.
+- **Sheet $K/2$:** two sides of the rectangle share it.
+- **Solenoid $nI$:** only one side of the rectangle is in the field.
 ```
 
 ## How the exam asks it
 
+### What APSC asks
+
 ```remember
 - $\oint\mathbf H\cdot d\mathbf l = I_{enc}$; point form $\nabla\times\mathbf H = \mathbf J$.
-- Choose a path where $H$ is constant along it.
-- Inside a uniform wire $H \propto \rho$; outside $\propto 1/\rho$.
-- Non-uniform $J$: integrate over rings to get $I_{enc}$.
-- Coax outside, solenoid outside, toroid outside: $H = 0$.
-- Strip line $L = \mu_0d/w$.
+- Solenoid $B = \mu_0nI$; toroid $\dfrac{\mu_0NI}{2\pi\rho}$.
+- Outside a coaxial cable, a solenoid and a toroid: zero.
+```
+
+### What GATE asks
+
+```remember
+- $H$ inside a cylinder with uneven $J$: integrate over rings.
+- $\vec J$ from a given $\vec H$ by the curl.
+- Current sheet $K/2$; two sheets $K$ between them.
+- Strip line: $L = \mu_0d/w$.
 ```
 
 ```watchout
-- With non-uniform $J$, do not multiply $J$ by the area; integrate.
-- Only the **enclosed** current counts.
+- With uneven $J$, do not multiply $J$ by the area.
+- Only the **enclosed** current counts for the integral. (Currents outside do change $H$ at single points, but not the sum.)
 ```
 
-**Typical GATE-style question:** The magnetic field inside a long solenoid with n turns per metre carrying current I is (A) μ₀nI (B) μ₀I/n (C) μ₀nI/2 (D) zero. Answer: (A)
+**Typical GATE-style question:** The magnetic flux density inside a long air-cored solenoid with n turns per metre carrying current I is (A) μ₀nI (B) μ₀I/n (C) μ₀nI/2 (D) zero. Answer: (A)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-biot-ampere') AND cs.slug = 'main'), 'em3-wire', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 290">
-<circle cx="140.0" cy="140.0" r="35.0" stroke="#2f6bff" fill="none" stroke-width="1.5"/>
-<polygon points="170,142 180,142 175,132" fill="#2f6bff"/>
-<circle cx="140.0" cy="140.0" r="65.0" stroke="#2f6bff" fill="none" stroke-width="1.5"/>
-<polygon points="200,142 210,142 205,132" fill="#2f6bff"/>
-<circle cx="140.0" cy="140.0" r="95.0" stroke="#2f6bff" fill="none" stroke-width="1.5"/>
-<polygon points="230,142 240,142 235,132" fill="#2f6bff"/>
-<circle cx="140.0" cy="140.0" r="12.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
-<circle cx="140.0" cy="140.0" r="3.0" fill="currentColor" stroke="none"/>
-<text x="140.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">current coming out of the page:</text>
-<text x="140.0" y="278.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">H circles anticlockwise</text>
-<line x1="360.0" y1="234.0" x2="630.5" y2="234.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="632.5,234.0 626.5,231.0 626.5,237.0" fill="currentColor"/>
-<line x1="360.0" y1="238.0" x2="360.0" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="360.0,36.0 357.0,42.0 363.0,42.0" fill="currentColor"/>
-<text x="638.5" y="234.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">r</text>
-<text x="366.0" y="38.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">H</text>
-<text x="353.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
-<line x1="424.1" y1="231.0" x2="424.1" y2="237.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="424.1" y="247.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a</text>
-<line x1="357.0" y1="85.2" x2="363.0" y2="85.2" stroke="currentColor" stroke-width="1.2"/>
-<text x="354.0" y="85.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">I / 2πa</text>
-<line x1="424.1" y1="234.0" x2="424.1" y2="85.2" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
-<polyline points="360.0,234.0 361.3,231.0 362.6,228.0 363.8,225.1 365.1,222.1 366.4,219.1 367.7,216.1 369.0,213.2 370.3,210.2 371.5,207.2 372.8,204.2 374.1,201.3 375.4,198.3 376.7,195.3 378.0,192.3 379.2,189.4 380.5,186.4 381.8,183.4 383.1,180.4 384.4,177.5 385.6,174.5 386.9,171.5 388.2,168.5 389.5,165.6 390.8,162.6 392.1,159.6 393.3,156.6 394.6,153.6 395.9,150.7 397.2,147.7 398.5,144.7 399.8,141.7 401.0,138.8 402.3,135.8 403.6,132.8 404.9,129.8 406.2,126.9 407.5,123.9 408.7,120.9 410.0,117.9 411.3,115.0 412.6,112.0 413.9,109.0 415.1,106.0 416.4,103.1 417.7,100.1 419.0,97.1 420.3,94.1 421.6,91.2 422.8,88.2 424.1,85.2 425.4,88.1 426.7,90.9 428.0,93.6 429.3,96.2 430.5,98.7 431.8,101.1 433.1,103.5 434.4,105.7 435.7,107.9 436.9,110.0 438.2,112.0 439.5,114.0 440.8,115.9 442.1,117.8 443.4,119.5 444.6,121.3 445.9,123.0 447.2,124.6 448.5,126.2 449.8,127.7 451.1,129.2 452.3,130.7 453.6,132.1 454.9,133.5 456.2,134.8 457.5,136.1 458.8,137.4 460.0,138.6 461.3,139.8 462.6,141.0 463.9,142.1 465.2,143.3 466.4,144.4 467.7,145.4 469.0,146.5 470.3,147.5 471.6,148.5 472.9,149.5 474.1,150.4 475.4,151.3 476.7,152.2 478.0,153.1 479.3,154.0 480.6,154.9 481.8,155.7 483.1,156.5 484.4,157.3 485.7,158.1 487.0,158.8 488.2,159.6 489.5,160.3 490.8,161.1 492.1,161.8 493.4,162.5 494.7,163.1 495.9,163.8 497.2,164.5 498.5,165.1 499.8,165.7 501.1,166.4 502.4,167.0 503.6,167.6 504.9,168.2 506.2,168.7 507.5,169.3 508.8,169.9 510.1,170.4 511.3,170.9 512.6,171.5 513.9,172.0 515.2,172.5 516.5,173.0 517.7,173.5 519.0,174.0 520.3,174.5 521.6,175.0 522.9,175.4 524.2,175.9 525.4,176.3 526.7,176.8 528.0,177.2 529.3,177.6 530.6,178.1 531.9,178.5 533.1,178.9 534.4,179.3 535.7,179.7 537.0,180.1 538.3,180.5 539.5,180.9 540.8,181.2 542.1,181.6 543.4,182.0 544.7,182.3 546.0,182.7 547.2,183.0 548.5,183.4 549.8,183.7 551.1,184.1 552.4,184.4 553.7,184.7 554.9,185.1 556.2,185.4 557.5,185.7 558.8,186.0 560.1,186.3 561.4,186.6 562.6,186.9 563.9,187.2 565.2,187.5 566.5,187.8 567.8,188.1 569.0,188.4 570.3,188.6 571.6,188.9 572.9,189.2 574.2,189.4 575.5,189.7 576.7,190.0 578.0,190.2 579.3,190.5 580.6,190.7 581.9,191.0 583.2,191.2 584.4,191.5 585.7,191.7 587.0,192.0 588.3,192.2 589.6,192.4 590.9,192.7 592.1,192.9 593.4,193.1 594.7,193.3 596.0,193.6 597.3,193.8 598.5,194.0 599.8,194.2 601.1,194.4 602.4,194.6 603.7,194.8 605.0,195.0 606.2,195.2 607.5,195.5 608.8,195.6 610.1,195.8 611.4,196.0 612.7,196.2 613.9,196.4 615.2,196.6 616.5,196.8" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
-<text x="369.6" y="59.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">inside: H = Ir / (2πa²)</text>
-<text x="513.9" y="152.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">outside: H = I / (2πr)</text>
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-biot-ampere') AND cs.slug = 'main'), 'em3-ampere', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 220">
+<circle cx="110.0" cy="110.0" r="10.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><circle cx="110.0" cy="110.0" r="3" fill="currentColor"/>
+<path d="M60 60 Q 120 20 170 60 Q 210 110 160 160 Q 100 200 50 150 Q 30 100 60 60 z" stroke="#2f6bff" stroke-width="2.4" fill="none" fill-opacity="1" stroke-linejoin="round"/>
+<polygon points="170.0,60.0 159.7,56.1 166.1,49.7" fill="#2f6bff"/>
+<line x1="110.0" y1="110.0" x2="170.0" y2="60.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="110.0" y1="110.0" x2="189.0" y2="96.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="154.0" y="88.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">dφ</text>
+<text x="110.0" y="210.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">once round: 360°, gives I</text>
+<circle cx="260.0" cy="110.0" r="10.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><circle cx="260.0" cy="110.0" r="3" fill="currentColor"/>
+<path d="M320 70 Q 380 40 410 90 Q 420 150 360 160 Q 310 140 320 70 z" stroke="#e5484d" stroke-width="2.4" fill="none" fill-opacity="1" stroke-linejoin="round"/>
+<polygon points="410.0,90.0 403.8,80.9 412.7,79.4" fill="#e5484d"/>
+<line x1="260.0" y1="110.0" x2="352.0" y2="54.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="260.0" y1="110.0" x2="370.0" y2="160.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="350.0" y="210.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">forward and back: gives 0</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-b-field-boundaries'), 1, 'Magnetic flux, div B and boundary conditions', '## Magnetic flux
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-biot-ampere') AND cs.slug = 'main'), 'em3-wire', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 230">
+<line x1="50.0" y1="190.0" x2="373.0" y2="190.0" stroke="currentColor" stroke-width="1.3"/><polygon points="380.0,190.0 373.0,193.2 373.0,186.8" fill="currentColor"/><line x1="50.0" y1="190.0" x2="50.0" y2="37.0" stroke="currentColor" stroke-width="1.3"/><polygon points="50.0,30.0 53.1,37.0 46.9,37.0" fill="currentColor"/><text x="386.0" y="190.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ρ</text><text x="58.0" y="32.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">H</text>
+<rect x="50.0" y="30.0" width="110.0" height="160.0" rx="0" stroke="currentColor" fill="#d9822b" fill-opacity="0.15" stroke-width="0"/>
+<line x1="50.0" y1="190.0" x2="160.0" y2="60.0" stroke="#2f6bff" stroke-width="2.6"/>
+<polyline points="160.0,60.0 162.6,63.0 165.2,65.9 167.9,68.7 170.5,71.3 173.1,73.9 175.8,76.3 178.4,78.6 181.0,80.8 183.6,83.0 186.2,85.0 188.9,87.0 191.5,88.9 194.1,90.8 196.8,92.6 199.4,94.3 202.0,95.9 204.6,97.5 207.2,99.1 209.9,100.6 212.5,102.0 215.1,103.4 217.8,104.8 220.4,106.1 223.0,107.3 225.6,108.6 228.2,109.8 230.9,110.9 233.5,112.1 236.1,113.2 238.8,114.2 241.4,115.3 244.0,116.3 246.6,117.3 249.2,118.2 251.9,119.2 254.5,120.1 257.1,121.0 259.8,121.8 262.4,122.7 265.0,123.5 267.6,124.3 270.2,125.1 272.9,125.8 275.5,126.6 278.1,127.3 280.8,128.0 283.4,128.7 286.0,129.4 288.6,130.1 291.2,130.7 293.9,131.4 296.5,132.0 299.1,132.6 301.8,133.2 304.4,133.8 307.0,134.4 309.6,134.9 312.2,135.5 314.9,136.0 317.5,136.5 320.1,137.1 322.8,137.6 325.4,138.1 328.0,138.6 330.6,139.0 333.2,139.5 335.9,140.0 338.5,140.4 341.1,140.9 343.8,141.3 346.4,141.8 349.0,142.2 351.6,142.6 354.2,143.0 356.9,143.4 359.5,143.8 362.1,144.2 364.8,144.6 367.4,144.9 370.0,145.3" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="160.0" y1="60.0" x2="160.0" y2="190.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="160.0" y="206.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a (skin)</text>
+<text x="105.0" y="178.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">inside</text>
+<text x="94.0" y="92.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">∝ ρ</text>
+<text x="270.0" y="92.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">outside ∝ 1/ρ</text>
+<text x="168.0" y="48.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">I / 2πa</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-biot-ampere') AND cs.slug = 'main'), 'em3-sheet', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 190">
+<circle cx="40.0" cy="95.0" r="8.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><circle cx="40.0" cy="95.0" r="3" fill="currentColor"/>
+<circle cx="70.0" cy="95.0" r="8.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><circle cx="70.0" cy="95.0" r="3" fill="currentColor"/>
+<circle cx="100.0" cy="95.0" r="8.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><circle cx="100.0" cy="95.0" r="3" fill="currentColor"/>
+<circle cx="130.0" cy="95.0" r="8.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><circle cx="130.0" cy="95.0" r="3" fill="currentColor"/>
+<circle cx="160.0" cy="95.0" r="8.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><circle cx="160.0" cy="95.0" r="3" fill="currentColor"/>
+<circle cx="190.0" cy="95.0" r="8.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><circle cx="190.0" cy="95.0" r="3" fill="currentColor"/>
+<circle cx="220.0" cy="95.0" r="8.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><circle cx="220.0" cy="95.0" r="3" fill="currentColor"/>
+<circle cx="250.0" cy="95.0" r="8.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><circle cx="250.0" cy="95.0" r="3" fill="currentColor"/>
+<circle cx="280.0" cy="95.0" r="8.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><circle cx="280.0" cy="95.0" r="3" fill="currentColor"/>
+<circle cx="310.0" cy="95.0" r="8.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><circle cx="310.0" cy="95.0" r="3" fill="currentColor"/>
+<circle cx="340.0" cy="95.0" r="8.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><circle cx="340.0" cy="95.0" r="3" fill="currentColor"/>
+<circle cx="370.0" cy="95.0" r="8.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><circle cx="370.0" cy="95.0" r="3" fill="currentColor"/>
+<rect x="130.0" y="45.0" width="150.0" height="100.0" rx="0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="260.0" y1="45.0" x2="158.0" y2="45.0" stroke="#1f9d55" stroke-width="2.6"/><polygon points="150.0,45.0 158.0,41.4 158.0,48.6" fill="#1f9d55"/>
+<line x1="150.0" y1="145.0" x2="252.0" y2="145.0" stroke="#1f9d55" stroke-width="2.6"/><polygon points="260.0,145.0 252.0,148.6 252.0,141.4" fill="#1f9d55"/>
+<text x="205.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">H = K/2</text>
+<text x="205.0" y="162.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">H = K/2</text>
+<text x="205.0" y="124.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">inside: K·w</text>
+<text x="380.0" y="66.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">K towards you</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-biot-ampere') AND cs.slug = 'main'), 'em3-solenoid', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 200">
+<rect x="50.0" y="60.0" width="330.0" height="80.0" rx="0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="0.8" stroke-dasharray="5 4"/>
+<circle cx="62.0" cy="60.0" r="9.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><circle cx="62.0" cy="60.0" r="3" fill="currentColor"/>
+<circle cx="62.0" cy="140.0" r="9.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="56.1" y1="134.2" x2="67.8" y2="145.8" stroke="currentColor" stroke-width="1.6"/><line x1="56.1" y1="145.8" x2="67.8" y2="134.2" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="90.0" cy="60.0" r="9.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><circle cx="90.0" cy="60.0" r="3" fill="currentColor"/>
+<circle cx="90.0" cy="140.0" r="9.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="84.2" y1="134.2" x2="95.8" y2="145.8" stroke="currentColor" stroke-width="1.6"/><line x1="84.2" y1="145.8" x2="95.8" y2="134.2" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="118.0" cy="60.0" r="9.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><circle cx="118.0" cy="60.0" r="3" fill="currentColor"/>
+<circle cx="118.0" cy="140.0" r="9.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="112.2" y1="134.2" x2="123.8" y2="145.8" stroke="currentColor" stroke-width="1.6"/><line x1="112.2" y1="145.8" x2="123.8" y2="134.2" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="146.0" cy="60.0" r="9.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><circle cx="146.0" cy="60.0" r="3" fill="currentColor"/>
+<circle cx="146.0" cy="140.0" r="9.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="140.2" y1="134.2" x2="151.8" y2="145.8" stroke="currentColor" stroke-width="1.6"/><line x1="140.2" y1="145.8" x2="151.8" y2="134.2" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="174.0" cy="60.0" r="9.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><circle cx="174.0" cy="60.0" r="3" fill="currentColor"/>
+<circle cx="174.0" cy="140.0" r="9.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="168.2" y1="134.2" x2="179.8" y2="145.8" stroke="currentColor" stroke-width="1.6"/><line x1="168.2" y1="145.8" x2="179.8" y2="134.2" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="202.0" cy="60.0" r="9.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><circle cx="202.0" cy="60.0" r="3" fill="currentColor"/>
+<circle cx="202.0" cy="140.0" r="9.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="196.2" y1="134.2" x2="207.8" y2="145.8" stroke="currentColor" stroke-width="1.6"/><line x1="196.2" y1="145.8" x2="207.8" y2="134.2" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="230.0" cy="60.0" r="9.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><circle cx="230.0" cy="60.0" r="3" fill="currentColor"/>
+<circle cx="230.0" cy="140.0" r="9.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="224.2" y1="134.2" x2="235.8" y2="145.8" stroke="currentColor" stroke-width="1.6"/><line x1="224.2" y1="145.8" x2="235.8" y2="134.2" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="258.0" cy="60.0" r="9.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><circle cx="258.0" cy="60.0" r="3" fill="currentColor"/>
+<circle cx="258.0" cy="140.0" r="9.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="252.2" y1="134.2" x2="263.9" y2="145.8" stroke="currentColor" stroke-width="1.6"/><line x1="252.2" y1="145.8" x2="263.9" y2="134.2" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="286.0" cy="60.0" r="9.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><circle cx="286.0" cy="60.0" r="3" fill="currentColor"/>
+<circle cx="286.0" cy="140.0" r="9.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="280.1" y1="134.2" x2="291.9" y2="145.8" stroke="currentColor" stroke-width="1.6"/><line x1="280.1" y1="145.8" x2="291.9" y2="134.2" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="314.0" cy="60.0" r="9.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><circle cx="314.0" cy="60.0" r="3" fill="currentColor"/>
+<circle cx="314.0" cy="140.0" r="9.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="308.1" y1="134.2" x2="319.9" y2="145.8" stroke="currentColor" stroke-width="1.6"/><line x1="308.1" y1="145.8" x2="319.9" y2="134.2" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="342.0" cy="60.0" r="9.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><circle cx="342.0" cy="60.0" r="3" fill="currentColor"/>
+<circle cx="342.0" cy="140.0" r="9.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="336.1" y1="134.2" x2="347.9" y2="145.8" stroke="currentColor" stroke-width="1.6"/><line x1="336.1" y1="145.8" x2="347.9" y2="134.2" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="370.0" cy="60.0" r="9.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><circle cx="370.0" cy="60.0" r="3" fill="currentColor"/>
+<circle cx="370.0" cy="140.0" r="9.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="364.1" y1="134.2" x2="375.9" y2="145.8" stroke="currentColor" stroke-width="1.6"/><line x1="364.1" y1="145.8" x2="375.9" y2="134.2" stroke="currentColor" stroke-width="1.6"/>
+<line x1="60.0" y1="82.0" x2="362.0" y2="82.0" stroke="#1f9d55" stroke-width="1.8"/><polygon points="370.0,82.0 362.0,85.6 362.0,78.4" fill="#1f9d55"/>
+<line x1="60.0" y1="100.0" x2="362.0" y2="100.0" stroke="#1f9d55" stroke-width="1.8"/><polygon points="370.0,100.0 362.0,103.6 362.0,96.4" fill="#1f9d55"/>
+<line x1="60.0" y1="118.0" x2="362.0" y2="118.0" stroke="#1f9d55" stroke-width="1.8"/><polygon points="370.0,118.0 362.0,121.6 362.0,114.4" fill="#1f9d55"/>
+<rect x="150.0" y="20.0" width="140.0" height="80.0" rx="0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="2.2" stroke-dasharray="5 4"/>
+<text x="300.0" y="26.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">outside: 0</text>
+<text x="220.0" y="88.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">H·l counts</text>
+<text x="410.0" y="100.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">H = nI</text>
+<text x="220.0" y="172.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">turns inside the loop: n·l</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-b-field-boundaries'), 1, 'Magnetic flux, div B and boundary conditions', '## The idea: a line without an end
+
+Break a bar magnet in two. You hope to get one piece with only a north pole and one with only a south pole. You get two smaller magnets, each with both. Break again: four magnets. You can go down to a single atom and never find a pole alone.
+
+Why? Because a magnet is not made of poles at all. It is made of **tiny current loops** in its atoms, and the field of a current loop goes in on one side and out on the other. There is nothing at which a line could begin.
+
+![Cut a magnet: every piece has both poles, and every line is a closed loop](fig:em3-divb)
+
+## Magnetic flux
 
 ```definition
-**Magnetic flux** through a surface is the total $\mathbf B$ passing through it:
-$$\Phi = \int\mathbf B\cdot d\mathbf S \quad\text{(weber, Wb)}$$
+**Magnetic flux** through a surface is the total $\vec B$ passing through it:
+$$\Phi = \int\vec B\cdot d\vec S\quad\text{in weber (Wb)}$$
 ```
 
 ## No magnetic charges: $\nabla\cdot\mathbf B = 0$
 
-Electric field lines start on positive charges and end on negative charges. **Magnetic field lines have no start or end**: they always form **closed loops**. Cut a bar magnet in half and you get two smaller magnets, never a lone N or S pole. There are no **magnetic monopoles**.
-
-So whatever flux goes into any closed surface also comes out of it:
+Put a closed bag anywhere in a magnetic field. Every line that goes in must also come out, since it has no end inside. So the total is always 0:
 
 ```formula
-$$\oint\mathbf B\cdot d\mathbf S = 0 \quad\Longleftrightarrow\quad \nabla\cdot\mathbf B = 0$$
-This is **Gauss''s law for magnetism** (one of Maxwell''s equations). A field with zero divergence everywhere is called **solenoidal**.
+$$\oint\vec B\cdot d\vec S = 0 \quad\Longleftrightarrow\quad \nabla\cdot\vec B = 0$$
+$$\nabla\cdot\vec B = \frac{\partial B_x}{\partial x} + \frac{\partial B_y}{\partial y} + \frac{\partial B_z}{\partial z}$$
 ```
 
-In Cartesian coordinates:
+This is **Gauss''s law for magnetism**, one of the four Maxwell equations. A field without divergence is called **solenoidal**.
 
-```formula
-$$\nabla\cdot\mathbf B = \frac{\partial B_x}{\partial x} + \frac{\partial B_y}{\partial y} + \frac{\partial B_z}{\partial z}$$
-```
-
-```example Find the unknown constant
-:::given
-$\mathbf B = 4x\,\mathbf a_x + 2ky\,\mathbf a_y + 8\,\mathbf a_z$ Wb/m².
-:::find
-$k$.
-:::idea There is no single north pole, so magnetic lines never begin or end. The divergence is zero everywhere.
-:::step $\partial(4x)/\partial x$
-$4$
-:::step $\partial(2ky)/\partial y$
-$2k$
-:::step $\partial(8)/\partial z$
-$0$
-:::step Divergence must be zero
+```example Worked example 1: find the unknown (GATE 2013)
+$\vec B = 4x\,\vec a_x + 2ky\,\vec a_y + 8\,\vec a_z$ Wb/m². Find $k$.
+:::given $\given{\vec B = 4x\,\vec a_x + 2ky\,\vec a_y + 8\,\vec a_z}$
+:::find $k$
+:::idea Every real $\vec B$ has zero divergence. That gives one equation for one unknown.
+:::step The three slopes, each with its own letter.
+$4$, $2k$, $0$
+:::step Their sum must be 0.
 $4 + 2k = 0$
-:::answer
-$k = -2$.
+:::answer $\ans{k = -2}$
 :::remember **div B = 0 gives the unknown.**
 ```
 
-```example Which one can be a magnetic field?
-:::given
-A: $10x\hat x + 20y\hat y - 30z\hat z$; B: $10y\hat x + 20x\hat y - 10z\hat z$; C: $10z\hat x + 20y\hat y - 30x\hat z$; D: $10x\hat x - 30z\hat y + 20y\hat z$.
-:::find
-The valid $\mathbf B$.
-:::idea Test each one: the three slopes must add up to zero.
-:::step A: $10 + 20 - 30$
-$0$ ✓
-:::step B: $0 + 0 - 10$
-$-10$
-:::step C: $0 + 20 + 0$
-$20$
-:::step D: $10 + 0 + 0$
-$10$
-:::answer
-Only **A** has zero divergence.
-:::remember **Only slopes of its own letter count: ∂B_x/∂x, …**
+```example Worked example 2: which one can be a magnetic field? (GATE 2021)
+A: $10x\vec a_x + 20y\vec a_y - 30z\vec a_z$. B: $10y\vec a_x + 20x\vec a_y - 10z\vec a_z$. C: $10z\vec a_x + 20y\vec a_y - 30x\vec a_z$. D: $10x\vec a_x - 30z\vec a_y + 20y\vec a_z$.
+:::given four fields
+:::find the possible $\vec B$
+:::idea Test the divergence of each. Only the slope of a part **along its own letter** counts.
+:::step A: $10 + 20 - 30$.
+$0$, possible
+:::step B, C and D.
+$-10$, $20$ and $10$, not possible
+:::answer $\ans{\text{only A}}$
+:::remember **Magnetic field: divergence 0. Static electric field: curl 0.**
 ```
 
-```remember
-- To test "can this be a magnetic field?" → check **divergence = 0**.
-- To test "can this be a static electric field?" → check **curl = 0**.
+```example Worked example 3: in spherical form (GATE 2024)
+In free space $\vec H = \dfrac{1}{r^3}(P\cos\theta\,\vec a_r + \sin\theta\,\vec a_\theta)$. Find $P$.
+:::given $\given{H_r = P\cos\theta/r^3},\ \given{H_\theta = \sin\theta/r^3}$
+:::find $P$
+:::idea In free space $\vec B = \mu_0\vec H$, so $\vec H$ also has zero divergence. Use the spherical form.
+:::step The $r$ part: $\dfrac{1}{r^2}\dfrac{\partial}{\partial r}(r^2H_r)$ with $r^2H_r = P\cos\theta/r$.
+$-P\cos\theta/r^4$
+:::step The $\theta$ part: $\dfrac{1}{r\sin\theta}\dfrac{\partial}{\partial\theta}(\sin\theta H_\theta)$ with $\sin^2\theta/r^3$.
+$2\cos\theta/r^4$
+:::step The sum must be 0.
+$-P + 2 = 0$
+:::answer $\ans{P = 2}$
+:::remember **This is the field of a small current loop (a magnetic dipole): $2\cos\theta$ along $r$, $\sin\theta$ along θ.** The field of a small electric dipole has the same shape.
 ```
 
 ## Boundary conditions
 
-At the surface between two magnetic materials (permeabilities $\mu_1$ and $\mu_2$), split each field into a **normal** part (across the surface) and a **tangential** part (along the surface).
+A field line passes from air into iron. What happens to it? We ask the same two small tests as with dielectrics. Only the letters change.
 
-1. **Normal $B$ is continuous.** Take a very flat closed box across the surface: $\oint\mathbf B\cdot d\mathbf S = 0$ leaves only the top and bottom faces, so $B_{1n} = B_{2n}$. (This comes from $\nabla\cdot\mathbf B = 0$.)
-2. **Tangential $H$ is continuous** (when no surface current flows). Take a very thin rectangle across the surface: $\oint\mathbf H\cdot d\mathbf l = 0$ leaves only the two long sides, so $H_{1t} = H_{2t}$.
+1. **A very flat box across the border.** $\oint\vec B\cdot d\vec S = 0$. Only the two lids count, so the part of $\vec B$ **across** the border is the same: $B_{1n} = B_{2n}$. There is no magnetic charge, so this is always true.
+2. **A very thin loop across the border.** $\oint\vec H\cdot d\vec l = I_{\text{enc}}$. Only the two long sides count. If no current runs in the border itself, the part of $\vec H$ **along** the border is the same: $H_{1t} = H_{2t}$. If a surface current $K$ runs there, the difference is $K$.
 
 ```formula
-| Component | Rule | Consequence |
+| Part | Rule | So |
 |---|---|---|
-| Normal | $B_{1n} = B_{2n}$ | $\mu_1H_{1n} = \mu_2H_{2n}$ |
-| Tangential | $H_{1t} = H_{2t}$ | $\dfrac{B_{1t}}{\mu_1} = \dfrac{B_{2t}}{\mu_2}$ |
-| Refraction | $\dfrac{\tan\theta_1}{\tan\theta_2} = \dfrac{\mu_1}{\mu_2}$ | angles from the normal |
+| Across | $B_{1n} = B_{2n}$ | $\mu_1H_{1n} = \mu_2H_{2n}$ |
+| Along | $H_{1t} = H_{2t}$ | $\dfrac{B_{1t}}{\mu_1} = \dfrac{B_{2t}}{\mu_2}$ |
+| Bending | $\dfrac{\tan\theta_1}{\tan\theta_2} = \dfrac{\mu_1}{\mu_2}$ | angles from the normal |
 ```
 
-```example Iron cylinder along a field
-:::given
-A long solid iron cylinder is placed with its axis **parallel** to a uniform field $H_0$ in air.
-:::find
-The field inside.
-:::idea The field runs along the iron''s side, and along a border H stays the same.
-:::step On the side surface the field is tangential
-$H_{inside} = H_0$
-:::step $B$ inside
-$\mu_0\mu_rH_0$, uniform
-:::answer
-The lines stay **straight and uniform** inside (same $H$, $B$ is $\mu_r$ times larger). Bending would happen only where lines cross a surface at an angle.
-This is for a very long cylinder. A real one has ends, and there the lines from the air bend **in towards the axis** to enter the iron. GATE 2017 (Set 1, Q4) asked for this and took "bend closer to the cylinder axis" as the answer.
-:::remember **Parallel: H same, B μᵣ times.**
+![Lines leave iron almost square to its surface](fig:em3-boundary)
+
+**What this means for iron.** Let $\mu_r = 1000$ and let a line meet the surface inside the iron at 80° from the normal. Then in air $\tan\theta = \tan80^\circ/1000 = 0.0057$, that is 0.3°. So **lines leave iron practically square to its surface**, whatever they do inside. This is the magnetic twin of "$\vec E$ leaves a conductor square to its surface". Machine designers use it: shape the iron, and you have shaped the field in the air gap.
+
+```example Worked example 4: toroid round a wire (GATE 2016)
+A ring of soft iron ($\mu_r = 100$) lies round a long wire with current $I$. Compare $B$ just inside and just outside the surface of the ring.
+:::given $\given{\mu_r = 100}$
+:::find $B_{\text{in}}/B_{\text{out}}$
+:::idea The field of the wire runs in circles, and so does the surface of the ring. So the field is **along** the border.
+:::step Along the border $H$ is the same.
+$H_{\text{in}} = H_{\text{out}}$
+:::step $B = \mu H$.
+$B_{\text{in}}/B_{\text{out}} = \mu_r$
+:::answer $\ans{100}$
+:::remember **First ask: along or across? Along: H same. Across: B same.**
 ```
 
-```example Toroid round a wire
-:::given
-A soft-iron toroid ($\mu_r = 100$) is concentric with a long straight wire carrying $I$.
-:::find
-Ratio of $B$ just inside and just outside the toroid surface.
-:::idea The wire''s field runs along the ring''s surface. So H is the same on both sides and only B jumps.
-:::step The wire''s $H = I/2\pi\rho$ circles the wire, i.e. along the toroid surface (tangential)
-$H_{in} = H_{out}$
-:::step $B = \mu H$
-$\dfrac{B_{in}}{B_{out}} = \dfrac{\mu_0\mu_rH}{\mu_0H}$
-:::answer
-100.
-:::remember **H_t same → B ratio = μᵣ.**
+```example Worked example 5: an iron cylinder along the field (GATE 2017)
+A solid iron cylinder stands with its axis along a uniform field in air. What do the lines do?
+:::given axis parallel to the field, $\mu_r$ large
+:::find the shape of the lines inside
+:::idea Iron offers an easy road for flux. Lines from the air around like to go through it.
+:::step At the long side the field runs along the surface, so $H$ is the same and $B$ is $\mu_r$ times larger. Many more lines must be inside than would fit in the same air.
+extra lines come in
+:::step They can only come in through the ends. So near the ends the lines of the surrounding air bend in towards the iron.
+they bend towards the axis
+:::answer $\ans{\text{the lines bend closer to the cylinder axis}}$ (the answer GATE took)
+:::remember **Iron gathers flux.** For an endless cylinder the lines inside would be straight.
+```
+
+```example Worked example 6: numbers across a border
+The plane $z = 0$ separates iron ($\mu_r = 5$, $z < 0$) from air ($z > 0$). In the iron $\vec B_1 = 10\vec a_x + 2\vec a_z$ mT. No current runs on the border. Find $\vec B_2$ in the air.
+:::given $\given{\mu_{r1} = 5},\ \given{\vec B_1 = 10\vec a_x + 2\vec a_z}$
+:::find $\vec B_2$
+:::idea Across is $z$: $B$ stays. Along is $x$: $H$ stays, so $B/\mu$ stays.
+:::step Across.
+$B_{2z} = 2$ mT
+:::step Along.
+$B_{2x} = 10/5 = 2$ mT
+:::answer $\ans{\vec B_2 = 2\vec a_x + 2\vec a_z\ \text{mT}}$. In the iron the line leaned 79° from the normal, in the air 45°.
+:::remember **In dielectrics E stays along and D across. Here H stays along and B across.**
+```
+
+## The reason behind each result
+
+```remember
+- **$\nabla\cdot\vec B = 0$:** magnets are made of current loops, so lines have no ends.
+- **$B_n$ same:** a flat box, nothing begins inside.
+- **$H_t$ same:** a thin loop, no current inside.
+- **Lines leave iron square to its surface:** $\mu_r$ is very large.
 ```
 
 ## How the exam asks it
 
+### What APSC asks
+
 ```remember
-- $\Phi = \int\mathbf B\cdot d\mathbf S$; $\oint\mathbf B\cdot d\mathbf S = 0$; $\nabla\cdot\mathbf B = 0$ (no monopoles, solenoidal).
-- Normal $B$ continuous; tangential $H$ continuous.
-- A field along a surface: same $H$ both sides, $B$ ratio $= \mu$ ratio.
+- $\oint\mathbf B\cdot d\mathbf S = 0$, $\nabla\cdot\mathbf B = 0$: no single poles, solenoidal field.
+- Normal $B$ is continuous, tangential $H$ is continuous.
+```
+
+### What GATE asks
+
+```remember
+- An unknown constant from $\nabla\cdot\vec B = 0$, also in cylindrical or spherical form.
+- Which field can be a magnetic field.
+- $B$ on both sides of an iron surface.
 ```
 
 ```watchout
 - Normal **B** is continuous, not normal **H**.
-- "Divergence zero" tests a magnetic field; "curl zero" tests an electrostatic field.
+- $\nabla\cdot\vec H = 0$ only where $\mu$ is the same everywhere.
 ```
 
 **Typical GATE-style question:** ∇ · B = 0 means (A) B is conservative (B) magnetic monopoles do not exist (C) B is zero everywhere (D) current is zero. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-lorentz'), 1, 'Magnetic force and the Lorentz force', '## Force on a moving charge
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-b-field-boundaries') AND cs.slug = 'main'), 'em3-divb', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 230">
+<rect x="60.0" y="95.0" width="80.0" height="40.0" rx="0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.2" stroke-width="1.6"/>
+<rect x="140.0" y="95.0" width="80.0" height="40.0" rx="0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.2" stroke-width="1.6"/>
+<text x="100.0" y="115.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">S</text>
+<text x="180.0" y="115.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">N</text>
+<rect x="270.0" y="95.0" width="30.0" height="40.0" rx="0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.2" stroke-width="1.6"/>
+<rect x="300.0" y="95.0" width="30.0" height="40.0" rx="0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.2" stroke-width="1.6"/>
+<text x="285.0" y="115.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">S</text>
+<text x="315.0" y="115.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">N</text>
+<rect x="360.0" y="95.0" width="30.0" height="40.0" rx="0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.2" stroke-width="1.6"/>
+<rect x="390.0" y="95.0" width="30.0" height="40.0" rx="0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.2" stroke-width="1.6"/>
+<text x="375.0" y="115.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">S</text>
+<text x="405.0" y="115.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">N</text>
+<path d="M218 98 C 262 61 18 61 62 98" stroke="#1f9d55" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/>
+<polygon points="136.0,71.5 144.0,67.9 144.0,75.1" fill="#1f9d55"/>
+<path d="M218 132 C 262 169 18 169 62 132" stroke="#1f9d55" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/>
+<polygon points="136.0,158.5 144.0,154.9 144.0,162.1" fill="#1f9d55"/>
+<path d="M218 98 C 262 33 18 33 62 98" stroke="#1f9d55" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/>
+<polygon points="136.0,50.5 144.0,46.9 144.0,54.1" fill="#1f9d55"/>
+<path d="M218 132 C 262 197 18 197 62 132" stroke="#1f9d55" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/>
+<polygon points="136.0,179.5 144.0,175.9 144.0,183.1" fill="#1f9d55"/>
+<text x="140.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">lines are closed loops</text>
+<text x="345.0" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">cut it: two magnets</text>
+<text x="345.0" y="178.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">never a pole alone</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-b-field-boundaries') AND cs.slug = 'main'), 'em3-boundary', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 220">
+<rect x="10.0" y="110.0" width="380.0" height="100.0" rx="0" stroke="currentColor" fill="currentColor" fill-opacity="0.1" stroke-width="0"/>
+<line x1="10.0" y1="110.0" x2="390.0" y2="110.0" stroke="currentColor" stroke-width="2"/>
+<line x1="40.0" y1="176.0" x2="113.8" y2="116.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="120.0,111.0 116.1,118.8 111.5,113.3" fill="#e5484d"/>
+<line x1="120.0" y1="109.0" x2="122.7" y2="42.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="123.0,34.0 126.3,42.1 119.1,41.8" fill="#e5484d"/>
+<line x1="130.0" y1="176.0" x2="203.8" y2="116.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="210.0,111.0 206.1,118.8 201.5,113.3" fill="#e5484d"/>
+<line x1="210.0" y1="109.0" x2="212.7" y2="42.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="213.0,34.0 216.3,42.1 209.1,41.8" fill="#e5484d"/>
+<line x1="220.0" y1="176.0" x2="293.8" y2="116.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="300.0,111.0 296.1,118.8 291.5,113.3" fill="#e5484d"/>
+<line x1="300.0" y1="109.0" x2="302.7" y2="42.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="303.0,34.0 306.3,42.1 299.1,41.8" fill="#e5484d"/>
+<text x="20.0" y="30.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">air</text>
+<text x="20.0" y="196.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">iron, μ<tspan dy="4" font-size="78%">r</tspan><tspan dy="-4"> large</tspan></text>
+<line x1="300.0" y1="110.0" x2="300.0" y2="186.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<polyline points="273.6,131.4 274.1,132.0 274.6,132.6 275.1,133.1 275.6,133.7 276.1,134.2 276.7,134.7 277.2,135.2 277.8,135.7 278.4,136.2 279.0,136.7 279.6,137.2 280.2,137.6 280.8,138.0 281.4,138.5 282.0,138.9 282.7,139.3 283.3,139.6 284.0,140.0 284.7,140.4 285.4,140.7 286.0,141.0 286.7,141.3 287.4,141.6 288.1,141.9 288.9,142.1 289.6,142.4 290.3,142.6 291.0,142.8 291.8,143.0 292.5,143.2 293.2,143.3 294.0,143.5 294.7,143.6 295.5,143.7 296.2,143.8 297.0,143.9 297.7,143.9 298.5,144.0 299.2,144.0 300.0,144.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="284.0" y="156.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">θ<tspan dy="4" font-size="78%">1</tspan></text>
+<text x="330.0" y="60.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">square to</text>
+<text x="330.0" y="76.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">the surface</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-lorentz'), 1, 'Magnetic force and the Lorentz force', '## The idea: a sideways push
 
-A magnetic field pushes on a charge **only when the charge moves**. The force is
+An electric field pushes a charge **along** itself. A magnetic field does something odd. It leaves a resting charge alone. If the charge moves, it pushes it **sideways**, square to its motion and square to the field. It never speeds it up and never slows it down. It only steers.
+
+This sideways push turns every motor, bends the beam in an old television, and makes the voltage in every generator.
+
+## Force on a moving charge
 
 ```formula
-$$\mathbf F_m = q\,\mathbf v\times\mathbf B$$
-- size: $qvB\sin\theta$ ($\theta$ = angle between $\mathbf v$ and $\mathbf B$);
-- direction: perpendicular to **both** $\mathbf v$ and $\mathbf B$ (right-hand rule for the cross product; reverse it for a negative charge).
+$$\vec F_m = q\,\vec v\times\vec B, \qquad F_m = qvB\sin\theta$$
 ```
 
+- $\theta$ is the angle between $\vec v$ and $\vec B$. Moving **along** the field: no force. Moving **across** it: the largest force.
+- The direction is square to both. For a negative charge turn it round.
+
+**Why does it do no work?** Work is force times the way **along** the force. The force is always square to the motion, so that way is 0. The speed, and so the energy, stays the same.
+
+**Then what does it do?** A force that is always square to the motion and always of the same size: that is a stone on a string. The charge runs in a **circle**. The magnetic force must be the force that the circle needs:
+
+$$qvB = \frac{mv^2}{r} \quad\Rightarrow\quad r = \frac{mv}{qB}$$
+
+![A charge that enters across the field runs in a circle](fig:em3-circle)
+
+One full turn takes $T = \dfrac{2\pi r}{v} = \dfrac{2\pi m}{qB}$. The speed has cancelled: a fast charge makes a larger circle, but needs the same time. If the charge also has a speed along the field, it keeps it, and the path is a **screw line**.
+
 ```remember
-- A charge at rest, or moving **along** $\mathbf B$, feels **no** magnetic force.
-- The force is always **perpendicular to the velocity**, so it changes the **direction** of motion but not the speed: the magnetic force does **no work**. A charge moving across a uniform $\mathbf B$ goes round in a circle.
+- A charge at rest or moving along $\vec B$ feels **no** magnetic force.
+- The magnetic force does **no work**: it changes the direction, not the speed.
+- Circle: $r = \dfrac{mv}{qB}$, $T = \dfrac{2\pi m}{qB}$.
 ```
 
 ## The Lorentz force
 
-With both an electric and a magnetic field present, the total force is the **Lorentz force**:
+If there is also an electric field, just add its push:
 
 ```formula
-$$\mathbf F = q\left(\mathbf E + \mathbf v\times\mathbf B\right)$$
-For an **electron**, $q = -e$: $\mathbf F = -e\left(\mathbf E + \mathbf u\times\mathbf B\right)$.
+$$\vec F = q(\vec E + \vec v\times\vec B)$$
+For an electron $q = -e$.
 ```
 
 ### Cross products of unit vectors
 
 ```remember
-Cyclic order $x \to y \to z \to x$:
-$\hat x\times\hat y = \hat z$, $\hat y\times\hat z = \hat x$, $\hat z\times\hat x = \hat y$.
-Against the order the sign flips: $\hat y\times\hat x = -\hat z$, $\hat x\times\hat z = -\hat y$, $\hat z\times\hat y = -\hat x$.
-Any vector crossed with itself is 0.
+Go round in the order $x \to y \to z \to x$:
+$\vec a_x\times\vec a_y = \vec a_z$, $\vec a_y\times\vec a_z = \vec a_x$, $\vec a_z\times\vec a_x = \vec a_y$.
+Against the order the sign turns: $\vec a_y\times\vec a_x = -\vec a_z$, $\vec a_x\times\vec a_z = -\vec a_y$, $\vec a_z\times\vec a_y = -\vec a_x$.
 ```
 
-```example Total force on a moving charge
-:::given
-Positive charge $q$; $\mathbf v = 5\hat x$; $\mathbf E = 4\hat y$; $\mathbf B = -6\hat z$.
-:::find
-Direction of the force.
-:::idea The electric field pushes along itself, the magnetic one sideways to motion and field. Find each, then add.
-:::step $\mathbf v\times\mathbf B = 5\hat x\times(-6\hat z)$
-$-30(\hat x\times\hat z)$
-:::step $\hat x\times\hat z = -\hat y$
-$-30(-\hat y) = +30\hat y$
-:::step Add $\mathbf E$
-$4\hat y + 30\hat y = 34\hat y$
-:::answer
-$\mathbf F = 34q\,\hat y$: along $+y$, the same direction as the electric field (both parts push the same way).
-:::remember **F = q(E + v × B). x × z = −y.**
+```example Worked example 1: both fields (GATE 2026)
+A positive charge with $\vec v = 5\vec a_x$ enters a region with $\vec E = 4\vec a_y$ and $\vec B = -6\vec a_z$. In which direction is the force?
+:::given $\given{\vec v = 5\vec a_x},\ \given{\vec E = 4\vec a_y},\ \given{\vec B = -6\vec a_z}$
+:::find the direction of $\vec F$
+:::idea Find the magnetic push first, then add the electric one.
+:::step $\vec v\times\vec B$. The order $x$, $z$ is against the round, so it gives $-y$.
+$5\times(-6)\times(-\vec a_y) = +30\vec a_y$
+:::step Add $\vec E$.
+$4\vec a_y + 30\vec a_y = 34\vec a_y$
+:::answer $\ans{\vec F = 34q\,\vec a_y}$, in the direction of the electric field
+:::remember **Two minus signs: one from B, one from the order. Write both down.**
 ```
+
+```example Worked example 2: only the part across counts (GATE 2021)
+A charge of 1 C moves with $10\vec a_x$ m/s and enters at the origin a region with $\vec B = 10y\,\vec a_x + 10x\,\vec a_y + 10\,\vec a_z$. Find the force at $x = 0^+$.
+:::given $\given{q = 1},\ \given{\vec v = 10\vec a_x}$, at the origin $x = y = 0$
+:::find $|\vec F|$
+:::idea First put the place into $\vec B$. Then the cross product is short.
+:::step At $x = 0$, $y = 0$.
+$\vec B = 10\,\vec a_z$
+:::step Cross product.
+$10\vec a_x\times10\vec a_z = -100\,\vec a_y$
+:::answer $\ans{|\vec F| = 100\ \text{N}}$
+:::remember **Put in the point first.**
+```
+
+### Crossed fields: the charge that drifts
+
+Now something surprising. Let $\vec E$ and $\vec B$ be square to each other, and let a positive charge go from rest.
+
+1. $\vec E$ pushes it, and it speeds up.
+2. As it gets faster, $\vec B$ bends its path more and more.
+3. It is turned round, runs against $\vec E$, slows down, and stops.
+4. There it is at rest again, only a little to the side. All begins anew.
+
+![Released from rest in crossed fields, a charge hops along sideways](fig:em3-cycloid)
+
+The path is a row of arches, the same curve as a point on a rolling wheel draws. On average the charge moves neither along $\vec E$ nor along $\vec B$, but **across both**, in the direction $\vec E\times\vec B$, with the average speed $E/B$. It never leaves the plane that is square to $\vec B$, since no force acts along $\vec B$.
+
+There is also one special speed. If a charge moves with exactly $v = E/B$ in this direction, the two pushes cancel, and it goes straight on. Faster and slower ones are bent away. This is a **velocity selector**.
 
 ## Force on a current-carrying wire
 
-A current is many moving charges, so a wire in a magnetic field feels a force:
+A current is many charges walking together. In a length $l$ of the wire there is the charge $Q$, and it moves with $v_d$. $Qv_d = \dfrac{Q}{t}\,l = Il$. So put $I\vec l$ in the place of $q\vec v$:
 
 ```formula
-$$\mathbf F = I\,\mathbf l\times\mathbf B \qquad |F| = BIl\sin\theta$$
+$$\vec F = I\,\vec l\times\vec B, \qquad F = BIl\sin\theta$$
 ```
 
-This is the force that turns every electric motor (Fleming''s left-hand rule in Machines).
+**Torque on a coil.** Hang a flat coil with $N$ turns and area $A$ in a field. The two sides carry the current in opposite directions, so one is pushed up and the other down. That turns the coil. With the sides of length $l$ and width $w$: $T = 2\times NBIl\times\dfrac w2\sin\theta = NBIA\sin\theta$, where $\theta$ is the angle between the field and the normal of the coil. It is largest when the coil lies **along** the field, and 0 when it faces the field. This is the PMMC instrument and the DC motor.
 
-```example Force on a wire
-:::given
-A 0.5 m wire carries 4 A at right angles to a 0.2 T field.
-:::find
-Force.
-:::idea A current in a field is pushed sideways.
-:::step $BIl$
-$0.2\times4\times0.5$
-:::answer
-0.4 N.
-:::remember **F = BIl at 90°.**
+```example Worked example 3: force on a wire
+A wire of 0.5 m carries 4 A at right angles to a field of 0.2 T. Find the force.
+:::given $\given{B = 0.2\ \text{T}},\ \given{I = 4\ \text{A}},\ \given{l = 0.5\ \text{m}}$
+:::find $F$
+:::idea At right angles the sine is 1.
+:::step Multiply.
+$0.2\times4\times0.5 = 0.4$
+:::answer $\ans{F = 0.4\ \text{N}}$
+:::remember **F = BIl. With an angle, times sin θ.**
+```
+
+```example Worked example 4: busbars in a short circuit
+Two long busbars 20 cm apart carry a fault current of 30 kA in opposite directions. Find the force on each metre.
+:::given $\given{I = 30\ \text{kA}},\ \given{d = 0.2\ \text{m}}$
+:::find $F$ per metre, and its direction
+:::idea Each bar lies in the field of the other.
+:::step Use the short form.
+$F/l = 2\times10^{-7}\times(3\times10^4)^2/0.2$
+:::step Work it out.
+$2\times10^{-7}\times9\times10^8/0.2 = 900$
+:::answer $\ans{900\ \text{N on each metre, pushing them apart}}$
+:::remember **The force goes with $I^2$. Ten times the current, a hundred times the force.** This is why busbars and windings need strong supports.
+```
+
+## The reason behind each result
+
+```remember
+- **No work:** the push is always square to the motion.
+- **Circle:** a push of constant size, always square to the motion.
+- **$T$ does not depend on $v$:** faster charge, larger circle.
+- **Drift with $E/B$:** there the two pushes would cancel.
+- **$BIl$:** $Il$ is charge times speed.
 ```
 
 ## How the exam asks it
 
+### What APSC asks
+
 ```remember
-- $\mathbf F = q(\mathbf E + \mathbf v\times\mathbf B)$; electron: $-e(\mathbf E + \mathbf u\times\mathbf B)$.
-- Magnetic force ⟂ velocity → no work, only turning.
-- Wire: $\mathbf F = I\mathbf l\times\mathbf B$.
+- $\mathbf F = q(\mathbf E + \mathbf v\times\mathbf B)$; for an electron $-e(\ldots)$.
+- Magnetic force: square to the velocity, no work.
+- Wire: $F = BIl\sin\theta$. Parallel wires with the same direction attract.
+```
+
+### What GATE asks
+
+```remember
+- Direction and size of $q(\vec E + \vec v\times\vec B)$ with unit vectors.
+- Path of a charge in crossed fields: stays in the plane square to $\vec B$, drifts along $\vec E\times\vec B$.
+- $\vec B$ that depends on the place: put in the point first.
 ```
 
 ```watchout
-- Keep the order $\mathbf v\times\mathbf B$ (not $\mathbf B\times\mathbf v$).
-- Don''t drop the minus sign for an electron.
+- Keep the order $\vec v\times\vec B$.
+- Don''t forget the minus sign for an electron.
 ```
 
 **Typical GATE-style question:** Two long parallel wires carry currents in the same direction. They (A) repel (B) attract (C) feel no force (D) twist. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-lorentz') AND cs.slug = 'main'), 'em3-circle', '<svg xmlns="http://www.w3.org/2000/svg" width="360" viewBox="0 0 360 230">
+<circle cx="40.0" cy="30.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="35.5" y1="25.4" x2="44.5" y2="34.5" stroke="#1f9d55" stroke-width="1.6"/><line x1="35.5" y1="34.5" x2="44.5" y2="25.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="40.0" cy="86.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="35.5" y1="81.5" x2="44.5" y2="90.5" stroke="#1f9d55" stroke-width="1.6"/><line x1="35.5" y1="90.5" x2="44.5" y2="81.5" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="40.0" cy="144.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="35.5" y1="139.4" x2="44.5" y2="148.6" stroke="#1f9d55" stroke-width="1.6"/><line x1="35.5" y1="148.6" x2="44.5" y2="139.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="40.0" cy="200.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="35.5" y1="195.4" x2="44.5" y2="204.6" stroke="#1f9d55" stroke-width="1.6"/><line x1="35.5" y1="204.6" x2="44.5" y2="195.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="96.0" cy="30.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="91.5" y1="25.4" x2="100.5" y2="34.5" stroke="#1f9d55" stroke-width="1.6"/><line x1="91.5" y1="34.5" x2="100.5" y2="25.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="96.0" cy="86.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="91.5" y1="81.5" x2="100.5" y2="90.5" stroke="#1f9d55" stroke-width="1.6"/><line x1="91.5" y1="90.5" x2="100.5" y2="81.5" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="96.0" cy="144.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="91.5" y1="139.4" x2="100.5" y2="148.6" stroke="#1f9d55" stroke-width="1.6"/><line x1="91.5" y1="148.6" x2="100.5" y2="139.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="96.0" cy="200.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="91.5" y1="195.4" x2="100.5" y2="204.6" stroke="#1f9d55" stroke-width="1.6"/><line x1="91.5" y1="204.6" x2="100.5" y2="195.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="152.0" cy="30.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="147.4" y1="25.4" x2="156.6" y2="34.5" stroke="#1f9d55" stroke-width="1.6"/><line x1="147.4" y1="34.5" x2="156.6" y2="25.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="152.0" cy="86.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="147.4" y1="81.5" x2="156.6" y2="90.5" stroke="#1f9d55" stroke-width="1.6"/><line x1="147.4" y1="90.5" x2="156.6" y2="81.5" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="152.0" cy="144.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="147.4" y1="139.4" x2="156.6" y2="148.6" stroke="#1f9d55" stroke-width="1.6"/><line x1="147.4" y1="148.6" x2="156.6" y2="139.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="152.0" cy="200.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="147.4" y1="195.4" x2="156.6" y2="204.6" stroke="#1f9d55" stroke-width="1.6"/><line x1="147.4" y1="204.6" x2="156.6" y2="195.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="208.0" cy="30.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="203.4" y1="25.4" x2="212.6" y2="34.5" stroke="#1f9d55" stroke-width="1.6"/><line x1="203.4" y1="34.5" x2="212.6" y2="25.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="208.0" cy="86.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="203.4" y1="81.5" x2="212.6" y2="90.5" stroke="#1f9d55" stroke-width="1.6"/><line x1="203.4" y1="90.5" x2="212.6" y2="81.5" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="208.0" cy="144.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="203.4" y1="139.4" x2="212.6" y2="148.6" stroke="#1f9d55" stroke-width="1.6"/><line x1="203.4" y1="148.6" x2="212.6" y2="139.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="208.0" cy="200.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="203.4" y1="195.4" x2="212.6" y2="204.6" stroke="#1f9d55" stroke-width="1.6"/><line x1="203.4" y1="204.6" x2="212.6" y2="195.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="264.0" cy="30.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="259.4" y1="25.4" x2="268.6" y2="34.5" stroke="#1f9d55" stroke-width="1.6"/><line x1="259.4" y1="34.5" x2="268.6" y2="25.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="264.0" cy="86.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="259.4" y1="81.5" x2="268.6" y2="90.5" stroke="#1f9d55" stroke-width="1.6"/><line x1="259.4" y1="90.5" x2="268.6" y2="81.5" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="264.0" cy="144.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="259.4" y1="139.4" x2="268.6" y2="148.6" stroke="#1f9d55" stroke-width="1.6"/><line x1="259.4" y1="148.6" x2="268.6" y2="139.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="264.0" cy="200.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="259.4" y1="195.4" x2="268.6" y2="204.6" stroke="#1f9d55" stroke-width="1.6"/><line x1="259.4" y1="204.6" x2="268.6" y2="195.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="320.0" cy="30.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="315.4" y1="25.4" x2="324.6" y2="34.5" stroke="#1f9d55" stroke-width="1.6"/><line x1="315.4" y1="34.5" x2="324.6" y2="25.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="320.0" cy="86.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="315.4" y1="81.5" x2="324.6" y2="90.5" stroke="#1f9d55" stroke-width="1.6"/><line x1="315.4" y1="90.5" x2="324.6" y2="81.5" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="320.0" cy="144.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="315.4" y1="139.4" x2="324.6" y2="148.6" stroke="#1f9d55" stroke-width="1.6"/><line x1="315.4" y1="148.6" x2="324.6" y2="139.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="320.0" cy="200.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="315.4" y1="195.4" x2="324.6" y2="204.6" stroke="#1f9d55" stroke-width="1.6"/><line x1="315.4" y1="204.6" x2="324.6" y2="195.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="180.0" cy="115.0" r="78.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.2"/>
+<circle cx="258.0" cy="115.0" r="10" fill="#e5484d"/><text x="258.0" y="115.5" font-size="16.0" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">+</text>
+<line x1="258.0" y1="105.0" x2="258.0" y2="61.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="258.0,53.0 261.6,61.0 254.4,61.0" fill="#2f6bff"/>
+<line x1="248.0" y1="115.0" x2="214.0" y2="115.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="206.0,115.0 214.0,111.4 214.0,118.6" fill="#e5484d"/>
+<text x="272.0" y="67.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">v</text>
+<text x="224.0" y="131.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">force</text>
+<circle cx="180.0" cy="115.0" r="3.5" fill="currentColor"/>
+<line x1="180.0" y1="115.0" x2="116.1" y2="159.7" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="184.0" y="171.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">r = mv/qB</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-lorentz') AND cs.slug = 'main'), 'em3-cycloid', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<line x1="30.0" y1="150.0" x2="30.0" y2="58.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="30.0,50.0 33.6,58.0 26.4,58.0" fill="#e5484d"/>
+<text x="30.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">E</text>
+<circle cx="400.0" cy="40.0" r="9.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><circle cx="400.0" cy="40.0" r="3" fill="#1f9d55"/>
+<text x="400.0" y="62.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">B towards you</text>
+<polyline points="50.0,140.0 50.0,139.9 50.0,139.7 50.0,139.4 50.1,138.9 50.2,138.3 50.4,137.6 50.6,136.8 50.9,135.8 51.3,134.7 51.7,133.6 52.3,132.3 52.9,130.9 53.7,129.5 54.6,128.0 55.6,126.4 56.7,124.8 58.0,123.1 59.4,121.4 60.9,119.7 62.6,118.0 64.4,116.3 66.3,114.6 68.3,112.9 70.5,111.2 72.9,109.6 75.3,108.0 77.9,106.5 80.6,105.1 83.4,103.7 86.3,102.4 89.3,101.3 92.4,100.2 95.5,99.2 98.8,98.4 102.1,97.7 105.4,97.1 108.8,96.6 112.2,96.3 115.7,96.1 119.1,96.0 122.6,96.1 126.0,96.3 129.4,96.6 132.8,97.1 136.2,97.7 139.5,98.4 142.7,99.2 145.9,100.2 149.0,101.3 152.0,102.4 154.9,103.7 157.6,105.1 160.3,106.5 162.9,108.0 165.4,109.6 167.7,111.2 169.9,112.9 171.9,114.6 173.9,116.3 175.7,118.0 177.3,119.7 178.9,121.4 180.2,123.1 181.5,124.8 182.6,126.4 183.6,128.0 184.5,129.5 185.3,130.9 186.0,132.3 186.5,133.6 187.0,134.7 187.3,135.8 187.6,136.8 187.9,137.6 188.0,138.3 188.1,138.9 188.2,139.4 188.2,139.7 188.2,139.9 188.2,140.0 188.2,139.9 188.2,139.7 188.3,139.4 188.3,138.9 188.5,138.3 188.6,137.6 188.8,136.8 189.1,135.8 189.5,134.7 190.0,133.6 190.5,132.3 191.2,130.9 191.9,129.5 192.8,128.0 193.8,126.4 195.0,124.8 196.2,123.1 197.6,121.4 199.1,119.7 200.8,118.0 202.6,116.3 204.5,114.6 206.6,112.9 208.8,111.2 211.1,109.6 213.6,108.0 216.1,106.5 218.8,105.1 221.6,103.7 224.5,102.4 227.5,101.3 230.6,100.2 233.8,99.2 237.0,98.4 240.3,97.7 243.6,97.1 247.0,96.6 250.4,96.3 253.9,96.1 257.3,96.0 260.8,96.1 264.2,96.3 267.7,96.6 271.1,97.1 274.4,97.7 277.7,98.4 280.9,99.2 284.1,100.2 287.2,101.3 290.2,102.4 293.1,103.7 295.9,105.1 298.6,106.5 301.1,108.0 303.6,109.6 305.9,111.2 308.1,112.9 310.2,114.6 312.1,116.3 313.9,118.0 315.6,119.7 317.1,121.4 318.5,123.1 319.7,124.8 320.9,126.4 321.9,128.0 322.8,129.5 323.5,130.9 324.2,132.3 324.7,133.6 325.2,134.7 325.6,135.8 325.9,136.8 326.1,137.6 326.2,138.3 326.3,138.9 326.4,139.4 326.4,139.7 326.5,139.9 326.5,140.0 326.5,139.9 326.5,139.7 326.5,139.4 326.6,138.9 326.7,138.3 326.8,137.6 327.1,136.8 327.4,135.8 327.7,134.7 328.2,133.6 328.7,132.3 329.4,130.9 330.2,129.5 331.0,128.0 332.1,126.4 333.2,124.8 334.4,123.1 335.8,121.4 337.4,119.7 339.0,118.0 340.8,116.3 342.7,114.6 344.8,112.9 347.0,111.2 349.3,109.6 351.8,108.0 354.4,106.5 357.0,105.1 359.8,103.7 362.7,102.4 365.7,101.3 368.8,100.2 372.0,99.2 375.2,98.4 378.5,97.7 381.9,97.1 385.3,96.6 388.7,96.3 392.1,96.1 395.6,96.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="30.0" y1="140.0" x2="420.0" y2="140.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<circle cx="50.0" cy="140.0" r="10" fill="#e5484d"/><text x="50.0" y="140.5" font-size="16.0" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">+</text>
+<line x1="150.0" y1="168.0" x2="292.0" y2="168.0" stroke="#8e4ec6" stroke-width="2.4"/><polygon points="300.0,168.0 292.0,171.6 292.0,164.4" fill="#8e4ec6"/>
+<text x="225.0" y="182.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">drift E/B, along E × B</text>
+<text x="190.0" y="154.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">rest</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-inductance'), 1, 'Inductance, energy and the vector potential', '## The idea: flux for each ampere
+
+A coil makes its own flux, and this flux passes through the coil itself. If the current changes, the flux changes, and the next chapter shows that this gives a voltage. How strong is this effect? It depends on **how much flux the coil gets for each ampere**. That number is the **inductance**.
+
+It is the twin of the capacitance. $C$ is charge for each volt. $L$ is flux for each ampere.
+
+## Self inductance
+
+One turn catches the flux $\Phi$. If the same flux passes through $N$ turns, each of them feels it. So we count the **flux linkage** $\lambda = N\Phi$.
+
+```definition
+$$L = \frac{\lambda}{I} = \frac{N\Phi}{I}\qquad\text{unit: henry (H)}$$
+It depends only on the shape, the number of turns and the material.
+```
+
+The method is always the same, just as with capacitors: **assume $I$, find $H$, then $B$, then $\Phi$, then $\lambda$, and divide by $I$.**
+
+![The road from current to inductance](fig:em3-l-steps)
+
+**Solenoid** ($N$ turns, length $l$, area $A$). $H = NI/l$. $\Phi = \mu HA = \mu NIA/l$. $\lambda = N\Phi$. So
+
+$$L = \frac{\mu N^2A}{l}$$
+
+**Why $N^2$?** $N$ comes in twice. More turns make more flux, and more turns catch it. Double the turns: four times the inductance.
+
+**Coaxial cable, between the conductors.** $B = \dfrac{\mu_0I}{2\pi\rho}$. Take a strip of width $d\rho$ and 1 m length and add from $a$ to $b$: $\Phi = \dfrac{\mu_0I}{2\pi}\ln\dfrac ba$. So $L = \dfrac{\mu_0}{2\pi}\ln\dfrac ba$ for each metre.
+
+**Two wires of a line.** Each wire gives $\dfrac{\mu_0I}{2\pi}\ln\dfrac da$ between them, and both add: $L = \dfrac{\mu_0}{\pi}\ln\dfrac da$ for each metre. (The flux inside the wires comes on top, see below. It is the reason for the factor $r'' = 0.7788r$ in Power Systems.)
+
+```formula
+| Shape | Inductance |
+|---|---|
+| Solenoid | $\dfrac{\mu N^2A}{l}$ |
+| Toroid, mean radius $\rho$ | $\dfrac{\mu N^2A}{2\pi\rho}$ |
+| Coaxial cable, per metre | $\dfrac{\mu_0}{2\pi}\ln\dfrac ba$ |
+| Two wires, per metre | $\dfrac{\mu_0}{\pi}\ln\dfrac da$ |
+| Two strips, per metre | $\dfrac{\mu_0d}{w}$ |
+| Inside a round wire, per metre | $\dfrac{\mu_0}{8\pi}$ |
+```
+
+```example Worked example 1: change the turns
+A coil has 100 turns and 20 mH. It is rewound with 150 turns on the same core. Find the new inductance.
+:::given $\given{N_1 = 100},\ \given{L_1 = 20\ \text{mH}},\ \given{N_2 = 150}$
+:::find $L_2$
+:::idea Same core, so only $N^2$ changes.
+:::step Ratio of turns, squared.
+$1.5^2 = 2.25$
+:::step Multiply.
+$20\times2.25 = 45$
+:::answer $\ans{L_2 = 45\ \text{mH}}$
+:::remember **L ∝ N². Never only N.**
+```
+
+## Mutual inductance
+
+Two circuits stand close together. A part of the flux of the first passes through the second. The number that tells how much is the **mutual inductance**:
+
+$$M = \frac{\text{flux linkage of circuit 2}}{\text{current in circuit 1}}$$
+
+It is the same in both directions, $M_{12} = M_{21}$. So **choose the easy direction**: let the current run where the field is simple.
+
+```example Worked example 2: a loop beside a long wire (GATE 2020)
+A square loop with side 1 m lies in one plane with a long wire. Its near side is 1 m from the wire. Find $M$.
+:::given $\given{a = 1\ \text{m}},\ \given{d = 1\ \text{m}}$
+:::find $M$ in nH
+:::idea The field of the wire is simple, that of the loop is not. So let the wire carry $I$ and count the flux in the loop. $B$ changes with the distance: use strips.
+:::step Flux in a strip of width $dx$ at the distance $x$.
+$d\Phi = \dfrac{\mu_0I}{2\pi x}\times a\,dx$
+:::step Add from 1 m to 2 m.
+$\Phi = \dfrac{\mu_0Ia}{2\pi}\ln2$
+:::step Divide by $I$.
+$M = 2\times10^{-7}\times1\times0.6931$
+:::answer $\ans{M = 138.63\ \text{nH}}$
+:::remember **$M = \dfrac{\mu_0a}{2\pi}\ln\dfrac{d + a}{d}$.** The 2 A in the question is not needed.
+```
+
+![Strips of the loop: near ones catch more flux](fig:em3-loop-wire)
+
+## Energy in the magnetic field
+
+Raise the current in a coil slowly from 0 to $I$. The coil fights with $v = L\dfrac{di}{dt}$, and you must push against it. The work is $\int vi\,dt = \int Li\,di = \frac12LI^2$. Where is it now? In the field. Put in the solenoid: $\frac12\cdot\dfrac{\mu N^2A}{l}\cdot I^2 = \frac12\mu\left(\dfrac{NI}{l}\right)^2\times Al = \frac12\mu H^2\times\text{volume}$.
+
+```formula
+$$W = \tfrac12LI^2, \qquad w = \tfrac12BH = \frac{B^2}{2\mu}\ \text{J/m}^3$$
+```
+
+**The energy gives a second way to find $L$.** Inside a round wire it is the easiest way: $H = \dfrac{I\rho}{2\pi a^2}$, so for each metre $W = \int_0^a\frac12\mu_0H^2\,2\pi\rho\,d\rho = \dfrac{\mu_0I^2}{16\pi}$. Compare with $\frac12LI^2$: $L = \dfrac{\mu_0}{8\pi}$. The radius has gone: thick or thin, the inner part is always $0.05$ µH for each metre.
+
+```example Worked example 3: where is the energy?
+A magnetic circuit has $B = 1$ T both in the iron ($\mu_r = 5000$) and in the air gap. Compare the energy in 1 m³ of each.
+:::given $\given{B = 1\ \text{T}},\ \given{\mu_r = 5000}$
+:::find $w$ in air and in iron
+:::idea Same $B$, so use the form with $B$: $w = B^2/2\mu$. The larger μ, the less energy.
+:::step Air.
+$1/(2\times4\pi\times10^{-7}) = 398$ kJ/m³
+:::step Iron: 5000 times less.
+$80$ J/m³
+:::answer $\ans{\text{air } 398\ \text{kJ/m}^3,\ \text{iron } 80\ \text{J/m}^3}$
+:::remember **The energy of a machine sits in the air gap.** The iron only leads the flux.
+```
+
+## The vector potential
+<!-- exam: gate -->
+
+In electrostatics the potential $V$ made life easy: find one number instead of three parts of an arrow. Can we do this for $\vec B$? Not with a plain number, because $\vec B$ has a curl where current flows. But $\vec B$ has no divergence, and we know that the divergence of any curl is 0. So we may write
+
+$$\vec B = \nabla\times\vec A$$
+
+$\vec A$ is the **magnetic vector potential**, in Wb/m. For a piece of current $d\vec A = \dfrac{\mu I\,d\vec l}{4\pi R}$: it points along the current and falls with $1/R$, just as $V$ does for a charge. By Stokes, the flux through a loop is $\Phi = \oint\vec A\cdot d\vec l$.
+
+```formula
+$$\vec B = \nabla\times\vec A, \qquad \nabla^2\vec A = -\mu\vec J$$
+$$\Phi = \oint\vec A\cdot d\vec l$$
+```
+
+```example Worked example 4: B from A
+$\vec A = -\dfrac{\rho^2}{4}\,\vec a_z$ Wb/m in cylindrical coordinates. Find $\vec B$ and the flux through the surface $\phi = 90^\circ$, $1 \le \rho \le 2$ m, $0 \le z \le 5$ m.
+:::given $\given{A_z = -\rho^2/4}$
+:::find $\vec B$, $\Phi$
+:::idea $A$ has only a $z$ part and depends only on $\rho$. Then the curl has only one part, along $\phi$.
+:::step $B_\phi = -\partial A_z/\partial\rho$.
+$B_\phi = \rho/2$
+:::step Flux: the surface faces along $\phi$.
+$\Phi = \displaystyle\int_0^5\int_1^2\dfrac\rho2\,d\rho\,dz = 5\times\dfrac{4 - 1}{4}$
+:::answer $\ans{\vec B = \tfrac\rho2\vec a_\phi,\quad \Phi = 3.75\ \text{Wb}}$
+:::remember **Quicker with $A$: the flux is $5\times[A(1) - A(2)] = 5\times0.75$.**
+```
+
+## The reason behind each result
+
+```remember
+- **$L \propto N^2$:** turns make the flux, and turns catch it.
+- **ln in cables and lines:** $B$ falls as $1/\rho$.
+- **$M_{12} = M_{21}$:** so use the easy direction.
+- **$\frac12LI^2$:** the current grows from 0 to $I$.
+- **Energy in the gap:** $B^2/2\mu$ is large where μ is small.
+```
+
+## How the exam asks it
+
+### What APSC asks
+
+```remember
+- $L = \mu N^2A/l$, energy $\tfrac12LI^2$, energy density $B^2/2\mu$.
+- $\mathbf B = \nabla\times\mathbf A$; unit of $\mathbf A$: Wb/m.
+```
+
+### What GATE asks
+
+```remember
+- $M$ of a loop beside a wire.
+- $L$ per metre of strips, coaxial cables and two wires, and what changes with the distance.
+- $\vec B$ from $\vec A$.
+```
+
+**Typical GATE-style question:** If the number of turns of a coil on a given core is doubled, its inductance becomes (A) half (B) double (C) four times (D) unchanged. Answer: (C)
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-inductance') AND cs.slug = 'main'), 'em3-l-steps', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 90">
+<rect x="6.0" y="20.0" width="58.0" height="50.0" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.1" stroke-width="1.6"/>
+<text x="35.0" y="38.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">I</text>
+<text x="35.0" y="57.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">assume</text>
+<line x1="65.0" y1="45.0" x2="75.0" y2="45.0" stroke="currentColor" stroke-width="1.8"/><polygon points="81.0,45.0 75.0,47.7 75.0,42.3" fill="currentColor"/>
+<rect x="82.0" y="20.0" width="58.0" height="50.0" rx="8" stroke="#e5484d" fill="#e5484d" fill-opacity="0.1" stroke-width="1.6"/>
+<text x="111.0" y="38.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">H</text>
+<text x="111.0" y="57.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">Ampère</text>
+<line x1="141.0" y1="45.0" x2="151.0" y2="45.0" stroke="currentColor" stroke-width="1.8"/><polygon points="157.0,45.0 151.0,47.7 151.0,42.3" fill="currentColor"/>
+<rect x="158.0" y="20.0" width="58.0" height="50.0" rx="8" stroke="#8e4ec6" fill="#8e4ec6" fill-opacity="0.1" stroke-width="1.6"/>
+<text x="187.0" y="38.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="700">B</text>
+<text x="187.0" y="57.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">× μ</text>
+<line x1="217.0" y1="45.0" x2="227.0" y2="45.0" stroke="currentColor" stroke-width="1.8"/><polygon points="233.0,45.0 227.0,47.7 227.0,42.3" fill="currentColor"/>
+<rect x="234.0" y="20.0" width="58.0" height="50.0" rx="8" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.1" stroke-width="1.6"/>
+<text x="263.0" y="38.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">Φ</text>
+<text x="263.0" y="57.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">× area</text>
+<line x1="293.0" y1="45.0" x2="303.0" y2="45.0" stroke="currentColor" stroke-width="1.8"/><polygon points="309.0,45.0 303.0,47.7 303.0,42.3" fill="currentColor"/>
+<rect x="310.0" y="20.0" width="58.0" height="50.0" rx="8" stroke="#d9822b" fill="#d9822b" fill-opacity="0.1" stroke-width="1.6"/>
+<text x="339.0" y="38.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">λ</text>
+<text x="339.0" y="57.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">× turns</text>
+<line x1="369.0" y1="45.0" x2="379.0" y2="45.0" stroke="currentColor" stroke-width="1.8"/><polygon points="385.0,45.0 379.0,47.7 379.0,42.3" fill="currentColor"/>
+<rect x="386.0" y="20.0" width="58.0" height="50.0" rx="8" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="1.6"/>
+<text x="415.0" y="38.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">L</text>
+<text x="415.0" y="57.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">÷ I</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-inductance') AND cs.slug = 'main'), 'em3-loop-wire', '<svg xmlns="http://www.w3.org/2000/svg" width="360" viewBox="0 0 360 230">
+<line x1="50.0" y1="15.0" x2="50.0" y2="215.0" stroke="currentColor" stroke-width="4"/>
+<line x1="50.0" y1="80.0" x2="50.0" y2="48.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="50.0,40.0 53.6,48.0 46.4,48.0" fill="#e5484d"/>
+<text x="34.0" y="50.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">I</text>
+<rect x="150.0" y="60.0" width="110.0" height="110.0" rx="0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.4"/>
+<circle cx="162.0" cy="84.0" r="9.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="156.2" y1="78.2" x2="167.8" y2="89.8" stroke="#1f9d55" stroke-width="1.6"/><line x1="156.2" y1="89.8" x2="167.8" y2="78.2" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="162.0" cy="115.0" r="9.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="156.2" y1="109.2" x2="167.8" y2="120.8" stroke="#1f9d55" stroke-width="1.6"/><line x1="156.2" y1="120.8" x2="167.8" y2="109.2" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="162.0" cy="146.0" r="9.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="156.2" y1="140.2" x2="167.8" y2="151.8" stroke="#1f9d55" stroke-width="1.6"/><line x1="156.2" y1="151.8" x2="167.8" y2="140.2" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="184.0" cy="84.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="179.4" y1="79.5" x2="188.6" y2="88.5" stroke="#1f9d55" stroke-width="1.6"/><line x1="179.4" y1="88.5" x2="188.6" y2="79.5" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="184.0" cy="115.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="179.4" y1="110.5" x2="188.6" y2="119.5" stroke="#1f9d55" stroke-width="1.6"/><line x1="179.4" y1="119.5" x2="188.6" y2="110.5" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="184.0" cy="146.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="179.4" y1="141.4" x2="188.6" y2="150.6" stroke="#1f9d55" stroke-width="1.6"/><line x1="179.4" y1="150.6" x2="188.6" y2="141.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="206.0" cy="84.0" r="6.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="202.1" y1="80.1" x2="209.9" y2="87.9" stroke="#1f9d55" stroke-width="1.6"/><line x1="202.1" y1="87.9" x2="209.9" y2="80.1" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="206.0" cy="115.0" r="6.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="202.1" y1="111.1" x2="209.9" y2="118.9" stroke="#1f9d55" stroke-width="1.6"/><line x1="202.1" y1="118.9" x2="209.9" y2="111.1" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="206.0" cy="146.0" r="6.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="202.1" y1="142.1" x2="209.9" y2="149.9" stroke="#1f9d55" stroke-width="1.6"/><line x1="202.1" y1="149.9" x2="209.9" y2="142.1" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="228.0" cy="84.0" r="5.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="224.8" y1="80.8" x2="231.2" y2="87.2" stroke="#1f9d55" stroke-width="1.6"/><line x1="224.8" y1="87.2" x2="231.2" y2="80.8" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="228.0" cy="115.0" r="5.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="224.8" y1="111.8" x2="231.2" y2="118.2" stroke="#1f9d55" stroke-width="1.6"/><line x1="224.8" y1="118.2" x2="231.2" y2="111.8" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="228.0" cy="146.0" r="5.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="224.8" y1="142.8" x2="231.2" y2="149.2" stroke="#1f9d55" stroke-width="1.6"/><line x1="224.8" y1="149.2" x2="231.2" y2="142.8" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="250.0" cy="84.0" r="4.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="247.4" y1="81.4" x2="252.6" y2="86.6" stroke="#1f9d55" stroke-width="1.6"/><line x1="247.4" y1="86.6" x2="252.6" y2="81.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="250.0" cy="115.0" r="4.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="247.4" y1="112.4" x2="252.6" y2="117.6" stroke="#1f9d55" stroke-width="1.6"/><line x1="247.4" y1="117.6" x2="252.6" y2="112.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="250.0" cy="146.0" r="4.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="247.4" y1="143.4" x2="252.6" y2="148.6" stroke="#1f9d55" stroke-width="1.6"/><line x1="247.4" y1="148.6" x2="252.6" y2="143.4" stroke="#1f9d55" stroke-width="1.6"/>
+<line x1="100.0" y1="190.0" x2="58.0" y2="190.0" stroke="currentColor" stroke-width="1.2"/><polygon points="52.0,190.0 58.0,187.3 58.0,192.7" fill="currentColor"/><line x1="100.0" y1="190.0" x2="142.0" y2="190.0" stroke="currentColor" stroke-width="1.2"/><polygon points="148.0,190.0 142.0,192.7 142.0,187.3" fill="currentColor"/>
+<text x="100.0" y="204.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">d</text>
+<line x1="205.0" y1="190.0" x2="156.0" y2="190.0" stroke="currentColor" stroke-width="1.2"/><polygon points="150.0,190.0 156.0,187.3 156.0,192.7" fill="currentColor"/><line x1="205.0" y1="190.0" x2="254.0" y2="190.0" stroke="currentColor" stroke-width="1.2"/><polygon points="260.0,190.0 254.0,192.7 254.0,187.3" fill="currentColor"/>
+<text x="205.0" y="204.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a</text>
+<text x="276.0" y="115.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">a</text>
+<rect x="178.0" y="60.0" width="10.0" height="110.0" rx="0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.25" stroke-width="1.2"/>
+<text x="183.0" y="48.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">dx</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-chapter-summary'), 1, 'Chapter 3 at a glance', '## The whole chapter on one page
+
+### The chain of ideas
+
+1. A moving charge makes a magnetic field that runs in **circles** round the current.
+2. One small piece: **Biot and Savart**. Add all pieces and you have the wire and the loop.
+3. Walk round the current: **Ampère**. With symmetry it gives $H$ in one line.
+4. The lines have no ends: $\nabla\cdot\vec B = 0$. This gives the border rules.
+5. The field pushes moving charges **sideways**, and so also wires.
+6. Flux for each ampere is the **inductance**. The energy sits in the field.
+
+![The chapter as one map](fig:em3-map)
+
+### Formulas
+
+```formula
+- $\vec B = \mu_0\mu_r\vec H$, $\mu_0 = 4\pi\times10^{-7}$ H/m. In air near a long wire: $B = 2\times10^{-7}I/\rho$.
+- $d\vec H = \dfrac{I\,d\vec l\times\vec a_R}{4\pi R^2}$; piece of wire $\dfrac{I}{4\pi\rho}(\sin\alpha_2 - \sin\alpha_1)$; long wire $\dfrac{I}{2\pi\rho}$.
+- Loop: centre $\dfrac{I}{2a}$, axis $\dfrac{Ia^2}{2(a^2 + h^2)^{3/2}}$.
+- $\oint\vec H\cdot d\vec l = I_{\text{enc}}$; $\nabla\times\vec H = \vec J$.
+- Inside a wire $\dfrac{I\rho}{2\pi a^2}$; solenoid $nI$; toroid $\dfrac{NI}{2\pi\rho}$; sheet $\dfrac K2$.
+- $\nabla\cdot\vec B = 0$; $B_n$ same, $H_t$ same; $\dfrac{\tan\theta_1}{\tan\theta_2} = \dfrac{\mu_1}{\mu_2}$.
+- $\vec F = q(\vec E + \vec v\times\vec B)$; $r = \dfrac{mv}{qB}$; wire $BIl\sin\theta$; coil $NBIA\sin\theta$; two wires $\dfrac{\mu_0I_1I_2}{2\pi d}$ per metre.
+- $L = \dfrac{N\Phi}{I}$; solenoid $\dfrac{\mu N^2A}{l}$; strips $\dfrac{\mu_0d}{w}$; loop beside a wire $M = \dfrac{\mu_0a}{2\pi}\ln\dfrac{d + a}{d}$.
+- $W = \tfrac12LI^2$; $w = \dfrac{B^2}{2\mu}$; $\vec B = \nabla\times\vec A$.
+```
+
+### Facts that are asked again and again
+
+```remember
+- Same direction currents attract and cancel in the middle. Opposite ones repel and add in the middle.
+- Outside a coaxial cable, a solenoid and a toroid: $H = 0$.
+- Magnetic force does no work.
+- In crossed fields a charge drifts along $\vec E\times\vec B$ with $E/B$.
+- Lines leave iron square to the surface. The energy sits in the air gap.
+- $L \propto N^2$.
+```
+
+### Traps
+
+```watchout
+- Loop centre: no π.
+- For a wire on the $x$ axis the distance is $y$ (in the plane), not $x$.
+- Uneven $J$: rings, not $J\times$ area.
+- $H$ along the border, $B$ across. In dielectrics: $E$ along, $D$ across.
+- Order of the cross product; minus sign for the electron.
+- $\mu_0$: read whether $B$ or $H$ is asked.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-chapter-summary') AND cs.slug = 'main'), 'em3-map', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 300">
+<rect x="140.0" y="6.0" width="180.0" height="38.0" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.12" stroke-width="1.6"/><text x="230.0" y="25.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">current makes H</text>
+<rect x="8.0" y="78.0" width="200.0" height="50.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="108.0" y="94.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Biot and Savart:</text><text x="108.0" y="111.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">add small pieces</text>
+<rect x="252.0" y="78.0" width="200.0" height="50.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="352.0" y="94.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Ampère: walk round it</text><text x="352.0" y="111.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">curl H = J</text>
+<line x1="190.0" y1="45.0" x2="127.3" y2="72.8" stroke="currentColor" stroke-width="1.8"/><polygon points="120.0,76.0 125.9,69.5 128.8,76.1" fill="currentColor"/>
+<line x1="270.0" y1="45.0" x2="332.7" y2="72.8" stroke="currentColor" stroke-width="1.8"/><polygon points="340.0,76.0 331.2,76.1 334.1,69.5" fill="currentColor"/>
+<rect x="140.0" y="160.0" width="180.0" height="40.0" rx="7" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/><text x="230.0" y="180.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B = μH, div B = 0</text>
+<line x1="108.0" y1="129.0" x2="162.8" y2="154.6" stroke="currentColor" stroke-width="1.8"/><polygon points="170.0,158.0 161.2,157.9 164.3,151.3" fill="currentColor"/>
+<line x1="352.0" y1="129.0" x2="297.2" y2="154.6" stroke="currentColor" stroke-width="1.8"/><polygon points="290.0,158.0 295.7,151.3 298.8,157.9" fill="currentColor"/>
+<rect x="8.0" y="240.0" width="130.0" height="46.0" rx="7" stroke="#8e4ec6" fill="#8e4ec6" fill-opacity="0.12" stroke-width="1.6"/><text x="73.0" y="254.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">borders:</text><text x="73.0" y="271.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">H<tspan dy="4" font-size="78%">t</tspan><tspan dy="-4">, B</tspan><tspan dy="4" font-size="78%">n</tspan><tspan dy="-4"> same</tspan></text>
+<rect x="165.0" y="240.0" width="130.0" height="46.0" rx="7" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/><text x="230.0" y="254.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">force:</text><text x="230.0" y="271.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">q v × B, BIl</text>
+<rect x="322.0" y="240.0" width="130.0" height="46.0" rx="7" stroke="#d9822b" fill="#d9822b" fill-opacity="0.12" stroke-width="1.6"/><text x="387.0" y="254.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">inductance:</text><text x="387.0" y="271.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">flux per ampere</text>
+<line x1="180.0" y1="201.0" x2="97.4" y2="235.0" stroke="currentColor" stroke-width="1.8"/><polygon points="90.0,238.0 96.0,231.6 98.8,238.3" fill="currentColor"/>
+<line x1="230.0" y1="201.0" x2="230.0" y2="230.0" stroke="currentColor" stroke-width="1.8"/><polygon points="230.0,238.0 226.4,230.0 233.6,230.0" fill="currentColor"/>
+<line x1="280.0" y1="201.0" x2="372.5" y2="235.2" stroke="currentColor" stroke-width="1.8"/><polygon points="380.0,238.0 371.2,238.6 373.7,231.8" fill="currentColor"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef4-faraday'), 1, 'Faraday''s law and induced emf', '## From static to time-varying fields
 
 So far E came from charges and B from steady currents, and the two were separate. Faraday (1831) found that a **changing** magnetic field produces an electric field. Maxwell then showed that a changing electric field produces a magnetic field. Together these make **electromagnetic waves**.
