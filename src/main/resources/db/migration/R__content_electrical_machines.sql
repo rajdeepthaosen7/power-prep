@@ -110,6 +110,7 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'induction-motor'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug IN ('induction-motor-slip-rotor-frequency-power-flow-67', 'induction-motor-air-gap-no-load-pf-143', 'induction-motor-crawling-cogging-142', 'induction-motor-double-cage-rotor-367', 'induction-motor-equivalent-circuit-314', 'induction-motor-equivalent-circuit-starting-current-224', 'induction-motor-equivalent-circuit-torque-252', 'induction-motor-leakage-flux-243', 'induction-motor-rotor-resistance-max-torque-285', 'induction-motor-space-harmonics-104', 'induction-motor-torque-slip-maximum-torque-197', 'induction-generator-255');
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'induction-motor-control'), 'Starting methods', 'em7-starting', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'induction-motor-control'), 'Speed control', 'em7-speed-control', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'induction-motor-control'), 'Stepper, servo and brushless motors', 'em7-stepper', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'induction-motor-control'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug IN ('induction-motor-starting-298', 'induction-motor-starting-methods-199', 'induction-motor-v-f-speed-control-106', 'single-phase-induction-motor-101', 'special-machines-stepper-motor-189');
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'synchronous-generator'), 'Construction and armature reaction', 'em8-armature-reaction', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electrical-machines'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'synchronous-generator'), 'OC/SC tests and voltage regulation', 'em8-regulation', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
@@ -18669,6 +18670,343 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="350.0" y="278.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">Solving gives N = 120 f / (P1 + P2): as if one motor had P1 + P2 poles.</text>
 </svg>
 ', 10) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em7-stepper'), 1, 'Stepper, servo and brushless motors', '## A motor that counts
+
+Open an old printer. One small motor moves the paper forward by exactly one line, stops, waits, and moves it again. Nobody measures the paper. Nobody checks the position. The electronics just send a number of pulses, and the motor turns by that number of small steps.
+
+Try this with an ordinary motor. Switch it on for a short moment and it turns *some* angle: more if the load is light, less if it is heavy, and it rolls on after you switch off. To stop it at an exact place you need a sensor, a controller and a brake.
+
+So the first need was a motor that turns by a **fixed angle for each pulse**. That is the **stepper motor**. Its limit (it can lose a step without knowing it) brings the **servomotor**. And the wish to get rid of carbon brushes brings the **brushless DC motor**. This lesson takes them in this order.
+
+## How one step happens
+
+Hold an iron nail near a magnet. The nail turns until it points at the magnet, and then it stays. It wants the shortest, easiest path for the flux. This is called the least **reluctance** (reluctance is the opposition of a path to flux, from Chapter 1). A stepper motor uses only this.
+
+Take a stator with 6 poles. Opposite poles carry one coil together, so there are 3 coils: A, B and C. These are the **phases**. The rotor is plain iron with 4 teeth: no winding, no magnet.
+
+![Phase A, then B, then C is switched on. The red dot marks one rotor tooth. Each time the nearest teeth pull in line, and the rotor turns by 30 degrees.](fig:em7-step-vr)
+
+1. **A on.** Two rotor teeth stand in line with the poles A. The rotor rests there. Now look at the other two teeth: the poles B are **not** opposite any tooth.
+2. **A off, B on.** The teeth nearest to the poles B are only 30° away. They are pulled in line. The rotor turns by 30° and stops.
+3. **B off, C on.** Again the nearest teeth are 30° away. Another 30°.
+4. Then A again, and so on.
+
+Look at the red dot and at the glowing poles: the poles are switched on **clockwise**, but the rotor turns **anticlockwise**. That is normal for this rotor, because the nearest tooth lies on the other side. To reverse the motor, reverse the order: A, C, B.
+
+> The whole trick is that the number of stator poles and the number of rotor teeth are **different**. If both had 6, then with A on, all teeth would be in line with all poles. Switch on B: it is already in line, and nothing moves.
+
+## The step angle
+
+Let $m$ be the number of phases and $N_r$ the number of rotor teeth.
+
+The angle from one rotor tooth to the next is the **tooth pitch**:
+
+$$\text{tooth pitch} = \frac{360°}{N_r}$$
+
+Now switch on A, B, C and then A once more. That is $m$ steps. After them A is on again, and a tooth stands in line with A again. But it is the **next** tooth. So in $m$ steps the rotor has moved by exactly one tooth pitch. One step is the $m$-th part of it:
+
+$$\beta = \frac{360°}{m\,N_r}$$
+
+Check with the picture: $m = 3$ and $N_r = 4$, so $\beta = 360 \div 12 = 30°$ ✓.
+
+```formula
+$$\fx{\beta = \frac{360°}{m\,N_r}}\qquad \text{steps in one turn} = \frac{360°}{\beta} = m\,N_r$$
+$\beta$ is the step angle, $m$ the number of phases (or stacks), $N_r$ the number of rotor teeth.
+```
+
+**More stacks instead of more poles.** In a **multi-stack** motor, several short motors sit on one shaft, one for each phase. Stator and rotor of each stack have the **same** number of teeth, but the stacks are turned against each other by $1/m$ of a tooth pitch. The step is the same formula, with $m$ = number of stacks.
+
+**Speed.** If $f$ pulses come in one second, the rotor turns $f\beta$ degrees in one second. One turn is 360°, one minute is 60 s:
+
+$$N = \frac{f\,\beta}{360}\times60 = \frac{f\,\beta}{6}\ \text{rpm}$$
+
+Only the pulse rate sets the speed. The voltage and the load do not, as long as the motor can follow.
+
+```example Worked example 1: teeth and speed
+A 4-phase stepper motor has a step of $\given{1.8°}$. (a) How many rotor teeth does it have? (b) It gets $\given{500\ \text{pulses/s}}$. What is its speed?
+:::given $\beta = 1.8°$, $m = 4$, $f = 500$ pulses/s
+:::find $\find{N_r}$, $\find{N}$
+:::idea Four steps carry the rotor on by one tooth. And the speed is only counting: how many steps in one second, how many steps in one turn.
+:::step One tooth pitch $= m\beta$
+$4 \times 1.8 = 7.2°$
+:::step Teeth $= 360° \div$ tooth pitch
+$360 \div 7.2 = 50$
+:::step Steps in one turn $= 360° \div \beta$
+$360 \div 1.8 = 200$
+:::step Turns in one second
+$500 \div 200 = 2.5$
+:::step Turns in one minute
+$2.5 \times 60 = 150$ rpm
+:::answer $\ans{N_r = 50\ \text{teeth},\ N = 150\ \text{rpm}}$. Sense check: $f\beta/6 = 500\times1.8\div6 = 150$ ✓.
+:::remember **1.8° = 200 steps for one turn.** The most common stepper of all.
+```
+
+```example Worked example 2: a multi-stack motor
+A stepper motor has $\given{4\ \text{stacks}}$ with $\given{18\ \text{teeth}}$ on each stator and rotor. Find the step angle, and the number of pulses for a quarter turn.
+:::given $m = 4$, $N_r = 18$
+:::find $\find{\beta}$, pulses for 90°
+:::idea Each stack is shifted by a quarter of a tooth pitch. One pulse moves the rotor by this quarter.
+:::step Tooth pitch
+$360 \div 18 = 20°$
+:::step One step
+$20 \div 4 = 5°$
+:::step Pulses for a quarter turn
+$90 \div 5 = 18$
+:::answer $\ans{\beta = 5°,\ 18\ \text{pulses}}$. The trap is to stop at 20°, which is the whole pitch.
+:::remember **Pitch first, then divide by the stacks.**
+```
+
+## Three kinds of stepper motor
+
+The iron-tooth rotor has a weak point: switch off the current and nothing holds it. A push on the shaft and the position is gone. Put a **magnet** in the rotor and it is held even without current. But a small rotor has no room for many magnet poles, so its steps are large. The third kind joins both ideas: a magnet inside, with toothed iron caps on its two ends. It has fine steps **and** it holds.
+
+| Kind | Rotor | Step | Without current |
+|---|---|---|---|
+| **Variable reluctance** (VR) | plain iron teeth, no magnet | small to medium | turns freely |
+| **Permanent magnet** (PM) | magnet poles | large (such as 90°, 45°, 7.5°) | held a little |
+| **Hybrid** | magnet with toothed iron caps | very small (1.8°) | held a little |
+
+With a magnet rotor the **direction** of the current matters as well, because N pulls S but pushes N. So in a **bipolar** motor each coil is used in both directions. Two coils then give four different states: A+, B+, A−, B−. That is why a **2-phase bipolar** motor with 50 teeth makes $4 \times 50 = 200$ steps in a turn, the same 1.8° as a 4-phase one.
+
+**Finer steps.** Switch on A, then A **and** B together, then B: the rotor stops in between too. This is **half-stepping**. If the two currents are changed in many small parts, it is called **microstepping**: the motion gets smooth and quiet.
+
+## Four torques with strange names
+
+Think of a man with a heavy bag.
+
+- He stands still and holds it with all his strength: **holding torque**. The current is on, the rotor stands. It is the largest load torque that the standing motor can bear before it slips away from its position.
+- He sleeps, and the bag only hangs on his arm: **detent torque**. No current. Only the magnet of the rotor holds a little. You feel it as small clicks when you turn the shaft by hand. (A VR motor has no magnet, so it has practically none.)
+
+![Torque against the rotor angle: large with current, small without. At the step position the torque is zero; push the rotor away and it is pulled back.](fig:em7-step-static)
+
+- He walks steadily. How heavy may the bag be, so that he does not fall behind? **Pull-out torque**: the largest load that the *running* motor can carry without losing a step.
+- He must start from rest and be in the right rhythm at once. Part of his strength goes into getting himself moving. **Pull-in torque**: the largest load with which the motor can *start* in step with the pulses. So it is smaller than the pull-out torque.
+
+![Pull-in and pull-out torque fall as the pulses come faster](fig:em7-step-speed)
+
+Why do both fall at high speed? A coil has inductance, so its current needs time to rise. When the pulses come very fast, the next one arrives before the current is full. Less current, less torque.
+
+In the green area the motor can start, stop and reverse at once without losing a step. In the orange area it can run, but one must first start slowly and then raise the pulse rate step by step (this is called **ramping**).
+
+```remember
+**Holding > pull-out > pull-in > detent.**
+Holding: standing, **with** current. Detent: standing, **without** current. Both are **maximum** values of the static torque.
+```
+
+```watchout
+A stepper runs **open loop**: nobody looks whether the step was really made. If the load is too heavy for one moment, a step is lost, and every position after it is wrong. That is the price for needing no sensor.
+```
+
+## The two-phase servomotor
+
+Turning an antenna, a valve or the rudder of a ship needs more: the motor must follow a changing order, correct itself when the wind pushes, and not swing round the target. Here a sensor measures the position, and an amplifier gives a voltage that depends on the **error** (wanted position minus real position). A motor for such a loop is called a **servomotor**.
+
+The AC servomotor is a small induction motor with two windings 90° apart. One (the **reference** winding) has a fixed voltage. The other (the **control** winding) gets the error voltage. No error, no control voltage, no torque.
+
+What must its torque curve look like? Two wishes:
+
+1. **Large torque at standstill**, so that it moves at once.
+2. **Torque that falls steadily as the speed rises.** Then more speed means less push, which works like friction. This calms the loop.
+
+An ordinary induction motor fails in the second wish. From lesson 3 of Chapter 6: the maximum torque comes at the slip
+
+$$s_{max} = \frac{R}{X}$$
+
+where $R$ is the rotor resistance and $X$ the rotor reactance at standstill. With a small $R$ the peak lies near synchronous speed. Up to the peak, more speed gives **more** torque: the motor pushes itself on, and the loop starts to swing.
+
+The cure: make $R$ so large that $s_{max}$ is 1 or more. Then the peak lies at standstill or even beyond it, and over the whole range the curve only falls, nearly in a straight line.
+
+![A normal rotor has its peak near synchronous speed; the servomotor''s curve only falls](fig:em7-servo)
+
+```formula
+Servomotor: $R \ge X$, so $\fx{\dfrac{X}{R}}$ is **small** (an ordinary induction motor has a large $X/R$).
+```
+
+The rotor is also made thin and light (small inertia), so that it can start and stop quickly. In the **drag-cup** type only a thin aluminium cup turns, while the iron core inside it stands still.
+
+The price is a large rotor loss, so the efficiency is poor. But these motors are tiny, a few watts, and nobody minds.
+
+## The brushless DC motor
+
+A DC motor has a pleasant, easy control: more voltage, more speed. But its brushes wear, spark and make dust. What do brushes really do? They switch the current from coil to coil, so that the torque always pushes the same way.
+
+So: turn the motor inside out. Put the **coils on the stator** and a **permanent magnet on the rotor**. Now the coils stand still and need no brushes. A small sensor (a **Hall sensor**, or a measurement of the back emf) tells where the magnet is, and transistors switch on the right coils. The electronics do the work of the commutator.
+
+![A brushless DC motor: the sensor tells the switches where the magnet is](fig:em7-bldc)
+
+- No brushes: long life, no sparks, little noise. It can be used where a spark would be dangerous.
+- The copper loss is in the stator, at the outside, where it is easily cooled.
+- In use: computer fans, ceiling fans of the 28 W kind, drones, electric scooters.
+
+```watchout
+"Which motor **definitely** has a permanent magnet on the rotor?" The brushless DC motor. A stepper **may** have one (PM, hybrid) or may not (VR). A reluctance motor has bare iron. A DC commutator motor has a wound rotor.
+```
+
+It is also not the same as a stepper. The stepper is told *go to the next position* and nobody checks. In the brushless motor the rotor itself says when the next coil is to be switched, so it can never fall out of step.
+
+## Which motor for which job
+
+| Job | Motor | Why |
+|---|---|---|
+| Printer, plotter, 3-D printer, disc drive head | stepper | exact position by counting pulses, no sensor |
+| Antenna, robot arm, valve in a control loop | servomotor | fast, no overshoot, corrects itself |
+| Computer fan, drone, e-scooter | brushless DC | long life, high efficiency, easy speed control |
+| Electric clock, timer | reluctance or hysteresis motor | exactly synchronous speed |
+| Small table fan, hair dryer blower | shaded pole | cheapest, no capacitor (lesson 4 of Chapter 6) |
+
+## How the exam asks it
+
+```remember
+- Step angle $= 360° \div (m N_r)$; steps per turn $= m N_r$; **1.8° → 200 steps, 50 teeth** (4 phases).
+- Multi-stack: tooth pitch ÷ number of stacks.
+- Speed in rpm $=$ pulses per second × step angle ÷ 6.
+- Holding (current on) is the largest torque; detent (current off) the smallest.
+- Servomotor: high $R$, low $X/R$, falling torque line.
+- Permanent-magnet rotor for sure: brushless DC motor.
+```
+
+**Typical question:** *"A 1.8° stepper gets 100 steps per second. Its speed is…"* 200 steps make one turn, so 100 steps are half a turn in one second: **30 rpm**. The quick way in the head: the pulses for one turn first, then count.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em7-stepper') AND cs.slug = 'main'), 'em7-step-vr', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 252">
+<circle cx="105.0" cy="118.0" r="88.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/>
+<circle cx="105.0" cy="118.0" r="72.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.1"/>
+<polygon points="95.0,73.0 95.0,45.0 115.0,45.0 115.0,73.0" stroke="#d9822b" fill="#d9822b" fill-opacity="0.35" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="105.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">A</text>
+<polygon points="115.0,163.0 115.0,191.0 95.0,191.0 95.0,163.0" stroke="#d9822b" fill="#d9822b" fill-opacity="0.35" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="105.0" y="218.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">A</text>
+<polygon points="139.0,86.8 163.2,72.8 173.2,90.2 149.0,104.2" stroke="currentColor" fill="none" fill-opacity="0.35" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="191.6" y="68.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<polygon points="71.0,149.2 46.8,163.2 36.8,145.8 61.0,131.8" stroke="currentColor" fill="none" fill-opacity="0.35" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="18.4" y="168.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<polygon points="149.0,131.8 173.2,145.8 163.2,163.2 139.0,149.2" stroke="currentColor" fill="none" fill-opacity="0.35" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="191.6" y="168.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C</text>
+<polygon points="61.0,104.2 36.8,90.2 46.8,72.8 71.0,86.8" stroke="currentColor" fill="none" fill-opacity="0.35" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="18.4" y="68.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C</text>
+<polygon points="97.0,104.0 97.0,77.0 113.0,77.0 113.0,104.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.3" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="91.0,126.0 64.0,126.0 64.0,110.0 91.0,110.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.3" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="113.0,132.0 113.0,159.0 97.0,159.0 97.0,132.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.3" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="119.0,110.0 146.0,110.0 146.0,126.0 119.0,126.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.3" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="105.0" cy="118.0" r="16.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.3" stroke-width="1.6"/>
+<circle cx="105.0" cy="88.0" r="4" fill="#e5484d"/>
+<text x="105.0" y="236.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">A on: rotor at 0°</text>
+<circle cx="310.0" cy="118.0" r="88.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/>
+<circle cx="310.0" cy="118.0" r="72.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.1"/>
+<polygon points="300.0,73.0 300.0,45.0 320.0,45.0 320.0,73.0" stroke="currentColor" fill="none" fill-opacity="0.35" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="310.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<polygon points="320.0,163.0 320.0,191.0 300.0,191.0 300.0,163.0" stroke="currentColor" fill="none" fill-opacity="0.35" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="310.0" y="218.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<polygon points="344.0,86.8 368.2,72.8 378.2,90.2 354.0,104.2" stroke="#d9822b" fill="#d9822b" fill-opacity="0.35" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="396.6" y="68.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">B</text>
+<polygon points="276.0,149.2 251.8,163.2 241.8,145.8 266.0,131.8" stroke="#d9822b" fill="#d9822b" fill-opacity="0.35" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="223.4" y="168.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">B</text>
+<polygon points="354.0,131.8 378.2,145.8 368.2,163.2 344.0,149.2" stroke="currentColor" fill="none" fill-opacity="0.35" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="396.6" y="168.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C</text>
+<polygon points="266.0,104.2 241.8,90.2 251.8,72.8 276.0,86.8" stroke="currentColor" fill="none" fill-opacity="0.35" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="223.4" y="68.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C</text>
+<polygon points="296.1,109.9 282.6,86.5 296.4,78.5 309.9,101.9" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.3" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="301.9,131.9 278.5,145.4 270.5,131.6 293.9,118.1" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.3" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="323.9,126.1 337.4,149.5 323.6,157.5 310.1,134.1" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.3" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="318.1,104.1 341.5,90.6 349.5,104.4 326.1,117.9" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.3" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="310.0" cy="118.0" r="16.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.3" stroke-width="1.6"/>
+<circle cx="295.0" cy="92.0" r="4" fill="#e5484d"/>
+<polyline points="310.0,61.0 309.3,61.0 308.5,61.0 307.8,61.0 307.0,61.1 306.3,61.1 305.5,61.2 304.8,61.2 304.0,61.3 303.3,61.4 302.6,61.5 301.8,61.6 301.1,61.7 300.3,61.8 299.6,62.0 298.9,62.1 298.1,62.2 297.4,62.4 296.7,62.6 296.0,62.8 295.2,62.9 294.5,63.1 293.8,63.3 293.1,63.6 292.4,63.8 291.7,64.0 291.0,64.3 290.3,64.5 289.6,64.8 288.9,65.1 288.2,65.3 287.5,65.6 286.8,65.9 286.1,66.2 285.5,66.6 284.8,66.9 284.1,67.2 283.5,67.6 282.8,67.9 282.1,68.3 281.5,68.6" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.8" stroke-linejoin="round"/><polygon points="281.5,68.6 286.0,62.4 289.1,67.9" fill="#1f9d55"/>
+<text x="310.0" y="236.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">B on: rotor at 30°</text>
+<circle cx="515.0" cy="118.0" r="88.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/>
+<circle cx="515.0" cy="118.0" r="72.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.1"/>
+<polygon points="505.0,73.0 505.0,45.0 525.0,45.0 525.0,73.0" stroke="currentColor" fill="none" fill-opacity="0.35" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="515.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<polygon points="525.0,163.0 525.0,191.0 505.0,191.0 505.0,163.0" stroke="currentColor" fill="none" fill-opacity="0.35" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="515.0" y="218.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<polygon points="549.0,86.8 573.2,72.8 583.2,90.2 559.0,104.2" stroke="currentColor" fill="none" fill-opacity="0.35" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="601.6" y="68.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<polygon points="481.0,149.2 456.8,163.2 446.8,145.8 471.0,131.8" stroke="currentColor" fill="none" fill-opacity="0.35" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="428.4" y="168.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<polygon points="559.0,131.8 583.2,145.8 573.2,163.2 549.0,149.2" stroke="#d9822b" fill="#d9822b" fill-opacity="0.35" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="601.6" y="168.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">C</text>
+<polygon points="471.0,104.2 446.8,90.2 456.8,72.8 481.0,86.8" stroke="#d9822b" fill="#d9822b" fill-opacity="0.35" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="428.4" y="68.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">C</text>
+<polygon points="498.9,117.9 475.5,104.4 483.5,90.6 506.9,104.1" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.3" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="514.9,134.1 501.4,157.5 487.6,149.5 501.1,126.1" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.3" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="531.1,118.1 554.5,131.6 546.5,145.4 523.1,131.9" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.3" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="515.1,101.9 528.6,78.5 542.4,86.5 528.9,109.9" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.3" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="515.0" cy="118.0" r="16.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.3" stroke-width="1.6"/>
+<circle cx="489.0" cy="103.0" r="4" fill="#e5484d"/>
+<polyline points="515.0,61.0 513.5,61.0 512.0,61.1 510.5,61.2 509.0,61.3 507.6,61.5 506.1,61.7 504.6,62.0 503.1,62.2 501.7,62.6 500.2,62.9 498.8,63.3 497.4,63.8 496.0,64.3 494.6,64.8 493.2,65.3 491.8,65.9 490.5,66.6 489.1,67.2 487.8,67.9 486.5,68.6 485.2,69.4 484.0,70.2 482.7,71.0 481.5,71.9 480.3,72.8 479.1,73.7 478.0,74.7 476.9,75.6 475.8,76.7 474.7,77.7 473.7,78.8 472.6,79.9 471.7,81.0 470.7,82.1 469.8,83.3 468.9,84.5 468.0,85.7 467.2,87.0 466.4,88.2 465.6,89.5" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.8" stroke-linejoin="round"/><polygon points="465.6,89.5 466.4,81.9 471.9,85.0" fill="#1f9d55"/>
+<text x="515.0" y="236.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">C on: rotor at 60°</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em7-stepper') AND cs.slug = 'main'), 'em7-step-static', '<svg xmlns="http://www.w3.org/2000/svg" width="590" viewBox="0 0 590 232">
+<line x1="60.0" y1="118.0" x2="493.0" y2="118.0" stroke="currentColor" stroke-width="1.3"/><polygon points="500.0,118.0 493.0,121.2 493.0,114.8" fill="currentColor"/><line x1="60.0" y1="210.0" x2="60.0" y2="27.0" stroke="currentColor" stroke-width="1.3"/><polygon points="60.0,20.0 63.1,27.0 56.9,27.0" fill="currentColor"/><text x="506.0" y="118.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">rotor angle</text><text x="68.0" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">torque</text>
+<polyline points="80.0,118.0 84.0,113.4 88.0,108.7 92.0,104.1 96.0,99.6 100.0,95.1 104.0,90.8 108.0,86.5 112.0,82.4 116.0,78.3 120.0,74.5 124.0,70.8 128.0,67.3 132.0,64.1 136.0,61.0 140.0,58.1 144.0,55.5 148.0,53.2 152.0,51.0 156.0,49.2 160.0,47.6 164.0,46.3 168.0,45.3 172.0,44.6 176.0,44.1 180.0,44.0 184.0,44.1 188.0,44.6 192.0,45.3 196.0,46.3 200.0,47.6 204.0,49.2 208.0,51.0 212.0,53.2 216.0,55.5 220.0,58.1 224.0,61.0 228.0,64.1 232.0,67.3 236.0,70.8 240.0,74.5 244.0,78.3 248.0,82.4 252.0,86.5 256.0,90.8 260.0,95.1 264.0,99.6 268.0,104.1 272.0,108.7 276.0,113.4 280.0,118.0 284.0,122.6 288.0,127.3 292.0,131.9 296.0,136.4 300.0,140.9 304.0,145.2 308.0,149.5 312.0,153.6 316.0,157.7 320.0,161.5 324.0,165.2 328.0,168.7 332.0,171.9 336.0,175.0 340.0,177.9 344.0,180.5 348.0,182.8 352.0,185.0 356.0,186.8 360.0,188.4 364.0,189.7 368.0,190.7 372.0,191.4 376.0,191.9 380.0,192.0 384.0,191.9 388.0,191.4 392.0,190.7 396.0,189.7 400.0,188.4 404.0,186.8 408.0,185.0 412.0,182.8 416.0,180.5 420.0,177.9 424.0,175.0 428.0,171.9 432.0,168.7 436.0,165.2 440.0,161.5 444.0,157.7 448.0,153.6 452.0,149.5 456.0,145.2 460.0,140.9 464.0,136.4 468.0,131.9 472.0,127.3 476.0,122.6 480.0,118.0" stroke="#d9822b" fill="none" fill-opacity="1" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="80.0,118.0 84.0,117.1 88.0,116.1 92.0,115.2 96.0,114.3 100.0,113.4 104.0,112.5 108.0,111.6 112.0,110.8 116.0,110.0 120.0,109.2 124.0,108.4 128.0,107.7 132.0,107.1 136.0,106.4 140.0,105.9 144.0,105.3 148.0,104.9 152.0,104.4 156.0,104.1 160.0,103.7 164.0,103.5 168.0,103.3 172.0,103.1 176.0,103.0 180.0,103.0 184.0,103.0 188.0,103.1 192.0,103.3 196.0,103.5 200.0,103.7 204.0,104.1 208.0,104.4 212.0,104.9 216.0,105.3 220.0,105.9 224.0,106.4 228.0,107.1 232.0,107.7 236.0,108.4 240.0,109.2 244.0,110.0 248.0,110.8 252.0,111.6 256.0,112.5 260.0,113.4 264.0,114.3 268.0,115.2 272.0,116.1 276.0,117.1 280.0,118.0 284.0,118.9 288.0,119.9 292.0,120.8 296.0,121.7 300.0,122.6 304.0,123.5 308.0,124.4 312.0,125.2 316.0,126.0 320.0,126.8 324.0,127.6 328.0,128.3 332.0,128.9 336.0,129.6 340.0,130.1 344.0,130.7 348.0,131.1 352.0,131.6 356.0,131.9 360.0,132.3 364.0,132.5 368.0,132.7 372.0,132.9 376.0,133.0 380.0,133.0 384.0,133.0 388.0,132.9 392.0,132.7 396.0,132.5 400.0,132.3 404.0,131.9 408.0,131.6 412.0,131.1 416.0,130.7 420.0,130.1 424.0,129.6 428.0,128.9 432.0,128.3 436.0,127.6 440.0,126.8 444.0,126.0 448.0,125.2 452.0,124.4 456.0,123.5 460.0,122.6 464.0,121.7 468.0,120.8 472.0,119.9 476.0,118.9 480.0,118.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="280.0" cy="118.0" r="4.5" fill="#1f9d55"/>
+<text x="286.0" y="218.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">step position: torque zero, rotor rests here</text>
+<line x1="280.0" y1="126.0" x2="280.0" y2="208.0" stroke="#1f9d55" stroke-width="1.1" stroke-dasharray="5 4"/>
+<line x1="120.0" y1="44.0" x2="242.0" y2="44.0" stroke="#d9822b" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="296.0" y="42.0" font-size="12.5" text-anchor="start" dominant-baseline="middle" fill="#d9822b">holding torque (current on)</text>
+<line x1="292.0" y1="42.0" x2="193.0" y2="42.9" stroke="#d9822b" stroke-width="1.2"/><polygon points="186.0,43.0 193.0,39.8 193.0,46.1" fill="#d9822b"/>
+<text x="296.0" y="72.0" font-size="12.5" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">detent torque (no current, magnet only)</text>
+<line x1="292.0" y1="72.0" x2="190.8" y2="99.2" stroke="#2f6bff" stroke-width="1.2"/><polygon points="184.0,101.0 189.9,96.1 191.6,102.2" fill="#2f6bff"/>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em7-stepper') AND cs.slug = 'main'), 'em7-step-speed', '<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 212">
+<line x1="60.0" y1="190.0" x2="453.0" y2="190.0" stroke="currentColor" stroke-width="1.3"/><polygon points="460.0,190.0 453.0,193.2 453.0,186.8" fill="currentColor"/><line x1="60.0" y1="190.0" x2="60.0" y2="32.0" stroke="currentColor" stroke-width="1.3"/><polygon points="60.0,25.0 63.1,32.0 56.9,32.0" fill="currentColor"/><text x="466.0" y="190.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">pulses per second</text><text x="68.0" y="27.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">torque</text>
+<polygon points="60.0,98.0 120.0,106.0 180.0,132.0 225.0,164.0 245.0,190.0 60.0,190.0" stroke="none" fill="#1f9d55" fill-opacity="0.16" stroke-width="0" stroke-linejoin="round"/>
+<polygon points="60.0,78.0 150.0,82.0 240.0,102.0 320.0,134.0 380.0,166.0 405.0,190.0 245.0,190.0 225.0,164.0 180.0,132.0 120.0,106.0 60.0,98.0" stroke="none" fill="#d9822b" fill-opacity="0.14" stroke-width="0" stroke-linejoin="round"/>
+<polyline points="60.0,78.0 150.0,82.0 240.0,102.0 320.0,134.0 380.0,166.0 405.0,190.0" stroke="#d9822b" fill="none" fill-opacity="1" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="60.0,98.0 120.0,106.0 180.0,132.0 225.0,164.0 245.0,190.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="60.0" cy="50.0" r="5" fill="#e5484d"/>
+<text x="72.0" y="52.0" font-size="12.5" text-anchor="start" dominant-baseline="middle" fill="#e5484d">holding torque (standing still)</text>
+<text x="300.0" y="82.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="700">pull-out torque</text>
+<text x="126.0" y="150.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">start-stop</text>
+<text x="126.0" y="166.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">area</text>
+<text x="275.0" y="160.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">slew</text>
+<text x="275.0" y="176.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">area</text>
+<text x="198.0" y="118.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="700">pull-in</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em7-stepper') AND cs.slug = 'main'), 'em7-servo', '<svg xmlns="http://www.w3.org/2000/svg" width="500" viewBox="0 0 500 216">
+<line x1="60.0" y1="186.0" x2="383.0" y2="186.0" stroke="currentColor" stroke-width="1.3"/><polygon points="390.0,186.0 383.0,189.2 383.0,182.8" fill="currentColor"/><line x1="60.0" y1="186.0" x2="60.0" y2="43.0" stroke="currentColor" stroke-width="1.3"/><polygon points="60.0,36.0 63.1,43.0 56.9,43.0" fill="currentColor"/><text x="396.0" y="186.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">speed</text><text x="68.0" y="38.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">torque</text>
+<polyline points="60.0,142.9 62.5,142.6 65.0,142.3 67.5,141.9 70.0,141.6 72.5,141.2 75.0,140.8 77.5,140.5 80.0,140.1 82.5,139.7 85.0,139.3 87.5,139.0 90.0,138.6 92.5,138.2 95.0,137.8 97.5,137.3 100.0,136.9 102.5,136.5 105.0,136.1 107.5,135.6 110.0,135.2 112.5,134.7 115.0,134.2 117.5,133.8 120.0,133.3 122.5,132.8 125.0,132.3 127.5,131.8 130.0,131.3 132.5,130.8 135.0,130.2 137.5,129.7 140.0,129.1 142.5,128.6 145.0,128.0 147.5,127.4 150.0,126.8 152.5,126.2 155.0,125.6 157.5,125.0 160.0,124.3 162.5,123.7 165.0,123.0 167.5,122.4 170.0,121.7 172.5,121.0 175.0,120.3 177.5,119.5 180.0,118.8 182.5,118.0 185.0,117.3 187.5,116.5 190.0,115.7 192.5,114.9 195.0,114.1 197.5,113.2 200.0,112.4 202.5,111.5 205.0,110.6 207.5,109.7 210.0,108.8 212.5,107.8 215.0,106.9 217.5,105.9 220.0,104.9 222.5,103.9 225.0,102.9 227.5,101.8 230.0,100.8 232.5,99.7 235.0,98.6 237.5,97.5 240.0,96.4 242.5,95.3 245.0,94.1 247.5,93.0 250.0,91.8 252.5,90.7 255.0,89.5 257.5,88.3 260.0,87.2 262.5,86.0 265.0,84.9 267.5,83.7 270.0,82.6 272.5,81.5 275.0,80.5 277.5,79.4 280.0,78.5 282.5,77.6 285.0,76.7 287.5,76.0 290.0,75.3 292.5,74.8 295.0,74.4 297.5,74.1 300.0,74.0 302.5,74.1 305.0,74.4 307.5,75.0 310.0,75.8 312.5,77.0 315.0,78.5 317.5,80.3 320.0,82.6 322.5,85.3 325.0,88.5 327.5,92.2 330.0,96.4 332.5,101.2 335.0,106.5 337.5,112.4 340.0,118.8 342.5,125.8 345.0,133.3 347.5,141.3 350.0,149.7 352.5,158.4 355.0,167.5 357.5,176.7 360.0,186.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="60.0,81.0 63.0,81.8 66.0,82.7 69.0,83.5 72.0,84.4 75.0,85.3 78.0,86.1 81.0,87.0 84.0,87.9 87.0,88.8 90.0,89.7 93.0,90.6 96.0,91.5 99.0,92.4 102.0,93.3 105.0,94.2 108.0,95.1 111.0,96.1 114.0,97.0 117.0,97.9 120.0,98.9 123.0,99.8 126.0,100.8 129.0,101.7 132.0,102.7 135.0,103.6 138.0,104.6 141.0,105.6 144.0,106.6 147.0,107.6 150.0,108.6 153.0,109.5 156.0,110.5 159.0,111.5 162.0,112.6 165.0,113.6 168.0,114.6 171.0,115.6 174.0,116.6 177.0,117.7 180.0,118.7 183.0,119.7 186.0,120.8 189.0,121.8 192.0,122.9 195.0,123.9 198.0,125.0 201.0,126.0 204.0,127.1 207.0,128.2 210.0,129.2 213.0,130.3 216.0,131.4 219.0,132.5 222.0,133.6 225.0,134.7 228.0,135.7 231.0,136.8 234.0,137.9 237.0,139.0 240.0,140.1 243.0,141.3 246.0,142.4 249.0,143.5 252.0,144.6 255.0,145.7 258.0,146.8 261.0,148.0 264.0,149.1 267.0,150.2 270.0,151.3 273.0,152.5 276.0,153.6 279.0,154.8 282.0,155.9 285.0,157.0 288.0,158.2 291.0,159.3 294.0,160.5 297.0,161.6 300.0,162.8 303.0,163.9 306.0,165.1 309.0,166.2 312.0,167.4 315.0,168.5 318.0,169.7 321.0,170.9 324.0,172.0 327.0,173.2 330.0,174.3 333.0,175.5 336.0,176.7 339.0,177.8 342.0,179.0 345.0,180.2 348.0,181.3 351.0,182.5 354.0,183.7 357.0,184.8 360.0,186.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="362.0" y="201.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">synchronous speed</text>
+<line x1="360.0" y1="182.0" x2="360.0" y2="191.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="74.0" y="62.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="700">servo: R larger than X</text>
+<text x="72.0" y="160.0" font-size="12.5" text-anchor="start" dominant-baseline="middle" fill="currentColor">normal motor: R small</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em7-stepper') AND cs.slug = 'main'), 'em7-bldc', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 212">
+<circle cx="440.0" cy="100.0" r="80.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/>
+<circle cx="440.0" cy="100.0" r="52.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.1"/>
+<circle cx="440.0" cy="34.0" r="9.0" stroke="#d9822b" fill="#d9822b" fill-opacity="0.3" stroke-width="1.6"/>
+<text x="440.0" y="34.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<circle cx="497.2" cy="67.0" r="9.0" stroke="#8e4ec6" fill="#8e4ec6" fill-opacity="0.3" stroke-width="1.6"/>
+<text x="497.2" y="67.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<circle cx="497.2" cy="133.0" r="9.0" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.3" stroke-width="1.6"/>
+<text x="497.2" y="133.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C</text>
+<circle cx="440.0" cy="166.0" r="9.0" stroke="#d9822b" fill="#d9822b" fill-opacity="0.3" stroke-width="1.6"/>
+<text x="440.0" y="166.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<circle cx="382.8" cy="133.0" r="9.0" stroke="#8e4ec6" fill="#8e4ec6" fill-opacity="0.3" stroke-width="1.6"/>
+<text x="382.8" y="133.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<circle cx="382.8" cy="67.0" r="9.0" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.3" stroke-width="1.6"/>
+<text x="382.8" y="67.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C</text>
+<polyline points="484.0,100.0 483.9,96.5 483.5,93.1 482.8,89.7 481.8,86.4 480.7,83.2 479.2,80.0 477.5,77.0 475.6,74.1 473.5,71.4 471.1,68.9 468.6,66.5 465.9,64.4 463.0,62.5 460.0,60.8 456.8,59.3 453.6,58.2 450.3,57.2 446.9,56.5 443.5,56.1 440.0,56.0 436.5,56.1 433.1,56.5 429.7,57.2 426.4,58.2 423.2,59.3 420.0,60.8 417.0,62.5 414.1,64.4 411.4,66.5 408.9,68.9 406.5,71.4 404.4,74.1 402.5,77.0 400.8,80.0 399.3,83.2 398.2,86.4 397.2,89.7 396.5,93.1 396.1,96.5 396.0,100.0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.25" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="396.0,100.0 396.1,103.5 396.5,106.9 397.2,110.3 398.2,113.6 399.3,116.8 400.8,120.0 402.5,123.0 404.4,125.9 406.5,128.6 408.9,131.1 411.4,133.5 414.1,135.6 417.0,137.5 420.0,139.2 423.2,140.7 426.4,141.8 429.7,142.8 433.1,143.5 436.5,143.9 440.0,144.0 443.5,143.9 446.9,143.5 450.3,142.8 453.6,141.8 456.8,140.7 460.0,139.2 463.0,137.5 465.9,135.6 468.6,133.5 471.1,131.1 473.5,128.6 475.6,125.9 477.5,123.0 479.2,120.0 480.7,116.8 481.8,113.6 482.8,110.3 483.5,106.9 483.9,103.5 484.0,100.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.25" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="440.0" y="80.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">N</text>
+<text x="440.0" y="120.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">S</text>
+<line x1="396.0" y1="100.0" x2="484.0" y2="100.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="20.0" y="74.0" width="90.0" height="48.0" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.12" stroke-width="1.6"/><text x="65.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">DC supply</text>
+<rect x="170.0" y="66.0" width="120.0" height="64.0" rx="7" stroke="#d9822b" fill="#d9822b" fill-opacity="0.12" stroke-width="1.6"/><text x="230.0" y="89.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6 transistor</text><text x="230.0" y="106.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">switches</text>
+<line x1="110.0" y1="98.0" x2="160.0" y2="98.0" stroke="currentColor" stroke-width="1.8"/><polygon points="168.0,98.0 160.0,101.6 160.0,94.4" fill="currentColor"/>
+<line x1="290.0" y1="98.0" x2="350.0" y2="98.0" stroke="currentColor" stroke-width="1.8"/><polygon points="358.0,98.0 350.0,101.6 350.0,94.4" fill="currentColor"/>
+<text x="324.0" y="86.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A, B, C</text>
+<text x="440.0" y="196.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">coils outside, magnet inside</text>
+<line x1="380.0" y1="153.0" x2="380.0" y2="166.0" stroke="#8e4ec6" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="380.0" y1="166.0" x2="230.0" y2="166.0" stroke="#8e4ec6" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="230.0" y1="166.0" x2="230.0" y2="140.0" stroke="#8e4ec6" stroke-width="1.5"/><polygon points="230.0,132.0 233.6,140.0 226.4,140.0" fill="#8e4ec6"/>
+<text x="250.0" y="182.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">position sensor: where is the magnet?</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em8-armature-reaction'), 1, 'Construction and armature reaction', '## The machine you will work beside
 
 If you join APGCL, this is the machine at the centre of your working day. Every generator in Namrup, Lakwa, Lakwa Waste Heat, Karbi Langpi and Myntriang is a **synchronous generator (alternator)**. Almost all the electrical energy in India is made by one. So this chapter is not just exam theory; it is the heart of the job.
@@ -32524,76 +32862,6 @@ Option **(C)**.
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-starting-control-braking');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-motor-types';
-  SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-92';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '92')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'If the field of a DC shunt motor is opened', 'If the field of a DC shunt motor is opened
-', '**Answer: (C) the speed of the motor becomes very high.**
-
-### The idea
-The motor must make a back emf nearly as large as the supply. It has two helpers for that: flux and speed. Take the flux away (only the residual is left), and speed must do it all. It races.
-
-```formula
-$$N\propto\frac{E_b}{\phi},\quad\phi\to\text{small}\ \Rightarrow\ N\to\text{huge}$$
-```
-
-### This question
-Option **(C)**. The armature current shoots up as well.
-
-### Why not the others
-- **(D) speed decreases** and **(B) stops** are what common sense says: *no field, no force*. The trap. (With a heavy load on the shaft it may indeed stop, with a giant current. But the standard answer is racing.)
-- **(A)** no.
-
-```remember
-**Field gone → danger.** Therefore the no-volt coil of the 3-point starter sits in the field circuit. For the same reason: never put a fuse in the shunt field.
-```
-
-**Asked before (APSC):** JM APGCL 2023 Q92.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-92', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If the field of a DC shunt motor is opened'), stem_md = 'If the field of a DC shunt motor is opened
-', solution_md = '**Answer: (C) the speed of the motor becomes very high.**
-
-### The idea
-The motor must make a back emf nearly as large as the supply. It has two helpers for that: flux and speed. Take the flux away (only the residual is left), and speed must do it all. It races.
-
-```formula
-$$N\propto\frac{E_b}{\phi},\quad\phi\to\text{small}\ \Rightarrow\ N\to\text{huge}$$
-```
-
-### This question
-Option **(C)**. The armature current shoots up as well.
-
-### Why not the others
-- **(D) speed decreases** and **(B) stops** are what common sense says: *no field, no force*. The trap. (With a heavy load on the shaft it may indeed stop, with a giant current. But the standard answer is racing.)
-- **(A)** no.
-
-```remember
-**Field gone → danger.** Therefore the no-volt coil of the 3-point starter sits in the field circuit. For the same reason: never put a fuse in the shunt field.
-```
-
-**Asked before (APSC):** JM APGCL 2023 Q92.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-92', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '92', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('92');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'it will continue to run at its rated speed', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the motor will stop', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'the speed of the motor becomes very high', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the speed of the motor will decrease', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-motor-types');
-  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-windings-emf';
   SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-96';
   IF qid IS NULL THEN
@@ -33014,70 +33282,6 @@ Small regulation = a steady voltage = good. 0% is ideal. An over-compounded gene
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-generators');
-  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-windings-emf';
-  SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-62';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '62')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'A 4-pole lap-wound DC generator has a developed power of $P$ watts and a voltage of $E$ volts. Two adjacent brushes of the machine are removed as they are...', 'A 4-pole lap-wound DC generator has a developed power of $P$ watts and a voltage of $E$ volts. Two adjacent brushes of the machine are removed as they are worn out. If the machine operates with the remaining brushes, the developed voltage and power that can be obtained from the machine are
-', '**Answer: (B) $E$ volts and $\dfrac P2$ watts.**
-
-### The idea
-A 4-pole lap winding = 4 equal batteries **in parallel**. Each has the full voltage $E$. Four brushes collect. Take two neighbouring brushes away: a plus and a minus are left, and between them there is still the voltage of one battery, $E$. But only two of the four roads can now deliver. Half the current, half the power.
-
-### This question
-Option **(B)**.
-
-### Why not the others
-- **(A) $\frac E2$** is the great trap: *half the brushes, half the voltage*. Parallel batteries do not lose voltage.
-- **(D)** nothing changed: then the remaining copper would have to carry double.
-- **(C) $\frac P4$** counts only one road.
-
-```remember
-**Lap: brushes = poles = paths.** Brushes are for the current. The voltage belongs to the path.
-```
-
-**Asked before (APSC):** AE PHE 2024 Q62. First in GATE 1999.
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'aephe-2024-62', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A 4-pole lap-wound DC generator has a developed power of $P$ watts and a voltage of $E$ volts. Two adjacent brushes of the machine are removed as they are...'), stem_md = 'A 4-pole lap-wound DC generator has a developed power of $P$ watts and a voltage of $E$ volts. Two adjacent brushes of the machine are removed as they are worn out. If the machine operates with the remaining brushes, the developed voltage and power that can be obtained from the machine are
-', solution_md = '**Answer: (B) $E$ volts and $\dfrac P2$ watts.**
-
-### The idea
-A 4-pole lap winding = 4 equal batteries **in parallel**. Each has the full voltage $E$. Four brushes collect. Take two neighbouring brushes away: a plus and a minus are left, and between them there is still the voltage of one battery, $E$. But only two of the four roads can now deliver. Half the current, half the power.
-
-### This question
-Option **(B)**.
-
-### Why not the others
-- **(A) $\frac E2$** is the great trap: *half the brushes, half the voltage*. Parallel batteries do not lose voltage.
-- **(D)** nothing changed: then the remaining copper would have to carry double.
-- **(C) $\frac P4$** counts only one road.
-
-```remember
-**Lap: brushes = poles = paths.** Brushes are for the current. The voltage belongs to the path.
-```
-
-**Asked before (APSC):** AE PHE 2024 Q62. First in GATE 1999.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-62', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '62', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('62');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac E2$ volts and $\dfrac P2$ watts', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$E$ volts and $\dfrac P2$ watts', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$E$ volts and $\dfrac P4$ watts', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$E$ volts and $P$ watts', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-windings-emf');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-construction';
   SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-69';
@@ -34163,173 +34367,6 @@ The **series** motor: there $T \propto I_a^2$. Double current gives four times t
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-starting-control-braking');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-motor-types';
-  SELECT id INTO qid FROM question WHERE content_key = 'jephe-2025-59';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('JEPHE-2025', '59')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'DC series motors are used in those applications where it is required to have', 'DC series motors are used in those applications where it is required to have
-', '**Answer: (A) high starting torque.**
-
-### The idea
-One and the same current goes through the field and the armature. At the start it is large, so both are strong. Torque ∝ field × current ∝ $I^2$. Twice the current gives four times the torque.
-
-### This question
-Option **(A)**.
-
-### Why not the others
-- **(B) constant speed**: shunt motor.
-- **(C) low no-load speed**: just the opposite. Without load the flux nearly vanishes and the motor **races**.
-- **(D)** not needed.
-
-```remember
-**Series: strong start, wild without load.** Never start it unloaded, never drive by a belt (the belt may slip off).
-```
-
-**Asked before (APSC):** JE PHE 2025 Q59. APDCL 2023 Q74 and JM AEGCL 2023 Q33 ask the same.
-', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-59', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'DC series motors are used in those applications where it is required to have'), stem_md = 'DC series motors are used in those applications where it is required to have
-', solution_md = '**Answer: (A) high starting torque.**
-
-### The idea
-One and the same current goes through the field and the armature. At the start it is large, so both are strong. Torque ∝ field × current ∝ $I^2$. Twice the current gives four times the torque.
-
-### This question
-Option **(A)**.
-
-### Why not the others
-- **(B) constant speed**: shunt motor.
-- **(C) low no-load speed**: just the opposite. Without load the flux nearly vanishes and the motor **races**.
-- **(D)** not needed.
-
-```remember
-**Series: strong start, wild without load.** Never start it unloaded, never drive by a belt (the belt may slip off).
-```
-
-**Asked before (APSC):** JE PHE 2025 Q59. APDCL 2023 Q74 and JM AEGCL 2023 Q33 ask the same.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-59', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '59', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('59');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'high starting torque', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'constant speed', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'low no-load speed', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-motor-types');
-  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-motor';
-  SELECT id INTO qid FROM question WHERE content_key = 'jephe-2025-60';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('JEPHE-2025', '60')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'If the field of a d.c. shunt motor is open', 'If the field of a d.c. shunt motor is open
-', '**Answer: (D) the speed of the motor will become very high.**
-
-### The idea
-A motor turns until its back emf is nearly as large as the supply. The back emf comes from flux **times** speed:
-
-```formula
-$$E_b \propto \phi N \quad\Rightarrow\quad N \propto \frac{E_b}{\phi}$$
-```
-
-If the flux is weak, the motor must make up for it by turning **faster**.
-
-Now the field wire breaks. Nearly all the flux is gone, only a little residual magnetism is left. The armature is still on the mains. To make 220 V of back emf with this little flux it would have to turn ten or twenty times as fast. It tries!
-
-![The less flux, the more speed](fig:sol-jephe-2025-60)
-
-### This question
-The speed becomes **very high**, dangerously so. Option **(D)**. The windings may be torn out by the centrifugal force. At the same time the armature current rises steeply.
-
-### Why not the others
-- **(B) the speed will decrease** and **(C) the motor will stop** are the main traps: "no field, no force, so it stops". For a motor with a heavy load this may even happen: the torque is too small, it stops, and burns. But the known answer, and the danger, is the racing at light load.
-- **(A) same speed**: no.
-
-### How does one protect it?
-The three-point starter has a small coil (*no-volt release*) **in series with the field**. If the field breaks, the coil lets the handle go, and the motor is switched off.
-
-```remember
-Weak field = **fast**. Field open (shunt) or no load (series) → the motor **runs away**. Never put a fuse in the field circuit.
-```
-
-**Asked before (APSC):** JE PHE 2025 Q60.
-', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-60', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If the field of a d.c. shunt motor is open'), stem_md = 'If the field of a d.c. shunt motor is open
-', solution_md = '**Answer: (D) the speed of the motor will become very high.**
-
-### The idea
-A motor turns until its back emf is nearly as large as the supply. The back emf comes from flux **times** speed:
-
-```formula
-$$E_b \propto \phi N \quad\Rightarrow\quad N \propto \frac{E_b}{\phi}$$
-```
-
-If the flux is weak, the motor must make up for it by turning **faster**.
-
-Now the field wire breaks. Nearly all the flux is gone, only a little residual magnetism is left. The armature is still on the mains. To make 220 V of back emf with this little flux it would have to turn ten or twenty times as fast. It tries!
-
-![The less flux, the more speed](fig:sol-jephe-2025-60)
-
-### This question
-The speed becomes **very high**, dangerously so. Option **(D)**. The windings may be torn out by the centrifugal force. At the same time the armature current rises steeply.
-
-### Why not the others
-- **(B) the speed will decrease** and **(C) the motor will stop** are the main traps: "no field, no force, so it stops". For a motor with a heavy load this may even happen: the torque is too small, it stops, and burns. But the known answer, and the danger, is the racing at light load.
-- **(A) same speed**: no.
-
-### How does one protect it?
-The three-point starter has a small coil (*no-volt release*) **in series with the field**. If the field breaks, the coil lets the handle go, and the motor is switched off.
-
-```remember
-Weak field = **fast**. Field open (shunt) or no load (series) → the motor **runs away**. Never put a fuse in the field circuit.
-```
-
-**Asked before (APSC):** JE PHE 2025 Q60.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-60', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '60', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('60');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'it will continue to run at its rated speed', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the speed of the motor will decrease', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'the motor will stop', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the speed of the motor will become very high', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jephe-2025-60', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 180">
-<line x1="55.0" y1="145.0" x2="335.0" y2="145.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="337.0,145.0 331.0,142.0 331.0,148.0" fill="currentColor"/>
-<line x1="55.0" y1="145.0" x2="55.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="55.0,10.0 52.0,16.0 58.0,16.0" fill="currentColor"/>
-<text x="61.0" y="12.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">speed</text>
-<polyline points="104.1,20.0 105.5,23.4 106.9,26.7 108.2,29.7 109.6,32.6 111.0,35.4 112.4,38.0 113.8,40.6 115.1,43.0 116.5,45.2 117.9,47.4 119.3,49.5 120.7,51.5 122.0,53.5 123.4,55.3 124.8,57.1 126.2,58.8 127.6,60.4 128.9,62.0 130.3,63.5 131.7,65.0 133.1,66.4 134.5,67.8 135.8,69.1 137.2,70.4 138.6,71.6 140.0,72.8 141.4,74.0 142.8,75.1 144.1,76.2 145.5,77.2 146.9,78.2 148.3,79.2 149.7,80.2 151.0,81.1 152.4,82.0 153.8,82.9 155.2,83.7 156.6,84.6 157.9,85.4 159.3,86.2 160.7,86.9 162.1,87.7 163.5,88.4 164.8,89.1 166.2,89.8 167.6,90.5 169.0,91.2 170.4,91.8 171.7,92.4 173.1,93.1 174.5,93.7 175.9,94.2 177.3,94.8 178.6,95.4 180.0,95.9 181.4,96.5 182.8,97.0 184.2,97.5 185.6,98.0 186.9,98.5 188.3,99.0 189.7,99.4 191.1,99.9 192.5,100.4 193.8,100.8 195.2,101.2 196.6,101.7 198.0,102.1 199.4,102.5 200.7,102.9 202.1,103.3 203.5,103.7 204.9,104.1 206.3,104.4 207.6,104.8 209.0,105.2 210.4,105.5 211.8,105.9 213.2,106.2 214.5,106.5 215.9,106.9 217.3,107.2 218.7,107.5 220.1,107.8 221.4,108.1 222.8,108.4 224.2,108.7 225.6,109.0 227.0,109.3 228.4,109.6 229.7,109.9 231.1,110.2 232.5,110.4 233.9,110.7 235.3,111.0 236.6,111.2 238.0,111.5 239.4,111.7 240.8,112.0 242.2,112.2 243.5,112.5 244.9,112.7 246.3,112.9 247.7,113.2 249.1,113.4 250.4,113.6 251.8,113.8 253.2,114.0 254.6,114.3 256.0,114.5 257.3,114.7 258.7,114.9 260.1,115.1 261.5,115.3 262.9,115.5 264.2,115.7 265.6,115.9 267.0,116.1 268.4,116.2 269.8,116.4 271.2,116.6 272.5,116.8 273.9,117.0 275.3,117.1 276.7,117.3 278.1,117.5 279.4,117.7 280.8,117.8 282.2,118.0 283.6,118.2 285.0,118.3 286.3,118.5 287.7,118.6 289.1,118.8 290.5,118.9 291.9,119.1 293.2,119.2 294.6,119.4 296.0,119.5 297.4,119.7 298.8,119.8 300.1,120.0 301.5,120.1 302.9,120.2 304.3,120.4 305.7,120.5 307.1,120.7 308.4,120.8 309.8,120.9 311.2,121.0 312.6,121.2 314.0,121.3 315.3,121.4 316.7,121.6 318.1,121.7 319.5,121.8 320.9,121.9 322.2,122.0 323.6,122.2 325.0,122.3" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
-<circle cx="300.5" cy="120.0" r="4.5" fill="#1f9d55"/>
-<text x="300.5" y="106.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">normal</text>
-<circle cx="106.5" cy="26.0" r="4.5" fill="#e5484d"/>
-<text x="118.5" y="26.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">field open: races</text>
-<text x="357.0" y="145.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">flux</text>
-<line x1="300.5" y1="142.0" x2="300.5" y2="148.0" stroke="currentColor" stroke-width="1.2"/><text x="300.5" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">full</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-motor');
-  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-motor';
   SELECT id INTO qid FROM question WHERE content_key = 'jephe-2025-61';
   IF qid IS NULL THEN
@@ -34796,84 +34833,6 @@ Falls to zero → option **(D)**. Cure: exchange the two field ends.
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-generators');
-  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-windings-emf';
-  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-39';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '39')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'An 8-pole DC generator has a simplex wave-wound armature containing 32 coils of 6 turns each. Its flux per pole is 0.06 Wb. The machine is running at 250...', 'An 8-pole DC generator has a simplex wave-wound armature containing 32 coils of 6 turns each. Its flux per pole is 0.06 Wb. The machine is running at 250 RPM. The induced armature voltage is
-', '**Answer: (C) 384 V.**
-
-### The idea
-Count the conductors with care: each **turn** has **two** sides that cut flux. And *wave* always means **two** paths.
-
-```formula
-$$E = \frac{P\phi ZN}{60A}$$
-```
-
-### This question, step by step
-1. $Z = 32\times6\times2 = 384$
-2. $E = \dfrac{8\times0.06\times384\times250}{60\times2} = 384$ V. Option **(C)**.
-
-### Why not the others
-- **(B) 192 V**: the 2 sides of a turn are forgotten.
-- **(A) 96 V**: lap, $A = 8$.
-- **(D) 768 V**: doubled once too often.
-
-Every option is the child of one slip.
-
-```remember
-**Coils × turns × 2. Wave A = 2, lap A = P.**
-```
-
-**Asked before (APSC):** Forest 2025 Q39, the same as GATE 2004 Q48.
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'forest-2025-39', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An 8-pole DC generator has a simplex wave-wound armature containing 32 coils of 6 turns each. Its flux per pole is 0.06 Wb. The machine is running at 250...'), stem_md = 'An 8-pole DC generator has a simplex wave-wound armature containing 32 coils of 6 turns each. Its flux per pole is 0.06 Wb. The machine is running at 250 RPM. The induced armature voltage is
-', solution_md = '**Answer: (C) 384 V.**
-
-### The idea
-Count the conductors with care: each **turn** has **two** sides that cut flux. And *wave* always means **two** paths.
-
-```formula
-$$E = \frac{P\phi ZN}{60A}$$
-```
-
-### This question, step by step
-1. $Z = 32\times6\times2 = 384$
-2. $E = \dfrac{8\times0.06\times384\times250}{60\times2} = 384$ V. Option **(C)**.
-
-### Why not the others
-- **(B) 192 V**: the 2 sides of a turn are forgotten.
-- **(A) 96 V**: lap, $A = 8$.
-- **(D) 768 V**: doubled once too often.
-
-Every option is the child of one slip.
-
-```remember
-**Coils × turns × 2. Wave A = 2, lap A = P.**
-```
-
-**Asked before (APSC):** Forest 2025 Q39, the same as GATE 2004 Q48.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'forest-2025-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '39', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('39');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '96 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '192 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '384 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '768 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-windings-emf');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-starting-control-braking';
   SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-41';
@@ -36363,7 +36322,7 @@ Option **(D)**.
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '10'), ('JMAEGCL-2023', '32')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '10'), ('JMAEGCL-2023', '32'), ('JEPHE-2025', '60'), ('JMAPGCL-2023', '92')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -36425,7 +36384,9 @@ Option **(C)**.
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '10', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '32', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('10', '32');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '60', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '92', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('10', '32', '60', '92');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'the armature current will reduce', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the speed of the motor will reduce', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -36942,7 +36903,7 @@ DC motor = **speed control** (lifts, cranes, rolling mills, trains). Today the i
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '74'), ('JMAEGCL-2023', '33')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '74'), ('JMAEGCL-2023', '33'), ('JEPHE-2025', '59')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -37002,7 +36963,8 @@ Series: trains, cranes, hoists. **Never without load, never by belt.** Shunt: la
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '74', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '33', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('74', '33');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '59', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('74', '33', '59');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'low starting torque', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'practically constant speed', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -38190,113 +38152,6 @@ At load $x$: $P = P_i+x^2P_{cu}$. Half load here: $600+\frac14\times800 = 800$ W
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em3-tests');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em3-efficiency';
-  SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-24';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('UTO-2025', '24')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'A 500 kVA, 3-phase transformer has iron losses of 300 W and full-load copper losses of 600 W. The percentage load at which the transformer is expected to...', 'A 500 kVA, 3-phase transformer has iron losses of 300 W and full-load copper losses of 600 W. The percentage load at which the transformer is expected to have maximum efficiency is
-', '**Answer: (B) 70.7%.**
-
-### The idea
-A transformer has a fixed cost (iron loss, 300 W) and a growing cost (copper loss, up to 600 W). With little load the fixed cost is spread over too few customers. With much load the growing cost becomes too large. The best point is in between: just where both are **equal**.
-
-![The efficiency is highest where the two losses are equal (this drawing is for a transformer with its best point at half load; ours is at 70.7%)](fig:sol-uto-2025-24)
-
-```formula
-$$x^2\,P_{cu} = P_{iron} \quad\Rightarrow\quad x = \sqrt{\frac{P_{iron}}{P_{cu}}}$$
-```
-
-### This question, step by step
-1. $x = \sqrt{\dfrac{300}{600}} = \sqrt{0.5}$.
-2. $\sqrt{0.5} = 0.707$ → **70.7%** load. Option **(B)**.
-
-That is $0.707 \times 500 = 354$ kVA. The 500 kVA are not needed for the answer.
-
-### Why not the others
-- **(A) 50%** is the main trap: 300/600 without the **root**. But the copper loss goes with the square of the load.
-- **(D) 141.4%** is turned over: $\sqrt{600/300}$. The transformer would be overloaded.
-- **(C) 87.5%** no.
-
-**Check:** at 70.7% the copper loss is $0.5 \times 600 = 300$ ✓ equal to the iron loss.
-
-```remember
-Best load = **√(iron ÷ copper)**. Iron is mostly the smaller one, so the answer lies below 100%. Iron = ½ copper → 70.7%. Iron = ¼ copper → 50%.
-```
-
-**Asked before (APSC):** UTO 2025 Q24.
-', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-24', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 500 kVA, 3-phase transformer has iron losses of 300 W and full-load copper losses of 600 W. The percentage load at which the transformer is expected to...'), stem_md = 'A 500 kVA, 3-phase transformer has iron losses of 300 W and full-load copper losses of 600 W. The percentage load at which the transformer is expected to have maximum efficiency is
-', solution_md = '**Answer: (B) 70.7%.**
-
-### The idea
-A transformer has a fixed cost (iron loss, 300 W) and a growing cost (copper loss, up to 600 W). With little load the fixed cost is spread over too few customers. With much load the growing cost becomes too large. The best point is in between: just where both are **equal**.
-
-![The efficiency is highest where the two losses are equal (this drawing is for a transformer with its best point at half load; ours is at 70.7%)](fig:sol-uto-2025-24)
-
-```formula
-$$x^2\,P_{cu} = P_{iron} \quad\Rightarrow\quad x = \sqrt{\frac{P_{iron}}{P_{cu}}}$$
-```
-
-### This question, step by step
-1. $x = \sqrt{\dfrac{300}{600}} = \sqrt{0.5}$.
-2. $\sqrt{0.5} = 0.707$ → **70.7%** load. Option **(B)**.
-
-That is $0.707 \times 500 = 354$ kVA. The 500 kVA are not needed for the answer.
-
-### Why not the others
-- **(A) 50%** is the main trap: 300/600 without the **root**. But the copper loss goes with the square of the load.
-- **(D) 141.4%** is turned over: $\sqrt{600/300}$. The transformer would be overloaded.
-- **(C) 87.5%** no.
-
-**Check:** at 70.7% the copper loss is $0.5 \times 600 = 300$ ✓ equal to the iron loss.
-
-```remember
-Best load = **√(iron ÷ copper)**. Iron is mostly the smaller one, so the answer lies below 100%. Iron = ½ copper → 70.7%. Iron = ¼ copper → 50%.
-```
-
-**Asked before (APSC):** UTO 2025 Q24.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('24');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '50%', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '70.7%', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '87.5%', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '141.4%', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-uto-2025-24', '<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 310">
-<line x1="40.0" y1="274.0" x2="338.0" y2="274.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="340.0,274.0 334.0,271.0 334.0,277.0" fill="currentColor"/>
-<line x1="40.0" y1="278.0" x2="40.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="40.0,6.0 37.0,12.0 43.0,12.0" fill="currentColor"/>
-<text x="346.0" y="274.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">load (fraction of full load)</text>
-<text x="33.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
-<line x1="158.3" y1="271.0" x2="158.3" y2="277.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="158.3" y="287.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">½</text>
-<line x1="276.7" y1="271.0" x2="276.7" y2="277.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="276.7" y="287.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">full</text>
-<line x1="158.3" y1="274.0" x2="158.3" y2="31.8" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
-<polyline points="40.0,252.4 42.4,252.4 44.7,252.4 47.1,252.4 49.5,252.4 51.8,252.4 54.2,252.4 56.6,252.4 58.9,252.4 61.3,252.4 63.7,252.4 66.0,252.4 68.4,252.4 70.8,252.4 73.1,252.4 75.5,252.4 77.9,252.4 80.2,252.4 82.6,252.4 85.0,252.4 87.3,252.4 89.7,252.4 92.1,252.4 94.4,252.4 96.8,252.4 99.2,252.4 101.5,252.4 103.9,252.4 106.3,252.4 108.6,252.4 111.0,252.4 113.4,252.4 115.7,252.4 118.1,252.4 120.5,252.4 122.8,252.4 125.2,252.4 127.6,252.4 129.9,252.4 132.3,252.4 134.7,252.4 137.0,252.4 139.4,252.4 141.8,252.4 144.1,252.4 146.5,252.4 148.9,252.4 151.2,252.4 153.6,252.4 156.0,252.4 158.3,252.4 160.7,252.4 163.1,252.4 165.4,252.4 167.8,252.4 170.2,252.4 172.5,252.4 174.9,252.4 177.3,252.4 179.6,252.4 182.0,252.4 184.4,252.4 186.7,252.4 189.1,252.4 191.5,252.4 193.8,252.4 196.2,252.4 198.6,252.4 200.9,252.4 203.3,252.4 205.7,252.4 208.0,252.4 210.4,252.4 212.8,252.4 215.1,252.4 217.5,252.4 219.9,252.4 222.2,252.4 224.6,252.4 227.0,252.4 229.3,252.4 231.7,252.4 234.1,252.4 236.4,252.4 238.8,252.4 241.2,252.4 243.5,252.4 245.9,252.4 248.3,252.4 250.6,252.4 253.0,252.4 255.4,252.4 257.7,252.4 260.1,252.4 262.5,252.4 264.8,252.4 267.2,252.4 269.6,252.4 271.9,252.4 274.3,252.4 276.7,252.4 279.0,252.4 281.4,252.4 283.8,252.4 286.1,252.4 288.5,252.4 290.9,252.4 293.2,252.4 295.6,252.4 298.0,252.4 300.3,252.4 302.7,252.4 305.1,252.4 307.4,252.4 309.8,252.4 312.2,252.4 314.5,252.4 316.9,252.4 319.3,252.4 321.6,252.4 324.0,252.4" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
-<polyline points="40.0,274.0 42.4,274.0 44.7,274.0 47.1,273.9 49.5,273.9 51.8,273.8 54.2,273.7 56.6,273.6 58.9,273.4 61.3,273.3 63.7,273.1 66.0,273.0 68.4,272.8 70.8,272.5 73.1,272.3 75.5,272.1 77.9,271.8 80.2,271.5 82.6,271.2 85.0,270.9 87.3,270.5 89.7,270.2 92.1,269.8 94.4,269.4 96.8,269.0 99.2,268.6 101.5,268.2 103.9,267.7 106.3,267.2 108.6,266.7 111.0,266.2 113.4,265.7 115.7,265.1 118.1,264.6 120.5,264.0 122.8,263.4 125.2,262.8 127.6,262.2 129.9,261.5 132.3,260.8 134.7,260.2 137.0,259.5 139.4,258.7 141.8,258.0 144.1,257.3 146.5,256.5 148.9,255.7 151.2,254.9 153.6,254.1 156.0,253.2 158.3,252.4 160.7,251.5 163.1,250.6 165.4,249.7 167.8,248.8 170.2,247.8 172.5,246.9 174.9,245.9 177.3,244.9 179.6,243.9 182.0,242.9 184.4,241.8 186.7,240.8 189.1,239.7 191.5,238.6 193.8,237.5 196.2,236.3 198.6,235.2 200.9,234.0 203.3,232.8 205.7,231.6 208.0,230.4 210.4,229.2 212.8,227.9 215.1,226.6 217.5,225.4 219.9,224.0 222.2,222.7 224.6,221.4 227.0,220.0 229.3,218.6 231.7,217.3 234.1,215.8 236.4,214.4 238.8,213.0 241.2,211.5 243.5,210.0 245.9,208.5 248.3,207.0 250.6,205.5 253.0,203.9 255.4,202.4 257.7,200.8 260.1,199.2 262.5,197.6 264.8,195.9 267.2,194.3 269.6,192.6 271.9,190.9 274.3,189.2 276.7,187.5 279.0,185.8 281.4,184.0 283.8,182.2 286.1,180.5 288.5,178.6 290.9,176.8 293.2,175.0 295.6,173.1 298.0,171.2 300.3,169.4 302.7,167.4 305.1,165.5 307.4,163.6 309.8,161.6 312.2,159.6 314.5,157.6 316.9,155.6 319.3,153.6 321.6,151.5 324.0,149.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
-<polyline points="54.2,133.8 56.6,120.4 58.9,109.8 61.3,101.3 63.7,94.4 66.0,88.6 68.4,83.7 70.8,79.5 73.1,76.0 75.5,72.8 77.9,70.1 80.2,67.7 82.6,65.6 85.0,63.8 87.3,62.1 89.7,60.6 92.1,59.3 94.4,58.1 96.8,57.0 99.2,56.0 101.5,55.2 103.9,54.4 106.3,53.7 108.6,53.0 111.0,52.4 113.4,51.9 115.7,51.4 118.1,51.0 120.5,50.6 122.8,50.3 125.2,50.0 127.6,49.7 129.9,49.5 132.3,49.2 134.7,49.0 137.0,48.9 139.4,48.7 141.8,48.6 144.1,48.5 146.5,48.4 148.9,48.4 151.2,48.3 153.6,48.3 156.0,48.3 158.3,48.3 160.7,48.3 163.1,48.3 165.4,48.3 167.8,48.4 170.2,48.4 172.5,48.5 174.9,48.5 177.3,48.6 179.6,48.7 182.0,48.8 184.4,48.9 186.7,49.0 189.1,49.1 191.5,49.2 193.8,49.4 196.2,49.5 198.6,49.6 200.9,49.8 203.3,49.9 205.7,50.1 208.0,50.2 210.4,50.4 212.8,50.5 215.1,50.7 217.5,50.9 219.9,51.1 222.2,51.2 224.6,51.4 227.0,51.6 229.3,51.8 231.7,52.0 234.1,52.2 236.4,52.4 238.8,52.6 241.2,52.8 243.5,53.0 245.9,53.2 248.3,53.4 250.6,53.6 253.0,53.8 255.4,54.0 257.7,54.2 260.1,54.5 262.5,54.7 264.8,54.9 267.2,55.1 269.6,55.4 271.9,55.6 274.3,55.8 276.7,56.0 279.0,56.3 281.4,56.5 283.8,56.7 286.1,57.0 288.5,57.2 290.9,57.4 293.2,57.7 295.6,57.9 298.0,58.1 300.3,58.4 302.7,58.6 305.1,58.9 307.4,59.1 309.8,59.4 312.2,59.6 314.5,59.9 316.9,60.1 319.3,60.3 321.6,60.6 324.0,60.8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
-<text x="328.7" y="252.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">iron loss (constant)</text>
-<text x="328.7" y="149.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">copper loss (grows as load²)</text>
-<text x="165.4" y="23.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">η highest here, where the two losses are equal</text>
-<text x="328.7" y="56.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">efficiency η</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em3-efficiency');
-  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em3-tests';
   SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-60';
   IF qid IS NULL THEN
@@ -38649,7 +38504,7 @@ Iron: sine voltage → sine **flux** → **peaky current**. The other way: sine 
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '28')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '28'), ('UTO-2025', '24')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -38746,7 +38601,8 @@ $x = \sqrt{\text{iron}/\text{copper}}$. Iron on top. If the copper loss at full 
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '28', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('28');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '24', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('28', '24');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '50.0%', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '70.7%', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -43292,103 +43148,6 @@ s = 1 standing, 0 to 1 **motor**, below 0 **generator**, 1 to 2 **brake**. Faste
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em6-slip-power');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em6-rotating-field';
-  SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-26';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('UTO-2025', '26')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'Skewing is used in induction motor to reduce torque due to', 'Skewing is used in induction motor to reduce torque due to
-', '**Answer: (C) slot harmonics.**
-
-### The idea
-Pull a comb across another comb. When the teeth stand just opposite each other, they catch, and it goes in jerks. Now hold one comb a little **slanted**: some teeth catch, while others are just free. It glides smoothly.
-
-The stator and the rotor of a motor are such combs. The teeth and slots make the field stronger and weaker along the gap. These ripples are the **slot harmonics**. They cause noise, jerking (*cogging*) and small false torques.
-
-![A slanted bar lies under a tooth at one end and under a slot at the other](fig:sol-uto-2025-26)
-
-**Skewing** = the rotor bars are set slanted, by about one slot pitch. So each bar feels tooth and slot at the same time, and the ripple cancels along its length.
-
-### This question
-Skewing works against the **slot harmonics**. Option **(C)**.
-
-### Why not the others
-- **(B) space harmonics** is the main trap. Slot harmonics are one kind of space harmonics, so (B) is not nonsense. But the others (5th, 7th) are fought with **short pitching and distribution** of the winding. For skewing the exact name is slot harmonics.
-- **(A) time harmonics** come from the supply, for example from an inverter. A slanted bar cannot help there.
-- **(D) reverse rotating fields** come from unbalance, or in single-phase motors.
-
-```remember
-**Skew → slot.** Short pitch, distribution → 5th and 7th. Filter → time harmonics.
-```
-
-**Asked before (APSC):** UTO 2025 Q26.
-', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-26', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Skewing is used in induction motor to reduce torque due to'), stem_md = 'Skewing is used in induction motor to reduce torque due to
-', solution_md = '**Answer: (C) slot harmonics.**
-
-### The idea
-Pull a comb across another comb. When the teeth stand just opposite each other, they catch, and it goes in jerks. Now hold one comb a little **slanted**: some teeth catch, while others are just free. It glides smoothly.
-
-The stator and the rotor of a motor are such combs. The teeth and slots make the field stronger and weaker along the gap. These ripples are the **slot harmonics**. They cause noise, jerking (*cogging*) and small false torques.
-
-![A slanted bar lies under a tooth at one end and under a slot at the other](fig:sol-uto-2025-26)
-
-**Skewing** = the rotor bars are set slanted, by about one slot pitch. So each bar feels tooth and slot at the same time, and the ripple cancels along its length.
-
-### This question
-Skewing works against the **slot harmonics**. Option **(C)**.
-
-### Why not the others
-- **(B) space harmonics** is the main trap. Slot harmonics are one kind of space harmonics, so (B) is not nonsense. But the others (5th, 7th) are fought with **short pitching and distribution** of the winding. For skewing the exact name is slot harmonics.
-- **(A) time harmonics** come from the supply, for example from an inverter. A slanted bar cannot help there.
-- **(D) reverse rotating fields** come from unbalance, or in single-phase motors.
-
-```remember
-**Skew → slot.** Short pitch, distribution → 5th and 7th. Filter → time harmonics.
-```
-
-**Asked before (APSC):** UTO 2025 Q26.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '26', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('26');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'time harmonics', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'space harmonics', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'slot harmonics', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'reverse rotating fields', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-uto-2025-26', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 160">
-<rect x="40" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
-<rect x="66" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
-<rect x="92" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
-<rect x="118" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
-<rect x="144" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
-<rect x="170" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
-<line x1="72.0" y1="25.0" x2="72.0" y2="125.0" stroke="#e5484d" stroke-width="5"/>
-<text x="110.0" y="145.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">bar straight: locks</text>
-<rect x="240" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
-<rect x="266" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
-<rect x="292" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
-<rect x="318" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
-<rect x="344" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
-<rect x="370" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
-<line x1="292.0" y1="25.0" x2="318.0" y2="125.0" stroke="#1f9d55" stroke-width="5"/>
-<text x="310.0" y="145.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">bar slanted: smooth</text>
-<text x="110.0" y="12.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">stator teeth and slots</text>
-<text x="310.0" y="12.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">one slot pitch across</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em6-rotating-field');
-  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em6-rotating-field';
   SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-27';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -43688,7 +43447,7 @@ All four are **60 rpm** behind. That is the examiner''s joke: whoever only subtr
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '27')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '27'), ('GATE-2016', 'S2-Q22')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -43755,7 +43514,8 @@ In a ceiling fan that blows the wrong way after repair: the electrician has join
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '27', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('27');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q22', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('27', 'S2-Q22');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'interchanging the terminals of the AC supply', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'interchanging the terminals of the capacitor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -48818,7 +48578,7 @@ Field → **pf**, frequency → speed, load → power. Three questions, three ma
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em9-v-curves');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em9-v-curves';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em9-power-angle';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-22';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -48975,7 +48735,7 @@ All contain the **power rating**. This is the main trap. If only machines of equ
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em9-v-curves');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em9-power-angle');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em9-v-curves';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-23';

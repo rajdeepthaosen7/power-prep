@@ -208,6 +208,7 @@ questions:
       **Answer: (D).**
   - n: "1.20"
     marks: 1
+    also: [{code: AEPHE-2024, q: "62", marks: 1}]
     type: MCQ
     difficulty: 2
     topic: em2-windings-emf

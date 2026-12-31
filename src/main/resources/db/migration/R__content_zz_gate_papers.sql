@@ -6,6 +6,7 @@ DO $ppimport$
 DECLARE qid int; subj int; tid int;
 BEGIN
 INSERT INTO source(code, kind, exam, year, title) VALUES ('AEPHE-2024', 'STATE', 'AEPHE', 2024, 'APSC Assistant Engineer PHE (Electrical) 2024') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('APDCL-2023', 'STATE', 'APDCL', 2023, 'APSC APDCL Assistant Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('APGCL-2023', 'STATE', 'APGCL', 2023, 'APSC APGCL Assistant Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('EIPED-2024', 'STATE', 'EIPED', 2024, 'APSC Electrical Inspector, PED 2024') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('FOREST-2025', 'STATE', 'FOREST', 2025, 'APSC Forest Ranger (Electrical) 2025') ON CONFLICT (code) DO NOTHING;
@@ -2666,157 +2667,6 @@ Kalman''s test: $\;\text{rank}[B\ \ AB] = 2$. If $x_1 = x_2$ always, both column
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'unstable', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate1993-q6.4';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-1993', '6.4')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'sg2-convolution' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1993-q6.4: unknown topic sg2-convolution'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1993-q6.4: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, '$s(t)$ is the step response and $h(t)$ is the impulse response of a system. Its response $y(t)$ for any input $u(t)$ is given by', '$s(t)$ is the step response and $h(t)$ is the impulse response of a system. Its response $y(t)$ for any input $u(t)$
-is given by
-', '**Answer: (A) $\dfrac{d}{dt}\displaystyle\int_0^t s(t - \tau)u(\tau)\,d\tau$.**
-
-### The idea
-Two experiments tell everything about a linear system:
-
-- a short kick: the answer is the **impulse response** $h(t)$,
-- a constant switched on: the answer is the **step response** $s(t)$.
-
-A kick is the slope of a step. So $h$ is the slope of $s$:
-
-```formula
-$$h(t) = \frac{ds(t)}{dt}, \qquad y(t) = \int_0^t h(t - \tau)\,u(\tau)\,d\tau$$
-```
-
-![Any input is a row of thin strips; each strip starts its own copy of the response](fig:sol-gate1993-q6-4)
-
-### This question, step by step
-We are given $s$, but the formula wants $h$. In Laplace language it is easy:
-
-1. $S(s) = \dfrac{H(s)}{s}$, so $H = s \cdot S$.
-2. $Y = H \cdot U = s \cdot (S \cdot U)$.
-3. $S \cdot U$ is the convolution $\int s(t - \tau)u(\tau)d\tau$. The $s$ in front means: **differentiate**.
-
-So convolve first, then take the slope. Option **(A)**.
-
-### Why not the others
-- **(B)** is the convolution with $s$ without the derivative. That is the answer to the **integral** of the input. This is the main trap.
-- **(C)** integrates twice.
-- **(D)** starts from $h$, which is already right, and then differentiates once too often.
-
-**A test:** let the input be a step. Then $y$ must be $s(t)$ itself. (A): $\dfrac{d}{dt}\int_0^t s(t - \tau)d\tau = s(t)$ ✓
-
-```remember
-With $h$: no derivative. With $s$: one derivative. The name is Duhamel''s integral.
-```
-', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1993-q6.4', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), '$s(t)$ is the step response and $h(t)$ is the impulse response of a system. Its response $y(t)$ for any input $u(t)$ is given by'), stem_md = '$s(t)$ is the step response and $h(t)$ is the impulse response of a system. Its response $y(t)$ for any input $u(t)$
-is given by
-', solution_md = '**Answer: (A) $\dfrac{d}{dt}\displaystyle\int_0^t s(t - \tau)u(\tau)\,d\tau$.**
-
-### The idea
-Two experiments tell everything about a linear system:
-
-- a short kick: the answer is the **impulse response** $h(t)$,
-- a constant switched on: the answer is the **step response** $s(t)$.
-
-A kick is the slope of a step. So $h$ is the slope of $s$:
-
-```formula
-$$h(t) = \frac{ds(t)}{dt}, \qquad y(t) = \int_0^t h(t - \tau)\,u(\tau)\,d\tau$$
-```
-
-![Any input is a row of thin strips; each strip starts its own copy of the response](fig:sol-gate1993-q6-4)
-
-### This question, step by step
-We are given $s$, but the formula wants $h$. In Laplace language it is easy:
-
-1. $S(s) = \dfrac{H(s)}{s}$, so $H = s \cdot S$.
-2. $Y = H \cdot U = s \cdot (S \cdot U)$.
-3. $S \cdot U$ is the convolution $\int s(t - \tau)u(\tau)d\tau$. The $s$ in front means: **differentiate**.
-
-So convolve first, then take the slope. Option **(A)**.
-
-### Why not the others
-- **(B)** is the convolution with $s$ without the derivative. That is the answer to the **integral** of the input. This is the main trap.
-- **(C)** integrates twice.
-- **(D)** starts from $h$, which is already right, and then differentiates once too often.
-
-**A test:** let the input be a step. Then $y$ must be $s(t)$ itself. (A): $\dfrac{d}{dt}\int_0^t s(t - \tau)d\tau = s(t)$ ✓
-
-```remember
-With $h$: no derivative. With $s$: one derivative. The name is Duhamel''s integral.
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1993-q6.4', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1993'), '6.4', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{d}{dt}\displaystyle\int_0^t s(t - \tau)u(\tau)\,d\tau$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\displaystyle\int_0^t s(t - \tau)u(\tau)\,d\tau$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\displaystyle\int_0^t\int_0^t s(t - \tau_1)u(\tau_1)\,d\tau_1\,dt$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{d}{dt}\displaystyle\int_0^t h(t - \tau)u(\tau)\,d\tau$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate1993-q6-4', '<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 214">
-<line x1="40.0" y1="160.0" x2="350.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="352.0,160.0 346.0,157.0 346.0,163.0" fill="currentColor"/>
-<line x1="63.1" y1="160.0" x2="63.1" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="63.1,20.0 60.1,26.0 66.1,26.0" fill="currentColor"/>
-<text x="356.0" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">τ</text>
-<text x="70.1" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x(τ)</text>
-<text x="56.1" y="171.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
-<rect x="63.1" y="136.7" width="15.4" height="23.3" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<rect x="78.5" y="123.2" width="15.4" height="36.8" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<rect x="93.8" y="110.2" width="15.4" height="49.8" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<rect x="109.2" y="98.1" width="15.4" height="61.9" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<rect x="124.6" y="87.3" width="15.4" height="72.7" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<rect x="140.0" y="78.1" width="15.4" height="81.9" rx="0" stroke="#e5484d" stroke-width="1.8" fill="#e5484d" fill-opacity="0.45"/>
-<rect x="155.4" y="71.0" width="15.4" height="89.0" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<rect x="170.8" y="66.1" width="15.4" height="93.9" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<rect x="186.2" y="63.6" width="15.4" height="96.4" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<rect x="201.5" y="63.6" width="15.4" height="96.4" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<rect x="216.9" y="66.1" width="15.4" height="93.9" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<rect x="232.3" y="71.0" width="15.4" height="89.0" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<rect x="247.7" y="78.1" width="15.4" height="81.9" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<rect x="263.1" y="87.3" width="15.4" height="72.7" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<rect x="278.5" y="98.1" width="15.4" height="61.9" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<rect x="293.8" y="110.2" width="15.4" height="49.8" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<rect x="309.2" y="123.2" width="15.4" height="36.8" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<polyline points="63.1,136.7 64.7,135.2 66.3,133.8 68.0,132.3 69.6,130.9 71.2,129.5 72.9,128.0 74.5,126.6 76.2,125.2 77.8,123.8 79.4,122.4 81.1,121.0 82.7,119.5 84.3,118.2 86.0,116.8 87.6,115.4 89.2,114.0 90.9,112.6 92.5,111.3 94.1,109.9 95.8,108.6 97.4,107.3 99.0,106.0 100.7,104.7 102.3,103.4 103.9,102.1 105.6,100.8 107.2,99.6 108.8,98.4 110.5,97.1 112.1,95.9 113.8,94.7 115.4,93.6 117.0,92.4 118.7,91.3 120.3,90.1 121.9,89.0 123.6,88.0 125.2,86.9 126.8,85.8 128.5,84.8 130.1,83.8 131.7,82.8 133.4,81.8 135.0,80.9 136.6,80.0 138.3,79.1 139.9,78.2 141.5,77.3 143.2,76.5 144.8,75.7 146.4,74.9 148.1,74.1 149.7,73.4 151.3,72.7 153.0,72.0 154.6,71.3 156.2,70.7 157.9,70.1 159.5,69.5 161.2,68.9 162.8,68.4 164.4,67.9 166.1,67.4 167.7,66.9 169.3,66.5 171.0,66.1 172.6,65.7 174.2,65.4 175.9,65.0 177.5,64.7 179.1,64.5 180.8,64.2 182.4,64.0 184.0,63.8 185.7,63.7 187.3,63.6 188.9,63.5 190.6,63.4 192.2,63.3 193.8,63.3 195.5,63.3 197.1,63.4 198.7,63.5 200.4,63.6 202.0,63.7 203.7,63.8 205.3,64.0 206.9,64.2 208.6,64.5 210.2,64.7 211.8,65.0 213.5,65.4 215.1,65.7 216.7,66.1 218.4,66.5 220.0,66.9 221.6,67.4 223.3,67.9 224.9,68.4 226.5,68.9 228.2,69.5 229.8,70.1 231.4,70.7 233.1,71.3 234.7,72.0 236.3,72.7 238.0,73.4 239.6,74.1 241.2,74.9 242.9,75.7 244.5,76.5 246.2,77.3 247.8,78.2 249.4,79.1 251.1,80.0 252.7,80.9 254.3,81.8 256.0,82.8 257.6,83.8 259.2,84.8 260.9,85.8 262.5,86.9 264.1,88.0 265.8,89.0 267.4,90.1 269.0,91.3 270.7,92.4 272.3,93.6 273.9,94.7 275.6,95.9 277.2,97.1 278.8,98.4 280.5,99.6 282.1,100.8 283.8,102.1 285.4,103.4 287.0,104.7 288.7,106.0 290.3,107.3 291.9,108.6 293.6,109.9 295.2,111.3 296.8,112.6 298.5,114.0 300.1,115.4 301.7,116.8 303.4,118.2 305.0,119.5 306.6,121.0 308.3,122.4 309.9,123.8 311.5,125.2 313.2,126.6 314.8,128.0 316.4,129.5 318.1,130.9 319.7,132.3 321.3,133.8 323.0,135.2 324.6,136.7" fill="none" stroke="#2f6bff" stroke-width="2.0" stroke-linejoin="round"/>
-<line x1="147.7" y1="43.3" x2="147.7" y2="67.1" stroke="#e5484d" stroke-width="1.4"/><polygon points="147.7,74.1 144.5,67.1 150.8,67.1" fill="#e5484d"/>
-<text x="136.2" y="38.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">one strip: width Δ, height x(kΔ)</text>
-<line x1="140.0" y1="157.0" x2="140.0" y2="163.0" stroke="currentColor" stroke-width="1.2"/><text x="140.0" y="173.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">kΔ</text>
-<line x1="352.0" y1="95.0" x2="393.0" y2="95.0" stroke="currentColor" stroke-width="1.6"/><polygon points="402.0,95.0 393.0,99.0 393.0,91.0" fill="currentColor"/>
-<text x="377.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">acts like</text>
-<text x="377.0" y="112.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x(kΔ)Δ·δ(τ − kΔ)</text>
-<line x1="440.0" y1="160.0" x2="710.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="712.0,160.0 706.0,157.0 706.0,163.0" fill="currentColor"/>
-<line x1="455.9" y1="160.0" x2="455.9" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="455.9,20.0 452.9,26.0 458.9,26.0" fill="currentColor"/>
-<text x="716.0" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
-<text x="462.9" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">its response</text>
-<text x="448.9" y="171.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
-<polyline points="477.1,126.6 478.5,127.7 479.9,128.8 481.3,129.9 482.7,130.9 484.1,131.8 485.5,132.8 486.9,133.7 488.3,134.6 489.7,135.4 491.1,136.3 492.5,137.1 493.9,137.8 495.2,138.6 496.6,139.3 498.0,140.0 499.4,140.7 500.8,141.3 502.2,141.9 503.6,142.5 505.0,143.1 506.4,143.7 507.8,144.2 509.2,144.8 510.6,145.3 512.0,145.8 513.4,146.2 514.8,146.7 516.1,147.2 517.5,147.6 518.9,148.0 520.3,148.4 521.7,148.8 523.1,149.2 524.5,149.5 525.9,149.9 527.3,150.2 528.7,150.6 530.1,150.9 531.5,151.2 532.9,151.5 534.2,151.8 535.6,152.0 537.0,152.3 538.4,152.6 539.8,152.8 541.2,153.0 542.6,153.3 544.0,153.5 545.4,153.7 546.8,153.9 548.2,154.1 549.6,154.3 551.0,154.5 552.4,154.7 553.8,154.9 555.1,155.1 556.5,155.2 557.9,155.4 559.3,155.5 560.7,155.7 562.1,155.8 563.5,156.0 564.9,156.1 566.3,156.2 567.7,156.4 569.1,156.5 570.5,156.6 571.9,156.7 573.2,156.8 574.6,156.9 576.0,157.0 577.4,157.1 578.8,157.2 580.2,157.3 581.6,157.4 583.0,157.5 584.4,157.6 585.8,157.7 587.2,157.7 588.6,157.8 590.0,157.9 591.4,158.0 592.8,158.0 594.1,158.1 595.5,158.2 596.9,158.2 598.3,158.3 599.7,158.3 601.1,158.4 602.5,158.5 603.9,158.5 605.3,158.6 606.7,158.6 608.1,158.6 609.5,158.7 610.9,158.7 612.2,158.8 613.6,158.8 615.0,158.9 616.4,158.9 617.8,158.9 619.2,159.0 620.6,159.0 622.0,159.0 623.4,159.1 624.8,159.1 626.2,159.1 627.6,159.2 629.0,159.2 630.4,159.2 631.8,159.2 633.1,159.3 634.5,159.3 635.9,159.3 637.3,159.3 638.7,159.4 640.1,159.4 641.5,159.4 642.9,159.4 644.3,159.4 645.7,159.5 647.1,159.5 648.5,159.5 649.9,159.5 651.2,159.5 652.6,159.5 654.0,159.6 655.4,159.6 656.8,159.6 658.2,159.6 659.6,159.6 661.0,159.6 662.4,159.6 663.8,159.7 665.2,159.7 666.6,159.7 668.0,159.7 669.4,159.7 670.8,159.7 672.1,159.7 673.5,159.7 674.9,159.7 676.3,159.7 677.7,159.8 679.1,159.8 680.5,159.8 681.9,159.8 683.3,159.8 684.7,159.8 686.1,159.8 687.5,159.8 688.9,159.8 690.2,159.8 691.6,159.8 693.0,159.8 694.4,159.8 695.8,159.8 697.2,159.8 698.6,159.9 700.0,159.9" fill="none" stroke="#8a8f98" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4 3"/>
-<line x1="477.1" y1="160.0" x2="477.1" y2="126.6" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
-<polyline points="540.8,95.4 541.8,97.0 542.8,98.5 543.8,100.0 544.8,101.4 545.8,102.8 546.8,104.2 547.8,105.5 548.8,106.9 549.8,108.1 550.8,109.4 551.8,110.6 552.8,111.8 553.8,113.0 554.7,114.1 555.7,115.2 556.7,116.3 557.7,117.3 558.7,118.4 559.7,119.4 560.7,120.3 561.7,121.3 562.7,122.2 563.7,123.1 564.7,124.0 565.7,124.9 566.7,125.7 567.7,126.6 568.7,127.4 569.7,128.1 570.7,128.9 571.7,129.7 572.7,130.4 573.6,131.1 574.6,131.8 575.6,132.5 576.6,133.1 577.6,133.8 578.6,134.4 579.6,135.0 580.6,135.6 581.6,136.2 582.6,136.8 583.6,137.4 584.6,137.9 585.6,138.4 586.6,139.0 587.6,139.5 588.6,140.0 589.6,140.4 590.6,140.9 591.6,141.4 592.6,141.8 593.5,142.3 594.5,142.7 595.5,143.1 596.5,143.5 597.5,143.9 598.5,144.3 599.5,144.7 600.5,145.0 601.5,145.4 602.5,145.7 603.5,146.1 604.5,146.4 605.5,146.8 606.5,147.1 607.5,147.4 608.5,147.7 609.5,148.0 610.5,148.3 611.5,148.6 612.4,148.8 613.4,149.1 614.4,149.4 615.4,149.6 616.4,149.9 617.4,150.1 618.4,150.4 619.4,150.6 620.4,150.8 621.4,151.0 622.4,151.2 623.4,151.5 624.4,151.7 625.4,151.9 626.4,152.1 627.4,152.3 628.4,152.4 629.4,152.6 630.4,152.8 631.4,153.0 632.3,153.1 633.3,153.3 634.3,153.5 635.3,153.6 636.3,153.8 637.3,153.9 638.3,154.1 639.3,154.2 640.3,154.4 641.3,154.5 642.3,154.6 643.3,154.8 644.3,154.9 645.3,155.0 646.3,155.1 647.3,155.2 648.3,155.4 649.3,155.5 650.3,155.6 651.2,155.7 652.2,155.8 653.2,155.9 654.2,156.0 655.2,156.1 656.2,156.2 657.2,156.3 658.2,156.4 659.2,156.4 660.2,156.5 661.2,156.6 662.2,156.7 663.2,156.8 664.2,156.9 665.2,156.9 666.2,157.0 667.2,157.1 668.2,157.1 669.2,157.2 670.2,157.3 671.1,157.3 672.1,157.4 673.1,157.5 674.1,157.5 675.1,157.6 676.1,157.7 677.1,157.7 678.1,157.8 679.1,157.8 680.1,157.9 681.1,157.9 682.1,158.0 683.1,158.0 684.1,158.1 685.1,158.1 686.1,158.2 687.1,158.2 688.1,158.2 689.1,158.3 690.1,158.3 691.0,158.4 692.0,158.4 693.0,158.4 694.0,158.5 695.0,158.5 696.0,158.6 697.0,158.6 698.0,158.6 699.0,158.7 700.0,158.7" fill="none" stroke="#8a8f98" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4 3"/>
-<line x1="540.8" y1="160.0" x2="540.8" y2="95.4" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
-<polyline points="572.7,100.4 573.4,101.5 574.2,102.6 575.0,103.7 575.8,104.8 576.6,105.9 577.4,106.9 578.2,108.0 579.0,109.0 579.8,110.0 580.6,110.9 581.4,111.9 582.2,112.8 583.0,113.7 583.8,114.6 584.6,115.5 585.4,116.3 586.2,117.2 587.0,118.0 587.8,118.8 588.6,119.6 589.4,120.4 590.2,121.2 591.0,121.9 591.8,122.6 592.6,123.4 593.3,124.1 594.1,124.8 594.9,125.5 595.7,126.1 596.5,126.8 597.3,127.4 598.1,128.0 598.9,128.7 599.7,129.3 600.5,129.9 601.3,130.4 602.1,131.0 602.9,131.6 603.7,132.1 604.5,132.7 605.3,133.2 606.1,133.7 606.9,134.2 607.7,134.7 608.5,135.2 609.3,135.7 610.1,136.1 610.9,136.6 611.7,137.1 612.4,137.5 613.2,137.9 614.0,138.4 614.8,138.8 615.6,139.2 616.4,139.6 617.2,140.0 618.0,140.4 618.8,140.8 619.6,141.1 620.4,141.5 621.2,141.8 622.0,142.2 622.8,142.5 623.6,142.9 624.4,143.2 625.2,143.5 626.0,143.9 626.8,144.2 627.6,144.5 628.4,144.8 629.2,145.1 630.0,145.4 630.8,145.6 631.6,145.9 632.3,146.2 633.1,146.5 633.9,146.7 634.7,147.0 635.5,147.2 636.3,147.5 637.1,147.7 637.9,147.9 638.7,148.2 639.5,148.4 640.3,148.6 641.1,148.9 641.9,149.1 642.7,149.3 643.5,149.5 644.3,149.7 645.1,149.9 645.9,150.1 646.7,150.3 647.5,150.5 648.3,150.6 649.1,150.8 649.9,151.0 650.7,151.2 651.4,151.3 652.2,151.5 653.0,151.7 653.8,151.8 654.6,152.0 655.4,152.2 656.2,152.3 657.0,152.5 657.8,152.6 658.6,152.7 659.4,152.9 660.2,153.0 661.0,153.2 661.8,153.3 662.6,153.4 663.4,153.5 664.2,153.7 665.0,153.8 665.8,153.9 666.6,154.0 667.4,154.1 668.2,154.3 669.0,154.4 669.8,154.5 670.6,154.6 671.3,154.7 672.1,154.8 672.9,154.9 673.7,155.0 674.5,155.1 675.3,155.2 676.1,155.3 676.9,155.4 677.7,155.5 678.5,155.5 679.3,155.6 680.1,155.7 680.9,155.8 681.7,155.9 682.5,156.0 683.3,156.0 684.1,156.1 684.9,156.2 685.7,156.3 686.5,156.3 687.3,156.4 688.1,156.5 688.9,156.5 689.7,156.6 690.4,156.7 691.2,156.7 692.0,156.8 692.8,156.9 693.6,156.9 694.4,157.0 695.2,157.0 696.0,157.1 696.8,157.2 697.6,157.2 698.4,157.3 699.2,157.3 700.0,157.4" fill="none" stroke="#8a8f98" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4 3"/>
-<line x1="572.7" y1="160.0" x2="572.7" y2="100.4" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
-<polyline points="509.0,105.1 510.2,106.7 511.4,108.2 512.6,109.7 513.8,111.2 514.9,112.6 516.1,114.0 517.3,115.3 518.5,116.6 519.7,117.8 520.9,119.0 522.1,120.2 523.3,121.4 524.5,122.5 525.7,123.6 526.9,124.6 528.1,125.6 529.3,126.6 530.5,127.6 531.7,128.5 532.9,129.4 534.1,130.3 535.2,131.2 536.4,132.0 537.6,132.8 538.8,133.6 540.0,134.4 541.2,135.1 542.4,135.8 543.6,136.5 544.8,137.2 546.0,137.8 547.2,138.5 548.4,139.1 549.6,139.7 550.8,140.3 552.0,140.9 553.2,141.4 554.3,141.9 555.5,142.5 556.7,143.0 557.9,143.5 559.1,143.9 560.3,144.4 561.5,144.9 562.7,145.3 563.9,145.7 565.1,146.1 566.3,146.5 567.5,146.9 568.7,147.3 569.9,147.7 571.1,148.0 572.3,148.4 573.4,148.7 574.6,149.0 575.8,149.3 577.0,149.6 578.2,149.9 579.4,150.2 580.6,150.5 581.8,150.8 583.0,151.1 584.2,151.3 585.4,151.6 586.6,151.8 587.8,152.0 589.0,152.3 590.2,152.5 591.4,152.7 592.6,152.9 593.7,153.1 594.9,153.3 596.1,153.5 597.3,153.7 598.5,153.9 599.7,154.1 600.9,154.2 602.1,154.4 603.3,154.6 604.5,154.7 605.7,154.9 606.9,155.0 608.1,155.2 609.3,155.3 610.5,155.4 611.7,155.6 612.8,155.7 614.0,155.8 615.2,155.9 616.4,156.1 617.6,156.2 618.8,156.3 620.0,156.4 621.2,156.5 622.4,156.6 623.6,156.7 624.8,156.8 626.0,156.9 627.2,157.0 628.4,157.1 629.6,157.1 630.8,157.2 631.9,157.3 633.1,157.4 634.3,157.5 635.5,157.5 636.7,157.6 637.9,157.7 639.1,157.7 640.3,157.8 641.5,157.9 642.7,157.9 643.9,158.0 645.1,158.0 646.3,158.1 647.5,158.2 648.7,158.2 649.9,158.3 651.1,158.3 652.2,158.4 653.4,158.4 654.6,158.5 655.8,158.5 657.0,158.5 658.2,158.6 659.4,158.6 660.6,158.7 661.8,158.7 663.0,158.7 664.2,158.8 665.4,158.8 666.6,158.8 667.8,158.9 669.0,158.9 670.2,158.9 671.3,159.0 672.5,159.0 673.7,159.0 674.9,159.1 676.1,159.1 677.3,159.1 678.5,159.1 679.7,159.2 680.9,159.2 682.1,159.2 683.3,159.2 684.5,159.3 685.7,159.3 686.9,159.3 688.1,159.3 689.3,159.3 690.4,159.4 691.6,159.4 692.8,159.4 694.0,159.4 695.2,159.4 696.4,159.4 697.6,159.5 698.8,159.5 700.0,159.5" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
-<line x1="509.0" y1="160.0" x2="509.0" y2="105.1" stroke="#e5484d" stroke-width="2.4"/>
-<line x1="509.0" y1="157.0" x2="509.0" y2="163.0" stroke="currentColor" stroke-width="1.2"/><text x="509.0" y="173.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">kΔ</text>
-<text x="522.2" y="78.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">x(kΔ)Δ · h(t − kΔ)</text>
-<text x="522.2" y="58.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">copy of h, started at kΔ</text>
-<text x="370.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">every strip starts its own copy (grey); the output is the sum of all copies. Let Δ → 0: the sum becomes an integral</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate1993-q6.5';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -3130,7 +2980,7 @@ Both products are of this kind and add up. Option **(C)**.
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-1993', '6.11')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-1993', '6.11'), ('APDCL-2023', '6')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'me5-cro' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1993-q6.11: unknown topic me5-cro'; END IF;
@@ -3191,6 +3041,7 @@ $$\text{cycles} = \frac{\text{divisions}\times\text{time per division}}{T},\qqua
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1993-q6.11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1993'), '6.11', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '6', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.5 cycles', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2.5 cycles', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -4258,10 +4109,10 @@ Same direction → attract. Opposite → repel. $F\propto I^2$. One winding: squ
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-1994', '1.6')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-1994', '1.6'), ('UTO-2025', '26')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em6-equivalent-torque' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q1.6: unknown topic em6-equivalent-torque'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em6-rotating-field' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q1.6: unknown topic em6-rotating-field'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q1.6: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -4270,45 +4121,85 @@ Same direction → attract. Opposite → repel. $F\propto I^2$. One winding: squ
 ', '**Answer: (C) slot harmonics.**
 
 ### The idea
-Teeth and slots make the field bumpy. If rotor bars lie parallel to the slots, all of a bar feels the bump at once. Lay it slanting and the bumps even out along it.
+Pull a comb across another comb. When the teeth stand just opposite each other, they catch, and it goes in jerks. Now hold one comb a little **slanted**: some teeth catch, while others are just free. It glides smoothly.
+
+The stator and the rotor of a motor are such combs. The teeth and slots make the field stronger and weaker along the gap. These ripples are the **slot harmonics**. They cause noise, jerking (*cogging*) and small false torques.
+
+![A slanted bar lies under a tooth at one end and under a slot at the other](fig:sol-uto-2025-26)
+
+**Skewing** = the rotor bars are set slanted, by about one slot pitch. So each bar feels tooth and slot at the same time, and the ripple cancels along its length.
 
 ### This question
-Option **(C)**.
+Skewing works against the **slot harmonics**. Option **(C)**.
 
 ### Why not the others
-- **(B) space harmonics** as a whole: fought by shortened and spread windings. The great trap.
-- **(A)** from the supply. **(D)** no.
+- **(B) space harmonics** is the main trap. Slot harmonics are one kind of space harmonics, so (B) is not nonsense. But the others (5th, 7th) are fought with **short pitching and distribution** of the winding. For skewing the exact name is slot harmonics.
+- **(A) time harmonics** come from the supply, for example from an inverter. A slanted bar cannot help there.
+- **(D) reverse rotating fields** come from unbalance, or in single-phase motors.
 
 ```remember
-**Skew by about one slot:** less humming, no sticking.
+**Skew → slot.** Short pitch, distribution → 5th and 7th. Filter → time harmonics.
 ```
+
+**Asked before (APSC):** UTO 2025 Q26.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q1.6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Skew is used in induction motors in order to reduce torque due to'), stem_md = 'Skew is used in induction motors in order to reduce torque due to
 ', solution_md = '**Answer: (C) slot harmonics.**
 
 ### The idea
-Teeth and slots make the field bumpy. If rotor bars lie parallel to the slots, all of a bar feels the bump at once. Lay it slanting and the bumps even out along it.
+Pull a comb across another comb. When the teeth stand just opposite each other, they catch, and it goes in jerks. Now hold one comb a little **slanted**: some teeth catch, while others are just free. It glides smoothly.
+
+The stator and the rotor of a motor are such combs. The teeth and slots make the field stronger and weaker along the gap. These ripples are the **slot harmonics**. They cause noise, jerking (*cogging*) and small false torques.
+
+![A slanted bar lies under a tooth at one end and under a slot at the other](fig:sol-uto-2025-26)
+
+**Skewing** = the rotor bars are set slanted, by about one slot pitch. So each bar feels tooth and slot at the same time, and the ripple cancels along its length.
 
 ### This question
-Option **(C)**.
+Skewing works against the **slot harmonics**. Option **(C)**.
 
 ### Why not the others
-- **(B) space harmonics** as a whole: fought by shortened and spread windings. The great trap.
-- **(A)** from the supply. **(D)** no.
+- **(B) space harmonics** is the main trap. Slot harmonics are one kind of space harmonics, so (B) is not nonsense. But the others (5th, 7th) are fought with **short pitching and distribution** of the winding. For skewing the exact name is slot harmonics.
+- **(A) time harmonics** come from the supply, for example from an inverter. A slanted bar cannot help there.
+- **(D) reverse rotating fields** come from unbalance, or in single-phase motors.
 
 ```remember
-**Skew by about one slot:** less humming, no sticking.
+**Skew → slot.** Short pitch, distribution → 5th and 7th. Filter → time harmonics.
 ```
+
+**Asked before (APSC):** UTO 2025 Q26.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q1.6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '1.6', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '26', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'time harmonics', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'space harmonics', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'slot harmonics', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'reverse rotating fields', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-uto-2025-26', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 160">
+<rect x="40" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
+<rect x="66" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
+<rect x="92" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
+<rect x="118" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
+<rect x="144" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
+<rect x="170" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
+<line x1="72.0" y1="25.0" x2="72.0" y2="125.0" stroke="#e5484d" stroke-width="5"/>
+<text x="110.0" y="145.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">bar straight: locks</text>
+<rect x="240" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
+<rect x="266" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
+<rect x="292" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
+<rect x="318" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
+<rect x="344" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
+<rect x="370" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
+<line x1="292.0" y1="25.0" x2="318.0" y2="125.0" stroke="#1f9d55" stroke-width="5"/>
+<text x="310.0" y="145.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">bar slanted: smooth</text>
+<text x="110.0" y="12.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">stator teeth and slots</text>
+<text x="310.0" y="12.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">one slot pitch across</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate1994-q1.7';
   IF qid IS NULL THEN
@@ -5916,113 +5807,6 @@ Triac: **both** directions, **both** gate polarities, one gate.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'either positive or negative', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the same as the supply, only', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
-  tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate1994-q4.18';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-1994', '4.18')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'pe6-cycloconverter' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q4.18: unknown topic pe6-cycloconverter'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q4.18: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'Thyristor circuits that directly convert polyphase ac voltages from one frequency to another frequency are called (the paper gave no options; these four are...', 'Thyristor circuits that directly convert polyphase ac voltages from one frequency to another frequency are called
-______ (the paper gave no options; these four are ours)
-', '**Answer: (C) cycloconverters.**
-
-### The idea
-Sort the converters by a simple question: **what goes in, what comes out?**
-
-| Converter | In | Out |
-|---|---|---|
-| Rectifier | ac | dc |
-| Inverter | dc | ac |
-| Chopper | dc | dc |
-| Ac voltage controller | ac | ac, **same** frequency |
-| **Cycloconverter** | ac | ac, **other** frequency |
-
-![A slow wave built out of pieces of the fast 50 Hz wave](fig:sol-gate1994-q4-18)
-
-### How does a cycloconverter make a slow wave?
-It takes pieces of the fast 50 Hz supply and puts them together so that their tops follow a slow wave, for example 10 Hz. It does this **directly**. There is no dc in between.
-
-```formula
-Output frequency: from 0 up to about $\frac13$ of the supply frequency.
-```
-
-The question says "directly convert ac from one frequency to another": cycloconverter. Option **(C)**.
-
-### Why not the others
-- **(A) inverters** can also give another frequency, but they start from **dc**. A modern drive goes ac → dc → ac: not direct. This is the main trap.
-- **(B) choppers** work only with dc.
-- **(D)** changes the voltage, not the frequency. Example: a fan regulator.
-
-The original paper gave no options. These four are ours.
-
-```remember
-Cycloconverters drive very big, slow machines: cement mills, ship propellers. They need many thyristors (36 for three phases with bridges).
-```
-', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q4.18', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Thyristor circuits that directly convert polyphase ac voltages from one frequency to another frequency are called (the paper gave no options; these four are...'), stem_md = 'Thyristor circuits that directly convert polyphase ac voltages from one frequency to another frequency are called
-______ (the paper gave no options; these four are ours)
-', solution_md = '**Answer: (C) cycloconverters.**
-
-### The idea
-Sort the converters by a simple question: **what goes in, what comes out?**
-
-| Converter | In | Out |
-|---|---|---|
-| Rectifier | ac | dc |
-| Inverter | dc | ac |
-| Chopper | dc | dc |
-| Ac voltage controller | ac | ac, **same** frequency |
-| **Cycloconverter** | ac | ac, **other** frequency |
-
-![A slow wave built out of pieces of the fast 50 Hz wave](fig:sol-gate1994-q4-18)
-
-### How does a cycloconverter make a slow wave?
-It takes pieces of the fast 50 Hz supply and puts them together so that their tops follow a slow wave, for example 10 Hz. It does this **directly**. There is no dc in between.
-
-```formula
-Output frequency: from 0 up to about $\frac13$ of the supply frequency.
-```
-
-The question says "directly convert ac from one frequency to another": cycloconverter. Option **(C)**.
-
-### Why not the others
-- **(A) inverters** can also give another frequency, but they start from **dc**. A modern drive goes ac → dc → ac: not direct. This is the main trap.
-- **(B) choppers** work only with dc.
-- **(D)** changes the voltage, not the frequency. Example: a fan regulator.
-
-The original paper gave no options. These four are ours.
-
-```remember
-Cycloconverters drive very big, slow machines: cement mills, ship propellers. They need many thyristors (36 for three phases with bridges).
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q4.18', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '4.18', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'inverters', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'choppers', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'cycloconverters', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'ac voltage controllers', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate1994-q4-18', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 175">
-<line x1="30.0" y1="87.5" x2="400.0" y2="87.5" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="402.0,87.5 396.0,84.5 396.0,90.5" fill="currentColor"/>
-<line x1="30.0" y1="160.0" x2="30.0" y2="7.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="30.0,5.0 27.0,11.0 33.0,11.0" fill="currentColor"/>
-<polyline points="30.0,87.5 31.0,84.3 32.0,81.0 33.0,77.7 34.0,74.3 35.0,71.0 36.0,67.9 37.0,65.1 38.0,62.5 39.0,60.4 40.0,58.8 41.0,57.6 42.0,57.1 43.0,57.1 44.0,57.8 45.0,59.2 46.0,61.2 47.0,63.8 48.0,67.1 49.0,70.9 50.0,75.2 51.0,79.9 52.0,84.9 53.0,84.8 54.0,79.4 55.0,74.0 56.0,68.7 57.0,63.6 58.0,58.8 59.0,54.5 60.0,50.6 61.0,47.5 62.0,45.0 63.0,43.4 64.0,42.5 65.0,42.6 66.0,43.6 67.0,45.5 68.0,48.3 69.0,51.9 70.0,56.4 71.0,61.6 72.0,67.4 73.0,73.7 74.0,80.5 75.0,87.5 76.0,80.3 77.0,73.2 78.0,66.1 79.0,59.4 80.0,53.1 81.0,47.4 82.0,42.4 83.0,38.3 84.0,35.0 85.0,32.7 86.0,31.5 87.0,31.4 88.0,32.4 89.0,34.5 90.0,37.7 91.0,41.9 92.0,47.0 93.0,53.1 94.0,59.8 95.0,67.3 96.0,75.1 97.0,83.3 98.0,83.3 99.0,75.0 100.0,66.8 101.0,59.0 102.0,51.6 103.0,45.0 104.0,39.1 105.0,34.1 106.0,30.2 107.0,27.3 108.0,25.7 109.0,25.2 110.0,26.0 111.0,28.0 112.0,31.2 113.0,35.5 114.0,40.8 115.0,47.1 116.0,54.1 117.0,61.9 118.0,70.1 119.0,78.7 120.0,87.5 121.0,78.7 122.0,70.1 123.0,61.9 124.0,54.1 125.0,47.1 126.0,40.8 127.0,35.5 128.0,31.2 129.0,28.0 130.0,26.0 131.0,25.2 132.0,25.7 133.0,27.3 134.0,30.2 135.0,34.1 136.0,39.1 137.0,45.0 138.0,51.6 139.0,59.0 140.0,66.8 141.0,75.0 142.0,83.3 143.0,83.3 144.0,75.1 145.0,67.3 146.0,59.8 147.0,53.1 148.0,47.0 149.0,41.9 150.0,37.7 151.0,34.5 152.0,32.4 153.0,31.4 154.0,31.5 155.0,32.7 156.0,35.0 157.0,38.3 158.0,42.4 159.0,47.4 160.0,53.1 161.0,59.4 162.0,66.1 163.0,73.2 164.0,80.3 165.0,87.5 166.0,80.5 167.0,73.7 168.0,67.4 169.0,61.6 170.0,56.4 171.0,51.9 172.0,48.3 173.0,45.5 174.0,43.6 175.0,42.6 176.0,42.5 177.0,43.4 178.0,45.0 179.0,47.5 180.0,50.6 181.0,54.5 182.0,58.8 183.0,63.6 184.0,68.7 185.0,74.0 186.0,79.4 187.0,84.8 188.0,84.9 189.0,79.9 190.0,75.2 191.0,70.9 192.0,67.1 193.0,63.8 194.0,61.2 195.0,59.2 196.0,57.8 197.0,57.1 198.0,57.1 199.0,57.6 200.0,58.8 201.0,60.4 202.0,62.5 203.0,65.1 204.0,67.9 205.0,71.0 206.0,74.3 207.0,77.7 208.0,81.0 209.0,84.3 210.0,87.5 211.0,90.7 212.0,94.0 213.0,97.3 214.0,100.7 215.0,104.0 216.0,107.1 217.0,109.9 218.0,112.5 219.0,114.6 220.0,116.2 221.0,117.4 222.0,117.9 223.0,117.9 224.0,117.2 225.0,115.8 226.0,113.8 227.0,111.2 228.0,107.9 229.0,104.1 230.0,99.8 231.0,95.1 232.0,90.1 233.0,90.2 234.0,95.6 235.0,101.0 236.0,106.3 237.0,111.4 238.0,116.2 239.0,120.5 240.0,124.4 241.0,127.5 242.0,130.0 243.0,131.6 244.0,132.5 245.0,132.4 246.0,131.4 247.0,129.5 248.0,126.7 249.0,123.1 250.0,118.6 251.0,113.4 252.0,107.6 253.0,101.3 254.0,94.5 255.0,87.5 256.0,94.7 257.0,101.8 258.0,108.9 259.0,115.6 260.0,121.9 261.0,127.6 262.0,132.6 263.0,136.7 264.0,140.0 265.0,142.3 266.0,143.5 267.0,143.6 268.0,142.6 269.0,140.5 270.0,137.3 271.0,133.1 272.0,128.0 273.0,121.9 274.0,115.2 275.0,107.7 276.0,99.9 277.0,91.7 278.0,91.7 279.0,100.0 280.0,108.2 281.0,116.0 282.0,123.4 283.0,130.0 284.0,135.9 285.0,140.9 286.0,144.8 287.0,147.7 288.0,149.3 289.0,149.8 290.0,149.0 291.0,147.0 292.0,143.8 293.0,139.5 294.0,134.2 295.0,127.9 296.0,120.9 297.0,113.1 298.0,104.9 299.0,96.3 300.0,87.5 301.0,96.3 302.0,104.9 303.0,113.1 304.0,120.9 305.0,127.9 306.0,134.2 307.0,139.5 308.0,143.8 309.0,147.0 310.0,149.0 311.0,149.8 312.0,149.3 313.0,147.7 314.0,144.8 315.0,140.9 316.0,135.9 317.0,130.0 318.0,123.4 319.0,116.0 320.0,108.2 321.0,100.0 322.0,91.7 323.0,91.7 324.0,99.9 325.0,107.7 326.0,115.2 327.0,121.9 328.0,128.0 329.0,133.1 330.0,137.3 331.0,140.5 332.0,142.6 333.0,143.6 334.0,143.5 335.0,142.3 336.0,140.0 337.0,136.7 338.0,132.6 339.0,127.6 340.0,121.9 341.0,115.6 342.0,108.9 343.0,101.8 344.0,94.7 345.0,87.5 346.0,94.5 347.0,101.3 348.0,107.6 349.0,113.4 350.0,118.6 351.0,123.1 352.0,126.7 353.0,129.5 354.0,131.4 355.0,132.4 356.0,132.5 357.0,131.6 358.0,130.0 359.0,127.5 360.0,124.4 361.0,120.5 362.0,116.2 363.0,111.4 364.0,106.3 365.0,101.0 366.0,95.6 367.0,90.2 368.0,90.1 369.0,95.1 370.0,99.8 371.0,104.1 372.0,107.9 373.0,111.2 374.0,113.8 375.0,115.8 376.0,117.2 377.0,117.9 378.0,117.9 379.0,117.4 380.0,116.2 381.0,114.6 382.0,112.5 383.0,109.9 384.0,107.1 385.0,104.0 386.0,100.7 387.0,97.3 388.0,94.0 389.0,90.7 390.0,87.5" fill="none" stroke="#2f6bff" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="30.0,87.5 32.2,85.1 34.5,82.7 36.8,80.2 39.0,77.8 41.2,75.4 43.5,73.1 45.8,70.7 48.0,68.4 50.2,66.1 52.5,63.9 54.8,61.6 57.0,59.5 59.2,57.3 61.5,55.2 63.8,53.2 66.0,51.2 68.2,49.3 70.5,47.4 72.8,45.6 75.0,43.8 77.2,42.1 79.5,40.5 81.8,39.0 84.0,37.5 86.2,36.1 88.5,34.8 90.8,33.6 93.0,32.5 95.2,31.4 97.5,30.4 99.8,29.5 102.0,28.7 104.2,28.0 106.5,27.4 108.8,26.9 111.0,26.5 113.2,26.1 115.5,25.9 117.8,25.8 120.0,25.7 122.2,25.8 124.5,25.9 126.8,26.1 129.0,26.5 131.2,26.9 133.5,27.4 135.8,28.0 138.0,28.7 140.2,29.5 142.5,30.4 144.8,31.4 147.0,32.5 149.2,33.6 151.5,34.8 153.8,36.1 156.0,37.5 158.2,39.0 160.5,40.5 162.8,42.1 165.0,43.8 167.2,45.6 169.5,47.4 171.8,49.3 174.0,51.2 176.2,53.2 178.5,55.2 180.8,57.3 183.0,59.5 185.2,61.6 187.5,63.9 189.8,66.1 192.0,68.4 194.2,70.7 196.5,73.1 198.8,75.4 201.0,77.8 203.2,80.2 205.5,82.7 207.8,85.1 210.0,87.5 212.2,89.9 214.5,92.3 216.8,94.8 219.0,97.2 221.2,99.6 223.5,101.9 225.7,104.3 228.0,106.6 230.2,108.9 232.5,111.1 234.8,113.4 237.0,115.5 239.3,117.7 241.5,119.8 243.8,121.8 246.0,123.8 248.2,125.7 250.5,127.6 252.8,129.4 255.0,131.2 257.2,132.9 259.5,134.5 261.8,136.0 264.0,137.5 266.2,138.9 268.5,140.2 270.8,141.4 273.0,142.5 275.2,143.6 277.5,144.6 279.8,145.5 282.0,146.3 284.2,147.0 286.5,147.6 288.8,148.1 291.0,148.5 293.2,148.9 295.5,149.1 297.8,149.2 300.0,149.3 302.2,149.2 304.5,149.1 306.8,148.9 309.0,148.5 311.2,148.1 313.5,147.6 315.8,147.0 318.0,146.3 320.2,145.5 322.5,144.6 324.8,143.6 327.0,142.5 329.2,141.4 331.5,140.2 333.8,138.9 336.0,137.5 338.2,136.0 340.5,134.5 342.8,132.9 345.0,131.2 347.2,129.4 349.5,127.6 351.8,125.7 354.0,123.8 356.2,121.8 358.5,119.8 360.8,117.7 363.0,115.5 365.2,113.4 367.5,111.1 369.8,108.9 372.0,106.6 374.2,104.3 376.5,101.9 378.8,99.6 381.0,97.2 383.2,94.8 385.5,92.3 387.8,89.9 390.0,87.5" fill="none" stroke="#e5484d" stroke-width="2.8" stroke-linejoin="round"/>
-<text x="150.0" y="20.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">slow wave wanted</text>
-<text x="300.0" y="52.8" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">pieces of the fast 50 Hz wave</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate1994-q1.15';
   IF qid IS NULL THEN
@@ -9653,8 +9437,8 @@ Two clocks for one full cycle: 0.5 MHz. Option **(B)**.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-1995', '2.22')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'pe3-three-phase' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1995-q2.22: unknown topic pe3-three-phase'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'pe2-three-phase' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1995-q2.22: unknown topic pe2-three-phase'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1995-q2.22: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -10042,8 +9826,8 @@ Option **(A)**.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-1995', '1.10')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'synchronous-machines-salient-pole-two-reaction-296' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1995-q1.10: unknown topic synchronous-machines-salient-pole-two-reaction-296'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em8-regulation' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1995-q1.10: unknown topic em8-regulation'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1995-q1.10: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -10725,140 +10509,6 @@ We do not know X, but we know the rest: the cell and the 1 Ω. They leave $6-i$ 
 <path d="M 125 95 A 28 28 0 0 1 175 95" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="171.0" y1="89.0" x2="176.0" y2="96.0" stroke="currentColor" stroke-width="1.3"/><polygon points="176.0,96.0 170.8,93.0 174.8,90.1" fill="currentColor"/>
 <text x="150.0" y="74.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">i</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate1996-q1.7';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-1996', '1.7'), ('AEPHE-2024', '93')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec6-power' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1996-q1.7: unknown topic ec6-power'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1996-q1.7: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'A water boiler at home is switched on to the a.c. mains supplying power at 230 V/50 Hz. The frequency of instantaneous power consumed by the boiler is', 'A water boiler at home is switched on to the a.c. mains supplying power at 230 V/50 Hz. The frequency of
-instantaneous power consumed by the boiler is
-', '**Answer: (C) 100 Hz.**
-
-### The idea
-A heater does not ask in which direction the current flows. In the positive half wave it gets hot, in the negative half wave it gets hot, too. So in one cycle of the mains it is heated **twice**.
-
-50 cycles → 100 bursts of heat in a second.
-
-![In a resistor the power swings with double the frequency and is never negative](fig:sol-gate1996-q1-7)
-
-```formula
-$$p = \frac{V_m^2}{R}\sin^2\omega t = \frac{V_m^2}{2R}\,(1 - \cos2\omega t)$$
-```
-
-There it stands: $2\omega$.
-
-### This question
-Frequency of the instantaneous power: 2 × 50 = **100 Hz**. Option **(C)**.
-
-### Why not the others
-- **(B) 50 Hz** is the main trap: the frequency of voltage and current.
-- **(A) 0 Hz**: the **average** power is constant, yes. But the question is about the instantaneous one.
-- **(D) 150 Hz** is the third harmonic. It has nothing to do with it.
-
-### Where can one see or hear it?
-- a tube light or a cheap LED lamp flickers 100 times a second (in a video made with a phone you see stripes)
-- a transformer hums with 100 Hz
-
-And in a balanced **three-phase** motor? There the three swings even out, and the total power is quite constant. That is why such motors run so smoothly.
-
-```remember
-Power = **double frequency**, always, also with L and C. Three-phase balanced: constant.
-```
-
-**Asked before (APSC):** AE PHE 2024 Q93.
-', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q1.7', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A water boiler at home is switched on to the a.c. mains supplying power at 230 V/50 Hz. The frequency of instantaneous power consumed by the boiler is'), stem_md = 'A water boiler at home is switched on to the a.c. mains supplying power at 230 V/50 Hz. The frequency of
-instantaneous power consumed by the boiler is
-', solution_md = '**Answer: (C) 100 Hz.**
-
-### The idea
-A heater does not ask in which direction the current flows. In the positive half wave it gets hot, in the negative half wave it gets hot, too. So in one cycle of the mains it is heated **twice**.
-
-50 cycles → 100 bursts of heat in a second.
-
-![In a resistor the power swings with double the frequency and is never negative](fig:sol-gate1996-q1-7)
-
-```formula
-$$p = \frac{V_m^2}{R}\sin^2\omega t = \frac{V_m^2}{2R}\,(1 - \cos2\omega t)$$
-```
-
-There it stands: $2\omega$.
-
-### This question
-Frequency of the instantaneous power: 2 × 50 = **100 Hz**. Option **(C)**.
-
-### Why not the others
-- **(B) 50 Hz** is the main trap: the frequency of voltage and current.
-- **(A) 0 Hz**: the **average** power is constant, yes. But the question is about the instantaneous one.
-- **(D) 150 Hz** is the third harmonic. It has nothing to do with it.
-
-### Where can one see or hear it?
-- a tube light or a cheap LED lamp flickers 100 times a second (in a video made with a phone you see stripes)
-- a transformer hums with 100 Hz
-
-And in a balanced **three-phase** motor? There the three swings even out, and the total power is quite constant. That is why such motors run so smoothly.
-
-```remember
-Power = **double frequency**, always, also with L and C. Three-phase balanced: constant.
-```
-
-**Asked before (APSC):** AE PHE 2024 Q93.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q1.7', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.7', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '93', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '50 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '100 Hz', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '150 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate1996-q1-7', '<svg xmlns="http://www.w3.org/2000/svg" width="710" viewBox="0 0 710 252">
-<text x="120.0" y="16.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">pure R (φ = 0)</text>
-<line x1="25.0" y1="111.0" x2="225.0" y2="111.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="227.0,111.0 221.0,108.0 221.0,114.0" fill="currentColor"/>
-<line x1="25.0" y1="186.0" x2="25.0" y2="28.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="25.0,26.0 22.0,32.0 28.0,32.0" fill="currentColor"/>
-<text x="225.0" y="141.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">ωt</text>
-<polyline points="25.0,42.8 26.6,42.9 28.2,43.2 29.8,43.7 31.3,44.3 32.9,45.1 34.5,46.2 36.1,47.3 37.7,48.7 39.2,50.2 40.8,52.0 42.4,53.8 44.0,55.8 45.6,58.0 47.2,60.3 48.8,62.8 50.3,65.4 51.9,68.1 53.5,70.9 55.1,73.9 56.7,76.9 58.2,80.0 59.8,83.3 61.4,86.6 63.0,89.9 64.6,93.4 66.2,96.8 67.8,100.3 69.3,103.9 70.9,107.4 72.5,111.0 74.1,114.6 75.7,118.1 77.2,121.7 78.8,125.2 80.4,128.6 82.0,132.1 83.6,135.4 85.2,138.7 86.8,142.0 88.3,145.1 89.9,148.1 91.5,151.1 93.1,153.9 94.7,156.6 96.2,159.2 97.8,161.7 99.4,164.0 101.0,166.2 102.6,168.2 104.2,170.0 105.8,171.8 107.3,173.3 108.9,174.7 110.5,175.8 112.1,176.9 113.7,177.7 115.2,178.3 116.8,178.8 118.4,179.1 120.0,179.2 121.6,179.1 123.2,178.8 124.8,178.3 126.3,177.7 127.9,176.9 129.5,175.8 131.1,174.7 132.7,173.3 134.2,171.8 135.8,170.0 137.4,168.2 139.0,166.2 140.6,164.0 142.2,161.7 143.8,159.2 145.3,156.6 146.9,153.9 148.5,151.1 150.1,148.1 151.7,145.1 153.2,142.0 154.8,138.7 156.4,135.4 158.0,132.1 159.6,128.6 161.2,125.2 162.8,121.7 164.3,118.1 165.9,114.6 167.5,111.0 169.1,107.4 170.7,103.9 172.2,100.3 173.8,96.8 175.4,93.4 177.0,89.9 178.6,86.6 180.2,83.3 181.8,80.0 183.3,76.9 184.9,73.9 186.5,70.9 188.1,68.1 189.7,65.4 191.2,62.8 192.8,60.3 194.4,58.0 196.0,55.8 197.6,53.8 199.2,52.0 200.8,50.2 202.3,48.7 203.9,47.3 205.5,46.2 207.1,45.1 208.7,44.3 210.2,43.7 211.8,43.2 213.4,42.9 215.0,42.8" fill="none" stroke="#2f6bff" stroke-width="1.2" stroke-linejoin="round"/>
-<polyline points="25.0,59.9 26.6,59.9 28.2,60.1 29.8,60.5 31.3,61.0 32.9,61.6 34.5,62.4 36.1,63.3 37.7,64.3 39.2,65.4 40.8,66.7 42.4,68.1 44.0,69.6 45.6,71.3 47.2,73.0 48.8,74.8 50.3,76.8 51.9,78.8 53.5,80.9 55.1,83.1 56.7,85.4 58.2,87.8 59.8,90.2 61.4,92.7 63.0,95.2 64.6,97.8 66.2,100.4 67.8,103.0 69.3,105.7 70.9,108.3 72.5,111.0 74.1,113.7 75.7,116.3 77.2,119.0 78.8,121.6 80.4,124.2 82.0,126.8 83.6,129.3 85.2,131.8 86.8,134.2 88.3,136.6 89.9,138.9 91.5,141.1 93.1,143.2 94.7,145.2 96.2,147.2 97.8,149.0 99.4,150.7 101.0,152.4 102.6,153.9 104.2,155.3 105.8,156.6 107.3,157.7 108.9,158.7 110.5,159.6 112.1,160.4 113.7,161.0 115.2,161.5 116.8,161.9 118.4,162.1 120.0,162.1 121.6,162.1 123.2,161.9 124.8,161.5 126.3,161.0 127.9,160.4 129.5,159.6 131.1,158.7 132.7,157.7 134.2,156.6 135.8,155.3 137.4,153.9 139.0,152.4 140.6,150.7 142.2,149.0 143.8,147.2 145.3,145.2 146.9,143.2 148.5,141.1 150.1,138.9 151.7,136.6 153.2,134.2 154.8,131.8 156.4,129.3 158.0,126.8 159.6,124.2 161.2,121.6 162.8,119.0 164.3,116.3 165.9,113.7 167.5,111.0 169.1,108.3 170.7,105.7 172.2,103.0 173.8,100.4 175.4,97.8 177.0,95.2 178.6,92.7 180.2,90.2 181.8,87.8 183.3,85.4 184.9,83.1 186.5,80.9 188.1,78.8 189.7,76.8 191.2,74.8 192.8,73.0 194.4,71.3 196.0,69.6 197.6,68.1 199.2,66.7 200.8,65.4 202.3,64.3 203.9,63.3 205.5,62.4 207.1,61.6 208.7,61.0 210.2,60.5 211.8,60.1 213.4,59.9 215.0,59.9" fill="none" stroke="#d9822b" stroke-width="1.2" stroke-linejoin="round"/>
-<polyline points="25.0,59.9 26.6,60.0 28.2,60.4 29.8,61.1 31.3,62.1 32.9,63.3 34.5,64.7 36.1,66.4 37.7,68.3 39.2,70.4 40.8,72.6 42.4,75.0 44.0,77.5 45.6,80.1 47.2,82.8 48.8,85.4 50.3,88.1 51.9,90.7 53.5,93.3 55.1,95.8 56.7,98.2 58.2,100.5 59.8,102.5 61.4,104.4 63.0,106.1 64.6,107.6 66.2,108.8 67.8,109.7 69.3,110.4 70.9,110.9 72.5,111.0 74.1,110.9 75.7,110.4 77.2,109.7 78.8,108.8 80.4,107.6 82.0,106.1 83.6,104.4 85.2,102.5 86.8,100.5 88.3,98.2 89.9,95.8 91.5,93.3 93.1,90.7 94.7,88.1 96.2,85.4 97.8,82.8 99.4,80.1 101.0,77.5 102.6,75.0 104.2,72.6 105.8,70.4 107.3,68.3 108.9,66.4 110.5,64.7 112.1,63.3 113.7,62.1 115.2,61.1 116.8,60.4 118.4,60.0 120.0,59.9 121.6,60.0 123.2,60.4 124.8,61.1 126.3,62.1 127.9,63.3 129.5,64.7 131.1,66.4 132.7,68.3 134.2,70.4 135.8,72.6 137.4,75.0 139.0,77.5 140.6,80.1 142.2,82.8 143.8,85.4 145.3,88.1 146.9,90.7 148.5,93.3 150.1,95.8 151.7,98.2 153.2,100.5 154.8,102.5 156.4,104.4 158.0,106.1 159.6,107.6 161.2,108.8 162.8,109.7 164.3,110.4 165.9,110.9 167.5,111.0 169.1,110.9 170.7,110.4 172.2,109.7 173.8,108.8 175.4,107.6 177.0,106.1 178.6,104.4 180.2,102.5 181.8,100.5 183.3,98.2 184.9,95.8 186.5,93.3 188.1,90.7 189.7,88.1 191.2,85.4 192.8,82.8 194.4,80.1 196.0,77.5 197.6,75.0 199.2,72.6 200.8,70.4 202.3,68.3 203.9,66.4 205.5,64.7 207.1,63.3 208.7,62.1 210.2,61.1 211.8,60.4 213.4,60.0 215.0,59.9" fill="none" stroke="#8e4ec6" stroke-width="2.6" stroke-linejoin="round"/>
-<line x1="25.0" y1="85.4" x2="215.0" y2="85.4" stroke="#1f9d55" stroke-width="1.6" stroke-dasharray="6 4"/>
-<text x="120.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">average = VI</text>
-<text x="355.0" y="16.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">pure L (φ = 90°, i lags)</text>
-<line x1="260.0" y1="111.0" x2="460.0" y2="111.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="462.0,111.0 456.0,108.0 456.0,114.0" fill="currentColor"/>
-<line x1="260.0" y1="186.0" x2="260.0" y2="28.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="260.0,26.0 257.0,32.0 263.0,32.0" fill="currentColor"/>
-<text x="460.0" y="141.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">ωt</text>
-<polyline points="260.0,42.8 261.6,42.9 263.2,43.2 264.8,43.7 266.3,44.3 267.9,45.1 269.5,46.2 271.1,47.3 272.7,48.7 274.2,50.2 275.8,52.0 277.4,53.8 279.0,55.8 280.6,58.0 282.2,60.3 283.8,62.8 285.3,65.4 286.9,68.1 288.5,70.9 290.1,73.9 291.7,76.9 293.2,80.0 294.8,83.3 296.4,86.6 298.0,89.9 299.6,93.4 301.2,96.8 302.8,100.3 304.3,103.9 305.9,107.4 307.5,111.0 309.1,114.6 310.7,118.1 312.2,121.7 313.8,125.2 315.4,128.6 317.0,132.1 318.6,135.4 320.2,138.7 321.8,142.0 323.3,145.1 324.9,148.1 326.5,151.1 328.1,153.9 329.7,156.6 331.2,159.2 332.8,161.7 334.4,164.0 336.0,166.2 337.6,168.2 339.2,170.0 340.8,171.8 342.3,173.3 343.9,174.7 345.5,175.8 347.1,176.9 348.7,177.7 350.2,178.3 351.8,178.8 353.4,179.1 355.0,179.2 356.6,179.1 358.2,178.8 359.8,178.3 361.3,177.7 362.9,176.9 364.5,175.8 366.1,174.7 367.7,173.3 369.2,171.8 370.8,170.0 372.4,168.2 374.0,166.2 375.6,164.0 377.2,161.7 378.8,159.2 380.3,156.6 381.9,153.9 383.5,151.1 385.1,148.1 386.7,145.1 388.2,142.0 389.8,138.7 391.4,135.4 393.0,132.1 394.6,128.6 396.2,125.2 397.8,121.7 399.3,118.1 400.9,114.6 402.5,111.0 404.1,107.4 405.7,103.9 407.2,100.3 408.8,96.8 410.4,93.4 412.0,89.9 413.6,86.6 415.2,83.3 416.8,80.0 418.3,76.9 419.9,73.9 421.5,70.9 423.1,68.1 424.7,65.4 426.2,62.8 427.8,60.3 429.4,58.0 431.0,55.8 432.6,53.8 434.2,52.0 435.8,50.2 437.3,48.7 438.9,47.3 440.5,46.2 442.1,45.1 443.7,44.3 445.2,43.7 446.8,43.2 448.4,42.9 450.0,42.8" fill="none" stroke="#2f6bff" stroke-width="1.2" stroke-linejoin="round"/>
-<polyline points="260.0,111.0 261.6,108.3 263.2,105.7 264.8,103.0 266.3,100.4 267.9,97.8 269.5,95.2 271.1,92.7 272.7,90.2 274.2,87.8 275.8,85.4 277.4,83.1 279.0,80.9 280.6,78.8 282.2,76.8 283.8,74.8 285.3,73.0 286.9,71.3 288.5,69.6 290.1,68.1 291.7,66.7 293.2,65.4 294.8,64.3 296.4,63.3 298.0,62.4 299.6,61.6 301.2,61.0 302.8,60.5 304.3,60.1 305.9,59.9 307.5,59.9 309.1,59.9 310.7,60.1 312.2,60.5 313.8,61.0 315.4,61.6 317.0,62.4 318.6,63.3 320.2,64.3 321.8,65.4 323.3,66.7 324.9,68.1 326.5,69.6 328.1,71.3 329.7,73.0 331.2,74.8 332.8,76.8 334.4,78.8 336.0,80.9 337.6,83.1 339.2,85.4 340.8,87.8 342.3,90.2 343.9,92.7 345.5,95.2 347.1,97.8 348.7,100.4 350.2,103.0 351.8,105.7 353.4,108.3 355.0,111.0 356.6,113.7 358.2,116.3 359.8,119.0 361.3,121.6 362.9,124.2 364.5,126.8 366.1,129.3 367.7,131.8 369.2,134.2 370.8,136.6 372.4,138.9 374.0,141.1 375.6,143.2 377.2,145.2 378.8,147.2 380.3,149.0 381.9,150.7 383.5,152.4 385.1,153.9 386.7,155.3 388.2,156.6 389.8,157.7 391.4,158.7 393.0,159.6 394.6,160.4 396.2,161.0 397.8,161.5 399.3,161.9 400.9,162.1 402.5,162.1 404.1,162.1 405.7,161.9 407.2,161.5 408.8,161.0 410.4,160.4 412.0,159.6 413.6,158.7 415.2,157.7 416.8,156.6 418.3,155.3 419.9,153.9 421.5,152.4 423.1,150.7 424.7,149.0 426.2,147.2 427.8,145.2 429.4,143.2 431.0,141.1 432.6,138.9 434.2,136.6 435.8,134.2 437.3,131.8 438.9,129.3 440.5,126.8 442.1,124.2 443.7,121.6 445.2,119.0 446.8,116.3 448.4,113.7 450.0,111.0" fill="none" stroke="#d9822b" stroke-width="1.2" stroke-linejoin="round"/>
-<polyline points="260.0,111.0 261.6,108.3 263.2,105.7 264.8,103.1 266.3,100.6 267.9,98.2 269.5,96.0 271.1,93.9 272.7,92.0 274.2,90.3 275.8,88.9 277.4,87.6 279.0,86.7 280.6,86.0 282.2,85.6 283.8,85.4 285.3,85.6 286.9,86.0 288.5,86.7 290.1,87.6 291.7,88.9 293.2,90.3 294.8,92.0 296.4,93.9 298.0,96.0 299.6,98.2 301.2,100.6 302.8,103.1 304.3,105.7 305.9,108.3 307.5,111.0 309.1,113.7 310.7,116.3 312.2,118.9 313.8,121.4 315.4,123.8 317.0,126.0 318.6,128.1 320.2,130.0 321.8,131.7 323.3,133.1 324.9,134.4 326.5,135.3 328.1,136.0 329.7,136.4 331.2,136.6 332.8,136.4 334.4,136.0 336.0,135.3 337.6,134.4 339.2,133.1 340.8,131.7 342.3,130.0 343.9,128.1 345.5,126.0 347.1,123.8 348.7,121.4 350.2,118.9 351.8,116.3 353.4,113.7 355.0,111.0 356.6,108.3 358.2,105.7 359.8,103.1 361.3,100.6 362.9,98.2 364.5,96.0 366.1,93.9 367.7,92.0 369.2,90.3 370.8,88.9 372.4,87.6 374.0,86.7 375.6,86.0 377.2,85.6 378.8,85.4 380.3,85.6 381.9,86.0 383.5,86.7 385.1,87.6 386.7,88.9 388.2,90.3 389.8,92.0 391.4,93.9 393.0,96.0 394.6,98.2 396.2,100.6 397.8,103.1 399.3,105.7 400.9,108.3 402.5,111.0 404.1,113.7 405.7,116.3 407.2,118.9 408.8,121.4 410.4,123.8 412.0,126.0 413.6,128.1 415.2,130.0 416.8,131.7 418.3,133.1 419.9,134.4 421.5,135.3 423.1,136.0 424.7,136.4 426.2,136.6 427.8,136.4 429.4,136.0 431.0,135.3 432.6,134.4 434.2,133.1 435.8,131.7 437.3,130.0 438.9,128.1 440.5,126.0 442.1,123.8 443.7,121.4 445.2,118.9 446.8,116.3 448.4,113.7 450.0,111.0" fill="none" stroke="#8e4ec6" stroke-width="2.6" stroke-linejoin="round"/>
-<line x1="260.0" y1="111.0" x2="450.0" y2="111.0" stroke="#1f9d55" stroke-width="1.6" stroke-dasharray="6 4"/>
-<text x="355.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">average = 0</text>
-<text x="590.0" y="16.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">pure C (φ = −90°, i leads)</text>
-<line x1="495.0" y1="111.0" x2="695.0" y2="111.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="697.0,111.0 691.0,108.0 691.0,114.0" fill="currentColor"/>
-<line x1="495.0" y1="186.0" x2="495.0" y2="28.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="495.0,26.0 492.0,32.0 498.0,32.0" fill="currentColor"/>
-<text x="695.0" y="141.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">ωt</text>
-<polyline points="495.0,42.8 496.6,42.9 498.2,43.2 499.8,43.7 501.3,44.3 502.9,45.1 504.5,46.2 506.1,47.3 507.7,48.7 509.2,50.2 510.8,52.0 512.4,53.8 514.0,55.8 515.6,58.0 517.2,60.3 518.8,62.8 520.3,65.4 521.9,68.1 523.5,70.9 525.1,73.9 526.7,76.9 528.2,80.0 529.8,83.3 531.4,86.6 533.0,89.9 534.6,93.4 536.2,96.8 537.8,100.3 539.3,103.9 540.9,107.4 542.5,111.0 544.1,114.6 545.7,118.1 547.2,121.7 548.8,125.2 550.4,128.6 552.0,132.1 553.6,135.4 555.2,138.7 556.8,142.0 558.3,145.1 559.9,148.1 561.5,151.1 563.1,153.9 564.7,156.6 566.2,159.2 567.8,161.7 569.4,164.0 571.0,166.2 572.6,168.2 574.2,170.0 575.8,171.8 577.3,173.3 578.9,174.7 580.5,175.8 582.1,176.9 583.7,177.7 585.2,178.3 586.8,178.8 588.4,179.1 590.0,179.2 591.6,179.1 593.2,178.8 594.8,178.3 596.3,177.7 597.9,176.9 599.5,175.8 601.1,174.7 602.7,173.3 604.2,171.8 605.8,170.0 607.4,168.2 609.0,166.2 610.6,164.0 612.2,161.7 613.8,159.2 615.3,156.6 616.9,153.9 618.5,151.1 620.1,148.1 621.7,145.1 623.2,142.0 624.8,138.7 626.4,135.4 628.0,132.1 629.6,128.6 631.2,125.2 632.8,121.7 634.3,118.1 635.9,114.6 637.5,111.0 639.1,107.4 640.7,103.9 642.2,100.3 643.8,96.8 645.4,93.4 647.0,89.9 648.6,86.6 650.2,83.3 651.8,80.0 653.3,76.9 654.9,73.9 656.5,70.9 658.1,68.1 659.7,65.4 661.2,62.8 662.8,60.3 664.4,58.0 666.0,55.8 667.6,53.8 669.2,52.0 670.8,50.2 672.3,48.7 673.9,47.3 675.5,46.2 677.1,45.1 678.7,44.3 680.2,43.7 681.8,43.2 683.4,42.9 685.0,42.8" fill="none" stroke="#2f6bff" stroke-width="1.2" stroke-linejoin="round"/>
-<polyline points="495.0,111.0 496.6,113.7 498.2,116.3 499.8,119.0 501.3,121.6 502.9,124.2 504.5,126.8 506.1,129.3 507.7,131.8 509.2,134.2 510.8,136.6 512.4,138.9 514.0,141.1 515.6,143.2 517.2,145.2 518.8,147.2 520.3,149.0 521.9,150.7 523.5,152.4 525.1,153.9 526.7,155.3 528.2,156.6 529.8,157.7 531.4,158.7 533.0,159.6 534.6,160.4 536.2,161.0 537.8,161.5 539.3,161.9 540.9,162.1 542.5,162.1 544.1,162.1 545.7,161.9 547.2,161.5 548.8,161.0 550.4,160.4 552.0,159.6 553.6,158.7 555.2,157.7 556.8,156.6 558.3,155.3 559.9,153.9 561.5,152.4 563.1,150.7 564.7,149.0 566.2,147.2 567.8,145.2 569.4,143.2 571.0,141.1 572.6,138.9 574.2,136.6 575.8,134.2 577.3,131.8 578.9,129.3 580.5,126.8 582.1,124.2 583.7,121.6 585.2,119.0 586.8,116.3 588.4,113.7 590.0,111.0 591.6,108.3 593.2,105.7 594.8,103.0 596.3,100.4 597.9,97.8 599.5,95.2 601.1,92.7 602.7,90.2 604.2,87.8 605.8,85.4 607.4,83.1 609.0,80.9 610.6,78.8 612.2,76.8 613.8,74.8 615.3,73.0 616.9,71.3 618.5,69.6 620.1,68.1 621.7,66.7 623.2,65.4 624.8,64.3 626.4,63.3 628.0,62.4 629.6,61.6 631.2,61.0 632.8,60.5 634.3,60.1 635.9,59.9 637.5,59.9 639.1,59.9 640.7,60.1 642.2,60.5 643.8,61.0 645.4,61.6 647.0,62.4 648.6,63.3 650.2,64.3 651.8,65.4 653.3,66.7 654.9,68.1 656.5,69.6 658.1,71.3 659.7,73.0 661.2,74.8 662.8,76.8 664.4,78.8 666.0,80.9 667.6,83.1 669.2,85.4 670.8,87.8 672.3,90.2 673.9,92.7 675.5,95.2 677.1,97.8 678.7,100.4 680.2,103.0 681.8,105.7 683.4,108.3 685.0,111.0" fill="none" stroke="#d9822b" stroke-width="1.2" stroke-linejoin="round"/>
-<polyline points="495.0,111.0 496.6,113.7 498.2,116.3 499.8,118.9 501.3,121.4 502.9,123.8 504.5,126.0 506.1,128.1 507.7,130.0 509.2,131.7 510.8,133.1 512.4,134.4 514.0,135.3 515.6,136.0 517.2,136.4 518.8,136.6 520.3,136.4 521.9,136.0 523.5,135.3 525.1,134.4 526.7,133.1 528.2,131.7 529.8,130.0 531.4,128.1 533.0,126.0 534.6,123.8 536.2,121.4 537.8,118.9 539.3,116.3 540.9,113.7 542.5,111.0 544.1,108.3 545.7,105.7 547.2,103.1 548.8,100.6 550.4,98.2 552.0,96.0 553.6,93.9 555.2,92.0 556.8,90.3 558.3,88.9 559.9,87.6 561.5,86.7 563.1,86.0 564.7,85.6 566.2,85.4 567.8,85.6 569.4,86.0 571.0,86.7 572.6,87.6 574.2,88.9 575.8,90.3 577.3,92.0 578.9,93.9 580.5,96.0 582.1,98.2 583.7,100.6 585.2,103.1 586.8,105.7 588.4,108.3 590.0,111.0 591.6,113.7 593.2,116.3 594.8,118.9 596.3,121.4 597.9,123.8 599.5,126.0 601.1,128.1 602.7,130.0 604.2,131.7 605.8,133.1 607.4,134.4 609.0,135.3 610.6,136.0 612.2,136.4 613.8,136.6 615.3,136.4 616.9,136.0 618.5,135.3 620.1,134.4 621.7,133.1 623.2,131.7 624.8,130.0 626.4,128.1 628.0,126.0 629.6,123.8 631.2,121.4 632.8,118.9 634.3,116.3 635.9,113.7 637.5,111.0 639.1,108.3 640.7,105.7 642.2,103.1 643.8,100.6 645.4,98.2 647.0,96.0 648.6,93.9 650.2,92.0 651.8,90.3 653.3,88.9 654.9,87.6 656.5,86.7 658.1,86.0 659.7,85.6 661.2,85.4 662.8,85.6 664.4,86.0 666.0,86.7 667.6,87.6 669.2,88.9 670.8,90.3 672.3,92.0 673.9,93.9 675.5,96.0 677.1,98.2 678.7,100.6 680.2,103.1 681.8,105.7 683.4,108.3 685.0,111.0" fill="none" stroke="#8e4ec6" stroke-width="2.6" stroke-linejoin="round"/>
-<line x1="495.0" y1="111.0" x2="685.0" y2="111.0" stroke="#1f9d55" stroke-width="1.6" stroke-dasharray="6 4"/>
-<text x="590.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">average = 0</text>
-<text x="352.0" y="238.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">blue v, orange i, purple p = v·i; dashed green = average power</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
@@ -11811,8 +11461,8 @@ Option **(C)**.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-1996', '1.25')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'special-machines-stepper-motor-189' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1996-q1.25: unknown topic special-machines-stepper-motor-189'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em7-stepper' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1996-q1.25: unknown topic em7-stepper'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1996-q1.25: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -14231,8 +13881,8 @@ So option **(B)**.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-1997', '1.6')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'me2-ac-bridges' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q1.6: unknown topic me2-ac-bridges'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'me2-potentiometer' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q1.6: unknown topic me2-potentiometer'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q1.6: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -19849,7 +19499,7 @@ CB5 just before the fault: first. Option **(D)**.
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-1999', '1.20')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-1999', '1.20'), ('AEPHE-2024', '62')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em2-windings-emf' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1999-q1.20: unknown topic em2-windings-emf'; END IF;
@@ -19912,6 +19562,7 @@ Lap: brushes = poles, paths = poles. **Remove a pair: voltage stays, power halve
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1999-q1.20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '1.20', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '62', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'E, P', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'E/2, P/2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -22163,8 +21814,8 @@ To reverse the sequence of an alternator: turn it the other way (or change two t
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2000', '1.11')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em6-single-phase' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2000-q1.11: unknown topic em6-single-phase'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em7-stepper' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2000-q1.11: unknown topic em7-stepper'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2000-q1.11: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -22512,8 +22163,8 @@ A bigger RC → less ripple in the reading, but slower. A smaller RC → quicker
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2000', '1.22')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em6-single-phase' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2000-q1.22: unknown topic em6-single-phase'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em7-stepper' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2000-q1.22: unknown topic em7-stepper'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2000-q1.22: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -27992,7 +27643,7 @@ R1 longer than R2: only option **(A)**.
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2002', '1.19')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-2002', '1.19'), ('GATE-1993', '6.4')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'sg2-convolution' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2002-q1.19: unknown topic sg2-convolution'; END IF;
@@ -28067,6 +27718,7 @@ Read carefully what is given: **impulse** response → just convolve. **Step** r
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2002-q1.19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '1.19', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1993'), '6.4', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\displaystyle\int_0^t s(t - \tau)u(\tau)\,d\tau$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{d}{dt}\left[\displaystyle\int_0^t s(t - \tau)u(\tau)\,d\tau\right]$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -29212,121 +28864,6 @@ $\dfrac{1\cdot0.98}{0.1} = 9.8$. Option **(A)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '5 pu', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate2002-q2.17';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2002', '2.17')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ct7-model' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2002-q2.17: unknown topic ct7-model'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2002-q2.17: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'For the system $\dot X = \begin{bmatrix}2 & 3\\0 & 5\end{bmatrix}X + \begin{bmatrix}1\\0\end{bmatrix}u$, which of the following statements is true?', 'For the system $\dot X = \begin{bmatrix}2 & 3\\0 & 5\end{bmatrix}X + \begin{bmatrix}1\\0\end{bmatrix}u$, which of the
-following statements is true?
-', '**Answer: (B) The system is uncontrollable but unstable.**
-
-### The idea
-Two questions, and they have nothing to do with each other:
-
-**1. Stable?** Does the system calm down by itself? Look at the **eigenvalues** of A: all must be negative.
-
-**2. Controllable?** Can the input **reach** every state, directly or by way of another?
-
-Write the two equations out:
-- $\dot x_1 = 2x_1 + 3x_2 + u$
-- $\dot x_2 = 5x_2$
-
-![The input reaches x₁, but no road leads to x₂](fig:sol-gate2002-q2-17)
-
-### This question, step by step
-1. A has a zero below the diagonal → the eigenvalues stand on the diagonal: **2 and 5**. Both positive → **unstable**.
-2. In the second equation there is no $u$ and no $x_1$. $x_2$ does what it wants → **uncontrollable**.
-
-By the formula:
-
-```formula
-$$[B\;\;AB] = \begin{bmatrix}1 & 2\\0 & 0\end{bmatrix} \quad\text{rank } 1 < 2$$
-```
-
-Option **(B)**.
-
-### Why not the others
-- **(A) controllable but unstable** is the main trap: $x_2$ acts on $x_1$ (the 3), and so one thinks they are joined. But the road goes only **from** $x_2$ **to** $x_1$, not back.
-- **(C)** and **(D)** "stable": the signs 2 and 5 are positive.
-
-This is the worst case: a state that runs away, and nobody can catch it.
-
-```remember
-Triangular A → eigenvalues on the **diagonal**. Controllable: rank of $[B\;AB]$ = n. A row of zeros → uncontrollable.
-```
-', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2002-q2.17', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the system $\dot X = \begin{bmatrix}2 & 3\\0 & 5\end{bmatrix}X + \begin{bmatrix}1\\0\end{bmatrix}u$, which of the following statements is true?'), stem_md = 'For the system $\dot X = \begin{bmatrix}2 & 3\\0 & 5\end{bmatrix}X + \begin{bmatrix}1\\0\end{bmatrix}u$, which of the
-following statements is true?
-', solution_md = '**Answer: (B) The system is uncontrollable but unstable.**
-
-### The idea
-Two questions, and they have nothing to do with each other:
-
-**1. Stable?** Does the system calm down by itself? Look at the **eigenvalues** of A: all must be negative.
-
-**2. Controllable?** Can the input **reach** every state, directly or by way of another?
-
-Write the two equations out:
-- $\dot x_1 = 2x_1 + 3x_2 + u$
-- $\dot x_2 = 5x_2$
-
-![The input reaches x₁, but no road leads to x₂](fig:sol-gate2002-q2-17)
-
-### This question, step by step
-1. A has a zero below the diagonal → the eigenvalues stand on the diagonal: **2 and 5**. Both positive → **unstable**.
-2. In the second equation there is no $u$ and no $x_1$. $x_2$ does what it wants → **uncontrollable**.
-
-By the formula:
-
-```formula
-$$[B\;\;AB] = \begin{bmatrix}1 & 2\\0 & 0\end{bmatrix} \quad\text{rank } 1 < 2$$
-```
-
-Option **(B)**.
-
-### Why not the others
-- **(A) controllable but unstable** is the main trap: $x_2$ acts on $x_1$ (the 3), and so one thinks they are joined. But the road goes only **from** $x_2$ **to** $x_1$, not back.
-- **(C)** and **(D)** "stable": the signs 2 and 5 are positive.
-
-This is the worst case: a state that runs away, and nobody can catch it.
-
-```remember
-Triangular A → eigenvalues on the **diagonal**. Controllable: rank of $[B\;AB]$ = n. A row of zeros → uncontrollable.
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2002-q2.17', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '2.17', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'The system is controllable but unstable', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'The system is uncontrollable but unstable', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'The system is controllable but stable', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'The system is uncontrollable but stable', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate2002-q2-17', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 145">
-<text x="30.0" y="40.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">u</text>
-<line x1="42.0" y1="40.0" x2="91.0" y2="40.0" stroke="#e5484d" stroke-width="3"/><polygon points="100.0,40.0 91.0,44.0 91.0,36.0" fill="#e5484d"/>
-<rect x="102.0" y="20.0" width="96.0" height="40.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
-<text x="150.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x₁: grows, 2</text>
-<rect x="102.0" y="90.0" width="96.0" height="40.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
-<text x="150.0" y="110.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x₂: grows, 5</text>
-<line x1="150.0" y1="90.0" x2="150.0" y2="71.0" stroke="currentColor" stroke-width="2.6"/><polygon points="150.0,62.0 154.1,71.0 145.9,71.0" fill="currentColor"/>
-<text x="162.0" y="76.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">3</text>
-<line x1="61.0" y1="101.0" x2="79.0" y2="119.0" stroke="#e5484d" stroke-width="2.4"/><line x1="61.0" y1="119.0" x2="79.0" y2="101.0" stroke="#e5484d" stroke-width="2.4"/>
-<line x1="42.0" y1="48.0" x2="98.0" y2="104.0" stroke="#e5484d" stroke-width="1.6" stroke-dasharray="5 4"/>
-<text x="225.0" y="40.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">the input reaches x₁</text>
-<text x="225.0" y="110.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">no way from u to x₂</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2002-q2.20';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -29417,7 +28954,7 @@ $$x(t) = b\,e^{at}$$
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2002', '2.21')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-2002', '2.21'), ('EIPED-2024', '52')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ct7-model' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2002-q2.21: unknown topic ct7-model'; END IF;
@@ -29506,6 +29043,7 @@ Triangular (or diagonal) matrix: read the diagonal. And always: sum of eigenvalu
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2002-q2.21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '2.21', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '52', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0, 0, 0, 0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1, 1, 1, 1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -35623,7 +35161,7 @@ Address lines → **how many places** ($2^{10} = 1$K, $2^{12} = 4$K, $2^{13} = 8
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2003', '73')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-2003', '73'), ('EIPED-2024', '54')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ct3-stability' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2003-q73: unknown topic ct3-stability'; END IF;
@@ -35670,6 +35208,7 @@ Characteristic equation: bottom + top = 0.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2003-q73', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '73', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '54', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '−1 and −15', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '6 and 10', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -36221,8 +35760,8 @@ Iron on top, copper below, take the root. If the full-load copper loss is bigger
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2004', '6')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em6-single-phase' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2004-q6: unknown topic em6-single-phase'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em7-stepper' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2004-q6: unknown topic em7-stepper'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2004-q6: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -36309,8 +35848,8 @@ Highest value: **holding torque**. Option **(D)**.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2004', '7')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em6-single-phase' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2004-q7: unknown topic em6-single-phase'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em7-stepper' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2004-q7: unknown topic em7-stepper'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2004-q7: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -37790,8 +37329,8 @@ Output torque = output power ÷ the **real** speed of the shaft.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2004', '47')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em6-single-phase' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2004-q47: unknown topic em6-single-phase'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em7-stepper' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2004-q47: unknown topic em7-stepper'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2004-q47: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -37846,7 +37385,7 @@ rpm is
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2004', '48')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-2004', '48'), ('FOREST-2025', '39')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em2-windings-emf' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2004-q48: unknown topic em2-windings-emf'; END IF;
@@ -37911,6 +37450,7 @@ $$Z = \text{coils}\times\text{turns}\times2,\qquad E = \frac{P\phi ZN}{60A}$$
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '48', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '39', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '96 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '192 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -42107,7 +41647,7 @@ Equal drops: $X = R$. Half the frequency: the coil shrinks to half. The source s
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2005', '32')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-2005', '32'), ('APGCL-2023', '1')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec11-unbalanced' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2005-q32: unknown topic ec11-unbalanced'; END IF;
@@ -42121,17 +41661,20 @@ Equal drops: $X = R$. Half the frequency: the coil shrinks to half. The source s
 ', '**Answer: (A) $1 : 1 : \sqrt3$.**
 
 ### The idea
-Line B is joined to the middle. So each resistor hangs between B and one other line, with full line voltage. B carries both currents. They stand 60° apart.
+Two resistors only. Line B belongs to **both**, R and Y have one each. So R and Y carry the same, and B carries the sum. But AC currents add like arrows. Here the two arrows stand 60° apart.
 
-### This question
-Two equal arrows at 60°: √3. Option **(A)**.
+### This question, step by step
+1. $I_R$ and $I_Y$: each $\dfrac{V_L}{R}$: call it 1
+2. $V_{RB}$ and $V_{YB}$ stand 60° apart
+3. Sum: $\sqrt{1+1+2\cos60°} = \sqrt3$. Option **(A)**.
 
 ### Why not the others
-- **(B) 2** adds as numbers. The great trap.
-- **(C) 0** is B not joined. **(D)** no.
+- **(B) 2** adds as in DC. The great trap.
+- **(C) 0** would mean that the two currents cancel.
+- **(D)** a guess.
 
 ```remember
-**60° → √3.** The lines RB and YB stand 60° apart (RB and BY 120°: mind the order).
+**Two equal arrows: at 60° the sum is √3, at 90° √2, at 120° just 1, at 0° 2.** Learn these four, they come in every three-phase question.
 ```
 
 **Asked before (APSC):** APGCL 2023 electrical Q1.
@@ -42143,23 +41686,27 @@ Two equal arrows at 60°: √3. Option **(A)**.
 ', solution_md = '**Answer: (A) $1 : 1 : \sqrt3$.**
 
 ### The idea
-Line B is joined to the middle. So each resistor hangs between B and one other line, with full line voltage. B carries both currents. They stand 60° apart.
+Two resistors only. Line B belongs to **both**, R and Y have one each. So R and Y carry the same, and B carries the sum. But AC currents add like arrows. Here the two arrows stand 60° apart.
 
-### This question
-Two equal arrows at 60°: √3. Option **(A)**.
+### This question, step by step
+1. $I_R$ and $I_Y$: each $\dfrac{V_L}{R}$: call it 1
+2. $V_{RB}$ and $V_{YB}$ stand 60° apart
+3. Sum: $\sqrt{1+1+2\cos60°} = \sqrt3$. Option **(A)**.
 
 ### Why not the others
-- **(B) 2** adds as numbers. The great trap.
-- **(C) 0** is B not joined. **(D)** no.
+- **(B) 2** adds as in DC. The great trap.
+- **(C) 0** would mean that the two currents cancel.
+- **(D)** a guess.
 
 ```remember
-**60° → √3.** The lines RB and YB stand 60° apart (RB and BY 120°: mind the order).
+**Two equal arrows: at 60° the sum is √3, at 90° √2, at 120° just 1, at 0° 2.** Learn these four, they come in every three-phase question.
 ```
 
 **Asked before (APSC):** APGCL 2023 electrical Q1.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '32', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '1', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$1 : 1 : \sqrt3$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1 : 1 : 2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -47484,8 +47031,8 @@ Then P = 0.7 V. Option **(D)**.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2006', '20')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'pe3-half-wave' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2006-q20: unknown topic pe3-half-wave'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'pe2-single-phase' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2006-q20: unknown topic pe2-single-phase'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2006-q20: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -53584,7 +53131,7 @@ A square of ±1 has a fundamental of size $\dfrac4\pi$ (a bit larger than the sq
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2007', '38')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-2007', '38'), ('AEPHE-2024', '39')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ct3-routh' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2007-q38: unknown topic ct3-routh'; END IF;
@@ -53635,6 +53182,7 @@ Swinging for ever: the middle term must vanish, then $\omega = \sqrt{\text{last 
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '38', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '39', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'The frequency of this oscillation must be $\dfrac{4}{\sqrt3}$ rad/s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'The frequency of this oscillation must be 4 rad/s', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -53954,8 +53502,8 @@ $\dfrac{15}{10} = 1.5$; $\dfrac1{1.5} = 0.666$. Option **(C)**.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2007', '47')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em7-starting' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2007-q47: unknown topic em7-starting'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em7-stepper' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2007-q47: unknown topic em7-stepper'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2007-q47: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -56119,6 +55667,8 @@ Linear phase needs symmetry: the coefficients must look the same from front and 
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2008', '13')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em7-stepper' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2008-q13: unknown topic em7-stepper'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2008-q13: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -65148,6 +64698,8 @@ The first digit must be 3 or 4. The other three places can each be 2, 3 or 4: $3
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2011', '3')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec6-phasors' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2011-q3: unknown topic ec6-phasors'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2011-q3: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -67512,6 +67064,8 @@ bowl had 17 toffees left, how many toffees were originally there in the bowl?
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2012', '4')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec6-phasors' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2012-q4: unknown topic ec6-phasors'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2012-q4: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -68498,92 +68052,6 @@ $\dfrac{2\sin a\omega}{\omega}$: **height 1.** So $\dfrac{\sin a\omega}\omega$: 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
-  tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate2012-q43';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2012', '43')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ct3-routh' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2012-q43: unknown topic ct3-routh'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2012-q43: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'The feedback system shown below oscillates at 2 rad/s when', 'The feedback system shown below oscillates at 2 rad/s when
-
-![Unity negative feedback system with forward transfer function K(s + 1)/(s³ + as² + 2s + 1)](fig:q-gate2012-q43)
-', '**Answer: (A) $K = 2$ and $a = 0.75$.**
-
-### The idea
-On the edge of stability inner = outer product, and the swinging frequency squared is the third coefficient.
-
-### This question, step by step
-1. $s^3+as^2+(2+K)s+(1+K) = 0$
-2. $\omega^2 = 2+K = 4\Rightarrow K = 2$
-3. $a\cdot4 = 1+K = 3\Rightarrow a = 0.75$. Option **(A)**.
-
-### Why not the others
-- **(C) K = 4** takes $\omega^2 = K$. The great trap: the 2 is already there.
-- **(D)**, **(B)** only half right.
-
-```remember
-**Cubic on the edge: $\omega^2 = b$ and $ab = c$.** Two lines, done.
-```
-', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q43', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The feedback system shown below oscillates at 2 rad/s when'), stem_md = 'The feedback system shown below oscillates at 2 rad/s when
-
-![Unity negative feedback system with forward transfer function K(s + 1)/(s³ + as² + 2s + 1)](fig:q-gate2012-q43)
-', solution_md = '**Answer: (A) $K = 2$ and $a = 0.75$.**
-
-### The idea
-On the edge of stability inner = outer product, and the swinging frequency squared is the third coefficient.
-
-### This question, step by step
-1. $s^3+as^2+(2+K)s+(1+K) = 0$
-2. $\omega^2 = 2+K = 4\Rightarrow K = 2$
-3. $a\cdot4 = 1+K = 3\Rightarrow a = 0.75$. Option **(A)**.
-
-### Why not the others
-- **(C) K = 4** takes $\omega^2 = K$. The great trap: the 2 is already there.
-- **(D)**, **(B)** only half right.
-
-```remember
-**Cubic on the edge: $\omega^2 = b$ and $ab = c$.** Two lines, done.
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q43', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '43', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$K = 2$ and $a = 0.75$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$K = 3$ and $a = 0.75$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$K = 4$ and $a = 0.5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$K = 2$ and $a = 0.5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2012-q43', '<svg xmlns="http://www.w3.org/2000/svg" width="485" viewBox="-41.0 -109.2 440.7 117.2" font-family="sans-serif">
-<polyline points="0.0,-69.0 55.2,-69.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-<polygon points="55.2,-69.0 47.8,-72.1 47.8,-65.9" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
-<text x="-18.4" y="-64.5" font-size="13" text-anchor="middle" fill="currentColor">R(s)</text>
-<circle cx="69.0" cy="-69.0" r="13.8" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="48.3" y="-78.3" font-size="13" text-anchor="middle" fill="currentColor">+</text>
-<polyline points="82.8,-69.0 128.8,-69.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-<polygon points="128.8,-69.0 121.4,-72.1 121.4,-65.9" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
-<polygon points="128.8,-36.8 285.2,-36.8 285.2,-101.2 128.8,-101.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<text x="207.0" y="-76.0" font-size="13" text-anchor="middle" fill="currentColor">K(s + 1)</text>
-<polyline points="142.6,-69.0 271.4,-69.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<text x="207.0" y="-50.7" font-size="13" text-anchor="middle" fill="currentColor">s<tspan dy="-5" font-size="10">3</tspan><tspan dy="5">&#8203;</tspan> + as<tspan dy="-5" font-size="10">2</tspan><tspan dy="5">&#8203;</tspan> + 2s + 1</text>
-<polyline points="285.2,-69.0 358.8,-69.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-<polygon points="358.8,-69.0 351.4,-72.1 351.4,-65.9" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
-<text x="377.2" y="-64.5" font-size="13" text-anchor="middle" fill="currentColor">Y(s)</text>
-<circle cx="322.0" cy="-69.0" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
-<polyline points="322.0,-69.0 322.0,-0.0 69.0,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="69.0,-0.0 69.0,-55.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-<polygon points="69.0,-55.2 65.9,-47.8 72.1,-47.8" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
-<text x="57.5" y="-39.2" font-size="13" text-anchor="middle" fill="currentColor">−</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2012-q47';
   IF qid IS NULL THEN
@@ -69653,6 +69121,8 @@ The approximate percentage of the monthly budget **NOT** spent on savings is
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2013', '2')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec6-phasors' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2013-q2: unknown topic ec6-phasors'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2013-q2: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -69744,6 +69214,8 @@ Test the ends:
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2013', '22')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec6-phasors' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2013-q22: unknown topic ec6-phasors'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2013-q22: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -74009,6 +73481,8 @@ round-trip tickets will be charged Rs _________.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S2-Q12')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em4-auto' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2014-s2-q12: unknown topic em4-auto'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2014-s2-q12: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -76159,6 +75633,8 @@ The closest to 60° is (A).
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S3-Q8')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec6-phasors' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2014-s3-q8: unknown topic ec6-phasors'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2014-s3-q8: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -76890,8 +76366,8 @@ $\dfrac{292.5}{299}\cdot900 = 880$. Option **(B)**.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S3-Q39')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec6-power' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2014-s3-q39: unknown topic ec6-power'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec8-power' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2014-s3-q39: unknown topic ec8-power'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2014-s3-q39: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -78659,6 +78135,8 @@ increased from Rs. 50/ USD to Rs. 60/ USD. India''s GDP in USD during the period
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S1-Q23')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec6-phasors' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2015-s1-q23: unknown topic ec6-phasors'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2015-s1-q23: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -78769,6 +78247,8 @@ The source floats: it can only push current **round** from one capacitor to the 
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S1-Q29')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec4-thevenin-norton' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2015-s1-q29: unknown topic ec4-thevenin-norton'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2015-s1-q29: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -78869,6 +78349,8 @@ A strong diamond, $20i$, lifts A far above X. Write all with $i$: as the resisto
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S1-Q31')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em2-generators' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2015-s1-q31: unknown topic em2-generators'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2015-s1-q31: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -81383,6 +80865,8 @@ A zero on the left pulls the branches to the left. Is it enough? Ask Routh.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S2-Q31')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em2-motor' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2015-s2-q31: unknown topic em2-motor'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2015-s2-q31: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -81441,6 +80925,8 @@ At 180 the motor gives 500 Nm. Load: $2.78\cdot180 = 500$ ✓. Option **(C)**.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S2-Q32')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em6-slip-power' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2015-s2-q32: unknown topic em6-slip-power'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2015-s2-q32: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -81535,6 +81021,8 @@ The gap voltage stands over the rotor branch: resistance $\dfrac{R}{s}$ and leak
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S2-Q33')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em2-windings-emf' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2015-s2-q33: unknown topic em2-windings-emf'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2015-s2-q33: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -87465,7 +86953,7 @@ Which of the statement(s) below is/are logically valid and can be inferred from 
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S2-Q2')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S2-Q2'), ('APDCL-2023', '9')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'op-amp-active-filters-9' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q2: unknown topic op-amp-active-filters-9'; END IF;
@@ -87542,6 +87030,7 @@ Capacitor in the **feedback** → low pass (an integrator with limits). Capacito
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '9', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'low pass filter.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'band pass filter.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -88505,62 +87994,6 @@ A lag network: 9 Ω in front, 1 Ω with 1 F behind. Two corners; the largest lag
   DELETE FROM question_mcq_option WHERE question_id = qid;
   INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2016-s2-q21', '<svg width="198" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-13.063000000000015 -30.199999999999996 172.283 224.69999999999996"><path d="M 0.0,-0.0 L 28.8,-0 L 31.8,-9 L 37.8,9 L 43.8,-9 L 49.8,9 L 55.8,-9 L 61.8,9 L 64.8,-0 L 93.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-0.0 L 120.6,-0 L 147.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-0.0 L 93.6,28.8 L 102.6,31.8 L 84.6,37.8 L 102.6,43.8 L 84.6,49.8 L 102.6,55.8 L 84.6,61.8 L 93.6,64.8 L 93.6,93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.6,93.60000000000001 L 93.6,137.16 M 102.6,137.16 L 84.6,137.16 M 102.6,143.64 L 84.6,143.64 M 93.6,143.64 L 93.6,187.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.59999999999997,187.2 L 46.8,187.2 L 0,187.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.59999999999997,187.2 L 120.6,187.2 L 147.6,187.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="46.800000000000004" y="-25.6" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="46.800000000000004" dy="13">9 Ω</tspan></text><text x="106.19999999999999" y="33.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="106.19999999999999" dy="13">1 Ω</tspan></text><text x="106.19999999999997" y="127.4" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="106.19999999999997" dy="13">1 F</tspan></text><text x="-8.597020530014418e-15" y="33.8" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="-8.597020530014418e-15" dy="13">+</tspan></text><text x="-1.7194041060028836e-14" y="80.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="-1.7194041060028836e-14" dy="13">vin</tspan></text><text x="-2.579106159004325e-14" y="127.39999999999998" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="-2.579106159004325e-14" dy="13">−</tspan></text><text x="147.6" y="33.8" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="147.6" dy="13">+</tspan></text><text x="147.59999999999997" y="80.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="147.59999999999997" dy="13">vo</tspan></text><text x="147.59999999999997" y="127.39999999999998" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="147.59999999999997" dy="13">−</tspan></text><circle cx="0" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="93.6" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="147.6" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="93.6" cy="187.2" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="0" cy="187.2" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="147.6" cy="187.2" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /></svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s2-q22';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S2-Q22')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'single-phase-induction-motor-101' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q22: unknown topic single-phase-induction-motor-101'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q22: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'The direction of rotation of a single-phase capacitor run induction motor is reversed by', 'The direction of rotation of a single-phase capacitor run induction motor is reversed by
-', '**Answer: (C) interchanging the terminals of the auxiliary winding.**
-
-### The idea
-Which way it turns depends on which winding''s field comes first. Turn round **one** winding, and the order flips.
-
-### This question
-Option **(C)**.
-
-### Why not the others
-- **(A)**, **(D)** turn both: relative to each other nothing changes. The great trap.
-- **(B)** a capacitor has no direction for AC.
-
-```remember
-**One winding turned: reverse. Both: same as before.** Like a DC motor.
-```
-', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2016-s2-q22', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The direction of rotation of a single-phase capacitor run induction motor is reversed by'), stem_md = 'The direction of rotation of a single-phase capacitor run induction motor is reversed by
-', solution_md = '**Answer: (C) interchanging the terminals of the auxiliary winding.**
-
-### The idea
-Which way it turns depends on which winding''s field comes first. Turn round **one** winding, and the order flips.
-
-### This question
-Option **(C)**.
-
-### Why not the others
-- **(A)**, **(D)** turn both: relative to each other nothing changes. The great trap.
-- **(B)** a capacitor has no direction for AC.
-
-```remember
-**One winding turned: reverse. Both: same as before.** Like a DC motor.
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q22', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q22', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'interchanging the terminals of the AC supply.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'interchanging the terminals of the capacitor.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'interchanging the terminals of the auxiliary winding.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'interchanging the terminals of both the windings.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s2-q24';
   IF qid IS NULL THEN
@@ -91675,8 +91108,8 @@ Two transistors side by side: either of them is enough to pull the output down.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2017_1', '39')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec6-power' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2017-s1-q39: unknown topic ec6-power'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec8-power' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2017-s1-q39: unknown topic ec8-power'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2017-s1-q39: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -98477,78 +97910,6 @@ Useful: $\ln10 = 2.303$. So each fall to one tenth takes 2.3 time constants, and
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '4.61', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate2019-q43';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2019', '43')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec6-power' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2019-q43: unknown topic ec6-power'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2019-q43: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'The voltage across and the current through a load are expressed as follows $v(t) = -170\sin\left(377t - \dfrac{\pi}{6}\right)$ V $i(t) = 8\cos\left(377t +...', 'The voltage across and the current through a load are expressed as follows
-
-$v(t) = -170\sin\left(377t - \dfrac{\pi}{6}\right)$ V
-
-$i(t) = 8\cos\left(377t + \dfrac{\pi}{6}\right)$ A
-
-The average power in watts (round off to one decimal place) consumed by the load is ________.
-', '**Answer: (C) 588.9.**
-
-### The idea
-One is a sine with a minus, the other a cosine. First bring both into the same clothes, then compare the angles.
-
-### This question, step by step
-1. $-\sin\theta = \cos(\theta+90°)$: $v = 170\cos(377t+60°)$
-2. $i = 8\cos(377t+30°)$: difference 30°
-3. $\dfrac{170\times8}{2}\cos30° = 680\times0.866 = 588.9$ W. Option **(C)**.
-
-### Why not the others
-- **(D) 1177.8** forgets the ½.
-- **(A) 340** $= 680\cos60°$: the angle −30° against +30°, without changing the clothes. The great trap.
-
-```remember
-**Minus sine = cosine + 90°. Sine = cosine − 90°.**
-```
-', 'READY', 'NAT', 585, 590, 2, 'OFFICIAL_KEY', 'gate2019-q43', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The voltage across and the current through a load are expressed as follows $v(t) = -170\sin\left(377t - \dfrac{\pi}{6}\right)$ V $i(t) = 8\cos\left(377t +...'), stem_md = 'The voltage across and the current through a load are expressed as follows
-
-$v(t) = -170\sin\left(377t - \dfrac{\pi}{6}\right)$ V
-
-$i(t) = 8\cos\left(377t + \dfrac{\pi}{6}\right)$ A
-
-The average power in watts (round off to one decimal place) consumed by the load is ________.
-', solution_md = '**Answer: (C) 588.9.**
-
-### The idea
-One is a sine with a minus, the other a cosine. First bring both into the same clothes, then compare the angles.
-
-### This question, step by step
-1. $-\sin\theta = \cos(\theta+90°)$: $v = 170\cos(377t+60°)$
-2. $i = 8\cos(377t+30°)$: difference 30°
-3. $\dfrac{170\times8}{2}\cos30° = 680\times0.866 = 588.9$ W. Option **(C)**.
-
-### Why not the others
-- **(D) 1177.8** forgets the ½.
-- **(A) 340** $= 680\cos60°$: the angle −30° against +30°, without changing the clothes. The great trap.
-
-```remember
-**Minus sine = cosine + 90°. Sine = cosine − 90°.**
-```
-', status = 'READY', answer_type = 'NAT', nat_min = 585, nat_max = 590, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-q43', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '43', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '340.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '512.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '588.9', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1177.8', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2019-q45';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -99462,6 +98823,8 @@ Which of the following conclusions are true?
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2020', '18')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec6-phasors' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2020-q18: unknown topic ec6-phasors'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2020-q18: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -101314,6 +100677,8 @@ rupees) in 2014 was ______.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2021', '14')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec6-phasors' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2021-q14: unknown topic ec6-phasors'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2021-q14: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -101408,6 +100773,8 @@ The source gives no current: then it sees an **endless** resistance. That happen
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2021', '19')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em9-power-angle' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2021-q19: unknown topic em9-power-angle'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2021-q19: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -101472,6 +100839,8 @@ $P = \dfrac{E_1E_2}{X}\sin\delta$. **The 0.85 cancels: made to come out.**
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2021', '23')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ad6-bjt' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2021-q23: unknown topic ad6-bjt'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2021-q23: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,

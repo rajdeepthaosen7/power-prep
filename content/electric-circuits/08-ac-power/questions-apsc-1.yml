@@ -33,35 +33,6 @@
 
     **Trap:** $10 - 8 = 2$ is not an option for a reason: powers add as a right triangle, not in a straight line.
 
-- key: jephe-2025-32
-  topic: ec8-power
-  sources:
-  - code: JEPHE-2025
-    q: '32'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: OFFICIAL_KEY
-  stem: |
-    A water boiler at home is switched ON to the a.c. mains supplying power at 230 V, 50 Hz. The frequency of instantaneous power consumed by the boiler is
-  options:
-  - label: A
-    md: 50 Hz
-  - label: B
-    md: 100 Hz
-    correct: true
-  - label: C
-    md: 150 Hz
-  - label: D
-    md: 200 Hz
-  solution: |
-    **Idea:** for a resistor $p = vi = V_mI_m\sin^2\omega t = \dfrac{V_mI_m}{2}(1 - \cos2\omega t)$.
-
-    **Steps:** the power pulses at twice the supply frequency: **100 Hz (B)**.
-
-    **Note:** GATE 1996 Q1.7 asked the same thing with other options.
 - key: jephe-2025-45
   topic: ec8-power
   sources:
@@ -150,10 +121,8 @@
 - key: forest-2025-13
   topic: ec8-power
   sources:
-  - code: FOREST-2025
-    q: '13'
-    marks: 1
-    primary: true
+    - {code: FOREST-2025, q: "13", marks: 1, primary: true}
+    - {code: GATE-2019, q: "43", marks: 2}
   type: MCQ
   nature: NUMERICAL
   difficulty: 2

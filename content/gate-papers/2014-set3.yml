@@ -4,6 +4,7 @@
 paper: {source: GATE-2014, q_prefix: "S3-Q", key_prefix: gate2014-s3, title: "GATE EE 2014, Set 3"}
 questions:
   - n: 8
+    topic: ec6-phasors
     marks: 1
     type: MCQ
     difficulty: 2
@@ -253,7 +254,7 @@ questions:
     type: NAT
     nat: {min: 23, max: 24}
     difficulty: 2
-    topic: ec6-power
+    topic: ec8-power
     stem: |
       The load shown in the figure absorbs 4 kW at a power factor of 0.89 lagging.
 

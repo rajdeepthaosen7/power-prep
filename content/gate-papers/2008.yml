@@ -4,6 +4,7 @@
 paper: {source: GATE-2008, q_prefix: "", key_prefix: gate2008, title: "GATE EE 2008"}
 questions:
   - n: 13
+    topic: em7-stepper
     marks: 1
     type: MCQ
     status: UNVERIFIED

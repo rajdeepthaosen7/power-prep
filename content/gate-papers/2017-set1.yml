@@ -241,7 +241,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
-    topic: ec6-power
+    topic: ec8-power
     stem: |
       A load is supplied by a 230 V, 50 Hz source. The active power P and the reactive power Q consumed by the load are such that 1 kW ≤ P ≤ 2 kW and 1 kVAR ≤ Q ≤ 2 kVAR. A capacitor connected across the load for power factor correction generates 1 kVAR reactive
       power. The worst case power factor after power factor correction is

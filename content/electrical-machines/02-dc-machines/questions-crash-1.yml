@@ -410,13 +410,10 @@
 - key: aegcl-2023-10
   topic: em2-starting-control-braking
   sources:
-  - code: AEGCL-2023
-    q: '10'
-    marks: 1.5
-    primary: true
-  - code: JMAEGCL-2023
-    q: '32'
-    marks: 1
+    - {code: AEGCL-2023, q: "10", marks: 1.5, primary: true}
+    - {code: JMAEGCL-2023, q: "32", marks: 1}
+    - {code: JEPHE-2025, q: "60", marks: 1}
+    - {code: JMAPGCL-2023, q: "92", marks: 1}
   type: MCQ
   nature: THEORY
   difficulty: 1
@@ -671,13 +668,9 @@
 - key: apdcl-2023-74
   topic: em2-motor-types
   sources:
-  - code: APDCL-2023
-    q: '74'
-    marks: 1.5
-    primary: true
-  - code: JMAEGCL-2023
-    q: '33'
-    marks: 1
+    - {code: APDCL-2023, q: "74", marks: 1.5, primary: true}
+    - {code: JMAEGCL-2023, q: "33", marks: 1}
+    - {code: JEPHE-2025, q: "59", marks: 1}
   type: MCQ
   nature: THEORY
   difficulty: 1

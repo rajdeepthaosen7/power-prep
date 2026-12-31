@@ -397,6 +397,7 @@ questions:
       **Answer: (C).**
   - n: 32
     marks: 2
+    also: [{code: APGCL-2023, q: "1", marks: 1}]
     type: MCQ
     difficulty: 2
     topic: ec11-unbalanced

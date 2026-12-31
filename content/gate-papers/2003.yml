@@ -1626,6 +1626,7 @@ questions:
       **Answer: (A).**
   - n: 73
     marks: 2
+    also: [{code: EIPED-2024, q: "54", marks: 1}]
     type: MCQ
     difficulty: 1
     topic: ct3-stability

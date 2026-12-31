@@ -4,6 +4,7 @@
 paper: {source: GATE-2012, q_prefix: "", key_prefix: gate2012, title: "GATE EE 2012"}
 questions:
   - n: 4
+    topic: ec6-phasors
     marks: 1
     type: MCQ
     status: UNVERIFIED
@@ -279,30 +280,6 @@ questions:
       4. Both 1 and $-1$ lie inside the pulse, so $h(0) = \dfrac{1}{2} + \dfrac{1}{2} = 1$.
 
       **Answer: (C) 1.**
-  - n: 43
-    marks: 2
-    type: MCQ
-    difficulty: 2
-    topic: ct3-routh
-    stem: |
-      The feedback system shown below oscillates at 2 rad/s when
-
-      ![Unity negative feedback system with forward transfer function K(s + 1)/(s³ + as² + 2s + 1)](fig:q-gate2012-q43)
-    options:
-      - {label: A, md: '$K = 2$ and $a = 0.75$', correct: true}
-      - {label: B, md: '$K = 3$ and $a = 0.75$'}
-      - {label: C, md: '$K = 4$ and $a = 0.5$'}
-      - {label: D, md: '$K = 2$ and $a = 0.5$'}
-    solution: |
-      **Idea used:** if the system oscillates at 2 rad/s, then $s = j2$ is a root of the characteristic equation. Put it in; the real part and the imaginary part must both be zero.
-
-      1. Characteristic equation: $s^3 + as^2 + 2s + 1 + K(s + 1) = 0$, or $s^3 + as^2 + (2 + K)s + (1 + K) = 0$.
-      2. Odd powers: $s^3 + (2 + K)s = 0 \Rightarrow s^2 = -(2 + K)$, so $\omega^2 = 2 + K$.
-      3. $4 = 2 + K$, so $K = 2$.
-      4. Even powers: $as^2 + (1 + K) = 0 \Rightarrow a\omega^2 = 1 + K$.
-      5. $4a = 3$, so $a = 0.75$.
-
-      **Answer: (A).**
   - n: 47
     marks: 2
     type: MCQ

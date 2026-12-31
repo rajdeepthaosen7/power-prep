@@ -12771,84 +12771,6 @@ It stays at 1. Option **(C)**.
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad3-flip-flops');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad4-converters';
-  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-16';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '16')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'An 8-bit, unipolar successive approximation register type A/D converter is used to convert 3.5 V to digital equivalent output. The reference voltage is +5...', 'An 8-bit, unipolar successive approximation register type A/D converter is used to convert 3.5 V to digital equivalent output. The reference voltage is +5 V. The output of the A/D converter, at the end of 3rd clock pulse after the start of conversion is
-', '**Answer: (A) 10100000.**
-
-### The idea
-You weigh with a set of weights, each half of the one before. Put on the largest. Too heavy? Take it off. Not too heavy? Leave it. Then the next one. One weight per clock. This is **successive approximation**.
-
-### This question, step by step
-Weights: 2.5 V, 1.25 V, 0.625 V, … To weigh: 3.5 V.
-
-| Clock | Try | Fits? | Bit |
-|---|---|---|---|
-| 1 | 2.5 | yes | **1** |
-| 2 | 2.5 + 1.25 = 3.75 | no, too heavy | **0** |
-| 3 | 2.5 + 0.625 = 3.125 | yes | **1** |
-
-The other bits are still 0: 1010 0000. Option **(A)**.
-
-### Why not the others
-- **(B) 11…** keeps the 1.25, though 3.75 > 3.5. The trap.
-- **(C)** keeps all. **(D)** sets low bits, which have not yet had their turn.
-
-```remember
-**$n$ bits → $n$ clocks**, whatever the input. Final value here: $\frac{3.5}{5}\times256 = 179 = 10110011$.
-```
-
-**Asked before (APSC):** APDCL 2023 electrical Q16.
-', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-16', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An 8-bit, unipolar successive approximation register type A/D converter is used to convert 3.5 V to digital equivalent output. The reference voltage is +5...'), stem_md = 'An 8-bit, unipolar successive approximation register type A/D converter is used to convert 3.5 V to digital equivalent output. The reference voltage is +5 V. The output of the A/D converter, at the end of 3rd clock pulse after the start of conversion is
-', solution_md = '**Answer: (A) 10100000.**
-
-### The idea
-You weigh with a set of weights, each half of the one before. Put on the largest. Too heavy? Take it off. Not too heavy? Leave it. Then the next one. One weight per clock. This is **successive approximation**.
-
-### This question, step by step
-Weights: 2.5 V, 1.25 V, 0.625 V, … To weigh: 3.5 V.
-
-| Clock | Try | Fits? | Bit |
-|---|---|---|---|
-| 1 | 2.5 | yes | **1** |
-| 2 | 2.5 + 1.25 = 3.75 | no, too heavy | **0** |
-| 3 | 2.5 + 0.625 = 3.125 | yes | **1** |
-
-The other bits are still 0: 1010 0000. Option **(A)**.
-
-### Why not the others
-- **(B) 11…** keeps the 1.25, though 3.75 > 3.5. The trap.
-- **(C)** keeps all. **(D)** sets low bits, which have not yet had their turn.
-
-```remember
-**$n$ bits → $n$ clocks**, whatever the input. Final value here: $\frac{3.5}{5}\times256 = 179 = 10110011$.
-```
-
-**Asked before (APSC):** APDCL 2023 electrical Q16.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('16');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '10100000', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '11000000', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '11100000', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '10000011', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad4-converters');
-  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad4-logic-families';
   SELECT id INTO qid FROM question WHERE content_key = 'jmaegcl-2023-86';
   IF qid IS NULL THEN
@@ -12912,78 +12834,6 @@ Option **(C)**.
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad4-logic-families');
-  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad4-converters';
-  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-q73';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '73')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'The number of comparisons carried out in a 4-bit flash-type A/D converter is', 'The number of comparisons carried out in a 4-bit flash-type A/D converter is
-', '**Answer: (B) 15.**
-
-### The idea
-The flash converter is like a ladder painted on a wall beside a child: you see at **one** glance how high it reaches. For 16 steps you need 15 lines between them. At each line sits one comparator, and all look at the same time.
-
-```formula
-$$\text{comparators} = 2^n-1$$
-```
-
-### This question
-$2^4-1 = 15$. Option **(B)**.
-
-### Why not the others
-- **(A) 16** is the number of steps, not of lines between them. The great trap.
-- **(C) 4** is the count for the **successive approximation** type.
-- **(D) 3** is a 2-bit flash.
-
-```remember
-**Flash: fastest, but the parts double with every bit** (8 bits: 255). Resistors in the ladder: $2^n$ = 16. SAR: $n$ steps. Dual slope: slowest, most exact.
-```
-
-**Asked before (APSC):** Forest 2025 Q73.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-q73', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The number of comparisons carried out in a 4-bit flash-type A/D converter is'), stem_md = 'The number of comparisons carried out in a 4-bit flash-type A/D converter is
-', solution_md = '**Answer: (B) 15.**
-
-### The idea
-The flash converter is like a ladder painted on a wall beside a child: you see at **one** glance how high it reaches. For 16 steps you need 15 lines between them. At each line sits one comparator, and all look at the same time.
-
-```formula
-$$\text{comparators} = 2^n-1$$
-```
-
-### This question
-$2^4-1 = 15$. Option **(B)**.
-
-### Why not the others
-- **(A) 16** is the number of steps, not of lines between them. The great trap.
-- **(C) 4** is the count for the **successive approximation** type.
-- **(D) 3** is a 2-bit flash.
-
-```remember
-**Flash: fastest, but the parts double with every bit** (8 bits: 255). Resistors in the ladder: $2^n$ = 16. SAR: $n$ steps. Dual slope: slowest, most exact.
-```
-
-**Asked before (APSC):** Forest 2025 Q73.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-q73', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '73', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('73');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '16', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '15', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad4-converters');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad4-logic-families';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-16';
@@ -13179,7 +13029,7 @@ First NAND: $\overline{PQ}$. Second: $\overline{RS}$. Joined: $\overline{PQ}\cdo
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '81'), ('GATE-2015', 'S1-Q50')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '81'), ('GATE-2015', 'S1-Q50'), ('APDCL-2023', '16')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -13277,7 +13127,8 @@ One clock, one bit, from the largest down: too big → 0, not too big → 1. An 
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '81', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q50', qid, 2, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('81', 'S1-Q50');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '16', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('81', 'S1-Q50', '16');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1010 0000', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1100 0000', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -13368,7 +13219,7 @@ Option **(B)**.
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-1994', '1.16')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-1994', '1.16'), ('FOREST-2025', '73')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -13453,7 +13304,8 @@ Speed: **flash** > successive approximation > dual slope. Accuracy against noise
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-73', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '1.16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.16');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '73', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.16', '73');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '8', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -16177,68 +16029,6 @@ Use: **buffer** between a weak source and a heavy load.
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad6-bjt');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad6-bjt';
-  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-67';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '67')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'In a transistor circuit shown in Fig. 7 below, the collector to ground voltage is +20 V. The possible condition is (Figure in words: the collector goes...', 'In a transistor circuit shown in Fig. 7 below, the collector to ground voltage is +20 V. The possible condition is
-
-*(Figure in words: the collector goes through 10 kΩ to +20 V; the base goes through 47 kΩ to +10 V; the emitter goes to ground.)*
-', '**Answer: (B) emitter to ground connection open.**
-
-### The idea
-Collector at the full 20 V = no voltage lost in the 10 kΩ = **no collector current**.
-
-### This question
-With the base driven, it should conduct. Without a way out at the emitter it cannot. Option **(B)**.
-
-### Why not the others
-- **(A)** then 0 V. The great trap.
-- **(C)** no link to the 20 V. **(D)** about 0.7 V.
-
-```remember
-**Fault finding: full supply at the collector → transistor off or open.**
-```
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'eiped-2024-67', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a transistor circuit shown in Fig. 7 below, the collector to ground voltage is +20 V. The possible condition is (Figure in words: the collector goes...'), stem_md = 'In a transistor circuit shown in Fig. 7 below, the collector to ground voltage is +20 V. The possible condition is
-
-*(Figure in words: the collector goes through 10 kΩ to +20 V; the base goes through 47 kΩ to +10 V; the emitter goes to ground.)*
-', solution_md = '**Answer: (B) emitter to ground connection open.**
-
-### The idea
-Collector at the full 20 V = no voltage lost in the 10 kΩ = **no collector current**.
-
-### This question
-With the base driven, it should conduct. Without a way out at the emitter it cannot. Option **(B)**.
-
-### Why not the others
-- **(A)** then 0 V. The great trap.
-- **(C)** no link to the 20 V. **(D)** about 0.7 V.
-
-```remember
-**Fault finding: full supply at the collector → transistor off or open.**
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-67', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '67', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('67');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'collector-emitter terminal shorted', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'emitter to ground connection open', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '10 kΩ resistor open', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'collector-based terminal shorted', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad6-bjt');
-  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad6-bjt';
   SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-73';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -17668,121 +17458,6 @@ As much plus as minus: 0. Option **(A)**.
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad6-mosfet-feedback');
-  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad7-filters-oscillators';
-  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-9';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '9')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'The circuit shown below is an example of', 'The circuit shown below is an example of
-
-![Inverting op-amp: R1 at the input, R2 and C in parallel in the feedback path](fig:q-apdcl2023-9)
-', '**Answer: (A) low-pass filter.**
-
-### The idea
-Ask at the two ends: what does the circuit do with very slow and with very fast signals? The capacitor lies in the **feedback**, beside $R_2$.
-- Slow: the capacitor is a gap. Gain $-\dfrac{R_2}{R_1}$. It passes.
-- Fast: the capacitor is a wire. Feedback resistance zero, gain **zero**. Blocked.
-
-### This question
-Slow passes, fast does not. Option **(A)**.
-
-### Why not the others
-- **(C) high-pass** has the capacitor in the **input** path, in series with $R_1$. The great trap.
-- **(B) band-pass** has one in each place.
-- **(D) notch**: a more complicated net.
-
-```remember
-**C in the feedback → low-pass. C at the input → high-pass.** Corner: $\omega = \dfrac{1}{R_2C}$. Without $R_2$ it would be the integrator.
-```
-
-**Asked before (APSC):** APDCL 2023 electrical Q9.
-', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-9', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The circuit shown below is an example of'), stem_md = 'The circuit shown below is an example of
-
-![Inverting op-amp: R1 at the input, R2 and C in parallel in the feedback path](fig:q-apdcl2023-9)
-', solution_md = '**Answer: (A) low-pass filter.**
-
-### The idea
-Ask at the two ends: what does the circuit do with very slow and with very fast signals? The capacitor lies in the **feedback**, beside $R_2$.
-- Slow: the capacitor is a gap. Gain $-\dfrac{R_2}{R_1}$. It passes.
-- Fast: the capacitor is a wire. Feedback resistance zero, gain **zero**. Blocked.
-
-### This question
-Slow passes, fast does not. Option **(A)**.
-
-### Why not the others
-- **(C) high-pass** has the capacitor in the **input** path, in series with $R_1$. The great trap.
-- **(B) band-pass** has one in each place.
-- **(D) notch**: a more complicated net.
-
-```remember
-**C in the feedback → low-pass. C at the input → high-pass.** Corner: $\omega = \dfrac{1}{R_2C}$. Without $R_2$ it would be the integrator.
-```
-
-**Asked before (APSC):** APDCL 2023 electrical Q9.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('9');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'low-pass filter', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'band-pass filter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'high-pass filter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'notch filter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-apdcl2023-9', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 200">
-<g transform="translate(30,0)">
-<polygon points="170.0,90.0 170.0,150.0 230.0,120.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<text x="179.0" y="105.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
-<text x="179.0" y="135.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
-<text x="200.0" y="124.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">A</text>
-<circle cx="30.0" cy="105.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="16.0" y="110.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">V<tspan baseline-shift="sub" font-size="9">in</tspan></text>
-<line x1="34.0" y1="105.0" x2="60.0" y2="105.0" stroke="currentColor" stroke-width="1.5"/>
-<polyline points="60.0,105.0 66.0,105.0 70.0,110.0 78.0,100.0 86.0,110.0 94.0,100.0 102.0,110.0 110.0,100.0 114.0,105.0 120.0,105.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<line x1="120.0" y1="105.0" x2="170.0" y2="105.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="90.0" y="91.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R₁</text>
-<circle cx="140.0" cy="105.0" r="3" fill="currentColor"/>
-<line x1="140.0" y1="105.0" x2="140.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="140.0" y1="30.0" x2="175.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
-<polyline points="175.0,30.0 180.0,30.0 183.3,35.0 190.0,25.0 196.7,35.0 203.3,25.0 210.0,35.0 216.7,25.0 220.0,30.0 225.0,30.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<line x1="225.0" y1="30.0" x2="260.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="200.0" y="16.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R₂</text>
-<circle cx="140.0" cy="65.0" r="3" fill="currentColor"/>
-<line x1="140.0" y1="65.0" x2="194.0" y2="65.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="194.0" y1="65.0" x2="196.0" y2="65.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="196.0" y1="54.0" x2="196.0" y2="76.0" stroke="currentColor" stroke-width="1.8"/>
-<line x1="204.0" y1="54.0" x2="204.0" y2="76.0" stroke="currentColor" stroke-width="1.8"/>
-<line x1="204.0" y1="65.0" x2="206.0" y2="65.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="206.0" y1="65.0" x2="260.0" y2="65.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="200.0" y="47.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C</text>
-<line x1="260.0" y1="30.0" x2="260.0" y2="120.0" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="260.0" cy="65.0" r="3" fill="currentColor"/>
-<circle cx="260.0" cy="120.0" r="3" fill="currentColor"/>
-<line x1="230.0" y1="120.0" x2="300.0" y2="120.0" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="304.0" cy="120.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="312.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">V<tspan baseline-shift="sub" font-size="9">out</tspan></text>
-<line x1="170.0" y1="135.0" x2="140.0" y2="135.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="140.0" y1="135.0" x2="140.0" y2="175.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="140.0" y1="175.0" x2="140.0" y2="183.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="131.0" y1="183.0" x2="149.0" y2="183.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="134.0" y1="187.0" x2="146.0" y2="187.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="137.0" y1="191.0" x2="143.0" y2="191.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="206.0" y="100.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">+15 V</text>
-<text x="206.0" y="152.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">−15 V</text>
-</g>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad7-filters-oscillators');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad7-circuits';
   SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-87';

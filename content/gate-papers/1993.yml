@@ -81,27 +81,6 @@ questions:
       2. So the system is **uncontrollable**. Nothing is said about outputs (observability) or about stability.
 
       **Answer: (B).**
-  - n: "6.4"
-    marks: 1
-    type: MCQ
-    difficulty: 2
-    topic: sg2-convolution
-    status: REVIEWED
-    stem: |
-      $s(t)$ is the step response and $h(t)$ is the impulse response of a system. Its response $y(t)$ for any input $u(t)$
-      is given by
-    options:
-      - {label: A, md: '$\dfrac{d}{dt}\displaystyle\int_0^t s(t - \tau)u(\tau)\,d\tau$', correct: true}
-      - {label: B, md: '$\displaystyle\int_0^t s(t - \tau)u(\tau)\,d\tau$'}
-      - {label: C, md: '$\displaystyle\int_0^t\int_0^t s(t - \tau_1)u(\tau_1)\,d\tau_1\,dt$'}
-      - {label: D, md: '$\dfrac{d}{dt}\displaystyle\int_0^t h(t - \tau)u(\tau)\,d\tau$'}
-    solution: |
-      **Idea used:** $h = \dfrac{ds}{dt}$, and $y = h * u$. Differentiation can be moved outside the convolution: $y = \dfrac{d}{dt}(s * u)$.
-
-      1. So $y(t) = \dfrac{d}{dt}\int_0^t s(t - \tau)u(\tau)\,d\tau$ (this is Duhamel's integral).
-      2. (D) differentiates once too often (that is $dy/dt$); (B) is the response to the **integral** of u.
-
-      **Answer: (A).**
   - n: "6.5"
     marks: 1
     type: MCQ
@@ -167,6 +146,7 @@ questions:
       **Answer: (C).**
   - n: "6.11"
     marks: 1
+    also: [{code: APDCL-2023, q: "6", marks: 1}]
     type: MCQ
     difficulty: 1
     topic: me5-cro

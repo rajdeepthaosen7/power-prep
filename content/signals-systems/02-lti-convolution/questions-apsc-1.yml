@@ -36,10 +36,8 @@
 - key: forest-2025-80
   topic: sg2-convolution
   sources:
-  - code: FOREST-2025
-    q: '80'
-    marks: 1
-    primary: true
+    - {code: FOREST-2025, q: "80", marks: 1, primary: true}
+    - {code: GATE-2024, q: "15", marks: 1}
   type: MCQ
   nature: THEORY
   difficulty: 2

@@ -26585,7 +26585,7 @@ At $\omega$ = the pole (here 2) the phase is always −45° and the size is $\df
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '80')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '80'), ('GATE-2024', '15')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -26656,7 +26656,8 @@ $x(t) * x(-t)$: even, highest at $t = 0$, and that height is the energy.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'forest-2025-80', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '80', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('80');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '15', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('80', '15');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'It is an even signal', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'It is an odd signal', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -27196,7 +27197,7 @@ $\dfrac{1}{s + a} \leftrightarrow e^{-at}\,u(t)$. The $u(t)$ is part of the **an
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-impulse-step');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-impulse-step';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-eigen';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2008-3';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -27266,9 +27267,9 @@ LTI: same frequency, same decay. Only **size and phase** change.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\beta$ need not be equal to $\alpha$ and $v$ need not be equal to $\omega$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-impulse-step');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-eigen');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-impulse-step';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-eigen';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2018-16';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -27346,7 +27347,7 @@ So $k = H(s)$.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$kH(\omega)$, where $k$ is an eigenvalue and $H(\omega)$ is a frequency response of the system', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-impulse-step');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-eigen');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-causality-stability';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2008-19';
@@ -27684,62 +27685,6 @@ A change of variable in an integral always brings a factor from **dτ**. Check w
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-convolution');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-convolution';
-  SELECT id INTO qid FROM question WHERE content_key = 'gate-2024-15';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2024', '15')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'Suppose signal $y(t)$ is obtained by the time-reversal of signal $x(t)$, i.e., $y(t) = x(-t)$. Which one of the following options is always true for the...', 'Suppose signal $y(t)$ is obtained by the time-reversal of signal $x(t)$, i.e., $y(t) = x(-t)$. Which one of the following options is always true for the convolution of $x(t)$ and $y(t)$?
-', '**Answer: (A) It is an even signal.**
-
-### The idea
-A signal convolved with its own mirror image: this measures how much the signal looks like itself when shifted by $t$ (**autocorrelation**). Shifting to the left or right by the same amount is the same comparison.
-
-### This question
-$z(-t) = z(t)$: even. Option **(A)**.
-
-### Why not the others
-**(C)**, **(D)** if $x$ is causal, its mirror is anti-causal, and the result spreads over both sides: neither. **(B)** no; at $t = 0$ stands the energy.
-
-```remember
-**Autocorrelation: even, largest at 0, value there = energy.** In frequency: $|X|^2$.
-```
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2024-15', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Suppose signal $y(t)$ is obtained by the time-reversal of signal $x(t)$, i.e., $y(t) = x(-t)$. Which one of the following options is always true for the...'), stem_md = 'Suppose signal $y(t)$ is obtained by the time-reversal of signal $x(t)$, i.e., $y(t) = x(-t)$. Which one of the following options is always true for the convolution of $x(t)$ and $y(t)$?
-', solution_md = '**Answer: (A) It is an even signal.**
-
-### The idea
-A signal convolved with its own mirror image: this measures how much the signal looks like itself when shifted by $t$ (**autocorrelation**). Shifting to the left or right by the same amount is the same comparison.
-
-### This question
-$z(-t) = z(t)$: even. Option **(A)**.
-
-### Why not the others
-**(C)**, **(D)** if $x$ is causal, its mirror is anti-causal, and the result spreads over both sides: neither. **(B)** no; at $t = 0$ stands the energy.
-
-```remember
-**Autocorrelation: even, largest at 0, value there = energy.** In frequency: $|X|^2$.
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('15');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'It is an even signal.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'It is an odd signal.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'It is a causal signal.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'It is an anti-causal signal.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-convolution');
-  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-impulse-step';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2013-3';
   IF qid IS NULL THEN
@@ -28028,7 +27973,7 @@ S. If the impulse response $0 < |h[n]| < 1$ for all $n$, then the LTI system is 
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-causality-stability');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-impulse-step';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-eigen';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2007-9';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -28086,7 +28031,7 @@ Option **(D)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$F$ must be a “sine” or “cosine” function with $\omega_1 = \omega_2$.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-impulse-step');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-eigen');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-causality-stability';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-12';
