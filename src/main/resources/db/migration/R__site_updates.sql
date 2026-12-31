@@ -721,6 +721,7 @@ INSERT INTO site_update_line(update_key, pos, text) VALUES
   ('2026-12-31-fields-ch4-full', 2, 'With this the whole Fields subject has full notes.'),
   ('2026-12-31-gate-2022-whole-paper', 1, 'The six growing GATE mocks now use the papers of 2010 to 2021, so GATE 2022 is new when it is taken whole.'),
   ('2026-12-31-gate-2022-whole-paper', 2, 'From 4 to 26 January its questions also stay out of mocks and practice sets that the portal puts together.'),
+  ('2026-12-31-gate-2022-whole-paper', 3, 'Inside each chapter the questions of a growing mock are spread over the topics, not taken at random.'),
   ('2026-12-31-gate-full-1', 1, '248 GATE past questions in the first chapters of every subject now have a full solution: the idea, the steps, why the other options are wrong, and one line to remember.'),
   ('2026-12-31-gate-full-2', 1, '355 more GATE past questions in the chapters of growing mocks 2 and 3 (dc machines, rectifiers, transmission lines, load flow, counters, probability and more) now have a full solution with the idea, the steps and why the other options are wrong.'),
   ('2026-12-31-gate-full-3', 1, '296 more GATE past questions in the chapters of growing mocks 4 and 5 (choppers, diodes and Zener, induction motors, governor and swing, Fourier transform, vectors, Nyquist plots, starting and speed control of motors, alternators, inverters and more) now have a full solution with the idea, the steps and why the other options are wrong.'),

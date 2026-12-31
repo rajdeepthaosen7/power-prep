@@ -22,10 +22,13 @@ import java.util.stream.Collectors;
  * 0, 10 and then 20 marks, never more, so the new chapters keep 85, 75 and then 65 (owner, 29 Dec 2026).
  *
  * <p><b>New chapters</b>: they share the places by the square root of what GATE asked from them, so a big chapter gets more and a small
- * one still comes. New questions first, then those that went wrong, then those known, the oldest first. The maths chapter has its own
- * places. <b>Old chapters</b>: about half are questions that went wrong or were left blank, the rest questions not asked yet, more of
+ * one still comes. New questions first, then those that went wrong, then those known. The maths chapter has its own places. <b>Old chapters</b>: about half are questions that went wrong or were left blank, the rest questions not asked yet, more of
  * them from the weak chapters; their few places are drawn by lot, or the biggest chapters would take them every time. Only a question
  * that went wrong can come in a second growing mock.
+ *
+ * <p><b>Inside a chapter</b> the questions are spread over its topics (owner, 31 Dec 2026: "are you also taking care of holistic
+ * coverage?"): a topic comes twice only when no other has a fitting question left. First the topics that no growing mock has asked,
+ * then the ones GATE asked most.
  *
  * <p>Linked questions (one figure or data for both) are taken together, in their order, or not at all.
  */
@@ -62,6 +65,10 @@ final class GrowingMockPicker {
             int two = (int) questions.stream().filter(c -> c.marks() == 2).count();
             return new Places(questions.size() - two, two);
         }
+        boolean linked() { return questions.size() > 1; }
+        Candidate first() { return questions.get(0); }
+        String topic() { return first().topic(); }
+        int marks() { return first().marks(); }
         boolean any(Predicate<Candidate> p) { return questions.stream().anyMatch(p); }
         boolean all(Predicate<Candidate> p) { return questions.stream().allMatch(p); }
         <T extends Comparable<T>> T most(Function<Candidate, T> of) { return questions.stream().map(of).max(Comparator.naturalOrder()).orElseThrow(); }
@@ -74,6 +81,8 @@ final class GrowingMockPicker {
     private final List<Unit> units = new ArrayList<>();
     /** Asked in another growing mock, and taken for this one. */
     private final Set<Integer> used, taken = new HashSet<>();
+    /** By topic: its questions in this mock, those in the other growing mocks, and all that GATE asked. */
+    private final Map<String, Integer> here = new HashMap<>(), before = new HashMap<>(), asked = new HashMap<>();
     /** By chapter: how sure it is that a question of it goes wrong, from 0 to 1. */
     private final Map<String, Double> weakness;
 
@@ -84,6 +93,10 @@ final class GrowingMockPicker {
         this.random = random;
         this.used = all.stream().filter(Candidate::used).map(Candidate::id).collect(Collectors.toSet());
         this.weakness = all.stream().collect(Collectors.groupingBy(Candidate::key, Collectors.collectingAndThen(Collectors.toList(), GrowingMockPicker::weakness)));
+        for (Candidate c : all) {
+            asked.merge(c.topic(), 1, Integer::sum);
+            if (c.used()) before.merge(c.topic(), 1, Integer::sum);
+        }
         Map<Integer, Candidate> byId = all.stream().collect(Collectors.toMap(Candidate::id, c -> c));
         Set<Integer> inPair = new HashSet<>();
         for (List<Integer> ids : linked) {
@@ -152,11 +165,54 @@ final class GrowingMockPicker {
             Unit next = next(byChapter, k -> share.get(k) / (has.getOrDefault(k, 0) + 0.5), lot != null, left, marks);
             if (next == null) { marks--; continue; }
             left = left.minus(next.places());
-            next.questions().forEach(c -> taken.add(c.id()));
             has.merge(chapterOf(next), next.questions().size(), Integer::sum);
-            out.add(next);
+            add(out, next);
         }
+        for (Unit twice : List.copyOf(out)) bringMissedTopic(out, twice, byChapter.get(chapterOf(twice)));
         return out;
+    }
+
+    private void add(List<Unit> out, Unit u) {
+        out.add(u);
+        for (Candidate c : u.questions()) {
+            taken.add(c.id());
+            here.merge(c.topic(), 1, Integer::sum);
+        }
+    }
+
+    private void remove(List<Unit> out, Unit u) {
+        out.remove(u);
+        for (Candidate c : u.questions()) {
+            taken.remove(c.id());
+            here.merge(c.topic(), -1, Integer::sum);
+        }
+    }
+
+    /**
+     * The 2-mark places are filled first, so a topic with only 2-mark questions can miss its place while another topic comes twice. Then
+     * a question goes out for it: one of the topic that is there {@code twice}, or one of a third topic that has another question with
+     * the marks of {@code twice}.
+     */
+    private void bringMissedTopic(List<Unit> out, Unit twice, List<Unit> chapter) {
+        if (twice.linked() || here.get(twice.topic()) < 2) return;
+        List<Unit> free = chapter.stream().filter(u -> !u.linked() && isFree(u) && rank(u.first()) <= rank(twice.first())).toList();
+        for (Unit missed : free.stream().filter(u -> here.getOrDefault(u.topic(), 0) == 0).sorted(byTopic()).toList()) {
+            if (missed.marks() == twice.marks()) {
+                remove(out, twice);
+                add(out, missed);
+                return;
+            }
+            for (Unit third : List.copyOf(out)) {
+                if (third.linked() || third.marks() != missed.marks() || !chapter.contains(third)) continue;
+                Unit other = free.stream().filter(u -> u.topic().equals(third.topic()) && u.marks() == twice.marks()).findFirst().orElse(null);
+                if (other == null || same.alike(other.first().id(), missed.first().id())) continue;
+                remove(out, twice);
+                remove(out, third);
+                add(out, missed);
+                add(out, other);
+                return;
+            }
+        }
     }
 
     private Unit next(Map<String, List<Unit>> byChapter, ToDoubleFunction<String> turn, boolean lot, Places left, int marks) {
@@ -165,17 +221,23 @@ final class GrowingMockPicker {
         Map<String, Double> order = new HashMap<>();
         chapters.forEach(k -> order.put(k, lot ? Math.log(1 - random.nextDouble()) / turn.applyAsDouble(k) : turn.applyAsDouble(k)));
         chapters.sort(Comparator.comparingDouble((String k) -> order.get(k)).reversed());
-        for (String k : chapters)
-            for (Unit u : byChapter.get(k)) {
-                Places p = u.places();
-                if (p.one() <= left.one() && p.two() <= left.two() && u.any(c -> c.marks() == marks) && isFree(u)) return u;
-            }
+        Predicate<Unit> fits = u -> u.places().one() <= left.one() && u.places().two() <= left.two() && u.any(c -> c.marks() == marks) && isFree(u);
+        for (String k : chapters) {
+            Unit best = byChapter.get(k).stream().filter(fits).min(byTopic()).orElse(null);
+            if (best != null) return best;
+        }
         return null;
+    }
+
+    /** New before wrong before known; then the topic with the fewest questions here, and in the other growing mocks; then the biggest topic. */
+    private Comparator<Unit> byTopic() {
+        return Comparator.comparing((Unit u) -> u.most(GrowingMockPicker::rank)).thenComparing(u -> u.most(c -> here.getOrDefault(c.topic(), 0)))
+            .thenComparing(u -> u.most(c -> before.getOrDefault(c.topic(), 0))).thenComparing(u -> -u.most(c -> asked.get(c.topic())));
     }
 
     /** Where it counts: its new chapter, when it has one. */
     private String chapterOf(Unit u) {
-        return u.questions().stream().map(Candidate::key).filter(mock.chapters()::contains).findFirst().orElse(u.questions().get(0).key());
+        return u.questions().stream().map(Candidate::key).filter(mock.chapters()::contains).findFirst().orElse(u.first().key());
     }
 
     /** Nothing nearly the same is in this mock, nor, for a question that is not asked again, in another growing one. */

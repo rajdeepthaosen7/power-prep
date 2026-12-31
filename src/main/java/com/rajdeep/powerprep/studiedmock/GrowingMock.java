@@ -74,7 +74,7 @@ public record GrowingMock(int no, String maths, Set<String> chapters) {
      * A past question one of them may ask. {@code used}: already in one of the user's growing mocks. {@code knew}: the latest answer
      * was right and sure; null: never seen.
      */
-    record Candidate(int id, String subject, String chapter, int marks, boolean used, Boolean knew, Instant lastAt, boolean explained) {
+    record Candidate(int id, String subject, String chapter, String topic, int marks, boolean used, Boolean knew, Instant lastAt, boolean explained) {
         String key() { return subject + "/" + chapter; }
     }
 
