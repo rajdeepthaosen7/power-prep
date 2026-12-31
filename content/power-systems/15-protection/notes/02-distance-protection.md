@@ -12,6 +12,23 @@ $2$ pu
 :::step (b) $1/(0.4 + 0.1)$
 $2$ pu
 :::answer $\ans{\text{both } 2\ \text{pu}}$. An overcurrent relay sees the same current for faults 75 % of a line apart.
+:::more **Two callers sound equally loud:** one stands near and whispers, the other shouts from afar.
+
+**Wrong turns**
+- "Far fault, smaller current: always."
+- Z_s left out.
+
+**What the distance relay sees:** (a) V = 1 − 2 · 0.1 = 0.8: 0.8/2 = 0.4 ✓ end of the line; (b) V = 1 − 2 · 0.4 = 0.2: 0.1 ✓ a quarter: clearly apart.
+
+**So two measured values (V and I) beat one** ✓.
+
+**When does the source change?** At night few generators run: Z_s doubles: an overcurrent relay set for the day becomes blind ✓.
+
+**SIR** = Z_s/Z_line: (a) 0.25, (b) 1: above 4 voltage at the relay gets small: difficult ✓ expert word.
+
+**Beyond the end of the line** a fault gives > 0.4: relay does not trip: natural selectivity ✓.
+
+**Fault at the bus itself:** V = 0: memory voltage used.
 :::remember **V/I shows the distance, I does not.**
 ```
 
@@ -42,6 +59,24 @@ $0.8\times0.2 = 0.16$ pu
 :::step Fault exactly at the reach point: current
 $I = \dfrac{V}{X_{reach}} = \dfrac{1}{0.16} = 6.25$ pu
 :::answer $\ans{6.25\ \text{pu}}$. A fault inside the reach gives more current and the relay operates; a fault beyond gives less.
+:::more **A tape measure of 0.16:** what lies within trips.
+
+**Wrong turns**
+- 1/0.2 = 5: whole line ✓: next door option.
+- 0.8/0.2 = 4.
+- Source reactance: not given: "voltage at the bus is 1".
+
+**Fault at the far end:** 5 pu: no instant trip ✓: zone 2.
+
+**Middle:** 10 pu.
+
+**Why only 80%?** Errors of CT, VT, line data: ±10 to 15%: never reach over the next bus ✓.
+
+**With a source reactance of 0.1:** the relay still measures V/I = 0.16, but the current is 1/0.26 = 3.85 ✓: threshold current depends on the source, reach does not: this is the sense of the thing.
+
+**In-feed from the other side:** relay sees too far (under-reach) ✓: MCQ: in-feed → under-reach.
+
+**Series capacitor** in the line: reach seems shorter: over-reach ✓.
 :::remember **I = V/(0.8X).**
 ```
 
@@ -85,6 +120,29 @@ $\sqrt{4.25^2 + 0.97^2} = 4.37 > 4$: outside
 :::step Reactance setting $8\sin75^\circ$
 $7.73\ \Omega > 4.83$: inside
 :::answer $\ans{\text{mho does not operate; reactance relay operates}}$
+:::more **A round window and a horizontal fence:** the arc pushes the point sideways: out of the round window, but still below the fence.
+
+**Wrong turns**
+- |Z| = 7.16 < 8: so trips ✓: the trap: 8 holds only in the direction of 75°.
+- Arc added at 75°.
+
+**Formula test for mho:** |Z| < Z_set cos(75° − φ): φ = 42.4°: 8 · cos 32.6° = 6.74 < 7.16: outside ✓ quick way without a centre.
+
+**Largest arc it bears at 5 Ω:** about 3.6 Ω ✓: just missed.
+
+**Three shapes**
+
+| | good for | weakness |
+|---|---|---|
+| reactance | short lines, arcs | no direction; trips on load swings |
+| mho | long lines | arcs |
+| impedance | medium | no direction |
+
+✓ the MCQ of the topic.
+
+**Quadrilateral** in digital relays: takes both.
+
+**Warrington:** arc resistance grows with length and wind, falls with current ✓.
 :::remember **Short line, much arc: reactance relay. Long line: mho.**
 ```
 
@@ -119,6 +177,22 @@ $14\ \Omega$, about 0.3 s
 :::step Zone 3: $10 + 8 + 0.25\times8$
 $20\ \Omega$, about 1 s
 :::answer $\ans{8\ \Omega,\ 14\ \Omega,\ 20\ \Omega}$
+:::more **Three watch circles:** my house, my street, my quarter; the wider, the more patient.
+
+**Wrong turns**
+- Zone 2: 50% of (AB + BC).
+- Zone 3 = 26: all.
+- Zone 1 = 100%.
+
+**Why must zone 2 reach over B?** To cover the last 20% of AB and the bus B ✓: at least 120% of AB.
+
+**Why not over the end of BC's zone 1?** BC's relay covers 6.4 of 8: zone 2 ends at 4: no conflict ✓.
+
+**Fault at 9 Ω:** A trips after 0.3 s, but B's end sees it in zone 1 at once: carrier signal ("transfer trip") makes both instant ✓.
+
+**If BC were only 3 Ω:** zone 2 at 11.5: 115%: too little: compromise: short next line is a known trouble.
+
+**Load must stay outside:** zone 3 is the widest circle: heavy load at low voltage may enter: blackouts (2003 USA; 2012 India) ✓.
 :::remember **80 %, then + 50 % of the next, then beyond it.**
 ```
 
@@ -157,6 +231,22 @@ $2$
 :::step (b) Divide by $I_a + 2I_a/3 = 1.667I_a$
 $j16.67/1.667 = j10\ \Omega$
 :::answer $\ans{\text{(a) } j16.67\ \Omega,\ \text{(b) } j10\ \Omega}$. Only the compensated relay finds the middle of the line.
+:::more **A road with a toll for the way back:** the relay must know the toll to know the distance.
+
+**Wrong turns**
+- 16.67 believed: zone 1 (80%) would not trip for a fault in the middle ✓: that is the danger.
+- k = 60/20.
+- k · I_a.
+
+**Check:** V_a = I₁xZ₁ + I₂xZ₁ + I₀xZ₀ = (I_a/3) · 0.5 · (20 + 20 + 60) = 16.67 I_a ✓.
+
+**Phase-to-phase faults:** V_ab/(I_a − I_b) = xZ₁ directly ✓: no toll: three such elements + three for earth: six in all ✓ MCQ.
+
+**In practice** one writes K = (Z₀ − Z₁)/(3Z₁) = 0.667 with the residual current 3I₀ ✓: same thing.
+
+**Two lines on one tower:** mutual zero sequence: further error of 10 to 15%.
+
+**With fault resistance:** compensated reading has + R_f/1.667.
 :::remember **Plain relay: always V/I, whatever that is. To get the distance for an earth fault, add $kI_0$.**
 ```
 

@@ -37,6 +37,24 @@ The gain shall be between −10 and −25. $R_F$ may be at most 1 MΩ. The input
 :::step Largest $R_F$, smallest gain.
 $1\ \text{M}/10$
 :::answer $\ans{R_1 = 100\ \text{k}\Omega}$
+:::more **The door is as wide as the first resistor:** want little current in, make it large.
+
+**Wrong turns**
+- 1 M/25 = 40 kΩ: fits gain 25, but smaller R_in ✓.
+- Infinite.
+- R₁ = 1 MΩ.
+
+**How is the range set?** R₁ = 100 kΩ fixed, R_F from 1 MΩ up to 2.5 MΩ? Not allowed: max 1 MΩ. So for −25 the R₁ must be 40 kΩ ✓: read: largest possible within the allowed range: gain −10 with 100 kΩ.
+
+**Need more?** T network (next), or a follower in front ✓.
+
+**Why is R_F limited?** Bias current 80 nA · 1 MΩ = 80 mV of error ✓; noise; stray capacitance.
+
+**Compensation:** resistor R₁ ∥ R_F at the + input ✓: MCQ: "purpose?".
+
+**Source with 10 kΩ of its own:** adds to R₁: gain 9.1.
+
+**Non-inverting** does not have this problem.
 :::remember **R_in of an inverting amplifier is R₁, not infinite.**
 ```
 
@@ -52,6 +70,26 @@ T is at $-10$ V
 :::step 11 mA through the last 10 kΩ.
 $-10 - 110 = -120$ V
 :::answer $\ans{-120}$
+:::more **A river that takes in a side stream:** first 1, then 11.
+
+**Wrong turns**
+- −20: series 10 + 10.
+- −10 · 11 = −110: the first −10 V forgotten ✓.
+- 1 kΩ in parallel with something.
+
+**Formula:** −(R₂ + R₄ + R₂R₄/R₃)/R₁ = −(10 + 10 + 100)/1 = −120 ✓: star-delta transformation behind it.
+
+**With a single resistor:** 120 kΩ: here no gain; but with R₁ = 1 MΩ one would need 120 MΩ: T does it with 10 MΩ-class parts ✓.
+
+**Price:** offset and noise are amplified about eleven times more ✓.
+
+**v_i = 0.1 V:** −12 V: near the rail.
+
+**If R₃ → ∞:** −20 ✓ test.
+
+**Method:** walking with the current is quicker than any formula: works for ladders of all lengths ✓.
+
+**The next example** is the same with the signal at +.
 :::remember **A T gives a large gain with small resistors.**
 ```
 
@@ -78,6 +116,26 @@ $1 + 2 = 3$
 :::step Output, inside ±10?
 $6$ V, yes
 :::answer $\ans{6\ \text{V}}$
+:::more **A recipe for three guests in a pot for ten:** fits; for four guests not.
+
+**Wrong turns**
+- −4.
+- 2 · 2 = 4.
+- Rails ignored ✓: habit: last look.
+
+**With the load** of 1 kΩ: 6 mA: fine.
+
+**Largest input:** 3.33 V ✓.
+
+**With 4 V:** output 10 (or about 9 real): then v₋ = 3.33 ≠ 4: virtual short lost ✓: likely follow-up: "find v₋".
+
+**Current in the divider:** 2 V/R.
+
+**If the 2 V source has 10 kΩ:** no change: no input current ✓.
+
+**A sine of 4 V peak:** top cut at 10 V: from 56° to 124° ✓.
+
+**Gain by the lever picture:** pivot at ground, 2 V at arm R, output at arm 3R: 6 ✓: seesaw: helpful for all non-inverting.
 :::remember **With 4 V at the input it would be 12: the answer would be the rail.**
 ```
 
@@ -93,6 +151,26 @@ T is at 2 V
 :::step Output.
 $2 + 3 = 5$ V for 2 V
 :::answer $\ans{v_o = 2.5\,v_s}$
+:::more **Climbing a ladder with equal rungs:** 1, 1, 2, 3, 5: Fibonacci!
+
+**Wrong turns**
+- v₊ = v_s ✓: divider halves it.
+- 5.
+- T treated as ground.
+
+**Walk:** − at 1 V; 1 mA; T at 2 V; 2 mA down; 3 mA; output 5 V ✓: ratio 5/2 = 2.5.
+
+**One more rung:** 8 mA, output 13 V ✓: 1, 2, 5, 13: every second Fibonacci number.
+
+**No formula needed:** choose easy numbers and walk ✓: linear circuits allow any start value: the best trick of the lesson.
+
+**Input resistance:** 4R.
+
+**Compare with example 2:** there the start is a current, here a voltage; the walk is the same.
+
+**With rails ±10:** v_s up to 4 V.
+
+**Time** 40 seconds against 4 minutes with node equations.
 :::remember **Choose easy numbers and climb.**
 ```
 
@@ -116,6 +194,26 @@ $V_+ = 0.8V_1 + 0.2V_2$
 :::step Gain for +, gain for −.
 $10$ and $-9$
 :::answer $\ans{8V_1 + 2V_2 - 9V_3}$
+:::more **Three voices, one after another:** the others are switched to ground.
+
+**Wrong turns**
+- Weights reversed: 0.2 and 0.8 ✓: the smaller resistor pulls more.
+- +9 instead of 10.
+- V₁ and V₂ sums without divider.
+
+**V₊ by Millman:** (V₁/1 + V₂/4)/(1 + ¼) = 0.8V₁ + 0.2V₂ ✓.
+
+**Check with equal inputs of 1 V:** V₊ = 1; output 10 − 9 = 1 ✓ (difference amplifier with equal signals: follower).
+
+**Sum of weights:** 8 + 2 − 9 = 1 ✓: always so if nothing leads from + to ground.
+
+**Numbers:** V₁ = 1, V₂ = 1, V₃ = 1.5: −3.5.
+
+**Resistor from + to ground of 4 Ω:** weights: 0.667, 0.167: new sum.
+
+**Ohm values** in the exam are unreal: ratios only ✓.
+
+**Non-inverting adder:** weights influence each other; inverting adder: independent ✓ MCQ.
 :::remember **Weights at +: the other resistor over the sum.**
 ```
 
@@ -143,6 +241,26 @@ $0.091$ and $9.665$
 :::step Ratio.
 $20\log106$
 :::answer $\ans{40.5\ \text{dB}}$
+:::more **Two scales that should be equal, but are 5% off:** the difference scale then also weighs the wind.
+
+**Wrong turns**
+- "Difference amplifier: CMRR infinite."
+- 10 log.
+- Only gains subtracted.
+
+**Finish:** A_c = 0.091; A_d = (9.619 + 9.710)/2 = 9.665; ratio 106; 40.5 dB ✓.
+
+**Estimate:** CMRR ≈ (1 + G)/(total mismatch): (1 + 10)/(0.105) = 105 ✓: 1% resistors with gain 10: at worst 11/0.04 = 275: 49 dB ✓ rule: resistors, not op-amps, limit.
+
+**Trim:** a small potentiometer in one arm.
+
+**Hum of 1 V:** 91 mV at the output.
+
+**Condition for perfection:** R₂/R₁ = R₄/R₃ ✓: ratios, not values.
+
+**Instrumentation amplifier** first amplifies the difference (×100), so CMRR grows by the same ✓: next example.
+
+**Strain gauge:** 2.5 V common, 5 mV signal: 60 dB at least.
 :::remember **A few per cent of mismatch destroy the CMRR. The op-amp was ideal!**
 ```
 
@@ -168,6 +286,26 @@ $R_G = 2R$, all other resistors $R$. Find the size of the gain.
 :::step Factor.
 $4R/2R = 2$
 :::answer $\ans{2}$
+:::more **A see-saw held by three equal pieces:** the middle one decides how strong.
+
+**Wrong turns**
+- 1 + 2R/R_G with R_G = R: 3.
+- 1 + 1/2 = 1.5: only one R counted: formula 1 + 2R/R_G = 1 + 1 = 2 ✓.
+- Second stage gain ≠ 1: here R, R: 1.
+
+**Why so good?** Common signal: no current in R_G: passes with gain 1; difference: gain 2 ✓; the last stage removes the common part.
+
+**One resistor sets the gain** ✓: R_G outside the chip: AD620: 1 + 49.4 k/R_G.
+
+**R_G → ∞:** gain 1; R_G = R/50: 101.
+
+**Input resistance** endless on both sides ✓: advantage over the simple difference amplifier.
+
+**Largest common voltage:** first stage must not hit the rail ✓: V_c ± G V_d/2.
+
+**Sign:** swap the inputs: −2.
+
+**Uses:** ECG, scales, thermocouples.
 :::remember **For the sign look which output goes to + of the last stage.**
 ```
 
@@ -203,6 +341,24 @@ $11$ V
 :::step Current through 1 MΩ into the circuit.
 $(1 - 11)/1\ \text{M} = -10\ \mu\text{A}$
 :::answer $\ans{R_{in} = -100\ \text{k}\Omega}$
+:::more **A shop that pays you for buying:** push voltage in, and current comes back.
+
+**Wrong turns**
+- +100 kΩ.
+- 1 MΩ: other end thought at ground ✓.
+- 1 MΩ/11 = 91 k.
+
+**Formula:** −R · R₁/R_f = −1 M · 10/100 = −100 kΩ ✓; or R/(1 − G) = 1 M/(1 − 11) ✓: Miller's theorem with positive gain: learn this one.
+
+**With gain exactly 1:** endless: **bootstrapping** ✓; gain below 1: larger than R; negative gain: smaller (Miller).
+
+**Stable?** Only if the source resistance is below 100 kΩ ✓: else positive feedback wins: latches.
+
+**Use:** cancels losses: oscillator: −R beside an LC with loss +R ✓; Howland current source.
+
+**Power:** 1 V, 10 µA: 10 µW from the op-amp's supply: no miracle.
+
+**Quick:** 1 V test source: always.
 :::remember **The source is paid instead of paying.**
 ```
 
@@ -227,6 +383,26 @@ its output is $2V_1$
 :::step Between $2V_1$ and $V_2$ there is one resistor, and the next has the same current.
 $V_{out} = V_2 + (V_2 - 2V_1)$
 :::answer $\ans{V_{out} = 2(V_2 - V_1):\ \text{gain } 2}$
+:::more **A chain walk:** from ground step by step to the output.
+
+**Wrong turns**
+- 1.
+- V_out = 2V₂ − V₁.
+- Signs of V_in.
+
+**Finish:** V_out = V₂ + (V₂ − 2V₁) = 2V₂ − 2V₁ = 2V_in ✓.
+
+**This is the two-op-amp instrumentation amplifier** ✓: saves one op-amp; both inputs endless.
+
+**With other ratios:** R₄/R₃ = R₁/R₂ needed for good CMRR; gain 1 + R₄/R₃ ✓.
+
+**Extra R_G between the two − inputs:** + 2R/R_G ✓.
+
+**Common voltage 3 V on both:** op-amp 1 gives 6 V; output 0 ✓: watch the rail of op-amp 1.
+
+**Weak point:** V₁ goes through two op-amps, V₂ through one: at high f no longer in step: CMRR falls ✓.
+
+**Test with numbers:** V₁ = 0, V₂ = 1: 2 ✓; V₁ = 1, V₂ = 0: −2 ✓.
 :::remember **A difference amplifier with infinite input resistance and only two op-amps.**
 ```
 

@@ -96,6 +96,32 @@ $2\pi - 1.8\pi = 0.2\pi$ rad/sample
 :::step Back to hertz: $f = \omega f_s/2\pi$
 $0.2\pi\times1000/2\pi = 100$ Hz
 :::answer $\ans{\omega = 1.8\pi,\ \text{same samples as } 0.2\pi \ (100\ \text{Hz})}$. Check with lesson 1's rule: $|900 - 1000| = 100$ Hz ✓.
+:::more **A clock hand photographed each 54 minutes:** it seems to go 6 minutes backward.
+
+**Wrong turns**
+- 0.9π: factor 2 forgotten.
+- 1.8π left as "highest frequency": in discrete time π is the fastest ✓.
+- −0.2π and 0.2π thought different: for a cosine the same.
+
+**Highest possible:** ω = π: +1, −1, +1: f_s/2 ✓.
+
+**Table**
+
+| f (at 1000 Hz) | ω |
+|---|---|
+| 0 | 0 |
+| 250 | π/2 |
+| 500 | π |
+| 900 | 1.8π = 0.2π |
+| 1000 | 2π = 0 |
+
+✓.
+
+**Is it periodic?** ω/2π = 0.1: a fraction: yes: 10 samples; cos(n) never ✓: a well-liked MCQ.
+
+**The original 900 Hz** cannot be won back: information is lost when sampling, not later.
+
+**Spectrum of each discrete signal** repeats every 2π: draw only −π to π.
 :::remember **ω = 2πf/f_s; above π take 2π − ω.**
 ```
 
@@ -184,6 +210,24 @@ $2 + 2 = 4$
 :::step At $\omega = \pi$: $\cos\pi = -1$
 $2 - 2 = 0$
 :::answer $\ans{X(e^{j\omega}) = 2 + 2\cos\omega}$; $\ans{4}$ at $\omega = 0$, $\ans{0}$ at $\omega = \pi$. Checks: at $\omega = 0$ the DTFT is just the sum of samples, $1 + 2 + 1 = 4$ ✓; at $\omega = \pi$ it is the alternating sum $1 - 2 + 1 = 0$ ✓. The result is real because the sequence is symmetric about $n = 0$.
+:::more **A small choir of three: one word from each.**
+
+**Wrong turns**
+- e^(−jω) for n = −1: sign: n = −1 gives e^(+jω) ✓.
+- 4 cos ω.
+- Value at π: 4.
+
+**Real and even in time → real and even in frequency** ✓ as in the continuous case.
+
+**Shifted to n = 0, 1, 2:** (2 + 2 cos ω)e^(−jω): same size, linear phase ✓.
+
+**As a square:** (1 + e^(−jω))² shifted: 4 cos²(ω/2) ✓: two averagers in a row (example 4).
+
+**Middle value:** x[0] = 2 = mean of X over a period ✓: (1/2π)∫X dω: often asked without calculating X.
+
+**Parseval:** 1 + 4 + 1 = 6 = (1/2π)∫|X|² = 4 + 2 ✓.
+
+**Filter view:** low-pass with zero at π, never negative: smoothing without ringing: used for images.
 :::remember **ω = 0: sum. ω = π: sum with changing signs.**
 ```
 
@@ -238,6 +282,33 @@ $\dfrac{1}{1 - 0.5e^{-j\omega}}$
 :::step A delay of 2 multiplies by $e^{-j\omega k}$ with $k = 2$
 $e^{-j2\omega}$
 :::answer $\ans{X(e^{j\omega}) = \dfrac{e^{-j2\omega}}{1 - 0.5e^{-j\omega}}}$. Sense check: the size is the same as for $(0.5)^nu[n]$ (a delay never changes size), $|X| = 2$ at $\omega = 0$ ✓.
+:::more **The same letter, two days later in the post.**
+
+**Wrong turns**
+- 0.25 in front: that would be (0.5)ⁿu[n − 2] ✓: this trap is the real question: compare exponent and step.
+- e^(+j2ω).
+- e^(−jω/2).
+
+**The twin:** (0.5)ⁿu[n − 2] = 0.25 · (0.5)^(n−2)u[n − 2]: 0.25 e^(−j2ω)/(1 − 0.5e^(−jω)) ✓.
+
+**Size at ω = π:** 1/1.5 = 0.667; low-pass.
+
+**Phase:** −2ω more; group delay + 2 samples ✓.
+
+**Table of properties**
+
+| time | frequency |
+|---|---|
+| x[n − k] | e^(−jωk) X |
+| e^(jω₀n)x[n] | X(ω − ω₀) |
+| x[−n] | X(−ω) |
+| n x[n] | j dX/dω |
+
+✓.
+
+**(−1)ⁿx[n]:** shift by π: low-pass becomes high-pass ✓: one-mark question.
+
+**Sum of all samples:** X(0) = 2: 1/(1 − 0.5) ✓.
 :::remember **k samples → e^(−jωk).**
 ```
 
@@ -272,6 +343,26 @@ $2$
 :::step $|H|$ at $\omega = \pi$: $2\cos(\pi/2)$
 $0$
 :::answer $\ans{|H| = 2|\cos(\omega/2)|}$: a **cosine-shaped low-pass**, with linear phase $-\omega/2$ (a delay of half a sample, the middle of the two points). Sense check: adding two neighbours doubles a constant, and cancels $1, -1, 1, -1$ completely ✓.
+:::more **Two neighbours vote:** when they agree the sum doubles, when they always contradict it is zero.
+
+**Wrong turns**
+- 1 + cos ω.
+- |H| at π = 2.
+- Phase −ω.
+
+**By squares:** |H|² = (1 + cos ω)² + sin²ω = 2 + 2 cos ω = 4 cos²(ω/2) ✓ second way.
+
+**Half-power frequency:** cos(ω/2) = 0.707: ω = π/2 ✓: a quarter of the sampling rate.
+
+**The brother y = x[n] − x[n − 1]:** 2|sin(ω/2)|: high-pass: kills dc ✓: the same picture mirrored.
+
+**With 1/2 in front:** gain 1 at dc: true average.
+
+**Linear phase** = symmetrical coefficients ✓: all tones are delayed by half a sample: the shape stays.
+
+**At f_s = 100 Hz:** zero at 50 Hz: kills mains hum with one addition! ✓ practice: sample at 100 Hz, add neighbours.
+
+**FIR, always stable.**
 :::remember **|H| = 2|cos(ω/2)|: low-pass.**
 ```
 
@@ -290,6 +381,26 @@ $-\pi/4$
 :::step Output = size × cosine with the phase added
 $y[n] = \sqrt2\cos(\pi n/2 - \pi/4)$
 :::answer $\ans{y[n] = \sqrt2\cos(\pi n/2 - \pi/4)}$. Check at $n = 0$ directly: $x[0] + x[-1] = \cos 0 + \cos(-\pi/2) = 1 + 0 = 1$; formula: $\sqrt2\cos(-\pi/4) = \sqrt2\times0.707 = 1$ ✓.
+:::more **A traveller through a gate:** same person, slightly bigger, a little later.
+
+**Wrong turns**
+- New frequency.
+- cos(π/4) with the full angle: 2 cos(π/2) = 0.
+- + π/4.
+
+**Table by hand:** x: 1, 0, −1, 0: y: 1, 1, −1, −1 ✓: √2 cos at −45°, +45°, 135°: 1, 1, −1 ✓.
+
+**Only valid if the tone runs since ever:** with x[n]u[n] there is a start effect of one sample (FIR length − 1) ✓.
+
+**Two tones:** each by its own H, then add.
+
+**Constant 3 added:** + 6 (H(0) = 2) ✓.
+
+**The same with ω₀ = π:** 0; ω₀ = 0: 2.
+
+**Continuous relative:** y = |H| cos(ω₀t + ∠H) ✓ no new thought.
+
+**GATE's favourite:** given difference equation, given cos: find size and phase: 90 seconds.
 :::remember **Put ω₀ into H.**
 ```
 
@@ -318,6 +429,24 @@ $H = \tfrac13(1 + 2\cos\omega)$
 :::step At $\omega = 2\pi/3$: $\cos(2\pi/3) = -0.5$
 $\tfrac13(1 + 2\times(-0.5)) = \tfrac13(1 - 1) = 0$
 :::answer $\ans{H = \tfrac13(1 + 2\cos\omega),\ y[n] = 0}$. Check by hand: the input runs $1, -0.5, -0.5, 1, -0.5, -0.5, \dots$ and any three neighbours add to $1 - 0.5 - 0.5 = 0$ ✓.
+:::more **A round table of three:** whoever sits evenly around is balanced out.
+
+**Wrong turns**
+- 1/3.
+- cos(2π/3) = +0.5.
+- "Average is a low-pass, so it only weakens."
+
+**General:** a mean over N samples kills all tones with N samples per period and their multiples ✓: 2π/N, 4π/N and so on.
+
+**Practice:** mains hum 50 Hz sampled at 1000 Hz: mean over 20 samples: hum gone ✓: digital voltmeters integrate exactly 20 ms for this reason: link to measurements.
+
+**Negative values:** at ω = π: (1 − 2)/3 = −⅓: sign turned: 180° phase ✓.
+
+**General size:** |sin(Nω/2)/(N sin(ω/2))|: N = 3: at 2π/3: sin π = 0 ✓.
+
+**Non-causal** because of x[n + 1]; delayed by one it can be built, phase −ω.
+
+**Other choice for only one tone:** 1 − 2 cos ω₀ z⁻¹ + z⁻²: for 2π/3: 1 + z⁻¹ + z⁻² ✓ the same three ones!
 :::remember **H = ⅓(1 + 2 cos ω).**
 ```
 

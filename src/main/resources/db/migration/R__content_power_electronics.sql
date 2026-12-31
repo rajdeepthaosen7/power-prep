@@ -12784,6 +12784,21 @@ a TRIAC is two thyristors in anti-parallel on one chip with one gate
 a MOSFET and a JFET are field-effect transistors (no latching); a UJT is a trigger device that makes firing pulses
 :::answer
 **TRIAC.** (It conducts in both directions, so it is the switch of the fan regulator and the dimmer.)
+:::more **A swing door that opens both ways, with one handle:** two SCRs are two one-way doors side by side.
+
+**Wrong turns**
+- MOSFET: conducts backward through its body diode, but has no latch ✓.
+- UJT: only gives the trigger pulse.
+
+**Four ways to trigger:** MT2 and gate, each + or −; most willing: both + or both − ✓ (quadrants 1 and 3 with matching gate); worst: MT2 negative with a positive gate.
+
+**Why not always a TRIAC?** Weak against fast rising voltage (dv/dt) after turn-off with motors: both halves share one crystal; and only up to some kW ✓: for large power two real SCRs.
+
+**DIAC** in the gate wire: fires at 32 V both ways: the dimmer''s friend ✓.
+
+**Similar questions:** "device like two diodes back to back": DIAC-like; "SCR + diode": reverse conducting thyristor ✓.
+
+**Symbols:** learn to draw them: asked in one-mark matching.
 :::remember **TRIAC: both directions.**
 ```
 
@@ -12801,6 +12816,23 @@ an inverter and a chopper are fed from dc: their switches must be turned off by 
 a rectifier must conduct in one direction only; a TRIAC conducts in both
 :::answer
 **The cycloconverter** (an ac-to-ac converter, line commutated). The ac voltage controller is the other such circuit.
+:::more **A door that only closes when the wind stops:** AC has a calm 100 times a second, DC never.
+
+**Wrong turns**
+- Rectifier: a TRIAC would let both halves through: no rectifying ✓.
+- Inverter "because bidirectional".
+
+**In the cycloconverter:** positive and negative group made of the same TRIACs: saves half ✓: only for low power.
+
+**The word multiquadrant** tempts: but fed by DC.
+
+**What would be needed in the inverter?** Forced turn-off: GTO, IGBT.
+
+**The general key:** sort circuits by their source: AC source → natural commutation → thyristor family; DC source → forced → transistor family ✓: answers five different MCQs.
+
+**Home use:** fan regulator, drill, washing machine heater, flash dimmer.
+
+**At 400 Hz** TRIACs fail: too little time to recover.
 :::remember **TRIAC only on AC.**
 ```
 
@@ -12855,6 +12887,32 @@ $V_o = 230\sqrt{0.5} = 230 \times 0.707 = 162.6$ V
 $P = \dfrac{V_o^2}{R} = \dfrac{162.6^2}{10} = \dfrac{26450}{10} = 2645$ W
 :::answer
 **162.6 V and 2645 W.** Full power ($\alpha = 0$) would be $230^2/10 = 5290$ W: firing at 90° gives exactly half, because each half cycle keeps exactly half of its $v^2$ area.
+:::more **Every wave cut exactly at its top:** half of the cake is left.
+
+**Wrong turns**
+- 115 V: half the voltage: half the power is 70.7% of the voltage ✓.
+- 230 cos 90 = 0: formula of rectifiers.
+- 2300.
+
+**Finish:** 162.6²/10 = 2645 W ✓ = half of 5290: in one look.
+
+**pf** = 0.707 lagging, although the load is a pure R ✓: the cut itself makes the current late: MCQ.
+
+**Fundamental of the current:** 0.593 of full, lagging 32.5° ✓; the rest: 3rd harmonic 32%.
+
+**Table**
+
+| α | V/V_s | power |
+|---|---|---|
+| 30° | 0.985 | 97% |
+| 60° | 0.897 | 80% |
+| 90° | 0.707 | 50% |
+| 120° | 0.442 | 20% |
+| 150° | 0.170 | 3% |
+
+✓: worth a card: middle steep, ends flat.
+
+**For lamps** resistance changes with heat: not exact.
 :::remember **V_o = V√[(π − α + ½ sin 2α)/π].**
 ```
 
@@ -12874,6 +12932,24 @@ $\dfrac{2.094 + 0.433}{3.1416} = \dfrac{2.527}{3.1416} = 0.804$
 $\sqrt{0.804} = 0.897$
 :::answer
 $V_o = 0.897 \times 230 = $ **206.3 V**. (Sense check: firing at 60° removes only a small, low part of each half cycle, so the rms falls only about 10 %.)
+:::more **A third of the time is gone, but only a fifth of the power.**
+
+**Wrong turns**
+- 230 · ⅔ = 153.
+- 60 in degrees inside the bracket: π − 60 ✓ alarm.
+- sin 60 in place of sin 120.
+
+**Power:** 80.4%: 4254 W on 10 Ω.
+
+**Why so little?** The power goes with sin²: at 60° it has just reached ¾; before that small ✓.
+
+**Formula shape:** the bracket is π − α + ½ sin 2α: for α > 90° the sine is negative: takes away ✓: 120°: 1.047 − 0.433 = 0.614: ÷ π = 0.195.
+
+**Symmetry:** share(α) + share(180° − α) = 1 ✓: 0.804 + 0.196: from one value the other: neat and quick.
+
+**Half-wave relative (one SCR):** divide by 2π.
+
+**In a real dimmer** 60° looks almost full: therefore the first quarter of the knob does nothing.
 :::remember **α in radians!**
 ```
 
@@ -12908,6 +12984,26 @@ $V_m = 230\sqrt2 = 325.3$ V
 $\dfrac{V_m^2}{R} = \dfrac{(230\sqrt2)^2}{10} = \dfrac{2 \times 52900}{10} = 10580$ W
 :::answer
 **10580 W.** (Do not mix it up with the average power at full conduction, $230^2/10 = 5290$ W, or the average power at 45°, about 4.8 kW.)
+:::more **Is the mountain top still inside the cut piece?**
+
+**Wrong turns**
+- V_m sin 45°: 5290 W: thinking the firing moment is the highest ✓: that is true only for α > 90°.
+- 5290: average at full.
+- rms value for 45°.
+
+**Finish:** (325.3)²/10 = 10,580 W ✓ = twice 230²/10.
+
+**For α = 120°:** peak at the firing moment: (325.3 · 0.866)²/10 = 7935 W ✓.
+
+**Average power at 45°:** 91%: 4810 W.
+
+**Two words to separate:** peak power (one instant) and maximum average power (α = 0) ✓: read the question twice.
+
+**Peak current** 32.5 A: for the choice of the TRIAC and its fuse.
+
+**The first moment of a cold lamp:** ten times more: TRIACs die with bulbs.
+
+**di/dt** at 90° firing is worst: highest voltage at the jump ✓.
 :::remember **Peak power V_m²/R = twice the average.**
 ```
 
@@ -12927,6 +13023,26 @@ $I_o = \dfrac{V_o}{R} = \dfrac{206.3}{10} = 20.63$ A (from Worked example 4)
 $\dfrac{20.63}{\sqrt2} = 14.59$ A
 :::answer
 **7.77 A average and 14.59 A rms per thyristor; power factor $206.3/230 = 0.897$ lagging.**
+:::more **Two workers in day and night shift.**
+
+**Wrong turns**
+- 20.63/2 = 10.3 as rms: heat halves, not current ✓.
+- Average from the rms.
+- pf = cos 60.
+
+**pf** = 206.3/230 = 0.897 ✓ = V_o/V_s: always for R loads.
+
+**Form factor of one SCR:** 14.59/7.77 = 1.88: the later the firing the larger ✓: heat with the same average grows: data sheets give curves for each conduction angle.
+
+**PIV:** 325 V: choose 800 V ✓.
+
+**At α = 0:** 10.36 and 16.26: worst case for the choice.
+
+**Loss:** 1.0 V · 7.77 + 10 mΩ · 14.59² = 7.8 + 2.1 = 10 W each ✓: heat sink.
+
+**TRIAC instead:** rms 20.6 A: whole current: "25 A type".
+
+**Average of the load current:** zero ✓: no dc: a quick MCQ. If one SCR fails: dc: transformer hums.
 :::remember **I_T = I/√2; pf = V_o/V.**
 ```
 
@@ -12993,6 +13109,26 @@ $\tan\phi = \dfrac{5.77}{10} = 0.577$
 $\tan30° = \dfrac{1}{\sqrt3} = 0.577$, so $\phi = 30°$
 :::answer
 **30°.** Below 30° the output stays the full sine; control starts at $\alpha = \phi$. (The 230 V does not matter here.)
+:::more **You cannot open a door that is still open:** the current of the last half wave must end first.
+
+**Wrong turns**
+- 0°.
+- 57.7°: tan and angle mixed.
+- 60°: X and R exchanged ✓.
+
+**Finish:** φ = 30° ✓.
+
+**What happens below 30°?** Output stays at 230 V full; if the gate pulse is short, the second SCR misses its chance and only one conducts: half-wave: dangerous dc ✓: therefore long pulses or pulse trains: MCQ.
+
+**At α = φ exactly:** pure sine, no transient ✓: like switching a coil at the right moment (short-circuit chapter).
+
+**Range:** 30° to 180°.
+
+**Full current:** 230/11.55 = 19.9 A.
+
+**18.37 mH = 5.77 Ω:** chosen for tan 30°: other friends: 31.8 mH ↔ 10 Ω: 45° ✓.
+
+**Motors:** φ changes with the load: controllers measure the current zero.
 :::remember **α_min = φ = tan⁻¹(X/R).**
 ```
 
@@ -13008,6 +13144,34 @@ $\phi = \tan^{-1}\dfrac{50}{50} = \tan^{-1}1 = 45°$
 for $\alpha < \phi$ the output stays the full sine
 :::answer
 **$0° < \alpha < 45°$.** Control works from 45° to 180°.
+:::more **A dead zone at the beginning of the knob.**
+
+**Wrong turns**
+- 45° to 180°: this is where one **can** control: read "not" ✓.
+- 0 to 90.
+- cos φ = 0.707 as angle.
+
+**Current in the dead zone:** 230/70.7 = 3.25 A, 45° late ✓.
+
+**Extremes**
+
+| load | dead zone |
+|---|---|
+| R | none |
+| R = X | 0 to 45° |
+| L | 0 to 90° |
+
+✓.
+
+**Meaning of j50 at other frequency:** at 25 Hz: 26.6°.
+
+**With R = 86.6, X = 50:** 30° ✓.
+
+**The same thought in rectifiers:** at α ≤ φ the current becomes continuous ✓ (single-phase bridge).
+
+**Conduction angle there:** 180° each.
+
+**Exam speed:** two lines: tan φ, sentence. 20 seconds.
 :::remember **Not controllable: 0 < α < φ.**
 ```
 
@@ -13029,6 +13193,24 @@ $|Z| = \sqrt{5^2 + 5.03^2} = \sqrt{50.3} = 7.09$ Ω; $I = 230/7.09 = 32.4$ A rms
 $I_{T,rms} = \dfrac{I}{\sqrt2} = \dfrac{32.4}{1.414} = 22.9$ A
 :::answer
 **45° and about 23 A.** (Trap: 32 A is the load current; each SCR carries only half of the cycle, so divide by $\sqrt2$, not by 2.)
+:::more **An open gate is invisible:** the voltmeter across it shows nothing.
+
+**Wrong turns**
+- 32.4: load current.
+- 16.2: ÷ 2 ✓: the trap.
+- α = 0: also true, but the **largest** is asked.
+
+**Average of each SCR:** √2 · 32.4/π = 14.6 A ✓: may be asked in the twin.
+
+**Loads:** P = 32.4² · 5 = 5.26 kW, pf 0.705.
+
+**Above 45°:** small gaps in the current: during them the voltage across the pair is the supply''s ✓: picture question: pulses at each zero.
+
+**Below 45°** the pair is a wire too: so the condition holds for the whole range 0 to 45.
+
+**Snubber:** just for α > φ: when the current stops, voltage jumps: R-C across the pair.
+
+**Rounding:** 5.03 against 5: made for 45°.
 :::remember **I/√2 per SCR.**
 ```
 
@@ -13048,6 +13230,28 @@ with no resistance there is no loss, so the current rises and falls symmetricall
 $\gamma = \beta - \alpha = 2\pi - 2\alpha = 360° - 240° = 120°$
 :::answer
 **Range 90° to 180°; each thyristor conducts for 120° at α = 120°** (in general $2(\pi - \alpha)$). This circuit is the thyristor-controlled reactor of the last note of this chapter.
+:::more **A heavy swing without friction:** goes out as far to the right as it came from the left.
+
+**Wrong turns**
+- 0 to 180.
+- Conduction 60°: 180 − 120: twice that ✓.
+- 240° for smaller α.
+
+**Finish:** conduction 2(180° − α) = 120°: from 120° to 240° ✓.
+
+**Why symmetrical around 180°?** Voltage positive till 180: current rises; then negative: falls the same way ✓: equal areas.
+
+**Average load power:** zero.
+
+**This circuit is the TCR** of the SVC ✓: last lesson of the chapter.
+
+**Below 90°:** if fired with short pulses: one SCR conducts more than 180°, the other never: dc in the coil ✓: danger.
+
+**Current size:** (V_m/ωL)(1 + cos α): at 120° half of the full peak.
+
+**Fundamental at 120°:** 39%.
+
+**Real coil (Q = 50):** φ = 88.9°.
 :::remember **Conducts 2(180° − α).**
 ```
 
@@ -13079,6 +13283,28 @@ $2.285 + \dfrac{0 - 0.990}{2} = 2.285 - 0.495 = 1.790$
 $\sqrt{1.790/3.1416} = \sqrt{0.570} = 0.755$
 :::answer
 $V_o = 0.755 \times 230 = $ **173.6 V.** (A resistor at the same 90° would get 162.6 V: the inductor keeps the thyristor on past $\pi$, so the load gets a little more.)
+:::more **A cart that rolls on after the push has ended,** even a bit uphill.
+
+**Wrong turns**
+- 162.6: R formula.
+- sin 2β = sin 220.9.
+- 130.9 in degrees in the bracket.
+
+**With β = 180°** the formula falls back to the R case ✓: test.
+
+**Where does β come from?** sin(β − φ) = sin(α − φ)e^(−(β − α)/tan φ) ✓: only by trial: therefore given.
+
+**Check:** sin 175.9° = 0.0715; sin 45° · e^(−2.285) = 0.707 · 0.1018 = 0.072 ✓.
+
+**Current zero for** 180 − 130.9 = 49° in each half cycle.
+
+**Is it still less than full?** Yes: 75%.
+
+**As α → 45°:** β → 225°: conduction 180° ✓.
+
+**Power** not from V²/Z: harmonics: I²R with the true current.
+
+**General lesson:** with L, area of the negative piece also counts in V_rms (squares), but gives power back.
 :::remember **V_o = V√[(β − α + ½ sin 2α − ½ sin 2β)/π].**
 ```
 
@@ -13101,6 +13327,22 @@ $I = 200/10 = 20$ A; $P = VI\cos\phi = 200 \times 20 \times 0.5 = 2000$ W: so 2 
 the current of a capacitive load leads, so a thyristor fired at $\alpha \ge 0$ always starts late; between pulses the capacitor holds its charge, so at each firing the current jumps; worked out cycle by cycle, the power is about 3 kW at $\alpha = 0$, rises to about 4 kW near $60°$, and falls to 2 kW only near $\alpha \approx 108°$
 :::answer
 None of the usual ranges is exactly right; GATE 2020 gave marks to all for this question. The answer its setters expected is **$60°$ to $180°$**, by the R-L rule with $|\phi| = 60°$. Learn the R-L rule, and remember that it is for **lagging** (inductive) loads.
+:::more **A rule borrowed from the wrong family:** the capacitor leads, the coil lags.
+
+**Wrong turns**
+- Believing the 60 to 180 as physics ✓: it is only what was expected.
+- 0 to 60.
+
+**Why is a phase controller with C bad?** At firing the capacitor''s old voltage and the supply differ: current limited only by R: a jump: di/dt destroys the SCR ✓: so capacitors are switched only at the right moment: TSC.
+
+**What to learn from such a question?**
+1. Full power needs the switch always on.
+2. α_min = φ for lagging loads.
+3. If a question looks broken, take the textbook rule and go on: do not lose five minutes ✓.
+
+**Power check:** R = 5, X = 8.66: 20² · 5 = 2000 ✓.
+
+**"Marks to all"** happens in one or two questions per paper: leave none blank that has no penalty.
 :::remember **α_min = φ only holds for lagging loads.**
 ```
 
@@ -13370,6 +13612,26 @@ $P_{full} = \dfrac{230^2}{23} = \dfrac{52900}{23} = 2300$ W
 $P = 0.6 \times 2300 = 1380$ W
 :::answer
 **178.2 V, 1380 W, power factor $\sqrt{0.6} = 0.775$.**
+:::more **An oven that is on for three minutes and off for two:** the cake does not notice.
+
+**Wrong turns**
+- 230 · 0.6 = 138.
+- pf 0.6.
+- 3/2.
+
+**Finish:** 0.6 · 2300 = 1380 W; pf = √0.6 = 0.775 ✓.
+
+**Current while on:** 10 A; rms over all 7.75 A.
+
+**Each SCR:** 10/√2 · √0.6 = 5.48 A rms ✓; average 10√2/π · 0.6 = 2.7 A.
+
+**Finest step:** with 5 cycles: 20%; with 50 cycles (1 s): 2% ✓: more cycles: finer, slower.
+
+**Advantage:** switching at zero: no radio noise, no jump ✓; disadvantage: slow pulses: lamps flicker, network voltage nods.
+
+**Which frequencies appear?** Around 50 Hz: 40, 60 Hz: "sub- and interharmonics" ✓ MCQ: no 3rd, 5th.
+
+**Not for motors:** they would jerk.
 :::remember **P = kP_full, V_o = V√k, pf = √k.**
 ```
 
@@ -13387,6 +13649,26 @@ $k = \dfrac{575}{2300} = 0.25$
 $\sqrt{0.25} = 0.5$
 :::answer
 **1 cycle on, 3 off; pf = 0.5.** (Low power settings give a poor power factor.)
+:::more **A quarter of the day working = a quarter of the work.**
+
+**Wrong turns**
+- √k confusion: V = 115 V (half), power a quarter ✓.
+- 1 on, 4 off: 20%.
+- pf 0.25.
+
+**Phase control for the same 575 W:** α ≈ 113°: pf also 0.5 ✓ (next example''s truth).
+
+**Best pattern:** 1 of 4 rather than 5 of 20: shorter pause: less flicker, smoother temperature ✓: modern controllers spread the "on" cycles evenly (burst firing with distribution).
+
+**Three heaters** switched one after the other: the network sees an almost steady load ✓.
+
+**33%:** 1 on, 2 off.
+
+**Energy per hour:** 0.575 kWh.
+
+**With half cycles instead of whole:** finer, but dc if badly spread: positive and negative must balance ✓.
+
+**k from temperature control:** a PI controller gives k: PWM with a period of 1 s.
 :::remember **k = share of the power.**
 ```
 
@@ -13404,6 +13686,28 @@ $k = 0.5$, e.g. 1 on, 1 off; pf $= \sqrt{0.5}$
 for any resistive load $P = V_o^2/R$ and pf $= P/(V_sI_o) = V_o/V_s = \sqrt{P/P_{full}}$, whatever the method
 :::answer
 **Both give pf = 0.707.** The methods differ in their harmonics, not in the power factor: phase control gives harmonics of the supply frequency (150 Hz, 250 Hz ...); on-off control gives none of those, but gives slow, **sub-harmonic** flicker below 50 Hz.
+:::more **Two ways to give half a loaf:** each slice cut in two, or every second slice.
+
+**Wrong turns**
+- Integral cycle: pf 1 "because sine": no ✓: 0.707.
+- α = 45°.
+
+**So where is the difference?**
+
+| | phase control | integral cycle |
+|---|---|---|
+| pf | √k | √k |
+| fundamental lags | yes | no |
+| harmonics | 3, 5, 7 | below and beside 50 Hz |
+| noise | radio | none |
+| speed | 10 ms | seconds |
+| for | lamps, motors | ovens |
+
+✓ the comparison is asked as statements.
+
+**Why is pf equal?** pf = P/(V I) = I²R/(V I) = I R/V: only the rms of I counts, and this follows from P ✓: true for every kind of cutting.
+
+**A transformer** (tap) at half power: V = 0.707, pf = 1 ✓: the clean way.
 :::remember **pf = √(P/P_full) for a resistor.** Phase control: more harmonics.
 ```
 
@@ -13427,6 +13731,26 @@ $k = 4/10 = 0.4$, so 40 % power
 $1/0.2 = 5$ Hz
 :::answer
 **40 % power, repeating at 5 Hz.** A lamp would flicker 5 times a second, which the eye sees clearly: fine for a heater, not for a lamp.
+:::more **A blinking of five times a second:** the eye hates it, the iron plate does not mind.
+
+**Wrong turns**
+- 50/4 = 12.5 Hz.
+- 5 s.
+- Power √0.4.
+
+**The eye is most sensitive** near 8 to 10 Hz; above 50 it sees nothing ✓.
+
+**Heater time constant** of minutes: averages easily: rule: pattern time ≪ thermal time ✓.
+
+**2 on, 3 off** gives the same power at 10 Hz: worse for the eye, better for the heater: neither good for lamps.
+
+**Voltage flicker:** a 10 kW oven pulls the house voltage by 1 to 2% in this rhythm: lamps of the neighbour nod ✓: standard sets limits.
+
+**Common divisor:** 4 and 6: could be written 2 and 3 ✓: smallest pattern.
+
+**Phase control for lamps:** 100 Hz: unseen.
+
+**rms** = 0.632.
 :::remember **Slow for lamps, fine for heaters.**
 ```
 
@@ -13480,6 +13804,32 @@ $6 \times 0.5 = 3$ times full-load current
 $1.8 \times 0.5^2 = 1.8 \times 0.25 = 0.45$ times full-load torque
 :::answer
 **3 times full-load current and 0.45 times full-load torque.** The current halves, but the torque falls to a quarter: the motor must have a light load at starting (a fan or a pump, not a loaded conveyor).
+:::more **Pressing the pedal half:** the engine pulls only a quarter as strongly.
+
+**Wrong turns**
+- 0.9: linear.
+- Current 1.5: squared.
+- Same as autotransformer: there the **line** current is 1.5 ✓.
+
+**Does it start?** Pump at standstill needs 0.1 to 0.3: yes; loaded conveyor (1.0): no ✓.
+
+**Voltage for 0.8 T_fl:** √(0.8/1.8) = 0.667: current 4 pu ✓.
+
+**Ramp:** from 40% to 100% within 5 to 20 s: soft; also soft stop: against water hammer ✓.
+
+**Harmonics** only during the ramp; afterwards a contactor bypasses: no loss.
+
+**Saves energy?** At low load a little.
+
+**Compare**
+
+| | line current | torque |
+|---|---|---|
+| direct | 6 | 1.8 |
+| soft 50% | 3 | 0.45 |
+| star-delta | 2 | 0.6 |
+
+✓: star-delta is better per ampere, but jerky.
 :::remember **I ∝ V, T ∝ V².**
 ```
 
@@ -13497,6 +13847,32 @@ $v_{ac} = \sqrt3V_m\sin(\omega t - 30°)$ is positive only up to $210°$
 at $\alpha = 150°$ the first pulse meets $v_{ab} = 0$ and the second, at $210°$, meets $v_{ac} = 0$
 :::answer
 **150°.** The full range is $0 \le \alpha \le 150°$ for a resistive load.
+:::more **A three-wire bridge needs two people on it at a time:** when no pair is left, it is over.
+
+**Wrong turns**
+- 180°: single-phase.
+- 120°: bridge rectifier with R: that is counted from another zero ✓: 30° + 120° = 150°: the same instant!
+- 210°.
+
+**With neutral (four wires):** each phase alone: 180° ✓.
+
+**Three regions**
+
+| α | conducting |
+|---|---|
+| 0 to 60° | 3 and 2 in turn |
+| 60 to 90° | always 2 |
+| 90 to 150° | 2 or none |
+
+✓ known from books: MCQ.
+
+**Why a second pulse?** To close the way for two thyristors that must conduct together ✓: as in the bridge at start.
+
+**With R-L:** φ to 150°.
+
+**In a delta arrangement** (SCRs inside the delta): 180° again and triplens stay inside.
+
+**Output at 150°:** zero.
 :::remember **R load: 0 to 150°.**
 ```
 
@@ -13657,6 +14033,24 @@ ac in, ac out, no dc link in between
 not an ac voltage controller (same frequency), not a rectifier or inverter (each has dc on one side)
 :::answer
 **Cycloconverters.**
+:::more **A direct flight without a stop at the DC airport.**
+
+**Wrong turns**
+- "Inverter": needs DC.
+- "Dual converter": AC to DC of both signs: it is its building block ✓.
+- "Matrix converter": also direct, but with transistors: read "thyristor".
+
+**Limits:** output up to about one third of the input frequency: 16 Hz from 50 ✓: above it the wave is too coarse. Step-up only with forced commutation.
+
+**Input pf:** always lagging and poor ✓: since α swings around 90°.
+
+**Where?** Ball mills in cement works, ship drives, railway 16⅔ Hz ✓.
+
+**Compared with rectifier + inverter:** one stage, natural commutation, but many thyristors and low frequency.
+
+**Power flow:** both ways ✓: four quadrants.
+
+**Name in old books:** "frequency changer", "direct AC-AC".
 :::remember **Cycloconverter.**
 ```
 
@@ -13696,6 +14090,26 @@ $4 + 4 = 8$ supply half cycles $= 4$ supply cycles
 $4 \times 20$ ms $= 80$ ms
 :::answer
 $f_o = 1/0.08 = $ **12.5 Hz** ($= 50/4$).
+:::more **Four steps to the right, four to the left:** the dance takes eight beats.
+
+**Wrong turns**
+- 50/8 = 6.25: 8 half cycles are 4 whole ✓.
+- 200 Hz.
+- 100/4 = 25.
+
+**General:** n humps per half: f/n ✓ (humps come 100 times a second in a full-wave circuit: 100/(2n)).
+
+**Fine:** 3: 16.7 Hz: old railway frequency ✓; 2: 25; 5: 10.
+
+**With equal firing angles** the output is a rough block; with changing angles nearly a sine ✓: next example.
+
+**Three-phase input:** more humps: finer: up to f/3 with good shape.
+
+**V/f:** at 12.5 Hz a motor wants a quarter of the voltage: α larger ✓.
+
+**Dead time** between P and N group: else a short through both.
+
+**Midpoint type:** 4 thyristors; bridge type: 8.
 :::remember **f_o = f/(humps per output half).**
 ```
 
@@ -13734,6 +14148,25 @@ $\cos\alpha = 0.5 \times 1 = 0.5$, so $\alpha = 60°$
 $\cos\alpha = 0$, so $\alpha = 90°$
 :::answer
 **60° at the peak, 90° at the zero.** Between them $\alpha$ moves smoothly, following $\cos\alpha = 0.5\sin\omega_ot$.
+:::more **A lift driver who follows a drawn curve:** at each moment he picks the angle that gives the wanted height.
+
+**Wrong turns**
+- 30°: sine taken.
+- 0° at the peak: only for r = 1.
+- 180° at zero.
+
+**At 30° of the output (half height):** cos α = 0.25: 75.5° ✓.
+**Negative half:** α from 90 to 120° for the P group; N group: 180° − α ✓: sum 180: as in the dual converter.
+
+**Why is α = 90° zero?** Average V_d0 cos α ✓.
+
+**Input side pays:** at zero output full reactive current: pf about r · 0.84: here 0.42 ✓: low output voltage, low pf.
+
+**rms fundamental:** 150/√2 = 106 V.
+
+**Formula with m pulses:** V_o,rms = V_ph (m/π) sin(π/m) · r ✓: peak = V_d0 r.
+
+**Cosine wave crossing** method: the classical way to make these angles.
 :::remember **cos α = r sin ω_ot. Zero output: 90°.**
 ```
 
@@ -13760,6 +14193,32 @@ P group + N group: $6 + 6 = 12$
 $3 \times 12 = 36$
 :::answer
 **36 thyristors** (18 with three-pulse groups).
+:::more **Six in a team, two teams per street, three streets.**
+
+**Wrong turns**
+- 18: only one group each.
+- 12.
+- 6 · 3 · 3.
+
+**List to know**
+
+| circuit | thyristors |
+|---|---|
+| 1-phase to 1-phase, bridge | 8 |
+| 1-phase to 1-phase, midpoint | 4 |
+| 3-phase to 1-phase, 3-pulse | 6 |
+| 3-phase to 3-phase, 3-pulse | 18 |
+| 3-phase to 3-phase, 6-pulse | 36 |
+
+✓.
+
+**Why the 36-type?** Smoother; output frequency higher; but needs insulated load phases or separate transformer windings ✓ (six-wire motor).
+
+**How many conduct at once?** 2 per phase: 6.
+
+**Circulating current type:** both groups always on, with a reactor between: smoother zero crossing; blocking type: only one group at a time ✓.
+
+**Matrix converter:** 9 two-way switches.
 :::remember **6 × 2 × 3 = 36; three-pulse: 18.**
 ```
 
@@ -13786,6 +14245,26 @@ thyristors with natural commutation are the largest, cheapest switches; no dc li
 the P and N groups give both directions of current and power
 :::answer
 **Cycloconverter-fed ac drives.** (A dual converter-fed dc drive is also reversible, but a dc motor of many megawatts needs a commutator, which limits its size and speed.)
+:::more **A slow ox for the heavy plough:** the racehorse would only slip.
+
+**Wrong turns**
+- VSI: good all-rounder, but at megawatts and 5 Hz in the old days no switches ✓.
+- CSI: torque pulses at low speed.
+- dc drive: commutator limits power and speed.
+
+**Example:** cement mill: 15 rpm, 6 MW, 5 Hz, without gear: "ring motor" ✓.
+
+**Reversible** because each group can carry both signs and power can flow back.
+
+**High-speed, large power** (compressor, 6000 rpm): load-commutated CSI with synchronous motor ✓: the pair question.
+
+**Traction today:** VSI with IGBT.
+
+**Slow for a cycloconverter means:** below 16 Hz ✓.
+
+**Weak point:** pf and harmonics: filters.
+
+**Exam habit:** underline the three adjectives; each kills options.
 :::remember **Mills, ship drives.**
 ```
 
@@ -13805,6 +14284,22 @@ with an ac source on the bridge side, the same bridge passes power from ac to dc
 needs an **ac input** and gives ac at a new frequency with no dc link; a chopper works from a dc input
 :::answer
 **A cycloconverter.**
+:::more **A tool that needs its raw material:** a mill without grain.
+
+**Wrong turns**
+- Inverter: it **is** one ✓.
+- Rectifier: with the DC side as output, power back: active rectifier ✓.
+- One-quadrant: use of a part.
+
+**The same H-bridge under five names:** chopper, dc drive, inverter, active rectifier, UPS ✓: name follows from the control and the direction.
+
+**Four quadrants:** V ±, I ± ✓: motor forward, brake forward, motor backward, brake backward.
+
+**A cycloconverter needs switches that block both ways:** IGBT with diode blocks only one direction ✓: second reason.
+
+**One thought ahead:** two H-bridges back to back with a capacitor between: AC → DC → AC: frequency changer, but not direct.
+
+**Word "cannot":** look for the one exception.
 :::remember **Look at the input first.**
 ```
 
@@ -13957,6 +14452,26 @@ $X$ does not change, so $Q \propto V^2$
 $\left(\dfrac{30}{33}\right)^2 = 0.909^2 = 0.826$
 :::answer
 $Q = 0.826 \times 10 = $ **8.26 Mvar.** (Every passive shunt element follows $V^2$: this matters when the voltage dips.)
+:::more **A brake that weakens just when the wheel turns slower.**
+
+**Wrong turns**
+- 9.09: linear.
+- 12.1: upside down.
+- 10: "rating is rating".
+
+**X** = 33²/10 = 108.9 Ω; 30²/108.9 = 8.26 ✓.
+
+**For a reactor** it is welcome: at low voltage it takes less. For a **capacitor** it is bad: gives less help when help is needed ✓: example 9.
+
+**Voltage 5% high:** 11.0: helps against overvoltage ✓: self-regulating.
+
+**Frequency:** reactor Q ~ 1/f, capacitor ~ f ✓.
+
+**Three-phase or per phase?** With line voltage and total Q the formula V²/X is for all three ✓.
+
+**Where do shunt reactors stand?** At the ends of long 400 kV lines at night: against the Ferranti effect ✓.
+
+**Sum of both:** 10 MVAr C and 10 L: zero at each voltage.
 :::remember **Q ∝ V².**
 ```
 
@@ -14011,6 +14526,26 @@ $i = 0$ again when $\cos\omega t = \cos\alpha$, at $\omega t = 2\pi - \alpha$
 the same shape, negative, half a cycle later: $i = -\dfrac{V_s}{\omega L}(\cos\alpha + \cos\omega t)$ for $\pi + \alpha \le \omega t \le 3\pi - \alpha$
 :::answer
 $i = \dfrac{V_s}{\omega L}(\cos\alpha - \cos\omega t)$ for $\alpha \le \omega t \le 2\pi - \alpha$, zero until $\pi + \alpha$, then the mirror pulse. **Peak $\dfrac{V_s}{\omega L}(1 + \cos\alpha)$ at $\omega t = \pi$.**
+:::more **A stone thrown up at 90° flies highest; later throws lower and shorter.**
+
+**Wrong turns**
+- Starting value of −cos ωt forgotten: current would jump ✓.
+- End at π.
+- sin instead of cos.
+
+**For α = 90°:** −(V/ωL)cos ωt: the plain coil ✓: test.
+
+**Average of a pulse:** (2V/ωL)[(π − α)cos α + sin α]/(2π) ✓ per thyristor.
+
+**No resistance:** dc offsets would live for ever: symmetrical firing needed.
+
+**Mirror:** both pulses equal: only odd harmonics.
+
+**Voltage on L:** supply voltage while conducting, zero else ✓: on the thyristors the rest.
+
+**Sketch it once:** voltage sine, below cosine hill lowered by cos α: then all formulas are plain ✓.
+
+**In the exam** the four options differ at one point: test ωt = α (must be 0) and ωt = π.
 :::remember **i = (V_m/ωL)(cos α − cos ωt), until 2π − α.**
 ```
 
@@ -14032,6 +14567,35 @@ $\dfrac{2(\pi - 2\pi/3) + \sin240°}{\pi} = \dfrac{2.094 - 0.866}{3.1416} = \dfr
 full $Q = \dfrac{230^2}{10} = 5290$ var; at 120°: $0.391 \times 5290 = 2068$ var
 :::answer
 **16.3 A peak, 120° conduction, about 2.07 kvar** (39 % of full).
+:::more **A tap that closes from both sides:** shorter and lower at once.
+
+**Wrong turns**
+- 50% of the VAr because the peak is half: 39% ✓: also the time is shorter.
+- 32.5(1 − 0.5): same by luck.
+- 60°.
+
+**Fundamental current:** 23 · 0.391 = 9.0 A rms ✓.
+
+**Table of shares**
+
+| α | share |
+|---|---|
+| 90° | 100% |
+| 100° | 78% |
+| 110° | 57% |
+| 120° | 39% |
+| 130° | 24% |
+| 150° | 6% |
+
+✓.
+
+**3rd harmonic** at just 120°: its largest: 13.8% of 23 = 3.2 A ✓.
+
+**Seen by the network:** a coil of 10/0.391 = 25.6 Ω: "variable reactance" ✓: that is the idea of FACTS.
+
+**Response:** within one half cycle: 10 ms.
+
+**True rms** is a bit higher than 9.0.
 :::remember **B/B_L = [2(π − α) + sin 2α]/π.**
 ```
 
@@ -14051,6 +14615,24 @@ $\dfrac{2(1.222) + \sin220°}{\pi} = \dfrac{2.443 - 0.643}{3.1416} = 0.573$: too
 about $114°$ gives 0.50
 :::answer
 **About 114°**, not 135° (the midpoint of 90° and 180°): the susceptance is not a straight line in $\alpha$.
+:::more **The first steps of the knob do the most.**
+
+**Wrong turns**
+- 135°: only 18%: too little ✓.
+- 45°.
+- cos α = −0.5: 120: from the peak formula.
+
+**How to solve without a computer:** two trials and a straight line: 110: 0.573; 120: 0.391: (0.573 − 0.5)/0.182 · 10 = 4: 114 ✓.
+
+**Control engineers** put a table between controller and firing: so that the loop feels straight ✓ "linearising function".
+
+**With σ = 2(π − α):** share = (σ − sin σ)/π ✓: shorter to type: σ = 132° = 2.304: (2.304 − 0.743)/π = 0.497.
+
+**Quarter:** about 129°; three quarters: 101°.
+
+**Losses** at half: about half the current''s square.
+
+**Combining** a TSC step brings it back to a good place.
 :::remember **Half: about 114°.** By trial.
 ```
 
@@ -14078,6 +14660,24 @@ The largest 3rd, 5th and 7th harmonic currents in a branch, and which reach the 
 the three branches'' 3rd harmonics are in phase, so they circulate inside the delta
 :::answer
 **About 13.8 A of 3rd, 5 A of 5th and 2.6 A of 7th in each branch; only the 5th and 7th (and higher non-triplen) reach the lines**, which is why the 5th and 7th filters are fitted.
+:::more **Guests who only dance in a ring of three never leave the hall.**
+
+**Wrong turns**
+- Line 3rd = √3 · 13.8.
+- All stay inside.
+- 5th = 20: a square wave''s rule ✓: here smoother.
+
+**Lines:** 5th √3 · 5.05 = 8.7 A, 7th 4.5 A; fundamental 173 A ✓: same percent as the branch: 5% and 2.6%.
+
+**The maxima come at different angles:** 3rd at 120°, 5th at 108°, 7th at 103° ✓: so never all at once.
+
+**If unbalanced firing** (used to balance a load): the 3rd does get out: a 3rd filter then.
+
+**12-pulse TCR:** two deltas, 30° apart: 5th and 7th cancel; 11th and 13th are left ✓.
+
+**The filter** looks like a capacitor at 50 Hz: gives part of the fixed C ✓: two jobs.
+
+**TSC** makes no harmonics.
 :::remember **3rd: 13.8 %, 5th: 5 %, 7th: 2.6 % at most.**
 ```
 
@@ -14109,6 +14709,26 @@ $Q = \dfrac{V^2}{X_C} = \dfrac{400^2}{31.8} = \dfrac{160000}{31.8} = 5027$ var (
 the thyristor stops at a current zero, which is a voltage peak: $400\sqrt2 = 566$ V
 :::answer
 **About 5.0 kvar per step; the capacitor stays charged to 566 V**, ready for a transient-free switch-on at the next peak of the same polarity.
+:::more **Parking a pendulum at its highest point** and letting it go again from there.
+
+**Wrong turns**
+- V_C = 400 after switching off: peak 566 V ✓.
+- V² with 566.
+- Q in watts.
+
+**Why at the peak?** Current through C is zero when the voltage is at its top: thyristors stop at current zero ✓: so C stays charged to 566 V.
+
+**Thyristor must stand** 2 · 566 = 1131 V half a cycle later ✓ important MCQ.
+
+**Best moment to switch on:** supply voltage = capacitor voltage, at the peak: no jump ✓; small series coil limits the rest and avoids resonance.
+
+**If discharged:** at zero crossing.
+
+**Control only on/off:** 1 cycle delay; steps.
+
+**Steps in ratio 1 : 2 : 4** give 7 levels with 3 units ✓.
+
+**I** = 12.6 A.
 :::remember **Q = V²ωC.**
 ```
 
@@ -14147,6 +14767,26 @@ $Q_{net} = 50 - 60 = -10$ Mvar, i.e. 10 Mvar inductive
 the TCR must absorb 50 Mvar: share $50/60 = 0.833$ of full, which needs $\alpha \approx 97.5°$
 :::answer
 **From 50 Mvar capacitive to 10 Mvar inductive; zero output at α ≈ 97.5°**, where the TCR carries 83 % of its full current just to cancel the capacitor: that is the FC-TCR''s loss problem.
+:::more **A fixed gift and an adjustable tax.**
+
+**Wrong turns**
+- 0 to 110.
+- −60 to 50.
+- α = 90 at zero.
+
+**Current loss:** at zero output still 83% of the coil current: heat for nothing ✓: contrary: TSC-TCR has small losses at zero.
+
+**Loss curves (MCQ):** FC-TCR: losses fall with capacitive output; TSC-TCR: rise in steps ✓.
+
+**Output of 20 capacitive:** TCR 30: share 0.5: α = 114° ✓ uses example 4.
+
+**V-I curve:** slope between two ends; beyond: like a plain C or L ✓: V² law.
+
+**Why is the TCR larger than the capacitor?** To have some inductive range for light load at night.
+
+**At 0.9 pu voltage:** 40.5 to −8.1 Mvar ✓.
+
+**Purpose:** holds the bus voltage within 1 to 2% within 2 to 3 cycles.
 :::remember **Q = Q_C − Q_TCR.** Zero: TCR takes 50 of 60.
 ```
 
@@ -14164,6 +14804,29 @@ capacitive steps, fast, no harmonics, no transient
 coarse capacitive steps from several TSCs, fine smooth trimming from TCRs, inductive range from the TCRs, low losses
 :::answer
 **TCR banks and TSC banks (TSC-TCR).**
+:::more **Coins and a purse of small change:** pay each sum exactly.
+
+**Wrong turns**
+- TCR + FC: always the full tax paid: losses.
+- One TCR and many C: good, but if this TCR fails, all fine control is gone ✓.
+
+**How do they work together?** Need 73 of 100: three TSC of 25 on + TCR 2 ✓: small TCR (25) is enough: small harmonics.
+
+**Several TCR banks:** each at an own angle: harmonics cancel in part.
+
+**Overview**
+
+| | range | harmonics | loss at zero |
+|---|---|---|---|
+| TCR | inductive | yes | small |
+| TSC | capacitive steps | no | small |
+| FC-TCR | both | yes | large |
+| TSC-TCR | both | little | small |
+| STATCOM | both | with PWM little | small |
+
+✓ this table answers most FACTS questions.
+
+**Price:** in the reverse order.
 :::remember **TSC + TCR: both sides, few losses.**
 ```
 
@@ -14207,6 +14870,24 @@ a fixed capacitor: $Q \propto V^2$, so $100 \times 0.5^2 = 25$ Mvar
 rated current at any voltage: $Q = VI \propto V$, so $100 \times 0.5 = 50$ Mvar
 :::answer
 **SVC 25 Mvar, STATCOM 50 Mvar.** The STATCOM gives twice as much exactly when the voltage needs the most support.
+:::more **A spring and a muscle:** the spring slackens with the load, the muscle holds its force.
+
+**Wrong turns**
+- Both 25.
+- Both 100.
+- STATCOM 25: V² for a source ✗.
+
+**At 0.8 pu:** 64 and 80 ✓.
+
+**More reasons for the STATCOM:** smaller (no big coils and capacitors), quicker (half a cycle), short overload 120% ✓; with battery also active power.
+
+**What is it?** A VSI behind a reactance: Q = V(E − V)/X: like a synchronous condenser without rotor ✓: E > V: gives; E < V: takes.
+
+**Synchronous condenser:** in the dip even more than rated for a second: plus inertia.
+
+**Why does it matter?** After a fault motors want to speed up and draw VARs: if they don''t get them: voltage collapse ✓.
+
+**Memory:** SVC: impedance, square; STATCOM: source, straight line.
 :::remember **SVC V², STATCOM V.**
 ```
 
@@ -14512,6 +15193,24 @@ $\omega = 2\pi \times 1500 / 60 = 157.1$ rad/s
 $15000 / 157.1 = 95.5$ N m
 :::answer
 **About 95.5 N m.** Sense check: halve the speed at the same torque and the power halves to 7.5 kW.
+:::more **Pedalling uphill or on the flat:** the same power can be a hard slow push or an easy quick one.
+
+**Wrong turns**
+- 15,000/1500 = 10: rpm used as rad/s.
+- 2π forgotten: 600.
+- Input power in place of output ✓.
+
+**Shortcut:** T = 9.55 P/N: 9.55 · 15,000/1500 = 95.5 ✓: or 9550 · kW/rpm.
+
+**Numbers to keep:** 1000 rpm = 104.7 rad/s; 1500 = 157; 3000 = 314 ✓.
+
+**On a pulley of 0.2 m radius:** 478 N: like 49 kg hanging.
+
+**Through a 5 : 1 gear:** 300 rpm, 477 N m (ideal) ✓: power stays, torque grows.
+
+**Why are slow motors big?** Size follows torque, not power ✓: 15 kW at 750 rpm needs twice the iron: MCQ.
+
+**Current follows torque** as well: heat is a matter of torque: a motor held still at full torque gets as hot as at full speed, without its fan.
 :::remember **T = P/ω, ω = 2πN/60.**
 ```
 
@@ -14548,6 +15247,24 @@ $T - T_L = 15 - 7 = 8$ N m
 $8 \div 2 = 4$
 :::answer
 **$J = 4$ kg m².** Using 15 N m alone would give 7.5 kg m²: the load torque does not help to accelerate, it fights it.
+:::more **A bus with passengers holding the brake a little:** only what is left pushes.
+
+**Wrong turns**
+- 15/2 = 7.5.
+- 22/2: added.
+- rpm/s and rad/s².
+
+**Time to 1000 rpm at this rate:** 104.7/2 = 52 s ✓: slow: a starting torque of twice the load is not generous.
+
+**After the start** the torques change with speed: then acceleration changes: integral ✓.
+
+**With 23 N m motor torque:** 16/4 = 4 rad/s²: 53% more torque, double acceleration ✓: surplus counts.
+
+**When the motor is switched off:** −7/4 = −1.75 rad/s²: run-out test: measures J if the load torque is known ✓.
+
+**GD² in old books** (kg m²): J = GD²/4 ✓.
+
+**Like F = ma:** each quantity has its twin: J ↔ m, T ↔ F, ω ↔ v.
 :::remember **J = (T − T_L)/(dω/dt).**
 ```
 
@@ -14569,6 +15286,24 @@ $209.4 \div 0.5 = 418.9$ rad/s²
 $0.0477$
 :::answer
 **$J \approx 0.048$ kg m².** The trap: taking only 1500 rpm as the change gives 0.064 kg m². The speed passes through zero and keeps going, and all of it counts.
+:::more **A ship that must first stop before it can go back:** the way from −1500 to +500 is 2000 long.
+
+**Wrong turns**
+- 1500 or 1000 as the change.
+- 40 N m: the rated value: unneeded ✓.
+- rpm uncorrected: 0.005.
+
+**Finish:** Δω = 209.4; 20 · 0.5/209.4 = 0.0477 ✓.
+
+**Time to the zero crossing:** 0.375 s; until +1500: 0.75 s.
+
+**Energy:** first the motor brakes: ½ · 0.0477 · 157² = 588 J come back (or burn in a resistor) ✓, then it must give new energy.
+
+**Load torque present?** It helps to brake and hinders afterwards ✓: two different slopes: likely harder version.
+
+**Quadrants:** II (or IV) while slowing, then I ✓.
+
+**Constant torque = straight speed line:** the converter holds the current at its limit: this is the use of the inner current loop.
 :::remember **Reversing: add both speeds.**
 ```
 
@@ -14592,6 +15327,28 @@ $1000 \times 2\pi/60 = 104.7$ rad/s
 $2 \times 104.7 \div 60 = 3.49$ s
 :::answer
 **About 3.5 s.** Sense check: with a bigger torque limit (say 160 N m) the accelerating torque doubles to 120 N m and the time halves.
+:::more **A tank filled by 100 and drained by 40.**
+
+**Wrong turns**
+- 2 · 104.7/100 = 2.1.
+- 1000 in the formula: 33 s.
+- 140.
+
+**Speed at each moment:** 30 rad/s²: after 1 s 286 rpm ✓.
+
+**Energy:** kinetic 10.97 kJ; load 40 · mean 52.4 · 3.49 = 7.3 kJ ✓; motor gives 18.3 kJ = 100 · 182.8 rad ✓.
+
+**Then the torque drops** to 40: speed stays.
+
+**With 60 N m limit:** 10.5 s: three times ✓: overload ability of the converter (150% for 60 s) is bought for this.
+
+**Fan load** (0 to 40 rising): quicker: mean surplus larger.
+
+**Braking with −100:** 140 together: 1.5 s ✓: loads help to stop.
+
+**Turns during the start:** 182.8/2π = 29.
+
+**Current limit** in place of torque: the same at full field.
 :::remember **t = JΔω/(T − T_L).**
 ```
 
@@ -14611,6 +15368,24 @@ jump at once to maximum torque Q, accelerate at maximum torque along Q-R, then a
 O-P-S uses a smaller torque; O-E-S needs speed with zero torque (impossible: it cannot accelerate at all); O-F-S follows the load line, where $T = T_L$ and the acceleration is zero
 :::answer
 **O-Q-R-S.** The time is $J\int d\omega/(T - T_L)$: a large gap everywhere means a short time.
+:::more **The shortest way through town is where you may always drive at the limit.**
+
+**Wrong turns**
+- O-P-S: straight line looks shorter on paper ✓: but this is no map of places.
+- O-E-S: speed without torque: impossible.
+- O-F-S: exact balance: never moves.
+
+**Time as area:** plot 1/(T − T_L) over ω: the area is the time ✓: small gaps cost most.
+
+**Near S** the gap gets small (R just above S): the last part takes long ✓: real start-up curves end in a slow creep.
+
+**What limits Q-R?** The current of the converter; the rectangle''s right edge is the voltage.
+
+**Beyond base speed:** the ceiling falls like 1/ω.
+
+**Optimal control:** "bang-bang": full on, then full brake: the same thought for positioning: lifts, disc drives ✓.
+
+**Comfort** says otherwise: lifts limit the jerk: S-curve.
 :::remember **Largest T all the way = quickest.**
 ```
 
@@ -14648,6 +15423,24 @@ $2 \times 523.6 = 1047.2$ J
 $685.4 + 1047.2 = 1732.6$ J
 :::answer
 **About 1733 J.** The number of poles is not needed: the speeds are given in rpm already. Forgetting the load work gives only 685 J.
+:::more **Two bills:** one for getting faster, one for carrying the load all the way.
+
+**Wrong turns**
+- 685: only kinetic.
+- 1048: only load.
+- ½J(ω₂ − ω₁)²: difference squared: wrong ✓: 137 J.
+
+**Finish:** ½ · 0.1 · (157.1² − 104.7²) = 685.4; 2 · 130.9 · 4 = 1047.2; sum 1732.6 → 1733 ✓.
+
+**Mean speed** is right for a straight ramp and constant torque ✓.
+
+**Motor torque:** 0.1 · 13.09 + 2 = 3.31 N m; power from 347 to 520 W: mean 433 · 4 = 1733 ✓ second way.
+
+**What comes back when braking?** 685 minus what the load eats.
+
+**In kWh:** 0.00048: nothing; but a lift or metro with thousands of starts: regeneration saves 30% ✓.
+
+**Given "losses neglected":** else add I²R.
 :::remember **E = ½J(ω₂² − ω₁²) + T_L·ω_avg·t.**
 ```
 
@@ -14678,6 +15471,24 @@ $0.2 + 0.1 = 0.3$ kg m²
 $50 \div (10 \times 0.9) = 5.56$ N m
 :::answer
 **$J_{eq} = 0.3$ kg m², $T_{L,eq} \approx 5.6$ N m.** Sense check: the 10 kg m² load counts only as 0.1 kg m², because inertia falls as the **square** of the ratio.
+:::more **A long lever makes the stone light:** ten turns of the motor for one of the load.
+
+**Wrong turns**
+- J/n: 1.0: energy goes with the square ✓.
+- 50/10 · 0.9 = 4.5: efficiency on the wrong side: the motor must give **more** ✓.
+- J_m also divided.
+
+**Proof:** ½J_L ω_L² = ½J_eq ω_m² ✓.
+
+**Finish:** 0.1 + 0.2 = 0.3; 50/(10 · 0.9) = 5.56 ✓.
+
+**When the load drives the motor (braking):** 50 · 0.9/10 = 4.5 ✓: losses then help.
+
+**Best gear ratio for quickest acceleration:** n = √(J_L/J_m) = √50 = 7.07 ✓: both inertias equal at the motor: famous result.
+
+**Straight moving mass m at speed v:** J_eq = m(v/ω)² ✓: lift, train.
+
+**Effect:** behind gears mostly the motor''s own inertia counts.
 :::remember **J/n², T/(nη).**
 ```
 
@@ -14710,6 +15521,31 @@ $T\omega = P$, a constant
 $T = P/\omega$: torque falls as speed rises, and torque × speed stays fixed
 :::answer
 **A rectangular hyperbola.** (A dc series motor, and a dc motor with field weakening, come close to it.)
+:::more **A fixed salary:** more hours or higher hourly pay, never both.
+
+**Wrong turns**
+- Straight falling line.
+- Parabola: a fan.
+- Constant: hoist.
+
+**Four typical loads**
+
+| load | torque | power |
+|---|---|---|
+| hoist, conveyor | constant | ~ ω |
+| fan, pump | ω² | ω³ |
+| friction (viscous) | ω | ω² |
+| winder, lathe, traction at speed | 1/ω | constant |
+
+✓ the table to know.
+
+**Example:** car gears try to follow this hyperbola with five steps ✓; electric motor above base speed does it by itself.
+
+**Winder:** paper with constant pull and speed: roll grows, turns slower, torque grows ✓.
+
+**At ω → 0** torque would be endless: so all real curves are cut by a torque limit.
+
+**dc series motor:** T ~ 1/ω²: a bit steeper.
 :::remember **T = P/ω: hyperbola.**
 ```
 
@@ -14725,6 +15561,23 @@ $T \propto \omega^2$, so at half speed the torque is $\tfrac14$
 $\tfrac14 \times \tfrac12 = \tfrac18$ of full power
 :::answer
 **1 kW.** This cube law is why slowing fans and pumps with a drive (instead of throttling them with a valve) saves so much energy.
+:::more **Walk at half pace against the wind:** the wind is only a quarter as strong, and you meet half as much of it.
+
+**Wrong turns**
+- 4 kW, 2 kW.
+- Cube of 2 wrongly: 8/6.
+
+**At 80% speed:** 51% of the power ✓: the realistic number: 20% less air, half the bill.
+
+**Saving in a year:** 8 kW, 6000 h, 80% speed: 23,400 kWh: about 1.6 lakh rupees at ₹7 ✓: pays a drive in one to two years.
+
+**With a throttle valve** instead: power falls only to about 85 to 90% ✓: that is the comparison.
+
+**Affinity laws:** flow ~ N, pressure ~ N², power ~ N³ ✓ asked in power plants as well.
+
+**Limit:** pump that must lift water to a height: below some speed no flow at all: law fails ✓.
+
+**Drive''s own loss** 3 to 5%.
 :::remember **P ∝ N³: ⅛.**
 ```
 
@@ -14761,6 +15614,28 @@ speed downward (−); motor torque upward to hold the load (+); signs opposite, 
 speed forward (+); motor torque backward (−); braking
 :::answer
 **(a) Quadrant IV (reverse braking); (b) quadrant II (forward braking).** In both, the energy can be sent back to the supply (regenerative braking) if the converter allows it.
+:::more **Holding a heavy bucket on the way down:** the arm pulls up, the hand goes down.
+
+**Wrong turns**
+- (a) quadrant III: motor pushes down: only for an empty light hook ✓.
+- "Crane lowering: motor off."
+
+**The map**
+
+| | ω + | ω − |
+|---|---|---|
+| T + | I motoring forward | IV braking backward |
+| T − | II braking forward | III motoring backward |
+
+✓ (with torque up and speed to the right the numbers II and IV change places: read the axes ✓).
+
+**Power = T · ω:** minus = back to the supply.
+
+**Lift with counterweight:** full car up: I; empty car up: II ✓ surprising: the counterweight pulls.
+
+**Which converters?** One full bridge: I and IV; dual: all.
+
+**Electric car downhill:** II: charges the battery.
 :::remember **I drives, II brakes forward, III drives back, IV brakes backward.**
 ```
 
@@ -14927,6 +15802,26 @@ $dT_L/d\omega = 0.02 \times 78.1 = 1.56$
 $1.56 > -0.5$
 :::answer
 **78.1 rad/s, stable.** A falling motor curve with a rising load curve is always stable.
+:::more **A marble in a bowl:** push it, and it rolls back.
+
+**Wrong turns**
+- Negative root −128 ✓: no meaning.
+- Slopes at 0.
+- dT/dω > dT_L/dω as the condition.
+
+**Finish:** ω = −25 + √(625 + 10,000) = 78.1; T = 61 N m ✓. Slopes: motor −0.5; load 0.02 · 78.1 = +1.56 ✓ stable.
+
+**How fast does it return?** J/(1.56 + 0.5): J = 2: τ = 0.97 s ✓: typical follow-up.
+
+**In rpm:** 746.
+
+**Load doubles (0.02ω²):** 0.02ω² + 0.5ω − 100 = 0: 59.3 rad/s ✓.
+
+**Rule in one line:** load slope > motor slope ✓.
+
+**Steady state stability** only: small, slow pushes; big ones need the whole path.
+
+**Constant torque + rising motor curve** (induction motor left of its peak): unstable ✓.
 :::remember **Stable: dT_L/dω > dT/dω.**
 ```
 
@@ -14948,6 +15843,24 @@ $T_L$ rises faster: stable
 $T_e$ falls faster, so its slope is more negative; $T_L$''s slope is less negative, hence larger: stable
 :::answer
 **A, C and D are stable; B is not.**
+:::more **Look one step to the right of each crossing: who is on top?**
+
+**Wrong turns**
+- D "both fall: unstable" ✓: steepness counts.
+- C "both rise: unstable".
+- B stable since both alike.
+
+**Test without slopes:** right of the crossing load above motor → pushed back ✓: works on every picture.
+
+**Slopes with signs:** D: motor −3, load −1: −1 > −3 ✓.
+
+**What real pairs could they be?** A: fan on a normal motor; C: fan on the starting part of an induction motor: works, but with high current ✓; B: hoist or weak fan there; D: winder on an induction motor.
+
+**Neutral case:** same slope: any speed is possible: drifts.
+
+**Time to answer:** 10 seconds per point.
+
+**A sketch with small arrows** left and right of each point is the best protection.
 :::remember **Load above motor there: stable.**
 ```
 
@@ -14982,6 +15895,23 @@ load above motor: the drive slows down, away from B
 load below motor: the drive speeds up, away from B, so B is unstable
 :::answer
 **A is stable, B is unstable**, the opposite of the usual rule, because at A the load rises faster than the motor torque, and at B the load falls faster than the motor torque.
+:::more **The rule of thumb meets a load that does not know it.**
+
+**Wrong turns**
+- "Rising part = unstable": only for constant torque ✓.
+- B stable because on the normal side.
+
+**Why is this question clever?** It tests if one learned the condition or the picture ✓.
+
+**What load falls with speed?** Mixer with a tough dough: breaks loose; a winder; a mill that starts to roll.
+
+**What happens at B in reality?** A small push up: runs away to near synchronous speed; a small push down: falls to A: and stays there with 4 to 5 times the current: burns ✓: motor "crawls" at A.
+
+**So stable is not the same as good:** A is stable, yet the motor dies of heat ✓.
+
+**Remedy:** more starting torque: star-delta is the wrong starter here.
+
+**Between A and B** load above motor: cannot pass: hangs at A.
 :::remember **Always compare both slopes.**
 ```
 
@@ -15001,6 +15931,23 @@ just above R, $T_M > T_L$ (between R and S the load is smaller): it speeds away;
 just above S, $T_L > T_M$: it slows back; just below S, $T_M > T_L$: it speeds back up; stable
 :::answer
 **P and S.** With the axes turned, compare the torques left-right at a slightly higher speed.
+:::more **A map turned by 90°:** first find north.
+
+**Wrong turns**
+- Slopes read as in the usual picture: everything reversed ✓.
+- Q stable: same torque, but on the wrong side of the peak.
+
+**Method that never fails:** go a little **up** (faster): is the load to the right (larger)? stable ✓.
+
+**(a) in words:** hoist on an induction motor: only the right branch near synchronous speed works ✓.
+
+**(b):** motor line through the origin (torque grows with speed) and a load curve bending: like a dc generator''s build-up: field line and magnetisation curve ✓ the same mathematics.
+
+**Between R and S** the motor wins: from R it runs to S: R is the threshold: below it the drive falls to zero ✓.
+
+**Two crossings:** always one stable and one unstable in turn ✓ (smooth curves): good check.
+
+**First act in each such question:** write names on the axes with a pencil.
 :::remember **Load to the right of the motor: stable.**
 ```
 
@@ -15183,6 +16130,26 @@ $E = 180 - 100 \times 0.2 = 160$ V
 $1000 \times 160/210 = 762$ rpm
 :::answer
 **$K\phi \approx 2$ V s/rad, rated torque about 100 N m, new speed about 762 rpm.** The shortcut used in most exam questions: with the same field, **speed is proportional to the back emf**, and **torque is proportional to the armature current**.
+:::more **A birth certificate of the motor:** from three printed numbers follow all others.
+
+**Wrong turns**
+- Kφ = 220/104.7: drop forgotten.
+- Kφ in V/rpm and N m mixed: 0.21 V/rpm = 2.005 V s/rad ✓.
+- 762: E = 180 − 20 = 160 ✓.
+
+**Shortcut:** N₂ = 1000 · 160/210 = 762 ✓ no Kφ.
+
+**Rated torque** 2.005 · 50 = 100 N m; power 210 · 50 = 10.5 kW ✓.
+
+**No-load speed at 220 V:** 1048 rpm.
+
+**Standstill current:** 1100 A: hence the need for current limits ✓.
+
+**Slope of the line:** R/(Kφ)² = 0.05 rad/s per N m: 5 rad/s at rated torque ✓: 4.6%: stiff.
+
+**Two proportions carry the whole chapter:** N ~ E, T ~ I ✓ (field constant).
+
+**With field at 80%:** N ~ E/φ.
 :::remember **E = V − IR, Kφ = E/ω, N ∝ E.**
 ```
 
@@ -15208,6 +16175,33 @@ $\phi$ must be $1/1.25 = 0.8$ of full field
 $0.8 \times 100 = 80$ N m
 :::answer
 **0.8 of full field; 80 N m.** Power check: $100 \times 1000 = 80 \times 1250$ (in N m × rpm): constant power ✓.
+:::more **A thinner handle: it turns quicker, but gives less grip.**
+
+**Wrong turns**
+- Flux 1.25.
+- Torque 100 at higher speed: power would exceed.
+- E higher.
+
+**Finish:** φ = 1000/1250 = 0.8 ✓; T = 0.8 · 100.
+
+**At the same torque of 100:** current would be 62.5 A: overload, E = 207.5 ✓.
+
+**How is the field thinned?** Lower field voltage: small converter ✓; due to saturation field current must fall more than 20%.
+
+**Limit:** 2 to 3 times base speed: sparking at the commutator, weak field is distorted ✓.
+
+**Two regions**
+
+| | below base | above base |
+|---|---|---|
+| set by | armature voltage | field |
+| constant | torque | power |
+
+✓.
+
+**Field lost completely:** runs away: field failure relay ✓ classic.
+
+**Induction motor above 50 Hz:** the same picture.
 :::remember **φ ∝ 1/N, T ∝ 1/N: constant power.**
 ```
 
@@ -15256,6 +16250,24 @@ $169.3 \div 1.5 = 112.9$ rad/s
 $112.9 \times 9.55 = 1078$ rpm
 :::answer
 **About 113 rad/s (1078 rpm).**
+:::more **A chain with three links:** angle → voltage → back emf → speed.
+
+**Wrong turns**
+- 230 cos 30 = 199.
+- + 10 Ω drop.
+- rad/s given as rpm.
+
+**Finish:** 169.3/1.5 = 112.9 rad/s = 1078 rpm ✓.
+
+**α for 500 rpm:** E = 78.5; V = 88.5: cos α = 0.4275: 64.7° ✓.
+
+**If the load falls to 2 A:** current becomes discontinuous: speed jumps up toward the peak voltage/Kφ ✓: 325/1.5 = 217 rad/s at very light load: MCQ: "why is regulation poor at light load?".
+
+**Half-controlled bridge:** 0.45 · 230(1 + 0.866) = 193 V: 122 rad/s ✓.
+
+**pf:** 0.9 · 0.866 = 0.78.
+
+**Speed zero with current 10 A:** V = 10: 87.2°.
 :::remember **α → V_a → E → ω.**
 ```
 
@@ -15277,6 +16289,26 @@ $1.35 \times 415 = 560.3$ V
 $0.409$, so $\alpha = 65.8°$
 :::answer
 **About 66°.**
+:::more **The same chain pulled from the other end.**
+
+**Wrong turns**
+- E alone: 209.4/560: 68°.
+- 0.9 · 415: single-phase.
+- 415 as phase: 2.34 · 415.
+
+**Finish:** 1.35 · 415 = 560 V; cos α = 229.4/560 = 0.41: 65.8° ✓.
+
+**Why so far back?** The converter is too large for this motor: rated 440 V would fit: bad pf 0.39 ✓: a transformer would help.
+
+**At standstill with 40 A:** 20 V: 88°.
+
+**Braking with 40 A forward direction of current:** E reversed: −209.4 + 20 = −189.4: 109.8° ✓ compare example 7.
+
+**Speed control range:** α from 66° to 88° for 1000 to 0 rpm.
+
+**Torque** 80 N m; power 8.4 kW.
+
+**Loss in R_a** 800 W: 9%.
 :::remember **ω → E → V_a → cos α.**
 ```
 
@@ -15302,6 +16334,26 @@ $193.2 - 5 \times 2 = 183.2$ V
 $366$ rpm
 :::answer
 **About 366 rpm.** Forgetting the $I_aR_a$ drop gives 386 rpm; using the full-converter formula gives a lower, wrong value.
+:::more **Volts per rpm:** a unit that saves work: divide and be done.
+
+**Wrong turns**
+- 2√2 · 230 cos 30/π.
+- 386.
+- 0.5 taken as V s/rad: 366 rad/s.
+
+**Finish:** V_a = 103.5 · 1.866 = 193.2; E = 183.2; N = 366 ✓.
+
+**Torque constant:** 0.5 · 60/2π = 4.77 N m/A: 23.9 N m at 5 A ✓: likely part (b).
+
+**Why half-controlled?** pf better, less ripple, cheaper; but no braking: one quadrant ✓.
+
+**α = 0:** 207 V: 394 rpm: top speed at this load.
+
+**α for 200 rpm:** V = 110: 1 + cos α = 1.063: 86.4° ✓.
+
+**Freewheeling** each half cycle from 180° to 210° ✓.
+
+**Highest α before stop:** V_a = 10: 154.6°.
 :::remember **Semi: (V_m/π)(1 + cos α).**
 ```
 
@@ -15334,6 +16386,24 @@ $0.370$
 $0.955 \times 0.370 = 0.354$
 :::answer
 **0.354.** The 15 kW rating is not needed: the power factor depends only on $\cos\alpha$. (0.955 would be the power factor at $\alpha = 0$.)
+:::more **A big truck driven at walking pace in the wrong gear:** burns much, moves little.
+
+**Wrong turns**
+- 0.955.
+- 0.5 · 0.955 = 0.478: "half voltage = half pf of full" ✓: only if at full speed α were 0: here full 440 V dc needs cos α = 440/594 = 0.74.
+- 15 kW used.
+
+**Finish:** cos α = 220/594 = 0.370; pf = 0.955 · 0.370 = 0.354 ✓.
+
+**At full speed:** 0.707.
+
+**Q at half speed with rated torque:** current the same: S constant: Q larger ✓: MCQ: "reactive power is greatest at low speed".
+
+**Better:** diode bridge + chopper: pf 0.95 at each speed ✓.
+
+**12-pulse, series converters with sequence control:** improve.
+
+**With I = 34 A:** line current 27.8 A at every speed ✓.
 :::remember **pf = 0.955 cos α ∝ speed.**
 ```
 
@@ -15384,6 +16454,26 @@ $207\cos\alpha = -130$, so $\cos\alpha = -0.628$
 $180° - 51.1° = 128.9°$
 :::answer
 **About 129°.** The two small options (44° and 51°) are motoring angles: there the bridge would push current into the emf, not take power from it.
+:::more **A stream turning the mill backward:** the emf pushes, the bridge must take.
+
+**Wrong turns**
+- 44° / 51°.
+- −150 − 20 = −170: 145°: drop sign: emf gives 150, R eats 20: 130 are left ✓.
+- 0.45 V.
+
+**Finish:** V = −(150 − 20) = −130; 207 cos α = −130: 128.9° ✓.
+
+**Power:** emf gives 1500 W, R takes 200 W, mains get 1300 W ✓.
+
+**What must not happen?** α above 180° − margin: commutation failure ✓: here 51° reserve.
+
+**If the speed sinks:** E = 75: V = −55: 105° ✓.
+
+**Lowest E for 10 A of braking:** 20 V at 90°: below it the bridge must push again.
+
+**How does the emf get reversed?** Field turned or armature swapped ✓: 1 to 2 s dead time: or a dual converter.
+
+**Same as** HVDC inverter operation.
 :::remember **V_a = −(E − IR), α > 90°.**
 ```
 
@@ -15405,6 +16495,26 @@ $216\cos\alpha = -90$, so $\cos\alpha = -0.41667$
 $65.38°$, so $\alpha = 180° - 65.38°$
 :::answer
 **$\alpha \approx 114.62°$.** As the motor slows, $E$ falls and $\alpha$ must come back towards 90° to keep the braking current.
+:::more **Half the speed, half the push of the emf:** the bridge has to give way more.
+
+**Wrong turns**
+- E = 210/2 = 105: drop forgotten: 200 → 100 ✓.
+- V = −110.
+- 0.9 · 240 = 216.09 rounding: two decimals asked: use 2√2/π exactly ✓.
+
+**Finish:** V = −(100 − 10) = −90; cos α = −90/216.08 = −0.4165: 114.61° ✓ (accept 114.6).
+
+**At 1200 rpm:** −190: 151.6°.
+
+**Torque** stays rated: braking equally strong; braking power falls with the speed ✓.
+
+**Mains get** 900 W, R 100 W.
+
+**At 60 rpm:** E = 10: V = 0: 90° ✓: last moment of regeneration.
+
+**Below it** plugging: takes from the mains.
+
+**Time to stop** with constant current: straight line.
 :::remember **E ∝ N first, then α.**
 ```
 
@@ -15442,6 +16552,24 @@ it carries the reverse current: II and III as well
 cannot give negative voltage at all
 :::answer
 **Two fully controlled converters connected back to back** (a dual converter). In series or in parallel the same current direction is kept, so nothing is gained.
+:::more **Two one-way streets, side by side in opposite directions:** now traffic can go both ways.
+
+**Wrong turns**
+- Series: higher voltage, same direction ✓.
+- Parallel: more current, same direction ✓.
+- Half-controlled back to back: voltage cannot turn negative: only quadrants I and III ✓ nice.
+
+**One full converter:** I and IV.
+
+**Two modes:** without circulating current: one bridge at rest, a pause of some ms; with: α₁ + α₂ = 180°, reactor between ✓.
+
+**For small drives:** H-bridge with transistors from a dc link ✓.
+
+**Alternative with one converter:** turn the field or a contactor: slow.
+
+**Where?** Rolling mills, lifts, printing: many reversals.
+
+**Circulating voltage** exists though averages are equal: instantaneous values differ ✓.
 :::remember **Dual converter: four quadrants.**
 ```
 
@@ -15468,6 +16596,23 @@ a current (torque) reference
 makes the actual current follow that reference, which can be clamped
 :::answer
 **It limits the peak current of the motor to the permissible value** (during starting, braking and sudden load changes). It does not set the speed limit or the steady error; those belong to the speed loop.
+:::more **A guard at the door who never asks the boss:** he reacts within milliseconds.
+
+**Wrong turns**
+- "Reduces the steady error": job of the I part in the speed loop ✓.
+- "Limits speed".
+
+**Why inside?** Electrical time constant 10 ms against mechanical 1 s ✓: inner loop ten times quicker.
+
+**How does it limit?** The speed controller''s output is clipped: e.g. at 150% current: it can order no more ✓.
+
+**What would happen without it?** Standstill: 220/0.2 = 1100 A against 50: fuses, commutator gone.
+
+**During start:** current stays at the limit: constant torque: straight speed line ✓: shortest time (dynamics example 5).
+
+**The same nest** in all drives: position → speed → current ✓ (cascade control).
+
+**Tuning order:** innermost first.
 :::remember **Inner loop: limits the current. Outer: speed.**
 ```
 
@@ -15853,6 +16998,28 @@ $V_a = 102 + 20 \times 2.5 = 152$ V
 $152 \div 250 = 0.608$
 :::answer
 **$D = 0.608$.** The 1 kHz frequency does not enter the average: it only decides the ripple. Using 220 V as the supply would give 0.69 (not an option); forgetting $I_aR_a$ gives $102/250 = 0.408$.
+:::more **A tap opened 61% of the time.**
+
+**Wrong turns**
+- 0.6 · 220/250 = 0.528: E and V mixed ✓.
+- 0.69, 0.408.
+- 2.5 Ω drop only once: 50 V: large here: 23%.
+
+**Finish:** E = 102; V = 152; D = 0.608 ✓.
+
+**Current at standstill with D = 0.608:** 61 A.
+
+**At half torque and 600 rpm:** 127/250 = 0.508.
+
+**Highest speed at rated torque:** D = 1: E = 200: 1176 rpm ✓.
+
+**Smallest D for turning at all:** 50/250 = 0.2.
+
+**Ripple:** needs L: D(1 − D)V/(fL): with 20 mH: 3 A ✓.
+
+**Source current mean:** 0.608 · 20 = 12.2 A: 3.04 kW: motor gets 2.04, R_a burns 1 kW ✓: a poor motor: 67%.
+
+**Compared with thyristor bridge:** quicker, better pf, no 100 Hz hum.
 :::remember **D = (E + IR)/V_s.** Source voltage, not motor voltage.
 ```
 
@@ -15874,6 +17041,22 @@ $V_a = 130 + 10 \times 1 = 140$ V
 $0.7$
 :::answer
 **$D = 0.7$.** Sense check: at full torque $D$ would be $150/200 = 0.75$; less torque needs a little less voltage, because only the $I_aR_a$ drop falls.
+:::more **Same speed, so the back emf does not move:** only the drop shrinks.
+
+**Wrong turns**
+- 0.375: half of 0.75 ✓: the trap: torque is not voltage.
+- L used.
+- E = 150.
+
+**Finish:** E = 130; V = 140; D = 0.7 ✓.
+
+**No torque:** 0.65; full: 0.75 ✓: the whole range of torque lies in 10% of D: so a small mistake in D means a big current: current loop needed ✓.
+
+**Is the current continuous?** Ripple: 0.7 · 0.3 · 200/(5000 · 0.0001) = 84 A: far more than 10 A! ✓ In truth it would be discontinuous: L is too small; the question says "ideal": take averages.
+
+**Lesson:** check, but follow the question''s assumptions.
+
+**With 50% speed and half torque:** E = 65: D = 0.375 ✓: here the trap number is right.
 :::remember **Only the IR part changes.**
 ```
 
@@ -15923,6 +17106,24 @@ the armature shows only its emf, $E_b$
 $\dfrac{V_st_r + E_bt_0}{t_r + t_f + t_0}$
 :::answer
 **$\dfrac{V_st_r + E_bt_0}{t_r + t_f + t_0}$.** The common slip is to put $E_b$ in the free-wheeling interval: while the diode conducts, it shorts the motor terminals.
+:::more **Three scenes of a play:** source on stage, floor (0 V), motor alone.
+
+**Wrong turns**
+- E_b during t_f: diode conducts: short: 0 ✓.
+- 0 during t₀: nobody holds it down: E_b appears ✓.
+- V_s t_r/T: only for continuous current.
+
+**Picture:** blocks V_s, 0, E_b.
+
+**Mean value rises** with t₀: speed up at light load ✓: same effect as with thyristors.
+
+**Balance of the coil:** (V_s − E_b)t_r = E_b t_f ✓ (R = 0): put in: the mean becomes just E_b ✓: consistent: average over L is zero: a beautiful check.
+
+**So with R = 0** the answer equals E_b in all cases.
+
+**Oscilloscope tip:** in t₀ small ringing.
+
+**If t₀ = 0:** D V_s.
 :::remember **V = (V_st_r + E_bt_0)/T.**
 ```
 
@@ -15965,6 +17166,26 @@ $1 - D = 115.7/220 = 0.526$, so $D = 0.474$
 $2314$ W
 :::answer
 **$D \approx 0.47$; about 2.3 kW goes back to the battery.** (The armature burns $20^2 \times 0.5 = 200$ W.)
+:::more **Pumping water uphill from a low lake into a high tank.**
+
+**Wrong turns**
+- 125.7/220 = 0.57: step-down formula ✓.
+- + drop: 135.7: the motor is the source: 125.7 − 10 = 115.7 ✓.
+- D for the diode part.
+
+**Finish:** 1 − D = 115.7/220 = 0.526: D = 0.474; battery gets 220 · 20 · 0.526 = 2313 W ✓ = 115.7 · 20.
+
+**Braking torque** 40 N m.
+
+**Slower:** 300 rpm: V = 52.8: D = 0.76 ✓; at D = 1 (short): last braking current E/R.
+
+**Lowest speed for 20 A:** E = 10: 48 rpm.
+
+**Efficiency** of recovery: 92%.
+
+**With which parts?** The lower switch of the leg chops, the upper diode returns ✓: two-quadrant chopper: the same leg drives and brakes.
+
+**Battery full?** Then the braking resistor: next example.
 :::remember **E − IR = (1 − D)V_s.**
 ```
 
@@ -15988,6 +17209,24 @@ $1 - 0.6 = 0.4$
 $4$ Ω
 :::answer
 **4 Ω.** At $D = 0$ the full 10 Ω is in circuit; at $D = 1$ the armature is shorted.
+:::more **A detour that is closed 60% of the time:** most of the cars take the short road.
+
+**Wrong turns**
+- 6 Ω ✓: D belongs to the bypass.
+- 10/0.6.
+- rms and mean: with smooth current equal in heat: I²R(1 − D) ✓.
+
+**Finish:** 4 Ω.
+
+**Use:** as the motor slows, D rises from 0 to 1: R sinks: current and braking torque stay constant ✓.
+
+**Example:** E = 200 → 40 V at 20 A: R_eff = 10 → 2 ✓: D = 0 → 0.8.
+
+**Same trick in the rotor** of a slip-ring motor behind a rectifier: static rotor resistance control: R_eff per phase = 0.5R(1 − D) ✓ a formula asked too.
+
+**Heat** 4 · I²: with 20 A 1600 W.
+
+**If the switch is in series** instead: it is another formula ✓: read the drawing.
 :::remember **R_eff = (1 − D)R.**
 ```
 
@@ -16243,6 +17482,24 @@ $0.04 \times (1410/1440)^2 = 0.04 \times 0.959 = 0.0384$
 $N \approx 1410$ rpm
 :::answer
 **About 1410 rpm.** With a normal low-slip motor, a 20 % cut in voltage gives only about a 2 % drop in speed. Fan motors meant for voltage control are built with a high-resistance rotor (a large slip at full load) to widen the range; where a really wide range is needed, variable frequency is used.
+:::more **A softer hand on the fan:** a bit more slip, a bit less wind.
+
+**Wrong turns**
+- 1440 · 0.8 = 1152.
+- s ∝ 1/V only: 0.05.
+- Fan law forgotten: 0.0625: 1406: close ✓.
+
+**Finish:** V²s = k(1 − s)²: 0.64s/(1 − s)² = 0.04/0.9216 = 0.0434: s ≈ 0.060: 1410 ✓.
+
+**A fan motor with 20% rated slip:** 1200 rpm: at 0.8 V: 0.64 s/(1 − s)² = 0.3125: s = 0.264: 1104 rpm: 8% lower ✓: high resistance rotor pays.
+
+**Heat:** rotor loss = s/(1 − s) · P: greatest at s = ⅓ for fans ✓: MCQ: 1/3.
+
+**Ceiling fan:** capacitor or triac regulator: just this.
+
+**Constant torque load:** no speed range, more current: never.
+
+**Best way:** frequency: no extra slip.
 :::remember **V²s ∝ N². By trial.** Small effect.
 ```
 
@@ -16287,6 +17544,26 @@ $1500 - 1460 = 40$ rpm
 $900 - 40 = 860$ rpm
 :::answer
 **240 V and about 860 rpm.** The slip itself has grown ($40/900 = 4.4$ % instead of 2.7 %), but the slip **speed** in rpm is unchanged.
+:::more **The rope between horse and cart keeps its length in metres,** not in percent.
+
+**Wrong turns**
+- 1460 · 0.6 = 876 ✓: next to 860 among the options.
+- V = 400.
+- s = 2.7% kept.
+
+**Finish:** 1500 − 1460 = 40; 900 − 40 = 860 ✓.
+
+**Power:** 59% of before; rotor loss the same ✓: share grows.
+
+**Lowest frequency for turning at rated torque:** 40 rpm ↔ 1.33 Hz ✓: that is also the starting frequency for rated torque.
+
+**Half torque:** 880.
+
+**70 Hz, 400 V:** flux 0.714: slip speed 40/0.51 = 78: 2022 rpm (if torque allows) ✓.
+
+**Stiffness** of the line in rpm per N m: equal for all f ✓: parallel lines: draw them.
+
+**With voltage boost** at low f the picture holds down to some Hz.
 :::remember **N = N_s,new − 40.**
 ```
 
@@ -16336,6 +17613,28 @@ $I = 50 \times \dfrac{236}{230} \times \dfrac{50}{57}$
 $50 \times 1.026 \times 0.877 = 45.0$ A
 :::answer
 **About 45.0 A.** The voltage rose by 2.6 % but the frequency (and so the reactance) rose by 14 %, so the current fell. Trap: scaling by the voltage alone gives $50 \times 236/230 = 51.3$ A.
+:::more **A travel plug:** other voltage, other frequency: which one matters more?
+
+**Wrong turns**
+- 51.3.
+- 50 · 57/50.
+- V/f logic turned round.
+
+**Finish:** 50 · (236/230)/(57/50) = 50 · 1.026/1.14 = 45.0 ✓ = V/f ratio: 4.14/4.6 = 0.9.
+
+**So locked-rotor current ~ V/f = flux** ✓: one thought.
+
+**Starting torque:** ~ I²R/ω_s: 0.81/1.14 = 0.71 ✓ (R constant).
+
+**Magnetising current:** also 0.9.
+
+**Speed:** 14% up: fan load + 48% power: danger ✓.
+
+**60 Hz motor in India at the same volts:** 1.2 times flux: hot.
+
+**If resistance counts:** current falls less.
+
+**15 kW, star, 4-pole:** all decoration.
 :::remember **I ∝ V/f.**
 ```
 
@@ -16359,6 +17658,21 @@ $I_{ph} = 100/11.586 = 8.631$ A
 $I_L = 1.732 \times 8.631 = 14.95$ A
 :::answer
 **About 14.95 A.** At 10 Hz the resistance (11.1 Ω) is much bigger than the shrunken reactance (3.3 Ω): exactly Case 2. Traps: using the 50 Hz reactance (gives 8.73 A), stopping at the phase current (8.63 A), or treating the motor as star connected (4.98 A).
+:::more **At walking speed the wind (X) is gone, only the hill (R) is left.**
+
+**Wrong turns**
+- 8.73, 8.63, 4.98: each a forgotten step ✓: read them as a checklist: scale X, √3, delta.
+- X · 10/50 for R too.
+
+**Finish:** Z = √(11.11² + 3.288²) = 11.59; 100/11.59 = 8.63; · √3 = 14.95 ✓.
+
+**At 50 Hz, 400 V:** Z = 19.85: 20.2: line 34.9 A ✓: so the soft start draws 43%.
+
+**Torque comparison:** T = 3I²R₂/ω_s: 10 Hz: 3 · 74.5 · 5.72/31.4 = 40.7; 50 Hz: 3 · 406 · 5.72/157 = 44.4 N m ✓: nearly the same torque with less than half the current: the true advantage of a drive.
+
+**With boost:** more still.
+
+**Constant V/f = 8 → 10** V/Hz here: a boost already ✓.
 :::remember **Only X scales with f.**
 ```
 
@@ -16403,6 +17717,28 @@ $f_r = 2 \times 2 = 4$ Hz
 $f = 4$ Hz
 :::answer
 **4 Hz.** Sense check: a very low frequency gives a big starting torque, because the field now sweeps the still rotor gently, at just the slip frequency the rotor likes, instead of at 50 Hz (where the rotor reactance is large and the rotor current lags badly). Trap: 2 Hz is the frequency for rated torque, not twice rated.
+:::more **The rotor only feels how fast the field runs past it.**
+
+**Wrong turns**
+- 2 Hz.
+- 100 Hz.
+- 50 · 0.08 as "slip 8% at 50 Hz": gives 4 as well ✓: that is the reasoning.
+
+**Rated:** rotor frequency 2 Hz ↔ T; twice T ↔ 4 Hz ✓ (straight part).
+
+**At start** rotor frequency = supply frequency.
+
+**Voltage then:** 8% of rated (+ boost).
+
+**Is it still on the straight part?** Pull-out must be above 2: yes for normal motors (2.5) at about 5 to 6 Hz ✓.
+
+**Current:** about twice rated, against 6 times when switched directly ✓.
+
+**For half torque:** 1 Hz.
+
+**Drives do it so:** begin at 1 to 2 Hz, ramp up: motor never sees large slip ✓: cool start.
+
+**Vector control:** torque even at 0 Hz.
 :::remember **T ∝ f_r; start: f = f_r.**
 ```
 
@@ -16422,6 +17758,26 @@ $N_s = 120 \times 40/6 = 800$ rpm
 $N = 800 - 40 = 760$ rpm
 :::answer
 **760 rpm.** Trap: keeping the slip at 4 % gives $0.96 \times 800 = 768$ rpm. The slip as a fraction grows to $40/800 = 5$ %; the slip speed in rpm stays 40.
+:::more **Both hands lowered together:** the grip stays.
+
+**Wrong turns**
+- 768.
+- 960 · 0.8 = 768 ✓ the same trap.
+- 1000 − 40 · 0.8.
+
+**Finish:** 800 − 40 = 760 ✓.
+
+**Torque:** 4 · 746/100.5 = 29.7 N m; power now 2.36 kW.
+
+**If only f were cut:** flux 1.25: slip speed 40/1.5625 = 25.6: 774 rpm, but saturated ✓.
+
+**If only V were cut:** slip 40/0.64 = 62.5: 937 rpm ✓.
+
+**Three cases side by side:** speed follows f; the slip follows 1/flux² ✓: general formula: N = 120f/P − 40(φ_r/φ)².
+
+**Fan load:** torque about 0.63: 775 rpm.
+
+**"Nearest rpm"** hints that the straight line is wanted.
 :::remember **40 rpm below the new N_s.**
 ```
 
@@ -16466,6 +17822,26 @@ $f = 50/3 = 16.7$ Hz
 $V = 400/3 = 133.3$ V
 :::answer
 **133.3 V at 16.7 Hz.** The 1400 rpm is not needed. Sense check: at 50 Hz the peak is at $s_m = 1/3$ (500 rpm below 1500 rpm); at 16.7 Hz the synchronous speed is 500 rpm, so the peak, still 500 rpm below it, lands on zero speed.
+:::more **Move the summit to the starting line.**
+
+**Wrong turns**
+- 400 V.
+- X of only one winding: 33 Hz ✓.
+- s_m = R/X at 50 Hz = ⅓ and stop.
+
+**Condition:** s = 1: R = X_total · f/50: f = 50 · ⅓ = 16.7 ✓; V = 400/3.
+
+**Torque there** = peak torque of 50 Hz (flux constant, no R_s) ✓: 3V²/(2ω_s X): 3 · 231²/(2 · 157 · 3) = 170 N m.
+
+**Starting current:** 77/√(1 + 1) = 54 A against 73 A direct ✓.
+
+**Direct start torque:** 2 · s_m/(1 + s_m²) = 0.6 of the peak ✓.
+
+**In general:** f_start = s_m · f_rated ✓ one line.
+
+**With resistance in the stator:** a little lower and needs boost.
+
+**Slip-ring motor** does the same with R: R_ext = X − R = 2 Ω.
 :::remember **k = R_r/(X_s + X_r), f = 50k, V = V_r·k.**
 ```
 
@@ -16483,6 +17859,28 @@ $k = 0.25$
 $f = 0.25 \times 50 = 12.5$ Hz, $V = 0.25 \times 400 = 100$ V
 :::answer
 **100 V and 12.5 Hz.** Trap: 200 V, 25 Hz would put the peak at standstill only if the total reactance were 2 Ω, i.e. if only one of the two leakage reactances were counted.
+:::more **The same key in another lock:** 1 to 4.
+
+**Wrong turns**
+- 25 Hz, 200 V.
+- 12.5 V.
+- Voltage per phase given as line.
+
+**Finish:** s_m = 1/4: 12.5 Hz, 100 V ✓.
+
+**Synchronous speed** 375 rpm: the peak lies 375 rpm below synchronous speed on each of the parallel curves ✓.
+
+**Peak at 50 Hz:** 1125 rpm.
+
+**Compare 7 and 8:** more leakage → lower frequency, smaller peak torque ✓: 3 · 231²/(2 · 157 · 4) = 127 N m.
+
+**What if R_r′ = 4?** s_m = 1: maximum torque already at 50 Hz start ✓.
+
+**Rated slip speed** unknown and not needed.
+
+**Drive practice:** never sits at the peak: current too large: starts at 2 to 4 Hz with 1.5 times torque.
+
+**15 seconds** with f = 50 · R/X.
 :::remember **¼: 12.5 Hz and 100 V.**
 ```
 
@@ -16550,6 +17948,24 @@ $0.2 = -(200/400)\cos\alpha = -0.5\cos\alpha$
 $-0.4$, so $\alpha = 180° - 66.4° = 113.6°$
 :::answer
 **About 114°.** Sense check: the largest slip (α near 180°) would be $200/400 = 0.5$: the transformer ratio is chosen to give just the speed range needed, which keeps the converter small.
+:::more **A water wheel lifted against a dam:** the height of the dam (inverter voltage) sets how far the water falls (slip).
+
+**Wrong turns**
+- α = 66°: the inverter needs above 90° ✓.
+- cos α = −s: transformer ratio forgotten: 101.5°.
+- 1.35 on one side only.
+
+**Finish:** s = 0.2: 1.35 · 0.2 · 400 = 108 = −1.35 · 200 cos α: cos α = −0.4: 113.6° ✓.
+
+**Lowest speed:** α = 165°: s = 0.483: 775 rpm ✓.
+
+**Power back:** 20% of the air-gap power; converter rated for the slip only ✓.
+
+**At synchronous speed:** α = 90°.
+
+**pf of the whole:** poor: inverter takes VARs: transformer keeps α near 180° at the lowest speed: that is its sense ✓.
+
+**Only below synchronous speed;** Scherbius with two controlled bridges: also above ✓: wind power.
 :::remember **sE₂ = −V₂ cos α, α > 90°.**
 ```
 

@@ -43,6 +43,24 @@ Write $z = 1 + i\sqrt3$ in polar form.
 :::step Modulus and angle.
 $r = \sqrt{1 + 3} = 2$, $\quad \tan\theta = \sqrt3$ with $x, y > 0$, so $\theta = \pi/3$
 :::answer $\ans{z = 2e^{i\pi/3} = 2\left(\cos\tfrac\pi3 + i\sin\tfrac\pi3\right)}$
+:::more **A treasure map in two languages:** "1 east, √3 north" or "2 steps in the direction 60°".
+
+**Wrong turns**
+- θ = 30°: y/x turned over.
+- r = 1 + √3.
+- Degrees in the exponent: use π/3 ✓.
+
+**Quadrants decide:** −1 − i√3 has the same tangent, but θ = −120° ✓: tan⁻¹ of the calculator says 60: the standard trap: draw the point first.
+
+**What is the polar form good for?** Multiply: sizes times, angles plus; power: z⁶ = 64e^(i2π) = 64 ✓ in the head; in the first form five multiplications.
+
+**The engineer's language:** 1 + j√3 = 2∠60° ✓: impedance of 1 Ω and 1.73 Ω.
+
+**Friends:** 1 + i = √2∠45°; √3 + i = 2∠30°; 3 + 4i = 5∠53.1° ✓.
+
+**Principal angle:** −π < θ ≤ π.
+
+**Conjugate:** 2∠−60°.
 :::remember **r = √(x² + y²), θ = tan⁻¹(y/x) (mind the quadrant).**
 ```
 
@@ -54,6 +72,26 @@ $z = 3 + 4i$. Find $1/z$ and say where it lies.
 :::step Multiply top and bottom by $\bar z$.
 $\dfrac{1}{3 + 4i} = \dfrac{3 - 4i}{25} = 0.12 - 0.16i$
 :::answer $\ans{0.12 - 0.16i}$. Its modulus is $1/5$ and its angle is minus the angle of $z$, so it lies in the **fourth** quadrant, closer to the origin.
+:::more **A mirror that also shrinks:** far points come near, upper ones go below.
+
+**Wrong turns**
+- 1/3 + 1/(4i).
+- Second quadrant: −z̄.
+- ÷ 5 instead of 25 ✓.
+
+**Polar:** 5∠53.1° → 0.2∠−53.1° ✓ quickest.
+
+**Y from Z:** 3 + j4 Ω → 0.12 − j0.16 S ✓: same calculation in circuits.
+
+**What becomes of |z| < 1?** Goes outside; the unit circle onto itself, turned over ✓.
+
+**Circles and lines** go to circles and lines ✓: why the current of an R-L circuit moves on a circle when X changes (locus diagram).
+
+**Fixed points:** z = 1/z: ±1.
+
+**1/z̄** stays in the same direction: 0.12 + 0.16i ✓: "mirror at the circle": MCQ: difference between 1/z and 1/z̄.
+
+**Exam form:** "z in the first quadrant outside the circle: where is 1/z?" fourth, inside ✓.
 :::remember **1/z = z̄/|z|².**
 ```
 
@@ -69,6 +107,26 @@ What does $f(z) = z\bar z$ do to the points of the circle $|z| = 2$?
 :::step Every point has $|z| = 2$.
 $f(z) = |z|^2 = 4$
 :::answer $\ans{\text{the whole circle goes to the single point } 4 \text{ (that is, } (4, 0))}$
+:::more **All places equally far from the tower** get the same number.
+
+**Wrong turns**
+- 2.
+- z² taken: goes round a circle of radius 4 **twice** ✓: the difference is the point.
+- 4i.
+
+**In parts:** (x + iy)(x − iy) = x² + y² ✓.
+
+**Not analytic:** a function that is always real and not constant can't be ✓ (next lesson).
+
+**Use:** |z₁ + z₂|² = (z₁ + z₂)(z̄₁ + z̄₂) ✓ proofs; dividing complex numbers; power S = V I*: |I|²Z ✓.
+
+**On |z| = 1:** z̄ = 1/z ✓: turns integrals with z̄ into ordinary ones: lesson 3.
+
+**On |z| = 2:** z̄ = 4/z.
+
+**Image of the ring 1 < |z| < 2:** the piece 1 to 4 of the real axis ✓.
+
+**Which points give 9?** Circle of radius 3.
 :::remember **z z̄ = |z|², always real.**
 ```
 
@@ -98,6 +156,26 @@ Find both square roots of $i$.
 :::step Halve the angle, then add $\pi$ for the second root.
 $z_0 = e^{i\pi/4}$, $\quad z_1 = e^{i(\pi/4 + \pi)} = e^{i5\pi/4}$
 :::answer $\ans{\pm\tfrac{1}{\sqrt2}(1 + i)}$. Check: $\left(\tfrac{1 + i}{\sqrt2}\right)^2 = \tfrac{1 + 2i - 1}{2} = i$.
+:::more **Half way round:** whoever turns twice by 45° has turned 90°.
+
+**Wrong turns**
+- Only one root.
+- i/2.
+- ±(1 + i): the √2 forgotten: square is 2i ✓.
+
+**Without angles:** (a + ib)² = i: a² = b², 2ab = 1: a = b = ±0.707 ✓.
+
+**√(−i)** = ±(1 − i)/√2.
+
+**Always opposite:** two square roots differ by 180° ✓.
+
+**√(3 + 4i)** = ±(2 + i) ✓: |z| = 5: a² = (5 + 3)/2 = 4, b² = (5 − 3)/2 = 1: useful formula.
+
+**Where is it met?** Characteristic impedance of a lossy line, skin effect: √(jωμσ) = (1 + j)/δ ✓: that is why there wave and damping are equal: 45°.
+
+**i to other powers:** i^(1/3): 30°, 150°, 270° ✓.
+
+**Test by squaring:** always 5 seconds.
 :::remember **√i = ±(1 + i)/√2.**
 ```
 
@@ -109,6 +187,28 @@ Find the cube roots of $-8$.
 :::step The three angles.
 $\pi/3$, $\pi$, $5\pi/3$
 :::answer $\ans{1 + i\sqrt3, \;\; -2, \;\; 1 - i\sqrt3}$
+:::more **A pizza cut into three equal pieces:** one cut goes through −2.
+
+**Wrong turns**
+- Only −2.
+- Angles 0, 120, 240: these are the roots of +8 ✓.
+- Radius 8/3.
+
+**Second way:** z³ + 8 = (z + 2)(z² − 2z + 4) = 0: 1 ± i√3 ✓.
+
+**Sum of the roots:** 0 ✓; product: −8 ✓: checks.
+
+**General:** roots of real numbers come in conjugate pairs ✓.
+
+**Butterworth filter:** poles stand just so on a circle ✓: third order: −1, −½ ± j0.866.
+
+**Three-phase system:** roots of 1: 1, a, a² ✓.
+
+**n-th roots:** regular n-corner; neighbours 360°/n apart.
+
+**Area of the triangle:** (3√3/4) · 4 = 5.2: a small extra asked once in a while.
+
+**First root:** always φ/n: then add.
 :::remember **R^(1/3), angles (φ + 2kπ)/3.**
 ```
 
@@ -120,6 +220,28 @@ Find all values of $i^i$.
 :::step Multiply: $i \times i\left(\tfrac\pi2 + 2k\pi\right) = -\left(\tfrac\pi2 + 2k\pi\right)$.
 $i^i = e^{-\pi/2 - 2k\pi}$
 :::answer $\ans{\text{principal value } e^{-\pi/2} \approx 0.208}$. Every value is a **real, positive** number. In the same way $1^i = e^{i \cdot i2k\pi} = e^{-2k\pi}$: also all real and positive.
+:::more **A strange journey that ends on solid ground:** imaginary to the imaginary is real.
+
+**Wrong turns**
+- −1: like i².
+- 1.
+- "Imaginary, of course."
+
+**Principal value** e^(−1.571) = 0.2079 ✓.
+
+**Others:** k = −1: 111.3; k = 1: 0.000388 ✓: all real, all positive.
+
+**The rule behind:** a^b = e^(b ln a), and ln z = ln|z| + i(θ + 2kπ) ✓: many-valued.
+
+**ln(−1)** = iπ ✓; ln(i) = iπ/2; ln(1 + i) = 0.347 + iπ/4.
+
+**i^(2i)** = e^(−π) = 0.0432; (−1)^i = e^(−π) ✓ the same.
+
+**(1 + i)^i:** e^(−π/4)(cos 0.347 + i sin 0.347) ✓: complex in general.
+
+**Branch cut:** the negative axis: there ln jumps by 2πi.
+
+**e^z itself** never is 0 and repeats every 2πi ✓: MCQ pair.
 :::remember **iⁱ = e^(−π/2), a real number.**
 ```
 
@@ -131,6 +253,26 @@ Find $\displaystyle\lim_{z \to 2i} \frac{z^2 + 4}{z^2 - 2iz}$.
 :::step Factor and cancel $(z - 2i)$.
 $\dfrac{(z - 2i)(z + 2i)}{z(z - 2i)} = \dfrac{z + 2i}{z}$
 :::answer $\ans{\dfrac{4i}{2i} = 2}$
+:::more **Two locks with the same key stuck in both:** take it out, then look.
+
+**Wrong turns**
+- 0/0 = 1 or "does not exist".
+- Bottom factored as z(z + 2i).
+- 2i + 2i = 4i, ÷ 2: 2i ✓ careful.
+
+**L'Hôpital works also here:** 2z/(2z − 2i) = 4i/2i = 2 ✓ (both analytic).
+
+**Direction does not matter:** for analytic quotients; test for those that are not: z̄/z at 0: along x: 1, along y: −1: no limit ✓: the favourite counter-example.
+
+**Name:** z = 2i is a **removable** singular point ✓.
+
+**What is left:** (z + 2i)/z: pole at 0.
+
+**Residue at 2i:** 0.
+
+**Similar:** (z³ − 8)/(z − 2) at 2: 12; sin z/z at 0: 1 ✓.
+
+**In real life:** pole-zero cancelling in control ✓: same algebra.
 :::remember **Factor, cancel, put in.**
 ```
 

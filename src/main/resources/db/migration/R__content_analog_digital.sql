@@ -8938,6 +8938,22 @@ $A = 2\times10^5$ and the output can reach ±13 V. Which input difference drives
 :::step Divide.
 $13/(2\times10^5) = 65\ \mu\text{V}$
 :::answer $\ans{65\ \mu\text{V}}$
+:::more **A lever 200 kilometres long:** a fly on one end throws the other to the ceiling.
+
+**Wrong turns**
+- 13 · 2 · 10⁵.
+- 65 mV: powers of ten ✓.
+- "So an op-amp can''t be used": with feedback it holds itself inside these 65 µV.
+
+**This is the "virtual short":** in normal work v₊ − v₋ is some µV: practically 0 ✓: not because a wire is there, but because A is huge.
+
+**Offset voltage** of a real op-amp: 1 to 5 mV: bigger than 65 µV: so without feedback the output lies at one rail even with both inputs grounded ✓: MCQ.
+
+**With feedback and output 5 V:** difference 25 µV.
+
+**Two golden rules (only with negative feedback and output inside the rails):** v₊ = v₋; no input current ✓.
+
+**A falls with frequency:** 741: at 10 kHz only 100: then 5 V needs 50 mV: the rule gets weak.
 :::remember **Without feedback the output is always at one end: a comparator.**
 ```
 
@@ -8951,6 +8967,24 @@ output at $-V_{sat}$
 :::step Input below 0.
 output at $+V_{sat}$
 :::answer $\ans{\text{a square wave, upside down against the input}}$
+:::more **A referee with only two flags:** no "a little".
+
+**Wrong turns**
+- An amplified sine.
+- In phase: − input turns over ✓.
+- 0 V output at times: only for an instant.
+
+**Duty:** 50%; with a reference of half the peak at +: the output is high as long as the sine is below: 240° = 66.7% ✓ frequent follow-up.
+
+**How fast does it flip?** Slew rate: 26 V at 0.5 V/µs: 52 µs: slow: real comparators (LM311) 0.2 µs ✓.
+
+**Noise at the crossing** makes many flips: cure: Schmitt trigger ✓ last lesson.
+
+**Use:** zero crossing detector for thyristor firing, sine to square for counters ✓.
+
+**Output levels:** ±13 V with ±15 supply; Zeners limit to 5 V for logic.
+
+**How to know "no feedback":** search a way from output to an input: none.
 :::remember **A comparator only asks: which one is higher?**
 ```
 
@@ -8989,6 +9023,26 @@ $v_o = -\dfrac{V}{RC}\,t$
 :::step It cannot go below the rail.
 stops at $-V_{EE}$
 :::answer $\ans{-V_{EE}}$
+:::more **A bath with a small steady inflow** always ends at the brim.
+
+**Wrong turns**
+- 0: "capacitor blocks dc": the input current still flows into it ✓.
+- −V: gain −1.
+- +V_CC: sign.
+
+**Time:** 1 V, RC = 1 ms, rail 13 V: 13 ms ✓.
+
+**Even without input:** offset 2 mV: 2 V per second: rail in some seconds ✓: therefore a real integrator has a large R_F parallel to C: gain limited to −R_F/R at dc: "lossy integrator" ✓.
+
+**With R_F = 10R:** final value −10V.
+
+**After saturation** the virtual short is dead: v₋ rises to the input ✓.
+
+**Removing the input:** output stays (ideal): memory ✓: sample and hold.
+
+**In control:** exactly the wind-up of the I part ✓.
+
+**A sine input** without dc: fine: 1/(ωRC).
 :::remember **Even the small offset of the op-amp does this. So real integrators have a large resistor across the capacitor.**
 ```
 
@@ -9012,6 +9066,26 @@ $100/10^4 = 0.01$
 :::step Outputs.
 $0.5$ V and $0.01$ V
 :::answer $\ans{0.5\ \text{V signal},\ 10\ \text{mV hum}}$
+:::more **A good ear in a noisy hall:** hears the difference, not the common noise.
+
+**Wrong turns**
+- 80 dB as factor 100: 20 log ✓: 10⁴.
+- Hum · 100.
+- CMRR = A_c/A_d.
+
+**Finish:** 0.5 V against 0.01 V: 34 dB apart ✓.
+
+**Where does common hum come from?** Mains couples equally into both wires: ECG on a human body: 1 mV of heart, 1 V of hum ✓: CMRR 100 dB needed: instrumentation amplifier; right-leg drive.
+
+**As an input error:** 1 V/10⁴ = 0.1 mV: 2% of 5 mV ✓: easy way of comparing.
+
+**With 60 dB:** 0.1 V hum: 20%.
+
+**CMRR falls with frequency** and with badly matched resistors (linear circuits, example 6) ✓.
+
+**Definitions:** v_d = v₁ − v₂; v_c = (v₁ + v₂)/2 ✓.
+
+**Ideal:** infinite: A_c = 0.
 :::remember **The hum was 200 times larger. Now it is 50 times smaller.**
 ```
 
@@ -9035,6 +9109,22 @@ $-100/5 = -20$
 :::step Correction.
 $1 + 21/105 = 1.2$
 :::answer $\ans{-16.67}$
+:::more **A weak horse in good harness:** pulls a bit less than promised.
+
+**Wrong turns**
+- −20: "ideal".
+- 1 + 20/105 = 1.19: −16.8: noise gain is 21 ✓: the trap: 1/β = 1 + R_f/R₁ also for the inverting circuit.
+- −20 · 105/106.
+
+**Direct derivation:** v₋ = −v_o/105; (v_i − v₋)/5 = (v₋ − v_o)/100 ✓ gives −16.67.
+
+**Input resistance:** 5 + 100/106 = 5.94 kΩ ✓ instead of 5: v₋ is not quite ground.
+
+**General:** A_f = ideal/(1 + 1/(Aβ)) ✓: loop gain 5: error 17%; loop gain 1000: 0.1%.
+
+**When does this matter in life?** At high frequency: an op-amp of 1 MHz at 10 kHz has A = 100: exactly this case ✓ (then with phase).
+
+**Non-inverting with the same resistors:** 21/1.2 = 17.5.
 :::remember **With A = 200 000 the correction would be 0.01 %.**
 ```
 
@@ -9060,6 +9150,32 @@ SR = 0.5 V/µs, output 10 V peak. Find the highest frequency without distortion.
 :::step Put in.
 $\dfrac{0.5\times10^6}{62.8}$
 :::answer $\ans{f_{max} = 8\ \text{kHz}}$
+:::more **A runner has a top speed;** the steepest part of the sine must not ask more.
+
+**Wrong turns**
+- V_pp used: 4 kHz.
+- µs forgotten.
+- 2π left out: 50 kHz.
+
+**Where from?** Slope of V_p sin ωt at zero: ωV_p ✓.
+
+**Table for 0.5 V/µs**
+
+| output peak | f_max |
+|---|---|
+| 1 V | 80 kHz |
+| 5 V | 16 kHz |
+| 10 V | 8 kHz |
+
+✓: small signals may be faster.
+
+**Second limit:** gain-bandwidth 1 MHz/gain: with gain 10: 100 kHz: the smaller limit counts ✓: 2-mark question: check both.
+
+**What does one see?** The sine becomes a triangle with slope 0.5 V/µs; peak shrinks.
+
+**Why is there a limit at all?** An inner capacitor (30 pF) is charged by a constant current (15 µA): 0.5 V/µs ✓.
+
+**Square wave 0 to 10 V:** edge 20 µs.
 :::remember **Too fast: the sine becomes a triangle.**
 ```
 
@@ -9143,6 +9259,26 @@ From the output 2 kΩ lead to the − input, and from there 1 kΩ to ground. The
 :::step Divider.
 $\beta = 1/3$
 :::answer $\ans{A_f = 3}$
+:::more **A reporter who tells only a third of the truth:** so the output must be three times as large, till his report fits.
+
+**Wrong turns**
+- 2: R_f/R₁ of the inverting type.
+- β = 1/2.
+- −3.
+
+**With real gain A = 1000:** 3/(1 + 3/1000) = 2.991 ✓.
+
+**Input resistance:** practically endless; output resistance ÷ (Aβ) ✓.
+
+**β = 1:** follower; **β = 0.01:** gain 100.
+
+**Bandwidth:** 1 MHz · β = 333 kHz ✓.
+
+**Is only the ratio important?** Yes, but: too small resistors load the op-amp (5 mA), too large ones pick up noise: 1 to 100 kΩ ✓.
+
+**Change:** a capacitor across the 2 kΩ: gain falls to 1 at high f (not to 0) ✓ MCQ.
+
+**β from the output''s view:** switch off v_i (ground +): same circuit for inverting and non-inverting: same β ✓.
 :::remember **1/β = 1 + 2/1, the non-inverting formula.**
 ```
 
@@ -9168,6 +9304,24 @@ $v_o$ falls: negative
 :::step So the virtual short holds.
 $\dfrac{R_1}{R_1 + R_2}v_o = v_i$
 :::answer $\ans{v_o = \left(1 + \dfrac{R_2}{R_1}\right)v_i}$
+:::more **A message passed through two hands: one of them turns it over.**
+
+**Wrong turns**
+- "Fed to +, so positive: saturates" ✓: the trap.
+- −(1 + R₂/R₁).
+- Gain counted twice.
+
+**Finish:** v₊ = v_i: v_o · R₁/(R₁ + R₂) = v_i: v_o = (1 + R₂/R₁) v_i ✓: positive sign.
+
+**Rule:** count the turn-overs around the loop: odd = negative ✓.
+
+**Why build it so?** Op-amp 1 output = −v_o: one gets both signs: balanced output ✓.
+
+**The danger:** two op-amps in the loop: two lags: may swing at high frequency ✓.
+
+**Method in general:** assume a small rise at one point, walk round, look what comes back ✓ 15 seconds: do this before any calculation.
+
+**Transistor in the loop** (CE stage turns over): regulator circuits: the op-amp''s + is then the feedback input ✓.
 :::remember **"Feedback to plus" alone proves nothing.**
 ```
 
@@ -9179,6 +9333,23 @@ Now the divider comes from an output that has not been turned over, and it ends 
 :::step It grows until it hits something.
 the rail
 :::answer $\ans{+V_{sat}\ \text{or}\ -V_{sat}}$
+:::more **A microphone before its own loudspeaker:** it howls up to the limit.
+
+**Wrong turns**
+- Formula 1 + R₂/R₁.
+- 0: a possible but unstable balance: like a pencil on its tip ✓.
+
+**Which rail?** Depends on the start and the input: v_i at −: large positive → −V_sat ✓. It is a Schmitt trigger: switching points ±βV_sat.
+
+**Example:** β = 0.1, ±12 V: ±1.2 V ✓.
+
+**Mathematically** the equation gives a finite value: 1/(1 − Aβ): nonsense for a system that is not stable ✓: algebra does not know stability.
+
+**Test questions:** "Find v_o" with + and − exchanged in the drawing: look twice at the signs ✓: examiners do it on purpose.
+
+**Both feedbacks present:** the stronger one decides: β₋ > β₊: stable ✓ (negative resistance circuit).
+
+**Used in:** oscillators, memory cells.
 :::remember **All gain formulas are void here.**
 ```
 
@@ -9190,6 +9361,24 @@ Op-amp 1 has $V_{in}$ at +. Its output is $V_{out}$. A follower copies $V_{out}$
 :::step The − input is at $V_{out}$, and the virtual short holds.
 $V_{out} = V_{in}$
 :::answer $\ans{\text{a buffer}}$
+:::more **A mirror behind a mirror:** the picture remains true.
+
+**Wrong turns**
+- "Two op-amps: gain 2."
+- Integrator.
+- Positive feedback: follower does not turn over; ends at −: negative ✓.
+
+**What is the second op-amp for?** Takes no current from the output line: remote sensing ✓: voltage measured far away at the load.
+
+**If the follower had gain 2:** V_out = V_in/2 ✓: the inverse of what lies in the feedback: general law: G = 1/β.
+
+**So with a divider, a squarer, a multiplier in the feedback** one gets multiplier, root, divider ✓: square rooter: x² in the loop.
+
+**A diode/transistor in the feedback:** logarithm ✓.
+
+**Speed:** the added lag may cause ringing.
+
+**Exam time:** 20 seconds if one follows the signal; five minutes if one writes all equations.
 :::remember **Don''t count op-amps. Follow the signal.**
 ```
 
@@ -9221,6 +9410,30 @@ voltage
 :::step Ends at another point than the signal.
 voltage
 :::answer $\ans{\text{voltage-voltage (voltage-series)}}$
+:::more **Two questions, two answers:** what is measured? how is it mixed?
+
+**Wrong turns**
+- Voltage-shunt: this is the inverting amplifier ✓.
+- Current-series: load as part of the divider path.
+
+**The four op-amp pictures**
+
+| circuit | type |
+|---|---|
+| non-inverting | voltage-series |
+| inverting | voltage-shunt |
+| V to I, load floating in the feedback, signal at + | current-series |
+| current amplifier | current-shunt |
+
+✓.
+
+**What follows here:** R_in up, R_out down ✓: by 1 + Aβ.
+
+**Two naming habits:** "series-shunt" names input first, "voltage-series" output first ✓: GATE''s options mix them: read the words, not the order.
+
+**Voltage-voltage** = voltage in and out: ideal: endless and zero.
+
+**Test by short:** load shorted: feedback dies: voltage sensing ✓.
 :::remember **Same node: current. Other node: voltage.**
 ```
 
@@ -9308,6 +9521,24 @@ The gain shall be between −10 and −25. $R_F$ may be at most 1 MΩ. The input
 :::step Largest $R_F$, smallest gain.
 $1\ \text{M}/10$
 :::answer $\ans{R_1 = 100\ \text{k}\Omega}$
+:::more **The door is as wide as the first resistor:** want little current in, make it large.
+
+**Wrong turns**
+- 1 M/25 = 40 kΩ: fits gain 25, but smaller R_in ✓.
+- Infinite.
+- R₁ = 1 MΩ.
+
+**How is the range set?** R₁ = 100 kΩ fixed, R_F from 1 MΩ up to 2.5 MΩ? Not allowed: max 1 MΩ. So for −25 the R₁ must be 40 kΩ ✓: read: largest possible within the allowed range: gain −10 with 100 kΩ.
+
+**Need more?** T network (next), or a follower in front ✓.
+
+**Why is R_F limited?** Bias current 80 nA · 1 MΩ = 80 mV of error ✓; noise; stray capacitance.
+
+**Compensation:** resistor R₁ ∥ R_F at the + input ✓: MCQ: "purpose?".
+
+**Source with 10 kΩ of its own:** adds to R₁: gain 9.1.
+
+**Non-inverting** does not have this problem.
 :::remember **R_in of an inverting amplifier is R₁, not infinite.**
 ```
 
@@ -9323,6 +9554,26 @@ T is at $-10$ V
 :::step 11 mA through the last 10 kΩ.
 $-10 - 110 = -120$ V
 :::answer $\ans{-120}$
+:::more **A river that takes in a side stream:** first 1, then 11.
+
+**Wrong turns**
+- −20: series 10 + 10.
+- −10 · 11 = −110: the first −10 V forgotten ✓.
+- 1 kΩ in parallel with something.
+
+**Formula:** −(R₂ + R₄ + R₂R₄/R₃)/R₁ = −(10 + 10 + 100)/1 = −120 ✓: star-delta transformation behind it.
+
+**With a single resistor:** 120 kΩ: here no gain; but with R₁ = 1 MΩ one would need 120 MΩ: T does it with 10 MΩ-class parts ✓.
+
+**Price:** offset and noise are amplified about eleven times more ✓.
+
+**v_i = 0.1 V:** −12 V: near the rail.
+
+**If R₃ → ∞:** −20 ✓ test.
+
+**Method:** walking with the current is quicker than any formula: works for ladders of all lengths ✓.
+
+**The next example** is the same with the signal at +.
 :::remember **A T gives a large gain with small resistors.**
 ```
 
@@ -9349,6 +9600,26 @@ $1 + 2 = 3$
 :::step Output, inside ±10?
 $6$ V, yes
 :::answer $\ans{6\ \text{V}}$
+:::more **A recipe for three guests in a pot for ten:** fits; for four guests not.
+
+**Wrong turns**
+- −4.
+- 2 · 2 = 4.
+- Rails ignored ✓: habit: last look.
+
+**With the load** of 1 kΩ: 6 mA: fine.
+
+**Largest input:** 3.33 V ✓.
+
+**With 4 V:** output 10 (or about 9 real): then v₋ = 3.33 ≠ 4: virtual short lost ✓: likely follow-up: "find v₋".
+
+**Current in the divider:** 2 V/R.
+
+**If the 2 V source has 10 kΩ:** no change: no input current ✓.
+
+**A sine of 4 V peak:** top cut at 10 V: from 56° to 124° ✓.
+
+**Gain by the lever picture:** pivot at ground, 2 V at arm R, output at arm 3R: 6 ✓: seesaw: helpful for all non-inverting.
 :::remember **With 4 V at the input it would be 12: the answer would be the rail.**
 ```
 
@@ -9364,6 +9635,26 @@ T is at 2 V
 :::step Output.
 $2 + 3 = 5$ V for 2 V
 :::answer $\ans{v_o = 2.5\,v_s}$
+:::more **Climbing a ladder with equal rungs:** 1, 1, 2, 3, 5: Fibonacci!
+
+**Wrong turns**
+- v₊ = v_s ✓: divider halves it.
+- 5.
+- T treated as ground.
+
+**Walk:** − at 1 V; 1 mA; T at 2 V; 2 mA down; 3 mA; output 5 V ✓: ratio 5/2 = 2.5.
+
+**One more rung:** 8 mA, output 13 V ✓: 1, 2, 5, 13: every second Fibonacci number.
+
+**No formula needed:** choose easy numbers and walk ✓: linear circuits allow any start value: the best trick of the lesson.
+
+**Input resistance:** 4R.
+
+**Compare with example 2:** there the start is a current, here a voltage; the walk is the same.
+
+**With rails ±10:** v_s up to 4 V.
+
+**Time** 40 seconds against 4 minutes with node equations.
 :::remember **Choose easy numbers and climb.**
 ```
 
@@ -9387,6 +9678,26 @@ $V_+ = 0.8V_1 + 0.2V_2$
 :::step Gain for +, gain for −.
 $10$ and $-9$
 :::answer $\ans{8V_1 + 2V_2 - 9V_3}$
+:::more **Three voices, one after another:** the others are switched to ground.
+
+**Wrong turns**
+- Weights reversed: 0.2 and 0.8 ✓: the smaller resistor pulls more.
+- +9 instead of 10.
+- V₁ and V₂ sums without divider.
+
+**V₊ by Millman:** (V₁/1 + V₂/4)/(1 + ¼) = 0.8V₁ + 0.2V₂ ✓.
+
+**Check with equal inputs of 1 V:** V₊ = 1; output 10 − 9 = 1 ✓ (difference amplifier with equal signals: follower).
+
+**Sum of weights:** 8 + 2 − 9 = 1 ✓: always so if nothing leads from + to ground.
+
+**Numbers:** V₁ = 1, V₂ = 1, V₃ = 1.5: −3.5.
+
+**Resistor from + to ground of 4 Ω:** weights: 0.667, 0.167: new sum.
+
+**Ohm values** in the exam are unreal: ratios only ✓.
+
+**Non-inverting adder:** weights influence each other; inverting adder: independent ✓ MCQ.
 :::remember **Weights at +: the other resistor over the sum.**
 ```
 
@@ -9414,6 +9725,26 @@ $0.091$ and $9.665$
 :::step Ratio.
 $20\log106$
 :::answer $\ans{40.5\ \text{dB}}$
+:::more **Two scales that should be equal, but are 5% off:** the difference scale then also weighs the wind.
+
+**Wrong turns**
+- "Difference amplifier: CMRR infinite."
+- 10 log.
+- Only gains subtracted.
+
+**Finish:** A_c = 0.091; A_d = (9.619 + 9.710)/2 = 9.665; ratio 106; 40.5 dB ✓.
+
+**Estimate:** CMRR ≈ (1 + G)/(total mismatch): (1 + 10)/(0.105) = 105 ✓: 1% resistors with gain 10: at worst 11/0.04 = 275: 49 dB ✓ rule: resistors, not op-amps, limit.
+
+**Trim:** a small potentiometer in one arm.
+
+**Hum of 1 V:** 91 mV at the output.
+
+**Condition for perfection:** R₂/R₁ = R₄/R₃ ✓: ratios, not values.
+
+**Instrumentation amplifier** first amplifies the difference (×100), so CMRR grows by the same ✓: next example.
+
+**Strain gauge:** 2.5 V common, 5 mV signal: 60 dB at least.
 :::remember **A few per cent of mismatch destroy the CMRR. The op-amp was ideal!**
 ```
 
@@ -9439,6 +9770,26 @@ $R_G = 2R$, all other resistors $R$. Find the size of the gain.
 :::step Factor.
 $4R/2R = 2$
 :::answer $\ans{2}$
+:::more **A see-saw held by three equal pieces:** the middle one decides how strong.
+
+**Wrong turns**
+- 1 + 2R/R_G with R_G = R: 3.
+- 1 + 1/2 = 1.5: only one R counted: formula 1 + 2R/R_G = 1 + 1 = 2 ✓.
+- Second stage gain ≠ 1: here R, R: 1.
+
+**Why so good?** Common signal: no current in R_G: passes with gain 1; difference: gain 2 ✓; the last stage removes the common part.
+
+**One resistor sets the gain** ✓: R_G outside the chip: AD620: 1 + 49.4 k/R_G.
+
+**R_G → ∞:** gain 1; R_G = R/50: 101.
+
+**Input resistance** endless on both sides ✓: advantage over the simple difference amplifier.
+
+**Largest common voltage:** first stage must not hit the rail ✓: V_c ± G V_d/2.
+
+**Sign:** swap the inputs: −2.
+
+**Uses:** ECG, scales, thermocouples.
 :::remember **For the sign look which output goes to + of the last stage.**
 ```
 
@@ -9474,6 +9825,24 @@ $11$ V
 :::step Current through 1 MΩ into the circuit.
 $(1 - 11)/1\ \text{M} = -10\ \mu\text{A}$
 :::answer $\ans{R_{in} = -100\ \text{k}\Omega}$
+:::more **A shop that pays you for buying:** push voltage in, and current comes back.
+
+**Wrong turns**
+- +100 kΩ.
+- 1 MΩ: other end thought at ground ✓.
+- 1 MΩ/11 = 91 k.
+
+**Formula:** −R · R₁/R_f = −1 M · 10/100 = −100 kΩ ✓; or R/(1 − G) = 1 M/(1 − 11) ✓: Miller''s theorem with positive gain: learn this one.
+
+**With gain exactly 1:** endless: **bootstrapping** ✓; gain below 1: larger than R; negative gain: smaller (Miller).
+
+**Stable?** Only if the source resistance is below 100 kΩ ✓: else positive feedback wins: latches.
+
+**Use:** cancels losses: oscillator: −R beside an LC with loss +R ✓; Howland current source.
+
+**Power:** 1 V, 10 µA: 10 µW from the op-amp''s supply: no miracle.
+
+**Quick:** 1 V test source: always.
 :::remember **The source is paid instead of paying.**
 ```
 
@@ -9498,6 +9867,26 @@ its output is $2V_1$
 :::step Between $2V_1$ and $V_2$ there is one resistor, and the next has the same current.
 $V_{out} = V_2 + (V_2 - 2V_1)$
 :::answer $\ans{V_{out} = 2(V_2 - V_1):\ \text{gain } 2}$
+:::more **A chain walk:** from ground step by step to the output.
+
+**Wrong turns**
+- 1.
+- V_out = 2V₂ − V₁.
+- Signs of V_in.
+
+**Finish:** V_out = V₂ + (V₂ − 2V₁) = 2V₂ − 2V₁ = 2V_in ✓.
+
+**This is the two-op-amp instrumentation amplifier** ✓: saves one op-amp; both inputs endless.
+
+**With other ratios:** R₄/R₃ = R₁/R₂ needed for good CMRR; gain 1 + R₄/R₃ ✓.
+
+**Extra R_G between the two − inputs:** + 2R/R_G ✓.
+
+**Common voltage 3 V on both:** op-amp 1 gives 6 V; output 0 ✓: watch the rail of op-amp 1.
+
+**Weak point:** V₁ goes through two op-amps, V₂ through one: at high f no longer in step: CMRR falls ✓.
+
+**Test with numbers:** V₁ = 0, V₂ = 1: 2 ✓; V₁ = 1, V₂ = 0: −2 ✓.
 :::remember **A difference amplifier with infinite input resistance and only two op-amps.**
 ```
 
@@ -9662,6 +10051,26 @@ $1/0.001 = 1000$ V/s
 :::step Times 1 ms.
 $1$ V
 :::answer $\ans{V_{pp} = 1\ \text{V, a triangle}}$
+:::more **A tap that is turned from filling to draining each millisecond:** the level draws a zig-zag.
+
+**Wrong turns**
+- 2 V: ±1 as 2 V.
+- Peak 1 V: it is ±0.5 ✓.
+- T instead of T/2.
+
+**Finish:** 1000 V/s · 1 ms = 1 V ✓.
+
+**Sign:** input + → output falls ✓: triangle upside down.
+
+**Twice the frequency:** half: 0.5 V ✓: integrator as a low-pass: 1/f.
+
+**Input with a mean of 0.1 V:** drifts by −100 V/s: rail: R_F needed ✓.
+
+**Fundamental only:** 4/π · 1/(ωRC) = 0.405 V peak; triangle''s fundamental 8/π² · 0.5 = 0.405 ✓ same.
+
+**Function generator:** Schmitt trigger + integrator: square and triangle ✓: frequency by R.
+
+**Charge view:** 0.1 mA · 1 ms = 0.1 µC on 0.1 µF: 1 V ✓.
 :::remember **ΔV = V·t/RC.**
 ```
 
@@ -9675,6 +10084,24 @@ $C_{eff} = 1001\ \mu\text{F}$
 :::step Time constant.
 $R\,C_{eff}$
 :::answer $\ans{\tau = 1001\ \text{ms}}$
+:::more **A lazy giant:** the capacitor looks a thousand times larger from the input side.
+
+**Wrong turns**
+- 1 ms: plain RC.
+- 1000 ms: nearly: C(1 + A) ✓: options 1000 and 1001 may both stand there.
+- "Integrator has no time constant": ideal: infinite.
+
+**Final value:** −1000 · 1 mV = −1 V ✓.
+
+**For t ≪ 1 s:** slope −1 V/s = −1 mV/1 ms ✓: like an ideal integrator: good for the first 5 to 10% of τ.
+
+**In the Bode plot:** flat gain 1000 to 0.16 Hz, then −20 dB/dec: crosses 1 at 159 Hz ✓.
+
+**Miller effect:** in transistors the enemy, here the friend ✓: also the inner compensation of every op-amp: 30 pF acts like 1 nF and more.
+
+**With R_F parallel:** τ = R_F C.
+
+**Transfer:** −1000/(1 + 1.001s).
 :::remember **A gain that is not infinite gives an RC circuit with a giant capacitor (Miller).**
 ```
 
@@ -9701,6 +10128,28 @@ $R = 10$ kΩ, $C = 0.1$ µF. The input rises by 2 V in each ms. Find the output.
 :::step Multiply.
 $-10^{-3}\times2000$
 :::answer $\ans{v_o = -2\ \text{V}}$
+:::more **A speedometer:** shows how fast, not how far.
+
+**Wrong turns**
+- −2t.
+- +2.
+- 2 V/ms read as 2 V/s.
+
+**Finish:** −RC · slope = −2 V ✓.
+
+**Triangle in → square out** ✓: the reverse of the integrator: pair for MCQ.
+
+**Falling back with 4 V/ms:** +4 V.
+
+**Sine in:** −ωRC cos: gain grows with f: noise ✓: 1 mV at 1 MHz: gain 6283: 6 V!: so a real one has R₁ in series with C: gain limited: high-pass ✓.
+
+**Square wave in:** needles at the edges, up to the rail.
+
+**Stability:** the C turns the phase inside the loop: rings ✓: second reason for R₁.
+
+**In PID** the D part is exactly this with the small R₁.
+
+**Unit:** s · V/s = V ✓.
 :::remember **As long as it rises, the output stands still.**
 ```
 
@@ -9712,6 +10161,24 @@ $C_f$ lies in the feedback, $C_c$ from the output to ground. A current source dr
 :::step Currents are proportional to the capacitances.
 $I = C\,\dfrac{dv_o}{dt}$
 :::answer $\ans{I_{out}/I_{in} = C_c/C_f}$
+:::more **Two buckets under the same rain:** the larger one collects more.
+
+**Wrong turns**
+- C_f/C_c.
+- 1: series thinking ✓: same current: no: the op-amp gives the rest.
+- 1 + C_c/C_f: the op-amp''s whole current ✓.
+
+**Why same voltage?** One end of C_f is virtual ground: 0 V; the other v_o; C_c: v_o and 0 ✓.
+
+**It is a current amplifier** ✓: with resistors: R_f/R_c.
+
+**Numbers:** 1 nF and 100 nF: 100 times.
+
+**Direction:** current drawn out of − : flows from the output through C_f: v_o rises: C_c is charged positive ✓: sign +.
+
+**dc current:** ramp to the rail: only for ac or short times.
+
+**Switched capacitor filters** in chips are made by such ratios: exact to 0.1% ✓: although each capacitor alone is off by 20%.
 :::remember **Same voltage, larger capacitor, more current.**
 ```
 
@@ -9823,6 +10290,30 @@ $2000/1592 = 1.256$
 :::step Gain.
 $1/\sqrt{1 + 1.256^2} = 0.623$
 :::answer $\ans{|V_o| = 1.25\ \text{V}}$
+:::more **A door that gets heavy above 1.6 kHz.**
+
+**Wrong turns**
+- 2 V.
+- 2/(1 + 1.256) = 0.89: added without squares ✓.
+- 1.41: at the corner.
+
+**Finish:** 2 · 0.623 = 1.25 V ✓.
+
+**Phase:** −180° − 51.5° = 128.5° ✓: inverting plus lag.
+
+**By impedance:** X_C = 796 Ω; 1000 ∥ −j796 = 623 Ω ✓ same number.
+
+**At 20 kHz:** 0.16 V; at 100 Hz 2 V.
+
+**For half the voltage:** f = √3 · 1592 = 2757 Hz ✓.
+
+**R_f = 10 kΩ:** gain 10, corner 159 Hz: gain × corner stays ✓.
+
+**Second order (Sallen-Key):** −40 dB per decade: for sharper needs.
+
+**Why active at all?** Gain, no loading, no coils ✓.
+
+**Corner in rad/s** 10⁴ ✓: numbers chosen for that.
 :::remember **At the corner 0.707. A bit above it, a bit less.**
 ```
 
@@ -9836,6 +10327,33 @@ The input goes through $C$ and $R_1$ in series to −. $R_2$ is the feedback. Wh
 :::step $f = \infty$: wire.
 $-R_2/R_1$
 :::answer $\ans{\text{high-pass with corner } 1/(R_1C)}$
+:::more **A river with a dam that only waves can pass.**
+
+**Wrong turns**
+- Low-pass: capacitor "always low-pass".
+- Corner 1/(R₂C) ✓: R₂ only sets the gain.
+- Band-pass: needs a second C.
+
+**Transfer:** −sR₂C/(1 + sR₁C) ✓.
+
+**With C across R₂ too:** band-pass between 1/(R₁C₁) and 1/(R₂C₂) ✓: the natural next question.
+
+**As R₁ → 0:** differentiator.
+
+**Audio:** removes dc offset: C = 1 µF, R₁ = 10 kΩ: 16 Hz ✓.
+
+**dc bias current** still flows through R₂.
+
+**Two-ends test**
+
+| f = 0 | f = ∞ | type |
+|---|---|---|
+| 0 | const | high-pass |
+| const | 0 | low-pass |
+| 0 | 0 | band-pass |
+| const | const | band-stop or all-pass |
+
+✓ solves each such question.
 :::remember **C in series with the input: high-pass. C across the feedback: low-pass.**
 ```
 
@@ -9849,6 +10367,22 @@ $v_i$ goes through $R_A$ to − and through $R_A$ to +. $R_B$ from + to ground. 
 :::step $f = \infty$: $C$ is a wire, a follower of +.
 $\dfrac{R_B}{R_A + R_B}$
 :::answer $\ans{\text{high-pass}}$
+:::more **A trick mask:** the capacitor sits where low-pass filters have it, but the circuit is another.
+
+**Wrong turns**
+- Low-pass ✓ the trap.
+- All-pass: needs other resistor ratio.
+- Gain −R_B/R_A at 0.
+
+**Transfer:** v₊ = v_i R_B/(R_A + R_B); output = K · sCR_B/(1 + sCR_B) · v_i with K = R_B/(R_A + R_B) ✓: corner 1/(R_BC).
+
+**Check f = 0:** bridge condition: difference of equal signals: 0 ✓.
+
+**What if the lower R_B were missing (+ directly at v_i)?** f = 0: −R_B/R_A + 1 + R_B/R_A = 1; f = ∞: 1: always 1: wire ✓ fun.
+
+**First-order all-pass:** R-C divider at +, equal resistors at −: size 1, phase turns ✓: worth knowing.
+
+**Habit:** never name a filter by its look: calculate the two ends.
 :::remember **"C in the feedback, so low-pass" is the trap.**
 ```
 
@@ -9899,6 +10433,30 @@ $R = 10$ kΩ, $C = 10$ nF. Find the frequency and the gain needed.
 :::step Frequency.
 $1/(2\pi\times10^{-4}) = 1592$ Hz
 :::answer $\ans{1.6\ \text{kHz},\ \text{gain } 3\ (R_3 = 2R_4)}$
+:::more **A swing that needs a push of just the right size:** 3: less and it dies, more and it hits the ceiling.
+
+**Wrong turns**
+- 1/(2πRC√6): the phase shift type (gain 29) ✓.
+- Gain 2: R₃/R₄ = 2, gain = 3.
+- 10 kHz.
+
+**Why ⅓?** At f₀ series Z = R(1 − j), parallel Z = R(1 − j)/2: ratio ½ : 1½ ✓; phase 0.
+
+**Table**
+
+| oscillator | f₀ | gain |
+|---|---|---|
+| Wien | 1/2πRC | 3 |
+| RC phase shift | 1/(2π√6 RC) | 29 |
+| Colpitts | 1/2π√(LC_s) | C₂/C₁ |
+
+✓.
+
+**How is the amplitude held?** Lamp or thermistor or diodes in the gain branch: hotter → less gain ✓.
+
+**Unequal parts:** gain 1 + R₁/R₂ + C₂/C₁.
+
+**Barkhausen:** loop gain 1, loop phase 0 ✓.
 :::remember **1/2πRC and 3.**
 ```
 
@@ -9998,6 +10556,24 @@ limit $+2$ V
 :::step Output at −3.
 limit $-1$ V
 :::answer $\ans{\text{falls to } -3\ \text{V when the input rises past } 2\ \text{V},\ \text{returns to } 6\ \text{V below } -1\ \text{V}}$
+:::more **A door with a heavy spring latch:** opens at a stronger push than it closes with.
+
+**Wrong turns**
+- ±2 V: equal supplies assumed ✓.
+- Upper limit used for both.
+- Non-inverting picture.
+
+**Times on the 3 V sine:** falls at sin = ⅔: 41.8°; returns at sin = −⅓: 199.5° ✓: so −3 V for 157.7°, +6 V for 202.3°: average output 2.06 V ✓ nice extension.
+
+**Hysteresis** 3 V: noise below 3 V does no harm.
+
+**Input of 1.5 V peak:** never reaches +2: output stays at +6 ✓.
+
+**With a reference V_R under the divider:** both limits move by V_R · R₁/(R₁ + R₂) ✓.
+
+**Loop direction:** draw arrows for the inverting type: right on top, down, left below, up ✓.
+
+**Thermostat, light switch at dusk, debouncing** ✓.
 :::remember **The upper limit counts on the way up, the lower one on the way down.**
 ```
 
@@ -10028,6 +10604,28 @@ $V_{sat} = \pm10$ V, $R = 1$ kΩ, $C = 0.25$ µF, divider of two 2 kΩ. Describe
 :::step Half period: distance 15, then 5.
 $0.25\ln3 = 0.275$ ms
 :::answer $\ans{\text{square wave } \pm10\ \text{V},\ T = 0.55\ \text{ms}}$
+:::more **A ball between two walls that gets slower toward each wall.**
+
+**Wrong turns**
+- T = 0.275.
+- 2RC ln 2.
+- ±5 as rails.
+
+**Formula:** T = 2RC ln((1 + β)/(1 − β)) = 0.5 ln 3 = 0.549 ms ✓: f = 1.82 kHz.
+
+**Rails do not matter** (if equal) ✓: MCQ: frequency independent of the supply: distances scale together.
+
+**Capacitor wave:** ±5 V, curved triangle.
+
+**β = 0.462:** ln = 1: T = 2RC ✓ handy.
+
+**Unequal charging resistors** (with diodes): duty changes.
+
+**Small β:** nearly a straight triangle: T ≈ 4βRC.
+
+**Top frequency** limited by slew rate: 20 V at 0.5 V/µs = 40 µs: so up to some kHz ✓.
+
+**Name:** astable multivibrator, relaxation oscillator.
 :::remember **15 over 5: ln 3.**
 ```
 
@@ -10043,6 +10641,26 @@ $\ln(2.4/1.6) = 0.405$
 :::step Period.
 $0.47\times0.674 = 0.317$ ms
 :::answer $\ans{f = 3158\ \text{Hz}}$
+:::more **Filling is quick, emptying slow:** because the goals lie at different distances.
+
+**Wrong turns**
+- Goal 2.4 in the logarithm.
+- 2 · one half.
+- log₁₀.
+
+**Finish:** 0.47 · (0.268 + 0.405) = 0.3166 ms: 3158 Hz ✓.
+
+**Duty (output high = charging):** 0.268/0.673 = 39.8% ✓: likely second part.
+
+**One formula:** τ ln[(V_DD − V_L)V_H/((V_DD − V_H)V_L)] ✓.
+
+**For 50% duty** the limits must lie evenly around 2.5 V: e.g. 1.6 and 3.4.
+
+**R changed to 1 kΩ:** ten times faster.
+
+**Why no input current?** CMOS; with TTL it flows and spoils it ✓ (next example ignores it).
+
+**General law:** t = τ ln(distance at start/distance at end) to the **goal** ✓: this sentence solves all eight examples of the lesson.
 :::remember **Up and down are not equal when the limits are not in the middle.**
 ```
 
@@ -10054,6 +10672,22 @@ A TTL Schmitt inverter has limits 0.9 and 1.7 V, 10 kΩ and 0.1 µF. For how lon
 :::step Logarithm.
 $\ln(1.7/0.9)$
 :::answer $\ans{0.64\ \text{ms}}$
+:::more **Only the way down is asked.**
+
+**Wrong turns**
+- High time: ln((V_OH − 0.9)/(V_OH − 1.7)): other goal.
+- Whole period.
+- ln(0.9/1.7) negative.
+
+**Finish:** 1 ms · ln 1.889 = 0.636 ms ✓.
+
+**High time with 5 V:** ln(4.1/3.3) = 0.217 ms: period 0.85: f = 1.17 kHz ✓; duty 25%.
+
+**Why was only the low time asked?** TTL''s high level is uncertain (3.4 to 5 V); the low way depends only on the limits ✓.
+
+**Reading the inverter:** input high (above 1.7) → output low → capacitor empties → at 0.9 output high ✓: tell yourself this story each time.
+
+**R too large for TTL:** input current lifts the input: may never fall below 0.9: in practice R < 500 Ω ✓: real life differs from the exam.
 :::remember **Output low = input falling.**
 ```
 
@@ -10069,6 +10703,26 @@ $6.25/2.5 = 2.5$
 :::step Divide.
 $2/2.5$
 :::answer $\ans{0.8}$
+:::more **A road with different speed limits for going and coming back.**
+
+**Wrong turns**
+- Same limits.
+- Diodes with 0.7: ideal here.
+- Difference of times before forming ratios ✓: e^(a − b) = e^a/e^b.
+
+**Finish:** negative: from 1.25 to −2.5, goal −5: 6.25/2.5 = 2.5; ratio 2/2.5 = 0.8 ✓.
+
+**Times:** 0.693 and 0.916 RC: T = 1.609 RC = RC ln 5 ✓: product 2 · 2.5 = 5.
+
+**Duty:** 43%.
+
+**Limits:** + side ¼ of 5, − side ½ of −5 ✓: smaller resistor → larger share.
+
+**Why ask in this strange form?** So that no logarithm is needed: an exact number ✓: recognise: "e to the power" = just divide the distances.
+
+**If both were 1 kΩ:** ratio 1.
+
+**Capacitor''s mean** is negative.
 :::remember **No logarithm needed.**
 ```
 
@@ -10107,6 +10761,26 @@ $R_B = 3.6$ kΩ
 :::step High time is three times as long.
 $R_A + R_B = 3R_B$
 :::answer $\ans{R_B = 3.6\ \text{k}\Omega,\ R_A = 7.2\ \text{k}\Omega}$
+:::more **An hourglass with two necks:** sand comes in through A and B, goes out through B alone.
+
+**Wrong turns**
+- D = R_B/(R_A + 2R_B).
+- R_A = 3.6.
+- 1.1 RC: one-shot formula ✓.
+
+**Finish:** 0.693 · R_B · 10 n = 25 µs: 3.6 kΩ; R_A = 7.2 ✓.
+
+**Check:** f = 1.44/((7.2 + 7.2) k · 10 n) = 10 kHz ✓.
+
+**D always above 50%** in the standard circuit ✓: with a diode across R_B: any value: MCQ.
+
+**D = ⅔:** R_A = R_B.
+
+**Where does ln 2 come from?** Between ⅓ and ⅔: distances 2 : 1 ✓: independent of the supply: 5 to 15 V.
+
+**Inside:** three resistors of 5 kΩ (hence the name, so they say), two comparators, a flip-flop, a transistor ✓.
+
+**R_A not below 1 kΩ:** the transistor''s current.
 :::remember **D = 0.75: R_A = 2R_B.**
 ```
 
@@ -10122,6 +10796,26 @@ $20$ and $5.45$
 :::step Time.
 $10\ln(20/5.45)$
 :::answer $\ans{t = 13\ \mu\text{s},\ \text{from } +5\ \text{to } -5\ \text{V}}$
+:::more **A race with a known start, a known goal and a flag on the way.**
+
+**Wrong turns**
+- Limit −4.55 ✓: output +5 at first since − is at −10.
+- 5 V: divider forgotten: 13.9 µs.
+- Start 0.
+
+**Finish:** 20/5.45 = 3.67; ln = 1.299: 13 µs ✓.
+
+**100/110:** the larger share: the 10 kΩ lies at the output side ✓: read which resistor is where.
+
+**After the switch** the limit is −4.55: hysteresis: no way back until discharged ✓: a one-time delay.
+
+**Reaches zero volts at:** 6.93 µs.
+
+**Zeners back to back:** 4.3 + 0.7 = 5 ✓: exact levels, independent of the supply.
+
+**Use:** power-on reset, delay timer.
+
+**Change:** τ doubled: 26 µs; goal 15 V: ln(25/10.45) = 0.87 ✓.
 :::remember **Time = τ ln(start distance / end distance).**
 ```
 
@@ -10143,6 +10837,26 @@ down to $-10$ V
 :::step Input negative: only the Zener carries the current. It holds 5 V.
 $+5$ V
 :::answer $\ans{+5\ \text{V and}\ -10\ \text{V}}$
+:::more **A crossroad with one-way streets:** the sign of the current chooses the street.
+
+**Wrong turns**
+- ±10.
+- ±5.
+- 5.7: ideal diodes.
+
+**Finish:** from −10 V to +5 V ✓.
+
+**Negative input in detail:** −1 V: current 1 mA: Zener at once 5 V: output +5 as soon as v_i < 0 ✓: a jump at zero: square on top, sine below.
+
+**Average output:** ½ · 5 − 10/π = 2.5 − 3.18 = −0.68 V ✓: possible second part.
+
+**Other relatives:** precision rectifier: diode in the loop: 0.7 V divided by A ✓: rectifies millivolts; clamp; log amplifier.
+
+**Without any path for one sign:** output runs to the rail ✓: look for this.
+
+**Zener current:** up to 10 mA: 50 mW.
+
+**Method:** for each sign draw the circuit anew with only the open way ✓.
 :::remember **Treat each sign as a circuit of its own.**
 ```
 

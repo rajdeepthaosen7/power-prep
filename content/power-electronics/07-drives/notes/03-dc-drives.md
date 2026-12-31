@@ -41,6 +41,26 @@ $E = 180 - 100 \times 0.2 = 160$ V
 $1000 \times 160/210 = 762$ rpm
 :::answer
 **$K\phi \approx 2$ V s/rad, rated torque about 100 N m, new speed about 762 rpm.** The shortcut used in most exam questions: with the same field, **speed is proportional to the back emf**, and **torque is proportional to the armature current**.
+:::more **A birth certificate of the motor:** from three printed numbers follow all others.
+
+**Wrong turns**
+- Kφ = 220/104.7: drop forgotten.
+- Kφ in V/rpm and N m mixed: 0.21 V/rpm = 2.005 V s/rad ✓.
+- 762: E = 180 − 20 = 160 ✓.
+
+**Shortcut:** N₂ = 1000 · 160/210 = 762 ✓ no Kφ.
+
+**Rated torque** 2.005 · 50 = 100 N m; power 210 · 50 = 10.5 kW ✓.
+
+**No-load speed at 220 V:** 1048 rpm.
+
+**Standstill current:** 1100 A: hence the need for current limits ✓.
+
+**Slope of the line:** R/(Kφ)² = 0.05 rad/s per N m: 5 rad/s at rated torque ✓: 4.6%: stiff.
+
+**Two proportions carry the whole chapter:** N ~ E, T ~ I ✓ (field constant).
+
+**With field at 80%:** N ~ E/φ.
 :::remember **E = V − IR, Kφ = E/ω, N ∝ E.**
 ```
 
@@ -66,6 +86,33 @@ $\phi$ must be $1/1.25 = 0.8$ of full field
 $0.8 \times 100 = 80$ N m
 :::answer
 **0.8 of full field; 80 N m.** Power check: $100 \times 1000 = 80 \times 1250$ (in N m × rpm): constant power ✓.
+:::more **A thinner handle: it turns quicker, but gives less grip.**
+
+**Wrong turns**
+- Flux 1.25.
+- Torque 100 at higher speed: power would exceed.
+- E higher.
+
+**Finish:** φ = 1000/1250 = 0.8 ✓; T = 0.8 · 100.
+
+**At the same torque of 100:** current would be 62.5 A: overload, E = 207.5 ✓.
+
+**How is the field thinned?** Lower field voltage: small converter ✓; due to saturation field current must fall more than 20%.
+
+**Limit:** 2 to 3 times base speed: sparking at the commutator, weak field is distorted ✓.
+
+**Two regions**
+
+| | below base | above base |
+|---|---|---|
+| set by | armature voltage | field |
+| constant | torque | power |
+
+✓.
+
+**Field lost completely:** runs away: field failure relay ✓ classic.
+
+**Induction motor above 50 Hz:** the same picture.
 :::remember **φ ∝ 1/N, T ∝ 1/N: constant power.**
 ```
 
@@ -114,6 +161,24 @@ $169.3 \div 1.5 = 112.9$ rad/s
 $112.9 \times 9.55 = 1078$ rpm
 :::answer
 **About 113 rad/s (1078 rpm).**
+:::more **A chain with three links:** angle → voltage → back emf → speed.
+
+**Wrong turns**
+- 230 cos 30 = 199.
+- + 10 Ω drop.
+- rad/s given as rpm.
+
+**Finish:** 169.3/1.5 = 112.9 rad/s = 1078 rpm ✓.
+
+**α for 500 rpm:** E = 78.5; V = 88.5: cos α = 0.4275: 64.7° ✓.
+
+**If the load falls to 2 A:** current becomes discontinuous: speed jumps up toward the peak voltage/Kφ ✓: 325/1.5 = 217 rad/s at very light load: MCQ: "why is regulation poor at light load?".
+
+**Half-controlled bridge:** 0.45 · 230(1 + 0.866) = 193 V: 122 rad/s ✓.
+
+**pf:** 0.9 · 0.866 = 0.78.
+
+**Speed zero with current 10 A:** V = 10: 87.2°.
 :::remember **α → V_a → E → ω.**
 ```
 
@@ -135,6 +200,26 @@ $1.35 \times 415 = 560.3$ V
 $0.409$, so $\alpha = 65.8°$
 :::answer
 **About 66°.**
+:::more **The same chain pulled from the other end.**
+
+**Wrong turns**
+- E alone: 209.4/560: 68°.
+- 0.9 · 415: single-phase.
+- 415 as phase: 2.34 · 415.
+
+**Finish:** 1.35 · 415 = 560 V; cos α = 229.4/560 = 0.41: 65.8° ✓.
+
+**Why so far back?** The converter is too large for this motor: rated 440 V would fit: bad pf 0.39 ✓: a transformer would help.
+
+**At standstill with 40 A:** 20 V: 88°.
+
+**Braking with 40 A forward direction of current:** E reversed: −209.4 + 20 = −189.4: 109.8° ✓ compare example 7.
+
+**Speed control range:** α from 66° to 88° for 1000 to 0 rpm.
+
+**Torque** 80 N m; power 8.4 kW.
+
+**Loss in R_a** 800 W: 9%.
 :::remember **ω → E → V_a → cos α.**
 ```
 
@@ -160,6 +245,26 @@ $193.2 - 5 \times 2 = 183.2$ V
 $366$ rpm
 :::answer
 **About 366 rpm.** Forgetting the $I_aR_a$ drop gives 386 rpm; using the full-converter formula gives a lower, wrong value.
+:::more **Volts per rpm:** a unit that saves work: divide and be done.
+
+**Wrong turns**
+- 2√2 · 230 cos 30/π.
+- 386.
+- 0.5 taken as V s/rad: 366 rad/s.
+
+**Finish:** V_a = 103.5 · 1.866 = 193.2; E = 183.2; N = 366 ✓.
+
+**Torque constant:** 0.5 · 60/2π = 4.77 N m/A: 23.9 N m at 5 A ✓: likely part (b).
+
+**Why half-controlled?** pf better, less ripple, cheaper; but no braking: one quadrant ✓.
+
+**α = 0:** 207 V: 394 rpm: top speed at this load.
+
+**α for 200 rpm:** V = 110: 1 + cos α = 1.063: 86.4° ✓.
+
+**Freewheeling** each half cycle from 180° to 210° ✓.
+
+**Highest α before stop:** V_a = 10: 154.6°.
 :::remember **Semi: (V_m/π)(1 + cos α).**
 ```
 
@@ -192,6 +297,24 @@ $0.370$
 $0.955 \times 0.370 = 0.354$
 :::answer
 **0.354.** The 15 kW rating is not needed: the power factor depends only on $\cos\alpha$. (0.955 would be the power factor at $\alpha = 0$.)
+:::more **A big truck driven at walking pace in the wrong gear:** burns much, moves little.
+
+**Wrong turns**
+- 0.955.
+- 0.5 · 0.955 = 0.478: "half voltage = half pf of full" ✓: only if at full speed α were 0: here full 440 V dc needs cos α = 440/594 = 0.74.
+- 15 kW used.
+
+**Finish:** cos α = 220/594 = 0.370; pf = 0.955 · 0.370 = 0.354 ✓.
+
+**At full speed:** 0.707.
+
+**Q at half speed with rated torque:** current the same: S constant: Q larger ✓: MCQ: "reactive power is greatest at low speed".
+
+**Better:** diode bridge + chopper: pf 0.95 at each speed ✓.
+
+**12-pulse, series converters with sequence control:** improve.
+
+**With I = 34 A:** line current 27.8 A at every speed ✓.
 :::remember **pf = 0.955 cos α ∝ speed.**
 ```
 
@@ -242,6 +365,26 @@ $207\cos\alpha = -130$, so $\cos\alpha = -0.628$
 $180° - 51.1° = 128.9°$
 :::answer
 **About 129°.** The two small options (44° and 51°) are motoring angles: there the bridge would push current into the emf, not take power from it.
+:::more **A stream turning the mill backward:** the emf pushes, the bridge must take.
+
+**Wrong turns**
+- 44° / 51°.
+- −150 − 20 = −170: 145°: drop sign: emf gives 150, R eats 20: 130 are left ✓.
+- 0.45 V.
+
+**Finish:** V = −(150 − 20) = −130; 207 cos α = −130: 128.9° ✓.
+
+**Power:** emf gives 1500 W, R takes 200 W, mains get 1300 W ✓.
+
+**What must not happen?** α above 180° − margin: commutation failure ✓: here 51° reserve.
+
+**If the speed sinks:** E = 75: V = −55: 105° ✓.
+
+**Lowest E for 10 A of braking:** 20 V at 90°: below it the bridge must push again.
+
+**How does the emf get reversed?** Field turned or armature swapped ✓: 1 to 2 s dead time: or a dual converter.
+
+**Same as** HVDC inverter operation.
 :::remember **V_a = −(E − IR), α > 90°.**
 ```
 
@@ -263,6 +406,26 @@ $216\cos\alpha = -90$, so $\cos\alpha = -0.41667$
 $65.38°$, so $\alpha = 180° - 65.38°$
 :::answer
 **$\alpha \approx 114.62°$.** As the motor slows, $E$ falls and $\alpha$ must come back towards 90° to keep the braking current.
+:::more **Half the speed, half the push of the emf:** the bridge has to give way more.
+
+**Wrong turns**
+- E = 210/2 = 105: drop forgotten: 200 → 100 ✓.
+- V = −110.
+- 0.9 · 240 = 216.09 rounding: two decimals asked: use 2√2/π exactly ✓.
+
+**Finish:** V = −(100 − 10) = −90; cos α = −90/216.08 = −0.4165: 114.61° ✓ (accept 114.6).
+
+**At 1200 rpm:** −190: 151.6°.
+
+**Torque** stays rated: braking equally strong; braking power falls with the speed ✓.
+
+**Mains get** 900 W, R 100 W.
+
+**At 60 rpm:** E = 10: V = 0: 90° ✓: last moment of regeneration.
+
+**Below it** plugging: takes from the mains.
+
+**Time to stop** with constant current: straight line.
 :::remember **E ∝ N first, then α.**
 ```
 
@@ -300,6 +463,24 @@ it carries the reverse current: II and III as well
 cannot give negative voltage at all
 :::answer
 **Two fully controlled converters connected back to back** (a dual converter). In series or in parallel the same current direction is kept, so nothing is gained.
+:::more **Two one-way streets, side by side in opposite directions:** now traffic can go both ways.
+
+**Wrong turns**
+- Series: higher voltage, same direction ✓.
+- Parallel: more current, same direction ✓.
+- Half-controlled back to back: voltage cannot turn negative: only quadrants I and III ✓ nice.
+
+**One full converter:** I and IV.
+
+**Two modes:** without circulating current: one bridge at rest, a pause of some ms; with: α₁ + α₂ = 180°, reactor between ✓.
+
+**For small drives:** H-bridge with transistors from a dc link ✓.
+
+**Alternative with one converter:** turn the field or a contactor: slow.
+
+**Where?** Rolling mills, lifts, printing: many reversals.
+
+**Circulating voltage** exists though averages are equal: instantaneous values differ ✓.
 :::remember **Dual converter: four quadrants.**
 ```
 
@@ -326,6 +507,23 @@ a current (torque) reference
 makes the actual current follow that reference, which can be clamped
 :::answer
 **It limits the peak current of the motor to the permissible value** (during starting, braking and sudden load changes). It does not set the speed limit or the steady error; those belong to the speed loop.
+:::more **A guard at the door who never asks the boss:** he reacts within milliseconds.
+
+**Wrong turns**
+- "Reduces the steady error": job of the I part in the speed loop ✓.
+- "Limits speed".
+
+**Why inside?** Electrical time constant 10 ms against mechanical 1 s ✓: inner loop ten times quicker.
+
+**How does it limit?** The speed controller's output is clipped: e.g. at 150% current: it can order no more ✓.
+
+**What would happen without it?** Standstill: 220/0.2 = 1100 A against 50: fuses, commutator gone.
+
+**During start:** current stays at the limit: constant torque: straight speed line ✓: shortest time (dynamics example 5).
+
+**The same nest** in all drives: position → speed → current ✓ (cascade control).
+
+**Tuning order:** innermost first.
 :::remember **Inner loop: limits the current. Outer: speed.**
 ```
 

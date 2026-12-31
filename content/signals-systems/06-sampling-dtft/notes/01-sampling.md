@@ -129,6 +129,24 @@ $f_m = 150$ Hz
 :::step Nyquist rate $= 2f_m$
 $2\times150 = 300$ Hz
 :::answer $\ans{300\ \text{Hz}}$. Sense check: 150 Hz ($f_m$ itself) is the usual trap; the rate is always twice the highest frequency. The sizes 3, 10 and 1 play no part.
+:::more **The class walks at the speed of its slowest child, but the camera must follow the quickest.**
+
+**Wrong turns**
+- 150: f_m itself.
+- 300π: rad/s taken as Hz.
+- 25 + 150 + 50 = 225: frequencies added: only for products ✓.
+
+**In rad/s:** ω_s = 600π.
+
+**Amplitudes** 3, 10, 1 do not matter: even a tiny fast tone counts.
+
+**Exactly 300 Hz?** For a sine at just 150 Hz all samples could fall on zeros: sin(πn) = 0 ✓: so in practice more: 2.2 times: CD: 20 kHz sound, 44.1 kHz.
+
+**Nyquist interval:** 1/300 = 3.33 ms ✓ second form of the question.
+
+**If 200 Hz were used:** the 150 Hz tone would appear at 50 Hz and add to the true 50 Hz tone: damage for ever ✓: therefore the filter comes **before** the sampler.
+
+**Constants or shifts** in time change nothing.
 :::remember **Nyquist rate = 2 × highest frequency.** f = ω/2π.
 ```
 
@@ -141,6 +159,24 @@ $2\times5 = 10$ kHz
 :::step Compare each with 10 kHz
 5 is below; 12, 15 and 20 are above
 :::answer $\ans{5\ \text{kHz is not valid}}$. Sampling at $f_m$ itself puts the copies at every 5 kHz while each copy is 10 kHz wide: they overlap heavily.
+:::more **Copies of a photo laid side by side:** the table must be wide enough for each.
+
+**Wrong turns**
+- 12: "too near".
+- 20: "too much": more is always allowed.
+- 5 seen as the Nyquist rate.
+
+**Gap between the copies:** f_s − 2f_m: at 12 kHz 2 kHz: the filter must fall within it; at 20 kHz 10 kHz: a cheap filter ✓: oversampling buys simple filters.
+
+**At 5 kHz:** the tone of 4 kHz appears at 1 kHz.
+
+**At exactly 10 kHz:** copies touch: only an ideal filter could do it.
+
+**Filter cut-off allowed at 12 kHz:** between 5 and 7 kHz ✓ the next typical question: f_m to f_s − f_m.
+
+**Reasons for the choice:** telephone: 3.4 kHz → 8 kHz; relay protection: 1 kHz; vibration: 2.56 times by habit.
+
+**Data amount** grows with f_s: 20 kHz · 16 bit = 320 kbit/s.
 :::remember **Rate < 2f_m → not valid.**
 ```
 
@@ -207,6 +243,22 @@ $30$ Hz
 :::step Is it between 0 and 50 Hz?
 yes
 :::answer $\ans{30\ \text{Hz}}$. Sense check on the zig-zag: 70 Hz is 20 Hz above the fold at 50, so it lands 20 Hz below it, at 30 Hz ✓.
+:::more **The wagon wheel in a western film** that seems to roll backward.
+
+**Wrong turns**
+- 70: goes through.
+- 20: 70 − 50.
+- 0: "the filter stops it": after sampling there are copies at 30, 130, 170 and so on ✓.
+
+**All frequencies in the sampled signal:** 70, 30, 170, 130, 270 ✓: |70 ± 100k|.
+
+**Phase turns:** cos(2π70t) → cos(2π30t): same; for a sine: −sin(2π30t) ✓ sign: a fine trap.
+
+**Which tones sound like 30 Hz?** 30, 70, 130, 170, 230 ✓: backward question: endlessly many.
+
+**Remedy:** filter at 50 Hz **before** sampling: then silence instead of a false tone.
+
+**Use of it:** stroboscope: a motor of 1500 rpm flashed at 25 Hz stands still: folding to 0 ✓; at 24.8 Hz it creeps: slip measurement.
 :::remember **Heard = |f − k·f_s|, between 0 and f_s/2.**
 ```
 
@@ -221,6 +273,24 @@ $1300 - 1000 = 300$ Hz, still above 250
 :::step Try $k = 3$: $|1300 - 3\times500|$
 $|1300 - 1500| = 200$ Hz
 :::answer $\ans{200\ \text{Hz}}$. The nearest multiple of 500 to 1300 is 1500, and 1300 is 200 away from it ✓.
+:::more **How far is it to the nearest milestone?**
+
+**Wrong turns**
+- 300: above half the rate.
+- 1300 mod 500 = 300: stop too early ✓.
+- 250.
+
+**Quick:** 1300/500 = 2.6: nearest whole 3: difference 0.4 · 500 = 200 ✓ one line.
+
+**With digital angle:** 2.6 · 2π → −0.4 · 2π: ω = 0.8π ✓.
+
+**Zig-zag picture:** 0 to 250 up, to 500 down, to 750 up, to 1000 down, to 1250 up, 1300: down from 250: 200 ✓.
+
+**Same samples:** 200, 300, 700, 800, 1200, 1300 Hz.
+
+**If the reconstruction filter is wider than f_s/2** (say 350 Hz): one hears 200 **and** 300: read the filter in the question ✓.
+
+**Sampling on purpose too slow:** a 2.4 GHz radio signal is brought down so: band-pass sampling (example 7).
 :::remember **1300 − 1500 = 200.**
 ```
 
@@ -307,6 +377,26 @@ $350 + 250 = 600$ Hz
 :::step Highest is 600 Hz; Nyquist rate $= 2\times600$
 $1200$ Hz
 :::answer $\ans{1200\ \text{Hz}}$. Trap: taking the larger input (350 Hz, giving 700 Hz) forgets that multiplying creates the sum frequency.
+:::more **Two dancers turning at different speeds:** together they make a slow and a fast figure.
+
+**Wrong turns**
+- 700.
+- 500: twice the smaller.
+- 2400.
+
+**Formula:** sin A sin B = ½[cos(A − B) − cos(A + B)] ✓.
+
+**In the spectrum** multiplying is convolving: widths add ✓: valid for any two signals: f_m1 + f_m2.
+
+**Square of a tone:** sin²(500πt): dc and 500 Hz: Nyquist 1000 Hz.
+
+**Three factors:** all three highest are added.
+
+**Convolution instead of product** (x₁ * x₂): spectra multiply: smaller of the two widths ✓: MCQ pair: product: sum; convolution: minimum.
+
+**x(2t):** doubles; x(t/2): halves; x(t − 3): same; dx/dt: same ✓ complete table of the topic.
+
+**AM radio:** voice 5 kHz on 1 MHz: 0.995 to 1.005: low-pass rule says 2.01 MHz; band-pass far less.
 :::remember **Product → add the frequencies.**
 ```
 
@@ -323,6 +413,24 @@ $2\times100 = 200$ Hz
 :::step Nyquist rate of $x^2(t)$: $2\times200$
 $400$ Hz
 :::answer $\ans{200\ \text{Hz and } 400\ \text{Hz}}$. A sinc in time is a box in frequency, so it is perfectly band-limited, a favourite exam fact.
+:::more **A box and its shadow:** a sharp box in frequency gives an endless ripple in time.
+
+**Wrong turns**
+- 200 as f_m: definition of sinc: sinc(200t) holds sin(200πt), and 200π = 2π · 100 ✓.
+- 400 and 800.
+- Squaring the frequency.
+
+**Rule:** sinc(at): f_m = a/2, Nyquist rate = a ✓; sinc²(at): 2a. So here one reads: 200 and 400.
+
+**With sin(200πt)/(πt):** same width, only height 200.
+
+**Products:** sinc(100t) · sinc(300t): 50 + 150 = 200: rate 400 ✓; sum: 300; convolution: 100.
+
+**Shape:** sinc² has a triangle as spectrum.
+
+**Sampled just at 200 Hz:** samples 1, 0, 0, 0: a single one: spectrum flat: copies fit seamlessly ✓ beautiful.
+
+**Signals limited in time** (a pulse) are never band-limited: no finite Nyquist rate ✓: statement question.
 :::remember **sinc(200t): 100 Hz.** Square: 200 Hz.
 ```
 
@@ -355,6 +463,22 @@ $k = 3$
 :::step $f_{s,\min} = 2f_H/k$
 $2\times25/3 = 50/3 = 16.7$ kHz
 :::answer $\ans{f_{s,\min} \approx 16.7\ \text{kHz}}$, far below the 50 kHz of the low-pass rule, but above $2B = 14$ kHz because 25 is not a whole multiple of 7.
+:::more **A tall narrow cupboard fits into the gap** if one chooses the right place.
+
+**Wrong turns**
+- 50.
+- 14: 2B: only if f_H/B is a whole number ✓.
+- k = 4: rounding up: 12.5 kHz: below 2B: impossible.
+
+**Where do the copies land?** f_s = 16.7: 18 → 1.33; 25 → 8.33: band from 1.33 to 8.33 kHz ✓ inside 0 to 8.33.
+
+**Is every rate above 16.7 allowed?** No: windows: 2f_H/k ≤ f_s ≤ 2f_L/(k − 1): k = 3: 16.67 to 18; k = 2: 25 to 36; k = 1: above 50 ✓: between them overlap! E.g. 20 kHz: folding at 20 (= f_s) inside the band: bad.
+
+**Practice:** 17.3 kHz in the middle of the window.
+
+**With 20 to 25 kHz:** ratio 5: f_s = 10 = 2B ✓.
+
+**Used in** software radio, radar.
 :::remember **k = whole part of f_H/B, f_s = 2f_H/k.**
 ```
 

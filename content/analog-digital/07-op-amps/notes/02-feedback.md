@@ -32,6 +32,26 @@ From the output 2 kΩ lead to the − input, and from there 1 kΩ to ground. The
 :::step Divider.
 $\beta = 1/3$
 :::answer $\ans{A_f = 3}$
+:::more **A reporter who tells only a third of the truth:** so the output must be three times as large, till his report fits.
+
+**Wrong turns**
+- 2: R_f/R₁ of the inverting type.
+- β = 1/2.
+- −3.
+
+**With real gain A = 1000:** 3/(1 + 3/1000) = 2.991 ✓.
+
+**Input resistance:** practically endless; output resistance ÷ (Aβ) ✓.
+
+**β = 1:** follower; **β = 0.01:** gain 100.
+
+**Bandwidth:** 1 MHz · β = 333 kHz ✓.
+
+**Is only the ratio important?** Yes, but: too small resistors load the op-amp (5 mA), too large ones pick up noise: 1 to 100 kΩ ✓.
+
+**Change:** a capacitor across the 2 kΩ: gain falls to 1 at high f (not to 0) ✓ MCQ.
+
+**β from the output's view:** switch off v_i (ground +): same circuit for inverting and non-inverting: same β ✓.
 :::remember **1/β = 1 + 2/1, the non-inverting formula.**
 ```
 
@@ -57,6 +77,24 @@ $v_o$ falls: negative
 :::step So the virtual short holds.
 $\dfrac{R_1}{R_1 + R_2}v_o = v_i$
 :::answer $\ans{v_o = \left(1 + \dfrac{R_2}{R_1}\right)v_i}$
+:::more **A message passed through two hands: one of them turns it over.**
+
+**Wrong turns**
+- "Fed to +, so positive: saturates" ✓: the trap.
+- −(1 + R₂/R₁).
+- Gain counted twice.
+
+**Finish:** v₊ = v_i: v_o · R₁/(R₁ + R₂) = v_i: v_o = (1 + R₂/R₁) v_i ✓: positive sign.
+
+**Rule:** count the turn-overs around the loop: odd = negative ✓.
+
+**Why build it so?** Op-amp 1 output = −v_o: one gets both signs: balanced output ✓.
+
+**The danger:** two op-amps in the loop: two lags: may swing at high frequency ✓.
+
+**Method in general:** assume a small rise at one point, walk round, look what comes back ✓ 15 seconds: do this before any calculation.
+
+**Transistor in the loop** (CE stage turns over): regulator circuits: the op-amp's + is then the feedback input ✓.
 :::remember **"Feedback to plus" alone proves nothing.**
 ```
 
@@ -68,6 +106,23 @@ Now the divider comes from an output that has not been turned over, and it ends 
 :::step It grows until it hits something.
 the rail
 :::answer $\ans{+V_{sat}\ \text{or}\ -V_{sat}}$
+:::more **A microphone before its own loudspeaker:** it howls up to the limit.
+
+**Wrong turns**
+- Formula 1 + R₂/R₁.
+- 0: a possible but unstable balance: like a pencil on its tip ✓.
+
+**Which rail?** Depends on the start and the input: v_i at −: large positive → −V_sat ✓. It is a Schmitt trigger: switching points ±βV_sat.
+
+**Example:** β = 0.1, ±12 V: ±1.2 V ✓.
+
+**Mathematically** the equation gives a finite value: 1/(1 − Aβ): nonsense for a system that is not stable ✓: algebra does not know stability.
+
+**Test questions:** "Find v_o" with + and − exchanged in the drawing: look twice at the signs ✓: examiners do it on purpose.
+
+**Both feedbacks present:** the stronger one decides: β₋ > β₊: stable ✓ (negative resistance circuit).
+
+**Used in:** oscillators, memory cells.
 :::remember **All gain formulas are void here.**
 ```
 
@@ -79,6 +134,24 @@ Op-amp 1 has $V_{in}$ at +. Its output is $V_{out}$. A follower copies $V_{out}$
 :::step The − input is at $V_{out}$, and the virtual short holds.
 $V_{out} = V_{in}$
 :::answer $\ans{\text{a buffer}}$
+:::more **A mirror behind a mirror:** the picture remains true.
+
+**Wrong turns**
+- "Two op-amps: gain 2."
+- Integrator.
+- Positive feedback: follower does not turn over; ends at −: negative ✓.
+
+**What is the second op-amp for?** Takes no current from the output line: remote sensing ✓: voltage measured far away at the load.
+
+**If the follower had gain 2:** V_out = V_in/2 ✓: the inverse of what lies in the feedback: general law: G = 1/β.
+
+**So with a divider, a squarer, a multiplier in the feedback** one gets multiplier, root, divider ✓: square rooter: x² in the loop.
+
+**A diode/transistor in the feedback:** logarithm ✓.
+
+**Speed:** the added lag may cause ringing.
+
+**Exam time:** 20 seconds if one follows the signal; five minutes if one writes all equations.
 :::remember **Don't count op-amps. Follow the signal.**
 ```
 
@@ -110,6 +183,30 @@ voltage
 :::step Ends at another point than the signal.
 voltage
 :::answer $\ans{\text{voltage-voltage (voltage-series)}}$
+:::more **Two questions, two answers:** what is measured? how is it mixed?
+
+**Wrong turns**
+- Voltage-shunt: this is the inverting amplifier ✓.
+- Current-series: load as part of the divider path.
+
+**The four op-amp pictures**
+
+| circuit | type |
+|---|---|
+| non-inverting | voltage-series |
+| inverting | voltage-shunt |
+| V to I, load floating in the feedback, signal at + | current-series |
+| current amplifier | current-shunt |
+
+✓.
+
+**What follows here:** R_in up, R_out down ✓: by 1 + Aβ.
+
+**Two naming habits:** "series-shunt" names input first, "voltage-series" output first ✓: GATE's options mix them: read the words, not the order.
+
+**Voltage-voltage** = voltage in and out: ideal: endless and zero.
+
+**Test by short:** load shorted: feedback dies: voltage sensing ✓.
 :::remember **Same node: current. Other node: voltage.**
 ```
 

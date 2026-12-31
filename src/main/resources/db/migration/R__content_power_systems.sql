@@ -15248,6 +15248,24 @@ $4000\times\dfrac{5}{400} = 50$ A
 :::step PSM
 $\dfrac{50}{6.25} = 8$
 :::answer $\ans{\text{PSM} = 8}$. Read the time at PSM 8 from the relay curve and multiply by the TSM.
+:::more **How many times louder than its hearing threshold does the relay hear the fault?**
+
+**Wrong turns**
+- 50/5 = 10: plug setting forgotten.
+- 4000/400 = 10: the same slip.
+- 6.25/50.
+
+**Primary view:** setting 125% of 400 = 500 A; 4000/500 = 8 ✓: quicker: no 5 A needed.
+
+**What does 125% mean?** The relay starts to turn only above 500 A primary: overload of 25% allowed ✓.
+
+**Why not set lower?** Rule: setting above the largest load, PSM at the smallest fault at least 1.5 ✓.
+
+**CT saturation:** at 20 times rated current the CT gives less: PSM too small: relay slower: choose the ratio so that the fault stays below 20 × rated ✓.
+
+**Earth fault element:** 20 to 80% setting: since no load current flows there ✓: finer.
+
+**Two dials:** plug (current), time multiplier (time): next example.
 :::remember **PSM = I_f × CT/(setting).**
 ```
 
@@ -15271,6 +15289,32 @@ $3.30$ s
 :::step Multiply by TMS
 $0.2\times3.30 = 0.66$ s
 :::answer $\ans{t \approx 0.66\ \text{s}}$
+:::more **The more it burns, the quicker one runs,** but nobody runs faster than his legs.
+
+**Wrong turns**
+- 0.02 taken as 2.
+- 3.30: TMS forgotten.
+- ln and log mixed: for the power it does not matter if done right ✓.
+
+**From the curve:** at PSM 10, TMS 1: 3 s ✓: the number to remember for the standard inverse curve.
+
+**Table (TMS 1)**
+
+| PSM | t |
+|---|---|
+| 2 | 10.0 s |
+| 5 | 4.3 |
+| 8 | 3.3 |
+| 10 | 3.0 |
+| 20 | 2.3 |
+
+✓: from 10 on nearly flat: "definite minimum time": hence IDMT.
+
+**Backward:** wanted 0.5 s at PSM 8: TMS = 0.15 ✓ common twin.
+
+**Very inverse:** 13.5/(PSM − 1); **extremely inverse:** 80/(PSM² − 1): goes well with fuses ✓.
+
+**Old exam version:** time read from a printed table × TMS.
 :::remember **t = TMS·0.14/(PSM^0.02 − 1).**
 ```
 
@@ -15341,6 +15385,22 @@ $0.6 + 0.4 = 1.0$ s
 :::step If C''s breaker fails
 R2 trips at 0.6 s, losing only section B–C as well
 :::answer $\ans{R2 = 0.6\ \text{s},\ R1 = 1.0\ \text{s}}$. Each relay is the back-up of the one below it.
+:::more **A queue at the fire exit:** the one nearest the fire goes first; the others wait for a count of 0.4.
+
+**Wrong turns**
+- R1 quickest because the current is largest there ✓.
+- Margin subtracted.
+- 0.8 for R1.
+
+**What is inside 0.4 s?** Breaker 0.1 s, overshoot of the disc 0.05 s, errors of relays and CTs 0.15 s, reserve 0.1 s ✓: with digital relays 0.25 to 0.3.
+
+**The weak side:** near the source the largest currents last the longest ✓: remedies: inverse curves; instantaneous element for near faults; differential or distance protection.
+
+**Ring or parallel lines:** directional relays needed ✓: grading goes round both ways.
+
+**Five stages:** 1.8 s at the source: too long: limits the length of such chains.
+
+**TMS from it:** R2 at its PSM 6 (3.8 s): 0.6/3.8 = 0.16 ✓ 2-mark form.
 :::remember **Add 0.4 s per step toward the source.** Drawback: slowest where the current is largest.
 ```
 
@@ -15513,6 +15573,23 @@ $2$ pu
 :::step (b) $1/(0.4 + 0.1)$
 $2$ pu
 :::answer $\ans{\text{both } 2\ \text{pu}}$. An overcurrent relay sees the same current for faults 75 % of a line apart.
+:::more **Two callers sound equally loud:** one stands near and whispers, the other shouts from afar.
+
+**Wrong turns**
+- "Far fault, smaller current: always."
+- Z_s left out.
+
+**What the distance relay sees:** (a) V = 1 − 2 · 0.1 = 0.8: 0.8/2 = 0.4 ✓ end of the line; (b) V = 1 − 2 · 0.4 = 0.2: 0.1 ✓ a quarter: clearly apart.
+
+**So two measured values (V and I) beat one** ✓.
+
+**When does the source change?** At night few generators run: Z_s doubles: an overcurrent relay set for the day becomes blind ✓.
+
+**SIR** = Z_s/Z_line: (a) 0.25, (b) 1: above 4 voltage at the relay gets small: difficult ✓ expert word.
+
+**Beyond the end of the line** a fault gives > 0.4: relay does not trip: natural selectivity ✓.
+
+**Fault at the bus itself:** V = 0: memory voltage used.
 :::remember **V/I shows the distance, I does not.**
 ```
 
@@ -15543,6 +15620,24 @@ $0.8\times0.2 = 0.16$ pu
 :::step Fault exactly at the reach point: current
 $I = \dfrac{V}{X_{reach}} = \dfrac{1}{0.16} = 6.25$ pu
 :::answer $\ans{6.25\ \text{pu}}$. A fault inside the reach gives more current and the relay operates; a fault beyond gives less.
+:::more **A tape measure of 0.16:** what lies within trips.
+
+**Wrong turns**
+- 1/0.2 = 5: whole line ✓: next door option.
+- 0.8/0.2 = 4.
+- Source reactance: not given: "voltage at the bus is 1".
+
+**Fault at the far end:** 5 pu: no instant trip ✓: zone 2.
+
+**Middle:** 10 pu.
+
+**Why only 80%?** Errors of CT, VT, line data: ±10 to 15%: never reach over the next bus ✓.
+
+**With a source reactance of 0.1:** the relay still measures V/I = 0.16, but the current is 1/0.26 = 3.85 ✓: threshold current depends on the source, reach does not: this is the sense of the thing.
+
+**In-feed from the other side:** relay sees too far (under-reach) ✓: MCQ: in-feed → under-reach.
+
+**Series capacitor** in the line: reach seems shorter: over-reach ✓.
 :::remember **I = V/(0.8X).**
 ```
 
@@ -15586,6 +15681,29 @@ $\sqrt{4.25^2 + 0.97^2} = 4.37 > 4$: outside
 :::step Reactance setting $8\sin75^\circ$
 $7.73\ \Omega > 4.83$: inside
 :::answer $\ans{\text{mho does not operate; reactance relay operates}}$
+:::more **A round window and a horizontal fence:** the arc pushes the point sideways: out of the round window, but still below the fence.
+
+**Wrong turns**
+- |Z| = 7.16 < 8: so trips ✓: the trap: 8 holds only in the direction of 75°.
+- Arc added at 75°.
+
+**Formula test for mho:** |Z| < Z_set cos(75° − φ): φ = 42.4°: 8 · cos 32.6° = 6.74 < 7.16: outside ✓ quick way without a centre.
+
+**Largest arc it bears at 5 Ω:** about 3.6 Ω ✓: just missed.
+
+**Three shapes**
+
+| | good for | weakness |
+|---|---|---|
+| reactance | short lines, arcs | no direction; trips on load swings |
+| mho | long lines | arcs |
+| impedance | medium | no direction |
+
+✓ the MCQ of the topic.
+
+**Quadrilateral** in digital relays: takes both.
+
+**Warrington:** arc resistance grows with length and wind, falls with current ✓.
 :::remember **Short line, much arc: reactance relay. Long line: mho.**
 ```
 
@@ -15620,6 +15738,22 @@ $14\ \Omega$, about 0.3 s
 :::step Zone 3: $10 + 8 + 0.25\times8$
 $20\ \Omega$, about 1 s
 :::answer $\ans{8\ \Omega,\ 14\ \Omega,\ 20\ \Omega}$
+:::more **Three watch circles:** my house, my street, my quarter; the wider, the more patient.
+
+**Wrong turns**
+- Zone 2: 50% of (AB + BC).
+- Zone 3 = 26: all.
+- Zone 1 = 100%.
+
+**Why must zone 2 reach over B?** To cover the last 20% of AB and the bus B ✓: at least 120% of AB.
+
+**Why not over the end of BC''s zone 1?** BC''s relay covers 6.4 of 8: zone 2 ends at 4: no conflict ✓.
+
+**Fault at 9 Ω:** A trips after 0.3 s, but B''s end sees it in zone 1 at once: carrier signal ("transfer trip") makes both instant ✓.
+
+**If BC were only 3 Ω:** zone 2 at 11.5: 115%: too little: compromise: short next line is a known trouble.
+
+**Load must stay outside:** zone 3 is the widest circle: heavy load at low voltage may enter: blackouts (2003 USA; 2012 India) ✓.
 :::remember **80 %, then + 50 % of the next, then beyond it.**
 ```
 
@@ -15658,6 +15792,22 @@ $2$
 :::step (b) Divide by $I_a + 2I_a/3 = 1.667I_a$
 $j16.67/1.667 = j10\ \Omega$
 :::answer $\ans{\text{(a) } j16.67\ \Omega,\ \text{(b) } j10\ \Omega}$. Only the compensated relay finds the middle of the line.
+:::more **A road with a toll for the way back:** the relay must know the toll to know the distance.
+
+**Wrong turns**
+- 16.67 believed: zone 1 (80%) would not trip for a fault in the middle ✓: that is the danger.
+- k = 60/20.
+- k · I_a.
+
+**Check:** V_a = I₁xZ₁ + I₂xZ₁ + I₀xZ₀ = (I_a/3) · 0.5 · (20 + 20 + 60) = 16.67 I_a ✓.
+
+**Phase-to-phase faults:** V_ab/(I_a − I_b) = xZ₁ directly ✓: no toll: three such elements + three for earth: six in all ✓ MCQ.
+
+**In practice** one writes K = (Z₀ − Z₁)/(3Z₁) = 0.667 with the residual current 3I₀ ✓: same thing.
+
+**Two lines on one tower:** mutual zero sequence: further error of 10 to 15%.
+
+**With fault resistance:** compensated reading has + R_f/1.667.
 :::remember **Plain relay: always V/I, whatever that is. To get the distance for an earth fault, add $kI_0$.**
 ```
 
@@ -15746,6 +15896,24 @@ $250 - 220 = 30$ A
 :::step Refer to the CT secondary
 $30\times\dfrac{5}{400} = 0.375$ A
 :::answer $\ans{0.375\ \text{A}}$ flows in the operating coil.
+:::more **Counting people at the two doors of a hall:** 250 in, 220 out: 30 are missing.
+
+**Wrong turns**
+- 470: added: only for currents taken in opposite directions ✓.
+- 30 A.
+- 2.75 or 3.125: one side alone.
+
+**Sides:** 3.125 and 2.75 A: difference 0.375 ✓.
+
+**Does it trip?** Setting usually 10% of 5 A = 0.5 A: no! ✓ this high-resistance fault stays hidden: 40 A primary would be needed: likely second part.
+
+**A through-fault of 4000 A** outside: equal in and out: zero ✓: though CT errors of 3% would make 120 A: need of bias: next example.
+
+**Where is the relay connected?** At the electrical middle of the pilot wires ✓.
+
+**Speed:** no grading: 20 ms ✓: "unit protection": only its own zone.
+
+**Turn-to-turn faults:** in = out: not seen ✓: split-phase protection.
 :::remember **Operating coil = (I₁ − I₂) × CT.**
 ```
 
@@ -15771,6 +15939,24 @@ $1$ A against $0.3\times9.5 = 2.85$ A: no trip
 :::step (b) operate $10 - 2$, restraint $(10 + 2)/2$
 $8$ A against $0.3\times6 = 1.8$ A: trip
 :::answer $\ans{\text{(a) stays stable, (b) trips}}$
+:::more **The louder the hall, the more one must shout to be heard.**
+
+**Wrong turns**
+- Fixed 1 A setting: (a) would trip: that''s why bias exists ✓.
+- Restraint = sum without ½: read the definition.
+- Slope as degrees: 30% = 0.3.
+
+**(a) as percent:** 1/9.5 = 10.5%; (b) 8/6 = 133% ✓: compare with 30.
+
+**Limit in (a):** second current 7.39 A ✓: (10 − x) = 0.3(10 + x)/2.
+
+**Fed from both sides:** I₂ reversed: 10 + 2 = 12: trips even better ✓.
+
+**For transformers** slope 20 to 40%: tap changer ±10%, CT mismatch ✓; and **second harmonic restraint** against inrush ✓ MCQ: inrush has 15% and more of the 2nd.
+
+**Minimum pick-up** 0.2 A for small currents: characteristic starts flat, then slope.
+
+**Buchholz** sees what this one misses: turn faults, slow gas.
 :::remember **Trip if |I₁ − I₂| > k(I₁ + I₂)/2.**
 ```
 
@@ -15808,6 +15994,26 @@ $0.2\times5 = 1$ A
 :::step For an LL fault $I_f = \sqrt3|I_2|$
 $\sqrt3\times1 = 1.732$ A
 :::answer $\ans{1.732\ \text{A}}$
+:::more **An ear for only one language:** it hears just the negative sequence.
+
+**Wrong turns**
+- 1/√3 = 0.577.
+- 0.2 · √3.
+- 3I₂: that is LG ✓: then 3 A.
+
+**Why √3?** I_b = a²I₁ + aI₂ with I₁ = −I₂: |a² − a| = √3 ✓.
+
+**So this relay is most sensitive to?** For the same fault current: LL: I₂ = 0.577 I_f; LG: 0.333 I_f ✓.
+
+**Balanced overload or three-phase fault:** not seen ✓: needs others beside it.
+
+**Purpose:** saves the generator rotor: heat I₂² t = K (10 to 40 s) ✓: 100 Hz currents in the rotor surface.
+
+**Example:** I₂ = 0.2 pu, K = 8: 200 s.
+
+**Causes:** broken conductor, single-pole breaker failure, railway loads.
+
+**Sensing:** filter of R and L or by software.
 :::remember **LL: I_f = √3·I₂.**
 ```
 
@@ -15833,6 +16039,22 @@ $6600/\sqrt3 = 3810$ V
 :::step Unprotected part
 $600/3810 = 15.7\,\%$
 :::answer $\ans{100 - 15.7 = 84.3\,\%\ \text{protected}}$
+:::more **The first steps of a staircase are too low to be noticed.**
+
+**Wrong turns**
+- 0.5 · 6: CT forgotten: 0.08%.
+- 6600 as phase: 9%.
+- 15.7% given as protected ✓.
+
+**Check as fault current:** full: 3810/6 = 635 A; pick-up 100: 15.7% ✓: shortest: I_min/I_full.
+
+**For 90% protection:** R = 381/100 = 3.81 Ω ✓ typical backward question; or relay at 0.318 A.
+
+**Why not R = 0?** Fault current burns the iron: core replacement: so large machines use 10 A earthing and other tricks: 100% protection with third harmonic voltage or injected 20 Hz ✓.
+
+**Does it matter that the neutral end is blind?** Low voltage there: faults are rare, but mechanical damage occurs.
+
+**Delta winding:** voltage to earth never below half: 50% of V_ph at the middle ✓: easier.
 :::remember **Unprotected = I_min·R ÷ V_ph, counted from the neutral.** A larger R leaves more winding unprotected.
 ```
 
@@ -15873,6 +16095,28 @@ CT secondary $= 5/\sqrt3 = 2.887$ A
 :::step Ratio
 $1500 : 2.887$
 :::answer $\ans{1500 : 5/\sqrt3\ \ (\approx 520:1)}$
+:::more **Two witnesses who speak in different time zones (30°):** one interpreter sets both clocks right.
+
+**Wrong turns**
+- 1500/5.
+- Star side in star ✓: then trips for outside earth faults: zero sequence.
+- 5√3.
+
+**Rule:** power transformer star → CTs delta; delta → CTs star ✓.
+
+**Two purposes at once:** phase shift and removing I₀ ✓ MCQ.
+
+**Check at half load:** 250 → 2.5 A; 750 → 750 · 2.887/1500 = 1.443 · √3 = 2.5 ✓.
+
+**With 1 A relays:** 1500/0.577.
+
+**Practical:** ratio 500/1 with matching transformer; digital relays: all CTs in star, the program turns the phases ✓.
+
+**Ratio check with turns:** voltage 3 : 1, currents 1 : 3 ✓.
+
+**Star-star:** both CT sets in delta ✓.
+
+**On no-load switching:** only one side has current: inrush: harmonic block.
 :::remember **Delta CTs: 5/√3 A.**
 ```
 
@@ -16095,6 +16339,24 @@ $7.75\times10^{-6}$ s
 :::step $f_n = 1/(2\pi\sqrt{LC})$
 $\dfrac{1}{2\pi\times7.75\times10^{-6}} = 20.5$ kHz
 :::answer $\ans{f_n \approx 20.5\ \text{kHz}}$
+:::more **A spring suddenly let go:** small mass (C), stiff spring: very quick trembling.
+
+**Wrong turns**
+- 1/√(LC) = 129,000 as hertz: rad/s ✓.
+- µ forgotten.
+- 50 Hz thought to matter.
+
+**Half a swing:** 24.3 µs ✓ time to the peak (next example).
+
+**What makes it slower (good)?** More C: a capacitor across the breaker ✓: 0.04 µF: half the frequency.
+
+**Where is it high?** Short-line fault: some km of line: sawtooth with 100 kHz ✓: hardest duty for gas breakers.
+
+**Damping by a resistor across the contacts:** R = ½√(L/C) = 387 Ω: no overshoot at all ✓: "critical value for resistance switching": the usual third part of this question.
+
+**Typical:** 132 kV: some kHz; low voltage: 100 kHz.
+
+**Meaning:** race between voltage and insulation regrowth ✓ (Slepian).
 :::remember **f = 1/(2π√(LC)).**
 ```
 
@@ -16114,6 +16376,24 @@ $8.87$ kV/µs
 :::step Maximum RRRV $= V_m/\sqrt{LC} = 107.8/7.75$
 $13.9$ kV/µs
 :::answer $\ans{215.6\ \text{kV in } 24.3\ \mu\text{s};\ \text{RRRV } 8.9\ \text{(average)},\ 13.9\ \text{kV}/\mu\text{s (max)}}$
+:::more **The gap must heal faster than the pressure returns.**
+
+**Wrong turns**
+- 132√2 = 187: line voltage ✓.
+- 2 · 76.2: rms.
+- Average and maximum exchanged.
+
+**Formula:** v = V_m(1 − cos ωt) ✓: steepest at a quarter swing: 12.2 µs.
+
+**First pole to clear:** factor 1.5 (unearthed fault) ✓: 323 kV: "in which phase is the stress highest?": the first.
+
+**Modifiers in exam sums:** × 1.5 for first pole; × sin φ for pf of the fault: e.g. pf 0.4: sin φ = 0.917; × 0.9 armature reaction ✓: all multiplied.
+
+**With these:** 107.8 · 1.5 · 0.917 · 0.9 = 133 kV active recovery voltage.
+
+**Can a breaker stand it?** SF₆ regains at tens of kV/µs; oil 2 to 5; air blast high with resistor ✓.
+
+**Halve RRRV:** C four times.
 :::remember **TRV = 2V_m, after π√(LC).** Phase peak!
 ```
 
@@ -16146,6 +16426,26 @@ $31\,623\ \Omega$
 :::step $V = 2\times31\,623$
 $63.2$ kV
 :::answer $\ans{V \approx 63\ \text{kV}}$ from just 2 A
+:::more **A door slammed on running water:** hammer in the pipe.
+
+**Wrong turns**
+- L di/dt: unknown di/dt.
+- C/L.
+- 2 · √10⁹ in volts right, but kV forgotten.
+
+**Energy:** ½ · 10 · 4 = 20 J: tiny, but in 10 nF ✓.
+
+**Which breakers chop?** Vacuum and air blast: they blow equally hard at small currents ✓; oil and SF₆ less, since their blast comes from the arc itself.
+
+**Which loads?** Unloaded transformers, reactors, motors at start ✓.
+
+**Real value is lower:** arc restrikes at some kV, several times: series of needles: hard for winding insulation.
+
+**Cures:** opening resistor, surge arrester, RC snubber ✓; vacuum contacts of Cu-Cr: chop only 3 to 5 A.
+
+**Voltage ~ i:** 4 A: 126 kV.
+
+**Capacitive switching** is the brother: restrikes give 3, 5 times V_m ✓: other mechanism.
 :::remember **½Li² = ½CV² → V = i√(L/C).** Cure: opening resistor.
 ```
 
@@ -16381,6 +16681,29 @@ A fuse rated $\given{10\ \text{A}}$ melts only when the current reaches $\given{
 :::step $14/10$
 $1.4$
 :::answer $\ans{1.4}$. It carries its rated current safely and blows on a 40 % overload.
+:::more **A guard who lets small pushes pass,** but gives way for good at a strong one.
+
+**Wrong turns**
+- 10/14 = 0.71: always above 1 ✓.
+- 40%.
+
+**Typical:** rewirable (tinned copper) up to 2; HRC 1.1 to 1.5 ✓: so an HRC protects cables better: a cable for 10 A behind a rewirable fuse may carry 20 A for hours: rule: cable at least 1.4 times fuse.
+
+**Law of the wire:** I = k d^(3/2) ✓: double thickness: 2.83 times: one-mark question (Preece).
+
+**Words for HRC**
+
+| | |
+|---|---|
+| prospective current | peak without the fuse |
+| cut-off current | peak really reached |
+| pre-arcing + arcing time | total clearing time |
+
+✓.
+
+**Fuse against breaker:** quickest (below 5 ms), cheapest, but one use only, and one phase alone may blow: motor single-phasing ✓.
+
+**Quartz sand** in the HRC body puts the arc out.
 :::remember **Fusing factor = melting/rated, always above 1.**
 ```
 
@@ -16513,6 +16836,26 @@ At contact separation the AC component is $\given{20\ \text{kA}}$ rms and the DC
 :::step $\sqrt{20^2 + 15^2} = \sqrt{625}$
 $25$ kA
 :::answer $\ans{I_{asym} = 25\ \text{kA}}$, which is 1.25 times the symmetrical value
+:::more **A wave riding on a sinking platform:** heat of both adds up.
+
+**Wrong turns**
+- 35: simple sum.
+- 15√2 for dc: dc''s rms is itself ✓.
+- 13.2: minus.
+
+**3-4-5** ✓.
+
+**dc share in percent:** 15/(20√2) = 53% ✓: that is how standards name it: "percent dc at contact separation": from e^(−t/45 ms): 53% after 29 ms.
+
+**Slower breakers** see less dc: easier for them ✓; quick ones (2 cycles) must bear more.
+
+**Largest peak at that time:** 20√2 + 15 = 43.3 kA.
+
+**Near generators:** dc can exceed the ac peak: no current zero for some cycles ✓: generator breakers are special.
+
+**In MVA:** rating is always by the symmetrical part.
+
+**In one phase only:** others have other dc parts.
 :::remember **√(I_ac² + I_dc²).**
 ```
 
@@ -16557,6 +16900,24 @@ $2.55\times35 = 89.3$ kA (peak)
 :::step Short-time rating
 $35$ kA for $3$ s
 :::answer $\ans{\text{normal } 1200\ \text{A};\ \text{breaking } 35\ \text{kA rms};\ \text{making } 89.3\ \text{kA peak};\ 35\ \text{kA for } 3\ \text{s}}$
+:::more **A passport with one main number:** the others are calculated.
+
+**Wrong turns**
+- 2000/33 = 60.6: √3.
+- Making 35 kA; or as rms ✓: peak.
+- Normal current from MVA.
+
+**Check:** √3 · 33 · 35 = 2000 ✓.
+
+**Why 2.55?** √2 · 1.8 ✓.
+
+**Modern nameplates** give kA, not MVA ✓: "36 kV, 31.5 kA, 80 kA peak, 3 s": because the breaking current is limited, not the product: at 11 kV this breaker would not manage 105 kA.
+
+**Short-time:** 35² · 3 = 3675 kA²s: heat; for 1 s: 60.6 kA allowed thermally ✓.
+
+**Operating sequence:** O, 0.3 s, CO, 3 min, CO.
+
+**Normal current 1200 A:** 68.6 MVA: 3.4% of the fault rating ✓: a feeling for the size of faults.
 :::remember **I = MVA/(√3V), making 2.55 ×.**
 ```
 
@@ -16586,6 +16947,24 @@ $35$ kA
 :::step Making current needed $= 2.55\times35$
 $89.3$ kA peak
 :::answer $\ans{\text{at least } 2000\ \text{MVA } (35\ \text{kA})}$, which the nameplate breaker above just meets
+:::more **First ask how strong the storm can be, then choose the door.**
+
+**Wrong turns**
+- 100 · 0.05 = 5.
+- 5 pu.
+- √3 forgotten: 60.6 kA.
+
+**Reserve:** a breaker exactly at the limit is a bad choice: networks grow ✓: next size 2500 MVA or 40 kA.
+
+**A second transformer comes:** X_th 0.03: 3333 MVA: breaker too weak: reactor of 0.02 pu brings it back ✓ (0.02 · 10.89 = 0.218 Ω): previous chapter''s example 4.
+
+**X″ for making, X′ for breaking** by some rules ✓.
+
+**Motor contribution:** for the first cycle add 3 to 5 times motor current.
+
+**X/R above 15:** dc part larger: choose stronger.
+
+**One line for each:** MVA = S/X; kA = MVA/(√3 kV); peak = 2.55 kA ✓: three keys, all in 30 seconds.
 :::remember **MVA = S_B/X_th.**
 ```
 
@@ -16644,6 +17023,24 @@ $314.16 \times 0.3\times10^{-6} \times 76\,200 = 7.18$ A/km
 :::step For 100 km
 $7.18 \times 100 = 718$ A
 :::answer $\ans{I_c \approx 718\ \text{A}}$ for 100 km. A cable of this size may be rated for about this much, so a 100 km AC cable is full of charging current before it delivers anything. As DC, the same cable carries no charging current at all.
+:::more **A long rubber hose** that must be blown up and emptied 100 times a second: at some length all breath is used for this.
+
+**Wrong turns**
+- 132 kV used: 1244 A.
+- Line-to-line C.
+- 0.3 µF for the whole length.
+
+**MVAr:** √3 · 132 · 718 = 164 MVAr ✓: 1.64 per km.
+
+**Critical length:** where charging current = rating: 718 A: 100 km ✓; for 220 to 400 kV: 40 to 60 km.
+
+**Help:** reactors at both ends: doubles the length ✓; under the sea in the middle impossible: hence DC.
+
+**At a partial load:** P-current and charging at right angles: at 60 km: 431 A charging: left √(718² − 431²) = 574 A = 80% ✓.
+
+**Overhead lines:** C thirty times smaller: 300 to 800 km.
+
+**Other reasons for DC under water:** two cables instead of three, no skin effect.
 :::remember **Long cable → DC.**
 ```
 
@@ -16699,6 +17096,24 @@ $200 + 1.0d = 600 + 0.5d$
 :::step Solve
 $0.5d = 400 \Rightarrow d = 800$ km
 :::answer $\ans{d = 800\ \text{km}}$. Below it AC is cheaper, above it DC is cheaper.
+:::more **Taxi or own car?** One has a price per ride, the other a price per kilometre.
+
+**Wrong turns**
+- 800/1.5 = 533: slopes added.
+- 400.
+- Losses forgotten: they move it to shorter ✓.
+
+**At 800 km:** both 1000 crore ✓.
+
+**1200 km:** 1400 against 1200: DC saves 200.
+
+**Real values:** overhead 600 to 800 km; cable 50 km ✓ MCQ.
+
+**What costs at the ends?** Converter stations: valves, filters, transformers: 400 crore more here. **What is saved per km?** Two conductors instead of three, slimmer towers, narrower path ✓.
+
+**Where DC is used at 0 km:** back-to-back: joins two grids of different frequency or rhythm ✓: India: Vindhyachal, Bhadrawati.
+
+**In India long ones:** Rihand-Dadri, Talcher-Kolar, Biswanath Chariali (Assam)-Agra ±800 kV multi-terminal ✓: worth knowing for APSC.
 :::remember **Set both costs equal.**
 ```
 
@@ -16766,6 +17181,26 @@ $143.4 - 9.55 = 133.9$ kV
 :::step DC power
 $133.9 \times 2 = 267.8$ MW
 :::answer $\ans{V_d \approx 133.9\ \text{kV}, \; P_d \approx 268\ \text{MW}}$
+:::more **A gate opened a little late, and a crowd that needs time to change sides.**
+
+**Wrong turns**
+- 2.7 · 110 = 297 with line voltage: 1.35 for line, 2.34 for phase ✓.
+- Overlap drop 5 · 2 = 10 with other factor: 3/π = 0.955 ✓.
+- cos 15 forgotten.
+
+**Overlap angle:** cos(α + μ) = cos α − 2X I/(√2 V_L) = 0.9659 − 0.1286 = 0.837: α + μ = 33.1°: μ = 18° ✓ next part.
+
+**pf** ≈ ½(cos α + cos(α + μ)) = 0.90 ✓: Q about 128 MVAr: half of P: filters and capacitors deliver.
+
+**The drop is no loss** ✓: "commutating resistance" makes no heat.
+
+**12-pulse:** two in series: 268 kV.
+
+**Inverter side:** V_d = 1.35V cos γ − drop, γ at least 15° ✓.
+
+**Line R = 4 Ω:** other end 8 kV lower.
+
+**Control:** rectifier holds the current, inverter the voltage.
 :::remember **V_d = 1.35V_L cos α − 3X_cI_d/π.**
 ```
 
@@ -16858,6 +17293,34 @@ $X'' = 0.5 \times (1 - 0.4) = 0.3$ pu
 :::step After
 $\frac{1}{0.3} \times 0.5 = 1.67$ pu
 :::answer $\ans{P: 1.0 \to 1.67\ \text{pu}}$ at the same angle, so the line carries two-thirds more power with the same stability margin.
+:::more **A road made shorter by a tunnel:** same steps, sooner there.
+
+**Wrong turns**
+- 1.4: + 40%.
+- 0.2 pu: 40% left ✓.
+- sin 30 changed.
+
+**For the same 1.0 pu:** sin δ = 0.3: 17.5° ✓: other use: more stability instead of more power.
+
+**P_max:** 2 → 3.33.
+
+**Series against shunt**
+
+| | does | best place |
+|---|---|---|
+| series C | cuts X: power, stability | long lines |
+| shunt C | lifts voltage | load centre |
+| shunt L | lowers voltage at night | line ends |
+
+✓.
+
+**Danger:** resonance below 50 Hz: f = 50√0.4 = 31.6 Hz ✓: with the turbine shaft: SSR: Mohave 1970: broken shaft. TCSC damps it ✓.
+
+**In a fault:** bypass gap or varistor protects the capacitor.
+
+**Usual degree** 30 to 70%; 100% never.
+
+**UPFC:** changes V, X and δ all at once ✓.
 :::remember **P ∝ 1/X: ÷ 0.6.**
 ```
 

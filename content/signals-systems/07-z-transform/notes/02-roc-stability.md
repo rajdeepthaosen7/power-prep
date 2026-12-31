@@ -87,6 +87,26 @@ $|z| < 1/0.9 = 1.11$
 :::step Both parts must settle: the overlap
 $0.9 < |z| < 1.11$
 :::answer $\ans{0.9 < |z| < 1/0.9}$: a ring containing the unit circle, so the DTFT exists. Sense check: $0.9^{|n|}$ dies away on both sides, so of course its DTFT exists ✓.
+:::more **A tent with one pole in the middle:** it falls to both sides.
+
+**Wrong turns**
+- |z| > 0.9.
+- 0.9 < |z| < 1: upper edge 1/0.9 ✓.
+- Left part with pole at 0.9.
+
+**Transform:** z/(z − 0.9) − z/(z − 1/0.9) ✓; at z = 1: 10 + 9 = 19 = (1 + a)/(1 − a) ✓ sum of all samples.
+
+**For a^|n| with |a| ≥ 1:** no ring: no transform ✓.
+
+**The narrower the tent (small a), the wider the ring** ✓: a = 0.1: from 0.1 to 10.
+
+**DTFT:** (1 − a²)/(1 − 2a cos ω + a²): real, since even ✓.
+
+**Symmetry:** poles p and 1/p: autocorrelation always has this form ✓: noise analysis.
+
+**As a filter** it needs the future: usable for stored data (pictures), without phase shift.
+
+**Continuous:** e^(−a|t|): strip −a < σ < a ✓.
 :::remember **Two-sided → ring.** Here 0.9 to 1/0.9.
 ```
 
@@ -103,6 +123,26 @@ $|z| > 0.8$
 :::step Overlap of $0.5 < |z| < 2$ and $|z| > 0.8$
 $0.8 < |z| < 2$
 :::answer $\ans{0.8 < |z| < 2}$. The larger right-sided pole (0.8) sets the inner edge. Trap: forgetting the second term and answering $0.5 < |z| < 2$.
+:::more **A meeting date for three people:** only days when all are free.
+
+**Wrong turns**
+- |z| > 0.5.
+- 0.5 < |z| < 0.8.
+- Forgetting the inner part of |n|.
+
+**If the second were (0.8)ⁿu[−n − 1]:** |z| < 0.8: ring 0.5 to 0.8: no unit circle: no DTFT ✓.
+
+**If (3)ⁿu[n]:** |z| > 3 against < 2: nothing: no transform ✓.
+
+**Rule:** inner edge = largest right-sided pole; outer edge = smallest left-sided pole ✓.
+
+**Quick reading:** "u[n]" → outside; "u[−n − 1]" → inside; |n| → both.
+
+**Typical exam form:** (1/3)^|n| − (1/2)ⁿu[n]: ½ < |z| < 3 ✓.
+
+**Finite pieces** (δ, short lists) never narrow it, but for 0 and ∞.
+
+**Subtraction** the same as addition; only cancelling could widen.
 :::remember **Overlap of all regions.**
 ```
 
@@ -117,6 +157,23 @@ $|z| < 1$
 :::step Overlap of $|z| > 1$ and $|z| < 1$
 empty
 :::answer $\ans{\text{No z-transform}}$: no $z$ makes both halves settle. Two-sided signals need a real gap between the poles of the two sides.
+:::more **One wants to go north, the other south:** no common road.
+
+**Wrong turns**
+- z/(z − 1) + z/(1 − z) = 0: "the transform is zero" ✓: a famous nonsense: the formulas belong to different regions.
+- ROC |z| = 1: at no point do the sums converge.
+
+**DTFT exists** in the sense of an impulse: 2πδ(ω) ✓: so "no z-transform" does not mean "no Fourier description".
+
+**Same for** cos ω₀n for all n, and aⁿ for all n.
+
+**How do engineers treat such signals?** Switch on at n = 0: u[n]: or use Fourier.
+
+**Continuous:** 1 for all t: no Laplace transform, but 2πδ(ω) ✓.
+
+**Practical sense:** an endless input has no beginning: steady state answer: H(1) · 1 ✓: this one can always calculate.
+
+**MCQ:** "Which signal has no z-transform? aⁿ, a^|n| (a < 1), aⁿu[n]": the first.
 :::remember **No overlap → no transform.**
 ```
 
@@ -139,6 +196,22 @@ $x[n] = -2u[-n-1] - 2(0.5)^n u[n]$
 :::step $|z| < 0.5$: inside both poles, both terms left-sided
 $x[n] = -2u[-n-1] + 2(0.5)^n u[-n-1]$
 :::answer $\ans{\text{three different signals}}$: causal, two-sided and anti-causal. None of them has a DTFT: a pole sits **on** the unit circle (at $z = 1$), so no ROC can contain the whole circle.
+:::more **One recipe, three cakes:** the oven setting (ROC) decides.
+
+**Wrong turns**
+- Only the causal one named.
+- Sign of the left-sided: −aⁿu[−n − 1] for +z/(z − a) ✓.
+- The third signal with both signs forgotten.
+
+**The third in full:** |z| < 0.5: −2u[−n − 1] + 2(0.5)ⁿu[−n − 1] ✓: at n = −1: −2 + 4 = 2; check by dividing in rising powers: z/(0.5 − 1.5z + z²) = 2z + 6z²: x[−1] = 2, x[−2] = 6: −2 + 8 = 6 ✓.
+
+**Which is stable?** None: pole on the circle: |z| = 1 is an edge ✓.
+
+**Number of regions** = number of different pole radii + 1 ✓: complex pair counts once.
+
+**"Causal" said in the text** → outermost.
+
+**Marks are lost** less by calculation than by not reading the region.
 :::remember **Outside a pole → right-sided. Inside → left-sided.**
 ```
 
@@ -159,6 +232,26 @@ $|z| < 0.2$, $\ 0.2 < |z| < 0.667$, $\ 0.667 < |z| < 3$, $\ |z| > 3$
 :::step Which one contains $|z| = 1$? Only the one whose edges are on both sides of 1
 $\tfrac23 < |z| < 3$
 :::answer $\ans{\tfrac23 < |z| < 3}$ (a two-sided signal). Trap: $|z| > 3$ (the causal choice) lies wholly outside the unit circle.
+:::more **The unit circle is the town of Fourier:** which region includes it?
+
+**Wrong turns**
+- |z| > ⅔: 3 lies inside it ✓.
+- |z| < 3.
+- 0.2 < |z| < 0.667.
+
+**Rule:** go from radius 1 inward to the first pole, outward to the first pole ✓: ten seconds.
+
+**Signal:** poles 0.2 and 0.667 right-sided, 3 left-sided: dies on both sides.
+
+**Always exactly one stable region,** unless a pole lies on the circle ✓: statement question.
+
+**If the zero cancels a pole,** it does not count any more.
+
+**Value at ω = 0:** 4/(0.8 · 0.333 · (−2)) = −7.5 ✓.
+
+**As a system:** stable but not causal; causal → unstable: choose! (next example).
+
+**Continuous twin:** poles −3, −1, +2: strip −1 < σ < 2 ✓.
 :::remember **DTFT ⇔ |z| = 1 inside the ROC.**
 ```
 
@@ -200,6 +293,23 @@ yes → non-causal, **stable**
 :::step $|z| < 0.5$: inside the innermost pole, so anti-causal; contains $|z| = 1$?
 no → anti-causal, **unstable**
 :::answer $\ans{\text{Only the ring } 0.5 < |z| < 2 \text{ is stable, and it is not causal.}}$ A causal system with these poles is unstable, because the pole at 2 lies outside the unit circle.
+:::more **One can have the penny or the cake:** here not both, causal and stable.
+
+**Wrong turns**
+- "Unstable since a pole is outside": only for the causal choice ✓.
+- Ring called causal.
+
+**Impulse answers for H = z/((z − 0.5)(z − 2)):** causal: ⅔(2ⁿ − 0.5ⁿ)u[n]: grows; ring: −⅔[0.5ⁿu[n] + 2ⁿu[−n − 1]] ✓ dies on both sides.
+
+**Rule for both:** all poles inside the unit circle ✓.
+
+**What to do with a pole at 2 in reality?** Feedback: moves the pole; or record data and filter backward in time.
+
+**The inverse of a system:** its poles are the old zeros: zeros must also lie inside: "minimum phase" ✓.
+
+**Table in words:** outside → causal; inside → anti-causal; ring → both sided.
+
+**GATE:** "stable LTI system with poles 0.5 and 2 → is it causal?" No, non-causal ✓ mirror question.
 :::remember **Outside all → causal. With |z| = 1 → stable.**
 ```
 
@@ -212,6 +322,30 @@ $|z| < 3$ or $|z| < 0.5$
 :::step Stable → must contain $|z| = 1$
 only $|z| < 3$
 :::answer $\ans{|z| < 3}$. Trap: $|z| < 0.5$ is anti-causal but misses the unit circle, so it is unstable.
+:::more **Inside a circle, but the circle must be large enough to hold the town.**
+
+**Wrong turns**
+- 2 < |z| < 3: a ring: two-sided.
+- |z| > 1: causal; and the edge 1 excluded.
+- |z| < 0.5.
+
+**Signal example:** −3ⁿu[−n − 1]: −⅓, −1/9: dies to the left ✓.
+
+**Strictly anti-causal** (0 also excluded at n = 0): then z = 0 is in the region with X(0) = 0.
+
+**Real use:** smoothing a recorded signal: once forward, once backward: no phase shift ✓: "filtfilt".
+
+**Fast table**
+
+| ROC | time | stable |
+|---|---|---|
+| \|z\| > r | causal | r < 1 |
+| \|z\| < r | anti-causal | r > 1 |
+| r₁ < \|z\| < r₂ | both | r₁ < 1 < r₂ |
+
+✓ everything about ROC in three lines.
+
+**All poles outside + anti-causal = stable** ✓ mirror of the usual rule.
 :::remember **And 1 must be in it: |z| < 3.**
 ```
 
@@ -258,6 +392,24 @@ $\dfrac{0.25}{-0.25} = -1$
 :::step Multiply back by $z$ and read the table
 $h[n] = [2(0.5)^n - (0.25)^n]u[n]$
 :::answer $\ans{h[n] = [2(0.5)^n - (0.25)^n]u[n]}$, stable. Check straight from the equation with $x = \delta$: $h[0] = 1$, and $h[1] = 0.75h[0] = 0.75$. The formula gives $h[0] = 2 - 1 = 1$ ✓ and $h[1] = 1 - 0.25 = 0.75$ ✓.
+:::more **A memory of two days:** today = 0.75 of yesterday − 0.125 of the day before + news.
+
+**Wrong turns**
+- Signs of the poles: −0.5, −0.25.
+- H with 1 on top instead of z²: multiply top **and** bottom by z² ✓.
+- h[0] = 0.
+
+**Finish:** h[n] = [2(0.5)ⁿ − (0.25)ⁿ]u[n]: 1, 0.75, 0.4375 ✓; by recursion: 1; 0.75; 0.5625 − 0.125 = 0.4375 ✓.
+
+**dc gain:** 1/(1 − 0.75 + 0.125) = 2.667 ✓.
+
+**Stability without roots** (Jury): |0.125| < 1; 1 + a₁ + a₂ = 0.375 > 0; 1 − a₁ + a₂ = 1.875 > 0 ✓: triangle rule: for ugly numbers.
+
+**In parallel:** two first order filters; in series: 0.5 and 0.25 one after the other ✓.
+
+**With x[n] = u[n]:** ends at 2.667.
+
+**Damping:** two real poles: no swinging; complex if a₁² < 4a₂.
 :::remember **Causal and all poles inside |z| = 1 → stable.**
 ```
 
@@ -290,6 +442,24 @@ $2 \div 1 = 2$
 :::step $\omega = \pi$ is the point $z = -1$: it sits on the zero
 distance $0$, so $|H| = 0$
 :::answer $\ans{|H(e^{j0})| = 2,\ |H(e^{j\pi})| = 0}$: **low-pass**. Chapter 6 found the same, $|H| = 2|\cos(\omega/2)|$, by algebra.
+:::more **Stand on the rim and look at a hole and a hill.**
+
+**Wrong turns**
+- 1 at ω = 0.
+- High-pass.
+- Pole at 0 forgotten: harmless: distance always 1 ✓: gives only phase.
+
+**In between ω = π/2:** z = j: distance to −1: √2 ✓: 2 cos 45°.
+
+**The mirrored filter (z − 1)/z:** zero at 1: high-pass.
+
+**Design by hand:** want to kill 50 Hz at f_s = 200 Hz: ω = π/2: zeros at ±j: z² + 1 → y = x[n] + x[n − 2] ✓. Want to lift it: poles at ±0.9j: height about 1/(0.1 · 1.9) = 5.3 ✓ resonator.
+
+**Rule:** near a zero: small, near a pole: large ✓: with it all "which picture belongs to H(z)" questions are solved without calculation.
+
+**Continuous:** the same walk along the jω axis.
+
+**Poles close to the circle:** sharp but slow.
 :::remember **|H| = distance to zeros/distance to poles.** On a zero: 0.
 ```
 
@@ -349,6 +519,35 @@ $\pi/2$ (90°)
 :::step A point at radius 0.368 and angle ±90°
 $z = \pm j0.368$
 :::answer $\ans{z = 0.607 \text{ and } z = \pm j0.368}$, all inside the unit circle, as they must be for left-half-plane poles ✓.
+:::more **A map that rolls the left half of the world into a disc.**
+
+**Wrong turns**
+- z = 1 + sT = 0.5: Euler: only an approximation ✓.
+- Angle 2π · 0.25 in degrees as 0.5.
+- e^(+0.5).
+
+**Landmarks**
+
+| s | z |
+|---|---|
+| 0 | 1 |
+| −∞ | 0 |
+| jω axis | unit circle |
+| ±jπ/T | −1 |
+
+✓.
+
+**ω and ω + 2π/T** give the same z: aliasing again ✓.
+
+**Damping lines** become spirals; settling time (σ) circles.
+
+**Smaller T:** all poles crowd near 1: numbers must be very exact: a problem of cheap processors ✓.
+
+**ω_s = 25.1 rad/s; pole frequency 6.28:** a quarter ✓ → 90°.
+
+**Zeros** do not follow this rule: hold element adds its own.
+
+**Bilinear:** z = (1 + sT/2)/(1 − sT/2): for −2: 0.75/1.25 = 0.6 ✓ near 0.607.
 :::remember **Radius e^(σT), angle ΩT.**
 ```
 

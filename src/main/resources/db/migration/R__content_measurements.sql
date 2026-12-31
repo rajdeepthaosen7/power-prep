@@ -4846,6 +4846,30 @@ $\Delta R$.
 $2.4\times10^{-4}$ Ω
 :::answer
 **$\Delta R = 24\times10^{-5}$ Ω**, tiny, so a **Wheatstone bridge** is used, with a dummy gauge for temperature compensation.
+:::more **A rubber band pulled by a hair''s breadth:** longer and thinner, both raise the resistance.
+
+**Wrong turns**
+- 120 · 10⁻⁶ = 1.2 · 10⁻⁴: gauge factor forgotten.
+- ε and stress mixed: stress = E · ε first divided by E ✓.
+- ΔR/R given as ΔR.
+
+**Where does G = 2 come from?** G = 1 + 2ν: length gives 1, thinning 2 · 0.3 = 0.6: 1.6; the rest is a change of the material itself ✓. Semiconductor gauges: 100 to 200: far more sensitive, but temperature disturbs them.
+
+**How small is it?** 0.00024 in 120: a normal ohmmeter is blind; a bridge at 5 V gives V · Gε/4 = 2.5 µV ✓: instrumentation amplifier.
+
+**Bridge outputs**
+
+| active gauges | output |
+|---|---|
+| 1 | V G ε/4 |
+| 2 | V G ε/2 |
+| 4 | V G ε |
+
+✓ the likely follow-up.
+
+**Dummy gauge:** same temperature, no strain: in the neighbour arm: heat cancels ✓.
+
+**With real load:** steel at 100 MPa: ε = 5 · 10⁻⁴: ΔR = 0.12 Ω.
 :::remember **ΔR/R = G·ε.**
 ```
 
@@ -4886,6 +4910,24 @@ $2 \times 500 = 1000$ mV $= 1$ V
 $1/1 = 1$ V/mm
 :::answer $\ans{1\ \text{V/mm}}$
 The LVDT alone gives 2 mV/mm, but that is not among the options. AEGCL 2023 and Forest Ranger 2025 both mean the whole chain. The 2 V meter can then show up to 2 mm.
+:::more **A whisper passed on through a microphone:** movement speaks in millivolts, the amplifier in volts.
+
+**Wrong turns**
+- 2 mV/mm: only the first link ✓.
+- 500 V/mm.
+- 2 V/1 mm: full scale of the meter taken as the output.
+
+**With a scale:** 2 V on 100 divisions: 1 V = 50 divisions per mm ✓: if one can read a fifth of a division: resolution 1/250 mm = 4 µm: the usual next part.
+
+**How does an LVDT work?** One primary, two secondaries wound against each other: iron core in the middle: equal and opposite: 0; moved: difference grows straight with the way ✓.
+
+**Which side?** Size tells how far, **phase** tells the direction: phase-sensitive detector ✓ MCQ.
+
+**Good:** no friction, endless resolution, robust. **Bad:** needs AC (50 Hz to 20 kHz), stray fields, small residual voltage at zero ✓.
+
+**Rule for chains:** sensitivities multiply, errors (small, in percent) add ✓.
+
+**Neighbours:** potentiometer (contact), strain gauge (tiny ways), piezo (only changing forces).
 :::remember **Sensitivities in a chain multiply.**
 ```
 

@@ -48,6 +48,26 @@ $P_{full} = \dfrac{230^2}{23} = \dfrac{52900}{23} = 2300$ W
 $P = 0.6 \times 2300 = 1380$ W
 :::answer
 **178.2 V, 1380 W, power factor $\sqrt{0.6} = 0.775$.**
+:::more **An oven that is on for three minutes and off for two:** the cake does not notice.
+
+**Wrong turns**
+- 230 · 0.6 = 138.
+- pf 0.6.
+- 3/2.
+
+**Finish:** 0.6 · 2300 = 1380 W; pf = √0.6 = 0.775 ✓.
+
+**Current while on:** 10 A; rms over all 7.75 A.
+
+**Each SCR:** 10/√2 · √0.6 = 5.48 A rms ✓; average 10√2/π · 0.6 = 2.7 A.
+
+**Finest step:** with 5 cycles: 20%; with 50 cycles (1 s): 2% ✓: more cycles: finer, slower.
+
+**Advantage:** switching at zero: no radio noise, no jump ✓; disadvantage: slow pulses: lamps flicker, network voltage nods.
+
+**Which frequencies appear?** Around 50 Hz: 40, 60 Hz: "sub- and interharmonics" ✓ MCQ: no 3rd, 5th.
+
+**Not for motors:** they would jerk.
 :::remember **P = kP_full, V_o = V√k, pf = √k.**
 ```
 
@@ -65,6 +85,26 @@ $k = \dfrac{575}{2300} = 0.25$
 $\sqrt{0.25} = 0.5$
 :::answer
 **1 cycle on, 3 off; pf = 0.5.** (Low power settings give a poor power factor.)
+:::more **A quarter of the day working = a quarter of the work.**
+
+**Wrong turns**
+- √k confusion: V = 115 V (half), power a quarter ✓.
+- 1 on, 4 off: 20%.
+- pf 0.25.
+
+**Phase control for the same 575 W:** α ≈ 113°: pf also 0.5 ✓ (next example's truth).
+
+**Best pattern:** 1 of 4 rather than 5 of 20: shorter pause: less flicker, smoother temperature ✓: modern controllers spread the "on" cycles evenly (burst firing with distribution).
+
+**Three heaters** switched one after the other: the network sees an almost steady load ✓.
+
+**33%:** 1 on, 2 off.
+
+**Energy per hour:** 0.575 kWh.
+
+**With half cycles instead of whole:** finer, but dc if badly spread: positive and negative must balance ✓.
+
+**k from temperature control:** a PI controller gives k: PWM with a period of 1 s.
 :::remember **k = share of the power.**
 ```
 
@@ -82,6 +122,28 @@ $k = 0.5$, e.g. 1 on, 1 off; pf $= \sqrt{0.5}$
 for any resistive load $P = V_o^2/R$ and pf $= P/(V_sI_o) = V_o/V_s = \sqrt{P/P_{full}}$, whatever the method
 :::answer
 **Both give pf = 0.707.** The methods differ in their harmonics, not in the power factor: phase control gives harmonics of the supply frequency (150 Hz, 250 Hz ...); on-off control gives none of those, but gives slow, **sub-harmonic** flicker below 50 Hz.
+:::more **Two ways to give half a loaf:** each slice cut in two, or every second slice.
+
+**Wrong turns**
+- Integral cycle: pf 1 "because sine": no ✓: 0.707.
+- α = 45°.
+
+**So where is the difference?**
+
+| | phase control | integral cycle |
+|---|---|---|
+| pf | √k | √k |
+| fundamental lags | yes | no |
+| harmonics | 3, 5, 7 | below and beside 50 Hz |
+| noise | radio | none |
+| speed | 10 ms | seconds |
+| for | lamps, motors | ovens |
+
+✓ the comparison is asked as statements.
+
+**Why is pf equal?** pf = P/(V I) = I²R/(V I) = I R/V: only the rms of I counts, and this follows from P ✓: true for every kind of cutting.
+
+**A transformer** (tap) at half power: V = 0.707, pf = 1 ✓: the clean way.
 :::remember **pf = √(P/P_full) for a resistor.** Phase control: more harmonics.
 ```
 
@@ -105,6 +167,26 @@ $k = 4/10 = 0.4$, so 40 % power
 $1/0.2 = 5$ Hz
 :::answer
 **40 % power, repeating at 5 Hz.** A lamp would flicker 5 times a second, which the eye sees clearly: fine for a heater, not for a lamp.
+:::more **A blinking of five times a second:** the eye hates it, the iron plate does not mind.
+
+**Wrong turns**
+- 50/4 = 12.5 Hz.
+- 5 s.
+- Power √0.4.
+
+**The eye is most sensitive** near 8 to 10 Hz; above 50 it sees nothing ✓.
+
+**Heater time constant** of minutes: averages easily: rule: pattern time ≪ thermal time ✓.
+
+**2 on, 3 off** gives the same power at 10 Hz: worse for the eye, better for the heater: neither good for lamps.
+
+**Voltage flicker:** a 10 kW oven pulls the house voltage by 1 to 2% in this rhythm: lamps of the neighbour nod ✓: standard sets limits.
+
+**Common divisor:** 4 and 6: could be written 2 and 3 ✓: smallest pattern.
+
+**Phase control for lamps:** 100 Hz: unseen.
+
+**rms** = 0.632.
 :::remember **Slow for lamps, fine for heaters.**
 ```
 
@@ -158,6 +240,32 @@ $6 \times 0.5 = 3$ times full-load current
 $1.8 \times 0.5^2 = 1.8 \times 0.25 = 0.45$ times full-load torque
 :::answer
 **3 times full-load current and 0.45 times full-load torque.** The current halves, but the torque falls to a quarter: the motor must have a light load at starting (a fan or a pump, not a loaded conveyor).
+:::more **Pressing the pedal half:** the engine pulls only a quarter as strongly.
+
+**Wrong turns**
+- 0.9: linear.
+- Current 1.5: squared.
+- Same as autotransformer: there the **line** current is 1.5 ✓.
+
+**Does it start?** Pump at standstill needs 0.1 to 0.3: yes; loaded conveyor (1.0): no ✓.
+
+**Voltage for 0.8 T_fl:** √(0.8/1.8) = 0.667: current 4 pu ✓.
+
+**Ramp:** from 40% to 100% within 5 to 20 s: soft; also soft stop: against water hammer ✓.
+
+**Harmonics** only during the ramp; afterwards a contactor bypasses: no loss.
+
+**Saves energy?** At low load a little.
+
+**Compare**
+
+| | line current | torque |
+|---|---|---|
+| direct | 6 | 1.8 |
+| soft 50% | 3 | 0.45 |
+| star-delta | 2 | 0.6 |
+
+✓: star-delta is better per ampere, but jerky.
 :::remember **I ∝ V, T ∝ V².**
 ```
 
@@ -175,6 +283,32 @@ $v_{ac} = \sqrt3V_m\sin(\omega t - 30°)$ is positive only up to $210°$
 at $\alpha = 150°$ the first pulse meets $v_{ab} = 0$ and the second, at $210°$, meets $v_{ac} = 0$
 :::answer
 **150°.** The full range is $0 \le \alpha \le 150°$ for a resistive load.
+:::more **A three-wire bridge needs two people on it at a time:** when no pair is left, it is over.
+
+**Wrong turns**
+- 180°: single-phase.
+- 120°: bridge rectifier with R: that is counted from another zero ✓: 30° + 120° = 150°: the same instant!
+- 210°.
+
+**With neutral (four wires):** each phase alone: 180° ✓.
+
+**Three regions**
+
+| α | conducting |
+|---|---|
+| 0 to 60° | 3 and 2 in turn |
+| 60 to 90° | always 2 |
+| 90 to 150° | 2 or none |
+
+✓ known from books: MCQ.
+
+**Why a second pulse?** To close the way for two thyristors that must conduct together ✓: as in the bridge at start.
+
+**With R-L:** φ to 150°.
+
+**In a delta arrangement** (SCRs inside the delta): 180° again and triplens stay inside.
+
+**Output at 150°:** zero.
 :::remember **R load: 0 to 150°.**
 ```
 

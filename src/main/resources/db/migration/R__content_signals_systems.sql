@@ -17686,6 +17686,24 @@ $f_m = 150$ Hz
 :::step Nyquist rate $= 2f_m$
 $2\times150 = 300$ Hz
 :::answer $\ans{300\ \text{Hz}}$. Sense check: 150 Hz ($f_m$ itself) is the usual trap; the rate is always twice the highest frequency. The sizes 3, 10 and 1 play no part.
+:::more **The class walks at the speed of its slowest child, but the camera must follow the quickest.**
+
+**Wrong turns**
+- 150: f_m itself.
+- 300π: rad/s taken as Hz.
+- 25 + 150 + 50 = 225: frequencies added: only for products ✓.
+
+**In rad/s:** ω_s = 600π.
+
+**Amplitudes** 3, 10, 1 do not matter: even a tiny fast tone counts.
+
+**Exactly 300 Hz?** For a sine at just 150 Hz all samples could fall on zeros: sin(πn) = 0 ✓: so in practice more: 2.2 times: CD: 20 kHz sound, 44.1 kHz.
+
+**Nyquist interval:** 1/300 = 3.33 ms ✓ second form of the question.
+
+**If 200 Hz were used:** the 150 Hz tone would appear at 50 Hz and add to the true 50 Hz tone: damage for ever ✓: therefore the filter comes **before** the sampler.
+
+**Constants or shifts** in time change nothing.
 :::remember **Nyquist rate = 2 × highest frequency.** f = ω/2π.
 ```
 
@@ -17698,6 +17716,24 @@ $2\times5 = 10$ kHz
 :::step Compare each with 10 kHz
 5 is below; 12, 15 and 20 are above
 :::answer $\ans{5\ \text{kHz is not valid}}$. Sampling at $f_m$ itself puts the copies at every 5 kHz while each copy is 10 kHz wide: they overlap heavily.
+:::more **Copies of a photo laid side by side:** the table must be wide enough for each.
+
+**Wrong turns**
+- 12: "too near".
+- 20: "too much": more is always allowed.
+- 5 seen as the Nyquist rate.
+
+**Gap between the copies:** f_s − 2f_m: at 12 kHz 2 kHz: the filter must fall within it; at 20 kHz 10 kHz: a cheap filter ✓: oversampling buys simple filters.
+
+**At 5 kHz:** the tone of 4 kHz appears at 1 kHz.
+
+**At exactly 10 kHz:** copies touch: only an ideal filter could do it.
+
+**Filter cut-off allowed at 12 kHz:** between 5 and 7 kHz ✓ the next typical question: f_m to f_s − f_m.
+
+**Reasons for the choice:** telephone: 3.4 kHz → 8 kHz; relay protection: 1 kHz; vibration: 2.56 times by habit.
+
+**Data amount** grows with f_s: 20 kHz · 16 bit = 320 kbit/s.
 :::remember **Rate < 2f_m → not valid.**
 ```
 
@@ -17764,6 +17800,22 @@ $30$ Hz
 :::step Is it between 0 and 50 Hz?
 yes
 :::answer $\ans{30\ \text{Hz}}$. Sense check on the zig-zag: 70 Hz is 20 Hz above the fold at 50, so it lands 20 Hz below it, at 30 Hz ✓.
+:::more **The wagon wheel in a western film** that seems to roll backward.
+
+**Wrong turns**
+- 70: goes through.
+- 20: 70 − 50.
+- 0: "the filter stops it": after sampling there are copies at 30, 130, 170 and so on ✓.
+
+**All frequencies in the sampled signal:** 70, 30, 170, 130, 270 ✓: |70 ± 100k|.
+
+**Phase turns:** cos(2π70t) → cos(2π30t): same; for a sine: −sin(2π30t) ✓ sign: a fine trap.
+
+**Which tones sound like 30 Hz?** 30, 70, 130, 170, 230 ✓: backward question: endlessly many.
+
+**Remedy:** filter at 50 Hz **before** sampling: then silence instead of a false tone.
+
+**Use of it:** stroboscope: a motor of 1500 rpm flashed at 25 Hz stands still: folding to 0 ✓; at 24.8 Hz it creeps: slip measurement.
 :::remember **Heard = |f − k·f_s|, between 0 and f_s/2.**
 ```
 
@@ -17778,6 +17830,24 @@ $1300 - 1000 = 300$ Hz, still above 250
 :::step Try $k = 3$: $|1300 - 3\times500|$
 $|1300 - 1500| = 200$ Hz
 :::answer $\ans{200\ \text{Hz}}$. The nearest multiple of 500 to 1300 is 1500, and 1300 is 200 away from it ✓.
+:::more **How far is it to the nearest milestone?**
+
+**Wrong turns**
+- 300: above half the rate.
+- 1300 mod 500 = 300: stop too early ✓.
+- 250.
+
+**Quick:** 1300/500 = 2.6: nearest whole 3: difference 0.4 · 500 = 200 ✓ one line.
+
+**With digital angle:** 2.6 · 2π → −0.4 · 2π: ω = 0.8π ✓.
+
+**Zig-zag picture:** 0 to 250 up, to 500 down, to 750 up, to 1000 down, to 1250 up, 1300: down from 250: 200 ✓.
+
+**Same samples:** 200, 300, 700, 800, 1200, 1300 Hz.
+
+**If the reconstruction filter is wider than f_s/2** (say 350 Hz): one hears 200 **and** 300: read the filter in the question ✓.
+
+**Sampling on purpose too slow:** a 2.4 GHz radio signal is brought down so: band-pass sampling (example 7).
 :::remember **1300 − 1500 = 200.**
 ```
 
@@ -17864,6 +17934,26 @@ $350 + 250 = 600$ Hz
 :::step Highest is 600 Hz; Nyquist rate $= 2\times600$
 $1200$ Hz
 :::answer $\ans{1200\ \text{Hz}}$. Trap: taking the larger input (350 Hz, giving 700 Hz) forgets that multiplying creates the sum frequency.
+:::more **Two dancers turning at different speeds:** together they make a slow and a fast figure.
+
+**Wrong turns**
+- 700.
+- 500: twice the smaller.
+- 2400.
+
+**Formula:** sin A sin B = ½[cos(A − B) − cos(A + B)] ✓.
+
+**In the spectrum** multiplying is convolving: widths add ✓: valid for any two signals: f_m1 + f_m2.
+
+**Square of a tone:** sin²(500πt): dc and 500 Hz: Nyquist 1000 Hz.
+
+**Three factors:** all three highest are added.
+
+**Convolution instead of product** (x₁ * x₂): spectra multiply: smaller of the two widths ✓: MCQ pair: product: sum; convolution: minimum.
+
+**x(2t):** doubles; x(t/2): halves; x(t − 3): same; dx/dt: same ✓ complete table of the topic.
+
+**AM radio:** voice 5 kHz on 1 MHz: 0.995 to 1.005: low-pass rule says 2.01 MHz; band-pass far less.
 :::remember **Product → add the frequencies.**
 ```
 
@@ -17880,6 +17970,24 @@ $2\times100 = 200$ Hz
 :::step Nyquist rate of $x^2(t)$: $2\times200$
 $400$ Hz
 :::answer $\ans{200\ \text{Hz and } 400\ \text{Hz}}$. A sinc in time is a box in frequency, so it is perfectly band-limited, a favourite exam fact.
+:::more **A box and its shadow:** a sharp box in frequency gives an endless ripple in time.
+
+**Wrong turns**
+- 200 as f_m: definition of sinc: sinc(200t) holds sin(200πt), and 200π = 2π · 100 ✓.
+- 400 and 800.
+- Squaring the frequency.
+
+**Rule:** sinc(at): f_m = a/2, Nyquist rate = a ✓; sinc²(at): 2a. So here one reads: 200 and 400.
+
+**With sin(200πt)/(πt):** same width, only height 200.
+
+**Products:** sinc(100t) · sinc(300t): 50 + 150 = 200: rate 400 ✓; sum: 300; convolution: 100.
+
+**Shape:** sinc² has a triangle as spectrum.
+
+**Sampled just at 200 Hz:** samples 1, 0, 0, 0: a single one: spectrum flat: copies fit seamlessly ✓ beautiful.
+
+**Signals limited in time** (a pulse) are never band-limited: no finite Nyquist rate ✓: statement question.
 :::remember **sinc(200t): 100 Hz.** Square: 200 Hz.
 ```
 
@@ -17912,6 +18020,22 @@ $k = 3$
 :::step $f_{s,\min} = 2f_H/k$
 $2\times25/3 = 50/3 = 16.7$ kHz
 :::answer $\ans{f_{s,\min} \approx 16.7\ \text{kHz}}$, far below the 50 kHz of the low-pass rule, but above $2B = 14$ kHz because 25 is not a whole multiple of 7.
+:::more **A tall narrow cupboard fits into the gap** if one chooses the right place.
+
+**Wrong turns**
+- 50.
+- 14: 2B: only if f_H/B is a whole number ✓.
+- k = 4: rounding up: 12.5 kHz: below 2B: impossible.
+
+**Where do the copies land?** f_s = 16.7: 18 → 1.33; 25 → 8.33: band from 1.33 to 8.33 kHz ✓ inside 0 to 8.33.
+
+**Is every rate above 16.7 allowed?** No: windows: 2f_H/k ≤ f_s ≤ 2f_L/(k − 1): k = 3: 16.67 to 18; k = 2: 25 to 36; k = 1: above 50 ✓: between them overlap! E.g. 20 kHz: folding at 20 (= f_s) inside the band: bad.
+
+**Practice:** 17.3 kHz in the middle of the window.
+
+**With 20 to 25 kHz:** ratio 5: f_s = 10 = 2B ✓.
+
+**Used in** software radio, radar.
 :::remember **k = whole part of f_H/B, f_s = 2f_H/k.**
 ```
 
@@ -18510,6 +18634,32 @@ $2\pi - 1.8\pi = 0.2\pi$ rad/sample
 :::step Back to hertz: $f = \omega f_s/2\pi$
 $0.2\pi\times1000/2\pi = 100$ Hz
 :::answer $\ans{\omega = 1.8\pi,\ \text{same samples as } 0.2\pi \ (100\ \text{Hz})}$. Check with lesson 1''s rule: $|900 - 1000| = 100$ Hz ✓.
+:::more **A clock hand photographed each 54 minutes:** it seems to go 6 minutes backward.
+
+**Wrong turns**
+- 0.9π: factor 2 forgotten.
+- 1.8π left as "highest frequency": in discrete time π is the fastest ✓.
+- −0.2π and 0.2π thought different: for a cosine the same.
+
+**Highest possible:** ω = π: +1, −1, +1: f_s/2 ✓.
+
+**Table**
+
+| f (at 1000 Hz) | ω |
+|---|---|
+| 0 | 0 |
+| 250 | π/2 |
+| 500 | π |
+| 900 | 1.8π = 0.2π |
+| 1000 | 2π = 0 |
+
+✓.
+
+**Is it periodic?** ω/2π = 0.1: a fraction: yes: 10 samples; cos(n) never ✓: a well-liked MCQ.
+
+**The original 900 Hz** cannot be won back: information is lost when sampling, not later.
+
+**Spectrum of each discrete signal** repeats every 2π: draw only −π to π.
 :::remember **ω = 2πf/f_s; above π take 2π − ω.**
 ```
 
@@ -18598,6 +18748,24 @@ $2 + 2 = 4$
 :::step At $\omega = \pi$: $\cos\pi = -1$
 $2 - 2 = 0$
 :::answer $\ans{X(e^{j\omega}) = 2 + 2\cos\omega}$; $\ans{4}$ at $\omega = 0$, $\ans{0}$ at $\omega = \pi$. Checks: at $\omega = 0$ the DTFT is just the sum of samples, $1 + 2 + 1 = 4$ ✓; at $\omega = \pi$ it is the alternating sum $1 - 2 + 1 = 0$ ✓. The result is real because the sequence is symmetric about $n = 0$.
+:::more **A small choir of three: one word from each.**
+
+**Wrong turns**
+- e^(−jω) for n = −1: sign: n = −1 gives e^(+jω) ✓.
+- 4 cos ω.
+- Value at π: 4.
+
+**Real and even in time → real and even in frequency** ✓ as in the continuous case.
+
+**Shifted to n = 0, 1, 2:** (2 + 2 cos ω)e^(−jω): same size, linear phase ✓.
+
+**As a square:** (1 + e^(−jω))² shifted: 4 cos²(ω/2) ✓: two averagers in a row (example 4).
+
+**Middle value:** x[0] = 2 = mean of X over a period ✓: (1/2π)∫X dω: often asked without calculating X.
+
+**Parseval:** 1 + 4 + 1 = 6 = (1/2π)∫|X|² = 4 + 2 ✓.
+
+**Filter view:** low-pass with zero at π, never negative: smoothing without ringing: used for images.
 :::remember **ω = 0: sum. ω = π: sum with changing signs.**
 ```
 
@@ -18652,6 +18820,33 @@ $\dfrac{1}{1 - 0.5e^{-j\omega}}$
 :::step A delay of 2 multiplies by $e^{-j\omega k}$ with $k = 2$
 $e^{-j2\omega}$
 :::answer $\ans{X(e^{j\omega}) = \dfrac{e^{-j2\omega}}{1 - 0.5e^{-j\omega}}}$. Sense check: the size is the same as for $(0.5)^nu[n]$ (a delay never changes size), $|X| = 2$ at $\omega = 0$ ✓.
+:::more **The same letter, two days later in the post.**
+
+**Wrong turns**
+- 0.25 in front: that would be (0.5)ⁿu[n − 2] ✓: this trap is the real question: compare exponent and step.
+- e^(+j2ω).
+- e^(−jω/2).
+
+**The twin:** (0.5)ⁿu[n − 2] = 0.25 · (0.5)^(n−2)u[n − 2]: 0.25 e^(−j2ω)/(1 − 0.5e^(−jω)) ✓.
+
+**Size at ω = π:** 1/1.5 = 0.667; low-pass.
+
+**Phase:** −2ω more; group delay + 2 samples ✓.
+
+**Table of properties**
+
+| time | frequency |
+|---|---|
+| x[n − k] | e^(−jωk) X |
+| e^(jω₀n)x[n] | X(ω − ω₀) |
+| x[−n] | X(−ω) |
+| n x[n] | j dX/dω |
+
+✓.
+
+**(−1)ⁿx[n]:** shift by π: low-pass becomes high-pass ✓: one-mark question.
+
+**Sum of all samples:** X(0) = 2: 1/(1 − 0.5) ✓.
 :::remember **k samples → e^(−jωk).**
 ```
 
@@ -18686,6 +18881,26 @@ $2$
 :::step $|H|$ at $\omega = \pi$: $2\cos(\pi/2)$
 $0$
 :::answer $\ans{|H| = 2|\cos(\omega/2)|}$: a **cosine-shaped low-pass**, with linear phase $-\omega/2$ (a delay of half a sample, the middle of the two points). Sense check: adding two neighbours doubles a constant, and cancels $1, -1, 1, -1$ completely ✓.
+:::more **Two neighbours vote:** when they agree the sum doubles, when they always contradict it is zero.
+
+**Wrong turns**
+- 1 + cos ω.
+- |H| at π = 2.
+- Phase −ω.
+
+**By squares:** |H|² = (1 + cos ω)² + sin²ω = 2 + 2 cos ω = 4 cos²(ω/2) ✓ second way.
+
+**Half-power frequency:** cos(ω/2) = 0.707: ω = π/2 ✓: a quarter of the sampling rate.
+
+**The brother y = x[n] − x[n − 1]:** 2|sin(ω/2)|: high-pass: kills dc ✓: the same picture mirrored.
+
+**With 1/2 in front:** gain 1 at dc: true average.
+
+**Linear phase** = symmetrical coefficients ✓: all tones are delayed by half a sample: the shape stays.
+
+**At f_s = 100 Hz:** zero at 50 Hz: kills mains hum with one addition! ✓ practice: sample at 100 Hz, add neighbours.
+
+**FIR, always stable.**
 :::remember **|H| = 2|cos(ω/2)|: low-pass.**
 ```
 
@@ -18704,6 +18919,26 @@ $-\pi/4$
 :::step Output = size × cosine with the phase added
 $y[n] = \sqrt2\cos(\pi n/2 - \pi/4)$
 :::answer $\ans{y[n] = \sqrt2\cos(\pi n/2 - \pi/4)}$. Check at $n = 0$ directly: $x[0] + x[-1] = \cos 0 + \cos(-\pi/2) = 1 + 0 = 1$; formula: $\sqrt2\cos(-\pi/4) = \sqrt2\times0.707 = 1$ ✓.
+:::more **A traveller through a gate:** same person, slightly bigger, a little later.
+
+**Wrong turns**
+- New frequency.
+- cos(π/4) with the full angle: 2 cos(π/2) = 0.
+- + π/4.
+
+**Table by hand:** x: 1, 0, −1, 0: y: 1, 1, −1, −1 ✓: √2 cos at −45°, +45°, 135°: 1, 1, −1 ✓.
+
+**Only valid if the tone runs since ever:** with x[n]u[n] there is a start effect of one sample (FIR length − 1) ✓.
+
+**Two tones:** each by its own H, then add.
+
+**Constant 3 added:** + 6 (H(0) = 2) ✓.
+
+**The same with ω₀ = π:** 0; ω₀ = 0: 2.
+
+**Continuous relative:** y = |H| cos(ω₀t + ∠H) ✓ no new thought.
+
+**GATE''s favourite:** given difference equation, given cos: find size and phase: 90 seconds.
 :::remember **Put ω₀ into H.**
 ```
 
@@ -18732,6 +18967,24 @@ $H = \tfrac13(1 + 2\cos\omega)$
 :::step At $\omega = 2\pi/3$: $\cos(2\pi/3) = -0.5$
 $\tfrac13(1 + 2\times(-0.5)) = \tfrac13(1 - 1) = 0$
 :::answer $\ans{H = \tfrac13(1 + 2\cos\omega),\ y[n] = 0}$. Check by hand: the input runs $1, -0.5, -0.5, 1, -0.5, -0.5, \dots$ and any three neighbours add to $1 - 0.5 - 0.5 = 0$ ✓.
+:::more **A round table of three:** whoever sits evenly around is balanced out.
+
+**Wrong turns**
+- 1/3.
+- cos(2π/3) = +0.5.
+- "Average is a low-pass, so it only weakens."
+
+**General:** a mean over N samples kills all tones with N samples per period and their multiples ✓: 2π/N, 4π/N and so on.
+
+**Practice:** mains hum 50 Hz sampled at 1000 Hz: mean over 20 samples: hum gone ✓: digital voltmeters integrate exactly 20 ms for this reason: link to measurements.
+
+**Negative values:** at ω = π: (1 − 2)/3 = −⅓: sign turned: 180° phase ✓.
+
+**General size:** |sin(Nω/2)/(N sin(ω/2))|: N = 3: at 2π/3: sin π = 0 ✓.
+
+**Non-causal** because of x[n + 1]; delayed by one it can be built, phase −ω.
+
+**Other choice for only one tone:** 1 − 2 cos ω₀ z⁻¹ + z⁻²: for 2π/3: 1 + z⁻¹ + z⁻² ✓ the same three ones!
 :::remember **H = ⅓(1 + 2 cos ω).**
 ```
 
@@ -19105,6 +19358,24 @@ $1\cdot1 + 2\cdot j + 3\cdot(-1) + 4\cdot(-j)$
 :::step Collect
 $(1 - 3) + j(2 - 4) = -2 - 2j$
 :::answer $\ans{X[k] = \{10,\ -2 + 2j,\ -2,\ -2 - 2j\}}$. Checks: $X[0]$ is the sum of the samples ✓; $X[2]$ is the alternating sum ✓; $X[3]$ is the conjugate of $X[1]$, as it must be for a real input (below) ✓.
+:::more **A prism for four colours:** how much of each is in the light?
+
+**Wrong turns**
+- +j and −j exchanged: X[1] and X[3] swapped ✓: the forward way turns with −j.
+- Division by 4: belongs to the way back.
+- X[2] = 10.
+
+**Checks:** X[0] = sum; X[3] = X[1]*; sum of all X = 10 − 4 − 2 = 4 = 4 · x[0] ✓; Parseval: (100 + 8 + 4 + 8)/4 = 30 = 1 + 4 + 9 + 16 ✓.
+
+**By FFT:** even (1, 3): 4, −2; odd (2, 4): 6, −2: X[0] = 10, X[2] = −2, X[1] = −2 − j(−2) = −2 + 2j ✓ 2 lines.
+
+**Twist factors for N = 4:** 1, −j, −1, j: no calculator ✓: therefore GATE likes N = 4.
+
+**Shifted {4, 1, 2, 3}:** X[k] · (−j)^k: sizes stay.
+
+**Constant {1,1,1,1}:** {4, 0, 0, 0}; one impulse: {1,1,1,1} ✓ duals.
+
+**What does X[1] mean?** The tone with one turn in four samples: f_s/4.
 :::remember **N = 4: turn by −j each step.** X[0] = sum.
 ```
 
@@ -19121,6 +19392,24 @@ $0$
 :::step $X[3]$: $1\cdot1 + 1\cdot j$
 $1 + j$
 :::answer $\ans{X[k] = \{2,\ 1 - j,\ 0,\ 1 + j\}}$. Sense check: this is the two-point averager of lesson 2, $2|\cos(\omega/2)|$, sampled at $\omega = 0, \pi/2, \pi, 3\pi/2$: sizes $2,\ 1.41,\ 0,\ 1.41$, and $|1 - j| = \sqrt2 = 1.41$ ✓.
+:::more **Only two people speak, the others are silent:** quickly summed.
+
+**Wrong turns**
+- X[1] = 1 + j.
+- "Zeros can be left out": then N = 2: {2, 0}: another list ✓: zero filling gives more points on the same curve.
+- X[2] = 2.
+
+**Zero padding:** the DTFT 1 + e^(−jω) is looked at in 4 places instead of 2: finer picture, no new information ✓.
+
+**With N = 8:** 8 points: sizes 2, 1.85, 1.41, 0.77, 0.
+
+**Check:** sum X = 4 = 4x[0] ✓; Parseval 8/4 = 2 ✓.
+
+**Inverse problem:** X[k] real? Only for x[n] = x[−n mod N] ✓: {1, 1, 0, 1}: 3, 1, −1, 1.
+
+**{1, 0, 1, 0}:** {2, 0, 2, 0}; **{1, −1, 1, −1}:** {0, 0, 4, 0} ✓ typical quick ones.
+
+**Phase of X[1]:** −45°: half a sample delay · 90° ✓.
 :::remember **Real signal: X[3] = X[1]*.**
 ```
 
@@ -19139,6 +19428,22 @@ $8$
 :::step Divide by 4
 $2$
 :::answer $\ans{x[1] = 2}$, the second sample of $\{1, 2, 3, 4\}$ ✓.
+:::more **The film backward, and the light turned down to a quarter.**
+
+**Wrong turns**
+- 8: ¼ forgotten.
+- −j used: x[3] = 4 comes out ✓: reversed order: a hint for the trick below.
+- Signs in j · j = −1.
+
+**x[0] without effort:** mean of X: 4/4 = 1 ✓. **x[2]:** signs + − + −: (10 − (−2 + 2j) + (−2) − (−2 − 2j))/4 = 12/4 = 3 ✓.
+
+**Trick:** do the forward DFT of X and read backward, ÷ N: one program for both ✓.
+
+**DFT twice:** N · x[−n]: {4, 16, 12, 8} ✓ MCQ.
+
+**Symmetry helps:** X[1] and X[3] are conjugate: together 2 Re(X[1] · j) = 2 · (−2) = −4: 10 + 2 − 4 = 8 ✓ shorter.
+
+**If X is changed:** put X[2] = 0: x changes by ¼ · 2 · (−1)ⁿ: {1.5, 1.5, 3.5, 3.5} ✓ filter in the frequency range.
 :::remember **Inverse: +j, and 1/N.**
 ```
 
@@ -19205,6 +19510,28 @@ $\{1, 3, 5, 7, 4\}$
 :::step The 5th term (4) has no room in 4 points; it wraps onto the first: $1 + 4$
 $\{5, 3, 5, 7\}$ ✓ same as above
 :::answer $\ans{x_1 \circledast x_2 = \{5, 3, 5, 7\}}$, linear $= \{1, 3, 5, 7, 4\}$. Check through the DFT: $Y[k] = X_1[k]X_2[k] = \{10\times2,\ (-2 + 2j)(1 - j),\ (-2)\times0,\ (-2 - 2j)(1 + j)\} = \{20, 4j, 0, -4j\}$, and $y[0] = \frac14(20 + 4j + 0 - 4j) = 5$ ✓.
+:::more **A round table with four seats and five guests:** the fifth sits on the first one''s lap.
+
+**Wrong turns**
+- {1, 3, 5, 7}: tail thrown away.
+- 5 values given.
+- x₁[(n + 1)].
+
+**Fold method:** linear 1, 3, 5, 7, 4 → 4 added to the first: 5, 3, 5, 7 ✓: always the quickest.
+
+**By DFT:** {10, −2 + 2j, −2, −2 − 2j} · {2, 1 − j, 0, 1 + j} = {20, 4j, 0, −4j}: x[0] = 20/4 = 5 ✓.
+
+**Sum check:** 10 · 2 = 20 = 5 + 3 + 5 + 7 ✓.
+
+**When equal to linear?** N ≥ L + M − 1 = 5 ✓: fill with zeros.
+
+**Why does the DFT do it round?** It thinks of every list as periodic.
+
+**Long recordings:** cut in pieces, each padded: overlap-add ✓ used in audio.
+
+**N = 5:** right; N = 6: one zero more.
+
+**N = 3 with x₁ cut?** Both lists must fit in N.
 :::remember **Circular = linear, with the end wrapped round.**
 ```
 
@@ -19246,6 +19573,24 @@ $50/5 = 10$
 :::step Its mirror (negative frequency) bin $N - k$
 $200 - 10 = 190$
 :::answer $\ans{\Delta f = 5\ \text{Hz},\ T_0 = 0.2\ \text{s},\ k = 10 \text{ (and } 190)}$. To see 1 Hz detail instead, we would need $T_0 = 1$ s of data, i.e. $N = 1000$ at the same $f_s$.
+:::more **The longer one listens to two almost equal notes, the surer one hears that they are two.**
+
+**Wrong turns**
+- 1000/2/200 = 2.5.
+- k = 50.
+- More samples by a higher f_s: Δf = 1/T₀ does not change ✓: the most important sentence.
+
+**Highest bin with sense:** 100 = 500 Hz.
+
+**A 52 Hz tone:** 10.4: between two bins: spills over into many: **leakage** ✓; remedy: window (Hann) or whole number of periods.
+
+**Power network:** 200 ms = 10 periods of 50 Hz: standard for harmonic meters: 5 Hz steps: harmonics exactly on bins 10, 20, 30 ✓: this very example.
+
+**Zero padding to 1000:** bins every 1 Hz, but two tones 2 Hz apart still melt ✓.
+
+**Amplitude:** cos with height A: |X[10]| = A N/2 = 100A.
+
+**Bin 190** = −50 Hz.
 :::remember **Δf = f_s/N = 1/T₀; bin = f/Δf.**
 ```
 
@@ -19312,6 +19657,34 @@ $1024$
 :::step Ratio $65\,536/1024$
 $64$
 :::answer $\ans{65\,536 \text{ direct},\ 1024 \text{ FFT}}$, 64 times fewer. Sense check: the ratio is $N^2\big/\big(\tfrac N2\log_2N\big) = 2N/\log_2N = 512/8 = 64$ ✓.
+:::more **Sorting cards by halves** instead of comparing each with each.
+
+**Wrong turns**
+- 256 · 8 = 2048: these are the additions ✓.
+- 32,768.
+- log₁₀.
+
+**Additions:** direct N(N − 1) = 65,280; FFT N log₂N = 2048 ✓: asked separately.
+
+**Growth**
+
+| N | direct | FFT | times |
+|---|---|---|---|
+| 8 | 64 | 12 | 5 |
+| 64 | 4096 | 192 | 21 |
+| 1024 | 1.05 M | 5120 | 205 |
+
+✓.
+
+**Number of stages** 8, butterflies per stage 128 ✓.
+
+**Time:** 1 µs per multiplication: 66 ms against 1 ms: only so is live sound possible.
+
+**Order of the inputs:** bit reversal: 1 = 00000001 → 128 ✓ MCQ.
+
+**N = 200:** fill to 256.
+
+**History:** Cooley and Tukey 1965; Gauss had it in 1805 for the paths of asteroids.
 :::remember **N² against (N/2)log₂N.**
 ```
 
@@ -19741,6 +20114,29 @@ $x[2] = 2$
 :::step Where can the sum fail? $z^{-1} = 1/z$ and $z^{-2} = 1/z^2$ blow up only at $z = 0$
 fails only at $z = 0$
 :::answer $\ans{x[n] = \{3, 1, 2\}}$ at $n = 0, 1, 2$; it converges for every $z$ except $z = 0$. A list with a finite number of samples is a finite sum, so it can only fail where a single term blows up.
+:::more **Numbered pigeonholes:** z⁻² only says "hole number 2".
+
+**Wrong turns**
+- x[−1] = 1: sign of the exponent.
+- "Converges everywhere": not at 0 ✓.
+- 2z⁻² read as (2z)⁻².
+
+**Values at special places:** z = 1: 6 = sum of the samples; z = −1: 3 − 1 + 2 = 4: sum with changing signs ✓.
+
+**If the list began at n = −1:** z(3 + z⁻¹ + 2z⁻²) = 3z + 1 + 2/z: fails at 0 **and** at ∞ ✓: ROC 0 < |z| < ∞: MCQ on finite sequences:
+
+| samples at | not at |
+|---|---|
+| only n ≥ 0 | z = 0 |
+| only n ≤ 0 | z = ∞ |
+| both sides | 0 and ∞ |
+| only n = 0 | converges everywhere |
+
+✓.
+
+**As a filter:** FIR with coefficients 3, 1, 2: always stable: poles only at 0.
+
+**In products** the holes are added: z⁻¹ · z⁻² = z⁻³ ✓: convolution.
 :::remember **The factor at z⁻ⁿ is x[n].**
 ```
 
@@ -19804,6 +20200,26 @@ $X(z) = \dfrac{z}{z - 3}$
 :::step ROC: $|z| > |a|$
 $|z| > 3$
 :::answer $\ans{X(z) = \dfrac{z}{z-3},\ |z| > 3}$. The unit circle ($|z| = 1$) is **not** in the ROC, so this signal has no DTFT; that fits, since $3^n$ grows without limit. Trap: $|z| < 3$ belongs to the left-sided signal $-3^n u[-n-1]$ (Pair 4 below).
+:::more **A brake must be stronger than the hill is steep.**
+
+**Wrong turns**
+- |z| < 3.
+- 1/(z − 3): this is 3^(n−1)u[n − 1] ✓: one step later: a frequent slip.
+- "No transform, because it grows."
+
+**From the sum:** Σ(3/z)ⁿ = 1/(1 − 3/z), if |3/z| < 1 ✓: school series.
+
+**Test with the first samples:** z/(z − 3) = 1 + 3/z + 9/z² ✓.
+
+**A bank account** with 200% interest: y[n] = 3y[n − 1], start 1: the same pole 3.
+
+**Pole outside the circle + causal = unstable** ✓.
+
+**With −3ⁿu[−n − 1]:** same formula, |z| < 3: this one has a DTFT ✓: the signal dies toward the left.
+
+**Which signals have no transform at all?** Those that grow faster than any aⁿ: 2^(n²) ✓.
+
+**Link:** z = e^(sT): a = 3, T = 1: s = ln 3 = 1.1: right half plane.
 :::remember **aⁿu[n] → z/(z − a), |z| > |a|.**
 ```
 
@@ -19818,6 +20234,31 @@ $\dfrac{z}{z - (-0.5)} = \dfrac{z}{z + 0.5}$
 :::step ROC: $|z| > |-0.5|$
 $|z| > 0.5$
 :::answer $\ans{\dfrac{z}{z + 0.5},\ |z| > 0.5}$. A pole on the **negative** real axis means a sign that flips every sample. Trap: $\dfrac{z}{z + 1}$ is $(-1)^n u[n]$, not the step.
+:::more **A ball thrown to and fro, weaker each time.**
+
+**Wrong turns**
+- z/(z − 0.5).
+- |z| > −0.5: a radius is positive ✓.
+- (−0.5)ⁿ and −(0.5)ⁿ mixed: the second is all negative ✓.
+
+**Sum of the samples:** z = 1: 1/1.5 = 0.667 ✓.
+
+**Where on the plane?**
+
+| pole | sample pattern |
+|---|---|
+| +0.5 | quiet decay |
+| −0.5 | flipping decay |
+| ±j0.5 | period of 4, decaying |
+| 0 | gone after one step |
+
+✓ picture question.
+
+**Frequency view:** large at ω = π: 1/(1 − 0.5) = 2; at 0: 0.667: high-pass ✓.
+
+**Continuous systems** know no such pole on the negative axis: a sampled system can swing with half the sampling rate: "ringing" in digital control ✓.
+
+**First order recursion:** y[n] = −0.5y[n − 1] + x[n].
 :::remember **z − (−0.5) = z + 0.5.**
 ```
 
@@ -19897,6 +20338,24 @@ $\dfrac{1}{1 + z^{-2}}$
 :::step Geometric series with $q = -z^{-2}$
 $1 - z^{-2} + z^{-4} - z^{-6} + \dots$
 :::answer $\ans{X(z) = \dfrac{z^2}{z^2 + 1}}$, ROC $|z| > 1$. Reading the labels: $x[0] = 1$, $x[2] = -1$, $x[4] = 1$, odd samples 0. Exactly $1, 0, -1, 0, 1$ ✓.
+:::more **A clock hand moving by quarters:** right, up, left, down: only the shadow on the floor is seen: 1, 0, −1, 0.
+
+**Wrong turns**
+- z/(z² + 1): this is the **sine**: 0, 1, 0, −1 ✓.
+- ROC |z| > 0.
+- Poles ±1.
+
+**Poles at ±j:** on the unit circle at ±90° ✓: angle of the pole = digital frequency.
+
+**General:** cos: z(z − cos ω₀)/(z² − 2z cos ω₀ + 1); sine: z sin ω₀ over the same ✓: test both at n = 0: cos gives 1, sine 0.
+
+**With ω₀ = 0:** z(z − 1)/(z − 1)² = z/(z − 1): the step ✓; ω₀ = π: z/(z + 1).
+
+**Damped by rⁿ:** z² − 2rz cos ω₀ + r² ✓.
+
+**As a machine:** y[n] = −y[n − 2]: started once, it swings for ever: digital oscillator: two memory cells ✓.
+
+**Final value theorem** may not be used: poles on the circle.
 :::remember **cos: z(z − cos ω₀)/(z² − 2z cos ω₀ + 1).**
 ```
 
@@ -19952,6 +20411,26 @@ $y = \{1, 2, 1\}$ at $n = 4, 5, 6$
 :::step There is no $z^{-3}$ term
 $y[3] = 0$
 :::answer $\ans{y[3] = 0}$. Sense check: a system that only delays by 4 has nothing to show before $n = 4$. Trap: delaying by 3 instead of 4.
+:::more **A letter that needs four days:** on day 3 the box is still empty.
+
+**Wrong turns**
+- 1 or 2: list read without delay.
+- z⁺⁴.
+- y[3] = x[3] = 0: right number, wrong reason ✓.
+
+**y[5] = 2** ✓ the likely sister question.
+
+**General:** y[n] = x[n − 4].
+
+**Two systems in a row:** z⁻³ · z⁻¹ = z⁻⁴ ✓.
+
+**With h = {1, 0, 0, 0, 0.5}:** echo: y = {1, 2, 1, 0, 0.5, 1, 0.5} ✓: sound engineers make echo so.
+
+**Delay in hertz:** 4 samples at 8 kHz = 0.5 ms.
+
+**Size** |z⁻⁴| = 1 on the circle; phase −4ω: linear ✓.
+
+**Poles of z⁻⁴:** four at the origin: harmless for stability, but delay eats phase in a control loop: a digital controller with one step delay has a pole at 0 and less margin ✓.
 :::remember **First output at n = 4.**
 ```
 
@@ -19966,6 +20445,30 @@ $\dfrac{z^{-k}}{1 - \frac14 z^{-1}}$
 :::step $z^{-k}$ only adds trouble at $z = 0$, which is already outside $|z| > \tfrac14$
 ROC unchanged
 :::answer $\ans{|z| > 1/4}$. The delayed signal still runs forward in time, so its ROC is still outside the pole at $\tfrac14$. Trap: $|z| > 4$ uses $1/(1/4)$; the pole is at $\tfrac14$, not 4. (An **advance**, $k < 0$, would instead remove $z = \infty$ from the ROC, because $z^{|k|}$ blows up there.)
+:::more **A late train is as fast as a punctual one.**
+
+**Wrong turns**
+- |z| > 4.
+- |z| > ¼ + k.
+- Empty.
+
+**Exception:** z = 0 or ∞ may join or leave ✓: advance (k < 0): z^|k| makes ∞ bad; if the ROC contained z = 0 (left-sided), a delay takes it out.
+
+**Compare with other operations**
+
+| operation | ROC |
+|---|---|
+| delay | same |
+| aⁿx[n] | × \|a\| |
+| x[−n] | 1/radius |
+| n x[n] | same |
+| sum | at least the overlap |
+
+✓: "ROC of x[−n]": |z| < 4: here the 4 has its place!
+
+**Overlap may grow** by cancelling: u[n] − u[n − 1] = δ[n]: whole plane ✓: statement question.
+
+**In continuous time** the same: e^(−st₀) never changes the strip.
 :::remember **ROC stays, only z = 0 may be lost.**
 ```
 
@@ -19986,6 +20489,26 @@ $\dfrac{z}{z - 0.5}$
 :::step ROC: $|2z| > 1$
 $|z| > 0.5$
 :::answer $\ans{\dfrac{z}{z - 0.5},\ |z| > 0.5}$: the same as Pair 3 ✓. In the same way, $r^n\cos(\omega_0 n)u[n]$ (a dying wave) has its poles pulled in from the unit circle to radius $r$.
+:::more **Same tune, record played with the volume turned down step by step.**
+
+**Wrong turns**
+- z/0.5 written as 0.5z.
+- X(0.5z).
+- ROC |z| > 2.
+
+**Check with samples:** 1, 0.5, 0.25 ✓.
+
+**Why z/a?** Σ aⁿx[n]z⁻ⁿ = Σ x[n](z/a)⁻ⁿ ✓: one line proof.
+
+**Poles move:** p → a p ✓: 1 → 0.5.
+
+**With a = e^(jω₀):** poles turn instead of shrinking: modulation ✓. With a = −1: z → −z: low-pass becomes high-pass.
+
+**Damped cosine:** 0.9ⁿcos(πn/2)u[n]: z²/(z² + 0.81) ✓ from example 4 in one step.
+
+**Continuous counterpart:** e^(−at)x(t) ↔ X(s + a): shift there, stretch here ✓: because z = e^s.
+
+**Use:** testing stability with reserve: "all poles within 0.9": put z → 0.9z and test the unit circle ✓.
 :::remember **aⁿx[n] → X(z/a).**
 ```
 
@@ -20034,6 +20557,31 @@ $z^{-1} + 2z^{-2}$
 :::step Add
 $Y = 1 + 3z^{-1} + 2z^{-2}$
 :::answer $\ans{y = \{1, 3, 2\}}$. Check by direct convolution: $y[1] = x[0]h[1] + x[1]h[0] = 2 + 1 = 3$ ✓. Convolving short sequences is just multiplying polynomials in $z^{-1}$.
+:::more **Multiplying 11 by 12 on paper:** 132 ✓ the same digits!
+
+**Wrong turns**
+- {1, 2}: term by term.
+- Length 2: it is 2 + 2 − 1 = 3 ✓.
+- Carries: with larger numbers do not carry over.
+
+**Table method**
+
+| | 1 | 2 |
+|---|---|---|
+| 1 | 1 | 2 |
+| 1 | 1 | 2 |
+
+add along the slanted lines: 1, 3, 2 ✓.
+
+**Sum check:** 2 · 3 = 6 = 1 + 3 + 2 ✓; changing signs: 0 · (−1) = 0 = 1 − 3 + 2 ✓.
+
+**Backward (deconvolution):** Y/X: divide polynomials: h found from y and x ✓: GATE: "x = {1, 1}, y = {1, 3, 2}: find h".
+
+**Start points add:** if x starts at −1 and h at 2: y at 1.
+
+**Order does not matter:** commutative.
+
+**ROC:** all but 0.
 :::remember **Collect equal powers.**
 ```
 
@@ -20094,6 +20642,31 @@ $\dfrac{1}{1 - 0.5} = \dfrac{1}{0.5}$
 :::step Divide
 $2$
 :::answer $\ans{x[0] = 0,\ x[\infty] = 2}$. The picture above shows this very signal: it starts at 0 and climbs to 2 ✓.
+:::more **Look at the first page and the last page of the book** without reading the rest.
+
+**Wrong turns**
+- x[0] = 1: tops cancelled carelessly.
+- (z − 1) forgotten: ∞.
+- Used with a pole at 2: gives a number, but the signal grows ✓: the trap.
+
+**x[1]:** z · X(z) at ∞ = 1 ✓ (if x[0] = 0).
+
+**Final value in words:** 2 = height of the step part: residue at z = 1 of X/z · 1 ✓.
+
+**Table: when is the final value allowed?**
+
+| poles | allowed |
+|---|---|
+| inside | yes: 0 |
+| one at z = 1, rest inside | yes |
+| z = −1 or on the circle elsewhere | no: swings |
+| outside | no |
+
+✓.
+
+**Steady error of digital control loops** is calculated just so.
+
+**Continuous cousin:** lim s X(s), s → 0: here (z − 1)X, z → 1.
 :::remember **End: (z − 1)X at z = 1, only if the rest is inside the circle.**
 ```
 
@@ -20144,6 +20717,22 @@ $X(z) = \dfrac{2z}{z - 1} - \dfrac{2z}{z - 0.5}$
 :::step Causal, so both terms are right-sided: use Pairs 2 and 3
 $x[n] = 2u[n] - 2(0.5)^n u[n]$
 :::answer $\ans{x[n] = 2(1 - 0.5^n)u[n]}$ (rises to 2). Checks: $x[0] = 2(1 - 1) = 0$ ✓ (initial value theorem); $x[\infty] = 2$ ✓ (final value theorem).
+:::more **Bake a small cake for the table:** the table knows only pieces with a z on top.
+
+**Wrong turns**
+- Not divided by z: 1/(z − 1) pieces: gives u[n − 1]: also right, but harder ✓.
+- B = +2.
+- Left-sided.
+
+**Checks:** x[0] = 0, x[1] = 1, x[2] = 1.5, x[3] = 1.75 ✓ against long division (example 13).
+
+**As a system:** y[n] = 0.5y[n − 1] + step delayed by one: fills up to 2 ✓: digital RC circuit.
+
+**Shortcut for two simple poles:** z/((z − a)(z − b)) ↔ (aⁿ − bⁿ)/(a − b) ✓: (1 − 0.5ⁿ)/0.5: in one line: learn it.
+
+**If top is z²:** ↔ (a^(n+1) − b^(n+1))/(a − b) ✓: one step earlier.
+
+**Fibonacci:** a, b = 1.618, −0.618: just this formula ✓: rabbits by z-transform.
 :::remember **X/z, cover-up, times z.**
 ```
 
@@ -20168,6 +20757,22 @@ $B = 1$
 :::step Multiply back by $z$ and read the table
 $x[n] = 2(0.5)^n u[n] + (0.25)^n u[n]$
 :::answer $\ans{x[n] = [2(0.5)^n + (0.25)^n]u[n]}$. Check: $x[0] = 2 + 1 = 3$, and $\lim_{z\to\infty}X(z) = 3z^2/z^2 = 3$ ✓.
+:::more **Two leaking buckets with different holes.**
+
+**Wrong turns**
+- Top 3z² − z divided wrongly: 3z − 1 ✓.
+- Signs of B.
+- A + B not tested: must be 3 = x[0] ✓.
+
+**Check x[1]:** 2 · 0.5 + 0.25 = 1.25; by division: 3z² − z over z² − 0.75z + 0.125: 3, then −1 + 2.25 = 1.25 ✓.
+
+**Final value** 0.
+
+**Sum of all samples:** X(1) = 2/(0.5 · 0.75) = 5.33 = 4 + 1.333 ✓.
+
+**Slow term** 0.5ⁿ rules after a few steps: n = 5: 0.0625 against 0.001.
+
+**With z⁻¹ given:** (3 − z⁻¹)/((1 − 0.5z⁻¹)(1 − 0.25z⁻¹)): cover-up with z⁻¹ = 2: (3 − 2)/(1 − 0.5) = 2 ✓; z⁻¹ = 4: (3 − 4)/(1 − 2) = 1 ✓: many find this way quicker: no dividing by z.
 :::remember **Check: x[0] = X at z → ∞.**
 ```
 
@@ -20180,6 +20785,24 @@ $\dfrac{z}{(z-0.5)^2} = 2\times\dfrac{0.5z}{(z - 0.5)^2}$
 :::step Read Pair 5
 $x[n] = 2n(0.5)^n u[n]$
 :::answer $\ans{x[n] = 2n(0.5)^n u[n]}$: 0, 1, 1, 0.75, 0.5, … Check by the initial value theorem: $X \approx z/z^2 \to 0$, so $x[0] = 0$ ✓.
+:::more **Two pushes at the same rhythm:** first it rises, then the decay wins.
+
+**Wrong turns**
+- n(0.5)ⁿ: factor 1/a forgotten ✓.
+- (n + 1)(0.5)ⁿ: this belongs to z²/(z − 0.5)² ✓.
+- 2(0.5)ⁿ.
+
+**Another way to write:** n(0.5)^(n−1) ✓: easier to remember: derivative of aⁿ with respect to a: exactly how the pair arises.
+
+**Greatest value:** n = 1 and 2: both 1 ✓.
+
+**Sum:** z = 1: 1/0.25 = 4.
+
+**By convolution:** (0.5)ⁿu * (0.5)ⁿu = (n + 1)(0.5)ⁿ; one step later: n(0.5)^(n−1) ✓.
+
+**Double pole at 1:** n u[n]: the ramp: z/(z − 1)² ✓; on the circle twice → unstable.
+
+**Triple:** n(n − 1)/2 · a^(n−2) ↔ z/(z − a)³ ✓ pattern of Pascal.
 :::remember **naⁿ ↔ az/(z − a)².**
 ```
 
@@ -20210,6 +20833,22 @@ $1.75z^{-3}$
 :::step Quotient so far
 $X(z) = 0 + z^{-1} + 1.5z^{-2} + 1.75z^{-3} + \dots$
 :::answer $\ans{x[0] = 0,\ x[1] = 1,\ x[2] = 1.5,\ x[3] = 1.75}$. Check with the partial-fraction answer $2(1 - 0.5^n)$: $n = 3$ gives $2(1 - 0.125) = 1.75$ ✓.
+:::more **Paying out coins one by one:** each step gives one sample.
+
+**Wrong turns**
+- First sample taken as x[0] = 1: the first term is z⁻¹: x[0] = 0 ✓.
+- Divided in rising powers: gives the left-sided signal ✓: order of the division = choice of the ROC.
+- Signs when subtracting.
+
+**Quicker: recursion:** X(z² − 1.5z + 0.5) = z: x[n] = 1.5x[n − 1] − 0.5x[n − 2] with x[1] = 1: 0, 1, 1.5, 1.75, 1.875 ✓: ten seconds: use this always.
+
+**What is it good for?** If only x[3] is asked, or roots are ugly.
+
+**Differences:** 1, 0.5, 0.25: halving: the end is 2 ✓.
+
+**A computer** does just that: a filter program is a long division that never ends.
+
+**Limit:** gives no formula for x[n].
 :::remember **Good when only the first few are asked.**
 ```
 
@@ -20739,6 +21378,26 @@ $|z| < 1/0.9 = 1.11$
 :::step Both parts must settle: the overlap
 $0.9 < |z| < 1.11$
 :::answer $\ans{0.9 < |z| < 1/0.9}$: a ring containing the unit circle, so the DTFT exists. Sense check: $0.9^{|n|}$ dies away on both sides, so of course its DTFT exists ✓.
+:::more **A tent with one pole in the middle:** it falls to both sides.
+
+**Wrong turns**
+- |z| > 0.9.
+- 0.9 < |z| < 1: upper edge 1/0.9 ✓.
+- Left part with pole at 0.9.
+
+**Transform:** z/(z − 0.9) − z/(z − 1/0.9) ✓; at z = 1: 10 + 9 = 19 = (1 + a)/(1 − a) ✓ sum of all samples.
+
+**For a^|n| with |a| ≥ 1:** no ring: no transform ✓.
+
+**The narrower the tent (small a), the wider the ring** ✓: a = 0.1: from 0.1 to 10.
+
+**DTFT:** (1 − a²)/(1 − 2a cos ω + a²): real, since even ✓.
+
+**Symmetry:** poles p and 1/p: autocorrelation always has this form ✓: noise analysis.
+
+**As a filter** it needs the future: usable for stored data (pictures), without phase shift.
+
+**Continuous:** e^(−a|t|): strip −a < σ < a ✓.
 :::remember **Two-sided → ring.** Here 0.9 to 1/0.9.
 ```
 
@@ -20755,6 +21414,26 @@ $|z| > 0.8$
 :::step Overlap of $0.5 < |z| < 2$ and $|z| > 0.8$
 $0.8 < |z| < 2$
 :::answer $\ans{0.8 < |z| < 2}$. The larger right-sided pole (0.8) sets the inner edge. Trap: forgetting the second term and answering $0.5 < |z| < 2$.
+:::more **A meeting date for three people:** only days when all are free.
+
+**Wrong turns**
+- |z| > 0.5.
+- 0.5 < |z| < 0.8.
+- Forgetting the inner part of |n|.
+
+**If the second were (0.8)ⁿu[−n − 1]:** |z| < 0.8: ring 0.5 to 0.8: no unit circle: no DTFT ✓.
+
+**If (3)ⁿu[n]:** |z| > 3 against < 2: nothing: no transform ✓.
+
+**Rule:** inner edge = largest right-sided pole; outer edge = smallest left-sided pole ✓.
+
+**Quick reading:** "u[n]" → outside; "u[−n − 1]" → inside; |n| → both.
+
+**Typical exam form:** (1/3)^|n| − (1/2)ⁿu[n]: ½ < |z| < 3 ✓.
+
+**Finite pieces** (δ, short lists) never narrow it, but for 0 and ∞.
+
+**Subtraction** the same as addition; only cancelling could widen.
 :::remember **Overlap of all regions.**
 ```
 
@@ -20769,6 +21448,23 @@ $|z| < 1$
 :::step Overlap of $|z| > 1$ and $|z| < 1$
 empty
 :::answer $\ans{\text{No z-transform}}$: no $z$ makes both halves settle. Two-sided signals need a real gap between the poles of the two sides.
+:::more **One wants to go north, the other south:** no common road.
+
+**Wrong turns**
+- z/(z − 1) + z/(1 − z) = 0: "the transform is zero" ✓: a famous nonsense: the formulas belong to different regions.
+- ROC |z| = 1: at no point do the sums converge.
+
+**DTFT exists** in the sense of an impulse: 2πδ(ω) ✓: so "no z-transform" does not mean "no Fourier description".
+
+**Same for** cos ω₀n for all n, and aⁿ for all n.
+
+**How do engineers treat such signals?** Switch on at n = 0: u[n]: or use Fourier.
+
+**Continuous:** 1 for all t: no Laplace transform, but 2πδ(ω) ✓.
+
+**Practical sense:** an endless input has no beginning: steady state answer: H(1) · 1 ✓: this one can always calculate.
+
+**MCQ:** "Which signal has no z-transform? aⁿ, a^|n| (a < 1), aⁿu[n]": the first.
 :::remember **No overlap → no transform.**
 ```
 
@@ -20791,6 +21487,22 @@ $x[n] = -2u[-n-1] - 2(0.5)^n u[n]$
 :::step $|z| < 0.5$: inside both poles, both terms left-sided
 $x[n] = -2u[-n-1] + 2(0.5)^n u[-n-1]$
 :::answer $\ans{\text{three different signals}}$: causal, two-sided and anti-causal. None of them has a DTFT: a pole sits **on** the unit circle (at $z = 1$), so no ROC can contain the whole circle.
+:::more **One recipe, three cakes:** the oven setting (ROC) decides.
+
+**Wrong turns**
+- Only the causal one named.
+- Sign of the left-sided: −aⁿu[−n − 1] for +z/(z − a) ✓.
+- The third signal with both signs forgotten.
+
+**The third in full:** |z| < 0.5: −2u[−n − 1] + 2(0.5)ⁿu[−n − 1] ✓: at n = −1: −2 + 4 = 2; check by dividing in rising powers: z/(0.5 − 1.5z + z²) = 2z + 6z²: x[−1] = 2, x[−2] = 6: −2 + 8 = 6 ✓.
+
+**Which is stable?** None: pole on the circle: |z| = 1 is an edge ✓.
+
+**Number of regions** = number of different pole radii + 1 ✓: complex pair counts once.
+
+**"Causal" said in the text** → outermost.
+
+**Marks are lost** less by calculation than by not reading the region.
 :::remember **Outside a pole → right-sided. Inside → left-sided.**
 ```
 
@@ -20811,6 +21523,26 @@ $|z| < 0.2$, $\ 0.2 < |z| < 0.667$, $\ 0.667 < |z| < 3$, $\ |z| > 3$
 :::step Which one contains $|z| = 1$? Only the one whose edges are on both sides of 1
 $\tfrac23 < |z| < 3$
 :::answer $\ans{\tfrac23 < |z| < 3}$ (a two-sided signal). Trap: $|z| > 3$ (the causal choice) lies wholly outside the unit circle.
+:::more **The unit circle is the town of Fourier:** which region includes it?
+
+**Wrong turns**
+- |z| > ⅔: 3 lies inside it ✓.
+- |z| < 3.
+- 0.2 < |z| < 0.667.
+
+**Rule:** go from radius 1 inward to the first pole, outward to the first pole ✓: ten seconds.
+
+**Signal:** poles 0.2 and 0.667 right-sided, 3 left-sided: dies on both sides.
+
+**Always exactly one stable region,** unless a pole lies on the circle ✓: statement question.
+
+**If the zero cancels a pole,** it does not count any more.
+
+**Value at ω = 0:** 4/(0.8 · 0.333 · (−2)) = −7.5 ✓.
+
+**As a system:** stable but not causal; causal → unstable: choose! (next example).
+
+**Continuous twin:** poles −3, −1, +2: strip −1 < σ < 2 ✓.
 :::remember **DTFT ⇔ |z| = 1 inside the ROC.**
 ```
 
@@ -20852,6 +21584,23 @@ yes → non-causal, **stable**
 :::step $|z| < 0.5$: inside the innermost pole, so anti-causal; contains $|z| = 1$?
 no → anti-causal, **unstable**
 :::answer $\ans{\text{Only the ring } 0.5 < |z| < 2 \text{ is stable, and it is not causal.}}$ A causal system with these poles is unstable, because the pole at 2 lies outside the unit circle.
+:::more **One can have the penny or the cake:** here not both, causal and stable.
+
+**Wrong turns**
+- "Unstable since a pole is outside": only for the causal choice ✓.
+- Ring called causal.
+
+**Impulse answers for H = z/((z − 0.5)(z − 2)):** causal: ⅔(2ⁿ − 0.5ⁿ)u[n]: grows; ring: −⅔[0.5ⁿu[n] + 2ⁿu[−n − 1]] ✓ dies on both sides.
+
+**Rule for both:** all poles inside the unit circle ✓.
+
+**What to do with a pole at 2 in reality?** Feedback: moves the pole; or record data and filter backward in time.
+
+**The inverse of a system:** its poles are the old zeros: zeros must also lie inside: "minimum phase" ✓.
+
+**Table in words:** outside → causal; inside → anti-causal; ring → both sided.
+
+**GATE:** "stable LTI system with poles 0.5 and 2 → is it causal?" No, non-causal ✓ mirror question.
 :::remember **Outside all → causal. With |z| = 1 → stable.**
 ```
 
@@ -20864,6 +21613,30 @@ $|z| < 3$ or $|z| < 0.5$
 :::step Stable → must contain $|z| = 1$
 only $|z| < 3$
 :::answer $\ans{|z| < 3}$. Trap: $|z| < 0.5$ is anti-causal but misses the unit circle, so it is unstable.
+:::more **Inside a circle, but the circle must be large enough to hold the town.**
+
+**Wrong turns**
+- 2 < |z| < 3: a ring: two-sided.
+- |z| > 1: causal; and the edge 1 excluded.
+- |z| < 0.5.
+
+**Signal example:** −3ⁿu[−n − 1]: −⅓, −1/9: dies to the left ✓.
+
+**Strictly anti-causal** (0 also excluded at n = 0): then z = 0 is in the region with X(0) = 0.
+
+**Real use:** smoothing a recorded signal: once forward, once backward: no phase shift ✓: "filtfilt".
+
+**Fast table**
+
+| ROC | time | stable |
+|---|---|---|
+| \|z\| > r | causal | r < 1 |
+| \|z\| < r | anti-causal | r > 1 |
+| r₁ < \|z\| < r₂ | both | r₁ < 1 < r₂ |
+
+✓ everything about ROC in three lines.
+
+**All poles outside + anti-causal = stable** ✓ mirror of the usual rule.
 :::remember **And 1 must be in it: |z| < 3.**
 ```
 
@@ -20910,6 +21683,24 @@ $\dfrac{0.25}{-0.25} = -1$
 :::step Multiply back by $z$ and read the table
 $h[n] = [2(0.5)^n - (0.25)^n]u[n]$
 :::answer $\ans{h[n] = [2(0.5)^n - (0.25)^n]u[n]}$, stable. Check straight from the equation with $x = \delta$: $h[0] = 1$, and $h[1] = 0.75h[0] = 0.75$. The formula gives $h[0] = 2 - 1 = 1$ ✓ and $h[1] = 1 - 0.25 = 0.75$ ✓.
+:::more **A memory of two days:** today = 0.75 of yesterday − 0.125 of the day before + news.
+
+**Wrong turns**
+- Signs of the poles: −0.5, −0.25.
+- H with 1 on top instead of z²: multiply top **and** bottom by z² ✓.
+- h[0] = 0.
+
+**Finish:** h[n] = [2(0.5)ⁿ − (0.25)ⁿ]u[n]: 1, 0.75, 0.4375 ✓; by recursion: 1; 0.75; 0.5625 − 0.125 = 0.4375 ✓.
+
+**dc gain:** 1/(1 − 0.75 + 0.125) = 2.667 ✓.
+
+**Stability without roots** (Jury): |0.125| < 1; 1 + a₁ + a₂ = 0.375 > 0; 1 − a₁ + a₂ = 1.875 > 0 ✓: triangle rule: for ugly numbers.
+
+**In parallel:** two first order filters; in series: 0.5 and 0.25 one after the other ✓.
+
+**With x[n] = u[n]:** ends at 2.667.
+
+**Damping:** two real poles: no swinging; complex if a₁² < 4a₂.
 :::remember **Causal and all poles inside |z| = 1 → stable.**
 ```
 
@@ -20942,6 +21733,24 @@ $2 \div 1 = 2$
 :::step $\omega = \pi$ is the point $z = -1$: it sits on the zero
 distance $0$, so $|H| = 0$
 :::answer $\ans{|H(e^{j0})| = 2,\ |H(e^{j\pi})| = 0}$: **low-pass**. Chapter 6 found the same, $|H| = 2|\cos(\omega/2)|$, by algebra.
+:::more **Stand on the rim and look at a hole and a hill.**
+
+**Wrong turns**
+- 1 at ω = 0.
+- High-pass.
+- Pole at 0 forgotten: harmless: distance always 1 ✓: gives only phase.
+
+**In between ω = π/2:** z = j: distance to −1: √2 ✓: 2 cos 45°.
+
+**The mirrored filter (z − 1)/z:** zero at 1: high-pass.
+
+**Design by hand:** want to kill 50 Hz at f_s = 200 Hz: ω = π/2: zeros at ±j: z² + 1 → y = x[n] + x[n − 2] ✓. Want to lift it: poles at ±0.9j: height about 1/(0.1 · 1.9) = 5.3 ✓ resonator.
+
+**Rule:** near a zero: small, near a pole: large ✓: with it all "which picture belongs to H(z)" questions are solved without calculation.
+
+**Continuous:** the same walk along the jω axis.
+
+**Poles close to the circle:** sharp but slow.
 :::remember **|H| = distance to zeros/distance to poles.** On a zero: 0.
 ```
 
@@ -21001,6 +21810,35 @@ $\pi/2$ (90°)
 :::step A point at radius 0.368 and angle ±90°
 $z = \pm j0.368$
 :::answer $\ans{z = 0.607 \text{ and } z = \pm j0.368}$, all inside the unit circle, as they must be for left-half-plane poles ✓.
+:::more **A map that rolls the left half of the world into a disc.**
+
+**Wrong turns**
+- z = 1 + sT = 0.5: Euler: only an approximation ✓.
+- Angle 2π · 0.25 in degrees as 0.5.
+- e^(+0.5).
+
+**Landmarks**
+
+| s | z |
+|---|---|
+| 0 | 1 |
+| −∞ | 0 |
+| jω axis | unit circle |
+| ±jπ/T | −1 |
+
+✓.
+
+**ω and ω + 2π/T** give the same z: aliasing again ✓.
+
+**Damping lines** become spirals; settling time (σ) circles.
+
+**Smaller T:** all poles crowd near 1: numbers must be very exact: a problem of cheap processors ✓.
+
+**ω_s = 25.1 rad/s; pole frequency 6.28:** a quarter ✓ → 90°.
+
+**Zeros** do not follow this rule: hold element adds its own.
+
+**Bilinear:** z = (1 + sT/2)/(1 − sT/2): for −2: 0.75/1.25 = 0.6 ✓ near 0.607.
 :::remember **Radius e^(σT), angle ΩT.**
 ```
 

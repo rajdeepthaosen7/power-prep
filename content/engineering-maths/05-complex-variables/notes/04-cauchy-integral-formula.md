@@ -29,6 +29,26 @@ Find $\displaystyle\oint_{|z| = 2} \frac{e^z}{z - 1}\,dz$.
 :::find $2\pi i\,f(1)$
 :::idea The value at the fenced-in point is all that counts.
 :::answer $\ans{2\pi i e}$
+:::more **The rim knows the centre:** from values on the circle one learns the value inside.
+
+**Wrong turns**
+- 2πi: f forgotten.
+- 2πi e².
+- e.
+
+**Value:** 17.08i ✓.
+
+**If |z| = ½:** 0 ✓ always first: inside?
+
+**e^z/z:** 2πi; e^(z)/(z + 1): 2πi/e ✓.
+
+**e^(2z)/(2z − 1):** first pull out: ½e^(2z)/(z − ½): πi e ✓: factor of z must be 1: common slip.
+
+**Why is it so?** Near a, f(z) is nearly f(a): comes out: the rest is 2πi ✓.
+
+**Consequence:** the mean over a circle = value in the centre: potentials ✓: (1/2π)∫f(a + re^(iθ))dθ = f(a): numeric solution of Laplace: mean of the neighbours.
+
+**15 seconds** each.
 :::remember **∮f/(z − a)dz = 2πi f(a).**
 ```
 
@@ -39,6 +59,28 @@ Find $\displaystyle\oint_{|z| = 3} \frac{z^2 + 1}{z - 2}\,dz$.
 :::idea The same: put a into the top.
 :::step $f(2) = 4 + 1 = 5$.
 :::answer $\ans{10\pi i}$
+:::more **A coat hook:** all hangs on the value at 2.
+
+**Wrong turns**
+- 2πi · 2.
+- z² + 1 = 0: ±i taken as poles: they are zeros ✓.
+- |z| = 1: 0.
+
+**Second way:** divide: z + 2 + 5/(z − 2) ✓: first part gives 0, rest 5 · 2πi.
+
+**Value** 31.4i.
+
+**|z − 2| = 0.01:** the same ✓: size does not matter.
+
+**With (z² + 1)/(z − 2)²:** 2πi · f′(2) = 8πi ✓.
+
+**With 1/(2πi) in front:** 5: many GATE questions ask so ✓: read the factor.
+
+**(z² − 4)/(z − 2):** f(2) = 0: 0: removable.
+
+**Ellipse, triangle:** only "is 2 inside" ✓.
+
+**Rational functions:** the remainder theorem of school is the same: remainder f(2) = 5.
 :::remember **f(2) = 5 → 10πi.**
 ```
 
@@ -48,6 +90,26 @@ Find $\displaystyle\oint_{|z| = 1} \frac{\cos z}{z - \pi}\,dz$.
 :::find by Cauchy's theorem
 :::idea First look: is the point inside at all?
 :::answer $\ans{0}$
+:::more **The fence is too small:** the dog sits outside.
+
+**Wrong turns**
+- 2πi cos π = −2πi ✓: this stands among the options.
+- cos z = 0 at π/2 thought to be a pole.
+- 180° against 1.
+
+**For |z| = 4:** −2πi.
+
+**Numbers to compare:** π = 3.14, π/2 = 1.57, e = 2.72 ✓: circles |z| = 1, 2, 3 are chosen to fool.
+
+**cos z/(z − π/2) with |z| = 2:** f = cos(π/2) = 0: 0 also inside ✓.
+
+**cos z/z:** 2πi.
+
+**tan z round |z| = 2:** poles ±1.57 inside: each −1: −4πi ✓ harder cousin.
+
+**Order of work:** 1 poles, 2 distance from the centre of the circle, 3 only then calculate ✓: saves half of all mistakes in this chapter.
+
+**Centre not at 0:** |π − centre|.
 :::remember **Outside → 0.**
 ```
 
@@ -59,6 +121,28 @@ Find $\displaystyle\oint_C \frac{dz}{z^2 + 1}$ where $C$ is $|z - i| = 1$, count
 :::step $f(i) = \dfrac{1}{2i}$.
 $2\pi i \times \dfrac{1}{2i}$
 :::answer $\ans{\pi}$
+:::more **Two trees, a rope around one.**
+
+**Wrong turns**
+- 0: both residues added ✓: valid only for both inside.
+- 2πi · 1/(2i) = π: real: no error ✓.
+- 1/(−2i).
+
+**Round −i:** −π; round both: 0 ✓.
+
+**The real sister:** ∫₋∞^∞ dx/(x² + 1) = π ✓: exactly this residue: upper half plane: check with tan⁻¹.
+
+**1/(z² + 4) round |z − 2i| = 1:** π/2.
+
+**|z − i| = 1 touches 0:** harmless.
+
+**Distances:** |−i − i| = 2 > 1 ✓: always centre to pole.
+
+**With p/q′:** 1/(2z) at i = 1/(2i) ✓ even shorter.
+
+**e^z/(z² + 1):** πe^i = 1.70 + 2.64i.
+
+**GATE's options:** π, 2πi, 0, −π: each belongs to a slip.
 :::remember **Factor first; distance from the centre.**
 ```
 
@@ -70,6 +154,25 @@ Find $\displaystyle\oint_{|z| = 2} \frac{z}{z^2 - 1}\,dz$.
 :::step $\dfrac{z}{(z - 1)(z + 1)} = \dfrac{1/2}{z - 1} + \dfrac{1/2}{z + 1}$.
 Each piece gives $2\pi i \times \tfrac12 = \pi i$.
 :::answer $\ans{2\pi i}$
+:::more **Two guests share the bill equally.**
+
+**Wrong turns**
+- 0: "opposite poles cancel": for 1/(z² − 1) yes, with z on top no ✓.
+- πi: only one.
+
+**p/q′:** z/(2z) = ½ at both ✓: no fractions needed.
+
+**Large circle view:** z/z² = 1/z for large z: 2πi ✓: all poles inside → look only from far away: the coefficient of 1/z: quickest.
+
+**So:** (3z + 5)/(z² − 1): 6πi ✓; (5)/(z² − 1): 0.
+
+**Round only +1 (|z − 1| = 1):** πi.
+
+**cosh link:** z/(z² − 1) ↔ inverse Laplace cosh t = ½(e^t + e^(−t)) ✓ the two halves.
+
+**Three poles:** same.
+
+**Numerator degree ≥ denominator:** divide first, the polynomial part gives 0 ✓.
 :::remember **2πi × sum.**
 ```
 
@@ -81,6 +184,33 @@ Find $\displaystyle\oint_{|z| = 2} \frac{e^{2z}}{(z - 1)^3}\,dz$.
 :::step $f''(z) = 4e^{2z}$, so $f''(1) = 4e^2$.
 $\dfrac{2\pi i}{2} \times 4e^2$
 :::answer $\ans{4\pi i e^2}$
+:::more **A knot tied three times:** one must pull twice (two derivatives) to open it.
+
+**Wrong turns**
+- f″/3!.
+- Third derivative.
+- 2e², e²: chain rule 2² = 4 ✓.
+
+**By series:** z = 1 + w: e² e^(2w)/w³: w² term: e² · 4/2 = 2e²: · 2πi = 4πi e² ✓ second way, no formula.
+
+**Value** 92.9i.
+
+**Table**
+
+| bottom | answer |
+|---|---|
+| (z − a) | 2πi f |
+| (z − a)² | 2πi f′ |
+| (z − a)³ | πi f″ |
+| (z − a)⁴ | (πi/3) f‴ |
+
+✓ worth a card.
+
+**sin z/z⁴:** (πi/3)(−cos 0) = −πi/3 ✓.
+
+**Polynomials of low degree on top:** z/(z − 1)³: f″ = 0: 0.
+
+**What it says:** an analytic function has all derivatives ✓: no such luxury in real calculus.
 :::remember **2πi f⁽ⁿ⁾(a)/n!, power n + 1.**
 ```
 

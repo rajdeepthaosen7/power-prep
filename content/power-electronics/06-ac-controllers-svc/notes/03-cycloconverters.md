@@ -29,6 +29,24 @@ ac in, ac out, no dc link in between
 not an ac voltage controller (same frequency), not a rectifier or inverter (each has dc on one side)
 :::answer
 **Cycloconverters.**
+:::more **A direct flight without a stop at the DC airport.**
+
+**Wrong turns**
+- "Inverter": needs DC.
+- "Dual converter": AC to DC of both signs: it is its building block ✓.
+- "Matrix converter": also direct, but with transistors: read "thyristor".
+
+**Limits:** output up to about one third of the input frequency: 16 Hz from 50 ✓: above it the wave is too coarse. Step-up only with forced commutation.
+
+**Input pf:** always lagging and poor ✓: since α swings around 90°.
+
+**Where?** Ball mills in cement works, ship drives, railway 16⅔ Hz ✓.
+
+**Compared with rectifier + inverter:** one stage, natural commutation, but many thyristors and low frequency.
+
+**Power flow:** both ways ✓: four quadrants.
+
+**Name in old books:** "frequency changer", "direct AC-AC".
 :::remember **Cycloconverter.**
 ```
 
@@ -68,6 +86,26 @@ $4 + 4 = 8$ supply half cycles $= 4$ supply cycles
 $4 \times 20$ ms $= 80$ ms
 :::answer
 $f_o = 1/0.08 = $ **12.5 Hz** ($= 50/4$).
+:::more **Four steps to the right, four to the left:** the dance takes eight beats.
+
+**Wrong turns**
+- 50/8 = 6.25: 8 half cycles are 4 whole ✓.
+- 200 Hz.
+- 100/4 = 25.
+
+**General:** n humps per half: f/n ✓ (humps come 100 times a second in a full-wave circuit: 100/(2n)).
+
+**Fine:** 3: 16.7 Hz: old railway frequency ✓; 2: 25; 5: 10.
+
+**With equal firing angles** the output is a rough block; with changing angles nearly a sine ✓: next example.
+
+**Three-phase input:** more humps: finer: up to f/3 with good shape.
+
+**V/f:** at 12.5 Hz a motor wants a quarter of the voltage: α larger ✓.
+
+**Dead time** between P and N group: else a short through both.
+
+**Midpoint type:** 4 thyristors; bridge type: 8.
 :::remember **f_o = f/(humps per output half).**
 ```
 
@@ -106,6 +144,25 @@ $\cos\alpha = 0.5 \times 1 = 0.5$, so $\alpha = 60°$
 $\cos\alpha = 0$, so $\alpha = 90°$
 :::answer
 **60° at the peak, 90° at the zero.** Between them $\alpha$ moves smoothly, following $\cos\alpha = 0.5\sin\omega_ot$.
+:::more **A lift driver who follows a drawn curve:** at each moment he picks the angle that gives the wanted height.
+
+**Wrong turns**
+- 30°: sine taken.
+- 0° at the peak: only for r = 1.
+- 180° at zero.
+
+**At 30° of the output (half height):** cos α = 0.25: 75.5° ✓.
+**Negative half:** α from 90 to 120° for the P group; N group: 180° − α ✓: sum 180: as in the dual converter.
+
+**Why is α = 90° zero?** Average V_d0 cos α ✓.
+
+**Input side pays:** at zero output full reactive current: pf about r · 0.84: here 0.42 ✓: low output voltage, low pf.
+
+**rms fundamental:** 150/√2 = 106 V.
+
+**Formula with m pulses:** V_o,rms = V_ph (m/π) sin(π/m) · r ✓: peak = V_d0 r.
+
+**Cosine wave crossing** method: the classical way to make these angles.
 :::remember **cos α = r sin ω_ot. Zero output: 90°.**
 ```
 
@@ -132,6 +189,32 @@ P group + N group: $6 + 6 = 12$
 $3 \times 12 = 36$
 :::answer
 **36 thyristors** (18 with three-pulse groups).
+:::more **Six in a team, two teams per street, three streets.**
+
+**Wrong turns**
+- 18: only one group each.
+- 12.
+- 6 · 3 · 3.
+
+**List to know**
+
+| circuit | thyristors |
+|---|---|
+| 1-phase to 1-phase, bridge | 8 |
+| 1-phase to 1-phase, midpoint | 4 |
+| 3-phase to 1-phase, 3-pulse | 6 |
+| 3-phase to 3-phase, 3-pulse | 18 |
+| 3-phase to 3-phase, 6-pulse | 36 |
+
+✓.
+
+**Why the 36-type?** Smoother; output frequency higher; but needs insulated load phases or separate transformer windings ✓ (six-wire motor).
+
+**How many conduct at once?** 2 per phase: 6.
+
+**Circulating current type:** both groups always on, with a reactor between: smoother zero crossing; blocking type: only one group at a time ✓.
+
+**Matrix converter:** 9 two-way switches.
 :::remember **6 × 2 × 3 = 36; three-pulse: 18.**
 ```
 
@@ -158,6 +241,26 @@ thyristors with natural commutation are the largest, cheapest switches; no dc li
 the P and N groups give both directions of current and power
 :::answer
 **Cycloconverter-fed ac drives.** (A dual converter-fed dc drive is also reversible, but a dc motor of many megawatts needs a commutator, which limits its size and speed.)
+:::more **A slow ox for the heavy plough:** the racehorse would only slip.
+
+**Wrong turns**
+- VSI: good all-rounder, but at megawatts and 5 Hz in the old days no switches ✓.
+- CSI: torque pulses at low speed.
+- dc drive: commutator limits power and speed.
+
+**Example:** cement mill: 15 rpm, 6 MW, 5 Hz, without gear: "ring motor" ✓.
+
+**Reversible** because each group can carry both signs and power can flow back.
+
+**High-speed, large power** (compressor, 6000 rpm): load-commutated CSI with synchronous motor ✓: the pair question.
+
+**Traction today:** VSI with IGBT.
+
+**Slow for a cycloconverter means:** below 16 Hz ✓.
+
+**Weak point:** pf and harmonics: filters.
+
+**Exam habit:** underline the three adjectives; each kills options.
 :::remember **Mills, ship drives.**
 ```
 
@@ -177,6 +280,22 @@ with an ac source on the bridge side, the same bridge passes power from ac to dc
 needs an **ac input** and gives ac at a new frequency with no dc link; a chopper works from a dc input
 :::answer
 **A cycloconverter.**
+:::more **A tool that needs its raw material:** a mill without grain.
+
+**Wrong turns**
+- Inverter: it **is** one ✓.
+- Rectifier: with the DC side as output, power back: active rectifier ✓.
+- One-quadrant: use of a part.
+
+**The same H-bridge under five names:** chopper, dc drive, inverter, active rectifier, UPS ✓: name follows from the control and the direction.
+
+**Four quadrants:** V ±, I ± ✓: motor forward, brake forward, motor backward, brake backward.
+
+**A cycloconverter needs switches that block both ways:** IGBT with diode blocks only one direction ✓: second reason.
+
+**One thought ahead:** two H-bridges back to back with a capacitor between: AC → DC → AC: frequency changer, but not direct.
+
+**Word "cannot":** look for the one exception.
 :::remember **Look at the input first.**
 ```
 

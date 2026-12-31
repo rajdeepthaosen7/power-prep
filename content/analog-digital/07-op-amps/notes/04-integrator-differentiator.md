@@ -44,6 +44,26 @@ $1/0.001 = 1000$ V/s
 :::step Times 1 ms.
 $1$ V
 :::answer $\ans{V_{pp} = 1\ \text{V, a triangle}}$
+:::more **A tap that is turned from filling to draining each millisecond:** the level draws a zig-zag.
+
+**Wrong turns**
+- 2 V: ±1 as 2 V.
+- Peak 1 V: it is ±0.5 ✓.
+- T instead of T/2.
+
+**Finish:** 1000 V/s · 1 ms = 1 V ✓.
+
+**Sign:** input + → output falls ✓: triangle upside down.
+
+**Twice the frequency:** half: 0.5 V ✓: integrator as a low-pass: 1/f.
+
+**Input with a mean of 0.1 V:** drifts by −100 V/s: rail: R_F needed ✓.
+
+**Fundamental only:** 4/π · 1/(ωRC) = 0.405 V peak; triangle's fundamental 8/π² · 0.5 = 0.405 ✓ same.
+
+**Function generator:** Schmitt trigger + integrator: square and triangle ✓: frequency by R.
+
+**Charge view:** 0.1 mA · 1 ms = 0.1 µC on 0.1 µF: 1 V ✓.
 :::remember **ΔV = V·t/RC.**
 ```
 
@@ -57,6 +77,24 @@ $C_{eff} = 1001\ \mu\text{F}$
 :::step Time constant.
 $R\,C_{eff}$
 :::answer $\ans{\tau = 1001\ \text{ms}}$
+:::more **A lazy giant:** the capacitor looks a thousand times larger from the input side.
+
+**Wrong turns**
+- 1 ms: plain RC.
+- 1000 ms: nearly: C(1 + A) ✓: options 1000 and 1001 may both stand there.
+- "Integrator has no time constant": ideal: infinite.
+
+**Final value:** −1000 · 1 mV = −1 V ✓.
+
+**For t ≪ 1 s:** slope −1 V/s = −1 mV/1 ms ✓: like an ideal integrator: good for the first 5 to 10% of τ.
+
+**In the Bode plot:** flat gain 1000 to 0.16 Hz, then −20 dB/dec: crosses 1 at 159 Hz ✓.
+
+**Miller effect:** in transistors the enemy, here the friend ✓: also the inner compensation of every op-amp: 30 pF acts like 1 nF and more.
+
+**With R_F parallel:** τ = R_F C.
+
+**Transfer:** −1000/(1 + 1.001s).
 :::remember **A gain that is not infinite gives an RC circuit with a giant capacitor (Miller).**
 ```
 
@@ -83,6 +121,28 @@ $R = 10$ kΩ, $C = 0.1$ µF. The input rises by 2 V in each ms. Find the output.
 :::step Multiply.
 $-10^{-3}\times2000$
 :::answer $\ans{v_o = -2\ \text{V}}$
+:::more **A speedometer:** shows how fast, not how far.
+
+**Wrong turns**
+- −2t.
+- +2.
+- 2 V/ms read as 2 V/s.
+
+**Finish:** −RC · slope = −2 V ✓.
+
+**Triangle in → square out** ✓: the reverse of the integrator: pair for MCQ.
+
+**Falling back with 4 V/ms:** +4 V.
+
+**Sine in:** −ωRC cos: gain grows with f: noise ✓: 1 mV at 1 MHz: gain 6283: 6 V!: so a real one has R₁ in series with C: gain limited: high-pass ✓.
+
+**Square wave in:** needles at the edges, up to the rail.
+
+**Stability:** the C turns the phase inside the loop: rings ✓: second reason for R₁.
+
+**In PID** the D part is exactly this with the small R₁.
+
+**Unit:** s · V/s = V ✓.
 :::remember **As long as it rises, the output stands still.**
 ```
 
@@ -94,6 +154,24 @@ $C_f$ lies in the feedback, $C_c$ from the output to ground. A current source dr
 :::step Currents are proportional to the capacitances.
 $I = C\,\dfrac{dv_o}{dt}$
 :::answer $\ans{I_{out}/I_{in} = C_c/C_f}$
+:::more **Two buckets under the same rain:** the larger one collects more.
+
+**Wrong turns**
+- C_f/C_c.
+- 1: series thinking ✓: same current: no: the op-amp gives the rest.
+- 1 + C_c/C_f: the op-amp's whole current ✓.
+
+**Why same voltage?** One end of C_f is virtual ground: 0 V; the other v_o; C_c: v_o and 0 ✓.
+
+**It is a current amplifier** ✓: with resistors: R_f/R_c.
+
+**Numbers:** 1 nF and 100 nF: 100 times.
+
+**Direction:** current drawn out of − : flows from the output through C_f: v_o rises: C_c is charged positive ✓: sign +.
+
+**dc current:** ramp to the rail: only for ac or short times.
+
+**Switched capacitor filters** in chips are made by such ratios: exact to 0.1% ✓: although each capacitor alone is off by 20%.
 :::remember **Same voltage, larger capacitor, more current.**
 ```
 

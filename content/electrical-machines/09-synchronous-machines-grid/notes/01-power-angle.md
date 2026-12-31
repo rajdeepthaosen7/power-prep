@@ -85,6 +85,20 @@ $1.970 \times 1 \times 0.488 \div 1.2 = 0.80$ pu
 :::step Check $Q = (EV\cos\delta - V^2)/X_s$, with $\cos29.2° = 0.873$
 $(1.970 \times 0.873 - 1) \div 1.2 = 0.720 \div 1.2 = 0.60$ pu
 :::answer $\ans{E = 1.97\ \text{pu},\ \delta = 29.2°}$. Both checks agree with the load: $P = VI\cos\phi = 0.8$ and $Q = VI\sin\phi = 0.6$.
+:::more **Two boats tied by a rubber band:** the pull depends on how far one is ahead (δ), not on who is the bigger boat.
+
+**Wrong turns**
+- 1 + 1.2 = 2.2: sizes added.
+- + j0.6 for lagging.
+- δ = 36.9°: that is φ ✓: different angles.
+
+**Finish:** 1.72 + j0.96: E = 1.97, δ = 29.2° ✓; P = 1.97 · 0.487/1.2 = 0.8; Q = (1.72 − 1)/1.2 = 0.6 ✓.
+
+**Look at E's two parts:** height 0.96 = P · X; surplus 0.72 = Q · X ✓: so without any formula: P = 0.96/1.2, Q = 0.72/1.2.
+
+**Stability reserve:** P_max = 1.64: twice the load.
+
+**If the turbine gives more steam:** height grows, tip moves on a circle of radius 1.97: Q falls ✓; if the field is raised: height stays, tip moves to the right: Q grows. Two knobs, two directions: the whole chapter in one picture.
 :::remember **P = EV sin δ/X.** Two ways, one answer.
 ```
 
@@ -118,6 +132,26 @@ $6.6$ MW
 :::step At 30°: $\fx{P = P_{max}\sin\delta}$
 $6.6 \times 0.5 = 3.3$ MW
 :::answer $\ans{P_{max} = 6.6\ \text{MW}}$ at $\delta = 90°$, and 3.3 MW at 30°. Trap: line values multiplied by 3 again would give 19.8 MW, which is wrong.
+:::more **The strongest pull the rubber band can stand.**
+
+**Wrong turns**
+- 3 · 6.6: line values already hold the 3 ✓: (E/√3)(V/√3)/X · 3.
+- 8 · 6.6/8 in kW.
+- At 30° half of the angle: 90/3: a third of the power: sine! ✓
+
+**Compare the rating:** if I = 300 A: 3.4 MVA: P_max about twice.
+
+**Reactive power at 30°:** (8 · 6.6 · 0.866 − 43.56)/8 = 0.27 MVAr ✓: just above zero: pf ≈ 1.
+
+**At 90°:** Q = −V²/X = −5.4 MVAr: takes much: current high: nobody runs there ✓.
+
+**To raise P_max:** more field (E), smaller X (parallel lines), higher V ✓.
+
+**A line in between of 4 Ω:** 8 · 6.6/12 = 4.4 MW.
+
+**After losing step:** poles slip: current pulses, breaker must open.
+
+**Practical limit:** δ about 30 to 35°: factor 2 in hand.
 :::remember **kV·kV/Ω = MW. Never × 3 again.**
 ```
 
@@ -135,6 +169,26 @@ $30°$
 :::step $\fx{Q = (EV\cos\delta - V^2)/X_s}$, with $\cos30° = 0.866$
 $(1.5 \times 0.866 - 1) \div 1.5 = 0.299 \div 1.5 = 0.20$ pu
 :::answer $\ans{\delta = 30°}$; the machine can take twice its present load before it pulls out. $Q = +0.2$ pu: it also sends some reactive power out, because $E\cos\delta = 1.3 > V$.
+:::more **How high under the ceiling do you stand?**
+
+**Wrong turns**
+- sin δ = 0.5/1.5.
+- δ = 150°: the second solution: behind the peak: unstable ✓.
+- Q with sin.
+
+**Margin** 0.5 pu = 100% of the load.
+
+**Stiffness:** P_max cos δ = 0.866 pu per radian ✓: = 0.015 per degree: "synchronising power": at 90° zero: no force that brings it back.
+
+**Current:** √(0.5² + 0.2²) = 0.54, pf 0.93 lagging ✓.
+
+**With E = 1.0:** sin δ = 0.75: 48.6°, Q = −0.23: less field, larger angle, less margin ✓: under-excited running is risky.
+
+**A sudden load up to?** Equal-area: more than 0.5 but less than 1.0 ✓ next chapter.
+
+**In mechanical degrees** for 4 poles: 15° ✓: visible with a stroboscope on the shaft.
+
+**Units:** with pu no √3, no 3 ✓: turn to pu early.
 :::remember **sin δ = P/P_max. 30° = half load.**
 ```
 
@@ -206,6 +260,24 @@ $70.1°$
 :::step $P_{max} = 1.5\sin70.1° + 0.333\sin140.2°$
 $1.5 \times 0.940 + 0.333 \times 0.640 = 1.410 + 0.213 = 1.62$ pu
 :::answer $\ans{\delta \approx 70°,\ P_{max} \approx 1.62\ \text{pu}}$. Sense check: the peak is between 45° and 90°, and it is higher than the field term's 1.5 pu alone.
+:::more **A rotor with ears is held twice:** by its magnet and by its shape.
+
+**Wrong turns**
+- 90°: smooth rotor.
+- 45°: only reluctance.
+- 1.5 + 0.333 = 1.83: the two peaks don't come at the same angle ✓.
+
+**Finish:** 4 · 0.333 c² + 1.5 c − 0.667 = 0: c = 0.341: δ = 70.1°; P = 1.41 + 0.213 = 1.62 ✓.
+
+**Without field (E = 0):** 0.333 pu at 45° ✓: runs on its shape: reluctance motor; keeps small loads if the field is lost.
+
+**Stiffness at 0:** 1.5 + 0.667 = 2.17 against 1.5: salient machines sit firmer ✓.
+
+**For low E** the peak moves further to 45°.
+
+**Formula for the peak:** cos δ = [−a + √(a² + 32b²)]/(8b) with a = 1.5, b = 0.333: (−1.5 + 2.41)/2.67 = 0.341 ✓.
+
+**MCQ:** "maximum power angle of a salient machine": less than 90° ✓.
 :::remember **P = EV/X_d sin δ + V²/2(1/X_q − 1/X_d) sin 2δ.**
 ```
 
@@ -273,6 +345,22 @@ $\sqrt{1 + 1.44 - 1.44} = \sqrt{1.0} = 1.0$
 :::step $I$
 $1.0 \div 0.8 = 1.25$ pu
 :::answer $\ans{\delta: 11.5° \to 53.1°;\ I: 0.37 \to 1.25\ \text{pu}}$. Notice in the figure: at light load the current **leads** ($E\cos\delta = 1.18 > V$), at heavy load it **lags** ($E\cos\delta = 0.72 < V$). At fixed field, adding load pulls the power factor towards lagging.
+:::more **The heavier the cart, the more the rope stretches,** and the more the tug becomes sideways.
+
+**Wrong turns**
+- Current proportional to load: 4 times: it is 3.4 times ✓.
+- Speed falls: never: only the angle ✓.
+- 2.352 rounded too early: small differences: 0.088.
+
+**By parts:** light: active 0.3; reactive (1 − 1.176)/0.8 = −0.22: leading; heavy: 1.2 and +0.35: lagging ✓: no cosine rule needed; pf 0.81 leading, 0.96 lagging.
+
+**In between** a load with pf 1: E cos δ = 1: cos δ = 0.833: δ = 33.6°: P = 0.83 ✓.
+
+**Pull-out** at 1.5: 25% above the heavy load: too little: raise the field.
+
+**Compared with an induction motor:** speed falls a bit, pf gets better with load; here the pf moves from leading to lagging ✓ MCQ.
+
+**A sudden step** makes the rotor swing around the new angle: damper bars calm it.
 :::remember **I = |V − E|/X.** Under light load this motor even leads.
 ```
 
@@ -290,6 +378,26 @@ $693.5 \div 5 = 138.7$ A
 :::step $\fx{P = 3V_{ph}I\cos\phi}$ with $\cos\phi = 1$
 $3 \times 1905.3 \times 138.7 = 792\,800$ W
 :::answer $\ans{\approx 793\ \text{kW}}$. Check: $E = V/\cos20° = 2027.6$ V, and $3EV\sin\delta/X_s = 3 \times 2027.6 \times 1905.3 \times 0.342 \div 5 = 792.7$ kW ✓.
+:::more **A right triangle:** V lies flat, the drop stands upright, E closes it.
+
+**Wrong turns**
+- V sin δ: 651.7: then the right angle would lie at E: that is minimum E ✓.
+- 3.3 kV as phase.
+- One phase: 0.264 MW.
+
+**Finish:** I = 693.5/5 = 138.7 A; P = 3 · 1905.3 · 138.7 = 0.793 MW ✓.
+
+**E** = V/cos 20° = 2027.6 V: larger than V, though pf = 1 ✓: "normal excitation" means E cos δ = V, not E = V: a fine MCQ.
+
+**Direct formula:** P = V_L² tan δ/X = 10.89 · 0.364/5 = 0.793 ✓.
+
+**Check with EV sin δ/X:** 3 · 2027.6 · 1905.3 · 0.342/5 = 0.793 ✓.
+
+**At 45° and unity pf:** 2.18 MW.
+
+**For a generator** at unity pf the same triangle, mirrored.
+
+**R_a given?** Then the drop is tilted: complex numbers.
 :::remember **IX = V tan δ.**
 ```
 
@@ -307,6 +415,26 @@ $2 \times 3810.5 \times 0.03926 = 299.2$ V
 :::step $\fx{I = |V - E|/X_s}$
 $299.2 \div 4 = 74.8$ A
 :::answer $\ans{\approx 74.8\ \text{A}}$. The trap is forgetting to turn mechanical degrees into electrical: using 1.5° gives about one third of this.
+:::more **A small step on the shaft is a large one for the poles:** three pole pairs, three times.
+
+**Wrong turns**
+- 1.5°: 24.9 A.
+- 6 · 1.5 = 9°: poles instead of pairs ✓.
+- 6600 V: line.
+
+**Finish:** gap 2 · 3810.5 · sin 2.25° = 299.2 V; ÷ 4 = 74.8 A ✓.
+
+**Small-angle way:** V · δ(rad) = 3810.5 · 0.0785 = 299.3 ✓ quicker.
+
+**pf:** practically 1: with E = V, E cos δ is a hair below V: lagging by 2.25° ✓.
+
+**Power:** √3 · 6600 · 74.8 = 855 kW.
+
+**How is this angle seen?** Stroboscope lamp on the mains: marks on the shaft stand still and shift with the load ✓: a classic lab demonstration.
+
+**For 2 poles:** 1.5° stays 1.5°.
+
+**Hydro with 40 poles:** 1° mechanical = 20° electrical: shafts must be stiff.
 :::remember **δ_e = P/2 · δ_m. Gap = 2V sin(δ/2).**
 ```
 

@@ -41,6 +41,28 @@ $V_a = 102 + 20 \times 2.5 = 152$ V
 $152 \div 250 = 0.608$
 :::answer
 **$D = 0.608$.** The 1 kHz frequency does not enter the average: it only decides the ripple. Using 220 V as the supply would give 0.69 (not an option); forgetting $I_aR_a$ gives $102/250 = 0.408$.
+:::more **A tap opened 61% of the time.**
+
+**Wrong turns**
+- 0.6 · 220/250 = 0.528: E and V mixed ✓.
+- 0.69, 0.408.
+- 2.5 Ω drop only once: 50 V: large here: 23%.
+
+**Finish:** E = 102; V = 152; D = 0.608 ✓.
+
+**Current at standstill with D = 0.608:** 61 A.
+
+**At half torque and 600 rpm:** 127/250 = 0.508.
+
+**Highest speed at rated torque:** D = 1: E = 200: 1176 rpm ✓.
+
+**Smallest D for turning at all:** 50/250 = 0.2.
+
+**Ripple:** needs L: D(1 − D)V/(fL): with 20 mH: 3 A ✓.
+
+**Source current mean:** 0.608 · 20 = 12.2 A: 3.04 kW: motor gets 2.04, R_a burns 1 kW ✓: a poor motor: 67%.
+
+**Compared with thyristor bridge:** quicker, better pf, no 100 Hz hum.
 :::remember **D = (E + IR)/V_s.** Source voltage, not motor voltage.
 ```
 
@@ -62,6 +84,22 @@ $V_a = 130 + 10 \times 1 = 140$ V
 $0.7$
 :::answer
 **$D = 0.7$.** Sense check: at full torque $D$ would be $150/200 = 0.75$; less torque needs a little less voltage, because only the $I_aR_a$ drop falls.
+:::more **Same speed, so the back emf does not move:** only the drop shrinks.
+
+**Wrong turns**
+- 0.375: half of 0.75 ✓: the trap: torque is not voltage.
+- L used.
+- E = 150.
+
+**Finish:** E = 130; V = 140; D = 0.7 ✓.
+
+**No torque:** 0.65; full: 0.75 ✓: the whole range of torque lies in 10% of D: so a small mistake in D means a big current: current loop needed ✓.
+
+**Is the current continuous?** Ripple: 0.7 · 0.3 · 200/(5000 · 0.0001) = 84 A: far more than 10 A! ✓ In truth it would be discontinuous: L is too small; the question says "ideal": take averages.
+
+**Lesson:** check, but follow the question's assumptions.
+
+**With 50% speed and half torque:** E = 65: D = 0.375 ✓: here the trap number is right.
 :::remember **Only the IR part changes.**
 ```
 
@@ -111,6 +149,24 @@ the armature shows only its emf, $E_b$
 $\dfrac{V_st_r + E_bt_0}{t_r + t_f + t_0}$
 :::answer
 **$\dfrac{V_st_r + E_bt_0}{t_r + t_f + t_0}$.** The common slip is to put $E_b$ in the free-wheeling interval: while the diode conducts, it shorts the motor terminals.
+:::more **Three scenes of a play:** source on stage, floor (0 V), motor alone.
+
+**Wrong turns**
+- E_b during t_f: diode conducts: short: 0 ✓.
+- 0 during t₀: nobody holds it down: E_b appears ✓.
+- V_s t_r/T: only for continuous current.
+
+**Picture:** blocks V_s, 0, E_b.
+
+**Mean value rises** with t₀: speed up at light load ✓: same effect as with thyristors.
+
+**Balance of the coil:** (V_s − E_b)t_r = E_b t_f ✓ (R = 0): put in: the mean becomes just E_b ✓: consistent: average over L is zero: a beautiful check.
+
+**So with R = 0** the answer equals E_b in all cases.
+
+**Oscilloscope tip:** in t₀ small ringing.
+
+**If t₀ = 0:** D V_s.
 :::remember **V = (V_st_r + E_bt_0)/T.**
 ```
 
@@ -153,6 +209,26 @@ $1 - D = 115.7/220 = 0.526$, so $D = 0.474$
 $2314$ W
 :::answer
 **$D \approx 0.47$; about 2.3 kW goes back to the battery.** (The armature burns $20^2 \times 0.5 = 200$ W.)
+:::more **Pumping water uphill from a low lake into a high tank.**
+
+**Wrong turns**
+- 125.7/220 = 0.57: step-down formula ✓.
+- + drop: 135.7: the motor is the source: 125.7 − 10 = 115.7 ✓.
+- D for the diode part.
+
+**Finish:** 1 − D = 115.7/220 = 0.526: D = 0.474; battery gets 220 · 20 · 0.526 = 2313 W ✓ = 115.7 · 20.
+
+**Braking torque** 40 N m.
+
+**Slower:** 300 rpm: V = 52.8: D = 0.76 ✓; at D = 1 (short): last braking current E/R.
+
+**Lowest speed for 20 A:** E = 10: 48 rpm.
+
+**Efficiency** of recovery: 92%.
+
+**With which parts?** The lower switch of the leg chops, the upper diode returns ✓: two-quadrant chopper: the same leg drives and brakes.
+
+**Battery full?** Then the braking resistor: next example.
 :::remember **E − IR = (1 − D)V_s.**
 ```
 
@@ -176,6 +252,24 @@ $1 - 0.6 = 0.4$
 $4$ Ω
 :::answer
 **4 Ω.** At $D = 0$ the full 10 Ω is in circuit; at $D = 1$ the armature is shorted.
+:::more **A detour that is closed 60% of the time:** most of the cars take the short road.
+
+**Wrong turns**
+- 6 Ω ✓: D belongs to the bypass.
+- 10/0.6.
+- rms and mean: with smooth current equal in heat: I²R(1 − D) ✓.
+
+**Finish:** 4 Ω.
+
+**Use:** as the motor slows, D rises from 0 to 1: R sinks: current and braking torque stay constant ✓.
+
+**Example:** E = 200 → 40 V at 20 A: R_eff = 10 → 2 ✓: D = 0 → 0.8.
+
+**Same trick in the rotor** of a slip-ring motor behind a rectifier: static rotor resistance control: R_eff per phase = 0.5R(1 − D) ✓ a formula asked too.
+
+**Heat** 4 · I²: with 20 A 1600 W.
+
+**If the switch is in series** instead: it is another formula ✓: read the drawing.
 :::remember **R_eff = (1 − D)R.**
 ```
 

@@ -23,6 +23,26 @@ Find $\displaystyle\int_C \bar z\,dz$ along the straight line from $0$ to $1 + i
 :::step $(1 - i)(1 + i) = 2$.
 $\displaystyle\int_0^1 2t\,dt$
 :::answer $\ans{1}$. Because $\bar z$ is not analytic, the answer would change on another path.
+:::more **A walk in wind that changes with the place:** the effort depends on the way.
+
+**Wrong turns**
+- F = z̄²/2.
+- dz = dt.
+- 0.
+
+**Other way, first right then up:** ∫₀¹x dx + ∫₀¹(1 − iy)i dy = ½ + i + ½ = 1 + i ✓: different from 1: proof.
+
+**Difference:** i = 2i · area of the triangle (½) ✓: Green.
+
+**Physics:** ∫z̄ dz = work + i · flux of the field (x, y).
+
+**When does one have to walk?** If z̄, x, y, |z| stand in it ✓.
+
+**Method:** 1 write z(t); 2 dz = z′dt; 3 put in; 4 ordinary integral ✓.
+
+**For circles:** z = re^(iθ), dz = iz dθ.
+
+**|z| along the same line:** √2t(1 + i): (1 + i)/√2 ✓.
 :::remember **z = z(t), dz = z′dt.**
 ```
 
@@ -34,6 +54,24 @@ Find $\displaystyle\int_C (x + iy^2)\,dz$ along the straight line from $0$ to $1
 :::step Put $y = x$.
 $\displaystyle\int_0^1 (x + ix^2)(1 + i)\,dx = (1 + i)\left(\tfrac12 + \tfrac{i}{3}\right)$
 :::answer $\ans{\tfrac12 + \tfrac i3 + \tfrac i2 - \tfrac13 = \tfrac16 + \tfrac{5i}{6}}$
+:::more **A path along the diagonal: x and y walk hand in hand.**
+
+**Wrong turns**
+- y² = x: y = x ✓.
+- dz = dx.
+- i² sign: i/3 · i = −⅓ ✓.
+
+**Finish:** 1/6 + 5i/6 ✓.
+
+**First right then up:** ½ + ∫(1 + iy²)i dy = ½ + i − ⅓ = 1/6 + i ✓: differs.
+
+**Along the parabola y = x²:** dz = (1 + 2ix)dx: ∫(x + ix⁴)(1 + 2ix) = ½ + 2i/3 + i/5 − ⅓ = 1/6 + 13i/15 ✓ third value.
+
+**Real part the same in all three:** by chance of ∫x dx and −∫y²dy: both depend only on the ends ✓ nice eye.
+
+**So before calculating:** is the integrand analytic? If yes: only ends.
+
+**Exam says the path clearly:** "along y = x²" is a signal for a non-analytic one ✓.
 :::remember **Put in both z and dz.**
 ```
 
@@ -44,6 +82,26 @@ Find $\displaystyle\int_0^{1 + i} z^2\,dz$.
 :::idea Analytic: only the ends count, as with a hill.
 :::step $(1 + i)^2 = 2i$, so $(1 + i)^3 = 2i(1 + i) = -2 + 2i$.
 :::answer $\ans{\dfrac{-2 + 2i}{3}}$, the same on every path from $0$ to $1 + i$.
+:::more **A mountain hike:** gain in height depends only on start and end.
+
+**Wrong turns**
+- (1 + i)³ = 1 + i³.
+- 2z.
+- Walking the path: right but long.
+
+**Polar:** (√2)³∠135° = 2.83∠135° = −2 + 2i ✓.
+
+**Size:** 0.943.
+
+**To the point i:** i³/3 = −i/3 ✓.
+
+**Closed way:** 0.
+
+**With 1/z:** F = ln z: allowed as long as one does not go round 0 ✓: from 1 to i: iπ/2 (short way), −3πi/2 the other way round ✓: the difference is 2πi: that is the seed of residues.
+
+**e^z from 0 to πi:** −1 − 1 = −2 ✓ well liked.
+
+**cos z from 0 to π/2 · i:** sin = i sinh 1.571 = 2.30i.
 :::remember **F(end) − F(start).**
 ```
 
@@ -86,6 +144,24 @@ Find $\displaystyle\oint_{|z| = 2} (e^z + z^3)\,dz$.
 :::find by Cauchy's theorem
 :::idea No bad point anywhere: round trip gives nothing.
 :::answer $\ans{0}$
+:::more **A round trip in a land without holes:** you come home as you left.
+
+**Wrong turns**
+- 2πi times something.
+- e² − e⁻²: end points of a diameter.
+- "It depends on the radius": no ✓.
+
+**Why?** e^z + z⁴/4 is a stem function: end = start ✓.
+
+**Holds for every closed path:** square, ellipse, figure of eight.
+
+**Is the reverse true?** If all closed integrals vanish: analytic (Morera) ✓. But one zero alone proves nothing: ∮dz/z² = 0 though there is a pole ✓: MCQ trap.
+
+**Look for the poles first, always:** if none inside: write 0 and go on: 5 seconds ✓.
+
+**Disguised:** ∮ (z² − 1)/(z − 1) dz: cancels: 0; ∮ sin z/z: removable: 0 ✓.
+
+**Physics:** field without charge or current inside: Ampere's law with nothing enclosed ✓.
 :::remember **∮ = 0.**
 ```
 
@@ -96,6 +172,26 @@ Find $\displaystyle\oint_C \frac{dz}{z - 2}$ counter-clockwise round (a) $|z| = 
 :::idea Is the bad point fenced in or not?
 :::step (a) $2 > 1$: outside. (b) $2 < 3$: inside.
 :::answer $\ans{(a)\ 0 \qquad (b)\ 2\pi i}$
+:::more **A lamp post and a rope:** laid around it, the rope catches; laid beside, it slips off.
+
+**Wrong turns**
+- (a) 2πi "since there is a pole".
+- 1/(2 − 2).
+- Radius in the answer: 6πi ✓: does not matter.
+
+**Why 2πi?** z − 2 = re^(iθ): dz/(z − 2) = i dθ: once round: 2πi ✓: the radius cancels: the most important line of the chapter.
+
+**All other powers:** (z − 2)ⁿ, n ≠ −1: 0 ✓: also (z − 2)^(−2).
+
+**Twice round:** 4πi.
+
+**On the path itself (|z| = 2):** principal value πi ✓ seldom.
+
+**Ellipse with half axes 3 and 1:** 2 inside: 2πi: check: 4/9 < 1 ✓.
+
+**Square with corners ±1 ± i:** outside.
+
+**Ampere:** ∮H dl = I ✓: same law, other clothes.
 :::remember **∮dz/(z − a) = 2πi inside, 0 outside.**
 ```
 
@@ -105,6 +201,25 @@ Find $\displaystyle\oint_{|z| = 1} \bar z\,dz$ counter-clockwise.
 :::find $\oint \dfrac{dz}{z}$
 :::idea On the unit circle z̄ is 1/z.
 :::answer $\ans{2\pi i}$. This is not 0, because $\bar z$ is not analytic. The trick $\bar z = 1/z$ works only on the unit circle.
+:::more **A costume that fits only at one place:** on the circle of radius 1, z̄ looks like 1/z.
+
+**Wrong turns**
+- 0 by Cauchy ✓: not analytic.
+- π.
+
+**For radius R:** z̄ = R²/z: 2πiR² ✓ = 2i · area: for every closed curve.
+
+**For a square of side 2 around 0:** 2i · 4 = 8i ✓.
+
+**Directly:** e^(−iθ) · ie^(iθ)dθ = i dθ ✓.
+
+**Others on |z| = 1:** ∮|z| dz = ∮dz = 0; ∮Re z dz = ∮½(z + 1/z) dz = πi ✓; ∮z̄² dz = ∮z⁻² = 0.
+
+**|dz|** instead of dz: length 2π ✓: read.
+
+**Real integrals from it:** cos θ = ½(z + 1/z), dθ = dz/(iz) ✓: how ∫dθ/(2 + cos θ) = 2π/√3 is found.
+
+**Two marks for one thought.**
 :::remember **2πi.** Only there!
 ```
 
@@ -115,6 +230,25 @@ Find $\displaystyle\oint_C \frac{dz}{z}$ with $C$ the circle $|z| = 1$ taken **c
 :::idea The other way round only changes the sign.
 :::step Counter-clockwise these are $2\pi i$ and $0$.
 :::answer $\ans{-2\pi i \text{ and } 0}$. Minus zero is still zero.
+:::more **A clock hand instead of the mathematician's turning.**
+
+**Wrong turns**
+- 2πi: direction overlooked ✓: read "clockwise".
+- 5 · 2πi.
+
+**Which way is positive?** The inside lies at your left hand ✓.
+
+**Ring region between two circles:** outer counter-clockwise, inner clockwise: sum 0 if no pole between ✓: one can shrink paths onto the poles.
+
+**In Nyquist** the path runs clockwise: N = Z − P with its sign ✓: same chapter in control.
+
+**Figure of eight** round two poles: +2πi R₁ − 2πi R₂ ✓ GATE liked it.
+
+**Inverse Laplace:** closing to the left: counter-clockwise: +; to the right: − ✓.
+
+**Notation:** arrows in the picture count more than words.
+
+**Double turn clockwise:** −4πi.
 :::remember **Clockwise → minus.**
 ```
 

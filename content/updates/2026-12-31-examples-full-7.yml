@@ -1,0 +1,7 @@
+title: "Solved examples explained in full: GATE mock 6's chapters"
+lines:
+  - "The solved examples of the chapters in GATE mock 6 are now explained in full: three-phase circuits, sampling and DTFT, z-transform, compensators and PID, state space, synchronous machines on the grid, AC controllers, drives, op-amps, transducers, protection, circuit breakers, HVDC and complex variables."
+links:
+  - page: /practise
+    label: Practise
+prs: [232]

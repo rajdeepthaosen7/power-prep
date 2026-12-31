@@ -78,6 +78,22 @@ $0.88 - 0.3 = 0.58$
 $0.638 - 0.24 = 0.398$
 :::answer
 $\ans{\text{stable}}$: roots 0.5 and 0.6, both inside $|r| < 1$, and the values 1, 1, 0.8, 0.58, 0.398 are indeed shrinking ✓.
+:::more **Money that shrinks each year** to a share of the year before.
+
+**Wrong turns**
+- Roots must be negative: that is continuous time ✓: the main mix-up.
+- −0.5, −0.6.
+- "1, 1: does not shrink: unstable": the start is not the end.
+
+**Formula:** A + B = 1 and 0.6A + 0.5B = 1 give A = 5, B = −4: y[k] = 5(0.6)^k − 4(0.5)^k ✓: 1, 1, 0.8.
+
+**Jury:** 0.3 < 1; 1 − 1.1 + 0.3 = 0.2 > 0; 2.4 > 0 ✓.
+
+**What patterns do roots give?** positive: smooth; negative: flips; complex: swings.
+
+**r = 1:** stays; **r = 1.1:** grows 10% per step.
+
+**Computer programs** for Euler's method are such sequences: stability of the method = |1 + hλ| < 1 ✓ link.
 :::remember **Discrete: stable inside the unit circle.**
 ```
 
@@ -134,6 +150,26 @@ $H(z) = \dfrac{z}{z - a}$: one pole at $z = a$
 $|a| \ge 1$
 :::answer
 $\ans{|a| \ge 1}$. Always cancel common factors first; here the double pole and the single pole give the same condition, but in general they need not.
+:::more **Two locks on the door, one key already turned.**
+
+**Wrong turns**
+- |a| < 1.
+- a > 1: negative a forgotten ✓.
+- |a| > 1 only: at |a| = 1 not BIBO stable: also "unstable" in this sense ✓.
+
+**Check by impulse:** h[k] = aᵏ ✓: 1, 2a − a = a, 2a² − a² = a² ✓.
+
+**What is hidden?** The second pole at a: same place, so no difference for the verdict; if they were different, the hidden one would matter inside ✓.
+
+**Why is one written so complicated?** To see if one cancels.
+
+**Final word for causal systems:** all poles strictly inside.
+
+**If a = 0.5:** sum of h = 2: stable.
+
+**a = 1:** the running sum: u = step → ramp ✓: bounded in, unbounded out.
+
+**Same trick** in continuous time: (s + 1)/(s + 1)².
 :::remember **Pole at a: unstable if |a| ≥ 1.**
 ```
 
@@ -186,6 +222,34 @@ $0.5$
 $1.65$, outside the circle
 :::answer
 (a) $\ans{z = 0.368}$, stable; (b) $\ans{z = 1.65}$, unstable. The verdicts agree with the $s$-plane, as they must.
+:::more **A globe rolled up:** west (stable) comes inside the circle.
+
+**Wrong turns**
+- 1 + sT = 0: Euler: differs strongly here ✓.
+- z = −1 for sT = −1.
+- Sign: e^(−0.5).
+
+**Table (T = 0.1)**
+
+| s | z |
+|---|---|
+| −1 | 0.905 |
+| −10 | 0.368 |
+| −50 | 0.0067 |
+| 0 | 1 |
+| +5 | 1.65 |
+
+✓.
+
+**Sampling choice:** pole −10: τ = 0.1 s = T: rather coarse: better T = τ/10 → z = 0.905 ✓: good digital poles lie between 0.8 and 0.95.
+
+**Per sample** (b) grows 65%.
+
+**Backward:** z = 0.5, T = 0.1: s = ln 0.5/0.1 = −6.93 ✓.
+
+**z on the negative axis:** no real s gives it: only s = σ ± jπ/T.
+
+**Zero-order hold:** G = 10/(s + 10): 0.632/(z − 0.368) ✓ same pole.
 :::remember **z = e^(sT).**
 ```
 
@@ -203,6 +267,26 @@ $1.571$ rad $= 90^\circ$
 $z = \pm j0.5$
 :::answer
 $\ans{z = \pm j0.5}$: inside the circle (stable), and the response turns by a quarter turn per sample (a decaying oscillation that repeats every 4 samples).
+:::more **A spiral staircase:** each step a quarter turn and half the height.
+
+**Wrong turns**
+- Angle 7.854 rad.
+- e^(−3.466) = 0.031.
+- 1.571 as degrees.
+
+**Values:** 1, 0, −0.25, 0, 0.0625 ✓ (cos type).
+
+**Where do the numbers come from?** ln 2/0.2 = 3.466; (π/2)/0.2 = 7.854 ✓: made backward from z = ±j0.5.
+
+**Damping:** ω_n = 8.58; ζ = 0.40 ✓: in continuous time a clear swing; with only 4 samples per turn hardly to be recognised.
+
+**Another s with the same z:** −3.466 ± j(31.4 − 7.854) = ±j23.56 ✓: aliasing: so from z one never knows s for sure.
+
+**Difference equation:** y[k + 2] + 0.25y[k] = 0 ✓.
+
+**For 10 samples per turn:** T = 0.08: z = 0.758∠36°.
+
+**Lines of equal ζ** are spirals in the z-plane.
 :::remember **|z| = e^(σT), ∠z = ωT.**
 ```
 
@@ -247,6 +331,24 @@ $(z - 0.2)(z^2 - 0.25)$
 $z = 0.2,\ +0.5,\ -0.5$
 :::answer
 $\ans{\text{stable}}$: all three roots have size below 1.
+:::more **Look for the hidden pair before you call the heavy machine.**
+
+**Wrong turns**
+- Roots tested for the left half plane ✓: +0.5 is fine here.
+- Only the constant 0.05 looked at.
+- Sign: −0.25(z − 0.2) ✓.
+
+**Jury's first tests:** F(1) = 0.6 > 0; −F(−1) = −(−1 − 0.2 + 0.25 + 0.05) = 0.9 > 0; |0.05| < 1 ✓; for third order one more row: |a₀² − 1| > |a₀a₂ − a₁|: 0.9975 > 0.24 ✓.
+
+**Signs for odd order:** F(−1) must be negative ✓: trap.
+
+**Slowest part:** ±0.5: together 0.5ᵏ.
+
+**Product of the roots** = −0.05 ✓.
+
+**Numbers for grouping:** ratio of first two (0.2) = ratio of last two (0.05/0.25 = 0.2) ✓: this tells at once whether it works.
+
+**In the s-plane** the same trick: s³ + 2s² + 9s + 18 = (s + 2)(s² + 9).
 :::remember **All |z| < 1.**
 ```
 
@@ -289,6 +391,26 @@ $0.5 > 0$ ✓
 $2.5 > 0$ ✓
 :::answer
 $\ans{\text{stable}}$. Check: the roots are $0.5 \pm j0.5$, of size $\sqrt{0.25 + 0.25} = 0.707 < 1$ ✓.
+:::more **Three quick questions at the gate:** all three must be answered with yes.
+
+**Wrong turns**
+- Continuous rule: a₁ = −1 negative: "unstable" ✓.
+- det with signs.
+- Only |a₀| tested.
+
+**Meaning of the three:** |a₀| < 1: product of the roots (for a complex pair: size²); F(1) > 0: none beyond +1; F(−1) > 0: none beyond −1 ✓.
+
+**Size** √0.5 = 0.707; **angle** 45°: 8 samples per turn ✓.
+
+**For complex roots** the first test alone decides ✓.
+
+**Values from [1; 0]:** 1, 0, −0.5, −0.5, −0.25, 0 ✓ shrinking.
+
+**Trace 1, determinant 0.5** ✓: F(z) = z² − (trace)z + det.
+
+**Triangle:** corners (−2, 1), (2, 1), (0, −1) in the (a₁, a₀) plane ✓: point (−1, 0.5) inside.
+
+**Settling:** 0.707ᵏ = 0.02: 11 steps.
 :::remember **|a₀| < 1, F(1) > 0, F(−1) > 0.**
 ```
 
@@ -304,6 +426,26 @@ $|1| = 1$, not less than 1 ✗
 $-0.5 < 0$ ✗
 :::answer
 $\ans{\text{unstable}}$. $F(1) < 0$ says a root has passed $+1$. Indeed $F(z) = (z - 2)(z - 0.5)$: one root at 2.
+:::more **A chain is as weak as its weakest link.**
+
+**Wrong turns**
+- 0.5 is inside, so stable.
+- Discriminant.
+- |a₀| = 1 accepted.
+
+**a₀ = 1 with real roots:** roots p and 1/p: one always outside ✓; with complex roots: both on the circle: marginal.
+
+**Example of the second:** z² − z + 1: roots at ±60°: swings for ever.
+
+**What does the sequence do?** 2ᵏ: 1000 times after 10 steps.
+
+**Save it by feedback?** Yes, if controllable.
+
+**Quick for sum/product:** 2.5 and 1: 2 and 0.5 ✓.
+
+**Order of testing:** F(1) first: just the sum of the coefficients ✓: 3 seconds; then F(−1); then a₀.
+
+**Reciprocal polynomial** (1, −2.5, 1 reads the same backward): always p and 1/p ✓: appears in digital filter design.
 :::remember **F(1) < 0: a root beyond +1.**
 ```
 
@@ -321,6 +463,24 @@ $K > -1.5$
 $K < 1.5$
 :::answer
 $\ans{-1.5 < K < 1.5}$. In the triangle picture: $a_0 = 0.5$ is a horizontal line, and it crosses the two sloping sides at $a_1 = \pm1.5$ ✓.
+:::more **A corridor between two walls.**
+
+**Wrong turns**
+- K < 1.5 only.
+- |K| < 2: limit for a₀ = 1 ✓.
+- Edges included.
+
+**What happens at the walls?** K = 1.5: roots −1 and −0.5: flips for ever; K = −1.5: +1 and 0.5: stays ✓.
+
+**When complex?** K² < 2: |K| < 1.41: then size always 0.707 ✓: only beyond do they become real and one runs to the wall.
+
+**General:** |a₁| < 1 + a₀ and |a₀| < 1 ✓: the whole Jury for second order in one line.
+
+**a₀ unknown, a₁ = −1:** 0 < a₀ < 1.
+
+**Fastest settling:** smallest largest root: at the double root |K| = 1.41 or anywhere in between: 0.707 ✓ all equal.
+
+**Continuous relative:** s² + Ks + 0.5: K > 0, no upper wall: digital loops always have one ✓.
 :::remember **−(1 + a₀) < K < 1 + a₀.**
 ```
 
@@ -367,6 +527,24 @@ $w$
 $0.5$
 :::answer
 $\ans{2.5w^2 + w + 0.5}$: all coefficients positive, so both roots in the left half of $w$, so both inside the unit circle: **stable**. It agrees with the Jury example ✓.
+:::more **Unroll the circle into a straight fence,** then use the old dog Routh.
+
+**Wrong turns**
+- (1 − w)(1 + w) = 1 − w² ✓ sign.
+- z = (w − 1)/(w + 1): other half plane.
+- Multiplying by (1 − w)² forgotten for the constant.
+
+**Meaning of the three coefficients:** w²: F(−1) = 2.5; constant: F(1) = 0.5; w: 2(1 − a₀) = 1 ✓: exactly the three Jury tests: the same thing in other clothes!
+
+**So for second order** never calculate this by hand: write F(1), 2(1 − a₀), F(−1).
+
+**For third and higher** it pays: Routh's table is familiar.
+
+**Roots in w:** −0.2 ± j0.4 ✓: back: z = 0.5 ± j0.5.
+
+**With T:** s ≈ 2w/T: Tustin: digital filters ✓; frequency bends: ω_a = (2/T)tan(ωT/2): "pre-warping".
+
+**The mapping** is one-to-one: no aliasing.
 :::remember **z = (1 + w)/(1 − w).**
 ```
 
@@ -398,6 +576,26 @@ $F(-1) = 2.736 - 0.104K > 0$, so $K < 26.3$
 $0 < K < 2.39$
 :::answer
 $\ans{0 < K < 2.39}$. At $K = 2.39$, $a_0 = 1$: a complex pair sits on the circle and the loop oscillates steadily.
+:::more **A child who sees only photos of his swing:** pushes too late and must push gently.
+
+**Wrong turns**
+- 26.3.
+- "Second order: always stable": true in continuous time ✓: G = K/(s(s + 1)): never unstable there!
+- K < 1.
+
+**Why the difference?** Sampling (T = 1 s) and holding are a delay of about T/2 ✓: eats phase.
+
+**At K = 2.39:** z = 0.244 ± j0.97: angle 75.9°: about 4.7 samples per turn ✓.
+
+**K = 1:** z² − z + 0.632: size 0.795, angle 51°: overshoot about 40%.
+
+**With T = 0.1:** limit about 20 ✓: rule: ten times quicker, ten times more gain.
+
+**Steady ramp error:** 1/K, not depending on T.
+
+**Origin of the numbers:** e^(−1) = 0.368, 1 − 2e^(−1) = 0.264 ✓.
+
+**First test decides** because the roots are complex.
 :::remember **Sampling makes even a second-order loop unstable at large K.**
 ```
 

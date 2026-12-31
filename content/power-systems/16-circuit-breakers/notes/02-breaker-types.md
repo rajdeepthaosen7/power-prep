@@ -84,6 +84,29 @@ A fuse rated $\given{10\ \text{A}}$ melts only when the current reaches $\given{
 :::step $14/10$
 $1.4$
 :::answer $\ans{1.4}$. It carries its rated current safely and blows on a 40 % overload.
+:::more **A guard who lets small pushes pass,** but gives way for good at a strong one.
+
+**Wrong turns**
+- 10/14 = 0.71: always above 1 ✓.
+- 40%.
+
+**Typical:** rewirable (tinned copper) up to 2; HRC 1.1 to 1.5 ✓: so an HRC protects cables better: a cable for 10 A behind a rewirable fuse may carry 20 A for hours: rule: cable at least 1.4 times fuse.
+
+**Law of the wire:** I = k d^(3/2) ✓: double thickness: 2.83 times: one-mark question (Preece).
+
+**Words for HRC**
+
+| | |
+|---|---|
+| prospective current | peak without the fuse |
+| cut-off current | peak really reached |
+| pre-arcing + arcing time | total clearing time |
+
+✓.
+
+**Fuse against breaker:** quickest (below 5 ms), cheapest, but one use only, and one phase alone may blow: motor single-phasing ✓.
+
+**Quartz sand** in the HRC body puts the arc out.
 :::remember **Fusing factor = melting/rated, always above 1.**
 ```
 

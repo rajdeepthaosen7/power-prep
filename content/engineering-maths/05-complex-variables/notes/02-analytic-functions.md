@@ -41,6 +41,24 @@ Check the CR equations for $f(z) = z^2$.
 :::step Partial derivatives.
 $u_x = 2x = v_y$, $\quad u_y = -2y = -v_x$
 :::answer $\ans{\text{CR holds everywhere, so } z^2 \text{ is analytic (entire)}}$, and $f'(z) = u_x + iv_x = 2x + 2iy = 2z$.
+:::more **A map without distortion:** small squares stay squares, only turned and enlarged.
+
+**Wrong turns**
+- (x + iy)² = x² + y².
+- u_y = v_x: the minus is missing ✓.
+- v = 2ixy: v is without i.
+
+**Why these two conditions?** Going a step in x and a step in y must give the same slope ✓: f′ = u_x + iv_x = v_y − iu_y.
+
+**At which place are angles not kept?** f′ = 0: z = 0: angles double ✓ ("conformal except at critical points").
+
+**Polar CR:** u_r = v_θ/r, v_r = −u_θ/r ✓: for zⁿ and ln z easier.
+
+**Entire functions:** polynomials, e^z, sin z, cos z ✓; not: 1/z, tan z, ln z.
+
+**u = const and v = const** cross at right angles ✓: field lines and equipotentials.
+
+**Quick test for formulas:** if only z occurs (no z̄, |z|, Re), it is analytic.
 :::remember **u_x = v_y, u_y = −v_x.**
 ```
 
@@ -52,6 +70,23 @@ Is $f(z) = \bar z$ analytic?
 :::step First CR equation.
 $u_x = 1$ but $v_y = -1$
 :::answer $\ans{\text{not analytic anywhere}}$, even though $\bar z$ is continuous everywhere.
+:::more **A mirror turns left into right:** no turning and stretching can do this.
+
+**Wrong turns**
+- "Smooth, so analytic": real smoothness is not enough ✓.
+- Second condition holds (0 = 0): both are needed.
+
+**From two directions:** Δz̄/Δz: along x: +1; along y: −1 ✓: no slope.
+
+**The one-line rule:** ∂f/∂z̄ = 0 ✓: f written with z and z̄: any z̄ kills.
+
+**Test by it:** x = (z + z̄)/2: not; |z|² = z z̄: only at z = 0 differentiable, analytic nowhere ✓: subtle MCQ: "differentiable at a point" is not "analytic".
+
+**e^(z̄), z̄², Re z, Im z, |z|, arg z:** nowhere ✓.
+
+**conj(f(z̄))** is analytic again: two mirrors ✓.
+
+**Consequence:** ∮z̄ dz ≠ 0: = 2i · area ✓: planimeter: next lesson.
 :::remember **z̄: 1 ≠ −1, nowhere analytic.**
 ```
 
@@ -63,6 +98,25 @@ Is $f(z) = z + \bar z$ analytic? Is it continuous?
 :::step $u_x = 2$, $v_y = 0$.
 They are never equal.
 :::answer $\ans{\text{continuous everywhere, analytic nowhere}}$
+:::more **A lift that only moves along one line** cannot turn: but analytic means turning is allowed everywhere.
+
+**Wrong turns**
+- "2x is linear, so fine" ✓: x alone is no function of z.
+- Second CR fine: 0 = 0.
+
+**General theorem:** real-valued + analytic → constant ✓; also |f| constant → constant; Re f constant → constant.
+
+**z − z̄** = 2iy: the same: nowhere.
+
+**z + 1/z:** analytic but at 0 ✓: do not mix up: on the unit circle it equals 2 cos θ.
+
+**Continuity is cheap:** u and v continuous.
+
+**In MCQs:** "analytic nowhere, continuous everywhere" fits: z̄, Re z, |z|, |z|² ✓.
+
+**Direction test:** Δf/Δz along y: 0; along x: 2.
+
+**By z̄ rule:** ∂f/∂z̄ = 1 ≠ 0 ✓ 3 seconds.
 :::remember **v = 0 → u must be constant.**
 ```
 
@@ -81,6 +135,23 @@ Which of these is analytic in the region $|z| \le 1$: $\;\dfrac{1}{z}$, $\;\dfra
 :::step The singular points are $0$, $0.5i$ and $3$, with moduli $0$, $0.5$ and $3$.
 Only $3$ lies outside $|z| \le 1$.
 :::answer $\ans{\dfrac{z}{z - 3}}$
+:::more **Is there a hole in the plate on which you want to stand?**
+
+**Wrong turns**
+- 1/z "analytic except at a point, that's enough" ✓: no: the whole region counts.
+- z/(z − 3) bad because of 3: outside.
+
+**What would fit for |z| ≤ 4?** None.
+
+**A few more to sort for |z| ≤ 1:** tan z: first pole π/2 = 1.57: outside ✓ good; 1/(z² + 4): ±2i: good; 1/sin z: 0: bad; e^(1/z): bad; ln(z + 2): cut from −2: good ✓.
+
+**What does it give?** ∮ over |z| = 1 is 0 ✓; Taylor series about 0 with radius = distance to the nearest bad point: 3 ✓: MCQ.
+
+**On the edge?** Pole at |z| = 1: not analytic in the closed disc.
+
+**ROC of signals** is the same thought ✓.
+
+**Only denominators, logs and roots** make trouble.
 :::remember **Are they outside the region?**
 ```
 
@@ -92,6 +163,26 @@ Show that $u = x^2 - y^2 + 2x$ is harmonic, and find $v$ and $f(z)$.
 :::step $v_y = 2x + 2$, so $v = 2xy + 2y + g(x)$. Then $v_x = 2y + g'(x)$ must equal $-u_y = 2y$, so $g$ is a constant.
 $v = 2xy + 2y$
 :::answer $\ans{f(z) = z^2 + 2z}$ (plus an imaginary constant)
+:::more **Find the partner for the dance:** u is given, v must match every step.
+
+**Wrong turns**
+- v_x = +u_y.
+- g(x) forgotten or left with y.
+- v = 2xy.
+
+**The quick way (Milne-Thomson):** f′(z) = u_x − iu_y with x = z, y = 0: 2z + 2: f = z² + 2z ✓: two lines: always use it.
+
+**Check:** z² + 2z: imaginary part 2xy + 2y ✓.
+
+**Not every u has a partner:** first u_xx + u_yy = 0: e.g. x² + y² fails ✓.
+
+**Physics:** u potential, v flow lines ✓: field between plates, water flow.
+
+**The constant:** given by a point: f(0) = 3i: + 3i.
+
+**v given, u wanted:** f′ = v_y + iv_x ✓.
+
+**Practice:** u = e^x cos y → e^z; u = ln r → ln z; u = x³ − 3xy² → z³ ✓.
 :::remember **Integrate v_y = u_x, then fix g(x) with v_x.**
 ```
 
@@ -102,6 +193,22 @@ Find $a$ and $b$ so that $f(z) = (x^2 + a y^2) + i\,b\,xy$ is analytic.
 :::idea Put it into both conditions and compare.
 :::step $u_x = 2x$, $v_y = bx$, so $b = 2$. $u_y = 2ay$, $-v_x = -by = -2y$, so $a = -1$.
 :::answer $\ans{a = -1, \; b = 2}$, and then $f(z) = z^2$.
+:::more **Two screws to turn till the machine runs smoothly.**
+
+**Wrong turns**
+- a = 1.
+- b = −2.
+- b without i: here ibxy: v = bxy ✓.
+
+**Shortcut:** put y = 0: f(x) = x²: so f(z) must be z² ✓: then compare: x² − y² + 2ixy: no derivatives at all: works whenever f is analytic.
+
+**By harmonic test:** u: 2 + 2a = 0: a = −1 ✓.
+
+**A longer one:** (x² + axy + by²) + i(cx² + dxy + y²): y = 0: (1 + ic)z²; compare: a = −2c, b = −1, d = 2, and y²: −c = 1: c = −1, a = 2 ✓: result (1 − i)z²: typical GATE shape.
+
+**Unknown numbers = CR equations** compared power by power.
+
+**Then questions like f′(1 + i):** 2(1 + i) ✓.
 :::remember **x² − y² + 2ixy = z².**
 ```
 

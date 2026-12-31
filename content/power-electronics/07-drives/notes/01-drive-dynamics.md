@@ -50,6 +50,24 @@ $\omega = 2\pi \times 1500 / 60 = 157.1$ rad/s
 $15000 / 157.1 = 95.5$ N m
 :::answer
 **About 95.5 N m.** Sense check: halve the speed at the same torque and the power halves to 7.5 kW.
+:::more **Pedalling uphill or on the flat:** the same power can be a hard slow push or an easy quick one.
+
+**Wrong turns**
+- 15,000/1500 = 10: rpm used as rad/s.
+- 2π forgotten: 600.
+- Input power in place of output ✓.
+
+**Shortcut:** T = 9.55 P/N: 9.55 · 15,000/1500 = 95.5 ✓: or 9550 · kW/rpm.
+
+**Numbers to keep:** 1000 rpm = 104.7 rad/s; 1500 = 157; 3000 = 314 ✓.
+
+**On a pulley of 0.2 m radius:** 478 N: like 49 kg hanging.
+
+**Through a 5 : 1 gear:** 300 rpm, 477 N m (ideal) ✓: power stays, torque grows.
+
+**Why are slow motors big?** Size follows torque, not power ✓: 15 kW at 750 rpm needs twice the iron: MCQ.
+
+**Current follows torque** as well: heat is a matter of torque: a motor held still at full torque gets as hot as at full speed, without its fan.
 :::remember **T = P/ω, ω = 2πN/60.**
 ```
 
@@ -86,6 +104,24 @@ $T - T_L = 15 - 7 = 8$ N m
 $8 \div 2 = 4$
 :::answer
 **$J = 4$ kg m².** Using 15 N m alone would give 7.5 kg m²: the load torque does not help to accelerate, it fights it.
+:::more **A bus with passengers holding the brake a little:** only what is left pushes.
+
+**Wrong turns**
+- 15/2 = 7.5.
+- 22/2: added.
+- rpm/s and rad/s².
+
+**Time to 1000 rpm at this rate:** 104.7/2 = 52 s ✓: slow: a starting torque of twice the load is not generous.
+
+**After the start** the torques change with speed: then acceleration changes: integral ✓.
+
+**With 23 N m motor torque:** 16/4 = 4 rad/s²: 53% more torque, double acceleration ✓: surplus counts.
+
+**When the motor is switched off:** −7/4 = −1.75 rad/s²: run-out test: measures J if the load torque is known ✓.
+
+**GD² in old books** (kg m²): J = GD²/4 ✓.
+
+**Like F = ma:** each quantity has its twin: J ↔ m, T ↔ F, ω ↔ v.
 :::remember **J = (T − T_L)/(dω/dt).**
 ```
 
@@ -107,6 +143,24 @@ $209.4 \div 0.5 = 418.9$ rad/s²
 $0.0477$
 :::answer
 **$J \approx 0.048$ kg m².** The trap: taking only 1500 rpm as the change gives 0.064 kg m². The speed passes through zero and keeps going, and all of it counts.
+:::more **A ship that must first stop before it can go back:** the way from −1500 to +500 is 2000 long.
+
+**Wrong turns**
+- 1500 or 1000 as the change.
+- 40 N m: the rated value: unneeded ✓.
+- rpm uncorrected: 0.005.
+
+**Finish:** Δω = 209.4; 20 · 0.5/209.4 = 0.0477 ✓.
+
+**Time to the zero crossing:** 0.375 s; until +1500: 0.75 s.
+
+**Energy:** first the motor brakes: ½ · 0.0477 · 157² = 588 J come back (or burn in a resistor) ✓, then it must give new energy.
+
+**Load torque present?** It helps to brake and hinders afterwards ✓: two different slopes: likely harder version.
+
+**Quadrants:** II (or IV) while slowing, then I ✓.
+
+**Constant torque = straight speed line:** the converter holds the current at its limit: this is the use of the inner current loop.
 :::remember **Reversing: add both speeds.**
 ```
 
@@ -130,6 +184,28 @@ $1000 \times 2\pi/60 = 104.7$ rad/s
 $2 \times 104.7 \div 60 = 3.49$ s
 :::answer
 **About 3.5 s.** Sense check: with a bigger torque limit (say 160 N m) the accelerating torque doubles to 120 N m and the time halves.
+:::more **A tank filled by 100 and drained by 40.**
+
+**Wrong turns**
+- 2 · 104.7/100 = 2.1.
+- 1000 in the formula: 33 s.
+- 140.
+
+**Speed at each moment:** 30 rad/s²: after 1 s 286 rpm ✓.
+
+**Energy:** kinetic 10.97 kJ; load 40 · mean 52.4 · 3.49 = 7.3 kJ ✓; motor gives 18.3 kJ = 100 · 182.8 rad ✓.
+
+**Then the torque drops** to 40: speed stays.
+
+**With 60 N m limit:** 10.5 s: three times ✓: overload ability of the converter (150% for 60 s) is bought for this.
+
+**Fan load** (0 to 40 rising): quicker: mean surplus larger.
+
+**Braking with −100:** 140 together: 1.5 s ✓: loads help to stop.
+
+**Turns during the start:** 182.8/2π = 29.
+
+**Current limit** in place of torque: the same at full field.
 :::remember **t = JΔω/(T − T_L).**
 ```
 
@@ -149,6 +225,24 @@ jump at once to maximum torque Q, accelerate at maximum torque along Q-R, then a
 O-P-S uses a smaller torque; O-E-S needs speed with zero torque (impossible: it cannot accelerate at all); O-F-S follows the load line, where $T = T_L$ and the acceleration is zero
 :::answer
 **O-Q-R-S.** The time is $J\int d\omega/(T - T_L)$: a large gap everywhere means a short time.
+:::more **The shortest way through town is where you may always drive at the limit.**
+
+**Wrong turns**
+- O-P-S: straight line looks shorter on paper ✓: but this is no map of places.
+- O-E-S: speed without torque: impossible.
+- O-F-S: exact balance: never moves.
+
+**Time as area:** plot 1/(T − T_L) over ω: the area is the time ✓: small gaps cost most.
+
+**Near S** the gap gets small (R just above S): the last part takes long ✓: real start-up curves end in a slow creep.
+
+**What limits Q-R?** The current of the converter; the rectangle's right edge is the voltage.
+
+**Beyond base speed:** the ceiling falls like 1/ω.
+
+**Optimal control:** "bang-bang": full on, then full brake: the same thought for positioning: lifts, disc drives ✓.
+
+**Comfort** says otherwise: lifts limit the jerk: S-curve.
 :::remember **Largest T all the way = quickest.**
 ```
 
@@ -186,6 +280,24 @@ $2 \times 523.6 = 1047.2$ J
 $685.4 + 1047.2 = 1732.6$ J
 :::answer
 **About 1733 J.** The number of poles is not needed: the speeds are given in rpm already. Forgetting the load work gives only 685 J.
+:::more **Two bills:** one for getting faster, one for carrying the load all the way.
+
+**Wrong turns**
+- 685: only kinetic.
+- 1048: only load.
+- ½J(ω₂ − ω₁)²: difference squared: wrong ✓: 137 J.
+
+**Finish:** ½ · 0.1 · (157.1² − 104.7²) = 685.4; 2 · 130.9 · 4 = 1047.2; sum 1732.6 → 1733 ✓.
+
+**Mean speed** is right for a straight ramp and constant torque ✓.
+
+**Motor torque:** 0.1 · 13.09 + 2 = 3.31 N m; power from 347 to 520 W: mean 433 · 4 = 1733 ✓ second way.
+
+**What comes back when braking?** 685 minus what the load eats.
+
+**In kWh:** 0.00048: nothing; but a lift or metro with thousands of starts: regeneration saves 30% ✓.
+
+**Given "losses neglected":** else add I²R.
 :::remember **E = ½J(ω₂² − ω₁²) + T_L·ω_avg·t.**
 ```
 
@@ -216,6 +328,24 @@ $0.2 + 0.1 = 0.3$ kg m²
 $50 \div (10 \times 0.9) = 5.56$ N m
 :::answer
 **$J_{eq} = 0.3$ kg m², $T_{L,eq} \approx 5.6$ N m.** Sense check: the 10 kg m² load counts only as 0.1 kg m², because inertia falls as the **square** of the ratio.
+:::more **A long lever makes the stone light:** ten turns of the motor for one of the load.
+
+**Wrong turns**
+- J/n: 1.0: energy goes with the square ✓.
+- 50/10 · 0.9 = 4.5: efficiency on the wrong side: the motor must give **more** ✓.
+- J_m also divided.
+
+**Proof:** ½J_L ω_L² = ½J_eq ω_m² ✓.
+
+**Finish:** 0.1 + 0.2 = 0.3; 50/(10 · 0.9) = 5.56 ✓.
+
+**When the load drives the motor (braking):** 50 · 0.9/10 = 4.5 ✓: losses then help.
+
+**Best gear ratio for quickest acceleration:** n = √(J_L/J_m) = √50 = 7.07 ✓: both inertias equal at the motor: famous result.
+
+**Straight moving mass m at speed v:** J_eq = m(v/ω)² ✓: lift, train.
+
+**Effect:** behind gears mostly the motor's own inertia counts.
 :::remember **J/n², T/(nη).**
 ```
 
@@ -248,6 +378,31 @@ $T\omega = P$, a constant
 $T = P/\omega$: torque falls as speed rises, and torque × speed stays fixed
 :::answer
 **A rectangular hyperbola.** (A dc series motor, and a dc motor with field weakening, come close to it.)
+:::more **A fixed salary:** more hours or higher hourly pay, never both.
+
+**Wrong turns**
+- Straight falling line.
+- Parabola: a fan.
+- Constant: hoist.
+
+**Four typical loads**
+
+| load | torque | power |
+|---|---|---|
+| hoist, conveyor | constant | ~ ω |
+| fan, pump | ω² | ω³ |
+| friction (viscous) | ω | ω² |
+| winder, lathe, traction at speed | 1/ω | constant |
+
+✓ the table to know.
+
+**Example:** car gears try to follow this hyperbola with five steps ✓; electric motor above base speed does it by itself.
+
+**Winder:** paper with constant pull and speed: roll grows, turns slower, torque grows ✓.
+
+**At ω → 0** torque would be endless: so all real curves are cut by a torque limit.
+
+**dc series motor:** T ~ 1/ω²: a bit steeper.
 :::remember **T = P/ω: hyperbola.**
 ```
 
@@ -263,6 +418,23 @@ $T \propto \omega^2$, so at half speed the torque is $\tfrac14$
 $\tfrac14 \times \tfrac12 = \tfrac18$ of full power
 :::answer
 **1 kW.** This cube law is why slowing fans and pumps with a drive (instead of throttling them with a valve) saves so much energy.
+:::more **Walk at half pace against the wind:** the wind is only a quarter as strong, and you meet half as much of it.
+
+**Wrong turns**
+- 4 kW, 2 kW.
+- Cube of 2 wrongly: 8/6.
+
+**At 80% speed:** 51% of the power ✓: the realistic number: 20% less air, half the bill.
+
+**Saving in a year:** 8 kW, 6000 h, 80% speed: 23,400 kWh: about 1.6 lakh rupees at ₹7 ✓: pays a drive in one to two years.
+
+**With a throttle valve** instead: power falls only to about 85 to 90% ✓: that is the comparison.
+
+**Affinity laws:** flow ~ N, pressure ~ N², power ~ N³ ✓ asked in power plants as well.
+
+**Limit:** pump that must lift water to a height: below some speed no flow at all: law fails ✓.
+
+**Drive's own loss** 3 to 5%.
 :::remember **P ∝ N³: ⅛.**
 ```
 
@@ -299,6 +471,28 @@ speed downward (−); motor torque upward to hold the load (+); signs opposite, 
 speed forward (+); motor torque backward (−); braking
 :::answer
 **(a) Quadrant IV (reverse braking); (b) quadrant II (forward braking).** In both, the energy can be sent back to the supply (regenerative braking) if the converter allows it.
+:::more **Holding a heavy bucket on the way down:** the arm pulls up, the hand goes down.
+
+**Wrong turns**
+- (a) quadrant III: motor pushes down: only for an empty light hook ✓.
+- "Crane lowering: motor off."
+
+**The map**
+
+| | ω + | ω − |
+|---|---|---|
+| T + | I motoring forward | IV braking backward |
+| T − | II braking forward | III motoring backward |
+
+✓ (with torque up and speed to the right the numbers II and IV change places: read the axes ✓).
+
+**Power = T · ω:** minus = back to the supply.
+
+**Lift with counterweight:** full car up: I; empty car up: II ✓ surprising: the counterweight pulls.
+
+**Which converters?** One full bridge: I and IV; dual: all.
+
+**Electric car downhill:** II: charges the battery.
 :::remember **I drives, II brakes forward, III drives back, IV brakes backward.**
 ```
 

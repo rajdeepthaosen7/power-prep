@@ -90,6 +90,22 @@ $p_C = 2300\times(1 + 0.5) = 3450$ W
 $0 + 3450 + 3450 = 6900$ W
 :::answer
 $\ans{p = 6900\ \text{W}}$. Sense check: $3VI\cos\phi = 3\times2300\times1 = 6900$ W ✓. At this instant phase A gives nothing, and phases B and C make up for it.
+:::more **Three people pushing a merry-go-round:** each pushes in jerks, yet the wheel feels an even force.
+
+**Wrong turns**
+- 2300 W: one phase only.
+- 3 · 2300 · 2: peak values.
+- "At t = 0 the power is zero": only in phase A.
+
+**Another moment, ωt = 90°:** A: 4600; B: 2300(1 − cos(180° − 240°)) = 1150; C: 2300(1 − cos(180° − 480°)) = 1150: together 6900 ✓.
+
+**Why it works:** the three wobbling parts have equal size and stand 240° apart: they close a triangle: sum zero ✓.
+
+**What is it good for?** A three-phase motor has a constant torque and runs quietly; a single-phase one hums at 100 Hz and needs a heavy frame. A rectifier behind three phases needs only a small capacitor.
+
+**With φ ≠ 0:** still constant: 3VI cos φ; the reactive power is the exchange **between** the phases, not a wobble of the total ✓.
+
+**Unbalanced:** a 100 Hz wobble returns.
 :::remember **Three-phase power is constant: motors run smoothly.**
 ```
 
@@ -122,6 +138,24 @@ $1200\times0.75$
 $900$ kg
 :::answer
 $\ans{900\ \text{kg}}$: a saving of 300 kg, one quarter.
+:::more **One shared return path instead of three:** at balance nobody even uses it.
+
+**Wrong turns**
+- 1200 · 4/3 = 1600.
+- 1200/√3 = 693.
+- 1200/3 = 400.
+
+**Where does ¾ come from?** Same power P, same line voltage V, same loss. Single-phase: I = P/V, two wires. Three-phase: I/√3, three wires. Loss: 2I²R₁ = 3(I²/3)R₃: R₃ = 2R₁: half the cross-section; three wires of half size against two of full size: 1.5/2 = ¾ ✓.
+
+**With pf:** falls out: equal on both sides.
+
+**Compared by voltage to earth** instead of line voltage the numbers change: 0.5: read the basis of the question ✓: the usual trap in distribution chapters.
+
+**With a neutral of half size:** (3 + 0.5)/2 · 0.5 = 87.5%.
+
+**Other savings:** motors and transformers get smaller too: so all grids of the world are three-phase.
+
+**DC two-wire** needs even less: cos²φ/2 and so on.
 :::remember **3-phase 3-wire: 75% of single phase.**
 ```
 
@@ -207,6 +241,24 @@ $-80^\circ - 120^\circ = -200^\circ$, the same as $+160^\circ$
 :::answer
 $\ans{V_{AB} = 20\sqrt3\angle40^\circ}$, $\ans{V_{BC} = 20\sqrt3\angle-80^\circ}$, $\ans{V_{CA} = 20\sqrt3\angle160^\circ}$ V.
 Sense check: the three angles 40°, −80°, 160° are 120° apart, as a balanced set must be ✓.
+:::more **Two spokes of a wheel and the line between their ends:** longer than a spoke, and turned.
+
+**Wrong turns**
+- 40 V: 20 + 20.
+- −20°: lagging by 30: that is for sequence ACB ✓.
+- V_BA in place of V_AB: turned round by 180°.
+
+**By calculation:** 20∠10° − 20∠−110° = (19.70 + j3.47) − (−6.84 − j18.79) = 26.54 + j22.26 = 34.64∠40° ✓.
+
+**The three sum to zero** always ✓: a check even in unbalanced systems.
+
+**Backward:** V_AB = 400∠0°: V_AN = 231∠−30° ✓: the more frequent direction in exams.
+
+**Delta currents likewise:** I_A = √3 I_AB∠−30°: lags ✓: voltage: line ahead by 30; current: line behind by 30.
+
+**Sequence ACB:** replace +30 by −30, and order of the angles is exchanged. A motor would turn the other way.
+
+**Transformer Dy11** makes just these 30° ✓.
 :::remember **V_L = √3 V_ph, 30° ahead (ABC).**
 ```
 
@@ -286,6 +338,26 @@ $9600$ var
 :::answer
 $\ans{I_L = 23.1\ \text{A}}$, $\ans{P = 12.8\ \text{kW}}$, $\ans{Q = 9.6\ \text{kvar}}$.
 Sense check by heat in the resistance: $R = 10\times0.8 = 8\ \Omega$, and $3\times23.09^2\times8 = 3\times533.3\times8 = 12\,800$ W ✓.
+:::more **Look at one brother and you know all three.**
+
+**Wrong turns**
+- 400/10 = 40 A: that is the delta.
+- P = 3 · 400 · 23.1 · 0.8: √3 used wrongly.
+- 53° for the angle.
+
+**Second way:** P = V_L²cos φ/|Z| = 160,000 · 0.8/10 = 12.8 kW ✓: no current needed: quickest.
+
+**S = V_L²/|Z|** = 16 kVA for a star of Z; 3V_L²/|Z| for a delta ✓ two formulas worth keeping.
+
+**Improve pf to 1:** three capacitors in star: Q per phase 3.2 kvar: C = 3200/(314 · 230.9²) = 191 µF; in delta only 64 µF, but for 400 V ✓ favourite follow-up.
+
+**Current after that:** 18.5 A.
+
+**Energy per 10 h:** 128 kWh.
+
+**Neutral current:** zero: the wire may be missing: result the same ✓.
+
+**R = 8, X = 6 Ω: L = 19.1 mH.**
 :::remember **Star: I_L = I_ph, V_ph = V_L/√3.**
 ```
 
@@ -306,6 +378,24 @@ $3\times1600\times8 = 38\,400$ W
 :::answer
 $I_{ph} = 40$ A, $\ans{I_L = 69.3\ \text{A}}$, $\ans{P = 38.4\ \text{kW}}$.
 Sense check: $38.4/12.8 = 3$. In delta each impedance gets $\sqrt3$ times the voltage, so $(\sqrt3)^2 = 3$ times the power. **The same impedances take 3 times the power in delta as in star.** (Star-delta starters of motors use exactly this to cut the starting current.)
+:::more **The same three lamps, now each hung between two full ropes.**
+
+**Wrong turns**
+- 40 A as line current.
+- P = 3 · 69.3² · 8: line current put into the phase.
+- 12.8 · √3.
+
+**Second way:** delta 10 Ω = star 10/3 Ω: 230.9/3.333 = 69.3 A ✓.
+
+**Three factors to keep apart:** voltage √3, winding current √3, line current 3, power 3 ✓.
+
+**Star-delta starter:** begins with ⅓ of line current and torque: this example read backward ✓.
+
+**Danger:** a motor made for star at 400 V (plate 230/400 V) connected in delta burns: three times the heat.
+
+**Heater with a switch star/delta:** two heat levels 1 : 3 ✓ kitchen stoves, ovens.
+
+**One delta side burnt out:** power ⅔: 25.6 kW; one star arm burnt out (no neutral): ½: 6.4 kW ✓ nice comparison: asked often.
 :::remember **Delta: I_L = √3 I_ph. Power three times star.**
 ```
 
@@ -321,6 +411,24 @@ angle of $I_A$ = angle of $V_{AN}$
 so $V_{AB}$ is 30° ahead of $I_A$
 :::answer
 $\ans{30^\circ}$, not 0°. A common trap: "unity pf" is about phase quantities, not line quantities.
+:::more **Two clocks that differ by half an hour,** though both are right.
+
+**Wrong turns**
+- 0°.
+- 60°.
+- Sign: V_AB is ahead ✓; V_AC would be 30° behind.
+
+**With φ lagging:** 30° + φ between V_AB and I_A; between V_CB and I_C: 30° − φ: just the two wattmeters ✓: the next examples grow from this one.
+
+**When are V_AB and I_A in phase?** Load leading by 30° ✓: pf 0.866 leading.
+
+**For a delta load:** looks from outside like a star: same 30° ✓.
+
+**Protection relays** use it: "90° connection": I_A with V_BC: at unity pf 90° apart; at a fault (current lags a lot) nearly in phase: strong torque.
+
+**Exam wording:** "unity pf load: angle between line voltage and line current?" one mark, 10 seconds.
+
+**Thyristor bridges:** firing angle counted from the crossing of phase voltages = 30° after zero ✓ the same 30.
 :::remember **Unity pf: V_L and I_L still 30° apart.**
 ```
 
@@ -371,6 +479,24 @@ $40$ A
 :::answer
 $\ans{I_L = 40\ \text{A}}$.
 Sense check by loads: the star takes $100/5 = 20$ A; the delta takes $\sqrt3\times(173.2/15) = \sqrt3\times11.55 = 20$ A; both at the same angle (53.13°), so they add straight: 40 A ✓. Using 173.2 V across a star impedance would give an answer $\sqrt3$ times too big.
+:::more **Translate both into one language (star), then simply add.**
+
+**Wrong turns**
+- Delta and star put in parallel directly: (9 + j12) ∥ (3 + j4).
+- 173.2/2.5 = 69.
+- Currents 11.55 + 20: the delta's phase current without √3.
+
+**Why may they be added as numbers?** Both have 53.13°: same angle; otherwise as phasors ✓.
+
+**Power:** 3 · 40² · 1.5 = 7.2 kW; Q = 9.6 kvar ✓ 3-4-5.
+
+**Star points:** the star point of the real star and the imagined centre of the delta have the same potential (balance): so they may be joined in thought ✓.
+
+**Line impedance added:** e.g. 0.5 + j0: per phase 2 + j2: 100/2.83 = 35.4 A: only in the star picture is this so easy ✓.
+
+**Capacitors for unity:** 9.6 kvar: per phase 3.2 kvar.
+
+**173.2 = 100√3:** sign of the examiner: phase voltage 100.
 :::remember **Two loads: all in star first.**
 ```
 
@@ -480,6 +606,30 @@ $3971 + 1571 = 5542$ W
 :::answer
 $\ans{W_1 = 3971\ \text{W}}$, $\ans{W_2 = 1571\ \text{W}}$.
 Sense check: $\sqrt3\times400\times10\times0.8 = 1.732\times3200 = 5542$ W ✓.
+:::more **Two witnesses who see the same event from different sides:** neither alone is right, but their sum is.
+
+**Wrong turns**
+- Each reads half: only at pf 1.
+- Both with cos(30° + φ).
+- 4000 · 0.8 = 3200.
+
+**Difference:** 3971 − 1571 = 2400 = V I sin φ ✓: × √3 = 4157 var = √(6928² − 5542²) ✓.
+
+**Table for V_L I_L = 1**
+
+| pf | W₁ | W₂ |
+|---|---|---|
+| 1 | 0.866 | 0.866 |
+| 0.866 | 1 | 0.5 |
+| 0.8 | 0.993 | 0.393 |
+| 0.5 | 0.866 | 0 |
+| 0 | 0.5 | −0.5 |
+
+✓.
+
+**Which one is larger?** Lagging load: the meter whose voltage lags its partner; leading: they change places ✓.
+
+**The sum is right** also for unbalanced loads, as long as there is no neutral: Blondel; pf formula only for balanced.
 :::remember **W₁ + W₂ = P.**
 ```
 
@@ -503,6 +653,30 @@ $30^\circ$
 $0.866$
 :::answer
 $\ans{P = 12\ \text{kW}}$, $\ans{Q = 6.93\ \text{kvar}}$, $\ans{\text{pf} = 0.866}$. Any 2 : 1 ratio gives 0.866, as the table says ✓.
+:::more **A see-saw:** the more it tilts, the more reactive power.
+
+**Wrong turns**
+- pf = 4/8 = 0.5.
+- Factor √3 forgotten: tan φ = 0.333: 0.949: the common slip.
+- Q = 4.
+
+**Table to know**
+
+| W₂/W₁ | pf |
+|---|---|
+| 1 | 1 |
+| ½ | 0.866 |
+| 0 | 0.5 |
+| −½ | 0.189 |
+| −1 | 0 |
+
+✓ (−½: tan φ = √3 · 1.5/0.5 = 5.2).
+
+**S** = √(12² + 6.93²) = 13.86 kVA = 8√3 ✓: at pf 0.866 W₁ = V I: so V I = 8 kVA.
+
+**Lagging or leading?** The numbers alone cannot say: put a capacitor in parallel: if the difference shrinks: lagging ✓ MCQ.
+
+**Direct formula:** pf = (1 + r)/(2√(1 − r + r²)), r = W₂/W₁: r = ½: 1.5/(2 · 0.866) = 0.866 ✓.
 :::remember **tan φ = √3 (W₁ − W₂)/(W₁ + W₂). 2 : 1 → 0.866.**
 ```
 
@@ -525,6 +699,26 @@ $0.359$
 :::answer
 $\ans{P = 4\ \text{kW}}$, $\ans{\text{pf} = 0.36}$ lagging.
 Sense check: a negative reading means pf below 0.5, and 0.36 is below 0.5 ✓. Forgetting the minus sign gives $P = 6$ kW and pf 0.76, both wrong.
+:::more **A helper who pulls backward** counts against you.
+
+**Wrong turns**
+- 6 kW and 0.76.
+- 4/6 as pf.
+- "A wrong connection": no: it is physics below pf 0.5 ✓.
+
+**By the table formula:** r = −0.2: 0.8/(2√1.24) = 0.359 ✓.
+
+**Q** = 10.39 kvar; S = 11.1 kVA.
+
+**Where does it happen?** Motor without load: pf 0.1 to 0.3: always one negative meter ✓: no-load test of induction motors: P = W₁ − |W₂|.
+
+**Which coil to turn?** Current coil or pressure coil: one of them; many meters have a switch.
+
+**After correction to pf 0.9:** Q must fall to 1.94 kvar: capacitor 8.45 kvar ✓.
+
+**Digital meters** simply show the minus.
+
+**Exam wording:** "after reversing the current coil" or "after reversing the connection": both mean minus.
 :::remember **One negative: pf below 0.5.**
 ```
 
@@ -540,6 +734,29 @@ $30^\circ + \phi = 90^\circ$
 $\phi = 60^\circ$
 :::answer
 $\ans{\text{pf} = \cos60^\circ = 0.5}$. By the tan formula: $\tan\phi = \sqrt3(W_1 - 0)/(W_1 + 0) = \sqrt3$, so $\phi = 60^\circ$ ✓.
+:::more **One witness looks exactly sideways and sees nothing.**
+
+**Wrong turns**
+- Unity: both equal.
+- 0.866.
+- "Meter broken."
+
+**Leading 60°** as well: then the other meter is zero ✓: pf 0.5 in both cases.
+
+**The working meter shows all:** P = V I cos 30° = 0.866 V I: check: √3 · V I · 0.5 = 0.866 ✓.
+
+**Numbers:** 400 V, 10 A: 3464 W and 0.
+
+**Range picture:**
+- pf above 0.5: both positive
+- pf 0.5: one zero
+- pf below 0.5: one negative ✓
+
+**A second possible zero:** φ = −60°.
+
+**R and X:** X = 1.73 R.
+
+**Question style:** "ratio of the readings for pf 0.5?" infinite or 0. And "at which pf is one twice the other?" 0.866 ✓: three questions, one formula cos(30° ± φ).
 :::remember **One meter 0: pf 0.5. Both equal: pf 1.**
 ```
 
@@ -566,6 +783,26 @@ $1.732\times2$
 $3.464$ kvar
 :::answer
 $\ans{Q = 3.46\ \text{kvar}}$. The meter's scale says "watts", but connected this way it measures $V_LI_L\sin\phi$, which is a reactive quantity.
+:::more **A man who looks sideways sees the width, not the length.**
+
+**Wrong turns**
+- 2 kvar.
+- 2/√3.
+- 6 kvar: 3 · 2.
+
+**Why?** V_BC is at right angles to V_A: V_BC · I_A · cos(90° − φ) = V_L I_L sin φ; total Q = √3 V_L I_L sin φ ✓.
+
+**Compared with two meters:** W₁ − W₂ = V_L I_L sin φ: the same number: 2 ✓: this one meter shows the difference directly.
+
+**Sign:** positive for lagging, negative for leading (sequence ABC) ✓: so it also tells which; with the sequence exchanged the sign turns.
+
+**Total P** from one meter: phase A with neutral: 3 × reading.
+
+**Unbalanced:** not valid.
+
+**pf with P = 4 kW:** tan φ = 0.866: 0.756.
+
+**Unity pf:** reads zero ✓: used to adjust synchronous motors.
 :::remember **Q = √3 × reading.**
 ```
 

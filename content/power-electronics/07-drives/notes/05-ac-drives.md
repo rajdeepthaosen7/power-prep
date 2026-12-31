@@ -44,6 +44,24 @@ $0.04 \times (1410/1440)^2 = 0.04 \times 0.959 = 0.0384$
 $N \approx 1410$ rpm
 :::answer
 **About 1410 rpm.** With a normal low-slip motor, a 20 % cut in voltage gives only about a 2 % drop in speed. Fan motors meant for voltage control are built with a high-resistance rotor (a large slip at full load) to widen the range; where a really wide range is needed, variable frequency is used.
+:::more **A softer hand on the fan:** a bit more slip, a bit less wind.
+
+**Wrong turns**
+- 1440 · 0.8 = 1152.
+- s ∝ 1/V only: 0.05.
+- Fan law forgotten: 0.0625: 1406: close ✓.
+
+**Finish:** V²s = k(1 − s)²: 0.64s/(1 − s)² = 0.04/0.9216 = 0.0434: s ≈ 0.060: 1410 ✓.
+
+**A fan motor with 20% rated slip:** 1200 rpm: at 0.8 V: 0.64 s/(1 − s)² = 0.3125: s = 0.264: 1104 rpm: 8% lower ✓: high resistance rotor pays.
+
+**Heat:** rotor loss = s/(1 − s) · P: greatest at s = ⅓ for fans ✓: MCQ: 1/3.
+
+**Ceiling fan:** capacitor or triac regulator: just this.
+
+**Constant torque load:** no speed range, more current: never.
+
+**Best way:** frequency: no extra slip.
 :::remember **V²s ∝ N². By trial.** Small effect.
 ```
 
@@ -88,6 +106,26 @@ $1500 - 1460 = 40$ rpm
 $900 - 40 = 860$ rpm
 :::answer
 **240 V and about 860 rpm.** The slip itself has grown ($40/900 = 4.4$ % instead of 2.7 %), but the slip **speed** in rpm is unchanged.
+:::more **The rope between horse and cart keeps its length in metres,** not in percent.
+
+**Wrong turns**
+- 1460 · 0.6 = 876 ✓: next to 860 among the options.
+- V = 400.
+- s = 2.7% kept.
+
+**Finish:** 1500 − 1460 = 40; 900 − 40 = 860 ✓.
+
+**Power:** 59% of before; rotor loss the same ✓: share grows.
+
+**Lowest frequency for turning at rated torque:** 40 rpm ↔ 1.33 Hz ✓: that is also the starting frequency for rated torque.
+
+**Half torque:** 880.
+
+**70 Hz, 400 V:** flux 0.714: slip speed 40/0.51 = 78: 2022 rpm (if torque allows) ✓.
+
+**Stiffness** of the line in rpm per N m: equal for all f ✓: parallel lines: draw them.
+
+**With voltage boost** at low f the picture holds down to some Hz.
 :::remember **N = N_s,new − 40.**
 ```
 
@@ -137,6 +175,28 @@ $I = 50 \times \dfrac{236}{230} \times \dfrac{50}{57}$
 $50 \times 1.026 \times 0.877 = 45.0$ A
 :::answer
 **About 45.0 A.** The voltage rose by 2.6 % but the frequency (and so the reactance) rose by 14 %, so the current fell. Trap: scaling by the voltage alone gives $50 \times 236/230 = 51.3$ A.
+:::more **A travel plug:** other voltage, other frequency: which one matters more?
+
+**Wrong turns**
+- 51.3.
+- 50 · 57/50.
+- V/f logic turned round.
+
+**Finish:** 50 · (236/230)/(57/50) = 50 · 1.026/1.14 = 45.0 ✓ = V/f ratio: 4.14/4.6 = 0.9.
+
+**So locked-rotor current ~ V/f = flux** ✓: one thought.
+
+**Starting torque:** ~ I²R/ω_s: 0.81/1.14 = 0.71 ✓ (R constant).
+
+**Magnetising current:** also 0.9.
+
+**Speed:** 14% up: fan load + 48% power: danger ✓.
+
+**60 Hz motor in India at the same volts:** 1.2 times flux: hot.
+
+**If resistance counts:** current falls less.
+
+**15 kW, star, 4-pole:** all decoration.
 :::remember **I ∝ V/f.**
 ```
 
@@ -160,6 +220,21 @@ $I_{ph} = 100/11.586 = 8.631$ A
 $I_L = 1.732 \times 8.631 = 14.95$ A
 :::answer
 **About 14.95 A.** At 10 Hz the resistance (11.1 Ω) is much bigger than the shrunken reactance (3.3 Ω): exactly Case 2. Traps: using the 50 Hz reactance (gives 8.73 A), stopping at the phase current (8.63 A), or treating the motor as star connected (4.98 A).
+:::more **At walking speed the wind (X) is gone, only the hill (R) is left.**
+
+**Wrong turns**
+- 8.73, 8.63, 4.98: each a forgotten step ✓: read them as a checklist: scale X, √3, delta.
+- X · 10/50 for R too.
+
+**Finish:** Z = √(11.11² + 3.288²) = 11.59; 100/11.59 = 8.63; · √3 = 14.95 ✓.
+
+**At 50 Hz, 400 V:** Z = 19.85: 20.2: line 34.9 A ✓: so the soft start draws 43%.
+
+**Torque comparison:** T = 3I²R₂/ω_s: 10 Hz: 3 · 74.5 · 5.72/31.4 = 40.7; 50 Hz: 3 · 406 · 5.72/157 = 44.4 N m ✓: nearly the same torque with less than half the current: the true advantage of a drive.
+
+**With boost:** more still.
+
+**Constant V/f = 8 → 10** V/Hz here: a boost already ✓.
 :::remember **Only X scales with f.**
 ```
 
@@ -204,6 +279,28 @@ $f_r = 2 \times 2 = 4$ Hz
 $f = 4$ Hz
 :::answer
 **4 Hz.** Sense check: a very low frequency gives a big starting torque, because the field now sweeps the still rotor gently, at just the slip frequency the rotor likes, instead of at 50 Hz (where the rotor reactance is large and the rotor current lags badly). Trap: 2 Hz is the frequency for rated torque, not twice rated.
+:::more **The rotor only feels how fast the field runs past it.**
+
+**Wrong turns**
+- 2 Hz.
+- 100 Hz.
+- 50 · 0.08 as "slip 8% at 50 Hz": gives 4 as well ✓: that is the reasoning.
+
+**Rated:** rotor frequency 2 Hz ↔ T; twice T ↔ 4 Hz ✓ (straight part).
+
+**At start** rotor frequency = supply frequency.
+
+**Voltage then:** 8% of rated (+ boost).
+
+**Is it still on the straight part?** Pull-out must be above 2: yes for normal motors (2.5) at about 5 to 6 Hz ✓.
+
+**Current:** about twice rated, against 6 times when switched directly ✓.
+
+**For half torque:** 1 Hz.
+
+**Drives do it so:** begin at 1 to 2 Hz, ramp up: motor never sees large slip ✓: cool start.
+
+**Vector control:** torque even at 0 Hz.
 :::remember **T ∝ f_r; start: f = f_r.**
 ```
 
@@ -223,6 +320,26 @@ $N_s = 120 \times 40/6 = 800$ rpm
 $N = 800 - 40 = 760$ rpm
 :::answer
 **760 rpm.** Trap: keeping the slip at 4 % gives $0.96 \times 800 = 768$ rpm. The slip as a fraction grows to $40/800 = 5$ %; the slip speed in rpm stays 40.
+:::more **Both hands lowered together:** the grip stays.
+
+**Wrong turns**
+- 768.
+- 960 · 0.8 = 768 ✓ the same trap.
+- 1000 − 40 · 0.8.
+
+**Finish:** 800 − 40 = 760 ✓.
+
+**Torque:** 4 · 746/100.5 = 29.7 N m; power now 2.36 kW.
+
+**If only f were cut:** flux 1.25: slip speed 40/1.5625 = 25.6: 774 rpm, but saturated ✓.
+
+**If only V were cut:** slip 40/0.64 = 62.5: 937 rpm ✓.
+
+**Three cases side by side:** speed follows f; the slip follows 1/flux² ✓: general formula: N = 120f/P − 40(φ_r/φ)².
+
+**Fan load:** torque about 0.63: 775 rpm.
+
+**"Nearest rpm"** hints that the straight line is wanted.
 :::remember **40 rpm below the new N_s.**
 ```
 
@@ -267,6 +384,26 @@ $f = 50/3 = 16.7$ Hz
 $V = 400/3 = 133.3$ V
 :::answer
 **133.3 V at 16.7 Hz.** The 1400 rpm is not needed. Sense check: at 50 Hz the peak is at $s_m = 1/3$ (500 rpm below 1500 rpm); at 16.7 Hz the synchronous speed is 500 rpm, so the peak, still 500 rpm below it, lands on zero speed.
+:::more **Move the summit to the starting line.**
+
+**Wrong turns**
+- 400 V.
+- X of only one winding: 33 Hz ✓.
+- s_m = R/X at 50 Hz = ⅓ and stop.
+
+**Condition:** s = 1: R = X_total · f/50: f = 50 · ⅓ = 16.7 ✓; V = 400/3.
+
+**Torque there** = peak torque of 50 Hz (flux constant, no R_s) ✓: 3V²/(2ω_s X): 3 · 231²/(2 · 157 · 3) = 170 N m.
+
+**Starting current:** 77/√(1 + 1) = 54 A against 73 A direct ✓.
+
+**Direct start torque:** 2 · s_m/(1 + s_m²) = 0.6 of the peak ✓.
+
+**In general:** f_start = s_m · f_rated ✓ one line.
+
+**With resistance in the stator:** a little lower and needs boost.
+
+**Slip-ring motor** does the same with R: R_ext = X − R = 2 Ω.
 :::remember **k = R_r/(X_s + X_r), f = 50k, V = V_r·k.**
 ```
 
@@ -284,6 +421,28 @@ $k = 0.25$
 $f = 0.25 \times 50 = 12.5$ Hz, $V = 0.25 \times 400 = 100$ V
 :::answer
 **100 V and 12.5 Hz.** Trap: 200 V, 25 Hz would put the peak at standstill only if the total reactance were 2 Ω, i.e. if only one of the two leakage reactances were counted.
+:::more **The same key in another lock:** 1 to 4.
+
+**Wrong turns**
+- 25 Hz, 200 V.
+- 12.5 V.
+- Voltage per phase given as line.
+
+**Finish:** s_m = 1/4: 12.5 Hz, 100 V ✓.
+
+**Synchronous speed** 375 rpm: the peak lies 375 rpm below synchronous speed on each of the parallel curves ✓.
+
+**Peak at 50 Hz:** 1125 rpm.
+
+**Compare 7 and 8:** more leakage → lower frequency, smaller peak torque ✓: 3 · 231²/(2 · 157 · 4) = 127 N m.
+
+**What if R_r′ = 4?** s_m = 1: maximum torque already at 50 Hz start ✓.
+
+**Rated slip speed** unknown and not needed.
+
+**Drive practice:** never sits at the peak: current too large: starts at 2 to 4 Hz with 1.5 times torque.
+
+**15 seconds** with f = 50 · R/X.
 :::remember **¼: 12.5 Hz and 100 V.**
 ```
 
@@ -351,6 +510,24 @@ $0.2 = -(200/400)\cos\alpha = -0.5\cos\alpha$
 $-0.4$, so $\alpha = 180° - 66.4° = 113.6°$
 :::answer
 **About 114°.** Sense check: the largest slip (α near 180°) would be $200/400 = 0.5$: the transformer ratio is chosen to give just the speed range needed, which keeps the converter small.
+:::more **A water wheel lifted against a dam:** the height of the dam (inverter voltage) sets how far the water falls (slip).
+
+**Wrong turns**
+- α = 66°: the inverter needs above 90° ✓.
+- cos α = −s: transformer ratio forgotten: 101.5°.
+- 1.35 on one side only.
+
+**Finish:** s = 0.2: 1.35 · 0.2 · 400 = 108 = −1.35 · 200 cos α: cos α = −0.4: 113.6° ✓.
+
+**Lowest speed:** α = 165°: s = 0.483: 775 rpm ✓.
+
+**Power back:** 20% of the air-gap power; converter rated for the slip only ✓.
+
+**At synchronous speed:** α = 90°.
+
+**pf of the whole:** poor: inverter takes VARs: transformer keeps α near 180° at the lowest speed: that is its sense ✓.
+
+**Only below synchronous speed;** Scherbius with two controlled bridges: also above ✓: wind power.
 :::remember **sE₂ = −V₂ cos α, α > 90°.**
 ```
 

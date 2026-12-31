@@ -57,6 +57,26 @@ $dT_L/d\omega = 0.02 \times 78.1 = 1.56$
 $1.56 > -0.5$
 :::answer
 **78.1 rad/s, stable.** A falling motor curve with a rising load curve is always stable.
+:::more **A marble in a bowl:** push it, and it rolls back.
+
+**Wrong turns**
+- Negative root −128 ✓: no meaning.
+- Slopes at 0.
+- dT/dω > dT_L/dω as the condition.
+
+**Finish:** ω = −25 + √(625 + 10,000) = 78.1; T = 61 N m ✓. Slopes: motor −0.5; load 0.02 · 78.1 = +1.56 ✓ stable.
+
+**How fast does it return?** J/(1.56 + 0.5): J = 2: τ = 0.97 s ✓: typical follow-up.
+
+**In rpm:** 746.
+
+**Load doubles (0.02ω²):** 0.02ω² + 0.5ω − 100 = 0: 59.3 rad/s ✓.
+
+**Rule in one line:** load slope > motor slope ✓.
+
+**Steady state stability** only: small, slow pushes; big ones need the whole path.
+
+**Constant torque + rising motor curve** (induction motor left of its peak): unstable ✓.
 :::remember **Stable: dT_L/dω > dT/dω.**
 ```
 
@@ -78,6 +98,24 @@ $T_L$ rises faster: stable
 $T_e$ falls faster, so its slope is more negative; $T_L$'s slope is less negative, hence larger: stable
 :::answer
 **A, C and D are stable; B is not.**
+:::more **Look one step to the right of each crossing: who is on top?**
+
+**Wrong turns**
+- D "both fall: unstable" ✓: steepness counts.
+- C "both rise: unstable".
+- B stable since both alike.
+
+**Test without slopes:** right of the crossing load above motor → pushed back ✓: works on every picture.
+
+**Slopes with signs:** D: motor −3, load −1: −1 > −3 ✓.
+
+**What real pairs could they be?** A: fan on a normal motor; C: fan on the starting part of an induction motor: works, but with high current ✓; B: hoist or weak fan there; D: winder on an induction motor.
+
+**Neutral case:** same slope: any speed is possible: drifts.
+
+**Time to answer:** 10 seconds per point.
+
+**A sketch with small arrows** left and right of each point is the best protection.
 :::remember **Load above motor there: stable.**
 ```
 
@@ -112,6 +150,23 @@ load above motor: the drive slows down, away from B
 load below motor: the drive speeds up, away from B, so B is unstable
 :::answer
 **A is stable, B is unstable**, the opposite of the usual rule, because at A the load rises faster than the motor torque, and at B the load falls faster than the motor torque.
+:::more **The rule of thumb meets a load that does not know it.**
+
+**Wrong turns**
+- "Rising part = unstable": only for constant torque ✓.
+- B stable because on the normal side.
+
+**Why is this question clever?** It tests if one learned the condition or the picture ✓.
+
+**What load falls with speed?** Mixer with a tough dough: breaks loose; a winder; a mill that starts to roll.
+
+**What happens at B in reality?** A small push up: runs away to near synchronous speed; a small push down: falls to A: and stays there with 4 to 5 times the current: burns ✓: motor "crawls" at A.
+
+**So stable is not the same as good:** A is stable, yet the motor dies of heat ✓.
+
+**Remedy:** more starting torque: star-delta is the wrong starter here.
+
+**Between A and B** load above motor: cannot pass: hangs at A.
 :::remember **Always compare both slopes.**
 ```
 
@@ -131,6 +186,23 @@ just above R, $T_M > T_L$ (between R and S the load is smaller): it speeds away;
 just above S, $T_L > T_M$: it slows back; just below S, $T_M > T_L$: it speeds back up; stable
 :::answer
 **P and S.** With the axes turned, compare the torques left-right at a slightly higher speed.
+:::more **A map turned by 90°:** first find north.
+
+**Wrong turns**
+- Slopes read as in the usual picture: everything reversed ✓.
+- Q stable: same torque, but on the wrong side of the peak.
+
+**Method that never fails:** go a little **up** (faster): is the load to the right (larger)? stable ✓.
+
+**(a) in words:** hoist on an induction motor: only the right branch near synchronous speed works ✓.
+
+**(b):** motor line through the origin (torque grows with speed) and a load curve bending: like a dc generator's build-up: field line and magnetisation curve ✓ the same mathematics.
+
+**Between R and S** the motor wins: from R it runs to S: R is the threshold: below it the drive falls to zero ✓.
+
+**Two crossings:** always one stable and one unstable in turn ✓ (smooth curves): good check.
+
+**First act in each such question:** write names on the axes with a pencil.
 :::remember **Load to the right of the motor: stable.**
 ```
 

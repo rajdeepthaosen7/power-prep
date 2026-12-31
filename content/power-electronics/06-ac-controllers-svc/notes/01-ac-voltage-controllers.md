@@ -56,6 +56,21 @@ a TRIAC is two thyristors in anti-parallel on one chip with one gate
 a MOSFET and a JFET are field-effect transistors (no latching); a UJT is a trigger device that makes firing pulses
 :::answer
 **TRIAC.** (It conducts in both directions, so it is the switch of the fan regulator and the dimmer.)
+:::more **A swing door that opens both ways, with one handle:** two SCRs are two one-way doors side by side.
+
+**Wrong turns**
+- MOSFET: conducts backward through its body diode, but has no latch ✓.
+- UJT: only gives the trigger pulse.
+
+**Four ways to trigger:** MT2 and gate, each + or −; most willing: both + or both − ✓ (quadrants 1 and 3 with matching gate); worst: MT2 negative with a positive gate.
+
+**Why not always a TRIAC?** Weak against fast rising voltage (dv/dt) after turn-off with motors: both halves share one crystal; and only up to some kW ✓: for large power two real SCRs.
+
+**DIAC** in the gate wire: fires at 32 V both ways: the dimmer's friend ✓.
+
+**Similar questions:** "device like two diodes back to back": DIAC-like; "SCR + diode": reverse conducting thyristor ✓.
+
+**Symbols:** learn to draw them: asked in one-mark matching.
 :::remember **TRIAC: both directions.**
 ```
 
@@ -73,6 +88,23 @@ an inverter and a chopper are fed from dc: their switches must be turned off by 
 a rectifier must conduct in one direction only; a TRIAC conducts in both
 :::answer
 **The cycloconverter** (an ac-to-ac converter, line commutated). The ac voltage controller is the other such circuit.
+:::more **A door that only closes when the wind stops:** AC has a calm 100 times a second, DC never.
+
+**Wrong turns**
+- Rectifier: a TRIAC would let both halves through: no rectifying ✓.
+- Inverter "because bidirectional".
+
+**In the cycloconverter:** positive and negative group made of the same TRIACs: saves half ✓: only for low power.
+
+**The word multiquadrant** tempts: but fed by DC.
+
+**What would be needed in the inverter?** Forced turn-off: GTO, IGBT.
+
+**The general key:** sort circuits by their source: AC source → natural commutation → thyristor family; DC source → forced → transistor family ✓: answers five different MCQs.
+
+**Home use:** fan regulator, drill, washing machine heater, flash dimmer.
+
+**At 400 Hz** TRIACs fail: too little time to recover.
 :::remember **TRIAC only on AC.**
 ```
 
@@ -127,6 +159,32 @@ $V_o = 230\sqrt{0.5} = 230 \times 0.707 = 162.6$ V
 $P = \dfrac{V_o^2}{R} = \dfrac{162.6^2}{10} = \dfrac{26450}{10} = 2645$ W
 :::answer
 **162.6 V and 2645 W.** Full power ($\alpha = 0$) would be $230^2/10 = 5290$ W: firing at 90° gives exactly half, because each half cycle keeps exactly half of its $v^2$ area.
+:::more **Every wave cut exactly at its top:** half of the cake is left.
+
+**Wrong turns**
+- 115 V: half the voltage: half the power is 70.7% of the voltage ✓.
+- 230 cos 90 = 0: formula of rectifiers.
+- 2300.
+
+**Finish:** 162.6²/10 = 2645 W ✓ = half of 5290: in one look.
+
+**pf** = 0.707 lagging, although the load is a pure R ✓: the cut itself makes the current late: MCQ.
+
+**Fundamental of the current:** 0.593 of full, lagging 32.5° ✓; the rest: 3rd harmonic 32%.
+
+**Table**
+
+| α | V/V_s | power |
+|---|---|---|
+| 30° | 0.985 | 97% |
+| 60° | 0.897 | 80% |
+| 90° | 0.707 | 50% |
+| 120° | 0.442 | 20% |
+| 150° | 0.170 | 3% |
+
+✓: worth a card: middle steep, ends flat.
+
+**For lamps** resistance changes with heat: not exact.
 :::remember **V_o = V√[(π − α + ½ sin 2α)/π].**
 ```
 
@@ -146,6 +204,24 @@ $\dfrac{2.094 + 0.433}{3.1416} = \dfrac{2.527}{3.1416} = 0.804$
 $\sqrt{0.804} = 0.897$
 :::answer
 $V_o = 0.897 \times 230 = $ **206.3 V**. (Sense check: firing at 60° removes only a small, low part of each half cycle, so the rms falls only about 10 %.)
+:::more **A third of the time is gone, but only a fifth of the power.**
+
+**Wrong turns**
+- 230 · ⅔ = 153.
+- 60 in degrees inside the bracket: π − 60 ✓ alarm.
+- sin 60 in place of sin 120.
+
+**Power:** 80.4%: 4254 W on 10 Ω.
+
+**Why so little?** The power goes with sin²: at 60° it has just reached ¾; before that small ✓.
+
+**Formula shape:** the bracket is π − α + ½ sin 2α: for α > 90° the sine is negative: takes away ✓: 120°: 1.047 − 0.433 = 0.614: ÷ π = 0.195.
+
+**Symmetry:** share(α) + share(180° − α) = 1 ✓: 0.804 + 0.196: from one value the other: neat and quick.
+
+**Half-wave relative (one SCR):** divide by 2π.
+
+**In a real dimmer** 60° looks almost full: therefore the first quarter of the knob does nothing.
 :::remember **α in radians!**
 ```
 
@@ -180,6 +256,26 @@ $V_m = 230\sqrt2 = 325.3$ V
 $\dfrac{V_m^2}{R} = \dfrac{(230\sqrt2)^2}{10} = \dfrac{2 \times 52900}{10} = 10580$ W
 :::answer
 **10580 W.** (Do not mix it up with the average power at full conduction, $230^2/10 = 5290$ W, or the average power at 45°, about 4.8 kW.)
+:::more **Is the mountain top still inside the cut piece?**
+
+**Wrong turns**
+- V_m sin 45°: 5290 W: thinking the firing moment is the highest ✓: that is true only for α > 90°.
+- 5290: average at full.
+- rms value for 45°.
+
+**Finish:** (325.3)²/10 = 10,580 W ✓ = twice 230²/10.
+
+**For α = 120°:** peak at the firing moment: (325.3 · 0.866)²/10 = 7935 W ✓.
+
+**Average power at 45°:** 91%: 4810 W.
+
+**Two words to separate:** peak power (one instant) and maximum average power (α = 0) ✓: read the question twice.
+
+**Peak current** 32.5 A: for the choice of the TRIAC and its fuse.
+
+**The first moment of a cold lamp:** ten times more: TRIACs die with bulbs.
+
+**di/dt** at 90° firing is worst: highest voltage at the jump ✓.
 :::remember **Peak power V_m²/R = twice the average.**
 ```
 
@@ -199,6 +295,26 @@ $I_o = \dfrac{V_o}{R} = \dfrac{206.3}{10} = 20.63$ A (from Worked example 4)
 $\dfrac{20.63}{\sqrt2} = 14.59$ A
 :::answer
 **7.77 A average and 14.59 A rms per thyristor; power factor $206.3/230 = 0.897$ lagging.**
+:::more **Two workers in day and night shift.**
+
+**Wrong turns**
+- 20.63/2 = 10.3 as rms: heat halves, not current ✓.
+- Average from the rms.
+- pf = cos 60.
+
+**pf** = 206.3/230 = 0.897 ✓ = V_o/V_s: always for R loads.
+
+**Form factor of one SCR:** 14.59/7.77 = 1.88: the later the firing the larger ✓: heat with the same average grows: data sheets give curves for each conduction angle.
+
+**PIV:** 325 V: choose 800 V ✓.
+
+**At α = 0:** 10.36 and 16.26: worst case for the choice.
+
+**Loss:** 1.0 V · 7.77 + 10 mΩ · 14.59² = 7.8 + 2.1 = 10 W each ✓: heat sink.
+
+**TRIAC instead:** rms 20.6 A: whole current: "25 A type".
+
+**Average of the load current:** zero ✓: no dc: a quick MCQ. If one SCR fails: dc: transformer hums.
 :::remember **I_T = I/√2; pf = V_o/V.**
 ```
 
@@ -265,6 +381,26 @@ $\tan\phi = \dfrac{5.77}{10} = 0.577$
 $\tan30° = \dfrac{1}{\sqrt3} = 0.577$, so $\phi = 30°$
 :::answer
 **30°.** Below 30° the output stays the full sine; control starts at $\alpha = \phi$. (The 230 V does not matter here.)
+:::more **You cannot open a door that is still open:** the current of the last half wave must end first.
+
+**Wrong turns**
+- 0°.
+- 57.7°: tan and angle mixed.
+- 60°: X and R exchanged ✓.
+
+**Finish:** φ = 30° ✓.
+
+**What happens below 30°?** Output stays at 230 V full; if the gate pulse is short, the second SCR misses its chance and only one conducts: half-wave: dangerous dc ✓: therefore long pulses or pulse trains: MCQ.
+
+**At α = φ exactly:** pure sine, no transient ✓: like switching a coil at the right moment (short-circuit chapter).
+
+**Range:** 30° to 180°.
+
+**Full current:** 230/11.55 = 19.9 A.
+
+**18.37 mH = 5.77 Ω:** chosen for tan 30°: other friends: 31.8 mH ↔ 10 Ω: 45° ✓.
+
+**Motors:** φ changes with the load: controllers measure the current zero.
 :::remember **α_min = φ = tan⁻¹(X/R).**
 ```
 
@@ -280,6 +416,34 @@ $\phi = \tan^{-1}\dfrac{50}{50} = \tan^{-1}1 = 45°$
 for $\alpha < \phi$ the output stays the full sine
 :::answer
 **$0° < \alpha < 45°$.** Control works from 45° to 180°.
+:::more **A dead zone at the beginning of the knob.**
+
+**Wrong turns**
+- 45° to 180°: this is where one **can** control: read "not" ✓.
+- 0 to 90.
+- cos φ = 0.707 as angle.
+
+**Current in the dead zone:** 230/70.7 = 3.25 A, 45° late ✓.
+
+**Extremes**
+
+| load | dead zone |
+|---|---|
+| R | none |
+| R = X | 0 to 45° |
+| L | 0 to 90° |
+
+✓.
+
+**Meaning of j50 at other frequency:** at 25 Hz: 26.6°.
+
+**With R = 86.6, X = 50:** 30° ✓.
+
+**The same thought in rectifiers:** at α ≤ φ the current becomes continuous ✓ (single-phase bridge).
+
+**Conduction angle there:** 180° each.
+
+**Exam speed:** two lines: tan φ, sentence. 20 seconds.
 :::remember **Not controllable: 0 < α < φ.**
 ```
 
@@ -301,6 +465,24 @@ $|Z| = \sqrt{5^2 + 5.03^2} = \sqrt{50.3} = 7.09$ Ω; $I = 230/7.09 = 32.4$ A rms
 $I_{T,rms} = \dfrac{I}{\sqrt2} = \dfrac{32.4}{1.414} = 22.9$ A
 :::answer
 **45° and about 23 A.** (Trap: 32 A is the load current; each SCR carries only half of the cycle, so divide by $\sqrt2$, not by 2.)
+:::more **An open gate is invisible:** the voltmeter across it shows nothing.
+
+**Wrong turns**
+- 32.4: load current.
+- 16.2: ÷ 2 ✓: the trap.
+- α = 0: also true, but the **largest** is asked.
+
+**Average of each SCR:** √2 · 32.4/π = 14.6 A ✓: may be asked in the twin.
+
+**Loads:** P = 32.4² · 5 = 5.26 kW, pf 0.705.
+
+**Above 45°:** small gaps in the current: during them the voltage across the pair is the supply's ✓: picture question: pulses at each zero.
+
+**Below 45°** the pair is a wire too: so the condition holds for the whole range 0 to 45.
+
+**Snubber:** just for α > φ: when the current stops, voltage jumps: R-C across the pair.
+
+**Rounding:** 5.03 against 5: made for 45°.
 :::remember **I/√2 per SCR.**
 ```
 
@@ -320,6 +502,28 @@ with no resistance there is no loss, so the current rises and falls symmetricall
 $\gamma = \beta - \alpha = 2\pi - 2\alpha = 360° - 240° = 120°$
 :::answer
 **Range 90° to 180°; each thyristor conducts for 120° at α = 120°** (in general $2(\pi - \alpha)$). This circuit is the thyristor-controlled reactor of the last note of this chapter.
+:::more **A heavy swing without friction:** goes out as far to the right as it came from the left.
+
+**Wrong turns**
+- 0 to 180.
+- Conduction 60°: 180 − 120: twice that ✓.
+- 240° for smaller α.
+
+**Finish:** conduction 2(180° − α) = 120°: from 120° to 240° ✓.
+
+**Why symmetrical around 180°?** Voltage positive till 180: current rises; then negative: falls the same way ✓: equal areas.
+
+**Average load power:** zero.
+
+**This circuit is the TCR** of the SVC ✓: last lesson of the chapter.
+
+**Below 90°:** if fired with short pulses: one SCR conducts more than 180°, the other never: dc in the coil ✓: danger.
+
+**Current size:** (V_m/ωL)(1 + cos α): at 120° half of the full peak.
+
+**Fundamental at 120°:** 39%.
+
+**Real coil (Q = 50):** φ = 88.9°.
 :::remember **Conducts 2(180° − α).**
 ```
 
@@ -351,6 +555,28 @@ $2.285 + \dfrac{0 - 0.990}{2} = 2.285 - 0.495 = 1.790$
 $\sqrt{1.790/3.1416} = \sqrt{0.570} = 0.755$
 :::answer
 $V_o = 0.755 \times 230 = $ **173.6 V.** (A resistor at the same 90° would get 162.6 V: the inductor keeps the thyristor on past $\pi$, so the load gets a little more.)
+:::more **A cart that rolls on after the push has ended,** even a bit uphill.
+
+**Wrong turns**
+- 162.6: R formula.
+- sin 2β = sin 220.9.
+- 130.9 in degrees in the bracket.
+
+**With β = 180°** the formula falls back to the R case ✓: test.
+
+**Where does β come from?** sin(β − φ) = sin(α − φ)e^(−(β − α)/tan φ) ✓: only by trial: therefore given.
+
+**Check:** sin 175.9° = 0.0715; sin 45° · e^(−2.285) = 0.707 · 0.1018 = 0.072 ✓.
+
+**Current zero for** 180 − 130.9 = 49° in each half cycle.
+
+**Is it still less than full?** Yes: 75%.
+
+**As α → 45°:** β → 225°: conduction 180° ✓.
+
+**Power** not from V²/Z: harmonics: I²R with the true current.
+
+**General lesson:** with L, area of the negative piece also counts in V_rms (squares), but gives power back.
 :::remember **V_o = V√[(β − α + ½ sin 2α − ½ sin 2β)/π].**
 ```
 
@@ -373,6 +599,22 @@ $I = 200/10 = 20$ A; $P = VI\cos\phi = 200 \times 20 \times 0.5 = 2000$ W: so 2 
 the current of a capacitive load leads, so a thyristor fired at $\alpha \ge 0$ always starts late; between pulses the capacitor holds its charge, so at each firing the current jumps; worked out cycle by cycle, the power is about 3 kW at $\alpha = 0$, rises to about 4 kW near $60°$, and falls to 2 kW only near $\alpha \approx 108°$
 :::answer
 None of the usual ranges is exactly right; GATE 2020 gave marks to all for this question. The answer its setters expected is **$60°$ to $180°$**, by the R-L rule with $|\phi| = 60°$. Learn the R-L rule, and remember that it is for **lagging** (inductive) loads.
+:::more **A rule borrowed from the wrong family:** the capacitor leads, the coil lags.
+
+**Wrong turns**
+- Believing the 60 to 180 as physics ✓: it is only what was expected.
+- 0 to 60.
+
+**Why is a phase controller with C bad?** At firing the capacitor's old voltage and the supply differ: current limited only by R: a jump: di/dt destroys the SCR ✓: so capacitors are switched only at the right moment: TSC.
+
+**What to learn from such a question?**
+1. Full power needs the switch always on.
+2. α_min = φ for lagging loads.
+3. If a question looks broken, take the textbook rule and go on: do not lose five minutes ✓.
+
+**Power check:** R = 5, X = 8.66: 20² · 5 = 2000 ✓.
+
+**"Marks to all"** happens in one or two questions per paper: leave none blank that has no penalty.
 :::remember **α_min = φ only holds for lagging loads.**
 ```
 
