@@ -59,10 +59,10 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'Tea, 1857, peasant risings and the Assamese awakening (1823–1905)', 'gs-as-tea-1857', 9) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'Assam in the freedom struggle (1905–1947)', 'gs-as-freedom', 10) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'Assam after 1947: new states, language, the Assam Movement and Bodoland', 'gs-as-after-1947', 11) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'History of Assam: one-page revision', 'gs-as-history', 12) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'History of Assam: ten things on a table (short revision)', 'gs-as-history', 12) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'Assamese literature: from the Charyapadas to the Jnanpith', 'gs-as-literature', 13) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'Sankardeva, the Satras and the living culture of Assam', 'gs-as-sankardeva', 14) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'Literature and culture: one-page revision', 'gs-as-culture', 15) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'Literature and culture: the wet library (short revision)', 'gs-as-culture', 15) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'Land, rivers, bridges and floods: one boat trip', 'gs-as-land', 16) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'National parks, sanctuaries and wildlife', 'gs-as-geography', 17) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'Assam''s economy: tea, oil, silk and power', 'gs-as-economy', 18) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
@@ -12470,49 +12470,126 @@ The **pro-talk ULFA** (Arabinda Rajkhowa), the **Government of India** and the *
 **Most likely to be asked:** Accord cut-offs; IMDT 2005; CMs with periods; Art 371A/371B; 21 Jan 1972; Bodo accords; ULFA accord 2023; first woman CM; Bhasha Shahid Divas 19 May; Sixth Schedule councils (BTC, Karbi Anglong, Dima Hasao).
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-as-history'), 1, 'History of Assam: one-page revision', '## Why Assam GK
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-as-history'), 1, 'History of Assam: ten things on a table (short revision)', '**Pori**, 12, has to show the history of Assam at her school exhibition. She has only one table. Her grandfather **Abani**, once a guide in Sivasagar, says: "Good. Then put ten things on it, in a row. Each thing must push the next one."
 
-In 2023, AEGCL asked about 10 Assam questions and APGCL about 6 (writers, freedom fighters, wildlife, ministers). Expect at least 8–10 in 2027. These notes keep to the facts APSC has asked and the facts around them.
+That is this lesson: 800 years, ten things. (The long lessons have every king and every battle. This is the short one, for the last days. In 2023 AEGCL asked about 10 questions on Assam and APGCL about 6.)
 
-## Ahom kingdom (1228–1826)
+## Things 1 and 2: A pair of boots and a boat
 
-```remember
-- Founded by **Sukaphaa** (1228), who came from Mong Mao over the Patkai hills. **2 December** is celebrated as **Sukaphaa Divas / Asom Divas**.
-- **Lachit Borphukan** defeated the Mughals at the **Battle of Saraighat (1671)**. **24 November** = Lachit Divas; the best NDA cadet gets the Lachit Borphukan gold medal.
-- **Gadadhar Singha** (1681–96) built the **Dhodar Ali** road (Kamargaon in Golaghat to Joypur in Dibrugarh) using labour of the poor (*dhodar* = idle).
-- **Rudra Singha** (1696–1714) built the **Jaysagar** tank in memory of his mother **Jaymati**.
-- **Rang Ghar** (Sivasagar): built by **Pramatta Singha** — called the oldest amphitheatre of Asia.
-- **Moamoria rebellion** (late 18th century) weakened the Ahoms; Burmese invasions followed.
-- **Treaty of Yandabo (24 February 1826)**: ended the First Anglo-Burmese War; Assam came under the **British**.
+**The boots.** In **1228** a prince with tired feet comes down from the Patkai hills. His name is **Sukaphaa**. He left his home, **Mong Mao**, 13 years ago with about 9,000 people. He doesn''t burn the villages that he finds. He eats with them, marries among them and asks how rice is grown here. So his small group becomes a kingdom, the **Ahoms**, which will last 600 years. The day he came, **2 December**, is **Asom Divas**.
+
+**A rich valley has a rich neighbour.** The Mughals wanted it and came again and again. In 1663 the Ahoms had to sign a shameful peace.
+
+**The boat.** The new general is **Lachit Borphukan**. He knows that on open land the Mughal horses will win. *So he makes them fight on water,* where the river is narrow, at **Saraighat** near Guwahati. It is **1671**. He is burning with fever, and his men begin to row back. He has himself carried into a boat and goes forward alone. They turn and follow him, and the Mughal army has to go home.
+
+His birthday, **24 November**, is **Lachit Divas**. The best cadet of the **NDA** gets a **gold medal** in his name.
+
+```example Two days in winter
+Asom Divas and Lachit Divas are on (A) 24 November and 2 December (B) 2 December and 24 November (C) 26 January and 2 December (D) 2 December and 15 August
+:::given two days, two heroes
+:::find the right order
+:::idea Asom Divas belongs to the man who **began** Assam as one land. Lachit Divas is his own birthday.
+:::step Sukaphaa crosses the Patkai hills.
+2 December
+:::step Lachit is born.
+24 November
+:::answer **(B)**
+:::remember See which name the question puts first. (A) has the same dates, turned around.
 ```
 
-## British period and freedom struggle
+## Things 3, 4 and 5: A closed mouth, a road, a tank
 
-```remember
-- **1874:** Assam separated from Bengal and made a **Chief Commissioner''s province** (capital Shillong).
-- 1905–1912: part of Eastern Bengal and Assam (Partition of Bengal).
-- **Maniram Dewan** and **Piyali Baruah**: hanged in **1858** for their role in the 1857 revolt.
-- **Phulaguri Dhewa (1861)**, Nagaon: peasants'' uprising against taxes on betel nut and opium.
-- **Chandradhar Barua** (poet of the Jonaki era, Asam Sahitya Sabha president) represented Assam at the **First Round Table Conference (1930)** in London.
-- **Kanaklata Barua** (17) was shot leading a procession to hoist the flag at Gohpur police station in the Quit India Movement (**1942**); with **Mukunda Kakati**.
-- **Gopinath Bordoloi**, first Chief Minister of Assam, fought the grouping plan of the Cabinet Mission (1946) and kept Assam in India; **Bharat Ratna (1999)**, called **Lokapriya**.
-- Sobriquets: **Tarun Ram Phukan – Deshbhakta**; **Nabin Chandra Bordoloi – Karmaveer**; **Gopinath Bordoloi – Lokapriya**.
+**The closed mouth.** After Lachit died, the nobles made and killed one king after another. The best prince, **Gadapani**, was hiding in the Naga hills. The soldiers took his wife, **Jaymati**, and tortured her for days: *Where is he?* She died and did not say it.
+
+**The road.** Because she was silent, he lived and became king: **Gadadhar Singha** (1681 to 1696). The land needed order. He built a long road, from Kamargaon in Golaghat to Joypur in Dibrugarh. Who built it? Those who did no work were made to work. *Dhod* means lazy, so it is the **Dhodar Ali**, the road of the lazy.
+
+**The tank.** Their son was **Rudra Singha** (1696 to 1714). He was the richest of all the kings, but he did not forget. For his mother he dug a lake: the **Jaysagar** tank in Sivasagar. *Jay-mati, Jay-sagar: the name tells you.*
+
+A later king, **Pramatta Singha**, wanted to watch the Bihu games. He built the **Rang Ghar** of brick, with a roof like a boat turned upside down. It is called one of the oldest amphitheatres of Asia. *Rang = joy.*
+
+```example Father, mother, son
+The Jaysagar tank was built by (A) Gadadhar Singha (B) Rudra Singha (C) Pramatta Singha (D) Sukaphaa
+:::given four kings
+:::find who dug it
+:::idea Ask *for whom*, and then you know *by whom*.
+:::step The name has Jaymati in it. Who builds a lake for a mother?
+her son
+:::step Her husband Gadadhar built the road, and Pramatta the pavilion.
+two traps
+:::answer **(B) Rudra Singha**
+:::remember Husband: road. Son: tank. Later: Rang Ghar.
 ```
 
-## After independence
+## Things 6 and 7: A broken pot and a sheet of paper
 
-```remember
-- **Assam Movement (1979–85)** against illegal immigration, led by **AASU**; ended with the **Assam Accord (15 August 1985)**; cut-off date for detecting foreigners: **25 March 1971**.
-- States carved out of Assam: Nagaland (1963), Meghalaya (1972), and Mizoram and Arunachal Pradesh (UTs 1972; states 1987).
-- Capital moved from Shillong to **Dispur** (1972–73).
+**The broken pot.** So much building needs hands. Every man had to work for the king. Those who said "I bow only to God" were beaten. They were the followers of the Mayamara Satra. From 1769 they rose again and again: the **Moamoria rebellion**. Thousands died or ran away. *The kingdom was not broken from outside. It had cracks first.*
+
+Then the **Burmese** came, three times. The old people still speak of *Manor din*, the days of the Burmese.
+
+**The paper.** The British in Bengal did not like the Burmese so near. They fought them and won. On **24 February 1826**, in a village called **Yandabo**, Burma signed: *Assam is no longer ours.* It was the end of the **First Anglo-Burmese War**. But nobody gave Assam back to the Assamese. The **British** kept it.
+
+> "They came to help, and stayed?" asks Pori.
+> "For 121 years," says her grandfather.
+
+## Thing 8: A tea leaf with a rope around it
+
+**Maniram Dewan** had shown the British where wild tea grows. Later he saw what they did with the land. In 1857, when the soldiers of India rose, he wrote secret letters from Calcutta. The letters were caught. In **1858** he and his friend **Piyali Baruah** were **hanged** in Jorhat.
+
+**In 1861** the farmers of **Phulaguri**, in Nagaon, had enough. They were not allowed to grow opium any more, and there was talk of a tax even on betel nut. They came together, and a British officer was killed. *Dhewa* means a rush of people: **Phulaguri Dhewa**, the first big rising of farmers in Assam.
+
+**And who governed?** At first Assam was only a far corner of Bengal. It had grown too big and too rich for that. So in **1874** it became a province of its own under a **Chief Commissioner**, with **Shillong** as capital. From **1905 to 1912**, when Bengal was cut into two, Assam was tied to the eastern half. *Alone, tied, and alone again.*
+
+## Thing 9: A flag with a hole
+
+**London, 1930.** The British invite Indians to talk: the **First Round Table Conference**. From Assam comes a poet, **Chandradhar Barua**.
+
+**Gohpur, 20 September 1942.** Gandhi has said "Quit India". A procession walks to the police station to put up the flag. In front is a girl of **17**, **Kanaklata Barua**. "Stop," says the officer. She doesn''t. She is shot. Before the flag touches the ground, **Mukunda Kakati** takes it, and he is shot too. *But the flag went up.*
+
+**1946: a danger on paper.** Before leaving, the British plan (the **Cabinet Mission**) puts the provinces into **groups**. Assam would be in one group with Bengal, and could have been lost to Pakistan. One man said no and fought it from door to door, and Gandhi stood by him: **Gopinath Bordoloi**. *That is why Assam is in India today.* He became the first Chief Minister, and in **1999** he got the **Bharat Ratna**.
+
+**What the people called them:**
+
+- **Lokapriya**, loved by the people (*lok* = people): **Gopinath Bordoloi**
+- **Deshbhakta**, lover of the country: **Tarun Ram Phukan**
+- **Karmaveer**, hero of work: **Nabin Chandra Bordoloi**
+
+```example Two Bordolois
+"Karmaveer" is the title of (A) Gopinath Bordoloi (B) Nabin Chandra Bordoloi (C) Tarun Ram Phukan (D) Bishnuram Medhi
+:::given two men with the same surname
+:::find who is Karmaveer
+:::idea Fix the famous one first, and the other name goes to the other man.
+:::step Gopinath is written on the airport of Guwahati: *Lokapriya Gopinath Bordoloi*.
+not him
+:::step The other Bordoloi.
+Nabin Chandra
+:::step Phukan is Deshbhakta, Medhi is the iron man.
+traps
+:::answer **(B)**
+:::remember The airport tells you the first one.
 ```
 
-## How the exam asks it
+## Thing 10: A pair of scissors and a torch
+
+**The scissors.** In 1947 Assam was much bigger than on today''s map. The hill people had other languages and other customs, and they were afraid of being swallowed. So the map was cut, piece by piece:
+
+- **1963: Nagaland**
+- **1972: Meghalaya**. And with it went **Shillong**, the capital! So Assam had to find a new one: **Dispur**, in Guwahati (1972 to 1973).
+- **1987: Mizoram** and **Arunachal Pradesh** became States. (Since 1972 they had been Union Territories.)
+
+**The torch.** In 1979 people found thousands of foreign names in a voters'' list. "Who will decide in our own land in twenty years?" The students'' union, **AASU**, began the **Assam Movement**. It went on for **six years**. On **15 August 1985**, at night, the **Assam Accord** was signed. Whoever came on or after **25 March 1971** has to go. *Why this day? That night the army began to kill in East Pakistan, and people started to run.*
+
+> The table is full. "There is place for one more," says Pori, and she puts down a small mirror. "What is that?" "The next one," she says.
+
+## Short summary for the exam
 
 ```remember
-- Sukaphaa founded the Ahom kingdom (1228); 2 December = Asom Divas.
-- Lachit Borphukan won Saraighat (1671); 24 November = Lachit Divas.
-- Treaty of Yandabo, 1826; Assam Accord, 15 August 1985 (cut-off 25 March 1971).
+- **1228** **Sukaphaa**, from Mong Mao; **2 December** Asom Divas. **1671** **Saraighat**, **Lachit Borphukan**; **24 November** Lachit Divas, NDA gold medal.
+- **Gadadhar Singha:** Dhodar Ali. **Rudra Singha:** Jaysagar, for his mother **Jaymati**. **Pramatta Singha:** Rang Ghar.
+- **Moamoria rebellion** → Burmese → **Yandabo, 24 February 1826** → British.
+- **1858** Maniram Dewan and Piyali Baruah hanged. **1861** Phulaguri Dhewa. **1874** Chief Commissioner''s province, Shillong. 1905 to 1912 with Eastern Bengal.
+- **1930** Chandradhar Barua in London. **1942** Kanaklata Barua and Mukunda Kakati, Gohpur. **1946** Bordoloi against grouping; Bharat Ratna **1999**.
+- Lokapriya **Gopinath Bordoloi**, Deshbhakta **Tarun Ram Phukan**, Karmaveer **Nabin Chandra Bordoloi**.
+- Nagaland **1963**, Meghalaya **1972**, Mizoram and Arunachal **1987**. **Assam Accord 15 August 1985**, date **25 March 1971**.
 ```
 
 **Typical APSC question:** The Battle of Saraighat (1671) was won by (A) Sukaphaa (B) Lachit Borphukan (C) Rudra Singha (D) Gadadhar Singha. Answer: (B)
@@ -13846,51 +13923,164 @@ Bihu comes **three times** a year, linked to the **farming cycle**:
 **Most likely to be asked:** Samhati–satra match; Barpeta elected head; Namghar roles; Sattriya features; tribal dances and dresses; Sankardeva''s birthplace and Patbausi; Mani-Kanchan Sanjog; tribe population order.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-as-culture'), 1, 'Literature and culture: one-page revision', '## Assamese literature
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-as-culture'), 1, 'Literature and culture: the wet library (short revision)', 'In a small library in Nagaon the roof leaked in the night. In the morning **Mridula**, the new librarian, finds a hundred old books lying on the floor. She must put them back in order. But in which order? The names mean nothing to her. An old reader, **Khagen-koka**, sits down beside her.
 
-```remember
-**Jnanpith Award winners from Assam:**
-- **Birendra Kumar Bhattacharya** (1979) — *Mrityunjay*
-- **Mamoni Raisom (Indira) Goswami** (2000)
-- **Nilmani Phukan** (2021, poet)
-Homen Borgohain did **not** win the Jnanpith (he won the Sahitya Akademi for *Pita Putra*).
+> "Don''t learn the names," he says. "Ask each book who its father was. Most of them are one family."
+
+(The long lessons on literature and on Sankardeva have the full story. This is the short one, for the last days.)
+
+## Part 1: The songs on bark
+
+Khagen-koka picks up the thickest book, the **Kirtan Ghosha**.
+
+500 years ago, prayer in Assam was in Sanskrit, and it belonged to the priests. **Srimanta Sankardev** (1449 to 1568) said: *one God, and everybody may call Him by name, in his own language.* That is **Ekasarana Dharma**, "shelter in One".
+
+**But how do you teach people who can''t read?** You sing, you act, you dance. So he made three things:
+
+- **Borgeet**, songs for singing together.
+- **Bhaona**, theatre in the open. The written play is called **Ankiya Naat**. It speaks in three ways at once: talk and storytelling, songs, and Sanskrit verses.
+- a dance, which today is **Sattriya**. First only the **male monks** danced it, as a prayer. Their floor exercises are called **Mati Akhora** (*mati* = ground). In **2000** it became a **classical dance** of India.
+
+His best pupil was **Madhavdev**. He came to defeat the teacher in an argument, and stayed for life. The houses where their monks live are the **satras**, and most of the great ones are on the river island **Majuli**.
+
+```example Whose play is it?
+Which of these plays was NOT written by Sankardev? (A) Kaliya Daman (B) Parijat Harana (C) Arjun Bhanjan (D) Ram Vijay
+:::given four Ankiya Naats
+:::find the one by somebody else
+:::idea The teacher wrote about the great deeds of Krishna and Rama. The pupil loved the **naughty child** Krishna.
+:::step Kaliya Daman: Krishna defeats the snake. Parijat Harana: he brings a tree from heaven. Ram Vijay: Rama wins.
+great deeds, Sankardev
+:::step Arjun Bhanjan: little Krishna, tied to a mortar by his mother, pulls down two *arjun* trees.
+naughty child, Madhavdev
+:::answer **(C) Arjun Bhanjan**
+:::remember In the same way: **Kirtan** Ghosha is Sankardev''s, **Naam** Ghosha is Madhavdev''s.
 ```
 
-| Writer | Work |
-|---|---|
-| Birendra Kumar Bhattacharya | *Mrityunjay*, *Iyaruingam* (Sahitya Akademi 1961: the first Assamese **novel** to win it; the first Assamese winner of all was Jatindranath Duwara''s poems *Bana Phul*, 1955) |
-| Homen Borgohain | *Pita Putra*, *Aatmanusandhan* |
-| Syed Abdul Malik | *Aghari Atmar Kahini*, *Dhanya Nara Tanu Bhal* |
-| Debendranath Acharya | *Jangam* |
-| Chandra Prasad Saikia | *Maharathi* |
-| Nirupama Borgohain | *Abhijatri* |
-| Kanchan Baruah | *Asimat Jar Heral Seema* |
-| Mamoni Raisom Goswami | *Datal Hatir Uye Khowa Howdah*, *Mamore Dhora Tarowal* |
-| Lakshminath Bezbaroa | *O Mur Apunar Desh* (state song), "father of the Assamese short story" (Rasaraj) |
-| Jyoti Prasad Agarwala | *Joymati* (1935) — first Assamese film; called **Rupkonwar** |
-| Bishnu Prasad Rabha | **Kalaguru** |
-| Bhupen Hazarika | singer–composer, **Sudhakantha**; Bharat Ratna 2019, Dadasaheb Phalke 1992 |
+**The limit:** all this was written by hand on **sanchipat**, the bark of the agarwood tree. Bark breaks, and insects eat it.
 
-**Poets and their titles:** Kamalakanta Bhattacharya – **Agni Kavi**; Parvati Prasad Baruah – **Geeti Kavi**; Ratnakanta Borkakoti – **Sewali Kavi**; Raghunath Choudhary – **Bihogi Kavi**; Rudra Baruah – **Luit Konwar**; Binanda Chandra Baruah – **Dhwani Kavi**.
+## Part 2: One family from Tezpur
 
-## Neo-Vaishnavism and culture
+> "And now comes the family," says Khagen-koka, and puts four things in a row.
 
-```remember
-- **Srimanta Sankardev** (1449–1568) founded **Ekasarana Dharma**; created **Bhaona** (theatre, the play is an **Ankiya Naat**), **Borgeet** and **Sattriya** dance (a classical dance since 2000). His chief disciple: **Madhavdev**.
-- **Kirtan Ghosha** (Sankardev) — first retrieved and printed by **Haribilash Agarwala** from the original written on **sanchipat** (bark of the agarwood tree).
-- **Majuli**: river island, the centre of satras (monasteries).
-- Festivals: **Bihu** (Rongali/Bohag in April, Kongali/Kati in October, Bhogali/Magh in January); **Ambubachi Mela** at **Kamakhya** (June); **Ali-Aye-Ligang** (Mising); **Baishagu** (Bodo); **Me-Dam-Me-Phi** (Ahom, 31 Jan).
-- Assam''s GI tags include Assam tea (logo), muga silk, Joha rice, Tezpur litchi, Karbi Anglong ginger, Kaji Nemu, Boka Chaul, Chokuwa rice, gamosa, Majuli masks and Majuli manuscript painting.
-- Trap: the GI for **Bhut Jolokia** ("Naga Mircha", 2008) belongs to **Nagaland**, not Assam.
-- Folk theatres of India: Tamasha – Maharashtra; Therukoothu – Tamil Nadu; Theyyam – Kerala; Jatra – West Bengal; **Bhaona – Assam**; Dashavatar – Goa/Konkan.
+**The grandfather, Haribilash Agarwala.** His people were traders from Rajasthan who had become fully Assamese. He found the old Kirtan Ghosha on bark and was the **first to print it**. *H for Haribilash, H for holy book.*
+
+**His son, Chandra Kumar Agarwala.** As a student in Calcutta he heard people say that Assamese was only a kind of Bengali. With his friends he started a magazine, ***Jonaki*** (firefly), in 1889.
+
+**The friend, Lakshminath Bezbaroa.** He made people laugh, so he is **Rasaraj**, king of humour. He is the **father of the Assamese short story**. He also wrote ***O Mur Apunar Desh***, "O my own country", which is the **State song**. And he wrote a play about brave **Joymati**, who died under torture and did not tell where her husband was.
+
+**The grandson, Jyoti Prasad Agarwala.** He took that play of Bezbaroa and made it into the **first Assamese film**, ***Joymati*, 1935**. Songs, plays, films: whatever he touched became beautiful. So he is **Rupkonwar**, prince of beauty (*rup* = beauty).
+
+*So: who made the film? Jyoti Prasad. Whose play was it? Bezbaroa''s. APSC asks both.*
+
+**His friend, Bishnu Prasad Rabha:** painter, actor, singer, dancer, fighter. A teacher of all arts: **Kalaguru** (*kala* = art).
+
+**And the boy whom the two of them brought to the microphone: Bhupen Hazarika.** He was about ten. His voice was like nectar, so he became **Sudhakantha** (*sudha* = nectar, *kantha* = throat). **Dadasaheb Phalke Award 1992, Bharat Ratna 2019.** He got the Padma Bhushan and the Padma Vibhushan too.
+
+> "Five minutes," says Mridula, "and I know six people."
+
+## Part 3: Six novels on the floor
+
+> "Now pick up the wet ones. For each one, ask only: what is it about?"
+
+- ***Pita Putra*** means **father and son**. A father in the village, sons who think in a new way. **Homen Borgohain.** He also wrote *Aatmanusandhan*, "search for myself", about his own life.
+- ***Aghari Atmar Kahini***, the story of a **homeless soul**. **Syed Abdul Malik.** He, a Muslim, also wrote the life of Sankardev as a novel: *Dhanya Nara Tanu Bhal*.
+- ***Jangam***, the **moving ones**. In the Second World War thousands of Indians walked home from Burma through the jungle. **Debendranath Acharya.**
+- ***Maharathi***, the **great warrior**: Karna of the Mahabharata. **Chandra Prasad Saikia.**
+- ***Abhijatri***, the **traveller**: the life of Chandraprabha Saikiani, who fought for women. **Nirupama Borgohain.** *A woman writes about a woman.*
+- ***Mrityunjay***, **victory over death**: village people in **1942**, in the **Quit India** struggle, plan to throw a train of soldiers off the rails. **Birendra Kumar Bhattacharya.**
+
+One more, thin and much read: ***Asimat Jar Heral Seema***, a love story of the hills by **Kanchan Baruah**.
+
+```example The six novels
+Match: a. Homen Borgohain, b. Syed Abdul Malik, c. Debendranath Acharya, d. Chandra Prasad Saikia with 1. Maharathi, 2. Jangam, 3. Pita Putra, 4. Aghari Atmar Kahini
+:::given four writers and four novels
+:::find the pairs
+:::idea Begin with the surest pair and strike it out. Then the next one is easier.
+:::step Homen Borgohain, father and son.
+a and 3
+:::step Malik, the homeless soul.
+b and 4
+:::step Two are left: who walked, who fought? *Acharya walked, Saikia fought.*
+c and 2, d and 1
+:::answer **a-3, b-4, c-2, d-1**
+:::remember In AEGCL 2023 all six were asked in one question.
 ```
 
-## How the exam asks it
+## Part 4: The three who got the biggest prize
+
+The **Jnanpith** is the highest prize for a writer in India. Three came to Assam:
+
+1. **1979, Birendra Kumar Bhattacharya**, for ***Mrityunjay***.
+2. **2000, Mamoni Raisom Goswami** (her real name: Indira Goswami). She became a widow very young, and wrote about widows and the poor: *Datal Hatir Uye Khowa Howdah*, the seat on the elephant''s back, eaten by termites, and *Mamore Dhora Tarowal*, the rusty sword.
+3. **2021, Nilmani Phukan**, the quiet **poet**.
+
+*The trap is **Homen Borgohain**.* Famous, but **no Jnanpith**. He got the **Sahitya Akademi**, for *Pita Putra*.
+
+**And who was first at the Sahitya Akademi?** In 1955 a book of poems, ***Bana Phul*** by **Jatindranath Duwara**. In 1961 the first **novel**, ***Iyaruingam***, again by Birendra Kumar Bhattacharya. He had been a teacher among the Nagas, and the word means "people''s rule". *So he has two: Iyaruingam for the Akademi, Mrityunjay for the Jnanpith.*
+
+## Part 5: The poets and the names people gave them
+
+> "Why has every poet a second name?" asks Mridula.
+> "Because we loved them. The name tells what they wrote about. Hear it, and you know."
+
+Walk with him through one evening by the river:
+
+- The sun goes down like **fire**: **Agni Kavi**, **Kamalakanta Bhattacharya**. His poems burned for the country.
+- **Birds** fly home: **Bihogi Kavi**, **Raghunath Choudhary**. He wrote *Keteki*.
+- Somebody hums a **song**: **Geeti Kavi**, **Parvati Prasad Baruah**. *Geet = song.*
+- **Sewali** flowers open in the dark: **Sewali Kavi**, **Ratnakanta Borkakoti**.
+- A conch **sounds** far away: **Dhwani Kavi**, **Binanda Chandra Baruah**. *Dhwani = sound.*
+- And the river itself, the **Luit**: **Luit Konwar**, its prince, **Rudra Baruah**.
+
+Two names of leaders come in the same questions: **Asom Kesari**, the lion of Assam, is **Ambikagiri Raichoudhury**. **Lauha Manab**, the iron man, is **Bishnuram Medhi**, the second Chief Minister.
+
+```example Six poets, one pair is enough
+In a question with six poets, option (A) begins with "Kamalakanta: Agni Kavi", and (B), (C), (D) begin with other names for him. What do you do?
+:::given one pair that you surely know
+:::find the fastest way
+:::idea In a matching question you need not know all. One sure pair often leaves only one option.
+:::step Fire is Kamalakanta. Strike out every option without it.
+only (A) is left
+:::step Check with a second sure one: birds, Raghunath Choudhary.
+it fits
+:::answer **(A), in twenty seconds**
+:::remember Fire, birds, song, flower, sound, river.
+```
+
+## Part 6: The year outside the window
+
+The books are dry. Outside it is the season of...
+
+**Three Bihus follow the rice.** *What is in the granary? That is the whole secret.*
+
+- **April, before sowing:** new year, dance, colour. **Rongali** or Bohag Bihu.
+- **October:** the rice stands green in the field and the **granary is empty**. Nobody feasts. People light small **lamps in the field**. **Kongali** or Kati Bihu (*kongal* = poor).
+- **January, after the harvest:** the granary is full. Eat! **Bhogali** or Magh Bihu (*bhog* = feast).
+
+**The others, each with its people:**
+
+- **Ali-Aye-Ligang**: the **Mising**, when the first seed is put into the ground, February.
+- **Baishagu**: the **Bodo**, in spring.
+- **Me-Dam-Me-Phi**: the **Ahom** remember their dead, **31 January**.
+- **Ambubachi Mela**: the temple of **Kamakhya** in **June**, when the earth rests.
+
+**What only Assam can sell under its name (GI tag):** Assam tea, **muga** silk, the **gamosa**; the rices **Joha** (it smells sweet), **Boka Chaul** (you put it in cold water and it is ready) and **Chokuwa**; **Kaji Nemu** (the long lemon), Tezpur **litchi**, Karbi Anglong **ginger**; and from Majuli the **masks** and the **manuscript painting**. *Trap: the hot chilli **Bhut Jolokia** has its tag, as Naga Mircha, from **Nagaland**, 2008.*
+
+**Folk theatre of other States**, asked together with Bhaona: **Tamasha** in Maharashtra, **Jatra** in West Bengal, **Therukoothu** (street play) in Tamil Nadu, **Theyyam** in Kerala, **Dashavatar** in Goa and Konkan.
+
+**Musicians and film people from the papers:** **Parween Sultana** sings, **Prabhat Sharma** plays the flute, **Indira P. P. Bora** dances, and **Tanmoy Bose** of Kolkata plays the tabla. The film *Anunaad* was made by **Reema Borah**, and *Village Rockstars* by **Rima Das**.
+
+> In the evening the shelves are full again. Mridula has put them not by the alphabet but by the story. "Nobody will find anything," laughs Khagen-koka. "I will," she says.
+
+## Short summary for the exam
 
 ```remember
-- Jnanpith from Assam: Birendra Kumar Bhattacharya (1979), Mamoni Raisom Goswami (2000), Nilmani Phukan (2021).
-- Sankardev: Ekasarana Dharma, Bhaona, Borgeet, Sattriya.
-- Titles: Rupkonwar (Jyoti Prasad Agarwala), Kalaguru (Bishnu Prasad Rabha), Sudhakantha (Bhupen Hazarika).
+- **Sankardev** (1449 to 1568): Ekasarana Dharma, Borgeet, Bhaona (play = Ankiya Naat), Sattriya (classical, **2000**). Pupil: **Madhavdev** (*Naam Ghosha*, *Arjun Bhanjan*). **Kirtan Ghosha** first printed by **Haribilash Agarwala**.
+- **Jyoti Prasad Agarwala = Rupkonwar**, first film *Joymati* (1935), from a play of **Bezbaroa**. **Bishnu Rabha = Kalaguru**. **Bhupen Hazarika = Sudhakantha**, Phalke 1992, Bharat Ratna 2019. **Bezbaroa = Rasaraj**, *O Mur Apunar Desh*.
+- **Jnanpith:** Birendra Kumar Bhattacharya **1979**, Mamoni Raisom Goswami **2000**, Nilmani Phukan **2021**. Not Homen Borgohain.
+- **Novels:** Pita Putra (Homen Borgohain), Aghari Atmar Kahini (Malik), Jangam (Acharya), Maharathi (Saikia), Abhijatri (Nirupama Borgohain), Mrityunjay (Bhattacharya, **1942**), Asimat Jar Heral Seema (Kanchan Baruah).
+- **Poets:** fire Kamalakanta, birds Raghunath, song Parvati Prasad, sewali Ratnakanta, sound Binanda Chandra, Luit Rudra Baruah.
+- **Bihu:** Rongali April, **Kongali October (lamps, empty granary)**, Bhogali January.
 ```
 
 **Typical APSC question:** Who is known as Rupkonwar? (A) Bishnu Prasad Rabha (B) Bhupen Hazarika (C) Jyoti Prasad Agarwala (D) Lakshminath Bezbaroa. Answer: (C)
