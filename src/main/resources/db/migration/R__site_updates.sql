@@ -1401,4 +1401,5 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-31-sequential-full', 1, 'chapter', 'Ch 3. Flip-flops, counters and timers', 'Analog & Digital', '/study/analog-digital/c/sequential-circuits'),
   ('2026-12-31-transistors-full', 1, 'chapter', 'Ch 6. Transistors and amplifiers', 'Analog & Digital', '/study/analog-digital/c/transistors-amplifiers'),
   ('2026-12-31-vector-calculus-why', 1, 'chapter', 'Ch 4. Vector calculus', 'Maths book', '/study/engineering-maths/c/vector-calculus'),
-  ('2027-01-01-growing-mocks-base-first', 1, 'page', 'GATE plan', '', '/gate');
+  ('2027-01-01-growing-mocks-base-first', 1, 'page', 'GATE plan', '', '/gate'),
+  ('2027-01-01-growing-mocks-base-first', 2, 'pr', 'Content PR #255', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/255');
