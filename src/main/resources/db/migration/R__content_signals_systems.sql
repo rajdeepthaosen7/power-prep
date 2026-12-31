@@ -19245,17 +19245,31 @@ Four ramps, but the signal is a simple roof with a flat top: up from 1 to 2, fla
 ', '**Answer: (C) 2.0.**
 
 ### The idea
-Three changes, one after the other. Shift: energy the same. Squeezed to half the time: half the energy. Double height: four times the energy.
+The **energy** of a signal is the area under its square, $E = \int x^2(t)\,dt$. Three things are done to the signal here. Look at each one alone:
 
-### This question
-$\dfrac{4}{2} = 2$. Option **(C)**.
+- **Shift** in time ($-1$): the picture moves, the area does not change.
+- **Squeeze** in time ($2t$): the signal runs twice as fast, so it lasts half as long. The area is halved.
+- **Height** times 2: the square becomes 4 times larger.
+
+```formula
+$$\text{energy of } A\,x(at + b) = \frac{A^2}{|a|}\,E$$
+```
+
+### This question, step by step
+1. $A = 2$, $a = 2$, $b = -1$.
+2. $\dfrac{2^2}{2} = 2$.
+3. $c = $ **2.0**, option **(C)**.
+
+### Check
+Put $\tau = 2t - 1$, so $dt = d\tau/2$: $\int 4x^2(2t - 1)\,dt = 4\times\frac12\int x^2(\tau)\,d\tau = 2E$ ✓.
 
 ### Why not the others
-- **(B) 1** thinks double height and half time cancel. The great trap: height counts **squared**.
-- **(D)** forgets the squeezing. **(A)** the height.
+- **(D) 4.0** counts only the height. This is the main trap.
+- **(A) 0.5** counts only the squeezing.
+- **(B) 1.0** takes the height without the square: $2/2$.
 
 ```remember
-**$Ax(at+b)$: energy × $\dfrac{A^2}{|a|}$.** The $b$ never matters.
+Height counts **squared**, speed counts **once** and divides, a shift counts nothing.
 ```
 ', 'READY', 'NAT', 1.95, 2.05, 2, 'UNVERIFIED', 'gate-2024-53', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -19263,17 +19277,31 @@ $\dfrac{4}{2} = 2$. Option **(C)**.
 ', solution_md = '**Answer: (C) 2.0.**
 
 ### The idea
-Three changes, one after the other. Shift: energy the same. Squeezed to half the time: half the energy. Double height: four times the energy.
+The **energy** of a signal is the area under its square, $E = \int x^2(t)\,dt$. Three things are done to the signal here. Look at each one alone:
 
-### This question
-$\dfrac{4}{2} = 2$. Option **(C)**.
+- **Shift** in time ($-1$): the picture moves, the area does not change.
+- **Squeeze** in time ($2t$): the signal runs twice as fast, so it lasts half as long. The area is halved.
+- **Height** times 2: the square becomes 4 times larger.
+
+```formula
+$$\text{energy of } A\,x(at + b) = \frac{A^2}{|a|}\,E$$
+```
+
+### This question, step by step
+1. $A = 2$, $a = 2$, $b = -1$.
+2. $\dfrac{2^2}{2} = 2$.
+3. $c = $ **2.0**, option **(C)**.
+
+### Check
+Put $\tau = 2t - 1$, so $dt = d\tau/2$: $\int 4x^2(2t - 1)\,dt = 4\times\frac12\int x^2(\tau)\,d\tau = 2E$ ✓.
 
 ### Why not the others
-- **(B) 1** thinks double height and half time cancel. The great trap: height counts **squared**.
-- **(D)** forgets the squeezing. **(A)** the height.
+- **(D) 4.0** counts only the height. This is the main trap.
+- **(A) 0.5** counts only the squeezing.
+- **(B) 1.0** takes the height without the square: $2/2$.
 
 ```remember
-**$Ax(at+b)$: energy × $\dfrac{A^2}{|a|}$.** The $b$ never matters.
+Height counts **squared**, speed counts **once** and divides, a shift counts nothing.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.95, nat_max = 2.05, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -20592,19 +20620,28 @@ Any straight line from 0 to $A$, up or down: mean square $\dfrac{A^2}{3}$. Half 
 ', '**Answer: (C) 6.**
 
 ### The idea
-*Mean square*: square each level, weigh it with the time it stands, divide by the period.
+**Mean square** means: first square, then take the average. It tells how much **heat** a voltage or current makes in a 1 Ω resistor. For a waveform with flat pieces it is easy:
+
+```formula
+$$\text{mean square} = \frac{\sum(\text{level})^2\times(\text{time})}{\text{period}}$$
+```
 
 ### This question, step by step
-1. Period: from −0.3 to 3.7: 4 s
-2. $16\times1+4\times2+0\times1 = 24$
-3. $\dfrac{24}{4} = 6$. Option **(C)**.
+1. Find one full period. The step to 4 begins at −0.3, and the next one at 3.7. So $T = 3.7 + 0.3 = 4$.
+2. Level 4 lasts from −0.3 to 0.7, that is 1 s: $4^2\times1 = 16$.
+3. Level −2 lasts from 0.7 to 2.7, that is 2 s: $(-2)^2\times2 = 8$.
+4. Level 0 lasts 1 s: nothing.
+5. Sum 24, divided by 4: **6**, option **(C)**.
 
 ### Why not the others
-- **(A) 4** forgets the negative part. The great trap: squared it counts as plus.
-- **(D) 8** divides by 3 (forgets the pause). **(B)** no.
+- **(A) 4** counts the −2 as negative: $(16 + 0)/4$, or it forgets that piece. A square is never negative. This is the main trap.
+- **(D) 8** divides by 3 s: the time at level 0 was left out. It belongs to the period too.
+- **(B) 5** takes the −2 for only 1 s: $(16 + 4)/4$.
+
+If the question asked for the **rms** value, the root would follow: $\sqrt6 = 2.45$. Here it does not.
 
 ```remember
-**Pauses count in the period.** And no root here: *mean square*, not r.m.s. ($\sqrt6 = 2.45$).
+Square, add up over the **whole** period, divide. Root only for rms.
 ```
 ', 'READY', 'NAT', 6, 6, 2, 'UNVERIFIED', 'gate-2017-s2-23', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -20614,19 +20651,28 @@ Any straight line from 0 to $A$, up or down: mean square $\dfrac{A^2}{3}$. Half 
 ', solution_md = '**Answer: (C) 6.**
 
 ### The idea
-*Mean square*: square each level, weigh it with the time it stands, divide by the period.
+**Mean square** means: first square, then take the average. It tells how much **heat** a voltage or current makes in a 1 Ω resistor. For a waveform with flat pieces it is easy:
+
+```formula
+$$\text{mean square} = \frac{\sum(\text{level})^2\times(\text{time})}{\text{period}}$$
+```
 
 ### This question, step by step
-1. Period: from −0.3 to 3.7: 4 s
-2. $16\times1+4\times2+0\times1 = 24$
-3. $\dfrac{24}{4} = 6$. Option **(C)**.
+1. Find one full period. The step to 4 begins at −0.3, and the next one at 3.7. So $T = 3.7 + 0.3 = 4$.
+2. Level 4 lasts from −0.3 to 0.7, that is 1 s: $4^2\times1 = 16$.
+3. Level −2 lasts from 0.7 to 2.7, that is 2 s: $(-2)^2\times2 = 8$.
+4. Level 0 lasts 1 s: nothing.
+5. Sum 24, divided by 4: **6**, option **(C)**.
 
 ### Why not the others
-- **(A) 4** forgets the negative part. The great trap: squared it counts as plus.
-- **(D) 8** divides by 3 (forgets the pause). **(B)** no.
+- **(A) 4** counts the −2 as negative: $(16 + 0)/4$, or it forgets that piece. A square is never negative. This is the main trap.
+- **(D) 8** divides by 3 s: the time at level 0 was left out. It belongs to the period too.
+- **(B) 5** takes the −2 for only 1 s: $(16 + 4)/4$.
+
+If the question asked for the **rms** value, the root would follow: $\sqrt6 = 2.45$. Here it does not.
 
 ```remember
-**Pauses count in the period.** And no root here: *mean square*, not r.m.s. ($\sqrt6 = 2.45$).
+Square, add up over the **whole** period, divide. Root only for rms.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 6, nat_max = 6, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2017-s2-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -20926,17 +20972,27 @@ The mean square value of $x(t)$ over one period is _____ (rounded off to the nea
 ', '**Answer: (C) 7.**
 
 ### The idea
-Waves of different frequency do not disturb each other: their mean squares simply add. DC counts in full, a cosine with half of its peak squared.
+A signal is made of a constant part and three cosines of different frequencies (1, 2 and 3 Hz). When you square the sum, you get the squares of the parts and also mixed products such as $\cos2\pi t\times\cos4\pi t$. Over a full period every mixed product averages to **zero**. So the powers of the parts simply add. This is **Parseval''s theorem**.
 
-### This question
-$1+\dfrac42+\dfrac42+\dfrac42 = 7$. Option **(C)**.
+```formula
+$$\text{mean square} = (\text{dc})^2 + \frac{A_1^2}{2} + \frac{A_2^2}{2} + \frac{A_3^2}{2}$$
+```
+
+A cosine with peak $A$ has the mean square $A^2/2$, because $\cos^2$ swings between 0 and 1 and has the average $\frac12$.
+
+### This question, step by step
+1. The constant part: $1^2 = 1$.
+2. Each cosine: $2^2/2 = 2$.
+3. Three of them: $3\times2 = 6$.
+4. Sum: $1 + 6 = $ **7**, option **(C)**.
 
 ### Why not the others
-- **(D) 13** forgets the halves. The great trap.
-- **(B) 4** forgets the squares. **(A)** no.
+- **(D) 13** is $1 + 4 + 4 + 4$. The $\frac12$ of the cosines was forgotten. This is the main trap.
+- **(B) 4** counts 1 for each part.
+- **(A) 3** counts only the number of cosines.
 
 ```remember
-**In $c_k$ words (Parseval):** seven coefficients of 1 each (−3 to 3): sum 7. Neat.
+Different frequencies: **mean squares add**. dc: full square. Cosine: half of the square.
 ```
 ', 'READY', 'NAT', 7, 7, 2, 'UNVERIFIED', 'gate-2025-30', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -20948,17 +21004,27 @@ The mean square value of $x(t)$ over one period is _____ (rounded off to the nea
 ', solution_md = '**Answer: (C) 7.**
 
 ### The idea
-Waves of different frequency do not disturb each other: their mean squares simply add. DC counts in full, a cosine with half of its peak squared.
+A signal is made of a constant part and three cosines of different frequencies (1, 2 and 3 Hz). When you square the sum, you get the squares of the parts and also mixed products such as $\cos2\pi t\times\cos4\pi t$. Over a full period every mixed product averages to **zero**. So the powers of the parts simply add. This is **Parseval''s theorem**.
 
-### This question
-$1+\dfrac42+\dfrac42+\dfrac42 = 7$. Option **(C)**.
+```formula
+$$\text{mean square} = (\text{dc})^2 + \frac{A_1^2}{2} + \frac{A_2^2}{2} + \frac{A_3^2}{2}$$
+```
+
+A cosine with peak $A$ has the mean square $A^2/2$, because $\cos^2$ swings between 0 and 1 and has the average $\frac12$.
+
+### This question, step by step
+1. The constant part: $1^2 = 1$.
+2. Each cosine: $2^2/2 = 2$.
+3. Three of them: $3\times2 = 6$.
+4. Sum: $1 + 6 = $ **7**, option **(C)**.
 
 ### Why not the others
-- **(D) 13** forgets the halves. The great trap.
-- **(B) 4** forgets the squares. **(A)** no.
+- **(D) 13** is $1 + 4 + 4 + 4$. The $\frac12$ of the cosines was forgotten. This is the main trap.
+- **(B) 4** counts 1 for each part.
+- **(A) 3** counts only the number of cosines.
 
 ```remember
-**In $c_k$ words (Parseval):** seven coefficients of 1 each (−3 to 3): sum 7. Neat.
+Different frequencies: **mean squares add**. dc: full square. Cosine: half of the square.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 7, nat_max = 7, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -21201,17 +21267,25 @@ Option **(D)**.
 ', '**Answer: (B) Linear but not causal.**
 
 ### The idea
-Adding and scaling pass through an integral untouched: **linear**. Causal: at time 1 the output needs $x$ up to time 5. But at time 1 no one knows it yet.
+Three questions decide what kind of system it is:
 
-### This question
-Option **(B)**.
+- **Linear?** Twice the input must give twice the output, and the answer to a sum must be the sum of the answers. $x$ may only be multiplied by numbers or by functions of time. $x^2$, $|x|$ or "+ 5" destroy it.
+- **Causal?** The output **now** may use the input of now and of the past, never of the future. A real machine cannot know tomorrow''s input.
+- **Time-invariant?** The same input one hour later must give the same output one hour later. The system does not look at the clock.
+
+### This question, step by step
+1. **Linear?** An integral is a long sum. If $x$ is doubled, every part of the sum is doubled. If two inputs are added, the integrals add. There is no $x^2$ and no added constant. So it is **linear** ✓.
+2. **Causal?** Look at the upper limit, $5t$. Take $t = 1$ second: the integral runs to $\tau = 5$. To give the output at 1 s, the system needs the input up to 5 s, which lies in the **future**. **Not causal** ✗.
+3. Linear but not causal: option **(B)**.
 
 ### Why not the others
-- **(A)** overlooks the 5. The great trap: an integral from $-\infty$ looks like *past only*.
-- **(C)**, **(D)** nonlinear: $x$ is neither squared nor has it a constant beside it.
+- **(A)** is the main trap. An integral from $-\infty$ up to $t$ would indeed be causal: it is an ordinary integrator that collects the past. The small 5 in the limit changes everything.
+- **(C)** and **(D)** deny the linearity. The $5t$ stands with the **time**, not with $x$. Changing the time never destroys linearity.
+
+(It is also not time-invariant, because of the factor 5.)
 
 ```remember
-**Linear: no $x^2$, no $|x|$, no + 3. Causal: nothing in the $x$ later than $t$.**
+Causality of an integral: look at the **upper limit**. Up to $t$: causal. Beyond $t$: not.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-4', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -21219,17 +21293,25 @@ Option **(B)**.
 ', solution_md = '**Answer: (B) Linear but not causal.**
 
 ### The idea
-Adding and scaling pass through an integral untouched: **linear**. Causal: at time 1 the output needs $x$ up to time 5. But at time 1 no one knows it yet.
+Three questions decide what kind of system it is:
 
-### This question
-Option **(B)**.
+- **Linear?** Twice the input must give twice the output, and the answer to a sum must be the sum of the answers. $x$ may only be multiplied by numbers or by functions of time. $x^2$, $|x|$ or "+ 5" destroy it.
+- **Causal?** The output **now** may use the input of now and of the past, never of the future. A real machine cannot know tomorrow''s input.
+- **Time-invariant?** The same input one hour later must give the same output one hour later. The system does not look at the clock.
+
+### This question, step by step
+1. **Linear?** An integral is a long sum. If $x$ is doubled, every part of the sum is doubled. If two inputs are added, the integrals add. There is no $x^2$ and no added constant. So it is **linear** ✓.
+2. **Causal?** Look at the upper limit, $5t$. Take $t = 1$ second: the integral runs to $\tau = 5$. To give the output at 1 s, the system needs the input up to 5 s, which lies in the **future**. **Not causal** ✗.
+3. Linear but not causal: option **(B)**.
 
 ### Why not the others
-- **(A)** overlooks the 5. The great trap: an integral from $-\infty$ looks like *past only*.
-- **(C)**, **(D)** nonlinear: $x$ is neither squared nor has it a constant beside it.
+- **(A)** is the main trap. An integral from $-\infty$ up to $t$ would indeed be causal: it is an ordinary integrator that collects the past. The small 5 in the limit changes everything.
+- **(C)** and **(D)** deny the linearity. The $5t$ stands with the **time**, not with $x$. Changing the time never destroys linearity.
+
+(It is also not time-invariant, because of the factor 5.)
 
 ```remember
-**Linear: no $x^2$, no $|x|$, no + 3. Causal: nothing in the $x$ later than $t$.**
+Causality of an integral: look at the **upper limit**. Up to $t$: causal. Beyond $t$: not.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -21515,17 +21597,25 @@ max, min, | |, square, + constant → **non-linear**. A $t$ outside $x$, or a nu
 ', '**Answer: (B) linear and non-causal.**
 
 ### The idea
-Something is done to the **time**, not to the value: that is always linear. Causal? Put in $t = 0$: $y(0) = x(e^0) = x(1)$: the future.
+Three questions decide what kind of system it is:
 
-### This question
-Option **(B)**.
+- **Linear?** Twice the input must give twice the output, and the answer to a sum must be the sum of the answers. $x$ may only be multiplied by numbers or by functions of time. $x^2$, $|x|$ or "+ 5" destroy it.
+- **Causal?** The output **now** may use the input of now and of the past, never of the future. A real machine cannot know tomorrow''s input.
+- **Time-invariant?** The same input one hour later must give the same output one hour later. The system does not look at the clock.
+
+### This question, step by step
+1. **Linear?** The rule $y(t) = x(e^t)$ only says **when** to read the input. It does not change its value. Read $ax_1 + bx_2$ at the time $e^t$, and you get $ax_1(e^t) + bx_2(e^t)$. **Linear** ✓.
+2. **Causal?** Compare the reading time $e^t$ with the present time $t$. At $t = 0$: $e^0 = 1$, one second in the future. At $t = 1$: $e = 2.72$, also in the future.
+3. In fact $e^t$ is always larger than $t$. So the system always needs the future: **non-causal** ✗.
+4. Option **(B)**.
 
 ### Why not the others
-- **(D)**, **(C)** *$e^t$ is curved, so non-linear*. The great trap: the curve is in the time.
-- **(A)** $e^t$ is always larger than $t$.
+- **(D)** is the main trap: one sees an exponential function and thinks "non-linear". But $e^t$ stands **inside** the bracket, with the time. Non-linear would be $e^{x(t)}$, where the input itself is in the exponent.
+- **(A)** forgets to compare the two times.
+- **(C)** has both wrong.
 
 ```remember
-**$x(\text{anything of }t)$: linear. (anything of $x$): look closely.**
+Function **around** $x$: may be non-linear. Function **inside** the bracket of $x$: always linear, but check causality.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2022-48', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -21533,17 +21623,25 @@ Option **(B)**.
 ', solution_md = '**Answer: (B) linear and non-causal.**
 
 ### The idea
-Something is done to the **time**, not to the value: that is always linear. Causal? Put in $t = 0$: $y(0) = x(e^0) = x(1)$: the future.
+Three questions decide what kind of system it is:
 
-### This question
-Option **(B)**.
+- **Linear?** Twice the input must give twice the output, and the answer to a sum must be the sum of the answers. $x$ may only be multiplied by numbers or by functions of time. $x^2$, $|x|$ or "+ 5" destroy it.
+- **Causal?** The output **now** may use the input of now and of the past, never of the future. A real machine cannot know tomorrow''s input.
+- **Time-invariant?** The same input one hour later must give the same output one hour later. The system does not look at the clock.
+
+### This question, step by step
+1. **Linear?** The rule $y(t) = x(e^t)$ only says **when** to read the input. It does not change its value. Read $ax_1 + bx_2$ at the time $e^t$, and you get $ax_1(e^t) + bx_2(e^t)$. **Linear** ✓.
+2. **Causal?** Compare the reading time $e^t$ with the present time $t$. At $t = 0$: $e^0 = 1$, one second in the future. At $t = 1$: $e = 2.72$, also in the future.
+3. In fact $e^t$ is always larger than $t$. So the system always needs the future: **non-causal** ✗.
+4. Option **(B)**.
 
 ### Why not the others
-- **(D)**, **(C)** *$e^t$ is curved, so non-linear*. The great trap: the curve is in the time.
-- **(A)** $e^t$ is always larger than $t$.
+- **(D)** is the main trap: one sees an exponential function and thinks "non-linear". But $e^t$ stands **inside** the bracket, with the time. Non-linear would be $e^{x(t)}$, where the input itself is in the exponent.
+- **(A)** forgets to compare the two times.
+- **(C)** has both wrong.
 
 ```remember
-**$x(\text{anything of }t)$: linear. (anything of $x$): look closely.**
+Function **around** $x$: may be non-linear. Function **inside** the bracket of $x$: always linear, but check causality.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2022-48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -21577,17 +21675,31 @@ The system is
 ', '**Answer: (B) linear and time-invariant.**
 
 ### The idea
-First pull $e^{-t}$ into the integral: $e^{-(t-\tau)}$. Now one sees: the weight depends only on **how long ago** the input was. A leaking tank, always the same leak.
+Three questions decide what kind of system it is:
 
-### This question
-$y = \int_{-\infty}^te^{-(t-\tau)}x(\tau)d\tau$: convolution with $e^{-t}u(t)$. Option **(B)**.
+- **Linear?** Twice the input must give twice the output, and the answer to a sum must be the sum of the answers. $x$ may only be multiplied by numbers or by functions of time. $x^2$, $|x|$ or "+ 5" destroy it.
+- **Causal?** The output **now** may use the input of now and of the past, never of the future. A real machine cannot know tomorrow''s input.
+- **Time-invariant?** The same input one hour later must give the same output one hour later. The system does not look at the clock.
+
+Here there is an $e^{-t}$ in front, and one suspects that the system looks at the clock. But another exponential stands inside. Bring both together before you judge.
+
+### This question, step by step
+1. Take $e^{-t}$ into the integral. It is a constant there, since the integral runs over $\tau$:
+$$y(t) = \int_{-\infty}^{t}e^{-(t-\tau)}x(\tau)\,d\tau$$
+2. $t - \tau$ is simply **how long ago** the input came. The weight depends only on this age, not on the clock. **Time-invariant** ✓.
+3. $x$ appears only to the first power inside an integral. **Linear** ✓.
+4. The integral ends at the present time $t$. **Causal** ✓.
+5. Linear and time-invariant: option **(B)**.
 
 ### Why not the others
-- **(C)** sees the single factors with the clock time. The great trap: together they leave only the difference.
-- **(A)**, **(D)** no.
+- **(C) not time-invariant** is the main trap. It would be right if $e^{-t}$ stood alone in front, without the partner $e^{\tau}$.
+- **(D) noncausal** is wrong, since the upper limit is $t$.
+- **(A)** is wrong by step 3.
+
+You know this system: it is an **RC low-pass filter** with a time constant of 1 s. A capacitor remembers old inputs, but the older they are, the less.
 
 ```remember
-**Only $t-\tau$ inside: LTI.** It is an RC filter: $H = \dfrac{1}{s+1}$, stable.
+Weight depends only on $(t - \tau)$: it is a **convolution**, so linear and time-invariant.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2024-37', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -21599,17 +21711,31 @@ The system is
 ', solution_md = '**Answer: (B) linear and time-invariant.**
 
 ### The idea
-First pull $e^{-t}$ into the integral: $e^{-(t-\tau)}$. Now one sees: the weight depends only on **how long ago** the input was. A leaking tank, always the same leak.
+Three questions decide what kind of system it is:
 
-### This question
-$y = \int_{-\infty}^te^{-(t-\tau)}x(\tau)d\tau$: convolution with $e^{-t}u(t)$. Option **(B)**.
+- **Linear?** Twice the input must give twice the output, and the answer to a sum must be the sum of the answers. $x$ may only be multiplied by numbers or by functions of time. $x^2$, $|x|$ or "+ 5" destroy it.
+- **Causal?** The output **now** may use the input of now and of the past, never of the future. A real machine cannot know tomorrow''s input.
+- **Time-invariant?** The same input one hour later must give the same output one hour later. The system does not look at the clock.
+
+Here there is an $e^{-t}$ in front, and one suspects that the system looks at the clock. But another exponential stands inside. Bring both together before you judge.
+
+### This question, step by step
+1. Take $e^{-t}$ into the integral. It is a constant there, since the integral runs over $\tau$:
+$$y(t) = \int_{-\infty}^{t}e^{-(t-\tau)}x(\tau)\,d\tau$$
+2. $t - \tau$ is simply **how long ago** the input came. The weight depends only on this age, not on the clock. **Time-invariant** ✓.
+3. $x$ appears only to the first power inside an integral. **Linear** ✓.
+4. The integral ends at the present time $t$. **Causal** ✓.
+5. Linear and time-invariant: option **(B)**.
 
 ### Why not the others
-- **(C)** sees the single factors with the clock time. The great trap: together they leave only the difference.
-- **(A)**, **(D)** no.
+- **(C) not time-invariant** is the main trap. It would be right if $e^{-t}$ stood alone in front, without the partner $e^{\tau}$.
+- **(D) noncausal** is wrong, since the upper limit is $t$.
+- **(A)** is wrong by step 3.
+
+You know this system: it is an **RC low-pass filter** with a time constant of 1 s. A capacitor remembers old inputs, but the older they are, the less.
 
 ```remember
-**Only $t-\tau$ inside: LTI.** It is an RC filter: $H = \dfrac{1}{s+1}$, stable.
+Weight depends only on $(t - \tau)$: it is a **convolution**, so linear and time-invariant.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -21644,18 +21770,30 @@ Which one of the following statements is true?
 ', '**Answer: (D) $T_1$ is not BIBO stable but $T_2$ is BIBO stable.**
 
 ### The idea
-Stable: a bounded input can never give an endless output. Feed ones. $T_1$ adds $1+1+1+\ldots$: endless. $T_2$ adds $1+\frac12+\frac14+\ldots$: never above 2.
+**BIBO stable** means: bounded input, bounded output. If the input stays within some limit, the output must stay within some limit too. It must not run away.
 
-### This question
-Option **(D)**.
+To show that a system is **not** stable, one bad input is enough. The simplest test signal is the constant 1.
+
+### This question, step by step
+**System $T_1$** adds up all samples so far. It is an **accumulator**, like a savings box.
+
+1. Test with $x[n] = 1$ for all $n$. This input is bounded.
+2. The output is $1, 2, 3, 4, \dots = n + 1$. It grows without limit. **Not stable** ✗.
+
+**System $T_2$** adds up too, but each new sample counts only half as much as the one before.
+
+3. Suppose the input never exceeds $M$. Then the output is at most $M\left(1 + \frac12 + \frac14 + \dots\right)$.
+4. This endless sum is only 2. Picture a cake: eat one whole, then a half, then a quarter. You never get beyond 2 cakes.
+5. So the output stays below $2M$. **Stable** ✓.
+6. Option **(D)**.
 
 ### Why not the others
-- **(C)** reversed.
-- **(B)** *both add for ever*: the great trap: an endless sum can be finite.
-- **(A)** no.
+- **(B) both unstable** is the main trap: both are endless sums, so both seem to grow. What matters is whether the **weights** add up to a finite number.
+- **(A)** forgets the test with the constant 1.
+- **(C)** has the two exchanged.
 
 ```remember
-**Sum of the weights finite → stable.** ($T_2$ is not time-invariant, yet the test with $|x|\le M$ holds: output ≤ 2M.)
+Stable exactly when the sum of the sizes of all weights is **finite**. $1 + 1 + 1 + \dots$ is not, $1 + \frac12 + \frac14 + \dots = 2$ is.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2024-38', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -21668,18 +21806,30 @@ Which one of the following statements is true?
 ', solution_md = '**Answer: (D) $T_1$ is not BIBO stable but $T_2$ is BIBO stable.**
 
 ### The idea
-Stable: a bounded input can never give an endless output. Feed ones. $T_1$ adds $1+1+1+\ldots$: endless. $T_2$ adds $1+\frac12+\frac14+\ldots$: never above 2.
+**BIBO stable** means: bounded input, bounded output. If the input stays within some limit, the output must stay within some limit too. It must not run away.
 
-### This question
-Option **(D)**.
+To show that a system is **not** stable, one bad input is enough. The simplest test signal is the constant 1.
+
+### This question, step by step
+**System $T_1$** adds up all samples so far. It is an **accumulator**, like a savings box.
+
+1. Test with $x[n] = 1$ for all $n$. This input is bounded.
+2. The output is $1, 2, 3, 4, \dots = n + 1$. It grows without limit. **Not stable** ✗.
+
+**System $T_2$** adds up too, but each new sample counts only half as much as the one before.
+
+3. Suppose the input never exceeds $M$. Then the output is at most $M\left(1 + \frac12 + \frac14 + \dots\right)$.
+4. This endless sum is only 2. Picture a cake: eat one whole, then a half, then a quarter. You never get beyond 2 cakes.
+5. So the output stays below $2M$. **Stable** ✓.
+6. Option **(D)**.
 
 ### Why not the others
-- **(C)** reversed.
-- **(B)** *both add for ever*: the great trap: an endless sum can be finite.
-- **(A)** no.
+- **(B) both unstable** is the main trap: both are endless sums, so both seem to grow. What matters is whether the **weights** add up to a finite number.
+- **(A)** forgets the test with the constant 1.
+- **(C)** has the two exchanged.
 
 ```remember
-**Sum of the weights finite → stable.** ($T_2$ is not time-invariant, yet the test with $|x|\le M$ holds: output ≤ 2M.)
+Stable exactly when the sum of the sizes of all weights is **finite**. $1 + 1 + 1 + \dots$ is not, $1 + \frac12 + \frac14 + \dots = 2$ is.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -26546,17 +26696,28 @@ $x(t) * x(-t)$: even, highest at $t = 0$, and that height is the energy.
 ', '**Answer: (C) convolution of $h_1(t)$ and $h_2(t)$.**
 
 ### The idea
-Give an impulse to the first: out comes $h_1$. This goes into the second, and what a system does with an input is convolution with its $h_2$.
+In a cascade the output of the first system is the input of the second, like two filters in one pipe. What does one impulse at the start do?
 
-### This question
-Option **(C)**.
+It leaves the first system as $h_1(t)$. This signal now enters the second system. And the output of a system for any input is the input **convolved** with its impulse response.
+
+```formula
+$$h = h_1 * h_2 \qquad H(s) = H_1(s)\,H_2(s)$$
+```
+
+### This question, step by step
+1. Input δ(t) gives $h_1(t)$ after the first block.
+2. After the second block: $h_1(t) * h_2(t)$.
+3. This is the overall impulse response, option **(C)**.
 
 ### Why not the others
-- **(A) product** is right for $H(s)$, not for $h(t)$. The great trap.
-- **(B) sum**: for **parallel** systems. **(D)** no.
+- **(A) product** is the main trap. The product is right for the **transfer functions** $H(s)$. The question asks for the **impulse responses**, in time.
+- **(B) sum** belongs to two systems in **parallel**: both get the same input and their outputs are added.
+- **(D) subtraction** would be a parallel connection with a minus sign.
+
+The order does not matter: $h_1 * h_2 = h_2 * h_1$.
 
 ```remember
-**Cascade: $h$ convolve, $H$ multiply. Parallel: both add.** The order does not matter (LTI).
+Cascade: **convolve** in time, multiply in $s$. Parallel: add in both.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-6', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -26564,17 +26725,28 @@ Option **(C)**.
 ', solution_md = '**Answer: (C) convolution of $h_1(t)$ and $h_2(t)$.**
 
 ### The idea
-Give an impulse to the first: out comes $h_1$. This goes into the second, and what a system does with an input is convolution with its $h_2$.
+In a cascade the output of the first system is the input of the second, like two filters in one pipe. What does one impulse at the start do?
 
-### This question
-Option **(C)**.
+It leaves the first system as $h_1(t)$. This signal now enters the second system. And the output of a system for any input is the input **convolved** with its impulse response.
+
+```formula
+$$h = h_1 * h_2 \qquad H(s) = H_1(s)\,H_2(s)$$
+```
+
+### This question, step by step
+1. Input δ(t) gives $h_1(t)$ after the first block.
+2. After the second block: $h_1(t) * h_2(t)$.
+3. This is the overall impulse response, option **(C)**.
 
 ### Why not the others
-- **(A) product** is right for $H(s)$, not for $h(t)$. The great trap.
-- **(B) sum**: for **parallel** systems. **(D)** no.
+- **(A) product** is the main trap. The product is right for the **transfer functions** $H(s)$. The question asks for the **impulse responses**, in time.
+- **(B) sum** belongs to two systems in **parallel**: both get the same input and their outputs are added.
+- **(D) subtraction** would be a parallel connection with a minus sign.
+
+The order does not matter: $h_1 * h_2 = h_2 * h_1$.
 
 ```remember
-**Cascade: $h$ convolve, $H$ multiply. Parallel: both add.** The order does not matter (LTI).
+Cascade: **convolve** in time, multiply in $s$. Parallel: add in both.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -26677,17 +26849,25 @@ At $t = 2$ only the first has come: $1+0 = 1$. Option **(B)**.
 ', '**Answer: (C) $\dfrac{(t - 1)^2}{2}u(t - 1)$.**
 
 ### The idea
-First the easy one: step at 0. The answer is the integral of $h$: $\dfrac{t^2}{2}$. Now the step comes one second later, so the **whole** answer comes one second later.
+A unit step is the integral of an impulse. Because the system is linear, the same holds for the answers: **step response = integral of the impulse response** from 0 to $t$.
 
-### This question
-Every $t$ becomes $t-1$: option **(C)**.
+And the system does not change with time. If the input comes one second later, the whole output comes one second later, with the same shape.
+
+### This question, step by step
+1. Step response: $\displaystyle\int_0^t\tau\,d\tau = \dfrac{t^2}{2}\,u(t)$.
+2. The input is the step delayed by 1. So replace **every** $t$ by $t - 1$.
+3. $\dfrac{(t - 1)^2}{2}\,u(t - 1)$, option **(C)**.
+
+### Check
+At $t = 1$, when the input has just begun, the output must still be zero: $(1 - 1)^2 = 0$ ✓. At $t = 2$ it is $\frac12$, the same as the undelayed one at $t = 1$ ✓.
 
 ### Why not the others
-- **(D)** and **(B)** shift only a part. The great trap.
-- **(A)** forgets the delay.
+- **(D)** $\dfrac{t^2 - 1}{2}u(t - 1)$ also starts at zero. But at $t = 2$ it gives 1.5. This is the main trap.
+- **(A)** is the answer to a step without delay.
+- **(B)** $\dfrac{t(t - 1)}{2}$ delays only one of the two factors.
 
 ```remember
-**Delay: replace every t.** In $s$: $\dfrac{1}{s^2}\cdot\dfrac{e^{-s}}{s}$.
+Delay: replace $t$ by $t - 1$ **everywhere**, also inside the brackets.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-4', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -26695,17 +26875,25 @@ Every $t$ becomes $t-1$: option **(C)**.
 ', solution_md = '**Answer: (C) $\dfrac{(t - 1)^2}{2}u(t - 1)$.**
 
 ### The idea
-First the easy one: step at 0. The answer is the integral of $h$: $\dfrac{t^2}{2}$. Now the step comes one second later, so the **whole** answer comes one second later.
+A unit step is the integral of an impulse. Because the system is linear, the same holds for the answers: **step response = integral of the impulse response** from 0 to $t$.
 
-### This question
-Every $t$ becomes $t-1$: option **(C)**.
+And the system does not change with time. If the input comes one second later, the whole output comes one second later, with the same shape.
+
+### This question, step by step
+1. Step response: $\displaystyle\int_0^t\tau\,d\tau = \dfrac{t^2}{2}\,u(t)$.
+2. The input is the step delayed by 1. So replace **every** $t$ by $t - 1$.
+3. $\dfrac{(t - 1)^2}{2}\,u(t - 1)$, option **(C)**.
+
+### Check
+At $t = 1$, when the input has just begun, the output must still be zero: $(1 - 1)^2 = 0$ ✓. At $t = 2$ it is $\frac12$, the same as the undelayed one at $t = 1$ ✓.
 
 ### Why not the others
-- **(D)** and **(B)** shift only a part. The great trap.
-- **(A)** forgets the delay.
+- **(D)** $\dfrac{t^2 - 1}{2}u(t - 1)$ also starts at zero. But at $t = 2$ it gives 1.5. This is the main trap.
+- **(A)** is the answer to a step without delay.
+- **(B)** $\dfrac{t(t - 1)}{2}$ delays only one of the two factors.
 
 ```remember
-**Delay: replace every t.** In $s$: $\dfrac{1}{s^2}\cdot\dfrac{e^{-s}}{s}$.
+Delay: replace $t$ by $t - 1$ **everywhere**, also inside the brackets.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -26735,17 +26923,28 @@ Every $t$ becomes $t-1$: option **(C)**.
 ', '**Answer: (A) $e^{-t} - e^{-2t}$.**
 
 ### The idea
-Convolution in time is plain multiplication in $s$. Then split into partial fractions.
+**Convolution** means: cut the input into thin strips. Each strip makes the system answer with a small copy of the impulse response, starting at its own time. The output is the sum of all these copies.
 
-### This question
-$\dfrac{1}{(s+1)(s+2)} = \dfrac{1}{s+1}-\dfrac{1}{s+2}$. Option **(A)**.
+In the $s$ domain this long sum becomes a simple product: $z = x * y \ \Rightarrow\ Z(s) = X(s)\,Y(s)$.
+
+### This question, step by step
+1. $X = \dfrac{1}{s + 1}$ and $Y = \dfrac{1}{s + 2}$.
+2. $Z = \dfrac{1}{(s + 1)(s + 2)}$.
+3. Split into parts: $\dfrac{1}{s + 1} - \dfrac{1}{s + 2}$.
+4. Back to time: $z(t) = e^{-t} - e^{-2t}$, option **(A)**.
+
+### Check
+At $t = 0$ no strip has been added yet, so $z(0) = 0$: $1 - 1 = 0$ ✓. For large $t$ it dies away ✓.
 
 ### Why not the others
-- **(B) $e^{-3t}$** multiplies the signals. The great trap.
-- **(D)** plus: at $t=0$ it gives 2. **(C)** grows.
+This single check at $t = 0$ is enough to decide:
+
+- **(B)** $e^{-3t}$ gives 1. It is the plain product of the signals. This is the main trap: the product belongs to the **transforms**.
+- **(C)** $e^t$ gives 1, and it even grows.
+- **(D)** gives 2.
 
 ```remember
-**A convolution of ordinary signals starts at 0:** only (A) does. General: $\dfrac{e^{-at}-e^{-bt}}{b-a}$.
+Product in $s$, **convolution** in $t$. The convolution of two such signals starts at **zero**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-17', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -26753,17 +26952,28 @@ $\dfrac{1}{(s+1)(s+2)} = \dfrac{1}{s+1}-\dfrac{1}{s+2}$. Option **(A)**.
 ', solution_md = '**Answer: (A) $e^{-t} - e^{-2t}$.**
 
 ### The idea
-Convolution in time is plain multiplication in $s$. Then split into partial fractions.
+**Convolution** means: cut the input into thin strips. Each strip makes the system answer with a small copy of the impulse response, starting at its own time. The output is the sum of all these copies.
 
-### This question
-$\dfrac{1}{(s+1)(s+2)} = \dfrac{1}{s+1}-\dfrac{1}{s+2}$. Option **(A)**.
+In the $s$ domain this long sum becomes a simple product: $z = x * y \ \Rightarrow\ Z(s) = X(s)\,Y(s)$.
+
+### This question, step by step
+1. $X = \dfrac{1}{s + 1}$ and $Y = \dfrac{1}{s + 2}$.
+2. $Z = \dfrac{1}{(s + 1)(s + 2)}$.
+3. Split into parts: $\dfrac{1}{s + 1} - \dfrac{1}{s + 2}$.
+4. Back to time: $z(t) = e^{-t} - e^{-2t}$, option **(A)**.
+
+### Check
+At $t = 0$ no strip has been added yet, so $z(0) = 0$: $1 - 1 = 0$ ✓. For large $t$ it dies away ✓.
 
 ### Why not the others
-- **(B) $e^{-3t}$** multiplies the signals. The great trap.
-- **(D)** plus: at $t=0$ it gives 2. **(C)** grows.
+This single check at $t = 0$ is enough to decide:
+
+- **(B)** $e^{-3t}$ gives 1. It is the plain product of the signals. This is the main trap: the product belongs to the **transforms**.
+- **(C)** $e^t$ gives 1, and it even grows.
+- **(D)** gives 2.
 
 ```remember
-**A convolution of ordinary signals starts at 0:** only (A) does. General: $\dfrac{e^{-at}-e^{-bt}}{b-a}$.
+Product in $s$, **convolution** in $t$. The convolution of two such signals starts at **zero**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -26793,17 +27003,28 @@ $\dfrac{1}{(s+1)(s+2)} = \dfrac{1}{s+1}-\dfrac{1}{s+2}$. Option **(A)**.
 ', '**Answer: (C) $\delta[n - 2] + \delta[n - 1] + \delta[n] + \delta[n + 1]$.**
 
 ### The idea
-Each δ is an echo with a delay. Echo of an echo: delays add. Multiply out like brackets.
+In discrete time a $\delta[n - k]$ is a single 1 at the place $k$. Convolving with it does only one thing: it **shifts** by $k$. So for two impulses the shifts add:
 
-### This question
-$(-1,0)\to-1$, $(-1,-1)\to-2$, $(+1,0)\to+1$, $(+1,-1)\to0$. Option **(C)**.
+```formula
+$$\delta[n - a] * \delta[n - b] = \delta[n - (a + b)]$$
+```
+
+A cascade means convolution of the two impulse responses. Multiply out as with brackets in algebra.
+
+### This question, step by step
+1. The places in $h_1$: 1 and −1. In $h_2$: 0 and 1.
+2. Add each to each: $1 + 0 = 1$, $1 + 1 = 2$, $-1 + 0 = -1$, $-1 + 1 = 0$.
+3. So there are four impulses, at −1, 0, 1 and 2: $\delta[n + 1] + \delta[n] + \delta[n - 1] + \delta[n - 2]$. Option **(C)**.
+
+### Check
+Sum of all values: $2\times2 = 4$, and there are four 1s ✓.
 
 ### Why not the others
-- **(B)**, **(D)** multiply the δs point by point: that gives 0. The great trap.
-- **(A)** lost the two middle ones.
+- **(A)** has only two impulses, at 2 and −1. The two in the middle were forgotten. This is the main trap.
+- **(B)** and **(D)** multiply impulses directly. $\delta[n - 1]\,\delta[n]$ is always zero, because the 1s lie at different places.
 
 ```remember
-$\delta[n-a]*\delta[n-b] = \delta[n-a-b]$. In $z$: $(z^{-1}+z)(1+z^{-1})$.
+Impulses under convolution: **add the places**. Check: product of the sums.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2021-7', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -26811,17 +27032,28 @@ $\delta[n-a]*\delta[n-b] = \delta[n-a-b]$. In $z$: $(z^{-1}+z)(1+z^{-1})$.
 ', solution_md = '**Answer: (C) $\delta[n - 2] + \delta[n - 1] + \delta[n] + \delta[n + 1]$.**
 
 ### The idea
-Each δ is an echo with a delay. Echo of an echo: delays add. Multiply out like brackets.
+In discrete time a $\delta[n - k]$ is a single 1 at the place $k$. Convolving with it does only one thing: it **shifts** by $k$. So for two impulses the shifts add:
 
-### This question
-$(-1,0)\to-1$, $(-1,-1)\to-2$, $(+1,0)\to+1$, $(+1,-1)\to0$. Option **(C)**.
+```formula
+$$\delta[n - a] * \delta[n - b] = \delta[n - (a + b)]$$
+```
+
+A cascade means convolution of the two impulse responses. Multiply out as with brackets in algebra.
+
+### This question, step by step
+1. The places in $h_1$: 1 and −1. In $h_2$: 0 and 1.
+2. Add each to each: $1 + 0 = 1$, $1 + 1 = 2$, $-1 + 0 = -1$, $-1 + 1 = 0$.
+3. So there are four impulses, at −1, 0, 1 and 2: $\delta[n + 1] + \delta[n] + \delta[n - 1] + \delta[n - 2]$. Option **(C)**.
+
+### Check
+Sum of all values: $2\times2 = 4$, and there are four 1s ✓.
 
 ### Why not the others
-- **(B)**, **(D)** multiply the δs point by point: that gives 0. The great trap.
-- **(A)** lost the two middle ones.
+- **(A)** has only two impulses, at 2 and −1. The two in the middle were forgotten. This is the main trap.
+- **(B)** and **(D)** multiply impulses directly. $\delta[n - 1]\,\delta[n]$ is always zero, because the 1s lie at different places.
 
 ```remember
-$\delta[n-a]*\delta[n-b] = \delta[n-a-b]$. In $z$: $(z^{-1}+z)(1+z^{-1})$.
+Impulses under convolution: **add the places**. Check: product of the sums.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2021-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -26909,17 +27141,23 @@ $h[k]$ **is the weight of** $x[n-k]$. Read it straight off.
 ', '**Answer: (D) $e^{-t}u(t)$.**
 
 ### The idea
-The impulse is a kick at $t=0$: it sets $y$ from 0 to 1 at a stroke. After that nothing drives, and $y$ dies as $e^{-t}$. Before it: rest.
+The δ on the right side is a hammer blow at $t = 0$. Before it, everything is at rest. The blow lifts $y$ suddenly to 1. After that nothing pushes any more, and $y$ dies away by itself. This is the impulse response of the system.
 
-### This question
-$(s+1)Y = 1\Rightarrow y = e^{-t}u(t)$. Option **(D)**.
+### This question, step by step
+1. Laplace on both sides, starting from rest: $sY + Y = 1$.
+2. $Y = \dfrac{1}{s + 1}$.
+3. Back to time: $y = e^{-t}$ for $t > 0$, and zero before: $e^{-t}u(t)$. Option **(D)**.
+
+### Check
+For $t > 0$: $y'' + y = -e^{-t} + e^{-t} = 0$ ✓. At $t = 0$ the jump from 0 to 1 has the derivative $\delta(t)$ ✓.
 
 ### Why not the others
-- **(A)** without $u(t)$: not zero before the kick. The great trap.
-- **(B)**, **(C)** grow: $y'' = +y$.
+- **(A)** $e^{-t}$ without $u(t)$ is the main trap. It would be there also **before** the blow, and even very large long before. That does not fit "zero initial condition". And it has no jump, so no δ could appear.
+- **(C)** $e^tu(t)$ grows: $y'' + y = 2e^t$, not zero.
+- **(B)** makes both mistakes.
 
 ```remember
-**First order kicked: $\dfrac{1}{s+a}\leftrightarrow e^{-at}u(t)$.** Test: for $t>0$: $-e^{-t}+e^{-t} = 0$ ✓.
+$\dfrac{1}{s + a} \leftrightarrow e^{-at}\,u(t)$. The $u(t)$ is part of the **answer**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-7', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -26927,17 +27165,23 @@ $(s+1)Y = 1\Rightarrow y = e^{-t}u(t)$. Option **(D)**.
 ', solution_md = '**Answer: (D) $e^{-t}u(t)$.**
 
 ### The idea
-The impulse is a kick at $t=0$: it sets $y$ from 0 to 1 at a stroke. After that nothing drives, and $y$ dies as $e^{-t}$. Before it: rest.
+The δ on the right side is a hammer blow at $t = 0$. Before it, everything is at rest. The blow lifts $y$ suddenly to 1. After that nothing pushes any more, and $y$ dies away by itself. This is the impulse response of the system.
 
-### This question
-$(s+1)Y = 1\Rightarrow y = e^{-t}u(t)$. Option **(D)**.
+### This question, step by step
+1. Laplace on both sides, starting from rest: $sY + Y = 1$.
+2. $Y = \dfrac{1}{s + 1}$.
+3. Back to time: $y = e^{-t}$ for $t > 0$, and zero before: $e^{-t}u(t)$. Option **(D)**.
+
+### Check
+For $t > 0$: $y'' + y = -e^{-t} + e^{-t} = 0$ ✓. At $t = 0$ the jump from 0 to 1 has the derivative $\delta(t)$ ✓.
 
 ### Why not the others
-- **(A)** without $u(t)$: not zero before the kick. The great trap.
-- **(B)**, **(C)** grow: $y'' = +y$.
+- **(A)** $e^{-t}$ without $u(t)$ is the main trap. It would be there also **before** the blow, and even very large long before. That does not fit "zero initial condition". And it has no jump, so no δ could appear.
+- **(C)** $e^tu(t)$ grows: $y'' + y = 2e^t$, not zero.
+- **(B)** makes both mistakes.
 
 ```remember
-**First order kicked: $\dfrac{1}{s+a}\leftrightarrow e^{-at}u(t)$.** Test: for $t>0$: $-e^{-t}+e^{-t} = 0$ ✓.
+$\dfrac{1}{s + a} \leftrightarrow e^{-at}\,u(t)$. The $u(t)$ is part of the **answer**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -26967,17 +27211,24 @@ $(s+1)Y = 1\Rightarrow y = e^{-t}u(t)$. Option **(D)**.
 ', '**Answer: (C) $\beta$ equal to $\alpha$ and $v$ equal to $\omega$.**
 
 ### The idea
-Not only pure sines pass unchanged, but all $e^{st}$, also with a complex $s$. A dying sine is $e^{(-\alpha\pm j\omega)t}$. So its dying and its beating stay.
+A linear time-invariant (LTI) system can do only three things to an exponential or a sine: make it larger or smaller, and shift it. It can never change its **speed** or its **decay**. Why? The system only adds, multiplies by constants, differentiates and integrates. The derivative of $e^{st}$ is again $e^{st}$, times a number.
 
-### This question
-Only $K$ and $\phi$ are new. Option **(C)**.
+```formula
+$$e^{st} \;\to\; H(s)\,e^{st}$$
+```
+
+### This question, step by step
+1. A damped sine is made of two exponentials with $s = -\alpha \pm j\omega$.
+2. Each comes out with the same $s$, multiplied by the complex number $H(s)$.
+3. The size of $H$ gives the new amplitude $K$, its angle gives the phase φ.
+4. The decay and the frequency are untouched: $\beta = \alpha$ and $v = \omega$. Option **(C)**.
 
 ### Why not the others
-- **(A)** thinks the system alters the damping. The great trap.
-- **(B)**, **(D)** a new frequency: never in LTI.
+- **(A)** lets the decay change. This is the main trap: one remembers "the frequency stays", but thinks that a system with much damping makes the signal die faster. It does not. Only the part that comes from the system **itself** (its own natural response) has another decay.
+- **(B)** and **(D)** let the frequency change. For this a nonlinear or time-varying circuit is needed, such as a rectifier or a mixer.
 
 ```remember
-$e^{st}\to H(s)e^{st}$. **The system''s own modes come on top as transient; the forced form keeps $s$.**
+LTI: same frequency, same decay. Only **size and phase** change.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-3', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -26985,17 +27236,24 @@ $e^{st}\to H(s)e^{st}$. **The system''s own modes come on top as transient; the 
 ', solution_md = '**Answer: (C) $\beta$ equal to $\alpha$ and $v$ equal to $\omega$.**
 
 ### The idea
-Not only pure sines pass unchanged, but all $e^{st}$, also with a complex $s$. A dying sine is $e^{(-\alpha\pm j\omega)t}$. So its dying and its beating stay.
+A linear time-invariant (LTI) system can do only three things to an exponential or a sine: make it larger or smaller, and shift it. It can never change its **speed** or its **decay**. Why? The system only adds, multiplies by constants, differentiates and integrates. The derivative of $e^{st}$ is again $e^{st}$, times a number.
 
-### This question
-Only $K$ and $\phi$ are new. Option **(C)**.
+```formula
+$$e^{st} \;\to\; H(s)\,e^{st}$$
+```
+
+### This question, step by step
+1. A damped sine is made of two exponentials with $s = -\alpha \pm j\omega$.
+2. Each comes out with the same $s$, multiplied by the complex number $H(s)$.
+3. The size of $H$ gives the new amplitude $K$, its angle gives the phase φ.
+4. The decay and the frequency are untouched: $\beta = \alpha$ and $v = \omega$. Option **(C)**.
 
 ### Why not the others
-- **(A)** thinks the system alters the damping. The great trap.
-- **(B)**, **(D)** a new frequency: never in LTI.
+- **(A)** lets the decay change. This is the main trap: one remembers "the frequency stays", but thinks that a system with much damping makes the signal die faster. It does not. Only the part that comes from the system **itself** (its own natural response) has another decay.
+- **(B)** and **(D)** let the frequency change. For this a nonlinear or time-varying circuit is needed, such as a rectifier or a mixer.
 
 ```remember
-$e^{st}\to H(s)e^{st}$. **The system''s own modes come on top as transient; the forced form keeps $s$.**
+LTI: same frequency, same decay. Only **size and phase** change.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -27295,17 +27553,26 @@ $z = e^{sT}$ **bends the left half into the circle.**
 ', '**Answer: (C) $1 + e^{-at}u(t)$.**
 
 ### The idea
-Causal = no answer before the kick. So $h(t)$ must be zero for negative time. Look whether **every** part has its $u(t)$.
+**Causal** means: no answer before the question. The impulse comes at $t = 0$. A real system can react only after that. So
 
-### This question
-In (C) the 1 stands alone: it is there since ever. Not causal: option **(C)**.
+```formula
+$$h(t) = 0 \quad\text{for every } t < 0$$
+```
+
+To test this, put in a negative time and look whether something is left.
+
+### This question, step by step
+1. Take $t = -1$. There $u(t) = 0$.
+2. **(A)**, **(B)**, **(D)**: everything is multiplied by $u(t)$. So they are zero: causal.
+3. **(C)**: $1 + e^{-at}u(t) = 1 + 0 = 1$. There is an output before the impulse: **not causal**. This is what is asked.
 
 ### Why not the others
-- **(A)** grows without end: unstable, but causal. The great trap.
-- **(B)**, **(D)** the $T$ stands only in the exponent: it changes the size, not the start.
+- **(A)** $e^{at}u(t)$ grows without limit. This is the main trap. It is **unstable**, but it is causal. The two properties have nothing to do with each other.
+- **(D)** has $t + T$ in the exponent, which looks like the future. But it is only a constant factor: $e^{-a(t + T)} = e^{-aT}e^{-at}$.
+- **(B)** has a constant factor $e^{aT}$ in the same way.
 
 ```remember
-**The $u$ decides on causality, the exponent on stability.** Two different questions.
+Causal: look at **t < 0**. Stable: look at **t → ∞**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-7', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -27313,17 +27580,26 @@ In (C) the 1 stands alone: it is there since ever. Not causal: option **(C)**.
 ', solution_md = '**Answer: (C) $1 + e^{-at}u(t)$.**
 
 ### The idea
-Causal = no answer before the kick. So $h(t)$ must be zero for negative time. Look whether **every** part has its $u(t)$.
+**Causal** means: no answer before the question. The impulse comes at $t = 0$. A real system can react only after that. So
 
-### This question
-In (C) the 1 stands alone: it is there since ever. Not causal: option **(C)**.
+```formula
+$$h(t) = 0 \quad\text{for every } t < 0$$
+```
+
+To test this, put in a negative time and look whether something is left.
+
+### This question, step by step
+1. Take $t = -1$. There $u(t) = 0$.
+2. **(A)**, **(B)**, **(D)**: everything is multiplied by $u(t)$. So they are zero: causal.
+3. **(C)**: $1 + e^{-at}u(t) = 1 + 0 = 1$. There is an output before the impulse: **not causal**. This is what is asked.
 
 ### Why not the others
-- **(A)** grows without end: unstable, but causal. The great trap.
-- **(B)**, **(D)** the $T$ stands only in the exponent: it changes the size, not the start.
+- **(A)** $e^{at}u(t)$ grows without limit. This is the main trap. It is **unstable**, but it is causal. The two properties have nothing to do with each other.
+- **(D)** has $t + T$ in the exponent, which looks like the future. But it is only a constant factor: $e^{-a(t + T)} = e^{-aT}e^{-at}$.
+- **(B)** has a constant factor $e^{aT}$ in the same way.
 
 ```remember
-**The $u$ decides on causality, the exponent on stability.** Two different questions.
+Causal: look at **t < 0**. Stable: look at **t → ∞**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -27353,17 +27629,23 @@ In (C) the 1 stands alone: it is there since ever. Not causal: option **(C)**.
 ', '**Answer: (A) $c\cdot x(ct) * y(ct)$.**
 
 ### The idea
-Convolution is an area. If both signals are squeezed by $c$ and convolved, the area is squeezed too, and comes out $c$ times too small. So one must put $c$ in front.
+$z(ct)$ with $c > 1$ is the signal $z$ squeezed in time. If both $x$ and $y$ are squeezed, their convolution is squeezed, too. But its **height** also changes, because a convolution is a sum over time, and now there is less time to sum over. We must correct for this.
 
-### This question
-$x(ct)*y(ct) = \dfrac1cz(ct)$. Option **(A)**.
+### This question, step by step
+1. Write it out: $x(ct) * y(ct) = \displaystyle\int x(c\tau)\,y(ct - c\tau)\,d\tau$.
+2. Put $\lambda = c\tau$. Then $d\tau = d\lambda/c$.
+3. $= \dfrac1c\displaystyle\int x(\lambda)\,y(ct - \lambda)\,d\lambda = \dfrac1c\,z(ct)$.
+4. So $z(ct) = c\cdot x(ct) * y(ct)$, option **(A)**.
+
+### Check
+Test with areas. The area of a convolution is the product of the areas. Let both areas be 1. Squeezed by $c$, each is $1/c$. Left side: $1/c$. Right side: $c\times\frac1c\times\frac1c = \frac1c$ ✓.
 
 ### Why not the others
-- **(B)** forgets the $c$. The great trap.
-- **(C)**, **(D)** squeeze only one of them.
+- **(B)** forgets the factor $c$: the areas would be $\frac1c$ and $\frac{1}{c^2}$. This is the main trap.
+- **(C)** and **(D)** squeeze only one of the signals.
 
 ```remember
-**Test with two boxes of width 1, height 1:** peak of $z$ is 1. Squeezed by 2: two boxes of ½: peak ½. So × 2.
+A change of variable in an integral always brings a factor from **dτ**. Check with **areas**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017-1-3', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -27371,17 +27653,23 @@ $x(ct)*y(ct) = \dfrac1cz(ct)$. Option **(A)**.
 ', solution_md = '**Answer: (A) $c\cdot x(ct) * y(ct)$.**
 
 ### The idea
-Convolution is an area. If both signals are squeezed by $c$ and convolved, the area is squeezed too, and comes out $c$ times too small. So one must put $c$ in front.
+$z(ct)$ with $c > 1$ is the signal $z$ squeezed in time. If both $x$ and $y$ are squeezed, their convolution is squeezed, too. But its **height** also changes, because a convolution is a sum over time, and now there is less time to sum over. We must correct for this.
 
-### This question
-$x(ct)*y(ct) = \dfrac1cz(ct)$. Option **(A)**.
+### This question, step by step
+1. Write it out: $x(ct) * y(ct) = \displaystyle\int x(c\tau)\,y(ct - c\tau)\,d\tau$.
+2. Put $\lambda = c\tau$. Then $d\tau = d\lambda/c$.
+3. $= \dfrac1c\displaystyle\int x(\lambda)\,y(ct - \lambda)\,d\lambda = \dfrac1c\,z(ct)$.
+4. So $z(ct) = c\cdot x(ct) * y(ct)$, option **(A)**.
+
+### Check
+Test with areas. The area of a convolution is the product of the areas. Let both areas be 1. Squeezed by $c$, each is $1/c$. Left side: $1/c$. Right side: $c\times\frac1c\times\frac1c = \frac1c$ ✓.
 
 ### Why not the others
-- **(B)** forgets the $c$. The great trap.
-- **(C)**, **(D)** squeeze only one of them.
+- **(B)** forgets the factor $c$: the areas would be $\frac1c$ and $\frac{1}{c^2}$. This is the main trap.
+- **(C)** and **(D)** squeeze only one of the signals.
 
 ```remember
-**Test with two boxes of width 1, height 1:** peak of $z$ is 1. Squeezed by 2: two boxes of ½: peak ½. So × 2.
+A change of variable in an integral always brings a factor from **dτ**. Check with **areas**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-1-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -27469,17 +27757,26 @@ $$U(s) \;\longrightarrow\; \boxed{\dfrac{1}{s}} \;\longrightarrow\; Y(s)$$
 ', '**Answer: (B) $t\,u(t)$.**
 
 ### The idea
-$\dfrac1s$ is an integrator: a tank with a tap opened at $t=0$. The level climbs evenly: a ramp.
+The block $1/s$ is an **integrator**: it adds up everything that comes in. Think of a tap that fills a bucket. If the tap is opened once and then runs steadily (a step), the water level rises in a straight line (a ramp).
 
-### This question
-$\dfrac1s\times\dfrac1s = \dfrac1{s^2}\to t\,u(t)$. Option **(B)**.
+### This question, step by step
+1. The step has the transform $U(s) = \dfrac1s$.
+2. Through the block: $Y(s) = \dfrac1s\times\dfrac1s = \dfrac{1}{s^2}$.
+3. Back to time: $y(t) = t\,u(t)$, option **(B)**.
 
 ### Why not the others
-- **(A)** the **impulse** response. The great trap.
-- **(C)** the ramp response. **(D)** a leaking tank, $\frac{1}{s+1}$.
+- **(C)** $\dfrac{t^2}{2}u(t)$ is one integration more: the answer to a **ramp**, $1/s^3$. This is the main trap.
+- **(A)** $u(t)$ is the answer to an **impulse**, $1/s$.
+- **(D)** $e^{-t}u(t)$ belongs to the block $\dfrac{1}{s + 1}$ with an impulse at its input.
+
+The family is worth knowing. Each step to the right is one integration:
+
+| δ(t) | u(t) | t u(t) | t²/2 u(t) |
+|---|---|---|---|
+| 1 | 1/s | 1/s² | 1/s³ |
 
 ```remember
-$\dfrac{1}{s}\to1,\ \dfrac1{s^2}\to t,\ \dfrac1{s^3}\to\dfrac{t^2}2$.
+Each factor $1/s$ = **one integration**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-3', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -27489,17 +27786,26 @@ $$U(s) \;\longrightarrow\; \boxed{\dfrac{1}{s}} \;\longrightarrow\; Y(s)$$
 ', solution_md = '**Answer: (B) $t\,u(t)$.**
 
 ### The idea
-$\dfrac1s$ is an integrator: a tank with a tap opened at $t=0$. The level climbs evenly: a ramp.
+The block $1/s$ is an **integrator**: it adds up everything that comes in. Think of a tap that fills a bucket. If the tap is opened once and then runs steadily (a step), the water level rises in a straight line (a ramp).
 
-### This question
-$\dfrac1s\times\dfrac1s = \dfrac1{s^2}\to t\,u(t)$. Option **(B)**.
+### This question, step by step
+1. The step has the transform $U(s) = \dfrac1s$.
+2. Through the block: $Y(s) = \dfrac1s\times\dfrac1s = \dfrac{1}{s^2}$.
+3. Back to time: $y(t) = t\,u(t)$, option **(B)**.
 
 ### Why not the others
-- **(A)** the **impulse** response. The great trap.
-- **(C)** the ramp response. **(D)** a leaking tank, $\frac{1}{s+1}$.
+- **(C)** $\dfrac{t^2}{2}u(t)$ is one integration more: the answer to a **ramp**, $1/s^3$. This is the main trap.
+- **(A)** $u(t)$ is the answer to an **impulse**, $1/s$.
+- **(D)** $e^{-t}u(t)$ belongs to the block $\dfrac{1}{s + 1}$ with an impulse at its input.
+
+The family is worth knowing. Each step to the right is one integration:
+
+| δ(t) | u(t) | t u(t) | t²/2 u(t) |
+|---|---|---|---|
+| 1 | 1/s | 1/s² | 1/s³ |
 
 ```remember
-$\dfrac{1}{s}\to1,\ \dfrac1{s^2}\to t,\ \dfrac1{s^3}\to\dfrac{t^2}2$.
+Each factor $1/s$ = **one integration**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;

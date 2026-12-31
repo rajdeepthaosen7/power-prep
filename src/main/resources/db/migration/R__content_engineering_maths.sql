@@ -6058,17 +6058,26 @@ Numerical methods is the smallest chapter of GATE EE maths. From 2007 to 2026 it
 ', '**Answer: (B) skew-symmetric.**
 
 ### The idea
-Swap i and j. If the sign flips: skew.
+To **transpose** a matrix, turn it over along its diagonal: the element in row $i$, column $j$ goes to row $j$, column $i$. Then compare with the old matrix.
 
-### This question
-$(j-i)^3 = -(i-j)^3$. Option **(B)**.
+- Nothing has changed: $a_{ji} = a_{ij}$. The matrix is **symmetric**.
+- Every sign has changed: $a_{ji} = -a_{ij}$. It is **skew-symmetric**.
+
+A diagonal element stays in its place when we turn. For a skew matrix it must equal its own negative, so it must be 0.
+
+### This question, step by step
+1. Exchange $i$ and $j$ in the rule: $a_{ji} = (j - i)^3$.
+2. $(j - i)$ is $-(i - j)$. The cube of a minus is a minus: $a_{ji} = -(i - j)^3 = -a_{ij}$.
+3. Every sign changes, so the matrix is **skew-symmetric**, option **(B)**.
+4. Check with numbers: $\begin{bmatrix} 0 & -1 & -8 \\ 1 & 0 & -1 \\ 8 & 1 & 0 \end{bmatrix}$. The diagonal is zero, and 8 faces −8 ✓.
 
 ### Why not the others
-- **(A)** with an even power. The great trap.
-- **(D)** only the diagonal is 0. **(C)** no.
+- **(A) symmetric**: true for an even power such as $(i-j)^2$, where the minus disappears. This is the main trap.
+- **(D) null**: only the diagonal is zero.
+- **(C) unitary**: the rows would need length 1. Row 1 has $0 + 1 + 64 = 65$.
 
 ```remember
-**Odd power: skew. Even power: symmetric.**
+Odd power of $(i-j)$: **skew**. Even power: **symmetric**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2022-20', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -6076,17 +6085,26 @@ $(j-i)^3 = -(i-j)^3$. Option **(B)**.
 ', solution_md = '**Answer: (B) skew-symmetric.**
 
 ### The idea
-Swap i and j. If the sign flips: skew.
+To **transpose** a matrix, turn it over along its diagonal: the element in row $i$, column $j$ goes to row $j$, column $i$. Then compare with the old matrix.
 
-### This question
-$(j-i)^3 = -(i-j)^3$. Option **(B)**.
+- Nothing has changed: $a_{ji} = a_{ij}$. The matrix is **symmetric**.
+- Every sign has changed: $a_{ji} = -a_{ij}$. It is **skew-symmetric**.
+
+A diagonal element stays in its place when we turn. For a skew matrix it must equal its own negative, so it must be 0.
+
+### This question, step by step
+1. Exchange $i$ and $j$ in the rule: $a_{ji} = (j - i)^3$.
+2. $(j - i)$ is $-(i - j)$. The cube of a minus is a minus: $a_{ji} = -(i - j)^3 = -a_{ij}$.
+3. Every sign changes, so the matrix is **skew-symmetric**, option **(B)**.
+4. Check with numbers: $\begin{bmatrix} 0 & -1 & -8 \\ 1 & 0 & -1 \\ 8 & 1 & 0 \end{bmatrix}$. The diagonal is zero, and 8 faces −8 ✓.
 
 ### Why not the others
-- **(A)** with an even power. The great trap.
-- **(D)** only the diagonal is 0. **(C)** no.
+- **(A) symmetric**: true for an even power such as $(i-j)^2$, where the minus disappears. This is the main trap.
+- **(D) null**: only the diagonal is zero.
+- **(C) unitary**: the rows would need length 1. Row 1 has $0 + 1 + 64 = 65$.
 
 ```remember
-**Odd power: skew. Even power: symmetric.**
+Odd power of $(i-j)$: **skew**. Even power: **symmetric**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -6116,16 +6134,25 @@ $(j-i)^3 = -(i-j)^3$. Option **(B)**.
 ', '**Answer: (A) 0.**
 
 ### The idea
-$x^TAx$ is one number: turning it over changes nothing. But A turned over is −A. So the number equals its own negative.
+$x^TAx$ looks large, but count the sizes: $(1\times m)(m\times m)(m\times1)$ gives $1 \times 1$, a **single number**. Turning a single number over (transposing) changes nothing. We can use that.
 
-### This question
-0. Option **(A)**.
+**Skew-symmetric** means that turning the matrix over changes every sign: $A^T = -A$.
+
+### This question, step by step
+1. Call the number $s = x^TAx$. Since it is one number, $s^T = s$.
+2. Transpose the product. The order is reversed: $s^T = x^TA^Tx$.
+3. Put $A^T = -A$: $s^T = -x^TAx = -s$.
+4. So $s = -s$. Only one number equals its own negative: $s = $ **0**, option **(A)**.
+
+### Check
+Take $A = \begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}$ and $x = [1, 0]^T$. Then $Ax = [0, -1]^T$, and $x^TAx = 0$ ✓. The matrix has turned $x$ by 90°.
 
 ### Why not the others
-**(B)** with A = I: the great trap: $x^Tx = 1$ is only bait. **(C)**, **(D)** no.
+- **(B) 1** would be right for $A = I$. The condition $x^Tx = 1$ is there to lead you to it: the main trap. It is not needed.
+- **(C) −1** and **(D) $m$** would need a diagonal with numbers in it. A skew matrix has only zeros there.
 
 ```remember
-**Skew: Ax always stands at a right angle to x.**
+A real skew matrix sends $x$ to a direction at a **right angle** to $x$. So $x^TAx = 0$ for every $x$.
 ```
 ', 'READY', 'NAT', 0, 0, 1, 'UNVERIFIED', 'gate-2026-35', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -6133,16 +6160,25 @@ $x^TAx$ is one number: turning it over changes nothing. But A turned over is −
 ', solution_md = '**Answer: (A) 0.**
 
 ### The idea
-$x^TAx$ is one number: turning it over changes nothing. But A turned over is −A. So the number equals its own negative.
+$x^TAx$ looks large, but count the sizes: $(1\times m)(m\times m)(m\times1)$ gives $1 \times 1$, a **single number**. Turning a single number over (transposing) changes nothing. We can use that.
 
-### This question
-0. Option **(A)**.
+**Skew-symmetric** means that turning the matrix over changes every sign: $A^T = -A$.
+
+### This question, step by step
+1. Call the number $s = x^TAx$. Since it is one number, $s^T = s$.
+2. Transpose the product. The order is reversed: $s^T = x^TA^Tx$.
+3. Put $A^T = -A$: $s^T = -x^TAx = -s$.
+4. So $s = -s$. Only one number equals its own negative: $s = $ **0**, option **(A)**.
+
+### Check
+Take $A = \begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}$ and $x = [1, 0]^T$. Then $Ax = [0, -1]^T$, and $x^TAx = 0$ ✓. The matrix has turned $x$ by 90°.
 
 ### Why not the others
-**(B)** with A = I: the great trap: $x^Tx = 1$ is only bait. **(C)**, **(D)** no.
+- **(B) 1** would be right for $A = I$. The condition $x^Tx = 1$ is there to lead you to it: the main trap. It is not needed.
+- **(C) −1** and **(D) $m$** would need a diagonal with numbers in it. A skew matrix has only zeros there.
 
 ```remember
-**Skew: Ax always stands at a right angle to x.**
+A real skew matrix sends $x$ to a direction at a **right angle** to $x$. So $x^TAx = 0$ for every $x$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2026-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -6172,16 +6208,31 @@ $x^TAx$ is one number: turning it over changes nothing. But A turned over is −
 ', '**Answer: (A) $2P - I$.**
 
 ### The idea
-Cayley-Hamilton, or simply multiply. The block $\begin{bmatrix}2&1\\-1&0\end{bmatrix}$ has trace 2, determinant 1: $P^2 = 2P-I$.
+$P^2$ means $P \times P$. Each element is a **row of the first** matrix times a **column of the second**: multiply number by number and add.
 
-### This question
-Third place: $1 = 2-1$ ✓. Option **(A)**.
+There is a short way too. By the **Cayley-Hamilton** rule a matrix satisfies its own eigenvalue equation. For a 2 × 2 matrix $B$:
+
+```formula
+$$B^2 = (\text{trace})\,B - (\text{determinant})\,I$$
+```
+
+It lets us replace a square by the matrix itself, which is exactly the form of the options.
+
+### This question, step by step
+1. The first two rows and columns form a block of their own: $B = \begin{bmatrix} 2 & 1 \\ -1 & 0 \end{bmatrix}$.
+2. Its trace is $2 + 0 = 2$. Its determinant is $2\times0 - 1\times(-1) = 1$. So $B^2 = 2B - I$.
+3. The last number 1 stands alone: $1^2 = 1$, and $2\times1 - 1 = 1$. It fits the same rule ✓.
+4. So $P^2 = 2P - I$, option **(A)**.
+
+### Check
+By plain multiplication, the first row of $P^2$ is $[4-1,\ 2,\ 0] = [3, 2, 0]$. The first row of $2P - I$ is $[4-1,\ 2,\ 0]$ ✓.
 
 ### Why not the others
-**(B)**, **(C)**, **(D)** test one element: top left is $4-1 = 3$: only $2\cdot2-1$ fits (and $2+1$ in (D), but there the third place fails: the great trap).
+- **(D) $P + I$**: its top left element is also $2 + 1 = 3$, so one test is not enough. But its second element is 1 instead of 2. This is the main trap.
+- **(B) $P$** has 2 at the top left, **(C) $I$** has 1. Both should be 3.
 
 ```remember
-**Test two elements, and only one option is left.**
+Options with $P$ and $I$: work out only two elements of $P^2$ and compare.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2025-14', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -6189,16 +6240,31 @@ Third place: $1 = 2-1$ ✓. Option **(A)**.
 ', solution_md = '**Answer: (A) $2P - I$.**
 
 ### The idea
-Cayley-Hamilton, or simply multiply. The block $\begin{bmatrix}2&1\\-1&0\end{bmatrix}$ has trace 2, determinant 1: $P^2 = 2P-I$.
+$P^2$ means $P \times P$. Each element is a **row of the first** matrix times a **column of the second**: multiply number by number and add.
 
-### This question
-Third place: $1 = 2-1$ ✓. Option **(A)**.
+There is a short way too. By the **Cayley-Hamilton** rule a matrix satisfies its own eigenvalue equation. For a 2 × 2 matrix $B$:
+
+```formula
+$$B^2 = (\text{trace})\,B - (\text{determinant})\,I$$
+```
+
+It lets us replace a square by the matrix itself, which is exactly the form of the options.
+
+### This question, step by step
+1. The first two rows and columns form a block of their own: $B = \begin{bmatrix} 2 & 1 \\ -1 & 0 \end{bmatrix}$.
+2. Its trace is $2 + 0 = 2$. Its determinant is $2\times0 - 1\times(-1) = 1$. So $B^2 = 2B - I$.
+3. The last number 1 stands alone: $1^2 = 1$, and $2\times1 - 1 = 1$. It fits the same rule ✓.
+4. So $P^2 = 2P - I$, option **(A)**.
+
+### Check
+By plain multiplication, the first row of $P^2$ is $[4-1,\ 2,\ 0] = [3, 2, 0]$. The first row of $2P - I$ is $[4-1,\ 2,\ 0]$ ✓.
 
 ### Why not the others
-**(B)**, **(C)**, **(D)** test one element: top left is $4-1 = 3$: only $2\cdot2-1$ fits (and $2+1$ in (D), but there the third place fails: the great trap).
+- **(D) $P + I$**: its top left element is also $2 + 1 = 3$, so one test is not enough. But its second element is 1 instead of 2. This is the main trap.
+- **(B) $P$** has 2 at the top left, **(C) $I$** has 1. Both should be 3.
 
 ```remember
-**Test two elements, and only one option is left.**
+Options with $P$ and $I$: work out only two elements of $P^2$ and compare.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -6228,16 +6294,24 @@ Third place: $1 = 2-1$ ✓. Option **(A)**.
 ', '**Answer: (C) 1.**
 
 ### The idea
-Zeros above the diagonal: only the diagonal counts.
+The determinant can be expanded along any row: each number of the row times the small determinant left after deleting its row and column. A row with many zeros is a gift, since the zeros give nothing.
 
-### This question
-$1\cdot1\cdot1\cdot1 = 1$. Option **(C)**.
+In a **triangular** matrix all numbers on one side of the diagonal are zero. The first row here is $[1, 0, 0, 0]$. Only its first number counts. What is left is again triangular, so the same happens again, down to the last number.
+
+```formula
+Triangular matrix: determinant = product of the diagonal numbers.
+```
+
+### This question, step by step
+1. Above the diagonal everything is 0, so the matrix is lower triangular.
+2. The diagonal is $1, 1, 1, 1$.
+3. $1\times1\times1\times1 = $ **1**, option **(C)**.
 
 ### Why not the others
-**(A)**, **(B)**, **(D)** the big numbers below are bait: the great trap.
+**(A) 100**, **(B) 200** and **(D) 300** are taken from below the diagonal. These big numbers have no effect at all. They are there to frighten you into a long calculation: this is the trap. You can even make them 0 by subtracting multiples of the rows above. Such a step never changes a determinant.
 
 ```remember
-**Triangular: product of the diagonal.**
+Look for zeros first. Triangular: only the **diagonal** counts, for the determinant and also for the eigenvalues.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2002-1-21', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -6245,16 +6319,24 @@ $1\cdot1\cdot1\cdot1 = 1$. Option **(C)**.
 ', solution_md = '**Answer: (C) 1.**
 
 ### The idea
-Zeros above the diagonal: only the diagonal counts.
+The determinant can be expanded along any row: each number of the row times the small determinant left after deleting its row and column. A row with many zeros is a gift, since the zeros give nothing.
 
-### This question
-$1\cdot1\cdot1\cdot1 = 1$. Option **(C)**.
+In a **triangular** matrix all numbers on one side of the diagonal are zero. The first row here is $[1, 0, 0, 0]$. Only its first number counts. What is left is again triangular, so the same happens again, down to the last number.
+
+```formula
+Triangular matrix: determinant = product of the diagonal numbers.
+```
+
+### This question, step by step
+1. Above the diagonal everything is 0, so the matrix is lower triangular.
+2. The diagonal is $1, 1, 1, 1$.
+3. $1\times1\times1\times1 = $ **1**, option **(C)**.
 
 ### Why not the others
-**(A)**, **(B)**, **(D)** the big numbers below are bait: the great trap.
+**(A) 100**, **(B) 200** and **(D) 300** are taken from below the diagonal. These big numbers have no effect at all. They are there to frighten you into a long calculation: this is the trap. You can even make them 0 by subtracting multiples of the rows above. Such a step never changes a determinant.
 
 ```remember
-**Triangular: product of the diagonal.**
+Look for zeros first. Triangular: only the **diagonal** counts, for the determinant and also for the eigenvalues.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2002-1-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -6284,17 +6366,29 @@ $1\cdot1\cdot1\cdot1 = 1$. Option **(C)**.
 ', '**Answer: (D) $\begin{bmatrix} \frac12 & \frac12 & -\frac12 \\ -\frac12 & \frac12 & -\frac12 \\ 0 & 0 & 1 \end{bmatrix}$.**
 
 ### The idea
-The determinant is 2, so halves must appear. Then test one row.
+The inverse $A^{-1}$ is the matrix that undoes $A$. If you do $A$ and then $A^{-1}$, you are back where you began. "Nothing changed" is the unit matrix $I$, with 1 on the diagonal and 0 everywhere else.
 
-### This question
-Row 1 of S with column 1 of (D): $\tfrac12+\tfrac12 = 1$ ✓; with column 2: $\tfrac12-\tfrac12 = 0$ ✓. Option **(D)**.
+```formula
+$$A\,A^{-1} = A^{-1}A = I$$
+```
+
+This is also the quickest **test**. When the options are given, you need not calculate an inverse. Multiply one row by one column and see whether you get the 1 or the 0 that must stand there.
+
+### This question, step by step
+1. The determinant along the last row $[0, 0, 1]$: $1\times(1\times1 - (-1)\times1) = 2$. An inverse is divided by the determinant, so halves must appear. That points to (D).
+2. Test (D). Row 1 of $S$ is $[1, -1, 0]$. With column 1 of (D): $\frac12 + \frac12 + 0 = 1$ ✓.
+3. With column 2: $\frac12 - \frac12 + 0 = 0$ ✓.
+4. With column 3: $-\frac12 + \frac12 + 0 = 0$ ✓. Row 1 gives $[1, 0, 0]$, so the answer is **(D)**.
+
+A still faster look: the last row of $S$ is $[0, 0, 1]$. It simply copies the last row of the inverse. The product must have $[0, 0, 1]$ there, so the last row of $S^{-1}$ must be $[0, 0, 1]$. Only (D) has it.
 
 ### Why not the others
-- **(C)** not divided by the determinant. The great trap.
-- **(A)**, **(B)** no.
+- **(C)** has the whole numbers of the adjoint, not divided by 2 (and its last row is wrong as well). This is the main trap.
+- **(A)** has a row of zeros. Such a matrix has no inverse, so it cannot be one.
+- **(B)** has $[1, 0, 1]$ as its last row.
 
 ```remember
-**Test: S · S⁻¹ = I. One row is enough.**
+Options given: **test** $S\,S^{-1} = I$ with the easiest row. Do not calculate.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-1995-1-25', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -6302,17 +6396,29 @@ Row 1 of S with column 1 of (D): $\tfrac12+\tfrac12 = 1$ ✓; with column 2: $\t
 ', solution_md = '**Answer: (D) $\begin{bmatrix} \frac12 & \frac12 & -\frac12 \\ -\frac12 & \frac12 & -\frac12 \\ 0 & 0 & 1 \end{bmatrix}$.**
 
 ### The idea
-The determinant is 2, so halves must appear. Then test one row.
+The inverse $A^{-1}$ is the matrix that undoes $A$. If you do $A$ and then $A^{-1}$, you are back where you began. "Nothing changed" is the unit matrix $I$, with 1 on the diagonal and 0 everywhere else.
 
-### This question
-Row 1 of S with column 1 of (D): $\tfrac12+\tfrac12 = 1$ ✓; with column 2: $\tfrac12-\tfrac12 = 0$ ✓. Option **(D)**.
+```formula
+$$A\,A^{-1} = A^{-1}A = I$$
+```
+
+This is also the quickest **test**. When the options are given, you need not calculate an inverse. Multiply one row by one column and see whether you get the 1 or the 0 that must stand there.
+
+### This question, step by step
+1. The determinant along the last row $[0, 0, 1]$: $1\times(1\times1 - (-1)\times1) = 2$. An inverse is divided by the determinant, so halves must appear. That points to (D).
+2. Test (D). Row 1 of $S$ is $[1, -1, 0]$. With column 1 of (D): $\frac12 + \frac12 + 0 = 1$ ✓.
+3. With column 2: $\frac12 - \frac12 + 0 = 0$ ✓.
+4. With column 3: $-\frac12 + \frac12 + 0 = 0$ ✓. Row 1 gives $[1, 0, 0]$, so the answer is **(D)**.
+
+A still faster look: the last row of $S$ is $[0, 0, 1]$. It simply copies the last row of the inverse. The product must have $[0, 0, 1]$ there, so the last row of $S^{-1}$ must be $[0, 0, 1]$. Only (D) has it.
 
 ### Why not the others
-- **(C)** not divided by the determinant. The great trap.
-- **(A)**, **(B)** no.
+- **(C)** has the whole numbers of the adjoint, not divided by 2 (and its last row is wrong as well). This is the main trap.
+- **(A)** has a row of zeros. Such a matrix has no inverse, so it cannot be one.
+- **(B)** has $[1, 0, 1]$ as its last row.
 
 ```remember
-**Test: S · S⁻¹ = I. One row is enough.**
+Options given: **test** $S\,S^{-1} = I$ with the easiest row. Do not calculate.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-1995-1-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -6342,17 +6448,30 @@ Row 1 of S with column 1 of (D): $\tfrac12+\tfrac12 = 1$ ✓; with column 2: $\t
 ', '**Answer: (B) $[5 \;\; -3 \;\; 1]$.**
 
 ### The idea
-Top row of the inverse times R must give $[1\ 0\ 0]$. So test the options.
+The inverse $A^{-1}$ is the matrix that undoes $A$. If you do $A$ and then $A^{-1}$, you are back where you began. "Nothing changed" is the unit matrix $I$, with 1 on the diagonal and 0 everywhere else.
 
-### This question
-$5\cdot1-3\cdot2+1\cdot2 = 1$ ✓; $0-3+3 = 0$ ✓. Option **(B)**.
+```formula
+$$A\,A^{-1} = A^{-1}A = I$$
+```
+
+This is also the quickest **test**. When the options are given, you need not calculate an inverse. Multiply one row by one column and see whether you get the 1 or the 0 that must stand there.
+
+### This question, step by step
+The top row of $R^{-1}$, times the columns of $R$, must give the top row of $I$: $[1, 0, 0]$. Test option (B), $[5, -3, 1]$:
+
+1. With column 1, $[1, 2, 2]$: $5 - 6 + 2 = 1$ ✓
+2. With column 2, $[0, 1, 3]$: $0 - 3 + 3 = 0$ ✓
+3. With column 3, $[-1, -1, 2]$: $-5 + 3 + 2 = 0$ ✓
+
+All three fit: option **(B)**.
 
 ### Why not the others
-- **(A)** signs of the cofactors forgotten. The great trap.
-- **(C)** $2-2 = 0$ ✗. **(D)** no.
+- **(C)** $[2, 0, -1]$ with column 1: $2 + 0 - 2 = 0$, but it should be 1.
+- **(D)** $[2, -1, \frac12]$ with column 1: $2 - 2 + 1 = 1$ ✓, but with column 2: $-1 + 1.5 = 0.5$ ✗. So test more than one column.
+- **(A)** $[5, 6, 4]$ is the main trap. The cofactors of the first **row** of $R$ are $5, -6, 4$. Whoever forgets the sign and forgets to turn the matrix over lands here. The top row of the inverse needs the cofactors of the first **column**: $5, -3, 1$, divided by $|R| = 1$.
 
 ```remember
-**Testing is quicker than inverting.**
+Top row of $R^{-1}$ × columns of $R$ = $[1, 0, 0]$. Testing is quicker than inverting.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2005-42', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -6360,17 +6479,30 @@ $5\cdot1-3\cdot2+1\cdot2 = 1$ ✓; $0-3+3 = 0$ ✓. Option **(B)**.
 ', solution_md = '**Answer: (B) $[5 \;\; -3 \;\; 1]$.**
 
 ### The idea
-Top row of the inverse times R must give $[1\ 0\ 0]$. So test the options.
+The inverse $A^{-1}$ is the matrix that undoes $A$. If you do $A$ and then $A^{-1}$, you are back where you began. "Nothing changed" is the unit matrix $I$, with 1 on the diagonal and 0 everywhere else.
 
-### This question
-$5\cdot1-3\cdot2+1\cdot2 = 1$ ✓; $0-3+3 = 0$ ✓. Option **(B)**.
+```formula
+$$A\,A^{-1} = A^{-1}A = I$$
+```
+
+This is also the quickest **test**. When the options are given, you need not calculate an inverse. Multiply one row by one column and see whether you get the 1 or the 0 that must stand there.
+
+### This question, step by step
+The top row of $R^{-1}$, times the columns of $R$, must give the top row of $I$: $[1, 0, 0]$. Test option (B), $[5, -3, 1]$:
+
+1. With column 1, $[1, 2, 2]$: $5 - 6 + 2 = 1$ ✓
+2. With column 2, $[0, 1, 3]$: $0 - 3 + 3 = 0$ ✓
+3. With column 3, $[-1, -1, 2]$: $-5 + 3 + 2 = 0$ ✓
+
+All three fit: option **(B)**.
 
 ### Why not the others
-- **(A)** signs of the cofactors forgotten. The great trap.
-- **(C)** $2-2 = 0$ ✗. **(D)** no.
+- **(C)** $[2, 0, -1]$ with column 1: $2 + 0 - 2 = 0$, but it should be 1.
+- **(D)** $[2, -1, \frac12]$ with column 1: $2 - 2 + 1 = 1$ ✓, but with column 2: $-1 + 1.5 = 0.5$ ✗. So test more than one column.
+- **(A)** $[5, 6, 4]$ is the main trap. The cofactors of the first **row** of $R$ are $5, -6, 4$. Whoever forgets the sign and forgets to turn the matrix over lands here. The top row of the inverse needs the cofactors of the first **column**: $5, -3, 1$, divided by $|R| = 1$.
 
 ```remember
-**Testing is quicker than inverting.**
+Top row of $R^{-1}$ × columns of $R$ = $[1, 0, 0]$. Testing is quicker than inverting.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2005-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -6400,16 +6532,26 @@ $5\cdot1-3\cdot2+1\cdot2 = 1$ ✓; $0-3+3 = 0$ ✓. Option **(B)**.
 ', '**Answer: (C) $\begin{bmatrix} 1 & 4 & 8 \\ 0 & 4 & 2 \\ 1 & 2 & 4 \end{bmatrix}$.**
 
 ### The idea
-A row that is a multiple of another: no inverse. Look for such rows before computing.
+The **determinant** $|A|$ is one number made from a square matrix. Think of the matrix as a machine that moves every point of space. The determinant says how many times bigger an area or a volume becomes.
 
-### This question
-(A): half of row 1. (B): row 2 = twice row 1. (D): three times. (C): none; $|C| = 1(16-4)+1(8-32) = -12$, not 0. Option **(C)**.
+- $|A| = 2$: every volume is doubled. You can undo that.
+- $|A| = 0$: space is pressed flat. Different points fall on one another, so nobody can tell where a point came from. There is **no way back**, so no inverse.
+
+When is it flat? When one row is only a multiple of another row. The two rows then point in the same direction and one of them brings nothing new. So **look at the rows before you calculate**.
+
+### This question, step by step
+1. (A): row 3 is $[0.5, 2, 4]$, half of row 1. No inverse.
+2. (B): row 2 is $[2, 4, 6]$, twice row 1. No inverse.
+3. (D): row 3 is $[3, 12, 24]$, three times row 1. No inverse.
+4. (C) is left. Make sure: along column 1, $|C| = 1(4\times4 - 2\times2) + 1(4\times2 - 8\times4) = 12 - 24 = -12$. Not zero, so it has an inverse: option **(C)**.
 
 ### Why not the others
-**(A)**, **(B)**, **(D)** the great trap is to calculate four determinants.
+- **(A)** is the hardest to see, because of the 0.5. Divide the numbers of the two rows: $0.5/1 = 2/4 = 4/8$. All are equal, so it is a multiple.
+- **(B)** and **(D)** are the same trick with 2 and 3.
+- The trap is time: four determinants of size 3 cost several minutes. A look costs ten seconds.
 
 ```remember
-**First look, then calculate.**
+One row a multiple of another: determinant 0, no inverse. **First look, then calculate.**
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2024-11', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -6417,16 +6559,26 @@ A row that is a multiple of another: no inverse. Look for such rows before compu
 ', solution_md = '**Answer: (C) $\begin{bmatrix} 1 & 4 & 8 \\ 0 & 4 & 2 \\ 1 & 2 & 4 \end{bmatrix}$.**
 
 ### The idea
-A row that is a multiple of another: no inverse. Look for such rows before computing.
+The **determinant** $|A|$ is one number made from a square matrix. Think of the matrix as a machine that moves every point of space. The determinant says how many times bigger an area or a volume becomes.
 
-### This question
-(A): half of row 1. (B): row 2 = twice row 1. (D): three times. (C): none; $|C| = 1(16-4)+1(8-32) = -12$, not 0. Option **(C)**.
+- $|A| = 2$: every volume is doubled. You can undo that.
+- $|A| = 0$: space is pressed flat. Different points fall on one another, so nobody can tell where a point came from. There is **no way back**, so no inverse.
+
+When is it flat? When one row is only a multiple of another row. The two rows then point in the same direction and one of them brings nothing new. So **look at the rows before you calculate**.
+
+### This question, step by step
+1. (A): row 3 is $[0.5, 2, 4]$, half of row 1. No inverse.
+2. (B): row 2 is $[2, 4, 6]$, twice row 1. No inverse.
+3. (D): row 3 is $[3, 12, 24]$, three times row 1. No inverse.
+4. (C) is left. Make sure: along column 1, $|C| = 1(4\times4 - 2\times2) + 1(4\times2 - 8\times4) = 12 - 24 = -12$. Not zero, so it has an inverse: option **(C)**.
 
 ### Why not the others
-**(A)**, **(B)**, **(D)** the great trap is to calculate four determinants.
+- **(A)** is the hardest to see, because of the 0.5. Divide the numbers of the two rows: $0.5/1 = 2/4 = 4/8$. All are equal, so it is a multiple.
+- **(B)** and **(D)** are the same trick with 2 and 3.
+- The trap is time: four determinants of size 3 cost several minutes. A look costs ten seconds.
 
 ```remember
-**First look, then calculate.**
+One row a multiple of another: determinant 0, no inverse. **First look, then calculate.**
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -6462,16 +6614,29 @@ Which of the following options is correct?
 ', '**Answer: (C) Both the statements are true.**
 
 ### The idea
-$M^{-1}M = I$. Each element is a row of the inverse times a column of M.
+The inverse $A^{-1}$ is the matrix that undoes $A$. If you do $A$ and then $A^{-1}$, you are back where you began. "Nothing changed" is the unit matrix $I$, with 1 on the diagonal and 0 everywhere else.
 
-### This question
-Diagonal: 1. Beside it: 0. Both true. Option **(C)**.
+```formula
+$$A\,A^{-1} = A^{-1}A = I$$
+```
+
+This is also the quickest **test**. When the options are given, you need not calculate an inverse. Multiply one row by one column and see whether you get the 1 or the 0 that must stand there.
+
+Each element of a product is one **row** of the first matrix times one **column** of the second. Here the rows of $M^{-1}$ are called $u_1^T, u_2^T$ and the columns of $M$ are called $v_1, v_2$. So the four products in the statements are simply the four elements of $M^{-1}M$.
+
+### This question, step by step
+1. Write the product: $M^{-1}M = \begin{bmatrix} u_1^Tv_1 & u_1^Tv_2 \\ u_2^Tv_1 & u_2^Tv_2 \end{bmatrix}$.
+2. It must be $\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$.
+3. On the diagonal: $u_1^Tv_1 = 1$ and $u_2^Tv_2 = 1$. Statement 1 is true.
+4. Beside it: $u_1^Tv_2 = 0$ and $u_2^Tv_1 = 0$. Statement 2 is true.
+5. Both are true: option **(C)**.
 
 ### Why not the others
-**(A)**, **(B)**, **(D)** see only half of the identity. The great trap: one thinks 0 needs orthogonal vectors.
+- **(A)** is the main trap. One thinks a product 0 needs $v_1$ and $v_2$ at a right angle. It does not. It is $u_1$ that stands at a right angle to $v_2$, and the inverse is built just so.
+- **(B)** and **(D)** forget the 1s on the diagonal.
 
 ```remember
-**Rows of the inverse: 1 with their own column, 0 with the others.**
+Rows of the inverse: **1** with their own column, **0** with every other column.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2019-26', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -6485,16 +6650,29 @@ Which of the following options is correct?
 ', solution_md = '**Answer: (C) Both the statements are true.**
 
 ### The idea
-$M^{-1}M = I$. Each element is a row of the inverse times a column of M.
+The inverse $A^{-1}$ is the matrix that undoes $A$. If you do $A$ and then $A^{-1}$, you are back where you began. "Nothing changed" is the unit matrix $I$, with 1 on the diagonal and 0 everywhere else.
 
-### This question
-Diagonal: 1. Beside it: 0. Both true. Option **(C)**.
+```formula
+$$A\,A^{-1} = A^{-1}A = I$$
+```
+
+This is also the quickest **test**. When the options are given, you need not calculate an inverse. Multiply one row by one column and see whether you get the 1 or the 0 that must stand there.
+
+Each element of a product is one **row** of the first matrix times one **column** of the second. Here the rows of $M^{-1}$ are called $u_1^T, u_2^T$ and the columns of $M$ are called $v_1, v_2$. So the four products in the statements are simply the four elements of $M^{-1}M$.
+
+### This question, step by step
+1. Write the product: $M^{-1}M = \begin{bmatrix} u_1^Tv_1 & u_1^Tv_2 \\ u_2^Tv_1 & u_2^Tv_2 \end{bmatrix}$.
+2. It must be $\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$.
+3. On the diagonal: $u_1^Tv_1 = 1$ and $u_2^Tv_2 = 1$. Statement 1 is true.
+4. Beside it: $u_1^Tv_2 = 0$ and $u_2^Tv_1 = 0$. Statement 2 is true.
+5. Both are true: option **(C)**.
 
 ### Why not the others
-**(A)**, **(B)**, **(D)** see only half of the identity. The great trap: one thinks 0 needs orthogonal vectors.
+- **(A)** is the main trap. One thinks a product 0 needs $v_1$ and $v_2$ at a right angle. It does not. It is $u_1$ that stands at a right angle to $v_2$, and the inverse is built just so.
+- **(B)** and **(D)** forget the 1s on the diagonal.
 
 ```remember
-**Rows of the inverse: 1 with their own column, 0 with the others.**
+Rows of the inverse: **1** with their own column, **0** with every other column.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2019-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -6524,17 +6702,31 @@ Diagonal: 1. Beside it: 0. Both true. Option **(C)**.
 ', '**Answer: (B) determinant is zero.**
 
 ### The idea
-The inverse divides by the determinant. With 0 it does not exist: singular.
+The **determinant** $|A|$ is one number made from a square matrix. Think of the matrix as a machine that moves every point of space. The determinant says how many times bigger an area or a volume becomes.
 
-### This question
-Option **(B)**.
+- $|A| = 2$: every volume is doubled. You can undo that.
+- $|A| = 0$: space is pressed flat. Different points fall on one another, so nobody can tell where a point came from. There is **no way back**, so no inverse.
+
+The formula says the same. The inverse is the adjoint **divided by** the determinant, and nobody can divide by 0.
+
+```formula
+$$A^{-1} = \frac{\text{adj}\,A}{|A|}$$
+```
+
+A matrix without an inverse is called **singular**.
+
+### This question, step by step
+1. "Singular" = has no inverse.
+2. The inverse fails exactly when $|A| = 0$. That is option **(B)**.
+3. Example: $\begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}$. The second row is twice the first, and $1\times4 - 2\times2 = 0$.
 
 ### Why not the others
-- **(D)** rank 1: too special; any rank below n is singular. The great trap.
-- **(A)**, **(C)** no.
+- **(D) rank is unity** (rank 1) is the main trap. The example above does have rank 1 and is singular. But a 3 × 3 matrix of rank 2 is singular too. The right statement is: rank **less than** the size.
+- **(A) determinant 1** is a perfectly good matrix with an inverse.
+- **(C)** a determinant of ordinary numbers is never infinite.
 
 ```remember
-**Singular = squashes space flat: no way back.**
+Singular = $|A| = 0$ = no inverse = rank less than $n$ = at least one eigenvalue is 0.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1997-1-16', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -6542,17 +6734,31 @@ Option **(B)**.
 ', solution_md = '**Answer: (B) determinant is zero.**
 
 ### The idea
-The inverse divides by the determinant. With 0 it does not exist: singular.
+The **determinant** $|A|$ is one number made from a square matrix. Think of the matrix as a machine that moves every point of space. The determinant says how many times bigger an area or a volume becomes.
 
-### This question
-Option **(B)**.
+- $|A| = 2$: every volume is doubled. You can undo that.
+- $|A| = 0$: space is pressed flat. Different points fall on one another, so nobody can tell where a point came from. There is **no way back**, so no inverse.
+
+The formula says the same. The inverse is the adjoint **divided by** the determinant, and nobody can divide by 0.
+
+```formula
+$$A^{-1} = \frac{\text{adj}\,A}{|A|}$$
+```
+
+A matrix without an inverse is called **singular**.
+
+### This question, step by step
+1. "Singular" = has no inverse.
+2. The inverse fails exactly when $|A| = 0$. That is option **(B)**.
+3. Example: $\begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}$. The second row is twice the first, and $1\times4 - 2\times2 = 0$.
 
 ### Why not the others
-- **(D)** rank 1: too special; any rank below n is singular. The great trap.
-- **(A)**, **(C)** no.
+- **(D) rank is unity** (rank 1) is the main trap. The example above does have rank 1 and is singular. But a 3 × 3 matrix of rank 2 is singular too. The right statement is: rank **less than** the size.
+- **(A) determinant 1** is a perfectly good matrix with an inverse.
+- **(C)** a determinant of ordinary numbers is never infinite.
 
 ```remember
-**Singular = squashes space flat: no way back.**
+Singular = $|A| = 0$ = no inverse = rank less than $n$ = at least one eigenvalue is 0.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1997-1-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -6582,17 +6788,26 @@ Option **(B)**.
 ', '**Answer: (B) $b$ must be linearly dependent on the columns of $A$.**
 
 ### The idea
-$Ax$ is a mixture of A''s columns. So b must be such a mixture.
+Look at $Ax$ in a new way. It takes $x_1$ times the first column, plus $x_2$ times the second column, and so on. So $Ax$ is a **mixture of the columns** of $A$, and the unknowns are the amounts, as in a recipe.
 
-### This question
-Option **(B)**.
+```formula
+$$Ax = x_1(\text{column 1}) + x_2(\text{column 2}) + \dots$$
+```
+
+So $Ax = b$ asks: can $b$ be cooked from these columns?
+
+### This question, step by step
+1. If $Ax = b$ has a solution, then $b$ equals a mixture of the columns.
+2. "Is a mixture of" is, in the language of the books, "is **linearly dependent** on". So $b$ must depend on the columns of $A$: option **(B)**.
+3. Example: $A = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}$. Both columns point along $[1, 2]$. With $b = [3, 6]$ there are solutions, for instance $x = [3, 0]$. With $b = [3, 5]$ there is none, because no mixture leaves that direction.
 
 ### Why not the others
-- **(A)** needed only for exactly one solution. The great trap.
-- **(C)** the opposite. **(D)** no.
+- **(A) $A$ must be invertible** is the main trap. That is enough, but it is not **necessary**. The matrix in the example has no inverse, and yet there was a solution. An inverse is needed only if you want **exactly one** solution for **every** $b$.
+- **(C) independent** is just the opposite: then $b$ points out of the reach of the columns, and there is no solution.
+- **(D)** falls away, because (B) is right.
 
 ```remember
-**x are the amounts in the recipe.**
+$Ax$ = mixture of the columns. A solution exists when $b$ lies **within reach** of the columns.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1998-1-15', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -6600,17 +6815,26 @@ Option **(B)**.
 ', solution_md = '**Answer: (B) $b$ must be linearly dependent on the columns of $A$.**
 
 ### The idea
-$Ax$ is a mixture of A''s columns. So b must be such a mixture.
+Look at $Ax$ in a new way. It takes $x_1$ times the first column, plus $x_2$ times the second column, and so on. So $Ax$ is a **mixture of the columns** of $A$, and the unknowns are the amounts, as in a recipe.
 
-### This question
-Option **(B)**.
+```formula
+$$Ax = x_1(\text{column 1}) + x_2(\text{column 2}) + \dots$$
+```
+
+So $Ax = b$ asks: can $b$ be cooked from these columns?
+
+### This question, step by step
+1. If $Ax = b$ has a solution, then $b$ equals a mixture of the columns.
+2. "Is a mixture of" is, in the language of the books, "is **linearly dependent** on". So $b$ must depend on the columns of $A$: option **(B)**.
+3. Example: $A = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}$. Both columns point along $[1, 2]$. With $b = [3, 6]$ there are solutions, for instance $x = [3, 0]$. With $b = [3, 5]$ there is none, because no mixture leaves that direction.
 
 ### Why not the others
-- **(A)** needed only for exactly one solution. The great trap.
-- **(C)** the opposite. **(D)** no.
+- **(A) $A$ must be invertible** is the main trap. That is enough, but it is not **necessary**. The matrix in the example has no inverse, and yet there was a solution. An inverse is needed only if you want **exactly one** solution for **every** $b$.
+- **(C) independent** is just the opposite: then $b$ points out of the reach of the columns, and there is no solution.
+- **(D)** falls away, because (B) is right.
 
 ```remember
-**x are the amounts in the recipe.**
+$Ax$ = mixture of the columns. A solution exists when $b$ lies **within reach** of the columns.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1998-1-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -6640,17 +6864,31 @@ Option **(B)**.
 ', '**Answer: (A) Augmented matrix $[P \; q]$ must have the same rank as matrix $P$.**
 
 ### The idea
-If q brings nothing new, it can be mixed from the columns: rank stays.
+Look at $Ax$ in a new way. It takes $x_1$ times the first column, plus $x_2$ times the second column, and so on. So $Ax$ is a **mixture of the columns** of $A$, and the unknowns are the amounts, as in a recipe.
 
-### This question
-Option **(A)**.
+```formula
+$$Ax = x_1(\text{column 1}) + x_2(\text{column 2}) + \dots$$
+```
+
+So $Ax = b$ asks: can $b$ be cooked from these columns?
+
+Now add $q$ as one more column beside $P$. If $q$ can be mixed from the columns that are already there, it brings nothing new, and the rank stays. If it cannot, the rank rises by one, and there is no solution.
+
+```formula
+$Px = q$ has a solution exactly when $r(P) = r([P\;q])$.
+```
+
+### This question, step by step
+1. "At least one solution" means: $q$ is a mixture of the columns of $P$.
+2. Then $[P\;q]$ has the same rank as $P$. That is option **(A)**.
 
 ### Why not the others
-- **(D)** any shape can have solutions. The great trap.
-- **(B)**, **(C)** no.
+- **(D) $P$ must be square** is the main trap, since we often meet square systems. But one equation with two unknowns, $x_1 + x_2 = 5$, has many solutions, and its matrix is $1 \times 2$.
+- **(B)** $q$ may well hold zeros. For $q = 0$ there is always the solution $x = 0$.
+- **(C) singular**: not needed. With a $P$ that has an inverse there is even exactly one solution.
 
 ```remember
-**Rank rises with b: contradiction, no solution.**
+Rank stays when $q$ is added: solution. Rank **rises**: contradiction, no solution.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2005-9', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -6658,17 +6896,31 @@ Option **(A)**.
 ', solution_md = '**Answer: (A) Augmented matrix $[P \; q]$ must have the same rank as matrix $P$.**
 
 ### The idea
-If q brings nothing new, it can be mixed from the columns: rank stays.
+Look at $Ax$ in a new way. It takes $x_1$ times the first column, plus $x_2$ times the second column, and so on. So $Ax$ is a **mixture of the columns** of $A$, and the unknowns are the amounts, as in a recipe.
 
-### This question
-Option **(A)**.
+```formula
+$$Ax = x_1(\text{column 1}) + x_2(\text{column 2}) + \dots$$
+```
+
+So $Ax = b$ asks: can $b$ be cooked from these columns?
+
+Now add $q$ as one more column beside $P$. If $q$ can be mixed from the columns that are already there, it brings nothing new, and the rank stays. If it cannot, the rank rises by one, and there is no solution.
+
+```formula
+$Px = q$ has a solution exactly when $r(P) = r([P\;q])$.
+```
+
+### This question, step by step
+1. "At least one solution" means: $q$ is a mixture of the columns of $P$.
+2. Then $[P\;q]$ has the same rank as $P$. That is option **(A)**.
 
 ### Why not the others
-- **(D)** any shape can have solutions. The great trap.
-- **(B)**, **(C)** no.
+- **(D) $P$ must be square** is the main trap, since we often meet square systems. But one equation with two unknowns, $x_1 + x_2 = 5$, has many solutions, and its matrix is $1 \times 2$.
+- **(B)** $q$ may well hold zeros. For $q = 0$ there is always the solution $x = 0$.
+- **(C) singular**: not needed. With a $P$ that has an inverse there is even exactly one solution.
 
 ```remember
-**Rank rises with b: contradiction, no solution.**
+Rank stays when $q$ is added: solution. Rank **rises**: contradiction, no solution.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2005-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -6698,17 +6950,33 @@ Option **(A)**.
 ', '**Answer: (D) multiple solutions.**
 
 ### The idea
-Right side zero: x = 0 always works. More only if the determinant is 0.
+When the right side is all zeros, the system is called **homogeneous**. One solution is then always there: put zero for every unknown. The question is only whether there are more.
 
-### This question
-$-2+2 = 0$: $x_1 = x_2$: a whole line. Option **(D)**.
+The **determinant** $|A|$ is one number made from a square matrix. Think of the matrix as a machine that moves every point of space. The determinant says how many times bigger an area or a volume becomes.
+
+- $|A| = 2$: every volume is doubled. You can undo that.
+- $|A| = 0$: space is pressed flat. Different points fall on one another, so nobody can tell where a point came from. There is **no way back**, so no inverse.
+
+If space is pressed flat, a whole line of points is pressed onto zero. All of them solve $Ax = 0$.
+
+```formula
+$|A| \neq 0$: only $x = 0$.
+
+$|A| = 0$: infinitely many solutions.
+```
+
+### This question, step by step
+1. $|A| = 2\times(-1) - (-2)\times1 = -2 + 2 = 0$.
+2. So there are infinitely many solutions: option **(D)**.
+3. See them: both rows say $x_1 = x_2$. So $[1, 1]$, $[5, 5]$, $[-3, -3]$ all work.
 
 ### Why not the others
-- **(B)** for a determinant ≠ 0. The great trap.
-- **(A)**, **(C)** never happens with a zero right side.
+- **(B) only zero** is right when the determinant is **not** zero. This is the main trap: one stops after finding the first solution.
+- **(A) no solution** never happens here, since $x = 0$ always works.
+- **(C) a non-zero unique solution** is not possible either. If $x$ is a solution, then $2x$ is one too.
 
 ```remember
-**Homogeneous: one solution (0) or endlessly many.**
+Right side zero: either **only 0** or **infinitely many**. The determinant decides.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-25', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -6716,17 +6984,33 @@ $-2+2 = 0$: $x_1 = x_2$: a whole line. Option **(D)**.
 ', solution_md = '**Answer: (D) multiple solutions.**
 
 ### The idea
-Right side zero: x = 0 always works. More only if the determinant is 0.
+When the right side is all zeros, the system is called **homogeneous**. One solution is then always there: put zero for every unknown. The question is only whether there are more.
 
-### This question
-$-2+2 = 0$: $x_1 = x_2$: a whole line. Option **(D)**.
+The **determinant** $|A|$ is one number made from a square matrix. Think of the matrix as a machine that moves every point of space. The determinant says how many times bigger an area or a volume becomes.
+
+- $|A| = 2$: every volume is doubled. You can undo that.
+- $|A| = 0$: space is pressed flat. Different points fall on one another, so nobody can tell where a point came from. There is **no way back**, so no inverse.
+
+If space is pressed flat, a whole line of points is pressed onto zero. All of them solve $Ax = 0$.
+
+```formula
+$|A| \neq 0$: only $x = 0$.
+
+$|A| = 0$: infinitely many solutions.
+```
+
+### This question, step by step
+1. $|A| = 2\times(-1) - (-2)\times1 = -2 + 2 = 0$.
+2. So there are infinitely many solutions: option **(D)**.
+3. See them: both rows say $x_1 = x_2$. So $[1, 1]$, $[5, 5]$, $[-3, -3]$ all work.
 
 ### Why not the others
-- **(B)** for a determinant ≠ 0. The great trap.
-- **(A)**, **(C)** never happens with a zero right side.
+- **(B) only zero** is right when the determinant is **not** zero. This is the main trap: one stops after finding the first solution.
+- **(A) no solution** never happens here, since $x = 0$ always works.
+- **(C) a non-zero unique solution** is not possible either. If $x$ is a solution, then $2x$ is one too.
 
 ```remember
-**Homogeneous: one solution (0) or endlessly many.**
+Right side zero: either **only 0** or **infinitely many**. The determinant decides.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -6762,17 +7046,30 @@ Which of the following is true regarding its solutions
 ', '**Answer: (B) The system will have infinitely many solutions for any given $b_1$ and $b_2$.**
 
 ### The idea
-Two planes that are not parallel always meet in a line.
+Take the equations $Ax = b$ with $n$ unknowns. Write $b$ as one more column beside $A$: this is the **augmented matrix** $[A|b]$. Now compare two ranks. The rank counts the equations that say something new.
 
-### This question
-$[1,2,2]$ and $[5,1,3]$: not multiples. Rank 2, three unknowns. Option **(B)**.
+```formula
+$r(A) < r(A|b)$: the equations contradict each other, **no solution**.
+
+$r(A) = r(A|b) = n$: as many real equations as unknowns, **exactly one**.
+
+$r(A) = r(A|b) < n$: too few real equations, **infinitely many**, with $n - r$ free unknowns.
+```
+
+A picture for three unknowns: each equation is a **flat plane** in space. Two planes that are not parallel always cut each other in a line, and every point of that line solves both equations.
+
+### This question, step by step
+1. The rows are $[1, 2, 2]$ and $[5, 1, 3]$. $5/1$ is not $1/2$, so they are not multiples. The rank is $r(A) = 2$.
+2. Write $b_1, b_2$ beside them. There are still only 2 rows, so $r(A|b)$ cannot be more than 2. It is 2, **whatever** $b_1$ and $b_2$ are.
+3. Equal ranks, so a solution exists. But $2 < 3$ unknowns, so one unknown is free: infinitely many, option **(B)**.
 
 ### Why not the others
-- **(C)** if the planes were parallel. The great trap.
-- **(A)** needs three equations. **(D)** no.
+- **(C) depends on $b_1, b_2$** is the main trap. It would be right for parallel planes, such as $[1, 2, 2]$ and $[2, 4, 4]$. There the right side decides between none and infinitely many.
+- **(A) unique** needs at least 3 equations for 3 unknowns.
+- **(D)** falls with step 3.
 
 ```remember
-**Fewer equations than unknowns: never exactly one.**
+Fewer equations than unknowns: **never exactly one** solution. It is none or infinitely many.
 ```
 
 *Official key: B.*
@@ -6788,17 +7085,30 @@ Which of the following is true regarding its solutions
 ', solution_md = '**Answer: (B) The system will have infinitely many solutions for any given $b_1$ and $b_2$.**
 
 ### The idea
-Two planes that are not parallel always meet in a line.
+Take the equations $Ax = b$ with $n$ unknowns. Write $b$ as one more column beside $A$: this is the **augmented matrix** $[A|b]$. Now compare two ranks. The rank counts the equations that say something new.
 
-### This question
-$[1,2,2]$ and $[5,1,3]$: not multiples. Rank 2, three unknowns. Option **(B)**.
+```formula
+$r(A) < r(A|b)$: the equations contradict each other, **no solution**.
+
+$r(A) = r(A|b) = n$: as many real equations as unknowns, **exactly one**.
+
+$r(A) = r(A|b) < n$: too few real equations, **infinitely many**, with $n - r$ free unknowns.
+```
+
+A picture for three unknowns: each equation is a **flat plane** in space. Two planes that are not parallel always cut each other in a line, and every point of that line solves both equations.
+
+### This question, step by step
+1. The rows are $[1, 2, 2]$ and $[5, 1, 3]$. $5/1$ is not $1/2$, so they are not multiples. The rank is $r(A) = 2$.
+2. Write $b_1, b_2$ beside them. There are still only 2 rows, so $r(A|b)$ cannot be more than 2. It is 2, **whatever** $b_1$ and $b_2$ are.
+3. Equal ranks, so a solution exists. But $2 < 3$ unknowns, so one unknown is free: infinitely many, option **(B)**.
 
 ### Why not the others
-- **(C)** if the planes were parallel. The great trap.
-- **(A)** needs three equations. **(D)** no.
+- **(C) depends on $b_1, b_2$** is the main trap. It would be right for parallel planes, such as $[1, 2, 2]$ and $[2, 4, 4]$. There the right side decides between none and infinitely many.
+- **(A) unique** needs at least 3 equations for 3 unknowns.
+- **(D)** falls with step 3.
 
 ```remember
-**Fewer equations than unknowns: never exactly one.**
+Fewer equations than unknowns: **never exactly one** solution. It is none or infinitely many.
 ```
 
 *Official key: B.*
@@ -6834,17 +7144,28 @@ If the rank of matrix $A$ is $N$, then the rank of matrix $B$ is
 ', '**Answer: (C) $N$.**
 
 ### The idea
-B is $AA^T$. Multiplying by its own transpose does not change the rank.
+The diagonal of $B$ has sums of squares: $p^2 + q^2$ and $r^2 + s^2$. A row times **itself** gives such a sum. So we suspect that $B$ is $A$ times its own transpose.
 
-### This question
-Option **(C)**.
+Each row of a matrix is one piece of information. The **rank** counts how many pieces are really **new**. If one row is only a multiple of another, or a mix of others, it says nothing new and does not count.
+
+It is like three witnesses. If the third only repeats what the first said, you have two witnesses, not three.
+
+A useful fact: $AA^T$ has the **same rank** as $A$, for real numbers. Multiplying cannot create new information, and by its own transpose nothing is lost either, because a sum of squares is zero only when every part is zero.
+
+### This question, step by step
+1. $AA^T = \begin{bmatrix} p & q \\ r & s \end{bmatrix}\begin{bmatrix} p & r \\ q & s \end{bmatrix}$.
+2. Row 1 with column 1: $p^2 + q^2$ ✓. Row 1 with column 2: $pr + qs$ ✓. Row 2 with column 2: $r^2 + s^2$ ✓. So $B = AA^T$.
+3. The rank of $B$ is the rank of $A$: **$N$**, option **(C)**.
+
+### Check
+$|B| = |A||A^T| = |A|^2$. If $|A|$ is not 0, then $|B|$ is not 0 either: both have rank 2 ✓.
 
 ### Why not the others
-- **(D)** the great trap: "squared, so double". A rank never exceeds the size.
-- **(A)**, **(B)** no.
+- **(D) $2N$** is the main trap: "everything is squared, so the rank doubles". For $N = 2$ it would be 4, but a 2 × 2 matrix has at most rank 2.
+- **(A)** and **(B)** give a rank of 1 for $N = 2$, although $|B| \neq 0$.
 
 ```remember
-**Sums of squares on the diagonal: think of AAᵀ.**
+Sums of squares on the diagonal: think of $AA^T$. Its rank is the rank of $A$.
 ```
 
 *Official key: C.*
@@ -6858,17 +7179,28 @@ If the rank of matrix $A$ is $N$, then the rank of matrix $B$ is
 ', solution_md = '**Answer: (C) $N$.**
 
 ### The idea
-B is $AA^T$. Multiplying by its own transpose does not change the rank.
+The diagonal of $B$ has sums of squares: $p^2 + q^2$ and $r^2 + s^2$. A row times **itself** gives such a sum. So we suspect that $B$ is $A$ times its own transpose.
 
-### This question
-Option **(C)**.
+Each row of a matrix is one piece of information. The **rank** counts how many pieces are really **new**. If one row is only a multiple of another, or a mix of others, it says nothing new and does not count.
+
+It is like three witnesses. If the third only repeats what the first said, you have two witnesses, not three.
+
+A useful fact: $AA^T$ has the **same rank** as $A$, for real numbers. Multiplying cannot create new information, and by its own transpose nothing is lost either, because a sum of squares is zero only when every part is zero.
+
+### This question, step by step
+1. $AA^T = \begin{bmatrix} p & q \\ r & s \end{bmatrix}\begin{bmatrix} p & r \\ q & s \end{bmatrix}$.
+2. Row 1 with column 1: $p^2 + q^2$ ✓. Row 1 with column 2: $pr + qs$ ✓. Row 2 with column 2: $r^2 + s^2$ ✓. So $B = AA^T$.
+3. The rank of $B$ is the rank of $A$: **$N$**, option **(C)**.
+
+### Check
+$|B| = |A||A^T| = |A|^2$. If $|A|$ is not 0, then $|B|$ is not 0 either: both have rank 2 ✓.
 
 ### Why not the others
-- **(D)** the great trap: "squared, so double". A rank never exceeds the size.
-- **(A)**, **(B)** no.
+- **(D) $2N$** is the main trap: "everything is squared, so the rank doubles". For $N = 2$ it would be 4, but a 2 × 2 matrix has at most rank 2.
+- **(A)** and **(B)** give a rank of 1 for $N = 2$, although $|B| \neq 0$.
 
 ```remember
-**Sums of squares on the diagonal: think of AAᵀ.**
+Sums of squares on the diagonal: think of $AA^T$. Its rank is the rank of $A$.
 ```
 
 *Official key: C.*
@@ -6910,16 +7242,28 @@ Which one of the following is TRUE?
 ', '**Answer: (A) $P \equiv Q \equiv R \equiv S$.**
 
 ### The idea
-For a square matrix all the good things come together.
+The **determinant** $|A|$ is one number made from a square matrix. Think of the matrix as a machine that moves every point of space. The determinant says how many times bigger an area or a volume becomes.
 
-### This question
-Determinant ≠ 0 = one solution = rows independent = no eigenvalue 0. Option **(A)**.
+- $|A| = 2$: every volume is doubled. You can undo that.
+- $|A| = 0$: space is pressed flat. Different points fall on one another, so nobody can tell where a point came from. There is **no way back**, so no inverse.
+
+For a **square** system, the good properties come as one package. Here is the chain:
+
+- Three independent equations = three real pieces of information for three unknowns = **one solution**.
+- Independent rows = space is not pressed flat = **determinant not 0**.
+- The determinant is the **product of the eigenvalues**. A product is not zero exactly when no factor is zero = **all eigenvalues nonzero**.
+
+### This question, step by step
+1. P (one solution) and S ($|A| \neq 0$) say the same.
+2. Q (independent equations) and S say the same.
+3. R (no eigenvalue is 0) and S say the same, through the product.
+4. All four are equivalent: option **(A)**.
 
 ### Why not the others
-**(B)**, **(C)**, **(D)** the great trap is to doubt R: the determinant is the **product** of the eigenvalues.
+**(B)**, **(C)** and **(D)** all doubt one link of the chain. The usual one is R, because eigenvalues seem to be another chapter. This is the main trap. If one eigenvalue is 0, then $Ax = 0\cdot x = 0$ for some $x$ that is not zero. That $x$ is pressed to nothing, so the matrix cannot be undone.
 
 ```remember
-**One fails, all fail.**
+Square matrix: $|A| \neq 0$ = inverse exists = full rank = one solution = no eigenvalue 0. **One fails, all fail.**
 ```
 
 *Official key: A.*
@@ -6939,16 +7283,28 @@ Which one of the following is TRUE?
 ', solution_md = '**Answer: (A) $P \equiv Q \equiv R \equiv S$.**
 
 ### The idea
-For a square matrix all the good things come together.
+The **determinant** $|A|$ is one number made from a square matrix. Think of the matrix as a machine that moves every point of space. The determinant says how many times bigger an area or a volume becomes.
 
-### This question
-Determinant ≠ 0 = one solution = rows independent = no eigenvalue 0. Option **(A)**.
+- $|A| = 2$: every volume is doubled. You can undo that.
+- $|A| = 0$: space is pressed flat. Different points fall on one another, so nobody can tell where a point came from. There is **no way back**, so no inverse.
+
+For a **square** system, the good properties come as one package. Here is the chain:
+
+- Three independent equations = three real pieces of information for three unknowns = **one solution**.
+- Independent rows = space is not pressed flat = **determinant not 0**.
+- The determinant is the **product of the eigenvalues**. A product is not zero exactly when no factor is zero = **all eigenvalues nonzero**.
+
+### This question, step by step
+1. P (one solution) and S ($|A| \neq 0$) say the same.
+2. Q (independent equations) and S say the same.
+3. R (no eigenvalue is 0) and S say the same, through the product.
+4. All four are equivalent: option **(A)**.
 
 ### Why not the others
-**(B)**, **(C)**, **(D)** the great trap is to doubt R: the determinant is the **product** of the eigenvalues.
+**(B)**, **(C)** and **(D)** all doubt one link of the chain. The usual one is R, because eigenvalues seem to be another chapter. This is the main trap. If one eigenvalue is 0, then $Ax = 0\cdot x = 0$ for some $x$ that is not zero. That $x$ is pressed to nothing, so the matrix cannot be undone.
 
 ```remember
-**One fails, all fail.**
+Square matrix: $|A| \neq 0$ = inverse exists = full rank = one solution = no eigenvalue 0. **One fails, all fail.**
 ```
 
 *Official key: A.*
@@ -6980,17 +7336,30 @@ Determinant ≠ 0 = one solution = rows independent = no eigenvalue 0. Option **
 ', '**Answer: (B) Rank of $A^TA$ is equal to 2.**
 
 ### The idea
-$A^TA$ has the same rank as A: what A sends to 0, it does too, and nothing else.
+Each row of a matrix is one piece of information. The **rank** counts how many pieces are really **new**. If one row is only a multiple of another, or a mix of others, it says nothing new and does not count.
 
-### This question
-2. Option **(B)**.
+It is like three witnesses. If the third only repeats what the first said, you have two witnesses, not three.
+
+Now $A^TA$. Which vectors does it press to zero? If $Ax = 0$, then surely $A^TAx = 0$. The other way works too. Suppose $A^TAx = 0$. Multiply by $x^T$ from the left:
+
+```formula
+$$x^TA^TAx = (Ax)^T(Ax) = \text{sum of squares of } Ax = 0$$
+```
+
+A sum of squares is zero only if every part is zero, so $Ax = 0$. Both matrices press exactly the same vectors to zero. So they lose the same number of directions: **the rank is equal**.
+
+### This question, step by step
+1. $A$ is $4\times3$ with rank 2.
+2. $A^TA$ is $(3\times4)(4\times3) = 3\times3$.
+3. Its rank is the rank of $A$: **2**, option **(B)**.
 
 ### Why not the others
-- **(C)** it is 3 × 3, so "3"? The great trap.
-- **(A)**, **(D)** no.
+- **(C) greater than 2** is the main trap: one sees a 3 × 3 matrix and thinks of rank 3. But multiplying can never raise a rank.
+- **(A) less than 2** can happen for a product of two **different** matrices, not for $A^TA$ with real numbers.
+- **(D)** says it is open, but it is fixed.
 
 ```remember
-$\|Ax\|^2 = x^TA^TAx$: **zero together.**
+Real matrix: $r(A^TA) = r(AA^T) = r(A)$. Only the **size** changes.
 ```
 
 *Official key: B.*
@@ -7000,17 +7369,30 @@ $\|Ax\|^2 = x^TA^TAx$: **zero together.**
 ', solution_md = '**Answer: (B) Rank of $A^TA$ is equal to 2.**
 
 ### The idea
-$A^TA$ has the same rank as A: what A sends to 0, it does too, and nothing else.
+Each row of a matrix is one piece of information. The **rank** counts how many pieces are really **new**. If one row is only a multiple of another, or a mix of others, it says nothing new and does not count.
 
-### This question
-2. Option **(B)**.
+It is like three witnesses. If the third only repeats what the first said, you have two witnesses, not three.
+
+Now $A^TA$. Which vectors does it press to zero? If $Ax = 0$, then surely $A^TAx = 0$. The other way works too. Suppose $A^TAx = 0$. Multiply by $x^T$ from the left:
+
+```formula
+$$x^TA^TAx = (Ax)^T(Ax) = \text{sum of squares of } Ax = 0$$
+```
+
+A sum of squares is zero only if every part is zero, so $Ax = 0$. Both matrices press exactly the same vectors to zero. So they lose the same number of directions: **the rank is equal**.
+
+### This question, step by step
+1. $A$ is $4\times3$ with rank 2.
+2. $A^TA$ is $(3\times4)(4\times3) = 3\times3$.
+3. Its rank is the rank of $A$: **2**, option **(B)**.
 
 ### Why not the others
-- **(C)** it is 3 × 3, so "3"? The great trap.
-- **(A)**, **(D)** no.
+- **(C) greater than 2** is the main trap: one sees a 3 × 3 matrix and thinks of rank 3. But multiplying can never raise a rank.
+- **(A) less than 2** can happen for a product of two **different** matrices, not for $A^TA$ with real numbers.
+- **(D)** says it is open, but it is fixed.
 
 ```remember
-$\|Ax\|^2 = x^TA^TAx$: **zero together.**
+Real matrix: $r(A^TA) = r(AA^T) = r(A)$. Only the **size** changes.
 ```
 
 *Official key: B.*
@@ -7042,17 +7424,26 @@ $\|Ax\|^2 = x^TA^TAx$: **zero together.**
 ', '**Answer: (A) $Q$ will have four linearly independent rows and four linearly independent columns.**
 
 ### The idea
-Rows and columns always have the same rank.
+Each row of a matrix is one piece of information. The **rank** counts how many pieces are really **new**. If one row is only a multiple of another, or a mix of others, it says nothing new and does not count.
 
-### This question
-4 and 4. Option **(A)**.
+It is like three witnesses. If the third only repeats what the first said, you have two witnesses, not three.
+
+You can also count the independent **columns** instead of the rows. It is a famous fact that both counts always agree: **row rank = column rank**. So there is just one rank.
+
+One more fact helps with (C) and (D): multiplying a real matrix by its own transpose does not change the rank. $QQ^T$ and $Q^TQ$ have the rank of $Q$.
+
+### This question, step by step
+1. The rank is 4. So there are 4 independent rows (of 5) **and** 4 independent columns (of 6): option **(A)**.
 
 ### Why not the others
-- **(C)** $QQ^T$ is 5 × 5 with rank 4: not invertible. The great trap.
-- **(D)** 6 × 6, too. **(B)** no.
+- **(B) four rows and five columns** cannot be, since both counts are equal.
+- **(C) $QQ^T$ invertible** is the main trap. Count the size: $(5\times6)(6\times5) = 5\times5$. To have an inverse it would need rank 5, but it has only rank 4.
+- **(D) $Q^TQ$** is $6\times6$, again with rank 4. No inverse.
+
+If the rank of $Q$ were 5, then $QQ^T$ would be invertible, but $Q^TQ$ still not.
 
 ```remember
-**Row rank = column rank.**
+Rank by rows = rank by columns. A square matrix has an inverse only if **rank = size**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-6', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -7060,17 +7451,26 @@ Rows and columns always have the same rank.
 ', solution_md = '**Answer: (A) $Q$ will have four linearly independent rows and four linearly independent columns.**
 
 ### The idea
-Rows and columns always have the same rank.
+Each row of a matrix is one piece of information. The **rank** counts how many pieces are really **new**. If one row is only a multiple of another, or a mix of others, it says nothing new and does not count.
 
-### This question
-4 and 4. Option **(A)**.
+It is like three witnesses. If the third only repeats what the first said, you have two witnesses, not three.
+
+You can also count the independent **columns** instead of the rows. It is a famous fact that both counts always agree: **row rank = column rank**. So there is just one rank.
+
+One more fact helps with (C) and (D): multiplying a real matrix by its own transpose does not change the rank. $QQ^T$ and $Q^TQ$ have the rank of $Q$.
+
+### This question, step by step
+1. The rank is 4. So there are 4 independent rows (of 5) **and** 4 independent columns (of 6): option **(A)**.
 
 ### Why not the others
-- **(C)** $QQ^T$ is 5 × 5 with rank 4: not invertible. The great trap.
-- **(D)** 6 × 6, too. **(B)** no.
+- **(B) four rows and five columns** cannot be, since both counts are equal.
+- **(C) $QQ^T$ invertible** is the main trap. Count the size: $(5\times6)(6\times5) = 5\times5$. To have an inverse it would need rank 5, but it has only rank 4.
+- **(D) $Q^TQ$** is $6\times6$, again with rank 4. No inverse.
+
+If the rank of $Q$ were 5, then $QQ^T$ would be invertible, but $Q^TQ$ still not.
 
 ```remember
-**Row rank = column rank.**
+Rank by rows = rank by columns. A square matrix has an inverse only if **rank = size**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -7100,17 +7500,25 @@ Rows and columns always have the same rank.
 ', '**Answer: (B) has rank 1.**
 
 ### The idea
-Column times row: every row is a multiple of the same $x^T$.
+First look at the sizes. $x$ is a column with $n$ numbers. Column times row, $xx^T$, is $(n\times1)(1\times n)$: a **full $n \times n$ matrix**. (The other order, $x^Tx$, is a single number.)
 
-### This question
-x is not zero: rank 1. Option **(B)**.
+Each row of a matrix is one piece of information. The **rank** counts how many pieces are really **new**. If one row is only a multiple of another, or a mix of others, it says nothing new and does not count.
+
+It is like three witnesses. If the third only repeats what the first said, you have two witnesses, not three.
+
+### This question, step by step
+1. Take $n = 2$ and $x = [2, 3]^T$: $xx^T = \begin{bmatrix} 4 & 6 \\ 6 & 9 \end{bmatrix}$.
+2. Row 1 is $2\times[2, 3]$, row 2 is $3\times[2, 3]$. Both are multiples of the same row.
+3. In general, row $i$ is $x_i$ times the row $x^T$. So there is only **one** independent row.
+4. $x$ is not zero, so that row is not zero either. The rank is **1**, option **(B)**.
 
 ### Why not the others
-- **(D)** the size. The great trap.
-- **(A)** only for x = 0. **(C)** no.
+- **(D) rank $n$** goes by the size alone. This is the main trap: a big matrix made from one vector still holds only the information of one vector.
+- **(A) rank zero** would need $x = 0$, but the question says nonzero.
+- **(C) orthogonal** would need rows at right angles. Here they are all parallel.
 
 ```remember
-**xxᵀ: matrix of rank 1. xᵀx: a number.**
+$xx^T$ = matrix of rank **1**. $x^Tx$ = one **number**. Eigenvalues of $xx^T$: $x^Tx$ once, and 0 for the rest.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2007-12', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -7118,17 +7526,25 @@ x is not zero: rank 1. Option **(B)**.
 ', solution_md = '**Answer: (B) has rank 1.**
 
 ### The idea
-Column times row: every row is a multiple of the same $x^T$.
+First look at the sizes. $x$ is a column with $n$ numbers. Column times row, $xx^T$, is $(n\times1)(1\times n)$: a **full $n \times n$ matrix**. (The other order, $x^Tx$, is a single number.)
 
-### This question
-x is not zero: rank 1. Option **(B)**.
+Each row of a matrix is one piece of information. The **rank** counts how many pieces are really **new**. If one row is only a multiple of another, or a mix of others, it says nothing new and does not count.
+
+It is like three witnesses. If the third only repeats what the first said, you have two witnesses, not three.
+
+### This question, step by step
+1. Take $n = 2$ and $x = [2, 3]^T$: $xx^T = \begin{bmatrix} 4 & 6 \\ 6 & 9 \end{bmatrix}$.
+2. Row 1 is $2\times[2, 3]$, row 2 is $3\times[2, 3]$. Both are multiples of the same row.
+3. In general, row $i$ is $x_i$ times the row $x^T$. So there is only **one** independent row.
+4. $x$ is not zero, so that row is not zero either. The rank is **1**, option **(B)**.
 
 ### Why not the others
-- **(D)** the size. The great trap.
-- **(A)** only for x = 0. **(C)** no.
+- **(D) rank $n$** goes by the size alone. This is the main trap: a big matrix made from one vector still holds only the information of one vector.
+- **(A) rank zero** would need $x = 0$, but the question says nonzero.
+- **(C) orthogonal** would need rows at right angles. Here they are all parallel.
 
 ```remember
-**xxᵀ: matrix of rank 1. xᵀx: a number.**
+$xx^T$ = matrix of rank **1**. $x^Tx$ = one **number**. Eigenvalues of $xx^T$: $x^Tx$ once, and 0 for the rest.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2007-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -7164,17 +7580,30 @@ the following statement is true:
 ', '**Answer: (D) Multiple non-trivial solutions exist.**
 
 ### The idea
-The second equation is three times the first: it says nothing new. One equation, four unknowns.
+Take the equations $Ax = b$ with $n$ unknowns. Write $b$ as one more column beside $A$: this is the **augmented matrix** $[A|b]$. Now compare two ranks. The rank counts the equations that say something new.
 
-### This question
-Three free ones: endlessly many. Option **(D)**.
+```formula
+$r(A) < r(A|b)$: the equations contradict each other, **no solution**.
+
+$r(A) = r(A|b) = n$: as many real equations as unknowns, **exactly one**.
+
+$r(A) = r(A|b) < n$: too few real equations, **infinitely many**, with $n - r$ free unknowns.
+```
+
+### This question, step by step
+1. Compare the two equations. $3 = 3\times1$, $6 = 3\times2$, $3 = 3\times1$, $12 = 3\times4$. The left side of the second is three times the first.
+2. **Look at the right side too**: $6 = 3\times2$ ✓. So the whole second equation is only a repetition.
+3. One real equation is left: $r(A) = r(A|b) = 1$. There are 4 unknowns.
+4. Free unknowns: $4 - 1 = 3$. You may choose three of them as you like. So there are infinitely many solutions: option **(D)**.
+5. Example: $x_1 = 2$ and all others 0. "Non-trivial" just means: not all are zero.
 
 ### Why not the others
-- **(B)** if the right side were not also three times. The great trap: check 6.
-- **(A)** $0 \neq 2$. **(C)** no.
+- **(B) no solutions** would be right if the second right side were, say, 7. Then the two equations would contradict each other. This is the main trap, so always check the right side.
+- **(A)** all zeros gives $0 = 2$. That is not a solution at all.
+- **(C) unique** would need 4 real equations.
 
 ```remember
-**Compare the right side as well.**
+Compare **left and right** sides. Same multiple on both: a repetition. Different on the right: a contradiction.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-30', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -7188,17 +7617,30 @@ the following statement is true:
 ', solution_md = '**Answer: (D) Multiple non-trivial solutions exist.**
 
 ### The idea
-The second equation is three times the first: it says nothing new. One equation, four unknowns.
+Take the equations $Ax = b$ with $n$ unknowns. Write $b$ as one more column beside $A$: this is the **augmented matrix** $[A|b]$. Now compare two ranks. The rank counts the equations that say something new.
 
-### This question
-Three free ones: endlessly many. Option **(D)**.
+```formula
+$r(A) < r(A|b)$: the equations contradict each other, **no solution**.
+
+$r(A) = r(A|b) = n$: as many real equations as unknowns, **exactly one**.
+
+$r(A) = r(A|b) < n$: too few real equations, **infinitely many**, with $n - r$ free unknowns.
+```
+
+### This question, step by step
+1. Compare the two equations. $3 = 3\times1$, $6 = 3\times2$, $3 = 3\times1$, $12 = 3\times4$. The left side of the second is three times the first.
+2. **Look at the right side too**: $6 = 3\times2$ ✓. So the whole second equation is only a repetition.
+3. One real equation is left: $r(A) = r(A|b) = 1$. There are 4 unknowns.
+4. Free unknowns: $4 - 1 = 3$. You may choose three of them as you like. So there are infinitely many solutions: option **(D)**.
+5. Example: $x_1 = 2$ and all others 0. "Non-trivial" just means: not all are zero.
 
 ### Why not the others
-- **(B)** if the right side were not also three times. The great trap: check 6.
-- **(A)** $0 \neq 2$. **(C)** no.
+- **(B) no solutions** would be right if the second right side were, say, 7. Then the two equations would contradict each other. This is the main trap, so always check the right side.
+- **(A)** all zeros gives $0 = 2$. That is not a solution at all.
+- **(C) unique** would need 4 real equations.
 
 ```remember
-**Compare the right side as well.**
+Compare **left and right** sides. Same multiple on both: a repetition. Different on the right: a contradiction.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -7228,17 +7670,26 @@ Three free ones: endlessly many. Option **(D)**.
 ', '**Answer: (C) 3.**
 
 ### The idea
-Determinant not zero = full rank.
+Each row of a matrix is one piece of information. The **rank** counts how many pieces are really **new**. If one row is only a multiple of another, or a mix of others, it says nothing new and does not count.
 
-### This question
-$|M| = 2$: rank 3. Option **(C)**.
+It is like three witnesses. If the third only repeats what the first said, you have two witnesses, not three.
+
+For a square matrix the determinant gives a quick test. If $|M| \neq 0$, all rows are independent and the rank is **full**, equal to the size.
+
+### This question, step by step
+1. Expand along row 1, $[0, 1, 1]$, with the signs $+, -, +$.
+2. First number 0: gives nothing.
+3. Second number 1: $-1\times(1\times0 - 1\times1) = +1$.
+4. Third number 1: $+1\times(1\times1 - 0\times1) = +1$.
+5. $|M| = 0 + 1 + 1 = 2$. Not zero, so the rank is **3**, option **(C)**.
 
 ### Why not the others
-- **(B)** the great trap: "zeros on the diagonal weaken it". No.
-- **(A)**, **(D)** no.
+- **(B) 2** is the main trap. The zeros on the diagonal make the matrix look weak, but zeros on the diagonal say nothing about the rank. Test by eye: is row 3 a mix of rows 1 and 2? $[1, 1, 0]$ from $[0, 1, 1]$ and $[1, 0, 1]$: their sum is $[1, 1, 2]$. The last number does not fit.
+- **(A) 1** would need all rows to be multiples of one row.
+- **(D) 0** would need a matrix of zeros.
 
 ```remember
-**Ones outside, zeros on the diagonal: determinant (−1)ⁿ⁻¹(n − 1).**
+Determinant not 0: **full rank**, no more work. Determinant 0: only then look for the smaller rank.
 ```
 ', 'READY', 'NAT', 3, 3, 1, 'UNVERIFIED', 'gate-2019-24', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -7246,17 +7697,26 @@ $|M| = 2$: rank 3. Option **(C)**.
 ', solution_md = '**Answer: (C) 3.**
 
 ### The idea
-Determinant not zero = full rank.
+Each row of a matrix is one piece of information. The **rank** counts how many pieces are really **new**. If one row is only a multiple of another, or a mix of others, it says nothing new and does not count.
 
-### This question
-$|M| = 2$: rank 3. Option **(C)**.
+It is like three witnesses. If the third only repeats what the first said, you have two witnesses, not three.
+
+For a square matrix the determinant gives a quick test. If $|M| \neq 0$, all rows are independent and the rank is **full**, equal to the size.
+
+### This question, step by step
+1. Expand along row 1, $[0, 1, 1]$, with the signs $+, -, +$.
+2. First number 0: gives nothing.
+3. Second number 1: $-1\times(1\times0 - 1\times1) = +1$.
+4. Third number 1: $+1\times(1\times1 - 0\times1) = +1$.
+5. $|M| = 0 + 1 + 1 = 2$. Not zero, so the rank is **3**, option **(C)**.
 
 ### Why not the others
-- **(B)** the great trap: "zeros on the diagonal weaken it". No.
-- **(A)**, **(D)** no.
+- **(B) 2** is the main trap. The zeros on the diagonal make the matrix look weak, but zeros on the diagonal say nothing about the rank. Test by eye: is row 3 a mix of rows 1 and 2? $[1, 1, 0]$ from $[0, 1, 1]$ and $[1, 0, 1]$: their sum is $[1, 1, 2]$. The last number does not fit.
+- **(A) 1** would need all rows to be multiples of one row.
+- **(D) 0** would need a matrix of zeros.
 
 ```remember
-**Ones outside, zeros on the diagonal: determinant (−1)ⁿ⁻¹(n − 1).**
+Determinant not 0: **full rank**, no more work. Determinant 0: only then look for the smaller rank.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 3, nat_max = 3, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -7286,17 +7746,30 @@ $|M| = 2$: rank 3. Option **(C)**.
 ', '**Answer: (B) infinitely many solutions.**
 
 ### The idea
-Row 2 is minus row 1, on the right side too. So it is a repetition.
+Take the equations $Ax = b$ with $n$ unknowns. Write $b$ as one more column beside $A$: this is the **augmented matrix** $[A|b]$. Now compare two ranks. The rank counts the equations that say something new.
 
-### This question
-Two real equations, three unknowns. Option **(B)**.
+```formula
+$r(A) < r(A|b)$: the equations contradict each other, **no solution**.
+
+$r(A) = r(A|b) = n$: as many real equations as unknowns, **exactly one**.
+
+$r(A) = r(A|b) < n$: too few real equations, **infinitely many**, with $n - r$ free unknowns.
+```
+
+### This question, step by step
+1. Row 2 of $A$ is $[-1, -1, -1]$, exactly minus row 1.
+2. Check the right side: $-\frac13$ is minus $\frac13$ ✓. So equation 2 only repeats equation 1.
+3. Row 3, $[0, 1, -1]$, is new. So there are two real equations: $r(A) = r(A|b) = 2$.
+4. Three unknowns, two real equations: one free unknown, **infinitely many solutions**, option **(B)**.
+5. See them: $x_2 = x_3$ from row 3, then $x_1 = \frac13 - 2x_3$. Choose any $x_3$.
 
 ### Why not the others
-- **(D)** if the right sides did not fit. The great trap: check $-\tfrac13$.
-- **(C)** never happens: 0, 1 or endless. **(A)** no.
+- **(D) no solution** is the main trap. It would be right if the second right side were anything other than $-\frac13$, because then rows 1 and 2 would contradict each other.
+- **(A) unique** would need three independent rows.
+- **(C) a finite number**, such as two or five, never happens with linear equations. If there are two solutions, the whole line through them solves the system too.
 
 ```remember
-**Linear systems: none, one, endless.**
+Linear equations have **none, one or infinitely many** solutions. Nothing else.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2025-13', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -7304,17 +7777,30 @@ Two real equations, three unknowns. Option **(B)**.
 ', solution_md = '**Answer: (B) infinitely many solutions.**
 
 ### The idea
-Row 2 is minus row 1, on the right side too. So it is a repetition.
+Take the equations $Ax = b$ with $n$ unknowns. Write $b$ as one more column beside $A$: this is the **augmented matrix** $[A|b]$. Now compare two ranks. The rank counts the equations that say something new.
 
-### This question
-Two real equations, three unknowns. Option **(B)**.
+```formula
+$r(A) < r(A|b)$: the equations contradict each other, **no solution**.
+
+$r(A) = r(A|b) = n$: as many real equations as unknowns, **exactly one**.
+
+$r(A) = r(A|b) < n$: too few real equations, **infinitely many**, with $n - r$ free unknowns.
+```
+
+### This question, step by step
+1. Row 2 of $A$ is $[-1, -1, -1]$, exactly minus row 1.
+2. Check the right side: $-\frac13$ is minus $\frac13$ ✓. So equation 2 only repeats equation 1.
+3. Row 3, $[0, 1, -1]$, is new. So there are two real equations: $r(A) = r(A|b) = 2$.
+4. Three unknowns, two real equations: one free unknown, **infinitely many solutions**, option **(B)**.
+5. See them: $x_2 = x_3$ from row 3, then $x_1 = \frac13 - 2x_3$. Choose any $x_3$.
 
 ### Why not the others
-- **(D)** if the right sides did not fit. The great trap: check $-\tfrac13$.
-- **(C)** never happens: 0, 1 or endless. **(A)** no.
+- **(D) no solution** is the main trap. It would be right if the second right side were anything other than $-\frac13$, because then rows 1 and 2 would contradict each other.
+- **(A) unique** would need three independent rows.
+- **(C) a finite number**, such as two or five, never happens with linear equations. If there are two solutions, the whole line through them solves the system too.
 
 ```remember
-**Linear systems: none, one, endless.**
+Linear equations have **none, one or infinitely many** solutions. Nothing else.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -7344,17 +7830,22 @@ Two real equations, three unknowns. Option **(B)**.
 ', '**Answer: (A) If $p > n$, then the vectors must be linearly dependent.**
 
 ### The idea
-In n directions there is room for n independent vectors. One more is always a mixture.
+**Independent** vectors are arrows of which none can be built from the others. Each one opens a new direction. In a space with $n$ directions there is room for at most $n$ such arrows.
 
-### This question
-Option **(A)**.
+Picture a sheet of paper, $n = 2$. Two arrows that are not parallel already reach every point of the sheet. A third arrow, however you draw it, is a mix of the first two. So three arrows on paper are always **dependent**.
+
+### This question, step by step
+1. The vectors have $n$ entries, so they live in a space with $n$ directions.
+2. Put the $p$ vectors as columns of an $n\times p$ matrix. It has $n$ rows, so its rank is at most $n$.
+3. If $p > n$, the rank is smaller than the number of columns. At least one column is a mix of others: **dependent**, option **(A)**.
 
 ### Why not the others
-- **(D)** fewer vectors may still be parallel. The great trap: "always".
-- **(B)**, **(C)** no.
+- **(D) $p < n$, so independent** is the main trap. The word ALWAYS kills it: $[1, 0, 0]$ and $[2, 0, 0]$ are two vectors in three directions, but they are parallel.
+- **(B)** is the opposite of (A).
+- **(C) orthogonal** means at right angles. $[1, 0]$ and $[1, 1]$ are two vectors in two directions, at 45°.
 
 ```remember
-**Three arrows on a sheet of paper: always dependent.**
+More vectors than directions: **always dependent**. Fewer vectors: they **may** be independent, not must.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2026-49', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -7362,17 +7853,22 @@ Option **(A)**.
 ', solution_md = '**Answer: (A) If $p > n$, then the vectors must be linearly dependent.**
 
 ### The idea
-In n directions there is room for n independent vectors. One more is always a mixture.
+**Independent** vectors are arrows of which none can be built from the others. Each one opens a new direction. In a space with $n$ directions there is room for at most $n$ such arrows.
 
-### This question
-Option **(A)**.
+Picture a sheet of paper, $n = 2$. Two arrows that are not parallel already reach every point of the sheet. A third arrow, however you draw it, is a mix of the first two. So three arrows on paper are always **dependent**.
+
+### This question, step by step
+1. The vectors have $n$ entries, so they live in a space with $n$ directions.
+2. Put the $p$ vectors as columns of an $n\times p$ matrix. It has $n$ rows, so its rank is at most $n$.
+3. If $p > n$, the rank is smaller than the number of columns. At least one column is a mix of others: **dependent**, option **(A)**.
 
 ### Why not the others
-- **(D)** fewer vectors may still be parallel. The great trap: "always".
-- **(B)**, **(C)** no.
+- **(D) $p < n$, so independent** is the main trap. The word ALWAYS kills it: $[1, 0, 0]$ and $[2, 0, 0]$ are two vectors in three directions, but they are parallel.
+- **(B)** is the opposite of (A).
+- **(C) orthogonal** means at right angles. $[1, 0]$ and $[1, 1]$ are two vectors in two directions, at 45°.
 
 ```remember
-**Three arrows on a sheet of paper: always dependent.**
+More vectors than directions: **always dependent**. Fewer vectors: they **may** be independent, not must.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2026-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -7399,36 +7895,72 @@ Option **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Consider the system of linear equations $Ax = b$, where $A$ is an $n \times n$ matrix. If the system has a unique solution, then which of the following...', 'Consider the system of linear equations $Ax = b$, where $A$ is an $n \times n$ matrix. If the system has a unique solution, then which of the following statements is/are correct?
-', '**Answer: (A, B, C) all but the last.**
+', '**Answer: (A), (B), (C).**
 
 ### The idea
-One solution = determinant ≠ 0. That stays so for every power.
+The **determinant** $|A|$ is one number made from a square matrix. Think of the matrix as a machine that moves every point of space. The determinant says how many times bigger an area or a volume becomes.
 
-### This question
-Inverse exists ✓. $|A^m| = |A|^m \neq 0$ ✓. Rank stays n ✓. Options **(A)**, **(B)**, **(C)**.
+- $|A| = 2$: every volume is doubled. You can undo that.
+- $|A| = 0$: space is pressed flat. Different points fall on one another, so nobody can tell where a point came from. There is **no way back**, so no inverse.
+
+For a square system, exactly one solution means $|A| \neq 0$. And determinants multiply: using the matrix twice stretches the volume twice.
+
+```formula
+$$|A^m| = |A|^m$$
+```
+
+A number that is not zero stays not zero in every power. So $A^m$ is as good as $A$.
+
+### This question, step by step
+Several options may be right, so test each one:
+
+1. **(A)** One solution, so $|A| \neq 0$, so the inverse exists ✓.
+2. **(B)** $|A^m| = |A|^m \neq 0$. So $A^mx = b$ also has exactly one solution ✓.
+3. **(C)** $A$ and $A^m$ both have a determinant that is not zero. Both have full rank $n$, so the ranks are equal ✓.
+4. **(D)** If the rank rises when $b$ is added, then $b$ is out of reach and there is **no** solution. This contradicts the question ✗.
+
+The answer is **(A), (B), (C)**.
 
 ### Why not the others
-- **(D)** then there would be no solution. The great trap.
+**(D)** is wrong, as shown. The trap in this type of question is to stop too early: in a multiple-select question you get marks only if you have **all** the right ones and no wrong one. Many leave out (C). It would fail for a **singular** matrix: $\begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}$ has rank 1, but its square is zero.
 
 ```remember
-**An invertible matrix stays invertible, however often used.**
+An invertible matrix stays invertible, however many times you use it.
 ```
 ', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2026-56', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the system of linear equations $Ax = b$, where $A$ is an $n \times n$ matrix. If the system has a unique solution, then which of the following...'), stem_md = 'Consider the system of linear equations $Ax = b$, where $A$ is an $n \times n$ matrix. If the system has a unique solution, then which of the following statements is/are correct?
-', solution_md = '**Answer: (A, B, C) all but the last.**
+', solution_md = '**Answer: (A), (B), (C).**
 
 ### The idea
-One solution = determinant ≠ 0. That stays so for every power.
+The **determinant** $|A|$ is one number made from a square matrix. Think of the matrix as a machine that moves every point of space. The determinant says how many times bigger an area or a volume becomes.
 
-### This question
-Inverse exists ✓. $|A^m| = |A|^m \neq 0$ ✓. Rank stays n ✓. Options **(A)**, **(B)**, **(C)**.
+- $|A| = 2$: every volume is doubled. You can undo that.
+- $|A| = 0$: space is pressed flat. Different points fall on one another, so nobody can tell where a point came from. There is **no way back**, so no inverse.
+
+For a square system, exactly one solution means $|A| \neq 0$. And determinants multiply: using the matrix twice stretches the volume twice.
+
+```formula
+$$|A^m| = |A|^m$$
+```
+
+A number that is not zero stays not zero in every power. So $A^m$ is as good as $A$.
+
+### This question, step by step
+Several options may be right, so test each one:
+
+1. **(A)** One solution, so $|A| \neq 0$, so the inverse exists ✓.
+2. **(B)** $|A^m| = |A|^m \neq 0$. So $A^mx = b$ also has exactly one solution ✓.
+3. **(C)** $A$ and $A^m$ both have a determinant that is not zero. Both have full rank $n$, so the ranks are equal ✓.
+4. **(D)** If the rank rises when $b$ is added, then $b$ is out of reach and there is **no** solution. This contradicts the question ✗.
+
+The answer is **(A), (B), (C)**.
 
 ### Why not the others
-- **(D)** then there would be no solution. The great trap.
+**(D)** is wrong, as shown. The trap in this type of question is to stop too early: in a multiple-select question you get marks only if you have **all** the right ones and no wrong one. Many leave out (C). It would fail for a **singular** matrix: $\begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}$ has rank 1, but its square is zero.
 
 ```remember
-**An invertible matrix stays invertible, however often used.**
+An invertible matrix stays invertible, however many times you use it.
 ```
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -7462,17 +7994,24 @@ Inverse exists ✓. $|A^m| = |A|^m \neq 0$ ✓. Rank stays n ✓. Options **(A)*
 ', '**Answer: (C) 1.**
 
 ### The idea
-Rank counts rows that say something new. Here all say the same.
+Each row of a matrix is one piece of information. The **rank** counts how many pieces are really **new**. If one row is only a multiple of another, or a mix of others, it says nothing new and does not count.
 
-### This question
-One. Option **(C)**.
+It is like three witnesses. If the third only repeats what the first said, you have two witnesses, not three.
+
+### This question, step by step
+1. Every one of the 5 rows is $[-1, -1, -1, -1, -1, -1, -1]$.
+2. Subtract row 1 from each of the other four. They all become rows of zeros.
+3. One row that is not zero is left. The rank is **1**, option **(C)**.
+
+The columns tell the same story: seven equal columns, so only one is new. Rank from rows and rank from columns always agree.
 
 ### Why not the others
-- **(B)** the greatest possible. The great trap.
-- **(D)** only for the zero matrix. **(A)** no.
+- **(B) 5** is the **largest possible** rank of a 5 × 7 matrix, the smaller of the two numbers. This is the main trap: the size gives only the upper limit.
+- **(A) 7** is not possible at all, because there are only 5 rows.
+- **(D) zero** belongs only to the matrix with nothing but zeros. Here the numbers are −1, so there is one piece of information.
 
 ```remember
-**All rows alike: rank 1.**
+The size gives the **limit**, the rows give the **rank**. All rows alike and not zero: rank 1.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1994-1-12', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -7480,17 +8019,24 @@ One. Option **(C)**.
 ', solution_md = '**Answer: (C) 1.**
 
 ### The idea
-Rank counts rows that say something new. Here all say the same.
+Each row of a matrix is one piece of information. The **rank** counts how many pieces are really **new**. If one row is only a multiple of another, or a mix of others, it says nothing new and does not count.
 
-### This question
-One. Option **(C)**.
+It is like three witnesses. If the third only repeats what the first said, you have two witnesses, not three.
+
+### This question, step by step
+1. Every one of the 5 rows is $[-1, -1, -1, -1, -1, -1, -1]$.
+2. Subtract row 1 from each of the other four. They all become rows of zeros.
+3. One row that is not zero is left. The rank is **1**, option **(C)**.
+
+The columns tell the same story: seven equal columns, so only one is new. Rank from rows and rank from columns always agree.
 
 ### Why not the others
-- **(B)** the greatest possible. The great trap.
-- **(D)** only for the zero matrix. **(A)** no.
+- **(B) 5** is the **largest possible** rank of a 5 × 7 matrix, the smaller of the two numbers. This is the main trap: the size gives only the upper limit.
+- **(A) 7** is not possible at all, because there are only 5 rows.
+- **(D) zero** belongs only to the matrix with nothing but zeros. Here the numbers are −1, so there is one piece of information.
 
 ```remember
-**All rows alike: rank 1.**
+The size gives the **limit**, the rows give the **rank**. All rows alike and not zero: rank 1.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1994-1-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -7522,17 +8068,30 @@ is equal to __________. (The paper gave no options; these four are ours.)
 ', '**Answer: (B) 1.**
 
 ### The idea
-Free directions = unknowns − rank.
+Each row of a matrix is one piece of information. The **rank** counts how many pieces are really **new**. If one row is only a multiple of another, or a mix of others, it says nothing new and does not count.
 
-### This question
-Row 3 is twice row 2: rank 2. $3-2 = 1$. Option **(B)**.
+It is like three witnesses. If the third only repeats what the first said, you have two witnesses, not three.
+
+Now the equations $AX = 0$. The solution $x = 0$ always works. Others exist when there are fewer real equations than unknowns. Each unknown that no equation fixes is a **free direction**, and gives one independent solution.
+
+```formula
+$$\text{independent solutions of } AX = 0:\quad n - r$$
+```
+with $n$ = number of unknowns and $r$ = rank.
+
+### This question, step by step
+1. Row 3, $[2, -2, 0]$, is twice row 2, $[1, -1, 0]$. It says nothing new.
+2. Rows 1 and 2 are not multiples of each other. So the rank is $r = 2$.
+3. There are $n = 3$ unknowns: $3 - 2 = $ **1**, option **(B)**.
+4. Find it: row 2 says $x_1 = x_2$, row 1 says $x_1 = -2x_3$. Take $x_3 = -1$: the solution is $[2, 2, -1]$. All others are multiples of it.
 
 ### Why not the others
-- **(C)** the rank itself. The great trap.
-- **(A)** full rank. **(D)** no.
+- **(C) 2** is the rank itself, not what is left. This is the main trap.
+- **(A) 0** would need rank 3: three really different rows.
+- **(D) 3** would need a matrix of zeros.
 
 ```remember
-**The solutions form a line through 0.**
+Unknowns − rank = free directions. Here the solutions form **one line** through zero.
 ```
 ', 'READY', 'NAT', 1, 1, 1, 'UNVERIFIED', 'gate-1994-4-11', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -7542,17 +8101,30 @@ is equal to __________. (The paper gave no options; these four are ours.)
 ', solution_md = '**Answer: (B) 1.**
 
 ### The idea
-Free directions = unknowns − rank.
+Each row of a matrix is one piece of information. The **rank** counts how many pieces are really **new**. If one row is only a multiple of another, or a mix of others, it says nothing new and does not count.
 
-### This question
-Row 3 is twice row 2: rank 2. $3-2 = 1$. Option **(B)**.
+It is like three witnesses. If the third only repeats what the first said, you have two witnesses, not three.
+
+Now the equations $AX = 0$. The solution $x = 0$ always works. Others exist when there are fewer real equations than unknowns. Each unknown that no equation fixes is a **free direction**, and gives one independent solution.
+
+```formula
+$$\text{independent solutions of } AX = 0:\quad n - r$$
+```
+with $n$ = number of unknowns and $r$ = rank.
+
+### This question, step by step
+1. Row 3, $[2, -2, 0]$, is twice row 2, $[1, -1, 0]$. It says nothing new.
+2. Rows 1 and 2 are not multiples of each other. So the rank is $r = 2$.
+3. There are $n = 3$ unknowns: $3 - 2 = $ **1**, option **(B)**.
+4. Find it: row 2 says $x_1 = x_2$, row 1 says $x_1 = -2x_3$. Take $x_3 = -1$: the solution is $[2, 2, -1]$. All others are multiples of it.
 
 ### Why not the others
-- **(C)** the rank itself. The great trap.
-- **(A)** full rank. **(D)** no.
+- **(C) 2** is the rank itself, not what is left. This is the main trap.
+- **(A) 0** would need rank 3: three really different rows.
+- **(D) 3** would need a matrix of zeros.
 
 ```remember
-**The solutions form a line through 0.**
+Unknowns − rank = free directions. Here the solutions form **one line** through zero.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1, nat_max = 1, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1994-4-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -7582,17 +8154,37 @@ Row 3 is twice row 2: rank 2. $3-2 = 1$. Option **(B)**.
 ', '**Answer: (C) $-7$ and $5$.**
 
 ### The idea
-Two numbers with sum −2 and product −35.
+A matrix usually turns a vector **and** changes its length. A few special directions are not turned at all. A vector in such a direction is only stretched. It is an **eigenvector** $x$, and the stretching factor is its **eigenvalue** $\lambda$ (lambda).
 
-### This question
-$-7+5 = -2$, $-35$ ✓. Option **(C)**.
+```formula
+$$Ax = \lambda x$$
+```
+
+Two facts give information about the eigenvalues without solving anything:
+
+```formula
+Sum of the eigenvalues = sum of the diagonal numbers (the **trace**).
+
+Product of the eigenvalues = **determinant**.
+```
+
+You can see why from a diagonal matrix: there the eigenvalues stand on the diagonal, so their sum and product are clear. A change of the axes changes neither.
+
+### This question, step by step
+1. We need two numbers with sum −2 and product −35.
+2. The product is negative, so one number is positive and one negative.
+3. $35 = 5\times7$. For the sum −2 the bigger one is negative: $-7 + 5 = -2$ ✓ and $(-7)(5) = -35$ ✓.
+4. Option **(C)**.
+
+By equation: $\lambda^2 - (\text{trace})\lambda + |A| = \lambda^2 + 2\lambda - 35 = (\lambda + 7)(\lambda - 5) = 0$. The same.
 
 ### Why not the others
-- **(A)** adds to −35. The great trap.
-- **(D)** product right, sum wrong. **(B)** no.
+- **(A) −30 and −5** have the **sum** −35. The two facts were mixed up. This is the main trap.
+- **(D) 17.5 and −2** have the product −35 ✓, but the sum is 15.5 ✗.
+- **(B) −37 and −1**: product +37, sum −38. Both wrong.
 
 ```remember
-**Negative determinant (2 × 2): one plus, one minus.**
+Test the options with **both** facts: sum = trace, product = determinant. A negative determinant (2 × 2) means one plus and one minus.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2009-20', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -7600,17 +8192,37 @@ $-7+5 = -2$, $-35$ ✓. Option **(C)**.
 ', solution_md = '**Answer: (C) $-7$ and $5$.**
 
 ### The idea
-Two numbers with sum −2 and product −35.
+A matrix usually turns a vector **and** changes its length. A few special directions are not turned at all. A vector in such a direction is only stretched. It is an **eigenvector** $x$, and the stretching factor is its **eigenvalue** $\lambda$ (lambda).
 
-### This question
-$-7+5 = -2$, $-35$ ✓. Option **(C)**.
+```formula
+$$Ax = \lambda x$$
+```
+
+Two facts give information about the eigenvalues without solving anything:
+
+```formula
+Sum of the eigenvalues = sum of the diagonal numbers (the **trace**).
+
+Product of the eigenvalues = **determinant**.
+```
+
+You can see why from a diagonal matrix: there the eigenvalues stand on the diagonal, so their sum and product are clear. A change of the axes changes neither.
+
+### This question, step by step
+1. We need two numbers with sum −2 and product −35.
+2. The product is negative, so one number is positive and one negative.
+3. $35 = 5\times7$. For the sum −2 the bigger one is negative: $-7 + 5 = -2$ ✓ and $(-7)(5) = -35$ ✓.
+4. Option **(C)**.
+
+By equation: $\lambda^2 - (\text{trace})\lambda + |A| = \lambda^2 + 2\lambda - 35 = (\lambda + 7)(\lambda - 5) = 0$. The same.
 
 ### Why not the others
-- **(A)** adds to −35. The great trap.
-- **(D)** product right, sum wrong. **(B)** no.
+- **(A) −30 and −5** have the **sum** −35. The two facts were mixed up. This is the main trap.
+- **(D) 17.5 and −2** have the product −35 ✓, but the sum is 15.5 ✗.
+- **(B) −37 and −1**: product +37, sum −38. Both wrong.
 
 ```remember
-**Negative determinant (2 × 2): one plus, one minus.**
+Test the options with **both** facts: sum = trace, product = determinant. A negative determinant (2 × 2) means one plus and one minus.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2009-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -7640,17 +8252,34 @@ $-7+5 = -2$, $-35$ ✓. Option **(C)**.
 ', '**Answer: (A) 10.**
 
 ### The idea
-The sum of the eigenvalues is the sum of the diagonal.
+A matrix usually turns a vector **and** changes its length. A few special directions are not turned at all. A vector in such a direction is only stretched. It is an **eigenvector** $x$, and the stretching factor is its **eigenvalue** $\lambda$ (lambda).
 
-### This question
-$2+1+3+4 = 10$. Option **(A)**.
+```formula
+$$Ax = \lambda x$$
+```
+
+Two facts give information about the eigenvalues without solving anything:
+
+```formula
+Sum of the eigenvalues = sum of the diagonal numbers (the **trace**).
+
+Product of the eigenvalues = **determinant**.
+```
+
+You can see why from a diagonal matrix: there the eigenvalues stand on the diagonal, so their sum and product are clear. A change of the axes changes neither.
+
+### This question, step by step
+1. The question asks only for the **sum**. So we do not need the single eigenvalues.
+2. The diagonal is $2, 1, 3, 4$.
+3. $2 + 1 + 3 + 4 = $ **10**, option **(A)**.
 
 ### Why not the others
-- **(C) 24** the product of the diagonal. The great trap.
-- **(B)**, **(D)** no.
+- **(C) 24** is the **product** of the diagonal, $2\times1\times3\times4$. This is the main trap. It is not even the product of the eigenvalues here, because the −1s in the corners count for the determinant: it is $1\times3\times(2\times4 - 1) = 21$.
+- **(B) −10** has the wrong sign. It comes from the equation $\lambda^4 - 10\lambda^3 + \dots$, where the sum appears with a minus.
+- **(D) 22** fits nothing.
 
 ```remember
-**Sum = trace. Product = determinant.**
+Sum of eigenvalues = **trace** = diagonal added. The numbers off the diagonal do not matter for the sum.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1998-1-17', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -7658,17 +8287,34 @@ $2+1+3+4 = 10$. Option **(A)**.
 ', solution_md = '**Answer: (A) 10.**
 
 ### The idea
-The sum of the eigenvalues is the sum of the diagonal.
+A matrix usually turns a vector **and** changes its length. A few special directions are not turned at all. A vector in such a direction is only stretched. It is an **eigenvector** $x$, and the stretching factor is its **eigenvalue** $\lambda$ (lambda).
 
-### This question
-$2+1+3+4 = 10$. Option **(A)**.
+```formula
+$$Ax = \lambda x$$
+```
+
+Two facts give information about the eigenvalues without solving anything:
+
+```formula
+Sum of the eigenvalues = sum of the diagonal numbers (the **trace**).
+
+Product of the eigenvalues = **determinant**.
+```
+
+You can see why from a diagonal matrix: there the eigenvalues stand on the diagonal, so their sum and product are clear. A change of the axes changes neither.
+
+### This question, step by step
+1. The question asks only for the **sum**. So we do not need the single eigenvalues.
+2. The diagonal is $2, 1, 3, 4$.
+3. $2 + 1 + 3 + 4 = $ **10**, option **(A)**.
 
 ### Why not the others
-- **(C) 24** the product of the diagonal. The great trap.
-- **(B)**, **(D)** no.
+- **(C) 24** is the **product** of the diagonal, $2\times1\times3\times4$. This is the main trap. It is not even the product of the eigenvalues here, because the −1s in the corners count for the determinant: it is $1\times3\times(2\times4 - 1) = 21$.
+- **(B) −10** has the wrong sign. It comes from the equation $\lambda^4 - 10\lambda^3 + \dots$, where the sum appears with a minus.
+- **(D) 22** fits nothing.
 
 ```remember
-**Sum = trace. Product = determinant.**
+Sum of eigenvalues = **trace** = diagonal added. The numbers off the diagonal do not matter for the sum.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1998-1-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -7698,17 +8344,37 @@ $2+1+3+4 = 10$. Option **(A)**.
 ', '**Answer: (B) 3.**
 
 ### The idea
-All rows alike: rank 1: only one eigenvalue is not 0. It must be the whole trace.
+Each row of a matrix is one piece of information. The **rank** counts how many pieces are really **new**. If one row is only a multiple of another, or a mix of others, it says nothing new and does not count.
 
-### This question
-$1+1+1 = 3$. Option **(B)**.
+It is like three witnesses. If the third only repeats what the first said, you have two witnesses, not three.
+
+In a matrix of all ones, the three rows are equal, so the rank is only 1. A matrix with rank 1 presses space onto a single line. Only along this line is anything left. In the two other directions all is pressed to zero: two eigenvalues are 0.
+
+Two facts give information about the eigenvalues without solving anything:
+
+```formula
+Sum of the eigenvalues = sum of the diagonal numbers (the **trace**).
+
+Product of the eigenvalues = **determinant**.
+```
+
+You can see why from a diagonal matrix: there the eigenvalues stand on the diagonal, so their sum and product are clear. A change of the axes changes neither.
+
+### This question, step by step
+1. Rank 1, so two of the three eigenvalues are 0.
+2. The sum of all three is the trace: $1 + 1 + 1 = 3$.
+3. So the last one is $3 - 0 - 0 = $ **3**, option **(B)**.
+
+### Check
+Take $x = [1, 1, 1]$. Each row gives $1 + 1 + 1 = 3$. So $Ax = [3, 3, 3] = 3x$ ✓.
 
 ### Why not the others
-- **(C) 9** the sum of all elements. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 9** adds all nine numbers. Only the **diagonal** counts for the trace. This is the main trap.
+- **(A) 1** is the value of the elements.
+- **(D) 0** is an eigenvalue, but the question asks for the non-zero one.
 
 ```remember
-**n × n of ones: n, 0, 0, …**
+$n\times n$ matrix of all ones: eigenvalues $n, 0, 0, \dots$ with the eigenvector $[1, 1, \dots, 1]$.
 ```
 
 *Official key: 3.*
@@ -7718,17 +8384,37 @@ $1+1+1 = 3$. Option **(B)**.
 ', solution_md = '**Answer: (B) 3.**
 
 ### The idea
-All rows alike: rank 1: only one eigenvalue is not 0. It must be the whole trace.
+Each row of a matrix is one piece of information. The **rank** counts how many pieces are really **new**. If one row is only a multiple of another, or a mix of others, it says nothing new and does not count.
 
-### This question
-$1+1+1 = 3$. Option **(B)**.
+It is like three witnesses. If the third only repeats what the first said, you have two witnesses, not three.
+
+In a matrix of all ones, the three rows are equal, so the rank is only 1. A matrix with rank 1 presses space onto a single line. Only along this line is anything left. In the two other directions all is pressed to zero: two eigenvalues are 0.
+
+Two facts give information about the eigenvalues without solving anything:
+
+```formula
+Sum of the eigenvalues = sum of the diagonal numbers (the **trace**).
+
+Product of the eigenvalues = **determinant**.
+```
+
+You can see why from a diagonal matrix: there the eigenvalues stand on the diagonal, so their sum and product are clear. A change of the axes changes neither.
+
+### This question, step by step
+1. Rank 1, so two of the three eigenvalues are 0.
+2. The sum of all three is the trace: $1 + 1 + 1 = 3$.
+3. So the last one is $3 - 0 - 0 = $ **3**, option **(B)**.
+
+### Check
+Take $x = [1, 1, 1]$. Each row gives $1 + 1 + 1 = 3$. So $Ax = [3, 3, 3] = 3x$ ✓.
 
 ### Why not the others
-- **(C) 9** the sum of all elements. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 9** adds all nine numbers. Only the **diagonal** counts for the trace. This is the main trap.
+- **(A) 1** is the value of the elements.
+- **(D) 0** is an eigenvalue, but the question asks for the non-zero one.
 
 ```remember
-**n × n of ones: n, 0, 0, …**
+$n\times n$ matrix of all ones: eigenvalues $n, 0, 0, \dots$ with the eigenvector $[1, 1, \dots, 1]$.
 ```
 
 *Official key: 3.*
@@ -7760,17 +8446,32 @@ $1+1+1 = 3$. Option **(B)**.
 ', '**Answer: (D) 16 and 81.**
 
 ### The idea
-Stretch by 4, then again by 4: 16.
+A matrix usually turns a vector **and** changes its length. A few special directions are not turned at all. A vector in such a direction is only stretched. It is an **eigenvector** $x$, and the stretching factor is its **eigenvalue** $\lambda$ (lambda).
 
-### This question
-$4^2$, $9^2$. Option **(D)**.
+```formula
+$$Ax = \lambda x$$
+```
+
+Now use $M$ twice on the same eigenvector. The first time it is stretched 4 times, the second time 4 times again: altogether $4\times4 = 16$ times. The direction never changes, so it is still an eigenvector.
+
+```formula
+$$M^2x = M(\lambda x) = \lambda(Mx) = \lambda^2x$$
+```
+
+### This question, step by step
+1. $4^2 = 16$
+2. $9^2 = 81$
+3. The eigenvalues of $M^2$ are **16 and 81**, option **(D)**.
+
+### Check
+Determinants: $|M| = 4\times9 = 36$, and $|M^2| = 36^2 = 1296 = 16\times81$ ✓.
 
 ### Why not the others
-- **(B)** the roots. The great trap.
-- **(A)**, **(C)** no.
+- **(B) 2 and 3** and **(C) −2 and −3** are the square **roots**. They belong to a matrix whose square is $M$. This is the main trap, when one reads too fast.
+- **(A) 4 and 9** would mean that the second use of $M$ does nothing.
 
 ```remember
-**Aᵏ: λᵏ. A⁻¹: 1/λ.**
+$M^2 \to \lambda^2$, $M^{-1} \to 1/\lambda$, $5M \to 5\lambda$, $M + I \to \lambda + 1$. The eigenvectors stay.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-2', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -7778,17 +8479,32 @@ $4^2$, $9^2$. Option **(D)**.
 ', solution_md = '**Answer: (D) 16 and 81.**
 
 ### The idea
-Stretch by 4, then again by 4: 16.
+A matrix usually turns a vector **and** changes its length. A few special directions are not turned at all. A vector in such a direction is only stretched. It is an **eigenvector** $x$, and the stretching factor is its **eigenvalue** $\lambda$ (lambda).
 
-### This question
-$4^2$, $9^2$. Option **(D)**.
+```formula
+$$Ax = \lambda x$$
+```
+
+Now use $M$ twice on the same eigenvector. The first time it is stretched 4 times, the second time 4 times again: altogether $4\times4 = 16$ times. The direction never changes, so it is still an eigenvector.
+
+```formula
+$$M^2x = M(\lambda x) = \lambda(Mx) = \lambda^2x$$
+```
+
+### This question, step by step
+1. $4^2 = 16$
+2. $9^2 = 81$
+3. The eigenvalues of $M^2$ are **16 and 81**, option **(D)**.
+
+### Check
+Determinants: $|M| = 4\times9 = 36$, and $|M^2| = 36^2 = 1296 = 16\times81$ ✓.
 
 ### Why not the others
-- **(B)** the roots. The great trap.
-- **(A)**, **(C)** no.
+- **(B) 2 and 3** and **(C) −2 and −3** are the square **roots**. They belong to a matrix whose square is $M$. This is the main trap, when one reads too fast.
+- **(A) 4 and 9** would mean that the second use of $M$ does nothing.
 
 ```remember
-**Aᵏ: λᵏ. A⁻¹: 1/λ.**
+$M^2 \to \lambda^2$, $M^{-1} \to 1/\lambda$, $5M \to 5\lambda$, $M + I \to \lambda + 1$. The eigenvectors stay.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -7818,17 +8534,35 @@ $4^2$, $9^2$. Option **(D)**.
 ', '**Answer: (C) 29.**
 
 ### The idea
-Only the diagonal of the square is needed.
+Two facts give information about the eigenvalues without solving anything:
 
-### This question
-$(1+6)+(6+16) = 29$. Option **(C)**.
+```formula
+Sum of the eigenvalues = sum of the diagonal numbers (the **trace**).
+
+Product of the eigenvalues = **determinant**.
+```
+
+You can see why from a diagonal matrix: there the eigenvalues stand on the diagonal, so their sum and product are clear. A change of the axes changes neither.
+
+So only the two diagonal numbers of the **squared** matrix are needed, not the whole square.
+
+### This question, step by step
+Let $B = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ and $A = B^2$.
+
+1. First diagonal number: row 1 times column 1: $1\times1 + 2\times3 = 7$.
+2. Second diagonal number: row 2 times column 2: $3\times2 + 4\times4 = 22$.
+3. Sum: $7 + 22 = $ **29**, option **(C)**.
+
+### Check
+With eigenvalues: those of $A$ are $\lambda_1^2$ and $\lambda_2^2$. $\lambda_1 + \lambda_2 = 5$ and $\lambda_1\lambda_2 = 4 - 6 = -2$. So $\lambda_1^2 + \lambda_2^2 = 5^2 - 2(-2) = 29$ ✓.
 
 ### Why not the others
-- **(B) 25** trace squared. The great trap.
-- **(A)** trace of the matrix itself. **(D)** determinant.
+- **(B) 25** squares the trace: $5^2$. But a square of a sum is not the sum of the squares. This is the main trap.
+- **(A) 5** is the trace of $B$ and forgets the square.
+- **(D) −2** is the determinant of $B$.
 
 ```remember
-**Trace² − 2·det: 25 + 4 = 29 ✓.**
+Trace of $B^2$: only the **diagonal** of the product. It is **not** $(\text{trace } B)^2$.
 ```
 ', 'READY', 'NAT', 29, 29, 1, 'UNVERIFIED', 'gate-2024-32', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -7836,17 +8570,35 @@ $(1+6)+(6+16) = 29$. Option **(C)**.
 ', solution_md = '**Answer: (C) 29.**
 
 ### The idea
-Only the diagonal of the square is needed.
+Two facts give information about the eigenvalues without solving anything:
 
-### This question
-$(1+6)+(6+16) = 29$. Option **(C)**.
+```formula
+Sum of the eigenvalues = sum of the diagonal numbers (the **trace**).
+
+Product of the eigenvalues = **determinant**.
+```
+
+You can see why from a diagonal matrix: there the eigenvalues stand on the diagonal, so their sum and product are clear. A change of the axes changes neither.
+
+So only the two diagonal numbers of the **squared** matrix are needed, not the whole square.
+
+### This question, step by step
+Let $B = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ and $A = B^2$.
+
+1. First diagonal number: row 1 times column 1: $1\times1 + 2\times3 = 7$.
+2. Second diagonal number: row 2 times column 2: $3\times2 + 4\times4 = 22$.
+3. Sum: $7 + 22 = $ **29**, option **(C)**.
+
+### Check
+With eigenvalues: those of $A$ are $\lambda_1^2$ and $\lambda_2^2$. $\lambda_1 + \lambda_2 = 5$ and $\lambda_1\lambda_2 = 4 - 6 = -2$. So $\lambda_1^2 + \lambda_2^2 = 5^2 - 2(-2) = 29$ ✓.
 
 ### Why not the others
-- **(B) 25** trace squared. The great trap.
-- **(A)** trace of the matrix itself. **(D)** determinant.
+- **(B) 25** squares the trace: $5^2$. But a square of a sum is not the sum of the squares. This is the main trap.
+- **(A) 5** is the trace of $B$ and forgets the square.
+- **(D) −2** is the determinant of $B$.
 
 ```remember
-**Trace² − 2·det: 25 + 4 = 29 ✓.**
+Trace of $B^2$: only the **diagonal** of the product. It is **not** $(\text{trace } B)^2$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 29, nat_max = 29, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -7876,17 +8628,38 @@ $(1+6)+(6+16) = 29$. Option **(C)**.
 ', '**Answer: (A) 5.5.**
 
 ### The idea
-Eigenvalues of A² are the squares. Known: sum and sum of squares. Wanted: product.
+Two facts give information about the eigenvalues without solving anything:
 
-### This question
-$\dfrac{4^2-5}{2} = 5.5$. Option **(A)**.
+```formula
+Sum of the eigenvalues = sum of the diagonal numbers (the **trace**).
+
+Product of the eigenvalues = **determinant**.
+```
+
+You can see why from a diagonal matrix: there the eigenvalues stand on the diagonal, so their sum and product are clear. A change of the axes changes neither.
+
+The eigenvalues of $A^2$ are the **squares** of those of $A$, because using the matrix twice stretches twice. So trace$(A^2)$ is the sum of the squares.
+
+Now we know a sum and a sum of squares, and want the product. School algebra connects the three:
+
+```formula
+$$(\lambda_1 + \lambda_2)^2 = \lambda_1^2 + \lambda_2^2 + 2\lambda_1\lambda_2$$
+```
+
+### This question, step by step
+1. $\lambda_1 + \lambda_2 = 4$ and $\lambda_1^2 + \lambda_2^2 = 5$.
+2. Put them in: $16 = 5 + 2\lambda_1\lambda_2$.
+3. $2\lambda_1\lambda_2 = 11$, so $|A| = \lambda_1\lambda_2 = $ **5.5**, option **(A)**.
 
 ### Why not the others
-- **(B) 11** without the half. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 11** forgets to divide by 2. This is the main trap.
+- **(D) −0.5** is $(4 - 5)/2$: the sum was not squared.
+- **(C) 1** is $5 - 4$.
+
+A curious detail: here the eigenvalues are complex, since $4^2 - 4\times5.5 = -6$ is negative. The rules for sum and product work all the same.
 
 ```remember
-$(a+b)^2 = a^2+b^2+2ab$.
+$|A| = \dfrac{(\text{trace }A)^2 - \text{trace}(A^2)}{2}$ for a 2 × 2 matrix.
 ```
 ', 'READY', 'NAT', 5.5, 5.5, 2, 'UNVERIFIED', 'gate-2018-17', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -7894,17 +8667,38 @@ $(a+b)^2 = a^2+b^2+2ab$.
 ', solution_md = '**Answer: (A) 5.5.**
 
 ### The idea
-Eigenvalues of A² are the squares. Known: sum and sum of squares. Wanted: product.
+Two facts give information about the eigenvalues without solving anything:
 
-### This question
-$\dfrac{4^2-5}{2} = 5.5$. Option **(A)**.
+```formula
+Sum of the eigenvalues = sum of the diagonal numbers (the **trace**).
+
+Product of the eigenvalues = **determinant**.
+```
+
+You can see why from a diagonal matrix: there the eigenvalues stand on the diagonal, so their sum and product are clear. A change of the axes changes neither.
+
+The eigenvalues of $A^2$ are the **squares** of those of $A$, because using the matrix twice stretches twice. So trace$(A^2)$ is the sum of the squares.
+
+Now we know a sum and a sum of squares, and want the product. School algebra connects the three:
+
+```formula
+$$(\lambda_1 + \lambda_2)^2 = \lambda_1^2 + \lambda_2^2 + 2\lambda_1\lambda_2$$
+```
+
+### This question, step by step
+1. $\lambda_1 + \lambda_2 = 4$ and $\lambda_1^2 + \lambda_2^2 = 5$.
+2. Put them in: $16 = 5 + 2\lambda_1\lambda_2$.
+3. $2\lambda_1\lambda_2 = 11$, so $|A| = \lambda_1\lambda_2 = $ **5.5**, option **(A)**.
 
 ### Why not the others
-- **(B) 11** without the half. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 11** forgets to divide by 2. This is the main trap.
+- **(D) −0.5** is $(4 - 5)/2$: the sum was not squared.
+- **(C) 1** is $5 - 4$.
+
+A curious detail: here the eigenvalues are complex, since $4^2 - 4\times5.5 = -6$ is negative. The rules for sum and product work all the same.
 
 ```remember
-$(a+b)^2 = a^2+b^2+2ab$.
+$|A| = \dfrac{(\text{trace }A)^2 - \text{trace}(A^2)}{2}$ for a 2 × 2 matrix.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 5.5, nat_max = 5.5, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2018-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -7934,40 +8728,78 @@ $(a+b)^2 = a^2+b^2+2ab$.
 ', '**Answer: (A) 9.**
 
 ### The idea
-Two numbers with a fixed sum have the largest product when they are equal. As with a square among rectangles.
+Two facts give information about the eigenvalues without solving anything:
 
-### This question
-−3 and −3: 9. Option **(A)**.
+```formula
+Sum of the eigenvalues = sum of the diagonal numbers (the **trace**).
 
-### Why not the others
-- **(B)** the sign. The great trap.
-- **(C)** 6². **(D)** no.
-
-```remember
-**(sum ÷ 2)².** (Holds for real eigenvalues, as the question means it.)
+Product of the eigenvalues = **determinant**.
 ```
 
-*Official key: 9.*
+You can see why from a diagonal matrix: there the eigenvalues stand on the diagonal, so their sum and product are clear. A change of the axes changes neither.
+
+So the question says: two numbers have the sum −6. How large can their product become?
+
+Think of a rope that you lay as a rectangle. The sum of the sides is fixed. The area is largest when the sides are **equal**, a square. The more unequal they are, the smaller the area.
+
+### This question, step by step
+1. $\lambda_1 + \lambda_2 = -6$. For the largest product take both equal: $\lambda_1 = \lambda_2 = -3$.
+2. The product is $(-3)(-3) = $ **9**, option **(A)**.
+3. Compare: $(-2)(-4) = 8$, $(-1)(-5) = 5$, $0\times(-6) = 0$. All are smaller ✓.
+
+With calculus: $D = \lambda(-6 - \lambda)$, $\frac{dD}{d\lambda} = -6 - 2\lambda = 0$, so $\lambda = -3$.
+
+### Why not the others
+- **(B) −9** forgets that minus times minus is plus. This is the main trap.
+- **(C) 36** is $(-6)^2$, the square of the sum.
+- **(D) 6** is only the size of the sum.
+
+```watchout
+The answer holds for **real** eigenvalues. A matrix such as $\begin{bmatrix} -3 & -b \\ b & -3 \end{bmatrix}$ has the trace −6 and the determinant $9 + b^2$, which has no limit. GATE meant real eigenvalues: its key is 9.
+```
+
+```remember
+Sum fixed: the product is largest when both are **equal**, $(\text{sum}/2)^2$.
+```
 ', 'READY', 'NAT', 9, 9, 2, 'OFFICIAL_KEY', 'gate-2015-s1-q13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the sum of the diagonal elements of a $2 \times 2$ matrix is $-6$, then the maximum possible value of determinant of the matrix is .'), stem_md = 'If the sum of the diagonal elements of a $2 \times 2$ matrix is $-6$, then the maximum possible value of determinant of the matrix is ________.
 ', solution_md = '**Answer: (A) 9.**
 
 ### The idea
-Two numbers with a fixed sum have the largest product when they are equal. As with a square among rectangles.
+Two facts give information about the eigenvalues without solving anything:
 
-### This question
-−3 and −3: 9. Option **(A)**.
+```formula
+Sum of the eigenvalues = sum of the diagonal numbers (the **trace**).
 
-### Why not the others
-- **(B)** the sign. The great trap.
-- **(C)** 6². **(D)** no.
-
-```remember
-**(sum ÷ 2)².** (Holds for real eigenvalues, as the question means it.)
+Product of the eigenvalues = **determinant**.
 ```
 
-*Official key: 9.*
+You can see why from a diagonal matrix: there the eigenvalues stand on the diagonal, so their sum and product are clear. A change of the axes changes neither.
+
+So the question says: two numbers have the sum −6. How large can their product become?
+
+Think of a rope that you lay as a rectangle. The sum of the sides is fixed. The area is largest when the sides are **equal**, a square. The more unequal they are, the smaller the area.
+
+### This question, step by step
+1. $\lambda_1 + \lambda_2 = -6$. For the largest product take both equal: $\lambda_1 = \lambda_2 = -3$.
+2. The product is $(-3)(-3) = $ **9**, option **(A)**.
+3. Compare: $(-2)(-4) = 8$, $(-1)(-5) = 5$, $0\times(-6) = 0$. All are smaller ✓.
+
+With calculus: $D = \lambda(-6 - \lambda)$, $\frac{dD}{d\lambda} = -6 - 2\lambda = 0$, so $\lambda = -3$.
+
+### Why not the others
+- **(B) −9** forgets that minus times minus is plus. This is the main trap.
+- **(C) 36** is $(-6)^2$, the square of the sum.
+- **(D) 6** is only the size of the sum.
+
+```watchout
+The answer holds for **real** eigenvalues. A matrix such as $\begin{bmatrix} -3 & -b \\ b & -3 \end{bmatrix}$ has the trace −6 and the determinant $9 + b^2$, which has no limit. GATE meant real eigenvalues: its key is 9.
+```
+
+```remember
+Sum fixed: the product is largest when both are **equal**, $(\text{sum}/2)^2$.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 9, nat_max = 9, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-q13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7996,17 +8828,28 @@ Two numbers with a fixed sum have the largest product when they are equal. As wi
 ', '**Answer: (A) All the eigenvalues are real.**
 
 ### The idea
-A symmetric matrix only stretches along axes at right angles. It never turns. So no complex numbers.
+A matrix usually turns a vector **and** changes its length. A few special directions are not turned at all. A vector in such a direction is only stretched. It is an **eigenvector** $x$, and the stretching factor is its **eigenvalue** $\lambda$ (lambda).
 
-### This question
-Option **(A)**.
+```formula
+$$Ax = \lambda x$$
+```
+
+A matrix that **turns** vectors may have no real eigenvalue: a turn by 90° has $\pm j$. A **symmetric** matrix ($a_{ij} = a_{ji}$) never turns space in this way. It only stretches along axes that stand at right angles. Every stretching factor is an ordinary real number.
+
+### This question, step by step
+1. For 2 × 2, take $\begin{bmatrix} a & b \\ b & d \end{bmatrix}$. The equation is $\lambda^2 - (a+d)\lambda + (ad - b^2) = 0$.
+2. Under the root stands $(a+d)^2 - 4(ad - b^2) = (a-d)^2 + 4b^2$.
+3. A sum of two squares is never negative. So the root is real, and the eigenvalues are real: option **(A)**. The same holds for every size.
 
 ### Why not the others
-- **(B)** positive only if "positive definite". The great trap: take diag(−1, 2).
-- **(C)** I has 1, 1. **(D)** no.
+Each of the others falls by **one** counterexample:
+
+- **(B) all positive**: $\begin{bmatrix} -1 & 0 \\ 0 & 2 \end{bmatrix}$ is symmetric and has −1. This is the main trap. "Positive" needs the extra word *positive definite*.
+- **(C) all distinct**: the unit matrix $I$ has 1 and 1.
+- **(D) sum zero**: the sum for $I$ is 2. A zero sum belongs to skew matrices.
 
 ```remember
-**Symmetric: real. Skew: imaginary. Orthogonal: size 1.**
+Real symmetric: eigenvalues **real**, eigenvectors at **right angles**. Skew: eigenvalues 0 or imaginary.
 ```
 
 *Official key: A.*
@@ -8016,17 +8859,28 @@ Option **(A)**.
 ', solution_md = '**Answer: (A) All the eigenvalues are real.**
 
 ### The idea
-A symmetric matrix only stretches along axes at right angles. It never turns. So no complex numbers.
+A matrix usually turns a vector **and** changes its length. A few special directions are not turned at all. A vector in such a direction is only stretched. It is an **eigenvector** $x$, and the stretching factor is its **eigenvalue** $\lambda$ (lambda).
 
-### This question
-Option **(A)**.
+```formula
+$$Ax = \lambda x$$
+```
+
+A matrix that **turns** vectors may have no real eigenvalue: a turn by 90° has $\pm j$. A **symmetric** matrix ($a_{ij} = a_{ji}$) never turns space in this way. It only stretches along axes that stand at right angles. Every stretching factor is an ordinary real number.
+
+### This question, step by step
+1. For 2 × 2, take $\begin{bmatrix} a & b \\ b & d \end{bmatrix}$. The equation is $\lambda^2 - (a+d)\lambda + (ad - b^2) = 0$.
+2. Under the root stands $(a+d)^2 - 4(ad - b^2) = (a-d)^2 + 4b^2$.
+3. A sum of two squares is never negative. So the root is real, and the eigenvalues are real: option **(A)**. The same holds for every size.
 
 ### Why not the others
-- **(B)** positive only if "positive definite". The great trap: take diag(−1, 2).
-- **(C)** I has 1, 1. **(D)** no.
+Each of the others falls by **one** counterexample:
+
+- **(B) all positive**: $\begin{bmatrix} -1 & 0 \\ 0 & 2 \end{bmatrix}$ is symmetric and has −1. This is the main trap. "Positive" needs the extra word *positive definite*.
+- **(C) all distinct**: the unit matrix $I$ has 1 and 1.
+- **(D) sum zero**: the sum for $I$ is 2. A zero sum belongs to skew matrices.
 
 ```remember
-**Symmetric: real. Skew: imaginary. Orthogonal: size 1.**
+Real symmetric: eigenvalues **real**, eigenvectors at **right angles**. Skew: eigenvalues 0 or imaginary.
 ```
 
 *Official key: A.*
@@ -8058,17 +8912,33 @@ Option **(A)**.
 ', '**Answer: (B) $v_1^Tv_2 = 0$.**
 
 ### The idea
-Symmetric matrix: main axes at right angles.
+A matrix usually turns a vector **and** changes its length. A few special directions are not turned at all. A vector in such a direction is only stretched. It is an **eigenvector** $x$, and the stretching factor is its **eigenvalue** $\lambda$ (lambda).
 
-### This question
-Option **(B)**.
+```formula
+$$Ax = \lambda x$$
+```
+
+For a **real symmetric** matrix ($A^T = A$) the special directions stand at right angles, like the length and the width of a room. Why? Look at the number $v_1^TAv_2$ and read it in two ways:
+
+- From the right: $Av_2 = \lambda_2v_2$, so the number is $\lambda_2\,v_1^Tv_2$.
+- From the left, using $A^T = A$: $v_1^TA = \lambda_1v_1^T$, so the number is $\lambda_1\,v_1^Tv_2$.
+
+Both are the same number:
+
+```formula
+$$(\lambda_1 - \lambda_2)\,v_1^Tv_2 = 0$$
+```
+
+### This question, step by step
+1. The eigenvalues are distinct, so $\lambda_1 - \lambda_2 \neq 0$.
+2. Then the other factor must be zero: $v_1^Tv_2 = 0$. A right angle, option **(B)**.
 
 ### Why not the others
-- **(A)** in general matrices, yes. The great trap: here "symmetric".
-- **(C)**, **(D)** same direction: no.
+- **(A)** is the opposite. It can be true for a matrix that is **not** symmetric, for example $\begin{bmatrix} 1 & 1 \\ 0 & 2 \end{bmatrix}$ with $[1, 0]$ and $[1, 1]$. Forgetting the word "symmetric" is the main trap.
+- **(C)** $v_1 = -v_2$ and **(D)** $v_1 = v_2$ would mean the same direction. Then they would have the same eigenvalue.
 
 ```remember
-**The three axes of an egg.**
+Symmetric + different eigenvalues = eigenvectors at **right angles**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2025-12', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -8076,17 +8946,33 @@ Option **(B)**.
 ', solution_md = '**Answer: (B) $v_1^Tv_2 = 0$.**
 
 ### The idea
-Symmetric matrix: main axes at right angles.
+A matrix usually turns a vector **and** changes its length. A few special directions are not turned at all. A vector in such a direction is only stretched. It is an **eigenvector** $x$, and the stretching factor is its **eigenvalue** $\lambda$ (lambda).
 
-### This question
-Option **(B)**.
+```formula
+$$Ax = \lambda x$$
+```
+
+For a **real symmetric** matrix ($A^T = A$) the special directions stand at right angles, like the length and the width of a room. Why? Look at the number $v_1^TAv_2$ and read it in two ways:
+
+- From the right: $Av_2 = \lambda_2v_2$, so the number is $\lambda_2\,v_1^Tv_2$.
+- From the left, using $A^T = A$: $v_1^TA = \lambda_1v_1^T$, so the number is $\lambda_1\,v_1^Tv_2$.
+
+Both are the same number:
+
+```formula
+$$(\lambda_1 - \lambda_2)\,v_1^Tv_2 = 0$$
+```
+
+### This question, step by step
+1. The eigenvalues are distinct, so $\lambda_1 - \lambda_2 \neq 0$.
+2. Then the other factor must be zero: $v_1^Tv_2 = 0$. A right angle, option **(B)**.
 
 ### Why not the others
-- **(A)** in general matrices, yes. The great trap: here "symmetric".
-- **(C)**, **(D)** same direction: no.
+- **(A)** is the opposite. It can be true for a matrix that is **not** symmetric, for example $\begin{bmatrix} 1 & 1 \\ 0 & 2 \end{bmatrix}$ with $[1, 0]$ and $[1, 1]$. Forgetting the word "symmetric" is the main trap.
+- **(C)** $v_1 = -v_2$ and **(D)** $v_1 = v_2$ would mean the same direction. Then they would have the same eigenvalue.
 
 ```remember
-**The three axes of an egg.**
+Symmetric + different eigenvalues = eigenvectors at **right angles**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -8116,17 +9002,33 @@ Option **(B)**.
 ', '**Answer: (B) 1 and -1.**
 
 ### The idea
-Sum 0, product $-(p^2+q^2) = -1$.
+Two facts give information about the eigenvalues without solving anything:
 
-### This question
-1 and −1. Option **(B)**.
+```formula
+Sum of the eigenvalues = sum of the diagonal numbers (the **trace**).
+
+Product of the eigenvalues = **determinant**.
+```
+
+You can see why from a diagonal matrix: there the eigenvalues stand on the diagonal, so their sum and product are clear. A change of the axes changes neither.
+
+For a 2 × 2 matrix, these two facts give both eigenvalues.
+
+### This question, step by step
+1. Trace: $p + (-p) = 0$. So the two eigenvalues are opposite: $\lambda$ and $-\lambda$.
+2. Determinant: $p\times(-p) - q\times q = -(p^2 + q^2) = -1$.
+3. The product of $\lambda$ and $-\lambda$ is $-\lambda^2 = -1$. So $\lambda^2 = 1$.
+4. The eigenvalues are **1 and −1**, option **(B)**.
+
+What does this matrix do? It is a **mirror**. A vector along the mirror stays as it is (factor 1). A vector at a right angle to it is turned over (factor −1). $p$ and $q$ only say how the mirror is placed.
 
 ### Why not the others
-- **(C)** product +1. The great trap.
-- **(A)**, **(D)** no.
+- **(C) $j$ and $-j$** is the main trap. They come from $\begin{bmatrix} p & q \\ -q & p \end{bmatrix}$ with $p = 0$, a rotation. Here the determinant is **−1**, and the matrix is symmetric, so the eigenvalues must be real.
+- **(A) 1 and 1** has the sum 2, but the trace is 0.
+- **(D) $pq$ and $-pq$** has the sum 0 ✓ but the product $-p^2q^2$, not −1.
 
 ```remember
-**A mirror: along it 1, across it −1.**
+Rotation: determinant +1. Mirror: determinant **−1**, eigenvalues 1 and −1.
 ```
 
 *Official key: B.*
@@ -8136,17 +9038,33 @@ Sum 0, product $-(p^2+q^2) = -1$.
 ', solution_md = '**Answer: (B) 1 and -1.**
 
 ### The idea
-Sum 0, product $-(p^2+q^2) = -1$.
+Two facts give information about the eigenvalues without solving anything:
 
-### This question
-1 and −1. Option **(B)**.
+```formula
+Sum of the eigenvalues = sum of the diagonal numbers (the **trace**).
+
+Product of the eigenvalues = **determinant**.
+```
+
+You can see why from a diagonal matrix: there the eigenvalues stand on the diagonal, so their sum and product are clear. A change of the axes changes neither.
+
+For a 2 × 2 matrix, these two facts give both eigenvalues.
+
+### This question, step by step
+1. Trace: $p + (-p) = 0$. So the two eigenvalues are opposite: $\lambda$ and $-\lambda$.
+2. Determinant: $p\times(-p) - q\times q = -(p^2 + q^2) = -1$.
+3. The product of $\lambda$ and $-\lambda$ is $-\lambda^2 = -1$. So $\lambda^2 = 1$.
+4. The eigenvalues are **1 and −1**, option **(B)**.
+
+What does this matrix do? It is a **mirror**. A vector along the mirror stays as it is (factor 1). A vector at a right angle to it is turned over (factor −1). $p$ and $q$ only say how the mirror is placed.
 
 ### Why not the others
-- **(C)** product +1. The great trap.
-- **(A)**, **(D)** no.
+- **(C) $j$ and $-j$** is the main trap. They come from $\begin{bmatrix} p & q \\ -q & p \end{bmatrix}$ with $p = 0$, a rotation. Here the determinant is **−1**, and the matrix is symmetric, so the eigenvalues must be real.
+- **(A) 1 and 1** has the sum 2, but the trace is 0.
+- **(D) $pq$ and $-pq$** has the sum 0 ✓ but the product $-p^2q^2$, not −1.
 
 ```remember
-**A mirror: along it 1, across it −1.**
+Rotation: determinant +1. Mirror: determinant **−1**, eigenvalues 1 and −1.
 ```
 
 *Official key: B.*
@@ -8178,17 +9096,30 @@ Sum 0, product $-(p^2+q^2) = -1$.
 ', '**Answer: (B) 1.**
 
 ### The idea
-A to the fifth is nothing: so every eigenvalue is 0. Adding I lifts each to 1.
+What happens to the eigenvalues when you do something with the matrix? Take an eigenvector $x$ with $Ax = \lambda x$. Use $A$ twice: $A^2x = A(\lambda x) = \lambda^2x$. The direction is still not turned, and the factor is squared. In the same way $3A$ gives $3\lambda$, and $I$ gives 1. So do to $\lambda$ exactly what you do to $A$:
 
-### This question
-$1^{10} = 1$. Option **(B)**.
+```formula
+$f(A)$ has the eigenvalues $f(\lambda)$ and the **same eigenvectors** as $A$.
+```
+
+A matrix whose power becomes zero is called **nilpotent**. After five uses nothing is left of any vector. What can its eigenvalues be?
+
+### This question, step by step
+1. If $Ax = \lambda x$, then $A^5x = \lambda^5x$. But $A^5$ is zero, so $\lambda^5 = 0$.
+2. So every eigenvalue is $\lambda = 0$, all ten of them.
+3. $A + I$ has the eigenvalues $\lambda + 1 = 0 + 1 = 1$, ten times.
+4. The determinant is their product: $1^{10} = $ **1**, option **(B)**.
+
+### Check
+A small example: $A = \begin{bmatrix} 0 & 7 \\ 0 & 0 \end{bmatrix}$, $A^2 = 0$. Then $A + I = \begin{bmatrix} 1 & 7 \\ 0 & 1 \end{bmatrix}$, with determinant 1 ✓. You see that $A$ need not be the zero matrix.
 
 ### Why not the others
-- **(C) 10** the sum. The great trap.
-- **(A)** det A. **(D)** no.
+- **(C) 10** is the **sum** of the ten eigenvalues, the trace. This is the main trap.
+- **(A) 0** is the determinant of $A$ alone.
+- **(D) 2** adds two 1s.
 
 ```remember
-**A + I: each λ + 1.**
+$A^k = 0$: all eigenvalues are 0. Then $|A + I| = 1$, whatever the size.
 ```
 
 *Official key: 1.*
@@ -8198,17 +9129,30 @@ $1^{10} = 1$. Option **(B)**.
 ', solution_md = '**Answer: (B) 1.**
 
 ### The idea
-A to the fifth is nothing: so every eigenvalue is 0. Adding I lifts each to 1.
+What happens to the eigenvalues when you do something with the matrix? Take an eigenvector $x$ with $Ax = \lambda x$. Use $A$ twice: $A^2x = A(\lambda x) = \lambda^2x$. The direction is still not turned, and the factor is squared. In the same way $3A$ gives $3\lambda$, and $I$ gives 1. So do to $\lambda$ exactly what you do to $A$:
 
-### This question
-$1^{10} = 1$. Option **(B)**.
+```formula
+$f(A)$ has the eigenvalues $f(\lambda)$ and the **same eigenvectors** as $A$.
+```
+
+A matrix whose power becomes zero is called **nilpotent**. After five uses nothing is left of any vector. What can its eigenvalues be?
+
+### This question, step by step
+1. If $Ax = \lambda x$, then $A^5x = \lambda^5x$. But $A^5$ is zero, so $\lambda^5 = 0$.
+2. So every eigenvalue is $\lambda = 0$, all ten of them.
+3. $A + I$ has the eigenvalues $\lambda + 1 = 0 + 1 = 1$, ten times.
+4. The determinant is their product: $1^{10} = $ **1**, option **(B)**.
+
+### Check
+A small example: $A = \begin{bmatrix} 0 & 7 \\ 0 & 0 \end{bmatrix}$, $A^2 = 0$. Then $A + I = \begin{bmatrix} 1 & 7 \\ 0 & 1 \end{bmatrix}$, with determinant 1 ✓. You see that $A$ need not be the zero matrix.
 
 ### Why not the others
-- **(C) 10** the sum. The great trap.
-- **(A)** det A. **(D)** no.
+- **(C) 10** is the **sum** of the ten eigenvalues, the trace. This is the main trap.
+- **(A) 0** is the determinant of $A$ alone.
+- **(D) 2** adds two 1s.
 
 ```remember
-**A + I: each λ + 1.**
+$A^k = 0$: all eigenvalues are 0. Then $|A + I| = 1$, whatever the size.
 ```
 
 *Official key: 1.*
@@ -8240,16 +9184,31 @@ $1^{10} = 1$. Option **(B)**.
 ', '**Answer: (B) $[1 \;\; 2 \;\; 1]^T$.**
 
 ### The idea
-Test: is P times the vector a multiple of it?
+A matrix usually turns a vector **and** changes its length. A few special directions are not turned at all. A vector in such a direction is only stretched. It is an **eigenvector** $x$, and the stretching factor is its **eigenvalue** $\lambda$ (lambda).
 
-### This question
-$[3, 6, 3] = 3[1,2,1]$ ✓. Option **(B)**.
+```formula
+$$Ax = \lambda x$$
+```
+
+$P$ is **triangular**: below the diagonal are only zeros. Then the eigenvalues stand on the diagonal: 1, 2 and 3. And the last row, $[0, 0, 3]$, tells us the factor at once: it makes $3x_3$ from $x_3$.
+
+### This question, step by step
+1. All options have a third part that is not zero. So the factor must be 3.
+2. Test (B), $[1, 2, 1]$, row 1: $1 + 2 + 0 = 3 = 3\times1$ ✓.
+3. Row 2: $0 + 4 + 2 = 6 = 3\times2$ ✓.
+4. Row 3: $3 = 3\times1$ ✓. So **(B)**.
 
 ### Why not the others
-**(A)**, **(C)**, **(D)** the last row says: factor 3 (last part ≠ 0). (A): first row gives 0, not −3. The great trap is to compute all eigenvectors.
+Row 1 is $[1, 1, 0]$. It adds the first two parts. The sum must be 3 times the first part:
+
+- **(A)** $[-1, 1, 1]$: $-1 + 1 = 0$, but it should be −3.
+- **(C)** $[1, -1, 2]$: $1 - 1 = 0$, but it should be 3.
+- **(D)** $[2, 1, -1]$: $2 + 1 = 3$, but it should be 6.
+
+The trap is time: calculating three eigenvectors instead of testing four options.
 
 ```remember
-**Last row first: it gives the factor.**
+Triangular matrix: eigenvalues on the **diagonal**. Last row first: it gives the factor.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-28', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -8257,16 +9216,31 @@ $[3, 6, 3] = 3[1,2,1]$ ✓. Option **(B)**.
 ', solution_md = '**Answer: (B) $[1 \;\; 2 \;\; 1]^T$.**
 
 ### The idea
-Test: is P times the vector a multiple of it?
+A matrix usually turns a vector **and** changes its length. A few special directions are not turned at all. A vector in such a direction is only stretched. It is an **eigenvector** $x$, and the stretching factor is its **eigenvalue** $\lambda$ (lambda).
 
-### This question
-$[3, 6, 3] = 3[1,2,1]$ ✓. Option **(B)**.
+```formula
+$$Ax = \lambda x$$
+```
+
+$P$ is **triangular**: below the diagonal are only zeros. Then the eigenvalues stand on the diagonal: 1, 2 and 3. And the last row, $[0, 0, 3]$, tells us the factor at once: it makes $3x_3$ from $x_3$.
+
+### This question, step by step
+1. All options have a third part that is not zero. So the factor must be 3.
+2. Test (B), $[1, 2, 1]$, row 1: $1 + 2 + 0 = 3 = 3\times1$ ✓.
+3. Row 2: $0 + 4 + 2 = 6 = 3\times2$ ✓.
+4. Row 3: $3 = 3\times1$ ✓. So **(B)**.
 
 ### Why not the others
-**(A)**, **(C)**, **(D)** the last row says: factor 3 (last part ≠ 0). (A): first row gives 0, not −3. The great trap is to compute all eigenvectors.
+Row 1 is $[1, 1, 0]$. It adds the first two parts. The sum must be 3 times the first part:
+
+- **(A)** $[-1, 1, 1]$: $-1 + 1 = 0$, but it should be −3.
+- **(C)** $[1, -1, 2]$: $1 - 1 = 0$, but it should be 3.
+- **(D)** $[2, 1, -1]$: $2 + 1 = 3$, but it should be 6.
+
+The trap is time: calculating three eigenvectors instead of testing four options.
 
 ```remember
-**Last row first: it gives the factor.**
+Triangular matrix: eigenvalues on the **diagonal**. Last row first: it gives the factor.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -8296,16 +9270,28 @@ $[3, 6, 3] = 3[1,2,1]$ ✓. Option **(B)**.
 ', '**Answer: (C) 5.**
 
 ### The idea
-An eigenvector is only stretched. Multiply one row and compare.
+A matrix usually turns a vector **and** changes its length. A few special directions are not turned at all. A vector in such a direction is only stretched. It is an **eigenvector** $x$, and the stretching factor is its **eigenvalue** $\lambda$ (lambda).
 
-### This question
-Row 1: $-2+4+3 = 5$, times the first part 1. Option **(C)**.
+```formula
+$$Ax = \lambda x$$
+```
+
+So if an eigenvector is **given**, there is nothing to solve. Multiply and see by how much it was stretched.
+
+### This question, step by step
+1. Row 1 of $A$ times $x$: $(-2)(1) + 2(2) + (-3)(-1) = -2 + 4 + 3 = 5$.
+2. The first part of $x$ is 1. The stretching is $5 \div 1 = 5$.
+3. Check with row 2: $2 + 2 + 6 = 10$, and the second part of $x$ is 2: $10 \div 2 = 5$ ✓.
+4. Check with row 3: $-1 - 4 + 0 = -5$, divided by −1: 5 ✓.
+5. $\lambda = $ **5**, option **(C)**.
 
 ### Why not the others
-**(D)** compares with the third part (−1) without dividing. The great trap. **(A)**, **(B)** no.
+- **(D) −1** is the last part of the vector itself, not a factor. Another slip is to read the third result, −5, without dividing by −1. Always **divide by the part of $x$**: this is the main trap.
+- **(A) 1** and **(B) 2** are the other parts of the vector.
+- Whoever starts with $|A - \lambda I| = 0$ gets a cubic equation and loses three minutes.
 
 ```remember
-**One row is enough: (row · x) ÷ its part of x.**
+Eigenvector given: **one row is enough**. $\lambda = (\text{row} \times x) \div (\text{its part of } x)$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1998-1-16', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -8313,16 +9299,28 @@ Row 1: $-2+4+3 = 5$, times the first part 1. Option **(C)**.
 ', solution_md = '**Answer: (C) 5.**
 
 ### The idea
-An eigenvector is only stretched. Multiply one row and compare.
+A matrix usually turns a vector **and** changes its length. A few special directions are not turned at all. A vector in such a direction is only stretched. It is an **eigenvector** $x$, and the stretching factor is its **eigenvalue** $\lambda$ (lambda).
 
-### This question
-Row 1: $-2+4+3 = 5$, times the first part 1. Option **(C)**.
+```formula
+$$Ax = \lambda x$$
+```
+
+So if an eigenvector is **given**, there is nothing to solve. Multiply and see by how much it was stretched.
+
+### This question, step by step
+1. Row 1 of $A$ times $x$: $(-2)(1) + 2(2) + (-3)(-1) = -2 + 4 + 3 = 5$.
+2. The first part of $x$ is 1. The stretching is $5 \div 1 = 5$.
+3. Check with row 2: $2 + 2 + 6 = 10$, and the second part of $x$ is 2: $10 \div 2 = 5$ ✓.
+4. Check with row 3: $-1 - 4 + 0 = -5$, divided by −1: 5 ✓.
+5. $\lambda = $ **5**, option **(C)**.
 
 ### Why not the others
-**(D)** compares with the third part (−1) without dividing. The great trap. **(A)**, **(B)** no.
+- **(D) −1** is the last part of the vector itself, not a factor. Another slip is to read the third result, −5, without dividing by −1. Always **divide by the part of $x$**: this is the main trap.
+- **(A) 1** and **(B) 2** are the other parts of the vector.
+- Whoever starts with $|A - \lambda I| = 0$ gets a cubic equation and loses three minutes.
 
 ```remember
-**One row is enough: (row · x) ÷ its part of x.**
+Eigenvector given: **one row is enough**. $\lambda = (\text{row} \times x) \div (\text{its part of } x)$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1998-1-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -8349,36 +9347,58 @@ Row 1: $-2+4+3 = 5$, times the first part 1. Option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'For the matrix $P = \begin{bmatrix} 3 & -2 & 2 \\ 0 & -2 & 1 \\ 0 & 0 & 1 \end{bmatrix}$, one of the eigen values is equal to $-2$. Which of the following...', 'For the matrix $P = \begin{bmatrix} 3 & -2 & 2 \\ 0 & -2 & 1 \\ 0 & 0 & 1 \end{bmatrix}$, one of the eigen values is equal to $-2$. Which of the following is an eigen vector?
-', '**Answer: (D) $[2 \;\; 5 \;\; 0]^T$.**
+', '**Answer: (D) $\begin{bmatrix} 2 \\ 5 \\ 0 \end{bmatrix}$.**
 
 ### The idea
-Test: P times the vector must be −2 times the vector.
+A matrix usually turns a vector **and** changes its length. A few special directions are not turned at all. A vector in such a direction is only stretched. It is an **eigenvector** $x$, and the stretching factor is its **eigenvalue** $\lambda$ (lambda).
 
-### This question
-$6-10 = -4$ ✓, $-10$ ✓, 0 ✓. Option **(D)**.
+```formula
+$$Ax = \lambda x$$
+```
+
+The eigenvalue is given: −2. So the right vector must come out of $P$ exactly **−2 times** itself. Test the options, and begin with the easiest row, the one with most zeros.
+
+### This question, step by step
+1. Row 3 of $P$ is $[0, 0, 1]$. It copies the third part: result $x_3$. It should be $-2x_3$. Both are equal only if $x_3 = 0$.
+2. Only option (D) has 0 as its third part.
+3. Test (D), $[2, 5, 0]$, with row 1: $6 - 10 + 0 = -4 = -2\times2$ ✓.
+4. Row 2: $0 - 10 + 0 = -10 = -2\times5$ ✓. So **(D)**.
 
 ### Why not the others
-**(A)**, **(B)**, **(C)** third part not zero: row 3 gives +1 times it, not −2. The great trap is to solve everything.
+- **(A)** $[3, -2, 1]$ and **(B)** $[-3, 2, -1]$ are the same direction, one is minus the other. If one were an eigenvector, the other would be too. So neither can be the single right answer.
+- **(C)** $[1, -2, 3]$ has the third part 3. Row 3 gives 3, not −6.
+- The trap is to calculate all eigenvectors. With the options in front of you, testing takes twenty seconds.
 
 ```remember
-**Begin with the easiest row.**
+Test with the row that has the **most zeros**. It throws out most options at once.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2005-41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the matrix $P = \begin{bmatrix} 3 & -2 & 2 \\ 0 & -2 & 1 \\ 0 & 0 & 1 \end{bmatrix}$, one of the eigen values is equal to $-2$. Which of the following...'), stem_md = 'For the matrix $P = \begin{bmatrix} 3 & -2 & 2 \\ 0 & -2 & 1 \\ 0 & 0 & 1 \end{bmatrix}$, one of the eigen values is equal to $-2$. Which of the following is an eigen vector?
-', solution_md = '**Answer: (D) $[2 \;\; 5 \;\; 0]^T$.**
+', solution_md = '**Answer: (D) $\begin{bmatrix} 2 \\ 5 \\ 0 \end{bmatrix}$.**
 
 ### The idea
-Test: P times the vector must be −2 times the vector.
+A matrix usually turns a vector **and** changes its length. A few special directions are not turned at all. A vector in such a direction is only stretched. It is an **eigenvector** $x$, and the stretching factor is its **eigenvalue** $\lambda$ (lambda).
 
-### This question
-$6-10 = -4$ ✓, $-10$ ✓, 0 ✓. Option **(D)**.
+```formula
+$$Ax = \lambda x$$
+```
+
+The eigenvalue is given: −2. So the right vector must come out of $P$ exactly **−2 times** itself. Test the options, and begin with the easiest row, the one with most zeros.
+
+### This question, step by step
+1. Row 3 of $P$ is $[0, 0, 1]$. It copies the third part: result $x_3$. It should be $-2x_3$. Both are equal only if $x_3 = 0$.
+2. Only option (D) has 0 as its third part.
+3. Test (D), $[2, 5, 0]$, with row 1: $6 - 10 + 0 = -4 = -2\times2$ ✓.
+4. Row 2: $0 - 10 + 0 = -10 = -2\times5$ ✓. So **(D)**.
 
 ### Why not the others
-**(A)**, **(B)**, **(C)** third part not zero: row 3 gives +1 times it, not −2. The great trap is to solve everything.
+- **(A)** $[3, -2, 1]$ and **(B)** $[-3, 2, -1]$ are the same direction, one is minus the other. If one were an eigenvector, the other would be too. So neither can be the single right answer.
+- **(C)** $[1, -2, 3]$ has the third part 3. Row 3 gives 3, not −6.
+- The trap is to calculate all eigenvectors. With the options in front of you, testing takes twenty seconds.
 
 ```remember
-**Begin with the easiest row.**
+Test with the row that has the **most zeros**. It throws out most options at once.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2005-41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -8405,36 +9425,66 @@ $6-10 = -4$ ✓, $-10$ ✓, 0 ✓. Option **(D)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The matrix $A = \begin{bmatrix} \frac32 & 0 & \frac12 \\ 0 & -1 & 0 \\ \frac12 & 0 & \frac32 \end{bmatrix}$ has three distinct eigenvalues and one of its...', 'The matrix $A = \begin{bmatrix} \frac32 & 0 & \frac12 \\ 0 & -1 & 0 \\ \frac12 & 0 & \frac32 \end{bmatrix}$ has three distinct eigenvalues and one of its eigenvectors is $\begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix}$. Which one of the following can be another eigenvector of $A$?
-', '**Answer: (C) $[1 \;\; 0 \;\; -1]^T$.**
+', '**Answer: (C) $\begin{bmatrix} 1 \\ 0 \\ -1 \end{bmatrix}$.**
 
 ### The idea
-Symmetric, different eigenvalues: the vectors stand at right angles.
+Compare the matrix with its transpose: $a_{13} = a_{31} = \frac12$, all others are 0 beside the diagonal. The matrix is **symmetric**. For real symmetric matrices there is a very useful fact:
 
-### This question
-$1+0-1 = 0$ ✓. Option **(C)**.
+```formula
+Eigenvectors that belong to **different** eigenvalues stand at a **right angle**: $v_1^Tv_2 = 0$.
+```
+
+A right angle means: multiply part by part, add, and get 0.
+
+### This question, step by step
+1. The question says that all three eigenvalues are different. So the answer must be at a right angle to $[1, 0, 1]$.
+2. (A) $[0, 0, -1]$: $0 + 0 - 1 = -1$ ✗
+3. (B) $[-1, 0, 0]$: $-1$ ✗
+4. (C) $[1, 0, -1]$: $1 + 0 - 1 = 0$ ✓
+5. (D) $[1, -1, 1]$: $1 + 0 + 1 = 2$ ✗
+
+Only **(C)** is left.
+
+### Check
+$A[1, 0, -1]^T = [\frac32 - \frac12,\ 0,\ \frac12 - \frac32] = [1, 0, -1]$. It is an eigenvector with eigenvalue 1 ✓.
 
 ### Why not the others
-**(A)** gives −1, **(B)** −1, **(D)** 2: not at right angles. The great trap is to compute.
+**(A)** and **(B)** are single axes. They look simple, but $A$ mixes parts 1 and 3, so neither stays in its direction. **(D)** mixes two eigenvectors: $[1, 0, 1]$ and $[0, -1, 0]$. A sum of two eigenvectors with different factors is no eigenvector: the main trap.
 
 ```remember
-**Symmetric → dot product 0.**
+Symmetric matrix and one eigenvector given: look for the option at a **right angle**. No eigenvalue is needed.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2017_1-1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The matrix $A = \begin{bmatrix} \frac32 & 0 & \frac12 \\ 0 & -1 & 0 \\ \frac12 & 0 & \frac32 \end{bmatrix}$ has three distinct eigenvalues and one of its...'), stem_md = 'The matrix $A = \begin{bmatrix} \frac32 & 0 & \frac12 \\ 0 & -1 & 0 \\ \frac12 & 0 & \frac32 \end{bmatrix}$ has three distinct eigenvalues and one of its eigenvectors is $\begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix}$. Which one of the following can be another eigenvector of $A$?
-', solution_md = '**Answer: (C) $[1 \;\; 0 \;\; -1]^T$.**
+', solution_md = '**Answer: (C) $\begin{bmatrix} 1 \\ 0 \\ -1 \end{bmatrix}$.**
 
 ### The idea
-Symmetric, different eigenvalues: the vectors stand at right angles.
+Compare the matrix with its transpose: $a_{13} = a_{31} = \frac12$, all others are 0 beside the diagonal. The matrix is **symmetric**. For real symmetric matrices there is a very useful fact:
 
-### This question
-$1+0-1 = 0$ ✓. Option **(C)**.
+```formula
+Eigenvectors that belong to **different** eigenvalues stand at a **right angle**: $v_1^Tv_2 = 0$.
+```
+
+A right angle means: multiply part by part, add, and get 0.
+
+### This question, step by step
+1. The question says that all three eigenvalues are different. So the answer must be at a right angle to $[1, 0, 1]$.
+2. (A) $[0, 0, -1]$: $0 + 0 - 1 = -1$ ✗
+3. (B) $[-1, 0, 0]$: $-1$ ✗
+4. (C) $[1, 0, -1]$: $1 + 0 - 1 = 0$ ✓
+5. (D) $[1, -1, 1]$: $1 + 0 + 1 = 2$ ✗
+
+Only **(C)** is left.
+
+### Check
+$A[1, 0, -1]^T = [\frac32 - \frac12,\ 0,\ \frac12 - \frac32] = [1, 0, -1]$. It is an eigenvector with eigenvalue 1 ✓.
 
 ### Why not the others
-**(A)** gives −1, **(B)** −1, **(D)** 2: not at right angles. The great trap is to compute.
+**(A)** and **(B)** are single axes. They look simple, but $A$ mixes parts 1 and 3, so neither stays in its direction. **(D)** mixes two eigenvectors: $[1, 0, 1]$ and $[0, -1, 0]$. A sum of two eigenvectors with different factors is no eigenvector: the main trap.
 
 ```remember
-**Symmetric → dot product 0.**
+Symmetric matrix and one eigenvector given: look for the option at a **right angle**. No eigenvalue is needed.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2017_1-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -8464,17 +9514,28 @@ $1+0-1 = 0$ ✓. Option **(C)**.
 ', '**Answer: (A) 2, 14; $x_1$, $x_2$.**
 
 ### The idea
-Put the eigenvalues in the formula; the vectors stay.
+What happens to the eigenvalues when you do something with the matrix? Take an eigenvector $x$ with $Ax = \lambda x$. Use $A$ twice: $A^2x = A(\lambda x) = \lambda^2x$. The direction is still not turned, and the factor is squared. In the same way $3A$ gives $3\lambda$, and $I$ gives 1. So do to $\lambda$ exactly what you do to $A$:
 
-### This question
-$1-3+4 = 2$; $4+6+4 = 14$. Option **(A)**.
+```formula
+$f(A)$ has the eigenvalues $f(\lambda)$ and the **same eigenvectors** as $A$.
+```
+
+### This question, step by step
+1. Here $f(A) = A^2 - 3A + 4I$, so $f(\lambda) = \lambda^2 - 3\lambda + 4$.
+2. For $\lambda = 1$ with $x_1$: $1 - 3 + 4 = 2$.
+3. For $\lambda = -2$ with $x_2$: $4 - 3(-2) + 4 = 4 + 6 + 4 = 14$.
+4. The eigenvectors are unchanged: $x_1$ and $x_2$.
+5. So **2, 14 with $x_1$, $x_2$**: option **(A)**.
 
 ### Why not the others
-- **(C)** a sign slip at −3 · (−2). The great trap.
-- **(B)**, **(D)** vectors mixed.
+- **(C) 2, 0** makes a sign slip: $4 - 6 + \dots$ instead of $4 + 6 + 4$. Minus times minus is plus. This is the main trap.
+- **(B)** has the right eigenvalues but new vectors. $x_1 + x_2$ would be stretched partly 2 times and partly 14 times. So it is turned, and is not an eigenvector.
+- **(D)** has both mistakes.
+
+You can check the vectors in one line: $(A^2 - 3A + 4I)x_1 = 1x_1 - 3x_1 + 4x_1 = 2x_1$ ✓.
 
 ```remember
-**The I counts as 1.**
+Put $\lambda$ into the polynomial, and $I$ becomes the plain number. The eigenvectors **never change**.
 ```
 
 *Official key: A.*
@@ -8484,17 +9545,28 @@ $1-3+4 = 2$; $4+6+4 = 14$. Option **(A)**.
 ', solution_md = '**Answer: (A) 2, 14; $x_1$, $x_2$.**
 
 ### The idea
-Put the eigenvalues in the formula; the vectors stay.
+What happens to the eigenvalues when you do something with the matrix? Take an eigenvector $x$ with $Ax = \lambda x$. Use $A$ twice: $A^2x = A(\lambda x) = \lambda^2x$. The direction is still not turned, and the factor is squared. In the same way $3A$ gives $3\lambda$, and $I$ gives 1. So do to $\lambda$ exactly what you do to $A$:
 
-### This question
-$1-3+4 = 2$; $4+6+4 = 14$. Option **(A)**.
+```formula
+$f(A)$ has the eigenvalues $f(\lambda)$ and the **same eigenvectors** as $A$.
+```
+
+### This question, step by step
+1. Here $f(A) = A^2 - 3A + 4I$, so $f(\lambda) = \lambda^2 - 3\lambda + 4$.
+2. For $\lambda = 1$ with $x_1$: $1 - 3 + 4 = 2$.
+3. For $\lambda = -2$ with $x_2$: $4 - 3(-2) + 4 = 4 + 6 + 4 = 14$.
+4. The eigenvectors are unchanged: $x_1$ and $x_2$.
+5. So **2, 14 with $x_1$, $x_2$**: option **(A)**.
 
 ### Why not the others
-- **(C)** a sign slip at −3 · (−2). The great trap.
-- **(B)**, **(D)** vectors mixed.
+- **(C) 2, 0** makes a sign slip: $4 - 6 + \dots$ instead of $4 + 6 + 4$. Minus times minus is plus. This is the main trap.
+- **(B)** has the right eigenvalues but new vectors. $x_1 + x_2$ would be stretched partly 2 times and partly 14 times. So it is turned, and is not an eigenvector.
+- **(D)** has both mistakes.
+
+You can check the vectors in one line: $(A^2 - 3A + 4I)x_1 = 1x_1 - 3x_1 + 4x_1 = 2x_1$ ✓.
 
 ```remember
-**The I counts as 1.**
+Put $\lambda$ into the polynomial, and $I$ becomes the plain number. The eigenvectors **never change**.
 ```
 
 *Official key: A.*
@@ -8598,16 +9670,28 @@ Which one of the following options is correct?
 ', '**Answer: (C) Both the statements are correct.**
 
 ### The idea
-$e^A$ is a sum of powers of A. Each power leaves v in its direction: so does the sum.
+$e^A$ looks strange: how can a matrix be an exponent? It is **defined** by the same series that gives $e^x$:
 
-### This question
-Factor: $1+\lambda+\dfrac{\lambda^2}{2}+\dots = e^\lambda$. Option **(C)**.
+```formula
+$$e^A = I + A + \frac{A^2}{2!} + \frac{A^3}{3!} + \dots$$
+```
+
+So it is a sum of powers of $A$. For powers we know what happens to an eigenvector: $Av = \lambda v$, $A^2v = \lambda^2v$, and so on. The direction stays, and only the factor changes.
+
+### This question, step by step
+1. Let the series work on $v$: $e^Av = v + \lambda v + \frac{\lambda^2}{2!}v + \dots$
+2. Take $v$ out: $e^Av = \left(1 + \lambda + \frac{\lambda^2}{2!} + \dots\right)v$.
+3. The bracket is the ordinary series of $e^\lambda$. So $e^Av = e^\lambda v$.
+4. This says two things at once: $v$ is an eigenvector of $e^A$ (statement 2), and its eigenvalue is $e^\lambda$ (statement 1).
+5. Both are true: option **(C)**.
 
 ### Why not the others
-**(A)**, **(B)**, **(D)** the great trap: "a new matrix, so new vectors". No.
+**(A)**, **(B)** and **(D)** each doubt one of them. The main trap is (A): one thinks that a new matrix needs new eigenvectors. Every matrix that is built from $A$ alone keeps the eigenvectors of $A$.
+
+You use this in control systems: the state transition matrix $e^{At}$ has the eigenvalues $e^{\lambda t}$. So a negative $\lambda$ dies away.
 
 ```remember
-**Any function of A: same vectors, function of λ.**
+$f(A)$: eigenvalues $f(\lambda)$, **same eigenvectors**. Also for $f = e^x$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2022-40', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -8623,16 +9707,28 @@ Which one of the following options is correct?
 ', solution_md = '**Answer: (C) Both the statements are correct.**
 
 ### The idea
-$e^A$ is a sum of powers of A. Each power leaves v in its direction: so does the sum.
+$e^A$ looks strange: how can a matrix be an exponent? It is **defined** by the same series that gives $e^x$:
 
-### This question
-Factor: $1+\lambda+\dfrac{\lambda^2}{2}+\dots = e^\lambda$. Option **(C)**.
+```formula
+$$e^A = I + A + \frac{A^2}{2!} + \frac{A^3}{3!} + \dots$$
+```
+
+So it is a sum of powers of $A$. For powers we know what happens to an eigenvector: $Av = \lambda v$, $A^2v = \lambda^2v$, and so on. The direction stays, and only the factor changes.
+
+### This question, step by step
+1. Let the series work on $v$: $e^Av = v + \lambda v + \frac{\lambda^2}{2!}v + \dots$
+2. Take $v$ out: $e^Av = \left(1 + \lambda + \frac{\lambda^2}{2!} + \dots\right)v$.
+3. The bracket is the ordinary series of $e^\lambda$. So $e^Av = e^\lambda v$.
+4. This says two things at once: $v$ is an eigenvector of $e^A$ (statement 2), and its eigenvalue is $e^\lambda$ (statement 1).
+5. Both are true: option **(C)**.
 
 ### Why not the others
-**(A)**, **(B)**, **(D)** the great trap: "a new matrix, so new vectors". No.
+**(A)**, **(B)** and **(D)** each doubt one of them. The main trap is (A): one thinks that a new matrix needs new eigenvectors. Every matrix that is built from $A$ alone keeps the eigenvectors of $A$.
+
+You use this in control systems: the state transition matrix $e^{At}$ has the eigenvalues $e^{\lambda t}$. So a negative $\lambda$ dies away.
 
 ```remember
-**Any function of A: same vectors, function of λ.**
+$f(A)$: eigenvalues $f(\lambda)$, **same eigenvectors**. Also for $f = e^x$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2022-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -8659,36 +9755,72 @@ Factor: $1+\lambda+\dfrac{\lambda^2}{2}+\dots = e^\lambda$. Option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Two $n \times n$ matrices $A$ and $B$ have a common eigenvalue 2 with the same nonzero eigenvector. If $I$ is the $n \times n$ identity matrix, then which...', 'Two $n \times n$ matrices $A$ and $B$ have a common eigenvalue 2 with the same nonzero eigenvector. If $I$ is the $n \times n$ identity matrix, then which of the following is/are correct?
-', '**Answer: (A, B, D) all but the third.**
+', '**Answer: (A), (B), (D).**
 
 ### The idea
-Same vector: A stretches it by 2, B by 2. Together by **4**.
+A matrix usually turns a vector **and** changes its length. A few special directions are not turned at all. A vector in such a direction is only stretched. It is an **eigenvector** $x$, and the stretching factor is its **eigenvalue** $\lambda$ (lambda).
 
-### This question
-A − 2I and B − 2I kill it: ✓✓. A + B − 4I too ✓. Options **(A)**, **(B)**, **(D)**.
+```formula
+$$Ax = \lambda x$$
+```
+
+From $Ax = \lambda x$ follows $(A - \lambda I)x = 0$ with an $x$ that is not zero. So the matrix $A - \lambda I$ presses this $x$ to nothing, and its determinant must be 0.
+
+```formula
+$\lambda$ is an eigenvalue of $A$ exactly when $\det(A - \lambda I) = 0$.
+```
+
+### This question, step by step
+Call the common eigenvector $x$: $Ax = 2x$ and $Bx = 2x$.
+
+1. **(A)** 2 is an eigenvalue of $A$, so $\det(A - 2I) = 0$ ✓.
+2. **(B)** The same for $B$ ✓.
+3. Now add: $(A + B)x = 2x + 2x = 4x$. So **4** is an eigenvalue of $A + B$.
+4. **(D)** So $\det(A + B - 4I) = 0$ ✓.
+5. **(C)** would need 2 as an eigenvalue of $A + B$. Test the simplest case $A = B = 2I$: $A + B - 2I = 2I$, whose determinant is not zero ✗.
+
+The answer is **(A), (B), (D)**.
 
 ### Why not the others
-- **(C)** leaves 2x: not zero. The great trap. (By chance it could still be 0 through another vector, but it does not follow.)
+**(C)** is the main trap: "both have 2, so the sum has 2". The factors are **added**, 2 + 2 = 4. This works only because both share the **same eigenvector**. Without a common vector, the eigenvalues of a sum cannot be added.
 
 ```remember
-**Common vector: eigenvalues add.**
+Same eigenvector: eigenvalues of $A + B$ add. For "always correct", try $A = B = 2I$.
 ```
 ', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2026-30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Two $n \times n$ matrices $A$ and $B$ have a common eigenvalue 2 with the same nonzero eigenvector. If $I$ is the $n \times n$ identity matrix, then which...'), stem_md = 'Two $n \times n$ matrices $A$ and $B$ have a common eigenvalue 2 with the same nonzero eigenvector. If $I$ is the $n \times n$ identity matrix, then which of the following is/are correct?
-', solution_md = '**Answer: (A, B, D) all but the third.**
+', solution_md = '**Answer: (A), (B), (D).**
 
 ### The idea
-Same vector: A stretches it by 2, B by 2. Together by **4**.
+A matrix usually turns a vector **and** changes its length. A few special directions are not turned at all. A vector in such a direction is only stretched. It is an **eigenvector** $x$, and the stretching factor is its **eigenvalue** $\lambda$ (lambda).
 
-### This question
-A − 2I and B − 2I kill it: ✓✓. A + B − 4I too ✓. Options **(A)**, **(B)**, **(D)**.
+```formula
+$$Ax = \lambda x$$
+```
+
+From $Ax = \lambda x$ follows $(A - \lambda I)x = 0$ with an $x$ that is not zero. So the matrix $A - \lambda I$ presses this $x$ to nothing, and its determinant must be 0.
+
+```formula
+$\lambda$ is an eigenvalue of $A$ exactly when $\det(A - \lambda I) = 0$.
+```
+
+### This question, step by step
+Call the common eigenvector $x$: $Ax = 2x$ and $Bx = 2x$.
+
+1. **(A)** 2 is an eigenvalue of $A$, so $\det(A - 2I) = 0$ ✓.
+2. **(B)** The same for $B$ ✓.
+3. Now add: $(A + B)x = 2x + 2x = 4x$. So **4** is an eigenvalue of $A + B$.
+4. **(D)** So $\det(A + B - 4I) = 0$ ✓.
+5. **(C)** would need 2 as an eigenvalue of $A + B$. Test the simplest case $A = B = 2I$: $A + B - 2I = 2I$, whose determinant is not zero ✗.
+
+The answer is **(A), (B), (D)**.
 
 ### Why not the others
-- **(C)** leaves 2x: not zero. The great trap. (By chance it could still be 0 through another vector, but it does not follow.)
+**(C)** is the main trap: "both have 2, so the sum has 2". The factors are **added**, 2 + 2 = 4. This works only because both share the **same eigenvector**. Without a common vector, the eigenvalues of a sum cannot be added.
 
 ```remember
-**Common vector: eigenvalues add.**
+Same eigenvector: eigenvalues of $A + B$ add. For "always correct", try $A = B = 2I$.
 ```
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -8722,17 +9854,39 @@ A − 2I and B − 2I kill it: ✓✓. A + B − 4I too ✓. Options **(A)**, **
 ', '**Answer: (D) $\begin{bmatrix} 0 & 1 \\ -2 & -3 \end{bmatrix}$.**
 
 ### The idea
-Sum of the diagonal −3, determinant 2. Then test one vector.
+A matrix usually turns a vector **and** changes its length. A few special directions are not turned at all. A vector in such a direction is only stretched. It is an **eigenvector** $x$, and the stretching factor is its **eigenvalue** $\lambda$ (lambda).
 
-### This question
-(D): −3 ✓, 2 ✓; times $[1,-1]$: $[-1, 1]$ ✓. Option **(D)**.
+```formula
+$$Ax = \lambda x$$
+```
+
+Two facts give information about the eigenvalues without solving anything:
+
+```formula
+Sum of the eigenvalues = sum of the diagonal numbers (the **trace**).
+
+Product of the eigenvalues = **determinant**.
+```
+
+You can see why from a diagonal matrix: there the eigenvalues stand on the diagonal, so their sum and product are clear. A change of the axes changes neither.
+
+### This question, step by step
+1. The eigenvalues are −1 and −2. So the trace must be $-3$ and the determinant $(-1)(-2) = 2$.
+2. (A): trace $1 - 2 = -1$ ✗.
+3. (B): trace $1 - 4 = -3$ ✓, determinant $-4 + 4 = 0$ ✗.
+4. (C) and (D): trace −3 ✓, determinant 2 ✓ for both. So the vectors must decide.
+5. (C) times $[1, -1]$: $[-1, 2]$. It should be $-1\times[1, -1] = [-1, 1]$ ✗.
+6. (D) times $[1, -1]$: $[0 - 1,\ -2 + 3] = [-1, 1]$ ✓. So **(D)**.
 
 ### Why not the others
-- **(C)** the right eigenvalues, wrong vectors. The great trap.
-- **(A)** the vectors side by side. **(B)** no.
+- **(C)** is the main trap: the right eigenvalues, simply written on the diagonal. But the eigenvectors of a diagonal matrix are $[1, 0]$ and $[0, 1]$, not the given ones.
+- **(A)** is the two eigenvectors standing side by side.
+- **(B)** has the right trace only.
+
+This form with $[0, 1]$ on top is well known from control systems: the state matrix of $s^2 + 3s + 2$.
 
 ```remember
-**Trace and determinant throw out most options.**
+Three quick tests in this order: **trace, determinant, one vector**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2013-35', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -8740,17 +9894,39 @@ Sum of the diagonal −3, determinant 2. Then test one vector.
 ', solution_md = '**Answer: (D) $\begin{bmatrix} 0 & 1 \\ -2 & -3 \end{bmatrix}$.**
 
 ### The idea
-Sum of the diagonal −3, determinant 2. Then test one vector.
+A matrix usually turns a vector **and** changes its length. A few special directions are not turned at all. A vector in such a direction is only stretched. It is an **eigenvector** $x$, and the stretching factor is its **eigenvalue** $\lambda$ (lambda).
 
-### This question
-(D): −3 ✓, 2 ✓; times $[1,-1]$: $[-1, 1]$ ✓. Option **(D)**.
+```formula
+$$Ax = \lambda x$$
+```
+
+Two facts give information about the eigenvalues without solving anything:
+
+```formula
+Sum of the eigenvalues = sum of the diagonal numbers (the **trace**).
+
+Product of the eigenvalues = **determinant**.
+```
+
+You can see why from a diagonal matrix: there the eigenvalues stand on the diagonal, so their sum and product are clear. A change of the axes changes neither.
+
+### This question, step by step
+1. The eigenvalues are −1 and −2. So the trace must be $-3$ and the determinant $(-1)(-2) = 2$.
+2. (A): trace $1 - 2 = -1$ ✗.
+3. (B): trace $1 - 4 = -3$ ✓, determinant $-4 + 4 = 0$ ✗.
+4. (C) and (D): trace −3 ✓, determinant 2 ✓ for both. So the vectors must decide.
+5. (C) times $[1, -1]$: $[-1, 2]$. It should be $-1\times[1, -1] = [-1, 1]$ ✗.
+6. (D) times $[1, -1]$: $[0 - 1,\ -2 + 3] = [-1, 1]$ ✓. So **(D)**.
 
 ### Why not the others
-- **(C)** the right eigenvalues, wrong vectors. The great trap.
-- **(A)** the vectors side by side. **(B)** no.
+- **(C)** is the main trap: the right eigenvalues, simply written on the diagonal. But the eigenvectors of a diagonal matrix are $[1, 0]$ and $[0, 1]$, not the given ones.
+- **(A)** is the two eigenvectors standing side by side.
+- **(B)** has the right trace only.
+
+This form with $[0, 1]$ on top is well known from control systems: the state matrix of $s^2 + 3s + 2$.
 
 ```remember
-**Trace and determinant throw out most options.**
+Three quick tests in this order: **trace, determinant, one vector**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2013-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -8780,17 +9956,42 @@ Sum of the diagonal −3, determinant 2. Then test one vector.
 ', '**Answer: (A) $(0, -1, -3)$.**
 
 ### The idea
-Sum = −4, product = 0.
+A matrix usually turns a vector **and** changes its length. A few special directions are not turned at all. A vector in such a direction is only stretched. It is an **eigenvector** $x$, and the stretching factor is its **eigenvalue** $\lambda$ (lambda).
 
-### This question
-$0-1-3 = -4$ ✓. Option **(A)**.
+```formula
+$$Ax = \lambda x$$
+```
+
+Two facts give information about the eigenvalues without solving anything:
+
+```formula
+Sum of the eigenvalues = sum of the diagonal numbers (the **trace**).
+
+Product of the eigenvalues = **determinant**.
+```
+
+You can see why from a diagonal matrix: there the eigenvalues stand on the diagonal, so their sum and product are clear. A change of the axes changes neither.
+
+The first column is all zeros. So the determinant is 0, and one eigenvalue is 0. All four options agree with that. The trace must decide.
+
+### This question, step by step
+1. Trace: $0 + 0 - 4 = -4$.
+2. (A): $0 - 1 - 3 = -4$ ✓
+3. (B): $0 - 2 - 3 = -5$ ✗
+4. (C): $+5$ ✗. (D): $+4$ ✗
+
+So **(A)**.
+
+The full way: expand $|A - \lambda I|$ along the first column, where only $-\lambda$ stands. What is left is $\lambda^2 + 4\lambda + 3$. So $-\lambda(\lambda + 1)(\lambda + 3) = 0$.
 
 ### Why not the others
-- **(D)** plus signs. The great trap.
-- **(B)** −5. **(C)** +5.
+- **(D) (0, 1, 3)** has the right numbers with the wrong signs. This is the main trap: from $(\lambda + 1) = 0$ follows $\lambda = -1$.
+- **(B)** and **(C)** come from $\lambda^2 \pm 5\lambda + 6$, a similar equation.
+
+This matrix has the **companion form** of control systems: 1s above the diagonal, and the last row holds the coefficients with minus signs. $[0, -3, -4]$ belongs to $\lambda^3 + 4\lambda^2 + 3\lambda + 0$.
 
 ```remember
-**Trace alone decides here.**
+Four lists of eigenvalues as options: **add them** and compare with the trace.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2017_2-28', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -8798,17 +9999,42 @@ $0-1-3 = -4$ ✓. Option **(A)**.
 ', solution_md = '**Answer: (A) $(0, -1, -3)$.**
 
 ### The idea
-Sum = −4, product = 0.
+A matrix usually turns a vector **and** changes its length. A few special directions are not turned at all. A vector in such a direction is only stretched. It is an **eigenvector** $x$, and the stretching factor is its **eigenvalue** $\lambda$ (lambda).
 
-### This question
-$0-1-3 = -4$ ✓. Option **(A)**.
+```formula
+$$Ax = \lambda x$$
+```
+
+Two facts give information about the eigenvalues without solving anything:
+
+```formula
+Sum of the eigenvalues = sum of the diagonal numbers (the **trace**).
+
+Product of the eigenvalues = **determinant**.
+```
+
+You can see why from a diagonal matrix: there the eigenvalues stand on the diagonal, so their sum and product are clear. A change of the axes changes neither.
+
+The first column is all zeros. So the determinant is 0, and one eigenvalue is 0. All four options agree with that. The trace must decide.
+
+### This question, step by step
+1. Trace: $0 + 0 - 4 = -4$.
+2. (A): $0 - 1 - 3 = -4$ ✓
+3. (B): $0 - 2 - 3 = -5$ ✗
+4. (C): $+5$ ✗. (D): $+4$ ✗
+
+So **(A)**.
+
+The full way: expand $|A - \lambda I|$ along the first column, where only $-\lambda$ stands. What is left is $\lambda^2 + 4\lambda + 3$. So $-\lambda(\lambda + 1)(\lambda + 3) = 0$.
 
 ### Why not the others
-- **(D)** plus signs. The great trap.
-- **(B)** −5. **(C)** +5.
+- **(D) (0, 1, 3)** has the right numbers with the wrong signs. This is the main trap: from $(\lambda + 1) = 0$ follows $\lambda = -1$.
+- **(B)** and **(C)** come from $\lambda^2 \pm 5\lambda + 6$, a similar equation.
+
+This matrix has the **companion form** of control systems: 1s above the diagonal, and the last row holds the coefficients with minus signs. $[0, -3, -4]$ belongs to $\lambda^3 + 4\lambda^2 + 3\lambda + 0$.
 
 ```remember
-**Trace alone decides here.**
+Four lists of eigenvalues as options: **add them** and compare with the trace.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2017_2-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -8842,17 +10068,24 @@ Then the eigenvalues of $M$ are
 ', '**Answer: (D) $i, -i, 0$.**
 
 ### The idea
-A cross product with b turns everything by 90° around b. What lies along b becomes 0.
+The **cross product** $b\times x$ gives a vector at right angles to both. Here $b$ is an arrow of length 1 along the second axis. What does $b\times$ do to other vectors?
 
-### This question
-Turning by 90°: ±i. Along b: 0. Option **(D)**.
+- A vector **along** $b$: the cross product is 0. So $b$ is an eigenvector with eigenvalue **0**.
+- A vector at a right angle to $b$: it is turned by **90°** around $b$ and keeps its length.
+
+Turning by 90° has no real eigenvalue, since no direction stays. In complex numbers a turn by 90° is a multiplication by $i$ or $-i$. Electrical engineers know this: $j$ turns a phasor by 90°.
+
+### This question, step by step
+1. Calculate: $b\times x = [x_3,\ 0,\ -x_1]$. So $M = \begin{bmatrix} 0 & 0 & 1 \\ 0 & 0 & 0 \\ -1 & 0 & 0 \end{bmatrix}$.
+2. $|M - \lambda I|$ along row 2, where only $-\lambda$ stands: $-\lambda(\lambda^2 + 1) = 0$.
+3. $\lambda = 0$ or $\lambda^2 = -1$, so $\lambda = \pm i$. The answer is $i, -i, 0$: option **(D)**.
 
 ### Why not the others
-- **(C)** a rotation that keeps b: 1. The great trap.
-- **(A)**, **(B)** real numbers: no turning.
+- **(C) $i, -i, 1$** belongs to a true rotation by 90°, which leaves the axis as it is (factor 1). The cross product **kills** the axis (factor 0). This is the main trap.
+- **(A)** and **(B)** are real. The trace of $M$ is 0, so (B) with sum 1 falls at once.
 
 ```remember
-**Skew matrix: eigenvalues 0 or pure imaginary.**
+A real skew-symmetric matrix has only eigenvalues that are **0 or pure imaginary**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2007-56', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -8864,17 +10097,24 @@ Then the eigenvalues of $M$ are
 ', solution_md = '**Answer: (D) $i, -i, 0$.**
 
 ### The idea
-A cross product with b turns everything by 90° around b. What lies along b becomes 0.
+The **cross product** $b\times x$ gives a vector at right angles to both. Here $b$ is an arrow of length 1 along the second axis. What does $b\times$ do to other vectors?
 
-### This question
-Turning by 90°: ±i. Along b: 0. Option **(D)**.
+- A vector **along** $b$: the cross product is 0. So $b$ is an eigenvector with eigenvalue **0**.
+- A vector at a right angle to $b$: it is turned by **90°** around $b$ and keeps its length.
+
+Turning by 90° has no real eigenvalue, since no direction stays. In complex numbers a turn by 90° is a multiplication by $i$ or $-i$. Electrical engineers know this: $j$ turns a phasor by 90°.
+
+### This question, step by step
+1. Calculate: $b\times x = [x_3,\ 0,\ -x_1]$. So $M = \begin{bmatrix} 0 & 0 & 1 \\ 0 & 0 & 0 \\ -1 & 0 & 0 \end{bmatrix}$.
+2. $|M - \lambda I|$ along row 2, where only $-\lambda$ stands: $-\lambda(\lambda^2 + 1) = 0$.
+3. $\lambda = 0$ or $\lambda^2 = -1$, so $\lambda = \pm i$. The answer is $i, -i, 0$: option **(D)**.
 
 ### Why not the others
-- **(C)** a rotation that keeps b: 1. The great trap.
-- **(A)**, **(B)** real numbers: no turning.
+- **(C) $i, -i, 1$** belongs to a true rotation by 90°, which leaves the axis as it is (factor 1). The cross product **kills** the axis (factor 0). This is the main trap.
+- **(A)** and **(B)** are real. The trace of $M$ is 0, so (B) with sum 1 falls at once.
 
 ```remember
-**Skew matrix: eigenvalues 0 or pure imaginary.**
+A real skew-symmetric matrix has only eigenvalues that are **0 or pure imaginary**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2007-56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -8908,20 +10148,38 @@ The absolute value of the ratio of the maximum eigenvalue to the minimum eigenva
 ', '**Answer: (A) 3.**
 
 ### The idea
-Three numbers with sum −6 (trace), product −6 (determinant).
+A matrix usually turns a vector **and** changes its length. A few special directions are not turned at all. A vector in such a direction is only stretched. It is an **eigenvector** $x$, and the stretching factor is its **eigenvalue** $\lambda$ (lambda).
 
-### This question
-−1, −2, −3: largest size ÷ smallest: 3. Option **(A)**.
-
-### Why not the others
-- **(D) 6** the product. The great trap.
-- **(B)**, **(C)** neighbours.
-
-```remember
-**Guess −1, −2, −3 and test: sum of products in pairs = 11 ✓.**
+```formula
+$$Ax = \lambda x$$
 ```
 
-*Official key: 2.9 to 3.1.*
+To find the eigenvalues of a 3 × 3 matrix by hand, use its cubic equation. It needs only three numbers:
+
+```formula
+$$\lambda^3 - T\lambda^2 + M\lambda - D = 0$$
+```
+$T$ = trace, $M$ = sum of the three 2 × 2 determinants on the diagonal, $D$ = determinant.
+
+### This question, step by step
+1. $T = 0 - 11 + 5 = -6$.
+2. $M$: rows 1, 2: $0 + 6 = 6$. Rows 1, 3: $0 - 6 = -6$. Rows 2, 3: $-55 + 66 = 11$. Sum: $11$.
+3. $D$ along row 1: $0 - 1\times(-30 + 36) + (-1)\times(66 - 66) = -6$.
+4. The equation is $\lambda^3 + 6\lambda^2 + 11\lambda + 6 = 0$.
+5. Try −1: $-1 + 6 - 11 + 6 = 0$ ✓. The others are −2 and −3: product −6 ✓, sum −6 ✓.
+6. By size, the largest is 3 and the smallest is 1. The ratio is **3**, option **(A)**.
+
+### Why not the others
+- **(D) 6** is the size of the product, or of the sum. This is the main trap.
+- **(C) 1.5** is $3 \div 2$, **(B) 2** is $2 \div 1$: neighbours instead of the two ends.
+
+```watchout
+Taken word for word, the maximum eigenvalue is −1 and the minimum is −3, which gives $\frac13$. GATE compared the **sizes**: its key is 2.9 to 3.1.
+```
+
+```remember
+The numbers 6, 11, 6 are worth knowing: $(\lambda+1)(\lambda+2)(\lambda+3)$.
+```
 ', 'READY', 'NAT', 2.9, 3.1, 3, 'OFFICIAL_KEY', 'gate-2014-s1-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A system matrix is given as follows. $$A = \begin{bmatrix} 0 & 1 & -1 \\ -6 & -11 & 6 \\ -6 & -11 & 5 \end{bmatrix}.$$ The absolute value of the ratio of...'), stem_md = 'A system matrix is given as follows.
@@ -8932,20 +10190,38 @@ The absolute value of the ratio of the maximum eigenvalue to the minimum eigenva
 ', solution_md = '**Answer: (A) 3.**
 
 ### The idea
-Three numbers with sum −6 (trace), product −6 (determinant).
+A matrix usually turns a vector **and** changes its length. A few special directions are not turned at all. A vector in such a direction is only stretched. It is an **eigenvector** $x$, and the stretching factor is its **eigenvalue** $\lambda$ (lambda).
 
-### This question
-−1, −2, −3: largest size ÷ smallest: 3. Option **(A)**.
-
-### Why not the others
-- **(D) 6** the product. The great trap.
-- **(B)**, **(C)** neighbours.
-
-```remember
-**Guess −1, −2, −3 and test: sum of products in pairs = 11 ✓.**
+```formula
+$$Ax = \lambda x$$
 ```
 
-*Official key: 2.9 to 3.1.*
+To find the eigenvalues of a 3 × 3 matrix by hand, use its cubic equation. It needs only three numbers:
+
+```formula
+$$\lambda^3 - T\lambda^2 + M\lambda - D = 0$$
+```
+$T$ = trace, $M$ = sum of the three 2 × 2 determinants on the diagonal, $D$ = determinant.
+
+### This question, step by step
+1. $T = 0 - 11 + 5 = -6$.
+2. $M$: rows 1, 2: $0 + 6 = 6$. Rows 1, 3: $0 - 6 = -6$. Rows 2, 3: $-55 + 66 = 11$. Sum: $11$.
+3. $D$ along row 1: $0 - 1\times(-30 + 36) + (-1)\times(66 - 66) = -6$.
+4. The equation is $\lambda^3 + 6\lambda^2 + 11\lambda + 6 = 0$.
+5. Try −1: $-1 + 6 - 11 + 6 = 0$ ✓. The others are −2 and −3: product −6 ✓, sum −6 ✓.
+6. By size, the largest is 3 and the smallest is 1. The ratio is **3**, option **(A)**.
+
+### Why not the others
+- **(D) 6** is the size of the product, or of the sum. This is the main trap.
+- **(C) 1.5** is $3 \div 2$, **(B) 2** is $2 \div 1$: neighbours instead of the two ends.
+
+```watchout
+Taken word for word, the maximum eigenvalue is −1 and the minimum is −3, which gives $\frac13$. GATE compared the **sizes**: its key is 2.9 to 3.1.
+```
+
+```remember
+The numbers 6, 11, 6 are worth knowing: $(\lambda+1)(\lambda+2)(\lambda+3)$.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 2.9, nat_max = 3.1, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s1-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q46', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8974,19 +10250,32 @@ Three numbers with sum −6 (trace), product −6 (determinant).
 ', '**Answer: (A) 1.0.**
 
 ### The idea
-Do not multiply matrices. B is a formula of A: put the eigenvalues into it.
+Calculating $A^3$ by hand is long and full of slips. The eigenvalues are a short road.
+
+What happens to the eigenvalues when you do something with the matrix? Take an eigenvector $x$ with $Ax = \lambda x$. Use $A$ twice: $A^2x = A(\lambda x) = \lambda^2x$. The direction is still not turned, and the factor is squared. In the same way $3A$ gives $3\lambda$, and $I$ gives 1. So do to $\lambda$ exactly what you do to $A$:
+
+```formula
+$f(A)$ has the eigenvalues $f(\lambda)$ and the **same eigenvectors** as $A$.
+```
+
+And the determinant is the product of all eigenvalues.
 
 ### This question, step by step
-1. A: 1, 2, −2 (row 3 and column 2 are easy)
-2. $f(1) = 1$; $f(2) = 8-4-8+5 = 1$; $f(-2) = -8-4+8+5 = 1$
-3. Product 1. Option **(A)**.
+1. Eigenvalues of $A$: the last row is $[0, 0, -2]$. So −2 is one of them. What is left is $\begin{bmatrix} 1 & 0 \\ -1 & 2 \end{bmatrix}$, triangular, with 1 and 2.
+2. $f(\lambda) = \lambda^3 - \lambda^2 - 4\lambda + 5$. The $5I$ becomes the plain number 5.
+3. $f(1) = 1 - 1 - 4 + 5 = 1$
+4. $f(2) = 8 - 4 - 8 + 5 = 1$
+5. $f(-2) = -8 - 4 + 8 + 5 = 1$
+6. $|B| = 1\times1\times1 = $ **1**, option **(A)**.
+
+Why is it so simple? The characteristic equation of $A$ is $(\lambda-1)(\lambda-2)(\lambda+2) = \lambda^3 - \lambda^2 - 4\lambda + 4$. By Cayley-Hamilton $A^3 - A^2 - 4A + 4I = 0$. So $B$ is just $I$!
 
 ### Why not the others
-- **(B)** Cayley-Hamilton gives 0 for $\lambda^3-\lambda^2-4\lambda+4$. Here stands +5: so B is just I. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 0** comes from thinking that the whole expression is the characteristic one. But there the last number is 4, not 5: the main trap.
+- **(D) −4** is the determinant of $A$. **(C) 5** is the last number.
 
 ```remember
-**|f(A)| = product of f(λ).**
+Polynomial of a matrix: put the **eigenvalues** in, then multiply the results for the determinant.
 ```
 ', 'READY', 'NAT', 1, 1, 2, 'UNVERIFIED', 'gate-2018-44', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -8994,19 +10283,32 @@ Do not multiply matrices. B is a formula of A: put the eigenvalues into it.
 ', solution_md = '**Answer: (A) 1.0.**
 
 ### The idea
-Do not multiply matrices. B is a formula of A: put the eigenvalues into it.
+Calculating $A^3$ by hand is long and full of slips. The eigenvalues are a short road.
+
+What happens to the eigenvalues when you do something with the matrix? Take an eigenvector $x$ with $Ax = \lambda x$. Use $A$ twice: $A^2x = A(\lambda x) = \lambda^2x$. The direction is still not turned, and the factor is squared. In the same way $3A$ gives $3\lambda$, and $I$ gives 1. So do to $\lambda$ exactly what you do to $A$:
+
+```formula
+$f(A)$ has the eigenvalues $f(\lambda)$ and the **same eigenvectors** as $A$.
+```
+
+And the determinant is the product of all eigenvalues.
 
 ### This question, step by step
-1. A: 1, 2, −2 (row 3 and column 2 are easy)
-2. $f(1) = 1$; $f(2) = 8-4-8+5 = 1$; $f(-2) = -8-4+8+5 = 1$
-3. Product 1. Option **(A)**.
+1. Eigenvalues of $A$: the last row is $[0, 0, -2]$. So −2 is one of them. What is left is $\begin{bmatrix} 1 & 0 \\ -1 & 2 \end{bmatrix}$, triangular, with 1 and 2.
+2. $f(\lambda) = \lambda^3 - \lambda^2 - 4\lambda + 5$. The $5I$ becomes the plain number 5.
+3. $f(1) = 1 - 1 - 4 + 5 = 1$
+4. $f(2) = 8 - 4 - 8 + 5 = 1$
+5. $f(-2) = -8 - 4 + 8 + 5 = 1$
+6. $|B| = 1\times1\times1 = $ **1**, option **(A)**.
+
+Why is it so simple? The characteristic equation of $A$ is $(\lambda-1)(\lambda-2)(\lambda+2) = \lambda^3 - \lambda^2 - 4\lambda + 4$. By Cayley-Hamilton $A^3 - A^2 - 4A + 4I = 0$. So $B$ is just $I$!
 
 ### Why not the others
-- **(B)** Cayley-Hamilton gives 0 for $\lambda^3-\lambda^2-4\lambda+4$. Here stands +5: so B is just I. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 0** comes from thinking that the whole expression is the characteristic one. But there the last number is 4, not 5: the main trap.
+- **(D) −4** is the determinant of $A$. **(C) 5** is the last number.
 
 ```remember
-**|f(A)| = product of f(λ).**
+Polynomial of a matrix: put the **eigenvalues** in, then multiply the results for the determinant.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1, nat_max = 1, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2018-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -9185,17 +10487,31 @@ If $I$ denotes the identity matrix, then the inverse of matrix $P$ will be
 ', '**Answer: (D) $-(P^2 + P + 2I)$.**
 
 ### The idea
-The matrix obeys its own equation. Multiply it by $P^{-1}$.
+To find eigenvalues we solve the **characteristic equation**, $|A - \lambda I| = 0$. For a 2 × 2 matrix it is always:
 
-### This question
-$P^2+P+2I+P^{-1} = 0$. Option **(D)**.
+```formula
+$$\lambda^2 - (\text{trace})\,\lambda + |A| = 0$$
+```
+
+The **Cayley-Hamilton theorem** says something surprising: the matrix itself satisfies this equation. Write $A$ in place of $\lambda$, and $I$ beside the plain number. This turns high powers of $A$ into simple sums, and it also gives the inverse without any cofactor.
+
+How does it give an inverse? An inverse is a matrix $Q$ with $PQ = I$. So we bring $I$ alone to one side and take one $P$ out as a factor. What stands beside $P$ is the inverse.
+
+### This question, step by step
+1. Put $P$ for $\lambda$, and $I$ beside the last number: $P^3 + P^2 + 2P + I = 0$.
+2. Bring $I$ to the other side: $P^3 + P^2 + 2P = -I$.
+3. Take out one $P$: $P\,(P^2 + P + 2I) = -I$.
+4. Multiply by −1: $P\,[-(P^2 + P + 2I)] = I$.
+5. So $P^{-1} = -(P^2 + P + 2I)$, option **(D)**.
 
 ### Why not the others
-- **(A)** the sign. The great trap.
-- **(B)**, **(C)** lose the 2.
+- **(A)** forgets the minus from step 2. This is the main trap.
+- **(C)** and **(B)** have $I$ instead of $2I$. When you divide $2P$ by $P$, the 2 stays: $2P = P\times2I$.
+
+Why can we be sure that an inverse exists? The last number of the equation is $1 = -|P|$ for a 3 × 3 matrix. So $|P| = -1$, not zero ✓.
 
 ```remember
-**Each power goes down by one; the last number brings P⁻¹.**
+Cayley-Hamilton for the inverse: $I$ alone on one side, take out $P$, **watch the minus**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-5', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -9207,17 +10523,31 @@ If $I$ denotes the identity matrix, then the inverse of matrix $P$ will be
 ', solution_md = '**Answer: (D) $-(P^2 + P + 2I)$.**
 
 ### The idea
-The matrix obeys its own equation. Multiply it by $P^{-1}$.
+To find eigenvalues we solve the **characteristic equation**, $|A - \lambda I| = 0$. For a 2 × 2 matrix it is always:
 
-### This question
-$P^2+P+2I+P^{-1} = 0$. Option **(D)**.
+```formula
+$$\lambda^2 - (\text{trace})\,\lambda + |A| = 0$$
+```
+
+The **Cayley-Hamilton theorem** says something surprising: the matrix itself satisfies this equation. Write $A$ in place of $\lambda$, and $I$ beside the plain number. This turns high powers of $A$ into simple sums, and it also gives the inverse without any cofactor.
+
+How does it give an inverse? An inverse is a matrix $Q$ with $PQ = I$. So we bring $I$ alone to one side and take one $P$ out as a factor. What stands beside $P$ is the inverse.
+
+### This question, step by step
+1. Put $P$ for $\lambda$, and $I$ beside the last number: $P^3 + P^2 + 2P + I = 0$.
+2. Bring $I$ to the other side: $P^3 + P^2 + 2P = -I$.
+3. Take out one $P$: $P\,(P^2 + P + 2I) = -I$.
+4. Multiply by −1: $P\,[-(P^2 + P + 2I)] = I$.
+5. So $P^{-1} = -(P^2 + P + 2I)$, option **(D)**.
 
 ### Why not the others
-- **(A)** the sign. The great trap.
-- **(B)**, **(C)** lose the 2.
+- **(A)** forgets the minus from step 2. This is the main trap.
+- **(C)** and **(B)** have $I$ instead of $2I$. When you divide $2P$ by $P$, the 2 stays: $2P = P\times2I$.
+
+Why can we be sure that an inverse exists? The last number of the equation is $1 = -|P|$ for a 3 × 3 matrix. So $|P| = -1$, not zero ✓.
 
 ```remember
-**Each power goes down by one; the last number brings P⁻¹.**
+Cayley-Hamilton for the inverse: $I$ alone on one side, take out $P$, **watch the minus**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -9247,16 +10577,35 @@ $P^2+P+2I+P^{-1} = 0$. Option **(D)**.
 ', '**Answer: (B) $19A + 30I$.**
 
 ### The idea
-$A^2 = -5A-6I$. Use it twice.
+To find eigenvalues we solve the **characteristic equation**, $|A - \lambda I| = 0$. For a 2 × 2 matrix it is always:
 
-### This question
-$A^3 = -5A^2-6A = 25A+30I-6A = 19A+30I$. Option **(B)**.
+```formula
+$$\lambda^2 - (\text{trace})\,\lambda + |A| = 0$$
+```
+
+The **Cayley-Hamilton theorem** says something surprising: the matrix itself satisfies this equation. Write $A$ in place of $\lambda$, and $I$ beside the plain number. This turns high powers of $A$ into simple sums, and it also gives the inverse without any cofactor.
+
+### This question, step by step
+1. Trace: $-5 + 0 = -5$. Determinant: $(-5)(0) - (-3)(2) = 6$.
+2. The equation: $\lambda^2 + 5\lambda + 6 = 0$. So $A^2 = -5A - 6I$.
+3. Multiply by $A$: $A^3 = -5A^2 - 6A$.
+4. Replace $A^2$ again: $-5(-5A - 6I) - 6A = 25A + 30I - 6A$.
+5. $A^3 = 19A + 30I$, option **(B)**.
+
+### Check
+With an eigenvalue: $(\lambda+2)(\lambda+3) = 0$, so $\lambda = -2$. $\lambda^3 = -8$ and $19(-2) + 30 = -8$ ✓.
 
 ### Why not the others
-**(A)**, **(C)**, **(D)** test with λ = −2: $-8 = -38+30$ ✓ only for (B). The great trap: signs.
+Test the others with $\lambda = -2$. The result must be −8:
+
+- **(A)** $15(-2) + 12 = -18$ ✗
+- **(C)** $17(-2) + 15 = -19$ ✗
+- **(D)** $17(-2) + 21 = -13$ ✗
+
+This test is quicker than the whole calculation. The usual slip is in step 4: $-5$ times $-6I$ is **plus** $30I$.
 
 ```remember
-**λ² − (trace)λ + det = 0.**
+Lower the power step by step: $A^2 = (\text{trace})A - |A|I$. Or test the options with **one eigenvalue**.
 ```
 
 *Official key: B.*
@@ -9266,16 +10615,35 @@ $A^3 = -5A^2-6A = 25A+30I-6A = 19A+30I$. Option **(B)**.
 ', solution_md = '**Answer: (B) $19A + 30I$.**
 
 ### The idea
-$A^2 = -5A-6I$. Use it twice.
+To find eigenvalues we solve the **characteristic equation**, $|A - \lambda I| = 0$. For a 2 × 2 matrix it is always:
 
-### This question
-$A^3 = -5A^2-6A = 25A+30I-6A = 19A+30I$. Option **(B)**.
+```formula
+$$\lambda^2 - (\text{trace})\,\lambda + |A| = 0$$
+```
+
+The **Cayley-Hamilton theorem** says something surprising: the matrix itself satisfies this equation. Write $A$ in place of $\lambda$, and $I$ beside the plain number. This turns high powers of $A$ into simple sums, and it also gives the inverse without any cofactor.
+
+### This question, step by step
+1. Trace: $-5 + 0 = -5$. Determinant: $(-5)(0) - (-3)(2) = 6$.
+2. The equation: $\lambda^2 + 5\lambda + 6 = 0$. So $A^2 = -5A - 6I$.
+3. Multiply by $A$: $A^3 = -5A^2 - 6A$.
+4. Replace $A^2$ again: $-5(-5A - 6I) - 6A = 25A + 30I - 6A$.
+5. $A^3 = 19A + 30I$, option **(B)**.
+
+### Check
+With an eigenvalue: $(\lambda+2)(\lambda+3) = 0$, so $\lambda = -2$. $\lambda^3 = -8$ and $19(-2) + 30 = -8$ ✓.
 
 ### Why not the others
-**(A)**, **(C)**, **(D)** test with λ = −2: $-8 = -38+30$ ✓ only for (B). The great trap: signs.
+Test the others with $\lambda = -2$. The result must be −8:
+
+- **(A)** $15(-2) + 12 = -18$ ✗
+- **(C)** $17(-2) + 15 = -19$ ✗
+- **(D)** $17(-2) + 21 = -13$ ✗
+
+This test is quicker than the whole calculation. The usual slip is in step 4: $-5$ times $-6I$ is **plus** $30I$.
 
 ```remember
-**λ² − (trace)λ + det = 0.**
+Lower the power step by step: $A^2 = (\text{trace})A - |A|I$. Or test the options with **one eigenvalue**.
 ```
 
 *Official key: B.*
@@ -9311,17 +10679,32 @@ $A^9$ equals
 ', '**Answer: (A) $511A + 510I$.**
 
 ### The idea
-Any power of a 2 × 2 matrix is $aA+b$. Put in the eigenvalues −1 and −2.
+To find eigenvalues we solve the **characteristic equation**, $|A - \lambda I| = 0$. For a 2 × 2 matrix it is always:
+
+```formula
+$$\lambda^2 - (\text{trace})\,\lambda + |A| = 0$$
+```
+
+The **Cayley-Hamilton theorem** says something surprising: the matrix itself satisfies this equation. Write $A$ in place of $\lambda$, and $I$ beside the plain number. This turns high powers of $A$ into simple sums, and it also gives the inverse without any cofactor.
+
+By this equation $A^2$ is a sum of $A$ and $I$. Then $A^3$ is too, and so is every higher power. So $A^9$ must have the form $\alpha A + \beta I$. The same must hold for each eigenvalue: $\lambda^9 = \alpha\lambda + \beta$. Two eigenvalues give two equations, just enough.
 
 ### This question, step by step
-1. $-a+b = -1$; $-2a+b = -512$
-2. $a = 511$, $b = 510$. Option **(A)**.
+1. Trace $-3$, determinant $(-3)(0) - 2(-1) = 2$: $\lambda^2 + 3\lambda + 2 = 0$. So $\lambda = -1$ and $-2$.
+2. For $\lambda = -1$: $(-1)^9 = -1 = -\alpha + \beta$.
+3. For $\lambda = -2$: $(-2)^9 = -512 = -2\alpha + \beta$.
+4. Subtract the second from the first: $-1 + 512 = \alpha$, so $\alpha = 511$.
+5. $\beta = \alpha - 1 = 510$.
+6. $A^9 = 511A + 510I$, option **(A)**.
 
 ### Why not the others
-**(B)**, **(C)** test with −1: $-309+104 \neq -1$. The great trap is to multiply nine times. **(D)** no.
+- **(B)** and **(C)** fail in the test with $\lambda = -1$: (B) gives $-309 + 104 = -205$, (C) gives $-154 + 155 = +1$. It must be −1. Option (C) is the main trap, if you forget that an odd power of −1 is **minus** 1.
+- **(D) $e^{9A}$** mixes up a power with an exponential.
+
+So the fastest way in the exam is to test the options with $\lambda = -1$.
 
 ```remember
-**Test an option with one λ: −511 + 510 = −1 ✓.**
+$A^n = \alpha A + \beta I$. Find $\alpha$ and $\beta$ from $\lambda^n = \alpha\lambda + \beta$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2007-79', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -9333,17 +10716,32 @@ $A^9$ equals
 ', solution_md = '**Answer: (A) $511A + 510I$.**
 
 ### The idea
-Any power of a 2 × 2 matrix is $aA+b$. Put in the eigenvalues −1 and −2.
+To find eigenvalues we solve the **characteristic equation**, $|A - \lambda I| = 0$. For a 2 × 2 matrix it is always:
+
+```formula
+$$\lambda^2 - (\text{trace})\,\lambda + |A| = 0$$
+```
+
+The **Cayley-Hamilton theorem** says something surprising: the matrix itself satisfies this equation. Write $A$ in place of $\lambda$, and $I$ beside the plain number. This turns high powers of $A$ into simple sums, and it also gives the inverse without any cofactor.
+
+By this equation $A^2$ is a sum of $A$ and $I$. Then $A^3$ is too, and so is every higher power. So $A^9$ must have the form $\alpha A + \beta I$. The same must hold for each eigenvalue: $\lambda^9 = \alpha\lambda + \beta$. Two eigenvalues give two equations, just enough.
 
 ### This question, step by step
-1. $-a+b = -1$; $-2a+b = -512$
-2. $a = 511$, $b = 510$. Option **(A)**.
+1. Trace $-3$, determinant $(-3)(0) - 2(-1) = 2$: $\lambda^2 + 3\lambda + 2 = 0$. So $\lambda = -1$ and $-2$.
+2. For $\lambda = -1$: $(-1)^9 = -1 = -\alpha + \beta$.
+3. For $\lambda = -2$: $(-2)^9 = -512 = -2\alpha + \beta$.
+4. Subtract the second from the first: $-1 + 512 = \alpha$, so $\alpha = 511$.
+5. $\beta = \alpha - 1 = 510$.
+6. $A^9 = 511A + 510I$, option **(A)**.
 
 ### Why not the others
-**(B)**, **(C)** test with −1: $-309+104 \neq -1$. The great trap is to multiply nine times. **(D)** no.
+- **(B)** and **(C)** fail in the test with $\lambda = -1$: (B) gives $-309 + 104 = -205$, (C) gives $-154 + 155 = +1$. It must be −1. Option (C) is the main trap, if you forget that an odd power of −1 is **minus** 1.
+- **(D) $e^{9A}$** mixes up a power with an exponential.
+
+So the fastest way in the exam is to test the options with $\lambda = -1$.
 
 ```remember
-**Test an option with one λ: −511 + 510 = −1 ✓.**
+$A^n = \alpha A + \beta I$. Find $\alpha$ and $\beta$ from $\lambda^n = \alpha\lambda + \beta$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2007-79', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -9377,19 +10775,32 @@ Then $(c + d)$ is equal to
 ', '**Answer: (A) 5.**
 
 ### The idea
-Characteristic equation, times $A^{-1}$.
+To find eigenvalues we solve the **characteristic equation**, $|A - \lambda I| = 0$. For a 2 × 2 matrix it is always:
+
+```formula
+$$\lambda^2 - (\text{trace})\,\lambda + |A| = 0$$
+```
+
+The **Cayley-Hamilton theorem** says something surprising: the matrix itself satisfies this equation. Write $A$ in place of $\lambda$, and $I$ beside the plain number. This turns high powers of $A$ into simple sums, and it also gives the inverse without any cofactor.
+
+The equation in the question has $A^{-1}$ in it. We get it when we multiply the Cayley-Hamilton equation by $A^{-1}$: every power goes down by one, and $I$ becomes $A^{-1}$.
 
 ### This question, step by step
-1. Eigenvalues: 1, and from the block (trace 5, det 6): 2, 3
-2. $\lambda^3-6\lambda^2+11\lambda-6 = 0$
-3. $6A^{-1} = A^2-6A+11I$: $-6+11 = 5$. Option **(A)**.
+1. The 1 at the top left stands alone: one eigenvalue is 1.
+2. The block $\begin{bmatrix} 4 & -2 \\ 1 & 1 \end{bmatrix}$ has trace 5 and determinant $4 + 2 = 6$. So $\lambda^2 - 5\lambda + 6 = 0$, and $\lambda = 2, 3$.
+3. All together: sum $1 + 2 + 3 = 6$, products in pairs $2 + 3 + 6 = 11$, product $6$.
+4. So $A^3 - 6A^2 + 11A - 6I = 0$.
+5. Multiply by $A^{-1}$: $A^2 - 6A + 11I - 6A^{-1} = 0$, so $6A^{-1} = A^2 - 6A + 11I$.
+6. Compare: $c = -6$ and $d = 11$. The sum is **5**, option **(A)**.
 
 ### Why not the others
-- **(B) 17** the sign. The great trap.
-- **(C)**, **(D)** only one of them.
+- **(B) 17** is $6 + 11$: the minus of $c$ is lost. This is the main trap.
+- **(C) −6** is $c$ alone, **(D) 11** is $d$ alone.
+
+A quick check with $\lambda = 1$: $6/1 = 1 + c + d$, so $c + d = 5$ ✓. This one line would have been enough!
 
 ```remember
-**−sum, +pairs, −product.**
+An equation of the matrix also holds for **each eigenvalue**. Put in the easiest one.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2022-42', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -9401,19 +10812,32 @@ Then $(c + d)$ is equal to
 ', solution_md = '**Answer: (A) 5.**
 
 ### The idea
-Characteristic equation, times $A^{-1}$.
+To find eigenvalues we solve the **characteristic equation**, $|A - \lambda I| = 0$. For a 2 × 2 matrix it is always:
+
+```formula
+$$\lambda^2 - (\text{trace})\,\lambda + |A| = 0$$
+```
+
+The **Cayley-Hamilton theorem** says something surprising: the matrix itself satisfies this equation. Write $A$ in place of $\lambda$, and $I$ beside the plain number. This turns high powers of $A$ into simple sums, and it also gives the inverse without any cofactor.
+
+The equation in the question has $A^{-1}$ in it. We get it when we multiply the Cayley-Hamilton equation by $A^{-1}$: every power goes down by one, and $I$ becomes $A^{-1}$.
 
 ### This question, step by step
-1. Eigenvalues: 1, and from the block (trace 5, det 6): 2, 3
-2. $\lambda^3-6\lambda^2+11\lambda-6 = 0$
-3. $6A^{-1} = A^2-6A+11I$: $-6+11 = 5$. Option **(A)**.
+1. The 1 at the top left stands alone: one eigenvalue is 1.
+2. The block $\begin{bmatrix} 4 & -2 \\ 1 & 1 \end{bmatrix}$ has trace 5 and determinant $4 + 2 = 6$. So $\lambda^2 - 5\lambda + 6 = 0$, and $\lambda = 2, 3$.
+3. All together: sum $1 + 2 + 3 = 6$, products in pairs $2 + 3 + 6 = 11$, product $6$.
+4. So $A^3 - 6A^2 + 11A - 6I = 0$.
+5. Multiply by $A^{-1}$: $A^2 - 6A + 11I - 6A^{-1} = 0$, so $6A^{-1} = A^2 - 6A + 11I$.
+6. Compare: $c = -6$ and $d = 11$. The sum is **5**, option **(A)**.
 
 ### Why not the others
-- **(B) 17** the sign. The great trap.
-- **(C)**, **(D)** only one of them.
+- **(B) 17** is $6 + 11$: the minus of $c$ is lost. This is the main trap.
+- **(C) −6** is $c$ alone, **(D) 11** is $d$ alone.
+
+A quick check with $\lambda = 1$: $6/1 = 1 + c + d$, so $c + d = 5$ ✓. This one line would have been enough!
 
 ```remember
-**−sum, +pairs, −product.**
+An equation of the matrix also holds for **each eigenvalue**. Put in the easiest one.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2022-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -9445,17 +10869,29 @@ $$\det \begin{bmatrix} \langle x, x \rangle & \langle x, y \rangle \\ \langle y,
 ', '**Answer: (B) is positive when $x$ and $y$ are linearly independent.**
 
 ### The idea
-It is $|x|^2|y|^2\sin^2\theta$: the squared area between the two arrows.
+The dot product $\langle x, y\rangle$ measures how much two arrows point the same way:
 
-### This question
-Not in one line: area, so positive. Option **(B)**.
+```formula
+$$\langle x, y\rangle = |x||y|\cos\theta \qquad \langle x, x\rangle = |x|^2$$
+```
+$\theta$ is the angle between them.
+
+### This question, step by step
+1. The determinant is $\langle x,x\rangle\langle y,y\rangle - \langle x,y\rangle^2$.
+2. Put in the lengths and the angle: $|x|^2|y|^2 - |x|^2|y|^2\cos^2\theta$.
+3. $1 - \cos^2\theta = \sin^2\theta$, so it is $|x|^2|y|^2\sin^2\theta$.
+4. This is the **square of the area** of the parallelogram built on $x$ and $y$. An area squared is never negative.
+5. Independent vectors are not parallel, so the area is not zero: the determinant is **positive**, option **(B)**.
 
 ### Why not the others
-- **(D)** also zero when parallel. The great trap.
-- **(C)** the same. **(A)** the opposite.
+- **(C) non-zero for all non-zero $x$ and $y$** is the main trap. Take $x = y = [1, 0, 0]$: the determinant is $1 - 1 = 0$.
+- **(D) zero only when one is zero** falls by the same example.
+- **(A)** says the opposite of the truth.
+
+This determinant has a name, the **Gram determinant**. It is a test for independence.
 
 ```remember
-**Gram determinant = area².**
+The determinant is (area)². Zero area = parallel = **dependent**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-55', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -9465,17 +10901,29 @@ $$\det \begin{bmatrix} \langle x, x \rangle & \langle x, y \rangle \\ \langle y,
 ', solution_md = '**Answer: (B) is positive when $x$ and $y$ are linearly independent.**
 
 ### The idea
-It is $|x|^2|y|^2\sin^2\theta$: the squared area between the two arrows.
+The dot product $\langle x, y\rangle$ measures how much two arrows point the same way:
 
-### This question
-Not in one line: area, so positive. Option **(B)**.
+```formula
+$$\langle x, y\rangle = |x||y|\cos\theta \qquad \langle x, x\rangle = |x|^2$$
+```
+$\theta$ is the angle between them.
+
+### This question, step by step
+1. The determinant is $\langle x,x\rangle\langle y,y\rangle - \langle x,y\rangle^2$.
+2. Put in the lengths and the angle: $|x|^2|y|^2 - |x|^2|y|^2\cos^2\theta$.
+3. $1 - \cos^2\theta = \sin^2\theta$, so it is $|x|^2|y|^2\sin^2\theta$.
+4. This is the **square of the area** of the parallelogram built on $x$ and $y$. An area squared is never negative.
+5. Independent vectors are not parallel, so the area is not zero: the determinant is **positive**, option **(B)**.
 
 ### Why not the others
-- **(D)** also zero when parallel. The great trap.
-- **(C)** the same. **(A)** the opposite.
+- **(C) non-zero for all non-zero $x$ and $y$** is the main trap. Take $x = y = [1, 0, 0]$: the determinant is $1 - 1 = 0$.
+- **(D) zero only when one is zero** falls by the same example.
+- **(A)** says the opposite of the truth.
+
+This determinant has a name, the **Gram determinant**. It is a test for independence.
 
 ```remember
-**Gram determinant = area².**
+The determinant is (area)². Zero area = parallel = **dependent**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -9502,36 +10950,68 @@ Not in one line: area, so positive. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Let $A$ be an $m \times n$ matrix of full rank with $m n$, and $I$ be an identity matrix. Let matrix $A^+ = (A^TA)^{-1}A^T$. Then, which one of the...', 'Let $A$ be an $m \times n$ matrix of full rank with $m > n$, and $I$ be an identity matrix. Let matrix $A^+ = (A^TA)^{-1}A^T$. Then, which one of the following statements is FALSE?
-', '**Answer: (D) $AA^+A = A^+$ is the false one.**
+', '**Answer: (D) $AA^+A = A^+$.**
 
 ### The idea
-$A^+A = (A^TA)^{-1}A^TA = I$. The rest follows. And sizes must fit.
+$A$ has more rows than columns: more equations than unknowns. It is not square, so it has no ordinary inverse. But if its rank is full, a substitute exists, the **pseudo-inverse** $A^+$. It is used for the best fit through many measured points.
 
-### This question
-$AA^+A = A$ (m × n). $A^+$ is n × m: cannot be equal. Option **(D)**.
+Do not calculate with numbers. Multiply the definition by $A$ and see what falls out:
+
+```formula
+$$A^+A = (A^TA)^{-1}(A^TA) = I$$
+```
+
+Everything else follows from this one line.
+
+### This question, step by step
+We look for the **FALSE** statement.
+
+1. (C) $A^+A = I$: just shown, true.
+2. (A) $AA^+A = A(A^+A) = A\,I = A$: true.
+3. (B) $(AA^+)^2 = A(A^+A)A^+ = A\,I\,A^+ = AA^+$: true.
+4. (D) says $AA^+A = A^+$. But we found $A$. So **(D)** is false.
+
+### Check
+The sizes tell it at once: $AA^+A$ is $m\times n$, but $A^+$ is $n\times m$. They cannot be equal.
 
 ### Why not the others
-**(A)**, **(B)**, **(C)** are true. The great trap is not to see "FALSE".
+**(A)**, **(B)** and **(C)** are true. The main trap is to overlook the word FALSE and to choose the first true line, (A). Another one: here $AA^+$ is **not** $I$. Only the other order gives $I$.
 
 ```remember
-**Check the sizes first.** (A⁺ gives the least-squares solution.)
+Questions with abstract matrices: check the **sizes** first. $m > n$: $A^+A = I$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $A$ be an $m \times n$ matrix of full rank with $m n$, and $I$ be an identity matrix. Let matrix $A^+ = (A^TA)^{-1}A^T$. Then, which one of the...'), stem_md = 'Let $A$ be an $m \times n$ matrix of full rank with $m > n$, and $I$ be an identity matrix. Let matrix $A^+ = (A^TA)^{-1}A^T$. Then, which one of the following statements is FALSE?
-', solution_md = '**Answer: (D) $AA^+A = A^+$ is the false one.**
+', solution_md = '**Answer: (D) $AA^+A = A^+$.**
 
 ### The idea
-$A^+A = (A^TA)^{-1}A^TA = I$. The rest follows. And sizes must fit.
+$A$ has more rows than columns: more equations than unknowns. It is not square, so it has no ordinary inverse. But if its rank is full, a substitute exists, the **pseudo-inverse** $A^+$. It is used for the best fit through many measured points.
 
-### This question
-$AA^+A = A$ (m × n). $A^+$ is n × m: cannot be equal. Option **(D)**.
+Do not calculate with numbers. Multiply the definition by $A$ and see what falls out:
+
+```formula
+$$A^+A = (A^TA)^{-1}(A^TA) = I$$
+```
+
+Everything else follows from this one line.
+
+### This question, step by step
+We look for the **FALSE** statement.
+
+1. (C) $A^+A = I$: just shown, true.
+2. (A) $AA^+A = A(A^+A) = A\,I = A$: true.
+3. (B) $(AA^+)^2 = A(A^+A)A^+ = A\,I\,A^+ = AA^+$: true.
+4. (D) says $AA^+A = A^+$. But we found $A$. So **(D)** is false.
+
+### Check
+The sizes tell it at once: $AA^+A$ is $m\times n$, but $A^+$ is $n\times m$. They cannot be equal.
 
 ### Why not the others
-**(A)**, **(B)**, **(C)** are true. The great trap is not to see "FALSE".
+**(A)**, **(B)** and **(C)** are true. The main trap is to overlook the word FALSE and to choose the first true line, (A). Another one: here $AA^+$ is **not** $I$. Only the other order gives $I$.
 
 ```remember
-**Check the sizes first.** (A⁺ gives the least-squares solution.)
+Questions with abstract matrices: check the **sizes** first. $m > n$: $A^+A = I$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -9561,16 +11041,29 @@ $AA^+A = A$ (m × n). $A^+$ is n × m: cannot be equal. Option **(D)**.
 ', '**Answer: (B) $\|P\vec{x}\| = \|\vec{x}\|$ for all vectors $\vec{x}$.**
 
 ### The idea
-Orthogonal = turning or mirroring. Lengths stay.
+A real matrix is **orthogonal** when its transpose is its inverse:
 
-### This question
-Option **(B)**.
+```formula
+$$P^TP = I$$
+```
+
+Its columns have length 1 and stand at right angles to each other, like the edges of a box. Such a matrix only **turns** or **mirrors** things. It does not stretch anything. A photo that you rotate on your phone keeps its size.
+
+### This question, step by step
+1. The length squared of a vector is the vector times itself: $\|v\|^2 = v^Tv$.
+2. For $v = Px$: $\|Px\|^2 = (Px)^T(Px) = x^TP^TPx$.
+3. $P^TP = I$, so this is $x^Tx = \|x\|^2$.
+4. The length is the same for **all** vectors: option **(B)**.
+
+### Check
+Take the turn by 90°, $P = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$ and $x = [3, 4]$. $Px = [-4, 3]$. Both have length 5 ✓.
 
 ### Why not the others
-**(A)**, **(C)** would stretch or shrink. The great trap: "a matrix always changes length". **(D)** no.
+- **(A)** says some vector gets shorter, **(C)** says some vector gets longer. A single such vector would break step 3.
+- **(D) no relationship** is the main trap for somebody who has met "orthogonal" only for two vectors. For a **matrix** it means more: columns at right angles **and** of length 1.
 
 ```remember
-**PᵀP = I → length kept.**
+Orthogonal matrix: turns or mirrors, **keeps every length and every angle**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-38', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -9578,16 +11071,29 @@ Option **(B)**.
 ', solution_md = '**Answer: (B) $\|P\vec{x}\| = \|\vec{x}\|$ for all vectors $\vec{x}$.**
 
 ### The idea
-Orthogonal = turning or mirroring. Lengths stay.
+A real matrix is **orthogonal** when its transpose is its inverse:
 
-### This question
-Option **(B)**.
+```formula
+$$P^TP = I$$
+```
+
+Its columns have length 1 and stand at right angles to each other, like the edges of a box. Such a matrix only **turns** or **mirrors** things. It does not stretch anything. A photo that you rotate on your phone keeps its size.
+
+### This question, step by step
+1. The length squared of a vector is the vector times itself: $\|v\|^2 = v^Tv$.
+2. For $v = Px$: $\|Px\|^2 = (Px)^T(Px) = x^TP^TPx$.
+3. $P^TP = I$, so this is $x^Tx = \|x\|^2$.
+4. The length is the same for **all** vectors: option **(B)**.
+
+### Check
+Take the turn by 90°, $P = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$ and $x = [3, 4]$. $Px = [-4, 3]$. Both have length 5 ✓.
 
 ### Why not the others
-**(A)**, **(C)** would stretch or shrink. The great trap: "a matrix always changes length". **(D)** no.
+- **(A)** says some vector gets shorter, **(C)** says some vector gets longer. A single such vector would break step 3.
+- **(D) no relationship** is the main trap for somebody who has met "orthogonal" only for two vectors. For a **matrix** it means more: columns at right angles **and** of length 1.
 
 ```remember
-**PᵀP = I → length kept.**
+Orthogonal matrix: turns or mirrors, **keeps every length and every angle**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -9617,16 +11123,24 @@ Option **(B)**.
 ', '**Answer: (D) $\begin{bmatrix} 2 & 0 \\ 4 & -3 \end{bmatrix}$ and $\begin{bmatrix} 1 & 0.5 \\ 0 & 1 \end{bmatrix}$.**
 
 ### The idea
-Just multiply back.
+**LU decomposition** writes a matrix as a product of two triangular ones. $L$ (lower) has zeros above the diagonal, $U$ (upper) has zeros below it. Equations with triangular matrices are easy to solve, one unknown after the other. This is how a computer solves a large load flow.
 
-### This question
-$2$, $1$; $4$, $2-3 = -1$ ✓. Option **(D)**.
+With the options in front of you, do not decompose. **Multiply** each pair and see which gives $A = \begin{bmatrix} 2 & 1 \\ 4 & -1 \end{bmatrix}$.
+
+### This question, step by step
+1. (A): row 1 gives $[1, 1]$. It should be $[2, 1]$ ✗
+2. (B): row 1 gives $2\times[1, 1] = [2, 2]$ ✗
+3. (C): row 1 gives $[2, 1]$ ✓. Row 2: $4\times[2, 1] + [0, -1] = [8, 3]$ ✗
+4. (D): row 1: $2\times[1, 0.5] = [2, 1]$ ✓. Row 2: $4\times[1, 0.5] - 3\times[0, 1] = [4, 2 - 3] = [4, -1]$ ✓
+
+So **(D)**.
 
 ### Why not the others
-- **(B)** gives 2, 2. **(C)** 2, 1, 8. **(A)** 1. The great trap is to decompose by hand: there are several ways.
+- **(C)** is the main trap: the first row is right. The correct multiplier with 1s in $L$ would be $4/2 = 2$, not 4.
+- **(A)** and **(B)** simply use the numbers of $A$.
 
 ```remember
-**Given options: multiply, do not divide.**
+1s on the diagonal of $U$: Crout. 1s on the diagonal of $L$: Doolittle. In the exam: **just multiply**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-37', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -9634,16 +11148,24 @@ $2$, $1$; $4$, $2-3 = -1$ ✓. Option **(D)**.
 ', solution_md = '**Answer: (D) $\begin{bmatrix} 2 & 0 \\ 4 & -3 \end{bmatrix}$ and $\begin{bmatrix} 1 & 0.5 \\ 0 & 1 \end{bmatrix}$.**
 
 ### The idea
-Just multiply back.
+**LU decomposition** writes a matrix as a product of two triangular ones. $L$ (lower) has zeros above the diagonal, $U$ (upper) has zeros below it. Equations with triangular matrices are easy to solve, one unknown after the other. This is how a computer solves a large load flow.
 
-### This question
-$2$, $1$; $4$, $2-3 = -1$ ✓. Option **(D)**.
+With the options in front of you, do not decompose. **Multiply** each pair and see which gives $A = \begin{bmatrix} 2 & 1 \\ 4 & -1 \end{bmatrix}$.
+
+### This question, step by step
+1. (A): row 1 gives $[1, 1]$. It should be $[2, 1]$ ✗
+2. (B): row 1 gives $2\times[1, 1] = [2, 2]$ ✗
+3. (C): row 1 gives $[2, 1]$ ✓. Row 2: $4\times[2, 1] + [0, -1] = [8, 3]$ ✗
+4. (D): row 1: $2\times[1, 0.5] = [2, 1]$ ✓. Row 2: $4\times[1, 0.5] - 3\times[0, 1] = [4, 2 - 3] = [4, -1]$ ✓
+
+So **(D)**.
 
 ### Why not the others
-- **(B)** gives 2, 2. **(C)** 2, 1, 8. **(A)** 1. The great trap is to decompose by hand: there are several ways.
+- **(C)** is the main trap: the first row is right. The correct multiplier with 1s in $L$ would be $4/2 = 2$, not 4.
+- **(A)** and **(B)** simply use the numbers of $A$.
 
 ```remember
-**Given options: multiply, do not divide.**
+1s on the diagonal of $U$: Crout. 1s on the diagonal of $L$: Doolittle. In the exam: **just multiply**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -9673,17 +11195,26 @@ $2$, $1$; $4$, $2-3 = -1$ ✓. Option **(D)**.
 ', '**Answer: (B) orthogonal.**
 
 ### The idea
-1, a and a² are three arrows in a star, 120° apart: their sum is 0.
+$a$ is an old friend from three-phase work. It has length 1 and the angle 120°, so it turns a phasor by 120°. The three phasors $1, a, a^2$ form a balanced star, and a balanced star adds to nothing:
 
-### This question
-Dot product $1+a+a^2 = 0$. Option **(B)**.
+```formula
+$$1 + a + a^2 = 0$$
+```
+
+**Orthogonal** means the product of the two vectors is 0. **Orthonormal** means more: orthogonal **and** each of length 1.
+
+### This question, step by step
+1. The product of $[1, 1, 1]$ and $[1, a, a^2]$: for complex vectors one of them is taken with the opposite sign of $j$. That changes $a$ into $a^2$ and $a^2$ into $a$.
+2. The sum is again $1 + a^2 + a = 0$. So they are orthogonal.
+3. The length of $[1, 1, 1]$ is $\sqrt{1 + 1 + 1} = \sqrt3$, not 1. So they are not orthonormal.
+4. The answer is **orthogonal**, option **(B)**.
 
 ### Why not the others
-- **(A)** length √3, not 1. The great trap.
-- **(C)**, **(D)** no.
+- **(A) orthonormal** is the main trap: right angle yes, length 1 no. Divide each by $\sqrt3$ and it would be true.
+- **(C) parallel** and **(D) collinear** mean the same thing, so neither can be the single answer. They would need one vector to be a number times the other.
 
 ```remember
-**The three phases of a balanced system: sum 0.**
+$1 + a + a^2 = 0$. This is why the zero, positive and negative **sequence** sets do not disturb each other.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2011-38', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -9691,17 +11222,26 @@ Dot product $1+a+a^2 = 0$. Option **(B)**.
 ', solution_md = '**Answer: (B) orthogonal.**
 
 ### The idea
-1, a and a² are three arrows in a star, 120° apart: their sum is 0.
+$a$ is an old friend from three-phase work. It has length 1 and the angle 120°, so it turns a phasor by 120°. The three phasors $1, a, a^2$ form a balanced star, and a balanced star adds to nothing:
 
-### This question
-Dot product $1+a+a^2 = 0$. Option **(B)**.
+```formula
+$$1 + a + a^2 = 0$$
+```
+
+**Orthogonal** means the product of the two vectors is 0. **Orthonormal** means more: orthogonal **and** each of length 1.
+
+### This question, step by step
+1. The product of $[1, 1, 1]$ and $[1, a, a^2]$: for complex vectors one of them is taken with the opposite sign of $j$. That changes $a$ into $a^2$ and $a^2$ into $a$.
+2. The sum is again $1 + a^2 + a = 0$. So they are orthogonal.
+3. The length of $[1, 1, 1]$ is $\sqrt{1 + 1 + 1} = \sqrt3$, not 1. So they are not orthonormal.
+4. The answer is **orthogonal**, option **(B)**.
 
 ### Why not the others
-- **(A)** length √3, not 1. The great trap.
-- **(C)**, **(D)** no.
+- **(A) orthonormal** is the main trap: right angle yes, length 1 no. Divide each by $\sqrt3$ and it would be true.
+- **(C) parallel** and **(D) collinear** mean the same thing, so neither can be the single answer. They would need one vector to be a number times the other.
 
 ```remember
-**The three phases of a balanced system: sum 0.**
+$1 + a + a^2 = 0$. This is why the zero, positive and negative **sequence** sets do not disturb each other.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2011-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -9731,17 +11271,29 @@ Dot product $1+a+a^2 = 0$. Option **(B)**.
 ', '**Answer: (D) an ellipse with minor axis along $\begin{bmatrix} 1 \\ 1 \end{bmatrix}$.**
 
 ### The idea
-P stretches by 4 along $[1,1]$ and by 2 along $[1,-1]$. The **result** is a circle. So before, it was shorter where P stretches more.
+The matrix $P$ moves the point $(x, y)$ to $(a, b)$. The question: which points land on the circle of radius 1? So we go **backwards** from the circle.
 
-### This question
-Along $[1,1]$: ¼; along $[1,-1]$: ½. Option **(D)**.
+A matrix usually turns a vector **and** changes its length. A few special directions are not turned at all. A vector in such a direction is only stretched. It is an **eigenvector** $x$, and the stretching factor is its **eigenvalue** $\lambda$ (lambda).
+
+```formula
+$$Ax = \lambda x$$
+```
+
+Along these directions the backward step is easy. Where $P$ stretches 4 times, the starting point must be at a distance of only $\frac14$.
+
+### This question, step by step
+1. $P\,[1, 1]^T = [4, 4]^T$: the factor is **4** along $[1, 1]$.
+2. $P\,[1, -1]^T = [2, -2]^T$: the factor is **2** along $[1, -1]$.
+3. Along $[1, 1]$: $4r = 1$, so $r = \frac14$.
+4. Along $[1, -1]$: $2r = 1$, so $r = \frac12$.
+5. Two different distances: an ellipse. The short (minor) axis is along $[1, 1]$: option **(D)**.
 
 ### Why not the others
-- **(C)** the picture of a circle instead of its origin. The great trap.
-- **(A)**, **(B)** unequal stretch: no circle.
+- **(C) major axis along $[1, 1]$** is the main trap: "4 is larger, so it is longer there". That would be the picture of a circle **after** $P$. But $S$ is the set **before** $P$, so all is turned round.
+- **(A)** and **(B)** would need the same factor in every direction. $\sqrt{10}$ is the length of a row, $\sqrt{9 + 1}$.
 
 ```remember
-**Backwards: 1/λ.**
+Going backwards: the **larger** eigenvalue gives the **shorter** axis, $1/\lambda$.
 ```
 
 *Official key: D.*
@@ -9751,17 +11303,29 @@ Along $[1,1]$: ¼; along $[1,-1]$: ½. Option **(D)**.
 ', solution_md = '**Answer: (D) an ellipse with minor axis along $\begin{bmatrix} 1 \\ 1 \end{bmatrix}$.**
 
 ### The idea
-P stretches by 4 along $[1,1]$ and by 2 along $[1,-1]$. The **result** is a circle. So before, it was shorter where P stretches more.
+The matrix $P$ moves the point $(x, y)$ to $(a, b)$. The question: which points land on the circle of radius 1? So we go **backwards** from the circle.
 
-### This question
-Along $[1,1]$: ¼; along $[1,-1]$: ½. Option **(D)**.
+A matrix usually turns a vector **and** changes its length. A few special directions are not turned at all. A vector in such a direction is only stretched. It is an **eigenvector** $x$, and the stretching factor is its **eigenvalue** $\lambda$ (lambda).
+
+```formula
+$$Ax = \lambda x$$
+```
+
+Along these directions the backward step is easy. Where $P$ stretches 4 times, the starting point must be at a distance of only $\frac14$.
+
+### This question, step by step
+1. $P\,[1, 1]^T = [4, 4]^T$: the factor is **4** along $[1, 1]$.
+2. $P\,[1, -1]^T = [2, -2]^T$: the factor is **2** along $[1, -1]$.
+3. Along $[1, 1]$: $4r = 1$, so $r = \frac14$.
+4. Along $[1, -1]$: $2r = 1$, so $r = \frac12$.
+5. Two different distances: an ellipse. The short (minor) axis is along $[1, 1]$: option **(D)**.
 
 ### Why not the others
-- **(C)** the picture of a circle instead of its origin. The great trap.
-- **(A)**, **(B)** unequal stretch: no circle.
+- **(C) major axis along $[1, 1]$** is the main trap: "4 is larger, so it is longer there". That would be the picture of a circle **after** $P$. But $S$ is the set **before** $P$, so all is turned round.
+- **(A)** and **(B)** would need the same factor in every direction. $\sqrt{10}$ is the length of a row, $\sqrt{9 + 1}$.
 
 ```remember
-**Backwards: 1/λ.**
+Going backwards: the **larger** eigenvalue gives the **shorter** axis, $1/\lambda$.
 ```
 
 *Official key: D.*
@@ -9793,17 +11357,29 @@ Along $[1,1]$: ¼; along $[1,-1]$: ½. Option **(D)**.
 ', '**Answer: (D) $[1 \;\; 2 \;\; 3]^T$.**
 
 ### The idea
-In the equation of a plane the numbers before x, y, z are its normal.
+$w^Tx = 1$ is the equation $x_1 + 2x_2 + 3x_3 = 1$. All points that satisfy it form a **plane**, a flat sheet in space. The **normal** is the arrow that stands straight up from the sheet, at a right angle to every direction inside it.
 
-### This question
-w itself. Option **(D)**.
+Take two points $x$ and $x''$ of the plane. The step from one to the other lies inside the plane. For it:
+
+```formula
+$$w^T(x - x'') = 1 - 1 = 0$$
+```
+
+So $w$ is at a right angle to every such step. $w$ itself is the normal!
+
+### This question, step by step
+1. Read the numbers in front of $x_1, x_2, x_3$: 1, 2, 3.
+2. The normal is $[1, 2, 3]^T = w$, option **(D)**.
+
+The 1 on the right only says how far the plane is from the origin. It does not tilt it.
 
 ### Why not the others
-- **(B)** lies **in** the plane ($3-3 = 0$). The great trap.
-- **(A)**, **(C)** no.
+- **(B)** $[3, 0, -1]$: $1\times3 + 0 - 3 = 0$. It is at a right angle to $w$, so it lies **inside** the plane. This is the main trap.
+- **(A)** $[-2, -2, 2]$: $-2 - 4 + 6 = 0$. It lies inside the plane, too.
+- **(C)** has the same numbers in the wrong order.
 
 ```remember
-**ax + by + cz = d: normal (a, b, c).**
+Plane $ax + by + cz = d$: the normal is $[a, b, c]$. Just **read it off**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2023-11', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -9811,17 +11387,29 @@ w itself. Option **(D)**.
 ', solution_md = '**Answer: (D) $[1 \;\; 2 \;\; 3]^T$.**
 
 ### The idea
-In the equation of a plane the numbers before x, y, z are its normal.
+$w^Tx = 1$ is the equation $x_1 + 2x_2 + 3x_3 = 1$. All points that satisfy it form a **plane**, a flat sheet in space. The **normal** is the arrow that stands straight up from the sheet, at a right angle to every direction inside it.
 
-### This question
-w itself. Option **(D)**.
+Take two points $x$ and $x''$ of the plane. The step from one to the other lies inside the plane. For it:
+
+```formula
+$$w^T(x - x'') = 1 - 1 = 0$$
+```
+
+So $w$ is at a right angle to every such step. $w$ itself is the normal!
+
+### This question, step by step
+1. Read the numbers in front of $x_1, x_2, x_3$: 1, 2, 3.
+2. The normal is $[1, 2, 3]^T = w$, option **(D)**.
+
+The 1 on the right only says how far the plane is from the origin. It does not tilt it.
 
 ### Why not the others
-- **(B)** lies **in** the plane ($3-3 = 0$). The great trap.
-- **(A)**, **(C)** no.
+- **(B)** $[3, 0, -1]$: $1\times3 + 0 - 3 = 0$. It is at a right angle to $w$, so it lies **inside** the plane. This is the main trap.
+- **(A)** $[-2, -2, 2]$: $-2 - 4 + 6 = 0$. It lies inside the plane, too.
+- **(C)** has the same numbers in the wrong order.
 
 ```remember
-**ax + by + cz = d: normal (a, b, c).**
+Plane $ax + by + cz = d$: the normal is $[a, b, c]$. Just **read it off**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2023-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -9853,17 +11441,24 @@ w itself. Option **(D)**.
 ', '**Answer: (A) $\begin{bmatrix} \frac45 & \frac35 \\ -\frac35 & \frac45 \end{bmatrix}$.**
 
 ### The idea
-Multiply and look for $[5, 0]$.
+A matrix can **turn** an arrow. $u$ goes to the point (4, 3), and its length is $\sqrt{16 + 9} = 5$. $v$ goes to (5, 0), with the length 5 as well. So nothing was stretched. The arrow was only turned down onto the horizontal axis, **clockwise** by the angle of $u$, with $\cos\theta = \frac45$ and $\sin\theta = \frac35$.
 
-### This question
-$\dfrac{16+9}{5} = 5$ ✓; $\dfrac{-12+12}{5} = 0$ ✓. Option **(A)**.
+```formula
+Clockwise turn: $$\begin{bmatrix} \cos\theta & \sin\theta \\ -\sin\theta & \cos\theta \end{bmatrix}$$
+```
+
+### This question, step by step
+1. Put in the numbers: $\begin{bmatrix} \frac45 & \frac35 \\ -\frac35 & \frac45 \end{bmatrix}$. This is option **(A)**.
+2. Check row 1: $\frac45\times4 + \frac35\times3 = \frac{16 + 9}{5} = 5$ ✓
+3. Check row 2: $-\frac35\times4 + \frac45\times3 = \frac{-12 + 12}{5} = 0$ ✓
 
 ### Why not the others
-- **(B)** turns the other way. The great trap.
-- **(C)**, **(D)** no.
+- **(B)** turns **counter-clockwise**: it gives $[1.4, 4.8]$, twice as steep. This is the main trap. The minus sign stands at the top right there.
+- **(C)** has no minus: row 2 gives $\frac{24}{5}$, not 0.
+- **(D)** gives 0 in row 2 ✓ but $\frac{16 - 9}{5} = 1.4$ in row 1 ✗. So check both rows.
 
 ```remember
-**Clockwise turn: minus at the bottom left.**
+Minus at the **bottom left**: clockwise. Minus at the top right: counter-clockwise. If in doubt, multiply.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2023-24', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -9873,17 +11468,24 @@ $\dfrac{16+9}{5} = 5$ ✓; $\dfrac{-12+12}{5} = 0$ ✓. Option **(A)**.
 ', solution_md = '**Answer: (A) $\begin{bmatrix} \frac45 & \frac35 \\ -\frac35 & \frac45 \end{bmatrix}$.**
 
 ### The idea
-Multiply and look for $[5, 0]$.
+A matrix can **turn** an arrow. $u$ goes to the point (4, 3), and its length is $\sqrt{16 + 9} = 5$. $v$ goes to (5, 0), with the length 5 as well. So nothing was stretched. The arrow was only turned down onto the horizontal axis, **clockwise** by the angle of $u$, with $\cos\theta = \frac45$ and $\sin\theta = \frac35$.
 
-### This question
-$\dfrac{16+9}{5} = 5$ ✓; $\dfrac{-12+12}{5} = 0$ ✓. Option **(A)**.
+```formula
+Clockwise turn: $$\begin{bmatrix} \cos\theta & \sin\theta \\ -\sin\theta & \cos\theta \end{bmatrix}$$
+```
+
+### This question, step by step
+1. Put in the numbers: $\begin{bmatrix} \frac45 & \frac35 \\ -\frac35 & \frac45 \end{bmatrix}$. This is option **(A)**.
+2. Check row 1: $\frac45\times4 + \frac35\times3 = \frac{16 + 9}{5} = 5$ ✓
+3. Check row 2: $-\frac35\times4 + \frac45\times3 = \frac{-12 + 12}{5} = 0$ ✓
 
 ### Why not the others
-- **(B)** turns the other way. The great trap.
-- **(C)**, **(D)** no.
+- **(B)** turns **counter-clockwise**: it gives $[1.4, 4.8]$, twice as steep. This is the main trap. The minus sign stands at the top right there.
+- **(C)** has no minus: row 2 gives $\frac{24}{5}$, not 0.
+- **(D)** gives 0 in row 2 ✓ but $\frac{16 - 9}{5} = 1.4$ in row 1 ✗. So check both rows.
 
 ```remember
-**Clockwise turn: minus at the bottom left.**
+Minus at the **bottom left**: clockwise. Minus at the top right: counter-clockwise. If in doubt, multiply.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -9922,36 +11524,62 @@ $\dfrac{16+9}{5} = 5$ ✓; $\dfrac{-12+12}{5} = 0$ ✓. Option **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Let $A$ be an $n \times n$ orthogonal matrix with real entries, whose columns have unit norm. Which of the following statements is/are correct?', 'Let $A$ be an $n \times n$ orthogonal matrix with real entries, whose columns have unit norm. Which of the following statements is/are correct?
-', '**Answer: (A, B, D) all but the third.**
+', '**Answer: (A), (B), (D).**
 
 ### The idea
-Orthogonal: $A^TA = I$. Turning or mirroring: lengths **and** angles stay.
+A real matrix is **orthogonal** when its transpose is its inverse:
 
-### This question
-$|A|^2 = 1$ ✓. |λ| = 1 ✓. Dot products stay ✓. Options **(A)**, **(B)**, **(D)**.
+```formula
+$$P^TP = I$$
+```
+
+Its columns have length 1 and stand at right angles to each other, like the edges of a box. Such a matrix only **turns** or **mirrors** things. It does not stretch anything. A photo that you rotate on your phone keeps its size.
+
+### This question, step by step
+Test each statement with $A^TA = I$:
+
+1. **(A)** Determinants: $|A^T||A| = |A|^2 = |I| = 1$. So $|A| = +1$ (a turn) or $-1$ (a mirror) ✓.
+2. **(D)** $(Ax)^T(Ay) = x^TA^TAy = x^Ty$. So lengths and angles are kept, for all $x$ and $y$ ✓.
+3. **(B)** For an eigenvector, $\|Ax\| = |\lambda|\|x\|$. But the length may not change, so $|\lambda| = 1$ ✓.
+4. **(C)** The first half is true, but the second half says that the dot product **changes**. This contradicts step 2 ✗.
+
+The answer is **(A), (B), (D)**.
 
 ### Why not the others
-- **(C)** says the dot product changes. The great trap: its first half is true.
+**(C)** is the only wrong one, and a trap for quick readers. It begins like (D) and hides a small $\neq$. In (B) some people think only of 1 and −1. Modulus 1 also allows complex numbers: a turn by 90° has the eigenvalues $j$ and $-j$, both of size 1.
 
 ```remember
-**(Ax)ᵀ(Ay) = xᵀAᵀAy = xᵀy.**
+Orthogonal: $|A| = \pm1$, every $|\lambda| = 1$, all **lengths and angles stay**.
 ```
 ', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2026-55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $A$ be an $n \times n$ orthogonal matrix with real entries, whose columns have unit norm. Which of the following statements is/are correct?'), stem_md = 'Let $A$ be an $n \times n$ orthogonal matrix with real entries, whose columns have unit norm. Which of the following statements is/are correct?
-', solution_md = '**Answer: (A, B, D) all but the third.**
+', solution_md = '**Answer: (A), (B), (D).**
 
 ### The idea
-Orthogonal: $A^TA = I$. Turning or mirroring: lengths **and** angles stay.
+A real matrix is **orthogonal** when its transpose is its inverse:
 
-### This question
-$|A|^2 = 1$ ✓. |λ| = 1 ✓. Dot products stay ✓. Options **(A)**, **(B)**, **(D)**.
+```formula
+$$P^TP = I$$
+```
+
+Its columns have length 1 and stand at right angles to each other, like the edges of a box. Such a matrix only **turns** or **mirrors** things. It does not stretch anything. A photo that you rotate on your phone keeps its size.
+
+### This question, step by step
+Test each statement with $A^TA = I$:
+
+1. **(A)** Determinants: $|A^T||A| = |A|^2 = |I| = 1$. So $|A| = +1$ (a turn) or $-1$ (a mirror) ✓.
+2. **(D)** $(Ax)^T(Ay) = x^TA^TAy = x^Ty$. So lengths and angles are kept, for all $x$ and $y$ ✓.
+3. **(B)** For an eigenvector, $\|Ax\| = |\lambda|\|x\|$. But the length may not change, so $|\lambda| = 1$ ✓.
+4. **(C)** The first half is true, but the second half says that the dot product **changes**. This contradicts step 2 ✗.
+
+The answer is **(A), (B), (D)**.
 
 ### Why not the others
-- **(C)** says the dot product changes. The great trap: its first half is true.
+**(C)** is the only wrong one, and a trap for quick readers. It begins like (D) and hides a small $\neq$. In (B) some people think only of 1 and −1. Modulus 1 also allows complex numbers: a turn by 90° has the eigenvalues $j$ and $-j$, both of size 1.
 
 ```remember
-**(Ax)ᵀ(Ay) = xᵀAᵀAy = xᵀy.**
+Orthogonal: $|A| = \pm1$, every $|\lambda| = 1$, all **lengths and angles stay**.
 ```
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;

@@ -3339,19 +3339,25 @@ About 1.6 kHz; gain 3 ($R_3/R_4 = 2$).
 ', '**Answer: (B) 253.632.**
 
 ### The idea
-One octal digit = 3 bits, one hex digit = 4 bits. So go through binary, and group from the **point** outwards.
+Hexadecimal and octal are two short ways to write binary. One hex digit stands for **4** bits, one octal digit for **3** bits ($2^4 = 16$, $2^3 = 8$). So we go through binary: write out the bits, and group them anew.
+
+The important rule: start grouping at the **point** and go outwards, to the left and to the right. Fill up with zeros at the outer ends.
 
 ### This question, step by step
-1. 1010 1011 . 1100 1101
-2. 10 101 011 . 110 011 01**0**
-3. 253.632. Option **(B)**.
+1. Hex to bits: A = 1010, B = 1011, C = 1100, D = 1101. So $1010\,1011\,.\,1100\,1101$.
+2. Left of the point, in threes from the point: $10\ 101\ 011$, filled up to $010\ 101\ 011$ = **2 5 3**.
+3. Right of the point: $110\ 011\ 01$, filled up to $110\ 011\ 010$ = **6 3 2**.
+4. Result: **253.632**, option **(B)**.
 
 ### Why not the others
-- **(A) 253.314** groups the fraction from the right end. The great trap.
-- **(C)**, **(D)** whole part grouped from the left.
+- **(A) 253.314** groups the fraction from its right end, with the missing zero in front. This is the main trap. After the point a missing zero belongs at the **end**, because $.01$ is $.010$, not $.001$.
+- **(C)** and **(D)** begin with 526: the whole part was grouped from the left.
+
+### Check
+$AB_{16} = 10\times16 + 11 = 171$ and $253_8 = 128 + 40 + 3 = 171$ ✓.
 
 ```remember
-**From the point: whole part leftwards, fraction rightwards. Fill with zeros at the ends.**
+Always group **from the point outwards**. Hex 4 bits, octal 3 bits.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-33', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -3359,19 +3365,25 @@ One octal digit = 3 bits, one hex digit = 4 bits. So go through binary, and grou
 ', solution_md = '**Answer: (B) 253.632.**
 
 ### The idea
-One octal digit = 3 bits, one hex digit = 4 bits. So go through binary, and group from the **point** outwards.
+Hexadecimal and octal are two short ways to write binary. One hex digit stands for **4** bits, one octal digit for **3** bits ($2^4 = 16$, $2^3 = 8$). So we go through binary: write out the bits, and group them anew.
+
+The important rule: start grouping at the **point** and go outwards, to the left and to the right. Fill up with zeros at the outer ends.
 
 ### This question, step by step
-1. 1010 1011 . 1100 1101
-2. 10 101 011 . 110 011 01**0**
-3. 253.632. Option **(B)**.
+1. Hex to bits: A = 1010, B = 1011, C = 1100, D = 1101. So $1010\,1011\,.\,1100\,1101$.
+2. Left of the point, in threes from the point: $10\ 101\ 011$, filled up to $010\ 101\ 011$ = **2 5 3**.
+3. Right of the point: $110\ 011\ 01$, filled up to $110\ 011\ 010$ = **6 3 2**.
+4. Result: **253.632**, option **(B)**.
 
 ### Why not the others
-- **(A) 253.314** groups the fraction from the right end. The great trap.
-- **(C)**, **(D)** whole part grouped from the left.
+- **(A) 253.314** groups the fraction from its right end, with the missing zero in front. This is the main trap. After the point a missing zero belongs at the **end**, because $.01$ is $.010$, not $.001$.
+- **(C)** and **(D)** begin with 526: the whole part was grouped from the left.
+
+### Check
+$AB_{16} = 10\times16 + 11 = 171$ and $253_8 = 128 + 40 + 3 = 171$ ✓.
 
 ```remember
-**From the point: whole part leftwards, fraction rightwards. Fill with zeros at the ends.**
+Always group **from the point outwards**. Hex 4 bits, octal 3 bits.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -3926,17 +3938,25 @@ The logic gate represented by the state diagram is
 ', '**Answer: (D) NAND.**
 
 ### The idea
-Look only where each input leads: 0X and 10 → 1; 11 → 0.
+A **state diagram** shows circles for the states and arrows for the changes. At each arrow stand the inputs that cause it. The "delay" in the question only means that the output changes a little later. It does not change the logic.
 
-### This question
-0 only for 11: NAND. Option **(D)**.
+So read it as a truth table: which inputs lead to $Q = 1$, and which to $Q = 0$? The X means "any value": 0X stands for 00 and 01.
+
+### This question, step by step
+1. Inputs 0X, so 00 and 01: the arrow leads to $Q = 1$.
+2. Input 10: also $Q = 1$.
+3. Input 11: $Q = 0$.
+4. The table: 00 → 1, 01 → 1, 10 → 1, 11 → 0. Only when **both** are 1 is the output 0. That is **NAND**, option **(D)**.
 
 ### Why not the others
-- **(C) AND** the other way round. The great trap.
-- **(A)**, **(B)** 00 gives 1 here.
+- **(C) AND** is exactly the opposite: 1 only for 11. This is the main trap, when the two states are read the wrong way round.
+- **(A) XOR** would give 0 for 00.
+- **(B) OR** would give 0 for 00 and 1 for 11.
+
+The old state does not matter here: the same inputs always lead to the same state. So it is a gate, not a flip-flop.
 
 ```remember
-**"0X" = 00 and 01 together.**
+Look for the input that gives the **single different** output. Only 11 → 0: NAND. Only 00 → 1: NOR.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2014-s3-q21', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -3948,17 +3968,25 @@ The logic gate represented by the state diagram is
 ', solution_md = '**Answer: (D) NAND.**
 
 ### The idea
-Look only where each input leads: 0X and 10 → 1; 11 → 0.
+A **state diagram** shows circles for the states and arrows for the changes. At each arrow stand the inputs that cause it. The "delay" in the question only means that the output changes a little later. It does not change the logic.
 
-### This question
-0 only for 11: NAND. Option **(D)**.
+So read it as a truth table: which inputs lead to $Q = 1$, and which to $Q = 0$? The X means "any value": 0X stands for 00 and 01.
+
+### This question, step by step
+1. Inputs 0X, so 00 and 01: the arrow leads to $Q = 1$.
+2. Input 10: also $Q = 1$.
+3. Input 11: $Q = 0$.
+4. The table: 00 → 1, 01 → 1, 10 → 1, 11 → 0. Only when **both** are 1 is the output 0. That is **NAND**, option **(D)**.
 
 ### Why not the others
-- **(C) AND** the other way round. The great trap.
-- **(A)**, **(B)** 00 gives 1 here.
+- **(C) AND** is exactly the opposite: 1 only for 11. This is the main trap, when the two states are read the wrong way round.
+- **(A) XOR** would give 0 for 00.
+- **(B) OR** would give 0 for 00 and 1 for 11.
+
+The old state does not matter here: the same inputs always lead to the same state. So it is a gate, not a flip-flop.
 
 ```remember
-**"0X" = 00 and 01 together.**
+Look for the input that gives the **single different** output. Only 11 → 0: NAND. Only 00 → 1: NOR.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s3-q21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -4135,17 +4163,24 @@ Four facts about EX-OR: with itself → 0, with its opposite → 1, with 0 → p
 ', '**Answer: (B) S is always either zero or even.**
 
 ### The idea
-Y is a **parity bit**: it is 1 just when the inputs have an odd number of ones. So it makes the total even.
+An **XOR** gate gives 1 when its two inputs are **different**. For several inputs in a chain, think of counting: the output is 1 when the number of 1s is **odd**. Each 1 flips the output once, like a light with several switches in a staircase.
 
-### This question
-Odd + 1 = even; even + 0 = even. Option **(B)**.
+So $Y$ tells whether the number of 1s among A, B, C, D is odd. This is used when data are sent: the extra bit $Y$ is sent along as a **parity bit**. If one bit is damaged on the way, the count no longer fits, and the receiver notices it.
+
+### This question, step by step
+1. Suppose A + B + C + D is **odd** (1 or 3). Then $Y = 1$. The sum $S$ = odd + 1 = **even**.
+2. Suppose it is **even** (0, 2 or 4). Then $Y = 0$. $S$ = even + 0 = **even**, or zero when all are 0.
+3. In every case $S$ is zero or even, option **(B)**.
+
+### Check
+$A = 1$, the others 0: $Y = 1$ and $S = 2$ ✓. All four 1: $Y = 0$ and $S = 4$ ✓.
 
 ### Why not the others
-- **(A)** Y alone tells odd; the sum with Y is even. The great trap.
-- **(C)**, **(D)** S is a count, never 1.
+- **(A)** says odd. This is the main trap: one thinks of $Y$ alone, which belongs to odd counts. But together with $Y$ the count becomes even.
+- **(C)** and **(D)** speak of $S = 1$. That never happens, since 1 is odd.
 
 ```remember
-**That is how a wrong bit on a line is noticed: the sum becomes odd.**
+XOR chain = **odd-ones detector**. Adding its output makes the number of 1s even.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-22', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -4155,17 +4190,24 @@ Odd + 1 = even; even + 0 = even. Option **(B)**.
 ', solution_md = '**Answer: (B) S is always either zero or even.**
 
 ### The idea
-Y is a **parity bit**: it is 1 just when the inputs have an odd number of ones. So it makes the total even.
+An **XOR** gate gives 1 when its two inputs are **different**. For several inputs in a chain, think of counting: the output is 1 when the number of 1s is **odd**. Each 1 flips the output once, like a light with several switches in a staircase.
 
-### This question
-Odd + 1 = even; even + 0 = even. Option **(B)**.
+So $Y$ tells whether the number of 1s among A, B, C, D is odd. This is used when data are sent: the extra bit $Y$ is sent along as a **parity bit**. If one bit is damaged on the way, the count no longer fits, and the receiver notices it.
+
+### This question, step by step
+1. Suppose A + B + C + D is **odd** (1 or 3). Then $Y = 1$. The sum $S$ = odd + 1 = **even**.
+2. Suppose it is **even** (0, 2 or 4). Then $Y = 0$. $S$ = even + 0 = **even**, or zero when all are 0.
+3. In every case $S$ is zero or even, option **(B)**.
+
+### Check
+$A = 1$, the others 0: $Y = 1$ and $S = 2$ ✓. All four 1: $Y = 0$ and $S = 4$ ✓.
 
 ### Why not the others
-- **(A)** Y alone tells odd; the sum with Y is even. The great trap.
-- **(C)**, **(D)** S is a count, never 1.
+- **(A)** says odd. This is the main trap: one thinks of $Y$ alone, which belongs to odd counts. But together with $Y$ the count becomes even.
+- **(C)** and **(D)** speak of $S = 1$. That never happens, since 1 is odd.
 
 ```remember
-**That is how a wrong bit on a line is noticed: the sum becomes odd.**
+XOR chain = **odd-ones detector**. Adding its output makes the number of 1s even.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -4219,17 +4261,29 @@ Odd + 1 = even; even + 0 = even. Option **(B)**.
 ', '**Answer: (C) XOR gate.**
 
 ### The idea
-One is on, the other is off: either this way or that way.
+Read a circuit from left to right and write the expression at each gate. A small circle or a NOT gate puts a bar on the letter. An AND gate multiplies, an OR gate adds.
 
-### This question
-$\bar XY+X\bar Y$: different. Option **(C)**.
+### This question, step by step
+1. Upper AND gate: $\bar X$ and $Y$ give $\bar XY$.
+2. Lower AND gate: $X$ and $\bar Y$ give $X\bar Y$.
+3. The OR gate adds them: $Z = \bar XY + X\bar Y$.
+4. In words: "Y without X, or X without Y". So Z is 1 when the inputs are **different**. This is **XOR**, option **(C)**.
+
+### Check
+| X | Y | Z |
+|---|---|---|
+| 0 | 0 | 0 |
+| 0 | 1 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 0 |
 
 ### Why not the others
-- **(D) XNOR** is $XY+\bar X\bar Y$. The great trap.
-- **(A)**, **(B)** no.
+- **(D) XNOR** is the opposite: 1 when the inputs are **equal**, $\bar X\bar Y + XY$. This is the main trap.
+- **(A) NAND** would give 1 for 00.
+- **(B) NOR** would give 1 **only** for 00.
 
 ```remember
-**XOR = "different". Two-way staircase switch.**
+One bar in each term: **XOR**. No bar in one term and two bars in the other: XNOR. A staircase light with two switches is an XOR.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-36', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -4239,17 +4293,29 @@ $\bar XY+X\bar Y$: different. Option **(C)**.
 ', solution_md = '**Answer: (C) XOR gate.**
 
 ### The idea
-One is on, the other is off: either this way or that way.
+Read a circuit from left to right and write the expression at each gate. A small circle or a NOT gate puts a bar on the letter. An AND gate multiplies, an OR gate adds.
 
-### This question
-$\bar XY+X\bar Y$: different. Option **(C)**.
+### This question, step by step
+1. Upper AND gate: $\bar X$ and $Y$ give $\bar XY$.
+2. Lower AND gate: $X$ and $\bar Y$ give $X\bar Y$.
+3. The OR gate adds them: $Z = \bar XY + X\bar Y$.
+4. In words: "Y without X, or X without Y". So Z is 1 when the inputs are **different**. This is **XOR**, option **(C)**.
+
+### Check
+| X | Y | Z |
+|---|---|---|
+| 0 | 0 | 0 |
+| 0 | 1 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 0 |
 
 ### Why not the others
-- **(D) XNOR** is $XY+\bar X\bar Y$. The great trap.
-- **(A)**, **(B)** no.
+- **(D) XNOR** is the opposite: 1 when the inputs are **equal**, $\bar X\bar Y + XY$. This is the main trap.
+- **(A) NAND** would give 1 for 00.
+- **(B) NOR** would give 1 **only** for 00.
 
 ```remember
-**XOR = "different". Two-way staircase switch.**
+One bar in each term: **XOR**. No bar in one term and two bars in the other: XNOR. A staircase light with two switches is an XOR.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -4584,16 +4650,23 @@ The simplified logical expression for the output (OUT) is:
 ', '**Answer: (B) 0.**
 
 ### The idea
-An AND needs both inputs at 1. The NOR is 1 only when x, y, z are all 0. But then the other branch has nothing.
+An AND gate is strict: its output is 1 only when **every** input is 1. So when a circuit ends in an AND gate, first ask: can its two inputs ever be 1 together? If not, the output is 0 for ever, and no algebra is needed.
 
-### This question
-$\bar x\bar y\bar z\cdot\bar y(x+z) = 0$ always. Option **(B)**.
+### This question, step by step
+1. First input: the NOR of x, y, z. A NOR is 1 only when **all** are 0: $\bar x\bar y\bar z$.
+2. Second input: the OR branch, $x\bar y + \bar yz$. For it to be 1, x or z must be **1**.
+3. The first wants x = 0 and z = 0. The second wants one of them to be 1. Both together are impossible.
+4. So OUT = **0** always, option **(B)**.
+
+### Check
+By algebra: $\bar x\bar y\bar z\cdot x\bar y$ contains $x\bar x = 0$, and $\bar x\bar y\bar z\cdot\bar yz$ contains $z\bar z = 0$ ✓.
 
 ### Why not the others
-**(C)** drops y. **(A)**, **(D)** no.
+- **(D) 1** would need the last gate always open.
+- **(A)** and **(C)** look like real expressions, and that is the trap: one expects a "nice" result. Test (C) with $x = 0, y = 0, z = 1$: it says 1. But the NOR gives 0, so OUT = 0.
 
 ```remember
-**Test the one case where the NOR is 1.** That is all it takes.
+The last gate is an AND: look for a **contradiction** between its inputs first.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2026-45', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -4605,16 +4678,23 @@ The simplified logical expression for the output (OUT) is:
 ', solution_md = '**Answer: (B) 0.**
 
 ### The idea
-An AND needs both inputs at 1. The NOR is 1 only when x, y, z are all 0. But then the other branch has nothing.
+An AND gate is strict: its output is 1 only when **every** input is 1. So when a circuit ends in an AND gate, first ask: can its two inputs ever be 1 together? If not, the output is 0 for ever, and no algebra is needed.
 
-### This question
-$\bar x\bar y\bar z\cdot\bar y(x+z) = 0$ always. Option **(B)**.
+### This question, step by step
+1. First input: the NOR of x, y, z. A NOR is 1 only when **all** are 0: $\bar x\bar y\bar z$.
+2. Second input: the OR branch, $x\bar y + \bar yz$. For it to be 1, x or z must be **1**.
+3. The first wants x = 0 and z = 0. The second wants one of them to be 1. Both together are impossible.
+4. So OUT = **0** always, option **(B)**.
+
+### Check
+By algebra: $\bar x\bar y\bar z\cdot x\bar y$ contains $x\bar x = 0$, and $\bar x\bar y\bar z\cdot\bar yz$ contains $z\bar z = 0$ ✓.
 
 ### Why not the others
-**(C)** drops y. **(A)**, **(D)** no.
+- **(D) 1** would need the last gate always open.
+- **(A)** and **(C)** look like real expressions, and that is the trap: one expects a "nice" result. Test (C) with $x = 0, y = 0, z = 1$: it says 1. But the NOR gives 0, so OUT = 0.
 
 ```remember
-**Test the one case where the NOR is 1.** That is all it takes.
+The last gate is an AND: look for a **contradiction** between its inputs first.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -4779,17 +4859,26 @@ Find the letter that appears both plain and with a bar (here $C$). Its two partn
 ', '**Answer: (D) 0.**
 
 ### The idea
-Look for a pair of opposites: b and $\bar b$ are both in the sum. So the sum is 1.
+Before you use De Morgan on a long expression, look at it from far away. In an OR (a sum) **one** single 1 makes the whole sum 1. And a letter together with its own bar is always 1, because one of the two must be true:
 
-### This question
-$\overline1 = 0$. Option **(D)**.
+```formula
+$$x + \bar x = 1 \qquad 1 + \text{anything} = 1$$
+```
+
+### This question, step by step
+1. Under the bar there are only plus signs. So the brackets do not matter. Write all letters in a row: $a + \bar b + c + \bar d + b + \bar c$.
+2. $b$ and $\bar b$ are both there: together 1. (So are $c$ and $\bar c$.)
+3. The whole sum is 1.
+4. With the bar on top: $\bar 1 = $ **0**, option **(D)**.
 
 ### Why not the others
-- **(A) 1** forgets the bar on top. The great trap.
-- **(B)**, **(C)** no.
+- **(A) 1** forgets the long bar. This is the main trap. One is happy to find $b + \bar b = 1$ and stops too early.
+- **(B)** and **(C)** keep a and b, as if something were left over. But after a 1 in an OR, nothing else counts.
+
+In the same way, in an AND a letter with its own bar gives 0: $x\bar x = 0$.
 
 ```remember
-**x + x̄ = 1, and 1 + anything = 1.**
+Sum with $x + \bar x$: **1**. Product with $x\bar x$: **0**. Then look at the bar on top.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2016-s2-q26', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -4797,17 +4886,26 @@ $\overline1 = 0$. Option **(D)**.
 ', solution_md = '**Answer: (D) 0.**
 
 ### The idea
-Look for a pair of opposites: b and $\bar b$ are both in the sum. So the sum is 1.
+Before you use De Morgan on a long expression, look at it from far away. In an OR (a sum) **one** single 1 makes the whole sum 1. And a letter together with its own bar is always 1, because one of the two must be true:
 
-### This question
-$\overline1 = 0$. Option **(D)**.
+```formula
+$$x + \bar x = 1 \qquad 1 + \text{anything} = 1$$
+```
+
+### This question, step by step
+1. Under the bar there are only plus signs. So the brackets do not matter. Write all letters in a row: $a + \bar b + c + \bar d + b + \bar c$.
+2. $b$ and $\bar b$ are both there: together 1. (So are $c$ and $\bar c$.)
+3. The whole sum is 1.
+4. With the bar on top: $\bar 1 = $ **0**, option **(D)**.
 
 ### Why not the others
-- **(A) 1** forgets the bar on top. The great trap.
-- **(B)**, **(C)** no.
+- **(A) 1** forgets the long bar. This is the main trap. One is happy to find $b + \bar b = 1$ and stops too early.
+- **(B)** and **(C)** keep a and b, as if something were left over. But after a 1 in an OR, nothing else counts.
+
+In the same way, in an AND a letter with its own bar gives 0: $x\bar x = 0$.
 
 ```remember
-**x + x̄ = 1, and 1 + anything = 1.**
+Sum with $x + \bar x$: **1**. Product with $x\bar x$: **0**. Then look at the bar on top.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -5235,40 +5333,68 @@ Test with $x = 1, y = 0$: $f = 0$.
     VALUES (subj, tid, 'NUMERICAL', 'A Boolean function is given as $$f = (\bar u + \bar v + \bar w + \bar x)\cdot(\bar u + \bar v + \bar w + x)\cdot(\bar u + v + \bar w + \bar x)\cdot(\bar u +...', 'A Boolean function is given as
 $$f = (\bar u + \bar v + \bar w + \bar x)\cdot(\bar u + \bar v + \bar w + x)\cdot(\bar u + v + \bar w + \bar x)\cdot(\bar u + v + \bar w + x)$$
 The simplified form of this function is represented by
-', '**Answer: (A) OR gate with $\bar u$ and $\bar w$.**
+', '**Answer: (A).**
 
 ### The idea
-All four brackets hold $\bar u+\bar w$. v and x appear in every combination: so they do not matter.
+Boolean algebra has one trick that does nearly all the work: if two terms are equal except for one letter, which is plain in one and barred in the other, that letter drops out.
 
-### This question
-$f = \bar u+\bar w$: option **(A)**.
+```formula
+$$A\,x + A\,\bar x = A \qquad (A + x)(A + \bar x) = A$$
+```
+
+The second form is used here, because the function is a **product of sums**. Why is it true? If x is 1, the second bracket is just A. If x is 0, the first one is. In both cases the product is A.
+
+### This question, step by step
+1. Brackets 1 and 2 differ only in x: together $(\bar u + \bar v + \bar w)$.
+2. Brackets 3 and 4 differ only in x: together $(\bar u + v + \bar w)$.
+3. These two differ only in v: together $(\bar u + \bar w)$.
+4. $f = \bar u + \bar w$: an OR gate whose inputs u and w go through NOT gates. Option **(A)**.
+
+Faster: look for the letters that stand **the same** in all four brackets. Only $\bar u$ and $\bar w$ do.
+
+### Check
+$u = w = 1$: every bracket can be made 0 by some choice of v and x, and all four choices are there. So $f = 0$ ✓. $\bar u + \bar w$ is also 0.
 
 ### Why not the others
-- **(B)** without the bars. The great trap.
-- **(C)**, **(D)** keep what cancels.
+- **(B)** $u + w$ forgets the bars. This is the main trap.
+- **(C)** and **(D)** keep v and x, just the two letters that drop out.
 
 ```remember
-$(P+x)(P+\bar x) = P$.
+Four brackets with all combinations of two letters: both letters vanish. **The common part stays.**
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2025-37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A Boolean function is given as $$f = (\bar u + \bar v + \bar w + \bar x)\cdot(\bar u + \bar v + \bar w + x)\cdot(\bar u + v + \bar w + \bar x)\cdot(\bar u +...'), stem_md = 'A Boolean function is given as
 $$f = (\bar u + \bar v + \bar w + \bar x)\cdot(\bar u + \bar v + \bar w + x)\cdot(\bar u + v + \bar w + \bar x)\cdot(\bar u + v + \bar w + x)$$
 The simplified form of this function is represented by
-', solution_md = '**Answer: (A) OR gate with $\bar u$ and $\bar w$.**
+', solution_md = '**Answer: (A).**
 
 ### The idea
-All four brackets hold $\bar u+\bar w$. v and x appear in every combination: so they do not matter.
+Boolean algebra has one trick that does nearly all the work: if two terms are equal except for one letter, which is plain in one and barred in the other, that letter drops out.
 
-### This question
-$f = \bar u+\bar w$: option **(A)**.
+```formula
+$$A\,x + A\,\bar x = A \qquad (A + x)(A + \bar x) = A$$
+```
+
+The second form is used here, because the function is a **product of sums**. Why is it true? If x is 1, the second bracket is just A. If x is 0, the first one is. In both cases the product is A.
+
+### This question, step by step
+1. Brackets 1 and 2 differ only in x: together $(\bar u + \bar v + \bar w)$.
+2. Brackets 3 and 4 differ only in x: together $(\bar u + v + \bar w)$.
+3. These two differ only in v: together $(\bar u + \bar w)$.
+4. $f = \bar u + \bar w$: an OR gate whose inputs u and w go through NOT gates. Option **(A)**.
+
+Faster: look for the letters that stand **the same** in all four brackets. Only $\bar u$ and $\bar w$ do.
+
+### Check
+$u = w = 1$: every bracket can be made 0 by some choice of v and x, and all four choices are there. So $f = 0$ ✓. $\bar u + \bar w$ is also 0.
 
 ### Why not the others
-- **(B)** without the bars. The great trap.
-- **(C)**, **(D)** keep what cancels.
+- **(B)** $u + w$ forgets the bars. This is the main trap.
+- **(C)** and **(D)** keep v and x, just the two letters that drop out.
 
 ```remember
-$(P+x)(P+\bar x) = P$.
+Four brackets with all combinations of two letters: both letters vanish. **The common part stays.**
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -5426,19 +5552,31 @@ is
 ', '**Answer: (A) $\bar PS + \bar Q\bar S$.**
 
 ### The idea
-Simplify step by step, or put it in a map.
+Boolean algebra has one trick that does nearly all the work: if two terms are equal except for one letter, which is plain in one and barred in the other, that letter drops out.
+
+```formula
+$$A\,x + A\,\bar x = A \qquad (A + x)(A + \bar x) = A$$
+```
+
+The second trick is **consensus**: in $\bar PS + \bar Q\bar S$ the letter S appears once plain and once barred. The product of the rest, $\bar P\bar Q$, is then already covered and may be left out. Why? If P and Q are both 0, either S = 1 (first term is 1) or S = 0 (second term is 1).
 
 ### This question, step by step
-1. Last two: $P\bar Q\bar S$
-2. First two: $\bar P(\bar Q+S)$
-3. $\bar Q\bar S$ joins from both sides; $\bar P\bar Q$ is then covered. Option **(A)**.
+1. The last two terms differ only in R: $P\bar Q\bar R\bar S + P\bar QR\bar S = P\bar Q\bar S$.
+2. With part of $\bar P\bar Q$: $P\bar Q\bar S + \bar P\bar Q\bar S = \bar Q\bar S$.
+3. $\bar PQS$ together with $\bar P\bar QS$ from the first term: $\bar PS$.
+4. Now $\bar P\bar Q$ is covered by these two. It falls away.
+5. $F = \bar PS + \bar Q\bar S$, option **(A)**.
+
+### Check
+$P = 0, Q = 1, S = 1$: the original has $\bar PQS = 1$. (A) gives 1 ✓.
 
 ### Why not the others
-- **(B)** loses $\bar PQS$. The great trap.
-- **(C)**, **(D)** no.
+- **(B)** $\bar P\bar Q + \bar Q\bar S$ gives 0 in that same row. This is the main trap: it loses the term with Q.
+- **(C)** gives 1 for $P = 0, Q = 1, S = 0$, where the original is 0.
+- **(D)** gives 1 for $P = Q = 1, S = 0$, where the original is 0.
 
 ```remember
-**Test: P=0, Q=1, S=1 must give 1.** Out goes (B).
+Merge neighbours first, then throw out the term that the others **already cover**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2024-24', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -5448,19 +5586,31 @@ is
 ', solution_md = '**Answer: (A) $\bar PS + \bar Q\bar S$.**
 
 ### The idea
-Simplify step by step, or put it in a map.
+Boolean algebra has one trick that does nearly all the work: if two terms are equal except for one letter, which is plain in one and barred in the other, that letter drops out.
+
+```formula
+$$A\,x + A\,\bar x = A \qquad (A + x)(A + \bar x) = A$$
+```
+
+The second trick is **consensus**: in $\bar PS + \bar Q\bar S$ the letter S appears once plain and once barred. The product of the rest, $\bar P\bar Q$, is then already covered and may be left out. Why? If P and Q are both 0, either S = 1 (first term is 1) or S = 0 (second term is 1).
 
 ### This question, step by step
-1. Last two: $P\bar Q\bar S$
-2. First two: $\bar P(\bar Q+S)$
-3. $\bar Q\bar S$ joins from both sides; $\bar P\bar Q$ is then covered. Option **(A)**.
+1. The last two terms differ only in R: $P\bar Q\bar R\bar S + P\bar QR\bar S = P\bar Q\bar S$.
+2. With part of $\bar P\bar Q$: $P\bar Q\bar S + \bar P\bar Q\bar S = \bar Q\bar S$.
+3. $\bar PQS$ together with $\bar P\bar QS$ from the first term: $\bar PS$.
+4. Now $\bar P\bar Q$ is covered by these two. It falls away.
+5. $F = \bar PS + \bar Q\bar S$, option **(A)**.
+
+### Check
+$P = 0, Q = 1, S = 1$: the original has $\bar PQS = 1$. (A) gives 1 ✓.
 
 ### Why not the others
-- **(B)** loses $\bar PQS$. The great trap.
-- **(C)**, **(D)** no.
+- **(B)** $\bar P\bar Q + \bar Q\bar S$ gives 0 in that same row. This is the main trap: it loses the term with Q.
+- **(C)** gives 1 for $P = 0, Q = 1, S = 0$, where the original is 0.
+- **(D)** gives 1 for $P = Q = 1, S = 0$, where the original is 0.
 
 ```remember
-**Test: P=0, Q=1, S=1 must give 1.** Out goes (B).
+Merge neighbours first, then throw out the term that the others **already cover**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -5652,17 +5802,25 @@ A minimized form of the function F is
 ', '**Answer: (B) $F = \bar X\bar Y + YZ$.**
 
 ### The idea
-Neighbouring ones in twos; what stays the same in the pair, remains.
+A **Karnaugh map** is a truth table folded into a square, so that neighbours differ in **only one** letter. If two neighbours are both 1, that letter does not matter and drops out: $AB + A\bar B = A$. So we circle the 1s in groups of 2, 4 or 8, as large as possible. A larger group gives a shorter term.
 
-### This question
-Top row 00, 01: $\bar X\bar Y$. Column 11: $YZ$. Option **(B)**.
+Mind the order of the columns: 00, 01, **11, 10**. It is not normal counting. It is chosen so that only one letter changes at each step.
+
+### This question, step by step
+1. Row X = 0, columns 00 and 01. Z changes, so it drops out. $X = 0$ and $Y = 0$ stay: $\bar X\bar Y$.
+2. One 1 is left in the row X = 1, column 11. Its neighbour above is also 1. X changes and drops out: $YZ$.
+3. All four 1s are covered. $F = \bar X\bar Y + YZ$, option **(B)**.
+
+### Check
+The cell $X = 0, YZ = 10$ is 0 in the map. (B): $\bar X\bar Y = 1\cdot0 = 0$ and $YZ = 1\cdot0 = 0$ ✓.
 
 ### Why not the others
-- **(A)** Y without the bar. The great trap.
-- **(C)**, **(D)** no.
+- **(A)** $\bar XY + YZ$ gives 0 in the first cell (000), where the map has a 1.
+- **(C)** $\bar X\bar Y + Y\bar Z$ gives 1 in the column 10, where the map has 0. This is the trap of reading the columns as 00, 01, 10, 11.
+- **(D)** $\bar X\bar Y + \bar YZ$ gives 1 at $X = 1, YZ = 01$, where the map has 0.
 
 ```remember
-**Column order 00, 01, 11, 10.** Only one bit changes at a time.
+Columns run **00, 01, 11, 10**. The letter that **changes** inside a group goes away.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-52', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -5677,17 +5835,25 @@ A minimized form of the function F is
 ', solution_md = '**Answer: (B) $F = \bar X\bar Y + YZ$.**
 
 ### The idea
-Neighbouring ones in twos; what stays the same in the pair, remains.
+A **Karnaugh map** is a truth table folded into a square, so that neighbours differ in **only one** letter. If two neighbours are both 1, that letter does not matter and drops out: $AB + A\bar B = A$. So we circle the 1s in groups of 2, 4 or 8, as large as possible. A larger group gives a shorter term.
 
-### This question
-Top row 00, 01: $\bar X\bar Y$. Column 11: $YZ$. Option **(B)**.
+Mind the order of the columns: 00, 01, **11, 10**. It is not normal counting. It is chosen so that only one letter changes at each step.
+
+### This question, step by step
+1. Row X = 0, columns 00 and 01. Z changes, so it drops out. $X = 0$ and $Y = 0$ stay: $\bar X\bar Y$.
+2. One 1 is left in the row X = 1, column 11. Its neighbour above is also 1. X changes and drops out: $YZ$.
+3. All four 1s are covered. $F = \bar X\bar Y + YZ$, option **(B)**.
+
+### Check
+The cell $X = 0, YZ = 10$ is 0 in the map. (B): $\bar X\bar Y = 1\cdot0 = 0$ and $YZ = 1\cdot0 = 0$ ✓.
 
 ### Why not the others
-- **(A)** Y without the bar. The great trap.
-- **(C)**, **(D)** no.
+- **(A)** $\bar XY + YZ$ gives 0 in the first cell (000), where the map has a 1.
+- **(C)** $\bar X\bar Y + Y\bar Z$ gives 1 in the column 10, where the map has 0. This is the trap of reading the columns as 00, 01, 10, 11.
+- **(D)** $\bar X\bar Y + \bar YZ$ gives 1 at $X = 1, YZ = 01$, where the map has 0.
 
 ```remember
-**Column order 00, 01, 11, 10.** Only one bit changes at a time.
+Columns run **00, 01, 11, 10**. The letter that **changes** inside a group goes away.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -5795,18 +5961,25 @@ The four options differ in few brackets.
 ', '**Answer: (D) $B\bar D + ABC$.**
 
 ### The idea
-The left and right edge of the map are neighbours. So the four ones in the outer columns make one group.
+A **Karnaugh map** is a truth table folded into a square, so that neighbours differ in **only one** letter. If two neighbours are both 1, that letter does not matter and drops out: $AB + A\bar B = A$. So we circle the 1s in groups of 2, 4 or 8, as large as possible. A larger group gives a shorter term.
+
+One more thing: the map is like a sheet rolled into a tube. The first column (00) and the last column (10) are **neighbours**, because CD = 00 and 10 differ only in C.
 
 ### This question, step by step
-1. Rows 01, 11, columns 00, 10: $B\bar D$
-2. 1111 left: pair with its neighbour 1110: $ABC$. Option **(D)**.
+1. Rows 01 and 11, columns 00 and 10: four 1s, one group. A changes, C changes. $B = 1$ and $D = 0$ stay: $B\bar D$.
+2. One 1 is left: row 11, column 11 (ABCD = 1111). Its neighbour on the right, 1110, is also 1. D changes: $ABC$.
+3. $B\bar D + ABC$, option **(D)**.
+
+### Check
+The cell 0111 is 0 in the map. (D): $B\bar D = 0$ and $ABC = 0$ ✓.
 
 ### Why not the others
-- **(A)** $BCD$: 0111 is 0. The great trap.
-- **(B)**, **(C)** no.
+- **(A)** $B\bar D + BCD$ gives 1 at 0111, but the map has 0. This is the main trap: one would like to join the last 1 upwards.
+- **(B)** $B\bar D + AB$ gives 1 at 1101, but the map has 0.
+- **(C)** $\bar BD + ABC$ has the bar on the wrong letter.
 
 ```remember
-**Overlap is allowed: take the largest group for the leftover one.**
+The **edges** of the map touch each other. Check the answer at a **0** next to the groups.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2017_1-36', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -5821,18 +5994,25 @@ The left and right edge of the map are neighbours. So the four ones in the outer
 ', solution_md = '**Answer: (D) $B\bar D + ABC$.**
 
 ### The idea
-The left and right edge of the map are neighbours. So the four ones in the outer columns make one group.
+A **Karnaugh map** is a truth table folded into a square, so that neighbours differ in **only one** letter. If two neighbours are both 1, that letter does not matter and drops out: $AB + A\bar B = A$. So we circle the 1s in groups of 2, 4 or 8, as large as possible. A larger group gives a shorter term.
+
+One more thing: the map is like a sheet rolled into a tube. The first column (00) and the last column (10) are **neighbours**, because CD = 00 and 10 differ only in C.
 
 ### This question, step by step
-1. Rows 01, 11, columns 00, 10: $B\bar D$
-2. 1111 left: pair with its neighbour 1110: $ABC$. Option **(D)**.
+1. Rows 01 and 11, columns 00 and 10: four 1s, one group. A changes, C changes. $B = 1$ and $D = 0$ stay: $B\bar D$.
+2. One 1 is left: row 11, column 11 (ABCD = 1111). Its neighbour on the right, 1110, is also 1. D changes: $ABC$.
+3. $B\bar D + ABC$, option **(D)**.
+
+### Check
+The cell 0111 is 0 in the map. (D): $B\bar D = 0$ and $ABC = 0$ ✓.
 
 ### Why not the others
-- **(A)** $BCD$: 0111 is 0. The great trap.
-- **(B)**, **(C)** no.
+- **(A)** $B\bar D + BCD$ gives 1 at 0111, but the map has 0. This is the main trap: one would like to join the last 1 upwards.
+- **(B)** $B\bar D + AB$ gives 1 at 1101, but the map has 0.
+- **(C)** $\bar BD + ABC$ has the bar on the wrong letter.
 
 ```remember
-**Overlap is allowed: take the largest group for the leftover one.**
+The **edges** of the map touch each other. Check the answer at a **0** next to the groups.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2017_1-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -5864,18 +6044,28 @@ The left and right edge of the map are neighbours. So the four ones in the outer
 ', '**Answer: (C) $\bar Q + R$.**
 
 ### The idea
-A NAND turned over is an OR of the inverted inputs.
+De Morgan''s rule tells what a NAND does: break the bar and turn each "times" into a "plus". So a NAND gate is an OR gate with a bar on every input.
+
+```formula
+$$\overline{a\,b\,c} = \bar a + \bar b + \bar c$$
+```
+
+If an input is itself the output of a NAND, the two bars cancel each other. That makes such circuits easy.
 
 ### This question, step by step
-1. $Z = P\bar Q+QR+\bar Q$
-2. $\bar Q$ swallows $P\bar Q$; $\bar Q+QR = \bar Q+R$. Option **(C)**.
+1. First NAND: $\overline{P\bar Q}$. Second NAND: $\overline{QR}$. The third input is $Q$ itself.
+2. Last NAND: $Z = \overline{\overline{P\bar Q}\cdot\overline{QR}\cdot Q} = P\bar Q + QR + \bar Q$.
+3. $P\bar Q$ is already inside $\bar Q$. It falls away.
+4. $\bar Q + QR$: if Q is 0, it is 1. If Q is 1, only R decides. So it is $\bar Q + R$.
+5. $Z = \bar Q + R$, option **(C)**.
 
 ### Why not the others
-- **(D)** keeps P. The great trap.
-- **(A)**, **(B)** no.
+- **(D)** $P + \bar Q + R$ keeps P. This is the main trap. Test $P = 1, Q = 1, R = 0$: the circuit gives $0 + 0 + 0 = 0$, but (D) gives 1.
+- **(A)** $Q + \bar R$ has the bars reversed.
+- **(B)** forgets that $\bar Q$ alone is enough.
 
 ```remember
-$\bar Q+QR = \bar Q+R$.
+NAND into NAND: the bars cancel, and it is **AND into OR**. A plain letter comes out **barred**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2017_2-10', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -5885,18 +6075,28 @@ $\bar Q+QR = \bar Q+R$.
 ', solution_md = '**Answer: (C) $\bar Q + R$.**
 
 ### The idea
-A NAND turned over is an OR of the inverted inputs.
+De Morgan''s rule tells what a NAND does: break the bar and turn each "times" into a "plus". So a NAND gate is an OR gate with a bar on every input.
+
+```formula
+$$\overline{a\,b\,c} = \bar a + \bar b + \bar c$$
+```
+
+If an input is itself the output of a NAND, the two bars cancel each other. That makes such circuits easy.
 
 ### This question, step by step
-1. $Z = P\bar Q+QR+\bar Q$
-2. $\bar Q$ swallows $P\bar Q$; $\bar Q+QR = \bar Q+R$. Option **(C)**.
+1. First NAND: $\overline{P\bar Q}$. Second NAND: $\overline{QR}$. The third input is $Q$ itself.
+2. Last NAND: $Z = \overline{\overline{P\bar Q}\cdot\overline{QR}\cdot Q} = P\bar Q + QR + \bar Q$.
+3. $P\bar Q$ is already inside $\bar Q$. It falls away.
+4. $\bar Q + QR$: if Q is 0, it is 1. If Q is 1, only R decides. So it is $\bar Q + R$.
+5. $Z = \bar Q + R$, option **(C)**.
 
 ### Why not the others
-- **(D)** keeps P. The great trap.
-- **(A)**, **(B)** no.
+- **(D)** $P + \bar Q + R$ keeps P. This is the main trap. Test $P = 1, Q = 1, R = 0$: the circuit gives $0 + 0 + 0 = 0$, but (D) gives 1.
+- **(A)** $Q + \bar R$ has the bars reversed.
+- **(B)** forgets that $\bar Q$ alone is enough.
 
 ```remember
-$\bar Q+QR = \bar Q+R$.
+NAND into NAND: the bars cancel, and it is **AND into OR**. A plain letter comes out **barred**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2017_2-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -5958,17 +6158,27 @@ $\bar Q+QR = \bar Q+R$.
 ', '**Answer: (B) $\bar A + C$.**
 
 ### The idea
-A don''t care may be 1 when it helps. With $m_1$ there are two groups of four.
+A **Karnaugh map** is a truth table folded into a square, so that neighbours differ in **only one** letter. If two neighbours are both 1, that letter does not matter and drops out: $AB + A\bar B = A$. So we circle the 1s in groups of 2, 4 or 8, as large as possible. A larger group gives a shorter term.
 
-### This question
-0, 1, 2, 3: $\bar A$. 1, 3, 5, 7: $C$. Option **(B)**.
+A **don''t care** is an input that never comes, or whose result is of no interest. We may take it as 1 or as 0, just as it helps us. It is like a joker in cards: use it when it makes a group **larger**, otherwise leave it.
+
+### This question, step by step
+1. The 1s are at 0, 2, 3, 5, 7. The joker is at 1.
+2. In binary (ABC): 000, 010, 011, 101, 111, and the joker 001.
+3. With the joker, 0, 1, 2, 3 make a group of four: all have $A = 0$. Term: $\bar A$.
+4. 1, 3, 5, 7 make another four: all odd numbers, $C = 1$. Term: $C$.
+5. $F = \bar A + C$, option **(B)**.
+
+### Check
+4 (100) and 6 (110) must be 0. $\bar A + C = 0 + 0 = 0$ ✓.
 
 ### Why not the others
-- **(A)** without the don''t care. The great trap.
-- **(C)**, **(D)** no.
+- **(A)** is right without the joker, but longer. This is the main trap, because the question asks for the **simplified** form with the don''t care.
+- **(C)** $\bar C + A$ gives 1 at 4, which must be 0.
+- **(D)** gives 0 at number 0, which must be 1.
 
 ```remember
-**Don''t care: take it only if a group grows.**
+Don''t care = joker: take it only if the group **grows**. Odd numbers: last letter = 1.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2018-37', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -5976,17 +6186,27 @@ A don''t care may be 1 when it helps. With $m_1$ there are two groups of four.
 ', solution_md = '**Answer: (B) $\bar A + C$.**
 
 ### The idea
-A don''t care may be 1 when it helps. With $m_1$ there are two groups of four.
+A **Karnaugh map** is a truth table folded into a square, so that neighbours differ in **only one** letter. If two neighbours are both 1, that letter does not matter and drops out: $AB + A\bar B = A$. So we circle the 1s in groups of 2, 4 or 8, as large as possible. A larger group gives a shorter term.
 
-### This question
-0, 1, 2, 3: $\bar A$. 1, 3, 5, 7: $C$. Option **(B)**.
+A **don''t care** is an input that never comes, or whose result is of no interest. We may take it as 1 or as 0, just as it helps us. It is like a joker in cards: use it when it makes a group **larger**, otherwise leave it.
+
+### This question, step by step
+1. The 1s are at 0, 2, 3, 5, 7. The joker is at 1.
+2. In binary (ABC): 000, 010, 011, 101, 111, and the joker 001.
+3. With the joker, 0, 1, 2, 3 make a group of four: all have $A = 0$. Term: $\bar A$.
+4. 1, 3, 5, 7 make another four: all odd numbers, $C = 1$. Term: $C$.
+5. $F = \bar A + C$, option **(B)**.
+
+### Check
+4 (100) and 6 (110) must be 0. $\bar A + C = 0 + 0 = 0$ ✓.
 
 ### Why not the others
-- **(A)** without the don''t care. The great trap.
-- **(C)**, **(D)** no.
+- **(A)** is right without the joker, but longer. This is the main trap, because the question asks for the **simplified** form with the don''t care.
+- **(C)** $\bar C + A$ gives 1 at 4, which must be 0.
+- **(D)** gives 0 at number 0, which must be 1.
 
 ```remember
-**Don''t care: take it only if a group grows.**
+Don''t care = joker: take it only if the group **grows**. Odd numbers: last letter = 1.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -6023,17 +6243,27 @@ A don''t care may be 1 when it helps. With $m_1$ there are two groups of four.
 ', '**Answer: (A) $Q\bar R + S$.**
 
 ### The idea
-First the biggest block: both middle rows are full: S. Then the two ones left above.
+A **Karnaugh map** is a truth table folded into a square, so that neighbours differ in **only one** letter. If two neighbours are both 1, that letter does not matter and drops out: $AB + A\bar B = A$. So we circle the 1s in groups of 2, 4 or 8, as large as possible. A larger group gives a shorter term.
 
-### This question
-P Q = 01, 11 in rows 00 and 01: $Q\bar R$. Option **(A)**.
+Look for the largest group first. A group of 8 in a map of 16 leaves only **one** letter.
+
+### This question, step by step
+1. The rows RS = 01 and 11 are full of 1s: a group of 8. R changes, P and Q change. Only $S = 1$ stays: $S$.
+2. Two 1s are left in the row 00, at PQ = 01 and 11. Join them with the two below them in the row 01: a group of 4.
+3. In this group P changes and S changes. $Q = 1$ and $R = 0$ stay: $Q\bar R$.
+4. $Q\bar R + S$, option **(A)**.
+
+### Check
+The row RS = 10 has only zeros. (A): $R = 1$ makes $Q\bar R = 0$, and $S = 0$ ✓.
 
 ### Why not the others
-- **(C)** R without the bar. The great trap: the top rows are R = 0.
-- **(B)**, **(D)** $\bar S$.
+- **(C)** $QR + S$ gives 1 in the row 10 at Q = 1, where the map has 0. This is the main trap: a bar read wrongly.
+- **(B)** and **(D)** contain $\bar S$. Then the row 10 would be full of 1s.
+
+Watch the names at the edge: here **PQ** stands on top and **RS** at the side. In other questions it is the other way round.
 
 ```remember
-**Check the axes: here RS runs downwards.**
+Biggest group first. The 1s that are left may **borrow** cells already used, to make their group larger.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2019-35', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -6048,17 +6278,27 @@ P Q = 01, 11 in rows 00 and 01: $Q\bar R$. Option **(A)**.
 ', solution_md = '**Answer: (A) $Q\bar R + S$.**
 
 ### The idea
-First the biggest block: both middle rows are full: S. Then the two ones left above.
+A **Karnaugh map** is a truth table folded into a square, so that neighbours differ in **only one** letter. If two neighbours are both 1, that letter does not matter and drops out: $AB + A\bar B = A$. So we circle the 1s in groups of 2, 4 or 8, as large as possible. A larger group gives a shorter term.
 
-### This question
-P Q = 01, 11 in rows 00 and 01: $Q\bar R$. Option **(A)**.
+Look for the largest group first. A group of 8 in a map of 16 leaves only **one** letter.
+
+### This question, step by step
+1. The rows RS = 01 and 11 are full of 1s: a group of 8. R changes, P and Q change. Only $S = 1$ stays: $S$.
+2. Two 1s are left in the row 00, at PQ = 01 and 11. Join them with the two below them in the row 01: a group of 4.
+3. In this group P changes and S changes. $Q = 1$ and $R = 0$ stay: $Q\bar R$.
+4. $Q\bar R + S$, option **(A)**.
+
+### Check
+The row RS = 10 has only zeros. (A): $R = 1$ makes $Q\bar R = 0$, and $S = 0$ ✓.
 
 ### Why not the others
-- **(C)** R without the bar. The great trap: the top rows are R = 0.
-- **(B)**, **(D)** $\bar S$.
+- **(C)** $QR + S$ gives 1 in the row 10 at Q = 1, where the map has 0. This is the main trap: a bar read wrongly.
+- **(B)** and **(D)** contain $\bar S$. Then the row 10 would be full of 1s.
+
+Watch the names at the edge: here **PQ** stands on top and **RS** at the side. In other questions it is the other way round.
 
 ```remember
-**Check the axes: here RS runs downwards.**
+Biggest group first. The 1s that are left may **borrow** cells already used, to make their group larger.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2019-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -6219,16 +6459,26 @@ Which of the following circuits is a realization of the above function $F$?
 ', '**Answer: (D) Circuit (D).**
 
 ### The idea
-First the shortest form from the map: $\bar X\bar Y+YZ$. That needs two ANDs and one OR.
+A **Karnaugh map** is a truth table folded into a square, so that neighbours differ in **only one** letter. If two neighbours are both 1, that letter does not matter and drops out: $AB + A\bar B = A$. So we circle the 1s in groups of 2, 4 or 8, as large as possible. A larger group gives a shorter term.
 
-### This question
-Only (B) and (D) end with OR; (B) has X instead of $\bar X\bar Y$. Option **(D)**.
+Here we read the function from the map and then look for the circuit that makes it.
+
+A NAND gate with both inputs tied together is an **inverter**: with $a = b$ we get $\overline{a\cdot a} = \bar a$. Examiners like to hide a NOT gate this way.
+
+### This question, step by step
+1. Row X = 0, columns 00 and 01: Z changes and drops out. $X = 0$ and $Y = 0$ stay: $\bar X\bar Y$.
+2. Column 11, both rows: X changes and drops out: $YZ$.
+3. $F = \bar X\bar Y + YZ$. Two AND gates into an **OR** gate.
+4. Circuit (D): two tied NANDs make $\bar X$ and $\bar Y$, an AND gives $\bar X\bar Y$, the other AND gives $YZ$, and the OR adds them ✓. Option **(D)**.
 
 ### Why not the others
-**(A)**, **(C)** end with AND. **(B)** gives $X+YZ$: the great trap.
+A single test is enough: put $X = Y = Z = 0$. The map says $F = 1$.
+
+- **(A)** and **(C)** feed X together with $\bar X$ into an AND: always 0. This is the hidden joke in the figure.
+- **(B)** gives $X + YZ = 0$. It is the main trap, as it also ends in an OR gate. But X should be barred and joined with $\bar Y$.
 
 ```remember
-**Test one cell: X = Y = Z = 0 must give 1.** (B) and (A) fail at once.
+When circuits are the options: test **one** row of the table, best all zeros.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q53', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -6245,16 +6495,26 @@ Which of the following circuits is a realization of the above function $F$?
 ', solution_md = '**Answer: (D) Circuit (D).**
 
 ### The idea
-First the shortest form from the map: $\bar X\bar Y+YZ$. That needs two ANDs and one OR.
+A **Karnaugh map** is a truth table folded into a square, so that neighbours differ in **only one** letter. If two neighbours are both 1, that letter does not matter and drops out: $AB + A\bar B = A$. So we circle the 1s in groups of 2, 4 or 8, as large as possible. A larger group gives a shorter term.
 
-### This question
-Only (B) and (D) end with OR; (B) has X instead of $\bar X\bar Y$. Option **(D)**.
+Here we read the function from the map and then look for the circuit that makes it.
+
+A NAND gate with both inputs tied together is an **inverter**: with $a = b$ we get $\overline{a\cdot a} = \bar a$. Examiners like to hide a NOT gate this way.
+
+### This question, step by step
+1. Row X = 0, columns 00 and 01: Z changes and drops out. $X = 0$ and $Y = 0$ stay: $\bar X\bar Y$.
+2. Column 11, both rows: X changes and drops out: $YZ$.
+3. $F = \bar X\bar Y + YZ$. Two AND gates into an **OR** gate.
+4. Circuit (D): two tied NANDs make $\bar X$ and $\bar Y$, an AND gives $\bar X\bar Y$, the other AND gives $YZ$, and the OR adds them ✓. Option **(D)**.
 
 ### Why not the others
-**(A)**, **(C)** end with AND. **(B)** gives $X+YZ$: the great trap.
+A single test is enough: put $X = Y = Z = 0$. The map says $F = 1$.
+
+- **(A)** and **(C)** feed X together with $\bar X$ into an AND: always 0. This is the hidden joke in the figure.
+- **(B)** gives $X + YZ = 0$. It is the main trap, as it also ends in an OR gate. But X should be barred and joined with $\bar Y$.
 
 ```remember
-**Test one cell: X = Y = Z = 0 must give 1.** (B) and (A) fail at once.
+When circuits are the options: test **one** row of the table, best all zeros.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;

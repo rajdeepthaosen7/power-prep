@@ -1176,19 +1176,29 @@ magnitude of the electric field at $x = 1$ m, $y = 1$ m is ______ V/m
 ', '**Answer: (D) 2.236.**
 
 ### The idea
-Field = slope of the potential. Slope along x and slope along y stand at a right angle: Pythagoras.
+A ball rolls down where the hill is steepest. In the same way the electric field points **down** the potential hill, and it is as strong as the hill is steep:
+
+```formula
+$$\vec E = -\nabla V = -\left(\frac{\partial V}{\partial x}\hat i + \frac{\partial V}{\partial y}\hat j + \frac{\partial V}{\partial z}\hat k\right)$$
+```
+
+$\frac{\partial V}{\partial x}$ means: change only $x$, and treat the others as fixed numbers.
 
 ### This question, step by step
-1. Along x: $2\sqrt y = 2$
-2. Along y: $\dfrac{x}{\sqrt y} = 1$
-3. $\sqrt{4+1} = 2.236$ V/m. Option **(D)**.
+1. Only $x$ changes, $\sqrt y$ is a fixed number: $\dfrac{\partial\phi}{\partial x} = 2\sqrt y$. At $y = 1$ this is **2**.
+2. Only $y$ changes: $\sqrt y$ becomes $\dfrac{1}{2\sqrt y}$, so $\dfrac{\partial\phi}{\partial y} = 2x\times\dfrac{1}{2\sqrt y} = \dfrac{x}{\sqrt y}$. At (1, 1) this is **1**.
+3. The field: $\vec E = -(2\,\hat i + 1\,\hat j)$.
+4. The two parts stand at a right angle. So the size follows from Pythagoras: $\sqrt{2^2 + 1^2} = \sqrt5 = $ **2.236 V/m**, option **(D)**.
 
 ### Why not the others
-- **(B) 3** adds straight. The great trap.
-- **(A)**, **(C)** only one part.
+- **(B) 3** adds the parts as plain numbers, 2 + 1. This is the main trap. You also do not walk 3 + 4 = 7 km in a straight line when you go 3 km east and 4 km north, but 5 km.
+- **(A) 2** is the $x$-part alone, or the potential itself, $\phi = 2$ V.
+- **(C) 1** is the $y$-part alone.
+
+The minus sign gives only the direction, not the size.
 
 ```remember
-**Magnitude: root of squares.** (Direction: minus both, downhill.)
+Differentiate **once for each direction**, then Pythagoras.
 ```
 ', 'READY', 'NAT', 2.23, 2.24, 1, 'REVIEWED', 'gate1992-q2.9', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -1197,19 +1207,29 @@ magnitude of the electric field at $x = 1$ m, $y = 1$ m is ______ V/m
 ', solution_md = '**Answer: (D) 2.236.**
 
 ### The idea
-Field = slope of the potential. Slope along x and slope along y stand at a right angle: Pythagoras.
+A ball rolls down where the hill is steepest. In the same way the electric field points **down** the potential hill, and it is as strong as the hill is steep:
+
+```formula
+$$\vec E = -\nabla V = -\left(\frac{\partial V}{\partial x}\hat i + \frac{\partial V}{\partial y}\hat j + \frac{\partial V}{\partial z}\hat k\right)$$
+```
+
+$\frac{\partial V}{\partial x}$ means: change only $x$, and treat the others as fixed numbers.
 
 ### This question, step by step
-1. Along x: $2\sqrt y = 2$
-2. Along y: $\dfrac{x}{\sqrt y} = 1$
-3. $\sqrt{4+1} = 2.236$ V/m. Option **(D)**.
+1. Only $x$ changes, $\sqrt y$ is a fixed number: $\dfrac{\partial\phi}{\partial x} = 2\sqrt y$. At $y = 1$ this is **2**.
+2. Only $y$ changes: $\sqrt y$ becomes $\dfrac{1}{2\sqrt y}$, so $\dfrac{\partial\phi}{\partial y} = 2x\times\dfrac{1}{2\sqrt y} = \dfrac{x}{\sqrt y}$. At (1, 1) this is **1**.
+3. The field: $\vec E = -(2\,\hat i + 1\,\hat j)$.
+4. The two parts stand at a right angle. So the size follows from Pythagoras: $\sqrt{2^2 + 1^2} = \sqrt5 = $ **2.236 V/m**, option **(D)**.
 
 ### Why not the others
-- **(B) 3** adds straight. The great trap.
-- **(A)**, **(C)** only one part.
+- **(B) 3** adds the parts as plain numbers, 2 + 1. This is the main trap. You also do not walk 3 + 4 = 7 km in a straight line when you go 3 km east and 4 km north, but 5 km.
+- **(A) 2** is the $x$-part alone, or the potential itself, $\phi = 2$ V.
+- **(C) 1** is the $y$-part alone.
+
+The minus sign gives only the direction, not the size.
 
 ```remember
-**Magnitude: root of squares.** (Direction: minus both, downhill.)
+Differentiate **once for each direction**, then Pythagoras.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 2.23, nat_max = 2.24, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1992-q2.9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -1894,17 +1914,39 @@ A step leaves no error only if there is an **integrator** in the loop: a pole at
 ', '**Answer: (D) 3.4%.**
 
 ### The idea
-$R = \dfrac VI$. Quotient: percentages add in the worst case.
+The resistance is not measured directly. It is calculated from two readings:
 
-### This question
-$2.4+1.0 = 3.4\%$. Option **(D)**. (The very high voltmeter resistance only says: no further error from the connection.)
+```formula
+$$R = \frac{V}{I}$$
+```
+
+No meter is perfect. A resistor marked 100 Ω ± 5% may be anything from 95 to 105 Ω. We do not know on which side it is, so for safety we look at the **worst case**.
+
+What happens when such values are multiplied or divided? Take $x = 100$ (+1%) and $y = 200$ (+2%). Exactly, $x\,y = 20000$. With the errors it is $101\times204 = 20604$, about 3% more. The percentages have simply **added**.
+
+```formula
+Multiply or divide: **percentage** errors add.
+
+Add or subtract: errors in **units** (Ω, V) add.
+```
+
+When dividing they add as well, because in the worst case the top is too large while the bottom is too small.
+
+### This question, step by step
+1. "Voltmeter of very high resistance" tells us that it takes almost no current. So the connection itself makes no error. Only the two meters do.
+2. Worst case: the voltmeter reads 2.4% too high and the ammeter 1.0% too low, or the other way round.
+3. The errors add: $2.4 + 1.0 = $ **3.4%**, option **(D)**.
+
+### Check
+$\dfrac{1.024}{0.990} = 1.034$ ✓.
 
 ### Why not the others
-- **(A) 1.4** subtracts. The great trap.
-- **(C) 2.4** only the larger. **(B) 1.7** the average.
+- **(A) 1.4%** subtracts, because $V$ is **divided** by $I$. This is the main trap. It would be the **best** case, with both readings wrong in the same direction.
+- **(B) 1.7%** is the average, $3.4/2$.
+- **(C) 2.4%** takes only the larger one.
 
 ```remember
-**Voltmeter too high and ammeter too low at the same time**: just then R comes out 3.4% too high.
+The word **maximum** means worst case: add the percentages, for × and for ÷.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1992-q1.13', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -1912,17 +1954,39 @@ $2.4+1.0 = 3.4\%$. Option **(D)**. (The very high voltmeter resistance only says
 ', solution_md = '**Answer: (D) 3.4%.**
 
 ### The idea
-$R = \dfrac VI$. Quotient: percentages add in the worst case.
+The resistance is not measured directly. It is calculated from two readings:
 
-### This question
-$2.4+1.0 = 3.4\%$. Option **(D)**. (The very high voltmeter resistance only says: no further error from the connection.)
+```formula
+$$R = \frac{V}{I}$$
+```
+
+No meter is perfect. A resistor marked 100 Ω ± 5% may be anything from 95 to 105 Ω. We do not know on which side it is, so for safety we look at the **worst case**.
+
+What happens when such values are multiplied or divided? Take $x = 100$ (+1%) and $y = 200$ (+2%). Exactly, $x\,y = 20000$. With the errors it is $101\times204 = 20604$, about 3% more. The percentages have simply **added**.
+
+```formula
+Multiply or divide: **percentage** errors add.
+
+Add or subtract: errors in **units** (Ω, V) add.
+```
+
+When dividing they add as well, because in the worst case the top is too large while the bottom is too small.
+
+### This question, step by step
+1. "Voltmeter of very high resistance" tells us that it takes almost no current. So the connection itself makes no error. Only the two meters do.
+2. Worst case: the voltmeter reads 2.4% too high and the ammeter 1.0% too low, or the other way round.
+3. The errors add: $2.4 + 1.0 = $ **3.4%**, option **(D)**.
+
+### Check
+$\dfrac{1.024}{0.990} = 1.034$ ✓.
 
 ### Why not the others
-- **(A) 1.4** subtracts. The great trap.
-- **(C) 2.4** only the larger. **(B) 1.7** the average.
+- **(A) 1.4%** subtracts, because $V$ is **divided** by $I$. This is the main trap. It would be the **best** case, with both readings wrong in the same direction.
+- **(B) 1.7%** is the average, $3.4/2$.
+- **(C) 2.4%** takes only the larger one.
 
 ```remember
-**Voltmeter too high and ammeter too low at the same time**: just then R comes out 3.4% too high.
+The word **maximum** means worst case: add the percentages, for × and for ÷.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1992-q1.13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -4058,17 +4122,33 @@ $h$ mixes voltage and current → **minus** sign. $Z$ and $Y$ do not mix → pla
 ', '**Answer: (C) it distributes on the surface, inversely proportional to the radius of curvature.**
 
 ### The idea
-Equal charges push each other away and flee to the skin. At a point they crowd: there they are pushed together from only one side.
+In a conductor charges can move freely. Equal charges push each other away. So they run as far apart as they can: to the **surface**. They come to rest only when the field inside is zero. Then the whole conductor has one and the same voltage.
 
-### This question
-Small radius (sharp) = much charge. Option **(C)**.
+How is the charge spread on the surface? Think of a large ball and a small ball joined by a wire, at the same voltage $V$. For a ball $V = \dfrac{\sigma r}{\varepsilon_0}$. So
+
+```formula
+$$\sigma = \frac{\varepsilon_0V}{r}$$
+```
+
+The small radius has the **larger** charge density.
+
+### This question, step by step
+1. The charge sits on the surface: (B) and (D) fall.
+2. It is denser where the surface is strongly curved, at edges and points: inversely proportional to the radius of curvature. Option **(C)**.
+
+```watchout
+The answer list in our copy of this paper says **(A)**, uniform. That is true only for a **ball** standing alone, where the radius is the same everywhere. The question speaks of any conductor. So (C) is the better answer, and we show it.
+```
 
 ### Why not the others
-- **(A)** *uniformly*: only on a **ball**. The great trap.
-- **(B)** in the volume: that holds for insulators. **(D)** likewise.
+- **(A)** is the main trap, for this reason.
+- **(B)** would be a charged cloud, not a conductor.
+- **(D)** describes an **insulator** such as plastic.
+
+This is why a lightning conductor ends in a point, and why high-voltage parts are made round.
 
 ```remember
-**Sharp = crowded = strong field.** So lightning rods are pointed and high-voltage parts are round.
+Sharp point: small radius, **much charge, strong field**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1994-q1.4', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -4076,17 +4156,33 @@ Small radius (sharp) = much charge. Option **(C)**.
 ', solution_md = '**Answer: (C) it distributes on the surface, inversely proportional to the radius of curvature.**
 
 ### The idea
-Equal charges push each other away and flee to the skin. At a point they crowd: there they are pushed together from only one side.
+In a conductor charges can move freely. Equal charges push each other away. So they run as far apart as they can: to the **surface**. They come to rest only when the field inside is zero. Then the whole conductor has one and the same voltage.
 
-### This question
-Small radius (sharp) = much charge. Option **(C)**.
+How is the charge spread on the surface? Think of a large ball and a small ball joined by a wire, at the same voltage $V$. For a ball $V = \dfrac{\sigma r}{\varepsilon_0}$. So
+
+```formula
+$$\sigma = \frac{\varepsilon_0V}{r}$$
+```
+
+The small radius has the **larger** charge density.
+
+### This question, step by step
+1. The charge sits on the surface: (B) and (D) fall.
+2. It is denser where the surface is strongly curved, at edges and points: inversely proportional to the radius of curvature. Option **(C)**.
+
+```watchout
+The answer list in our copy of this paper says **(A)**, uniform. That is true only for a **ball** standing alone, where the radius is the same everywhere. The question speaks of any conductor. So (C) is the better answer, and we show it.
+```
 
 ### Why not the others
-- **(A)** *uniformly*: only on a **ball**. The great trap.
-- **(B)** in the volume: that holds for insulators. **(D)** likewise.
+- **(A)** is the main trap, for this reason.
+- **(B)** would be a charged cloud, not a conductor.
+- **(D)** describes an **insulator** such as plastic.
+
+This is why a lightning conductor ends in a point, and why high-voltage parts are made round.
 
 ```remember
-**Sharp = crowded = strong field.** So lightning rods are pointed and high-voltage parts are round.
+Sharp point: small radius, **much charge, strong field**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1994-q1.4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -5553,17 +5649,26 @@ Option **(A)**. **Example:** RC circuit: step response $1-e^{-t}$, slope $e^{-t}
 ', '**Answer: (C) $e^{-2} = 0.135$.**
 
 ### The idea
-The impulse is a needle: it is zero everywhere except at one moment, and there it picks out the value of the other function.
+The impulse $\delta(t - 1)$ is zero everywhere except at $t = 1$. There it is infinitely thin and has the area 1. So in the product with $e^{-2t}$ only the value at $t = 1$ counts. The impulse works like a needle that picks out **one** value:
 
-### This question
-Needle at $t = 1$, inside −5 to 6 ✓. Value there: $e^{-2}$. Option **(C)**.
+```formula
+$$\int f(t)\,\delta(t - t_0)\,dt = f(t_0) \qquad\text{if } t_0 \text{ lies inside the limits}$$
+```
+
+### This question, step by step
+1. Where is the needle? $t - 1 = 0$, so $t_0 = 1$.
+2. Is it inside −5 to 6? Yes.
+3. $f(1) = e^{-2\times1} = e^{-2} = $ **0.135**, option **(C)**.
 
 ### Why not the others
-- **(A) 0** only if the needle lay outside the limits. Always check that first.
-- **(D)** needle at −1: the sign trap. **(B)** at 0.
+- **(A) 0** would be right if the needle lay outside the limits, for example at $t = 7$. Always check this first. The strange limits −5 and 6 are there to test it.
+- **(B) 1** is $e^0$: the value at $t = 0$. This is the main trap, the shift by 1 was missed.
+- **(D)** $e^2$ took $t = -1$: a slip in the sign.
+
+(The paper gave no options. These four are ours.)
 
 ```remember
-$\int f(t)\,\delta(t-t_0)\,dt = f(t_0)$, **if $t_0$ is inside.** With $\delta(2t-2)$ it would be half.
+δ picks the value of the **rest** at its own place.
 ```
 ', 'READY', 'NAT', 0.13, 0.14, 1, 'REVIEWED', 'gate1994-q4.12', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -5571,17 +5676,26 @@ $\int f(t)\,\delta(t-t_0)\,dt = f(t_0)$, **if $t_0$ is inside.** With $\delta(2t
 ', solution_md = '**Answer: (C) $e^{-2} = 0.135$.**
 
 ### The idea
-The impulse is a needle: it is zero everywhere except at one moment, and there it picks out the value of the other function.
+The impulse $\delta(t - 1)$ is zero everywhere except at $t = 1$. There it is infinitely thin and has the area 1. So in the product with $e^{-2t}$ only the value at $t = 1$ counts. The impulse works like a needle that picks out **one** value:
 
-### This question
-Needle at $t = 1$, inside −5 to 6 ✓. Value there: $e^{-2}$. Option **(C)**.
+```formula
+$$\int f(t)\,\delta(t - t_0)\,dt = f(t_0) \qquad\text{if } t_0 \text{ lies inside the limits}$$
+```
+
+### This question, step by step
+1. Where is the needle? $t - 1 = 0$, so $t_0 = 1$.
+2. Is it inside −5 to 6? Yes.
+3. $f(1) = e^{-2\times1} = e^{-2} = $ **0.135**, option **(C)**.
 
 ### Why not the others
-- **(A) 0** only if the needle lay outside the limits. Always check that first.
-- **(D)** needle at −1: the sign trap. **(B)** at 0.
+- **(A) 0** would be right if the needle lay outside the limits, for example at $t = 7$. Always check this first. The strange limits −5 and 6 are there to test it.
+- **(B) 1** is $e^0$: the value at $t = 0$. This is the main trap, the shift by 1 was missed.
+- **(D)** $e^2$ took $t = -1$: a slip in the sign.
+
+(The paper gave no options. These four are ours.)
 
 ```remember
-$\int f(t)\,\delta(t-t_0)\,dt = f(t_0)$, **if $t_0$ is inside.** With $\delta(2t-2)$ it would be half.
+δ picks the value of the **rest** at its own place.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.13, nat_max = 0.14, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q4.12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -5739,16 +5853,29 @@ Fluxmeter: **no control, heavy damping**: the reading does not depend on how fas
 ', '**Answer: (C) either positive or negative.**
 
 ### The idea
-A triac is made to work in both half waves, and its gate takes both signs too.
+A normal thyristor is a one-way switch. For ac in a fan regulator or a light dimmer we want a switch that works in both half-cycles. The **triac** does this. It is like two thyristors side by side, pointing in opposite directions, made in one piece of silicon and with a single gate.
 
-### This question
-Option **(C)**.
+Its layers are built so that current into **or** out of the gate can start it. This gives four ways:
+
+| Main voltage | Gate + | Gate − |
+|---|---|---|
+| positive | mode I+ (most sensitive) | mode I− |
+| negative | mode III+ (least sensitive) | mode III− |
+
+### This question, step by step
+1. A triac conducts in both directions.
+2. The gate pulse may be positive **or** negative, in each half-cycle.
+3. Option **(C)**.
 
 ### Why not the others
-**(D)** gate of the same sign as the supply is the most **sensitive** way, but not the only one. The great trap. **(A)**, **(B)** no.
+- **(A) positive only** is right for the ordinary thyristor. This is the main trap.
+- **(B) negative only** fits no common device. (A GTO is turned **off** by a negative pulse.)
+- **(D)** is not a must. In simple dimmers the gate often does get the polarity of the supply, because these modes need the least current.
+
+(The paper gave no options. These four are ours.)
 
 ```remember
-**Four ways: two supply signs × two gate signs.** (The options are ours.)
+Triac: **both** directions, **both** gate polarities, one gate.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q4.17', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -5756,16 +5883,29 @@ Option **(C)**.
 ', solution_md = '**Answer: (C) either positive or negative.**
 
 ### The idea
-A triac is made to work in both half waves, and its gate takes both signs too.
+A normal thyristor is a one-way switch. For ac in a fan regulator or a light dimmer we want a switch that works in both half-cycles. The **triac** does this. It is like two thyristors side by side, pointing in opposite directions, made in one piece of silicon and with a single gate.
 
-### This question
-Option **(C)**.
+Its layers are built so that current into **or** out of the gate can start it. This gives four ways:
+
+| Main voltage | Gate + | Gate − |
+|---|---|---|
+| positive | mode I+ (most sensitive) | mode I− |
+| negative | mode III+ (least sensitive) | mode III− |
+
+### This question, step by step
+1. A triac conducts in both directions.
+2. The gate pulse may be positive **or** negative, in each half-cycle.
+3. Option **(C)**.
 
 ### Why not the others
-**(D)** gate of the same sign as the supply is the most **sensitive** way, but not the only one. The great trap. **(A)**, **(B)** no.
+- **(A) positive only** is right for the ordinary thyristor. This is the main trap.
+- **(B) negative only** fits no common device. (A GTO is turned **off** by a negative pulse.)
+- **(D)** is not a must. In simple dimmers the gate often does get the polarity of the supply, because these modes need the least current.
+
+(The paper gave no options. These four are ours.)
 
 ```remember
-**Four ways: two supply signs × two gate signs.** (The options are ours.)
+Triac: **both** directions, **both** gate polarities, one gate.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q4.17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -6611,16 +6751,33 @@ In an electrostatic field, $\nabla \times \vec E = 0$.
 ', '**Answer: (A) True.**
 
 ### The idea
-Curl = how much a field runs in circles. Lines of resting charges begin at plus and end at minus; they never close. So one gains nothing on a round trip.
+Put a small test into a field that you imagine as flowing water.
 
-### This question
-True: option **(A)**. Because of that one can write $\vec E = -\nabla V$.
+- **Divergence** ($\nabla\cdot$): does more water come out of a small box than goes in? Then there is a source inside. It measures **spreading**.
+- **Curl** ($\nabla\times$): does a tiny paddle wheel turn? It measures **turning**.
+
+**Electrostatic** means that all charges are at rest. Their field lines start on plus and end on minus. They never run in closed circles. So a paddle wheel would not turn.
+
+There is a second way to see it. Carry a charge around a closed path in such a field, back to the start. It is like walking around on a hill: what you climb up you also go down. The total work is zero.
+
+```formula
+$$\oint\vec E\cdot d\vec l = 0 \quad\Rightarrow\quad \nabla\times\vec E = 0 \quad\Rightarrow\quad \vec E = -\nabla V$$
+```
+
+### This question, step by step
+1. The charges are at rest, and nothing changes with time.
+2. The work around every closed loop is zero.
+3. So there is no turning anywhere: $\nabla\times\vec E = 0$. The statement is **True**, option **(A)**.
 
 ### Why not the others
-**(B)** holds if a magnetic field changes in time: $\nabla\times\vec E = -\dfrac{\partial\vec B}{\partial t}$. The trap: the word *electrostatic*.
+**(B) False** is right for **changing** magnetic fields. Then Faraday''s law holds:
+
+$$\nabla\times\vec E = -\frac{\partial\vec B}{\partial t}$$
+
+In a transformer the electric field does run in circles around the core, and drives the current in the winding. The word "electrostatic" excludes this case. Overlooking it is the trap.
 
 ```remember
-**E static: no curl. B always: no divergence.**
+Charges at rest: curl of $\vec E$ is **0**, so a potential exists. Changing flux: curl is not 0, and a voltage is induced.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q2.2', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -6630,16 +6787,33 @@ In an electrostatic field, $\nabla \times \vec E = 0$.
 ', solution_md = '**Answer: (A) True.**
 
 ### The idea
-Curl = how much a field runs in circles. Lines of resting charges begin at plus and end at minus; they never close. So one gains nothing on a round trip.
+Put a small test into a field that you imagine as flowing water.
 
-### This question
-True: option **(A)**. Because of that one can write $\vec E = -\nabla V$.
+- **Divergence** ($\nabla\cdot$): does more water come out of a small box than goes in? Then there is a source inside. It measures **spreading**.
+- **Curl** ($\nabla\times$): does a tiny paddle wheel turn? It measures **turning**.
+
+**Electrostatic** means that all charges are at rest. Their field lines start on plus and end on minus. They never run in closed circles. So a paddle wheel would not turn.
+
+There is a second way to see it. Carry a charge around a closed path in such a field, back to the start. It is like walking around on a hill: what you climb up you also go down. The total work is zero.
+
+```formula
+$$\oint\vec E\cdot d\vec l = 0 \quad\Rightarrow\quad \nabla\times\vec E = 0 \quad\Rightarrow\quad \vec E = -\nabla V$$
+```
+
+### This question, step by step
+1. The charges are at rest, and nothing changes with time.
+2. The work around every closed loop is zero.
+3. So there is no turning anywhere: $\nabla\times\vec E = 0$. The statement is **True**, option **(A)**.
 
 ### Why not the others
-**(B)** holds if a magnetic field changes in time: $\nabla\times\vec E = -\dfrac{\partial\vec B}{\partial t}$. The trap: the word *electrostatic*.
+**(B) False** is right for **changing** magnetic fields. Then Faraday''s law holds:
+
+$$\nabla\times\vec E = -\frac{\partial\vec B}{\partial t}$$
+
+In a transformer the electric field does run in circles around the core, and drives the current in the winding. The word "electrostatic" excludes this case. Overlooking it is the trap.
 
 ```remember
-**E static: no curl. B always: no divergence.**
+Charges at rest: curl of $\vec E$ is **0**, so a potential exists. Changing flux: curl is not 0, and a voltage is induced.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q2.2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -6975,16 +7149,25 @@ If two vectors $u$ and $v$ in a plane are linearly independent, then they cannot
 ', '**Answer: (A) True.**
 
 ### The idea
-Collinear = one is a multiple of the other = dependent.
+Two vectors are **collinear** when they lie along one line: one is only a number times the other, $u = k\,v$. The arrow $[2, 4]$ is just $[1, 2]$ made twice as long.
 
-### This question
-Independent, so not collinear: true. Option **(A)**.
+Two vectors are **linearly independent** when neither can be made from the other. Then they point in really different directions, and together they can reach every point of the plane.
+
+So the two words exclude each other.
+
+### This question, step by step
+1. Suppose they **were** collinear: $u = k\,v$.
+2. Then $u - k\,v = 0$, with numbers that are not all zero. That is the definition of linearly **dependent**.
+3. So independent vectors cannot be collinear. The statement is **True**, option **(A)**.
+
+### Check
+$[1, 2]$ and $[2, 4]$: determinant $1\times4 - 2\times2 = 0$, collinear and dependent. $[1, 2]$ and $[2, 1]$: determinant $1 - 4 = -3$, independent.
 
 ### Why not the others
-**(B)** the great trap: mixing up "independent" and "perpendicular". Not needed.
+**(B) False** is chosen by people who mix up collinear with coplanar. Two vectors always lie in one **plane** together, also independent ones. But they need not lie on one **line**.
 
 ```remember
-**Two vectors: dependent = in one line.**
+Two vectors: collinear = parallel = dependent = determinant 0.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q2.8', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -6994,16 +7177,25 @@ If two vectors $u$ and $v$ in a plane are linearly independent, then they cannot
 ', solution_md = '**Answer: (A) True.**
 
 ### The idea
-Collinear = one is a multiple of the other = dependent.
+Two vectors are **collinear** when they lie along one line: one is only a number times the other, $u = k\,v$. The arrow $[2, 4]$ is just $[1, 2]$ made twice as long.
 
-### This question
-Independent, so not collinear: true. Option **(A)**.
+Two vectors are **linearly independent** when neither can be made from the other. Then they point in really different directions, and together they can reach every point of the plane.
+
+So the two words exclude each other.
+
+### This question, step by step
+1. Suppose they **were** collinear: $u = k\,v$.
+2. Then $u - k\,v = 0$, with numbers that are not all zero. That is the definition of linearly **dependent**.
+3. So independent vectors cannot be collinear. The statement is **True**, option **(A)**.
+
+### Check
+$[1, 2]$ and $[2, 4]$: determinant $1\times4 - 2\times2 = 0$, collinear and dependent. $[1, 2]$ and $[2, 1]$: determinant $1 - 4 = -3$, independent.
 
 ### Why not the others
-**(B)** the great trap: mixing up "independent" and "perpendicular". Not needed.
+**(B) False** is chosen by people who mix up collinear with coplanar. Two vectors always lie in one **plane** together, also independent ones. But they need not lie on one **line**.
 
 ```remember
-**Two vectors: dependent = in one line.**
+Two vectors: collinear = parallel = dependent = determinant 0.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q2.8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -7031,16 +7223,26 @@ A precise measurement guarantees accuracy of the measured quantity.
 ', '**Answer: (B) False.**
 
 ### The idea
-A watch that is exactly ten minutes slow, every day: very **precise**, and always **wrong**. Precise = the readings agree with each other. Accurate = they agree with the truth.
+Think of an archer who shoots five arrows.
 
-### This question
-Precision guarantees nothing about the truth: **false**. Option **(B)**.
+- All five land close together, but far from the centre. The archer is **precise**: the shots agree with one another.
+- They land around the centre. The archer is **accurate**: close to the true point.
+
+A meter behaves the same way. **Precision** means that repeated readings agree. **Accuracy** means that they are close to the true value.
+
+### This question, step by step
+1. Suppose the true voltage is 100 V, and a meter shows 95.1, 95.0, 95.1 V.
+2. The readings agree within 0.1 V: very precise.
+3. But all are about 5 V too low: not accurate. Perhaps the needle did not start from zero, or the scale was made wrongly.
+4. So precision does **not** guarantee accuracy. The statement is **False**, option **(B)**.
 
 ### Why not the others
-**(A)** is everyday language, where both words mean the same. The trap.
+**(A) True** is chosen because in daily talk both words mean "good". In measurement they do not.
+
+Such a constant error is called **systematic**. Repeating the measurement does not remove it. Only calibration against a standard does. Random errors, on the other hand, become smaller when you take the average of many readings.
 
 ```remember
-**The other way round it holds:** to be accurate every time, one must also be precise.
+Precise = readings **agree**. Accurate = readings are **true**. You need precision for accuracy, but it is not enough.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q2.10', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -7050,16 +7252,26 @@ A precise measurement guarantees accuracy of the measured quantity.
 ', solution_md = '**Answer: (B) False.**
 
 ### The idea
-A watch that is exactly ten minutes slow, every day: very **precise**, and always **wrong**. Precise = the readings agree with each other. Accurate = they agree with the truth.
+Think of an archer who shoots five arrows.
 
-### This question
-Precision guarantees nothing about the truth: **false**. Option **(B)**.
+- All five land close together, but far from the centre. The archer is **precise**: the shots agree with one another.
+- They land around the centre. The archer is **accurate**: close to the true point.
+
+A meter behaves the same way. **Precision** means that repeated readings agree. **Accuracy** means that they are close to the true value.
+
+### This question, step by step
+1. Suppose the true voltage is 100 V, and a meter shows 95.1, 95.0, 95.1 V.
+2. The readings agree within 0.1 V: very precise.
+3. But all are about 5 V too low: not accurate. Perhaps the needle did not start from zero, or the scale was made wrongly.
+4. So precision does **not** guarantee accuracy. The statement is **False**, option **(B)**.
 
 ### Why not the others
-**(A)** is everyday language, where both words mean the same. The trap.
+**(A) True** is chosen because in daily talk both words mean "good". In measurement they do not.
+
+Such a constant error is called **systematic**. Repeating the measurement does not remove it. Only calibration against a standard does. Random errors, on the other hand, become smaller when you take the average of many readings.
 
 ```remember
-**The other way round it holds:** to be accurate every time, one must also be precise.
+Precise = readings **agree**. Accurate = readings are **true**. You need precision for accuracy, but it is not enough.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q2.10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -10824,17 +11036,27 @@ We do not see into the box. But its line tells all: 8 V when open, 4 mA when sho
 ', '**Answer: (B) $v = \dfrac{dw}{dq}$.**
 
 ### The idea
-Voltage is a **price**: how much energy each coulomb carries. A 12 V battery gives every coulomb 12 joules. So energy per charge.
+To push charge through a circuit, something must do work on it. **Voltage** tells how much energy each coulomb gets. It is like the price per kilogram: the total cost divided by the weight.
 
-### This question
-$v = \dfrac{dw}{dq}$, unit J/C. Option **(B)**.
+```formula
+$$v = \frac{dw}{dq} \qquad 1\ \text{V} = 1\ \text{J/C}$$
+```
+$w$ is the energy in joules, $q$ the charge in coulombs. A small amount of energy $dw$ is given to a small charge $dq$.
+
+### This question, step by step
+1. Voltage = energy per charge.
+2. Energy is $w$ and goes on top. Charge is $q$ and goes below.
+3. $v = \dfrac{dw}{dq}$, option **(B)**.
+
+### Check
+Units: J/C = V ✓. And together with the current $i = \dfrac{dq}{dt}$ we get the power: $v\,i = \dfrac{dw}{dq}\times\dfrac{dq}{dt} = \dfrac{dw}{dt}$ ✓.
 
 ### Why not the others
-- **(A)** is upside down: coulomb per joule. The trap.
-- **(C)**, **(D)** put a $d$ before the $v$: a tiny voltage equal to an ordinary fraction. That cannot be.
+- **(A) $dq/dw$** is turned over: C/J. This is the main trap, when one remembers only "a fraction of q and w".
+- **(C)** and **(D)** write $dv$. But the energy per charge is the voltage itself, not a small change of it.
 
 ```remember
-$v = \dfrac{dw}{dq}$, $i = \dfrac{dq}{dt}$. Multiply: $vi = \dfrac{dw}{dt} = p$. The three belong together.
+Voltage = **joules per coulomb**. A 12 V battery gives every coulomb 12 J.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q1.11', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -10842,17 +11064,27 @@ $v = \dfrac{dw}{dq}$, $i = \dfrac{dq}{dt}$. Multiply: $vi = \dfrac{dw}{dt} = p$.
 ', solution_md = '**Answer: (B) $v = \dfrac{dw}{dq}$.**
 
 ### The idea
-Voltage is a **price**: how much energy each coulomb carries. A 12 V battery gives every coulomb 12 joules. So energy per charge.
+To push charge through a circuit, something must do work on it. **Voltage** tells how much energy each coulomb gets. It is like the price per kilogram: the total cost divided by the weight.
 
-### This question
-$v = \dfrac{dw}{dq}$, unit J/C. Option **(B)**.
+```formula
+$$v = \frac{dw}{dq} \qquad 1\ \text{V} = 1\ \text{J/C}$$
+```
+$w$ is the energy in joules, $q$ the charge in coulombs. A small amount of energy $dw$ is given to a small charge $dq$.
+
+### This question, step by step
+1. Voltage = energy per charge.
+2. Energy is $w$ and goes on top. Charge is $q$ and goes below.
+3. $v = \dfrac{dw}{dq}$, option **(B)**.
+
+### Check
+Units: J/C = V ✓. And together with the current $i = \dfrac{dq}{dt}$ we get the power: $v\,i = \dfrac{dw}{dq}\times\dfrac{dq}{dt} = \dfrac{dw}{dt}$ ✓.
 
 ### Why not the others
-- **(A)** is upside down: coulomb per joule. The trap.
-- **(C)**, **(D)** put a $d$ before the $v$: a tiny voltage equal to an ordinary fraction. That cannot be.
+- **(A) $dq/dw$** is turned over: C/J. This is the main trap, when one remembers only "a fraction of q and w".
+- **(C)** and **(D)** write $dv$. But the energy per charge is the voltage itself, not a small change of it.
 
 ```remember
-$v = \dfrac{dw}{dq}$, $i = \dfrac{dq}{dt}$. Multiply: $vi = \dfrac{dw}{dt} = p$. The three belong together.
+Voltage = **joules per coulomb**. A 12 V battery gives every coulomb 12 J.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q1.11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -12929,16 +13161,28 @@ for $t \ge 0$ is equal to
 ', '**Answer: (B) $-3e^{-2t} + 4e^{-t} - 1$.**
 
 ### The idea
-Step = sum of impulses, so the step answer is the integral of the impulse answer. It must start at 0.
+A unit step is the integral of an impulse. Because the system is linear, the same holds for the answers: **step response = integral of the impulse response** from 0 to $t$.
 
-### This question
-Test at $t=0$: (A) −6, **(B) 0**, (C) −8, (D) 6. Only **(B)**.
+### This question, step by step
+1. $\displaystyle\int_0^t-4e^{-\tau}d\tau = 4\left(e^{-t} - 1\right)$.
+2. $\displaystyle\int_0^t6e^{-2\tau}d\tau = -3\left(e^{-2t} - 1\right)$.
+3. Add: $4e^{-t} - 3e^{-2t} - 4 + 3 = -3e^{-2t} + 4e^{-t} - 1$. Option **(B)**.
+
+### Check
+- Derivative back: $6e^{-2t} - 4e^{-t}$ ✓, the given impulse response.
+- At $t = 0$: $-3 + 4 - 1 = 0$ ✓.
 
 ### Why not the others
-All fail at the start. **(A)** is near by its signs: the trap.
+At $t = 0$ the step response must be zero, because the integral has not begun:
+
+- **(A)** $-3 - 4 + 1 = -6$. Wrong.
+- **(C)** $-3 - 4 - 1 = -8$. Wrong.
+- **(D)** $3 + 4 - 1 = 6$. Wrong.
+
+So a single test decides, without any integral. All the wrong options differ only by a sign, and that is the trap: $\int e^{-2t}$ brings a **minus** and a factor ½.
 
 ```remember
-**Two checks are enough:** 0 at the start; derivative back: $6e^{-2t}-4e^{-t}$ ✓.
+Four options with different signs: put in **t = 0** first.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q2.2', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -12947,16 +13191,28 @@ for $t \ge 0$ is equal to
 ', solution_md = '**Answer: (B) $-3e^{-2t} + 4e^{-t} - 1$.**
 
 ### The idea
-Step = sum of impulses, so the step answer is the integral of the impulse answer. It must start at 0.
+A unit step is the integral of an impulse. Because the system is linear, the same holds for the answers: **step response = integral of the impulse response** from 0 to $t$.
 
-### This question
-Test at $t=0$: (A) −6, **(B) 0**, (C) −8, (D) 6. Only **(B)**.
+### This question, step by step
+1. $\displaystyle\int_0^t-4e^{-\tau}d\tau = 4\left(e^{-t} - 1\right)$.
+2. $\displaystyle\int_0^t6e^{-2\tau}d\tau = -3\left(e^{-2t} - 1\right)$.
+3. Add: $4e^{-t} - 3e^{-2t} - 4 + 3 = -3e^{-2t} + 4e^{-t} - 1$. Option **(B)**.
+
+### Check
+- Derivative back: $6e^{-2t} - 4e^{-t}$ ✓, the given impulse response.
+- At $t = 0$: $-3 + 4 - 1 = 0$ ✓.
 
 ### Why not the others
-All fail at the start. **(A)** is near by its signs: the trap.
+At $t = 0$ the step response must be zero, because the integral has not begun:
+
+- **(A)** $-3 - 4 + 1 = -6$. Wrong.
+- **(C)** $-3 - 4 - 1 = -8$. Wrong.
+- **(D)** $3 + 4 - 1 = 6$. Wrong.
+
+So a single test decides, without any integral. All the wrong options differ only by a sign, and that is the trap: $\int e^{-2t}$ brings a **minus** and a factor ½.
 
 ```remember
-**Two checks are enough:** 0 at the start; derivative back: $6e^{-2t}-4e^{-t}$ ✓.
+Four options with different signs: put in **t = 0** first.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q2.2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -13046,16 +13302,21 @@ High $Q$: the coil is nearly all reactance. Twice the frequency: twice the react
 ', '**Answer: (A) balanced receiving end voltage and no communication interference.**
 
 ### The idea
-Transposing (exchanging the places of the wires) is done only to make unequal distances equal. In a triangle they **are** equal.
+Why are long lines **transposed**, so that the three wires change their places along the way? If the wires lie side by side, the middle one is nearer to the others. Its inductance differs. Then the three voltage drops differ, and the voltages at the far end are no longer balanced. By changing places each wire has each position for a third of the way, and all becomes equal.
 
-### This question
-Balanced drops, and the three currents'' fields cancel far away. Option **(A)**.
+But if the wires stand at the corners of an **equilateral triangle**, all distances are equal from the beginning. Nothing has to be made equal.
+
+### This question, step by step
+1. Equal distances give equal inductances, so equal drops. The receiving end voltage stays **balanced**.
+2. Three balanced currents in symmetric places add up to zero. From far away their fields cancel. So a telephone line nearby is not disturbed.
+3. Option **(A)**.
 
 ### Why not the others
-**(D)** the flat line without transposing. The trap: *untransposed* sounds like a fault. **(B)**, **(C)** no.
+- **(C)** balanced, but with interference, is the main trap. Strictly speaking, close to the line a small field is left, because the three wires are not at the same spot. The textbook, and this paper, neglect it.
+- **(B)** and **(D)** say unbalanced. That is true for a **flat** line without transposition.
 
 ```remember
-**Equilateral = transposed by nature.**
+Triangle with equal sides: **no transposition needed**. Flat line: transpose.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1996-q2.5', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -13063,16 +13324,21 @@ Balanced drops, and the three currents'' fields cancel far away. Option **(A)**.
 ', solution_md = '**Answer: (A) balanced receiving end voltage and no communication interference.**
 
 ### The idea
-Transposing (exchanging the places of the wires) is done only to make unequal distances equal. In a triangle they **are** equal.
+Why are long lines **transposed**, so that the three wires change their places along the way? If the wires lie side by side, the middle one is nearer to the others. Its inductance differs. Then the three voltage drops differ, and the voltages at the far end are no longer balanced. By changing places each wire has each position for a third of the way, and all becomes equal.
 
-### This question
-Balanced drops, and the three currents'' fields cancel far away. Option **(A)**.
+But if the wires stand at the corners of an **equilateral triangle**, all distances are equal from the beginning. Nothing has to be made equal.
+
+### This question, step by step
+1. Equal distances give equal inductances, so equal drops. The receiving end voltage stays **balanced**.
+2. Three balanced currents in symmetric places add up to zero. From far away their fields cancel. So a telephone line nearby is not disturbed.
+3. Option **(A)**.
 
 ### Why not the others
-**(D)** the flat line without transposing. The trap: *untransposed* sounds like a fault. **(B)**, **(C)** no.
+- **(C)** balanced, but with interference, is the main trap. Strictly speaking, close to the line a small field is left, because the three wires are not at the same spot. The textbook, and this paper, neglect it.
+- **(B)** and **(D)** say unbalanced. That is true for a **flat** line without transposition.
 
 ```remember
-**Equilateral = transposed by nature.**
+Triangle with equal sides: **no transposition needed**. Flat line: transpose.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1996-q2.5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -14657,17 +14923,28 @@ When the coils help each other, the inductance is **larger**, so the current is 
 ', '**Answer: (B) 11.1.**
 
 ### The idea
-Even a single ball is a capacitor; the other plate is infinitely far. $C = 4\pi\varepsilon_0r$.
+Can a single ball be a capacitor? Yes. The other "plate" is simply the far surroundings, at zero volts. Put a charge $Q$ on a ball: its voltage is $V = \dfrac{Q}{4\pi\varepsilon_0r}$. Capacitance is charge per volt:
 
-### This question
-$\dfrac{0.1}{9\times10^9} = 11.1$ pF. Option **(B)**.
+```formula
+$$C = \frac QV = 4\pi\varepsilon_0\,r \qquad 4\pi\varepsilon_0 = \frac{1}{9\times10^9}$$
+```
+
+### This question, step by step
+1. $r = 10$ cm $= 0.1$ m.
+2. $C = \dfrac{0.1}{9\times10^9} = 1.11\times10^{-11}$ F.
+3. $= $ **11.1 pF**, option **(B)**.
+
+### Check
+A handy rule: the capacitance in pF is about 1.1 times the radius in **centimetres**. 10 cm: 11 pF ✓.
 
 ### Why not the others
-**(A)**, **(C)** a zero. The trap: 10 cm = 0.1 m.
-**(D)** no.
+- **(A) 1.11** and **(C) 111** are slips in the power of ten. Typical: 10 cm put in as 0.01 m or as 1 m. This is the main trap.
+- **(D) 0.9** has $9\times10^9$ in the wrong place.
+
+How small this is! Even the whole earth, with a radius of 6400 km, has only about 0.7 mF. That is why we use two plates close together.
 
 ```remember
-**About 1.1 pF per centimetre of radius.** The whole Earth: only 0.7 mF.
+Ball: $C = 4\pi\varepsilon_0r$. It grows with the **radius**, not with the surface.
 ```
 ', 'READY', 'NAT', 11.0, 11.2, 1, 'REVIEWED', 'gate1997-q2.8', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -14675,17 +14952,28 @@ $\dfrac{0.1}{9\times10^9} = 11.1$ pF. Option **(B)**.
 ', solution_md = '**Answer: (B) 11.1.**
 
 ### The idea
-Even a single ball is a capacitor; the other plate is infinitely far. $C = 4\pi\varepsilon_0r$.
+Can a single ball be a capacitor? Yes. The other "plate" is simply the far surroundings, at zero volts. Put a charge $Q$ on a ball: its voltage is $V = \dfrac{Q}{4\pi\varepsilon_0r}$. Capacitance is charge per volt:
 
-### This question
-$\dfrac{0.1}{9\times10^9} = 11.1$ pF. Option **(B)**.
+```formula
+$$C = \frac QV = 4\pi\varepsilon_0\,r \qquad 4\pi\varepsilon_0 = \frac{1}{9\times10^9}$$
+```
+
+### This question, step by step
+1. $r = 10$ cm $= 0.1$ m.
+2. $C = \dfrac{0.1}{9\times10^9} = 1.11\times10^{-11}$ F.
+3. $= $ **11.1 pF**, option **(B)**.
+
+### Check
+A handy rule: the capacitance in pF is about 1.1 times the radius in **centimetres**. 10 cm: 11 pF ✓.
 
 ### Why not the others
-**(A)**, **(C)** a zero. The trap: 10 cm = 0.1 m.
-**(D)** no.
+- **(A) 1.11** and **(C) 111** are slips in the power of ten. Typical: 10 cm put in as 0.01 m or as 1 m. This is the main trap.
+- **(D) 0.9** has $9\times10^9$ in the wrong place.
+
+How small this is! Even the whole earth, with a radius of 6400 km, has only about 0.7 mF. That is why we use two plates close together.
 
 ```remember
-**About 1.1 pF per centimetre of radius.** The whole Earth: only 0.7 mF.
+Ball: $C = 4\pi\varepsilon_0r$. It grows with the **radius**, not with the surface.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 11.0, nat_max = 11.2, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1997-q2.8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -15584,19 +15872,32 @@ A ladder is climbed from the far end. There one current is known. Then step by s
 ', '**Answer: (C) 4.72.**
 
 ### The idea
-Left and right half stand side by side: parallel. In the left half two layers lie one on the other: series.
+A capacitor stores charge: $C = \dfrac{\varepsilon A}{d}$. Large plates and a small gap store more. If there are two materials in the gap, first look at **how they lie**:
+
+- **one above the other** (the field passes through one, then the other): in **series**.
+- **side by side** (both touch both plates): in **parallel**, $C = C_1 + C_2$.
+
+Here both occur in one capacitor. So go step by step: first the left half alone, then add the right half.
 
 ### This question, step by step
-1. Left: $C_1 = 0.2\varepsilon_0$, $C_2 = 0.4\varepsilon_0$, in series $0.133\varepsilon_0$
-2. Right: $\dfrac{4\cdot0.02}{0.2} = 0.4\varepsilon_0$
-3. $0.533\times8.85 = 4.72$ pF. Option **(C)**.
+1. The plates are 20 cm × 20 cm. Each half has the area $0.2\times0.1 = 0.02$ m².
+2. Left, upper layer: $C_1 = \dfrac{\varepsilon_0\times1\times0.02}{0.1} = 0.2\,\varepsilon_0$.
+3. Left, lower layer: $C_2 = \dfrac{\varepsilon_0\times2\times0.02}{0.1} = 0.4\,\varepsilon_0$.
+4. They are in series: $\dfrac{0.2\times0.4}{0.6}\varepsilon_0 = 0.133\,\varepsilon_0$.
+5. Right half, over the full 20 cm: $C_3 = \dfrac{\varepsilon_0\times4\times0.02}{0.2} = 0.4\,\varepsilon_0$.
+6. In parallel: $0.533\,\varepsilon_0 = 0.533\times8.854 = $ **4.72 pF**, option **(C)**.
 
 ### Why not the others
-- **(B) 3.54** only the right. **(A) 1.18** only the left. The traps.
-- **(D)** doubled.
+- **(B) 3.54** is only the right half, $0.4\times8.854$. The left half was forgotten.
+- **(A) 1.18** is only the left half.
+- **(D) 9.44** is exactly twice the right value.
+
+A frequent trap: taking the right half as 10 cm thick. It has only one material, so it goes through the whole gap.
+
+(The paper gave no options. The four options are ours. The field at the edges is neglected.)
 
 ```remember
-**Series of capacitors like parallel of resistors.** (The paper gave no options; these are ours.)
+Mixed capacitor: first **series** inside each column, then **add** the columns.
 ```
 ', 'READY', 'NAT', 4.6, 4.8, 2, 'REVIEWED', 'gate1997-q2.6', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -15606,19 +15907,32 @@ Left and right half stand side by side: parallel. In the left half two layers li
 ', solution_md = '**Answer: (C) 4.72.**
 
 ### The idea
-Left and right half stand side by side: parallel. In the left half two layers lie one on the other: series.
+A capacitor stores charge: $C = \dfrac{\varepsilon A}{d}$. Large plates and a small gap store more. If there are two materials in the gap, first look at **how they lie**:
+
+- **one above the other** (the field passes through one, then the other): in **series**.
+- **side by side** (both touch both plates): in **parallel**, $C = C_1 + C_2$.
+
+Here both occur in one capacitor. So go step by step: first the left half alone, then add the right half.
 
 ### This question, step by step
-1. Left: $C_1 = 0.2\varepsilon_0$, $C_2 = 0.4\varepsilon_0$, in series $0.133\varepsilon_0$
-2. Right: $\dfrac{4\cdot0.02}{0.2} = 0.4\varepsilon_0$
-3. $0.533\times8.85 = 4.72$ pF. Option **(C)**.
+1. The plates are 20 cm × 20 cm. Each half has the area $0.2\times0.1 = 0.02$ m².
+2. Left, upper layer: $C_1 = \dfrac{\varepsilon_0\times1\times0.02}{0.1} = 0.2\,\varepsilon_0$.
+3. Left, lower layer: $C_2 = \dfrac{\varepsilon_0\times2\times0.02}{0.1} = 0.4\,\varepsilon_0$.
+4. They are in series: $\dfrac{0.2\times0.4}{0.6}\varepsilon_0 = 0.133\,\varepsilon_0$.
+5. Right half, over the full 20 cm: $C_3 = \dfrac{\varepsilon_0\times4\times0.02}{0.2} = 0.4\,\varepsilon_0$.
+6. In parallel: $0.533\,\varepsilon_0 = 0.533\times8.854 = $ **4.72 pF**, option **(C)**.
 
 ### Why not the others
-- **(B) 3.54** only the right. **(A) 1.18** only the left. The traps.
-- **(D)** doubled.
+- **(B) 3.54** is only the right half, $0.4\times8.854$. The left half was forgotten.
+- **(A) 1.18** is only the left half.
+- **(D) 9.44** is exactly twice the right value.
+
+A frequent trap: taking the right half as 10 cm thick. It has only one material, so it goes through the whole gap.
+
+(The paper gave no options. The four options are ours. The field at the edges is neglected.)
 
 ```remember
-**Series of capacitors like parallel of resistors.** (The paper gave no options; these are ours.)
+Mixed capacitor: first **series** inside each column, then **add** the columns.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 4.6, nat_max = 4.8, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1997-q2.6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -18308,17 +18622,29 @@ Only 11 is in the list. Option **(C)**.
 ', '**Answer: (A) $\begin{bmatrix} 1 & 0 & -2 \\ 0 & \frac{1}{3} & 0 \\ -2 & 0 & 5 \end{bmatrix}$.**
 
 ### The idea
-The 3 stands alone: ⅓. The rest is a 2 × 2: swap the diagonal, change the signs, divide by the determinant $5-4 = 1$.
+The number 3 has only zeros in its row and its column. So it has nothing to do with the other numbers. The matrix falls into two separate parts: the single number 3, and the 2 × 2 matrix made of the corners, $\begin{bmatrix} 5 & 2 \\ 2 & 1 \end{bmatrix}$. Invert each part alone and put it back.
 
-### This question
-Option **(A)**.
+For a 2 × 2 matrix the inverse is: exchange the two diagonal numbers, change the sign of the other two, and divide everything by the determinant.
+
+```formula
+$$\begin{bmatrix} a & b \\ c & d \end{bmatrix}^{-1} = \frac{1}{ad - bc}\begin{bmatrix} d & -b \\ -c & a \end{bmatrix}$$
+```
+
+### This question, step by step
+1. The single number: the inverse of 3 is $\frac13$.
+2. The 2 × 2 part: determinant $5\times1 - 2\times2 = 1$.
+3. Exchange 5 and 1, change the signs of the 2s, divide by 1: $\begin{bmatrix} 1 & -2 \\ -2 & 5 \end{bmatrix}$.
+4. Put both back: $\begin{bmatrix} 1 & 0 & -2 \\ 0 & \frac13 & 0 \\ -2 & 0 & 5 \end{bmatrix}$, option **(A)**.
+
+### Check
+First row of $A$ times first column of (A): $5\times1 + 0 + 2\times(-2) = 1$ ✓.
 
 ### Why not the others
-- **(C)**, **(D)** each element turned over. The great trap.
-- **(B)** no.
+- **(C)** and **(D)** turn over each number: 5 becomes $\frac15$, 2 becomes $\frac12$. That works only for a **diagonal** matrix. This is the main trap.
+- **(B)** changes only the middle number, and with the wrong sign.
 
 ```remember
-$\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1} = \dfrac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$.
+Zeros around a number: it stands alone and becomes $1/\text{number}$. The rest is a 2 × 2 inverse.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1998-q2.15', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -18326,17 +18652,29 @@ $\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1} = \dfrac{1}{ad-bc}\begin{bmatrix}d&-b
 ', solution_md = '**Answer: (A) $\begin{bmatrix} 1 & 0 & -2 \\ 0 & \frac{1}{3} & 0 \\ -2 & 0 & 5 \end{bmatrix}$.**
 
 ### The idea
-The 3 stands alone: ⅓. The rest is a 2 × 2: swap the diagonal, change the signs, divide by the determinant $5-4 = 1$.
+The number 3 has only zeros in its row and its column. So it has nothing to do with the other numbers. The matrix falls into two separate parts: the single number 3, and the 2 × 2 matrix made of the corners, $\begin{bmatrix} 5 & 2 \\ 2 & 1 \end{bmatrix}$. Invert each part alone and put it back.
 
-### This question
-Option **(A)**.
+For a 2 × 2 matrix the inverse is: exchange the two diagonal numbers, change the sign of the other two, and divide everything by the determinant.
+
+```formula
+$$\begin{bmatrix} a & b \\ c & d \end{bmatrix}^{-1} = \frac{1}{ad - bc}\begin{bmatrix} d & -b \\ -c & a \end{bmatrix}$$
+```
+
+### This question, step by step
+1. The single number: the inverse of 3 is $\frac13$.
+2. The 2 × 2 part: determinant $5\times1 - 2\times2 = 1$.
+3. Exchange 5 and 1, change the signs of the 2s, divide by 1: $\begin{bmatrix} 1 & -2 \\ -2 & 5 \end{bmatrix}$.
+4. Put both back: $\begin{bmatrix} 1 & 0 & -2 \\ 0 & \frac13 & 0 \\ -2 & 0 & 5 \end{bmatrix}$, option **(A)**.
+
+### Check
+First row of $A$ times first column of (A): $5\times1 + 0 + 2\times(-2) = 1$ ✓.
 
 ### Why not the others
-- **(C)**, **(D)** each element turned over. The great trap.
-- **(B)** no.
+- **(C)** and **(D)** turn over each number: 5 becomes $\frac15$, 2 becomes $\frac12$. That works only for a **diagonal** matrix. This is the main trap.
+- **(B)** changes only the middle number, and with the wrong sign.
 
 ```remember
-$\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1} = \dfrac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$.
+Zeros around a number: it stands alone and becomes $1/\text{number}$. The rest is a 2 × 2 inverse.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1998-q2.15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -20097,17 +20435,38 @@ inductance (per conductor) in mH/km is
 ', '**Answer: (C) $0.05 + 0.2\ln\dfrac{60}{0.5}$.**
 
 ### The idea
-Two parts: flux **inside** the wire (0.05, always) and outside it, up to the other wire.
+A current makes magnetic flux around a wire. **Inductance** says how much flux links the wire for each ampere. Part of the flux is outside the wire, up to the return conductor. A small part is inside the copper itself.
 
-### This question
-Radius 0.5 cm: option **(C)**.
+```formula
+$$L = 0.2\,\ln\frac{D}{r''}\ \text{mH/km} \qquad r'' = 0.7788\,r$$
+```
+
+The smaller radius $r''$ (the GMR) is a trick: it includes the flux inside the wire. For three phases $D$ is the geometric mean of the three distances (GMD).
+
+The question uses the older form, where the inside part is written separately as the number 0.05:
+
+```formula
+$$L = 0.05 + 0.2\,\ln\frac{D}{r}\ \text{mH/km}$$
+```
+
+Both are the same, because $0.2\ln\dfrac{1}{0.7788} = 0.05$.
+
+### This question, step by step
+1. The diameter is 1 cm, so the **radius** is $r = 0.5$ cm.
+2. The distance is $D = 60$ cm. Both in cm, so the units cancel.
+3. $L = 0.05 + 0.2\ln\dfrac{60}{0.5}$, option **(C)**.
+
+In numbers: $\ln120 = 4.79$, so $L = 0.05 + 0.96 = 1.01$ mH/km.
 
 ### Why not the others
-- **(A)** takes the diameter 1 cm. The great trap.
-- **(D)** forgets the inside. **(B)** both.
+- **(D)** leaves out the 0.05, the flux **inside** the copper. This is the main trap. It would be right for a thin tube, where nothing is inside.
+- **(A)** puts in the diameter instead of the radius: $60/1$. Typical slip, since the paper gives the diameter on purpose.
+- **(B)** makes both mistakes.
+
+"Per conductor" is important too. For the whole loop, there and back, it is twice as much.
 
 ```remember
-**Inside 0.05 mH/km, whatever the thickness.** Per loop: double.
+Solid wire: **0.05** for the inside. Given the diameter: **halve** it.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1999-q2.8', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -20116,17 +20475,38 @@ inductance (per conductor) in mH/km is
 ', solution_md = '**Answer: (C) $0.05 + 0.2\ln\dfrac{60}{0.5}$.**
 
 ### The idea
-Two parts: flux **inside** the wire (0.05, always) and outside it, up to the other wire.
+A current makes magnetic flux around a wire. **Inductance** says how much flux links the wire for each ampere. Part of the flux is outside the wire, up to the return conductor. A small part is inside the copper itself.
 
-### This question
-Radius 0.5 cm: option **(C)**.
+```formula
+$$L = 0.2\,\ln\frac{D}{r''}\ \text{mH/km} \qquad r'' = 0.7788\,r$$
+```
+
+The smaller radius $r''$ (the GMR) is a trick: it includes the flux inside the wire. For three phases $D$ is the geometric mean of the three distances (GMD).
+
+The question uses the older form, where the inside part is written separately as the number 0.05:
+
+```formula
+$$L = 0.05 + 0.2\,\ln\frac{D}{r}\ \text{mH/km}$$
+```
+
+Both are the same, because $0.2\ln\dfrac{1}{0.7788} = 0.05$.
+
+### This question, step by step
+1. The diameter is 1 cm, so the **radius** is $r = 0.5$ cm.
+2. The distance is $D = 60$ cm. Both in cm, so the units cancel.
+3. $L = 0.05 + 0.2\ln\dfrac{60}{0.5}$, option **(C)**.
+
+In numbers: $\ln120 = 4.79$, so $L = 0.05 + 0.96 = 1.01$ mH/km.
 
 ### Why not the others
-- **(A)** takes the diameter 1 cm. The great trap.
-- **(D)** forgets the inside. **(B)** both.
+- **(D)** leaves out the 0.05, the flux **inside** the copper. This is the main trap. It would be right for a thin tube, where nothing is inside.
+- **(A)** puts in the diameter instead of the radius: $60/1$. Typical slip, since the paper gives the diameter on purpose.
+- **(B)** makes both mistakes.
+
+"Per conductor" is important too. For the whole loop, there and back, it is twice as much.
 
 ```remember
-**Inside 0.05 mH/km, whatever the thickness.** Per loop: double.
+Solid wire: **0.05** for the inside. Given the diameter: **halve** it.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1999-q2.8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -21047,17 +21427,30 @@ Sizes multiply to the apparent power. The angle between the two decides how much
 ', '**Answer: (A) $f = (x + y)(\bar x + \bar y)$.**
 
 ### The idea
-XOR in other words: "at least one, but not both".
+The given function is **XOR**: $x\bar y + \bar xy$ is 1 when exactly one input is 1. We can say the same in another way: "at least one is 1" **and** "not both are 1".
 
-### This question
-Multiply: $x\bar y+\bar xy$ ✓. Option **(A)**.
+- At least one is 1: $x + y$.
+- Not both: $\bar x + \bar y$.
+
+```formula
+$$x\bar y + \bar xy = (x + y)(\bar x + \bar y)$$
+```
+
+### This question, step by step
+1. Multiply out option (A): $x\bar x + x\bar y + \bar xy + y\bar y$.
+2. $x\bar x = 0$ and $y\bar y = 0$: a thing cannot be true and false at once.
+3. Left: $x\bar y + \bar xy = f$. Option **(A)**.
 
 ### Why not the others
-- **(B)** the bracket is always 1, so f = 0. The great trap.
-- **(C)** is 1 only for 00: NOR. **(D)** no.
+- **(B)**: under the long bar stands $\bar x + \bar y + x + y$, which is always 1. With the bar it is always 0. This is the main trap, because it uses the same two brackets, but joined by a plus.
+- **(C)**: $\bar x\bar y$ is 1 only when both are 0. There XOR is 0.
+- **(D)** falls, since (A) is right.
+
+### Check
+Put $x = y = 1$: (A) gives $1\times0 = 0$ ✓. Put $x = 1, y = 0$: $1\times1 = 1$ ✓.
 
 ```remember
-**At least one: x + y. Not both: x̄ + ȳ.**
+XOR has two faces: sum of products $x\bar y + \bar xy$, product of sums $(x + y)(\bar x + \bar y)$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1999-q2.6', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -21065,17 +21458,30 @@ Multiply: $x\bar y+\bar xy$ ✓. Option **(A)**.
 ', solution_md = '**Answer: (A) $f = (x + y)(\bar x + \bar y)$.**
 
 ### The idea
-XOR in other words: "at least one, but not both".
+The given function is **XOR**: $x\bar y + \bar xy$ is 1 when exactly one input is 1. We can say the same in another way: "at least one is 1" **and** "not both are 1".
 
-### This question
-Multiply: $x\bar y+\bar xy$ ✓. Option **(A)**.
+- At least one is 1: $x + y$.
+- Not both: $\bar x + \bar y$.
+
+```formula
+$$x\bar y + \bar xy = (x + y)(\bar x + \bar y)$$
+```
+
+### This question, step by step
+1. Multiply out option (A): $x\bar x + x\bar y + \bar xy + y\bar y$.
+2. $x\bar x = 0$ and $y\bar y = 0$: a thing cannot be true and false at once.
+3. Left: $x\bar y + \bar xy = f$. Option **(A)**.
 
 ### Why not the others
-- **(B)** the bracket is always 1, so f = 0. The great trap.
-- **(C)** is 1 only for 00: NOR. **(D)** no.
+- **(B)**: under the long bar stands $\bar x + \bar y + x + y$, which is always 1. With the bar it is always 0. This is the main trap, because it uses the same two brackets, but joined by a plus.
+- **(C)**: $\bar x\bar y$ is 1 only when both are 0. There XOR is 0.
+- **(D)** falls, since (A) is right.
+
+### Check
+Put $x = y = 1$: (A) gives $1\times0 = 0$ ✓. Put $x = 1, y = 0$: $1\times1 = 1$ ✓.
 
 ```remember
-**At least one: x + y. Not both: x̄ + ȳ.**
+XOR has two faces: sum of products $x\bar y + \bar xy$, product of sums $(x + y)(\bar x + \bar y)$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1999-q2.6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -22551,17 +22957,24 @@ AB = 00 → 0, 01 → 0, 11 → φ, 10 → 0. The minimal product of sums functi
 ', '**Answer: (A) $A''C''$.**
 
 ### The idea
-For a product of sums group the **zeros**, with don''t cares where useful.
+A **Karnaugh map** is a truth table folded into a square, so that neighbours differ in **only one** letter. If two neighbours are both 1, that letter does not matter and drops out: $AB + A\bar B = A$. So we circle the 1s in groups of 2, 4 or 8, as large as possible. A larger group gives a shorter term.
 
-### This question
-Row C = 1: factor $C''$. A = 1: factor $A''$. Together $A''C''$. Option **(A)**.
+For a **product of sums** we do the same with the **zeros**. Each group of zeros gives a bracket that is 0 there. In the bracket every letter is written the other way round: where the group has $A = 1$, we write $\bar A$. The don''t cares (φ) may join as jokers.
+
+### This question, step by step
+1. The row C = 1 has only 0s and one φ. As a group: $C = 1$. Bracket: $(C'')$.
+2. The columns AB = 11 and 10 have 0s and φs in both rows. As a group: $A = 1$. Bracket: $(A'')$.
+3. All zeros are covered. $F = (A'')(C'') = A''C''$, option **(A)**.
+
+### Check
+$A''C''$ is 1 only for A = 0 and C = 0: the two cells AB = 00 and 01 in the row C = 0. Just there the map has its 1s ✓.
 
 ### Why not the others
-- **(B)** a sum. The great trap.
-- **(C)**, **(D)** without the bars.
+- **(B)** $A'' + C''$ joins the brackets with plus. This is the main trap. It would be 1 for A = 0, C = 1, where the map has 0.
+- **(D)** $AC$ and **(C)** $A + C$ forget to turn the letters round.
 
 ```remember
-**Single letters as factors: product of sums, too.**
+Zeros: group them, **turn the letters round**, and multiply the brackets.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2000-q2.4', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -22570,17 +22983,24 @@ AB = 00 → 0, 01 → 0, 11 → φ, 10 → 0. The minimal product of sums functi
 ', solution_md = '**Answer: (A) $A''C''$.**
 
 ### The idea
-For a product of sums group the **zeros**, with don''t cares where useful.
+A **Karnaugh map** is a truth table folded into a square, so that neighbours differ in **only one** letter. If two neighbours are both 1, that letter does not matter and drops out: $AB + A\bar B = A$. So we circle the 1s in groups of 2, 4 or 8, as large as possible. A larger group gives a shorter term.
 
-### This question
-Row C = 1: factor $C''$. A = 1: factor $A''$. Together $A''C''$. Option **(A)**.
+For a **product of sums** we do the same with the **zeros**. Each group of zeros gives a bracket that is 0 there. In the bracket every letter is written the other way round: where the group has $A = 1$, we write $\bar A$. The don''t cares (φ) may join as jokers.
+
+### This question, step by step
+1. The row C = 1 has only 0s and one φ. As a group: $C = 1$. Bracket: $(C'')$.
+2. The columns AB = 11 and 10 have 0s and φs in both rows. As a group: $A = 1$. Bracket: $(A'')$.
+3. All zeros are covered. $F = (A'')(C'') = A''C''$, option **(A)**.
+
+### Check
+$A''C''$ is 1 only for A = 0 and C = 0: the two cells AB = 00 and 01 in the row C = 0. Just there the map has its 1s ✓.
 
 ### Why not the others
-- **(B)** a sum. The great trap.
-- **(C)**, **(D)** without the bars.
+- **(B)** $A'' + C''$ joins the brackets with plus. This is the main trap. It would be 1 for A = 0, C = 1, where the map has 0.
+- **(D)** $AC$ and **(C)** $A + C$ forget to turn the letters round.
 
 ```remember
-**Single letters as factors: product of sums, too.**
+Zeros: group them, **turn the letters round**, and multiply the brackets.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2000-q2.4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -26509,18 +26929,31 @@ Half of 10 ms: 5 ms; each diode has one half cycle: 5 ms. Option **(A)**.
 ', '**Answer: (D) $100\sqrt3;\ \dfrac{-\hat i + \hat j - \hat k}{\sqrt3}$.**
 
 ### The idea
-The field points **downhill**: minus the slope. And put in the signs of the point.
+A ball rolls down where the hill is steepest. In the same way the electric field points **down** the potential hill, and it is as strong as the hill is steep:
+
+```formula
+$$\vec E = -\nabla V = -\left(\frac{\partial V}{\partial x}\hat i + \frac{\partial V}{\partial y}\hat j + \frac{\partial V}{\partial z}\hat k\right)$$
+```
+
+$\frac{\partial V}{\partial x}$ means: change only $x$, and treat the others as fixed numbers.
 
 ### This question, step by step
-1. $\vec E = -100(x,y,z)$
-2. At $(1,-1,1)$: $(-100,+100,-100)$, size $100\sqrt3$. Option **(D)**.
+1. $\dfrac{\partial V}{\partial x} = 100x$, $\dfrac{\partial V}{\partial y} = 100y$, $\dfrac{\partial V}{\partial z} = 100z$.
+2. With the minus: $\vec E = -100x\,\hat i - 100y\,\hat j - 100z\,\hat k$.
+3. At $(1, -1, 1)$: $\vec E = -100\,\hat i + 100\,\hat j - 100\,\hat k$. The $y$-part becomes plus, because $y$ is negative.
+4. Size: $100\sqrt{1 + 1 + 1} = 100\sqrt3$ V/m.
+5. Direction: divide the arrow by its length: $\dfrac{-\hat i + \hat j - \hat k}{\sqrt3}$. This is option **(D)**.
+
+### Check
+$V = 50\,(x^2 + y^2 + z^2)$ grows with the distance from the origin. So the origin is the bottom of a bowl. The field points downhill, to the origin. From $(1, -1, 1)$ this is the direction $(-1, +1, -1)$ ✓.
 
 ### Why not the others
-- **(C)** forgets that $y = -1$. The great trap.
-- **(A)**, **(B)** wrong size and no minus.
+- **(C)** has the right size, but it forgets that $y = -1$ turns the sign of the $\hat j$ part. This is the main trap.
+- **(B)** points uphill (the minus of the formula is missing), and it has the $\sqrt3$ below instead of above.
+- **(A)** gives only the size of one part.
 
 ```remember
-**The potential grows outwards, so E points to the origin.** Check: from (1,−1,1) to 0 is (−1,1,−1) ✓.
+Field = **minus** gradient: from high to low potential. Put the signs of the point in at the very end.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2001-q2.4', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -26528,18 +26961,31 @@ The field points **downhill**: minus the slope. And put in the signs of the poin
 ', solution_md = '**Answer: (D) $100\sqrt3;\ \dfrac{-\hat i + \hat j - \hat k}{\sqrt3}$.**
 
 ### The idea
-The field points **downhill**: minus the slope. And put in the signs of the point.
+A ball rolls down where the hill is steepest. In the same way the electric field points **down** the potential hill, and it is as strong as the hill is steep:
+
+```formula
+$$\vec E = -\nabla V = -\left(\frac{\partial V}{\partial x}\hat i + \frac{\partial V}{\partial y}\hat j + \frac{\partial V}{\partial z}\hat k\right)$$
+```
+
+$\frac{\partial V}{\partial x}$ means: change only $x$, and treat the others as fixed numbers.
 
 ### This question, step by step
-1. $\vec E = -100(x,y,z)$
-2. At $(1,-1,1)$: $(-100,+100,-100)$, size $100\sqrt3$. Option **(D)**.
+1. $\dfrac{\partial V}{\partial x} = 100x$, $\dfrac{\partial V}{\partial y} = 100y$, $\dfrac{\partial V}{\partial z} = 100z$.
+2. With the minus: $\vec E = -100x\,\hat i - 100y\,\hat j - 100z\,\hat k$.
+3. At $(1, -1, 1)$: $\vec E = -100\,\hat i + 100\,\hat j - 100\,\hat k$. The $y$-part becomes plus, because $y$ is negative.
+4. Size: $100\sqrt{1 + 1 + 1} = 100\sqrt3$ V/m.
+5. Direction: divide the arrow by its length: $\dfrac{-\hat i + \hat j - \hat k}{\sqrt3}$. This is option **(D)**.
+
+### Check
+$V = 50\,(x^2 + y^2 + z^2)$ grows with the distance from the origin. So the origin is the bottom of a bowl. The field points downhill, to the origin. From $(1, -1, 1)$ this is the direction $(-1, +1, -1)$ ✓.
 
 ### Why not the others
-- **(C)** forgets that $y = -1$. The great trap.
-- **(A)**, **(B)** wrong size and no minus.
+- **(C)** has the right size, but it forgets that $y = -1$ turns the sign of the $\hat j$ part. This is the main trap.
+- **(B)** points uphill (the minus of the formula is missing), and it has the $\sqrt3$ below instead of above.
+- **(A)** gives only the size of one part.
 
 ```remember
-**The potential grows outwards, so E points to the origin.** Check: from (1,−1,1) to 0 is (−1,1,−1) ✓.
+Field = **minus** gradient: from high to low potential. Put the signs of the point in at the very end.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2001-q2.4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -29143,18 +29589,27 @@ $\dfrac{(200/\sqrt2)^2}{50} = 400$ W. Option **(C)**.
 ', '**Answer: (B) $P + Q + R + S$.**
 
 ### The idea
-A NAND with joined inputs only inverts. And a NAND of two inverted signals is an OR.
+A NAND gate with both inputs tied together is an **inverter**: with $a = b$ we get $\overline{a\cdot a} = \bar a$. Examiners like to hide a NOT gate this way.
+
+The second tool is De Morgan''s rule: break the bar and change the sign, $\overline{\bar A\,\bar B} = A + B$. So inverted inputs into a NAND give an **OR**.
 
 ### This question, step by step
-1. $\overline{\bar P\bar Q} = P+Q$, the other $R+S$
-2. Inverted, then NAND again: OR of both. Option **(B)**.
+1. First column, tied NANDs: $\bar P, \bar Q, \bar R, \bar S$.
+2. Second column: $\overline{\bar P\bar Q} = P + Q$ and $\overline{\bar R\bar S} = R + S$.
+3. Third column, tied NANDs: $\overline{P + Q}$ and $\overline{R + S}$.
+4. Last NAND: again inverted inputs, so again an OR: $Y = (P + Q) + (R + S)$.
+5. $Y = P + Q + R + S$, option **(B)**.
+
+### Check
+All inputs 0: first column all 1, second 0 and 0, third 1 and 1, last $\overline{1\cdot1} = 0$. An OR gives 0 there too ✓. Option (A) would give 1.
 
 ### Why not the others
-- **(D)** an AND at the end. The great trap.
-- **(A)**, **(C)** forget the first inverters.
+- **(D) (P + Q)(R + S)** joins the halves with AND. This is the main trap. Test $P = 1$, the rest 0: the circuit gives 1, but (D) gives 0.
+- **(A)** is the NAND of all four.
+- **(C)** has bars where none are left.
 
 ```remember
-**Bubble at the input + NAND = OR.**
+Tied NAND = NOT. Inverters before a NAND = **OR**. Two columns together = OR.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2002-q2.10', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -29164,18 +29619,27 @@ A NAND with joined inputs only inverts. And a NAND of two inverted signals is an
 ', solution_md = '**Answer: (B) $P + Q + R + S$.**
 
 ### The idea
-A NAND with joined inputs only inverts. And a NAND of two inverted signals is an OR.
+A NAND gate with both inputs tied together is an **inverter**: with $a = b$ we get $\overline{a\cdot a} = \bar a$. Examiners like to hide a NOT gate this way.
+
+The second tool is De Morgan''s rule: break the bar and change the sign, $\overline{\bar A\,\bar B} = A + B$. So inverted inputs into a NAND give an **OR**.
 
 ### This question, step by step
-1. $\overline{\bar P\bar Q} = P+Q$, the other $R+S$
-2. Inverted, then NAND again: OR of both. Option **(B)**.
+1. First column, tied NANDs: $\bar P, \bar Q, \bar R, \bar S$.
+2. Second column: $\overline{\bar P\bar Q} = P + Q$ and $\overline{\bar R\bar S} = R + S$.
+3. Third column, tied NANDs: $\overline{P + Q}$ and $\overline{R + S}$.
+4. Last NAND: again inverted inputs, so again an OR: $Y = (P + Q) + (R + S)$.
+5. $Y = P + Q + R + S$, option **(B)**.
+
+### Check
+All inputs 0: first column all 1, second 0 and 0, third 1 and 1, last $\overline{1\cdot1} = 0$. An OR gives 0 there too ✓. Option (A) would give 1.
 
 ### Why not the others
-- **(D)** an AND at the end. The great trap.
-- **(A)**, **(C)** forget the first inverters.
+- **(D) (P + Q)(R + S)** joins the halves with AND. This is the main trap. Test $P = 1$, the rest 0: the circuit gives 1, but (D) gives 0.
+- **(A)** is the NAND of all four.
+- **(C)** has bars where none are left.
 
 ```remember
-**Bubble at the input + NAND = OR.**
+Tied NAND = NOT. Inverters before a NAND = **OR**. Two columns together = OR.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2002-q2.10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -29601,17 +30065,28 @@ Up and down the $j\omega$ axis: option **(B)**.
 ', '**Answer: (C) 5 V.**
 
 ### The idea
-The picture frightens with four L and C. But the question asks only for the **steady state** on DC. Coils: wires. Capacitors: gaps. Left are two resistors.
+After a long time on dc nothing changes any more. No change means:
 
-### This question
-10 V over $1+1\ \Omega$: 5 V on the lower. Option **(C)**.
+- a **capacitor** takes no current ($i = C\,dv/dt = 0$): it is an **open** circuit.
+- a **coil** has no voltage ($v = L\,di/dt = 0$): it is just a **wire**.
+
+The circuit has two coils and two capacitors. A full solution would be long. But the question asks only for the end, and there the circuit is quite simple.
+
+### This question, step by step
+1. Replace both 1 mH coils by wires. Take out both capacitors.
+2. What is left is one loop: 10 V, 1 Ω, 1 Ω.
+3. Current: $10/2 = 5$ A.
+4. $v_c$ lies across the last 1 Ω: $5\times1 = $ **5 V**, option **(C)**.
 
 ### Why not the others
-- **(B) 10 V** forgets the first 1 Ω. The trap.
-- **(A) 0** the first moment. **(D)** no.
+- **(B) 10 V** forgets the drop in the first resistor. This is the main trap. It would be right if there were no resistor beside the last capacitor.
+- **(A) 0 V** is the value just after closing. Or one thinks that the second capacitor blocks the current. But it has a coil **beside** it, and that is a wire for dc.
+- **(D) 2.5 V** is a quarter of the supply. With two equal resistors it must be a half.
+
+The capacitor that lies beside the coil ends with 0 V, since the coil has no voltage.
 
 ```remember
-**Read what is asked.** Steady state: strike out L and C, done in ten seconds.
+"Steady state" with dc: throw out the capacitors, short the coils, **then** use Ohm''s law.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2002-q2.24', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -29621,17 +30096,28 @@ The picture frightens with four L and C. But the question asks only for the **st
 ', solution_md = '**Answer: (C) 5 V.**
 
 ### The idea
-The picture frightens with four L and C. But the question asks only for the **steady state** on DC. Coils: wires. Capacitors: gaps. Left are two resistors.
+After a long time on dc nothing changes any more. No change means:
 
-### This question
-10 V over $1+1\ \Omega$: 5 V on the lower. Option **(C)**.
+- a **capacitor** takes no current ($i = C\,dv/dt = 0$): it is an **open** circuit.
+- a **coil** has no voltage ($v = L\,di/dt = 0$): it is just a **wire**.
+
+The circuit has two coils and two capacitors. A full solution would be long. But the question asks only for the end, and there the circuit is quite simple.
+
+### This question, step by step
+1. Replace both 1 mH coils by wires. Take out both capacitors.
+2. What is left is one loop: 10 V, 1 Ω, 1 Ω.
+3. Current: $10/2 = 5$ A.
+4. $v_c$ lies across the last 1 Ω: $5\times1 = $ **5 V**, option **(C)**.
 
 ### Why not the others
-- **(B) 10 V** forgets the first 1 Ω. The trap.
-- **(A) 0** the first moment. **(D)** no.
+- **(B) 10 V** forgets the drop in the first resistor. This is the main trap. It would be right if there were no resistor beside the last capacitor.
+- **(A) 0 V** is the value just after closing. Or one thinks that the second capacitor blocks the current. But it has a coil **beside** it, and that is a wire for dc.
+- **(D) 2.5 V** is a quarter of the supply. With two equal resistors it must be a half.
+
+The capacitor that lies beside the coil ends with 0 V, since the coil has no voltage.
 
 ```remember
-**Read what is asked.** Steady state: strike out L and C, done in ten seconds.
+"Steady state" with dc: throw out the capacitors, short the coils, **then** use Ohm''s law.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2002-q2.24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -31091,19 +31577,26 @@ $\varepsilon_{r2} = 4$ and $t_2 = 1$ mm. The voltage of the conducting foil is
 ', '**Answer: (B) 60 V.**
 
 ### The idea
-Two capacitors in a row carry the same charge. The **smaller** gets the larger voltage.
+Two layers with a metal foil in between are two capacitors in **series**. The same charge sits on both. Because $V = Q/C$, the **smaller** capacitor gets the **larger** voltage. For equal areas only $\varepsilon_r/t$ counts.
 
 ### This question, step by step
-1. $C\propto\dfrac{\varepsilon_r}{t}$: 6 and 4
-2. First gets $\dfrac{4}{10}\cdot100 = 40$ V
-3. Foil: $100-40 = 60$ V. Option **(B)**.
+1. Upper layer: $C_1 \propto 3/0.5 = 6$.
+2. Lower layer: $C_2 \propto 4/1 = 4$.
+3. The voltages share in the opposite ratio: $V_1 : V_2 = 4 : 6$.
+4. Of 100 V: $V_1 = 40$ V, $V_2 = 60$ V.
+5. The foil lies above the lower layer, whose other side is at 0 V. So the foil is at **60 V**, option **(B)**.
+
+### Check
+Fields: $40/0.5 = 80$ V/mm and $60/1 = 60$ V/mm. Then $3\times80 = 240$ and $4\times60 = 240$: the same $D$ ✓.
 
 ### Why not the others
-- 40 V would be the trap (voltage **over** the first, not of the foil).
-- **(C)**, **(D)** only by thickness. **(A)** no.
+- **(C) 67** and **(D) 33** share by the thickness alone, 1 : 2, and forget the permittivities. (C) is the main trap.
+- **(A) 52** fits no correct ratio.
+
+One would easily answer 40 V, the voltage **across** the upper layer. The question asks for the voltage **of the foil**, counted from zero.
 
 ```remember
-**Foil against 0 V = voltage of the lower capacitor.** Leakage resistance does not matter in the first moment.
+Series capacitors: the **small** one takes the **large** voltage.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q40', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -31113,19 +31606,26 @@ $\varepsilon_{r2} = 4$ and $t_2 = 1$ mm. The voltage of the conducting foil is
 ', solution_md = '**Answer: (B) 60 V.**
 
 ### The idea
-Two capacitors in a row carry the same charge. The **smaller** gets the larger voltage.
+Two layers with a metal foil in between are two capacitors in **series**. The same charge sits on both. Because $V = Q/C$, the **smaller** capacitor gets the **larger** voltage. For equal areas only $\varepsilon_r/t$ counts.
 
 ### This question, step by step
-1. $C\propto\dfrac{\varepsilon_r}{t}$: 6 and 4
-2. First gets $\dfrac{4}{10}\cdot100 = 40$ V
-3. Foil: $100-40 = 60$ V. Option **(B)**.
+1. Upper layer: $C_1 \propto 3/0.5 = 6$.
+2. Lower layer: $C_2 \propto 4/1 = 4$.
+3. The voltages share in the opposite ratio: $V_1 : V_2 = 4 : 6$.
+4. Of 100 V: $V_1 = 40$ V, $V_2 = 60$ V.
+5. The foil lies above the lower layer, whose other side is at 0 V. So the foil is at **60 V**, option **(B)**.
+
+### Check
+Fields: $40/0.5 = 80$ V/mm and $60/1 = 60$ V/mm. Then $3\times80 = 240$ and $4\times60 = 240$: the same $D$ ✓.
 
 ### Why not the others
-- 40 V would be the trap (voltage **over** the first, not of the foil).
-- **(C)**, **(D)** only by thickness. **(A)** no.
+- **(C) 67** and **(D) 33** share by the thickness alone, 1 : 2, and forget the permittivities. (C) is the main trap.
+- **(A) 52** fits no correct ratio.
+
+One would easily answer 40 V, the voltage **across** the upper layer. The question asks for the voltage **of the foil**, counted from zero.
 
 ```remember
-**Foil against 0 V = voltage of the lower capacitor.** Leakage resistance does not matter in the first moment.
+Series capacitors: the **small** one takes the **large** voltage.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -31761,19 +32261,27 @@ point along the feeder is
 ', '**Answer: (A) 225.89 V.**
 
 ### The idea
-Current comes from both ends and meets somewhere: there the voltage is lowest. Find that point, give it 220 V.
+A line fed from **both** ends is like a canal with water coming in from two sides. Somewhere in between the two streams meet. At this meeting point the voltage is **lowest**, because from both sides it is downhill. So the way is: find the currents, find the meeting point, and set its voltage to 220 V.
+
+The loads directly at P and Q (10 A and 15 A) do not run through the feeder. They can be ignored.
 
 ### This question, step by step
-1. $0.1x+0.15(x-20)+0.2(x-50) = 3$: $x = 35.6$ A
-2. Sections: 35.6, 15.6, −14.4: the direction turns at S: lowest
-3. $V_P = 220+3.56+2.33 = 225.89$. Option **(A)**.
+1. Let $x$ be the current from P to R. After R it is $x - 20$, after S it is $x - 50$.
+2. The drops along the way add up to 3 V: $0.1x + 0.15(x - 20) + 0.2(x - 50) = 3$.
+3. $0.45x = 16$, so $x = 35.56$ A.
+4. R to S: 15.56 A, still forwards. S to Q: −14.44 A, so it comes from Q. The streams meet at **S**.
+5. $V_P = 220 + 0.1\times35.56 + 0.15\times15.56 = 220 + 3.56 + 2.33 = $ **225.89 V**, option **(A)**.
+
+### Check
+From the other side: $V_Q = 225.89 - 3 = 222.89$ V, and $222.89 - 0.2\times14.44 = 220.0$ V at S ✓.
 
 ### Why not the others
-- **(B) 222.89** is $V_Q$. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 222.89 V** is $V_Q$. This is the main trap: right work, wrong end.
+- **(C) 220 V** is the lowest voltage itself.
+- **(D) 228.58 V** fits neither end.
 
 ```remember
-**Lowest point: where the current changes its sign.** Loads right at P and Q do not matter.
+The current **changes its sign** at the point of lowest voltage.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2003-q53', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -31785,19 +32293,27 @@ point along the feeder is
 ', solution_md = '**Answer: (A) 225.89 V.**
 
 ### The idea
-Current comes from both ends and meets somewhere: there the voltage is lowest. Find that point, give it 220 V.
+A line fed from **both** ends is like a canal with water coming in from two sides. Somewhere in between the two streams meet. At this meeting point the voltage is **lowest**, because from both sides it is downhill. So the way is: find the currents, find the meeting point, and set its voltage to 220 V.
+
+The loads directly at P and Q (10 A and 15 A) do not run through the feeder. They can be ignored.
 
 ### This question, step by step
-1. $0.1x+0.15(x-20)+0.2(x-50) = 3$: $x = 35.6$ A
-2. Sections: 35.6, 15.6, −14.4: the direction turns at S: lowest
-3. $V_P = 220+3.56+2.33 = 225.89$. Option **(A)**.
+1. Let $x$ be the current from P to R. After R it is $x - 20$, after S it is $x - 50$.
+2. The drops along the way add up to 3 V: $0.1x + 0.15(x - 20) + 0.2(x - 50) = 3$.
+3. $0.45x = 16$, so $x = 35.56$ A.
+4. R to S: 15.56 A, still forwards. S to Q: −14.44 A, so it comes from Q. The streams meet at **S**.
+5. $V_P = 220 + 0.1\times35.56 + 0.15\times15.56 = 220 + 3.56 + 2.33 = $ **225.89 V**, option **(A)**.
+
+### Check
+From the other side: $V_Q = 225.89 - 3 = 222.89$ V, and $222.89 - 0.2\times14.44 = 220.0$ V at S ✓.
 
 ### Why not the others
-- **(B) 222.89** is $V_Q$. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 222.89 V** is $V_Q$. This is the main trap: right work, wrong end.
+- **(C) 220 V** is the lowest voltage itself.
+- **(D) 228.58 V** fits neither end.
 
 ```remember
-**Lowest point: where the current changes its sign.** Loads right at P and Q do not matter.
+The current **changes its sign** at the point of lowest voltage.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2003-q53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -35455,18 +35971,31 @@ filled with two layers of dielectric: $\varepsilon_r = 4$, 6 mm thick, and $\var
 ', '**Answer: (D) 257 pF.**
 
 ### The idea
-A layer with $\varepsilon_r$ counts like an air gap that is $\varepsilon_r$ times thinner. So turn all into air.
+A layer of thickness $d$ with permittivity $\varepsilon_r$ holds only $1/\varepsilon_r$ of the field. So for the voltage it counts like an **air gap** of $d/\varepsilon_r$. For layers one above the other we just add these air gaps:
+
+```formula
+$$C = \frac{\varepsilon_0A}{d_1/\varepsilon_1 + d_2/\varepsilon_2}$$
+```
 
 ### This question, step by step
-1. $\dfrac64+\dfrac82 = 5.5$ mm of air
-2. $\dfrac{8.85\cdot0.16}{0.0055} = 257$ pF. Option **(D)**.
+1. Area: $0.4\times0.4 = 0.16$ m². So $\varepsilon_0A = 8.85\times10^{-12}\times0.16 = 1.416\times10^{-12}$.
+2. First layer as air: $6/4 = 1.5$ mm.
+3. Second layer as air: $8/2 = 4$ mm.
+4. Together 5.5 mm $= 5.5\times10^{-3}$ m.
+5. $C = \dfrac{1.416\times10^{-12}}{5.5\times10^{-3}} = 257\times10^{-12}$ F $= $ **257 pF**, option **(D)**.
+
+### Check
+Without a calculator: $1.416/5.5$ is about a quarter: 0.26. So 260 pF ✓.
 
 ### Why not the others
-- **(A) 1298** adds the two: parallel. The great trap.
-- **(B)**, **(C)** each layer alone.
+- **(B) 944 pF** is the first layer alone: $1.416/1.5$.
+- **(C) 354 pF** is the second layer alone: $1.416/4$. The total of a series circuit must be **smaller** than each part. So both fall at once.
+- **(A) 1298 pF** is their sum, $944 + 354$: parallel instead of series. This is the main trap.
+
+All four options are made from the same two numbers. So the whole question is: series or parallel?
 
 ```remember
-$C = \dfrac{\varepsilon_0A}{\sum d/\varepsilon_r}$. **In a row the result is smaller than each one.**
+Layers one above the other: **add the air gaps** $d/\varepsilon_r$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q2', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -35476,18 +36005,31 @@ filled with two layers of dielectric: $\varepsilon_r = 4$, 6 mm thick, and $\var
 ', solution_md = '**Answer: (D) 257 pF.**
 
 ### The idea
-A layer with $\varepsilon_r$ counts like an air gap that is $\varepsilon_r$ times thinner. So turn all into air.
+A layer of thickness $d$ with permittivity $\varepsilon_r$ holds only $1/\varepsilon_r$ of the field. So for the voltage it counts like an **air gap** of $d/\varepsilon_r$. For layers one above the other we just add these air gaps:
+
+```formula
+$$C = \frac{\varepsilon_0A}{d_1/\varepsilon_1 + d_2/\varepsilon_2}$$
+```
 
 ### This question, step by step
-1. $\dfrac64+\dfrac82 = 5.5$ mm of air
-2. $\dfrac{8.85\cdot0.16}{0.0055} = 257$ pF. Option **(D)**.
+1. Area: $0.4\times0.4 = 0.16$ m². So $\varepsilon_0A = 8.85\times10^{-12}\times0.16 = 1.416\times10^{-12}$.
+2. First layer as air: $6/4 = 1.5$ mm.
+3. Second layer as air: $8/2 = 4$ mm.
+4. Together 5.5 mm $= 5.5\times10^{-3}$ m.
+5. $C = \dfrac{1.416\times10^{-12}}{5.5\times10^{-3}} = 257\times10^{-12}$ F $= $ **257 pF**, option **(D)**.
+
+### Check
+Without a calculator: $1.416/5.5$ is about a quarter: 0.26. So 260 pF ✓.
 
 ### Why not the others
-- **(A) 1298** adds the two: parallel. The great trap.
-- **(B)**, **(C)** each layer alone.
+- **(B) 944 pF** is the first layer alone: $1.416/1.5$.
+- **(C) 354 pF** is the second layer alone: $1.416/4$. The total of a series circuit must be **smaller** than each part. So both fall at once.
+- **(A) 1298 pF** is their sum, $944 + 354$: parallel instead of series. This is the main trap.
+
+All four options are made from the same two numbers. So the whole question is: series or parallel?
 
 ```remember
-$C = \dfrac{\varepsilon_0A}{\sum d/\varepsilon_r}$. **In a row the result is smaller than each one.**
+Layers one above the other: **add the air gaps** $d/\varepsilon_r$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -36526,39 +37068,65 @@ Look at the unit of the constant: V per **(rad/s)** → speed → one $s$ if the
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A bipolar junction transistor (BJT) is used as a power control switch by biasing it in the cut-off region (OFF state) or in the saturation region (ON...', 'A bipolar junction transistor (BJT) is used as a power control switch by biasing it in the cut-off region (OFF state)
 or in the saturation region (ON state). In the ON state, for the BJT
-', '**Answer: (D) both junctions are forward biased.**
+', '**Answer: (D) both the base-emitter and base-collector junctions are forward biased.**
 
 ### The idea
-As a switch the BJT is driven so hard that it is flooded. Then both junctions conduct and only about 0.2 V remain.
+A BJT has two junctions, base-emitter and base-collector. Each can be forward or reverse biased, so there are four states:
 
-### This question
-Saturation: both forward: option **(D)**.
+| Base-emitter | Base-collector | State |
+|---|---|---|
+| reverse | reverse | cut-off: switch **off** |
+| forward | reverse | active: **amplifier** |
+| forward | forward | saturation: switch **on** |
+| reverse | forward | inverse, hardly used |
+
+As a switch only two of them are used: cut-off and saturation. In saturation so much base current is given that the collector voltage falls **below** the base voltage. Then the base-collector junction, too, is forward biased.
+
+### This question, step by step
+1. ON state = saturation.
+2. The base-emitter junction is forward biased, because base current flows.
+3. The collector is at about 0.2 V and the base at about 0.7 V. So the base (P) is higher than the collector (N): forward biased.
+4. **Both** are forward biased, option **(D)**.
 
 ### Why not the others
-- **(C)** the **active** region: for amplifiers. The great trap.
-- **(A)** off. **(B)** used backwards.
+- **(C)** base-emitter forward, base-collector reverse is the **active** region. This is the main trap, because it is what everybody learns first, for the amplifier. As a switch it would be bad: high voltage and high current together make much heat.
+- **(A)** both reverse is the **OFF** state.
+- **(B)** is the inverse state.
 
 ```remember
-**Both back: off. Both forward: on. One each: amplifier.**
+Switch on: **both forward**. Switch off: both reverse. Amplifier: one of each.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A bipolar junction transistor (BJT) is used as a power control switch by biasing it in the cut-off region (OFF state) or in the saturation region (ON...'), stem_md = 'A bipolar junction transistor (BJT) is used as a power control switch by biasing it in the cut-off region (OFF state)
 or in the saturation region (ON state). In the ON state, for the BJT
-', solution_md = '**Answer: (D) both junctions are forward biased.**
+', solution_md = '**Answer: (D) both the base-emitter and base-collector junctions are forward biased.**
 
 ### The idea
-As a switch the BJT is driven so hard that it is flooded. Then both junctions conduct and only about 0.2 V remain.
+A BJT has two junctions, base-emitter and base-collector. Each can be forward or reverse biased, so there are four states:
 
-### This question
-Saturation: both forward: option **(D)**.
+| Base-emitter | Base-collector | State |
+|---|---|---|
+| reverse | reverse | cut-off: switch **off** |
+| forward | reverse | active: **amplifier** |
+| forward | forward | saturation: switch **on** |
+| reverse | forward | inverse, hardly used |
+
+As a switch only two of them are used: cut-off and saturation. In saturation so much base current is given that the collector voltage falls **below** the base voltage. Then the base-collector junction, too, is forward biased.
+
+### This question, step by step
+1. ON state = saturation.
+2. The base-emitter junction is forward biased, because base current flows.
+3. The collector is at about 0.2 V and the base at about 0.7 V. So the base (P) is higher than the collector (N): forward biased.
+4. **Both** are forward biased, option **(D)**.
 
 ### Why not the others
-- **(C)** the **active** region: for amplifiers. The great trap.
-- **(A)** off. **(B)** used backwards.
+- **(C)** base-emitter forward, base-collector reverse is the **active** region. This is the main trap, because it is what everybody learns first, for the amplifier. As a switch it would be bad: high voltage and high current together make much heat.
+- **(A)** both reverse is the **OFF** state.
+- **(B)** is the inverse state.
 
 ```remember
-**Both back: off. Both forward: on. One each: amplifier.**
+Switch on: **both forward**. Switch off: both reverse. Amplifier: one of each.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -38702,19 +39270,32 @@ system has a damping ratio of 0.7 and an undamped natural frequency $\omega_n$ o
 ', '**Answer: (D) 25 and 0.2.**
 
 ### The idea
-Write the bottom of the closed loop and compare it letter by letter with $s^2+2\zeta\omega_ns+\omega_n^2$.
+Bring every second-order loop to the standard form and compare:
+
+```formula
+$$s^2 + 2\zeta\omega_n\,s + \omega_n^2$$
+```
+
+The last number gives $\omega_n$, how fast it wants to swing. The middle one gives the damping ζ, how quickly the swing dies.
+
+The feedback path here is $1 + sP$. The part $sP$ feeds back the **speed** of the output. It works like a brake: the faster the output moves, the harder it is held. So $P$ adds damping.
 
 ### This question, step by step
-1. $s^2+(2+KP)s+K$
-2. $K = 25$
-3. $2+25P = 2\times0.7\times5 = 7\Rightarrow P = 0.2$. Option **(D)**.
+1. $1 + GH = 0$: $s(s + 2) + K(1 + sP) = 0$.
+2. Sort: $s^2 + (2 + KP)s + K = 0$.
+3. Last number: $K = \omega_n^2 = 25$.
+4. Middle: $2\zeta\omega_n = 2\times0.7\times5 = 7$. So $2 + 25P = 7$.
+5. $P = 0.2$. Option **(D)**: 25 and 0.2.
+
+### Check
+Without the brake ($P = 0$): $2\zeta\times5 = 2$, ζ = 0.2, much swinging. With it: 0.7 ✓.
 
 ### Why not the others
-- **(C) 0.3** $\approx\dfrac7{25}$: forgets the 2 the motor already has. The great trap.
-- **(A)**, **(B)** $K$ must be $\omega_n^2$.
+- **(A)** and **(B)** have $K = 20$. Then $\omega_n = 4.5$, not 5. Both fall after one line.
+- **(C)** 25 and 0.3: the middle would be $2 + 7.5 = 9.5$, ζ = 0.95. This is the main trap for those who forget the 2 of the motor: $7/25 = 0.28 \approx 0.3$.
 
 ```remember
-**Speed feedback $P$ touches only the damping, not $\omega_n$.**
+$K$ sets the **speed**, the rate feedback $P$ sets the **damping**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q74', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -38725,19 +39306,32 @@ system has a damping ratio of 0.7 and an undamped natural frequency $\omega_n$ o
 ', solution_md = '**Answer: (D) 25 and 0.2.**
 
 ### The idea
-Write the bottom of the closed loop and compare it letter by letter with $s^2+2\zeta\omega_ns+\omega_n^2$.
+Bring every second-order loop to the standard form and compare:
+
+```formula
+$$s^2 + 2\zeta\omega_n\,s + \omega_n^2$$
+```
+
+The last number gives $\omega_n$, how fast it wants to swing. The middle one gives the damping ζ, how quickly the swing dies.
+
+The feedback path here is $1 + sP$. The part $sP$ feeds back the **speed** of the output. It works like a brake: the faster the output moves, the harder it is held. So $P$ adds damping.
 
 ### This question, step by step
-1. $s^2+(2+KP)s+K$
-2. $K = 25$
-3. $2+25P = 2\times0.7\times5 = 7\Rightarrow P = 0.2$. Option **(D)**.
+1. $1 + GH = 0$: $s(s + 2) + K(1 + sP) = 0$.
+2. Sort: $s^2 + (2 + KP)s + K = 0$.
+3. Last number: $K = \omega_n^2 = 25$.
+4. Middle: $2\zeta\omega_n = 2\times0.7\times5 = 7$. So $2 + 25P = 7$.
+5. $P = 0.2$. Option **(D)**: 25 and 0.2.
+
+### Check
+Without the brake ($P = 0$): $2\zeta\times5 = 2$, ζ = 0.2, much swinging. With it: 0.7 ✓.
 
 ### Why not the others
-- **(C) 0.3** $\approx\dfrac7{25}$: forgets the 2 the motor already has. The great trap.
-- **(A)**, **(B)** $K$ must be $\omega_n^2$.
+- **(A)** and **(B)** have $K = 20$. Then $\omega_n = 4.5$, not 5. Both fall after one line.
+- **(C)** 25 and 0.3: the middle would be $2 + 7.5 = 9.5$, ζ = 0.95. This is the main trap for those who forget the 2 of the motor: $7/25 = 0.28 \approx 0.3$.
 
 ```remember
-**Speed feedback $P$ touches only the damping, not $\omega_n$.**
+$K$ sets the **speed**, the rate feedback $P$ sets the **damping**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q74', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -41284,16 +41878,30 @@ $2^4 = 16$, $2^8 = 256$, $2^{10} = 1024$, $2^{12} = 4096$, $2^{16} = 65\,536$.
 ', '**Answer: (A) a parabola.**
 
 ### The idea
-A switched-on MOSFET is a resistor: loss $I^2R$.
+How does the heat in a switched-on device grow when the current grows? That depends on what the device looks like from outside.
 
-### This question
-A square: parabola: option **(A)**.
+- A **MOSFET** that is on is just a channel of semiconductor, a **resistance** $R_{DS(on)}$. Its voltage grows with the current.
+- A diode, thyristor or IGBT has a junction. Its voltage stays at about 1 V, almost whatever the current is.
+
+```formula
+MOSFET: $P = I^2R_{DS(on)}$
+
+Diode, thyristor, IGBT: $P \approx V_{on}\,I$
+```
+
+### This question, step by step
+1. For the MOSFET, power is a constant times $I^2$.
+2. The curve $y = a\,x^2$ is a **parabola**, option **(A)**.
+3. Twice the current makes four times the heat.
 
 ### Why not the others
-**(B)** a straight line fits a device with constant drop: diode, thyristor, IGBT. The great trap. **(C)**, **(D)** no.
+- **(B) a straight line** is right for a device with a constant drop, such as a diode. This is the main trap.
+- **(C) a hyperbola** and **(D) a decaying function** would mean less loss at more current. That is never so.
+
+This explains where each one is used. At small currents and low voltage the MOSFET wins. At large currents and high voltage the IGBT is better, because its loss grows only in a straight line.
 
 ```remember
-**Resistor: I². Constant drop: I.** So at high current the IGBT wins.
+MOSFET = resistor = **parabola**. IGBT = battery = nearly a **line**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q28', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -41301,16 +41909,30 @@ A square: parabola: option **(A)**.
 ', solution_md = '**Answer: (A) a parabola.**
 
 ### The idea
-A switched-on MOSFET is a resistor: loss $I^2R$.
+How does the heat in a switched-on device grow when the current grows? That depends on what the device looks like from outside.
 
-### This question
-A square: parabola: option **(A)**.
+- A **MOSFET** that is on is just a channel of semiconductor, a **resistance** $R_{DS(on)}$. Its voltage grows with the current.
+- A diode, thyristor or IGBT has a junction. Its voltage stays at about 1 V, almost whatever the current is.
+
+```formula
+MOSFET: $P = I^2R_{DS(on)}$
+
+Diode, thyristor, IGBT: $P \approx V_{on}\,I$
+```
+
+### This question, step by step
+1. For the MOSFET, power is a constant times $I^2$.
+2. The curve $y = a\,x^2$ is a **parabola**, option **(A)**.
+3. Twice the current makes four times the heat.
 
 ### Why not the others
-**(B)** a straight line fits a device with constant drop: diode, thyristor, IGBT. The great trap. **(C)**, **(D)** no.
+- **(B) a straight line** is right for a device with a constant drop, such as a diode. This is the main trap.
+- **(C) a hyperbola** and **(D) a decaying function** would mean less loss at more current. That is never so.
+
+This explains where each one is used. At small currents and low voltage the MOSFET wins. At large currents and high voltage the IGBT is better, because its loss grows only in a straight line.
 
 ```remember
-**Resistor: I². Constant drop: I.** So at high current the IGBT wins.
+MOSFET = resistor = **parabola**. IGBT = battery = nearly a **line**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -41674,17 +42296,32 @@ field $|E|$ along $x$ is
 ', '**Answer: (A) zero from 0 to $X_1$; constant from $X_1$ to $X_2$; falling to zero from $X_2$ to $X_3$.**
 
 ### The idea
-The field changes only where charge sits. Metal inside: 0. At its skin a jump. In the dielectric no charge: stays. In the semiconductor the minus charge eats it up bit by bit.
+The field changes only where there is charge. This is Gauss''s law along a line:
 
-### This question
-Option **(A)**.
+```formula
+$$\frac{dE}{dx} = \frac{\rho}{\varepsilon}$$
+```
+
+In words: the slope of the field curve is the charge density. No charge: flat. Positive charge: rising. Negative charge: falling. A thin sheet of charge: a **jump**.
+
+### This question, step by step
+1. **Metal, 0 to X1**: inside a conductor the field is zero.
+2. **At X1**: a sheet of positive charge. The field jumps up.
+3. **Dielectric, X1 to X2**: no charge. The field stays constant.
+4. **Semiconductor, X2 to X3**: negative charge. The field falls. At X3 all field lines have ended, so it is zero.
+5. This is option **(A)**.
+
+The charge gets thinner towards X3. So the fall is steep at first and then gentle.
 
 ### Why not the others
-- **(D)** falls already in the dielectric: the great trap: no charge, no change.
-- **(B)**, **(C)** field inside metal: never.
+- **(B)** has a constant field inside the **metal**. Never in a conductor at rest. This is the main trap.
+- **(C)** lets it rise inside the metal. For this there would have to be charge inside. But it sits on the surface.
+- **(D)** lets it fall in the dielectric, where there is no charge.
+
+You will meet this picture again in the MOS transistor.
 
 ```remember
-$\dfrac{dE}{dx} = \dfrac{\rho}{\varepsilon}$. This is the MOS capacitor.
+Slope of $E$ = **charge**. Metal: zero. No charge: flat.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q35', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -41695,17 +42332,32 @@ field $|E|$ along $x$ is
 ', solution_md = '**Answer: (A) zero from 0 to $X_1$; constant from $X_1$ to $X_2$; falling to zero from $X_2$ to $X_3$.**
 
 ### The idea
-The field changes only where charge sits. Metal inside: 0. At its skin a jump. In the dielectric no charge: stays. In the semiconductor the minus charge eats it up bit by bit.
+The field changes only where there is charge. This is Gauss''s law along a line:
 
-### This question
-Option **(A)**.
+```formula
+$$\frac{dE}{dx} = \frac{\rho}{\varepsilon}$$
+```
+
+In words: the slope of the field curve is the charge density. No charge: flat. Positive charge: rising. Negative charge: falling. A thin sheet of charge: a **jump**.
+
+### This question, step by step
+1. **Metal, 0 to X1**: inside a conductor the field is zero.
+2. **At X1**: a sheet of positive charge. The field jumps up.
+3. **Dielectric, X1 to X2**: no charge. The field stays constant.
+4. **Semiconductor, X2 to X3**: negative charge. The field falls. At X3 all field lines have ended, so it is zero.
+5. This is option **(A)**.
+
+The charge gets thinner towards X3. So the fall is steep at first and then gentle.
 
 ### Why not the others
-- **(D)** falls already in the dielectric: the great trap: no charge, no change.
-- **(B)**, **(C)** field inside metal: never.
+- **(B)** has a constant field inside the **metal**. Never in a conductor at rest. This is the main trap.
+- **(C)** lets it rise inside the metal. For this there would have to be charge inside. But it sits on the surface.
+- **(D)** lets it fall in the dielectric, where there is no charge.
+
+You will meet this picture again in the MOS transistor.
 
 ```remember
-$\dfrac{dE}{dx} = \dfrac{\rho}{\varepsilon}$. This is the MOS capacitor.
+Slope of $E$ = **charge**. Metal: zero. No charge: flat.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -43379,19 +44031,30 @@ measured resistance of 90 Ω. The percentage error in the measurement is
 ', '**Answer: (C) 4.5%.**
 
 ### The idea
-Voltmeter on $R$: the ammeter reads too much, by what the voltmeter takes. The ammeter''s own 0.01 Ω does not matter here.
+To find $R$ we need its voltage and its current at the same time. But one of the two meters always disturbs the other.
+
+Here the voltmeter sits directly across $R$. So its reading, 180 V, is right. But the ammeter stands in front of both. It carries the current of $R$ **plus** the small current of the voltmeter. So it reads too much, and $V/I$ becomes too **small**.
+
+```formula
+$$\text{error} = \frac{\text{measured} - \text{true}}{\text{true}}$$
+```
 
 ### This question, step by step
-1. $\dfrac{180}{2000} = 0.09$ A
-2. True: $\dfrac{180}{1.91} = 94.24\ \Omega$
-3. $\dfrac{90-94.24}{94.24} = -4.5\%$. Option **(C)**.
+1. Current of the voltmeter: $180 \div 2000 = 0.09$ A.
+2. Real current of $R$: $2 - 0.09 = 1.91$ A.
+3. True $R = 180 \div 1.91 = 94.24$ Ω.
+4. Measured: $180 \div 2 = 90$ Ω.
+5. Error: $\dfrac{90 - 94.24}{94.24} = -0.045$. That is **4.5%** too low, option **(C)**.
+
+Quick way: the error is the voltmeter''s share of the current, $0.09/2 = 4.5\%$ ✓.
 
 ### Why not the others
-- **(D) 4.71** divides by 90, the measured value. The great trap: error is counted on the **true** value.
-- **(A)**, **(B)** half.
+- **(D) 4.71%** divides by the measured 90 Ω instead of the true value. This is the main trap.
+- **(A) 2.25%** is half of the right value.
+- The ammeter''s 0.01 Ω is not needed: the voltmeter does not include it in this connection.
 
 ```remember
-**Short way: 0.09 ÷ 2 = 4.5%.** The share of the current that went astray.
+Voltmeter directly across $R$: good for **small** $R$. Ammeter directly in series with $R$: good for **large** $R$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q66', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -43401,19 +44064,30 @@ measured resistance of 90 Ω. The percentage error in the measurement is
 ', solution_md = '**Answer: (C) 4.5%.**
 
 ### The idea
-Voltmeter on $R$: the ammeter reads too much, by what the voltmeter takes. The ammeter''s own 0.01 Ω does not matter here.
+To find $R$ we need its voltage and its current at the same time. But one of the two meters always disturbs the other.
+
+Here the voltmeter sits directly across $R$. So its reading, 180 V, is right. But the ammeter stands in front of both. It carries the current of $R$ **plus** the small current of the voltmeter. So it reads too much, and $V/I$ becomes too **small**.
+
+```formula
+$$\text{error} = \frac{\text{measured} - \text{true}}{\text{true}}$$
+```
 
 ### This question, step by step
-1. $\dfrac{180}{2000} = 0.09$ A
-2. True: $\dfrac{180}{1.91} = 94.24\ \Omega$
-3. $\dfrac{90-94.24}{94.24} = -4.5\%$. Option **(C)**.
+1. Current of the voltmeter: $180 \div 2000 = 0.09$ A.
+2. Real current of $R$: $2 - 0.09 = 1.91$ A.
+3. True $R = 180 \div 1.91 = 94.24$ Ω.
+4. Measured: $180 \div 2 = 90$ Ω.
+5. Error: $\dfrac{90 - 94.24}{94.24} = -0.045$. That is **4.5%** too low, option **(C)**.
+
+Quick way: the error is the voltmeter''s share of the current, $0.09/2 = 4.5\%$ ✓.
 
 ### Why not the others
-- **(D) 4.71** divides by 90, the measured value. The great trap: error is counted on the **true** value.
-- **(A)**, **(B)** half.
+- **(D) 4.71%** divides by the measured 90 Ω instead of the true value. This is the main trap.
+- **(A) 2.25%** is half of the right value.
+- The ammeter''s 0.01 Ω is not needed: the voltmeter does not include it in this connection.
 
 ```remember
-**Short way: 0.09 ÷ 2 = 4.5%.** The share of the current that went astray.
+Voltmeter directly across $R$: good for **small** $R$. Ammeter directly in series with $R$: good for **large** $R$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q66', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -44005,17 +44679,25 @@ First $\bar X_1$; then NOR with $X_2$: $\overline{\bar X_1+X_2} = X_1\bar X_2$. 
 ', '**Answer: (D) unstable.**
 
 ### The idea
-Follow the loop: Q goes through a NAND and comes back **inverted**. So it must be the opposite of itself.
+Here the output is led back to the input. This is called **feedback**. Then we cannot simply calculate from left to right. We ask: is there a value of $Q$ that agrees with itself when it has gone once around the loop?
 
-### This question
-$Q = \overline{Q}$: it swings for ever. Option **(D)**.
+- If yes, the circuit rests there. It is stable, a memory.
+- If no value fits, it can never rest. It keeps jumping between 0 and 1.
+
+### This question, step by step
+1. NAND: $\overline{X_2\cdot Q}$. With $X_2 = 1$ this is $\bar Q$.
+2. AND: $Q = X_1\cdot\bar Q$. With $X_1 = 1$: $Q = \bar Q$.
+3. Try $Q = 0$: the loop gives 1. Try $Q = 1$: the loop gives 0. Nothing fits.
+4. The output is **unstable**, option **(D)**. It swings at a speed set by the delay of the gates.
 
 ### Why not the others
-- **(C)** needs two inversions (a latch). The great trap.
-- **(A)**, **(B)** then it would contradict itself.
+- **(C) at its initial value** is the main trap. That would be a latch, which needs an **even** number of inversions in the loop. Here is only one, from the NAND.
+- **(A)** and **(B)**: each value destroys itself after one round.
+
+It is not useless. A ring with an odd number of inverters is used on purpose to make a clock signal, the **ring oscillator**.
 
 ```remember
-**Odd number of inversions in a loop: oscillator. Even: memory.**
+Loop with an **odd** number of inversions: oscillates. **Even** number: remembers.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q75', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -44025,17 +44707,25 @@ $Q = \overline{Q}$: it swings for ever. Option **(D)**.
 ', solution_md = '**Answer: (D) unstable.**
 
 ### The idea
-Follow the loop: Q goes through a NAND and comes back **inverted**. So it must be the opposite of itself.
+Here the output is led back to the input. This is called **feedback**. Then we cannot simply calculate from left to right. We ask: is there a value of $Q$ that agrees with itself when it has gone once around the loop?
 
-### This question
-$Q = \overline{Q}$: it swings for ever. Option **(D)**.
+- If yes, the circuit rests there. It is stable, a memory.
+- If no value fits, it can never rest. It keeps jumping between 0 and 1.
+
+### This question, step by step
+1. NAND: $\overline{X_2\cdot Q}$. With $X_2 = 1$ this is $\bar Q$.
+2. AND: $Q = X_1\cdot\bar Q$. With $X_1 = 1$: $Q = \bar Q$.
+3. Try $Q = 0$: the loop gives 1. Try $Q = 1$: the loop gives 0. Nothing fits.
+4. The output is **unstable**, option **(D)**. It swings at a speed set by the delay of the gates.
 
 ### Why not the others
-- **(C)** needs two inversions (a latch). The great trap.
-- **(A)**, **(B)** then it would contradict itself.
+- **(C) at its initial value** is the main trap. That would be a latch, which needs an **even** number of inversions in the loop. Here is only one, from the NAND.
+- **(A)** and **(B)**: each value destroys itself after one round.
+
+It is not useless. A ring with an odd number of inverters is used on purpose to make a clock signal, the **ring oscillator**.
 
 ```remember
-**Odd number of inversions in a loop: oscillator. Even: memory.**
+Loop with an **odd** number of inversions: oscillates. **Even** number: remembers.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q75', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -44089,17 +44779,30 @@ during the transition?
 ', '**Answer: (A) Turn ON, $\dfrac{VI}{2}(t_1 + t_2)$.**
 
 ### The idea
-First current rises, then voltage falls: the switch is closing. While both are there, heat is made.
+During switching, a device has voltage **and** current at the same time for a short moment. Voltage × current is power, and it turns into heat. The energy is the area under $v\times i$ over the time.
 
-### This question
-In $t_1$: full V, mean current $\dfrac I2$. In $t_2$: full I, mean voltage $\dfrac V2$. Option **(A)**.
+Which way does it switch? Off means: full voltage, no current. On means: full current, almost no voltage. Here the current rises first, and then the voltage falls. So it is a **turn ON**.
+
+```formula
+While one is constant and the other changes in a straight line: energy = $\dfrac12\times V\times I\times\text{time}$
+```
+
+The $\frac12$ comes from the average of a straight line from 0 to its top.
+
+### This question, step by step
+1. During $t_1$ the voltage stays at $V$ and the current climbs from 0 to $I$. Its average is $I/2$: energy $\frac12VIt_1$.
+2. During $t_2$ the current stays at $I$ and the voltage falls from $V$ to 0: energy $\frac12VIt_2$.
+3. Sum: $\dfrac{VI}{2}(t_1 + t_2)$, **turn ON**, option **(A)**.
 
 ### Why not the others
-- **(D)** turn off: voltage would rise first. The great trap.
-- **(B)**, **(C)** forget the ½ of the triangles.
+- **(C)** forgets the $\frac12$. That would be full voltage and full current together all the time. This is the main trap.
+- **(D)** has the right energy but the wrong direction. At turn off the voltage rises first, then the current falls.
+- **(B)** has both wrong.
+
+If both changed **at the same time** (a resistive load), it would be $\frac16VIt$ instead.
 
 ```remember
-**This happens at every cycle: switching loss ∝ frequency.**
+One after the other: $\frac12VI(t_1 + t_2)$. Both together: $\frac16VIt$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q76', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -44111,17 +44814,30 @@ during the transition?
 ', solution_md = '**Answer: (A) Turn ON, $\dfrac{VI}{2}(t_1 + t_2)$.**
 
 ### The idea
-First current rises, then voltage falls: the switch is closing. While both are there, heat is made.
+During switching, a device has voltage **and** current at the same time for a short moment. Voltage × current is power, and it turns into heat. The energy is the area under $v\times i$ over the time.
 
-### This question
-In $t_1$: full V, mean current $\dfrac I2$. In $t_2$: full I, mean voltage $\dfrac V2$. Option **(A)**.
+Which way does it switch? Off means: full voltage, no current. On means: full current, almost no voltage. Here the current rises first, and then the voltage falls. So it is a **turn ON**.
+
+```formula
+While one is constant and the other changes in a straight line: energy = $\dfrac12\times V\times I\times\text{time}$
+```
+
+The $\frac12$ comes from the average of a straight line from 0 to its top.
+
+### This question, step by step
+1. During $t_1$ the voltage stays at $V$ and the current climbs from 0 to $I$. Its average is $I/2$: energy $\frac12VIt_1$.
+2. During $t_2$ the current stays at $I$ and the voltage falls from $V$ to 0: energy $\frac12VIt_2$.
+3. Sum: $\dfrac{VI}{2}(t_1 + t_2)$, **turn ON**, option **(A)**.
 
 ### Why not the others
-- **(D)** turn off: voltage would rise first. The great trap.
-- **(B)**, **(C)** forget the ½ of the triangles.
+- **(C)** forgets the $\frac12$. That would be full voltage and full current together all the time. This is the main trap.
+- **(D)** has the right energy but the wrong direction. At turn off the voltage rises first, then the current falls.
+- **(B)** has both wrong.
+
+If both changed **at the same time** (a resistive load), it would be $\frac16VIt$ instead.
 
 ```remember
-**This happens at every cycle: switching loss ∝ frequency.**
+One after the other: $\frac12VI(t_1 + t_2)$. Both together: $\frac16VIt$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q76', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -44174,16 +44890,32 @@ antiparallel across the pair.
 ', '**Answer: (C) P and R.**
 
 ### The idea
-Block both ways, conduct one way.
+To judge a power switch, ask four questions. When it is **off**: does it hold back a forward voltage? A reverse voltage? When it is **on**: does it carry a forward current? A reverse current?
 
-### This question
-P thyristor: yes. Q diode across: conducts back: no. R series diode: yes. S outer diode across: no. Option **(C)**.
+- A **diode** carries only forward and blocks only reverse. It is a one-way valve.
+- A **transistor** (BJT, IGBT, MOSFET) blocks forward and carries forward. It cannot stand a large reverse voltage.
+- A **thyristor** blocks both ways and carries forward.
+
+Now combine. A diode in **series** adds the blocking of reverse voltage. A diode in **anti-parallel** (beside the switch, pointing the other way) adds a road for reverse current, so reverse voltage can no longer be blocked.
+
+The task: block **both** polarities when off, conduct in only **one** direction when on.
+
+### This question, step by step
+1. **P**, a thyristor: blocks forward until it gets a gate pulse, blocks reverse always, and conducts from anode to cathode only ✓.
+2. **Q**, a transistor with a diode beside it: a reverse voltage drives current through the diode ✗.
+3. **R**, a transistor with a diode in series: the transistor blocks forward, the diode blocks reverse. Current flows one way ✓.
+4. **S**, as R, but with another diode beside the pair: this one conducts for a reverse voltage ✗.
+5. **P and R**, option **(C)**.
 
 ### Why not the others
-**(D)** S has a series diode too: the great trap: but the outer one spoils it. **(A)** forgets R. **(B)** no.
+- **(D) R and S** is the main trap. S contains the good pair R, so it looks even better. But the extra diode opens a door.
+- **(B) P and Q** takes the most common circuit, which is right for a voltage source inverter, not here.
+- **(A) Only P** forgets that two simple parts can be combined.
+
+R has one advantage over P: a transistor can be switched **off** at any time. A thyristor must wait until its current becomes zero.
 
 ```remember
-**Any diode across the whole = no reverse blocking.**
+"Both polarities, one direction": thyristor, or **transistor + series diode**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q77', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -44196,16 +44928,32 @@ antiparallel across the pair.
 ', solution_md = '**Answer: (C) P and R.**
 
 ### The idea
-Block both ways, conduct one way.
+To judge a power switch, ask four questions. When it is **off**: does it hold back a forward voltage? A reverse voltage? When it is **on**: does it carry a forward current? A reverse current?
 
-### This question
-P thyristor: yes. Q diode across: conducts back: no. R series diode: yes. S outer diode across: no. Option **(C)**.
+- A **diode** carries only forward and blocks only reverse. It is a one-way valve.
+- A **transistor** (BJT, IGBT, MOSFET) blocks forward and carries forward. It cannot stand a large reverse voltage.
+- A **thyristor** blocks both ways and carries forward.
+
+Now combine. A diode in **series** adds the blocking of reverse voltage. A diode in **anti-parallel** (beside the switch, pointing the other way) adds a road for reverse current, so reverse voltage can no longer be blocked.
+
+The task: block **both** polarities when off, conduct in only **one** direction when on.
+
+### This question, step by step
+1. **P**, a thyristor: blocks forward until it gets a gate pulse, blocks reverse always, and conducts from anode to cathode only ✓.
+2. **Q**, a transistor with a diode beside it: a reverse voltage drives current through the diode ✗.
+3. **R**, a transistor with a diode in series: the transistor blocks forward, the diode blocks reverse. Current flows one way ✓.
+4. **S**, as R, but with another diode beside the pair: this one conducts for a reverse voltage ✗.
+5. **P and R**, option **(C)**.
 
 ### Why not the others
-**(D)** S has a series diode too: the great trap: but the outer one spoils it. **(A)** forgets R. **(B)** no.
+- **(D) R and S** is the main trap. S contains the good pair R, so it looks even better. But the extra diode opens a door.
+- **(B) P and Q** takes the most common circuit, which is right for a voltage source inverter, not here.
+- **(A) Only P** forgets that two simple parts can be combined.
+
+R has one advantage over P: a transistor can be switched **off** at any time. A thyristor must wait until its current becomes zero.
 
 ```remember
-**Any diode across the whole = no reverse blocking.**
+"Both polarities, one direction": thyristor, or **transistor + series diode**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q77', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -48376,18 +49124,27 @@ current of 100 amps in the power circuit is
 ', '**Answer: (C) 2.29.**
 
 ### The idea
-The two power wires carry current to and fro. Both make flux through the telephone loop, and here both parts **add**.
+The power line makes an alternating magnetic field. Part of it passes through the loop formed by the two telephone wires. A changing flux in a loop induces a voltage: this is the hum on a telephone line under a power line.
+
+A power wire at distance 2.5 m from one telephone wire and 3 m from the other sends flux between them in proportion to $\ln(3/2.5)$. The second power wire carries the same current **back**. By symmetry it adds the same amount again.
+
+```formula
+$$M = 2\times10^{-7}\,\ln\frac{D_{long}^2}{D_{short}^2}\ \text{H/m} \qquad V = \omega\,M\,I$$
+```
 
 ### This question, step by step
-1. $M = 4\cdot10^{-7}\ln\dfrac{3}{2.5} = 7.3\cdot10^{-8}$ H/m
-2. per km: $7.3\cdot10^{-5}$
-3. $314\cdot7.3\cdot10^{-5}\cdot100 = 2.29$ V. Option **(C)**.
+1. $\ln\dfrac{3\times3}{2.5\times2.5} = \ln1.44 = 0.365$.
+2. $M = 2\times10^{-7}\times0.365 = 7.29\times10^{-8}$ H/m $= 7.29\times10^{-5}$ H/km.
+3. $V = 314\times7.29\times10^{-5}\times100 = $ **2.29 V/km**, option **(C)**.
 
 ### Why not the others
-1.15 (only one wire) would be the trap. **(A)**, **(B)**, **(D)** no.
+- With only one of the two power wires one would get half, 1.15 V. **(D) 1.27** is near to this and tempts those who forget the second wire.
+- **(A) 4.81** and **(B) 3.56** come from no correct use of the distances.
+
+How to fight it: twist the telephone wires. Then the hum of one piece cancels that of the next.
 
 ```remember
-**Same distances → ln 1 = 0: no noise.** Hence twisting the telephone wires.
+Flux between two distances: **ln (far / near)**, once for each power wire.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2006-q44', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -48398,18 +49155,27 @@ current of 100 amps in the power circuit is
 ', solution_md = '**Answer: (C) 2.29.**
 
 ### The idea
-The two power wires carry current to and fro. Both make flux through the telephone loop, and here both parts **add**.
+The power line makes an alternating magnetic field. Part of it passes through the loop formed by the two telephone wires. A changing flux in a loop induces a voltage: this is the hum on a telephone line under a power line.
+
+A power wire at distance 2.5 m from one telephone wire and 3 m from the other sends flux between them in proportion to $\ln(3/2.5)$. The second power wire carries the same current **back**. By symmetry it adds the same amount again.
+
+```formula
+$$M = 2\times10^{-7}\,\ln\frac{D_{long}^2}{D_{short}^2}\ \text{H/m} \qquad V = \omega\,M\,I$$
+```
 
 ### This question, step by step
-1. $M = 4\cdot10^{-7}\ln\dfrac{3}{2.5} = 7.3\cdot10^{-8}$ H/m
-2. per km: $7.3\cdot10^{-5}$
-3. $314\cdot7.3\cdot10^{-5}\cdot100 = 2.29$ V. Option **(C)**.
+1. $\ln\dfrac{3\times3}{2.5\times2.5} = \ln1.44 = 0.365$.
+2. $M = 2\times10^{-7}\times0.365 = 7.29\times10^{-8}$ H/m $= 7.29\times10^{-5}$ H/km.
+3. $V = 314\times7.29\times10^{-5}\times100 = $ **2.29 V/km**, option **(C)**.
 
 ### Why not the others
-1.15 (only one wire) would be the trap. **(A)**, **(B)**, **(D)** no.
+- With only one of the two power wires one would get half, 1.15 V. **(D) 1.27** is near to this and tempts those who forget the second wire.
+- **(A) 4.81** and **(B) 3.56** come from no correct use of the distances.
+
+How to fight it: twist the telephone wires. Then the hum of one piece cancels that of the next.
 
 ```remember
-**Same distances → ln 1 = 0: no noise.** Hence twisting the telephone wires.
+Flux between two distances: **ln (far / near)**, once for each power wire.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2006-q44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -50569,17 +51335,28 @@ is considered, then what will be the approximate minimum value of capacitor requ
 ', '**Answer: (A) 2.88 μF.**
 
 ### The idea
-The capacitor puts −100 V across the thyristor to be switched off and then recharges over 50 Ω. Until it crosses **zero**, the thyristor has time.
+In this circuit two thyristors take turns, and the capacitor $C$ hangs between them. While Th1 conducts, $C$ charges up to the supply voltage through the resistor of the other side. When Th2 fires, $C$ is suddenly laid across Th1 **the wrong way round**. Th1 gets a reverse voltage and switches off.
 
-### This question
-$RC\ln2 = 2\cdot50\ \mu$s: $C = \dfrac{100}{50\cdot0.693} = 2.88\ \mu$F. Option **(A)**.
+But this does not last. The capacitor is charged round through $R$, from $-V$ towards $+V$. When it passes zero, Th1 no longer has a reverse voltage. So Th1 has only this time to recover:
+
+```formula
+$$t_c = RC\ln2 = 0.693\,RC$$
+```
+
+Why $\ln2$? The voltage moves over a total of $2V$, and zero is exactly half of the way.
+
+### This question, step by step
+1. Needed: turn-off time 50 µs with a safety factor of 2: $t_c = 100$ µs.
+2. $C = \dfrac{t_c}{0.693\,R} = \dfrac{100\times10^{-6}}{0.693\times50}$.
+3. $C = $ **2.88 µF**, option **(A)**.
 
 ### Why not the others
-- **(B) 1.44** forgets the safety of 2. The great trap.
-- **(C)** ln 3. **(D)** no.
+- **(B) 1.44 µF** forgets the safety factor of 2. This is the main trap.
+- **(D) 0.72 µF** is a quarter: the factor was applied the wrong way.
+- **(C) 0.91 µF** belongs to another formula.
 
 ```remember
-**From −V towards +V, zero at half way: 0.693 RC.**
+Capacitor swings from $-V$ towards $+V$: it crosses zero after **0.693 RC**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q67', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -50590,17 +51367,28 @@ is considered, then what will be the approximate minimum value of capacitor requ
 ', solution_md = '**Answer: (A) 2.88 μF.**
 
 ### The idea
-The capacitor puts −100 V across the thyristor to be switched off and then recharges over 50 Ω. Until it crosses **zero**, the thyristor has time.
+In this circuit two thyristors take turns, and the capacitor $C$ hangs between them. While Th1 conducts, $C$ charges up to the supply voltage through the resistor of the other side. When Th2 fires, $C$ is suddenly laid across Th1 **the wrong way round**. Th1 gets a reverse voltage and switches off.
 
-### This question
-$RC\ln2 = 2\cdot50\ \mu$s: $C = \dfrac{100}{50\cdot0.693} = 2.88\ \mu$F. Option **(A)**.
+But this does not last. The capacitor is charged round through $R$, from $-V$ towards $+V$. When it passes zero, Th1 no longer has a reverse voltage. So Th1 has only this time to recover:
+
+```formula
+$$t_c = RC\ln2 = 0.693\,RC$$
+```
+
+Why $\ln2$? The voltage moves over a total of $2V$, and zero is exactly half of the way.
+
+### This question, step by step
+1. Needed: turn-off time 50 µs with a safety factor of 2: $t_c = 100$ µs.
+2. $C = \dfrac{t_c}{0.693\,R} = \dfrac{100\times10^{-6}}{0.693\times50}$.
+3. $C = $ **2.88 µF**, option **(A)**.
 
 ### Why not the others
-- **(B) 1.44** forgets the safety of 2. The great trap.
-- **(C)** ln 3. **(D)** no.
+- **(B) 1.44 µF** forgets the safety factor of 2. This is the main trap.
+- **(D) 0.72 µF** is a quarter: the factor was applied the wrong way.
+- **(C) 0.91 µF** belongs to another formula.
 
 ```remember
-**From −V towards +V, zero at half way: 0.693 RC.**
+Capacitor swings from $-V$ towards $+V$: it crosses zero after **0.693 RC**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q67', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -51590,17 +52378,26 @@ maximum electric field intensity is experienced at
 ', '**Answer: (B) Point Y.**
 
 ### The idea
-All three wires have the same kind of charge. On the **outer** side the fields of the other two point the same way as the own one: they add. On the inner side they work against it.
+A charged wire sends its field outwards in all directions. Close to its own surface this field is very strong, because $E = q/(2\pi\varepsilon r)$ and $r$ is tiny. The other two wires of the bundle are far away compared with that. They only add a little, or take a little away.
 
-### This question
-Outer surface: Y: option **(B)**.
+So the question is: on which side of the wire do the small fields of the neighbours **help**?
+
+### This question, step by step
+1. Z and W are not at any surface. There $r$ is large and the field is weak. Both fall out.
+2. X and Y are on the surface of the top wire. Its own field is equally strong at both.
+3. The two neighbours lie **below**. Their field at the top wire points **up**, away from them.
+4. At Y, on the outer side, the wire''s own field also points up. They **add**.
+5. At X, on the inner side, the own field points down. They work **against** each other.
+6. The maximum is at **Y**, option **(B)**.
 
 ### Why not the others
-- **(A) X** near to the others: the great trap: near, but opposite.
-- **(C)**, **(D)** inside the triangle: nearly field-free.
+- **(A) X** is the main trap: "in the middle everything comes together". But equal charges push each other''s field away. In the centre of the triangle the field is even **zero**.
+- **(C)** and **(D)** are too far from a surface.
+
+This is why **corona** starts on the outer side of a bundle.
 
 ```remember
-**Like charges push each other''s field outwards.** Like people in a crowd: the outer ones feel the wind.
+Bundle of equal charges: strong **outside**, weak inside.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q6', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -51613,17 +52410,26 @@ maximum electric field intensity is experienced at
 ', solution_md = '**Answer: (B) Point Y.**
 
 ### The idea
-All three wires have the same kind of charge. On the **outer** side the fields of the other two point the same way as the own one: they add. On the inner side they work against it.
+A charged wire sends its field outwards in all directions. Close to its own surface this field is very strong, because $E = q/(2\pi\varepsilon r)$ and $r$ is tiny. The other two wires of the bundle are far away compared with that. They only add a little, or take a little away.
 
-### This question
-Outer surface: Y: option **(B)**.
+So the question is: on which side of the wire do the small fields of the neighbours **help**?
+
+### This question, step by step
+1. Z and W are not at any surface. There $r$ is large and the field is weak. Both fall out.
+2. X and Y are on the surface of the top wire. Its own field is equally strong at both.
+3. The two neighbours lie **below**. Their field at the top wire points **up**, away from them.
+4. At Y, on the outer side, the wire''s own field also points up. They **add**.
+5. At X, on the inner side, the own field points down. They work **against** each other.
+6. The maximum is at **Y**, option **(B)**.
 
 ### Why not the others
-- **(A) X** near to the others: the great trap: near, but opposite.
-- **(C)**, **(D)** inside the triangle: nearly field-free.
+- **(A) X** is the main trap: "in the middle everything comes together". But equal charges push each other''s field away. In the centre of the triangle the field is even **zero**.
+- **(C)** and **(D)** are too far from a surface.
+
+This is why **corona** starts on the outer side of a bundle.
 
 ```remember
-**Like charges push each other''s field outwards.** Like people in a crowd: the outer ones feel the wind.
+Bundle of equal charges: strong **outside**, weak inside.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -53449,16 +54255,26 @@ $u(t+1) * r(t-2)$ is given by
 ', '**Answer: (C) $(1/2)(t-1)^2 u(t-1)$.**
 
 ### The idea
-Convolving with a step = integrating. The ramp''s integral is $\dfrac{t^2}{2}$. The shifts simply add: $+1$ and $-2$ give $-1$.
+In a convolution **shifts add up**: if one signal comes $a$ later and the other $b$ later, the result comes $a + b$ later. The shape stays the same.
 
-### This question
-$\dfrac{(t-1)^2}{2}u(t-1)$. Option **(C)**.
+So first find the simple convolution without any shift, and move it at the end. To convolve with a unit step just means to **integrate**.
+
+### This question, step by step
+1. $u(t) * r(t) = \displaystyle\int_0^t\tau\,d\tau = \dfrac{t^2}{2}\,u(t)$.
+2. The shifts: $u(t + 1)$ comes 1 **earlier**, $r(t - 2)$ comes 2 later. Together: 1 later.
+3. Replace $t$ by $t - 1$: $\dfrac12(t - 1)^2\,u(t - 1)$, option **(C)**.
+
+### Check
+By Laplace: $\dfrac{e^s}{s}\times\dfrac{e^{-2s}}{s^2} = \dfrac{e^{-s}}{s^3}$. This is $\dfrac{t^2}{2}$ delayed by 1 ✓.
 
 ### Why not the others
-**(A)**, **(B)** (printed the same in the paper) have two different shifts in one product and no $u$. The trap: each shift applied by itself.
+- **(A)** and **(B)** $\frac12(t - 1)(t - 2)$ mix the two shifts and have no $u(t)$. They would be zero at $t = 2$ again and negative between 1 and 2. But the integral of positive signals can never become negative.
+- **(D)** falls, since (C) is right.
+
+(In our copy of the paper (A) and (B) are printed alike.)
 
 ```remember
-$x(t-a)*y(t-b) = z(t-a-b)$. In $s$: $\dfrac{e^{s}}{s}\cdot\dfrac{e^{-2s}}{s^2} = \dfrac{e^{-s}}{s^3}$.
+First convolve **without** shifts, then shift by the **sum**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -53467,16 +54283,26 @@ $u(t+1) * r(t-2)$ is given by
 ', solution_md = '**Answer: (C) $(1/2)(t-1)^2 u(t-1)$.**
 
 ### The idea
-Convolving with a step = integrating. The ramp''s integral is $\dfrac{t^2}{2}$. The shifts simply add: $+1$ and $-2$ give $-1$.
+In a convolution **shifts add up**: if one signal comes $a$ later and the other $b$ later, the result comes $a + b$ later. The shape stays the same.
 
-### This question
-$\dfrac{(t-1)^2}{2}u(t-1)$. Option **(C)**.
+So first find the simple convolution without any shift, and move it at the end. To convolve with a unit step just means to **integrate**.
+
+### This question, step by step
+1. $u(t) * r(t) = \displaystyle\int_0^t\tau\,d\tau = \dfrac{t^2}{2}\,u(t)$.
+2. The shifts: $u(t + 1)$ comes 1 **earlier**, $r(t - 2)$ comes 2 later. Together: 1 later.
+3. Replace $t$ by $t - 1$: $\dfrac12(t - 1)^2\,u(t - 1)$, option **(C)**.
+
+### Check
+By Laplace: $\dfrac{e^s}{s}\times\dfrac{e^{-2s}}{s^2} = \dfrac{e^{-s}}{s^3}$. This is $\dfrac{t^2}{2}$ delayed by 1 ✓.
 
 ### Why not the others
-**(A)**, **(B)** (printed the same in the paper) have two different shifts in one product and no $u$. The trap: each shift applied by itself.
+- **(A)** and **(B)** $\frac12(t - 1)(t - 2)$ mix the two shifts and have no $u(t)$. They would be zero at $t = 2$ again and negative between 1 and 2. But the integral of positive signals can never become negative.
+- **(D)** falls, since (C) is right.
+
+(In our copy of the paper (A) and (B) are printed alike.)
 
 ```remember
-$x(t-a)*y(t-b) = z(t-a-b)$. In $s$: $\dfrac{e^{s}}{s}\cdot\dfrac{e^{-2s}}{s^2} = \dfrac{e^{-s}}{s^3}$.
+First convolve **without** shifts, then shift by the **sum**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -54848,24 +55674,35 @@ $I^2 = \dfrac{0.5}{0.05} = 10$: 3.16. Option **(C)**.
 $A = \begin{bmatrix} -3 & 2 \\ -1 & 0 \end{bmatrix}$
 
 $A$ satisfies the relation
-', '**Answer: (A, C) the paper meant $A + 3I + 2A^{-1} = 0$.**
+', '**Answer: (A), (C).**
 
 ### The idea
-Trace −3, determinant 2: $A^2+3A+2I = 0$. This can be written in several ways.
+To find eigenvalues we solve the **characteristic equation**, $|A - \lambda I| = 0$. For a 2 × 2 matrix it is always:
 
-### This question
-Times $A^{-1}$: (A) ✓. As factors $(A+I)(A+2I)$: (C) ✓.
+```formula
+$$\lambda^2 - (\text{trace})\,\lambda + |A| = 0$$
+```
+
+The **Cayley-Hamilton theorem** says something surprising: the matrix itself satisfies this equation. Write $A$ in place of $\lambda$, and $I$ beside the plain number. This turns high powers of $A$ into simple sums, and it also gives the inverse without any cofactor.
+
+### This question, step by step
+1. Trace: $-3 + 0 = -3$. Determinant: $(-3)(0) - (2)(-1) = 2$.
+2. The equation is $\lambda^2 + 3\lambda + 2 = 0$. With the matrix: $A^2 + 3A + 2I = 0$.
+3. Factor it like ordinary numbers: $(A + I)(A + 2I) = 0$. This is **(C)** ✓.
+4. Or multiply step 2 by $A^{-1}$, which exists because the determinant is not zero: $A + 3I + 2A^{-1} = 0$. This is **(A)** ✓.
+
+Both options are the same true equation in two forms.
 
 ### Why not the others
-- **(B)** 2 and 2: wrong. The great trap: trace misread.
-- **(D)** $e^A$ is never 0.
+- **(B)** has $2A$ in place of $3A$. The middle number must be minus the trace, which is 3. This is the main trap.
+- **(D) $\exp(A) = 0$** is never possible. $e^A$ always has an inverse, $e^{-A}$, so it cannot be zero.
 
 ```watchout
-(A) and (C) are the same equation in two forms, so both are true. Our answer list marks both.
+GATE expected a **single** answer here, but (A) and (C) are both true. Our copy of the paper has no key, so our answer list marks both.
 ```
 
 ```remember
-**Same equation: divided, or in factors.**
+$\lambda^2 - (\text{trace})\lambda + |A|$, then $A$ for $\lambda$. Multiply by $A^{-1}$ and you get the inverse form.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q78', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -54873,24 +55710,35 @@ Times $A^{-1}$: (A) ✓. As factors $(A+I)(A+2I)$: (C) ✓.
 $A = \begin{bmatrix} -3 & 2 \\ -1 & 0 \end{bmatrix}$
 
 $A$ satisfies the relation
-', solution_md = '**Answer: (A, C) the paper meant $A + 3I + 2A^{-1} = 0$.**
+', solution_md = '**Answer: (A), (C).**
 
 ### The idea
-Trace −3, determinant 2: $A^2+3A+2I = 0$. This can be written in several ways.
+To find eigenvalues we solve the **characteristic equation**, $|A - \lambda I| = 0$. For a 2 × 2 matrix it is always:
 
-### This question
-Times $A^{-1}$: (A) ✓. As factors $(A+I)(A+2I)$: (C) ✓.
+```formula
+$$\lambda^2 - (\text{trace})\,\lambda + |A| = 0$$
+```
+
+The **Cayley-Hamilton theorem** says something surprising: the matrix itself satisfies this equation. Write $A$ in place of $\lambda$, and $I$ beside the plain number. This turns high powers of $A$ into simple sums, and it also gives the inverse without any cofactor.
+
+### This question, step by step
+1. Trace: $-3 + 0 = -3$. Determinant: $(-3)(0) - (2)(-1) = 2$.
+2. The equation is $\lambda^2 + 3\lambda + 2 = 0$. With the matrix: $A^2 + 3A + 2I = 0$.
+3. Factor it like ordinary numbers: $(A + I)(A + 2I) = 0$. This is **(C)** ✓.
+4. Or multiply step 2 by $A^{-1}$, which exists because the determinant is not zero: $A + 3I + 2A^{-1} = 0$. This is **(A)** ✓.
+
+Both options are the same true equation in two forms.
 
 ### Why not the others
-- **(B)** 2 and 2: wrong. The great trap: trace misread.
-- **(D)** $e^A$ is never 0.
+- **(B)** has $2A$ in place of $3A$. The middle number must be minus the trace, which is 3. This is the main trap.
+- **(D) $\exp(A) = 0$** is never possible. $e^A$ always has an inverse, $e^{-A}$, so it cannot be zero.
 
 ```watchout
-(A) and (C) are the same equation in two forms, so both are true. Our answer list marks both.
+GATE expected a **single** answer here, but (A) and (C) are both true. Our copy of the paper has no key, so our answer list marks both.
 ```
 
 ```remember
-**Same equation: divided, or in factors.**
+$\lambda^2 - (\text{trace})\lambda + |A|$, then $A$ for $\lambda$. Multiply by $A^{-1}$ and you get the inverse form.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q78', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -55609,18 +56457,31 @@ are 8 and 2 respectively. Neglecting the fringing effect, the capacitance will b
 ', '**Answer: (B) 1475 pF.**
 
 ### The idea
-Turn each layer into its equal air gap: thickness ÷ $\varepsilon_r$.
+A layer of thickness $d$ with permittivity $\varepsilon_r$ holds only $1/\varepsilon_r$ of the field. So for the voltage it counts like an **air gap** of $d/\varepsilon_r$. For layers one above the other we just add these air gaps:
+
+```formula
+$$C = \frac{\varepsilon_0A}{d_1/\varepsilon_1 + d_2/\varepsilon_2}$$
+```
 
 ### This question, step by step
-1. $\dfrac48+\dfrac22 = 1.5$ mm
-2. $\dfrac{8.85\cdot0.25}{0.0015} = 1475$ pF. Option **(B)**.
+1. Area: $0.5\times0.5 = 0.25$ m².
+2. Glass as air: $4/8 = 0.5$ mm.
+3. Paper as air: $2/2 = 1$ mm.
+4. Together 1.5 mm. (The paper is thinner, but it counts double: its ε is small.)
+5. $C = \dfrac{8.85\times10^{-12}\times0.25}{1.5\times10^{-3}} = 1.475\times10^{-9}$ F $= $ **1475 pF**, option **(B)**.
+
+### Check
+$8.85/6$ is a little less than 1.5, so about 1.5 nF ✓.
 
 ### Why not the others
-- **(D)** and **(C)** add in parallel. The great trap.
-- **(A)** no.
+- **(C) 6637.5 pF** is the sum of the two single capacitors, $4425 + 2212.5$: parallel instead of series. This is the main trap.
+- **(A) 983** is smaller than it can be: $1475\times\frac23$.
+- **(D) 9956** is larger than both parts together, impossible.
+
+In a series circuit the total is smaller than the smallest part. The paper alone has 2212 pF. So only (A) and (B) are possible, and a rough calculation decides.
 
 ```remember
-**The thin paper counts double as much as the thick glass:** ε decides.
+Series capacitors: the result is **smaller than the smallest** one.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q24', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -55630,18 +56491,31 @@ are 8 and 2 respectively. Neglecting the fringing effect, the capacitance will b
 ', solution_md = '**Answer: (B) 1475 pF.**
 
 ### The idea
-Turn each layer into its equal air gap: thickness ÷ $\varepsilon_r$.
+A layer of thickness $d$ with permittivity $\varepsilon_r$ holds only $1/\varepsilon_r$ of the field. So for the voltage it counts like an **air gap** of $d/\varepsilon_r$. For layers one above the other we just add these air gaps:
+
+```formula
+$$C = \frac{\varepsilon_0A}{d_1/\varepsilon_1 + d_2/\varepsilon_2}$$
+```
 
 ### This question, step by step
-1. $\dfrac48+\dfrac22 = 1.5$ mm
-2. $\dfrac{8.85\cdot0.25}{0.0015} = 1475$ pF. Option **(B)**.
+1. Area: $0.5\times0.5 = 0.25$ m².
+2. Glass as air: $4/8 = 0.5$ mm.
+3. Paper as air: $2/2 = 1$ mm.
+4. Together 1.5 mm. (The paper is thinner, but it counts double: its ε is small.)
+5. $C = \dfrac{8.85\times10^{-12}\times0.25}{1.5\times10^{-3}} = 1.475\times10^{-9}$ F $= $ **1475 pF**, option **(B)**.
+
+### Check
+$8.85/6$ is a little less than 1.5, so about 1.5 nF ✓.
 
 ### Why not the others
-- **(D)** and **(C)** add in parallel. The great trap.
-- **(A)** no.
+- **(C) 6637.5 pF** is the sum of the two single capacitors, $4425 + 2212.5$: parallel instead of series. This is the main trap.
+- **(A) 983** is smaller than it can be: $1475\times\frac23$.
+- **(D) 9956** is larger than both parts together, impossible.
+
+In a series circuit the total is smaller than the smallest part. The paper alone has 2212 pF. So only (A) and (B) are possible, and a rough calculation decides.
 
 ```remember
-**The thin paper counts double as much as the thick glass:** ε decides.
+Series capacitors: the result is **smaller than the smallest** one.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -57459,19 +58333,31 @@ Distribution company''s policy requires radial system operation with minimum los
 ', '**Answer: (D) $e_4$.**
 
 ### The idea
-Equal branches: only the squares of the currents count. Large currents weigh most.
+A **radial** system is like a tree: from the source there is only one way to each load. A ring has two ways. If we open one branch of the ring, it becomes a tree. Which branch? The one that leaves the smallest loss.
 
-### This question
-1. Open $e_1$: 64 + 1 + 9 = 74
-2. Open $e_2$: 138
-3. Open $e_3$: 1 + 49 + 4 = 54
-4. Open $e_4$: 9 + 25 + 4 = 38: least. Option **(D)**.
+Each branch loses $I^2R$. The square is important: twice the current gives **four** times the loss. So large currents should run through small resistances, and the load should be shared well.
+
+Here all branches have equal impedance. So we only compare the sum of the **squares** of the currents.
+
+### This question, step by step
+| Open | e1 | e2 | e3 | e4 | Sum of squares |
+|---|---|---|---|---|---|
+| e1 | 0 | 8 | 1 | 3 | 64 + 1 + 9 = 74 |
+| e2 | 8 | 0 | 7 | 5 | 64 + 49 + 25 = 138 |
+| e3 | 1 | 7 | 0 | 2 | 1 + 49 + 4 = 54 |
+| e4 | 3 | 5 | 2 | 0 | 9 + 25 + 4 = **38** |
+
+1. How the last row is found: with $e_4$ open, the bottom load 2 comes over $e_3$. So $e_1$ carries $1 + 2 = 3$. $e_2$ carries only its own 5.
+2. The smallest sum is 38: open **e4**, option **(D)**.
 
 ### Why not the others
-**(C)** the great trap: it carries little when open, but then $e_2$ has 7.
+- **(C) e3** is the main trap. It also cuts the ring at the bottom. But then the load 2 goes to the right side, which already carries 5. The result is 1 and 7: $49$ alone is more than the whole 38.
+- **(A)** and **(B)** send all 8 through one branch: 64 at once.
+
+Without a table: the total of 8 can be split between left and right as 1 + 7 or 3 + 5. The more even split wins, because squares punish the large number.
 
 ```remember
-**Share the load as evenly as possible: 3 and 5 instead of 1 and 7.**
+Equal branches: share the load as **evenly** as possible.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q54', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -57484,19 +58370,31 @@ Distribution company''s policy requires radial system operation with minimum los
 ', solution_md = '**Answer: (D) $e_4$.**
 
 ### The idea
-Equal branches: only the squares of the currents count. Large currents weigh most.
+A **radial** system is like a tree: from the source there is only one way to each load. A ring has two ways. If we open one branch of the ring, it becomes a tree. Which branch? The one that leaves the smallest loss.
 
-### This question
-1. Open $e_1$: 64 + 1 + 9 = 74
-2. Open $e_2$: 138
-3. Open $e_3$: 1 + 49 + 4 = 54
-4. Open $e_4$: 9 + 25 + 4 = 38: least. Option **(D)**.
+Each branch loses $I^2R$. The square is important: twice the current gives **four** times the loss. So large currents should run through small resistances, and the load should be shared well.
+
+Here all branches have equal impedance. So we only compare the sum of the **squares** of the currents.
+
+### This question, step by step
+| Open | e1 | e2 | e3 | e4 | Sum of squares |
+|---|---|---|---|---|---|
+| e1 | 0 | 8 | 1 | 3 | 64 + 1 + 9 = 74 |
+| e2 | 8 | 0 | 7 | 5 | 64 + 49 + 25 = 138 |
+| e3 | 1 | 7 | 0 | 2 | 1 + 49 + 4 = 54 |
+| e4 | 3 | 5 | 2 | 0 | 9 + 25 + 4 = **38** |
+
+1. How the last row is found: with $e_4$ open, the bottom load 2 comes over $e_3$. So $e_1$ carries $1 + 2 = 3$. $e_2$ carries only its own 5.
+2. The smallest sum is 38: open **e4**, option **(D)**.
 
 ### Why not the others
-**(C)** the great trap: it carries little when open, but then $e_2$ has 7.
+- **(C) e3** is the main trap. It also cuts the ring at the bottom. But then the load 2 goes to the right side, which already carries 5. The result is 1 and 7: $49$ alone is more than the whole 38.
+- **(A)** and **(B)** send all 8 through one branch: 64 at once.
+
+Without a table: the total of 8 can be split between left and right as 1 + 7 or 3 + 5. The more even split wins, because squares punish the large number.
 
 ```remember
-**Share the load as evenly as possible: 3 and 5 instead of 1 and 7.**
+Equal branches: share the load as **evenly** as possible.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -63268,17 +64166,26 @@ Half: 4.65 V. Option **(A)**.
 ', '**Answer: (A) Waveform (A).**
 
 ### The idea
-XOR shouts when its inputs differ. X and a 20 ns late X differ only just after each edge.
+No gate works at once. Each needs a little time, here 10 ns. Such delays can be used: we compare a signal with its own **late copy**. An XOR gate compares, because it gives 1 only when its inputs are different.
 
-### This question
-Two short pulses, one at each edge. Option **(A)**.
+A NAND gate with both inputs tied together is an **inverter**: with $a = b$ we get $\overline{a\cdot a} = \bar a$. Examiners like to hide a NOT gate this way.
+
+### This question, step by step
+1. Two inverters one after the other give X back, but 20 ns late.
+2. While X stays the same, both inputs of the XOR are equal: Y = 0.
+3. X rises. The direct input is 1 at once, the late one is still 0. For 20 ns they differ: Y = 1.
+4. X falls. Again they differ for 20 ns: Y = 1.
+5. So Y has **two short pulses**, one after each edge of X. This is waveform **(A)**.
+
+(The XOR adds its own 10 ns, so both pulses come a little later. Their width stays 20 ns.)
 
 ### Why not the others
-- **(D)** upside down: an XNOR. The great trap.
-- **(B)**, **(C)** no.
+- **(D)** is (A) upside down: it would need an XNOR. This is the main trap.
+- **(B)** always 1 would need inputs that always differ.
+- **(C)** starts and never comes back. But when X is steady, Y must return to 0.
 
 ```remember
-**An edge detector. Pulse width = the delay.**
+Signal XOR its delayed copy = **edge detector**. The pulse width is the delay.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -63290,17 +64197,26 @@ Two short pulses, one at each edge. Option **(A)**.
 ', solution_md = '**Answer: (A) Waveform (A).**
 
 ### The idea
-XOR shouts when its inputs differ. X and a 20 ns late X differ only just after each edge.
+No gate works at once. Each needs a little time, here 10 ns. Such delays can be used: we compare a signal with its own **late copy**. An XOR gate compares, because it gives 1 only when its inputs are different.
 
-### This question
-Two short pulses, one at each edge. Option **(A)**.
+A NAND gate with both inputs tied together is an **inverter**: with $a = b$ we get $\overline{a\cdot a} = \bar a$. Examiners like to hide a NOT gate this way.
+
+### This question, step by step
+1. Two inverters one after the other give X back, but 20 ns late.
+2. While X stays the same, both inputs of the XOR are equal: Y = 0.
+3. X rises. The direct input is 1 at once, the late one is still 0. For 20 ns they differ: Y = 1.
+4. X falls. Again they differ for 20 ns: Y = 1.
+5. So Y has **two short pulses**, one after each edge of X. This is waveform **(A)**.
+
+(The XOR adds its own 10 ns, so both pulses come a little later. Their width stays 20 ns.)
 
 ### Why not the others
-- **(D)** upside down: an XNOR. The great trap.
-- **(B)**, **(C)** no.
+- **(D)** is (A) upside down: it would need an XNOR. This is the main trap.
+- **(B)** always 1 would need inputs that always differ.
+- **(C)** starts and never comes back. But when X is steady, Y must return to 0.
 
 ```remember
-**An edge detector. Pulse width = the delay.**
+Signal XOR its delayed copy = **edge detector**. The pulse width is the delay.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -63675,18 +64591,25 @@ The initial current through the inductor is zero, while the initial capacitor vo
 ', '**Answer: (D) $10\sin(10^4t)$ A.**
 
 ### The idea
-Current starts at zero: a **sine**. How high? All the energy of the capacitor goes once completely into the coil.
+A charged capacitor and a coil in one loop work like a **swing**. At first all energy is in the capacitor. It pushes current through the coil. When the capacitor is empty, all energy is in the coil, and the current is at its highest. Then the coil keeps the current going and charges the capacitor the other way round. And so on.
+
+```formula
+$$\omega = \frac{1}{\sqrt{LC}} \qquad \tfrac12LI^2 = \tfrac12CV^2 \ \Rightarrow\ I = V\sqrt{\frac CL}$$
+```
 
 ### This question, step by step
-1. $\omega = \dfrac{1}{\sqrt{10^{-3}\times10^{-5}}} = 10^4$
-2. $\tfrac12LI^2 = \tfrac12CV^2\Rightarrow I = 100\sqrt{\dfrac{10^{-5}}{10^{-3}}} = 10$ A. Option **(D)**.
+1. The current starts from **zero**: a sine, not a cosine.
+2. $LC = 10^{-3}\times10^{-5} = 10^{-8}$, so $\omega = 10^4$ rad/s.
+3. $I = 100\times\sqrt{\dfrac{10^{-5}}{10^{-3}}} = 100\times0.1 = 10$ A.
+4. The lower plate is positive. The current leaves it, goes through the switch and passes the coil from left to right, just as $i$ is drawn. So the sign is plus.
+5. $i = $ **10 sin(10⁴t) A**, option **(D)**.
 
 ### Why not the others
-- **(A)**, **(C)** cosine: a jump of the coil''s current. Not possible.
-- **(B) 5**: a lost factor. The near trap.
+- **(B)** has the right frequency but half the current. This is the main trap.
+- **(A)** and **(C)** are cosines: they would start at full current. A coil does not allow such a jump. Their frequency is wrong, too.
 
 ```remember
-**$\sqrt{L/C}$ is the *resistance* of the swing**: here 10 Ω, so $\frac{100}{10} = 10$ A.
+LC loop: **sine** if it starts from zero current. Peak current $= V\sqrt{C/L}$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q54', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -63698,18 +64621,25 @@ The initial current through the inductor is zero, while the initial capacitor vo
 ', solution_md = '**Answer: (D) $10\sin(10^4t)$ A.**
 
 ### The idea
-Current starts at zero: a **sine**. How high? All the energy of the capacitor goes once completely into the coil.
+A charged capacitor and a coil in one loop work like a **swing**. At first all energy is in the capacitor. It pushes current through the coil. When the capacitor is empty, all energy is in the coil, and the current is at its highest. Then the coil keeps the current going and charges the capacitor the other way round. And so on.
+
+```formula
+$$\omega = \frac{1}{\sqrt{LC}} \qquad \tfrac12LI^2 = \tfrac12CV^2 \ \Rightarrow\ I = V\sqrt{\frac CL}$$
+```
 
 ### This question, step by step
-1. $\omega = \dfrac{1}{\sqrt{10^{-3}\times10^{-5}}} = 10^4$
-2. $\tfrac12LI^2 = \tfrac12CV^2\Rightarrow I = 100\sqrt{\dfrac{10^{-5}}{10^{-3}}} = 10$ A. Option **(D)**.
+1. The current starts from **zero**: a sine, not a cosine.
+2. $LC = 10^{-3}\times10^{-5} = 10^{-8}$, so $\omega = 10^4$ rad/s.
+3. $I = 100\times\sqrt{\dfrac{10^{-5}}{10^{-3}}} = 100\times0.1 = 10$ A.
+4. The lower plate is positive. The current leaves it, goes through the switch and passes the coil from left to right, just as $i$ is drawn. So the sign is plus.
+5. $i = $ **10 sin(10⁴t) A**, option **(D)**.
 
 ### Why not the others
-- **(A)**, **(C)** cosine: a jump of the coil''s current. Not possible.
-- **(B) 5**: a lost factor. The near trap.
+- **(B)** has the right frequency but half the current. This is the main trap.
+- **(A)** and **(C)** are cosines: they would start at full current. A coil does not allow such a jump. Their frequency is wrong, too.
 
 ```remember
-**$\sqrt{L/C}$ is the *resistance* of the swing**: here 10 Ω, so $\frac{100}{10} = 10$ A.
+LC loop: **sine** if it starts from zero current. Peak current $= V\sqrt{C/L}$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -64390,18 +65320,29 @@ and the value of $R_P = 1.25$ MΩ. Then the power loss and $\tan\delta$ of the l
 ', '**Answer: (C) 20 W and 0.025.**
 
 ### The idea
-All the loss lies in the parallel resistor. tan δ = lost current ÷ capacitor current.
+A real capacitor loses a little energy as heat. We draw it as an ideal capacitor with a large resistor **beside** it. All the loss is in the resistor. The loss angle tells how large the useless current is compared with the useful one:
+
+```formula
+$$P = \frac{V^2}{R_P} \qquad \tan\delta = \frac{I_R}{I_C} = \frac{1}{\omega\,C_P\,R_P}$$
+```
 
 ### This question, step by step
-1. $\dfrac{(5000)^2}{1.25\times10^6} = 20$ W
-2. $\tan\delta = \dfrac{1}{\omega CR} = \dfrac{1}{314\cdot0.102\times10^{-6}\cdot1.25\times10^6} = \dfrac1{40} = 0.025$. Option **(C)**.
+1. $P = \dfrac{5000^2}{1.25\times10^6} = \dfrac{25}{1.25} = $ **20 W**.
+2. $\omega C_P = 314\times0.102\times10^{-6} = 32\times10^{-6}$ S.
+3. Times $R_P$: $32\times10^{-6}\times1.25\times10^6 = 40$.
+4. $\tan\delta = 1/40 = $ **0.025**. Option **(C)**.
+
+### Check
+$I_R = 5000/1.25\times10^6 = 4$ mA. $I_C = 5000\times32\times10^{-6} = 160$ mA. $4/160 = 0.025$ ✓.
 
 ### Why not the others
-- **(D) 0.04** no; 40 is the bottom. The trap.
-- **(A)**, **(B)** 10 W: a forgotten 2.
+- **(D)** 20 W is right, but 0.04 is 1/25: a slip in the last division. This is the main trap, since half of the option is correct.
+- **(A)** and **(B)** say 10 W, half of the right value. Perhaps a factor ½ was put in, as in the formula for **energy**. For power there is none, because 5 kV is already the rms value.
+
+A good capacitor has a small tan δ. If it grows from year to year, the insulation is getting old or damp.
 
 ```remember
-**Parallel: 1/ωCR. Series: ωCR.** Small tan δ = good insulation; watched over the years in transformers and bushings.
+Parallel model: $\tan\delta = 1/\omega CR$. Series model: $\omega CR$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q28', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -64410,18 +65351,29 @@ and the value of $R_P = 1.25$ MΩ. Then the power loss and $\tan\delta$ of the l
 ', solution_md = '**Answer: (C) 20 W and 0.025.**
 
 ### The idea
-All the loss lies in the parallel resistor. tan δ = lost current ÷ capacitor current.
+A real capacitor loses a little energy as heat. We draw it as an ideal capacitor with a large resistor **beside** it. All the loss is in the resistor. The loss angle tells how large the useless current is compared with the useful one:
+
+```formula
+$$P = \frac{V^2}{R_P} \qquad \tan\delta = \frac{I_R}{I_C} = \frac{1}{\omega\,C_P\,R_P}$$
+```
 
 ### This question, step by step
-1. $\dfrac{(5000)^2}{1.25\times10^6} = 20$ W
-2. $\tan\delta = \dfrac{1}{\omega CR} = \dfrac{1}{314\cdot0.102\times10^{-6}\cdot1.25\times10^6} = \dfrac1{40} = 0.025$. Option **(C)**.
+1. $P = \dfrac{5000^2}{1.25\times10^6} = \dfrac{25}{1.25} = $ **20 W**.
+2. $\omega C_P = 314\times0.102\times10^{-6} = 32\times10^{-6}$ S.
+3. Times $R_P$: $32\times10^{-6}\times1.25\times10^6 = 40$.
+4. $\tan\delta = 1/40 = $ **0.025**. Option **(C)**.
+
+### Check
+$I_R = 5000/1.25\times10^6 = 4$ mA. $I_C = 5000\times32\times10^{-6} = 160$ mA. $4/160 = 0.025$ ✓.
 
 ### Why not the others
-- **(D) 0.04** no; 40 is the bottom. The trap.
-- **(A)**, **(B)** 10 W: a forgotten 2.
+- **(D)** 20 W is right, but 0.04 is 1/25: a slip in the last division. This is the main trap, since half of the option is correct.
+- **(A)** and **(B)** say 10 W, half of the right value. Perhaps a factor ½ was put in, as in the formula for **energy**. For power there is none, because 5 kV is already the rms value.
+
+A good capacitor has a small tan δ. If it grows from year to year, the insulation is getting old or damp.
 
 ```remember
-**Parallel: 1/ωCR. Series: ωCR.** Small tan δ = good insulation; watched over the years in transformers and bushings.
+Parallel model: $\tan\delta = 1/\omega CR$. Series model: $\omega CR$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -64905,19 +65857,26 @@ Stator field and rotor field always run **together**: nothing between them. The 
 ', '**Answer: (C) $\left(1.5 - e^{-t} - 0.5e^{-2t}\right)u(t)$.**
 
 ### The idea
-A step is the sum (integral) of impulses. So the step answer is the integral of the impulse answer.
+A unit step is the integral of an impulse. Because the system is linear, the same holds for the answers: **step response = integral of the impulse response** from 0 to $t$.
 
 ### This question, step by step
-1. $\int_0^te^{-\tau}d\tau = 1-e^{-t}$
-2. $\int_0^te^{-2\tau}d\tau = \tfrac12(1-e^{-2t})$
-3. Sum: option **(C)**.
+1. $\displaystyle\int_0^te^{-\tau}d\tau = 1 - e^{-t}$.
+2. $\displaystyle\int_0^te^{-2\tau}d\tau = \dfrac12\left(1 - e^{-2t}\right)$.
+3. Add: $1.5 - e^{-t} - 0.5\,e^{-2t}$ for $t > 0$. Option **(C)**.
+
+### Check
+- At $t = 0$ a relaxed system has not moved yet: $1.5 - 1 - 0.5 = 0$ ✓.
+- At the end the value is 1.5. This is $H(0)$: $\dfrac11 + \dfrac12 = 1.5$ ✓.
 
 ### Why not the others
-- **(B)** the impulse answer once more. The great trap.
-- **(A)**, **(D)** differentiate or mix.
+The check at $t = 0$ alone decides:
+
+- **(A)** gives $1 + 1 + 1 = 3$. It adds the step to $h(t)$. This is the main trap.
+- **(B)** gives 2. It is only the impulse response again.
+- **(D)** contains a δ. There is no reason for a jump to infinity.
 
 ```remember
-**Check the ends:** $t=0$: $1.5-1-0.5 = 0$ ✓. $t\to\infty$: $1+\frac12 = 1.5$ ✓ ($= H(0)$).
+Step response: starts at **0**, ends at **H(0)**. Two checks, no integral needed.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -64925,19 +65884,26 @@ A step is the sum (integral) of impulses. So the step answer is the integral of 
 ', solution_md = '**Answer: (C) $\left(1.5 - e^{-t} - 0.5e^{-2t}\right)u(t)$.**
 
 ### The idea
-A step is the sum (integral) of impulses. So the step answer is the integral of the impulse answer.
+A unit step is the integral of an impulse. Because the system is linear, the same holds for the answers: **step response = integral of the impulse response** from 0 to $t$.
 
 ### This question, step by step
-1. $\int_0^te^{-\tau}d\tau = 1-e^{-t}$
-2. $\int_0^te^{-2\tau}d\tau = \tfrac12(1-e^{-2t})$
-3. Sum: option **(C)**.
+1. $\displaystyle\int_0^te^{-\tau}d\tau = 1 - e^{-t}$.
+2. $\displaystyle\int_0^te^{-2\tau}d\tau = \dfrac12\left(1 - e^{-2t}\right)$.
+3. Add: $1.5 - e^{-t} - 0.5\,e^{-2t}$ for $t > 0$. Option **(C)**.
+
+### Check
+- At $t = 0$ a relaxed system has not moved yet: $1.5 - 1 - 0.5 = 0$ ✓.
+- At the end the value is 1.5. This is $H(0)$: $\dfrac11 + \dfrac12 = 1.5$ ✓.
 
 ### Why not the others
-- **(B)** the impulse answer once more. The great trap.
-- **(A)**, **(D)** differentiate or mix.
+The check at $t = 0$ alone decides:
+
+- **(A)** gives $1 + 1 + 1 = 3$. It adds the step to $h(t)$. This is the main trap.
+- **(B)** gives 2. It is only the impulse response again.
+- **(D)** contains a δ. There is no reason for a jump to infinity.
 
 ```remember
-**Check the ends:** $t=0$: $1.5-1-0.5 = 0$ ✓. $t\to\infty$: $1+\frac12 = 1.5$ ✓ ($= H(0)$).
+Step response: starts at **0**, ends at **H(0)**. Two checks, no integral needed.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -65193,17 +66159,32 @@ The gain $k$ of the Tacho-generator influences mainly the
 ', '**Answer: (A) peak overshoot.**
 
 ### The idea
-A tachogenerator measures the speed and brakes the motor when it runs too fast: like friction, but without heat. So it changes the **damping**.
+A **tacho-generator** is a small generator on the shaft. It measures the speed. If the speed is fed back with a minus sign, it works as a brake: fast movement is held back. So we expect: less swinging.
 
-### This question
-$s^2+(1+k)s+1$: $\omega_n = 1$ stays, $\zeta = \dfrac{1+k}2$. Damping decides the overshoot: option **(A)**.
+Bring every second-order loop to the standard form and compare:
+
+```formula
+$$s^2 + 2\zeta\omega_n\,s + \omega_n^2$$
+```
+
+The last number gives $\omega_n$, how fast it wants to swing. The middle one gives the damping ζ, how quickly the swing dies.
+
+### This question, step by step
+1. Inner loop: $\dfrac{1}{s(s + 1) + ks} = \dfrac{1}{s(s + 1 + k)}$.
+2. Outer loop: $\dfrac{Y}{R} = \dfrac{1}{s^2 + (1 + k)s + 1}$.
+3. $\omega_n^2 = 1$: no $k$ in it.
+4. $2\zeta\omega_n = 1 + k$: here is $k$. So $k$ changes only the **damping**.
+5. The damping decides the **peak overshoot**. Option **(A)**.
 
 ### Why not the others
-- **(B)** $\omega_n$ has no $k$. The great trap.
-- **(C)** always 0° at DC. **(D)** always −180° at the end.
+- **(B) natural frequency** is the main trap. The frequency of the swing one sees, $\omega_d$, does change a little with the damping. But the natural frequency $\omega_n$ stays 1.
+- **(C)** at very low frequency only the last number counts: $1/1$, phase 0°, with any $k$.
+- **(D)** at very high frequency only $s^2$ counts: phase −180°, with any $k$.
+
+In between, near $\omega = 1$, the term with $k$ matters most. That is where the overshoot comes from.
 
 ```remember
-**Tacho feedback = more damping, less overshoot, but a bit larger ramp error.**
+Tacho feedback = brake = **damping**. Position gain = speed, $\omega_n$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -65215,17 +66196,32 @@ The gain $k$ of the Tacho-generator influences mainly the
 ', solution_md = '**Answer: (A) peak overshoot.**
 
 ### The idea
-A tachogenerator measures the speed and brakes the motor when it runs too fast: like friction, but without heat. So it changes the **damping**.
+A **tacho-generator** is a small generator on the shaft. It measures the speed. If the speed is fed back with a minus sign, it works as a brake: fast movement is held back. So we expect: less swinging.
 
-### This question
-$s^2+(1+k)s+1$: $\omega_n = 1$ stays, $\zeta = \dfrac{1+k}2$. Damping decides the overshoot: option **(A)**.
+Bring every second-order loop to the standard form and compare:
+
+```formula
+$$s^2 + 2\zeta\omega_n\,s + \omega_n^2$$
+```
+
+The last number gives $\omega_n$, how fast it wants to swing. The middle one gives the damping ζ, how quickly the swing dies.
+
+### This question, step by step
+1. Inner loop: $\dfrac{1}{s(s + 1) + ks} = \dfrac{1}{s(s + 1 + k)}$.
+2. Outer loop: $\dfrac{Y}{R} = \dfrac{1}{s^2 + (1 + k)s + 1}$.
+3. $\omega_n^2 = 1$: no $k$ in it.
+4. $2\zeta\omega_n = 1 + k$: here is $k$. So $k$ changes only the **damping**.
+5. The damping decides the **peak overshoot**. Option **(A)**.
 
 ### Why not the others
-- **(B)** $\omega_n$ has no $k$. The great trap.
-- **(C)** always 0° at DC. **(D)** always −180° at the end.
+- **(B) natural frequency** is the main trap. The frequency of the swing one sees, $\omega_d$, does change a little with the damping. But the natural frequency $\omega_n$ stays 1.
+- **(C)** at very low frequency only the last number counts: $1/1$, phase 0°, with any $k$.
+- **(D)** at very high frequency only $s^2$ counts: phase −180°, with any $k$.
+
+In between, near $\omega = 1$, the term with $k$ matters most. That is where the overshoot comes from.
 
 ```remember
-**Tacho feedback = more damping, less overshoot, but a bit larger ramp error.**
+Tacho feedback = brake = **damping**. Position gain = speed, $\omega_n$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -66907,18 +67903,28 @@ Option **(D)**.
 ', '**Answer: (A) 0.**
 
 ### The idea
-For causal sequences the beginning of a convolution is very short. $y[0]$ has one product, $y[1]$ two.
+For sequences the convolution is a simple sum: at each moment, multiply the old inputs by the matching values of $h$ and add. "Causal" means that nothing happens before $n = 0$. So at the beginning only very few products are left.
+
+```formula
+$$y[n] = \sum_k h[k]\,g[n - k]$$
+```
 
 ### This question, step by step
-1. $1 = 1\cdot g[0]\Rightarrow g[0] = 1$
-2. $\tfrac12 = 1\cdot g[1]+\tfrac12\cdot1\Rightarrow g[1] = 0$. Option **(A)**.
+1. $h[0] = 1$ and $h[1] = \frac12$.
+2. $n = 0$: only one product. $y[0] = h[0]\,g[0]$, so $1 = g[0]$.
+3. $n = 1$: two products. $y[1] = h[0]\,g[1] + h[1]\,g[0]$.
+4. $\frac12 = g[1] + \frac12\times1$, so $g[1] = $ **0**. Option **(A)**.
+
+### Check
+If $g$ is just a single 1 at $n = 0$, then $y = h$: 1, ½, ¼, … The given values 1 and ½ are exactly this ✓. One could guess the answer.
 
 ### Why not the others
-- **(B) ½** forgets that the ½ comes already from $h[1]g[0]$. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 1/2** divides: $y[1]/h[0]$, and forgets the second product. This is the main trap.
+- **(C) 1** takes $y[1]/h[1]$. Convolution is **not** a multiplication place by place.
+- **(D) 3/2** adds instead of subtracting.
 
 ```remember
-$y[1] = h[0]g[1]+h[1]g[0]$: **the indices always add to 1.**
+Unknown sequence: go **step by step** from $n = 0$, each time with one new unknown.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -66926,18 +67932,28 @@ $y[1] = h[0]g[1]+h[1]g[0]$: **the indices always add to 1.**
 ', solution_md = '**Answer: (A) 0.**
 
 ### The idea
-For causal sequences the beginning of a convolution is very short. $y[0]$ has one product, $y[1]$ two.
+For sequences the convolution is a simple sum: at each moment, multiply the old inputs by the matching values of $h$ and add. "Causal" means that nothing happens before $n = 0$. So at the beginning only very few products are left.
+
+```formula
+$$y[n] = \sum_k h[k]\,g[n - k]$$
+```
 
 ### This question, step by step
-1. $1 = 1\cdot g[0]\Rightarrow g[0] = 1$
-2. $\tfrac12 = 1\cdot g[1]+\tfrac12\cdot1\Rightarrow g[1] = 0$. Option **(A)**.
+1. $h[0] = 1$ and $h[1] = \frac12$.
+2. $n = 0$: only one product. $y[0] = h[0]\,g[0]$, so $1 = g[0]$.
+3. $n = 1$: two products. $y[1] = h[0]\,g[1] + h[1]\,g[0]$.
+4. $\frac12 = g[1] + \frac12\times1$, so $g[1] = $ **0**. Option **(A)**.
+
+### Check
+If $g$ is just a single 1 at $n = 0$, then $y = h$: 1, ½, ¼, … The given values 1 and ½ are exactly this ✓. One could guess the answer.
 
 ### Why not the others
-- **(B) ½** forgets that the ½ comes already from $h[1]g[0]$. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 1/2** divides: $y[1]/h[0]$, and forgets the second product. This is the main trap.
+- **(C) 1** takes $y[1]/h[1]$. Convolution is **not** a multiplication place by place.
+- **(D) 3/2** adds instead of subtracting.
 
 ```remember
-$y[1] = h[0]g[1]+h[1]g[0]$: **the indices always add to 1.**
+Unknown sequence: go **step by step** from $n = 0$, each time with one new unknown.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -69033,17 +70049,27 @@ times as compared to that of the open-loop system is
 ', '**Answer: (C) 10.**
 
 ### The idea
-Feedback makes a first-order system faster by just the factor $1+$ loop gain.
+The **time constant** tells how slow a system is. Without feedback this motor needs 10 s for 63% of its speed. With feedback we give it far more voltage as long as it is too slow. So it gets there much faster. Feedback divides the time constant:
 
-### This question
-$1+10K_a = 100\Rightarrow K_a = 9.9\approx10$. Option **(C)**.
+```formula
+$$\tau_{closed} = \frac{\tau}{1 + \text{loop gain}}$$
+```
+
+### This question, step by step
+1. Closed loop: $\dfrac{10K_a}{1 + 10s + 10K_a}$.
+2. Divide by $1 + 10K_a$: the time constant is $\dfrac{10}{1 + 10K_a}$.
+3. One hundred times smaller: $1 + 10K_a = 100$.
+4. $K_a = 9.9 \approx $ **10**, option **(C)**.
 
 ### Why not the others
-- **(D) 100** forgets that the motor already has a gain of 10. The great trap.
-- **(A)**, **(B)** too small: 11 and 51 times.
+- **(D) 100** is the main trap: "100 times faster, so gain 100". But the motor itself already has a gain of 10. Only the **product** counts. With 100 it would be 1000 times faster.
+- **(A) 1** gives $10/11$, about 11 times faster.
+- **(B) 5** gives 51 times.
+
+The word "approximate" in the question points to 9.9 ≈ 10.
 
 ```remember
-**Loop gain = K_a × 10.** Faster ×100, but gain ÷100: nothing is free.
+Faster by the factor **1 + loop gain**. The loop gain includes the plant.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q28', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -69054,17 +70080,27 @@ times as compared to that of the open-loop system is
 ', solution_md = '**Answer: (C) 10.**
 
 ### The idea
-Feedback makes a first-order system faster by just the factor $1+$ loop gain.
+The **time constant** tells how slow a system is. Without feedback this motor needs 10 s for 63% of its speed. With feedback we give it far more voltage as long as it is too slow. So it gets there much faster. Feedback divides the time constant:
 
-### This question
-$1+10K_a = 100\Rightarrow K_a = 9.9\approx10$. Option **(C)**.
+```formula
+$$\tau_{closed} = \frac{\tau}{1 + \text{loop gain}}$$
+```
+
+### This question, step by step
+1. Closed loop: $\dfrac{10K_a}{1 + 10s + 10K_a}$.
+2. Divide by $1 + 10K_a$: the time constant is $\dfrac{10}{1 + 10K_a}$.
+3. One hundred times smaller: $1 + 10K_a = 100$.
+4. $K_a = 9.9 \approx $ **10**, option **(C)**.
 
 ### Why not the others
-- **(D) 100** forgets that the motor already has a gain of 10. The great trap.
-- **(A)**, **(B)** too small: 11 and 51 times.
+- **(D) 100** is the main trap: "100 times faster, so gain 100". But the motor itself already has a gain of 10. Only the **product** counts. With 100 it would be 1000 times faster.
+- **(A) 1** gives $10/11$, about 11 times faster.
+- **(B) 5** gives 51 times.
+
+The word "approximate" in the question points to 9.9 ≈ 10.
 
 ```remember
-**Loop gain = K_a × 10.** Faster ×100, but gain ÷100: nothing is free.
+Faster by the factor **1 + loop gain**. The loop gain includes the plant.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -69398,19 +70434,27 @@ constant $\varepsilon_0$ is $8.85 \times 10^{-12}$ F/m. The energy stored in the
 ', '**Answer: (C) 88.5.**
 
 ### The idea
-Energy per cubic metre $\tfrac12\varepsilon E^2$, times the volume. The two field parts join by Pythagoras: 6, 8, 10.
+An electric field stores energy in the space it fills, like a stretched rubber. Every cubic metre holds the same amount if the field is uniform. So find the energy of one cubic metre and multiply by the volume.
+
+```formula
+$$W = \tfrac12\,\varepsilon_0\varepsilon_r\,E^2\times\text{volume}$$
+```
 
 ### This question, step by step
-1. $E = 10$ kV/mm $= 10^7$ V/m
-2. $\tfrac12\cdot2\cdot8.85\times10^{-12}\cdot10^{14} = 885$ J/m³
-3. Volume $0.5\cdot0.5\cdot0.4 = 0.1$: 88.5 J. Option **(C)**.
+1. The field has two components at right angles: $E = \sqrt{6^2 + 8^2} = 10$ kV/mm.
+2. In V/m: $10\times10^3$ V per $10^{-3}$ m $= 10^7$ V/m. So $E^2 = 10^{14}$.
+3. Per cubic metre: $\frac12\times2\times8.85\times10^{-12}\times10^{14} = 885$ J.
+4. Volume: $0.5\times0.5\times0.4 = 0.1$ m³.
+5. $W = 885\times0.1 = $ **88.5 J**, option **(C)**.
 
 ### Why not the others
-- **(D) 885** forgets the volume. The great trap.
-- **(A)**, **(B)** kV/mm not turned into V/m.
+- **(D) 885** forgets the volume. This is the main trap.
+- **(A)** $8.85\times10^{-11}$ and **(B)** $8.85\times10^{-5}$ come from the unit: kV/mm was not changed properly into V/m. If the field stays at "10", the result is far too small. Each lost factor of 1000 in $E$ counts as a million in $E^2$.
+
+The unit: **kV/mm = MV/m**. So 10 kV/mm is simply 10 million volts per metre.
 
 ```remember
-**1 kV/mm = 10⁶ V/m.**
+Energy density $\frac12\varepsilon E^2$, then times **volume**. Watch kV/mm.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q34', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -69419,19 +70463,27 @@ constant $\varepsilon_0$ is $8.85 \times 10^{-12}$ F/m. The energy stored in the
 ', solution_md = '**Answer: (C) 88.5.**
 
 ### The idea
-Energy per cubic metre $\tfrac12\varepsilon E^2$, times the volume. The two field parts join by Pythagoras: 6, 8, 10.
+An electric field stores energy in the space it fills, like a stretched rubber. Every cubic metre holds the same amount if the field is uniform. So find the energy of one cubic metre and multiply by the volume.
+
+```formula
+$$W = \tfrac12\,\varepsilon_0\varepsilon_r\,E^2\times\text{volume}$$
+```
 
 ### This question, step by step
-1. $E = 10$ kV/mm $= 10^7$ V/m
-2. $\tfrac12\cdot2\cdot8.85\times10^{-12}\cdot10^{14} = 885$ J/m³
-3. Volume $0.5\cdot0.5\cdot0.4 = 0.1$: 88.5 J. Option **(C)**.
+1. The field has two components at right angles: $E = \sqrt{6^2 + 8^2} = 10$ kV/mm.
+2. In V/m: $10\times10^3$ V per $10^{-3}$ m $= 10^7$ V/m. So $E^2 = 10^{14}$.
+3. Per cubic metre: $\frac12\times2\times8.85\times10^{-12}\times10^{14} = 885$ J.
+4. Volume: $0.5\times0.5\times0.4 = 0.1$ m³.
+5. $W = 885\times0.1 = $ **88.5 J**, option **(C)**.
 
 ### Why not the others
-- **(D) 885** forgets the volume. The great trap.
-- **(A)**, **(B)** kV/mm not turned into V/m.
+- **(D) 885** forgets the volume. This is the main trap.
+- **(A)** $8.85\times10^{-11}$ and **(B)** $8.85\times10^{-5}$ come from the unit: kV/mm was not changed properly into V/m. If the field stays at "10", the result is far too small. Each lost factor of 1000 in $E$ counts as a million in $E^2$.
+
+The unit: **kV/mm = MV/m**. So 10 kV/mm is simply 10 million volts per metre.
 
 ```remember
-**1 kV/mm = 10⁶ V/m.**
+Energy density $\frac12\varepsilon E^2$, then times **volume**. Watch kV/mm.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -72200,17 +73252,25 @@ The last stage takes lower minus upper: $2(V_1-V_2)$. Option **(B)**.
 ', '**Answer: (C) Circuit (C).**
 
 ### The idea
-Read the map in pairs, then look for the circuit.
+A **Karnaugh map** is a truth table folded into a square, so that neighbours differ in **only one** letter. If two neighbours are both 1, that letter does not matter and drops out: $AB + A\bar B = A$. So we circle the 1s in groups of 2, 4 or 8, as large as possible. A larger group gives a shorter term.
 
-### This question
-C = 0, A = 0: $\bar A\bar C$. C = 1, B = 1: $BC$. Option **(C)**.
+A NAND gate with both inputs tied together is an **inverter**: with $a = b$ we get $\overline{a\cdot a} = \bar a$. Examiners like to hide a NOT gate this way.
+
+### This question, step by step
+1. Row C = 0: 1s at AB = 00 and 01. B changes and drops out: $\bar A\bar C$.
+2. Row C = 1: 1s at AB = 01 and 11. A changes and drops out: $BC$.
+3. $F = \bar A\bar C + BC$.
+4. Circuit (C): the tied NANDs make $\bar A$ and $\bar C$, one AND joins them, the other AND makes $BC$, and an OR adds both ✓. Option **(C)**.
 
 ### Why not the others
-- **(D)** C without the inverter. The great trap.
-- **(A)**, **(B)** no.
+Compare the circuits one after another at a single point. Take $A = 0, B = 0, C = 1$. The map is empty there, so $F = 0$.
+
+- **(B)** $\bar A + BC$ gives 1: wrong. This is the main trap, since it lacks only the $\bar C$.
+- **(D)** $\bar AC + BC$ gives 1: wrong.
+- **(A)** $\bar A\cdot BC$ gives 0 here. But at 000, where the map has a 1, it also gives 0: wrong.
 
 ```remember
-**An empty cell means 0.**
+First the **expression** from the map, then compare. Or test one 0 and one 1.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s1-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -72225,17 +73285,25 @@ C = 0, A = 0: $\bar A\bar C$. C = 1, B = 1: $BC$. Option **(C)**.
 ', solution_md = '**Answer: (C) Circuit (C).**
 
 ### The idea
-Read the map in pairs, then look for the circuit.
+A **Karnaugh map** is a truth table folded into a square, so that neighbours differ in **only one** letter. If two neighbours are both 1, that letter does not matter and drops out: $AB + A\bar B = A$. So we circle the 1s in groups of 2, 4 or 8, as large as possible. A larger group gives a shorter term.
 
-### This question
-C = 0, A = 0: $\bar A\bar C$. C = 1, B = 1: $BC$. Option **(C)**.
+A NAND gate with both inputs tied together is an **inverter**: with $a = b$ we get $\overline{a\cdot a} = \bar a$. Examiners like to hide a NOT gate this way.
+
+### This question, step by step
+1. Row C = 0: 1s at AB = 00 and 01. B changes and drops out: $\bar A\bar C$.
+2. Row C = 1: 1s at AB = 01 and 11. A changes and drops out: $BC$.
+3. $F = \bar A\bar C + BC$.
+4. Circuit (C): the tied NANDs make $\bar A$ and $\bar C$, one AND joins them, the other AND makes $BC$, and an OR adds both ✓. Option **(C)**.
 
 ### Why not the others
-- **(D)** C without the inverter. The great trap.
-- **(A)**, **(B)** no.
+Compare the circuits one after another at a single point. Take $A = 0, B = 0, C = 1$. The map is empty there, so $F = 0$.
+
+- **(B)** $\bar A + BC$ gives 1: wrong. This is the main trap, since it lacks only the $\bar C$.
+- **(D)** $\bar AC + BC$ gives 1: wrong.
+- **(A)** $\bar A\cdot BC$ gives 0 here. But at 000, where the map has a 1, it also gives 0: wrong.
 
 ```remember
-**An empty cell means 0.**
+First the **expression** from the map, then compare. Or test one 0 and one 1.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -76490,17 +77558,31 @@ Slope up at 1/3 (zero), flat again at 1 (pole): zero first: **lead**, plus sign.
 ', '**Answer: (B) 0.3.**
 
 ### The idea
-Both sides must divide in the same ratio. Left: top is a third of the bottom. So right too: the top''s **impedance** a third of the bottom''s. With capacitors, a third of the impedance means three times the **capacitance**.
+A bridge is balanced when its two middle points have the same voltage. Then no current flows through the meter. So both sides must divide the supply in the **same ratio**.
 
-### This question
-$C_1 = 3\times0.1 = 0.3\ \mu$F. Option **(B)**.
+```formula
+$$\frac{Z_{top,left}}{Z_{bottom,left}} = \frac{Z_{top,right}}{Z_{bottom,right}}$$
+```
+
+A capacitor has the impedance $\dfrac{1}{\omega C}$. A **large** capacitor has a **small** impedance. So for capacitors the ratio turns over.
+
+### This question, step by step
+1. Left side: $\dfrac{35}{105} = \dfrac13$.
+2. Right side: $\dfrac{1/\omega C_1}{1/\omega(0.1)} = \dfrac{0.1}{C_1}$. The ω cancels, so the balance holds at every frequency.
+3. $\dfrac{0.1}{C_1} = \dfrac13$, so $C_1 = $ **0.3 µF**, option **(B)**.
+
+### Check
+The upper arm must have the smaller impedance, a third of the lower one. So it needs the larger capacitor, three times 0.1 ✓.
 
 ### Why not the others
-- **(A) 0.033** treats capacitors like resistors. The great trap.
-- **(C)** equal, only for equal resistors. **(D)** a lost zero.
+- **(A) 0.033** divides instead of multiplying. It treats capacitors like resistors. This is the main trap.
+- **(C) 0.1** would balance only with equal resistors.
+- **(D) 3.0** is a slip in the decimal point.
+
+This is **De Sauty''s bridge**, the simplest way to compare two capacitors.
 
 ```remember
-$\dfrac{R_1}{R_2} = \dfrac{C_2}{C_1}$: **turned round.** De Sauty''s bridge.
+Capacitors in a bridge: the ratio stands **upside down**.
 ```
 ', 'READY', 'NAT', 0.3, 0.3, 2, 'OFFICIAL_KEY', 'gate2014-s3-q48', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -76510,17 +77592,31 @@ $\dfrac{R_1}{R_2} = \dfrac{C_2}{C_1}$: **turned round.** De Sauty''s bridge.
 ', solution_md = '**Answer: (B) 0.3.**
 
 ### The idea
-Both sides must divide in the same ratio. Left: top is a third of the bottom. So right too: the top''s **impedance** a third of the bottom''s. With capacitors, a third of the impedance means three times the **capacitance**.
+A bridge is balanced when its two middle points have the same voltage. Then no current flows through the meter. So both sides must divide the supply in the **same ratio**.
 
-### This question
-$C_1 = 3\times0.1 = 0.3\ \mu$F. Option **(B)**.
+```formula
+$$\frac{Z_{top,left}}{Z_{bottom,left}} = \frac{Z_{top,right}}{Z_{bottom,right}}$$
+```
+
+A capacitor has the impedance $\dfrac{1}{\omega C}$. A **large** capacitor has a **small** impedance. So for capacitors the ratio turns over.
+
+### This question, step by step
+1. Left side: $\dfrac{35}{105} = \dfrac13$.
+2. Right side: $\dfrac{1/\omega C_1}{1/\omega(0.1)} = \dfrac{0.1}{C_1}$. The ω cancels, so the balance holds at every frequency.
+3. $\dfrac{0.1}{C_1} = \dfrac13$, so $C_1 = $ **0.3 µF**, option **(B)**.
+
+### Check
+The upper arm must have the smaller impedance, a third of the lower one. So it needs the larger capacitor, three times 0.1 ✓.
 
 ### Why not the others
-- **(A) 0.033** treats capacitors like resistors. The great trap.
-- **(C)** equal, only for equal resistors. **(D)** a lost zero.
+- **(A) 0.033** divides instead of multiplying. It treats capacitors like resistors. This is the main trap.
+- **(C) 0.1** would balance only with equal resistors.
+- **(D) 3.0** is a slip in the decimal point.
+
+This is **De Sauty''s bridge**, the simplest way to compare two capacitors.
 
 ```remember
-$\dfrac{R_1}{R_2} = \dfrac{C_2}{C_1}$: **turned round.** De Sauty''s bridge.
+Capacitors in a bridge: the ratio stands **upside down**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.3, nat_max = 0.3, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -78857,17 +79953,33 @@ Cut it in two: FF0 halves the clock. The other two run on Q₀ and have their ow
 ', '**Answer: (C) $\bar AC\bar D + A\bar BC\bar D + A\bar B\bar C\bar D$.**
 
 ### The idea
-ΠM lists the zeros. Whatever is not listed, is 1.
+A function can be told in two ways: list the rows where it is **1**, or list the rows where it is **0**.
 
-### This question
-Ones: 2, 6, 8, 10. 2 and 6: $\bar AC\bar D$. 8: $A\bar B\bar C\bar D$. 10: $A\bar BC\bar D$. Option **(C)**.
+- $\Sigma m$ (minterms, sum): the rows with **1**.
+- $\Pi M$ (maxterms, product): the rows with **0**.
+
+A map has 16 rows. If one list has 12 rows, the other has the remaining 4.
+
+### This question, step by step
+1. Zeros at 0, 1, 3, 4, 5, 7, 9, 11, 12, 13, 14, 15. So the ones are at the missing numbers: **2, 6, 8, 10**.
+2. In binary (ABCD): 0010, 0110, 1000, 1010.
+3. 0010 and 0110 differ only in B: $\bar AC\bar D$.
+4. 1000 and 1010 differ only in C: $A\bar B\bar D$.
+5. $f = \bar AC\bar D + A\bar B\bar D$.
+6. In option (C) the last two terms are $A\bar BC\bar D + A\bar B\bar C\bar D = A\bar B\bar D$. So **(C)** is this function.
+
+```watchout
+The official key says **(A)**. Test the row 0010 (number 2). It is not in the list of zeros, so $f$ must be 1. In (A) the first bracket is $A + \bar C + D = 0 + 0 + 0 = 0$, so (A) gives 0.
+
+(A) would fit if the list had been printed with $\Sigma m$. Most likely the paper mixed up the two signs. We show (C), which is right for the question as it is printed.
+```
 
 ### Why not the others
-- **(A)** is 1 in more places. The great trap: test 1 (0001): it must be 0.
-- **(B)**, **(D)** no.
+- **(B)** gives 0 at number 2 as well.
+- **(D)** has a bracket $(B + \bar C + D)$, which is 0 at number 2.
 
 ```remember
-**It could be shorter ($\bar AC\bar D+A\bar B\bar D$), but choose what is equal.**
+**Σ lists the ones, Π lists the zeros.**
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate2015-s1-q48', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -78875,17 +79987,33 @@ Ones: 2, 6, 8, 10. 2 and 6: $\bar AC\bar D$. 8: $A\bar B\bar C\bar D$. 10: $A\ba
 ', solution_md = '**Answer: (C) $\bar AC\bar D + A\bar BC\bar D + A\bar B\bar C\bar D$.**
 
 ### The idea
-ΠM lists the zeros. Whatever is not listed, is 1.
+A function can be told in two ways: list the rows where it is **1**, or list the rows where it is **0**.
 
-### This question
-Ones: 2, 6, 8, 10. 2 and 6: $\bar AC\bar D$. 8: $A\bar B\bar C\bar D$. 10: $A\bar BC\bar D$. Option **(C)**.
+- $\Sigma m$ (minterms, sum): the rows with **1**.
+- $\Pi M$ (maxterms, product): the rows with **0**.
+
+A map has 16 rows. If one list has 12 rows, the other has the remaining 4.
+
+### This question, step by step
+1. Zeros at 0, 1, 3, 4, 5, 7, 9, 11, 12, 13, 14, 15. So the ones are at the missing numbers: **2, 6, 8, 10**.
+2. In binary (ABCD): 0010, 0110, 1000, 1010.
+3. 0010 and 0110 differ only in B: $\bar AC\bar D$.
+4. 1000 and 1010 differ only in C: $A\bar B\bar D$.
+5. $f = \bar AC\bar D + A\bar B\bar D$.
+6. In option (C) the last two terms are $A\bar BC\bar D + A\bar B\bar C\bar D = A\bar B\bar D$. So **(C)** is this function.
+
+```watchout
+The official key says **(A)**. Test the row 0010 (number 2). It is not in the list of zeros, so $f$ must be 1. In (A) the first bracket is $A + \bar C + D = 0 + 0 + 0 = 0$, so (A) gives 0.
+
+(A) would fit if the list had been printed with $\Sigma m$. Most likely the paper mixed up the two signs. We show (C), which is right for the question as it is printed.
+```
 
 ### Why not the others
-- **(A)** is 1 in more places. The great trap: test 1 (0001): it must be 0.
-- **(B)**, **(D)** no.
+- **(B)** gives 0 at number 2 as well.
+- **(D)** has a bracket $(B + \bar C + D)$, which is 0 at number 2.
 
 ```remember
-**It could be shorter ($\bar AC\bar D+A\bar B\bar D$), but choose what is equal.**
+**Σ lists the ones, Π lists the zeros.**
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate2015-s1-q48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -79337,19 +80465,31 @@ is ______.
 ', '**Answer: (B) 10.**
 
 ### The idea
-Two sources, two frequencies: 0 and 1 rad/s. Reckon each alone (superposition), then join the r.m.s. values like the sides of a right angle.
+Two sources of different kinds work in one circuit: a battery (dc) and a sine source (ac). The circuit is linear, so by **superposition** each source may be treated alone. The coil looks different to each of them:
+
+- For **dc** in steady state, the current no longer changes. A coil resists only **changes**, so it is like a plain wire.
+- For **ac** it resists with $X_L = \omega L$.
+
+At the end the two currents have different frequencies, so their squares add:
+
+```formula
+$$I_{rms} = \sqrt{I_{dc}^2 + I_{ac,rms}^2}$$
+```
 
 ### This question, step by step
-1. DC: coil is a wire: 8 A
-2. AC: $Z = \sqrt{1+1} = \sqrt2$. R.m.s. $\dfrac{12/\sqrt2}{\sqrt2} = 6$ A
-3. $\sqrt{64+36} = 10$ A. Option **(B)**.
+1. dc: $I_{dc} = 8/1 = 8$ A.
+2. ac: from $\sin t$ we read $\omega = 1$. $X_L = 1\times1 = 1$ Ω.
+3. $Z = \sqrt{1^2 + 1^2} = \sqrt2$ Ω.
+4. Peak: $12/\sqrt2$. rms: divide by $\sqrt2$ once more, $12/2 = 6$ A.
+5. Total: $\sqrt{8^2 + 6^2} = \sqrt{100} = $ **10 A**, option **(B)**.
 
 ### Why not the others
-- **(C) 14** adds straight. The great trap.
-- **(D) 16.5** with the peak. **(A)** only DC.
+- **(C) 14** adds 8 + 6. This is the main trap. rms values of different frequencies are not added directly.
+- **(D) 16.5** adds the dc current and the ac **peak**, $8 + 8.5$.
+- **(A) 8** forgets the ac source.
 
 ```remember
-**6, 8, 10: the right triangle.** Different frequencies: squares add.
+Treat dc and ac **separately**, and combine only at the end with squares.
 ```
 ', 'READY', 'NAT', 9.9, 10.1, 2, 'OFFICIAL_KEY', 'gate2015-s1-q55', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -79360,19 +80500,31 @@ is ______.
 ', solution_md = '**Answer: (B) 10.**
 
 ### The idea
-Two sources, two frequencies: 0 and 1 rad/s. Reckon each alone (superposition), then join the r.m.s. values like the sides of a right angle.
+Two sources of different kinds work in one circuit: a battery (dc) and a sine source (ac). The circuit is linear, so by **superposition** each source may be treated alone. The coil looks different to each of them:
+
+- For **dc** in steady state, the current no longer changes. A coil resists only **changes**, so it is like a plain wire.
+- For **ac** it resists with $X_L = \omega L$.
+
+At the end the two currents have different frequencies, so their squares add:
+
+```formula
+$$I_{rms} = \sqrt{I_{dc}^2 + I_{ac,rms}^2}$$
+```
 
 ### This question, step by step
-1. DC: coil is a wire: 8 A
-2. AC: $Z = \sqrt{1+1} = \sqrt2$. R.m.s. $\dfrac{12/\sqrt2}{\sqrt2} = 6$ A
-3. $\sqrt{64+36} = 10$ A. Option **(B)**.
+1. dc: $I_{dc} = 8/1 = 8$ A.
+2. ac: from $\sin t$ we read $\omega = 1$. $X_L = 1\times1 = 1$ Ω.
+3. $Z = \sqrt{1^2 + 1^2} = \sqrt2$ Ω.
+4. Peak: $12/\sqrt2$. rms: divide by $\sqrt2$ once more, $12/2 = 6$ A.
+5. Total: $\sqrt{8^2 + 6^2} = \sqrt{100} = $ **10 A**, option **(B)**.
 
 ### Why not the others
-- **(C) 14** adds straight. The great trap.
-- **(D) 16.5** with the peak. **(A)** only DC.
+- **(C) 14** adds 8 + 6. This is the main trap. rms values of different frequencies are not added directly.
+- **(D) 16.5** adds the dc current and the ac **peak**, $8 + 8.5$.
+- **(A) 8** forgets the ac source.
 
 ```remember
-**6, 8, 10: the right triangle.** Different frequencies: squares add.
+Treat dc and ac **separately**, and combine only at the end with squares.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 9.9, nat_max = 10.1, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -81195,18 +82347,26 @@ The pressure coil lies directly at the load. So its own small current also runs 
 ', '**Answer: (D) The unit step response will be bounded.**
 
 ### The idea
-BIBO: each bounded input gives a bounded output. The unit step is a bounded input. Finished.
+**BIBO stable** means: bounded input, bounded output. If the input stays within limits, the output does, too. For an LTI system this is so exactly when the impulse response has a finite area with all parts counted positive:
 
-### This question
-Option **(D)**.
+```formula
+$$\int|h(t)|\,dt < \infty$$
+```
+
+### This question, step by step
+Test each statement with the simplest stable example, $h(t) = e^{-t}u(t)$. Its step response is $1 - e^{-t}$.
+
+1. **(D)** A unit step is a bounded input (it is never larger than 1). So the output must be bounded. **True**, straight from the definition.
 
 ### Why not the others
-- **(C)** the step answer usually settles at a constant: its area is endless. The great trap.
-- **(A)** BIBO demands just **absolutely** integrable.
-- **(B)** $e^{-t}u(t)$ is stable and never ends.
+- **(A)** says that $h$ need **not** be absolutely integrable. But this is just what is needed. This is the main trap, one word in a long sentence.
+- **(B)** "finite support" means that $h$ becomes exactly zero after some time. $e^{-t}$ never does, but it is stable.
+- **(C)** The step response goes to 1 and stays there. The area under it is infinite.
+
+In such questions one **counterexample** is enough to throw out a statement.
 
 ```remember
-**BIBO ⇔ $\int|h|dt$ finite.** The bars are the important thing.
+Stable: **|h| has a finite area**. The step response stays within limits, but does not vanish.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s2-q44', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -81214,18 +82374,26 @@ Option **(D)**.
 ', solution_md = '**Answer: (D) The unit step response will be bounded.**
 
 ### The idea
-BIBO: each bounded input gives a bounded output. The unit step is a bounded input. Finished.
+**BIBO stable** means: bounded input, bounded output. If the input stays within limits, the output does, too. For an LTI system this is so exactly when the impulse response has a finite area with all parts counted positive:
 
-### This question
-Option **(D)**.
+```formula
+$$\int|h(t)|\,dt < \infty$$
+```
+
+### This question, step by step
+Test each statement with the simplest stable example, $h(t) = e^{-t}u(t)$. Its step response is $1 - e^{-t}$.
+
+1. **(D)** A unit step is a bounded input (it is never larger than 1). So the output must be bounded. **True**, straight from the definition.
 
 ### Why not the others
-- **(C)** the step answer usually settles at a constant: its area is endless. The great trap.
-- **(A)** BIBO demands just **absolutely** integrable.
-- **(B)** $e^{-t}u(t)$ is stable and never ends.
+- **(A)** says that $h$ need **not** be absolutely integrable. But this is just what is needed. This is the main trap, one word in a long sentence.
+- **(B)** "finite support" means that $h$ becomes exactly zero after some time. $e^{-t}$ never does, but it is stable.
+- **(C)** The step response goes to 1 and stays there. The area under it is infinite.
+
+In such questions one **counterexample** is enough to throw out a statement.
 
 ```remember
-**BIBO ⇔ $\int|h|dt$ finite.** The bars are the important thing.
+Stable: **|h| has a finite area**. The step response stays within limits, but does not vanish.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -81768,17 +82936,29 @@ The load stays. First find it from the present costs, then share it anew.
 ', '**Answer: (B) 1.91.**
 
 ### The idea
-GMR of a bundle: multiply the distances from one wire to all, itself included, and take the root. *To itself* means $0.7788R$.
+Several wires that carry the current of one phase together act like **one thick** wire. How thick? The answer is a mean value of all distances, the **geometric mean radius**. For three equal wires it is enough to stand on one of them and multiply the distances: to itself ($r''$) and to the two others.
 
-### This question
-$\sqrt[3]{0.7788\cdot3\cdot3} = \sqrt[3]{7.01} = 1.91$. Option **(B)**.
+```formula
+$$GMR = \sqrt[3]{r''\,d\,d} \qquad r'' = 0.7788\,R$$
+```
+
+The "distance to itself" is not zero but $0.7788R$. This includes the flux inside the wire.
+
+### This question, step by step
+1. The side of the triangle is $d = 3R$.
+2. $GMR = \sqrt[3]{0.7788R\times3R\times3R} = R\,\sqrt[3]{7.01}$.
+3. $1.9^3 = 6.86$ and $1.92^3 = 7.08$. So the root is **1.91**, option **(B)** (official range 1.85 to 1.95).
+
+### Check
+The GMR must lie between $0.78R$ and $3R$ ✓. A thicker "wire" means less inductance. That is why bundles are used.
 
 ### Why not the others
-- **(C) 2.08** $= \sqrt[3]9$: with $R$ itself. The great trap (right for capacitance).
-- **(D)**, **(A)** no.
+- **(C) 2.08** is $\sqrt[3]{9}$: it uses $R$ instead of $0.7788R$. This is the main trap.
+- **(A) 1.44** is $\sqrt[3]{3}$: only one of the two distances.
+- **(D) 3.00** is the distance itself.
 
 ```remember
-**For L: 0.7788R. For C: R.**
+Three wires: **cube root** of $r''\,d\,d$. Always the 0.7788 for inductance, never for capacitance.
 ```
 ', 'READY', 'NAT', 1.85, 1.95, 2, 'OFFICIAL_KEY', 'gate2015-s2-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -81788,17 +82968,29 @@ $\sqrt[3]{0.7788\cdot3\cdot3} = \sqrt[3]{7.01} = 1.91$. Option **(B)**.
 ', solution_md = '**Answer: (B) 1.91.**
 
 ### The idea
-GMR of a bundle: multiply the distances from one wire to all, itself included, and take the root. *To itself* means $0.7788R$.
+Several wires that carry the current of one phase together act like **one thick** wire. How thick? The answer is a mean value of all distances, the **geometric mean radius**. For three equal wires it is enough to stand on one of them and multiply the distances: to itself ($r''$) and to the two others.
 
-### This question
-$\sqrt[3]{0.7788\cdot3\cdot3} = \sqrt[3]{7.01} = 1.91$. Option **(B)**.
+```formula
+$$GMR = \sqrt[3]{r''\,d\,d} \qquad r'' = 0.7788\,R$$
+```
+
+The "distance to itself" is not zero but $0.7788R$. This includes the flux inside the wire.
+
+### This question, step by step
+1. The side of the triangle is $d = 3R$.
+2. $GMR = \sqrt[3]{0.7788R\times3R\times3R} = R\,\sqrt[3]{7.01}$.
+3. $1.9^3 = 6.86$ and $1.92^3 = 7.08$. So the root is **1.91**, option **(B)** (official range 1.85 to 1.95).
+
+### Check
+The GMR must lie between $0.78R$ and $3R$ ✓. A thicker "wire" means less inductance. That is why bundles are used.
 
 ### Why not the others
-- **(C) 2.08** $= \sqrt[3]9$: with $R$ itself. The great trap (right for capacitance).
-- **(D)**, **(A)** no.
+- **(C) 2.08** is $\sqrt[3]{9}$: it uses $R$ instead of $0.7788R$. This is the main trap.
+- **(A) 1.44** is $\sqrt[3]{3}$: only one of the two distances.
+- **(D) 3.00** is the distance itself.
 
 ```remember
-**For L: 0.7788R. For C: R.**
+Three wires: **cube root** of $r''\,d\,d$. Always the 0.7788 for inductance, never for capacitance.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.85, nat_max = 1.95, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -82816,18 +84008,31 @@ $|\lambda| = \sqrt{1+h^2} > 1$ for every h. Option **(A)**.
 ', '**Answer: (A) Waveform (A).**
 
 ### The idea
-Only the two ends count. At the start: $s\to\infty$. At the end: $s = 0$.
+You need not find the whole curve. Look only at its two ends:
+
+- **Start**, $t = 0$: only the fast parts count, so $s \to \infty$.
+- **End**, $t \to \infty$: only the slow part counts, so $s = 0$.
+
+```formula
+start $= G(\infty)$  ·  end $= G(0)$  (for a unit step)
+```
 
 ### This question, step by step
-1. Start: $\dfrac{-2s}{s} = -2$
-2. End: $\dfrac11 = 1$. Only **(A)**.
+1. Start: for large $s$, $\dfrac{1 - 2s}{1 + s} \to \dfrac{-2s}{s} = -2$.
+2. End: $G(0) = 1$.
+3. Only waveform **(A)** starts at −2 and rises to 1.
+
+The full answer is $y = 1 - 3e^{-t}$ ✓.
 
 ### Why not the others
-- **(B)** starts at +2: forgets the minus. The great trap.
-- **(D)** exchanges start and end. **(C)** no.
+- **(B)** starts at +2: it lost the minus sign. This is the main trap.
+- **(C)** starts at −0.75 and goes to 2: neither end fits.
+- **(D)** begins near 0 and ends at −2: start and end mixed up.
+
+Is it not strange that the curve first jumps to the **wrong** side? The zero lies at $s = +\frac12$, in the right half plane. Such systems always move in the wrong direction first, like a car driving backwards out of a parking place: the front swings to the other side.
 
 ```remember
-**Start = G(∞), end = G(0)** (unit step). Right zero: begins on the wrong side.
+Waveform questions: check **both ends**, $G(\infty)$ and $G(0)$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s2-q63', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -82837,18 +84042,31 @@ Only the two ends count. At the start: $s\to\infty$. At the end: $s = 0$.
 ', solution_md = '**Answer: (A) Waveform (A).**
 
 ### The idea
-Only the two ends count. At the start: $s\to\infty$. At the end: $s = 0$.
+You need not find the whole curve. Look only at its two ends:
+
+- **Start**, $t = 0$: only the fast parts count, so $s \to \infty$.
+- **End**, $t \to \infty$: only the slow part counts, so $s = 0$.
+
+```formula
+start $= G(\infty)$  ·  end $= G(0)$  (for a unit step)
+```
 
 ### This question, step by step
-1. Start: $\dfrac{-2s}{s} = -2$
-2. End: $\dfrac11 = 1$. Only **(A)**.
+1. Start: for large $s$, $\dfrac{1 - 2s}{1 + s} \to \dfrac{-2s}{s} = -2$.
+2. End: $G(0) = 1$.
+3. Only waveform **(A)** starts at −2 and rises to 1.
+
+The full answer is $y = 1 - 3e^{-t}$ ✓.
 
 ### Why not the others
-- **(B)** starts at +2: forgets the minus. The great trap.
-- **(D)** exchanges start and end. **(C)** no.
+- **(B)** starts at +2: it lost the minus sign. This is the main trap.
+- **(C)** starts at −0.75 and goes to 2: neither end fits.
+- **(D)** begins near 0 and ends at −2: start and end mixed up.
+
+Is it not strange that the curve first jumps to the **wrong** side? The zero lies at $s = +\frac12$, in the right half plane. Such systems always move in the wrong direction first, like a car driving backwards out of a parking place: the front swings to the other side.
 
 ```remember
-**Start = G(∞), end = G(0)** (unit step). Right zero: begins on the wrong side.
+Waveform questions: check **both ends**, $G(\infty)$ and $G(0)$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -85432,19 +86650,36 @@ single-phase system. The distance D, in meters, is _______.
 ', '**Answer: (C) 1.44.**
 
 ### The idea
-Same formula for both lines, only the distance is different: 1 m before, the geometric mean of 1, D, D after.
+A current makes magnetic flux around a wire. **Inductance** says how much flux links the wire for each ampere. Part of the flux is outside the wire, up to the return conductor. A small part is inside the copper itself.
+
+```formula
+$$L = 0.2\,\ln\frac{D}{r''}\ \text{mH/km} \qquad r'' = 0.7788\,r$$
+```
+
+The smaller radius $r''$ (the GMR) is a trick: it includes the flux inside the wire. For three phases $D$ is the geometric mean of the three distances (GMD).
+
+The new thing here: compare two lines by a **ratio**. "5% more inductance" means that the logarithm grows by 5%, not the distance.
 
 ### This question, step by step
-1. $\ln\dfrac{1}{0.00779} = 4.855$; +5%: 5.098
-2. Mean distance: $0.00779\cdot e^{5.098} = 1.275$ m
-3. $D^2 = 1.275^3 = 2.07$: $D = 1.44$. Option **(C)**.
+1. $r'' = 0.7788\times0.01 = 0.00779$ m.
+2. Single-phase, $D = 1$ m: $\ln\dfrac{1}{0.00779} = 4.855$.
+3. Three-phase: 5% more: $\ln\dfrac{GMD}{0.00779} = 1.05\times4.855 = 5.098$.
+4. The difference of the two is $\ln GMD = 0.243$. So $GMD = e^{0.243} = 1.275$ m.
+5. The three distances are 1, D and D: $GMD^3 = 1\times D\times D$. So $D^2 = 1.275^3 = 2.07$.
+6. $D = \sqrt{2.07} = $ **1.44 m**, option **(C)**.
+
+### Check
+$GMD = \sqrt[3]{1\times1.44\times1.44} = \sqrt[3]{2.07} = 1.275$ ✓.
 
 ### Why not the others
-- **(B) 1.27** the mean, not D. The great trap.
-- **(D) 2.07** is $D^2$. **(A)** 5% more distance.
+- **(B) 1.27** is the GMD. The last step is missing. This is the main trap.
+- **(D) 2.07** is $D^2$, the root was forgotten.
+- **(A) 1.05** puts the 5% on the distance.
+
+Look how slow a logarithm is: 44% more distance for only 5% more inductance. This is why all overhead lines have nearly the same inductance per km.
 
 ```remember
-**The logarithm is slow: 5% more L needs 44% more distance.**
+First find the **GMD**, then the distance from $GMD^3 = D_1D_2D_3$.
 ```
 ', 'READY', 'NAT', 1.41, 1.47, 3, 'OFFICIAL_KEY', 'gate2016-s1-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -85456,19 +86691,36 @@ single-phase system. The distance D, in meters, is _______.
 ', solution_md = '**Answer: (C) 1.44.**
 
 ### The idea
-Same formula for both lines, only the distance is different: 1 m before, the geometric mean of 1, D, D after.
+A current makes magnetic flux around a wire. **Inductance** says how much flux links the wire for each ampere. Part of the flux is outside the wire, up to the return conductor. A small part is inside the copper itself.
+
+```formula
+$$L = 0.2\,\ln\frac{D}{r''}\ \text{mH/km} \qquad r'' = 0.7788\,r$$
+```
+
+The smaller radius $r''$ (the GMR) is a trick: it includes the flux inside the wire. For three phases $D$ is the geometric mean of the three distances (GMD).
+
+The new thing here: compare two lines by a **ratio**. "5% more inductance" means that the logarithm grows by 5%, not the distance.
 
 ### This question, step by step
-1. $\ln\dfrac{1}{0.00779} = 4.855$; +5%: 5.098
-2. Mean distance: $0.00779\cdot e^{5.098} = 1.275$ m
-3. $D^2 = 1.275^3 = 2.07$: $D = 1.44$. Option **(C)**.
+1. $r'' = 0.7788\times0.01 = 0.00779$ m.
+2. Single-phase, $D = 1$ m: $\ln\dfrac{1}{0.00779} = 4.855$.
+3. Three-phase: 5% more: $\ln\dfrac{GMD}{0.00779} = 1.05\times4.855 = 5.098$.
+4. The difference of the two is $\ln GMD = 0.243$. So $GMD = e^{0.243} = 1.275$ m.
+5. The three distances are 1, D and D: $GMD^3 = 1\times D\times D$. So $D^2 = 1.275^3 = 2.07$.
+6. $D = \sqrt{2.07} = $ **1.44 m**, option **(C)**.
+
+### Check
+$GMD = \sqrt[3]{1\times1.44\times1.44} = \sqrt[3]{2.07} = 1.275$ ✓.
 
 ### Why not the others
-- **(B) 1.27** the mean, not D. The great trap.
-- **(D) 2.07** is $D^2$. **(A)** 5% more distance.
+- **(B) 1.27** is the GMD. The last step is missing. This is the main trap.
+- **(D) 2.07** is $D^2$, the root was forgotten.
+- **(A) 1.05** puts the 5% on the distance.
+
+Look how slow a logarithm is: 44% more distance for only 5% more inductance. This is why all overhead lines have nearly the same inductance per km.
 
 ```remember
-**The logarithm is slow: 5% more L needs 44% more distance.**
+First find the **GMD**, then the distance from $GMD^3 = D_1D_2D_3$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.41, nat_max = 1.47, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -86853,17 +88105,33 @@ $Z_c = \sqrt{\dfrac{1.6\cdot10^{-3}}{10^{-8}}} = 400$: $\dfrac{400^2}{400} = 400
 ', '**Answer: (C) 4.**
 
 ### The idea
-Look at how they lie: **side by side**. Both touch both plates: same voltage, same gap, so the same field.
+A capacitor stores charge: $C = \dfrac{\varepsilon A}{d}$. Large plates and a small gap store more. If there are two materials in the gap, first look at **how they lie**:
 
-### This question
-$E_B = E_A = 4$ kV/cm. Option **(C)**.
+- **one above the other** (the field passes through one, then the other): in **series**.
+- **side by side** (both touch both plates): in **parallel**, $C = C_1 + C_2$.
+
+What is equal in the two regions? Side by side, both have the same plates above and below. So both have the same **voltage** over the same distance:
+
+```formula
+$$E = \frac Vd$$
+```
+
+The material does not appear in this formula at all.
+
+### This question, step by step
+1. A and B both lie between the same two plates: same $V$.
+2. The gap is 2 cm for both: same $d$.
+3. $E_B = E_A = $ **4 kV/cm**, option **(C)**.
 
 ### Why not the others
-- **(A) 1** divides by 4: that would be layers one on the other. The great trap.
-- **(D)** multiplies. **(B)** no.
+- **(A) 1** divides by $\varepsilon_r = 4$. This is the main trap. It would be right if the layers lay **one above the other**. There the flux density $D$ is equal, and the material with the larger ε has the smaller field.
+- **(D) 16** multiplies by 4. That is what happens to $D = \varepsilon E$, not to $E$.
+- **(B) 2** is the root, without any reason.
+
+A picture: two people of different strength carry the same bag up the same stairs. The height is the same for both. Only the effort (charge) differs.
 
 ```remember
-**Side by side: E same. One on the other: D same.**
+Side by side: **E equal**. One above the other: **D equal**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2016-s2-q16', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -86874,17 +88142,33 @@ $E_B = E_A = 4$ kV/cm. Option **(C)**.
 ', solution_md = '**Answer: (C) 4.**
 
 ### The idea
-Look at how they lie: **side by side**. Both touch both plates: same voltage, same gap, so the same field.
+A capacitor stores charge: $C = \dfrac{\varepsilon A}{d}$. Large plates and a small gap store more. If there are two materials in the gap, first look at **how they lie**:
 
-### This question
-$E_B = E_A = 4$ kV/cm. Option **(C)**.
+- **one above the other** (the field passes through one, then the other): in **series**.
+- **side by side** (both touch both plates): in **parallel**, $C = C_1 + C_2$.
+
+What is equal in the two regions? Side by side, both have the same plates above and below. So both have the same **voltage** over the same distance:
+
+```formula
+$$E = \frac Vd$$
+```
+
+The material does not appear in this formula at all.
+
+### This question, step by step
+1. A and B both lie between the same two plates: same $V$.
+2. The gap is 2 cm for both: same $d$.
+3. $E_B = E_A = $ **4 kV/cm**, option **(C)**.
 
 ### Why not the others
-- **(A) 1** divides by 4: that would be layers one on the other. The great trap.
-- **(D)** multiplies. **(B)** no.
+- **(A) 1** divides by $\varepsilon_r = 4$. This is the main trap. It would be right if the layers lay **one above the other**. There the flux density $D$ is equal, and the material with the larger ε has the smaller field.
+- **(D) 16** multiplies by 4. That is what happens to $D = \varepsilon E$, not to $E$.
+- **(B) 2** is the root, without any reason.
+
+A picture: two people of different strength carry the same bag up the same stairs. The height is the same for both. Only the effort (charge) differs.
 
 ```remember
-**Side by side: E same. One on the other: D same.**
+Side by side: **E equal**. One above the other: **D equal**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -91179,19 +92463,28 @@ The grid holds 145 V fast. If the EMF rises by 40 V, the whole 40 V fall on the 
 ', '**Answer: (C) 0.554.**
 
 ### The idea
-First order: one runs from the start value to the end value, and the distance melts like $e^{-t}$.
+A first-order system always runs from its start value to its end value with one exponential. So three numbers are enough: start, end and time constant.
+
+```formula
+$$y(t) = \text{end} + (\text{start} - \text{end})\,e^{-t/\tau}$$
+```
 
 ### This question, step by step
-1. Start $G(\infty) = -1$, end $G(0) = 1$
-2. $y = 1-2e^{-t}$
-3. $e^{-1.5} = 0.223$: $1-0.446 = 0.554$. Option **(C)**.
+1. End: $G(0) = 1$.
+2. Start: $G(\infty) = -1$. There is a jump, because the numerator also contains $s$.
+3. $\tau = 1$ s, from $s + 1$.
+4. $y = 1 + (-1 - 1)e^{-t} = 1 - 2e^{-t}$.
+5. At 1.5 s: $e^{-1.5} = 0.2231$. $y = 1 - 0.4463 = $ **0.554**, option **(C)** (official range 0.550 to 0.556).
 
 ### Why not the others
-- **(D) 0.777** $= 1-0.223$: thinks it starts at 0. The great trap.
-- **(A)**, **(B)** stop halfway.
+- **(D) 0.777** is $1 - e^{-1.5}$. It takes the start as 0, like for $\dfrac{1}{s + 1}$. This is the main trap: the zero in the numerator was not noticed.
+- **(B) 0.446** is only the missing part, $2e^{-1.5}$.
+- **(A) 0.223** is $e^{-1.5}$.
+
+When does a system jump at the start? When the numerator has the same power of $s$ as the denominator.
 
 ```remember
-**y = end + (start − end) e^{−t/τ}.** An all-pass: starts at −1.
+Same power above and below: the output **jumps** at $t = 0$ to $G(\infty)$.
 ```
 ', 'READY', 'NAT', 0.55, 0.556, 2, 'OFFICIAL_KEY', 'gate2017-s1-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -91199,19 +92492,28 @@ First order: one runs from the start value to the end value, and the distance me
 ', solution_md = '**Answer: (C) 0.554.**
 
 ### The idea
-First order: one runs from the start value to the end value, and the distance melts like $e^{-t}$.
+A first-order system always runs from its start value to its end value with one exponential. So three numbers are enough: start, end and time constant.
+
+```formula
+$$y(t) = \text{end} + (\text{start} - \text{end})\,e^{-t/\tau}$$
+```
 
 ### This question, step by step
-1. Start $G(\infty) = -1$, end $G(0) = 1$
-2. $y = 1-2e^{-t}$
-3. $e^{-1.5} = 0.223$: $1-0.446 = 0.554$. Option **(C)**.
+1. End: $G(0) = 1$.
+2. Start: $G(\infty) = -1$. There is a jump, because the numerator also contains $s$.
+3. $\tau = 1$ s, from $s + 1$.
+4. $y = 1 + (-1 - 1)e^{-t} = 1 - 2e^{-t}$.
+5. At 1.5 s: $e^{-1.5} = 0.2231$. $y = 1 - 0.4463 = $ **0.554**, option **(C)** (official range 0.550 to 0.556).
 
 ### Why not the others
-- **(D) 0.777** $= 1-0.223$: thinks it starts at 0. The great trap.
-- **(A)**, **(B)** stop halfway.
+- **(D) 0.777** is $1 - e^{-1.5}$. It takes the start as 0, like for $\dfrac{1}{s + 1}$. This is the main trap: the zero in the numerator was not noticed.
+- **(B) 0.446** is only the missing part, $2e^{-1.5}$.
+- **(A) 0.223** is $e^{-1.5}$.
+
+When does a system jump at the start? When the numerator has the same power of $s$ as the denominator.
 
 ```remember
-**y = end + (start − end) e^{−t/τ}.** An all-pass: starts at −1.
+Same power above and below: the output **jumps** at $t = 0$ to $G(\infty)$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.55, nat_max = 0.556, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -92080,17 +93382,29 @@ Which one of the following choices is true?
 ', '**Answer: (C) $\nabla\cdot\vec X \ne 0,\ \nabla\times\vec Y \ne 0,\ \nabla\times\vec Z \ne 0$.**
 
 ### The idea
-**Divergence**: does it stream out of a point like from a spring? **Curl**: would a little paddle wheel turn?
+Put a small test into a field that you imagine as flowing water.
 
-### This question
-X streams out: divergence. Y goes round: curl. Z swirls out: both. Option **(C)**.
+- **Divergence** ($\nabla\cdot$): does more water come out of a small box than goes in? Then there is a source inside. It measures **spreading**.
+- **Curl** ($\nabla\times$): does a tiny paddle wheel turn? It measures **turning**.
+
+With these two tests you can judge a field from its picture alone.
+
+### This question, step by step
+1. **X**: the arrows run straight outward in all directions. More comes out than goes in, so there is a source at the centre: $\nabla\cdot\vec X \neq 0$. (The curl is zero. No paddle wheel turns.)
+2. **Y**: the arrows run in closed circles. A paddle wheel at the centre turns: $\nabla\times\vec Y \neq 0$. (The divergence is zero. What comes also goes.)
+3. **Z**: the arms come out **and** bend around, like a rotating garden sprinkler. The field both spreads and turns: $\nabla\times\vec Z \neq 0$.
+4. All three are "not zero": option **(C)**.
 
 ### Why not the others
-- **(A)** Z without curl: the great trap: the arms bend, so it turns.
-- **(B)**, **(D)** Y without curl: no.
+- **(A)** says that X has no divergence. This is wrong at the source.
+- **(B)** says that Y has no curl, although it is the very picture of turning.
+- **(D)** says that nothing happens anywhere.
+- The main trap is Z. One sees the arrows going outward and forgets that they also turn.
+
+Real examples: X is the field of a point charge. Y is the magnetic field around a wire.
 
 ```remember
-**Straight out: div. Round: curl. Spiral: both.** Water in a drain: a spiral.
+Star = **divergence**. Circle = **curl**. Spiral = both.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate2017-s2-q3', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -92101,17 +93415,29 @@ Which one of the following choices is true?
 ', solution_md = '**Answer: (C) $\nabla\cdot\vec X \ne 0,\ \nabla\times\vec Y \ne 0,\ \nabla\times\vec Z \ne 0$.**
 
 ### The idea
-**Divergence**: does it stream out of a point like from a spring? **Curl**: would a little paddle wheel turn?
+Put a small test into a field that you imagine as flowing water.
 
-### This question
-X streams out: divergence. Y goes round: curl. Z swirls out: both. Option **(C)**.
+- **Divergence** ($\nabla\cdot$): does more water come out of a small box than goes in? Then there is a source inside. It measures **spreading**.
+- **Curl** ($\nabla\times$): does a tiny paddle wheel turn? It measures **turning**.
+
+With these two tests you can judge a field from its picture alone.
+
+### This question, step by step
+1. **X**: the arrows run straight outward in all directions. More comes out than goes in, so there is a source at the centre: $\nabla\cdot\vec X \neq 0$. (The curl is zero. No paddle wheel turns.)
+2. **Y**: the arrows run in closed circles. A paddle wheel at the centre turns: $\nabla\times\vec Y \neq 0$. (The divergence is zero. What comes also goes.)
+3. **Z**: the arms come out **and** bend around, like a rotating garden sprinkler. The field both spreads and turns: $\nabla\times\vec Z \neq 0$.
+4. All three are "not zero": option **(C)**.
 
 ### Why not the others
-- **(A)** Z without curl: the great trap: the arms bend, so it turns.
-- **(B)**, **(D)** Y without curl: no.
+- **(A)** says that X has no divergence. This is wrong at the source.
+- **(B)** says that Y has no curl, although it is the very picture of turning.
+- **(D)** says that nothing happens anywhere.
+- The main trap is Z. One sees the arrows going outward and forgets that they also turn.
+
+Real examples: X is the field of a point charge. Y is the magnetic field around a wire.
 
 ```remember
-**Straight out: div. Round: curl. Spiral: both.** Water in a drain: a spiral.
+Star = **divergence**. Circle = **curl**. Spiral = both.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate2017-s2-q3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -93616,17 +94942,33 @@ geometric mean radius (GMR) of each conductor is 0.01 m. Neglecting the effect o
 ', '**Answer: (B) 0.289.**
 
 ### The idea
-Distance ÷ GMR into the logarithm, times 0.2 mH/km, times 314.
+A current makes magnetic flux around a wire. **Inductance** says how much flux links the wire for each ampere. Part of the flux is outside the wire, up to the return conductor. A small part is inside the copper itself.
 
-### This question
-$0.2\cdot\ln100 = 0.921$ mH/km; $\cdot0.314 = 0.289\ \Omega$. Option **(B)**.
+```formula
+$$L = 0.2\,\ln\frac{D}{r''}\ \text{mH/km} \qquad r'' = 0.7788\,r$$
+```
+
+The smaller radius $r''$ (the GMR) is a trick: it includes the flux inside the wire. For three phases $D$ is the geometric mean of the three distances (GMD).
+
+Here the GMR is given directly as 0.01 m. So it is already $r''$, and no factor 0.7788 is needed. In an equilateral triangle all three distances are equal, so the GMD is just the side, 1 m.
+
+### This question, step by step
+1. $\ln\dfrac{GMD}{GMR} = \ln\dfrac{1}{0.01} = \ln100 = 4.605$.
+2. $L = 0.2\times4.605 = 0.921$ mH/km.
+3. $X = 2\pi f L = 314\times0.921\times10^{-3} = $ **0.289 Ω/km**, option **(B)** (official range 0.271 to 0.301).
+
+### Check
+Overhead lines have about 0.3 to 0.4 Ω per km at 50 Hz. Our value is near to it ✓.
 
 ### Why not the others
-- **(C)** double: a single-phase loop. The great trap.
-- **(D)** three times. **(A)** with $\log_{10}$.
+- **(C) 0.579** is twice as much: the loop of a single-phase line, there and back. This is the main trap. A phase of a three-phase line has no return wire of its own.
+- **(D) 0.868** is three times as much, all three phases added.
+- **(A) 0.126** uses $\log_{10}100 = 2$ instead of the natural logarithm 4.605.
+
+A useful number: $\ln100 = 2\times2.303 = 4.605$.
 
 ```remember
-**GMR already includes the inner flux: no 0.05 more.**
+GMR given: **no** 0.7788. Three-phase: per phase, **not** twice.
 ```
 ', 'READY', 'NAT', 0.271, 0.301, 2, 'OFFICIAL_KEY', 'gate2017-s2-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -93637,17 +94979,33 @@ geometric mean radius (GMR) of each conductor is 0.01 m. Neglecting the effect o
 ', solution_md = '**Answer: (B) 0.289.**
 
 ### The idea
-Distance ÷ GMR into the logarithm, times 0.2 mH/km, times 314.
+A current makes magnetic flux around a wire. **Inductance** says how much flux links the wire for each ampere. Part of the flux is outside the wire, up to the return conductor. A small part is inside the copper itself.
 
-### This question
-$0.2\cdot\ln100 = 0.921$ mH/km; $\cdot0.314 = 0.289\ \Omega$. Option **(B)**.
+```formula
+$$L = 0.2\,\ln\frac{D}{r''}\ \text{mH/km} \qquad r'' = 0.7788\,r$$
+```
+
+The smaller radius $r''$ (the GMR) is a trick: it includes the flux inside the wire. For three phases $D$ is the geometric mean of the three distances (GMD).
+
+Here the GMR is given directly as 0.01 m. So it is already $r''$, and no factor 0.7788 is needed. In an equilateral triangle all three distances are equal, so the GMD is just the side, 1 m.
+
+### This question, step by step
+1. $\ln\dfrac{GMD}{GMR} = \ln\dfrac{1}{0.01} = \ln100 = 4.605$.
+2. $L = 0.2\times4.605 = 0.921$ mH/km.
+3. $X = 2\pi f L = 314\times0.921\times10^{-3} = $ **0.289 Ω/km**, option **(B)** (official range 0.271 to 0.301).
+
+### Check
+Overhead lines have about 0.3 to 0.4 Ω per km at 50 Hz. Our value is near to it ✓.
 
 ### Why not the others
-- **(C)** double: a single-phase loop. The great trap.
-- **(D)** three times. **(A)** with $\log_{10}$.
+- **(C) 0.579** is twice as much: the loop of a single-phase line, there and back. This is the main trap. A phase of a three-phase line has no return wire of its own.
+- **(D) 0.868** is three times as much, all three phases added.
+- **(A) 0.126** uses $\log_{10}100 = 2$ instead of the natural logarithm 4.605.
+
+A useful number: $\ln100 = 2\times2.303 = 4.605$.
 
 ```remember
-**GMR already includes the inner flux: no 0.05 more.**
+GMR given: **no** 0.7788. Three-phase: per phase, **not** twice.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.271, nat_max = 0.301, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -93874,19 +95232,30 @@ answer up to two decimal places.)
 ', '**Answer: (C) 10.03.**
 
 ### The idea
-When the bubble bursts, charge and soap stay the same, only the shape changes. Same charge on a smaller ball: higher potential.
+When the bubble bursts, two things stay as they were: the **amount of soap** and the **charge**. Only the radius becomes smaller. The voltage of a charged ball is
+
+```formula
+$$V = \frac{Q}{4\pi\varepsilon_0\,r}$$
+```
+
+The same charge on a smaller ball: a higher voltage. The charges are pushed closer together, and that takes work.
 
 ### This question, step by step
-1. $r^3 = 3R^2a = 3\cdot10^{-4}\cdot3.3\times10^{-6} = 9.9\times10^{-10}$
-2. $r\approx1$ mm (0.997)
-3. $V = \dfrac{10}{0.997} = 10.03$ V. Option **(C)**.
+1. Same soap: $\frac43\pi r^3 = 4\pi R^2a$. So $r^3 = 3R^2a$.
+2. $r^3 = 3\times10^{-4}\times3.3\times10^{-6} = 9.9\times10^{-10}$ m³.
+3. $r = 0.997\times10^{-3}$ m, about 1 mm.
+4. The voltage grows as the radius shrinks: $V = 1\times\dfrac{R}{r} = \dfrac{10}{0.997} = $ **10.03 V**, option **(C)** (official range 9.50 to 10.50).
+
+### Check
+Without a calculator: $9.9\times10^{-10} \approx 10^{-9}$, and its cube root is $10^{-3}$. So the ratio is 10 ✓.
 
 ### Why not the others
-- **(A)** upside down. The trap.
-- **(B)** nothing changes. **(D)** no.
+- **(A) 0.10** turns the ratio over. This is the main trap.
+- **(B) 1.00** thinks that the voltage stays. But the **charge** stays, not the voltage.
+- **(D) 100** uses the square of the ratio.
 
 ```remember
-**Same Q: V × radius stays.** So lightning clouds grow dangerous when drops run together.
+An isolated body keeps its **charge**. Voltage $\propto 1/r$.
 ```
 ', 'READY', 'NAT', 9.5, 10.5, 3, 'OFFICIAL_KEY', 'gate2017-s2-q55', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -93898,19 +95267,30 @@ answer up to two decimal places.)
 ', solution_md = '**Answer: (C) 10.03.**
 
 ### The idea
-When the bubble bursts, charge and soap stay the same, only the shape changes. Same charge on a smaller ball: higher potential.
+When the bubble bursts, two things stay as they were: the **amount of soap** and the **charge**. Only the radius becomes smaller. The voltage of a charged ball is
+
+```formula
+$$V = \frac{Q}{4\pi\varepsilon_0\,r}$$
+```
+
+The same charge on a smaller ball: a higher voltage. The charges are pushed closer together, and that takes work.
 
 ### This question, step by step
-1. $r^3 = 3R^2a = 3\cdot10^{-4}\cdot3.3\times10^{-6} = 9.9\times10^{-10}$
-2. $r\approx1$ mm (0.997)
-3. $V = \dfrac{10}{0.997} = 10.03$ V. Option **(C)**.
+1. Same soap: $\frac43\pi r^3 = 4\pi R^2a$. So $r^3 = 3R^2a$.
+2. $r^3 = 3\times10^{-4}\times3.3\times10^{-6} = 9.9\times10^{-10}$ m³.
+3. $r = 0.997\times10^{-3}$ m, about 1 mm.
+4. The voltage grows as the radius shrinks: $V = 1\times\dfrac{R}{r} = \dfrac{10}{0.997} = $ **10.03 V**, option **(C)** (official range 9.50 to 10.50).
+
+### Check
+Without a calculator: $9.9\times10^{-10} \approx 10^{-9}$, and its cube root is $10^{-3}$. So the ratio is 10 ✓.
 
 ### Why not the others
-- **(A)** upside down. The trap.
-- **(B)** nothing changes. **(D)** no.
+- **(A) 0.10** turns the ratio over. This is the main trap.
+- **(B) 1.00** thinks that the voltage stays. But the **charge** stays, not the voltage.
+- **(D) 100** uses the square of the ratio.
 
 ```remember
-**Same Q: V × radius stays.** So lightning clouds grow dangerous when drops run together.
+An isolated body keeps its **charge**. Voltage $\propto 1/r$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 9.5, nat_max = 10.5, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -95292,18 +96672,32 @@ the relative permittivity of the dielectric is ____________ (up to 2 decimal pla
 ', '**Answer: (C) 2.53.**
 
 ### The idea
-Half the gap air, half slab: in a row. Each half alone would have double the capacitance: 120 pF and $120\varepsilon_r$.
+The slab lies flat on one plate and fills the lower half of the gap. Above it is air. So we have two capacitors **in series**, each with half of the distance.
+
+Half of the distance means twice the capacitance. So each half, with air, would have $2\times60 = 120$ pF.
+
+```formula
+$$\frac1C = \frac{1}{C_{air}} + \frac{1}{C_{slab}}$$
+```
 
 ### This question, step by step
-1. $\dfrac1{86}-\dfrac1{120} = \dfrac{34}{10320}$: 303.5 pF
-2. $\dfrac{303.5}{120} = 2.53$. Option **(C)**.
+1. Air half: 120 pF. Slab half: $120\,\varepsilon_r$ pF.
+2. $\dfrac{1}{86} = \dfrac{1}{120} + \dfrac{1}{120\,\varepsilon_r}$. Multiply by 120:
+3. $1.395 = 1 + \dfrac{1}{\varepsilon_r}$.
+4. $\varepsilon_r = \dfrac{1}{0.395} = $ **2.53**, option **(C)** (official range 2.50 to 2.55).
+
+### Check
+Slab half: $120\times2.53 = 304$ pF. In series with 120: $\dfrac{304\times120}{424} = 86$ ✓.
 
 ### Why not the others
-- **(A) 1.43** $= \dfrac{86}{60}$. The great trap: the slab fills only half.
-- **(B)** side by side. **(D)** divides by 60.
+- **(B) 1.87** treats the halves as **parallel**, as if the slab filled half of the area: $\frac{1 + \varepsilon_r}{2} = 1.433$. This is the main trap. But the text says that it covers the plate **entirely**.
+- **(A) 1.43** is just $86/60$. It would be right if the slab filled the whole gap.
+- **(D) 5.06** is twice the right value.
+
+A limit to remember: even a slab of metal could give at most 120 pF.
 
 ```remember
-**Half the gap: at most double, however large ε is.** So 86 of 120 is already much.
+"Covers the plate, half the thickness": **series**. "Half the plate, full thickness": parallel.
 ```
 ', 'READY', 'NAT', 2.5, 2.55, 2, 'OFFICIAL_KEY', 'gate2018-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -95312,18 +96706,32 @@ the relative permittivity of the dielectric is ____________ (up to 2 decimal pla
 ', solution_md = '**Answer: (C) 2.53.**
 
 ### The idea
-Half the gap air, half slab: in a row. Each half alone would have double the capacitance: 120 pF and $120\varepsilon_r$.
+The slab lies flat on one plate and fills the lower half of the gap. Above it is air. So we have two capacitors **in series**, each with half of the distance.
+
+Half of the distance means twice the capacitance. So each half, with air, would have $2\times60 = 120$ pF.
+
+```formula
+$$\frac1C = \frac{1}{C_{air}} + \frac{1}{C_{slab}}$$
+```
 
 ### This question, step by step
-1. $\dfrac1{86}-\dfrac1{120} = \dfrac{34}{10320}$: 303.5 pF
-2. $\dfrac{303.5}{120} = 2.53$. Option **(C)**.
+1. Air half: 120 pF. Slab half: $120\,\varepsilon_r$ pF.
+2. $\dfrac{1}{86} = \dfrac{1}{120} + \dfrac{1}{120\,\varepsilon_r}$. Multiply by 120:
+3. $1.395 = 1 + \dfrac{1}{\varepsilon_r}$.
+4. $\varepsilon_r = \dfrac{1}{0.395} = $ **2.53**, option **(C)** (official range 2.50 to 2.55).
+
+### Check
+Slab half: $120\times2.53 = 304$ pF. In series with 120: $\dfrac{304\times120}{424} = 86$ ✓.
 
 ### Why not the others
-- **(A) 1.43** $= \dfrac{86}{60}$. The great trap: the slab fills only half.
-- **(B)** side by side. **(D)** divides by 60.
+- **(B) 1.87** treats the halves as **parallel**, as if the slab filled half of the area: $\frac{1 + \varepsilon_r}{2} = 1.433$. This is the main trap. But the text says that it covers the plate **entirely**.
+- **(A) 1.43** is just $86/60$. It would be right if the slab filled the whole gap.
+- **(D) 5.06** is twice the right value.
+
+A limit to remember: even a slab of metal could give at most 120 pF.
 
 ```remember
-**Half the gap: at most double, however large ε is.** So 86 of 120 is already much.
+"Covers the plate, half the thickness": **series**. "Half the plate, full thickness": parallel.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 2.5, nat_max = 2.55, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -97001,23 +98409,31 @@ The neutral current is again a square wave of 100 A (with three times the freque
 ', '**Answer: (B) 0.46.**
 
 ### The idea
-How long till only a hundredth is left? Turn the curve round:
+A capacitor or a coil together with a resistor always moves in the same way: from the **start value** to the **final value**, quickly at first and slower and slower later. Like hot tea that cools to room temperature.
 
 ```formula
-$$t = RC\,\ln\frac{V_0}{v}$$
+$$v(t) = v_{final} + (v_{start} - v_{final})\,e^{-t/\tau} \qquad \tau = RC \ \text{ or }\ \frac LR$$
 ```
 
+Here the capacitor is emptied, so the final value is 0. What is left is $v = V_0e^{-t/RC}$.
+
 ### This question, step by step
-1. $RC = 1000\times0.1\ \mu\text{F} = 0.1$ ms
-2. $\ln100 = 4.6$
-3. $0.46$ ms. Option **(B)**.
+1. $\tau = RC = 1000\times0.1\times10^{-6} = 10^{-4}$ s $= 0.1$ ms.
+2. The voltage must fall from 100 V to 1 V: $e^{-t/\tau} = \dfrac{1}{100}$.
+3. Take the logarithm: $t = \tau\,\ln100 = 0.1\times4.605 = $ **0.46 ms**, option **(B)** (official range 0.45 to 0.47).
+
+### Check
+After one τ 37% is left, after two 13.5%, after three 5%, after four 1.8%, after five 0.7%. So 1% must lie between 4 and 5 time constants ✓.
 
 ### Why not the others
-- **(D) 4.61** forgets the 0.1. **(A) 0.10** is one τ.
-- **(C)** no.
+- **(D) 4.61** is $\ln100$ itself. The time constant was taken as 1 ms, a slip with the powers of ten. This is the main trap.
+- **(A) 0.10** is only the time constant.
+- **(C) 1.00** has no base here.
+
+Useful: $\ln10 = 2.303$. So each fall to one tenth takes 2.3 time constants, and two such falls take 4.6.
 
 ```remember
-**ln 10 = 2.3, ln 100 = 4.6, ln 2 = 0.69, ln 20 = 3.** With these four all such questions go without a calculator. kΩ × µF = ms.
+"Falls to 1%" = **4.6 τ**. "Falls to 10%" = 2.3 τ.
 ```
 ', 'READY', 'NAT', 0.45, 0.47, 2, 'OFFICIAL_KEY', 'gate2019-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -97025,23 +98441,31 @@ $$t = RC\,\ln\frac{V_0}{v}$$
 ', solution_md = '**Answer: (B) 0.46.**
 
 ### The idea
-How long till only a hundredth is left? Turn the curve round:
+A capacitor or a coil together with a resistor always moves in the same way: from the **start value** to the **final value**, quickly at first and slower and slower later. Like hot tea that cools to room temperature.
 
 ```formula
-$$t = RC\,\ln\frac{V_0}{v}$$
+$$v(t) = v_{final} + (v_{start} - v_{final})\,e^{-t/\tau} \qquad \tau = RC \ \text{ or }\ \frac LR$$
 ```
 
+Here the capacitor is emptied, so the final value is 0. What is left is $v = V_0e^{-t/RC}$.
+
 ### This question, step by step
-1. $RC = 1000\times0.1\ \mu\text{F} = 0.1$ ms
-2. $\ln100 = 4.6$
-3. $0.46$ ms. Option **(B)**.
+1. $\tau = RC = 1000\times0.1\times10^{-6} = 10^{-4}$ s $= 0.1$ ms.
+2. The voltage must fall from 100 V to 1 V: $e^{-t/\tau} = \dfrac{1}{100}$.
+3. Take the logarithm: $t = \tau\,\ln100 = 0.1\times4.605 = $ **0.46 ms**, option **(B)** (official range 0.45 to 0.47).
+
+### Check
+After one τ 37% is left, after two 13.5%, after three 5%, after four 1.8%, after five 0.7%. So 1% must lie between 4 and 5 time constants ✓.
 
 ### Why not the others
-- **(D) 4.61** forgets the 0.1. **(A) 0.10** is one τ.
-- **(C)** no.
+- **(D) 4.61** is $\ln100$ itself. The time constant was taken as 1 ms, a slip with the powers of ten. This is the main trap.
+- **(A) 0.10** is only the time constant.
+- **(C) 1.00** has no base here.
+
+Useful: $\ln10 = 2.303$. So each fall to one tenth takes 2.3 time constants, and two such falls take 4.6.
 
 ```remember
-**ln 10 = 2.3, ln 100 = 4.6, ln 2 = 0.69, ln 20 = 3.** With these four all such questions go without a calculator. kΩ × µF = ms.
+"Falls to 1%" = **4.6 τ**. "Falls to 10%" = 2.3 τ.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.45, nat_max = 0.47, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -98434,18 +99858,30 @@ inductance of the motor is negligible, the transfer function for the motor is
 ', '**Answer: (B) $\dfrac{2}{0.5s + 1}$.**
 
 ### The idea
-6.32 of 10 rings a bell: 63.2%: that is just one time constant. And gain = end value ÷ input.
+With negligible inductance the motor is a first-order system. Two numbers describe it, and both can be read from a test:
+
+- **Gain** = final output divided by the input.
+- **Time constant** = the time at which 63.2% of the final value is reached.
+
+```formula
+$$G(s) = \frac{K}{\tau s + 1}$$
+```
 
 ### This question, step by step
-1. $\tau = 0.5$ s
-2. $\dfrac{10}{5} = 2$. Option **(B)**.
+1. $K = \dfrac{10\ \text{rad/s}}{5\ \text{V}} = 2$.
+2. 6.32 is 63.2% of 10. This is reached at 0.5 s. So $\tau = 0.5$ s.
+3. $G(s) = \dfrac{2}{0.5s + 1}$, option **(B)**.
+
+### Check
+With $s = 0$: $2\times5 = 10$ rad/s ✓.
 
 ### Why not the others
-- **(A)** gain 10: forgets that 5 V were put on. The great trap.
-- **(C)** 0.5 as pole: τ would be 2 s. **(D)** both.
+- **(A)** has gain 10. It forgets that the input is 5 V and not 1 V. This is the main trap. The final speed would be 50.
+- **(C)** $\dfrac{2}{s + 0.5}$ looks similar. But bring it to the standard form: $\dfrac{4}{2s + 1}$. Gain 4, time constant 2 s.
+- **(D)** in the same way: gain 20, τ = 2 s.
 
 ```remember
-**63.2% → τ.** Form $\dfrac{K}{\tau s+1}$: K is the DC gain at once.
+The number 0.632 always means **one time constant**. First bring $G$ to the form "… + 1".
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2020-q34', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -98454,18 +99890,30 @@ inductance of the motor is negligible, the transfer function for the motor is
 ', solution_md = '**Answer: (B) $\dfrac{2}{0.5s + 1}$.**
 
 ### The idea
-6.32 of 10 rings a bell: 63.2%: that is just one time constant. And gain = end value ÷ input.
+With negligible inductance the motor is a first-order system. Two numbers describe it, and both can be read from a test:
+
+- **Gain** = final output divided by the input.
+- **Time constant** = the time at which 63.2% of the final value is reached.
+
+```formula
+$$G(s) = \frac{K}{\tau s + 1}$$
+```
 
 ### This question, step by step
-1. $\tau = 0.5$ s
-2. $\dfrac{10}{5} = 2$. Option **(B)**.
+1. $K = \dfrac{10\ \text{rad/s}}{5\ \text{V}} = 2$.
+2. 6.32 is 63.2% of 10. This is reached at 0.5 s. So $\tau = 0.5$ s.
+3. $G(s) = \dfrac{2}{0.5s + 1}$, option **(B)**.
+
+### Check
+With $s = 0$: $2\times5 = 10$ rad/s ✓.
 
 ### Why not the others
-- **(A)** gain 10: forgets that 5 V were put on. The great trap.
-- **(C)** 0.5 as pole: τ would be 2 s. **(D)** both.
+- **(A)** has gain 10. It forgets that the input is 5 V and not 1 V. This is the main trap. The final speed would be 50.
+- **(C)** $\dfrac{2}{s + 0.5}$ looks similar. But bring it to the standard form: $\dfrac{4}{2s + 1}$. Gain 4, time constant 2 s.
+- **(D)** in the same way: gain 20, τ = 2 s.
 
 ```remember
-**63.2% → τ.** Form $\dfrac{K}{\tau s+1}$: K is the DC gain at once.
+The number 0.632 always means **one time constant**. First bring $G$ to the form "… + 1".
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-q34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -98564,38 +100012,60 @@ Unity feedback: characteristic equation = **numerator + denominator**. Then $ab 
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Suppose for input $x(t)$ a linear time-invariant system with impulse response $h(t)$ produces output $y(t)$, so that $x(t) h(t) = y(t)$. Further, if $|x(t)|...', 'Suppose for input $x(t)$ a linear time-invariant system with impulse response $h(t)$ produces output $y(t)$, so that $x(t) * h(t) = y(t)$. Further, if $|x(t)| * |h(t)| = z(t)$, which of the following statements is true?
-', '**Answer: (C) For all $t$, $z(t) \ge y(t)$.**
+', '**Answer: (C) For all $t \in (-\infty, \infty)$, $z(t) \ge y(t)$.**
 
 ### The idea
-With signs, plus and minus can cancel each other. Without signs nothing cancels. So the sum of sizes is never less than the sum with signs.
+In a sum with plus and minus, some parts cancel. If you first make everything positive, nothing can cancel. So the sum of the absolute values is never smaller:
 
-### This question
-At every $t$: $z\ge|y|\ge y$. Option **(C)**.
+```formula
+$$|a + b| \le |a| + |b|$$
+```
+
+This is the **triangle inequality**: the direct way is never longer than a detour. An integral is only a very long sum, so it holds there, too.
+
+### This question, step by step
+1. $y(t) = \displaystyle\int x(\tau)\,h(t - \tau)\,d\tau$. Positive and negative products may cancel.
+2. $z(t) = \displaystyle\int|x(\tau)|\,|h(t - \tau)|\,d\tau$. All are positive.
+3. So $z(t) \ge |y(t)| \ge y(t)$, for **every** $t$. Option **(C)**.
 
 ### Why not the others
-- **(D)** *some but not all*: the great trap: there is no $t$ where it fails.
-- **(A)**, **(B)** the wrong way.
+- **(D)** "for some but not all" is the main trap. One thinks of cases where they are equal, for example when both signals are positive anyway. But the sign is ≥, which includes "equal". So it holds always.
+- **(A)** is the wrong direction.
+- **(B)** may happen (when they are equal), but it is not true in general.
+
+The same idea stands behind BIBO stability: if $|h|$ has a finite area, the output cannot run away.
 
 ```remember
-$\left|\int f\right|\le\int|f|$: **the triangle rule.** Equality if nothing is negative.
+Absolute values first: **larger or equal**, always.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2020-q37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Suppose for input $x(t)$ a linear time-invariant system with impulse response $h(t)$ produces output $y(t)$, so that $x(t) h(t) = y(t)$. Further, if $|x(t)|...'), stem_md = 'Suppose for input $x(t)$ a linear time-invariant system with impulse response $h(t)$ produces output $y(t)$, so that $x(t) * h(t) = y(t)$. Further, if $|x(t)| * |h(t)| = z(t)$, which of the following statements is true?
-', solution_md = '**Answer: (C) For all $t$, $z(t) \ge y(t)$.**
+', solution_md = '**Answer: (C) For all $t \in (-\infty, \infty)$, $z(t) \ge y(t)$.**
 
 ### The idea
-With signs, plus and minus can cancel each other. Without signs nothing cancels. So the sum of sizes is never less than the sum with signs.
+In a sum with plus and minus, some parts cancel. If you first make everything positive, nothing can cancel. So the sum of the absolute values is never smaller:
 
-### This question
-At every $t$: $z\ge|y|\ge y$. Option **(C)**.
+```formula
+$$|a + b| \le |a| + |b|$$
+```
+
+This is the **triangle inequality**: the direct way is never longer than a detour. An integral is only a very long sum, so it holds there, too.
+
+### This question, step by step
+1. $y(t) = \displaystyle\int x(\tau)\,h(t - \tau)\,d\tau$. Positive and negative products may cancel.
+2. $z(t) = \displaystyle\int|x(\tau)|\,|h(t - \tau)|\,d\tau$. All are positive.
+3. So $z(t) \ge |y(t)| \ge y(t)$, for **every** $t$. Option **(C)**.
 
 ### Why not the others
-- **(D)** *some but not all*: the great trap: there is no $t$ where it fails.
-- **(A)**, **(B)** the wrong way.
+- **(D)** "for some but not all" is the main trap. One thinks of cases where they are equal, for example when both signals are positive anyway. But the sign is ≥, which includes "equal". So it holds always.
+- **(A)** is the wrong direction.
+- **(B)** may happen (when they are equal), but it is not true in general.
+
+The same idea stands behind BIBO stability: if $|h|$ has a finite area, the output cannot run away.
 
 ```remember
-$\left|\int f\right|\le\int|f|$: **the triangle rule.** Equality if nothing is negative.
+Absolute values first: **larger or equal**, always.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -98904,19 +100374,29 @@ required in the initial capacitor voltage if the zero crossing has to happen at 
 ', '**Answer: (C) 54.98.**
 
 ### The idea
-The capacitor begins **below** zero and climbs toward +10 V. When does it pass zero? The deeper it begins, the later.
+A capacitor or a coil together with a resistor always moves in the same way: from the **start value** to the **final value**, quickly at first and slower and slower later. Like hot tea that cools to room temperature.
+
+```formula
+$$v(t) = v_{final} + (v_{start} - v_{final})\,e^{-t/\tau} \qquad \tau = RC \ \text{ or }\ \frac LR$$
+```
+
+The capacitor starts at a **negative** voltage and climbs towards +10 V. On its way it passes zero. If it starts closer to zero, it arrives there earlier. We need the start value that belongs to each time.
 
 ### This question, step by step
-1. $0 = 10+(V_0-10)e^{-t/\tau}\Rightarrow V_0 = 10(1-e^{t/\tau})$
-2. $0.4$: $-4.918$ V. $0.2$: $-2.214$ V
-3. Change: $\dfrac{4.918-2.214}{4.918} = 55\%$. Option **(C)**.
+1. $v = 10 + (V_0 - 10)e^{-t/\tau}$. Set $v = 0$: $V_0 = 10\left(1 - e^{t/\tau}\right)$.
+2. Crossing at $0.4\tau$: $e^{0.4} = 1.4918$, so $V_0 = -4.918$ V.
+3. Crossing at $0.2\tau$: $e^{0.2} = 1.2214$, so $V_0 = -2.214$ V.
+4. Change, compared with the old value: $\dfrac{4.918 - 2.214}{4.918} = $ **54.98%**, option **(C)** (official range 54 to 56).
 
 ### Why not the others
-- **(B) 45.02** is $\dfrac{2.214}{4.918}$: what is **left**, not the change. The great trap: the two add up to 100.
-- **(A) 22.14** the new value ×10. **(D)** $e^{-0.2}$.
+- **(B) 45.02** is $2.214/4.918$: what is **left**, not what has changed. This is the main trap. The two add up to 100.
+- **(A) 22.14** is the new start value, read as a percentage of 10 V.
+- **(D) 81.87** is $e^{-0.2}$.
+
+Without a calculator: $e^x \approx 1 + x + \frac{x^2}{2}$ gives 0.48 and 0.22, and $0.26/0.48 = 54\%$ ✓.
 
 ```remember
-**Percent change: compared with the old value.**
+"Percentage change": always (old − new) / **old**.
 ```
 ', 'READY', 'NAT', 54, 56, 3, 'OFFICIAL_KEY', 'gate2020-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -98925,19 +100405,29 @@ required in the initial capacitor voltage if the zero crossing has to happen at 
 ', solution_md = '**Answer: (C) 54.98.**
 
 ### The idea
-The capacitor begins **below** zero and climbs toward +10 V. When does it pass zero? The deeper it begins, the later.
+A capacitor or a coil together with a resistor always moves in the same way: from the **start value** to the **final value**, quickly at first and slower and slower later. Like hot tea that cools to room temperature.
+
+```formula
+$$v(t) = v_{final} + (v_{start} - v_{final})\,e^{-t/\tau} \qquad \tau = RC \ \text{ or }\ \frac LR$$
+```
+
+The capacitor starts at a **negative** voltage and climbs towards +10 V. On its way it passes zero. If it starts closer to zero, it arrives there earlier. We need the start value that belongs to each time.
 
 ### This question, step by step
-1. $0 = 10+(V_0-10)e^{-t/\tau}\Rightarrow V_0 = 10(1-e^{t/\tau})$
-2. $0.4$: $-4.918$ V. $0.2$: $-2.214$ V
-3. Change: $\dfrac{4.918-2.214}{4.918} = 55\%$. Option **(C)**.
+1. $v = 10 + (V_0 - 10)e^{-t/\tau}$. Set $v = 0$: $V_0 = 10\left(1 - e^{t/\tau}\right)$.
+2. Crossing at $0.4\tau$: $e^{0.4} = 1.4918$, so $V_0 = -4.918$ V.
+3. Crossing at $0.2\tau$: $e^{0.2} = 1.2214$, so $V_0 = -2.214$ V.
+4. Change, compared with the old value: $\dfrac{4.918 - 2.214}{4.918} = $ **54.98%**, option **(C)** (official range 54 to 56).
 
 ### Why not the others
-- **(B) 45.02** is $\dfrac{2.214}{4.918}$: what is **left**, not the change. The great trap: the two add up to 100.
-- **(A) 22.14** the new value ×10. **(D)** $e^{-0.2}$.
+- **(B) 45.02** is $2.214/4.918$: what is **left**, not what has changed. This is the main trap. The two add up to 100.
+- **(A) 22.14** is the new start value, read as a percentage of 10 V.
+- **(D) 81.87** is $e^{-0.2}$.
+
+Without a calculator: $e^x \approx 1 + x + \frac{x^2}{2}$ gives 0.48 and 0.22, and $0.26/0.48 = 54\%$ ✓.
 
 ```remember
-**Percent change: compared with the old value.**
+"Percentage change": always (old − new) / **old**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 54, nat_max = 56, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -100989,17 +102479,31 @@ dielectric slab is pulled out completely, then the ratio of the new electric fie
 ', '**Answer: (C) 5.**
 
 ### The idea
-First question: battery on or off? Off: the **charge** is caught and stays. The material no longer weakens the field: it rises to the 5-fold.
+First question in every such problem: is the source still connected?
 
-### This question
-$E = \dfrac{\sigma}{\varepsilon}$, ε drops to a fifth: 5. Option **(C)**.
+- **Connected**: the voltage is held. $E = V/d$ stays.
+- **Disconnected**: the charge has nowhere to go. $Q$ stays.
+
+Inside a dielectric the molecules turn a little and weaken the field. The field of the charge on the plates is divided by $\varepsilon_r$:
+
+```formula
+$$E = \frac{\sigma}{\varepsilon_0\,\varepsilon_r}$$
+```
+
+### This question, step by step
+1. The source is disconnected: σ, the charge per area, stays the same.
+2. With the slab: $E_1 = \sigma/5\varepsilon_0$. Without: $E_2 = \sigma/\varepsilon_0$.
+3. $E_2/E_1 = $ **5**, option **(C)**.
 
 ### Why not the others
-- **(B) 1** if the battery were still connected. The great trap.
-- **(A)** upside down. **(D)** squared.
+- **(B) 1** is right for a **connected** source. This is the main trap. Read the words "disconnected from the source".
+- **(A) 0.2** is the ratio upside down.
+- **(D) 25** is the square. That belongs to nothing here.
+
+The voltage also becomes 5 times, and so does the energy. Where does the extra energy come from? From your hand: the slab is pulled in by the plates, and you must work to pull it out.
 
 ```remember
-**Disconnected: Q fixed. Connected: V fixed.** (Pulling the slab out costs work: the energy also rises 5-fold.)
+Disconnected: **Q stays**. Connected: **V stays**.
 ```
 ', 'READY', 'NAT', 5, 5, 2, 'OFFICIAL_KEY', 'gate2021-q42', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -101008,17 +102512,31 @@ dielectric slab is pulled out completely, then the ratio of the new electric fie
 ', solution_md = '**Answer: (C) 5.**
 
 ### The idea
-First question: battery on or off? Off: the **charge** is caught and stays. The material no longer weakens the field: it rises to the 5-fold.
+First question in every such problem: is the source still connected?
 
-### This question
-$E = \dfrac{\sigma}{\varepsilon}$, ε drops to a fifth: 5. Option **(C)**.
+- **Connected**: the voltage is held. $E = V/d$ stays.
+- **Disconnected**: the charge has nowhere to go. $Q$ stays.
+
+Inside a dielectric the molecules turn a little and weaken the field. The field of the charge on the plates is divided by $\varepsilon_r$:
+
+```formula
+$$E = \frac{\sigma}{\varepsilon_0\,\varepsilon_r}$$
+```
+
+### This question, step by step
+1. The source is disconnected: σ, the charge per area, stays the same.
+2. With the slab: $E_1 = \sigma/5\varepsilon_0$. Without: $E_2 = \sigma/\varepsilon_0$.
+3. $E_2/E_1 = $ **5**, option **(C)**.
 
 ### Why not the others
-- **(B) 1** if the battery were still connected. The great trap.
-- **(A)** upside down. **(D)** squared.
+- **(B) 1** is right for a **connected** source. This is the main trap. Read the words "disconnected from the source".
+- **(A) 0.2** is the ratio upside down.
+- **(D) 25** is the square. That belongs to nothing here.
+
+The voltage also becomes 5 times, and so does the energy. Where does the extra energy come from? From your hand: the slab is pulled in by the plates, and you must work to pull it out.
 
 ```remember
-**Disconnected: Q fixed. Connected: V fixed.** (Pulling the slab out costs work: the energy also rises 5-fold.)
+Disconnected: **Q stays**. Connected: **V stays**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 5, nat_max = 5, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -101231,19 +102749,33 @@ rad/s. (Round off to 2 decimal places.)
 ', '**Answer: (B) 10.91.**
 
 ### The idea
-The poles are at $-5\pm j\ldots$. The damped frequency is the **height** of the pole, $\omega_n$ its distance from the origin. Pythagoras.
+Bring every second-order loop to the standard form and compare:
+
+```formula
+$$s^2 + 2\zeta\omega_n\,s + \omega_n^2$$
+```
+
+The last number gives $\omega_n$, how fast it wants to swing. The middle one gives the damping ζ, how quickly the swing dies.
+
+What we see on the screen is not $\omega_n$ but the **damped** frequency. Damping makes the swing a little slower. The poles are $-\sigma \pm j\omega_d$, and Pythagoras joins them:
+
+```formula
+$$\omega_d = \sqrt{\omega_n^2 - \sigma^2} = \omega_n\sqrt{1 - \zeta^2} \qquad \sigma = \zeta\omega_n$$
+```
 
 ### This question, step by step
-1. $s^2+10s+144$
-2. $\omega_n = 12$, real part 5
-3. $\sqrt{144-25} = 10.91$. Option **(B)**.
+1. Closed loop: $s(1 + 0.1s) + 14.4 = 0$.
+2. Times 10, so that $s^2$ stands alone: $s^2 + 10s + 144 = 0$.
+3. $\omega_n = \sqrt{144} = 12$. $\sigma = 10/2 = 5$.
+4. $\omega_d = \sqrt{144 - 25} = \sqrt{119} = $ **10.91 rad/s**, option **(B)** (official range 10.80 to 11.00).
 
 ### Why not the others
-- **(C) 12** the undamped one. The great trap.
-- **(A) 5** the real part. **(D) 13** adds instead of taking off.
+- **(C) 12.00** is $\omega_n$. This is the main trap. Read the word "damped".
+- **(D) 13.00** adds: $\sqrt{144 + 25}$, the well-known 5-12-13 triangle. The examiner put it there on purpose. The hypotenuse is $\omega_n$, so ω_d must be **smaller** than 12.
+- **(A) 5.00** is the real part σ.
 
 ```remember
-$\omega_d = \sqrt{\omega_n^2-(\zeta\omega_n)^2}$. No need for ζ itself.
+$\omega_n$ is the longest side: $\omega_d$ is always **below** it.
 ```
 ', 'READY', 'NAT', 10.8, 11.0, 2, 'OFFICIAL_KEY', 'gate2021-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -101254,19 +102786,33 @@ rad/s. (Round off to 2 decimal places.)
 ', solution_md = '**Answer: (B) 10.91.**
 
 ### The idea
-The poles are at $-5\pm j\ldots$. The damped frequency is the **height** of the pole, $\omega_n$ its distance from the origin. Pythagoras.
+Bring every second-order loop to the standard form and compare:
+
+```formula
+$$s^2 + 2\zeta\omega_n\,s + \omega_n^2$$
+```
+
+The last number gives $\omega_n$, how fast it wants to swing. The middle one gives the damping ζ, how quickly the swing dies.
+
+What we see on the screen is not $\omega_n$ but the **damped** frequency. Damping makes the swing a little slower. The poles are $-\sigma \pm j\omega_d$, and Pythagoras joins them:
+
+```formula
+$$\omega_d = \sqrt{\omega_n^2 - \sigma^2} = \omega_n\sqrt{1 - \zeta^2} \qquad \sigma = \zeta\omega_n$$
+```
 
 ### This question, step by step
-1. $s^2+10s+144$
-2. $\omega_n = 12$, real part 5
-3. $\sqrt{144-25} = 10.91$. Option **(B)**.
+1. Closed loop: $s(1 + 0.1s) + 14.4 = 0$.
+2. Times 10, so that $s^2$ stands alone: $s^2 + 10s + 144 = 0$.
+3. $\omega_n = \sqrt{144} = 12$. $\sigma = 10/2 = 5$.
+4. $\omega_d = \sqrt{144 - 25} = \sqrt{119} = $ **10.91 rad/s**, option **(B)** (official range 10.80 to 11.00).
 
 ### Why not the others
-- **(C) 12** the undamped one. The great trap.
-- **(A) 5** the real part. **(D) 13** adds instead of taking off.
+- **(C) 12.00** is $\omega_n$. This is the main trap. Read the word "damped".
+- **(D) 13.00** adds: $\sqrt{144 + 25}$, the well-known 5-12-13 triangle. The examiner put it there on purpose. The hypotenuse is $\omega_n$, so ω_d must be **smaller** than 12.
+- **(A) 5.00** is the real part σ.
 
 ```remember
-$\omega_d = \sqrt{\omega_n^2-(\zeta\omega_n)^2}$. No need for ζ itself.
+$\omega_n$ is the longest side: $\omega_d$ is always **below** it.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 10.8, nat_max = 11.0, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -102594,19 +104140,32 @@ The usual path avoids the pole at the origin on its right side, leaving it outsi
 ', '**Answer: (A) $\zeta = 0.5$ and $\omega_n = 10$ rad/s.**
 
 ### The idea
-First the inner loop: an integrator with feedback is $\dfrac{10}{s+10}$. Then the outer one.
+Two loops, one inside the other: like boxes, open them from the inside. First replace the inner loop by one block, then close the outer one.
+
+Bring every second-order loop to the standard form and compare:
+
+```formula
+$$s^2 + 2\zeta\omega_n\,s + \omega_n^2$$
+```
+
+The last number gives $\omega_n$, how fast it wants to swing. The middle one gives the damping ζ, how quickly the swing dies.
 
 ### This question, step by step
-1. Forward: $\dfrac{100}{s(s+10)}$
-2. Closed: $\dfrac{100}{s^2+10s+100}$
-3. $\omega_n = 10$, $2\zeta\cdot10 = 10$: $\zeta = 0.5$. Option **(A)**.
+1. Inner loop: $\dfrac{10/s}{1 + 10/s} = \dfrac{10}{s + 10}$.
+2. In series with the second block: $\dfrac{10}{s + 10}\times\dfrac{10}{s} = \dfrac{100}{s^2 + 10s}$.
+3. Outer loop: $\dfrac{100}{s^2 + 10s + 100}$.
+4. $\omega_n = \sqrt{100} = 10$ rad/s.
+5. $2\zeta\omega_n = 10$, so $\zeta = \dfrac{10}{20} = 0.5$. Option **(A)**.
 
 ### Why not the others
-- **(D) 100** forgets the root. **(C)** guess.
-- **(B)** forgets the 2 and more. The trap.
+- **(D)** takes $\omega_n = 100$: the root was forgotten.
+- **(C)** ζ = 0.707 would need the middle number 14.1. It is the "favourite" value of every textbook, so it is put there as a trap.
+- **(B)** ζ = 0.1 would need the middle number 2.
+
+Why is the inner loop there? Without it there would be two pure integrators, $100/s^2$, and the closed loop would swing for ever. The inner loop makes the damping.
 
 ```remember
-**Without the inner loop:** $s^2+100$: no damping, swings for ever. The inner loop is the brake.
+Inner loop first. Then: last number → $\omega_n$ (**root!**), middle number → ζ.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2022-q39', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -102616,19 +104175,32 @@ First the inner loop: an integrator with feedback is $\dfrac{10}{s+10}$. Then th
 ', solution_md = '**Answer: (A) $\zeta = 0.5$ and $\omega_n = 10$ rad/s.**
 
 ### The idea
-First the inner loop: an integrator with feedback is $\dfrac{10}{s+10}$. Then the outer one.
+Two loops, one inside the other: like boxes, open them from the inside. First replace the inner loop by one block, then close the outer one.
+
+Bring every second-order loop to the standard form and compare:
+
+```formula
+$$s^2 + 2\zeta\omega_n\,s + \omega_n^2$$
+```
+
+The last number gives $\omega_n$, how fast it wants to swing. The middle one gives the damping ζ, how quickly the swing dies.
 
 ### This question, step by step
-1. Forward: $\dfrac{100}{s(s+10)}$
-2. Closed: $\dfrac{100}{s^2+10s+100}$
-3. $\omega_n = 10$, $2\zeta\cdot10 = 10$: $\zeta = 0.5$. Option **(A)**.
+1. Inner loop: $\dfrac{10/s}{1 + 10/s} = \dfrac{10}{s + 10}$.
+2. In series with the second block: $\dfrac{10}{s + 10}\times\dfrac{10}{s} = \dfrac{100}{s^2 + 10s}$.
+3. Outer loop: $\dfrac{100}{s^2 + 10s + 100}$.
+4. $\omega_n = \sqrt{100} = 10$ rad/s.
+5. $2\zeta\omega_n = 10$, so $\zeta = \dfrac{10}{20} = 0.5$. Option **(A)**.
 
 ### Why not the others
-- **(D) 100** forgets the root. **(C)** guess.
-- **(B)** forgets the 2 and more. The trap.
+- **(D)** takes $\omega_n = 100$: the root was forgotten.
+- **(C)** ζ = 0.707 would need the middle number 14.1. It is the "favourite" value of every textbook, so it is put there as a trap.
+- **(B)** ζ = 0.1 would need the middle number 2.
+
+Why is the inner loop there? Without it there would be two pure integrators, $100/s^2$, and the closed loop would swing for ever. The inner loop makes the damping.
 
 ```remember
-**Without the inner loop:** $s^2+100$: no damping, swings for ever. The inner loop is the brake.
+Inner loop first. Then: last number → $\omega_n$ (**root!**), middle number → ζ.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -108554,17 +110126,28 @@ The decimal number 108 in the octal number system is
 ', '**Answer: (D) 154.**
 
 ### The idea
-Octal places are worth 64, 8, 1. Take out as many of each as fit.
+In our usual system each place is worth ten times the next: 1, 10, 100. In the **octal** system each place is worth **eight** times the next:
 
-### This question
-$108 = 1\cdot64+5\cdot8+4$: 154. Option **(D)**.
+```formula
+places: 512, 64, 8, 1
+```
+
+To change a number, ask how many 64s it holds, then how many 8s are in the rest, then how many 1s. It is like paying 108 rupees with notes of 64, 8 and 1.
+
+### This question, step by step
+1. 64 goes into 108 **once**. Left: $108 - 64 = 44$.
+2. 8 goes into 44 **five** times: 40. Left: 4.
+3. **Four** ones.
+4. Read them in order: **154**, option **(D)**.
+
+Another way: divide by 8 again and again and read the remainders from the bottom up. $108 = 8\times13 + 4$, $13 = 8\times1 + 5$, $1 = 8\times0 + 1$. That gives 1 5 4 ✓.
 
 ### Why not the others
-- **(A)**, **(B)** contain the digit 8: impossible in octal.
-- **(C) 150** loses the 4.
+- **(A) 168** and **(B) 108** contain the digit **8**. It does not exist in octal, where the digits go only from 0 to 7. So both fall at a glance.
+- **(C) 150** forgets the rest of 4: $64 + 40 = 104$. This is the main trap.
 
 ```remember
-**First strike out options with 8 or 9.**
+No digit 8 or 9 in octal. **Remainders from the bottom up.**
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2024-q3', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -108576,17 +110159,28 @@ The decimal number 108 in the octal number system is
 ', solution_md = '**Answer: (D) 154.**
 
 ### The idea
-Octal places are worth 64, 8, 1. Take out as many of each as fit.
+In our usual system each place is worth ten times the next: 1, 10, 100. In the **octal** system each place is worth **eight** times the next:
 
-### This question
-$108 = 1\cdot64+5\cdot8+4$: 154. Option **(D)**.
+```formula
+places: 512, 64, 8, 1
+```
+
+To change a number, ask how many 64s it holds, then how many 8s are in the rest, then how many 1s. It is like paying 108 rupees with notes of 64, 8 and 1.
+
+### This question, step by step
+1. 64 goes into 108 **once**. Left: $108 - 64 = 44$.
+2. 8 goes into 44 **five** times: 40. Left: 4.
+3. **Four** ones.
+4. Read them in order: **154**, option **(D)**.
+
+Another way: divide by 8 again and again and read the remainders from the bottom up. $108 = 8\times13 + 4$, $13 = 8\times1 + 5$, $1 = 8\times0 + 1$. That gives 1 5 4 ✓.
 
 ### Why not the others
-- **(A)**, **(B)** contain the digit 8: impossible in octal.
-- **(C) 150** loses the 4.
+- **(A) 168** and **(B) 108** contain the digit **8**. It does not exist in octal, where the digits go only from 0 to 7. So both fall at a glance.
+- **(C) 150** forgets the rest of 4: $64 + 40 = 104$. This is the main trap.
 
 ```remember
-**First strike out options with 8 or 9.**
+No digit 8 or 9 in octal. **Remainders from the bottom up.**
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -108954,18 +110548,33 @@ positive and $R$ is the radial distance) and $\rho = 0$ for $R > a$?
 ', '**Answer: (C) Fig. (iii).**
 
 ### The idea
-Inside an evenly charged ball the field grows evenly from the middle; outside it falls like that of a point charge. Electrons: minus: it points inwards.
+Imagine that every charge sends out field lines, like water from a tap. **Gauss''s law** counts them: whatever comes out through a closed surface must have started from the charge inside.
+
+```formula
+$$\oint \vec D\cdot d\vec S = Q_{inside} \qquad \vec D = \varepsilon_0\varepsilon_r\vec E$$
+```
+
+Charge outside the surface does not count. Its lines go in on one side and come out on the other.
+
+A sphere is the best closed surface here, since the charge is round. On it the field is equal everywhere, so the flux is just field × area:
+
+```formula
+$$E_R\times4\pi R^2 = \frac{Q_{inside}}{\varepsilon_0}$$
+```
 
 ### This question, step by step
-1. Inside: $E = \dfrac{\rho R}{3\varepsilon_0} = -\dfrac{\rho_0R}{\varepsilon_0}$
-2. At the edge: $-\dfrac{\rho_0a}{\varepsilon_0}$. Option **(C)**.
+1. Inside the cloud ($R \le a$) only the part within $R$ counts: $Q_{inside} = -3\rho_0\times\frac43\pi R^3 = -4\pi\rho_0R^3$.
+2. Divide by the area: $E_R = \dfrac{-4\pi\rho_0R^3}{4\pi\varepsilon_0R^2} = -\dfrac{\rho_0R}{\varepsilon_0}$. A straight line through zero, going **down**.
+3. At the edge $R = a$: $E_R = -\dfrac{\rho_0a}{\varepsilon_0}$.
+4. Outside, all the charge is inside our sphere and stays the same. The area grows, so $E_R$ falls with $1/R^2$ back towards zero.
+5. Negative, with the lowest value $-\rho_0a/\varepsilon_0$: Fig. (iii), option **(C)**.
 
 ### Why not the others
-- **(A)** plus. The great trap: *electrons*.
-- **(D)**, **(B)** double: forgets the 3 below (cylinder has 2).
+- **(A)** and **(B)** are positive. Electrons are negative, so the field points **inward**, which means minus. This is the main trap.
+- **(D)** has the right sign, but the value $-2\rho_0a/\varepsilon_0$. The $\frac13$ of the volume formula cancels the 3 exactly, and nothing is left over.
 
 ```remember
-**Ball ρR/3ε, cylinder ρr/2ε, plate ρx/ε.** 3, 2, 1. The −3ρ₀ is chosen to cancel the 3.
+Charged cloud: inside the field grows like $R$, outside it falls like $1/R^2$. The largest value is at the **edge**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2025-q25', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -108977,18 +110586,33 @@ positive and $R$ is the radial distance) and $\rho = 0$ for $R > a$?
 ', solution_md = '**Answer: (C) Fig. (iii).**
 
 ### The idea
-Inside an evenly charged ball the field grows evenly from the middle; outside it falls like that of a point charge. Electrons: minus: it points inwards.
+Imagine that every charge sends out field lines, like water from a tap. **Gauss''s law** counts them: whatever comes out through a closed surface must have started from the charge inside.
+
+```formula
+$$\oint \vec D\cdot d\vec S = Q_{inside} \qquad \vec D = \varepsilon_0\varepsilon_r\vec E$$
+```
+
+Charge outside the surface does not count. Its lines go in on one side and come out on the other.
+
+A sphere is the best closed surface here, since the charge is round. On it the field is equal everywhere, so the flux is just field × area:
+
+```formula
+$$E_R\times4\pi R^2 = \frac{Q_{inside}}{\varepsilon_0}$$
+```
 
 ### This question, step by step
-1. Inside: $E = \dfrac{\rho R}{3\varepsilon_0} = -\dfrac{\rho_0R}{\varepsilon_0}$
-2. At the edge: $-\dfrac{\rho_0a}{\varepsilon_0}$. Option **(C)**.
+1. Inside the cloud ($R \le a$) only the part within $R$ counts: $Q_{inside} = -3\rho_0\times\frac43\pi R^3 = -4\pi\rho_0R^3$.
+2. Divide by the area: $E_R = \dfrac{-4\pi\rho_0R^3}{4\pi\varepsilon_0R^2} = -\dfrac{\rho_0R}{\varepsilon_0}$. A straight line through zero, going **down**.
+3. At the edge $R = a$: $E_R = -\dfrac{\rho_0a}{\varepsilon_0}$.
+4. Outside, all the charge is inside our sphere and stays the same. The area grows, so $E_R$ falls with $1/R^2$ back towards zero.
+5. Negative, with the lowest value $-\rho_0a/\varepsilon_0$: Fig. (iii), option **(C)**.
 
 ### Why not the others
-- **(A)** plus. The great trap: *electrons*.
-- **(D)**, **(B)** double: forgets the 3 below (cylinder has 2).
+- **(A)** and **(B)** are positive. Electrons are negative, so the field points **inward**, which means minus. This is the main trap.
+- **(D)** has the right sign, but the value $-2\rho_0a/\varepsilon_0$. The $\frac13$ of the volume formula cancels the 3 exactly, and nothing is left over.
 
 ```remember
-**Ball ρR/3ε, cylinder ρr/2ε, plate ρx/ε.** 3, 2, 1. The −3ρ₀ is chosen to cancel the 3.
+Charged cloud: inside the field grows like $R$, outside it falls like $1/R^2$. The largest value is at the **edge**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2025-q25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -109383,19 +111007,27 @@ Consider the convolution $y(t) = x_1(t) * x_2(t)$. Then $\int_{-\infty}^{\infty}
 ', '**Answer: (A) 1.5.**
 
 ### The idea
-Do not convolve! The **area** of a convolution is the product of the two areas.
+Must we find $y(t)$? No. Only its **area** is asked. There is a fine short cut:
+
+```formula
+$$\text{area of } (x_1 * x_2) = (\text{area of } x_1)\times(\text{area of } x_2)$$
+```
+
+Why? Each thin strip of $x_1$ makes a full copy of $x_2$, multiplied by the area of the strip. Add all copies: the area of $x_2$ is counted "area of $x_1$" times.
 
 ### This question, step by step
-1. $x_1$: box 1 + triangle ½ = 1.5
-2. $x_2$: triangle with base 2 and height 1: 1
-3. $1.5\times1 = 1.5$. Option **(A)**.
+1. Draw $x_1$: a square 1 × 1, then a slope from 1 down to 0. Area $1 + \frac12 = 1.5$.
+2. Draw $x_2$: a triangle with base 2 and height 1. Area $\frac12\times2\times1 = 1$.
+3. Product: $1.5\times1 = $ **1.5**, option **(A)**.
 
 ### Why not the others
-- **(B) 2.5** adds the areas. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 2.5** adds the areas. This is the main trap.
+- **(C) 3.5** and **(D) 4** have no base here. (D) might come from adding or multiplying the **lengths**: both signals are 2 long, and the convolution is $2 + 2 = 4$ long.
+
+So for a convolution: lengths **add**, areas **multiply**.
 
 ```remember
-**Area = value at ω = 0,** and there the transforms multiply.
+Lengths add, **areas multiply**. Two sketches are enough.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2025-q40', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -109407,19 +111039,27 @@ Consider the convolution $y(t) = x_1(t) * x_2(t)$. Then $\int_{-\infty}^{\infty}
 ', solution_md = '**Answer: (A) 1.5.**
 
 ### The idea
-Do not convolve! The **area** of a convolution is the product of the two areas.
+Must we find $y(t)$? No. Only its **area** is asked. There is a fine short cut:
+
+```formula
+$$\text{area of } (x_1 * x_2) = (\text{area of } x_1)\times(\text{area of } x_2)$$
+```
+
+Why? Each thin strip of $x_1$ makes a full copy of $x_2$, multiplied by the area of the strip. Add all copies: the area of $x_2$ is counted "area of $x_1$" times.
 
 ### This question, step by step
-1. $x_1$: box 1 + triangle ½ = 1.5
-2. $x_2$: triangle with base 2 and height 1: 1
-3. $1.5\times1 = 1.5$. Option **(A)**.
+1. Draw $x_1$: a square 1 × 1, then a slope from 1 down to 0. Area $1 + \frac12 = 1.5$.
+2. Draw $x_2$: a triangle with base 2 and height 1. Area $\frac12\times2\times1 = 1$.
+3. Product: $1.5\times1 = $ **1.5**, option **(A)**.
 
 ### Why not the others
-- **(B) 2.5** adds the areas. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 2.5** adds the areas. This is the main trap.
+- **(C) 3.5** and **(D) 4** have no base here. (D) might come from adding or multiplying the **lengths**: both signals are 2 long, and the convolution is $2 + 2 = 4$ long.
+
+So for a convolution: lengths **add**, areas **multiply**.
 
 ```remember
-**Area = value at ω = 0,** and there the transforms multiply.
+Lengths add, **areas multiply**. Two sketches are enough.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -109867,17 +111507,30 @@ Start on the upper curve, strip down to zero, then lower curve, then up to the u
 ', '**Answer: (C) 9.**
 
 ### The idea
-Half of the round filled: both halves go from inside to outside: parallel.
+Which half is filled? The figure shows the right half of the ring. This is half of the **angle**, like half of a round cake. Each half still reaches from the inner conductor to the outer one. So both have the same voltage: they are in **parallel**.
 
-### This question
-$\dfrac{1+\varepsilon_r}{2} = 5\Rightarrow\varepsilon_r = 9$. Option **(C)**.
+```formula
+$$C = \frac{C_0}{2}\,(1 + \varepsilon_r)$$
+```
+
+### This question, step by step
+1. Air half: $C_0/2$.
+2. Filled half: $\varepsilon_r\,C_0/2$.
+3. Sum: $\dfrac{C_0}{2}(1 + \varepsilon_r) = 5C_0$.
+4. $1 + \varepsilon_r = 10$, so $\varepsilon_r = $ **9**, option **(C)**.
+
+### Check
+The average of 1 and 9 is 5 ✓.
 
 ### Why not the others
-- **(D) 10** forgets the air half. The great trap.
-- **(B)** thinks all is filled. **(A)** no.
+- **(D) 10** forgets the air half: $\varepsilon_r/2 = 5$. This is the main trap.
+- **(B) 5** would be right if the **whole** gap were filled.
+- **(A) 4** has no base here: the average would be only 2.5.
+
+The length $L$ and the radii $a$ and $b$ are not needed. They are the same before and after, so they cancel. In a question with "becomes 5 times", always work with ratios.
 
 ```remember
-**The mean of 1 and ε_r must be 5.**
+Half of the angle filled: capacitance = **average** of the two permittivities.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2025-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -109887,17 +111540,30 @@ $\dfrac{1+\varepsilon_r}{2} = 5\Rightarrow\varepsilon_r = 9$. Option **(C)**.
 ', solution_md = '**Answer: (C) 9.**
 
 ### The idea
-Half of the round filled: both halves go from inside to outside: parallel.
+Which half is filled? The figure shows the right half of the ring. This is half of the **angle**, like half of a round cake. Each half still reaches from the inner conductor to the outer one. So both have the same voltage: they are in **parallel**.
 
-### This question
-$\dfrac{1+\varepsilon_r}{2} = 5\Rightarrow\varepsilon_r = 9$. Option **(C)**.
+```formula
+$$C = \frac{C_0}{2}\,(1 + \varepsilon_r)$$
+```
+
+### This question, step by step
+1. Air half: $C_0/2$.
+2. Filled half: $\varepsilon_r\,C_0/2$.
+3. Sum: $\dfrac{C_0}{2}(1 + \varepsilon_r) = 5C_0$.
+4. $1 + \varepsilon_r = 10$, so $\varepsilon_r = $ **9**, option **(C)**.
+
+### Check
+The average of 1 and 9 is 5 ✓.
 
 ### Why not the others
-- **(D) 10** forgets the air half. The great trap.
-- **(B)** thinks all is filled. **(A)** no.
+- **(D) 10** forgets the air half: $\varepsilon_r/2 = 5$. This is the main trap.
+- **(B) 5** would be right if the **whole** gap were filled.
+- **(A) 4** has no base here: the average would be only 2.5.
+
+The length $L$ and the radii $a$ and $b$ are not needed. They are the same before and after, so they cancel. In a question with "becomes 5 times", always work with ratios.
 
 ```remember
-**The mean of 1 and ε_r must be 5.**
+Half of the angle filled: capacitance = **average** of the two permittivities.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
